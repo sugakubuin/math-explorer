@@ -8,12 +8,12 @@ export default function MatrixFunctions() {
             <p>
                 行列に対して「2乗（<InlineMath math="A^2" />）」や「逆行列（<InlineMath math="A^{-1}" />）」といった操作が定義できることは既に学びました。<br />
                 では、行列の「ルート（<InlineMath math="\sqrt{A}" />）」や、「指数関数（<InlineMath math="e^A" />）」、「サイン・コサイン（<InlineMath math="\sin A, \cos A" />）」といった関数は定義できるのでしょうか？<br />
-                <strong>スペクトル分解</strong>の強力な代数構造（射影行列の性質）を用いると、これらが極めて自然かつ美しく定義できるようになります。
+                <strong>スペクトル分解</strong>の強力な代数構造（射影行列の性質）を用いると、これらが自然に定義できるようになります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">射影の驚くべき性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">行列関数の定義と計算</h2>
 
             <p>
                 スペクトル分解 <InlineMath math="A = \lambda_1 P_1 + \dots + \lambda_k P_k" /> の本質は、各 <InlineMath math="P_i" /> が持つ「互いに混ざらない（<InlineMath math="P_i P_j = O" />）」「何度掛けても変わらない（<InlineMath math="P_i^2 = P_i" />）」という性質にあります。<br />
@@ -23,56 +23,76 @@ export default function MatrixFunctions() {
             <p>
                 ここで、<InlineMath math="i \neq j" /> のクロスタームは <InlineMath math="P_i P_j = O" /> によりすべて消滅します。残るのは <InlineMath math="i=j" /> の項だけであり、さらに <InlineMath math="P_i^2 = P_i" /> です。
                 <BlockMath math="= \sum_{i=1}^k \lambda_i^2 P_i^2 = \sum_{i=1}^k \lambda_i^2 P_i = \lambda_1^2 P_1 + \dots + \lambda_k^2 P_k" />
-                なんと、<strong>「行列を2乗する」ことは「各固有値をそれぞれ2乗する」ことと完全に一致</strong>しました。全く同じ議論で、自然数 <InlineMath math="m" /> に対するべき乗 <InlineMath math="A^m" /> や、逆行列 <InlineMath math="A^{-1}" />（固有値がすべて非ゼロの場合）も、ただ単に「係数部分をべき乗・逆数にするだけ」で計算できます。
+                <strong>「行列を2乗する」ことは「各固有値をそれぞれ2乗する」ことと完全に一致</strong>しました。全く同じ議論で、自然数 <InlineMath math="m" /> に対するべき乗 <InlineMath math="A^m" /> や、逆行列 <InlineMath math="A^{-1}" />（固有値がすべて非ゼロの場合）も、ただ単に「係数部分をべき乗・逆数にするだけ」で計算できます。
             </p>
 
             <ContentBox type="definition" title="Definition 13.3-1 （スペクトル分解による行列関数）">
                 <p>
                     実対称行列（または正規行列） <InlineMath math="A" /> がスペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> を持つとする。<br />
-                    この行列のすべての固有値 <InlineMath math="\lambda_1, \dots, \lambda_k" /> の上で定義された任意のスカラー関数 <InlineMath math="f(x)" /> に対して、<strong>行列関数 <InlineMath math="f(A)" /></strong> を次のように定義する。
+                    この行列のすべての固有値 <InlineMath math="\lambda_1, \dots, \lambda_k" /> の上で定義された任意のスカラー関数 <InlineMath math="f(x)" /> に対して、<b>行列関数 <InlineMath math="f(A)" /></b> を次のように定義する。
                 </p>
                 <BlockMath math="f(A) = \sum_{i=1}^k f(\lambda_i) P_i" />
                 <p>
                     つまり、関数 <InlineMath math="f" /> の効果を「射影行列 <InlineMath math="P_i" /> はそのまま保ち、各固有空間のスケール因子（固有値）の部分だけに適用する」という定義である。
                 </p>
+                
+                <p>スペクトル分解は一意である（Proposition 13.1-1）ので、<InlineMath math="f(A)" /> は分解の取り方によらずただ一つに定まる。</p>
+                
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 13.3-1 （行列の指数関数）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> のスペクトル分解は <InlineMath math="A=3P_1+1\cdot P_2" />（<InlineMath math="P_1=\frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix}" />、<InlineMath math="P_2=\frac{1}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}" />）であるから</p>
+                <BlockMath math="e^A=e^3P_1+e^1P_2=\frac{1}{2}\begin{pmatrix}e^3+e&e^3-e\\e^3-e&e^3+e\end{pmatrix}" />
+                <p className="mt-2">となる。無限級数 <InlineMath math="\sum_m A^m/m!" /> を直接計算することなく、有限個の行列の和として成分が求まる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 13.3-2 （行列の平方根）">
+                <p><InlineMath math="A=\begin{pmatrix}5&4\\4&5\end{pmatrix}" /> の固有値は <InlineMath math="9" />（固有ベクトル <InlineMath math="(1,1)^T" />）と <InlineMath math="1" />（固有ベクトル <InlineMath math="(1,-1)^T" />）であり、<InlineMath math="A=9P_1+1\cdot P_2" />（<InlineMath math="P_1,P_2" /> は Example 13.3-1 と同じ）である。<InlineMath math="f(x)=\sqrt{x}" /> とすると</p>
+                <BlockMath math="\sqrt{A}=3P_1+1\cdot P_2=\frac{1}{2}\begin{pmatrix}3+1&3-1\\3-1&3+1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+                <p className="mt-2">となる。確認すると、<InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}=A" /> である。</p>
             </ContentBox>
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">行列関数の計算と応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">行列関数の性質</h2>
 
-            <p>
-                この美しい定義により、一見すると計算不可能に思える複雑な行列の関数が、いとも簡単に計算（あるいは定義）できるようになります。いくつか具体的な計算例を見てみましょう。
+            <ContentBox type="proposition" title="Proposition 13.3-1 （行列関数の代数的性質）">
+                <p><InlineMath math="A=\sum_{i=1}^k\lambda_iP_i" /> を実対称行列（または正規行列）のスペクトル分解とし、<InlineMath math="f,g" /> を固有値の上で定義された関数とする。このとき、<InlineMath math="(f+g)(A)=f(A)+g(A)" />、<InlineMath math="(fg)(A)=f(A)g(A)" /> が成り立ち、<InlineMath math="f(A)" /> の固有値は <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> に対する <InlineMath math="f(\lambda)" />（重複度も同じ）である。特に <InlineMath math="\det e^A=e^{\mathrm{tr}A}" /> が成り立つ。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                和と積が固有値の対応として表されることを、射影の性質に基づいて示します。
             </p>
 
-            <ContentBox type="example" title="Example 13.3-1 （行列の指数関数 e^A の計算）">
-                <p>
-                    行列の指数関数 <InlineMath math="e^A" /> は、微分方程式や制御工学において中心的な役割を果たします。定義に従うと、これは次のように計算されます。
-                </p>
-                <BlockMath math="e^A = e^{\lambda_1} P_1 + e^{\lambda_2} P_2 + \dots + e^{\lambda_k} P_k" />
-                <p>
-                    例えば、ある <InlineMath math="2 \times 2" /> の行列 <InlineMath math="A" /> が固有値 <InlineMath math="\lambda_1 = 3, \lambda_2 = -1" /> を持ち、対応する射影行列が <InlineMath math="P_1, P_2" /> であったとします。<br />
-                    このとき、<InlineMath math="e^A" /> という新しい行列は
-                </p>
-                <BlockMath math="e^A = e^3 P_1 + e^{-1} P_2" />
-                <p>
-                    として具体的に成分を計算することができます。<InlineMath math="n \times n" /> の行列であっても、有限個（最大 <InlineMath math="n" /> 個）の行列の足し算に帰着されるため、テイラー展開（無限級数）を計算するよりもはるかに実用的で強力です。
-                </p>
+
+            <ContentBox type="proof" title="Proof">
+                <p>和については定義から直ちに従う。積については、<InlineMath math="P_iP_j=\delta_{ij}P_i" /> より</p>
+                <BlockMath math="f(A)g(A)=\sum_{i,j}f(\lambda_i)g(\lambda_j)P_iP_j=\sum_if(\lambda_i)g(\lambda_i)P_i=(fg)(A)" />
+                <p className="mt-2">である。固有値については、<InlineMath math="A" /> の正規直交な固有ベクトル <InlineMath math="\boldsymbol{q}_1,\dots,\boldsymbol{q}_n" />（対応する固有値を <InlineMath math="\lambda_{(1)},\dots,\lambda_{(n)}" />、重複を込める）をとると、<InlineMath math="\boldsymbol{q}_m" /> は <InlineMath math="\lambda_{(m)}" /> に等しい固有値の射影 <InlineMath math="P_i" /> では不変、それ以外では <InlineMath math="P_i\boldsymbol{q}_m=\boldsymbol{0}" /> であるから <InlineMath math="f(A)\boldsymbol{q}_m=f(\lambda_{(m)})\boldsymbol{q}_m" /> となる。よって <InlineMath math="f(A)" /> の固有値は <InlineMath math="f(\lambda_{(1)}),\dots,f(\lambda_{(n)})" /> である。<InlineMath math="f=\exp" /> のとき、行列式は固有値の積であるから <InlineMath math="\det e^A=\prod_me^{\lambda_{(m)}}=e^{\sum_m\lambda_{(m)}}=e^{\mathrm{tr}A}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                行列関数の性質を、行列式とトレースの関係で確かめましょう。
+            </p>
 
-            <ContentBox type="remark" title="行列関数の持つ代数構造">
-                <p>
-                    この定義の素晴らしい点は、もとのスカラー関数 <InlineMath math="f(x), g(x)" /> が持つ関係性が、そのまま行列の世界に引き継がれることです。<br />
-                    例えば <InlineMath math="\sin^2 x + \cos^2 x = 1" /> という有名な公式がありますが、行列に対しても
-                    <BlockMath math="\sin^2(A) + \cos^2(A) = I" />
-                    という「行列のピタゴラスの定理」のような関係が完全に成り立ちます。
-                </p>
-                <p>
-                    これは、射影行列たちが「互いに干渉しない（<InlineMath math="P_i P_j = O" />）ため、それぞれの固有空間の上で独立に関数値を計算して、後から足し合わせることができる」という特性のおかげです。
-                </p>
+
+            <ContentBox type="example" title="Example 13.3-3 （行列式とトレースの関係）">
+                <p>Example 13.3-1 の <InlineMath math="e^A" /> について、固有値は <InlineMath math="e^3,\ e^1" /> であるから <InlineMath math="\det e^A=e^3\cdot e^1=e^4" /> である。一方 <InlineMath math="\mathrm{tr}A=2+2=4" /> より <InlineMath math="e^{\mathrm{tr}A}=e^4" /> であり、Proposition 13.3-1 の <InlineMath math="\det e^A=e^{\mathrm{tr}A}" /> と一致する。成分から直接計算しても、<InlineMath math="\dfrac{1}{4}\{(e^3+e)^2-(e^3-e)^2\}=\dfrac{1}{4}\cdot 4e^4=e^4" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                行列関数と微分方程式の関係を補足します。
+            </p>
+
+
+            <ContentBox type="remark" title="行列関数と線形微分方程式">
+                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\sum_iP_i=I" /> により <InlineMath math="\sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式I（2-6）で扱う。</p>
+            </ContentBox>
+
 
 
             {/* まとめ */}
@@ -81,6 +101,7 @@ export default function MatrixFunctions() {
                     <li>スペクトル分解の直交性（<InlineMath math="P_i P_j = O" />）により、行列の「べき乗」は、単なる「各固有値のべき乗」に分解できる。</li>
                     <li>これを拡張することで、任意の関数 <InlineMath math="f" /> に対する<strong>行列関数</strong>は、<InlineMath math="f(A) = \sum f(\lambda_i) P_i" /> として自然に定義される（Definition 13.3-1）。</li>
                     <li>この手法を用いれば、行列の指数関数（<InlineMath math="e^A" />）や三角関数、平方根といった複雑な操作を、通常のスカラー計算と全く同じ直感で（しかも有限回の計算で）扱うことが可能になる。</li>
+                    <li>行列関数は和と積を保ち、<InlineMath math="f(A)" /> の固有値は <InlineMath math="f(\lambda_i)" /> であり、特に <InlineMath math="\det e^A=e^{\mathrm{tr}A}" /> が成り立つ（Proposition 13.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

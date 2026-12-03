@@ -2,89 +2,85 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function GeodesicCurvatureAndAngularDefect() {
+export default function DeckTransformationGroup() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                微分幾何学の金字塔である「ガウス＝ボンネの定理」へと向かう最後の準備として、曲面上の曲線が「どれくらい測地線からずれているか（接平面内でどれくらい曲がっているか）」を測る測地曲率と、それによって生じる三角形の内角の和のズレ（角の余剰）について学びます。
+                被覆空間の理論において、被覆空間上の「シートを入れ替える」ような対称性の変換を考えると、そこに自然な群構造が現れます。この章では、被覆変換（デック変換）と呼ばれる概念を定義し、それが基本群とどのように関連しているかを見ていきます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">測地曲率の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">被覆変換の定義と群構造</h2>
 
             <p className="leading-relaxed">
-                曲面上の曲線の加速度ベクトル <InlineMath math="\alpha''(s)" /> は、空間の曲線の曲率ベクトルに他なりません。これを、曲面にとっての「法線方向（外的な曲がり）」と「接平面方向（内的な曲がり）」に分解します。
+                まず、被覆空間上の自己同相写像であって、被覆写像の構造を保つようなものを定義します。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 7.1-1 (測地曲率)"
+                title="Definition 7.1-1 (被覆変換)"
             >
                 <p>
-                    曲面 <InlineMath math="S" /> 上の弧長パラメータ付き曲線 <InlineMath math="\alpha(s)" /> の加速度ベクトル <InlineMath math="\alpha''(s)" />（<InlineMath math="= T'(s)" />）を、接平面 <InlineMath math="T_p S" /> の成分と法線 <InlineMath math="\mathbf{N}" /> の成分に分解する。
-                    <BlockMath math="\alpha''(s) = \kappa_g(s) (\mathbf{N} \times T) + \kappa_n(s) \mathbf{N}" />
-                    （ここで <InlineMath math="T = \alpha'(s)" /> は単位接ベクトルである。）
+                    <InlineMath math="p : \tilde{X} \to X" /> を被覆写像とする。<InlineMath math="\tilde{X}" /> から <InlineMath math="\tilde{X}" /> への同相写像 <InlineMath math="\varphi : \tilde{X} \to \tilde{X}" /> が<strong>被覆変換（covering transformation, デック変換 deck transformation）</strong>であるとは、
+                    <BlockMath math="p \circ \varphi = p" />
+                    を満たすことをいう。
                 </p>
                 <p>
-                    このとき、法成分の係数 <InlineMath math="\kappa_n" /> は前章で学んだ法曲率である。
-                    一方、接成分の係数 <InlineMath math="\kappa_g(s)" /> を、曲線 <InlineMath math="\alpha" /> の<strong>測地曲率（geodesic curvature）</strong>という。
-                </p>
-                <p>
-                    測地曲率 <InlineMath math="\kappa_g" /> が至る所ゼロである（接平面方向に全く曲がらない）曲線こそが、まさに前章で定義した「測地線」に他ならない。
+                    被覆変換全体からなる集合を <InlineMath math="\mathrm{Deck}(p)" /> または <InlineMath math="\mathrm{Aut}(\tilde{X}/X)" /> と表す。この集合は、写像の合成を演算として<strong>群</strong>をなす。
                 </p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                測地曲率は、曲面上を歩くアリが「自分が今どれくらい右（または左）にハンドルを切っているか」を感じる量です。
+                直感的には、被覆変換は被覆空間の各シートを他のシートへ「ぴったり重ね合わせる」ような対称操作の集まりです。
             </p>
 
             <ContentBox
                 type="example"
-                title="Example 7.1-1 (球面上の緯線の測地曲率)"
+                title={<span>Example 7.1-1 (<InlineMath math="p : \mathbb{R} \to S^1" /> の被覆変換群)</span>}
             >
                 <p>
-                    半径 1 の球面上の緯線（<InlineMath math="u = u_0" /> 一定）を考える。
-                    この曲線の弧長パラメータは <InlineMath math="s = v \sin u_0" /> であり、曲線は <InlineMath math="\alpha(s) = (\sin u_0 \cos(s/\sin u_0), \sin u_0 \sin(s/\sin u_0), \cos u_0)" /> と書ける。
+                    指数写像 <InlineMath math="p : \mathbb{R} \to S^1" />、<InlineMath math="p(t) = e^{2\pi i t}" /> の被覆変換群を考える。
                 </p>
                 <p>
-                    これを2回微分して <InlineMath math="\alpha''(s)" /> を求め、球面の法ベクトル <InlineMath math="\mathbf{N} = -\alpha(s)" /> および進行方向に直交する接ベクトル <InlineMath math="\mathbf{N} \times T" /> との内積をとることで分解すると、
-                    <BlockMath math="\kappa_g = \frac{\cos u_0}{\sin u_0} = \cot u_0" />
-                    となる。
+                    各整数 <InlineMath math="n \in \mathbb{Z}" /> に対して、平行移動 <InlineMath math="\varphi_n : \mathbb{R} \to \mathbb{R}" /> を <InlineMath math="\varphi_n(t) = t + n" /> と定める。これが被覆変換であることを確認する。
+                    <BlockMath math="\begin{aligned} p(\varphi_n(t)) &= p(t + n) = e^{2\pi i (t+n)} = e^{2\pi i t} e^{2\pi i n} \\ &= e^{2\pi i t} \cdot 1 = p(t) \end{aligned}" />
+                    したがって <InlineMath math="p \circ \varphi_n = p" /> が成り立ち、<InlineMath math="\varphi_n" /> は被覆変換である。
                 </p>
                 <p>
-                    赤道（<InlineMath math="u_0 = \pi/2" />）では <InlineMath math="\kappa_g = \cot(\pi/2) = 0" /> となり、測地線であることが確認できる。
-                    一方、北極（<InlineMath math="u_0 \to 0" />）に近づくほど緯線の円は小さくなり、測地曲率 <InlineMath math="\kappa_g" /> は無限大に発散する。すなわち、極付近の緯線を歩くには「極めて急なカーブ」を曲がり続けなければならない。
+                    逆に、任意の被覆変換はこのような整数分の平行移動に限られるため、被覆変換群は <InlineMath math="\mathrm{Deck}(p) \cong \mathbb{Z}" /> となることがわかる。
                 </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">角の余剰と測地三角形</h2>
-
             <p className="leading-relaxed">
-                平面上の三角形の内角の和は常に <InlineMath math="\pi" />（180度）です。しかし、曲面上の「真っ直ぐな線（測地線）」で囲まれた三角形では、曲面の曲がり具合の影響を受けて内角の和が変化します。
+                被覆変換は、ある1点での値が決まれば写像全体が完全に決定されるという非常に強い「剛性」を持っています。ここで、被覆空間の構造を考える上で重要な「ファイバー」という概念を定義しておきます。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 7.1-2 (測地多角形)"
+                title="Definition 7.1-2 (ファイバー)"
             >
                 <p>
-                    曲面上の多角形で、そのすべての辺が測地線の弧からなるものを<strong>測地多角形（geodesic polygon）</strong>という。
-                    特に、3つの測地線分で囲まれた領域を<strong>測地三角形（geodesic triangle）</strong>という。
+                    被覆写像 <InlineMath math="p : \tilde{X} \to X" /> による底空間の1点 <InlineMath math="x \in X" /> の逆像 <InlineMath math="p^{-1}(x) \subset \tilde{X}" /> を、<InlineMath math="x" /> 上の<strong>ファイバー（fiber）</strong>と呼ぶ。
+                </p>
+                <p>
+                    被覆写像の定義から、ファイバーは局所的に互いに交わらないシートの1点ずつから構成されるため、離散的な点の集まり（シートの枚数と同じ個数の点）となる。
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                このファイバーの概念を用いると、被覆変換の性質をより明確に記述することができます。
+            </p>
+
             <ContentBox
                 type="proposition"
-                title="Proposition 7.1-1 (角の余剰)"
+                title="Proposition 7.1-1 (被覆変換の一意性)"
             >
                 <p>
-                    半径 <InlineMath math="r" /> の球面（ガウス曲率 <InlineMath math="K = 1/r^2" />）上の測地三角形の内角を <InlineMath math="A, B, C" />、その面積を <InlineMath math="\Delta" /> とする。
-                    このとき、内角の和は次のような関係式を満たす。
-                    <BlockMath math="A + B + C = \pi + \frac{\Delta}{r^2} = \pi + \iint_\Delta K \,dA" />
+                    被覆空間 <InlineMath math="\tilde{X}" /> が弧状連結かつ局所弧状連結であるとする。
+                    このとき、被覆変換 <InlineMath math="\varphi, \psi \in \mathrm{Deck}(p)" /> がある一点 <InlineMath math="\tilde{x}_0 \in \tilde{X}" /> で同じ値をとる（すなわち <InlineMath math="\varphi(\tilde{x}_0) = \psi(\tilde{x}_0)" />）ならば、<InlineMath math="\varphi = \psi" /> である。
                 </p>
                 <p>
-                    この <InlineMath math="\pi" /> からのはみ出し分 <InlineMath math="\iint K\,dA" /> を<strong>角の余剰（angular defect / excess）</strong>という。
+                    特に、恒等写像以外の被覆変換は不動点を持たない。すなわち、<InlineMath math="\mathrm{Deck}(p)" /> の作用は各ファイバー <InlineMath math="p^{-1}(x)" /> 上で自由（free）である。
                 </p>
             </ContentBox>
 
@@ -93,50 +89,71 @@ export default function GeodesicCurvatureAndAngularDefect() {
                 title="Proof"
             >
                 <p>
-                    この命題は、次節で証明する「局所版ガウス＝ボンネの定理」の特殊なケースとして導かれる。
+                    <InlineMath math="\varphi(\tilde{x}_0) = \psi(\tilde{x}_0)" /> と仮定する。同相写像の逆写像を考え、<InlineMath math="\psi^{-1} \circ \varphi" /> という被覆変換を考えると、これは <InlineMath math="\tilde{x}_0" /> を固定する。すなわち、最初から <InlineMath math="\varphi(\tilde{x}_0) = \tilde{x}_0" /> であるとして、<InlineMath math="\varphi = \mathrm{id}_{\tilde{X}}" /> を示せば十分である。
                 </p>
                 <p>
-                    測地三角形の各辺は測地線であるため、辺上での測地曲率は常に <InlineMath math="\kappa_g = 0" /> である。したがって、境界に沿った測地曲率の積分項はゼロになる。
-                    局所版ガウス＝ボンネの定理の式にこれを代入し、外角 <InlineMath math="\theta_i = \pi - \text{内角}" /> の和を計算して整理することで、直ちにこの公式が得られる（詳細は次節 Example 7.2-1 で行う）。
+                    写像の一致集合 <InlineMath math="A = \{ \tilde{x} \in \tilde{X} \mid \varphi(\tilde{x}) = \tilde{x} \}" /> を考える。
+                    <InlineMath math="\tilde{X}" /> がハウスドルフ空間であれば <InlineMath math="A" /> は直ちに閉集合である（一般の被覆空間でも、被覆写像が局所同相であることから <InlineMath math="A" /> が閉であることが示せる）。
+                </p>
+                <p>
+                    次に <InlineMath math="A" /> が開集合であることを示す。<InlineMath math="\tilde{x} \in A" /> とし、<InlineMath math="x = p(\tilde{x})" /> の均等被覆近傍 <InlineMath math="U" /> をとる。<InlineMath math="\tilde{x}" /> を含むシートを <InlineMath math="V" /> とすると、<InlineMath math="p|_V : V \to U" /> は同相写像である。<InlineMath math="p \circ \varphi = p" /> であり、<InlineMath math="\varphi(\tilde{x}) = \tilde{x} \in V" /> であるから、連続性より <InlineMath math="\tilde{x}" /> のある近傍 <InlineMath math="W \subset V" /> では <InlineMath math="\varphi(W) \subset V" /> となる。
+                    <InlineMath math="W" /> 上で <InlineMath math="p \circ \varphi = p" /> であり、<InlineMath math="V" /> 上で <InlineMath math="p" /> は単射であるから、<InlineMath math="W" /> 上で <InlineMath math="\varphi = \mathrm{id}" /> とならざるを得ない。よって <InlineMath math="A" /> は開集合である。
+                </p>
+                <p>
+                    <InlineMath math="\tilde{X}" /> は連結であり、<InlineMath math="\tilde{x}_0 \in A" /> より <InlineMath math="A" /> は空ではない。したがって <InlineMath math="A = \tilde{X}" /> となり、<InlineMath math="\varphi = \mathrm{id}_{\tilde{X}}" /> が示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">正規被覆と被覆変換群</h2>
+
+            <p className="leading-relaxed">
+                被覆変換群が、ファイバー上のすべての点を移り変われるほど「豊か」である場合、その被覆を正規被覆と呼びます。
+            </p>
+
             <ContentBox
-                type="example"
-                title="Example 7.1-2 (球面の直角三角形)"
+                type="definition"
+                title="Definition 7.1-3 (正規被覆)"
             >
                 <p>
-                    地球儀の上で、次のような3点からなる三角形を考える。
+                    弧状連結かつ局所弧状連結な被覆空間 <InlineMath math="\tilde{X}" /> をもつ被覆写像 <InlineMath math="p : \tilde{X} \to X" /> が<strong>正規被覆（normal covering）</strong>（または Galois 被覆）であるとは、次の同値な条件のいずれか（したがってすべて）を満たすことをいう。
                 </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li>北極点</li>
-                    <li>赤道と本初子午線（経度0°）の交点</li>
-                    <li>赤道と東経90°の交点</li>
-                </ol>
-                <p className="mt-2">
-                    この3点を結ぶ線分（大円の弧）は、2本の子午線と1本の赤道の一部である。これらはすべて測地線であるから、これは測地三角形である。
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="p_*(\pi_1(\tilde{X}, \tilde{x}))" /> が <InlineMath math="\pi_1(X, p(\tilde{x}))" /> の<strong>正規部分群</strong>である。</li>
+                    <li>被覆変換群 <InlineMath math="\mathrm{Deck}(p)" /> が各ファイバー <InlineMath math="p^{-1}(x)" /> 上に<strong>推移的（transitive）</strong>に作用する。すなわち、ファイバー上の任意の2点 <InlineMath math="\tilde{x}_1, \tilde{x}_2" /> に対して、<InlineMath math="\varphi(\tilde{x}_1) = \tilde{x}_2" /> となる被覆変換 <InlineMath math="\varphi" /> が存在する。</li>
+                </ul>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                正規被覆の場合、被覆変換群と基本群の間に美しい同型関係が成立します。
+            </p>
+
+            <ContentBox
+                type="example"
+                title={<span>Example 7.1-2 (<InlineMath math="p : \mathbb{R} \to S^1" /> は正規被覆)</span>}
+            >
+                <p>
+                    先ほど Example 7.1-1 で見た指数写像 <InlineMath math="p : \mathbb{R} \to S^1" /> を考える。
+                    <InlineMath math="\tilde{X} = \mathbb{R}" /> は単連結なので <InlineMath math="\pi_1(\mathbb{R}) = \{e\}" /> であり、その像は自明群 <InlineMath math="\{0\}" /> である。
+                    <InlineMath math="\{0\}" /> は <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> の正規部分群（可換群の部分群は常に正規部分群）であるため、この被覆は正規被覆である。
                 </p>
                 <p>
-                    驚くべきことに、この三角形の3つの内角は<strong>すべて 90°（<InlineMath math="\pi/2" />）</strong>である。したがって、内角の和は
-                    <BlockMath math="A + B + C = \frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} = \frac{3\pi}{2}" />
-                    となり、<InlineMath math="\pi" />（180°）よりも <InlineMath math="\pi/2" /> だけ大きい。
-                </p>
-                <p>
-                    一方、この三角形は北半球（面積 <InlineMath math="2\pi r^2" />）をさらに経度90°分（4分の1）に切り取ったものであるから、その面積は <InlineMath math="\Delta = \frac{1}{4} \cdot 2\pi r^2 = \frac{\pi}{2} r^2" /> である。
-                    公式の右辺を計算すると、
-                    <BlockMath math="\pi + \frac{\Delta}{r^2} = \pi + \frac{\frac{\pi}{2}r^2}{r^2} = \pi + \frac{\pi}{2} = \frac{3\pi}{2}" />
-                    となり、確かに一致することが確認できる。
+                    また、正規被覆においては一般に
+                    <BlockMath math="\mathrm{Deck}(p) \cong \pi_1(X) / p_*(\pi_1(\tilde{X}))" />
+                    という同型が成り立つことが知られている。この例に当てはめると、
+                    <BlockMath math="\mathbb{Z} \cong \mathbb{Z} / \{0\}" />
+                    となり、Example 7.1-1 で求めた被覆変換群が <InlineMath math="\mathbb{Z}" /> であることと整合している。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>曲面の曲線の加速度を分解したときの、接平面方向への曲がり具合を測地曲率 <InlineMath math="\kappa_g" /> という。測地線は <InlineMath math="\kappa_g = 0" /> の曲線である。</li>
-                    <li>曲面上の測地三角形の内角の和は <InlineMath math="\pi" /> にはならず、そのズレ（角の余剰）は三角形内部のガウス曲率の積分 <InlineMath math="\iint K\,dA" /> に等しい。</li>
-                    <li>正の曲率を持つ球面では内角の和は <InlineMath math="\pi" /> より大きくなり、負の曲率を持つ鞍点型曲面では <InlineMath math="\pi" /> より小さくなる。</li>
+                    <li>被覆変換とは、被覆構造を保つ（<InlineMath math="p \circ \varphi = p" />）被覆空間上の自己同相写像のことである。</li>
+                    <li>被覆変換全体は群をなし、恒等写像以外の被覆変換は不動点を持たない（作用が自由である）。</li>
+                    <li>被覆変換がファイバー上で推移的に作用するような被覆を正規被覆と呼び、このとき被覆空間の基本群の像は底空間の基本群の正規部分群となる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -72,7 +72,7 @@ export default function PointAtInfinity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">整関数の無限遠での挙動</h2>
 
             <p>
-                リュービルの定理（§5.2）に関連して、整関数（全平面で正則な関数）の無限遠での性質には強い制約があります。
+                リウヴィルの定理（§5.2）に関連して、整関数（全平面で正則な関数）の無限遠での性質には強い制約があります。
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.3-1 (整関数の分類)">

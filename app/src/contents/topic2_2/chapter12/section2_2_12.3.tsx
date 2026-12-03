@@ -23,41 +23,29 @@ export default function Section2_2_12_3() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 12.3-1 (二重積分の極座標変換)">
-                <p>
-                    <InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> が、極座標 <InlineMath math="(r, \theta)" /> における領域 <InlineMath math="E" /> と1対1に対応しているとする。
-                    このとき、二重積分は次のように変換される：
-                </p>
-                <BlockMath math="\iint_D f(x, y) \, dx \, dy = \iint_E f(r \cos \theta, r \sin \theta) \, r \, dr \, d\theta" />
-                <p className="mt-2">
-                    すなわち、微小面積要素は <InlineMath math="dx \, dy = r \, dr \, d\theta" /> と変換される。
-                </p>
+                <p><InlineMath math="D \subset \mathbb{R}^2" /> が、極座標で <InlineMath math="E = \{(r,\theta) : \alpha \le \theta \le \beta,\ r_1(\theta) \le r \le r_2(\theta)\}" />（<InlineMath math="\beta - \alpha \le 2\pi" />、<InlineMath math="0 \le r_1 \le r_2" />、<InlineMath math="r_1, r_2" /> は連続）と表されるとする。このとき、<InlineMath math="D" /> 上の連続関数 <InlineMath math="f" /> に対して</p>
+                <BlockMath math="\iint_D f(x,y)\,dx\,dy = \iint_E f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta" />
+                <p className="mt-2">が成り立つ。すなわち、<InlineMath math="dx\,dy = r\,dr\,d\theta" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [ヤコビアンの導出]">
-                <p>
-                    変数変換 <InlineMath math="\mathbf{x} = \mathbf{x}(\mathbf{u})" /> （すなわち <InlineMath math="x = x(u, v), y = y(u, v)" />）における「面積の拡大率」は、その関数の偏微分で構成されるヤコビ行列 <InlineMath math="J" /> の行列式の絶対値 <InlineMath math="|\det J|" /> で与えられる（次節 Theorem 12.4-1 の2次元版）。
-                </p>
-                <p className="mt-2">
-                    極座標変換 <InlineMath math="x(r, \theta) = r \cos \theta, \ y(r, \theta) = r \sin \theta" /> におけるヤコビ式 <InlineMath math="\frac{\partial(x, y)}{\partial(r, \theta)}" /> を計算する。
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    \frac{\partial(x, y)}{\partial(r, \theta)} &= \det \begin{pmatrix} \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} \\ \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} \end{pmatrix} \\
-                                    &= \det \begin{pmatrix} \cos \theta & -r \sin \theta \\ \sin \theta & r \cos \theta \end{pmatrix} \\
-                                    &= (\cos \theta)(r \cos \theta) - (-r \sin \theta)(\sin \theta) \\
-                                    &= r \cos^2 \theta + r \sin^2 \theta \\
-                                    &= r (\cos^2 \theta + \sin^2 \theta) \\
-                                    &= r
-                                \end{aligned}" />
-                <p className="mt-2">
-                    積分における変数変換公式では、微小面積要素 <InlineMath math="dx \, dy" /> はヤコビアンの絶対値を掛けて変換される。極座標では定常的に <InlineMath math="r \ge 0" /> なので、絶対値はそのまま <InlineMath math="r" /> となる。
-                </p>
-                <BlockMath math="dx \, dy = \left| \frac{\partial(x, y)}{\partial(r, \theta)} \right| dr \, d\theta = r \, dr \, d\theta" />
-                <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                    （※幾何学的には、半径 <InlineMath math="r" /> の位置で角度が <InlineMath math="\Delta \theta" /> だけ開いた扇形の微小な弧の長さは <InlineMath math="r \Delta \theta" />、動径方向の厚みは <InlineMath math="\Delta r" /> であるため、微小面積はほぼ長方形とみなせて <InlineMath math="(r \Delta \theta) \times (\Delta r) = r \Delta r \Delta \theta" /> となることと一致する。）
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>極座標変換 <InlineMath math="\boldsymbol{f}(r,\theta) = (r\cos\theta, r\sin\theta)" /> は <InlineMath math="C^1" /> 級で、ヤコビ行列式は <InlineMath math="\det\begin{pmatrix}\cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta\end{pmatrix} = r" /> である。小さい <InlineMath math="\delta > 0" /> に対して、<InlineMath math="E_\delta = \{\alpha + \delta \le \theta \le \beta - \delta,\ \max(r_1(\theta), \delta) \le r \le r_2(\theta)\}" /> とおく。開集合 <InlineMath math="U = (0, \infty) \times \left(\alpha + \dfrac{\delta}{2},\ \beta - \dfrac{\delta}{2}\right)" /> は長さ <InlineMath math="2\pi" /> 未満の角度範囲を含むので、<InlineMath math="\boldsymbol{f}" /> は <InlineMath math="U" /> 上で単射で、ヤコビ行列式 <InlineMath math="r" /> は <InlineMath math="U" /> で <InlineMath math="0" /> にならない。<InlineMath math="E_\delta" /> は <InlineMath math="U" /> に含まれるコンパクト集合で、境界の面積は <InlineMath math="0" /> である。したがって、一般の変数変換公式（Theorem 12.4-1）より <InlineMath math="\displaystyle\iint_{\boldsymbol{f}(E_\delta)}f\,dA = \iint_{E_\delta}f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta" /> が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="\delta \to 0" /> とすると、<InlineMath math="f" /> と <InlineMath math="f(r\cos\theta, r\sin\theta)\,r" /> は有界であり、<InlineMath math="D \setminus \boldsymbol{f}(E_\delta)" /> および <InlineMath math="E \setminus E_\delta" /> の面積は <InlineMath math="0" /> に収束する（<InlineMath math="r = 0" /> の点と <InlineMath math="\theta = \alpha, \beta" /> の線分は面積 <InlineMath math="0" /> である）ので、両辺は <InlineMath math="\displaystyle\iint_D f\,dA" /> および <InlineMath math="\displaystyle\iint_E f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta" /> に収束する。<InlineMath math="E" /> の積分は、Proposition 12.2-1 により累次積分で計算できる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                極座標変換の公式を、円や半円の上の積分に適用します。
+            </p>
+
+            <ContentBox type="example" title="Example 12.3-1 (円板上の積分)">
+                <p><InlineMath math="\displaystyle\iint_{x^2+y^2\le a^2}(x^2 + y^2)\,dx\,dy = \int_0^{2\pi}\!\!\int_0^ar^2\cdot r\,dr\,d\theta = 2\pi\cdot\frac{a^4}{4} = \frac{\pi a^4}{2}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.3-2 (半円領域上の積分)">
+                <p><InlineMath math="D = \{x^2 + y^2 \le 1,\ y \ge 0\}" /> は <InlineMath math="0 \le \theta \le \pi" />、<InlineMath math="0 \le r \le 1" /> で表される。よって <InlineMath math="\displaystyle\iint_Dy\,dA = \int_0^\pi\!\!\int_0^1r\sin\theta\cdot r\,dr\,d\theta = \frac{1}{3}\int_0^\pi\sin\theta\,d\theta = \frac{2}{3}" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -69,46 +57,35 @@ export default function Section2_2_12_3() {
                 関数 <InlineMath math="e^{-x^2}" /> は初等関数のみで不定積分を書くことが「絶対に不可能」であることが数学的に証明されています。しかし、<InlineMath math="-\infty" /> から <InlineMath math="\infty" /> までの「定積分」の値は、二重積分を迂回することで正確に計算することができるのです。
             </p>
 
-            <ContentBox type="example" title="Example 12.3-1 (ガウス積分の導出)">
-                <p>
-                    次の定積分の値を求めよ。
-                </p>
-                <BlockMath math="I = \int_{-\infty}^{\infty} e^{-x^2} \, dx" />
+            <ContentBox type="theorem" title="Theorem 12.3-2 (ガウス積分)">
+                <BlockMath math="\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}" />
+            </ContentBox>
 
-                <p className="font-bold text-slate-700 dark:text-slate-300 mt-4">[解答]</p>
-                <p className="mt-2">
-                    積分値 <InlineMath math="I" /> の2乗、すなわち <InlineMath math="I^2" /> を考える。積分変数が異なっていても定積分の値は同じなので、<InlineMath math="I = \int_{-\infty}^{\infty} e^{-y^2} \, dy" /> とも書ける。両者を掛け合わせると：
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    I^2 &= \left( \int_{-\infty}^{\infty} e^{-x^2} \, dx \right) \left( \int_{-\infty}^{\infty} e^{-y^2} \, dy \right) \\
-                                    &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-x^2} e^{-y^2} \, dx \, dy \quad (\text{フビニの定理の逆}) \\
-                                    &= \iint_{\mathbb{R}^2} e^{-(x^2 + y^2)} \, dx \, dy
-                                \end{aligned}" />
-                <p className="mt-2">
-                    ここで、積分領域 <InlineMath math="\mathbb{R}^2" />（全平面）に対して極座標変換 <InlineMath math="x = r \cos \theta, y = r \sin \theta" /> を行う。<InlineMath math="x^2 + y^2 = r^2" /> であり、全平面は <InlineMath math="0 \le r < \infty" /> かつ <InlineMath math="0 \le \theta \le 2\pi" /> という長方形的な単純な領域 <InlineMath math="E" /> に変換される。
-                    面積要素は <InlineMath math="dx \, dy = r \, dr \, d\theta" /> となる。
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    I^2 &= \int_0^{2\pi} \int_0^{\infty} e^{-r^2} \, r \, dr \, d\theta \\
-                                    &= \left( \int_0^{2\pi} d\theta \right) \left( \int_0^{\infty} r e^{-r^2} \, dr \right)
-                                \end{aligned}" />
-                <p className="mt-2">
-                    このように、全平面を極座標に変換したことで積分が <InlineMath math="r" /> と <InlineMath math="\theta" /> で完全に分離された！
-                    第一項は単に <InlineMath math="[\theta]_0^{2\pi} = 2\pi" /> である。
-                    第二項は、<InlineMath math="-r^2" /> の微分が <InlineMath math="-2r" /> であることに着目すれば、直接積分できる。
-                </p>
-                <BlockMath math="\int_0^{\infty} r e^{-r^2} \, dr = \left[ -\frac{1}{2} e^{-r^2} \right]_0^{\infty} = 0 - \left( -\frac{1}{2} e^0 \right) = \frac{1}{2}" />
-                <p className="mt-2">
-                    したがって、
-                </p>
-                <BlockMath math="I^2 = 2\pi \times \frac{1}{2} = \pi" />
-                <p className="mt-2">
-                    <InlineMath math="e^{-x^2} > 0" /> よりその積分 <InlineMath math="I" /> も正であるから、両辺の平方根をとって
-                </p>
-                <BlockMath math="I = \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}" />
-                <p className="mt-2">
-                    という驚くべく美しい結果が得られる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="I_R = \displaystyle\int_0^Re^{-x^2}\,dx" /> とおく。正方形 <InlineMath math="Q_R = [0,R]^2" /> 上の <InlineMath math="e^{-(x^2+y^2)}" /> の積分は、フビニの定理（Theorem 12.2-1）より <InlineMath math="I_R^2" /> に等しい。<InlineMath math="D_R = \{x, y \ge 0,\ x^2 + y^2 \le R^2\}" />（四分円板）とおくと、<InlineMath math="D_R \subset Q_R \subset D_{\sqrt{2}R}" /> であり、被積分関数は正であるから</p>
+                <BlockMath math="\iint_{D_R}e^{-(x^2+y^2)}\,dA \le I_R^2 \le \iint_{D_{\sqrt{2}R}}e^{-(x^2+y^2)}\,dA" />
+                <p className="mt-2">である。極座標変換（Theorem 12.3-1）より、<InlineMath math="\displaystyle\iint_{D_R}e^{-(x^2+y^2)}\,dA = \int_0^{\pi/2}\!\!\int_0^Re^{-r^2}r\,dr\,d\theta = \frac{\pi}{4}\left(1 - e^{-R^2}\right)" /> であるから</p>
+                <BlockMath math="\frac{\pi}{4}\left(1 - e^{-R^2}\right) \le I_R^2 \le \frac{\pi}{4}\left(1 - e^{-2R^2}\right)" />
+                <p className="mt-2">を得る。<InlineMath math="R \to \infty" /> とすると両辺は <InlineMath math="\dfrac{\pi}{4}" /> に収束し、<InlineMath math="I_R" /> は単調増加で正であるから <InlineMath math="\displaystyle\int_0^\infty e^{-x^2}\,dx = \lim_{R\to\infty}I_R = \dfrac{\sqrt{\pi}}{2}" /> である。被積分関数は偶関数であるから、<InlineMath math="\displaystyle\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                ガウス積分の応用として、正規分布の密度関数に現れる積分を計算します。
+            </p>
+
+            <ContentBox type="example" title="Example 12.3-3 (ガウス積分の応用)">
+                <p><InlineMath math="a > 0" /> に対して、<InlineMath math="x = u/\sqrt{a}" /> と置換すると <InlineMath math="\displaystyle\int_{-\infty}^\infty e^{-ax^2}\,dx = \frac{1}{\sqrt{a}}\int_{-\infty}^\infty e^{-u^2}\,du = \sqrt{\frac{\pi}{a}}" /> である。<InlineMath math="a = \dfrac{1}{2}" /> とすると <InlineMath math="\displaystyle\int_{-\infty}^\infty e^{-x^2/2}\,dx = \sqrt{2\pi}" /> であるから、標準正規分布の密度 <InlineMath math="\dfrac{1}{\sqrt{2\pi}}e^{-x^2/2}" /> の全区間での積分は <InlineMath math="1" /> である。</p>
+            </ContentBox>
+
+            <p>
+                最後に、ガウス積分の意味を述べておきます。
+            </p>
+
+            <ContentBox type="remark" title="ガウス積分の位置づけ">
+                <p>ガウス積分は、フーリエ変換（3-4 フーリエ解析）や確率論（3-7 確率論I）で基本的な役割を果たします。<InlineMath math="e^{-x^2}" /> の不定積分は初等関数で表せませんが、定積分の値は、2次元に次元を上げて極座標変換を用いることで求められます。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -117,6 +94,7 @@ export default function Section2_2_12_3() {
                     <li>極座標変換 <InlineMath math="(r, \theta)" /> を行うと、微小面積要素はヤコビアン <InlineMath math="r" /> を掛けて <InlineMath math="dx \, dy = r \, dr \, d\theta" /> と変換される。</li>
                     <li>極座標変換は、円や扇形など原点対称な領域での積分や、<InlineMath math="x^2 + y^2" /> を含む関数の積分を劇的に簡単にする。</li>
                     <li>ガウス積分 <InlineMath math="\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}" /> は、二重積分と極座標変換を経由することで正確に求めることができる。</li>
+                    <li>ガウス積分は、二重積分と極座標変換を用いて <InlineMath math="\sqrt{\pi}" /> と求まる。</li>
                 </ul>
             </ContentBox>
 

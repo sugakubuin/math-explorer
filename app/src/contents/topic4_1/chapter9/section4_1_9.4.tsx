@@ -2,7 +2,7 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RieszFredholmTheory() {
+export default function RieszSchauderTheory() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
@@ -75,7 +75,7 @@ export default function RieszFredholmTheory() {
                 <BlockMath math="(I - A)^{-1} = I + A + A^2 + A^3 + \dots = \sum_{n=0}^\infty A^n" />
                 <p>
                     つまり <InlineMath math="K" /> のノルムが <InlineMath math="1" /> 未満ならば、常に単射かつ全射であり、解 <InlineMath math="u" /> は級数を用いて直接構成できます。<br />
-                    リース-フレドホルム理論が真価を発揮するのは、<b><InlineMath math="\|K\| \geq 1" /> であっても</b>この交代定理が保証されるという点にあります。
+                    リース＝シャウダー理論が真価を発揮するのは、<b><InlineMath math="\|K\| \geq 1" /> であっても</b>この交代定理が保証されるという点にあります。
                 </p>
             </ContentBox>
 
@@ -148,7 +148,7 @@ export default function RieszFredholmTheory() {
             </ContentBox>
 
             <p>
-                無限次元空間方程式論の金字塔とも言える、リース・フレドホルム系列の定理について整理します。
+                無限次元空間方程式論の金字塔とも言える、リース＝シャウダー理論について整理します。
             </p>
 
             <ContentBox type="note" title="§9.4 のまとめ">

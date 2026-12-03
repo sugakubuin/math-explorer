@@ -2,95 +2,89 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RoleOfZFAxioms() {
+export default function GeodesicCurvatureAndAngularDefect() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでは自然数を記述する算術（PA）を見てきましたが、現代数学のほぼすべての基礎となっているのは「集合論」です。19世紀末にカントールが創始した 2-4 素朴集合論 は、ラッセルのパラドックスなどの矛盾を引き起こしました。それを克服するために構築されたのが、ツェルメロとフレンケルによる「ZF公理系」です。
+                微分幾何学の金字塔である「ガウス＝ボンネの定理」へと向かう最後の準備として、曲面上の曲線が「どれくらい測地線からずれているか（接平面内でどれくらい曲がっているか）」を測る測地曲率と、それによって生じる三角形の内角の和のズレ（角の余剰）について学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ZF 公理系の構成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">測地曲率の定義</h2>
 
             <p className="leading-relaxed">
-                ZF集合論は、驚くべきことに「属する（<InlineMath math="\in" />）」というたった1つの2引数述語記号のみを持つ一階述語論理の言語で記述されます。
+                曲面上の曲線の加速度ベクトル <InlineMath math="\alpha''(s)" /> は、空間の曲線の曲率ベクトルに他なりません。これを、曲面にとっての「法線方向（外的な曲がり）」と「接平面方向（内的な曲がり）」に分解します。
             </p>
 
             <ContentBox
-                type="axiom"
-                title="Axiom 7.1-1 (ZF 公理系)"
+                type="definition"
+                title="Definition 7.1-1 (測地曲率)"
             >
                 <p>
-                    言語 <InlineMath math="\mathcal{L} = \{\in\}" /> における主要な公理は以下の通りである。（※見やすさのため、等号 <InlineMath math="=" /> や部分集合 <InlineMath math="\subseteq" /> などの略記を適宜用いる）
+                    曲面 <InlineMath math="S" /> 上の弧長パラメータ付き曲線 <InlineMath math="\alpha(s)" /> の加速度ベクトル <InlineMath math="\alpha''(s)" />（<InlineMath math="= T'(s)" />）を、接平面 <InlineMath math="T_p S" /> の成分と法線 <InlineMath math="\mathbf{N}" /> の成分に分解する。
+                    <BlockMath math="\alpha''(s) = \kappa_g(s) (\mathbf{N} \times T) + \kappa_n(s) \mathbf{N}" />
+                    （ここで <InlineMath math="T = \alpha'(s)" /> は単位接ベクトルである。）
                 </p>
-                <ol className="list-decimal list-inside space-y-3 mt-2">
-                    <li>
-                        <strong>(Z1) 外延性公理：</strong> <InlineMath math="\forall x\,\forall y\,(\forall z\,(z \in x \leftrightarrow z \in y) \to x = y)" />
-                        <br/><span className="text-sm text-gray-500">（全く同じ元を持つ集合は、同じ集合である）</span>
-                    </li>
-                    <li>
-                        <strong>(Z2) 空集合公理：</strong> <InlineMath math="\exists x\,\forall y\,(y \notin x)" />
-                        <br/><span className="text-sm text-gray-500">（元を一つも持たない集合が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z3) 対公理：</strong> <InlineMath math="\forall x\,\forall y\,\exists z\,\forall w\,(w \in z \leftrightarrow w = x \lor w = y)" />
-                        <br/><span className="text-sm text-gray-500">（任意の <InlineMath math="x, y" /> に対し、<InlineMath math="\{x, y\}" /> という集合が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z4) 和集合公理：</strong> <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow \exists w\,(z \in w \land w \in x))" />
-                        <br/><span className="text-sm text-gray-500">（任意の集合族 <InlineMath math="x" /> に対し、その和集合 <InlineMath math="\bigcup x" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z5) べき集合公理：</strong> <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow z \subseteq x)" />
-                        <br/><span className="text-sm text-gray-500">（任意の集合 <InlineMath math="x" /> に対し、その部分集合全体を集めたべき集合 <InlineMath math="\mathcal{P}(x)" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z6) 無限公理：</strong> <InlineMath math="\exists I\,(\emptyset \in I \land \forall x \in I\,(x \cup \{x\} \in I))" />
-                        <br/><span className="text-sm text-gray-500">（自然数の集合 <InlineMath math="\mathbb{N}" /> のモデルとなるような、無限に続く「帰納的集合」が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z7) 正則性公理：</strong> <InlineMath math="\forall x\,(x \neq \emptyset \to \exists y\,(y \in x \land y \cap x = \emptyset))" />
-                        <br/><span className="text-sm text-gray-500">（空でない集合は、自分自身と交わらない元を持つ。これにより <InlineMath math="x \in x" /> のような異常な集合を排除する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z8) 分出公理スキーマ：</strong> 任意の論理式 <InlineMath math="\varphi" /> に対して、<br/>
-                        <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow z \in x \land \varphi(z))" />
-                        <br/><span className="text-sm text-gray-500">（集合 <InlineMath math="x" /> の元の中で、条件 <InlineMath math="\varphi" /> を満たすものだけを集めた部分集合 <InlineMath math="\{z \in x \mid \varphi(z)\}" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z9) 置換公理スキーマ：</strong> 任意の関数的な論理式 <InlineMath math="\varphi(u, v)" /> に対して、集合 <InlineMath math="x" /> の「像」となる集合が存在する。
-                        <br/><span className="text-sm text-gray-500">（関数による集合の写し先もまた集合である）</span>
-                    </li>
-                </ol>
+                <p>
+                    このとき、法成分の係数 <InlineMath math="\kappa_n" /> は前章で学んだ法曲率である。
+                    一方、接成分の係数 <InlineMath math="\kappa_g(s)" /> を、曲線 <InlineMath math="\alpha" /> の<strong>測地曲率（geodesic curvature）</strong>という。
+                </p>
+                <p>
+                    測地曲率 <InlineMath math="\kappa_g" /> が至る所ゼロである（接平面方向に全く曲がらない）曲線こそが、まさに前章で定義した「測地線」に他ならない。
+                </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                測地曲率は、曲面上を歩くアリが「自分が今どれくらい右（または左）にハンドルを切っているか」を感じる量です。
+            </p>
+
             <ContentBox
-                type="remark"
-                title="公理の独立性と冗長性"
+                type="example"
+                title="Example 7.1-1 (球面上の緯線の測地曲率)"
             >
                 <p>
-                    これらの公理は「集合を構成するルール」のリストです。外延性は集合の「同一性」を定め、空集合・対・和集合・べき集合は小さな集合から大きな集合を「物理的に作る」方法を提供します。無限公理は数学に不可欠な「無限」の存在をただ一つ宣言し、正則性公理は宇宙が整然とした階層構造をなすことを保証します。
+                    半径 1 の球面上の緯線（<InlineMath math="u = u_0" /> 一定）を考える。
+                    この曲線の弧長パラメータは <InlineMath math="s = v \sin u_0" /> であり、曲線は <InlineMath math="\alpha(s) = (\sin u_0 \cos(s/\sin u_0), \sin u_0 \sin(s/\sin u_0), \cos u_0)" /> と書ける。
                 </p>
                 <p>
-                    実は、(Z8)の「分出公理」は(Z9)の「置換公理」から論理的に導出可能であり、公理系としては冗長です。
-                    ある集合 <InlineMath math="A" /> と条件 <InlineMath math="\varphi(x)" /> があるとき、「<InlineMath math="\varphi(x)" /> が真なら <InlineMath math="y=x" />、偽なら <InlineMath math="y=a" />（<InlineMath math="a" /> は <InlineMath math="\varphi" /> を満たす <InlineMath math="A" /> の元）」とする関数的論理式に置換公理を適用すれば、像として部分集合 <InlineMath math="\{x \in A \mid \varphi(x)\}" /> が得られるからです。
-                    しかし、分出公理は歴史的にも直感的にも「部分集合を切り出す」という極めて重要な操作であるため、独立した公理として列挙するのが一般的です。
+                    これを2回微分して <InlineMath math="\alpha''(s)" /> を求め、球面の法ベクトル <InlineMath math="\mathbf{N} = -\alpha(s)" /> および進行方向に直交する接ベクトル <InlineMath math="\mathbf{N} \times T" /> との内積をとることで分解すると、
+                    <BlockMath math="\kappa_g = \frac{\cos u_0}{\sin u_0} = \cot u_0" />
+                    となる。
+                </p>
+                <p>
+                    赤道（<InlineMath math="u_0 = \pi/2" />）では <InlineMath math="\kappa_g = \cot(\pi/2) = 0" /> となり、測地線であることが確認できる。
+                    一方、北極（<InlineMath math="u_0 \to 0" />）に近づくほど緯線の円は小さくなり、測地曲率 <InlineMath math="\kappa_g" /> は無限大に発散する。すなわち、極付近の緯線を歩くには「極めて急なカーブ」を曲がり続けなければならない。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">パラドックスの回避</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">角の余剰と測地三角形</h2>
 
             <p className="leading-relaxed">
-                素朴集合論の最大の弱点は「任意の条件 <InlineMath math="\varphi" /> を満たすものの集まりを自由に集合と認めてしまった」ことでした（包括原理）。ZF公理系は、これを「分出公理」に制限することでパラドックスを巧みに回避しています。
+                平面上の三角形の内角の和は常に <InlineMath math="\pi" />（180度）です。しかし、曲面上の「真っ直ぐな線（測地線）」で囲まれた三角形では、曲面の曲がり具合の影響を受けて内角の和が変化します。
             </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 7.1-2 (測地多角形)"
+            >
+                <p>
+                    曲面上の多角形で、そのすべての辺が測地線の弧からなるものを<strong>測地多角形（geodesic polygon）</strong>という。
+                    特に、3つの測地線分で囲まれた領域を<strong>測地三角形（geodesic triangle）</strong>という。
+                </p>
+            </ContentBox>
 
             <ContentBox
                 type="proposition"
-                title="Proposition 7.1-1 (ラッセルのパラドックスの回避)"
+                title="Proposition 7.1-1 (角の余剰)"
             >
                 <p>
-                    ZF公理系において、「すべての集合を含む集合（宇宙）」は存在しない。したがって、ラッセルのパラドックスを引き起こす「自分自身を含まない集合全体の集合」は構成できず、矛盾は生じない。
+                    半径 <InlineMath math="r" /> の球面（ガウス曲率 <InlineMath math="K = 1/r^2" />）上の測地三角形の内角を <InlineMath math="A, B, C" />、その面積を <InlineMath math="\Delta" /> とする。
+                    このとき、内角の和は次のような関係式を満たす。
+                    <BlockMath math="A + B + C = \pi + \frac{\Delta}{r^2} = \pi + \iint_\Delta K \,dA" />
+                </p>
+                <p>
+                    この <InlineMath math="\pi" /> からのはみ出し分 <InlineMath math="\iint K\,dA" /> を<strong>角の余剰（angular defect / excess）</strong>という。
                 </p>
             </ContentBox>
 
@@ -99,30 +93,50 @@ export default function RoleOfZFAxioms() {
                 title="Proof"
             >
                 <p>
-                    仮に「すべての集合を含む集合 <InlineMath math="V" />」が存在したと仮定する（<InlineMath math="\forall x\,(x \in V)" />）。
+                    この命題は、次節で証明する「局所版ガウス＝ボンネの定理」の特殊なケースとして導かれる。
                 </p>
                 <p>
-                    この <InlineMath math="V" /> に対して、分出公理（Z8）を適用し、条件 <InlineMath math="\varphi(x) \equiv x \notin x" /> を用いて部分集合 <InlineMath math="R" /> を作る。
-                    <BlockMath math="R = \{x \in V \mid x \notin x\}" />
-                </p>
-                <p>
-                    <InlineMath math="R" /> は構成より集合である。すると <InlineMath math="R \in V" /> は前提より真なので、<InlineMath math="R \in R" /> かどうかを問うことができる。
-                    定義より <InlineMath math="R \in R \iff R \notin R" /> となり、矛盾が生じる。
-                </p>
-                <p>
-                    素朴集合論ではこれが致命的な矛盾（理論の崩壊）であったが、ZF では「最初に仮定した『すべての集合を含む集合 <InlineMath math="V" /> が存在する』という仮定が誤りであった（背理法）」という単なる定理に変わる。
-                    つまり ZF は「<InlineMath math="V" /> のような大きすぎる集まり（真クラス）は集合として認めない」というルールによって、矛盾の発生を未然に防いでいるのである。
+                    測地三角形の各辺は測地線であるため、辺上での測地曲率は常に <InlineMath math="\kappa_g = 0" /> である。したがって、境界に沿った測地曲率の積分項はゼロになる。
+                    局所版ガウス＝ボンネの定理の式にこれを代入し、外角 <InlineMath math="\theta_i = \pi - \text{内角}" /> の和を計算して整理することで、直ちにこの公式が得られる（詳細は次節 Example 7.2-1 で行う）。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <ContentBox
+                type="example"
+                title="Example 7.1-2 (球面の直角三角形)"
+            >
+                <p>
+                    地球儀の上で、次のような3点からなる三角形を考える。
+                </p>
+                <ol className="list-decimal list-inside space-y-1 mt-2">
+                    <li>北極点</li>
+                    <li>赤道と本初子午線（経度0°）の交点</li>
+                    <li>赤道と東経90°の交点</li>
+                </ol>
+                <p className="mt-2">
+                    この3点を結ぶ線分（大円の弧）は、2本の子午線と1本の赤道の一部である。これらはすべて測地線であるから、これは測地三角形である。
+                </p>
+                <p>
+                    驚くべきことに、この三角形の3つの内角は<strong>すべて 90°（<InlineMath math="\pi/2" />）</strong>である。したがって、内角の和は
+                    <BlockMath math="A + B + C = \frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{2} = \frac{3\pi}{2}" />
+                    となり、<InlineMath math="\pi" />（180°）よりも <InlineMath math="\pi/2" /> だけ大きい。
+                </p>
+                <p>
+                    一方、この三角形は北半球（面積 <InlineMath math="2\pi r^2" />）をさらに経度90°分（4分の1）に切り取ったものであるから、その面積は <InlineMath math="\Delta = \frac{1}{4} \cdot 2\pi r^2 = \frac{\pi}{2} r^2" /> である。
+                    公式の右辺を計算すると、
+                    <BlockMath math="\pi + \frac{\Delta}{r^2} = \pi + \frac{\frac{\pi}{2}r^2}{r^2} = \pi + \frac{\pi}{2} = \frac{3\pi}{2}" />
+                    となり、確かに一致することが確認できる。
+                </p>
+            </ContentBox>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>ZF公理系</strong>は、ただ1つの記号 <InlineMath math="\in" /> を用いて集合の構成ルールを厳密に定めた一階述語論理の理論である。</li>
-                    <li>素朴集合論の無制限な集合構成を禁止し、<strong>分出公理</strong>（既存の集合から部分集合を切り出す）に制限することで、ラッセルのパラドックスを回避している。</li>
-                    <li>「すべての集合の集合」などは ZF では集合（対象領域の元）としては存在せず、真クラスとして扱われる。</li>
+                    <li>曲面の曲線の加速度を分解したときの、接平面方向への曲がり具合を測地曲率 <InlineMath math="\kappa_g" /> という。測地線は <InlineMath math="\kappa_g = 0" /> の曲線である。</li>
+                    <li>曲面上の測地三角形の内角の和は <InlineMath math="\pi" /> にはならず、そのズレ（角の余剰）は三角形内部のガウス曲率の積分 <InlineMath math="\iint K\,dA" /> に等しい。</li>
+                    <li>正の曲率を持つ球面では内角の和は <InlineMath math="\pi" /> より大きくなり、負の曲率を持つ鞍点型曲面では <InlineMath math="\pi" /> より小さくなる。</li>
                 </ul>
             </ContentBox>
         </section>

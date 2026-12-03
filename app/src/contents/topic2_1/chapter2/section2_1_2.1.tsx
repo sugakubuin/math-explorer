@@ -24,20 +24,29 @@ export default function LinearIndependenceAndDependence() {
 
             <ContentBox type="definition" title="Definition 2.1-1 （線形独立・線形従属）">
                 <p>
-                    ベクトル空間 <InlineMath math="V" /> のいくつかのベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n" /> について、以下の関係式（<strong>自明な関係</strong>と呼びます）を考えます。
+                    ベクトル空間 <InlineMath math="V" /> のいくつかのベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n" /> について、以下の関係式（<b>自明な関係</b>と呼ぶ）を考える。
                 </p>
                 <BlockMath math="c_1 \boldsymbol{v}_1 + c_2 \boldsymbol{v}_2 + \dots + c_n \boldsymbol{v}_n = \boldsymbol{0}" />
                 <ul className="list-disc pl-5 mt-2 space-y-2">
                     <li>
-                        <strong>線形独立 (Linearly Independent)：</strong><br />
-                        上の式が成り立つようなスカラーの組が <InlineMath math="c_1 = c_2 = \dots = c_n = 0" /> の<strong>ただ1通りしかない（自明な解しかもたない）</strong>とき、これらは線形独立（または一次独立）であるという。
+                        <b>線形独立 (Linearly Independent)：</b><br />
+                        上の式が成り立つようなスカラーの組が <InlineMath math="c_1 = c_2 = \dots = c_n = 0" /> の<b>ただ1通りしかない（自明な解しかもたない）</b>とき、これらは線形独立（または一次独立）であるという。
                     </li>
                     <li>
-                        <strong>線形従属 (Linearly Dependent)：</strong><br />
-                        線形独立でないとき、すなわち <InlineMath math="c_1, \dots, c_n" /> の中に<strong>少なくとも1つは <InlineMath math="0" /> でないものが存在して</strong>上の式が成り立つとき、これらは線形従属（または一次従属）であるという。
+                        <b>線形従属 (Linearly Dependent)：</b><br />
+                        線形独立でないとき、すなわち <InlineMath math="c_1, \dots, c_n" /> の中に<b>少なくとも1つは <InlineMath math="0" /> でないものが存在して</b>上の式が成り立つとき、これらは線形従属（または一次従属）であるという。
                     </li>
                 </ul>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-1 （線形独立・線形従属の例）">
+                <p><InlineMath math="\mathbb{R}^2" /> の <InlineMath math="(1,0),(0,1)" /> では、<InlineMath math="c_1(1,0)+c_2(0,1)=(c_1,c_2)=(0,0)" /> から <InlineMath math="c_1=c_2=0" /> となるので線形独立である。一方 <InlineMath math="(1,2),(2,4)" /> では <InlineMath math="2(1,2)-1\cdot(2,4)=(0,0)" /> と自明でない関係式があるので線形従属である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                定義式にある「自明でない関係式が存在するか」という条件が何を意味しているのか、別の角度から捉え直しておきます。
+            </p>
+
 
             <ContentBox type="remark" title="定義の意味（他で代用できるか？）">
                 <p>
@@ -48,6 +57,23 @@ export default function LinearIndependenceAndDependence() {
                     のように、<InlineMath math="\boldsymbol{v}_1" /> を他のベクトルの線形結合で表すことができます。
                     つまり「<strong>どれか1つでも他のベクトルで表現（代用）できるなら線形従属、どのベクトルも他からは作り出せないなら線形独立</strong>」ということです。
                 </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                定義の理解を深めるために、いくつかの空間で実際に判定してみましょう。
+            </p>
+
+
+            <ContentBox type="example" title={<span>Example 2.1-2 （<InlineMath math="\mathbb{R}^3" /> の3ベクトルの判定）</span>}>
+                <p><InlineMath math="(1,0,0),(0,1,0),(1,1,0)" /> について <InlineMath math="1\cdot(1,0,0)+1\cdot(0,1,0)+(-1)\cdot(1,1,0)=(0,0,0)" /> が成り立ち、係数 <InlineMath math="(1,1,-1)" /> は自明でないので線形従属である。一方、標準基底 <InlineMath math="\boldsymbol{e}_1,\boldsymbol{e}_2,\boldsymbol{e}_3" /> では <InlineMath math="c_1\boldsymbol{e}_1+c_2\boldsymbol{e}_2+c_3\boldsymbol{e}_3=(c_1,c_2,c_3)=(0,0,0)" /> から成分比較により <InlineMath math="c_1=c_2=c_3=0" /> となり、線形独立である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-3 （多項式空間での判定）">
+                <p>多項式空間 <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> で <InlineMath math="1,x,x^2" /> が線形独立であることを確かめる。<InlineMath math="c_0+c_1x+c_2x^2=0" /> が <InlineMath math="x" /> の恒等式として成り立つとすると、<InlineMath math="x=0" /> で <InlineMath math="c_0=0" />、<InlineMath math="x=1" /> で <InlineMath math="c_1+c_2=0" />、<InlineMath math="x=-1" /> で <InlineMath math="-c_1+c_2=0" /> を得る。後の2式から <InlineMath math="c_1=c_2=0" /> となり、すべての係数が <InlineMath math="0" /> であるから線形独立である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-4 （関数空間での判定）">
+                <p>関数空間 <InlineMath math="C(\mathbb{R})" /> で <InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> が線形独立であることを確かめる。<InlineMath math="c_1\sin x+c_2\cos x=0" /> がすべての <InlineMath math="x" /> で成り立つとする。<InlineMath math="x=0" /> を代入すると <InlineMath math="c_2=0" />、<InlineMath math="x=\pi/2" /> を代入すると <InlineMath math="c_1=0" /> を得る。よって線形独立である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -81,6 +107,10 @@ export default function LinearIndependenceAndDependence() {
                 </ul>
             </div>
 
+
+            <ContentBox type="example" title={<span>Example 2.1-5 （<InlineMath math="\mathbb{R}^2" /> での確認）</span>}>
+                <p><InlineMath math="(1,2)" /> と <InlineMath math="(2,4)" /> は <InlineMath math="(2,4)=2(1,2)" /> より一方が他方の定数倍であり、同一直線上にあるので線形従属である。一方 <InlineMath math="(1,2)" /> と <InlineMath math="(3,1)" /> は、これらを並べた行列の行列式が <InlineMath math="1\cdot 1-2\cdot 3=-5\neq 0" /> であるから平行でなく、線形独立である。</p>
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -93,6 +123,11 @@ export default function LinearIndependenceAndDependence() {
                     ベクトル空間 <InlineMath math="V" /> のベクトルの集合 <InlineMath math="S = \{\boldsymbol{v}_1, \dots, \boldsymbol{v}_n\}" /> が<strong>零ベクトル <InlineMath math="\boldsymbol{0}" /> を含むならば</strong>、<InlineMath math="S" /> は必ず線形従属である。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                零ベクトルは何倍しても零ベクトルのままなので、どんな係数をつけても線形関係式の成立を妨げません。この事実を定義に従って確認します。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -110,6 +145,36 @@ export default function LinearIndependenceAndDependence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                線形従属であることは、「ある1本が残りの線形結合で書ける」という、より直観的な形に言い換えられます。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 2.1-2 （線形従属の特徴づけ）">
+                <p><InlineMath math="\boldsymbol{v}_1,\dots,\boldsymbol{v}_n" /> が線形従属であるための必要十分条件は、あるベクトル <InlineMath math="\boldsymbol{v}_i" /> が残りのベクトルの線形結合で表せることである。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                「線形従属ならば1本が残りで書ける」と「その逆」の2方向を、順に示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>（<InlineMath math="\Rightarrow" />）自明でない線形関係式 <InlineMath math="c_1\boldsymbol{v}_1+\dots+c_n\boldsymbol{v}_n=\boldsymbol{0}" /> をとり、<InlineMath math="c_i\neq 0" /> となる <InlineMath math="i" /> を1つ選ぶ。この式を <InlineMath math="\boldsymbol{v}_i" /> について解くと <InlineMath math="\boldsymbol{v}_i=-\sum_{j\neq i}(c_j/c_i)\boldsymbol{v}_j" /> を得る。（<InlineMath math="\Leftarrow" />）<InlineMath math="\boldsymbol{v}_i=\sum_{j\neq i}a_j\boldsymbol{v}_j" /> と表せるなら、移項して <InlineMath math="\boldsymbol{v}_i" /> の係数が <InlineMath math="1\neq 0" /> の線形関係式 <InlineMath math="\sum_{j\neq i}a_j\boldsymbol{v}_j-\boldsymbol{v}_i=\boldsymbol{0}" /> を得る。これは自明でない線形関係であり、線形従属である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この特徴づけを使って、具体的なベクトルの組から従属関係を見つけてみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 2.1-6 （線形結合で表せる例）">
+                <p><InlineMath math="\boldsymbol{v}_1=(1,0,1)" />、<InlineMath math="\boldsymbol{v}_2=(0,1,1)" />、<InlineMath math="\boldsymbol{v}_3=(1,2,3)" /> について、<InlineMath math="\boldsymbol{v}_1+2\boldsymbol{v}_2=(1,0,1)+(0,2,2)=(1,2,3)=\boldsymbol{v}_3" /> が成り立つ。<InlineMath math="\boldsymbol{v}_3" /> が他の2つの線形結合で表されるので、Proposition 2.1-2 により線形従属である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
@@ -118,6 +183,7 @@ export default function LinearIndependenceAndDependence() {
                     <li><InlineMath math="c_1\boldsymbol{v}_1 + \dots + c_n\boldsymbol{v}_n = \boldsymbol{0}" /> となるのが <InlineMath math="c_1 = \dots = c_n = 0" /> のみであるとき、<strong>線形独立</strong>という（Definition 2.1-1）。</li>
                     <li>上の式が <InlineMath math="0" /> 以外のスカラーを含んで成り立つとき、<strong>線形従属</strong>といい、これは「どれかのベクトルが他で代用できる（無駄がある）」状態である（Remark）。</li>
                     <li>零ベクトルを含むベクトルの組は、常に線形従属になる（Proposition 2.1-1）。</li>
+                    <li>線形従属であることは、あるベクトルが他のベクトルの線形結合で表せることと同値である（Proposition 2.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -44,7 +44,7 @@ export default function Section2_2_7_2() {
                 また、<InlineMath math="\nabla g(\mathbf{a}) \neq \mathbf{0}" /> という制約の正則性条件（満たされない場合は定理が成立しないことがある）が重要です。この条件は、制約集合 <InlineMath math="S" /> が点 <InlineMath math="\mathbf{a}" /> の近傍で「尖点を持たない滑らかな超曲面」になることを保証しており、これにより曲面上の任意の接ベクトル方向に動くことができるようになります。
             </p>
 
-            <ContentBox type="proof" title="Proof (陰関数定理によるアプローチ)">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     制約条件 <InlineMath math="g(\mathbf{a}) = 0" /> の正則性条件 <InlineMath math="\nabla g(\mathbf{a}) \neq \mathbf{0}" /> より、一般性を失わず、点 <InlineMath math="\mathbf{a}" /> で <InlineMath math="\frac{\partial g}{\partial x_n}(\mathbf{a}) \neq 0" /> であると仮定する。
                 </p>
@@ -98,6 +98,18 @@ export default function Section2_2_7_2() {
             </ContentBox>
 
             <p>
+                定理を実際の問題に適用します。ここでは、前節で媒介変数表示を使って解いた円周上の問題を、ラグランジュ条件で解き直します。
+            </p>
+
+            <ContentBox type="example" title="Example 7.2-1 (円周上の1次関数の最大・最小)">
+                <p><InlineMath math="g(x,y) = x^2 + y^2 - 1" /> の下で <InlineMath math="f(x,y) = x + y" /> の極値を求める。<InlineMath math="\nabla g = (2x, 2y) \neq \boldsymbol{0}" />（円周上では <InlineMath math="x, y" /> が同時に <InlineMath math="0" /> にならない）から、すべての点が正則である。<InlineMath math="\nabla f = \lambda\nabla g" /> より <InlineMath math="1 = 2\lambda x" />、<InlineMath math="1 = 2\lambda y" /> であり、<InlineMath math="x = y = \dfrac{1}{2\lambda}" /> を得る。<InlineMath math="x^2 + y^2 = 1" /> に代入して <InlineMath math="x = y = \pm\dfrac{1}{\sqrt{2}}" /> であり、<InlineMath math="f" /> の値は <InlineMath math="\pm\sqrt{2}" /> となる。円周は有界閉集合であるから最大値と最小値が存在し、最大値は <InlineMath math="\sqrt{2}" />、最小値は <InlineMath math="-\sqrt{2}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.2-2 (正則性の仮定が必要な例)">
+                <p><InlineMath math="g(x,y) = x^2 - y^3" />（尖点をもつ曲線 <InlineMath math="S = \{g = 0\}" />）の上で <InlineMath math="f(x,y) = y" /> を最小化する。<InlineMath math="S" /> 上では <InlineMath math="y^3 = x^2 \geq 0" /> より <InlineMath math="y \geq 0" /> で、最小値は原点の <InlineMath math="0" /> である。しかし原点では <InlineMath math="\nabla g(0,0) = (0, 0) = \boldsymbol{0}" /> であり、<InlineMath math="\nabla f = (0, 1) = \lambda\nabla g" /> をみたす <InlineMath math="\lambda" /> は存在しない。これは、定理の仮定 <InlineMath math="\nabla g(\boldsymbol{a}) \neq \boldsymbol{0}" /> が省けないことを示している。</p>
+            </ContentBox>
+
+            <p>
                 定理の条件である方程式 <InlineMath math="\nabla f(\mathbf{a}) = \lambda \nabla g(\mathbf{a})" /> は、制約条件の式 <InlineMath math="g(\mathbf{a}) = 0" /> と合わせると、未知数 <InlineMath math="(a_1, \dots, a_n, \lambda)" /> の <InlineMath math="n+1" /> 個に関する連立方程式となります（勾配の成分が <InlineMath math="n" /> 個、制約条件が1個）。この連立方程式を解くことで、極値の候補点（停留点）を見つけ出すことができます。
             </p>
 
@@ -120,12 +132,16 @@ export default function Section2_2_7_2() {
                 </p>
                 <BlockMath math="L(\mathbf{x}, \lambda) = f(\mathbf{x}) - \lambda g(\mathbf{x})" />
                 <p>
-                    この関数 <InlineMath math="L" /> を、この最適化問題の<strong>ラグランジュ関数</strong>（Lagrangian function）または<strong>ラグランジアン</strong>と呼ぶ。
+                    この関数 <InlineMath math="L" /> を、この最適化問題の<b>ラグランジュ関数</b>（Lagrangian function）または<b>ラグランジアン</b>と呼ぶ。
                 </p>
                 <br />
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                    （注：符号は本質的ではなく、<InlineMath math="L = f + \lambda g" /> と定義する流儀もあります。どちらでも同じ停留点が得られます。）
+                    （注：符号は本質的ではなく、<InlineMath math="L = f + \lambda g" /> と定義する流儀もある。どちらでも同じ停留点が得られる。）
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.2-3 (ラグランジアンによる定式化)">
+                <p><InlineMath math="f(x,y) = xy" />、<InlineMath math="g(x,y) = x + y - 2" /> に対して <InlineMath math="L = xy - \lambda(x + y - 2)" /> とおく。<InlineMath math="\dfrac{\partial L}{\partial x} = y - \lambda = 0" />、<InlineMath math="\dfrac{\partial L}{\partial y} = x - \lambda = 0" />、<InlineMath math="\dfrac{\partial L}{\partial \lambda} = -(x + y - 2) = 0" /> を解くと <InlineMath math="x = y = \lambda = 1" /> となり、Example 7.1-1 と同じ点が得られる。</p>
             </ContentBox>
 
             <p>
@@ -138,9 +154,17 @@ export default function Section2_2_7_2() {
 \end{aligned}" />
             <p>
                 となります。上段の <InlineMath math="n" /> 個の式は <InlineMath math="\nabla f = \lambda \nabla g" /> と一致し、下段の式は制約条件 <InlineMath math="g = 0" /> そのものです。
-                このように、ラグランジアンの勾配が <InlineMath math="\mathbf{0}" /> になる点を求める手続きだけで、自然と定理 7.2-1 の必要条件がすべて導出されるように構成されています。
+                このように、ラグランジアンの勾配が <InlineMath math="\mathbf{0}" /> になる点を求める手続きだけで、自然とTheorem 7.2-1 の必要条件がすべて導出されるように構成されています。
             </p>
 
+
+            <p>
+                最後に、ラグランジュ乗数 <InlineMath math="\lambda" /> の意味について補足しておきます。
+            </p>
+
+            <ContentBox type="remark" title="ラグランジュ乗数の意味">
+                <p>乗数 <InlineMath math="\lambda" /> は、単に方程式を解くための補助的な数ではなく、制約を <InlineMath math="g = c" /> と少し緩めたときの最適値の変化率（感度）を表します。たとえば Example 7.2-3 では <InlineMath math="\lambda = 1" /> であり、制約 <InlineMath math="x + y = 2" /> を <InlineMath math="x + y = 2 + \varepsilon" /> に緩めると最大値は約 <InlineMath math="\varepsilon" /> だけ増えます（実際、最大値は <InlineMath math="\left(1 + \frac{\varepsilon}{2}\right)^2" /> です）。この解釈は経済学における「潜在価格」の概念に対応し、最適化の理論でより一般的に扱われます。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -148,6 +172,7 @@ export default function Section2_2_7_2() {
                     <li>この定理は、陰関数定理によって制約条件を局所的に消去し、無制約問題に帰着させることで証明される。</li>
                     <li>ラグランジュ関数 <InlineMath math="L(\mathbf{x}, \lambda) = f(\mathbf{x}) - \lambda g(\mathbf{x})" /> を定義し、<InlineMath math="\nabla L = \mathbf{0}" /> を解くことは、ラグランジュの未定乗数法の条件式を求めることと同値である。</li>
                     <li>この公式は極値の「必要条件」であり、求まった停留点が実際に最大値・最小値であるかは、二次条件（ヘッセ行列にあたる概念）や関数の性質から別途確認する必要がある。</li>
+                    <li>ラグランジュ乗数 <InlineMath math="\lambda" /> は、制約を緩めたときの最適値の変化率として解釈できる。</li>
                 </ul>
             </ContentBox>
         </section>

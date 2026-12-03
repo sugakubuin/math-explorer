@@ -15,25 +15,35 @@ export default function KernelAndImage() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">核（Ker）と像（Im）の定義</h2>
 
+            <p className="leading-relaxed">
+                線形写像によって零ベクトルへ移されるベクトルは、写像によって「つぶれてしまう」部分を表しています。まず、そのつぶれるベクトルの集まりに名前をつけます。
+            </p>
+
             <ContentBox type="definition" title="Definition 3.2-1 （核 / Kernel）">
                 <p>
-                    線形写像 <InlineMath math="f: V \to W" /> に対して、<InlineMath math="W" /> の零ベクトル <InlineMath math="\boldsymbol{0}_W" /> に移されるような <InlineMath math="V" /> の要素全体の集合を <InlineMath math="f" /> の<strong>核</strong>（またはカーネル）と呼び、<InlineMath math="\ker f" /> や <InlineMath math="\mathrm{Ker}(f)" /> で表す。
+                    線形写像 <InlineMath math="f: V \to W" /> に対して、<InlineMath math="W" /> の零ベクトル <InlineMath math="\boldsymbol{0}_W" /> に移されるような <InlineMath math="V" /> の要素全体の集合を <InlineMath math="f" /> の<b>核</b>（またはカーネル）と呼び、<InlineMath math="\ker f" /> や <InlineMath math="\mathrm{Ker}(f)" /> で表す。
                 </p>
                 <BlockMath math="\ker f = \{ \boldsymbol{v} \in V \mid f(\boldsymbol{v}) = \boldsymbol{0}_W \}" />
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.2-1 （核の例）">
+                <p>線形写像 <InlineMath math="f:\mathbb{R}^2\to\mathbb{R}" />、<InlineMath math="f(x,y)=x-y" /> の核は <InlineMath math="\{(x,y)\mid x-y=0\}=\{(t,t)\mid t\in\mathbb{R}\}" /> であり、<InlineMath math="\mathbb{R}^2" /> の直線 <InlineMath math="y=x" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                核が「つぶれてしまうもの」を表していたのに対し、今度は「実際に行き着く先」に注目します。
+            </p>
+
+
             <ContentBox type="definition" title="Definition 3.2-2 （像 / Image）">
                 <p>
-                    線形写像 <InlineMath math="f: V \to W" /> によって、<InlineMath math="V" /> の元が実際に移る先となる <InlineMath math="W" /> の要素全体の集合を <InlineMath math="f" /> の<strong>像</strong>（またはイメージ）と呼び、<InlineMath math="\mathrm{Im}\, f" /> または <InlineMath math="\mathrm{Im}(f)" /> で表す。（値域と同義である）
+                    線形写像 <InlineMath math="f: V \to W" /> によって、<InlineMath math="V" /> の元が実際に移る先となる <InlineMath math="W" /> の要素全体の集合を <InlineMath math="f" /> の<b>像</b>（またはイメージ）と呼び、<InlineMath math="\mathrm{Im}\, f" /> または <InlineMath math="\mathrm{Im}(f)" /> で表す。（値域と同義である）
                 </p>
                 <BlockMath math="\mathrm{Im}\, f = \{ f(\boldsymbol{v}) \in W \mid \boldsymbol{v} \in V \}" />
             </ContentBox>
 
-            <p>
-                これらの定義を理解するために、具体例を確認しましょう。
-            </p>
 
-            <ContentBox type="example" title="Example 3.2-1">
+            <ContentBox type="example" title="Example 3.2-2">
                 <p>
                     線形写像 <InlineMath math="f: \mathbb{R}^3 \to \mathbb{R}^2" /> を次のように定義する。
                 </p>
@@ -48,8 +58,12 @@ export default function KernelAndImage() {
                 </p>
                 <BlockMath math="\mathrm{Im}\, f = \mathbb{R}^2" />
                 <p>
-                    となり、この写像は全射であることがわかる。
+                    となり、この写像は全射であることが示される。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.2-3 （微分作用素の核と像）">
+                <p><InlineMath math="D:\mathbb{R}[x]_{\leq 2}\to\mathbb{R}[x]_{\leq 2}" />、<InlineMath math="D(p)=p'" /> について、<InlineMath math="p=a+bx+cx^2" /> のとき <InlineMath math="D(p)=b+2cx" /> である。<InlineMath math="D(p)=0" /> となるのは <InlineMath math="b=c=0" /> のときであり、<InlineMath math="\ker D" /> は定数関数全体 <InlineMath math="\{a\}" /> である。また像は <InlineMath math="\{b+2cx\}=\mathbb{R}[x]_{\leq 1}" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -67,6 +81,11 @@ export default function KernelAndImage() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                核が部分空間であることを、Theorem 1.3-1 の3条件で確認します。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
                 <p>
                     部分空間の3条件を満たすことを確認する。
@@ -74,7 +93,7 @@ export default function KernelAndImage() {
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
                     <li>
                         <strong>零ベクトルを含む：</strong><br />
-                        前節の性質により <InlineMath math="f(\boldsymbol{0}_V) = \boldsymbol{0}_W" /> であるため、<InlineMath math="\boldsymbol{0}_V \in \ker f" />。
+                        Proposition 3.1-1 により <InlineMath math="f(\boldsymbol{0}_V) = \boldsymbol{0}_W" /> であるため、<InlineMath math="\boldsymbol{0}_V \in \ker f" />。
                     </li>
                     <li>
                         <strong>和について閉じている：</strong><br />
@@ -93,11 +112,21 @@ export default function KernelAndImage() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                像についても、同様の主張が成り立ちます。
+            </p>
+
+
             <ContentBox type="proposition" title="Proposition 3.2-2 （像は部分空間）">
                 <p>
                     線形写像 <InlineMath math="f: V \to W" /> の像 <InlineMath math="\mathrm{Im}\, f" /> は、値域 <InlineMath math="W" /> の部分空間である。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                像についても、核と同じ方針で3条件を確かめます。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -124,6 +153,36 @@ export default function KernelAndImage() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                像を具体的に求めるには、基底の像がどのように像を生成するかを知っておくと便利です。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 3.2-3 （像の生成系）">
+                <p><InlineMath math="V" /> の基底を <InlineMath math="\boldsymbol{v}_1,\dots,\boldsymbol{v}_n" /> とすると、<InlineMath math="\mathrm{Im}\,f=\mathrm{Span}\{f(\boldsymbol{v}_1),\dots,f(\boldsymbol{v}_n)\}" /> である。特に行列 <InlineMath math="A" /> による写像の像は、<InlineMath math="A" /> の列ベクトルのスパンに等しい。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                任意のベクトルを基底で展開し、線形性を使うだけで示せます。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>任意の <InlineMath math="\boldsymbol{v}=\sum c_i\boldsymbol{v}_i" /> に対し <InlineMath math="f(\boldsymbol{v})=\sum c_if(\boldsymbol{v}_i)" /> であるから、像の元は <InlineMath math="f(\boldsymbol{v}_i)" /> の線形結合である。逆に <InlineMath math="f(\boldsymbol{v}_i)" /> の線形結合は <InlineMath math="f" /> の線形性により <InlineMath math="f(\sum c_i\boldsymbol{v}_i)" /> の形に書け、像に属する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この性質を使って、具体的な写像の像を求めてみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 3.2-4 （像の計算）">
+                <p>Example 3.2-2 の <InlineMath math="f(x,y,z)=(x+y,\,y+z)" /> について、<InlineMath math="f(\boldsymbol{e}_1)=(1,0)" />、<InlineMath math="f(\boldsymbol{e}_2)=(1,1)" />、<InlineMath math="f(\boldsymbol{e}_3)=(0,1)" /> である。<InlineMath math="(1,0)" /> と <InlineMath math="(0,1)" /> は <InlineMath math="\mathbb{R}^2" /> の基底であるから、<InlineMath math="\mathrm{Im}\,f=\mathbb{R}^2" /> となる。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">単射・全射との関係</h2>
@@ -139,12 +198,17 @@ export default function KernelAndImage() {
                 </ul>
             </div>
 
-            <ContentBox type="proposition" title="Proposition 3.2-3 （単射の判定条件）">
+            <ContentBox type="proposition" title="Proposition 3.2-4 （単射の判定条件）">
                 <p>
                     線形写像 <InlineMath math="f: V \to W" /> が<strong>単射</strong>（<InlineMath math="f(x)=f(y)" /> ならば必ず <InlineMath math="x=y" /> となる）であるための必要十分条件は、その核が零ベクトルのみからなることである。すなわち、
                 </p>
                 <BlockMath math="f \ \text{は単射} \iff \ker f = \{\boldsymbol{0}_V\}" />
             </ContentBox>
+
+            <p className="leading-relaxed">
+                単射性の判定が、核を調べるだけで済む理由を示します。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p className="font-bold"><InlineMath math="\Rightarrow" /> (単射ならば <InlineMath math="\ker f = \{\boldsymbol{0}_V\}" />) の証明：</p>
@@ -173,26 +237,11 @@ export default function KernelAndImage() {
             </ContentBox>
 
             <p>
-                Proposition 3.2-3 を用いると、方程式を解くことなく核の次元や構成要素を見るだけで単射性が判定できます。
+                Proposition 3.2-4 を用いると、方程式を解くことなく核の次元や構成要素を見るだけで単射性が判定できます。
             </p>
 
-            <ContentBox type="example" title="Example 3.2-2">
-                <p>
-                    再び Example 3.2-1 の写像 <InlineMath math="f: \mathbb{R}^3 \to \mathbb{R}^2" /> を考える。
-                </p>
-                <BlockMath math="f \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} x + y \\ y + z \end{pmatrix}" />
-                <p>
-                    前述の通り、この写像の核は次のように計算された。
-                </p>
-                <BlockMath math="\ker f = \left\{ t \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} \;\middle|\; t \in \mathbb{R} \right\} \neq \{ \boldsymbol{0} \}" />
-                <p>
-                    核に零ベクトル以外のベクトル（例：<InlineMath math="(1, -1, 1)" />）が含まれているため、Proposition 3.2-3 より <InlineMath math="f" /> は単射ではない。
-                </p>
-                <p className="mt-4">
-                    一方、写像 <InlineMath math="g: \mathbb{R}^2 \to \mathbb{R}^3" /> を <InlineMath math="g(x, y) = (x, y, 0)" /> と定義すると、
-                    <InlineMath math="g(x, y) = \boldsymbol{0}" /> となるのは <InlineMath math="x=0, y=0" /> のときに限られる。
-                    したがって <InlineMath math="\ker g = \{ \boldsymbol{0} \}" /> であり、<InlineMath math="g" /> は単射である。
-                </p>
+            <ContentBox type="example" title="Example 3.2-5 （単射・全射の判定）">
+                <p>Example 3.2-2 の <InlineMath math="f" /> は <InlineMath math="\ker f=\mathrm{Span}\{(1,-1,1)\}\neq\{\boldsymbol{0}\}" /> であるから単射でなく、<InlineMath math="\mathrm{Im}\,f=\mathbb{R}^2" /> であるから全射である。一方 <InlineMath math="g(x,y)=(x+y,\,x-y)" /> は、<InlineMath math="g(x,y)=(0,0)" /> から <InlineMath math="x+y=0" />、<InlineMath math="x-y=0" /> より <InlineMath math="x=y=0" /> となり <InlineMath math="\ker g=\{\boldsymbol{0}\}" /> であるから、Proposition 3.2-4 により単射である。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -200,7 +249,7 @@ export default function KernelAndImage() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>写して <InlineMath math="\boldsymbol{0}" /> になる元の集まりを<strong>核（Ker）</strong>、写った先全体の集まりを<strong>像（Im）</strong>という（Definition 3.2-1, 3.2-2）。</li>
                     <li>核は定義域側の部分空間となり、像は値域（行き先）側の部分空間となる（Proposition 3.2-1, 3.2-2）。</li>
-                    <li>ある線形写像が<strong>単射</strong>であるかどうかは、核に <InlineMath math="\boldsymbol{0}" /> 以外のベクトルが含まれていないかをチェックするだけで判定できる（Proposition 3.2-3）。</li>
+                    <li>ある線形写像が<strong>単射</strong>であるかどうかは、核に <InlineMath math="\boldsymbol{0}" /> 以外のベクトルが含まれていないかをチェックするだけで判定できる（Proposition 3.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

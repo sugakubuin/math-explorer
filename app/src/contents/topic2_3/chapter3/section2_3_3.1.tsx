@@ -12,7 +12,7 @@ export default function Section2_3_3_1() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">点列の収束と発散の定義（ε-N 論法）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">点列の収束と発散の定義（<InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法）</h2>
 
             <p>
                 高校数学の「限りなく近づく」という直感的な言葉を、「任意の小さな誤差範囲内に入る」という論理式（<InlineMath math="\forall" /> と <InlineMath math="\exists" /> の組み合わせ）に翻訳します。これが解析学の標準言語であるイプシロン・エヌ（<InlineMath math="\varepsilon" />-<InlineMath math="N" />）論法です。
@@ -27,6 +27,17 @@ export default function Section2_3_3_1() {
                     このとき <InlineMath math="\alpha" /> を数列 <InlineMath math="\{a_n\}" /> の<strong>極限値（limit）</strong>と呼ぶ。<br />
                     収束しない数列は<strong>発散する（diverge）</strong>と呼ばれる。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-1 (収束の証明)">
+                <p><InlineMath math="a_n = \dfrac{n + 1}{2n}" /> が <InlineMath math="\dfrac{1}{2}" /> に収束することを示す。<InlineMath math="\left|a_n - \dfrac{1}{2}\right| = \dfrac{1}{2n}" /> であるから、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N > \dfrac{1}{2\varepsilon}" /> となる自然数 <InlineMath math="N" /> をアルキメデスの原理（Theorem 2.4-1）により選べば、<InlineMath math="n \ge N" /> のとき</p>
+                <BlockMath math="\left|a_n - \dfrac{1}{2}\right| = \dfrac{1}{2n} \le \dfrac{1}{2N} < \varepsilon" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-2 (発散の証明)">
+                <p><InlineMath math="a_n = (-1)^n" /> が収束しないことを示す。ある <InlineMath math="\alpha" /> に収束すると仮定し、<InlineMath math="\varepsilon = 1/2" /> とおくと、ある <InlineMath math="N" /> があって <InlineMath math="n \ge N" /> ならば <InlineMath math="|a_n - \alpha| < 1/2" /> である。偶数 <InlineMath math="n \ge N" /> と奇数 <InlineMath math="n \ge N" /> をとれば <InlineMath math="|1 - \alpha| < 1/2" /> かつ <InlineMath math="|-1 - \alpha| < 1/2" /> となり、三角不等式から</p>
+                <BlockMath math="2 = |1 - (-1)| \le |1 - \alpha| + |\alpha + 1| < 1" />
+                <p className="mt-2">となって矛盾する。</p>
             </ContentBox>
 
             <p>
@@ -47,7 +58,7 @@ export default function Section2_3_3_1() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [背理法と三角不等式による証明]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     もし <InlineMath math="\alpha \neq \beta" /> だと仮定する。このとき、二点の距離は <InlineMath math="|\alpha - \beta| > 0" /> である。
                 </p>
@@ -102,7 +113,7 @@ export default function Section2_3_3_1() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [N以降と有限個の項の比較]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     <InlineMath math="\lim_{n\to\infty} a_n = \alpha" /> とする。収束の定義で、特別な <InlineMath math="\varepsilon = 1" /> に対応する <InlineMath math="N" /> をとる。
                     すると、<InlineMath math="n \ge N" /> となるすべての <InlineMath math="n" /> について <InlineMath math="|a_n - \alpha| < 1" /> である。
@@ -129,6 +140,10 @@ export default function Section2_3_3_1() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.1-3 (逆が成り立たない例)">
+                <p><InlineMath math="a_n = (-1)^n" /> は <InlineMath math="|a_n| \le 1" /> で有界であるが収束しない（Example 3.1-2）。また、<InlineMath math="a_n = n" /> は有界でないから、Proposition 3.1-1 の対偶により収束しない。有界であっても収束するとは限らない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極限の代数演算</h2>
@@ -149,7 +164,7 @@ export default function Section2_3_3_1() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [和・差・積の証明]">
+            <ContentBox type="proof" title="Proof">
                 <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[和 (1) の証明]</p>
                 <p className="mt-2">
                     任意の <InlineMath math="\varepsilon > 0" /> をとる。極限の定義より、
@@ -172,11 +187,12 @@ export default function Section2_3_3_1() {
                     ここで <InlineMath math="K = \max(M, |\beta|) > 0" /> とおく。
                     <BlockMath math="|a_n b_n - \alpha \beta| \le K|b_n - \beta| + K|a_n - \alpha|" />
                 </p>
-                <p className="mt-2">
-                    任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="a_n \to \alpha, b_n \to \beta" /> であるため、<br />
-                    ある <InlineMath math="N_1" /> で <InlineMath math="n \ge N_1 \implies |a_n - \alpha| < \frac{\varepsilon}{2K}" /> <br />
-                    ある <InlineMath math="N_2" /> で <InlineMath math="n \ge N_2 \implies |b_n - \beta| < \frac{\varepsilon}{2K}" /> とできる。
-                </p>
+                <p className="mt-2">任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="a_n \to \alpha, b_n \to \beta" /> であるため、<br />
+                    ある <InlineMath math="N_1" /> で</p>
+                <BlockMath math="n \ge N_1 \implies |a_n - \alpha| < \frac{\varepsilon}{2K}" />
+                <p className="mt-2">ある <InlineMath math="N_2" /> で</p>
+                <BlockMath math="n \ge N_2 \implies |b_n - \beta| < \frac{\varepsilon}{2K}" />
+                <p className="mt-2">とできる。</p>
                 <p className="mt-2">
                     <InlineMath math="N = \max(N_1, N_2)" /> をとれば、<InlineMath math="n \ge N" /> において
                     <BlockMath math="|a_n b_n - \alpha \beta| \le K\left(\frac{\varepsilon}{2K}\right) + K\left(\frac{\varepsilon}{2K}\right) = \varepsilon" />
@@ -187,6 +203,62 @@ export default function Section2_3_3_1() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.1-4 (有理式の極限)">
+                <p><InlineMath math="a_n = \dfrac{3n^2 + n}{n^2 + 1}" /> は、分母分子を <InlineMath math="n^2" /> で割ると <InlineMath math="a_n = \dfrac{3 + 1/n}{1 + 1/n^2}" /> となる。<InlineMath math="1/n \to 0" />、<InlineMath math="1/n^2 \to 0" /> であるから、Theorem 3.1-2 により <InlineMath math="a_n \to \dfrac{3 + 0}{1 + 0} = 3" /> となる。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">不等式と極限</h2>
+
+            <p>
+                収束列に関する不等式の扱いを整理します。複雑な数列の極限を、収束先がわかっている数列で挟んで求める「はさみうちの原理」は、極限計算の基本的な道具です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 3.1-3 (はさみうちの原理)">
+                <p>実数列 <InlineMath math="\{a_n\}, \{b_n\}, \{c_n\}" /> が <InlineMath math="a_n \le c_n \le b_n" /> をみたし、<InlineMath math="a_n \to \alpha" />、<InlineMath math="b_n \to \alpha" /> ならば、<InlineMath math="c_n \to \alpha" /> である。また、<InlineMath math="a_n \to \alpha" />、<InlineMath math="b_n \to \beta" /> かつ <InlineMath math="a_n \le b_n" /> ならば <InlineMath math="\alpha \le \beta" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="n \ge N_1" /> のとき <InlineMath math="|a_n - \alpha| < \varepsilon" />、<InlineMath math="n \ge N_2" /> のとき <InlineMath math="|b_n - \alpha| < \varepsilon" /> となる <InlineMath math="N_1, N_2" /> をとり、<InlineMath math="N = \max\{N_1, N_2\}" /> とおく。<InlineMath math="n \ge N" /> のとき</p>
+                <BlockMath math="\alpha - \varepsilon < a_n \le c_n \le b_n < \alpha + \varepsilon" />
+                <p className="mt-2">であるから <InlineMath math="|c_n - \alpha| < \varepsilon" /> となる。</p>
+                <p className="mt-2">後半は背理法による。<InlineMath math="\alpha > \beta" /> と仮定して <InlineMath math="\varepsilon = (\alpha - \beta)/2" /> とすると、十分大きな <InlineMath math="n" /> で</p>
+                <BlockMath math="a_n > \alpha - \varepsilon = \beta + \varepsilon > b_n" />
+                <p className="mt-2">となり、<InlineMath math="a_n \le b_n" /> に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 3.1-5 (<InlineMath math="\sqrt[n]{n} \to 1" /> の証明)</span>}>
+                <p><InlineMath math="n \ge 2" /> に対して <InlineMath math="\sqrt[n]{n} = 1 + h_n" />（<InlineMath math="h_n \ge 0" />）とおくと、二項定理により</p>
+                <BlockMath math="n = (1 + h_n)^n \ge 1 + \dfrac{n(n-1)}{2}h_n^2 \ge \dfrac{n(n-1)}{2}h_n^2" />
+                <p className="mt-2">である。これより <InlineMath math="h_n^2 \le \dfrac{2}{n - 1}" />、すなわち <InlineMath math="0 \le h_n \le \sqrt{\dfrac{2}{n-1}}" /> を得る。右辺は <InlineMath math="0" /> に収束するので、はさみうちの原理により <InlineMath math="h_n \to 0" />、すなわち <InlineMath math="\sqrt[n]{n} \to 1" /> となる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-6 (等比数列の極限)">
+                <p><InlineMath math="|r| < 1" /> のとき <InlineMath math="r^n \to 0" /> を示す。<InlineMath math="r = 0" /> は明らかであるから <InlineMath math="r \neq 0" /> とし、<InlineMath math="|r| = 1/(1 + h)" />（<InlineMath math="h > 0" />）と書く。二項定理により <InlineMath math="(1 + h)^n \ge 1 + nh > nh" /> であるから <InlineMath math="0 \le |r^n| < \dfrac{1}{nh}" /> となる。右辺は <InlineMath math="0" /> に収束するので、はさみうちの原理により <InlineMath math="r^n \to 0" /> である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">無限大への発散</h2>
+
+            <p>
+                数列が収束しなくても、限りなく大きくなる、という振る舞いは「<InlineMath math="\infty" /> に収束する」という言葉で整理しておくと便利です。極限値として有限の値を要求しない形の定義を述べます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 3.1-2 (無限大への発散（divergence to infinity）)">
+                <p>実数列 <InlineMath math="\{a_n\}" /> が <InlineMath math="\infty" /> に発散するとは、任意の実数 <InlineMath math="M" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならば <InlineMath math="a_n > M" /> となることをいい、<InlineMath math="a_n \to \infty" /> と書く。<InlineMath math="-\infty" /> への発散も同様に <InlineMath math="a_n < -M" /> で定める。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-7 (無限大への発散の確認)">
+                <p><InlineMath math="a_n = n^2" /> は、<InlineMath math="M > 0" /> に対して <InlineMath math="N > \sqrt{M}" /> とすれば、<InlineMath math="n \ge N" /> のとき <InlineMath math="a_n = n^2 > M" /> となるので、<InlineMath math="a_n \to \infty" /> である。また、<InlineMath math="a_n > 0" /> で <InlineMath math="a_n \to \infty" /> ならば <InlineMath math="1/a_n \to 0" /> である。実際、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="M = 1/\varepsilon" /> をとると、十分大きな <InlineMath math="n" /> で <InlineMath math="a_n > 1/\varepsilon" />、すなわち <InlineMath math="0 < 1/a_n < \varepsilon" /> となる。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="収束の定義の読み方">
+                <p><InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法では、先に <InlineMath math="\varepsilon" /> を与えられてから <InlineMath math="N" /> を探します。<InlineMath math="N" /> は一般に <InlineMath math="\varepsilon" /> に依存し、<InlineMath math="\varepsilon" /> を小さくするほど大きな <InlineMath math="N" /> が必要になります。「十分先の項はすべて <InlineMath math="a" /> の近くにある」という状態を、量化子の順序で正確に述べたものです。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -194,6 +266,7 @@ export default function Section2_3_3_1() {
                     <li>極限値が存在すれば、それはただ1つに定まる。</li>
                     <li>収束する数列は必ず有界である（有限の範囲に収まる）。</li>
                     <li>収束関数列の極限は、和・差・積・商の代数演算と交換可能である。</li>
+                    <li>はさみうちの原理（Theorem 3.1-3）と、無限大への発散の定義 (Definition 3.1-2) により、極限計算の基本的な道具が揃う。</li>
                 </ul>
             </ContentBox>
         </section>

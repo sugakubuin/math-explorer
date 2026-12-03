@@ -1,81 +1,51 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function PreservationOfLimits() {
+export default function LowenheimSkolemTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                関手で圏と圏を結んだとき、元の圏で作った極限（直積など）が、移った先の圏でも正しく極限のままであるか（極限を保存するか）は、極めて重要な性質です。
+                完全性定理は「どんな理論にも、無矛盾ならモデルがある」ことを保証しました。レーベンハイム＝スコーレムの定理は、さらに一歩踏み込んで「モデルが存在するなら、そのモデルの『サイズ（濃度）』を自由に調整できる」という、直感に反するような一階述語論理の限界（あるいは柔軟性）を示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">関手による極限の保存</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">レーベンハイム＝スコーレムの定理</h2>
 
             <ContentBox
-                type="definition"
-                title="Definition 5.4-1 (極限保存関手)"
+                type="theorem"
+                title="Theorem 5.4-1 (下方レーベンハイム＝スコーレムの定理)"
             >
                 <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が <strong><InlineMath math="\mathcal{J}" />-型極限を保存する</strong>とは、<InlineMath math="\mathcal{C}" /> における任意の <InlineMath math="\mathcal{J}" />-型極限錐 <InlineMath math="(L, \{\pi_j\})" /> が、関手 <InlineMath math="F" /> で送られた先でも、<InlineMath math="\mathcal{D}" /> における極限錐 <InlineMath math="(F(L), \{F(\pi_j)\})" /> になっていることをいう。
-                </p>
-                <p>
-                    式で書けば、<InlineMath math="F(\varprojlim D) \cong \varprojlim F(D)" /> が自然に成立するということである。
+                    可算な言語 <InlineMath math="\mathcal{L}" />（記号の数が可算個）の理論 <InlineMath math="T" /> がモデルをもつならば、<InlineMath math="T" /> は<strong>可算なモデル</strong>（対象領域が可算集合であるモデル）をもつ。
                 </p>
             </ContentBox>
 
+            <ContentBox
+                type="proof"
+                title="Proof (直感的な理解)"
+            >
+                <p>
+                    §5.2 のヘンキン構成を思い出すと、作られたモデルの対象領域は「言語の閉項の同値類」であった。
+                    可算なアルファベットから有限長の記号列として作られる項の全体は、高々可算無限個しかない。
+                    したがって、ヘンキン構成によって自動的に出来上がる「基準となるモデル」のサイズは、必ず可算集合に収まるのである。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p className="leading-relaxed">
-                どんな関手が極限を保存するのでしょうか。次章で学ぶ「随伴関手（Adjoint Functors）」の性質を先取りする形で、最も重要で強力な定理を提示します。
+                逆に、モデルをいくらでも「巨大化」できる定理もあります。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 5.4-1 (右随伴は極限を保存し、左随伴は余極限を保存する)"
+                title="Theorem 5.4-2 (上方レーベンハイム＝スコーレムの定理)"
             >
                 <p>
-                    随伴関係 <InlineMath math="F \dashv G" /> （<InlineMath math="F" /> が左随伴、<InlineMath math="G" /> が右随伴）があるとき、
+                    理論 <InlineMath math="T" /> が無限モデル（無限集合を対象領域とするモデル）をもつならば、任意の無限基数 <InlineMath math="\kappa \geq |\mathcal{L}|" /> に対して、<strong>濃度 <InlineMath math="\kappa" /> の巨大なモデル</strong>をもつ。
                 </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li>右随伴関手 <InlineMath math="G" /> は、存在する<strong>すべての極限を保存する</strong>。</li>
-                    <li>左随伴関手 <InlineMath math="F" /> は、存在する<strong>すべての余極限を保存する</strong>。</li>
-                </ul>
-                <p>
-                    （※証明は Chapter 6 において随伴の厳密な定義を行った後に行う。）
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 5.4-1 (忘却関手の極限保存)"
-            >
-                <p>
-                    群の忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> は、自由群関手という「左随伴」を持つため、<InlineMath math="U" /> 自身は「右随伴」である。
-                </p>
-                <p>
-                    したがって上記の定理より、<InlineMath math="U" /> はすべての極限（積、等化子、引き戻しなど）を保存する。
-                    具体的には、「群の直積 <InlineMath math="G \times H" /> の台集合をとる」ことと、「台集合 <InlineMath math="|G|" /> と <InlineMath math="|H|" /> をとってから集合の直積を作る」ことは完全に一致する。
-                    （<InlineMath math="U(G \times H) \cong U(G) \times U(H)" />）
-                </p>
-                <p>
-                    一方で <InlineMath math="U" /> は余極限は保存しない。群の余積（自由積 <InlineMath math="G * H" />）の台集合は、単なる集合の余積（非交和 <InlineMath math="|G| \sqcup |H|" />）とは全く異なる巨大な集合になる。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">極限と余極限の相互関係</h2>
-
-            <p className="leading-relaxed">
-                極限は外部からの射（普遍性）で定義されるため、射の集合を調べる hom 関手と極めて相性が良いです。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 5.4-1 (hom 関手による極限保存)"
-            >
-                <p>
-                    任意の対象 <InlineMath math="A" /> に対する共変 hom 関手 <InlineMath math="\mathrm{Hom}(A, -) : \mathcal{C} \to \mathbf{Set}" /> は、<strong>すべての極限を保存する</strong>。
-                </p>
-                <BlockMath math="\mathrm{Hom}(A, \varprojlim D) \cong \varprojlim \mathrm{Hom}(A, D(-))" />
             </ContentBox>
 
             <ContentBox
@@ -83,28 +53,79 @@ export default function PreservationOfLimits() {
                 title="Proof"
             >
                 <p>
-                    極限 <InlineMath math="L = \varprojlim D" /> の普遍性とは、「任意の頂点 <InlineMath math="A" /> からの錐は、極限対象 <InlineMath math="L" /> への一意な射 <InlineMath math="A \to L" /> と一対一対応する」ということであった。
+                    証明はコンパクト性定理を用いる。<InlineMath math="T" /> の言語に <InlineMath math="\kappa" /> 個の新しい定数記号 <InlineMath math="c_\alpha" /> （<InlineMath math="\alpha < \kappa" />）を追加する。
+                    そして、新しい理論 <InlineMath math="T'" /> を、<InlineMath math="T" /> に「すべての <InlineMath math="\alpha \neq \beta" /> について <InlineMath math="c_\alpha \neq c_\beta" />」という公理を付け加えたものとする。
                 </p>
                 <p>
-                    これを式で書くと、
-                    <BlockMath math="\mathrm{Hom}(A, \varprojlim D) \cong \mathrm{Cone}(A, D)" />
-                    となる。
-                    一方で、右辺の「<InlineMath math="\mathbf{Set}" /> における極限」<InlineMath math="\varprojlim \mathrm{Hom}(A, D(-))" /> は、集合の極限（引き戻し等）の構成から「射 <InlineMath math="f_j : A \to D(j)" /> の族であって、図式の射と可換になるものの集まり」に一致する。
-                    これはまさに錐の定義 <InlineMath math="\mathrm{Cone}(A, D)" /> そのものである。
+                    <InlineMath math="T'" /> の任意の有限部分集合を考えると、そこには有限個の新しい定数しか現れない。仮定より <InlineMath math="T" /> は無限モデルを持つため、その無限モデルから有限個の相異なる要素を選び出して定数記号の解釈とすれば、有限部分集合は充足可能である。
                 </p>
                 <p>
-                    したがって両者は自然に同型となる。
+                    コンパクト性定理により <InlineMath math="T'" /> 全体もモデルをもつ。このモデルは <InlineMath math="\kappa" /> 個の相異なる要素 <InlineMath math="c_\alpha" /> を含むため、その濃度は少なくとも <InlineMath math="\kappa" /> である（必要なら部分構造をとることで濃度をちょうど <InlineMath math="\kappa" /> にできる）。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">スコーレムのパラドックスと非標準モデル</h2>
+
+            <p className="leading-relaxed">
+                下方レーベンハイム＝スコーレムの定理は、一見すると明らかな矛盾（パラドックス）を引き起こすように見えます。
+            </p>
+
+            <ContentBox
+                type="example"
+                title="Example 5.4-1 (スコーレムのパラドックス)"
+            >
+                <p>
+                    現代数学の基礎であるZFC集合論（Chapter 7）の公理系は、可算言語の一階述語論理で書かれている。したがって、ZFCが無矛盾なら<strong>可算なモデル（要素が自然数と同じ数しかない世界）が存在する</strong>（下方定理）。
+                </p>
+                <p>
+                    一方で、カントールの定理によれば、ZFCの内部では<strong>「実数の集合は非可算である（可算より真に大きい）」ことが証明できる</strong>。
+                </p>
+                <p>
+                    要素が可算個しかない「小さな箱（可算モデル）」の中で、「私は非可算だ」と主張する実数集合が存在していることになる。これは矛盾ではないのか？
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="パラドックスの解決"
+            >
+                <p>
+                    これは本当の矛盾ではありません。解決の鍵は「可算（全単射が存在する）」という概念の<strong>相対性</strong>にあります。
+                </p>
+                <p>
+                    モデル <InlineMath math="\mathcal{M}" />（外から見れば可算集合）の中にある「実数の集合 <InlineMath math="R" />」と「自然数の集合 <InlineMath math="N" />」について、<InlineMath math="R" /> の要素は外から数えれば可算個しかありません。
+                    しかし、モデルの内部には「<InlineMath math="N" /> と <InlineMath math="R" /> を結ぶ全単射の関数」が存在しないのです。<InlineMath math="\mathcal{M}" /> は「貧弱な世界」なので、外の世界から見れば存在するはずの全単射が、モデルの中には用意されていません。
+                </p>
+                <p>
+                    そのため、モデルの内部の視点（ZFCの論理）からすれば、「全単射がない」＝「非可算である」と正しく証明されるのです。外から見た「絶対的な真理」と、形式体系の内部から見た「相対的な真理」のズレが、このパラドックスの正体です。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 5.4-2 (非標準自然数モデル)"
+            >
+                <p>
+                    自然数を公理化したペアノ算術（PA）を考える。PAは我々が知る通常の自然数 <InlineMath math="\mathbb{N} = \{0, 1, 2, \ldots\}" /> を意図して作られたものである。
+                </p>
+                <p>
+                    しかし、PA に新しい定数 <InlineMath math="c" /> と、無限個の公理「<InlineMath math="c > 0" />, <InlineMath math="c > 1" />, <InlineMath math="c > 2" />, \ldots」を追加した理論をコンパクト性定理で評価すると、これもモデルを持つことがわかる。
+                </p>
+                <p>
+                    このモデルには、すべての標準的な自然数より大きい「無限大の自然数 <InlineMath math="c" />」が含まれている。これを<strong>非標準モデル（non-standard model）</strong>と呼ぶ。
+                    一階述語論理の表現力では、公理をいくら並べても「余計な要素（無限大）を含まない、本当の <InlineMath math="\mathbb{N}" /> だけ」をピンポイントで指定し尽くすことは原理的に不可能なのである。
+                </p>
+            </ContentBox>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>関手が<strong>極限を保存する</strong>とは、極限をとる操作と関手を適用する操作の順序を交換しても同型になることである。</li>
-                    <li><strong>右随伴関手</strong>（例えば忘却関手）は常に極限を保存し、<strong>左随伴関手</strong>は常に余極限を保存する。（詳細は次章）</li>
-                    <li><strong>hom 関手 <InlineMath math="\mathrm{Hom}(A, -)" /></strong> は極限を保存する。これは極限の普遍性そのものを関手の言葉で言い換えたものである。</li>
+                    <li><strong>レーベンハイム＝スコーレムの定理：</strong> 一階述語論理の理論は、モデルのサイズ（可算〜任意の無限）を完全に特定・統制することができない。</li>
+                    <li><strong>スコーレムのパラドックス：</strong> 非可算集合の存在を証明できる集合論自体が、可算なモデルを持ちうる。これは「全単射の存在」がモデルに依存する相対的な概念だからである。</li>
+                    <li><strong>非標準モデル：</strong> 無限大の数を含むような「意図しない奇妙なモデル」の存在を、一階述語論理では排除できない。</li>
                 </ul>
             </ContentBox>
         </section>

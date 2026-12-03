@@ -2,185 +2,163 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function PoincareLemma() {
+export default function MoreauDecompositionTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前節で、閉形式が必ずしも完全形式にならない例（<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の原点の穴）を見ました。
-                では、空間に「穴」が全くない場合、すなわち一点に連続的に縮められる（可縮な）空間ではどうなるでしょうか。
-                この問いに対する答えが、微分形式の理論における最も基本的な定理の一つである<strong>ポアンカレの補題（Poincaré lemma）</strong>です。
+            <p>
+                前節で導入した近接作用素（proximal operator）は、凸関数の最小化や非平滑最適化において非常に重要な役割を果たします。本節では、近接作用素と共役関数の近接作用素との間に成り立つ美しい双対関係である<b>モローの分解定理（Moreau's decomposition theorem）</b>について解説します。この定理は、主空間における近接作用素の計算を、双対空間における近接作用素の計算に帰着させる強力なツールとなります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレの補題</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">モローの分解定理</h2>
 
-            <p className="leading-relaxed">
-                可縮（contractible）な空間とは、連続的な変形（ホモトピー）によって一点に縮約できる空間のことです。
-                例えば、ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> や凸領域は可縮です。
-                ポアンカレの補題は、このような空間上では「閉形式は常に完全形式である」と主張します。
+            <p>
+                モローの分解定理は、任意のベクトルを「関数 <InlineMath math="f" /> に対する近接作用素の出力」と「その共役関数 <InlineMath math="f^*" /> に対する近接作用素の出力」の和として分解できることを主張します。これは、部分空間への直交射影の分解の一般化と見なすことができます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.2-1 (ポアンカレの補題)">
+            <ContentBox type="theorem" title={<span>Theorem 7.2-1 (モローの分解)</span>}>
                 <p>
-                    <InlineMath math="M" /> を可縮な滑らかな多様体とする。このとき、<InlineMath math="k \geq 1" /> に対して
+                    閉真凸関数 <InlineMath math="f" /> に対して、任意の <InlineMath math="x \in \mathbb{R}^n" /> について以下の等式が成り立つ。
                 </p>
-                <BlockMath math="H^k_{\mathrm{dR}}(M) = 0" />
-                <p className="mt-2">
-                    が成り立つ。すなわち、<InlineMath math="M" /> 上のすべての閉 <InlineMath math="k" />-形式は完全形式である（<InlineMath math="d\omega = 0 \implies \omega = d\eta" />）。
-                </p>
+                <BlockMath math="x = \mathrm{prox}_f(x) + \mathrm{prox}_{f^*}(x)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="M" /> が点 <InlineMath math="p_0" /> に可縮であるとする。すなわち、滑らかなホモトピー <InlineMath math="F : M \times [0, 1] \to M" /> が存在して、<InlineMath math="F(p, 1) = p" />（恒等写像）および <InlineMath math="F(p, 0) = p_0" />（定値写像）を満たす。
+                    フェンシェル-モロの定理（Theorem 4.4-1）より、<InlineMath math="f" /> が閉真凸関数であるため <InlineMath math="f^{**} = f" /> が成り立ちます。また、ヤング-フェンシェルの不等式の等号条件（Proposition 4.1-3）より、
                 </p>
-                <p className="mt-2">
-                    このホモトピー <InlineMath math="F" /> を用いて、微分形式の次数を1つ下げる線形作用素（ホモトピー作用素）<InlineMath math="K : \Omega^k(M) \to \Omega^{k-1}(M)" /> を構成する。
-                    <InlineMath math="M \times [0, 1]" /> 上の <InlineMath math="k" />-形式 <InlineMath math="F^*\omega" /> は、局所座標 <InlineMath math="(x, t)" /> を用いて
+                <BlockMath math="y \in \partial f(p) \iff p \in \partial f^*(y)" />
+                <p>
+                    が成立します。
                 </p>
-                <BlockMath math="F^*\omega = A(x, t) \wedge dt + B(x, t)" />
-                <p className="mt-2">
-                    と一意に分解できる（ここで <InlineMath math="A" /> は <InlineMath math="dt" /> を含まない <InlineMath math="(k-1)" />-形式、<InlineMath math="B" /> は <InlineMath math="dt" /> を含まない <InlineMath math="k" />-形式）。
-                    このとき、<InlineMath math="K\omega" /> を <InlineMath math="A(x, t)" /> の <InlineMath math="t" /> に関する積分として定義する。
+                <p>
+                    いま、<InlineMath math="p = \mathrm{prox}_f(x)" /> とおきます。近接作用素の特徴づけ（Proposition 7.1-2）より、これは次と同値です。
                 </p>
-                <BlockMath math="K\omega = \int_0^1 A(x, t) \, dt" />
-                <p className="mt-2">
-                    この作用素 <InlineMath math="K" /> が、次の「ホモトピー公式（カルタンの公式の積分形）」を満たすことが計算により示される（証明はやや煩雑なため省略するが、本質的には積分の微分則と <InlineMath math="d" /> の定義の交換である）。
+                <BlockMath math="x - p \in \partial f(p)" />
+                <p>
+                    上記のヤング-フェンシェルの等号条件を用いると、これは次のように書き換えられます。
                 </p>
-                <BlockMath math="d(K\omega) + K(d\omega) = F_1^*\omega - F_0^*\omega" />
-                <p className="mt-2">
-                    ここで <InlineMath math="F_1(p) = p" /> より <InlineMath math="F_1^*\omega = \omega" /> である。また <InlineMath math="F_0(p) = p_0" /> は定値写像なので、接写像が零写像となり、<InlineMath math="k \geq 1" /> ならば <InlineMath math="F_0^*\omega = 0" /> である。
-                    したがって、
+                <BlockMath math="p \in \partial f^*(x - p)" />
+                <p>
+                    さらに、これを変形すると
                 </p>
-                <BlockMath math="d(K\omega) + K(d\omega) = \omega" />
-                <p className="mt-2">
-                    となる。いま <InlineMath math="\omega" /> が閉形式（<InlineMath math="d\omega = 0" />）であると仮定すると、第2項が消えて
+                <BlockMath math="x - (x - p) \in \partial f^*(x - p)" />
+                <p>
+                    となります。再び近接作用素の特徴づけを共役関数 <InlineMath math="f^*" /> に対して適用すると、これは次を意味します。
                 </p>
-                <BlockMath math="\omega = d(K\omega)" />
-                <p className="mt-2">
-                    が得られる。これは <InlineMath math="\eta = K\omega" /> とおけば <InlineMath math="\omega = d\eta" /> となることを意味し、<InlineMath math="\omega" /> が完全形式であることが示された。
+                <BlockMath math="x - p = \mathrm{prox}_{f^*}(x)" />
+                <p>
+                    したがって、<InlineMath math="p" /> を元に戻すことで
+                </p>
+                <BlockMath math="x - \mathrm{prox}_f(x) = \mathrm{prox}_{f^*}(x)" />
+                <p>
+                    すなわち、
+                </p>
+                <BlockMath math="x = \mathrm{prox}_f(x) + \mathrm{prox}_{f^*}(x)" />
+                <p>
+                    が得られます。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この証明で構成したホモトピー作用素 <InlineMath math="K" /> を用いると、閉形式からその原始関数（または原始形式）を具体的に構成することができます。
+            <p>
+                この定理から、関数 <InlineMath math="f" /> の近接作用素が計算しにくい場合でも、共役関数 <InlineMath math="f^*" /> の近接作用素が計算しやすければ、間接的に <InlineMath math="\mathrm{prox}_f(x)" /> を求めることができることが分かります。
             </p>
 
             <ContentBox type="example" title="Example 7.2-1">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> は原点に可縮である（<InlineMath math="F(x, t) = tx" />）。
-                    <InlineMath math="\mathbb{R}^2" /> 上の閉2-形式 <InlineMath math="\omega = y\,dx \wedge dy" /> に対して、ポアンカレの補題の証明に従って原始1-形式 <InlineMath math="\eta" />（<InlineMath math="d\eta = \omega" />）を構成する。
+                    <InlineMath math="f = \|\cdot\|_1" /> （<InlineMath math="L_1" /> ノルム）の場合を考えます。このとき、その共役関数は <InlineMath math="f^* = \delta_{B_\infty}" /> （<InlineMath math="\ell_\infty" /> 単位球の指示関数）となります。
                 </p>
-                <p className="mt-2">
-                    まず <InlineMath math="F^*\omega" /> を計算する。<InlineMath math="F^*(x) = tx, F^*(y) = ty" /> より <InlineMath math="F^*(dx) = x\,dt + t\,dx, F^*(dy) = y\,dt + t\,dy" /> である。
+                <p>
+                    <InlineMath math="f" /> の近接作用素 <InlineMath math="\mathrm{prox}_f(x)" /> は軟閾値作用素（soft thresholding operator）であり、<InlineMath math="f^*" /> の近接作用素は <InlineMath math="B_\infty = [-1, 1]^n" /> への射影 <InlineMath math="\mathrm{proj}_{B_\infty}(x)" /> になります。
                 </p>
-                <BlockMath math="\begin{aligned} F^*\omega &= (ty) (x\,dt + t\,dx) \wedge (y\,dt + t\,dy) \\ &= ty (xt\,dt \wedge dy + yt\,dx \wedge dt + t^2\,dx \wedge dy) \\ &= t^2y(x\,dy - y\,dx) \wedge dt + t^3y\,dx \wedge dy \end{aligned}" />
-                <p className="mt-2">
-                    ここで <InlineMath math="dt" /> を含む項の係数部分が <InlineMath math="A(x, t)" /> である。ウェッジ積の順序を入れ替えて <InlineMath math="dt" /> を後ろにすると、
+                <p>
+                    具体的に <InlineMath math="x = 3" /> （1次元の場合）で確認してみましょう。
                 </p>
-                <BlockMath math="A(x, t) = -t^2y(x\,dy - y\,dx) = t^2y(y\,dx - x\,dy)" />
-                <p className="mt-2">
-                    これを <InlineMath math="t" /> について <InlineMath math="0" /> から <InlineMath math="1" /> まで積分して <InlineMath math="K\omega" /> を得る。
+                <ul className="list-disc list-inside">
+                    <li><InlineMath math="\mathrm{prox}_{\|\cdot\|_1}(3) = \max(0, 3 - 1) = 2" /></li>
+                    <li><InlineMath math="\mathrm{proj}_{[-1, 1]}(3) = 1" /></li>
+                </ul>
+                <p>
+                    これらを足し合わせると、
                 </p>
-                <BlockMath math="K\omega = \left( \int_0^1 t^2 \, dt \right) y(y\,dx - x\,dy) = \frac{1}{3} y^2 \, dx - \frac{1}{3} xy \, dy" />
-                <p className="mt-2">
-                    これが求める原始1-形式 <InlineMath math="\eta" /> である。実際に外微分を計算して確認すると、
-                </p>
-                <BlockMath math="d\eta = d\left(\frac{1}{3} y^2\right) \wedge dx - d\left(\frac{1}{3} xy\right) \wedge dy = \frac{2}{3} y\,dy \wedge dx - \frac{1}{3} y\,dx \wedge dy = -\frac{2}{3} y\,dx \wedge dy - \frac{1}{3} y\,dx \wedge dy = -y\,dx \wedge dy" />
-                <p className="mt-2">
-                    符号が合わないが、これは <InlineMath math="F(x, t) = tx" /> という収縮の向き（<InlineMath math="t=1" /> で恒等写像、<InlineMath math="t=0" /> で原点）と、証明で用いたホモトピー公式の符号の規約によるものである。
-                    いずれにせよ、<InlineMath math="\eta = -\frac{1}{3} y^2 \, dx + \frac{1}{3} xy \, dy" /> とすれば <InlineMath math="d\eta = \omega" /> となり、原始形式が構成できた。
+                <BlockMath math="\mathrm{prox}_{\|\cdot\|_1}(3) + \mathrm{proj}_{[-1, 1]}(3) = 2 + 1 = 3 = x"
+                />
+                <p>
+                    となり、モローの分解定理が成り立っていることが確認できます。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ホモトピー不変性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数への特殊化</h2>
 
-            <p className="leading-relaxed">
-                ポアンカレの補題の証明で用いた「ホモトピー公式」は、より一般的な状況で「ホモトピー不変性」という極めて重要な定理を導きます。
-                これは、連続的に変形できる2つの写像は、コホモロジー群において全く同じ引き戻しを誘導するという定理です。
+            <p>
+                モローの分解定理を、凸集合の指示関数に対して適用してみましょう。これにより、射影とサポート関数の関係が明確になります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.2-2 (ホモトピー不変性)">
+            <ContentBox type="theorem" title={<span>Corollary 7.2-1</span>}>
                 <p>
-                    <InlineMath math="f, g : M \to N" /> を滑らかな写像とし、これらが滑らかにホモトピック（homotopic）であるとする。
-                    すなわち、滑らかな写像 <InlineMath math="H : M \times [0, 1] \to N" /> が存在して、<InlineMath math="H(p, 0) = f(p)" /> かつ <InlineMath math="H(p, 1) = g(p)" /> を満たすとする。
+                    <InlineMath math="f = \delta_C" /> （凸集合 <InlineMath math="C" /> の指示関数）のとき、<InlineMath math="\mathrm{prox}_f = \mathrm{proj}_C" /> であり、<InlineMath math="f^* = \sigma_C" /> （<InlineMath math="C" /> のサポート関数）である。したがって、
                 </p>
-                <p className="mt-2">
-                    このとき、<InlineMath math="f" /> と <InlineMath math="g" /> が誘導するコホモロジー群の間の写像は等しい。
-                </p>
-                <BlockMath math="f^* = g^* : H^k_{\mathrm{dR}}(N) \to H^k_{\mathrm{dR}}(M)" />
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
+                <BlockMath math="x = \mathrm{proj}_C(x) + \mathrm{prox}_{\sigma_C}(x)" />
                 <p>
-                    ポアンカレの補題の証明と同様に、ホモトピー <InlineMath math="H" /> を用いてホモトピー作用素 <InlineMath math="K : \Omega^k(N) \to \Omega^{k-1}(M)" /> を構成する。
-                    この <InlineMath math="K" /> は以下のホモトピー公式を満たす。
-                </p>
-                <BlockMath math="d(K\omega) + K(d\omega) = H_1^*\omega - H_0^*\omega = g^*\omega - f^*\omega" />
-                <p className="mt-2">
-                    いま、<InlineMath math="[\omega] \in H^k_{\mathrm{dR}}(N)" /> を任意のコホモロジー類とする。代表元 <InlineMath math="\omega" /> は閉形式であるから <InlineMath math="d\omega = 0" /> である。
-                    これを上の公式に代入すると、
-                </p>
-                <BlockMath math="d(K\omega) = g^*\omega - f^*\omega" />
-                <p className="mt-2">
-                    となる。これは、引き戻された2つの形式の差 <InlineMath math="g^*\omega - f^*\omega" /> が完全形式（<InlineMath math="K\omega" /> の外微分）であることを意味する。
-                    したがって、コホモロジー類として等しい。
-                </p>
-                <BlockMath math="[g^*\omega] = [f^*\omega] \implies g^*([\omega]) = f^*([\omega])" />
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この定理から直ちに、多様体の「形」に関する強力な結論が得られます。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 7.2-1">
-                <p>
-                    <InlineMath math="M" /> と <InlineMath math="N" /> がホモトピー同値（homotopy equivalent）な多様体であるならば、それらのド・ラームコホモロジー群は同型である。
-                </p>
-                <BlockMath math="H^k_{\mathrm{dR}}(M) \cong H^k_{\mathrm{dR}}(N)" />
-                <p className="mt-2">
-                    特に、微分同相な多様体は同じコホモロジー群を持つ。
+                    が成り立つ。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="M" /> と <InlineMath math="N" /> がホモトピー同値であるとは、滑らかな写像 <InlineMath math="f : M \to N" /> と <InlineMath math="g : N \to M" /> が存在して、<InlineMath math="g \circ f" /> が <InlineMath math="M" /> の恒等写像 <InlineMath math="\mathrm{id}_M" /> にホモトピックであり、<InlineMath math="f \circ g" /> が <InlineMath math="N" /> の恒等写像 <InlineMath math="\mathrm{id}_N" /> にホモトピックであることである。
+                    モローの分解定理（Theorem 7.2-1）において、<InlineMath math="f = \delta_C" /> を代入します。前節で見たように、指示関数の近接作用素はその集合への射影に等しいため、<InlineMath math="\mathrm{prox}_{\delta_C}(x) = \mathrm{proj}_C(x)" /> となります。
                 </p>
-                <p className="mt-2">
-                    ホモトピー不変性（Theorem 7.2-2）と引き戻しの関手性（Proposition 7.1-2）より、
+                <p>
+                    また、指示関数の共役関数はサポート関数である（Proposition 4.2-1）ため、<InlineMath math="f^* = \sigma_C" /> となります。
                 </p>
-                <BlockMath math="(g \circ f)^* = f^* \circ g^* = (\mathrm{id}_M)^* = \mathrm{id}_{H^k(M)}" />
-                <BlockMath math="(f \circ g)^* = g^* \circ f^* = (\mathrm{id}_N)^* = \mathrm{id}_{H^k(N)}" />
-                <p className="mt-2">
-                    が成り立つ。これは <InlineMath math="f^*" /> と <InlineMath math="g^*" /> が互いに逆写像であることを意味し、したがってこれらは同型写像である。
+                <p>
+                    これらを Theorem 7.2-1 の式に代入することで、結論が得られます。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="局所と大域">
+            <p>
+                この系を用いると、ある集合への射影を計算することが、そのサポート関数の近接作用素を計算することと等価であることが分かります。
+            </p>
+
+            <ContentBox type="example" title="Example 7.2-2">
                 <p>
-                    ポアンカレの補題は、「局所的にはすべての閉形式は完全形式である」ということを主張しています（任意の点の十分小さな近傍は可縮な球体と同相であるため）。
-                    したがって、閉形式が完全形式にならない（コホモロジーが非自明になる）という現象は、決して局所的な性質ではなく、多様体の「大域的なトポロジー（穴の存在など）」にのみ起因するものであることがわかります。
+                    <InlineMath math="C = \mathbb{R}^n_+" /> （非負直交象限）の場合を考えます。このとき、<InlineMath math="C" /> への射影は各成分ごとに次のように計算されます。
+                </p>
+                <BlockMath math="\mathrm{proj}_C(x)_i = \max(x_i, 0)" />
+                <p>
+                    一方、<InlineMath math="C" /> のサポート関数は <InlineMath math="\sigma_C(y) = \delta_{\mathbb{R}^n_-}(y)" /> （非正直交象限の指示関数）となります。したがって、<InlineMath math="\sigma_C" /> の近接作用素は <InlineMath math="\mathbb{R}^n_-" /> への射影となり、
+                </p>
+                <BlockMath math="\mathrm{prox}_{\sigma_C}(x)_i = \min(x_i, 0)" />
+                <p>
+                    となります。これらを足し合わせると、
+                </p>
+                <BlockMath math="\max(x_i, 0) + \min(x_i, 0) = x_i" />
+                <p>
+                    となり、分解が正しく成り立っていることが確認できます。
                 </p>
             </ContentBox>
 
+            <ContentBox type="remark" title="主空間と双対空間の同時計算">
+                <p>
+                    モローの分解定理は、凸集合の射影を共役空間の射影に関連づける強力な結果です。これにより、アルゴリズム設計において「主空間の最適化問題」と「双対空間の最適化問題」を同時に解き進めるようなアプローチが可能になります。特に、後で学ぶ ADMM などのアルゴリズムの理論的基礎として、主問題と双対問題の情報のやり取りを理解する上で欠かせない視点を提供します。
+                </p>
+            </ContentBox>
+
+            {/* Summary */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ポアンカレの補題：可縮な多様体上では、すべての閉形式は完全形式である（<InlineMath math="H^k_{\mathrm{dR}}(M) = 0" />）。</li>
-                    <li>ホモトピー不変性：ホモトピックな写像は、コホモロジー群において等しい引き戻しを誘導する。</li>
-                    <li>ホモトピー同値な多様体（例えば微分同相な多様体や、変形レトラクトの関係にある多様体）は、同型なコホモロジー群を持つ。</li>
+                    <li>モローの分解定理により、<InlineMath math="x = \mathrm{prox}_f(x) + \mathrm{prox}_{f^*}(x)" /> が成り立つ。</li>
+                    <li>これにより、<InlineMath math="f" /> の近接作用素と <InlineMath math="f^*" /> の近接作用素の計算を相互に変換できる。</li>
+                    <li>指示関数の場合、<InlineMath math="x = \mathrm{proj}_C(x) + \mathrm{prox}_{\sigma_C}(x)" /> となり、射影とサポート関数の近接作用素が結びつく。</li>
                 </ul>
             </ContentBox>
         </section>

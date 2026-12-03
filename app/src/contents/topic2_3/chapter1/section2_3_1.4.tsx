@@ -35,7 +35,7 @@ export default function EquivalenceOfRealNumberConstructions() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [2つの実数の構成の同型性]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     ここでは、コーシー列による実数 <InlineMath math="\mathbb{R}_C" /> からデデキント切断による実数 <InlineMath math="\mathbb{R}_D" /> への同型写像 <InlineMath math="\varphi: \mathbb{R}_C \to \mathbb{R}_D" /> を構成し、それが全単射かつ順序と演算を保存することを示す。
                 </p>
@@ -66,10 +66,10 @@ export default function EquivalenceOfRealNumberConstructions() {
                 </p>
 
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[Step 3: 演算の保存]</p>
-                <p className="mt-2">
-                    ・<strong>加法の保存：</strong> <InlineMath math="\varphi(x + y)" /> の下組は構成の定義より <InlineMath math="\{ q \mid \exists \varepsilon, N, \forall n \ge N, q < (a_n + b_n) - \varepsilon \}" /> である。
-                    一方、<InlineMath math="\varphi(x) + \varphi(y)" /> の下組は <InlineMath math="\{ r + s \mid r \in A_x, s \in A_y \}" /> である。<InlineMath math="q < a_n + b_n - \varepsilon" /> は <InlineMath math="q = (a_n - \varepsilon/2) + (b_n - \varepsilon/2)" /> のように分解でき、両者が集合として完全に一致することが示せる。したがって <InlineMath math="\varphi(x + y) = \varphi(x) + \varphi(y)" />。
-                </p>
+                <p className="mt-2">・<strong>加法の保存：</strong> <InlineMath math="\varphi(x + y)" /> の下組は構成の定義より</p>
+                <BlockMath math="\{ q \mid \exists \varepsilon, N, \forall n \ge N, q < (a_n + b_n) - \varepsilon \}" />
+                <p className="mt-2">である。
+                    一方、<InlineMath math="\varphi(x) + \varphi(y)" /> の下組は <InlineMath math="\{ r + s \mid r \in A_x, s \in A_y \}" /> である。<InlineMath math="q < a_n + b_n - \varepsilon" /> は <InlineMath math="q = (a_n - \varepsilon/2) + (b_n - \varepsilon/2)" /> のように分解でき、両者が集合として完全に一致することが示せる。したがって <InlineMath math="\varphi(x + y) = \varphi(x) + \varphi(y)" />。</p>
                 <p className="mt-2">
                     ・<strong>乗法の保存：</strong> 正の元の乗法についても、有理数の稠密性とコーシー列の有界性を評価することで、同様に <InlineMath math="\varphi(xy) = \varphi(x)\varphi(y)" /> が成立することが示せる（負の元へは分配法則などから拡張）。
                 </p>
@@ -82,6 +82,14 @@ export default function EquivalenceOfRealNumberConstructions() {
                 </div>
             </ContentBox>
 
+            <p>
+                具体的な実数について、2つの構成が一致する様子を確認しましょう。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 1.4-1 (<InlineMath math="\sqrt{2}" /> の対応)</span>}>
+                <p>ニュートン法の有理コーシー列 <InlineMath math="\{a_n\}" /> の類 <InlineMath math="x = [\{a_n\}]" />（Example 1.3-4）に、<InlineMath math="\varphi(x) = (A_x, B_x)" /> を対応させる。<InlineMath math="a_n \to \sqrt{2}" /> であり、有理数 <InlineMath math="q" /> に対して「<InlineMath math="q < a_n" /> が十分大きな <InlineMath math="n" /> で成り立つ」ための条件は、<InlineMath math="q \le 0" /> であるか <InlineMath math="q^2 < 2" /> であることと一致する（<InlineMath math="q > 0" /> で <InlineMath math="q^2 < 2" /> ならば <InlineMath math="a_n^2 \to 2" /> より <InlineMath math="q < a_n" /> が最終的に成り立ち、<InlineMath math="q^2 > 2" /> ならば最終的に <InlineMath math="q > a_n" />）。したがって <InlineMath math="A_x = \{q \mid q \le 0 \ \text{または}\ q^2 < 2\}" /> となり、これは Example 1.2-2 の切断に等しい。</p>
+            </ContentBox>
+
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -89,6 +97,33 @@ export default function EquivalenceOfRealNumberConstructions() {
 
             <p>
                 この「2つの構成法が同型である」という事実に触れることは、数学的な一意性を論じる上で欠かせません。
+            </p>
+
+            <p>
+                2つの構成を超えて、どのような構成でも実数が本質的に1つしかないことを、完備順序体の一意性として述べます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 1.4-2 (完備順序体の一意性)">
+                <p><InlineMath math="F_1, F_2" /> を完備順序体（順序体であって、上に有界な空でない部分集合が上限を持つもの）とする。このとき、順序と演算を保つ全単射 <InlineMath math="F_1 \to F_2" /> が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 2.4-1、Proposition 2.1-3 などの議論は上限の存在と体・順序の公理だけを使うので、任意の完備順序体で成り立つ。以下それを用いる。</p>
+                <p className="mt-2">各 <InlineMath math="F_i" /> は有理数体 <InlineMath math="\mathbb{Q}" /> を（<InlineMath math="1_{F_i}" /> を <InlineMath math="n" /> 個足した元とその商として）順序体として含み、アルキメデスの原理により、任意の元は有理数で上下から任意に近似される。<InlineMath math="x \in F_1" /> に対して</p>
+                <BlockMath math="\Phi(x) = \sup\{q \in \mathbb{Q} \mid q \le x\} \in F_2" />
+                <p className="mt-2">（右辺の <InlineMath math="q" /> は <InlineMath math="F_2" /> の元とみなす）と定める。この集合は空でなく、<InlineMath math="x" /> より大きい有理数が上界になるので有界である。</p>
+                <p className="mt-2"><InlineMath math="\Phi" /> が順序を保つことは定義から従う。加法については、<InlineMath math="\{q \mid q \le x + y\}" /> と <InlineMath math="\{p + r \mid p \le x,\ r \le y\}" /> が互いに他の上界を共有する（有理数の稠密性による）ことと、Proposition 2.1-3 により <InlineMath math="\Phi(x + y) = \Phi(x) + \Phi(y)" /> を得る。<InlineMath math="x, y > 0" /> の乗法も同様に <InlineMath math="\Phi(xy) = \Phi(x)\Phi(y)" /> を得て、一般の符号に拡張する。順序を保つ写像は単射である。全射性は、<InlineMath math="z \in F_2" /> に対し <InlineMath math="x = \sup\{q \in \mathbb{Q} \mid q \le z\} \in F_1" /> をとり、有理数による近似から <InlineMath math="\Phi(x) = z" /> を確かめればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.4-2 (有理数体との比較)">
+                <p><InlineMath math="\mathbb{Q}" /> は順序体であるが、Proposition 1.1-1 により上に有界な集合 <InlineMath math="A = \{q \mid q > 0,\ q^2 < 2\}" /> が上限を持たないので、完備順序体ではない。したがって、完備順序体の一意性（Theorem 1.4-1 と Theorem 1.4-2）により、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> と同型でない。</p>
+            </ContentBox>
+
+            <p>
+                一意性は、実数の公理的な取り扱いを正当化します。
             </p>
 
             <ContentBox type="remark" title="完備順序体としての実数体の一意性">

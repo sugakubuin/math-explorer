@@ -2,172 +2,185 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function CohomologyCalculationExamples() {
+export default function SubgradientMethod() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前節で導いたマイヤー・ビエトリス完全系列と、ポアンカレの補題（可縮な空間のコホモロジーは自明）を組み合わせることで、様々な多様体のド・ラームコホモロジー群を具体的に計算することができます。
-                ここでは、球面、トーラス、実射影空間という代表的な多様体の計算例を紹介します。
+            <p>
+                本節では、非平滑な凸関数を最小化するための基本的な反復アルゴリズムである<b>劣勾配法（subgradient method）</b>について解説します。劣勾配法は、微分可能な関数の最適化で用いられる勾配降下法を、劣微分を用いて微分不可能な凸関数へと自然に拡張したものです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">球面のコホモロジー</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">劣勾配法のアルゴリズム</h2>
 
-            <p className="leading-relaxed">
-                <InlineMath math="n" /> 次元球面 <InlineMath math="S^n" /> のコホモロジー群は、次元に関する帰納法を用いて計算できます。
-                <InlineMath math="S^n" /> は、少しだけ重なりを持たせた2つの「半球」によって被覆されます。
+            <p>
+                まずは劣勾配法の定義を与えます。勾配降下法では現在の点における勾配の逆方向に進みますが、劣勾配法では劣勾配の一つを選び、その逆方向に進みます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.4-1 (<InlineMath math="H^k_{\mathrm{dR}}(S^n)" /> の計算)</span>}>
+            <ContentBox type="definition" title="Definition 7.4-1 (劣勾配法)">
                 <p>
-                    <InlineMath math="S^n" /> を、北極 <InlineMath math="N" /> を除いた開集合 <InlineMath math="U = S^n \setminus \{N\}" /> と、南極 <InlineMath math="S" /> を除いた開集合 <InlineMath math="V = S^n \setminus \{S\}" /> で被覆する。
-                    立体射影により、<InlineMath math="U" /> と <InlineMath math="V" /> はそれぞれ <InlineMath math="\mathbb{R}^n" /> と微分同相であり、特に可縮である。
-                    また、その共通部分 <InlineMath math="U \cap V = S^n \setminus \{N, S\}" /> は、赤道 <InlineMath math="S^{n-1}" /> と開区間 <InlineMath math="(-1, 1)" /> の直積 <InlineMath math="S^{n-1} \times (-1, 1)" /> と微分同相であり、<InlineMath math="S^{n-1}" /> とホモトピー同値である。
+                    凸関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R}" /> を最小化する<b>劣勾配法</b>は、初期点 <InlineMath math="x_0 \in \mathbb{R}^n" /> から出発し、以下の反復式で点列 <InlineMath math="\{x_k\}" /> を生成する。
                 </p>
-                <p className="mt-2">
-                    マイヤー・ビエトリス完全系列を書き下す。
-                </p>
-                <BlockMath math="\cdots \to H^k(U) \oplus H^k(V) \xrightarrow{s} H^k(U \cap V) \xrightarrow{\delta} H^{k+1}(S^n) \xrightarrow{r} H^{k+1}(U) \oplus H^{k+1}(V) \to \cdots" />
-                <p className="mt-2">
-                    ポアンカレの補題より、<InlineMath math="k \geq 1" /> のとき <InlineMath math="H^k(U) = H^k(V) = 0" /> である。
-                    また、<InlineMath math="H^{k+1}(U) = H^{k+1}(V) = 0" /> でもある。
-                    したがって、完全系列の <InlineMath math="k \geq 1" /> の部分は
-                </p>
-                <BlockMath math="0 \to H^k(U \cap V) \xrightarrow{\delta} H^{k+1}(S^n) \to 0" />
-                <p className="mt-2">
-                    となる。完全性より、<InlineMath math="\delta" /> は同型写像である。
-                    ホモトピー不変性より <InlineMath math="H^k(U \cap V) \cong H^k(S^{n-1})" /> であるから、
-                </p>
-                <BlockMath math="H^{k+1}(S^n) \cong H^k(S^{n-1}) \quad (k \geq 1)" />
-                <p className="mt-2">
-                    という漸化式が得られる。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="k=0" /> の部分の完全系列を考える。
-                </p>
-                <BlockMath math="0 \to H^0(S^n) \xrightarrow{r} H^0(U) \oplus H^0(V) \xrightarrow{s} H^0(U \cap V) \xrightarrow{\delta} H^1(S^n) \to 0" />
-                <p className="mt-2">
-                    <InlineMath math="S^n, U, V" /> はすべて連結（<InlineMath math="n \geq 1" />）なので、<InlineMath math="H^0" /> はすべて <InlineMath math="\mathbb{R}" /> に同型である。
-                    <InlineMath math="U \cap V \simeq S^{n-1}" /> の連結成分の数は、<InlineMath math="n \geq 2" /> ならば1個（<InlineMath math="H^0 \cong \mathbb{R}" />）、<InlineMath math="n=1" /> ならば2個（<InlineMath math="H^0 \cong \mathbb{R}^2" />）である。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n \geq 2" /> のとき、<InlineMath math="s : \mathbb{R} \oplus \mathbb{R} \to \mathbb{R}" /> は <InlineMath math="s(c_1, c_2) = c_1 - c_2" /> であり全射である。
-                    完全性より <InlineMath math="\ker(\delta) = \mathrm{im}(s) = \mathbb{R}" />、かつ <InlineMath math="\delta" /> は全射なので、<InlineMath math="H^1(S^n) \cong \mathbb{R}/\mathbb{R} = 0" /> となる。
-                    これを漸化式 <InlineMath math="H^{k+1}(S^n) \cong H^k(S^{n-1})" /> と組み合わせることで、帰納的に
-                </p>
-                <BlockMath math="H^k_{\mathrm{dR}}(S^n) \cong \begin{cases} \mathbb{R} & (k = 0, n) \\ 0 & (\text{それ以外}) \end{cases}" />
-                <p className="mt-2">
-                    が得られる。
+                <BlockMath math="x_{k+1} = x_k - \alpha_k g_k" />
+                <p>
+                    ここで、<InlineMath math="g_k \in \partial f(x_k)" /> は <InlineMath math="x_k" /> における任意の劣勾配であり、<InlineMath math="\alpha_k > 0" /> はステップサイズ（学習率）である。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                特に <InlineMath math="S^1" /> の場合は、<InlineMath math="n=1" /> のときの <InlineMath math="H^1" /> の計算が少し異なりますが、結果は同じになります。
-                これは、<InlineMath math="S^1" /> 上の角度形式 <InlineMath math="d\theta" /> が <InlineMath math="H^1" /> の生成元となることと整合しています。
+            <p>
+                劣勾配法において重要な注意点があります。通常の勾配降下法とは異なり、マイナス劣勾配の方向 <InlineMath math="-g_k" /> は必ずしも関数値を減少させる降下方向とは限りません。そのため、関数値 <InlineMath math="f(x_k)" /> は反復ごとに単調に減少するわけではなく、振動しながら最適解に近づいていくのが一般的です。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.4-2 (<InlineMath math="S^1" /> の場合の直接的確認)</span>}>
+            <ContentBox type="remark" title="降下方向とは限らない理由とステップサイズの重要性">
                 <p>
-                    <InlineMath math="H^1_{\mathrm{dR}}(S^1) \cong \mathbb{R}" /> であることを、微分形式の積分を用いて直接確認する。
+                    劣勾配は関数の大域的な下界（支持超平面）を与えるものであり、局所的な減少方向を常に指し示すわけではありません。反復の途中で関数値が増加することもあるため、アルゴリズムの評価はこれまでの最良値 <InlineMath math="\min_{j \leq k} f(x_j)" /> を用いて行われます。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="S^1" /> 上の1-形式 <InlineMath math="\omega = d\theta" /> を考える。
-                    <InlineMath math="S^1" /> は1次元なので、任意の1-形式は閉形式（<InlineMath math="d\omega = 0" />）である。
-                    一方、<InlineMath math="\omega" /> の <InlineMath math="S^1" /> 全体での積分は <InlineMath math="\int_{S^1} d\theta = 2\pi \neq 0" /> である。
+                <p>
+                    また、勾配法では最適解に近づくと勾配が <InlineMath math="0" /> に近づくため自然とステップ幅が小さくなりますが、非平滑な関数では最適解の近傍でも劣勾配のノルムが <InlineMath math="0" /> に収束しないことがあります（例：<InlineMath math="f(x) = |x|" /> の原点近傍では劣勾配の大きさは常に <InlineMath math="1" />）。したがって、ステップサイズ <InlineMath math="\alpha_k" /> を適切に減少させることが収束の鍵となります。
                 </p>
-                <p className="mt-2">
-                    もし <InlineMath math="\omega" /> が完全形式（<InlineMath math="\omega = df" />）であれば、ストークスの定理より
+            </ContentBox>
+
+            <p>
+                次に、劣勾配法が最適解に収束するためのステップサイズの条件と、その証明を与えます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 7.4-1 (ステップサイズ条件)">
+                <p>
+                    凸関数 <InlineMath math="f" /> が最適解 <InlineMath math="x^*" /> を持つとする。劣勾配のノルムが有界（すなわち、すべての <InlineMath math="k" /> に対して <InlineMath math="\|g_k\| \leq G" /> となる定数 <InlineMath math="G > 0" /> が存在）であると仮定する。ステップサイズ <InlineMath math="\alpha_k > 0" /> が以下の条件を満たすとき、
                 </p>
-                <BlockMath math="\int_{S^1} \omega = \int_{S^1} df = \int_{\partial S^1} f = \int_{\emptyset} f = 0" />
-                <p className="mt-2">
-                    となるはずであり、矛盾する。したがって <InlineMath math="\omega" /> は完全形式ではなく、そのコホモロジー類 <InlineMath math="[\omega] \in H^1_{\mathrm{dR}}(S^1)" /> は非零である。
-                    任意の閉1-形式 <InlineMath math="\eta" /> に対して、<InlineMath math="c = \frac{1}{2\pi} \int_{S^1} \eta" /> とおくと、<InlineMath math="\int_{S^1} (\eta - c\omega) = 0" /> となる。
-                    積分が零になる閉形式は完全形式であることが示せるため、<InlineMath math="[\eta] = c[\omega]" /> となり、<InlineMath math="[\omega]" /> が <InlineMath math="H^1" /> の基底（1次元）であることがわかる。
+                <BlockMath math="\sum_{k=0}^\infty \alpha_k = \infty, \quad \sum_{k=0}^\infty \alpha_k^2 < \infty"
+                />
+                <p>
+                    アルゴリズムによって生成された点列のこれまでの最良値は最適値 <InlineMath math="f^* = f(x^*)" /> に収束する。
                 </p>
+                <BlockMath math="\lim_{k \to \infty} \min_{j \leq k} f(x_j) = f^*"
+                />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    最適解 <InlineMath math="x^*" /> と現在の点 <InlineMath math="x_{k+1}" /> の距離の二乗を評価する。更新式 <InlineMath math="x_{k+1} = x_k - \alpha_k g_k" /> より、
+                </p>
+                <BlockMath math="\begin{aligned}
+                    \|x_{k+1} - x^*\|^2 &= \|x_k - \alpha_k g_k - x^*\|^2 \\
+                    &= \|x_k - x^*\|^2 - 2\alpha_k \langle g_k, x_k - x^* \rangle + \alpha_k^2 \|g_k\|^2.
+                \end{aligned}"
+                />
+                <p>
+                    <InlineMath math="g_k \in \partial f(x_k)" /> であるから、劣勾配の定義より
+                </p>
+                <BlockMath math="\begin{aligned} &f(x^*) \geq f(x_k) + \langle g_k, x^* - x_k \rangle \\ &\quad \implies -\langle g_k, x_k - x^* \rangle \leq -(f(x_k) - f(x^*)). \end{aligned}"
+                />
+                <p>
+                    これを代入して距離の再帰不等式を得る。
+                </p>
+                <BlockMath math="\|x_{k+1} - x^*\|^2 \leq \|x_k - x^*\|^2 - 2\alpha_k(f(x_k) - f^*) + \alpha_k^2\|g_k\|^2."
+                />
+                <p>
+                    この不等式を <InlineMath math="j=0, \dots, k" /> について加え合わせる（テレスコープ和）。
+                </p>
+                <BlockMath math="\begin{aligned} &\|x_{k+1} - x^*\|^2 \\ &\leq \|x_0 - x^*\|^2 - 2\sum_{j=0}^k \alpha_j(f(x_j) - f^*) + \sum_{j=0}^k \alpha_j^2\|g_j\|^2. \end{aligned}"
+                />
+                <p>
+                    <InlineMath math="\|x_{k+1} - x^*\|^2 \geq 0" /> であり、<InlineMath math="\|g_j\| \leq G" /> より、
+                </p>
+                <BlockMath math="2\sum_{j=0}^k \alpha_j(f(x_j) - f^*) \leq \|x_0 - x^*\|^2 + G^2 \sum_{j=0}^k \alpha_j^2."
+                />
+                <p>
+                    <InlineMath math="f_{best}^{(k)} = \min_{j \leq k} f(x_j)" /> とおくと、<InlineMath math="f(x_j) - f^* \geq f_{best}^{(k)} - f^*" /> なので、
+                </p>
+                <BlockMath math="2(f_{best}^{(k)} - f^*) \sum_{j=0}^k \alpha_j \leq \|x_0 - x^*\|^2 + G^2 \sum_{j=0}^k \alpha_j^2."
+                />
+                <BlockMath math="f_{best}^{(k)} - f^* \leq \frac{\|x_0 - x^*\|^2 + G^2 \sum_{j=0}^k \alpha_j^2}{2 \sum_{j=0}^k \alpha_j}."
+                />
+                <p>
+                    仮定より <InlineMath math="\sum \alpha_j = \infty" /> かつ <InlineMath math="\sum \alpha_j^2 < \infty" /> なので、<InlineMath math="k \to \infty" /> のとき右辺は <InlineMath math="0" /> に収束する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">トーラスと実射影空間</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束速度の評価</h2>
 
-            <p className="leading-relaxed">
-                トーラス <InlineMath math="T^2 = S^1 \times S^1" /> のコホモロジーも、マイヤー・ビエトリス完全系列を用いて計算できます。
+            <p>
+                ステップサイズを適切に選ぶことで、劣勾配法がどの程度の速さで最適解に近づくか（収束速度）を評価することができます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.4-3 (<InlineMath math="H^k_{\mathrm{dR}}(T^2)" /> の計算)</span>}>
+            <ContentBox type="theorem" title="Theorem 7.4-1 (固定ステップサイズにおける収束速度)">
                 <p>
-                    <InlineMath math="T^2" /> を、<InlineMath math="S^1" /> の被覆 <InlineMath math="U, V" /> ともう一つの <InlineMath math="S^1" /> との直積として被覆する。
-                    すなわち、<InlineMath math="\tilde{U} = U \times S^1" />、<InlineMath math="\tilde{V} = V \times S^1" /> とする。
-                    これらは円柱面 <InlineMath math="\mathbb{R} \times S^1" /> と微分同相であり、<InlineMath math="S^1" /> とホモトピー同値である。
-                    また、<InlineMath math="\tilde{U} \cap \tilde{V} = (U \cap V) \times S^1" /> は2つの円柱面の非交和であり、<InlineMath math="S^1 \sqcup S^1" /> とホモトピー同値である。
+                    一定のステップサイズ <InlineMath math="\alpha_k = \alpha = \frac{R}{G\sqrt{k+1}}" /> （ここで <InlineMath math="R = \|x_0 - x^*\|" /> は初期点と最適解の距離の上界）を用いた場合、<InlineMath math="k" /> 回の反復後の最良値について以下の評価が成り立つ。
                 </p>
-                <p className="mt-2">
-                    マイヤー・ビエトリス完全系列にこれらのホモトピー同値な空間のコホモロジー（<InlineMath math="S^1" /> の結果）を代入して計算を進めると、
-                </p>
-                <BlockMath math="H^k_{\mathrm{dR}}(T^2) \cong \begin{cases} \mathbb{R} & (k = 0) \\ \mathbb{R}^2 & (k = 1) \\ \mathbb{R} & (k = 2) \\ 0 & (k \geq 3) \end{cases}" />
-                <p className="mt-2">
-                    が得られる。
-                    （より一般に、直積多様体のコホモロジーを計算する「キュネットの公式（Künneth formula）」を用いれば、<InlineMath math="H^*(M \times N) \cong H^*(M) \otimes H^*(N)" /> として直接導くこともできる。）
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="H^1 \cong \mathbb{R}^2" /> の基底は、2つの「穴（経線と緯線）」の周りを回る角度形式 <InlineMath math="[d\theta_1]" /> と <InlineMath math="[d\theta_2]" /> で与えられる。
-                    <InlineMath math="H^2 \cong \mathbb{R}" /> の基底は、面積形式 <InlineMath math="[d\theta_1 \wedge d\theta_2]" /> である。
-                </p>
+                <BlockMath math="\min_{j \leq k}f(x_j) - f^* \leq \frac{RG}{\sqrt{k+1}} = O(1/\sqrt{k})"
+                />
             </ContentBox>
 
-            <p className="leading-relaxed">
-                最後に、向き付け不可能な多様体である実射影空間の例を見ます。
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    Proposition 7.4-1 の証明で導出した不等式
+                </p>
+                <BlockMath math="f_{best}^{(k)} - f^* \leq \frac{\|x_0 - x^*\|^2 + G^2 \sum_{j=0}^k \alpha_j^2}{2 \sum_{j=0}^k \alpha_j}"
+                />
+                <p>
+                    において、<InlineMath math="\alpha_j = \alpha" /> を代入すると、<InlineMath math="\sum_{j=0}^k \alpha_j = (k+1)\alpha" />、<InlineMath math="\sum_{j=0}^k \alpha_j^2 = (k+1)\alpha^2" /> となる。
+                </p>
+                <BlockMath math="f_{best}^{(k)} - f^* \leq \frac{R^2 + G^2 (k+1)\alpha^2}{2(k+1)\alpha} = \frac{R^2}{2(k+1)\alpha} + \frac{G^2 \alpha}{2}."
+                />
+                <p>
+                    右辺を <InlineMath math="\alpha" /> の関数として最小化する。<InlineMath math="\alpha = \frac{R}{G\sqrt{k+1}}" /> を代入すると、
+                </p>
+                <BlockMath math="\begin{aligned} f_{best}^{(k)} - f^* &\leq \frac{R^2}{2(k+1) \frac{R}{G\sqrt{k+1}}} + \frac{G^2}{2} \frac{R}{G\sqrt{k+1}} \\ &= \frac{RG}{2\sqrt{k+1}} + \frac{RG}{2\sqrt{k+1}} = \frac{RG}{\sqrt{k+1}}. \end{aligned}"
+                />
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この定理から、非平滑な関数に対して最適解に近づく具体的なステップサイズの設定と、その反復ごとの振る舞いを確認してみましょう。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.4-4 (<InlineMath math="\mathbb{R}P^2" /> のコホモロジー)</span>}>
+            <ContentBox type="example" title="Example 7.4-1">
                 <p>
-                    実射影平面 <InlineMath math="\mathbb{R}P^2" /> のコホモロジーを計算する。
-                    <InlineMath math="\mathbb{R}P^2" /> は球面 <InlineMath math="S^2" /> の対蹠点を同一視した商空間であり、二重被覆写像 <InlineMath math="\pi : S^2 \to \mathbb{R}P^2" /> が存在する。
+                    関数 <InlineMath math="f(x) = |x|" /> を最小化する問題を考える。最適解は明らかに <InlineMath math="x^* = 0" /> であり、<InlineMath math="f^* = 0" /> である。初期点を <InlineMath math="x_0 = 5" /> とし、ステップサイズを <InlineMath math="\alpha_k = 1/\sqrt{k+1}" /> とする。<InlineMath math="x \neq 0" /> における劣勾配は <InlineMath math="g = \mathrm{sign}(x)" /> である。
                 </p>
-                <p className="mt-2">
-                    対蹠写像 <InlineMath math="A : S^2 \to S^2" />（<InlineMath math="A(x) = -x" />）が引き起こす引き戻し <InlineMath math="A^* : H^k(S^2) \to H^k(S^2)" /> を考える。
-                    <InlineMath math="\mathbb{R}P^2" /> 上の微分形式 <InlineMath math="\omega" /> は、<InlineMath math="S^2" /> 上の <InlineMath math="A" />-不変な（<InlineMath math="A^*\tilde{\omega} = \tilde{\omega}" /> を満たす）微分形式 <InlineMath math="\tilde{\omega} = \pi^*\omega" /> と1対1に対応する。
+                <p>
+                    最初の数ステップの計算を行う：
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="k=2" /> のとき、<InlineMath math="S^2" /> の面積形式 <InlineMath math="\sigma" /> に対して、<InlineMath math="A" /> は向きを反転させる（ヤコビ行列式が負）ため、<InlineMath math="A^*\sigma = -\sigma" /> となる。
-                    したがって、<InlineMath math="A" />-不変な2-形式は <InlineMath math="0" /> しか存在しない。
-                    これにより、<InlineMath math="H^2_{\mathrm{dR}}(\mathbb{R}P^2) = 0" /> となる。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="H^1(S^2) = 0" /> より、<InlineMath math="H^1_{\mathrm{dR}}(\mathbb{R}P^2) = 0" /> も従う。
-                    <InlineMath math="\mathbb{R}P^2" /> は連結なので <InlineMath math="H^0 \cong \mathbb{R}" /> である。
-                </p>
-                <p className="mt-2">
-                    まとめると、
-                </p>
-                <BlockMath math="H^k_{\mathrm{dR}}(\mathbb{R}P^2) \cong \begin{cases} \mathbb{R} & (k = 0) \\ 0 & (\text{それ以外}) \end{cases}" />
-                <p className="mt-2">
-                    となる。最高次のコホモロジーが <InlineMath math="0" /> になるのは、<InlineMath math="\mathbb{R}P^2" /> が向き付け不可能であることに由来する一般的な性質である。
+                <ul className="list-disc list-inside space-y-2">
+                    <li>
+                        <InlineMath math="k=0" />: <InlineMath math="x_0 = 5" />. <InlineMath math="g_0 = \mathrm{sign}(5) = 1" />. <InlineMath math="\alpha_0 = 1/\sqrt{1} = 1" />. <br />
+                        <InlineMath math="x_1 = 5 - 1 \cdot 1 = 4" />. <InlineMath math="f(x_1) = 4" />.
+                    </li>
+                    <li>
+                        <InlineMath math="k=1" />: <InlineMath math="x_1 = 4" />. <InlineMath math="g_1 = 1" />. <InlineMath math="\alpha_1 = 1/\sqrt{2} \approx 0.707" />. <br />
+                        <InlineMath math="x_2 = 4 - 0.707 \approx 3.293" />. <InlineMath math="f(x_2) \approx 3.293" />.
+                    </li>
+                    <li>
+                        <InlineMath math="k=2" />: <InlineMath math="x_2 \approx 3.293" />. <InlineMath math="g_2 = 1" />. <InlineMath math="\alpha_2 = 1/\sqrt{3} \approx 0.577" />. <br />
+                        <InlineMath math="x_3 \approx 3.293 - 0.577 = 2.716" />.
+                    </li>
+                </ul>
+                <p>
+                    このように、原点に向かって着実に進んでいることがわかる。ただし、原点を行き過ぎた後は符号が反転し、振動しながら収束していく。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ベッチ数とオイラー標数">
+            <ContentBox type="remark" title="情報理論的下界と収束速度の意味">
                 <p>
-                    <InlineMath math="k" /> 次ド・ラームコホモロジー群の次元 <InlineMath math="b_k = \dim H^k_{\mathrm{dR}}(M)" /> を<strong>ベッチ数（Betti number）</strong>と呼びます。
-                    ベッチ数は多様体の「<InlineMath math="k" /> 次元の穴の数」を表す位相不変量です。
-                    これらを交代和した
-                </p>
-                <BlockMath math="\chi(M) = \sum_{k=0}^n (-1)^k b_k" />
-                <p className="mt-2">
-                    を<strong>オイラー標数（Euler characteristic）</strong>と呼びます。
-                    例えば、<InlineMath math="S^2" /> では <InlineMath math="b_0=1, b_1=0, b_2=1" /> より <InlineMath math="\chi(S^2) = 1 - 0 + 1 = 2" />、
-                    <InlineMath math="T^2" /> では <InlineMath math="b_0=1, b_1=2, b_2=1" /> より <InlineMath math="\chi(T^2) = 1 - 2 + 1 = 0" /> となります。
-                    このオイラー標数は、微分幾何II（4-6）で学ぶ「ガウス-ボンネの定理」によって、多様体の「全曲率」と驚くべき形で結びつきます。
+                    劣勾配法の収束速度 <InlineMath math="O(1/\sqrt{k})" /> は、滑らかな凸関数に対する勾配法の収束速度 <InlineMath math="O(1/k)" /> に比べて非常に遅いです。しかし、これはアルゴリズムの欠陥ではなく、<b>非平滑な凸最適化問題における情報理論的な限界</b>を達成している最善の速度であることが知られています。関数値とその劣勾配のみしか利用できない（一次の手法）場合、どのようなアルゴリズムであっても <InlineMath math="O(1/\sqrt{k})" /> より速く収束させることは一般には不可能です。より高速な収束を得るためには、関数の構造（例えば §7.5 で学ぶ近接作用素の利用）を活用する必要があります。
                 </p>
             </ContentBox>
 
+            {/* Summary */}
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>マイヤー・ビエトリス完全系列を用いることで、球面 <InlineMath math="S^n" /> のコホモロジーが帰納的に計算できる（<InlineMath math="H^0 \cong \mathbb{R}, H^n \cong \mathbb{R}" />、他は <InlineMath math="0" />）。</li>
-                    <li>トーラス <InlineMath math="T^2" /> のコホモロジーは <InlineMath math="H^0 \cong \mathbb{R}, H^1 \cong \mathbb{R}^2, H^2 \cong \mathbb{R}" /> となり、2つの1次元の穴と1つの2次元の穴（空洞）を持つことを反映している。</li>
-                    <li>向き付け不可能な多様体（例えば <InlineMath math="\mathbb{R}P^2" />）では、最高次のコホモロジーは <InlineMath math="0" /> となる。</li>
-                    <li>コホモロジー群の次元（ベッチ数）の交代和はオイラー標数を与え、多様体の重要な位相不変量となる。</li>
+                    <li>劣勾配法は、非平滑凸関数に対する勾配降下法の自然な拡張である。</li>
+                    <li>劣勾配の方向は必ずしも降下方向ではないため、関数値は単調には減少しない。</li>
+                    <li>収束にはステップサイズ <InlineMath math="\alpha_k" /> が <InlineMath math="\sum \alpha_k = \infty" /> かつ <InlineMath math="\sum \alpha_k^2 < \infty" /> を満たすように徐々に小さくする必要がある。</li>
+                    <li>適切なステップサイズの下で、劣勾配法の収束速度は <InlineMath math="O(1/\sqrt{k})" /> となり、これは非平滑凸最適化の理論的限界に等しい。</li>
                 </ul>
             </ContentBox>
         </section>

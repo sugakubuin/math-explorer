@@ -2,106 +2,72 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SubgroupsDefinitionAndCriteria() {
+export default function FixedPointSet() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群 <InlineMath math="G" /> の部分集合が、それ自身もまた同じ演算で群をなしているとき、それを「部分群」と呼びます。
-                部分集合が群であるかどうかを効率的に判定するための手法を学びましょう。
+            <p>
+                Chapter 8 では、群の作用において「ある要素がどこへ動くか（軌道）」や「ある要素を動かさない群の要素は何か（固定部分群）」について考察しました。本章では視点を少し変えて、「群のある特定の要素」に着目し、その要素が「どの要素を動かさないままにするか」を考えます。この概念は、対称性を利用した高度な数え上げ問題（塗り分け問題など）を解くための強力な定理「バーンサイドの補題」の基礎となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">部分群の定義と判定法</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">不動点集合の定義</h2>
 
-            <ContentBox type="definition" title="Definition 2.1-1 (部分群)">
-                <p>
-                    群 <InlineMath math="(G, \cdot)" /> の部分集合 <InlineMath math="H \subset G" /> が、<InlineMath math="G" /> の演算に関して群をなすとき、
-                    <InlineMath math="H" /> を <InlineMath math="G" /> の<b>部分群 (Subgroup)</b>と呼び、<InlineMath math="H \leq G" /> と表記する。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                部分集合が「同じ演算で群をなす」とは、単に集合として含まれているだけでなく、<InlineMath math="G" /> で定義された演算が <InlineMath math="H" /> の中でも完結し、
-                群の公理（単位元、逆元の存在など）をすべて満たしていることを意味します。
+            <p>
+                群の特定の要素 <InlineMath math="g \in G" /> によって動かされないような集合 <InlineMath math="X" /> の要素たちを集めたものを、<InlineMath math="g" /> に関する<b>不動点集合（Fixed-point set）</b>と呼びます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.1-1 (2条件判定法)">
+            <ContentBox type="definition" title="Definition 2.1-1 (不動点集合)">
                 <p>
-                    空でない部分集合 <InlineMath math="H \subset G" /> が <InlineMath math="G" /> の部分群であるための必要十分条件は、次の 2 条件を満たすことである：
+                    群 <InlineMath math="G" /> が集合 <InlineMath math="X" /> に作用しているとする。<InlineMath math="g \in G" /> に対して、<InlineMath math="g" /> の作用によって変化しない <InlineMath math="X" /> の要素全体の集合を <InlineMath math="X^g" /> と書き、<InlineMath math="g" /> の<b>不動点集合</b>と呼ぶ。
+                </p>
+                <BlockMath math="X^g = \{x \in X \mid g \cdot x = x\}" />
+            </ContentBox>
+
+            <ContentBox type="remark" title="固定部分群と不動点集合の違い">
+                <p>
+                    固定部分群 <InlineMath math="G_x" /> と不動点集合 <InlineMath math="X^g" /> は記号が似ていますが、全く異なる空間の部分集合であることに注意してください。
                 </p>
                 <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="a, b \in H \implies ab \in H" /> （演算について閉じている）</li>
-                    <li><InlineMath math="a \in H \implies a^{-1} \in H" /> （逆元について閉じている）</li>
+                    <li><InlineMath math="G_x \subset G" /> ：<b>要素 <InlineMath math="x \in X" /> を主役</b>とし、それを動かさない<b>群の要素</b>を集めたもの。</li>
+                    <li><InlineMath math="X^g \subset X" /> ：<b>群の要素 <InlineMath math="g \in G" /> を主役</b>とし、それが動かさない<b>集合の要素</b>を集めたもの。</li>
                 </ul>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この判定法は、群の公理のうち結合律が親の群 <InlineMath math="G" /> から自動的に継承されることを利用しています。
-                したがって、閉性と逆元の存在のみを確認すれば十分です。
+            <p>
+                この不動点集合の大きさ（要素数）について、いくつかの基本的な性質が成り立ちます。特に、共役な関係にある群の要素は、同じ数だけ不動点を持つという性質は重要です。
             </p>
 
-            <ContentBox type="proof" title="Proof">
+            <ContentBox type="proposition" title="Proposition 2.1-1 (不動点集合の基本性質)">
                 <p>
-                    <InlineMath math="H" /> が部分群ならば、群の定義より演算および逆元について閉じていることは明らかである。
-                    逆に、2条件を満たすとする。
+                    有限群 <InlineMath math="G" /> の有限集合 <InlineMath math="X" /> への作用において、以下の性質が成り立つ。
                 </p>
-                <ul className="list-decimal list-inside space-y-4 mt-2">
-                    <li>
-                        <b>単位元の存在</b>：
-                        <InlineMath math="H \neq \emptyset" /> であるから、ある元 <InlineMath math="a \in H" /> が存在する。
-                        条件 (ii) より <InlineMath math="a^{-1} \in H" /> であり、条件 (i) より <InlineMath math="e = aa^{-1} \in H" /> となる。
-                    </li>
-                    <li>
-                        <b>結合律</b>：
-                        結合律は親の群 <InlineMath math="G" /> の元としての基本的な性質であるため、その部分集合である <InlineMath math="H" /> の元についても当然成り立つ。
-                    </li>
-                    <li>
-                        <b>逆元の存在と閉性</b>：
-                        これらは条件 (i), (ii) そのものである。
-                    </li>
-                </ul>
-                <p className="mt-4">
-                    以上より、<InlineMath math="H" /> は群の公理をすべて満たし、部分群となる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                さらに、これら 2 つの条件を 1 つにまとめることも可能です。この判定法は計算実務で非常によく使われます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.1-2 (1条件判定法)">
-                <p>
-                    空でない部分集合 <InlineMath math="H \subset G" /> が <InlineMath math="G" /> の部分群であるための必要十分条件は、次を満たすことである：
-                    <BlockMath math="a, b \in H \implies ab^{-1} \in H" />
-                </p>
+                <ol className="list-decimal list-inside space-y-2 mt-2">
+                    <li><InlineMath math="|X^e| = |X|" /> （単位元はすべての要素を固定する）</li>
+                    <li><InlineMath math="|X^g| = |X^{g^{-1}}|" /> （ある要素とその逆元は同じ要素を固定する）</li>
+                    <li><InlineMath math="g, h \in G" /> に対して、<InlineMath math="|X^{hgh^{-1}}| = |X^g|" /> が成り立つ。<br />すなわち、<b>互いに共役な群の要素は、同じ大きさの不動点集合を持つ。</b></li>
+                </ol>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="H \leq G" /> ならば、<InlineMath math="b \in H \implies b^{-1} \in H" /> であり、閉性より <InlineMath math="ab^{-1} \in H" /> となる。
-                    逆に条件が成り立つとき、Proposition 2.1-1 の 2 条件が導かれることを示す。
+                    性質 1 と 2 は定義から明らかである。性質 3（共役な元の不動点集合の大きさが等しいこと）を示す。
                 </p>
-                <ul className="list-decimal list-inside space-y-4 mt-2">
-                    <li>
-                        <b>単位元と逆元の存在</b>：
-                        <InlineMath math="H \neq \emptyset" /> より <InlineMath math="a \in H" /> をとる。
-                        条件において <InlineMath math="b = a" /> とすれば、<InlineMath math="e = aa^{-1} \in H" /> が得られる。
-                        さらに <InlineMath math="a = e" /> とおけば、任意の <InlineMath math="b \in H" /> に対し <InlineMath math="eb^{-1} = b^{-1} \in H" /> となり、逆元の存在が示される。
-                    </li>
-                    <li>
-                        <b>演算の閉性</b>：
-                        <InlineMath math="a, b \in H" /> とする。既に示した通り <InlineMath math="b^{-1} \in H" /> である。
-                        ここで条件において「<InlineMath math="b" /> の代わりに <InlineMath math="b^{-1}" />」を用いると、
-                        <BlockMath math="a(b^{-1})^{-1} = ab \in H" />
-                        となり、演算について閉じていることが示される。
-                    </li>
-                </ul>
-                <p className="mt-4">
-                    したがって、Proposition 2.1-1 により <InlineMath math="H" /> は <InlineMath math="G" /> の部分群である。
+                <p>
+                    写像 <InlineMath math="f : X^g \to X^{hgh^{-1}}" /> を <InlineMath math="f(x) = h \cdot x" /> で定義する。これが全単射であることを示せばよい。
+                </p>
+                <p>
+                    まず、<InlineMath math="x \in X^g" />（すなわち <InlineMath math="g \cdot x = x" />）のとき、<InlineMath math="h \cdot x" /> が本当に <InlineMath math="X^{hgh^{-1}}" /> に属するか（well-defined性）を確認する。<InlineMath math="hgh^{-1}" /> を <InlineMath math="h \cdot x" /> に作用させると、
+                </p>
+                <BlockMath math="\begin{aligned} (hgh^{-1}) \cdot (h \cdot x) &= h \cdot (g \cdot (h^{-1} \cdot (h \cdot x))) \\ &= h \cdot (g \cdot x) = h \cdot x \end{aligned}" />
+                <p>
+                    となるため、確かに <InlineMath math="h \cdot x \in X^{hgh^{-1}}" /> である。
+                </p>
+                <p>
+                    次に、<InlineMath math="h \in G" /> は群の要素であるから、作用 <InlineMath math="x \mapsto h \cdot x" /> は可逆（逆写像は <InlineMath math="x \mapsto h^{-1} \cdot x" />）であり全単射である。その制限である <InlineMath math="f" /> も全単射となる。
+                </p>
+                <p>
+                    したがって、集合としての要素数は等しくなり、<InlineMath math="|X^{hgh^{-1}}| = |X^g|" /> が示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -110,70 +76,88 @@ export default function SubgroupsDefinitionAndCriteria() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">部分群の例と非例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">不動点集合の計算例</h2>
 
-            <p className="leading-relaxed">
-                どんな群にも必ず存在する「最も小さな」および「最も大きな」部分群から確認しましょう。
+            <p>
+                実際に幾何学的な作用を考え、群の各要素がどれくらいの不動点を持つのかを数えてみましょう。
             </p>
 
-            <ContentBox type="note" title="自明な部分群 (Trivial subgroups)">
+            <ContentBox type="example" title="Example 2.1-1 (正方形への回転作用と不動点集合)">
                 <p>
-                    任意の群 <InlineMath math="G" /> に対し、以下の 2 つは常に部分群となる。
+                    二面体群 <InlineMath math="D_4" /> の部分群である巡回群 <InlineMath math="G = \langle r \rangle \cong \mathbb{Z}/4\mathbb{Z}" />（<InlineMath math="r" /> は 90 度回転）が、正方形の頂点集合 <InlineMath math="X = \{1, 2, 3, 4\}" /> に作用している状況を考える。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>集合 <InlineMath math="\{e\}" /> （単位元のみからなる群）</li>
-                    <li>群 <InlineMath math="G" /> 自身</li>
+                <p>
+                    各要素の不動点集合 <InlineMath math="X^g" /> の大きさ <InlineMath math="|X^g|" /> を調べる。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="g = e" />（0 度回転）：すべての頂点は動かないので、<InlineMath math="X^e = \{1, 2, 3, 4\}" /> であり <InlineMath math="|X^e| = 4" />。</li>
+                    <li><InlineMath math="g = r" />（90 度回転）：すべての頂点は隣の頂点へ移動するため、固定される頂点はない。<InlineMath math="X^r = \emptyset" /> であり <InlineMath math="|X^r| = 0" />。</li>
+                    <li><InlineMath math="g = r^2" />（180 度回転）：頂点は対角線上の反対側へ移動するため、固定される頂点はない。<InlineMath math="X^{r^2} = \emptyset" /> であり <InlineMath math="|X^{r^2}| = 0" />。</li>
+                    <li><InlineMath math="g = r^3" />（270 度回転）：90 度回転と同様に固定される頂点はない。<InlineMath math="X^{r^3} = \emptyset" /> であり <InlineMath math="|X^{r^3}| = 0" />。</li>
                 </ul>
-                <p className="mt-2 leading-relaxed">
-                    これらを <b>自明な部分群</b> と呼ぶ。これら以外の部分群を<b>真部分群 (Proper subgroup)</b> といい、特に <InlineMath math="H \neq G" /> であることを強調するときは <InlineMath math="H < G" /> と記すこともある。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                次に、判定法を用いて具体的な部分集合が部分群になるかどうかを確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-1 (整数加法群 nℤ)">
                 <p>
-                    整数加法群 <InlineMath math="(\mathbb{Z}, +)" /> において、<InlineMath math="n" /> の倍数全体の集合 <InlineMath math="n\mathbb{Z} = \{ nk \mid k \in \mathbb{Z} \}" /> は部分群である。
-                    実際、<InlineMath math="na, nb \in n\mathbb{Z}" /> に対し、<InlineMath math="na - nb = n(a-b)" /> であり、これは再び <InlineMath math="n" /> の倍数であるため <InlineMath math="n\mathbb{Z}" /> に属する。
+                    このように、頂点のような単純な集合に対する回転作用では、単位元以外に不動点を持つ要素は存在しません。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                行列のように、演算が和ではなく積である場合も同様です。
+            <p>
+                しかし、作用に「反射（裏返し）」が含まれてくると状況が変わります。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-2 (特殊線形群 SL_n(ℝ))">
+            <ContentBox type="example" title="Example 2.1-2 (正方形への反射を含む作用の不動点集合)">
                 <p>
-                    行列の積を演算とする一般線形群 <InlineMath math="GL_n(\mathbb{R})" /> において、
-                    行列式が 1 の行列全体の集合 <InlineMath math="SL_n(\mathbb{R}) = \{ A \in GL_n(\mathbb{R}) \mid \det A = 1 \}" /> は部分群である。
-                    <BlockMath math="\det(AB^{-1}) = \det A (\det B)^{-1} = 1 \cdot 1^{-1} = 1" />
-                    より、1条件判定法を満たす。また、直交群 <InlineMath math="O_n(\mathbb{R}) = \{ A \in GL_n(\mathbb{R}) \mid AA^T = I \}" /> も同様に部分群をなす。
+                    同じく正方形の頂点集合 <InlineMath math="X = \{1, 2, 3, 4\}" /> に対して、今度は二面体群全体 <InlineMath math="G = D_4" /> が作用する場合を考える。<InlineMath math="D_4" /> の 8 つの要素すべてについて <InlineMath math="|X^g|" /> を数える。
                 </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                一方、一見すると部分群に見えても、公理の一部（特に逆元の存在や閉性）を欠く場合は部分群とは言えません。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-3 (部分群でない例)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>加法の正整数</b>：<InlineMath math="\mathbb{Z}_{>0} \subset \mathbb{Z}" /> は、<InlineMath math="1" /> の逆元 <InlineMath math="-1" /> を含まないため部分群ではない。
-                    </li>
-                    <li>
-                        <b>剰余群の部分集合</b>：<InlineMath math="\{0, 1\} \subset \mathbb{Z}/4\mathbb{Z}" /> は、<InlineMath math="1 + 1 = 2 \notin \{0, 1\}" /> より演算（閉性）について閉じていないため、部分群ではない。
-                    </li>
+                <p>
+                    回転 <InlineMath math="e, r, r^2, r^3" /> の不動点数は先ほど計算した通り 4, 0, 0, 0 である。<br />
+                    反射（裏返し）について考える。<InlineMath math="D_4" /> には 4 種類の反射の軸がある。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><b>向かい合う辺の中点を結ぶ軸（2本）：</b> 例えば頂点 1 と 2 の間を通る軸で折り返すと、1 と 2 が入れ替わり、3 と 4 が入れ替わる。固定される頂点はないので不動点数は 0。</li>
+                    <li><b>対角線を通る軸（2本）：</b> 例えば頂点 1 と 3 を通る対角線で折り返すと、2 と 4 は入れ替わるが、1 と 3 は軸の上にあるため動かない。したがって、これらの反射の不動点数はそれぞれ 2 である。</li>
                 </ul>
+                <p>
+                    これを表にまとめると以下のようになる。
+                </p>
+                <div className="overflow-x-auto mt-4">
+                    <table className="min-w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+                        <thead>
+                            <tr className="bg-slate-100 dark:bg-slate-700">
+                                <th className="py-2 px-4 border-b text-left">要素 <InlineMath math="g" /></th>
+                                <th className="py-2 px-4 border-b text-center"><InlineMath math="|X^g|" /></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td className="py-2 px-4 border-b"><InlineMath math="e" /></td>
+                                <td className="py-2 px-4 border-b text-center">4</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-4 border-b"><InlineMath math="r, r^3" /></td>
+                                <td className="py-2 px-4 border-b text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-4 border-b"><InlineMath math="r^2" /></td>
+                                <td className="py-2 px-4 border-b text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-4 border-b">辺の中点軸の反射(2つ)</td>
+                                <td className="py-2 px-4 border-b text-center">0</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-4 border-b">対角線軸の反射(2つ)</td>
+                                <td className="py-2 px-4 border-b text-center">2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>群 <InlineMath math="G" /> の部分集合 <InlineMath math="H" /> が、同じ演算で群をなすとき部分群（<InlineMath math="H \leq G" />）という。</li>
-                    <li>部分群であることの判定には、閉性と逆元の存在（2条件判定法）、あるいはそれらを一枚にまとめた <InlineMath math="ab^{-1} \in H" /> （1条件判定法）を用いる。</li>
-                    <li>整数群、行列群、剰余群などにおいて、特定の条件を満たす部分集合がしばしば重要な部分群を構成する。</li>
+                    <li>群の要素 <InlineMath math="g" /> を固定したとき、<InlineMath math="g" /> によって動かされない <InlineMath math="X" /> の要素全体を不動点集合 <InlineMath math="X^g" /> という。</li>
+                    <li>固定部分群 <InlineMath math="G_x" /> は群 <InlineMath math="G" /> の部分集合（部分群）であるが、不動点集合 <InlineMath math="X^g" /> は作用を受ける空間 <InlineMath math="X" /> の部分集合である。</li>
+                    <li>互いに共役な群の要素は、同じ大きさの不動点集合を持つ（<InlineMath math="|X^{hgh^{-1}}| = |X^g|" />）。</li>
                 </ul>
             </ContentBox>
         </section>

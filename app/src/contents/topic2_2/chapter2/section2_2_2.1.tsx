@@ -15,7 +15,23 @@ export default function RolleTheorem() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極値の必要条件</h2>
 
-            <ContentBox type="theorem" title="Theorem 2.1-1 (内点における極値の必要条件：f'(c) = 0)">
+            <p>
+                関数のグラフの山の頂上や谷の底では、接線が水平になるはずだという直観があります。この直観を正確に述べるには、まず「山」「谷」にあたる概念を定義しておく必要があります。
+            </p>
+
+            <ContentBox type="definition" title="Definition 2.1-1 (極大値・極小値)">
+                <p>関数 <InlineMath math="f" /> が <InlineMath math="c" /> を含む区間で定義されているとする。<InlineMath math="c" /> のある近傍（<InlineMath math="\delta > 0" /> に対する <InlineMath math="|x - c| < \delta" />）で常に <InlineMath math="f(x) \leq f(c)" /> が成り立つとき、<InlineMath math="f(c)" /> を <InlineMath math="f" /> の<b>極大値（local maximum）</b>といい、<InlineMath math="f(x) \geq f(c)" /> が成り立つとき<b>極小値（local minimum）</b>という。両者をあわせて<b>極値（extremum）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-1 (三次関数の極値)">
+                <p><InlineMath math="f(x) = x^3 - 3x" /> では、<InlineMath math="f'(x) = 3(x^2 - 1)" /> であり、<InlineMath math="x = -1" /> の近くで <InlineMath math="f" /> は増加から減少に、<InlineMath math="x = 1" /> の近くで減少から増加に転じる。したがって <InlineMath math="x = -1" /> で極大値 <InlineMath math="f(-1) = 2" />、<InlineMath math="x = 1" /> で極小値 <InlineMath math="f(1) = -2" /> をとり、どちらでも <InlineMath math="f'" /> は <InlineMath math="0" /> である。</p>
+            </ContentBox>
+
+            <p>
+                極値をとる点で接線が水平になることを、次の定理として定式化します。
+            </p>
+
+            <ContentBox type="theorem" title={<span>Theorem 2.1-1 (内点における極値の必要条件：<InlineMath math="f'(c) = 0" />)</span>}>
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f" /> が開区間 <InlineMath math="(a, b)" /> に含まれる点 <InlineMath math="c" /> で極値（極大値または極小値）をとり、かつ <InlineMath math="f" /> が <InlineMath math="c" /> で微分可能であるとする。
                     このとき、
@@ -56,6 +72,14 @@ export default function RolleTheorem() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                この定理が主張するのは必要条件であり、逆は成り立ちません。次の例でその違いを確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-2 (必要条件であって十分条件ではない例)">
+                <p><InlineMath math="f(x) = x^3" /> は <InlineMath math="f'(0) = 0" /> をみたすが、<InlineMath math="x < 0" /> で <InlineMath math="f(x) < f(0)" />、<InlineMath math="x > 0" /> で <InlineMath math="f(x) > f(0)" /> であるから、<InlineMath math="x = 0" /> は極値ではない。また <InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で極小値をとるが微分可能ではなく、<InlineMath math="f'(0) = 0" /> という結論は適用できない。したがって、Theorem 2.1-1 の「微分可能」という仮定も省けない。</p>
             </ContentBox>
 
             <p>
@@ -104,6 +128,18 @@ export default function RolleTheorem() {
             </ContentBox>
 
             <p>
+                ロルの定理は、方程式の解の個数や位置を調べる場面で使われます。具体例を見ておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-3 (ロルの定理の適用例)">
+                <p><InlineMath math="f(x) = x^2 - 3x + 2" /> を <InlineMath math="[1, 2]" /> で考える。<InlineMath math="f" /> は連続かつ微分可能で、<InlineMath math="f(1) = f(2) = 0" /> である。ロルの定理により <InlineMath math="f'(c) = 2c - 3 = 0" /> となる <InlineMath math="c \in (1, 2)" /> が存在し、実際 <InlineMath math="c = \tfrac{3}{2}" /> がこれにあたる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-4 (方程式の実数解の個数)">
+                <p>方程式 <InlineMath math="x^3 + x - 1 = 0" /> はちょうど1つの実数解をもつ。<InlineMath math="f(x) = x^3 + x - 1" /> は <InlineMath math="f(0) = -1 < 0" />、<InlineMath math="f(1) = 1 > 0" /> なので、中間値の定理により <InlineMath math="(0, 1)" /> に解が存在する。もし相異なる2つの実数解 <InlineMath math="\alpha < \beta" /> があれば、<InlineMath math="f(\alpha) = f(\beta) = 0" /> であるから、ロルの定理により <InlineMath math="f'(c) = 0" /> となる <InlineMath math="c \in (\alpha, \beta)" /> が存在する。しかし <InlineMath math="f'(x) = 3x^2 + 1 > 0" /> であるからこれは不可能であり、実数解はただ1つである。</p>
+            </ContentBox>
+
+            <p>
                 ロルの定理の証明は、「最大値・最小値の定理（ワイエルシュトラスの定理）」と Theorem 2.1-1 を組み合わせた美しい論証でした。
                 この定理の3つの仮定はすべて本質的であり、いずれか1つでも欠けると定理は成り立たなくなります。
                 それを反例で確認しましょう。
@@ -139,6 +175,14 @@ export default function RolleTheorem() {
                 </p>
             </ContentBox>
 
+            <p>
+                反例を1つ別の形で確かめておくと、各仮定の役割がより明確になります。特に、導関数が存在しない点が1つあるだけで結論が崩れることに注意してください。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-5 (微分可能性を欠く例)">
+                <p><InlineMath math="f(x) = x^{2/3}" /> を <InlineMath math="[-1, 1]" /> で考える。<InlineMath math="f" /> は連続で <InlineMath math="f(-1) = f(1) = 1" /> をみたすが、<InlineMath math="x \neq 0" /> で <InlineMath math="f'(x) = \dfrac{2}{3}x^{-1/3}" /> は決して <InlineMath math="0" /> にならず、<InlineMath math="x = 0" /> では差分商 <InlineMath math="h^{-1/3}" /> が発散して微分可能でない。したがって <InlineMath math="f'(c) = 0" /> となる <InlineMath math="c \in (-1, 1)" /> は存在しない。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
@@ -146,6 +190,7 @@ export default function RolleTheorem() {
                     <li>微分可能な点で極値をとるならば <InlineMath math="f'(c) = 0" /> である（Theorem 2.1-1）。</li>
                     <li>ロルの定理：閉区間連続、開区間微分可能、端点の値が等しいとき、<InlineMath math="f'(c) = 0" /> となる内点 <InlineMath math="c" /> が存在する（Theorem 2.1-2）。</li>
                     <li>3つの仮定（連続性、微分可能性、端点条件）はすべて本質的であり、反例で確認できる。</li>
+                    <li>極大値・極小値を定義し、極値の必要条件が <InlineMath math="f'(c) = 0" /> であること、およびその逆が成り立たないことを例で確かめた。</li>
                 </ul>
             </ContentBox>
         </section>

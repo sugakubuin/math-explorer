@@ -14,7 +14,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">収束円内部での一様収束性</h2>
 
             <p>
-                定理 8.2-1 では、各点 <InlineMath math="x" /> において絶対収束することを見ましたが、「一様収束性」については言及していませんでした。実は、収束円の<strong>境界を含まない任意の閉区間</strong>をとれば、そこでは常に一様収束することが M判定法によって直ちにわかります。
+                Theorem 8.2-1 では、各点 <InlineMath math="x" /> において絶対収束することを見ましたが、「一様収束性」については言及していませんでした。実は、収束円の<strong>境界を含まない任意の閉区間</strong>をとれば、そこでは常に一様収束することが M判定法によって直ちにわかります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.3-1 (べき級数の一様収束)">
@@ -26,7 +26,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    区間 <InlineMath math="I = [-r, r]" /> 上で考える。<InlineMath math="r < R" /> であるから、収束半径の定義（定理 8.2-1）より、点 <InlineMath math="x = r" /> においてべき級数は絶対収束する。すなわち、実数級数
+                    区間 <InlineMath math="I = [-r, r]" /> 上で考える。<InlineMath math="r < R" /> であるから、収束半径の定義（Theorem 8.2-1）より、点 <InlineMath math="x = r" /> においてべき級数は絶対収束する。すなわち、実数級数
                 </p>
                 <BlockMath math="\sum_{n=0}^\infty |a_n r^n|" />
                 <p>
@@ -40,11 +40,15 @@ export default function PowerSeriesIntegrationDifferentiation() {
                     という不等式が成り立つ。
                 </p>
                 <p className="mt-4">
-                    ここで、定数項の優級数として <InlineMath math="M_n = |a_n| r^n" /> を選ぶと、上で示した通り <InlineMath math="\sum M_n" /> は収束する。したがって、ワイエルシュトラスのM判定法（定理 8.1-1）の条件がすべて満たされるため、元のべき級数は区間 <InlineMath math="I = [-r, r]" /> 上で一様収束することが示された。
+                    ここで、定数項の優級数として <InlineMath math="M_n = |a_n| r^n" /> を選ぶと、上で示した通り <InlineMath math="\sum M_n" /> は収束する。したがって、ワイエルシュトラスのM判定法（Theorem 8.1-1）の条件がすべて満たされるため、元のべき級数は区間 <InlineMath math="I = [-r, r]" /> 上で一様収束することが示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-1 (一様収束の範囲の確認)">
+                <p><InlineMath math="\sum x^n" /> の収束半径は <InlineMath math="1" /> であり、<InlineMath math="0 < r < 1" /> のとき <InlineMath math="[-r, r]" /> 上で一様収束する。しかし、<InlineMath math="(-1, 1)" /> 全体では一様収束しない（Example 8.1-1）。このように、一様収束は収束円の内部の閉区間で保証され、収束円全体では一般に成り立たない。</p>
             </ContentBox>
 
             <p>
@@ -76,32 +80,23 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (項別微分についての略証)">
-                <p>
-                    まず、項別微分して得られた新しいべき級数 <InlineMath math="\sum_{n=1}^\infty n a_n x^{n-1}" /> の収束半径が元の <InlineMath math="R" /> と等しいことを、コーシー・アダマールの公式で確認する。<br />
-                    元の公式から <InlineMath math="\limsup \sqrt[n]{|a_n|} = 1/R" /> である。微分された係数は <InlineMath math="c_n = (n+1)a_{n+1}" /> （<InlineMath math="x^n" />の係数として）なので、
-                </p>
-                <BlockMath math="\begin{aligned} &\limsup_{n \to \infty} \sqrt[n]{(n+1)|a_{n+1}|} \\ &= \left( \lim_{n \to \infty} \sqrt[n]{n+1} \right) \times \limsup_{n \to \infty} \sqrt[n]{|a_{n+1}|} \\ &= 1 \times \frac{1}{R} = \frac{1}{R} \end{aligned}" />
-                <p>
-                    したがって、微分後の級数も収束半径 <InlineMath math="R" /> を持つ。
-                </p>
-                <p className="mt-4">
-                    次に、<InlineMath math="(-R, R)" /> 内の任意の点 <InlineMath math="x" /> を選ぶ。この点を内部に含むような閉区間 <InlineMath math="[-r, r]" /> （ただし <InlineMath math="|x| < r < R" />）をとる。
-                </p>
-                <p className="mt-4">
-                    定理 8.3-1 より、この閉区間 <InlineMath math="[-r, r]" /> 上において、
-                </p>
-                <ul className="list-decimal list-inside space-y-1 mt-2">
-                    <li>元のべき級数 <InlineMath math="\sum a_n t^n" /> は一様収束する。（導関数列の一様収束先の関数がある1点で収束するための条件）</li>
-                    <li>微分したべき級数（導関数列） <InlineMath math="\sum n a_n t^{n-1}" /> も、収束半径が <InlineMath math="R" /> であることから同様に一様収束する。</li>
-                </ul>
-                <p className="mt-4">
-                    これはまさに Chapter 7 で証明した「一様収束と微分の交換定理（Theorem 7.4-1）」の前提条件を完璧に満たしている。
-                    したがって、極限と微分の順序は交換可能であり、無限和（極限関数）の微分は、各項（導関数）の無限和に等しい。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>まず、項別微分した級数 <InlineMath math="\sum n a_nx^{n-1}" /> と、項別積分した級数 <InlineMath math="\sum \dfrac{a_n}{n + 1}x^{n+1}" /> の収束半径が、元の級数と同じ <InlineMath math="R" /> であることを示す。<InlineMath math="n^{1/n} \to 1" />、<InlineMath math="(1/(n + 1))^{1/n} \to 1" /> であるから、<InlineMath math="\limsup\sqrt[n]{n|a_n|} = \limsup\sqrt[n]{|a_n|}" /> であり、</p>
+                <BlockMath math="\limsup\sqrt[n]{|a_n|/(n + 1)} = \limsup\sqrt[n]{|a_n|}" />
+                <p className="mt-2">である。コーシー・アダマールの公式（Theorem 8.2-2）により、3つの級数の収束半径は等しい。</p>
+                <p className="mt-2">次に、<InlineMath math="(-R, R)" /> 内の任意の点 <InlineMath math="x" /> に対して <InlineMath math="|x| < r < R" /> となる <InlineMath math="r" /> をとる。Theorem 8.3-1 により、<InlineMath math="[-r, r]" /> 上で元の級数、項別微分した級数、項別積分した級数はいずれも一様収束する。したがって Proposition 8.1-1 (3) により、<InlineMath math="[-r, r]" /> 上で <InlineMath math="f" /> は微分可能で <InlineMath math="f'(x) = \sum_{n=1}^{\infty}na_nx^{n-1}" /> となる。また (2) により、</p>
+                <BlockMath math="\int_0^xf(t)\,dt = \sum_{n=0}^{\infty}\frac{a_n}{n + 1}x^{n+1}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-2 (項別積分による級数)">
+                <p><InlineMath math="|x| < 1" /> のとき</p>
+                <BlockMath math="\dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^nx^{2n}" />
+                <p className="mt-2">である。収束半径は <InlineMath math="1" /> であるから、項別積分により</p>
+                <BlockMath math="\arctan x = \int_0^x\frac{dt}{1 + t^2} = \sum_{n=0}^{\infty}\frac{(-1)^n}{2n + 1}x^{2n+1}" />
+                <p className="mt-2">(<InlineMath math="|x| < 1" />) を得る。</p>
             </ContentBox>
 
             <ContentBox type="corollary" title="Corollary 8.3-1 (べき級数は無限回微分可能)">
@@ -116,16 +111,79 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 8.3-2 を繰り返し適用すると、<InlineMath math="|x| < R" /> で</p>
+                <BlockMath math="f^{(k)}(x) = \sum_{n=k}^{\infty}n(n - 1)\cdots(n - k + 1)a_nx^{n-k}" />
+                <p className="mt-2"><InlineMath math="x = 0" /> を代入すると、<InlineMath math="n = k" /> の項のみが残り、<InlineMath math="f^{(k)}(0) = k!\,a_k" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-3 (指数関数の特徴づけ)">
+                <BlockMath math="f(x) = \sum_{n=0}^{\infty}\frac{x^n}{n!}" />
+                <p>は <InlineMath math="R = \infty" /> であり、項別微分により</p>
+                <BlockMath math="f'(x) = \sum_{n=1}^{\infty}\frac{x^{n-1}}{(n - 1)!} = f(x)" />
+                <p className="mt-2"><InlineMath math="f(0) = 1" /> をみたす。さらに <InlineMath math="f(x + y) = f(x)f(y)" /> が成り立つ。実際、<InlineMath math="y" /> を固定して <InlineMath math="h(x) = f(x + y)f(-x)" /> とおくと、<InlineMath math="h'(x) = f(x + y)f(-x) - f(x + y)f(-x) = 0" /> であるから <InlineMath math="h" /> は定数（Corollary 6.2-1）であり、<InlineMath math="h(0) = f(y)" /> である。<InlineMath math="y = 0" /> とすると <InlineMath math="f(x)f(-x) = 1" /> であり、<InlineMath math="f(x + y)f(-x) = f(y)" /> の両辺に <InlineMath math="f(x)" /> をかけると <InlineMath math="f(x + y) = f(x)f(y)" /> を得る。</p>
+            </ContentBox>
+
             <p>
                 項別に微分しても収束半径 <InlineMath math="R" /> が変わらないため、この操作は2回、3回…と文字通り「無限に」続けることができます。これにより、解析学における「関数」を取り扱うための最も強力な基盤——複雑な関数を無限の多項式として計算機のように扱い、しかも微分積分が自由自在——が完成しました。
             </p>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">実解析的関数</h2>
+
+            <p>
+                べき級数で表される関数は無限回微分可能であり、各点のまわりでべき級数に展開できます。この性質をもつ関数を、次のように特別に名づけます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 8.3-1 (実解析的関数（Real analytic function）)">
+                <p>開区間 <InlineMath math="I" /> 上の関数 <InlineMath math="f" /> が&lt;b&gt;実解析的&lt;/b&gt;であるとは、各点 <InlineMath math="a \in I" /> に対して <InlineMath math="r > 0" /> と数列 <InlineMath math="\{c_n\}" /> が存在して、<InlineMath math="|x - a| < r" /> で <InlineMath math="f(x) = \sum_{n=0}^{\infty}c_n(x - a)^n" /> が成り立つことである。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-4 (解析的な関数と解析的でない関数)">
+                <p>多項式は実解析的である。<InlineMath math="e^x" /> は</p>
+                <BlockMath math="e^x = e^a\sum_{n=0}^{\infty}\frac{(x - a)^n}{n!}" />
+                <p className="mt-2">（Example 8.3-3）により各点 <InlineMath math="a" /> のまわりで展開でき、実解析的である。<InlineMath math="\dfrac{1}{1 - x}" /> は、<InlineMath math="a \neq 1" /> のとき</p>
+                <BlockMath math="\dfrac{1}{1 - x} = \dfrac{1}{(1 - a) - (x - a)} = \dfrac{1}{1 - a}\sum_{n=0}^{\infty}\left(\frac{x - a}{1 - a}\right)^n" />
+                <p className="mt-2">（<InlineMath math="|x - a| < |1 - a|" />）と展開でき、<InlineMath math="(-\infty, 1)" /> 上で実解析的である。一方、<InlineMath math="f(x) = e^{-1/x^2}" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> は <InlineMath math="C^{\infty}" /> であるが（Example 6.3-6）、<InlineMath math="0" /> で実解析的でない。実際、<InlineMath math="0" /> のまわりでべき級数に展開できるとすると、Corollary 8.3-1 により係数は <InlineMath math="f^{(n)}(0)/n! = 0" /> となり、<InlineMath math="0" /> の近くで <InlineMath math="f \equiv 0" /> となるが、<InlineMath math="x \neq 0" /> で <InlineMath math="f(x) > 0" /> であるから矛盾する。</p>
+            </ContentBox>
+
+            <ContentBox type="proposition" title="Proposition 8.3-1 (べき級数の一致)">
+                <p>べき級数 <InlineMath math="\sum a_nx^n" /> と <InlineMath math="\sum b_nx^n" /> が、<InlineMath math="0" /> の近傍 <InlineMath math="(-\rho, \rho)" /> で同じ関数を表すならば、すべての <InlineMath math="n" /> について <InlineMath math="a_n = b_n" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g(x) = \sum(a_n - b_n)x^n" /> は <InlineMath math="(-\rho, \rho)" /> で恒等的に <InlineMath math="0" /> である。Corollary 8.3-1 により <InlineMath math="a_n - b_n = g^{(n)}(0)/n! = 0" /> であるから、<InlineMath math="a_n = b_n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-5 (係数比較)">
+                <BlockMath math="\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} - \cdots" />
+                <BlockMath math="\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} - \cdots" />
+                <p>はともに <InlineMath math="R = \infty" /> であり、絶対収束するべき級数の積はコーシー積で計算できる。<InlineMath math="2\sin x\cos x" /> を <InlineMath math="x^5" /> まで展開すると、<InlineMath math="x" /> の係数は <InlineMath math="2" />、<InlineMath math="x^3" /> の係数は</p>
+                <BlockMath math="2\left(-\dfrac{1}{2} - \dfrac{1}{6}\right) = -\dfrac{4}{3}" />
+                <p className="mt-2"><InlineMath math="x^5" /> の係数は</p>
+                <BlockMath math="2\left(\dfrac{1}{24} + \dfrac{1}{12} + \dfrac{1}{120}\right) = \dfrac{4}{15}" />
+                <p className="mt-2">である。これは</p>
+                <BlockMath math="\sin 2x = 2x - \dfrac{(2x)^3}{6} + \dfrac{(2x)^5}{120} - \cdots" />
+                <p className="mt-2">の係数 <InlineMath math="2,\ -\dfrac{4}{3},\ \dfrac{4}{15}" /> と一致する。Proposition 8.3-1 により、すべての次数で係数が一致し、<InlineMath math="\sin 2x = 2\sin x\cos x" /> が確かめられる。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="収束円の境界での挙動">
+                <p>項別微分・項別積分は収束円の内部で成り立ちますが、境界点 <InlineMath math="x = \pm R" /> での収束・発散は一般には変わりうることに注意が必要です。たとえば <InlineMath math="\sum x^n" /> と、その項別積分 <InlineMath math="\sum x^{n+1}/(n + 1)" /> では、<InlineMath math="x = -1" /> での振る舞いが異なります。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>べき級数は、収束円の境界の少しでも内側に取った任意の閉区間上で一様収束する（M判定法より）。</li>
                     <li>導関数列の級数も同じ収束半径で一様収束するため、微積分の交換定理により「項別微積分」が正当化される。</li>
                     <li>べき級数は収束円内部で無限回微分可能であり、その係数 <InlineMath math="a_n" /> は自ずとテイラー係数 <InlineMath math="f^{(n)}(0)/n!" /> と一致する。</li>
+                    <li>べき級数は収束円の内部で項別に微分・積分でき、無限回微分可能であり、実解析的関数の係数は一意に定まる (Theorem 8.3-2、Corollary 8.3-1、Proposition 8.3-1)。</li>
                 </ul>
             </ContentBox>
         </section>

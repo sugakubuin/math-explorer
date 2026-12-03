@@ -37,7 +37,7 @@ export default function EllipticCurvesAndNumberTheory() {
                 </p>
                 <BlockMath math="\rho_n : \text{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \text{GL}_2(\mathbb{Z}/n\mathbb{Z})" />
                 <p>
-                    この表現を調べることは、素数の振る舞いや楕円曲線の性質を深く理解する上で不可欠であり、4-14 整数論II などのさらに進んだトピックで中心的な役割を果たします。
+                    この表現を調べることは、素数の振る舞いや楕円曲線の性質を深く理解する上で不可欠であり、4-16 整数論II などのさらに進んだトピックで中心的な役割を果たします。
                 </p>
             </ContentBox>
 
@@ -51,7 +51,7 @@ export default function EllipticCurvesAndNumberTheory() {
 
             <ContentBox type="remark" title="L 関数と BSD 予想">
                 <p>
-                    楕円曲線 <InlineMath math="E" /> に対して定まる <b>L 関数</b> <InlineMath math="L(E, s)" /> は、解析的数論（5-6）におけるリーマンゼータ関数の類似物です。L 関数は全複素平面に解析接続されると予想されており（モジュラー性定理により証明済み）、その <InlineMath math="s=1" /> での振る舞いと群 <InlineMath math="E(\mathbb{Q})" /> の階数 <InlineMath math="r" /> の間には深い関係があるとされています。
+                    楕円曲線 <InlineMath math="E" /> に対して定まる <b>L 関数</b> <InlineMath math="L(E, s)" /> は、解析的数論（5-9）におけるリーマンゼータ関数の類似物です。L 関数は全複素平面に解析接続されると予想されており（モジュラー性定理により証明済み）、その <InlineMath math="s=1" /> での振る舞いと群 <InlineMath math="E(\mathbb{Q})" /> の階数 <InlineMath math="r" /> の間には深い関係があるとされています。
                 </p>
                 <p>
                     具体的には、<b>バーチ-スウィンナートン＝ダイアー予想（BSD 予想）</b>により、<InlineMath math="L(E, s)" /> の <InlineMath math="s=1" /> におけるテイラー展開の最初の非零項の次数が、階数 <InlineMath math="r" /> に正確に一致すると予想されています（すなわち <InlineMath math="\text{ord}_{s=1} L(E, s) = r" />）。これはミレニアム懸賞問題の一つでもあります。

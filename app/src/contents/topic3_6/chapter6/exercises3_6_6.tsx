@@ -36,7 +36,7 @@ export default function Exercises3_6_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={3}>
                     <p>
-                        ノーターの定理（Theorem 6.2-1）による、保存量 <InlineMath math="I" /> の一般式を書き下せ。
+                        ネーターの定理（Theorem 6.2-1）による、保存量 <InlineMath math="I" /> の一般式を書き下せ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -63,11 +63,11 @@ export default function Exercises3_6_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={5}>
                     <p>
-                        前問の生成子 <InlineMath math="(\xi, \phi) = (0, 1)" /> に対応するノーターの保存量を求めよ。
+                        前問の生成子 <InlineMath math="(\xi, \phi) = (0, 1)" /> に対応するネーターの保存量を求めよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            ノーターの公式 <InlineMath math="I = F \xi + F_{u'} (\phi - u' \xi)" /> に代入すると：
+                            ネーターの公式 <InlineMath math="I = F \xi + F_{u'} (\phi - u' \xi)" /> に代入すると：
                             <BlockMath math="I = F \cdot 0 + F_{u'} (1 - u' \cdot 0) = F_{u'}" />
                         </p>
                         <p>
@@ -79,7 +79,7 @@ export default function Exercises3_6_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={6}>
                     <p>
-                        ラグランジアンが陽に <InlineMath math="x" /> を含まない（自律系 <InlineMath math="F_x = 0" />）場合、ハミルトニアン <InlineMath math="H = u' F_{u'} - F" /> が保存することをノーターの定理から説明せよ。
+                        ラグランジアンが陽に <InlineMath math="x" /> を含まない（自律系 <InlineMath math="F_x = 0" />）場合、ハミルトニアン <InlineMath math="H = u' F_{u'} - F" /> が保存することをネーターの定理から説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -89,7 +89,7 @@ export default function Exercises3_6_Chapter6() {
                             2. この変換の生成子は <b><InlineMath math="(\xi, \phi) = (1, 0)" /></b> となる。
                         </p>
                         <p>
-                            3. ノーターの公式に代入：
+                            3. ネーターの公式に代入：
                             <BlockMath math="I = F \cdot 1 + F_{u'} (0 - u' \cdot 1) = F - u' F_{u'}" />
                         </p>
                         <p>
@@ -144,7 +144,7 @@ export default function Exercises3_6_Chapter6() {
                 <ExerciseProblem chapterId="6" number={9}>
                     <p>
                         多粒子系における空間の回転対称性は「角運動量保存則」を導く（Example 6.3-3）。
-                        ここで、2 次元平面上の生成子 <InlineMath math="\xi = -u, \phi = x" /> をノーターの公式に適用する際の基本的な考え方を述べよ。
+                        ここで、2 次元平面上の生成子 <InlineMath math="\xi = -u, \phi = x" /> をネーターの公式に適用する際の基本的な考え方を述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -161,14 +161,14 @@ export default function Exercises3_6_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={10}>
                     <p>
-                        ノーターの定理が「アインシュタインから称賛された」理由について、保存法則の歴史的な成立過程を踏まえて述べよ（§6.2 備考参照）。
+                        ネーターの定理が「アインシュタインから称賛された」理由について、保存法則の歴史的な成立過程を踏まえて述べよ（§6.2 備考参照）。
                     </p>
                     <ExerciseSolution>
                         <p>
                             1. それまでの物理学では、エネルギー保存則や運動量保存則は、実験的な事実や個別の運動方程式から「たまたま導かれるもの」として扱われてきた。
                         </p>
                         <p>
-                            2. ノーターは、これらの保存則が「時空そのものの対称性（一様性や等方性）」という、より根源的な幾何学的性質から <b>数学的な必然として</b> 導かれることを証明した。
+                            2. ネーターは、これらの保存則が「時空そのものの対称性（一様性や等方性）」という、より根源的な幾何学的性質から <b>数学的な必然として</b> 導かれることを証明した。
                         </p>
                         <p>
                             3. この発見は、物理学の焦点を「方程式を解くこと」から「系の持つ対称性を記述すること」へと大きくシフトさせ、現代の統一理論や素粒子物理学の礎となったため、極めて高く評価されている。

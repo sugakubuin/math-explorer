@@ -1,4 +1,4 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
 
@@ -7,11 +7,39 @@ export default function SymmetricMatrixEigenvalues() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 「実対称行列は、必ず直交行列を用いて対角化することができる。」<br />
-                これは線形代数学において最も美しく、最も強力な結論の一つである「スペクトル定理（Spectral Theorem）」の主張です。<br />
-                本章では、この驚くべき定理の背景にある数学的な構造を、2つの重要なステップに分けて完全に証明していきます。<br />
+                これは線形代数学において最も重要な結論の一つである「スペクトル定理（Spectral Theorem）」の主張です。<br />
+                本章では、この定理の背景にある数学的な構造を、2つの重要なステップに分けて完全に証明していきます。<br />
                 まずは最初のステップ、<strong>「実対称行列の固有値はすべて実数になる」</strong>という事実の証明からです。
             </p>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">補題：エルミート形式の実数性</h2>
+
+            <ContentBox type="lemma" title="Lemma 11.1-1 （実対称行列のエルミート形式）">
+                <p>実対称行列 <InlineMath math="A" /> と任意の <InlineMath math="\boldsymbol{x}\in\mathbb{C}^n" /> に対し、<InlineMath math="\boldsymbol{x}^*A\boldsymbol{x}" /> は実数である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Lemma 11.1-1 は、固有値の実数性を示すための準備です。<InlineMath math="\boldsymbol{x}^*A\boldsymbol{x}" /> が <InlineMath math="1\times1" /> 行列であることを利用して示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\boldsymbol{x}^*A\boldsymbol{x}" /> は <InlineMath math="1\times 1" /> 行列（スカラー）であるから、その複素共役は共役転置に等しい。<InlineMath math="A" /> は実対称であるから <InlineMath math="A^*=\overline{A}^T=A^T=A" /> であり、<InlineMath math="\overline{\boldsymbol{x}^*A\boldsymbol{x}}=(\boldsymbol{x}^*A\boldsymbol{x})^*=\boldsymbol{x}^*A^*\boldsymbol{x}=\boldsymbol{x}^*A\boldsymbol{x}" /> となる。自分自身の複素共役に等しい複素数は実数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                エルミート形式の値を、具体的な行列で計算してみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 11.1-1 （エルミート形式の計算）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />、<InlineMath math="\boldsymbol{x}=(1,i)^T" /> とすると、<InlineMath math="A\boldsymbol{x}=(2+i,\,1+2i)^T" /> であり、<InlineMath math="\boldsymbol{x}^*=(1,\,-i)" /> であるから <InlineMath math="\boldsymbol{x}^*A\boldsymbol{x}=(2+i)+(-i)(1+2i)=2+i-i+2=4" /> となる。確かに実数である。</p>
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値の実数性</h2>
@@ -28,56 +56,39 @@ export default function SymmetricMatrixEigenvalues() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Lemma 11.1-1 を使って、固有値の実数性を証明します。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
-                <p>
-                    この証明の鍵は、実数の行列 <InlineMath math="A" /> をあえて**複素数の世界（複素ベクトル空間 <InlineMath math="\mathbb{C}^n" />）**で考えることです。<br />
-                    もし固有値が実数であることを証明したいなら、「固有値が自分自身の複素共役と等しい（<InlineMath math="\overline{\lambda} = \lambda" />）」ことを示せばよいことになります。
-                </p>
-                <ol className="list-decimal pl-5 mt-2 space-y-4">
-                    <li>
-                        <strong>固有値と固有ベクトルの設定：</strong><br />
-                        複素数の範囲で考えたとき、<InlineMath math="A" /> の任意の固有値を <InlineMath math="\lambda \in \mathbb{C}" /> とし、対応する固有ベクトルを <InlineMath math="\boldsymbol{x} \in \mathbb{C}^n" /> （ただし <InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" />）とする。すなわち次が成り立つ。
-                        <BlockMath math="A \boldsymbol{x} = \lambda \boldsymbol{x}" />
-                    </li>
-                    <li>
-                        <strong>両辺の複素共役をとる：</strong><br />
-                        上の式の両辺の（各成分の）複素共役をとる。<InlineMath math="A" /> は実行列なので <InlineMath math="\overline{A} = A" /> であることに注意する。
-                        <BlockMath math="\overline{A \boldsymbol{x}} = \overline{\lambda \boldsymbol{x}}" />
-                        <BlockMath math="A \overline{\boldsymbol{x}} = \overline{\lambda} \overline{\boldsymbol{x}}" />
-                        式変形より、<InlineMath math="\overline{\lambda}" /> は <InlineMath math="A" /> の固有値であり、<InlineMath math="\overline{\boldsymbol{x}}" /> はその固有ベクトルであることがわかる。
-                    </li>
-                    <li>
-                        <strong>エルミート内積を用いた計算：</strong><br />
-                        ここで、<InlineMath math="\mathbb{C}^n" /> の標準内積（エルミート内積） <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \boldsymbol{x}^* \boldsymbol{y}" /> を考える（<InlineMath math="\boldsymbol{x}^* = \overline{\boldsymbol{x}}^T" /> は共役転置）。<br />
-                        内積 <InlineMath math="\langle A\boldsymbol{x}, \boldsymbol{x} \rangle" /> （すなわち <InlineMath math="(A\boldsymbol{x})^* \boldsymbol{x}" />）を2通りの方法で計算する。
-                    </li>
-                    <li className="list-none">
-                        <strong>アプローチ A（作用素を先に評価）：</strong><br />
-                        <InlineMath math="A\boldsymbol{x} = \lambda \boldsymbol{x}" /> を代入する。<br />
-                        <BlockMath math="(A\boldsymbol{x})^* \boldsymbol{x} = (\lambda \boldsymbol{x})^* \boldsymbol{x} = \overline{\lambda} \boldsymbol{x}^* \boldsymbol{x} = \overline{\lambda} \|\boldsymbol{x}\|^2" />
-                    </li>
-                    <li className="list-none">
-                        <strong>アプローチ B（随伴作用素（転置）への移動）：</strong><br />
-                        <InlineMath math="(A\boldsymbol{x})^* = \boldsymbol{x}^* A^*" /> となるが、<InlineMath math="A" /> は実行列かつ対称行列なので <InlineMath math="A^* = \overline{A}^T = A^T = A" /> である。
-                        <BlockMath math="(A\boldsymbol{x})^* \boldsymbol{x} = \boldsymbol{x}^* A^* \boldsymbol{x} = \boldsymbol{x}^* A \boldsymbol{x}" />
-                        ここで <InlineMath math="A\boldsymbol{x} = \lambda \boldsymbol{x}" /> を代入する。
-                        <BlockMath math="\boldsymbol{x}^* (A\boldsymbol{x}) = \boldsymbol{x}^* (\lambda \boldsymbol{x}) = \lambda \boldsymbol{x}^* \boldsymbol{x} = \lambda \|\boldsymbol{x}\|^2" />
-                    </li>
-                    <li>
-                        <strong>結果の比較：</strong><br />
-                        アプローチAとアプローチBの結果は同じものを計算しているため等しい。
-                        <BlockMath math="\overline{\lambda} \|\boldsymbol{x}\|^2 = \lambda \|\boldsymbol{x}\|^2" />
-                        <InlineMath math="\boldsymbol{x}" /> は固有ベクトルなので零ベクトルではなく、<InlineMath math="\|\boldsymbol{x}\|^2 > 0" /> である。<br />
-                        両辺を <InlineMath math="\|\boldsymbol{x}\|^2" /> で割ると、
-                        <BlockMath math="\overline{\lambda} = \lambda" />
-                        が得られる。「複素共役が自分自身と等しい」ということは、<InlineMath math="\lambda" /> が実数であることを意味する。
-                        
-                    </li>
-                </ol>
+                <p><InlineMath math="\lambda\in\mathbb{C}" /> を <InlineMath math="A" /> の固有値、<InlineMath math="\boldsymbol{x}\in\mathbb{C}^n" />（<InlineMath math="\boldsymbol{x}\neq\boldsymbol{0}" />）を対応する固有ベクトルとする。<InlineMath math="A\boldsymbol{x}=\lambda\boldsymbol{x}" /> の両辺に左から <InlineMath math="\boldsymbol{x}^*" /> を掛けると <InlineMath math="\boldsymbol{x}^*A\boldsymbol{x}=\lambda\,\boldsymbol{x}^*\boldsymbol{x}=\lambda\|\boldsymbol{x}\|^2" /> となる。<InlineMath math="\|\boldsymbol{x}\|^2>0" /> であるから <InlineMath math="\lambda=\boldsymbol{x}^*A\boldsymbol{x}/\|\boldsymbol{x}\|^2" /> であり、Lemma 11.1-1 により分子は実数なので <InlineMath math="\lambda" /> は実数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                固有値が実数になることを、対称行列の具体例で確認しましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 11.1-2 （固有値の確認）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> の特性方程式は <InlineMath math="t^2-4t+3=(t-1)(t-3)=0" /> であり、固有値 <InlineMath math="1,3" /> はともに実数である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.1-3 （対称性が必要な例）">
+                <p><InlineMath math="B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> は対称でなく、特性方程式 <InlineMath math="t^2+1=0" /> から固有値は <InlineMath math="\pm i" /> となり実数でない。実行列であるだけでは固有値が実数になるとは限らない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.1-4 （3次の実対称行列）">
+                <p><InlineMath math="A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}" /> の特性多項式は、<InlineMath math="tI-A" /> の行列式を第1行で展開して <InlineMath math="(t-2)\left((t-2)^2-1\right)-(t-2)=(t-2)\left((t-2)^2-2\right)" /> となる。固有値は <InlineMath math="2,\,2\pm\sqrt{2}" /> であり、すべて実数である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この証明が何に依存しているのかを、実対称性の役割という観点から補足します。
+            </p>
+
 
             <ContentBox type="remark" title="この証明の意義">
                 <p>
@@ -90,7 +101,7 @@ export default function SymmetricMatrixEigenvalues() {
             <ContentBox type="note" title="§11.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>実対称行列の特性方程式を解いて得られる固有値は、どのような場合でも<strong>すべて実数</strong>となる。</li>
-                    <li>この事実は、複素ベクトル空間における内積（エルミート内積）と、対称行列が自己随伴（<InlineMath math="A^*=A" />）である性質を組み合わせることで鮮やかに証明される。</li>
+                    <li>この事実は、複素ベクトル空間における内積（エルミート内積）と、対称行列が自己随伴（<InlineMath math="A^*=A" />）である性質を組み合わせることで証明される。</li>
                     <li>これにより、実対称行列を扱う際には複素数を一切気にせず、実数の世界（<InlineMath math="\mathbb{R}^n" />）だけで議論を完結できることが保証された。</li>
                 </ul>
             </ContentBox>

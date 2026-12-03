@@ -51,24 +51,28 @@ export default function Section2_2_7_3() {
                 このとき、無制約の停留点条件 <InlineMath math="\nabla_{(\mathbf{x}, \mathbf{\lambda})} L = \mathbf{0}" /> を立てれば、自動的に Theorem 7.3-1 の関係式と <InlineMath math="m" /> 個の制約条件が得られます。
             </p>
 
-            <ContentBox type="proof" title="Proof (陰関数定理による概略)">
-                <p>
-                    証明の方針は1つの制約の場合（Theorem 7.2-1）と同様で、多変数の陰関数定理を利用する。
-                </p>
-                <p className="mt-2">
-                    ヤコビ行列 <InlineMath math="J_{\mathbf{g}}(\mathbf{a})" />（サイズは <InlineMath math="m \times n" />）はランク <InlineMath math="m" /> であるため、列を適当に入れ替えることで、右側の <InlineMath math="m \times m" /> 小行列が正則（行列式が非零）であるとしてよい。
-                    変数を <InlineMath math="\mathbf{x} = (\tilde{\mathbf{x}}, \mathbf{y})" />（ここで <InlineMath math="\tilde{\mathbf{x}} \in \mathbb{R}^{n-m}, \mathbf{y} \in \mathbb{R}^m" />）と分割する。
-                </p>
-                <p className="mt-2">
-                    制約条件 <InlineMath math="\mathbf{g}(\tilde{\mathbf{x}}, \mathbf{y}) = \mathbf{0}" /> に対し多変数の陰関数定理を適用すると、<InlineMath math="\tilde{\mathbf{a}}" /> の近傍で定義された <InlineMath math="C^1" /> 級写像 <InlineMath math="\mathbf{\varphi}: \mathbb{R}^{n-m} \to \mathbb{R}^m" /> が存在して、局所的に <InlineMath math="\mathbf{y} = \mathbf{\varphi}(\tilde{\mathbf{x}})" /> と表せる。
-                </p>
-                <p className="mt-2">
-                    合成関数 <InlineMath math="F(\tilde{\mathbf{x}}) = f(\tilde{\mathbf{x}}, \mathbf{\varphi}(\tilde{\mathbf{x}}))" /> は <InlineMath math="\tilde{\mathbf{x}} = \tilde{\mathbf{a}}" /> で無制約の極値をとるので、<InlineMath math="\nabla_{\tilde{\mathbf{x}}} F(\tilde{\mathbf{a}}) = \mathbf{0}" /> である。
-                    連鎖律から生じる式と、陰関数の微分公式 <InlineMath math="J_{\mathbf{\varphi}} = - (J_{\mathbf{y}} \mathbf{g})^{-1} (J_{\tilde{\mathbf{x}}} \mathbf{g})" /> を連立して整理することで、ベクトル方程式 <InlineMath math="\nabla f(\mathbf{a}) = \lambda_1 \nabla g_1(\mathbf{a}) + \dots + \lambda_m \nabla g_m(\mathbf{a})" /> を満たす <InlineMath math="\mathbf{\lambda} = (\lambda_1, \dots, \lambda_m)^T" /> が構成できる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="G = (g_1, \dots, g_m)^T" /> とおく。<InlineMath math="J_G(\boldsymbol{a})" /> の階数が <InlineMath math="m" /> であるから、変数の順序を入れ替えて、<InlineMath math="\boldsymbol{x} = (\tilde{\boldsymbol{x}}, \boldsymbol{y})" />（<InlineMath math="\tilde{\boldsymbol{x}} \in \mathbb{R}^{n-m}" />、<InlineMath math="\boldsymbol{y} \in \mathbb{R}^m" />）とし、<InlineMath math="\boldsymbol{y}" /> に関するヤコビ行列 <InlineMath math="G_{\boldsymbol{y}} = \dfrac{\partial G}{\partial \boldsymbol{y}}(\boldsymbol{a})" /> が正則であるとしてよい。<InlineMath math="G_{\tilde{\boldsymbol{x}}} = \dfrac{\partial G}{\partial \tilde{\boldsymbol{x}}}(\boldsymbol{a})" /> とおく。</p>
+                <p className="mt-2">多変数の陰関数定理（Theorem 8.2-1）より、<InlineMath math="\boldsymbol{a} = (\tilde{\boldsymbol{a}}, \boldsymbol{b})" /> のとき、<InlineMath math="\tilde{\boldsymbol{a}}" /> の近傍で <InlineMath math="C^1" /> 級の写像 <InlineMath math="\boldsymbol{y} = \boldsymbol{\varphi}(\tilde{\boldsymbol{x}})" /> が存在して <InlineMath math="\boldsymbol{\varphi}(\tilde{\boldsymbol{a}}) = \boldsymbol{b}" />、<InlineMath math="G(\tilde{\boldsymbol{x}}, \boldsymbol{\varphi}(\tilde{\boldsymbol{x}})) = \boldsymbol{0}" /> となる。この恒等式を <InlineMath math="\tilde{\boldsymbol{x}}" /> で微分すると、連鎖律（Proposition 5.2-1）より <InlineMath math="G_{\tilde{\boldsymbol{x}}} + G_{\boldsymbol{y}}J_{\boldsymbol{\varphi}} = O" />、すなわち <InlineMath math="J_{\boldsymbol{\varphi}} = -G_{\boldsymbol{y}}^{-1}G_{\tilde{\boldsymbol{x}}}" /> である。</p>
+                <p className="mt-2">点 <InlineMath math="(\tilde{\boldsymbol{x}}, \boldsymbol{\varphi}(\tilde{\boldsymbol{x}}))" /> は <InlineMath math="S" /> 上にあるから、<InlineMath math="F(\tilde{\boldsymbol{x}}) = f(\tilde{\boldsymbol{x}}, \boldsymbol{\varphi}(\tilde{\boldsymbol{x}}))" /> は <InlineMath math="\tilde{\boldsymbol{a}}" /> で（制約のない）極値をとる。Proposition 6.2-1 より <InlineMath math="\nabla F(\tilde{\boldsymbol{a}}) = \boldsymbol{0}" /> であり、連鎖律から <InlineMath math="\nabla_{\tilde{\boldsymbol{x}}}f + J_{\boldsymbol{\varphi}}^T\nabla_{\boldsymbol{y}}f = \boldsymbol{0}" /> を得る（すべて <InlineMath math="\boldsymbol{a}" /> での値）。</p>
+                <p className="mt-2"><InlineMath math="G_{\boldsymbol{y}}" /> は正則であるから、<InlineMath math="\nabla_{\boldsymbol{y}}f = G_{\boldsymbol{y}}^T\boldsymbol{\lambda}" /> をみたす <InlineMath math="\boldsymbol{\lambda} = (\lambda_1, \dots, \lambda_m)^T" /> がただ1つ存在する。このとき</p>
+                <BlockMath math="\nabla_{\tilde{\boldsymbol{x}}}f = -J_{\boldsymbol{\varphi}}^T\nabla_{\boldsymbol{y}}f = G_{\tilde{\boldsymbol{x}}}^TG_{\boldsymbol{y}}^{-T}G_{\boldsymbol{y}}^T\boldsymbol{\lambda} = G_{\tilde{\boldsymbol{x}}}^T\boldsymbol{\lambda}" />
+                <p className="mt-2">である。したがって <InlineMath math="\nabla f(\boldsymbol{a}) = \begin{pmatrix}G_{\tilde{\boldsymbol{x}}}^T\boldsymbol{\lambda} \\ G_{\boldsymbol{y}}^T\boldsymbol{\lambda}\end{pmatrix} = J_G^T\boldsymbol{\lambda} = \sum_{j=1}^{m}\lambda_j\nabla g_j(\boldsymbol{a})" /> が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                複数の制約がある場合の具体例を2つ見ます。後者は、線形代数で学んだ対称行列の固有値問題が、制約付き最適化として現れる例です。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-1 (2つの制約をもつ問題)">
+                <p><InlineMath math="x + y + z = 1" />、<InlineMath math="x^2 + y^2 = 1" /> の下で <InlineMath math="f = z" /> の最大・最小を求める。第1の制約から <InlineMath math="z = 1 - (x + y)" /> であり、円周上で <InlineMath math="x + y" /> は <InlineMath math="-\sqrt{2}" /> から <InlineMath math="\sqrt{2}" /> まで動くので、<InlineMath math="z" /> の最大値は <InlineMath math="1 + \sqrt{2}" />、最小値は <InlineMath math="1 - \sqrt{2}" /> である。ラグランジュ条件 <InlineMath math="\nabla f = \lambda_1\nabla g_1 + \lambda_2\nabla g_2" /> すなわち <InlineMath math="(0, 0, 1) = \lambda_1(1, 1, 1) + \lambda_2(2x, 2y, 0)" /> から、<InlineMath math="\lambda_1 = 1" />、<InlineMath math="x = y" /> が得られ、確かに <InlineMath math="x = y = \pm\dfrac{1}{\sqrt{2}}" /> で極値をとる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.3-2 (二次形式の最大値と固有値)">
+                <p><InlineMath math="A" /> を <InlineMath math="n" /> 次の実対称行列とし、単位球面 <InlineMath math="g(\boldsymbol{x}) = \|\boldsymbol{x}\|^2 - 1 = 0" /> の上で <InlineMath math="f(\boldsymbol{x}) = \boldsymbol{x}^TA\boldsymbol{x}" /> を最大化する。<InlineMath math="\nabla f = 2A\boldsymbol{x}" />、<InlineMath math="\nabla g = 2\boldsymbol{x} \neq \boldsymbol{0}" /> であるから、ラグランジュ条件は <InlineMath math="A\boldsymbol{x} = \lambda\boldsymbol{x}" /> となる。すなわち極値の候補は <InlineMath math="A" /> の固有ベクトルであり、そのとき <InlineMath math="f = \boldsymbol{x}^TA\boldsymbol{x} = \lambda\|\boldsymbol{x}\|^2 = \lambda" /> である。単位球面は有界閉集合なので最大値が存在し、それは <InlineMath math="A" /> の最大固有値に等しい（2-1 線形代数学II のスペクトル定理（Theorem 11.3-1）の証明の鍵になる事実である）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -103,12 +107,21 @@ export default function Section2_2_7_3() {
                 </p>
             </ContentBox>
 
+            <p>
+                正則性が破れる場合の具体例も確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-3 (正則性が破れる例)">
+                <p><InlineMath math="g_1 = x^2 + y^2 - z^2" />、<InlineMath math="g_2 = z" /> とすると、<InlineMath math="S = \{g_1 = g_2 = 0\}" /> は <InlineMath math="x^2 + y^2 = 0" />、<InlineMath math="z = 0" /> より原点のみである。<InlineMath math="f = x" /> は <InlineMath math="S" /> 上で（自明に）極値をとるが、原点では <InlineMath math="\nabla g_1 = \boldsymbol{0}" />、<InlineMath math="\nabla g_2 = (0, 0, 1)" /> であるから、<InlineMath math="\nabla f = (1, 0, 0)" /> は <InlineMath math="\nabla g_1" /> と <InlineMath math="\nabla g_2" /> の線形結合では書けない。勾配が線形独立でない点では、ラグランジュ条件は必要条件にならない。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>複数の等式制約 <InlineMath math="g_1 = 0, \dots, g_m = 0" /> (<InlineMath math="m < n" />) の下での極値問題では、<InlineMath math="m" /> 個の未定乗数を導入する。</li>
                     <li>極値の必要条件は、目的関数の勾配が制約関数の勾配の線形結合で表されること。極値の候補点は <InlineMath math="L(\mathbf{x}, {\boldsymbol \lambda}) = f(\mathbf{x}) - \sum \lambda_j g_j(\mathbf{x})" /> の停留点として求まる。</li>
                     <li>複数制約の場合も、計算が正当化されるためには、極値候補点において制約の勾配ベクトルたち <InlineMath math="\nabla g_1, \dots, \nabla g_m" /> が線形独立（正則性条件）であることが必須である。</li>
+                    <li>複数制約の場合も、勾配が線形独立であれば、陰関数定理によって制約を局所的に消去して、ラグランジュ条件を厳密に証明できる。</li>
                 </ul>
             </ContentBox>
         </section>

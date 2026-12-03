@@ -63,7 +63,7 @@ export default function ChainRuleProof() {
                 <BlockMath math="\begin{aligned} \frac{\sqrt{\Delta x^2 + \Delta y^2}}{|\Delta t|} & = \sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2 + \left(\frac{\Delta y}{\Delta t}\right)^2} \\ & \to \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} \end{aligned}" />
                 <p className="leading-relaxed">
                     となり、有界である。
-                    （「0に収束するもの」×「有界なもの」は 0 に収束する。）
+                    （「0に収束するもの」×「有界なもの」は <InlineMath math="0" /> に収束する。）
                     したがって第3項は <InlineMath math="0" /> に収束する。
                 </p>
                 <p className="leading-relaxed mt-2">
@@ -78,14 +78,30 @@ export default function ChainRuleProof() {
                 </div>
             </ContentBox>
 
+            <p>
+                連鎖律を具体的な関数に適用して、右辺の計算が実際に直接微分した結果と一致することを確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.1-1 (パラメータ曲線に沿った変化率)">
+                <p><InlineMath math="z = x^2y" />、<InlineMath math="x = \cos t" />、<InlineMath math="y = \sin t" /> とする。連鎖律より <InlineMath math="\dfrac{dz}{dt} = 2xy \cdot (-\sin t) + x^2 \cdot \cos t = -2\cos t\sin^2 t + \cos^3 t" /> である。一方、代入して <InlineMath math="z = \cos^2 t\sin t" /> を <InlineMath math="t" /> で微分すると <InlineMath math="-2\cos t\sin^2 t + \cos^3 t" /> となり、一致する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-2 (2つのパラメータをもつ場合)">
+                <p><InlineMath math="z = f(x,y)" />、<InlineMath math="x = u + v" />、<InlineMath math="y = uv" /> とする。<InlineMath math="v" /> を固定して <InlineMath math="u" /> の関数とみなして Theorem 5.1-1 を適用すると、<InlineMath math="z_u = f_x \cdot 1 + f_y \cdot v" /> を得る。同様に <InlineMath math="z_v = f_x + u f_y" /> である。<InlineMath math="f = x^2 + y^2" /> では <InlineMath math="z_u = 2(u + v) + 2uv^2" /> であり、<InlineMath math="z = (u + v)^2 + u^2v^2" /> を直接 <InlineMath math="u" /> で微分した結果と一致する。</p>
+            </ContentBox>
+
+            <p>
+                定理の証明で全微分可能性が本質的に使われていることを、仮定を弱めた場合の挙動で確かめておきます。
+            </p>
+
             <ContentBox type="remark" title="全微分可能性の必要性">
                 <p className="leading-relaxed">
-                    証明の中で注目すべきは、単なる偏微分可能ではなく<strong>全微分가능性</strong>が本質的に使われている点です。
+                    証明の中で注目すべきは、単なる偏微分可能ではなく<strong>全微分可能性</strong>が本質的に使われている点です。
                     <InlineMath math="f" /> が偏微分可能であるだけ（<InlineMath math="x" /> 軸と <InlineMath math="y" /> 軸方向の情報しか持たない）では、
                     <InlineMath math="(x(t), y(t))" /> という<strong>斜めの経路</strong>に沿った変化を正しく評価することができず、連鎖律は成り立ちません。
                 </p>
                 <p className="leading-relaxed mt-2">
-                    具体例として、Example 4.2-1 で挙げた
+                    具体例として、Example 4.2-3 で挙げた
                     <InlineMath math="f(x, y) = \frac{x^2 y}{x^4 + y^2}" /> （原点で <InlineMath math="f(0,0)=0" />、偏導関数は両方 <InlineMath math="0" />）を考えましょう。
                     <InlineMath math="x(t) = t, y(t) = t^2" /> とおくと、原点で <InlineMath math="x'(0)=1, y'(0)=0" /> です。もし連鎖律が成り立つなら
                     <InlineMath math="(f \circ c)'(0) = f_x(0,0)x'(0) + f_y(0,0)y'(0) = 0 \cdot 1 + 0 \cdot 0 = 0" /> のはずですが、
@@ -100,6 +116,7 @@ export default function ChainRuleProof() {
                     <li>多変数の連鎖律は、各中間変数（<InlineMath math="x, y" />）を経由する変化の「和」として表される。</li>
                     <li>証明には「全微分可能性（1次近似の誤差が高次無限小であること）」が不可欠である。</li>
                     <li>単なる偏微分可能性だけでは、経路が斜めに交差する場合に変化を追えず、連鎖律は破綻する。</li>
+                    <li>連鎖律の証明は、全微分可能性の定義式に増分を代入して <InlineMath math="\Delta t" /> で割ることで得られる。</li>
                 </ul>
             </ContentBox>
         </section>

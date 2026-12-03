@@ -12,7 +12,7 @@ export default function DiagonalizationProcedureAndApplication() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">対角化の手順</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">対角化の手順と計算例</h2>
 
             <ContentBox type="remark" title="対角化の具体的な計算手順">
                 <p>
@@ -40,13 +40,14 @@ export default function DiagonalizationProcedureAndApplication() {
                 </ol>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                手順を、具体的な行列で実行してみましょう。
+            </p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
 
             <ContentBox type="example" title="Example 6.2-1 （対角化の具体例）">
-                <p>次の行列 <InlineMath math="A" /> を対角化します。</p>
+                <p>次の行列 <InlineMath math="A" /> を対角化する。</p>
                 <BlockMath math="A = \begin{pmatrix} 1 & 3 \\ 2 & 2 \end{pmatrix}" />
 
                 <h3 className="text-lg font-bold mt-4 mb-2">Step 1: 固有値</h3>
@@ -56,25 +57,29 @@ export default function DiagonalizationProcedureAndApplication() {
                                     &= \lambda^2 - 3\lambda - 4 = 0
                                 \end{aligned}" />
                 <BlockMath math="(\lambda - 4)(\lambda + 1) = 0" />
-                <p>より、固有値は <InlineMath math="\lambda_1 = 4" /> と <InlineMath math="\lambda_2 = -1" /> です。（相異なる2つの固有値なので、対角化できることが保証されています。）</p>
+                <p>より、固有値は <InlineMath math="\lambda_1 = 4" /> と <InlineMath math="\lambda_2 = -1" /> である。（相異なる2つの固有値なので、対角化できることが保証されている。）</p>
 
                 <h3 className="text-lg font-bold mt-4 mb-2">Step 2: 固有ベクトル</h3>
                 <p className="font-bold"><InlineMath math="\lambda_1 = 4" /> のとき</p>
                 <BlockMath math="\begin{pmatrix} 1-4 & 3 \\ 2 & 2-4 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -3 & 3 \\ 2 & -2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" />
-                <p>ここから <InlineMath math="-3x + 3y = 0 \Rightarrow x = y" />。固有ベクトルとして <InlineMath math="\boldsymbol{p}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}" /> を選びます。</p>
+                <p>ここから <InlineMath math="-3x + 3y = 0 \Rightarrow x = y" />。固有ベクトルとして <InlineMath math="\boldsymbol{p}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}" /> を選ぶ。</p>
 
                 <p className="font-bold mt-4"><InlineMath math="\lambda_2 = -1" /> のとき</p>
                 <BlockMath math="\begin{pmatrix} 1-(-1) & 3 \\ 2 & 2-(-1) \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" />
-                <p>ここから <InlineMath math="2x + 3y = 0" />。固有ベクトルとして <InlineMath math="\boldsymbol{p}_2 = \begin{pmatrix} -3 \\ 2 \end{pmatrix}" /> を選びます。</p>
+                <p>ここから <InlineMath math="2x + 3y = 0" />。固有ベクトルとして <InlineMath math="\boldsymbol{p}_2 = \begin{pmatrix} -3 \\ 2 \end{pmatrix}" /> を選ぶ。</p>
 
                 <h3 className="text-lg font-bold mt-4 mb-2">Step 3: 変換行列 P と対角化</h3>
-                <p>求めたベクトルを横に並べて <InlineMath math="P" /> を作ります。</p>
+                <p>求めたベクトルを横に並べて <InlineMath math="P" /> を作る。</p>
                 <BlockMath math="P = \begin{pmatrix} 1 & -3 \\ 1 & 2 \end{pmatrix}" />
-                <p>この <InlineMath math="P" /> は逆行列を持ちます（<InlineMath math="\det P = 2 - (-3) = 5 \neq 0" />）。<br />計算すると、<InlineMath math="P^{-1} A P" /> は対角線上に固有値 <InlineMath math="4" /> と <InlineMath math="-1" /> が並ぶ対角行列になります。</p>
+                <p>この <InlineMath math="P" /> は逆行列を持つ（<InlineMath math="\det P = 2 - (-3) = 5 \neq 0" />）。<br />計算すると、<InlineMath math="P^{-1} A P" /> は対角線上に固有値 <InlineMath math="4" /> と <InlineMath math="-1" /> が並ぶ対角行列になる。</p>
                 <BlockMath math="P^{-1} A P = \begin{pmatrix} 4 & 0 \\ 0 & -1 \end{pmatrix}" />
                 <p className="text-sm text-slate-500 mt-2">
-                    ※ <InlineMath math="P" /> の列ベクトルの順番を逆にすると、対角行列の固有値の順番も逆になります。対応関係が合っていればどちらでも正解です。
+                    ※ <InlineMath math="P" /> の列ベクトルの順番を逆にすると、対角行列の固有値の順番も逆になる。対応関係が合っていればどちらでも正解である。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.2-2 （3次行列の対角化）">
+                <p><InlineMath math="A=\begin{pmatrix}1&1&0\\0&2&1\\0&0&3\end{pmatrix}" /> の固有値は対角成分 <InlineMath math="1,2,3" /> であり、固有ベクトルは <InlineMath math="(1,0,0)^T" />、<InlineMath math="(1,1,0)^T" />、<InlineMath math="(1,2,2)^T" /> である。これらを並べて <InlineMath math="P=\begin{pmatrix}1&1&1\\0&1&2\\0&0&2\end{pmatrix}" /> とすると、<InlineMath math="AP" /> の各列は <InlineMath math="(1,0,0)^T" />、<InlineMath math="(2,2,0)^T" />、<InlineMath math="(3,6,6)^T" /> であり、これは <InlineMath math="P\,\mathrm{diag}(1,2,3)" /> の各列 <InlineMath math="1\cdot(1,0,0)^T" />、<InlineMath math="2\cdot(1,1,0)^T" />、<InlineMath math="3\cdot(1,2,2)^T" /> に一致する。<InlineMath math="P" /> は上三角で対角成分が <InlineMath math="1,1,2" /> であるから <InlineMath math="\det P=2\neq 0" /> であり、<InlineMath math="P^{-1}AP=\mathrm{diag}(1,2,3)" /> となる。</p>
             </ContentBox>
 
 
@@ -83,20 +88,25 @@ export default function DiagonalizationProcedureAndApplication() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行列のべき乗への応用</h2>
 
             <p>
-                対角化がもたらす最大の恩恵の一つが、「行列のべき乗（<InlineMath math="A^n" />）」を驚くほど簡単に計算できることです。<br />
-                行列を何百乗もする計算（マルコフ過程や力学系の時間発展などで頻繁に登場します）は通常膨大な計算量になりますが、対角化を利用すれば一瞬で求まります。
+                対角化がもたらす最大の恩恵の一つが、「行列のべき乗（<InlineMath math="A^n" />）」を少ない計算量で求められることです。<br />
+                行列を何百乗もする計算（マルコフ過程や力学系の時間発展などで頻繁に登場します）は通常膨大な計算量になりますが、対角化を利用すれば固有値のべき乗の計算に帰着します。
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.2-1 （対角化を用いた行列のべき乗）">
                 <p>
                     行列 <InlineMath math="A" /> が正則行列 <InlineMath math="P" /> によって対角化され、<InlineMath math="P^{-1} A P = D" /> であるとする。<br />
-                    このとき、任意の自然数 <InlineMath math="k" /> に対して <InlineMath math="A" /> の <InlineMath math="k" /> 乗は以下のように簡単に計算できる。
+                    このとき、任意の自然数 <InlineMath math="k" /> に対して <InlineMath math="A" /> の <InlineMath math="k" /> 乗は以下のように計算できる。
                 </p>
                 <BlockMath math="A^k = P D^k P^{-1}" />
                 <p>
                     ここで <InlineMath math="D^k" /> は対角行列のべき乗であり、単に各対角成分（固有値）を <InlineMath math="k" /> 乗するだけでよい。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                べき乗が簡単になる理由は、対角行列の <InlineMath math="k" /> 乗が対角成分の <InlineMath math="k" /> 乗を並べるだけで得られる点にあります。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -121,18 +131,41 @@ export default function DiagonalizationProcedureAndApplication() {
                 </p>
                 <BlockMath math="D^k = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}^k = \begin{pmatrix} \lambda_1^k & & 0 \\ & \ddots & \\ 0 & & \lambda_n^k \end{pmatrix}" />
                 <p>
-                    となるため、極めて容易に <InlineMath math="n" /> 個の数のべき乗を計算する問題に帰着される。
+                    となるため、 <InlineMath math="n" /> 個の数のべき乗を計算する問題に帰着される。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                べき乗の公式を、実際の行列で使ってみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 6.2-3 （行列のべき乗の計算）">
+                <p>Example 6.2-1 の <InlineMath math="A" /> では <InlineMath math="P=\begin{pmatrix}1&-3\\1&2\end{pmatrix}" />、<InlineMath math="P^{-1}=\frac{1}{5}\begin{pmatrix}2&3\\-1&1\end{pmatrix}" />、<InlineMath math="D=\mathrm{diag}(4,-1)" /> である。<InlineMath math="A^n=PD^nP^{-1}" /> を計算すると、<InlineMath math="D^nP^{-1}=\frac{1}{5}\begin{pmatrix}2\cdot 4^n&3\cdot 4^n\\-(-1)^n&(-1)^n\end{pmatrix}" /> であり、<InlineMath math="A^n=\frac{1}{5}\begin{pmatrix}2\cdot 4^n+3(-1)^n&3\cdot 4^n-3(-1)^n\\2\cdot 4^n-2(-1)^n&3\cdot 4^n+2(-1)^n\end{pmatrix}" /> となる。確認として <InlineMath math="n=1" /> では <InlineMath math="\frac{1}{5}\begin{pmatrix}5&15\\10&10\end{pmatrix}=A" /> となる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.2-4 （フィボナッチ数列）">
+                <p>フィボナッチ数列 <InlineMath math="F_0=0" />、<InlineMath math="F_1=1" />、<InlineMath math="F_{n+2}=F_{n+1}+F_n" /> に対し、<InlineMath math="\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=M^n\begin{pmatrix}1\\0\end{pmatrix}" />（<InlineMath math="M=\begin{pmatrix}1&1\\1&0\end{pmatrix}" />）が成り立つ。<InlineMath math="M" /> の特性方程式 <InlineMath math="t^2-t-1=0" /> から固有値は <InlineMath math="\varphi=\frac{1+\sqrt{5}}{2}" />、<InlineMath math="\psi=\frac{1-\sqrt{5}}{2}" /> で、固有ベクトルは <InlineMath math="(\varphi,1)^T" />、<InlineMath math="(\psi,1)^T" /> である。<InlineMath math="(1,0)^T=\frac{1}{\sqrt{5}}\left((\varphi,1)^T-(\psi,1)^T\right)" /> と分解できるので、<InlineMath math="M^n(1,0)^T=\frac{1}{\sqrt{5}}\left(\varphi^n(\varphi,1)^T-\psi^n(\psi,1)^T\right)" /> となり、第2成分から <InlineMath math="F_n=\frac{1}{\sqrt{5}}(\varphi^n-\psi^n)" /> を得る。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、行列のべき乗が現れる場面を補足します。
+            </p>
+
+
+            <ContentBox type="remark" title="行列のべき乗の応用">
+                <p>行列のべき乗は、漸化式の一般項を求める計算や、後続科目の微分方程式（2-6）における行列指数関数の計算の基礎となる。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>対角化の手順は、(1)特性方程式を解く、(2)固有ベクトルを求める、(3)それらを並べて <InlineMath math="P" /> を作る、というプロセスの集大成である。</li>
-                    <li>対角化 <InlineMath math="A = P D P^{-1}" /> を用いることで、複雑な行列計算 <InlineMath math="A^k" /> を、対角成分を <InlineMath math="k" /> 乗するだけの簡単な計算 <InlineMath math="P D^k P^{-1}" /> に置き換えることができる（Proposition 6.2-1）。</li>
+                    <li>対角化 <InlineMath math="A = P D P^{-1}" /> を用いることで、複雑な行列計算 <InlineMath math="A^k" /> を、対角成分を <InlineMath math="k" /> 乗するだけの計算 <InlineMath math="P D^k P^{-1}" /> に置き換えることができる（Proposition 6.2-1）。</li>
+                    <li>フィボナッチ数列の一般項のように、漸化式は行列のべき乗に帰着して解ける（Example 6.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

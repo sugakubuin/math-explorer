@@ -31,6 +31,14 @@ export default function Section2_3_3_4() {
                 <BlockMath math="\liminf_{n\to\infty} a_n = \varliminf_{n\to\infty} a_n = \lim_{k\to\infty} m_k = \lim_{k\to\infty} \left( \inf_{n \ge k} a_n \right)" />
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.4-1 (上極限・下極限の計算)">
+                <p><InlineMath math="a_n = (-1)^n\left(1 + \dfrac{1}{n}\right)" /> について、偶数 <InlineMath math="n" /> では <InlineMath math="a_n = 1 + 1/n > 1" /> で減少し、奇数 <InlineMath math="n" /> では <InlineMath math="a_n = -(1 + 1/n) < -1" /> で増加する。<InlineMath math="k" /> 以降の項の上限は、<InlineMath math="k" /> が偶数なら <InlineMath math="M_k = 1 + 1/k" />、奇数なら <InlineMath math="M_k = 1 + 1/(k+1)" /> であり、<InlineMath math="M_k \to 1" /> である。同様に <InlineMath math="m_k \to -1" /> であり、<InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> となる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-2 (有界でない数列)">
+                <p><InlineMath math="a_n = n(1 + (-1)^n)" />（偶数 <InlineMath math="n" /> で <InlineMath math="2n" />、奇数 <InlineMath math="n" /> で <InlineMath math="0" />）は上に有界でない。有界でない場合には、<InlineMath math="\sup_{n \ge k} a_n = \infty" /> であるから <InlineMath math="\limsup a_n = \infty" /> と約束する（同様に下に有界でないときは <InlineMath math="\liminf a_n = -\infty" />）。この数列では、すべての <InlineMath math="k" /> で <InlineMath math="\inf_{n \ge k} a_n = 0" /> であるから <InlineMath math="\liminf a_n = 0" /> となる。</p>
+            </ContentBox>
+
             <p>
                 <InlineMath math="M_k" /> は「項が進むにつれて考慮する範囲が狭まる」ため、最大値（上限）はどんどん小さくなるか維持される（単調減少）性質を持ちます。同様に <InlineMath math="m_k" /> は「一番深い谷」が除外される可能性があるため、徐々に突き上げられ単調増加します。これが単調収束定理からの「確実な収束」を保証する仕掛けです。
             </p>
@@ -44,29 +52,31 @@ export default function Section2_3_3_4() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.4-1 (上極限・下極限の基本性質)">
-                <p>
-                    有界な実数列 <InlineMath math="\{a_n\}" /> について、以下の性質が成り立つ。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-2">
-                    <li>(1) <strong>大小関係</strong>：常に <InlineMath math="\liminf_{n\to\infty} a_n \le \limsup_{n\to\infty} a_n" /></li>
-                    <li>(2) <strong>集積点との関係</strong>：上極限は数列の「最大の集積点」、下極限は「最小の集積点」である。</li>
+                <p>有界な実数列 <InlineMath math="\{a_n\}, \{b_n\}" /> について、以下の性質が成り立つ。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li>(1) 大小関係：<InlineMath math="\liminf_{n\to\infty} a_n \le \limsup_{n\to\infty} a_n" />。</li>
+                    <li>(2) 符号の反転：<InlineMath math="\liminf_{n\to\infty}(-a_n) = -\limsup_{n\to\infty} a_n" />。</li>
+                    <li>(3) 和の評価：<InlineMath math="\limsup_{n\to\infty}(a_n + b_n) \le \limsup_{n\to\infty} a_n + \limsup_{n\to\infty} b_n" />。</li>
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [(1) 大小関係の証明]">
-                <p>
-                    任意の自然数 <InlineMath math="k" /> に対して、上限の定義から当然
-                    <BlockMath math="\inf_{n \ge k} a_n \le a_k \le \sup_{n \ge k} a_n" />
-                    が成り立つ。すなわち <InlineMath math="m_k \le a_k \le M_k" /> であり、当然 <InlineMath math="m_k \le M_k" /> である。
-                </p>
-                <p className="mt-2">
-                    極限をとってもこの大小関係は保存されるため、
-                    <BlockMath math="\lim_{k\to\infty} m_k \le \lim_{k\to\infty} M_k" />
-                    となり、<InlineMath math="\liminf a_n \le \limsup a_n" /> が従う。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 任意の <InlineMath math="k" /> について <InlineMath math="m_k \le a_k \le M_k" /> であるから <InlineMath math="m_k \le M_k" /> であり、極限をとって <InlineMath math="\liminf a_n \le \limsup a_n" /> を得る。</p>
+                <p className="mt-2">(2) <InlineMath math="\sup_{n \ge k}(-a_n) = -\inf_{n \ge k} a_n" /> であるから、<InlineMath math="k \to \infty" /> の極限をとれば <InlineMath math="\limsup(-a_n) = -\liminf a_n" /> となる。<InlineMath math="a_n" /> を <InlineMath math="-a_n" /> に置き換えて整理すれば (2) が従う。</p>
+                <p className="mt-2">(3) 任意の <InlineMath math="n \ge k" /> について</p>
+                <BlockMath math="a_n + b_n \le \sup_{j \ge k} a_j + \sup_{j \ge k} b_j" />
+                <p className="mt-2">であるから、</p>
+                <BlockMath math="\sup_{n \ge k}(a_n + b_n) \le \sup_{j \ge k} a_j + \sup_{j \ge k} b_j" />
+                <p className="mt-2"><InlineMath math="k \to \infty" /> の極限をとって (3) を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-3 (不等号が真に成り立つ例)">
+                <p><InlineMath math="a_n = (-1)^n" />、<InlineMath math="b_n = -(-1)^n" /> とすると、<InlineMath math="\limsup a_n = \limsup b_n = 1" /> である。一方 <InlineMath math="a_n + b_n = 0" /> であるから</p>
+                <BlockMath math="\limsup(a_n + b_n) = 0 < 2 = \limsup a_n + \limsup b_n" />
+                <p className="mt-2">となる。(3) の不等号は一般には等号にならない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -84,12 +94,11 @@ export default function Section2_3_3_4() {
                 <BlockMath math="\lim_{n\to\infty} a_n = \alpha \iff \limsup_{n\to\infty} a_n = \liminf_{n\to\infty} a_n = \alpha" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [必要十分の証明]">
+            <ContentBox type="proof" title="Proof">
                 <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[<InlineMath math="\implies" /> の証明（収束するなら一致）]</p>
-                <p className="mt-2">
-                    <InlineMath math="a_n \to \alpha" /> と仮定する。<br />
-                    任意の <InlineMath math="\varepsilon > 0" /> に対し、ある <InlineMath math="N" /> が存在して <InlineMath math="n \ge N \implies \alpha - \varepsilon < a_n < \alpha + \varepsilon" /> 。
-                </p>
+                <p className="mt-2"><InlineMath math="a_n \to \alpha" /> と仮定する。<br />
+                    任意の <InlineMath math="\varepsilon > 0" /> に対し、ある <InlineMath math="N" /> が存在して</p>
+                <BlockMath math="n \ge N \implies \alpha - \varepsilon < a_n < \alpha + \varepsilon" />
                 <p className="mt-2">
                     <InlineMath math="k \ge N" /> なる任意の <InlineMath math="k" /> をとる。 <InlineMath math="n \ge k" /> となる全ての項 <InlineMath math="a_n" /> は <InlineMath math="[\alpha-\varepsilon, \alpha+\varepsilon]" /> の範囲に収まっている。
                     よって、その上限 <InlineMath math="M_k" /> と下限 <InlineMath math="m_k" /> も同じ範囲に収まらなければならない。
@@ -121,6 +130,34 @@ export default function Section2_3_3_4() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                上極限・下極限は、集積点の言葉でも言い換えられます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.4-2 (上極限と最大の集積点)">
+                <p>有界な実数列 <InlineMath math="\{a_n\}" /> について、<InlineMath math="\limsup a_n" /> は <InlineMath math="\{a_n\}" /> の最大の集積点であり、<InlineMath math="\liminf a_n" /> は最小の集積点である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="L = \limsup a_n" /> とする。<InlineMath math="L" /> が集積点であること：部分列を帰納的に定める。<InlineMath math="n_{k-1}" /> まで定めたとき、<InlineMath math="M_{n_{k-1}+1}" /> は <InlineMath math="\{a_n \mid n \ge n_{k-1}+1\}" /> の上限であるから、<InlineMath math="a_{n_k} > M_{n_{k-1}+1} - 1/k" /> となる <InlineMath math="n_k \ge n_{k-1}+1" /> がとれる。このとき <InlineMath math="M_{n_{k-1}+1} - 1/k < a_{n_k} \le M_{n_{k-1}+1}" /> であり、<InlineMath math="M_k \to L" /> であるから <InlineMath math="a_{n_k} \to L" /> となる。</p>
+                <p className="mt-2"><InlineMath math="L" /> が最大であること：<InlineMath math="c" /> を集積点とし、<InlineMath math="a_{n_j} \to c" /> とする。任意の <InlineMath math="k" /> に対して <InlineMath math="n_j \ge k" /> となる <InlineMath math="j" /> について <InlineMath math="a_{n_j} \le M_k" /> であるから、<InlineMath math="j \to \infty" /> として <InlineMath math="c \le M_k" /> となる。<InlineMath math="k \to \infty" /> として <InlineMath math="c \le L" /> を得る。下極限は Proposition 3.4-1 (2) により上極限に帰着する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-4 (集積点との対応)">
+                <p><InlineMath math="a_n = \sin(n\pi/2)" /> は、すべての <InlineMath math="k" /> について <InlineMath math="\sup_{n \ge k} a_n = 1" />、<InlineMath math="\inf_{n \ge k} a_n = -1" /> であるから、<InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> である。これは Example 3.2-2 で求めた集積点 <InlineMath math="-1, 0, 1" /> のうち最大のものと最小のものに一致する。</p>
+            </ContentBox>
+
+            <p>
+                上極限は、べき級数の収束半径を決める量としても現れます。
+            </p>
+
+            <ContentBox type="remark" title="上極限の応用">
+                <p>上極限・下極限は、数列が収束するかどうかにかかわらず、有界な数列に対して常に定まる量です。この性質は、べき級数の収束半径を与えるコーシー・アダマールの公式（8.2 節）や、フーリエ解析 (3-4 フーリエ解析) における級数の挙動の評価で活躍します。</p>
             </ContentBox>
 
             {/* まとめ */}

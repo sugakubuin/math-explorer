@@ -225,7 +225,7 @@ export default function Exercises2_2_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={9}>
                     <p>
-                        Proposition 3.4-2 を用いて、関数 <InlineMath math="f(x) = x^4 - 4x^3 + 6x^2 - 4x + 1" /> が <InlineMath math="x = 1" /> において極大値をもつか、極小値をもつか、あるいはどちらでもない（変曲点）かを判定せよ。
+                        Proposition 3.4-3 を用いて、関数 <InlineMath math="f(x) = x^4 - 4x^3 + 6x^2 - 4x + 1" /> が <InlineMath math="x = 1" /> において極大値をもつか、極小値をもつか、あるいはどちらでもない（変曲点）かを判定せよ。
                     </p>
                 <ExerciseSolution>
                     <p>
@@ -242,7 +242,7 @@ export default function Exercises2_2_Chapter3() {
                         その値は <InlineMath math="f^{(4)}(1) = 24 > 0" /> と正である。
                     </p>
                     <p>
-                        Proposition 3.4-2 より、偶数階の導関数が正であるため、関数 <InlineMath math="f(x)" /> は <InlineMath math="x = 1" /> において<strong>極小値</strong>をとる。
+                        Proposition 3.4-3 より、偶数階の導関数が正であるため、関数 <InlineMath math="f(x)" /> は <InlineMath math="x = 1" /> において<strong>極小値</strong>をとる。
                     </p>
                     <p className="mt-2 text-sm text-slate-500">
                         （実際、<InlineMath math="f(x) = (x - 1)^4" /> であり、<InlineMath math="x = 1" /> で明らかに極小かつ最小となる。）

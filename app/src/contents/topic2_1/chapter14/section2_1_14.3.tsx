@@ -19,22 +19,51 @@ export default function LowRankApproximation() {
                 ここでは最も標準的な指標である<strong>フロベニウスノルム</strong>を用います。
             </p>
 
-            <ContentBox type="definition" title="Definition 14.3-1 (フロベニウスノルム)">
+            <ContentBox type="definition" title="Definition 14.3-1 （フロベニウスノルム）">
                 <p className="leading-relaxed">
-                    <InlineMath math="m \times n" /> の実行列 <InlineMath math="A = (a_{ij})" /> に対して、その成分の二乗和の平方根を<strong>フロベニウスノルム</strong> (<InlineMath math="\text{Frobenius norm}" />) と呼び、<InlineMath math="\|A\|_F" /> と表す。
+                    <InlineMath math="m \times n" /> の実行列 <InlineMath math="A = (a_{ij})" /> に対して、その成分の二乗和の平方根を<b>フロベニウスノルム</b> (<InlineMath math="\text{Frobenius norm}" />) と呼び、<InlineMath math="\|A\|_F" /> と表す。
                 </p>
                 <BlockMath math="\|A\|_F = \sqrt{\sum_{i=1}^m \sum_{j=1}^n a_{ij}^2}" />
                 <p className="leading-relaxed">
                     また、フロベニウスノルムはトレース (<InlineMath math="\mathrm{Tr}" />) を用いて次のように表すこともできる。
                 </p>
                 <BlockMath math="\|A\|_F = \sqrt{\mathrm{Tr}(A^T A)} = \sqrt{\mathrm{Tr}(A A^T)}" />
-                <p className="leading-relaxed mt-2">
-                    さらに、<InlineMath math="A" /> の特異値を <InlineMath math="\sigma_k" /> とすると、
-                </p>
-                <BlockMath math="\|A\|_F = \sqrt{\sum_{k=1}^{\min(m, n)} \sigma_k^2}" />
-                <p className="leading-relaxed">
-                    が成り立つ。
-                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 14.3-1 （フロベニウスノルムの計算）">
+                <p><InlineMath math="A=\begin{pmatrix}1&2\\2&0\end{pmatrix}" /> について <InlineMath math="\|A\|_F^2=1+4+4+0=9" /> であるから、<InlineMath math="\|A\|_F=3" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                フロベニウスノルムは、特異値の二乗和としても表せます。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 14.3-1 （フロベニウスノルムと特異値）">
+                <p><InlineMath math="\|A\|_F^2=\sum_i\sigma_i^2" />、すなわち <InlineMath math="\|A\|_F" /> は特異値の二乗和の平方根に等しい。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="A^TA" /> のトレースとして書き直して示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\|A\|_F^2=\sum_{i,j}a_{ij}^2" /> は <InlineMath math="A^TA" /> の対角成分の和、すなわち <InlineMath math="\mathrm{tr}(A^TA)" /> に等しい。特異値分解 <InlineMath math="A=U\Sigma V^T" /> より <InlineMath math="A^TA=V\Sigma^T\Sigma V^T" /> であるから、トレースの巡回性 <InlineMath math="\mathrm{tr}(XY)=\mathrm{tr}(YX)" /> により</p>
+                <BlockMath math="\mathrm{tr}(A^TA)=\mathrm{tr}(V\Sigma^T\Sigma V^T)=\mathrm{tr}(\Sigma^T\Sigma V^TV)=\mathrm{tr}(\Sigma^T\Sigma)=\sum_i\sigma_i^2" />
+                <p className="mt-2">である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                二乗和の関係を、具体的な行列で確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 14.3-2 （二乗和の確認）">
+                <p>Example 14.2-2 の <InlineMath math="A=\begin{pmatrix}3&0\\4&5\end{pmatrix}" /> では、<InlineMath math="\|A\|_F^2=9+0+16+25=50" /> であり、特異値 <InlineMath math="3\sqrt{5},\ \sqrt{5}" /> について <InlineMath math="(3\sqrt{5})^2+(\sqrt{5})^2=45+5=50" /> と一致する。</p>
             </ContentBox>
 
             <p>
@@ -45,7 +74,7 @@ export default function LowRankApproximation() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">エッカート・ヤングの定理</h2>
 
-            <ContentBox type="theorem" title="Theorem 14.3-1 (エッカート・ヤングの定理：最良低ランク近似)">
+            <ContentBox type="theorem" title="Theorem 14.3-1 （エッカート・ヤングの定理 / Eckart-Young Theorem）">
                 <p className="leading-relaxed">
                     ランク <InlineMath math="r" /> の行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> の特異値分解を次のように表す。
                 </p>
@@ -63,47 +92,37 @@ export default function LowRankApproximation() {
                 <BlockMath math="\min_{\mathrm{rank}(B) \leq k} \|A - B\|_F^2 = \|A - A_k\|_F^2 = \sum_{i=k+1}^r \sigma_i^2" />
             </ContentBox>
 
+            <p className="leading-relaxed">
+                エッカート・ヤングの定理は、特異値分解の上位 <InlineMath math="k" /> 項だけを残したものが最良の近似であることを述べています。特異値の大小に基づいて、誤差を評価して示します。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
-                <p className="leading-relaxed">
-                    まず、<InlineMath math="A_k" /> が実際に達成する誤差を計算する。<InlineMath math="A" /> と <InlineMath math="A_k" /> の定義より、
-                </p>
-                <BlockMath math="A - A_k = \sum_{i=1}^r \sigma_i \bm{u}_i \bm{v}_i^T - \sum_{i=1}^k \sigma_i \bm{u}_i \bm{v}_i^T = \sum_{i=k+1}^r \sigma_i \bm{u}_i \bm{v}_i^T" />
-                <p className="leading-relaxed">
-                    となる。前述のフロベニウスノルムと特異値の関係より、<InlineMath math="A - A_k" /> の特異値は <InlineMath math="\sigma_{k+1}, \dots, \sigma_r" /> である。したがって、そのフロベニウスノルムの2乗は
-                </p>
-                <BlockMath math="\|A - A_k\|_F^2 = \sum_{i=k+1}^r \sigma_i^2" />
-                <p className="leading-relaxed">
-                    である。
-                </p>
-                <p className="leading-relaxed mt-2">
-                    次に、任意のランク <InlineMath math="k" /> の行列 <InlineMath math="B" /> に対して、必ず <InlineMath math="\|A - B\|_F^2 \geq \sum_{i=k+1}^r \sigma_i^2" /> となることを示す。<br />
-                    直交行列による変換はフロベニウスノルムを保存する（すなわち <InlineMath math="\|U^T B V\|_F = \|B\|_F" />）ので、<InlineMath math="A - B" /> に <InlineMath math="U^T" /> と <InlineMath math="V" /> を掛けて考える。
-                </p>
-                <BlockMath math="\|A - B\|_F^2 = \|U^T(A - B)V\|_F^2 = \|\Sigma - U^T B V\|_F^2" />
-                <p className="leading-relaxed">
-                    ここで <InlineMath math="C = U^T B V" /> と置くと、<InlineMath math="\mathrm{rank}(C) = \mathrm{rank}(B) \leq k" /> である。目標は <InlineMath math="\|\Sigma - C\|_F^2" /> の最小化である。<br />
-                    行列 <InlineMath math="C" /> の成分を <InlineMath math="c_{ij}" /> とすると、
-                </p>
-                <BlockMath math="\|\Sigma - C\|_F^2 = \sum_{i=1}^m \sum_{j=1}^n (\delta_{ij}\sigma_i - c_{ij})^2 \geq \sum_{i=1}^n (\sigma_i - c_{ii})^2" />
-                <p className="leading-relaxed">
-                    （非対角成分 <InlineMath math="c_{ij}^2" /> (<InlineMath math="i \neq j" />) は常に非負であるため無視することで下限を得る。）<br />
-                    ここで <InlineMath math="C" /> はランクせいぜい <InlineMath math="k" /> なので、もし対角行列とすると、非ゼロ成分は高々 <InlineMath math="k" /> 個しか持てない。直感的には、<InlineMath math="\Sigma - C" /> の対角成分を小さくするためには、<InlineMath math="\sigma_i - c_{ii}" /> をなるべく <InlineMath math="0" /> にしたい。
-                    これは <InlineMath math="C" /> の非ゼロ成分として大きい順の <InlineMath math="\sigma_1, \dots, \sigma_k" /> をコピーし（<InlineMath math="c_{ii} = \sigma_i" /> for <InlineMath math="1 \leq i \leq k" />）、残りを <InlineMath math="0" /> としたとき（<InlineMath math="c_{ii} = 0" /> for <InlineMath math="i > k" />）に最小となる。もし順序を入れ替えても、<InlineMath math="\sigma_i" /> について降順になっている条件より、
-                </p>
-                <BlockMath math="\sum_{i=1}^n (\sigma_i - c_{ii})^2 \geq \sum_{i=k+1}^r \sigma_i^2" />
-                <p className="leading-relaxed">
-                    となる。（厳密には <InlineMath math="C" /> の特異値分解を用いたワイルの不等式等の評価が必要だが、この直感的評価で下限は与えられる。）
-                </p>
-                <p className="leading-relaxed mt-2">
-                    よって <InlineMath math="\|A - B\|_F^2 \geq \sum_{i=k+1}^r \sigma_i^2" /> であり、等号は <InlineMath math="A_k" /> の場合に成立する。
-                </p>
+                <p><InlineMath math="A" /> の <InlineMath math="n" /> 個の特異値を <InlineMath math="\sigma_1\geq\dots\geq\sigma_n\geq 0" />（<InlineMath math="j>r" /> では <InlineMath math="\sigma_j=0" />）とし、<InlineMath math="\boldsymbol{v}_1,\dots,\boldsymbol{v}_n" /> を対応する右特異ベクトルとする。</p>
+                <p className="mt-2">まず <InlineMath math="A_k" /> の誤差を求める。<InlineMath math="A-A_k=\sum_{i=k+1}^r\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T=U\Sigma'V^T" />（<InlineMath math="\Sigma'" /> は対角成分が <InlineMath math="0,\dots,0,\sigma_{k+1},\dots,\sigma_r,0,\dots,0" /> の行列）である。直交行列を掛けてもフロベニウスノルムは変わらない（<InlineMath math="\|UMV^T\|_F^2=\mathrm{tr}(VM^TU^TUMV^T)=\mathrm{tr}(M^TM)=\|M\|_F^2" />）ので、<InlineMath math="\|A-A_k\|_F^2=\sum_{i=k+1}^r\sigma_i^2" /> である。</p>
+                <p className="mt-2">次に、<InlineMath math="\mathrm{rank}\,B\leq k" /> なる任意の <InlineMath math="B" /> に対して <InlineMath math="\|A-B\|_F^2\geq\sum_{i>k}\sigma_i^2" /> を示す。<InlineMath math="C=A-B" /> とし、<InlineMath math="C^TC" /> の固有値を <InlineMath math="\tau_1^2\geq\dots\geq\tau_n^2\geq 0" />、対応する正規直交な固有ベクトルを <InlineMath math="\boldsymbol{w}_1,\dots,\boldsymbol{w}_n" /> とする。Proposition 14.3-1 により <InlineMath math="\|C\|_F^2=\sum_i\tau_i^2" /> である。次の主張を示す：<InlineMath math="1\leq i\leq n-k" /> に対して <InlineMath math="\tau_i\geq\sigma_{k+i}" /> である。</p>
+                <p className="mt-2"><InlineMath math="S=\mathrm{span}\{\boldsymbol{v}_1,\dots,\boldsymbol{v}_{k+i}\}" />（次元 <InlineMath math="k+i" />）とすると、<InlineMath math="\boldsymbol{x}=\sum_{j\leq k+i}c_j\boldsymbol{v}_j\in S" /> に対して <InlineMath math="\|A\boldsymbol{x}\|^2=\sum_j\sigma_j^2c_j^2\geq\sigma_{k+i}^2\|\boldsymbol{x}\|^2" /> である。一方、<InlineMath math="\mathrm{rank}\,B\leq k" /> より <InlineMath math="\dim\ker B\geq n-k" /> であるから、次元定理（Theorem 1.5-1）により <InlineMath math="T=S\cap\ker B" /> の次元は <InlineMath math="(k+i)+(n-k)-n=i" /> 以上である。<InlineMath math="\boldsymbol{x}\in T" /> では <InlineMath math="C\boldsymbol{x}=A\boldsymbol{x}" /> であるから <InlineMath math="\|C\boldsymbol{x}\|^2\geq\sigma_{k+i}^2\|\boldsymbol{x}\|^2" /> が成り立つ。さらに <InlineMath math="W'=\mathrm{span}\{\boldsymbol{w}_i,\dots,\boldsymbol{w}_n\}" />（次元 <InlineMath math="n-i+1" />）とすると、<InlineMath math="\dim(T\cap W')\geq i+(n-i+1)-n=1" /> であるから、<InlineMath math="T\cap W'" /> に非零ベクトル <InlineMath math="\boldsymbol{x}" /> が存在する。<InlineMath math="\boldsymbol{x}\in W'" /> では <InlineMath math="\|C\boldsymbol{x}\|^2=\boldsymbol{x}^TC^TC\boldsymbol{x}\leq\tau_i^2\|\boldsymbol{x}\|^2" /> であるから、<InlineMath math="\sigma_{k+i}^2\|\boldsymbol{x}\|^2\leq\|C\boldsymbol{x}\|^2\leq\tau_i^2\|\boldsymbol{x}\|^2" /> となり、<InlineMath math="\tau_i\geq\sigma_{k+i}" /> を得る。</p>
+                <p className="mt-2">したがって</p>
+                <BlockMath math="\|A-B\|_F^2=\sum_{i=1}^n\tau_i^2\geq\sum_{i=1}^{n-k}\sigma_{k+i}^2=\sum_{j=k+1}^n\sigma_j^2=\sum_{j=k+1}^r\sigma_j^2" />
+                <p className="mt-2">である。<InlineMath math="A_k" /> はこの下限を達成するので、最小値であり、最小化する行列の一つである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                階数1近似を、具体的に計算してみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 14.3-3 （階数1近似）">
+                <p>Example 14.2-2 の <InlineMath math="A=\begin{pmatrix}3&0\\4&5\end{pmatrix}" /> の階数1近似は、<InlineMath math="\sigma_1=3\sqrt{5}" />、<InlineMath math="\boldsymbol{u}_1=(1,3)^T/\sqrt{10}" />、<InlineMath math="\boldsymbol{v}_1=(1,1)^T/\sqrt{2}" /> より</p>
+                <BlockMath math="A_1=\sigma_1\boldsymbol{u}_1\boldsymbol{v}_1^T=\frac{3\sqrt{5}}{\sqrt{20}}\begin{pmatrix}1&1\\3&3\end{pmatrix}=\frac{3}{2}\begin{pmatrix}1&1\\3&3\end{pmatrix}" />
+                <p className="mt-2">である。このとき <InlineMath math="A-A_1=\begin{pmatrix}3/2&-3/2\\-1/2&1/2\end{pmatrix}" /> であり、<InlineMath math="\|A-A_1\|_F^2=\dfrac{9}{4}+\dfrac{9}{4}+\dfrac{1}{4}+\dfrac{1}{4}=5=\sigma_2^2" /> と Theorem 14.3-1 の誤差に一致する。</p>
+            </ContentBox>
+
             <p>
-                この定理の意味は深遠です。「行列を少ない情報で近似するとき、SVDの上位項だけを残すのが理論的に最良」という“お墨付き”を与えてくれるのです。
+                この定理は、行列を少ない情報で近似するとき、SVD の上位項だけを残すのが最良であることを保証します。
             </p>
 
             <ContentBox type="remark" title="特異値分解の級数展開形">
@@ -113,7 +132,7 @@ export default function LowRankApproximation() {
                 <BlockMath math="A = \sum_{i=1}^r \sigma_i \bm{u}_i \bm{v}_i^T" />
                 <p className="leading-relaxed">
                     を考えると、<InlineMath math="\bm{u}_i \bm{v}_i^T" /> は「縦ベクトル <InlineMath math="\times" /> 横ベクトル」という形をしており、これは階数が <InlineMath math="1" /> の行列（ランク1行列）です。
-                    つまり、<strong>「任意の階数 <InlineMath math="r" /> の行列は、<InlineMath math="r" /> 個のランク1行列の重み付き和として表せる」</strong>ことになり、その重みが「特異値 <InlineMath math="\sigma_i" />」に他なりません。
+                    つまり、<strong>「任意の階数 <InlineMath math="r" /> の行列は、<InlineMath math="r" /> 個のランク1行列の重み付き和として表せる」</strong>ことになり、その重みが「特異値 <InlineMath math="\sigma_i" />」です。
                     特異値が大きいものほど、元の行列に対する「情報の寄与度」が大きいため、上位 <InlineMath math="k" /> 個を残すことで最も効率的に情報を圧縮（近似）できる、というのがエッカート・ヤングの定理の直感的な意味です。
                 </p>
             </ContentBox>

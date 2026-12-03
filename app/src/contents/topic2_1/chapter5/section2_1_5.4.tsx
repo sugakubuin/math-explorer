@@ -16,7 +16,7 @@ export default function EigenspaceAndMultiplicity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">固有空間</h2>
 
             <p>
-                同じ固有値に属する固有ベクトルは、零ベクトルを加えれば見事な部分空間を構成します。
+                同じ固有値に属する固有ベクトルは、零ベクトルを加えれば部分空間を構成します。
             </p>
 
             <ContentBox type="definition" title="Definition 5.4-1 （固有空間 / Eigenspace）">
@@ -26,10 +26,28 @@ export default function EigenspaceAndMultiplicity() {
                 <BlockMath math="W(\lambda) = \{ \boldsymbol{x} \in \mathbb{C}^n \mid A\boldsymbol{x} = \lambda \boldsymbol{x} \}" />
                 <p>
                     この <InlineMath math="W(\lambda)" /> は、<InlineMath math="\lambda" /> を固有値とする固有ベクトル全体に、零ベクトル <InlineMath math="\boldsymbol{0}" /> を付け加えた集合である。<br />
-                    この集合は <InlineMath math="\mathbb{C}^n" /> の部分空間となるため、これを固有値 <InlineMath math="\lambda" /> に属する<strong>固有空間</strong>と呼ぶ。<br />
+                    この集合は <InlineMath math="\mathbb{C}^n" /> の部分空間となるため、これを固有値 <InlineMath math="\lambda" /> に属する<b>固有空間</b>と呼ぶ。<br />
                     <InlineMath math="W(\lambda)" /> は行列の核（Ker）の言葉を使えば、<InlineMath math="W(\lambda) = \ker(A - \lambda I)" /> と書くこともできる。
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 5.4-1 （固有空間の例）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> の固有値 <InlineMath math="3" /> の固有空間は、<InlineMath math="(A-3I)\boldsymbol{x}=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\boldsymbol{x}=\boldsymbol{0}" /> の解全体、すなわち <InlineMath math="x=y" /> を満たすベクトルの全体 <InlineMath math="W(3)=\mathrm{Span}\{(1,1)^T\}" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                固有空間は、固有ベクトルの集まりに零ベクトルを加えたものですが、実はそれ自身が部分空間になります。
+            </p>
+
+
+
+            <ContentBox type="proposition" title="Proposition 5.4-1 （固有空間は部分空間である）">
+                <p>固有値 <InlineMath math="\lambda" /> に対する固有空間 <InlineMath math="W(\lambda)" /> は <InlineMath math="\mathbb{C}^n" /> の部分空間である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 1.3-1 の3条件を、固有空間について確かめます。
+            </p>
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -50,7 +68,7 @@ export default function EigenspaceAndMultiplicity() {
                         よって <InlineMath math="c\boldsymbol{x} \in W(\lambda)" /> である。
                     </li>
                     <li>
-                        明らかに <InlineMath math="A\boldsymbol{0} = \lambda\boldsymbol{0} = \boldsymbol{0}" /> より <InlineMath math="\boldsymbol{0} \in W(\lambda)" /> である。
+                        <InlineMath math="A\boldsymbol{0} = \lambda\boldsymbol{0} = \boldsymbol{0}" /> より <InlineMath math="\boldsymbol{0} \in W(\lambda)" /> である。
                     </li>
                 </ul>
                 <p>以上より、<InlineMath math="W(\lambda)" /> は部分空間である。</p>
@@ -59,6 +77,15 @@ export default function EigenspaceAndMultiplicity() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                固有空間を具体的に求めてみましょう。
+            </p>
+
+
+
+            <ContentBox type="example" title="Example 5.4-2 （固有空間の計算）">
+                <p><InlineMath math="A=\begin{pmatrix}4&2\\1&3\end{pmatrix}" /> の固有値は <InlineMath math="2,5" /> である。<InlineMath math="A-2I=\begin{pmatrix}2&2\\1&1\end{pmatrix}" /> の核は <InlineMath math="x+y=0" /> を満たすベクトル全体であるから <InlineMath math="W(2)=\mathrm{Span}\{(1,-1)^T\}" /> となる。<InlineMath math="A-5I=\begin{pmatrix}-1&2\\1&-2\end{pmatrix}" /> の核は <InlineMath math="x=2y" /> を満たすベクトル全体であるから <InlineMath math="W(5)=\mathrm{Span}\{(2,1)^T\}" /> となる。</p>
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">重複度</h2>
@@ -74,16 +101,24 @@ export default function EigenspaceAndMultiplicity() {
                 </p>
                 <ul className="list-decimal pl-5 mt-2 space-y-4">
                     <li>
-                        <strong>代数的重複度（Algebraic Multiplicity）：</strong><br />
+                        <b>代数的重複度（Algebraic Multiplicity）：</b><br />
                         特性多項式 <InlineMath math="\Phi_A(t)" /> を因数分解したときに、因数 <InlineMath math="(t - \lambda_i)" /> が何乗されているかを表す数。<br />
                         つまり、方程式での「解の重複度（重解の個数）」のこと。
                     </li>
                     <li>
-                        <strong>幾何的重複度（Geometric Multiplicity）：</strong><br />
-                        固有空間 <InlineMath math="W(\lambda_i)" /> の<strong>次元</strong> <InlineMath math="\dim W(\lambda_i)" /> のこと。<br />
+                        <b>幾何的重複度（Geometric Multiplicity）：</b><br />
+                        固有空間 <InlineMath math="W(\lambda_i)" /> の<b>次元</b> <InlineMath math="\dim W(\lambda_i)" /> のこと。<br />
                         つまり、その固有値に対して引くことができる「線形独立な固有ベクトルの最大の本数」のこと。
                     </li>
                 </ul>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.4-3 （重複度が一致しない例）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> の特性多項式は <InlineMath math="(t-2)^2" /> であるから、固有値 <InlineMath math="2" /> の代数的重複度は <InlineMath math="2" /> である。一方 <InlineMath math="A-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}" /> の核は <InlineMath math="y=0" /> を満たすベクトル全体 <InlineMath math="\mathrm{Span}\{\boldsymbol{e}_1\}" /> であり、幾何的重複度は <InlineMath math="1" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.4-4 （重複度が一致する例）">
+                <p><InlineMath math="A=2I=\begin{pmatrix}2&0\\0&2\end{pmatrix}" /> では特性多項式が <InlineMath math="(t-2)^2" /> で代数的重複度は <InlineMath math="2" /> であり、<InlineMath math="A-2I=O" /> の核は <InlineMath math="\mathbb{C}^2" /> 全体であるから幾何的重複度も <InlineMath math="2" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -95,12 +130,17 @@ export default function EigenspaceAndMultiplicity() {
                 「連立方程式から出てくるベクトルの本数は、方程式上の重解の数を超えることはできない」という性質です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 5.4-1 （幾何的重複度と代数的重複度の関係）">
+            <ContentBox type="proposition" title="Proposition 5.4-2 （幾何的重複度と代数的重複度の関係）">
                 <p>
                     任意の固有値 <InlineMath math="\lambda" /> に対して、必ず以下が成り立つ。
                 </p>
                 <BlockMath math="1 \leq (\text{幾何的重複度}) \leq (\text{代数的重複度})" />
             </ContentBox>
+
+            <p className="leading-relaxed">
+                幾何的重複度が代数的重複度を超えないことを、固有空間の基底を拡張することで示します。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -131,13 +171,27 @@ export default function EigenspaceAndMultiplicity() {
                 </p>
                 <BlockMath math="\begin{aligned} \det(tI_n - B) &= \det(tI_k - \lambda I_k) \cdot \det(tI_{n-k} - C) \\ &= (t - \lambda)^k \cdot \det(tI_{n-k} - C) \end{aligned}" />
                 <p>
-                    この式から、特性多項式 <InlineMath math="\Phi_A(t)" /> は因子 <InlineMath math="(t - \lambda)^k" /> を持つことがわかる。
-                    代数的重複度 <InlineMath math="m" /> とは因数 <InlineMath math="(t - \lambda)" /> の最大べき乗数であるため、明らかに <InlineMath math="k \leq m" /> である。
+                    この式から、特性多項式 <InlineMath math="\Phi_A(t)" /> は因子 <InlineMath math="(t - \lambda)^k" /> を持つ。
+                    代数的重複度 <InlineMath math="m" /> とは因数 <InlineMath math="(t - \lambda)" /> の最大べき乗数であるため、 <InlineMath math="k \leq m" /> である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 5.4-3 と Example 5.4-4 の例で、大小関係を確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 5.4-5 （重複度の大小関係の確認）">
+                <p>Example 5.4-3 では幾何的重複度 <InlineMath math="1" />、代数的重複度 <InlineMath math="2" /> で <InlineMath math="1\leq 1<2" /> が成り立ち、不等号が真に成り立つ。Example 5.4-4 では幾何的重複度と代数的重複度がともに <InlineMath math="2" /> で <InlineMath math="1\leq 2\leq 2" /> となり、等号が成り立つ。いずれも Proposition 5.4-2 の範囲に収まっている。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この大小関係は、次章の対角化可能性の議論につながります。補足しておきます。
+            </p>
+
 
             <ContentBox type="remark" title="対角化可能性への兆し">
                 <p>
@@ -152,7 +206,7 @@ export default function EigenspaceAndMultiplicity() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>同じ固有値に属する固有ベクトル全体と零ベクトルからなる集合は、<strong>固有空間</strong>という部分空間になる（Definition 5.4-1）。</li>
                     <li>特性方程式での重解の個数を<strong>代数的重複度</strong>、固有空間から得られる線形独立なベクトルの本数（次元）を<strong>幾何的重複度</strong>という（Definition 5.4-2）。</li>
-                    <li>常に 「幾何的重複度 <InlineMath math="\leq" /> 代数的重複度」という関係が成り立つ（Proposition 5.4-1）。</li>
+                    <li>常に 「幾何的重複度 <InlineMath math="\leq" /> 代数的重複度」という関係が成り立つ（Proposition 5.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

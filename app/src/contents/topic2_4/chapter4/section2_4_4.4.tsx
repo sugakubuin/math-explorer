@@ -1,97 +1,113 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function NaturalNumbersConstruction() {
+export default function WellOrderedSets() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                数えるための道具である「自然数」。私たちは幼い頃からこれに親しんでいますが、数学的に「自然数とは何か」を定義しようとすると、意外にも深い議論が必要になります。
-                このセクションでは、自然数を特徴づける最小限のルールである<strong>ペアノの公理</strong>と、空集合のみを材料に自然数を作り上げる<strong>フォン・ノイマンの構成法</strong>を学び、数の正体に迫ります。
+                「どんな空でない部分集合を選んでも、必ず一番小さい元が見つかる」
+                ――この直感的に当たり前のように思える性質を<strong>整列性</strong>と呼びます。
+                自然数の世界が持っているこの強力な性質こそが、私たちが慣れ親しんでいる「数学的帰納法」を正当化する論理的な基盤となっています。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ペアノの公理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">整列集合の定義</h2>
 
             <p>
-                19世紀、ジュゼッペ・ペアノは自然数が満たすべき本質的な性質を、以下の5つの公理にまとめました。
+                全順序集合の中でも、特に「最小元」の存在を保証するものを定義します。
             </p>
 
-            <ContentBox type="definition" title="Axiom 4.4-1 (ペアノの公理)">
+            <ContentBox type="definition" title="Definition 4.4-1 (整列集合)">
                 <p>
-                    集合 <InlineMath math="\mathbb{N}" />、その特定の元 <InlineMath math="0" />、および写像 <InlineMath math="s \colon \mathbb{N} \to \mathbb{N}" />（後者関数：<InlineMath math="n" /> に対しその「次」の数を対応させる）について、以下を満たす。
+                    全順序集合 <InlineMath math="(W, \leq)" /> が以下の条件を満たすとき、<InlineMath math="W" /> を<strong>整列集合（Well-ordered Set）</strong>という。
                 </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4 ml-4">
-                    <li><InlineMath math="0 \in \mathbb{N}" /> である。</li>
-                    <li>任意の <InlineMath math="n \in \mathbb{N}" /> に対して、<InlineMath math="s(n) \in \mathbb{N}" /> である。</li>
-                    <li>任意の <InlineMath math="n \in \mathbb{N}" /> に対して、<InlineMath math="s(n) \neq 0" /> である。（<InlineMath math="0" /> は誰の後者でもない）。</li>
-                    <li><InlineMath math="s(n) = s(m) \implies n = m" /> である。（後者関数は単射である）。</li>
-                    <li><InlineMath math="\mathbb{N}" /> の部分集合 <InlineMath math="K" /> が「<InlineMath math="0 \in K" />」かつ「<InlineMath math="n \in K \implies s(n) \in K" />」を満たすなら、<InlineMath math="K = \mathbb{N}" /> である。</li>
-                </ol>
-            </ContentBox>
-
-            <p className="mt-4">
-                公理(5)はまさに「数学的帰納法の原理」そのものです。この一握りのルールから、足し算や掛け算、そして自然数の全構造が導き出されます。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">集合論的な自然数の構成</h2>
-
-            <p>
-                ペアノの公理は「性質」を述べていますが、集合論では「空集合」だけを使って、この公理を満たす実体を具体的に作ることができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.4-1 (フォン・ノイマンの自然数)">
-                <p>
-                    自然数 <InlineMath math="n" /> を、「自分より小さい自然数すべてを集めた集合」として構成する。
-                </p>
-                <ul className="list-disc list-inside space-y-4 mt-4 ml-4">
-                    <li><InlineMath math="0 = \emptyset" /></li>
-                    <li><InlineMath math="1 = \{0\} = \{ \emptyset \}" /></li>
-                    <li><InlineMath math="2 = \{0, 1\} = \{ \emptyset, \{ \emptyset \} \}" /></li>
-                    <li><InlineMath math="3 = \{0, 1, 2\} = \{ \emptyset, \{ \emptyset \}, \{ \emptyset, \{ \emptyset \} \} \}" /></li>
+                <ul className="list-disc list-inside mt-4 ml-4">
+                    <li><strong>整列律：</strong> <InlineMath math="W" /> の任意の空でない部分集合 <InlineMath math="A \subset W" /> は、最小元を持つ。</li>
                 </ul>
-                <p className="mt-4">
-                    一般に、<InlineMath math="n" /> の「次」の数 <InlineMath math="s(n)" /> は、次のように定義される：
-                    <BlockMath math="s(n) = n \cup \{n\}" />
-                </p>
             </ContentBox>
 
             <p className="mt-4">
-                この驚くべき構成法により、自然数 <InlineMath math="n" /> はちょうど <InlineMath math="n" /> 個の元を持つ集合となり、さらに包含関係 <InlineMath math="n \subset m" /> がそのまま大小関係 <InlineMath math="n \le m" /> と一致します。
+                全順序集合であっても、整列集合であるとは限りません。
             </p>
+
+            <ContentBox type="example" title="Example 4.4-1 (整列集合とそうでない例)">
+                <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
+                    <li>
+                        <strong>自然数集合 <InlineMath math="\mathbb{N} = \{0, 1, 2, \dots\}" /></strong>：<br />
+                        どのように空でない部分集合を取っても、その中に最小の数が必ず存在します。よって<strong>整列集合</strong>です。
+                    </li>
+                    <li>
+                        <strong>整数集合 <InlineMath math="\mathbb{Z}" /></strong>：<br />
+                        <InlineMath math="\mathbb{Z}" /> 自身が空でない部分集合ですが、最小元を持ちません（いくらでも小さな負の数が存在するため）。よって整列集合ではありません。
+                    </li>
+                    <li>
+                        <strong>正の実数集合 <InlineMath math="\mathbb{R}_{>0}" /></strong>：<br />
+                        開区間 <InlineMath math="(0, 1)" /> には最小元が存在しないため、整列集合ではありません。
+                    </li>
+                </ul>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">帰納的定義の原理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">数学的帰納法の正当化</h2>
 
             <p>
-                自然数が構成されると、私たちは「前の値を使って次の値を定義する」という<strong>再帰的定義</strong>が可能になります。
+                私たちが高校数学などで使う「数学的帰納法」は、実は「自然数が整列集合である」という事実から自動的に導かれます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.4-1 (帰納的定義の原理)">
+            <ContentBox type="theorem" title="Theorem 4.4-1 (数学的帰納法の原理)">
                 <p>
-                    集合 <InlineMath math="X" />、その元 <InlineMath math="x_0 \in X" />、および写像 <InlineMath math="f \colon X \to X" /> が与えられたとき、
-                    次を満たす写像 <InlineMath math="a \colon \mathbb{N} \to X" /> が一意に存在する。
+                    自然数に関する命題 <InlineMath math="P(n)" /> について、以下が成り立つとする。
                 </p>
                 <ol className="list-decimal list-inside mt-4 ml-4 space-y-2">
-                    <li><InlineMath math="a(0) = x_0" /></li>
-                    <li>任意の <InlineMath math="n \in \mathbb{N}" /> に対して、<InlineMath math="a(s(n)) = f(a(n))" /></li>
+                    <li><InlineMath math="P(0)" /> が真である。</li>
+                    <li>任意の <InlineMath math="k" /> に対して、<InlineMath math="P(k)" /> が真ならば <InlineMath math="P(k+1)" /> も真である。</li>
                 </ol>
+                <p className="mt-4">このとき、すべての自然数 <InlineMath math="n" /> について <InlineMath math="P(n)" /> は真である。</p>
             </ContentBox>
 
-            <p className="mt-4">
-                この原理により、例えば足し算 <InlineMath math="m + n" /> は「<InlineMath math="m" /> に後者関数を <InlineMath math="n" /> 回適用する」操作として厳密に定義できるようになります。
-            </p>
+            <ContentBox type="proof" title="Proof (整列性による証明)">
+                <p>
+                    「命題が偽となる自然数が存在する」と仮定して、矛盾を導く（背理法）。
+                </p>
+                <p className="mt-4">
+                    <InlineMath math="P(n)" /> が偽となる自然数全体の集合を <InlineMath math="F = \{ n \in \mathbb{N} \mid P(n) \text{ is false} \}" /> とする。<br />
+                    仮定より <InlineMath math="F" /> は空でない。<InlineMath math="\mathbb{N}" /> の整列性より、<InlineMath math="F" /> には最小元 <InlineMath math="m" /> が存在する。
+                </p>
+                <p className="mt-4">
+                    条件(1)より <InlineMath math="P(0)" /> は真なので、<InlineMath math="0 \notin F" />。よって <InlineMath math="m > 0" /> である。<br />
+                    すると、<InlineMath math="m-1" /> という自然数が考えられる。
+                    <InlineMath math="m" /> が <InlineMath math="F" /> の最小元であることから、<InlineMath math="m-1 \notin F" /> 、すなわち <InlineMath math="P(m-1)" /> は真である。
+                </p>
+                <p className="mt-4">
+                    ここで条件(2)を用いると、<InlineMath math="P(m-1)" /> が真ならば <InlineMath math="P(m)" /> も真となるはずである。<br />
+                    しかし、これは <InlineMath math="m \in F" />（<InlineMath math="P(m)" /> は偽）であることに矛盾する。<br />
+                    したがって、偽となる自然数は存在せず、すべての <InlineMath math="n" /> について <InlineMath math="P(n)" /> は真である。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <ContentBox type="remark" title="整列定理：すべての集合は並べられる？">
+                <p>
+                    自然数や有限集合は整列集合ですが、一般の実数集合などは通常の順序では整列集合ではありません。
+                    しかし、Chapter 6 で学ぶ「選択公理」を認めれば、<strong>「どんな集合にも、それを整列集合にするような順序を（人工的に）定義できる」</strong>という驚くべき定理（整列定理）が証明されます。
+                    これは私たちの直感を大きく超える結論であり、集合論の奥深さを象徴するテーマの一つです。
+                </p>
+            </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>ペアノの公理</strong>は、自然数が持つべき本質的な5つの性質（特に帰納法）を定めたものである。</li>
-                    <li><strong>フォン・ノイマンの構成法</strong>を使えば、空集合のみからペアノの公理を満たす「自然数」という実体を集合論的に作り出せる。</li>
-                    <li><strong>帰納的定義の原理</strong>は、数列の漸化式のような再帰的な定義が常に数学的に正当であることを保証している。</li>
+                    <li><strong>整列集合</strong>は、どんな空でない部分集合も最小元を持つような、特別な全順序集合である。</li>
+                    <li>自然数集合 <InlineMath math="\mathbb{N}" /> は整列集合の代表例である。</li>
+                    <li><strong>数学的帰納法の正当性</strong>は、自然数の整列性に依存している。</li>
+                    <li>整列性の概念は、後に「超限帰納法」へと一般化され、無限集合の理論を支えることになる。</li>
                 </ul>
             </ContentBox>
         </section>

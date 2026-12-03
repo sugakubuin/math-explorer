@@ -15,7 +15,7 @@ export default function TwoVariableExtremeValueTest() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">判定公式</h2>
 
-            <ContentBox type="proposition" title="Corollary 6.3-1 (2変数関数の極値判定：行列式と対角成分)">
+            <ContentBox type="corollary" title="Corollary 6.3-1 (2変数関数の極値判定：行列式と対角成分)">
                 <p className="leading-relaxed">
                     2変数関数 <InlineMath math="z = f(x, y)" /> が <InlineMath math="C^2" /> 級であり、点 <InlineMath math="(a, b)" /> が臨界点
                     （<InlineMath math="f_x(a,b) = 0, f_y(a,b) = 0" />）であるとする。
@@ -33,7 +33,21 @@ export default function TwoVariableExtremeValueTest() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="remark" title="なぜ行列式 D が鍵となるのか？">
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="H = H(a, b)" /> は <InlineMath math="C^2" /> 級より対称行列であり、固有値 <InlineMath math="\lambda_1, \lambda_2" /> は実数で、<InlineMath math="\lambda_1\lambda_2 = D" />、<InlineMath math="\lambda_1 + \lambda_2 = f_{xx} + f_{yy}" /> をみたす。</p>
+                <p className="mt-2"><InlineMath math="D > 0" /> のとき、<InlineMath math="\lambda_1, \lambda_2" /> は同符号である。さらに <InlineMath math="f_{xx}f_{yy} > f_{xy}^2 \geq 0" /> より <InlineMath math="f_{xx}" /> と <InlineMath math="f_{yy}" /> は <InlineMath math="0" /> でなく同符号であるから、それらの符号は <InlineMath math="f_{xx} + f_{yy} = \lambda_1 + \lambda_2" /> の符号、すなわち固有値の符号に一致する。よって <InlineMath math="f_{xx} > 0" /> なら <InlineMath math="H" /> は正定値、<InlineMath math="f_{xx} < 0" /> なら負定値であり、Theorem 6.2-1 より極小または極大である。</p>
+                <p className="mt-2"><InlineMath math="D < 0" /> のとき、<InlineMath math="\lambda_1, \lambda_2" /> は異符号であるから <InlineMath math="H" /> は不定値であり、Theorem 6.2-1 より鞍点である。</p>
+                <p className="mt-2"><InlineMath math="D = 0" /> のとき、少なくとも一方の固有値が <InlineMath math="0" /> であり、Theorem 6.2-1 は適用できない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この証明が示すとおり、行列式 <InlineMath math="D" /> が符号を決める理由は固有値の積にあります。次の補足で直観を整理しておきます。
+            </p>
+
+            <ContentBox type="remark" title={<span>なぜ行列式 <InlineMath math="D" /> が鍵となるのか？</span>}>
                 <p className="leading-relaxed">
                     この公式は、ヘッセ行列の固有値 <InlineMath math="\lambda_1, \lambda_2" /> の性質から直ちに導かれます。
                     線形代数の基本事項として、行列式 <InlineMath math="D" /> は固有値の積 <InlineMath math="\lambda_1 \lambda_2" /> に等しく、
@@ -56,9 +70,6 @@ export default function TwoVariableExtremeValueTest() {
                 それでは、このシンプルで強力な判定公式を用いて、具体的な2変数関数の極値を探してみましょう。
             </p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
 
             <ContentBox type="example" title="Example 6.3-1 (2変数関数の極値問題の解法)">
                 <p className="leading-relaxed">
@@ -104,6 +115,10 @@ export default function TwoVariableExtremeValueTest() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 6.3-2 (判定不能の例)">
+                <p><InlineMath math="f(x,y) = x^2 + y^3" /> の臨界点は <InlineMath math="f_x = 2x = 0" />、<InlineMath math="f_y = 3y^2 = 0" /> より原点のみで、<InlineMath math="f_{xx} = 2" />、<InlineMath math="f_{yy} = 6y = 0" />、<InlineMath math="f_{xy} = 0" /> であるから <InlineMath math="D = 0" /> となり、判定できない。実際には <InlineMath math="x = 0" /> 上で <InlineMath math="f(0, y) = y^3" /> が符号を変えるので、原点は極値ではない。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.3 のまとめ">
@@ -114,6 +129,7 @@ export default function TwoVariableExtremeValueTest() {
                     <li><InlineMath math="D < 0 \implies" /> 鞍点（極値でない。不定値）。</li>
                     <li><InlineMath math="D = 0 \implies" /> 判定不能。</li>
                     <li>この公式は、行列の固有値の積と和の関係に基づく。</li>
+                    <li><InlineMath math="D = 0" /> の場合は2次の情報だけでは判定できず、元の関数を直接調べる必要がある。</li>
                 </ul>
             </ContentBox>
         </section>

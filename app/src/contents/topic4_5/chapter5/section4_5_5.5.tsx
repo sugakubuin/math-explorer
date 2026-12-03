@@ -2,218 +2,176 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function InteriorProductAndCartan() {
+export default function MinimaxTheoremAndSaddlePoints() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                本章の最後に、微分形式に対するもう一つの重要な代数的操作である<strong>内部積（Interior product）</strong>を導入します。
-                外微分 <InlineMath math="d" /> が微分形式の次数を1つ上げるのに対し、内部積 <InlineMath math="\iota_X" /> はベクトル場 <InlineMath math="X" /> を用いて次数を1つ下げます。
-                この2つの操作を組み合わせることで、前章（§4.4）で予告した「カルタンの公式」を完全に証明することができます。
+            <p>
+                本節では、最適化問題と双対問題をつなぐ重要な概念である鞍点と、その存在を保証するミニマックス定理について解説します。これまでの節で学んだ強双対定理やKKT条件の背後には、本質的にこの鞍点の構造が隠されています。まずは鞍点の定義から確認し、その後、ゲーム理論などでも極めて重要な役割を果たすフォン・ノイマンのミニマックス定理へと進みましょう。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">内部積の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">鞍点の定義と双対性</h2>
 
-            <p className="leading-relaxed">
-                微分形式は接ベクトルを入力とする多重線形写像でした。
-                この最初の入力スロットに、特定のベクトル場 <InlineMath math="X" /> を「代入」してしまう操作が内部積です。
+            <p>
+                多変数関数の特定の点が、ある変数については最小値を与え、別の変数については最大値を与えるとき、その点を鞍点（saddle point）と呼びます。
             </p>
 
-            <ContentBox type="definition" title="Definition 5.5-1 (内部積)">
+            <ContentBox type="definition" title="Definition 5.5-1 (鞍点)">
                 <p>
-                    <InlineMath math="X \in \mathfrak{X}(M)" /> をベクトル場、<InlineMath math="\omega \in \Omega^k(M)" /> を <InlineMath math="k" />-形式とする。
-                    <InlineMath math="X" /> による <InlineMath math="\omega" /> の<strong>内部積（interior product）</strong>、または<strong>内部積縮約（interior contraction）</strong> <InlineMath math="\iota_X \omega \in \Omega^{k-1}(M)" /> を次のように定義する。
+                    関数 <InlineMath math="L(x, y)" /> について、点 <InlineMath math="(x^*, y^*)" /> が<b>鞍点（saddle point）</b>であるとは、任意の <InlineMath math="x, y" /> に対して以下の不等式が成り立つことである。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="k \geq 1" /> のとき、任意の <InlineMath math="k-1" /> 個の接ベクトル <InlineMath math="v_2, \ldots, v_k" /> に対して、
-                </p>
-                <BlockMath math="(\iota_X \omega)_p(v_2, \ldots, v_k) = \omega_p(X_p, v_2, \ldots, v_k)" />
-                <p className="mt-2">
-                    <InlineMath math="k=0" />（関数 <InlineMath math="f" />）のときは、<InlineMath math="\iota_X f = 0" /> と定義する。
-                    （<InlineMath math="\iota_X \omega" /> は <InlineMath math="i_X \omega" /> や <InlineMath math="X \lrcorner \omega" /> と書かれることもある。）
-                </p>
+                <BlockMath math="L(x^*, y) \leq L(x^*, y^*) \leq L(x, y^*)" />
             </ContentBox>
 
-            <p className="leading-relaxed">
-                内部積は、ウェッジ積に対して「次数付き反導分（anti-derivation）」として振る舞うという重要な性質を持っています。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 5.5-1 (内部積の性質)">
-                <p>
-                    内部積 <InlineMath math="\iota_X : \Omega^k(M) \to \Omega^{k-1}(M)" /> は以下の性質を満たす。
-                </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li><strong><InlineMath math="C^\infty(M)" />-線形性：</strong> <InlineMath math="\iota_{fX+gY} \omega = f \iota_X \omega + g \iota_Y \omega" /></li>
-                    <li><strong>次数付き反ライプニッツ則：</strong> <InlineMath math="\omega \in \Omega^k(M)" />、<InlineMath math="\eta \in \Omega^l(M)" /> に対して、
-                        <BlockMath math="\iota_X(\omega \wedge \eta) = (\iota_X \omega) \wedge \eta + (-1)^k \omega \wedge (\iota_X \eta)" />
-                    </li>
-                    <li><strong>冪零性（Nilpotency）：</strong> <InlineMath math="\iota_X \circ \iota_X = 0" /></li>
-                </ol>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    1. 微分形式 <InlineMath math="\omega" /> の各入力スロットについての線形性から直ちに従う。
-                </p>
-                <p className="mt-2">
-                    2. ウェッジ積の定義（交代化）を用いて直接計算する。
-                    <InlineMath math="\omega \wedge \eta" /> の最初の入力に <InlineMath math="X" /> を代入すると、交代化の和の中で <InlineMath math="X" /> が <InlineMath math="\omega" /> のスロットに入る項と <InlineMath math="\eta" /> のスロットに入る項に分かれる。
-                    <InlineMath math="X" /> が <InlineMath math="\eta" /> のスロットに入る項では、<InlineMath math="X" /> を <InlineMath math="\omega" /> の <InlineMath math="k" /> 個の変数を飛び越えて移動させる必要があるため、<InlineMath math="(-1)^k" /> の符号がつく。
-                </p>
-                <p className="mt-2">
-                    3. <InlineMath math="\iota_X(\iota_X \omega)" /> は、<InlineMath math="\omega" /> の最初の2つのスロットに同じベクトル <InlineMath math="X" /> を代入することを意味する。
-                    <InlineMath math="\omega" /> は交代形式であるため、同じベクトルを2つ入力すると値は <InlineMath math="0" /> になる。したがって <InlineMath math="\iota_X \circ \iota_X = 0" />。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                具体的な計算例を見てみましょう。
+            <p>
+                この定義は、<InlineMath math="y" /> を <InlineMath math="y^*" /> に固定したとき <InlineMath math="x^*" /> が <InlineMath math="L(x, y^*)" /> を最小化し、同時に <InlineMath math="x" /> を <InlineMath math="x^*" /> に固定したとき <InlineMath math="y^*" /> が <InlineMath math="L(x^*, y)" /> を最大化していることを意味します。直感的には、馬の鞍の中心のような形状です。この鞍点の存在は、最大化と最小化の順序交換（双対ギャップが零であること）と深く結びついています。
             </p>
 
             <ContentBox type="example" title="Example 5.5-1">
                 <p>
-                    <InlineMath math="\mathbb{R}^3" /> 上で、ベクトル場 <InlineMath math="X = \frac{\partial}{\partial x}" /> と2-形式 <InlineMath math="\omega = dx \wedge dy + dy \wedge dz" /> の内部積 <InlineMath math="\iota_X \omega" /> を計算する。
+                    関数 <InlineMath math="L(x, y) = x^2 - y^2 + 2xy" /> について、<InlineMath math="(0, 0)" /> が鞍点であるかを検証する。
                 </p>
-                <p className="mt-2">
-                    反ライプニッツ則を用いると、
+                <p>
+                    まず、偏微分を計算して停留点を求める。
                 </p>
-                <BlockMath math="\begin{aligned} \iota_X(dx \wedge dy) &= (\iota_X dx) \wedge dy + (-1)^1 dx \wedge (\iota_X dy) \\ &= dx\left(\frac{\partial}{\partial x}\right) dy - dx \wedge dy\left(\frac{\partial}{\partial x}\right) \\ &= 1 \cdot dy - dx \wedge 0 = dy \end{aligned}" />
-                <p className="mt-2">
-                    同様に、
+                <BlockMath math="\frac{\partial L}{\partial x} = 2x + 2y = 0" />
+                <BlockMath math="\frac{\partial L}{\partial y} = -2y + 2x = 0" />
+                <p>
+                    これらを解くと、唯一の停留点として <InlineMath math="(x, y) = (0, 0)" /> を得る。ここで、鞍点の不等式条件を満たすかを確認する。
                 </p>
-                <BlockMath math="\begin{aligned} \iota_X(dy \wedge dz) &= (\iota_X dy) \wedge dz - dy \wedge (\iota_X dz) \\ &= 0 \cdot dz - dy \wedge 0 = 0 \end{aligned}" />
-                <p className="mt-2">
-                    したがって、<InlineMath math="\iota_X \omega = dy + 0 = dy" /> となる。
-                    直感的には、<InlineMath math="\iota_{\partial/\partial x}" /> は「<InlineMath math="dx" /> を含む項から <InlineMath math="dx" /> を抜き取り、含まない項を <InlineMath math="0" /> にする」操作に相当する。
+                <BlockMath math="L(0, y) = -y^2 \leq 0 = L(0, 0)" />
+                <BlockMath math="L(0, 0) = 0 \leq x^2 = L(x, 0)" />
+                <p>
+                    したがって、<InlineMath math="L(0, y) \leq L(0, 0) \leq L(x, 0)" /> が成立し、<InlineMath math="(0,0)" /> は鞍点であることがわかる。
                 </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">カルタンの公式の完全な証明</h2>
-
-            <p className="leading-relaxed">
-                外微分 <InlineMath math="d" /> と内部積 <InlineMath math="\iota_X" /> が出揃ったことで、§4.4 で導入した「カルタンの公式」を完全に証明することができます。
-                この公式は、リー微分 <InlineMath math="\mathcal{L}_X" /> を代数的な操作に分解する非常に美しい結果です。
+            <p>
+                次に、鞍点が存在する場合、最小化と最大化の順序を交換しても値が一致することを示します。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.5-1 (カルタンの公式)">
+            <ContentBox type="proposition" title="Proposition 5.5-1">
                 <p>
-                    任意のベクトル場 <InlineMath math="X \in \mathfrak{X}(M)" /> と任意の微分形式 <InlineMath math="\omega \in \Omega^k(M)" /> に対して、
+                    点 <InlineMath math="(x^*, y^*)" /> が <InlineMath math="L(x, y)" /> の鞍点であるならば、以下が成り立つ。
                 </p>
-                <BlockMath math="\mathcal{L}_X \omega = d(\iota_X \omega) + \iota_X (d\omega)" />
-                <p className="mt-2">
-                    が成り立つ。
-                </p>
+                <BlockMath math="\max_y \min_x L(x, y) = \min_x \max_y L(x, y) = L(x^*, y^*)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    証明は、微分形式の次数 <InlineMath math="k" /> に関する帰納法と、両辺がウェッジ積に対して同じライプニッツ則を満たすことを利用して行う。
+                    一般に、任意の関数において弱双対性に対応する以下の不等式が成り立つ。
                 </p>
-                <p className="mt-2">
-                    <strong>Step 1: <InlineMath math="k=0" />（関数 <InlineMath math="f" />）の場合</strong>
+                <BlockMath math="\max_y \min_x L(x, y) \leq \min_x \max_y L(x, y)" />
+                <p>
+                    いま、<InlineMath math="(x^*, y^*)" /> が鞍点であるとする。鞍点の定義より、任意の <InlineMath math="x, y" /> について <InlineMath math="L(x^*, y) \leq L(x^*, y^*) \leq L(x, y^*)" /> であるから、
                 </p>
-                <p className="mt-2">
-                    定義より <InlineMath math="\iota_X f = 0" /> であるから <InlineMath math="d(\iota_X f) = 0" />。
-                    また、<InlineMath math="\iota_X(df) = df(X) = X(f)" /> である。
-                    一方、Proposition 4.4-1 より <InlineMath math="\mathcal{L}_X f = X(f)" /> であるから、両辺は一致する。
+                <BlockMath math="\min_x L(x, y^*) \leq L(x^*, y^*) \leq \max_y L(x^*, y)" />
+                <p>
+                    が成り立つ。左辺について <InlineMath math="y" /> についての最大値をとると、
                 </p>
-                <p className="mt-4">
-                    <strong>Step 2: <InlineMath math="k=1" />（完全形式 <InlineMath math="df" />）の場合</strong>
+                <BlockMath math="\max_y \min_x L(x, y) \geq \min_x L(x, y^*) = L(x^*, y^*)" />
+                <p>
+                    同様に、右辺について <InlineMath math="x" /> についての最小値をとると、
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="d^2 = 0" /> より <InlineMath math="d(df) = 0" /> であるから <InlineMath math="\iota_X(d(df)) = 0" />。
-                    また、<InlineMath math="d(\iota_X df) = d(X(f))" /> である。
-                    一方、リー微分と外微分は引き戻しの性質から可換（<InlineMath math="\mathcal{L}_X \circ d = d \circ \mathcal{L}_X" />）であるため、
+                <BlockMath math="\min_x \max_y L(x, y) \leq \max_y L(x^*, y) = L(x^*, y^*)" />
+                <p>
+                    以上より、
                 </p>
-                <BlockMath math="\mathcal{L}_X(df) = d(\mathcal{L}_X f) = d(X(f))" />
-                <p className="mt-2">
-                    となり、両辺は一致する。
-                    （一般の1-形式 <InlineMath math="\omega = \sum g_i \, df_i" /> については、Step 3 のライプニッツ則を用いれば従う。）
-                </p>
-                <p className="mt-4">
-                    <strong>Step 3: ライプニッツ則の一致</strong>
-                </p>
-                <p className="mt-2">
-                    右辺の作用素を <InlineMath math="D_X = d \circ \iota_X + \iota_X \circ d" /> とおく。
-                    <InlineMath math="D_X" /> がウェッジ積に対して通常のライプニッツ則を満たすことを示す。
-                </p>
-                <BlockMath math="\begin{aligned} D_X(\omega \wedge \eta) &= d(\iota_X(\omega \wedge \eta)) + \iota_X(d(\omega \wedge \eta)) \\ &= d((\iota_X \omega) \wedge \eta + (-1)^k \omega \wedge (\iota_X \eta)) + \iota_X(d\omega \wedge \eta + (-1)^k \omega \wedge d\eta) \end{aligned}" />
-                <p className="mt-2">
-                    これに <InlineMath math="d" /> と <InlineMath math="\iota_X" /> のライプニッツ則を適用して展開すると、符号が反転する項がすべて打ち消し合い、最終的に
-                </p>
-                <BlockMath math="D_X(\omega \wedge \eta) = (D_X \omega) \wedge \eta + \omega \wedge (D_X \eta)" />
-                <p className="mt-2">
-                    が得られる（計算はやや長いが、符号の追跡のみである）。
-                    一方、左辺のリー微分 <InlineMath math="\mathcal{L}_X" /> も、引き戻しがウェッジ積を保存することから、
-                </p>
-                <BlockMath math="\mathcal{L}_X(\omega \wedge \eta) = (\mathcal{L}_X \omega) \wedge \eta + \omega \wedge (\mathcal{L}_X \eta)" />
-                <p className="mt-2">
-                    を満たす。
-                </p>
-                <p className="mt-4">
-                    <strong>Step 4: 結論</strong>
-                </p>
-                <p className="mt-2">
-                    任意の <InlineMath math="k" />-形式は局所的に <InlineMath math="f \, dx^{i_1} \wedge \cdots \wedge dx^{i_k}" /> の和で表される。
-                    Step 1 と Step 2 により、関数 <InlineMath math="f" /> と完全1-形式 <InlineMath math="dx^i" /> に対して <InlineMath math="\mathcal{L}_X = D_X" /> が成り立つ。
-                    Step 3 により両辺は同じライプニッツ則を満たすため、それらのウェッジ積で表される任意の微分形式に対しても <InlineMath math="\mathcal{L}_X = D_X" /> が成り立つ。
+                <BlockMath math="\min_x \max_y L(x, y) \leq L(x^*, y^*) \leq \max_y \min_x L(x, y)" />
+                <p>
+                    弱双対性の不等式と合わせることで、等号が成立する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                カルタンの公式を用いて、具体的なリー微分の計算を行ってみましょう。
+            <p>
+                このように、鞍点の存在は双対ギャップが零であることを直接的に導きます。
+            </p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">フォン・ノイマンのミニマックス定理</h2>
+
+            <p>
+                鞍点の存在が有益であることはわかりましたが、どのような条件の下で鞍点が存在するのでしょうか。これに答えるのが、フォン・ノイマンによるミニマックス定理です。フェンシェル双対性の枠組みを用いることで、この定理を美しく証明することができます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 5.5-1 (フォン・ノイマンのミニマックス定理)">
+                <p>
+                    <InlineMath math="X, Y" /> をそれぞれ有限次元空間のコンパクトな凸集合とする。<InlineMath math="L(x, y)" /> が <InlineMath math="x" /> に関して凸、<InlineMath math="y" /> に関して凹であり、かつ連続関数であるならば、以下が成り立つ。
+                </p>
+                <BlockMath math="\max_{y \in Y} \min_{x \in X} L(x, y) = \min_{x \in X} \max_{y \in Y} L(x, y)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    証明の概略を述べる。<InlineMath math="L" /> を適切に凸関数と凹関数に分解し、フェンシェル双対の強双対定理（Theorem 5.2-1）を適用する。<InlineMath math="X" /> と <InlineMath math="Y" /> がコンパクトであることから、支持関数の性質や共役関数の連続性が保証される。相対的内部条件（スレーターの条件に相当）は、コンパクト凸集合上の連続関数であることにより自然に満たされる。これにより、双対ギャップが零であることが示され、結果としてミニマックス等式が成立する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この定理は、ゲーム理論における混合戦略ナッシュ均衡の存在証明に直接用いられます。具体的な例として、ゼロ和行列ゲームを考えてみましょう。
             </p>
 
             <ContentBox type="example" title="Example 5.5-2">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> 上で、ベクトル場 <InlineMath math="X = x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}" /> と1-形式 <InlineMath math="\omega = x\,dy" /> を考える。
-                    カルタンの公式を用いて <InlineMath math="\mathcal{L}_X \omega" /> を計算する。
+                    ゼロ和行列ゲームを考える。利得行列を <InlineMath math="A = \begin{pmatrix} 3 & 1 \\ 0 & 4 \end{pmatrix}" /> とし、<InlineMath math="L(x, y) = x^T A y" /> とする。ここで <InlineMath math="X, Y" /> はそれぞれのプレイヤーの混合戦略を表す確率単体（<InlineMath math="x_1+x_2=1, x_1,x_2 \geq 0" />）である。
                 </p>
-                <p className="mt-2">
-                    まず、<InlineMath math="d\omega" /> と <InlineMath math="\iota_X \omega" /> を計算する。
+                <p>
+                    <InlineMath math="L(x, y)" /> は <InlineMath math="x" /> および <InlineMath math="y" /> に関して線形（したがって凸かつ凹）であり、<InlineMath math="X, Y" /> はコンパクト凸集合であるため、ミニマックス定理が適用できる。
                 </p>
-                <BlockMath math="d\omega = d(x\,dy) = dx \wedge dy" />
-                <BlockMath math="\iota_X \omega = \iota_X(x\,dy) = x(\iota_X dy) = x(y) = xy" />
-                <p className="mt-2">
-                    次に、これらにそれぞれ <InlineMath math="\iota_X" /> と <InlineMath math="d" /> を作用させる。
+                <p>
+                    実際に最適戦略を計算すると、プレイヤー1（行プレイヤー、<InlineMath math="x" />）は <InlineMath math="x = (2/3, 1/3)^T" />、プレイヤー2（列プレイヤー、<InlineMath math="y" />）は <InlineMath math="y = (1/2, 1/2)^T" /> を選ぶとき、
                 </p>
-                <BlockMath math="\iota_X(d\omega) = \iota_X(dx \wedge dy) = (\iota_X dx) \wedge dy - dx \wedge (\iota_X dy) = x\,dy - y\,dx" />
-                <BlockMath math="d(\iota_X \omega) = d(xy) = y\,dx + x\,dy" />
-                <p className="mt-2">
-                    カルタンの公式より、これらを足し合わせる。
-                </p>
-                <BlockMath math="\mathcal{L}_X \omega = (x\,dy - y\,dx) + (y\,dx + x\,dy) = 2x\,dy" />
-                <p className="mt-2">
-                    一方、定義に従ってフロー <InlineMath math="\theta_t(x,y) = (e^t x, e^t y)" /> で引き戻すと、
-                </p>
-                <BlockMath math="\theta_t^*(x\,dy) = (e^t x) d(e^t y) = e^{2t} x\,dy" />
-                <p className="mt-2">
-                    これを <InlineMath math="t" /> で微分して <InlineMath math="t=0" /> とおくと <InlineMath math="2x\,dy" /> となり、カルタンの公式の結果と完全に一致する。
+                <BlockMath math="\max_y \min_x x^T A y = \min_x \max_y x^T A y = 2"
+                />
+                <p>
+                    となり、等式が成立していることが確認できる。この値 2 がゲームの値である。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ホモトピー作用素としてのカルタンの公式">
+            <p>
+                さらに、フォン・ノイマンの定理はより一般的な状況に拡張することができます。それがシオン（Sion）のミニマックス定理です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 5.5-2 (シオンのミニマックス定理)">
                 <p>
-                    カルタンの公式 <InlineMath math="\mathcal{L}_X = d \circ \iota_X + \iota_X \circ d" /> は、代数的トポロジーにおける「チェインホモトピー」の形をしています。
-                    実際、この公式は第7章で学ぶ「ド・ラームコホモロジーのホモトピー不変性（ポアンカレの補題）」を証明する際の核心的なアイデアとなります。
-                    ベクトル場 <InlineMath math="X" /> が生成するフロー（連続的な変形）に沿った変化 <InlineMath math="\mathcal{L}_X \omega" /> が、<InlineMath math="d" /> の像（完全形式）と <InlineMath math="d" /> で消える項の和で書けるという事実は、コホモロジー類が連続変形で不変であることを直接的に示唆しています。
+                    <InlineMath math="X" /> を凸集合、<InlineMath math="Y" /> をコンパクト凸集合とする。<InlineMath math="L(x, y)" /> が <InlineMath math="x" /> に関して準凸で下半連続、<InlineMath math="y" /> に関して準凹で上半連続であれば、以下が成り立つ。
+                </p>
+                <BlockMath math="\max_{y \in Y} \min_{x \in X} L(x, y) = \min_{x \in X} \max_{y \in Y} L(x, y)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    証明の概略：<InlineMath math="Y" /> のコンパクト性と <InlineMath math="x" /> に関する凸性を用いて、レベル集合の有限交差性に基づく位相的論法により示す。フェンシェル双対性よりも直接的な分離定理の応用が必要となるが、基本的なアイデアは空間の凸性を利用して鞍点の存在を保証することにある。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="remark" title="ゲーム理論や経済学への応用">
+                <p>
+                    ミニマックス定理は、本コースで扱う凸解析や最適化理論の枠を超えて、ゲーム理論（A-16）や数理経済学において基礎的な役割を果たします。特に、対立する二者の間で「最悪のケースを想定した上で最善を尽くす」という戦略が、互いに一致する結果をもたらすことを数学的に保証する点は、極めて深遠な結果です。
                 </p>
             </ContentBox>
+
+            <p>
+                これで、フェンシェル双対性に関する主要な結果を網羅しました。鞍点の概念は、次章以降で学ぶ単調作用素や各種アルゴリズムの収束解析においても、しばしば顔を出すことになります。
+            </p>
 
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>内部積 <InlineMath math="\iota_X \omega" /> は、微分形式の最初の入力スロットにベクトル場 <InlineMath math="X" /> を代入する操作であり、次数を1つ下げる。</li>
-                    <li>内部積はウェッジ積に対して次数付き反ライプニッツ則を満たし、2回作用させると <InlineMath math="0" /> になる（<InlineMath math="\iota_X^2 = 0" />）。</li>
-                    <li>カルタンの公式 <InlineMath math="\mathcal{L}_X \omega = d(\iota_X \omega) + \iota_X (d\omega)" /> により、リー微分を外微分と内部積の組み合わせで計算できる。</li>
+                    <li>鞍点が存在するとき、最大化と最小化の順序交換が可能となり、双対ギャップは零となる。</li>
+                    <li>フォン・ノイマンのミニマックス定理は、コンパクト凸集合上での凸凹関数に対してミニマックス等式が成り立つことを保証する。</li>
+                    <li>フェンシェル双対性の枠組みを用いることで、これらの定理に統一的な証明を与えることができる。</li>
+                    <li>シオンのミニマックス定理は、仮定を準凸性や片側のコンパクト性に緩めた一般化である。</li>
                 </ul>
             </ContentBox>
         </section>

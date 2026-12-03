@@ -2,152 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function IntegrationOfForms() {
+export default function MintyTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                多様体上の積分は、局所的にはユークリッド空間の重積分に帰着させることで定義します。
-                しかし、多様体全体にわたる積分を定義するためには、複数の座標近傍（チャート）での積分値を矛盾なく足し合わせる必要があります。
-                この「貼り合わせ」を可能にするのが、§1.5 で学んだ「1の分割（partition of unity）」です。
+            <p>
+                本節では、極大単調作用素の全射性を保証する重要な結果である<b>ミンティの定理（Minty's Theorem）</b>と、その凸最適化への応用について解説します。
+                前節で学んだ極大単調性と組み合わせることで、最適化問題における解の存在定理を導くことができます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">積分の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ミンティの定理</h2>
 
-            <p className="leading-relaxed">
-                まず、1つのチャート <InlineMath math="(U, \varphi)" /> の内部に台（support：値が <InlineMath math="0" /> でない点の閉包）を持つ <InlineMath math="n" />-形式の積分を定義します。
-                <InlineMath math="n" />-形式 <InlineMath math="\omega" /> は、局所座標で <InlineMath math="\omega = f(x) \, dx^1 \wedge \cdots \wedge dx^n" /> と書けます。
-                このとき、<InlineMath math="\omega" /> の <InlineMath math="U" /> 上での積分を、<InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="\varphi(U)" /> 上での関数 <InlineMath math="f \circ \varphi^{-1}" /> の重積分として定義します。
-            </p>
-            <BlockMath math="\int_U \omega = \int_{\varphi(U)} f(\varphi^{-1}(x)) \, dx^1 \cdots dx^n" />
-            <p className="leading-relaxed">
-                この定義が座標変換に対して不変であることは、前節の Proposition 6.2-2（<InlineMath math="n" />-形式の変換則にヤコビ行列式が現れること）と、多変数微積分の変数変換公式から保証されます。
-                ただし、ヤコビ行列式が正であること（向き付けが保たれること）が不可欠です。
+            <p>
+                単調作用素が極大であり、かつ無限遠で十分に成長する（強制的である）ならば、任意の値域を持つという強力な結果が成り立ちます。
             </p>
 
-            <p className="leading-relaxed">
-                次に、多様体全体で定義された <InlineMath math="n" />-形式の積分を、1の分割を用いて定義します。
-                積分が有限確定値を持つことを保証するため、ここでは「コンパクトな台をもつ」形式に限定します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 6.3-1 (多様体上の積分)">
+            <ContentBox type="theorem" title="Theorem 6.3-1 (ミンティの定理（有限次元版）)">
                 <p>
-                    <InlineMath math="M" /> を向き付けられた <InlineMath math="n" /> 次元多様体とし、<InlineMath math="\omega \in \Omega^n(M)" /> をコンパクトな台をもつ <InlineMath math="n" />-形式とする。
+                    <InlineMath math="T" /> が <InlineMath math="\mathbb{R}^n" /> 上の極大単調作用素であり、<b>強制的（coercive）</b>である、すなわち
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="M" /> の向き付けられたアトラス <InlineMath math="\{(U_\alpha, \varphi_\alpha)\}" /> をとり、これに従属する1の分割 <InlineMath math="\{\rho_\alpha\}" /> を選ぶ。
-                    このとき、<InlineMath math="M" /> 上の <InlineMath math="\omega" /> の<strong>積分（integral）</strong>を次のように定義する。
-                </p>
-                <BlockMath math="\int_M \omega = \sum_\alpha \int_{U_\alpha} \rho_\alpha \omega = \sum_\alpha \int_{\varphi_\alpha(U_\alpha)} (\varphi_\alpha^{-1})^*(\rho_\alpha \omega)" />
-                <p className="mt-2">
-                    ここで、<InlineMath math="\rho_\alpha \omega" /> は <InlineMath math="U_\alpha" /> に台を持つ <InlineMath math="n" />-形式であるため、各項の積分は前述の単一チャートでの積分として well-defined である。
-                    また、<InlineMath math="\omega" /> の台がコンパクトであるため、この和は有限和となり収束する。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この定義が、アトラスや1の分割の選び方に依存しない（well-defined である）ことを確認します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.3-1">
+                <BlockMath math="\lim_{\|x\| \to \infty} \frac{\langle y, x \rangle}{\|x\|} = \infty \quad (y \in T(x))" />
                 <p>
-                    積分の定義（Definition 6.3-1）は、向き付けられたアトラスと1の分割の選び方に依存しない。
+                    を満たすならば、<InlineMath math="T" /> は全射である。すなわち、任意の <InlineMath math="b \in \mathbb{R}^n" /> に対して、
+                </p>
+                <BlockMath math="b \in T(x)" />
+                <p>
+                    を満たす <InlineMath math="x \in \mathbb{R}^n" /> が存在する。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    別の向き付けられたアトラス <InlineMath math="\{(V_\beta, \psi_\beta)\}" /> と、それに従属する1の分割 <InlineMath math="\{\chi_\beta\}" /> を用いて計算した積分を <InlineMath math="\sum_\beta \int_{V_\beta} \chi_\beta \omega" /> とする。
-                    1の分割の性質 <InlineMath math="\sum_\alpha \rho_\alpha = 1" /> および <InlineMath math="\sum_\beta \chi_\beta = 1" /> を用いると、
-                </p>
-                <BlockMath math="\begin{aligned} \sum_\alpha \int_{U_\alpha} \rho_\alpha \omega &= \sum_\alpha \int_{U_\alpha} \rho_\alpha \left( \sum_\beta \chi_\beta \right) \omega = \sum_\alpha \sum_\beta \int_{U_\alpha \cap V_\beta} \rho_\alpha \chi_\beta \omega \\ &= \sum_\beta \sum_\alpha \int_{U_\alpha \cap V_\beta} \chi_\beta \rho_\alpha \omega = \sum_\beta \int_{V_\beta} \chi_\beta \left( \sum_\alpha \rho_\alpha \right) \omega = \sum_\beta \int_{V_\beta} \chi_\beta \omega \end{aligned}" />
-                <p className="mt-2">
-                    となる。ここで、<InlineMath math="\int_{U_\alpha \cap V_\beta} \rho_\alpha \chi_\beta \omega" /> の部分は、<InlineMath math="U_\alpha" /> の座標で計算しても <InlineMath math="V_\beta" /> の座標で計算しても一致する。
-                    なぜなら、両アトラスは同じ向き付けを定めているため、座標変換のヤコビ行列式が正（<InlineMath math="\det J = |\det J|" />）であり、<InlineMath math="n" />-形式の変換則（Proposition 6.2-2）が重積分の変数変換公式と完全に一致するからである。
-                    したがって、積分の値はアトラスと1の分割の選び方に依存しない。
+                    証明の核心を述べる。<InlineMath math="\mathbb{R}^n" /> の有限次元性を用いて Brouwer の不動点定理を適用する。
+                    まず、<InlineMath math="T" /> のレゾルベント <InlineMath math="J_\lambda = (I + \lambda T)^{-1}" /> を用い、ヨシダ近似（Yosida approximation） <InlineMath math="T_\lambda = \frac{I - J_\lambda}{\lambda}" /> を導入する。
+                    <InlineMath math="T_\lambda" /> はリプシッツ連続な単調作用素であり、近似方程式 <InlineMath math="b = T_\lambda(x_\lambda)" /> の解の存在が不動点定理によって保証される。
+                    強制性の仮定から解の列 <InlineMath math="\{x_\lambda\}" /> が有界であることが従い、<InlineMath math="\lambda \to 0" /> で極限を取ることで、極大単調性により極限 <InlineMath math="x" /> が <InlineMath math="b \in T(x)" /> を満たすことが示される。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的な多様体上の積分を計算してみましょう。
+            <p>
+                この定理は、極大単調作用素に対する方程式の解の存在を保証する強力なツールです。
             </p>
 
             <ContentBox type="example" title="Example 6.3-1">
                 <p>
-                    円周 <InlineMath math="S^1" /> 上の1-形式 <InlineMath math="\omega = d\theta" /> の積分 <InlineMath math="\int_{S^1} d\theta" /> を計算する。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="S^1" /> を2つの開集合で被覆する。<InlineMath math="U_1 = S^1 \setminus \{(1,0)\}" />（角度 <InlineMath math="0 < \theta_1 < 2\pi" />）、<InlineMath math="U_2 = S^1 \setminus \{(-1,0)\}" />（角度 <InlineMath math="-\pi < \theta_2 < \pi" />）とする。
-                    これらに従属する1の分割 <InlineMath math="\{\rho_1, \rho_2\}" /> をとる。
-                </p>
-                <BlockMath math="\int_{S^1} d\theta = \int_{U_1} \rho_1 \, d\theta_1 + \int_{U_2} \rho_2 \, d\theta_2" />
-                <p className="mt-2">
-                    <InlineMath math="U_1 \cap U_2" /> 上では <InlineMath math="d\theta_1 = d\theta_2" /> であるため、
-                </p>
-                <BlockMath math="\int_{S^1} d\theta = \int_0^{2\pi} (\rho_1(\theta) + \rho_2(\theta)) \, d\theta = \int_0^{2\pi} 1 \, d\theta = 2\pi" />
-                <p className="mt-2">
-                    となる。このように、1の分割を具体的に構成しなくても、その性質（和が1になること）を用いるだけで積分値を計算できることが多い。
+                    <InlineMath math="f(x) = \frac{1}{2}\|x\|^2 + \|x\|_1" /> とし、その劣微分 <InlineMath math="T = \partial f" /> を考える。
+                    この関数は強制的であるため、<InlineMath math="T" /> も強制的である。
+                    <InlineMath math="b = 0" /> に対する方程式 <InlineMath math="0 \in T(x)" /> を解く。
+                    <InlineMath math="\partial f(0) = \{0\} + [-1, 1]^n = [-1, 1]^n" /> であり、<InlineMath math="0 \in \partial f(0)" /> が成り立つ。
+                    したがって、<InlineMath math="x = 0" /> が解として存在する。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">積分の基本性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">凸最適化への応用</h2>
 
-            <p className="leading-relaxed">
-                多様体上の積分は、通常の積分が持つ線形性などの基本的な性質を満たします。
-                また、向き付けに依存するという重要な性質があります。
+            <p>
+                ミンティの定理を凸関数の劣微分に適用することで、最適化問題における最小値の存在を導くことができます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 6.3-2">
+            <ContentBox type="theorem" title="Corollary 6.3-1">
                 <p>
-                    <InlineMath math="M" /> を向き付けられた <InlineMath math="n" /> 次元多様体とし、<InlineMath math="\omega, \eta" /> をコンパクト台をもつ <InlineMath math="n" />-形式とする。
+                    <InlineMath math="f" /> が閉真凸関数であり、<InlineMath math="\|x\| \to \infty" /> のとき <InlineMath math="f(x) \to \infty" /> を満たす（強制的である）ならば、<InlineMath math="f" /> は <InlineMath math="\mathbb{R}^n" /> 上で最小値を達成する。
                 </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li><strong>線形性：</strong> 任意の実数 <InlineMath math="a, b" /> に対して、<InlineMath math="\int_M (a\omega + b\eta) = a\int_M \omega + b\int_M \eta" /></li>
-                    <li><strong>向きの反転：</strong> <InlineMath math="-M" /> を <InlineMath math="M" /> の向き付けを逆にした多様体（逆の向き付けられたアトラスを持つ多様体）とすると、
-                        <BlockMath math="\int_{-M} \omega = -\int_M \omega" />
-                    </li>
-                </ol>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    1. 1の分割を用いた定義式が各項で線形であることから明らかである。
-                </p>
-                <p className="mt-2">
-                    2. 向き付けを反転させるということは、アトラスの各チャートの座標系を、ヤコビ行列式が負になるように（例えば <InlineMath math="x^1" /> を <InlineMath math="-x^1" /> に）取り替えることを意味する。
-                    このとき、局所座標での積分
-                </p>
-                <BlockMath math="\int_{\varphi(U)} f(x^1, x^2, \ldots, x^n) \, dx^1 \cdots dx^n" />
-                <p className="mt-2">
-                    において、変数変換 <InlineMath math="y^1 = -x^1, y^i = x^i (i \geq 2)" /> を行うと、ヤコビアンは <InlineMath math="-1" /> であるが、重積分の変数変換公式ではその絶対値 <InlineMath math="1" /> が掛かる。
-                    しかし、積分領域の向きが反転する（<InlineMath math="x^1" /> の積分区間が反転する）ため、積分の値全体にマイナス符号がつく。
-                    これがすべてのチャートで起こるため、全体として <InlineMath math="\int_{-M} \omega = -\int_M \omega" /> となる。
+                    <InlineMath math="f" /> が強制的であるとき、その劣微分 <InlineMath math="\partial f" /> も強制的となる。
+                    Theorem 6.2-1 (ロカフェラーの定理) より <InlineMath math="\partial f" /> は極大単調作用素であるから、Theorem 6.3-1 (ミンティの定理) より <InlineMath math="\partial f" /> は全射である。
+                    したがって、ある <InlineMath math="x^* \in \mathbb{R}^n" /> が存在して <InlineMath math="0 \in \partial f(x^*)" /> が成り立つ。
+                    フェルマの規則 (Theorem 3.5-1) により、これは <InlineMath math="x^*" /> が <InlineMath math="f" /> の最小点であることを意味する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="非コンパクト多様体上の積分">
+            <p>
+                この系により、強制的な凸関数については、必ず最小解が存在することが保証されます。
+            </p>
+
+            <ContentBox type="example" title="Example 6.3-2">
                 <p>
-                    本節では、和が有限で収束することを保証するために「コンパクトな台をもつ」形式に限定しました。
-                    台がコンパクトでない形式（例えば <InlineMath math="\mathbb{R}^n" /> 全体で減衰する関数など）の積分を定義するには、広義積分の理論が必要になります。
-                    その場合、1の分割を用いた和が絶対収束するかどうかを議論しなければならず、技術的な困難が伴います。
-                    しかし、ストークスの定理などの主要な定理は、コンパクト多様体（またはコンパクトな台をもつ形式）を対象とすることが多いため、この定義で十分な場合がほとんどです。
+                    関数 <InlineMath math="f(x) = \|x\|_1 + \frac{1}{2}\|x - a\|^2" /> は、<InlineMath math="\|x\| \to \infty" /> で <InlineMath math="f(x) \to \infty" /> となるため強制的であり、かつ閉真凸関数である。
+                    したがって Corollary 6.3-1 により最小値を持つ。
+                    実際、この最小値を与える <InlineMath math="x^*" /> は軟閾値作用素（soft-thresholding operator）として知られ、<InlineMath math="x^* = \mathrm{prox}_{\|\cdot\|_1}(a)" /> と明示的に計算できる。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="関数解析への拡張">
+                <p>
+                    ミンティの定理の無限次元版は、関数解析（4-1）で扱うバナッハ空間上の非線形作用素の理論へと接続します。
+                    有限次元では Brouwer の不動点定理を用いましたが、無限次元空間では弱位相や単調性を駆使したより高度な手法が必要となります。
+                    また、この定理は変分不等式（variational inequalities）の解の存在定理の基礎としても極めて重要です。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>多様体上の積分は、1の分割を用いて各チャート上の重積分の和として定義される。</li>
-                    <li>積分の値は、向き付けられたアトラスと1の分割の選び方に依存しない。</li>
-                    <li>積分は線形性を持ち、多様体の向き付けを反転させると積分の符号が反転する（<InlineMath math="\int_{-M} \omega = -\int_M \omega" />）。</li>
+                    <li>ミンティの定理により、強制的な極大単調作用素は全射であることが保証される。</li>
+                    <li>強制的な閉真凸関数は、ミンティの定理とフェルマの規則により、必ず最小値を達成する。</li>
+                    <li>この理論は、最適化問題の解の存在証明や、無限次元の関数解析における非線形方程式論の基礎となる。</li>
                 </ul>
             </ContentBox>
         </section>

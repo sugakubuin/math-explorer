@@ -25,7 +25,7 @@ export default function HeineCantorTheorem() {
                 この定理の証明にもさまざまなアプローチ（例えば各点の近傍を用いた開被覆の有限部分被覆を用いる方法＝コンパクト性からのアプローチなど）がありますが、ここではこれまでの流れを踏襲し、点列を用いた「ボルツァーノ・ワイエルシュトラスの定理」による背理法の証明を紹介します。
             </p>
 
-            <ContentBox type="proof" title="Proof (ボルツァーノ・ワイエルシュトラスの定理を用いた証明)">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     閉区間 <InlineMath math="[a, b]" /> 上の連続関数 <InlineMath math="f" /> が、一様連続でないと仮定して矛盾を導く（背理法）。
                 </p>
@@ -73,11 +73,19 @@ export default function HeineCantorTheorem() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.2-1 (定理の適用)">
+                <p><InlineMath math="f(x) = x\sin(1/x)" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> は <InlineMath math="[0, 1]" /> 上で連続である。実際、<InlineMath math="x \neq 0" /> では連続関数の積であり、<InlineMath math="x = 0" /> では <InlineMath math="|f(x)| \le |x| \to 0" /> であるから <InlineMath math="f" /> は <InlineMath math="0" /> で連続である。ハイネ・カントールの定理により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上で一様連続である。<InlineMath math="f" /> は <InlineMath math="x = 0" /> の近くで激しく振動するが、振幅が <InlineMath math="|x|" /> で抑えられているため、定理の結論が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.2-2 (閉区間の必要性)">
+                <p>定理の仮定を外すと結論は成り立たない。<InlineMath math="\mathbb{R}" /> 上の <InlineMath math="x^2" /> は連続であるが一様連続でなく（Example 5.1-2）、<InlineMath math="(0, 1]" /> 上の <InlineMath math="1/x" /> も連続であるが一様連続でない（Example 5.1-3）。前者は区間が有界でないこと、後者は区間が閉でないことが原因である。</p>
+            </ContentBox>
+
             <p>
                 証明の手順を眺めると、「連続性が局所的な性質に過ぎなくとも、閉区間という『逃げ場のない（コンパクトな）』空間の上に閉じ込められている限り、局所的な振る舞いが強制的に大域的な一様性へと結びつけられる」という構造が見て取れます。
             </p>
 
-            <ContentBox type="column" title="コラム：コンパクト性と開被覆">
+            <ContentBox type="remark" title="コンパクト性と開被覆による別証明">
                 <p>
                     現代数学、特に位相空間論の言葉を使えば、ハイネ・カントールの定理は「コンパクト空間から距離空間への連続写像は一様連続である」と一般化されます。
                     実数上の有界閉区間 <InlineMath math="[a, b]" /> が「コンパクト（compact）」であることの証明には、ハイネ・ボレルの被覆定理（任意の開被覆は有限部分被覆を持つ）が用いられます。
@@ -88,9 +96,32 @@ export default function HeineCantorTheorem() {
                 </p>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">階段関数による近似</h2>
+
             <p>
-                ハイネ・カントールの定理によって保証される「一様連続性」は、のちに Chapter 9 で学ぶリーマン積分の存在定理（連続関数は積分可能であること）を証明する際の決定的な道具となります。
-                次節 §5.3 では、この一様連続性が「関数の定義域を拡張する（限界を超える）」際にどう役立つかを見ていきます。
+                一様連続性は、連続関数を単純な関数で近似する際にも用いられます。区間を細かく分割し、各小区間で関数を定数に置き換えることを考えます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 5.2-1 (連続関数の階段関数による一様近似)">
+                <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で連続ならば、任意の <InlineMath math="\varepsilon > 0" /> に対して、区分的に定数な関数 <InlineMath math="g" /> で、すべての <InlineMath math="x \in [a, b]" /> について <InlineMath math="|f(x) - g(x)| < \varepsilon" /> となるものが存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 5.2-1 により <InlineMath math="f" /> は一様連続であるから、<InlineMath math="\varepsilon" /> に対応する <InlineMath math="\delta > 0" /> をとる。<InlineMath math="(b - a)/n < \delta" /> をみたす自然数 <InlineMath math="n" /> をとり、<InlineMath math="x_k = a + k(b - a)/n" /> (<InlineMath math="k = 0, 1, \dots, n" />) とおく。<InlineMath math="g(x) = f(x_{k-1})" /> (<InlineMath math="x_{k-1} \le x < x_k" />)、<InlineMath math="g(b) = f(b)" /> と定める。<InlineMath math="x_{k-1} \le x < x_k" /> のとき <InlineMath math="|x - x_{k-1}| < \delta" /> であるから <InlineMath math="|f(x) - g(x)| = |f(x) - f(x_{k-1})| < \varepsilon" /> であり、<InlineMath math="x = b" /> では <InlineMath math="|f(b) - g(b)| = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.2-3 (階段関数近似の誤差)">
+                <p><InlineMath math="f(x) = x^2" /> を <InlineMath math="[0, 1]" /> 上で <InlineMath math="n" /> 等分割し、各小区間 <InlineMath math="[(k-1)/n, k/n)" /> で左端の値 <InlineMath math="((k-1)/n)^2" /> をとる階段関数を <InlineMath math="g" /> とする。この区間上で</p>
+                <BlockMath math="0 \le f(x) - g(x) \le \dfrac{k^2 - (k-1)^2}{n^2} = \dfrac{2k - 1}{n^2} < \dfrac{2}{n}" />
+                <p className="mt-2">であるから、誤差は <InlineMath math="2/n" /> 未満である。</p>
+            </ContentBox>
+
+            <p>
+                ハイネ・カントールの定理によって保証される一様連続性は、のちに Chapter 9 で学ぶリーマン積分の存在定理（連続関数は積分可能であること）を証明する際の決定的な道具となります。次節 §5.3 では、この一様連続性が関数の定義域を拡張する際にどう役立つかを見ていきます。
             </p>
 
             {/* まとめ */}
@@ -99,6 +130,7 @@ export default function HeineCantorTheorem() {
                     <li>ハイネ・カントールの定理は「有界閉区間上の連続関数は自動的に一様連続である」ことを保証する。</li>
                     <li>開区間や非有界区間では成り立たない（§5.1の反例参照）。</li>
                     <li>証明には「ボルツァーノ・ワイエルシュトラスの定理（点列アプローチ）」や「ハイネ・ボレルの被覆定理（コンパクト性アプローチ）」など、実数の完備性の本質を突く手法が使われる。</li>
+                    <li>連続関数は有界閉区間上で階段関数により一様に近似できる (Proposition 5.2-1)。</li>
                 </ul>
             </ContentBox>
         </section>

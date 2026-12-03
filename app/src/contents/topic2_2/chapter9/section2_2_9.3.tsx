@@ -1,4 +1,4 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -20,64 +20,14 @@ export default function Section2_2_9_3() {
 
             <ContentBox type="proposition" title="Proposition 9.3-1 (逆写像定理と陰関数定理の同値性)">
                 <p>
-                    多変数関数の「逆写像定理（Theorem 9.2-1）」と「陰関数定理（Theorem 8.2-1）」は同値である。
+                    多変数関数の「逆写像定理（Theorem 9.2-2）」と「陰関数定理（Theorem 8.2-1）」は同値である。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定理の記述の煩雑さを避けるため、各点・近傍・微分の連続性等の細かな条件はそれぞれ満たされているものとして、本質的な構成の部分について証明する。
-                </p>
-
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[1. 逆写像定理 <InlineMath math="\implies" /> 陰関数定理]</p>
-                <p className="mt-2">
-                    前章での陰関数定理の証明（Theorem 8.2-1 の Proof Outline として提示したもの）がまさにこれに該当する。
-                </p>
-                <p className="mt-2">
-                    与えられた方程式 <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" />（<InlineMath math="\mathbf{x} \in \mathbb{R}^n, \mathbf{y} \in \mathbb{R}^m, \mathbf{F} \in \mathbb{R}^m" />）に対し、新しい写像 <InlineMath math="\mathbf{G}: \mathbb{R}^{n+m} \to \mathbb{R}^{n+m}" /> を
-                </p>
-                <BlockMath math="\mathbf{G}(\mathbf{x}, \mathbf{y}) = \begin{pmatrix} \mathbf{x} \\ \mathbf{F}(\mathbf{x}, \mathbf{y}) \end{pmatrix} = \begin{pmatrix} \mathbf{u} \\ \mathbf{v} \end{pmatrix}" />
-                <p className="mt-2">
-                    と定義する。点 <InlineMath math="(\mathbf{a}, \mathbf{b})" /> における <InlineMath math="\mathbf{G}" /> のヤコビアンは
-                </p>
-                <BlockMath math="\det J_{\mathbf{G}}(\mathbf{a}, \mathbf{b}) = \det \begin{pmatrix} I_n & O \\ J_{\mathbf{x}}\mathbf{F} & J_{\mathbf{y}}\mathbf{F} \end{pmatrix} = \det J_{\mathbf{y}}\mathbf{F}(\mathbf{a}, \mathbf{b})" />
-                <p className="mt-2">
-                    となる。陰関数定理の仮定「<InlineMath math="\det J_{\mathbf{y}}\mathbf{F} \neq 0" />」より、<InlineMath math="\det J_{\mathbf{G}} \neq 0" /> となる。
-                    したがって逆写像定理を <InlineMath math="\mathbf{G}" /> に適用でき、局所的な逆写像 <InlineMath math="\mathbf{G}^{-1}(\mathbf{u}, \mathbf{v}) = (\mathbf{u}, \mathbf{h}(\mathbf{u}, \mathbf{v}))" /> が存在する。
-                </p>
-                <p className="mt-2">
-                    ここで <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" /> なる関係は、<InlineMath math="\mathbf{v} = \mathbf{0}" /> すなわち <InlineMath math="\mathbf{G}(\mathbf{x}, \mathbf{y}) = (\mathbf{x}, \mathbf{0})" /> と同値であるから、逆写像を用いて
-                </p>
-                <BlockMath math="\begin{pmatrix} \mathbf{x} \\ \mathbf{y} \end{pmatrix} = \mathbf{G}^{-1}(\mathbf{x}, \mathbf{0}) = \begin{pmatrix} \mathbf{x} \\ \mathbf{h}(\mathbf{x}, \mathbf{0}) \end{pmatrix}" />
-                <p className="mt-2">
-                    と書ける。よって <InlineMath math="\mathbf{f}(\mathbf{x}) = \mathbf{h}(\mathbf{x}, \mathbf{0})" /> とおけば、これが求める陰関数 <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> となる。
-                </p>
-
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[2. 陰関数定理 <InlineMath math="\implies" /> 逆写像定理]</p>
-                <p className="mt-2">
-                    逆写像定理の状況を考える。写像 <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" />（<InlineMath math="\mathbf{x}, \mathbf{y} \in \mathbb{R}^n" />）が、点 <InlineMath math="\mathbf{a}" /> で <InlineMath math="\det J_{\mathbf{f}}(\mathbf{a}) \neq 0" /> を満たすとする。
-                </p>
-                <p className="mt-2">
-                    ここで、<InlineMath math="2n" /> 個の変数 <InlineMath math="(\mathbf{x}, \mathbf{y})" /> に対する <InlineMath math="n" /> 個の方程式として、新しい関数 <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y})" /> を次のように定義する：
-                </p>
-                <BlockMath math="\mathbf{F}(\mathbf{y}, \mathbf{x}) = \mathbf{f}(\mathbf{x}) - \mathbf{y} = \mathbf{0}" />
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    （※ 陰関数定理の記法に合わせるため、独立変数側を <InlineMath math="\mathbf{y}" />、解きたい変数側を <InlineMath math="\mathbf{x}" /> として扱うことに注意）
-                </p>
-                <p className="mt-2">
-                    方程式 <InlineMath math="\mathbf{F} = \mathbf{0}" /> から「<InlineMath math="\mathbf{x}" /> を <InlineMath math="\mathbf{y}" /> の関数として解けるか」という問題は、まさに「<InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> の逆写像 <InlineMath math="\mathbf{x} = \mathbf{f}^{-1}(\mathbf{y})" /> が存在するか」という問題に他ならない。
-                </p>
-                <p className="mt-2">
-                    ここで、<InlineMath math="\mathbf{F}" /> を解きたい変数 <InlineMath math="\mathbf{x}" /> で偏微分したヤコビ行列を計算すると、
-                </p>
-                <BlockMath math="J_{\mathbf{x}} \mathbf{F}(\mathbf{y}, \mathbf{x}) = J_{\mathbf{x}} (\mathbf{f}(\mathbf{x}) - \mathbf{y}) = J_{\mathbf{f}}(\mathbf{x})" />
-                <p className="mt-2">
-                    となる。仮定より点 <InlineMath math="\mathbf{a}" /> において <InlineMath math="\det J_{\mathbf{x}} \mathbf{F}(\mathbf{b}, \mathbf{a}) = \det J_{\mathbf{f}}(\mathbf{a}) \neq 0" /> （ただし <InlineMath math="\mathbf{b} = \mathbf{f}(\mathbf{a})" />）である。
-                </p>
-                <p className="mt-2">
-                    したがって、陰関数定理の条件が全て満たされるため、点 <InlineMath math="\mathbf{b}" /> の近傍で定義された一意な <InlineMath math="C^1" /> 級関数 <InlineMath math="\mathbf{x} = \mathbf{g}(\mathbf{y})" /> が存在し、それは局所的に <InlineMath math="\mathbf{F}(\mathbf{y}, \mathbf{g}(\mathbf{y})) = \mathbf{0}" />、すなわち <InlineMath math="\mathbf{f}(\mathbf{g}(\mathbf{y})) = \mathbf{y}" /> を満たす。
-                    これがまさに求める局所的な逆写像である。
-                </p>
+                <p>逆写像定理から陰関数定理を導く。Theorem 8.2-1 の仮定のもとで、<InlineMath math="\boldsymbol{G}(\boldsymbol{x}, \boldsymbol{y}) = \big(\boldsymbol{x}, \boldsymbol{F}(\boldsymbol{x}, \boldsymbol{y})\big)" /> とおく。<InlineMath math="\boldsymbol{G}" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="(\boldsymbol{a}, \boldsymbol{b})" /> でのヤコビ行列は <InlineMath math="\begin{pmatrix} I_n & O \\ J_{\boldsymbol{x}}\boldsymbol{F} & J_{\boldsymbol{y}}\boldsymbol{F}\end{pmatrix}" /> であり、行列式は <InlineMath math="\det J_{\boldsymbol{y}}\boldsymbol{F}(\boldsymbol{a}, \boldsymbol{b}) \neq 0" /> である。逆写像定理より、<InlineMath math="(\boldsymbol{a}, \boldsymbol{b})" /> の近傍 <InlineMath math="W" /> から <InlineMath math="(\boldsymbol{a}, \boldsymbol{0})" /> の近傍 <InlineMath math="Z" /> への <InlineMath math="C^1" /> 級の微分同相写像 <InlineMath math="\boldsymbol{G}" /> が得られ、その逆写像は <InlineMath math="\boldsymbol{G}^{-1}(\boldsymbol{u}, \boldsymbol{v}) = (\boldsymbol{u}, \boldsymbol{h}(\boldsymbol{u}, \boldsymbol{v}))" /> の形をしている（<InlineMath math="\boldsymbol{G}" /> の第1成分が <InlineMath math="\boldsymbol{x}" /> そのものであるため）。<InlineMath math="W" /> 内で <InlineMath math="\boldsymbol{F}(\boldsymbol{x}, \boldsymbol{y}) = \boldsymbol{0}" /> であることは <InlineMath math="\boldsymbol{G}(\boldsymbol{x}, \boldsymbol{y}) = (\boldsymbol{x}, \boldsymbol{0})" /> と同値であるから、<InlineMath math="\boldsymbol{y} = \boldsymbol{h}(\boldsymbol{x}, \boldsymbol{0})" /> である。よって <InlineMath math="\boldsymbol{f}(\boldsymbol{x}) = \boldsymbol{h}(\boldsymbol{x}, \boldsymbol{0})" /> が求める陰関数であり、<InlineMath math="C^1" /> 級である（詳細は Theorem 8.2-1 の Proof を参照）。</p>
+                <p className="mt-2">陰関数定理から逆写像定理を導く。<InlineMath math="\boldsymbol{f}: D \to \mathbb{R}^n" /> が <InlineMath math="C^1" /> 級で <InlineMath math="\det J_{\boldsymbol{f}}(\boldsymbol{a}) \neq 0" /> とし、<InlineMath math="\boldsymbol{b} = \boldsymbol{f}(\boldsymbol{a})" /> とおく。独立変数を <InlineMath math="\boldsymbol{y}" />、解く変数を <InlineMath math="\boldsymbol{x}" /> とみて、<InlineMath math="\boldsymbol{F}(\boldsymbol{y}, \boldsymbol{x}) = \boldsymbol{f}(\boldsymbol{x}) - \boldsymbol{y}" /> とおく。<InlineMath math="\boldsymbol{F}(\boldsymbol{b}, \boldsymbol{a}) = \boldsymbol{0}" /> であり、<InlineMath math="\boldsymbol{x}" /> に関するヤコビ行列は <InlineMath math="J_{\boldsymbol{f}}(\boldsymbol{x})" /> で、<InlineMath math="(\boldsymbol{b}, \boldsymbol{a})" /> で正則である。陰関数定理より、<InlineMath math="\boldsymbol{b}" /> の近傍 <InlineMath math="V" /> と <InlineMath math="\boldsymbol{a}" /> の近傍 <InlineMath math="U'" />、および <InlineMath math="C^1" /> 級写像 <InlineMath math="\boldsymbol{g}: V \to U'" /> が存在して、<InlineMath math="V \times U'" /> の中で <InlineMath math="\boldsymbol{f}(\boldsymbol{x}) = \boldsymbol{y}" /> となる点 <InlineMath math="(\boldsymbol{y}, \boldsymbol{x})" /> は <InlineMath math="\boldsymbol{x} = \boldsymbol{g}(\boldsymbol{y})" /> に限られる。</p>
+                <p className="mt-2"><InlineMath math="U = U' \cap \boldsymbol{f}^{-1}(V)" /> とおく（開集合で <InlineMath math="\boldsymbol{a}" /> を含む）。<InlineMath math="\boldsymbol{x} \in U" /> ならば <InlineMath math="\boldsymbol{y} = \boldsymbol{f}(\boldsymbol{x}) \in V" /> であるから、上の一意性より <InlineMath math="\boldsymbol{x} = \boldsymbol{g}(\boldsymbol{f}(\boldsymbol{x}))" /> となり、<InlineMath math="\boldsymbol{f}|_U" /> は単射である。また <InlineMath math="\boldsymbol{y} \in V" /> ならば <InlineMath math="\boldsymbol{g}(\boldsymbol{y}) \in U'" /> かつ <InlineMath math="\boldsymbol{f}(\boldsymbol{g}(\boldsymbol{y})) = \boldsymbol{y} \in V" /> なので <InlineMath math="\boldsymbol{g}(\boldsymbol{y}) \in U" /> であり、<InlineMath math="\boldsymbol{f}|_U" /> は <InlineMath math="V" /> への全射である。よって <InlineMath math="\boldsymbol{f}: U \to V" /> は全単射で、逆写像 <InlineMath math="\boldsymbol{g}" /> は <InlineMath math="C^1" /> 級である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -88,6 +38,34 @@ export default function Section2_2_9_3() {
                 解析学における強力な「存在定理」の2つの側面と言えるでしょう。
             </p>
 
+            <p>
+                2つの定理の対応を、具体的な例で見てみます。
+            </p>
+
+            <ContentBox type="example" title="Example 9.3-1 (1変数の逆関数)">
+                <p><InlineMath math="f(x) = x^3 + x" /> の逆関数を、陰関数定理から得る。<InlineMath math="F(y, x) = x^3 + x - y" /> とおくと <InlineMath math="F_x = 3x^2 + 1 > 0" /> であるから、すべての点 <InlineMath math="(y_0, x_0)" />（<InlineMath math="y_0 = x_0^3 + x_0" />）で <InlineMath math="x" /> を <InlineMath math="y" /> の関数 <InlineMath math="x = g(y)" /> として局所的に解ける。導関数は <InlineMath math="g'(y) = -\dfrac{F_y}{F_x} = \dfrac{1}{3x^2 + 1}" /> であり、たとえば <InlineMath math="x = 1" />、<InlineMath math="y = 2" /> では <InlineMath math="g'(2) = \dfrac{1}{4}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.3-2 (逆写像定理から導かれる陰関数)">
+                <p>円 <InlineMath math="x^2 + y^2 = 1" /> の点 <InlineMath math="(0, 1)" /> の近くで、<InlineMath math="G(x, y) = (x,\ x^2 + y^2 - 1)" /> を考える。ヤコビ行列式は <InlineMath math="\det\begin{pmatrix} 1 & 0 \\ 2x & 2y\end{pmatrix} = 2y" /> であり、<InlineMath math="(0,1)" /> で <InlineMath math="2 \neq 0" /> であるから、<InlineMath math="G(0,1) = (0,0)" /> の近くで逆写像が存在する。それは <InlineMath math="G^{-1}(u, v) = \left(u,\ \sqrt{1 - u^2 + v}\right)" /> であり、<InlineMath math="v = 0" /> として陰関数 <InlineMath math="y = \sqrt{1 - x^2}" /> を読み取れる。</p>
+            </ContentBox>
+
+            <p>
+                最後に、この同値性の意味を述べておきます。
+            </p>
+
+            <ContentBox type="remark" title="2つの定理の関係">
+                <p>逆写像定理と陰関数定理は、同じ内容を異なる形で述べた定理であり、どちらを出発点にしても他方が導かれます。本書では、逆写像定理を縮小写像の原理から証明し、そこから陰関数定理を導く順序で扱っています。この定理は、多様体論（3-14 微分幾何I）において、部分多様体の局所的な表示（局所座標）を与える基礎になります。</p>
+            </ContentBox>
+
+            {/* まとめ */}
+            <ContentBox type="note" title="§9.3 のまとめ">
+                <ul className="list-disc list-inside space-y-1">
+                    <li>逆写像定理から、<InlineMath math="G(x, y) = (x, F(x, y))" /> を用いて陰関数定理が導かれる。</li>
+                    <li>陰関数定理から、<InlineMath math="F(y, x) = f(x) - y" /> を用いて逆写像定理が導かれる。</li>
+                    <li>2つの定理は互いに導き合う同値な定理であり、局所的な座標を与える基礎になる。</li>
+                </ul>
+            </ContentBox>
         </section>
     );
 }

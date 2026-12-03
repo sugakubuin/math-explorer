@@ -80,7 +80,7 @@ export default function Exercises2_3_Chapter7() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 7.2-1 の議論を再現する。
+                            Example 7.2-2 の議論を再現する。
                             極限関数は <InlineMath math="f(x) = 0 \ (0 \le x < 1)" /> である。
                             一様収束すると仮定すると、<InlineMath math="\varepsilon = 1/2" /> に対し、ある <InlineMath math="N" /> があって、すべての <InlineMath math="0 \le x < 1" /> で <InlineMath math="x^N < 1/2" /> となるはずである。
                         </p>
@@ -93,7 +93,7 @@ export default function Exercises2_3_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={6}>
                     <p>
-                        Example 7.3-1 の「移動する三角形の山」の例（高さ <InlineMath math="2n" />、幅 <InlineMath math="1/n" />）において、各点極限の積分と積分の極限が一致しなかった理由を一様収束の観点から説明せよ。
+                        Example 7.3-2 の「移動する三角形の山」の例（高さ <InlineMath math="2n" />、幅 <InlineMath math="1/n" />）において、各点極限の積分と積分の極限が一致しなかった理由を一様収束の観点から説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -169,7 +169,7 @@ export default function Exercises2_3_Chapter7() {
                             直接微分の極限を扱うのは困難だが、微積分の基本定理
                             <BlockMath math="f_n(x) = f_n(x_0) + \int_{x_0}^x f'_n(t) dt" />
                             を用いることで、微分の問題を「積分の極限」の問題に変換できるからである。
-                            積分であれば、「導関数の一様収束」という仮定から、前節の定理 7.3-2 により極限と積分の順序交換が正当化され、最終的に微積分学の基本定理で微分に戻すことで目的の結論を得られるためである。
+                            積分であれば、「導関数の一様収束」という仮定から、前節の Theorem 7.3-2 により極限と積分の順序交換が正当化され、最終的に微積分学の基本定理で微分に戻すことで目的の結論を得られるためである。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>

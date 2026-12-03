@@ -65,6 +65,47 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.3-1 (比較による判定)">
+                <p><InlineMath math="\int_0^{\infty}e^{-x^2}\,dx" /> は、<InlineMath math="[0, 1]" /> では連続関数の通常の積分であり、<InlineMath math="x \ge 1" /> では <InlineMath math="0 < e^{-x^2} \le e^{-x}" /> かつ <InlineMath math="\int_1^{\infty}e^{-x}\,dx" /> が収束するので、比較判定法により収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.3-2 (ガンマ関数・ベータ関数の収束域)">
+                <BlockMath math="\Gamma(s) = \int_0^{\infty}t^{s-1}e^{-t}\,dt" />
+                <p>は <InlineMath math="s > 0" /> で収束する。<InlineMath math="t \to 0" /> の側では <InlineMath math="t^{s-1}e^{-t} \le t^{s-1}" /> であり、<InlineMath math="\int_0^1t^{s-1}\,dt" /> は <InlineMath math="s > 0" /> で収束する（Example 10.2-1）。<InlineMath math="t \to \infty" /> の側では、<InlineMath math="t^{s-1}e^{-t/2}" /> は有界で <InlineMath math="t^{s-1}e^{-t} \le Ce^{-t/2}" /> であるから収束する。なお、特異点における広義積分についても、同様の比較判定法が成り立つ。同様に、</p>
+                <BlockMath math="B(p, q) = \int_0^1t^{p-1}(1 - t)^{q-1}\,dt" />
+                <p className="mt-2">は、<InlineMath math="t = 0" /> の近くで <InlineMath math="t^{p-1}" />、<InlineMath math="t = 1" /> の近くで <InlineMath math="(1 - t)^{q-1}" /> と比較して、<InlineMath math="p, q > 0" /> で収束する。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">積分判定法</h2>
+
+            <p>
+                広義積分と無限級数の関係を与えるのが、次の積分判定法です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 10.3-2 (積分判定法（Integral test）)">
+                <p><InlineMath math="f" /> が <InlineMath math="[1, \infty)" /> 上で非負かつ単調減少ならば、<InlineMath math="\sum_{n=1}^{\infty}f(n)" /> と <InlineMath math="\int_1^{\infty}f(x)\,dx" /> は、同時に収束するか同時に発散する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> は単調であるから各 <InlineMath math="[1, R]" /> で可積分である（Theorem 9.2-3）。<InlineMath math="f" /> が単調減少であるから、<InlineMath math="n \le x \le n + 1" /> で <InlineMath math="f(n + 1) \le f(x) \le f(n)" /> であり、</p>
+                <BlockMath math="f(n + 1) \le \int_n^{n+1}f(x)\,dx \le f(n)" />
+                <p className="mt-2"><InlineMath math="n = 1, \dots, N" /> について足すと、</p>
+                <BlockMath math="\sum_{n=2}^{N+1}f(n) \le \int_1^{N+1}f(x)\,dx \le \sum_{n=1}^{N}f(n)" />
+                <p className="mt-2">である。<InlineMath math="f \ge 0" /> であるから、両辺は単調増加であり、有界であることと収束することが同値である。したがって、<InlineMath math="\sum f(n)" /> が収束すれば <InlineMath math="\int_1^{N+1}f" /> は有界で、積分が収束する。逆に積分が収束すれば <InlineMath math="\sum_{n=2}^{N+1}f(n)" /> は有界で、級数が収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.3-3 (積分判定法の適用)">
+                <p><InlineMath math="n \ge 2" /> について <InlineMath math="\sum\frac{1}{n\ln n}" /> は、</p>
+                <BlockMath math="\int_2^R\frac{dx}{x\ln x} = \ln\ln R - \ln\ln 2 \to \infty" />
+                <p className="mt-2">であるから発散する。<InlineMath math="\sum\frac{1}{n(\ln n)^2}" /> は、</p>
+                <BlockMath math="\int_2^R\frac{dx}{x(\ln x)^2} = \frac{1}{\ln 2} - \frac{1}{\ln R} \to \frac{1}{\ln 2}" />
+                <p className="mt-2">であるから収束する。</p>
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">絶対値の評価による条件収束の判定への限界</h2>
@@ -91,7 +132,7 @@ export default function ConvergenceTests() {
                 これらは、無限級数における「交替級数定理（ライプニッツの定理）」を、積分（連続関数）の世界へ一般化したものです。積分の部分積分公式（極限操作込み）の巧みな応用によって証明されます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 10.3-2 (ディリクレの判定法)">
+            <ContentBox type="theorem" title="Theorem 10.3-3 (ディリクレの判定法)">
                 <p>
                     区間 <InlineMath math="[a, \infty)" /> 上の2つの関数 <InlineMath math="f(x), g(x)" /> に対して以下が成り立つとする。
                 </p>
@@ -141,7 +182,7 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 10.3-3 (アーベルの判定法)">
+            <ContentBox type="theorem" title="Theorem 10.3-4 (アーベルの判定法)">
                 <p>
                     区間 <InlineMath math="[a, \infty)" /> 上の2つの関数 <InlineMath math="f(x), g(x)" /> に対して以下が成り立つとする。
                 </p>
@@ -158,12 +199,36 @@ export default function ConvergenceTests() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g" /> は単調かつ有界であるから、<InlineMath math="g_\infty = \lim_{x \to \infty}g(x)" /> が存在する。<InlineMath math="fg = f\,g_\infty + f\,(g - g_\infty)" /> と分ける。<InlineMath math="\int_a^{\infty}f\,g_\infty" /> は仮定 1 により収束する。<InlineMath math="h = g - g_\infty" /> は <InlineMath math="C^1" /> 級で単調であり、<InlineMath math="0" /> に収束する。<InlineMath math="g" /> が減少ならば <InlineMath math="h" /> は減少して <InlineMath math="0" /> に収束し、<InlineMath math="g" /> が増加ならば <InlineMath math="-h" /> が減少して <InlineMath math="0" /> に収束する。<InlineMath math="F(x) = \int_a^xf" /> は収束するので有界であるから、ディリクレの判定法（Theorem 10.3-3）により <InlineMath math="\int_a^{\infty}f\,h" /> が収束する。したがって <InlineMath math="\int_a^{\infty}fg" /> は収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.3-4 (ディリクレ積分の条件収束)">
+                <p><InlineMath math="\int_0^{\infty}\frac{\sin x}{x}\,dx" /> について、<InlineMath math="[0, 1]" /> では <InlineMath math="\dfrac{\sin x}{x}" /> は連続関数（<InlineMath math="x = 0" /> で <InlineMath math="1" />）である。<InlineMath math="[1, \infty)" /> では、<InlineMath math="f(x) = \sin x" /> の <InlineMath math="\int_1^x\sin t\,dt = \cos 1 - \cos x" /> が有界であり、<InlineMath math="g(x) = 1/x" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。一方、<InlineMath math="\int_0^{\infty}\frac{|\sin x|}{x}\,dx" /> は発散する。実際、</p>
+                <BlockMath math="\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx \ge \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx = \frac{2}{(k + 1)\pi}" />
+                <p className="mt-2">であり、調和級数 <InlineMath math="\sum\dfrac{1}{k + 1}" /> が発散するので、積分も発散する。したがって条件収束である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.3-5 (フレネル積分)">
+                <p><InlineMath math="\int_0^{\infty}\sin(x^2)\,dx" /> は、<InlineMath math="t = x^2" /> の置換により</p>
+                <BlockMath math="\int_0^{\infty}\frac{\sin t}{2\sqrt{t}}\,dt" />
+                <p className="mt-2"><InlineMath math="[0, 1]" /> では被積分関数は有界（<InlineMath math="\left|\dfrac{\sin t}{2\sqrt{t}}\right| \le \dfrac{\sqrt{t}}{2}" />）であり、<InlineMath math="[1, \infty)" /> では <InlineMath math="f(t) = \sin t" /> の積分が有界、<InlineMath math="g(t) = \dfrac{1}{2\sqrt{t}}" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。</p>
+            </ContentBox>
+
+
+            <ContentBox type="remark" title="判定法の使い分け">
+                <p>被積分関数が非負のときは、比較判定法や積分判定法が基本となります。符号が振動する関数、たとえば <InlineMath math="\sin x / x" /> のように絶対収束しないが条件収束する広義積分には、ディリクレの判定法やアーベルの判定法を用います。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>比較判定法：</strong> 非負関数の広義積分の収束・発散を、既知の関数の大小関係と「絶対収束」を通じて判定する最も基本的な手法。</li>
                     <li><strong>ディリクレの判定法：</strong> 有界な振動関数とゼロへ単調減少する関数の積の積分に用いる。比較判定法では証明できない条件収束の判定に用いる。</li>
                     <li><strong>アーベルの判定法：</strong> 広義積分が収束する関数とC1級の有界で単調な関数の積の積分に用いる。元の積分の収束性を壊さないための条件。</li>
+                    <li>積分判定法により級数と広義積分の収束が結びつき、ディリクレの判定法・アーベルの判定法により条件収束する広義積分も扱える (Theorem 10.3-2、Theorem 10.3-3、Theorem 10.3-4)。</li>
                 </ul>
             </ContentBox>
         </section>

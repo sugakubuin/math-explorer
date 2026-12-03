@@ -2,46 +2,34 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ParametrizationChangeAndInvariance() {
+export default function SectionChangeOfBasepoint() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                曲面を表すためのパラメータ <InlineMath math="(u,v)" /> の選び方は一通りではありません。例えば、地球上の位置を表すのに「緯度・経度」を使うこともできれば、「メルカトル図法」などの別の座標系を使うこともできます。重要なのは、パラメータの選び方を変えても「曲面自体の幾何学的な性質（接平面など）」は変わらないということです。
+                基本群は基点 <InlineMath math="x_0" /> を固定して定義されました。しかし、もし空間がひとつに繋がっている（弧状連結である）ならば、基点をどこに選んでも基本群の群としての構造（同型類）は変わらないことを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">許容パラメータ変換</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基点の変更による同型</h2>
 
             <p className="leading-relaxed">
-                まず、2つのパラメータ表示が滑らかに移り変わるための条件（許容変換）を定義します。
+                ある基点でのループを、別の基点でのループに変換する自然な方法を考えます。
             </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 2.3-1 (許容パラメータ変換)"
+                type="theorem"
+                title="Theorem 2.3-1 (基点変更の同型)"
             >
                 <p>
-                    新しいパラメータ <InlineMath math="(\bar{u}, \bar{v})" /> から古いパラメータ <InlineMath math="(u, v)" /> への座標変換 <InlineMath math="(u,v) = \varphi(\bar{u}, \bar{v})" /> が<strong>許容パラメータ変換（admissible parameter transformation）</strong>であるとは、<InlineMath math="\varphi" /> が <InlineMath math="C^\infty" />-微分同相写像（滑らかな全単射で、逆写像も滑らか）であることをいう。
+                    弧状連結な位相空間 <InlineMath math="X" /> の 2 つの点 <InlineMath math="x_0, x_1" /> をとる。これらを結ぶ道 <InlineMath math="\gamma" />（<InlineMath math="\gamma(0) = x_0, \gamma(1) = x_1" />）が与えられたとする。
                 </p>
                 <p>
-                    この条件は、多変数微積分の逆写像定理により、<InlineMath math="\varphi" /> のヤコビ行列の行列式（ヤコビアン）が至る所ゼロでないことと同値である。
-                    <BlockMath math="\det(J_\varphi) = \det \begin{pmatrix} \frac{\partial u}{\partial \bar{u}} & \frac{\partial u}{\partial \bar{v}} \\ \frac{\partial v}{\partial \bar{u}} & \frac{\partial v}{\partial \bar{v}} \end{pmatrix} \neq 0" />
+                    このとき、写像 <InlineMath math="\phi_\gamma : \pi_1(X, x_0) \to \pi_1(X, x_1)" /> を
+                    <BlockMath math="\phi_\gamma([\alpha]) = [\bar{\gamma} * \alpha * \gamma]" />
+                    と定めると、これは群同型写像となる。
                 </p>
                 <p>
-                    さらに、<InlineMath math="\det(J_\varphi) > 0" /> のとき、この変換は「向きを保つ」という。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                パラメータの取り方を変えても、それらが張る接平面という「空間そのもの」は変化しないことを確認します。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 2.3-1 (接平面の不変性)"
-            >
-                <p>
-                    許容パラメータ変換 <InlineMath math="(u,v) = \varphi(\bar{u}, \bar{v})" /> によって得られる新しいパラメータ表示 <InlineMath math="\bar{\mathbf{x}}(\bar{u}, \bar{v}) = \mathbf{x}(u(\bar{u}, \bar{v}), v(\bar{u}, \bar{v}))" /> について、新しい偏微分ベクトル <InlineMath math="\bar{\mathbf{x}}_{\bar{u}}, \bar{\mathbf{x}}_{\bar{v}}" /> が張る接平面は、古い偏微分ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> が張る接平面 <InlineMath math="T_p S" /> と完全に一致する。
+                    したがって、弧状連結空間においては、基点のとり方によらず基本群は同型である（<InlineMath math="\pi_1(X, x_0) \cong \pi_1(X, x_1)" />）。
                 </p>
             </ContentBox>
 
@@ -50,18 +38,18 @@ export default function ParametrizationChangeAndInvariance() {
                 title="Proof"
             >
                 <p>
-                    多変数関数の連鎖律（チェインルール）を用いて、新しい偏微分ベクトルを古い偏微分ベクトルで表す。
-                    <BlockMath math="\bar{\mathbf{x}}_{\bar{u}} = \frac{\partial \mathbf{x}}{\partial u} \frac{\partial u}{\partial \bar{u}} + \frac{\partial \mathbf{x}}{\partial v} \frac{\partial v}{\partial \bar{u}} = \mathbf{x}_u \frac{\partial u}{\partial \bar{u}} + \mathbf{x}_v \frac{\partial v}{\partial \bar{u}}" />
-                    <BlockMath math="\bar{\mathbf{x}}_{\bar{v}} = \frac{\partial \mathbf{x}}{\partial u} \frac{\partial u}{\partial \bar{v}} + \frac{\partial \mathbf{x}}{\partial v} \frac{\partial v}{\partial \bar{v}} = \mathbf{x}_u \frac{\partial u}{\partial \bar{v}} + \mathbf{x}_v \frac{\partial v}{\partial \bar{v}}" />
+                    まず、<InlineMath math="\bar{\gamma} * \alpha * \gamma" /> は <InlineMath math="x_1" /> を出発して <InlineMath math="\bar{\gamma}" /> を逆走して <InlineMath math="x_0" /> へ行き、ループ <InlineMath math="\alpha" /> を回った後、再び <InlineMath math="\gamma" /> を通って <InlineMath math="x_1" /> へ戻る道なので、確かに <InlineMath math="x_1" /> を基点とするループである。
                 </p>
                 <p>
-                    これを行列の形で書くと、
-                    <BlockMath math="\begin{pmatrix} \bar{\mathbf{x}}_{\bar{u}} & \bar{\mathbf{x}}_{\bar{v}} \end{pmatrix} = \begin{pmatrix} \mathbf{x}_u & \mathbf{x}_v \end{pmatrix} \begin{pmatrix} \frac{\partial u}{\partial \bar{u}} & \frac{\partial u}{\partial \bar{v}} \\ \frac{\partial v}{\partial \bar{u}} & \frac{\partial v}{\partial \bar{v}} \end{pmatrix} = \begin{pmatrix} \mathbf{x}_u & \mathbf{x}_v \end{pmatrix} J_\varphi" />
-                    となる。
+                    <strong>準同型性：</strong><br />
+                    <BlockMath math="\begin{aligned} \phi_\gamma([\alpha] \cdot [\beta]) &= [\bar{\gamma} * (\alpha * \beta) * \gamma] \\ &= [\bar{\gamma} * \alpha * c_{x_0} * \beta * \gamma] \\ &= [\bar{\gamma} * \alpha * (\gamma * \bar{\gamma}) * \beta * \gamma] \\ &= [\bar{\gamma} * \alpha * \gamma] \cdot [\bar{\gamma} * \beta * \gamma] \\ &= \phi_\gamma([\alpha]) \cdot \phi_\gamma([\beta]) \end{aligned}" />
+                    となり、積を保つ。ここで <InlineMath math="\gamma * \bar{\gamma} \simeq_p c_{x_0}" /> を挿入した。
                 </p>
                 <p>
-                    新しいベクトル <InlineMath math="\bar{\mathbf{x}}_{\bar{u}}, \bar{\mathbf{x}}_{\bar{v}}" /> は古いベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> の線形結合で表されているため、新しいベクトルが張る空間は古いベクトルが張る空間 <InlineMath math="T_p S" /> の部分空間である。
-                    許容変換の条件より <InlineMath math="\det(J_\varphi) \neq 0" />、すなわち <InlineMath math="J_\varphi" /> は正則行列（可逆）であるため、次元が落ちることはなく、両者が張る空間は完全に一致する。
+                    <strong>全単射性：</strong><br />
+                    道 <InlineMath math="\bar{\gamma}" />（<InlineMath math="x_1" /> から <InlineMath math="x_0" /> への道）を用いて逆の写像 <InlineMath math="\phi_{\bar{\gamma}} : \pi_1(X, x_1) \to \pi_1(X, x_0)" /> を考えると、
+                    <BlockMath math="\begin{aligned} \phi_{\bar{\gamma}}(\phi_\gamma([\alpha])) &= [\gamma * (\bar{\gamma} * \alpha * \gamma) * \bar{\gamma}] \\ &= [(\gamma * \bar{\gamma}) * \alpha * (\gamma * \bar{\gamma})] \\ &= [c_{x_0} * \alpha * c_{x_0}] \\ &= [\alpha] \end{aligned}" />
+                    となり、互いに逆写像である。したがって <InlineMath math="\phi_\gamma" /> は同型写像である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -70,46 +58,69 @@ export default function ParametrizationChangeAndInvariance() {
 
             <ContentBox
                 type="example"
-                title="Example 2.3-1 (球面の別パラメータ：立体射影)"
+                title={<span>Example 2.3-1 (<InlineMath math="\pi_1(S^1, 1) \cong \pi_1(S^1, -1)" />)</span>}
             >
                 <p>
-                    球面の北極 <InlineMath math="(0,0,1)" /> を除くすべての点は、<InlineMath math="xy" /> 平面上の座標 <InlineMath math="(\bar{u}, \bar{v})" /> を用いた「立体射影（stereographic projection）」によって次のようにパラメータ表示できる。
-                    <BlockMath math="\bar{\mathbf{x}}(\bar{u}, \bar{v}) = \left( \frac{2\bar{u}}{1+\bar{u}^2+\bar{v}^2}, \frac{2\bar{v}}{1+\bar{u}^2+\bar{v}^2}, \frac{\bar{u}^2+\bar{v}^2-1}{1+\bar{u}^2+\bar{v}^2} \right)" />
+                    円周 <InlineMath math="S^1" /> の基点を <InlineMath math="1" /> に選んでも、<InlineMath math="-1" /> に選んでも、得られる基本群は群として同型である。
                 </p>
                 <p>
-                    これは、Example 2.1-1 で用いた極座標（緯度・経度）<InlineMath math="(u,v)" /> とは全く異なる数式表現である。しかし、両者が重なる領域においては、互いにヤコビアンが非ゼロの滑らかな変換 <InlineMath math="\varphi" /> で結ばれる許容変換の関係にある。
-                    したがって、どちらのパラメータ表示を使って計算しても、各点における接平面という幾何学的な実体は同じものとして導出される。
+                    これは <InlineMath math="S^1" /> が弧状連結であるため、点 <InlineMath math="1" /> と <InlineMath math="-1" /> を結ぶ道（例えば上半円を回る弧）が存在することから、上記の定理により直ちに従う。
+                    このため、弧状連結空間の基本群を扱う際は、基点を省略して単に <InlineMath math="\pi_1(X)" /> と書くことが多い。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">幾何構造の不変性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">単連結空間</h2>
 
             <p className="leading-relaxed">
-                パラメータの取り方に依存しない性質と、依存してしまう性質を区別することは、微分幾何学において非常に重要です。
+                基本群が自明である、つまり「すべてのループが一点に縮められる」ような空間には特別な名前がついています。
             </p>
 
             <ContentBox
-                type="remark"
-                title="内在的な量と外在的な量"
+                type="definition"
+                title="Definition 2.3-1 (単連結空間)"
             >
                 <p>
-                    曲面の性質の中で、許容パラメータ変換を施しても値が全く変わらないものを<strong>内在的（intrinsic）な量</strong>と呼びます。
+                    位相空間 <InlineMath math="X" /> が以下の 2 つの条件を満たすとき、<strong>単連結空間（simply connected space）</strong>という。
+                </p>
+                <ol className="list-decimal list-inside space-y-2">
+                    <li><InlineMath math="X" /> は弧状連結である。</li>
+                    <li>ある（したがって任意の）基点 <InlineMath math="x_0" /> において、基本群が自明群である（<InlineMath math="\pi_1(X, x_0) = \{e\}" />）。</li>
+                </ol>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 2.3-2 (単連結な空間の例)"
+            >
+                <p>
+                    ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> や円板 <InlineMath math="D^n" /> は可縮空間であるため、自明な基本群を持ち、弧状連結でもあるので単連結である。
                 </p>
                 <p>
-                    例えば、曲面上の曲線の長さ、曲面上の領域の面積などは、どのような座標系で測っても結果は同じでなければなりません。次章で学ぶ「第一基本形式（計量）」は、まさにこの内在的な幾何学を司るツールです。後に学ぶ「ガウス曲率」も驚くべきことに内在的な量であることがガウスによって証明されます（驚異の定理）。
+                    また、球面 <InlineMath math="S^n" /> は <InlineMath math="n \geq 2" /> のとき単連結である。直感的には、<InlineMath math="S^2" /> 上の任意のループは（北極点を避けるように少しずらすことで）平面上のループと同じように扱え、1点に縮めることができるからである（厳密な証明は後の章で行う）。
                 </p>
                 <p>
-                    一方、3次元空間に「どのように曲がって置かれているか」に依存する性質を<strong>外在的（extrinsic）な量</strong>と呼びます。
-                    単位法ベクトル <InlineMath math="\mathbf{N}" /> の向きは、変換のヤコビアンが負になると反転してしまいます。また、Chapter 4 で学ぶ「第二基本形式」や「平均曲率」も、空間への埋め込み方に依存する外在的な量です。
+                    対照的に、円周 <InlineMath math="S^1" /> は基本群が <InlineMath math="\mathbb{Z}" /> であるため単連結ではない。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="単連結性と「穴」"
+            >
+                <p>
+                    直感的に言うと、単連結空間とは「1 次元の穴（紐を引っ掛けることができるような穴）が開いていない空間」です。
+                </p>
+                <p>
+                    例えば、平面から原点を抜いた <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> には穴が開いているため、原点を囲むループは縮められず単連結ではありません。しかし、3次元空間から原点を抜いた <InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> では、ループは原点を三次元的に「迂回」できるため一点に縮めることができ、単連結となります（ただし、これには「2 次元の穴」が開いているため、可縮ではありません。これは高次ホモトピー群やホモロジー群で検出されます）。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>ヤコビアンがゼロにならない滑らかな座標の取り替えを許容パラメータ変換という。</li>
-                    <li>パラメータを取り替えても、偏微分ベクトルが張る接平面という幾何学的な空間は変化しない。</li>
-                    <li>パラメータの取り方に依存しない性質を「内在的」、空間への配置のされ方に依存する性質を「外在的」と呼び区別する。</li>
+                    <li>弧状連結な空間では、基点の取り方によらず基本群は互いに同型である。</li>
+                    <li>基点を変更する同型写像は、2 つの基点を結ぶ道 <InlineMath math="\gamma" /> を用いて <InlineMath math="[\alpha] \mapsto [\bar{\gamma} * \alpha * \gamma]" /> によって与えられる。</li>
+                    <li>弧状連結であり、かつ基本群が自明群である空間を<strong>単連結空間</strong>という。これは直感的に「1次元的な穴がない」空間を意味する。</li>
                 </ul>
             </ContentBox>
         </section>

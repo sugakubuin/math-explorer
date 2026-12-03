@@ -12,7 +12,7 @@ export default function Section2_2_7_4() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">最短距離問題・図形問題</h2>
 
             <p>
                 まずは、古典的な幾何学・物理学的な極値問題の典型例として、距離の最小化問題を解いてみます。距離の最小化では、計算を楽にするために「距離の2乗」を目的関数に選ぶのが定石です。
@@ -62,6 +62,14 @@ export default function Section2_2_7_4() {
                 <BlockMath math="\begin{aligned} d &= \sqrt{x^2 + y^2 + z^2} \\ &= \sqrt{\left(\frac{3}{7}\right)^2 + \left(\frac{6}{7}\right)^2 + \left(\frac{9}{7}\right)^2} \\ &= \sqrt{\frac{9+36+81}{49}} = \sqrt{\frac{126}{49}} \\ &= \frac{\sqrt{126}}{7} = \frac{3\sqrt{14}}{7} \end{aligned}" />
             </ContentBox>
 
+            <ContentBox type="example" title="Example 7.4-2 (体積一定の直方体の表面積の最小化)">
+                <p>体積 <InlineMath math="xyz = V" />（<InlineMath math="x, y, z > 0" />）の直方体の表面積 <InlineMath math="S = 2(xy + yz + zx)" /> を最小化する。<InlineMath math="\nabla S = \lambda\nabla(xyz)" /> より <InlineMath math="2(y + z) = \lambda yz" />、<InlineMath math="2(x + z) = \lambda xz" />、<InlineMath math="2(x + y) = \lambda xy" /> である。それぞれ <InlineMath math="x, y, z" /> をかけると <InlineMath math="2x(y + z) = 2y(x + z) = 2z(x + y) = \lambda V" /> となり、第1式と第2式から <InlineMath math="xz = yz" />、すなわち <InlineMath math="x = y" />、同様に <InlineMath math="y = z" /> を得る。よって立方体 <InlineMath math="x = y = z = V^{1/3}" /> が候補であり、最小の表面積は <InlineMath math="6V^{2/3}" /> である（境界に近づくと <InlineMath math="S \to \infty" /> となるので、この候補が最小を与える）。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.4-3 (楕円に内接する長方形の最大面積)">
+                <p>楕円 <InlineMath math="\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1" /> に内接し、辺が軸に平行な長方形の面積 <InlineMath math="4xy" />（<InlineMath math="x, y > 0" />）の最大値を求める。<InlineMath math="\nabla(xy) = (y, x) = \lambda\left(\dfrac{2x}{a^2}, \dfrac{2y}{b^2}\right)" /> より <InlineMath math="\dfrac{y}{x} = \dfrac{2\lambda}{a^2}" />、<InlineMath math="\dfrac{x}{y} = \dfrac{2\lambda}{b^2}" /> であり、両者の積から <InlineMath math="\lambda = \dfrac{ab}{2}" />、<InlineMath math="y = \dfrac{b}{a}x" /> を得る。制約式に代入して <InlineMath math="x = \dfrac{a}{\sqrt{2}}" />、<InlineMath math="y = \dfrac{b}{\sqrt{2}}" /> であり、最大面積は <InlineMath math="4xy = 2ab" /> である。</p>
+            </ContentBox>
+
             <p>
                 このように、ラグランジュの未定乗数法は <InlineMath math="(x,y,z)" /> の対称性を保ったままスマートに解を導くことができます。制約式を用いて変数を消去し、無制約の2変数問題に帰着させる通常の方法に比べて、計算ミスが減り見通しが良くなることが多いです。
             </p>
@@ -75,7 +83,7 @@ export default function Section2_2_7_4() {
                 ここでは有名な「相加・相乗平均の不等式（AM-GM不等式）」を多変数微積分の視点から証明してみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 7.4-2 (AM-GM不等式のラグランジュ法による証明)">
+            <ContentBox type="example" title={<span>Example 7.4-4 (相加・相乗平均の不等式のラグランジュ法による証明)</span>}>
                 <p>
                     <InlineMath math="x_1, \dots, x_n > 0" /> に対して、次の相加・相乗平均の不等式（AM-GM不等式）を証明せよ。
                 </p>
@@ -130,12 +138,21 @@ export default function Section2_2_7_4() {
                 </p>
             </ContentBox>
 
+
+            <p>
+                ここまでの例では、ラグランジュ条件から得られた点が実際に最大・最小であることを、境界での挙動などの別の議論で確かめてきました。この点を整理しておきます。
+            </p>
+
+            <ContentBox type="remark" title="候補点が最大・最小であることの確認">
+                <p>ラグランジュの未定乗数法が与えるのは、極値の「候補点」であって、それが最大値・最小値であることまでは保証しません。確認の方法として、(1) 制約集合が有界閉集合であれば、連続関数は最大値・最小値をとるので、候補点の値を比較する、(2) Example 7.4-3 や AM-GM 不等式の証明のように、境界に近づくと目的関数が <InlineMath math="0" /> や <InlineMath math="\infty" /> に発散することから、内部の唯一の候補点が最大（最小）であると結論する、といった方法があります。どちらの場合も、候補点を挙げるだけで終わらず、存在の議論を忘れないことが大切です。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ラグランジュの未定乗数法は、連立方程式 <InlineMath math="\nabla L = \mathbf{0}" /> を構成し、それを解くことで極値の候補点を洗練された対称性を保ちながら導出できる。</li>
                     <li>図形的・物理的な最小・最大問題の強力な解法である。</li>
                     <li>代数的な不等式の証明においても、「一方を固定して他方を最大化（最小化）する」という最適化問題に帰着させることで、等号条件の発見とともに証明を機械的に進めることができる。</li>
+                    <li>最短距離問題や図形問題でも、ラグランジュ条件で得られるのは候補点であり、最大・最小であることは存在の議論で確認する。</li>
                 </ul>
             </ContentBox>
         </section>

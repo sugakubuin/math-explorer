@@ -57,12 +57,66 @@ export default function RationalNumbersAndCompleteness() {
                 </div>
             </ContentBox>
 
+            <p>
+                この証明で用いたのは、「平方数の偶奇」という初等的な事実だけです。同じ論法が他の平方根にも通用することを、<InlineMath math="\sqrt{3}" /> の場合で確かめておきましょう。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 1.1-1 (<InlineMath math="\sqrt{3}" /> の非有理性)</span>}>
+                <p><InlineMath math="\sqrt{3}" /> が有理数であると仮定し、互いに素な自然数 <InlineMath math="p, q" /> により <InlineMath math="\sqrt{3} = p/q" /> と書く。両辺を2乗して <InlineMath math="p^2 = 3q^2" /> を得るので、<InlineMath math="p^2" /> は <InlineMath math="3" /> の倍数である。<InlineMath math="p" /> が <InlineMath math="3" /> の倍数でないとすると、<InlineMath math="p = 3k \pm 1" /> と書けて <InlineMath math="p^2 = 9k^2 \pm 6k + 1" /> は <InlineMath math="3" /> で割って <InlineMath math="1" /> 余り、矛盾する。よって <InlineMath math="p = 3k" /> と書け、<InlineMath math="9k^2 = 3q^2" /> すなわち <InlineMath math="q^2 = 3k^2" /> となるので、同様に <InlineMath math="q" /> も <InlineMath math="3" /> の倍数である。これは <InlineMath math="p, q" /> が互いに素であることに反する。したがって <InlineMath math="\sqrt{3}" /> は有理数でない。</p>
+            </ContentBox>
+
+            <p>
+                有理数でない数が存在するという事実は、数直線の見方に影響を与えます。その意味をまとめておきます。
+            </p>
+
+            <ContentBox type="remark" title="実数が必要とされる理由">
+                <p>有理数は数直線上で稠密に分布しますが、<InlineMath math="x^2 = 2" /> や <InlineMath math="x^2 = 3" /> のような簡単な方程式の解すら含んでいません。有理数のままでは、図形の長さ（正方形の対角線）や、数列の極限といった解析学の基本的な対象が数の範囲に収まらないため、有理数の「隙間」を埋めた数の体系 <InlineMath math="\mathbb{R}" /> が必要になります。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">有理数体の「完備性の欠如」</h2>
 
             <p>
                 <InlineMath math="\sqrt{2}" /> のような無理数の存在は、単に「分数で書けない数がある」という以上の、解析学における決定的な問題を提起します。それは、<strong>「極限の行き先が存在しない」</strong>ということです。
+            </p>
+
+            <p>
+                有理数の隙間が極限にどのような形で現れるかを、具体的な数列と集合で見ておきましょう。まず、<InlineMath math="\sqrt{2}" /> に近づく有理数列を、ニュートン法により明示的に作ります。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-2 (ニュートン法による有理数列)">
+                <p><InlineMath math="a_1 = 1" />、</p>
+                <BlockMath math="a_{n+1} = \dfrac{1}{2}\left(a_n + \dfrac{2}{a_n}\right)" />
+                <p className="mt-2">で定まる数列は、すべての項が有理数であり、</p>
+                <BlockMath math="a_1 = 1,\quad a_2 = \frac{3}{2},\quad a_3 = \frac{17}{12},\quad a_4 = \frac{577}{408},\quad \dots" />
+                <p className="mt-2">となる。漸化式から</p>
+                <BlockMath math="a_{n+1}^2 - 2 = \frac{1}{4}\left(a_n - \frac{2}{a_n}\right)^2 = \frac{(a_n^2 - 2)^2}{4a_n^2}" />
+                <p className="mt-2">が成り立ち、<InlineMath math="a_1^2 - 2 = -1" /> に対して <InlineMath math="a_2^2 - 2 = \dfrac{1}{4}" />、<InlineMath math="a_3^2 - 2 = \dfrac{1}{144}" />、<InlineMath math="a_4^2 - 2 = \dfrac{1}{166464}" /> と、<InlineMath math="a_n^2 - 2" /> は急速に <InlineMath math="0" /> に近づく。</p>
+            </ContentBox>
+
+            <p>
+                次に、同じ事実を集合の言葉で述べます。有理数の範囲では、上界の集まりに「最小のもの」が存在しない集合があります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.1-1 (有理数の集合の最小上界の非存在)">
+                <p>有理数の部分集合 <InlineMath math="A = \{q \in \mathbb{Q} \mid q > 0,\ q^2 < 2\}" /> は上に有界であるが、有理数の範囲に最小の上界を持たない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="2 \in \mathbb{Q}" /> は <InlineMath math="A" /> の上界であるから、<InlineMath math="A" /> は上に有界である。<InlineMath math="u" /> を <InlineMath math="A" /> の有理数の上界とする。<InlineMath math="1 \in A" /> より <InlineMath math="u \ge 1 > 0" /> である。Theorem 1.1-1 により <InlineMath math="u^2 \neq 2" /> であるから、<InlineMath math="u^2 < 2" /> と <InlineMath math="u^2 > 2" /> の場合に分ける。有理数</p>
+                <BlockMath math="u' = u - \frac{u^2 - 2}{u + 2} = \frac{2u + 2}{u + 2}" />
+                <p className="mt-2">を考えると、<InlineMath math="u'^2 - 2 = \dfrac{2(u^2 - 2)}{(u + 2)^2}" /> が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="u^2 < 2" /> のとき、<InlineMath math="u' > u" /> かつ <InlineMath math="u'^2 < 2" /> であるから、<InlineMath math="u' \in A" /> であり、<InlineMath math="u" /> は <InlineMath math="A" /> の上界でない。</p>
+                <p className="mt-2"><InlineMath math="u^2 > 2" /> のとき、<InlineMath math="u' < u" /> かつ <InlineMath math="u'^2 > 2" /> である。任意の <InlineMath math="q \in A" /> に対して <InlineMath math="q^2 < 2 < u'^2" /> であり、<InlineMath math="q, u' > 0" /> であるから <InlineMath math="q < u'" /> となる。よって <InlineMath math="u'" /> は <InlineMath math="u" /> より小さい <InlineMath math="A" /> の有理数の上界である。</p>
+                <p className="mt-2">以上から、<InlineMath math="A" /> の有理数の上界のうち最小のものは存在しない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                ここまでの観察を、数列の言葉でまとめ直しておきます。
             </p>
 
             <ContentBox type="remark" title="極限を持たないコーシー列">
@@ -98,6 +152,7 @@ export default function RationalNumbersAndCompleteness() {
                     <li><InlineMath math="\sqrt{2}" /> のような無理数は有理数ではない (Theorem 1.1-1)。</li>
                     <li>有理数の世界だけでは、極限が有限な値に収束する保証がない（完備性の欠如）。</li>
                     <li>解析学の基礎として、穴のない連続的な数の体系である実数 <InlineMath math="\mathbb{R}" /> の構成が必要となる。</li>
+                    <li><InlineMath math="\sqrt{3}" /> など他の平方根も有理数でなく、ニュートン法の有理数列や集合 <InlineMath math="\{q \in \mathbb{Q} \mid q^2 < 2\}" /> は有理数の範囲に極限・最小上界を持たない (Proposition 1.1-1)。</li>
                 </ul>
             </ContentBox>
         </section>

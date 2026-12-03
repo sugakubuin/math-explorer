@@ -32,6 +32,18 @@ export default function DefinitionOfDifferentiability() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 6.1-1 (定義による微分)">
+                <p><InlineMath math="f(x) = x^n" /> (<InlineMath math="n" /> は自然数) について、二項定理により</p>
+                <BlockMath math="(x + h)^n - x^n = \sum_{k=1}^{n}\binom{n}{k}x^{n-k}h^k" />
+                <p className="mt-2">であるから、</p>
+                <BlockMath math="\frac{(x + h)^n - x^n}{h} = nx^{n-1} + \sum_{k=2}^{n}\binom{n}{k}x^{n-k}h^{k-1} \to nx^{n-1} \quad (h \to 0)" />
+                <p className="mt-2">となり、<InlineMath math="f'(x) = nx^{n-1}" /> を得る。一方、<InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で <InlineMath math="\dfrac{f(h) - f(0)}{h} = \dfrac{|h|}{h}" /> であり、<InlineMath math="h \to +0" /> で <InlineMath math="1" />、<InlineMath math="h \to -0" /> で <InlineMath math="-1" /> に収束する。左右の極限が一致しないので、<InlineMath math="|x|" /> は <InlineMath math="0" /> で微分可能でない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.1-2 (導関数が不連続な例)">
+                <p><InlineMath math="f(x) = x^2\sin(1/x)" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> とする。<InlineMath math="x = 0" /> では <InlineMath math="\dfrac{f(h) - f(0)}{h} = h\sin(1/h)" /> であり、<InlineMath math="|h\sin(1/h)| \le |h| \to 0" /> であるから <InlineMath math="f'(0) = 0" /> である。一方 <InlineMath math="x \neq 0" /> では <InlineMath math="f'(x) = 2x\sin(1/x) - \cos(1/x)" /> であり、<InlineMath math="x_n = \dfrac{1}{2n\pi}" /> とおくと <InlineMath math="x_n \to 0" /> であるが <InlineMath math="f'(x_n) = -1 \not\to 0 = f'(0)" /> である。よって <InlineMath math="f'" /> は <InlineMath math="0" /> で連続でない。</p>
+            </ContentBox>
+
             <p>
                 微分係数 <InlineMath math="\frac{f(x) - f(a)}{x - a}" /> は、点 <InlineMath math="(a, f(a))" /> と点 <InlineMath math="(x, f(x))" /> を結んだ直線の傾き（平均変化率）を表しています。微分可能性とは、点 <InlineMath math="x" /> を点 <InlineMath math="a" /> に近づけたときに、この割線の傾きが一つの有限な値（接線の傾き）に収束することを意味します。
             </p>
@@ -75,6 +87,63 @@ export default function DefinitionOfDifferentiability() {
                 この定理の「逆」は成り立ちません。つまり、「連続であっても微分可能でない点」は簡単に構成できます。代表的な例は絶対値関数 <InlineMath math="f(x) = |x|" /> です。この関数は原点 <InlineMath math="x = 0" /> で連続ですが、右側극한（傾き <InlineMath math="1" />）と左側極限（傾き <InlineMath math="-1" />）が一致しないため、原点で微分不可能です。グラフが「尖っている（鋭角を持つ）」点では微分は定義できません。
             </p>
 
+            <ContentBox type="example" title="Example 6.1-3 (連続だが微分可能でない例)">
+                <p><InlineMath math="f(x) = |x|" /> は <InlineMath math="||x| - |a|| \le |x - a|" /> より <InlineMath math="\mathbb{R}" /> 上で連続であるが、<InlineMath math="x = 0" /> で微分可能でない（Example 6.1-1）。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">微分の計算規則</h2>
+
+            <p>
+                微分の計算規則を、微分可能性の定義から導いておきます。合成関数の微分については、差分商を割り算の形のまま扱うと <InlineMath math="f(x) = f(a)" /> となる点が問題になるため、次のような補助関数を用いる方法をとります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 6.1-1 (微分の計算規則)">
+                <p><InlineMath math="f, g" /> が点 <InlineMath math="a" /> で微分可能であるとする。このとき次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="f \pm g" />、<InlineMath math="cf" /> (<InlineMath math="c" /> は定数)、<InlineMath math="fg" /> も <InlineMath math="a" /> で微分可能であり、<InlineMath math="(f \pm g)' = f' \pm g'" />、<InlineMath math="(cf)' = cf'" />、<InlineMath math="(fg)' = f'g + fg'" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="g(a) \neq 0" /> ならば、<InlineMath math="f/g" /> も <InlineMath math="a" /> で微分可能であり、<InlineMath math="(f/g)' = \dfrac{f'g - fg'}{g^2}" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="f" /> が <InlineMath math="a" /> で、<InlineMath math="g" /> が <InlineMath math="f(a)" /> で微分可能ならば、<InlineMath math="g \circ f" /> は <InlineMath math="a" /> で微分可能であり、<InlineMath math="(g \circ f)'(a) = g'(f(a))\,f'(a)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>和・差・定数倍は極限の線形性から従う。積については、</p>
+                <BlockMath math="\frac{f(a + h)g(a + h) - f(a)g(a)}{h} = f(a + h)\cdot\frac{g(a + h) - g(a)}{h} + \frac{f(a + h) - f(a)}{h}\cdot g(a)" />
+                <p className="mt-2">と変形し、<InlineMath math="f" /> が <InlineMath math="a" /> で連続である（Theorem 6.1-1）ことから、<InlineMath math="h \to 0" /> で <InlineMath math="f(a)g'(a) + f'(a)g(a)" /> に収束する。</p>
+                <p className="mt-2">商については、まず <InlineMath math="1/g" /> を考える。<InlineMath math="g" /> は <InlineMath math="a" /> で連続で <InlineMath math="g(a) \neq 0" /> であるから、<InlineMath math="a" /> の近くで <InlineMath math="g \neq 0" /> であり、</p>
+                <BlockMath math="\frac{1}{h}\left(\frac{1}{g(a + h)} - \frac{1}{g(a)}\right) = -\frac{g(a + h) - g(a)}{h}\cdot\frac{1}{g(a + h)g(a)} \to -\frac{g'(a)}{g(a)^2}" />
+                <p className="mt-2">となる。これに積の公式を適用して <InlineMath math="(f/g)'" /> を得る。</p>
+                <p className="mt-2">合成については、<InlineMath math="b = f(a)" /> とおき、<InlineMath math="\varphi(y) = \dfrac{g(y) - g(b)}{y - b}" /> (<InlineMath math="y \neq b" />)、<InlineMath math="\varphi(b) = g'(b)" /> と定める。<InlineMath math="g" /> が <InlineMath math="b" /> で微分可能であるから <InlineMath math="\varphi" /> は <InlineMath math="b" /> で連続であり、すべての <InlineMath math="y" /> について <InlineMath math="g(y) - g(b) = \varphi(y)(y - b)" /> が成り立つ。したがって</p>
+                <BlockMath math="\frac{g(f(a + h)) - g(f(a))}{h} = \varphi(f(a + h))\cdot\frac{f(a + h) - f(a)}{h}" />
+                <p className="mt-2">であり、<InlineMath math="f" /> が <InlineMath math="a" /> で連続であるから <InlineMath math="f(a + h) \to b" />、<InlineMath math="\varphi" /> の連続性から <InlineMath math="\varphi(f(a + h)) \to \varphi(b) = g'(b)" /> となる。よって右辺は <InlineMath math="g'(f(a))f'(a)" /> に収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.1-4 (連鎖律の確認)">
+                <p><InlineMath math="f(x) = \sin(x^2)" /> は、<InlineMath math="u(x) = x^2" /> と <InlineMath math="s(y) = \sin y" /> の合成 <InlineMath math="s \circ u" /> である。点 <InlineMath math="a" /> で <InlineMath math="b = a^2" /> とおくと、補助関数 <InlineMath math="\varphi(y) = \dfrac{\sin y - \sin b}{y - b}" /> (<InlineMath math="y \neq b" />)、<InlineMath math="\varphi(b) = \cos b" /> は <InlineMath math="b" /> で連続であり、</p>
+                <BlockMath math="\dfrac{f(a + h) - f(a)}{h} = \varphi((a + h)^2)\cdot\dfrac{(a + h)^2 - a^2}{h} \to \cos(a^2)\cdot 2a" />
+                <p className="mt-2">となる。よって <InlineMath math="f'(x) = 2x\cos(x^2)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proposition" title="Proposition 6.1-2 (逆関数の微分)">
+                <p><InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で連続かつ狭義単調で、<InlineMath math="a \in I" /> で微分可能かつ <InlineMath math="f'(a) \neq 0" /> ならば、逆関数 <InlineMath math="f^{-1}" /> は <InlineMath math="b = f(a)" /> で微分可能であり、<InlineMath math="(f^{-1})'(b) = \dfrac{1}{f'(a)}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g = f^{-1}" /> とおく。Theorem 4.5-3 により <InlineMath math="g" /> は連続である。<InlineMath math="y \neq b" /> をとり <InlineMath math="x = g(y)" /> とおくと、<InlineMath math="g" /> は単射であるから <InlineMath math="x \neq a" /> であり、</p>
+                <BlockMath math="\frac{g(y) - g(b)}{y - b} = \frac{x - a}{f(x) - f(a)} = \left(\frac{f(x) - f(a)}{x - a}\right)^{-1}" />
+                <p className="mt-2">となる。<InlineMath math="y \to b" /> のとき <InlineMath math="g" /> の連続性により <InlineMath math="x \to a" /> であるから、右辺は <InlineMath math="1/f'(a)" /> に収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.1-5 (逆関数の微分の適用)">
+                <p><InlineMath math="f(x) = x^n" /> は <InlineMath math="(0, \infty)" /> 上で連続かつ狭義単調増加であり、<InlineMath math="f'(a) = na^{n-1} \neq 0" /> である。逆関数 <InlineMath math="x \mapsto x^{1/n}" /> の導関数は、<InlineMath math="a = x^{1/n}" /> として</p>
+                <BlockMath math="\dfrac{1}{n a^{n-1}} = \dfrac{1}{n}x^{\frac{1}{n} - 1}" />
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">連続だが至る所微分不可能な関数</h2>
@@ -84,7 +153,7 @@ export default function DefinitionOfDifferentiability() {
                 19世紀まで、数学者の多くは「連続関数であれば、少なくともほとんどの点では微分可能だろう」と信じていました。しかし、カール・ワイエルシュトラスがこの直感を打ち破る決定的な反例を提示しました。
             </p>
 
-            <ContentBox type="example" title="Example 6.1-1 (ワイエルシュトラス関数)">
+            <ContentBox type="remark" title="ワイエルシュトラス関数">
                 <p>
                     次のように定義される級数（関数項級数）は、実数全体で一様連続であるが、<strong>いかなる点においても微分不可能</strong>である。
                 </p>
@@ -99,7 +168,7 @@ export default function DefinitionOfDifferentiability() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="column" title="コラム：フラクタルとの関係">
+            <ContentBox type="remark" title="フラクタルとの関係">
                 <p>
                     ワイエルシュトラス関数は、現代の言葉で言えば「フラクタル（自己相似性）」の性質を持つ関数の先駆的な例です。どんなに微小な領域を拡大しても複雑なパターンのままというこの振る舞いは、海岸線の長さの計測や、株式市場の価格変動（ランダムウォークやブラウン運動のパスも確率1で至る所微分不可能）といった分野で自然界・社会の現象を記述する重要なモデルとなっています。
                 </p>
@@ -116,6 +185,7 @@ export default function DefinitionOfDifferentiability() {
                     <li>関数の微分可能性（微分係数）は、平均変化率の極限として厳密に定義される。</li>
                     <li>点において微分可能であれば、その点で必ず連続である（微分可能は連続の十分条件）。</li>
                     <li>連続関数であっても微分可能とは限らない。ワイエルシュトラス関数のように「至る所連続だが、至る所微分不可能」な極端な関数（フラクタル構造）も存在する。</li>
+                    <li>微分の計算規則と逆関数の微分は、差分商の極限から厳密に導かれる (Proposition 6.1-1, Proposition 6.1-2)。</li>
                 </ul>
             </ContentBox>
         </section>

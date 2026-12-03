@@ -11,7 +11,7 @@ export default function Section2_2_10_2() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">弧長の定義と計算公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">弧長の定義</h2>
 
             <p>
                 曲線の長さは、直感的には「曲線に沿って細かく定点を打ち、それらを超短い線分で結んだ折れ線の長さの極限」として定義されます。
@@ -24,9 +24,20 @@ export default function Section2_2_10_2() {
                 </p>
                 <BlockMath math="L(\Delta) = \sum_{i=1}^N \|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\|" />
                 <p className="mt-2">
-                    を考える。分割の最大幅 <InlineMath math="|\Delta| = \max_i (t_i - t_{i-1})" /> を <InlineMath math="0" /> に近づけたときの極限が存在するとき、その極限値 <InlineMath math="L" /> を曲線の<strong>弧長</strong>（Arc length）という。
+                    を考える。分割の最大幅 <InlineMath math="|\Delta| = \max_i (t_i - t_{i-1})" /> を <InlineMath math="0" /> に近づけたときの極限が存在するとき、その極限値 <InlineMath math="L" /> を曲線の<b>弧長</b>（Arc length）という。
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-1 (折れ線近似による弧長)">
+                <p><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）では、任意の分割に対して折れ線の長さは <InlineMath math="\sum_i\sqrt{2}\,\Delta t_i = \sqrt{2}" /> となる。したがって弧長は <InlineMath math="\sqrt{2}" /> である。また、単位円に内接する正 <InlineMath math="N" /> 角形の周長は <InlineMath math="2N\sin\dfrac{\pi}{N}" /> であり、<InlineMath math="N \to \infty" /> のとき <InlineMath math="2\pi" /> に近づく。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">弧長の計算公式</h2>
+
+            <p>
+                折れ線の長さの極限が実際に積分で計算できることを、次の定理で示します。
+            </p>
 
             <ContentBox type="theorem" title="Theorem 10.2-1 (弧長の積分公式)">
                 <p>
@@ -36,64 +47,24 @@ export default function Section2_2_10_2() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    空間を <InlineMath math="\mathbb{R}^3" /> （つまり <InlineMath math="\mathbf{r}(t) = (x(t), y(t), z(t))" />）として証明するが、一般の <InlineMath math="\mathbb{R}^n" /> でも全く同様である。
-                </p>
-                <p className="mt-2">
-                    分割 <InlineMath math="\Delta: a = t_0 < t_1 < \dots < t_N = b" /> に対する折れ線の長さ <InlineMath math="L(\Delta)" /> の第 <InlineMath math="i" /> 項を考える：
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    &\|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\| \\ &= \sqrt{(x(t_i) - x(t_{i-1}))^2 + (y(t_i) - y(t_{i-1}))^2 + (z(t_i) - z(t_{i-1}))^2}
-                                \end{aligned}" />
-                <p className="mt-2">
-                    各成分関数 <InlineMath math="x(t), y(t), z(t)" /> は <InlineMath math="C^1" /> 級であるから微分可能であり、区間 <InlineMath math="[t_{i-1}, t_i]" /> において<strong>平均値の定理</strong>を適用できる。
-                    したがって、区間内のそれぞれ独立した点 <InlineMath math="\xi_i, \eta_i, \zeta_i \in (t_{i-1}, t_i)" /> が存在して、
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    x(t_i) - x(t_{i-1}) &= x'(\xi_i)\Delta t_i \\
-                                    y(t_i) - y(t_{i-1}) &= y'(\eta_i)\Delta t_i \\
-                                    z(t_i) - z(t_{i-1}) &= z'(\zeta_i)\Delta t_i
-                                \end{aligned}" />
-                <p className="mt-2">
-                    を満たす（ここで <InlineMath math="\Delta t_i = t_i - t_{i-1}" />）。これらを代入すると、
-                </p>
-                <BlockMath math="\|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\| = \sqrt{(x'(\xi_i))^2 + (y'(\eta_i))^2 + (z'(\zeta_i))^2} \Delta t_i" />
-                <p className="mt-2">
-                    これは被積分関数 <InlineMath math="\sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}" /> のリーマン和に非常に近い形をしているが、平方根の中身が同一の点 <InlineMath math="t_i^*" /> で評価されておらず、それぞれ異なる点 <InlineMath math="\xi_i, \eta_i, \zeta_i" /> で評価されている点が技術的な壁となる。
-                </p>
-                <p className="mt-2">
-                    しかし、導関数 <InlineMath math="x'(t), y'(t), z'(t)" /> は閉区間 <InlineMath math="[a, b]" /> 上で連続であるため、<strong>一様連続</strong>である。
-                    したがって、<InlineMath math="|\Delta| \to 0" /> とすれば、同じ微小区間 <InlineMath math="[t_{i-1}, t_i]" /> 内にある <InlineMath math="\xi_i, \eta_i, \zeta_i" /> での関数の値は、任意の代表点 <InlineMath math="t_i^* \in [t_{i-1}, t_i]" /> での値に一様に収束する（誤差は <InlineMath math="|\Delta|" /> と共に <InlineMath math="0" /> に収束する）。
-                </p>
-                <p className="mt-2">
-                    すなわち、極限操作においては
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    &\lim_{|\Delta| \to 0} \sum_{i=1}^N \sqrt{(x'(\xi_i))^2 + (y'(\eta_i))^2 + (z'(\zeta_i))^2} \Delta t_i \\
-                                    &= \lim_{|\Delta| \to 0} \sum_{i=1}^N \sqrt{(x'(t_i^*))^2 + (y'(t_i^*))^2 + (z'(t_i^*))^2} \Delta t_i
-                                \end{aligned}" />
-                <p className="mt-2">
-                    としてよい。右辺はまさに連続関数 <InlineMath math="\|\mathbf{r}'(t)\|" /> の定積分の定義（リーマン和の極限）に他ならない。したがって、
-                </p>
-                <BlockMath math="L = \int_a^b \sqrt{(x'(t))^2 + (y'(t))^2 + (z'(t))^2} \, dt = \int_a^b \|\mathbf{r}'(t)\| \, dt" />
-                <p className="mt-2">
-                    が成り立つ。
-                </p>
+                <p><InlineMath math="\varepsilon > 0" /> を任意に取る。<InlineMath math="\boldsymbol{r}'" /> は閉区間 <InlineMath math="[a,b]" /> 上で連続なので一様連続であり、ある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|t - t'| < \delta" /> ならば <InlineMath math="\|\boldsymbol{r}'(t) - \boldsymbol{r}'(t')\| < \varepsilon" /> が成り立つ。</p>
+                <p className="mt-2">分割 <InlineMath math="\Delta: a = t_0 < t_1 < \cdots < t_N = b" /> を <InlineMath math="|\Delta| < \delta" /> となるように取る。各成分に微積分学の基本定理を用いると <InlineMath math="\boldsymbol{r}(t_i) - \boldsymbol{r}(t_{i-1}) = \displaystyle\int_{t_{i-1}}^{t_i}\boldsymbol{r}'(t)\,dt" /> であるから、<InlineMath math="\Delta t_i = t_i - t_{i-1}" /> として</p>
+                <BlockMath math="\big\|\boldsymbol{r}(t_i) - \boldsymbol{r}(t_{i-1}) - \boldsymbol{r}'(t_i)\Delta t_i\big\| = \left\|\int_{t_{i-1}}^{t_i}\big(\boldsymbol{r}'(t) - \boldsymbol{r}'(t_i)\big)\,dt\right\| \le \varepsilon\,\Delta t_i" />
+                <p className="mt-2">が成り立つ。三角不等式より <InlineMath math="\Big|\,\|\boldsymbol{r}(t_i) - \boldsymbol{r}(t_{i-1})\| - \|\boldsymbol{r}'(t_i)\|\Delta t_i\Big| \le \varepsilon\,\Delta t_i" /> であり、<InlineMath math="i" /> について足し合わせると</p>
+                <BlockMath math="\left|L(\Delta) - \sum_{i=1}^N\|\boldsymbol{r}'(t_i)\|\Delta t_i\right| \le \varepsilon(b - a)" />
+                <p className="mt-2">を得る。<InlineMath math="\sum_{i=1}^N\|\boldsymbol{r}'(t_i)\|\Delta t_i" /> は連続関数 <InlineMath math="\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。<InlineMath math="\varepsilon" /> は任意であったから、<InlineMath math="L(\Delta)" /> も同じ値に収束し、弧長 <InlineMath math="L" /> が存在して <InlineMath math="L = \displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
 
             <p>
                 弧長の積分は、被積分関数に平方根が含まれるため、解析的に（初等関数で）積分を計算できる例は非常に限られています。
-                ここでは計算可能な代表的な例として「螺旋（らせん）」を扱います。
+                ここでは計算可能な代表的な例として、螺旋、グラフ、サイクロイドを扱います。
             </p>
 
-            <ContentBox type="example" title="Example 10.2-1 (円柱螺旋の弧長)">
+            <ContentBox type="example" title="Example 10.2-2 (円柱螺旋の弧長)">
                 <p>
                     空間内の曲線 <InlineMath math="\mathbf{r}(t)" /> が次のように与えられているとする（<InlineMath math="a > 0, c > 0" />）。
                 </p>
@@ -128,6 +99,18 @@ export default function Section2_2_10_2() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.2-3 (グラフの弧長)">
+                <p>関数 <InlineMath math="y = f(x)" /> のグラフを <InlineMath math="\boldsymbol{r}(x) = (x, f(x))" /> とみると、<InlineMath math="\|\boldsymbol{r}'(x)\| = \sqrt{1 + f'(x)^2}" /> であるから、<InlineMath math="[a,b]" /> での弧長は <InlineMath math="\displaystyle\int_a^b\sqrt{1 + f'(x)^2}\,dx" /> である。たとえば <InlineMath math="f(x) = \cosh x" /> では <InlineMath math="\sqrt{1 + \sinh^2 x} = \cosh x" /> であるから、<InlineMath math="[0,1]" /> での弧長は <InlineMath math="\displaystyle\int_0^1\cosh x\,dx = \sinh 1" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-4 (サイクロイドの弧長)">
+                <p>サイクロイド <InlineMath math="\boldsymbol{r}(t) = (t - \sin t,\ 1 - \cos t)" />（<InlineMath math="0 \le t \le 2\pi" />）では、<InlineMath math="\boldsymbol{r}'(t) = (1 - \cos t, \sin t)" /> であり、<InlineMath math="\|\boldsymbol{r}'(t)\|^2 = 2 - 2\cos t = 4\sin^2\dfrac{t}{2}" /> より <InlineMath math="\|\boldsymbol{r}'(t)\| = 2\sin\dfrac{t}{2}" /> である（<InlineMath math="0 \le t \le 2\pi" /> で <InlineMath math="\sin\dfrac{t}{2} \ge 0" />）。よって <InlineMath math="L = \displaystyle\int_0^{2\pi}2\sin\frac{t}{2}\,dt = \left[-4\cos\frac{t}{2}\right]_0^{2\pi} = 8" /> である。</p>
+            </ContentBox>
+
+            <p>
+                一方で、弧長の積分がこのように初等的に計算できる曲線は限られています。
+            </p>
+
             <ContentBox type="remark" title="楕円の周長について">
                 <p>
                     螺旋のように綺麗に積分できるのは稀です。例えば楕円 <InlineMath math="\mathbf{r}(t) = (a \cos t, b \sin t)" /> の周長を求めようとすると、
@@ -144,6 +127,7 @@ export default function Section2_2_10_2() {
                     <li>曲線の弧長は、曲線を微小な線分で近似した折れ線の長さの極限として定義される。</li>
                     <li><InlineMath math="C^1" /> 級曲線の弧長は、速度ベクトルの大きさ <InlineMath math="\|\mathbf{r}'(t)\|" /> の定積分として計算できる。</li>
                     <li>弧長の積分は解析的に計算できる例が限られており、楕円の周長などは特殊関数（楕円積分）を必要とする。</li>
+                    <li>折れ線近似の極限として定義される弧長は、<InlineMath math="C^1" /> 級曲線では速さの積分で計算でき、グラフやサイクロイドにも適用できる。</li>
                 </ul>
             </ContentBox>
 

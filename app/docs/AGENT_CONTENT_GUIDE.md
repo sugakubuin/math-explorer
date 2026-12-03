@@ -57,8 +57,12 @@ import ContentBox from '../../components/content/ContentBox';
 **Titles with Math:**
 If the title contains mathematical formulas, you MUST pass a JSX element to the `title` prop instead of a string. Wrap the title in a `<span>` and use `<InlineMath>` for the formulas.
 **CRITICAL**: Do NOT use `title="Theorem 1.1 ($P_i$)"` or `title="Theorem 1.1 (<InlineMath math='P_i' />)"`.
+**CRITICAL**: Formulas inside a `ContentBox` title MUST be TeX via `<InlineMath>`. Do NOT use Unicode math characters (φ, ∈, ℝ, ∞, ≤, ∑, ℘, and similar) and do NOT leave a raw command such as `\phi` in the title string.
 ```tsx
 <ContentBox type="theorem" title={<span>Theorem 1.1 (<InlineMath math="P_i" />)</span>}>
+    Content goes here...
+</ContentBox>
+<ContentBox type="theorem" title={<span>Theorem 6.2-1 (<InlineMath math="\phi" /> の乗法性)</span>}>
     Content goes here...
 </ContentBox>
 ```
@@ -85,9 +89,23 @@ For proofs that immediately follow a theorem or proposition, the title should si
 - **Math**: Use `react-katex` components: `<InlineMath>` for inline, `<BlockMath>` for display. 
   - **CRITICAL**: Do NOT use raw LaTeX delimiters like `$P_i$` or `$$...$$` directly in the JSX text. You MUST ALWAYS write out the component, e.g., `<InlineMath math="P_i" />`. This applies to all content, including regular text, `<ContentBox>`, lists, headers, etc.
   - **Mobile-Friendly Formulas**: Be highly conscious of formula width on mobile screens. Long equations or matrices in `<BlockMath>` MUST be broken down into multiple lines using environments like `\begin{aligned} ... \end{aligned}` or split into multiple smaller `<BlockMath>` blocks. Avoid excessively long single-line formulas that will cause horizontal scrolling or break layout.
+  - **Block math inside ContentBoxes**: Inside a `ContentBox`, prefer `<BlockMath>` for a formula that is long or is the displayed claim: an estimate, a long integral, a matrix, or a chain of equalities. Do not leave that formula as one long `<InlineMath>`, and do not enlarge it with `\displaystyle` inside `<InlineMath>`. Inline math is not forbidden. A short equation that reads naturally inside the sentence, such as `<InlineMath math="a+b=c" />`, should stay inline.
+  - **Numbered clauses**: When a definition, proposition, theorem, or proof lists items as (1), (2), (i), (ii), and so on, break the line at each item. Do not run them together in one paragraph, as in 「次が成り立つ。(1) …である。(2) …である。」. Start each item on its own line (`<p>` or `<br />`). If that item's formula is long, put it in `<BlockMath>`; a short equation may stay inline.
+    ```tsx
+    <p>次が成り立つ。</p>
+    <p>(1) <InlineMath math="f_n" /> と <InlineMath math="f" /> がリーマン可積分ならば、次の評価が成り立つ。</p>
+    <BlockMath math="\left|\int_a^b f_n - \int_a^b f\right| \le (b-a)\sup|f_n-f|" />
+    <p>(2) <InlineMath math="f_n" /> が一様収束するならば、積分と極限は交換できる。</p>
+    <BlockMath math="\lim_{n\to\infty}\int_a^b f_n = \int_a^b f" />
+    ```
 - **Headings**: Use `<h2 className="text-2xl font-bold mt-8 mb-6">` for sub-section headings that correspond to the numbered items in the syllabus. Use `<h3>` for further subsections at your own discretion.
+  - **CRITICAL**: Formulas inside subsection headings (`<h2>`, `<h3>`) MUST be TeX via `<InlineMath>`. Do NOT use Unicode math characters, a raw backslash command (`\phi の乗法性`), or `$...$` delimiters. The same rule applies to `ContentBox` titles (see §2.1).
+  ```tsx
+  <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\phi" /> の乗法性</h2>
+  ```
 - **Section Dividers**: Place `<hr className="my-8 border-slate-200 dark:border-slate-700" />` before each `<h2>` to visually separate sub-sections.
 - **Text**: Use `<p className="leading-relaxed">`.
+- **Bold**: Never use Markdown bold (`**text**`) in JSX. Use `<b>` or `<strong>`. This applies to prose, lists, headings, and `ContentBox` bodies.
 
 ## 3. Example Template
 
@@ -161,7 +179,7 @@ export default function DescriptiveSectionName() {
 - **Syllabus Structure**: You MUST strictly adhere to the structure provided in the corresponding syllabus markdown file under `references/syllabus/`. Specifically:
   - Each **numbered item** (e.g., `- **1. 特異値・特異ベクトル**`) in the syllabus MUST become an `<h2>` heading in your content file, in the same order as the syllabus. 
   - **IMPORTANT: Do NOT include the number prefix in the `<h2>` heading itself.** (e.g. use `<h2>特異値・特異ベクトル</h2>`, not `<h2>1. 特異値・特異ベクトル</h2>`).
-  - **IMPORTANT: Do NOT use LaTeX math delimiters (`$`) in `<h2>` headings.** Use simple plain text instead (e.g., use `<h2><InlineMath math="n" />-等分点</h2>` or `<h2>n-等分点</h2>` instead of `<h2>$n$-等分点</h2>`).
+  - **IMPORTANT: Do NOT use LaTeX math delimiters (`$`) or Unicode math characters in `<h2>` / `<h3>` headings or in `ContentBox` titles.** A formula in those places MUST be TeX written with `<InlineMath>` (e.g. `<h2><InlineMath math="n" />-等分点</h2>`, not `<h2>$n$-等分点</h2>`, `<h2>n-等分点</h2>`, or `<h2>\phi の乗法性</h2>`).
   - The Definition/Theorem/Example items listed under each numbered item MUST appear under the corresponding `<h2>` section.
   - Do NOT skip, reorder, or merge syllabus items. You are free to add `<h3>` tags at your own discretion to further structure the content within an `<h2>` section.
 - **Complete Proofs & Proof Marks**: Whenever a Theorem, Proposition, Lemma, or Corollary is introduced, you MUST provide a complete and rigorous proof using `<ContentBox type="proof">`. 
@@ -183,16 +201,17 @@ export default function DescriptiveSectionName() {
     - **Supplementary Boxes (Remark, Note, Column)**: Like prose, use the polite **"desu/masu" tone (敬体)**.
     - **Summary Box (Note)**: Like other content boxes, use the standard **"da/dearu" tone (常体)**.
 - **Concrete Examples**: Abstract definitions and theorems MUST be followed by concrete numerical or functional examples (`<ContentBox type="example">`) to aid understanding.
-  - **MANDATORY**: **Immediately following a Definition, you MUST place a concrete Example to help understand the concept.** At this time, you may ignore the numbering order of Examples in the syllabus. Prioritize a structure that allows readers to immediately connect abstract definitions with concrete images.
+  - **MANDATORY**: **Immediately following a Definition, you MUST place a concrete Example to help understand the concept.** At this time, you may ignore the numbering order of Examples in the syllabus. Prioritize a structure that allows readers to immediately connect abstract definitions with concrete images. Do not insert prose between that Definition and its Example.
+- **Motivation before a Definition**: Whenever possible, place prose (`<p>`) immediately before a definition that explains why the concept is being introduced: the question it answers, what earlier notions do not capture, or the situation that makes the definition natural.
 - **Cross-Referencing**: When referring to a specific definition, proposition, theorem, or example by its number, use the English label (e.g., "Proposition X.X-X", "Definition Y.Y", "Example Z.Z") rather than the Japanese equivalent (e.g., "命題 X.X-X", "定義 Y.Y"). 
   - **IMPORTANT**: When referring to an item using its English label and number (e.g., "Theorem X.X-X"), do **NOT** add redundant explanatory phrases like "§X.X の" (in Section X.X) or "前節の" (in the previous section). The number itself already provides the necessary context. Simply write "Theorem X.X-X より、" instead of "前節の Theorem X.X-X より、" or "§X.X の Theorem X.X-X より、". However, if you are referring to the concept generally without a specific number, use natural Japanese (e.g., "この命題からわかるように").
-  - **Referencing Topics**: When referring to another topic, use the format `X-Y TopicName` (e.g., "2-3 実解析", "3-12 位相空間論II"). 
+  - **Referencing Topics**: When referring to another topic, use the format `X-Y TopicName` (e.g., "2-3 実解析", "3-13 位相幾何学"). 
     - Do **NOT** use phrases like "Chapter 2-3" or "実解析（Chapter 2-3）" because the number represents the Topic ID, not a Chapter.
     - Do **NOT** use phrases like "Topic X-Y" or "TopicName (Topic X-Y)". Only the exact format `X-Y TopicName` is allowed.
-- **Term Definitions**: When defining a new term inside a `definition` ContentBox, the term being defined MUST be bolded using `<b>` tags. If the term is followed by its English translation in parentheses, include the parentheses and English term within the bold tag (e.g., `<b>ノルム（norm）</b>`).
+- **Term Definitions**: When defining a new term inside a `definition` ContentBox, the term being defined MUST be bolded using `<b>` tags, not Markdown `**`. If the term is followed by its English translation in parentheses, include the parentheses and English term within the bold tag (e.g., `<b>ノルム（norm）</b>`).
 - **Terminology**: Use "well-defined" or "well-definedness" instead of Katakana like "ウェルディファインド".
 - **Counterexamples**: When discussing properties (e.g., commutativity), provide counterexamples if the property does not hold in general.
-- **Prose Between ContentBoxes (地の文)**: ContentBox components (definition, theorem, proof, example, etc.) MUST NOT be placed directly one after another without connecting prose. Between each pair of ContentBoxes, include at least one `<p>` paragraph that:
+- **Prose Between ContentBoxes (地の文)**: ContentBox components (definition, theorem, proof, etc.) MUST NOT be placed directly one after another without connecting prose. **Between consecutive Example boxes, prose is optional.** It is not required and not forbidden. Add a `<p>` when a short transition would read more naturally; otherwise the Example boxes may follow one another directly. An Example that immediately follows its Definition still has no prose between those two boxes. Between every other pair of ContentBoxes, include at least one `<p>` paragraph that:
   - Explains the significance or motivation of what was just shown (e.g., "この定理は〜を保証する根本的な結果です")
   - Provides a transition to the next topic (e.g., "次に〜を証明します")
   - Offers intuitive interpretation or context (e.g., "直感的には〜ということです")
@@ -214,19 +233,25 @@ After creating the content, the agent MUST perform a self-check on the following
 - [ ] **Progress sheet**: Update `app/docs/CONTENT_PROGRESS.md` — set **Section** to `[x]` for the topic/chapter row when all its `section*.tsx` files are present, or regenerate with `npx tsx scripts/gen-content-progress.ts` from `app/`.
 - [ ] **Build Check**: Run `npx tsc -b` to ensure there are no type or syntax errors.
 - [ ] **Math Components**: Ensure `InlineMath` and `BlockMath` are used exclusively, and no raw literals like `$` or `$$` remain.
+- [ ] **Math in headings and box titles**: Formulas in subsection headings (`<h2>`, `<h3>`) and `ContentBox` titles are TeX via `<InlineMath>`. No Unicode math symbols (φ, ∈, ℝ, …) and no raw `\phi` or `$...$`.
+- [ ] **Bold**: No Markdown `**` in JSX. Use `<b>` or `<strong>`.
 - [ ] **Remove Unused Imports**: Ensure no unused imports (e.g., `BlockMath`, `useEffect`) remain from the editing process.
 - [ ] **Function Naming Convention**: Use a specific function name indicating the content (e.g., `NormalSpacesAndUrysohn`) rather than a generic name like `SectionContent`.
 
 ### 6.2 Mathematical Accuracy & Educational Considerations
 - [ ] **Check Undefined Terms**: Ensure no terms (especially those covered in later chapters) are used abruptly without prerequisite explanation. Add annotations if necessary.
-- [ ] **Definition-Example Pairing**: Ensure an Example is placed immediately after every Definition to aid understanding (prioritize reader understanding over syllabus numbering).
+- [ ] **Definition-Example Pairing**: Ensure an Example is placed immediately after every Definition to aid understanding (prioritize reader understanding over syllabus numbering). No prose between that Definition and its Example.
+- [ ] **Motivation before definitions**: Where possible, prose before a Definition explains why the concept is introduced.
+- [ ] **Tone inside boxes**: Definition, Theorem, Lemma, Proposition, Corollary, Axiom, Proof, Example, and the summary Note use 常体 only. No 敬体 (です・ます) in those boxes. Remark and Column stay 敬体, as in §5.
 - [ ] **Complete Proofs**: Ensure rigorous and complete proofs are provided for all theorems and propositions, without omitting them ("proof omitted").
 - [ ] **End of Proof Mark**: Ensure the `\square` (KaTeX component) is correctly placed at the very end of every proof.
 
 ### 6.3 Structure & Readability (UI/UX)
-- [ ] **Sufficient Prose**: Ensure ContentBoxes are not consecutive, and appropriate introductory or explanatory paragraphs (`<p>`) are inserted between them.
+- [ ] **Sufficient Prose**: ContentBoxes are not consecutive without a `<p>`, except a Definition followed immediately by its Example. Between consecutive Example boxes, prose is optional: include it when the transition is more natural.
 - [ ] **Logical Transitions**: Ensure appropriate transitional phrases are used (e.g., "Next, let's consider...", "Using this, we can see...").
 - [ ] **Mobile-Friendly**: Ensure long formulas are broken down using the `aligned` environment or similar, so horizontal scrolling does not occur on mobile.
+- [ ] **Line breaks at (1), (2)**: Numbered clauses inside a box each start on their own line. They are not run together in one paragraph.
+- [ ] **Block math inside boxes**: A long claim, identity, or calculation inside a `ContentBox` uses `<BlockMath>`, not a long `<InlineMath>` or `\displaystyle`. A short equation that reads naturally in the sentence stays inline.
 - [ ] **Cross-Referencing**: Include links or references to previous/next sections and related learned topics.
 - [ ] **Columns/Remarks**: Use at least one `remark` box to provide advanced content such as historical background, intuitive interpretations, or common pitfalls.
 

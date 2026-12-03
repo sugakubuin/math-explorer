@@ -101,7 +101,7 @@ export default function ThetaFunctionTransformationFormulas() {
 
             <ContentBox type="remark" title="モジュラー形式への展望">
                 <p>
-                    今回導入した <InlineMath math="\tau \mapsto -1/\tau" /> という変換は、並進変換 <InlineMath math="\tau \mapsto \tau + 1" /> （これは <InlineMath math="q = e^{i\pi\tau}" /> を考えると明らかです）とともに、モジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の生成元となっています。つまり、テータ関数はモジュラー群の作用に対して極めて統制の取れた変換則を持つ関数であり、この性質は後続の 5-7 モジュラー形式の理論における「重さ <InlineMath math="1/2" /> のモジュラー形式」としての位置付けを与えます。
+                    今回導入した <InlineMath math="\tau \mapsto -1/\tau" /> という変換は、並進変換 <InlineMath math="\tau \mapsto \tau + 1" /> （これは <InlineMath math="q = e^{i\pi\tau}" /> を考えると明らかです）とともに、モジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の生成元となっています。つまり、テータ関数はモジュラー群の作用に対して極めて統制の取れた変換則を持つ関数であり、この性質は後続の 5-10 モジュラー形式の理論における「重さ <InlineMath math="1/2" /> のモジュラー形式」としての位置付けを与えます。
                 </p>
             </ContentBox>
 

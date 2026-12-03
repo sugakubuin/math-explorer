@@ -71,41 +71,38 @@ export default function PreservationOfDifferentiability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    仮定より <InlineMath math="f'_n" /> は導関数として連続であり、ある関数 <InlineMath math="g" /> に一様収束する。したがって定理 7.3-1（連続性の保存）より、極限関数 <InlineMath math="g" /> も連続である。
-                </p>
-                <p className="mt-4">
-                    微積分の第2基本定理により、各 <InlineMath math="n" /> について <InlineMath math="f_n(x)" /> はその導関数の積分を用いて次のように表現できる。
-                </p>
-                <BlockMath math="f_n(x) = f_n(x_0) + \int_{x_0}^x f'_n(t) dt" />
-                <p className="mt-4">
-                    ここで <InlineMath math="n \to \infty" /> の極限を考える。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>仮定1から、数列 <InlineMath math="f_n(x_0)" /> はある実数 <InlineMath math="c" /> に収束する。</li>
-                    <li>仮定2から、<InlineMath math="f'_n(t)" /> は <InlineMath math="g(t)" /> に区間 <InlineMath math="[a, b]" /> 上で一様収束する。当然、その部分区間である区間 <InlineMath math="[x_0, x]" /> （または <InlineMath math="[x, x_0]" />）上でも一様収束する。</li>
-                </ul>
-                <p className="mt-4">
-                    前節の定理 7.3-2（一様収束と積分の交換）より、右辺の積分操作と極限を交換することができ、
-                </p>
-                <BlockMath math="\lim_{n \to \infty} \int_{x_0}^x f'_n(t) dt = \int_{x_0}^x \left( \lim_{n \to \infty} f'_n(t) \right) dt = \int_{x_0}^x g(t) dt" />
-                <p>
-                    が成り立つ。これより、すべての <InlineMath math="x \in [a, b]" /> において数列 <InlineMath math="\{f_n(x)\}" /> は収束先を持つことがわかる。この極限関数を <InlineMath math="f(x)" /> と定義すると、
-                </p>
-                <BlockMath math="f(x) = c + \int_{x_0}^x g(t) dt" />
-                <p>
-                    となる。（なお、この収束が一様収束であることも同様に右辺の積分方程式における誤差の評価から直ちに示される。）
-                </p>
-                <p className="mt-4">
-                    最後に、この等式の両辺を <InlineMath math="x" /> で微分する。<InlineMath math="g(t)" /> は連続関数であるため、微積分の第1基本定理により、連続関数の定積分で定義された関数は微分可能であり、その導関数は被積分関数に一致する。
-                </p>
-                <BlockMath math="f'(x) = \frac{d}{dx} \left( c + \int_{x_0}^x g(t) dt \right) = g(x)" />
-                <p className="mt-4">
-                    以上により、極限関数 <InlineMath math="f" /> は微分可能であり、その導関数が <InlineMath math="g" /> （すなわち <InlineMath math="\lim_{n\to\infty} f'_n" />）に一致することが厳密に証明された。
-                </p>
+                <p>&lt;b&gt;段階1（<InlineMath math="f_n" /> の一様収束）&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> とする。仮定より <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> かつ、すべての <InlineMath math="t \in [a, b]" /> で</p>
+                <BlockMath math="|f_n'(t) - f_m'(t)| < \dfrac{\varepsilon}{2(b - a)}" />
+                <p className="mt-2"><InlineMath math="f_n - f_m" /> に平均値定理を適用すると、<InlineMath math="x, t \in [a, b]" /> について</p>
+                <BlockMath math="|(f_n - f_m)(x) - (f_n - f_m)(t)| \le \frac{\varepsilon}{2(b - a)}|x - t| \le \frac{\varepsilon}{2} \qquad (\ast)" />
+                <p className="mt-2">である。<InlineMath math="t = x_0" /> とおいて <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> と合わせると、すべての <InlineMath math="x" /> で <InlineMath math="|f_n(x) - f_m(x)| < \varepsilon" /> を得る。したがって <InlineMath math="\{f_n\}" /> は一様コーシー列であり、Theorem 7.2-1 により、ある関数 <InlineMath math="f" /> に一様収束する。</p>
+                <p className="mt-2">&lt;b&gt;段階2（極限関数の微分可能性）&lt;/b&gt;：点 <InlineMath math="x \in [a, b]" /> を固定し、<InlineMath math="t \neq x" /> に対して <InlineMath math="\varphi_n(t) = \dfrac{f_n(t) - f_n(x)}{t - x}" />、<InlineMath math="\varphi(t) = \dfrac{f(t) - f(x)}{t - x}" /> とおく。<InlineMath math="t \to x" /> のとき <InlineMath math="\varphi_n(t) \to f_n'(x)" /> であり、<InlineMath math="n \to \infty" /> のとき <InlineMath math="\varphi_n(t) \to \varphi(t)" /> である。<InlineMath math="(\ast)" /> を <InlineMath math="|t - x|" /> で割ると、<InlineMath math="m, n \ge N" /> のとき</p>
+                <BlockMath math="|\varphi_n(t) - \varphi_m(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
+                <p className="mt-2">であり、<InlineMath math="m \to \infty" /> として</p>
+                <BlockMath math="|\varphi_n(t) - \varphi(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
+                <p className="mt-2">（<InlineMath math="n \ge N" />、すべての <InlineMath math="t \ne x" />）を得る。</p>
+                <p className="mt-2"><InlineMath math="\varepsilon' > 0" /> に対して、上の評価が右辺 <InlineMath math="\varepsilon'/3" /> で成り立つように（段階1の <InlineMath math="\varepsilon" /> を小さくとって）<InlineMath math="n" /> をとり、さらに <InlineMath math="|f_n'(x) - g(x)| < \varepsilon'/3" /> となるようにする（<InlineMath math="f_n' \to g" /> による）。この <InlineMath math="n" /> を固定し、<InlineMath math="f_n" /> が <InlineMath math="x" /> で微分可能であることから、<InlineMath math="0 < |t - x| < \delta" /> ならば <InlineMath math="|\varphi_n(t) - f_n'(x)| < \varepsilon'/3" /> となる <InlineMath math="\delta > 0" /> をとる。このとき <InlineMath math="0 < |t - x| < \delta" /> ならば</p>
+                <BlockMath math="|\varphi(t) - g(x)| \le |\varphi(t) - \varphi_n(t)| + |\varphi_n(t) - f_n'(x)| + |f_n'(x) - g(x)| < \varepsilon'" />
+                <p className="mt-2">となり、<InlineMath math="f'(x) = \lim_{t \to x}\varphi(t) = g(x)" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.4-2 (項別微分の例)">
+                <BlockMath math="f_n(x) = \sum_{k=1}^{n}\frac{\sin(kx)}{k^3}" />
+                <p>の導関数は</p>
+                <BlockMath math="f_n'(x) = \sum_{k=1}^{n}\frac{\cos(kx)}{k^2}" />
+                <p className="mt-2"><InlineMath math="m > n" /> のとき</p>
+                <BlockMath math="|f_m'(x) - f_n'(x)| \le \sum_{k=n+1}^{\infty}\frac{1}{k^2} \le \frac{1}{n}" />
+                <p className="mt-2">であるから、<InlineMath math="f_n'" /> は <InlineMath math="\mathbb{R}" /> 上で一様コーシー列であり、一様収束する。また <InlineMath math="f_n(0) = 0" /> は収束する。各有界閉区間 <InlineMath math="[-M, M]" /> に Theorem 7.4-1 を適用すると、極限関数</p>
+                <BlockMath math="f(x) = \sum_{k=1}^{\infty}\frac{\sin(kx)}{k^3}" />
+                <p className="mt-2">は <InlineMath math="\mathbb{R}" /> 上で微分可能であり、項別に微分できて</p>
+                <BlockMath math="f'(x) = \sum_{k=1}^{\infty}\frac{\cos(kx)}{k^2}" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.4-3 (極限関数が微分可能でない例)">
+                <p><InlineMath math="f_n(x) = \sqrt{x^2 + 1/n}" /> は <InlineMath math="|x|" /> に一様収束する（Example 7.3-3）。<InlineMath math="f_n" /> は微分可能で <InlineMath math="f_n'(x) = \dfrac{x}{\sqrt{x^2 + 1/n}}" /> であるが、各点で <InlineMath math="f_n'(x) \to \mathrm{sgn}(x)" />（<InlineMath math="x \neq 0" />）、<InlineMath math="f_n'(0) = 0" /> となる。極限 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で不連続であるから、連続関数 <InlineMath math="f_n'" /> の収束は一様でない（Theorem 7.3-1）。実際、極限関数 <InlineMath math="|x|" /> は <InlineMath math="x = 0" /> で微分可能でない。</p>
             </ContentBox>
 
             <p>
@@ -113,12 +110,17 @@ export default function PreservationOfDifferentiability() {
                 これら実解析の精緻な道具立てを総動員して、次章 Chapter 8 では関数を極限まで分解する「関数項級数（特にべき級数）」と、任意の連続関数を多項式で近似するワイエルシュトラスの近似定理という、解析学の集大成へと挑みます。
             </p>
 
+
+            <ContentBox type="remark" title="微分と一様収束の関係">
+                <p>微分と極限の交換では、<InlineMath math="f_n" /> の収束ではなく、&lt;b&gt;<InlineMath math="f_n'" /> の一様収束&lt;/b&gt;が本質的な条件になります。この考え方は、関数項級数の項別微分（§8.3）で用いられます。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>関数列が一様収束したとしても、それだけでは「微分の極限」と「極限の微分」は一致しない（反例が存在する）。</li>
                     <li>微分と極限を交換するためには、「<strong>導関数列が</strong>一様収束する」という強力な条件が必要である。</li>
                     <li>その証明には、微積分の基本定理を通じて「微分の問題を積分の問題にすり替え」、前節での一様収束と積分の交換定理を利用するという美しい論法が用いられる。</li>
+                    <li><InlineMath math="f_n'" /> が一様収束し、一点で <InlineMath math="f_n" /> が収束すれば、<InlineMath math="f_n" /> は一様収束し、極限関数は微分可能で導関数は <InlineMath math="f_n'" /> の極限になる (Theorem 7.4-1)。</li>
                 </ul>
             </ContentBox>
         </section>

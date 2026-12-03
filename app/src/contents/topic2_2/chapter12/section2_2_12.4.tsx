@@ -14,31 +14,56 @@ export default function Section2_2_12_4() {
             <h2 className="text-2xl font-bold mt-8 mb-6">三重積分の一般変数変換公式</h2>
 
             <p>
-                1変数の置換積分における倍率 <InlineMath math="dx/du" />、2変数でのヤコビ行列式を一般の <InlineMath math="n" /> 次元に拡張した定理を与えます。ここでは <InlineMath math="n=3" /> の場合について記述します。
+                1変数の置換積分における倍率 <InlineMath math="dx/du" />、2変数でのヤコビ行列式を一般の <InlineMath math="n" /> 次元に拡張した定理を与えます。本節の主な応用先は三重積分（<InlineMath math="n=3" />）ですが、定理は一般の <InlineMath math="n" /> 次元で述べます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 12.4-1 (三重積分の一般変数変換公式)">
-                <p>
-                    変換 <InlineMath math="x = x(u, v, w), \ y = y(u, v, w), \ z = z(u, v, w)" /> によって、<InlineMath math="uvw" />-空間の領域 <InlineMath math="E" /> が <InlineMath math="xyz" />-空間の領域 <InlineMath math="D" /> に 1対1（境界などの測度0の集合を除く）で全単射写像されており、変換関数が <InlineMath math="C^1" /> 級であるとする。
-                </p>
-                <p className="mt-2">
-                    この変換の<strong>ヤコビアン</strong>（ヤコビ行列式）を <InlineMath math="J(u, v, w) = \frac{\partial(x, y, z)}{\partial(u, v, w)}" /> と置くとき、三重積分は次のように変換される：
-                </p>
-                <BlockMath math="\begin{aligned} &\iiint_D f(x, y, z) \, dx \, dy \, dz \\ &= \iiint_E f(x(u,v,w), y(u,v,w), z(u,v,w)) |J(u, v, w)| \, du \, dv \, dw \end{aligned}" />
-                <p className="mt-2">
-                    ここでヤコビアン <InlineMath math="J" /> は次の <InlineMath math="3 \times 3" /> 行列の行列式である：
-                </p>
-                <BlockMath math="\frac{\partial(x, y, z)}{\partial(u, v, w)} = \det \begin{pmatrix} 
-                                    \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} & \frac{\partial x}{\partial w} \\
-                                    \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} & \frac{\partial y}{\partial w} \\
-                                    \frac{\partial z}{\partial u} & \frac{\partial z}{\partial v} & \frac{\partial z}{\partial w}
-                                \end{pmatrix}" />
+                <p><InlineMath math="U \subset \mathbb{R}^n" /> を開集合とし、<InlineMath math="\boldsymbol{f}: U \to \mathbb{R}^n" /> を単射な <InlineMath math="C^1" /> 級写像で、<InlineMath math="U" /> 上で <InlineMath math="\det J_{\boldsymbol{f}} \neq 0" /> をみたすものとする。<InlineMath math="E \subset U" /> を、境界の体積が <InlineMath math="0" /> であるコンパクト集合とし、<InlineMath math="D = \boldsymbol{f}(E)" /> とおく。このとき、<InlineMath math="D" /> 上の連続関数 <InlineMath math="g" /> に対して</p>
+                <BlockMath math="\int_D g(\boldsymbol{x})\,d\boldsymbol{x} = \int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" />
+                <p className="mt-2">が成り立つ。特に <InlineMath math="n = 3" /> では、<InlineMath math="(x,y,z) = \boldsymbol{f}(u,v,w)" /> として <InlineMath math="dx\,dy\,dz = \left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="J = J_{\boldsymbol{f}}" /> とおく。<InlineMath math="K = \{\boldsymbol{x} : \mathrm{dist}(\boldsymbol{x}, E) \le \rho\} \subset U" /> となる <InlineMath math="\rho > 0" /> を取ると、<InlineMath math="K" /> はコンパクトであり、<InlineMath math="K" /> 上で <InlineMath math="\|J\| \le M" />、<InlineMath math="\|J^{-1}\| \le C" />（<InlineMath math="\det J \neq 0" /> と連続性による）であり、<InlineMath math="J" /> は一様連続である。</p>
+                <p className="mt-2">立方体の像の体積。<InlineMath math="\omega(\varepsilon) = \sup\{\|J(\boldsymbol{u} + \boldsymbol{z}) - J(\boldsymbol{u})\| : \boldsymbol{u} \in K,\ \|\boldsymbol{z}\| \le \sqrt{n}\varepsilon\}" /> とおくと、<InlineMath math="J" /> の一様連続性より <InlineMath math="\omega(\varepsilon) \to 0" /> である。<InlineMath math="\gamma(\varepsilon) = \sqrt{n}\,C\,\omega(\varepsilon)" /> とおくと、Proposition 9.4-1 の証明の議論（<InlineMath math="\omega" /> と <InlineMath math="\|J^{-1}\|" /> を <InlineMath math="K" /> 全体での上限に取り替える）により、<InlineMath math="K" /> に含まれる任意の立方体 <InlineMath math="Q = \boldsymbol{u} + [0, \varepsilon]^n" /> に対して</p>
+                <BlockMath math="(1 - 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \le \mathrm{vol}\big(\boldsymbol{f}(Q)\big) \le (1 + 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \tag{1}" />
+                <p className="mt-2">が成り立つ（<InlineMath math="\varepsilon" /> は十分小さいとする）。この評価が <InlineMath math="\boldsymbol{u}" /> によらず一様であることが重要である。</p>
+                <p className="mt-2">格子による近似。<InlineMath math="\mathbb{R}^n" /> を1辺 <InlineMath math="\varepsilon" /> の格子の立方体に分け、<InlineMath math="E" /> に含まれるものを <InlineMath math="Q_1, \dots, Q_N" />（頂点を <InlineMath math="\boldsymbol{u}_k" />）、<InlineMath math="E" /> と交わるが <InlineMath math="E" /> に含まれないものを <InlineMath math="Q'_1, \dots, Q'_{N'}" /> とする。<InlineMath math="\partial E" /> の体積は <InlineMath math="0" /> であるから、<InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="N'\varepsilon^n \to 0" /> である。<InlineMath math="\boldsymbol{f}" /> は単射で連続であり、<InlineMath math="C^1" /> 級写像は零集合を零集合に写すので、<InlineMath math="\boldsymbol{f}(Q_k)" /> は境界を除いて互いに交わらない。<InlineMath math="D_\varepsilon = \bigcup_k\boldsymbol{f}(Q_k)" /> とおく。</p>
+                <p className="mt-2">積分の評価。<InlineMath math="g \circ \boldsymbol{f}" /> は <InlineMath math="E" /> 上で一様連続であるから、<InlineMath math="\mathrm{osc}(\varepsilon) = \sup\{|g(\boldsymbol{f}(\boldsymbol{u})) - g(\boldsymbol{f}(\boldsymbol{u}'))| : \boldsymbol{u}, \boldsymbol{u}' \in Q_k\} \to 0" /> である。各 <InlineMath math="k" /> について、<InlineMath math="\left|\displaystyle\int_{\boldsymbol{f}(Q_k)}g\,d\boldsymbol{x} - g(\boldsymbol{f}(\boldsymbol{u}_k))\,\mathrm{vol}(\boldsymbol{f}(Q_k))\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(\boldsymbol{f}(Q_k))" /> であり、式 (1) より <InlineMath math="\eta(\varepsilon) = (1 + 2\gamma)^n - 1 \to 0" /> に対して <InlineMath math="\big|\mathrm{vol}(\boldsymbol{f}(Q_k)) - |\det J(\boldsymbol{u}_k)|\varepsilon^n\big| \le \eta(\varepsilon)\,|\det J(\boldsymbol{u}_k)|\varepsilon^n" /> である。これを <InlineMath math="k" /> について足し、<InlineMath math="\sum_k\mathrm{vol}(\boldsymbol{f}(Q_k)) \le \mathrm{vol}(D)" /> および <InlineMath math="\sum_k|\det J(\boldsymbol{u}_k)|\varepsilon^n \le M^n\mathrm{vol}(K)" /> を用いると、</p>
+                <BlockMath math="\left|\int_{D_\varepsilon}g\,d\boldsymbol{x} - \sum_kg(\boldsymbol{f}(\boldsymbol{u}_k))\,|\det J(\boldsymbol{u}_k)|\,\varepsilon^n\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(D) + \sup|g|\,\eta(\varepsilon)\,M^n\mathrm{vol}(K) \to 0" />
+                <p className="mt-2">を得る。右辺の和は、連続関数 <InlineMath math="(g \circ \boldsymbol{f})\,|\det J|" /> の <InlineMath math="E" /> 上のリーマン和であり（境界にかかる立方体の体積の和は <InlineMath math="0" /> に収束する）、<InlineMath math="\varepsilon \to 0" /> で <InlineMath math="\displaystyle\int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J(\boldsymbol{u})|\,d\boldsymbol{u}" /> に収束する。</p>
+                <p className="mt-2">境界付近の寄与。<InlineMath math="D \setminus D_\varepsilon \subset \bigcup_l\boldsymbol{f}(Q'_l)" /> であり、式 (1) から <InlineMath math="\mathrm{vol}(D \setminus D_\varepsilon) \le \sum_l2^nM^n\varepsilon^n = 2^nM^nN'\varepsilon^n \to 0" /> である。よって <InlineMath math="\left|\displaystyle\int_Dg - \int_{D_\varepsilon}g\right| \le \sup|g|\cdot\mathrm{vol}(D \setminus D_\varepsilon) \to 0" /> である。以上を合わせて、等式が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                一次変換による変数変換は、領域を簡単な形に直すために有効です。
+            </p>
+
+            <ContentBox type="example" title="Example 12.4-1 (一次変換による変数変換)">
+                <p><InlineMath math="D = \{|x| + |y| \le 1\}" /> 上で <InlineMath math="\displaystyle\iint_D(x^2 - y^2)\,dA" /> を求める。<InlineMath math="u = x + y" />、<InlineMath math="v = x - y" /> とおくと <InlineMath math="|x| + |y| = \max(|u|, |v|)" /> であるから、<InlineMath math="D" /> は <InlineMath math="E = [-1,1]^2" /> に対応する。逆変換 <InlineMath math="x = \dfrac{u + v}{2}" />、<InlineMath math="y = \dfrac{u - v}{2}" /> のヤコビ行列式の絶対値は <InlineMath math="\dfrac{1}{2}" /> であり、<InlineMath math="x^2 - y^2 = uv" /> であるから</p>
+                <BlockMath math="\iint_D(x^2 - y^2)\,dA = \frac{1}{2}\iint_{[-1,1]^2}uv\,du\,dv = \frac{1}{2}\left(\int_{-1}^1u\,du\right)\left(\int_{-1}^1v\,dv\right) = 0" />
+                <p className="mt-2">である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.4-2 (楕円領域の面積)">
+                <p><InlineMath math="x = au" />、<InlineMath math="y = bv" />（<InlineMath math="a, b > 0" />）とおくと、ヤコビ行列式は <InlineMath math="ab" /> であり、楕円領域 <InlineMath math="\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1" /> は単位円板 <InlineMath math="u^2 + v^2 \le 1" /> に対応する。よって楕円の面積は <InlineMath math="\displaystyle\iint dx\,dy = ab\iint_{u^2+v^2\le1}du\,dv = \pi ab" /> である。</p>
+            </ContentBox>
+
+            <p>
+                変数変換公式の証明の範囲について、最後に補足しておきます。
+            </p>
+
+            <ContentBox type="remark" title="変数変換公式の厳密性">
+                <p>変数変換公式は、ルベーグ積分の枠組みでより一般に（可測関数と一般の微分同相に対して）示すことができます（3-3 測度論）。この節の証明は、連続関数と <InlineMath math="C^1" /> 級の微分同相に対するものです。極座標変換のように、境界で単射性やヤコビ行列式の非零性が失われる場合は、Theorem 12.3-1 の証明のように、内側からの近似を用いて扱います。</p>
             </ContentBox>
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">円柱座標・球座標での導出</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">円柱座標・球座標</h2>
 
             <p>
                 空間における代表的な座標系が<strong>円柱座標</strong>（Cylindrical coordinates）と<strong>球座標</strong>（Spherical coordinates, または極座標）です。それぞれのヤコビアンを計算して公式を導出します。
@@ -62,9 +87,9 @@ export default function Section2_2_12_4() {
                 <BlockMath math="dx \, dy \, dz = r^2 \sin \phi \, dr \, d\phi \, d\theta" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [球座標のヤコビアンの導出]">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    定理 12.4-1 の公式に従い、<InlineMath math="3 \times 3" /> 行列式 <InlineMath math="J = \frac{\partial(x, y, z)}{\partial(r, \phi, \theta)}" /> を計算する。
+                    Theorem 12.4-1 の公式に従い、<InlineMath math="3 \times 3" /> 行列式 <InlineMath math="J = \frac{\partial(x, y, z)}{\partial(r, \phi, \theta)}" /> を計算する。
                 </p>
                 <BlockMath math="\begin{aligned} J &= \det \begin{pmatrix} 
                                     \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \phi} & \frac{\partial x}{\partial \theta} \\
@@ -113,17 +138,23 @@ export default function Section2_2_12_4() {
                 <p className="mt-2">
                     天頂角の範囲は <InlineMath math="0 \le \phi \le \pi" /> であるため、常に <InlineMath math="\sin \phi \ge 0" /> である。よって絶対値記号は不要であり、体積要素は <InlineMath math="dV = r^2 \sin \phi \, dr \, d\phi \, d\theta" /> となる。
                 </p>
+                
+                <p>円柱座標 <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />、<InlineMath math="z = z" /> では、ヤコビ行列式は</p>
+                <BlockMath math="\frac{\partial(x,y,z)}{\partial(r,\theta,z)} = \det\begin{pmatrix}\cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\cos\theta & 0 \\ 0 & 0 & 1\end{pmatrix} = r" />
+                <p className="mt-2">であり、<InlineMath math="dV = r\,dr\,d\theta\,dz" /> を得る。</p>
+                
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p>
+                円柱座標・球座標の公式を、体積の計算に適用します。
+            </p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
 
-            <ContentBox type="example" title="Example 12.4-1 (球の体積)">
+            <ContentBox type="example" title="Example 12.4-3 (球の体積)">
                 <p>
                     半径 <InlineMath math="R" /> の球 <InlineMath math="D = \{(x, y, z) \mid x^2 + y^2 + z^2 \le R^2\}" /> の体積 <InlineMath math="V" /> を求めよ。
                 </p>
@@ -148,9 +179,18 @@ export default function Section2_2_12_4() {
                                     &= 2\pi \cdot (1 + 1) \cdot \frac{R^3}{3} \\
                                     &= \frac{4\pi R^3}{3}
                                 \end{aligned}" />
-                <p className="mt-2">
-                    お馴染みの「身の上に心配あるさじょう（<InlineMath math="\frac{4}{3}\pi R^3" />）」の公式が完全に導出された。
-                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.4-4 (円柱座標を用いる積分)">
+                <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた領域は、円柱座標で <InlineMath math="0 \le r \le 2" />、<InlineMath math="r^2 \le z \le 4" /> と表される。その体積は</p>
+                <BlockMath math="\int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta = \int_0^{2\pi}\!\!\int_0^2(4 - r^2)\,r\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi" />
+                <p className="mt-2">である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.4-5 (球殻上の積分)">
+                <p><InlineMath math="1 \le \sqrt{x^2 + y^2 + z^2} \le 2" /> 上で <InlineMath math="\dfrac{1}{x^2 + y^2 + z^2}" /> を積分する。球座標では被積分関数は <InlineMath math="\dfrac{1}{r^2}" /> であるから</p>
+                <BlockMath math="\iiint\frac{dV}{x^2 + y^2 + z^2} = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_1^2\frac{1}{r^2}\,r^2\sin\phi\,dr\,d\phi\,d\theta = 2\pi\cdot2\cdot1 = 4\pi" />
+                <p className="mt-2">である。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -159,6 +199,7 @@ export default function Section2_2_12_4() {
                     <li>三重積分の変数変換では、微小体積要素はヤコビアンの絶対値 <InlineMath math="|J|" /> を掛けて変換される。</li>
                     <li>円柱座標の体積要素は <InlineMath math="r \, dr \, d\theta \, dz" />、球座標の体積要素は <InlineMath math="r^2 \sin \phi \, dr \, d\phi \, d\theta" /> である。</li>
                     <li>球座標変換は、球の体積計算など、球対称な領域や関数を扱う際に強力な威力を発揮する。</li>
+                    <li>変数変換公式のヤコビアンを用いると、円柱座標・球座標・一次変換などでの三重積分が計算できる。</li>
                 </ul>
             </ContentBox>
 

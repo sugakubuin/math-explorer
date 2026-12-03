@@ -113,7 +113,7 @@ export default function Exercises2_5_Chapter7() {
                 <ExerciseProblem chapterId="7" number={10}>
                     <p>局所コンパクト・ハウスドルフ空間 <InlineMath math="X" /> の 1 点コンパクト化 <InlineMath math="X^* = X \cup \{\infty\}" /> がコンパクトであることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 7.7-1 の証明より：</p>
+                        <p>Proposition 7.6-1 の証明より：</p>
                         <p><InlineMath math="X^*" /> の任意の開被覆 <InlineMath math="\mathcal{U}" /> をとる。無限遠点を含む集合 <InlineMath math="U_\infty \in \mathcal{U}" /> が存在する。1 点コンパクト化の定義より、<InlineMath math="K = X^* \setminus U_\infty" /> は <InlineMath math="X" /> のコンパクト部分集合である。</p>
                         <p className="mt-2"><InlineMath math="\mathcal{U}" /> は <InlineMath math="K" /> も覆っているため、<InlineMath math="K" /> のコンパクト性より有限個の集合 <InlineMath math="U_1, \dots, U_m \in \mathcal{U}" /> で覆うことができる。これらと <InlineMath math="U_\infty" /> を合わせれば <InlineMath math="X^*" /> 全体を覆う有限部分被覆となる。よって <InlineMath math="X^*" /> はコンパクトである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

@@ -110,7 +110,7 @@ export default function Exercises2_3_Chapter9() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 9.3-1 の証明のロジックを説明する。
+                            Theorem 9.2-2 の証明のロジックを説明する。
                         </p>
                         <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
                             <li>可積分性を示すには、<InlineMath math="U - L" /> を任意に小さくできる分割を見つければよい。</li>
@@ -122,7 +122,7 @@ export default function Exercises2_3_Chapter9() {
 
                 <ExerciseProblem chapterId="9" number={7}>
                     <p>
-                        積分の線形性（ Proposition 9.4-1 ）を用いて、次の値を求めよ。ただし <InlineMath math="f, g" /> は可積分とする。
+                        積分の線形性（ Proposition 9.3-1 ）を用いて、次の値を求めよ。ただし <InlineMath math="f, g" /> は可積分とする。
                         <BlockMath math="\int_1^3 \{2f(x) - 3g(x)\} dx \\ \left( \text{ただし } \int_1^3 f(x) dx = 5, \ \int_1^3 g(x) dx = 2 \right)" />
                     </p>
                     <ExerciseSolution>
@@ -143,7 +143,7 @@ export default function Exercises2_3_Chapter9() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 9.3-2 の証明を等分割を用いて構成する。
+                            Theorem 9.2-3 の証明を等分割を用いて構成する。
                             <InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の単調増加関数とする。
                         </p>
                         <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">

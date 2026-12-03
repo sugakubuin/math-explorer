@@ -9,7 +9,7 @@ export default function Exercises2_3_Chapter10() {
 
                 <ExerciseProblem chapterId="10" number={1}>
                     <p>
-                        <b>微積分学の第1基本定理</b>（ Theorem 10.1-1 ）の定義を記せ。特に、積分変数の上限を動かした関数 <InlineMath math="\Phi(x) = \int_a^x f(t) dt" /> の微分について述べよ。
+                        <b>微積分学の第1基本定理</b>（ Theorem 9.4-1 ）の定義を記せ。特に、積分変数の上限を動かした関数 <InlineMath math="\Phi(x) = \int_a^x f(t) dt" /> の微分について述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -23,7 +23,7 @@ export default function Exercises2_3_Chapter10() {
 
                 <ExerciseProblem chapterId="10" number={2}>
                     <p>
-                        <b>微積分学の第2基本定理</b>（ Theorem 10.1-2 / ニュートン・ライプニッツの公式）の主張を記せ。この定理により、定積分の計算がどのような操作に置き換わるか説明せよ。
+                        <b>微積分学の第2基本定理</b>（ Theorem 9.4-2 / ニュートン・ライプニッツの公式）の主張を記せ。この定理により、定積分の計算がどのような操作に置き換わるか説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -38,7 +38,7 @@ export default function Exercises2_3_Chapter10() {
 
                 <ExerciseProblem chapterId="10" number={3}>
                     <p>
-                        <b>広義積分</b>（ Definition 10.3-1 ）の定義を、無限区間 <InlineMath math="[a, \infty)" /> の場合と、端点 <InlineMath math="b" /> で発散する非有界関数の場合に分けて記せ。
+                        <b>広義積分</b>（ Definition 10.1-1 および Definition 10.2-1 ）の定義を、無限区間 <InlineMath math="[a, \infty)" /> の場合と、端点 <InlineMath math="b" /> で発散する非有界関数の場合に分けて記せ。
                     </p>
                     <ExerciseSolution>
                         <ul className="list-disc list-inside space-y-4 text-slate-700 dark:text-slate-300">
@@ -109,7 +109,7 @@ export default function Exercises2_3_Chapter10() {
 
                 <ExerciseProblem chapterId="10" number={7}>
                     <p>
-                        比較判定法（ Proposition 10.4-1 ）を用いて、広義積分 <InlineMath math="\int_1^\infty e^{-x^2} dx" /> が収束することを示せ（値は求めなくてよい）。
+                        比較判定法（ Theorem 10.3-1 ）を用いて、広義積分 <InlineMath math="\int_1^\infty e^{-x^2} dx" /> が収束することを示せ（値は求めなくてよい）。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -138,7 +138,7 @@ export default function Exercises2_3_Chapter10() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 10.1-2 の証明に準拠する。
+                            Theorem 9.4-2 の証明に準拠する。
                         </p>
                         <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
                             <li><InlineMath math="\Phi(x) = \int_a^x f(t) dt" /> と置くと、第1基本定理より <InlineMath math="\Phi'(x) = f(x)" /> である。</li>

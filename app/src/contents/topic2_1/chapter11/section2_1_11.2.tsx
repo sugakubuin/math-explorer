@@ -7,7 +7,7 @@ export default function SymmetricMatrixEigenvectors() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 前節で、「実対称行列の固有値はすべて実数になる」ことが分かりました。<br />
-                これはスペクトル定理への第一歩です。第二歩にして最大の鍵となるのが、<strong>「実対称行列が持つ固有ベクトルの幾何学的な位置関係」</strong>に関する驚くべき性質です。
+                これはスペクトル定理への第一歩です。第二歩にして最大の鍵となるのが、<strong>「実対称行列が持つ固有ベクトルの幾何学的な位置関係」</strong>に関する性質です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,7 +16,7 @@ export default function SymmetricMatrixEigenvectors() {
 
             <p>
                 一般の行列では、異なる固有値に対応する固有ベクトルは「線形独立」であることしか保証されません（Chapter 6 で学習）。つまり、斜めに交わっている可能性があります。<br />
-                しかし、行列が対称であるという完璧にバランスの取れた構造を持つとき、その固有ベクトルたちは空間の中で<strong>互いに垂直（直交）</strong>に交わることが保証されます。
+                しかし、行列が対称であるという条件を満たすとき、その固有ベクトルたちは空間の中で<strong>互いに垂直（直交）</strong>に交わることが保証されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 11.2-1 （実対称行列の固有ベクトルの直交性）">
@@ -27,9 +27,14 @@ export default function SymmetricMatrixEigenvectors() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                固有値の実数性に続いて、固有ベクトルの直交性を示します。自己随伴性から得られる等式を使います。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
                 <p>
-                    この証明は、自己随伴作用素の性質（<InlineMath math="\langle A\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}, A\boldsymbol{y} \rangle" />）を最も美しく利用する典型例です。
+                    この証明は、自己随伴作用素の性質（<InlineMath math="\langle A\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}, A\boldsymbol{y} \rangle" />）を利用する典型例である。
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-4">
                     <li>
@@ -73,6 +78,52 @@ export default function SymmetricMatrixEigenvectors() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                固有ベクトルが実際に直交する様子を、具体例で確認しましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 11.2-1 （2次の例）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> の固有ベクトル <InlineMath math="(1,1)^T" />（固有値 <InlineMath math="3" />）と <InlineMath math="(1,-1)^T" />（固有値 <InlineMath math="1" />）の内積は <InlineMath math="1\cdot 1+1\cdot(-1)=0" /> であり、直交する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.2-2 （3次の例）">
+                <p><InlineMath math="A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}" /> の固有ベクトルは、固有値 <InlineMath math="2" /> に対し <InlineMath math="(1,0,-1)^T" />、固有値 <InlineMath math="2+\sqrt{2}" /> に対し <InlineMath math="(1,-\sqrt{2},1)^T" />、固有値 <InlineMath math="2-\sqrt{2}" /> に対し <InlineMath math="(1,\sqrt{2},1)^T" /> である（たとえば <InlineMath math="A(1,-\sqrt{2},1)^T=(2+\sqrt{2},\,-2\sqrt{2}-2,\,2+\sqrt{2})^T" /> は <InlineMath math="(2+\sqrt{2})(1,-\sqrt{2},1)^T" /> に等しい）。内積は <InlineMath math="(1,0,-1)\cdot(1,-\sqrt{2},1)=0" />、<InlineMath math="(1,0,-1)\cdot(1,\sqrt{2},1)=0" />、<InlineMath math="(1,-\sqrt{2},1)\cdot(1,\sqrt{2},1)=1-2+1=0" /> となり、互いに直交する。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">重複固有値の場合</h2>
+
+            <ContentBox type="proposition" title="Proposition 11.2-1 （重複固有値と固有空間）">
+                <p>実対称行列の異なる固有空間は互いに直交し、各固有空間にはグラム・シュミットの直交化によって正規直交基底をとれる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                固有値が重複する場合には、固有空間の中でグラム・シュミットの直交化を行うことで、直交する基底が得られます。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>異なる固有値 <InlineMath math="\lambda\neq\mu" /> の固有空間から <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> をとると、Theorem 11.2-1 により <InlineMath math="\boldsymbol{x}\perp\boldsymbol{y}" /> である。各固有空間は部分空間であるから基底をもち、これにグラム・シュミットの直交化定理（Theorem 9.2-1）を適用して同じ固有空間の中の正規直交基底が得られる。直交化で作られるベクトルは元の基底の線形結合であるから、同じ固有空間に属する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                重複固有値をもつ対称行列で確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 11.2-3 （重複固有値をもつ例）">
+                <p><InlineMath math="A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}" /> では <InlineMath math="W(2)=\mathrm{Span}\{(1,1,1)\}" />、<InlineMath math="W(-1)=\{x+y+z=0\}" /> であり、<InlineMath math="(1,1,1)" /> は平面 <InlineMath math="x+y+z=0" /> のすべてのベクトルと内積が <InlineMath math="0" /> なので、2つの固有空間は直交する。<InlineMath math="W(-1)" /> の基底 <InlineMath math="(1,-1,0)" />、<InlineMath math="(0,1,-1)" /> を Example 9.3-3 と同様に直交化すると、正規直交基底 <InlineMath math="(1,-1,0)/\sqrt{2}" />、<InlineMath math="(1,1,-2)/\sqrt{6}" /> が得られる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                重複する固有値の場合について、補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="重複する固有値の場合は？">
                 <p>
                     この定理は「異なる固有値」に対する固有ベクトルが直交することを示しています。<br />
@@ -89,7 +140,7 @@ export default function SymmetricMatrixEigenvectors() {
             <ContentBox type="note" title="§11.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>実対称行列の、相異なる固有値に対応する固有ベクトルは必ず互いに<strong>直交</strong>する（Theorem 11.2-1）。</li>
-                    <li>この証明は、内積の対極に作用素を移動させても変化しない（<InlineMath math="A^T = A" />）という、自己随伴作用素の究極の特性を利用して鮮やかに行われる。</li>
+                    <li>この証明は、内積の反対側へ作用素を移しても変化しない（<InlineMath math="A^T = A" />）という、自己随伴作用素の特性を利用して行われる。</li>
                     <li>固有値が重複している場合でも、グラム・シュミットの直交化法を併用することで、空間全体の完全な「直交する固有ベクトル群」を構築できる。これが次節の「直交対角化（スペクトル定理）」への直接の準備となる。</li>
                 </ul>
             </ContentBox>

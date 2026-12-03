@@ -120,7 +120,7 @@ export default function Exercises2_3_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={7}>
                     <p>
-                        交代調和級数 <InlineMath math="\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \dots" /> が収束することを、ライプニッツの定理（Theorem 3.5-3）を用いて示せ。
+                        交代調和級数 <InlineMath math="\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \dots" /> が収束することを、ライプニッツの定理（Theorem 3.5-4）を用いて示せ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -207,7 +207,7 @@ export default function Exercises2_3_Chapter3() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 3.5-4 の証明の Step 1 に基づき説明する。
+                            Theorem 3.5-5 の証明の Step 1 に基づき説明する。
                         </p>
                         <p className="mt-2">
                             級数 <InlineMath math="\sum a_n" /> を正の項 <InlineMath math="p_n" /> と負の項 <InlineMath math="-q_n" /> （<InlineMath math="q_n > 0" />）に分ける。

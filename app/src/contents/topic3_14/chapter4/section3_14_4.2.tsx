@@ -2,100 +2,66 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function HilbertStyleAxiomaticSystem() {
+export default function ShapeOperatorAndPrincipalCurvatures() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                自然演繹は人間にとって直感的ですが、証明図が「木構造」になるため、メタ定理（システム全体の性質を証明すること）を数学的帰納法で証明する際には扱いが少し面倒になります。そこで、証明が単純な「1列のリスト」になるヒルベルト流の公理体系を述語論理に拡張します。
+                曲面がどのように曲がっているかを調べるには、「法ベクトルがどのように傾いていくか」を見るのが自然です。この法ベクトルの変化率を表す線形写像を「形状作用素」と呼びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">述語論理のヒルベルト流公理体系</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">形状作用素の定義</h2>
 
             <p className="leading-relaxed">
-                Chapter 1 で導入した命題論理の公理スキーマに、量化子に関するものを追加します。
+                法ベクトル <InlineMath math="\mathbf{N}" /> は長さ 1 のベクトルなので、その微分 <InlineMath math="d\mathbf{N}" /> は <InlineMath math="\mathbf{N}" /> 自身に直交します。つまり、<InlineMath math="d\mathbf{N}" /> は接平面 <InlineMath math="T_p S" /> の中に収まるベクトルになります。
             </p>
 
             <ContentBox
-                type="axiom"
-                title="Axiom 4.2-1 (述語論理のヒルベルト流公理体系)"
+                type="definition"
+                title="Definition 4.2-1 (形状作用素 / ワインガルテン写像)"
             >
                 <p>
-                    述語論理の<strong>ヒルベルト流公理体系（Hilbert-style deductive system）</strong>は、命題論理の公理スキーマ (H1)〜(H3) に加えて、以下の量化子に関する公理スキーマを持つ体系である。
-                </p>
-                <ol className="list-none space-y-4 mt-2 pl-4">
-                    <li>
-                        <strong>(H4) 全称例化の公理：</strong><br/>
-                        <InlineMath math="\forall x\,\varphi \to \varphi[t/x]" /> <br/>
-                        <span className="text-sm text-gray-500">（ただし、項 <InlineMath math="t" /> は <InlineMath math="\varphi" /> において <InlineMath math="x" /> に対して自由でなければならない）</span>
-                    </li>
-                    <li>
-                        <strong>(H5) 量化子の分配公理：</strong><br/>
-                        <InlineMath math="\forall x\,(\varphi \to \psi) \to (\varphi \to \forall x\,\psi)" /> <br/>
-                        <span className="text-sm text-gray-500">（ただし、変数 <InlineMath math="x" /> は <InlineMath math="\varphi" /> の自由変数であってはならない：<InlineMath math="x \notin \mathrm{FV}(\varphi)" />）</span>
-                    </li>
-                </ol>
-                <p>
-                    <strong>推論規則：</strong>
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><strong>モーダスポネンス（MP）：</strong> <InlineMath math="\varphi" /> と <InlineMath math="\varphi \to \psi" /> から <InlineMath math="\psi" /> を導く。</li>
-                    <li><strong>一般化規則（Generalization, Gen）：</strong> <InlineMath math="\varphi" /> から <InlineMath math="\forall x\,\varphi" /> を導く。</li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 4.2-1 (ヒルベルト流での全称例化の証明)"
-            >
-                <p>
-                    前節の自然演繹の例で扱った <InlineMath math="\vdash \forall x\,P(x) \to P(c)" /> の証明を考える。
+                    接平面 <InlineMath math="T_p S" /> から接平面 <InlineMath math="T_p S" /> 自身への線形写像 <InlineMath math="S_p : T_p S \to T_p S" /> を、単位法ベクトル <InlineMath math="\mathbf{N}" /> の微分の符号を反転させたものとして定義する。
+                    <BlockMath math="S_p(v) = -d\mathbf{N}_p(v)" />
                 </p>
                 <p>
-                    ヒルベルト流では、これは単に公理スキーマ (H4) において <InlineMath math="\varphi" /> を <InlineMath math="P(x)" />、項 <InlineMath math="t" /> を定数 <InlineMath math="c" /> とした<strong>公理そのもの</strong>である。
-                </p>
-                <p>
-                    したがって、証明は単に1行
-                    <BlockMath math="\forall x\,P(x) \to P(c)" />
-                    を書くだけで完了する。
-                    自然演繹のように仮定を立てて除去・導入を行ったりする手間はない。ヒルベルト流は「推論の複雑さ」を「公理の複雑さ」に押し込めている体系だと言える。
+                    これを<strong>形状作用素（shape operator）</strong>またはワインガルテン写像（Weingarten map）という。
+                    基底ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> に対する作用は、単に偏微分の符号反転である。
+                    <BlockMath math="S_p(\mathbf{x}_u) = -\mathbf{N}_u, \quad S_p(\mathbf{x}_v) = -\mathbf{N}_v" />
                 </p>
             </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">自然演繹とヒルベルト流の同値性</h2>
 
             <p className="leading-relaxed">
-                見た目も使い勝手も全く異なる2つの体系ですが、論理的な証明能力（何が証明できるか）は完全に等しいことが示されます。
+                なぜマイナスをつけるかというと、球面のように「手前に丸く膨らんでいる」自然な曲面の場合に、曲率が「正」の値として出てくるように調整するためです。
             </p>
 
             <ContentBox
-                type="theorem"
-                title="Theorem 4.2-1 (証明体系の同値性)"
+                type="proposition"
+                title="Proposition 4.2-1 (形状作用素は自己共役)"
             >
                 <p>
-                    仮定の集合 <InlineMath math="\Gamma" /> と論理式 <InlineMath math="\varphi" /> について、自然演繹で証明可能であること（<InlineMath math="\vdash_{\mathrm{ND}}" />）と、ヒルベルト流で証明可能であること（<InlineMath math="\vdash_{\mathrm{H}}" />）は同値である。
-                    <BlockMath math="\Gamma \vdash_{\mathrm{ND}} \varphi \iff \Gamma \vdash_{\mathrm{H}} \varphi" />
+                    形状作用素 <InlineMath math="-d\mathbf{N}" /> は、第一基本形式（接平面上の内積）に関して<strong>自己共役（self-adjoint）</strong>な線形写像である。すなわち、任意の接ベクトル <InlineMath math="v, w \in T_p S" /> に対して次が成り立つ。
+                    <BlockMath math="\langle -d\mathbf{N}(v), w \rangle = \langle v, -d\mathbf{N}(w) \rangle" />
+                </p>
+                <p>
+                    これは、偏微分の順序交換の可能性（<InlineMath math="\mathbf{x}_{uv} = \mathbf{x}_{vu}" />）に由来する第二基本形式の対称性から従う。
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="proof"
-                title="Proof (概略)"
+                title="Proof"
             >
                 <p>
-                    両方向の帰納的な変換によって証明する。
+                    線形性より、基底ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> について等式が成り立つことを示せば十分である。
                 </p>
                 <p>
-                    <strong><InlineMath math="\Rightarrow" />（自然演繹の証明木をヒルベルト流の証明列に変換）：</strong><br/>
-                    自然演繹の各推論規則が、ヒルベルト流において有限の証明列でシミュレートできることを示す。例えば、ND の <InlineMath math="\to" />-導入規則（仮定の解放）は、ヒルベルト流における<strong>演繹定理（Deduction Theorem）</strong>「<InlineMath math="\Gamma \cup \{\varphi\} \vdash \psi \implies \Gamma \vdash \varphi \to \psi" />」によって正当化される。
+                    前節の Proposition 4.1-1 で導いた第二基本形式の係数の公式を用いる。
+                    <BlockMath math="\langle -d\mathbf{N}(\mathbf{x}_u), \mathbf{x}_v \rangle = \langle -\mathbf{N}_u, \mathbf{x}_v \rangle = -\mathbf{N}_u \cdot \mathbf{x}_v = f" />
+                    <BlockMath math="\langle \mathbf{x}_u, -d\mathbf{N}(\mathbf{x}_v) \rangle = \langle \mathbf{x}_u, -\mathbf{N}_v \rangle = -\mathbf{x}_u \cdot \mathbf{N}_v = f" />
                 </p>
                 <p>
-                    <strong><InlineMath math="\Leftarrow" />（ヒルベルト流の証明列を自然演繹の証明木に変換）：</strong><br/>
-                    ヒルベルト流の各公理スキーマ (H1)〜(H5) が自然演繹で証明可能（証明木を持つ）であることを示す（Example 4.1-2 で (H4) を示したように）。推論規則 MP と Gen についても、自然演繹の <InlineMath math="\to" />-除去と <InlineMath math="\forall" />-導入でそのままシミュレートできる。
-                </p>
-                <p>
-                    これにより、一方で作られた証明は他方の形式へと完全に機械的翻訳が可能であることがわかる。
+                    両辺ともに同じ値 <InlineMath math="f" />（<InlineMath math="= \mathbf{x}_{uv} \cdot \mathbf{N} = \mathbf{x}_{vu} \cdot \mathbf{N}" />）になるため、自己共役であることが示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -103,27 +69,116 @@ export default function HilbertStyleAxiomaticSystem() {
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="証明体系の使い分け"
+                type="example"
+                title="Example 4.2-1 (球面の形状作用素)"
             >
-                <ul className="list-disc list-inside mt-2 space-y-2">
-                    <li>
-                        <strong>ヒルベルト流：</strong> 公理の数は無限（スキーマ）だが、規則は MP だけであり証明が単純なリストになる。そのため「証明全体の性質（健全性や完全性など）」を数学的帰納法で証明するのに極めて適している。
-                    </li>
-                    <li>
-                        <strong>自然演繹：</strong> 規則は多いが、人間の直感に近く実際に特定の定理を証明しやすい。「カット除去定理」や「正規化」といった証明自体の構造を分析する証明論的な研究に向いている。
-                    </li>
-                </ul>
                 <p>
-                    数学基礎論では、目的（メタ定理の証明か、具体的な演繹か）に応じてこれらを使い分けます。
+                    半径 <InlineMath math="r" /> の球面 <InlineMath math="S^2(r)" /> の場合、内向き単位法ベクトルは位置ベクトルを用いて <InlineMath math="\mathbf{N} = -\frac{1}{r}\mathbf{x}" /> と書ける。
+                </p>
+                <p>
+                    これを偏微分すると、<InlineMath math="\mathbf{N}_u = -\frac{1}{r}\mathbf{x}_u" />、<InlineMath math="\mathbf{N}_v = -\frac{1}{r}\mathbf{x}_v" /> となる。したがって形状作用素の作用は、
+                    <BlockMath math="-d\mathbf{N}(\mathbf{x}_u) = -\left(-\frac{1}{r}\mathbf{x}_u\right) = \frac{1}{r}\mathbf{x}_u" />
+                    <BlockMath math="-d\mathbf{N}(\mathbf{x}_v) = -\left(-\frac{1}{r}\mathbf{x}_v\right) = \frac{1}{r}\mathbf{x}_v" />
+                </p>
+                <p>
+                    つまり、接平面のどの方向のベクトルを入力しても、出力はその <InlineMath math="1/r" /> 倍のベクトルになる。形状作用素は単なる「<InlineMath math="1/r" /> 倍の恒等写像（スカラー行列）」である。このような、すべての方向で曲がり具合が等しい点を<strong>臍点（umbilic point）</strong>と呼ぶ。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">主曲率と主方向</h2>
+
+            <p className="leading-relaxed">
+                線形代数で学んだように、実対称行列（自己共役作用素）は必ず実数の固有値を持ち、その固有ベクトルは互いに直交します。この性質を形状作用素に適用します。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 4.2-2 (主曲率と主方向)"
+            >
+                <p>
+                    形状作用素 <InlineMath math="-d\mathbf{N}_p" /> の2つの実数固有値を <InlineMath math="\kappa_1, \kappa_2" />（<InlineMath math="\kappa_1 \leq \kappa_2" />）とし、これらをその点における<strong>主曲率（principal curvatures）</strong>という。
+                </p>
+                <p>
+                    また、各固有値に対応する固有ベクトル（接ベクトル）の方向を<strong>主方向（principal directions）</strong>という。自己共役性から、<InlineMath math="\kappa_1 \neq \kappa_2" /> のとき、2つの主方向は互いに直交する。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                主曲率は、第一基本形式と第二基本形式の係数を用いて、具体的に固有方程式を解くことで計算できます。
+            </p>
+
+            <ContentBox
+                type="theorem"
+                title="Theorem 4.2-1 (主曲率の計算)"
+            >
+                <p>
+                    主曲率 <InlineMath math="\kappa_1, \kappa_2" /> は、次の <InlineMath math="\kappa" /> に関する2次方程式（固有方程式）の2つの根として求められる。
+                    <BlockMath math="\det \begin{pmatrix} e - \kappa E & f - \kappa F \\ f - \kappa F & g - \kappa G \end{pmatrix} = 0" />
+                </p>
+                <p>
+                    根と係数の関係より、主曲率の和と積は次のようになる。
+                    <BlockMath math="\kappa_1 + \kappa_2 = \frac{eG - 2fF + gE}{EG - F^2}" />
+                    <BlockMath math="\kappa_1 \kappa_2 = \frac{eg - f^2}{EG - F^2}" />
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    形状作用素の表現行列を求める。関係式 <InlineMath math="-d\mathbf{N}(\mathbf{x}_u) = -\mathbf{N}_u" /> などを、基底 <InlineMath math="\{\mathbf{x}_u, \mathbf{x}_v\}" /> の線形結合で表したときの係数行列を <InlineMath math="A" /> とすると、ワインガルテンの公式と呼ばれる行列方程式が得られる（詳細は割愛するが、内積の行列表現を用いる）。
+                    結果として、形状作用素の行列 <InlineMath math="A" /> は、第一基本形式の行列 <InlineMath math="\mathcal{I}" /> と第二基本形式の行列 <InlineMath math="\mathcal{I\!I}" /> を用いて <InlineMath math="A = \mathcal{I}^{-1} \mathcal{I\!I}" /> と書ける。
+                </p>
+                <p>
+                    固有方程式は <InlineMath math="\det(A - \kappa I) = 0" /> である。両辺に <InlineMath math="\det(\mathcal{I})" /> を掛けると、
+                    <BlockMath math="\det(\mathcal{I}) \det(\mathcal{I}^{-1} \mathcal{I\!I} - \kappa I) = \det(\mathcal{I\!I} - \kappa \mathcal{I}) = 0" />
+                    となる。行列の中身を書き下すと、定理の行列式が得られる。
+                </p>
+                <p>
+                    行列式を展開すると、
+                    <BlockMath math="(e - \kappa E)(g - \kappa G) - (f - \kappa F)^2 = 0" />
+                    <BlockMath math="(EG - F^2)\kappa^2 - (eG + gE - 2fF)\kappa + (eg - f^2) = 0" />
+                    となる。2次方程式の根と係数の関係から、直ちに定理の和と積の公式が得られる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 4.2-2 (円柱の主曲率)"
+            >
+                <p>
+                    半径 1 の円柱面 <InlineMath math="\mathbf{x}(u,v) = (\cos u, \sin u, v)" /> について考える。
+                    第一基本形式の係数は <InlineMath math="E=1, F=0, G=1" /> であった。
+                </p>
+                <p>
+                    第二基本形式の係数を求める。<InlineMath math="\mathbf{x}_u = (-\sin u, \cos u, 0)" />、<InlineMath math="\mathbf{x}_v = (0, 0, 1)" />。
+                    外積を計算すると <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v = (\cos u, \sin u, 0)" />。ノルムは 1 なので、法ベクトルは <InlineMath math="\mathbf{N} = (\cos u, \sin u, 0)" />。
+                </p>
+                <p>
+                    2階微分は <InlineMath math="\mathbf{x}_{uu} = (-\cos u, -\sin u, 0)" />、<InlineMath math="\mathbf{x}_{uv} = (0,0,0)" />、<InlineMath math="\mathbf{x}_{vv} = (0,0,0)" />。<br />
+                    内積をとると、<InlineMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N} = -1" />、<InlineMath math="f = 0" />、<InlineMath math="g = 0" />。
+                    （注：ここでは法ベクトルが外向きになったため <InlineMath math="e=-1" /> となった。内向きに法線をとれば <InlineMath math="e=1" /> となる。ここでは曲率の絶対値に注目する。）
+                </p>
+                <p>
+                    固有方程式を立てると、<InlineMath math="E=1, F=0, G=1" /> より、
+                    <BlockMath math="\det \begin{pmatrix} -1 - \kappa & 0 \\ 0 & 0 - \kappa \end{pmatrix} = (-1-\kappa)(-\kappa) = 0" />
+                    となる。したがって、固有値（主曲率）は <InlineMath math="\kappa_1 = -1" />（または 1）と <InlineMath math="\kappa_2 = 0" /> である。
+                </p>
+                <p>
+                    これは、円柱が「周方向には半径 1 の円として曲がっているが、高さ方向（軸方向）には直線であり全く曲がっていない」という事実を正確に表している。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>述語論理の<strong>ヒルベルト流公理体系</strong>は、命題論理の公理に量化子の公理 (H4, H5) を加えたものである。</li>
-                    <li>直感的な「自然演繹」と形式的な「ヒルベルト流」は、<strong>証明能力において完全に同値</strong>である。</li>
-                    <li>ヒルベルト流はメタ定理の証明に、自然演繹は実際の証明構成や証明構造の分析に有利という特徴がある。</li>
+                    <li>法ベクトルの微分の符号を反転させた自己共役な線形写像を形状作用素と呼ぶ。</li>
+                    <li>形状作用素の2つの固有値を主曲率といい、対応する固有ベクトル方向（主方向）は互いに直交する。</li>
+                    <li>主曲率は第一・第二基本形式の係数からなる固有方程式を解くことで計算できる。</li>
                 </ul>
             </ContentBox>
         </section>

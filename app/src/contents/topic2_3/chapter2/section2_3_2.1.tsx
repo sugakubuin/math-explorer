@@ -41,6 +41,10 @@ export default function Section2_3_2_1() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.1-1 (有界性の確認)">
+                <p><InlineMath math="[0, 1)" /> は <InlineMath math="1" /> を上界、<InlineMath math="0" /> を下界にもつので有界である。<InlineMath math="(0, \infty)" /> は、<InlineMath math="M" /> を上界とすると <InlineMath math="M + 1" /> もこの集合の元であり <InlineMath math="M + 1 > M" /> となって矛盾するので、上に有界でない。また、<InlineMath math="A = \{1/n \mid n \in \mathbb{N}\}" /> は、すべての <InlineMath math="n" /> について <InlineMath math="0 < 1/n \le 1" /> であるから有界である。</p>
+            </ContentBox>
+
             <p>
                 「上界」や「下界」は、その集合自身に含まれている必要はありません。例えば、開区間 <InlineMath math="A = (0, 1)" /> の上界は <InlineMath math="1, 1.5, 2, 100" /> など無数に存在します。
                 ここで重要なのは、無数にある上界の中で<strong>「最も『集合 <InlineMath math="A" /> ギリギリ』の壁はどこか？」</strong>という考え方です。
@@ -80,18 +84,41 @@ export default function Section2_3_2_1() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="上限の特徴づけにおける「ε-論法」">
-                <p>
-                    上限が「上界の中で最小」であるということは、次のような「<InlineMath math="\varepsilon" /> を使った定義」に言い換えることができます。解析学の証明では、元々の定義よりもこちらの表現が圧倒的によく使われます。
-                </p>
-                <p className="mt-2 text-blue-800 dark:text-blue-300 font-semibold bg-blue-50 dark:bg-slate-800/50 p-2 rounded">
-                    <InlineMath math="s = \sup A" /> であるための必要十分条件：
-                    <br />(i) 任意の <InlineMath math="x \in A" /> について <InlineMath math="x \le s" />（<InlineMath math="s" /> は上界）
-                    <br />(ii) 任意の <InlineMath math="\varepsilon > 0" /> について、ある <InlineMath math="x \in A" /> が存在して <InlineMath math="s - \varepsilon < x" /> が成り立つ。
-                </p>
-                <p className="mt-2">
-                    (ii) の意味するところは非常に直感的です。「<InlineMath math="s" /> はギリギリの壁だから、壁を内側へほんの少し（<InlineMath math="\varepsilon" /> だけ）でも後退させると、もはや壁の役目を果たせず、中身の要素 <InlineMath math="x" /> がはみ出してしまう」ということです。
-                </p>
+            <ContentBox type="example" title="Example 2.1-2 (上限・下限の計算)">
+                <p><InlineMath math="A = [0, 1)" /> の上限は <InlineMath math="1" /> である。実際、<InlineMath math="1" /> は上界であり、<InlineMath math="M < 1" /> を上界とすると、<InlineMath math="M < 0" /> なら <InlineMath math="0 \in A" />、<InlineMath math="M \ge 0" /> なら <InlineMath math="(M + 1)/2 \in A" /> が <InlineMath math="M" /> より大きいので、<InlineMath math="M" /> は上界にならない。よって <InlineMath math="1" /> が最小の上界であり、<InlineMath math="1 \notin A" /> であるから <InlineMath math="A" /> に最大元は存在しない。また、<InlineMath math="\{1/n\}" /> の下限は <InlineMath math="0" /> である。<InlineMath math="0" /> は下界であり、<InlineMath math="L > 0" /> が下界であるとすると、アルキメデスの原理（Theorem 2.4-1）により <InlineMath math="1/n < L" /> となる <InlineMath math="n" /> があって矛盾するので、<InlineMath math="0" /> が最大の下界である。</p>
+            </ContentBox>
+
+            <p>
+                上限を理解して使うためには、「最小の上界」という定義を、<InlineMath math="\varepsilon" /> を用いた不等式に言い換えるのが有効です。解析学の証明では、元の定義よりもこちらの表現のほうが圧倒的によく使われます。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 2.1-1 (上限の <InlineMath math="\varepsilon" /> による特徴づけ)</span>}>
+                <p><InlineMath math="A" /> を空でない実数の集合とし、<InlineMath math="s" /> を実数とする。<InlineMath math="s = \sup A" /> であるための必要十分条件は、次の2つがともに成り立つことである。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li>(i) 任意の <InlineMath math="x \in A" /> について <InlineMath math="x \le s" />。</li>
+                    <li>(ii) 任意の <InlineMath math="\varepsilon > 0" /> について、ある <InlineMath math="x \in A" /> が存在して <InlineMath math="s - \varepsilon < x" />。</li>
+                </ul>
+                <p className="mt-2">下限についても同様に、<InlineMath math="i = \inf A" /> であることは、<InlineMath math="i" /> が下界であり、任意の <InlineMath math="\varepsilon > 0" /> についてある <InlineMath math="x \in A" /> が存在して <InlineMath math="x < i + \varepsilon" /> となることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="s = \sup A" /> とする。</p>
+                <p className="mt-2">(i) は上界の条件である。任意の <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="s - \varepsilon < s" /> であり <InlineMath math="s" /> は最小の上界であるから、<InlineMath math="s - \varepsilon" /> は上界でない。よって <InlineMath math="s - \varepsilon < x" /> となる <InlineMath math="x \in A" /> が存在し、</p>
+                <p className="mt-2">(ii) が成り立つ。</p>
+                <p className="mt-2">逆に</p>
+                <p className="mt-2">(i)、</p>
+                <p className="mt-2">(ii) が成り立つとする。</p>
+                <p className="mt-2">(i) より <InlineMath math="s" /> は上界である。<InlineMath math="s" /> より小さい上界 <InlineMath math="M" /> があるとして <InlineMath math="\varepsilon = s - M > 0" /> をとると、</p>
+                <p className="mt-2">(ii) より <InlineMath math="x > s - \varepsilon = M" /> となる <InlineMath math="x \in A" /> があり、<InlineMath math="M" /> が上界であることに反する。よって <InlineMath math="s" /> は最小の上界、すなわち <InlineMath math="s = \sup A" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 2.1-3 (<InlineMath math="\varepsilon" /> による特徴づけの利用)</span>}>
+                <p><InlineMath math="A = \{ n/(n+1) \mid n \in \mathbb{N} \}" /> の上限が <InlineMath math="1" /> であることを確かめる。</p>
+                <p className="mt-2">(i) すべての <InlineMath math="n" /> について <InlineMath math="n/(n+1) < 1" /> である。</p>
+                <p className="mt-2">(ii) 任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="1 - n/(n+1) = 1/(n+1) < \varepsilon" /> となる <InlineMath math="n" /> をアルキメデスの原理（Theorem 2.4-1）により選べば、<InlineMath math="1 - \varepsilon < n/(n+1)" /> となる。よって Proposition 2.1-1 により <InlineMath math="\sup A = 1" /> である。</p>
             </ContentBox>
 
             <p>
@@ -106,13 +133,13 @@ export default function Section2_3_2_1() {
                 上限や下限と呼ばれる実数がもし存在するならば、それはただ1つしか存在しないことを確認しておきましょう。これは「最小（最大）のもの」という定義から容易に導かれます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.1-1 (上限・下限の一意性)">
+            <ContentBox type="proposition" title="Proposition 2.1-2 (上限・下限の一意性)">
                 <p>
                     集合 <InlineMath math="A \subseteq \mathbb{R}" /> に上限（または下限）が存在するならば、それは一意に定まる。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [上限の一意性]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     <InlineMath math="s_1" /> と <InlineMath math="s_2" /> をともに集合 <InlineMath math="A" /> の上限だとする。
                 </p>
@@ -138,6 +165,33 @@ export default function Section2_3_2_1() {
                 この「最小の上界が必ず存在すること」を保証するのが、実数が実数たる所以である<strong>「上限公理」</strong>です。次節でこれを詳しく見ていきましょう。
             </p>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">上限の演算</h2>
+
+            <p>
+                上限と四則演算の関係を調べます。2つの集合の元どうしの和をとった集合の上限は、それぞれの上限の和になります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.1-3 (集合の和・定数倍と上限)">
+                <p>空でない実数の集合 <InlineMath math="A, B" /> がともに上限を持つとする。このとき、<InlineMath math="A + B = \{a + b \mid a \in A,\ b \in B\}" /> は上限を持ち、<InlineMath math="\sup(A + B) = \sup A + \sup B" /> である。また <InlineMath math="c > 0" /> に対して <InlineMath math="\sup(cA) = c\sup A" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="s = \sup A" />、<InlineMath math="t = \sup B" /> とおく。任意の <InlineMath math="a \in A" />、<InlineMath math="b \in B" /> について <InlineMath math="a + b \le s + t" /> であるから、<InlineMath math="s + t" /> は <InlineMath math="A + B" /> の上界である。任意の <InlineMath math="\varepsilon > 0" /> に対して、Proposition 2.1-1 により <InlineMath math="a > s - \varepsilon/2" />、<InlineMath math="b > t - \varepsilon/2" /> となる <InlineMath math="a \in A" />、<InlineMath math="b \in B" /> がとれ、<InlineMath math="a + b > s + t - \varepsilon" /> となる。よって再び Proposition 2.1-1 により <InlineMath math="\sup(A + B) = s + t" /> である。</p>
+                <p className="mt-2"><InlineMath math="cA" /> については、<InlineMath math="c\,s" /> が上界であることと、<InlineMath math="x > s - \varepsilon/c" /> をみたす <InlineMath math="x \in A" /> に対し <InlineMath math="cx > cs - \varepsilon" /> となることから、同様に <InlineMath math="\sup(cA) = cs" /> が従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-4 (和の上限)">
+                <p><InlineMath math="A = \{1 - 1/n\}" />、<InlineMath math="B = \{2 - 1/m\}" /> とすると、Example 2.1-3 と同様に <InlineMath math="\sup A = 1" />、<InlineMath math="\sup B = 2" /> である。したがって、Proposition 2.1-3 により <InlineMath math="\sup(A + B) = \sup\{3 - 1/n - 1/m\} = 3" /> となる。<InlineMath math="A + B" /> のどの元も <InlineMath math="3" /> より真に小さいので、この上限は最大元ではない。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="上限と最大値の違い">
+                <p>上限は、最大値が存在しない集合に対しても定まる点が重要です。たとえば開区間 <InlineMath math="(0, 1)" /> には最大値がありませんが、上限 <InlineMath math="1" /> をもちます。上限が集合に属するとき、それは最大値に一致します。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -145,6 +199,7 @@ export default function Section2_3_2_1() {
                     <li>上界のうちで最小のものを「上限（<InlineMath math="\sup" />）」、下界のうちで最大のものを「下限（<InlineMath math="\inf" />）」と呼ぶ。</li>
                     <li>上限 <InlineMath math="s = \sup A" /> は「<InlineMath math="\varepsilon" /> だけ内側に後退させると上限ではなくなり、集合の要素とぶつかってしまう」という性質で特徴づけられる。</li>
                     <li>上限や下限は、存在すればただ一つに定まる。</li>
+                    <li>上限は <InlineMath math="\varepsilon" /> を用いて特徴づけられ (Proposition 2.1-1)、和や定数倍と整合する (Proposition 2.1-3)。</li>
                 </ul>
             </ContentBox>
         </section>

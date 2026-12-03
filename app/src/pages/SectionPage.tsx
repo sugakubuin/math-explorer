@@ -10,6 +10,32 @@ import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
 // Dynamic Import Loading Strategy will handle routing components based on IDs.
 
+/** h2 の表示内容を、$...$ 付きの文字列に戻す。KaTeX の HTML を目次へコピーすると MathML 側の TeX がそのまま出ることがある。 */
+function headingToMathText(header: HTMLElement): string {
+    const parts: string[] = [];
+
+    const walk = (node: Node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            parts.push(node.textContent ?? '');
+            return;
+        }
+        if (!(node instanceof HTMLElement)) return;
+
+        if (node.classList.contains('katex')) {
+            const tex = node.querySelector('annotation')?.textContent?.trim();
+            if (tex) {
+                parts.push(`$${tex}$`);
+                return;
+            }
+        }
+
+        node.childNodes.forEach(walk);
+    };
+
+    walk(header);
+    return parts.join('').replace(/[ \t\n\r]+/g, ' ').trim();
+}
+
 export default function SectionPage() {
     const { topicId, chapterId, sectionId } = useParams();
 
@@ -49,7 +75,7 @@ export default function SectionPage() {
     }, [topic, chapter, section]);
 
     // Table of Contents Logic
-    const [toc, setToc] = React.useState<{ id: string; html: string }[]>([]);
+    const [toc, setToc] = React.useState<{ id: string; text: string }[]>([]);
     const contentRef = React.useRef<HTMLDivElement>(null);
     const hasScrolledToHash = React.useRef(false);
 
@@ -67,12 +93,12 @@ export default function SectionPage() {
                 }
                 return {
                     id: header.id,
-                    html: header.innerHTML || '',
+                    text: headingToMathText(header),
                 };
             });
 
             setToc(prev => {
-                if (prev.length === tocData.length && prev.every((item, i) => item.id === tocData[i].id && item.html === tocData[i].html)) {
+                if (prev.length === tocData.length && prev.every((item, i) => item.id === tocData[i].id && item.text === tocData[i].text)) {
                     return prev;
                 }
                 return tocData;
@@ -290,9 +316,10 @@ export default function SectionPage() {
                                             <button
                                                 key={item.id}
                                                 onClick={() => scrollToHeader(item.id)}
-                                                className="text-left text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors py-1 pl-3 border-l-2 border-transparent hover:border-primary"
-                                                dangerouslySetInnerHTML={{ __html: item.html }}
-                                            />
+                                                className="text-left text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors py-1 pl-3 border-l-2 border-transparent hover:border-primary [&_.katex]:text-[1.05em]"
+                                            >
+                                                <MathText text={item.text} />
+                                            </button>
                                         ))}
                                     </nav>
                                 </div>

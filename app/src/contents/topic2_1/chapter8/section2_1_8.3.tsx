@@ -25,52 +25,36 @@ export default function CauchySchwarzInequality() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                コーシー・シュワルツの不等式は、<InlineMath math="\boldsymbol{x}" /> から <InlineMath math="\boldsymbol{y}" /> 方向の成分を引いた残りのノルムが非負であることから導かれます。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
-                <p>
-                    実内積空間の場合の一般的な証明方法（判別式を用いる方法）を示す。<br />
-                    （複素内積空間の場合は、内積が実数になるように少し調整する必要があるが、本質的なアイディアは同じである。）
-                </p>
-                <p>
-                    まず、<InlineMath math="\boldsymbol{y} = \boldsymbol{0}" /> の場合は両辺が共に <InlineMath math="0" /> となり、不等式（等号）が自明に成立する。したがって、ここからは <InlineMath math="\boldsymbol{y} \neq \boldsymbol{0}" /> （すなわち <InlineMath math="\| \boldsymbol{y} \| > 0" />）とする。
-                </p>
-                <p>
-                    任意の実数パラメータ <InlineMath math="t \in \mathbb{R}" /> を導入し、新しいベクトル <InlineMath math="\boldsymbol{x} - t\boldsymbol{y}" /> を考える。<br />
-                    内積の正値性より、自分自身との内積（ノルムの2乗）は常に <InlineMath math="0" /> 以上である。
-                </p>
-                <BlockMath math="\langle \boldsymbol{x} - t\boldsymbol{y}, \boldsymbol{x} - t\boldsymbol{y} \rangle \geq 0" />
-                <p>
-                    内積の双線形性と対称性を用いて、左辺を展開する。
-                </p>
-                <BlockMath math="= \langle \boldsymbol{x}, \boldsymbol{x} \rangle - \langle \boldsymbol{x}, t\boldsymbol{y} \rangle - \langle t\boldsymbol{y}, \boldsymbol{x} \rangle + \langle t\boldsymbol{y}, t\boldsymbol{y} \rangle" />
-                <BlockMath math="= \| \boldsymbol{x} \|^2 - t\langle \boldsymbol{x}, \boldsymbol{y} \rangle - t\langle \boldsymbol{y}, \boldsymbol{x} \rangle + t^2\| \boldsymbol{y} \|^2" />
-                <BlockMath math="= \| \boldsymbol{x} \|^2 - 2t\langle \boldsymbol{x}, \boldsymbol{y} \rangle + t^2\| \boldsymbol{y} \|^2" />
-                <p>
-                    ゆえに、変数 <InlineMath math="t" /> についての2次不等式
-                </p>
-                <BlockMath math="\| \boldsymbol{y} \|^2 t^2 - 2\langle \boldsymbol{x}, \boldsymbol{y} \rangle t + \| \boldsymbol{x} \|^2 \geq 0" />
-                <p>
-                    が得られる。<br />
-                    この2次式が「すべての実数 <InlineMath math="t" />」に対して常に <InlineMath math="0" /> 以上となるためには、対応する2次方程式が異なる2つの実数解を持たないこと（重解か虚数解であること）、すなわち<strong>判別式 <InlineMath math="D \leq 0" /></strong> が必要十分条件である。<br />
-                    判別式をとると、
-                </p>
-                <BlockMath math="\frac{D}{4} = \langle \boldsymbol{x}, \boldsymbol{y} \rangle^2 - \| \boldsymbol{y} \|^2 \| \boldsymbol{x} \|^2 \leq 0" />
-                <p>
-                    これを移項すると、
-                </p>
-                <BlockMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle^2 \leq \| \boldsymbol{x} \|^2 \| \boldsymbol{y} \|^2" />
-                <p>
-                    両辺ともに非負なので、平方根をとることで定理の不等式が得られる。
-                </p>
-                <BlockMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" />
-                <p className="mt-4 font-bold">【等号成立条件について】</p>
-                <p>
-                    等号が成り立つのは判別式 <InlineMath math="D = 0" /> のとき、すなわち元の2次方程式がある実数の重解 <InlineMath math="t = t_0" /> を持つときに限る。<br />
-                    このとき <InlineMath math="\langle \boldsymbol{x} - t_0\boldsymbol{y}, \boldsymbol{x} - t_0\boldsymbol{y} \rangle = 0" /> となるが、正値性より自分自身との内積が <InlineMath math="0" /> なのはそのベクトル自身が零ベクトルであるときのみである。<br />
-                    よって <InlineMath math="\boldsymbol{x} - t_0\boldsymbol{y} = \boldsymbol{0} \iff \boldsymbol{x} = t_0\boldsymbol{y}" /> となり、「一方が他方のスカラー倍」であることが示された。
-                </p>
+                <p><InlineMath math="\boldsymbol{y}=\boldsymbol{0}" /> のときは両辺とも <InlineMath math="0" /> で等号が成り立ち、<InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> は線形従属である。以下 <InlineMath math="\boldsymbol{y}\neq\boldsymbol{0}" /> とし、<InlineMath math="a=\langle\boldsymbol{x},\boldsymbol{y}\rangle/\|\boldsymbol{y}\|^2" />、<InlineMath math="\boldsymbol{z}=\boldsymbol{x}-a\boldsymbol{y}" /> とおく。第1引数に関する線形性より <InlineMath math="\langle\boldsymbol{z},\boldsymbol{y}\rangle=\langle\boldsymbol{x},\boldsymbol{y}\rangle-a\|\boldsymbol{y}\|^2=0" /> であり、<InlineMath math="\langle\boldsymbol{y},\boldsymbol{z}\rangle=\overline{\langle\boldsymbol{z},\boldsymbol{y}\rangle}=0" /> でもある。したがって <InlineMath math="\boldsymbol{x}=\boldsymbol{z}+a\boldsymbol{y}" /> の展開で交差項は消え</p>
+                <BlockMath math="\|\boldsymbol{x}\|^2=\|\boldsymbol{z}\|^2+|a|^2\|\boldsymbol{y}\|^2=\|\boldsymbol{z}\|^2+\frac{|\langle\boldsymbol{x},\boldsymbol{y}\rangle|^2}{\|\boldsymbol{y}\|^2}" />
+                <p className="mt-2">となる。<InlineMath math="\|\boldsymbol{z}\|^2\geq 0" /> より <InlineMath math="\|\boldsymbol{x}\|^2\|\boldsymbol{y}\|^2\geq|\langle\boldsymbol{x},\boldsymbol{y}\rangle|^2" /> であり、平方根をとって不等式を得る（実内積でも複素内積でも同じ議論が成り立つ）。</p>
+                <p className="mt-2">等号成立は <InlineMath math="\|\boldsymbol{z}\|=0" />、すなわち <InlineMath math="\boldsymbol{x}=a\boldsymbol{y}" /> のときに限る。逆に <InlineMath math="\boldsymbol{x}=c\boldsymbol{y}" /> ならば <InlineMath math="|\langle\boldsymbol{x},\boldsymbol{y}\rangle|=|c|\|\boldsymbol{y}\|^2=\|\boldsymbol{x}\|\|\boldsymbol{y}\|" /> であるから等号が成り立つ。したがって等号成立は <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> が線形従属であることと同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                不等式が実際に成り立つ様子を、具体例で確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 8.3-1 （不等式の確認）">
+                <p><InlineMath math="\boldsymbol{x}=(1,2,3)" />、<InlineMath math="\boldsymbol{y}=(2,0,1)" /> では <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=2+0+3=5" />、<InlineMath math="\|\boldsymbol{x}\|^2=14" />、<InlineMath math="\|\boldsymbol{y}\|^2=5" /> であるから、<InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle^2=25\leq 14\cdot 5=70" /> が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-2 （等号の成立）">
+                <p><InlineMath math="\boldsymbol{x}=(1,2)" />、<InlineMath math="\boldsymbol{y}=(2,4)=2\boldsymbol{x}" /> では <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=2+8=10" /> で <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle^2=100" /> であり、<InlineMath math="\|\boldsymbol{x}\|^2\|\boldsymbol{y}\|^2=5\cdot 20=100" /> と一致する。線形従属なので等号が成立する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.3-3 （関数空間での確認）">
+                <p><InlineMath math="C[0,1]" /> の内積で <InlineMath math="f=1" />、<InlineMath math="g=x" /> とすると、<InlineMath math="\langle f,g\rangle=\int_0^1x\,dx=\frac{1}{2}" />、<InlineMath math="\|f\|^2=\int_0^11\,dx=1" />、<InlineMath math="\|g\|^2=\int_0^1x^2\,dx=\frac{1}{3}" /> である。<InlineMath math="\langle f,g\rangle^2=\frac{1}{4}\leq 1\cdot\frac{1}{3}" /> が成り立つ。</p>
             </ContentBox>
 
 
@@ -99,16 +83,28 @@ export default function CauchySchwarzInequality() {
                 <BlockMath math="\cos\theta = \frac{\langle \boldsymbol{x}, \boldsymbol{y} \rangle}{\| \boldsymbol{x} \| \| \boldsymbol{y} \|}" />
                 <p>
                     を満たす一意の角度 <InlineMath math="\theta" /> （<InlineMath math="0 \leq \theta \leq \pi" />）を定義することができる。<br />
-                    この <InlineMath math="\theta" /> をベクトル <InlineMath math="\boldsymbol{x}" /> と <InlineMath math="\boldsymbol{y}" /> の<strong>なす角</strong>と呼ぶ。
+                    この <InlineMath math="\theta" /> をベクトル <InlineMath math="\boldsymbol{x}" /> と <InlineMath math="\boldsymbol{y}" /> の<b>なす角</b>と呼ぶ。
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 8.3-4 （なす角の計算）">
+                <p><InlineMath math="\boldsymbol{x}=(1,0,1)" /> と <InlineMath math="\boldsymbol{y}=(0,1,1)" /> では <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=1" />、<InlineMath math="\|\boldsymbol{x}\|=\|\boldsymbol{y}\|=\sqrt{2}" /> であるから <InlineMath math="\cos\theta=\frac{1}{2}" /> となり、<InlineMath math="\theta=\frac{\pi}{3}" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                なす角を関数に対して考えるとどうなるかを、補足しておきます。
+            </p>
+
+
             <ContentBox type="remark" title="関数同士の「角度」？">
                 <p>
-                    この定義を用いると、Example 8.1-1 の定積分で定義された関数の内積においても、<strong>「2つの関数のなす角」</strong>を計算できてしまいます。<br />
-                    「サインカーブと二次関数のなす角は何度か？」という一見奇妙な問いにも、内積という強力なツールを通して明確な数学的答えを出せるようになるのです。<br />
-                    これこそが、線形代数学における概念の抽象化の驚異的な力の一つです。
+                    この定義を用いると、Example 8.1-3 の定積分で定義された関数の内積においても、<strong>「2つの関数のなす角」</strong>を計算できます。<br />
+                    「サインカーブと二次関数のなす角は何度か？」という一見奇妙な問いにも、内積を通して明確な数学的答えを出せます。<br />
+                    概念を抽象化することで、このような拡張が可能になります。
                 </p>
+                
+                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\int_{-\pi}^{\pi}fg\,dx" /> に関して、<InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> は <InlineMath math="\int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> であるから <InlineMath math="\cos\theta=0" /> となり、なす角は <InlineMath math="\pi/2" />、すなわち直交する。</p>
+                
             </ContentBox>
 
 

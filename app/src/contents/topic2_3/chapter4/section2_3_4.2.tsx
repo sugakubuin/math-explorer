@@ -34,35 +34,16 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (和・積・商・合成の連続性)">
-                <p>
-                    <strong>(2) 積についての証明</strong>: <br />
-                    <InlineMath math="f, g" /> が <InlineMath math="a" /> で連続であるから、<InlineMath math="\lim_{x \to a} f(x) = f(a)" /> かつ <InlineMath math="\lim_{x \to a} g(x) = g(a)" /> である。極限の積の法則より、
-                </p>
-                <BlockMath math="\lim_{x \to a} (f(x)g(x)) = \left( \lim_{x \to a} f(x) \right) \left( \lim_{x \to a} g(x) \right) = f(a)g(a)" />
-                <p>
-                    これより、<InlineMath math="fg" /> も <InlineMath math="a" /> で連続である。<br />
-                    (1) と (3) についても極限の法則から同様に示される。
-                </p>
-                <p className="mt-4">
-                    <strong>(合成)についての証明</strong>: <br />
-                    任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="g" /> は <InlineMath math="f(a)" /> で連続なので、ある <InlineMath math="\delta_1 > 0" /> が存在して、
-                </p>
-                <BlockMath math="|y - f(a)| < \delta_1 \implies |g(y) - g(f(a))| < \varepsilon" />
-                <p>
-                    が成り立つ。ここで、<InlineMath math="f" /> は <InlineMath math="a" /> で連続なので、この <InlineMath math="\delta_1 > 0" /> に対して、ある <InlineMath math="\delta > 0" /> が存在して、
-                </p>
-                <BlockMath math="|x - a| < \delta \implies |f(x) - f(a)| < \delta_1" />
-                <p>
-                    が成り立つ。以上の2つを組み合わせると、<InlineMath math="|x - a| < \delta" /> のとき、<InlineMath math="y = f(x)" /> と置けば <InlineMath math="|f(x) - f(a)| < \delta_1" /> となり、したがって、
-                </p>
-                <BlockMath math="|g(f(x)) - g(f(a))| < \varepsilon" />
-                <p>
-                    が導かれる。よって、合成関数 <InlineMath math="g \circ f" /> は点 <InlineMath math="a" /> で連続である。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f, g" /> が <InlineMath math="a" /> で連続であるとし、<InlineMath math="a" /> に収束する定義域内の任意の数列 <InlineMath math="\{x_n\}" /> をとる。Proposition 4.1-1 により <InlineMath math="f(x_n) \to f(a)" />、<InlineMath math="g(x_n) \to g(a)" /> である。極限の四則演算（Theorem 3.1-2）により、<InlineMath math="cf(x_n) \to cf(a)" />、<InlineMath math="f(x_n) \pm g(x_n) \to f(a) \pm g(a)" />、<InlineMath math="f(x_n)g(x_n) \to f(a)g(a)" /> が従う。<InlineMath math="g(a) \neq 0" /> のとき、商の極限も <InlineMath math="f(x_n)/g(x_n) \to f(a)/g(a)" /> となる。したがって、<InlineMath math="cf" />、<InlineMath math="f \pm g" />、<InlineMath math="fg" />、<InlineMath math="f/g" /> はそれぞれ <InlineMath math="a" /> で連続である。</p>
+                <p className="mt-2">合成については、<InlineMath math="f" /> が <InlineMath math="a" /> で連続、<InlineMath math="g" /> が <InlineMath math="f(a)" /> で連続とし、<InlineMath math="x_n \to a" /> とする。<InlineMath math="f(x_n) \to f(a)" /> であり、<InlineMath math="g" /> は <InlineMath math="f(a)" /> で連続であるから、Proposition 4.1-1 により <InlineMath math="g(f(x_n)) \to g(f(a))" /> となる。よって <InlineMath math="g \circ f" /> は <InlineMath math="a" /> で連続である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 (連続関数の例)">
+                <p>定数関数と <InlineMath math="f(x) = x" /> は連続であるから、積と和により多項式はすべて連続であり、商により有理関数は分母が零でない点で連続である。また、<InlineMath math="||x| - |a|| \le |x - a|" /> であるから <InlineMath math="|x|" /> は連続であり、<InlineMath math="\sin(x^2 + 1)" /> は連続関数 <InlineMath math="x^2 + 1" /> と <InlineMath math="\sin" /> の合成として連続である。</p>
             </ContentBox>
 
             <p>
@@ -70,16 +51,33 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
                 例えば、<InlineMath math="h(x) = \frac{\sin(x^2 + 1)}{x^2 - 4}" /> という関数が与えられた場合、定数関数や多項式が連続であり、サイン関数が連続であることが既知であれば、<InlineMath math="x \neq \pm 2" /> の範囲で <InlineMath math="h(x)" /> が連続であると即座に結論付けられます。
             </p>
 
+            <ContentBox type="proposition" title="Proposition 4.2-2 (局所有界性と符号の保存)">
+                <p><InlineMath math="f" /> が <InlineMath math="a" /> で連続ならば、<InlineMath math="a" /> の近くで <InlineMath math="f" /> は有界であり、<InlineMath math="f(a) > 0" /> ならば <InlineMath math="a" /> の近くで <InlineMath math="f(x) > f(a)/2" /> が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\varepsilon = |f(a)|/2 + 1" /> とおくと、ある <InlineMath math="\delta > 0" /> があって <InlineMath math="|x - a| < \delta" /> ならば <InlineMath math="|f(x) - f(a)| < \varepsilon" /> となり、<InlineMath math="|f(x)| < |f(a)| + \varepsilon" /> である。よって <InlineMath math="a" /> の近くで有界である。<InlineMath math="f(a) > 0" /> のときは <InlineMath math="\varepsilon = f(a)/2" /> をとれば、<InlineMath math="|x - a| < \delta" /> のとき <InlineMath math="f(x) > f(a) - f(a)/2 = f(a)/2" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-2 (符号の保存の確認)">
+                <p><InlineMath math="f(x) = x^2 - 2" /> は <InlineMath math="f(2) = 2 > 0" /> である。<InlineMath math="|x - 2| < 1/5" /> のとき <InlineMath math="|x + 2| < 21/5" /> であるから</p>
+                <BlockMath math="|f(x) - f(2)| = |x - 2||x + 2| < \dfrac{1}{5}\cdot\dfrac{21}{5} < 1 = f(2)/2" />
+                <p className="mt-2">となり、<InlineMath math="f(x) > f(2)/2 = 1" /> が成り立つ。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限集合と無限集合上の違い</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">区間による違い</h2>
 
             <p>
                 関数の連続性は各点での局所的な性質ですが、関数が定義されている全体（区間）の性質と結びつくことで、大域的な振る舞いに大きな違いをもたらします。
                 特に、定義域が「開区間」であるか「閉区間」であるかによって、連続関数の有界性（関数値がいくらでも大きく／小さくならないか）に決定的な違いが生じます。
             </p>
 
-            <ContentBox type="remark" title="Remark (開区間上の連続関数と有界性)">
+            <ContentBox type="remark" title="開区間上の連続関数と有界性">
                 <p>
                     連続関数だからといって、その関数が有界（値域が有界）になるとは限りません。
                     特に、定義域が開区間（端点を含まない区間）である場合、連続関数でも無限大に発散する（有界でない）ことがあり得ます。

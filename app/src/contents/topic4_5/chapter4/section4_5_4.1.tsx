@@ -2,137 +2,164 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function CotangentSpaceAndBundle() {
+export default function ConjugateFunctionDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前章では、多様体上の各点に付随する「接空間」と、それらを束ねた「接束」を定義し、ベクトル場を扱いました。
-                本章では、接空間の「双対空間」である<strong>余接空間（Cotangent space）</strong>を導入します。
-                接ベクトルが「方向微分」や「速度」を表すのに対し、余接ベクトルは「関数の微小な変化」や「等高線の密度」を表す幾何学的な対象です。
+            <p>
+                本節では、凸解析において中心的な役割を果たす<b>共役関数</b>（フェンシェル共役）の概念を導入します。共役関数は、関数をその接線の傾きと切片の集合として双対的に表現する手段であり、フェンシェル双対性や最適化理論の根幹をなす非常に強力な道具です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">余接空間の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">共役関数の定義</h2>
 
-            <p className="leading-relaxed">
-                線形代数学（3-11 多重線形代数学I）で学ぶように、任意のベクトル空間 <InlineMath math="V" /> には、その上の実数値線形写像全体のなす空間である「双対空間（Dual space）」<InlineMath math="V^*" /> が自然に定まります。
-                この構成を、多様体の各点における接空間 <InlineMath math="T_pM" /> に適用したものが余接空間です。
+            <p>
+                まずは、共役関数（ルジャンドル-フェンシェル変換）の厳密な定義から始めます。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.1-1 (余接空間)">
+            <ContentBox type="definition" title="Definition 4.1-1 (共役関数（フェンシェル共役）)">
                 <p>
-                    多様体 <InlineMath math="M" /> の点 <InlineMath math="p" /> における<strong>余接空間（cotangent space）</strong> <InlineMath math="T_p^*M" /> とは、接空間 <InlineMath math="T_pM" /> の双対ベクトル空間のことである。
+                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> に対して、その<b>共役関数（フェンシェル共役）</b> <InlineMath math="f^*: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> を次のように定義する。
                 </p>
-                <BlockMath math="T_p^*M = (T_pM)^* = \{ \omega : T_pM \to \mathbb{R} \mid \omega \text{ は線形写像} \}" />
-                <p className="mt-2">
-                    <InlineMath math="T_p^*M" /> の元を <InlineMath math="p" /> における<strong>余接ベクトル（cotangent vector）</strong>または<strong>コベクトル（covector）</strong>と呼ぶ。
-                </p>
+                <BlockMath math="f^*(y) = \sup_{x \in \mathbb{R}^n} \{\langle y, x \rangle - f(x)\}" />
             </ContentBox>
 
-            <p className="leading-relaxed">
-                接空間 <InlineMath math="T_pM" /> が <InlineMath math="n" /> 次元であるため、その双対空間である余接空間 <InlineMath math="T_p^*M" /> も <InlineMath math="n" /> 次元となります。
-                局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> をとると、接空間の基底 <InlineMath math="\{\partial/\partial x^1|_p, \ldots, \partial/\partial x^n|_p\}" /> に対応する「双対基底」を考えることができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.1-2 (双対基底)">
-                <p>
-                    チャート <InlineMath math="(U, x^1, \ldots, x^n)" /> に対して、<InlineMath math="T_p^*M" /> の基底 <InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> を、接空間の基底 <InlineMath math="\{\partial/\partial x^j|_p\}" /> への作用がクロネッカーのデルタとなるように定義する。
-                </p>
-                <BlockMath math="dx^i|_p \left( \left. \frac{\partial}{\partial x^j} \right|_p \right) = \delta^i_j = \begin{cases} 1 & (i = j) \\ 0 & (i \neq j) \end{cases}" />
-                <p className="mt-2">
-                    この <InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> を余接空間の<strong>双対基底（dual basis）</strong>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                任意の余接ベクトル <InlineMath math="\omega \in T_p^*M" /> は、この双対基底を用いて <InlineMath math="\omega = \sum_{i=1}^n \omega_i \, dx^i|_p" /> と一意に表すことができます。
-                ここで、係数 <InlineMath math="\omega_i" /> は <InlineMath math="\omega_i = \omega(\partial/\partial x^i|_p)" /> で与えられます。
-                具体的な計算例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 4.1-1">
-                <p>
-                    <InlineMath math="\mathbb{R}^3" /> の点 <InlineMath math="p" /> において、余接ベクトル <InlineMath math="\omega_p = 3\,dx|_p + 2\,dy|_p - dz|_p" /> を考える。
-                    この <InlineMath math="\omega_p" /> が、接ベクトル <InlineMath math="v = a\left.\frac{\partial}{\partial x}\right|_p + b\left.\frac{\partial}{\partial y}\right|_p + c\left.\frac{\partial}{\partial z}\right|_p" /> にどのように作用するかを計算する。
-                </p>
-                <p className="mt-2">
-                    双対基底の定義と線形性から、
-                </p>
-                <BlockMath math="\begin{aligned} \omega_p(v) &= (3\,dx|_p + 2\,dy|_p - dz|_p) \left( a\left.\frac{\partial}{\partial x}\right|_p + b\left.\frac{\partial}{\partial y}\right|_p + c\left.\frac{\partial}{\partial z}\right|_p \right) \\ &= 3a \, dx|_p\left(\left.\frac{\partial}{\partial x}\right|_p\right) + 2b \, dy|_p\left(\left.\frac{\partial}{\partial y}\right|_p\right) - c \, dz|_p\left(\left.\frac{\partial}{\partial z}\right|_p\right) \\ &= 3a(1) + 2b(1) - c(1) \\ &= 3a + 2b - c \end{aligned}" />
-                <p className="mt-2">
-                    となる。このように、余接ベクトルは接ベクトルを入力として実数を出力する線形関数として働く。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">余接束</h2>
-
-            <p className="leading-relaxed">
-                接束 <InlineMath math="TM" /> を構成したのと全く同様の手順で、多様体のすべての点における余接空間を集めた空間「余接束」を構成することができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.1-3 (余接束)">
-                <p>
-                    <InlineMath math="n" /> 次元多様体 <InlineMath math="M" /> の各点 <InlineMath math="p" /> における余接空間 <InlineMath math="T_p^*M" /> の直和集合を
-                </p>
-                <BlockMath math="T^*M = \bigsqcup_{p \in M} T_p^*M" />
-                <p className="mt-2">
-                    とする。自然な射影 <InlineMath math="\pi : T^*M \to M" /> を備え、接束と同様に滑らかな多様体構造を入れたものを、<InlineMath math="M" /> の<strong>余接束（cotangent bundle）</strong>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                余接束もまた、<InlineMath math="M" /> を底空間とするランク <InlineMath math="n" /> のベクトル束となります。
-                接束と余接束の決定的な違いは、座標変換をした際の「遷移関数」の振る舞いにあります。
+            <p>
+                この定義において驚くべき性質の一つは、元の関数 <InlineMath math="f" /> が凸関数でなくても、共役関数 <InlineMath math="f^*" /> は必ず凸関数になるという点です。これは双対性の理論を構築する上で極めて好都合な性質です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1">
                 <p>
-                    余接束 <InlineMath math="T^*M" /> の遷移関数は、接束 <InlineMath math="TM" /> の遷移関数（ヤコビ行列 <InlineMath math="J" />）の逆転置行列 <InlineMath math="(J^{-1})^T" /> で与えられる。
+                    任意の関数 <InlineMath math="f" /> に対して、その共役関数 <InlineMath math="f^*" /> は常に閉凸関数である（<InlineMath math="f" /> の凸性を問わない）。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    2つの局所座標系 <InlineMath math="(x^1, \ldots, x^n)" /> と <InlineMath math="(y^1, \ldots, y^n)" /> の間の変換を考える。
-                    接空間の基底ベクトルは、連鎖律により
+                    共役関数 <InlineMath math="f^*(y)" /> は、各 <InlineMath math="x \in \mathbb{R}^n" /> について定義された <InlineMath math="y" /> に関するアフィン関数群 <InlineMath math="g_x(y) = \langle y, x \rangle - f(x)" /> の上限（supremum）として表される。
                 </p>
-                <BlockMath math="\frac{\partial}{\partial x^j} = \sum_{i=1}^n \frac{\partial y^i}{\partial x^j} \frac{\partial}{\partial y^i}" />
-                <p className="mt-2">
-                    と変換される。ここで <InlineMath math="J^i_j = \partial y^i / \partial x^j" /> はヤコビ行列 <InlineMath math="J" /> の成分である。
-                    余接空間の双対基底 <InlineMath math="dx^j" /> と <InlineMath math="dy^i" /> の関係を <InlineMath math="dx^j = \sum_{k=1}^n A^j_k \, dy^k" /> とおいて、両辺を <InlineMath math="\partial/\partial x^l" /> に作用させる。
-                </p>
-                <BlockMath math="\delta^j_l = dx^j \left( \frac{\partial}{\partial x^l} \right) = \left( \sum_{k=1}^n A^j_k \, dy^k \right) \left( \sum_{i=1}^n \frac{\partial y^i}{\partial x^l} \frac{\partial}{\partial y^i} \right) = \sum_{k=1}^n \sum_{i=1}^n A^j_k \frac{\partial y^i}{\partial x^l} \delta^k_i = \sum_{i=1}^n A^j_i \frac{\partial y^i}{\partial x^l}" />
-                <p className="mt-2">
-                    行列の言葉で書けば、<InlineMath math="I = A J" />（<InlineMath math="I" /> は単位行列）となる。したがって <InlineMath math="A = J^{-1}" /> である。
-                    余接ベクトル <InlineMath math="\omega = \sum \omega_j \, dx^j = \sum \tilde{\omega}_i \, dy^i" /> の成分の変換則は、
-                </p>
-                <BlockMath math="\sum_{i=1}^n \tilde{\omega}_i \, dy^i = \sum_{j=1}^n \omega_j \left( \sum_{i=1}^n (J^{-1})^j_i \, dy^i \right)" />
-                <p className="mt-2">
-                    より、<InlineMath math="\tilde{\omega}_i = \sum_{j=1}^n \omega_j (J^{-1})^j_i" /> となる。
-                    これを列ベクトル <InlineMath math="\boldsymbol{\omega}" /> に対する行列の積として書くと、<InlineMath math="\tilde{\boldsymbol{\omega}} = (J^{-1})^T \boldsymbol{\omega}" /> となり、遷移関数が <InlineMath math="(J^{-1})^T" /> であることが示された。
+                <BlockMath math="f^*(y) = \sup_x g_x(y)" />
+                <p>
+                    アフィン関数は凸かつ連続（したがって下半連続）である。一般に、凸関数の族の上限をとって得られる関数は凸関数であり、下半連続関数の族の上限をとって得られる関数も下半連続関数となる。したがって、<InlineMath math="f^*" /> は凸かつ下半連続、すなわち閉凸関数である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="共変と反変">
+            <p>
+                共役関数の定義は少し抽象的に見えるかもしれませんが、幾何学的な意味を考えると直感的に理解しやすくなります。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-1 (共役関数の幾何的意味)">
                 <p>
-                    接ベクトルの成分はヤコビ行列 <InlineMath math="J" /> で変換されるため「反変（contravariant）」と呼ばれ、余接ベクトルの成分はヤコビ行列の逆行列 <InlineMath math="J^{-1}" /> で変換されるため「共変（covariant）」と呼ばれます。
-                    この「共変」「反変」の区別は、物理学やテンソル解析において極めて重要です。
-                    3-11 多重線形代数学I で学んだ双対空間の理論が、多様体上の各点でファイバーごとに適用されることで、この変換則の幾何学的な意味が明確になります。
+                    <InlineMath math="y \in \mathbb{R}^n" /> を一つ固定し、アフィン関数 <InlineMath math="h(x) = \langle y, x \rangle - \alpha" /> を考える。この関数が <InlineMath math="f" /> のグラフの下側を通る（すなわち、すべての <InlineMath math="x" /> に対して <InlineMath math="h(x) \leq f(x)" /> を満たす）ための条件を求める。
+                </p>
+                <BlockMath math="\langle y, x \rangle - \alpha \leq f(x) \iff \alpha \geq \langle y, x \rangle - f(x)" />
+                <p>
+                    これがすべての <InlineMath math="x" /> で成り立つためには、
+                </p>
+                <BlockMath math="\alpha \geq \sup_x \{\langle y, x \rangle - f(x)\} = f^*(y)" />
+                <p>
+                    でなければならない。したがって、<InlineMath math="f^*(y)" /> とは、「傾き」が <InlineMath math="y" /> であり、かつ <InlineMath math="f" /> のグラフの下側を通るようなアフィン関数のうち、切片（この場合は <InlineMath math="-\alpha" /> に相当）を最大化するようなもの（最も高い切片）を定めていると解釈できる。
+                </p>
+            </ContentBox>
+
+            <p>
+                このように、共役関数は元の関数を接線（あるいはそれを一般化した支持超平面）の集まりとして表現し直す操作に対応しています。
+            </p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ヤング-フェンシェルの不等式</h2>
+
+            <p>
+                次に、共役関数の定義から直ちに導かれる、非常に重要で強力な不等式を紹介します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-2 (ヤング-フェンシェルの不等式)">
+                <p>
+                    すべての <InlineMath math="x, y \in \mathbb{R}^n" /> に対して、以下の不等式が成り立つ。
+                </p>
+                <BlockMath math="f(x) + f^*(y) \geq \langle x, y \rangle"
+                />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    共役関数の定義により、
+                </p>
+                <BlockMath math="f^*(y) = \sup_{z} \{\langle y, z \rangle - f(z)\} \geq \langle y, x \rangle - f(x)" />
+                <p>
+                    がすべての <InlineMath math="x" /> について成り立つ。この不等式を移項するだけで直ちに得られる。
+                </p>
+                <BlockMath math="f(x) + f^*(y) \geq \langle x, y \rangle" />
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                ヤング-フェンシェルの不等式において、等号が成り立つのはどのような場合でしょうか。これは劣微分（Chapter 3）の概念と深く結びついています。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-3 (ヤング-フェンシェルの等号条件)">
+                <p>
+                    <InlineMath math="f" /> が閉真凸関数のとき、以下の二つは同値である。
+                </p>
+                <ul className="list-disc list-inside mt-2">
+                    <li><InlineMath math="f(x) + f^*(y) = \langle x, y \rangle" /></li>
+                    <li><InlineMath math="y \in \partial f(x)" /></li>
+                </ul>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="y \in \partial f(x)" /> の定義は、任意の <InlineMath math="z" /> に対して <InlineMath math="f(z) \geq f(x) + \langle y, z - x \rangle" /> が成り立つことである。これを変形すると、
+                </p>
+                <BlockMath math="\langle y, x \rangle - f(x) \geq \langle y, z \rangle - f(z)" />
+                <p>
+                    となる。これが任意の <InlineMath math="z" /> に対して成り立つことは、右辺の上限（<InlineMath math="f^*(y)" />）が左辺に等しいことと同値である。すなわち、
+                </p>
+                <BlockMath math="\langle y, x \rangle - f(x) = \sup_z \{\langle y, z \rangle - f(z)\} = f^*(y)" />
+                <p>
+                    これは <InlineMath math="f(x) + f^*(y) = \langle x, y \rangle" /> に他ならない。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この等号条件は、凸関数の劣微分を計算する上でも、最適化問題を解析する上でも非常に強力なツールとなります。具体的な関数でこの性質を確認してみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-2">
+                <p>
+                    関数 <InlineMath math="f(x) = \frac{1}{2}x^2" /> の共役関数は、次節の計算例で詳しく見るように <InlineMath math="f^*(y) = \frac{1}{2}y^2" /> となる。ここで、<InlineMath math="x = 3, y = 3" /> としてみる。
+                </p>
+                <BlockMath math="f(3) + f^*(3) = \frac{9}{2} + \frac{9}{2} = 9" />
+                <p>
+                    一方で、
+                </p>
+                <BlockMath math="\langle x, y \rangle = 3 \times 3 = 9" />
+                <p>
+                    となり、等号 <InlineMath math="f(3) + f^*(3) = \langle 3, 3 \rangle" /> が成立している。このとき、<InlineMath math="f(x)" /> は微分可能であり <InlineMath math="\nabla f(x) = x" /> だから、<InlineMath math="\nabla f(3) = 3" />。確かに <InlineMath math="y = 3 = \nabla f(3) \in \partial f(3)" /> となっており、等号条件と劣微分（勾配）の条件が一致していることが確認できる。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="ルジャンドル変換との関係">
+                <p>
+                    物理学（特に解析力学や熱力学）でよく用いられる「ルジャンドル変換」は、滑らかな狭義凸関数に対して定義されるもので、共役関数の特別な場合と見なすことができます。凸解析におけるフェンシェル共役は、関数が微分不可能であったり、値として <InlineMath math="+\infty" /> を取る場合にも適用できるようにルジャンドル変換を拡張・一般化したものです。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>余接空間 <InlineMath math="T_p^*M" /> は、接空間 <InlineMath math="T_pM" /> の双対ベクトル空間として定義される。</li>
-                    <li>局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> に対して、<InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> が余接空間の双対基底となる。</li>
-                    <li>余接束 <InlineMath math="T^*M" /> は、すべての余接空間を集めたランク <InlineMath math="n" /> のベクトル束である。</li>
-                    <li>座標変換において、接ベクトルはヤコビ行列 <InlineMath math="J" />（反変）で、余接ベクトルは <InlineMath math="(J^{-1})^T" />（共変）で変換される。</li>
+                    <li>共役関数（フェンシェル共役）は <InlineMath math="f^*(y) = \sup_x \{\langle y, x \rangle - f(x)\}" /> で定義される。</li>
+                    <li><InlineMath math="f^*" /> は、元の関数 <InlineMath math="f" /> の性質に関わらず常に閉凸関数となる。</li>
+                    <li>任意の <InlineMath math="x, y" /> についてヤング-フェンシェルの不等式 <InlineMath math="f(x) + f^*(y) \geq \langle x, y \rangle" /> が成り立つ。</li>
+                    <li><InlineMath math="f" /> が閉真凸関数のとき、不等式の等号成立条件は <InlineMath math="y \in \partial f(x)" /> と同値である。</li>
                 </ul>
             </ContentBox>
         </section>

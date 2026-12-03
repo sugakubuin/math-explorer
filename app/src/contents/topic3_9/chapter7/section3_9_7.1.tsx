@@ -103,7 +103,7 @@ export default function IrreducibleAndPrimeElements() {
                     次節で定義する一意分解整域（UFD）においては、既約元と素元は完全に一致します（Theorem 7.2-1 で証明します）。
                 </p>
                 <p>
-                    Example 7.1-1 で挙げた <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> が UFD でない理由は、まさに「一意でない分解（<InlineMath math="3 \cdot 3 = (2+\sqrt{-5})(2-\sqrt{-5})" />）が存在する」からであり、これは「既約元が素元にならない」ことと表裏一体の関係にあります。この現象は整数論の深い話題（イデアル類群など）へとつながっていきます（4-14 整数論II などを参照）。
+                    Example 7.1-1 で挙げた <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> が UFD でない理由は、まさに「一意でない分解（<InlineMath math="3 \cdot 3 = (2+\sqrt{-5})(2-\sqrt{-5})" />）が存在する」からであり、これは「既約元が素元にならない」ことと表裏一体の関係にあります。この現象は整数論の深い話題（イデアル類群など）へとつながっていきます（4-16 整数論II などを参照）。
                 </p>
             </ContentBox>
 

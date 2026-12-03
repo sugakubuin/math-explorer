@@ -14,7 +14,7 @@ export default function WeakTopologyAndReflexivity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">弱位相と弱*位相</h2>
 
             <p>
-                「ある特定の関数の集まりがすべて連続になるように、開集合を必要最低限だけ集めて位相を作る（最弱位相）」という位相空間論（参照：3-11 位相空間論I）の手法を関数空間に適用します。
+                「ある特定の関数の集まりがすべて連続になるように、開集合を必要最低限だけ集めて位相を作る（最弱位相）」という位相空間論（参照：2-5 位相空間論）の手法を関数空間に適用します。
             </p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (弱位相)">
@@ -79,7 +79,7 @@ export default function WeakTopologyAndReflexivity() {
                     これらをすべてのベクトル <InlineMath math="x" /> にわたって掛け合わせた無限次元の直積空間 <InlineMath math="\Omega = \prod_{x \in X} D_x" /> を考える。<InlineMath math="X^*" /> の単位閉球の元 <InlineMath math="f" /> は <InlineMath math="|f(x)| \leq \|x\|" /> を満たすため、<InlineMath math="f" /> は <InlineMath math="\Omega" /> の一つの点と見なせる（<InlineMath math="\Omega" /> に埋め込める）。
                 </p>
                 <p>
-                    ここで「コンパクト空間の任意の直積空間はまたコンパクトである」という、位相空間論における最重要定理である<b>ティコノフの定理</b>（参照：3-12 位相空間論II）を適用する。これにより巨大空間 <InlineMath math="\Omega" /> が直積位相でコンパクトとなる。弱*位相による埋め込み先の像がその閉集合になることが示せるため、閉じた部分空間はコンパクトを引き継ぎ、アラオグルの定理が証明される。
+                    ここで「コンパクト空間の任意の直積空間はまたコンパクトである」という、位相空間論における最重要定理である<b>ティコノフの定理</b>（参照：3-13 位相幾何学）を適用する。これにより巨大空間 <InlineMath math="\Omega" /> が直積位相でコンパクトとなる。弱*位相による埋め込み先の像がその閉集合になることが示せるため、閉じた部分空間はコンパクトを引き継ぎ、アラオグルの定理が証明される。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -107,7 +107,7 @@ export default function WeakTopologyAndReflexivity() {
 
             <ContentBox type="remark" title="最適化定理への応用">
                 <p>
-                    反射的空間においては「有界な点列は（強収束しなくても）必ず弱収束する部分列を持つ」という非常に便利な性質が成り立ちます。これにより、「偏微分方程式の弱解の存在」や「最適化問題における（最小値を与える）最適解の存在」を証明するのが劇的に簡単になります。（最適化理論との接続については 4-4 凸解析 のトピックで深く扱います。）
+                    反射的空間においては「有界な点列は（強収束しなくても）必ず弱収束する部分列を持つ」という非常に便利な性質が成り立ちます。これにより、「偏微分方程式の弱解の存在」や「最適化問題における（最小値を与える）最適解の存在」を証明するのが劇的に簡単になります。（最適化理論との接続については 4-5 凸解析 のトピックで深く扱います。）
                 </p>
             </ContentBox>
 

@@ -16,6 +16,10 @@ export default function DualMap() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">双対写像の定義</h2>
 
+            <p className="leading-relaxed">
+                線形写像 <InlineMath math="f:V\to W" /> が与えられると、<InlineMath math="W" /> 上の線形汎関数に <InlineMath math="f" /> を手前から合成することで、<InlineMath math="V" /> 上の線形汎関数が得られます。この対応を写像として捉えたものが、向きが逆になる双対写像です。
+            </p>
+
             <ContentBox type="definition" title="Definition 4.3-1 （双対写像・転置写像 / Dual Map）">
                 <p>
                     ベクトル空間 <InlineMath math="V" /> と <InlineMath math="W" /> について、線形写像 <InlineMath math="f: V \to W" /> が与えられているとする。<br />
@@ -28,16 +32,12 @@ export default function DualMap() {
                 </p>
                 <BlockMath math="f^* : W^* \to V^*" />
                 <p>
-                    を <InlineMath math="f" /> の<strong>双対写像</strong>（または転置写像）と呼び、<InlineMath math="f^*" /> または <InlineMath math="f^T" /> などで表す。
+                    を <InlineMath math="f" /> の<b>双対写像</b>（または転置写像）と呼び、<InlineMath math="f^*" /> または <InlineMath math="f^T" /> などで表す。
                 </p>
                 <p className="mt-2 text-sm bg-yellow-50 dark:bg-yellow-900/30 p-2 rounded">
-                    ※要するに、関数 <InlineMath math="g" /> の入力口の「手前」に <InlineMath math="f" /> を結合させる操作を行っているだけです。
+                    ※要するに、関数 <InlineMath math="g" /> の入力口の「手前」に <InlineMath math="f" /> を結合させる操作を行っているだけである。
                 </p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                定義式 <InlineMath math="(f^*(g))(\boldsymbol{x}) = g(f(\boldsymbol{x}))" /> は、小さな次元の具体例で見ると理解しやすいです。
-            </p>
 
             <ContentBox type="example" title="Example 4.3-1 （平面の線形写像と双対写像）">
                 <p>
@@ -51,6 +51,10 @@ export default function DualMap() {
                 <p>
                     となる。すなわち <InlineMath math="f^*(g)" /> は汎関数 <InlineMath math="(x, y) \mapsto x + y" /> である。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-2 （行列による表示）">
+                <p><InlineMath math="f:\mathbb{R}^3\to\mathbb{R}^2" /> を行列 <InlineMath math="A=\begin{pmatrix}1&0&2\\0&1&1\end{pmatrix}" /> で定める。<InlineMath math="g\in(\mathbb{R}^2)^*" /> を行ベクトル <InlineMath math="(1,3)" /> で表すと、<InlineMath math="f^*(g)(\boldsymbol{x})=g(A\boldsymbol{x})=(1,3)A\boldsymbol{x}" /> であり、<InlineMath math="(1,3)A=(1,\,3,\,5)" /> であるから <InlineMath math="f^*(g)=(1,3,5)" /> すなわち <InlineMath math="(x,y,z)\mapsto x+3y+5z" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -123,12 +127,42 @@ export default function DualMap() {
             </ContentBox>
 
             <p className="leading-relaxed">
+                双対写像の合成に関する規則を、具体的な行列で確認します。
+            </p>
+
+
+            <ContentBox type="example" title="Example 4.3-3 （合成の確認）">
+                <p><InlineMath math="f(x,y)=(x+y,\,y)" /> の行列は <InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />、<InlineMath math="g(s,t)=(s,\,2t)" /> の行列は <InlineMath math="B=\begin{pmatrix}1&0\\0&2\end{pmatrix}" /> である。<InlineMath math="g\circ f" /> の行列は <InlineMath math="BA=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> で、<InlineMath math="(BA)^T=\begin{pmatrix}1&0\\1&2\end{pmatrix}=A^TB^T" /> となり、<InlineMath math="(g\circ f)^*=f^*\circ g^*" /> の行列表示と一致する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                双対写像を基底に関する行列で表すと、元の写像の表現行列の転置が現れます。この対応を正確に述べておきます。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 4.3-2 （双対写像の表現行列）">
+                <p>基底 <InlineMath math="\{\boldsymbol{v}_j\}" />、<InlineMath math="\{\boldsymbol{w}_i\}" /> に関する線形写像 <InlineMath math="f:V\to W" /> の表現行列を <InlineMath math="A" /> とするとき、双対基底に関する <InlineMath math="f^*:W^*\to V^*" /> の表現行列は <InlineMath math="A" /> の転置 <InlineMath math="A^T" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                双対基底が基底ベクトルに作用する様子を追うことで示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f(\boldsymbol{v}_j)=\sum_ia_{ij}\boldsymbol{w}_i" /> とする。<InlineMath math="\boldsymbol{w}_i^*" /> の定義より <InlineMath math="\boldsymbol{w}_i^*(f(\boldsymbol{v}_j))=a_{ij}" /> であるから、<InlineMath math="f^*(\boldsymbol{w}_i^*)(\boldsymbol{v}_j)=a_{ij}" /> である。線形汎関数は基底での値で決まり、<InlineMath math="\boldsymbol{v}_k^*(\boldsymbol{v}_j)=\delta_{kj}" /> であるから、<InlineMath math="f^*(\boldsymbol{w}_i^*)=\sum_ja_{ij}\boldsymbol{v}_j^*" /> である。したがって <InlineMath math="f^*" /> の表現行列の第 <InlineMath math="i" /> 列は <InlineMath math="(a_{i1},\dots,a_{in})^T" /> であり、これは <InlineMath math="A" /> の第 <InlineMath math="i" /> 行を縦に並べたもの、すなわち <InlineMath math="A^T" /> の第 <InlineMath math="i" /> 列である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
                 合成の順序が反転するという事実は、後に学ぶ表現行列の言葉に翻訳すると「転置の積の順序が入れ替わる」ことと同じになります。
             </p>
 
             <ContentBox type="remark" title="表現行列と「転置行列」の由来">
                 <p>
-                    線形写像 <InlineMath math="f" /> の（ある基底に対する）表現行列を <InlineMath math="A" /> とします。このとき、対応する双対基底を考えたときに、双対写像 <InlineMath math="f^*" /> の表現行列はなんと <InlineMath math="A" /> の<strong>転置行列 <InlineMath math="A^T" /></strong> になります。
+                    線形写像 <InlineMath math="f" /> の（ある基底に対する）表現行列を <InlineMath math="A" /> とします。このとき、対応する双対基底を考えたときに、双対写像 <InlineMath math="f^*" /> の表現行列は <InlineMath math="A" /> の<strong>転置行列 <InlineMath math="A^T" /></strong> になります。
                 </p>
                 <p>
                     行と列を入れ替えるという操作は行列の単なる記号的な計算だと思われがちですが、実はその本質は「関数を合成する順序を逆から見直している（双対写像を考えている）」ことにあるのです。

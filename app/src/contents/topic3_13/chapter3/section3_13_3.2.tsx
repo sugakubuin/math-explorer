@@ -2,31 +2,28 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ArcLengthAndArea() {
+export default function SectionFundamentalTheoremOfAlgebra() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                第一基本形式の具体的な応用として、曲面上の曲線の長さ（弧長）や、曲面の一部の領域の面積を計算する公式を導きます。これらの量はすべて第一基本形式の係数 <InlineMath math="E, F, G" /> だけを用いて表現できます。
+                基本群の理論は非常に強力であり、純粋な代数学の定理である「代数学の基本定理」を、位相幾何学的な視点から極めて鮮やかに証明することができます。本節では、円周の基本群の知識を用いてこの証明を行います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">弧長の公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">代数学の基本定理の証明の概略</h2>
 
             <p className="leading-relaxed">
-                曲面上の曲線の長さは、曲線を <InlineMath math="\mathbb{R}^3" /> 内の通常の曲線とみなして計算できますが、パラメータ <InlineMath math="u, v" /> 上の軌跡として計算することもできます。
+                代数学の基本定理は、「複素数係数の多項式は、必ず複素数の範囲に根（解）をもつ」という定理です。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 3.2-1 (弧長の公式)"
+                title="Theorem 3.2-1 (代数学の基本定理)"
             >
                 <p>
-                    曲面 <InlineMath math="S" /> 上の曲線 <InlineMath math="\alpha(t)" /> が、パラメータ平面内の曲線 <InlineMath math="(u(t), v(t))" />（<InlineMath math="t \in [a, b]" />）を用いて <InlineMath math="\alpha(t) = \mathbf{x}(u(t), v(t))" /> と表されているとする。
-                </p>
-                <p>
-                    この曲線の弧長 <InlineMath math="L" /> は、第一基本形式の係数を用いて次のように計算される。
-                    <BlockMath math="L = \int_a^b |\alpha'(t)|\,dt = \int_a^b \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2}\,dt" />
-                    （ここで <InlineMath math="\dot{u} = \frac{du}{dt}, \dot{v} = \frac{dv}{dt}" /> である。）
+                    次数 <InlineMath math="n \geq 1" /> の任意の複素係数多項式
+                    <BlockMath math="p(z) = z^n + a_{n-1}z^{n-1} + \cdots + a_1 z + a_0 \quad (a_i \in \mathbb{C})" />
+                    は、複素数平面 <InlineMath math="\mathbb{C}" /> 内に少なくとも 1 つの根をもつ。すなわち、<InlineMath math="p(z_0) = 0" /> となる <InlineMath math="z_0 \in \mathbb{C}" /> が存在する。
                 </p>
             </ContentBox>
 
@@ -35,18 +32,28 @@ export default function ArcLengthAndArea() {
                 title="Proof"
             >
                 <p>
-                    合成関数の微分則（連鎖律）により、曲線の速度ベクトル <InlineMath math="\alpha'(t)" /> は次のように表される。
-                    <BlockMath math="\alpha'(t) = \frac{d}{dt}\mathbf{x}(u(t), v(t)) = \mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}" />
+                    背理法で示す。<InlineMath math="p(z)" /> が <InlineMath math="\mathbb{C}" /> 上で決して根を持たない（すべての <InlineMath math="z \in \mathbb{C}" /> に対して <InlineMath math="p(z) \neq 0" />）と仮定する。
                 </p>
                 <p>
-                    この速度ベクトルの大きさの2乗 <InlineMath math="|\alpha'(t)|^2" /> を内積で展開する。
-                    <BlockMath math="|\alpha'(t)|^2 = (\mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}) \cdot (\mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v})" />
-                    <BlockMath math="= (\mathbf{x}_u \cdot \mathbf{x}_u)\dot{u}^2 + 2(\mathbf{x}_u \cdot \mathbf{x}_v)\dot{u}\dot{v} + (\mathbf{x}_v \cdot \mathbf{x}_v)\dot{v}^2" />
+                    この仮定の下で、各半径 <InlineMath math="r \geq 0" /> に対して、円周上の点 <InlineMath math="re^{2\pi i t}" />（<InlineMath math="t \in [0,1]" />）を <InlineMath math="p" /> で写し、それを自身の絶対値で割って単位円周 <InlineMath math="S^1" /> 上に射影したループ <InlineMath math="f_r : [0,1] \to S^1" /> を次のように定義する。
+                    <BlockMath math="f_r(t) = \frac{p(re^{2\pi i t})}{|p(re^{2\pi i t})|}" />
+                    <InlineMath math="p(z) \neq 0" /> を仮定しているため、分母が <InlineMath math="0" /> になることはなく、<InlineMath math="f_r" /> は well-defined で連続なループである。また、<InlineMath math="f_r" /> はパラメータ <InlineMath math="r" /> に関して連続に変形されるため、任意の <InlineMath math="r" /> について基本群 <InlineMath math="\pi_1(S^1)" /> におけるホモトピー類 <InlineMath math="[f_r]" /> は一定（すなわち巻き数が同じ）でなければならない。
                 </p>
                 <p>
-                    第一基本形式の係数の定義（<InlineMath math="E = \mathbf{x}_u \cdot \mathbf{x}_u" /> など）を用いると、
-                    <BlockMath math="|\alpha'(t)|^2 = E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2" />
-                    となる。よって、速さ <InlineMath math="|\alpha'(t)|" /> はこの平方根となり、これを積分することで弧長 <InlineMath math="L" /> が得られる。
+                    <strong><InlineMath math="r = 0" /> のとき：</strong><br />
+                    <InlineMath math="f_0(t) = p(0)/|p(0)|" /> は <InlineMath math="t" /> に依存しない定数であるため、<InlineMath math="f_0" /> は定値ループである。したがって、その巻き数は <InlineMath math="0" /> である。
+                </p>
+                <p>
+                    <strong><InlineMath math="r \to \infty" /> のとき：</strong><br />
+                    <InlineMath math="r" /> が十分に大きいとき、多項式 <InlineMath math="p(z)" /> は最高次項 <InlineMath math="z^n" /> が支配的となる。すなわち、
+                    <BlockMath math="p(z) = z^n \left( 1 + \frac{a_{n-1}}{z} + \cdots + \frac{a_0}{z^n} \right)" />
+                    であり、括弧の中身は <InlineMath math="1" /> に近づく。したがって、十分大きな <InlineMath math="R" /> に対して、ホモトピー
+                    <BlockMath math="\begin{aligned} H(t, s) &= \frac{p_s(R e^{2\pi i t})}{|p_s(R e^{2\pi i t})|} \\ p_s(z) &= z^n + (1-s)(a_{n-1}z^{n-1} + \cdots + a_0) \end{aligned}" />
+                    を考えると、これは <InlineMath math="0 \neq 0" /> を通らずに <InlineMath math="f_R" /> を <InlineMath math="g(t) = (Re^{2\pi i t})^n / R^n = e^{2\pi i n t}" /> に連続変形するホモトピーとなる。
+                    この <InlineMath math="g" /> は明らかに <InlineMath math="n" /> 回転するループであり、巻き数は <InlineMath math="n" /> である。
+                </p>
+                <p>
+                    巻き数が連続的な変形で <InlineMath math="0" /> から <InlineMath math="n" /> （<InlineMath math="n \geq 1" />）へと跳躍することは不可能であるため、矛盾が生じる。したがって、最初の「根を持たない」という仮定は誤りである。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -55,90 +62,44 @@ export default function ArcLengthAndArea() {
 
             <ContentBox
                 type="example"
-                title="Example 3.2-1 (球面上の緯線の長さ)"
+                title={<span>Example 3.2-1 (<InlineMath math="p(z) = z^2 + 1" /> の根の存在)</span>}
             >
                 <p>
-                    単位球面上の緯線（ある一定の緯度 <InlineMath math="u = u_0" /> を保ちながら地球を一周する曲線）の長さを求める。
+                    具体例として <InlineMath math="p(z) = z^2 + 1" /> を考える。代数学の基本定理より、根 <InlineMath math="z = \pm i" /> が存在する。
                 </p>
                 <p>
-                    曲線のパラメータ表示は <InlineMath math="u(v) = u_0" />（定数）、<InlineMath math="v : 0 \to 2\pi" /> となる。
-                    <InlineMath math="v" /> をパラメータ <InlineMath math="t" /> だとみなすと、<InlineMath math="\dot{u} = \frac{du}{dv} = 0" />、<InlineMath math="\dot{v} = \frac{dv}{dv} = 1" /> である。
-                </p>
-                <p>
-                    球面の第一基本形式の係数は <InlineMath math="E = 1, F = 0, G = \sin^2 u" /> であった。これを弧長の公式に代入する。
-                    <BlockMath math="\begin{aligned} L &= \int_0^{2\pi} \sqrt{1 \cdot 0^2 + 2 \cdot 0 \cdot 0 \cdot 1 + \sin^2 u_0 \cdot 1^2} \,dv \\ &= \int_0^{2\pi} \sqrt{\sin^2 u_0} \,dv = \int_0^{2\pi} \sin u_0 \,dv \end{aligned}" />
-                </p>
-                <p>
-                    積分を実行すると、<InlineMath math="L = 2\pi \sin u_0" /> となる。赤道（<InlineMath math="u_0 = \pi/2" />）では <InlineMath math="L = 2\pi" /> となり、最大円周となることが確認できる。
+                    もし仮に根が存在しないとすると、半径 <InlineMath math="r" /> の円を <InlineMath math="p" /> で写した曲線は、<InlineMath math="r=0" /> のときは <InlineMath math="p(0)=1" /> であり巻き数 0 だが、<InlineMath math="r \to \infty" /> のときは <InlineMath math="z^2" /> の振る舞いにより原点の周りを 2 回回る曲線（巻き数 2）になるはずである。
+                    原点を通らずに巻き数 0 の曲線から巻き数 2 の曲線へ連続的に変形することは不可能であり、この変形の途中のある半径 <InlineMath math="r" />（実際には <InlineMath math="r=1" /> で <InlineMath math="z = i" />）において、曲線が必ず原点を通過しなければならないことが位相的に保証されている。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">面積の公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定理の位相的意味</h2>
 
             <p className="leading-relaxed">
-                次に、曲面上の領域の面積を計算します。微小な平行四辺形の面積を積分することで曲面の面積が求まります。
+                この証明が機能した本質的な理由は、複素数平面から原点を抜いた空間 <InlineMath math="\mathbb{C} \setminus \{0\}" /> が、単連結ではなく「穴」を持っていることにあります。
             </p>
 
             <ContentBox
-                type="theorem"
-                title="Theorem 3.2-2 (面積の公式)"
+                type="remark"
+                title="位相的証明の核心"
             >
                 <p>
-                    パラメータ平面内の領域 <InlineMath math="D \subset \mathbb{R}^2" /> に対応する曲面 <InlineMath math="S" /> 上の領域 <InlineMath math="\mathbf{x}(D)" /> の面積 <InlineMath math="A" /> は、次のように計算される。
-                    <BlockMath math="A = \iint_D |\mathbf{x}_u \times \mathbf{x}_v| \,du\,dv = \iint_D \sqrt{EG - F^2} \,du\,dv" />
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    曲面上の微小領域は、2つの接ベクトル <InlineMath math="\mathbf{x}_u \,du" /> と <InlineMath math="\mathbf{x}_v \,dv" /> が張る微小な平行四辺形で近似できる。この平行四辺形の面積は外積の大きさ <InlineMath math="|\mathbf{x}_u \times \mathbf{x}_v| \,du\,dv" /> である。
+                    証明の核心は、<InlineMath math="\mathbb{C}" /> 全体が可縮である一方で、原点を抜いた <InlineMath math="\mathbb{C} \setminus \{0\} \simeq S^1" /> は基本群 <InlineMath math="\mathbb{Z}" /> を持ち、そこに「ホモトピー類の段差（離散的な不変量）」が存在することにあります。
                 </p>
                 <p>
-                    ラグランジュの恒等式より、外積の大きさの2乗は内積を用いて次のように表せる。
-                    <BlockMath math="|\mathbf{x}_u \times \mathbf{x}_v|^2 = |\mathbf{x}_u|^2 |\mathbf{x}_v|^2 - (\mathbf{x}_u \cdot \mathbf{x}_v)^2" />
+                    もし多項式が根を持たないならば、それは <InlineMath math="\mathbb{C} \to \mathbb{C} \setminus \{0\}" /> という連続写像を定めていることになります。可縮空間からの写像によって作られるループの族はすべて一点に縮められる（巻き数 0 になる）はずですが、無限遠での多項式の代数的な振る舞いは巻き数 <InlineMath math="n" /> を要求します。この位相的な「不可能さ」が、根の存在という代数的な事実を強烈に要請しているのです。
                 </p>
                 <p>
-                    第一基本形式の係数の定義 <InlineMath math="E = |\mathbf{x}_u|^2, G = |\mathbf{x}_v|^2, F = \mathbf{x}_u \cdot \mathbf{x}_v" /> を代入すると、
-                    <BlockMath math="|\mathbf{x}_u \times \mathbf{x}_v|^2 = EG - F^2" />
-                    となる。両辺の平方根をとれば、<InlineMath math="|\mathbf{x}_u \times \mathbf{x}_v| = \sqrt{EG - F^2}" /> を得る。これを領域 <InlineMath math="D" /> 上で積分したものが面積 <InlineMath math="A" /> である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 3.2-2 (球面の面積)"
-            >
-                <p>
-                    単位球面全体の面積を計算する。パラメータ領域は <InlineMath math="D = \{ (u,v) \mid 0 < u < \pi, 0 < v < 2\pi \}" /> である。
-                </p>
-                <p>
-                    球面の係数は <InlineMath math="E=1, F=0, G=\sin^2 u" /> であった。したがって、
-                    <BlockMath math="\sqrt{EG - F^2} = \sqrt{1 \cdot \sin^2 u - 0^2} = \sin u" />
-                    となる（<InlineMath math="0 < u < \pi" /> では <InlineMath math="\sin u > 0" />）。
-                </p>
-                <p>
-                    面積の公式に代入して重積分を計算する。
-                    <BlockMath math="A = \iint_D \sin u \,du\,dv = \int_0^{2\pi} \left( \int_0^\pi \sin u \,du \right) dv" />
-                    <BlockMath math="\int_0^\pi \sin u \,du = \Big[ -\cos u \Big]_0^\pi = -(-1) - (-1) = 2" />
-                    <BlockMath math="A = \int_0^{2\pi} 2 \,dv = 2 \cdot 2\pi = 4\pi" />
-                </p>
-                <p>
-                    これにより、半径 1 の球面の表面積が <InlineMath math="4\pi" /> であることが正しく導かれた。
+                    この「連続的な変形では離散的な不変量を変えられない」という論法は、次節で学ぶレトラクションの非存在定理と本質的に全く同じ構造を持っています。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>第一基本形式の係数 <InlineMath math="E, F, G" /> を用いて、曲面上の曲線の弧長 <InlineMath math="L = \int \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2} \,dt" /> が計算できる。</li>
-                    <li>面積素元は <InlineMath math="\sqrt{EG - F^2}\,du\,dv" /> であり、これを積分することで曲面の面積が計算できる。</li>
-                    <li>これらは曲面の「長さ」と「面積」が第一基本形式のみから完全に決定されることを意味している。</li>
+                    <li>代数学の基本定理は、「<InlineMath math="n \geq 1" /> 次の複素係数多項式は少なくとも 1 つの根をもつ」という定理である。</li>
+                    <li>多項式が根を持たないと仮定すると、半径を 0 から <InlineMath math="\infty" /> に変化させたときにループの「巻き数」が 0 から <InlineMath math="n" /> へと連続にジャンプしなければならず、基本群の離散性に矛盾する。</li>
+                    <li>この証明は、<InlineMath math="S^1" /> の基本群が <InlineMath math="\mathbb{Z}" /> であること（「穴」の存在）を本質的に利用している。</li>
                 </ul>
             </ContentBox>
         </section>

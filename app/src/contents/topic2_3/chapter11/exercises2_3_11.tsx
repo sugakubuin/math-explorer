@@ -9,7 +9,7 @@ export default function Exercises2_3_Chapter11() {
 
                 <ExerciseProblem chapterId="11" number={1}>
                     <p>
-                        有限な有界閉区間 <InlineMath math="[a, b]" /> において、定積分と極限の順序交換（ Theorem 11.1-1 ）が成り立つための、関数列 <InlineMath math="\{f_n\}" /> に対する十分条件を述べよ。
+                        有限な有界閉区間 <InlineMath math="[a, b]" /> において、定積分と極限の順序交換（ Proposition 11.1-1 ）が成り立つための、関数列 <InlineMath math="\{f_n\}" /> に対する十分条件を述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -95,7 +95,7 @@ export default function Exercises2_3_Chapter11() {
 
                 <ExerciseProblem chapterId="11" number={7}>
                     <p>
-                        ウォリス積分の漸化式の導出過程（ Example 11.3-1 ）を参考に、次のウォリス積分の具体的な値を求めよ：
+                        ウォリス積分の漸化式の導出過程（ Proposition 11.3-1 ）を参考に、次のウォリス積分の具体的な値を求めよ：
                         <BlockMath math="I_4 = \int_0^{\pi/2} \sin^4 x dx" />
                     </p>
                     <ExerciseSolution>

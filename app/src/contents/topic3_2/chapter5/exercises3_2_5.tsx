@@ -75,11 +75,11 @@ export default function Exercises3_2_Chapter5() {
             <ExerciseCategory type="basic">
                 <ExerciseProblem chapterId="5" number={4}>
                     <p>
-                        リュービルの定理を用いて、定数でない整関数は複素平面全体で有界になり得ないことを説明せよ。
+                        リウヴィルの定理を用いて、定数でない整関数は複素平面全体で有界になり得ないことを説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 5.2-2 (リュービルの定理) は、「有界な整関数は定数である」という命題である。
+                            Theorem 5.2-2 (リウヴィルの定理) は、「有界な整関数は定数である」という命題である。
                             これの対偶をとると、「定数でない整関数は有界ではない」となる。
                         </p>
                         <p className="mt-2">

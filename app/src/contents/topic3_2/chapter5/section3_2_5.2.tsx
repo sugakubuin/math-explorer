@@ -52,13 +52,13 @@ export default function HolomorphicTheorems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リュービルの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">リウヴィルの定理</h2>
 
             <p>
                 複素平面全体で定義された関数（整関数）に対して、極めて強い制限を与える定理です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.2-2 (リュービルの定理)">
+            <ContentBox type="theorem" title="Theorem 5.2-2 (リウヴィルの定理)">
                 <p>
                     有界な整関数は、定数関数に限る。
                 </p>
@@ -91,7 +91,7 @@ export default function HolomorphicTheorems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">代数学の基本定理</h2>
 
             <p>
-                数学全体の金字塔とも言える定理が、複素解析の道具（リュービルの定理）を用いることで鮮やかに証明されます。
+                数学全体の金字塔とも言える定理が、複素解析の道具（リウヴィルの定理）を用いることで鮮やかに証明されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.2-3 (代数学の基本定理)">
@@ -100,12 +100,12 @@ export default function HolomorphicTheorems() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (リュービルの定理による)">
+            <ContentBox type="proof" title="Proof (リウヴィルの定理による)">
                 <p>
                     多項式 <InlineMath math="P(z)" /> が零点を持たないと仮定し、矛盾を導く。
                     仮定より <InlineMath math="f(z) = 1/P(z)" /> は全平面で正則（整関数）である。
                     また、<InlineMath math="|z| \to \infty" /> のとき <InlineMath math="|P(z)| \to \infty" /> なので、<InlineMath math="|f(z)| \to 0" /> である。
-                    したがって <InlineMath math="f(z)" /> は有界な整関数であり、リュービルの定理より定数となる。
+                    したがって <InlineMath math="f(z)" /> は有界な整関数であり、リウヴィルの定理より定数となる。
                     これは <InlineMath math="P(z)" /> が定数でないことに矛盾する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -116,7 +116,7 @@ export default function HolomorphicTheorems() {
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>モレラの定理は、積分の性質から関数の正則性を導く。</li>
-                    <li>リュービルの定理は、有界な整関数が定数であることを保証する。</li>
+                    <li>リウヴィルの定理は、有界な整関数が定数であることを保証する。</li>
                     <li>これを用いることで、あらゆる多項式に解がある（代数学の基本定理）ことが証明できる。</li>
                 </ul>
             </ContentBox>

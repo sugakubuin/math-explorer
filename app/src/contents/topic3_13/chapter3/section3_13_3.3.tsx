@@ -2,77 +2,28 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function IsometriesAndIntrinsicGeometry() {
+export default function SectionBrouwerFixedPointTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに、第一基本形式が曲面の長さや面積を決定することを見ました。この事実は「第一基本形式が等しい曲面は、幾何学的に同じものである」という極めて重要な帰結を導きます。この章では、等長写像と内的幾何の概念を学びます。
+                基本群のもう一つの鮮やかな応用として、トポロジーにおける最も有名な定理の一つである「ブラウワーの不動点定理」を証明します。この定理は、日常的な現象から経済学の均衡理論に至るまで、極めて広範な応用を持ちます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">等長写像の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">鍵となる補題</h2>
 
             <p className="leading-relaxed">
-                2つの曲面の間で、すべての長さの測定ルール（内積）を保つような写像を考えます。
+                定理の証明の前に、レトラクション（部分空間への射影）と基本群の間に生じる決定的な制約について確認します。
             </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 3.3-1 (等長写像)"
+                type="lemma"
+                title={<span>Lemma 3.3-1 (<InlineMath math="D^2" /> から <InlineMath math="S^1" /> へのレトラクションは存在しない)</span>}
             >
                 <p>
-                    曲面 <InlineMath math="S_1" /> から曲面 <InlineMath math="S_2" /> への微分同相写像（滑らかで逆も滑らかな全単射）<InlineMath math="\phi : S_1 \to S_2" /> が<strong>等長写像（isometry）</strong>であるとは、任意の点 <InlineMath math="p \in S_1" /> とその接平面の任意のベクトル <InlineMath math="v, w \in T_p S_1" /> に対して、内積が保存されることをいう。
-                    <BlockMath math="\langle v, w \rangle_p = \langle d\phi_p(v), d\phi_p(w) \rangle_{\phi(p)}" />
-                </p>
-                <p>
-                    （ここで <InlineMath math="d\phi_p" /> は <InlineMath math="\phi" /> の微分写像であり、接ベクトルを写す線形写像である。）<br />
-                    等長写像が存在する2つの曲面は、互いに<strong>等長（isometric）</strong>であるという。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                等長写像の存在は、2つの曲面が「曲げたりねじったり」するだけで互いに移り合う（伸縮や破れを伴わない）ことを意味します。
-            </p>
-
-            <ContentBox
-                type="example"
-                title="Example 3.3-1 (円柱と平面の等長写像)"
-            >
-                <p>
-                    半径 1 の円柱面 <InlineMath math="S_1" />（<InlineMath math="\mathbf{x}(u,v) = (\cos u, \sin u, v)" />）と、平面 <InlineMath math="S_2" />（<InlineMath math="\mathbf{y}(u,v) = (u, v, 0)" />）を考える。
-                </p>
-                <p>
-                    写像 <InlineMath math="\phi : S_1 \to S_2" /> を、パラメータ <InlineMath math="(u,v)" /> の値をそのまま対応させる写像 <InlineMath math="\phi(\mathbf{x}(u,v)) = \mathbf{y}(u,v)" /> として定める。
-                    Example 3.1-1 と Example 3.1-3 で計算した通り、平面も円柱も第一基本形式の係数は <InlineMath math="E=1, F=0, G=1" /> で完全に一致する。
-                </p>
-                <p>
-                    第一基本形式（すなわち内積）が一致するため、この <InlineMath math="\phi" /> は等長写像である。日常的な感覚でも、紙を丸めて円柱を作ることができる（伸縮させずに変形できる）ため、平面と円柱が等長であることは直感に合致する。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">内的幾何と外的幾何</h2>
-
-            <p className="leading-relaxed">
-                等長写像の概念を通して、曲面の性質を「内的」なものと「外的」なものに分類することができます。これは微分幾何学におけるパラダイムシフトと言える重要な概念です。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 3.3-2 (内的幾何と外的幾何)"
-            >
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>内的（intrinsic）性質：</strong> 曲面が3次元空間に「どのように埋め込まれているか」に依存せず、等長写像によって完全に保存される性質。第一基本形式（計量）のみから計算できる量のこと。</li>
-                    <li><strong>外的（extrinsic）性質：</strong> 空間内での曲がり方など、埋め込み方に依存する性質。等長写像で別の曲面に移したときに値が変わってしまう量のこと。</li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 3.3-1 (等長写像は弧長・面積・角度を保存する)"
-            >
-                <p>
-                    弧長、面積、および曲線同士のなす角度は、曲面の<strong>内的性質</strong>である。すなわち、等長写像で保存される。
+                    2次元円板 <InlineMath math="D^2" /> からその境界である単位円周 <InlineMath math="S^1" /> への連続なレトラクション、すなわち連続写像 <InlineMath math="r : D^2 \to S^1" /> であって
+                    <BlockMath math="r|_{S^1} = \mathrm{id}_{S^1}" />
+                    （境界上の点を動かさない）を満たすものは存在しない。
                 </p>
             </ContentBox>
 
@@ -81,54 +32,103 @@ export default function IsometriesAndIntrinsicGeometry() {
                 title="Proof"
             >
                 <p>
-                    等長写像 <InlineMath math="\phi" /> のもとでは、対応する接ベクトルの内積が等しい。すなわち、対応するパラメータ系において第一基本形式の係数 <InlineMath math="E, F, G" /> が等しい。
+                    そのようなレトラクション <InlineMath math="r" /> が存在すると仮定して矛盾を導く。
                 </p>
                 <p>
-                    <strong>弧長：</strong> Theorem 3.2-1 より、弧長は <InlineMath math="\int \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2} \,dt" /> で計算される。<InlineMath math="E, F, G" /> が等しければ弧長も等しい。
+                    包含写像を <InlineMath math="\iota : S^1 \hookrightarrow D^2" /> とする。レトラクションの定義より、合成写像 <InlineMath math="r \circ \iota : S^1 \to S^1" /> は恒等写像 <InlineMath math="\mathrm{id}_{S^1}" /> である。
                 </p>
                 <p>
-                    <strong>面積：</strong> Theorem 3.2-2 より、面積素元は <InlineMath math="\sqrt{EG - F^2} \,du\,dv" /> で計算される。<InlineMath math="E, F, G" /> が等しければ面積も保存される。
+                    これらの写像が誘導する基本群の間の群準同型写像を考える。
+                    <BlockMath math="\iota_* : \pi_1(S^1) \to \pi_1(D^2), \quad r_* : \pi_1(D^2) \to \pi_1(S^1)" />
+                    合成写像が恒等写像であるため、誘導される準同型も <InlineMath math="r_* \circ \iota_* = \mathrm{id}_{\pi_1(S^1)}" /> とならなければならない。
                 </p>
                 <p>
-                    <strong>角度：</strong> 2つの接ベクトル <InlineMath math="\mathbf{u}, \mathbf{v}" /> のなす角 <InlineMath math="\theta" /> は <InlineMath math="\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}||\mathbf{v}|}" /> で定義される。内積とノルム（内積から定まる）が保存されるため、角度も保存される。
+                    しかし、<InlineMath math="D^2" /> は可縮であるためその基本群は自明群 <InlineMath math="\{e\}" /> であり、<InlineMath math="S^1" /> の基本群は <InlineMath math="\mathbb{Z}" /> である。したがって、この合成は
+                    <BlockMath math="\mathbb{Z} \xrightarrow{\iota_*} \{e\} \xrightarrow{r_*} \mathbb{Z}" />
+                    という形になる。途中で自明群を経由するため、<InlineMath math="r_* \circ \iota_*" /> はすべての元を <InlineMath math="0" /> に送る零写像（ゼロマップ）でなければならない。
+                </p>
+                <p>
+                    これは <InlineMath math="r_* \circ \iota_* = \mathrm{id}_{\mathbb{Z}}" /> に矛盾する（例えば生成元 <InlineMath math="1" /> が <InlineMath math="1" /> に送られない）。したがって、仮定したレトラクションは存在しない。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">ブラウワーの不動点定理</h2>
+
+            <p className="leading-relaxed">
+                上記の補題を用いると、いかなる連続な変形を加えても「動かない点」が必ず存在するという驚くべき事実が証明できます。
+            </p>
+
             <ContentBox
-                type="example"
-                title="Example 3.3-2 (地図投影の内的幾何)"
+                type="theorem"
+                title="Theorem 3.3-1 (ブラウワーの不動点定理)"
             >
                 <p>
-                    地球の表面（球面）の地図を平面の紙に描くことを考える。
-                </p>
-                <p>
-                    もし球面と平面の間に等長写像が存在すれば、距離、面積、角度のすべてを正確に保った完璧な地図が作れるはずである。しかし、球面と平面は等長ではない（次章以降で学ぶ「ガウス曲率」が異なるため）。
-                </p>
-                <p>
-                    したがって、距離、面積、角度の<strong>すべてを同時に保存する地図投影法は存在しない</strong>ことが、数学的に厳密に証明される。（例えばメルカトル図法は角度を保存するが面積が歪み、モルワイデ図法は面積を保存するが角度や形が歪む。）
+                    2次元円板 <InlineMath math="D^2" /> からそれ自身への任意の連続写像 <InlineMath math="f : D^2 \to D^2" /> は、少なくとも一つの<strong>不動点（fixed point）</strong>を持つ。
+                    すなわち、<InlineMath math="f(x) = x" /> を満たす点 <InlineMath math="x \in D^2" /> が必ず存在する。
                 </p>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="リーマン幾何への接続"
+                type="proof"
+                title="Proof"
             >
                 <p>
-                    内的幾何の視点は、「3次元空間に浮かぶ曲面」という制約を取り払うことを可能にします。
+                    背理法で示す。もし <InlineMath math="f" /> が不動点を持たないと仮定すると、すべての点 <InlineMath math="x \in D^2" /> に対して <InlineMath math="f(x) \neq x" /> が成り立つ。
                 </p>
                 <p>
-                    「第一基本形式（微小な長さの測り方）」さえ与えられれば、外側の空間がなくても、曲面上の生物は距離や面積や角度を計算して幾何学を展開できます。この発想を一般次元の抽象空間に押し広げたのが、後の多様体論（4-5）で学ぶ<strong>リーマン幾何学（Riemannian geometry）</strong>であり、アインシュタインの一般相対性理論の数学的基礎となりました。
+                    この仮定の下で、<InlineMath math="D^2" /> の各点 <InlineMath math="x" /> に対して、点 <InlineMath math="f(x)" /> から点 <InlineMath math="x" /> に向かって引いた半直線が境界 <InlineMath math="S^1" /> と交わる点を <InlineMath math="r(x)" /> と定義する。
+                </p>
+                <p>
+                    <InlineMath math="f(x)" /> と <InlineMath math="x" /> が常に異なるため、この半直線は一意に定まり、交点 <InlineMath math="r(x)" /> も一意かつ連続に定まる。さらに、もし点 <InlineMath math="x" /> が最初から境界 <InlineMath math="S^1" /> 上にあれば、半直線は <InlineMath math="x" /> そのもので境界と交わるため <InlineMath math="r(x) = x" /> となる。
+                </p>
+                <p>
+                    これはすなわち、<InlineMath math="r : D^2 \to S^1" /> が境界を動かさない連続なレトラクションであることを意味する。しかし、Lemma 3.3-1 よりそのような写像は存在しない。
+                    したがって、最初の「不動点を持たない」という仮定が誤りであり、少なくとも1つの不動点が存在する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この定理は数学的に美しいだけでなく、物理的な現象にも直感的な説明を与えてくれます。
+            </p>
+
+            <ContentBox
+                type="example"
+                title="Example 3.3-1 (ブラウワーの定理の具体例)"
+            >
+                <ul className="list-disc list-inside space-y-2">
+                    <li>
+                        <strong>コーヒーの撹拌：</strong> コーヒーカップ（円板 <InlineMath math="D^2" />）の中のコーヒーをスプーンでかき混ぜてから静止させたとする。各分子がどこからどこへ移動したかという連続写像を考えると、定理により、かき混ぜる前と全く同じ位置にいる分子が（表面上に）少なくとも 1 つは必ず存在する。
+                    </li>
+                    <li>
+                        <strong>地図の重なり：</strong> ある街の完全な縮尺地図（<InlineMath math="D^2" />）を、その街の地面（同じく <InlineMath math="D^2" />）のどこかに平らに置いたとする。このとき、地図上の「ある地点を示す点」が、実際の地面の「まさにその地点」の真上に重なっているような点が必ず 1 箇所存在する。
+                    </li>
+                </ul>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title={<span><InlineMath math="n" /> 次元への拡張</span>}
+            >
+                <p>
+                    Theorem 3.3-1 は2次元（<InlineMath math="D^2" />）での主張ですが、一般の <InlineMath math="n" /> 次元球体 <InlineMath math="D^n \to D^n" /> の連続写像にも不動点が必ず存在します。
+                </p>
+                <p>
+                    2次元の場合は円周の基本群 <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> を用いて証明できましたが、3次元以上になると境界 <InlineMath math="S^{n-1}" /> の基本群は自明（単連結）になってしまうため、基本群だけでは証明できません。一般の次元の証明には、代数的トポロジー（4-9）で学ぶ「<InlineMath math="n" /> 次元ホモロジー群」という、より高度な位相不変量を用いる必要があります。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>接ベクトルの内積（第一基本形式）を保存する微分同相写像を等長写像という。</li>
-                    <li>等長写像で保存される性質（弧長、面積、角度など）を内的性質と呼ぶ。第一基本形式だけで決まる。</li>
-                    <li>空間への埋め込み方に依存する性質を外的性質と呼び、これらは等長変形（紙を曲げるなど）によって変化しうる。</li>
+                    <li>円板から円周への境界を保つレトラクションは存在しない。これは、自明群を通る準同型写像が恒等写像になり得ないためである。</li>
+                    <li>ブラウワーの不動点定理は、「円板から自身への連続写像は必ず不動点をもつ」ことを主張する。</li>
+                    <li>証明は、もし不動点がないと仮定すると、円板から円周へのレトラクションが構成できてしまうという背理法による。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -29,7 +29,7 @@ export default function IntegrationBySubstitution() {
                 <BlockMath math="\int_a^b f(x) dx = \int_\alpha^\beta f(\phi(t)) \phi'(t) dt" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (微積分の基本定理と連鎖律による証明)">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     <InlineMath math="f(x)" /> は連続関数であるため、微積分の第1基本定理（Theorem 9.4-1）により、ある原始関数 <InlineMath math="F(x)" /> を持つ。すなわち <InlineMath math="F'(x) = f(x)" /> である。<br />
                     そして微積分の第2基本定理（Theorem 9.4-2）より、左辺の定積分は次のように計算される。
@@ -63,6 +63,17 @@ export default function IntegrationBySubstitution() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 11.2-1 (置換積分の例)">
+                <p><InlineMath math="\int_0^1\sqrt{1 - x^2}\,dx" /> に <InlineMath math="x = \sin\theta" />（<InlineMath math="\theta \in [0, \pi/2]" />、<InlineMath math="C^1" /> 級）を適用すると、</p>
+                <BlockMath math="\int_0^{\pi/2}\sqrt{1 - \sin^2\theta}\cos\theta\,d\theta = \int_0^{\pi/2}\cos^2\theta\,d\theta = \int_0^{\pi/2}\frac{1 + \cos 2\theta}{2}\,d\theta = \frac{\pi}{4}" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.2-2 (適用条件の確認)">
+                <p>定理は <InlineMath math="\phi" /> が単調であることを要求しない。たとえば <InlineMath math="x = t^2" /> を <InlineMath math="[-1, 1]" /> で用いると、</p>
+                <BlockMath math="\int_{-1}^12t\cos(t^2)\,dt = \int_{1}^{1}\cos x\,dx = 0" />
+                <p className="mt-2">が成り立つ。一方、<InlineMath math="\int_{-1}^1dt = 2" /> に対して、形式的に <InlineMath math="dt = dx/(2\sqrt{x})" /> として端点を <InlineMath math="\phi(-1) = \phi(1) = 1" /> に置き換えると <InlineMath math="0" /> となり誤りである。<InlineMath math="t \in [-1, 0]" /> では <InlineMath math="t = -\sqrt{x}" /> となるため、逆置換 <InlineMath math="t = \sqrt{x}" /> は使えない。置換積分の定理が使えるのは、被積分関数が <InlineMath math="f(\phi(t))\phi'(t)" /> の形をしている場合である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">適用条件と注意点</h2>
@@ -83,12 +94,43 @@ export default function IntegrationBySubstitution() {
                 </p>
             </ContentBox>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">広義積分への拡張</h2>
+
+            <p>
+                無限区間や特異点を含む広義積分でも、有限区間の結果に極限をとることで、置換積分が成り立ちます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 11.2-1 (広義積分の置換積分)">
+                <p><InlineMath math="\phi" /> が <InlineMath math="(\alpha, \beta)" /> 上で狭義単調増加な <InlineMath math="C^1" /> 級関数で、<InlineMath math="\lim_{t \to \alpha+}\phi(t) = a" />、<InlineMath math="\lim_{t \to \beta-}\phi(t) = b" />（<InlineMath math="\pm\infty" /> でもよい）とし、<InlineMath math="f" /> が <InlineMath math="(a, b)" /> 上で連続であるとする。このとき、<InlineMath math="\int_a^bf(x)\,dx" /> が収束することと</p>
+                <BlockMath math="\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt" />
+                <p className="mt-2">が収束することは同値であり、このとき両者は等しい。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\alpha < s < u < \beta" /> に対して、有限区間の置換積分（Theorem 11.2-1）により</p>
+                <BlockMath math="\int_{\phi(s)}^{\phi(u)}f(x)\,dx = \int_s^uf(\phi(t))\phi'(t)\,dt" />
+                <p className="mt-2"><InlineMath math="\phi" /> は連続な狭義単調関数であるから、<InlineMath math="s \to \alpha+" />、<InlineMath math="u \to \beta-" /> のとき <InlineMath math="\phi(s) \to a" />、<InlineMath math="\phi(u) \to b" /> であり、<InlineMath math="(a, b)" /> の任意の部分区間はある <InlineMath math="[\phi(s), \phi(u)]" /> に含まれる。したがって、両辺の極限は一方が存在することと他方が存在することが同値で、値も一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.2-3 (広義積分の置換積分)">
+                <p><InlineMath math="\int_0^1\frac{dx}{\sqrt{x(1 - x)}}" /> は <InlineMath math="x = 0, 1" /> で特異である。<InlineMath math="x = \sin^2\theta" />（<InlineMath math="\theta \in (0, \pi/2)" />、狭義単調増加）とおくと、<InlineMath math="dx = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{x(1 - x)} = \sin\theta\cos\theta" /> であるから、<InlineMath math="\int_0^{\pi/2}2\,d\theta = \pi" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="多変数の変数変換">
+                <p>置換関数の微分可能性、単調性、端点の対応は、置換積分を使うときに確認すべき点です。多変数関数の変数変換公式（ヤコビアン）は 2-2 微分積分学II で扱います。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§11.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>置換積分の公式</strong>は、「微分の連鎖律（チェーンルール）」と「微積分の第2基本定理（定積分の計算）」を結合することで厳密に証明される。</li>
                     <li>形式的な記号操作 <InlineMath math="dx = \phi'(t) dt" /> は、連続な導関数の存在という保証のもとに機能している。</li>
                     <li>証明の過程からわかるように、変数変換に関する途中の増減の揺れ（非単調性）は、積分の符号キャンセルの性質によって自動的に吸収される。</li>
+                    <li>置換積分は連鎖律と第2基本定理から示され、狭義単調な置換では広義積分にも拡張できる (Theorem 11.2-1、Proposition 11.2-1)。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -93,7 +93,7 @@ export default function MultidimensionalFourierSeries() {
                 </p>
                 <BlockMath math="-(n_1^2 + n_2^2) c_{(n_1, n_2)} = 0" />
                 <p>
-                    これより、<InlineMath math="n_1 = n_2 = 0" /> 以外のすべての係数 <InlineMath math="c_{(n_1, n_2)}" /> は 0 でなければならないことが分かります。すなわち、トーラス上の調和関数は定数のみであるという、複素解析における「リュービルの定理」の離散的な対応物を非常に簡単に導き出すことができます。
+                    これより、<InlineMath math="n_1 = n_2 = 0" /> 以外のすべての係数 <InlineMath math="c_{(n_1, n_2)}" /> は 0 でなければならないことが分かります。すなわち、トーラス上の調和関数は定数のみであるという、複素解析における「リウヴィルの定理」の離散的な対応物を非常に簡単に導き出すことができます。
                 </p>
             </ContentBox>
 

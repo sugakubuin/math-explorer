@@ -17,13 +17,24 @@ export default function TaylorExpansionApplications() {
             <h2 className="text-2xl font-bold mt-8 mb-6">不定形の評価</h2>
 
             <ContentBox type="proposition" title="Proposition 3.4-1 (テイラー展開を用いた不定形の極限計算)">
-                <p className="leading-relaxed">
-                    不定形 <InlineMath math="\frac{0}{0}" /> 型の極限を求める際、ロピタルの定理の代わりに
-                    分子・分母をテイラー展開して最低次の項を比較することで、極限を求めることができる。
-                </p>
+                <p><InlineMath math="f" />、<InlineMath math="g" /> が <InlineMath math="a" /> の近くで <InlineMath math="f(x) = c(x - a)^k + o\bigl((x - a)^k\bigr)" />、<InlineMath math="g(x) = d(x - a)^l + o\bigl((x - a)^l\bigr)" />（<InlineMath math="c, d \neq 0" />、<InlineMath math="k, l" /> は非負整数）と書けるとき、<InlineMath math="x \to a" /> で <InlineMath math="\dfrac{f(x)}{g(x)}" /> の挙動は最低次の項の比で決まる。すなわち、<InlineMath math="k = l" /> ならば <InlineMath math="\dfrac{f}{g} \to \dfrac{c}{d}" />、<InlineMath math="k > l" /> ならば <InlineMath math="\dfrac{f}{g} \to 0" /> である（<InlineMath math="k < l" /> のときは <InlineMath math="\left|\dfrac{f}{g}\right| \to \infty" />）。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.4-0 (テイラー展開による不定形の計算)">
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \neq a" /> のとき</p>
+                <BlockMath math="\dfrac{f(x)}{g(x)} = (x - a)^{k-l}\dfrac{c + o(1)}{d + o(1)}" />
+                <p className="mt-2">と書ける。ここで <InlineMath math="\dfrac{c + o(1)}{d + o(1)} \to \dfrac{c}{d} \neq 0" /> である。<InlineMath math="k = l" /> なら <InlineMath math="(x - a)^{k-l} = 1" /> で極限は <InlineMath math="\dfrac{c}{d}" />、<InlineMath math="k > l" /> なら <InlineMath math="(x - a)^{k-l} \to 0" /> で極限は <InlineMath math="0" />、<InlineMath math="k < l" /> なら <InlineMath math="|x - a|^{k-l} \to \infty" /> である。</p>
+                <p className="mt-2">なお、<InlineMath math="f" /> が <InlineMath math="a" /> の近くで <InlineMath math="n + 1" /> 回連続微分可能なら、Theorem 3.1-1 より <InlineMath math="R_n(x) = \dfrac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}" /> は <InlineMath math="(x - a)^n" /> より高位の無限小（<InlineMath math="o((x - a)^n)" />）であるから、<InlineMath math="f = P_n + o((x - a)^n)" /> の形の表示が得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                定理のかたちは分かりましたが、実際に役立つのは具体的な計算です。ロピタルの定理を何度も繰り返す場合と比べながら見てみます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-1 (テイラー展開による不定形の計算)">
                 <p className="leading-relaxed">
                     <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /> を求める（<InlineMath math="\frac{0}{0}" /> 型）。
                 </p>
@@ -36,9 +47,17 @@ export default function TaylorExpansionApplications() {
                 </p>
                 <BlockMath math="\frac{e^x - 1 - x}{x^2} = \frac{\frac{x^2}{2} + \frac{x^3}{6} + \cdots}{x^2} = \frac{1}{2} + \frac{x}{6} + \cdots \to \frac{1}{2}" />
                 <p className="leading-relaxed">
-                    ロピタルの定理を2回使っても求められますが、テイラー展開を使うと一度の計算で済みます。
-                    特に、ロピタルの定理を何度も繰り返す必要がある場合にはテイラー展開の方が遥かに効率的です。
+                    ロピタルの定理を2回使っても求められるが、テイラー展開を使うと一度の計算で済む。
+                    特に、ロピタルの定理を何度も繰り返す必要がある場合にはテイラー展開の方が遥かに効率的である。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-2 (高次の項の比較による極限)">
+                <p><InlineMath math="\lim_{x \to 0}\dfrac{\sin x - x + x^3/6}{x^5}" /> を求める。<InlineMath math="\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} + o(x^5)" /> であるから、分子は <InlineMath math="\dfrac{x^5}{120} + o(x^5)" /> であり、<InlineMath math="k = l = 5" /> で極限は <InlineMath math="\dfrac{1}{120}" /> である。ロピタルの定理では5回の微分が必要になる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-3 (テイラー展開を用いたもう一つの例)">
+                <p><InlineMath math="\lim_{x \to 0}\dfrac{e^x - \cos x - x}{x^2}" /> を求める。<InlineMath math="e^x = 1 + x + \dfrac{x^2}{2} + o(x^2)" />、<InlineMath math="\cos x = 1 - \dfrac{x^2}{2} + o(x^2)" /> であるから、<InlineMath math="e^x - \cos x - x = x^2 + o(x^2)" /> となり、極限は <InlineMath math="1" /> である。</p>
             </ContentBox>
 
             <p>
@@ -51,40 +70,34 @@ export default function TaylorExpansionApplications() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">不等式の証明</h2>
 
-            <ContentBox type="example" title="Example 3.4-1 (テイラー展開を用いた不等式の証明例)">
-                <h3 className="text-lg font-semibold mt-2 mb-2">1. <InlineMath math="e^x \geq 1 + x" /> の証明</h3>
-                <p className="leading-relaxed">
-                    <InlineMath math="f(x) = e^x" /> に対し、1次テイラー展開をラグランジュ剰余項付きで書くと、
-                </p>
-                <BlockMath math="e^x = 1 + x + \frac{e^c}{2}x^2" />
-                <p className="leading-relaxed">
-                    （ある <InlineMath math="c" /> が <InlineMath math="0" /> と <InlineMath math="x" /> の間に存在）。
-                    <InlineMath math="e^c > 0" /> であるから <InlineMath math="\frac{e^c}{2}x^2 \geq 0" /> であり、<InlineMath math="e^x \geq 1 + x" /> が成り立つ。
-                    等号は <InlineMath math="x = 0" /> のときのみ。
-                </p>
+            <p>
+                テイラーの定理のラグランジュ剰余項は、剰余項の符号が分かれば近似多項式が関数の上界または下界になることを教えてくれます。これを使うと、基本的な不等式が剰余項の符号を見るだけで証明できます。
+            </p>
 
-                <h3 className="text-lg font-semibold mt-4 mb-2">2. <InlineMath math="\sin x \leq x" /> （<InlineMath math="x \geq 0" />）の証明</h3>
-                <p className="leading-relaxed">
-                    <InlineMath math="f(x) = \sin x" /> に対し、<InlineMath math="x \geq 0" /> として1次テイラー展開（ラグランジュ剰余項付き）を書くと、
-                </p>
-                <BlockMath math="\sin x = x - \frac{\cos c}{2}x^2" />
-                <p className="leading-relaxed">
-                    ここで <InlineMath math="0 \leq c \leq x" /> である。<InlineMath math="\cos c \geq -1" /> であるから直ちには不等式が出ないが、
-                    0次テイラー展開（平均値定理）を使うと <InlineMath math="\sin x = \sin 0 + (\cos c) \cdot x = x \cos c" /> であり、
-                    <InlineMath math="0 \leq c \leq x" /> のとき <InlineMath math="|\cos c| \leq 1" /> なので <InlineMath math="\sin x \leq x" /> が得られる。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.4-2 (テイラーの定理による基本的な不等式)">
+                <p>次の不等式が成り立つ。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li>すべての実数 <InlineMath math="x" /> に対して <InlineMath math="e^x \geq 1 + x" />。</li>
+                    <li>すべての実数 <InlineMath math="x" /> に対して <InlineMath math="\cos x \geq 1 - \dfrac{x^2}{2}" />。</li>
+                    <li><InlineMath math="x \geq 0" /> に対して <InlineMath math="x - \dfrac{x^3}{6} \leq \sin x \leq x" />。</li>
+                </ul>
+            </ContentBox>
 
-                <h3 className="text-lg font-semibold mt-4 mb-2">3. <InlineMath math="\cos x \geq 1 - \frac{x^2}{2}" /> の証明</h3>
-                <p className="leading-relaxed">
-                    <InlineMath math="f(x) = \cos x" /> に対し、2次テイラー展開（ラグランジュ剰余項付き）を書くと、
-                </p>
-                <BlockMath math="\cos x = 1 - \frac{x^2}{2} + \frac{\sin c}{6} x^3" />
-                <p className="leading-relaxed">
-                    ではなく（3次が奇数なので符号が問題になる）、3次テイラー展開で考える。
-                    <InlineMath math="\cos x" /> の3次テイラー多項式は <InlineMath math="1 - \frac{x^2}{2}" />（3次の項は <InlineMath math="0" />）であり、
-                    ラグランジュ剰余項は <InlineMath math="\frac{f^{(4)}(c)}{4!}x^4 = \frac{\cos c}{24}x^4 \geq -\frac{x^4}{24}" /> だが、
-                    実際に積分剰余項を用いた精密な評価から <InlineMath math="\cos x \geq 1 - \frac{x^2}{2}" /> が示される。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="e^x" />：<InlineMath math="n = 1" /> のラグランジュ剰余項より <InlineMath math="e^x = 1 + x + \dfrac{e^c}{2}x^2" />（<InlineMath math="c" /> は <InlineMath math="0" /> と <InlineMath math="x" /> の間）であり、<InlineMath math="e^c > 0" /> であるから <InlineMath math="e^x \geq 1 + x" /> である。</p>
+                <p className="mt-2"><InlineMath math="\cos x" />：<InlineMath math="n = 1" /> で <InlineMath math="\cos x = 1 - \dfrac{\cos c}{2}x^2" /> であり、<InlineMath math="\cos c \leq 1" /> より <InlineMath math="-\dfrac{\cos c}{2}x^2 \geq -\dfrac{x^2}{2}" /> であるから <InlineMath math="\cos x \geq 1 - \dfrac{x^2}{2}" /> である。</p>
+                <p className="mt-2"><InlineMath math="\sin x" />：<InlineMath math="x \geq 0" /> とする。<InlineMath math="n = 0" /> で <InlineMath math="\sin x = (\cos c)x \leq x" /> である。また <InlineMath math="n = 2" /> で <InlineMath math="\sin x = x - \dfrac{\cos c}{6}x^3" />（<InlineMath math="c" /> は <InlineMath math="0" /> と <InlineMath math="x" /> の間）であり、<InlineMath math="\cos c \leq 1" />、<InlineMath math="x^3 \geq 0" /> より <InlineMath math="\sin x \geq x - \dfrac{x^3}{6}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                不等式が実際にどれほど精度よく成り立っているかを、数値で確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-4 (不等式の数値による確認)">
+                <p><InlineMath math="x = 1" /> では <InlineMath math="1 - \dfrac{1}{6} = 0.8333\cdots \leq \sin 1 = 0.8415\cdots \leq 1" /> であり、<InlineMath math="\cos 1 = 0.5403\cdots \geq 1 - \dfrac{1}{2} = 0.5" />、<InlineMath math="e = 2.718\cdots \geq 2" /> が成り立つ。</p>
             </ContentBox>
 
             <p>
@@ -96,44 +109,38 @@ export default function TaylorExpansionApplications() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極値判定への応用</h2>
 
-            <ContentBox type="proposition" title="Proposition 3.4-2 (高階テイラー展開による極値の判定)">
-                <p className="leading-relaxed">
-                    関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> で <InlineMath math="2n" /> 回微分可能であり、
-                </p>
-                <BlockMath math="f'(a) = f''(a) = \cdots = f^{(2n-1)}(a) = 0, \quad f^{(2n)}(a) \neq 0" />
-                <p className="leading-relaxed">
-                    が成り立つとする。このとき、
-                </p>
-                <ol className="list-decimal pl-6 space-y-1 mt-2">
-                    <li><InlineMath math="f^{(2n)}(a) > 0" /> ならば、<InlineMath math="f" /> は <InlineMath math="a" /> で<strong>極小値</strong>をとる。</li>
-                    <li><InlineMath math="f^{(2n)}(a) < 0" /> ならば、<InlineMath math="f" /> は <InlineMath math="a" /> で<strong>極大値</strong>をとる。</li>
-                </ol>
+            <ContentBox type="proposition" title="Proposition 3.4-3 (高階テイラー展開による極値の判定)">
+                <p><InlineMath math="f" /> が <InlineMath math="a" /> の近くで <InlineMath math="m" /> 回連続微分可能で、<InlineMath math="f'(a) = f''(a) = \cdots = f^{(m-1)}(a) = 0" />、<InlineMath math="f^{(m)}(a) \neq 0" /> をみたすとする。このとき次が成り立つ。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li><InlineMath math="m" /> が偶数で <InlineMath math="f^{(m)}(a) > 0" /> ならば、<InlineMath math="f" /> は <InlineMath math="a" /> で極小値をとる。</li>
+                    <li><InlineMath math="m" /> が偶数で <InlineMath math="f^{(m)}(a) < 0" /> ならば、<InlineMath math="f" /> は <InlineMath math="a" /> で極大値をとる。</li>
+                    <li><InlineMath math="m" /> が奇数ならば、<InlineMath math="f" /> は <InlineMath math="a" /> で極値をとらない。</li>
+                </ul>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p className="leading-relaxed">
-                    テイラーの定理より、<InlineMath math="x" /> が <InlineMath math="a" /> に十分近いとき、
-                </p>
-                <BlockMath math="f(x) = f(a) + \frac{f^{(2n)}(a)}{(2n)!}(x - a)^{2n} + o(|x-a|^{2n})" />
-                <p className="leading-relaxed">
-                    （仮定 <InlineMath math="f'(a) = \cdots = f^{(2n-1)}(a) = 0" /> を使った。）
-                    したがって、
-                </p>
-                <BlockMath math="f(x) - f(a) = \frac{f^{(2n)}(a)}{(2n)!}(x - a)^{2n} \bigl(1 + o(1)\bigr)" />
-                <p className="leading-relaxed">
-                    <InlineMath math="(x - a)^{2n} > 0" />（偶数乗は常に正）であるから、<InlineMath math="x" /> が <InlineMath math="a" /> に十分近いとき、
-                    <InlineMath math="f(x) - f(a)" /> の符号は <InlineMath math="f^{(2n)}(a)" /> の符号で決まる。
-                </p>
-                <ul className="list-disc pl-6 space-y-1 mt-2">
-                    <li><InlineMath math="f^{(2n)}(a) > 0" /> ⇒ <InlineMath math="f(x) - f(a) > 0" />（<InlineMath math="x \neq a" />）⇒ 極小</li>
-                    <li><InlineMath math="f^{(2n)}(a) < 0" /> ⇒ <InlineMath math="f(x) - f(a) < 0" />（<InlineMath math="x \neq a" />）⇒ 極大</li>
-                </ul>
+                <p>仮定より <InlineMath math="P_{m-1}(x) = f(a)" /> であるから、Theorem 3.1-1 の剰余項で <InlineMath math="n = m - 1" /> とすると、<InlineMath math="a" /> の近くの <InlineMath math="x" /> に対して</p>
+                <BlockMath math="f(x) - f(a) = \dfrac{f^{(m)}(c)}{m!}(x - a)^m" />
+                <p className="mt-2">となる <InlineMath math="c" /> が <InlineMath math="a" /> と <InlineMath math="x" /> の間に存在する。<InlineMath math="f^{(m)}" /> は連続で <InlineMath math="f^{(m)}(a) \neq 0" /> であるから、<InlineMath math="a" /> に十分近い <InlineMath math="x" /> では <InlineMath math="c" /> も <InlineMath math="a" /> に近く、<InlineMath math="f^{(m)}(c)" /> は <InlineMath math="f^{(m)}(a)" /> と同符号である。</p>
+                <p className="mt-2"><InlineMath math="m" /> が偶数のとき <InlineMath math="(x - a)^m > 0" />（<InlineMath math="x \neq a" />）であるから、<InlineMath math="f(x) - f(a)" /> の符号は <InlineMath math="f^{(m)}(a)" /> の符号に等しく、<InlineMath math="f^{(m)}(a) > 0" /> なら極小、<InlineMath math="f^{(m)}(a) < 0" /> なら極大である。<InlineMath math="m" /> が奇数のとき、<InlineMath math="(x - a)^m" /> は <InlineMath math="x > a" /> と <InlineMath math="x < a" /> で符号が反対であるから、<InlineMath math="f(x) - f(a)" /> も <InlineMath math="a" /> の左右で符号が反対となり、<InlineMath math="a" /> は極値でない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="なぜ「2n 階」なのか —— 奇数階では判定できない">
+            <p>
+                具体的な関数で、偶数階と奇数階の違いを確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-5 (高階導関数による判定)">
+                <p><InlineMath math="f(x) = x^4" /> は <InlineMath math="f'(0) = f''(0) = f'''(0) = 0" />、<InlineMath math="f^{(4)}(0) = 24 > 0" /> であり、<InlineMath math="m = 4" /> は偶数なので <InlineMath math="x = 0" /> で極小である。<InlineMath math="f(x) = -x^6" /> は <InlineMath math="m = 6" /> で <InlineMath math="f^{(6)}(0) = -720 < 0" /> であるから極大である。<InlineMath math="f(x) = x^3" /> は <InlineMath math="m = 3" /> が奇数であるから <InlineMath math="x = 0" /> で極値をとらない。</p>
+            </ContentBox>
+
+            <p>
+                極値の判定で偶数階の導関数が現れる理由を補足しておきます。
+            </p>
+
+            <ContentBox type="remark" title={<span>なぜ「<InlineMath math="2n" /> 階」なのか —— 奇数階では判定できない</span>}>
                 <p className="leading-relaxed">
                     もし最初にゼロでなくなる導関数の次数が<strong>奇数</strong>（<InlineMath math="2n-1" /> 次）の場合はどうなるでしょうか？
                     このとき <InlineMath math="(x - a)^{2n-1}" /> は <InlineMath math="x > a" /> で正、<InlineMath math="x < a" /> で負であるため、
@@ -146,14 +153,23 @@ export default function TaylorExpansionApplications() {
                 </p>
             </ContentBox>
 
+            <p>
+                最後に、高階導関数による判定法の限界を示す例を見ておきます。
+            </p>
+
+            <ContentBox type="remark" title="テイラー展開が使えない例">
+                <p><InlineMath math="f(x) = e^{-1/x^2}" />（<InlineMath math="x \neq 0" />）、<InlineMath math="f(0) = 0" /> は <InlineMath math="x = 0" /> で最小値をとりますが、<InlineMath math="x = 0" /> での微分係数はすべての階数で <InlineMath math="0" /> になることが知られています。このような関数ではテイラー多項式が恒等的に <InlineMath math="0" /> になり、高階導関数による判定法はまったく役に立ちません。関数が、そのテイラー級数に一致するとは限らないという事実は、複素解析（3-2）の解析関数の理論で整理されます。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>テイラー展開を用いると、ロピタルの定理の繰り返し適用が必要な不定形の極限を効率的に求められる。</li>
                     <li>テイラー展開の剰余項の符号に着目することで、<InlineMath math="e^x \geq 1 + x" /> などの不等式を厳密に証明できる。</li>
-                    <li>最初にゼロでなくなる導関数の階数が偶数 <InlineMath math="2n" /> のとき、その符号で極値の種類が判定できる（Proposition 3.4-2）。</li>
+                    <li>最初にゼロでなくなる導関数の階数が偶数 <InlineMath math="2n" /> のとき、その符号で極値の種類が判定できる（Proposition 3.4-3）。</li>
                     <li>奇数階が最初にゼロでない場合は変曲点であり、極値とはならない。</li>
+                    <li>最初に <InlineMath math="0" /> でない高階導関数の階数 <InlineMath math="m" /> の偶奇で、極値の有無が判定でき、偶数のときは符号で極大・極小が分かる（Proposition 3.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

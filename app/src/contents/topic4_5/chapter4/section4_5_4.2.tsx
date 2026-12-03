@@ -2,147 +2,166 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DifferentialOfFunctionsAndOneForms() {
+export default function ConjugateFunctionExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前節で余接空間の基底として <InlineMath math="dx^i" /> という記号を用いましたが、これは単なる記号ではなく、座標関数 <InlineMath math="x^i" /> の「微分」として自然に定まるものです。
-                この節では、一般の滑らかな関数 <InlineMath math="f" /> の微分 <InlineMath math="df" /> を余接ベクトルとして定義し、さらに多様体全体で定義された余接ベクトル場である「1-形式」を導入します。
+            <p>
+                前節では共役関数（フェンシェル共役）の定義と基本的な性質を学びました。本節では、最適化や解析学で頻繁に登場する具体的な関数（二次関数、指数関数、ノルムなど）について、その共役関数を計算します。さらに、凸集合の指示関数とそのサポート関数が共役の枠組みにおいて完全に双対な関係にあることを確認します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">関数の微分 <InlineMath math="df" /></h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本的な共役関数の計算</h2>
 
-            <p className="leading-relaxed">
-                関数 <InlineMath math="f \in C^\infty(M)" /> が与えられたとき、各点 <InlineMath math="p \in M" /> において、接ベクトル <InlineMath math="v \in T_pM" /> を「<InlineMath math="v" /> 方向の <InlineMath math="f" /> の方向微分 <InlineMath math="v(f)" />」に写す対応を考えることができます。
-                この対応は <InlineMath math="v" /> について線形であるため、余接空間の元（余接ベクトル）を定めます。
+            <p>
+                まずは具体的な関数の共役関数を導出します。共役関数は上限 <InlineMath math="\sup" /> として定義されるため、内部の関数が微分可能な場合には一階の最適性条件から上限を達成する点を求めることができます。
             </p>
 
-            <ContentBox type="definition" title={<span>Definition 4.2-1 (関数の微分 <InlineMath math="df" />)</span>}>
+            <ContentBox type="example" title="Example 4.2-1 (二次関数)">
                 <p>
-                    <InlineMath math="f \in C^\infty(M)" /> を多様体 <InlineMath math="M" /> 上の滑らかな関数とする。
-                    点 <InlineMath math="p \in M" /> における <InlineMath math="f" /> の<strong>微分（differential）</strong> <InlineMath math="df_p \in T_p^*M" /> を、任意の接ベクトル <InlineMath math="v \in T_pM" /> に対して
+                    正定値対称行列 <InlineMath math="A" /> を用いた二次関数 <InlineMath math="f(x) = \frac{1}{2}x^T A x" /> の共役関数を計算します。
+                    共役関数の定義より、
                 </p>
-                <BlockMath math="df_p(v) = v(f)" />
-                <p className="mt-2">
-                    で定義する。
+                <BlockMath math="f^*(y) = \sup_{x} \left\{ \langle y, x \rangle - \frac{1}{2}x^T A x \right\}" />
+                <p>
+                    内部の関数 <InlineMath math="g(x) = y^T x - \frac{1}{2}x^T A x" /> は <InlineMath math="A" /> が正定値であるため上に凸であり、勾配をゼロとおくことで最大値を与える <InlineMath math="x" /> が求まります。
+                </p>
+                <BlockMath math="\nabla g(x) = y - Ax = 0 \implies x = A^{-1}y" />
+                <p>
+                    これを元の式に代入すると、
+                </p>
+                <BlockMath math="\begin{aligned} f^*(y) &= y^T (A^{-1}y) - \frac{1}{2}(A^{-1}y)^T A (A^{-1}y) \\ &= y^T A^{-1} y - \frac{1}{2}y^T A^{-1} y \\ &= \frac{1}{2}y^T A^{-1} y \end{aligned}" />
+                <p>
+                    となります。したがって、<InlineMath math="A" /> を用いた二次関数の共役関数は、<InlineMath math="A^{-1}" /> を用いた二次関数になります。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この定義は、§3.2 で導入した「写像の接写像」の特別な場合（<InlineMath math="N = \mathbb{R}" /> の場合）とみなすこともできます。
-                関数の微分 <InlineMath math="df" /> を局所座標で表示すると、偏微分係数が現れます。
+            <p>
+                次に、指数関数の共役関数を考えます。この計算結果は、エントロピーや情報幾何の分野で非常に重要な役割を果たします。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-1">
+            <ContentBox type="example" title="Example 4.2-2 (指数関数)">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> 上の関数 <InlineMath math="f(x,y) = x^2 + y" /> の微分 <InlineMath math="df" /> を計算する。
+                    関数 <InlineMath math="f(x) = e^x" />（<InlineMath math="x \in \mathbb{R}" />）の共役関数を計算します。
                 </p>
-                <p className="mt-2">
-                    局所座標 <InlineMath math="(x,y)" /> における基底 <InlineMath math="\partial/\partial x, \partial/\partial y" /> への作用は、それぞれ偏微分 <InlineMath math="\partial f/\partial x = 2x" />、<InlineMath math="\partial f/\partial y = 1" /> である。
-                    したがって、双対基底 <InlineMath math="dx, dy" /> を用いると、
+                <BlockMath math="f^*(y) = \sup_{x \in \mathbb{R}} \{ yx - e^x \}" />
+                <p>
+                    <InlineMath math="y < 0" /> のとき、<InlineMath math="x \	o -\infty" /> とすると <InlineMath math="yx - e^x \	o +\infty" /> となるため、<InlineMath math="f^*(y) = +\infty" /> です。
                 </p>
-                <BlockMath math="df = \frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy = 2x\,dx + dy" />
-                <p className="mt-2">
-                    となる。例えば、点 <InlineMath math="p = (1,0)" /> においては <InlineMath math="df_{(1,0)} = 2\,dx + dy" /> である。
-                    この余接ベクトルを接ベクトル <InlineMath math="v = 3\frac{\partial}{\partial x}" /> に作用させると、
+                <p>
+                    <InlineMath math="y = 0" /> のとき、<InlineMath math="\sup_x \{ -e^x \} = 0" /> となります（<InlineMath math="x \	o -\infty" /> の極限）。したがって <InlineMath math="f^*(0) = 0" /> です。
                 </p>
-                <BlockMath math="df_{(1,0)}(v) = (2\,dx + dy)\left(3\frac{\partial}{\partial x}\right) = 2 \cdot 3 + 1 \cdot 0 = 6" />
-                <p className="mt-2">
-                    となり、これは <InlineMath math="v(f) = 3\frac{\partial f}{\partial x}(1,0) = 3 \cdot 2 = 6" /> と一致する。
+                <p>
+                    <InlineMath math="y > 0" /> のとき、関数 <InlineMath math="yx - e^x" /> は <InlineMath math="x" /> について微分可能です。一階の最適性条件を求めると、
+                </p>
+                <BlockMath math="y - e^x = 0 \implies x = \log y" />
+                <p>
+                    これを代入すると、
+                </p>
+                <BlockMath math="f^*(y) = y \log y - e^{\log y} = y \log y - y" />
+                <p>
+                    以上をまとめると、
+                </p>
+                <BlockMath math="f^*(y) = \begin{cases} y \log y - y & (y > 0) \\ 0 & (y = 0) \\ +\infty & (y < 0) \end{cases}" />
+                <p>
+                    となります。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この例から予想されるように、座標関数 <InlineMath math="x^i" /> の微分 <InlineMath math="dx^i" /> は、前節で天下り的に定義した「双対基底」と完全に一致します。
+            <p>
+                ノルム関数の共役も、双対ノルムの概念を理解する上で不可欠です。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-3 (ノルムの共役)">
+                <p>
+                    任意のノルム <InlineMath math="f(x) = \|x\|" /> に対する共役関数 <InlineMath math="f^*(y)" /> を計算します。
+                </p>
+                <BlockMath math="f^*(y) = \sup_{x} \{ \langle y, x \rangle - \|x\| \}" />
+                <p>
+                    ここで、双対ノルム <InlineMath math="\|y\|_* = \sup_{\|x\| \le 1} \langle y, x \rangle" /> を用います。任意の <InlineMath math="x \neq 0" /> に対して <InlineMath math="\langle y, x \rangle \le \|y\|_* \|x\|" /> が成り立ちます。
+                </p>
+                <p>
+                    もし <InlineMath math="\|y\|_* \le 1" /> ならば、すべての <InlineMath math="x" /> に対して <InlineMath math="\langle y, x \rangle - \|x\| \le \|x\| - \|x\| = 0" /> となり、<InlineMath math="x=0" /> のときに上限 <InlineMath math="0" /> を達成します。
+                </p>
+                <p>
+                    一方、<InlineMath math="\|y\|_* > 1" /> の場合、ある <InlineMath math="x_0" /> (<InlineMath math="\|x_0\| = 1" />) が存在して <InlineMath math="\langle y, x_0 \rangle > 1" /> となります。このとき <InlineMath math="x = t x_0" /> (<InlineMath math="t > 0" />) を代入すると、
+                </p>
+                <BlockMath math="\langle y, t x_0 \rangle - \|t x_0\| = t (\langle y, x_0 \rangle - 1)" />
+                <p>
+                    であり、<InlineMath math="\langle y, x_0 \rangle - 1 > 0" /> なので、<InlineMath math="t \	o \infty" /> とすると上限は <InlineMath math="+\infty" /> となります。
+                </p>
+                <p>
+                    したがって、
+                </p>
+                <BlockMath math="f^*(y) = \begin{cases} 0 & (\|y\|_* \le 1) \\ +\infty & (\|y\|_* > 1) \end{cases}" />
+                <p>
+                    これは、双対ノルムに関する単位球 <InlineMath math="B^* = \{ y \mid \|y\|_* \le 1 \}" /> の指示関数 <InlineMath math="\delta_{B^*}(y)" /> に他なりません。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数とサポート関数の双対関係</h2>
+
+            <p>
+                前の例で見たように、ノルム関数の共役関数は集合（双対ノルム単位球）の指示関数となりました。一般に、凸集合の指示関数とそのサポート関数は、共役関数を通じて互いに双対な関係にあります。これは凸解析全体を通じて最も重要な対応関係の一つです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.2-1">
                 <p>
-                    局所座標系 <InlineMath math="(x^1, \ldots, x^n)" /> の座標関数 <InlineMath math="x^i : U \to \mathbb{R}" /> の微分 <InlineMath math="dx^i" /> は、Definition 4.1-2 で定義した双対基底に一致する。
+                    空でない凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> の指示関数 <InlineMath math="\delta_C(x)" /> の共役関数は、<InlineMath math="C" /> のサポート関数 <InlineMath math="\sigma_C(y)" /> に等しい。すなわち、
                 </p>
+                <BlockMath math="\delta_C^*(y) = \sigma_C(y)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    関数の微分の定義（Definition 4.2-1）より、<InlineMath math="dx^i" /> を接空間の基底 <InlineMath math="\partial/\partial x^j" /> に作用させると、
+                    共役関数の定義に従って計算します。
                 </p>
-                <BlockMath math="dx^i \left( \frac{\partial}{\partial x^j} \right) = \frac{\partial}{\partial x^j} (x^i) = \frac{\partial x^i}{\partial x^j} = \delta^i_j" />
-                <p className="mt-2">
-                    となる。これはまさに双対基底の定義式である。
+                <BlockMath math="\delta_C^*(y) = \sup_{x \in \mathbb{R}^n} \{ \langle y, x \rangle - \delta_C(x) \}" />
+                <p>
+                    指示関数の定義により、<InlineMath math="x \in C" /> ならば <InlineMath math="\delta_C(x) = 0" /> であり、<InlineMath math="x \notin C" /> ならば <InlineMath math="\delta_C(x) = +\infty" /> です。したがって、上限の計算は実質的に <InlineMath math="C" /> 上のみに制限されます。
+                </p>
+                <BlockMath math="\sup_{x \in \mathbb{R}^n} \{ \langle y, x \rangle - \delta_C(x) \} = \sup_{x \in C} \{ \langle y, x \rangle - 0 \} = \sup_{x \in C} \langle y, x \rangle" />
+                <p>
+                    この最右辺は、まさに <InlineMath math="C" /> のサポート関数 <InlineMath math="\sigma_C(y)" /> の定義に他なりません。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">滑らかな1-形式</h2>
-
-            <p className="leading-relaxed">
-                ベクトル場が接束の切断であったように、余接束の切断を考えることができます。
-                これを「1-形式（1-form）」と呼びます。
+            <p>
+                この命題によって、集合の凸性を関数の凸性に読み替えることができます。具体例で整合性を確認しましょう。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.2-2 (1-形式)">
+            <ContentBox type="example" title="Example 4.2-4">
                 <p>
-                    多様体 <InlineMath math="M" /> 上の<strong>滑らかな1-形式（smooth 1-form）</strong>とは、余接束 <InlineMath math="T^*M" /> の滑らかな切断 <InlineMath math="\omega : M \to T^*M" /> のことである。
-                    すなわち、各点 <InlineMath math="p \in M" /> に対して余接ベクトル <InlineMath math="\omega_p \in T_p^*M" /> を滑らかに割り当てる写像である。
+                    ユークリッド単位球 <InlineMath math="B = \{ x \mid \|x\|_2 \le 1 \}" /> を考えます。その指示関数 <InlineMath math="\delta_B(x)" /> の共役関数を計算します。
+                    Proposition 4.2-1 より、
                 </p>
-                <p className="mt-2">
-                    局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> を用いると、1-形式 <InlineMath math="\omega" /> は滑らかな関数 <InlineMath math="\omega_i(x)" /> を用いて
+                <BlockMath math="\delta_B^*(y) = \sigma_B(y) = \sup_{x \in B} \langle y, x \rangle" />
+                <p>
+                    コーシー・シュワルツの不等式 <InlineMath math="\langle y, x \rangle \le \|y\|_2 \|x\|_2" /> を用いると、<InlineMath math="\|x\|_2 \le 1" /> の範囲での最大値は <InlineMath math="\|y\|_2" /> であり、<InlineMath math="x = y/\|y\|_2" /> （<InlineMath math="y \neq 0" /> のとき）で達成されます。したがって、
                 </p>
-                <BlockMath math="\omega = \sum_{i=1}^n \omega_i(x) \, dx^i" />
-                <p className="mt-2">
-                    と一意に表される。
+                <BlockMath math="\delta_B^*(y) = \|y\|_2" />
+                <p>
+                    となります。これは §1.6 で計算した Example 1.6-1 の結果と完全に一致しています。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                関数の微分 <InlineMath math="df" /> は、各点 <InlineMath math="p" /> に <InlineMath math="df_p" /> を対応させることで、自然に1-形式を定めます。
-                このような関数の微分として書ける1-形式を「完全形式（exact form）」と呼びますが、すべての1-形式が完全形式であるとは限りません。
-            </p>
-
-            <ContentBox type="example" title="Example 4.2-2 (完全でない1-形式)">
+            <ContentBox type="remark" title="集合と関数の双対性の統一">
                 <p>
-                    <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> 上の1-形式 <InlineMath math="\omega" /> を次のように定義する。
-                </p>
-                <BlockMath math="\omega = \frac{-y\,dx + x\,dy}{x^2 + y^2}" />
-                <p className="mt-2">
-                    極座標 <InlineMath math="(r, \theta)" /> に変換すると、<InlineMath math="x = r\cos\theta, y = r\sin\theta" /> より
-                </p>
-                <BlockMath math="dx = \cos\theta\,dr - r\sin\theta\,d\theta, \quad dy = \sin\theta\,dr + r\cos\theta\,d\theta" />
-                <p className="mt-2">
-                    これを代入して計算すると、
-                </p>
-                <BlockMath math="\omega = \frac{-r\sin\theta(\cos\theta\,dr - r\sin\theta\,d\theta) + r\cos\theta(\sin\theta\,dr + r\cos\theta\,d\theta)}{r^2} = d\theta" />
-                <p className="mt-2">
-                    となる。局所的には <InlineMath math="\omega = d\theta" />（関数 <InlineMath math="\theta" /> の微分）と書けるため完全形式のように見える。
-                    しかし、角度 <InlineMath math="\theta" /> は原点の周りを一周すると <InlineMath math="2\pi" /> だけ値が変わるため、<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> 全体で定義された一価の滑らかな関数にはならない。
-                    したがって、大域的には <InlineMath math="\omega = df" /> となる関数 <InlineMath math="f" /> は存在せず、この1-形式は完全形式ではない。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="ベクトル解析の勾配場との関係">
-                <p>
-                    3-1 ベクトル解析 において、スカラー関数 <InlineMath math="f" /> の勾配（gradient）<InlineMath math="\nabla f" /> はベクトル場として定義されました。
-                    しかし、多様体論の枠組みでは、関数の自然な微分はベクトル場ではなく、1-形式 <InlineMath math="df" />（余接ベクトル場）となります。
-                </p>
-                <p className="mt-2">
-                    1-形式 <InlineMath math="df" /> をベクトル場 <InlineMath math="\nabla f" /> と同一視するためには、接空間と余接空間を結びつける「内積（リーマン計量）」という追加の構造が必要になります。
-                    計量を持たない一般の多様体上では、関数の微分はあくまで「等高線の密度」を表す1-形式として扱うのが本質的です。
-                    この1-形式は、第5章でより一般の <InlineMath math="k" />-形式へと拡張されます。
+                    このように、凸集合の指示関数の共役関数をとるとサポート関数が得られます。この関係は、凸集合に関する幾何学的な議論（たとえば分離定理）と、凸関数に対する解析学的な議論を統一的に扱うための強力なツールを提供します。以降の章で現れるフェンシェル双対性において、この対応関係は中心的な役割を果たします。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>関数 <InlineMath math="f" /> の微分 <InlineMath math="df_p" /> は、接ベクトル <InlineMath math="v" /> を方向微分 <InlineMath math="v(f)" /> に写す余接ベクトルとして定義される。</li>
-                    <li>座標関数 <InlineMath math="x^i" /> の微分 <InlineMath math="dx^i" /> は、余接空間の双対基底に一致する。</li>
-                    <li>1-形式は余接束 <InlineMath math="T^*M" /> の滑らかな切断であり、局所座標では <InlineMath math="\omega = \sum \omega_i(x) \, dx^i" /> と表される。</li>
-                    <li>関数の微分 <InlineMath math="df" /> は1-形式であるが、すべての1-形式が関数の微分として書けるわけではない。</li>
+                    <li>二次関数の共役は、逆行列を用いた二次関数となる。</li>
+                    <li>指数関数の共役はエントロピー関数 <InlineMath math="y \log y - y" /> に関連する形となる。</li>
+                    <li>ノルムの共役は、双対ノルムに関する単位球の指示関数となる。</li>
+                    <li>凸集合の指示関数の共役は、そのサポート関数に一致し（<InlineMath math="\delta_C^* = \sigma_C" />）、集合の凸性と関数の凸性を結びつける。</li>
                 </ul>
             </ContentBox>
         </section>

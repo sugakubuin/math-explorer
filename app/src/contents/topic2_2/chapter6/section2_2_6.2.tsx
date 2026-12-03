@@ -13,7 +13,11 @@ export default function CriticalPointsClassification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">臨界点の定義と必要条件</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">臨界点の定義と第1次条件（必要条件）</h2>
+
+            <p>
+                1変数では、極値をとる点で導関数が <InlineMath math="0" /> になるのでした。多変数でも、極値の候補となる点を、偏導関数がすべて 0 になる点として特徴づけます。これを臨界点と呼びます。
+            </p>
 
             <ContentBox type="definition" title="Definition 6.2-1 (臨界点・停留点)">
                 <p className="leading-relaxed">
@@ -21,8 +25,12 @@ export default function CriticalPointsClassification() {
                 </p>
                 <BlockMath math="\nabla f(\boldsymbol{a}) = \boldsymbol{0} \quad \left(\text{つまり } \frac{\partial f}{\partial x_1}(\boldsymbol{a}) = \dots = \frac{\partial f}{\partial x_n}(\boldsymbol{a}) = 0\right)" />
                 <p className="leading-relaxed">
-                    が成り立つとき、<InlineMath math="\boldsymbol{a}" /> を <InlineMath math="f" /> の<strong>臨界点</strong>（critical point）または<strong>停留点</strong>（stationary point）と呼ぶ。
+                    が成り立つとき、<InlineMath math="\boldsymbol{a}" /> を <InlineMath math="f" /> の<b>臨界点</b>（critical point）または<b>停留点</b>（stationary point）と呼ぶ。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.2-1 (臨界点の計算)">
+                <p><InlineMath math="f(x,y) = x^2 + xy + y^2 - 3x" /> の臨界点を求める。<InlineMath math="f_x = 2x + y - 3 = 0" />、<InlineMath math="f_y = x + 2y = 0" /> より <InlineMath math="x = -2y" /> を代入して <InlineMath math="-4y + y - 3 = 0" />、すなわち <InlineMath math="y = -1" />、<InlineMath math="x = 2" /> であり、臨界点は <InlineMath math="(2, -1)" /> の1点である。</p>
             </ContentBox>
 
             <p>
@@ -60,6 +68,14 @@ export default function CriticalPointsClassification() {
             </ContentBox>
 
             <p>
+                この命題が必要条件にすぎないことを、1つの例で確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 6.2-2 (必要条件が十分でない例)">
+                <p><InlineMath math="f(x,y) = x^2 - y^2" /> の原点は <InlineMath math="\nabla f = (2x, -2y) = \boldsymbol{0}" /> をみたす臨界点である。しかし、<InlineMath math="x" /> 軸に沿っては <InlineMath math="f(x, 0) = x^2 \geq 0" />（極小）、<InlineMath math="y" /> 軸に沿っては <InlineMath math="f(0, y) = -y^2 \leq 0" />（極大）であるから、極値ではない。</p>
+            </ContentBox>
+
+            <p>
                 これで極値の「候補」は <InlineMath math="\nabla f(\boldsymbol{x}) = \boldsymbol{0}" /> を解くことで見つけられることが分かりました。
                 しかし、臨界点がすべて極値になるわけではなく、単に接平面が水平になる「鞍部」に過ぎない場合もあります。
                 極大・極小・鞍部を判別する「第2次条件」こそが、ヘッセ行列の出番です。
@@ -67,7 +83,7 @@ export default function CriticalPointsClassification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">臨界点の分類と第2次条件</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">第2次条件（十分条件）</h2>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 (ヘッセ行列による極値判定：正定値・負定値・不定値)">
                 <p className="leading-relaxed">
@@ -82,9 +98,39 @@ export default function CriticalPointsClassification() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.1-1 より、臨界点 <InlineMath math="\boldsymbol{a}" /> の近くの <InlineMath math="\boldsymbol{h}" /> に対して、ある <InlineMath math="\theta \in (0, 1)" /> が存在して</p>
+                <BlockMath math="f(\boldsymbol{a} + \boldsymbol{h}) - f(\boldsymbol{a}) = \dfrac{1}{2}\boldsymbol{h}^T H(\boldsymbol{a} + \theta\boldsymbol{h})\boldsymbol{h}" />
+                <p className="mt-2">となる。</p>
+                <p className="mt-2">(i) <InlineMath math="H = H(\boldsymbol{a})" /> が正定値のとき。2次形式 <InlineMath math="\boldsymbol{h}^TH\boldsymbol{h}" /> は単位球面 <InlineMath math="\|\boldsymbol{h}\| = 1" />（有界閉集合）上の連続関数であるから最小値 <InlineMath math="m" /> をとり、正定値性より <InlineMath math="m > 0" /> である。<InlineMath math="f" /> は <InlineMath math="C^2" /> 級であるから <InlineMath math="H(\boldsymbol{x})" /> の各成分は連続であり、ある <InlineMath math="\delta > 0" /> が存在して <InlineMath math="\|\boldsymbol{h}\| < \delta" /> のとき、<InlineMath math="H(\boldsymbol{a} + \theta\boldsymbol{h})" /> の各成分と <InlineMath math="H" /> の各成分の差が十分小さく、<InlineMath math="\left|\boldsymbol{h}^T\bigl(H(\boldsymbol{a} + \theta\boldsymbol{h}) - H\bigr)\boldsymbol{h}\right| \leq \dfrac{m}{2}\|\boldsymbol{h}\|^2" /> となる。したがって <InlineMath math="\boldsymbol{h} \neq \boldsymbol{0}" />、<InlineMath math="\|\boldsymbol{h}\| < \delta" /> では</p>
+                <BlockMath math="f(\boldsymbol{a} + \boldsymbol{h}) - f(\boldsymbol{a}) \geq \dfrac{1}{2}\left(m\|\boldsymbol{h}\|^2 - \dfrac{m}{2}\|\boldsymbol{h}\|^2\right) = \dfrac{m}{4}\|\boldsymbol{h}\|^2 > 0" />
+                <p className="mt-2">であり、<InlineMath math="\boldsymbol{a}" /> は狭義の極小点である。</p>
+                <p className="mt-2">(ii) <InlineMath math="H" /> が負定値のとき。<InlineMath math="-f" /> に (i) を適用すればよい。</p>
+                <p className="mt-2">(iii) <InlineMath math="H" /> が不定値のとき。正の固有値 <InlineMath math="\lambda_+ > 0" /> の固有ベクトル <InlineMath math="\boldsymbol{v}_+" /> と、負の固有値 <InlineMath math="\lambda_- < 0" /> の固有ベクトル <InlineMath math="\boldsymbol{v}_-" />（ともに単位ベクトル）をとる。<InlineMath math="\boldsymbol{h} = t\boldsymbol{v}_+" /> に対して <InlineMath math="\dfrac{1}{2}\boldsymbol{h}^TH\boldsymbol{h} = \dfrac{\lambda_+}{2}t^2 > 0" /> であり、(i) と同様の評価により、<InlineMath math="|t|" /> が小さいとき <InlineMath math="f(\boldsymbol{a} + t\boldsymbol{v}_+) - f(\boldsymbol{a}) > 0" /> となる。同様に <InlineMath math="f(\boldsymbol{a} + t\boldsymbol{v}_-) - f(\boldsymbol{a}) < 0" /> である。よって <InlineMath math="\boldsymbol{a}" /> はどの近傍にも <InlineMath math="f" /> が <InlineMath math="f(\boldsymbol{a})" /> より大きい点と小さい点をもつので、極値ではない（鞍点）。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                定理の使い方を、定値性の判定が簡単にできる例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 6.2-3 (ヘッセ行列による判定)">
+                <p><InlineMath math="f(x,y) = x^2 + 2xy + 3y^2" /> の原点は臨界点で、<InlineMath math="H = \begin{pmatrix}2 & 2 \\ 2 & 6\end{pmatrix}" /> である。固有方程式 <InlineMath math="\lambda^2 - 8\lambda + 8 = 0" /> より <InlineMath math="\lambda = 4 \pm 2\sqrt{2}" /> はともに正であるから <InlineMath math="H" /> は正定値であり、Theorem 6.2-1 より原点は狭義の極小点である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.2-4 (判定できない場合)">
+                <p><InlineMath math="f(x,y) = x^4 + y^4" /> の原点では <InlineMath math="H = \begin{pmatrix}0 & 0 \\ 0 & 0\end{pmatrix}" /> となり、Theorem 6.2-1 は適用できない。しかし直接、<InlineMath math="f(x,y) \geq 0 = f(0,0)" /> から原点が極小点であることが分かる。一方、<InlineMath math="f(x,y) = x^4 - y^4" /> の原点でも <InlineMath math="H = O" /> であるが、<InlineMath math="x" /> 軸上では <InlineMath math="f > 0" />、<InlineMath math="y" /> 軸上では <InlineMath math="f < 0" /> であるから、鞍点である。ヘッセ行列が半定値のときは、定理だけでは判定できない。</p>
+            </ContentBox>
+
+            <p>
+                テイラー展開の観点から、この定理の意味をもう一度整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="テイラー展開による直感的理解">
                 <p className="leading-relaxed">
-                    この定理の意味は、多変数の2次テイラー展開（Chapter 3：Theorem 3.4-2 の多変数版）を考えると明白になります。
+                    この定理の意味は、多変数の2次テイラー展開（Theorem 6.1-1）を考えると明白になります。
                     臨界点 <InlineMath math="\boldsymbol{a}" /> の近くで <InlineMath math="\boldsymbol{x} = \boldsymbol{a} + \boldsymbol{h}" /> とおくと、<InlineMath math="\nabla f(\boldsymbol{a}) = \boldsymbol{0}" /> なので、
                 </p>
                 <BlockMath math="f(\boldsymbol{a} + \boldsymbol{h}) \approx f(\boldsymbol{a}) + \frac{1}{2} \boldsymbol{h}^T H \boldsymbol{h}" />
@@ -109,6 +155,7 @@ export default function CriticalPointsClassification() {
                     <li>臨界点（<InlineMath math="\nabla f = \boldsymbol{0}" />）は極値の必要条件である（Proposition 6.2-1）。</li>
                     <li>テイラー展開により、臨界点付近の挙動は2次形式 <InlineMath math="\boldsymbol{h}^T H \boldsymbol{h}" /> で近似される。</li>
                     <li>ヘッセ行列 <InlineMath math="H" /> の固有値の符号（正定値、負定値、不定値）によって、極小、極大、鞍点が分類される（Theorem 6.2-1）。</li>
+                    <li>ヘッセ行列が正定値・負定値・不定値であるかによって、臨界点が極小・極大・鞍点であることが証明される（Theorem 6.2-1）。</li>
                 </ul>
             </ContentBox>
         </section>

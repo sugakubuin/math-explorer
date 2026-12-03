@@ -1,137 +1,128 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function TopologicalManifolds() {
+export default function ConvexSetsDefinitionAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                多様体（Manifold）とは、局所的には私たちがよく知っているユークリッド空間 <InlineMath math="\mathbb{R}^n" /> と同じ構造を持ちながら、大域的には曲がっていたり、複雑なトポロジーを持っていたりする空間のことです。
-                この章では、まず位相空間として多様体を定義し、その上に微分積分を展開するための「滑らかな構造」を導入していきます。
-            </p>
+            <p>本節では、凸解析における最も基本的な対象である「凸集合」について学びます。凸集合は、直感的には「へこみのない集合」であり、最適化問題において局所的最適解が大域的最適解に一致するという強力な性質を支える基盤となります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">位相多様体の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">凸集合の定義</h2>
 
-            <p>
-                空間が局所的に <InlineMath math="\mathbb{R}^n" /> に似ているという直感的なアイデアを、位相空間論の言葉を用いて厳密に定式化します。
-                単に「局所的に <InlineMath math="\mathbb{R}^n" /> と同相」というだけでなく、解析学を展開する上で不可欠な2つの位相的性質（ハウスドルフ性と第二可算性）を要求するのが標準的です。
-            </p>
+            <p>まずは、凸集合を数学的に厳密に定義します。線分を含むという幾何学的な直感が、代数的な不等式としてどのように定式化されるかを見ていきましょう。</p>
 
-            <ContentBox type="definition" title="Definition 1.1-1 (位相多様体)">
+            <ContentBox type="definition" title="Definition 1.1-1 (凸集合)">
                 <p>
-                    位相空間 <InlineMath math="M" /> が <b><InlineMath math="n" /> 次元位相多様体（topological manifold of dimension <InlineMath math="n" />）</b> であるとは、次の3つの条件を満たすことである。
+                    <InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="C" /> が<b>凸集合（convex set）</b>であるとは、任意の <InlineMath math="x, y \in C" /> と <InlineMath math="\lambda \in [0,1]" /> に対して、以下の条件が成り立つことである。
                 </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li>
-                        <strong>ハウスドルフ性（Hausdorff property）：</strong> <InlineMath math="M" /> の任意の異なる2点 <InlineMath math="p, q" /> に対して、互いに交わらない開近傍 <InlineMath math="U, V" /> が存在する（<InlineMath math="p \in U, q \in V, U \cap V = \emptyset" />）。
-                    </li>
-                    <li>
-                        <strong>第二可算性（Second countability）：</strong> <InlineMath math="M" /> の位相は可算な開基（countable basis）を持つ。
-                    </li>
-                    <li>
-                        <strong>局所ユークリッド性（Locally Euclidean property）：</strong> <InlineMath math="M" /> の各点 <InlineMath math="p" /> は、<InlineMath math="\mathbb{R}^n" /> のある開集合と同相な開近傍を持つ。
-                    </li>
-                </ol>
-                <p className="mt-2">
-                    この整数 <InlineMath math="n" /> を位相多様体 <InlineMath math="M" /> の<strong>次元（dimension）</strong>という。
-                </p>
+                <BlockMath math="\lambda x + (1-\lambda)y \in C" />
             </ContentBox>
 
-            <p>
-                最も基本的で自明な位相多様体の例は、ユークリッド空間そのものです。
-            </p>
+            <p>この定義は、集合内の任意の2点を結ぶ線分が、常にその集合内に完全に含まれることを意味しています。抽象的な定義を理解するために、いくつかの具体例を確認します。</p>
 
             <ContentBox type="example" title="Example 1.1-1">
                 <p>
-                    ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> 自身は、<InlineMath math="n" /> 次元位相多様体である。
+                    半空間 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \langle a, x \rangle \leq b\}" /> が凸集合であることを確認する。ただし <InlineMath math="a \in \mathbb{R}^n" /> はゼロでないベクトル、<InlineMath math="b \in \mathbb{R}" /> である。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><strong>ハウスドルフ性：</strong> <InlineMath math="\mathbb{R}^n" /> は距離空間であるため、異なる2点間の距離の半分を半径とする開球をとれば、交わらない開近傍となる。</li>
-                    <li><strong>第二可算性：</strong> 有理数座標を中心とし、有理数を半径とする開球の全体は可算集合であり、<InlineMath math="\mathbb{R}^n" /> の開基をなす。</li>
-                    <li><strong>局所ユークリッド性：</strong> <InlineMath math="\mathbb{R}^n" /> 自身が <InlineMath math="\mathbb{R}^n" /> の開集合であり、恒等写像により同相である。</li>
-                </ul>
+                <p>
+                    任意の <InlineMath math="x, y \in C" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。これらは <InlineMath math="\langle a, x \rangle \leq b" /> および <InlineMath math="\langle a, y \rangle \leq b" /> を満たす。<InlineMath math="z = \lambda x + (1-\lambda)y" /> とおくと、
+                </p>
+                <BlockMath math="\begin{aligned} \langle a, z \rangle &= \langle a, \lambda x + (1-\lambda)y \rangle \\ &= \lambda \langle a, x \rangle + (1-\lambda)\langle a, y \rangle \\ &\leq \lambda b + (1-\lambda)b \\ &= b \end{aligned}" />
+                <p>
+                    したがって <InlineMath math="z \in C" /> となり、半空間 <InlineMath math="C" /> は凸集合である。
+                </p>
             </ContentBox>
 
-            <p>
-                また、位相多様体の開部分集合も自然に位相多様体となります。
-            </p>
+            <p>次に、距離に関する基本的な集合である球（閉球）の凸性を確かめます。</p>
 
             <ContentBox type="example" title="Example 1.1-2">
                 <p>
-                    <InlineMath math="\mathbb{R}^n" /> の任意の開部分集合 <InlineMath math="U" /> は、部分空間としての相対位相（誘導位相）により <InlineMath math="n" /> 次元位相多様体となる。
+                    原点を中心とする半径 <InlineMath math="r" /> の閉球 <InlineMath math="B(0, r) = \{x \in \mathbb{R}^n \mid \|x\| \leq r\}" /> が凸集合であることを確認する。
                 </p>
-                <p className="mt-2">
-                    ハウスドルフ性と第二可算性は部分空間に遺伝する性質（hereditary property）であるため、<InlineMath math="\mathbb{R}^n" /> から自動的に引き継がれる。
-                    また、<InlineMath math="U" /> の任意の点 <InlineMath math="p" /> に対して、<InlineMath math="U" /> 自身が <InlineMath math="\mathbb{R}^n" /> の開集合であるため、包含写像により局所ユークリッド性も満たされる。
+                <p>
+                    任意の <InlineMath math="x, y \in B(0, r)" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。<InlineMath math="\|x\| \leq r" /> と <InlineMath math="\|y\| \leq r" /> が成り立つ。ノルムの三角不等式および斉次性より、
+                </p>
+                <BlockMath math="\begin{aligned} \|\lambda x + (1-\lambda)y\| &\leq \|\lambda x\| + \|(1-\lambda)y\| \\ &= \lambda \|x\| + (1-\lambda)\|y\| \\ &\leq \lambda r + (1-\lambda)r \\ &= r \end{aligned}" />
+                <p>
+                    したがって <InlineMath math="\lambda x + (1-\lambda)y \in B(0, r)" /> であり、閉球は凸集合である。
+                </p>
+            </ContentBox>
+
+            <p>一方で、凸ではない集合の例も見ておきましょう。</p>
+
+            <ContentBox type="example" title="Example 1.1-3">
+                <p>
+                    <InlineMath math="\mathbb{R}^2" /> における単位円周 <InlineMath math="C = \{x \in \mathbb{R}^2 \mid \|x\| = 1\}" /> は凸集合ではない。
+                </p>
+                <p>
+                    なぜなら、<InlineMath math="x = (1, 0) \in C" /> と <InlineMath math="y = (-1, 0) \in C" /> をとったとき、<InlineMath math="\lambda = 1/2" /> に対する凸結合（中点）は <InlineMath math="(1/2)x + (1/2)y = (0, 0)" /> となるが、<InlineMath math="\|(0,0)\| = 0 \neq 1" /> なので、この中点は <InlineMath math="C" /> に含まれないからである。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">各条件の必要性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">多面体と錐</h2>
 
-            <p>
-                なぜ「局所ユークリッド性」だけでなく、わざわざ「ハウスドルフ性」と「第二可算性」を要求するのでしょうか。
-                これらの条件を外すと、解析学を展開する上で非常に都合の悪い「病的な空間」が多様体として認められてしまうからです。
-            </p>
+            <p>凸集合の中でも、特に最適化理論で重要となるのが「多面体」と「錐（すい）」です。線形計画問題や錐計画問題など、制約条件として頻繁に登場します。</p>
 
-            <ContentBox type="example" title="Example 1.1-3 (ハウスドルフ性の反例)">
+            <ContentBox type="definition" title="Definition 1.1-2 (多面体)">
                 <p>
-                    <strong>2つの原点をもつ直線（Line with two origins）</strong>
+                    有限個の半空間の共通部分として表される集合を<b>多面体（polyhedron）</b>と呼ぶ。すなわち、ある行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> とベクトル <InlineMath math="b \in \mathbb{R}^m" /> を用いて、次のように表される集合である。
                 </p>
-                <p className="mt-2">
-                    2つの実数直線 <InlineMath math="\mathbb{R} \times \{0\}" /> と <InlineMath math="\mathbb{R} \times \{1\}" /> を考え、<InlineMath math="x \neq 0" /> のとき <InlineMath math="(x, 0)" /> と <InlineMath math="(x, 1)" /> を同一視した商空間 <InlineMath math="X" /> を考える。
-                    この空間 <InlineMath math="X" /> は、原点以外は通常の直線と同じだが、原点だけが「2つ」に分岐しているような空間である。
+                <BlockMath math="P = \{x \in \mathbb{R}^n \mid Ax \leq b\}" />
+            </ContentBox>
+
+            <p>半空間の共通部分であるため、多面体もまた凸集合となります。</p>
+
+            <ContentBox type="example" title="Example 1.1-4">
+                <p>
+                    <InlineMath math="\mathbb{R}^2" /> の三角形（内部を含む）は多面体として表現できる。例えば、頂点が <InlineMath math="(0,0), (1,0), (0,1)" /> の三角形 <InlineMath math="T" /> は、以下の3つの半空間の共通部分である。
                 </p>
-                <p className="mt-2">
-                    この空間は局所ユークリッド性（各点は <InlineMath math="\mathbb{R}" /> の開区間と同相な近傍をもつ）と第二可算性を満たす。
-                    しかし、2つの原点 <InlineMath math="0_A = [(0,0)]" /> と <InlineMath math="0_B = [(0,1)]" /> は互いに素な開近傍を持たないため、<strong>ハウスドルフ空間ではない</strong>。
-                </p>
-                <p className="mt-2">
-                    ハウスドルフ性が成り立たないと、数列の極限が一意に定まらなくなる（この空間では、<InlineMath math="1/n \to 0_A" /> かつ <InlineMath math="1/n \to 0_B" /> となる）ため、微分積分を考える上で致命的である。
+                <BlockMath math="\begin{aligned} x &\geq 0 \\ y &\geq 0 \\ x + y &\leq 1 \end{aligned}" />
+                <p>
+                    各半空間は Example 1.1-1 で見たように凸集合であり、凸集合の任意の共通部分はまた凸集合となるため、この三角形 <InlineMath math="T" /> も凸集合である。
                 </p>
             </ContentBox>
 
-            <p>
-                次に、第二可算性を外した場合の反例を見ます。
-            </p>
+            <p>続いて、原点から放射状に広がる性質を持つ「錐」を定義します。</p>
 
-            <ContentBox type="example" title="Example 1.1-4 (第二可算性の反例)">
+            <ContentBox type="definition" title="Definition 1.1-3 (錐)">
                 <p>
-                    <strong>非可算離散空間（Uncountable discrete space）</strong>
+                    部分集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> が<b>錐（cone）</b>であるとは、任意の <InlineMath math="x \in C" /> と <InlineMath math="\lambda \geq 0" /> に対して、
                 </p>
-                <p className="mt-2">
-                    非可算集合 <InlineMath math="X" /> に離散位相（すべての部分集合が開集合となる位相）を入れた空間を考える。
-                </p>
-                <p className="mt-2">
-                    各点 <InlineMath math="p \in X" /> の開近傍として <InlineMath math="\{p\}" /> をとると、これは <InlineMath math="\mathbb{R}^0" />（1点からなる空間）と同相であるため、局所ユークリッド性（次元 <InlineMath math="n=0" />）を満たす。また、離散空間はハウスドルフ空間である。
-                </p>
-                <p className="mt-2">
-                    しかし、開基の濃度は少なくとも <InlineMath math="X" /> の濃度（非可算）以上になるため、<strong>第二可算性を満たさない</strong>。
+                <BlockMath math="\lambda x \in C" />
+                <p>
+                    が成り立つことである。
                 </p>
             </ContentBox>
 
-            <p>
-                第二可算性は、多様体が「大きすぎない」ことを保証する条件です。これが満たされないと、後で学ぶ「1の分割」などの大域的な解析手法が使えなくなってしまいます。
-            </p>
+            <p>錐が必ずしも凸集合であるとは限りませんが、最適化などで扱う多くの場合、錐でありかつ凸である「凸錐」を考えます。</p>
 
-            <ContentBox type="remark" title="パラコンパクト性と第二可算性">
+            <ContentBox type="example" title="Example 1.1-5">
                 <p>
-                    3-12 位相空間論II で学ぶように、局所コンパクトなハウスドルフ空間において、第二可算性は「パラコンパクト性（paracompactness）」を導きます。
+                    <InlineMath math="\mathbb{R}^2" /> における第1象限 <InlineMath math="C = \{(x,y) \in \mathbb{R}^2 \mid x \geq 0, y \geq 0\}" /> は錐である。
                 </p>
-                <p className="mt-2">
-                    パラコンパクト性とは、任意の開被覆が局所有限な細分を持つという性質です。多様体において第二可算性を要求する最大の理由は、このパラコンパクト性を確保し、§1.5 で扱う「1の分割（partition of unity）」の存在を保証するためです。1の分割は、局所的な積分や微分形式を大域的に貼り合わせるための最も重要なツールです。
+                <p>
+                    実際、任意の <InlineMath math="(x,y) \in C" /> と <InlineMath math="\lambda \geq 0" /> に対して、<InlineMath math="\lambda x \geq 0" /> かつ <InlineMath math="\lambda y \geq 0" /> となるため、<InlineMath math="\lambda(x,y) \in C" /> である。さらに、この集合は多面体でもあるため、凸集合の性質も満たす（凸錐である）。
                 </p>
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="凸錐について">
+                <p>
+                    錐であり、かつ凸集合でもある集合を<b>凸錐（convex cone）</b>と呼びます。本節で紹介した半正定値錐や、後ほど学ぶ極錐などはすべて凸錐です。凸錐は非負結合に対して閉じているという特徴があり、錐計画問題（Cone Programming）などの現代的な最適化理論において中心的な役割を果たします。
+                </p>
+            </ContentBox>
+
+            <p>次節では、与えられた集合から凸集合を生成する「凸包」や、凸錐に双対的な概念である「極錐」について掘り下げていきます。</p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>位相多様体は、(1) ハウスドルフ性、(2) 第二可算性、(3) 局所ユークリッド性を満たす位相空間として定義される。</li>
-                    <li>局所ユークリッド性により、各点の周りに <InlineMath math="\mathbb{R}^n" /> と同じ座標系を導入できる。</li>
-                    <li>ハウスドルフ性は極限の一意性を保証し、第二可算性はパラコンパクト性（1の分割の存在）を保証するために不可欠な条件である。</li>
+                    <li>集合が凸であるとは、任意の2点を結ぶ線分がその集合に含まれること（<InlineMath math="\lambda x + (1-\lambda)y \in C" />）である。</li>
+                    <li>半空間や閉球は凸集合の代表的な例である。</li>
+                    <li>有限個の半空間の共通部分で表される集合を多面体と呼び、これも凸集合となる。</li>
+                    <li>非負のスカラー倍について閉じている集合を錐と呼び、錐かつ凸であるものを凸錐という。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,165 +2,184 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function AxiomsOfCategory() {
+export default function PropositionsAndLogicalConnectives() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに群論、環論、位相空間論など様々な分野を学んできましたが、これらはすべて「集合と、その上の構造（演算や位相）、そして構造を保つ写像（準同型や連続写像）」という共通の枠組みを持っています。圏論（Category Theory）は、対象の「中身（要素）」ではなく、対象同士の「関係性（写像）」のみに注目して、数学のあらゆる構造を統一的に記述するための言語です。
+                <b>数理論理学（数学基礎論）</b>への第一歩として、最も単純な論理の体系である「命題論理（propositional logic）」から始めます。命題論理は、日常的な「真か偽か」の判断を、数学的な記号の操作へと抽象化したものです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">圏の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">命題変数と論理結合子の定義</h2>
 
             <p className="leading-relaxed">
-                まず、「対象」と「射（矢印）」からなる基本的な舞台である「圏」を定義します。
+                まず、論理を組み立てるための「部品」となる記号を用意します。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 1.1-1 (圏)"
+                title="Definition 1.1-1 (命題変数)"
             >
                 <p>
-                    <strong>圏（Category）</strong> <InlineMath math="\mathcal{C}" /> は、以下のデータと規則から構成される。
+                    真（<InlineMath math="\top" />、True）または偽（<InlineMath math="\bot" />、False）のいずれかの値をとる記号を<strong>命題変数（propositional variable）</strong>と呼び、<InlineMath math="p, q, r, \ldots" /> などで表す。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>
-                        <strong>対象（object）の集まり：</strong> <InlineMath math="\mathrm{Ob}(\mathcal{C})" /> で表す。対象を通常 <InlineMath math="A, B, X, Y" /> などと書く。
-                    </li>
-                    <li>
-                        <strong>射（morphism）の集合：</strong> 任意の2つの対象 <InlineMath math="A, B" /> に対して、<InlineMath math="A" /> から <InlineMath math="B" /> への射の集合が存在し、これを <InlineMath math="\mathrm{Hom}_{\mathcal{C}}(A, B)" /> と書く。<InlineMath math="f \in \mathrm{Hom}_{\mathcal{C}}(A, B)" /> であることを <InlineMath math="f : A \to B" /> とも表記する。
-                    </li>
-                    <li>
-                        <strong>合成（composition）：</strong> 任意の3対象 <InlineMath math="A, B, C" /> に対して、射の合成を与える写像が存在する。
-                        <BlockMath math="\circ : \mathrm{Hom}(B, C) \times \mathrm{Hom}(A, B) \to \mathrm{Hom}(A, C)" />
-                        すなわち、<InlineMath math="f : A \to B" /> と <InlineMath math="g : B \to C" /> に対して、合成された射 <InlineMath math="g \circ f : A \to C" /> が定まる。
-                    </li>
-                    <li>
-                        <strong>恒等射（identity morphism）：</strong> 各対象 <InlineMath math="A" /> に対して、特別な射 <InlineMath math="\mathrm{id}_A \in \mathrm{Hom}(A, A)" /> が必ず1つ存在する。
-                    </li>
+                <p>
+                    これは「今日は雨が降っている」「1+1=2である」といった、真偽が定まる個別の主張（命題）を抽象化したものであり、命題論理における最小の構成単位である。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="definition"
+                title="Definition 1.1-2 (論理結合子)"
+            >
+                <p>
+                    命題変数を組み合わせてより複雑な命題を作るための演算子を<strong>論理結合子（logical connectives）</strong>と呼ぶ。基本となるのは以下の 5 種類である。
+                </p>
+                <ul className="list-disc list-inside space-y-1 mt-2">
+                    <li><strong>否定（negation）：</strong> <InlineMath math="\neg" /> （〜でない）</li>
+                    <li><strong>連言（conjunction）：</strong> <InlineMath math="\land" /> （〜かつ〜）</li>
+                    <li><strong>選言（disjunction）：</strong> <InlineMath math="\lor" /> （〜または〜）</li>
+                    <li><strong>含意（implication）：</strong> <InlineMath math="\to" /> （〜ならば〜）</li>
+                    <li><strong>双条件（biconditional）：</strong> <InlineMath math="\leftrightarrow" /> （〜と同値である）</li>
+                </ul>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                これらの部品を「文法的に正しく」並べた記号の列を論理式と呼びます。その正しい並べ方は、帰納的（再帰的）に定義されます。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 1.1-3 (論理式の帰納的定義)"
+            >
+                <p>
+                    <strong>論理式（well-formed formula, wff）</strong>の集合は、以下の規則によって帰納的に定義される。
+                </p>
+                <ol className="list-decimal list-inside space-y-1 mt-2">
+                    <li>任意の命題変数は論理式である。（これを原子論理式という）</li>
+                    <li><InlineMath math="\varphi" /> が論理式ならば、<InlineMath math="\neg\varphi" /> も論理式である。</li>
+                    <li><InlineMath math="\varphi" /> と <InlineMath math="\psi" /> が論理式ならば、<InlineMath math="(\varphi \land \psi)" />、<InlineMath math="(\varphi \lor \psi)" />、<InlineMath math="(\varphi \to \psi)" />、<InlineMath math="(\varphi \leftrightarrow \psi)" /> も論理式である。</li>
                 </ol>
                 <p>
-                    さらに、これらは以下の2つの公理を満たさなければならない。
+                    以上の規則を有限回適用して得られる記号列のみを論理式とする。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <strong>結合律（Associativity）：</strong> 任意の <InlineMath math="f : A \to B" />, <InlineMath math="g : B \to C" />, <InlineMath math="h : C \to D" /> に対して、
-                        <BlockMath math="(h \circ g) \circ f = h \circ (g \circ f)" />
-                    </li>
-                    <li>
-                        <strong>単位律（Identity law）：</strong> 任意の <InlineMath math="f : A \to B" /> に対して、
-                        <BlockMath math="\mathrm{id}_B \circ f = f \quad \text{かつ} \quad f \circ \mathrm{id}_A = f" />
-                    </li>
-                </ul>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title={<span>Example 1.1-1 (集合の圏 <InlineMath math="\mathbf{Set}" />)</span>}
+                title="Example 1.1-1 (論理式の例と括弧の省略)"
             >
                 <p>
-                    最も基本的で重要な圏が、集合と写像からなる圏 <strong><InlineMath math="\mathbf{Set}" /></strong> である。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><strong>対象：</strong> すべての（小さな）集合。</li>
-                    <li><strong>射：</strong> <InlineMath math="A" /> から <InlineMath math="B" /> への射は、通常の写像 <InlineMath math="f : A \to B" />。したがって <InlineMath math="\mathrm{Hom}(A, B)" /> は <InlineMath math="A" /> から <InlineMath math="B" /> への写像全体の集合である。</li>
-                    <li><strong>合成：</strong> 写像の通常の合成。</li>
-                    <li><strong>恒等射：</strong> 各集合 <InlineMath math="A" /> に対する恒等写像 <InlineMath math="\mathrm{id}_A(x) = x" />。</li>
-                </ul>
-                <p>
-                    写像の合成は結合法則を満たし、恒等写像は合成の単位元として振る舞うため、<InlineMath math="\mathbf{Set}" /> は明らかに圏の公理を満たす。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="「集まり」と「集合」の区別について"
-            >
-                <p>
-                    Definition 1.1-1 で対象の全体を「集合」ではなく意図的に「集まり（collection）」と呼びました。
-                    これは 3-14 数学基礎論 で学んだように、「すべての集合を集めたもの」はラッセルのパラドックスを引き起こすため、ZF公理系において「集合」として扱えず「真クラス（proper class）」となるからです。
+                    規則に従って構成された <InlineMath math="p" />、<InlineMath math="\neg p" />、<InlineMath math="(p \land q)" />、<InlineMath math="(p \to (\neg q \lor r))" /> などは正しい論理式である。
                 </p>
                 <p>
-                    そこで、圏論では以下の2つを厳密に区別します。
+                    一方、<InlineMath math="p \, q" />（結合子がない）、<InlineMath math="\land p" />（<InlineMath math="\land" /> の左側がない）、<InlineMath math="(p \to)" /> などの記号列は、規則から生成できないため論理式ではない。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><strong>局所小圏（locally small category）：</strong> <InlineMath math="\mathrm{Ob}(\mathcal{C})" /> は真クラスだが、各 <InlineMath math="A, B" /> 間の射の全体 <InlineMath math="\mathrm{Hom}(A, B)" /> は必ず「集合」になっている圏。<InlineMath math="\mathbf{Set}" /> や群の圏 <InlineMath math="\mathbf{Grp}" /> など、通常の数学で現れる圏のほとんどはこれです。</li>
-                    <li><strong>小圏（small category）：</strong> 射だけでなく、対象の全体 <InlineMath math="\mathrm{Ob}(\mathcal{C})" /> も「集合」であるような小さな圏。</li>
-                </ul>
                 <p>
-                    本コース（および通常の数学）で扱う圏は、特に断りがない限り「局所小圏」を指します。
+                    厳密には多数の括弧が必要になるため、慣習として<strong>結合の強さ（優先順位）</strong>を定めて括弧を省略することが多い。優先順位は強い順に
+                    <BlockMath math="\neg \quad > \quad \land, \lor \quad > \quad \to, \leftrightarrow" />
+                    とする。これにより、例えば <InlineMath math="(\neg p \lor q) \to r" /> は <InlineMath math="\neg p \lor q \to r" /> と書くことができる。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">結合律と単位律の確認</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">真理値割り当てと真理表</h2>
 
             <p className="leading-relaxed">
-                群論の単位元が一意であったのと同様に、圏における恒等射も、公理からその一意性が証明できます。
+                論理式という「記号の並び（構文）」に対して、それが真か偽かという「意味（意味論）」を与えます。
             </p>
 
             <ContentBox
-                type="proposition"
-                title="Proposition 1.1-1 (恒等射の一意性)"
+                type="definition"
+                title="Definition 1.1-4 (付値 / 真理値割り当て)"
             >
                 <p>
-                    圏 <InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="A" /> に対して、単位律を満たす射は <InlineMath math="\mathrm{id}_A" /> しか存在しない。
-                    すなわち、ある射 <InlineMath math="i \in \mathrm{Hom}(A, A)" /> が、任意の射 <InlineMath math="f : X \to A" /> と <InlineMath math="g : A \to Y" /> に対して
-                    <BlockMath math="i \circ f = f \quad \text{かつ} \quad g \circ i = g" />
-                    を満たすならば、必ず <InlineMath math="i = \mathrm{id}_A" /> である。
+                    命題変数の集合から真理値の集合 <InlineMath math="\{\top, \bot\}" /> への写像 <InlineMath math="v" /> を<strong>付値（valuation）</strong>または真理値割り当てという。
                 </p>
+                <p>
+                    付値 <InlineMath math="v" /> が与えられたとき、任意の論理式 <InlineMath math="\varphi" /> の真理値 <InlineMath math="v(\varphi) \in \{\top, \bot\}" /> を以下の規則で帰納的に拡張して定める。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="v(\neg\varphi) = \top \iff v(\varphi) = \bot" /></li>
+                    <li><InlineMath math="v(\varphi \land \psi) = \top \iff v(\varphi) = \top" /> かつ <InlineMath math="v(\psi) = \top" /></li>
+                    <li><InlineMath math="v(\varphi \lor \psi) = \top \iff v(\varphi) = \top" /> または <InlineMath math="v(\psi) = \top" /></li>
+                    <li><InlineMath math="v(\varphi \to \psi) = \top \iff v(\varphi) = \bot" /> または <InlineMath math="v(\psi) = \top" /></li>
+                    <li><InlineMath math="v(\varphi \leftrightarrow \psi) = \top \iff v(\varphi) = v(\psi)" /></li>
+                </ul>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                特に「含意（<InlineMath math="\to" />）」の真理値は、日常言語の「ならば」の感覚と少し異なるため注意が必要です。
+            </p>
+
             <ContentBox
-                type="proof"
-                title="Proof"
+                type="example"
+                title="Example 1.1-2 (含意の真理表)"
             >
                 <p>
-                    射 <InlineMath math="i \circ \mathrm{id}_A" /> を2通りの視点から計算する。
+                    含意 <InlineMath math="p \to q" /> は、「<InlineMath math="p" /> が真（<InlineMath math="\top" />）で <InlineMath math="q" /> が偽（<InlineMath math="\bot" />）のときのみ偽（<InlineMath math="\bot" />）」となり、それ以外はすべて真（<InlineMath math="\top" />）となる。
                 </p>
-                <p>
-                    まず、<InlineMath math="i" /> は右単位律（<InlineMath math="g \circ i = g" />）を満たすので、<InlineMath math="g" /> として <InlineMath math="\mathrm{id}_A" /> を代入すると、
-                    <BlockMath math="\mathrm{id}_A \circ i = \mathrm{id}_A" />
-                    となる。
-                </p>
-                <p>
-                    次に、<InlineMath math="\mathrm{id}_A" /> は本来の恒等射であり、左単位律（<InlineMath math="\mathrm{id}_A \circ f = f" />）を満たすので、<InlineMath math="f" /> として <InlineMath math="i" /> を代入すると、
-                    <BlockMath math="\mathrm{id}_A \circ i = i" />
-                    となる。
-                </p>
-                <p>
-                    この2つの式を繋ぎ合わせることで、
-                    <BlockMath math="i = \mathrm{id}_A \circ i = \mathrm{id}_A" />
-                    が得られ、一意性が証明された。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
+                <div className="overflow-x-auto my-4">
+                    <table className="min-w-max border-collapse border border-slate-300 dark:border-slate-600">
+                        <thead>
+                            <tr className="bg-slate-100 dark:bg-slate-800">
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="p" /></th>
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="q" /></th>
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="p \to q" /></th>
+                            </tr>
+                        </thead>
+                        <tbody className="text-center">
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\top" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\top" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\top" /></td>
+                            </tr>
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\top" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\bot" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\bot" /></td>
+                            </tr>
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\bot" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\top" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><strong><InlineMath math="\top" /></strong></td>
+                            </tr>
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\bot" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><InlineMath math="\bot" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2"><strong><InlineMath math="\top" /></strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p>
+                    「<InlineMath math="p" /> が偽のときは、<InlineMath math="q" /> が何であっても全体としては真になる（空虚な真）」という規則は、数学的な推論を矛盾なく構築するために不可欠な設計である。
+                </p>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title={<span>Example 1.1-2 (群の圏 <InlineMath math="\mathbf{Grp}" /> における公理の確認)</span>}
+                title="Example 1.1-3 (真理表による評価)"
             >
                 <p>
-                    群とその準同型写像がなす圏 <strong><InlineMath math="\mathbf{Grp}" /></strong> を考える。
+                    より複雑な論理式 <InlineMath math="\neg p \to (p \to q)" /> の真理値を、<InlineMath math="p, q" /> の全 4 通りの組み合わせについて計算してみよう。
                 </p>
                 <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><strong>対象：</strong> 群 <InlineMath math="G, H, \ldots" /> の集まり。</li>
-                    <li><strong>射：</strong> <InlineMath math="\mathrm{Hom}(G, H)" /> は、群準同型写像 <InlineMath math="f : G \to H" /> 全体の集合。</li>
-                    <li><strong>合成：</strong> 2つの群準同型写像の合成は再び群準同型写像になるため、合成は <InlineMath math="\mathbf{Grp}" /> の中で閉じている。</li>
-                    <li><strong>恒等射：</strong> 群 <InlineMath math="G" /> 上の恒等写像 <InlineMath math="\mathrm{id}_G(x) = x" /> は明らかに群準同型である。</li>
+                    <li><InlineMath math="p = \top, q = \top" /> のとき：<InlineMath math="\neg p = \bot" />、<InlineMath math="p \to q = \top" />。前件が <InlineMath math="\bot" /> なので全体は <InlineMath math="\top" />。</li>
+                    <li><InlineMath math="p = \top, q = \bot" /> のとき：<InlineMath math="\neg p = \bot" />、<InlineMath math="p \to q = \bot" />。前件が <InlineMath math="\bot" /> なので全体は <InlineMath math="\top" />。</li>
+                    <li><InlineMath math="p = \bot, q = \top" /> のとき：<InlineMath math="\neg p = \top" />、<InlineMath math="p \to q = \top" />。前件が <InlineMath math="\top" />、後件が <InlineMath math="\top" /> なので全体は <InlineMath math="\top" />。</li>
+                    <li><InlineMath math="p = \bot, q = \bot" /> のとき：<InlineMath math="\neg p = \top" />、<InlineMath math="p \to q = \top" />。前件が <InlineMath math="\top" />、後件が <InlineMath math="\top" /> なので全体は <InlineMath math="\top" />。</li>
                 </ul>
                 <p>
-                    合成の結合律や単位律は、群の要素の性質ではなく、そもそも「写像の合成」という操作自体が持つ普遍的な性質であるため、特別な計算なしに成立することがわかる。
+                    結果として、この論理式は変数にどんな真理値を代入しても必ず真（<InlineMath math="\top" />）になることがわかる。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>圏（Category）</strong>は、「対象」と「射」、および射の「合成」の規則を備えた体系である。</li>
-                    <li>合成は<strong>結合律</strong>を満たし、各対象には合成の単位元となる<strong>恒等射</strong>が存在しなければならない。</li>
-                    <li>圏論の目的は、対象の内部構造（集合の元など）を忘却し、対象間の関係（射）のネットワークとして数学を記述し直すことである。</li>
+                    <li>命題変数を論理結合子（<InlineMath math="\neg, \land, \lor, \to, \leftrightarrow" />）で有限回つないだ記号列を論理式という。</li>
+                    <li>論理式の意味は、各命題変数に対する真・偽の割り当て（付値）から帰納的に計算される。</li>
+                    <li>特に含意 <InlineMath math="p \to q" /> は、前件 <InlineMath math="p" /> が偽であれば無条件に真となるよう定義されている。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -49,16 +49,24 @@ export default function LimitUniquenessAndRules() {
             </ContentBox>
 
             <p>
+                一意性の定理は、「極限値」という言葉が矛盾なく定まることの保証でした。実際の計算でこの性質がどのように働くか、簡単な例で確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-1 (一意性の使い方)">
+                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> <InlineMath math="(x \neq 1)" /> について、<InlineMath math="x \neq 1" /> では <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\lim_{x \to 1} f(x) = 2" /> である。Theorem 1.2-1 より、極限値は <InlineMath math="2" /> ただ一つであり、たとえば <InlineMath math="3" /> に収束することはない。実際、<InlineMath math="\varepsilon = \tfrac{1}{2}" /> に対してどんな <InlineMath math="\delta > 0" /> をとっても、<InlineMath math="1" /> に近い <InlineMath math="x" /> では <InlineMath math="|f(x) - 3| \geq 1 > \tfrac{1}{2}" /> となる。</p>
+            </ContentBox>
+
+            <p>
                 極限の一意性は、「極限値」という概念が well-defined（矛盾なく定まる）であることを保証する根本的な定理です。
                 次に、極限の計算を実際に行うための基本的な道具——四則演算の極限定理——を証明します。
-                これらの証明はすべて ε-δ 論法の実践的な練習となります。
+                これらの証明はすべて <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法の実践的な練習となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極限の代数的性質</h2>
 
-            <ContentBox type="theorem" title="Theorem 1.2-2 (極限の四則演算：ε-δ を用いた証明)">
+            <ContentBox type="theorem" title={<span>Theorem 1.2-2 (極限の四則演算：<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> を用いた証明)</span>}>
                 <p className="leading-relaxed">
                     <InlineMath math="\lim_{x \to a} f(x) = L" />、<InlineMath math="\lim_{x \to a} g(x) = M" /> が成り立つとき、次が成り立つ。
                 </p>
@@ -70,62 +78,41 @@ export default function LimitUniquenessAndRules() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (和の極限)">
-                <p className="leading-relaxed">
-                    (1) の和の極限を証明する。任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。
-                </p>
-                <p className="leading-relaxed mt-2">
-                    <InlineMath math="\lim_{x \to a} f(x) = L" /> より、ある <InlineMath math="\delta_1 > 0" /> が存在して、
-                </p>
-                <BlockMath math="0 < |x - a| < \delta_1 \implies |f(x) - L| < \frac{\varepsilon}{2}" />
-                <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to a} g(x) = M" /> より、ある <InlineMath math="\delta_2 > 0" /> が存在して、
-                </p>
-                <BlockMath math="0 < |x - a| < \delta_2 \implies |g(x) - M| < \frac{\varepsilon}{2}" />
-                <p className="leading-relaxed">
-                    <InlineMath math="\delta = \min(\delta_1, \delta_2)" /> とおく。<InlineMath math="0 < |x - a| < \delta" /> なる任意の <InlineMath math="x" /> に対して、三角不等式より
-                </p>
-                <BlockMath math="\begin{aligned} |(f(x) + g(x)) - (L + M)| &\leq |f(x) - L| + |g(x) - M| \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \end{aligned}" />
-                <p className="leading-relaxed">
-                    よって <InlineMath math="\lim_{x \to a} (f(x) + g(x)) = L + M" /> が示された。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof (積の極限)">
-                <p className="leading-relaxed">
-                    (3) の積の極限を証明する。任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。
-                    まず、次のように式変形する。
-                </p>
-                <BlockMath math="\begin{aligned} |f(x)g(x) - LM| &= |f(x)g(x) - Lg(x) + Lg(x) - LM| \\ &\leq |g(x)| \cdot |f(x) - L| + |L| \cdot |g(x) - M| \end{aligned}" />
-                <p className="leading-relaxed">
-                    <InlineMath math="|g(x)|" /> を上から抑える必要がある。<InlineMath math="\lim_{x \to a} g(x) = M" /> より、<InlineMath math="\varepsilon = 1" /> に対するある <InlineMath math="\delta_0 > 0" /> が存在して、
-                    <InlineMath math="0 < |x - a| < \delta_0" /> ならば <InlineMath math="|g(x) - M| < 1" /> であり、三角不等式より <InlineMath math="|g(x)| < |M| + 1" /> となる。
-                </p>
-                <p className="leading-relaxed mt-2">
-                    <InlineMath math="K = |M| + 1" /> とおく。次に、<InlineMath math="\delta_1, \delta_2 > 0" /> を
-                </p>
-                <BlockMath math="0 < |x - a| < \delta_1 \implies |f(x) - L| < \frac{\varepsilon}{2K}" />
-                <BlockMath math="0 < |x - a| < \delta_2 \implies |g(x) - M| < \frac{\varepsilon}{2(|L| + 1)}" />
-                <p className="leading-relaxed">
-                    を満たすように選ぶ。<InlineMath math="\delta = \min(\delta_0, \delta_1, \delta_2)" /> とおけば、<InlineMath math="0 < |x - a| < \delta" /> なる任意の <InlineMath math="x" /> に対して、
-                </p>
-                <BlockMath math="\begin{aligned} |f(x)g(x) - LM| &\leq K \cdot \frac{\varepsilon}{2K} + |L| \cdot \frac{\varepsilon}{2(|L| + 1)} \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \end{aligned}" />
-                <p className="leading-relaxed">
-                    よって <InlineMath math="\lim_{x \to a} f(x)g(x) = LM" /> が示された。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。</p>
+                <p className="mt-2">(1) 和の極限。<InlineMath math="\lim f = L" /> より、ある <InlineMath math="\delta_1 > 0" /> が存在して <InlineMath math="0 < |x - a| < \delta_1" /> ならば <InlineMath math="|f(x) - L| < \dfrac{\varepsilon}{2}" /> となる。同様に <InlineMath math="\lim g = M" /> より、ある <InlineMath math="\delta_2 > 0" /> が存在して <InlineMath math="0 < |x - a| < \delta_2" /> ならば <InlineMath math="|g(x) - M| < \dfrac{\varepsilon}{2}" /> となる。<InlineMath math="\delta = \min(\delta_1, \delta_2)" /> とおくと、<InlineMath math="0 < |x - a| < \delta" /> のとき</p>
+                <BlockMath math="|(f(x) + g(x)) - (L + M)| \leq |f(x) - L| + |g(x) - M| < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(2) スカラー倍の極限。<InlineMath math="c = 0" /> なら自明である。<InlineMath math="c \neq 0" /> のとき、<InlineMath math="\lim f = L" /> より <InlineMath math="\dfrac{\varepsilon}{|c|}" /> に対する <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta" /> ならば <InlineMath math="|cf(x) - cL| = |c||f(x) - L| < \varepsilon" /> となる。</p>
+                <p className="mt-2">(3) 積の極限。<InlineMath math="\lim g = M" /> より、<InlineMath math="\varepsilon = 1" /> に対するある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta_0" /> ならば <InlineMath math="|g(x) - M| < 1" />、したがって <InlineMath math="|g(x)| < |M| + 1 =: K" /> となる。また</p>
+                <BlockMath math="|f(x)g(x) - LM| \leq |g(x)||f(x) - L| + |L||g(x) - M|" />
+                <p className="mt-2">と評価できる。<InlineMath math="\delta_1, \delta_2 > 0" /> を、<InlineMath math="0 < |x - a| < \delta_1" /> ならば <InlineMath math="|f(x) - L| < \dfrac{\varepsilon}{2K}" />、<InlineMath math="0 < |x - a| < \delta_2" /> ならば <InlineMath math="|g(x) - M| < \dfrac{\varepsilon}{2(|L| + 1)}" /> をみたすようにとり、<InlineMath math="\delta = \min(\delta_0, \delta_1, \delta_2)" /> とおく。<InlineMath math="0 < |x - a| < \delta" /> のとき</p>
+                <BlockMath math="|f(x)g(x) - LM| < K \cdot \dfrac{\varepsilon}{2K} + |L| \cdot \dfrac{\varepsilon}{2(|L| + 1)} < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(4) 商の極限。まず <InlineMath math="\lim \dfrac{1}{g} = \dfrac{1}{M}" /> を示す。<InlineMath math="M \neq 0" /> であるから、<InlineMath math="\varepsilon = \dfrac{|M|}{2}" /> に対するある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta_0" /> ならば <InlineMath math="|g(x) - M| < \dfrac{|M|}{2}" />、したがって <InlineMath math="|g(x)| > \dfrac{|M|}{2}" /> となる。このとき</p>
+                <BlockMath math="\left|\dfrac{1}{g(x)} - \dfrac{1}{M}\right| = \dfrac{|g(x) - M|}{|g(x)||M|} < \dfrac{2}{M^2}|g(x) - M|" />
+                <p className="mt-2">である。<InlineMath math="\lim g = M" /> より、<InlineMath math="\dfrac{M^2\varepsilon}{2}" /> に対するある <InlineMath math="\delta_1 > 0" /> をとり、<InlineMath math="\delta = \min(\delta_0, \delta_1)" /> とおけば、<InlineMath math="0 < |x - a| < \delta" /> で <InlineMath math="\left|\dfrac{1}{g(x)} - \dfrac{1}{M}\right| < \varepsilon" /> となる。したがって (3) の積の極限より、<InlineMath math="\lim \dfrac{f}{g} = L \cdot \dfrac{1}{M} = \dfrac{L}{M}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                和と積の証明で見たように、極限の四則演算の証明は「<InlineMath math="\varepsilon" /> を分配してそれぞれの罩を押さえる」というテクニックが共通しています。
-                積の極限では、<InlineMath math="|g(x)|" /> を上から押さえるために <InlineMath math="\delta_0" /> を先に取るというひと工夫が必要でした。
-                この種の事前評価の技法は、解析学の証明で繰り返し現れます。
+                この定理が実際の計算でどう使われるかを、具体例で見ておきます。
             </p>
+
+            <ContentBox type="example" title="Example 1.2-2 (多項式・有理関数の極限)">
+                <p><InlineMath math="\lim_{x \to 2} \dfrac{x^3 - 2x}{x + 1}" /> を求める。<InlineMath math="\lim_{x \to 2} x = 2" /> と積の極限から <InlineMath math="\lim_{x \to 2}(x^3 - 2x) = 8 - 4 = 4" />、<InlineMath math="\lim_{x \to 2}(x + 1) = 3 \neq 0" /> であるから、商の極限より <InlineMath math="\dfrac{4}{3}" /> を得る。一般に、多項式 <InlineMath math="p" /> と <InlineMath math="q" /> について <InlineMath math="q(a) \neq 0" /> ならば <InlineMath math="\lim_{x \to a} \dfrac{p(x)}{q(x)} = \dfrac{p(a)}{q(a)}" /> が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.2-3 (商の規則が使えない場合)">
+                <p><InlineMath math="\lim_{x \to 0} \dfrac{x^2}{x}" /> では、分母の極限が <InlineMath math="0" /> であるため商の極限の規則は適用できない。しかし <InlineMath math="x \neq 0" /> では <InlineMath math="\dfrac{x^2}{x} = x" /> と約分できるので、極限は <InlineMath math="0" /> である。商の規則の仮定 <InlineMath math="M \neq 0" /> が満たされない場合は、式を変形してから極限をとる必要がある。</p>
+            </ContentBox>
+
+            <p>
+                上の証明は、<InlineMath math="\varepsilon" /> を2つの評価に分配し、各因子を別々に押さえるという共通の発想で貫かれています。積の極限で <InlineMath math="|g(x)|" /> の上界を先に確保したように、あらかじめ <InlineMath math="x" /> の範囲を制限して他の因子を抑える手法は、解析学の証明で繰り返し現れます。
+            </p>
+
             <p className="mt-2">
                 最後に、極限を求めるためのもう一つの強力なツールである「はさみうちの原理」を紹介します。
             </p>
@@ -170,7 +157,11 @@ export default function LimitUniquenessAndRules() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.2-1 (はさみうちの原理の応用)">
+            <p>
+                この原理を実際の極限計算に用いる例を見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-4 (はさみうちの原理の応用)">
                 <p className="leading-relaxed">
                     <InlineMath math="\lim_{x \to 0} x^2 \sin\frac{1}{x} = 0" /> を示す。
                 </p>
@@ -184,6 +175,20 @@ export default function LimitUniquenessAndRules() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.2-5 (基本的な三角関数の極限)">
+                <p><InlineMath math="\lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> を示す。<InlineMath math="0 < |x| < \dfrac{\pi}{2}" /> とする。単位円上で、扇形の面積が三角形 <InlineMath math="\mathrm{OAB}" /> の面積より大きく、接線で作る三角形の面積より小さいことから、<InlineMath math="x > 0" /> のとき</p>
+                <BlockMath math="\dfrac{1}{2}\sin x < \dfrac{1}{2}x < \dfrac{1}{2}\tan x" />
+                <p className="mt-2">が成り立つ。これより <InlineMath math="\cos x < \dfrac{\sin x}{x} < 1" /> を得る。この不等式の各辺は <InlineMath math="x" /> の偶関数であるから、<InlineMath math="x < 0" /> でも成り立つ。<InlineMath math="\lim_{x \to 0} \cos x = 1" /> であるから、はさみうちの原理により <InlineMath math="\lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> である。</p>
+            </ContentBox>
+
+            <p>
+                はさみうちの原理は、関数の値そのものを直接求められないときに、上下から評価して極限を確定する方法です。
+            </p>
+
+            <ContentBox type="remark" title="はさみうちの原理の使いどころ">
+                <p>はさみうちの原理が最も威力を発揮するのは、<InlineMath math="\sin\frac{1}{x}" /> のように振動する因子を含む関数です。振動する因子自体には極限がなくても、絶対値が <InlineMath math="1" /> 以下であることさえ分かれば、<InlineMath math="x^2" /> のような <InlineMath math="0" /> に収束する因子との積は <InlineMath math="0" /> に収束します。一方で、<InlineMath math="x\sin\frac{1}{x}" /> のような場合は <InlineMath math="|x\sin\frac{1}{x}| \leq |x|" /> と評価でき、同様に <InlineMath math="0" /> に収束します。この考え方は、のちに積分の評価や級数の収束判定で何度も登場します。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§1.2 のまとめ">
@@ -191,6 +196,7 @@ export default function LimitUniquenessAndRules() {
                     <li>極限値は存在すればただ一つである（一意性、Theorem 1.2-1）。</li>
                     <li>極限の和・スカラー倍・積・商は、それぞれ計算可能である（Theorem 1.2-2）。証明はすべて <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> に基づく。</li>
                     <li>はさみうちの原理は、上下から挟まれた関数の極限を確定させる重要なツールである（Theorem 1.2-3）。</li>
+                    <li>商の極限の規則には <InlineMath math="M \neq 0" /> の仮定が必要であり、分母の極限が <InlineMath math="0" /> のときは式の変形が必要である。<InlineMath math="\lim_{x \to 0} \frac{\sin x}{x} = 1" /> は、はさみうちの原理で証明される。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,151 +2,117 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DefinitionAndEquationsOfGeodesics() {
+export default function SectionDefinitionOfCoveringMap() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                平面上において「最も真っ直ぐな線」あるいは「2点間を結ぶ最短の線」は直線です。では、曲がった曲面上において直線の役割を果たす曲線はどのようなものでしょうか。この章では、曲面上の「真っ直ぐな線」である「測地線（geodesic）」について学びます。
+                基本群の計算（特に円周の基本群）において「直線を巻き付ける」というアイデアを用いましたが、これを一般の空間に対して厳密に定式化したものが「被覆空間（covering space）」の理論です。この章では、被覆写像の定義とその基本的な性質について学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">測地線の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">被覆写像の定義と例</h2>
 
             <p className="leading-relaxed">
-                曲面上の曲線が「曲面上から見て真っ直ぐ」であるということは、曲線が余計な横ブレをせず、ただ曲面の凹凸に沿ってのみ曲がっていることを意味します。
+                局所的に見れば「複数のコピーが重なっている」ように見える連続写像を被覆写像と呼びます。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 6.1-1 (測地線)"
+                title="Definition 6.1-1 (被覆写像と被覆空間)"
             >
                 <p>
-                    正則曲面 <InlineMath math="S" /> 上の弧長パラメータ付き曲線 <InlineMath math="\alpha(s)" /> が<strong>測地線（geodesic）</strong>であるとは、その加速度ベクトル <InlineMath math="\alpha''(s)" /> が、至るところで曲面の法線方向（単位法ベクトル <InlineMath math="\mathbf{N}" /> の方向）を向くことをいう。
+                    2つの位相空間 <InlineMath math="\tilde{X}" /> と <InlineMath math="X" /> に対して、全射な連続写像 <InlineMath math="p : \tilde{X} \to X" /> が<strong>被覆写像（covering map）</strong>であるとは、<InlineMath math="X" /> の任意の点 <InlineMath math="x" /> に対して、次のような条件を満たす開近傍 <InlineMath math="U" />（<InlineMath math="x \in U" />）が存在することである。
                 </p>
                 <p>
-                    すなわち、接ベクトル <InlineMath math="T(s) = \alpha'(s)" /> の微分が接平面 <InlineMath math="T_p S" /> 成分を持たないことと同値である。
-                    （この接平面への射影成分を「測地曲率」といい、これが <InlineMath math="0" /> であることが測地線の条件である。）
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この幾何学的な定義を、曲面のパラメータ <InlineMath math="(u,v)" /> に関する微分方程式に翻訳することができます。ここで前章で導入したクリストッフェル記号が活躍します。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 6.1-2 (測地方程式)"
-            >
-                <p>
-                    曲面上の曲線 <InlineMath math="\alpha = \mathbf{x}(u(s), v(s))" /> が測地線であるための必要十分条件は、パラメータの関数 <InlineMath math="u(s), v(s)" /> が次の連立常微分方程式を満たすことである。
-                    <BlockMath math="\ddot{u} + \Gamma^1_{11}\dot{u}^2 + 2\Gamma^1_{12}\dot{u}\dot{v} + \Gamma^1_{22}\dot{v}^2 = 0" />
-                    <BlockMath math="\ddot{v} + \Gamma^2_{11}\dot{u}^2 + 2\Gamma^2_{12}\dot{u}\dot{v} + \Gamma^2_{22}\dot{v}^2 = 0" />
-                    （ここで <InlineMath math="\dot{u} = \frac{du}{ds}, \ddot{u} = \frac{d^2u}{ds^2}" /> などである。）
+                    <InlineMath math="U" /> の逆像 <InlineMath math="p^{-1}(U)" /> は、互いに素な開集合の和として次のように表される。
+                    <BlockMath math="p^{-1}(U) = \bigsqcup_{\alpha \in A} V_\alpha" />
+                    さらに、各 <InlineMath math="\alpha \in A" /> について、制限写像 <InlineMath math="p|_{V_\alpha} : V_\alpha \to U" /> は<strong>同相写像</strong>となる。
                 </p>
                 <p>
-                    これを<strong>測地方程式（geodesic equations）</strong>という。
+                    このとき、<InlineMath math="\tilde{X}" /> を <InlineMath math="X" /> の<strong>被覆空間（covering space）</strong>と呼び、<InlineMath math="X" /> を底空間（base space）と呼ぶ。また、<InlineMath math="U" /> を均等被覆近傍（evenly covered neighborhood）と呼び、各 <InlineMath math="V_\alpha" /> を <InlineMath math="U" /> 上の<strong>シート（sheet）</strong>と呼ぶ。
                 </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この測地方程式の形から、ある点からある方向へ向かう測地線が局所的に必ず一つだけ存在することが保証されます。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 6.1-1 (測地線の存在と一意性)"
-            >
-                <p>
-                    曲面 <InlineMath math="S" /> 上の任意の点 <InlineMath math="p \in S" /> と、その接平面内の任意の非零ベクトル <InlineMath math="v \in T_p S" /> が与えられたとき、初期条件 <InlineMath math="\alpha(0) = p" /> かつ <InlineMath math="\alpha'(0) = v" /> を満たす測地線 <InlineMath math="\alpha(s)" /> が、（少なくとも <InlineMath math="s=0" /> を含む十分小さい区間で）<strong>ただ一つ存在する</strong>。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    測地方程式は、未知関数 <InlineMath math="u(s), v(s)" /> に関する2階の非線形常微分方程式系である。
-                    これを新しい変数 <InlineMath math="w_1 = \dot{u}, w_2 = \dot{v}" /> を導入することで、<InlineMath math="(u, v, w_1, w_2)" /> に関する1階の常微分方程式系に書き換えることができる。
-                </p>
-                <p>
-                    <BlockMath math="\dot{w}_1 = - (\Gamma^1_{11}w_1^2 + 2\Gamma^1_{12}w_1 w_2 + \Gamma^1_{22}w_2^2)" />
-                    <BlockMath math="\dot{w}_2 = - (\Gamma^2_{11}w_1^2 + 2\Gamma^2_{12}w_1 w_2 + \Gamma^2_{22}w_2^2)" />
-                </p>
-                <p>
-                    クリストッフェル記号 <InlineMath math="\Gamma^k_{ij}" /> は曲面が正則（<InlineMath math="C^\infty" />）である限り滑らかな関数であるため、この常微分方程式の右辺は局所的にリプシッツ連続となる。
-                    したがって、常微分方程式の解の存在と一意性の定理（ピカール・リンデレフの定理）より、与えられた初期値 <InlineMath math="(u(0), v(0))" /> と <InlineMath math="(\dot{u}(0), \dot{v}(0))" /> に対して、解が局所的に一意に存在する。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">測地線の局所最短性</h2>
-
-            <p className="leading-relaxed">
-                測地線のもう一つの重要な側面は、「最短経路」としての性質です。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 6.1-2 (局所最短性)"
-            >
-                <p>
-                    曲面 <InlineMath math="S" /> 上の十分近い2点を結ぶ曲線の中で、長さを最小にする曲線は必ず測地線である。
-                    逆に、測地線の十分短い弧は、その両端点を結ぶ曲面上の曲線の中で長さを局所的に最小化する。
-                </p>
-                <p>
-                    （ただし、大域的には必ずしも最短であるとは限らない。例えば球面上の大円の「遠回り」する弧は測地線だが、最短ではない。）
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    この証明は変分法（3-6）の理論を用いる。
-                    曲面上の曲線 <InlineMath math="\gamma(t) = \mathbf{x}(u(t), v(t))" /> の長さを与える汎関数（エネルギー汎関数）を考える。
-                    <BlockMath math="E[\gamma] = \frac{1}{2} \int_a^b \left( E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2 \right) dt" />
-                </p>
-                <p>
-                    この汎関数が極小値をとるための必要条件（オイラー＝ラグランジュ方程式）を計算する。
-                    <InlineMath math="u" /> および <InlineMath math="v" /> に関する第一変分を計算して <InlineMath math="0" /> とおくと、式を整理する過程で第一基本形式の微分の組み合わせが現れ、最終的にそれはまさに「測地方程式」と完全に一致する。
-                </p>
-                <p>
-                    すなわち、「長さを停留させる曲線」と「加速度が法線方向を向く曲線（測地線）」は数学的に等価であることが示される。第二変分の正値性から、十分短い区間ではこれが実際に最小値を与えることも確認できる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title="Example 6.1-1 (平面の測地線)"
+                title={<span>Example 6.1-1 (<InlineMath math="p : \mathbb{R} \to S^1" /> は被覆写像)</span>}
             >
                 <p>
-                    もっとも簡単な例として、平面の測地線を求めてみよう。
-                    平面の第一基本形式は <InlineMath math="E=1, F=0, G=1" />（定数）であった。
+                    指数写像 <InlineMath math="p : \mathbb{R} \to S^1" />、<InlineMath math="p(t) = e^{2\pi i t}" /> は被覆写像である。
                 </p>
                 <p>
-                    係数がすべて定数であるため、その偏微分はすべて <InlineMath math="0" /> になる。したがって、クリストッフェル記号の公式から、すべての <InlineMath math="\Gamma^k_{ij}" /> は <InlineMath math="0" /> となる。
-                    これを測地方程式に代入すると、
-                    <BlockMath math="\ddot{u} = 0, \quad \ddot{v} = 0" />
-                    という極めて単純な微分方程式が得られる。
+                    底空間 <InlineMath math="S^1" /> 上の点として例えば <InlineMath math="1" /> をとり、その開近傍として「点 <InlineMath math="-1" /> を除いた開いた弧」<InlineMath math="U = S^1 \setminus \{-1\}" /> を考える。<br />
+                    この <InlineMath math="U" /> の逆像 <InlineMath math="p^{-1}(U)" /> は、実数直線 <InlineMath math="\mathbb{R}" /> 上の互いに交わらない開区間の無限個の和集合となる。
+                    <BlockMath math="p^{-1}(U) = \bigsqcup_{n \in \mathbb{Z}} \left( n - \frac{1}{2}, n + \frac{1}{2} \right)" />
                 </p>
                 <p>
-                    これを積分すると、<InlineMath math="u(s) = as + b" />、<InlineMath math="v(s) = cs + d" /> となる。これは平面上の「直線」のパラメータ表示に他ならない。よって、平面上の測地線は直線であることが数式からも確認できた。
+                    各開区間 <InlineMath math="V_n = (n - 1/2, n + 1/2)" /> において、<InlineMath math="p" /> は <InlineMath math="V_n" /> を <InlineMath math="U" /> に全単射で写し、その逆写像も連続（多価関数の対数関数の主値をとる操作に相当）であるため、<InlineMath math="p|_{V_n} : V_n \to U" /> は同相写像である。他の点の近傍についても同様に均等被覆近傍が取れるため、<InlineMath math="p" /> は被覆写像である。この被覆はシートが無限個（<InlineMath math="\mathbb{Z}" /> 個）ある「無限重被覆」である。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title={<span>Example 6.1-2 (<InlineMath math="n" />-重被覆写像)</span>}
+            >
+                <p>
+                    円周 <InlineMath math="S^1" /> から <InlineMath math="S^1" /> 自身への写像 <InlineMath math="p_n : S^1 \to S^1" /> を <InlineMath math="p_n(z) = z^n" />（<InlineMath math="n" /> は 2 以上の整数）で定める。これは円周を <InlineMath math="n" /> 回巻き付ける写像である。
+                </p>
+                <p>
+                    底空間の <InlineMath math="1 \in S^1" /> に対する逆像 <InlineMath math="p_n^{-1}(1)" /> は <InlineMath math="\{ e^{2\pi i k / n} \mid k=0,1,\ldots,n-1 \}" /> の <InlineMath math="n" /> 個の点からなる。この写像は各点の周りで局所的に同相であり、どの点の逆像も常に <InlineMath math="n" /> 枚のシートからなる。このような被覆を <strong><InlineMath math="n" />-重被覆（<InlineMath math="n" />-fold covering）</strong>と呼ぶ。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">被覆写像の基本性質</h2>
+
+            <p className="leading-relaxed">
+                定義から直ちに導かれる被覆写像の局所的な性質を確認します。
+            </p>
+
+            <ContentBox
+                type="proposition"
+                title="Proposition 6.1-1 (被覆写像は局所同相)"
+            >
+                <p>
+                    被覆写像 <InlineMath math="p : \tilde{X} \to X" /> は<strong>局所同相写像（local homeomorphism）</strong>である。すなわち、<InlineMath math="\tilde{X}" /> の任意の点 <InlineMath math="\tilde{x}" /> に対して、<InlineMath math="\tilde{x}" /> の開近傍 <InlineMath math="\tilde{U}" /> と <InlineMath math="p(\tilde{x})" /> の開近傍 <InlineMath math="U" /> が存在して、<InlineMath math="p|_{\tilde{U}} : \tilde{U} \to U" /> が同相写像となる。
+                </p>
+                <p>
+                    特に、被覆写像 <InlineMath math="p" /> は常に<strong>開写像（open map）</strong>（開集合を開集合に写す写像）である。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    <b>局所同相性：</b><InlineMath math="\tilde{x} \in \tilde{X}" /> に対して <InlineMath math="x = p(\tilde{x})" /> とおく。被覆写像の定義より、<InlineMath math="x" /> の均等被覆近傍 <InlineMath math="U" /> が存在し、<InlineMath math="p^{-1}(U) = \bigsqcup V_\alpha" /> となる。<InlineMath math="\tilde{x}" /> はこのいずれかのシート（これを <InlineMath math="V_{\alpha_0}" /> とする）に含まれる。定義より <InlineMath math="p|_{V_{\alpha_0}} : V_{\alpha_0} \to U" /> は同相写像であるため、これが求める局所同相性である。
+                </p>
+                <p>
+                    <b>開写像性：</b><InlineMath math="\tilde{X}" /> の任意の開集合 <InlineMath math="\tilde{W}" /> をとる。<InlineMath math="p(\tilde{W})" /> が <InlineMath math="X" /> で開集合であることを示せばよい。<InlineMath math="p(\tilde{W})" /> の任意の点 <InlineMath math="x" /> に対して、<InlineMath math="p(\tilde{x}) = x" /> となる <InlineMath math="\tilde{x} \in \tilde{W}" /> が存在する。上で構成した局所同相な近傍 <InlineMath math="V_{\alpha_0}" /> を用いると、<InlineMath math="\tilde{W} \cap V_{\alpha_0}" /> は <InlineMath math="\tilde{X}" /> の開集合であり、同相写像 <InlineMath math="p|_{V_{\alpha_0}}" /> によって <InlineMath math="X" /> の開集合に写される。これが <InlineMath math="x" /> を含む <InlineMath math="p(\tilde{W})" /> の開近傍となるため、<InlineMath math="p(\tilde{W})" /> は開集合である。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="被覆写像と位相不変量"
+            >
+                <p>
+                    被覆写像は局所的には単なる同相写像（コピー）に過ぎませんが、大域的な「シートの繋がり方（ねじれ方）」に空間の位相的な情報が隠されています。
+                </p>
+                <p>
+                    空間 <InlineMath math="X" /> がどのような被覆空間 <InlineMath math="\tilde{X}" /> を持ち得るか、あるいはシートの枚数（何重被覆か）がいくつあるかという問題は、<InlineMath math="X" /> の基本群 <InlineMath math="\pi_1(X)" /> の構造と完全に連動しています。次章（Chapter 7）では、この事実が「ガロア理論」と非常に似た美しい対応関係（ガロア対応）を持つことを見ていきます。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>曲面上の曲線で、加速度が常に曲面の法線方向を向くものを測地線と呼ぶ。</li>
-                    <li>測地線は、クリストッフェル記号を用いた2階の非線形常微分方程式（測地方程式）を満たす。</li>
-                    <li>ある点と初速度を指定すれば測地線は局所的に一意に存在し、さらに測地線は「局所的に距離を最小化する」性質（局所最短性）を持つ。</li>
+                    <li>被覆写像とは、底空間の各点の近くで、逆像が「互いに交わらない同相なシートの重なり」になっている連続写像のことである。</li>
+                    <li>代表的な例として、実数直線から円周への指数写像（無限重被覆）や、円周から円周への <InlineMath math="n" /> 乗写像（<InlineMath math="n" />-重被覆）がある。</li>
+                    <li>被覆写像は必ず局所同相写像であり、したがって開写像になる。</li>
                 </ul>
             </ContentBox>
         </section>

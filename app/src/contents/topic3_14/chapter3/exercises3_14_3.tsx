@@ -2,205 +2,179 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_14_Chapter3() {
+export default function Exercises3_13_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
-
                 <ExerciseProblem chapterId="3" number={1}>
                     <p>
-                        言語 <InlineMath math="\mathcal{L} = \{c, f, P\}" /> （<InlineMath math="c" /> は定数、<InlineMath math="f" /> は1引数関数、<InlineMath math="P" /> は1引数述語）の構造 <InlineMath math="\mathcal{M}" /> を以下のように定める。
-                    </p>
-                    <ul className="list-disc list-inside mt-2 space-y-1">
-                        <li>対象領域 <InlineMath math="M = \{1, 2, 3\}" /></li>
-                        <li><InlineMath math="c^\mathcal{M} = 1" /></li>
-                        <li><InlineMath math="f^\mathcal{M}(1)=2, f^\mathcal{M}(2)=3, f^\mathcal{M}(3)=1" /></li>
-                        <li><InlineMath math="P^\mathcal{M} = \{2, 3\}" /></li>
-                    </ul>
-                    <p className="mt-2">
-                        このとき、項 <InlineMath math="t \equiv f(f(c))" /> の解釈 <InlineMath math="t^\mathcal{M}" /> を計算せよ。
+                        正則曲面 <InlineMath math="\mathbf{p}(u, v)" /> において、第一基本形式（first fundamental form）の成分 <InlineMath math="E, F, G" /> の定義を偏微分ベクトル <InlineMath math="\mathbf{p}_u, \mathbf{p}_v" /> を用いて述べよ。また、それらを用いた微小線素の2乗 <InlineMath math="ds^2" /> の式を記述せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 3.1-2 に基づき、内側から順に計算する。
+                            Definition 3.1-1 より、第一基本形式の成分 <InlineMath math="E, F, G" /> は接ベクトル同士の内積として次のように定義される。
                         </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li><InlineMath math="c^\mathcal{M} = 1" /></li>
-                            <li><InlineMath math="f(c)^\mathcal{M} = f^\mathcal{M}(c^\mathcal{M}) = f^\mathcal{M}(1) = 2" /></li>
-                            <li><InlineMath math="f(f(c))^\mathcal{M} = f^\mathcal{M}(f(c)^\mathcal{M}) = f^\mathcal{M}(2) = 3" /></li>
-                        </ol>
-                        <p className="mt-2">
-                            したがって、<InlineMath math="t^\mathcal{M} = 3" /> である。
+                        <BlockMath math="E(u, v) = \mathbf{p}_u \cdot \mathbf{p}_u = |\mathbf{p}_u|^2" />
+                        <BlockMath math="F(u, v) = \mathbf{p}_u \cdot \mathbf{p}_v = \mathbf{p}_v \cdot \mathbf{p}_u" />
+                        <BlockMath math="G(u, v) = \mathbf{p}_v \cdot \mathbf{p}_v = |\mathbf{p}_v|^2" />
+                        <p>
+                            これらを用いて、曲面上の微小線素の2乗 <InlineMath math="ds^2" /> は次のように表される。
                         </p>
+                        <BlockMath math="ds^2 = E(u, v)(du)^2 + 2F(u, v)dudv + G(u, v)(dv)^2" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
                     <p>
-                        前問（問題 3.1）と同じ構造 <InlineMath math="\mathcal{M}" /> において、付値 <InlineMath math="\sigma(x) = 2" /> とするとき、論理式 <InlineMath math="\varphi \equiv P(f(x))" /> が充足されるか（<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> か）判定せよ。
+                        第一基本形式の成分 <InlineMath math="E, F, G" /> を用いた、パラメータ領域 <InlineMath math="D" /> 上の曲面の面積 <InlineMath math="A" /> を求める公式（面積の公式）を記述せよ。また、被積分関数の平方根の中身である <InlineMath math="EG - F^2" /> が偏微分ベクトルの外積のノルムの2乗と一致することを示せ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            充足関係の定義（Definition 3.2-1）に従い計算する。
+                            Theorem 3.2-2 より、曲面の面積 <InlineMath math="A" /> の公式は次の二重積分で与えられる。
                         </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li>項 <InlineMath math="f(x)" /> の解釈を求める。<InlineMath math="f(x)^{\mathcal{M},\sigma} = f^\mathcal{M}(\sigma(x)) = f^\mathcal{M}(2) = 3" />。</li>
-                            <li>述語 <InlineMath math="P" /> の解釈を確認する。<InlineMath math="P^\mathcal{M} = \{2, 3\}" />。</li>
-                            <li><InlineMath math="3 \in P^\mathcal{M}" /> であるため、<InlineMath math="\mathcal{M}, \sigma \models P(f(x))" /> は<strong>真（充足される）</strong>。</li>
-                        </ol>
+                        <BlockMath math="A = \iint_D \sqrt{E G - F^2} \, du \, dv" />
+                        <p>
+                            ベクトルの関係式（ラグランジュの恒等式）より、<InlineMath math="|\mathbf{p}_u \times \mathbf{p}_v|^2 = |\mathbf{p}_u|^2 |\mathbf{p}_v|^2 - (\mathbf{p}_u \cdot \mathbf{p}_v)^2" /> が成り立つ。成分の定義より <InlineMath math="|\mathbf{p}_u|^2 = E" />、<InlineMath math="|\mathbf{p}_v|^2 = G" />、<InlineMath math="\mathbf{p}_u \cdot \mathbf{p}_v = F" /> であるため、
+                        </p>
+                        <BlockMath math="|\mathbf{p}_u \times \mathbf{p}_v|^2 = EG - F^2" />
+                        <p>
+                            したがって、<InlineMath math="EG - F^2" /> は外積のノルムの2乗と一致する。
+                        </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
                     <p>
-                        「文 <InlineMath math="\varphi" /> が充足可能（satisfiable）である」ことの定義を簡潔に述べよ。また、文 <InlineMath math="\exists x\,(x \neq x)" /> が充足可能ではない理由を説明せよ。
+                        2つの正則曲面 <InlineMath math="S_1" /> と <InlineMath math="S_2" /> の間の等長写像（isometry）の定義を、第一基本形式を用いて述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            <strong>定義：</strong><br />
-                            文 <InlineMath math="\varphi" /> を真にする（<InlineMath math="\mathcal{M} \models \varphi" /> となる）ような構造 <InlineMath math="\mathcal{M}" /> が少なくとも1つ存在するとき、<InlineMath math="\varphi" /> は充足可能であるという。
+                            Definition 3.3-1 より、曲面 <InlineMath math="S_1" /> から曲面 <InlineMath math="S_2" /> への微分同相写像 <InlineMath math="\phi : S_1 \to S_2" /> が等長写像であるとは、任意の点において、<InlineMath math="\phi" /> によって対応する接ベクトルについての第一基本形式の値が等しいことをいう。
+                            パラメータ表示を用いると、共通のパラメータ <InlineMath math="(u, v)" /> に対して、<InlineMath math="S_1" /> の第一基本形式の成分を <InlineMath math="E_1, F_1, G_1" />、<InlineMath math="S_2" /> の成分を <InlineMath math="E_2, F_2, G_2" /> としたとき、すべての <InlineMath math="(u, v)" /> において
                         </p>
-                        <p className="mt-4">
-                            <strong>充足可能でない理由：</strong><br />
-                            等号 <InlineMath math="=" /> は、いかなる構造においても対象領域の元としての「厳密な一致」として解釈される。したがって、どのような元 <InlineMath math="a" /> に対しても <InlineMath math="a = a" /> は常に真であり、<InlineMath math="a \neq a" /> は常に偽となる。
-                            このため、<InlineMath math="\exists x\,(x \neq x)" /> を真にするような構造（および付値）は存在し得ない。
+                        <BlockMath math="E_1 = E_2, \quad F_1 = F_2, \quad G_1 = G_2" />
+                        <p>
+                            が成り立つことと同値である。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
-
                 <ExerciseProblem chapterId="3" number={4}>
                     <p>
-                        対象領域を整数全体 <InlineMath math="\mathbb{Z}" /> とし、<InlineMath math="<" /> を通常の大小関係とする構造 <InlineMath math="\mathcal{M} = (\mathbb{Z}, <)" /> を考える。
-                        この構造において、次の文が真であるか偽であるか理由とともに答えよ。
+                        半径 <InlineMath math="R" /> の円柱面をパラメータ表示 <InlineMath math="\mathbf{p}(u, v) = (R \cos u, R \sin u, v)" /> <InlineMath math="(0 < u < 2\pi, -\infty < v < \infty)" /> とおく。この曲面の第一基本形式の成分 <InlineMath math="E, F, G" /> を求めよ。
                     </p>
-                    <BlockMath math="\forall x\,\exists y\,(y < x \land \exists z\,(z < y))" />
                     <ExerciseSolution>
                         <p>
-                            <strong>結論： 真（True）</strong>
+                            まず偏微分ベクトルを計算する。
                         </p>
-                        <p className="mt-2">
-                            この文は「任意の整数 <InlineMath math="x" /> に対して、それより小さな整数 <InlineMath math="y" /> が存在し、さらにその <InlineMath math="y" /> より小さな整数 <InlineMath math="z" /> も存在する」という意味である。
+                        <BlockMath math="\mathbf{p}_u = (-R \sin u, R \cos u, 0)" />
+                        <BlockMath math="\mathbf{p}_v = (0, 0, 1)" />
+                        <p>
+                            次に第一基本形式の成分を計算する。
                         </p>
-                        <p className="mt-2">
-                            実際、任意の <InlineMath math="x" /> に対して <InlineMath math="y = x - 1" /> を選べば <InlineMath math="y < x" /> となり、さらにその <InlineMath math="y" /> に対して <InlineMath math="z = y - 1 = x - 2" /> を選べれば <InlineMath math="z < y" /> となる。
-                            整数全体の集合には最小元が存在せず、無限に小さな値をとり得るため、どのような <InlineMath math="x" /> に対してもこのような <InlineMath math="y, z" /> を（例えば <InlineMath math="x-1, x-2" /> として）常に見つけることができる。よって真である。
+                        <BlockMath math="\begin{aligned} E &= \mathbf{p}_u \cdot \mathbf{p}_u = (-R \sin u)^2 + (R \cos u)^2 + 0^2 \\ &= R^2(\sin^2 u + \cos^2 u) = R^2 \\ F &= \mathbf{p}_u \cdot \mathbf{p}_v = 0 \cdot (-R \sin u) + 0 \cdot R \cos u + 1 \cdot 0 = 0 \\ G &= \mathbf{p}_v \cdot \mathbf{p}_v = 0^2 + 0^2 + 1^2 = 1 \end{aligned}" />
+                        <p>
+                            よって成分は <InlineMath math="E = R^2, F = 0, G = 1" /> であり、第一基本形式は <InlineMath math="ds^2 = R^2 du^2 + dv^2" /> となる。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
                     <p>
-                        文 <InlineMath math="\varphi \equiv \exists x\,\exists y\,(x \neq y)" /> を考える。
+                        前問で考えた円柱面上の曲線が <InlineMath math="u(t) = t, v(t) = at" /> <InlineMath math="(t \in [0, 2\pi])" /> で与えられているとき、（この曲線は螺旋を表す）Theorem 3.2-1 を用いてこの曲線の長さ（弧長）を求めよ。
                     </p>
-                    <ol className="list-decimal list-inside space-y-1 mt-2">
-                        <li>この文が真となる構造の例を一つ挙げよ。</li>
-                        <li>この文が偽となる構造の例を一つ挙げよ。</li>
-                        <li>この文は「妥当式（valid formula）」か。</li>
-                    </ol>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <strong>真となる構造：</strong> 対象領域に少なくとも2つの異なる要素を含む構造。
-                                例えば、<InlineMath math="M = \{0, 1\}" /> かつ他の記号の解釈は任意とする構造。
-                            </li>
-                            <li>
-                                <strong>偽となる構造：</strong> 対象領域に要素が1つしか存在しない構造。
-                                例えば、<InlineMath math="M = \{0\}" /> とする構造。このとき、どのような変数への割り当てを選んでも <InlineMath math="x" /> と <InlineMath math="y" /> は同じ元 <InlineMath math="0" /> を指すため、<InlineMath math="x \neq y" /> は常に偽となる。
-                            </li>
-                            <li>
-                                <strong>結論： 妥当式ではない。</strong>
-                                妥当式であるためには「すべての」構造において真でなければならないが、(2)のように偽となる構造（反例。要素が1つの世界）が存在するため、妥当式ではない（充足可能ではある）。
-                            </li>
-                        </ol>
+                        <p>
+                            パラメータ <InlineMath math="t" /> の微小変化 <InlineMath math="dt" /> に対する <InlineMath math="u, v" /> の微分は <InlineMath math="\frac{du}{dt} = 1" />, <InlineMath math="\frac{dv}{dt} = a" /> である。
+                            円柱面の第一基本形式は <InlineMath math="E = R^2, F = 0, G = 1" /> であるから、Theorem 3.2-1 の弧長の公式の被積分関数は、
+                        </p>
+                        <BlockMath math="\begin{aligned} \frac{ds}{dt} &= \sqrt{E\left(\frac{du}{dt}\right)^2 + 2F\frac{du}{dt}\frac{dv}{dt} + G\left(\frac{dv}{dt}\right)^2} \\ &= \sqrt{R^2 (1)^2 + 0 + 1(a)^2} = \sqrt{R^2 + a^2} \end{aligned}" />
+                        <p>
+                            となる。したがって曲線の長さ <InlineMath math="L" /> は、
+                        </p>
+                        <BlockMath math="\begin{aligned} L &= \int_{0}^{2\pi} \frac{ds}{dt} dt = \int_{0}^{2\pi} \sqrt{R^2 + a^2} dt \\ &= \sqrt{R^2 + a^2} [t]_{0}^{2\pi} = 2\pi \sqrt{R^2 + a^2} \end{aligned}" />
+                        <p>
+                            である。
+                        </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
                     <p>
-                        公理系 <InlineMath math="T = \{\forall x\,\forall y\,(x = y)\}" /> （すべての要素は等しい）と、結論 <InlineMath math="\varphi \equiv \forall x\,\forall y\,\forall z\,(x = y \land y = z)" /> を考える。
-                        このとき、<InlineMath math="T \models \varphi" /> が成り立つか判定し、理由を述べよ。
+                        半径 <InlineMath math="R" /> の球面 <InlineMath math="\mathbf{p}(\theta, \phi) = (R \sin\theta \cos\phi, R \sin\theta \sin\phi, R \cos\theta)" /> の第一基本形式は <InlineMath math="E = R^2, F = 0, G = R^2 \sin^2 \theta" /> である（領域は <InlineMath math="0 < \theta < \pi, 0 < \phi < 2\pi" /> とする）。この事実と Theorem 3.2-2 を用いて、球面の全表面積を計算せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            <strong>結論： 成り立つ（<InlineMath math="T \models \varphi" /> は真）</strong>
+                            領域 <InlineMath math="D = \{(\theta, \phi) \mid 0 \leq \theta \leq \pi, 0 \leq \phi \leq 2\pi \}" /> （境界は面積ゼロなので積分領域に含めてよい）上で面積の公式（Theorem 3.2-2）を適用する。
+                            まず被積分関数 <InlineMath math="\sqrt{EG - F^2}" /> を計算する。
                         </p>
-                        <p className="mt-2">
-                            論理的帰結の定義（Definition 3.3-2）に基づき検討する。<InlineMath math="T" /> を満たすすべての構造 <InlineMath math="\mathcal{M}" /> において <InlineMath math="\varphi" /> が真になるかを考える。
+                        <BlockMath math="\sqrt{EG - F^2} = \sqrt{R^2 \cdot R^2 \sin^2 \theta - 0} = R^2 |\sin \theta|" />
+                        <p>
+                            <InlineMath math="0 \leq \theta \leq \pi" /> の範囲では <InlineMath math="\sin \theta \geq 0" /> なので <InlineMath math="|\sin \theta| = \sin \theta" /> となる。面積 <InlineMath math="A" /> は、
                         </p>
-                        <p className="mt-2">
-                            <InlineMath math="\mathcal{M} \models T" /> とすると、対象領域 <InlineMath math="M" /> の任意の2つの元は常に等しい。つまり、この構造の対象領域はただ一つの要素からなる集合（または空集合だが構造の定義により空でない）である。
+                        <BlockMath math="A = \iint_D R^2 \sin \theta \, d\theta \, d\phi = R^2 \int_{0}^{2\pi} \left( \int_{0}^{\pi} \sin \theta \, d\theta \right) d\phi" />
+                        <p>
+                            内側の積分を計算する。
                         </p>
-                        <p className="mt-2">
-                            このとき、任意の 3つの元 <InlineMath math="a, b, c \in M" /> を取ってきても、領域には要素が1つしかないため必ず <InlineMath math="a=b" /> かつ <InlineMath math="b=c" /> が成り立つ。
-                            したがって、<InlineMath math="\varphi" /> もこの構造において必ず真となる。
-                            すべてのモデルにおいて仮定が真なら結論も真であるため、論理的帰結である。
+                        <BlockMath math="\int_{0}^{\pi} \sin \theta \, d\theta = [-\cos \theta]_{0}^{\pi} = (-\cos \pi) - (-\cos 0) = 1 - (-1) = 2" />
+                        <p>
+                            続いて外側の積分を計算する。
+                        </p>
+                        <BlockMath math="A = R^2 \int_{0}^{2\pi} 2 \, d\phi = 2R^2 [\phi]_{0}^{2\pi} = 2R^2 \cdot 2\pi = 4\pi R^2" />
+                        <p>
+                            このようにして球の表面積公式 <InlineMath math="4\pi R^2" /> が得られる。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
                     <p>
-                        一般に、論理式 <InlineMath math="\forall x\,P(x) \land \forall x\,Q(x)" /> と <InlineMath math="\forall x\,(P(x) \land Q(x))" /> は論理的同値であるが、
-                        <InlineMath math="\exists x\,P(x) \land \exists x\,Q(x)" /> と <InlineMath math="\exists x\,(P(x) \land Q(x))" /> は同値ではない。
-                    </p>
-                    <p>
-                        後者が同値ではないことを示すために、前者が真で後者が偽となるような反例モデルを具体的に構成せよ。
+                        曲面上に描かれた <InlineMath math="u" />-パラメータ曲線（<InlineMath math="v = \text{const}" />）と <InlineMath math="v" />-パラメータ曲線（<InlineMath math="u = \text{const}" />）が交わる点において互いに直交するための必要十分条件は、その点において第一基本形式の成分 <InlineMath math="F = 0" /> となることを示せ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            対象領域を <InlineMath math="M = \{0, 1\}" /> とする構造 <InlineMath math="\mathcal{M}" /> を以下のように定義する。
+                            <InlineMath math="u" />-パラメータ曲線 <InlineMath math="\mathbf{p}(u, v_0)" /> の接線方向の接ベクトルは <InlineMath math="\mathbf{p}_u" /> である。
+                            同様に、<InlineMath math="v" />-パラメータ曲線 <InlineMath math="\mathbf{p}(u_0, v)" /> の接線方向の接ベクトルは <InlineMath math="\mathbf{p}_v" /> である。
+                            二つの曲線が交点 <InlineMath math="(u_0, v_0)" /> において直交する条件は、それらの接ベクトルが直交すること、すなわち内積が0であることである。
                         </p>
-                        <ul className="list-disc list-inside mt-2 space-y-1">
-                            <li><InlineMath math="P^\mathcal{M} = \{0\}" /></li>
-                            <li><InlineMath math="Q^\mathcal{M} = \{1\}" /></li>
-                        </ul>
-                        <p className="mt-2">
-                            このとき：
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-1">
-                            <li><InlineMath math="\exists x\,P(x)" /> は真（<InlineMath math="x=0" /> が存在する）であり、<InlineMath math="\exists x\,Q(x)" /> も真（<InlineMath math="x=1" /> が存在する）である。したがって、それらの連言である左辺は<strong>真</strong>である。</li>
-                            <li>一方、右辺 <InlineMath math="\exists x\,(P(x) \land Q(x))" /> が真となるには、<InlineMath math="P" /> と <InlineMath math="Q" /> の両方に属する共通の要素が必要だが、<InlineMath math="P^\mathcal{M} \cap Q^\mathcal{M} = \emptyset" /> であるため、そのような要素は存在しない。したがって右辺は<strong>偽</strong>である。</li>
-                        </ul>
-                        <p className="mt-2">
-                            一方の真偽が異なるモデルが存在するため、これらは論理的同値ではない。
+                        <BlockMath math="\mathbf{p}_u \cdot \mathbf{p}_v = 0" />
+                        <p>
+                            第一基本形式の成分の定義（Definition 3.1-1）によれば、<InlineMath math="F = \mathbf{p}_u \cdot \mathbf{p}_v" /> である。
+                            したがって、接ベクトルが直交することは <InlineMath math="F = 0" /> と同値である。ゆえに、パラメータ曲線が直交するための必要十分条件は <InlineMath math="F = 0" /> である。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
-
                 <ExerciseProblem chapterId="3" number={8}>
                     <p>
-                        意味論（タルスキの定義）に基づき、以下の論理式が妥当式（valid formula）であることを証明せよ。
+                        Proposition 3.1-1 の通り、パラメータ変換 <InlineMath math="(u, v) \to (\tilde{u}, \tilde{v})" /> によって第一基本形式の値（微小線素 <InlineMath math="ds^2" />）は不変であることを証明せよ。ただし、第一基本形式の定義から出発し、全微分 <InlineMath math="du, dv" /> と <InlineMath math="d\tilde{u}, d\tilde{v}" /> の関係および連鎖律を用いて記述すること。
                     </p>
-                    <BlockMath math="\models \forall x\,\forall y\,Q(x, y) \to \forall y\,\forall x\,Q(x, y)" />
                     <ExerciseSolution>
                         <p>
-                            任意の構造 <InlineMath math="\mathcal{M} = (M, \ldots)" /> および任意の付値 <InlineMath math="\sigma" /> を固定する。
-                            前件 <InlineMath math="\mathcal{M}, \sigma \models \forall x\,\forall y\,Q(x, y)" /> が真であると仮定し、このとき後件も真となることを示す。
+                            パラメータ変換 <InlineMath math="u = u(\tilde{u}, \tilde{v}), v = v(\tilde{u}, \tilde{v})" /> に対し、微分の関係（全微分）は次式で与えられる。
                         </p>
-                        <p className="mt-2">
-                            前件の充足条件（Definition 3.2-1）より、任意の <InlineMath math="a \in M" /> および任意の <InlineMath math="b \in M" /> に対して、
-                            <BlockMath math="\mathcal{M}, \sigma[x \mapsto a, y \mapsto b] \models Q(x, y)" />
-                            が成り立つ。これはすなわち、領域の任意の元のペア <InlineMath math="(a, b) \in M^2" /> が関係 <InlineMath math="Q^\mathcal{M}" /> に属していることを意味する。
+                        <BlockMath math="du = \frac{\partial u}{\partial \tilde{u}} d\tilde{u} + \frac{\partial u}{\partial \tilde{v}} d\tilde{v}" />
+                        <BlockMath math="dv = \frac{\partial v}{\partial \tilde{u}} d\tilde{u} + \frac{\partial v}{\partial \tilde{v}} d\tilde{v}" />
+                        <p>
+                            位置ベクトル <InlineMath math="\mathbf{p}" /> の微分 <InlineMath math="d\mathbf{p}" /> は、元のパラメータでは <InlineMath math="d\mathbf{p} = \mathbf{p}_u du + \mathbf{p}_v dv" /> と表される。
+                            ここに <InlineMath math="du, dv" /> を代入すると、
                         </p>
-                        <p className="mt-2">
-                            さて、後件 <InlineMath math="\forall y\,\forall x\,Q(x, y)" /> が充足されるための条件を考えると、それは任意の <InlineMath math="b' \in M" /> および任意の <InlineMath math="a' \in M" /> に対して、
-                            <BlockMath math="\mathcal{M}, \sigma[y \mapsto b', x \mapsto a'] \models Q(x, y)" />
-                            が成り立つことである。
+                        <BlockMath math="d\mathbf{p} = \mathbf{p}_u \left( \frac{\partial u}{\partial \tilde{u}} d\tilde{u} + \frac{\partial u}{\partial \tilde{v}} d\tilde{v} \right) + \mathbf{p}_v \left( \frac{\partial v}{\partial \tilde{u}} d\tilde{u} + \frac{\partial v}{\partial \tilde{v}} d\tilde{v} \right)" />
+                        <p>
+                            項を <InlineMath math="d\tilde{u}, d\tilde{v}" /> でまとめると、連鎖律を用いた新しい偏微分ベクトル <InlineMath math="\mathbf{p}_{\tilde{u}}, \mathbf{p}_{\tilde{v}}" /> が現れる。
                         </p>
-                        <p className="mt-2">
-                            仮定より、領域の<strong>あらゆる</strong>ペアに対して関係が成り立っているため、当然順序を入れ替えた任意のペア <InlineMath math="(a', b')" /> に対しても <InlineMath math="Q^\mathcal{M}" /> は成立している。
-                            したがって後件も必ず充足される。
+                        <BlockMath math="\begin{aligned} d\mathbf{p} &= \left( \mathbf{p}_u \frac{\partial u}{\partial \tilde{u}} + \mathbf{p}_v \frac{\partial v}{\partial \tilde{u}} \right) d\tilde{u} + \left( \mathbf{p}_u \frac{\partial u}{\partial \tilde{v}} + \mathbf{p}_v \frac{\partial v}{\partial \tilde{v}} \right) d\tilde{v} \\ &= \mathbf{p}_{\tilde{u}} d\tilde{u} + \mathbf{p}_{\tilde{v}} d\tilde{v} \end{aligned}" />
+                        <p>
+                            微小線素 <InlineMath math="ds^2" /> は <InlineMath math="d\mathbf{p} \cdot d\mathbf{p}" /> として定義される。新しいパラメータによる表現を展開すると、
                         </p>
-                        <p className="mt-2">
-                            いかなる構造・付値においても前件が真なら後件も真となるため、この含意式は妥当式である。
+                        <BlockMath math="\begin{aligned}ds^2 &= (\mathbf{p}_{\tilde{u}} d\tilde{u} + \mathbf{p}_{\tilde{v}} d\tilde{v}) \cdot (\mathbf{p}_{\tilde{u}} d\tilde{u} + \mathbf{p}_{\tilde{v}} d\tilde{v}) \\ &= (\mathbf{p}_{\tilde{u}} \cdot \mathbf{p}_{\tilde{u}}) (d\tilde{u})^2 + 2(\mathbf{p}_{\tilde{u}} \cdot \mathbf{p}_{\tilde{v}}) d\tilde{u} d\tilde{v} + (\mathbf{p}_{\tilde{v}} \cdot \mathbf{p}_{\tilde{v}}) (d\tilde{v})^2 \\ &= \tilde{E} (d\tilde{u})^2 + 2\tilde{F} d\tilde{u} d\tilde{v} + \tilde{G} (d\tilde{v})^2\end{aligned}" />
+                        <p>
+                            これは、元のパラメータでの <InlineMath math="ds^2 = d\mathbf{p} \cdot d\mathbf{p} = E du^2 + 2F dudv + G dv^2" /> に等しい。
+                            したがって、第一基本形式が定める接ベクトルどうしの内積や微小線素の長さは、どのようなパラメータを採用するか（パラメータ変換）によらず不変（内在的な量）であることが示された。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -208,35 +182,27 @@ export default function Exercises3_14_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={9}>
                     <p>
-                        公理系 <InlineMath math="T = \{\forall x\,\exists y\,P(x, y)\}" /> と結論 <InlineMath math="\varphi \equiv \exists y\,\forall x\,P(x, y)" /> について、
-                        <InlineMath math="T \not\models \varphi" /> であることを、反例モデルを具体的に構成することによって厳密に証明せよ。
+                        曲面 <InlineMath math="S_1" /> から <InlineMath math="S_2" /> への等長写像 <InlineMath math="\phi" /> が存在するとき（Definition 3.3-1）、<InlineMath math="S_1" /> 上の任意の領域 <InlineMath math="D" /> の面積は、<InlineMath math="\phi(D)" /> 上の対応する領域の面積と等しいことを証明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            論理的帰結ではないことを示すには、<InlineMath math="T" /> を満たすが <InlineMath math="\varphi" /> を満たさない構造を一つ提示すればよい。
+                            等長写像の定義より、共通のパラメータ <InlineMath math="(u, v)" /> を用いて <InlineMath math="S_1" /> と <InlineMath math="\phi(S_1) = S_2" /> を表したとき、対応する点における第一基本形式の成分がすべて等しい。すなわち、
                         </p>
-                        <p className="mt-2">
-                            構造 <InlineMath math="\mathcal{M}" /> を次のように定義する。
+                        <BlockMath math="E_1 = E_2, \quad F_1 = F_2, \quad G_1 = G_2" />
+                        <p>
+                            が成り立つ。曲面 <InlineMath math="S_1" /> 上の領域 <InlineMath math="D" /> の面積 <InlineMath math="A_1" /> は、Theorem 3.2-2 より以下のように与えられる。
                         </p>
-                        <ul className="list-disc list-inside mt-1 space-y-1">
-                            <li>対象領域 <InlineMath math="M = \{0, 1\}" /> （2つの要素からなる集合）</li>
-                            <li>関係 <InlineMath math="P^\mathcal{M} = \{(0, 0), (1, 1)\}" /> （すなわち等号関係 <InlineMath math="x=y" /> と解釈する）</li>
-                        </ul>
-                        <p className="mt-2">
-                            <strong>1. <InlineMath math="\mathcal{M} \models T" /> であることの確認：</strong><br />
-                            任意の <InlineMath math="x \in M" /> に対して、それと関係を持つ <InlineMath math="y" /> が存在すればよい。
-                            <InlineMath math="x=0" /> のときは <InlineMath math="y=0" />、<InlineMath math="x=1" /> のときは <InlineMath math="y=1" /> と選べば、いずれも <InlineMath math="(x, y) \in P^\mathcal{M}" /> を満たす。
-                            よって <InlineMath math="\forall x \exists y P(x, y)" /> は真である。
+                        <BlockMath math="A_1 = \iint_D \sqrt{E_1 G_1 - F_1^2} \, du \, dv" />
+                        <p>
+                            曲面 <InlineMath math="S_2" /> 上における対応する領域 <InlineMath math="\phi(D)" /> は、等長写像の定義よりパラメータ領域として同じ <InlineMath math="D" /> を持つ。その面積 <InlineMath math="A_2" /> は、
                         </p>
-                        <p className="mt-2">
-                            <strong>2. <InlineMath math="\mathcal{M} \not\models \varphi" /> であることの確認：</strong><br />
-                            <InlineMath math="\exists y \forall x P(x, y)" /> が真となるには、すべての <InlineMath math="x" /> に対して共通して関係を持つような、単一の「万能な」 <InlineMath math="y" /> が存在しなければならない。
-                            <InlineMath math="y=0" /> とすると、<InlineMath math="x=1" /> のときに <InlineMath math="(1, 0) \notin P^\mathcal{M}" /> となり失敗する。
-                            <InlineMath math="y=1" /> とすると、<InlineMath math="x=0" /> のときに <InlineMath math="(0, 1) \notin P^\mathcal{M}" /> となり失敗する。
-                            候補となるすべての <InlineMath math="y" /> について条件を満たさないため、この文は偽である。
+                        <BlockMath math="A_2 = \iint_D \sqrt{E_2 G_2 - F_2^2} \, du \, dv" />
+                        <p>
+                            ここで、成分がすべて等しいため、<InlineMath math="E_1 G_1 - F_1^2 = E_2 G_2 - F_2^2" /> が成り立つ。積分関数がすべての点で等しいので、その積分値もまた等しくなる。
                         </p>
-                        <p className="mt-2">
-                            以上より、仮定を真にしかつ結論を偽にする構造が存在したため、<InlineMath math="T \not\models \varphi" /> が示された。
+                        <BlockMath math="A_1 = \iint_D \sqrt{E_2 G_2 - F_2^2} \, du \, dv = A_2" />
+                        <p>
+                            したがって、等長写像によって曲面の面積は不変であることが示された。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -244,43 +210,34 @@ export default function Exercises3_14_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={10}>
                     <p>
-                        等号原子式の充足の定義（Definition 3.2-1）および代入の定義（Definition 2.3-2）に基づき、以下の事実を証明せよ。<br />
-                        「構造 <InlineMath math="\mathcal{M}" />、付値 <InlineMath math="\sigma" />、および項 <InlineMath math="t" /> について、<InlineMath math="a = t^{\mathcal{M},\sigma}" /> であるとする。
-                        このとき、任意の論理式 <InlineMath math="\varphi(x)" /> に対して
-                        <InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi(x) \iff \mathcal{M}, \sigma \models \varphi(t)" />
-                        が成り立つ。
-                        ただし、<InlineMath math="t" /> は <InlineMath math="\varphi" /> において <InlineMath math="x" /> に対して自由であるとする。」
+                        すべての正則曲面 <InlineMath math="\mathbf{p}(u, v)" /> において、第一基本形式の成分の判別式部分 <InlineMath math="EG - F^2" /> は常に正（<InlineMath math="> 0" />）であることを証明せよ。これにはコーシー・シュワルツの不等式や外積の性質を用いよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            この事実は「代入補題（Substitution Lemma）」として知られており、論理式の構成に関する帰納法で証明される。ここでは原子論理式のケースについて詳細を示す。
+                            第一基本形式の成分の定義から代入する。
                         </p>
-                        <p className="mt-2">
-                            <strong>原子論理式のケース：</strong> <InlineMath math="\varphi(x) \equiv P(x)" /> とする。
+                        <BlockMath math="EG - F^2 = |\mathbf{p}_u|^2 |\mathbf{p}_v|^2 - (\mathbf{p}_u \cdot \mathbf{p}_v)^2" />
+                        <p>
+                            ユークリッド空間のベクトルに対するコーシー・シュワルツの不等式により、任意のベクトル <InlineMath math="\mathbf{a}, \mathbf{b}" /> について
                         </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li>
-                                左辺 <InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models P(x)" /> が成り立つ条件は、
-                                <InlineMath math="x^{\mathcal{M}, \sigma[x \mapsto a]} \in P^\mathcal{M}" /> である。
-                                変数の解釈の定義より、これは <InlineMath math="\sigma[x \mapsto a](x) = a \in P^\mathcal{M}" /> と書き換えられる。
-                            </li>
-                            <li>
-                                右辺 <InlineMath math="\mathcal{M}, \sigma \models P(t)" /> が成り立つ条件は、
-                                <InlineMath math="t^{\mathcal{M}, \sigma} \in P^\mathcal{M}" /> である。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            問題の仮定により <InlineMath math="a = t^{\mathcal{M},\sigma}" /> であるから、<InlineMath math="a \in P^\mathcal{M}" /> と <InlineMath math="t^{\mathcal{M}, \sigma} \in P^\mathcal{M}" /> は全く同一の条件を述べている。
-                            したがって、原子論理式について同値性が成り立つ。
+                        <BlockMath math="(\mathbf{a} \cdot \mathbf{b})^2 \leq |\mathbf{a}|^2 |\mathbf{b}|^2" />
+                        <p>
+                            が成り立ち、等号成立条件は <InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{b}" /> が一次従属であることである。
+                            いま、<InlineMath math="\mathbf{a} = \mathbf{p}_u, \mathbf{b} = \mathbf{p}_v" /> とおくと、
                         </p>
-                        <p className="mt-2">
-                            論理結合子のケース（<InlineMath math="\neg, \land" /> など）は帰納法の仮定から直ちに示される。
-                            量子化子のケース（<InlineMath math="\forall y" /> など）については、代入の自由性条件により、<InlineMath math="x \neq y" /> かつ <InlineMath math="y" /> が項 <InlineMath math="t" /> に現れないことが保証されるため、付値の変更操作と代入操作が可換となり、同様に証明が完結する。
+                        <BlockMath math="EG - F^2 \geq 0" />
+                        <p>
+                            が成り立つ。ここで、Definition 2.1-1 (正則曲面の定義) により、正則曲面ではすべての点において偏微分ベクトル <InlineMath math="\mathbf{p}_u" /> と <InlineMath math="\mathbf{p}_v" /> が一次独立でなければならない（外積 <InlineMath math="\mathbf{p}_u \times \mathbf{p}_v \neq \mathbf{0}" />）。
+                            一次従属ではないため、コーシー・シュワルツの不等式の等号は成立せず、真のアティクエーション（strict inequality）が成り立つ。
+                        </p>
+                        <BlockMath math="EG - F^2 > 0" />
+                        <p>
+                            なお、ラグランジュの恒等式 <InlineMath math="EG - F^2 = |\mathbf{p}_u \times \mathbf{p}_v|^2" /> を用いても、正則性の条件 <InlineMath math="|\mathbf{p}_u \times \mathbf{p}_v| > 0" /> から直ちに <InlineMath math="EG - F^2 > 0" /> が導かれる。
+                            以上より題意は示された。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
         </div>
     );

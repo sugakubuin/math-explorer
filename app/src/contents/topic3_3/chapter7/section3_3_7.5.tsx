@@ -12,7 +12,7 @@ export default function RieszRepresentationTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">$L^p$ 空間の双対性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="L^p" /> 空間の双対性</h2>
 
             <p>
                 バナッハ空間 <InlineMath math="V" /> に対し、その上の有界線形汎関数全体の空間を <b>双対空間 (dual space)</b> と呼び、<InlineMath math="V^*" /> と記します。

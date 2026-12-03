@@ -186,7 +186,7 @@ export default function Exercises2_2_Chapter8() {
                         連立方程式
                         <BlockMath math="\begin{aligned} u^2 + v^2 + x^2 - y^2 &= 0 \\ u + v - x + y &= 0 \end{aligned}" />
                         は、点 <InlineMath math="(x,y,u,v) = (1, 1, 0, 0)" /> の近傍で、<InlineMath math="u, v" /> を <InlineMath math="x, y" /> の関数として定めるか判定せよ。<br />
-                        （ヤコビ行列の行列式を用いて定理 8.2-1 の条件を確認せよ。）
+                        （ヤコビ行列の行列式を用いてTheorem 8.2-1 の条件を確認せよ。）
                     </p>
                     <ExerciseSolution>
                         <p>

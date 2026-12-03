@@ -18,9 +18,13 @@ export default function TotalDifferentiabilityDefinition() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">全微分可能性の定義</h2>
 
+            <p>
+                偏微分可能であっても、関数が連続とは限りません。1変数の微分可能性が「接線で局所的に近似できる」ことであったように、多変数でも「接平面で局所的に近似できる」ことを正しい微分可能性の概念とすべきです。これを次のように定義します。
+            </p>
+
             <ContentBox type="definition" title="Definition 4.3-1 (全微分可能性)">
                 <p className="leading-relaxed">
-                    2変数関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> で<strong>全微分可能</strong>であるとは、
+                    2変数関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> で<b>全微分可能</b>であるとは、
                     定数 <InlineMath math="A, B" /> が存在して、
                 </p>
                 <BlockMath math="f(a + h, b + k) = f(a, b) + Ah + Bk + \varepsilon(h, k)" />
@@ -37,15 +41,27 @@ export default function TotalDifferentiabilityDefinition() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.3-1 (二次関数の全微分可能性)">
+                <p><InlineMath math="f(x,y) = x^2 + y^2" /> は、任意の点 <InlineMath math="(a, b)" /> で全微分可能である。<InlineMath math="f(a + h, b + k) - f(a, b) = 2ah + 2bk + (h^2 + k^2)" /> であるから、<InlineMath math="A = 2a" />、<InlineMath math="B = 2b" />、<InlineMath math="\varepsilon(h,k) = h^2 + k^2" /> とおくと、<InlineMath math="\dfrac{\varepsilon(h,k)}{\sqrt{h^2 + k^2}} = \sqrt{h^2 + k^2} \to 0" /> となる。</p>
+            </ContentBox>
+
+            <p>
+                全微分可能性の定義では、1次の近似式の部分に名前を付けておくと便利です。
+            </p>
+
             <ContentBox type="definition" title="Definition 4.3-2 (全微分)">
                 <p className="leading-relaxed">
                     <InlineMath math="f" /> が点 <InlineMath math="(a, b)" /> で全微分可能であるとき、1次の近似部分
                 </p>
                 <BlockMath math="df = A \, dx + B \, dy = \frac{\partial f}{\partial x}(a,b) \, dx + \frac{\partial f}{\partial y}(a,b) \, dy" />
                 <p className="leading-relaxed">
-                    を <InlineMath math="f" /> の点 <InlineMath math="(a, b)" /> における<strong>全微分</strong>と呼ぶ。
+                    を <InlineMath math="f" /> の点 <InlineMath math="(a, b)" /> における<b>全微分</b>と呼ぶ。
                     ここで <InlineMath math="dx = h" />、<InlineMath math="dy = k" /> は独立な増分変数である。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-2 (全微分による近似値の計算)">
+                <p><InlineMath math="f(x,y) = \sqrt{x^2 + y^2}" /> の <InlineMath math="(3, 4)" /> における全微分は、<InlineMath math="f_x = \dfrac{x}{\sqrt{x^2 + y^2}} = \dfrac{3}{5}" />、<InlineMath math="f_y = \dfrac{4}{5}" /> より <InlineMath math="df = \dfrac{3}{5}dx + \dfrac{4}{5}dy" /> である。<InlineMath math="dx = 0.03" />、<InlineMath math="dy = -0.02" /> とすると <InlineMath math="df = 0.018 - 0.016 = 0.002" /> であり、<InlineMath math="f(3.03, 3.98) \approx 5 + 0.002 = 5.002" /> と近似できる（真の値は <InlineMath math="5.0021\cdots" />）。</p>
             </ContentBox>
 
             <p>
@@ -103,6 +119,14 @@ export default function TotalDifferentiabilityDefinition() {
             </ContentBox>
 
             <p>
+                方向微分の公式が実際に使えることを、2通りの計算で確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.3-3 (方向微分の公式の確認)">
+                <p><InlineMath math="f(x,y) = x^2 + y^2" /> は全微分可能であり、<InlineMath math="(1, 2)" /> では <InlineMath math="\nabla f = (2, 4)" /> である。<InlineMath math="\boldsymbol{u} = \left(\dfrac{3}{5}, \dfrac{4}{5}\right)" /> に対し、公式から <InlineMath math="D_{\boldsymbol{u}}f = \dfrac{6 + 16}{5} = \dfrac{22}{5}" /> である。定義から直接計算しても、<InlineMath math="\dfrac{d}{dt}\left[\left(1 + \dfrac{3t}{5}\right)^2 + \left(2 + \dfrac{4t}{5}\right)^2\right]_{t=0} = \dfrac{6}{5} + \dfrac{16}{5} = \dfrac{22}{5}" /> となり、一致する。</p>
+            </ContentBox>
+
+            <p>
                 つまり、全微分可能性は偏微分可能性と連続性の<strong>両方を含む</strong>、より強い概念です。
                 しかし、その逆は成り立つのでしょうか？
                 「偏微分可能かつ連続ならば全微分可能か」—— 残念ながら答えは「いいえ」です。
@@ -112,7 +136,7 @@ export default function TotalDifferentiabilityDefinition() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">偏微分可能だが全微分不可能な例</h2>
 
-            <ContentBox type="example" title="Example 4.3-1 (偏微分可能だが全微分不可能な関数の例)">
+            <ContentBox type="example" title="Example 4.3-4 (偏微分可能だが全微分不可能な関数の例)">
                 <p className="leading-relaxed">
                     次の関数を考える。
                 </p>
@@ -137,6 +161,10 @@ export default function TotalDifferentiabilityDefinition() {
                 </p>
             </ContentBox>
 
+            <p>
+                ここまでの例を踏まえ、多変数の微分に関する諸概念の関係を整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="多変数微分の概念の階層">
                 <p className="leading-relaxed">
                     ここまでの結果を整理すると、多変数関数の「微分に関する性質」には次の包含関係があります。
@@ -155,8 +183,9 @@ export default function TotalDifferentiabilityDefinition() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>全微分可能性は「線形写像による近似誤差が高次の無限小である」ことを意味する（Definition 4.3-1）。</li>
                     <li>全微分可能性 ⇒ 連続性、偏微分可能性、すべての方向微分の存在（Proposition 4.3-1）。</li>
-                    <li>逆は成り立たない：偏微分可能かつ連続でも全微分不可能な例がある（Example 4.3-1）。</li>
+                    <li>逆は成り立たない：偏微分可能かつ連続でも全微分不可能な例がある（Example 4.3-4）。</li>
                     <li>全微分可能性を判定するための十分条件が次節で与えられる。</li>
+                    <li>全微分可能であれば、方向微分は勾配との内積で表される（Proposition 4.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,101 +2,66 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ExactSequencesAndSnakeLemma() {
+export default function CardinalsAndAlephNumbers() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                アーベル圏が定義されたことで、ホモロジー代数の最も基本的な言語である「完全系列」を語る準備が整いました。完全系列は、空間や代数系の「情報の欠落」や「同型関係」を精密に記述するためのツールです。
+                順序数は「順番」を表すものでした（1番目、2番目、無限番目…）。これに対し、「要素の個数（大きさ）」を表す概念が<strong>基数（cardinal number）</strong>です。
+                無限集合の大きさを比較するこの考え方は、ゲオルク・カントールによって創始されました。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">完全系列の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基数の定義とカントールの定理</h2>
 
             <ContentBox
                 type="definition"
-                title="Definition 8.3-1 (完全系列 / Exact Sequence)"
+                title="Definition 8.3-1 (基数と濃度)"
             >
                 <p>
-                    アーベル圏 <InlineMath math="\mathcal{A}" /> における対象と射の列
-                    <BlockMath math="\cdots \to A \xrightarrow{f} B \xrightarrow{g} C \to \cdots" />
-                    が<strong>完全（exact）</strong>であるとは、列に現れるすべての連続する2射 <InlineMath math="f, g" /> について、
-                    <BlockMath math="\mathrm{Im}(f) = \ker(g)" />
-                    が成立することである。（※アーベル圏において、これは <InlineMath math="g \circ f = 0" /> かつ、その間の情報の欠落がないことを意味する。）
+                    2つの集合 <InlineMath math="A, B" /> の間に<strong>全単射（bijection）が存在するとき、両者は「濃度（大きさが等しい）」</strong>といい、<InlineMath math="|A| = |B|" /> と表す。
+                </p>
+                <p>
+                    （ZFC公理系の下で）集合 <InlineMath math="A" /> の<strong>基数（cardinality）<InlineMath math="|A|" /></strong> とは、<InlineMath math="A" /> と全単射が存在するようなフォン・ノイマン順序数の中で<strong>最小の順序数</strong>のことと定義される。
+                    基数となるような順序数自身を単に「基数」と呼ぶ。
                 </p>
             </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 8.3-1 (短完全系列)"
-            >
-                <p>
-                    最も頻繁に現れるのが、以下の5つの項からなる<strong>短完全系列（Short Exact Sequence）</strong>である。
-                    <BlockMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0" />
-                </p>
-                <p>
-                    各部分での完全性の意味を紐解く。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="0 \to A \xrightarrow{f} B" /> が完全： <InlineMath math="\ker(f) = \mathrm{Im}(0 \to A) = 0" />。すなわち <InlineMath math="f" /> は<strong>単射（モノ射）</strong>である。</li>
-                    <li><InlineMath math="A \xrightarrow{f} B \xrightarrow{g} C" /> が完全： <InlineMath math="\mathrm{Im}(f) = \ker(g)" />。</li>
-                    <li><InlineMath math="B \xrightarrow{g} C \to 0" /> が完全： <InlineMath math="\mathrm{Im}(g) = \ker(C \to 0) = C" />。すなわち <InlineMath math="g" /> は<strong>全射（エピ射）</strong>である。</li>
-                </ul>
-                <p>
-                    群や加群の圏において、この短完全系列が存在することは、第一同型定理より
-                    <BlockMath math="C \cong B / f(A)" />
-                    という同型が成り立つことを示している。完全系列は「<InlineMath math="B" /> は <InlineMath math="A" /> と <InlineMath math="C" /> を貼り合わせた構造を持っている」ことを表現する。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 8.3-2 (完全系列の具体例)"
-            >
-                <p>
-                    <InlineMath math="\mathbb{Z}" /> を整数上の加群（アーベル群）とする。<InlineMath math="n" /> 倍写像 <InlineMath math="\times n : \mathbb{Z} \to \mathbb{Z}" /> は単射であり、その像は <InlineMath math="n\mathbb{Z}" /> である。これを自然な商写像で割ると、剰余群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> が得られる。
-                    これは以下の短完全系列で記述される。
-                    <BlockMath math="0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0" />
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">スネークの補題</h2>
 
             <p className="leading-relaxed">
-                完全系列が複数与えられたとき、それらを結びつける強力な定理がホモロジー代数には多数存在します。その中で最も有名で、あらゆる定理の基礎となるのが「スネークの補題」です。
+                無限の世界には、自然数と同じ「可算無限」と、実数のような「非可算無限」の区別があることは Topic 2-4 で触れました。カントールはさらに「どんな無限にも、より大きな無限が存在する」ことを証明しました。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 8.3-1 (スネークの補題 / Snake Lemma)"
+                title="Theorem 8.3-1 (カントールの定理 / Cantor's Theorem)"
             >
                 <p>
-                    アーベル圏において、以下の可換図式が与えられたとする。ただし、上の行と下の行の列はそれぞれ完全であるとする。（短完全系列である必要はない）
-                </p>
-                <BlockMath math="\begin{matrix} & A' & \xrightarrow{f'} & B' & \xrightarrow{g'} & C' & \to 0 \\ & \downarrow{\alpha} & & \downarrow{\beta} & & \downarrow{\gamma} & \\ 0 \to & A & \xrightarrow{f} & B & \xrightarrow{g} & C & \end{matrix}" />
-                <p>
-                    このとき、縦の射 <InlineMath math="\alpha, \beta, \gamma" /> の核と余核を結ぶ、以下の<strong>長完全系列</strong>が存在する。
-                    <BlockMath math="\begin{aligned} \ker \alpha \xrightarrow{\tilde{f}} \ker \beta \xrightarrow{\tilde{g}} &\ker \gamma \xrightarrow{\partial} \mathrm{coker}\, \alpha \\ &\xrightarrow{\bar{f}} \mathrm{coker}\, \beta \xrightarrow{\bar{g}} \mathrm{coker}\, \gamma \end{aligned}" />
-                    ここで、<InlineMath math="\ker \gamma" /> から <InlineMath math="\mathrm{coker}\, \alpha" /> へ蛇のようにうねって繋がる写像 <InlineMath math="\partial" /> を<strong>連結準同型（connecting homomorphism）</strong>または<strong>蛇の写像</strong>と呼ぶ。
+                    任意の集合 <InlineMath math="A" /> について、そのべき集合 <InlineMath math="\mathcal{P}(A)" />（<InlineMath math="A" /> の部分集合全体の集合）の基数は、<InlineMath math="A" /> 自身の基数よりも真に大きい。
+                    <BlockMath math="|A| < |\mathcal{P}(A)|" />
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="proof"
-                title="Proof (要素を用いた証明の概略)"
+                title="Proof"
             >
                 <p>
-                    一般のアーベル圏でも「ミッチェルの埋め込み定理」により加群の圏とみなして要素を用いて証明してよい。蛇の写像 <InlineMath math="\partial : \ker \gamma \to \mathrm{coker}\, \alpha" /> の構成のみを示す。
+                    まず、<InlineMath math="A" /> から <InlineMath math="\mathcal{P}(A)" /> への単射として <InlineMath math="a \mapsto \{a\}" /> が存在するため、<InlineMath math="|A| \leq |\mathcal{P}(A)|" /> である。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2 mb-2">
-                    <li><InlineMath math="c' \in \ker \gamma" /> をとる（すなわち <InlineMath math="c' \in C', \gamma(c') = 0" />）。</li>
-                    <li>上段の <InlineMath math="g'" /> は全射（図式の <InlineMath math="\to 0" /> より）なので、<InlineMath math="g'(b') = c'" /> となる <InlineMath math="b' \in B'" /> を一つ選ぶ。</li>
-                    <li>図式の可換性から、<InlineMath math="g(\beta(b')) = \gamma(g'(b')) = \gamma(c') = 0" />。よって <InlineMath math="\beta(b') \in \ker g" />。</li>
-                    <li>下段の完全性より <InlineMath math="\ker g = \mathrm{Im} f" />。よって <InlineMath math="f(a) = \beta(b')" /> となる <InlineMath math="a \in A" /> が一意に存在する（下段の <InlineMath math="f" /> は単射なため一意）。</li>
-                    <li>この <InlineMath math="a" /> を商空間 <InlineMath math="\mathrm{coker}\, \alpha = A / \mathrm{Im} \alpha" /> に射影したものを <InlineMath math="[a]" /> とする。</li>
-                </ol>
                 <p>
-                    この対応 <InlineMath math="\partial(c') = [a]" /> が、ステップ2での <InlineMath math="b'" /> の選び方によらず well-defined であること、および列全体が完全になることは要素の計算で（図式追跡により）確かめられる。
+                    次に、<InlineMath math="|A| = |\mathcal{P}(A)|" /> にならないこと（全単射が存在しないこと）を背理法で示す。
+                    仮に全射 <InlineMath math="f : A \to \mathcal{P}(A)" /> が存在したとする。カントールの対角線論法を用いて、以下のような <InlineMath math="A" /> の部分集合 <InlineMath math="D" /> を定義する。
+                    <BlockMath math="D = \{a \in A \mid a \notin f(a)\}" />
+                </p>
+                <p>
+                    <InlineMath math="D" /> は <InlineMath math="A" /> の部分集合であるため、<InlineMath math="D \in \mathcal{P}(A)" /> である。<InlineMath math="f" /> は全射であるから、ある元 <InlineMath math="x \in A" /> が存在して <InlineMath math="f(x) = D" /> となるはずである。
+                    この元 <InlineMath math="x" /> について、<InlineMath math="x \in D" /> かどうかを問う。
+                </p>
+                <ul className="list-disc list-inside space-y-1 mt-2">
+                    <li>もし <InlineMath math="x \in D" /> ならば、<InlineMath math="D" /> の定義より <InlineMath math="x \notin f(x) = D" /> となり矛盾。</li>
+                    <li>もし <InlineMath math="x \notin D" /> ならば、<InlineMath math="x \notin f(x)" /> であるから <InlineMath math="D" /> の定義条件を満たし、<InlineMath math="x \in D" /> となり矛盾。</li>
+                </ul>
+                <p>
+                    どちらにしても矛盾するため、全射 <InlineMath math="f" /> は存在しない。ゆえに <InlineMath math="|A| < |\mathcal{P}(A)|" /> である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -104,22 +69,65 @@ export default function ExactSequencesAndSnakeLemma() {
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="ホモロジー代数の源泉"
+                type="example"
+                title="Example 8.3-1 (基数の大きさの比較)"
+            >
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="|\mathbb{N}| = \aleph_0" /> （可算無限。最小の無限基数）</li>
+                    <li><InlineMath math="|\mathbb{R}| = |\mathcal{P}(\mathbb{N})| = 2^{\aleph_0}" /> （連続体濃度。実数の数は自然数の部分集合の数と等しい）</li>
+                    <li>カントールの定理より、<InlineMath math="\aleph_0 < 2^{\aleph_0} < 2^{2^{\aleph_0}} < \cdots" /> となり、無限の大きさには果てがないことがわかる。</li>
+                </ul>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">アレフ数の体系</h2>
+
+            <p className="leading-relaxed">
+                カントールの定理で「より大きな無限」が存在することは分かりましたが、では「無限の大きさを順番に並べたカタログ」はどうなるでしょうか。これを表すのが<strong>アレフ数（Aleph numbers, <InlineMath math="\aleph" />）</strong>です。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 8.3-2 (アレフ数)"
             >
                 <p>
-                    スネークの補題によって作られた「蛇の写像 <InlineMath math="\partial" />」は、一見すると何のつながりもない空間同士（<InlineMath math="C'" /> の世界と <InlineMath math="A" /> の世界）をマジックのように繋ぎ合わせてくれます。
+                    すべての無限基数は、順序数 <InlineMath math="\alpha" /> を添え字とする記号 <strong><InlineMath math="\aleph_\alpha" /></strong> によって小さい順に番号付けられる（超限再帰による定義）。
                 </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><strong><InlineMath math="\aleph_0" />（アレフ・ゼロ）：</strong> 最小の無限基数（自然数の濃度 <InlineMath math="|\mathbb{N}|" />）。順序数としては <InlineMath math="\omega" /> と等しい。</li>
+                    <li><strong><InlineMath math="\aleph_{\alpha+1}" />：</strong> <InlineMath math="\aleph_\alpha" /> より真に大きい基数の中で<strong>最小の基数</strong>。</li>
+                    <li><strong><InlineMath math="\aleph_\lambda" />（極限）：</strong> <InlineMath math="\lambda" /> が極限順序数のときは、それ以前のすべてのアレフ数の上限 <InlineMath math="\sup_{\alpha < \lambda} \aleph_\alpha" />。</li>
+                </ul>
+            </ContentBox>
+
+            <ContentBox
+                type="proposition"
+                title="Proposition 8.3-2 (アレフ数と整列定理)"
+            >
                 <p>
-                    次節で学ぶ「ホモロジーの長完全系列」など、代数的トポロジーやホモロジー代数に現れるあらゆる長完全系列は、すべてこのスネークの補題の連結準同型 <InlineMath math="\partial" /> を応用して作られています。
+                    「<InlineMath math="\aleph_\alpha" /> の次に大きい基数 <InlineMath math="\aleph_{\alpha+1}" /> が必ず存在する」こと、および「すべての集合の基数がいずれかのアレフ数になる」ことは、<strong>選択公理（AC）を仮定して（整列定理を用いて）初めて保証される</strong>。
                 </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof (概念的解説)"
+            >
+                <p>
+                    ある集合 <InlineMath math="X" /> が与えられたとき、その基数（全単射が作れる最小の順序数）を定めるためには、まず <InlineMath math="X" /> の要素に整列順序（1番目、2番目、…と番号を振る）を入れる必要がある。
+                    どんな集合にも整列順序が入れられることを保証するのが「整列定理」であり、前章で見たようにこれは選択公理（AC）と同値である。
+                    ACがない世界では、実数集合 <InlineMath math="\mathbb{R}" /> がアレフ数で測れない（比較不能な）奇妙な濃度になってしまう可能性が排除できない。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>完全系列</strong>とは、<InlineMath math="\mathrm{Im}(f) = \ker(g)" /> （入ってきたものがすべて次で消える）を満たす射の列である。</li>
-                    <li><strong>短完全系列</strong> <InlineMath math="0 \to A \to B \to C \to 0" /> は、<InlineMath math="B" /> が <InlineMath math="A" /> と <InlineMath math="C" /> から構成されていること（商空間の同型定理）を表す。</li>
-                    <li><strong>スネークの補題</strong>は、2つの完全系列間の射から、核と余核を繋ぐ新たな「長完全系列」を魔法のように生み出すホモロジー代数の基本定理である。</li>
+                    <li><strong>基数</strong>は集合の「要素の個数（濃度）」を測る概念であり、等濃な順序数の中の最小のもので定義される。</li>
+                    <li><strong>カントールの定理：</strong> べき集合の基数は元の集合の基数より常に大きい。無限には果てがない。</li>
+                    <li>無限基数は小さい順に <strong><InlineMath math="\aleph_0, \aleph_1, \aleph_2, \ldots" />（アレフ数）</strong> として完全に番号付けられる（ZFCの仮定下）。</li>
                 </ul>
             </ContentBox>
         </section>

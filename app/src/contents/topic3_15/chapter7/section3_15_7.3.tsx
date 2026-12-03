@@ -1,113 +1,121 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function KleisliAndEilenbergMoore() {
+export default function ApplicationsAndIndependenceOfAC() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                「すべての随伴からモナドが作れる」ことを見ましたが、実はその逆「すべてのモナドは、ある随伴から作られている」ことも証明されています。1つのモナドから随伴を再構成する方法として、極端に対照的な2つの圏「クライスリ圏」と「アイレンベルグ・ムーア圏」が存在します。
+                選択公理（AC）は強力で便利な道具ですが、直感に反する「奇妙な集合」を作り出す副作用も持っています。本節ではその代表例と、AC がZF公理系から論理的に独立しているという事実について解説します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">クライスリ圏</h2>
-
-            <p className="leading-relaxed">
-                モナドが「計算の文脈（副作用）」を表すとき、その文脈を伴った関数を合成するための舞台となるのがクライスリ圏です。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">選択公理の帰結（奇妙なパラドックス）</h2>
 
             <ContentBox
-                type="definition"
-                title="Definition 7.3-1 (クライスリ圏 / Kleisli Category)"
+                type="theorem"
+                title="Theorem 7.3-1 (バナッハ＝タルスキーのパラドックス / Banach-Tarski Paradox)"
             >
                 <p>
-                    圏 <InlineMath math="\mathcal{C}" /> 上のモナド <InlineMath math="(T, \mu, \eta)" /> が与えられたとき、<strong>クライスリ圏 <InlineMath math="\mathcal{C}_T" /></strong> を以下のように構成する。
+                    選択公理（AC）を仮定すると、3次元空間 <InlineMath math="\mathbb{R}^3" /> 内の1つの単位球を<strong>有限個の互いに交わらない部分集合に分割</strong>し、それらを回転・平行移動（剛体運動）させて組み合わせるだけで、元の単位球と全く同じ大きさの<strong>2つの単位球</strong>を作り出すことができる。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>対象：</strong> 元の圏 <InlineMath math="\mathcal{C}" /> の対象と全く同じ。</li>
-                    <li><strong>射：</strong> <InlineMath math="\mathcal{C}_T" /> における <InlineMath math="A" /> から <InlineMath math="B" /> への射は、元の圏における <InlineMath math="f : A \to T(B)" /> のこととする。（これを <InlineMath math="T" />-射と呼ぶ）</li>
-                    <li><strong>恒等射：</strong> モナドの単位 <InlineMath math="\eta_A : A \to T(A)" />。</li>
-                    <li><strong>合成：</strong> 2つの射 <InlineMath math="f : A \to T(B)" /> と <InlineMath math="g : B \to T(C)" /> のクライスリ合成 <InlineMath math="g \circ_T f" /> は、以下で定義する。
-                    <BlockMath math="g \circ_T f = \mu_C \circ T(g) \circ f" />
-                    （<InlineMath math="A" /> を <InlineMath math="f" /> で <InlineMath math="T(B)" /> に送り、それに <InlineMath math="T(g)" /> を適用して <InlineMath math="T(T(C))" /> にし、モナドの乗法 <InlineMath math="\mu" /> で <InlineMath math="T(C)" /> に平坦化する。）</li>
-                </ul>
+                <p>
+                    つまり、体積 <InlineMath math="V" /> の球が、同じ操作で体積 <InlineMath math="2V" /> に増えてしまうような分割が存在する。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof (概略)"
+            >
+                <p>
+                    完全な証明は群論・幾何学・集合論にまたがるため概略に留める。
+                </p>
+                <p>
+                    証明の核心は、3次元の回転群 <InlineMath math="SO(3)" /> の中に、「自由群 <InlineMath math="F_2" />（2つの生成元で生成される関係式のない群）」と同型な部分群が存在することである。
+                    自由群 <InlineMath math="F_2" /> は「自分の半分が自分自身全体と全単射になる（パラドキシカルな分解を持つ）」という奇妙な代数的性質を持っている（ハウスドルフのパラドックス）。
+                </p>
+                <p>
+                    この回転群の作用によって空間を同値類に分割する。ここで<strong>同値類から代表元を一つずつ選ぶ</strong>ために、不可避的に<strong>選択公理（AC）</strong>が使われる。
+                    ACによって作られたこの代表元の集合は、通常の「体積（ルベーグ測度）」という概念を適用できない<strong>非可測集合（non-measurable set）</strong>となる。体積が定義できないバラバラの塵のような集合に分割されているため、組み立て直したときに「体積が2倍になる」という常識外れの結果が論理的に正当化されてしまうのである。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title="Example 7.3-1 (べき集合モナドのクライスリ圏)"
+                title="Example 7.3-1 (非可測集合の存在)"
             >
                 <p>
-                    べき集合モナド <InlineMath math="T = \mathcal{P}" /> のクライスリ圏 <InlineMath math="\mathbf{Set}_{\mathcal{P}}" /> を考える。
+                    ルベーグ積分（測度論）において「長さ」や「体積」が定義できない集合の代表例が、ヴィタリ集合（Vitali set）である。
+                    これも、実数を有理数の差で同値類に分け、各同値類から AC を用いて代表元を1つずつ抽出することで構成される。
                 </p>
                 <p>
-                    この圏における射 <InlineMath math="A \to B" /> は、関数 <InlineMath math="A \to \mathcal{P}(B)" /> である。これは「<InlineMath math="A" /> の各要素に対して、<InlineMath math="B" /> の要素の集合（複数の行き先）を割り当てる」写像であり、数学的には <strong><InlineMath math="A" /> と <InlineMath math="B" /> の間の二項関係（Relation）</strong>に他ならない。
-                </p>
-                <p>
-                    クライスリ合成 <InlineMath math="\mu \circ \mathcal{P}(g) \circ f" /> は、「関係 <InlineMath math="f" /> で辿れる先のすべてについて、さらに関係 <InlineMath math="g" /> で辿り、最終的に到達可能なすべての点の和集合をとる」という、<strong>二項関係の合成</strong>そのものである。
-                </p>
-                <p>
-                    （Haskell などのプログラミング言語における `&gt;&gt;=`（bind演算子）は、まさにこのクライスリ合成である。）
+                    「すべての実数の部分集合がルベーグ可測である（長さを測れる）」という美しい世界を構築しようとすると、必然的に選択公理と衝突（矛盾）することになる。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">Eilenberg-Moore 圏（代数の圏）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">選択公理の独立性</h2>
 
             <p className="leading-relaxed">
-                クライスリ圏が「最小の」随伴を与える圏であるのに対し、モナドの構造をすべて満たした代数系として捉える「最大の」圏が Eilenberg-Moore 圏です。
+                バナッハ＝タルスキーのパラドックスのように直感に反する結果を嫌って、「選択公理を拒否すればよいのでは？」と考える数学者もいました。では、AC はZF公理系から証明（または反証）できるのでしょうか。
             </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 7.3-2 (モナドの代数と Eilenberg-Moore 圏)"
+                type="theorem"
+                title="Theorem 7.3-2 (選択公理の独立性)"
             >
                 <p>
-                    モナド <InlineMath math="(T, \mu, \eta)" /> に対する <strong><InlineMath math="T" />-代数（Eilenberg-Moore 代数）</strong> とは、対象 <InlineMath math="A \in \mathcal{C}" /> と射 <InlineMath math="\alpha : T(A) \to A" />（構造射）の組 <InlineMath math="(A, \alpha)" /> であり、以下の図式を可換にするものである。
+                    ZF公理系が無矛盾であるならば、それに AC を加えた「<InlineMath math="\mathrm{ZFC}" />」も、AC の否定を加えた「<InlineMath math="\mathrm{ZF} + \neg\mathrm{AC}" />」も、両方とも無矛盾である。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>単位律：</strong> <InlineMath math="\alpha \circ \eta_A = \mathrm{id}_A" /></li>
-                    <li><strong>結合律：</strong> <InlineMath math="\alpha \circ \mu_A = \alpha \circ T(\alpha)" /> <br/>
-                    （<InlineMath math="T(T(A))" /> から <InlineMath math="A" /> へ評価する際、先にモナドの乗法で <InlineMath math="T(A)" /> に潰してから <InlineMath math="\alpha" /> で評価しても、内側の構造から順番に <InlineMath math="\alpha" /> で評価していっても結果が同じである）</li>
-                </ul>
                 <p>
-                    これらの代数を対象とし、代数間の構造を保つ準同型（<InlineMath math="f \circ \alpha = \beta \circ T(f)" />）を射とする圏を <strong>Eilenberg-Moore 圏 <InlineMath math="\mathcal{C}^T" /></strong> と呼ぶ。
+                    すなわち、<strong>選択公理は ZF公理系から独立（証明も反証も不可能）</strong>である。
                 </p>
             </ContentBox>
 
             <ContentBox
-                type="example"
-                title="Example 7.3-2 (自由群モナドの Eilenberg-Moore 圏)"
+                type="proof"
+                title="Proof (歴史的背景と手法)"
             >
                 <p>
-                    自由群モナド <InlineMath math="T = U \circ F" /> の代数とは何だろうか。
+                    この定理は、2人の天才数学者による半世紀を隔てた業績によって証明された。
                 </p>
-                <p>
-                    対象は集合 <InlineMath math="A" /> であり、構造射 <InlineMath math="\alpha : T(A) \to A" /> は「<InlineMath math="A" /> の要素を文字とする自由な語（文字列）を受け取って、<InlineMath math="A" /> の要素に評価（計算）する写像」である。
-                </p>
-                <p>
-                    結合律の図式は「括弧のついた式をどう評価しても結果が同じであること（群の結合法則など）」を要請し、単位律は「文字1文字はそのまま評価されること」を要請する。
-                    実は、この条件を満たす組 <InlineMath math="(A, \alpha)" /> を与えることは、集合 <InlineMath math="A" /> 上に<strong>群の構造を定義することと完全に同値</strong>である。
-                </p>
-                <p>
-                    すなわち、自由群モナドの Eilenberg-Moore 圏は、元の群の圏と圏同値になる（<InlineMath math="\mathbf{Set}^{UF} \simeq \mathbf{Grp}" />）。
-                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li>
+                        <strong>ACが矛盾しないこと（Gödel, 1938）：</strong><br/>
+                        クルト・ゲーデルは、ZFのモデルの中に「構成可能集合の宇宙（<InlineMath math="L" />）」というスリムな内側のモデル（部分構造）を構築した。この <InlineMath math="L" /> の中では、すべての集合の作られ方が厳密に統制されているため、AC が「真」になることを証明した。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="\neg\mathrm{AC}" /> が矛盾しないこと（Cohen, 1963）：</strong><br/>
+                        ポール・コーエンは、「強制法（forcing）」という全く新しい技法を発明した。これは、既存のモデルに「新しい集合を人為的に後付けで付け加える（モデルを太らせる）」方法である。コーエンはこの技法を用いて、AC を意図的に「偽」にするような奇妙なモデルを構築することに成功した。
+                    </li>
+                </ul>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <ContentBox
                 type="remark"
-                title="「群論はモナドの代数論である」"
+                title="独立性の意味と数学的信念"
             >
                 <p>
-                    圏論の立場からすれば、群や環といった代数系は、あらかじめ「公理」として要素の等式を与えなくても定義できます。
-                    「集合の圏の上に特定のモナド <InlineMath math="T" /> を置き、その Eilenberg-Moore 圏 <InlineMath math="\mathcal{C}^T" /> を考える」という操作だけで、普遍代数におけるあらゆる代数系（群、環、加群など）を完全に再現できるのです。これがモナドの持つ強力な代数的側面です。
+                    「AC が独立である」ということは、ユークリッド幾何学における「平行線公理」が独立であったことと同じ構造です。
+                    平行線公理を認めるか否かでユークリッド幾何と非ユークリッド幾何に分かれたように、AC を認めるか否かは「数学のルールとしてどちらを採用するか」という選択の問題（信念の問題）になります。
+                </p>
+                <p>
+                    現代の主流な数学（解析学、代数学、位相空間論など）は、極大イデアルや基底の存在を必要とするため、満場一致で <strong>ZFC（ACを採用した体系）</strong> を基礎としています。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>モナドから随伴を再構成する「計算・副作用」の舞台が<strong>クライスリ圏 <InlineMath math="\mathcal{C}_T" /></strong> である。</li>
-                    <li>モナドの構造射 <InlineMath math="T(A) \to A" /> を備えた対象を集めた圏が <strong>Eilenberg-Moore 圏 <InlineMath math="\mathcal{C}^T" /></strong> であり、群や環といった「代数系」の本質を圏論的に取り出したものである。</li>
+                    <li>選択公理（AC）は、体積が倍増する<strong>バナッハ＝タルスキーのパラドックス</strong>や、体積を測れない<strong>非可測集合</strong>など、直感に反する奇妙な存在を証明してしまう力がある。</li>
+                    <li>しかし、AC は ZF 公理系からは証明も反証もできない（<strong>独立している</strong>）。</li>
+                    <li>独立性の証明は、ゲーデルの「構成可能集合」とコーエンの「強制法（forcing）」という、集合論の2大技法によって成し遂げられた。</li>
                 </ul>
             </ContentBox>
         </section>

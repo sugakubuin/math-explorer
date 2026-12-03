@@ -55,34 +55,38 @@ export default function MultivariableExtremeValueExamples() {
                 </p>
                 <p className="leading-relaxed mt-2">
                     <strong>結論：</strong> Theorem 6.2-1 より、関数 <InlineMath math="f" /> は点 <InlineMath math="(1, 1, 1)" /> で<strong>極小値</strong>をとる。<br />
-                    極小値は <InlineMath math="f(1, 1, 1) = 1 + 1 + 1 + 1 + 1 + 1 - 3 - 3 - 3 = -1" /> ではない。代入すると <InlineMath math="-4.5" /> になるが、正確には：<br />
-                    <InlineMath math="1^2+1^2+1^2+1\cdot 1+1\cdot 1+1\cdot 1 -3\cdot 1-3\cdot 1-3\cdot 1 = 3 + 3 - 9 = -3" />。極小値は <InlineMath math="-3" />。
+                    極小値は <InlineMath math="f(1, 1, 1) = 3 + 3 - 9 = -3" /> である。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="シルヴェスターの判定条件（首座行列式）による定値性の確認">
-                <p className="leading-relaxed">
-                    固有値をすべて求めるのが困難な場合、線形代数学の「シルヴェスターの判定条件（Sylvester's criterion）」を使うのが実用的です。
-                    対称行列が正定値であるための必要十分条件は、すべての「首座小行列式（左上の <InlineMath math="k \times k" /> 小行列の行列式）」が正であることです。
-                </p>
-                <p className="leading-relaxed mt-2">
-                    上の例の <InlineMath math="H" /> において、
-                </p>
-                <ul className="list-disc pl-6 space-y-1 mt-1">
-                    <li><InlineMath math="\det(H_1) = 2 > 0" /></li>
-                    <li><InlineMath math="\det(H_2) = \begin{vmatrix} 2 & 1 \\ 1 & 2 \end{vmatrix} = 4 - 1 = 3 > 0" /></li>
-                    <li><InlineMath math="\det(H_3) = \det(H) = 4 \cdot 1^2 = 4 > 0" /></li>
-                </ul>
-                <p className="leading-relaxed mt-2">
-                    すべて正なので <InlineMath math="H" /> は正定値と一瞬で判定できます。2変数の場合の公式（<InlineMath math="f_{xx}>0, f_{xx}f_{yy}-f_{xy}^2>0" />）も、実はこのシルヴェスターの条件そのものです。
-                </p>
+            <p>
+                固有値を求める代わりに、行列の首座小行列式の符号を調べるだけで定値性が判定できます。この方法は線形代数での結果にそのまま基づいています。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 6.4-1 (シルベスターの判定条件)">
+                <p><InlineMath math="n" /> 次の実対称行列 <InlineMath math="H" /> について、左上の <InlineMath math="k \times k" /> 部分行列の行列式を <InlineMath math="D_k" />（首座小行列式）とする。<InlineMath math="H" /> が正定値であることは、すべての <InlineMath math="k" /> で <InlineMath math="D_k > 0" /> であることと同値であり、<InlineMath math="H" /> が負定値であることは、すべての <InlineMath math="k" /> で <InlineMath math="(-1)^kD_k > 0" /> であることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>正定値についての主張は、2-1 線形代数学II の Theorem 12.2-2（シルベスターの判定法）である。負定値については、<InlineMath math="H" /> が負定値であることは <InlineMath math="-H" /> が正定値であることと同値であり、<InlineMath math="-H" /> の左上 <InlineMath math="k \times k" /> 小行列の行列式は <InlineMath math="(-1)^kD_k" /> であるから、<InlineMath math="-H" /> に正定値の判定法を適用すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                判定法を、先ほどの3変数の例に適用してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 6.4-2 (首座小行列式による判定)">
+                <p>Example 6.4-1 のヘッセ行列 <InlineMath math="H = \begin{pmatrix}2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2\end{pmatrix}" /> では、<InlineMath math="D_1 = 2" />、<InlineMath math="D_2 = \begin{vmatrix}2 & 1 \\ 1 & 2\end{vmatrix} = 3" />、<InlineMath math="D_3 = \det H = 4" /> とすべて正であるから、Proposition 6.4-1 より <InlineMath math="H" /> は正定値である。固有方程式を解かずに、極小であることが判定できた。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">高次元の鞍点</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">鞍点の例と最大・最小問題</h2>
 
-            <ContentBox type="example" title="Example 6.4-2 (ヘッセ行列が不定値となる鞍点の例)">
+            <ContentBox type="example" title="Example 6.4-3 (ヘッセ行列が不定値となる鞍点の例)">
                 <p className="leading-relaxed">
                     関数 <InlineMath math="g(x, y, z) = x^2 - y^2 - z^2" /> の原点 <InlineMath math="(0, 0, 0)" /> における挙動を調べる。
                 </p>
@@ -97,9 +101,25 @@ export default function MultivariableExtremeValueExamples() {
                 </p>
                 <p className="leading-relaxed mt-2">
                     したがって、原点は<strong>鞍点</strong>である。
-                    幾何学的には、<InlineMath math="x" /> 軸方向には上に凸（増加）ですが、<InlineMath math="y" /> 軸や <InlineMath math="z" /> 軸方向には下に凸（減少）しており、
-                    「多次元空間での鞍」を形成しています。
+                    幾何学的には、<InlineMath math="x" /> 軸方向には上に凸（増加）であるが、<InlineMath math="y" /> 軸や <InlineMath math="z" /> 軸方向には下に凸（減少）しており、
+                    「多次元空間での鞍」を形成している。
                 </p>
+            </ContentBox>
+
+            <p>
+                ここまでは臨界点の判定を扱ってきましたが、最大値・最小値を求めたいときは、境界上の点も調べる必要があります。
+            </p>
+
+            <ContentBox type="example" title="Example 6.4-4 (閉領域上の最大・最小)">
+                <p><InlineMath math="f(x,y) = x^2 + xy + y^2" /> の閉円板 <InlineMath math="x^2 + y^2 \leq 1" /> 上の最大値・最小値を求める。内部の臨界点は <InlineMath math="f_x = 2x + y = 0" />、<InlineMath math="f_y = x + 2y = 0" /> より原点のみで、<InlineMath math="f(0,0) = 0" /> である。境界上では <InlineMath math="x = \cos t" />、<InlineMath math="y = \sin t" /> とおくと <InlineMath math="f = 1 + \sin t\cos t = 1 + \dfrac{1}{2}\sin 2t" /> であり、<InlineMath math="\dfrac{1}{2}" /> から <InlineMath math="\dfrac{3}{2}" /> の間の値をとる。したがって最大値は <InlineMath math="\dfrac{3}{2}" />、最小値は <InlineMath math="0" /> である。</p>
+            </ContentBox>
+
+            <p>
+                この例で、内部と境界の両方を調べる理由を補足します。
+            </p>
+
+            <ContentBox type="remark" title="最大・最小は内部と境界で探す">
+                <p>有界閉集合上の連続関数は必ず最大値と最小値をとります。これは1変数の最大値・最小値の定理（1-2 微分積分学I）の多変数版であり、位相的な性質（コンパクト性）に基づく結果で、2-5 位相空間論 で一般的に扱います。この事実により、最大値・最小値は「内部の臨界点」か「境界上の点」のどちらかでとられることが分かるので、両方の候補を比較すれば確定します。</p>
             </ContentBox>
 
 
@@ -107,8 +127,8 @@ export default function MultivariableExtremeValueExamples() {
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>3変数以上の関数でも、ヘッセ行列の定値性（固有値の符号）によって極値を判定できる（Example 6.4-1）。</li>
-                    <li>固有値を直接求める代わりに、シルヴェスターの判定条件（首座行列式の符号）を用いるのが実用的である（Remark）。</li>
-                    <li>固有値の符号が混在する臨界点は多次元の鞍点であり、ある方向には極小、別の方向には極大のように振る舞う（Example 6.4-2）。</li>
+                    <li>固有値を直接求める代わりに、シルベスターの判定条件（首座小行列式の符号）を用いるのが実用的である（Proposition 6.4-1）。</li>
+                    <li>固有値の符号が混在する臨界点は多次元の鞍点であり、ある方向には極小、別の方向には極大のように振る舞う（Example 6.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

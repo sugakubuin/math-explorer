@@ -34,6 +34,10 @@ export default function PartitionsAndDarbouxSums() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 9.1-1 (分割と細分の例)">
+                <p><InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割は <InlineMath math="\Delta_n = \{0, 1/n, 2/n, \dots, 1\}" /> であり、幅は <InlineMath math="|\Delta_n| = 1/n" /> である。<InlineMath math="\Delta = \{0, 1/2, 1\}" /> は <InlineMath math="\{0, 1\}" /> の細分であり、<InlineMath math="\Delta_4 = \{0, 1/4, 1/2, 3/4, 1\}" /> は <InlineMath math="\Delta" /> の細分である。また、<InlineMath math="\Delta_1 = \{0, 1/3, 1\}" />、<InlineMath math="\Delta_2 = \{0, 1/2, 1\}" /> のどちらも細分とする共通細分は <InlineMath math="\Delta_1 \cup \Delta_2 = \{0, 1/3, 1/2, 1\}" /> である。</p>
+            </ContentBox>
+
             <p>
                 分割の荒さを測る指標として、小区間の幅の最大値 <InlineMath math="|\Delta| = \max_i \Delta x_i" /> を分割の「大きさ（メッシュ）」と呼び、積分を考える際は <InlineMath math="|\Delta| \to 0" /> となる極限を考えます。
             </p>
@@ -68,6 +72,16 @@ export default function PartitionsAndDarbouxSums() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 9.1-2 (上和・下和の計算)">
+                <p><InlineMath math="f(x) = x" /> を <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割 <InlineMath math="\Delta_n" /> で考える。<InlineMath math="I_i = [(i-1)/n, i/n]" /> では <InlineMath math="M_i = i/n" />、<InlineMath math="m_i = (i-1)/n" /> であるから、</p>
+                <BlockMath math="U(f, \Delta_n) = \sum_{i=1}^{n}\frac{i}{n}\cdot\frac{1}{n} = \frac{n + 1}{2n}, \qquad L(f, \Delta_n) = \sum_{i=1}^{n}\frac{i - 1}{n}\cdot\frac{1}{n} = \frac{n - 1}{2n}" />
+                <p className="mt-2">である。<InlineMath math="n \to \infty" /> で、どちらも <InlineMath math="1/2" /> に収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.1-3 (ディリクレ関数の上和・下和)">
+                <p>ディリクレ関数 <InlineMath math="f(x) = 1" />（<InlineMath math="x" /> が有理数）、<InlineMath math="f(x) = 0" />（<InlineMath math="x" /> が無理数）を <InlineMath math="[0, 1]" /> で考える。有理数も無理数も任意の区間で稠密であるから、任意の分割 <InlineMath math="\Delta" /> の各小区間で <InlineMath math="M_i = 1" />、<InlineMath math="m_i = 0" /> であり、<InlineMath math="U(f, \Delta) = 1" />、<InlineMath math="L(f, \Delta) = 0" /> である。</p>
+            </ContentBox>
+
             <p>
                 図形的に言えば、下和は「グラフの内側にスッポリ収まる階段状の図形の面積」、上和は「グラフを完全に覆い隠す階段状の図形の面積」です。当然ながら、常に <InlineMath math="L(f, \Delta) \leq U(f, \Delta)" /> が成り立ちます。真の面積（定積分）が存在するならば、それは必ずこの2つの値の間に挟まれるはずです。
             </p>
@@ -80,7 +94,7 @@ export default function PartitionsAndDarbouxSums() {
                 網目をより細かく切り直したとき（細分を作ったとき）、階段状の近似はどのように変化するでしょうか。直感的には、「外側の凸凹（上和）は削られて小さくなり、内側の隙間（下和）は埋められて大きくなる」はずです。これを厳密に証明します。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 9.1-1 (上和・下和の単調性)">
+            <ContentBox type="proposition" title="Proposition 9.1-1 (上和・下和の単調性)">
                 <p>
                     分割 <InlineMath math="\Delta_2" /> が分割 <InlineMath math="\Delta_1" /> の細分である（<InlineMath math="\Delta_1 \subset \Delta_2" />）ならば、次が成り立つ。
                 </p>
@@ -117,17 +131,43 @@ export default function PartitionsAndDarbouxSums() {
                 </div>
             </ContentBox>
 
+
             <p>
-                「どんな2つの分割 <InlineMath math="\Delta_A, \Delta_B" /> をとってきても、常に（それぞれの共通の細分を仲介させることで）<InlineMath math="L(f, \Delta_A) \leq U(f, \Delta_B)" /> が成り立つ」こともこの結果から容易に示されます。
-                つまり、<strong>いかなる下和も、いかなる上和を超えることはありません。</strong> この性質のもと、次節では「下和の最大値」と「上和の最小値」を考え、積分を定義します。
+                任意の2つの分割について、一方の下和が他方の上和を超えることはありません。共通細分を介することで、これを示すことができます。
             </p>
 
+            <ContentBox type="proposition" title="Proposition 9.1-2 (任意の下和は任意の上和以下)">
+                <p>有界な関数 <InlineMath math="f" /> と、<InlineMath math="[a, b]" /> の任意の2つの分割 <InlineMath math="\Delta, \Delta'" /> について、<InlineMath math="L(f, \Delta) \le U(f, \Delta')" /> が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\Delta'' = \Delta \cup \Delta'" /> は <InlineMath math="\Delta" /> と <InlineMath math="\Delta'" /> の共通の細分である。Proposition 9.1-1 により、</p>
+                <BlockMath math="L(f, \Delta) \le L(f, \Delta'') \le U(f, \Delta'') \le U(f, \Delta')" />
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 9.1-4 (<InlineMath math="x^2" /> のダルブー和)</span>}>
+                <p><InlineMath math="f(x) = x^2" /> を <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割で考えると、<InlineMath math="M_i = (i/n)^2" />、<InlineMath math="m_i = ((i - 1)/n)^2" /> であるから、</p>
+                <BlockMath math="U(f, \Delta_n) = \frac{1}{n^3}\sum_{i=1}^{n}i^2 = \frac{(n + 1)(2n + 1)}{6n^2}, \qquad L(f, \Delta_n) = \frac{1}{n^3}\sum_{i=1}^{n}(i - 1)^2 = \frac{(n - 1)(2n - 1)}{6n^2}" />
+                <p className="mt-2">である。たとえば <InlineMath math="n = 10" /> では <InlineMath math="L = 0.285" />、<InlineMath math="U = 0.385" /> であり、<InlineMath math="1/3" /> を挟んでいる。</p>
+            </ContentBox>
+
+            <p>
+                この性質のもとで、次節では上和の下限と下和の上限を考え、積分を定義します。
+            </p>
+
+            <ContentBox type="remark" title="分割の細分と上和・下和">
+                <p>分割を細分すると、上和は減少し、下和は増加します。したがって、分割を細かくするほど、上和と下和の間に挟まれた区間が狭まります。リーマン可積分性は、この区間がいくらでも小さくなるかどうかとして表されます（§9.2）。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ダルブーによる積分論は、有界関数を対象に、区間の分割ごとの上限（上和）と下限（下和）を用いて展開される。</li>
                     <li>上和は「外側からの多角形近似」、下和は「内側からの多角形近似」に相当する。</li>
                     <li>分割を細かく（細分）すると、上和は単調に減少し（削られ）、下和は単調に増加（補填）する。</li>
+                    <li>任意の分割の下和は任意の分割の上和を超えない (Proposition 9.1-2)。</li>
                 </ul>
             </ContentBox>
         </section>

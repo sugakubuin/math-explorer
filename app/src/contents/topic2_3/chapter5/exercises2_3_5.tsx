@@ -81,7 +81,7 @@ export default function Exercises2_3_Chapter5() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 5.1-1 の議論と同様に説明する。
+                            Example 5.1-2 の議論と同様に説明する。
                             関数 <InlineMath math="f(x) = 1/x" /> は、<InlineMath math="x \to +0" /> において、その傾き（微分係数 <InlineMath math="f'(x) = -1/x^2" />）の絶対値が際限なく大きくなる。
                         </p>
                         <p className="mt-2 text-slate-700 dark:text-slate-300">
@@ -168,7 +168,7 @@ export default function Exercises2_3_Chapter5() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 5.4-2 の証明を再現する。
+                            Example 5.4-3 の証明を再現する。
                         </p>
                         <ol className="list-decimal list-inside ml-4 mt-2 space-y-4 text-slate-700 dark:text-slate-300">
                             <li>

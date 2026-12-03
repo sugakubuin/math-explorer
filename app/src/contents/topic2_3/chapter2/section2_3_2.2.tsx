@@ -34,6 +34,25 @@ export default function Section2_3_2_2() {
                 上限公理は、「このような無理数の隙間（穴）が実数には一切なく、完全にびっしり埋まっている」ことを保証しています。
             </p>
 
+            <ContentBox type="example" title="Example 2.2-1 (有理数との違い)">
+                <p>集合 <InlineMath math="A = \{x \in \mathbb{Q} \mid x > 0,\ x^2 < 2\}" /> は、<InlineMath math="\mathbb{Q}" /> の中では上限を持たない（Proposition 1.1-1）。一方、<InlineMath math="A" /> を <InlineMath math="\mathbb{R}" /> の部分集合とみなすと、<InlineMath math="2" /> を上界にもつ空でない集合であるから、上限公理により <InlineMath math="\mathbb{R}" /> の中に上限 <InlineMath math="s" /> が存在する。後の Theorem 2.4-3 により、この <InlineMath math="s" /> は <InlineMath math="s^2 = 2" /> をみたす <InlineMath math="\sqrt{2}" /> である。</p>
+            </ContentBox>
+
+            <p>
+                上限は集合を大きくすると大きくなる、という自然な性質も確認しておきます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-1 (上限の単調性)">
+                <p>空でない集合 <InlineMath math="A \subseteq B" /> がともに上に有界ならば、<InlineMath math="\sup A \le \sup B" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\sup B" /> は <InlineMath math="B" /> の上界であり、<InlineMath math="A \subseteq B" /> より <InlineMath math="A" /> の上界でもある。<InlineMath math="\sup A" /> は <InlineMath math="A" /> の上界のうち最小のものであるから、<InlineMath math="\sup A \le \sup B" /> が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">下限公理の導出</h2>
@@ -43,13 +62,13 @@ export default function Section2_3_2_2() {
                 上限公理を用いれば、「下に有界な集合における下限の存在」は公理ではなく<strong>定理</strong>として簡単に証明できます。
             </p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (下限の存在定理)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (下限公理)">
                 <p>
                     実数全体 <InlineMath math="\mathbb{R}" /> の空でない部分集合 <InlineMath math="S" /> が下に有界であるならば、<InlineMath math="S" /> は <InlineMath math="\mathbb{R}" /> の中に必ず<strong>下限 <InlineMath math="\inf S" /> を持つ</strong>。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [上限公理からの導出]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     集合 <InlineMath math="S" /> のすべての元にマイナスをかけた集合を <InlineMath math="-S" /> とする。すなわち
                 </p>
@@ -82,6 +101,18 @@ export default function Section2_3_2_2() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-2 (下限の計算)">
+                <p><InlineMath math="A = \{ 1/n + 1/m \mid n, m \in \mathbb{N} \}" /> は <InlineMath math="0" /> を下界にもち、下に有界である。下限公理（Corollary 2.2-1）により <InlineMath math="\inf A" /> が存在する。任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="1/n < \varepsilon/2" /> となる <InlineMath math="n" /> をアルキメデスの原理（Theorem 2.4-1）で選び <InlineMath math="m = n" /> とすれば <InlineMath math="1/n + 1/m < \varepsilon" /> となるので、<InlineMath math="\inf A = 0" /> である。<InlineMath math="0 \notin A" /> より、下限は最小元でない。</p>
+            </ContentBox>
+
+            <p>
+                上限公理が実数の何を保証しているのかを、まとめておきます。
+            </p>
+
+            <ContentBox type="remark" title="上限公理が保証するもの">
+                <p>上限公理は、「上から押さえられた集合は必ずその『ギリギリ』を持つ」ことを保証し、数列の極限・関数の最大値・積分といった「無限に近づく操作の行き先」の存在をすべて実数の内部で保証します。次節以降では、この公理が極限の言葉で言い換えられる様子を見ていきます。</p>
             </ContentBox>
 
             <p>

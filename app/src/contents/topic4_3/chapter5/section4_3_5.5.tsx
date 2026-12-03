@@ -71,7 +71,7 @@ export default function DivisionPointsAndTorsionStructure() {
             <ContentBox type="remark" title="ガロア表現と整数論への応用">
                 <p>絶対ガロア群 <InlineMath math="\text{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})" /> は等分点の集合 <InlineMath math="E[n]" /> に自然に作用します。<InlineMath math="E[n] \cong (\mathbb{Z}/n\mathbb{Z})^2" /> であったため、この作用は自己同型群 <InlineMath math="\text{Aut}(E[n]) \cong \text{GL}_2(\mathbb{Z}/n\mathbb{Z})" /> への準同型</p>
                 <BlockMath math="\rho_n : \text{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \text{GL}_2(\mathbb{Z}/n\mathbb{Z})" />
-                <p>を定めます。これをガロア表現と呼びます。この表現の性質を調べることは、現代の整数論における中心的なテーマの一つであり、後の整数論II（4-14）で詳しく学びます。</p>
+                <p>を定めます。これをガロア表現と呼びます。この表現の性質を調べることは、現代の整数論における中心的なテーマの一つであり、後の整数論II（4-16）で詳しく学びます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.5 のまとめ">

@@ -15,7 +15,7 @@ export default function TotalDifferentiabilitySufficientCondition() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">全微分可能性の十分条件</h2>
 
-            <ContentBox type="theorem" title="Theorem 4.4-1 (C¹ 級ならば全微分可能)">
+            <ContentBox type="theorem" title={<span>Theorem 4.4-1 (<InlineMath math="C^1" /> 級ならば全微分可能)</span>}>
                 <p className="leading-relaxed">
                     2変数関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> の近傍で偏導関数 <InlineMath math="\frac{\partial f}{\partial x}" />, <InlineMath math="\frac{\partial f}{\partial y}" /> が存在し、
                     かつこれらの偏導関数が <InlineMath math="(a, b)" /> で<strong>連続</strong>であるとする。
@@ -73,6 +73,48 @@ export default function TotalDifferentiabilitySufficientCondition() {
                 </div>
             </ContentBox>
 
+            <p>
+                定理の使い方は簡単で、偏導関数の連続性を確かめるだけです。逆が成り立たないことも、反例で確かめておきます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.4-1 (<InlineMath math="C^1" /> 級の関数)</span>}>
+                <p><InlineMath math="f(x,y) = x^2y^3" /> の偏導関数 <InlineMath math="f_x = 2xy^3" />、<InlineMath math="f_y = 3x^2y^2" /> は <InlineMath math="\mathbb{R}^2" /> 全体で連続であるから、<InlineMath math="f" /> は至る所で全微分可能である。同様に <InlineMath math="e^{xy}" /> も、<InlineMath math="f_x = ye^{xy}" />、<InlineMath math="f_y = xe^{xy}" /> が連続であるから全微分可能である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.4-2 (逆が成り立たない例)">
+                <p><InlineMath math="f(x,y) = (x^2 + y^2)\sin\dfrac{1}{\sqrt{x^2 + y^2}}" /> <InlineMath math="((x,y) \neq (0,0))" />、<InlineMath math="f(0,0) = 0" /> は原点で全微分可能である。実際 <InlineMath math="|f(h,k)| \leq h^2 + k^2" /> であるから、<InlineMath math="A = B = 0" /> とおくと <InlineMath math="\dfrac{|f(h,k)|}{\sqrt{h^2 + k^2}} \leq \sqrt{h^2 + k^2} \to 0" /> となる。しかし <InlineMath math="(x,y) \neq (0,0)" /> で <InlineMath math="f_x = 2x\sin\dfrac{1}{r} - \dfrac{x}{r}\cos\dfrac{1}{r}" />（<InlineMath math="r = \sqrt{x^2 + y^2}" />）であり、<InlineMath math="y = 0" /> として <InlineMath math="x \to 0" /> とすると第1項は <InlineMath math="0" /> に収束するが第2項は振動する。よって <InlineMath math="f_x" /> は原点で連続ではない。</p>
+            </ContentBox>
+
+            <p>
+                次に、勾配ベクトルの幾何学的な意味を、全微分可能性のもとで証明します。方向微分と勾配の関係（Proposition 4.3-1）から、最も速く増加する方向が決まります。
+            </p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">勾配の幾何学的意味</h2>
+
+            <ContentBox type="theorem" title="Theorem 4.4-2 (勾配と最大増加方向)">
+                <p><InlineMath math="f" /> が <InlineMath math="(a, b)" /> で全微分可能で <InlineMath math="\nabla f(a, b) \neq \boldsymbol{0}" /> とする。単位ベクトル <InlineMath math="\boldsymbol{u}" /> に対する方向微分 <InlineMath math="D_{\boldsymbol{u}}f(a,b)" /> は、<InlineMath math="\boldsymbol{u} = \dfrac{\nabla f(a,b)}{\|\nabla f(a,b)\|}" /> のとき最大値 <InlineMath math="\|\nabla f(a,b)\|" /> をとり、<InlineMath math="\boldsymbol{u} = -\dfrac{\nabla f}{\|\nabla f\|}" /> のとき最小値 <InlineMath math="-\|\nabla f(a,b)\|" /> をとる。また <InlineMath math="\boldsymbol{u} \perp \nabla f" /> のとき <InlineMath math="D_{\boldsymbol{u}}f = 0" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Proposition 4.3-1 より <InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> である。コーシー・シュワルツの不等式より <InlineMath math="|\nabla f \cdot \boldsymbol{u}| \leq \|\nabla f\|\|\boldsymbol{u}\| = \|\nabla f\|" /> であり、等号は <InlineMath math="\boldsymbol{u}" /> が <InlineMath math="\nabla f" /> の（正または負の）スカラー倍のとき、すなわち <InlineMath math="\boldsymbol{u} = \pm\dfrac{\nabla f}{\|\nabla f\|}" /> のときに限り成り立つ。このとき <InlineMath math="D_{\boldsymbol{u}}f = \pm\|\nabla f\|" /> である。<InlineMath math="\boldsymbol{u} \perp \nabla f" /> ならば内積が <InlineMath math="0" /> であるから <InlineMath math="D_{\boldsymbol{u}}f = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                具体的な関数で、最大増加方向を求めてみます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-3 (最大増加方向の計算)">
+                <p><InlineMath math="f(x,y) = x^2 + y^2" /> の <InlineMath math="(1, 2)" /> における勾配は <InlineMath math="(2, 4)" /> であり、最大増加方向は <InlineMath math="\dfrac{1}{\sqrt{5}}(1, 2)" />、そのときの方向微分は <InlineMath math="\|\nabla f\| = 2\sqrt{5}" /> である。等高線 <InlineMath math="x^2 + y^2 = 5" /> の接線方向 <InlineMath math="\dfrac{1}{\sqrt{5}}(2, -1)" /> では方向微分が <InlineMath math="0" /> となる。</p>
+            </ContentBox>
+
+            <p>
+                これで、多変数微分の概念の関係が整理できます。
+            </p>
+
             <ContentBox type="remark" title="多変数微分の概念の全体像">
                 <p className="leading-relaxed">
                     本章の結果を踏まえ、概念の包含関係を完成させましょう。
@@ -89,6 +131,14 @@ export default function TotalDifferentiabilitySufficientCondition() {
             </ContentBox>
 
 
+
+            <p>
+                最後に、勾配と等高線の関係を、ここまでの結果から整理しておきます。
+            </p>
+
+            <ContentBox type="remark" title="勾配は等高線に直交する">
+                <p>Theorem 4.4-2 は、<InlineMath math="f" /> が最も増加しない方向（方向微分が <InlineMath math="0" /> となる方向）が <InlineMath math="\nabla f" /> に直交する方向であることを示しています。等高線に沿って動くと <InlineMath math="f" /> は変化しないので、等高線の接線方向は <InlineMath math="\nabla f" /> に直交します。この性質は、Chapter 7 のラグランジュの未定乗数法（条件付き極値）や、Chapter 8 の接線・接平面の計算の基礎になります。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -96,6 +146,7 @@ export default function TotalDifferentiabilitySufficientCondition() {
                     <li>証明の鍵は「中間点を経由して増分を分解し、各方向に平均値定理を適用する」という手法である。</li>
                     <li>概念の階層：<InlineMath math="C^1" /> 級 ⇒ 全微分可能 ⇒ 連続 & 偏微分可能 ⇒ 偏微分可能。各逆は不成立。</li>
                     <li>この定理は多変数の連鎖律、逆関数定理、陰関数定理の基盤となる。</li>
+                    <li>全微分可能な関数では、勾配の方向が最も速く増加する方向であり、等高線の接線方向と直交する（Theorem 4.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

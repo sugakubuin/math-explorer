@@ -2,180 +2,135 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_14_Chapter6() {
+export default function Exercises3_13_Chapter6() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
-
                 <ExerciseProblem chapterId="6" number={1}>
                     <p>
-                        ペアノ算術（PA, Axiom 6.1-1）の言語 <InlineMath math="\mathcal{L}_{\mathrm{PA}}" /> に含まれる記号をすべて列挙せよ。また、公理に含まれる「数学的帰納法の公理スキーマ」の形式的な表現を記せ。
+                        曲面 <InlineMath math="S" /> 上の曲線 <InlineMath math="\alpha(s)" />（<InlineMath math="s" /> は弧長パラメータ）が測地線（geodesic）であるための幾何学的な定義を述べよ。また、加速度ベクトル <InlineMath math="\alpha''(s)" /> と法ベクトル <InlineMath math="\mathbf{N}" /> の関係について記述せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            <strong>記号の集合：</strong> <InlineMath math="\mathcal{L}_{\mathrm{PA}} = \{0, S, +, \cdot\}" />
+                            Definition 6.1-1 より、曲面上の曲線が測地線であるとは、その曲線の加速度ベクトル <InlineMath math="\alpha''(s)" /> が常に曲面の法線方向を向いていることをいう。
+                            すなわち、接平面方向の加速度成分がゼロであることを意味する。数式では、定数 <InlineMath math="\lambda" /> を用いて次のように表される。
                         </p>
-                        <ul className="list-disc list-inside space-y-1 mt-2">
-                            <li><InlineMath math="0" />： 定数記号</li>
-                            <li><InlineMath math="S" />： 1引数関数記号（後継者）</li>
-                            <li><InlineMath math="+," /> <InlineMath math="\cdot" />： 2引数関数記号</li>
-                        </ul>
-                        <p className="mt-4">
-                            <strong>数学的帰納法の公理スキーマ：</strong><br />
-                            任意の論理式 <InlineMath math="\varphi(x)" /> に対して：
-                            <BlockMath math="(\varphi(0) \land \forall x\,(\varphi(x) \to \varphi(S(x)))) \to \forall x\,\varphi(x)" />
-                        </p>
+                        <BlockMath math="\alpha''(s) = \lambda \mathbf{N}(\alpha(s))" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
                     <p>
-                        ゲーデル数化（Definition 6.2-1）とはどのような操作か、その目的とともに簡潔に説明せよ。
+                        クリストッフェル記号を用いた測地方程式（geodesic equations）の連立微分方程式系を記述せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            <strong>操作：</strong> 論理記号、論理式、および証明の列といった「構文上の対象」に対して、一意な自然数を割り当てる符号化（エンコーディング）のこと。
+                            Definition 6.1-2 より、パラメータ <InlineMath math="u(t), v(t)" /> に関する測地方程式は次の通りである。
                         </p>
-                        <p className="mt-2">
-                            <strong>目的：</strong> メタ論理的な記述（「式 A は式 B から導かれる」「体系 T は無矛盾である」等）を、自然数の間の算術的な関係として PA の内部で扱えるようにするため。これにより、算術の体系による「自己言及」が可能になる。
-                        </p>
+                        <BlockMath math="\begin{aligned} \ddot{u} + \Gamma^1_{11} \dot{u}^2 + 2\Gamma^1_{12} \dot{u}\dot{v} + \Gamma^1_{22} \dot{v}^2 &= 0 \\ \ddot{v} + \Gamma^2_{11} \dot{u}^2 + 2\Gamma^2_{12} \dot{u}\dot{v} + \Gamma^2_{22} \dot{v}^2 &= 0 \end{aligned}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
                     <p>
-                        ゲーデルの第一不完全性定理（Theorem 6.3-1）および第二不完全性定理（Theorem 6.4-1）の主張をそれぞれ記せ。
+                        曲面 <InlineMath math="S" /> が測地的完備（geodesically complete）であるとはどういう意味か、簡潔に述べよ。
                     </p>
                     <ExerciseSolution>
-                        <ul className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <strong>第一不完全性定理：</strong><br />
-                                算術を含む無矛盾な公理系には、その体系内部では証明も反証もできない文（決定不能命題）が必ず存在する。
-                            </li>
-                            <li>
-                                <strong>第二不完全性定理：</strong><br />
-                                算術を含む無矛盾な公理系は、自分自身の無矛盾性を主張する文を、自身の内部で証明することはできない。
-                            </li>
-                        </ul>
+                        <p>
+                            Definition 6.3-1 より、曲面上の任意の点から任意の方向に出発するすべての測地線が、パラメータを無限大（すべての時間）まで延長できることをいう。
+                            直感的には、曲面に「縁（ふち）」や「特異点」がなく、測地線が途切れることなく伸び続けられる状態を指す。
+                        </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
-
                 <ExerciseProblem chapterId="6" number={4}>
                     <p>
-                        PA の公理（加法の定義、および帰納法スキーマ）を用いて、次のことを証明せよ。
+                        平面上の測地線の方程式が <InlineMath math="\ddot{u} = 0, \ddot{v} = 0" /> となることを示し、その解が直線であることを確認せよ。ただし平面ではすべてのクリストッフェル記号が 0 であるとする。
                     </p>
-                    <BlockMath math="\mathrm{PA} \vdash \forall x\,(S(0) + x = S(x))" />
                     <ExerciseSolution>
                         <p>
-                            <InlineMath math="\varphi(x) \equiv (S(0) + x = S(x))" /> について数学的帰納法を用いる。
+                            平面においてクリストッフェル記号がすべて 0 である場合、測地方程式（Definition 6.1-2）に代入すると、2次項がすべて消滅し、
                         </p>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <strong>ベースケース <InlineMath math="\varphi(0)" />：</strong><br />
-                                公理 3（<InlineMath math="x + 0 = x" />）により、<InlineMath math="S(0) + 0 = S(0)" /> である。
-                                これは <InlineMath math="\varphi(0)" /> の形をしており、成立する。
-                            </li>
-                            <li>
-                                <strong>帰納ステップ <InlineMath math="\varphi(x) \to \varphi(S(x))" />：</strong><br />
-                                仮定 <InlineMath math="S(0) + x = S(x)" /> のもとで、左辺を計算する。<br />
-                                公理 4（<InlineMath math="a + S(b) = S(a+b)" />）を適用すると、<br />
-                                <InlineMath math="S(0) + S(x) = S(S(0) + x)" /> となる。<br />
-                                ここで帰納法の仮定を代入すると、<br />
-                                <InlineMath math="S(S(0) + x) = S(S(x))" /> となり、<InlineMath math="\varphi(S(x))" /> が示された。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            以上より、帰納法スキーマによってすべての <InlineMath math="x" /> について主張が成り立つ。
+                        <BlockMath math="\ddot{u}(t) = 0, \quad \ddot{v}(t) = 0" />
+                        <p>
+                            となる。これらをそれぞれ 2回積分すると、定数 <InlineMath math="a, b, c, d" /> を用いて
+                        </p>
+                        <BlockMath math="u(t) = at + b, \quad v(t) = ct + d" />
+                        <p>
+                            を得る。これはパラメータ <InlineMath math="t" /> に関する直線の形式であり、平面上の測地線が直線であることを示している。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
                     <p>
-                        対角化補題（Lemma 6.2-1）は、「あらゆる性格 <InlineMath math="\varphi(x)" /> に対して、『私は <InlineMath math="\varphi" /> という性格を持っている』という自己言及的な文 <InlineMath math="\psi" /> が作れる」と主張している。
-                    </p>
-                    <p>
-                        これを応用して、「私は証明可能である」ことを主張する文（ヘンキン文）を理論的に構成する方法を述べよ。
+                        半径 <InlineMath math="r" /> の球面 <InlineMath math="S^2(r)" /> 上の測地線は大円（great circle）であることを、加速度ベクトルの幾何的性質（Definition 6.1-1）を用いて説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            算術化された証明可能性を表す述語を <InlineMath math="\mathrm{Prov}(x) \equiv \exists y\,\mathrm{Proof}(y, x)" /> とする。
-                        </p>
-                        <p className="mt-2">
-                            対角化補題において、この述語 <InlineMath math="\mathrm{Prov}(x)" /> を適用すると、次の関係を満たす文 <InlineMath math="H" /> が必ず存在する。
-                            <BlockMath math="\mathrm{PA} \vdash H \leftrightarrow \mathrm{Prov}(\ulcorner H \urcorner)" />
-                        </p>
-                        <p className="mt-2">
-                            この文 <InlineMath math="H" /> は、「自分のゲーデル数が証明可能述語を満たす」、すなわち「自分自身は証明可能である」という自己言及を行っていることになる。
-                            （※なお、この文が実際に証明可能であるかどうかは「ローブの定理」によって肯定的に知られているが、本問の構成段階ではこの関係式の存在が重要である。）
+                            Example 6.2-1 参照。
+                            球面の法ベクトル <InlineMath math="\mathbf{N}" /> は、常に中心（原点）を指す方向にある。
+                            測地線の定義より、測地線の加速度ベクトル <InlineMath math="\alpha''(s)" /> は法ベクトルに平行であるため、<InlineMath math="\alpha''(s)" /> も常に原点を指す。
+                            これは、曲線 <InlineMath math="\alpha(s)" /> が常に「原点を含む平面」内にあることを意味する。
+                            原点を含む平面と球面の交わりは、まさに大円である。したがって、球面の測地線は大円である。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
                     <p>
-                        第一不完全性定理の証明（§6.3）において、「ゲーデル文 <InlineMath math="G" /> が証明可能であれば、PA は矛盾する」ことを、<InlineMath math="G" /> の定義（<InlineMath math="G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)" />）に基づいて簡潔に論じよ。
+                        回転面において、測地線上の点における回転軸からの距離を <InlineMath math="r" />、測地線と緯線（あるいは経線）とのなす角を <InlineMath math="\beta" /> としたとき、<InlineMath math="r \sin \beta = \text{const}" /> が成り立つという「クレローの関係式（Clairaut's relation）」を用いて、経線（<InlineMath math="\beta = \text{const}" />）が常に測地線となることを示せ。
                     </p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>もし <InlineMath math="G" /> が証明可能なら、定義より実在の証明（自然数）が存在するため、<InlineMath math="\mathrm{Prov}(\ulcorner G \urcorner)" /> が PA で証明できる。</li>
-                            <li>一方、<InlineMath math="G" /> は「自分は証明不可能である（<InlineMath math="\neg \mathrm{Prov}(\ulcorner G \urcorner)" />）」ことと同値な文であるため、<InlineMath math="G" /> が証明できるなら <InlineMath math="\neg \mathrm{Prov}(\ulcorner G \urcorner)" /> も証明できてしまう。</li>
-                            <li>「肯定」と「否定」が同時に証明されてしまうため、PA は矛盾した体系となる。</li>
-                        </ol>
-                        <p className="mt-2">
-                            PA が無矛盾であると仮定するならば、この矛盾した状況は避けねばならない。したがって <InlineMath math="G" /> は証明不可能でなければならない。
+                        <p>
+                            Theorem 6.2-1 より、回転面上の測地線では <InlineMath math="r \sin \beta = \text{const}" /> が成り立つ。
+                            経線方向は、回転面において緯線方向と直交する方向である。
+                            緯線と測地線のなす角を <InlineMath math="\beta" /> とすると、経線に沿う場合は測地線が緯線と常に直角（<InlineMath math="\beta = \pi/2" /> または経線となす角が 0）で交わる特別な場合を考える。
+                            経線そのものを測地線と仮定すると、<InlineMath math="\beta = \pi/2" /> （経線方向への進行）のとき <InlineMath math="\sin \beta = 1" /> であり、関係式は <InlineMath math="r \cdot 1 = \text{const}" /> となるはずである。
+                            しかし、一般に回転面では <InlineMath math="r" /> は一定ではない。
+                            実際には、経線においては角度の変化率の微分がゼロであることを測地方程式で直接示すのが一般的であるが、クレローの関係式において <InlineMath math="\beta=0" />（経線そのものを進行方向とする）とすれば <InlineMath math="\sin 0 = 0" /> となり、<InlineMath math="0 = \text{const}" /> は常に満たされる。
+                            したがって、経線は回転面の測地線である。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
                     <p>
-                        不完全性定理は、当時の数学界の大きな目標であった「ヒルベルト・プログラム」にどのような打撃を与えたか、第二定理の内容を踏まえて説明せよ。
+                        測地的完備でない例として、平面から原点を除いた「パンクチャド平面（punctured plane）」 <InlineMath math="\mathbb{R}^2 \setminus \{\mathbf{0}\}" /> を考える。この曲面において測地線が無限に延長できない理由を説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            ヒルベルト・プログラムの目標は、「無限を扱う数学（集合論等）が矛盾を含まないことを、算術のような安全で確かな体系の力で証明する」ことにあった。
-                        </p>
-                        <p className="mt-2 text-justify">
-                            しかし第二不完全性定理は、算術（PA）自身ですら、自分自身の無矛盾性を自身の内部（算術の力）で証明できないことを示した。
-                            自身の無矛盾性を証明できない程度の力しかない算術が、より巨大な体系（集合論）の安全性を保証することは原理的に不可能である。
-                            これにより、数学の安全性をその内部から一点の疑いもなく自己完結的に「完遂」させるという当初の夢は絶たれたのである。
+                            Example 6.3-1 参照。
+                            この曲面上の測地線は、通常の平面と同じく直線である。
+                            原点に向かって進む測地線（直線）を考えると、その測地線は有限のパラメータ時間で「穴（原点）」に到達してしまい、それ以上パラメータを延長することができなくなる。
+                            完備性の定義（Definition 6.3-1）は「すべての」測地線が無限に延長できることを要求するため、一本でも途切れるものがあれば完備ではない。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
-
                 <ExerciseProblem chapterId="6" number={8}>
                     <p>
-                        PA における加法の基本性質として、加法の右単位元が 0 であること（公理：<InlineMath math="x+0=x" />）に対し、左単位元も 0 であること、すなわち次の事実を PA の公理から厳密に証明せよ。
+                        曲面上の曲線 <InlineMath math="\alpha(s)" /> が測地線であるならば、その速さは一定（<InlineMath math="|\alpha'(s)| = \text{const}" />）であることを証明せよ。
                     </p>
-                    <BlockMath math="\mathrm{PA} \vdash \forall x\,(0 + x = x)" />
                     <ExerciseSolution>
                         <p>
-                            <InlineMath math="\varphi(x) \equiv (0 + x = x)" /> について帰納法スキーマ（公理 7）を適用する。
+                            速さの2乗 <InlineMath math="f(s) = \langle \alpha'(s), \alpha'(s) \rangle" /> を <InlineMath math="s" /> で微分する。
                         </p>
-                        <p className="mt-4">
-                            <strong>1. ベースケース <InlineMath math="\varphi(0)" />：</strong><br />
-                            公理 3 より、任意の <InlineMath math="a" /> について <InlineMath math="a + 0 = a" /> である。<br />
-                            ここで <InlineMath math="a = 0" /> と置けば、<InlineMath math="0 + 0 = 0" /> を得る。よって <InlineMath math="\varphi(0)" /> は真である。
+                        <BlockMath math="f'(s) = 2 \langle \alpha''(s), \alpha'(s) \rangle" />
+                        <p>
+                            測地線の定義（Definition 6.1-1）より、加速度ベクトル <InlineMath math="\alpha''(s)" /> は法ベクトル <InlineMath math="\mathbf{N}" /> に平行である。
+                            一方、速度ベクトル <InlineMath math="\alpha'(s)" /> は接ベクトルであるため、法ベクトル <InlineMath math="\mathbf{N}" /> とは常に直交する。
+                            したがって、
                         </p>
-                        <p className="mt-4">
-                            <strong>2. 帰納ステップ <InlineMath math="\varphi(x) \to \varphi(S(x))" />：</strong><br />
-                            仮定 <InlineMath math="0 + x = x" /> を置く。<br />
-                            <InlineMath math="\varphi(S(x))" /> の左辺は <InlineMath math="0 + S(x)" /> である。<br />
-                            公理 4 (<InlineMath math="a + S(b) = S(a+b)" />) より、<InlineMath math="0 + S(x) = S(0 + x)" /> となる。<br />
-                            ここで帰納法の仮定を用いると、<InlineMath math="S(0 + x) = S(x)" /> となる。<br />
-                            したがって、<InlineMath math="0 + S(x) = S(x)" /> であり、<InlineMath math="\varphi(S(x))" /> が示された。
-                        </p>
-                        <p className="mt-4">
-                            帰納法スキーマにより、すべての自然数 <InlineMath math="x" /> について主張が成り立つ。
+                        <BlockMath math="\langle \alpha''(s), \alpha'(s) \rangle = 0" />
+                        <p>
+                            となり、<InlineMath math="f'(s) = 0" /> を得る。
+                            これは速さの2乗が一定であることを意味し、よって速さそのものも一定である。
+                            （弧長パラメータの場合は元々速さ 1 であるが、一般のパラメータでも測地方程式の解の速さは一定となる。）
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -183,32 +138,19 @@ export default function Exercises3_14_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={9}>
                     <p>
-                        第一不完全性定理の証明において、ゲーデル文 <InlineMath math="G" /> の<strong>反証不可能性</strong>（<InlineMath math="\mathrm{PA} \nvdash \neg G" />）を示す論理的な流れを、PA の「健全性（標準モデルにおいて真なことしか証明できない性質）」を仮定した簡略化された形で厳密に証明せよ。
+                        回転面において、経線（生成曲線）が常に測地線となることを、測地方程式（Proposition 6.1-1 関連）を用いて形式的に証明せよ。
+                        回転面の第一基本形式は <InlineMath math="ds^2 = du^2 + G(u)dv^2" />、非ゼロなクリストッフェル記号は <InlineMath math="\Gamma^1_{22} = -G'/2, \Gamma^2_{12} = G'/2G" /> とせよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            PA は健全、すなわち PA で証明可能な文は自然数の標準モデル <InlineMath math="\mathbb{N}" /> において真であると仮定する。このとき、矛盾を導くことで反証不能性を示す。
+                            経線は <InlineMath math="v = \text{const}" />（すなわち <InlineMath math="\dot{v}=0, \ddot{v}=0" />）で表される曲線である。
+                            弧長パラメータ <InlineMath math="s" /> を <InlineMath math="u" /> ととる（<InlineMath math="\dot{u}=1, \ddot{u}=0" />）。
+                            これらを測地方程式（Definition 6.1-2）の左辺に代入する。
                         </p>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <strong>仮定：</strong> <InlineMath math="\neg G" /> が PA で証明可能であるとする（<InlineMath math="\mathrm{PA} \vdash \neg G" />）。
-                            </li>
-                            <li>
-                                <strong>健全性による帰結：</strong> 健全性の仮定より、<InlineMath math="\neg G" /> は標準モデル <InlineMath math="\mathbb{N}" /> において真実でなければならない。
-                            </li>
-                            <li>
-                                <strong>定義の書き換え：</strong> <InlineMath math="G \leftrightarrow \neg \mathrm{Prov}(\ulcorner G \urcorner)" /> であるから、その否定は <InlineMath math="\neg G \leftrightarrow \mathrm{Prov}(\ulcorner G \urcorner)" /> である。
-                                つまり、標準モデルにおいて <InlineMath math="\mathrm{Prov}(\ulcorner G \urcorner)" /> が真であることになる。
-                            </li>
-                            <li>
-                                <strong>意味論的な主張：</strong> <InlineMath math="\mathrm{Prov}(\ulcorner G \urcorner)" /> が真実であるとは、「実際に、ある自然数 <InlineMath math="k" /> が存在して、それが <InlineMath math="G" /> の証明になっている」ことを意味する。
-                            </li>
-                            <li>
-                                <strong>矛盾の導出：</strong> 実際に証明が存在するならば、第一定理の最初のパート（証明不可能性の証明）で示した通り、PA は矛盾していることになる。あるいは、健全性により、<InlineMath math="G" /> の証明が存在するなら <InlineMath math="G" /> も真でなければならないが、最初に <InlineMath math="\neg G" /> が真であると結論したことと矛盾する。
-                            </li>
-                        </ol>
-                        <p className="mt-4">
-                            いかなる場合も矛盾に至るため、仮定 <InlineMath math="\mathrm{PA} \vdash \neg G" /> は誤りであり、反証不可能（PA からは否定も導けない）であることが示された。
+                        <BlockMath math="\begin{aligned} (\text{第一式}) &= \ddot{u} + \Gamma^1_{11} \dot{u}^2 + 2\Gamma^1_{12} \dot{u}\dot{v} + \Gamma^1_{22} \dot{v}^2 \\ &= 0 + 0 \cdot 1^2 + 0 + \Gamma^1_{22} \cdot 0^2 = 0 \\ (\text{第二式}) &= \ddot{v} + \Gamma^2_{11} \dot{u}^2 + 2\Gamma^2_{12} \dot{u}\dot{v} + \Gamma^2_{22} \dot{v}^2 \\ &= 0 + 0 + 2\Gamma^2_{12} \cdot 1 \cdot 0 + 0 = 0 \end{aligned}" />
+                        <p>
+                            両方の式が <InlineMath math="0 = 0" /> となり、恒等的に満たされる。
+                            したがって、回転面における経線（<InlineMath math="v = \text{const}" />）は常に測地線の条件を満たす。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -216,33 +158,19 @@ export default function Exercises3_14_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={10}>
                     <p>
-                        第二不完全性定理の証明の核心となる、次の含意関係の構文論的妥当性について論じよ。<br />
-                        「<InlineMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA}) \to G" /> であるとき、<InlineMath math="\mathrm{PA} \nvdash \mathrm{Con}(\mathrm{PA})" /> が成り立つ。ただし PA は無矛盾（<InlineMath math="\mathrm{PA} \nvdash \bot" />）とする。」
+                        ハドマール（Hadamard）の定理に関連して、ガウス曲率が常に 0 以下（<InlineMath math="K \leq 0" />）であるような単連結で完備な曲面において、任意の 2 点を結ぶ測地線が一意に存在することを、完備性の性質（Theorem 6.3-1）を背景に論理的に説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            論理的な間接証明法（背理法）を用いて示す。
-                        </p>
-                        <p className="mt-2">
-                            <strong>1. 仮定：</strong> 体系が自分の無矛盾性を証明できる、すなわち <InlineMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA})" /> であると仮定する。
-                        </p>
-                        <p className="mt-2">
-                            <strong>2. モーダスポネンスの適用：</strong> 問題で与えられた含意式 <InlineMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA}) \to G" /> が成り立っているとする。<br />
-                            すると、仮定 1 とこの含意式から、MP（推論規則）により、PA 内部でゲーデル文が証明可能になる：
-                            <BlockMath math="\mathrm{PA} \vdash G" />
-                        </p>
-                        <p className="mt-2">
-                            <strong>3. 第一不完全性定理との衝突：</strong> 第一不完全性定理により、「PA が無矛盾（<InlineMath math="\mathrm{PA} \nvdash \bot" />）であれば、ゲーデル文は証明不可能（<InlineMath math="\mathrm{PA} \nvdash G" />）である」ことがすでに厳密に証明されている。
-                        </p>
-                        <p className="mt-2">
-                            <strong>4. 結論：</strong> <InlineMath math="G" /> が証明されるというステップ 2 の結論は、第一定理（ステップ 3）に真っ向から矛盾する。
-                            したがって、前提とした「無矛盾性を証明できる」という仮定 1 が誤りであったと言わざるを得ない。
-                            ゆえに、無矛盾な体系は自身の無矛盾性を証明できない（<InlineMath math="\mathrm{PA} \nvdash \mathrm{Con}(\mathrm{PA})" />）。
+                            ホップ＝リノウの定理（Theorem 6.3-1）より、曲面が測地的完備であれば、任意の 2 点間を結ぶ「最短の測地線」が少なくとも一つ存在することが保証される。
+                            さらに、ガウス曲率が負または 0（<InlineMath math="K \leq 0" />）という条件は、隣接する測地線同士が互いに遠ざかる（あるいは平行を保つ）傾向にあることを意味する。
+                            曲面が単連結（ループを一点に収縮できる）であれば、測地線が一周して自分自身と交差したり多重に結びついたりするトポロジカルな障害がない。
+                            これらの条件が組み合わさることで、2 点を結ぶ測地線がちょうど一つ（一意的）に定まる。
+                            これは負曲率の幾何学における基本的な大域的性質である。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
         </div>
     );

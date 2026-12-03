@@ -28,7 +28,7 @@ export default function Section2_3_2_4() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [上限公理を用いた背理法]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     背理法で証明する。命題が偽であると仮定すると、「ある正の実数 <InlineMath math="\varepsilon" /> とある実数 <InlineMath math="x" /> が存在して、すべての自然数 <InlineMath math="n" /> について <InlineMath math="n \varepsilon \le x" /> となる」ことになる。
                 </p>
@@ -61,6 +61,25 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title={<span>Example 2.4-1 (具体的な <InlineMath math="n" /> の選択)</span>}>
+                <p><InlineMath math="\varepsilon = 0.003" /> に対して <InlineMath math="1/n < \varepsilon" /> となる自然数 <InlineMath math="n" /> を求める。<InlineMath math="n > 1/\varepsilon = 333.33\dots" /> であればよいので、<InlineMath math="n = 334" /> をとれば <InlineMath math="1/334 < 0.003" /> となる。</p>
+            </ContentBox>
+
+            <p>
+                アルキメデスの原理から、実数の整数部分が定まります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.4-1 (整数部分の存在)">
+                <p>任意の実数 <InlineMath math="x" /> に対して、<InlineMath math="n \le x < n + 1" /> をみたす整数 <InlineMath math="n" /> がただ1つ存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>アルキメデスの原理により、<InlineMath math="x" /> より大きい自然数 <InlineMath math="N" /> と、<InlineMath math="-x" /> より大きい自然数 <InlineMath math="N'" /> がある。集合 <InlineMath math="\{k \in \mathbb{Z} \mid k \le x\}" /> は <InlineMath math="-N'" /> を含み、<InlineMath math="N" /> を上界にもつので、上限公理により上限を持つ。その上限を <InlineMath math="s" /> とすると、上限の性質から <InlineMath math="s - 1 < n \le s" /> をみたす整数 <InlineMath math="n" /> がこの集合の中にある。<InlineMath math="n + 1 > s" /> より <InlineMath math="n + 1" /> は集合に属さないので、<InlineMath math="n" /> は最大元であり、<InlineMath math="n \le x < n + 1" /> が成り立つ。一意性は、<InlineMath math="n \le x < n + 1" /> と <InlineMath math="m \le x < m + 1" /> から <InlineMath math="|n - m| < 1" /> となり、整数であるから <InlineMath math="n = m" /> となることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">有理数の稠密性（ちゅうみつせい）</h2>
@@ -77,7 +96,7 @@ export default function Section2_3_2_4() {
                 <BlockMath math="a < q < b" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [アルキメデスの原理を用いた構成的証明]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     目標は、<InlineMath math="a < \frac{m}{n} < b" /> となるような整数 <InlineMath math="m \in \mathbb{Z}" /> と自然数 <InlineMath math="n \in \mathbb{N}" /> を見つけることである。
                 </p>
@@ -122,6 +141,10 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.4-2 (稠密性の確認)">
+                <p><InlineMath math="\sqrt{2} \approx 1.4142" /> と <InlineMath math="\sqrt{3} \approx 1.7320" /> の間には、<InlineMath math="3/2 = 1.5" /> が入っている。<InlineMath math="a = 0" />、<InlineMath math="b = 10^{-6}" /> の場合は、<InlineMath math="n = 2 \times 10^6" /> とすると <InlineMath math="n(b - a) = 2 > 1" /> であり、<InlineMath math="m = 1" /> ととると <InlineMath math="a < 1/n = 5 \times 10^{-7} < b" /> となる有理数が得られる。</p>
+            </ContentBox>
+
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -131,14 +154,14 @@ export default function Section2_3_2_4() {
                 有理数がみっちりと詰まっているなら、実は無理数も同じように「任意の隙間にみっちり」詰まっています。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.4-1 (無理数の稠密性)">
+            <ContentBox type="proposition" title="Proposition 2.4-2 (無理数の稠密性)">
                 <p>
                     任意の2つの実数 <InlineMath math="a, b" /> （<InlineMath math="a < b" />）に対して、
                     間にある<strong>無理数</strong> <InlineMath math="x" /> が必ず存在する。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [有理数の稠密性からの導出]">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     有理数の稠密性を利用するため、元の区間を操作するテクニックを用いる。
                 </p>
@@ -165,6 +188,45 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.4-3 (小数展開による無理数)">
+                <p><InlineMath math="x = 0.1010010001\dots" />（<InlineMath math="1" /> の間の <InlineMath math="0" /> の個数が <InlineMath math="1, 2, 3, \dots" /> と増える）は、小数展開が循環しないので無理数である。循環小数は分数で表せることから、この小数展開が有理数でないことが分かり、区間 <InlineMath math="(0.1, 0.11)" /> の中に無理数が存在する例となる。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">累乗根の存在</h2>
+
+            <p>
+                完備性の最も基本的な応用が、<InlineMath math="\sqrt{2}" /> をはじめとする累乗根の存在です。有理数の世界で存在しなかった数が、実数の世界では上限として得られます。
+            </p>
+
+            <ContentBox type="theorem" title={<span>Theorem 2.4-3 (<InlineMath math="n" /> 乗根の存在)</span>}>
+                <p><InlineMath math="a > 0" /> と自然数 <InlineMath math="n" /> に対して、<InlineMath math="x^n = a" /> をみたす正の実数 <InlineMath math="x" /> がただ1つ存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="S = \{x > 0 \mid x^n < a\}" /> とおく。<InlineMath math="t = a/(1 + a)" /> は <InlineMath math="0 < t < 1" /> であるから <InlineMath math="t^n \le t < a" /> であり、<InlineMath math="t \in S" /> である。また <InlineMath math="x \ge 1 + a" /> ならば <InlineMath math="x^n \ge x \ge 1 + a > a" /> なので、<InlineMath math="1 + a" /> は <InlineMath math="S" /> の上界である。上限公理により <InlineMath math="s = \sup S" /> が存在し、<InlineMath math="s > 0" /> である。</p>
+                <p className="mt-2"><InlineMath math="s^n < a" /> と仮定する。<InlineMath math="0 < h < 1" /> に対して</p>
+                <BlockMath math="(s + h)^n - s^n = h\sum_{k=0}^{n-1}(s + h)^k s^{n-1-k} \le hn(s + 1)^{n-1}" />
+                <p className="mt-2">であるから、<InlineMath math="h < \min\{1,\ (a - s^n)/(n(s + 1)^{n-1})\}" /> ととれば <InlineMath math="(s + h)^n < a" /> となり <InlineMath math="s + h \in S" /> である。これは <InlineMath math="s" /> が上界であることに反する。</p>
+                <p className="mt-2"><InlineMath math="s^n > a" /> と仮定する。<InlineMath math="0 < h < s" /> に対して <InlineMath math="s^n - (s - h)^n \le hns^{n-1}" /> であるから、<InlineMath math="h < \min\{s,\ (s^n - a)/(ns^{n-1})\}" /> ととれば <InlineMath math="(s - h)^n > a" /> となる。任意の <InlineMath math="x \in S" /> は <InlineMath math="x^n < a < (s - h)^n" /> をみたすので <InlineMath math="x < s - h" /> であり、<InlineMath math="s - h" /> は <InlineMath math="S" /> の上界となる。これは <InlineMath math="s" /> が最小の上界であることに反する。よって <InlineMath math="s^n = a" /> である。</p>
+                <p className="mt-2">一意性は、<InlineMath math="0 < x < y" /> ならば <InlineMath math="x^n < y^n" /> であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 2.4-4 (<InlineMath math="\sqrt{2}" /> の存在)</span>}>
+                <p><InlineMath math="S = \{x > 0 \mid x^2 < 2\}" /> は <InlineMath math="1 \in S" /> で、<InlineMath math="2" /> を上界にもつ。その上限 <InlineMath math="s" /> について、Theorem 2.4-3 により <InlineMath math="s^2 = 2" /> である。実際、<InlineMath math="1.41^2 = 1.9881 < 2" /> より <InlineMath math="1.41 \in S" /> であり、<InlineMath math="1.42^2 = 2.0164 > 2" /> より <InlineMath math="1.42" /> は <InlineMath math="S" /> の上界であるから、<InlineMath math="1.41 \le s \le 1.42" /> である。</p>
+            </ContentBox>
+
+            <p>
+                累乗根の存在が、有理数との本質的な違いを端的に示していることをまとめます。
+            </p>
+
+            <ContentBox type="remark" title="実数で代数方程式が解を持つ最初の例">
+                <p>有理数の範囲では解を持たなかった方程式 <InlineMath math="x^2 = 2" /> が、実数の範囲では上限公理によって解を持ちます。この事実は、Chapter 1 で構成した実数が「穴のない」数直線であることの、最も基本的な表れです。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

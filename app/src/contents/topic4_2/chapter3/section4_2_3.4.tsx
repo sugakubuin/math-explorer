@@ -72,7 +72,7 @@ export default function TopologicalClassification() {
             <h2 className="text-2xl font-bold mt-8 mb-6">位相的分類の意味</h2>
 
             <p>
-                位相空間論II（3-12）の基本結果である分類定理が、リーマン面に対しても強力に適用されます。
+                位相幾何学（3-13）の基本結果である分類定理が、リーマン面に対しても強力に適用されます。
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 3.4-1 (コンパクトリーマン面の位相的分類)</span>}>
@@ -84,7 +84,7 @@ export default function TopologicalClassification() {
             <ContentBox type="proof" title="Proof">
                 <p>
                     リーマン面は定義により正則アトラスを持つ。変換が正則（<InlineMath math="\mathbb{C}" /> の微分の構造を持つ）であるため、曲面は向き付けが可能である（ヤコビアンが必ず正になる）。
-                    また、トポロジーの定理（閉曲面の分類定理、位相空間論II §5.3 で証明済み）により、コンパクトで連結な向き付け可能な実2次元多様体は、球面または <InlineMath math="g" /> 個のトーラスの連結和と同相であることが保証されている。
+                    また、トポロジーの定理（閉曲面の分類定理、位相幾何学 §5.3 で証明済み）により、コンパクトで連結な向き付け可能な実2次元多様体は、球面または <InlineMath math="g" /> 個のトーラスの連結和と同相であることが保証されている。
                 </p>
                 <p>
                     この事実は実多様体としての分類結果であるが、リーマン面は実2次元多様体の特別な構造であるため、基盤となる位相空間は必ずこの枠組みのいずれかに属する。

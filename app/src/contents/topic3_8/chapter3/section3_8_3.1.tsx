@@ -2,142 +2,123 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function Cosets() {
+export default function CauchysTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                部分群を用いて群の元を「グループ分け」する理論を学びます。
-                この分割によって得られる各々の集合を剰余類と呼び、群の構造を解析する上で極めて重要な役割を果たします。
+            <p>
+                本章では、有限群の構造を深く解明するための強力な道具である<b>シローの定理（Sylow Theorems）</b>について学びます。ラグランジュの定理は「部分群の位数は群の位数を割り切る」ことを主張しましたが、その逆（位数の約数に対してその位数の部分群が常に存在するか）は一般には成り立ちません。しかし、位数が素数のべき乗である場合には、特別な部分群（シロー部分群）が必ず存在し、その個数や共役性について非常に強い制約があることをシローの定理は教えてくれます。
+            </p>
+            <p>
+                その準備段階として、まずは素数位数に関する最も基本的な存在定理である<b>コーシーの定理（Cauchy's Theorem）</b>を証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">左右剰余類の定義と分割</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの定理の主張と証明</h2>
 
-            <p className="leading-relaxed">
-                まず、部分群の元をある一つの元で「平行移動」させることで得られる集合を定義します。
+            <p>
+                コーシーの定理は、群の位数が素数 <InlineMath math="p" /> で割り切れるならば、その群の中には必ず位数 <InlineMath math="p" /> の要素が存在するという、ラグランジュの定理の「部分的な逆」を与える定理です。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.1-1 (左剰余類・右剰余類)">
+            <ContentBox type="theorem" title="Theorem 3.1-1 (コーシーの定理)">
                 <p>
-                    群 <InlineMath math="G" /> とその部分群 <InlineMath math="H \leq G" /> に対し、元 <InlineMath math="a \in G" /> によって定まる部分集合
-                    <BlockMath math="aH = \{ ah \mid h \in H \}" />
-                    を <InlineMath math="H" /> を法とする <InlineMath math="a" /> の<b>左剰余類 (Left coset)</b>という。同様に、
-                    <BlockMath math="Ha = \{ ha \mid h \in H \}" />
-                    を<b>右剰余類 (Right coset)</b>という。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                これらの剰余類は、群全体を重なりなく、かつ漏れなく分割する性質を持っています。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 3.1-1 (剰余類の分割性)">
-                <p>
-                    左剰余類全体 <InlineMath math="\{aH \mid a \in G\}" /> は <InlineMath math="G" /> の分割をなす。
-                    すなわち、任意の <InlineMath math="a, b \in G" /> について <InlineMath math="aH = bH" /> か <InlineMath math="aH \cap bH = \emptyset" /> のいずれか一方が成り立つ。
+                    有限群 <InlineMath math="G" /> と素数 <InlineMath math="p" /> について、<InlineMath math="p" /> が群の位数 <InlineMath math="|G|" /> を割り切る（すなわち <InlineMath math="p \mid |G|" />）ならば、<InlineMath math="G" /> には位数がちょうど <InlineMath math="p" /> である要素が存在する。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="aH \cap bH \neq \emptyset" /> と仮定し、共通の元 <InlineMath math="c" /> をとる。このとき <InlineMath math="aH = bH" /> となることを示す：
+                    この定理は、前章で学んだ群の作用（特に位数 <InlineMath math="p" /> の巡回群の作用）と軌道・固定群定理を用いることで鮮やかに証明できる。
                 </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4">
-                    <li>
-                        ある <InlineMath math="h_1, h_2 \in H" /> を用いて <InlineMath math="c = ah_1 = bh_2" /> と書けるため、
-                        <InlineMath math="a = bh_2 h_1^{-1}" /> である。
-                    </li>
-                    <li>
-                        任意の <InlineMath math="ah \in aH" /> に対し、
-                        <BlockMath math="ah = (bh_2 h_1^{-1})h = b(h_2 h_1^{-1} h)" />
-                        であり、<InlineMath math="h_2 h_1^{-1} h \in H" /> より <InlineMath math="ah \in bH" />、すなわち <InlineMath math="aH \subset bH" /> が得られる。
-                    </li>
-                    <li>
-                        全く同様にして <InlineMath math="bH \subset aH" /> も示されるため、<InlineMath math="aH = bH" /> である。
-                    </li>
-                </ol>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p>
+                    まず、<InlineMath math="G" /> の要素を <InlineMath math="p" /> 個並べた組であって、その積が単位元 <InlineMath math="e" /> になるもの全体の集合 <InlineMath math="X" /> を考える。
+                </p>
+                <BlockMath math="X = \{(a_1, a_2, \ldots, a_p) \in G^p \mid a_1 a_2 \cdots a_p = e\}" />
+                <p>
+                    組の最初の <InlineMath math="p-1" /> 個の要素 <InlineMath math="a_1, \ldots, a_{p-1}" /> は <InlineMath math="G" /> から自由に選ぶことができる。このとき、最後の要素 <InlineMath math="a_p" /> は <InlineMath math="a_p = (a_1 \cdots a_{p-1})^{-1}" /> として一意に定まる。したがって、集合 <InlineMath math="X" /> の要素数は
+                </p>
+                <BlockMath math="|X| = |G|^{p-1}" />
+                <p>
+                    である。仮定より <InlineMath math="p \mid |G|" /> なので、<InlineMath math="|X|" /> も <InlineMath math="p" /> の倍数である。すなわち <InlineMath math="|X| \equiv 0 \pmod p" />。
+                </p>
+                <p>
+                    次に、集合 <InlineMath math="X" /> に対して、巡回群 <InlineMath math="C_p = \mathbb{Z}/p\mathbb{Z}" /> を「成分の巡回シフト」として作用させる。つまり、<InlineMath math="C_p" /> の生成元 <InlineMath math="\sigma" /> に対して、
+                </p>
+                <BlockMath math="\sigma \cdot (a_1, a_2, \ldots, a_p) = (a_2, a_3, \ldots, a_p, a_1)" />
+                <p>
+                    と定義する。このシフトされた組の積は <InlineMath math="a_2 a_3 \cdots a_p a_1" /> となるが、<InlineMath math="a_1 a_2 \cdots a_p = e" /> より <InlineMath math="a_2 \cdots a_p = a_1^{-1}" /> であるため、<InlineMath math="a_2 \cdots a_p a_1 = a_1^{-1} a_1 = e" /> となり、シフトされた組も確かに <InlineMath math="X" /> に属する（作用として well-defined）。
+                </p>
+                <p>
+                    この作用によって <InlineMath math="X" /> を軌道分解する。軌道・固定群定理とラグランジュの定理より、各軌道の大きさは <InlineMath math="C_p" /> の位数 <InlineMath math="p" /> の約数でなければならない。素数 <InlineMath math="p" /> の約数は <InlineMath math="1" /> か <InlineMath math="p" /> しかないため、各軌道の大きさは <InlineMath math="1" /> または <InlineMath math="p" /> のいずれかである。
+                </p>
+                <p>
+                    軌道の大きさが <InlineMath math="1" /> となるのは、シフトしても元が変わらない組、すなわち <InlineMath math="a_1 = a_2 = \cdots = a_p" /> となる組 <InlineMath math="(a, a, \ldots, a)" /> に限られる。このような組は <InlineMath math="a^p = e" /> を満たす要素 <InlineMath math="a \in G" /> と一対一に対応する。大きさが 1 の軌道の数を <InlineMath math="k" /> とすると、軌道分解の要素数の和から次が成り立つ。
+                </p>
+                <BlockMath math="|X| = k \times 1 + (\text{大きさが } p \text{ の軌道の数}) \times p" />
+                <p>
+                    <InlineMath math="|X|" /> は <InlineMath math="p" /> の倍数であるから、<InlineMath math="k" /> も <InlineMath math="p" /> の倍数でなければならない（<InlineMath math="k \equiv 0 \pmod p" />）。
+                </p>
+                <p>
+                    ここで、<InlineMath math="a = e" /> とした組 <InlineMath math="(e, e, \ldots, e)" /> は明らかに条件 <InlineMath math="e^p = e" /> を満たすため、<InlineMath math="k \geq 1" /> であることがわかっている。<InlineMath math="k" /> が <InlineMath math="1" /> 以上の <InlineMath math="p" /> の倍数であるということは、少なくとも <InlineMath math="k \geq p" /> であり、<InlineMath math="k \geq 2" /> であることを意味する。
+                </p>
+                <p>
+                    したがって、<InlineMath math="e" /> 以外に <InlineMath math="a^p = e" /> を満たす要素 <InlineMath math="a" /> が少なくとも 1 つ（実際には <InlineMath math="p-1" /> 個以上）存在する。そのような要素 <InlineMath math="a \neq e" /> の位数は <InlineMath math="p" /> の約数であり、<InlineMath math="p" /> が素数であることから位数はちょうど <InlineMath math="p" /> となる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体例として、整数の加法群における分割を見てみましょう。
+            <p>
+                この証明は「巡回シフトの作用」という巧妙なアイデアを用いており、群論における非常に美しい証明の 1 つとして知られています。
             </p>
-
-            <ContentBox type="example" title="Example 3.1-1 (nℤ による ℤ の分割)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>n = 2 の場合</b>：<InlineMath math="2\mathbb{Z}" />（偶数）による分割は、<InlineMath math="0 + 2\mathbb{Z}" />（偶数全体）と <InlineMath math="1 + 2\mathbb{Z}" />（奇数全体）の 2 つのクラスになる。
-                    </li>
-                    <li>
-                        <b>n = 3 の場合</b>：<InlineMath math="3\mathbb{Z}" /> による分割は、<InlineMath math="0 + 3\mathbb{Z}, 1 + 3\mathbb{Z}, 2 + 3\mathbb{Z}" /> の 3 つのクラスになる。
-                    </li>
-                </ul>
-            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">同値関係としての解釈と左右の違い</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの定理の応用</h2>
 
-            <p className="leading-relaxed">
-                剰余類による分割は、数学的には「同値関係による類別」として理解できます。
+            <p>
+                コーシーの定理を用いると、ある位数を持つ群のなかにどのような要素が隠れているかを即座に見抜くことができます。これは有限群を分類する第一歩となります。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 3.1-2 (同値関係との対応)">
+            <ContentBox type="example" title="Example 3.1-1 (位数 15 の群の要素)">
                 <p>
-                    <InlineMath math="x, y \in G" /> に対する関係 <InlineMath math="x \sim_H y \iff x^{-1}y \in H" /> は <InlineMath math="G" /> 上の同値関係であり、
-                    元 <InlineMath math="b" /> を含む同値類は左剰余類 <InlineMath math="bH" /> に一致する。
+                    位数が <InlineMath math="|G| = 15 = 3 \times 5" /> である有限群 <InlineMath math="G" /> を考える。
+                </p>
+                <p>
+                    群の位数は素数 3 と 5 で割り切れるため、コーシーの定理より、<InlineMath math="G" /> の中には必ず<b>位数 3 の要素</b>と<b>位数 5 の要素</b>が少なくとも 1 つずつ存在することが保証される。
+                </p>
+                <p>
+                    これらの要素が生成する巡回部分群を考えると、それぞれ位数が 3 と 5 の部分群が存在することになる。これは後述する「シロー部分群」の存在を具体的に確認した例となっている。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
+            <ContentBox type="example" title="Example 3.1-2 (位数 6 の群の分類の出発点)">
                 <p>
-                    まず、関係 <InlineMath math="\sim_H" /> が同値関係の公理を満たすことを確認する：
+                    位数が <InlineMath math="|G| = 6 = 2 \times 3" /> の群を考える。
                 </p>
-                <ul className="list-disc list-inside space-y-4 mt-4">
-                    <li><b>反射律</b>：<InlineMath math="x^{-1}x = e \in H" /> より <InlineMath math="x \sim_H x" />。</li>
-                    <li><b>対称律</b>：<InlineMath math="x \sim_H y \implies x^{-1}y \in H \implies (x^{-1}y)^{-1} = y^{-1}x \in H \implies y \sim_H x" />。</li>
-                    <li><b>推移律</b>：<InlineMath math="x^{-1}y \in H, y^{-1}z \in H \implies (x^{-1}y)(y^{-1}z) = x^{-1}z \in H \implies x \sim_H z" />。</li>
-                </ul>
-                <p className="mt-4">
-                    次に、同値類 <InlineMath math="C(b) = \{ y \in G \mid b \sim_H y \}" /> が <InlineMath math="bH" /> に一致することを示す：
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>元 <InlineMath math="y" /> が同値類に属することは <InlineMath math="b^{-1}y = h \in H" /> と同値である。</li>
-                    <li>これは <InlineMath math="y = bh" /> すなわち <InlineMath math="y \in bH" /> に他ならない。</li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                最後に、左剰余類と右剰余類が必ずしも一致しない例を確認します。
-            </p>
-
-            <ContentBox type="example" title="Example 3.1-2 (S_3 における左右の違い)">
                 <p>
-                    <InlineMath math="S_3" /> と部分群 <InlineMath math="H = \{e, (12)\}" /> を考える。
+                    コーシーの定理より、位数 2 の要素 <InlineMath math="a" /> と、位数 3 の要素 <InlineMath math="b" /> が必ず存在する。これらが生成する部分群は <InlineMath math="H = \langle a \rangle = \{e, a\}" /> と <InlineMath math="K = \langle b \rangle = \{e, b, b^2\}" /> である。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                    <li>左剰余類：<InlineMath math="(13)H = \{ (13)e, (13)(12) \} = \{ (13), (132) \}" /></li>
-                    <li>右剰余類：<InlineMath math="H(13) = \{ e(13), (12)(13) \} = \{ (13), (123) \}" /></li>
-                </ul>
-                <p className="mt-2 leading-relaxed">
-                    このように、一般には <InlineMath math="(13)H \neq H(13)" /> となり、左右で群の分割の仕方が異なる。
-                    （※後の Chapter 4 で学ぶ「正規部分群」では、これらが常に一致する。）
+                <p>
+                    これらの要素がどのように交換（可換か非可換か）するかを調べることで、位数 6 の群はアーベル群である巡回群 <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> と、非可換群である対称群 <InlineMath math="S_3" /> のちょうど 2 種類しか存在しないことが証明できる。コーシーの定理はこのような分類議論の最も基本的な出発点を提供する。
                 </p>
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="ラグランジュの定理の逆への挑戦">
+                <p>
+                    ラグランジュの定理は「部分群の位数は群の位数を割り切る」というものでした。では、「群の位数の約数 <InlineMath math="d" /> が与えられたとき、位数 <InlineMath math="d" /> の部分群は常に存在するか？」という疑問が自然に湧きます。
+                </p>
+                <p>
+                    一般にはこれは成り立ちません（反例として、位数 12 の交代群 <InlineMath math="A_4" /> には位数 6 の部分群が存在しません）。しかしコーシーの定理は、<b>「約数が素数である場合に限っては、逆が成り立つ」</b>ことを保証しています。そして次節で学ぶシローの定理は、これをさらに押し広げ、<b>「約数が素数べき（<InlineMath math="p^k" />）である場合にも逆が成り立つ」</b>という驚くべき事実を主張します。
+                </p>
+            </ContentBox>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>部分群 <InlineMath math="H" /> による群 <InlineMath math="G" /> の平行移動的な集合を剰余類という。</li>
-                    <li>左（または右）剰余類全体は、群 <InlineMath math="G" /> を重なりなく分割する（直和分割）。</li>
-                    <li>この分割は、<InlineMath math="x^{-1}y \in H" /> という同値関係による類別に対応している。</li>
-                    <li>非可換群では、左剰余類と右剰余類が一致するとは限らない。</li>
+                    <li><b>コーシーの定理：</b> 素数 <InlineMath math="p" /> が有限群 <InlineMath math="G" /> の位数を割り切るなら、<InlineMath math="G" /> には必ず位数 <InlineMath math="p" /> の要素が存在する。</li>
+                    <li>証明は、積が単位元になる <InlineMath math="p" /> 個の要素の組に対する巡回シフトの作用と、その軌道分解を用いて行われる。</li>
+                    <li>この定理により、群の位数を素因数分解するだけで、その群がどのような素数位数の部分群を含んでいるかを即座に判定できる。</li>
                 </ul>
             </ContentBox>
         </section>

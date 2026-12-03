@@ -1,78 +1,35 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ExamplesOfGeodesics() {
+export default function SectionLiftingProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節で測地線の定義と方程式を学びました。この方程式を一般の曲面で解くのは非常に困難ですが、対称性の高い曲面（球面や回転面など）においては、測地線の形を具体的に特定することができます。
+                被覆空間が基本群の理論において極めて重要である理由は、底空間上の「道（パス）」や「ホモトピー」を、被覆空間上の道やホモトピーに一意的に「持ち上げる（リフトする）」ことができるという性質にあります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">球面上の大円</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">道の持ち上げ定理</h2>
 
             <p className="leading-relaxed">
-                球面における「直線（最短経路）」が「大円（球の中心を通る平面で切り取った円）」であることは、飛行機の航路などで直感的に知られていますが、これを測地方程式から確認します。
-            </p>
-
-            <ContentBox
-                type="example"
-                title={<span>Example 6.2-1 (球面 <InlineMath math="S^2(r)" /> の測地線は大円)</span>}
-            >
-                <p>
-                    球面のパラメータを <InlineMath math="(u,v)" /> （<InlineMath math="u" />: 緯度的な角度、<InlineMath math="v" />: 経度）とする。第一基本形式は <InlineMath math="E=1, F=0, G=\sin^2 u" />、非ゼロのクリストッフェル記号は <InlineMath math="\Gamma^1_{22} = -\sin u\cos u" /> と <InlineMath math="\Gamma^2_{12} = \Gamma^2_{21} = \cot u" /> であった。
-                </p>
-                <p>
-                    これを測地方程式に代入すると次のようになる。
-                    <BlockMath math="\ddot{u} - (\sin u\cos u)\dot{v}^2 = 0" />
-                    <BlockMath math="\ddot{v} + 2(\cot u)\dot{u}\dot{v} = 0" />
-                </p>
-                <p>
-                    ここで、赤道 <InlineMath math="u(s) = \pi/2" /> （一定）を考える。<InlineMath math="u" /> が定数なので <InlineMath math="\dot{u} = 0, \ddot{u} = 0" /> である。
-                    また <InlineMath math="\cos(\pi/2) = 0" /> なので、第1式は <InlineMath math="0 - 0 = 0" /> となり成立する。
-                    第2式も <InlineMath math="\dot{u} = 0" /> より <InlineMath math="\ddot{v} = 0" /> となり、<InlineMath math="v(s) = cs + d" /> （定速で赤道を回る）として成立する。
-                </p>
-                <p>
-                    したがって、赤道は測地線である。球面の完全な回転対称性から、球面を任意に回転させても測地線は測地線のままである。赤道を回転させて得られる曲線は「大円（great circle）」のすべてを尽くすため、球面上の任意の測地線は大円であることがわかる。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                測地線が大円であることがわかれば、球面上の2点間の最短距離を容易に計算できます。
-            </p>
-
-            <ContentBox
-                type="example"
-                title="Example 6.2-2 (球面の2点間の測地距離)"
-            >
-                <p>
-                    地球を半径 <InlineMath math="r \approx 6371" /> km の完全な球面とみなす。球面上の2点 <InlineMath math="P, Q" /> の測地距離（大圏距離）は、球の中心 <InlineMath math="O" /> から見た中心角 <InlineMath math="\theta = \angle POQ" /> を用いて <InlineMath math="r\theta" /> （<InlineMath math="\theta" /> はラジアン）で与えられる。
-                </p>
-                <p>
-                    例えば、東京（北緯 35.7°, 東経 139.7°）とニューヨーク（北緯 40.7°, 西経 74.0°）の距離を求める場合、それぞれの位置ベクトルを3次元の直交座標 <InlineMath math="(x,y,z)" /> に変換し、内積 <InlineMath math="P \cdot Q = r^2 \cos\theta" /> を計算することで中心角 <InlineMath math="\theta" /> を求め、測地距離を算出することができる。この最短ルート（大圏コース）は、平面のメルカトル地図上では大きく北極側にカーブした曲線として描かれる。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">回転面のクレローの関係式</h2>
-
-            <p className="leading-relaxed">
-                球面だけでなく、一般的な「回転面（壺や花瓶のような形）」においても、測地線が満たす非常に美しい保存則が存在します。これをクレロー（Clairaut）の関係式と呼びます。
+                底空間上で連続に動く点があるとき、それを被覆空間上で追跡することができます。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 6.2-1 (クレローの関係式)"
+                title="Theorem 6.2-1 (道の持ち上げ定理)"
             >
                 <p>
-                    <InlineMath math="z" /> 軸の周りの回転面 <InlineMath math="\mathbf{x}(u,v) = (f(u)\cos v, f(u)\sin v, g(u))" /> （ただし <InlineMath math="f(u) > 0" /> は回転軸からの距離、すなわち半径）を考える。
+                    <InlineMath math="p : \tilde{X} \to X" /> を被覆写像とする。<InlineMath math="X" /> 上の道 <InlineMath math="\gamma : [0,1] \to X" /> と、その始点 <InlineMath math="\gamma(0) \in X" /> の上にある被覆空間の点 <InlineMath math="\tilde{x}_0 \in p^{-1}(\gamma(0))" /> が与えられたとする。
                 </p>
                 <p>
-                    この回転面上の測地線を <InlineMath math="\alpha(s)" /> とし、曲線上の各点で測地線と緯線（経度 <InlineMath math="v" /> が変化する方向の曲線）がなす角を <InlineMath math="\psi(s)" /> とする。
-                    このとき、曲線に沿って次の値が常に一定（定数 <InlineMath math="c" />）となる。
-                    <BlockMath math="f(u) \cos\psi = c" />
+                    このとき、<InlineMath math="\tilde{X}" /> 上の道 <InlineMath math="\tilde{\gamma} : [0,1] \to \tilde{X}" /> であって、次の2つの条件を満たすものが<strong>ただ一つ</strong>存在する。
                 </p>
+                <ol className="list-decimal list-inside space-y-2 mt-2">
+                    <li><InlineMath math="\tilde{\gamma}(0) = \tilde{x}_0" /> （指定された始点から出発する）</li>
+                    <li><InlineMath math="p \circ \tilde{\gamma} = \gamma" /> （<InlineMath math="\gamma" /> の持ち上げである）</li>
+                </ol>
             </ContentBox>
 
             <ContentBox
@@ -80,20 +37,14 @@ export default function ExamplesOfGeodesics() {
                 title="Proof"
             >
                 <p>
-                    回転面の第一基本形式は <InlineMath math="I = (f'^2+g'^2)du^2 + f^2 dv^2" /> である。ここで <InlineMath math="v" /> に依存する項がない（<InlineMath math="\partial E/\partial v = \partial F/\partial v = \partial G/\partial v = 0" />）ことに注目する。これは回転対称性（経度を変えても幾何学が同じ）を反映している。
+                    <strong>存在性：</strong><br />
+                    区間 <InlineMath math="[0,1]" /> はコンパクトであるから、これを十分細かく有限個の小区間 <InlineMath math="[t_i, t_{i+1}]" /> に分割し、各小区間の像 <InlineMath math="\gamma([t_i, t_{i+1}])" /> が <InlineMath math="X" /> のある均等被覆近傍にすっぽり含まれるようにできる（ルベーグ数の補題）。
+                    最初の区間 <InlineMath math="[0, t_1]" /> の像を含む均等被覆近傍を <InlineMath math="U_1" /> とする。<InlineMath math="U_1" /> の逆像は同相なシートの集まりであり、始点 <InlineMath math="\tilde{x}_0" /> はそのうちのただ一つのシート <InlineMath math="V_1" /> に属する。そこで <InlineMath math="[0, t_1]" /> における持ち上げを <InlineMath math="\tilde{\gamma}(t) = (p|_{V_1})^{-1}(\gamma(t))" /> と定義する。次に <InlineMath math="[t_1, t_2]" /> についても、<InlineMath math="\tilde{\gamma}(t_1)" /> を新たな始点として同様の操作を繰り返す。これを有限回繰り返すことで <InlineMath math="[0,1]" /> 全体での持ち上げが構成できる。
                 </p>
                 <p>
-                    変分法で用いたエネルギー汎関数に対するオイラー＝ラグランジュ方程式のうち、<InlineMath math="v" /> に関する方程式を見ると、ラグランジアンに <InlineMath math="v" /> 自身が含まれないため、「運動量保存則」に対応する第一積分が得られる。
-                    具体的には、<InlineMath math="\frac{d}{ds} (G\dot{v}) = 0" /> すなわち <InlineMath math="G\dot{v} = f(u)^2 \dot{v} = \text{定数}" /> が成立する。
-                </p>
-                <p>
-                    一方、測地線の接ベクトル <InlineMath math="\alpha' = \mathbf{x}_u\dot{u} + \mathbf{x}_v\dot{v}" /> と緯線方向の基底ベクトル <InlineMath math="\mathbf{x}_v" /> のなす角 <InlineMath math="\psi" /> は、内積を用いて次のように計算される。
-                    <BlockMath math="\begin{aligned} \cos\psi &= \frac{\alpha' \cdot \mathbf{x}_v}{|\alpha'| |\mathbf{x}_v|} = \frac{(\mathbf{x}_u\dot{u} + \mathbf{x}_v\dot{v}) \cdot \mathbf{x}_v}{1 \cdot \sqrt{G}} \\ &= \frac{G\dot{v}}{\sqrt{G}} = \sqrt{G}\dot{v} = f(u)\dot{v} \end{aligned}" />
-                </p>
-                <p>
-                    これを保存量 <InlineMath math="f(u)^2 \dot{v}" /> の式に用いると、
-                    <BlockMath math="f(u) \cos\psi = f(u) (f(u)\dot{v}) = f(u)^2 \dot{v} = \text{定数}" />
-                    となり、クレローの関係式が導かれる。
+                    <strong>一意性：</strong><br />
+                    2つの持ち上げ <InlineMath math="\tilde{\gamma}_1, \tilde{\gamma}_2" /> が存在したとする。これらが一致する時刻の集合 <InlineMath math="A = \{ t \in [0,1] \mid \tilde{\gamma}_1(t) = \tilde{\gamma}_2(t) \}" /> を考える。
+                    <InlineMath math="A" /> は連続関数の等値集合なので閉集合である。一方で、被覆写像が局所同相である（シートが互いに離れている）ことから、ある時刻で一致していればその少し前後でも必ず一致しなければならない。すなわち <InlineMath math="A" /> は開集合でもある。区間 <InlineMath math="[0,1]" /> は連結であり、仮定より <InlineMath math="0 \in A" /> であるため、<InlineMath math="A = [0,1]" /> となる。よって持ち上げは一意である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -102,26 +53,96 @@ export default function ExamplesOfGeodesics() {
 
             <ContentBox
                 type="example"
-                title="Example 6.2-3 (球面のクレローの関係式)"
+                title="Example 6.2-1 (円周の持ち上げと始点の依存性)"
             >
                 <p>
-                    球面を回転面とみなすと、回転軸からの距離は <InlineMath math="f(u) = \sin u" /> （<InlineMath math="u" /> は北極からの角度）である。
-                    したがって、球面上の測地線（大円）に沿って、
-                    <BlockMath math="\sin u \cos\psi = c \text{ （定数）}" />
-                    が成り立つ。
+                    被覆写像 <InlineMath math="p : \mathbb{R} \to S^1, p(t) = e^{2\pi i t}" /> において、<InlineMath math="S^1" /> をちょうど1周するループ <InlineMath math="\gamma(t) = e^{2\pi i t}" /> を考える。
                 </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li>始点を <InlineMath math="\tilde{x}_0 = 0" /> に選んだ場合の持ち上げは <InlineMath math="\tilde{\gamma}(t) = t" /> であり、終点は <InlineMath math="\tilde{\gamma}(1) = 1" /> となる。</li>
+                    <li>始点を別のシートの点 <InlineMath math="\tilde{x}_0 = 2" /> に選んだ場合の持ち上げは <InlineMath math="\tilde{\gamma}(t) = t + 2" /> であり、終点は <InlineMath math="\tilde{\gamma}(1) = 3" /> となる。</li>
+                </ul>
                 <p>
-                    もし赤道（<InlineMath math="u = \pi/2" />）上で、緯線と同じ方向（<InlineMath math="\psi = 0" />）に測地線を出発させたとする。このとき初期値は <InlineMath math="c = \sin(\pi/2)\cos(0) = 1 \cdot 1 = 1" /> となる。
-                    その後の軌跡でも常に <InlineMath math="\sin u \cos\psi = 1" /> でなければならないが、<InlineMath math="\sin u \leq 1" /> かつ <InlineMath math="\cos\psi \leq 1" /> であるため、これを満たすには常に <InlineMath math="\sin u = 1" /> （すなわち <InlineMath math="u = \pi/2" /> 赤道のまま）かつ <InlineMath math="\cos\psi = 1" /> （緯線方向のまま）でなければならない。
-                    これにより、赤道が測地線であることが別の視点からも確認できた。
+                    このように、同じ道であっても、<strong>「どのシートから出発するか（始点の選び方）」によって持ち上げられる道全体が並行移動し、終点も変わります</strong>。しかし、選んだ始点に対しては必ず一意に定まります。
                 </p>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">ホモトピーの持ち上げ定理</h2>
+
+            <p className="leading-relaxed">
+                道の持ち上げ定理は、道の「連続的な変形（ホモトピー）」に対してもそのまま適用できます。
+            </p>
+
+            <ContentBox
+                type="theorem"
+                title="Theorem 6.2-2 (ホモトピーの持ち上げ定理)"
+            >
+                <p>
+                    <InlineMath math="p : \tilde{X} \to X" /> を被覆写像とする。<InlineMath math="X" /> 上の2つの道 <InlineMath math="\gamma_0, \gamma_1" /> の間の道ホモトピーを <InlineMath math="H : [0,1] \times [0,1] \to X" /> とする。
+                </p>
+                <p>
+                    このとき、被覆空間の点 <InlineMath math="\tilde{x}_0 \in p^{-1}(H(0,0))" /> を始点とするホモトピーの持ち上げ <InlineMath math="\tilde{H} : [0,1] \times [0,1] \to \tilde{X}" />（すなわち <InlineMath math="p \circ \tilde{H} = H" /> かつ <InlineMath math="\tilde{H}(0,0) = \tilde{x}_0" />）が<strong>ただ一つ</strong>存在する。
+                </p>
+                <p>
+                    特に、道ホモトピックな2つの道の持ち上げは、被覆空間上でも再び道ホモトピックになる。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    正方形 <InlineMath math="[0,1] \times [0,1]" /> はコンパクトであるため、道のときと同様に格子状に細かく分割し、各小正方形の像が均等被覆近傍に収まるようにする。左下の小正方形から順に、隣接する辺で値が一致するようにシートを選んでいくことで、正方形全体での連続な持ち上げ <InlineMath math="\tilde{H}" /> を一意に構成できる。
+                </p>
+                <p>
+                    道ホモトピーの境界条件（両端点が固定されていること）は、持ち上げた後でも自動的に保たれる。なぜなら、例えば <InlineMath math="t=1" /> の端点 <InlineMath math="\tilde{H}(1, s)" /> は <InlineMath math="s" /> について連続な曲線となるが、これは被覆写像 <InlineMath math="p" /> によって <InlineMath math="X" /> の一点 <InlineMath math="\gamma_0(1) = \gamma_1(1)" /> に写される。逆像 <InlineMath math="p^{-1}(\text{点})" /> は離散集合であるため、連続曲線は1点に留まらざるを得ない。すなわち、持ち上げられた道の終点も <InlineMath math="s" /> に依らず固定される。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="corollary"
+                title="Corollary 6.2-1 (持ち上げのホモトピー不変性)"
+            >
+                <p>
+                    <InlineMath math="X" /> 上のループ <InlineMath math="\gamma" /> を <InlineMath math="\tilde{x}_0" /> から持ち上げた道の終点 <InlineMath math="\tilde{\gamma}(1)" /> の位置は、<InlineMath math="\gamma" /> の基本群におけるホモトピー類 <InlineMath math="[\gamma]" /> のみに依存する。
+                </p>
+                <p>
+                    （※これは Chapter 3 で「円周の基本群」を計算した際に用いた論法の一般化である。）
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    ホモトピーの持ち上げ定理（Theorem 6.2-2）を直接適用する。
+                </p>
+                <p>
+                    2つのループ <InlineMath math="\gamma" /> と <InlineMath math="\gamma'" /> が道ホモトピック（<InlineMath math="\gamma \simeq_p \gamma'" />）であるとする。このとき、それらの間の道ホモトピー <InlineMath math="H" /> が存在する。Theorem 6.2-2 より、この道ホモトピー <InlineMath math="H" /> は被覆空間上の道ホモトピー <InlineMath math="\tilde{H}" /> に持ち上げられる。
+                </p>
+                <p>
+                    道ホモトピーの定義より、端点はホモトピーの間ずっと固定されるため、持ち上げられた道 <InlineMath math="\tilde{\gamma}" /> と <InlineMath math="\tilde{\gamma}'" /> についても終点は一致し、<InlineMath math="\tilde{\gamma}(1) = \tilde{\gamma}'(1)" /> となる。したがって、持ち上げの終点はホモトピー類のみに依存する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                このように、ホモトピーが持ち上げられる性質によって、底空間の基本群の元から被覆空間のシートの置換を引き起こす自然な対応が作られます。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>球面上の測地線はすべて大円であり、2点間の最短距離は大圏距離として計算できる。</li>
-                    <li>回転面上の測地線においては、回転軸からの距離 <InlineMath math="f(u)" /> と緯線とのなす角 <InlineMath math="\psi" /> の間に「<InlineMath math="f(u)\cos\psi = \text{定数}" />」というクレローの関係式が成り立つ。</li>
-                    <li>これは物理学における角運動量保存則の、幾何学的な現れである。</li>
+                    <li><strong>道の持ち上げ定理：</strong> 底空間の道は、被覆空間上の始点を1つ固定すれば、被覆空間上に一意に持ち上げることができる。</li>
+                    <li><strong>ホモトピーの持ち上げ定理：</strong> 道の連続変形（ホモトピー）も同様に一意に持ち上げられる。</li>
+                    <li>結果として、底空間でホモトピックな道は、持ち上げた先でも同じ終点を持ち、ホモトピックになる。</li>
                 </ul>
             </ContentBox>
         </section>

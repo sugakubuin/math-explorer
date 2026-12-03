@@ -14,7 +14,11 @@ export default function TypesOfAdjointOperators() {
 
                 <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-                <h2 className="text-2xl font-bold mt-8 mb-6">自己随伴・歪自己随伴・ユニタリ作用素</h2>
+                <h2 className="text-2xl font-bold mt-8 mb-6">各種作用素の定義と例</h2>
+
+                <p className="leading-relaxed">
+                    随伴作用素 <InlineMath math="T^*" /> が定まったので、<InlineMath math="T" /> と <InlineMath math="T^*" /> の関係によって作用素を分類してみましょう。特に、<InlineMath math="T^*" /> が <InlineMath math="T" /> 自身、<InlineMath math="-T" />、<InlineMath math="T^{-1}" /> のいずれかに一致する3つの場合が重要です。
+                </p>
 
                 <ContentBox type="definition" title="Definition 10.2-1 （自己随伴・歪自己随伴・ユニタリ作用素）">
                     <p>
@@ -22,62 +26,105 @@ export default function TypesOfAdjointOperators() {
                     </p>
                     <ol className="list-decimal pl-5 mt-2 space-y-4">
                         <li>
-                            <strong>自己随伴作用素（Self-adjoint Operator）：</strong><br />
+                            <b>自己随伴作用素（Self-adjoint Operator）：</b><br />
                             <InlineMath math="T" /> と <InlineMath math="T^*" /> が完全に一致する作用素。<br />
                             <BlockMath math="T^* = T" />
                             すなわち、任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y}" /> において <InlineMath math="\langle T\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}, T\boldsymbol{y} \rangle" /> が成り立つ。<br />
-                            <span className="text-sm text-slate-500">※（複素空間上の自己随伴作用素は、物理学等の文脈で「エルミート作用素 / Hermitian Operator」とも呼ばれます。）</span>
+                            <span className="text-sm text-slate-500">※（複素空間上の自己随伴作用素は、物理学等の文脈で「エルミート作用素 / Hermitian Operator」とも呼ばれる。）</span>
                         </li>
                         <li>
-                            <strong>歪自己随伴作用素（Skew-adjoint Operator）：</strong><br />
+                            <b>歪自己随伴作用素（Skew-adjoint Operator）：</b><br />
                             随伴をとると符号が反転する作用素。<br />
                             <BlockMath math="T^* = -T" />
                             すなわち、任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y}" /> において <InlineMath math="\langle T\boldsymbol{x}, \boldsymbol{y} \rangle = -\langle \boldsymbol{x}, T\boldsymbol{y} \rangle" /> が成り立つ。<br />
-                            <span className="text-sm text-slate-500">※（複素空間上では「歪エルミート作用素 / Skew-Hermitian Operator」とも呼ばれます。）</span>
+                            <span className="text-sm text-slate-500">※（複素空間上では「歪エルミート作用素 / Skew-Hermitian Operator」とも呼ばれる。）</span>
                         </li>
                         <li>
-                            <strong>ユニタリ作用素（Unitary Operator・直交作用素 / Orthogonal Operator）：</strong><br />
-                            随伴が元の作用素の<strong>逆変換</strong>と一致する作用素。<br />
+                            <b>ユニタリ作用素（Unitary Operator・直交作用素 / Orthogonal Operator）：</b><br />
+                            随伴が元の作用素の<b>逆変換</b>と一致する作用素。<br />
                             <BlockMath math="T^* T = T T^* = I \quad \iff \quad T^* = T^{-1}" />
-                            すなわち、任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y}" /> において <InlineMath math="\langle T\boldsymbol{x}, T\boldsymbol{y} \rangle = \langle \boldsymbol{x}, \boldsymbol{y} \rangle" /> が成り立ち、変換によって<strong>内積（長さや角度）を一切変えない（等長変換である）</strong>という特徴を持つ。<br />
-                            <span className="text-sm text-slate-500">※（実空間の文脈では「直交作用素」、複素空間の文脈では「ユニタリ作用素」と呼び分けるのが一般的です。）</span>
+                            すなわち、任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y}" /> において <InlineMath math="\langle T\boldsymbol{x}, T\boldsymbol{y} \rangle = \langle \boldsymbol{x}, \boldsymbol{y} \rangle" /> が成り立ち、変換によって<b>内積（長さや角度）を一切変えない（等長変換である）</b>という特徴を持つ。<br />
+                            <span className="text-sm text-slate-500">※（実空間の文脈では「直交作用素」、複素空間の文脈では「ユニタリ作用素」と呼び分けるのが一般的である。）</span>
                         </li>
                     </ol>
                 </ContentBox>
 
+            <ContentBox type="example" title="Example 10.2-1 （自己随伴行列）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}" /> の共役転置は、転置 <InlineMath math="\begin{pmatrix}2&1+i\\1-i&3\end{pmatrix}" /> の各成分の複素共役をとった <InlineMath math="\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}" /> であり、<InlineMath math="A^*=A" /> を満たす。これはエルミート行列で、対角成分が実数である。実行列の場合は対称行列に対応する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-2 （歪自己随伴行列）">
+                <p><InlineMath math="B=\begin{pmatrix}i&1\\-1&2i\end{pmatrix}" /> の転置は <InlineMath math="\begin{pmatrix}i&-1\\1&2i\end{pmatrix}" /> であり、複素共役をとると <InlineMath math="B^*=\begin{pmatrix}-i&-1\\1&-2i\end{pmatrix}=-B" /> となる。実行列の場合は交代行列に対応する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-3 （ユニタリ行列）">
+                <p><InlineMath math="U=\frac{1}{\sqrt{2}}\begin{pmatrix}1&i\\i&1\end{pmatrix}" /> では <InlineMath math="U^*=\frac{1}{\sqrt{2}}\begin{pmatrix}1&-i\\-i&1\end{pmatrix}" /> であり、<InlineMath math="U^*U=\frac{1}{2}\begin{pmatrix}1+(-i)(i)&i-i\\-i+i&(-i)(i)+1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}" /> である。実行列の場合は直交行列に対応する。</p>
+            </ContentBox>
+
 
                 <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-                <h2 className="text-2xl font-bold mt-8 mb-6">各種作用素と行列表現の具体例</h2>
+                <h2 className="text-2xl font-bold mt-8 mb-6">ユニタリ作用素の性質</h2>
 
-                <p>
-                    これらの抽象的な作用素は、正規直交基底を選んで行列で表現すると、高校数学やこれまでの線形代数で断片的に登場してきた様々な「特定の形をした行列」と完璧に1対1で対応します。
+            <ContentBox type="proposition" title="Proposition 10.2-1 （ユニタリ作用素の同値条件）">
+                <p><InlineMath math="T" /> がユニタリであることは、すべての <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> で <InlineMath math="\langle T\boldsymbol{x},T\boldsymbol{y}\rangle=\langle\boldsymbol{x},\boldsymbol{y}\rangle" /> が成り立つことと同値であり、またすべての <InlineMath math="\boldsymbol{x}" /> で <InlineMath math="\|T\boldsymbol{x}\|=\|\boldsymbol{x}\|" /> が成り立つこととも同値である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ユニタリ作用素は、内積を保つ作用素として特徴づけられます。同値な条件を、順に示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T" /> がユニタリなら <InlineMath math="\langle T\boldsymbol{x},T\boldsymbol{y}\rangle=\langle\boldsymbol{x},T^*T\boldsymbol{y}\rangle=\langle\boldsymbol{x},\boldsymbol{y}\rangle" /> である。これで <InlineMath math="\boldsymbol{y}=\boldsymbol{x}" /> とすればノルム保存を得る。逆にノルムが保存されるとき、実内積では <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=\frac{1}{4}\left(\|\boldsymbol{x}+\boldsymbol{y}\|^2-\|\boldsymbol{x}-\boldsymbol{y}\|^2\right)" />（複素内積では分極恒等式 <InlineMath math="4\langle\boldsymbol{x},\boldsymbol{y}\rangle=\sum_{k=0}^{3}i^{k}\|\boldsymbol{x}+i^{k}\boldsymbol{y}\|^{2}" /> による）から内積も保存される。内積が保存されるとき <InlineMath math="\langle\boldsymbol{x},T^*T\boldsymbol{y}-\boldsymbol{y}\rangle=0" /> がすべての <InlineMath math="\boldsymbol{x}" /> で成り立ち、<InlineMath math="\boldsymbol{x}=T^*T\boldsymbol{y}-\boldsymbol{y}" /> として <InlineMath math="T^*T\boldsymbol{y}=\boldsymbol{y}" /> を得る。よって <InlineMath math="T^*T=I" /> である。有限次元では <InlineMath math="T" /> が単射であるから全単射であり、<InlineMath math="T^*=T^{-1}" /> すなわち <InlineMath math="TT^*=I" /> も成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                回転がノルムを保つことを、具体的な計算で確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 10.2-4 （回転によるノルムの保存）">
+                <p><InlineMath math="R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> により <InlineMath math="(1,2)^T\mapsto(-2,1)^T" /> であり、<InlineMath math="\|(-2,1)\|=\sqrt{5}=\|(1,2)\|" /> となってノルムが保存される。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ユニタリ行列は、列ベクトルの組の性質としても特徴づけられます。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 10.2-2 （ユニタリ行列と正規直交基底）">
+                <p>正方行列 <InlineMath math="U" /> がユニタリであることは、<InlineMath math="U" /> の列ベクトルが <InlineMath math="\mathbb{C}^n" /> の正規直交基底をなすことと同値である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="U^*U=I" /> を列ごとに読み解いて示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="U" /> の第 <InlineMath math="j" /> 列を <InlineMath math="\boldsymbol{u}_j" /> とすると、<InlineMath math="U^*U" /> の <InlineMath math="(i,j)" /> 成分は <InlineMath math="\sum_k\overline{U_{ki}}U_{kj}=\langle\boldsymbol{u}_j,\boldsymbol{u}_i\rangle" /> に等しい。したがって <InlineMath math="U^*U=I" /> は <InlineMath math="\langle\boldsymbol{u}_j,\boldsymbol{u}_i\rangle=\delta_{ij}" /> と同値であり、<InlineMath math="n" /> 個の正規直交系は基底である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                具体的なユニタリ行列で、列が正規直交基底をなすことを確認しましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 10.2-5 （列ベクトルの確認）">
+                <p>Example 10.2-3 の <InlineMath math="U" /> の列 <InlineMath math="\boldsymbol{u}_1=\frac{1}{\sqrt{2}}(1,i)^T" />、<InlineMath math="\boldsymbol{u}_2=\frac{1}{\sqrt{2}}(i,1)^T" /> について、<InlineMath math="\langle\boldsymbol{u}_1,\boldsymbol{u}_1\rangle=\frac{1}{2}(1+i\overline{i})=1" />、<InlineMath math="\langle\boldsymbol{u}_2,\boldsymbol{u}_2\rangle=\frac{1}{2}(i\overline{i}+1)=1" />、<InlineMath math="\langle\boldsymbol{u}_1,\boldsymbol{u}_2\rangle=\frac{1}{2}(1\cdot\overline{i}+i\cdot 1)=\frac{1}{2}(-i+i)=0" /> である。正規直交基底をなす。</p>
+            </ContentBox>
+
+                <p className="leading-relaxed">
+                    ここまでの作用素の分類を、前章で扱った射影作用素の特徴づけと見比べておきます。
                 </p>
 
-                <ContentBox type="example" title="Example 10.2-1 （行列のクラスとの対応）">
-                    <p>
-                        有限次元内積空間 <InlineMath math="V" /> に正規直交基底を用意し、作用素 <InlineMath math="T" /> の表現行列を <InlineMath math="A" /> とする。<br />
-                        前節の通り、行列表現においては <InlineMath math="T^* \iff A^*" /> （実数の場合は <InlineMath math="A^T" />）となるため、次のように対応する。
-                    </p>
-
-                    <h3 className="font-bold mt-4 mb-2">1. 自己随伴作用素 (<InlineMath math="T^* = T" />) の場合</h3>
-                    <ul className="list-disc pl-5 mt-2 space-y-1">
-                        <li><strong>実空間（<InlineMath math="\mathbb{R}^n" />）：</strong> <InlineMath math="A^T = A" /> を満たす行列。すなわち<strong>対称行列（Symmetric Matrix）</strong>である。</li>
-                        <li><strong>複素空間（<InlineMath math="\mathbb{C}^n" />）：</strong> <InlineMath math="A^* = A" /> を満たす行列。すなわち<strong>エルミート行列（Hermitian Matrix）</strong>である。（例：対角成分は必ず実数になる等の性質を持つ。）</li>
-                    </ul>
-
-                    <h3 className="font-bold mt-6 mb-2">2. 歪自己随伴作用素 (<InlineMath math="T^* = -T" />) の場合</h3>
-                    <ul className="list-disc pl-5 mt-2 space-y-1">
-                        <li><strong>実空間：</strong> <InlineMath math="A^T = -A" /> を満たす行列。すなわち<strong>交代行列・歪対称行列（Skew-symmetric Matrix）</strong>である。（例：対角成分は必ず <InlineMath math="0" /> になる。）</li>
-                        <li><strong>複素空間：</strong> <InlineMath math="A^* = -A" /> を満たす行列。すなわち<strong>歪エルミート行列（Skew-Hermitian Matrix）</strong>である。</li>
-                    </ul>
-
-                    <h3 className="font-bold mt-6 mb-2">3. ユニタリ作用素 (<InlineMath math="T^* = T^{-1}" />) の場合</h3>
-                    <ul className="list-disc pl-5 mt-2 space-y-1">
-                        <li><strong>実空間：</strong> <InlineMath math="A^T = A^{-1}" /> （つまり <InlineMath math="A^T A = I" />）を満たす行列。すなわち<strong>直交行列（Orthogonal Matrix）</strong>である。（例：回転行列や反転行列などの、図形の形を変えない変換の行列。）</li>
-                        <li><strong>複素空間：</strong> <InlineMath math="A^* = A^{-1}" /> （つまり <InlineMath math="A^* A = I" />）を満たす行列。すなわち<strong>ユニタリ行列（Unitary Matrix）</strong>である。量子力学において、状態の時間発展は必ずユニタリ行列で記述される。</li>
-                    </ul>
-                </ContentBox>
 
                 <ContentBox type="remark" title="直交射影との再会">
                     <p>

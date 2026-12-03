@@ -27,31 +27,27 @@ export default function Section2_2_12_2() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [フビニの定理の直感的な導出]">
-                <p>
-                    厳密な証明は測度論（ルベーグ積分）の知識を要するため、ここでは体積の計算を用いた幾何学的な導出・証明のスケッチを与える。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="f(x, y) \ge 0" /> のとき、二重積分 <InlineMath math="\iint_D f(x, y) \, dA" /> は、領域 <InlineMath math="D" /> を底面とし、曲面 <InlineMath math="z = f(x, y)" /> を天井とする立体の体積 <InlineMath math="V" /> を表す。
-                </p>
-                <p className="mt-2">
-                    この立体を、<InlineMath math="x" /> 軸に垂直な平面（ある固定された <InlineMath math="x" />）でスライスして切断面を考える。
-                    この切断面は <InlineMath math="y" /> 方向の広がりを持つ「面積」であるから、その断面積 <InlineMath math="A(x)" /> は、<InlineMath math="x" /> を定数とみなして <InlineMath math="y" /> で積分した定積分に等しい：
-                </p>
-                <BlockMath math="A(x) = \int_c^d f(x, y) \, dy" />
-                <p className="mt-2">
-                    立体の総体積 <InlineMath math="V" /> は、この断面積 <InlineMath math="A(x)" /> を <InlineMath math="x = a" /> から <InlineMath math="x = b" /> まで足し合わせる（<InlineMath math="x" /> で積分する）ことで得られる：
-                </p>
-                <BlockMath math="V = \int_a^b A(x) \, dx = \int_a^b \left( \int_c^d f(x, y) \, dy \right) dx" />
-                <p className="mt-2">
-                    全く同様に、立体を <InlineMath math="y" /> 軸に垂直な平面でスライスした断面積 <InlineMath math="A(y) = \int_a^b f(x, y) \, dx" /> を考え、それを <InlineMath math="y = c" /> から <InlineMath math="y = d" /> まで足し合わせても、同じ体積 <InlineMath math="V" /> が得られる。
-                </p>
-                <p className="mt-2">
-                    したがって、どちらの順序で累次積分を行っても、二重積分の値に一致することが示された。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>以下の議論で用いるのは、<InlineMath math="f" /> が <InlineMath math="D" /> 上で可積分であることと、各 <InlineMath math="x" /> に対して <InlineMath math="y \mapsto f(x,y)" /> が <InlineMath math="[c,d]" /> 上で可積分であることだけである。連続関数ではこれらは Theorem 12.1-1 から従う。</p>
+                <p className="mt-2"><InlineMath math="F(x) = \displaystyle\int_c^d f(x,y)\,dy" /> とおく。<InlineMath math="[a,b]" /> を <InlineMath math="a = x_0 < \cdots < x_m = b" />、<InlineMath math="[c,d]" /> を <InlineMath math="c = y_0 < \cdots < y_n = d" /> と分割し、小長方形 <InlineMath math="D_{ij} = [x_{i-1}, x_i] \times [y_{j-1}, y_j]" /> 上での <InlineMath math="f" /> の下限を <InlineMath math="m_{ij}" />、上限を <InlineMath math="M_{ij}" /> とする。<InlineMath math="x \in [x_{i-1}, x_i]" /> に対して、<InlineMath math="m_{ij} \le f(x, y) \le M_{ij}" />（<InlineMath math="y \in [y_{j-1}, y_j]" />）であるから、<InlineMath math="y" /> で積分して</p>
+                <BlockMath math="\sum_{j=1}^n m_{ij}\Delta y_j \le F(x) \le \sum_{j=1}^n M_{ij}\Delta y_j" />
+                <p className="mt-2">を得る。したがって、<InlineMath math="F" /> の <InlineMath math="[x_{i-1}, x_i]" /> での下限は <InlineMath math="\sum_j m_{ij}\Delta y_j" /> 以上、上限は <InlineMath math="\sum_j M_{ij}\Delta y_j" /> 以下である。<InlineMath math="\Delta x_i" /> をかけて足し合わせると、<InlineMath math="F" /> の下ダルブー和は <InlineMath math="L(\Delta) = \sum m_{ij}\Delta A_{ij}" /> 以上、上ダルブー和は <InlineMath math="U(\Delta) = \sum M_{ij}\Delta A_{ij}" /> 以下である。</p>
+                <p className="mt-2"><InlineMath math="f" /> は可積分であるから、分割を細かくすると <InlineMath math="U(\Delta) - L(\Delta) \to 0" /> であり、<InlineMath math="L(\Delta) \le \displaystyle\iint_D f\,dA \le U(\Delta)" /> である。これより <InlineMath math="F" /> は <InlineMath math="[a,b]" /> 上で可積分で、<InlineMath math="\displaystyle\int_a^b F(x)\,dx = \iint_D f\,dA" /> が成り立つ。<InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えれば、もう一方の累次積分も同じ値になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                定理を具体的な関数に適用し、2つの順序で累次積分を計算してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 12.2-1 (2つの順序での累次積分)">
+                <p><InlineMath math="\displaystyle\iint_{[0,1]\times[0,2]}(x + y^2)\,dA" /> を両方の順序で計算する。<InlineMath math="y" /> を先に積分すると <InlineMath math="\displaystyle\int_0^1\int_0^2(x + y^2)\,dy\,dx = \int_0^1\left(2x + \frac{8}{3}\right)dx = 1 + \frac{8}{3} = \frac{11}{3}" /> である。<InlineMath math="x" /> を先に積分すると <InlineMath math="\displaystyle\int_0^2\int_0^1(x + y^2)\,dx\,dy = \int_0^2\left(\frac{1}{2} + y^2\right)dy = 1 + \frac{8}{3} = \frac{11}{3}" /> であり、一致する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.2-2 (積分順序で計算の難しさが変わる例)">
+                <p><InlineMath math="\displaystyle\int_0^1\!\!\int_0^1 ye^{xy}\,dx\,dy" /> は、<InlineMath math="x" /> を先に積分すると <InlineMath math="\displaystyle\int_0^1ye^{xy}\,dx = e^y - 1" /> であり、<InlineMath math="\displaystyle\int_0^1(e^y - 1)\,dy = e - 2" /> と簡単に計算できる。<InlineMath math="y" /> を先に積分する順序では、<InlineMath math="\displaystyle\int_0^1ye^{xy}\,dy = \dfrac{e^x}{x} - \dfrac{e^x - 1}{x^2}" /> と部分積分が必要になり、計算が煩雑になる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -64,53 +60,41 @@ export default function Section2_2_12_2() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 12.2-1 (積分順序の交換が可能な条件と範囲の書き換え)">
-                <p>
-                    一般領域における累次積分は、領域の形状（縦線領域か横線領域か）に応じて積分範囲（上限と下限）が変数となります。
-                </p>
-
-                <p className="mt-2 font-bold">[縦線領域]：先に $y$、次に $x$ で積分する</p>
-                <p>
-                    領域が <InlineMath math="D = \{ (x, y) \mid a \le x \le b, \, g_1(x) \le y \le g_2(x) \}" /> と表せる場合：
-                </p>
-                <BlockMath math="\iint_D f(x, y) \, dA = \int_a^b \left( \int_{g_1(x)}^{g_2(x)} f(x, y) \, dy \right) dx" />
-
-                <p className="mt-4 font-bold">[横線領域]：先に $x$、次に $y$ で積分する</p>
-                <p>
-                    全く同じ領域が <InlineMath math="D = \{ (x, y) \mid c \le y \le d, \, h_1(y) \le x \le h_2(y) \}" /> とも表せる（条件を満たす）場合：
-                </p>
-                <BlockMath math="\iint_D f(x, y) \, dA = \int_c^d \left( \int_{h_1(y)}^{h_2(y)} f(x, y) \, dx \right) dy" />
-
-                <p className="mt-4">
-                    <strong>積分順序の交換</strong>とは、この縦線領域の表現から横線領域の表現へ（あるいはその逆へ）、<strong>領域 <InlineMath math="D" /> の形を図に描いて把握し、積分範囲を作り直すこと</strong>に他ならない。
-                </p>
+                <p><InlineMath math="g_1, g_2" /> を <InlineMath math="[a,b]" /> 上の連続関数で <InlineMath math="g_1 \le g_2" /> とし、<InlineMath math="D = \{(x,y) : a \le x \le b,\ g_1(x) \le y \le g_2(x)\}" />（縦線領域）とする。<InlineMath math="f" /> が <InlineMath math="D" /> 上で連続ならば</p>
+                <BlockMath math="\iint_D f(x,y)\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\right)dx" />
+                <p className="mt-2">が成り立つ。同様に、<InlineMath math="h_1 \le h_2" /> を <InlineMath math="[c,d]" /> 上の連続関数とし、<InlineMath math="D = \{(x,y) : c \le y \le d,\ h_1(y) \le x \le h_2(y)\}" />（横線領域）ならば</p>
+                <BlockMath math="\iint_D f(x,y)\,dA = \int_c^d\left(\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\right)dy" />
+                <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="D" /> を含む長方形 <InlineMath math="R = [a,b] \times [c,d']" /> を取り、<InlineMath math="D" /> の外で <InlineMath math="0" /> とした拡張を <InlineMath math="\tilde{f}" /> とする。<InlineMath math="\tilde{f}" /> は有界で、不連続点は <InlineMath math="g_1, g_2" /> のグラフ上（面積 <InlineMath math="0" />）にしかないので、ルベーグの判定条件（Remark 可積分性の判定条件）により <InlineMath math="R" /> 上で可積分であり、Definition 12.1-2 より <InlineMath math="\displaystyle\iint_D f\,dA = \iint_R\tilde{f}\,dA" /> である。</p>
+                <p className="mt-2">各 <InlineMath math="x" /> に対して、<InlineMath math="y \mapsto \tilde{f}(x,y)" /> は区間 <InlineMath math="[g_1(x), g_2(x)]" /> では <InlineMath math="f" /> に等しく、その外では <InlineMath math="0" /> である有界な区分連続関数であり、可積分で、<InlineMath math="\displaystyle\int_c^{d'}\tilde{f}(x,y)\,dy = \int_{g_1(x)}^{g_2(x)}f(x,y)\,dy" /> となる。Theorem 12.2-1 の証明で用いたのは、<InlineMath math="f" /> の可積分性と各切断の可積分性だけであるから、<InlineMath math="\tilde{f}" /> に同じ議論が適用できて、<InlineMath math="\displaystyle\iint_R\tilde{f}\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)}f\,dy\right)dx" /> を得る。横線領域も同様である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                縦線領域と横線領域の両方で表せる領域では、2つの累次積分が一致します。三角形の領域で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 12.2-3 (三角形領域の積分と順序の交換)">
+                <p><InlineMath math="D = \{0 \le y \le x \le 1\}" /> 上で <InlineMath math="\displaystyle\iint_D xy\,dA" /> を求める。縦線領域として <InlineMath math="\displaystyle\int_0^1\int_0^xxy\,dy\,dx = \int_0^1\frac{x^3}{2}\,dx = \frac{1}{8}" /> である。横線領域（<InlineMath math="0 \le y \le 1" />、<InlineMath math="y \le x \le 1" />）として <InlineMath math="\displaystyle\int_0^1\int_y^1xy\,dx\,dy = \int_0^1\frac{y(1 - y^2)}{2}\,dy = \frac{1}{2}\left(\frac{1}{2} - \frac{1}{4}\right) = \frac{1}{8}" /> であり、一致する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.2-4 (順序交換による計算)">
+                <p><InlineMath math="\displaystyle\int_0^1\int_x^1e^{y^2}\,dy\,dx" /> は、内側の積分 <InlineMath math="\displaystyle\int_x^1e^{y^2}\,dy" /> が初等関数で表せないので、このままでは計算できない。積分領域 <InlineMath math="\{0 \le x \le 1,\ x \le y \le 1\}" /> は <InlineMath math="\{0 \le y \le 1,\ 0 \le x \le y\}" /> とも表せるので、順序を交換すると</p>
+                <BlockMath math="\int_0^1\int_0^ye^{y^2}\,dx\,dy = \int_0^1ye^{y^2}\,dy = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}" />
+                <p className="mt-2">と計算できる。</p>
+            </ContentBox>
+
+            <p>
+                累次積分の順序は自由に選べますが、計算の難易度は選び方で大きく変わります。この点を整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="積分順序を交換する意義と選び方">
-                <p>
-                    どうしてわざわざ積分順序を交換するのでしょうか？ それは、「片方の順序では初等関数で積分できない（あるいは非常に難しい）が、順序を入れ替えると驚くほど簡単に積分できるようになる」ケースが頻出するからです。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-2">
-                    <li>
-                        <strong>被積分関数の形からの判断：</strong>
-                        例えば <InlineMath math="\int_0^1 \int_x^1 e^{y^2} \, dy \, dx" /> という積分を考えてみましょう。<InlineMath math="e^{y^2}" /> は <InlineMath math="y" /> について初等関数で不定積分を持つことができません（ガウス関数の仲間）。そのままでは手詰まりです。
-                    </li>
-                    <li>
-                        <strong>領域の図示と順序交換：</strong>
-                        積分範囲は <InlineMath math="0 \le x \le 1, \, x \le y \le 1" /> です。図を描くと「頂点が <InlineMath math="(0,0), (1,1), (0,1)" /> の三角形」であることがわかります。
-                        これを変数 <InlineMath math="y" /> が先（外側）に来るように書き換えると、<InlineMath math="0 \le y \le 1, \, 0 \le x \le y" /> となります。
-                    </li>
-                    <li>
-                        <strong>交換後の計算：</strong>
-                        順序を交換した式 <InlineMath math="\int_0^1 \left( \int_0^y e^{y^2} \, dx \right) dy" /> を計算します。内側の積分は <InlineMath math="x" /> による積分であり、<InlineMath math="e^{y^2}" /> は定数扱いなので、<InlineMath math="\int_0^y e^{y^2} \, dx = [x \cdot e^{y^2}]_0^y = y e^{y^2}" /> となります。
-                    </li>
-                    <li>
-                        <strong>完成：</strong>
-                        外側の積分は <InlineMath math="\int_0^1 y e^{y^2} \, dy" /> となり、これは置換積分 <InlineMath math="u = y^2 \implies du = 2y \, dy" /> により簡単に <InlineMath math="\frac{1}{2}(e - 1)" /> と計算できます！
-                    </li>
-                </ul>
-                <p className="mt-2 text-slate-700 dark:text-slate-300">
-                    このように、<strong>累次積分に行き詰まったら、一度領域を図示して積分順序を逆転させてみる</strong>というのが重積分における最も強力な計算テクニックの一つです。
-                </p>
+                <p>累次積分に行き詰まったら、領域を図示して積分順序を交換してみるのが有効です。被積分関数の形と領域の形を見て、内側の積分が初等関数で計算できる順序を選びます。この選び方は、Example 12.2-4 のように、片方の順序では計算できない積分を、もう片方の順序で計算可能にします。なお、ここで扱ったのは連続関数に対するフビニの定理であり、より一般の関数（絶対可積分な関数）に対するフビニの定理は、3-3 測度論で扱います。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -119,6 +103,7 @@ export default function Section2_2_12_2() {
                     <li>フビニの定理により、二重積分は1変数の積分を2回繰り返す「累次積分」として計算できる。</li>
                     <li>一般領域での累次積分では、領域の形状（縦線領域か横線領域か）に応じて積分範囲が変数となる。</li>
                     <li>積分順序の交換は、領域を図示して積分範囲を作り直す操作であり、解析的に積分困難な関数を計算可能にする強力なテクニックである。</li>
+                    <li>フビニの定理により、二重積分は累次積分で計算でき、縦線領域・横線領域では積分順序を交換できる。</li>
                 </ul>
             </ContentBox>
 

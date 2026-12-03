@@ -1,119 +1,147 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function FormulasAndQuantifiers() {
+export default function TangentPlaneAndNormalVector() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節で定義した「項（個体）」を組み合わせて、「真偽が判定できる主張」である論理式を構成します。述語論理の最大の特徴は、対象全体の性質を語る「量化子（<InlineMath math="\forall, \exists" />）」を扱える点にあります。
+                正則曲面の各点では、2つの独立した偏微分ベクトルによって「接平面」が定まります。接平面は、曲面を局所的に線形近似した最も重要な幾何学的対象です。この章では、接平面とその平面に垂直な「法ベクトル」を厳密に定義します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">原子論理式と複合論理式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">接平面と法ベクトル</h2>
 
             <p className="leading-relaxed">
-                まず、論理式の構成の「出発点」となる最も単純な主張を定義します。
+                曲面上の点における接ベクトルの全体がなす2次元のベクトル空間を接平面として定義します。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 2.2-1 (原子論理式)"
+                title="Definition 2.2-1 (接平面)"
             >
                 <p>
-                    以下の形の記号列を<strong>原子論理式（atomic formula）</strong>と呼ぶ。
+                    正則曲面 <InlineMath math="S" /> のパラメータ表示 <InlineMath math="\mathbf{x}(u,v)" /> による点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> における<strong>接平面（tangent plane）</strong> <InlineMath math="T_p S" /> とは、その点における2つの偏微分ベクトル <InlineMath math="\mathbf{x}_u(u_0,v_0)" /> と <InlineMath math="\mathbf{x}_v(u_0,v_0)" /> によって張られる、<InlineMath math="\mathbb{R}^3" /> の2次元部分空間（原点を通る平面）のことである。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><strong>等号原子式：</strong> <InlineMath math="t_1, t_2" /> が項であるとき、<InlineMath math="t_1 = t_2" />。</li>
-                    <li><strong>述語原子式：</strong> <InlineMath math="P^{(n)}" /> が <InlineMath math="n" /> 引数述語記号であり、<InlineMath math="t_1, \ldots, t_n" /> が項であるとき、<InlineMath math="P^{(n)}(t_1, \ldots, t_n)" />。</li>
-                </ol>
+                <p>
+                    幾何学的には、<InlineMath math="T_p S" /> は「曲面 <InlineMath math="S" /> 上にあり、点 <InlineMath math="p" /> を通るすべての曲線の、<InlineMath math="p" /> における接ベクトル全体」の集合に一致する。
+                </p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次に、この原子論理式を論理結合子と量化子を用いて組み合わせ、一般的な論理式を帰納的に定義します。
+                接平面が定まれば、それに直交する方向（曲面から垂直に立ち上がる方向）も一意に（符号を除いて）定まります。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 2.2-2 (論理式の帰納的定義)"
+                title="Definition 2.2-2 (単位法ベクトル)"
             >
                 <p>
-                    述語論理における<strong>論理式（formula）</strong>の集合は、以下の規則によって帰納的に定義される。
+                    点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> において、接平面 <InlineMath math="T_p S" /> に直交し、長さが 1 のベクトルを<strong>単位法ベクトル（unit normal vector）</strong>といい、<InlineMath math="\mathbf{N}(p)" /> で表す。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>任意の原子論理式は論理式である。</li>
-                    <li><InlineMath math="\varphi" /> と <InlineMath math="\psi" /> が論理式ならば、<InlineMath math="\neg\varphi" />、<InlineMath math="(\varphi \land \psi)" />、<InlineMath math="(\varphi \lor \psi)" />、<InlineMath math="(\varphi \to \psi)" />、<InlineMath math="(\varphi \leftrightarrow \psi)" /> も論理式である（命題論理と同様）。</li>
-                    <li><InlineMath math="\varphi" /> が論理式であり、<InlineMath math="x" /> が変数記号であるとき、<strong><InlineMath math="\forall x\,\varphi" /></strong> と <strong><InlineMath math="\exists x\,\varphi" /></strong> も論理式である。</li>
-                </ol>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 2.2-1 (論理式の例)"
-            >
                 <p>
-                    順序体の言語 <InlineMath math="\mathcal{L}_{\mathrm{ord}} = \{0, 1, +, \cdot, <\}" /> のもとでの論理式の例を挙げる。
+                    外積を用いて、具体的に次のように計算できる。
+                    <BlockMath math="\mathbf{N}(p) = \frac{\mathbf{x}_u \times \mathbf{x}_v}{|\mathbf{x}_u \times \mathbf{x}_v|}" />
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="\forall x\,(x = x)" /> <br /><span className="text-sm text-gray-500">（反射律：「すべての <InlineMath math="x" /> について、<InlineMath math="x" /> は <InlineMath math="x" /> と等しい」）</span></li>
-                    <li><InlineMath math="\forall x\,\forall y\,(x < y \to \exists z\,(x < z \land z < y))" /> <br /><span className="text-sm text-gray-500">（稠密性：「任意の <InlineMath math="x, y" /> について、<InlineMath math="x < y" /> ならば、<InlineMath math="x" /> と <InlineMath math="y" /> の間にある <InlineMath math="z" /> が存在する」）</span></li>
-                    <li><InlineMath math="\exists x\,\forall y\,(x = y \lor x < y)" /> <br /><span className="text-sm text-gray-500">（最小元の存在：「ある <InlineMath math="x" /> が存在して、任意の <InlineMath math="y" /> に対して <InlineMath math="x \leq y" /> が成り立つ」）</span></li>
-                </ul>
             </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">量化子の解釈と順序</h2>
 
             <p className="leading-relaxed">
-                量化子の意味自体は直感的ですが、複数の量化子が組み合わさった場合、その<strong>順序</strong>が極めて重要になります。
+                定義から直接、接平面と法ベクトルの関係が導かれます。
             </p>
 
             <ContentBox
-                type="example"
-                title="Example 2.2-2 (全称量化子と存在量化子)"
+                type="proposition"
+                title="Proposition 2.2-1 (接平面の記述)"
             >
                 <p>
-                    自然数の世界（<InlineMath math="\mathbb{N}" />）を想定し、大小関係 <InlineMath math="<" /> を用いた以下の2つの論理式の意味を比較する。
+                    点 <InlineMath math="p" /> における接平面 <InlineMath math="T_p S" /> の任意のベクトル <InlineMath math="w" /> は、実数 <InlineMath math="a, b" /> を用いて
+                    <BlockMath math="w = a\mathbf{x}_u + b\mathbf{x}_v" />
+                    の形に一意に表される。
                 </p>
-                <div className="space-y-4 mt-2">
-                    <div>
-                        <strong>(A) <InlineMath math="\forall x\,\exists y\,(x < y)" /></strong>
-                        <p>
-                            「<strong>任意の</strong> <InlineMath math="x" /> に対して、それより大きな <InlineMath math="y" /> が<strong>存在する</strong>。」<br/>
-                            <InlineMath math="x=0" /> なら <InlineMath math="y=1" />、<InlineMath math="x=100" /> なら <InlineMath math="y=101" /> と、<InlineMath math="x" /> ごとに都合のよい <InlineMath math="y" /> を選べばよい。自然数には最大値がないため、この主張は<strong>真</strong>である。
-                        </p>
-                    </div>
-                    <div>
-                        <strong>(B) <InlineMath math="\exists y\,\forall x\,(x < y)" /></strong>
-                        <p>
-                            「<strong>ある</strong> <InlineMath math="y" /> が存在して、<strong>すべての</strong> <InlineMath math="x" /> はその <InlineMath math="y" /> より小さい。」<br/>
-                            これは「自然数全体の上界となるような、特定の巨大な数 <InlineMath math="y" /> が存在する」という意味になる。そのような自然数は存在しないため、この主張は<strong>偽</strong>である。
-                        </p>
-                    </div>
+                <p>
+                    また、接平面 <InlineMath math="T_p S" /> は単位法ベクトル <InlineMath math="\mathbf{N}(p)" /> に直交するベクトルの全体からなる平面と一致する。すなわち、
+                    <BlockMath math="w \in T_p S \iff w \cdot \mathbf{N}(p) = 0" />
+                    が成り立つ。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    正則性の条件 <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}" /> より、<InlineMath math="\mathbf{x}_u" /> と <InlineMath math="\mathbf{x}_v" /> は線形独立である。したがって、これらが張る空間は2次元のベクトル空間となり、任意の元はその線形結合 <InlineMath math="a\mathbf{x}_u + b\mathbf{x}_v" /> で一意に書ける。
+                </p>
+                <p>
+                    単位法ベクトル <InlineMath math="\mathbf{N}" /> は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v" /> と平行であるから、外積の性質より <InlineMath math="\mathbf{x}_u" /> および <InlineMath math="\mathbf{x}_v" /> の両方に直交する（<InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />, <InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" />）。
+                </p>
+                <p>
+                    よって、任意の <InlineMath math="w = a\mathbf{x}_u + b\mathbf{x}_v \in T_p S" /> に対して
+                    <BlockMath math="w \cdot \mathbf{N} = (a\mathbf{x}_u + b\mathbf{x}_v) \cdot \mathbf{N} = a(\mathbf{x}_u \cdot \mathbf{N}) + b(\mathbf{x}_v \cdot \mathbf{N}) = 0" />
+                    となる。<InlineMath math="\mathbb{R}^3" /> において1つの非零ベクトルに直交する空間は2次元であるため、<InlineMath math="T_p S" /> と完全に一致する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="量化子の順序の重要性"
+                type="example"
+                title="Example 2.2-1 (球面の接平面と法ベクトル)"
             >
                 <p>
-                    上記の Example が示すように、<InlineMath math="\forall x\,\exists y" /> と <InlineMath math="\exists y\,\forall x" /> は全く異なる意味を持ちます。
+                    Example 2.1-1 で扱った半径 1 の球面上の点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> について考える。
+                    外積は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v = (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u)" /> であり、そのノルムは <InlineMath math="\sin u" /> （<InlineMath math="u \in (0, \pi)" /> において）であった。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="\forall x\,\exists y \dots" /> ： <InlineMath math="y" /> の選び方は <strong><InlineMath math="x" /> に依存して（<InlineMath math="x" /> を見てから）決めてよい</strong>。</li>
-                    <li><InlineMath math="\exists y\,\forall x \dots" /> ： どんな <InlineMath math="x" /> が来ても通用するような、<strong>絶対的で共通の <InlineMath math="y" /> を最初に1つ提示しなければならない</strong>。</li>
-                </ul>
                 <p>
-                    数学において、この量化子の順序の取り違えは致命的な誤りを招きます（例：関数の「各点連続」と「一様連続」の違いなどは、まさにこの量化子の順序の違いとして定式化されます）。
+                    これをノルムで割って単位法ベクトルを求めると、
+                    <BlockMath math="\begin{aligned} \mathbf{N}(p) &= \frac{1}{\sin u} (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u) \\ &= (-\sin u \cos v, -\sin u \sin v, -\cos u) \end{aligned}" />
+                    となる。
+                </p>
+                <p>
+                    元の位置ベクトル <InlineMath math="p = (\sin u \cos v, \sin u \sin v, \cos u)" /> と比較すると、<InlineMath math="\mathbf{N}(p) = -p" /> であることがわかる。これは、<strong>原点を中心とする球面の単位法ベクトルが、常に原点方向（内向き）を向いている</strong>という直感的な事実と一致している。接平面はこの位置ベクトル <InlineMath math="p" /> に直交する平面となる。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">向きと法ベクトルの一致</h2>
+
+            <p className="leading-relaxed">
+                曲面の各点で単位法ベクトル <InlineMath math="\mathbf{N}" /> は「表」か「裏」かの2つの向きを選べます。この向きを曲面全体で矛盾なく（滑らかに）選べるかどうかは、曲面の位相的な性質に関わります。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 2.2-3 (向き付け可能曲面)"
+            >
+                <p>
+                    曲面 <InlineMath math="S" /> が<strong>向き付け可能（orientable）</strong>であるとは、<InlineMath math="S" /> 上のすべての点で定義された、連続な単位法ベクトル場 <InlineMath math="\mathbf{N}(p)" /> が存在することをいう。
+                </p>
+                <p>
+                    このような <InlineMath math="\mathbf{N}" /> を一つ選んで固定することを「曲面に向きを与える」といい、向きが与えられた曲面を<strong>有向曲面（oriented surface）</strong>と呼ぶ。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="パラメータ変換と法ベクトルの向き"
+            >
+                <p>
+                    球面やトーラスのように「内側」と「外側」が明確に分かれている曲面は向き付け可能です。一方、メビウスの帯やクラインの壺のように、表面をたどっていくといつの間にか裏面に出てしまうような曲面は、連続な法ベクトル場を作ることができないため「向き付け不可能」となります。
+                </p>
+                <p>
+                    法ベクトル <InlineMath math="\mathbf{N} = (\mathbf{x}_u \times \mathbf{x}_v)/|\dots|" /> の向きは、パラメータ <InlineMath math="(u,v)" /> の「並び順」に依存しています。もし <InlineMath math="u" /> と <InlineMath math="v" /> の役割を入れ替えると、外積の性質（<InlineMath math="\mathbf{x}_v \times \mathbf{x}_u = - \mathbf{x}_u \times \mathbf{x}_v" />）から、法ベクトルは完全に逆を向きます。
+                </p>
+                <p>
+                    次節で扱うパラメータ変換において、変換のヤコビアン（行列式）が正であればこの向きは保たれ、負であれば向きが反転します。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>項を等号や述語で結んだものを原子論理式という。</li>
-                    <li>論理式は、原子論理式から論理結合子と量化子（<InlineMath math="\forall, \exists" />）を有限回用いて帰納的に作られる。</li>
-                    <li>複数の量化子が連続する場合、その順序を入れ替えると論理式の意味（真偽）が根本的に変わってしまうため、注意が必要である。</li>
+                    <li>接平面 <InlineMath math="T_p S" /> は、曲面上の点 <InlineMath math="p" /> における偏微分ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> によって張られる2次元部分空間である。</li>
+                    <li>接平面に直交する長さ 1 のベクトルを単位法ベクトル <InlineMath math="\mathbf{N}" /> という。</li>
+                    <li>曲面全体で連続的な単位法ベクトルを矛盾なく選べる曲面を、向き付け可能な曲面という。</li>
                 </ul>
             </ContentBox>
         </section>

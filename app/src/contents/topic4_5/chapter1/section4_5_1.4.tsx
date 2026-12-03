@@ -2,132 +2,156 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ExamplesOfManifolds() {
+export default function SeparationTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                滑らかな多様体の厳密な定義を与えたところで、数学の様々な分野に現れる代表的な多様体の例を見ていきましょう。
-                球面やトーラスといった幾何学的な図形から、射影空間や行列のなす群といった代数的な対象まで、多様体は非常に広い範囲をカバーします。
+                本節では、凸集合の幾何学的性質の中でも極めて重要な「分離定理」と「支持超平面定理」について学びます。これらの定理は、交わらない凸集合を平面で分割できること、あるいは凸集合の境界に接する平面が存在することを保証するものであり、後の章で学ぶフェンシェル双対性や最適化理論の基礎となる強力なツールです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">球面とトーラス</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">超平面分離定理</h2>
 
             <p>
-                最も基本的なコンパクト多様体である球面とトーラスの構造を確認します。
+                まず、空間を分割する基本的な概念である超平面と半空間を定義します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 1.4-1 (超平面と半空間)">
+                <p>
+                    ベクトル <InlineMath math="a \in \mathbb{R}^n \setminus \{0\}" /> と実数 <InlineMath math="b \in \mathbb{R}" /> に対して、方程式
+                </p>
+                <BlockMath math="H = \{ x \in \mathbb{R}^n \mid \langle a, x \rangle = b \}" />
+                <p>
+                    で定まる集合 <InlineMath math="H" /> を<b>超平面（hyperplane）</b>と呼ぶ。超平面 <InlineMath math="H" /> は空間 <InlineMath math="\mathbb{R}^n" /> を以下の2つの閉半空間に二分割する。
+                </p>
+                <BlockMath math="H^+ = \{ x \in \mathbb{R}^n \mid \langle a, x \rangle \geq b \}, \\ H^- = \{ x \in \mathbb{R}^n \mid \langle a, x \rangle \leq b \}" />
+            </ContentBox>
+
+            <p>
+                超平面を用いて、交わらない2つの凸集合を分離する定理を定式化します。これが凸解析における中心的な結果である分離定理です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 1.4-1 (分離定理)">
+                <p>
+                    <InlineMath math="C_1, C_2 \subset \mathbb{R}^n" /> を交わらない空でない凸集合とする（すなわち <InlineMath math="C_1 \cap C_2 = \emptyset" />）。もし、<InlineMath math="C_1, C_2" /> のうち少なくとも一方が開集合であるならば、それらを厳密に分離する超平面が存在する。すなわち、ある <InlineMath math="a \in \mathbb{R}^n \setminus \{0\}" /> と <InlineMath math="b \in \mathbb{R}" /> が存在して、
+                </p>
+                <BlockMath math="\langle a, x \rangle < b \quad (\forall x \in C_1), \quad \langle a, y \rangle \geq b \quad (\forall y \in C_2)" />
+                <p>
+                    が成り立つ。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    証明の核となるのは、<InlineMath math="C = C_1 - C_2 = \{x - y \mid x \in C_1, y \in C_2\}" /> という集合を考えることである。<InlineMath math="C_1, C_2" /> が凸であることから、<InlineMath math="C" /> も凸集合となる。また、<InlineMath math="C_1 \cap C_2 = \emptyset" /> より <InlineMath math="0 \notin C" /> である。さらに、<InlineMath math="C_1" />（または <InlineMath math="C_2" />）が開集合であることから、<InlineMath math="C" /> も開集合となる（開集合と任意の集合の和は開集合であるため）。
+                </p>
+                <p>
+                    ここで、原点 <InlineMath math="0" /> と開凸集合 <InlineMath math="C" /> の距離を考える。<InlineMath math="0 \notin C" /> であり、<InlineMath math="C" /> が開集合であることから、<InlineMath math="0" /> と <InlineMath math="C" /> の閉包 <InlineMath math="\overline{C}" /> との距離を実現する点 <InlineMath math="c^* \in \overline{C}" /> が存在する（これは次節で学ぶ射影定理により厳密に示される）。この <InlineMath math="c^*" /> は <InlineMath math="\|c^*\| > 0" /> を満たす。
+                </p>
+                <p>
+                    ベクトル <InlineMath math="a = c^*" /> を選ぶ。任意の <InlineMath math="c \in C" /> に対して、内積 <InlineMath math="\langle a, c \rangle" /> を考えると、幾何学的な考察（または射影の性質）により <InlineMath math="\langle a, c \rangle > 0" /> が成り立つ。したがって、<InlineMath math="c = x - y" />（<InlineMath math="x \in C_1, y \in C_2" />）とすれば、
+                </p>
+                <BlockMath math="\langle a, x - y \rangle > 0 \implies \langle a, x \rangle > \langle a, y \rangle" />
+                <p>
+                    となる。<InlineMath math="C_1, C_2" /> での <InlineMath math="\langle a, \cdot \rangle" /> の値域を考え、適切な境界値 <InlineMath math="b" /> を選ぶことで（例えば <InlineMath math="b = \inf_{x \in C_1} \langle a, x \rangle" /> とする）、所望の分離超平面が得られる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                抽象的な定理ですが、具体的な平面上の図形で確認すると非常に直感的です。
             </p>
 
             <ContentBox type="example" title="Example 1.4-1">
                 <p>
-                    <strong><InlineMath math="n" /> 次元球面 <InlineMath math="S^n" /></strong>
+                    <InlineMath math="\mathbb{R}^2" /> において、単位円板 <InlineMath math="C_1 = \{ (x,y) \mid x^2 + y^2 \leq 1 \}" /> と、半平面 <InlineMath math="C_2 = \{ (x,y) \mid x \geq 3 \}" /> を考える。これらは明らかに交わらない凸集合である。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元球面は <InlineMath math="\mathbb{R}^{n+1}" /> 内の単位球面として定義される：
-                    <BlockMath math="S^n = \{ (x^1, \ldots, x^{n+1}) \in \mathbb{R}^{n+1} \mid (x^1)^2 + \cdots + (x^{n+1})^2 = 1 \}" />
+                <p>
+                    例えば、超平面（この場合は直線） <InlineMath math="x = 2" /> を法線ベクトル <InlineMath math="a = (1, 0)^T" />、定数 <InlineMath math="b = 2" /> として選ぶと、
                 </p>
-                <p className="mt-2">
-                    立体射影（2つのチャート）でもアトラスを構成できるが、ここでは <InlineMath math="2(n+1)" /> 個の「半球チャート」による構成を見る。
-                    各 <InlineMath math="i = 1, \ldots, n+1" /> に対して、上半球と下半球の開集合を定義する：
-                </p>
-                <BlockMath math="U_i^+ = \{ x \in S^n \mid x^i > 0 \}, \quad U_i^- = \{ x \in S^n \mid x^i < 0 \}" />
-                <p className="mt-2">
-                    これらの集合から <InlineMath math="\mathbb{R}^n" /> の単位開球 <InlineMath math="B^n" /> への射影 <InlineMath math="\varphi_i^\pm : U_i^\pm \to B^n" /> を、第 <InlineMath math="i" /> 成分を忘れる写像として定義する：
-                </p>
-                <BlockMath math="\varphi_i^\pm(x^1, \ldots, x^{n+1}) = (x^1, \ldots, x^{i-1}, x^{i+1}, \ldots, x^{n+1})" />
-                <p className="mt-2">
-                    逆写像は <InlineMath math="x^i = \pm\sqrt{1 - \sum_{j \neq i} (x^j)^2}" /> を補うことで与えられ、平方根の中身が正であるため <InlineMath math="C^\infty" /> 級となる。
-                    これらのチャート間の座標変換も <InlineMath math="C^\infty" /> 級となり、<InlineMath math="S^n" /> は <InlineMath math="n" /> 次元多様体となる。
-                </p>
-                <p className="mt-2">
-                    特に <InlineMath math="n=1" /> の円周 <InlineMath math="S^1" /> の場合、角度座標 <InlineMath math="\theta \mapsto (\cos\theta, \sin\theta)" /> を用いると、<InlineMath math="(0, 2\pi)" /> や <InlineMath math="(-\pi, \pi)" /> などの開区間をチャートとして採用することもできる。
+                <BlockMath math="H = \{ (x,y) \mid \langle (1,0)^T, (x,y)^T \rangle = x = 2 \}" />
+                <p>
+                    となる。任意の <InlineMath math="p \in C_1" /> は <InlineMath math="x \leq 1 < 2" /> を満たし、任意の <InlineMath math="q \in C_2" /> は <InlineMath math="x \geq 3 > 2" /> を満たす。したがって、この超平面によって2つの凸集合は完全に分離される。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.4-2">
-                <p>
-                    <strong><InlineMath math="n" /> 次元トーラス <InlineMath math="T^n" /></strong>
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元トーラスは、ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> を整数格子の平行移動で割った商空間として定義される：
-                    <BlockMath math="T^n = \mathbb{R}^n / \mathbb{Z}^n" />
-                </p>
-                <p className="mt-2">
-                    商写像を <InlineMath math="\pi : \mathbb{R}^n \to T^n" /> とする。<InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="U" /> として、各辺の長さが <InlineMath math="1" /> 未満の開直方体をとれば、<InlineMath math="\pi|_U : U \to \pi(U)" /> は同相写像となる。
-                    この逆写像 <InlineMath math="\varphi = (\pi|_U)^{-1} : \pi(U) \to U \subset \mathbb{R}^n" /> をチャートとすれば、<InlineMath math="T^n" /> を被覆するアトラスが得られる。
-                </p>
-                <p className="mt-2">
-                    座標変換は単なる整数ベクトルの平行移動（<InlineMath math="x \mapsto x + k" />、<InlineMath math="k \in \mathbb{Z}^n" />）となるため、自明に <InlineMath math="C^\infty" /> 級である。
-                </p>
-                <p className="mt-2">
-                    特に <InlineMath math="T^2" /> は、2つの角度座標 <InlineMath math="(\theta_1, \theta_2)" /> を用いて、3次元空間内のドーナツの表面として視覚化される。
-                </p>
-            </ContentBox>
+            <p>
+                分離定理は、後に学ぶフェンシェル双対性において、主問題と双対問題の間にギャップが存在しないこと（強双対定理）を証明する際の幾何学的な基礎となります。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">実射影空間とリー群</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">支持超平面定理</h2>
 
             <p>
-                幾何学だけでなく、代数的な構成から自然に現れる多様体も重要です。
+                分離定理の系として、凸集合の境界点においてその集合を「支持」する超平面が存在するという定理が導かれます。
             </p>
 
-            <ContentBox type="example" title="Example 1.4-3">
+            <ContentBox type="theorem" title="Theorem 1.4-2 (支持超平面定理)">
                 <p>
-                    <strong>実射影空間 <InlineMath math="\mathbb{R}P^n" /></strong>
+                    <InlineMath math="C \subset \mathbb{R}^n" /> を空でない凸集合とする。任意の境界点 <InlineMath math="x_0 \in \partial C" /> に対して、<InlineMath math="x_0" /> を通り、<InlineMath math="C" /> をその一方の閉半空間に含む超平面が存在する。すなわち、ある <InlineMath math="a \in \mathbb{R}^n \setminus \{0\}" /> が存在して、
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元実射影空間 <InlineMath math="\mathbb{R}P^n" /> は、<InlineMath math="\mathbb{R}^{n+1}" /> の原点を通る直線の全体として定義される。
-                    点 <InlineMath math="x = (x^0, \ldots, x^n) \neq 0" /> が張る直線を斉次座標（homogeneous coordinates）を用いて <InlineMath math="[x^0 : \cdots : x^n]" /> と表す。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="\mathbb{R}P^n" /> 上の <InlineMath math="n+1" /> 個の開集合 <InlineMath math="U_i" /> を、第 <InlineMath math="i" /> 成分が <InlineMath math="0" /> でない直線の集合として定義する：
-                    <BlockMath math="U_i = \{ [x^0 : \cdots : x^n] \in \mathbb{R}P^n \mid x^i \neq 0 \}" />
-                </p>
-                <p className="mt-2">
-                    各 <InlineMath math="U_i" /> 上で、すべての成分を <InlineMath math="x^i" /> で割ることで、チャート <InlineMath math="\varphi_i : U_i \to \mathbb{R}^n" /> を次のように定義できる：
-                    <BlockMath math="\varphi_i([x^0 : \cdots : x^n]) = \left( \frac{x^0}{x^i}, \ldots, \frac{x^{i-1}}{x^i}, \frac{x^{i+1}}{x^i}, \ldots, \frac{x^n}{x^i} \right)" />
-                </p>
-                <p className="mt-2">
-                    これらのチャート間の座標変換は有理関数となり、分母が <InlineMath math="0" /> にならない領域で定義されているため <InlineMath math="C^\infty" /> 級である。
-                    なお、<InlineMath math="\mathbb{R}P^1" /> は円周 <InlineMath math="S^1" /> と微分同相であることが知られている。
+                <BlockMath math="\langle a, x - x_0 \rangle \leq 0 \quad (\forall x \in C)"
+                />
+                <p>
+                    が成り立つ。このような超平面を <InlineMath math="C" /> の <InlineMath math="x_0" /> における<b>支持超平面（supporting hyperplane）</b>と呼ぶ。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.4-4">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <strong>一般線形群 <InlineMath math="GL_n(\mathbb{R})" /></strong>
+                    <InlineMath math="x_0" /> は境界点であるため、<InlineMath math="C" /> の内部 <InlineMath math="\mathrm{int}(C)" /> には属さない（<InlineMath math="\mathrm{int}(C) = \emptyset" /> の場合は自明な拡張で処理できるので、<InlineMath math="\mathrm{int}(C) \neq \emptyset" /> とする）。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="n \times n" /> の正則行列（行列式が <InlineMath math="0" /> でない行列）の全体 <InlineMath math="GL_n(\mathbb{R})" /> を考える：
-                    <BlockMath math="GL_n(\mathbb{R}) = \{ A \in M_n(\mathbb{R}) \mid \det A \neq 0 \}" />
+                <p>
+                    一点からなる集合 <InlineMath math="\{x_0\}" /> と、開凸集合 <InlineMath math="\mathrm{int}(C)" /> に分離定理（Theorem 1.4-1）を適用する。これらは交わらないので、ある <InlineMath math="a \neq 0" /> が存在して、
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="n \times n" /> 行列の空間 <InlineMath math="M_n(\mathbb{R})" /> は、各成分を並べることでユークリッド空間 <InlineMath math="\mathbb{R}^{n^2}" /> と自然に同一視できる。
-                    行列式関数 <InlineMath math="\det : \mathbb{R}^{n^2} \to \mathbb{R}" /> は多項式関数であるため連続である。
+                <BlockMath math="\langle a, x \rangle < \langle a, x_0 \rangle \quad (\forall x \in \mathrm{int}(C))" />
+                <p>
+                    が成り立つ。極限操作により閉包 <InlineMath math="C \subset \overline{\mathrm{int}(C)}" /> 全体に対しても <InlineMath math="\langle a, x \rangle \leq \langle a, x_0 \rangle" /> が成り立つ。これはすなわち <InlineMath math="\langle a, x - x_0 \rangle \leq 0" /> であり、所望の支持超平面が得られた。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="GL_n(\mathbb{R})" /> は、この連続関数による開集合 <InlineMath math="\mathbb{R} \setminus \{0\}" /> の逆像 <InlineMath math="\det^{-1}(\mathbb{R} \setminus \{0\})" /> であるから、<InlineMath math="\mathbb{R}^{n^2}" /> の開集合となる。
-                    Example 1.1-2 で見たように、ユークリッド空間の開集合は自然に多様体となるため、<InlineMath math="GL_n(\mathbb{R})" /> は <InlineMath math="n^2" /> 次元の滑らかな多様体である。
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                支持超平面は、滑らかな関数の接線の概念を凸集合に対して一般化したものと見なすことができます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.4-2">
+                <p>
+                    <InlineMath math="\mathbb{R}^2" /> の単位球 <InlineMath math="B(0,1) = \{ (x,y) \mid x^2 + y^2 \leq 1 \}" /> の境界点 <InlineMath math="x_0 = (1,0)" /> における支持超平面を考える。
+                </p>
+                <p>
+                    図形的に明らかだが、直線 <InlineMath math="x = 1" /> が支持超平面となる。これを式で確認する。法線ベクトルを <InlineMath math="a = (1,0)^T" /> とすると、任意の <InlineMath math="p = (p_1, p_2)^T \in B(0,1)" /> に対して、<InlineMath math="p_1^2 + p_2^2 \leq 1" /> より <InlineMath math="p_1 \leq 1" /> である。
+                </p>
+                <p>
+                    したがって、
+                </p>
+                <BlockMath math="\langle a, p - x_0 \rangle = \langle (1,0)^T, (p_1-1, p_2)^T \rangle = p_1 - 1 \leq 0" />
+                <p>
+                    が成り立ち、定義を満たしていることが確認できる。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="リー群（Lie Group）">
+            <p>
+                本節で学んだ分離定理と支持超平面定理は、最適化問題における制約条件の幾何学的な理解や、劣微分（第3章）の存在定理など、広範な応用を持ちます。
+            </p>
+
+            <ContentBox type="remark" title="最適化理論への応用と双対性">
                 <p>
-                    <InlineMath math="GL_n(\mathbb{R})" /> は単なる多様体ではなく、行列の積によって「群」の構造も持っています。
-                    さらに、行列の積 <InlineMath math="(A, B) \mapsto AB" /> と逆行列 <InlineMath math="A \mapsto A^{-1}" /> を与える写像は、成分の多項式や有理関数で書けるため、多様体間の写像として <InlineMath math="C^\infty" /> 級になります。
-                </p>
-                <p className="mt-2">
-                    このように「多様体としての滑らかな構造」と「群としての代数構造」が両立している空間を <strong>リー群（Lie group）</strong> と呼びます。リー群は微分幾何学や理論物理学において極めて重要な対象であり、5-12 リー群とリー代数で本格的に扱われます。
+                    分離定理は、最適化問題に対する強力な見方を提供します。例えば、ある制約条件を満たす集合と、目的関数の等高線が囲む集合を考えたとき、これらが交わらない（最適値が改善できない）限界の状況で、両者を分離する超平面（あるいは接する支持超平面）を引くことができます。この超平面の法線ベクトルが、制約の強さを表すラグランジュ乗数に対応します。
                 </p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>球面 <InlineMath math="S^n" /> やトーラス <InlineMath math="T^n" /> は、自然なチャートによって滑らかな多様体となる。</li>
-                    <li>実射影空間 <InlineMath math="\mathbb{R}P^n" /> は、斉次座標を用いたチャートにより多様体構造をもつ。</li>
-                    <li>一般線形群 <InlineMath math="GL_n(\mathbb{R})" /> は <InlineMath math="\mathbb{R}^{n^2}" /> の開集合として多様体となり、群構造と両立する「リー群」の基本例である。</li>
+                    <li>交わらない2つの凸集合（少なくとも一方は開）は、超平面によって分離することができる（超平面分離定理）。</li>
+                    <li>凸集合の任意の境界点には、その集合を一方の半空間に収めるような支持超平面が存在する（支持超平面定理）。</li>
+                    <li>これらの定理は、フェンシェル双対性や最適性条件など、凸解析と最適化理論の根幹をなす幾何学的基盤である。</li>
                 </ul>
             </ContentBox>
         </section>

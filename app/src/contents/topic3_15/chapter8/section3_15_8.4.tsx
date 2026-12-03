@@ -2,143 +2,126 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function HomologyAndChainComplexes() {
+export default function ContinuumHypothesis() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                アーベル圏と完全系列の理論が目指す最終目的地が「ホモロジー代数」です。位相空間の「穴の数」を数えたり、方程式の「解の自由度」を測ったりする際、完全系列が「どれくらい完全でないか（欠落しているか）」を測る技術がホモロジーです。
+                自然数の大きさは <InlineMath math="\aleph_0" /> でした。実数（連続体）の大きさはべき集合の濃度 <InlineMath math="2^{\aleph_0}" /> です。では、この <InlineMath math="2^{\aleph_0}" /> は、アレフ数のカタログ <InlineMath math="\aleph_1, \aleph_2, \ldots" /> のうちの<strong>「何番目」</strong>なのでしょうか？
+                この極めて自然な問いこそが、カントールを悩ませ、20世紀の論理学を牽引した最大の未解決問題「連続体仮説」です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">鎖複体とホモロジー</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">連続体仮説の主張</h2>
 
             <ContentBox
-                type="definition"
-                title="Definition 8.4-1 (鎖複体 / Chain Complex)"
+                type="proposition"
+                title="Proposition 8.4-1 (連続体仮説 / Continuum Hypothesis, CH)"
             >
                 <p>
-                    アーベル圏 <InlineMath math="\mathcal{A}" /> における対象と射の列
-                    <BlockMath math="\cdots \to C_{n+1} \xrightarrow{d_{n+1}} C_n \xrightarrow{d_n} C_{n-1} \to \cdots" />
-                    が<b>鎖複体（Chain Complex）</b> <InlineMath math="C_\bullet" /> であるとは、すべての <InlineMath math="n" /> について、連続する境界射の合成がゼロになることである。
-                    <BlockMath math="d_n \circ d_{n+1} = 0 \quad (\text{すなわち } \mathrm{Im}\, d_{n+1} \subseteq \ker d_n)" />
+                    <strong>連続体仮説（CH）：</strong> 実数の基数 <InlineMath math="2^{\aleph_0}" /> は、可算無限 <InlineMath math="\aleph_0" /> の「次に大きい基数」である <InlineMath math="\aleph_1" /> に等しい。
+                    <BlockMath math="2^{\aleph_0} = \aleph_1" />
                 </p>
                 <p>
-                    ※添字が上に上がり、矢印の方向が <InlineMath math="C^{n-1} \to C^n \to C^{n+1}" /> となるものを<b>コホモロジー複体（Cochain Complex）</b>と呼ぶ。
+                    言い換えると、「自然数より大きく、実数より小さい濃度を持つ集合は存在しない」という主張である。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                ここで、各 <InlineMath math="C_n" /> はアーベル群（あるいは加群）としての構造を持っており、境界射 <InlineMath math="d_n" /> は群の構造を保つ「準同型写像」です。この代数的な性質が、ホモロジーを「群」として定義することを可能にします。
-            </p>
-
             <ContentBox
-                type="definition"
-                title="Definition 8.4-2 (ホモロジー群 / Homology Group)"
+                type="proposition"
+                title="Proposition 8.4-2 (一般連続体仮説 / Generalized Continuum Hypothesis, GCH)"
             >
                 <p>
-                    鎖複体 <InlineMath math="C_\bullet" /> が与えられたとき、条件 <InlineMath math="d_n \circ d_{n+1} = 0" /> により、<InlineMath math="n" />-境界の像 <InlineMath math="\mathrm{Im}\, d_{n+1}" /> は常に <InlineMath math="n" />-サイクルの核 <InlineMath math="\ker d_n" /> の部分群（部分対象）となる。
-                    アーベル群において部分群は常に正規部分群であるため、この商をとって新しい群を定義できる。これを <InlineMath math="n" /> 次の<b>ホモロジー群（Homology Group）</b>と呼び、<InlineMath math="H_n(C_\bullet)" /> と書く。
-                    <BlockMath math="H_n(C_\bullet) = \ker d_n / \mathrm{Im}\, d_{n+1}" />
-                </p>
-                <p>
-                    <InlineMath math="H_n(C_\bullet) = 0" /> であることは、<InlineMath math="\ker d_n = \mathrm{Im}\, d_{n+1}" />、すなわち列がその位置 <InlineMath math="C_n" /> において<b>完全（Exact）</b>であることと同値である。
-                    つまりホモロジーとは、各次数においてどれくらい情報の欠落（非完全性）があるかを群のサイズとして測る量である。
+                    CH をすべての無限基数に対して一般化したもの。任意の順序数 <InlineMath math="\alpha" /> に対して、
+                    <BlockMath math="2^{\aleph_\alpha} = \aleph_{\alpha+1}" />
+                    が成り立つとする仮説（つまり、べき集合を取る操作は、必ずちょうど「1つ次」のアレフ数になる）。
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title="Example 8.4-1 (単体ホモロジーの導入)"
+                title="Example 8.4-1 (問題の歴史的背景)"
             >
                 <p>
-                    代数的トポロジー（4-8）において、位相空間 <InlineMath math="X" /> を三角形（単体）で分割したとする。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2 mb-2">
-                    <li><InlineMath math="C_n" /> を「<InlineMath math="n" /> 次元単体の形式的整数結合（<InlineMath math="\mathbb{Z}" />-係数加群）」とする。</li>
-                    <li><InlineMath math="d_n : C_n \to C_{n-1}" /> を「図形の境界（フチ）をとる写像」とする。</li>
-                </ul>
-                <p>
-                    「境界の境界はない（フチのフチはゼロ）」という幾何学的な直観から <InlineMath math="d_n \circ d_{n+1} = 0" /> が成り立ち、<InlineMath math="C_\bullet" /> は鎖複体となる。
-                </p>
-                <p>
-                    このとき、<InlineMath math="\ker d_n" /> は「境界を持たない閉じた図形（サイクル）」であり、<InlineMath math="\mathrm{Im}\, d_{n+1}" /> は「中身が詰まった図形の表面（バウンダリ）」である。
-                    したがってホモロジー <InlineMath math="H_n = \ker / \mathrm{Im}" /> は、「閉じているが、中身が空洞の図形」の数を測る群、すなわち<b>「空間の <InlineMath math="n" /> 次元の穴の数」</b>となる。
+                    カントールは1878年にこの仮説を提唱し、生涯をかけて証明しようとしましたが叶いませんでした。
+                    ダフィット・ヒルベルトは1900年の国際数学者会議で発表した有名な「23の未解決問題」において、この「連続体仮説の証明」を堂々の第1問題として掲げました。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">長完全系列と接続</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">連続体仮説の独立性</h2>
 
             <p className="leading-relaxed">
-                鎖複体の素晴らしい点は、空間を分割したり関係性を調べたりする際に、「短完全系列から長完全系列を生み出せる」という性質にあります。
+                ヒルベルトの提起から半世紀以上を経て、この問題は「証明も反証もできない」という最も劇的な形で決着を見ます。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 8.4-1 (短完全系列からの長完全系列)"
+                title="Theorem 8.4-1 (連続体仮説の独立性)"
             >
                 <p>
-                    鎖複体の間の写像（チェイン写像）によって構成される鎖複体の短完全系列
-                    <BlockMath math="0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0" />
-                    が与えられたとする。（すべての次数 <InlineMath math="n" /> で <InlineMath math="0 \to A_n \to B_n \to C_n \to 0" /> が完全であるという意味。）
+                    ZFC 公理系が無矛盾であるならば、それに CH を加えた「<InlineMath math="\mathrm{ZFC} + \mathrm{CH}" />」も、CH の否定を加えた「<InlineMath math="\mathrm{ZFC} + \neg\mathrm{CH}" />」も、両方とも無矛盾である。
                 </p>
                 <p>
-                    このとき、これらのホモロジー群を結ぶ以下の<b>ホモロジーの長完全系列</b>が存在する。
-                    <BlockMath math="\cdots \to H_n(A) \to H_n(B) \to H_n(C) \\ \xrightarrow{\partial} H_{n-1}(A) \to H_{n-1}(B) \to \cdots" />
-                    ここで <InlineMath math="\partial" /> は次数を1つ下げる連結準同型である。
+                    すなわち、<strong>連続体仮説は ZFC 公理系から完全に独立している</strong>。
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="proof"
-                title="Proof (概略)"
+                title="Proof (歴史的背景と手法)"
             >
                 <p>
-                    各次数 <InlineMath math="n" /> における <InlineMath math="A_n, B_n, C_n" /> と、境界射 <InlineMath math="d_n" /> によって構成される巨大な可換図式に、前節の<b>スネークの補題</b>を適用する。
+                    証明は、選択公理の独立性（Theorem 7.3-2）と全く同じ2つの偉業によって構成される。
                 </p>
-                <p>
-                    スネークの補題が与える <InlineMath math="\ker d_n / \mathrm{Im} d_{n+1}" /> 等の商空間が、まさにホモロジー群の定義と一致する。
-                    そしてスネークの補題の「蛇の写像」が、そのまま長完全系列の連結準同型 <InlineMath math="\partial : H_n(C) \to H_{n-1}(A)" /> を与える。この操作を各次数で繰り返してつなぎ合わせることで、無限に続く長完全系列が得られる。
-                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li>
+                        <strong>CH が矛盾しないこと（Gödel, 1938）：</strong><br/>
+                        ゲーデルが構築した「構成可能集合の宇宙 <InlineMath math="L" />」の内部では、実数の作られ方が極めて制限されているため、「自然数と実数の間」に余計な集合が入り込む余地がない。その結果、<InlineMath math="L" /> の中では GCH（および CH）が真になることが証明された。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="\neg\mathrm{CH}" /> が矛盾しないこと（Cohen, 1963）：</strong><br/>
+                        ポール・コーエンの「強制法（forcing）」を用いて、ZFC の可算モデルの中に「新しい実数」を大量に（例えば <InlineMath math="\aleph_2" /> 個）付け加える。この操作により、元からあった <InlineMath math="\aleph_1" /> とは別に、実数のサイズが <InlineMath math="2^{\aleph_0} = \aleph_2" />（あるいは <InlineMath math="\aleph_3" /> やもっと大きな数）になるような新しいモデルを構築した。これにより <InlineMath math="\neg\mathrm{CH}" /> が成立する世界が作られた。
+                    </li>
+                </ul>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox
-                type="example"
-                title="Example 8.4-2 (マイヤー・ビエトリス系列の予告)"
+                type="remark"
+                title="強制法（Forcing）の概観"
             >
                 <p>
-                    空間 <InlineMath math="X" /> を2つの部分空間 <InlineMath math="U, V" /> に分割したとする。このとき、単体の集合について以下の鎖複体の短完全系列が自然に得られる。
-                    <BlockMath math="0 \to C_\bullet(U \cap V) \to C_\bullet(U) \oplus C_\bullet(V) \to C_\bullet(X) \to 0" />
-                    （<InlineMath math="U \cap V" /> の単体は <InlineMath math="U" /> と <InlineMath math="V" /> 両方に引き算で埋め込まれ、<InlineMath math="U, V" /> の単体は足し算で <InlineMath math="X" /> の単体となる。）
+                    コーエンが発明した強制法は、20世紀論理学における最大の技術的ブレイクスルーです。
+                    そのアイデアは、モデルの中に最初から完成した「新しい実数」を用意するのではなく、「少しずつ情報を確定させていく『条件（forcing condition）』の集合」を考え、その条件の極限としてモデルの外側に新しい要素を作り出すというものです（位相空間論やジェネリック・フィルタの概念が使われます）。
                 </p>
                 <p>
-                    ここに先ほどの定理を適用すると、位相幾何学で最も重要な計算ツールである<b>マイヤー・ビエトリス（Mayer-Vietoris）完全系列</b>が得られる。
-                    <BlockMath math="\begin{aligned} \cdots \to H_n(U\cap V) \to H_n(U) &\oplus H_n(V) \to H_n(X) \\ &\xrightarrow{\partial} H_{n-1}(U\cap V) \to \cdots \end{aligned}" />
-                    これにより、「複雑な空間 <InlineMath math="X" /> の穴の数」を、「簡単な空間 <InlineMath math="U, V" /> とその共通部分 <InlineMath math="U \cap V" /> の穴の数」から代数的に計算することが可能になる。
+                    この手法によって、ZFC を満たしたまま「実数のサイズ」だけを自由にコントロールできるようになり、連続体仮説のみならず無数の数学的命題の独立性が証明されるようになりました。
                 </p>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="ホモロジー代数の圏論的意義"
+                type="example"
+                title="Example 8.4-2 (独立性の意味——私たちはどうすべきか？)"
             >
                 <p>
-                    ここで行った「図式追跡（diagram chasing）」による証明や構成は、空間が多様体であろうが、多面体であろうが、あるいは抽象的な加群であろうが、その舞台が「アーベル圏」でありさえすれば全く同じように成り立ちます。
+                    CH が証明不能であるということは、<strong>「実数のサイズが <InlineMath math="\aleph_1" /> なのか <InlineMath math="\aleph_2" /> なのかは、現在の数学のルール（ZFC）では決まっていない」</strong>ということを意味します。
                 </p>
                 <p>
-                    アーベル圏の公理は、代数幾何学における「層のコホモロジー」や、代数数理工学における様々なホモロジー理論を、「全く同じ圏論の定理（スネークの補題など）」で一挙に処理するための究極の抽象化インターフェースなのです。
+                    選択公理（AC）のときは、それがないと現代数学が成り立たないため、全員が AC を認める（ZFC を使う）ことで合意しました。
+                    しかし CH については、「CH を仮定しないと進めない数学」も「CH の否定を仮定した方が面白い数学」も存在するため、数学界全体で「どちらを標準の公理にするか」という合意には至っていません。
+                </p>
+                <p>
+                    現在でも集合論の最先端では、「ZFC に代わる、CHの真偽を決定できるような『より強い、かつ自然な新しい公理』はないか？」という探求（ヒューディンのプログラムなど）が続けられています。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><InlineMath math="d \circ d = 0" /> を満たす列を<b>鎖複体</b>と呼び、その不完全さを測る商 <InlineMath math="\ker / \mathrm{Im}" /> を<b>ホモロジー群</b>と呼ぶ。</li>
-                    <li>鎖複体において「核が像を包んでいる」という構造そのものが、演算可能な群としての定義を支えている。</li>
-                    <li>鎖複体の短完全系列からは、スネークの補題によって、ホモロジー群を繋ぐ<b>長完全系列</b>が必ず得られる。</li>
-                    <li>アーベル圏の理論は、幾何学的な「空間の形」と代数的な「方程式の解」を、ホモロジーという共通の言語で計算可能にする基礎である。</li>
+                    <li><strong>連続体仮説（CH）：</strong> 実数の基数 <InlineMath math="2^{\aleph_0}" /> は、可算無限のすぐ次の基数 <InlineMath math="\aleph_1" /> であるという主張。</li>
+                    <li>ゲーデルの構成可能集合とコーエンの強制法により、CH は ZFC 公理系から<strong>証明も反証もできない（独立している）</strong>ことが証明された。</li>
+                    <li>この結果は、私たちが用いている「集合論」の枠組みが、実数という身近な対象の「サイズ」すら決定できない限界を持っていることを示し、数学基礎論の最大の成果となった。</li>
                 </ul>
             </ContentBox>
         </section>

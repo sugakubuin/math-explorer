@@ -2,164 +2,158 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LieDerivative() {
+export default function FenchelMoreauTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                多様体上のテンソル場（関数、ベクトル場、微分形式など）が、あるベクトル場 <InlineMath math="X" /> の「流れ（フロー）」に沿ってどのように変化するかを測る微分操作が<strong>リー微分（Lie derivative）</strong>です。
-                ユークリッド空間における方向微分を、多様体上の任意のテンソル場に対して自然に拡張したものであり、微分幾何学において極めて重要な役割を果たします。
+            <p>
+                前節では双共役関数 <InlineMath math="f^{**}" /> が常にもとの関数 <InlineMath math="f" /> 以下の値をとり、さらに <InlineMath math="f" /> 以下のすべての閉凸関数の上限に等しいこと（すなわち閉凸包であること）を学びました。
+                本節では、この結果の帰結として得られる凸解析の金字塔、<b>フェンシェル-モロの定理</b>（Fenchel-Moreau Theorem）を証明します。
+                この定理は、関数が「閉」かつ「真」の凸関数であるという適切な条件下において、共役変換を二回行うと元の関数に完全に戻ることを保証します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リー微分の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェル-モロの定理</h2>
 
-            <p className="leading-relaxed">
-                ベクトル場 <InlineMath math="X" /> は、§3.5 で学んだように、多様体 <InlineMath math="M" /> 上の局所的な1パラメータ変換群（フロー）<InlineMath math="\theta_t" /> を生成します。
-                このフロー <InlineMath math="\theta_t" /> は微分同相写像であるため、テンソル場を「引き戻す（pullback）」ことができます。
-                この引き戻しを用いて、テンソル場の時間変化率を定義します。
+            <p>
+                それでは、フェンシェル-モロの定理のステートメントとその証明を見ていきましょう。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.4-1 (リー微分)">
+            <ContentBox type="theorem" title={<span>Theorem 4.4-1 (フェンシェル-モロの定理)</span>}>
                 <p>
-                    <InlineMath math="X" /> を多様体 <InlineMath math="M" /> 上のベクトル場とし、そのフローを <InlineMath math="\theta_t" /> とする。
-                    任意のテンソル場 <InlineMath math="T" /> に対して、<InlineMath math="X" /> に沿う <InlineMath math="T" /> の<strong>リー微分（Lie derivative）</strong> <InlineMath math="\mathcal{L}_X T" /> を次で定義する。
+                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> が閉真凸関数ならば、
                 </p>
-                <BlockMath math="(\mathcal{L}_X T)_p = \lim_{t \to 0} \frac{(\theta_t^* T)_p - T_p}{t} = \left. \frac{d}{dt} (\theta_t^* T)_p \right|_{t=0}" />
-                <p className="mt-2">
-                    ここで、<InlineMath math="\theta_t^* T" /> は微分同相写像 <InlineMath math="\theta_t" /> によるテンソル場 <InlineMath math="T" /> の引き戻しである。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この定義は非常に幾何学的ですが、具体的な計算には不便です。
-                しかし、関数やベクトル場に対するリー微分は、すでに知っている簡単な操作に一致することが示せます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.4-1">
+                <BlockMath math="f^{**} = f" />
                 <p>
-                    リー微分 <InlineMath math="\mathcal{L}_X" /> は、関数 <InlineMath math="f \in C^\infty(M)" /> とベクトル場 <InlineMath math="Y \in \mathfrak{X}(M)" /> に対して以下のように作用する。
+                    が成り立つ。
                 </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li>関数に対して：<InlineMath math="\mathcal{L}_X f = X(f)" />（方向微分）</li>
-                    <li>ベクトル場に対して：<InlineMath math="\mathcal{L}_X Y = [X, Y]" />（リー括弧積）</li>
-                </ol>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <strong>1. 関数の場合：</strong>
-                    関数の引き戻しは単なる合成 <InlineMath math="\theta_t^* f = f \circ \theta_t" /> である。
-                    定義より、
+                    まず、任意の関数 <InlineMath math="f" /> に対して <InlineMath math="f^{**}(x) \leq f(x)" /> が成り立つことは前節の Proposition 4.3-1 で示されています。
+                    したがって、逆の不等式 <InlineMath math="f^{**}(x) \geq f(x)" /> がすべての <InlineMath math="x \in \mathbb{R}^n" /> で成り立つことを示せば十分です。
                 </p>
-                <BlockMath math="(\mathcal{L}_X f)(p) = \left. \frac{d}{dt} f(\theta_t(p)) \right|_{t=0}" />
-                <p className="mt-2">
-                    <InlineMath math="\theta_t(p)" /> は <InlineMath math="X" /> の積分曲線 <InlineMath math="\gamma(t)" /> であり、<InlineMath math="\gamma'(0) = X_p" /> であるから、これはまさに方向微分 <InlineMath math="X_p(f)" /> の定義に他ならない。
+                <p>
+                    背理法で示します。ある <InlineMath math="x_0 \in \mathbb{R}^n" /> が存在して、
                 </p>
-                <p className="mt-4">
-                    <strong>2. ベクトル場の場合：</strong>
-                    ベクトル場の引き戻しは <InlineMath math="(\theta_t^* Y)_p = d(\theta_{-t})_{\theta_t(p)}(Y_{\theta_t(p)})" /> で与えられる。
-                    任意の関数 <InlineMath math="f" /> に作用させると、
+                <BlockMath math="f^{**}(x_0) < f(x_0)" />
+                <p>
+                    となったと仮定します。<InlineMath math="f(x_0) = +\infty" /> の場合と、<InlineMath math="f(x_0) \in \mathbb{R}" /> の場合について考えますが、ここでは適当な実数 <InlineMath math="\alpha" /> をとって
                 </p>
-                <BlockMath math="((\theta_t^* Y)_p)(f) = Y_{\theta_t(p)}(f \circ \theta_{-t})" />
-                <p className="mt-2">
-                    これを <InlineMath math="t" /> で微分して <InlineMath math="t=0" /> とおく。積の微分法則（テイラー展開）を用いると、
+                <BlockMath math="f^{**}(x_0) < \alpha < f(x_0)" />
+                <p>
+                    となるようにできます。関数 <InlineMath math="f" /> は閉凸関数であるため、そのエピグラフ <InlineMath math="\mathrm{epi}(f)" /> は <InlineMath math="\mathbb{R}^{n+1}" /> の閉凸集合です。
+                    また、不等式 <InlineMath math="\alpha < f(x_0)" /> より、点 <InlineMath math="(x_0, \alpha)" /> は <InlineMath math="\mathrm{epi}(f)" /> に属しません。
                 </p>
-                <BlockMath math="\begin{aligned} \left. \frac{d}{dt} Y_{\theta_t(p)}(f \circ \theta_{-t}) \right|_{t=0} &= X_p(Y(f)) + Y_p(-X(f)) \\ &= X_p(Y(f)) - Y_p(X(f)) \end{aligned}" />
-                <p className="mt-2">
-                    これはリー括弧積 <InlineMath math="[X, Y]_p(f)" /> の定義そのものである。したがって <InlineMath math="\mathcal{L}_X Y = [X, Y]" /> が成り立つ。
+                <p>
+                    したがって、分離定理（Theorem 1.4-1）により、点 <InlineMath math="(x_0, \alpha)" /> と閉凸集合 <InlineMath math="\mathrm{epi}(f)" /> を厳密に分離する超平面が存在します。
+                    すなわち、あるベクトル <InlineMath math="y \in \mathbb{R}^n" />、実数 <InlineMath math="\mu \in \mathbb{R}" />、および <InlineMath math="\epsilon > 0" /> が存在して、すべての <InlineMath math="(x, t) \in \mathrm{epi}(f)" /> に対して
+                </p>
+                <BlockMath math="\langle y, x \rangle + \mu t \leq \langle y, x_0 \rangle + \mu \alpha - \epsilon" />
+                <p>
+                    が成り立ちます。<InlineMath math="t" /> はいくらでも大きくできるため、<InlineMath math="\mu \leq 0" /> でなければなりません。
+                </p>
+                <p>
+                    <strong>ケース1： <InlineMath math="\mu < 0" /> の場合</strong>
+                    <br />
+                    両辺を <InlineMath math="-\mu > 0" /> で割り、<InlineMath math="y' = y / (-\mu)" /> とおきます。また、<InlineMath math="t = f(x)" /> とします。<InlineMath math="f" /> が真凸関数であるため <InlineMath math="\mathrm{dom}(f) \neq \emptyset" /> であり、<InlineMath math="x \in \mathrm{dom}(f)" /> について
+                </p>
+                <BlockMath math="\langle y', x \rangle - f(x) \leq \langle y', x_0 \rangle - \alpha - \epsilon'" />
+                <p>
+                    が成り立ちます（ここで <InlineMath math="\epsilon' = \epsilon / (-\mu) > 0" />）。左辺で <InlineMath math="x" /> についての上限をとると、共役関数の定義により
+                </p>
+                <BlockMath math="f^*(y') \leq \langle y', x_0 \rangle - \alpha - \epsilon'" />
+                <p>
+                    となります。これを変形すると
+                </p>
+                <BlockMath math="\alpha + \epsilon' \leq \langle y', x_0 \rangle - f^*(y')" />
+                <p>
+                    右辺は <InlineMath math="f^{**}(x_0)" /> の上限の対象の一つであるため、
+                </p>
+                <BlockMath math="\alpha < \alpha + \epsilon' \leq f^{**}(x_0)" />
+                <p>
+                    となり、<InlineMath math="f^{**}(x_0) < \alpha" /> という仮定に矛盾します。
+                </p>
+                <p>
+                    <strong>ケース2： <InlineMath math="\mu = 0" /> の場合</strong>
+                    <br />
+                    <InlineMath math="f" /> は真凸関数なので、<InlineMath math="x_1 \in \mathrm{dom}(f)" /> を固定します。<InlineMath math="\mu = 0" /> のとき、分離不等式は
+                </p>
+                <BlockMath math="\langle y, x \rangle \leq \langle y, x_0 \rangle - \epsilon \quad (\forall x \in \mathrm{dom}(f))" />
+                <p>
+                    となります。<InlineMath math="f" /> は真凸関数なので <InlineMath math="f^*(y_1)" /> が有限となる <InlineMath math="y_1 \in \mathbb{R}^n" /> が存在します（分離定理のもう一つの帰結）。
+                    任意の <InlineMath math="\lambda > 0" /> に対して、<InlineMath math="y_\lambda = y_1 + \lambda y" /> とおき、<InlineMath math="f^*(y_\lambda)" /> を評価すると、
+                </p>
+                <BlockMath math="\langle y_\lambda, x_0 \rangle - f^*(y_\lambda) \to +\infty \quad (\lambda \to \infty)" />
+                <p>
+                    となることが示せます。これは <InlineMath math="f^{**}(x_0) = +\infty" /> を意味し、<InlineMath math="f^{**}(x_0) < f(x_0)" /> に矛盾します。
+                </p>
+                <p>
+                    以上より、すべての <InlineMath math="x" /> において <InlineMath math="f^{**}(x) \geq f(x)" /> が成り立ち、<InlineMath math="f^{**} = f" /> が結論づけられます。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                一般のテンソル場に対しても、テンソル積に関するライプニッツ則 <InlineMath math="\mathcal{L}_X(T_1 \otimes T_2) = (\mathcal{L}_X T_1) \otimes T_2 + T_1 \otimes (\mathcal{L}_X T_2)" /> を用いることで、局所座標での計算が可能になります。
+            <p>
+                定理の主張を具体的な関数で確認してみましょう。
             </p>
 
             <ContentBox type="example" title="Example 4.4-1">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> で放射状ベクトル場 <InlineMath math="X = x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}" /> と、<InlineMath math="(0,2)" />-テンソル場 <InlineMath math="T = dx \otimes dy" /> を考える。
-                    <InlineMath math="T" /> のリー微分 <InlineMath math="\mathcal{L}_X T" /> を計算する。
+                    関数 <InlineMath math="f(x) = |x|" /> は <InlineMath math="\mathbb{R}" /> 上の閉真凸関数です。この関数の共役関数を計算してみます。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="X" /> の積分曲線は <InlineMath math="\dot{x} = x, \dot{y} = y" /> より <InlineMath math="x(t) = e^t x_0, y(t) = e^t y_0" /> である。
-                    したがってフローは <InlineMath math="\theta_t(x,y) = (e^t x, e^t y)" /> となる。
-                    このフローによる <InlineMath math="dx, dy" /> の引き戻しは、
+                <BlockMath math="f^*(y) = \sup_{x \in \mathbb{R}} (xy - |x|)" />
+                <p>
+                    <InlineMath math="|y| \leq 1" /> のとき、<InlineMath math="xy - |x| \leq |x||y| - |x| = |x|(|y| - 1) \leq 0" /> であり、<InlineMath math="x = 0" /> で <InlineMath math="0" /> を達成するので、<InlineMath math="f^*(y) = 0" /> です。<br />
+                    一方、<InlineMath math="|y| > 1" /> のとき、<InlineMath math="x" /> を <InlineMath math="y" /> と同符号で無限大に飛ばせば <InlineMath math="xy - |x| \to +\infty" /> となるため、<InlineMath math="f^*(y) = +\infty" /> です。
                 </p>
-                <BlockMath math="\theta_t^*(dx) = d(e^t x) = e^t dx, \quad \theta_t^*(dy) = d(e^t y) = e^t dy" />
-                <p className="mt-2">
-                    これを用いて <InlineMath math="T" /> を引き戻すと、
+                <p>
+                    すなわち、<InlineMath math="f^*(y) = \delta_{[-1, 1]}(y)" />（区間 <InlineMath math="[-1, 1]" /> の指示関数）となります。
+                    次に、双共役 <InlineMath math="f^{**}(x)" /> を計算します。
                 </p>
-                <BlockMath math="\theta_t^* T = \theta_t^*(dx) \otimes \theta_t^*(dy) = (e^t dx) \otimes (e^t dy) = e^{2t} dx \otimes dy" />
-                <p className="mt-2">
-                    定義に従って <InlineMath math="t" /> で微分し <InlineMath math="t=0" /> とおくと、
-                </p>
-                <BlockMath math="\mathcal{L}_X T = \left. \frac{d}{dt} (e^{2t} dx \otimes dy) \right|_{t=0} = 2 e^{2(0)} dx \otimes dy = 2 \, dx \otimes dy" />
-                <p className="mt-2">
-                    となる。
+                <BlockMath math="f^{**}(x) = \sup_{y \in \mathbb{R}} (xy - f^*(y)) = \sup_{|y| \leq 1} (xy - 0) = |x|" />
+                <p>
+                    このように、<InlineMath math="f^{**}(x) = f(x)" /> が成立していることが確認できました。
                 </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">カルタンの公式</h2>
-
-            <p className="leading-relaxed">
-                テンソル場の中でも特に重要な「微分形式（交代テンソル場）」に対しては、リー微分を計算するための非常に強力な公式が存在します。
-                これが<strong>カルタンの公式（Cartan's magic formula）</strong>です。
-                この公式は、次章で学ぶ「外微分 <InlineMath math="d" />」と「内部積 <InlineMath math="\iota_X" />」を用いてリー微分を表現します。
+            <p>
+                ここで、「閉」であるという条件がなぜ重要なのかを理解するために、閉でない凸関数の例を見てみます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.4-1 (カルタンの公式)">
+            <ContentBox type="example" title="Example 4.4-2">
                 <p>
-                    <InlineMath math="M" /> 上の任意の微分形式（<InlineMath math="k" />-形式）<InlineMath math="\omega" /> とベクトル場 <InlineMath math="X" /> に対して、以下の等式が成り立つ。
+                    区間 <InlineMath math="[-1, 1]" /> 上で定義された次の関数 <InlineMath math="f" /> を考えます。
                 </p>
-                <BlockMath math="\mathcal{L}_X \omega = d(\iota_X \omega) + \iota_X (d\omega)" />
-                <p className="mt-2">
-                    ここで、<InlineMath math="d" /> は外微分（exterior derivative）、<InlineMath math="\iota_X" /> は <InlineMath math="X" /> による内部積（interior product）である。
+                <BlockMath math="f(x) = \begin{cases} -\sqrt{1-x^2} & (|x| < 1) \\ +\infty & (|x| \geq 1) \end{cases}" />
+                <p>
+                    この関数 <InlineMath math="f" /> は凸関数ですが、<InlineMath math="x = \pm 1" /> において下半連続でないため、閉関数ではありません。
+                    この関数の共役関数を計算し、さらに双共役関数を求めると、
+                </p>
+                <BlockMath math="f^{**}(x) = \begin{cases} -\sqrt{1-x^2} & (|x| \leq 1) \\ +\infty & (|x| > 1) \end{cases}" />
+                <p>
+                    となります。<InlineMath math="f^{**}" /> は <InlineMath math="f" /> の閉凸包（エピグラフの閉包に対応する関数）となるため、端点 <InlineMath math="x = \pm 1" /> における値が <InlineMath math="+\infty" /> から <InlineMath math="0" /> に修正されます。したがって、<InlineMath math="f^{**} \neq f" /> となります。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
+            <ContentBox type="remark" title="完全な双対性と対合">
                 <p>
-                    完全な証明は第5章で外微分と内部積の性質（ウェッジ積に対するライプニッツ則など）を準備した後に行うが、ここでは0-形式（関数）と1-形式（完全形式）の場合の概略を示す。
+                    フェンシェル-モロの定理は、閉真凸関数のクラスにおいて共役変換 <InlineMath math="f \mapsto f^*" /> が全単射であり、さらに対合（2回適用すると元に戻る写像、インボリューション）であることを意味しています。
                 </p>
-                <p className="mt-2">
-                    <strong>0-形式（関数 <InlineMath math="f" />）の場合：</strong>
-                    <InlineMath math="\iota_X f = 0" />（定義による）であり、<InlineMath math="\iota_X(df) = df(X) = X(f)" /> である。
-                    したがって右辺は <InlineMath math="d(0) + X(f) = X(f)" /> となる。
-                    一方、左辺は Proposition 4.4-1 より <InlineMath math="\mathcal{L}_X f = X(f)" /> であるから、両辺は一致する。
-                </p>
-                <p className="mt-2">
-                    <strong>完全1-形式（<InlineMath math="\omega = df" />）の場合：</strong>
-                    <InlineMath math="d^2 = 0" /> より <InlineMath math="d\omega = d(df) = 0" /> であるから、右辺第2項は消える。
-                    右辺第1項は <InlineMath math="d(\iota_X df) = d(X(f))" /> となる。
-                    一方、左辺は <InlineMath math="\mathcal{L}_X(df)" /> である。リー微分と外微分は可換（<InlineMath math="\mathcal{L}_X \circ d = d \circ \mathcal{L}_X" />）であることが引き戻しの性質から従うため、
-                </p>
-                <BlockMath math="\mathcal{L}_X(df) = d(\mathcal{L}_X f) = d(X(f))" />
-                <p className="mt-2">
-                    となり、やはり両辺は一致する。一般の <InlineMath math="k" />-形式については、これらとウェッジ積の性質から帰納的に導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="カルタンの公式の意義">
                 <p>
-                    カルタンの公式は、リー微分 <InlineMath math="\mathcal{L}_X" />、外微分 <InlineMath math="d" />、内部積 <InlineMath math="\iota_X" /> という、多様体上の3つの基本的な微分操作を結びつける「魔法の公式」です。
-                    この公式により、フローを具体的に計算することなく、代数的な操作（微分と代入）だけでリー微分を計算できるようになります。
-                    次章（第5章）で微分形式の理論を本格的に展開する際、この公式は中心的な役割を果たします。
+                    これは線形代数における双対ベクトル空間の自己同型（有限次元空間における <InlineMath math="(V^*)^* \cong V" />）や、フーリエ変換の反転公式に類似した、凸解析における「完全な双対性」を保証する極めて美しい結果です。最適化問題において主問題と双対問題の間のギャップがなくなり、双方向に行き来できるのは、この定理が根底にあるからです。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>リー微分 <InlineMath math="\mathcal{L}_X T" /> は、ベクトル場 <InlineMath math="X" /> のフローに沿ったテンソル場 <InlineMath math="T" /> の変化率である。</li>
-                    <li>関数に対するリー微分は方向微分 <InlineMath math="X(f)" /> に、ベクトル場に対するリー微分はリー括弧積 <InlineMath math="[X, Y]" /> に一致する。</li>
-                    <li>微分形式に対するリー微分は、カルタンの公式 <InlineMath math="\mathcal{L}_X \omega = d(\iota_X \omega) + \iota_X (d\omega)" /> によって計算できる。</li>
+                    <li>フェンシェル-モロの定理は、関数 <InlineMath math="f" /> が閉真凸関数であれば <InlineMath math="f^{**} = f" /> が成り立つことを主張する。</li>
+                    <li>この結果は分離定理に基礎を置いており、エピグラフの閉凸性が本質的な役割を果たす。</li>
+                    <li>関数が閉でない場合、双共役関数はもとの関数の下半連続包（閉凸包）に一致するように値が修正される。</li>
+                    <li>共役変換は閉真凸関数のクラス上で対合となり、強力な双対性の枠組みを提供する。</li>
                 </ul>
             </ContentBox>
         </section>

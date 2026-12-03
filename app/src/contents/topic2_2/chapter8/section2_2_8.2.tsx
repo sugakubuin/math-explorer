@@ -51,7 +51,7 @@ export default function Section2_2_8_2() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    この定理の証明は、通常「縮小写像の原理」または「逆写像定理」に帰着させることで行われる。ここでは逆写像定理を用いた標準的な証明の要略を示す。
+                    この定理の証明は、通常「縮小写像の原理」または「逆写像定理」に帰着させることで行われる。ここでは逆写像定理（Theorem 9.2-2）を用いた証明を与える。
                 </p>
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[1. 逆写像定理への帰着]</p>
                 <p className="mt-2">
@@ -87,7 +87,7 @@ export default function Section2_2_8_2() {
                 <p className="mt-2">
                     ここから、求める関数を <InlineMath math="\mathbf{f}(\mathbf{x}) = \mathbf{h}(\mathbf{x}, \mathbf{0})" /> と定義すれば、<InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{f}(\mathbf{x})) = \mathbf{0}" /> が成り立つ。
                     <InlineMath math="\mathbf{H}" /> が <InlineMath math="C^1" /> 級であるため、<InlineMath math="\mathbf{f}" /> も <InlineMath math="C^1" /> 級である。
-                    近傍 <InlineMath math="U, V" /> は、この逆写像が定義される <InlineMath math="Z, W" /> から自然に構成でき、一意性も微分同相の一意性から保証される。
+                    <InlineMath math="W" /> 内で <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" /> ならば <InlineMath math="\mathbf{G}(\mathbf{x}, \mathbf{y}) = (\mathbf{x}, \mathbf{0})" /> であり、<InlineMath math="\mathbf{G}" /> は <InlineMath math="W" /> 上で単射であるから <InlineMath math="(\mathbf{x}, \mathbf{y}) = \mathbf{H}(\mathbf{x}, \mathbf{0})" />、すなわち <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> である。これが一意性を与える。また <InlineMath math="W" /> に含まれる積集合 <InlineMath math="U' \times V'" /> を <InlineMath math="(\mathbf{a}, \mathbf{b})" /> のまわりに取り、<InlineMath math="\mathbf{f}" /> の連続性から <InlineMath math="U \subset U'" /> を <InlineMath math="\mathbf{f}(U) \subset V'" /> となるように小さく取り直せばよい。
                 </p>
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[4. ヤコビ行列の計算]</p>
                 <p className="mt-2">
@@ -112,6 +112,23 @@ export default function Section2_2_8_2() {
                 導関数の公式も、1変数版の「割り算」が、多変数版では「行列の積と逆行列（<InlineMath math="-[F_y]^{-1}[F_x]" />）」として自然に拡張されていることが分かります。
             </p>
 
+            <p>
+                定理の仮定が実際にどのように働くかを、連立方程式で確かめます。ここでは2つの方程式から2つの変数 <InlineMath math="(y, z)" /> を <InlineMath math="x" /> の関数として解く問題を考えます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-1 (連立方程式の陰関数)">
+                <p><InlineMath math="\mathbf{F}(x; y, z) = (x^2 + y^2 + z^2 - 1,\ x + y + z)" /> とし、<InlineMath math="\mathbf{F} = \mathbf{0}" /> から <InlineMath math="(y,z)" /> を <InlineMath math="x" /> の関数として解くことを考える。<InlineMath math="\mathbf{y} = (y,z)" /> に関するヤコビ行列式は</p>
+                <BlockMath math="\frac{\partial(F_1, F_2)}{\partial(y, z)} = \begin{vmatrix} 2y & 2z \\ 1 & 1 \end{vmatrix} = 2(y - z)" />
+                <p className="mt-2">である。たとえば点 <InlineMath math="\left(0, \dfrac{1}{\sqrt{2}}, -\dfrac{1}{\sqrt{2}}\right)" /> は <InlineMath math="\mathbf{F} = \mathbf{0}" /> をみたし、そこで <InlineMath math="2(y - z) = 2\sqrt{2} \neq 0" /> であるから、この点の近傍で <InlineMath math="(y, z)" /> は <InlineMath math="x" /> の <InlineMath math="C^1" /> 級関数として定まる。実際、<InlineMath math="y + z = -x" />、<InlineMath math="yz = x^2 - \dfrac{1}{2}" /> より、<InlineMath math="y, z" /> は <InlineMath math="t^2 + xt + x^2 - \dfrac{1}{2} = 0" /> の2解であり、<InlineMath math="y = \dfrac{-x + \sqrt{2 - 3x^2}}{2}" />、<InlineMath math="z = \dfrac{-x - \sqrt{2 - 3x^2}}{2}" /> と表せる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.2-2 (ヤコビ行列式が零になる点)">
+                <p>Example 8.2-1 で <InlineMath math="y = z" /> となる点では、行列式が <InlineMath math="0" /> になる。<InlineMath math="y = z" /> と <InlineMath math="x + y + z = 0" /> から <InlineMath math="y = z = -\dfrac{x}{2}" /> であり、これを <InlineMath math="x^2 + y^2 + z^2 = 1" /> に代入して <InlineMath math="x = \pm\sqrt{\dfrac{2}{3}}" /> を得る。点 <InlineMath math="\left(\sqrt{\dfrac{2}{3}}, -\dfrac{1}{\sqrt{6}}, -\dfrac{1}{\sqrt{6}}\right)" /> の近くでは、<InlineMath math="x" /> が <InlineMath math="\sqrt{2/3}" /> より小さいと <InlineMath math="(y,z)" /> の解が <InlineMath math="y" /> と <InlineMath math="z" /> を入れ替えた2組あり、<InlineMath math="x" /> が <InlineMath math="\sqrt{2/3}" /> より大きいと解が存在しない。したがって <InlineMath math="(y,z)" /> は <InlineMath math="x" /> の関数として定まらず、定理の条件が本質的であることが分かる。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">ヤコビ行列式の非零条件の意味</h2>
             <ContentBox type="remark" title="ヤコビ行列式の非零条件の意味">
                 <p>
                     連立方程式が解ける条件として、なぜ「連立一次方程式」が思い浮かぶのでしょうか。
@@ -133,6 +150,14 @@ export default function Section2_2_8_2() {
             </ContentBox>
 
             <p>
+                最も簡単な線形の場合に、この条件が何を意味するかを確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-3 (線形の場合)">
+                <p><InlineMath math="A" /> を <InlineMath math="m \times n" /> 行列、<InlineMath math="B" /> を <InlineMath math="m" /> 次正方行列とし、<InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = A\mathbf{x} + B\mathbf{y}" /> とする。<InlineMath math="\mathbf{y}" /> に関するヤコビ行列は <InlineMath math="B" /> である。<InlineMath math="B" /> が正則ならば、<InlineMath math="\mathbf{F} = \mathbf{0}" /> は <InlineMath math="\mathbf{y} = -B^{-1}A\mathbf{x}" /> とただ1通りに解ける。逆に <InlineMath math="B" /> が正則でなければ <InlineMath math="B\mathbf{y}_0 = \mathbf{0}" /> をみたす <InlineMath math="\mathbf{y}_0 \neq \mathbf{0}" /> が存在し、<InlineMath math="\mathbf{x} = \mathbf{0}" /> に対して <InlineMath math="\mathbf{y} = \mathbf{0}" /> と <InlineMath math="\mathbf{y} = \mathbf{y}_0" /> のどちらも解となるので、<InlineMath math="\mathbf{y}" /> は <InlineMath math="\mathbf{x}" /> から一意には定まらない。すなわち線形の場合は、「<InlineMath math="B" /> が正則」と「<InlineMath math="\mathbf{y}" /> について一意に解ける」が同値である。</p>
+            </ContentBox>
+
+            <p>
                 多変数陰関数定理の応用範囲は非常に広く、次章で学ぶ逆写像の存在定理や、曲面・多様体の理論において、「パラメータ表示の存在」を証明するための強力な道具として用いられます。次節では、この公式を用いて実際の偏微分計算を行ってみます。
             </p>
 
@@ -142,6 +167,7 @@ export default function Section2_2_8_2() {
                     <li>多変数・連立方程式の陰関数定理は、<InlineMath math="n+m" /> 個の変数間の <InlineMath math="m" /> 個の拘束条件式から、局所的に <InlineMath math="m" /> 個の変数を残り <InlineMath math="n" /> 個の変数の関数として表せることを保証する。</li>
                     <li>関数として表せるかどうかの判定基準は、「解きたい <InlineMath math="m" /> 個の変数に関するヤコビ行列が正則（行列式 <InlineMath math="\neq 0" />）であること」に帰着される。</li>
                     <li>ヤコビ行列の逆行列を用いることで、方程式を具体的に解かずとも、陰関数のすべての偏導関数を行列計算で求めることができる。</li>
+                    <li>連立方程式では、解く変数に関するヤコビ行列式が <InlineMath math="0" /> になる点で陰関数が定まらなくなることがあり、線形の場合は正則性と一意可解性が同値である。</li>
                 </ul>
             </ContentBox>
         </section>

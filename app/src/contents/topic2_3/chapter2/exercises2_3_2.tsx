@@ -188,11 +188,11 @@ export default function Exercises2_3_Chapter2() {
 
                 <ExerciseProblem chapterId="2" number={10}>
                     <p>
-                        有理数の稠密性（Theorem 2.4-2）を用いて、無理数の稠密性（Proposition 2.4-1）を証明せよ。
+                        有理数の稠密性（Theorem 2.4-2）を用いて、無理数の稠密性（Proposition 2.4-2）を証明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Proposition 2.4-1 の証明を再現する。任意の実数 <InlineMath math="a < b" /> に対して：
+                            Proposition 2.4-2 の証明を再現する。任意の実数 <InlineMath math="a < b" /> に対して：
                         </p>
                         <ol className="list-decimal list-inside ml-4 mt-2 space-y-1">
                             <li>端点を <InlineMath math="\sqrt{2}" /> で割った値 <InlineMath math="a/\sqrt{2}" /> と <InlineMath math="b/\sqrt{2}" /> の間に注目する。</li>

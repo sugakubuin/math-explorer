@@ -28,13 +28,18 @@ export default function LinearIndependenceOfEigenvectors() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                固有ベクトルの個数に関する帰納法で証明します。
+            </p>
+
+
             <ContentBox type="proof" title="Proof">
                 <p>
                     固有ベクトルの個数 <InlineMath math="k" /> に関する数学的帰納法を用いて証明する。
                 </p>
                 <p className="font-bold mt-4">[1] <InlineMath math="k = 1" /> の場合</p>
                 <p>
-                    <InlineMath math="\boldsymbol{v}_1" /> が固有ベクトルであるため <InlineMath math="\boldsymbol{v}_1 \neq \boldsymbol{0}" /> である。1つの非零ベクトルからなる集合 <InlineMath math="\{ \boldsymbol{v}_1 \}" /> は明らかに線形独立であるため、成り立つ。
+                    <InlineMath math="\boldsymbol{v}_1" /> が固有ベクトルであるため <InlineMath math="\boldsymbol{v}_1 \neq \boldsymbol{0}" /> である。1つの非零ベクトルからなる集合 <InlineMath math="\{ \boldsymbol{v}_1 \}" /> は <InlineMath math="a\boldsymbol{v}_1 = \boldsymbol{0}" /> から <InlineMath math="a = 0" /> が従うので線形独立であり、命題は成り立つ。
                 </p>
 
                 <p className="font-bold mt-4">[2] <InlineMath math="k = m" /> で成り立つと仮定したとき、<InlineMath math="k = m + 1" /> で成り立つことの証明</p>
@@ -95,24 +100,63 @@ export default function LinearIndependenceOfEigenvectors() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="極めて重要な系（対角化可能の十分条件）">
-                <p>
-                    この定理から、線形代数における最も実用的な結果の一つが直ちに得られます。<br />
-                    それは、<strong>「<InlineMath math="n \times n" /> 正方行列 <InlineMath math="A" /> が <InlineMath math="n" /> 個の相異なる固有値を持つならば、<InlineMath math="A" /> は必ず対角化できる」</strong>という事実です。
-                </p>
-                <p>
-                    なぜなら、相異なる <InlineMath math="n" /> 個の固有値に対応して <InlineMath math="n" /> 個の固有ベクトルを一つずつ選べば、この定理によってそれら <InlineMath math="n" /> 個のベルトルは必ず「線形独立」になります。
-                    <InlineMath math="n" /> 次元空間において <InlineMath math="n" /> 個の線形独立なベクトルは「空間全体の基底」になるため、固有ベクトルを基底として採用する（対角化する）ことができるからです。<br />
-                    （対角化の詳細な条件と手法については Chapter 6 で学びます）
-                </p>
+            <p className="leading-relaxed">
+                異なる固有値に属する固有ベクトルが独立であることを、具体例で確かめます。
+            </p>
+
+
+            <ContentBox type="example" title="Example 5.5-1 （異なる固有値の固有ベクトル）">
+                <p>Example 5.4-2 の固有ベクトル <InlineMath math="(1,-1)^T" />（固有値 <InlineMath math="2" />）と <InlineMath math="(2,1)^T" />（固有値 <InlineMath math="5" />）を並べた行列式は <InlineMath math="1\cdot 1-(-1)\cdot 2=3\neq 0" /> であるから、この2つは線形独立である。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.5-2 （固有値が同じ場合）">
+                <p>Theorem 5.5-1 は固有値が相異なることを仮定している。<InlineMath math="A=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> の固有値 <InlineMath math="2" /> に属する固有ベクトル <InlineMath math="(1,0)^T" /> と <InlineMath math="(2,0)^T" /> は、<InlineMath math="(2,0)^T=2(1,0)^T" /> であるから線形従属である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">系：固有ベクトルからなる基底</h2>
+
+            <ContentBox type="corollary" title="Corollary 5.5-1 （固有ベクトルからなる基底）">
+                <p><InlineMath math="n\times n" /> 行列が <InlineMath math="n" /> 個の相異なる固有値をもつなら、対応する固有ベクトルは <InlineMath math="K^n" /> の基底をなす。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 5.5-1 から、固有値がすべて異なれば、固有ベクトルだけで基底が作れることが従います。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 5.5-1 により <InlineMath math="n" /> 個の固有ベクトルは線形独立である。<InlineMath math="n" /> 次元空間における <InlineMath math="n" /> 個の線形独立なベクトルは基底であるから（Proposition 2.4-2）、主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この系を、三角行列の場合に具体的に確認します。
+            </p>
+
+
+            <ContentBox type="example" title="Example 5.5-3 （三角行列の固有ベクトル基底）">
+                <p><InlineMath math="A=\begin{pmatrix}1&1&0\\0&2&1\\0&0&3\end{pmatrix}" /> は上三角行列であるから、固有値は対角成分 <InlineMath math="1,2,3" /> で相異なる。固有ベクトルは <InlineMath math="\lambda=1" /> に対し <InlineMath math="(1,0,0)^T" />、<InlineMath math="\lambda=2" /> に対し <InlineMath math="(1,1,0)^T" />、<InlineMath math="\lambda=3" /> に対し <InlineMath math="(1,2,2)^T" /> であり、これらを並べた行列の行列式は <InlineMath math="1\cdot 1\cdot 2=2\neq 0" /> である。したがって Corollary 5.5-1 のとおり <InlineMath math="\mathbb{R}^3" /> の基底をなす。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                定理の意味を、イメージの面から補足します。
+            </p>
+
+
+
+            <ContentBox type="remark" title="異なる固有値の方向は混ざらない">
+                <p>Theorem 5.5-1 は、異なる固有値に属する固有ベクトルは互いに他の線形結合で表せない、という主張です。固有ベクトルは行列が向きを変えずに伸縮するだけの方向ですから、固有値が異なれば伸縮の仕方も異なり、方向が混ざり合うことはないと理解できます。この事実は、Chapter 6 で行列が対角化できるかどうかを判定するときの土台になります。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>異なる固有値に属する固有ベクトル同士は、互いに<strong>線形独立（一次独立）</strong>の関係にある（Theorem 5.5-1）。</li>
                     <li>したがって、行列が複数の異なる固有値を持つほど、それに対応する独立な（固有空間の）ベクトルを多数確保できることになる。</li>
                     <li>この定理は、次章で学ぶ「行列の対角化可能性」を保証するための最も強力な根拠の一つとなる。</li>
+                    <li><InlineMath math="n" /> 個の相異なる固有値をもつ行列では、固有ベクトルが <InlineMath math="K^n" /> の基底をなす（Corollary 5.5-1）。</li>
                 </ul>
             </ContentBox>
         </section>

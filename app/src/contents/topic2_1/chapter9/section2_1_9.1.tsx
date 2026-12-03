@@ -7,7 +7,7 @@ export default function OrthonormalSystems() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 前章で内積と直交性を定義したことで、ベクトル空間における最も「扱いやすい」理想的な基底の形を定義できるようになりました。<br />
-                高校数学の平面ベクトルで「<InlineMath math="x" /> 軸方向の単位ベクトル <InlineMath math="\boldsymbol{e}_1" />」と「<InlineMath math="y" /> 軸方向の単位ベクトル <InlineMath math="\boldsymbol{e}_2" />」が最も計算しやすかったように、互いに直交していて、さらに長さが <InlineMath math="1" /> であるベクトルたちを基底として採用できれば、内積や斜影の計算が劇的にシンプルになります。
+                高校数学の平面ベクトルで「<InlineMath math="x" /> 軸方向の単位ベクトル <InlineMath math="\boldsymbol{e}_1" />」と「<InlineMath math="y" /> 軸方向の単位ベクトル <InlineMath math="\boldsymbol{e}_2" />」が最も計算しやすかったように、互いに直交していて、さらに長さが <InlineMath math="1" /> であるベクトルたちを基底として採用できれば、内積や射影の計算が劇的にシンプルになります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -21,19 +21,31 @@ export default function OrthonormalSystems() {
 
             <ContentBox type="definition" title="Definition 9.1-1 （正規直交系 / Orthonormal System・正規直交基底 / Orthonormal Basis）">
                 <p>
-                    内積空間 <InlineMath math="V" /> 内のベクトルの集合 <InlineMath math="S = \{ \boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_k \}" /> が以下の2つの条件を満たすとき、<InlineMath math="S" /> を<strong>正規直交系（Orthonormal System: ONS）</strong>と呼ぶ。
+                    内積空間 <InlineMath math="V" /> 内のベクトルの集合 <InlineMath math="S = \{ \boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_k \}" /> が以下の2つの条件を満たすとき、<InlineMath math="S" /> を<b>正規直交系（Orthonormal System: ONS）</b>と呼ぶ。
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
-                    <li><strong>正規性（Normality）：</strong> すべてのベクトルが単位ベクトルである。（<InlineMath math="\| \boldsymbol{u}_i \| = 1" />）</li>
-                    <li><strong>直交性（Orthogonality）：</strong> 異なるベクトル同士は互いに直交する。（<InlineMath math="\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = 0 \quad (i \neq j)" />）</li>
+                    <li><b>正規性（Normality）：</b> すべてのベクトルが単位ベクトルである。（<InlineMath math="\| \boldsymbol{u}_i \| = 1" />）</li>
+                    <li><b>直交性（Orthogonality）：</b> 異なるベクトル同士は互いに直交する。（<InlineMath math="\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = 0 \quad (i \neq j)" />）</li>
                 </ol>
                 <p>
                     これを「クロネッカーのデルタ <InlineMath math="\delta_{ij}" />」を用いて一つの式でシンプルに表すことができる。
                 </p>
                 <BlockMath math="\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = \delta_{ij} = \begin{cases} 1 & (i = j) \\ 0 & (i \neq j) \end{cases}" />
                 <p className="mt-4">
-                    さらに、正規直交系 <InlineMath math="S" /> が空間 <InlineMath math="V" /> 全体の基底となっている（<InlineMath math="V" /> を張る）とき、<InlineMath math="S" /> を <InlineMath math="V" /> の<strong>正規直交基底（Orthonormal Basis: ONB）</strong>と呼ぶ。
+                    さらに、正規直交系 <InlineMath math="S" /> が空間 <InlineMath math="V" /> 全体の基底となっている（<InlineMath math="V" /> を張る）とき、<InlineMath math="S" /> を <InlineMath math="V" /> の<b>正規直交基底（Orthonormal Basis: ONB）</b>と呼ぶ。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.1-1 （回転した正規直交基底）">
+                <p><InlineMath math="\mathbb{R}^2" /> の <InlineMath math="\boldsymbol{u}_1=(\sqrt{3}/2,\,1/2)" />、<InlineMath math="\boldsymbol{u}_2=(-1/2,\,\sqrt{3}/2)" /> は、<InlineMath math="\|\boldsymbol{u}_1\|^2=\frac{3}{4}+\frac{1}{4}=1" />、<InlineMath math="\|\boldsymbol{u}_2\|^2=\frac{1}{4}+\frac{3}{4}=1" /> であり、<InlineMath math="\langle\boldsymbol{u}_1,\boldsymbol{u}_2\rangle=-\frac{\sqrt{3}}{4}+\frac{\sqrt{3}}{4}=0" /> を満たす。標準基底を <InlineMath math="30^\circ" /> 回転した正規直交基底である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.1-2 （関数空間の正規直交系）">
+                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\int_{-\pi}^{\pi}fg\,dx" /> について、<InlineMath math="\|\sin x\|^2=\int_{-\pi}^{\pi}\sin^2x\,dx=\pi" />、<InlineMath math="\|\cos x\|^2=\pi" />、<InlineMath math="\langle\sin x,\cos x\rangle=\int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> である。したがって <InlineMath math="\{\sin x/\sqrt{\pi},\,\cos x/\sqrt{\pi}\}" /> は正規直交系である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.1-3 （直交だが正規でない例）">
+                <p><InlineMath math="\mathbb{R}^2" /> の <InlineMath math="(1,1)" /> と <InlineMath math="(1,-1)" /> は内積が <InlineMath math="1-1=0" /> で直交するが、ノルムは <InlineMath math="\sqrt{2}" /> であり正規ではない。それぞれを <InlineMath math="\sqrt{2}" /> で割ると正規直交基底 <InlineMath math="\{(1,1)/\sqrt{2},\,(1,-1)/\sqrt{2}\}" /> が得られる。</p>
             </ContentBox>
 
 
@@ -45,11 +57,16 @@ export default function OrthonormalSystems() {
                 「基底」と名乗るためには線形独立であることが必要ですが、実は正規直交系であれば「自ずと線形独立になる」という強力な性質があります。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 9.1-1 （正規直交系は常に線形独立）">
+            <ContentBox type="proposition" title="Proposition 9.1-1 （正規直交系は常に線形独立）">
                 <p>
                     内積空間 <InlineMath math="V" /> における任意の正規直交系 <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_k \}" /> は、必ず<strong>線形独立（一次独立）</strong>である。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                内積を使うと、線形独立性が簡単に示せます。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -78,11 +95,11 @@ export default function OrthonormalSystems() {
 
 
             <p className="mt-8">
-                正規直交基底の最大のメリットは、<strong>「あるベクトルが各基底方向にどれだけの成分（座標）を持っているか」を、内積を1回計算するだけで完璧に抽出できる</strong>という点にあります。<br />
+                正規直交基底の最大のメリットは、<strong>「あるベクトルが各基底方向にどれだけの成分（座標）を持っているか」を、内積を1回計算するだけで求められる</strong>という点にあります。<br />
                 連立方程式を解く必要は一切ありません。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 9.1-2 （フーリエ係数による座標表示）">
+            <ContentBox type="proposition" title="Proposition 9.1-2 （フーリエ係数による座標表示）">
                 <p>
                     有限次元内積空間 <InlineMath math="V" /> の正規直交基底 <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_n \}" /> が与えられたとする。<br />
                     このとき、任意のベクトル <InlineMath math="\boldsymbol{v} \in V" /> は、この基底の線形結合として次のように一意に展開できる。
@@ -92,6 +109,11 @@ export default function OrthonormalSystems() {
                     各基底に対する係数 <InlineMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" /> を、基底 <InlineMath math="\{ \boldsymbol{u}_i \}" /> に対する <InlineMath math="\boldsymbol{v}" /> の<strong>フーリエ係数（Fourier Coefficient）</strong>と呼び、この展開を一般化されたフーリエ展開と解釈することができる。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                任意のベクトルを基底で展開し、各係数を内積で取り出します。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -115,6 +137,50 @@ export default function OrthonormalSystems() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                具体的な正規直交基底で、座標を計算してみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 9.1-4 （座標の計算）">
+                <p><InlineMath math="\boldsymbol{u}_1=(1,1)/\sqrt{2}" />、<InlineMath math="\boldsymbol{u}_2=(1,-1)/\sqrt{2}" /> に関する <InlineMath math="\boldsymbol{v}=(3,1)" /> の座標は、<InlineMath math="\langle\boldsymbol{v},\boldsymbol{u}_1\rangle=\frac{4}{\sqrt{2}}=2\sqrt{2}" />、<InlineMath math="\langle\boldsymbol{v},\boldsymbol{u}_2\rangle=\frac{2}{\sqrt{2}}=\sqrt{2}" /> である。確認として <InlineMath math="2\sqrt{2}\,\boldsymbol{u}_1+\sqrt{2}\,\boldsymbol{u}_2=(2,2)+(1,-1)=(3,1)=\boldsymbol{v}" /> となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                座標の2乗和が元のベクトルのノルムの2乗に一致することを、次の等式にまとめます。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 9.1-3 （パーセヴァルの等式）">
+                <p>正規直交基底 <InlineMath math="\{\boldsymbol{u}_i\}" /> に対し、<InlineMath math="\|\boldsymbol{v}\|^2=\sum_i|\langle\boldsymbol{v},\boldsymbol{u}_i\rangle|^2" /> が成り立つ。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                座標展開をノルムに代入して示します。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>Proposition 9.1-2 より <InlineMath math="\boldsymbol{v}=\sum c_i\boldsymbol{u}_i" />（<InlineMath math="c_i=\langle\boldsymbol{v},\boldsymbol{u}_i\rangle" />）である。<InlineMath math="\|\boldsymbol{v}\|^2=\langle\boldsymbol{v},\boldsymbol{v}\rangle=\sum_{i,j}c_i\overline{c_j}\langle\boldsymbol{u}_i,\boldsymbol{u}_j\rangle" /> であり、直交性から <InlineMath math="i\neq j" /> の項は零、<InlineMath math="i=j" /> の項は <InlineMath math="|c_i|^2" /> となるので、<InlineMath math="\|\boldsymbol{v}\|^2=\sum|c_i|^2" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                等式を具体例で確かめましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 9.1-5 （パーセヴァルの確認）">
+                <p>Example 9.1-4 では <InlineMath math="\|\boldsymbol{v}\|^2=9+1=10" /> であり、<InlineMath math="(2\sqrt{2})^2+(\sqrt{2})^2=8+2=10" /> と一致する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                座標の公式を、射影の言葉で読み直しておきます。
+            </p>
+
 
             <ContentBox type="remark" title="直交射影との関係">
                 <p>

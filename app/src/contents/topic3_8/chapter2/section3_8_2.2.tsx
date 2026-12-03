@@ -2,137 +2,148 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function CyclicGroups() {
+export default function BurnsidesLemma() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群の中で最も単純かつ重要な構造の一つが、たった一つの元を繰り返し演算することで得られる「巡回群」です。
-                本節では、巡回群の定義とその分類、および生成元が持つ性質について詳しく学びます。
+            <p>
+                前節で導入した不動点集合の大きさを利用すると、「ある集合を群の作用で分類したときに、いくつの本質的に異なるグループ（軌道）ができるか」を計算することができます。これが<b>バーンサイドの補題（Burnside's Lemma）</b>、またはコーシー・フロベニウスの補題と呼ばれる定理です。この定理は、対称性を考慮した数え上げ問題において非常に強力な道具となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">巡回群の定義と分類</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">バーンサイドの補題の証明</h2>
 
-            <p className="leading-relaxed">
-                まず、一つの元から「生成される」という概念を厳密に定義します。
+            <p>
+                バーンサイドの補題は、軌道の総数が「各群要素の不動点集合の大きさの平均」に等しいという、非常に美しい関係式を主張します。
             </p>
 
-            <ContentBox type="definition" title="Definition 2.2-1 (生成された部分群)">
+            <ContentBox type="theorem" title="Theorem 2.2-1 (バーンサイドの補題)">
                 <p>
-                    群 <InlineMath math="G" /> の元 <InlineMath math="a" /> に対し、<InlineMath math="a" /> の整数べき全体の集合
-                    <BlockMath math="\langle a \rangle = \{ a^n \mid n \in \mathbb{Z} \}" />
-                    を <InlineMath math="a" /> により<b>生成された部分群</b>という。これは <InlineMath math="a" /> を含む <InlineMath math="G" /> の最小の部分群である。
+                    有限群 <InlineMath math="G" /> が有限集合 <InlineMath math="X" /> に作用しているとする。この作用による <InlineMath math="X" /> の軌道の総数（個数）を <InlineMath math="k" /> とすると、次が成り立つ。
                 </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この部分群が群全体と一致する場合、その群は非常に規則正しい構造を持つことになります。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.2-2 (巡回群)">
+                <BlockMath math="k = \frac{1}{|G|} \sum_{g \in G} |X^g|" />
                 <p>
-                    群 <InlineMath math="G" /> が、ある元 <InlineMath math="a \in G" /> を用いて <InlineMath math="G = \langle a \rangle" /> と表されるとき、
-                    <InlineMath math="G" /> を<b>巡回群 (Cyclic group)</b>といい、<InlineMath math="a" /> をその<b>生成元</b>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                巡回群は、そのサイズにかかわらず、本質的には数（整数）の足し算と同じ構造しか持ち得ないことが証明されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 2.2-1 (巡回群の分類)">
-                <p>
-                    任意の巡回群は、無限巡回群 <InlineMath math="\mathbb{Z}" /> または有限巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" />（<InlineMath math="n \geq 1" />）のいずれかに同型である。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p className="text-sm mb-4 italic text-slate-600 dark:text-slate-400 leading-relaxed">
-                    ※ 本証明では「準同型」「同型」という用語を使用しますが、これらは後に Chapter 5 および Chapter 6 で詳しく定義・解説します。現時点では「構造が同じであることを示すための対応関係」として捉え、証明の細部（well-defined性など）は概念の雰囲気を掴む程度で構いません。
-                </p>
-                <p>
-                    <InlineMath math="G = \langle a \rangle" /> とし、写像 <InlineMath math="\phi: \mathbb{Z} \to G" /> を <InlineMath math="\phi(k) = a^k" /> で定める。指数法則より、これは「準同型写像（演算の構造を保つ写像）」である。
-                    <InlineMath math="\mathbb{Z}" /> の部分群はすべて <InlineMath math="n\mathbb{Z}" />（<InlineMath math="n \geq 0" />）の形であるから、核 <InlineMath math="\ker \phi = \{ k \in \mathbb{Z} \mid a^k = e \}" /> について、以下の 2 つのケースを考える。
-                </p>
-                <ul className="list-decimal list-inside space-y-4 mt-4">
-                    <li>
-                        <b>ケース1：<InlineMath math="\ker \phi = \{0\}" /> のとき</b><br />
-                        このとき、<InlineMath math="\phi(k) = \phi(m) \implies a^{k-m} = e \implies k-m = 0" /> より、<InlineMath math="\phi" /> は単射である。
-                        生成元の定義より <InlineMath math="\phi" /> は全射でもあるため、<InlineMath math="\phi" /> は同型写像となり、<InlineMath math="G \cong \mathbb{Z}" /> が成り立つ。
-                    </li>
-                    <li>
-                        <b>ケース2：<InlineMath math="\ker \phi = n\mathbb{Z}" />（<InlineMath math="n > 0" />）のとき</b><br />
-                        <InlineMath math="n" /> は <InlineMath math="a^n = e" /> となる最小の正整数である。写像 <InlineMath math="\bar{\phi}: \mathbb{Z}/n\mathbb{Z} \to G" /> を <InlineMath math="\bar{\phi}([k]) = a^k" /> で定める。
-                        <ul className="list-disc list-inside ml-6 mt-2 space-y-1 text-sm">
-                            <li><b>well-defined性</b>：<InlineMath math="k \equiv m \pmod n \implies k-m = nq \implies a^{k-m} = (a^n)^q = e" /> より、代表元の取り方によらず値が定まる。</li>
-                            <li><b>単射性</b>：<InlineMath math="a^k = a^m \implies a^{k-m} = e \implies k-m \in n\mathbb{Z} \implies [k] = [m]" /> より成り立つ。</li>
-                            <li><b>全射性</b>：<InlineMath math="G = \langle a \rangle" /> より明らかである。</li>
-                        </ul>
-                        したがって、<InlineMath math="\bar{\phi}" /> は同型写像となり、<InlineMath math="G \cong \mathbb{Z}/n\mathbb{Z}" /> が成り立つ。
-                    </li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                具体例を通して、生成元がどのように群を形作っているか確認しましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.2-1 (巡回群の例)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>無限巡回群</b>：<InlineMath math="(\mathbb{Z}, +)" /> は <InlineMath math="1" /> を生成元とする巡回群である。すなわち <InlineMath math="\mathbb{Z} = \langle 1 \rangle" />。注意として <InlineMath math="-1" /> も生成元である。
-                    </li>
-                    <li>
-                        <b>有限巡回群</b>：<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> は <InlineMath math="\bar{1}" /> を生成元とする巡回群である。
-                    </li>
-                    <li>
-                        <b>部分群としての巡回群</b>：<InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> において、<InlineMath math="\bar{2}" /> で生成される部分群は <InlineMath math="\langle \bar{2} \rangle = \{\bar{0}, \bar{2}, \bar{4}\}" /> であり、これは位数 3 の巡回群をなす。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">巡回群の生成元</h2>
-
-            <p className="leading-relaxed">
-                有限巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> において、どの元が生成元になれるかは、その数と <InlineMath math="n" /> との関係によって決まります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.2-2 (ℤ/nℤ の生成元)">
-                <p>
-                    剰余群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の元 <InlineMath math="\bar{k}" /> が生成元となるための必要十分条件は、その代表元 <InlineMath math="k" /> と <InlineMath math="n" /> が互いに素（<InlineMath math="\gcd(k, n) = 1" />）であることである。
-                    したがって、生成元の個数はオイラー関数 <InlineMath math="\phi(n)" /> に等しい。
+                    すなわち、軌道の個数は各元 <InlineMath math="g" /> が固定する要素の数 <InlineMath math="|X^g|" /> の平均値に等しい。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="\langle \bar{k} \rangle = \mathbb{Z}/n\mathbb{Z}" /> であることは、次の条件が順に成り立つことと同値である：
+                    集合 <InlineMath math="S = \{(g, x) \in G \times X \mid g \cdot x = x\}" /> の要素数を 2 つの異なる方法で数え上げる。
                 </p>
-                <ol className="list-decimal list-inside space-y-3 mt-4">
-                    <li>ある整数 <InlineMath math="x" /> が存在して <InlineMath math="x \bar{k} = \bar{1}" /> となる。</li>
-                    <li>合同式 <InlineMath math="kx \equiv 1 \pmod n" /> が整数解を持つ。</li>
-                    <li>一次不定方程式 <InlineMath math="kx + ny = 1" /> が整数解を持つ。</li>
-                </ol>
-                <p className="mt-4">
-                    整数論の結果（ベズーの等式）より、この方程式が解を持つための必要十分条件は <InlineMath math="\gcd(k, n) = 1" /> である。
+                <p>
+                    <b>方法 1：群の要素 <InlineMath math="g" /> を先に固定して数える</b><br />
+                    ある <InlineMath math="g \in G" /> を固定したとき、<InlineMath math="g \cdot x = x" /> を満たす <InlineMath math="x" /> の個数は、定義により <InlineMath math="|X^g|" /> である。したがって、全ペアの数は
                 </p>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-2">
+                <BlockMath math="|S| = \sum_{g \in G} |X^g|" />
+                <p>
+                    となる。
+                </p>
+                <p>
+                    <b>方法 2：集合の要素 <InlineMath math="x" /> を先に固定して数える</b><br />
+                    ある <InlineMath math="x \in X" /> を固定したとき、<InlineMath math="g \cdot x = x" /> を満たす <InlineMath math="g" /> の個数は、固定部分群 <InlineMath math="G_x" /> の要素数 <InlineMath math="|G_x|" /> である。したがって、
+                </p>
+                <BlockMath math="|S| = \sum_{x \in X} |G_x|" />
+                <p>
+                    となる。ここで、Chapter 8 で証明した軌道・固定群定理より <InlineMath math="|G_x| = \frac{|G|}{|G \cdot x|}" /> であることを用いて代入すると、
+                </p>
+                <BlockMath math="|S| = \sum_{x \in X} \frac{|G|}{|G \cdot x|} = |G| \sum_{x \in X} \frac{1}{|G \cdot x|}" />
+                <p>
+                    となる。<InlineMath math="X" /> を互いに素な軌道 <InlineMath math="\mathcal{O}_1, \mathcal{O}_2, \ldots, \mathcal{O}_k" /> に分割（軌道分解）し、和を軌道ごとに整理する。
+                </p>
+                <BlockMath math="\sum_{x \in X} \frac{1}{|G \cdot x|} = \sum_{i=1}^k \left( \sum_{x \in \mathcal{O}_i} \frac{1}{|\mathcal{O}_i|} \right)" />
+                <p>
+                    軌道 <InlineMath math="\mathcal{O}_i" /> にはちょうど <InlineMath math="|\mathcal{O}_i|" /> 個の要素が含まれているため、内側の和は <InlineMath math="|\mathcal{O}_i| \times \frac{1}{|\mathcal{O}_i|} = 1" /> となる。したがって、
+                </p>
+                <BlockMath math="\sum_{i=1}^k 1 = k" />
+                <p>
+                    となり、<InlineMath math="|S| = |G| \cdot k" /> を得る。
+                </p>
+                <p>
+                    2 つの方法で数えた <InlineMath math="|S|" /> を等置して、
+                </p>
+                <BlockMath math="k \cdot |G| = \sum_{g \in G} |X^g| \implies k = \frac{1}{|G|} \sum_{g \in G} |X^g|" />
+                <p>
+                    が示された。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            {/* まとめ */}
+            <p>
+                この定理は、「<InlineMath math="g \cdot x = x" />」という条件を、<InlineMath math="g" /> の視点（不動点集合）と <InlineMath math="x" /> の視点（固定部分群）の両方から二重に数え上げる（Double Counting）ことによって証明されます。
+            </p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本的な数え上げへの応用</h2>
+
+            <p>
+                バーンサイドの補題を使って、対称性を考慮した塗り分け問題（彩色問題）を解いてみましょう。「回転して同じになるものは同じ塗り方とみなす」という条件は、まさに「軌道を1つのパターンとして数える」ことに対応します。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-1 (正方形頂点の 2 彩色：回転のみを同一視)">
+                <p>
+                    正方形の 4 つの頂点を白か黒の 2 色で塗る方法を考える。ただし、<b>回転して一致する塗り方は同じもの</b>とみなす。
+                </p>
+                <p>
+                    作用を受ける集合 <InlineMath math="X" /> は、「頂点の色の塗り方すべて」である。頂点が 4 つで色が 2 色なので、要素の総数は <InlineMath math="|X| = 2^4 = 16" /> 個である。<br />
+                    作用する群 <InlineMath math="G" /> は、回転のみからなる巡回群 <InlineMath math="\langle r \rangle \cong \mathbb{Z}/4\mathbb{Z}" />（位数 4）である。
+                </p>
+                <p>
+                    各要素の不動点集合の大きさ <InlineMath math="|X^g|" /> を計算する。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="g = e" />（0 度回転）：すべての塗り方 16 通りが固定される。<InlineMath math="|X^e| = 16" />。</li>
+                    <li><InlineMath math="g = r, r^3" />（90, 270 度回転）：90 度回して同じ塗り方になるためには、すべての頂点が同じ色でなければならない。したがって「すべて白」か「すべて黒」の 2 通りのみ。<InlineMath math="|X^r| = |X^{r^3}| = 2" />。</li>
+                    <li><InlineMath math="g = r^2" />（180 度回転）：180 度回して同じ塗り方になるためには、対角線上の頂点が同じ色でなければならない。対角線のペアは 2 組あり、それぞれ白か黒を選べるので <InlineMath math="2 \times 2 = 4" /> 通り。<InlineMath math="|X^{r^2}| = 4" />。</li>
+                </ul>
+                <p>
+                    バーンサイドの補題より、本質的に異なる塗り方の数（軌道の数）<InlineMath math="k" /> は、
+                </p>
+                <BlockMath math="k = \frac{1}{4} (16 + 2 + 4 + 2) = \frac{24}{4} = 6" />
+                <p>
+                    となり、6 通りであることがわかる。
+                </p>
+            </ContentBox>
+
+            <p>
+                次に、条件に「裏返し（反射）」も加えてみましょう。群の位数が大きくなり、要素が増えます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-2 (正方形頂点の 2 彩色：回転＋反射を同一視)">
+                <p>
+                    同じ正方形の頂点の 2 彩色において、今度は<b>回転または裏返しによって一致する塗り方は同じもの</b>とみなす。作用する群は二面体群 <InlineMath math="G = D_4" />（位数 8）となる。
+                </p>
+                <p>
+                    回転の要素（4個）の不動点数は Example 2.2-1 で求めた通りである。<br />
+                    反射の要素（4個）について <InlineMath math="|X^g|" /> を計算する。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><b>向かい合う辺の中点を結ぶ軸（2本）：</b> 軸で折り返したときに同じ色になるためには、軸に対称な 2 つの頂点が同色でなければならない。対称なペアが 2 組あるため、色の選び方は <InlineMath math="2^2 = 4" /> 通り。これが 2 本の軸それぞれについてあるので、<InlineMath math="|X^g| = 4" />（2つ）。</li>
+                    <li><b>対角線を通る軸（2本）：</b> 軸上の 2 頂点は動かないのでそれぞれ自由に色を選べる（<InlineMath math="2 \times 2 = 4" /> 通り）。残りの 2 頂点は対称な位置にあるため同じ色でなければならない（2 通り）。全体で <InlineMath math="4 \times 2 = 8" /> 通り。これが 2 本の軸それぞれについてあるので、<InlineMath math="|X^g| = 8" />（2つ）。</li>
+                </ul>
+                <p>
+                    バーンサイドの補題より、軌道の数 <InlineMath math="k" /> は、
+                </p>
+                <BlockMath math="k = \frac{1}{8} (16 + 2 + 4 + 2 + 4 + 4 + 8 + 8) = \frac{48}{8} = 6" />
+                <p>
+                    結果として、裏返しを許しても本質的に異なる塗り方の数は 6 通りのままであることがわかる（正方形の 2 彩色においては、回転だけで一致するものは裏返しでも結局一致するため、軌道数が減らない）。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="直感的な数え上げとの比較">
+                <p>
+                    もし正方形の頂点の 2 彩色を「白の数」で分類して手作業で数え上げると、白が 0 個（1通り）、白が 1 個（1通り）、白が 2 個（隣り合うか対角線かの 2 通り）、白が 3 個（1通り）、白が 4 個（1通り）となり、合計 <InlineMath math="1 + 1 + 2 + 1 + 1 = 6" /> 通りであることがすぐにわかります。しかし、対象が立方体や正十二面体など複雑になると、手作業での分類は極めて困難になります。そのような場合にこそ、バーンサイドの補題が真価を発揮します。
+                </p>
+            </ContentBox>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>一つの元 <InlineMath math="a" /> の累乗全体が作る部分群を <InlineMath math="\langle a \rangle" /> と書き、群全体がこれに一致するとき巡回群という。</li>
-                    <li>巡回群はその構造から、無限群なら <InlineMath math="\mathbb{Z}" />、有限群なら <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> に必ず同型となる。</li>
-                    <li><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の生成元の個数は、<InlineMath math="n" /> と互いに素な数の個数（オイラー関数 <InlineMath math="\phi(n)" />）によって決定される。</li>
+                    <li><b>バーンサイドの補題：</b> 軌道の総数は、各群要素の不動点集合の大きさの平均に等しい。<InlineMath math="k = \frac{1}{|G|} \sum_{g \in G} |X^g|" /></li>
+                    <li>証明の鍵は、方程式 <InlineMath math="g \cdot x = x" /> を満たす <InlineMath math="(g, x)" /> のペアを 2 つの異なる方法で数え上げること（Double Counting）である。</li>
+                    <li>「回転して同じになるものは同一視する」という数え上げ問題は、「軌道の個数を求める」ことに帰着され、この定理を用いて機械的に計算できる。</li>
                 </ul>
             </ContentBox>
         </section>

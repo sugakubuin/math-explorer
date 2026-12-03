@@ -31,75 +31,31 @@ export default function IntermediateValueTheorem() {
                 </p>
             </ContentBox>
 
-            <p>
-                この定理は、もし実数が完備でなく、「有理数しか存在しない世界」であった場合は成り立ちません。
-                例えば <InlineMath math="f(x) = x^2 - 2" /> を考えたとき、<InlineMath math="f(1) = -1 < 0" />、<InlineMath math="f(2) = 2 > 0" /> であり、<InlineMath math="\mu = 0" /> となるはずの <InlineMath math="\sqrt{2}" /> が有理数体には存在しないため、グラフが <InlineMath math="y=0" /> をまたいでいるにも関わらず交点が「すり抜けて」しまうからです。
-                したがって、証明には必ず実数の完備性が用いられます。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">証明の構成</h2>
-
-            <p>
-                中間値の定理の証明にはいくつかのアプローチ（上限公理を直接使う方法など）がありますが、ここでは Chapter 2 (§2.3) で扱った<strong>区間縮小法</strong>（二分法とも呼ばれる）を用いた構成的な証明を行います。
-                この方法は、実際に値 <InlineMath math="\mu" /> を取る点 <InlineMath math="c" /> の位置をどんどんと絞り込んでいくもので、計算機アルゴリズムとしても非常に重要です。
-            </p>
-
-            <ContentBox type="remark" title="Remark (区間縮小法を用いた証明の構成)">
-                <p>
-                    便宜上、<InlineMath math="f(a) < \mu < f(b)" /> であると仮定する（逆の場合も同様である）。
-                    以下のようにして閉区間列 <InlineMath math="[a_n, b_n]" /> を構成する。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>初期区間として、<InlineMath math="a_1 = a" />, <InlineMath math="b_1 = b" /> とする。</li>
-                    <li>
-                        区間の中点 <InlineMath math="m = \frac{a_n + b_n}{2}" /> を考える。
-                        <ul className="list-disc list-inside ml-6 space-y-1 mt-1">
-                            <li><InlineMath math="f(m) = \mu" /> であれば、<InlineMath math="c = m" /> として証明は終了。</li>
-                            <li><InlineMath math="f(m) < \mu" /> ならば、右半分を採用し <InlineMath math="a_{n+1} = m" />, <InlineMath math="b_{n+1} = b_n" /> とする。</li>
-                            <li><InlineMath math="f(m) > \mu" /> ならば、左半分を採用し <InlineMath math="a_{n+1} = a_n" />, <InlineMath math="b_{n+1} = m" /> とする。</li>
-                        </ul>
-                    </li>
-                    <li>
-                        これを繰り返すと、常に <InlineMath math="f(a_n) \leq \mu \leq f(b_n)" /> を満たす区間列 <InlineMath math="[a_n, b_n]" /> が得られる。
-                        区間の幅はステップごとに半分になるため、<InlineMath math="b_n - a_n = \frac{b - a}{2^{n-1}} \to 0" /> (<InlineMath math="n \to \infty" />) となる。
-                    </li>
-                </ol>
-            </ContentBox>
-
-            <p>
-                それでは、この区間列に対して完備性の公理と関数の連続性を適用して、証明を完了させましょう。
-            </p>
-
-            <ContentBox type="proof" title="Proof (中間値の定理)">
-                <p>
-                    上記の区間縮小法により構成された閉区間列 <InlineMath math="I_n = [a_n, b_n]" /> は、
-                </p>
-                <BlockMath math="I_1 \supset I_2 \supset \cdots \supset I_n \supset \cdots" />
-                <p>
-                    を満たし、その長さは 0 に収束する。
-                    区間縮小法の原理（Theorem 2.3-2）より、これらの共通部分として唯一つの実数 <InlineMath math="c" /> が存在し、
-                    <InlineMath math="\lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n = c" /> となる。
-                </p>
-                <p className="mt-4">
-                    関数 <InlineMath math="f" /> は <InlineMath math="c" /> においても連続であるから、極限の順序を入れ替えることができ、数列の極限に対する関数値の極限として
-                </p>
-                <BlockMath math="\lim_{n \to \infty} f(a_n) = f(c)" />
-                <BlockMath math="\lim_{n \to \infty} f(b_n) = f(c)" />
-                <p>
-                    が成り立つ。
-                    一方で、構成の仕方から常に <InlineMath math="f(a_n) \leq \mu \leq f(b_n)" /> が成り立つ。
-                    極限をとることで大小関係は保たれるため、
-                </p>
-                <BlockMath math="f(c) \leq \mu \leq f(c)" />
-                <p>
-                    結論として、<InlineMath math="f(c) = \mu" /> となり、条件を満たす実数 <InlineMath math="c" /> の存在が示された。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f(a) < f(b)" /> の場合を示す（<InlineMath math="f(a) > f(b)" /> の場合は、<InlineMath math="-f" /> と <InlineMath math="-\mu" /> に適用すればよい）。<InlineMath math="f(a) < \mu < f(b)" /> とする。区間 <InlineMath math="I_1 = [a_1, b_1] = [a, b]" /> から出発して、<InlineMath math="I_n = [a_n, b_n]" /> が <InlineMath math="f(a_n) < \mu < f(b_n)" /> をみたすように、次のように区間を定める。中点 <InlineMath math="m = (a_n + b_n)/2" /> をとり、<InlineMath math="f(m) = \mu" /> ならば <InlineMath math="c = m" /> として証明を終える。<InlineMath math="f(m) < \mu" /> ならば <InlineMath math="I_{n+1} = [m, b_n]" />、<InlineMath math="f(m) > \mu" /> ならば <InlineMath math="I_{n+1} = [a_n, m]" /> とする。</p>
+                <p className="mt-2">どの段階でも <InlineMath math="f(m) = \mu" /> とならない場合、閉区間の列 <InlineMath math="I_1 \supseteq I_2 \supseteq \cdots" /> が得られ、その幅は <InlineMath math="b_n - a_n = \dfrac{b - a}{2^{n-1}} \to 0" /> である。閉区間縮小法（Theorem 2.3-2）により、<InlineMath math="a_n \to c" />、<InlineMath math="b_n \to c" /> となる <InlineMath math="c \in [a, b]" /> が存在する。<InlineMath math="f" /> は <InlineMath math="c" /> で連続であるから、Proposition 4.1-1 により <InlineMath math="f(a_n) \to f(c)" />、<InlineMath math="f(b_n) \to f(c)" /> となる。<InlineMath math="f(a_n) < \mu < f(b_n)" /> の極限をとると <InlineMath math="f(c) \le \mu \le f(c)" /> となり、<InlineMath math="f(c) = \mu" /> を得る。<InlineMath math="f(a) < \mu < f(b)" /> であるから <InlineMath math="c \neq a, b" />、すなわち <InlineMath math="a < c < b" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-1 (方程式の解の存在と二分法)">
+                <p><InlineMath math="f(x) = x^3 - x - 1" /> は連続で、<InlineMath math="f(1) = -1 < 0 < 5 = f(2)" /> であるから、<InlineMath math="[1, 2]" /> に解が存在する。二分法を実行すると、<InlineMath math="f(1.5) = 0.875 > 0" /> より <InlineMath math="[1, 1.5]" />、<InlineMath math="f(1.25) \approx -0.297 < 0" /> より <InlineMath math="[1.25, 1.5]" />、<InlineMath math="f(1.375) \approx 0.225 > 0" /> より <InlineMath math="[1.25, 1.375]" /> と区間が絞られる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-2 (有理数上では成り立たない例)">
+                <p>有理数の世界で定義された関数 <InlineMath math="f(x) = x^2 - 2" /> を考える。<InlineMath math="f(1) = -1 < 0" />、<InlineMath math="f(2) = 2 > 0" /> であるが、<InlineMath math="f(x) = 0" /> となる有理数 <InlineMath math="x" /> は存在しない（Theorem 1.1-1）。中間値の定理の証明で本質的に用いた閉区間縮小法は、実数の完備性によるものであり、有理数の範囲では成り立たない。</p>
+            </ContentBox>
+
+            <p>
+                中間値の定理の証明で用いた二分法の考え方は、数値計算の基本アルゴリズムにも使われます。
+            </p>
+
+
+            <ContentBox type="remark" title="二分法の誤差評価">
+                <p>連続関数 <InlineMath math="f" /> に対する二分法は、区間を半分にすることを繰り返す手続きです。<InlineMath math="n" /> 回の反復の後、解 <InlineMath math="c" /> は幅 <InlineMath math="\dfrac{b - a}{2^n}" /> の区間に含まれます。したがって、必要な精度 <InlineMath math="\varepsilon" /> を与えると、<InlineMath math="\dfrac{b - a}{2^n} < \varepsilon" /> となる <InlineMath math="n" /> 回の反復で解の近似値が得られます。</p>
+            </ContentBox>
+
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -116,10 +72,10 @@ export default function IntermediateValueTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    奇数次多項式を <InlineMath math="P(x) = a_{2m+1}x^{2m+1} + \cdots + a_1x + a_0 \quad (a_{2m+1} \neq 0)" /> とする。<br />
-                    最高次の係数が <InlineMath math="a_{2m+1} > 0" /> の場合を考える（負の場合は <InlineMath math="-P(x)" /> を考えればよい）。
-                </p>
+                <p>奇数次多項式を</p>
+                <BlockMath math="P(x) = a_{2m+1}x^{2m+1} + \cdots + a_1x + a_0 \quad (a_{2m+1} \neq 0)" />
+                <p className="mt-2">とする。<br />
+                    最高次の係数が <InlineMath math="a_{2m+1} > 0" /> の場合を考える（負の場合は <InlineMath math="-P(x)" /> を考えればよい）。</p>
                 <p className="mt-4">
                     <InlineMath math="x" /> が十分に大きい正の数のとき、最高次数の項 <InlineMath math="a_{2m+1}x^{2m+1}" /> が支配的になるため、<InlineMath math="\lim_{x \to \infty} P(x) = \infty" /> となる。よって、ある大きな実数 <InlineMath math="b > 0" /> に対して <InlineMath math="P(b) > 0" />。<br />
                     逆に、<InlineMath math="x" /> が絶対値の大きな負の数のとき、奇数乗であるため最高次数の項は負となり <InlineMath math="\lim_{x \to -\infty} P(x) = -\infty" /> となる。よって、ある小さな実数 <InlineMath math="a < 0" /> に対して <InlineMath math="P(a) < 0" />。
@@ -131,6 +87,40 @@ export default function IntermediateValueTheorem() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="corollary" title="Corollary 4.3-2 (連続関数による区間の像)">
+                <p>区間 <InlineMath math="I" /> 上の連続関数 <InlineMath math="f" /> による像 <InlineMath math="f(I)" /> は区間である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="y_1 < y_2" /> を <InlineMath math="f(I)" /> の2点とし、<InlineMath math="y_1 = f(x_1)" />、<InlineMath math="y_2 = f(x_2)" /> とする。<InlineMath math="y_1 < \mu < y_2" /> をみたす任意の <InlineMath math="\mu" /> に対して、<InlineMath math="x_1" /> と <InlineMath math="x_2" /> の間の閉区間は <InlineMath math="I" /> に含まれ、そこで中間値の定理を適用すれば <InlineMath math="f(c) = \mu" /> となる <InlineMath math="c" /> が存在する。したがって <InlineMath math="\mu \in f(I)" /> であり、<InlineMath math="f(I)" /> は区間である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="corollary" title="Corollary 4.3-3 (不動点定理)">
+                <p>連続関数 <InlineMath math="f: [a, b] \to [a, b]" /> は不動点、すなわち <InlineMath math="f(x) = x" /> となる <InlineMath math="x \in [a, b]" /> を持つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g(x) = f(x) - x" /> とおく。<InlineMath math="g(a) = f(a) - a \ge 0" />、<InlineMath math="g(b) = f(b) - b \le 0" /> である。<InlineMath math="g(a) = 0" /> または <InlineMath math="g(b) = 0" /> ならば、<InlineMath math="a" /> または <InlineMath math="b" /> が不動点である。そうでなければ <InlineMath math="g(a) > 0 > g(b)" /> であり、中間値の定理により <InlineMath math="g(c) = 0" /> となる <InlineMath math="c \in (a, b)" /> が存在する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-3 (不動点の存在)">
+                <p><InlineMath math="f(x) = \cos x" /> は <InlineMath math="[0, 1]" /> を <InlineMath math="[\cos 1, 1] \subseteq [0, 1]" />（<InlineMath math="\cos 1 \approx 0.540" />）に写す連続関数であるから、不動点定理により <InlineMath math="\cos x = x" /> をみたす <InlineMath math="x \in [0, 1]" /> が存在する。</p>
+            </ContentBox>
+
+            <p>
+                中間値の定理が連結性という位相的な性質に深く関わることを補足しておきます。
+            </p>
+
+            <ContentBox type="remark" title="完備性と連結性">
+                <p>中間値の定理の本質は、連続関数が値を「飛び越えない」ことにあり、これは実数の区間が「つながっている」こと（連結性）に由来します。この考え方は 2-5 位相空間論で、連結空間の概念として一般化されます。</p>
             </ContentBox>
 
             <p>

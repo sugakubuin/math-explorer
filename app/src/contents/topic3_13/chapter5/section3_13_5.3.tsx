@@ -2,29 +2,72 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function TheoremaEgregium() {
+export default function SectionClassificationOfSurfaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに準備したクリストッフェル記号とガウス方程式を組み合わせることで、微分幾何学において最も有名で驚くべき定理の証明が完了します。
+                トーラスやクラインの壺は「閉曲面（境界を持たないコンパクトな 2 次元多様体）」の例ですが、実はすべての閉曲面は幾何学的に完全に分類されており、その基本群も統一的な式で書き下すことができます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの驚異の定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">閉曲面の分類定理</h2>
 
             <p className="leading-relaxed">
-                ガウス曲率は、元々は「空間内での曲面がどちらに曲がっているか」を測る外在的な量（第二基本形式）として定義されました。しかし、実は内在的な量であることをガウスは発見し、自らこれを「驚異の定理」と名付けました。
+                向き付け可能（表と裏の区別ができる）な閉曲面は、直感的には「穴（ハンドル）の数」だけで完全に分類されます。この穴の数を<strong>種数（genus）</strong>と呼びます。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 5.3-1 (ガウスの驚異の定理 / Theorema Egregium)"
+                title="Theorem 5.3-1 (閉曲面の分類定理)"
             >
                 <p>
-                    正則曲面のガウス曲率 <InlineMath math="K" /> は、<strong>第一基本形式の係数 <InlineMath math="E, F, G" /> とその1次および2次の偏微分のみによって完全に表される。</strong>
+                    任意の連結な<strong>向き付け可能閉曲面</strong>は、ある整数 <InlineMath math="g \geq 0" /> を用いて、種数 <InlineMath math="g" /> の曲面 <InlineMath math="\Sigma_g" /> と同相になる。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="\Sigma_0 = S^2" /> （球面：穴 0 個）</li>
+                    <li><InlineMath math="\Sigma_1 = T^2" /> （トーラス：穴 1 個）</li>
+                    <li><InlineMath math="\Sigma_g" /> （<InlineMath math="g \geq 2" />）は、<InlineMath math="g" /> 個のトーラスを繋ぎ合わせたもの（連結和）である。</li>
+                </ul>
+                <p>
+                    （※向き付け不可能な閉曲面の場合は、実射影平面 <InlineMath math="\mathbb{R}P^2" /> をいくつか繋ぎ合わせたものに分類される。）
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof (アイデア)"
+            >
+                <p>
+                    任意の閉曲面は、ある多角形の辺をペアにして貼り合わせることで構成できることが知られている（多角形表示）。
                 </p>
                 <p>
-                    すなわち、ガウス曲率は曲面が空間にどう埋め込まれているかに依存しない<strong>内在的な不変量（intrinsic invariant）</strong>であり、第一基本形式を保存する変換（等長写像）に対して不変である。
+                    この多角形を切り貼りして変形していくことで、必ず「標準形」と呼ばれる形に帰着させることができる。向き付け可能な場合は、<InlineMath math="4g" /> 角形の辺をペアにして貼り合わせる形になる。また、オイラー標数 <InlineMath math="\chi(\Sigma_g) = 2 - 2g" /> が位相不変量となるため、異なる種数の曲面が同相になることはない。この証明の詳細は代数的トポロジー（トピック 4-9）で厳密に扱われる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">種数 g の曲面の基本群</h2>
+
+            <p className="leading-relaxed">
+                上記の「多角形の貼り合わせ」という構成は、まさに CW 複体そのものです。したがって、ファン・カンペンの定理を用いてその基本群を計算することができます。
+            </p>
+
+            <ContentBox
+                type="theorem"
+                title={<span>Theorem 5.3-2 (種数 <InlineMath math="g" /> 曲面の基本群)</span>}
+            >
+                <p>
+                    種数 <InlineMath math="g \geq 1" /> の向き付け可能閉曲面 <InlineMath math="\Sigma_g" /> の基本群は、次のように表示される。
+                    <BlockMath math="\pi_1(\Sigma_g) = \langle a_1, b_1, \ldots, a_g, b_g \mid [a_1, b_1][a_2, b_2] \cdots [a_g, b_g] = e \rangle" />
+                </p>
+                <p>
+                    ここで、<InlineMath math="[a, b] = aba^{-1}b^{-1}" /> は <InlineMath math="a" /> と <InlineMath math="b" /> の<strong>交換子（commutator）</strong>である。
+                </p>
+                <p>
+                    特に <InlineMath math="g = 1" /> のときは <InlineMath math="\langle a_1, b_1 \mid a_1 b_1 a_1^{-1} b_1^{-1} = e \rangle" /> となり、トーラスの基本群 <InlineMath math="\mathbb{Z} \times \mathbb{Z}" /> と一致する。
                 </p>
             </ContentBox>
 
@@ -33,88 +76,42 @@ export default function TheoremaEgregium() {
                 title="Proof"
             >
                 <p>
-                    ガウス曲率の定義は、主曲率の積から得られた次の式であった。
-                    <BlockMath math="K = \frac{eg - f^2}{EG - F^2}" />
+                    <InlineMath math="\Sigma_g" /> の標準的な CW 複体構造は、1つの <InlineMath math="4g" /> 角形（2-セル）の辺を次のような順序で 1-骨格に接着して得られる。
+                    <BlockMath math="\begin{aligned} a_1 \to b_1 \to a_1^{-1} \to b_1^{-1} \to a_2 \to b_2 \to a_2^{-1} \to b_2^{-1} &\to \\ \cdots \to a_g \to b_g \to a_g^{-1} \to &b_g^{-1} \end{aligned}" />
                 </p>
                 <p>
-                    一方、前節で導いたガウス方程式（Theorem 5.2-1）によれば、分子の <InlineMath math="eg - f^2" /> はクリストッフェル記号 <InlineMath math="\Gamma^k_{ij}" /> とその微分を用いて書かれるリーマン曲率成分 <InlineMath math="R_{1212}" /> に等しい。
-                    <BlockMath math="eg - f^2 = R_{1212}" />
+                    すべての頂点は 1つの 0-セル <InlineMath math="e^0" /> に同一視されるため、1-骨格は <InlineMath math="2g" /> 個のループ（生成元 <InlineMath math="a_1, b_1, \ldots, a_g, b_g" />）が 1 点で交わる花束のような空間（ブーケ空間）となる。
                 </p>
                 <p>
-                    さらに前々節の Proposition 5.1-1 により、すべてのクリストッフェル記号 <InlineMath math="\Gamma^k_{ij}" /> は第一基本形式の係数 <InlineMath math="E, F, G" /> とその1次偏微分のみで表されることが証明されている。
-                </p>
-                <p>
-                    したがって、これらを代入すれば、
-                    <BlockMath math="K = \frac{R_{1212}}{EG - F^2}" />
-                    となり、右辺には空間の法ベクトル <InlineMath math="\mathbf{N}" /> などの外的な情報は一切現れず、<InlineMath math="E, F, G" /> とその微分だけでガウス曲率 <InlineMath math="K" /> が計算できることが示された。
+                    ここに 2-セルを接着すると、その境界が定める関係式はまさに交換子の積 <InlineMath math="[a_1, b_1][a_2, b_2]\cdots[a_g, b_g] = e" /> となる。ファン・カンペンの定理より、これが基本群の唯一の関係式である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この定理は、「曲面上の住人」が自分の世界から一歩も外に出ることなく、巻き尺（第一基本形式）だけを使って長さを測ることで、自分の住んでいる世界が曲がっているかどうか（ガウス曲率）を計算できることを意味しています。
-            </p>
-
             <ContentBox
                 type="example"
-                title="Example 5.3-1 (球面と平面の非等長性の再確認)"
+                title="Example 5.3-1 (種数 2 の曲面とホモロジーの先取り)"
             >
                 <p>
-                    半径 <InlineMath math="r" /> の球面は <InlineMath math="K = 1/r^2 \neq 0" /> であり、平面は <InlineMath math="K = 0" /> である。
+                    種数 2（2つ穴の浮き輪）の曲面 <InlineMath math="\Sigma_2" /> の基本群は
+                    <BlockMath math="\pi_1(\Sigma_2) = \langle a_1, b_1, a_2, b_2 \mid a_1 b_1 a_1^{-1} b_1^{-1} a_2 b_2 a_2^{-1} b_2^{-1} = e \rangle" />
+                    という複雑な非可換群である。
                 </p>
                 <p>
-                    驚異の定理によれば、もし球面と平面の間に等長写像が存在するならば、その写像はガウス曲率を保存しなければならない。しかし、<InlineMath math="1/r^2" /> と <InlineMath math="0" /> は異なる値であるため、<strong>球面の一部を伸縮させずに平面に展開することは絶対に不可能</strong>である。
+                    この群がどれくらい「大きい」かを測るために、強引にすべての元が可換であるとしてしまう操作（可換化）を行う。関係式の交換子 <InlineMath math="[a_i, b_i]" /> は可換化するとすべて単位元になって消えてしまうため、関係式が実質的に無くなり、4つの生成元をもつ<strong>自由アーベル群 <InlineMath math="\mathbb{Z}^4" /></strong> が得られる。
                 </p>
                 <p>
-                    地球の地図を描くとき、必ずどこかの面積や角度が歪んでしまうのは、人間の技術が足りないからではなく、この「驚異の定理」が支配する数学的必然である。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">驚異の定理の意義</h2>
-
-            <p className="leading-relaxed">
-                ガウスの驚異の定理は、幾何学の歴史においてパラダイムシフトを引き起こしました。
-            </p>
-
-            <ContentBox
-                type="remark"
-                title="定理の歴史的意義と非ユークリッド幾何"
-            >
-                <p>
-                    1827年にカール・フリードリヒ・ガウスがこの定理を発表したことで、「空間に浮かぶ図形」としてしか捉えられていなかった曲面が、それ自体で独立した「2次元の宇宙（空間）」として研究できることが明らかになりました。
-                </p>
-                <p>
-                    この視点により、ガウス曲率が正の世界（球面幾何）、ゼロの世界（ユークリッド幾何）、負の世界（双曲幾何）という「非ユークリッド幾何学」の存在が明確に位置づけられました。
-                </p>
-                <p>
-                    後にベルンハルト・リーマンはこれを一般の <InlineMath math="n" /> 次元へと拡張し、第一基本形式の一般化である「リーマン計量」から曲率テンソルを定義するリーマン幾何学を創始しました。これがアインシュタインの一般相対性理論（重力とは時空の曲がりである）の数学的言語となったのです。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 5.3-2 (等長変換で変わらない量と変わる量)"
-            >
-                <p>
-                    紙を丸めて円柱を作るとき、これは等長変換である。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>変わらないもの（内的量）：</strong> 弧長、面積、角度、第一基本形式。そして驚異の定理により、ガウス曲率 <InlineMath math="K" />（平面も円柱も <InlineMath math="K=0" /> で変わらない）。</li>
-                    <li><strong>変わるもの（外的量）：</strong> 3次元空間での見え方。第二基本形式、主曲率（平面は <InlineMath math="0, 0" /> だが円柱は <InlineMath math="1/r, 0" />）、平均曲率 <InlineMath math="H" />（平面は <InlineMath math="0" /> だが円柱は <InlineMath math="1/(2r)" />）。</li>
-                </ul>
-                <p>
-                    ガウス曲率が <InlineMath math="\kappa_1 \cdot \kappa_2" /> という形をしているからこそ、一方がゼロのままならもう一方がどう変化しても積はゼロ（保存される）という奇跡的なバランスが成り立っているのである。
+                    この「基本群の可換化」は、実は「1 次元のホモロジー群 <InlineMath math="H_1(X)" />」と一致することが知られている（ポアンカレの定理）。一般の種数 <InlineMath math="g" /> の場合、<InlineMath math="H_1(\Sigma_g) \cong \mathbb{Z}^{2g}" /> となり、<InlineMath math="2g" /> は「曲面上の独立な 1 次元の穴の数（ベッチ数）」を表している。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>ガウスの驚異の定理：</strong> ガウス曲率 <InlineMath math="K" /> は第一基本形式だけで計算できる内在的な量である。</li>
-                    <li>したがって、曲面を曲げたりねじったり（等長変形）しても、ガウス曲率は局所的に不変に保たれる。</li>
-                    <li>この定理は、曲面を外の空間から切り離してそれ自体で研究する「内在的幾何学（リーマン幾何学）」の出発点となった。</li>
+                    <li>向き付け可能閉曲面は、穴の数である「種数 <InlineMath math="g" />」によって <InlineMath math="\Sigma_g" /> に完全に分類される。</li>
+                    <li><InlineMath math="\Sigma_g" /> は <InlineMath math="4g" /> 角形から作られる CW 複体とみなせ、その基本群は <InlineMath math="2g" /> 個の生成元と 1 つの交換子積の関係式をもつ。</li>
+                    <li>基本群を可換化することで得られる <InlineMath math="\mathbb{Z}^{2g}" /> という構造は、より扱いやすい位相不変量である「ホモロジー群」へと繋がっていく。</li>
                 </ul>
             </ContentBox>
         </section>

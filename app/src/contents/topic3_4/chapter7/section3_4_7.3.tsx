@@ -6,7 +6,7 @@ export default function InverseZTransformSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                Z 変換 <InlineMath math="X(z)" /> から元の離散時間信号 <InlineMath math="x_n" /> を復元する操作が <b>逆 Z 変換</b> です。システムの伝達関数からインパルス応答やステップ応答を計算する際に必須となる操作です。
+                z 変換 <InlineMath math="X(z)" /> から元の離散時間信号 <InlineMath math="x_n" /> を復元する操作が <b>逆 z 変換</b> です。システムの伝達関数からインパルス応答やステップ応答を計算する際に必須となる操作です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -33,7 +33,7 @@ export default function InverseZTransformSection() {
                 </p>
                 <BlockMath math="\begin{aligned} \frac{z}{z-a} &= \frac{1}{1 - az^{-1}} \\ &= 1 + az^{-1} + a^2 z^{-2} + \cdots \\ &= \sum_{n=0}^\infty a^n z^{-n} \end{aligned}" />
                 <p>
-                    Z 変換の定義式 <InlineMath math="\sum_{n=0}^\infty x_n z^{-n}" /> と係数比較することで、<InlineMath math="x_n = a^n" /> （<InlineMath math="n \geq 0" />）であることがわかる。
+                    z 変換の定義式 <InlineMath math="\sum_{n=0}^\infty x_n z^{-n}" /> と係数比較することで、<InlineMath math="x_n = a^n" /> （<InlineMath math="n \geq 0" />）であることがわかる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -74,7 +74,7 @@ export default function InverseZTransformSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    Z 変換の定義式を思い出す：
+                    z 変換の定義式を思い出す：
                 </p>
                 <BlockMath math="\begin{aligned} X(z) &= \sum_{n=-\infty}^\infty x_n z^{-n} \\ &= \cdots + x_{-1}z^1 + x_0 + x_1 z^{-1} + x_2 z^{-2} + \cdots \end{aligned}" />
                 <p>
@@ -104,7 +104,7 @@ export default function InverseZTransformSection() {
                 複素解析の強力な道具である留数定理を用いることで、ROC や信号の形状を問わず、統合的に逆変換を計算できます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.3-3 (留数定理による逆 Z 変換)">
+            <ContentBox type="proposition" title="Proposition 7.3-3 (留数定理による逆 z 変換)">
                 <p>
                     離散時間信号 <InlineMath math="x_n" /> は、複素平面上の反転積分（ブロムウィッチ積分に対応）を留数計算することで次のように求められる：
                 </p>
@@ -116,7 +116,7 @@ export default function InverseZTransformSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    Z 変換の定義 <InlineMath math="X(z) = \sum_{k=-\infty}^\infty x_k z^{-k}" /> を積分式に代入する：
+                    z 変換の定義 <InlineMath math="X(z) = \sum_{k=-\infty}^\infty x_k z^{-k}" /> を積分式に代入する：
                 </p>
                 <BlockMath math="\frac{1}{2\pi i} \oint_C X(z) z^{n-1} dz = \frac{1}{2\pi i} \oint_C \left( \sum_{k=-\infty}^\infty x_k z^{-k} \right) z^{n-1} dz" />
                 <p>

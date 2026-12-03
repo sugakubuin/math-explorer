@@ -32,6 +32,11 @@ export default function DefinitionOfUniformContinuity() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.1-1 (一様連続性の証明)">
+                <p><InlineMath math="f(x) = 2x + 1" /> は <InlineMath math="\mathbb{R}" /> 上で一様連続である。<InlineMath math="|f(x) - f(y)| = 2|x - y|" /> であるから、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \varepsilon/2" /> とおけば、<InlineMath math="|x - y| < \delta" /> のとき <InlineMath math="|f(x) - f(y)| < \varepsilon" /> となる。</p>
+                <p className="mt-2"><InlineMath math="f(x) = \sqrt{x}" /> は <InlineMath math="[0, \infty)" /> 上で一様連続である。<InlineMath math="x \ge y \ge 0" /> のとき <InlineMath math="\sqrt{x} \le \sqrt{y} + \sqrt{x - y}" />（両辺を2乗すれば <InlineMath math="x \le x + 2\sqrt{y(x - y)}" /> となり明らか）であるから、<InlineMath math="|\sqrt{x} - \sqrt{y}| \le \sqrt{|x - y|}" /> が成り立つ。したがって <InlineMath math="\delta = \varepsilon^2" /> とおけば、<InlineMath math="|x - y| < \delta" /> のとき <InlineMath math="|\sqrt{x} - \sqrt{y}| < \varepsilon" /> となる。</p>
+            </ContentBox>
+
             <p>
                 この定義と、Chapter 4 で学んだ「<InlineMath math="I" /> 上で連続（各点で連続）」の定義を注意深く比較してみましょう。
             </p>
@@ -65,10 +70,22 @@ export default function DefinitionOfUniformContinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">一様連続でない例</h2>
 
             <p>
-                「連続だけれど一様連続ではない」関数を見ることで、「区間全体で通用する共通の $\delta$ が取れない」という状態がどういうことなのか理解しましょう。
+                「連続だけれど一様連続ではない」関数を見ることで、「区間全体で通用する共通の <InlineMath math="\delta" /> が取れない」という状態がどういうことなのか理解しましょう。
             </p>
 
-            <ContentBox type="example" title="Example 5.1-1 (一様連続でない関数の例)">
+            <ContentBox type="proposition" title="Proposition 5.1-1 (一様連続でないことの数列による判定)">
+                <p>関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で一様連続でないことは、ある <InlineMath math="\varepsilon_0 > 0" /> と <InlineMath math="I" /> 内の数列 <InlineMath math="\{x_n\}, \{y_n\}" /> が存在して、<InlineMath math="|x_n - y_n| \to 0" /> かつ <InlineMath math="|f(x_n) - f(y_n)| \ge \varepsilon_0" />（すべての <InlineMath math="n" />）となることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>一様連続の定義の否定は、「ある <InlineMath math="\varepsilon_0 > 0" /> が存在し、どんな <InlineMath math="\delta > 0" /> に対しても、<InlineMath math="|x - y| < \delta" /> かつ <InlineMath math="|f(x) - f(y)| \ge \varepsilon_0" /> となる <InlineMath math="x, y \in I" /> が存在する」ことである。<InlineMath math="\delta = 1/n" /> に対応する <InlineMath math="x, y" /> を <InlineMath math="x_n, y_n" /> とすれば、<InlineMath math="|x_n - y_n| < 1/n \to 0" /> かつ <InlineMath math="|f(x_n) - f(y_n)| \ge \varepsilon_0" /> となる。</p>
+                <p className="mt-2">逆に、そのような <InlineMath math="\varepsilon_0" /> と数列があるとする。任意の <InlineMath math="\delta > 0" /> に対して、<InlineMath math="|x_n - y_n| < \delta" /> となる <InlineMath math="n" /> が存在し、そのとき <InlineMath math="|f(x_n) - f(y_n)| \ge \varepsilon_0" /> であるから、この <InlineMath math="\varepsilon_0" /> に対しては条件をみたす <InlineMath math="\delta" /> が存在しない。よって <InlineMath math="f" /> は一様連続でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-2 (一様連続でない関数の例)">
                 <p>
                     関数 <InlineMath math="f(x) = x^2" /> は実数全体 <InlineMath math="\mathbb{R}" /> 上で連続であるが、一様連続ではない。
                 </p>
@@ -102,6 +119,14 @@ export default function DefinitionOfUniformContinuity() {
                 もう一つの有名な例として、開区間 <InlineMath math="(0, 1)" /> 上の関数 <InlineMath math="f(x) = \frac{1}{x}" /> があります。これも <InlineMath math="x \to 0" /> 付近で傾きが際限なく急になるため、区間全体で共通の <InlineMath math="\delta" /> を取ることができず、一様連続になりません。
             </p>
 
+            <ContentBox type="example" title={<span>Example 5.1-3 (<InlineMath math="1/x" /> は <InlineMath math="(0, 1)" /> 上で一様連続でない)</span>}>
+                <p><InlineMath math="f(x) = 1/x" /> について、<InlineMath math="n \ge 2" /> に対して <InlineMath math="x_n = 1/n" />、<InlineMath math="y_n = 1/(n + 1)" /> とおくと、<InlineMath math="x_n, y_n \in (0, 1)" /> であり、<InlineMath math="|x_n - y_n| = \dfrac{1}{n(n + 1)} \to 0" /> であるが、<InlineMath math="|f(x_n) - f(y_n)| = |n - (n + 1)| = 1" /> である。Proposition 5.1-1 により、<InlineMath math="f" /> は <InlineMath math="(0, 1)" /> 上で一様連続でない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 5.1-4 (<InlineMath math="\sin(1/x)" /> は <InlineMath math="(0, 1)" /> 上で一様連続でない)</span>}>
+                <p><InlineMath math="f(x) = \sin(1/x)" /> について、<InlineMath math="x_n = \dfrac{1}{2n\pi}" />、<InlineMath math="y_n = \dfrac{1}{2n\pi + \pi/2}" /> とおくと、<InlineMath math="|x_n - y_n| \to 0" /> であるが、<InlineMath math="f(x_n) = 0" />、<InlineMath math="f(y_n) = 1" /> であるから <InlineMath math="|f(x_n) - f(y_n)| = 1" /> である。Proposition 5.1-1 により、<InlineMath math="f" /> は <InlineMath math="(0, 1)" /> 上で一様連続でない。</p>
+            </ContentBox>
+
             <p>
                 このように、定義域が有界でなかったり（<InlineMath math="\mathbb{R}" /> の例）、関数の端の方で発散したりする（<InlineMath math="(0, 1)" /> の例）場合、連続であっても一様連続性は崩れやすくなります。
                 では、どのような条件が揃えば「連続関数は自動的に一様連続である」と言えるのでしょうか。その答えが次節の「ハイネ・カントールの定理」です。
@@ -113,6 +138,7 @@ export default function DefinitionOfUniformContinuity() {
                     <li>一様連続性とは、ある <InlineMath math="\varepsilon" /> に対して、区間内の「どこであっても」共通で通用する <InlineMath math="\delta" /> が取れるという性質である。</li>
                     <li>量化子 <InlineMath math="\forall x" /> と <InlineMath math="\exists \delta" /> の順序が点連続とは異なり、「<InlineMath math="\delta" /> が <InlineMath math="x" /> に依存しない（場所によらない）」ことが核心である。</li>
                     <li><InlineMath math="y = x^2" />（全体）や <InlineMath math="y = 1/x" />（<InlineMath math="(0, 1)" /> 上）のように、傾きが際限なく大きくなる領域を持つ関数は、連続であっても一様連続ではない。</li>
+                    <li>一様連続でないことは、<InlineMath math="|x_n - y_n| \to 0" /> かつ <InlineMath math="|f(x_n) - f(y_n)|" /> が <InlineMath math="0" /> に近づかない数列で示せる (Proposition 5.1-1)。</li>
                 </ul>
             </ContentBox>
         </section>

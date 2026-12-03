@@ -49,6 +49,10 @@ export default function LipschitzContinuity() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.4-2 (リプシッツ連続の例)">
+                <p><InlineMath math="f(x) = |x|" /> は、<InlineMath math="||x| - |y|| \le |x - y|" /> より <InlineMath math="L = 1" /> でリプシッツ連続である。<InlineMath math="f(x) = x^2" /> は、<InlineMath math="[0, M]" /> 上で <InlineMath math="|x^2 - y^2| = (x + y)|x - y| \le 2M|x - y|" /> より <InlineMath math="L = 2M" /> でリプシッツ連続である。一方、<InlineMath math="\mathbb{R}" /> 全体では <InlineMath math="x + y" /> が有界でないため、<InlineMath math="x^2" /> はリプシッツ連続でない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">包含関係</h2>
@@ -66,7 +70,7 @@ export default function LipschitzContinuity() {
                     しかし、逆は一般には成立しない。
                 </p>
             </ContentBox>
-            <ContentBox type="proof" title="Proof (連続性の包含関係)">
+            <ContentBox type="proof" title="Proof">
                 <div className="mt-4 font-semibold">Step 1 (リプシッツ連続 <InlineMath math="\Rightarrow" /> 一様連続):</div>
                 <p className="mt-2">
                     <InlineMath math="f" /> がリプシッツ定数 <InlineMath math="L" /> を持つリプシッツ連続な関数であるとする。<InlineMath math="L = 0" /> の場合は関数は定数関数となり明らかに一様連続であるため、<InlineMath math="L > 0" /> の場合を考える。
@@ -85,13 +89,13 @@ export default function LipschitzContinuity() {
                     関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で一様連続であるとする。
                     定義より、任意の <InlineMath math="\varepsilon > 0" /> に対して、区間全体で共通の <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|x - y| < \delta" /> を満たす任意の <InlineMath math="x, y \in I" /> に対して <InlineMath math="|f(x) - f(y)| < \varepsilon" /> が成り立つ。
                 </p>
-                <p className="mt-2">
-                    区間 <InlineMath math="I" /> 内の任意の点 <InlineMath math="c" /> を固定する。上記の一様連続の式の <InlineMath math="y" /> に <InlineMath math="c" /> を代入すれば、
-                    「<InlineMath math="|x - c| < \delta \implies |f(x) - f(c)| < \varepsilon" />」が得られる。
+                <p className="mt-2">区間 <InlineMath math="I" /> 内の任意の点 <InlineMath math="c" /> を固定する。上記の一様連続の式の <InlineMath math="y" /> に <InlineMath math="c" /> を代入すれば、
+                    「</p>
+                <BlockMath math="|x - c| < \delta \implies |f(x) - f(c)| < \varepsilon" />
+                <p className="mt-2">」が得られる。
                     これはまさに点 <InlineMath math="c" /> における連続性の定義そのものである。<br />
                     （一様連続性のために保証された「どこでも通用する厳しい <InlineMath math="\delta" />」は、点 <InlineMath math="c" /> 専用の <InlineMath math="\delta" /> としても当然機能する。）<br />
-                    したがって、一様連続ならば区間内のすべての各点において連続である。
-                </p>
+                    したがって、一様連続ならば区間内のすべての各点において連続である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -109,7 +113,7 @@ export default function LipschitzContinuity() {
                 Proposition 5.4-1 で「逆は必ずしも成立しない」と述べました。ここでは、「一様連続であるが、リプシッツ連続ではない」関数の代表的な反例を紹介します。
             </p>
 
-            <ContentBox type="example" title="Example 5.4-2 (一様連続だがリプシッツ連続でない関数)">
+            <ContentBox type="example" title="Example 5.4-3 (一様連続だがリプシッツ連続でない関数)">
                 <p>
                     関数 <InlineMath math="f(x) = \sqrt{x}" /> は閉区間 <InlineMath math="[0, 1]" /> 上で一様連続であるが、リプシッツ連続ではない。
                 </p>
@@ -138,15 +142,20 @@ export default function LipschitzContinuity() {
 
             <p>
                 以上の議論により、有界区間における「連続・一様連続・リプシッツ連続」という関数の性質の強弱関係の理論は完結しました。
-                次章 Chapter 6 では、ついに極限理論の集大成の一つである「微分の理論（実解析的アプローチ）」へと歩みを進めます。特にこれまで直感で用いていた関数の傾き・接線の話を厳密な連続性と平均値定理の観点から再構築します。
+                次章 Chapter 6 では、ついに極限理論の集大成の一つである「実解析における微分」へと歩みを進めます。特にこれまで直感で用いていた関数の傾き・接線の話を厳密な連続性と平均値定理の観点から再構築します。
             </p>
 
+
+            <ContentBox type="remark" title="リプシッツ条件と導関数">
+                <p>リプシッツ連続性は、導関数が有界であることと密接に関わっています。実際、微分可能な関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で <InlineMath math="|f'(x)| \le L" /> をみたせば、Chapter 6 で学ぶ平均値の定理から <InlineMath math="|f(x) - f(y)| \le L|x - y|" /> が従い、<InlineMath math="f" /> はリプシッツ連続になります。また、リプシッツ連続性は微分方程式の解の一意性の議論で重要な役割を果たします（2-6 微分方程式I）。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>リプシッツ連続性は「任意の2点間の割線の傾きが常に定数 <InlineMath math="L" /> 以下で抑えられている」ことを要求する、極めて強い条件である。</li>
                     <li>リプシッツ連続ならば一様連続であるが、逆は成立しない（例：原点での <InlineMath math="\sqrt{x}" /> の傾きは発散する）。</li>
                     <li>条件の強さは 「リプシッツ連続 <InlineMath math="\implies" /> 一様連続 <InlineMath math="\implies" /> 連続」の包含関係となる。</li>
+                    <li>連続・一様連続・リプシッツ連続の違いは、<InlineMath math="\sqrt{x}" /> や <InlineMath math="x^2" /> などの具体例で確認できる。</li>
                 </ul>
             </ContentBox>
         </section>

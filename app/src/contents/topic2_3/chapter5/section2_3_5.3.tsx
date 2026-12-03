@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -32,27 +32,25 @@ export default function ExtensionOfUniformlyContinuousFunctions() {
                 この定理の証明の核心は、実数の完備性（コーシー列は収束する）と、一様連続性が「コーシー列をコーシー列に移す」という性質にあります。
             </p>
 
-            <ContentBox type="proof" title="証明の概略 (コーシー列を用いた延長)">
-                <p>
-                    <strong>ステップ1：コーシー列の保存</strong><br />
-                    関数 <InlineMath math="f" /> は <InlineMath math="D" /> 上で一様連続である。任意の <InlineMath math="D" /> 内のコーシー列 <InlineMath math="\{x_n\}" /> をとる。<InlineMath math="f(x_n)" /> がやはりコーシー列になることを示す。
-                    任意の <InlineMath math="\varepsilon > 0" /> に対して、関数の性質から <InlineMath math="D" /> 全域で通用する <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|x - y| < \delta \implies |f(x) - f(y)| < \varepsilon" /> となる。
-                    <InlineMath math="\{x_n\}" /> はコーシー列なので、ある番号 <InlineMath math="N" /> より先では <InlineMath math="|x_n - x_m| < \delta" /> とできる。
-                    したがって、その先では <InlineMath math="|f(x_n) - f(x_m)| < \varepsilon" /> となり、<InlineMath math="f(x_n)" /> もコーシー列であると証明される。
-                </p>
-                <p className="mt-4">
-                    <strong>ステップ2：拡張の定義と一意性</strong><br />
-                    任意の <InlineMath math="a \in I" /> に対して、<InlineMath math="D" /> が <InlineMath math="I" /> で稠密であることから、<InlineMath math="a" /> に収束する <InlineMath math="D" /> の点列 <InlineMath math="\{x_n\}" /> が存在する（<InlineMath math="x_n \to a" />）。
-                    収束列はコーシー列なので、<InlineMath math="f(x_n)" /> もコーシー列である。実数の完備性（Theorem 3.3-1）により、コーシー列 <InlineMath math="f(x_n)" /> は実数内の何らかの値に収束する。この極限を <InlineMath math="\tilde{f}(a) = \lim_{n \to \infty} f(x_n)" /> と定義する。
-                    異なる点列 <InlineMath math="y_n \to a" /> を用いても、この極限値が同じになること（well-definedで一意であること）は、極限の性質と一様連続性から容易に示される。
-                </p>
-                <p className="mt-4">
-                    <strong>ステップ3：連続性と一様連続性の証明</strong><br />
-                    このように拡張した <InlineMath math="\tilde{f}" /> が <InlineMath math="I" /> 上で一様連続であることは、<InlineMath math="D" /> 上の一様連続性の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> の関係式の中で、極限操作を行う（不等式の極限をとる）ことで直接的に確認できる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \in D" /> に対しては <InlineMath math="\tilde{f}(x) = f(x)" /> となるように、次の3つの段階で <InlineMath math="\tilde{f}" /> を構成する。</p>
+                <p className="mt-2">&lt;b&gt;段階1（コーシー列の保存）&lt;/b&gt;：<InlineMath math="\{x_n\}" /> を <InlineMath math="D" /> 内のコーシー列とする。<InlineMath math="\varepsilon > 0" /> に対して、一様連続性から <InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f(x) - f(y)| < \varepsilon" /> となる <InlineMath math="\delta > 0" /> をとる。<InlineMath math="\{x_n\}" /> はコーシー列であるから、ある <InlineMath math="N" /> があって <InlineMath math="m, n \ge N" /> ならば <InlineMath math="|x_m - x_n| < \delta" /> となり、したがって <InlineMath math="|f(x_m) - f(x_n)| < \varepsilon" /> である。よって <InlineMath math="\{f(x_n)\}" /> もコーシー列である。</p>
+                <p className="mt-2">&lt;b&gt;段階2（拡張の定義）&lt;/b&gt;：<InlineMath math="a \in I" /> とする。<InlineMath math="D" /> は <InlineMath math="I" /> で稠密であるから、<InlineMath math="a" /> に収束する <InlineMath math="D" /> 内の数列 <InlineMath math="\{x_n\}" /> がとれる。収束列はコーシー列であるから、段階1により <InlineMath math="\{f(x_n)\}" /> はコーシー列であり、実数の完備性（Theorem 3.3-1）により収束する。この極限を <InlineMath math="\tilde{f}(a)" /> と定める。<InlineMath math="a" /> に収束する別の数列 <InlineMath math="\{y_n\}" /> をとると、<InlineMath math="|x_n - y_n| \to 0" /> であるから、一様連続性により <InlineMath math="|f(x_n) - f(y_n)| \to 0" /> となり、<InlineMath math="\lim f(y_n) = \lim f(x_n)" /> である。したがって <InlineMath math="\tilde{f}(a)" /> は数列の取り方によらない。<InlineMath math="a \in D" /> のときは定数列 <InlineMath math="x_n = a" /> をとれば <InlineMath math="\tilde{f}(a) = f(a)" /> である。</p>
+                <p className="mt-2">&lt;b&gt;段階3（一様連続性）&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="f" /> の一様連続性から <InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f(x) - f(y)| < \varepsilon/2" /> となる <InlineMath math="\delta > 0" /> をとる。<InlineMath math="a, b \in I" />、<InlineMath math="|a - b| < \delta" /> とし、<InlineMath math="x_n \to a" />、<InlineMath math="y_n \to b" /> となる <InlineMath math="D" /> 内の数列をとる。<InlineMath math="|x_n - y_n| \to |a - b| < \delta" /> であるから、十分大きい <InlineMath math="n" /> で <InlineMath math="|x_n - y_n| < \delta" /> となり、<InlineMath math="|f(x_n) - f(y_n)| < \varepsilon/2" /> である。<InlineMath math="n \to \infty" /> とすれば</p>
+                <BlockMath math="|\tilde{f}(a) - \tilde{f}(b)| \le \varepsilon/2 < \varepsilon" />
+                <p className="mt-2">を得る。よって <InlineMath math="\tilde{f}" /> は一様連続であり、特に連続である。</p>
+                <p className="mt-2">&lt;b&gt;一意性&lt;/b&gt;：<InlineMath math="g" /> を <InlineMath math="f" /> の <InlineMath math="I" /> 上の連続な延長とすると、<InlineMath math="a \in I" /> と <InlineMath math="x_n \to a" />（<InlineMath math="x_n \in D" />）に対して <InlineMath math="g(a) = \lim g(x_n) = \lim f(x_n) = \tilde{f}(a)" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.3-1 (連続延長の例)">
+                <p><InlineMath math="f(x) = x\sin(1/x)" /> を <InlineMath math="D = (0, 1]" /> 上で考える。<InlineMath math="f(0) = 0" /> とおいた関数は <InlineMath math="[0, 1]" /> 上で連続であるから（Example 5.2-1）、ハイネ・カントールの定理により一様連続であり、その <InlineMath math="(0, 1]" /> への制限も一様連続である。Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数に一意に延長でき、その延長は <InlineMath math="f(0) = 0" /> で与えられる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.3-2 (延長できない例)">
+                <p><InlineMath math="f(x) = \sin(1/x)" /> と <InlineMath math="f(x) = 1/x" /> は <InlineMath math="(0, 1)" /> 上で連続であるが、一様連続でない（Example 5.1-3、Example 5.1-4）。実際、これらは <InlineMath math="x \to 0" /> で極限をもたない（それぞれ振動、発散する）ため、<InlineMath math="0" /> まで連続に延長することはできない。一様連続性は、延長定理の仮定として本質的である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -63,7 +61,24 @@ export default function ExtensionOfUniformlyContinuousFunctions() {
                 上に示した延長定理は、「有理数から実数を構成する」という数学の根本に直接結びついています。Chapter 1 の §1.3 でコーシー列の同値類を用いて有理数 <InlineMath math="\mathbb{Q}" /> の完備化として実数 <InlineMath math="\mathbb{R}" /> を構成しました。
             </p>
 
-            <ContentBox type="remark" title="Remark (一様連続性と「完備化」の深い結びつき)">
+            <ContentBox type="proposition" title="Proposition 5.3-1 (稠密な部分集合上での一致)">
+                <p><InlineMath math="I" /> 上の連続関数 <InlineMath math="g, h" /> が、<InlineMath math="I" /> の稠密な部分集合 <InlineMath math="D" /> 上で <InlineMath math="g = h" /> ならば、<InlineMath math="I" /> 上で <InlineMath math="g = h" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a \in I" /> とする。<InlineMath math="D" /> は稠密であるから、<InlineMath math="a" /> に収束する <InlineMath math="D" /> 内の数列 <InlineMath math="\{x_n\}" /> がとれる。<InlineMath math="g, h" /> は連続であるから、<InlineMath math="g(a) = \lim g(x_n) = \lim h(x_n) = h(a)" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.3-3 (有理数上の指数関数の延長)">
+                <p><InlineMath math="f(q) = 2^q" /> (<InlineMath math="q \in \mathbb{Q} \cap [0, 1]" />) は一様連続である。<InlineMath math="p < q" /> のとき</p>
+                <BlockMath math="0 \le 2^q - 2^p = 2^p(2^{q-p} - 1) \le 2(2^{q-p} - 1)" />
+                <p className="mt-2"><InlineMath math="2^{1/m} \to 1" /> であるから、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="2(2^{1/m} - 1) < \varepsilon" /> となる <InlineMath math="m" /> がとれる。<InlineMath math="\delta = 1/m" /> とおくと、<InlineMath math="|q - p| < \delta" /> のとき <InlineMath math="|2^q - 2^p| < \varepsilon" /> となる。したがって Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数 <InlineMath math="2^x" /> に一意に延長される。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="一様連続性と「完備化」の深い結びつき">
                 <p>
                     我々は普段、実数上の指数関数 <InlineMath math="a^x" /> などを当たり前のように扱っていますが、本来その定義は有理数 <InlineMath math="x = p/q" /> における <InlineMath math="a^{p/q} = \sqrt[q]{a^p}" /> という代数的な計算からスタートします。では、<InlineMath math="a^{\pi}" /> や <InlineMath math="a^{\sqrt{2}}" /> のような無理数を指数とする累乗はどのように定義されるのでしょうか。
                 </p>

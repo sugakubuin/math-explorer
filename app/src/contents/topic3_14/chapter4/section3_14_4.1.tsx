@@ -2,136 +2,143 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function NaturalDeductionSystem() {
+export default function DefinitionOfSecondFundamentalForm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに、論理式が構造の中で「真」になるという意味論を学びました。本章からは再び構文論に戻り、記号操作だけで定理を導く「証明」について考えます。
-                ここでは、人間の直感的な思考プロセスに最も近い「自然演繹（Natural Deduction）」という証明体系を紹介します。
+                第一基本形式は曲面そのものの内側での距離を測るものでした。一方、「曲面が周囲の3次元空間の中でどれくらい曲がっているか」を測るためには、法線方向（曲面から浮き上がる方向）への曲がり具合を見る必要があります。これを記述するのが「第二基本形式」です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">自然演繹の推論規則</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">第二基本形式の係数</h2>
 
             <p className="leading-relaxed">
-                自然演繹は、各論理記号に対して「それを結論として導くための規則（導入規則）」と「それが仮定にあるときに使える規則（除去規則）」のペアを定めた体系です。
+                曲面のパラメータ表示の2階微分（曲率ベクトルに相当するもの）のうち、法線方向の成分を取り出したものを定義します。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 4.1-1 (自然演繹体系)"
+                title="Definition 4.1-1 (第二基本形式)"
             >
                 <p>
-                    <strong>自然演繹（Natural Deduction, ND）体系：</strong> 仮定の集合 <InlineMath math="\Gamma" /> から論理式 <InlineMath math="\varphi" /> への証明を、木構造（証明木）として表す形式的証明体系。
-                    各論理結合子に対して、以下の「導入規則（Introduction rule, <InlineMath math="I" />）」と「除去規則（Elimination rule, <InlineMath math="E" />）」が定められている。
+                    正則曲面 <InlineMath math="\mathbf{x}(u,v)" /> の点 <InlineMath math="p" /> における<strong>第二基本形式（second fundamental form）</strong> <InlineMath math="II" /> を、次の2次形式として定義する。
+                    <BlockMath math="II = e\,du^2 + 2f\,du\,dv + g\,dv^2" />
                 </p>
-                <div className="overflow-x-auto my-4">
-                    <table className="min-w-max border-collapse border border-slate-300 dark:border-slate-600 mx-auto">
-                        <thead>
-                            <tr className="bg-slate-100 dark:bg-slate-800">
-                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">記号</th>
-                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">導入規則</th>
-                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">除去規則</th>
-                            </tr>
-                        </thead>
-                        <tbody className="text-center">
-                            <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2 font-bold"><InlineMath math="\land" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
-                                    <BlockMath math="\frac{\varphi \quad \psi}{\varphi \land \psi} (\land I)" />
-                                </td>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
-                                    <BlockMath math="\frac{\varphi \land \psi}{\varphi} (\land E_1) \quad \frac{\varphi \land \psi}{\psi} (\land E_2)" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2 font-bold"><InlineMath math="\to" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
-                                    <BlockMath math="\frac{\begin{matrix} [\varphi] \\ \vdots \\ \psi \end{matrix}}{\varphi \to \psi} (\to I)" />
-                                    <span className="text-xs text-gray-500">（仮定 <InlineMath math="\varphi" /> を解放）</span>
-                                </td>
-                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
-                                    <BlockMath math="\frac{\varphi \quad \varphi \to \psi}{\psi} (\to E)" />
-                                    <span className="text-xs text-gray-500">（＝モーダスポネンス）</span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <p>
+                    ここで、係数 <InlineMath math="e, f, g" /> は、2階の偏微分ベクトルと単位法ベクトル <InlineMath math="\mathbf{N}" /> の内積として定義される。
+                    <BlockMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N}" />
+                    <BlockMath math="f = \mathbf{x}_{uv} \cdot \mathbf{N} = \mathbf{x}_{vu} \cdot \mathbf{N}" />
+                    <BlockMath math="g = \mathbf{x}_{vv} \cdot \mathbf{N}" />
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この係数 <InlineMath math="e, f, g" /> は、実は「法ベクトル自身の微分」との内積を用いても計算することができます。この性質は後の章で非常に重要になります。
+            </p>
+
+            <ContentBox
+                type="proposition"
+                title={<span>Proposition 4.1-1 (<InlineMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u" /> 等の関係)</span>}
+            >
+                <p>
+                    第二基本形式の係数は、次のようにも表される。
+                    <BlockMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u" />
+                    <BlockMath math="f = -\mathbf{x}_u \cdot \mathbf{N}_v = -\mathbf{x}_v \cdot \mathbf{N}_u" />
+                    <BlockMath math="g = -\mathbf{x}_v \cdot \mathbf{N}_v" />
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    接ベクトル <InlineMath math="\mathbf{x}_u" /> と法ベクトル <InlineMath math="\mathbf{N}" /> は常に直交するため、任意のパラメータ <InlineMath math="(u,v)" /> について
+                    <BlockMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />
+                    が成り立つ。
+                </p>
+                <p>
+                    この両辺を <InlineMath math="u" /> で偏微分する。積の微分公式より、
+                    <BlockMath math="\frac{\partial}{\partial u}(\mathbf{x}_u \cdot \mathbf{N}) = \mathbf{x}_{uu} \cdot \mathbf{N} + \mathbf{x}_u \cdot \mathbf{N}_u = 0" />
+                    となる。
+                </p>
+                <p>
+                    この式の第一項は定義より第二基本形式の係数 <InlineMath math="e" /> であるから、
+                    <BlockMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N} = -\mathbf{x}_u \cdot \mathbf{N}_u" />
+                    が得られる。<InlineMath math="f, g" /> についても、<InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" /> を <InlineMath math="v" /> で微分したり、<InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" /> を <InlineMath math="u, v" /> で微分することで同様に示される。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title={<span>Example 4.1-1 (自然演繹の証明例：<InlineMath math="p \land q \vdash q \land p" />)</span>}
+                title="Example 4.1-1 (球面の第二基本形式)"
             >
                 <p>
-                    「<InlineMath math="p" /> かつ <InlineMath math="q" />」が成り立つなら「<InlineMath math="q" /> かつ <InlineMath math="p" />」が成り立つという直感的な事実を、自然演繹の証明木で形式化する。
+                    半径 1 の球面について計算する。Example 2.2-1 で見た通り、法ベクトルは内向きで <InlineMath math="\mathbf{N} = -\mathbf{x}" /> であった。
                 </p>
-                <BlockMath math="\frac{\frac{p \land q}{q} (\land E_2) \quad \frac{p \land q}{p} (\land E_1)}{q \land p} (\land I)" />
                 <p>
-                    まず仮定 <InlineMath math="p \land q" /> から <InlineMath math="\land" />-除去規則によって <InlineMath math="q" /> と <InlineMath math="p" /> をそれぞれ取り出す。次にそれらを <InlineMath math="\land" />-導入規則で結合し、<InlineMath math="q \land p" /> を導いている。
+                    これを用いると、<InlineMath math="\mathbf{N}_u = -\mathbf{x}_u" /> および <InlineMath math="\mathbf{N}_v = -\mathbf{x}_v" /> となる。先ほどの命題の公式を用いると、
+                    <BlockMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u = -\mathbf{x}_u \cdot (-\mathbf{x}_u) = \mathbf{x}_u \cdot \mathbf{x}_u = E = 1" />
+                    <BlockMath math="f = -\mathbf{x}_u \cdot \mathbf{N}_v = \mathbf{x}_u \cdot \mathbf{x}_v = F = 0" />
+                    <BlockMath math="g = -\mathbf{x}_v \cdot \mathbf{N}_v = \mathbf{x}_v \cdot \mathbf{x}_v = G = \sin^2 u" />
+                </p>
+                <p>
+                    したがって、半径 1 の球面においては、第二基本形式の係数が第一基本形式の係数と完全に一致し、<InlineMath math="II = I" /> となる。これは球面が「すべての方向に向かって、同じだけ曲がっている」ことを示している。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">量化子規則と仮定の管理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">第二基本形式の幾何的意味</h2>
 
             <p className="leading-relaxed">
-                述語論理における量化子（<InlineMath math="\forall, \exists" />）についても、同様に導入と除去のペアが定義されます。
+                なぜこのような2次形式を考えるのでしょうか。それは、曲面上の曲線の「加速度」を分析すると明らかになります。
             </p>
 
             <ContentBox
-                type="definition"
-                title={<span>Definition 4.1-2 (<InlineMath math="\forall" />-導入と <InlineMath math="\forall" />-除去)</span>}
+                type="proposition"
+                title="Proposition 4.1-2 (法曲率との関係)"
             >
-                <ul className="list-disc list-inside space-y-4 mt-2">
-                    <li>
-                        <strong><InlineMath math="\forall" />-導入規則（<InlineMath math="\forall I" />）：</strong>
-                        <BlockMath math="\frac{\varphi}{\forall x\,\varphi} (\forall I)" />
-                        <strong>条件：</strong> 変数 <InlineMath math="x" /> が、この証明で解放されていない（現在生きている）いかなる仮定の中にも自由変数として現れないこと。
-                        （「任意の <InlineMath math="x" /> で成り立つ」と結論づけるためには、<InlineMath math="x" /> に特別な制約が課されていない状態から <InlineMath math="\varphi" /> を導く必要があるため）
-                    </li>
-                    <li>
-                        <strong><InlineMath math="\forall" />-除去規則（全称例化, <InlineMath math="\forall E" />）：</strong>
-                        <BlockMath math="\frac{\forall x\,\varphi}{\varphi[t/x]} (\forall E)" />
-                        <strong>条件：</strong> 項 <InlineMath math="t" /> が、<InlineMath math="\varphi" /> において <InlineMath math="x" /> に対して自由であること。
-                    </li>
-                </ul>
+                <p>
+                    曲面 <InlineMath math="S" /> 上の曲線 <InlineMath math="\alpha(t) = \mathbf{x}(u(t), v(t))" /> の加速度ベクトル <InlineMath math="\alpha''(t)" /> の、曲面の法線方向成分の大きさ（符号付き）は、第二基本形式そのものである。
+                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = II(\dot{u}, \dot{v})" />
+                </p>
+                <p>
+                    すなわち、第二基本形式は「曲線が接平面から法線方向へとどれくらい浮き上がろうとしているか（曲がるか）」を計るものである。
+                </p>
             </ContentBox>
 
             <ContentBox
-                type="example"
-                title={<span>Example 4.1-2 (<InlineMath math="\vdash \forall x\,P(x) \to P(c)" /> の証明)</span>}
+                type="proof"
+                title="Proof"
             >
                 <p>
-                    全称例化の公理そのものを自然演繹で証明する。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>まず、<InlineMath math="\forall x\,P(x)" /> を仮定として導入する（これを <InlineMath math="[1]" /> と名付ける）。</li>
-                    <li><InlineMath math="\forall" />-除去規則により、<InlineMath math="\forall x\,P(x)" /> から <InlineMath math="P(c)" /> を導く。</li>
-                    <li><InlineMath math="\to" />-導入規則により、仮定 <InlineMath math="[1]" /> を解放（discharge）し、結論 <InlineMath math="\forall x\,P(x) \to P(c)" /> を得る。</li>
-                </ol>
-                <p>これを証明木で書くと以下のようになる。</p>
-                <BlockMath math="\frac{\frac{[\forall x\,P(x)]^1}{P(c)} (\forall E)}{\forall x\,P(x) \to P(c)} (\to I)^1" />
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="自然演繹の特徴"
-            >
-                <p>
-                    自然演繹は、ヒルベルト流（後述）と比べて証明がより直感的で、「数学の実際の証明」に近い構造を持ちます。特に、「仮定を置いて議論を進め、後でその仮定を『〜ならば』という形で回収する（仮定の解放）」という人間の思考プロセスが、証明木の「枝の切断」として視覚的に表現されているのが特徴です。
+                    曲線の速度ベクトルは <InlineMath math="\alpha'(t) = \mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}" /> である。これをさらに <InlineMath math="t" /> で微分して加速度ベクトルを求める。
+                    <BlockMath math="\alpha''(t) = \frac{d}{dt} (\mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v})" />
+                    <BlockMath math="= (\mathbf{x}_{uu} \dot{u} + \mathbf{x}_{uv} \dot{v})\dot{u} + \mathbf{x}_u \ddot{u} + (\mathbf{x}_{vu} \dot{u} + \mathbf{x}_{vv} \dot{v})\dot{v} + \mathbf{x}_v \ddot{v}" />
+                    <BlockMath math="= \mathbf{x}_{uu} \dot{u}^2 + 2\mathbf{x}_{uv} \dot{u}\dot{v} + \mathbf{x}_{vv} \dot{v}^2 + \mathbf{x}_u \ddot{u} + \mathbf{x}_v \ddot{v}" />
                 </p>
                 <p>
-                    また、カリー＝ハワード対応を通じて、自然演繹の証明図はプログラミング言語の型付きラムダ計算（プログラムそのもの）と完全に1対1に対応することが知られています。
+                    このベクトルと法ベクトル <InlineMath math="\mathbf{N}" /> の内積をとる。ここで <InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />、<InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" /> であるため、後半の2つの項は消滅する。
+                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = (\mathbf{x}_{uu} \cdot \mathbf{N}) \dot{u}^2 + 2(\mathbf{x}_{uv} \cdot \mathbf{N}) \dot{u}\dot{v} + (\mathbf{x}_{vv} \cdot \mathbf{N}) \dot{v}^2" />
                 </p>
+                <p>
+                    係数の定義から、これはまさに
+                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = e\dot{u}^2 + 2f\dot{u}\dot{v} + g\dot{v}^2 = II(\dot{u}, \dot{v})" />
+                    となる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>自然演繹（ND）</strong>は、各論理記号の「導入規則」と「除去規則」からなる証明体系である。</li>
-                    <li>証明は木構造（証明図）で表され、仮定の「導入」と「解放」を明示的に管理する。</li>
-                    <li><InlineMath math="\forall" />-導入のような量化子の規則には、変数の自由性に関する厳密な適用条件がある。</li>
+                    <li>第二基本形式 <InlineMath math="II = e\,du^2 + 2f\,du\,dv + g\,dv^2" /> は、曲面の空間内での曲がり具合を測る。</li>
+                    <li>係数 <InlineMath math="e, f, g" /> は、曲面の2階偏微分と法ベクトル <InlineMath math="\mathbf{N}" /> の内積、または接ベクトルと <InlineMath math="\mathbf{N}" /> の微分の内積として計算できる。</li>
+                    <li>幾何学的には、曲面上の曲線の加速度の「法線方向成分」を表している。</li>
                 </ul>
             </ContentBox>
         </section>

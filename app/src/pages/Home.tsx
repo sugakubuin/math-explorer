@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Construction } from 'lucide-react';
 import Logo from '../components/layout/Logo';
 import { roadmapData } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
@@ -18,16 +18,6 @@ const getTopicBadgeColor = (stageId: string) => {
         default: return 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-300';
     }
 };
-
-// AdSense 審査対策: Coming Soon なトピック（コンテンツ未作成）は収録分野リストから除外する。
-// 併せて、表示トピックが残らないステージは丸ごと非表示にする。
-// すべてのコンテンツが揃ったら、このフィルタを外して roadmapData をそのまま使ってよい。
-const visibleStages = roadmapData
-    .map((stage) => ({
-        ...stage,
-        topics: stage.topics.filter((topic) => hasTopicContent(topic.id)),
-    }))
-    .filter((stage) => stage.topics.length > 0);
 
 export default function Home() {
     return (
@@ -89,7 +79,7 @@ export default function Home() {
 
                     <div className="w-full pb-12 pt-4 mb-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar">
                         <div className="flex min-w-max lg:min-w-0 lg:w-full items-start justify-start lg:justify-between gap-3 lg:gap-2 px-1 pb-4">
-                            {visibleStages.map((stage, index) => {
+                            {roadmapData.map((stage, index) => {
                                 const titleParts = stage.title.split('：');
                                 const shortTitle = titleParts[0].toLowerCase().includes('stage')
                                     ? titleParts[0]
@@ -107,11 +97,13 @@ export default function Home() {
 
                                             {/* Topics List */}
                                             <div className="flex flex-col gap-2">
-                                                {stage.topics.map((topic) => (
+                                                {stage.topics.map((topic) => {
+                                                    const hasContent = hasTopicContent(topic.id);
+                                                    return (
                                                     <div key={topic.id}>
                                                         <Link
                                                             to={`/roadmap/${topic.id}`}
-                                                            className="group flex flex-col p-2 rounded-lg border border-white/40 bg-white/60 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-blue-300 hover:bg-white dark:bg-slate-900/60 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-600 transition-all text-left"
+                                                            className={`group flex flex-col p-2 rounded-lg border border-white/40 bg-white/60 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-blue-300 hover:bg-white dark:bg-slate-900/60 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-600 transition-all text-left ${hasContent ? '' : 'opacity-80'}`}
                                                         >
                                                             <div className="flex items-start gap-1.5">
                                                                 <span className={`mt-0.5 text-[10px] font-mono font-bold px-1 py-0.5 rounded flex-shrink-0 ${getTopicBadgeColor(stage.id)}`}>
@@ -120,17 +112,21 @@ export default function Home() {
                                                                 <span className="text-xs font-bold text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors leading-tight">
                                                                     <MathText text={topic.title} />
                                                                 </span>
+                                                                {!hasContent && (
+                                                                    <Construction className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-500" />
+                                                                )}
                                                             </div>
                                                         </Link>
                                                     </div>
-                                                ))}
+                                                    );
+                                                })}
                                             </div>
                                         </div>
 
                                         {/* Arrow or Spacer */}
-                                        {index < visibleStages.length - 1 && (
+                                        {index < roadmapData.length - 1 && (
                                             <div className="flex items-start justify-center pt-6 flex-shrink-0 w-6 lg:w-8">
-                                                {index === visibleStages.length - 2 ? (
+                                                {index === roadmapData.length - 2 ? (
                                                     <div className="w-full" />
                                                 ) : (
                                                     <ArrowRight className="text-slate-300 dark:text-slate-600 w-4 h-4 mt-1" />

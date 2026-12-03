@@ -207,7 +207,7 @@ export default function Exercises2_2_Chapter11() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Chapter 10 (Example 10.4-1) の結果より、外積ベクトルは
+                            Example 10.3-2 と同様の計算（ただしここでは極角を <InlineMath math="\theta" />、方位角を <InlineMath math="\phi" /> とおいている）により、外積ベクトルは
                         </p>
                         <BlockMath math="\mathbf{r}_\theta \times \mathbf{r}_\phi = R^2\sin\theta \begin{pmatrix} \sin\theta\cos\phi \\ \sin\theta\sin\phi \\ \cos\theta \end{pmatrix} = R\sin\theta \mathbf{r}(\theta, \phi)" />
                         <p>

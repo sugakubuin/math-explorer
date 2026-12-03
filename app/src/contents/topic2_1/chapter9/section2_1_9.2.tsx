@@ -11,12 +11,12 @@ export default function GramSchmidtTheorem() {
             </p>
             <p>
                 では、「ただの基底」を「正規直交基底」に変換することは可能でしょうか？<br />
-                その答えは YES であり、それを実現する魔法のようなアルゴリズムが、本節で学ぶ<strong>「グラム・シュミットの直交化法（Gram-Schmidt Orthogonalization Process）」</strong>です。
+                その答えは YES であり、それを実現するアルゴリズムが、本節で学ぶ<strong>「グラム・シュミットの直交化法（Gram-Schmidt Orthogonalization Process）」</strong>です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">グラム・シュミットの定理（直交化アルゴリズム）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">グラム・シュミットの直交化定理</h2>
 
             <p>
                 「既に直交しているベクトルたちが張る空間へ、新しいベクトルから射影を落とし、その<b>残りの（垂直な）成分</b>だけを抽出して新たな仲間に加える」<br />
@@ -32,7 +32,12 @@ export default function GramSchmidtTheorem() {
                 <p>を満たすようにできる。（特に、全体を張る基底からスタートすれば、必ず正規直交基底が作れる。）</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （構成的証明・アルゴリズムの導出）">
+            <p className="leading-relaxed">
+                定理の主張は、ベクトルを1本ずつ加えながら順に構成することで示します。帰納法を用います。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
                 <p>
                     数学的帰納法を用いて、<InlineMath math="\boldsymbol{u}_1" /> から順番に具体的に構成していく（構成的証明）。同時に、これがアルゴリズムの導出にもなっている。
                 </p>
@@ -61,7 +66,7 @@ export default function GramSchmidtTheorem() {
                                     &= \langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle - \langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle \langle \boldsymbol{u}_1, \boldsymbol{u}_1 \rangle
                                 \end{aligned}" />
                 <p>
-                    <InlineMath math="\langle \boldsymbol{u}_1, \boldsymbol{u}_1 \rangle = 1" /> なので、見事に <InlineMath math="0" /> となる。<br />
+                    <InlineMath math="\langle \boldsymbol{u}_1, \boldsymbol{u}_1 \rangle = 1" /> なので、 <InlineMath math="0" /> となる。<br />
                     また、<InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2" /> は線形独立なので、<InlineMath math="\boldsymbol{v}_2" /> が完全に <InlineMath math="\boldsymbol{u}_1" /> 方向（<span className="text-sm text-slate-500">すなわち</span> <InlineMath math="\boldsymbol{v}_1" /> 方向）に重なることはなく、<InlineMath math="\boldsymbol{w}_2 \neq \boldsymbol{0}" /> が保証される。<br />
                     あとは、これを正規化して長さ <InlineMath math="1" /> にする。
                 </p>
@@ -82,18 +87,42 @@ export default function GramSchmidtTheorem() {
                 <p>
                     この操作を <InlineMath math="k" /> 番目のベクトルまで有限回繰り返すことで、所望の正規直交系 <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_k \}" /> を完全に構成することができる。
                 </p>
+                
+                <p>一般の段階での確認を補う。<InlineMath math="j<m" /> に対し <InlineMath math="\langle\boldsymbol{w}_m,\boldsymbol{u}_j\rangle=\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle-\sum_{i<m}\langle\boldsymbol{v}_m,\boldsymbol{u}_i\rangle\langle\boldsymbol{u}_i,\boldsymbol{u}_j\rangle=\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle-\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle=0" /> であるから、<InlineMath math="\boldsymbol{w}_m" /> は既に作った <InlineMath math="\boldsymbol{u}_j" /> と直交する。また <InlineMath math="\boldsymbol{w}_m=\boldsymbol{0}" /> とすると <InlineMath math="\boldsymbol{v}_m\in\mathrm{Span}(\boldsymbol{u}_1,\dots,\boldsymbol{u}_{m-1})=\mathrm{Span}(\boldsymbol{v}_1,\dots,\boldsymbol{v}_{m-1})" /> となり、<InlineMath math="\boldsymbol{v}_1,\dots,\boldsymbol{v}_m" /> の線形独立性に反するので <InlineMath math="\boldsymbol{w}_m\neq\boldsymbol{0}" /> である。さらに <InlineMath math="\boldsymbol{u}_m" /> は <InlineMath math="\boldsymbol{v}_m" /> と <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_{m-1}" /> の線形結合であり、逆に <InlineMath math="\boldsymbol{v}_m=\|\boldsymbol{w}_m\|\boldsymbol{u}_m+\sum_{i<m}\langle\boldsymbol{v}_m,\boldsymbol{u}_i\rangle\boldsymbol{u}_i" /> であるから、<InlineMath math="\mathrm{Span}(\boldsymbol{u}_1,\dots,\boldsymbol{u}_m)=\mathrm{Span}(\boldsymbol{v}_1,\dots,\boldsymbol{v}_m)" /> が成り立つ。</p>
+                
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                2本のベクトルで、手順を実行してみます。
+            </p>
 
+
+            <ContentBox type="example" title="Example 9.2-1 （2本のベクトルの直交化）">
+                <p><InlineMath math="\boldsymbol{v}_1=(1,1)" />、<InlineMath math="\boldsymbol{v}_2=(1,0)" /> から出発する。<InlineMath math="\boldsymbol{u}_1=(1,1)/\sqrt{2}" /> であり、<InlineMath math="\langle\boldsymbol{v}_2,\boldsymbol{u}_1\rangle=1/\sqrt{2}" /> であるから <InlineMath math="\boldsymbol{w}_2=(1,0)-\frac{1}{\sqrt{2}}\cdot\frac{(1,1)}{\sqrt{2}}=(1,0)-(\tfrac12,\tfrac12)=(\tfrac12,-\tfrac12)" /> となる。<InlineMath math="\|\boldsymbol{w}_2\|=1/\sqrt{2}" /> より <InlineMath math="\boldsymbol{u}_2=(1,-1)/\sqrt{2}" /> を得る。</p>
+            </ContentBox>
+
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">アルゴリズムの意味と注意</h2>
             <ContentBox type="remark" title="引き算の順序（直感的なイメージ）">
                 <p>
                     グラム・シュミット法は、「彫刻」に似ています。<br />
                     元のベクトル <InlineMath math="\boldsymbol{v}_m" /> という「石のブロック」から、すでに作ってある <InlineMath math="\boldsymbol{u}_1" /> 成分という「不要なでっぱり」を内積で測定して削り落とし、次に <InlineMath math="\boldsymbol{u}_2" /> 成分を削り落とし…と、直交しない不純な成分をどんどん引き算（射影の減算）していきます。<br />
                     すべての不純物を削り落として残った「純粋に新しい（誰とも直交する）垂直な成分」である <InlineMath math="\boldsymbol{w}_m" /> を、最後に磨いて長さを <InlineMath math="1" /> に揃える（正規化）。これがこのアルゴリズムの本質です。
                 </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、入力が線形独立でなかった場合に何が起こるのかを、見てみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 9.2-2 （線形従属な入力）">
+                <p><InlineMath math="\boldsymbol{v}_1=(1,0)" />、<InlineMath math="\boldsymbol{v}_2=(0,1)" />、<InlineMath math="\boldsymbol{v}_3=(1,1)" /> に適用すると、<InlineMath math="\boldsymbol{u}_1=(1,0)" />、<InlineMath math="\boldsymbol{u}_2=(0,1)" /> であり、<InlineMath math="\boldsymbol{w}_3=(1,1)-(1,0)-(0,1)=\boldsymbol{0}" /> となる。線形従属な入力では、従属になった段階で <InlineMath math="\boldsymbol{w}_m=\boldsymbol{0}" /> となり、正規化できないことで検出される。</p>
             </ContentBox>
 
             {/* まとめ */}

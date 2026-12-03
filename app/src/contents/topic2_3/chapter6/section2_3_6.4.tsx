@@ -15,76 +15,40 @@ export default function LHopitalsRule() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ロピタルの定理のステートメント</h2>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (ロピタルの定理)">
-                <p>
-                    関数 <InlineMath math="f, g" /> が点 <InlineMath math="a" /> を含むある開区間（ただし点 <InlineMath math="a" /> 自身は除いてもよい）において微分可能であり、次の条件を満たすとする。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="\lim_{x \to a} f(x) = 0" /> かつ <InlineMath math="\lim_{x \to a} g(x) = 0" /> （<InlineMath math="\frac{0}{0}" /> の不定形）</li>
-                    <li>点 <InlineMath math="a" /> の近傍のすべての <InlineMath math="x \neq a" /> に対して <InlineMath math="g'(x) \neq 0" /></li>
-                    <li>極限 <InlineMath math="\lim_{x \to a} \frac{f'(x)}{g'(x)}" /> が存在する（または <InlineMath math="\pm \infty" /> である）</li>
-                </ol>
-                <p className="mt-4">
-                    このとき、極限 <InlineMath math="\lim_{x \to a} \frac{f(x)}{g(x)}" /> も存在して、
-                </p>
-                <BlockMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}" />
-                <p>
-                    が成り立つ。
-                </p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    ※ <InlineMath math="\frac{\infty}{\infty}" /> の不定形や、<InlineMath math="x \to \infty" /> の極限に対しても、全く同様の形の定理が成立します。
-                </p>
+                <p>関数 <InlineMath math="f, g" /> が点 <InlineMath math="a" /> を含むある開区間（ただし <InlineMath math="a" /> 自身は除いてもよい）で微分可能であり、<InlineMath math="a" /> の近くのすべての <InlineMath math="x \neq a" /> で <InlineMath math="g'(x) \neq 0" /> であるとする。さらに、次のいずれかが成り立つとする。</p>
+                <p className="mt-2">(1) <InlineMath math="\lim_{x \to a}f(x) = 0" /> かつ <InlineMath math="\lim_{x \to a}g(x) = 0" />（<InlineMath math="0/0" /> 型）。</p>
+                <p className="mt-2">(2) <InlineMath math="\lim_{x \to a}|f(x)| = \infty" /> かつ <InlineMath math="\lim_{x \to a}|g(x)| = \infty" />（<InlineMath math="\infty/\infty" /> 型）。</p>
+                <p className="mt-2">このとき、<InlineMath math="\lim_{x \to a}\frac{f'(x)}{g'(x)}" /> が存在する（<InlineMath math="\pm\infty" /> でもよい）ならば、<InlineMath math="\lim_{x \to a}\frac{f(x)}{g(x)}" /> も存在し、</p>
+                <BlockMath math="\lim_{x \to a}\frac{f(x)}{g(x)} = \lim_{x \to a}\frac{f'(x)}{g'(x)}" />
+                <p className="mt-2"><InlineMath math="x \to a \pm 0" /> や <InlineMath math="x \to \pm\infty" /> の場合も同様である。</p>
             </ContentBox>
 
-            <p>
-                「関数や極限の割り算を、直近の変位の比（微分の比）にすり替える」というまさに微分本来の意味（変化率の追跡）を体現した鮮やかな手法です。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの平均値定理による証明</h2>
-
-            <p>
-                この定理がなぜ成り立つのか、そのメカニズムは「コーシーの平均値定理」を適用することで明らかになります。
-            </p>
-
-            <ContentBox type="proof" title="Proof (0/0 型で x → a+0 の場合)">
-                <p>
-                    話を簡単にするため、右側極限 <InlineMath math="x \to a+0" />（すなわち区間 <InlineMath math="(a, x]" />）のみで考える。左側極限も全く同様に証明でき、両者が一致すれば両側極限となる。
-                </p>
-                <p className="mt-4">
-                    仮定より <InlineMath math="\lim_{x \to a} f(x) = 0" /> および <InlineMath math="\lim_{x \to a} g(x) = 0" /> であるため、<InlineMath math="f(a) = 0, g(a) = 0" /> と「定義（または連続的に拡張）」する。
-                    これにより、関数 <InlineMath math="f, g" /> は閉区間 <InlineMath math="[a, x]" /> で連続となり、開区間 <InlineMath math="(a, x)" /> で微分可能となる。
-                </p>
-                <p className="mt-4">
-                    ここで、区間 <InlineMath math="[a, x]" /> に対してコーシーの平均値定理（Theorem 6.2-3）を適用する。<br />
-                    （条件の <InlineMath math="g'(t) \neq 0" /> も満たしているため適用可能。）<br />
-                    定理によれば、開区間 <InlineMath math="(a, x)" /> 内にある点 <InlineMath math="c" /> が存在して、次が成り立つ。
-                </p>
-                <BlockMath math="\frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c)}{g'(c)}" />
-                <p className="mt-4">
-                    ところが、先に定義した通り <InlineMath math="f(a) = 0, g(a) = 0" /> であるため、左辺はそのまま目的の関数比になる。
-                </p>
-                <BlockMath math="\frac{f(x)}{g(x)} = \frac{f'(c)}{g'(c)}" />
-                <p className="mt-4">
-                    さて、極限 <InlineMath math="x \to a+0" /> を考える。<InlineMath math="c" /> は常に区間 <InlineMath math="(a, x)" /> の内側に取られる、すなわち <InlineMath math="a < c < x" /> である。<br />
-                    したがって、「はさみうちの原理」により、<InlineMath math="x \to a" /> と狭められていくと、その間にある点 <InlineMath math="c" /> も強制的に <InlineMath math="c \to a" /> とならざるを得ない。
-                </p>
-                <p className="mt-4">
-                    条件(3)「極限 <InlineMath math="\lim_{t \to a} \frac{f'(t)}{g'(t)}" /> が存在する」より、<InlineMath math="c \to a" /> のとき右辺の極限は確定する。
-                    その結果、左辺の極限も存在して、両者は一致する。
-                </p>
-                <BlockMath math="\lim_{x \to a+0} \frac{f(x)}{g(x)} = \lim_{c \to a} \frac{f'(c)}{g'(c)} = \lim_{t \to a} \frac{f'(t)}{g'(t)}" />
-                <p className="mt-2">
-                    左側極限も同様であるから、定理は示された。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>右側極限 <InlineMath math="x \to a + 0" /> について示す。左側極限も同様に示され、両者が一致すれば両側極限となる。<InlineMath math="x \to \pm\infty" /> の場合は <InlineMath math="t = 1/x" /> により <InlineMath math="t \to \pm 0" /> の場合に帰着される。<InlineMath math="L = \lim_{x \to a+0}\frac{f'(x)}{g'(x)}" /> とおき、有限の値の場合を示す。</p>
+                <p className="mt-2">&lt;b&gt;(1) <InlineMath math="0/0" /> 型の場合&lt;/b&gt;：<InlineMath math="f(a) = g(a) = 0" /> と定めると <InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> で連続になる。コーシーの平均値定理（Theorem 6.2-3）により、</p>
+                <BlockMath math="\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c)}{g'(c)}" />
+                <p className="mt-2"><InlineMath math="c \in (a, x)" /> が存在する。<InlineMath math="x \to a + 0" /> のとき <InlineMath math="c \to a + 0" /> であるから、右辺は <InlineMath math="L" /> に収束する。</p>
+                <p className="mt-2">&lt;b&gt;(2) <InlineMath math="\infty/\infty" /> 型の場合&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="a < t < a + \delta" /> ならば</p>
+                <BlockMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" />
+                <p className="mt-2"><InlineMath math="\delta > 0" /> をとる。<InlineMath math="y \in (a, a + \delta)" /> を固定し、<InlineMath math="a < x < y" /> とする。<InlineMath math="g'" /> が零にならないので <InlineMath math="g(x) \neq g(y)" /> であり、コーシーの平均値定理により</p>
+                <BlockMath math="\dfrac{f(x) - f(y)}{g(x) - g(y)} = \dfrac{f'(c)}{g'(c)}" />
+                <p className="mt-2"><InlineMath math="c \in (x, y)" /> が存在する。恒等式</p>
+                <BlockMath math="\frac{f(x)}{g(x)} = \frac{f(x) - f(y)}{g(x) - g(y)}\cdot\rho(x), \qquad \rho(x) = \frac{1 - g(y)/g(x)}{1 - f(y)/f(x)}" />
+                <p className="mt-2">が成り立ち、<InlineMath math="|f(x)|, |g(x)| \to \infty" /> より <InlineMath math="x \to a + 0" /> で <InlineMath math="\rho(x) \to 1" /> である。したがって</p>
+                <BlockMath math="\left|\frac{f(x)}{g(x)} - L\right| \le \varepsilon|\rho(x)| + |L||\rho(x) - 1| \to \varepsilon \quad (x \to a + 0)" />
+                <p className="mt-2">となり、</p>
+                <BlockMath math="\limsup\left|\dfrac{f(x)}{g(x)} - L\right| \le \varepsilon" />
+                <p className="mt-2"><InlineMath math="\varepsilon" /> は任意であるから、<InlineMath math="\dfrac{f(x)}{g(x)} \to L" /> である。<InlineMath math="L = \pm\infty" /> の場合も同様に示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                このように、ロピタルの定理の実態は「コーシーの平均値定理を活用して <InlineMath math="f(a) = g(a) = 0" /> という原点を消去し、関数の割り算を微分の割り算へすり替えたもの」に過ぎません。極限の基礎理論である <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> や平均値の定理が、応用上有用な計算ルールを厳密に正当化している美しい例です。
+                「関数や極限の割り算を、直近の変位の比（微分の比）にすり替える」というまさに微分本来の意味（変化率の追跡）を体現した鮮やかな手法です。
             </p>
+
+
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -126,20 +90,99 @@ export default function LHopitalsRule() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title={<span>Example 6.4-2 (<InlineMath math="\infty/\infty" /> 型の計算)</span>}>
+                <p><InlineMath math="\infty/\infty" /> 型の例として、<InlineMath math="n" /> を自然数とするとき</p>
+                <BlockMath math="\lim_{x \to \infty}\frac{x^n}{e^x} = \lim_{x \to \infty}\frac{nx^{n-1}}{e^x} = \cdots = \lim_{x \to \infty}\frac{n!}{e^x} = 0" />
+                <p className="mt-2">である（<InlineMath math="n" /> 回適用）。また、</p>
+                <BlockMath math="\lim_{x \to 0+}x\ln x = \lim_{x \to 0+}\frac{\ln x}{1/x} = \lim_{x \to 0+}\frac{1/x}{-1/x^2} = \lim_{x \to 0+}(-x) = 0" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.4-3 (適用条件の確認)">
+                <BlockMath math="\lim_{x \to \infty}\frac{x + \sin x}{x} = 1" />
+                <p>である（<InlineMath math="\dfrac{\sin x}{x} \to 0" /> による）。しかし <InlineMath math="f(x) = x + \sin x" />、<InlineMath math="g(x) = x" /> に対して <InlineMath math="\dfrac{f'(x)}{g'(x)} = 1 + \cos x" /> は <InlineMath math="x \to \infty" /> で振動して極限をもたない。このように、ロピタルの定理は <InlineMath math="\lim f'/g'" /> が存在する場合にのみ適用でき、存在しなくても <InlineMath math="\lim f/g" /> が存在することがある。</p>
+            </ContentBox>
+
             <p>
                 テイラー展開（多項式近似）とロピタルの定理の双方に「高階微分」が登場したことにお気づきでしょうか。実は「極限の <InlineMath math="\frac{0}{0}" /> を知るために何度もロピタルを適用する」行為と、「関数を多項式で見立てるために高次のマクローリン展開（テイラー展開）の項を調べる」行為は、本質的に全く同じ「関数の原点付近の情報を掘り下げる」ことを別々の表現で行っている裏返しなのです（上記 Example の分子分母をテイラー展開してみれば、<InlineMath math="x^2\!/2" /> の係数比較として直ちに出ることが確認できます）。
             </p>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">高階導関数とライプニッツの公式</h2>
+
             <p>
-                以上で Chapter 6 の微分の実解析的な厳密化の議論を終了し、次章からはついに実解析学のもうひとつの主峰、リーマン積分（積分の厳密な理論）の構成へと向かいます。
+                高階導関数についても、積の微分に対応する公式が成り立ちます。
             </p>
 
+            <ContentBox type="proposition" title="Proposition 6.4-1 (ライプニッツの公式（Leibniz rule）)">
+                <p><InlineMath math="f, g" /> が <InlineMath math="n" /> 回微分可能ならば、<InlineMath math="fg" /> も <InlineMath math="n" /> 回微分可能であり、</p>
+                <BlockMath math="(fg)^{(n)} = \sum_{k=0}^{n}\binom{n}{k}f^{(k)}g^{(n-k)}" />
+                <p className="mt-2">が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 1" /> は積の微分公式である。<InlineMath math="n" /> のとき成り立つとして両辺を微分すると、</p>
+                <BlockMath math="(fg)^{(n+1)} = \sum_{k=0}^{n}\binom{n}{k}\left(f^{(k+1)}g^{(n-k)} + f^{(k)}g^{(n-k+1)}\right) = \sum_{k=0}^{n+1}\left\{\binom{n}{k-1} + \binom{n}{k}\right\}f^{(k)}g^{(n+1-k)}" />
+                <p className="mt-2">である（<InlineMath math="\binom{n}{-1} = \binom{n}{n+1} = 0" /> とする）。二項係数の関係 <InlineMath math="\dbinom{n}{k-1} + \dbinom{n}{k} = \dbinom{n+1}{k}" /> より、<InlineMath math="n + 1" /> のときの公式を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.4-4 (ライプニッツの公式の適用)">
+                <p><InlineMath math="f(x) = x^2e^x" /> について、<InlineMath math="(x^2)' = 2x" />、<InlineMath math="(x^2)'' = 2" />、<InlineMath math="(x^2)''' = 0" /> であり <InlineMath math="(e^x)^{(k)} = e^x" /> であるから、</p>
+                <BlockMath math="f^{(n)}(x) = x^2e^x + n\cdot 2xe^x + \dbinom{n}{2}\cdot 2e^x = \{x^2 + 2nx + n(n - 1)\}e^x" />
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">混合偏微分の定理</h2>
+
+            <p>
+                2変数関数の偏微分は、微分の順序によって結果が変わるかどうかが問題になります。本節では <InlineMath math="f_{xy} = (f_x)_y" /> と書き、<InlineMath math="x" /> で偏微分した後に <InlineMath math="y" /> で偏微分することを表します。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 6.4-2 (混合偏微分の対称性（Schwarz's theorem）)">
+                <p>関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> の近くで <InlineMath math="f_x, f_y, f_{xy}, f_{yx}" /> をもち、<InlineMath math="f_{xy}, f_{yx}" /> が <InlineMath math="(a, b)" /> で連続ならば、<InlineMath math="f_{xy}(a, b) = f_{yx}(a, b)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>十分小さい <InlineMath math="h, k \ne 0" /> に対して、</p>
+                <BlockMath math="\Delta = f(a + h, b + k) - f(a + h, b) - f(a, b + k) + f(a, b)" />
+                <p className="mt-2">とおく。<InlineMath math="\varphi(x) = f(x, b + k) - f(x, b)" /> とおくと <InlineMath math="\Delta = \varphi(a + h) - \varphi(a)" /> であり、平均値定理により</p>
+                <BlockMath math="\Delta = h\varphi'(a + \theta_1 h) = h\{f_x(a + \theta_1 h, b + k) - f_x(a + \theta_1 h, b)\}" />
+                <p className="mt-2">(<InlineMath math="0 < \theta_1 < 1" />) となる。<InlineMath math="y" /> の関数 <InlineMath math="f_x(a + \theta_1 h, y)" /> にもう一度平均値定理を適用すると、</p>
+                <BlockMath math="\Delta = hk\,f_{xy}(a + \theta_1 h, b + \theta_2 k)" />
+                <p className="mt-2">(<InlineMath math="0 < \theta_2 < 1" />) を得る。</p>
+                <p className="mt-2">同様に <InlineMath math="\psi(y) = f(a + h, y) - f(a, y)" /> とおくと <InlineMath math="\Delta = \psi(b + k) - \psi(b)" /> であり、平均値定理を2回適用して</p>
+                <BlockMath math="\Delta = hk\,f_{yx}(a + \theta_4 h, b + \theta_3 k)" />
+                <p className="mt-2">(<InlineMath math="0 < \theta_3, \theta_4 < 1" />) を得る。よって</p>
+                <BlockMath math="f_{xy}(a + \theta_1 h, b + \theta_2 k) = f_{yx}(a + \theta_4 h, b + \theta_3 k)" />
+                <p className="mt-2">であり、<InlineMath math="h, k \to 0" /> とすると、<InlineMath math="f_{xy}, f_{yx}" /> の <InlineMath math="(a, b)" /> での連続性から <InlineMath math="f_{xy}(a, b) = f_{yx}(a, b)" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.4-5 (連続でない場合の反例)">
+                <p><InlineMath math="f(x, y) = \dfrac{xy(x^2 - y^2)}{x^2 + y^2}" /> (<InlineMath math="(x, y) \neq (0, 0)" />)、<InlineMath math="f(0, 0) = 0" /> とする。<InlineMath math="y" /> を固定して <InlineMath math="x \to 0" /> とすると</p>
+                <BlockMath math="\dfrac{f(x, y)}{x} = \dfrac{y(x^2 - y^2)}{x^2 + y^2} \to -y" />
+                <p className="mt-2">であるから <InlineMath math="f_x(0, y) = -y" /> であり、<InlineMath math="f_{xy}(0, 0) = -1" /> である。同様に <InlineMath math="\dfrac{f(x, y)}{y} \to x" /> (<InlineMath math="y \to 0" />) より <InlineMath math="f_y(x, 0) = x" /> であり、<InlineMath math="f_{yx}(0, 0) = 1" /> である。したがって <InlineMath math="f_{xy}(0, 0) \neq f_{yx}(0, 0)" /> であり、定理の連続性の仮定は外せない（この <InlineMath math="f" /> では <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> は原点で連続でない）。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="多変数関数の微分">
+                <p>偏微分や全微分といった多変数関数の微分の理論は 2-2 微分積分学II で扱い、ベクトル解析への応用は 3-1 ベクトル解析で扱います。</p>
+            </ContentBox>
+
+            <p>
+                以上で、微分の実解析的な厳密化の議論を終えます。次章 Chapter 7 では、関数の列に対する極限と一様収束を扱います。
+            </p>
             {/* まとめ */}
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ロピタルの定理は、<InlineMath math="\frac{0}{0}" /> などの不定形の極限計算を、導関数の比の極限計算へすり替える手法。</li>
                     <li>その厳密な証明は、コーシーの平均値定理を用いて、原点 <InlineMath math="f(a)=g(a)=0" /> からの差分として割線を構成することで「はさみうち」によって成される。</li>
                     <li>不定形が続く限り、高階導関数に対して繰り返し適用して極限を求めることができる。</li>
+                    <li>ロピタルの定理は <InlineMath math="0/0" /> 型と <InlineMath math="\infty/\infty" /> 型のいずれもコーシーの平均値定理から示され、ライプニッツの公式と混合偏微分の定理が高階微分の基本公式を与える。</li>
                 </ul>
             </ContentBox>
         </section>

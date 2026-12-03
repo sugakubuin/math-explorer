@@ -2,45 +2,27 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ProductAndOppositeCategories() {
+export default function SoundnessAndCompletenessPropositional() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                圏論の最も美しく強力な性質の1つが「双対性（Duality）」です。矢印の向きをすべて逆にするだけで、全く新しい（しかし完全に並行な）数学の世界が広がります。本節では反対圏と、圏同士を組み合わせる積圏を定義します。
+                ここまでに、真理表による意味論的な「トートロジー（<InlineMath math="\models" />）」と、公理と推論規則による構文論的な「証明可能性（<InlineMath math="\vdash" />）」という、全く出自の異なる2つの概念を導入しました。この2つが実は完全に一致するという事実が、数理論理学の最も美しい成果の一つです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">反対圏と双対原理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">健全性定理</h2>
+
+            <p className="leading-relaxed">
+                まずは、「形式的に証明できるものは、すべて意味論的にも正しい（嘘は証明できない）」という性質を確認します。
+            </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 1.4-1 (反対圏 / Opposite Category)"
+                type="theorem"
+                title="Theorem 1.4-1 (命題論理の健全性定理 / Soundness Theorem)"
             >
                 <p>
-                    圏 <InlineMath math="\mathcal{C}" /> が与えられたとき、その<strong>反対圏（双対圏）</strong> <InlineMath math="\mathcal{C}^{op}" /> を以下のように構成する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>対象：</strong> 元の圏と全く同じ。<InlineMath math="\mathrm{Ob}(\mathcal{C}^{op}) = \mathrm{Ob}(\mathcal{C})" />。</li>
-                    <li><strong>射：</strong> 矢印の向きをすべて逆にする。<InlineMath math="\mathcal{C}^{op}" /> における <InlineMath math="A" /> から <InlineMath math="B" /> への射の集合は、元の圏における <InlineMath math="B" /> から <InlineMath math="A" /> への射の集合とする。
-                    <BlockMath math="\mathrm{Hom}_{\mathcal{C}^{op}}(A, B) = \mathrm{Hom}_{\mathcal{C}}(B, A)" />
-                    （区別のため、<InlineMath math="\mathcal{C}" /> の射 <InlineMath math="f" /> に対応する <InlineMath math="\mathcal{C}^{op}" /> の射を <InlineMath math="f^{op}" /> と書くことがある。）</li>
-                    <li><strong>合成：</strong> 元の圏での合成の順序を逆にする。<InlineMath math="f^{op} \circ^{op} g^{op} = (g \circ f)^{op}" />。</li>
-                    <li><strong>恒等射：</strong> 元の圏と同じものを用いる。</li>
-                </ul>
-                <p>
-                    この <InlineMath math="\mathcal{C}^{op}" /> も明らかに圏の公理を満たす。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 1.4-1 (双対原理 / Duality Principle)"
-            >
-                <p>
-                    圏論の言葉だけで記述された命題 <InlineMath math="P" /> がある圏 <InlineMath math="\mathcal{C}" /> で成立するならば、<InlineMath math="P" /> に現れる「ドメイン（始域）」と「コドメイン（終域）」、および「合成の順序」をすべて逆にした<strong>双対命題 <InlineMath math="P^{op}" /></strong> は、反対圏 <InlineMath math="\mathcal{C}^{op}" /> において成立する。
-                </p>
-                <p>
-                    特に、命題 <InlineMath math="P" /> が「すべての圏で」成立する定理ならば、その双対命題 <InlineMath math="P^{op}" /> も「すべての圏で」自動的に定理となる。
+                    ヒルベルト流公理体系で証明可能な論理式は、すべてトートロジーである。
+                    <BlockMath math="\vdash \varphi \implies \models \varphi" />
                 </p>
             </ContentBox>
 
@@ -49,10 +31,71 @@ export default function ProductAndOppositeCategories() {
                 title="Proof"
             >
                 <p>
-                    命題 <InlineMath math="P" /> が圏 <InlineMath math="\mathcal{C}" /> に関する公理からの論理的帰結として証明されたとする。
-                    圏 <InlineMath math="\mathcal{C}^{op}" /> もまた完全に圏の公理を満たすため、<InlineMath math="\mathcal{C}^{op}" /> に対して全く同じ論理的ステップを適用できる。
-                    <InlineMath math="\mathcal{C}^{op}" /> 上で命題 <InlineMath math="P" /> を解釈（翻訳）したものは、元の圏 <InlineMath math="\mathcal{C}" /> の言葉に戻せば、矢印の向きがすべて逆転した命題 <InlineMath math="P^{op}" /> そのものである。
-                    したがって、<InlineMath math="P" /> の証明の矢印をすべて逆に書き換えるだけで、<InlineMath math="P^{op}" /> の証明が完成する。
+                    証明の長さ <InlineMath math="n" /> に関する数学的帰納法で証明する。
+                </p>
+                <p>
+                    <strong>ベースケース：</strong> 証明列が1行（<InlineMath math="n=1" />）の場合、その式は公理 (H1), (H2), (H3) のいずれかである。これら3つの公理スキーマは、真理表を計算すればすべてトートロジー（いかなる付値でも <InlineMath math="\top" />）になることが容易に確認できる。
+                </p>
+                <p>
+                    <strong>帰納ステップ：</strong> 証明列の <InlineMath math="k" /> 行目未満のすべての式がトートロジーであると仮定する。
+                    <InlineMath math="k" /> 行目の式 <InlineMath math="\psi" /> が公理であればベースケースと同様。もし <InlineMath math="\psi" /> がそれ以前の行 <InlineMath math="\varphi" /> と <InlineMath math="\varphi \to \psi" /> へのモーダスポネンス (MP) によって導かれたとする。
+                </p>
+                <p>
+                    帰納法の仮定より、<InlineMath math="\varphi" /> と <InlineMath math="\varphi \to \psi" /> はトートロジーである。すなわち、任意の付値 <InlineMath math="v" /> について <InlineMath math="v(\varphi) = \top" /> かつ <InlineMath math="v(\varphi \to \psi) = \top" /> である。
+                    含意の真理値の定義を思い出すと、<InlineMath math="v(\varphi \to \psi) = \top" /> でありながら前件が <InlineMath math="\top" /> となるのは、後件も <InlineMath math="\top" /> の場合に限られる。
+                    したがって、任意の付値について <InlineMath math="v(\psi) = \top" /> となり、導かれた <InlineMath math="\psi" /> もトートロジーであることが示された。
+                </p>
+                <p>
+                    帰納法により、証明列のすべての行、すなわち証明された式はトートロジーである。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="健全性の意味"
+            >
+                <p>
+                    健全性（Soundness）とは、推論システムが「健全」であり、決して偽なる結論を導き出さないことを保証するものです。これが成り立たない体系は、数学の証明システムとして使い物になりません。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">完全性定理（命題論理版）</h2>
+
+            <p className="leading-relaxed">
+                健全性の逆、「意味論的に正しい（トートロジーである）なら、必ず形式的に証明できる」という強力な主張が完全性定理です。
+            </p>
+
+            <ContentBox
+                type="theorem"
+                title="Theorem 1.4-2 (命題論理の完全性定理 / Completeness Theorem)"
+            >
+                <p>
+                    任意のトートロジーは、ヒルベルト流公理体系において証明可能である。
+                    <BlockMath math="\models \varphi \implies \vdash \varphi" />
+                </p>
+                <p>
+                    健全性定理と合わせることで、命題論理においては証明可能性と恒真性が完全に同値であることが確立される。
+                    <BlockMath math="\vdash \varphi \iff \models \varphi" />
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof (概略)"
+            >
+                <p>
+                    完全性の証明は対偶「<InlineMath math="\nvdash \varphi" />（証明不能）ならば <InlineMath math="\nvDash \varphi" />（トートロジーでない、つまり偽になる付値が存在する）」を示すことで行われることが多い。
+                </p>
+                <p>
+                    もし <InlineMath math="\varphi" /> が証明不能であるなら、その否定 <InlineMath math="\neg\varphi" /> を仮定として追加しても体系は矛盾しない（無矛盾である）。この無矛盾な集合を、さらに可能な限り論理式を追加して「極大無矛盾集合」というものに拡張する（ツォルンの補題やリンデンバウムの補題を用いる）。
+                </p>
+                <p>
+                    この極大無矛盾集合は、「そこに含まれる命題変数を <InlineMath math="\top" />、含まれないものを <InlineMath math="\bot" /> とする」という自然な付値 <InlineMath math="v" /> を決定する。この構成により、<InlineMath math="v(\neg\varphi) = \top" /> すなわち <InlineMath math="v(\varphi) = \bot" /> となるような具体的な付値（反証モデル）が構成でき、<InlineMath math="\nvDash \varphi" /> が示される。
+                    （このモデル構成の手法は「ヘンキン構成」と呼ばれ、後の述語論理の完全性定理 §5.2 でより詳細に学ぶ。）
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -61,62 +104,24 @@ export default function ProductAndOppositeCategories() {
 
             <ContentBox
                 type="example"
-                title="Example 1.4-1 (双対原理の応用と節約性)"
+                title="Example 1.4-1 (健全性と完全性の組み合わせの威力)"
             >
                 <p>
-                    双対原理のおかげで、圏論における定理の証明は「1つ証明すれば、裏返しの定理もタダでもらえる」という圧倒的な節約性を持つ。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>モノ射とエピ射：</strong> 前節で学んだ「モノ射（左キャンセル可能）」の矢印を逆向きにすると、そのまま「エピ射（右キャンセル可能）」の定義になる。つまり「モノ射はエピ射の双対」である。</li>
-                    <li>したがって、「2つのモノ射の合成はモノ射である」という定理を証明すれば、自動的に「2つのエピ射の合成はエピ射である」という定理も証明したことになる。</li>
-                    <li>Chapter 5で学ぶ「積（直積）」の双対は「余積（直和）」であり、「極限」の双対は「余極限」である。</li>
-                </ul>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">積圏</h2>
-
-            <p className="leading-relaxed">
-                2つの圏から、より大きな新しい圏を作る操作を定義します。これは2変数の関数（双関手）を考えるための基礎になります。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 1.4-2 (積圏 / Product Category)"
-            >
-                <p>
-                    2つの圏 <InlineMath math="\mathcal{C}" /> と <InlineMath math="\mathcal{D}" /> の<strong>積圏</strong> <InlineMath math="\mathcal{C} \times \mathcal{D}" /> を以下のように構成する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>対象：</strong> 両方の圏の対象のペア。すなわち <InlineMath math="(C, D)" /> （ただし <InlineMath math="C \in \mathrm{Ob}(\mathcal{C})" />, <InlineMath math="D \in \mathrm{Ob}(\mathcal{D})" />）。</li>
-                    <li><strong>射：</strong> 射のペア。ペア <InlineMath math="(C_1, D_1)" /> から <InlineMath math="(C_2, D_2)" /> への射は、<InlineMath math="f : C_1 \to C_2" /> と <InlineMath math="g : D_1 \to D_2" /> のペア <InlineMath math="(f, g)" /> である。</li>
-                    <li><strong>合成：</strong> 成分ごとに独立して合成する。<InlineMath math="(f_2, g_2) \circ (f_1, g_1) = (f_2 \circ f_1, g_2 \circ g_1)" />。</li>
-                    <li><strong>恒等射：</strong> <InlineMath math="\mathrm{id}_{(C, D)} = (\mathrm{id}_C, \mathrm{id}_D)" />。</li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title={<span>Example 1.4-2 (<InlineMath math="\mathbf{Vect} \times \mathbf{Vect}" /> とテンソル積)</span>}
-            >
-                <p>
-                    体上のベクトル空間の圏 <InlineMath math="\mathbf{Vect}" /> とそれ自身の積圏 <InlineMath math="\mathbf{Vect} \times \mathbf{Vect}" /> を考える。
-                    この圏の対象は、ベクトル空間のペア <InlineMath math="(V, W)" /> である。
+                    排中律 <InlineMath math="p \lor \neg p" /> をヒルベルト流の公理からのみで証明せよ、と言われると、前節の <InlineMath math="\varphi \to \varphi" /> 以上に非常に長く複雑なパズルを解く必要がある。
                 </p>
                 <p>
-                    Topic 3-11 で学んだ「テンソル積 <InlineMath math="\otimes" />」は、このペア <InlineMath math="(V, W)" /> を受け取って、新しい1つのベクトル空間 <InlineMath math="V \otimes W" /> を生み出す操作である。
-                    さらに、射のペア（線形写像 <InlineMath math="f : V_1 \to V_2" /> と <InlineMath math="g : W_1 \to W_2" />）に対しても、新しい線形写像 <InlineMath math="f \otimes g : V_1 \otimes W_1 \to V_2 \otimes W_2" /> を自然に割り当てる。
+                    しかし、完全性定理があるため我々はそのような苦労をする必要はない。<InlineMath math="p \lor \neg p" /> がトートロジーであることは、わずか2行の真理表を書けば誰でも証明できる。そして完全性定理が「トートロジーなら必ず証明列が存在する（<InlineMath math="\models \implies \vdash" />）」ことを保証してくれるため、真理表を書いた時点で「ヒルベルト流で証明可能である」ことが確定する。
                 </p>
                 <p>
-                    このように、積圏からの「圏と圏の間の写像」として定式化することで、テンソル積が空間だけでなく写像（関数の構造）も適切に保存する操作（双関手）であることが厳密に表現される。
+                    逆に、コンピュータに機械的な記号操作だけを行わせて（真理値の意味を知らなくても）定理を自動証明させた場合、健全性定理（<InlineMath math="\vdash \implies \models" />）のおかげで、出てきた結論が「絶対に真である」と人間が安心して信じることができる。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>圏の射の向きをすべて逆にして作られる圏を<strong>反対圏（双対圏） <InlineMath math="\mathcal{C}^{op}" /></strong> という。</li>
-                    <li><strong>双対原理：</strong> ある定理が圏論的に証明できるなら、その矢印をすべて逆にした定理（双対命題）も自動的に成立する。</li>
-                    <li>2つの圏の要素をペアにして新しい圏を作る操作を<strong>積圏 <InlineMath math="\mathcal{C} \times \mathcal{D}" /></strong> といい、多変数の圏論的構造（テンソル積など）の記述に用いられる。</li>
+                    <li><strong>健全性定理（<InlineMath math="\vdash \implies \models" />）：</strong> 証明できる式はすべてトートロジーである。システムは嘘をつかない。</li>
+                    <li><strong>完全性定理（<InlineMath math="\models \implies \vdash" />）：</strong> トートロジーはすべて証明できる。システムに不足はない。</li>
+                    <li>この2つの定理により、人間の直感的な「真理（意味）」と、機械的な「証明（構文）」が、命題論理においては完全に一致することが保証される。</li>
                 </ul>
             </ContentBox>
         </section>

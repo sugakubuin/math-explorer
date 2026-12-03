@@ -262,7 +262,7 @@ export default function Exercises2_2_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={10}>
                     <p>
-                        定理 5.1-1 の証明において、合成関数の微分 <InlineMath math="\frac{dz}{dt}" /> が偏微分 <InlineMath math="\frac{\partial f}{\partial x}" /> などの和で表されるための評価を行う際、<InlineMath math="f(x, y)" /> が「偏微分可能」であるだけでは不十分であり、「全微分可能」であることが本質的に用いられている。<br />
+                        Theorem 5.1-1 の証明において、合成関数の微分 <InlineMath math="\frac{dz}{dt}" /> が偏微分 <InlineMath math="\frac{\partial f}{\partial x}" /> などの和で表されるための評価を行う際、<InlineMath math="f(x, y)" /> が「偏微分可能」であるだけでは不十分であり、「全微分可能」であることが本質的に用いられている。<br />
                         全微分可能性による 1次近似式
                     </p>
                     <BlockMath math="\Delta z = \frac{\partial f}{\partial x} \Delta x + \frac{\partial f}{\partial y} \Delta y + \varepsilon(\Delta x, \Delta y)" />

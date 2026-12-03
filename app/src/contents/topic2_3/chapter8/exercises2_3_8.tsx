@@ -75,7 +75,7 @@ export default function Exercises2_3_Chapter8() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 8.1-1 の議論を再現する。
+                            Example 8.1-2 の議論を再現する。
                             <BlockMath math="|u_n(x)| = \left| \frac{\sin(nx)}{n^2} \right| \leq \frac{1}{n^2}" />
                             がすべての <InlineMath math="x" /> で成り立つ。<InlineMath math="M_n = 1/n^2" /> とおくと、正項級数 <InlineMath math="\sum 1/n^2" /> は収束する（<InlineMath math="p" />-級数の <InlineMath math="p=2 > 1" />）。
                             M判定法より、元の級数は <InlineMath math="\mathbb{R}" /> 上で一様収束する。

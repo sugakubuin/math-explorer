@@ -2,138 +2,155 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function Orientation() {
+export default function MonotoneOperatorsDefinitionAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                これまでの章で、多様体上の微分形式やその代数的な操作（外微分、引き戻し、内部積）を学んできました。
-                本章からは、微分形式を「積分」するという解析的な操作に踏み込みます。
-                多様体上で積分を定義するためには、空間全体で「表と裏」や「右と左」といった方向の基準が一貫して定まっている必要があります。この幾何学的な性質が<strong>向き付け（Orientation）</strong>です。
+            <p>
+                本節では、凸解析と最適化において非常に重要な役割を果たす「単調作用素」の概念を導入します。単調作用素は、実数値関数の単調増加性を多次元のベクトル空間（あるいはより一般のヒルベルト空間）上の作用素（写像）へと自然に拡張したものです。特に、凸関数の劣微分が単調作用素となるという事実は、最適化問題や変分不等式の解析において極めて強力な武器となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">向き付けの定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">単調作用素の定義</h2>
 
-            <p className="leading-relaxed">
-                ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> における重積分では、変数変換を行う際にヤコビ行列式の「絶対値」を掛けます。
-                しかし、微分形式（<InlineMath math="n" />-形式）の座標変換では、ヤコビ行列式がそのまま（絶対値なしで）掛かります。
-                したがって、積分値を座標系によらずに定めるためには、すべての座標変換のヤコビ行列式が正となるような特別なアトラス（座標系の集まり）を選べるかどうかが鍵となります。
+            <p>
+                まずは、単調作用素の基本的な定義から始めましょう。ここでは、一般に集合値写像（各点に対して部分集合を対応させる写像）を扱います。
             </p>
 
-            <ContentBox type="definition" title="Definition 6.1-1 (向き付け)">
+            <ContentBox type="definition" title="Definition 6.1-1 (単調作用素)">
                 <p>
-                    多様体 <InlineMath math="M" /> が<strong>向き付け可能（orientable）</strong>であるとは、<InlineMath math="M" /> のあるアトラス <InlineMath math="\{(U_\alpha, \varphi_\alpha)\}" /> が存在して、任意の <InlineMath math="U_\alpha \cap U_\beta \neq \emptyset" /> における座標変換
+                    集合値写像 <InlineMath math="T: \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> が<b>単調（monotone）</b>であるとは、任意の <InlineMath math="x, y \in \mathbb{R}^n" /> および <InlineMath math="u \in T(x)" />、<InlineMath math="v \in T(y)" /> に対して、以下の不等式が成り立つことである。
                 </p>
-                <BlockMath math="\varphi_\beta \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha \cap U_\beta) \to \varphi_\beta(U_\alpha \cap U_\beta)" />
-                <p className="mt-2">
-                    のヤコビ行列式が、至る所正（<InlineMath math="\det J > 0" />）となることである。
+                <BlockMath math="\langle u - v, x - y \rangle \geq 0" />
+            </ContentBox>
+
+            <p>
+                直感的には、入力の差 <InlineMath math="x - y" /> と出力の差 <InlineMath math="u - v" /> が同じ方向を向いている（内積が非負である）ことを意味しています。1次元の場合は、単調増加関数の定義そのものです。
+            </p>
+
+            <ContentBox type="example" title="Example 6.1-2">
+                <p>
+                    <InlineMath math="\mathbb{R}" /> 上の増加関数 <InlineMath math="T(x) = x^3" /> は単調作用素である。
                 </p>
-                <p className="mt-2">
-                    このようなアトラスを<strong>向き付けられたアトラス（oriented atlas）</strong>と呼び、このアトラスの選択（同値類）を <InlineMath math="M" /> の<strong>向き付け（orientation）</strong>という。
-                    向き付けが指定された多様体を、<strong>向き付けられた多様体（oriented manifold）</strong>と呼ぶ。
+                <p>
+                    実際に確認してみよう。<InlineMath math="u = x^3" />、<InlineMath math="v = y^3" /> とすると、
+                </p>
+                <BlockMath math="\begin{aligned} (x^3 - y^3)(x - y) &= (x - y)(x^2 + xy + y^2)(x - y) \\ &= (x - y)^2 \left( \left( x + \frac{y}{2} \right)^2 + \frac{3}{4}y^2 \right) \geq 0 \end{aligned}" />
+                <p>
+                    となり、単調性の条件を満たす。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                私たちが日常的に考える多くの多様体は向き付け可能です。
+            <p>
+                さらに、この単調性の不等式が厳密に成り立つ場合を定義します。
             </p>
 
-            <ContentBox type="example" title="Example 6.1-1 (球面)">
+            <ContentBox type="definition" title="Definition 6.1-2 (狭義単調作用素)">
                 <p>
-                    <InlineMath math="n" /> 次元球面 <InlineMath math="S^n" />（<InlineMath math="n \geq 1" />）は向き付け可能である。
+                    単調作用素 <InlineMath math="T" /> が<b>狭義単調（strictly monotone）</b>であるとは、<InlineMath math="x \neq y" /> のとき、任意の <InlineMath math="u \in T(x)" />、<InlineMath math="v \in T(y)" /> に対して以下の厳密な不等式が成り立つことである。
                 </p>
-                <p className="mt-2">
-                    直感的には、<InlineMath math="\mathbb{R}^{n+1}" /> の中の曲面として見たとき、「外側を向く法線ベクトル」を基準とすることで、各点の接空間に一貫した向き（右手系）を与えることができるためである。
-                    厳密には、例えば立体射影による2つのチャート <InlineMath math="(U_N, \varphi_N)" /> と <InlineMath math="(U_S, \varphi_S)" /> を考える。
-                    これらの座標変換のヤコビ行列式は負になるが、一方のチャートの座標の1つ（例えば <InlineMath math="x_1" />）の符号を反転させた新しいチャート <InlineMath math="\tilde{\varphi}_S" /> を用いることで、ヤコビ行列式を正に修正でき、向き付けられたアトラスが得られる。
-                </p>
+                <BlockMath math="\langle u - v, x - y \rangle > 0" />
             </ContentBox>
 
-            <p className="leading-relaxed">
-                一方で、向き付け不可能な多様体も存在します。その代表例がメビウスの帯です。
+            <p>
+                狭義単調作用素の代表的な例として、正定値行列による線形変換が挙げられます。
             </p>
 
-            <ContentBox type="example" title="Example 6.1-2 (メビウスの帯)">
+            <ContentBox type="example" title="Example 6.1-1">
                 <p>
-                    メビウスの帯は向き付け不可能（non-orientable）である。
+                    <InlineMath math="T(x) = Ax" /> で <InlineMath math="A" /> が正定値対称行列のとき、<InlineMath math="T" /> は狭義単調作用素である。
                 </p>
-                <p className="mt-2">
-                    帯に沿って「表」の面を塗りながら一周すると、元の場所に戻ってきたときには「裏」の面になってしまう。
-                    これは、局所的な座標系（右・上・表）を帯に沿って連続的に移動させると、一周して戻ったときに座標系の向きが反転（左・下・裏）してしまうことを意味する。
+                <p>
+                    <InlineMath math="x \neq y" /> とする。このとき、<InlineMath math="T(x) = Ax" />、<InlineMath math="T(y) = Ay" /> であるから、内積を計算すると
                 </p>
-                <p className="mt-2">
-                    数学的には、メビウスの帯を被覆するどんなアトラスをとっても、帯を一周するようなチャートの列のどこかで、必ずヤコビ行列式が負になる座標変換が含まれてしまうことが証明できる。
+                <BlockMath math="\begin{aligned} \langle Ax - Ay, x - y \rangle &= \langle A(x - y), x - y \rangle \\ &= (x - y)^T A (x - y) \end{aligned}" />
+                <p>
+                    <InlineMath math="A" /> は正定値行列であり、<InlineMath math="x - y \neq 0" /> であるため、<InlineMath math="(x - y)^T A (x - y) > 0" /> が成り立つ。よって <InlineMath math="T" /> は狭義単調である。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">向き付け可能性の判定</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">劣微分は単調作用素</h2>
 
-            <p className="leading-relaxed">
-                多様体が向き付け可能である場合、いくつの異なる向き付けが存在するのでしょうか。
-                連結な多様体であれば、答えは非常にシンプルです。
+            <p>
+                単調作用素の概念が凸解析において重要である最大の理由は、凸関数の劣微分が単調作用素になるという事実にあります。これにより、最適化問題（劣微分が <InlineMath math="0" /> を含む点を見つける問題）を、単調作用素の零点探索問題として統一的に扱うことができます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.1-1">
                 <p>
-                    <InlineMath math="M" /> が連結な多様体であるとする。<InlineMath math="M" /> が向き付け可能であるならば、<InlineMath math="M" /> には丁度2つの異なる向き付けが存在する。
+                    凸関数 <InlineMath math="f" /> の劣微分 <InlineMath math="\partial f" /> は単調作用素である。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="M" /> は向き付け可能なので、ある向き付けられたアトラス <InlineMath math="\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}" /> が存在する。
-                    このアトラスのすべてのチャートにおいて、最初の座標成分の符号を反転させたアトラス <InlineMath math="\overline{\mathcal{A}} = \{(U_\alpha, \overline{\varphi}_\alpha)\}" />（ただし <InlineMath math="\overline{\varphi}_\alpha = (-x^1, x^2, \ldots, x^n)" />）を考える。
+                    <InlineMath math="u \in \partial f(x)" />、<InlineMath math="v \in \partial f(y)" /> とする。劣勾配の定義より、すべての点において以下が成り立つ。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="\overline{\mathcal{A}}" /> の座標変換のヤコビ行列式は、<InlineMath math="\mathcal{A}" /> のヤコビ行列式に <InlineMath math="(-1) \times (-1) = 1" /> を掛けたものになるため、やはり至る所正である。
-                    したがって <InlineMath math="\overline{\mathcal{A}}" /> も向き付けられたアトラスである。
-                    しかし、<InlineMath math="\mathcal{A}" /> と <InlineMath math="\overline{\mathcal{A}}" /> の間の座標変換（恒等写像の表現）のヤコビ行列式は <InlineMath math="-1" /> であるため、これらは異なる向き付けを定める。
+                <BlockMath math="f(y) \geq f(x) + \langle u, y - x \rangle"
+                />
+                <BlockMath math="f(x) \geq f(y) + \langle v, x - y \rangle"
+                />
+                <p>
+                    これら2つの不等式を辺々足し合わせると、
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="M" /> が連結であるため、ある点で向き（ヤコビ行列式の符号）が一致する2つの向き付けられたアトラスは、すべての点で向きが一致しなければならない（符号が連続的に <InlineMath math="1" /> から <InlineMath math="-1" /> に飛ぶことはないため）。
-                    したがって、向き付けはこの2種類（「正の向き」と「負の向き」）しか存在しない。
+                <BlockMath math="f(y) + f(x) \geq f(x) + f(y) + \langle u, y - x \rangle + \langle v, x - y \rangle"
+                />
+                <p>
+                    整理すると、
+                </p>
+                <BlockMath math="\begin{aligned} 0 &\geq \langle u, y - x \rangle + \langle v, x - y \rangle \\ &= -\langle u, x - y \rangle + \langle v, x - y \rangle \\ &= -\langle u - v, x - y \rangle \end{aligned}"
+                />
+                <p>
+                    したがって、<InlineMath math="\langle u - v, x - y \rangle \geq 0" /> を得る。よって <InlineMath math="\partial f" /> は単調作用素である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                次元によって向き付け可能性が変わる興味深い例として、実射影空間があります。
+            <p>
+                この命題を、具体的な関数について確認してみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 6.1-3 (実射影空間)">
+            <ContentBox type="example" title="Example 6.1-3">
                 <p>
-                    <InlineMath math="n" /> 次元実射影空間 <InlineMath math="\mathbb{R}P^n" /> は、<InlineMath math="n" /> が奇数のときは向き付け可能であり、<InlineMath math="n" /> が偶数のときは向き付け不可能である。
+                    関数 <InlineMath math="f(x) = |x|" /> の劣微分 <InlineMath math="\partial f" /> の単調性を検証する。
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="\mathbb{R}P^n" /> は、球面 <InlineMath math="S^n" /> の対蹠点（対極にある点）<InlineMath math="x" /> と <InlineMath math="-x" /> を同一視して得られる商空間である。
-                    対蹠写像 <InlineMath math="A(x) = -x" /> は <InlineMath math="\mathbb{R}^{n+1}" /> の線形変換として行列式 <InlineMath math="(-1)^{n+1}" /> を持つ。
-                    これが <InlineMath math="S^n" /> の向きを保つのは、<InlineMath math="n+1" /> が偶数、すなわち <InlineMath math="n" /> が奇数のときである。
+                <p>
+                    <InlineMath math="f(x) = |x|" /> の劣微分は以下のように与えられる（§3.1 参照）。
                 </p>
-                <p className="mt-2">
-                    例えば、<InlineMath math="\mathbb{R}P^1" /> は円周 <InlineMath math="S^1" /> と同相であり向き付け可能である。
-                    一方、<InlineMath math="\mathbb{R}P^2" />（実射影平面）はメビウスの帯を部分空間として含むため、向き付け不可能である。
+                <BlockMath math="\partial f(x) = \begin{cases} \{1\} & (x > 0) \\ [-1, 1] & (x = 0) \\ \{-1\} & (x < 0) \end{cases}" />
+                <p>
+                    いくつかのケースで単調性の条件 <InlineMath math="(u - v)(x - y) \geq 0" /> を確認する。
+                </p>
+                <ul>
+                    <li>
+                        <InlineMath math="x = 1, y = -1" /> のとき：<InlineMath math="u \in \partial f(1) = \{1\}" /> より <InlineMath math="u = 1" />。<InlineMath math="v \in \partial f(-1) = \{-1\}" /> より <InlineMath math="v = -1" />。
+                        <BlockMath math="(u - v)(x - y) = (1 - (-1))(1 - (-1)) = 2 \times 2 = 4 \geq 0" />
+                    </li>
+                    <li>
+                        <InlineMath math="x = 0, y = 2" /> のとき：<InlineMath math="u \in \partial f(0) = [-1, 1]" /> から例えば <InlineMath math="u = 1/2" /> をとる。<InlineMath math="v \in \partial f(2) = \{1\}" /> より <InlineMath math="v = 1" />。
+                        <BlockMath math="\begin{aligned} (u - v)(x - y) &= \left(\frac{1}{2} - 1\right)(0 - 2) \\ &= \left(-\frac{1}{2}\right)(-2) = 1 \geq 0 \end{aligned}" />
+                    </li>
+                </ul>
+                <p>
+                    どの場合も確かに単調性の条件を満たしていることがわかる。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="積分と向き付け">
+            <ContentBox type="remark" title="一般化への展望">
                 <p>
-                    本章の目的である「多様体上の積分」は、向き付け可能な多様体上で、かつ向き付けを一つ固定した上で定義されます。
-                    向き付けを反転させると、積分の値は符号が反転します（<InlineMath math="\int_{-M} \omega = -\int_M \omega" />）。
-                    メビウスの帯のような向き付け不可能な多様体上では、微分形式の積分を大域的に定義することはできません。
-                    （ただし、「密度（density）」と呼ばれる別の幾何学的対象を導入すれば、向き付け不可能な多様体上でも体積や積分を定義することが可能です。）
+                    本節で導入した単調作用素の理論は、凸最適化問題の最適性条件（フェルマの規則）や変分不等式を、単調作用素の零点問題 <InlineMath math="0 \in T(x)" /> として統一的に扱う強固な枠組みを提供します。
+                    さらに、この概念は有限次元空間にとどまらず、4-1 関数解析において無限次元ヒルベルト空間上の非線形作用素の理論へと自然に一般化されます。そこでは、偏微分方程式の弱解の存在を示すための強力なツールとして機能します。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>多様体が向き付け可能であるとは、すべての座標変換のヤコビ行列式が正となるアトラスが存在することである。</li>
-                    <li>球面やトーラスは向き付け可能だが、メビウスの帯や偶数次元の実射影空間は向き付け不可能である。</li>
-                    <li>連結で向き付け可能な多様体には、丁度2つの異なる向き付け（正と負）が存在する。</li>
+                    <li>集合値写像 <InlineMath math="T" /> が単調作用素であるとは、<InlineMath math="u \in T(x), v \in T(y)" /> に対して <InlineMath math="\langle u - v, x - y \rangle \geq 0" /> が成り立つこと。</li>
+                    <li>正定値行列による線形写像などは狭義単調作用素の例となる。</li>
+                    <li>任意の凸関数の劣微分 <InlineMath math="\partial f" /> は単調作用素となる。これが凸解析と単調作用素理論を結ぶ最も重要な事実である。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -83,7 +83,7 @@ export default function AnalyticDescriptionOfGroupLaw() {
                 上で見たように、楕円曲線上の加法は直線と3次曲線の交点を求める代数的な操作で計算できます。これを <InlineMath math="x" /> 座標、すなわち <InlineMath math="\wp" /> 関数について書き下すと、次のような美しい加法公式が得られます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.3-2 (\wp 関数の加法公式)">
+            <ContentBox type="theorem" title={<>Theorem 5.3-2 (<span className="tracking-normal"><InlineMath math="\wp" /></span> 関数の加法公式)</>}>
                 <p>
                     独立な変数 <InlineMath math="z, w \notin \Lambda" />（ただし <InlineMath math="z \pm w \notin \Lambda" />）に対して、次が成り立つ：
                 </p>

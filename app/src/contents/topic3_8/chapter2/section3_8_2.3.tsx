@@ -2,161 +2,109 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ElementOrder() {
+export default function EnumerationApplications() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群の特定の元を繰り返し演算したときに、何回目で単位元に戻るかという性質は、群の構造を解明するための鍵となります。
-                本節では、この「位数」の定義とその数学的な諸性質について解説します。
+            <p>
+                前節で証明したバーンサイドの補題を利用して、離散数学でよく登場する「ネックレス問題」や、三次元の立体に対する彩色問題など、より具体的な数え上げ問題への応用手法を見ていきましょう。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">元の位数の定義と整除性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ネックレスの数え上げ</h2>
 
-            <p className="leading-relaxed">
-                まず、ある元を何乗（何回演算）すれば単位元になるか、という概念を定義します。
+            <p>
+                円状に並んだビーズに色を塗る問題を考えます。ネックレスは回転させたり、裏返したりして同じになるものは同じネックレスとみなします。これはまさに二面体群 <InlineMath math="D_n" /> の作用による軌道を数える問題です。
             </p>
 
-            <ContentBox type="definition" title="Definition 2.3-1 (元の位数)">
+            <ContentBox type="example" title="Example 2.3-1 (3 色・4 ビーズのネックレス)">
                 <p>
-                    群 <InlineMath math="G" /> の元 <InlineMath math="a" /> に対し、<InlineMath math="a^n = e" /> （単位元）となる最小の正の整数 <InlineMath math="n" /> を、元 <InlineMath math="a" /> の<b>位数 (Order)</b>と呼び、<InlineMath math="\text{ord}(a)" /> または <InlineMath math="|a|" /> と記す。
-                    そのような正整数 <InlineMath math="n" /> が存在しない場合、<InlineMath math="\text{ord}(a) = \infty" /> であるという。
+                    3 種類の色のビーズを使って、4 個のビーズからなるネックレスを作ります。回転と裏返しで一致するものは同じとみなすとき、作れるネックレスの種類は何通りでしょうか。
                 </p>
-            </ContentBox>
-
-            <ContentBox type="note" title="用語の注意：2つの「位数」">
                 <p>
-                    群論において「位数 (Order)」という言葉は、文脈によって以下の 2 つの意味で使い分けられるため注意が必要である：
+                    作用する群は二面体群 <InlineMath math="D_4" />（位数 8）であり、作用を受ける集合 <InlineMath math="X" /> は 4 つのビーズに 3 色を塗るすべての方法（<InlineMath math="|X| = 3^4 = 81" /> 通り）です。各要素 <InlineMath math="g \in D_4" /> の不動点数 <InlineMath math="|X^g|" /> を計算します。
                 </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><b>群の位数</b>：群 <InlineMath math="G" /> の集合としての大きさ（元の個数）のこと。 <InlineMath math="|G|" /> と記す。</li>
-                    <li><b>元の位数</b>：本節で定義した、特定の元 <InlineMath math="a" /> を単位元に戻す最小の指数。 <InlineMath math="\text{ord}(a)" /> と記す。</li>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="e" /> (0度回転)：4つの頂点は独立に選べる。<InlineMath math="|X^e| = 3^4 = 81" />。</li>
+                    <li><InlineMath math="r, r^3" /> (90, 270度回転)：全体が1つのサイクルをなすため、1色のみ。<InlineMath math="|X^r| = |X^{r^3}| = 3^1 = 3" />。</li>
+                    <li><InlineMath math="r^2" /> (180度回転)：対角のペアが2組。各組に色を選べる。<InlineMath math="|X^{r^2}| = 3^2 = 9" />。</li>
+                    <li>辺の中点を通る反射 (2本)：2つのペアが入れ替わる。各ペアに色を選べる。<InlineMath math="|X^g| = 3^2 = 9" />。</li>
+                    <li>対角線を通る反射 (2本)：対角線上の2点は固定（2か所）、残りの2点がペア（1組）。計3つの独立した選択がある。<InlineMath math="|X^g| = 3^3 = 27" />。</li>
                 </ul>
-                <p className="mt-2">
-                    Proposition 2.3-2 で示す通り、「元 <InlineMath math="a" /> の位数」は「<InlineMath math="a" /> が生成する巡回群 <InlineMath math="\langle a \rangle" /> の位数」に一致する。
+                <p>
+                    これらをバーンサイドの補題の公式に代入すると、
+                </p>
+                <BlockMath math="\begin{aligned} k &= \frac{1}{8} (81 + 3 + 3 + 9 + 9 \times 2 + 27 \times 2) \\ &= \frac{81 + 6 + 9 + 18 + 54}{8} = \frac{168}{8} = 21 \text{ 種類} \end{aligned}" />
+                <p>
+                    となります。
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                位数は、周期的な現象における「周期」に対応する概念であり、べき乗が単位元になるすべての指数に関わってきます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.3-1 (位数の整除性)">
+            <ContentBox type="example" title="Example 2.3-2 (2 色・6 ビーズのネックレス)">
                 <p>
-                    <InlineMath math="\text{ord}(a) = n < \infty" /> のとき、任意の整数 <InlineMath math="m" /> について次が成り立つ。
-                    <BlockMath math="a^m = e \iff n \text{ が } m \text{ を割り切る } (n \mid m)" />
+                    2 色のビーズを使って、6 個のビーズからなるネックレスを作ります。回転と裏返しで一致するものは同じとみなします。
                 </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
                 <p>
-                    (<InlineMath math="\impliedby" />) <InlineMath math="m = nq" /> と書けるとき、<InlineMath math="a^m = (a^n)^q = e^q = e" /> である。
+                    作用する群は二面体群 <InlineMath math="D_6" />（位数 12）であり、要素の総数は <InlineMath math="|X| = 2^6 = 64" /> 通りです。<InlineMath math="D_6" /> の要素は 6 つの回転と 6 つの反射からなります。各 <InlineMath math="g" /> が <InlineMath math="X" /> をいくつ固定するか（すなわち独立して色を決められるサイクルの数 <InlineMath math="c(g)" /> を用いて <InlineMath math="2^{c(g)}" />）を求めます。
                 </p>
-                <p className="mt-2">
-                    (<InlineMath math="\implies" />) <InlineMath math="m" /> を <InlineMath math="n" /> で割り、<InlineMath math="m = nq + r" /> (<InlineMath math="0 \leq r < n" />) とする。
-                    <BlockMath math="e = a^m = a^{nq+r} = (a^n)^q a^r = e^q a^r = a^r" />
-                    ここで、位数の定義より <InlineMath math="n" /> は <InlineMath math="a^k = e" /> となる最小の正整数であった。
-                    <InlineMath math="0 \leq r < n" /> かつ <InlineMath math="a^r = e" /> を満たすには、<InlineMath math="r = 0" /> でなければならない。
-                    したがって <InlineMath math="n" /> は <InlineMath math="m" /> を割り切る。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この性質から、巡回的な構造における周期性が明確になります。また、元の位数と、その元が生成する部分群の位数との間には密接な関係があります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.3-2 (生成された部分群の位数)">
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><InlineMath math="e" />（0度回転）：<InlineMath math="2^6 = 64" />（1個）</li>
+                    <li><InlineMath math="r, r^5" />（60, 300度回転）：全体で1サイクルなので <InlineMath math="2^1 = 2" />（2個）</li>
+                    <li><InlineMath math="r^2, r^4" />（120, 240度回転）：長さ3のサイクルが2つなので <InlineMath math="2^2 = 4" />（2個）</li>
+                    <li><InlineMath math="r^3" />（180度回転）：長さ2のサイクルが3つなので <InlineMath math="2^3 = 8" />（1個）</li>
+                    <li>対角線を通る反射：軸上に2点、残り4点が2ペア。独立な選択は <InlineMath math="2 + 2 = 4" /> 個。<InlineMath math="2^4 = 16" />（3個）</li>
+                    <li>向かい合う辺の中点を通る反射：すべて2点ずつの3ペア。独立な選択は 3 個。<InlineMath math="2^3 = 8" />（3個）</li>
+                </ul>
                 <p>
-                    群 <InlineMath math="G" /> の各元について、<InlineMath math="|\langle a \rangle| = \text{ord}(a)" /> が成り立つ。
+                    バーンサイドの補題より、
                 </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\text{ord}(a) = n" /> とすると、<InlineMath math="\langle a \rangle = \{e, a, a^2, \dots, a^{n-1} \}" /> であることを示せばよい。
-                    これらの <InlineMath math="n" /> 個の元がすべて相異なることは、もし <InlineMath math="a^i = a^j" /> (<InlineMath math="0 \leq i < j < n" />) とすると <InlineMath math="a^{j-i} = e" /> となり、指数 <InlineMath math="j-i" /> が <InlineMath math="0 < j-i < n" /> で位数の最小性に矛盾することからわかる。
-                    また、任意の <InlineMath math="k \in \mathbb{Z}" /> に対し、<InlineMath math="k = nq + r" /> (<InlineMath math="0 \leq r < n" />) とすると <InlineMath math="a^k = a^r" /> となり、上の集合に必ず含まれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <BlockMath math="\begin{aligned} k &= \frac{1}{12} (64 \times 1 + 2 \times 2 + 4 \times 2 + 8 \times 1 + 16 \times 3 + 8 \times 3) \\ &= \frac{64 + 4 + 8 + 8 + 48 + 24}{12} = \frac{156}{12} = 13 \text{ 種類} \end{aligned}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">位数の計算例と性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">立体の彩色と発展</h2>
 
-            <p className="leading-relaxed">
-                具体的な群において、各元の位数を計算してその規則性を確認してみましょう。
+            <p>
+                バーンサイドの補題は、平面図形だけでなく立体図形の彩色にも応用できます。三次元の回転を群の元として捉えます。
             </p>
 
-            <ContentBox type="example" title="Example 2.3-1 (ℤ/6ℤ の各元の位数)">
+            <ContentBox type="example" title="Example 2.3-3 (正四面体の面の 3 彩色)">
                 <p>
-                    剰余群 <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> の元は以下の位数を持つ：
+                    正四面体の 4 つの面を 3 種類の色で塗る方法を考えます。空間内で回転させて一致する塗り方は同じものとみなします。
                 </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="\text{ord}(\bar{0}) = 1" /></li>
-                    <li><InlineMath math="\text{ord}(\bar{1}) = 6" /></li>
-                    <li><InlineMath math="\text{ord}(\bar{2}) = 3" /></li>
-                    <li><InlineMath math="\text{ord}(\bar{3}) = 2" /></li>
-                    <li><InlineMath math="\text{ord}(\bar{4}) = 3" /></li>
-                    <li><InlineMath math="\text{ord}(\bar{5}) = 6" /></li>
+                <p>
+                    正四面体の回転群は、交代群 <InlineMath math="A_4" />（位数 12）と同型です。面に対する作用を考えます。各共役類ごとに不動点数 <InlineMath math="|X^g| = 3^{c(g)}" /> を計算します。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><b>恒等変換（1 個）：</b> <InlineMath math="e" />。4 つの面は独立。<InlineMath math="c(e) = 4" /> より <InlineMath math="|X^e| = 3^4 = 81" />。</li>
+                    <li><b>頂点と対面の中心を通る軸周りの 120 度・240 度回転（8 個）：</b> 1 つの面（底面）は固定され、残りの 3 つの面は巡回します。独立な面は底面と側面グループの 2 つ。 <InlineMath math="c(g) = 2" /> より <InlineMath math="|X^g| = 3^2 = 9" />。</li>
+                    <li><b>ねじれの位置にある辺の中点を結ぶ軸周りの 180 度回転（3 個）：</b> 4 つの面が 2 つのペアになって入れ替わります。独立な選択は 2 つ。 <InlineMath math="c(g) = 2" /> より <InlineMath math="|X^g| = 3^2 = 9" />。</li>
                 </ul>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                非可換群でも同様の計算を行うことができます。
-            </p>
-
-            <ContentBox type="example" title="Example 2.3-2 (対称群 S_3 の各元の位数)">
                 <p>
-                    3次対称群 <InlineMath math="S_3" /> の位数は以下の通り：
+                    バーンサイドの補題より、
                 </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="\text{ord}(e) = 1" /></li>
-                    <li><InlineMath math="\text{ord}((12)) = \text{ord}((23)) = \text{ord}((13)) = 2" /> （互換）</li>
-                    <li><InlineMath math="\text{ord}((123)) = \text{ord}((132)) = 3" /> （3次巡回置換）</li>
-                </ul>
-                <p className="mt-2 text-sm italic">
-                    ※有限群では、各元の位数は必ず群全体の位数を割り切る（ラグランジュの定理の帰結）ことが知られています。ここでは <InlineMath math="1, 2, 3" /> はすべて <InlineMath math="6" /> の約数となっています。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                最後に、ある元のべき乗がどのような位数を持つかを決定する有用な命題を紹介します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.3-3 (べき乗の位数)">
+                <BlockMath math="\begin{aligned} k &= \frac{1}{12} (81 \times 1 + 9 \times 8 + 9 \times 3) \\ &= \frac{81 + 72 + 27}{12} = \frac{180}{12} = 15 \text{ 種類} \end{aligned}" />
                 <p>
-                    <InlineMath math="\text{ord}(a) = n" /> のとき、任意の整数 <InlineMath math="k" /> について
-                    <BlockMath math="\text{ord}(a^k) = \frac{n}{\gcd(k, n)}" />
-                    が成り立つ。
+                    となります。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
+            <ContentBox type="remark" title="ポリャの数え上げ定理への発展">
                 <p>
-                    <InlineMath math="\text{ord}(a^k) = m" /> とおく。<InlineMath math="(a^k)^m = a^{km} = e" /> の必要十分条件は、Proposition 2.3-1 より <InlineMath math="km" /> が <InlineMath math="n" /> の倍数であることである。
-                    <BlockMath math="km \in n\mathbb{Z} \iff \frac{k}{\gcd(k, n)}m \in \frac{n}{\gcd(k, n)}\mathbb{Z}" />
-                    <InlineMath math="\frac{k}{\gcd(k, n)}" /> と <InlineMath math="\frac{n}{\gcd(k, n)}" /> は互いに素であるから、これは <InlineMath math="m" /> が <InlineMath math="\frac{n}{\gcd(k, n)}" /> の倍数であることと同値である。
-                    したがって最小の正整数 <InlineMath math="m" /> は <InlineMath math="\frac{n}{\gcd(k, n)}" /> である。
+                    バーンサイドの補題は「全体の塗り方が何通りあるか」を求めるには非常に強力ですが、「赤が 2 面、青が 1 面、緑が 1 面の塗り方は何通りか？」といった「色ごとの個数（重み）」を指定した数え上げには直接使えません。
                 </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>
+                    この制約を突破し、色ごとに変数を用意した「サイクル指標（Cycle Index）」という多項式を用いて、すべての配色のパターンを母関数の形で一挙に導き出すのが<b>ポリャの数え上げ定理（Pólya Enumeration Theorem）</b>です。ポリャの定理はバーンサイドの補題の自然な拡張であり、組合せ論においてさらに高度な数え上げを行うための究極のツールとなります。詳細は「A-2 組合せ論」のトピックで学びます。
+                </p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>元 <InlineMath math="a" /> を何回演算すれば単位元になるかを表す最小の正整数を、その元の位数（<InlineMath math="\text{ord}(a)" />）という。</li>
-                    <li><InlineMath math="a^m = e" /> となるのは、指数 <InlineMath math="m" /> が位数の倍数である時に限られる。</li>
-                    <li>生成された部分群の位数は、その元の位数に等しい。</li>
-                    <li>元 <InlineMath math="a^k" /> の位数は、元の位数 <InlineMath math="n" /> を <InlineMath math="\gcd(k, n)" /> で割ることで求められる。</li>
+                    <li>ネックレスや多角形の彩色問題は、二面体群 <InlineMath math="D_n" /> の作用による軌道の数を求める問題として定式化できる。</li>
+                    <li>立体の彩色問題は、その立体の回転群（対称群や交代群の部分群など）の作用として捉えられる。</li>
+                    <li>各群の要素が対象を「いくつの独立したサイクル（軌道）に分解するか」を見極めることで、不動点の数（<InlineMath math="(\text{色数})^{\text{サイクル数}}" />）を簡単に計算できる。</li>
+                    <li>色ごとの詳細な数え上げを行う場合には、バーンサイドの補題を一般化した「ポリャの数え上げ定理」が用いられる。</li>
                 </ul>
             </ContentBox>
         </section>

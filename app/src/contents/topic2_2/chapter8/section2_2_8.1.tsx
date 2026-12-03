@@ -59,68 +59,33 @@ export default function Section2_2_8_1() {
             </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ここでは連続関数の中間値の定理と導関数の定義を用いた初等的な証明を与える。
-                </p>
-                <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[1. 陰関数の存在と一意性]</p>
-                <p className="mt-2">
-                    仮定より <InlineMath math="F_y(a, b) \neq 0" /> である。一般性を失わず、<InlineMath math="F_y(a, b) > 0" /> と仮定する（負の場合は <InlineMath math="-F" /> を考えればよい）。
-                    <InlineMath math="F" /> は <InlineMath math="C^1" /> 級なので <InlineMath math="F_y" /> は連続関数である。したがって、点 <InlineMath math="(a, b)" /> のある近傍が存在し、その領域内では常に <InlineMath math="F_y(x, y) > 0" /> となる。
-                </p>
-                <p className="mt-2">
-                    この近傍内で、<InlineMath math="x = a" /> を固定した1変数関数 <InlineMath math="\phi(y) = F(a, y)" /> を考えると、<InlineMath math="\phi'(y) = F_y(a, y) > 0" /> となるため、<InlineMath math="\phi(y)" /> は <InlineMath math="y" /> について単調増加である。
-                    また仮定より <InlineMath math="\phi(b) = F(a, b) = 0" /> である。
-                </p>
-                <p className="mt-2">
-                    したがって、十分に小さな定数 <InlineMath math="\varepsilon > 0" /> を用いて区間 <InlineMath math="[b-\varepsilon, b+\varepsilon]" /> をとると、単調増加性より
-                </p>
-                <BlockMath math="F(a, b-\varepsilon) < 0 \quad \text{かつ} \quad F(a, b+\varepsilon) > 0" />
-                <p className="mt-2">
-                    が成り立つ。<InlineMath math="F" /> は連続関数であるから、<InlineMath math="x = a" /> から少しずらしてもこの符号関係は保たれる。
-                    すなわち、ある十分に小さな <InlineMath math="\delta > 0" /> が存在して、区間 <InlineMath math="I = (a-\delta, a+\delta)" /> 内の任意の <InlineMath math="x" /> に対して、
-                </p>
-                <BlockMath math="F(x, b-\varepsilon) < 0 \quad \text{かつ} \quad F(x, b+\varepsilon) > 0" />
-                <p className="mt-2">
-                    となる。ここで任意の固定された <InlineMath math="x \in I" /> に対して、中間値の定理を閉区間 <InlineMath math="[b-\varepsilon, b+\varepsilon]" /> に適用すると、<InlineMath math="F(x, y) = 0" /> を満たす <InlineMath math="y" /> が少なくとも1つ存在する。
-                    さらに、考えている領域内では <InlineMath math="F_y(x, y) > 0" /> であり <InlineMath math="y" /> について単調増加であるから、そのような <InlineMath math="y" /> は区間内にただ一つしか存在しない。
-                </p>
-                <p className="mt-2">
-                    この「ただ一つ定まる <InlineMath math="y" />」を <InlineMath math="x" /> の関数として <InlineMath math="y = f(x)" /> と定義する。
-                    これにより、<InlineMath math="I" /> 上で <InlineMath math="F(x, f(x)) = 0" /> を満たす一意の関数 <InlineMath math="f" /> が構成された。また構成方法から <InlineMath math="b = f(a)" /> である。
-                </p>
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[2. 陰関数の連続性]</p>
-                <p className="mt-2">
-                    構成で用いた <InlineMath math="\varepsilon > 0" /> は、領域内に収まる範囲で任意に小さく取れた。
-                    任意の <InlineMath math="\varepsilon" /> に対して対応する <InlineMath math="\delta" /> が存在して <InlineMath math="x \in (a-\delta, a+\delta)" /> ならば <InlineMath math="f(x) \in (b-\varepsilon, b+\varepsilon)" /> となることは、まさに <InlineMath math="f(x)" /> が <InlineMath math="x=a" /> で連続であること（<InlineMath math="\varepsilon-\delta" /> 論法）を意味する。
-                    <InlineMath math="x=a" /> 以外の <InlineMath math="I" /> の点でも同様の議論が成り立つため、<InlineMath math="f(x)" /> は <InlineMath math="I" /> 上で連続である。
-                </p>
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[3. 陰関数の微分可能性]</p>
-                <p className="mt-2">
-                    任意の点 <InlineMath math="x \in I" /> と増分 <InlineMath math="\Delta x \neq 0" /> を考える（<InlineMath math="x + \Delta x \in I" />）。
-                    対応する <InlineMath math="y" /> の増分を <InlineMath math="\Delta y = f(x + \Delta x) - f(x)" /> とする。
-                    <InlineMath math="f(x)" /> は連続であるから、<InlineMath math="\Delta x \to 0" /> のとき <InlineMath math="\Delta y \to 0" /> である。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="F" /> のテーラー展開（または平均値の定理の2変数拡張）により、
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    0 &= F(x + \Delta x, y + \Delta y) - F(x, y) \\
-                                      &= F_x(x, y)\Delta x + F_y(x, y)\Delta y + o(\sqrt{(\Delta x)^2 + (\Delta y)^2})
-                                \end{aligned}" />
-                <p className="mt-2">
-                    と書ける。ここで <InlineMath math="\Delta x > 0" /> として両辺を <InlineMath math="\Delta x" /> で割り、極限 <InlineMath math="\Delta x \to 0" /> を考えると（高次項は消え）、
-                </p>
-                <BlockMath math="0 = F_x(x,y) + F_y(x,y) \frac{\Delta y}{\Delta x}" />
-                <p className="mt-2">
-                    <InlineMath math="F_y(x,y) \neq 0" /> であるから、偏導関数が存在し、
-                </p>
-                <BlockMath math="\lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = f'(x) = - \frac{F_x(x, y)}{F_y(x, y)}" />
-                <p className="mt-2">
-                    となる。右辺は <InlineMath math="x" /> と <InlineMath math="y=f(x)" /> の連続関数であるから、導関数 <InlineMath math="f'(x)" /> は連続である。よって <InlineMath math="f" /> は <InlineMath math="C^1" /> 級である。
-                </p>
+                <p><InlineMath math="F_y(a,b) \neq 0" /> であるから、<InlineMath math="F" /> を <InlineMath math="-F" /> に取り替えて <InlineMath math="F_y(a,b) > 0" /> としてよい。<InlineMath math="F" /> は <InlineMath math="C^1" /> 級なので <InlineMath math="F_y" /> は連続であり、<InlineMath math="r > 0" /> を十分小さく取れば、閉長方形 <InlineMath math="R = [a-r, a+r] \times [b-r, b+r]" /> は <InlineMath math="D" /> に含まれ、<InlineMath math="R" /> 上で <InlineMath math="F_y > 0" /> が成り立つ。</p>
+                <p className="mt-2">存在と一意性を示す。各 <InlineMath math="x \in [a-r, a+r]" /> に対して、<InlineMath math="y \mapsto F(x,y)" /> は <InlineMath math="[b-r, b+r]" /> で狭義単調増加である。<InlineMath math="F(a,b) = 0" /> であるから <InlineMath math="F(a, b-r) < 0 < F(a, b+r)" /> が成り立つ。<InlineMath math="F" /> は連続であるから、<InlineMath math="0 < \delta \leq r" /> を十分小さく取れば、<InlineMath math="I = (a-\delta, a+\delta)" /> の任意の <InlineMath math="x" /> に対して <InlineMath math="F(x, b-r) < 0 < F(x, b+r)" /> が成り立つ。このとき、各 <InlineMath math="x \in I" /> について、中間値の定理より <InlineMath math="F(x,y) = 0" /> をみたす <InlineMath math="y \in J = (b-r, b+r)" /> が存在し、単調性より、それはただ1つである。これを <InlineMath math="f(x)" /> と定める。<InlineMath math="F(a,b) = 0" /> と一意性から <InlineMath math="f(a) = b" /> であり、<InlineMath math="I \times J" /> 内の解は <InlineMath math="y = f(x)" /> に限られる。</p>
+                <p className="mt-2"><InlineMath math="f" /> の連続性を示す。<InlineMath math="x_0 \in I" />、<InlineMath math="y_0 = f(x_0)" /> とし、<InlineMath math="[y_0 - \varepsilon, y_0 + \varepsilon] \subset J" /> となる <InlineMath math="\varepsilon > 0" /> を任意に取る。単調性より <InlineMath math="F(x_0, y_0 - \varepsilon) < 0 < F(x_0, y_0 + \varepsilon)" /> であり、<InlineMath math="F" /> の連続性から、<InlineMath math="|x - x_0|" /> が十分小さければ <InlineMath math="F(x, y_0 - \varepsilon) < 0 < F(x, y_0 + \varepsilon)" /> が成り立つ。このとき <InlineMath math="F(x, f(x)) = 0" /> をみたす <InlineMath math="f(x)" /> は、中間値の定理と単調性により <InlineMath math="(y_0 - \varepsilon, y_0 + \varepsilon)" /> の中にある。よって <InlineMath math="f" /> は <InlineMath math="x_0" /> で連続である。</p>
+                <p className="mt-2"><InlineMath math="f" /> の微分可能性を示す。<InlineMath math="x, x + h \in I" /> とし、<InlineMath math="y = f(x)" />、<InlineMath math="k = f(x+h) - f(x)" /> とおく。<InlineMath math="R" /> は凸であるから、線分 <InlineMath math="\{(x + th, y + tk) : 0 \leq t \leq 1\}" /> は <InlineMath math="R" /> に含まれる。<InlineMath math="g(t) = F(x + th, y + tk)" /> に平均値の定理を適用すると、<InlineMath math="g(1) = g(0) = 0" /> より、ある <InlineMath math="\theta \in (0,1)" /> が存在して</p>
+                <BlockMath math="0 = g'(\theta) = F_x(\xi)\,h + F_y(\xi)\,k, \qquad \xi = (x + \theta h,\ y + \theta k)" />
+                <p className="mt-2">となる。<InlineMath math="F_y(\xi) > 0" /> であるから <InlineMath math="\dfrac{k}{h} = -\dfrac{F_x(\xi)}{F_y(\xi)}" /> である。<InlineMath math="h \to 0" /> のとき、<InlineMath math="f" /> の連続性より <InlineMath math="k \to 0" /> なので <InlineMath math="\xi \to (x, y)" /> であり、<InlineMath math="F_x, F_y" /> の連続性から</p>
+                <BlockMath math="f'(x) = \lim_{h \to 0}\frac{k}{h} = -\frac{F_x(x, f(x))}{F_y(x, f(x))}" />
+                <p className="mt-2">を得る。右辺は <InlineMath math="x" /> の連続関数であるから、<InlineMath math="f" /> は <InlineMath math="C^1" /> 級である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                定理の主張を具体的な曲線で確かめてみます。まず条件が成り立つ点と、成り立たない点の両方を円で見比べます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.1-1 (円の陰関数)">
+                <p>円 <InlineMath math="x^2 + y^2 = 1" /> すなわち <InlineMath math="F(x,y) = x^2 + y^2 - 1 = 0" /> を考える。点 <InlineMath math="(0, 1)" /> では <InlineMath math="F_y = 2y = 2 \neq 0" /> であるから、<InlineMath math="(0,1)" /> の近傍で <InlineMath math="y" /> は <InlineMath math="x" /> の関数として定まり、それは <InlineMath math="y = \sqrt{1 - x^2}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-2 (条件が破れる点)">
+                <p>円 <InlineMath math="x^2 + y^2 = 1" /> の点 <InlineMath math="(1, 0)" /> では <InlineMath math="F_y = 2y = 0" /> となり、定理は適用できない。実際、<InlineMath math="x < 1" /> を <InlineMath math="1" /> に近づけると <InlineMath math="y = \pm\sqrt{1 - x^2}" /> の2つの値が現れ、<InlineMath math="x > 1" /> では解がないので、<InlineMath math="(1,0)" /> の近くで <InlineMath math="y" /> を <InlineMath math="x" /> の関数として表すことはできない。一方、<InlineMath math="F_x = 2x = 2 \neq 0" /> であるから、<InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えれば、<InlineMath math="x = \sqrt{1 - y^2}" /> と <InlineMath math="x" /> を <InlineMath math="y" /> の関数として表せる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-3 (初等関数で表せない陰関数)">
+                <p><InlineMath math="F(x,y) = x + y + \sin(xy) = 0" /> は点 <InlineMath math="(0,0)" /> を通り、<InlineMath math="F_y = 1 + x\cos(xy)" /> は <InlineMath math="(0,0)" /> で <InlineMath math="1 \neq 0" /> である。よって <InlineMath math="(0,0)" /> の近傍で <InlineMath math="y" /> は <InlineMath math="x" /> の <InlineMath math="C^1" /> 級関数として定まる。この関数を初等関数で書き表すことはできないが、<InlineMath math="F_x = 1 + y\cos(xy) = 1" /> より、<InlineMath math="(0,0)" /> での傾きは <InlineMath math="-F_x/F_y = -1" /> と求まる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -171,8 +136,20 @@ export default function Section2_2_8_1() {
             </ContentBox>
 
             <p>
-                この手法を<strong>陰関数微分法</strong>と呼びます。陽関数に変形不可能な複雑な方程式（例えば <InlineMath math="y^5 + xy + x^3 = 1" /> など）であっても、この公式を使えば接線の傾き等の局所的な振る舞いを完全に解析することが可能になります。
+                この方法を<b>陰関数微分法</b>と呼びます。陽関数に変形不可能な複雑な方程式（例えば <InlineMath math="y^5 + xy + x^3 = 1" /> など）であっても、この公式を使えば接線の傾き等の局所的な振る舞いを解析できます。
             </p>
+
+            <ContentBox type="example" title="Example 8.1-4 (陰関数微分法の計算)">
+                <p>曲線 <InlineMath math="x^3 + y^3 = 6xy" />（デカルトの葉線）の点 <InlineMath math="(3,3)" /> における接線の傾きを求める。<InlineMath math="F(x,y) = x^3 + y^3 - 6xy" /> とおくと <InlineMath math="F(3,3) = 27 + 27 - 54 = 0" />、<InlineMath math="F_x = 3x^2 - 6y" />、<InlineMath math="F_y = 3y^2 - 6x" /> であり、<InlineMath math="(3,3)" /> で <InlineMath math="F_x = 9" />、<InlineMath math="F_y = 9 \neq 0" /> である。よって傾きは <InlineMath math="-F_x/F_y = -1" /> である。</p>
+            </ContentBox>
+
+            <p>
+                最後に、陰関数定理の主張の範囲について注意しておきます。
+            </p>
+
+            <ContentBox type="remark" title="陰関数定理の局所性と条件の十分性">
+                <p>陰関数定理は、あくまで点 <InlineMath math="(a,b)" /> の近傍での局所的な主張です。定義域を広げて、大域的に <InlineMath math="y" /> を <InlineMath math="x" /> の関数として表せるとは限りません（円の例で、全体では <InlineMath math="y" /> が1価の関数になりません）。また、条件 <InlineMath math="F_y(a,b) \neq 0" /> は十分条件であって、必要条件ではありません。たとえば <InlineMath math="F(x,y) = x - y^3" /> は <InlineMath math="F_y(0,0) = 0" /> ですが、<InlineMath math="y = \sqrt[3]{x}" /> という陰関数が存在します。ただしこの関数は <InlineMath math="x = 0" /> で微分可能ではなく、定理の結論の「<InlineMath math="C^1" /> 級」が成り立たなくなります。</p>
+            </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">
@@ -180,6 +157,7 @@ export default function Section2_2_8_1() {
                     <li>陰関数定理は、方程式 <InlineMath math="F(x, y) = 0" /> から局所的に一意な関数 <InlineMath math="y = f(x)" /> を定義できる十分条件を与える。</li>
                     <li>その条件とは、特定の点 <InlineMath math="(a,b)" /> において <InlineMath math="F(a, b) = 0" /> かつ <InlineMath math="F_y(a, b) \neq 0" /> が成り立つことである。</li>
                     <li>さらに、陰関数の導関数は方程式を解かずに <InlineMath math="\frac{dy}{dx} = -\frac{F_x}{F_y}" /> と偏微分を用いて直接計算できる。</li>
+                    <li>陰関数定理は局所的な主張であり、条件 <InlineMath math="F_y \neq 0" /> は <InlineMath math="C^1" /> 級の陰関数が存在するための十分条件である。</li>
                 </ul>
             </ContentBox>
         </section>

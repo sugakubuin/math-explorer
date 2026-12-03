@@ -2,140 +2,131 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function GaussianAndMeanCurvatures() {
+export default function SectionCellAttachment() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                2つの主曲率 <InlineMath math="\kappa_1, \kappa_2" /> を得たことで、曲面がどのように曲がっているかを完全に記述できるようになりました。しかし、これら2つの値を個別に扱うよりも、それらの積と和（平均）を考えることで、曲面の極めて重要な幾何学的性質が浮かび上がってきます。
+                ファン・カンペンの定理の最も強力な応用は、「CW 複体（CW complex）」と呼ばれる、細胞（セル）を段階的に貼り合わせて作られる空間の基本群の計算です。この節では、空間をレゴブロックのように組み立てる方法と、その結果として現れる基本群について解説します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ガウス曲率と平均曲率</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">CW 複体の構成</h2>
 
             <p className="leading-relaxed">
-                主曲率の積をガウス曲率、平均を平均曲率と定義します。これらは前節で求めた根と係数の関係から、第一・第二基本形式の係数だけで直接計算できます。
+                位相空間を幾何学的に扱いやすくするために、<InlineMath math="n" /> 次元の球体（<InlineMath math="D^n" />）の内部である「<InlineMath math="n" />-セル」を、その境界（<InlineMath math="S^{n-1}" />）で既存の空間に貼り付けていく構成法を考えます。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 4.3-1 (ガウス曲率と平均曲率)"
+                title="Definition 4.3-1 (CW 複体とセルの接着)"
             >
                 <p>
-                    点 <InlineMath math="p" /> における2つの主曲率を <InlineMath math="\kappa_1, \kappa_2" /> とする。
+                    <strong>CW 複体</strong>は、次のように帰納的に構成される位相空間 <InlineMath math="X" /> である。
                 </p>
+                <ol className="list-decimal list-inside space-y-2 mt-2">
+                    <li>
+                        <strong>0-骨格（<InlineMath math="X^{(0)}" />）：</strong> まず、離散的な点の集合を用意する。これらの点を <strong>0-セル（<InlineMath math="e^0" />）</strong>という。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="n" />-骨格の構成（<InlineMath math="X^{(n)}" />）：</strong> 既に構成された <InlineMath math="(n-1)" /> 次元までの空間 <InlineMath math="X^{(n-1)}" /> に対して、いくつかの <InlineMath math="n" /> 次元円板 <InlineMath math="D^n" /> を用意する。それらの境界 <InlineMath math="S^{n-1}" /> を <InlineMath math="X^{(n-1)}" /> に連続写像 <InlineMath math="\phi : S^{n-1} \to X^{(n-1)}" />（接着写像）によって貼り付ける。
+                    </li>
+                </ol>
                 <p>
-                    これらの積を<strong>ガウス曲率（Gaussian curvature）</strong>といい、<InlineMath math="K" /> で表す。
-                    <BlockMath math="K = \kappa_1 \kappa_2 = \frac{eg - f^2}{EG - F^2}" />
-                </p>
-                <p>
-                    これらの算術平均を<strong>平均曲率（mean curvature）</strong>といい、<InlineMath math="H" /> で表す。
-                    <BlockMath math="H = \frac{\kappa_1 + \kappa_2}{2} = \frac{eG - 2fF + gE}{2(EG - F^2)}" />
+                    この貼り付けられた <InlineMath math="D^n" /> の内部を <strong><InlineMath math="n" />-セル（<InlineMath math="e^n" />）</strong>と呼び、出来上がった空間 <InlineMath math="X^{(n)}" /> を <InlineMath math="X" /> の <strong><InlineMath math="n" />-骨格（<InlineMath math="n" />-skeleton）</strong>という。
                 </p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                代表的な曲面について、これらの曲率を計算して比較してみましょう。
-            </p>
 
             <ContentBox
                 type="example"
-                title="Example 4.3-1 (各曲面の曲率の比較)"
-            >
-                <ul className="list-disc list-inside space-y-4">
-                    <li><strong>半径 <InlineMath math="r" /> の球面：</strong><br />
-                        主曲率はすべての方向で <InlineMath math="\kappa_1 = \kappa_2 = 1/r" />。<br />
-                        ガウス曲率 <InlineMath math="K = (1/r) \cdot (1/r) = 1/r^2 > 0" />。<br />
-                        平均曲率 <InlineMath math="H = (1/r + 1/r)/2 = 1/r" />。
-                    </li>
-                    <li><strong>平面：</strong><br />
-                        全く曲がっていないので <InlineMath math="\kappa_1 = \kappa_2 = 0" />。<br />
-                        ガウス曲率 <InlineMath math="K = 0 \cdot 0 = 0" />。<br />
-                        平均曲率 <InlineMath math="H = 0" />。
-                    </li>
-                    <li><strong>半径 <InlineMath math="r" /> の円柱：</strong><br />
-                        周方向と軸方向で主曲率は <InlineMath math="\kappa_1 = 1/r, \kappa_2 = 0" />。<br />
-                        ガウス曲率 <InlineMath math="K = (1/r) \cdot 0 = 0" />。<br />
-                        平均曲率 <InlineMath math="H = (1/r + 0)/2 = 1/(2r)" />。
-                    </li>
-                    <li><strong>鞍点型曲面（双曲放物面）：</strong><br />
-                        馬の鞍のように、ある方向には上に反り、別の方向には下に反っている曲面では、主曲率の符号が逆になる（<InlineMath math="\kappa_1 > 0 > \kappa_2" /> など）。<br />
-                        このとき、ガウス曲率は必ず負（<InlineMath math="K < 0" />）となる。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="ガウス曲率の符号と曲面の局所的形状"
+                title="Example 4.3-1 (球面の CW 複体構造)"
             >
                 <p>
-                    ガウス曲率 <InlineMath math="K" /> の符号は、接平面の近くで曲面がどのような形をしているか（局所的な形）を見事に特徴づけます。
+                    球面 <InlineMath math="S^n" /> は最も単純な CW 複体構造をもつ。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong><InlineMath math="K > 0" />（楕円点）：</strong> 2つの主曲率が同符号。曲面はお椀のように一つの方向に丸く膨らんでおり、接平面の片側に完全に留まります。</li>
-                    <li><strong><InlineMath math="K < 0" />（双曲点）：</strong> 2つの主曲率が異符号。曲面は鞍（ポテトチップス）のような形をしており、接平面を突き抜けて交差します。</li>
-                    <li><strong><InlineMath math="K = 0" />（放物点）：</strong> 少なくとも一方の主曲率がゼロ。円柱のように、一方向には真っ直ぐな線が含まれるような形状になります。</li>
+                <ul className="list-disc list-inside space-y-2">
+                    <li>
+                        <strong>0-セル：</strong> 1つの点 <InlineMath math="e^0" />（例えば南極点）を用意する。これが <InlineMath math="X^{(0)}" /> である。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="n" />-セル：</strong> 1つの <InlineMath math="n" /> 次元円板 <InlineMath math="D^n" />（<InlineMath math="e^n" />）を用意し、その境界全体 <InlineMath math="S^{n-1}" /> を一点 <InlineMath math="e^0" /> に潰して貼り付ける（定値写像を接着写像とする）。
+                    </li>
                 </ul>
                 <p>
-                    円柱と平面はどちらも <InlineMath math="K=0" /> であり、これらが等長（紙を曲げて作れる）であることと符合しています。
+                    円板の境界を巾着袋のように一点に絞ると球面ができる。これを記号で <InlineMath math="S^n = e^0 \cup e^n" /> と書く。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">極小曲面</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">CW 複体の基本群</h2>
 
             <p className="leading-relaxed">
-                平均曲率 <InlineMath math="H" /> が常にゼロであるような曲面は、物理的にも数学的にも特別な意味を持ちます。
+                CW 複体として空間を構成すると、ファン・カンペンの定理を用いてその基本群を完全に「代数的な表示」として計算することができます。特に重要なのは 2 次元までのセルです（3 次元以上のセルは基本群に影響を与えません）。
             </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 4.3-2 (極小曲面)"
+                type="theorem"
+                title="Theorem 4.3-1 (2次元 CW 複体の基本群)"
             >
                 <p>
-                    曲面上のすべての点において、平均曲率がゼロ（<InlineMath math="H = 0" />）であるような曲面を<strong>極小曲面（minimal surface）</strong>という。
+                    連結な 2 次元 CW 複体 <InlineMath math="X = X^{(2)}" /> の基本群は、次のようにして求まる。
                 </p>
+                <ol className="list-decimal list-inside space-y-2 mt-2">
+                    <li>
+                        <strong>生成元：</strong> 1-骨格 <InlineMath math="X^{(1)}" /> はグラフである。各 1-セル <InlineMath math="e^1" /> を生成元とする<strong>自由群</strong>を考える。
+                    </li>
+                    <li>
+                        <strong>関係式：</strong> 各 2-セル <InlineMath math="e^2" /> は、円板 <InlineMath math="D^2" /> の境界 <InlineMath math="S^1" /> を 1-骨格に貼り付ける。この境界がなぞる 1-セルの語を <InlineMath math="r" /> とすると、これが自由群における<strong>関係式（= 単位元 <InlineMath math="e" />）</strong>を与える。
+                    </li>
+                </ol>
                 <p>
-                    <InlineMath math="H = (\kappa_1 + \kappa_2)/2 = 0" /> であるから、極小曲面の各点では常に <InlineMath math="\kappa_1 = -\kappa_2" /> が成り立っている。すなわち、どの点も鞍点（<InlineMath math="K = -\kappa_1^2 \leq 0" />）であるか、完全に平らな点である。
+                    すなわち、基本群は次のような表示（presentation）をもつ。
+                    <BlockMath math="\pi_1(X) = \langle \{e^1\} \mid \{r\} \rangle" />
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                極小曲面という名前は、固定された境界枠（例えば針金の輪）に張られた曲面の中で「面積が最小」になる曲面がこの条件を満たすことに由来します。つまり、石鹸水のシャボン膜が形成する自然な形が極小曲面です。
-            </p>
+            <ContentBox
+                type="proof"
+                title="Proof (アイデア)"
+            >
+                <p>
+                    ファン・カンペンの定理を帰納的に適用する。
+                    2-セル <InlineMath math="D^2" /> を貼り付ける際、開集合 <InlineMath math="U" /> として「<InlineMath math="X" /> 全体から 2-セルの中心を抜いたもの（これは <InlineMath math="X^{(1)}" /> とホモトピー同値）」、<InlineMath math="V" /> として「2-セルの内部を少し広げたもの（円板なので可縮）」をとる。
+                </p>
+                <p>
+                    このとき <InlineMath math="\pi_1(U) \cong \pi_1(X^{(1)})" /> であり、<InlineMath math="\pi_1(V) = \{e\}" /> である。<InlineMath math="U \cap V" /> は 2-セルの境界付近の環状領域であり、<InlineMath math="S^1" /> にホモトピー同値である。この <InlineMath math="S^1" /> の生成元が <InlineMath math="U" /> の中で描くループが、まさに接着写像が定める語である。
+                </p>
+                <p>
+                    ファン・カンペンの定理より、<InlineMath math="\pi_1(X)" /> は <InlineMath math="\pi_1(U)" /> と <InlineMath math="\pi_1(V)" /> の融合積となるが、<InlineMath math="\pi_1(V)=\{e\}" /> であるため、結果として「<InlineMath math="\pi_1(U)" /> の群において、<InlineMath math="U \cap V" /> から来るループを単位元 <InlineMath math="e" /> と同一視する（潰す）」という操作になる。これが関係式を追加することに他ならない。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
 
             <ContentBox
                 type="example"
-                title="Example 4.3-2 (カテノイド / 懸垂面)"
+                title="Example 4.3-2 (トーラスの基本群)"
             >
                 <p>
-                    2つの平行な円形の針金枠の間にシャボン膜を張ると、「カテノイド（懸垂面）」と呼ばれるくびれた筒状の曲面が現れる。これは次のようにパラメータ表示される。
-                    <BlockMath math="\mathbf{x}(u,v) = (\cosh u \cos v, \cosh u \sin v, u)" />
-                    （<InlineMath math="\cosh u" /> は双曲線関数）
+                    トーラス <InlineMath math="T^2" /> の CW 複体構造を考える。
                 </p>
+                <ul className="list-disc list-inside space-y-2">
+                    <li>0-セル：1つ（<InlineMath math="e^0" />）</li>
+                    <li>1-セル：2つ（経線 <InlineMath math="a" /> と緯線 <InlineMath math="b" />）。これらは <InlineMath math="e^0" /> を基点とするループになり、1-骨格は 8の字空間（<InlineMath math="S^1 \vee S^1" />）となる。この時点での基本群は自由群 <InlineMath math="\langle a, b \rangle" /> である。</li>
+                    <li>2-セル：1つ（<InlineMath math="e^2" />）。トーラスを展開図（正方形）で考えると、その境界は <InlineMath math="a \to b \to a^{-1} \to b^{-1}" /> という順序で 1-骨格に貼り付けられる。したがって接着写像が定める語は <InlineMath math="aba^{-1}b^{-1}" /> である。</li>
+                </ul>
                 <p>
-                    この曲面について第一・第二基本形式を計算して平均曲率を求めると、見事に <InlineMath math="H = 0" /> となる。また、ガウス曲率は <InlineMath math="K = -1/\cosh^4 u < 0" /> となり、至る所が鞍点型（くびれている）であることがわかる。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="極小曲面の微分方程式"
-            >
-                <p>
-                    ある関数 <InlineMath math="z = f(x,y)" /> のグラフとして表される曲面が極小曲面（<InlineMath math="H=0" />）となる条件は、ラグランジュの極小曲面方程式と呼ばれる準線形偏微分方程式で記述されます。
-                    <BlockMath math="(1 + f_y^2)f_{xx} - 2f_x f_y f_{xy} + (1 + f_x^2)f_{yy} = 0" />
-                </p>
-                <p>
-                    この方程式の解の性質は、複素解析（正則関数）や変分法と深く結びついており、幾何解析と呼ばれる広大な研究分野を形成しています。詳しくは「微分幾何II（4-6）」などで扱われます。
+                    Theorem 4.3-1 より、トーラスの基本群は
+                    <BlockMath math="\pi_1(T^2) = \langle a, b \mid aba^{-1}b^{-1} = e \rangle" />
+                    となる。関係式 <InlineMath math="aba^{-1}b^{-1} = e" /> は <InlineMath math="ab = ba" /> と同値であるため、これは 2 つの生成元をもつ自由アーベル群、すなわち <InlineMath math="\mathbb{Z} \times \mathbb{Z}" /> と同型であることがわかる。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>2つの主曲率の積をガウス曲率 <InlineMath math="K" />、平均を平均曲率 <InlineMath math="H" /> といい、行列式とトレースを用いて基本形式の係数から直接計算できる。</li>
-                    <li>ガウス曲率の符号（正、負、ゼロ）は、曲面がお椀型か、鞍型か、筒型かという局所的な形状を完全に分類する。</li>
-                    <li>平均曲率が常にゼロの曲面を極小曲面といい、シャボン膜のような面積を最小化する物理的形状に対応する。</li>
+                    <li>CW 複体は、点（0-セル）から始めて、順次 <InlineMath math="n" />-セル（<InlineMath math="D^n" /> の内部）をその境界で貼り付けていくことで空間を構成する手法である。</li>
+                    <li>ファン・カンペンの定理を用いると、CW 複体の基本群は「1-セルを生成元、2-セルの接着写像を関係式」とする群の表示として完全に記述できる。</li>
+                    <li>この手法により、トーラスのような曲面の基本群が、幾何学的な貼り合わせの情報から直接的に（<InlineMath math="\pi_1(T^2) \cong \mathbb{Z} \times \mathbb{Z}" /> のように）計算可能になる。</li>
                 </ul>
             </ContentBox>
         </section>

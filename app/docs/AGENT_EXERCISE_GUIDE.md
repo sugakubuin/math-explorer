@@ -141,7 +141,7 @@ Each exercise file should contain approximately **10 problems** (8–12 is accep
 
 | Category   | Characteristics                                                                  |
 |:-----------|:---------------------------------------------------------------------------------|
-| 確認問題   | Basic definitions and concepts. Single-step; directly applies one definition or formula; no proof required. |
+| 確認問題   | Prefer questions that ask the learner to state a definition or a basic property. Single-step; no proof required. Direct application of one definition or formula is acceptable, but recall of the definition or property itself is the recommended form. |
 | 基本問題   | Computational problems or simple proofs. Multi-step computation; may combine two concepts; may include simple justification. |
 | 発展問題   | Applied or advanced proofs. Requires multiple theorems/definitions; may generalize or extend results; rigorous proofs. **Requirement**: Problems in this category MUST be formulated as rigorous "proof" problems (e.g., "Prove that...", "Show that..."). Simple naming or recall problems (e.g. "What is the name of this theorem?") are NOT permitted. |
 
@@ -156,6 +156,26 @@ Each exercise file should contain approximately **10 problems** (8–12 is accep
   <p className="text-right"><InlineMath math="\square" /></p>
   ```
 - **Sub-problems**: When a problem has multiple parts (e.g., (1), (2)), separate each part's solution clearly with `<p className="mt-4">` or similar spacing.
+
+### 3.5 Self-contained problem statements
+
+A problem statement MUST be answerable from mathematical knowledge alone. The learner should not need to open the section to discover what is being asked.
+
+- Do NOT write the task as a pointer to a labeled result, such as 「Theorem 3.4-1 によると、…」「Definition 2.2-2 を用いて…」. State the mathematical content itself.
+- This does NOT forbid problems about the claim of a theorem or definition. Asking the learner to state or prove that claim is allowed. 確認問題 should prefer questions that ask for a definition or a basic property (§3.3).
+- A parenthetical citation at the **end** of the problem is allowed, for example 「…を示せ。（Theorem 3.4-1）」. The sentence before the parenthesis must already contain the claim.
+- Citations inside `ExerciseSolution` are unchanged: solutions still name the definition or theorem they use (§3.2, §3.4).
+
+避けるべき例：
+```tsx
+<p>Theorem 1.2-1 によると、有界閉区間上の連続関数は一様連続である。これを証明せよ。</p>
+```
+
+良い例：
+```tsx
+<p>有界閉区間上の連続関数は一様連続であることを証明せよ。（Theorem 1.2-1）</p>
+<p>関数が一様連続であることの定義を述べよ。</p>
+```
 
 ## 4. Styling & Math
 
@@ -252,3 +272,4 @@ After creating exercise content, the agent MUST verify the following.
 - [ ] **Mobile-friendly math**: Long formulas use `aligned` or are split into multiple blocks.
 - [ ] **Bolding & Math Syntax**: No `**` bolding (use `<b>`); no `$` math (use `<InlineMath>`).
 - [ ] **Tone consistency**: Problem statements use 常体 imperative ("求めよ", "示せ"); solutions use 常体.
+- [ ] **Self-contained statements**: Problem text states the mathematical claim itself. It does not say 「Theorem … によると」. A trailing 「（Theorem …）」 is allowed. 確認問題 prefer definitions and basic properties (§3.5).

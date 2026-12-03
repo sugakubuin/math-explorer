@@ -2,183 +2,158 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function VectorFieldFlows() {
+export default function OptimalityConditions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                ベクトル場は、多様体の各点に「速度ベクトル」を指定するものでした。
-                もし、ある粒子が常にこのベクトル場が指示する速度で多様体上を移動し続けたら、どのような軌跡を描くでしょうか。
-                この軌跡を数学的に定式化したものが「積分曲線」であり、すべての点からの積分曲線を束ねたものが「フロー（流れ）」です。
-                フローは、ベクトル場から多様体自身の変換群を生み出す強力な概念です。
+            <p>
+                前節までで、凸関数の劣微分の定義や様々な計算規則について学んできました。本節では、これらの道具を用いて凸最適化問題における最適性条件を定式化します。微積分学において、微分可能関数の極値の必要条件が導関数ゼロ（<InlineMath math="f'(x) = 0" />）であったように、凸解析においては劣微分にゼロが含まれること（<InlineMath math="0 \in \partial f(x)" />）が最適性の必要十分条件となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">積分曲線</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">無制約問題の最適性</h2>
 
-            <p className="leading-relaxed">
-                ベクトル場 <InlineMath math="X" /> に沿って進む曲線、すなわち各点での接ベクトルが <InlineMath math="X" /> と一致するような曲線を定義します。
+            <p>
+                まず、制約条件のない最も基本的な最小化問題について考えます。凸関数の場合、局所的な最小値は常に大域的な最小値となり、その特徴づけは劣微分を用いて極めて簡潔に記述されます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.5-1 (積分曲線)">
+            <ContentBox type="theorem" title="Theorem 3.5-1 (フェルマの規則)">
                 <p>
-                    <InlineMath math="M" /> を滑らかな多様体、<InlineMath math="X \in \mathfrak{X}(M)" /> をベクトル場とする。
-                    開区間 <InlineMath math="I \subset \mathbb{R}" /> から <InlineMath math="M" /> への滑らかな曲線 <InlineMath math="\gamma : I \to M" /> が <InlineMath math="X" /> の<strong>積分曲線（integral curve）</strong>であるとは、任意の <InlineMath math="t \in I" /> に対して
+                    <InlineMath math="x^* \in \mathbb{R}^n" /> が凸関数 <InlineMath math="f : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> の最小値を達成するための必要十分条件は、次が成り立つことである。
                 </p>
-                <BlockMath math="\gamma'(t) = X(\gamma(t))" />
-                <p className="mt-2">
-                    が成り立つことである。ここで <InlineMath math="\gamma'(t)" /> は、<InlineMath math="t" /> における <InlineMath math="\gamma" /> の速度ベクトル（接ベクトル）を表す。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                与えられた初期点から出発する積分曲線が存在するかどうか、またそれが一意に定まるかどうかは、常微分方程式の基本定理に帰着されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.5-1 (積分曲線の存在と一意性)">
-                <p>
-                    任意のベクトル場 <InlineMath math="X \in \mathfrak{X}(M)" /> と任意の点 <InlineMath math="p \in M" /> に対して、<InlineMath math="\gamma(0) = p" /> を満たす <InlineMath math="X" /> の積分曲線 <InlineMath math="\gamma : (-\varepsilon, \varepsilon) \to M" /> が局所的に一意に存在する。
-                </p>
+                <BlockMath math="0 \in \partial f(x^*)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    点 <InlineMath math="p" /> の周りのチャート <InlineMath math="(U, x^1, \ldots, x^n)" /> をとる。この局所座標において、ベクトル場 <InlineMath math="X" /> と曲線 <InlineMath math="\gamma(t)" /> は
+                    劣勾配の定義により、<InlineMath math="0 \in \partial f(x^*)" /> であることは、任意の <InlineMath math="y \in \mathbb{R}^n" /> に対して次が成り立つことと同値である。
                 </p>
-                <BlockMath math="X = \sum_{i=1}^n X^i(x) \frac{\partial}{\partial x^i}, \quad \gamma(t) = (\gamma^1(t), \ldots, \gamma^n(t))" />
-                <p className="mt-2">
-                    と表される。積分曲線の条件 <InlineMath math="\gamma'(t) = X(\gamma(t))" /> は、各成分について
+                <BlockMath math="f(y) \geq f(x^*) + \langle 0, y - x^* \rangle"
+                />
+                <p>
+                    すなわち、
                 </p>
-                <BlockMath math="\frac{d\gamma^i}{dt}(t) = X^i(\gamma^1(t), \ldots, \gamma^n(t)) \quad (i = 1, \ldots, n)" />
-                <p className="mt-2">
-                    という連立常微分方程式に翻訳される。初期条件は <InlineMath math="\gamma^i(0) = x^i(p)" /> である。
-                </p>
-                <p className="mt-2">
-                    ベクトル場 <InlineMath math="X" /> は滑らか（<InlineMath math="C^\infty" />）であるため、成分関数 <InlineMath math="X^i" /> は局所リプシッツ連続である。
-                    したがって、微分方程式I（2-6）で学ぶピカール-リンデレフの定理（Picard-Lindelöf theorem）により、この初期値問題の解が <InlineMath math="t=0" /> のある近傍 <InlineMath math="(-\varepsilon, \varepsilon)" /> で一意に存在する。
+                <BlockMath math="f(y) \geq f(x^*)"
+                />
+                <p>
+                    がすべての <InlineMath math="y" /> について成立し、これは <InlineMath math="x^*" /> が <InlineMath math="f" /> の大域的最小点であることを意味する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的なベクトル場について、積分曲線を求めてみましょう。
+            <p>
+                このフェルマの規則は直感的にも理解しやすいものです。滑らかな関数であれば、接線の傾きがゼロになる点が最小値の候補となりますが、折れ線のような非平滑な凸関数の場合は、その点を通る「水平な」支持超平面が存在することが最小値の条件となります。具体的な問題でこれを確認してみましょう。
             </p>
 
             <ContentBox type="example" title="Example 3.5-1">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> 上のベクトル場 <InlineMath math="X = -y \frac{\partial}{\partial x} + x \frac{\partial}{\partial y}" /> の積分曲線を求める。
+                    関数 <InlineMath math="f(x) = |x - 3| + 2|x|" /> の最小値を求める。
                 </p>
-                <p className="mt-2">
-                    曲線 <InlineMath math="\gamma(t) = (x(t), y(t))" /> が満たすべき微分方程式は、
+                <p>
+                    §3.3の和の公式（Theorem 3.3-1）により、各項の有効定義域は全空間であるため、劣微分は各項の劣微分の和となる。
                 </p>
-                <BlockMath math="\begin{cases} \dot{x}(t) = -y(t) \\ \dot{y}(t) = x(t) \end{cases}" />
-                <p className="mt-2">
-                    となる。これを解くと、初期値を <InlineMath math="(x_0, y_0) = (r\cos\theta_0, r\sin\theta_0)" /> として、
+                <BlockMath math="\partial f(x) = \partial |x - 3| + 2 \partial |x|"
+                />
+                <p>
+                    ここで、フェルマの規則より <InlineMath math="0 \in \partial f(x^*)" /> となる <InlineMath math="x^*" /> を探す。
                 </p>
-                <BlockMath math="\gamma(t) = (r\cos(t+\theta_0), r\sin(t+\theta_0))" />
-                <p className="mt-2">
-                    を得る。これは原点を中心とする半径 <InlineMath math="r" /> の円周上を、角速度 <InlineMath math="1" /> で反時計回りに等速円運動する軌跡である。
+                <ul>
+                    <li>
+                        <InlineMath math="x = 0" /> のとき：
+                        <InlineMath math="\partial f(0) = \{-1\} + 2[-1, 1] = \{-1\} + [-2, 2] = [-3, 1]" />。<InlineMath math="0 \in [-3, 1]" /> が成り立つため、<InlineMath math="x^* = 0" /> は最小値である。
+                    </li>
+                    <li>
+                        <InlineMath math="0 < x < 3" /> のとき：
+                        <InlineMath math="\partial f(x) = \{-1\} + \{2\} = \{1\}" />。<InlineMath math="0 \notin \{1\}" /> なので最小値ではない。
+                    </li>
+                </ul>
+                <p>
+                    したがって、最適解は <InlineMath math="x^* = 0" /> であり、最小値は <InlineMath math="f(0) = 3" /> である。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">フローと完備ベクトル場</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">制約付き問題の最適性</h2>
 
-            <p className="leading-relaxed">
-                各点から出発する積分曲線を、初期点 <InlineMath math="p" /> と時間 <InlineMath math="t" /> の2変数関数としてまとめたものを「フロー」と呼びます。
+            <p>
+                次に、凸集合 <InlineMath math="C" /> 上での最小化問題（制約付き問題）を考えます。ここでは、§2.4で導入した指示関数 <InlineMath math="\delta_C(x)" /> を用いることで、制約付き問題を無制約問題に帰着させるアプローチをとります。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.5-2 (フロー)">
+            <ContentBox type="theorem" title="Corollary 3.5-1">
                 <p>
-                    ベクトル場 <InlineMath math="X" /> に対して、<InlineMath math="\mathbb{R} \times M" /> の開集合 <InlineMath math="\mathcal{D}" />（<InlineMath math="\{0\} \times M \subset \mathcal{D}" />）上で定義された滑らかな写像 <InlineMath math="\theta : \mathcal{D} \to M" /> が <InlineMath math="X" /> の<strong>フロー（flow）</strong>であるとは、各 <InlineMath math="p \in M" /> に対して曲線 <InlineMath math="t \mapsto \theta(t, p)" /> が <InlineMath math="\gamma(0) = p" /> を満たす <InlineMath math="X" /> の積分曲線となることである。
+                    凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> 上の凸関数 <InlineMath math="f" /> の最小化問題 <InlineMath math="\min_{x \in C} f(x)" /> を考える。和の公式のための制約想定（例えば <InlineMath math="\mathrm{ri}(\mathrm{dom}(f)) \cap \mathrm{ri}(C) \neq \emptyset" />）が満たされるとき、<InlineMath math="x^* \in C" /> が最適解であるための必要十分条件は次が成り立つことである。
                 </p>
-                <p className="mt-2">
-                    フローは以下の群の性質（1パラメータ変換群の性質）を満たす。
-                </p>
-                <BlockMath math="\theta(0, p) = p" />
-                <BlockMath math="\theta(s, \theta(t, p)) = \theta(s+t, p)" />
-                <p className="mt-2">
-                    （ただし、両辺が定義される範囲で）。各 <InlineMath math="t" /> に対して写像 <InlineMath math="\theta_t(p) = \theta(t, p)" /> を考えると、<InlineMath math="\theta_t" /> は <InlineMath math="M" /> の局所微分同相写像であり、<InlineMath math="\theta_t^{-1} = \theta_{-t}" /> が成り立つ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                一般に、積分曲線は有限時間で多様体の「端」に到達したり、無限遠に発散したりして、すべての <InlineMath math="t \in \mathbb{R}" /> で定義できないことがあります。
-                すべての時間で積分曲線が定義できるベクトル場を「完備」と呼びます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.5-3 (完備ベクトル場)">
+                <BlockMath math="0 \in \partial f(x^*) + N_C(x^*)" />
                 <p>
-                    ベクトル場 <InlineMath math="X" /> のフロー <InlineMath math="\theta" /> の定義域が <InlineMath math="\mathcal{D} = \mathbb{R} \times M" /> 全体であるとき、すなわち任意の点からの積分曲線が <InlineMath math="-\infty < t < \infty" /> で定義されるとき、<InlineMath math="X" /> を<strong>完備ベクトル場（complete vector field）</strong>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                多様体がコンパクト（有界かつ閉）であれば、逃げ出す「無限遠」や「端」が存在しないため、ベクトル場は常に完備になります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 3.5-1">
-                <p>
-                    <InlineMath math="M" /> がコンパクトな多様体ならば、<InlineMath math="M" /> 上の任意の滑らかなベクトル場 <InlineMath math="X" /> は完備である。
+                    ただし、<InlineMath math="N_C(x^*)" /> は <InlineMath math="x^*" /> における <InlineMath math="C" /> の正規錐である。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    背理法で示す。ある点 <InlineMath math="p" /> から出発する積分曲線 <InlineMath math="\gamma(t)" /> の最大延長区間が有限の <InlineMath math="(a, b)" />（例えば <InlineMath math="b < \infty" />）であったとする。
+                    制約付き問題 <InlineMath math="\min_{x \in C} f(x)" /> は、指示関数を用いた無制約問題 <InlineMath math="\min_x (f(x) + \delta_C(x))" /> と同値である。この問題に対して Theorem 3.5-1（フェルマの規則）を適用すると、最適性条件は
                 </p>
-                <p className="mt-2">
-                    <InlineMath math="t_n \to b" /> となる数列をとると、<InlineMath math="M" /> はコンパクトなので、点列 <InlineMath math="\gamma(t_n)" /> はある点 <InlineMath math="q \in M" /> に収束する部分列を持つ。
-                    点 <InlineMath math="q" /> においても積分曲線の局所的存在定理が成り立つため、<InlineMath math="q" /> から出発する積分曲線は時間 <InlineMath math="(-\varepsilon, \varepsilon)" /> の間は存在する。
+                <BlockMath math="0 \in \partial (f + \delta_C)(x^*)" />
+                <p>
+                    となる。制約想定のもとで和の公式（Theorem 3.3-1）が適用でき、
                 </p>
-                <p className="mt-2">
-                    フローの群の性質 <InlineMath math="\theta(s+t, p) = \theta(s, \theta(t, p))" /> を用いると、<InlineMath math="\gamma(t)" /> は <InlineMath math="t=b" /> を超えて延長できることになり、最大延長区間が <InlineMath math="(a, b)" /> であったことと矛盾する。
-                    したがって、すべての積分曲線は無限時間定義され、<InlineMath math="X" /> は完備である。
+                <BlockMath math="\partial (f + \delta_C)(x^*) = \partial f(x^*) + \partial \delta_C(x^*)" />
+                <p>
+                    が成り立つ。さらに、§3.2で確認した通り、指示関数の劣微分は正規錐に等しい（<InlineMath math="\partial \delta_C(x^*) = N_C(x^*)" />）。したがって、求める条件を得る。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                非コンパクトな多様体では、完備でないベクトル場が簡単に作れます。
+            <p>
+                この条件 <InlineMath math="0 \in \partial f(x^*) + N_C(x^*)" /> は、「最適解においては、目的関数の降下方向（負の勾配の方向）が、制約集合の法線方向によって完全に打ち消される」という幾何学的な事実を表しています。具体的な計算例を見てみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 3.5-2 (完備でないベクトル場の例)">
+            <ContentBox type="example" title="Example 3.5-2">
                 <p>
-                    <InlineMath math="M = \mathbb{R}" /> 上のベクトル場 <InlineMath math="X = x^2 \frac{\partial}{\partial x}" /> を考える。
+                    制約付き最適化問題 <InlineMath math="\min_{x \geq 0} (x - 1)^2" /> の最適性条件を検証する。
                 </p>
-                <p className="mt-2">
-                    積分曲線 <InlineMath math="x(t)" /> が満たす微分方程式は <InlineMath math="\dot{x} = x^2" /> である。
-                    初期条件 <InlineMath math="x(0) = x_0 > 0" /> の解は、変数分離法により
+                <p>
+                    目的関数は <InlineMath math="f(x) = (x - 1)^2" />、制約集合は <InlineMath math="C = [0, \infty)" /> である。<InlineMath math="f" /> は微分可能であり、<InlineMath math="\partial f(x) = \{2(x - 1)\}" />。また、正規錐 <InlineMath math="N_C(x)" /> は以下のように計算される。
                 </p>
-                <BlockMath math="x(t) = \frac{x_0}{1 - x_0 t}" />
-                <p className="mt-2">
-                    となる。この解は <InlineMath math="t \to 1/x_0" /> の有限時間で <InlineMath math="x \to \infty" /> となり発散してしまう。
-                    したがって、このベクトル場は完備ではない。
+                <ul>
+                    <li><InlineMath math="x = 0" /> のとき：<InlineMath math="N_C(0) = (-\infty, 0]" /></li>
+                    <li><InlineMath math="x > 0" /> のとき：<InlineMath math="N_C(x) = \{0\}" /></li>
+                </ul>
+                <p>
+                    最適性条件 <InlineMath math="0 \in \partial f(x) + N_C(x)" /> を各点で確かめる。
                 </p>
-                <p className="mt-2">
-                    一方、円周 <InlineMath math="S^1" /> 上のベクトル場 <InlineMath math="X = \partial/\partial\theta" /> のフローは <InlineMath math="\theta_t(p) = p + t \pmod{2\pi}" /> であり、すべての <InlineMath math="t" /> で定義される。これは <InlineMath math="S^1" /> がコンパクトであることと整合している。
-                </p>
+                <ul>
+                    <li>
+                        <InlineMath math="x = 0" /> のとき：
+                        <InlineMath math="\partial f(0) = \{-2\}" /> なので、<InlineMath math="0 \in \{-2\} + (-\infty, 0] = (-\infty, -2]" /> となり、これは成立しない。よって <InlineMath math="x = 0" /> は最適解ではない。
+                    </li>
+                    <li>
+                        <InlineMath math="x = 1" /> のとき：
+                        <InlineMath math="\partial f(1) = \{0\}" /> であり、<InlineMath math="1 > 0" /> より <InlineMath math="N_C(1) = \{0\}" />。<InlineMath math="0 \in \{0\} + \{0\}" /> は成立するため、<InlineMath math="x^* = 1" /> が最適解である。
+                    </li>
+                </ul>
             </ContentBox>
 
-            <ContentBox type="remark" title="力学系理論への接続">
+            <p>
+                このように、劣微分と正規錐を用いることで、境界点における最適性も統一的に判定することが可能です。この概念は、最適化理論において非常に重要な役割を果たします。
+            </p>
+
+            <ContentBox type="remark" title="KKT条件への発展">
                 <p>
-                    ベクトル場のフロー <InlineMath math="\theta_t" /> は、時間が連続的に流れる「連続力学系」そのものです。
-                    4-7 力学系理論 では、このフローの長時間挙動（<InlineMath math="t \to \infty" /> でどこに収束するか、周期軌道を描くか、カオス的になるか）を詳しく調べます。
-                    また、次節で学ぶ「リー微分」は、このフロー <InlineMath math="\theta_t" /> に沿って多様体上の幾何学的対象（テンソルなど）を押し流し、その変化率を測るというアイディアに基づいています。
+                    ここで導いた Corollary 3.5-1 の条件は、第5章で扱う <b>KKT条件（Karush-Kuhn-Tucker条件）</b> の凸解析的な一般化となっています。KKT条件は、制約集合が不等式や等式で具体的に与えられた際に、正規錐をラグランジュ乗数と制約関数の勾配（または劣微分）の線形結合として書き下したものです。非平滑な関数が混在する最適化問題においても、この劣微分を用いた定式化は最適性の基本的な判定手段として機能し続けます。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>積分曲線は、各点での接ベクトルが与えられたベクトル場に一致する曲線のことである。</li>
-                    <li>常微分方程式の基本定理により、任意の点から出発する積分曲線は局所的に一意に存在する。</li>
-                    <li>フロー <InlineMath math="\theta_t" /> は積分曲線をまとめたものであり、多様体の1パラメータ変換群をなす。</li>
-                    <li>すべての時間でフローが定義されるベクトル場を完備といい、コンパクト多様体上のベクトル場は常に完備である。</li>
+                    <li>無制約問題において、<InlineMath math="x^*" /> が凸関数の最小値を与える必要十分条件は <InlineMath math="0 \in \partial f(x^*)" /> である（フェルマの規則）。</li>
+                    <li>制約付き問題 <InlineMath math="\min_{x \in C} f(x)" /> は、指示関数を用いて無制約問題に帰着でき、和の公式を適用することで最適性条件 <InlineMath math="0 \in \partial f(x^*) + N_C(x^*)" /> を得る。</li>
+                    <li>これらの条件は、非平滑最適化における最適性の判定基準として中心的な役割を果たす。</li>
                 </ul>
             </ContentBox>
         </section>

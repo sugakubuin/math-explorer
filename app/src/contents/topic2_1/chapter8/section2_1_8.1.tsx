@@ -12,77 +12,62 @@ export default function InnerProductAxioms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">内積の公理と例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">内積の定義</h2>
 
             <p>
                 「内積」とは、2つのベクトルを入力して1つのスカラー（実数または複素数）を出力する特別な関数です。<br />
                 高校数学で習った内積の性質を抽象化し、以下の条件（公理）を満たす関数をすべて「内積」と呼びます。
             </p>
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">内積の定義</h2>
-
             <ContentBox type="definition" title="Definition 8.1-1 （内積・内積空間 / Inner Product Space）">
                 <p>
-                    実ベクトル空間 <InlineMath math="V" /> において、任意の2つのベクトル <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> に対して実数 <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle \in \mathbb{R}" /> を対応させる関数が、以下の3つの条件（公理）をすべて満たすとき、この関数を <InlineMath math="V" /> 上の<strong>内積</strong>と呼ぶ。
+                    実ベクトル空間 <InlineMath math="V" /> において、任意の2つのベクトル <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> に対して実数 <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle \in \mathbb{R}" /> を対応させる関数が、以下の3つの条件（公理）をすべて満たすとき、この関数を <InlineMath math="V" /> 上の<b>内積</b>と呼ぶ。
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-3">
                     <li>
-                        <strong>正値性（Positive Definiteness）：</strong><br />
+                        <b>正値性（Positive Definiteness）：</b><br />
                         任意の <InlineMath math="\boldsymbol{x} \in V" /> に対し、<InlineMath math="\langle \boldsymbol{x}, \boldsymbol{x} \rangle \geq 0" />。<br />
                         また、<InlineMath math="\langle \boldsymbol{x}, \boldsymbol{x} \rangle = 0" /> となるのは <InlineMath math="\boldsymbol{x} = \boldsymbol{0}" /> のときに限る。
                     </li>
                     <li>
-                        <strong>対称性（Symmetry）：</strong><br />
+                        <b>対称性（Symmetry）：</b><br />
                         任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> に対し、<InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{y}, \boldsymbol{x} \rangle" />。
                     </li>
                     <li>
-                        <strong>双線形性（Bilinearity）：</strong><br />
+                        <b>双線形性（Bilinearity）：</b><br />
                         任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y}, \boldsymbol{z} \in V" /> およびスカラー <InlineMath math="c \in \mathbb{R}" /> に対し、<br />
                         <InlineMath math="\langle \boldsymbol{x} + \boldsymbol{y}, \boldsymbol{z} \rangle = \langle \boldsymbol{x}, \boldsymbol{z} \rangle + \langle \boldsymbol{y}, \boldsymbol{z} \rangle" /><br />
                         <InlineMath math="\langle c\boldsymbol{x}, \boldsymbol{y} \rangle = c \langle \boldsymbol{x}, \boldsymbol{y} \rangle" />
                     </li>
                 </ol>
                 <p className="mt-4">
-                    内積がひとつ定義されたベクトル空間 <InlineMath math="(V, \langle \cdot, \cdot \rangle)" /> を<strong>内積空間（計量ベクトル空間）</strong>と呼ぶ。
+                    内積がひとつ定義されたベクトル空間 <InlineMath math="(V, \langle \cdot, \cdot \rangle)" /> を<b>内積空間（計量ベクトル空間）</b>と呼ぶ。
                 </p>
                 <p className="text-sm text-slate-500 mt-2">
-                    ※ 3つ目の条件（線形性）は第1引数に対して要請されていますが、2つ目（対称性）と組み合わせることで第2引数に対しても線形性が成り立つことが直ちに従います（これを双線形性と呼びます）。
+                    ※ 3つ目の条件（線形性）は第1引数に対して要請されているが、2つ目（対称性）と組み合わせることで第2引数に対しても線形性が成り立つことが直ちに従う（これを双線形性と呼ぶ）。
                 </p>
             </ContentBox>
 
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">内積の例</h2>
-
-            <p>
-                定義を満たしさえすれば、私たちがよく知る計算以外のものであっても内積として扱うことができます。
-            </p>
-
-            <ContentBox type="example" title="Example 8.1-1 （多様な内積）">
-                <p className="font-bold">1. <InlineMath math="\mathbb{R}^n" /> の標準内積</p>
-                <p>
-                    最も馴染み深い内積です。列ベクトル <InlineMath math="\boldsymbol{x} = (x_1, \dots, x_n)^T" /> と <InlineMath math="\boldsymbol{y} = (y_1, \dots, y_n)^T" /> に対して、対応する成分同士の積の和で定義します。（ドット積とも呼ばれます）
-                </p>
-                <BlockMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = x_1 y_1 + x_2 y_2 + \dots + x_n y_n = \boldsymbol{x}^T \boldsymbol{y}" />
-
-                <p className="font-bold mt-6">2. 関数空間 <InlineMath math="C[a, b]" /> の内積</p>
-                <p>
-                    閉区間 <InlineMath math="[a, b]" /> 上で定義された連続関数の集合はベクトル空間をなします。ここでの「ベクトル」は関数 <InlineMath math="f(t), g(t)" /> です。<br />
-                    この空間では、積の定積分を用いて次のように内積を定義することができます。
-                </p>
-                <BlockMath math="\langle f, g \rangle = \int_a^b f(t)g(t) \,dt" />
-                <p>
-                    （この定義が内積の公理をすべて満たすことを確認してみてください。特に被積分関数 <InlineMath math="f(t)^2" /> は常に <InlineMath math="\geq 0" /> なので、その積分も <InlineMath math="\geq 0" /> となり正値性を満たします。）
-                </p>
-
-                <p className="font-bold mt-6">3. 行列空間の内積</p>
-                <p>
-                    <InlineMath math="n \times n" /> 実行列の空間においても、トレース（対角成分の和）を用いて内積を定義できます。
-                </p>
-                <BlockMath math="\langle A, B \rangle = \mathrm{tr}(A^T B)" />
-                <p>（フロベニウス内積と呼ばれます。）</p>
+            <ContentBox type="example" title="Example 8.1-1 （標準内積）">
+                <p><InlineMath math="\mathbb{R}^n" /> の標準内積（ドット積）は <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=\sum x_iy_i=\boldsymbol{x}^T\boldsymbol{y}" /> である。<InlineMath math="\mathbb{R}^3" /> で <InlineMath math="\boldsymbol{x}=(1,2,3)" />、<InlineMath math="\boldsymbol{y}=(4,-1,2)" /> とすると <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=4-2+6=8" /> となる。3つの公理は次のように確かめられる。正値性は <InlineMath math="\langle\boldsymbol{x},\boldsymbol{x}\rangle=\sum x_i^2\geq 0" /> で、等号は全成分が <InlineMath math="0" /> のときに限る。対称性は <InlineMath math="x_iy_i=y_ix_i" /> から、双線形性は積と和の分配法則から従う。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-2 （重み付き内積）">
+                <p><InlineMath math="\mathbb{R}^2" /> 上で <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=x_1y_1+2x_2y_2" /> と定める。成分の積の和であるから対称で、各変数について線形である。<InlineMath math="\langle\boldsymbol{x},\boldsymbol{x}\rangle=x_1^2+2x_2^2" /> は <InlineMath math="\boldsymbol{x}\neq\boldsymbol{0}" /> のとき <InlineMath math="0" /> より大きいので正値性も満たし、これは内積である。たとえば <InlineMath math="\langle(1,1),(1,1)\rangle=1+2=3" /> であり、標準内積の値 <InlineMath math="2" /> とは異なる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-3 （関数空間の内積）">
+                <p>連続関数の空間 <InlineMath math="C[0,1]" /> で <InlineMath math="\langle f,g\rangle=\int_0^1f(x)g(x)\,dx" /> と定める。たとえば <InlineMath math="\langle x,x^2\rangle=\int_0^1x^3\,dx=\frac{1}{4}" /> である。正値性については、<InlineMath math="\langle f,f\rangle=\int_0^1f(x)^2\,dx\geq 0" /> であり、連続関数 <InlineMath math="f" /> について積分が <InlineMath math="0" /> になるのは <InlineMath math="f" /> が恒等的に <InlineMath math="0" /> のときに限る。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-4 （行列空間の内積）">
+                <p><InlineMath math="M_2(\mathbb{R})" /> 上の <InlineMath math="\langle A,B\rangle=\mathrm{tr}(A^TB)" />（フロベニウス内積）は、<InlineMath math="\mathrm{tr}(A^TB)=\sum_{i,j}a_{ij}b_{ij}" /> と成分ごとの積の和に一致する。<InlineMath math="A=\begin{pmatrix}1&2\\3&4\end{pmatrix}" />、<InlineMath math="B=\begin{pmatrix}0&1\\1&0\end{pmatrix}" /> では <InlineMath math="A^TB=\begin{pmatrix}3&1\\4&2\end{pmatrix}" /> の対角和が <InlineMath math="5" /> で、成分ごとの積の和 <InlineMath math="2+3=5" /> と一致する。成分を並べたベクトルの標準内積であるから、内積の公理を満たす。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.1-5 （内積でない例）">
+                <p><InlineMath math="\mathbb{R}^2" /> 上の <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=x_1y_1-x_2y_2" /> は、<InlineMath math="\boldsymbol{x}=(0,1)" /> に対して <InlineMath math="\langle\boldsymbol{x},\boldsymbol{x}\rangle=-1<0" /> となり正値性を満たさないので、内積ではない。</p>
+            </ContentBox>
+
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -125,11 +110,20 @@ export default function InnerProductAxioms() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                複素内積では、第2引数に関する性質が実の場合と異なります。具体的な例で確認しましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 8.1-6 （複素ベクトル空間の標準内積）">
+                <p><InlineMath math="\mathbb{C}^2" /> の標準内積 <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=\sum x_i\overline{y_i}" /> で <InlineMath math="\boldsymbol{x}=(1,i)" /> とすると、<InlineMath math="\langle\boldsymbol{x},\boldsymbol{x}\rangle=1\cdot 1+i\cdot\overline{i}=1+i(-i)=2>0" /> である。また <InlineMath math="i\boldsymbol{x}=(i,-1)" /> であるから <InlineMath math="\langle\boldsymbol{x},i\boldsymbol{x}\rangle=1\cdot\overline{i}+i\cdot\overline{(-1)}=-i-i=-2i" /> となり、これは <InlineMath math="\overline{i}\langle\boldsymbol{x},\boldsymbol{x}\rangle=-2i" /> に一致する。第2変数についてスカラーが共役になって出ることが確認できる。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>関数などに限らず、正値性・対称性・双線形性を満たす演算構造を備えたベクトル空間を<strong>内積空間</strong>という（Definition 8.1-1）。</li>
-                    <li>数列の和（<InlineMath math="\mathbb{R}^n" />）だけでなく、関数の積の積分なども内積の公理を満たす（Example 8.1-1）。</li>
+                    <li>数列の和（<InlineMath math="\mathbb{R}^n" />）だけでなく、関数の積の積分なども内積の公理を満たす（Example 8.1-3）。</li>
                     <li>複素空間では、正値性を確保するために対称性が<strong>エルミート対称性</strong>（入れ替えると複素共役になる）へと置き換えられ、半双線形性という奇妙な性質を持つようになる。</li>
                 </ul>
             </ContentBox>

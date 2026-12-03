@@ -44,7 +44,7 @@ export default function FastExponentiation() {
                 具体的に、手計算と同じ手順をシミュレートしてみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 5.4-1 (3^{19} \pmod{7} の計算)">
+            <ContentBox type="example" title={<>Example 5.4-1 (<span className="tracking-normal"><InlineMath math="3^{19} \pmod{7}" /></span> の計算)</>}>
                 <p>
                     指数 19 を二進数にすると <InlineMath math="19 = 16 + 2 + 1 = (10011)_2" /> です。
                 </p>

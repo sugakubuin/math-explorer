@@ -46,7 +46,7 @@ export default function PointwiseConvergence() {
                 各点収束は最も素朴な極限の定義ですが、実は解析学においては「弱すぎる」という致命的な欠陥を持っています。それを如実に示すのが次の有名な例です。
             </p>
 
-            <ContentBox type="example" title="Example 7.1-1 (x^n の各点収束と連続性の喪失)">
+            <ContentBox type="example" title={<span>Example 7.1-1 (<InlineMath math="x^n" /> の各点収束と連続性の喪失)</span>}>
                 <p>
                     閉区間 <InlineMath math="[0, 1]" /> 上で定義された連続関数の列 <InlineMath math="f_n(x) = x^n" /> （<InlineMath math="n = 1, 2, 3, \ldots" />）を考える。
                     この関数列の各点極限 <InlineMath math="f(x) = \lim_{n \to \infty} x^n" /> を求めよ。
@@ -85,16 +85,40 @@ export default function PointwiseConvergence() {
             <BlockMath math="\lim_{x \to 1} \left( \lim_{n \to \infty} f_n(x) \right) = \lim_{x \to 1} f(x) = 0" />
             <BlockMath math="\lim_{n \to \infty} \left( \lim_{x \to 1} f_n(x) \right) = \lim_{n \to \infty} f_n(1) = 1" />
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">各点収束の例</h2>
+
             <p>
-                「いくら何でも極限を取ったら連続性が壊れてしまうようでは使い物にならない」——そう考えた数学者たちは、この各点収束よりもさらに強力な、関数の全体的な形を保ったまま収束する概念を生み出しました。それが次節で学ぶ「一様収束」です。
+                各点収束の極限関数は、点ごとに数列の極限を計算することで求められます。いくつかの例を計算しておきます。
             </p>
 
+            <ContentBox type="example" title="Example 7.1-2 (各点極限の計算)">
+                <p>(1) <InlineMath math="f_n(x) = x/n" /> は、各 <InlineMath math="x \in \mathbb{R}" /> について <InlineMath math="f_n(x) \to 0" /> であるから、<InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に各点収束する。</p>
+                <p className="mt-2">(2) <InlineMath math="f_n(x) = \dfrac{nx}{1 + n^2x^2}" /> は、<InlineMath math="x = 0" /> では <InlineMath math="f_n(0) = 0" />、<InlineMath math="x \neq 0" /> では</p>
+                <BlockMath math="0 \le f_n(x) \le \dfrac{nx}{n^2x^2} = \dfrac{1}{n|x|} \to 0" />
+                <p className="mt-2">であるから、<InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に各点収束する。ただし <InlineMath math="f_n(1/n) = \dfrac{1}{2}" /> であり、<InlineMath math="f_n" /> の最大値は <InlineMath math="n" /> によらず <InlineMath math="1/2" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="f_n(x) = \dfrac{\sin(nx)}{n}" /> は、<InlineMath math="|f_n(x)| \le 1/n" /> であるから、<InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に各点収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-3 (極限の繰り返しとディリクレ関数)">
+                <p><InlineMath math="g_{m,n}(x) = (\cos(m!\,\pi x))^{2n}" /> は連続関数である。<InlineMath math="f_m(x) = \lim_{n \to \infty}g_{m,n}(x)" /> とすると、<InlineMath math="m!\,x" /> が整数のとき <InlineMath math="|\cos(m!\,\pi x)| = 1" /> であるから <InlineMath math="f_m(x) = 1" />、そうでないとき <InlineMath math="|\cos(m!\,\pi x)| < 1" /> であるから <InlineMath math="f_m(x) = 0" /> である。ここで <InlineMath math="\lim_{m \to \infty}f_m(x)" /> を調べる。<InlineMath math="x = p/q" /> が有理数ならば、<InlineMath math="m \ge q" /> のとき <InlineMath math="m!\,x" /> は整数であるから <InlineMath math="f_m(x) = 1" /> となり、極限は <InlineMath math="1" /> である。<InlineMath math="x" /> が無理数ならば、どの <InlineMath math="m" /> についても <InlineMath math="m!\,x" /> は整数でないので <InlineMath math="f_m(x) = 0" /> であり、極限は <InlineMath math="0" /> である。したがって、連続関数 <InlineMath math="g_{m,n}" /> の極限を2回繰り返すことで、有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" /> となるディリクレ関数が得られる。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="各点収束と極限の交換">
+                <p>各点収束だけでは、連続性は極限に保存されません。ここで見た例から、積分や微分も同様に、極限との交換が一般には成り立たないことが予想されます。これらの交換が成り立つ条件を調べるために、次節で一様収束を導入します。</p>
+            </ContentBox>
+
+            <p>
+                そこで、各点収束よりもさらに強い極限の概念が必要になります。次節では、この問題を解決する「一様収束」を導入します。
+            </p>
             {/* まとめ */}
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>各点収束は、<InlineMath math="x" /> を固定したときの「数列としての極限」がすべての点で存在することである。</li>
                     <li>極限の速度（<InlineMath math="N" />のとり方）が場所 <InlineMath math="x" /> によってバラバラであってもよい。</li>
                     <li>各点収束では、元の関数列がすべて連続であっても、極限関数が連続になるとは限らない（反例：<InlineMath math="f_n(x) = x^n" />）。</li>
+                    <li>各点極限は点ごとの数列の極限として計算でき、連続関数の極限を繰り返すだけでディリクレ関数のような不連続な関数も得られる。</li>
                 </ul>
             </ContentBox>
         </section>

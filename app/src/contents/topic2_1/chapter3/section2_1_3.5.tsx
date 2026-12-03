@@ -19,6 +19,19 @@ export default function ChangeOfBasisAndRepresentation() {
                 最も重要でよく現れるのは、同じ空間 <InlineMath math="V" /> からそれ自身への線形写像（線形変換といいます）の基底を取り替えるケースです。
             </p>
 
+
+            <ContentBox type="definition" title="Definition 3.5-1 （相似（Similar））">
+                <p>正方行列 <InlineMath math="A,B" /> に対し、正則行列 <InlineMath math="P" /> が存在して <InlineMath math="B=P^{-1}AP" /> と書けるとき、<InlineMath math="A" /> と <InlineMath math="B" /> は相似であるという。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.5-1 （相似な行列の例）">
+                <p><InlineMath math="A=\begin{pmatrix}1&0\\0&2\end{pmatrix}" />、<InlineMath math="P=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> とすると <InlineMath math="P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}" /> であり、<InlineMath math="AP=\begin{pmatrix}1&1\\0&2\end{pmatrix}" />、<InlineMath math="P^{-1}AP=\begin{pmatrix}1&-1\\0&2\end{pmatrix}" /> となる。したがって <InlineMath math="A" /> と <InlineMath math="B=\begin{pmatrix}1&-1\\0&2\end{pmatrix}" /> は相似である。トレース <InlineMath math="3" /> と行列式 <InlineMath math="2" /> はともに一致している。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                相似という関係は、単なる行列の関係式ではなく、同じ線形写像を異なる基底で表したものであることを意味します。この対応を定理として述べます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 3.5-1 （基底変換に伴う表現行列の変換公式）">
                 <p>
                     <InlineMath math="V" /> をベクトル空間とし、<InlineMath math="f: V \to V" /> を線形写像とする。
@@ -30,6 +43,11 @@ export default function ChangeOfBasisAndRepresentation() {
                 </p>
                 <BlockMath math="A' = P^{-1} A P" />
             </ContentBox>
+
+            <p className="leading-relaxed">
+                基底の取り替えによる座標の変換則（Theorem 2.5-1）を、写像の前後で2回用いて示します。
+            </p>
+
 
             <ContentBox type="proof" title="Proof">
                 <p>
@@ -72,9 +90,18 @@ export default function ChangeOfBasisAndRepresentation() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                基底を取り替えると、行列が簡単な形になることがあります。具体例で見てみましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 3.5-2 （基底変換による対角化）">
+                <p><InlineMath math="A=\begin{pmatrix}2&1\\0&3\end{pmatrix}" /> の定める線形変換を、基底 <InlineMath math="(1,0),(1,1)" /> で表す。基底変換行列は <InlineMath math="P=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />、<InlineMath math="P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}" /> である。<InlineMath math="AP=\begin{pmatrix}2&3\\0&3\end{pmatrix}" /> であるから、<InlineMath math="P^{-1}AP=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}2&3\\0&3\end{pmatrix}=\begin{pmatrix}2&0\\0&3\end{pmatrix}" /> と対角行列になる。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">相似変換の幾何学的意味</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">相似変換の意味と不変量</h2>
 
             <p>
                 行列 <InlineMath math="A" /> に対して正則行列 <InlineMath math="P" /> を用いて <InlineMath math="P^{-1} A P" /> を作る操作を<strong>相似変換（Similarity Transformation）</strong>と呼び、<InlineMath math="A" /> と <InlineMath math="A'" /> は<strong>相似である（Similar）</strong>と言います。
@@ -106,12 +133,43 @@ export default function ChangeOfBasisAndRepresentation() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                視点を変えても変わらない量があります。それが相似不変量です。
+            </p>
+
+
+            <ContentBox type="proposition" title="Proposition 3.5-1 （相似な行列の不変量）">
+                <p>相似な行列 <InlineMath math="A" /> と <InlineMath math="B=P^{-1}AP" /> は、行列式、トレース、階数が等しい。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                行列式・トレース・階数が不変であることを、1つずつ確かめます。
+            </p>
+
+
+            <ContentBox type="proof" title="Proof">
+                <p>行列式の積性から <InlineMath math="\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A" /> である。トレースの巡回性 <InlineMath math="\mathrm{tr}(XY)=\mathrm{tr}(YX)" /> から <InlineMath math="\mathrm{tr}(P^{-1}AP)=\mathrm{tr}(APP^{-1})=\mathrm{tr}\,A" /> である。階数については、<InlineMath math="P" /> が正則であるから <InlineMath math="AP" /> の像は <InlineMath math="A" /> の像に等しく、さらに <InlineMath math="P^{-1}" /> は単射であるから像の次元を変えない。よって <InlineMath math="\mathrm{rank}(P^{-1}AP)=\mathrm{rank}\,A" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                不変量の値が一致することを、Example 3.5-2 の行列で確認しましょう。
+            </p>
+
+
+            <ContentBox type="example" title="Example 3.5-3 （不変量の確認）">
+                <p>Example 3.5-2 の <InlineMath math="A=\begin{pmatrix}2&1\\0&3\end{pmatrix}" /> と <InlineMath math="P^{-1}AP=\mathrm{diag}(2,3)" /> について、<InlineMath math="\det A=6=2\cdot 3" />、<InlineMath math="\mathrm{tr}\,A=5=2+3" /> であり、行列式とトレースが一致する。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>線形写像の表現行列は基底の取り方によって姿を変える（Theorem 3.5-1）。</li>
                     <li>新しい基底での表現行列は、元の表現行列を基底変換行列で挟んだ <InlineMath math="P^{-1} A P" /> で与えられる（相似変換）。</li>
                     <li>相似な行列同士は、本質的に「同じ線形写像」を表しており、単に「見る角度（基底）」が違うだけである（Remark）。</li>
+                    <li>相似な行列は行列式・トレース・階数を共有する（Proposition 3.5-1）。</li>
                 </ul>
             </ContentBox>
         </section>

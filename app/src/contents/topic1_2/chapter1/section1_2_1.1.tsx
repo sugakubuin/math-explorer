@@ -403,12 +403,12 @@ export default function LimitOfSequence() {
 
             <hr className="my-12 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="note" title="§1.2 のまとめ">
+            <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>数列の極限</strong>：<InlineMath math="n" /> を大きくしたときの <InlineMath math="a_n" /> の目標値 <InlineMath math="\alpha" />。</li>
-                    <li><strong>基本公式</strong>：<InlineMath math="1/n \to 0" /> が計算の基本パーツ。</li>
-                    <li><strong>計算法則</strong>：四則演算は極限操作と交換できる（不定形に注意）。</li>
-                    <li><strong>解法テクニック</strong>：有理式は「最高次で割る」、直接求めにくいときは「はさみうち」。</li>
+                    <li>数列の極限は、<InlineMath math="n" /> を大きくしたときの <InlineMath math="a_n" /> の目標値 <InlineMath math="\alpha" /> である。</li>
+                    <li>基本公式は <InlineMath math="1/n \to 0" /> である。これが計算の基本パーツになる。</li>
+                    <li>四則演算は極限操作と交換できる（不定形に注意）。</li>
+                    <li>有理式は最高次で割り、直接求めにくいときははさみうち（Theorem 1.1-3）を用いる。関数版と <InlineMath math="e" />、<InlineMath math="\sin x/x" /> は §1.2 で扱う。</li>
                 </ul>
             </ContentBox>
 

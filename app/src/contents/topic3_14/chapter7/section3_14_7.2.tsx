@@ -2,106 +2,125 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function AxiomOfChoiceAndEquivalences() {
+export default function LocalGaussBonnetTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                ZF公理系にもう一つ、現代数学において極めて重要な公理を付け加えます。それが「選択公理（Axiom of Choice, AC）」です。ZFにACを加えた体系を<strong>ZFC</strong>と呼び、これが現在の標準的な数学の基礎となっています。
+                曲面の「幾何学（ガウス曲率）」と「曲線の曲がり方（測地曲率）」、そして「形（多角形の角度）」を結びつける美しい公式が、局所版のガウス＝ボンネの定理です。これは微分幾何学におけるグリーンの定理とも言うべきものです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">選択公理の主張</h2>
-
-            <ContentBox
-                type="axiom"
-                title="Axiom 7.2-1 (選択公理 / Axiom of Choice, AC)"
-            >
-                <p>
-                    空でない集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> （すべての <InlineMath math="\lambda" /> で <InlineMath math="A_\lambda \neq \emptyset" />）に対して、各 <InlineMath math="A_\lambda" /> から要素をちょうど1つずつ「選ぶ」関数（<strong>選択関数</strong>）<InlineMath math="f : \Lambda \to \bigcup_{\lambda \in \Lambda} A_\lambda" /> が存在する。
-                    <BlockMath math="\forall \lambda \in \Lambda,\; f(\lambda) \in A_\lambda" />
-                </p>
-                <p>
-                    言い換えると、空でない集合の族の直積集合 <InlineMath math="\prod_{\lambda \in \Lambda} A_\lambda" /> は空ではない。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="なぜ公理が必要なのか？"
-            >
-                <p>
-                    集合が有限個 <InlineMath math="\{A_1, \ldots, A_n\}" /> であれば、ZF公理系の中で数学的帰納法を用いて選択関数を具体的に構成できるため、ACは不要である。
-                </p>
-                <p>
-                    また、集合が無限個あっても、「各 <InlineMath math="A_n" /> は自然数の空でない部分集合である」のように、各集合に自然な整列順序（最小元）が入っていれば、「各 <InlineMath math="A_n" /> の最小の要素を選ぶ」という明確なルール（論理式）が書けるため、分出公理や置換公理を使って選択関数を作れる。
-                </p>
-                <p>
-                    しかし、「無限個の空でない実数の部分集合」のように、<strong>具体的な選び方のルール（論理式）を言葉で記述できないような無限族</strong>に対しては、ZFの公理だけでは「全体として選んだ結果の集合（選択関数）」が存在することを証明できない。そのため、構成法を問わずに「とにかく選べる」ことを保証するACが必要となる。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">選択公理の同値命題</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">局所版ガウス＝ボンネの定理</h2>
 
             <p className="leading-relaxed">
-                選択公理は、一見すると全く異なる形をした強力な数学の定理たちと、ZFの下で完全に論理的に同値であることが知られています。
+                曲面上の領域を囲む境界線を一周したとき、境界線の曲がり具合と領域内部の曲率の総和が、常に一定の値（<InlineMath math="2\pi" />）になるという法則です。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 7.2-1 (AC・ツォルンの補題・整列定理の同値性)"
+                title="Theorem 7.2-1 (局所版ガウス＝ボンネの定理)"
             >
                 <p>
-                    ZF公理系の下で、以下の3つの命題は互いに同値である。
+                    向き付け可能な正則曲面 <InlineMath math="S" /> 上の単連結な領域（穴のない領域）<InlineMath math="D" /> を考える。<InlineMath math="D" /> の境界 <InlineMath math="\partial D" /> は、区分的に滑らかな単純閉曲線であるとし、頂点（角が折れ曲がる点）を <InlineMath math="p_1, \dots, p_n" /> とする。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><strong>選択公理 (AC)：</strong> 空でない集合の族には選択関数が存在する。</li>
-                    <li><strong>ツォルンの補題 (Zorn's Lemma)：</strong> 帰納的順序集合（任意の全順序部分集合が上界を持つような半順序集合）は、少なくとも1つの極大元をもつ。（※3-9 環論 参照）</li>
-                    <li><strong>整列定理 (Well-ordering Theorem)：</strong> 任意の集合上には、整列順序（空でない任意の部分集合が最小元を持つような全順序）を入れることができる。</li>
-                </ol>
+                <p>
+                    各頂点における外角（進行方向がどれだけ折れ曲がるか。すなわち <InlineMath math="\pi - \text{内角}" />）を <InlineMath math="\theta_i" /> とし、滑らかな辺に沿った測地曲率を <InlineMath math="\kappa_g" /> とする。
+                    このとき、次の等式が成り立つ。
+                    <BlockMath math="\int_{\partial D} \kappa_g \,ds + \iint_D K \,dA + \sum_{i=1}^n \theta_i = 2\pi" />
+                    （ここで <InlineMath math="K" /> はガウス曲率、<InlineMath math="ds" /> は弧長素片、<InlineMath math="dA" /> は面積素片である。）
+                </p>
             </ContentBox>
 
             <ContentBox
                 type="proof"
-                title="Proof (概略)"
+                title="Proof"
             >
                 <p>
-                    2-4 素朴集合論にて詳細な証明があるため、概略のみ記述する。
+                    この定理の証明は、ベクトル解析におけるグリーンの定理（3-1）の一般化である。
                 </p>
                 <p>
-                    <InlineMath math="(1) \Rightarrow (2)" /> （AC <InlineMath math="\Rightarrow" /> ツォルンの補題）：<br/>
-                    極大元が存在しないと仮定し矛盾を導く。極大元がないなら、任意の鎖（全順序部分集合）の上界に対して、それより真に大きい要素が必ず存在する。ACを用いて、「各鎖の上界たち」の中から「さらに大きい要素」を一つずつ選ぶ選択関数を構成する。この関数を用いて超限帰納法で要素を無限に取り続けると、集合の濃度を超えてしまい矛盾する。
+                    曲面 <InlineMath math="S" /> 上に正規直交標構場（動標構）を設定し、その回転の変化率を記述する「接続形式（1次微分形式）」を考える。
+                    この接続形式を境界 <InlineMath math="\partial D" /> に沿って線積分すると、接ベクトルが境界を一周する間にどれだけ回転するかが得られる。これは測地曲率 <InlineMath math="\kappa_g" /> の積分と、角でのジャンプ（外角 <InlineMath math="\theta_i" /> の和）の合計に等しい。
                 </p>
                 <p>
-                    <InlineMath math="(2) \Rightarrow (3)" /> （ツォルンの補題 <InlineMath math="\Rightarrow" /> 整列定理）：<br/>
-                    対象の集合 <InlineMath math="A" /> に対して、「<InlineMath math="A" /> の部分集合とその上の整列順序のペア」の全体を考え、順序の延長によって半順序を入れる。この半順序集合が帰納的であることを示し、ツォルンの補題を適用して極大元（= <InlineMath math="A" /> 全体の整列順序）を得る。
+                    一方、グリーンの定理（ストークスの定理）を用いてこの線積分を領域 <InlineMath math="D" /> 全体の面積分に変換すると、被積分関数として「接続形式の外微分」が現れる。
+                    ガウス方程式（前章）によれば、この外微分はまさにガウス曲率 <InlineMath math="K" /> に等しい（曲率形式）。
                 </p>
                 <p>
-                    <InlineMath math="(3) \Rightarrow (1)" /> （整列定理 <InlineMath math="\Rightarrow" /> AC）：<br/>
-                    族 <InlineMath math="\{A_\lambda\}" /> が与えられたとき、その和集合 <InlineMath math="\bigcup A_\lambda" /> 全体に整列定理を用いて整列順序を入れる。すると、各 <InlineMath math="A_\lambda" /> は空でない部分集合なので、この順序に関する「最小元」が必ず一意に存在する。「各 <InlineMath math="A_\lambda" /> の最小元を選ぶ」という明確なルールができたため、ZF内で選択関数が構成できる。
+                    平面（曲率 0）における単純閉曲線の接ベクトルの回転角の総和が <InlineMath math="2\pi" /> になること（ホイットニーの定理）に帰着させることで、この差分が <InlineMath math="2\pi" /> となることが示され、定理の式が導かれる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                この定理を用いると、前節で紹介した「測地三角形の角の余剰」の公式をあっという間に導くことができます。
+            </p>
+
             <ContentBox
-                type="remark"
-                title="ツォルンの補題の多用"
+                type="example"
+                title="Example 7.2-1 (測地三角形への適用)"
             >
                 <p>
-                    代数学（すべての環には極大イデアルが存在する）、線形代数学（すべてのベクトル空間には基底が存在する）、関数解析学（ハーン-バナッハの定理）など、現代数学の至る所で「極大元」や「存在」を証明するためにツォルンの補題が使われています。
+                    領域 <InlineMath math="D" /> として、3つの辺がすべて測地線である測地三角形を考える。
+                    測地線の定義より、すべての辺において測地曲率は <InlineMath math="\kappa_g = 0" /> である。
                 </p>
                 <p>
-                    これらはすべて、根底において「選択公理（AC）」の力（無限の選択を無条件に認めること）を借りて成り立っている定理群です。
+                    したがって、局所版ガウス＝ボンネの定理の第1項（線積分）はゼロになる。
+                    <BlockMath math="0 + \iint_D K \,dA + \sum_{i=1}^3 \theta_i = 2\pi" />
+                </p>
+                <p>
+                    頂点は3つあり、それぞれの外角 <InlineMath math="\theta_i" /> は内角 <InlineMath math="A, B, C" /> を用いて <InlineMath math="\theta_1 = \pi - A" />, <InlineMath math="\theta_2 = \pi - B" />, <InlineMath math="\theta_3 = \pi - C" /> と表せる。これを代入する。
+                    <BlockMath math="\iint_D K \,dA + (\pi - A) + (\pi - B) + (\pi - C) = 2\pi" />
+                </p>
+                <p>
+                    式を整理すると、
+                    <BlockMath math="\iint_D K \,dA + 3\pi - (A + B + C) = 2\pi" />
+                    <BlockMath math="A + B + C = \pi + \iint_D K \,dA" />
+                    となり、Proposition 7.1-1 が一般の曲面に対しても成り立つことが証明された。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">曲率積分の位相的意味</h2>
+
+            <p className="leading-relaxed">
+                ガウス＝ボンネの定理は、私たちがよく知っている「平面上の図形の性質」を特別なケースとして含んでいます。
+            </p>
+
+            <ContentBox
+                type="example"
+                title="Example 7.2-2 (平面三角形の確認)"
+            >
+                <p>
+                    平らな紙（平面）の上に描かれた三角形を考える。平面のガウス曲率は至る所 <InlineMath math="K = 0" /> である。
+                </p>
+                <p>
+                    先の測地三角形の公式に <InlineMath math="K = 0" /> を代入すると、面積分の項がゼロになるため、
+                    <BlockMath math="A + B + C = \pi + 0 = \pi \text{ （180度）}" />
+                    となる。これは中学校の幾何学で習う「三角形の内角の和は180度」という定理そのものである。ユークリッド幾何の定理は、ガウス＝ボンネの定理の <InlineMath math="K=0" /> における帰結に過ぎないことがわかる。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="局所版から大域版へ"
+            >
+                <p>
+                    局所版ガウス＝ボンネの定理は「穴のない1つの領域（単連結領域）」についての定理でした。
+                </p>
+                <p>
+                    では、もし曲面全体（例えば地球儀全体や、ドーナツの表面全体）にわたってガウス曲率 <InlineMath math="K" /> を積分するとどうなるでしょうか？
+                    実は、曲面全体を小さな三角形に分割（三角測地分割）し、それぞれの三角形にこの局所版ガウス＝ボンネの定理を適用して足し合わせることで、驚くべき「大域的な定理」が導かれます。次節でその美しさを堪能しましょう。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><strong>選択公理 (AC)</strong> は、無限個の集合から要素を一つずつ選び出すことができるという構成不問の存在公理である。</li>
-                    <li>ZFの下で、ACは<strong>ツォルンの補題</strong>および<strong>整列定理</strong>と完全に同値である。</li>
-                    <li>現代数学の多くの重要な存在定理は、暗黙のうちにこのAC（または同値な命題）を前提としている（ZFC集合論）。</li>
+                    <li>局所版ガウス＝ボンネの定理は、領域の境界の曲がり具合（<InlineMath math="\kappa_g, \theta_i" />）と内部の曲がり具合（<InlineMath math="K" />）の合計が <InlineMath math="2\pi" /> になることを主張する。</li>
+                    <li>これを測地三角形に適用すると、辺の測地曲率がゼロであることから、内角の和に関する公式が直ちに導かれる。</li>
+                    <li>平面（<InlineMath math="K=0" />）に適用すると、おなじみの「多角形の外角の和は360度」「三角形の内角の和は180度」というユークリッド幾何の定理と完全に一致する。</li>
                 </ul>
             </ContentBox>
         </section>

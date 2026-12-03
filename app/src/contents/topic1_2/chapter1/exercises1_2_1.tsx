@@ -43,7 +43,7 @@ export default function Exercises1_2_Chapter1() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 1.2-1 （極限の存在条件）より、左側極限と右側極限がともに存在して等しいとき、その点での極限が存在し、その値に一致する。
+                            Theorem 1.3-1 （極限の存在条件）より、左側極限と右側極限がともに存在して等しいとき、その点での極限が存在し、その値に一致する。
                         </p>
                         <p>
                             本問では <InlineMath math="\displaystyle \lim_{x \to 2-} f(x) = \lim_{x \to 2+} f(x) = 3" /> と等しいため、極限は存在する。
@@ -56,11 +56,11 @@ export default function Exercises1_2_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={3}>
                     <p>
-                        関数 <InlineMath math="f(x)" /> が <InlineMath math="x = a" /> で連続であるための3つの条件（Definition 1.2-4）をすべて挙げよ。
+                        関数 <InlineMath math="f(x)" /> が <InlineMath math="x = a" /> で連続であるための3つの条件（Definition 1.4-1）をすべて挙げよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 1.2-4 にある通り、以下の3条件がすべて成り立つことである。
+                            Definition 1.4-1 にある通り、以下の3条件がすべて成り立つことである。
                         </p>
                         <ol className="list-decimal pl-5 mt-2 space-y-1">
                             <li><InlineMath math="f(a)" /> が定義されている。</li>
@@ -217,7 +217,7 @@ export default function Exercises1_2_Chapter1() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 1.2-4 （連続性）より、<InlineMath math="f(x)" /> が <InlineMath math="x = 2" /> で連続であるための条件は
+                            Definition 1.4-1 （連続性）より、<InlineMath math="f(x)" /> が <InlineMath math="x = 2" /> で連続であるための条件は
                             <InlineMath math="\displaystyle \lim_{x \to 2} f(x) = f(2)" /> が成り立つことである。
                         </p>
                         <p>
@@ -241,7 +241,7 @@ export default function Exercises1_2_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={10}>
                     <p>
-                        方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> は、区間 <InlineMath math="(0, 1)" /> に少なくとも1つの実数解を持つことを、中間値の定理（Theorem 1.2-2）を用いて証明せよ。
+                        方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> は、区間 <InlineMath math="(0, 1)" /> に少なくとも1つの実数解を持つことを、中間値の定理（Theorem 1.4-2）を用いて証明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>

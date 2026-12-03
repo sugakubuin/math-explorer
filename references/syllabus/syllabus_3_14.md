@@ -1,439 +1,370 @@
-# 3-14: 数理論理学I
+# 3-14: 微分幾何I
 
-**前提科目:** 2-4（素朴集合論）
-
----
-
-## Chapter 1: 命題論理
-**テーマ:** 命題と論理結合子に基づく形式的推論
-
-### §1.1 命題と論理結合子
-**内容:** 命題変数と論理演算の定義および真理表
-
-- **1. 命題変数と論理結合子の定義**
-  - Definition 1.1-1 (命題変数：真（$\top$）または偽（$\bot$）のいずれかの値をとる記号 $p, q, r, \ldots$；命題論理の最小構成単位)
-  - Definition 1.1-2 (論理結合子：命題変数や論理式を組み合わせる演算子；否定 $\neg$、連言 $\land$、選言 $\lor$、含意 $\to$、双条件 $\leftrightarrow$ の 5 種類；$\neg\varphi$、$\varphi\land\psi$、$\varphi\lor\psi$、$\varphi\to\psi$、$\varphi\leftrightarrow\psi$ の形の式を論理式と呼ぶ)
-  - Definition 1.1-3 (論理式の帰納的定義：(i) 命題変数 $p$ は論理式；(ii) $\varphi$ が論理式ならば $\neg\varphi$ も論理式；(iii) $\varphi, \psi$ が論理式ならば $(\varphi\land\psi)$、$(\varphi\lor\psi)$、$(\varphi\to\psi)$、$(\varphi\leftrightarrow\psi)$ も論理式；以上の操作の有限回の合成で得られるものに限る)
-  - Example 1.1-1 (論理式の例：$p$、$\neg p$、$(p\land q)$、$(p\to(q\lor r))$ は論理式；$p\,q$（結合子なし）や $\land p$（前置の $\land$）は論理式でない；括弧省略の慣習：$\neg$ の結合が最強、次に $\land$、$\lor$、$\to$、$\leftrightarrow$ の順)
-
-- **2. 真理値割り当てと真理表**
-  - Definition 1.1-4 (付値：命題変数全体の集合から $\{\top, \bot\}$ への写像 $v$；$v$ を各結合子に対して帰納的に拡張すると任意の論理式の真理値 $v(\varphi) \in \{\top, \bot\}$ が定まる；$v(\neg\varphi) = \top \Leftrightarrow v(\varphi) = \bot$；$v(\varphi\land\psi) = \top \Leftrightarrow v(\varphi) = \top$ かつ $v(\psi) = \top$ など)
-  - Example 1.1-2 (含意の真理表：$p\to q$ は $p = \top, q = \bot$ のときのみ $\bot$、それ以外は $\top$；「$p$ が真で $q$ が偽のとき偽」という日常言語の「ならば」とは異なり、前件が偽のときは常に真になることに注意)
-  - Example 1.1-3 (真理表による評価：$\neg p \to (p \to q)$ の真理表を $p, q$ の全 4 通りの組み合わせについて計算；$p = \bot, q = \bot$ のとき $\neg p = \top$、$p \to q = \top$ なので全体 $\top$；すべての行で $\top$ になることを確認（トートロジー）)
-
-### §1.2 トートロジーと論理的同値
-**内容:** 常に真となる論理式とド・モルガン則等の同値変形
-
-- **1. トートロジーと矛盾式**
-  - Definition 1.2-1 (トートロジー：すべての付値 $v$ に対して $v(\varphi) = \top$ となる論理式 $\varphi$；$\models \varphi$ と書く；矛盾式（contradiction）はすべての付値で $\bot$ になる論理式)
-  - Example 1.2-1 (基本的なトートロジー：排中律 $p\lor\neg p$；二重否定 $\neg\neg p\leftrightarrow p$；仮言三段論法 $((p\to q)\land(q\to r))\to(p\to r)$；各々の真理表を計算してすべての行で $\top$ になることを確認)
-  - Example 1.2-2 (矛盾式の例：$p\land\neg p$ は $p = \top$ でも $p = \bot$ でも $\bot$ になる；これが「爆発律（ex falso quodlibet）」の根拠：矛盾からは何でも導ける)
-
-- **2. 論理的同値と基本変換則**
-  - Definition 1.2-2 (論理的同値：$\varphi$ と $\psi$ が論理的同値であるとは $\models \varphi\leftrightarrow\psi$；すべての付値で同じ真理値をとること；$\varphi\equiv\psi$ と書く)
-  - Proposition 1.2-1 (ド・モルガン則とその他の基本同値：$\neg(\varphi\land\psi)\equiv\neg\varphi\lor\neg\psi$；$\neg(\varphi\lor\psi)\equiv\neg\varphi\land\neg\psi$；$\varphi\to\psi\equiv\neg\varphi\lor\psi$；$\varphi\leftrightarrow\psi\equiv(\varphi\to\psi)\land(\psi\to\varphi)$)
-  - Proof (各同値を真理表で確認する；例えば $\neg(\varphi\land\psi)$ と $\neg\varphi\lor\neg\psi$ について 4 通りの付値すべてで一致することを列挙する)
-  - Example 1.2-3 (論理式の簡略化：$\neg(p\to q)$ を同値変形する；$\neg(p\to q)\equiv\neg(\neg p\lor q)\equiv p\land\neg q$；「$p$ ならば $q$」の否定は「$p$ かつ $q$ でない」)
-
-### §1.3 推論規則と証明体系
-**内容:** モーダスポネンス等の推論規則とヒルベルト流公理系の導入
-
-- **1. 推論規則**
-  - Definition 1.3-1 (推論規則：前提となる論理式の集合から結論の論理式を導く操作；$\Gamma \vdash \varphi$ は仮定集合 $\Gamma$ から $\varphi$ が証明可能であることを表す（$\vdash$ は構文論的帰結）)
-  - Definition 1.3-2 (モーダスポネンス（前件肯定式）：$\varphi$ と $\varphi\to\psi$ が成立するとき $\psi$ を結論する推論規則；$\dfrac{\varphi\quad\varphi\to\psi}{\psi}$（MP）と表記する；命題論理の最も基本的な推論規則)
-  - Example 1.3-1 (モーダスポネンスの例：「$\varphi$：今日は雨が降っている」「$\varphi\to\psi$：雨が降っていれば地面が濡れる」から「$\psi$：地面が濡れている」を導く；日常的推論の形式化)
-
-- **2. ヒルベルト流公理体系**
-  - Definition 1.3-3 (ヒルベルト流公理体系：以下の公理スキーマと推論規則（MP）のみで構成される証明体系；公理スキーマは $\varphi, \psi, \chi$ を任意の論理式として
-    (H1) $\varphi\to(\psi\to\varphi)$；
-    (H2) $(\varphi\to(\psi\to\chi))\to((\varphi\to\psi)\to(\varphi\to\chi))$；
-    (H3) $(\neg\varphi\to\neg\psi)\to(\psi\to\varphi)$)
-  - Example 1.3-2 (ヒルベルト流の形式証明の例：$\varphi\to\varphi$ の証明；(H1) を $\varphi, (\varphi\to\varphi)$ に適用して $\varphi\to((\varphi\to\varphi)\to\varphi)$；(H2) を適用；MP を 2 回使って $\varphi\to\varphi$ を導く具体的な手順を記述)
-  - Remark (証明体系の意図：ヒルベルト流は公理の数を最小限に抑え推論規則を MP だけにする設計；証明は長くなるが体系の性質（完全性・健全性）の解析が容易になる；自然演繹（§4.1）と同等の証明能力をもつ)
-
-### §1.4 健全性と完全性（命題論理）
-**内容:** 証明可能性と恒真性の同値関係の概要
-
-- **1. 健全性定理**
-  - Theorem 1.4-1 (命題論理の健全性：ヒルベルト流体系で証明可能な論理式はすべてトートロジーである；$\vdash\varphi \Rightarrow \models\varphi$)
-  - Proof (公理スキーマ (H1)〜(H3) がトートロジーであることを真理表で確認する；MP がトートロジーを保存することを確認する（$v(\varphi) = \top$ かつ $v(\varphi\to\psi) = \top$ ならば $v(\psi) = \top$）；証明の長さに関する帰納法で一般の証明列に拡張)
-  - Remark (健全性の意味：「形式的に証明できる」ことは「常に真である」ことを含意する；証明が「間違ったもの」を導かないという体系の無矛盾性の基礎)
-
-- **2. 完全性定理（命題論理版）**
-  - Theorem 1.4-2 (命題論理の完全性：トートロジーはすべてヒルベルト流体系で証明可能である；$\models\varphi \Rightarrow \vdash\varphi$；健全性と合わせて $\vdash\varphi \Leftrightarrow \models\varphi$)
-  - Proof (対偶：$\nvdash\varphi$（証明不能）ならば $\nvDash\varphi$（偽になる付値が存在）を示す；$\varphi$ を反証する付値の構成は、$\{\neg\varphi\}$ を極大無矛盾集合に拡張してから真理値を読み取る手法（ヘンキン構成の命題論理版）で行う；詳細は述語論理の §5.2 で類似の議論を展開)
-  - Example 1.4-1 (健全性と完全性の組み合わせ：排中律 $p\lor\neg p$ はトートロジー（真理表で確認）だから完全性より $\vdash p\lor\neg p$；逆にヒルベルト流で証明できるものは真理表で確認できる（健全性）；両方向が保証される)
+**前提科目:** 3-1（ベクトル解析）、3-11（多重線形代数学I）
 
 ---
 
-## Chapter 2: 述語論理の構文
-**テーマ:** 量化子を含む論理式の厳密な構成
+## Chapter 1: 曲線の微分幾何
+**テーマ:** 空間曲線の曲がり方と捻れ方の定量化
 
-### §2.1 言語の設定
-**内容:** 定数・関数・述語記号による形式言語と項の定義
+### §1.1 正則曲線と弧長パラメータ
+**内容:** 正則曲線の定義と弧長による再パラメータ化
 
-- **1. 形式言語の構成要素**
-  - Definition 2.1-1 (一階述語論理の言語：言語 $\mathcal{L}$ は以下の記号の集合；定数記号 $c_0, c_1, \ldots$（0 引数の「名前」）；$n$ 引数関数記号 $f^{(n)}_0, f^{(n)}_1, \ldots$（$n \geq 1$）；$n$ 引数述語記号 $P^{(n)}_0, P^{(n)}_1, \ldots$（$n \geq 1$）；変数記号 $x, y, z, x_0, x_1, \ldots$；論理記号 $\neg, \land, \lor, \to, \leftrightarrow, \forall, \exists, =$)
-  - Example 2.1-1 (順序体の言語：$\mathcal{L}_{\mathrm{ord}} = \{0, 1, +, \cdot, <\}$；定数 $0, 1$；2 引数関数 $+, \cdot$；2 引数述語 $<$；$\mathbb{Q}$、$\mathbb{R}$ はどちらもこの言語の構造（モデル）として解釈できる)
+- **1. 正則曲線の定義**
+  - Definition 1.1-1 (正則曲線：開区間 $I \subset \mathbb{R}$ から $\mathbb{R}^3$ への $C^\infty$ 写像 $\alpha : I \to \mathbb{R}^3$ であって、$\alpha'(t) \neq \mathbf{0}$（すべての $t \in I$）を満たすもの；$\alpha'(t) = (\alpha_1'(t), \alpha_2'(t), \alpha_3'(t))$ を接ベクトルという)
+  - Definition 1.1-2 (曲線の速さと速度：接ベクトルのノルム $|\alpha'(t)|$ を時刻 $t$ での速さといい、接ベクトル $\alpha'(t)$ を速度ベクトルという；$|\alpha'(t)| > 0$ が正則性の条件)
+  - Example 1.1-1 (円のパラメータ表示：$\alpha(t) = (r\cos t, r\sin t, 0)$；$\alpha'(t) = (-r\sin t, r\cos t, 0)$；$|\alpha'(t)| = r > 0$ より正則曲線；曲線が円周上を速さ $r$ で動く)
+  - Example 1.1-2 (螺旋のパラメータ表示：$\alpha(t) = (a\cos t, a\sin t, bt)$（$a, b > 0$）；$\alpha'(t) = (-a\sin t, a\cos t, b)$；$|\alpha'(t)| = \sqrt{a^2+b^2} > 0$ より正則；$b=0$ で円、$b \neq 0$ で螺旋の形)
 
-- **2. 項の帰納的定義**
-  - Definition 2.1-2 (項：変数 $x$ は項；定数記号 $c$ は項；$t_1, \ldots, t_n$ が項かつ $f$ が $n$ 引数関数記号ならば $f(t_1, \ldots, t_n)$ は項；「個体」を表す表現の集合)
-  - Example 2.1-2 (項の具体例：$\mathcal{L}_{\mathrm{ord}}$ での項；$0$（定数）、$x$（変数）、$x+1$（$+(x, 1)$）、$(x\cdot y) + z$ などは項；$x < y$ は述語の適用なので項でない（論理式になる）；$+$ だけ（引数なし）は項でない)
-  - Remark (項と論理式の区別：項は「個体を指示する表現」（数・集合・点など）であり、論理式は「真偽をもつ表現」；自然言語の名詞句と命題文に対応する；この区別が一階述語論理の基本構造を支える)
+- **2. 弧長パラメータへの再パラメータ化**
+  - Definition 1.1-3 (弧長関数：曲線 $\alpha$ の基準点 $t_0$ からの弧長を $s(t) = \int_{t_0}^t |\alpha'(u)|\,du$ と定義する；$ds/dt = |\alpha'(t)| > 0$ より $s$ は狭義単調増加で $t$ の関数として可逆)
+  - Proposition 1.1-1 (弧長パラメータへの再パラメータ化：$t = t(s)$ を $s(t)$ の逆関数として $\beta(s) = \alpha(t(s))$ と定めると $|\beta'(s)| = 1$；$\beta$ を弧長パラメータ付き曲線という)
+  - Proof ($\beta'(s) = \alpha'(t(s)) \cdot t'(s)$；$t'(s) = 1/s'(t) = 1/|\alpha'(t)|$；よって $|\beta'(s)| = |\alpha'(t)| \cdot 1/|\alpha'(t)| = 1$)
+  - Example 1.1-3 (螺旋の弧長パラメータ：$|\alpha'(t)| = \sqrt{a^2+b^2}$ で一定；$s = \sqrt{a^2+b^2}\, t$；$\beta(s) = (a\cos(s/c), a\sin(s/c), bs/c)$（$c = \sqrt{a^2+b^2}$）；$|\beta'(s)| = 1$ を確認)
+  - Remark (弧長パラメータの重要性：$|\beta'(s)| = 1$ を仮定すると接ベクトル $T = \beta'(s)$ が単位ベクトルになり、以降の曲率・捩率の定義が簡潔になる；以下では特に断らない限り弧長パラメータを用いる)
 
-### §2.2 論理式と量化子
-**内容:** 全称・存在量化子を含む述語論理式の帰納的構成
+### §1.2 曲率と主法線ベクトル
+**内容:** 接ベクトルとその変化率である曲率・主法線ベクトルの定義
 
-- **1. 原子論理式と複合論理式**
-  - Definition 2.2-1 (原子論理式：$t_1, t_2$ が項のとき $t_1 = t_2$（等号原子式）；$P^{(n)}$ が $n$ 引数述語記号で $t_1, \ldots, t_n$ が項のとき $P^{(n)}(t_1, \ldots, t_n)$（述語原子式）；これらを原子論理式という)
-  - Definition 2.2-2 (論理式の帰納的定義：原子論理式は論理式；$\varphi, \psi$ が論理式ならば $\neg\varphi$、$\varphi\land\psi$、$\varphi\lor\psi$、$\varphi\to\psi$、$\varphi\leftrightarrow\psi$ は論理式；$\varphi$ が論理式かつ $x$ が変数のとき $\forall x\,\varphi$ と $\exists x\,\varphi$ は論理式)
-  - Example 2.2-1 (論理式の例：$\forall x\,(x = x)$（反射律）；$\forall x\,\forall y\,(x < y \to \exists z\,(x < z \land z < y))$（稠密性）；$\exists x\,\forall y\,(y = x \lor x < y)$（最小元の存在）；各々を $\mathbb{Q}$ で解釈したときの真偽を考える)
+- **1. 曲率の定義**
+  - Definition 1.2-1 (単位接ベクトルと曲率：弧長パラメータ付き曲線 $\alpha(s)$ の単位接ベクトル $T(s) = \alpha'(s)$；曲率 $\kappa(s) = |T'(s)| = |\alpha''(s)|$；$\kappa$ は接ベクトルの回転の速さを表す)
+  - Proposition 1.2-1 ($T'(s) \perp T(s)$：$|T(s)|^2 = 1$ を $s$ で微分すると $2T(s) \cdot T'(s) = 0$)
+  - Proof ($|T|^2 = T \cdot T = 1$ を $s$ で微分すると $T' \cdot T + T \cdot T' = 2T \cdot T' = 0$)
+  - Example 1.2-1 (円の曲率：$\alpha(s) = (r\cos(s/r), r\sin(s/r), 0)$（弧長パラメータ）；$T(s) = (-\sin(s/r), \cos(s/r), 0)$；$T'(s) = (-\cos(s/r)/r, -\sin(s/r)/r, 0)$；$\kappa = |T'| = 1/r$；半径 $r$ の円の曲率は $1/r$（半径が小さいほど曲率大）)
 
-- **2. 量化子の解釈と記法**
-  - Example 2.2-2 (全称量化子と存在量化子の例：$\forall x\,P(x)$ は「すべての $x$ について $P(x)$ が成立」；$\exists x\,P(x)$ は「$P(x)$ を満たす $x$ が存在する」；$\forall x\,\exists y\,(x < y)$ は「任意の $x$ に対してそれより大きな $y$ が存在」；$\exists y\,\forall x\,(x < y)$ は「すべての $x$ より大きな上界 $y$ が存在」；前者は $\mathbb{N}$ で真、後者は偽)
-  - Remark (量化子の順序：$\forall x\,\exists y$ と $\exists y\,\forall x$ は一般に異なる意味をもつ；$\forall x\,\exists y\,(y = x+1)$ は「各 $x$ に後継者がある」（$\mathbb{N}$ で真）；$\exists y\,\forall x\,(y = x+1)$ は「すべての $x$ に対して同じ後継者がある」（偽）；量化子の順序に注意することが述語論理の核心のひとつ)
+- **2. 主法線ベクトル**
+  - Definition 1.2-2 (主法線ベクトル：曲率 $\kappa(s) > 0$ の点において主法線ベクトル $N(s) = T'(s)/|T'(s)|$；$T'(s) = \kappa(s) N(s)$ と書ける；$N$ は $T$ に直交する単位ベクトルで曲線の曲がる方向を指す)
+  - Example 1.2-2 (円の主法線ベクトル：$N(s) = -(\cos(s/r), \sin(s/r), 0)$；点 $(r\cos(s/r), r\sin(s/r), 0)$ での内向き法線方向；$N$ は常に円の中心を向く)
+  - Remark (曲率 $0$ の点について：$T'(s) = \mathbf{0}$（$\kappa = 0$）の点では $N$ が定義されない；直線上の点での曲率は $0$ であり主法線は定まらない；以下では $\kappa > 0$ の点のみを考える)
 
-### §2.3 自由変数と束縛変数
-**内容:** 変数スコープの区別と代入の自由性条件
+### §1.3 捩率と従法線ベクトル
+**内容:** 外積で定まる従法線ベクトルと捩率の幾何学的意味
 
-- **1. 自由変数と束縛変数の定義**
-  - Definition 2.3-1 (変数の出現：論理式 $\varphi$ 中での変数 $x$ の出現が束縛出現であるとは $\forall x$ または $\exists x$ のスコープ内に現れること；そうでない出現を自由出現という；自由出現をもつ変数を $\varphi$ の自由変数という；$\mathrm{FV}(\varphi)$ で自由変数の集合を表す)
-  - Example 2.3-1 (自由変数と束縛変数の識別：$P(x) \to \forall y\,Q(x, y)$ において $x$ は自由変数（$\forall$ で束縛されていない）、$y$ は束縛変数；$\forall x\,(P(x)\land Q(x,y))$ において $x$ は束縛、$y$ は自由；同じ変数記号でも出現箇所によって自由・束縛が異なる)
+- **1. 従法線ベクトルの定義**
+  - Definition 1.3-1 (従法線ベクトル：$T$ と $N$ の外積 $B(s) = T(s) \times N(s)$ を従法線ベクトルという；$\{T, N, B\}$ は互いに直交する単位ベクトルの組（フレネ-セレ標構）をなす)
+  - Proposition 1.3-1 ($B$ は単位ベクトル：$|B| = |T||N|\sin\theta = 1 \cdot 1 \cdot 1 = 1$（$T \perp N$ なので $\sin\theta = 1$）；$B \perp T$、$B \perp N$ は外積の性質から)
+  - Proof (外積 $T \times N$ の大きさは $|T||N|\sin\theta$；$|T| = |N| = 1$、$T \perp N$ より $\theta = \pi/2$ で $\sin\theta = 1$；外積は両因子に直交するから $B \perp T$、$B \perp N$)
+  - Example 1.3-1 (螺旋の従法線ベクトル：$T = (-a\sin(s/c), a\cos(s/c), b)/c$（$c = \sqrt{a^2+b^2}$）；$N = (-\cos(s/c), -\sin(s/c), 0)$；$B = T \times N$ を計算すると $B = (b\sin(s/c)/c, -b\cos(s/c)/c, a/c)$；$|B| = \sqrt{b^2/c^2 + a^2/c^2} = 1$ を確認)
 
-- **2. 代入と自由性条件**
-  - Definition 2.3-2 (代入：$\varphi[t/x]$ は $\varphi$ 中の変数 $x$ の自由出現をすべて項 $t$ で置き換えた論理式；代入が自由（free for $x$ in $\varphi$）であるとは、$t$ 中の変数が $x$ の置き換え後に束縛されないこと）
-  - Proposition 2.3-1 (代入が自由でない例の判定：$\varphi = \exists y\,(x < y)$、$t = y$；$\varphi[y/x] = \exists y\,(y < y)$（自由変数 $y$ が $\exists y$ に捕捉される）；これは「$x$ より大きな $y$ が存在する」とは異なる意味になってしまう；$t = z$（$z$ は $\varphi$ に出現しない変数）なら自由な代入）
-  - Proof (定義から：$t = y$ の変数 $y$ は $\varphi$ 中の $\exists y$ のスコープ内に捕捉される；自由性条件は意味論的に代入の意味を保つために必要)
-  - Remark (自由性条件の重要性：量化子の公理 $\forall x\,\varphi\to\varphi[t/x]$（全称例化）を使う際、$t$ が $x$ に対して自由でないと論理式の意味が変わってしまう；正しい代入は意味を保存する操作)
+- **2. 捩率の定義と意味**
+  - Definition 1.3-2 (捩率：$B'(s) = -\tau(s)N(s)$ となる実数値関数 $\tau(s)$ を捩率という；$\tau$ は曲線が $T, N$ の張る平面（接触平面）からどれだけ外れるかを表す；$\tau = 0$ は平面曲線を意味する)
+  - Proposition 1.3-2 ($B'(s) \perp B(s)$ かつ $B'(s) \perp T(s)$：$|B| = 1$ の微分より $B' \perp B$；$B = T \times N$ を微分して $T, N, B$ の直交性を利用すると $B' \parallel N$)
+  - Proof ($|B|^2 = 1$ の微分より $B \cdot B' = 0$ で $B' \perp B$；$B \cdot T = 0$ の微分より $B' \cdot T + B \cdot T' = 0$、$T' = \kappa N$ より $B \cdot \kappa N = \kappa (B \cdot N) = 0$ だから $B' \cdot T = 0$；$B' \perp T$ かつ $B' \perp B$ より $B' \parallel N$)
+  - Example 1.3-2 (螺旋の捩率：$B'(s) = (b\cos(s/c)/c^2, b\sin(s/c)/c^2, 0) \cdot (-1/c) \cdot (-1)$；計算すると $\tau = b/c^2 = b/(a^2+b^2)$；$b > 0$ で捩率正（右回り螺旋）、$b < 0$ で捩率負（左回り螺旋）、$b=0$ で平面曲線)
 
-### §2.4 文と理論
-**内容:** 自由変数を持たない論理式（文）と公理系の概念
+### §1.4 フルネ＝セレの公式
+**内容:** フレームの微小変化を曲率・捩率で記述する公式
 
-- **1. 文と理論の定義**
-  - Definition 2.4-1 (文：自由変数を持たない論理式（$\mathrm{FV}(\varphi) = \emptyset$）を文（sentence）という；文はモデルが与えられると真偽が一意に定まる（§3.2）；自由変数をもつ論理式はモデルと変数への付値の両方が必要）
-  - Definition 2.4-2 (理論：文の集合 $T$ を理論という；$T$ をその言語で構成された「公理系」として用いる；$T \models \varphi$（$T$ の意味論的帰結）と $T \vdash \varphi$（$T$ からの証明可能性）の区別が重要）
-  - Example 2.4-1 (理論の具体例：群論の公理 $T_{\mathrm{Grp}} = \{\forall x\,\forall y\,\forall z\,((x\cdot y)\cdot z = x\cdot(y\cdot z)),\, \forall x\,(e\cdot x = x),\, \forall x\,\exists y\,(y\cdot x = e)\}$；$T_{\mathrm{Grp}} \models \forall x\,(x\cdot e = x)$ が成立することを確認（群の公理から右単位元を導ける））
+- **1. フルネ＝セレの公式の導出**
+  - Theorem 1.4-1 (フルネ＝セレの公式：$\{T, N, B\}$ の微分が
+    $T' = \kappa N$、$N' = -\kappa T + \tau B$、$B' = -\tau N$
+    で与えられる；$\kappa$ は曲率、$\tau$ は捩率)
+  - Proof ($T' = \kappa N$ は曲率の定義；$B' = -\tau N$ は捩率の定義；$N' = (B \times T)' = B' \times T + B \times T' = (-\tau N \times T) + (B \times \kappa N) = \tau(T \times N) + \kappa(B \times N) = \tau B - \kappa T$)
+  - Example 1.4-1 (フルネ＝セレ公式の行列表示：$\frac{d}{ds}\begin{pmatrix}T\\N\\B\end{pmatrix} = \begin{pmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{pmatrix}\begin{pmatrix}T\\N\\B\end{pmatrix}$；係数行列が歪対称行列（反対称）であることに注意；歪対称性は $\{T,N,B\}$ が直交標構を保つことと対応)
 
-- **2. 無矛盾性と完全性**
-  - Definition 2.4-3 (無矛盾理論：理論 $T$ が無矛盾（consistent）であるとは $T \nvdash \bot$（矛盾を証明できない）こと；同値にモデルが存在すること（完全性定理の帰結，§5.1）)
-  - Example 2.4-2 (無矛盾性の判定：$T_{\mathrm{Grp}}$ は無矛盾；$\{e, \cdot\}$ を整数加法群で解釈するとモデルが存在し，モデルがあれば無矛盾；一方 $T_{\mathrm{Grp}} \cup \{\forall x\,(x = e)\}$（一元群のみ）も無矛盾；$T_{\mathrm{Grp}} \cup \{\exists x\,(x \neq e)\} \cup \{\forall x\,\forall y\,(x\cdot y = y\cdot x)\} \cup \{\forall x\,\forall y\,\forall z\,\forall w\,((x\cdot y = z\cdot w)\to(x = z))\}$ は矛盾する（アーベル単純群の矛盾を考える）)
+- **2. フルネ＝セレ公式の応用**
+  - Example 1.4-2 (螺旋への適用：$\kappa = a/(a^2+b^2)$、$\tau = b/(a^2+b^2)$ を公式に代入；$T', N', B'$ が直接計算できることを確認；$\kappa$ と $\tau$ が定数の曲線は螺旋（一般化円柱螺旋）であることをフルネ＝セレ公式から逆算)
+  - Remark (フルネ＝セレ公式の物理的意味：$T$ は速度方向、$N$ は曲がる方向、$B$ は「ひねり」の方向；$\kappa$ が大きいほど急カーブ、$\tau$ が大きいほど急螺旋；飛行機の動力学や DNA 二重螺旋の幾何的記述に使われる)
 
----
+### §1.5 曲線の基本定理
+**内容:** 曲率と捩率による曲線の一意性定理
 
-## Chapter 3: 述語論理の意味論
-**テーマ:** モデルにおける真偽の判定
+- **1. 曲線の基本定理**
+  - Theorem 1.5-1 (曲線の基本定理：$s_0 \in I$ を基準点、$P_0 \in \mathbb{R}^3$ を点、$\{T_0, N_0, B_0\}$ を正規直交標構とし、$\kappa(s) > 0$、$\tau(s)$ を滑らかな関数とする；このとき $\alpha(s_0) = P_0$、$\{T(s_0), N(s_0), B(s_0)\} = \{T_0, N_0, B_0\}$、$\alpha$ の曲率が $\kappa$、捩率が $\tau$ となる弧長パラメータ付き曲線 $\alpha$ が唯一（剛体運動を除いて）存在する)
+  - Proof (フルネ＝セレ公式 $\frac{d}{ds}\begin{pmatrix}T\\N\\B\end{pmatrix} = A(s)\begin{pmatrix}T\\N\\B\end{pmatrix}$（$A(s)$ は $\kappa, \tau$ からなる歪対称行列）を初期値問題として見ると、常微分方程式の解の存在と一意性定理（2-6 の結果）から解 $\{T(s), N(s), B(s)\}$ が一意に決まる；$\alpha(s) = P_0 + \int_{s_0}^s T(u)\,du$ で曲線が構成される)
+  - Example 1.5-1 ($\kappa = 1/r$（定数）、$\tau = 0$ の曲線：基本定理より平面円に一致（剛体運動を除く）；$\kappa = a/c^2$（定数）、$\tau = b/c^2$（定数）の曲線は螺旋に一致することを定理から確認)
 
-### §3.1 構造（モデル）の定義
-**内容:** 対象領域と記号解釈からなる構造の定義
-
-- **1. $\mathcal{L}$-構造の定義**
-  - Definition 3.1-1 ($\mathcal{L}$-構造：言語 $\mathcal{L}$ の構造（モデル）$\mathcal{M}$ は以下から構成される；対象領域 $M$（空でない集合）；各定数記号 $c$ に対応する元 $c^\mathcal{M} \in M$；各 $n$ 引数関数記号 $f$ に対応する関数 $f^\mathcal{M} : M^n \to M$；各 $n$ 引数述語記号 $P$ に対応する関係 $P^\mathcal{M} \subset M^n$)
-  - Example 3.1-1 (整数の構造：$\mathcal{L} = \{0, 1, +, \cdot, <\}$ の構造 $\mathbb{Z}$；対象領域 $\mathbb{Z}$（整数全体）；$0^\mathbb{Z} = 0$、$1^\mathbb{Z} = 1$；$+^\mathbb{Z}$ は通常の加法、$\cdot^\mathbb{Z}$ は通常の乗法；$<^\mathbb{Z}$ は通常の大小関係；$\mathbb{Q}$ と $\mathbb{R}$ も同じ言語の異なる構造をなす)
-  - Example 3.1-2 (有限構造の例：$M = \{0, 1, 2\}$、$+^\mathcal{M}$ を $\mathbb{Z}/3\mathbb{Z}$ の加法として定義した構造；$\mathcal{L} = \{0, +\}$ の構造として群公理を満たすことを確認)
-
-- **2. 項と論理式の解釈**
-  - Definition 3.1-2 (付値と項の解釈：構造 $\mathcal{M}$ と付値 $\sigma : \mathrm{Var} \to M$（変数を対象領域の元に対応させる）のもとで、項 $t$ の解釈 $t^{\mathcal{M},\sigma} \in M$ を帰納的に定義する；$x^{\mathcal{M},\sigma} = \sigma(x)$；$c^{\mathcal{M},\sigma} = c^\mathcal{M}$；$f(t_1,\ldots,t_n)^{\mathcal{M},\sigma} = f^\mathcal{M}(t_1^{\mathcal{M},\sigma},\ldots,t_n^{\mathcal{M},\sigma})$)
-  - Example 3.1-3 (項の解釈の計算：$\mathcal{L} = \{0, 1, +\}$ の構造 $\mathbb{Z}$、$\sigma(x) = 3$；項 $(x+1)+1$ の解釈は $((3+1)+1) = 5$；$\sigma(y) = 7$ のとき $x + y$ の解釈は $3 + 7 = 10$；付値が変数の値を決め、構造が演算の意味を決める)
-
-### §3.2 充足関係の定義
-**内容:** 付値に基づく論理式の充足関係のタルスキによる定義
-
-- **1. 充足関係の帰納的定義**
-  - Definition 3.2-1 (充足関係（タルスキの定義）：構造 $\mathcal{M}$ と付値 $\sigma$ のもとで論理式 $\varphi$ が充足される（$\mathcal{M}, \sigma \models \varphi$）ことの帰納的定義；
-    (i) $\mathcal{M}, \sigma \models t_1 = t_2 \Leftrightarrow t_1^{\mathcal{M},\sigma} = t_2^{\mathcal{M},\sigma}$（$M$ での等号）；
-    (ii) $\mathcal{M}, \sigma \models P(t_1,\ldots,t_n) \Leftrightarrow (t_1^{\mathcal{M},\sigma},\ldots,t_n^{\mathcal{M},\sigma}) \in P^\mathcal{M}$；
-    (iii) $\mathcal{M}, \sigma \models \neg\varphi \Leftrightarrow \mathcal{M}, \sigma \not\models \varphi$；
-    (iv) $\mathcal{M}, \sigma \models \varphi\land\psi \Leftrightarrow \mathcal{M}, \sigma \models \varphi$ かつ $\mathcal{M}, \sigma \models \psi$；
-    (v) $\mathcal{M}, \sigma \models \forall x\,\varphi \Leftrightarrow$ すべての $a \in M$ に対して $\mathcal{M}, \sigma[x \mapsto a] \models \varphi$（$\sigma[x \mapsto a]$ は $x$ のみ $a$ に変えた付値）；
-    (vi) $\mathcal{M}, \sigma \models \exists x\,\varphi \Leftrightarrow$ ある $a \in M$ で $\mathcal{M}, \sigma[x\mapsto a] \models \varphi$)
-  - Example 3.2-1 (充足関係の計算：$\mathcal{M} = \mathbb{N}$（自然数）、$\sigma(x) = 3$；$\mathcal{M}, \sigma \models \exists y\,(y > x)$：$y = 4$ として $4 > 3$ が $\mathbb{N}$ で真だから充足；$\mathcal{M}, \sigma \models \forall y\,(y > x)$：$y = 0$ として $0 > 3$ が偽だから非充足)
-
-- **2. 文の真偽と充足可能性**
-  - Definition 3.2-2 (文の真偽と充足可能性：文 $\varphi$（自由変数なし）は付値 $\sigma$ によらず充足関係が定まる；$\mathcal{M} \models \varphi$（$\mathcal{M}$ で $\varphi$ が真）と書く；論理式 $\varphi$ が充足可能であるとは $\mathcal{M}, \sigma \models \varphi$ となる $\mathcal{M}$ と $\sigma$ が存在すること)
-  - Example 3.2-2 (充足可能だが妥当でない式：$\exists x\,(x > 0)$ は $\mathbb{N}$ で真（充足可能）だが $\{0\}$ を対象領域にした構造では偽（妥当でない）；$\forall x\,(x = x)$ はすべての構造で真（妥当式））
-
-### §3.3 論理的帰結と妥当式
-**内容:** 全モデルでの真偽（意味論的帰結）と妥当性の概念
-
-- **1. 妥当式と論理的帰結**
-  - Definition 3.3-1 (妥当式：すべての構造 $\mathcal{M}$ とすべての付値 $\sigma$ に対して $\mathcal{M}, \sigma \models \varphi$ が成立するとき $\varphi$ を妥当式（valid）という；$\models\varphi$ と書く；述語論理の「トートロジー」に相当する)
-  - Definition 3.3-2 (論理的帰結：文の集合 $T$ と文 $\varphi$ について、$T \models \varphi$（$T$ の意味論的帰結）とは $T$ のすべての文が真となるすべての構造で $\varphi$ も真になること)
-  - Example 3.3-1 (妥当式の例：$\forall x\,(x = x)$（反射律）；$\forall x\,\forall y\,(x = y \to y = x)$（等号の対称律）；$(\forall x\,\varphi\to\varphi[t/x])$（全称例化，$t$ が $x$ に対して自由なとき）；これらは任意の構造・付値で真)
-
-- **2. 反例によるモデル理論的論証**
-  - Example 3.3-2 ($T \not\models \varphi$ の示し方：$T = \{\forall x\,\exists y\,(x < y)\}$（上界なし）と $\varphi = \exists y\,\forall x\,(x < y)$（最大元の存在）について $T \not\models \varphi$；$\mathcal{M} = (\mathbb{Z}, <)$ では $T$ が真で $\varphi$ が偽；反例となるモデルが存在)
-  - Remark (モデル理論の方法：「$T \models \varphi$」の証明には $T$ が真ならば $\varphi$ も真であることを示す；「$T \not\models \varphi$」の証明には $T$ を満たすが $\varphi$ を満たさないモデルを一つ構成する（反例）；モデル構成の技法はモデル理論（4-17 でさらに発展）の核心)
+- **2. 曲線の合同定理**
+  - Corollary 1.5-1 (曲線の合同定理：$\kappa(s)$ と $\tau(s)$ が一致する 2 つの弧長パラメータ付き曲線は剛体運動（等長変換）で移り合う；曲率と捩率が曲線の形を完全に決定する)
+  - Proof (曲線の基本定理（Theorem 1.5-1）から、$\kappa$ と $\tau$ が同じならば初期条件を揃えることで 2 曲線が完全に一致する；初期条件の違いは剛体運動（回転・平行移動）によって吸収される)
+  - Example 1.5-2 (平面曲線の特徴づけ：$\tau \equiv 0$ の曲線は平面曲線；基本定理より $\tau = 0$ のとき $B$ が一定ベクトルになり、曲線が $B$ に垂直な平面内に収まることを確認)
 
 ---
 
-## Chapter 4: 自然演繹と公理的証明
-**テーマ:** 形式的な証明図と推論規則
+## Chapter 2: 曲面の基本概念
+**テーマ:** パラメータ表示と接平面・法ベクトル
 
-### §4.1 自然演繹体系
-**内容:** 仮定の導入・除去に基づく直感的な証明体系
+### §2.1 正則曲面の定義
+**内容:** パラメータ表示を用いた曲面の正則性条件
 
-- **1. 自然演繹の推論規則**
-  - Definition 4.1-1 (自然演繹（ND）体系：仮定の集合 $\Gamma$ から論理式 $\varphi$ への証明を木構造（証明木）として表す体系；各結合子に対して「導入規則（introduction rule）」と「除去規則（elimination rule）」が対をなす；代表的な規則：
-    $\land$-導入 $\dfrac{\varphi\quad\psi}{\varphi\land\psi}$；$\land$-除去 $\dfrac{\varphi\land\psi}{\varphi}$；$\to$-導入 $\dfrac{[\varphi]\\\psi}{\varphi\to\psi}$（仮定 $\varphi$ を解放）；$\to$-除去（MP）$\dfrac{\varphi\quad\varphi\to\psi}{\psi}$)
-  - Example 4.1-1 (自然演繹の証明例：$p\land q \vdash q\land p$ の証明木；$\land$-除去で $q$、$p$ を取り出し、$\land$-導入で $q\land p$ を構成；直感的な「$p$ かつ $q$ が成立するなら $q$ かつ $p$ が成立する」を形式化)
+- **1. 正則曲面の定義**
+  - Definition 2.1-1 (正則曲面：開集合 $U \subset \mathbb{R}^2$ から $\mathbb{R}^3$ への $C^\infty$ 写像 $\mathbf{x} : U \to \mathbb{R}^3$ が正則パラメータ表示であるとは、偏微分ベクトル $\mathbf{x}_u = \partial\mathbf{x}/\partial u$ と $\mathbf{x}_v = \partial\mathbf{x}/\partial v$ が各点で線形独立（$\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}$）であること；$\mathbb{R}^3$ の部分集合 $S$ が正則曲面であるとは、$S$ の各点が正則パラメータ表示をもつ開集合で覆われること)
+  - Example 2.1-1 (球面 $S^2$：$\mathbf{x}(u,v) = (\sin u \cos v, \sin u \sin v, \cos u)$（$u \in (0,\pi)$、$v \in (0, 2\pi)$）；$\mathbf{x}_u = (\cos u \cos v, \cos u \sin v, -\sin u)$、$\mathbf{x}_v = (-\sin u \sin v, \sin u \cos v, 0)$；$\mathbf{x}_u \times \mathbf{x}_v = (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u\cos u)$；$u \in (0,\pi)$ で $|\mathbf{x}_u \times \mathbf{x}_v| = \sin u \neq 0$ を確認)
+  - Example 2.1-2 (回転面：$\mathbf{x}(u,v) = (f(u)\cos v, f(u)\sin v, g(u))$（$f(u) > 0$）；$f^2(u)(f'^2+g'^2) > 0$ を確認すれば正則曲面）
 
-- **2. 量化子規則と仮定の管理**
-  - Definition 4.1-2 ($\forall$-導入と $\forall$-除去：$\forall$-導入規則 $\dfrac{\varphi}{\forall x\,\varphi}$（$x$ が仮定の自由変数に現れない）；$\forall$-除去（全称例化）$\dfrac{\forall x\,\varphi}{\varphi[t/x]}$（$t$ が $x$ に対して自由）；同様に $\exists$-導入と $\exists$-除去（場合分け）規則が定義される)
-  - Example 4.1-2 ($\forall x\,P(x)\to P(c)$ の証明：$[\forall x\,P(x)]$ を仮定として導入；$\forall$-除去で $P(c)[c/x] = P(c)$ を導く；$\to$-導入で仮定を解放して $\forall x\,P(x)\to P(c)$)
-  - Remark (自然演繹の特徴：ヒルベルト流と比べて証明がより直感的で「数学の実際の証明」に近い構造をもつ；仮定の導入と解放（discharge）が証明木の「枝」として可視化される；カリー＝ハワード対応により型理論・プログラミング言語理論と深く結びつく)
+- **2. 正則性の意味と失敗例**
+  - Remark (正則性条件の幾何的意味：$\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}$ は $\mathbf{x}_u$ と $\mathbf{x}_v$ が張る接平面が退化しないことを意味する；この条件が崩れると「尖った点」や「折れ点」が現れる)
+  - Example 2.1-3 (正則性が失敗する例：$\mathbf{x}(u,v) = (u^3, v, 0)$；$\mathbf{x}_u = (3u^2, 0, 0)$ は $u=0$ で零ベクトルになる；$u=0$ の線（$y$ 軸方向）で正則性が壊れ、尖りが生じる)
 
-### §4.2 ヒルベルト流公理体系
-**内容:** 公理スキーマを用いた形式的証明体系とその同値性
+### §2.2 接平面と法ベクトル
+**内容:** 偏微分ベクトルが張る接平面と単位法ベクトルの定義
 
-- **1. 述語論理のヒルベルト流公理体系**
-  - Definition 4.2-1 (述語論理のヒルベルト流公理体系：命題論理の公理スキーマ (H1)〜(H3)（§1.3）に加えて量化子に関する公理スキーマを追加する；
-    (H4) $\forall x\,\varphi\to\varphi[t/x]$（$t$ が $x$ に対して自由なとき）；
-    (H5) $\forall x\,(\varphi\to\psi)\to(\varphi\to\forall x\,\psi)$（$x \notin \mathrm{FV}(\varphi)$）；
-    推論規則は MP のみ（量化子の一般化規則 $\dfrac{\varphi}{\forall x\,\varphi}$ を追加することもある）)
-  - Example 4.2-1 (ヒルベルト流での全称例化：(H4) を $\varphi = P(x)$、$t = c$ に適用して $\forall x\,P(x) \to P(c)$ が公理スキーマの例示として直接得られる；自然演繹での同じ証明より形式的に簡潔)
+- **1. 接平面と法ベクトル**
+  - Definition 2.2-1 (接平面：正則曲面 $S$ のパラメータ表示 $\mathbf{x}$ による点 $p = \mathbf{x}(u_0, v_0)$ での接平面 $T_p S$ は、$\mathbf{x}_u(u_0,v_0)$ と $\mathbf{x}_v(u_0,v_0)$ によって張られる $\mathbb{R}^3$ の 2 次元部分空間；$p$ を通る曲線の接ベクトルの全体が $T_p S$ をなす)
+  - Definition 2.2-2 (単位法ベクトル：$\mathbf{N}(p) = \frac{\mathbf{x}_u \times \mathbf{x}_v}{|\mathbf{x}_u \times \mathbf{x}_v|}$ を点 $p$ での単位法ベクトルという；$\mathbf{N} \perp \mathbf{x}_u$ かつ $\mathbf{N} \perp \mathbf{x}_v$)
+  - Proposition 2.2-1 (接平面の記述：$T_p S = \{a\mathbf{x}_u + b\mathbf{x}_v \mid a, b \in \mathbb{R}\}$；$T_p S$ は $\mathbf{N}(p)$ に直交する平面)
+  - Proof ($\mathbf{x}_u, \mathbf{x}_v$ は $T_p S$ を張る；$\mathbf{N} = \mathbf{x}_u \times \mathbf{x}_v / |\cdots|$ は定義から $\mathbf{x}_u, \mathbf{x}_v$ の両方に直交；したがって $T_p S$ は $\mathbf{N}$ に直交する平面と一致)
+  - Example 2.2-1 (球面の接平面と法ベクトル：$p = \mathbf{x}(u_0, v_0) \in S^2$；$\mathbf{N}(p) = -p/|p| = -(\sin u_0\cos v_0, \sin u_0\sin v_0, \cos u_0)$（内向き法線）；接平面は $p$ を通り $p$ に直交する平面)
 
-- **2. 自然演繹とヒルベルト流の同値性**
-  - Theorem 4.2-1 (証明体系の同値性：自然演繹とヒルベルト流公理体系は同じ論理的帰結関係を与える；$\Gamma \vdash_\mathrm{ND} \varphi \Leftrightarrow \Gamma \vdash_\mathrm{H} \varphi$)
-  - Proof (帰納的な変換：ND の各推論規則をヒルベルト流での有限の証明列に翻訳し、逆にヒルベルト流の各公理を ND の証明木として構成する；どちらの方向も規則・公理の数に関する帰納法で示す)
-  - Remark (証明体系の選択：ヒルベルト流は公理の数が少なく体系の性質の証明に都合がよい；自然演繹は証明の構造が直感的で「カット除去定理」のような証明論的性質の解析に向いている；本コースでは両者を場面に応じて用いる)
+- **2. 向きと法ベクトルの一致**
+  - Definition 2.2-3 (向き付け可能曲面：$S$ が向き付け可能であるとは、$S$ 全体で連続な単位法ベクトル場 $\mathbf{N}$ が存在すること；球面・トーラスは向き付け可能；クラインの壺は向き付け不可能)
+  - Remark (パラメータ変換と法ベクトルの向き：パラメータ変換のヤコビアンが正ならば $\mathbf{N}$ の向きは保たれる；ヤコビアンが負ならば反転する；これが §2.3 での許容変換の条件につながる)
 
-### §4.3 $\vdash$ と $\models$ の区別
-**内容:** 構文論的証明と意味論的真偽の差異
+### §2.3 パラメータ変換と構造の不変性
+**内容:** ヤコビ行列を用いた許容パラメータ変換と幾何構造の不変性
 
-- **1. 構文論と意味論の区別**
-  - Definition 4.3-1 ($\vdash$ と $\models$ の定義の整理：$T \vdash \varphi$（$T$ から $\varphi$ が証明可能）は純粋に記号操作（公理・推論規則の有限列）として定義される；$T \models \varphi$（$T$ の意味論的帰結）はすべてのモデルにおける真偽として定義される；前者は構文論的（syntactic）、後者は意味論的（semantic）な概念)
-  - Example 4.3-1 ($\vdash$ と $\models$ のそれぞれの計算：$T = \{\forall x\,(P(x)\to Q(x)),\, P(a)\}$；$T \vdash Q(a)$：全称例化で $P(a)\to Q(a)$、MP で $Q(a)$；$T \models Q(a)$：$T$ のすべてのモデルで $P(a)\to Q(a)$ が真かつ $P(a)$ が真ならば $Q(a)$ が真（充足関係の定義より）)
+- **1. 許容パラメータ変換**
+  - Definition 2.3-1 (許容パラメータ変換：パラメータ変換 $(u,v) = \varphi(\bar{u}, \bar{v})$ が許容変換であるとは、$\varphi$ が $C^\infty$-微分同相写像であること；ヤコビアン $\det(J_\varphi) \neq 0$；向きを保つ変換はさらに $\det(J_\varphi) > 0$ を要求)
+  - Proposition 2.3-1 (接平面の不変性：許容変換のもとで接平面 $T_p S$ は変わらない；$\bar{\mathbf{x}}_{\bar{u}} = \mathbf{x}_u u_{\bar{u}} + \mathbf{x}_v v_{\bar{u}}$ より新しい接ベクトルは古い接ベクトルの線形結合で、張る空間が同一)
+  - Proof (連鎖律：$\bar{\mathbf{x}}_{\bar{u}} = \mathbf{x}_u \cdot \partial u/\partial\bar{u} + \mathbf{x}_v \cdot \partial v/\partial\bar{u}$ と $\bar{\mathbf{x}}_{\bar{v}}$ も同様に書ける；ヤコビアンが 0 でなければ $\{\bar{\mathbf{x}}_{\bar{u}}, \bar{\mathbf{x}}_{\bar{v}}\}$ は $\{\mathbf{x}_u, \mathbf{x}_v\}$ と同じ空間を張る)
+  - Example 2.3-1 (球面の別パラメータ：立体射影 $\mathbf{x}(\bar{u}, \bar{v}) = \left(\frac{2\bar{u}}{1+\bar{u}^2+\bar{v}^2}, \frac{2\bar{v}}{1+\bar{u}^2+\bar{v}^2}, \frac{\bar{u}^2+\bar{v}^2-1}{1+\bar{u}^2+\bar{v}^2}\right)$；球の別のパラメータ表示であり、許容変換で標準パラメータと繋がる；接平面が同じになることを確認)
 
-- **2. 健全性と完全性の意義**
-  - Proposition 4.3-1 (健全性の言い換え：$T \vdash \varphi \Rightarrow T \models \varphi$；証明によって導かれたものは意味論的に正しい)
-  - Proposition 4.3-2 (完全性の言い換え：$T \models \varphi \Rightarrow T \vdash \varphi$；意味論的に正しいものはすべて証明できる)
-  - Proof (健全性：ヒルベルト流公理がすべて妥当式であることと，MP が意味論的帰結を保存することを確認する；完全性は §5.1〜5.2 で扱う)
-  - Remark (完全性定理の衝撃：$\vdash$ と $\models$ は定義が全く異なる概念であり，どちらも「同じ」ものを決めるという事実は非自明；この定理はゲーデルが 1929 年に博士論文で証明し，数理論理学の基礎を確立した)
+- **2. 幾何構造の不変性**
+  - Remark (内在的な量と外在的な量：許容変換に対して不変な量を内在的（intrinsic）という；第一基本形式（計量）は内在的；一方、法ベクトルの向きは許容変換の中でも向き逆転変換で符号が変わる；第二基本形式は外在的な量（埋め込みに依存）；ガウス曲率が内在的量であることが「驚異の定理」の本質)
 
 ---
 
-## Chapter 5: 完全性定理
-**テーマ:** 構文と意味論の一致
+## Chapter 3: 第一基本形式
+**テーマ:** 曲面上の長さや面積を測る計量
 
-### §5.1 完全性定理の主張
-**内容:** 証明可能性と論理的帰結が一致するというゲーデルの定理
+### §3.1 第一基本形式の定義
+**内容:** 接ベクトルの内積による 2 次形式（リーマン計量の原型）
 
-- **1. 完全性定理の主張**
-  - Theorem 5.1-1 (一階述語論理の完全性定理（ゲーデル，1930）：$T \models \varphi \Rightarrow T \vdash \varphi$；等価な形として「$T$ が充足可能 $\Leftrightarrow$ $T$ が無矛盾」（$T$ にモデルが存在することと $T$ が矛盾を導かないことが同値）)
-  - Proof (健全性（Proposition 4.3-1）と合わせて $T\vdash\varphi\Leftrightarrow T\models\varphi$ が成立；証明の概略は §5.2 で扱う)
-  - Remark (完全性定理と健全性定理の非対称性：健全性（$\vdash \Rightarrow \models$）は公理の妥当性と MP の性質から比較的容易に証明できる；完全性（$\models \Rightarrow \vdash$）はモデルを「構成」する必要があり深い議論を要する；ヘンキン構成（§5.2）がその核心)
+- **1. 第一基本形式の定義と係数**
+  - Definition 3.1-1 (第一基本形式：正則曲面 $S$ のパラメータ表示 $\mathbf{x}(u,v)$ に対して第一基本形式 $I = E\,du^2 + 2F\,du\,dv + G\,dv^2$ を係数
+    $E = \mathbf{x}_u \cdot \mathbf{x}_u$、$F = \mathbf{x}_u \cdot \mathbf{x}_v$、$G = \mathbf{x}_v \cdot \mathbf{x}_v$
+    で定義する；接ベクトル $d\mathbf{x} = \mathbf{x}_u\,du + \mathbf{x}_v\,dv$ の二乗ノルム $|d\mathbf{x}|^2 = I$)
+  - Example 3.1-1 (平面の第一基本形式：$\mathbf{x}(u,v) = (u, v, 0)$；$E = G = 1$、$F = 0$；$I = du^2 + dv^2$；ユークリッド計量の特殊例)
+  - Example 3.1-2 (球面の第一基本形式：$\mathbf{x}(u,v) = (\sin u\cos v, \sin u\sin v, \cos u)$；$E = 1$、$F = 0$、$G = \sin^2 u$；$I = du^2 + \sin^2 u\,dv^2$；$u = $ 一定の緯線は長さ $2\pi\sin u$ の円)
 
-- **2. 完全性定理の応用**
-  - Corollary 5.1-1 (無矛盾ならばモデルが存在：$T$ が無矛盾ならば $T$ を充足するモデルが存在する)
-  - Proof ($T$ が無矛盾 $\Leftrightarrow$ $T \nvdash \bot$ $\Leftrightarrow$ $T \not\models \bot$（完全性・健全性）$\Leftrightarrow$ $T$ のモデルが存在する（$\bot$ を偽にするモデルは $T$ のモデル））
-  - Example 5.1-1 (完全性定理の応用：群論の公理 $T_\mathrm{Grp}$ は無矛盾（$\mathbb{Z}$ がモデル）だから $T_\mathrm{Grp}$ からは矛盾が証明できない；逆に「$T_\mathrm{Grp} \models \forall x\,(x^2 = e) \to \forall x\,\forall y\,(xy=yx)$」（位数 $2$ の元しかない群は可換）は $T_\mathrm{Grp}$ の意味論的帰結なので証明可能)
+- **2. 第一基本形式のパラメータ不変性**
+  - Proposition 3.1-1 (第一基本形式はパラメータ変換で不変：許容変換 $(u,v) = \varphi(\bar{u},\bar{v})$ のもとで $E\,du^2+2F\,du\,dv+G\,dv^2 = \bar{E}\,d\bar{u}^2+2\bar{F}\,d\bar{u}\,d\bar{v}+\bar{G}\,d\bar{v}^2$（同じ 2 次形式の異なる座標表示）)
+  - Proof (連鎖律 $\mathbf{x}_u\,du + \mathbf{x}_v\,dv = \bar{\mathbf{x}}_{\bar{u}}\,d\bar{u} + \bar{\mathbf{x}}_{\bar{v}}\,d\bar{v}$ を内積すると左辺と右辺が同じ値になる；両辺を展開して $I$ の不変性が確認できる)
+  - Example 3.1-3 (円柱の第一基本形式：$\mathbf{x}(u,v) = (\cos u, \sin u, v)$；$E = 1$、$F = 0$、$G = 1$；$I = du^2 + dv^2$；円柱は平面と同じ第一基本形式をもつ（「展開」可能で等長）)
 
-### §5.2 証明の概略（ヘンキン構成）
-**内容:** 定数追加と極大無矛盾理論を用いたモデル構成法
+### §3.2 弧長と面積の計算
+**内容:** 第一基本形式を用いた曲線長と面積の公式
 
-- **1. ヘンキン構成のアイデア**
-  - Definition 5.2-1 (ヘンキン定数と証人性質：完全性定理の証明では，理論 $T$ の言語を拡張して新たな定数記号（ヘンキン定数）$c_\varphi$ を $\exists x\,\varphi(x)$ に一つずつ対応させて追加する；拡張された理論 $T^+$ に $\exists x\,\varphi(x)\to\varphi[c_\varphi/x]$（$c_\varphi$ が存在証人となる）を追加する；これを「証人性質を持つ」という)
-  - Proposition 5.2-1 (極大無矛盾理論の存在：$T$ が無矛盾ならば $T$ を含む極大無矛盾理論（$T$ に含まれる文の集合で，任意の文 $\varphi$ について $\varphi \in \Delta$ または $\neg\varphi \in \Delta$ が成立し，かつ無矛盾なもの）$\Delta$ が存在する；ツォルンの補題を使う)
-  - Proof (無矛盾な理論の族（包含順序）に対してツォルンの補題を適用；鎖の和が無矛盾であることと，文の全体 $\mathcal{L}$ が可算集合なら帰納的構成も可能なことを確認)
+- **1. 弧長の公式**
+  - Theorem 3.2-1 (弧長の公式：曲面 $S$ 上の曲線 $\alpha(t) = \mathbf{x}(u(t), v(t))$（$t \in [a, b]$）の弧長は $L = \int_a^b |\alpha'(t)|\,dt = \int_a^b \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2}\,dt$)
+  - Proof ($\alpha'(t) = \mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}$；$|\alpha'|^2 = (\mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v})\cdot(\mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v}) = E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2$；これを積分する)
+  - Example 3.2-1 (球面上の緯線の長さ：$u = u_0$（定数）、$v : 0 \to 2\pi$ の曲線；$\dot{u} = 0$、$\dot{v} = 1$；$L = \int_0^{2\pi}\sqrt{G}\,dv = \int_0^{2\pi}\sin u_0\,dv = 2\pi\sin u_0$；赤道（$u_0 = \pi/2$）で $L = 2\pi$（単位球）を確認)
 
-- **2. ヘンキンモデルの構成**
-  - Theorem 5.2-1 (ヘンキンモデルの構成：証人性質を持つ極大無矛盾理論 $\Delta$ に対して，対象領域を閉項の同値類（$t \sim s \Leftrightarrow (t=s) \in \Delta$）として構造 $\mathcal{M}_\Delta$ を構成すると，$\mathcal{M}_\Delta \models \Delta$（$\Delta$ の全文が真）が成立する（規範的モデル）)
-  - Proof (論理式の複雑さに関する帰納法：原子式について充足関係が定義から成立することを確認；$\neg$、$\land$、$\exists$ の各場合を $\Delta$ の極大無矛盾性と証人性質を使って順に確認する；量化子の場合が最も手間がかかり，$\exists x\,\varphi \in \Delta$ ならば証人定数 $c_\varphi$ に対して $\varphi[c_\varphi/x] \in \Delta$ という証人性質から $\mathcal{M}_\Delta \models \exists x\,\varphi$ を導く)
-  - Remark (構成の意味：$\mathcal{M}_\Delta$ は純粋に「証明可能な文」から構成された「構文的なモデル」；完全性定理の証明は「証明できる」という操作から「真である」という意味論的対象を作り出す構成的手法)
+- **2. 面積の公式**
+  - Theorem 3.2-2 (面積の公式：パラメータ領域 $D \subset \mathbb{R}^2$ に対応する曲面の面積 $A = \iint_D |\mathbf{x}_u \times \mathbf{x}_v|\,du\,dv = \iint_D \sqrt{EG - F^2}\,du\,dv$)
+  - Proof ($|\mathbf{x}_u \times \mathbf{x}_v|^2 = |\mathbf{x}_u|^2|\mathbf{x}_v|^2 - (\mathbf{x}_u\cdot\mathbf{x}_v)^2 = EG - F^2$（ラグランジュの恒等式）；これが面積素元を与える)
+  - Example 3.2-2 (球面の面積：$D = (0,\pi)\times(0,2\pi)$、$\sqrt{EG-F^2} = \sin u$；$A = \int_0^{2\pi}\int_0^\pi \sin u\,du\,dv = 2\pi \cdot 2 = 4\pi$（単位球）を確認)
 
-### §5.3 コンパクト性定理
-**内容:** 有限部分の充足可能性から全体の充足可能性を導く定理
+### §3.3 等長写像と内的幾何
+**内容:** 第一基本形式を保存する等長写像と内的幾何の概念
 
-- **1. コンパクト性定理の主張と証明**
-  - Theorem 5.3-1 (コンパクト性定理：論理式の集合 $T$ が充足可能 $\Leftrightarrow$ $T$ の任意の有限部分集合が充足可能)
-  - Proof ($\Rightarrow$：$T$ のモデル $\mathcal{M}$ が存在すれば，任意の有限部分集合も $\mathcal{M}$ でそのまま充足される；$\Leftarrow$：対偶として，$T$ が充足不可能（$T \models \bot$）ならば有限部分集合も充足不可能を示す；完全性定理より $T \vdash \bot$；証明は有限列なので有限個の公理しか使わない；その有限部分集合が充足不可能)
-  - Example 5.3-1 (コンパクト性定理の応用：$T = \{c_0 \neq c_1, c_0 \neq c_2, c_1 \neq c_2, \ldots, c_i \neq c_j\,(i\neq j),\ldots\}$；任意の有限部分集合は有限個の異なる定数を要求するので有限集合でモデルが作れる；コンパクト性より $T$ 全体にも（無限集合の）モデルが存在する（無限集合の「モデル理論的存在証明」）)
+- **1. 等長写像の定義**
+  - Definition 3.3-1 (等長写像：曲面 $S_1$ から曲面 $S_2$ への微分同相写像 $\phi : S_1 \to S_2$ が等長写像（isometry）であるとは、任意の点 $p \in S_1$ と接ベクトル $v, w \in T_p S_1$ に対して $\langle v, w \rangle_p = \langle d\phi_p(v), d\phi_p(w) \rangle_{\phi(p)}$ が成立すること；第一基本形式を保存する写像)
+  - Example 3.3-1 (円柱と平面の等長写像：円柱 $(\cos u, \sin u, v)$ を展開する写像 $(u, v) \mapsto (u, v, 0)$；$E = G = 1$、$F = 0$ が両曲面で一致；長さと面積が保存される；曲率は保存されない（円柱のガウス曲率 $K = 0$、平面も $K = 0$ で一致するのは偶然ではなく「驚異の定理」の帰結）)
 
-- **2. コンパクト性定理の応用**
-  - Example 5.3-2 (「すべての有限グラフに $k$-彩色可能ならば無限グラフにも $k$-彩色可能」：グラフの $k$-彩色を論理式で定式化；任意の有限部分グラフの $k$-彩色可能性から，コンパクト性定理で無限グラフ全体の彩色可能性を導く；グラフ理論（A-1）への応用)
-  - Remark (コンパクト性の「コンパクト」：位相空間のコンパクト性（任意の開被覆から有限部分被覆が取れる）に名称が由来する；実際にストーン空間を介した位相的な証明も存在する；モデル理論・代数・組合せ論で広く使われる強力な道具)
-
-### §5.4 レーベンハイム＝スコーレムの定理
-**内容:** 可算模型の存在と非標準モデル（スコーレムのパラドックス）
-
-- **1. レーベンハイム＝スコーレムの定理**
-  - Theorem 5.4-1 (下方レーベンハイム＝スコーレムの定理：可算言語 $\mathcal{L}$ の理論 $T$ がモデルをもつならば，$T$ は可算なモデル（対象領域が可算集合）をもつ)
-  - Proof (ヘンキン構成（§5.2）のモデル $\mathcal{M}_\Delta$ の対象領域は閉項の同値類；可算言語では閉項は高々可算個あるので $\mathcal{M}_\Delta$ は可算モデル；あるいはレーベンハイムのスコーレム化（Skolemization）による証明)
-  - Theorem 5.4-2 (上方レーベンハイム＝スコーレムの定理：$T$ が無限モデルをもつならば，任意の基数 $\kappa \geq |\mathcal{L}| + \aleph_0$ に対して濃度 $\kappa$ のモデルをもつ；「大きなモデルはいくらでも作れる」)
-  - Proof (コンパクト性定理の応用；$T$ に新たな定数 $c_\alpha$（$\alpha < \kappa$）と「$c_\alpha \neq c_\beta$（$\alpha \neq \beta$）」を追加した理論の有限部分集合が充足可能なことを確認してコンパクト性を適用)
-
-- **2. スコーレムのパラドックスと非標準モデル**
-  - Example 5.4-1 (スコーレムのパラドックス：ZF 集合論は可算モデルをもつ（レーベンハイム＝スコーレム）が，ZF 内部では「実数全体は非可算」が証明できる；「モデルから見た内部的非可算性」と「外部から見た可算性」が矛盾しない—「可算であること」は相対的な概念で，ZF の「実数の非可算性の証明」は可算モデルの内部でも成り立つが，外部から見ると可算個しかない)
-  - Example 5.4-2 (非標準自然数モデル：ペアノ算術 $\mathrm{PA}$ に「$c > 0$、$c > 1$、$c > 2$、$\ldots$」（$c$ が標準自然数より大きい）という無限個の文を加えた理論 $T$；任意の有限部分はモデルをもつのでコンパクト性より $T$ にモデルが存在；対象領域に「無限大の自然数」$c$ を含む非標準自然数モデルが得られる)
+- **2. 内的幾何と外的幾何**
+  - Definition 3.3-2 (内的幾何：曲面の性質のうち等長写像で保存されるものを内的（内在的）性質という；弧長・面積・角度・ガウス曲率（驚異の定理）は内的性質；第二基本形式・平均曲率・法ベクトルの向きは外的性質（空間への埋め込みに依存）)
+  - Proposition 3.3-1 (等長写像は弧長・面積・角度を保存する：第一基本形式が等しければ弧長公式（Theorem 3.2-1）・面積公式（Theorem 3.2-2）・内積から定まる角度が一致する)
+  - Proof (弧長：$\sqrt{E\dot{u}^2+2F\dot{u}\dot{v}+G\dot{v}^2}$ が等長写像で不変；面積：$\sqrt{EG-F^2}$ が不変；角度：$\cos\theta = I(\mathbf{u},\mathbf{v})/(||\mathbf{u}|||\mathbf{v}||)$ が不変)
+  - Example 3.3-2 (地図投影の内的幾何：地球（球面）と平面は等長でない（一方はガウス曲率 $1/r^2$、他方は $0$）；面積保存・角度保存を両立する地図投影は存在しない；これはガウスの驚異の定理の応用)
+  - Remark (リーマン幾何への接続：内的幾何の研究は「空間に埋め込まれた曲面」から「抽象的なリーマン多様体」への一般化へと発展する；多様体論（4-5）ではリーマン計量が第一基本形式の抽象化として定義される)
 
 ---
 
-## Chapter 6: 不完全性定理
-**テーマ:** 形式的算術における証明不可能性
+## Chapter 4: 第二基本形式と曲率
+**テーマ:** 曲面の空間内での曲がり具合
 
-### §6.1 形式的算術 PA
-**内容:** ペアノ算術の形式体系と表現力の概観
+### §4.1 第二基本形式の定義
+**内容:** 法方向への曲がり具合を測る 2 次形式の定義
 
-- **1. ペアノ算術 PA の公理**
-  - Definition 6.1-1 (ペアノ算術（PA）：言語 $\mathcal{L}_\mathrm{PA} = \{0, S, +, \cdot\}$（$0$：定数，$S$：後継者関数，$+, \cdot$：2 引数関数）の理論；公理：
-    (PA1) $\forall x\,(S(x) \neq 0)$；
-    (PA2) $\forall x\,\forall y\,(S(x) = S(y) \to x = y)$；
-    (PA3) $\forall x\,(x + 0 = x)$；
-    (PA4) $\forall x\,\forall y\,(x + S(y) = S(x + y))$；
-    (PA5) $\forall x\,(x\cdot 0 = 0)$；
-    (PA6) $\forall x\,\forall y\,(x\cdot S(y) = x\cdot y + x)$；
-    (PA7) 帰納法スキーマ：$(\varphi[0/x]\land\forall x\,(\varphi\to\varphi[S(x)/x]))\to\forall x\,\varphi$（すべての論理式 $\varphi$ に対して）)
-  - Example 6.1-1 (PA での定理の証明：$\forall x\,(x+0=x)$ は (PA3) そのもの；$\forall x\,(0+x=x)$ は (PA3)・(PA4) と帰納法スキーマを使って証明する；$\forall x\,\forall y\,(x+y=y+x)$（加法の可換性）も帰納法で証明可能)
+- **1. 第二基本形式の係数**
+  - Definition 4.1-1 (第二基本形式：正則曲面 $\mathbf{x}(u,v)$ の点 $p$ での第二基本形式 $II = e\,du^2 + 2f\,du\,dv + g\,dv^2$ を係数
+    $e = \mathbf{x}_{uu} \cdot \mathbf{N}$、$f = \mathbf{x}_{uv} \cdot \mathbf{N}$、$g = \mathbf{x}_{vv} \cdot \mathbf{N}$
+    で定義する；ここで $\mathbf{N}$ は単位法ベクトル)
+  - Proposition 4.1-1 ($e = -\mathbf{x}_u \cdot \mathbf{N}_u$：$\mathbf{x}_u \cdot \mathbf{N} = 0$ を $u$ で微分すると $\mathbf{x}_{uu}\cdot\mathbf{N} + \mathbf{x}_u\cdot\mathbf{N}_u = 0$；よって $e = -\mathbf{x}_u\cdot\mathbf{N}_u$（同様に $f = -\mathbf{x}_u\cdot\mathbf{N}_v = -\mathbf{x}_v\cdot\mathbf{N}_u$、$g = -\mathbf{x}_v\cdot\mathbf{N}_v$）)
+  - Proof ($\mathbf{x}_u\cdot\mathbf{N} \equiv 0$ を $u$ 微分：$\mathbf{x}_{uu}\cdot\mathbf{N} + \mathbf{x}_u\cdot\mathbf{N}_u = 0$；整理すると $e = \mathbf{x}_{uu}\cdot\mathbf{N} = -\mathbf{x}_u\cdot\mathbf{N}_u$)
+  - Example 4.1-1 (球面の第二基本形式：$\mathbf{N} = -\mathbf{x}$ なので $\mathbf{N}_u = -\mathbf{x}_u$、$\mathbf{N}_v = -\mathbf{x}_v$；$e = -\mathbf{x}_u\cdot\mathbf{N}_u = |\mathbf{x}_u|^2 = E = 1$；$f = 0$；$g = \sin^2 u$；$II = I$（単位球面では第一と第二基本形式が一致）)
 
-- **2. PA の表現力と「$\Sigma_1$ 完全性」**
-  - Proposition 6.1-1 (PA の表現力：計算可能（原始再帰的）な自然数の関数と述語はすべて PA の言語で表現できる；「$x$ は素数である」「$x$ は $y$ の約数である」「$x$ は $y$ の $z$ 乗根である」等がすべて PA の論理式で書ける)
-  - Remark (PA の強さ：PA は算術に関する大部分の定理を証明できる強力な体系；しかし不完全性定理（§6.3）によれば PA から証明も反証もできない文が存在する；PA の「代わり」に数学全体の基礎を担う体系として ZFC（Chapter 7）が使われる)
+- **2. 第二基本形式の幾何的意味**
+  - Proposition 4.1-2 (法曲率との関係：曲面 $S$ 上の曲線 $\alpha(t)$ の加速度の法成分 $\alpha'' \cdot \mathbf{N} = II(\dot{u}, \dot{v})$（$\dot{\mathbf{x}} = \mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v}$）；第二基本形式は曲線が法方向にどれだけ曲がるかを計る)
+  - Proof ($\alpha'' = \mathbf{x}_{uu}\dot{u}^2 + 2\mathbf{x}_{uv}\dot{u}\dot{v} + \mathbf{x}_{vv}\dot{v}^2 + \mathbf{x}_u\ddot{u} + \mathbf{x}_v\ddot{v}$；$\mathbf{x}_u\cdot\mathbf{N} = \mathbf{x}_v\cdot\mathbf{N} = 0$ より $\alpha''\cdot\mathbf{N} = e\dot{u}^2 + 2f\dot{u}\dot{v} + g\dot{v}^2 = II(\dot{u},\dot{v})$)
 
-### §6.2 ゲーデル数化
-**内容:** 論理式や証明アルゴリズムの自然数への符号化
+### §4.2 形状作用素と主曲率
+**内容:** 形状作用素（ワインガルテン写像）の固有値としての主曲率
 
-- **1. ゲーデル数化の方法**
-  - Definition 6.2-1 (ゲーデル数：$\mathcal{L}_\mathrm{PA}$ の各記号に自然数を対応させ，記号列（論理式・証明列）を自然数に符号化する方法；$\ulcorner\varphi\urcorner$ で論理式 $\varphi$ のゲーデル数を表す；主な手法：記号列 $(s_1, s_2, \ldots, s_n)$ に $p_1^{e_1} p_2^{e_2} \cdots p_n^{e_n}$（$p_i$ は $i$ 番目の素数，$e_i$ は $s_i$ の符号）を対応させる素数符号化)
-  - Proposition 6.2-1 (算術化可能な述語：「$e$ は論理式のゲーデル数である」「$e$ は証明列のゲーデル数である」「$e$ は $f$ のゲーデル数を持つ式の証明列のゲーデル数である」（$\mathrm{Proof}(e, f)$）等の述語が PA で表現できる；ゲーデル数化により「証明に関する言明」が「自然数に関する言明」に翻訳される)
-  - Example 6.2-1 (ゲーデル数の具体例：記号 $0 \mapsto 1$、$S \mapsto 3$、$+ \mapsto 5$ などと割り当てると，式 $S(0)$ のゲーデル数は $2^3 \cdot 3^1 = 24$（例示）；実際の符号化は多様な方法があり，本質は「論理式が自然数として操作できること」）
+- **1. 形状作用素の定義**
+  - Definition 4.2-1 (形状作用素（ワインガルテン写像）：$-d\mathbf{N}_p : T_p S \to T_p S$；$\mathbf{N}$ の微分の符号を反転した写像；$\mathbf{x}_u, \mathbf{x}_v$ 上での作用は $-\mathbf{N}_u, -\mathbf{N}_v$ の接成分)
+  - Proposition 4.2-1 (形状作用素は自己共役：$\langle -d\mathbf{N}(v), w \rangle = \langle v, -d\mathbf{N}(w) \rangle$（すべての $v, w \in T_p S$）；これは $\mathbf{x}_{uv} = \mathbf{x}_{vu}$ に由来する $II$ の対称性から従う)
+  - Proof ($\langle -d\mathbf{N}(\mathbf{x}_u), \mathbf{x}_v\rangle = -\mathbf{N}_u\cdot\mathbf{x}_v = f$；$\langle \mathbf{x}_u, -d\mathbf{N}(\mathbf{x}_v)\rangle = -\mathbf{x}_u\cdot\mathbf{N}_v = f$；両辺が等しい)
+  - Example 4.2-1 (球面の形状作用素：$-d\mathbf{N}(\mathbf{x}_u) = \mathbf{x}_u$、$-d\mathbf{N}(\mathbf{x}_v) = \mathbf{x}_v$；形状作用素は恒等写像（$\times 1$）；すべての方向で等しく曲がる（臍点）)
 
-- **2. 対角化補題**
-  - Lemma 6.2-1 (対角化補題（自己言及補題）：$\mathcal{L}_\mathrm{PA}$ の論理式 $\varphi(x)$（自由変数 $x$ を持つ）に対して，PA が $\psi \leftrightarrow \varphi(\ulcorner\psi\urcorner)$ を証明できる文 $\psi$ が存在する；$\psi$ は「$\psi$ 自身について $\varphi$ が成立する」と言っている)
-  - Proof (対角関数 $\mathrm{diag}(e)$ を「$e$ のゲーデル数を持つ論理式に $e$ 自身を代入した式のゲーデル数」として定義；$\psi = \varphi(\mathrm{diag}(\ulcorner\varphi(x)\urcorner))$ と構成すると自己言及が達成される；$\mathrm{diag}$ が PA で表現可能なことを使う)
-  - Remark (対角化補題の重要性：不完全性定理・タルスキの真理定義不可能性定理・ゲーデルの第二不完全性定理等が対角化補題から導かれる；「この文は証明不可能」という自己言及文の構成がすべてここにある)
+- **2. 主曲率と主方向**
+  - Definition 4.2-2 (主曲率と主方向：形状作用素 $-d\mathbf{N}_p$ の固有値 $\kappa_1 \leq \kappa_2$ を主曲率、対応する固有ベクトル方向を主方向という；自己共役性から実固有値をもち、固有ベクトルは直交する)
+  - Theorem 4.2-1 (主曲率の計算：主曲率は方程式 $\det(II - \kappa \cdot I) = 0$、すなわち $\det\begin{pmatrix}e-\kappa E&f-\kappa F\\f-\kappa F&g-\kappa G\end{pmatrix} = 0$ の根；$\kappa_1 + \kappa_2 = (eG - 2fF + gE)/(EG-F^2)$、$\kappa_1\kappa_2 = (eg-f^2)/(EG-F^2)$)
+  - Proof (形状作用素の行列を $\{x_u, x_v\}$ 基底で表すと $\begin{pmatrix}E&F\\F&G\end{pmatrix}^{-1}\begin{pmatrix}e&f\\f&g\end{pmatrix}$；固有方程式の係数が trace と det として求まる)
+  - Example 4.2-2 (円柱の主曲率：$\mathbf{x}(u,v) = (\cos u, \sin u, v)$；$E=1, F=0, G=1$；$e=1, f=0, g=0$；主曲率 $\kappa_1 = 1$（周方向）、$\kappa_2 = 0$（軸方向）)
 
-### §6.3 第一不完全性定理
-**内容:** 無矛盾な十分強い体系における決定不能命題の存在定理
+### §4.3 ガウス曲率と平均曲率
+**内容:** 主曲率から定まるガウス曲率と平均曲率、極小曲面の概念
 
-- **1. 第一不完全性定理**
-  - Theorem 6.3-1 (ゲーデルの第一不完全性定理：PA（または同程度に強い再帰的に公理化可能な一貫した理論 $T$）が無矛盾ならば，$T$ から証明も反証もできない閉論理式（決定不能命題）が存在する；$T$ は不完全である)
-  - Proof (ゲーデル文の構成：対角化補題に $\varphi(x) = \neg\exists y\,\mathrm{Proof}(y, x)$（「$x$ は証明可能でない」）を代入すると $G \leftrightarrow \neg\exists y\,\mathrm{Proof}(y, \ulcorner G\urcorner)$（「$G$ は証明不可能」と言っている）なる文 $G$ が得られる；$T \vdash G$ と仮定すると $G$ は証明可能なのに「証明不可能」と言って矛盾；$T \vdash \neg G$ と仮定すると $G$ は証明不可能なのに $T$ は「証明可能」と証明してしまい矛盾（$\omega$-無矛盾性または単純な無矛盾性を用いる）；よって $T \nvdash G$ かつ $T \nvdash \neg G$)
-  - Example 6.3-1 (決定不能命題の解釈：ゲーデル文 $G$ は「私は証明できない」という自己言及；$G$ が真（標準モデル $\mathbb{N}$ で真）なのに PA では証明できない；PA に $G$ を公理として加えると新たな決定不能命題が現れ，この操作は無限に続く—PA は決して「完成」しない)
+- **1. ガウス曲率と平均曲率**
+  - Definition 4.3-1 (ガウス曲率と平均曲率：主曲率 $\kappa_1, \kappa_2$ から
+    ガウス曲率 $K = \kappa_1\kappa_2 = (eg-f^2)/(EG-F^2)$、
+    平均曲率 $H = (\kappa_1+\kappa_2)/2 = (eG-2fF+gE)/(2(EG-F^2))$
+    と定義する)
+  - Example 4.3-1 (各曲面の曲率：球面 $S^2(r)$：$\kappa_1 = \kappa_2 = 1/r$、$K = 1/r^2 > 0$、$H = 1/r$；平面：$K = H = 0$；円柱（半径 $r$）：$\kappa_1 = 1/r, \kappa_2 = 0$、$K = 0$、$H = 1/(2r)$；鞍点型曲面（双曲放物面）：$\kappa_1 > 0 > \kappa_2$、$K < 0$)
+  - Remark ($K$ の符号と曲面の形状：$K > 0$ は楕円型（球面的）；$K = 0$ は放物型（円柱・平面的）；$K < 0$ は双曲型（鞍点的）；ガウス曲率の符号が曲面の局所的形状を特徴づける)
 
-- **2. ロッサーの改良**
-  - Remark (ロッサーの定理：ゲーデルの元の証明は $\omega$-無矛盾性（より強い条件）を必要としたが，ロッサー（1936）は通常の無矛盾性のみを仮定した改良を与えた；決定不能命題として「この文の反証よりも短い証明は存在しない」という形のロッサー文を使う)
+- **2. 極小曲面**
+  - Definition 4.3-2 (極小曲面：平均曲率 $H = 0$ の曲面を極小曲面という；極小曲面はシャボン膜の形状（境界固定の面積最小化問題の解）として物理的に現れる)
+  - Example 4.3-2 (カテノイド：$\mathbf{x}(u,v) = (\cosh u\cos v, \cosh u\sin v, u)$；$\kappa_1 = -\kappa_2$ が成立して $H = 0$；$K = -1/\cosh^4 u < 0$；固定した 2 円周を結ぶ最小面積の曲面)
+  - Remark (極小曲面の微分方程式：$H = 0$ の条件をパラメータで書くと準線形偏微分方程式になる；複素解析（3-2）や変分法（3-6）と深く結びつき、微分幾何II（4-6）で詳しく扱う)
 
-### §6.4 第二不完全性定理
-**内容:** 体系が自身の無矛盾性を証明できないこととその意義
+### §4.4 法曲率とオイラーの公式
+**内容:** 主方向と法曲率を結ぶ関係式
 
-- **1. 第二不完全性定理**
-  - Theorem 6.4-1 (ゲーデルの第二不完全性定理：PA が無矛盾ならば，PA の無矛盾性を表す文 $\mathrm{Con}(\mathrm{PA})$（「PA は矛盾を証明できない」という PA の論理式）は PA では証明できない；$\mathrm{PA} \nvdash \mathrm{Con}(\mathrm{PA})$)
-  - Proof (第一不完全性定理の証明を PA 内で形式化する；PA が無矛盾ならばゲーデル文 $G$ が証明不可能であることを PA 内で示せる；$\mathrm{Con}(\mathrm{PA})\to G$ が PA で証明可能；したがって $\mathrm{PA}\nvdash G$ より $\mathrm{PA}\nvdash \mathrm{Con}(\mathrm{PA})$)
-  - Example 6.4-1 (定理の意味：PA の無矛盾性は PA の外側（より強い体系 ZFC など）でなければ証明できない；「数学の無矛盾性を数学自身で証明する」というヒルベルトのプログラムが不完全性定理によって完全な形では実現不可能であることが示された)
+- **1. 法曲率の定義**
+  - Definition 4.4-1 (法曲率：点 $p \in S$ で単位接ベクトル $v \in T_p S$ を持つ方向の法曲率 $\kappa_n(v) = II(v,v)/I(v,v) = II(v,v)$（$v$ が単位ベクトルのとき）；曲面上でその方向に進む曲線の加速度の法成分の大きさ)
+  - Example 4.4-1 (球面の法曲率：すべての単位接ベクトル $v$ に対して $\kappa_n(v) = 1/r$（一定）；形状作用素が恒等写像の $1/r$ 倍なので任意方向の法曲率が等しい（臍点）)
 
-- **2. ヒルベルトのプログラムへの影響**
-  - Remark (ヒルベルトのプログラム：20 世紀初頭，ヒルベルトは有限的な方法（記号操作）だけで数学全体の無矛盾性を証明しようとした；第二不完全性定理は「PA の無矛盾性を PA（有限的な算術）自身で証明できない」ことを示してこのプログラムの原形を否定した；ただし「有限的」の解釈次第でヒルベルトプログラムの一部は実現可能であり，証明論（proof theory）として発展し続けている)
-
----
-
-## Chapter 7: ZFC 公理系
-**テーマ:** 集合論の公理系の論理的分析
-
-### §7.1 ZF 公理系の各公理の役割
-**内容:** ZF 公理系の論理的動機とパラドックスの回避
-
-- **1. ZF 公理系の構成**
-  - Definition 7.1-1 (ZF 公理系：集合論の言語 $\mathcal{L} = \{\in\}$（属する関係のみ）での公理系；主要公理：
-    (Z1) 外延性公理：$\forall x\,\forall y\,(\forall z\,(z\in x\leftrightarrow z\in y)\to x=y)$（集合は元で決まる）；
-    (Z2) 空集合公理：$\exists x\,\forall y\,(y\notin x)$；
-    (Z3) 対公理：$\forall x\,\forall y\,\exists z\,\forall w\,(w\in z\leftrightarrow w=x\lor w=y)$（$\{x,y\}$ の存在）；
-    (Z4) 和集合公理：$\forall x\,\exists y\,\forall z\,(z\in y\leftrightarrow \exists w\,(z\in w\land w\in x))$（$\bigcup x$ の存在）；
-    (Z5) べき集合公理：$\forall x\,\exists y\,\forall z\,(z\in y\leftrightarrow z\subseteq x)$（$\mathcal{P}(x)$ の存在）；
-    (Z6) 無限公理：帰納的集合の存在（$0 \in I$ かつ $x \in I \Rightarrow x\cup\{x\}\in I$ を満たす $I$ が存在）；
-    (Z7) 正則性公理：$\forall x\,(x\neq\emptyset\to\exists y\,(y\in x\land y\cap x=\emptyset))$；
-    (Z8) 分出公理スキーマ：任意の論理式 $\varphi$ に対して，部分集合 $\{z \in x \mid \varphi(z)\}$ の存在；
-    (Z9) 置換公理スキーマ：関数的な論理式 $\varphi$ による像集合の存在)
-  - Example 7.1-1 (各公理の役割：外延性は集合の同一性を決定；空集合・対・和集合・べき集合公理は新たな集合を「構成」する；分出公理・置換公理は条件を満たす部分集合や像集合を切り出す；無限公理は $\mathbb{N}$ の存在を保証；正則性は $x \in x$ のような「奇妙な集合」を排除)
-  - Remark (公理の独立性と冗長性：実は「分出公理」は「置換公理」から導出可能（冗長）である。ある集合 $A$ と論理式 $\varphi(x)$ が与えられたとき、$x \in A$ について $\varphi(x)$ が真なら $y=x$、偽なら $y=a$（$a$ は $\varphi(a)$ を満たす $A$ の元）とする関数的論理式に置換公理を適用すれば、部分集合 $\{x \in A \mid \varphi(x)\}$ を像として作れるため。しかし、分出公理は歴史的にも直感的にも極めて重要であるため、独立した公理として列挙するのが一般的である。)
-
-- **2. パラドックスの回避**
-  - Proposition 7.1-1 (ラッセルのパラドックスの回避：「すべての集合の集合」は ZF では存在しない；仮に $V = \{x \mid x \text{ は集合}\}$ が集合なら $R = \{x \in V \mid x \notin x\}$（分出公理）が存在し，$R \in R \Leftrightarrow R \notin R$—矛盾）
-  - Proof (ZF では「集合全体」は集合でなく真クラスとして扱う；分出公理 $\{x \in A \mid \varphi(x)\}$ は既存の集合 $A$ からの部分集合のみを作る；「すべてのものの集合」を作ることを禁止しており，ラッセルのパラドックスが再現されない)
-  - Example 7.1-2 (素朴集合論 vs ZF：2-4 で扱った素朴集合論では「$\varphi$ を満たす集合 $\{x \mid \varphi(x)\}$」を自由に作れた；ZF では「既存の集合 $A$ から $\{x \in A \mid \varphi(x)\}$」しか作れない；この制限がパラドックスを防ぐ)
-
-### §7.2 選択公理とその同値命題
-**内容:** 選択公理の主張とツォルンの補題や整列定理との同値性
-
-- **1. 選択公理の主張**
-  - Axiom 7.2-1 (選択公理（AC）：空でない集合の族 $\{A_\lambda\}_{\lambda\in\Lambda}$ に対して，各 $A_\lambda$ から一元ずつを選ぶ選択関数 $f : \Lambda \to \bigcup_\lambda A_\lambda$（$f(\lambda) \in A_\lambda$）が存在する；$\mathrm{ZF} + \mathrm{AC} = \mathrm{ZFC}$)
-  - Example 7.2-1 (有限族には不要：$\{A_1, \ldots, A_n\}$ の族では帰納法で選択関数が ZF 内で構成できる；無限族では構成が不可能になることがあり，選択公理が必要になる；$\prod_{n\in\mathbb{N}} A_n$（$A_n$ は空でない）が空でないことは ZF だけでは証明できない)
-
-- **2. 選択公理の同値命題**
-  - Theorem 7.2-1 (AC・ツォルンの補題・整列定理の同値性（ZF の下で）：以下は ZF の下で同値；
-    (i) 選択公理（AC）；
-    (ii) ツォルンの補題（3-9 §3.3 参照）：帰納的順序集合は極大元をもつ；
-    (iii) 整列定理：任意の集合上に整列順序が入れられる)
-  - Proof ($(i)\Rightarrow(ii)$：鎖の上界を選ぶ際に選択公理を使って超限帰納法で極大元を構成する；$(ii)\Rightarrow(iii)$：順序集合の空でない部分集合全体にツォルンを適用して整列順序を構成する；$(iii)\Rightarrow(i)$：整列された指標集合で最小元を選ぶことで選択関数を構成する)
-  - Remark (ツォルンの補題の多用：環論（3-9）での極大イデアルの存在・線形代数での Hamel 基底の存在・関数解析での Hahn-Banach の定理など，数学の多くの場所でツォルンの補題（AC の同値命題）が使われている)
-
-### §7.3 選択公理の応用と独立性
-**内容:** バナッハ＝タルスキー等の帰結および ZF からの独立性
-
-- **1. 選択公理の帰結**
-  - Theorem 7.3-1 (バナッハ＝タルスキーのパラドックス：AC を仮定すると，$\mathbb{R}^3$ の単位球を有限個の部分集合に分解し，それらを剛体運動（回転・平行移動）で組み替えて 2 つの単位球を作れる；「体積が保存されない分解」が存在する)
-  - Proof (証明は自由群 $F_2$ の $SO(3)$ への埋め込みとハウスドルフのパラドックスを用いる；AC によって「測定不可能集合」が構成されることが核心；完全な証明は本科目の範囲を超えるため概略に留める)
-  - Example 7.3-1 (測定不可能集合の存在：ヴィタリ集合（3-3 で言及）は AC を用いて構成される；ルベーグ非可測集合の存在は AC なしでは ZF 内で証明も反証もできない（後述の独立性）；「すべての集合が測定可能」はある意味でAC と相容れない)
-
-- **2. 選択公理の独立性**
-  - Theorem 7.3-2 (選択公理の独立性：ZF が無矛盾ならば，ZF + AC も ZF + $\neg$AC も無矛盾である；AC は ZF から独立している)
-  - Proof (AC の無矛盾性：ゲーデルが 1938 年に「構成可能集合の宇宙 $L$」を用いて ZF + AC のモデルを構成；$\neg$AC の無矛盾性：コーエンが 1963 年に「強制法（forcing）」を用いて ZF + $\neg$AC のモデルを構成；どちらの証明も ZF が無矛盾という仮定の下で行われる)
-  - Remark (独立性の意味：「AC は ZF の公理から証明も反証もできない」；数学で広く使われる AC は必要不可欠な「追加仮定」として ZFC に組み込まれているが，その選択は数学的な「信念」の問題でもある；§8.4 の連続体仮説も同様の独立性をもつ)
+- **2. オイラーの公式**
+  - Theorem 4.4-1 (オイラーの公式：主方向 $e_1, e_2$ から角度 $\theta$ の方向 $v = \cos\theta\,e_1 + \sin\theta\,e_2$ の法曲率は $\kappa_n(\theta) = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$)
+  - Proof ($II(v,v) = \kappa_1\cos^2\theta\,I(e_1,e_1) + \kappa_2\sin^2\theta\,I(e_2,e_2) + \text{クロス項}$；主方向の直交性から $I(e_1,e_2) = 0$、$II(e_1,e_2) = 0$ でクロス項が消える；$I(e_1,e_1) = I(e_2,e_2) = 1$ より $\kappa_1\cos^2\theta + \kappa_2\sin^2\theta$)
+  - Example 4.4-2 (オイラーの公式の応用：円柱（$\kappa_1 = 1/r, \kappa_2 = 0$）上の螺旋方向（$\theta = \pi/4$）の法曲率：$\kappa_n = (1/r)\cos^2(\pi/4) + 0 = 1/(2r)$；これを第二基本形式から直接計算して一致を確認)
+  - Remark (主曲率は法曲率の最大値・最小値：$\kappa_n(\theta) = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$ はオイラーの公式で与えられ、$\theta = 0$ で $\kappa_1$（最小値または最大値）、$\theta = \pi/2$ で $\kappa_2$ をとる；したがって主曲率は法曲率の極値)
 
 ---
 
-## Chapter 8: 順序数・基数と連続体仮説
-**テーマ:** 無限の大きさと決定不能性
+## Chapter 5: ガウスの驚異の定理
+**テーマ:** ガウス曲率の内的不変性
 
-### §8.1 順序数の定義と算術
-**内容:** フォン・ノイマン順序数とその超限算術
+### §5.1 クリストッフェル記号
+**内容:** 第一基本形式から定まる接続係数の定義
 
-- **1. フォン・ノイマン順序数**
-  - Definition 8.1-1 (フォン・ノイマン順序数：集合 $\alpha$ が（フォン・ノイマン）順序数であるとは，$\alpha$ が推移的（$x \in \alpha \Rightarrow x \subset \alpha$）かつ $\in$ で整列されること；各自然数 $n$ を $n = \{0, 1, \ldots, n-1\} = \{\emptyset, \{\emptyset\}, \ldots\}$ と定義し，$\omega = \{0, 1, 2, \ldots\}$（最初の無限順序数）)
-  - Example 8.1-1 (小さい順序数の具体例：$0 = \emptyset$；$1 = \{0\} = \{\emptyset\}$；$2 = \{0,1\} = \{\emptyset, \{\emptyset\}\}$；$3 = \{0,1,2\}$；$\omega = \{0,1,2,\ldots\}$；$\omega+1 = \omega\cup\{\omega\} = \{0,1,2,\ldots,\omega\}$；各順序数は「それより小さいすべての順序数の集合」として表現される)
-  - Proposition 8.1-1 (順序数の全順序性：任意の 2 つの順序数 $\alpha, \beta$ について $\alpha \in \beta$、$\alpha = \beta$、$\beta \in \alpha$ のいずれかが成立する（比較可能）；これは ZF（および AC なし）で証明できる)
-  - Proof (順序数の共通初期切片を考えて $\in$-極小性から全順序性を導く；整列定理を使わずに ZF 内で直接証明できる)
+- **1. クリストッフェル記号の定義**
+  - Definition 5.1-1 (クリストッフェル記号：$\mathbf{x}_{uu}, \mathbf{x}_{uv}, \mathbf{x}_{vv}$ を接成分と法成分に分解したとき $\mathbf{x}_{uu} = \Gamma^1_{11}\mathbf{x}_u + \Gamma^2_{11}\mathbf{x}_v + e\mathbf{N}$ などと書く；$\Gamma^k_{ij}$ をクリストッフェル記号（第 2 種）という；第一基本形式の係数 $E, F, G$ の偏微分で表せる)
+  - Proposition 5.1-1 (クリストッフェル記号の公式：$\Gamma^1_{11} = \frac{GE_u - 2FF_u + FE_v}{2(EG-F^2)}$ など；第一基本形式の係数とその微分のみで決まる（外的情報を使わない）)
+  - Proof ($\mathbf{x}_{uu}\cdot\mathbf{x}_u$、$\mathbf{x}_{uu}\cdot\mathbf{x}_v$ を $E, F, G$ の偏微分として計算；連立方程式 $\begin{pmatrix}E&F\\F&G\end{pmatrix}\begin{pmatrix}\Gamma^1_{11}\\\Gamma^2_{11}\end{pmatrix} = \begin{pmatrix}\mathbf{x}_{uu}\cdot\mathbf{x}_u\\\mathbf{x}_{uu}\cdot\mathbf{x}_v\end{pmatrix} = \begin{pmatrix}E_u/2\\F_u - E_v/2\end{pmatrix}$ を解く)
+  - Example 5.1-1 (球面のクリストッフェル記号：$E = 1$、$F = 0$、$G = \sin^2 u$；$\Gamma^1_{22} = -\sin u\cos u$、$\Gamma^2_{12} = \cos u/\sin u$、その他は $0$；第一基本形式の係数のみから計算)
 
-- **2. 超限算術**
-  - Definition 8.1-2 (順序数の算術：順序数の加法 $\alpha+\beta$（$\beta$ のコピーを $\alpha$ の後ろに並べる）；乗法 $\alpha\cdot\beta$（$\alpha$ の $\beta$ コピーを並べる）；べき乗 $\alpha^\beta$；これらは一般に可換でない（$\omega + 1 \neq 1 + \omega = \omega$）)
-  - Example 8.1-2 (超限算術の具体計算：$\omega + \omega = \omega\cdot 2$（$\omega$ が 2 つ）；$\omega\cdot\omega = \omega^2$（$\omega$ が $\omega$ 個）；$2 + \omega = \omega$（有限を $\omega$ の前に置いても $\omega$）だが $\omega + 2 \neq \omega$（$\omega$ の後に 2 つ追加）；加法の非可換性の具体例)
+- **2. ガウス方程式の準備**
+  - Remark (クリストッフェル記号の意味：$\mathbf{x}_{ij}$ の接成分を記述する係数；曲面上の「向き」の変化率を表す；多様体論（4-5）ではリーマン接続の係数として一般化される；アインシュタインの縮約記法と相性がよい（3-11 §2.1 参照）)
 
-### §8.2 超限帰納法と再帰的定義
-**内容:** 整列集合上の帰納法と構成的定義の基本手法
+### §5.2 ガウス方程式とコダッチ方程式
+**内容:** 内的量と外的量を結びつける構造方程式
 
-- **1. 超限帰納法**
-  - Theorem 8.2-1 (超限帰納法：順序数 $\alpha$ に関する性質 $P(\alpha)$ が，$\beta < \alpha$ のすべての順序数 $\beta$ で $P(\beta)$ が成立することから $P(\alpha)$ が導けるなら，すべての順序数について $P(\alpha)$ が成立する)
-  - Proof (最小反例の原理：$P(\alpha)$ が成立しない最小の順序数があるとすれば，それより小さい順序数ではすべて成立し，帰納条件の前提が満たされて $P(\alpha)$ も成立—矛盾)
-  - Example 8.2-1 (超限帰納法の適用：$\omega_1$（第一非可算順序数）の存在の証明；「$\alpha$ は可算順序数」という性質 $P(\alpha)$ が成立しない最小の順序数を考えると超限帰納法から $\omega_1$ が構成できる；$\omega_1 = \{\alpha \mid \alpha$ は可算順序数$\}$)
+- **1. ガウス方程式**
+  - Theorem 5.2-1 (ガウス方程式：$\mathbf{x}_{uu}, \mathbf{x}_{uv}, \mathbf{x}_{vv}$ をクリストッフェル記号と第二基本形式係数で展開した後、混合偏微分の交換可能性（$\mathbf{x}_{uuv} = \mathbf{x}_{uvu}$ 等）を用いると、第一基本形式と第二基本形式の係数の間に拘束条件が生じる；そのうち $EG - F^2$ に関する方程式が
+    $R_{1212} = eg - f^2$（$R_{1212}$ は第一基本形式の係数のみで書かれるリーマン曲率テンソルの成分）)
+  - Proof ($\mathbf{x}_{uv} = \mathbf{x}_{vu}$ を $u$ 微分したもの（$\mathbf{x}_{uvu}$）と $v$ 微分したもの（$\mathbf{x}_{uvv}$）の接成分を比較；法成分を消去すると $E, F, G, e, f, g$ の間の関係式が現れる；接成分の部分がガウス方程式)
 
-- **2. 超限再帰による定義**
-  - Proposition 8.2-1 (超限再帰定理：関数 $F$（各順序数 $\alpha$ に対して $\{G(\beta)\}_{\beta<\alpha}$ を引数に取る）が与えられるとき，$G(\alpha) = F(\{G(\beta)\}_{\beta<\alpha})$ を満たす関数 $G$ が一意に存在する)
-  - Proof (整列集合上の選択関数として $G$ を段階的に構成する；各段階で値が一意に決まることと，全域で定義されることを超限帰納法で示す)
-  - Example 8.2-2 (フォン・ノイマン階層：$V_0 = \emptyset$；$V_{\alpha+1} = \mathcal{P}(V_\alpha)$；$V_\lambda = \bigcup_{\alpha<\lambda} V_\alpha$（$\lambda$ は極限順序数）；この超限再帰で「宇宙 $V = \bigcup_\alpha V_\alpha$」が構成され，ZF の全集合が $V$ に属することが正則性公理から証明できる)
+- **2. コダッチ方程式**
+  - Theorem 5.2-2 (コダッチ方程式：同じく $\mathbf{x}_{uuv} = \mathbf{x}_{uvu}$ の法成分を比較すると第二基本形式の係数 $e, f, g$ とクリストッフェル記号の間の拘束条件が得られる；$e_v - f_u = e\Gamma^1_{12} + f(\Gamma^2_{12} - \Gamma^1_{11}) - g\Gamma^2_{11}$ など)
+  - Proof (ガウス方程式と同じ手順で法成分を取り出す；詳細はガウス-ワインガルテン方程式系を整合的に解く計算)
+  - Example 5.2-1 (球面での検証：$e = 1$、$f = 0$、$g = \sin^2 u$、クリストッフェル記号を代入してコダッチ方程式が成立することを確認；第一・第二基本形式が整合的であることを具体的に検証)
 
-### §8.3 基数と aleph 数
-**内容:** 濃度に基づく基数の定義とアレフ数の体系
+### §5.3 驚異の定理の証明
+**内容:** ガウス曲率が第一基本形式のみに依存する内的量であることの証明
 
-- **1. 基数の定義**
-  - Definition 8.3-1 (基数：集合 $A$ の濃度（基数）$|A|$ は $A$ と全単射がある最小の（フォン・ノイマン）順序数；$|A| = |B| \Leftrightarrow A$ と $B$ の間に全単射が存在；有限集合の基数は自然数，無限集合の基数は無限基数)
-  - Proposition 8.3-1 (カントールの定理：$|A| < |\mathcal{P}(A)|$；集合はそのべき集合より「小さい」；無限に大きな基数がいくつも存在することの根拠)
-  - Proof (単射 $A \to \mathcal{P}(A)$（$a \mapsto \{a\}$）が存在するので $|A| \leq |\mathcal{P}(A)|$；全単射の非存在：$f : A \to \mathcal{P}(A)$ を任意に取ると $D = \{a \in A \mid a \notin f(a)\}$ は $\mathcal{P}(A)$ の元で $f$ の値域に含まれない（カントールの対角線論法）；これはいかなる全射も存在しないことを示す)
-  - Example 8.3-1 (基数の大きさの比較：$|\mathbb{N}| = \aleph_0$（可算無限）；$|\mathbb{R}| = 2^{\aleph_0} > \aleph_0$（非可算）；$|\mathbb{R}| = |\mathbb{R}^n|$（$n$ 次元ユークリッド空間も実数と同じ濃度）；$|\mathcal{P}(\mathbb{N})| = 2^{\aleph_0} = |\mathbb{R}|$（実数と自然数のべき集合の濃度が等しい）)
+- **1. ガウスの驚異の定理**
+  - Theorem 5.3-1 (ガウスの驚異の定理（Theorema Egregium）：ガウス曲率 $K = (eg-f^2)/(EG-F^2)$ は第一基本形式の係数 $E, F, G$ とその偏微分のみによって表せる；$K$ は内的不変量であり、等長写像で保存される)
+  - Proof (§5.2 Theorem 5.2-1 のガウス方程式より $eg - f^2 = R_{1212}$（リーマン曲率テンソルの成分）；$R_{1212}$ は $E, F, G$ とその 1 次・2 次偏微分のみから決まる（クリストッフェル記号を介して）；よって $K = R_{1212}/(EG-F^2)$ が内的量として確定する)
+  - Example 5.3-1 (球面と平面の非等長性の再確認：球面 $K = 1/r^2 \neq 0$、平面 $K = 0$；驚異の定理より等長写像では $K$ が保存されるから、球面と平面は等長でない；地球を平面地図に「歪みなく」写せない理由の数学的根拠)
 
-- **2. アレフ数の体系**
-  - Definition 8.3-2 (アレフ数：無限基数を小さい順に並べたもの；$\aleph_0 = |\mathbb{N}|$；$\aleph_1$ は最小の非可算基数（$= \omega_1$）；$\aleph_{\alpha+1}$ は $\aleph_\alpha$ より大きい最小の基数；$\aleph_\lambda = \sup_{\alpha<\lambda}\aleph_\alpha$（$\lambda$ は極限順序数）；超限帰納法（Proposition 8.2-1）によって $\aleph_\alpha$ 全体が定義される)
-  - Proposition 8.3-2 ($\aleph_\alpha$ の次の基数は $\aleph_{\alpha+1}$：$\aleph_\alpha < \kappa$ を満たす最小の基数は $\aleph_{\alpha+1}$；この間に他の無限基数は存在しない)
-  - Proof (整列定理（AC）のもとで任意の集合に整列順序が入り，任意の集合に基数が定義できる；$\aleph_\alpha$ より大きい最小の順序数型（$= \aleph_{\alpha+1}$）の存在は超限再帰定理から)
+- **2. 驚異の定理の意義**
+  - Remark (定理の歴史的意義：ガウスは 1827 年にこの定理を発見し、曲面論が空間への埋め込みとは独立な内的幾何をもつことを示した；これが「曲面の内的幾何学」の出発点であり、リーマン幾何学（多様体論 4-5）の原点；球面の曲率が正で、双曲平面の曲率が負であることが非ユークリッド幾何の区別と対応する)
+  - Example 5.3-2 (等長変換で変わらない量と変わる量の比較：等長写像で変わらないもの—弧長・面積・角度・ガウス曲率；等長写像で変わるもの—平均曲率・法ベクトルの向き・第二基本形式係数；円柱（$K=0$）と平面（$K=0$）は等長だが、中心軸のある周方向の平均曲率が違う)
 
-### §8.4 連続体仮説と決定不能性
-**内容:** 連続体仮説の ZFC における独立性と強制法の概観
+---
 
-- **1. 連続体仮説の主張**
-  - Definition 8.4-1 (連続体仮説（CH）：$2^{\aleph_0} = \aleph_1$；実数の基数 $|\mathbb{R}|$ は可算基数の次に大きい基数 $\aleph_1$ に等しいという仮説；「$\aleph_0$ より大きく $|\mathbb{R}|$ より小さい基数は存在しない」という言い換えも同値)
-  - Definition 8.4-2 (一般連続体仮説（GCH）：すべての無限基数 $\aleph_\alpha$ に対して $2^{\aleph_\alpha} = \aleph_{\alpha+1}$；CH は $\alpha = 0$ の特殊ケース)
-  - Example 8.4-1 (CH の問題の歴史：カントールが 1878 年に提起し，ヒルベルトが 1900 年の 23 問題の第 1 問として挙げた；直観的には「$\aleph_0$ と $|\mathbb{R}|$ の間の基数はない」という仮説で，$100$ 年以上にわたる難問)
+## Chapter 6: 測地線
+**テーマ:** 曲面上で最も真っ直ぐな曲線
 
-- **2. 連続体仮説の独立性**
-  - Theorem 8.4-1 (CH の独立性：ZFC が無矛盾ならば，ZFC + CH も ZFC + $\neg$CH も無矛盾；CH は ZFC から独立している)
-  - Proof (CH の無矛盾性：ゲーデル（1938）は構成可能集合の宇宙 $L$ が ZFC + GCH のモデルになることを示した；$\neg$CH の無矛盾性：コーエン（1963）は強制法（forcing）によって $|\mathbb{R}| = \aleph_2$ 等を成立させるモデルを構成した；強制法は ZFC のモデルを「拡大」して新しい集合を付け加える技法で，証明論・集合論の画期的な方法論)
-  - Remark (強制法の概観：コーエンの強制法は「可能性の世界」を拡大するアイデア；「将来的に成立させたい条件」を部分的に満たす「条件付き集合」（forcing 条件）を使って新しいモデルを構成する；不完全性定理（§6.3）と並ぶ 20 世紀論理学の最大の成果のひとつ；公理的集合論（5-23）で詳しく扱う)
-  - Example 8.4-2 (CH の独立性の意味：CH が「真か偽か」は ZFC の公理だけでは決定できない；CH を仮定した数学と $\neg$CH を仮定した数学はどちらも無矛盾；「実数と $\aleph_1$ の大小関係」が公理の外側にある選択の問題であることを示す—ユークリッド幾何での平行線公理の独立性（非ユークリッド幾何の存在）と同様の構造)
+### §6.1 測地線の定義と方程式
+**内容:** 曲面上で長さを局所最小化する曲線とその微分方程式
+
+- **1. 測地線の定義**
+  - Definition 6.1-1 (測地線：正則曲面 $S$ 上の曲線 $\alpha(s)$（弧長パラメータ）が測地線であるとは、$\alpha''(s)$ が至るところ $S$ の法方向（$\mathbf{N}$ 方向）を向くこと；同値に、接成分（測地曲率）が $0$：$\nabla_T T = 0$（$T = \alpha'$ の共変微分が $0$）)
+  - Definition 6.1-2 (測地方程式：弧長パラメータ付き曲線 $\alpha = \mathbf{x}(u(s), v(s))$ が測地線であるための必要十分条件は
+    $\ddot{u} + \Gamma^1_{11}\dot{u}^2 + 2\Gamma^1_{12}\dot{u}\dot{v} + \Gamma^1_{22}\dot{v}^2 = 0$
+    $\ddot{v} + \Gamma^2_{11}\dot{u}^2 + 2\Gamma^2_{12}\dot{u}\dot{v} + \Gamma^2_{22}\dot{v}^2 = 0$
+    という連立常微分方程式系（測地方程式）)
+  - Proposition 6.1-1 (測地線の存在と一意性：点 $p \in S$ と接ベクトル $v \in T_p S$ を初期条件とする測地線が十分小さい区間で一意に存在する；常微分方程式の解の存在・一意性定理（2-6）を適用)
+  - Proof (測地方程式は $(\dot{u}, \dot{v}, \ddot{u}, \ddot{v})$ の 1 階常微分方程式系に書き換えられ、係数（クリストッフェル記号）が滑らかなので解の存在と一意性が保証される)
+
+- **2. 測地線の局所最短性**
+  - Proposition 6.1-2 (局所最短性：十分近い 2 点を結ぶ最短曲線は測地線；逆に十分短い測地弧は長さを局所的に最小化する；大域的には最短でない測地線も存在する（球面の大円の短弧と長弧）)
+  - Proof (変分法による証明のスケッチ：弧長汎関数 $L[\gamma] = \int_a^b |\dot\gamma|\,ds$ の第一変分を計算して $0$ とおくと測地方程式が得られる；局所最小性は第二変分の正値性から確認できる)
+  - Example 6.1-1 (平面の測地線：$\Gamma^k_{ij} = 0$ のとき測地方程式は $\ddot{u} = \ddot{v} = 0$；解は $u = as + b$、$v = cs + d$（直線）；平面の測地線は直線)
+
+### §6.2 測地線の例
+**内容:** 球面上の大円や回転面におけるクレローの関係式
+
+- **1. 球面上の大円**
+  - Example 6.2-1 (球面 $S^2(r)$ の測地線は大円：球面の測地方程式を $E=1, F=0, G=\sin^2 u$、クリストッフェル記号 $\Gamma^1_{22} = -\sin u\cos u$、$\Gamma^2_{12} = \cot u$ などで書き下す；赤道 $u = \pi/2$（$v$ を弧長パラメータ）が測地線であることを方程式に代入して確認；任意の大円が測地線であることを回転対称性と組み合わせて示す)
+  - Example 6.2-2 (球面の 2 点間の測地距離：球面上の 2 点 $P, Q$ の測地距離は大円弧の長さ $r\cdot\angle POQ$（$O$ は球心）；経度・緯度から球面距離を計算；東京（$35.7°$N、$139.7°$E）とニューヨーク（$40.7°$N、$74.0°$W）の大圏距離の公式適用)
+
+- **2. 回転面のクレローの関係式**
+  - Theorem 6.2-1 (クレローの関係式：回転面 $\mathbf{x}(u,v) = (f(u)\cos v, f(u)\sin v, g(u))$（$f(u) > 0$）上の測地線において、$f(u)\cos\psi$（$\psi$ は測地線と緯線のなす角）は定数；$f(u)\cos\psi = c$（クレローの定数）)
+  - Proof (回転面の第一基本形式 $I = (f'^2+g'^2)du^2 + f^2 dv^2$；$v$ 方向の対称性からエネルギー保存則に対応する第一積分 $f^2\dot{v} = $ 定数が成立；これを $\cos\psi = f\dot{v}/|\dot{\mathbf{x}}|$ の式に代入するとクレローの定数 $c = f\cos\psi$ が得られる)
+  - Example 6.2-3 (球面のクレローの関係式：$f(u) = \sin u$；クレローの定数 $c = \sin u\cos\psi$；赤道（$u=\pi/2$）上で $\psi = 0$（緯線方向）ならば $c = 1$；緯線が測地線でないこと（$c < 1$）と赤道だけが測地線（$c = 1$）であることが確認できる)
+
+### §6.3 測地的完備性の概念
+**内容:** 測地線の延長可能性とホップ＝リノウの定理の概説
+
+- **1. 測地的完備性**
+  - Definition 6.3-1 (測地的完備性：正則曲面 $S$ が測地的完備であるとは、任意の点 $p$ と任意の接ベクトル $v$ に対する測地線が $\mathbb{R}$ 全体で定義されること；境界や「端」がなく無限に延長できる)
+  - Example 6.3-1 (完備な曲面と不完備な曲面：$\mathbb{R}^2$（平面）は測地的完備；$S^2$（球面）は測地的完備；$\mathbb{R}^2 \setminus \{0\}$（原点を除いた平面）は不完備—原点へ向かう測地線（直線）が原点で止まって延長できない；開円板 $D^2$ も不完備)
+
+- **2. ホップ＝リノウの定理**
+  - Theorem 6.3-1 (ホップ＝リノウの定理（概説）：連結な正則曲面 $S$ に対して次の条件は同値：(i) $S$ は測地的完備；(ii) $S$ は距離空間として完備（コーシー列が収束）；(iii) $S$ の任意の 2 点はある測地線で結ばれる；(iv) ある点 $p$ からの指数写像が $T_p S$ 全体で定義される)
+  - Proof (条件の同値性の証明は多様体論（4-5）で厳密に扱う；ここでは直感的に、「端がない」「距離完備」「任意の 2 点間に測地線が存在」が等価であることを概観する)
+  - Example 6.3-2 (完備性と大域的な測地線：$S^2$ は完備で任意の 2 点は大円弧で結ばれる（定理 (iii)）；1 点を除いた球面 $S^2\setminus\{N\}$ は不完備で、北極に向かう大円弧が延長できない；条件 (ii) の観点から、距離が収束しながら極限点が存在しない例として確認)
+
+---
+
+## Chapter 7: ガウス＝ボンネの定理
+**テーマ:** 曲率の積分と位相幾何学の結びつき
+
+### §7.1 測地曲率と角の余剰
+**内容:** 曲面上の曲線の測地曲率と測地三角形の内角関係
+
+- **1. 測地曲率の定義**
+  - Definition 7.1-1 (測地曲率：曲面 $S$ 上の曲線 $\alpha(s)$（弧長パラメータ）の加速度 $\alpha''(s)$ の接成分の大きさに符号をつけた量 $\kappa_g$；$\alpha''(s) = \kappa_g(s)(\mathbf{N}\times T) + \kappa_n(s)\mathbf{N}$（$T = \alpha'$）；$\kappa_g = 0$ が測地線の条件（§6.1 と同値）)
+  - Example 7.1-1 (球面上の緯線の測地曲率：単位球面の緯線 $u = u_0$（弧長パラメータ $v = s/\sin u_0$）；$\kappa_g = \cos u_0/\sin u_0 = \cot u_0$；赤道（$u_0 = \pi/2$）では $\kappa_g = 0$（測地線）；極に近いほど $\kappa_g$ が大きく「曲がっている」ことを確認)
+
+- **2. 角の余剰と測地三角形**
+  - Definition 7.1-2 (測地多角形：各辺が測地弧からなる曲面上の多角形；特に 3 辺からなるものを測地三角形という；内角の和がユークリッド幾何（$\pi$）からどれだけずれるかが曲率と関係する)
+  - Proposition 7.1-1 (角の余剰：球面上の測地三角形の内角の和 $A + B + C$ は $\pi + \Delta/r^2$（$\Delta$ は三角形の面積）；内角の和が $\pi$ より大きい（$K > 0$ の場合）)
+  - Proof (局所版ガウス＝ボンネ定理（§7.2）の特殊ケースとして導く；3 辺の測地曲率が $0$ なので §7.2 の公式の $\kappa_g$ の積分項が消える)
+  - Example 7.1-2 (球面の直角三角形：経度 $0°$・$90°$ の 2 つの子午線と赤道で囲まれた三角形；3 つの内角がすべて $90°$ で内角の和 $= 270° = 3\pi/2 > \pi$；面積 $\Delta = 4\pi r^2/8 = \pi r^2/2$ で角の余剰 $= \Delta/r^2 = \pi/2$ と一致)
+
+### §7.2 局所版ガウス＝ボンネの定理
+**内容:** 領域における測地曲率とガウス曲率、外角の和の関係
+
+- **1. 局所版ガウス＝ボンネの定理**
+  - Theorem 7.2-1 (局所版ガウス＝ボンネの定理：単純閉曲線 $\partial D$ で囲まれた単連結領域 $D \subset S$（$S$ は向き付け可能曲面）において
+    $\int_{\partial D} \kappa_g\,ds + \iint_D K\,dA + \sum_{i=1}^n \theta_i = 2\pi$
+    ここで $\theta_i$ は $\partial D$ の各頂点での外角（$\pi$ - 内角）、$\kappa_g$ は辺の測地曲率)
+  - Proof (グリーンの定理（3-1 の結果）を第一基本形式に関する接続の曲率形式に適用；各辺上で $\int \kappa_g\,ds$ を加え、頂点での外角を加算することでオイラー指数 $\chi = 1$（単連結）に帰着)
+  - Example 7.2-1 (測地三角形への適用：3 辺が測地弧（$\kappa_g = 0$）で頂点が 3 つ（外角 $= \pi - $ 内角）；$0 + \iint_D K\,dA + (\pi-A)+(\pi-B)+(\pi-C) = 2\pi$；整理して $A+B+C = \pi + \iint_D K\,dA$ が得られる（§7.1 Proposition 7.1-1 の証明）)
+
+- **2. 曲率積分の位相的意味**
+  - Example 7.2-2 (平面三角形の確認：$K = 0$ の平面では $A + B + C = \pi + 0 = \pi$；ユークリッド幾何の内角の和定理が局所ガウス＝ボンネの特殊ケースとして再現される)
+  - Remark (局所版から大域版へ：単連結領域での定理（Theorem 7.2-1）を曲面全体に拡張すると大域版ガウス＝ボンネ（§7.3）が得られる；曲面を測地三角形で分割して各三角形に局所版を適用し、辺の積分を相殺させる手続き)
+
+### §7.3 大域版ガウス＝ボンネの定理
+**内容:** 閉曲面の全曲率積分がオイラー標数に比例する大域的定理
+
+- **1. 大域版ガウス＝ボンネの定理**
+  - Theorem 7.3-1 (大域版ガウス＝ボンネの定理：コンパクトで向き付け可能な閉曲面 $S$ に対して
+    $\iint_S K\,dA = 2\pi\chi(S)$
+    ここで $\chi(S)$ はオイラー標数；種数 $g$ の曲面 $\Sigma_g$ では $\chi(\Sigma_g) = 2-2g$；$S^2$（$\chi=2$）、$T^2$（$\chi=0$）など)
+  - Proof (三角形分割（三角測地分割）：$S$ を測地三角形で分割して局所版ガウス＝ボンネを各三角形に適用；内部の辺の $\kappa_g$ 積分と頂点の外角が対消去；残るのは $\iint K\,dA$ と位相的量（頂点数 $V$・辺数 $E$・面数 $F$）のオイラー標数 $\chi = V-E+F$ との等式)
+  - Example 7.3-1 (球面の全曲率積分：$K = 1/r^2$（定数）；$\iint_{S^2} K\,dA = (1/r^2) \cdot 4\pi r^2 = 4\pi = 2\pi\chi(S^2) = 2\pi \cdot 2$；$g = 0$（穴なし）のオイラー標数 $\chi = 2$ と一致)
+  - Example 7.3-2 (トーラスの全曲率積分：トーラスの $K$ は正の部分（外側）と負の部分（内側）があり積分すると $0$；$2\pi\chi(T^2) = 2\pi \cdot 0$；具体的に $\mathbf{x}(u,v) = ((R+r\cos u)\cos v, (R+r\cos u)\sin v, r\sin u)$（$R > r > 0$）で $K = \cos u/(r(R+r\cos u))$ を計算；$\iint K\,dA = 0$ を確認)
+
+- **2. ガウス＝ボンネの定理の意義と応用**
+  - Remark (曲率と位相の橋渡し：ガウス＝ボンネの定理は曲面の局所的な幾何量（ガウス曲率）の全積分が大域的な位相量（オイラー標数）に等しいことを主張する；局所的にどう曲げても全曲率が変わらないことは、曲率が位相不変量を決定するという深い事実を反映している；代数的トポロジー（4-9）・多様体論（4-5）・微分幾何II（4-6）への自然な橋渡し)
+  - Corollary 7.3-1 (トポロジカルな帰結：コンパクト向き付け可能閉曲面で $K > 0$ のものは球面のみ（$\chi = 2 > 0$）；$K \leq 0$ でかつコンパクトな曲面は $\chi \leq 0$（$g \geq 1$）；曲面の位相型が全曲率の符号を制約する)
+  - Proof ($K > 0$ かつコンパクト：$\iint K\,dA > 0$ より $\chi > 0$ なので $\chi = 2$（$g=0$、球面型）；球面型の曲面はガウス＝ボンネから $\int K = 4\pi > 0$ と確認)

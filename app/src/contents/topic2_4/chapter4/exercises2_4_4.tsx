@@ -33,7 +33,7 @@ export default function Exercises2_4_Chapter4() {
                 <ExerciseProblem chapterId="4" number={3}>
                     <p><b>整列集合</b>の定義を答えよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 4.3-1 より、全順序集合 <InlineMath math="(W, \leq)" /> の任意の空でない部分集合 <InlineMath math="A \subset W" /> が<b>最小元</b>を持つとき、<InlineMath math="W" /> を整列集合という。</p>
+                        <p>Definition 4.4-1 より、全順序集合 <InlineMath math="(W, \leq)" /> の任意の空でない部分集合 <InlineMath math="A \subset W" /> が<b>最小元</b>を持つとき、<InlineMath math="W" /> を整列集合という。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -100,7 +100,7 @@ export default function Exercises2_4_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>フォン・ノイマンによる自然数の構成（Definition 4.4-1）において、数字の <b>3</b> を集合の形で具体的に書き下せ。</p>
+                    <p>フォン・ノイマンによる自然数の構成（Definition 4.5-1）において、数字の <b>3</b> を集合の形で具体的に書き下せ。</p>
                     <ExerciseSolution>
                         <p>順次構成すると以下のようになる：</p>
                         <p className="mt-2">
@@ -116,7 +116,7 @@ export default function Exercises2_4_Chapter4() {
                 <ExerciseProblem chapterId="4" number={8}>
                     <p>空でない整列集合 <InlineMath math="W" /> には必ず最小元が存在することを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>整列集合の定義（Definition 4.3-1）を直接適用する。</p>
+                        <p>整列集合の定義（Definition 4.4-1）を直接適用する。</p>
                         <p>整列集合の定義により、「任意の空でない部分集合は最小元を持つ」。</p>
                         <p><InlineMath math="W" /> 自身は <InlineMath math="W" /> の空でない部分集合であるから、整列集合の定義において <InlineMath math="A = W" /> と置けば、<InlineMath math="W" /> は最小元を持つことが直ちに導かれる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -126,9 +126,9 @@ export default function Exercises2_4_Chapter4() {
                 <ExerciseProblem chapterId="4" number={9}>
                     <p>自然数の集合 <InlineMath math="\mathbb{N}" /> 上の標準的な大小関係が整列順序であることを、最小元が存在しない部分集合の仮定から導かれる矛盾（背理法）を用いて説明せよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 4.3-1 の内容に基づく。</p>
+                        <p>Theorem 4.4-1 の内容に基づく。</p>
                         <p><InlineMath math="\mathbb{N}" /> の空でない部分集合 <InlineMath math="A" /> が最小元を持たないと仮定する。</p>
-                        <p>このとき、任意の自然数 <InlineMath math="n" /> について <InlineMath math="1, \dots, n \notin A" /> であることを数学的帰納法（Theorem 4.3-2）で示す。</p>
+                        <p>このとき、任意の自然数 <InlineMath math="n" /> について <InlineMath math="1, \dots, n \notin A" /> であることを数学的帰納法（Theorem 4.4-2）で示す。</p>
                         <p>1) <InlineMath math="1 \in A" /> とすると、<InlineMath math="1" /> は <InlineMath math="\mathbb{N}" /> の最小元なので自動的に <InlineMath math="A" /> の最小元となり仮定に反する。よって <InlineMath math="1 \notin A" />。</p>
                         <p>2) <InlineMath math="1, \dots, k \notin A" /> と仮定する。もし <InlineMath math="k+1 \in A" /> ならば、<InlineMath math="A" /> の任意の元は <InlineMath math="k+1" /> 以上となるため（<InlineMath math="k" /> 以下に <InlineMath math="A" /> の元がないため）、<InlineMath math="k+1" /> が <InlineMath math="A" /> の最小元となり矛盾。よって <InlineMath math="k+1 \notin A" />。</p>
                         <p>これにより、すべての <InlineMath math="n \in \mathbb{N}" /> について <InlineMath math="n \notin A" /> となり、<InlineMath math="A" /> は空集合となる。これは <InlineMath math="A" /> が空でないという仮定に矛盾する。</p>
@@ -138,7 +138,7 @@ export default function Exercises2_4_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={10}>
-                    <p>最初の無限順序数 <InlineMath math="\omega" /> の定義を述べ、任意の有限順序数（自然数） <InlineMath math="n" /> に対して <InlineMath math="n < \omega" /> が成り立つ理由を順序数の定義（Definition 4.5-1）に基づき説明せよ。</p>
+                    <p>最初の無限順序数 <InlineMath math="\omega" /> の定義を述べ、任意の有限順序数（自然数） <InlineMath math="n" /> に対して <InlineMath math="n < \omega" /> が成り立つ理由を順序数の定義（Definition 4.6-1）に基づき説明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\omega" /> は、すべての自然数の集合 <InlineMath math="\mathbb{N} = \{0, 1, 2, \dots\}" /> として定義される順序数である。</p>
                         <p>順序数の世界における大小関係 <InlineMath math="\alpha < \beta" /> は、集合としての包含関係（厳密には <InlineMath math="\alpha \in \beta" />）で定義される。任意の自然数 <InlineMath math="n" /> は集合 <InlineMath math="\omega = \{0, 1, 2, \dots\}" /> の元であるため、定義により <InlineMath math="n \in \omega" />、すなわち <InlineMath math="n < \omega" /> が成り立つ。</p>

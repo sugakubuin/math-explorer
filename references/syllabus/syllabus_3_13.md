@@ -1,370 +1,338 @@
-# 3-13: 微分幾何I
+# 3-13: 位相幾何学
 
-**前提科目:** 3-1（ベクトル解析）、3-11（多重線形代数学I）
-
----
-
-## Chapter 1: 曲線の微分幾何
-**テーマ:** 空間曲線の曲がり方と捻れ方の定量化
-
-### §1.1 正則曲線と弧長パラメータ
-**内容:** 正則曲線の定義と弧長による再パラメータ化
-
-- **1. 正則曲線の定義**
-  - Definition 1.1-1 (正則曲線：開区間 $I \subset \mathbb{R}$ から $\mathbb{R}^3$ への $C^\infty$ 写像 $\alpha : I \to \mathbb{R}^3$ であって、$\alpha'(t) \neq \mathbf{0}$（すべての $t \in I$）を満たすもの；$\alpha'(t) = (\alpha_1'(t), \alpha_2'(t), \alpha_3'(t))$ を接ベクトルという)
-  - Definition 1.1-2 (曲線の速さと速度：接ベクトルのノルム $|\alpha'(t)|$ を時刻 $t$ での速さといい、接ベクトル $\alpha'(t)$ を速度ベクトルという；$|\alpha'(t)| > 0$ が正則性の条件)
-  - Example 1.1-1 (円のパラメータ表示：$\alpha(t) = (r\cos t, r\sin t, 0)$；$\alpha'(t) = (-r\sin t, r\cos t, 0)$；$|\alpha'(t)| = r > 0$ より正則曲線；曲線が円周上を速さ $r$ で動く)
-  - Example 1.1-2 (螺旋のパラメータ表示：$\alpha(t) = (a\cos t, a\sin t, bt)$（$a, b > 0$）；$\alpha'(t) = (-a\sin t, a\cos t, b)$；$|\alpha'(t)| = \sqrt{a^2+b^2} > 0$ より正則；$b=0$ で円、$b \neq 0$ で螺旋の形)
-
-- **2. 弧長パラメータへの再パラメータ化**
-  - Definition 1.1-3 (弧長関数：曲線 $\alpha$ の基準点 $t_0$ からの弧長を $s(t) = \int_{t_0}^t |\alpha'(u)|\,du$ と定義する；$ds/dt = |\alpha'(t)| > 0$ より $s$ は狭義単調増加で $t$ の関数として可逆)
-  - Proposition 1.1-1 (弧長パラメータへの再パラメータ化：$t = t(s)$ を $s(t)$ の逆関数として $\beta(s) = \alpha(t(s))$ と定めると $|\beta'(s)| = 1$；$\beta$ を弧長パラメータ付き曲線という)
-  - Proof ($\beta'(s) = \alpha'(t(s)) \cdot t'(s)$；$t'(s) = 1/s'(t) = 1/|\alpha'(t)|$；よって $|\beta'(s)| = |\alpha'(t)| \cdot 1/|\alpha'(t)| = 1$)
-  - Example 1.1-3 (螺旋の弧長パラメータ：$|\alpha'(t)| = \sqrt{a^2+b^2}$ で一定；$s = \sqrt{a^2+b^2}\, t$；$\beta(s) = (a\cos(s/c), a\sin(s/c), bs/c)$（$c = \sqrt{a^2+b^2}$）；$|\beta'(s)| = 1$ を確認)
-  - Remark (弧長パラメータの重要性：$|\beta'(s)| = 1$ を仮定すると接ベクトル $T = \beta'(s)$ が単位ベクトルになり、以降の曲率・捩率の定義が簡潔になる；以下では特に断らない限り弧長パラメータを用いる)
-
-### §1.2 曲率と主法線ベクトル
-**内容:** 接ベクトルとその変化率である曲率・主法線ベクトルの定義
-
-- **1. 曲率の定義**
-  - Definition 1.2-1 (単位接ベクトルと曲率：弧長パラメータ付き曲線 $\alpha(s)$ の単位接ベクトル $T(s) = \alpha'(s)$；曲率 $\kappa(s) = |T'(s)| = |\alpha''(s)|$；$\kappa$ は接ベクトルの回転の速さを表す)
-  - Proposition 1.2-1 ($T'(s) \perp T(s)$：$|T(s)|^2 = 1$ を $s$ で微分すると $2T(s) \cdot T'(s) = 0$)
-  - Proof ($|T|^2 = T \cdot T = 1$ を $s$ で微分すると $T' \cdot T + T \cdot T' = 2T \cdot T' = 0$)
-  - Example 1.2-1 (円の曲率：$\alpha(s) = (r\cos(s/r), r\sin(s/r), 0)$（弧長パラメータ）；$T(s) = (-\sin(s/r), \cos(s/r), 0)$；$T'(s) = (-\cos(s/r)/r, -\sin(s/r)/r, 0)$；$\kappa = |T'| = 1/r$；半径 $r$ の円の曲率は $1/r$（半径が小さいほど曲率大）)
-
-- **2. 主法線ベクトル**
-  - Definition 1.2-2 (主法線ベクトル：曲率 $\kappa(s) > 0$ の点において主法線ベクトル $N(s) = T'(s)/|T'(s)|$；$T'(s) = \kappa(s) N(s)$ と書ける；$N$ は $T$ に直交する単位ベクトルで曲線の曲がる方向を指す)
-  - Example 1.2-2 (円の主法線ベクトル：$N(s) = -(\cos(s/r), \sin(s/r), 0)$；点 $(r\cos(s/r), r\sin(s/r), 0)$ での内向き法線方向；$N$ は常に円の中心を向く)
-  - Remark (曲率 $0$ の点について：$T'(s) = \mathbf{0}$（$\kappa = 0$）の点では $N$ が定義されない；直線上の点での曲率は $0$ であり主法線は定まらない；以下では $\kappa > 0$ の点のみを考える)
-
-### §1.3 捩率と従法線ベクトル
-**内容:** 外積で定まる従法線ベクトルと捩率の幾何学的意味
-
-- **1. 従法線ベクトルの定義**
-  - Definition 1.3-1 (従法線ベクトル：$T$ と $N$ の外積 $B(s) = T(s) \times N(s)$ を従法線ベクトルという；$\{T, N, B\}$ は互いに直交する単位ベクトルの組（フレネ-セレ標構）をなす)
-  - Proposition 1.3-1 ($B$ は単位ベクトル：$|B| = |T||N|\sin\theta = 1 \cdot 1 \cdot 1 = 1$（$T \perp N$ なので $\sin\theta = 1$）；$B \perp T$、$B \perp N$ は外積の性質から)
-  - Proof (外積 $T \times N$ の大きさは $|T||N|\sin\theta$；$|T| = |N| = 1$、$T \perp N$ より $\theta = \pi/2$ で $\sin\theta = 1$；外積は両因子に直交するから $B \perp T$、$B \perp N$)
-  - Example 1.3-1 (螺旋の従法線ベクトル：$T = (-a\sin(s/c), a\cos(s/c), b)/c$（$c = \sqrt{a^2+b^2}$）；$N = (-\cos(s/c), -\sin(s/c), 0)$；$B = T \times N$ を計算すると $B = (b\sin(s/c)/c, -b\cos(s/c)/c, a/c)$；$|B| = \sqrt{b^2/c^2 + a^2/c^2} = 1$ を確認)
-
-- **2. 捩率の定義と意味**
-  - Definition 1.3-2 (捩率：$B'(s) = -\tau(s)N(s)$ となる実数値関数 $\tau(s)$ を捩率という；$\tau$ は曲線が $T, N$ の張る平面（接触平面）からどれだけ外れるかを表す；$\tau = 0$ は平面曲線を意味する)
-  - Proposition 1.3-2 ($B'(s) \perp B(s)$ かつ $B'(s) \perp T(s)$：$|B| = 1$ の微分より $B' \perp B$；$B = T \times N$ を微分して $T, N, B$ の直交性を利用すると $B' \parallel N$)
-  - Proof ($|B|^2 = 1$ の微分より $B \cdot B' = 0$ で $B' \perp B$；$B \cdot T = 0$ の微分より $B' \cdot T + B \cdot T' = 0$、$T' = \kappa N$ より $B \cdot \kappa N = \kappa (B \cdot N) = 0$ だから $B' \cdot T = 0$；$B' \perp T$ かつ $B' \perp B$ より $B' \parallel N$)
-  - Example 1.3-2 (螺旋の捩率：$B'(s) = (b\cos(s/c)/c^2, b\sin(s/c)/c^2, 0) \cdot (-1/c) \cdot (-1)$；計算すると $\tau = b/c^2 = b/(a^2+b^2)$；$b > 0$ で捩率正（右回り螺旋）、$b < 0$ で捩率負（左回り螺旋）、$b=0$ で平面曲線)
-
-### §1.4 フルネ＝セレの公式
-**内容:** フレームの微小変化を曲率・捩率で記述する公式
-
-- **1. フルネ＝セレの公式の導出**
-  - Theorem 1.4-1 (フルネ＝セレの公式：$\{T, N, B\}$ の微分が
-    $T' = \kappa N$、$N' = -\kappa T + \tau B$、$B' = -\tau N$
-    で与えられる；$\kappa$ は曲率、$\tau$ は捩率)
-  - Proof ($T' = \kappa N$ は曲率の定義；$B' = -\tau N$ は捩率の定義；$N' = (B \times T)' = B' \times T + B \times T' = (-\tau N \times T) + (B \times \kappa N) = \tau(T \times N) + \kappa(B \times N) = \tau B - \kappa T$)
-  - Example 1.4-1 (フルネ＝セレ公式の行列表示：$\frac{d}{ds}\begin{pmatrix}T\\N\\B\end{pmatrix} = \begin{pmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{pmatrix}\begin{pmatrix}T\\N\\B\end{pmatrix}$；係数行列が歪対称行列（反対称）であることに注意；歪対称性は $\{T,N,B\}$ が直交標構を保つことと対応)
-
-- **2. フルネ＝セレ公式の応用**
-  - Example 1.4-2 (螺旋への適用：$\kappa = a/(a^2+b^2)$、$\tau = b/(a^2+b^2)$ を公式に代入；$T', N', B'$ が直接計算できることを確認；$\kappa$ と $\tau$ が定数の曲線は螺旋（一般化円柱螺旋）であることをフルネ＝セレ公式から逆算)
-  - Remark (フルネ＝セレ公式の物理的意味：$T$ は速度方向、$N$ は曲がる方向、$B$ は「ひねり」の方向；$\kappa$ が大きいほど急カーブ、$\tau$ が大きいほど急螺旋；飛行機の動力学や DNA 二重螺旋の幾何的記述に使われる)
-
-### §1.5 曲線の基本定理
-**内容:** 曲率と捩率による曲線の一意性定理
-
-- **1. 曲線の基本定理**
-  - Theorem 1.5-1 (曲線の基本定理：$s_0 \in I$ を基準点、$P_0 \in \mathbb{R}^3$ を点、$\{T_0, N_0, B_0\}$ を正規直交標構とし、$\kappa(s) > 0$、$\tau(s)$ を滑らかな関数とする；このとき $\alpha(s_0) = P_0$、$\{T(s_0), N(s_0), B(s_0)\} = \{T_0, N_0, B_0\}$、$\alpha$ の曲率が $\kappa$、捩率が $\tau$ となる弧長パラメータ付き曲線 $\alpha$ が唯一（剛体運動を除いて）存在する)
-  - Proof (フルネ＝セレ公式 $\frac{d}{ds}\begin{pmatrix}T\\N\\B\end{pmatrix} = A(s)\begin{pmatrix}T\\N\\B\end{pmatrix}$（$A(s)$ は $\kappa, \tau$ からなる歪対称行列）を初期値問題として見ると、常微分方程式の解の存在と一意性定理（2-6 の結果）から解 $\{T(s), N(s), B(s)\}$ が一意に決まる；$\alpha(s) = P_0 + \int_{s_0}^s T(u)\,du$ で曲線が構成される)
-  - Example 1.5-1 ($\kappa = 1/r$（定数）、$\tau = 0$ の曲線：基本定理より平面円に一致（剛体運動を除く）；$\kappa = a/c^2$（定数）、$\tau = b/c^2$（定数）の曲線は螺旋に一致することを定理から確認)
-
-- **2. 曲線の合同定理**
-  - Corollary 1.5-1 (曲線の合同定理：$\kappa(s)$ と $\tau(s)$ が一致する 2 つの弧長パラメータ付き曲線は剛体運動（等長変換）で移り合う；曲率と捩率が曲線の形を完全に決定する)
-  - Proof (曲線の基本定理（Theorem 1.5-1）から、$\kappa$ と $\tau$ が同じならば初期条件を揃えることで 2 曲線が完全に一致する；初期条件の違いは剛体運動（回転・平行移動）によって吸収される)
-  - Example 1.5-2 (平面曲線の特徴づけ：$\tau \equiv 0$ の曲線は平面曲線；基本定理より $\tau = 0$ のとき $B$ が一定ベクトルになり、曲線が $B$ に垂直な平面内に収まることを確認)
+**前提科目:** 2-5（位相空間論）、3-8（群論II）
 
 ---
 
-## Chapter 2: 曲面の基本概念
-**テーマ:** パラメータ表示と接平面・法ベクトル
+## Chapter 1: ホモトピー
+**テーマ:** 連続変形とホモトピー型
 
-### §2.1 正則曲面の定義
-**内容:** パラメータ表示を用いた曲面の正則性条件
+### §1.1 ホモトピーの定義
+**内容:** 写像や空間の連続変形と同値性の概念
 
-- **1. 正則曲面の定義**
-  - Definition 2.1-1 (正則曲面：開集合 $U \subset \mathbb{R}^2$ から $\mathbb{R}^3$ への $C^\infty$ 写像 $\mathbf{x} : U \to \mathbb{R}^3$ が正則パラメータ表示であるとは、偏微分ベクトル $\mathbf{x}_u = \partial\mathbf{x}/\partial u$ と $\mathbf{x}_v = \partial\mathbf{x}/\partial v$ が各点で線形独立（$\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}$）であること；$\mathbb{R}^3$ の部分集合 $S$ が正則曲面であるとは、$S$ の各点が正則パラメータ表示をもつ開集合で覆われること)
-  - Example 2.1-1 (球面 $S^2$：$\mathbf{x}(u,v) = (\sin u \cos v, \sin u \sin v, \cos u)$（$u \in (0,\pi)$、$v \in (0, 2\pi)$）；$\mathbf{x}_u = (\cos u \cos v, \cos u \sin v, -\sin u)$、$\mathbf{x}_v = (-\sin u \sin v, \sin u \cos v, 0)$；$\mathbf{x}_u \times \mathbf{x}_v = (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u\cos u)$；$u \in (0,\pi)$ で $|\mathbf{x}_u \times \mathbf{x}_v| = \sin u \neq 0$ を確認)
-  - Example 2.1-2 (回転面：$\mathbf{x}(u,v) = (f(u)\cos v, f(u)\sin v, g(u))$（$f(u) > 0$）；$f^2(u)(f'^2+g'^2) > 0$ を確認すれば正則曲面）
+- **1. ホモトピックな写像**
+  - Definition 1.1-1 (ホモトピー：位相空間 $X, Y$ 間の連続写像 $f, g : X \to Y$ がホモトピックであるとは、連続写像 $H : X \times [0,1] \to Y$ で $H(x, 0) = f(x)$、$H(x, 1) = g(x)$（すべての $x \in X$）を満たすものが存在すること；$f \simeq g$ と書き、$H$ をホモトピーという)
+  - Proposition 1.1-1 (ホモトピー関係は同値関係：反射律 $f \simeq f$（$H(x,t) = f(x)$）；対称律（$H$ を時間反転）；推移律（$H_1$ と $H_2$ を繋ぎ合わせる）が成立する)
+  - Proof (推移律：$f \simeq g$（$H_1$）と $g \simeq h$（$H_2$）があるとき、$H(x,t) = H_1(x, 2t)$（$t \leq 1/2$）、$H(x,t) = H_2(x, 2t-1)$（$t \geq 1/2$）と定めると連続で $H(x,0) = f(x)$、$H(x,1) = h(x)$)
+  - Example 1.1-1 ($\mathbb{R}^n$ 上の任意の 2 写像はホモトピック：$f, g : X \to \mathbb{R}^n$ に対して直線ホモトピー $H(x,t) = (1-t)f(x) + tg(x)$ が連続；$\mathbb{R}^n$ の凸性が本質的)
 
-- **2. 正則性の意味と失敗例**
-  - Remark (正則性条件の幾何的意味：$\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}$ は $\mathbf{x}_u$ と $\mathbf{x}_v$ が張る接平面が退化しないことを意味する；この条件が崩れると「尖った点」や「折れ点」が現れる)
-  - Example 2.1-3 (正則性が失敗する例：$\mathbf{x}(u,v) = (u^3, v, 0)$；$\mathbf{x}_u = (3u^2, 0, 0)$ は $u=0$ で零ベクトルになる；$u=0$ の線（$y$ 軸方向）で正則性が壊れ、尖りが生じる)
+- **2. ホモトピー同値**
+  - Definition 1.1-2 (ホモトピー同値：位相空間 $X, Y$ がホモトピー同値であるとは、連続写像 $f : X \to Y$ と $g : Y \to X$ で $g \circ f \simeq \mathrm{id}_X$ かつ $f \circ g \simeq \mathrm{id}_Y$ となるものが存在すること；$X \simeq Y$ と書く)
+  - Example 1.1-2 ($\mathbb{R}^n \simeq \{\mathrm{pt}\}$：$f : \mathbb{R}^n \to \{0\}$、$g : \{0\} \to \mathbb{R}^n$ に対して $g \circ f = 0 \simeq \mathrm{id}_{\mathbb{R}^n}$（直線ホモトピー）；$f \circ g = \mathrm{id}_{\{0\}}$)
+  - Example 1.1-3 ($S^1 \simeq$ 円環（アニュラス）：$S^1 \times [0,1]$ の各点を $S^1$ に径方向に潰すレトラクションが存在；詳細は §1.3 で扱う)
+  - Remark (ホモトピー不変量：ホモトピー同値な空間は同じ「形」をもつと見なす；本コースで扱う基本群や被覆空間はホモトピー不変な概念である)
 
-### §2.2 接平面と法ベクトル
-**内容:** 偏微分ベクトルが張る接平面と単位法ベクトルの定義
+### §1.2 可縮空間
+**内容:** 一点とホモトピー同値になる空間の性質
 
-- **1. 接平面と法ベクトル**
-  - Definition 2.2-1 (接平面：正則曲面 $S$ のパラメータ表示 $\mathbf{x}$ による点 $p = \mathbf{x}(u_0, v_0)$ での接平面 $T_p S$ は、$\mathbf{x}_u(u_0,v_0)$ と $\mathbf{x}_v(u_0,v_0)$ によって張られる $\mathbb{R}^3$ の 2 次元部分空間；$p$ を通る曲線の接ベクトルの全体が $T_p S$ をなす)
-  - Definition 2.2-2 (単位法ベクトル：$\mathbf{N}(p) = \frac{\mathbf{x}_u \times \mathbf{x}_v}{|\mathbf{x}_u \times \mathbf{x}_v|}$ を点 $p$ での単位法ベクトルという；$\mathbf{N} \perp \mathbf{x}_u$ かつ $\mathbf{N} \perp \mathbf{x}_v$)
-  - Proposition 2.2-1 (接平面の記述：$T_p S = \{a\mathbf{x}_u + b\mathbf{x}_v \mid a, b \in \mathbb{R}\}$；$T_p S$ は $\mathbf{N}(p)$ に直交する平面)
-  - Proof ($\mathbf{x}_u, \mathbf{x}_v$ は $T_p S$ を張る；$\mathbf{N} = \mathbf{x}_u \times \mathbf{x}_v / |\cdots|$ は定義から $\mathbf{x}_u, \mathbf{x}_v$ の両方に直交；したがって $T_p S$ は $\mathbf{N}$ に直交する平面と一致)
-  - Example 2.2-1 (球面の接平面と法ベクトル：$p = \mathbf{x}(u_0, v_0) \in S^2$；$\mathbf{N}(p) = -p/|p| = -(\sin u_0\cos v_0, \sin u_0\sin v_0, \cos u_0)$（内向き法線）；接平面は $p$ を通り $p$ に直交する平面)
+- **1. 可縮空間の定義と例**
+  - Definition 1.2-1 (可縮空間：位相空間 $X$ が可縮であるとは、$X$ がある一点空間とホモトピー同値であること；同値に、恒等写像 $\mathrm{id}_X$ が定値写像にホモトピックであること)
+  - Example 1.2-1 (凸集合は可縮：$\mathbb{R}^n$ の凸部分集合 $C$（$x_0 \in C$）に対して $H(x,t) = (1-t)x + tx_0$ が連続ホモトピー；$H(\cdot, 0) = \mathrm{id}_C$、$H(\cdot, 1) = x_0$；特に $\mathbb{R}^n$、$D^n$（円板）、$[0,1]^n$ は可縮)
+  - Proposition 1.2-1 (可縮空間の基本群は自明：可縮空間 $X$ の任意の基点での基本群 $\pi_1(X, x_0) = \{e\}$（$e$ は単位元）；詳細は Chapter 2 で示す)
+  - Proof (可縮ならば $\mathrm{id}_X \simeq c_{x_0}$（定値写像）；任意のループ $\gamma$ に対してホモトピーを制限すると $\gamma \simeq c_{x_0}$（定値ループ）となる；後の基本群の言葉で言い換えられる)
 
-- **2. 向きと法ベクトルの一致**
-  - Definition 2.2-3 (向き付け可能曲面：$S$ が向き付け可能であるとは、$S$ 全体で連続な単位法ベクトル場 $\mathbf{N}$ が存在すること；球面・トーラスは向き付け可能；クラインの壺は向き付け不可能)
-  - Remark (パラメータ変換と法ベクトルの向き：パラメータ変換のヤコビアンが正ならば $\mathbf{N}$ の向きは保たれる；ヤコビアンが負ならば反転する；これが §2.3 での許容変換の条件につながる)
+- **2. 可縮でない空間**
+  - Example 1.2-2 ($S^1$ は可縮でない：$S^1$ の基本群 $\pi_1(S^1) \cong \mathbb{Z} \neq \{e\}$ であることが Chapter 3 で分かる；一点の基本群は自明なので $S^1 \not\simeq \{\mathrm{pt}\}$)
+  - Remark (可縮性と連結性の違い：可縮ならば弧状連結だが逆は一般に成立しない；$S^n$（$n \geq 1$）は弧状連結だが可縮でない)
 
-### §2.3 パラメータ変換と構造の不変性
-**内容:** ヤコビ行列を用いた許容パラメータ変換と幾何構造の不変性
+### §1.3 レトラクション
+**内容:** 空間の一部への変形レトラクトとその性質
 
-- **1. 許容パラメータ変換**
-  - Definition 2.3-1 (許容パラメータ変換：パラメータ変換 $(u,v) = \varphi(\bar{u}, \bar{v})$ が許容変換であるとは、$\varphi$ が $C^\infty$-微分同相写像であること；ヤコビアン $\det(J_\varphi) \neq 0$；向きを保つ変換はさらに $\det(J_\varphi) > 0$ を要求)
-  - Proposition 2.3-1 (接平面の不変性：許容変換のもとで接平面 $T_p S$ は変わらない；$\bar{\mathbf{x}}_{\bar{u}} = \mathbf{x}_u u_{\bar{u}} + \mathbf{x}_v v_{\bar{u}}$ より新しい接ベクトルは古い接ベクトルの線形結合で、張る空間が同一)
-  - Proof (連鎖律：$\bar{\mathbf{x}}_{\bar{u}} = \mathbf{x}_u \cdot \partial u/\partial\bar{u} + \mathbf{x}_v \cdot \partial v/\partial\bar{u}$ と $\bar{\mathbf{x}}_{\bar{v}}$ も同様に書ける；ヤコビアンが 0 でなければ $\{\bar{\mathbf{x}}_{\bar{u}}, \bar{\mathbf{x}}_{\bar{v}}\}$ は $\{\mathbf{x}_u, \mathbf{x}_v\}$ と同じ空間を張る)
-  - Example 2.3-1 (球面の別パラメータ：立体射影 $\mathbf{x}(\bar{u}, \bar{v}) = \left(\frac{2\bar{u}}{1+\bar{u}^2+\bar{v}^2}, \frac{2\bar{v}}{1+\bar{u}^2+\bar{v}^2}, \frac{\bar{u}^2+\bar{v}^2-1}{1+\bar{u}^2+\bar{v}^2}\right)$；球の別のパラメータ表示であり、許容変換で標準パラメータと繋がる；接平面が同じになることを確認)
+- **1. レトラクションと変形レトラクト**
+  - Definition 1.3-1 (レトラクション：$A \subset X$ への連続写像 $r : X \to A$ で $r|_A = \mathrm{id}_A$（すなわち $r(a) = a$ for all $a \in A$）となるものをレトラクションという；このとき $A$ を $X$ のレトラクトという)
+  - Definition 1.3-2 (変形レトラクト：$A \subset X$ への連続写像 $r : X \to A$ がレトラクションであり、かつ包含写像 $\iota : A \hookrightarrow X$ との合成 $\iota \circ r : X \to X$ が $\mathrm{id}_X$ にホモトピックであるとき $A$ を $X$ の変形レトラクトという)
+  - Proposition 1.3-1 ($X \simeq A$：$A$ が $X$ の変形レトラクトならば $A$ と $X$ はホモトピー同値)
+  - Proof ($r : X \to A$ と $\iota : A \to X$ が $\iota \circ r \simeq \mathrm{id}_X$ かつ $r \circ \iota = \mathrm{id}_A$ を満たすので定義より $X \simeq A$)
+  - Example 1.3-1 ($S^1$ は $\mathbb{R}^2 \setminus \{0\}$ の変形レトラクト：$r(x) = x/\|x\|$ がレトラクション；$H(x,t) = x/\|x\|^t$ が変形ホモトピー（$t=0$ で $\mathrm{id}$、$t=1$ で $r$）；$S^1 \simeq \mathbb{R}^2\setminus\{0\}$)
 
-- **2. 幾何構造の不変性**
-  - Remark (内在的な量と外在的な量：許容変換に対して不変な量を内在的（intrinsic）という；第一基本形式（計量）は内在的；一方、法ベクトルの向きは許容変換の中でも向き逆転変換で符号が変わる；第二基本形式は外在的な量（埋め込みに依存）；ガウス曲率が内在的量であることが「驚異の定理」の本質)
-
----
-
-## Chapter 3: 第一基本形式
-**テーマ:** 曲面上の長さや面積を測る計量
-
-### §3.1 第一基本形式の定義
-**内容:** 接ベクトルの内積による 2 次形式（リーマン計量の原型）
-
-- **1. 第一基本形式の定義と係数**
-  - Definition 3.1-1 (第一基本形式：正則曲面 $S$ のパラメータ表示 $\mathbf{x}(u,v)$ に対して第一基本形式 $I = E\,du^2 + 2F\,du\,dv + G\,dv^2$ を係数
-    $E = \mathbf{x}_u \cdot \mathbf{x}_u$、$F = \mathbf{x}_u \cdot \mathbf{x}_v$、$G = \mathbf{x}_v \cdot \mathbf{x}_v$
-    で定義する；接ベクトル $d\mathbf{x} = \mathbf{x}_u\,du + \mathbf{x}_v\,dv$ の二乗ノルム $|d\mathbf{x}|^2 = I$)
-  - Example 3.1-1 (平面の第一基本形式：$\mathbf{x}(u,v) = (u, v, 0)$；$E = G = 1$、$F = 0$；$I = du^2 + dv^2$；ユークリッド計量の特殊例)
-  - Example 3.1-2 (球面の第一基本形式：$\mathbf{x}(u,v) = (\sin u\cos v, \sin u\sin v, \cos u)$；$E = 1$、$F = 0$、$G = \sin^2 u$；$I = du^2 + \sin^2 u\,dv^2$；$u = $ 一定の緯線は長さ $2\pi\sin u$ の円)
-
-- **2. 第一基本形式のパラメータ不変性**
-  - Proposition 3.1-1 (第一基本形式はパラメータ変換で不変：許容変換 $(u,v) = \varphi(\bar{u},\bar{v})$ のもとで $E\,du^2+2F\,du\,dv+G\,dv^2 = \bar{E}\,d\bar{u}^2+2\bar{F}\,d\bar{u}\,d\bar{v}+\bar{G}\,d\bar{v}^2$（同じ 2 次形式の異なる座標表示）)
-  - Proof (連鎖律 $\mathbf{x}_u\,du + \mathbf{x}_v\,dv = \bar{\mathbf{x}}_{\bar{u}}\,d\bar{u} + \bar{\mathbf{x}}_{\bar{v}}\,d\bar{v}$ を内積すると左辺と右辺が同じ値になる；両辺を展開して $I$ の不変性が確認できる)
-  - Example 3.1-3 (円柱の第一基本形式：$\mathbf{x}(u,v) = (\cos u, \sin u, v)$；$E = 1$、$F = 0$、$G = 1$；$I = du^2 + dv^2$；円柱は平面と同じ第一基本形式をもつ（「展開」可能で等長）)
-
-### §3.2 弧長と面積の計算
-**内容:** 第一基本形式を用いた曲線長と面積の公式
-
-- **1. 弧長の公式**
-  - Theorem 3.2-1 (弧長の公式：曲面 $S$ 上の曲線 $\alpha(t) = \mathbf{x}(u(t), v(t))$（$t \in [a, b]$）の弧長は $L = \int_a^b |\alpha'(t)|\,dt = \int_a^b \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2}\,dt$)
-  - Proof ($\alpha'(t) = \mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}$；$|\alpha'|^2 = (\mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v})\cdot(\mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v}) = E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2$；これを積分する)
-  - Example 3.2-1 (球面上の緯線の長さ：$u = u_0$（定数）、$v : 0 \to 2\pi$ の曲線；$\dot{u} = 0$、$\dot{v} = 1$；$L = \int_0^{2\pi}\sqrt{G}\,dv = \int_0^{2\pi}\sin u_0\,dv = 2\pi\sin u_0$；赤道（$u_0 = \pi/2$）で $L = 2\pi$（単位球）を確認)
-
-- **2. 面積の公式**
-  - Theorem 3.2-2 (面積の公式：パラメータ領域 $D \subset \mathbb{R}^2$ に対応する曲面の面積 $A = \iint_D |\mathbf{x}_u \times \mathbf{x}_v|\,du\,dv = \iint_D \sqrt{EG - F^2}\,du\,dv$)
-  - Proof ($|\mathbf{x}_u \times \mathbf{x}_v|^2 = |\mathbf{x}_u|^2|\mathbf{x}_v|^2 - (\mathbf{x}_u\cdot\mathbf{x}_v)^2 = EG - F^2$（ラグランジュの恒等式）；これが面積素元を与える)
-  - Example 3.2-2 (球面の面積：$D = (0,\pi)\times(0,2\pi)$、$\sqrt{EG-F^2} = \sin u$；$A = \int_0^{2\pi}\int_0^\pi \sin u\,du\,dv = 2\pi \cdot 2 = 4\pi$（単位球）を確認)
-
-### §3.3 等長写像と内的幾何
-**内容:** 第一基本形式を保存する等長写像と内的幾何の概念
-
-- **1. 等長写像の定義**
-  - Definition 3.3-1 (等長写像：曲面 $S_1$ から曲面 $S_2$ への微分同相写像 $\phi : S_1 \to S_2$ が等長写像（isometry）であるとは、任意の点 $p \in S_1$ と接ベクトル $v, w \in T_p S_1$ に対して $\langle v, w \rangle_p = \langle d\phi_p(v), d\phi_p(w) \rangle_{\phi(p)}$ が成立すること；第一基本形式を保存する写像)
-  - Example 3.3-1 (円柱と平面の等長写像：円柱 $(\cos u, \sin u, v)$ を展開する写像 $(u, v) \mapsto (u, v, 0)$；$E = G = 1$、$F = 0$ が両曲面で一致；長さと面積が保存される；曲率は保存されない（円柱のガウス曲率 $K = 0$、平面も $K = 0$ で一致するのは偶然ではなく「驚異の定理」の帰結）)
-
-- **2. 内的幾何と外的幾何**
-  - Definition 3.3-2 (内的幾何：曲面の性質のうち等長写像で保存されるものを内的（内在的）性質という；弧長・面積・角度・ガウス曲率（驚異の定理）は内的性質；第二基本形式・平均曲率・法ベクトルの向きは外的性質（空間への埋め込みに依存）)
-  - Proposition 3.3-1 (等長写像は弧長・面積・角度を保存する：第一基本形式が等しければ弧長公式（Theorem 3.2-1）・面積公式（Theorem 3.2-2）・内積から定まる角度が一致する)
-  - Proof (弧長：$\sqrt{E\dot{u}^2+2F\dot{u}\dot{v}+G\dot{v}^2}$ が等長写像で不変；面積：$\sqrt{EG-F^2}$ が不変；角度：$\cos\theta = I(\mathbf{u},\mathbf{v})/(||\mathbf{u}|||\mathbf{v}||)$ が不変)
-  - Example 3.3-2 (地図投影の内的幾何：地球（球面）と平面は等長でない（一方はガウス曲率 $1/r^2$、他方は $0$）；面積保存・角度保存を両立する地図投影は存在しない；これはガウスの驚異の定理の応用)
-  - Remark (リーマン幾何への接続：内的幾何の研究は「空間に埋め込まれた曲面」から「抽象的なリーマン多様体」への一般化へと発展する；多様体論（4-5）ではリーマン計量が第一基本形式の抽象化として定義される)
+- **2. 変形レトラクトの応用**
+  - Example 1.3-2 ($\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}$：$r(x) = x/\|x\|$ が $S^{n-1}$ へのレトラクション；直線ホモトピー $H(x,t) = (1-t)x + t \cdot x/\|x\|$ が変形を与える；$t=0$ で $\mathrm{id}$、$t=1$ で $r$；$x/\|x\|^{1-t} \cdot \|x\|^{-t}$ の形で連続性を確認)
+  - Remark (変形レトラクトの有用性：複雑な空間の基本群を計算するとき、変形レトラクトに帰着すると計算が大幅に簡単になる；$CW$ 複体の理論（§4.3）ではこの手法が系統的に使われる)
 
 ---
 
-## Chapter 4: 第二基本形式と曲率
-**テーマ:** 曲面の空間内での曲がり具合
+## Chapter 2: 基本群
+**テーマ:** ループのホモトピー類と群構造
 
-### §4.1 第二基本形式の定義
-**内容:** 法方向への曲がり具合を測る 2 次形式の定義
+### §2.1 道とループ
+**内容:** 道（パス）の演算とループの定義
 
-- **1. 第二基本形式の係数**
-  - Definition 4.1-1 (第二基本形式：正則曲面 $\mathbf{x}(u,v)$ の点 $p$ での第二基本形式 $II = e\,du^2 + 2f\,du\,dv + g\,dv^2$ を係数
-    $e = \mathbf{x}_{uu} \cdot \mathbf{N}$、$f = \mathbf{x}_{uv} \cdot \mathbf{N}$、$g = \mathbf{x}_{vv} \cdot \mathbf{N}$
-    で定義する；ここで $\mathbf{N}$ は単位法ベクトル)
-  - Proposition 4.1-1 ($e = -\mathbf{x}_u \cdot \mathbf{N}_u$：$\mathbf{x}_u \cdot \mathbf{N} = 0$ を $u$ で微分すると $\mathbf{x}_{uu}\cdot\mathbf{N} + \mathbf{x}_u\cdot\mathbf{N}_u = 0$；よって $e = -\mathbf{x}_u\cdot\mathbf{N}_u$（同様に $f = -\mathbf{x}_u\cdot\mathbf{N}_v = -\mathbf{x}_v\cdot\mathbf{N}_u$、$g = -\mathbf{x}_v\cdot\mathbf{N}_v$）)
-  - Proof ($\mathbf{x}_u\cdot\mathbf{N} \equiv 0$ を $u$ 微分：$\mathbf{x}_{uu}\cdot\mathbf{N} + \mathbf{x}_u\cdot\mathbf{N}_u = 0$；整理すると $e = \mathbf{x}_{uu}\cdot\mathbf{N} = -\mathbf{x}_u\cdot\mathbf{N}_u$)
-  - Example 4.1-1 (球面の第二基本形式：$\mathbf{N} = -\mathbf{x}$ なので $\mathbf{N}_u = -\mathbf{x}_u$、$\mathbf{N}_v = -\mathbf{x}_v$；$e = -\mathbf{x}_u\cdot\mathbf{N}_u = |\mathbf{x}_u|^2 = E = 1$；$f = 0$；$g = \sin^2 u$；$II = I$（単位球面では第一と第二基本形式が一致）)
+- **1. 道の定義と結合**
+  - Definition 2.1-1 (道：位相空間 $X$ における道（パス）とは連続写像 $\gamma : [0,1] \to X$；$\gamma(0)$ を始点、$\gamma(1)$ を終点という)
+  - Definition 2.1-2 (道の結合：始点・終点が一致する道 $\alpha$（$\alpha(1) = \beta(0)$）と $\beta$ の結合 $\alpha * \beta : [0,1] \to X$ を $(\alpha * \beta)(t) = \alpha(2t)$（$t \leq 1/2$）、$(\alpha * \beta)(t) = \beta(2t-1)$（$t \geq 1/2$）で定める)
+  - Proposition 2.1-1 (道の結合の連続性：$\alpha, \beta$ が連続ならば $\alpha * \beta$ も連続)
+  - Proof (貼り合わせ補題：$[0, 1/2]$ と $[1/2, 1]$ は閉集合で覆いをなし、各閉集合上で連続な写像が $1/2$ で一致するから全体で連続)
+  - Example 2.1-1 ($S^1$ 上の道：$\gamma(t) = e^{2\pi i t}$（$t \in [0,1]$）は $1$ を始点・終点とする反時計回りのループ；$\gamma_0(t) = 1$（定値道）と $\gamma$ の結合 $\gamma_0 * \gamma = \gamma$ とはならない（定値道を前置すると速さが変わる）が、後でホモトピーを込めた演算では単位元になる)
 
-- **2. 第二基本形式の幾何的意味**
-  - Proposition 4.1-2 (法曲率との関係：曲面 $S$ 上の曲線 $\alpha(t)$ の加速度の法成分 $\alpha'' \cdot \mathbf{N} = II(\dot{u}, \dot{v})$（$\dot{\mathbf{x}} = \mathbf{x}_u\dot{u}+\mathbf{x}_v\dot{v}$）；第二基本形式は曲線が法方向にどれだけ曲がるかを計る)
-  - Proof ($\alpha'' = \mathbf{x}_{uu}\dot{u}^2 + 2\mathbf{x}_{uv}\dot{u}\dot{v} + \mathbf{x}_{vv}\dot{v}^2 + \mathbf{x}_u\ddot{u} + \mathbf{x}_v\ddot{v}$；$\mathbf{x}_u\cdot\mathbf{N} = \mathbf{x}_v\cdot\mathbf{N} = 0$ より $\alpha''\cdot\mathbf{N} = e\dot{u}^2 + 2f\dot{u}\dot{v} + g\dot{v}^2 = II(\dot{u},\dot{v})$)
+- **2. ループと基点**
+  - Definition 2.1-3 (ループ：道 $\gamma : [0,1] \to X$ で始点と終点が一致する（$\gamma(0) = \gamma(1) = x_0$）もの；$x_0$ を基点という)
+  - Definition 2.1-4 (逆道：道 $\gamma$ の逆道 $\bar{\gamma}$ を $\bar{\gamma}(t) = \gamma(1-t)$ で定める；$\gamma$ の終点から始点への道)
+  - Example 2.1-2 ($\mathbb{R}^2$ でのループ：$\gamma(t) = (\cos 2\pi t, \sin 2\pi t)$（基点 $(1,0)$ の反時計回り単位円）；$\bar{\gamma}(t) = (\cos 2\pi(1-t), \sin 2\pi(1-t))$ は時計回りのループ；$\gamma * \bar{\gamma}$ は基点 $(1,0)$ を離れてすぐ戻る道で、直感的には「行って帰る」経路)
 
-### §4.2 形状作用素と主曲率
-**内容:** 形状作用素（ワインガルテン写像）の固有値としての主曲率
+### §2.2 基本群の定義
+**内容:** ループのホモトピー類がなす群構造
 
-- **1. 形状作用素の定義**
-  - Definition 4.2-1 (形状作用素（ワインガルテン写像）：$-d\mathbf{N}_p : T_p S \to T_p S$；$\mathbf{N}$ の微分の符号を反転した写像；$\mathbf{x}_u, \mathbf{x}_v$ 上での作用は $-\mathbf{N}_u, -\mathbf{N}_v$ の接成分)
-  - Proposition 4.2-1 (形状作用素は自己共役：$\langle -d\mathbf{N}(v), w \rangle = \langle v, -d\mathbf{N}(w) \rangle$（すべての $v, w \in T_p S$）；これは $\mathbf{x}_{uv} = \mathbf{x}_{vu}$ に由来する $II$ の対称性から従う)
-  - Proof ($\langle -d\mathbf{N}(\mathbf{x}_u), \mathbf{x}_v\rangle = -\mathbf{N}_u\cdot\mathbf{x}_v = f$；$\langle \mathbf{x}_u, -d\mathbf{N}(\mathbf{x}_v)\rangle = -\mathbf{x}_u\cdot\mathbf{N}_v = f$；両辺が等しい)
-  - Example 4.2-1 (球面の形状作用素：$-d\mathbf{N}(\mathbf{x}_u) = \mathbf{x}_u$、$-d\mathbf{N}(\mathbf{x}_v) = \mathbf{x}_v$；形状作用素は恒等写像（$\times 1$）；すべての方向で等しく曲がる（臍点）)
+- **1. 基点を固定したホモトピー**
+  - Definition 2.2-1 (基点付きホモトピー（道ホモトピー）：同じ始点 $x_0$、終点 $x_1$ をもつ 2 つの道 $\alpha, \beta$ が道ホモトピック（$\alpha \simeq_p \beta$）であるとは、連続写像 $H : [0,1]^2 \to X$ で $H(t,0) = \alpha(t)$、$H(t,1) = \beta(t)$、$H(0,s) = x_0$、$H(1,s) = x_1$（すべての $s$）となるものが存在すること)
+  - Proposition 2.2-1 (道ホモトピーは同値関係：反射律・対称律・推移律が成立する)
+  - Proof (推移律：$\alpha \simeq_p \beta$（$H_1$）と $\beta \simeq_p \gamma$（$H_2$）から $H(t,s) = H_1(t,2s)$（$s \leq 1/2$）、$H(t,s) = H_2(t,2s-1)$（$s \geq 1/2$）を構成；端点固定条件は $H_1$、$H_2$ の条件から継承)
+  - Example 2.2-1 (道ホモトピーの具体例：$\mathbb{R}^2$ 上で同じ端点をもつ 2 つの道はすべて道ホモトピック；$H(t,s) = (1-s)\alpha(t) + s\beta(t)$（直線ホモトピー）が連続で端点を固定する)
 
-- **2. 主曲率と主方向**
-  - Definition 4.2-2 (主曲率と主方向：形状作用素 $-d\mathbf{N}_p$ の固有値 $\kappa_1 \leq \kappa_2$ を主曲率、対応する固有ベクトル方向を主方向という；自己共役性から実固有値をもち、固有ベクトルは直交する)
-  - Theorem 4.2-1 (主曲率の計算：主曲率は方程式 $\det(II - \kappa \cdot I) = 0$、すなわち $\det\begin{pmatrix}e-\kappa E&f-\kappa F\\f-\kappa F&g-\kappa G\end{pmatrix} = 0$ の根；$\kappa_1 + \kappa_2 = (eG - 2fF + gE)/(EG-F^2)$、$\kappa_1\kappa_2 = (eg-f^2)/(EG-F^2)$)
-  - Proof (形状作用素の行列を $\{x_u, x_v\}$ 基底で表すと $\begin{pmatrix}E&F\\F&G\end{pmatrix}^{-1}\begin{pmatrix}e&f\\f&g\end{pmatrix}$；固有方程式の係数が trace と det として求まる)
-  - Example 4.2-2 (円柱の主曲率：$\mathbf{x}(u,v) = (\cos u, \sin u, v)$；$E=1, F=0, G=1$；$e=1, f=0, g=0$；主曲率 $\kappa_1 = 1$（周方向）、$\kappa_2 = 0$（軸方向）)
+- **2. 基本群の定義と群構造**
+  - Definition 2.2-2 (基本群：位相空間 $X$ の基点 $x_0$ での基本群 $\pi_1(X, x_0)$ とは、$x_0$ を基点とするループの道ホモトピー類全体；乗法を $[\alpha][\beta] = [\alpha * \beta]$ で定める)
+  - Theorem 2.2-1 ($\pi_1(X, x_0)$ は群：乗法の well-definedness・結合律・単位元 $[c_{x_0}]$（定値ループ）・逆元 $[\bar{\alpha}]$ の存在が成立する)
+  - Proof (well-definedness：$\alpha \simeq_p \alpha'$ かつ $\beta \simeq_p \beta'$ ならば $\alpha*\beta \simeq_p \alpha'*\beta'$（ホモトピーを「横に並べる」）；結合律：$(\alpha*\beta)*\gamma$ と $\alpha*(\beta*\gamma)$ は速さが異なるが端点を固定したホモトピーで繋がる（区間を線形に再パラメータ化）；逆元：$\alpha * \bar{\alpha} \simeq_p c_{x_0}$ を $H(t,s) = \alpha((1-s)\min(2t,1)+ s\cdot 0)$ の形で構成する）
+  - Example 2.2-2 ($\mathbb{R}^n$ の基本群：$\pi_1(\mathbb{R}^n, 0) = \{e\}$（自明群）；任意のループは直線ホモトピーで定値ループに縮められる；$\mathbb{R}^n$ の可縮性を反映)
 
-### §4.3 ガウス曲率と平均曲率
-**内容:** 主曲率から定まるガウス曲率と平均曲率、極小曲面の概念
+### §2.3 基点の変更
+**内容:** 基点による同型性と単連結空間の定義
 
-- **1. ガウス曲率と平均曲率**
-  - Definition 4.3-1 (ガウス曲率と平均曲率：主曲率 $\kappa_1, \kappa_2$ から
-    ガウス曲率 $K = \kappa_1\kappa_2 = (eg-f^2)/(EG-F^2)$、
-    平均曲率 $H = (\kappa_1+\kappa_2)/2 = (eG-2fF+gE)/(2(EG-F^2))$
-    と定義する)
-  - Example 4.3-1 (各曲面の曲率：球面 $S^2(r)$：$\kappa_1 = \kappa_2 = 1/r$、$K = 1/r^2 > 0$、$H = 1/r$；平面：$K = H = 0$；円柱（半径 $r$）：$\kappa_1 = 1/r, \kappa_2 = 0$、$K = 0$、$H = 1/(2r)$；鞍点型曲面（双曲放物面）：$\kappa_1 > 0 > \kappa_2$、$K < 0$)
-  - Remark ($K$ の符号と曲面の形状：$K > 0$ は楕円型（球面的）；$K = 0$ は放物型（円柱・平面的）；$K < 0$ は双曲型（鞍点的）；ガウス曲率の符号が曲面の局所的形状を特徴づける)
+- **1. 基点の変更による同型**
+  - Theorem 2.3-1 (基点変更の同型：弧状連結な位相空間 $X$ の 2 つの基点 $x_0, x_1$ を結ぶ道 $\gamma$ に対して $\phi_\gamma : \pi_1(X, x_0) \to \pi_1(X, x_1)$、$\phi_\gamma([\alpha]) = [\bar{\gamma} * \alpha * \gamma]$ は群同型；よって弧状連結空間の基本群は基点のとり方によらず同型)
+  - Proof ($\phi_\gamma$ が群準同型：$\phi_\gamma([\alpha][\beta]) = [\bar\gamma*\alpha*\gamma*\bar\gamma*\beta*\gamma] = \phi_\gamma([\alpha])\phi_\gamma([\beta])$（$\gamma*\bar\gamma \simeq_p c_{x_1}$ を挿入）；逆写像は $\phi_{\bar\gamma}$)
+  - Example 2.3-1 ($\pi_1(S^1, 1) \cong \pi_1(S^1, -1)$：$S^1$ の基点を $1$ から $-1$ に変えても基本群の同型類は変わらない；弧状連結性から任意の 2 点を結ぶ道が存在)
 
-- **2. 極小曲面**
-  - Definition 4.3-2 (極小曲面：平均曲率 $H = 0$ の曲面を極小曲面という；極小曲面はシャボン膜の形状（境界固定の面積最小化問題の解）として物理的に現れる)
-  - Example 4.3-2 (カテノイド：$\mathbf{x}(u,v) = (\cosh u\cos v, \cosh u\sin v, u)$；$\kappa_1 = -\kappa_2$ が成立して $H = 0$；$K = -1/\cosh^4 u < 0$；固定した 2 円周を結ぶ最小面積の曲面)
-  - Remark (極小曲面の微分方程式：$H = 0$ の条件をパラメータで書くと準線形偏微分方程式になる；複素解析（3-2）や変分法（3-6）と深く結びつき、微分幾何II（4-6）で詳しく扱う)
-
-### §4.4 法曲率とオイラーの公式
-**内容:** 主方向と法曲率を結ぶ関係式
-
-- **1. 法曲率の定義**
-  - Definition 4.4-1 (法曲率：点 $p \in S$ で単位接ベクトル $v \in T_p S$ を持つ方向の法曲率 $\kappa_n(v) = II(v,v)/I(v,v) = II(v,v)$（$v$ が単位ベクトルのとき）；曲面上でその方向に進む曲線の加速度の法成分の大きさ)
-  - Example 4.4-1 (球面の法曲率：すべての単位接ベクトル $v$ に対して $\kappa_n(v) = 1/r$（一定）；形状作用素が恒等写像の $1/r$ 倍なので任意方向の法曲率が等しい（臍点）)
-
-- **2. オイラーの公式**
-  - Theorem 4.4-1 (オイラーの公式：主方向 $e_1, e_2$ から角度 $\theta$ の方向 $v = \cos\theta\,e_1 + \sin\theta\,e_2$ の法曲率は $\kappa_n(\theta) = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$)
-  - Proof ($II(v,v) = \kappa_1\cos^2\theta\,I(e_1,e_1) + \kappa_2\sin^2\theta\,I(e_2,e_2) + \text{クロス項}$；主方向の直交性から $I(e_1,e_2) = 0$、$II(e_1,e_2) = 0$ でクロス項が消える；$I(e_1,e_1) = I(e_2,e_2) = 1$ より $\kappa_1\cos^2\theta + \kappa_2\sin^2\theta$)
-  - Example 4.4-2 (オイラーの公式の応用：円柱（$\kappa_1 = 1/r, \kappa_2 = 0$）上の螺旋方向（$\theta = \pi/4$）の法曲率：$\kappa_n = (1/r)\cos^2(\pi/4) + 0 = 1/(2r)$；これを第二基本形式から直接計算して一致を確認)
-  - Remark (主曲率は法曲率の最大値・最小値：$\kappa_n(\theta) = \kappa_1\cos^2\theta + \kappa_2\sin^2\theta$ はオイラーの公式で与えられ、$\theta = 0$ で $\kappa_1$（最小値または最大値）、$\theta = \pi/2$ で $\kappa_2$ をとる；したがって主曲率は法曲率の極値)
+- **2. 単連結空間**
+  - Definition 2.3-1 (単連結空間：弧状連結かつ $\pi_1(X, x_0) = \{e\}$ となる位相空間を単連結空間という；すべての基点でのループが定値ループにホモトピックである)
+  - Example 2.3-2 ($\mathbb{R}^n$、$D^n$、$S^n$（$n \geq 2$）は単連結：$\mathbb{R}^n$ と $D^n$ の単連結性は可縮性から；$S^2$ の単連結性は任意のループが北極点を避けて動かせることから（正式な証明は後の章）；$S^1$ は単連結でない（$\pi_1(S^1) \cong \mathbb{Z}$）)
+  - Remark (単連結性と「穴」：直感的に、単連結空間には「1 次元の穴」がない；$\mathbb{R}^2 \setminus \{0\}$ は穴があり $\pi_1 \cong \mathbb{Z}$；$\mathbb{R}^3 \setminus \{0\} \simeq S^2$ は穴がなく単連結だが「2 次元の穴」がある（高次ホモトピー群で検出）)
 
 ---
 
-## Chapter 5: ガウスの驚異の定理
-**テーマ:** ガウス曲率の内的不変性
+## Chapter 3: 円周の基本群と応用
+**テーマ:** 最初の計算例と重要な応用
 
-### §5.1 クリストッフェル記号
-**内容:** 第一基本形式から定まる接続係数の定義
+### §3.1 円周の基本群
+**内容:** 被覆空間を用いた円周の基本群の計算
 
-- **1. クリストッフェル記号の定義**
-  - Definition 5.1-1 (クリストッフェル記号：$\mathbf{x}_{uu}, \mathbf{x}_{uv}, \mathbf{x}_{vv}$ を接成分と法成分に分解したとき $\mathbf{x}_{uu} = \Gamma^1_{11}\mathbf{x}_u + \Gamma^2_{11}\mathbf{x}_v + e\mathbf{N}$ などと書く；$\Gamma^k_{ij}$ をクリストッフェル記号（第 2 種）という；第一基本形式の係数 $E, F, G$ の偏微分で表せる)
-  - Proposition 5.1-1 (クリストッフェル記号の公式：$\Gamma^1_{11} = \frac{GE_u - 2FF_u + FE_v}{2(EG-F^2)}$ など；第一基本形式の係数とその微分のみで決まる（外的情報を使わない）)
-  - Proof ($\mathbf{x}_{uu}\cdot\mathbf{x}_u$、$\mathbf{x}_{uu}\cdot\mathbf{x}_v$ を $E, F, G$ の偏微分として計算；連立方程式 $\begin{pmatrix}E&F\\F&G\end{pmatrix}\begin{pmatrix}\Gamma^1_{11}\\\Gamma^2_{11}\end{pmatrix} = \begin{pmatrix}\mathbf{x}_{uu}\cdot\mathbf{x}_u\\\mathbf{x}_{uu}\cdot\mathbf{x}_v\end{pmatrix} = \begin{pmatrix}E_u/2\\F_u - E_v/2\end{pmatrix}$ を解く)
-  - Example 5.1-1 (球面のクリストッフェル記号：$E = 1$、$F = 0$、$G = \sin^2 u$；$\Gamma^1_{22} = -\sin u\cos u$、$\Gamma^2_{12} = \cos u/\sin u$、その他は $0$；第一基本形式の係数のみから計算)
+- **1. 被覆写像の予告と持ち上げ**
+  - Definition 3.1-1 (指数写像：$p : \mathbb{R} \to S^1$、$p(t) = e^{2\pi i t}$；これは被覆写像（詳細は Chapter 6）；$\mathbb{R}$ は $S^1$ の「展開図」に相当する)
+  - Lemma 3.1-1 (ループの持ち上げ：$\gamma : [0,1] \to S^1$ をループ（$\gamma(0) = \gamma(1) = 1$）とすると、$\tilde\gamma : [0,1] \to \mathbb{R}$ で $p \circ \tilde\gamma = \gamma$、$\tilde\gamma(0) = 0$ となるものが一意に存在する；$\tilde\gamma(1) \in \mathbb{Z}$ が巻き数（ワインディングナンバー）)
+  - Proof (連続写像の持ち上げの存在と一意性は §6.2 で厳密に示す；ここでは直感的に $\gamma$ を「巻き戻す」と $\mathbb{R}$ 上の道が定まり、一意性は $\tilde\gamma(0)$ の固定から従うことを確認)
+  - Example 3.1-1 ($\gamma_n(t) = e^{2\pi int}$（$n$ 回転ループ）の持ち上げ：$\tilde\gamma_n(t) = nt$；$\tilde\gamma_n(1) = n \in \mathbb{Z}$；巻き数が $n$ に対応)
 
-- **2. ガウス方程式の準備**
-  - Remark (クリストッフェル記号の意味：$\mathbf{x}_{ij}$ の接成分を記述する係数；曲面上の「向き」の変化率を表す；多様体論（4-5）ではリーマン接続の係数として一般化される；アインシュタインの縮約記法と相性がよい（3-11 §2.1 参照）)
+- **2. 基本群の計算**
+  - Theorem 3.1-1 ($\pi_1(S^1, 1) \cong \mathbb{Z}$：写像 $\Phi : \pi_1(S^1) \to \mathbb{Z}$、$\Phi([\gamma]) = \tilde\gamma(1)$（巻き数）は群同型)
+  - Proof (well-definedness：$\gamma \simeq_p \gamma'$ ならばホモトピーを持ち上げると $\tilde\gamma(1) = \tilde\gamma'(1)$；準同型性：$\widetilde{\gamma * \delta}(1) = \tilde\gamma(1) + \tilde\delta(1)$（$\mathbb{R}$ の加法）；単射性：$\tilde\gamma(1) = 0$ ならば持ち上げが $0$ に帰着するホモトピーが存在；全射性：各 $n \in \mathbb{Z}$ に対して $\gamma_n$ が巻き数 $n$ をもつ)
+  - Example 3.1-2 ($n$ 回転ループの基本群での積：$[\gamma_m][\gamma_n] = [\gamma_{m+n}]$；$\gamma_m * \gamma_n$ の持ち上げは $\tilde\gamma_m + \tilde\gamma_n(\cdot - 1)|_{[1/2,1]}$ で終値は $m+n$；$\mathbb{Z}$ の加法と一致)
 
-### §5.2 ガウス方程式とコダッチ方程式
-**内容:** 内的量と外的量を結びつける構造方程式
+### §3.2 代数学の基本定理
+**内容:** 基本群を用いた代数学の基本定理の証明
 
-- **1. ガウス方程式**
-  - Theorem 5.2-1 (ガウス方程式：$\mathbf{x}_{uu}, \mathbf{x}_{uv}, \mathbf{x}_{vv}$ をクリストッフェル記号と第二基本形式係数で展開した後、混合偏微分の交換可能性（$\mathbf{x}_{uuv} = \mathbf{x}_{uvu}$ 等）を用いると、第一基本形式と第二基本形式の係数の間に拘束条件が生じる；そのうち $EG - F^2$ に関する方程式が
-    $R_{1212} = eg - f^2$（$R_{1212}$ は第一基本形式の係数のみで書かれるリーマン曲率テンソルの成分）)
-  - Proof ($\mathbf{x}_{uv} = \mathbf{x}_{vu}$ を $u$ 微分したもの（$\mathbf{x}_{uvu}$）と $v$ 微分したもの（$\mathbf{x}_{uvv}$）の接成分を比較；法成分を消去すると $E, F, G, e, f, g$ の間の関係式が現れる；接成分の部分がガウス方程式)
+- **1. 証明の概略**
+  - Theorem 3.2-1 (代数学の基本定理：次数 $n \geq 1$ の複素係数多項式 $p(z)$ は $\mathbb{C}$ に少なくとも一つの根を持つ)
+  - Proof ($p$ が根をもたないと仮定；$|p(z)| > 0$（全 $z \in \mathbb{C}$）とし $f_r(t) = p(re^{2\pi it})/|p(re^{2\pi it})|$（$t \in [0,1]$）を定めると $f_r : [0,1] \to S^1$ はループ；$r = 0$ のとき $f_0 \equiv p(0)/|p(0)|$（定値）；$r \to \infty$ のとき $f_r \simeq g_r$（$g_r(t) = e^{2\pi i n t}$、$n$ 回転）；連続的に $r$ を動かすとホモトピー類が変化するが基本群 $\mathbb{Z}$ 内で $0$ から $n$ に跳ぶことは不可能—矛盾)
+  - Example 3.2-1 ($p(z) = z^2 + 1$ の根の存在：代数学の基本定理より $z = \pm i$ が存在；$|p(re^{2\pi it})|$ が $r$ で 0 にならないと仮定すると巻き数が $r=0$ で $0$、$r \to \infty$ で $2$ になるが連続変化できない)
 
-- **2. コダッチ方程式**
-  - Theorem 5.2-2 (コダッチ方程式：同じく $\mathbf{x}_{uuv} = \mathbf{x}_{uvu}$ の法成分を比較すると第二基本形式の係数 $e, f, g$ とクリストッフェル記号の間の拘束条件が得られる；$e_v - f_u = e\Gamma^1_{12} + f(\Gamma^2_{12} - \Gamma^1_{11}) - g\Gamma^2_{11}$ など)
-  - Proof (ガウス方程式と同じ手順で法成分を取り出す；詳細はガウス-ワインガルテン方程式系を整合的に解く計算)
-  - Example 5.2-1 (球面での検証：$e = 1$、$f = 0$、$g = \sin^2 u$、クリストッフェル記号を代入してコダッチ方程式が成立することを確認；第一・第二基本形式が整合的であることを具体的に検証)
+- **2. 定理の位相的意味**
+  - Remark (位相的証明の核心：$\mathbb{C}$ から $\{0\}$ を除いても $S^1$ の基本群 $\mathbb{Z}$ に「段差」があるため、多項式が定値写像（次数 $0$）から $n$ 回転写像（次数 $n$）に連続変形できない；この論法はレトラクションの非存在定理（§3.3）と本質的に同じ)
 
-### §5.3 驚異の定理の証明
-**内容:** ガウス曲率が第一基本形式のみに依存する内的量であることの証明
+### §3.3 ブラウワーの不動点定理
+**内容:** レトラクションの非存在から導かれる不動点定理
 
-- **1. ガウスの驚異の定理**
-  - Theorem 5.3-1 (ガウスの驚異の定理（Theorema Egregium）：ガウス曲率 $K = (eg-f^2)/(EG-F^2)$ は第一基本形式の係数 $E, F, G$ とその偏微分のみによって表せる；$K$ は内的不変量であり、等長写像で保存される)
-  - Proof (§5.2 Theorem 5.2-1 のガウス方程式より $eg - f^2 = R_{1212}$（リーマン曲率テンソルの成分）；$R_{1212}$ は $E, F, G$ とその 1 次・2 次偏微分のみから決まる（クリストッフェル記号を介して）；よって $K = R_{1212}/(EG-F^2)$ が内的量として確定する)
-  - Example 5.3-1 (球面と平面の非等長性の再確認：球面 $K = 1/r^2 \neq 0$、平面 $K = 0$；驚異の定理より等長写像では $K$ が保存されるから、球面と平面は等長でない；地球を平面地図に「歪みなく」写せない理由の数学的根拠)
+- **1. 鍵となる補題**
+  - Lemma 3.3-1 ($D^2$ から $S^1$ へのレトラクションは存在しない：連続写像 $r : D^2 \to S^1$ で $r|_{S^1} = \mathrm{id}_{S^1}$ となるものは存在しない)
+  - Proof ($r$ が存在するとする；包含写像 $\iota : S^1 \hookrightarrow D^2$ と $r$ の合成 $r \circ \iota = \mathrm{id}_{S^1}$ より基本群の準同型 $r_* \circ \iota_* = \mathrm{id}$；$\iota_* : \pi_1(S^1) \to \pi_1(D^2)$ は $\mathbb{Z} \to \{e\}$（$D^2$ は可縮）で零写像；$r_* \circ \iota_* = 0 \neq \mathrm{id}_\mathbb{Z}$—矛盾)
 
-- **2. 驚異の定理の意義**
-  - Remark (定理の歴史的意義：ガウスは 1827 年にこの定理を発見し、曲面論が空間への埋め込みとは独立な内的幾何をもつことを示した；これが「曲面の内的幾何学」の出発点であり、リーマン幾何学（多様体論 4-5）の原点；球面の曲率が正で、双曲平面の曲率が負であることが非ユークリッド幾何の区別と対応する)
-  - Example 5.3-2 (等長変換で変わらない量と変わる量の比較：等長写像で変わらないもの—弧長・面積・角度・ガウス曲率；等長写像で変わるもの—平均曲率・法ベクトルの向き・第二基本形式係数；円柱（$K=0$）と平面（$K=0$）は等長だが、中心軸のある周方向の平均曲率が違う)
+- **2. ブラウワーの不動点定理**
+  - Theorem 3.3-1 (ブラウワーの不動点定理（2 次元）：連続写像 $f : D^2 \to D^2$ は少なくとも一つの不動点（$f(x) = x$）を持つ)
+  - Proof ($f$ が不動点をもたないとする；各 $x \in D^2$ に対して $f(x) \neq x$ だから $f(x)$ から $x$ へ向かう半直線と $S^1$ の交点 $r(x)$ を定める；$r : D^2 \to S^1$ は連続レトラクションになる（$x \in S^1$ のとき $r(x) = x$）—Lemma 3.3-1 に矛盾)
+  - Example 3.3-1 (ブラウワーの定理の具体例：コーヒーをかき混ぜた後、液面のどこかは元の位置に戻っている（$D^2 \to D^2$ の連続写像として解釈）；地図をその地図の上に置くと必ず重なる点がある（縮小写像として解釈）)
+  - Remark ($n$ 次元への拡張：$D^n \to D^n$ の連続写像に不動点が存在することは $n$ 次元ホモロジーを用いた証明で示せる（代数的トポロジー 4-8）；2 次元は基本群だけで証明できる特殊性がある)
 
----
+### §3.4 ボルスク・ウラムの定理
+**内容:** 球面からユークリッド空間への連続写像に関する定理
 
-## Chapter 6: 測地線
-**テーマ:** 曲面上で最も真っ直ぐな曲線
+- **1. ボルスク・ウラムの定理**
+  - Theorem 3.4-1 (ボルスク・ウラムの定理（2 次元）：連続写像 $f : S^2 \to \mathbb{R}^2$ に対して $f(x) = f(-x)$ となる点 $x \in S^2$ が存在する；すなわち対蹠点に同じ値をとる点が存在する)
+  - Proof ($f(x) \neq f(-x)$ とすると $g(x) = (f(x)-f(-x))/\|f(x)-f(-x)\|$ が $S^2 \to S^1$ の連続写像で $g(-x) = -g(x)$；$S^2$ の赤道 $S^1$ に制限すると $g|_{S^1} : S^1 \to S^1$ は奇写像（$g(-x) = -g(x)$）；奇写像の次数は奇数だから $\neq 0$；一方 $g|_{S^1}$ は $D^2$（北半球）上の写像の境界への制限で $\pi_1$ の議論から次数 $0$—矛盾)
+  - Example 3.4-1 (気象への応用：地球上には常に気温と気圧が対蹠点と等しい点が存在する（地球を $S^2$、気温・気圧の対 $\mathbb{R}^2$ として定理を適用）；これはボルスク・ウラムの直接の応用)
 
-### §6.1 測地線の定義と方程式
-**内容:** 曲面上で長さを局所最小化する曲線とその微分方程式
-
-- **1. 測地線の定義**
-  - Definition 6.1-1 (測地線：正則曲面 $S$ 上の曲線 $\alpha(s)$（弧長パラメータ）が測地線であるとは、$\alpha''(s)$ が至るところ $S$ の法方向（$\mathbf{N}$ 方向）を向くこと；同値に、接成分（測地曲率）が $0$：$\nabla_T T = 0$（$T = \alpha'$ の共変微分が $0$）)
-  - Definition 6.1-2 (測地方程式：弧長パラメータ付き曲線 $\alpha = \mathbf{x}(u(s), v(s))$ が測地線であるための必要十分条件は
-    $\ddot{u} + \Gamma^1_{11}\dot{u}^2 + 2\Gamma^1_{12}\dot{u}\dot{v} + \Gamma^1_{22}\dot{v}^2 = 0$
-    $\ddot{v} + \Gamma^2_{11}\dot{u}^2 + 2\Gamma^2_{12}\dot{u}\dot{v} + \Gamma^2_{22}\dot{v}^2 = 0$
-    という連立常微分方程式系（測地方程式）)
-  - Proposition 6.1-1 (測地線の存在と一意性：点 $p \in S$ と接ベクトル $v \in T_p S$ を初期条件とする測地線が十分小さい区間で一意に存在する；常微分方程式の解の存在・一意性定理（2-6）を適用)
-  - Proof (測地方程式は $(\dot{u}, \dot{v}, \ddot{u}, \ddot{v})$ の 1 階常微分方程式系に書き換えられ、係数（クリストッフェル記号）が滑らかなので解の存在と一意性が保証される)
-
-- **2. 測地線の局所最短性**
-  - Proposition 6.1-2 (局所最短性：十分近い 2 点を結ぶ最短曲線は測地線；逆に十分短い測地弧は長さを局所的に最小化する；大域的には最短でない測地線も存在する（球面の大円の短弧と長弧）)
-  - Proof (変分法による証明のスケッチ：弧長汎関数 $L[\gamma] = \int_a^b |\dot\gamma|\,ds$ の第一変分を計算して $0$ とおくと測地方程式が得られる；局所最小性は第二変分の正値性から確認できる)
-  - Example 6.1-1 (平面の測地線：$\Gamma^k_{ij} = 0$ のとき測地方程式は $\ddot{u} = \ddot{v} = 0$；解は $u = as + b$、$v = cs + d$（直線）；平面の測地線は直線)
-
-### §6.2 測地線の例
-**内容:** 球面上の大円や回転面におけるクレローの関係式
-
-- **1. 球面上の大円**
-  - Example 6.2-1 (球面 $S^2(r)$ の測地線は大円：球面の測地方程式を $E=1, F=0, G=\sin^2 u$、クリストッフェル記号 $\Gamma^1_{22} = -\sin u\cos u$、$\Gamma^2_{12} = \cot u$ などで書き下す；赤道 $u = \pi/2$（$v$ を弧長パラメータ）が測地線であることを方程式に代入して確認；任意の大円が測地線であることを回転対称性と組み合わせて示す)
-  - Example 6.2-2 (球面の 2 点間の測地距離：球面上の 2 点 $P, Q$ の測地距離は大円弧の長さ $r\cdot\angle POQ$（$O$ は球心）；経度・緯度から球面距離を計算；東京（$35.7°$N、$139.7°$E）とニューヨーク（$40.7°$N、$74.0°$W）の大圏距離の公式適用)
-
-- **2. 回転面のクレローの関係式**
-  - Theorem 6.2-1 (クレローの関係式：回転面 $\mathbf{x}(u,v) = (f(u)\cos v, f(u)\sin v, g(u))$（$f(u) > 0$）上の測地線において、$f(u)\cos\psi$（$\psi$ は測地線と緯線のなす角）は定数；$f(u)\cos\psi = c$（クレローの定数）)
-  - Proof (回転面の第一基本形式 $I = (f'^2+g'^2)du^2 + f^2 dv^2$；$v$ 方向の対称性からエネルギー保存則に対応する第一積分 $f^2\dot{v} = $ 定数が成立；これを $\cos\psi = f\dot{v}/|\dot{\mathbf{x}}|$ の式に代入するとクレローの定数 $c = f\cos\psi$ が得られる)
-  - Example 6.2-3 (球面のクレローの関係式：$f(u) = \sin u$；クレローの定数 $c = \sin u\cos\psi$；赤道（$u=\pi/2$）上で $\psi = 0$（緯線方向）ならば $c = 1$；緯線が測地線でないこと（$c < 1$）と赤道だけが測地線（$c = 1$）であることが確認できる)
-
-### §6.3 測地的完備性の概念
-**内容:** 測地線の延長可能性とホップ＝リノウの定理の概説
-
-- **1. 測地的完備性**
-  - Definition 6.3-1 (測地的完備性：正則曲面 $S$ が測地的完備であるとは、任意の点 $p$ と任意の接ベクトル $v$ に対する測地線が $\mathbb{R}$ 全体で定義されること；境界や「端」がなく無限に延長できる)
-  - Example 6.3-1 (完備な曲面と不完備な曲面：$\mathbb{R}^2$（平面）は測地的完備；$S^2$（球面）は測地的完備；$\mathbb{R}^2 \setminus \{0\}$（原点を除いた平面）は不完備—原点へ向かう測地線（直線）が原点で止まって延長できない；開円板 $D^2$ も不完備)
-
-- **2. ホップ＝リノウの定理**
-  - Theorem 6.3-1 (ホップ＝リノウの定理（概説）：連結な正則曲面 $S$ に対して次の条件は同値：(i) $S$ は測地的完備；(ii) $S$ は距離空間として完備（コーシー列が収束）；(iii) $S$ の任意の 2 点はある測地線で結ばれる；(iv) ある点 $p$ からの指数写像が $T_p S$ 全体で定義される)
-  - Proof (条件の同値性の証明は多様体論（4-5）で厳密に扱う；ここでは直感的に、「端がない」「距離完備」「任意の 2 点間に測地線が存在」が等価であることを概観する)
-  - Example 6.3-2 (完備性と大域的な測地線：$S^2$ は完備で任意の 2 点は大円弧で結ばれる（定理 (iii)）；1 点を除いた球面 $S^2\setminus\{N\}$ は不完備で、北極に向かう大円弧が延長できない；条件 (ii) の観点から、距離が収束しながら極限点が存在しない例として確認)
+- **2. ハム・サンドイッチ定理（応用）**
+  - Theorem 3.4-2 (ハム・サンドイッチ定理：$\mathbb{R}^n$ の有界な $n$ 個の可測集合は、一枚の超平面で同時に二等分できる；$n=2$ のとき二切れのパンはまとめて一刀両断できる)
+  - Proof ($n = 2$ の場合：各方向 $v \in S^1$ に対して「$v$ 方向に垂直な直線で両集合を二等分する高さ」を $f_1(v), f_2(v)$ と定めると $f : S^1 \to \mathbb{R}^2$ が奇写像；ボルスク・ウラムより $f(v_0) = f(-v_0)$ となる $v_0$ が存在し、両集合を同時に二等分する直線が得られる)
+  - Remark (ボルスク・ウラムの定理の意義：この定理は高次元のホモロジー群や写像次数理論（代数的トポロジー 4-8）でさらに一般化される；2次元の証明は基本群の言語だけで完結する)
 
 ---
 
-## Chapter 7: ガウス＝ボンネの定理
-**テーマ:** 曲率の積分と位相幾何学の結びつき
+## Chapter 4: ファン・カンペンの定理
+**テーマ:** 空間の貼り合わせと群
 
-### §7.1 測地曲率と角の余剰
-**内容:** 曲面上の曲線の測地曲率と測地三角形の内角関係
+### §4.1 群の自由積
+**内容:** 群の自由積と融合積（アマルガム積）の概念
 
-- **1. 測地曲率の定義**
-  - Definition 7.1-1 (測地曲率：曲面 $S$ 上の曲線 $\alpha(s)$（弧長パラメータ）の加速度 $\alpha''(s)$ の接成分の大きさに符号をつけた量 $\kappa_g$；$\alpha''(s) = \kappa_g(s)(\mathbf{N}\times T) + \kappa_n(s)\mathbf{N}$（$T = \alpha'$）；$\kappa_g = 0$ が測地線の条件（§6.1 と同値）)
-  - Example 7.1-1 (球面上の緯線の測地曲率：単位球面の緯線 $u = u_0$（弧長パラメータ $v = s/\sin u_0$）；$\kappa_g = \cos u_0/\sin u_0 = \cot u_0$；赤道（$u_0 = \pi/2$）では $\kappa_g = 0$（測地線）；極に近いほど $\kappa_g$ が大きく「曲がっている」ことを確認)
+- **1. 自由積の定義**
+  - Definition 4.1-1 (自由積：群 $G, H$ の自由積 $G * H$ は $G$ と $H$ の元を交互に並べた語（積）全体；関係は各群内の積のみ；$G * H = \langle g \in G,\, h \in H \mid \text{$G$ の関係},\, \text{$H$ の関係} \rangle$)
+  - Example 4.1-1 ($\mathbb{Z} * \mathbb{Z}$：生成元 $a, b$ をもつ自由群 $F_2$；$a^2 b^{-1} a b^3$ などの既約語が元；$G * H$ の元は $g_1 h_1 g_2 h_2 \cdots$（$g_i \in G\setminus\{e\}$、$h_i \in H\setminus\{e\}$）の形の既約語；$\mathbb{Z}/2 * \mathbb{Z}/3$ は無限群になることを確認)
+  - Remark (自由積の普遍性：$G * H$ は群への準同型 $f : G \to K$、$g : H \to K$ の組に対してそれらを合わせた唯一の準同型 $G * H \to K$ が存在するという普遍性をもつ；圏論（3-15）では余積に相当する)
 
-- **2. 角の余剰と測地三角形**
-  - Definition 7.1-2 (測地多角形：各辺が測地弧からなる曲面上の多角形；特に 3 辺からなるものを測地三角形という；内角の和がユークリッド幾何（$\pi$）からどれだけずれるかが曲率と関係する)
-  - Proposition 7.1-1 (角の余剰：球面上の測地三角形の内角の和 $A + B + C$ は $\pi + \Delta/r^2$（$\Delta$ は三角形の面積）；内角の和が $\pi$ より大きい（$K > 0$ の場合）)
-  - Proof (局所版ガウス＝ボンネ定理（§7.2）の特殊ケースとして導く；3 辺の測地曲率が $0$ なので §7.2 の公式の $\kappa_g$ の積分項が消える)
-  - Example 7.1-2 (球面の直角三角形：経度 $0°$・$90°$ の 2 つの子午線と赤道で囲まれた三角形；3 つの内角がすべて $90°$ で内角の和 $= 270° = 3\pi/2 > \pi$；面積 $\Delta = 4\pi r^2/8 = \pi r^2/2$ で角の余剰 $= \Delta/r^2 = \pi/2$ と一致)
+- **2. 融合積（アマルガム積）**
+  - Definition 4.1-2 (融合積：群の包含写像 $\phi : K \to G$、$\psi : K \to H$ があるとき、融合積 $G *_K H = (G * H) / N$；$N$ は $\phi(k) = \psi(k)$（すべての $k \in K$）で生成される正規部分群；$K$ を共通部分として $G$ と $H$ を貼り合わせた群)
+  - Example 4.1-2 ($K = \{e\}$（自明群）のとき $G *_{\{e\}} H = G * H$（自由積に帰着）；$G = H = \mathbb{Z}$、$K = \mathbb{Z}$、$\phi(n) = 2n$、$\psi(n) = 3n$ のとき $G *_K H = \langle a, b \mid a^2 = b^3 \rangle$（トレフォイル結び目群）)
 
-### §7.2 局所版ガウス＝ボンネの定理
-**内容:** 領域における測地曲率とガウス曲率、外角の和の関係
+### §4.2 ファン・カンペンの定理
+**内容:** 開被覆から空間の基本群を計算する定理
 
-- **1. 局所版ガウス＝ボンネの定理**
-  - Theorem 7.2-1 (局所版ガウス＝ボンネの定理：単純閉曲線 $\partial D$ で囲まれた単連結領域 $D \subset S$（$S$ は向き付け可能曲面）において
-    $\int_{\partial D} \kappa_g\,ds + \iint_D K\,dA + \sum_{i=1}^n \theta_i = 2\pi$
-    ここで $\theta_i$ は $\partial D$ の各頂点での外角（$\pi$ - 内角）、$\kappa_g$ は辺の測地曲率)
-  - Proof (グリーンの定理（3-1 の結果）を第一基本形式に関する接続の曲率形式に適用；各辺上で $\int \kappa_g\,ds$ を加え、頂点での外角を加算することでオイラー指数 $\chi = 1$（単連結）に帰着)
-  - Example 7.2-1 (測地三角形への適用：3 辺が測地弧（$\kappa_g = 0$）で頂点が 3 つ（外角 $= \pi - $ 内角）；$0 + \iint_D K\,dA + (\pi-A)+(\pi-B)+(\pi-C) = 2\pi$；整理して $A+B+C = \pi + \iint_D K\,dA$ が得られる（§7.1 Proposition 7.1-1 の証明）)
+- **1. ファン・カンペンの定理の主張**
+  - Theorem 4.2-1 (ファン・カンペンの定理：$X = U \cup V$（$U, V$ は開集合）とし、$U, V, U \cap V$ がすべて弧状連結かつ $x_0 \in U \cap V$ とする；このとき $\pi_1(X, x_0) \cong \pi_1(U, x_0) *_{\pi_1(U\cap V, x_0)} \pi_1(V, x_0)$（融合積）)
+  - Proof (包含写像による準同型 $i_U : \pi_1(U\cap V) \to \pi_1(U)$、$i_V : \pi_1(U\cap V) \to \pi_1(V)$ と $j_U : \pi_1(U) \to \pi_1(X)$、$j_V : \pi_1(V) \to \pi_1(X)$ を用いて融合積への全射を構成；全射性は $X$ の任意のループを $U \cap V$ を使って $U$ 内と $V$ 内の部分に分解することで示す；単射性は $U$ と $V$ の双方で定値ループにホモトピックなループが $X$ でも定値ループにホモトピックであることを逆向きのホモトピー分解で確認する)
+  - Example 4.2-1 ($S^2$ の基本群（$U, V$ を北極・南極付近の開集合に取る）：$U \simeq V \simeq D^2$（可縮）なので $\pi_1(U) = \pi_1(V) = \{e\}$；$U \cap V \simeq S^1$（赤道帯）だが $i_U, i_V$ が自明化するので融合積は自明；$\pi_1(S^2) = \{e\}$)
 
-- **2. 曲率積分の位相的意味**
-  - Example 7.2-2 (平面三角形の確認：$K = 0$ の平面では $A + B + C = \pi + 0 = \pi$；ユークリッド幾何の内角の和定理が局所ガウス＝ボンネの特殊ケースとして再現される)
-  - Remark (局所版から大域版へ：単連結領域での定理（Theorem 7.2-1）を曲面全体に拡張すると大域版ガウス＝ボンネ（§7.3）が得られる；曲面を測地三角形で分割して各三角形に局所版を適用し、辺の積分を相殺させる手続き)
+- **2. ファン・カンペンの定理の適用**
+  - Example 4.2-2 (円周の基本群を再計算：$U = S^1 \setminus \{-1\}$、$V = S^1 \setminus \{1\}$（各々 $\simeq \mathbb{R}$、可縮）；$U \cap V = S^1 \setminus \{1, -1\}$（2 成分、各々可縮）；片方の成分の包含 $\mathbb{Z} \to \{e\} *_{\{e\}} \{e\} = \{e\}$ ではなく、別の分割が必要；$X = [0,1]/(0\sim1)$（$U, V$ を半開区間に分割）として $\pi_1 \cong \mathbb{Z}$ を導く)
+  - Remark (ファン・カンペンの定理の有用性：$CW$ 複体や曲面の基本群の計算に強力；$U \cap V$ が単連結であれば融合積が自由積になり計算が特に簡単になる)
 
-### §7.3 大域版ガウス＝ボンネの定理
-**内容:** 閉曲面の全曲率積分がオイラー標数に比例する大域的定理
+### §4.3 セルの接着
+**内容:** CW 複体の構成と基本群の計算手法
 
-- **1. 大域版ガウス＝ボンネの定理**
-  - Theorem 7.3-1 (大域版ガウス＝ボンネの定理：コンパクトで向き付け可能な閉曲面 $S$ に対して
-    $\iint_S K\,dA = 2\pi\chi(S)$
-    ここで $\chi(S)$ はオイラー標数；種数 $g$ の曲面 $\Sigma_g$ では $\chi(\Sigma_g) = 2-2g$；$S^2$（$\chi=2$）、$T^2$（$\chi=0$）など)
-  - Proof (三角形分割（三角測地分割）：$S$ を測地三角形で分割して局所版ガウス＝ボンネを各三角形に適用；内部の辺の $\kappa_g$ 積分と頂点の外角が対消去；残るのは $\iint K\,dA$ と位相的量（頂点数 $V$・辺数 $E$・面数 $F$）のオイラー標数 $\chi = V-E+F$ との等式)
-  - Example 7.3-1 (球面の全曲率積分：$K = 1/r^2$（定数）；$\iint_{S^2} K\,dA = (1/r^2) \cdot 4\pi r^2 = 4\pi = 2\pi\chi(S^2) = 2\pi \cdot 2$；$g = 0$（穴なし）のオイラー標数 $\chi = 2$ と一致)
-  - Example 7.3-2 (トーラスの全曲率積分：トーラスの $K$ は正の部分（外側）と負の部分（内側）があり積分すると $0$；$2\pi\chi(T^2) = 2\pi \cdot 0$；具体的に $\mathbf{x}(u,v) = ((R+r\cos u)\cos v, (R+r\cos u)\sin v, r\sin u)$（$R > r > 0$）で $K = \cos u/(r(R+r\cos u))$ を計算；$\iint K\,dA = 0$ を確認)
+- **1. CW 複体の構成**
+  - Definition 4.3-1 ($CW$ 複体：$0$-骨格（点の集合）から始め、$n$-セル（$D^n$ の内部のコピー）を接着写像 $\phi : S^{n-1} \to X^{(n-1)}$（$(n-1)$ 骨格への連続写像）で次々と貼り付けて構成した位相空間；$X^{(n)}$ を $n$ 骨格という)
+  - Example 4.3-1 ($S^n$ の $CW$ 複体構造：0-セルを 1 つ（南極点）と $n$-セルを 1 つ接着写像を定値写像として付ける；$S^2 = e^0 \cup e^2$ が最も単純な構造；$T^2$（トーラス）は $e^0 \cup e^1 \cup e^1 \cup e^2$ の構造をもつ)
 
-- **2. ガウス＝ボンネの定理の意義と応用**
-  - Remark (曲率と位相の橋渡し：ガウス＝ボンネの定理は曲面の局所的な幾何量（ガウス曲率）の全積分が大域的な位相量（オイラー標数）に等しいことを主張する；局所的にどう曲げても全曲率が変わらないことは、曲率が位相不変量を決定するという深い事実を反映している；代数的トポロジー（4-8）・多様体論（4-5）・微分幾何II（4-6）への自然な橋渡し)
-  - Corollary 7.3-1 (トポロジカルな帰結：コンパクト向き付け可能閉曲面で $K > 0$ のものは球面のみ（$\chi = 2 > 0$）；$K \leq 0$ でかつコンパクトな曲面は $\chi \leq 0$（$g \geq 1$）；曲面の位相型が全曲率の符号を制約する)
-  - Proof ($K > 0$ かつコンパクト：$\iint K\,dA > 0$ より $\chi > 0$ なので $\chi = 2$（$g=0$、球面型）；球面型の曲面はガウス＝ボンネから $\int K = 4\pi > 0$ と確認)
+- **2. $CW$ 複体の基本群**
+  - Theorem 4.3-1 ($CW$ 複体の基本群の計算法：$2$ 次元 $CW$ 複体 $X = e^0 \cup_\alpha e^1_\alpha \cup_\beta e^2_\beta$ の基本群は自由群（$1$-セルが生成元）に $2$-セルの接着写像から来る関係式を加えた群として表示される；$\pi_1(X) = \langle \text{$1$-セル} \mid \text{$2$-セルの接着写像から来る語} \rangle$)
+  - Proof (ファン・カンペンの定理を帰納的に適用する；$1$-骨格は木（基本群が $\{e\}$）と余分な $1$-セルで構成される自由群；各 $2$-セルの接着が関係を追加する；$2$-セルを貼るたびにファン・カンペンを適用すると融合積が計算される)
+  - Example 4.3-2 (トーラス $T^2$ の基本群：$1$-セル $a, b$（経線・緯線）と $2$-セルの接着写像 $aba^{-1}b^{-1}$（正方形の辺の貼り合わせ）；$\pi_1(T^2) = \langle a, b \mid aba^{-1}b^{-1} = e \rangle \cong \mathbb{Z} \times \mathbb{Z}$（可換群）)
+
+---
+
+## Chapter 5: 曲面の基本群
+**テーマ:** ファン・カンペンの定理の応用
+
+### §5.1 球面と各次元
+**内容:** 高次元球面の単連結性
+
+- **1. 球面の基本群**
+  - Theorem 5.1-1 ($S^n$（$n \geq 2$）は単連結：$\pi_1(S^n) = \{e\}$)
+  - Proof ($U = S^n \setminus \{N\}$（北極を除く）、$V = S^n \setminus \{S\}$（南極を除く）と分割；$U \simeq V \simeq \mathbb{R}^n$（可縮）；$U \cap V \simeq S^{n-1} \times \mathbb{R} \simeq S^{n-1}$；$n \geq 2$ のとき $U \cap V$ が弧状連結なのでファン・カンペン適用可能；$\pi_1(X) = \{e\} *_{\pi_1(S^{n-1})} \{e\} = \{e\}$（帰納法：$\pi_1(S^1) = \mathbb{Z}$ として $n=2$ で $S^1$ が弧状連結なので成立、$n \geq 3$ で帰納完成）)
+  - Example 5.1-1 ($\pi_1(S^2) = \{e\}$ の直感的意味：$S^2$ 上の任意のループは球面上をずらして「縮められる」；$S^1$ 上のループは穴（中心の除いた点）のせいで縮められないことと対比)
+
+- **2. 次元による違い**
+  - Remark ($S^1$ と $S^n$（$n \geq 2$）の違い：$S^1$ は基本群で「穴」を検出できる；$S^2$ 以上は基本群では区別できない（$\pi_1 = \{e\}$）が、より高次のホモトピー群 $\pi_n(S^n) \cong \mathbb{Z}$ で区別できる；代数的トポロジー（4-9）への自然な動機)
+  - Example 5.1-2 ($\mathbb{R}^3 \setminus \{0\} \simeq S^2$ の基本群：$\pi_1(\mathbb{R}^3\setminus\{0\}) = \{e\}$；点を除いた $3$ 次元空間では任意のループが縮められる；$\mathbb{R}^2\setminus\{0\} \simeq S^1$ との対比（$\pi_1 = \mathbb{Z}$）)
+
+### §5.2 トーラスと射影空間
+**内容:** 貼り合わせから求めるトーラス等の基本群
+
+- **1. トーラスの基本群**
+  - Example 5.2-1 (トーラス $T^2 = S^1 \times S^1$ の基本群：$\pi_1(T^2) \cong \pi_1(S^1) \times \pi_1(S^1) \cong \mathbb{Z} \times \mathbb{Z}$；積空間の基本群は直積；$a$ を経線ループ・$b$ を緯線ループとして $ab = ba$（可換性）を $T^2$ 上での変形で確認；§4.3 の $CW$ 複体計算とも一致)
+  - Example 5.2-2 (クラインの壺 $K$ の基本群：$K$ は正方形の辺を $ab a b^{-1}$ と貼り合わせた面；$\pi_1(K) = \langle a, b \mid abab^{-1} = e \rangle$；$a^2 = b^{-1}a^{-1}ba = $ … と計算して可換でない群になることを確認)
+
+- **2. 実射影空間の基本群**
+  - Theorem 5.2-1 ($\pi_1(\mathbb{R}P^2) \cong \mathbb{Z}/2\mathbb{Z}$：実射影平面 $\mathbb{R}P^2 = S^2/\{\pm 1\}$（対蹠点を同一視）の基本群は位数 $2$)
+  - Proof ($\mathbb{R}P^2$ の $CW$ 複体構造：$e^0 \cup e^1 \cup e^2$（$1$-セルが $a$、$2$-セルの接着写像が $a^2$）；$\pi_1 = \langle a \mid a^2 = e \rangle \cong \mathbb{Z}/2\mathbb{Z}$)
+  - Example 5.2-3 ($\mathbb{R}P^n$（$n \geq 2$）の基本群：$\pi_1(\mathbb{R}P^n) \cong \mathbb{Z}/2\mathbb{Z}$；$S^n$ が $\mathbb{R}P^n$ の 2 重被覆であり Chapter 7 の被覆理論から一般的に説明できる)
+
+### §5.3 閉曲面の分類
+**内容:** 種数付き曲面の基本群と可換化群
+
+- **1. 閉曲面の分類定理**
+  - Theorem 5.3-1 (閉曲面の分類：向き付け可能な閉曲面は種数 $g$ のトーラス $\Sigma_g$ に分類される；$\Sigma_0 = S^2$、$\Sigma_1 = T^2$、$\Sigma_g$（$g \geq 2$）は $g$ 個のトーラスの連結和；向き付け不可能な閉曲面は $\mathbb{R}P^2$ の連結和に分類される)
+  - Proof (多角形の辺の貼り合わせによる標準形への変換；オイラー標数 $\chi(\Sigma_g) = 2-2g$ が位相不変量として機能；証明の細部は代数的トポロジー（4-9）で扱う)
+
+- **2. 種数 $g$ の曲面の基本群**
+  - Theorem 5.3-2 (種数 $g$ 曲面の基本群：$\pi_1(\Sigma_g) = \langle a_1, b_1, \ldots, a_g, b_g \mid [a_1,b_1]\cdots[a_g,b_g] = e \rangle$（$[a,b] = aba^{-1}b^{-1}$ は交換子）；$g = 1$ で $\pi_1 \cong \mathbb{Z}^2$（§4.3 の結果と一致）)
+  - Proof ($\Sigma_g$ の $CW$ 複体構造は $4g$ 角形の標準貼り合わせ；$1$-セルが $a_1, b_1, \ldots, a_g, b_g$ の $2g$ 個；$2$-セルの接着写像が交換子の積 $[a_1,b_1]\cdots[a_g,b_g]$；ファン・カンペンの帰納的適用で群表示を導く)
+  - Example 5.3-1 (種数 $2$ 曲面の基本群：$\pi_1(\Sigma_2) = \langle a_1, b_1, a_2, b_2 \mid a_1 b_1 a_1^{-1} b_1^{-1} a_2 b_2 a_2^{-1} b_2^{-1} = e \rangle$；可換化すると $\mathbb{Z}^4$（自由アーベル群）；$H_1(\Sigma_g) \cong \mathbb{Z}^{2g}$ というホモロジー群の先取り)
+
+### §5.4 結び目群（概要）
+**内容:** 結び目の補空間から得られる基本群の概念
+
+- **1. 結び目群の定義**
+  - Definition 5.4-1 (結び目：$\mathbb{R}^3$（または $S^3$）への $S^1$ の滑らかな埋め込み $K : S^1 \hookrightarrow S^3$；自己交差のない閉じた曲線；自明な結び目（unknot）と結び目 $K$ が「外せるかどうか」が基本問題)
+  - Definition 5.4-2 (結び目群：結び目 $K$ の補空間 $\pi_1(S^3 \setminus K)$ を結び目群という；結び目の位相型の不変量)
+  - Example 5.4-1 (自明な結び目の結び目群：$S^3 \setminus S^1 \simeq \mathbb{R}^2 \setminus \{0\} \simeq S^1$ より $\pi_1(S^3 \setminus \mathrm{unknot}) \cong \mathbb{Z}$)
+  - Example 5.4-2 (トレフォイル結び目の結び目群：ファン・カンペンの定理の適用（ザイフェルト-ファン・カンペン）により $\pi_1(S^3 \setminus \mathrm{trefoil}) = \langle a, b \mid a^2 = b^3 \rangle$；これは §4.1 の融合積 $\mathbb{Z} *_\mathbb{Z} \mathbb{Z}$ に一致；自明な結び目群と異なるから解けない結び目であることが分かる)
+
+- **2. 結び目群の限界と展望**
+  - Remark (結び目群だけでは結び目を完全に分類できない：鏡像（トレフォイルとその鏡像）は結び目群が同型だが異なる結び目；より細かい不変量（ジョーンズ多項式等）が必要；低次元位相幾何学（5-18）への接続)
+
+---
+
+## Chapter 6: 被覆空間
+**テーマ:** 被覆写像の理論
+
+### §6.1 被覆写像の定義
+**内容:** 被覆空間と局所同相写像の定義
+
+- **1. 被覆写像の定義と例**
+  - Definition 6.1-1 (被覆写像：連続写像 $p : \tilde{X} \to X$ が被覆写像であるとは、任意の $x \in X$ に対して $x$ を含む開集合 $U$ で $p^{-1}(U) = \bigsqcup_\alpha V_\alpha$（互いに素な開集合の和）かつ各 $V_\alpha$ 上で $p|_{V_\alpha} : V_\alpha \to U$ が同相になるものが存在すること；$\tilde{X}$ を被覆空間、$U$ を均等被覆近傍、$V_\alpha$ をシートという)
+  - Example 6.1-1 ($p : \mathbb{R} \to S^1$、$p(t) = e^{2\pi it}$ は被覆写像：$U = S^1 \setminus \{-1\}$（開弧）に対して $p^{-1}(U) = \bigsqcup_{n \in \mathbb{Z}} (n-1/2, n+1/2)$；各開区間上で $p$ は同相；$S^1$ の各点の逆像は $\mathbb{Z}$ 個のシートをなす)
+  - Example 6.1-2 ($p_n : S^1 \to S^1$、$p_n(z) = z^n$ は $n$-重被覆写像：$n = 2$ のとき $p^{-1}(1) = \{1, -1\}$（2 枚のシート）；各点の近傍で局所同相を確認)
+
+- **2. 被覆写像の基本性質**
+  - Proposition 6.1-1 (被覆写像は局所同相：$p : \tilde{X} \to X$ が被覆写像ならば各点の周りで $p$ は同相写像；特に $p$ は開写像かつ連続写像)
+  - Proof (各シート $V_\alpha$ 上で $p|_{V_\alpha}$ が同相だから局所的に同相；開写像性：$\tilde{U} \subset \tilde{X}$ が開集合なら $p(\tilde{U}) = \bigcup_\alpha p(\tilde{U} \cap V_\alpha)$ は各 $p(\tilde{U} \cap V_\alpha)$ が $X$ で開集合の和)
+  - Remark (被覆写像と位相不変量：被覆写像の「枚数」（シートの個数）は被覆空間の位相型に関係する；Chapter 7 ではこれが基本群の部分群の指数と対応することを示す)
+
+### §6.2 持ち上げ性質
+**内容:** 道やホモトピーの持ち上げの一意性と存在定理
+
+- **1. 道の持ち上げ定理**
+  - Theorem 6.2-1 (道の持ち上げ定理：$p : \tilde{X} \to X$ を被覆写像、$\gamma : [0,1] \to X$ を道、$\tilde{x}_0 \in p^{-1}(\gamma(0))$ とする；このとき $\tilde\gamma(0) = \tilde{x}_0$ かつ $p \circ \tilde\gamma = \gamma$ となる道 $\tilde\gamma : [0,1] \to \tilde{X}$ が一意に存在する)
+  - Proof (存在：$[0,1]$ をコンパクトなので有限個の小区間 $[t_i, t_{i+1}]$ に分割して各区間の像が均等被覆近傍に含まれるようにする；各区間上でシートを選んで持ち上げを構成；一意性：二つの持ち上げの一致集合が閉かつ開なので連結性から全体に一致)
+  - Example 6.2-1 ($\mathbb{R} \to S^1$ の持ち上げの計算：$\gamma(t) = e^{2\pi i t}$（$S^1$ の一周）を $\tilde{x}_0 = 0$ から持ち上げると $\tilde\gamma(t) = t$（$\tilde\gamma(1) = 1$）；$\tilde{x}_0 = 2$ から持ち上げると $\tilde\gamma(t) = t+2$（$\tilde\gamma(1) = 3$）；始点で異なるシートを選ぶと終点も異なる)
+
+- **2. ホモトピーの持ち上げ定理**
+  - Theorem 6.2-2 (ホモトピーの持ち上げ定理：$p : \tilde{X} \to X$ を被覆写像、$H : [0,1]^2 \to X$ を道ホモトピー、$\tilde{H}(0,0) = \tilde{x}_0$ とすると一意な持ち上げ $\tilde{H} : [0,1]^2 \to \tilde{X}$ が存在する；道ホモトピックな道の持ち上げは道ホモトピック)
+  - Proof (道の持ち上げ定理を各 $s$ で適用して $\tilde{H}(\cdot, s)$ を構成；$s$ による連続性を均等被覆近傍を利用した局所一意性の議論で確認；境界条件の固定はホモトピーの定義から自動的に保たれる)
+  - Corollary 6.2-1 (持ち上げの道ホモトピー不変性：$\tilde{x}_0$ と持ち上げの終点 $\tilde\gamma(1)$ の対応は $[\gamma] \in \pi_1(X, x_0)$ のホモトピー類のみに依存する；§3.1 Theorem 3.1-1 の証明の基礎)
+  - Proof (Theorem 6.2-2 を直接適用；$\gamma \simeq_p \gamma'$ ならば持ち上げもホモトピックで、特に終点が一致する)
+
+### §6.3 一般の持ち上げ判定条件
+**内容:** 写像を被覆空間へ持ち上げるための基本群の条件
+
+- **1. 持ち上げ判定条件**
+  - Theorem 6.3-1 (持ち上げ定理：$p : \tilde{X} \to X$ を被覆写像、$Y$ を弧状連結かつ局所弧状連結な空間、$f : Y \to X$ を連続写像、$\tilde{x}_0 \in p^{-1}(f(y_0))$ とする；$\tilde{f}(y_0) = \tilde{x}_0$ となる連続写像 $\tilde{f} : Y \to \tilde{X}$（$p \circ \tilde{f} = f$）が存在する $\Leftrightarrow$ $f_*(\pi_1(Y, y_0)) \subset p_*(\pi_1(\tilde{X}, \tilde{x}_0))$)
+  - Proof ($\Rightarrow$：持ち上げ $\tilde{f}$ があれば $f_* = p_* \circ \tilde{f}_*$ より $f_*(\pi_1(Y)) = p_*(\tilde{f}_*(\pi_1(Y))) \subset p_*(\pi_1(\tilde{X}))$；$\Leftarrow$：$y \in Y$ と $y_0$ から $y$ への道 $\sigma$ を選び $\widetilde{f\circ\sigma}(1)$ で $\tilde{f}(y)$ を定める；条件より well-defined かつ連続になることを示す)
+  - Example 6.3-1 (単連結空間の写像は必ず持ち上がる：$Y$ が単連結なら $\pi_1(Y) = \{e\}$ で条件は自動的に成立；$S^2 \to S^1$ の連続写像はすべて $\mathbb{R}$ に持ち上がる（$S^2$ は単連結）)
+
+- **2. 持ち上げの応用**
+  - Example 6.3-2 ($z^n : S^1 \to S^1$ の $\mathbb{R} \to S^1$ への持ち上げ：$p_* : \pi_1(\mathbb{R}) = \{e\} \to \pi_1(S^1) = \mathbb{Z}$；$(z^n)_*(\pi_1(S^1)) = n\mathbb{Z} \not\subset \{0\} = p_*(\pi_1(\mathbb{R}))$；よって $z^n : S^1 \to S^1$ は $\mathbb{R}$ へ持ち上がらない；一方 $S^2 \to S^1$ は常に持ち上がる（$\pi_1(S^2) = \{e\}$ より）)
+  - Remark (被覆空間と群論の対応：Theorem 6.3-1 は被覆空間の性質が基本群の部分群で記述できることを示す；Chapter 7 ではこの対応がガロア理論と類比的な1対1対応（ガロア対応）になることを示す)
+
+---
+
+## Chapter 7: 被覆空間の分類
+**テーマ:** ガロア対応
+
+### §7.1 被覆変換群
+**内容:** 被覆変換全体のなす群構造
+
+- **1. 被覆変換の定義と群構造**
+  - Definition 7.1-1 (被覆変換：被覆写像 $p : \tilde{X} \to X$ の被覆変換（デック変換）とは同相写像 $\varphi : \tilde{X} \to \tilde{X}$ で $p \circ \varphi = p$ を満たすもの；被覆変換全体 $\mathrm{Deck}(p) = \mathrm{Aut}(\tilde{X}/X)$ は合成を演算とする群をなす)
+  - Example 7.1-1 ($p : \mathbb{R} \to S^1$ の被覆変換群：$\varphi_n : \mathbb{R} \to \mathbb{R}$、$\varphi_n(t) = t + n$（$n \in \mathbb{Z}$）が被覆変換；$\mathrm{Deck}(p) \cong \mathbb{Z}$；$p(\varphi_n(t)) = p(t+n) = e^{2\pi i(t+n)} = e^{2\pi it} = p(t)$ を確認)
+  - Proposition 7.1-1 (被覆変換の一意性：弧状連結かつ局所弧状連結な $\tilde{X}$ の被覆変換 $\varphi$ は一点 $\tilde{x}_0$ での値 $\varphi(\tilde{x}_0)$ で一意に決まる；$\mathrm{Deck}(p)$ は $p^{-1}(x_0)$ に自由に作用する)
+  - Proof ($\varphi$ と $\mathrm{id}$ が $\tilde{x}_0$ で一致すれば、$\varphi$ が $\mathrm{id}$ に等しい（持ち上げの一意性（Theorem 6.2-1 の類比）から証明される））
+
+- **2. 正規被覆と被覆変換群**
+  - Definition 7.1-2 (正規被覆（Galois 被覆）：被覆写像 $p : \tilde{X} \to X$ が正規被覆であるとは $p_*(\pi_1(\tilde{X}))$ が $\pi_1(X)$ の正規部分群であること；同値に $\mathrm{Deck}(p)$ が $p^{-1}(x_0)$ に推移的に作用すること)
+  - Example 7.1-2 ($p : \mathbb{R} \to S^1$ は正規被覆：$\pi_1(\mathbb{R}) = \{e\} \trianglelefteq \mathbb{Z} = \pi_1(S^1)$；$\mathrm{Deck}(p) \cong \mathbb{Z} \cong \pi_1(S^1)/\{e\}$；正規被覆の場合 $\mathrm{Deck}(p) \cong \pi_1(X)/p_*(\pi_1(\tilde{X}))$)
+
+### §7.2 普遍被覆空間
+**内容:** 単連結被覆空間の存在と一意性
+
+- **1. 普遍被覆空間の定義と存在**
+  - Definition 7.2-1 (普遍被覆空間：単連結な被覆空間 $\tilde{X}$ を $X$ の普遍被覆空間という；$\pi_1(\tilde{X}) = \{e\}$ なので任意の被覆空間を「覆う」最大の被覆空間)
+  - Theorem 7.2-1 (普遍被覆空間の存在：弧状連結・局所弧状連結・半局所単連結な空間 $X$ には普遍被覆空間 $\tilde{X}$ が存在する)
+  - Proof ($\tilde{X}$ を $x_0$ から出発する道のホモトピー類全体 $\{[\gamma] \mid \gamma(0) = x_0\}$ として位相を入れる（コンパクト開位相の類比）；$p([\gamma]) = \gamma(1)$ が被覆写像になることを確認；$\tilde{X}$ の単連結性は道空間の構成から従う)
+  - Example 7.2-1 ($S^1$ の普遍被覆空間：$\mathbb{R}$（実数直線）；$\tilde{X}$ の構成として $x_0 = 1$ からの道のクラス全体を考えると $e^{2\pi i t}$（$t \in [0,1]$）などの道のクラスが $\mathbb{R}$ の元 $t$ に対応；$\pi_1(\mathbb{R}) = \{e\}$ で普遍被覆)
+
+- **2. 普遍被覆空間の一意性**
+  - Theorem 7.2-2 (普遍被覆空間の一意性：$X$ の任意の 2 つの普遍被覆空間 $\tilde{X}, \tilde{X}'$ は $X$ 上の同型（繊維保存同相）の意味で一意；$\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X, x_0)$)
+  - Proof (一意性：Theorem 6.3-1 で $Y = \tilde{X}$、$f = p$、$\tilde{X}' = $ 被覆空間とすると $\pi_1(\tilde{X}) = \{e\}$ より持ち上げが存在；逆も同様；逆写像も同じ手続きで構成；$\mathrm{Deck} \cong \pi_1$：$\pi_1(X)$ の各元を被覆変換と同定する写像が同型であることをシートの作用で確認)
+  - Example 7.2-2 ($\mathrm{Deck}(\mathbb{R}/S^1) \cong \mathbb{Z} \cong \pi_1(S^1)$：変換 $t \mapsto t+n$ が $\pi_1(S^1)$ の生成元 $[\gamma_1]$（一周ループ）に対応；$[\gamma_n]$（$n$ 周ループ）が変換 $t \mapsto t+n$ に対応することを確認)
+
+### §7.3 被覆空間の基本定理
+**内容:** 部分群と被覆空間のガロア対応定理
+
+- **1. ガロア対応定理の主張**
+  - Theorem 7.3-1 (被覆空間の分類定理（ガロア対応）：弧状連結・局所弧状連結・半局所単連結な空間 $X$ に対して、対応 $(\tilde{X}, \tilde{x}_0) \mapsto p_*(\pi_1(\tilde{X}, \tilde{x}_0))$ は $X$ 上の（基点付き同型類の）被覆空間の集合と $\pi_1(X, x_0)$ の部分群の集合の間の 1 対 1 対応を与える；対応は包含を逆転させる反順序同型）
+  - Proof (全射性：部分群 $H \leq \pi_1(X, x_0)$ に対して普遍被覆 $\tilde{X}$ 上の $H$-同値関係（$[\gamma] \sim [\delta]$ iff $[\delta^{-1}\gamma] \in H$）で割ると対応する被覆空間が得られる；単射性：同じ部分群から構成される被覆空間は同型になることを Theorem 6.3-1 で確認；反順序：$H_1 \subset H_2$ ならば $H_1$ に対応する被覆が $H_2$ に対応する被覆を覆う）
+  - Example 7.3-1 ($S^1$ の被覆空間の分類：$\pi_1(S^1) = \mathbb{Z}$ の部分群は $\{0\}$ と $n\mathbb{Z}$（$n \geq 1$）；$\{0\}$ に対応するのは $\mathbb{R}$（普遍被覆）；$n\mathbb{Z}$ に対応するのは $p_n : S^1 \to S^1$、$z \mapsto z^n$（$n$ 重被覆）；すべての $S^1$ の連結被覆がこれで分類される)
+
+- **2. ガロア対応と正規被覆の対応**
+  - Corollary 7.3-1 (正規被覆と正規部分群の対応：上のガロア対応において、被覆 $\tilde{X}$ が正規被覆 $\Leftrightarrow$ 対応する部分群 $H$ が $\pi_1(X)$ の正規部分群；このとき $\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X)/H$)
+  - Proof (正規被覆の定義（Definition 7.1-2）と部分群の正規性の同値性は Theorem 7.3-1 の証明の一部；$\mathrm{Deck} \cong \pi_1/H$ は被覆変換が $H$-剰余類の入れ替えに対応することから)
+  - Example 7.3-2 ($n\mathbb{Z} \trianglelefteq \mathbb{Z}$ から正規被覆：$n\mathbb{Z}$ は $\mathbb{Z}$ の正規部分群；$p_n : S^1 \to S^1$（$z \mapsto z^n$）は正規被覆；$\mathrm{Deck}(p_n) \cong \mathbb{Z}/n\mathbb{Z}$；デック変換は $z \mapsto e^{2\pi i k/n} z$（$k = 0, \ldots, n-1$）の $n$ 個の回転)
+  - Remark (体論のガロア理論との類比：体の拡大と部分群の対応（3-10 Chapter 5）は、被覆空間の理論と同じ構造をもつ；「被覆変換群 $\leftrightarrow$ ガロア群」、「正規被覆 $\leftrightarrow$ ガロア拡大」という対応は代数的トポロジー（4-9）の圏論的枠組みで統一される)

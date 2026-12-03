@@ -35,7 +35,7 @@ export default function LittlePicardTheorem() {
                     を考えると、<InlineMath math="g(z)" /> も整関数であり、決して <InlineMath math="0" /> と <InlineMath math="1" /> の値を取らない。
                 </p>
                 <p>
-                    ここから、モジュラー関数（単連結領域 <InlineMath math="\mathbb{H}" /> から <InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> への普遍被覆写像）を用いた被覆空間の議論に移行する。被覆写像 <InlineMath math="\lambda: \mathbb{H} \to \mathbb{C} \setminus \{0, 1\}" /> を考える。底空間 <InlineMath math="\mathbb{C}" /> は単連結であるため、持ち上げの定理（位相空間論II）により、正則写像 <InlineMath math="g: \mathbb{C} \to \mathbb{C} \setminus \{0, 1\}" /> は普遍被覆空間 <InlineMath math="\mathbb{H}" /> への正則写像 <InlineMath math="\tilde{g}: \mathbb{C} \to \mathbb{H}" /> に持ち上げることができる。つまり <InlineMath math="g(z) = \lambda(\tilde{g}(z))" /> となる。
+                    ここから、モジュラー関数（単連結領域 <InlineMath math="\mathbb{H}" /> から <InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> への普遍被覆写像）を用いた被覆空間の議論に移行する。被覆写像 <InlineMath math="\lambda: \mathbb{H} \to \mathbb{C} \setminus \{0, 1\}" /> を考える。底空間 <InlineMath math="\mathbb{C}" /> は単連結であるため、持ち上げの定理（位相幾何学）により、正則写像 <InlineMath math="g: \mathbb{C} \to \mathbb{C} \setminus \{0, 1\}" /> は普遍被覆空間 <InlineMath math="\mathbb{H}" /> への正則写像 <InlineMath math="\tilde{g}: \mathbb{C} \to \mathbb{H}" /> に持ち上げることができる。つまり <InlineMath math="g(z) = \lambda(\tilde{g}(z))" /> となる。
                 </p>
                 <p>
                     しかし、<InlineMath math="\tilde{g}" /> は <InlineMath math="\mathbb{C}" /> 全体で定義され、上半平面 <InlineMath math="\mathbb{H}" /> に値を取る正則関数である。メビウス変換によって <InlineMath math="\mathbb{H}" /> は単位円板 <InlineMath math="\mathbb{D}" /> と双正則同値であるから、<InlineMath math="\tilde{g}" /> は本質的に有界な整関数とみなすことができる。

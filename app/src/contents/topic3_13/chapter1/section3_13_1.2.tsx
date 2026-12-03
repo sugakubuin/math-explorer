@@ -2,48 +2,61 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function CurvatureAndPrincipalNormal() {
+export default function SectionContractibleSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                弧長パラメータ付き曲線を用いることで、曲線の「曲がり具合」を数学的に厳密に定義することができます。この章では、曲線の進行方向を表す接ベクトルの変化率から、曲率と主法線ベクトルを導出します。
+                前節でユークリッド空間 <InlineMath math="\mathbb{R}^n" /> が一点とホモトピー同値であることを確認しました。このように、位相幾何学的な意味で「点に潰せる」空間のクラスを可縮空間と呼びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">曲率の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可縮空間の定義と例</h2>
 
             <p className="leading-relaxed">
-                車を運転しているときのハンドルの切り具合を想像してください。曲線が急に曲がっているほど、進行方向（接ベクトル）は激しく変化します。この変化の大きさが「曲率」です。
+                可縮性は、空間の中に「穴」が一つも存在しないことを示す最も強い条件の一つです。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 1.2-1 (単位接ベクトルと曲率)"
+                title="Definition 1.2-1 (可縮空間)"
             >
                 <p>
-                    弧長パラメータ付き曲線 <InlineMath math="\alpha(s)" /> において、その微分を<strong>単位接ベクトル（unit tangent vector）</strong>と呼び、<InlineMath math="T(s)" /> で表す。
-                    <BlockMath math="T(s) = \alpha'(s)" />
+                    位相空間 <InlineMath math="X" /> が<strong>可縮（contractible）</strong>であるとは、<InlineMath math="X" /> がある一点空間 <InlineMath math="\{\mathrm{pt}\}" /> とホモトピー同値であること（<InlineMath math="X \simeq \{\mathrm{pt}\}" />）をいう。
                 </p>
                 <p>
-                    この単位接ベクトルの導関数のノルムを、曲線 <InlineMath math="\alpha" /> の点 <InlineMath math="\alpha(s)" /> における<strong>曲率（curvature）</strong>と呼び、<InlineMath math="\kappa(s)" />（カッパ）で表す。
-                    <BlockMath math="\kappa(s) = |T'(s)| = |\alpha''(s)|" />
+                    これは同値な言い換えとして、<InlineMath math="X" /> の恒等写像 <InlineMath math="\mathrm{id}_X : X \to X" /> が、ある点 <InlineMath math="x_0 \in X" /> への定値写像 <InlineMath math="c_{x_0}(x) = x_0" /> にホモトピックであること（<InlineMath math="\mathrm{id}_X \simeq c_{x_0}" />）と同じである。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 1.2-1 (凸集合は可縮)"
+            >
+                <p>
+                    ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> の任意の凸部分集合 <InlineMath math="C" />（空でないとする）は可縮である。
                 </p>
                 <p>
-                    曲率 <InlineMath math="\kappa(s)" /> は、接ベクトルが回転する速さ（曲線の曲がり具合）を表す非負の実数である。
+                    実際、ある点 <InlineMath math="x_0 \in C" /> を選び、写像 <InlineMath math="H : C \times [0,1] \to C" /> を
+                    <BlockMath math="H(x, t) = (1-t)x + t x_0" />
+                    と定めると、<InlineMath math="C" /> が凸であるため任意の <InlineMath math="t \in [0,1]" /> に対して <InlineMath math="H(x,t) \in C" /> となり、<InlineMath math="H" /> は well-defined な連続写像となる。
+                    さらに、<InlineMath math="H(x, 0) = x = \mathrm{id}_C(x)" />、<InlineMath math="H(x, 1) = x_0 = c_{x_0}(x)" /> を満たすため、<InlineMath math="\mathrm{id}_C \simeq c_{x_0}" /> が示された。
+                </p>
+                <p>
+                    これにより、<InlineMath math="\mathbb{R}^n" /> 全体はもちろんのこと、<InlineMath math="n" /> 次元円板 <InlineMath math="D^n" /> や、<InlineMath math="n" /> 次元超立方体 <InlineMath math="[0,1]^n" /> などもすべて可縮空間である。
                 </p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                ここで、単位接ベクトル <InlineMath math="T(s)" /> の導関数 <InlineMath math="T'(s)" /> について、非常に重要な幾何学的性質が成り立ちます。
+                可縮空間の上で考えられる閉じた経路（ループ）は、すべて一点に縮めることができます。これは次章で学ぶ「基本群」という概念の予告となります。
             </p>
 
             <ContentBox
                 type="proposition"
-                title={<span>Proposition 1.2-1 (<InlineMath math="T'(s) \perp T(s)" />)</span>}
+                title="Proposition 1.2-1 (可縮空間の基本群は自明)"
             >
                 <p>
-                    単位接ベクトルの導関数 <InlineMath math="T'(s)" /> は、元のベクトル <InlineMath math="T(s)" /> と常に直交する。
-                    <BlockMath math="T(s) \cdot T'(s) = 0" />
+                    可縮空間 <InlineMath math="X" /> 上の任意のループ（始点と終点が一致する連続な曲線）は、連続的に一点に縮めることができる。
+                    後の言葉（Chapter 2）で言えば、任意の基点 <InlineMath math="x_0" /> における基本群は自明な群となる（<InlineMath math="\pi_1(X, x_0) = \{e\}" />）。
                 </p>
             </ContentBox>
 
@@ -52,114 +65,56 @@ export default function CurvatureAndPrincipalNormal() {
                 title="Proof"
             >
                 <p>
-                    <InlineMath math="\alpha(s)" /> は弧長パラメータ付き曲線であるため、接ベクトル <InlineMath math="T(s)" /> の大きさは常に <InlineMath math="1" /> である。
-                    すなわち、内積を用いて書くと、
-                    <BlockMath math="|T(s)|^2 = T(s) \cdot T(s) = 1" />
-                    となる。
+                    <InlineMath math="X" /> が可縮であるから、ある点 <InlineMath math="x_0 \in X" /> とホモトピー <InlineMath math="H : X \times [0,1] \to X" /> が存在して、<InlineMath math="H(x,0) = x" /> かつ <InlineMath math="H(x,1) = x_0" /> を満たす。
                 </p>
                 <p>
-                    この両辺を <InlineMath math="s" /> で微分する。積の微分公式（ライプニッツ則）より、
-                    <BlockMath math="T'(s) \cdot T(s) + T(s) \cdot T'(s) = \frac{d}{ds}(1) = 0" />
-                    <BlockMath math="2 (T(s) \cdot T'(s)) = 0" />
-                    <BlockMath math="T(s) \cdot T'(s) = 0" />
-                    となり、<InlineMath math="T(s)" /> と <InlineMath math="T'(s)" /> が直交することが示された。
+                    <InlineMath math="X" /> 上の任意のループ <InlineMath math="\gamma : [0,1] \to X" /> を考える。このループとホモトピー <InlineMath math="H" /> を合成した写像 <InlineMath math="F(s, t) = H(\gamma(s), t)" /> を考えると、
+                    <BlockMath math="F(s, 0) = H(\gamma(s), 0) = \gamma(s)" />
+                    <BlockMath math="F(s, 1) = H(\gamma(s), 1) = x_0" />
+                    となり、これはループ <InlineMath math="\gamma" /> が連続的に定点 <InlineMath math="x_0" /> へと変形（縮小）されることを示している（※厳密な基点付きホモトピーの議論は Chapter 2 で行う）。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                最も基本的な図形である「円」の曲率を計算してみましょう。
-            </p>
-
-            <ContentBox
-                type="example"
-                title="Example 1.2-1 (円の曲率)"
-            >
-                <p>
-                    半径 <InlineMath math="r" /> の円を弧長パラメータ <InlineMath math="s" /> で表示すると、次のようになる（角速度が <InlineMath math="1/r" /> になることに対応する）。
-                    <BlockMath math="\alpha(s) = \left( r\cos\frac{s}{r}, r\sin\frac{s}{r}, 0 \right)" />
-                </p>
-                <p>
-                    単位接ベクトル <InlineMath math="T(s)" /> は、
-                    <BlockMath math="T(s) = \alpha'(s) = \left( -\sin\frac{s}{r}, \cos\frac{s}{r}, 0 \right)" />
-                    となる（確かに <InlineMath math="|T(s)| = 1" /> である）。
-                </p>
-                <p>
-                    さらに <InlineMath math="s" /> で微分すると、
-                    <BlockMath math="T'(s) = \alpha''(s) = \left( -\frac{1}{r}\cos\frac{s}{r}, -\frac{1}{r}\sin\frac{s}{r}, 0 \right)" />
-                    となる。したがって曲率 <InlineMath math="\kappa" /> は、
-                    <BlockMath math="\kappa = |T'(s)| = \sqrt{\left(-\frac{1}{r}\cos\frac{s}{r}\right)^2 + \left(-\frac{1}{r}\sin\frac{s}{r}\right)^2} = \frac{1}{r}" />
-                    となる。
-                </p>
-                <p>
-                    すなわち、<strong>半径 <InlineMath math="r" /> の円の曲率は、至る所で一定値 <InlineMath math="1/r" /> になる</strong>。半径が小さい（カーブが急な）円ほど曲率が大きくなり、直感と一致することがわかる。
-                </p>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">主法線ベクトル</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可縮でない空間</h2>
 
             <p className="leading-relaxed">
-                先ほどの命題から、接ベクトルの変化の方向 <InlineMath math="T'(s)" /> は、進行方向に垂直であることがわかりました。この方向を指す単位ベクトルを定義します。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 1.2-2 (主法線ベクトル)"
-            >
-                <p>
-                    曲率がゼロでない（<InlineMath math="\kappa(s) > 0" />）点において、<InlineMath math="T'(s)" /> と同じ方向を向く単位ベクトルを<strong>主法線ベクトル（principal normal vector）</strong>と呼び、<InlineMath math="N(s)" /> で表す。
-                    <BlockMath math="N(s) = \frac{T'(s)}{|T'(s)|} = \frac{T'(s)}{\kappa(s)}" />
-                </p>
-                <p>
-                    この定義より、次のような関係式が得られる。
-                    <BlockMath math="T'(s) = \kappa(s) N(s)" />
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                主法線ベクトル <InlineMath math="N(s)" /> は、進行方向 <InlineMath math="T(s)" /> に直交し、曲線が「曲がろうとしている方向（内側）」を指し示します。
+                すべての空間が点に潰せるわけではありません。「穴」がある空間は、その穴の周りを回るループが引っかかってしまい、点に縮めることができません。
             </p>
 
             <ContentBox
                 type="example"
-                title="Example 1.2-2 (円の主法線ベクトル)"
+                title={<span>Example 1.2-2 (<InlineMath math="S^1" /> は可縮でない)</span>}
             >
                 <p>
-                    Example 1.2-1 の円について、主法線ベクトルを求める。
+                    円周 <InlineMath math="S^1" /> は可縮ではない。すなわち <InlineMath math="S^1 \not\simeq \{\mathrm{pt}\}" /> である。
                 </p>
                 <p>
-                    <InlineMath math="T'(s)" /> と曲率 <InlineMath math="\kappa = 1/r" /> を用いると、
-                    <BlockMath math="\begin{aligned} N(s) &= \frac{T'(s)}{\kappa} = r \cdot \left( -\frac{1}{r}\cos\frac{s}{r}, -\frac{1}{r}\sin\frac{s}{r}, 0 \right) \\ &= \left( -\cos\frac{s}{r}, -\sin\frac{s}{r}, 0 \right) \end{aligned}" />
-                    となる。
-                </p>
-                <p>
-                    このベクトルは、円周上の点 <InlineMath math="\alpha(s)" /> の位置ベクトルとちょうど逆向き（内向き）である。すなわち、<strong>円の主法線ベクトルは常に円の中心を向いている</strong>。
+                    直感的には、<InlineMath math="S^1" /> を 1 周するループはどうやっても（<InlineMath math="S^1" /> の上を通る限り）一点に縮めることができないからである。この事実は、Chapter 3 で円周の基本群が <InlineMath math="\pi_1(S^1) \cong \mathbb{Z} \neq \{e\}" /> であることを証明することによって厳密に正当化される（可縮ならば基本群は自明でなければならないため、矛盾する）。
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="remark"
-                title="曲率 0 の点について"
+                title="可縮性と連結性の違い"
             >
                 <p>
-                    もしある点で曲率が <InlineMath math="\kappa(s) = 0" /> であった場合（すなわち <InlineMath math="T'(s) = \mathbf{0}" /> の場合）、主法線ベクトル <InlineMath math="N(s)" /> は定義できません（ゼロ割りになるため）。
+                    空間が可縮であるならば、任意の点はホモトピーの中心点 <InlineMath math="x_0" /> と連続な曲線（<InlineMath math="H(x, t)" /> の軌跡）で結べるため、必ず<strong>弧状連結</strong>になります。
                 </p>
                 <p>
-                    曲率が 0 の曲線とは、すなわち「直線」のことです。直線は曲がっていないため、「どちらに曲がろうとしているか（法線方向）」が一意に定まらないのは自然なことです。
-                </p>
-                <p>
-                    本コースの以降の議論（特にフレネ-セレ標構の構築）においては、原則として<strong>曲率が常に正（<InlineMath math="\kappa > 0" />）であるような曲線</strong>のみを対象として考えます。
+                    しかし、逆は一般に成立しません。例えば <InlineMath math="S^1" />（円周）や <InlineMath math="S^2" />（球面）は弧状連結ですが、可縮ではありません（それぞれ 1 次元の穴、2 次元の穴が空いているため）。可縮性は「いかなる次元の穴も存在しない」という、単なる連結性よりもはるかに強い条件なのです。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>接ベクトル <InlineMath math="T(s)" /> の変化率の大きさを曲率 <InlineMath math="\kappa(s)" /> といい、曲線の曲がり具合を表す。</li>
-                    <li><InlineMath math="T'(s)" /> の向きを表す単位ベクトルを主法線ベクトル <InlineMath math="N(s)" /> といい、曲線が曲がる内側を指す。</li>
-                    <li><InlineMath math="T(s)" /> と <InlineMath math="N(s)" /> は直交しており、<InlineMath math="T'(s) = \kappa(s)N(s)" /> の関係がある。</li>
+                    <li>一点空間とホモトピー同値な空間を<strong>可縮空間</strong>という。これは恒等写像が定値写像にホモトピックであることと同値である。</li>
+                    <li>ユークリッド空間やその凸部分集合（円板や線分など）はすべて可縮である。</li>
+                    <li>可縮空間上のループは必ず一点に縮めることができる。</li>
+                    <li>円周 <InlineMath math="S^1" /> など、何らかの「穴」をもつ空間は可縮ではない。</li>
                 </ul>
             </ContentBox>
         </section>

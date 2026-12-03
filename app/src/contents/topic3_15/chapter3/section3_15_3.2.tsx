@@ -2,126 +2,129 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ExamplesOfNaturalTransformations() {
+export default function SatisfactionRelation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                自然変換の定義は非常に抽象的でしたが、具体例を見ることで「なぜこれが『自然』と呼ばれるのか」が腑に落ちるはずです。線形代数でよく知られた事実を、圏論の言葉で再翻訳してみましょう。
+                項が「個体」に解釈される方法が定義できました。次はいよいよ、論理式という「真偽を持つ主張」が、構造の中で「真」となるか「偽」となるかを厳密に定義します。これはアルフレト・タルスキによって定式化された、現代論理学の基礎となる定義です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">行列式の自然性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">充足関係の帰納的定義</h2>
 
             <p className="leading-relaxed">
-                行列式（Determinant）は、単なる「行列から数値への計算ルール」ではなく、関手から関手への自然変換としての実体を持っています。
+                論理式 <InlineMath math="\varphi" /> が、構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> のもとで「真」であるとき、「<InlineMath math="\mathcal{M}, \sigma" /> は <InlineMath math="\varphi" /> を<strong>充足する（satisfy）</strong>」といい、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> と書きます。
             </p>
 
             <ContentBox
-                type="example"
-                title="Example 3.2-1 (行列式の自然変換)"
+                type="definition"
+                title="Definition 3.2-1 (充足関係：タルスキの定義)"
             >
                 <p>
-                    可換環の圏 <InlineMath math="\mathbf{Ring}" /> から群の圏 <InlineMath math="\mathbf{Grp}" /> への2つの関手 <InlineMath math="GL_n" /> と <InlineMath math="(-)^\times" /> を考える。
+                    構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> のもとで、論理式 <InlineMath math="\varphi" /> が充足される（<InlineMath math="\mathcal{M}, \sigma \models \varphi" />）ことの定義を、<InlineMath math="\varphi" /> の構成に関する帰納法で与える。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>関手 <InlineMath math="GL_n" />： 環 <InlineMath math="R" /> に対して、<InlineMath math="n \times n" /> の可逆行列の群 <InlineMath math="GL_n(R)" /> を対応させる。</li>
-                    <li>関手 <InlineMath math="(-)^\times" />： 環 <InlineMath math="R" /> に対して、その単元（可逆元）のなす乗法群 <InlineMath math="R^\times" /> を対応させる。</li>
+                <ol className="list-decimal list-inside space-y-4 mt-2">
+                    <li>
+                        <strong>等号原子式：</strong> <InlineMath math="t_1, t_2" /> が項のとき。<br/>
+                        <InlineMath math="\mathcal{M}, \sigma \models t_1 = t_2 \iff t_1^{\mathcal{M},\sigma} = t_2^{\mathcal{M},\sigma}" /> <br/>
+                        （両辺の項の解釈先が、<InlineMath math="M" /> の元として完全に一致すること）
+                    </li>
+                    <li>
+                        <strong>述語原子式：</strong> <InlineMath math="P" /> が <InlineMath math="n" /> 引数述語記号のとき。<br/>
+                        <InlineMath math="\mathcal{M}, \sigma \models P(t_1, \ldots, t_n) \iff (t_1^{\mathcal{M},\sigma}, \ldots, t_n^{\mathcal{M},\sigma}) \in P^\mathcal{M}" /> <br/>
+                        （項の解釈先の組が、構造で指定された関係 <InlineMath math="P^\mathcal{M}" /> に属すること）
+                    </li>
+                    <li>
+                        <strong>命題結合子：</strong> <InlineMath math="\varphi, \psi" /> が論理式のとき。（命題論理と同じ）<br/>
+                        <ul className="list-disc list-inside ml-6 space-y-1">
+                            <li><InlineMath math="\mathcal{M}, \sigma \models \neg\varphi \iff \mathcal{M}, \sigma \not\models \varphi" /> （充足されないこと）</li>
+                            <li><InlineMath math="\mathcal{M}, \sigma \models \varphi \land \psi \iff \mathcal{M}, \sigma \models \varphi" /> かつ <InlineMath math="\mathcal{M}, \sigma \models \psi" /></li>
+                            <li><InlineMath math="\lor, \to, \leftrightarrow" /> についても同様。</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>量化子：</strong> ここで <InlineMath math="\sigma[x \mapsto a]" /> は、「変数 <InlineMath math="x" /> への割り当てだけを <InlineMath math="M" /> の元 <InlineMath math="a" /> に変更し、他の変数は <InlineMath math="\sigma" /> と同じにした新しい付値」を表す。<br/>
+                        <ul className="list-disc list-inside ml-6 space-y-2">
+                            <li>
+                                <InlineMath math="\mathcal{M}, \sigma \models \forall x\,\varphi \iff" /> <br/>対象領域 <InlineMath math="M" /> の<strong>すべての元 <InlineMath math="a" /> に対して</strong>、<InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi" /> が成り立つ。
+                            </li>
+                            <li>
+                                <InlineMath math="\mathcal{M}, \sigma \models \exists x\,\varphi \iff" /> <br/>対象領域 <InlineMath math="M" /> の<strong>ある元 <InlineMath math="a" /> が存在して</strong>、<InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi" /> が成り立つ。
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 3.2-1 (充足関係の計算)"
+            >
+                <p>
+                    対象領域を自然数 <InlineMath math="\mathbb{N} = \{0, 1, 2, \ldots\}" /> とし、<InlineMath math="<" /> を通常の大小関係とする構造 <InlineMath math="\mathcal{M} = \mathbb{N}" /> を考える。付値を <InlineMath math="\sigma(x) = 3" /> とする。
+                </p>
+                <ul className="list-disc list-inside space-y-4 mt-2">
+                    <li>
+                        <strong><InlineMath math="\mathcal{M}, \sigma \models \exists y\,(x < y)" /> か？</strong><br/>
+                        定義によれば、<InlineMath math="M" /> のある元 <InlineMath math="a" /> について <InlineMath math="\mathcal{M}, \sigma[y \mapsto a] \models x < y" /> となるか問われている。<br/>
+                        例えば <InlineMath math="a = 4" /> を選ぶ。新しい付値では <InlineMath math="x \mapsto 3, y \mapsto 4" /> となる。<br/>
+                        このとき <InlineMath math="3 <^\mathbb{N} 4" /> は真なので、<InlineMath math="\mathcal{M}, \sigma[y \mapsto 4] \models x < y" /> は成立。<br/>
+                        よって <InlineMath math="\exists y\,(x < y)" /> は充足される。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="\mathcal{M}, \sigma \models \forall y\,(y < x)" /> か？</strong><br/>
+                        定義によれば、すべての元 <InlineMath math="a \in \mathbb{N}" /> について <InlineMath math="\mathcal{M}, \sigma[y \mapsto a] \models y < x" /> となるか問われている。<br/>
+                        例えば <InlineMath math="a = 5" /> とすると、<InlineMath math="x \mapsto 3, y \mapsto 5" /> となり、<InlineMath math="5 <^\mathbb{N} 3" /> は偽である。<br/>
+                        成り立たない <InlineMath math="a" /> が存在したため、<InlineMath math="\forall y\,(y < x)" /> は充足されない。
+                    </li>
+                </ul>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">文の真偽と充足可能性</h2>
+
+            <p className="leading-relaxed">
+                自由変数を含まない「文」の場合、付値によらず構造だけで真偽が決まります。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 3.2-2 (文の真偽と充足可能性)"
+            >
+                <p>
+                    <strong>文の真偽：</strong> <InlineMath math="\varphi" /> が文（自由変数を持たない）であるとき、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> は付値 <InlineMath math="\sigma" /> の選び方に依存しない。このとき単に「<InlineMath math="\varphi" /> は <InlineMath math="\mathcal{M}" /> で真である」といい、
+                    <BlockMath math="\mathcal{M} \models \varphi" />
+                    と書く。
+                </p>
+                <p>
+                    <strong>充足可能性：</strong> 論理式 <InlineMath math="\varphi" /> に対して、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> となるような構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> の組が<strong>少なくとも1つ存在する</strong>とき、<InlineMath math="\varphi" /> は<strong>充足可能（satisfiable）</strong>であるという。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title="Example 3.2-2 (充足可能だがすべての構造で真ではない式)"
+            >
+                <p>
+                    文 <InlineMath math="\exists x\,(x \neq x)" /> は、いかなる構造においても偽となる。なぜなら等号は対象領域 <InlineMath math="M" /> での厳密な一致として解釈されるため、<InlineMath math="a \neq a" /> となる元 <InlineMath math="a" /> は存在しないからである。したがって充足不可能である。
+                </p>
+                <p>
+                    文 <InlineMath math="\varphi \equiv \exists x\,\forall y\,(x = y)" /> を考える。これは「対象領域には要素が1つしか存在しない」という意味の文である。
+                </p>
+                <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li><InlineMath math="M = \{0\}" /> のような1点集合を対象領域とする構造では、<InlineMath math="\mathcal{M} \models \varphi" /> は<strong>真</strong>である。したがって <InlineMath math="\varphi" /> は<strong>充足可能</strong>である。</li>
+                    <li>しかし、<InlineMath math="\mathbb{N}" /> や <InlineMath math="\mathbb{R}" /> のように要素が複数ある構造では、<InlineMath math="\mathcal{M} \models \varphi" /> は<strong>偽</strong>となる。</li>
                 </ul>
                 <p>
-                    このとき、<strong>行列式 <InlineMath math="\det" /> は、関手 <InlineMath math="GL_n" /> から 関手 <InlineMath math="(-)^\times" /> への自然変換である。</strong>
-                    <BlockMath math="\det : GL_n \Rightarrow (-)^\times" />
-                </p>
-                <p>
-                    <strong>自然性の確認：</strong><br/>
-                    任意の環準同型 <InlineMath math="f : R \to S" /> について、可換図式が成立するか確認する。
-                    <InlineMath math="R" /> 係数の行列 <InlineMath math="M" /> に、<InlineMath math="\eta_R = \det_R" /> を適用してから <InlineMath math="f" />（の群への制限）を適用すると <InlineMath math="f(\det_R(M))" /> となる。
-                    一方、行列 <InlineMath math="M" /> の各成分に <InlineMath math="f" /> を適用して <InlineMath math="S" /> 係数の行列 <InlineMath math="f(M)" /> に変換してから、<InlineMath math="S" /> 上での行列式 <InlineMath math="\det_S" /> を計算すると <InlineMath math="\det_S(f(M))" /> となる。
-                </p>
-                <p>
-                    行列式は成分の足し算と掛け算（多項式）だけで定義されており、環準同型 <InlineMath math="f" /> は足し算と掛け算を保存するため、
-                    <BlockMath math="f(\det_R(M)) = \det_S(f(M))" />
-                    が常に成立する。これが「行列式は環の取り替えに関して自然である」ことの証明である。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">二重双対への埋め込み</h2>
-
-            <p className="leading-relaxed">
-                線形代数において「ベクトル空間 <InlineMath math="V" /> とその双対空間 <InlineMath math="V^*" /> は、次元が同じなら同型だが、その同型は『自然』ではない」と習ったかもしれません。一方で「二重双対 <InlineMath math="V^{**}" /> との同型は『自然』である」とされます。この言葉の真意を自然変換で明らかにします。
-            </p>
-
-            <ContentBox
-                type="example"
-                title="Example 3.2-2 (二重双対への自然な埋め込み)"
-            >
-                <p>
-                    ベクトル空間の圏 <InlineMath math="\mathbf{Vect}" /> において、恒等関手 <InlineMath math="\mathrm{Id}" /> と、二重双対関手 <InlineMath math="(-)^{**}" /> の2つの関手を考える。
-                    各ベクトル空間 <InlineMath math="V" /> に対して、以下のような「評価写像（evaluation map）」<InlineMath math="\mathrm{ev}_V" /> を定義する。
-                    <BlockMath math="\mathrm{ev}_V : V \to V^{**}, \quad v \mapsto (\phi \mapsto \phi(v))" />
-                    （ベクトル <InlineMath math="v" /> を、「汎関数 <InlineMath math="\phi" /> を受け取って実数 <InlineMath math="\phi(v)" /> を返す関数」とみなす）
-                </p>
-                <p>
-                    この <InlineMath math="\mathrm{ev}" /> は、<InlineMath math="\mathrm{Id}" /> から <InlineMath math="(-)^{**}" /> への<strong>自然変換</strong>である。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 3.2-1 (評価写像の自然性)"
-            >
-                <p>
-                    評価写像の族 <InlineMath math="\mathrm{ev}" /> は、任意の線形写像 <InlineMath math="f : V \to W" /> に対して自然性条件
-                    <BlockMath math="f^{**} \circ \mathrm{ev}_V = \mathrm{ev}_W \circ f" />
-                    を満たす。有限次元ベクトル空間の圏に制限すれば、各成分 <InlineMath math="\mathrm{ev}_V" /> は全単射になるため、<InlineMath math="\mathrm{ev}" /> は<strong>自然同型</strong>となる。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    任意の <InlineMath math="v \in V" /> と、任意の汎関数 <InlineMath math="\psi \in W^*" /> に対して、両辺の写像が同じ結果を返すか計算する。
-                </p>
-                <p>
-                    <strong>右辺：</strong> <InlineMath math="(\mathrm{ev}_W \circ f)(v) = \mathrm{ev}_W(f(v))" />。これは「汎関数 <InlineMath math="\psi" /> に <InlineMath math="f(v)" /> を代入する関数」であるから、値は <InlineMath math="\psi(f(v))" />。
-                </p>
-                <p>
-                    <strong>左辺：</strong> <InlineMath math="f^{**}(\mathrm{ev}_V(v))" />。<InlineMath math="f^{**}" /> の定義（双対写像の双対）は、入力された <InlineMath math="V^{**}" /> の元に <InlineMath math="f^*" /> を前合成する操作である。
-                    したがって、この関数が <InlineMath math="\psi" /> を受け取ったときの値は、
-                    <BlockMath math="\mathrm{ev}_V(v)(f^*(\psi)) = \mathrm{ev}_V(v)(\psi \circ f)" />
-                    <InlineMath math="\mathrm{ev}_V(v)" /> の定義より、これは引数 <InlineMath math="\psi \circ f" /> に <InlineMath math="v" /> を代入する操作なので、値は <InlineMath math="(\psi \circ f)(v) = \psi(f(v))" /> となる。
-                </p>
-                <p>
-                    両辺の値が完全に一致したため、図式は可換であり、自然性が示された。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox
-                type="remark"
-                title="「自然」と「不自然」の境界線"
-            >
-                <p>
-                    有限次元において <InlineMath math="V" /> と双対空間 <InlineMath math="V^*" /> も次元が同じなので同型になります（<InlineMath math="V \cong V^*" />）。
-                    しかし、その同型写像を作るには「基底 <InlineMath math="e_1, \ldots, e_n" /> を人工的に選んで、双対基底に対応させる」という人為的な操作が必要です。
-                </p>
-                <p>
-                    基底の選び方は無数にあり、線形写像 <InlineMath math="f : V \to W" /> に合わせて基底をうまく取り替えることは一般には不可能です。つまり、<InlineMath math="\mathrm{Id}" /> と <InlineMath math="(-)^*" /> を結ぶ「自然変換の可換図式」を満たすような同型の族は<strong>存在しない</strong>ことが証明できます。
-                </p>
-                <p>
-                    圏論の自然変換は、数学者の「基底によらない、依怙贔屓のない美しい対応」という美意識に、完璧な数学的定義を与えたのです。
+                    このように、ある式が「数学的に常に正しい」わけではなくても、それを満たす特殊な世界（構造）を構築できるならば、それは充足可能と呼ばれる。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>行列式は、可逆行列の群から単元群への関手の間の<strong>自然変換</strong>である。</li>
-                    <li><InlineMath math="V" /> から <InlineMath math="V^{**}" /> への評価写像は、座標や基底に一切依存しないため<strong>自然変換</strong>となる（有限次元なら自然同型）。</li>
-                    <li>「自然である」とは、圏論の言葉で言えば「任意の射 <InlineMath math="f" /> に対して可換図式が成立する（対象の依怙贔屓がない）」ことと同義である。</li>
+                    <li>論理式が構造において真であることを<strong>充足関係（<InlineMath math="\models" />）</strong>と呼び、タルスキの定義によって帰納的に厳密に定式化される。</li>
+                    <li>量化子 <InlineMath math="\forall x" />、<InlineMath math="\exists x" /> は、付値の変数 <InlineMath math="x" /> への割り当てを、対象領域 <InlineMath math="M" /> のすべての元について動かして評価することで解釈される。</li>
+                    <li>文（自由変数なし）の真偽は構造のみで決まる。文を真にする構造が存在するとき、その文は<strong>充足可能</strong>であるという。</li>
                 </ul>
             </ContentBox>
         </section>

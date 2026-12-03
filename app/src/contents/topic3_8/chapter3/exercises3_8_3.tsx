@@ -2,235 +2,170 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_8_Chapter3() {
+export default function Exercises3_8_Chapter10() {
   return (
     <div>
       <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="3" number={1}>
+        <ExerciseProblem chapterId="10" number={1}>
           <p>
-            整数加法群 <InlineMath math="\mathbb{Z}" /> とその部分群 <InlineMath math="H = 5\mathbb{Z}" /> について、<InlineMath math="17" /> を含む剰余類（左剰余類）を <InlineMath math="a + 5\mathbb{Z} \ (0 \leq a < 5)" /> の形で答えよ。
+            コーシーの定理（Theorem 3.1-1）の主張を述べよ。
           </p>
           <ExerciseSolution>
             <p>
-              Definition 3.1-1 より、左剰余類 <InlineMath math="17 + 5\mathbb{Z}" /> は、<InlineMath math="17" /> と <InlineMath math="5" /> を法として合同な整数全体の集合である。
-            </p>
-            <BlockMath math="17 = 3 \times 5 + 2" />
-            <p>
-              より、<InlineMath math="17 \equiv 2 \pmod 5" /> である。したがって、
-            </p>
-            <BlockMath math="17 + 5\mathbb{Z} = 2 + 5\mathbb{Z}" />
-            <p>
-              となり、求める <InlineMath math="a" /> は <b>2</b> である。
+              有限群 <InlineMath math="G" /> と素数 <InlineMath math="p" /> について、<InlineMath math="p" /> が群の位数 <InlineMath math="|G|" /> を割り切るならば、<InlineMath math="G" /> には位数がちょうど <InlineMath math="p" /> である要素が存在する。
             </p>
           </ExerciseSolution>
         </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={2}>
+        <ExerciseProblem chapterId="10" number={2}>
           <p>
-            群 <InlineMath math="G" /> と部分群 <InlineMath math="H" /> に対し、関係 <InlineMath math="x \sim_H y \iff x^{-1}y \in H" /> が同値関係であることを示す際、「対称律」が成り立つことを Proposition 3.1-2 に基づいて証明せよ。
+            有限群 <InlineMath math="G" /> の位数が <InlineMath math="|G| = p^k m" /> （<InlineMath math="\gcd(p, m) = 1" />）であるとき、シロー <InlineMath math="p" />-部分群（Definition 3.2-1）の位数はいくつになるか答えよ。
           </p>
           <ExerciseSolution>
             <p>
-              対称律とは、<InlineMath math="x \sim_H y \implies y \sim_H x" /> が成り立つことである。
+              位数は <b><InlineMath math="p^k" /></b> である。
             </p>
-            <p>
-              <InlineMath math="x \sim_H y" /> と仮定すると、定義より <InlineMath math="x^{-1}y \in H" /> である。
-              <InlineMath math="H" /> は（部分）群であるため、任意の元の逆元も <InlineMath math="H" /> に属する（Proposition 2.1-1）。
-            </p>
-            <p>
-              したがって、
-            </p>
-            <BlockMath math="(x^{-1}y)^{-1} \in H \implies y^{-1}(x^{-1})^{-1} \in H \implies y^{-1}x \in H" />
-            <p>
-              となり、これは関係の定義より <InlineMath math="y \sim_H x" /> を意味する。よって対称律が成り立つ。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
           </ExerciseSolution>
         </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={3}>
+        <ExerciseProblem chapterId="10" number={3}>
           <p>
-            有限群 <InlineMath math="G" /> の位数が 24 で、その部分群 <InlineMath math="H" /> の位数が 6 であるとする。このとき、<InlineMath math="H" /> の <InlineMath math="G" /> における指数 <InlineMath math="[G : H]" /> を求めよ。
+            シローの第三定理（Theorem 3.3-3）において、シロー <InlineMath math="p" />-部分群の個数 <InlineMath math="n_p" /> が満たすべき 2 つの条件を挙げよ。
           </p>
           <ExerciseSolution>
-            <p>
-              ラグランジュの定理（Theorem 3.2-1）および指数の定義（Definition 3.2-1）を用いる。
-            </p>
-            <BlockMath math="|G| = |H| \cdot [G : H]" />
-            <p>
-              与えられた値を代入すると、
-            </p>
-            <BlockMath math="24 = 6 \cdot [G : H] \implies [G : H] = 4" />
-            <p>
-              したがって、指数は <b>4</b> である。これは、<InlineMath math="H" /> による <InlineMath math="G" /> の相異なる剰余類がちょうど 4 つ存在することを意味する。
-            </p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li><InlineMath math="n_p \equiv 1 \pmod p" /> （<InlineMath math="p" /> で割ると 1 余る）</li>
+              <li><InlineMath math="n_p \mid m" /> （<InlineMath math="p" /> と互いに素な成分 <InlineMath math="m" /> の約数である）</li>
+            </ol>
           </ExerciseSolution>
         </ExerciseProblem>
       </ExerciseCategory>
 
       <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="3" number={4}>
+        <ExerciseProblem chapterId="10" number={4}>
           <p>
-            3次対称群 <InlineMath math="S_3 = \{e, (123), (132), (12), (13), (23)\}" /> において、部分群 <InlineMath math="H = \{e, (12)\}" /> によるすべての左剰余類を具体的に書き上げよ。
+            位数が <InlineMath math="|G| = 12 = 2^2 \times 3" /> の群において、シローの第三定理を用いてシロー 3-部分群の個数 <InlineMath math="n_3" /> の候補をすべて挙げよ。
           </p>
           <ExerciseSolution>
             <p>
-              左剰余類は群全体を分割するため、重複のないように計算する。
+              <InlineMath math="p=3, m=4" /> である。
             </p>
-            <ul className="list-decimal list-inside space-y-4 mt-2">
-              <li>
-                <b>eH</b>：<InlineMath math="e\{e, (12)\} = \{e, (12)\}" />。これは部分群 <InlineMath math="H" /> 自身である。
-              </li>
-              <li>
-                <b>(13)H</b>：<InlineMath math="(13)\{e, (12)\} = \{(13), (13)(12)\} = \{(13), (132)\}" />。
-              </li>
-              <li>
-                <b>(23)H</b>：<InlineMath math="(23)\{e, (12)\} = \{(23), (23)(12)\} = \{(23), (123)\}" />。
-              </li>
+            <ul className="list-disc list-inside space-y-1 mt-2">
+              <li><InlineMath math="n_3 \equiv 1 \pmod 3 \implies 1, 4, 7, \ldots" /></li>
+              <li><InlineMath math="n_3 \mid 4 \implies 1, 2, 4" /></li>
             </ul>
             <p className="mt-2">
-              以上の 3 つが相異なる左剰余類である（ラグランジュの定理より個数は <InlineMath math="6/2 = 3" /> 個）。
+              両方を満たすのは <b>1 と 4</b> である。
             </p>
           </ExerciseSolution>
         </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={5}>
+        <ExerciseProblem chapterId="10" number={5}>
           <p>
-            フェルマーの小定理（Theorem 3.3-2）を用いて、<InlineMath math="3^{100}" /> を <InlineMath math="11" /> で割った余りを求めよ。
+            シロー <InlineMath math="p" />-部分群がただ 1 つしか存在しない（<InlineMath math="n_p = 1" />）ならば、それは正規部分群であることを、シローの第二定理（共役性）に基づいて説明せよ。
           </p>
           <ExerciseSolution>
             <p>
-              素数 <InlineMath math="p = 11" /> に対し、<InlineMath math="a = 3" /> は <InlineMath math="11" /> の倍数ではない。
-              フェルマーの小定理より、
-            </p>
-            <BlockMath math="3^{11-1} = 3^{10} \equiv 1 \pmod{11}" />
-            <p>
-              これを利用して指数の 100 を 10 で割ると、
-            </p>
-            <BlockMath math="3^{100} = (3^{10})^{10} \equiv 1^{10} = 1 \pmod{11}" />
-            <p>
-              したがって、余りは <b>1</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-
-        <ExerciseProblem chapterId="3" number={6}>
-          <p>
-            群 <InlineMath math="G" />、部分群 <InlineMath math="H, K" /> が <InlineMath math="G \supset H \supset K" /> を満たしているとする。
-            指数が <InlineMath math="[G : H] = 3, [H : K] = 2" /> のとき、指数 <InlineMath math="[G : K]" /> を求めよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Proposition 3.4-1（指数の推移性）を用いる。
-            </p>
-            <BlockMath math="[G : K] = [G : H][H : K]" />
-            <p>
-              値を代入して、
-            </p>
-            <BlockMath math="[G : K] = 3 \times 2 = 6" />
-            <p>
-              したがって、指数は <b>6</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-
-        <ExerciseProblem chapterId="3" number={7}>
-          <p>
-            位数が 15 の有限群 <InlineMath math="G" /> において、位数が 4 の部分群 <InlineMath math="H" /> が存在しない理由を説明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              ラグランジュの定理（Theorem 3.2-1）によれば、「有限群の部分群の位数は、必ず全体の位数の約数である」必要がある。
+              シローの第二定理より、任意の 2 つのシロー <InlineMath math="p" />-部分群は互いに共役である。
+              つまり、あるシロー <InlineMath math="p" />-部分群を <InlineMath math="P" /> とすると、すべてのシロー <InlineMath math="p" />-部分群の集合は <InlineMath math="\{gPg^{-1} \mid g \in G\}" /> と書ける。
             </p>
             <p className="mt-2">
-              群の位数は <InlineMath math="|G| = 15" /> であり、15 の正の約数は <InlineMath math="1, 3, 5, 15" /> のみである。
-              しかし、部分群の候補とされる位数は 4 であり、4 は 15 の約数ではない。
+              もし個数が 1 つしかないならば、任意の <InlineMath math="g \in G" /> について <InlineMath math="gPg^{-1} = P" /> でなければならない。これは <InlineMath math="P" /> が正規部分群である定義そのものである。
             </p>
-            <p className="mt-2">
-              したがって、位数が 4 の部分群は存在し得ない。
-            </p>
+          </ExerciseSolution>
+        </ExerciseProblem>
+
+        <ExerciseProblem chapterId="10" number={6}>
+          <p>
+            位数が 15 の群が必ず巡回群 <InlineMath math="\mathbb{Z}/15\mathbb{Z}" /> に同型であることを、シローの定理を用いて証明せよ（Theorem 3.4-1 の概略）。
+          </p>
+          <ExerciseSolution>
+            <ol className="list-decimal list-inside space-y-4">
+              <li>
+                <InlineMath math="n_5 \equiv 1 \pmod 5" /> かつ <InlineMath math="n_5 \mid 3 \implies n_5 = 1" />。よってシロー 5-部分群 <InlineMath math="Q" /> は正規部分群である。
+              </li>
+              <li>
+                <InlineMath math="n_3 \equiv 1 \pmod 3" /> かつ <InlineMath math="n_3 \mid 5 \implies n_3 = 1" />。よってシロー 3-部分群 <InlineMath math="P" /> は正規部分群である。
+              </li>
+              <li>
+                <InlineMath math="P \trianglelefteq G" /> かつ <InlineMath math="Q \trianglelefteq G" />。位数の因数分解に基づき、これらは互いに可換となり <InlineMath math="G" /> は直積 <InlineMath math="P \times Q \cong \mathbb{Z}/3\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}" /> となる。
+              </li>
+              <li>
+                中国剰余定理より、これは巡回群 <InlineMath math="\mathbb{Z}/15\mathbb{Z}" /> に同型である。
+              </li>
+            </ol>
+          </ExerciseSolution>
+        </ExerciseProblem>
+
+        <ExerciseProblem chapterId="10" number={7}>
+          <p>
+            位数が <InlineMath math="p^2" /> （<InlineMath math="p" /> は素数）である群 <InlineMath math="G" /> が必ずアーベル群になる理由として、中心 <InlineMath math="Z(G)" /> に関する商群 <InlineMath math="G/Z(G)" /> が巡回群になることを指摘する議論がある（Example 3.2-2）。この議論の要点を説明せよ。
+          </p>
+          <ExerciseSolution>
+            <ol className="list-decimal list-inside space-y-2">
+              <li><InlineMath math="p" />-群は自明でない中心を持つため、<InlineMath math="|Z(G)|" /> は <InlineMath math="p" /> または <InlineMath math="p^2" />。</li>
+              <li>もし <InlineMath math="|Z(G)| = p" /> ならば、商群 <InlineMath math="G/Z(G)" /> の位数は <InlineMath math="p" /> となり巡回群。</li>
+              <li>商群が巡回群なら元の群はアーベル群であるため、<InlineMath math="Z(G) = G" /> となり <InlineMath math="|Z(G)| = p^2" /> と矛盾。</li>
+              <li>ゆえに <InlineMath math="|Z(G)| = p^2" /> すなわち <InlineMath math="G = Z(G)" />。</li>
+            </ol>
           </ExerciseSolution>
         </ExerciseProblem>
       </ExerciseCategory>
 
       <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="3" number={8}>
+        <ExerciseProblem chapterId="10" number={8}>
           <p>
-            有限群 <InlineMath math="G" /> の部分群 <InlineMath math="H" /> に対し、任意の左剰余類 <InlineMath math="aH" /> の元の個数が <InlineMath math="|H|" /> に一致することを証明せよ。
+            位数 <InlineMath math="p^k" /> の <InlineMath math="p" />-群 <InlineMath math="G" /> が、各 <InlineMath math="0 \leq j \leq k" /> について位数 <InlineMath math="p^j" /> の正規部分群を必ず持つことを、中心の非自明性と帰納法を用いて証明せよ（Theorem 3.2-2）。
           </p>
           <ExerciseSolution>
             <p>
-              写像 <InlineMath math="f: H \to aH" /> を <InlineMath math="f(h) = ah" /> で定め、これが全単射であることを示せばよい。
+              数学的帰納法を用いる。<InlineMath math="k-1" /> で成立を仮定する。
             </p>
-            <ol className="list-decimal list-inside space-y-4 mt-4">
-              <li>
-                <b>全射性</b>：<InlineMath math="aH" /> の任意の元は、その定義より、ある <InlineMath math="h \in H" /> を用いて <InlineMath math="ah" /> と書ける。これは <InlineMath math="f(h)" /> の値そのものであるため、<InlineMath math="f" /> は全射である。
-              </li>
-              <li>
-                <b>単射性</b>：<InlineMath math="f(h_1) = f(h_2)" /> と仮定する。すると、
-                <BlockMath math="ah_1 = ah_2" />
-                である。左から逆元 <InlineMath math="a^{-1}" /> を掛ける（または左簡約法則を用いる）ことにより、
-                <BlockMath math="h_1 = h_2" />
-                が得られる。したがって、<InlineMath math="f" /> は単射である。
-              </li>
+            <ol className="list-decimal list-inside space-y-4 mt-2">
+              <li><InlineMath math="Z(G)" /> の非自明性より、位数 <InlineMath math="p" /> の要素 <InlineMath math="z \in Z(G)" /> が存在し、<InlineMath math="N = \langle z \rangle" /> は正規部分群となる。</li>
+              <li>商群 <InlineMath math="\bar{G} = G/N" /> の位数は <InlineMath math="p^{k-1}" />。</li>
+              <li>帰納法の仮定より、<InlineMath math="\bar{G}" /> は位数 <InlineMath math="p^{j-1}" /> の正規部分群 <InlineMath math="\bar{H}" /> を持つ。</li>
+              <li>対応定理より、これに対応する <InlineMath math="G" /> の正規部分群 <InlineMath math="H" /> は位数 <InlineMath math="p^{j-1} \times p = p^j" /> となる。</li>
             </ol>
-            <p className="mt-4">
-              以上より、<InlineMath math="f" /> は全単射であり、集合の大きさは等しい。ゆえに <InlineMath math="|aH| = |H|" /> である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
+            <p className="mt-2 text-right"><InlineMath math="\square" /></p>
           </ExerciseSolution>
         </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={9}>
+        <ExerciseProblem chapterId="10" number={9}>
           <p>
-            位数が素数 <InlineMath math="p" /> の群 <InlineMath math="G" /> は巡回群であることを、ラグランジュの定理を適用して示せ。
+            位数 30 の群は単純群ではないことを、シロー部分群の要素数を数え上げて矛盾を導く手法で証明せよ（Example 3.4-2）。
           </p>
           <ExerciseSolution>
             <p>
-              単位元でない任意の元 <InlineMath math="a \in G \setminus \{e\}" /> をとる。
-              <InlineMath math="a" /> が生成する巡回部分群 <InlineMath math="H = \langle a \rangle" /> を考える。
+              <InlineMath math="n_5 \in \{1, 6\}" /> かつ <InlineMath math="n_3 \in \{1, 10\}" />。
             </p>
-            <p>
-              ラグランジュの定理より、部分群の位数 <InlineMath math="|H|" /> は全体の位数 <InlineMath math="p" /> の約数でなければならない。
-              <InlineMath math="p" /> は素数なので、約数は 1 か <InlineMath math="p" /> のいずれかである。
-            </p>
-            <p>
-              ここで、<InlineMath math="a \in H" /> かつ <InlineMath math="a \neq e" /> より、<InlineMath math="H" /> には少なくとも 2 つの元（<InlineMath math="e" /> と <InlineMath math="a" />）が含まれるため（実際には位数の定義から明らか。詳細は§2.3）、<InlineMath math="|H| > 1" /> が成り立つ。
-            </p>
-            <p>
-              したがって、<InlineMath math="|H| = p" /> でなければならず、部分集合としての包含関係 <InlineMath math="H \subset G" /> と位数の同一性から <InlineMath math="H = G" /> が従う。
-              これは <InlineMath math="G" /> が一つの元から生成されることを示しており、ゆえに <InlineMath math="G" /> は巡回群である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-
-        <ExerciseProblem chapterId="3" number={10}>
-          <p>
-            群 <InlineMath math="G" /> の部分群 <InlineMath math="H" /> の指数が <InlineMath math="[G : H] = 2" /> であるとき、<InlineMath math="H" /> は正規部分群であることを証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              任意の <InlineMath math="g \in G" /> に対して <InlineMath math="gH = Hg" /> が成り立つことを示す。
-            </p>
-            <p>
-              <b>ケース1：<InlineMath math="g \in H" /> のとき</b><br />
-              <InlineMath math="H" /> は部分群なので、左右の剰余類はいずれも <InlineMath math="H" /> 自身に一致する。
-              <BlockMath math="gH = H = Hg" />
-              となり、等式が成り立つ。
-            </p>
-            <p>
-              <b>ケース2：<InlineMath math="g \notin H" /> のとき</b><br />
-              指数が 2 であることから、左剰余類による分割は <InlineMath math="G = H \sqcup gH" /> である。したがって、
-              <BlockMath math="gH = G \setminus H" />
-              である。同様に、右剰余類による分割は <InlineMath math="G = H \sqcup Hg" /> であるため、
-              <BlockMath math="Hg = G \setminus H" />
-              となり、集合として一致する。
-            </p>
+            <ul className="list-disc list-inside space-y-1 mt-2">
+              <li>もし <InlineMath math="n_5 = 6" /> かつ <InlineMath math="n_3 = 10" /> と仮定する。</li>
+              <li>位数 5 の要素は <InlineMath math="6 \times (5-1) = 24" /> 個。</li>
+              <li>位数 3 の要素は <InlineMath math="10 \times (3-1) = 20" /> 個。</li>
+              <li>合計 <InlineMath math="24 + 20 = 44 > 30" /> となり矛盾。</li>
+            </ul>
             <p className="mt-2">
-              いずれの場合も <InlineMath math="gH = Hg" /> が示されたため、<InlineMath math="H" /> は正規部分群である。
+              よって <InlineMath math="n_5 = 1" /> または <InlineMath math="n_3 = 1" /> のいずれかが成り立たなければならず、いずれの場合も位数が 5 または 3 の正規部分群が存在するため、単純群ではない。
             </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
+          </ExerciseSolution>
+        </ExerciseProblem>
+
+        <ExerciseProblem chapterId="10" number={10}>
+          <p>
+            シローの第一定理（存在）の証明において、二項係数 <InlineMath math="|\Omega| = \binom{p^k m}{p^k}" /> が <InlineMath math="p" /> で割り切れない（<InlineMath math="|\Omega| \not\equiv 0 \pmod p" />）という議論の要点を説明せよ。
+          </p>
+          <ExerciseSolution>
+            <p>
+              二項係数を積の形式で書くと：
+              <BlockMath math="\binom{p^k m}{p^k} = \frac{p^k m}{p^k} \prod_{i=1}^{p^k-1} \frac{p^k m - i}{p^k - i}" />
+            </p>
+            <ol className="list-decimal list-inside space-y-4">
+              <li>先頭の項は <InlineMath math="m" /> となり、<InlineMath math="p" /> と互いに素。</li>
+              <li>任意の <InlineMath math="1 \leq i < p^k" /> に対して、整数 <InlineMath math="i" /> が割り切れる最大の <InlineMath math="p" /> のべきを <InlineMath math="p^a" /> とすると、<InlineMath math="p^a \mid i" /> かつ <InlineMath math="a < k" />。</li>
+              <li>このとき、<InlineMath math="p^k m - i" /> も <InlineMath math="p^k - i" /> も <InlineMath math="p^a" /> で割り切れるが、<InlineMath math="p^{a+1}" /> では割り切れない（<InlineMath math="p^k" /> 側の方が高次であるため、低い次数の <InlineMath math="i" /> 側が支配する）。</li>
+              <li>ゆえに各分母分子で <InlineMath math="p" /> の因子がすべてキャンセルし合い、全体として <InlineMath math="p" /> の倍数にならない。</li>
+            </ol>
           </ExerciseSolution>
         </ExerciseProblem>
       </ExerciseCategory>

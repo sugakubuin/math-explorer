@@ -1,95 +1,129 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DiagramsAndCones() {
+export default function CompletenessTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                数学において「直積」「商」「引き戻し（ファイバー積）」といった概念は、一見ばらばらに見えますが、実はすべて「特定の形をした図式の極限（または余極限）」という全く同じ枠組みで統一的に記述できます。本章では、その基礎となる「図式」と「錐」の概念を導入します。
+                前章で触れた「構文論と意味論の一致」について、本章ではその決定的な定理である「ゲーデルの完全性定理」を詳しく見ていきます。これは1929年にクルト・ゲーデルの博士論文で証明され、数理論理学の歴史において最も重要な到達点の一つです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">図式の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">完全性定理の主張</h2>
 
             <p className="leading-relaxed">
-                圏論において、ある対象や射の集まりを「図式」として指定するには、小さな圏（添字圏）からの関手を用いるのが最も自然です。
+                完全性定理は、「意味論的に正しい（論理的帰結である）ならば、必ず形式的に証明できる」という強力な保証を与えます。
             </p>
 
             <ContentBox
-                type="definition"
-                title="Definition 5.1-1 (図式 / Diagram)"
+                type="theorem"
+                title="Theorem 5.1-1 (一階述語論理の完全性定理 / Gödel's Completeness Theorem)"
             >
                 <p>
-                    小圏 <InlineMath math="\mathcal{J}" />（添字圏, index category）と圏 <InlineMath math="\mathcal{C}" /> が与えられたとき、関手 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> を、<InlineMath math="\mathcal{C}" /> における <strong><InlineMath math="\mathcal{J}" />-型図式</strong> という。
+                    任意の理論 <InlineMath math="T" /> と文 <InlineMath math="\varphi" /> について、<InlineMath math="\varphi" /> が <InlineMath math="T" /> の論理的帰結であるならば、<InlineMath math="\varphi" /> は <InlineMath math="T" /> から証明可能である。
+                    <BlockMath math="T \models \varphi \implies T \vdash \varphi" />
                 </p>
                 <p>
-                    これは、<InlineMath math="\mathcal{J}" /> の形（ネットワーク構造）を、そのまま <InlineMath math="\mathcal{C}" /> の中に対象と射の配置として「描き出す」操作に他ならない。
+                    これは健全性定理（<InlineMath math="T \vdash \varphi \implies T \models \varphi" />）と合わせることで、以下の同値性として定式化される。
+                    <BlockMath math="T \vdash \varphi \iff T \models \varphi" />
                 </p>
+                <p>
+                    <strong>【等価な表現】</strong> 完全性定理は次のように言い換えることもできる：<br/>
+                    「理論 <InlineMath math="T" /> が無矛盾である（<InlineMath math="T \nvdash \bot" />）ことと、<InlineMath math="T" /> にモデルが存在する（<InlineMath math="T" /> が充足可能である）ことは同値である。」
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    対偶である「<InlineMath math="T \nvdash \varphi" /> ならば <InlineMath math="T \not\models \varphi" />」を示す。
+                    <InlineMath math="T \nvdash \varphi" /> と仮定すると、理論 <InlineMath math="T \cup \{\neg\varphi\}" /> は無矛盾である。
+                    この無矛盾な理論に対して、次節（§5.2）で解説する「ヘンキン構成」を適用することで、<InlineMath math="T \cup \{\neg\varphi\}" /> を満たすモデル <InlineMath math="\mathcal{M}" /> が実際に構築できる。
+                    このモデル <InlineMath math="\mathcal{M}" /> は <InlineMath math="T" /> を満たしつつ <InlineMath math="\varphi" /> を偽にする（<InlineMath math="\neg\varphi" /> を真にする）ため、<InlineMath math="T \not\models \varphi" /> が成立する。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="完全性と健全性の非対称性"
+            >
+                <p>
+                    健全性（<InlineMath math="\vdash \implies \models" />）の証明は、「公理が真であることを確認する」「推論規則（MPなど）が真を保存することを確認する」というステップを帰納法でたどるだけであり、比較的単純です。
+                </p>
+                <p>
+                    一方、完全性（<InlineMath math="\models \implies \vdash" />）の証明は非常に困難です。なぜなら、「証明できない（<InlineMath math="\nvdash" />）」という否定的な事実から出発して、「それが偽になるような都合のよい世界（モデル）を、無から構築（構成）して見せる」必要があるからです。この構築法（ヘンキン構成）については次節で詳しく見ます。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">完全性定理の応用</h2>
+
+            <p className="leading-relaxed">
+                完全性定理は単なる基礎づけにとどまらず、実際の数学において「存在の証明」などに強力に応用されます。
+            </p>
+
+            <ContentBox
+                type="corollary"
+                title="Corollary 5.1-1 (無矛盾ならばモデルが存在する)"
+            >
+                <p>
+                    理論 <InlineMath math="T" /> が矛盾を証明できない（<InlineMath math="T \nvdash \bot" />）ならば、<InlineMath math="T" /> を満たすモデル <InlineMath math="\mathcal{M}" /> が必ず存在する。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    完全性定理の対偶を用いる。
+                    <BlockMath math="T \nvdash \varphi \implies T \not\models \varphi" />
+                </p>
+                <p>
+                    ここで <InlineMath math="\varphi" /> として矛盾式 <InlineMath math="\bot" /> を取る。
+                    仮定より <InlineMath math="T \nvdash \bot" />（無矛盾）なので、<InlineMath math="T \not\models \bot" /> となる。
+                </p>
+                <p>
+                    <InlineMath math="T \not\models \bot" /> とは、「<InlineMath math="T" /> のすべてのモデルで <InlineMath math="\bot" /> が真になる」<strong>わけではない</strong>、という意味である。
+                    <InlineMath math="\bot" /> はいかなるモデルでも偽であるから、もし <InlineMath math="T" /> にモデルが一つも存在しなければ「条件を満たすモデルでは全て真」が空虚に成立してしまい <InlineMath math="T \models \bot" /> となってしまう。
+                </p>
+                <p>
+                    したがって、<InlineMath math="T \not\models \bot" /> が成り立つためには、<InlineMath math="T" /> の公理をすべて満たすモデルが少なくとも1つは存在しなければならない。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <ContentBox
                 type="example"
-                title="Example 5.1-1 (代表的な添字圏と図式)"
+                title="Example 5.1-1 (群論の定理の証明不可能性)"
             >
                 <p>
-                    添字圏 <InlineMath math="\mathcal{J}" /> の選び方によって、様々な図式の形が得られる。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>離散 2 点圏（<InlineMath math="\bullet \quad \bullet" />）：</strong> 射が恒等射しかない2つの対象からなる圏。<br/>
-                    これに対応する図式は、<InlineMath math="\mathcal{C}" /> の中の無関係な2つの対象のペア <InlineMath math="(A, B)" /> である。</li>
-                    <li><strong>並列射圏（<InlineMath math="\bullet \rightrightarrows \bullet" />）：</strong> 2つの対象の間に平行な2つの射がある圏。<br/>
-                    図式は、<InlineMath math="\mathcal{C}" /> における並行な2つの射 <InlineMath math="f, g : A \rightrightarrows B" /> である。</li>
-                    <li><strong>コスパン圏（<InlineMath math="\bullet \to \bullet \leftarrow \bullet" />）：</strong> 3つの対象と、真ん中へ向かう2つの射からなる圏。<br/>
-                    図式は、同じ対象に向かう射の対 <InlineMath math="A \xrightarrow{f} C \xleftarrow{g} B" />（コスパン）である。</li>
-                </ul>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">錐と余錐</h2>
-
-            <p className="leading-relaxed">
-                図式が与えられたとき、それを「外から一つにまとめる」ような視点を持つ対象を考えます。これが錐（すい）です。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 5.1-2 (錐と余錐 / Cone and Cocone)"
-            >
-                <p>
-                    <strong>錐（Cone）：</strong><br/>
-                    図式 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> に対する錐とは、<InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="N" />（頂点という）と、<InlineMath math="\mathcal{J}" /> の各対象 <InlineMath math="j" /> ごとに定まる射の族 <InlineMath math="\lambda_j : N \to D(j)" /> の組 <InlineMath math="(N, \{\lambda_j\})" /> であり、次の条件を満たすものである。
-                </p>
-                <ul className="list-disc list-inside mt-1 mb-3">
-                    <li><InlineMath math="\mathcal{J}" /> の任意の射 <InlineMath math="f : j \to k" /> に対して、<InlineMath math="D(f) \circ \lambda_j = \lambda_k" /> が可換になる。</li>
-                </ul>
-                <p>
-                    <strong>余錐（Cocone）：</strong><br/>
-                    矢印の向きをすべて逆にしたもの。すなわち対象 <InlineMath math="N" /> と、図式から <InlineMath math="N" /> へ向かう射の族 <InlineMath math="\lambda_j : D(j) \to N" /> の組で、任意の射 <InlineMath math="f : j \to k" /> に対して <InlineMath math="\lambda_k \circ D(f) = \lambda_j" /> が可換になるもの。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 5.1-2 (積の錐)"
-            >
-                <p>
-                    離散 2 点圏 <InlineMath math="\mathcal{J} = \{1, 2\}" /> に対応する図式 <InlineMath math="D(1) = A" />, <InlineMath math="D(2) = B" /> に対する錐を考える。
+                    群の公理系 <InlineMath math="T_{\mathrm{Grp}}" /> を用いて、「任意の群はアーベル群である（<InlineMath math="\forall x\,\forall y\,(xy=yx)" />）」という命題 <InlineMath math="\varphi" /> が証明可能かどうかを考える。
                 </p>
                 <p>
-                    添字圏 <InlineMath math="\mathcal{J}" /> には恒等射以外の射が存在しないため、「可換になるべき条件」は一切発生しない。
-                    したがって、この図式に対する頂点 <InlineMath math="N" /> からの錐とは、単なる「射のペア <InlineMath math="(N \to A, N \to B)" />」のことである。
+                    完全性定理により、<InlineMath math="T_{\mathrm{Grp}} \vdash \varphi" /> と <InlineMath math="T_{\mathrm{Grp}} \models \varphi" /> は同値である。<InlineMath math="\models" /> は「すべての群で可換性が成り立つ」ことを意味する。
+                    しかし、対称群 <InlineMath math="S_3" /> などの非可換群（モデル）が存在することを我々は知っている。
                 </p>
                 <p>
-                    集合論における「直積の普遍性（対象 <InlineMath math="X" /> から直積 <InlineMath math="A \times B" /> への写像は、<InlineMath math="X \to A" /> と <InlineMath math="X \to B" /> の写像のペアと一対一対応する）」は、まさにこの「錐」の構造を前提としていることがわかる。
+                    非可換群は <InlineMath math="T_{\mathrm{Grp}}" /> を満たすが <InlineMath math="\varphi" /> を満たさない（偽にする）モデルであるため、<InlineMath math="T_{\mathrm{Grp}} \not\models \varphi" /> である。
+                    よって完全性定理から直ちに <InlineMath math="T_{\mathrm{Grp}} \nvdash \varphi" />、すなわち「群の公理からは可換性を証明できない」ことが厳密に結論づけられる。
+                    （代数学で当たり前のように使っている「反例の提示による論証」は、根底では完全性定理によって正当化されているのである。）
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>対象の配置を圏論的に表現するものを<strong>図式</strong>と呼び、それは小圏からの関手 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> として定義される。</li>
-                    <li>図式のすべての対象へ、矛盾なく（可換に）射を伸ばす頂点 <InlineMath math="N" /> のことを、その図式上の<strong>錐（Cone）</strong>と呼ぶ。</li>
-                    <li>逆に、図式のすべての対象から矛盾なく射を集める頂点 <InlineMath math="N" /> のことを<strong>余錐（Cocone）</strong>と呼ぶ。</li>
+                    <li><strong>完全性定理：</strong> 意味論的帰結（<InlineMath math="\models" />）ならば、構文論的に証明可能（<InlineMath math="\vdash" />）である。</li>
+                    <li>完全性と健全性を合わせることで、一階述語論理において <InlineMath math="\vdash" /> と <InlineMath math="\models" /> は完全に同値となる。</li>
+                    <li>この定理の系として、「無矛盾な公理系には、必ずそれを満たす数学的モデル（構造）が存在する」ことが保証される。</li>
                 </ul>
             </ContentBox>
         </section>

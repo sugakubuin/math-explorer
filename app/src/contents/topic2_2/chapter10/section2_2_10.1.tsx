@@ -25,9 +25,17 @@ export default function Section2_2_10_1() {
                 </p>
                 <BlockMath math="\mathbf{r}: I \to \mathbb{R}^n, \quad t \mapsto \mathbf{r}(t) = \begin{pmatrix} x_1(t) \\ \vdots \\ x_n(t) \end{pmatrix}" />
                 <p className="mt-2">
-                    を<strong>パラメータ曲線</strong>（parametrized curve）、あるいは単に<strong>曲線</strong>と呼ぶ。
-                    変数 <InlineMath math="t" /> を<strong>パラメータ</strong>（媒介変数）と呼び、<InlineMath math="x_1(t), \dots, x_n(t)" /> の成分表示を曲線の<strong>パラメータ表示</strong>と呼ぶ。
+                    を<b>パラメータ曲線</b>（parametrized curve）、あるいは単に<b>曲線</b>と呼ぶ。
+                    変数 <InlineMath math="t" /> を<b>パラメータ</b>（媒介変数）と呼び、<InlineMath math="x_1(t), \dots, x_n(t)" /> の成分表示を曲線の<b>パラメータ表示</b>と呼ぶ。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.1-1 (円・楕円・螺旋のパラメータ表示)">
+                <p><InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t)" /> は単位円、<InlineMath math="\boldsymbol{r}(t) = (a\cos t, b\sin t)" /> は楕円、<InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t, t)" /> は円柱螺旋のパラメータ表示である。速度ベクトルは、それぞれ <InlineMath math="(-\sin t, \cos t)" />、<InlineMath math="(-a\sin t, b\cos t)" />、<InlineMath math="(-\sin t, \cos t, 1)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.1-2 (同じ曲線の異なるパラメータ表示)">
+                <p><InlineMath math="\boldsymbol{r}_1(t) = (\cos t, \sin t)" />（<InlineMath math="0 \le t \le 2\pi" />）と <InlineMath math="\boldsymbol{r}_2(t) = (\cos 2t, \sin 2t)" />（<InlineMath math="0 \le t \le \pi" />）は、どちらも単位円全体を1周するが、速度ベクトルの大きさは <InlineMath math="\|\boldsymbol{r}_1'\| = 1" />、<InlineMath math="\|\boldsymbol{r}_2'\| = 2" /> で異なる。</p>
             </ContentBox>
 
             <p>
@@ -52,9 +60,17 @@ export default function Section2_2_10_1() {
                 </p>
                 <BlockMath math="\mathbf{r}'(t) = \frac{d\mathbf{r}}{dt} = \begin{pmatrix} x_1'(t) \\ \vdots \\ x_n'(t) \end{pmatrix} \neq \mathbf{0}" />
                 <p className="mt-2">
-                    を満たすとき、曲線 <InlineMath math="\mathbf{r}" /> は<strong>正則</strong>（regular）であるという。あるいはこの曲線を<strong>正則曲線</strong>と呼ぶ。
+                    を満たすとき、曲線 <InlineMath math="\mathbf{r}" /> は<b>正則</b>（regular）であるという。あるいはこの曲線を<b>正則曲線</b>と呼ぶ。
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 10.1-3 (正則でない曲線)">
+                <p><InlineMath math="\boldsymbol{r}(t) = (t^2, t^3)" /> は <InlineMath math="t = 0" /> で <InlineMath math="\boldsymbol{r}'(0) = (0, 0) = \boldsymbol{0}" /> となり、原点に尖点（cusp）をもつ。また <InlineMath math="\boldsymbol{r}(t) = (t^3, t^3)" /> の像は直線 <InlineMath math="y = x" /> であるが、<InlineMath math="t = 0" /> で <InlineMath math="\boldsymbol{r}'(0) = \boldsymbol{0}" /> となるので、このパラメータ表示としては正則でない。</p>
+            </ContentBox>
+
+            <p>
+                ここまでの例から、正則性の仮定が曲線の形にどう関わるかを整理しておきます。
+            </p>
 
             <ContentBox type="remark" title="正則性の幾何学的意味">
                 <p>
@@ -77,34 +93,40 @@ export default function Section2_2_10_1() {
             </p>
 
             <ContentBox type="definition" title="Definition 10.1-3 (弧長パラメータ)">
-                <p>
-                    正則曲線 <InlineMath math="\mathbf{r}(t)" /> （<InlineMath math="a \le t \le b" />）に対して、基準点 <InlineMath math="\mathbf{r}(a)" /> から曲線に沿って測った長さ <InlineMath math="s" /> は次のように表される（次節で詳述）：
-                </p>
-                <BlockMath math="s = s(t) = \int_a^t \|\mathbf{r}'(\tau)\| \, d\tau" />
-                <p className="mt-2">
-                    曲線が正則（<InlineMath math="\|\mathbf{r}'(\tau)\| > 0" />）であれば、積分の性質から <InlineMath math="s(t)" /> は狭義単調増加関数となり、逆関数 <InlineMath math="t = t(s)" /> が存在する。
-                </p>
-                <p className="mt-2">
-                    このとき、パラメータを元の <InlineMath math="t" /> から <InlineMath math="s" /> に取り替えて得られる新しいパラメータ表示
-                </p>
-                <BlockMath math="\tilde{\mathbf{r}}(s) = \mathbf{r}(t(s))" />
-                <p className="mt-2">
-                    を、<strong>弧長パラメータによる表示</strong>（または自然なパラメータ表示）と呼ぶ。
-                </p>
+                <p>正則曲線 <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \le t \le b" />）に対して、基準点 <InlineMath math="\boldsymbol{r}(a)" /> から曲線に沿って測った長さ（次節で厳密に定義する）は</p>
+                <BlockMath math="s = s(t) = \int_a^t \|\boldsymbol{r}'(\tau)\|\,d\tau" />
+                <p className="mt-2">で与えられる。<InlineMath math="s(t)" /> が逆関数 <InlineMath math="t = t(s)" /> をもつこと（Proposition 10.1-1）を用いて、パラメータを <InlineMath math="t" /> から <InlineMath math="s" /> に取り替えた表示</p>
+                <BlockMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" />
+                <p className="mt-2">を、<b>弧長パラメータ</b>による表示（自然なパラメータ表示）と呼ぶ。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.1-4 (円の弧長パラメータ表示)">
+                <p>半径 <InlineMath math="R" /> の円 <InlineMath math="\boldsymbol{r}(t) = (R\cos t, R\sin t)" /> では <InlineMath math="\|\boldsymbol{r}'(t)\| = R" /> であるから、<InlineMath math="s = Rt" /> である。<InlineMath math="t = s/R" /> を代入すると <InlineMath math="\boldsymbol{r}(s) = \left(R\cos\dfrac{s}{R}, R\sin\dfrac{s}{R}\right)" /> であり、<InlineMath math="\boldsymbol{r}'(s) = \left(-\sin\dfrac{s}{R}, \cos\dfrac{s}{R}\right)" /> の大きさは <InlineMath math="1" /> である。</p>
+            </ContentBox>
+
+            <p>
+                弧長パラメータへの取り替えが、一般の正則曲線に対して常に可能であることを示します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 10.1-1 (正則曲線の弧長パラメータ化)">
+                <p><InlineMath math="\boldsymbol{r}: [a,b] \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級の正則曲線とし、<InlineMath math="s(t) = \int_a^t\|\boldsymbol{r}'(\tau)\|\,d\tau" /> とおく。このとき、<InlineMath math="s" /> は <InlineMath math="[a,b]" /> から <InlineMath math="[0, L]" />（<InlineMath math="L = s(b)" />）への狭義単調増加な <InlineMath math="C^1" /> 級の全単射であり、逆関数 <InlineMath math="t(s)" /> も <InlineMath math="C^1" /> 級である。さらに <InlineMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="\left\|\dfrac{d\tilde{\boldsymbol{r}}}{ds}\right\| = 1" /> をみたす。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\|\boldsymbol{r}'\|" /> は連続であるから、微積分学の基本定理より <InlineMath math="s'(t) = \|\boldsymbol{r}'(t)\|" /> であり、これは連続で、正則性より <InlineMath math="s'(t) > 0" /> である。したがって <InlineMath math="s" /> は <InlineMath math="C^1" /> 級の狭義単調増加関数であり、<InlineMath math="[a,b]" /> から <InlineMath math="[0,L]" /> への全単射である。逆関数の微分法則により、逆関数 <InlineMath math="t(s)" /> は微分可能で <InlineMath math="t'(s) = \dfrac{1}{s'(t(s))} = \dfrac{1}{\|\boldsymbol{r}'(t(s))\|}" /> であり、これは連続であるから <InlineMath math="t(s)" /> は <InlineMath math="C^1" /> 級である。連鎖律より</p>
+                <BlockMath math="\frac{d\tilde{\boldsymbol{r}}}{ds} = \boldsymbol{r}'(t(s))\,t'(s) = \frac{\boldsymbol{r}'(t(s))}{\|\boldsymbol{r}'(t(s))\|}" />
+                <p className="mt-2">であり、この大きさは <InlineMath math="1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                弧長によるパラメータ付けの意義を、次の観点からまとめておきます。
+            </p>
+
             <ContentBox type="remark" title="弧長パラメータの最大の特徴">
-                <p>
-                    弧長パラメータ表示 <InlineMath math="\mathbf{r}(s)" /> （通常記号を簡略化して <InlineMath math="\tilde{\mathbf{r}}" /> とは書かないことが多い）での速度ベクトルを微分 <InlineMath math="d/ds" /> を用いて計算すると、連鎖律より
-                </p>
-                <BlockMath math="\frac{d\mathbf{r}}{ds} = \frac{d\mathbf{r}}{dt} \frac{dt}{ds} = \mathbf{r}'(t) \cdot \frac{1}{ds/dt} = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}" />
-                <p className="mt-2">
-                    となります。これは直ちに
-                </p>
-                <BlockMath math="\left\| \frac{d\mathbf{r}}{ds} \right\| = 1" />
-                <p className="mt-2">
-                    であることを意味します。つまり、弧長パラメータ表示とは、<strong>「常に速さ 1 で曲線上を移動する」ような究極の等速運動表示</strong>なのです。これにより、パラメータの「速さ」という不要な情報を削ぎ落とし、曲線の「幾何学的な形状」純粋に向き合うことが可能になります。
-                </p>
+                <p>弧長パラメータ表示は、曲線上を常に速さ <InlineMath math="1" /> で動く等速運動の表示です。パラメータの取り方による「速さ」の違いが消えるので、曲線の形そのものがもつ性質（曲がり具合を表す曲率など）を、パラメータの取り方に依存せずに調べるための標準的な道具になります。次節以降で扱う弧長の計算や、曲率・フルネ・セレ標構の定義は、この表示を用いると簡潔に表せます。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -113,6 +135,7 @@ export default function Section2_2_10_1() {
                     <li>パラメータ曲線は、1次元のパラメータ <InlineMath math="t" /> から空間への連続写像として定義される。</li>
                     <li>正則曲線とは、至る所で速度ベクトルが零にならない（<InlineMath math="\mathbf{r}'(t) \neq \mathbf{0}" />）滑らかな曲線である。</li>
                     <li>弧長パラメータ <InlineMath math="s" /> を用いた表示は、常に速さ1で移動する自然なパラメータ表示であり、曲線の幾何学的な性質を調べるのに適している。</li>
+                    <li>正則曲線は弧長パラメータで表示でき、そのとき速度ベクトルの大きさは常に <InlineMath math="1" /> になる。</li>
                 </ul>
             </ContentBox>
 

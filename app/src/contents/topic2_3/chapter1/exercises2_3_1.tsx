@@ -90,7 +90,7 @@ export default function Exercises2_3_Chapter1() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Proposition 1.2-1 より、下組同士の元をすべて足し合わせた集合として定義される：
+                            Definition 1.2-3 より、下組同士の元をすべて足し合わせた集合として定義される：
                         </p>
                         <BlockMath math="A_{x+y} = \{a + b \mid a \in A_x, b \in A_y\}" />
                     </ExerciseSolution>

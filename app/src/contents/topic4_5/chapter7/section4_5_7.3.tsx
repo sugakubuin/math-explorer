@@ -2,129 +2,156 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MayerVietorisSequence() {
+export default function ProximalOperatorExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                多様体 <InlineMath math="M" /> のド・ラームコホモロジーを計算する強力な道具が<strong>マイヤー・ビエトリス完全系列（Mayer-Vietoris sequence）</strong>です。
-                これは、多様体を2つの開集合 <InlineMath math="U" /> と <InlineMath math="V" /> に分割し、それぞれのコホモロジー群と、その共通部分 <InlineMath math="U \cap V" /> のコホモロジー群から、元の多様体 <InlineMath math="M = U \cup V" /> のコホモロジー群を計算するための「長完全系列」と呼ばれる代数的な枠組みを提供します。
+            <p>
+                前節では近接作用素の理論的な性質とモローの分解定理について学びました。本節では、実際の凸最適化アルゴリズムで頻出する具体的な関数に対する近接作用素の計算例を見ていきます。
+                近接作用素が閉形式（解析的な式）で書けるかどうかは、アルゴリズムの実用性を大きく左右します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">マイヤー・ビエトリス完全系列の構成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">L1ノルムと二次関数</h2>
 
-            <p className="leading-relaxed">
-                まず、微分形式のレベルでの「短完全系列」を構成します。
-                <InlineMath math="M = U \cup V" />（<InlineMath math="U, V" /> は <InlineMath math="M" /> の開集合）とします。
-                包含写像 <InlineMath math="i_U : U \hookrightarrow M" />、<InlineMath math="i_V : V \hookrightarrow M" />、<InlineMath math="j_U : U \cap V \hookrightarrow U" />、<InlineMath math="j_V : U \cap V \hookrightarrow V" /> を考えます。
-                これらは引き戻しにより、微分形式の空間の間の写像を誘導します。
+            <p>
+                スパースモデリングなどで極めて重要な役割を果たす <InlineMath math="\ell_1" /> ノルムと、基本的な二次関数の近接作用素を計算します。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.3-1 (マイヤー・ビエトリス完全系列)">
+            <ContentBox type="example" title="Example 7.3-1（L1ノルムの近接作用素と軟閾値作用素）">
                 <p>
-                    <InlineMath math="M = U \cup V" />（<InlineMath math="U, V" /> は開集合）のとき、以下のコホモロジー群の長完全系列（long exact sequence）が存在する。
+                    関数 <InlineMath math="f(x) = \lambda \|x\|_1" /> （ただし <InlineMath math="\lambda > 0" />）の近接作用素を求める。<br />
+                    <InlineMath math="f(x)" /> は変数 <InlineMath math="x_i" /> ごとに分離可能であるため、近接作用素の最適化問題も各成分ごとに独立して解くことができる。すなわち、各 <InlineMath math="i" /> について以下の最小化問題を解けばよい。
                 </p>
-                <BlockMath math="\cdots \to H^k(M) \xrightarrow{r} H^k(U) \oplus H^k(V) \xrightarrow{s} H^k(U \cap V) \xrightarrow{\delta} H^{k+1}(M) \to \cdots" />
-                <p className="mt-2">
-                    ここで、<InlineMath math="r" /> と <InlineMath math="s" /> は包含写像から誘導される準同型であり、<InlineMath math="\delta" /> は<strong>接続準同型（connecting homomorphism）</strong>と呼ばれる、次数を1つ上げる写像である。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
+                <BlockMath math="p_i = \arg\min_{y_i \in \mathbb{R}} \left\{ \lambda |y_i| + \frac{1}{2} (y_i - x_i)^2 \right\}" />
                 <p>
-                    証明は、ホモロジー代数の「蛇の補題（Snake lemma）」または「ジグザグ補題（Zig-zag lemma）」を用いる標準的な構成である。
+                    フェルマの規則（Theorem 3.5-1）より、<InlineMath math="y_i = p_i" /> が最適解であるための必要十分条件は、劣微分の和の公式を用いて次のように書ける。
                 </p>
-                <p className="mt-2">
-                    <strong>Step 1: 微分形式の短完全系列の構成</strong>
+                <BlockMath math="0 \in \lambda \partial |\cdot|(p_i) + (p_i - x_i)" />
+                <p>
+                    絶対値関数の劣微分は、<InlineMath math="p_i > 0" /> のとき <InlineMath math="\{1\}" />、<InlineMath math="p_i < 0" /> のとき <InlineMath math="\{-1\}" />、<InlineMath math="p_i = 0" /> のとき <InlineMath math="[-1, 1]" /> である。これを用いて場合分けを行う。
                 </p>
-                <p className="mt-2">
-                    各次数 <InlineMath math="k" /> において、以下の系列を考える。
-                </p>
-                <BlockMath math="0 \to \Omega^k(M) \xrightarrow{r} \Omega^k(U) \oplus \Omega^k(V) \xrightarrow{s} \Omega^k(U \cap V) \to 0" />
-                <p className="mt-2">
-                    ここで、<InlineMath math="r(\omega) = (i_U^*\omega, i_V^*\omega) = (\omega|_U, \omega|_V)" />（制限写像の直和）とし、<InlineMath math="s(\omega_U, \omega_V) = j_U^*\omega_U - j_V^*\omega_V = \omega_U|_{U \cap V} - \omega_V|_{U \cap V}" />（差分写像）とする。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="r" /> は単射：<InlineMath math="\omega|_U = 0" /> かつ <InlineMath math="\omega|_V = 0" /> ならば、<InlineMath math="M = U \cup V" /> 全体で <InlineMath math="\omega = 0" /> である。</li>
-                    <li><InlineMath math="\mathrm{im}(r) = \ker(s)" />：<InlineMath math="s(\omega_U, \omega_V) = 0" /> は <InlineMath math="\omega_U|_{U \cap V} = \omega_V|_{U \cap V}" /> を意味する。このとき、<InlineMath math="\omega_U" /> と <InlineMath math="\omega_V" /> は <InlineMath math="M" /> 上の滑らかな形式 <InlineMath math="\omega" /> に貼り合わせることができるため、<InlineMath math="(\omega_U, \omega_V) = r(\omega)" /> となる。</li>
-                    <li><InlineMath math="s" /> は全射：任意の <InlineMath math="\eta \in \Omega^k(U \cap V)" /> に対して、<InlineMath math="M" /> の開被覆 <InlineMath math="\{U, V\}" /> に従属する1の分割 <InlineMath math="\{\rho_U, \rho_V\}" /> をとる。
-                        <InlineMath math="\omega_U = \rho_V \eta" />（<InlineMath math="U" /> 上にゼロ拡張）、<InlineMath math="\omega_V = -\rho_U \eta" />（<InlineMath math="V" /> 上にゼロ拡張）とおくと、<InlineMath math="\omega_U \in \Omega^k(U)" />、<InlineMath math="\omega_V \in \Omega^k(V)" /> であり、<InlineMath math="U \cap V" /> 上で <InlineMath math="s(\omega_U, \omega_V) = \rho_V \eta - (-\rho_U \eta) = (\rho_U + \rho_V)\eta = \eta" /> となる。
+                <ul>
+                    <li>
+                        <InlineMath math="x_i > \lambda" /> のとき：<InlineMath math="p_i > 0" /> と仮定すると、<InlineMath math="0 = \lambda \cdot 1 + p_i - x_i" /> より <InlineMath math="p_i = x_i - \lambda > 0" /> となり矛盾しない。
+                    </li>
+                    <li>
+                        <InlineMath math="x_i < -\lambda" /> のとき：<InlineMath math="p_i < 0" /> と仮定すると、<InlineMath math="0 = \lambda \cdot (-1) + p_i - x_i" /> より <InlineMath math="p_i = x_i + \lambda < 0" /> となり矛盾しない。
+                    </li>
+                    <li>
+                        <InlineMath math="|x_i| \le \lambda" /> のとき：<InlineMath math="p_i = 0" /> と仮定すると、<InlineMath math="0 \in \lambda [-1, 1] - x_i" /> すなわち <InlineMath math="x_i \in [-\lambda, \lambda]" /> となり条件を満たす。
                     </li>
                 </ul>
-                <p className="mt-2">
-                    したがって、この系列は短完全系列である。
+                <p>
+                    以上をまとめると、近接作用素の第 <InlineMath math="i" /> 成分は次のように表される。
                 </p>
-                <p className="mt-4">
-                    <strong>Step 2: 長完全系列の導出</strong>
+                <BlockMath math="p_i = \begin{cases} x_i - \lambda & (x_i > \lambda) \\ 0 & (|x_i| \le \lambda) \\ x_i + \lambda & (x_i < -\lambda) \end{cases}" />
+                <p>
+                    これは<b>軟閾値作用素（soft-thresholding operator）</b>と呼ばれ、次のように簡潔に書くこともできる。
                 </p>
-                <p className="mt-2">
-                    外微分 <InlineMath math="d" /> は制限写像と可換であるため、<InlineMath math="d \circ r = r \circ d" /> および <InlineMath math="d \circ s = s \circ d" /> が成り立つ。
-                    すなわち、短完全系列は <InlineMath math="d" /> とともに鎖複体（chain complex）の短完全系列をなす。
-                    ホモロジー代数のジグザグ補題により、この短完全系列からコホモロジー群の長完全系列が自然に導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <BlockMath math="p_i = \mathrm{sign}(x_i)\max(|x_i| - \lambda, 0)" />
             </ContentBox>
+
+            <p>
+                この結果から分かるように、<InlineMath math="\ell_1" /> ノルムの近接作用素は、絶対値が <InlineMath math="\lambda" /> 以下の成分を完全にゼロに押し潰す性質を持っています。これがスパース性をもたらす本質的な理由です。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-2（二次関数の近接作用素）">
+                <p>
+                    関数 <InlineMath math="f(x) = \frac{1}{2} x^T A x + b^T x" /> （ただし <InlineMath math="A" /> は正定値対称行列、<InlineMath math="b \in \mathbb{R}^n" />）の近接作用素を求める。
+                </p>
+                <p>
+                    <InlineMath math="f" /> は微分可能であるため、近接作用素の定義における最適化問題の目的関数
+                </p>
+                <BlockMath math="g(y) = \frac{1}{2} y^T A y + b^T y + \frac{1}{2} \|y - x\|^2" />
+                <p>
+                    の勾配をゼロとおけばよい。最適解 <InlineMath math="y = p" /> における一階の最適性条件は以下の通りである。
+                </p>
+                <BlockMath math="\nabla g(p) = A p + b + (p - x) = 0"
+                />
+                <p>
+                    これを <InlineMath math="p" /> について解く。
+                </p>
+                <BlockMath math="\begin{aligned} (I + A)p &= x - b \\ p &= (I + A)^{-1}(x - b) \end{aligned}" />
+                <p>
+                    したがって、<InlineMath math="\mathrm{prox}_f(x) = (I + A)^{-1}(x - b)" /> となる。
+                </p>
+            </ContentBox>
+
+            <p>
+                二次関数の近接作用素を計算するには、連立一次方程式を解く（あるいは逆行列を掛ける）必要があることがわかります。<InlineMath math="A" /> が対角行列であれば計算は容易ですが、一般の正定値行列の場合は計算コストがかかる点に注意が必要です。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">接続準同型の明示</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数と射影</h2>
 
-            <p className="leading-relaxed">
-                長完全系列の中で最も非自明な写像が、次数を1つ上げる接続準同型 <InlineMath math="\delta : H^k(U \cap V) \to H^{k+1}(M)" /> です。
-                この写像が具体的にどのように構成されるか（ジグザグ補題の「蛇」の部分）を確認することは、計算上も理論上も重要です。
+            <p>
+                次に、凸集合の指示関数の近接作用素を考えます。前節のモローの分解定理の系（Corollary 7.2-1）で確認したように、指示関数の近接作用素は集合への直交射影に他なりません。
             </p>
 
-            <ContentBox type="example" title="Example 7.3-1 (接続準同型の構成)">
+            <ContentBox type="example" title="Example 7.3-3（閉球への射影）">
                 <p>
-                    <InlineMath math="[\eta] \in H^k(U \cap V)" /> をとり、その代表元を閉形式 <InlineMath math="\eta \in \Omega^k(U \cap V)" />（<InlineMath math="d\eta = 0" />）とする。
-                    <InlineMath math="\delta([\eta]) \in H^{k+1}(M)" /> を構成する手順は以下の通りである。
+                    半径 <InlineMath math="r" /> の閉球 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \|x\|_2 \le r\}" /> への射影 <InlineMath math="\mathrm{proj}_C(x)" /> を求める。これは指示関数 <InlineMath math="\delta_C" /> の近接作用素に等しい。
                 </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li>
-                        <strong><InlineMath math="s" /> の逆像をとる：</strong> Theorem 7.3-1 の証明の Step 1 で見たように、1の分割 <InlineMath math="\{\rho_U, \rho_V\}" /> を用いて、<InlineMath math="s(\omega_U, \omega_V) = \eta" /> となる <InlineMath math="(\omega_U, \omega_V)" /> を見つける。
-                        具体的には、<InlineMath math="\omega_U = \rho_V \eta" />、<InlineMath math="\omega_V = -\rho_U \eta" /> とすればよい。
-                    </li>
-                    <li>
-                        <strong><InlineMath math="d" /> を作用させる：</strong> これらに外微分を作用させる。
-                        <BlockMath math="d\omega_U = d(\rho_V \eta) = d\rho_V \wedge \eta + \rho_V d\eta = d\rho_V \wedge \eta" />
-                        <BlockMath math="d\omega_V = d(-\rho_U \eta) = -d\rho_U \wedge \eta - \rho_U d\eta = -d\rho_U \wedge \eta" />
-                        （ここで <InlineMath math="d\eta = 0" /> を用いた。）
-                    </li>
-                    <li>
-                        <strong><InlineMath math="r" /> の逆像をとる（貼り合わせる）：</strong> <InlineMath math="s \circ d = d \circ s" /> より、<InlineMath math="s(d\omega_U, d\omega_V) = d(s(\omega_U, \omega_V)) = d\eta = 0" /> である。
-                        短完全系列の完全性（<InlineMath math="\ker(s) = \mathrm{im}(r)" />）から、<InlineMath math="(d\omega_U, d\omega_V)" /> はある <InlineMath math="M" /> 上の形式 <InlineMath math="\omega \in \Omega^{k+1}(M)" /> の制限として得られる。
-                        実際、<InlineMath math="\rho_U + \rho_V = 1" /> より <InlineMath math="d\rho_U + d\rho_V = 0 \implies d\rho_V = -d\rho_U" /> であるため、<InlineMath math="U \cap V" /> 上で <InlineMath math="d\omega_U = d\omega_V" /> が成り立っており、これらは <InlineMath math="M" /> 上で滑らかに貼り合わさる。
-                    </li>
-                    <li>
-                        <strong>コホモロジー類をとる：</strong> 得られた <InlineMath math="\omega" /> は <InlineMath math="d\omega|_U = d(d\omega_U) = 0" /> かつ <InlineMath math="d\omega|_V = 0" /> より閉形式である。
-                        この <InlineMath math="[\omega]" /> を <InlineMath math="\delta([\eta])" /> と定義する。
-                    </li>
-                </ol>
-                <p className="mt-2">
-                    まとめると、接続準同型は代表元を用いて
+                <p>
+                    <InlineMath math="x \in C" /> の場合は、明らかに <InlineMath math="p = x" /> が最小値を与える。そうでない場合、すなわち <InlineMath math="\|x\|_2 > r" /> の場合を考える。<br />
+                    幾何学的に、原点から <InlineMath math="x" /> へ向かう半直線と球面の交点が最近傍点となる。これを示す。
                 </p>
-                <BlockMath math="\delta([\eta]) = [d(\rho_V \eta)]" />
-                <p className="mt-2">
-                    と明示的に書くことができる。
+                <p>
+                    候補点として <InlineMath math="p = r \frac{x}{\|x\|_2}" /> をとる。任意の <InlineMath math="y \in C" /> に対して、射影の特徴づけ（Proposition 1.5-1）である <InlineMath math="\langle x - p, y - p \rangle \le 0" /> が成り立つか確認する。
+                </p>
+                <BlockMath math="\begin{aligned} \langle x - p, y - p \rangle &= \left\langle x - r\frac{x}{\|x\|_2}, y - r\frac{x}{\|x\|_2} \right\rangle \\ &= \left(1 - \frac{r}{\|x\|_2}\right) \left\langle x, y - r\frac{x}{\|x\|_2} \right\rangle \\ &= \left(1 - \frac{r}{\|x\|_2}\right) \left( \langle x, y \rangle - r\|x\|_2 \right) \end{aligned}" />
+                <p>
+                    コーシー・シュワルツの不等式より <InlineMath math="\langle x, y \rangle \le \|x\|_2 \|y\|_2 \le \|x\|_2 r" /> であるため、<InlineMath math="\langle x, y \rangle - r\|x\|_2 \le 0" /> となる。また仮定より <InlineMath math="1 - r/\|x\|_2 > 0" /> である。したがって <InlineMath math="\langle x - p, y - p \rangle \le 0" /> が示された。
+                </p>
+                <p>
+                    以上より、射影の明示公式は以下のようになる。
+                </p>
+                <BlockMath math="\mathrm{proj}_C(x) = \begin{cases} x & (\|x\|_2 \le r) \\ r \frac{x}{\|x\|_2} & (\|x\|_2 > r) \end{cases}" />
+            </ContentBox>
+
+            <p>
+                アフィン集合への射影は、線形代数における直交射影の概念と直接的に対応します。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-4（アフィン集合への射影）">
+                <p>
+                    アフィン集合 <InlineMath math="C = \{x \in \mathbb{R}^n \mid Ax = b\}" /> への射影を求める。ここで行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> は行フルランク（<InlineMath math="AA^T" /> が正則）とする。
+                </p>
+                <p>
+                    最適化問題 <InlineMath math="\min_{p} \frac{1}{2}\|p - x\|^2 \quad \text{subject to} \quad Ap = b" /> を解くためにラグランジュ関数を導入する。
+                </p>
+                <BlockMath math="\mathcal{L}(p, \nu) = \frac{1}{2}\|p - x\|^2 + \nu^T (Ap - b)" />
+                <p>
+                    <InlineMath math="p" /> に関する一階条件は <InlineMath math="\nabla_p \mathcal{L} = (p - x) + A^T \nu = 0" /> であり、これから <InlineMath math="p = x - A^T \nu" /> を得る。<br />
+                    これを制約条件 <InlineMath math="Ap = b" /> に代入する。
+                </p>
+                <BlockMath math="\begin{aligned} A(x - A^T \nu) &= b \\ Ax - A A^T \nu &= b \\ \nu &= (A A^T)^{-1}(Ax - b) \end{aligned}" />
+                <p>
+                    したがって、求める射影は以下のようになる。
+                </p>
+                <BlockMath math="\mathrm{proj}_C(x) = x - A^T(A A^T)^{-1}(Ax - b)" />
+                <p>
+                    これは、Chapter 2-1「線形代数学II」で学ぶ正規方程式による射影の一般化となっている。
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="代数的トポロジーとの対応">
+            <ContentBox type="remark" title="近接作用素の計算効率とアルゴリズム">
                 <p>
-                    マイヤー・ビエトリス完全系列は、ド・ラームコホモロジー特有のものではありません。
-                    4-8 代数的トポロジー において、特異ホモロジーや特異コホモロジーに対しても全く同じ形の長完全系列が構成されます。
-                    この代数的な構造の類似性（ホモロジー代数の普遍性）が、最終的に「ド・ラームの定理（ド・ラームコホモロジーと特異コホモロジーの同型）」を証明する際の強力な帰納法の枠組みを提供します。
+                    これまでに見てきた例のように、近接作用素が閉形式（明示的な数式）で記述できる場合、アルゴリズムの1ステップを非常に高速に実行することができます。しかし、一般的な凸関数に対しては必ずしも閉形式が存在するとは限りません。
+                </p>
+                <p>
+                    閉形式が得られない場合、近接作用素を求めるための部分問題（内部ループ）をニュートン法などの反復法を用いて近似的に解く必要があります。近接作用素の効率的な計算（あるいは評価）が可能かどうかが、実用的な最適化アルゴリズムを選択する上での決定的な要因となります。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>マイヤー・ビエトリス完全系列は、多様体 <InlineMath math="M = U \cup V" /> のコホモロジーを <InlineMath math="U, V, U \cap V" /> のコホモロジーから計算する長完全系列である。</li>
-                    <li>証明は、微分形式の短完全系列を構成し、ジグザグ補題を適用することで行われる。</li>
-                    <li>接続準同型 <InlineMath math="\delta" /> は、1の分割を用いて局所的な形式を大域的に貼り合わせる操作として具体的に構成できる。</li>
+                    <li><InlineMath math="\ell_1" /> ノルムの近接作用素は、各成分に対する軟閾値作用素となる。これがスパース性を生む要因である。</li>
+                    <li>二次関数の近接作用素は連立一次方程式を解くことに帰着される。</li>
+                    <li>指示関数の近接作用素は凸集合への射影に一致し、球やアフィン集合については明示的な射影公式が存在する。</li>
+                    <li>近接作用素を閉形式で計算できるかどうかが、アルゴリズムの実用性に直結する。</li>
                 </ul>
             </ContentBox>
         </section>

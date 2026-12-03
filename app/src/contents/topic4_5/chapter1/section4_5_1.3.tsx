@@ -2,141 +2,92 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SmoothManifolds() {
+export default function ConvexSetTopologicalProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で見たように、多様体上の点に座標を入れる方法（チャート）は無数に存在し、それらが重なる部分では「座標変換」が生じます。
-                多様体上で微分積分学を展開するためには、どの座標系を使っても「滑らかさ」の概念が一致するように、座標変換自体が無限回微分可能（<InlineMath math="C^\infty" /> 級）であることを要求します。
-            </p>
+            <p>本節では、ユークリッド空間における凸集合の位相的性質について学びます。とくに、凸集合の内部や閉包が再び凸集合となること、そして「相対的内部」という凸解析特有の重要な概念を導入します。これらの性質は、後続の章で分離定理や双対性を厳密に扱うための不可欠な基礎となります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="C^\infty" />-アトラス</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">内部と閉包</h2>
 
-            <p>
-                すべての座標変換が滑らかであるようなアトラスを特別に区別して定義します。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 1.3-1 (<InlineMath math="C^\infty" />-アトラス)</span>}>
-                <p>
-                    位相多様体 <InlineMath math="M" /> のアトラス <InlineMath math="\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}_{\alpha \in A}" /> が <b><InlineMath math="C^\infty" />-アトラス（smooth atlas）</b> であるとは、任意の <InlineMath math="\alpha, \beta \in A" /> （ただし <InlineMath math="U_\alpha \cap U_\beta \neq \emptyset" />）に対して、座標変換
-                </p>
-                <BlockMath math="\varphi_\beta \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha \cap U_\beta) \to \varphi_\beta(U_\alpha \cap U_\beta)" />
-                <p className="mt-2">
-                    が <InlineMath math="\mathbb{R}^n" /> の開集合間の <InlineMath math="C^\infty" /> 級微分同相写像（<InlineMath math="C^\infty" />-diffeomorphism）であることをいう。
-                </p>
-            </ContentBox>
-
-            <p>
-                前節で計算した球面の立体射影は、まさにこの <InlineMath math="C^\infty" />-アトラスの例になっています。
-            </p>
-
-            <ContentBox type="example" title="Example 1.3-1">
-                <p>
-                    <strong><InlineMath math="S^2" /> の立体射影アトラス</strong>
-                </p>
-                <p className="mt-2">
-                    球面 <InlineMath math="S^2" /> に対して、北極からの立体射影チャート <InlineMath math="(U_N, \varphi_N)" /> と南極からの立体射影チャート <InlineMath math="(U_S, \varphi_S)" /> を考える。
-                    <InlineMath math="U_N \cup U_S = S^2" /> であるため、<InlineMath math="\mathcal{A} = \{(U_N, \varphi_N), (U_S, \varphi_S)\}" /> は <InlineMath math="S^2" /> のアトラスである。
-                </p>
-                <p className="mt-2">
-                    Example 1.2-2 で計算したように、座標変換 <InlineMath math="\varphi_S \circ \varphi_N^{-1}(u, v) = \left( \frac{u}{u^2+v^2}, \frac{v}{u^2+v^2} \right)" /> は、原点 <InlineMath math="(0,0)" /> を除く平面上で有理関数として表され、分母が <InlineMath math="0" /> にならないため <InlineMath math="C^\infty" /> 級である。
-                    逆変換 <InlineMath math="\varphi_N \circ \varphi_S^{-1}" /> も全く同じ形になるため同様に <InlineMath math="C^\infty" /> 級である。
-                </p>
-                <p className="mt-2">
-                    したがって、<InlineMath math="\mathcal{A}" /> は <InlineMath math="S^2" /> の <InlineMath math="C^\infty" />-アトラスである。
-                </p>
-            </ContentBox>
-
-            <p>
-                しかし、1つの多様体に対して <InlineMath math="C^\infty" />-アトラスは一通りには決まりません。本質的に同じ「滑らかな構造」を定めているアトラス同士を同一視するために、アトラスの「整合性」を定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.3-2 (整合性)">
-                <p>
-                    <InlineMath math="M" /> 上の2つの <InlineMath math="C^\infty" />-アトラス <InlineMath math="\mathcal{A}_1" /> と <InlineMath math="\mathcal{A}_2" /> が <b>整合する（compatible）</b> とは、その合併 <InlineMath math="\mathcal{A}_1 \cup \mathcal{A}_2" /> もまた <InlineMath math="C^\infty" />-アトラスになることをいう。
-                </p>
-                <p className="mt-2">
-                    すなわち、<InlineMath math="\mathcal{A}_1" /> の任意のチャートと <InlineMath math="\mathcal{A}_2" /> の任意のチャートの間の座標変換がすべて <InlineMath math="C^\infty" /> 級になることである。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">極大アトラスと滑らかな構造</h2>
-
-            <p>
-                整合するアトラスは、多様体上に「同じ微分の基準」を定めていると考えられます。
-                そこで、整合するチャートをすべて集めてしまった「極大アトラス」を考えることで、滑らかな構造を厳密に定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.3-3 (極大アトラスと滑らかな構造)">
-                <p>
-                    <InlineMath math="M" /> 上の <InlineMath math="C^\infty" />-アトラス <InlineMath math="\mathcal{A}_{\max}" /> が <b>極大アトラス（maximal atlas）</b> であるとは、<InlineMath math="\mathcal{A}_{\max}" /> と整合する任意のチャートがすでに <InlineMath math="\mathcal{A}_{\max}" /> に含まれていることをいう。
-                </p>
-                <p className="mt-2">
-                    位相多様体 <InlineMath math="M" /> に極大アトラス <InlineMath math="\mathcal{A}_{\max}" /> を一つ指定した組 <InlineMath math="(M, \mathcal{A}_{\max})" /> を <b>滑らかな多様体（smooth manifold）</b> または <b><InlineMath math="C^\infty" /> 多様体</b> といい、指定された極大アトラスを <InlineMath math="M" /> の <b>滑らかな構造（smooth structure）</b> という。
-                </p>
-            </ContentBox>
-
-            <p>
-                極大アトラスという概念は非常に巨大な集合ですが、幸いなことに、私たちが具体的なアトラスを一つ構成すれば、それを含む極大アトラスが自動的に一意に定まります。
-            </p>
+            <p>まず、凸集合に対する基本的な位相操作である閉包（closure）と内部（interior）について考えます。集合が凸であるという幾何学的な性質は、これらの位相的な操作を行っても保存されます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.3-1">
-                <p>
-                    位相多様体 <InlineMath math="M" /> 上の任意の <InlineMath math="C^\infty" />-アトラス <InlineMath math="\mathcal{A}" /> に対して、<InlineMath math="\mathcal{A}" /> を含む極大アトラス <InlineMath math="\mathcal{A}_{\max}" /> が一意に存在する。
-                </p>
+                <p>凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> の閉包 <InlineMath math="\overline{C}" /> と内部 <InlineMath math="\mathrm{int}(C)" /> は、ともに凸集合である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\mathcal{A}" /> と整合する <InlineMath math="M" /> 上のすべてのチャートの集合を <InlineMath math="\mathcal{A}_{\max}" /> と定義する。
-                </p>
-                <p className="mt-2">
-                    まず、<InlineMath math="\mathcal{A}_{\max}" /> 自身が <InlineMath math="C^\infty" />-アトラスであることを示す。
-                    <InlineMath math="(U, \varphi), (V, \psi) \in \mathcal{A}_{\max}" /> を任意の2つのチャートとする。これらが直接整合すること（座標変換が <InlineMath math="C^\infty" /> であること）を示せばよい。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="p \in U \cap V" /> を任意の点とする。<InlineMath math="\mathcal{A}" /> は <InlineMath math="M" /> を被覆するので、<InlineMath math="p \in W" /> となる <InlineMath math="\mathcal{A}" /> のチャート <InlineMath math="(W, \theta)" /> が存在する。
-                    <InlineMath math="\mathcal{A}_{\max}" /> の定義より、<InlineMath math="(U, \varphi)" /> も <InlineMath math="(V, \psi)" /> も <InlineMath math="(W, \theta)" /> と整合する。
-                    したがって、<InlineMath math="p" /> の近傍において座標変換を合成すると、
-                </p>
-                <BlockMath math="\psi \circ \varphi^{-1} = (\psi \circ \theta^{-1}) \circ (\theta \circ \varphi^{-1})" />
-                <p className="mt-2">
-                    となる。右辺の2つの写像はどちらも <InlineMath math="C^\infty" /> 級であるため、その合成である <InlineMath math="\psi \circ \varphi^{-1}" /> も <InlineMath math="p" /> の近傍で <InlineMath math="C^\infty" /> 級となる。
-                    <InlineMath math="p" /> は任意であったから、<InlineMath math="\mathcal{A}_{\max}" /> は <InlineMath math="C^\infty" />-アトラスである。
-                </p>
-                <p className="mt-2">
-                    構成から明らかに <InlineMath math="\mathcal{A} \subset \mathcal{A}_{\max}" /> であり、<InlineMath math="\mathcal{A}_{\max}" /> は極大である。
-                    また、アトラスの整合性は同値関係をなすため、極大アトラスの一意性も保証される。
-                </p>
+                <p>まず、閉包 <InlineMath math="\overline{C}" /> が凸であることを示す。任意の <InlineMath math="x, y \in \overline{C}" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。閉包の定義より、<InlineMath math="x_k \to x" /> および <InlineMath math="y_k \to y" /> となる <InlineMath math="C" /> 内の点列 <InlineMath math="(x_k)" />, <InlineMath math="(y_k)" /> が存在する。<InlineMath math="C" /> は凸集合であるため、すべての <InlineMath math="k" /> に対して <InlineMath math="\lambda x_k + (1-\lambda)y_k \in C" /> が成り立つ。極限をとると、</p>
+                <BlockMath math="\lim_{k \to \infty} (\lambda x_k + (1-\lambda)y_k) = \lambda x + (1-\lambda)y" />
+                <p>となり、極限点は閉包に含まれるため、<InlineMath math="\lambda x + (1-\lambda)y \in \overline{C}" /> である。したがって、<InlineMath math="\overline{C}" /> は凸である。</p>
+                
+                <p>次に、内部 <InlineMath math="\mathrm{int}(C)" /> が凸であることを示す。任意の <InlineMath math="x, y \in \mathrm{int}(C)" /> と <InlineMath math="\lambda \in (0,1)" /> をとる（<InlineMath math="\lambda=0, 1" /> の場合は自明）。<InlineMath math="x, y" /> は内部の点なので、ある <InlineMath math="r > 0" /> が存在して、開球 <InlineMath math="B(x, r) \subseteq C" /> および <InlineMath math="B(y, r) \subseteq C" /> が成り立つ。任意の <InlineMath math="v \in B(0, r)" /> に対して、</p>
+                <BlockMath math="(\lambda x + (1-\lambda)y) + v = \lambda(x + v) + (1-\lambda)(y + v)" />
+                <p>と書ける。<InlineMath math="x + v \in B(x, r) \subseteq C" /> かつ <InlineMath math="y + v \in B(y, r) \subseteq C" /> であり、<InlineMath math="C" /> は凸であるから、この凸結合も <InlineMath math="C" /> に属する。すなわち、<InlineMath math="B(\lambda x + (1-\lambda)y, r) \subseteq C" /> となり、<InlineMath math="\lambda x + (1-\lambda)y \in \mathrm{int}(C)" /> である。よって <InlineMath math="\mathrm{int}(C)" /> も凸である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="他の多様体構造">
-                <p>
-                    本章では座標変換が <InlineMath math="C^\infty" /> 級（無限回微分可能）である「滑らかな多様体」を扱いますが、座標変換に要求する条件を変えることで、様々な多様体が定義されます。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>座標変換が <InlineMath math="C^k" /> 級（<InlineMath math="k" /> 回連続微分可能）なら <strong><InlineMath math="C^k" /> 多様体</strong>。</li>
-                    <li>座標変換が実解析的（テイラー展開と一致する）なら <strong>実解析的多様体（<InlineMath math="C^\omega" /> 多様体）</strong>。</li>
-                    <li>座標変換が <InlineMath math="\mathbb{C}^n" /> の開集合間の正則関数（複素微分可能）なら <strong>複素多様体</strong>。</li>
-                </ul>
-                <p className="mt-2">
-                    現代の微分幾何学では、特段の理由がない限り扱いやすい <InlineMath math="C^\infty" /> 級を前提とすることが多く、単に「多様体」と言えば滑らかな多様体を指すのが標準的です。
-                </p>
+            <p>この命題により、凸集合を扱う際に、その境界を含めるか除外するかに関わらず、凸性が保たれることが保証されます。</p>
+
+            <ContentBox type="example" title="Example 1.3-1">
+                <p>開半空間 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \langle a, x \rangle < b\}" /> （ただし <InlineMath math="a \neq 0" />）を考える。これは定義から凸集合である。</p>
+                <p>その閉包は、閉半空間 <InlineMath math="\overline{C} = \{x \in \mathbb{R}^n \mid \langle a, x \rangle \leq b\}" /> となる。また、この閉半空間の内部をとると、元の開半空間 <InlineMath math="\mathrm{int}(\overline{C}) = \{x \in \mathbb{R}^n \mid \langle a, x \rangle < b\} = C" /> に一致する。開半空間も閉半空間も、どちらも凸集合であることが確認できる。</p>
             </ContentBox>
 
-            {/* まとめ */}
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">相対的内部</h2>
+
+            <p>前項で「内部」の概念を見ましたが、空間の次元に対して「薄い」凸集合（たとえば3次元空間内の2次元の円盤や1次元の線分）を考えると、通常の意味での内部は空集合になってしまいます。しかし、凸解析においては、集合が「実質的に存在している空間」の中での内部を考えることが非常に重要です。そこで導入されるのが<b>アフィン包</b>と<b>相対的内部</b>です。</p>
+
+            <ContentBox type="definition" title="Definition 1.3-1">
+                <p>集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> を含む最小のアフィン部分空間（すなわち、<InlineMath math="C" /> の元のアフィン結合全体からなる集合）を、<InlineMath math="C" /> の<b>アフィン包（affine hull）</b>と呼び、<InlineMath math="\mathrm{aff}(C)" /> で表す。</p>
+            </ContentBox>
+
+            <p>アフィン包 <InlineMath math="\mathrm{aff}(C)" /> を用いることで、<InlineMath math="C" /> が本来属している次元の部分空間を特定することができます。</p>
+
+            <ContentBox type="example" title="Example 1.3-2">
+                <p><InlineMath math="\mathbb{R}^3" /> 内の線分 <InlineMath math="C = \{(t, 0, 0) \mid 0 \leq t \leq 1\}" /> を考える。</p>
+                <p>この集合 <InlineMath math="C" /> は <InlineMath math="\mathbb{R}^3" /> においては体積を持たないため、通常の内部は空集合である（<InlineMath math="\mathrm{int}(C) = \emptyset" />）。</p>
+                <p>一方、<InlineMath math="C" /> を含む最小のアフィン部分空間は <InlineMath math="x" />-軸全体である。すなわち、<InlineMath math="\mathrm{aff}(C) = \{(x, 0, 0) \mid x \in \mathbb{R}\}" /> となる。</p>
+            </ContentBox>
+
+            <p>アフィン包の位相を考えることで、空集合にならない有用な「内部」を定義できます。</p>
+
+            <ContentBox type="definition" title="Definition 1.3-2">
+                <p>凸集合 <InlineMath math="C" /> の<b>相対的内部（relative interior）</b>とは、アフィン包 <InlineMath math="\mathrm{aff}(C)" /> の相対位相に関する <InlineMath math="C" /> の内部のことであり、<InlineMath math="\mathrm{ri}(C)" /> と表記する。</p>
+                <p>すなわち、<InlineMath math="x \in \mathrm{ri}(C)" /> とは、ある <InlineMath math="r > 0" /> が存在して、<InlineMath math="B(x, r) \cap \mathrm{aff}(C) \subseteq C" /> が成り立つことである。</p>
+            </ContentBox>
+
+            <p>Example 1.3-2 の線分 <InlineMath math="C = \{(t, 0, 0) \mid 0 \leq t \leq 1\}" /> の場合、アフィン包（<InlineMath math="x" />-軸）における相対的内部は端点を除いた開線分 <InlineMath math="\mathrm{ri}(C) = \{(t, 0, 0) \mid 0 < t < 1\}" /> となります。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-2">
+                <p>空でない凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> に対して、その相対的内部は空ではない。すなわち、<InlineMath math="\mathrm{ri}(C) \neq \emptyset" />。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="C" /> のアフィン包 <InlineMath math="\mathrm{aff}(C)" /> の次元を <InlineMath math="k" /> とする（<InlineMath math="0 \leq k \leq n" />）。必要であれば平行移動を行うことで、<InlineMath math="0 \in C" /> と仮定してよく、このとき <InlineMath math="\mathrm{aff}(C)" /> は <InlineMath math="k" /> 次元の線形部分空間となる。<InlineMath math="k = 0" /> のときは <InlineMath math="C = \{0\}" /> であり、<InlineMath math="\mathrm{aff}(C) = \{0\}" /> の相対位相で <InlineMath math="\mathrm{ri}(C) = \{0\} \neq \emptyset" /> となり成立する。</p>
+                <p><InlineMath math="k > 0" /> とする。<InlineMath math="\mathrm{aff}(C)" /> は <InlineMath math="C" /> の点で張られるため、<InlineMath math="C" /> から <InlineMath math="k" /> 個の線形独立なベクトル <InlineMath math="v_1, \dots, v_k" /> を選ぶことができる。<InlineMath math="0 \in C" /> も含め、これら <InlineMath math="k+1" /> 個の点はアフィン独立である。これらを頂点とする <InlineMath math="k" /> 次元の単体（simplex）<InlineMath math="S" /> を考える：</p>
+                <BlockMath math="S = \left\{ \sum_{i=1}^k \lambda_i v_i \,\middle|\, \lambda_i \geq 0, \sum_{i=1}^k \lambda_i \leq 1 \right\}" />
+                <p><InlineMath math="C" /> は凸集合であり、<InlineMath math="0, v_1, \dots, v_k \in C" /> なので、<InlineMath math="S \subseteq C" /> である。ここで、単体 <InlineMath math="S" /> のすべての係数が正となる点（例えば重心 <InlineMath math="x^* = \frac{1}{k+1}\sum_{i=1}^k v_i" />）をとると、この点は <InlineMath math="\mathrm{aff}(C)" /> 内で <InlineMath math="S" /> の内点となる。したがって、ある <InlineMath math="r > 0" /> について <InlineMath math="B(x^*, r) \cap \mathrm{aff}(C) \subseteq S \subseteq C" /> となり、<InlineMath math="x^* \in \mathrm{ri}(C)" /> を得る。よって <InlineMath math="\mathrm{ri}(C) \neq \emptyset" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="remark" title="凸最適化と相対的内部の重要性">
+                <p>相対的内部の概念は、凸解析において極めて重要です。通常の位相では「潰れて」しまって内部が空になる集合であっても、相対的内部を考えることで常に「内点」を持つことが保証されます。この性質は、後続の章で学ぶ劣微分の和の公式（§3.3）やフェンシェル双対性の強双対定理（§5.2）における<b>スレーターの条件（制約想定）</b>を記述する際に不可欠な役割を果たします。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="C^\infty" />-アトラスとは、すべての座標変換が <InlineMath math="C^\infty" /> 級微分同相写像となるアトラスである。</li>
-                    <li>滑らかな多様体は、位相多様体に極大 <InlineMath math="C^\infty" />-アトラス（滑らかな構造）を指定したものである。</li>
-                    <li>具体的な <InlineMath math="C^\infty" />-アトラスを一つ与えれば、それを含む極大アトラスが一意に定まり、多様体に滑らかな構造が入る。</li>
+                    <li>凸集合の閉包と内部は、ふたたび凸集合になる（Proposition 1.3-1）。</li>
+                    <li><b>アフィン包 <InlineMath math="\mathrm{aff}(C)" /></b>は、<InlineMath math="C" /> を含む最小のアフィン部分空間である。</li>
+                    <li><b>相対的内部 <InlineMath math="\mathrm{ri}(C)" /></b>は、アフィン包の位相に関する内部であり、低次元の凸集合に対しても適切に「内点」を捉えることができる。</li>
+                    <li>空でない凸集合の相対的内部は、常に空ではない（Proposition 1.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

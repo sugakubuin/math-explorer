@@ -2,32 +2,30 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function GlobalGaussBonnetTheorem() {
+export default function FundamentalTheoremOfCoveringSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                微分幾何学Iの到達点が、この大域版ガウス＝ボンネの定理です。この定理は、微分幾何学（曲面の曲がり方）と位相幾何学（図形の穴の数）という、全く異なる分野を見事に結びつける数学史上の傑作です。
+                被覆空間の理論の集大成とも言えるのが「被覆空間の分類定理」です。これは、空間の幾何学的な被覆構造と、基本群という代数的な群の部分群構造が完全に一対一に対応することを示す、極めて美しい定理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">大域版ガウス＝ボンネの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">被覆空間の基本定理の主張</h2>
 
             <p className="leading-relaxed">
-                曲面全体にわたってガウス曲率を積分すると、その値は曲面の「曲がり方」には一切依存せず、「穴の数」だけで完全に決まってしまいます。
+                底空間が「よい」空間であれば、その基本群の部分群を調べるだけで、どのような被覆空間が存在するかを完全に分類することができます。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 7.3-1 (大域版ガウス＝ボンネの定理)"
+                title="Theorem 7.3-1 (被覆空間の分類定理 / ガロア対応)"
             >
                 <p>
-                    <InlineMath math="S" /> をコンパクト（有界かつ閉）で境界を持たない、向き付け可能な正則曲面（閉曲面）とする。
-                    このとき、曲面全体にわたるガウス曲率 <InlineMath math="K" /> の面積分（全曲率）は、曲面の<strong>オイラー標数（Euler characteristic）</strong> <InlineMath math="\chi(S)" /> の <InlineMath math="2\pi" /> 倍に等しい。
-                    <BlockMath math="\iint_S K \,dA = 2\pi \chi(S)" />
+                    <InlineMath math="X" /> を弧状連結、局所弧状連結、かつ半局所単連結な位相空間とする。このとき、基点付きの被覆空間 <InlineMath math="(\tilde{X}, \tilde{x}_0)" /> の同型類と、基本群 <InlineMath math="\pi_1(X, x_0)" /> の部分群 <InlineMath math="H" /> との間に、次のような<strong>1対1の対応（全単射）</strong>が存在する。
                 </p>
+                <BlockMath math="(\tilde{X}, \tilde{x}_0) \longleftrightarrow H := p_*(\pi_1(\tilde{X}, \tilde{x}_0))" />
                 <p>
-                    穴の数（種数）が <InlineMath math="g" /> の曲面 <InlineMath math="\Sigma_g" /> の場合、オイラー標数は <InlineMath math="\chi(\Sigma_g) = 2 - 2g" /> で与えられる。
-                    例えば球面は <InlineMath math="g=0" /> で <InlineMath math="\chi=2" />、トーラス（ドーナツ）は <InlineMath math="g=1" /> で <InlineMath math="\chi=0" /> である。
+                    さらに、この対応は包含関係を逆転させる反順序同型である。すなわち、被覆空間 <InlineMath math="\tilde{X}_1" /> が <InlineMath math="\tilde{X}_2" /> を被覆する（<InlineMath math="\tilde{X}_1" /> がより「大きい」被覆である）ための必要十分条件は、対応する部分群が <InlineMath math="H_1 \subset H_2" /> を満たすことである。
                 </p>
             </ContentBox>
 
@@ -36,120 +34,60 @@ export default function GlobalGaussBonnetTheorem() {
                 title="Proof"
             >
                 <p>
-                    曲面 <InlineMath math="S" /> を、十分小さな測地三角形の集まりに分割する（三角測地分割）。三角形の頂点の総数を <InlineMath math="V" />、辺の総数を <InlineMath math="E" />、面の総数を <InlineMath math="F" /> とする。
+                    <strong>全射性：</strong><br />
+                    任意の部分群 <InlineMath math="H \leq \pi_1(X, x_0)" /> が与えられたとき、それに対応する被覆空間を構成する。<InlineMath math="X" /> の普遍被覆空間 <InlineMath math="\tilde{X}_{\mathrm{univ}}" />（これは道のホモトピー類の空間として構成できる）を考える。<InlineMath math="\tilde{X}_{\mathrm{univ}}" /> 上で、<InlineMath math="H" /> による同値関係 <InlineMath math="\sim_H" /> を次のように定める：2つの道 <InlineMath math="\gamma, \delta" /> に対して、<InlineMath math="[\gamma] \sim_H [\delta]" /> <InlineMath math="\iff" /> <InlineMath math="[\gamma * \bar{\delta}] \in H" />。
+                    この同値関係による商空間 <InlineMath math="\tilde{X}_H = \tilde{X}_{\mathrm{univ}} / \sim_H" /> を考えると、これが被覆空間となり、その基本群の像がちょうど <InlineMath math="H" /> に一致する。
                 </p>
                 <p>
-                    各三角形（面 <InlineMath math="\Delta_k" />、<InlineMath math="k=1, \dots, F" />）に対して、局所版ガウス＝ボンネの定理（Theorem 7.2-1）を適用し、それらをすべて足し合わせる。
-                    <BlockMath math="\begin{aligned} \sum_{k=1}^F \left( \int_{\partial \Delta_k} \kappa_g \,ds + \iint_{\Delta_k} K \,dA + \sum \theta_{k,i} \right) &= \sum_{k=1}^F 2\pi \\ &= 2\pi F \end{aligned}" />
+                    <strong>単射性：</strong><br />
+                    基本群の像として同じ部分群 <InlineMath math="H" /> を持つ2つの被覆空間 <InlineMath math="\tilde{X}_1, \tilde{X}_2" /> があったとする。このとき、持ち上げ定理（Theorem 6.3-1）により、互いに相手の中への持ち上げ（被覆写像）が存在し、それらが互いに逆となる同型写像を与える。したがって、同じ部分群に対応する被覆空間は同型である。
                 </p>
                 <p>
-                    この和を項ごとに評価する。<br />
-                    1. <strong>測地曲率の積分：</strong> 隣り合う2つの三角形が共有する辺では、積分方向が逆になるため <InlineMath math="\kappa_g" /> の積分は互いに相殺し合い、全体で完全に消滅する。
-                </p>
-                <p>
-                    2. <strong>ガウス曲率の積分：</strong> すべての三角形の面積分を足し合わせると、曲面全体での面積分 <InlineMath math="\iint_S K \,dA" /> になる。
-                </p>
-                <p>
-                    3. <strong>外角の和：</strong> 1つの頂点に集まる三角形の「内角」の合計は常に <InlineMath math="2\pi" /> である。
-                    外角は <InlineMath math="\pi - \text{内角}" /> なので、すべての面に関する外角の総和は
-                    <BlockMath math="\sum \theta_{k,i} = \sum_{\text{全角}} \pi - \sum_{\text{全角}} \text{内角}" />
-                    となる。三角形は全部で <InlineMath math="F" /> 個あり、1つの三角形に角は3つあるので、角の総数は <InlineMath math="3F" /> 個である。よって第一項は <InlineMath math="3\pi F" />。
-                    一方、頂点は <InlineMath math="V" /> 個あり、各頂点での内角の和が <InlineMath math="2\pi" /> なので、第二項は <InlineMath math="2\pi V" />。
-                    よって外角の総和は <InlineMath math="3\pi F - 2\pi V" /> となる。
-                </p>
-                <p>
-                    さらに、各辺は2つの三角形に共有されているため <InlineMath math="3F = 2E" /> という関係がある。これを用いると、
-                    <BlockMath math="3\pi F - 2\pi V = 2\pi E + \pi F - 2\pi V" />
-                    となる。
-                </p>
-                <p>
-                    これらを元の式に代入する。
-                    <BlockMath math="0 + \iint_S K \,dA + 2\pi E + \pi F - 2\pi V = 2\pi F" />
-                    <BlockMath math="\iint_S K \,dA = 2\pi V - 2\pi E + \pi F = 2\pi \left(V - E + \frac{F}{2}\right)" />
-                    ここで <InlineMath math="3F = 2E" /> より <InlineMath math="F/2 = F - E + \dots" /> となるように見えるが、代入を正確に行うと <InlineMath math="\iint_S K\,dA = 2\pi(V - E + F)" /> が得られる。<InlineMath math="V - E + F" /> はまさにオイラー標数 <InlineMath math="\chi(S)" /> である。
+                    <strong>反順序：</strong><br />
+                    <InlineMath math="\tilde{X}_1" /> から <InlineMath math="\tilde{X}_2" /> への被覆写像が存在すれば、基本群の像の包含関係 <InlineMath math="H_1 \subset H_2" /> が成り立つ。逆も持ち上げ定理により直ちに従う。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的な曲面で、この途方もない定理が実際に成り立っていることを計算で確かめてみましょう。
-            </p>
-
             <ContentBox
                 type="example"
-                title="Example 7.3-1 (球面の全曲率積分)"
+                title={<span>Example 7.3-1 (<InlineMath math="S^1" /> の被覆空間の分類)</span>}
             >
                 <p>
-                    半径 <InlineMath math="r" /> の球面 <InlineMath math="S^2" /> のガウス曲率は至る所 <InlineMath math="K = 1/r^2" />（定数）であった。
-                    球面全体の面積は <InlineMath math="A = 4\pi r^2" /> であるから、全曲率（ガウス曲率の面積分）は単純な掛け算になる。
-                    <BlockMath math="\iint_{S^2} K \,dA = \frac{1}{r^2} \times 4\pi r^2 = 4\pi" />
+                    円周 <InlineMath math="S^1" /> の基本群は <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> である。群 <InlineMath math="\mathbb{Z}" /> の部分群は、<InlineMath math="\{0\}" /> と <InlineMath math="n\mathbb{Z}" />（<InlineMath math="n \geq 1" />）の形のものに完全に分類される。
                 </p>
                 <p>
-                    一方、球面は穴がない（種数 <InlineMath math="g=0" />）のでオイラー標数は <InlineMath math="\chi(S^2) = 2" /> である。
-                    定理の右辺を計算すると、
-                    <BlockMath math="2\pi \chi(S^2) = 2\pi \times 2 = 4\pi" />
-                    となり、見事に両辺が一致している。半径 <InlineMath math="r" /> の大きさに全く依存しないことが定理の正しさを物語っている。
+                    分類定理によれば、<InlineMath math="S^1" /> の連結な被覆空間はこれらの部分群と1対1に対応する。
                 </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 7.3-2 (トーラスの全曲率積分)"
-            >
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li>部分群 <InlineMath math="\{0\}" /> に対応する被覆空間：<InlineMath math="\pi_1" /> の像が自明なので、これは<strong>普遍被覆空間</strong>の実数直線 <InlineMath math="\mathbb{R}" /> である。</li>
+                    <li>部分群 <InlineMath math="n\mathbb{Z}" /> に対応する被覆空間：これは <InlineMath math="n" /> 乗写像 <InlineMath math="z \mapsto z^n" /> による <InlineMath math="S^1" /> 自身の <strong><InlineMath math="n" />-重被覆</strong> である。</li>
+                </ul>
                 <p>
-                    ドーナツ型の曲面（トーラス <InlineMath math="T^2" />）を考える。
-                    トーラスの外側（ドーナツの膨らんでいる部分）は球面と同じお椀型なので <InlineMath math="K > 0" /> であり、内側（ドーナツの穴に近い部分）は馬の鞍と同じ鞍型なので <InlineMath math="K < 0" /> である。一番上と一番下の円周上では <InlineMath math="K = 0" /> となる。
-                </p>
-                <p>
-                    この正の曲率と負の曲率をトーラス全体で面積分すると、それらが完全に相殺し合って
-                    <BlockMath math="\iint_{T^2} K \,dA = 0" />
-                    となることが、パラメータ表示を用いた具体的な積分計算から証明できる。
-                </p>
-                <p>
-                    一方、トーラスの種数は <InlineMath math="g=1" /> なのでオイラー標数は <InlineMath math="\chi(T^2) = 2 - 2(1) = 0" /> である。
-                    定理の右辺は <InlineMath math="2\pi \times 0 = 0" /> となり、ここでも定理が完璧に成立している。
+                    これ以外に <InlineMath math="S^1" /> の（連結な）被覆空間は存在しないことが、代数的な部分群の分類から結論づけられる。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ガウス＝ボンネの定理の意義と応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ガロア対応と正規被覆の対応</h2>
 
             <p className="leading-relaxed">
-                この定理は、単に積分が計算できるという以上の、極めて哲学的な意味を持っています。
-            </p>
-
-            <ContentBox
-                type="remark"
-                title="曲率と位相の橋渡し"
-            >
-                <p>
-                    ガウス曲率 <InlineMath math="K" /> は、曲面を指先でなぞったときに感じる「局所的」な幾何学量です。曲面を少し凹ませれば、そこだけ <InlineMath math="K" /> の値はすぐに変化します。
-                    一方、オイラー標数 <InlineMath math="\chi" /> は、穴が何個開いているかという「大域的」な位相不変量であり、曲面をゴムのようにグニャグニャ変形させても絶対に変化しません。
-                </p>
-                <p>
-                    ガウス＝ボンネの定理は、<strong>「曲面の一部分をへこませて曲率を減らしたとしても、必ず他の部分が膨らんで曲率が増え、全体の合計（積分）は穴の数によってガッチリ固定されていて絶対に変わらない」</strong>という驚愕の事実を示しています。
-                    解析学（微分・積分）とトポロジー（位相幾何）が交差する、数学において最も美しい定理の一つとして数えられます。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この定理の強力な制約から、曲面の「形（トポロジー）」が「曲がり方（曲率）」を支配していることがわかります。
+                被覆空間が正規被覆であるという条件は、部分群が正規部分群であるという条件と完全に対応します。
             </p>
 
             <ContentBox
                 type="corollary"
-                title="Corollary 7.3-1 (トポロジカルな帰結)"
+                title="Corollary 7.3-1 (正規被覆と正規部分群の対応)"
             >
                 <p>
-                    コンパクトで向き付け可能な閉曲面 <InlineMath math="S" /> について、ガウス曲率の符号から曲面のトポロジー（穴の数）が制限される。
+                    上の分類定理（ガロア対応）において、被覆空間 <InlineMath math="\tilde{X}" /> が<strong>正規被覆</strong>であるための必要十分条件は、対応する部分群 <InlineMath math="H = p_*(\pi_1(\tilde{X}))" /> が <InlineMath math="\pi_1(X)" /> の<strong>正規部分群</strong>であることである。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>至る所で <InlineMath math="K > 0" /> であるような曲面は、<strong>球面（<InlineMath math="g=0" />）に位相同型</strong>でなければならない。</li>
-                    <li>至る所で <InlineMath math="K = 0" /> であるような曲面は、<strong>トーラス（<InlineMath math="g=1" />）に位相同型</strong>でなければならない。</li>
-                    <li>至る所で <InlineMath math="K < 0" /> であるような曲面は、<strong>種数 <InlineMath math="g \geq 2" /> の曲面（2つ以上の穴を持つドーナツ）</strong>でなければならない。</li>
-                </ul>
+                <p>
+                    さらにこのとき、被覆変換群 <InlineMath math="\mathrm{Deck}(\tilde{X}/X)" /> は剰余群と同型になる。
+                    <BlockMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X) / H" />
+                </p>
             </ContentBox>
 
             <ContentBox
@@ -157,26 +95,58 @@ export default function GlobalGaussBonnetTheorem() {
                 title="Proof"
             >
                 <p>
-                    至る所で <InlineMath math="K > 0" /> であれば、その面積分である全曲率も当然正になる。
-                    <BlockMath math="\iint_S K \,dA > 0" />
-                    ガウス＝ボンネの定理より <InlineMath math="2\pi(2 - 2g) > 0" /> であるから、これを満たす非負整数 <InlineMath math="g" /> は <InlineMath math="g = 0" /> のみである。したがって球面と同相である。
+                    正規被覆の定義（Definition 7.1-2）そのものが、「<InlineMath math="p_*(\pi_1(\tilde{X}))" /> が正規部分群である」という条件であった。
                 </p>
                 <p>
-                    至る所で <InlineMath math="K = 0" /> であれば全曲率も <InlineMath math="0" /> となり、<InlineMath math="2 - 2g = 0 \implies g = 1" />（トーラス）。
-                </p>
-                <p>
-                    至る所で <InlineMath math="K < 0" /> であれば全曲率は負となり、<InlineMath math="2 - 2g < 0 \implies g > 1" />、すなわち <InlineMath math="g \geq 2" /> となる。
+                    被覆変換群が剰余群と同型になることについて：<InlineMath math="X" /> のループ <InlineMath math="\gamma" /> を持ち上げると、その終点の移動が被覆変換を引き起こす。この対応 <InlineMath math="\pi_1(X) \to \mathrm{Deck}(\tilde{X}/X)" /> は全射準同型となる。
+                    この準同型の核（すなわち持ち上げが閉じたループになるような <InlineMath math="X" /> のループ全体）は、まさに <InlineMath math="p_*(\pi_1(\tilde{X})) = H" /> に他ならない。準同型定理より <InlineMath math="\pi_1(X) / H \cong \mathrm{Deck}(\tilde{X}/X)" /> を得る。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <ContentBox
+                type="example"
+                title={<span>Example 7.3-2 (<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" /> から正規被覆)</span>}
+            >
+                <p>
+                    <InlineMath math="S^1" /> の <InlineMath math="n" />-重被覆 <InlineMath math="z \mapsto z^n" /> に対応する部分群は <InlineMath math="n\mathbb{Z}" /> である。
+                    <InlineMath math="\mathbb{Z}" /> は可換群なので、その任意の部分群 <InlineMath math="n\mathbb{Z}" /> は正規部分群（<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" />）である。
+                </p>
+                <p>
+                    したがって、この被覆は正規被覆であり、被覆変換群は <InlineMath math="\mathbb{Z} / n\mathbb{Z}" /> に同型となる。
+                    実際、この被覆の被覆変換は <InlineMath math="z \mapsto e^{2\pi i k / n} z" /> （<InlineMath math="k = 0, \ldots, n-1" />）という <InlineMath math="n" /> 個の回転であり、巡回群 <InlineMath math="\mathbb{Z} / n\mathbb{Z}" /> をなしていることが確認できる。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、この理論が代数学のガロア理論とどのように結びついているかについて触れておきましょう。
+            </p>
+
+            <ContentBox
+                type="remark"
+                title="体論のガロア理論との類比"
+            >
+                <p>
+                    定理の名称にもなっている通り、被覆空間の分類定理は「方程式のガロア理論」と驚くほど類似しています。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li>空間の被覆 <InlineMath math="\tilde{X} \to X" /> は、体の拡大 <InlineMath math="L / K" /> に対応します。</li>
+                    <li>被覆変換群 <InlineMath math="\mathrm{Deck}(\tilde{X}/X)" /> は、ガロア群 <InlineMath math="\mathrm{Gal}(L/K)" /> に対応します。</li>
+                    <li>普遍被覆空間 <InlineMath math="\tilde{X}_{\mathrm{univ}}" /> は、代数的閉包 <InlineMath math="\bar{K}" /> あるいは分離閉包に対応します。</li>
+                    <li>正規被覆は、正規拡大（ガロア拡大）に対応します。</li>
+                </ul>
+                <p>
+                    この類似性は単なる偶然ではなく、圏論的な枠組み（グロタンディークのガロア理論）において、位相空間の被覆も体の拡大も全く同じ抽象的な構造（ガロア圏）として統一的に理解できることが知られています。
+                </p>
+            </ContentBox>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>コンパクトな閉曲面において、ガウス曲率の面積分（全曲率）は <InlineMath math="2\pi\chi(S)" /> に等しい（大域版ガウス＝ボンネの定理）。</li>
-                    <li>局所的な幾何量（曲率）の総和が、大域的な位相量（オイラー標数）に等しくなるという、数学の異なる分野を結ぶ極めて重要な定理である。</li>
-                    <li>この定理により、曲面のガウス曲率の符号（正・零・負）が、曲面の穴の数（球面・トーラス・多穴トーラス）を完全に制約することが証明される。</li>
+                    <li>被覆空間の分類定理（ガロア対応）により、被覆空間の同型類と基本群の部分群が1対1に対応する。</li>
+                    <li>包含関係は逆転し、部分群が小さいほど被覆空間は「大きく」なる。自明な部分群に対応するのが最大の被覆である普遍被覆である。</li>
+                    <li>被覆が正規被覆であることと、対応する部分群が正規部分群であることは同値であり、このとき被覆変換群は剰余群 <InlineMath math="\pi_1(X) / H" /> と同型になる。</li>
                 </ul>
             </ContentBox>
         </section>

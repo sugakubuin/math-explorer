@@ -2,108 +2,133 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LogicalConsequenceAndValidity() {
+export default function IsometriesAndIntrinsicGeometry() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節では「特定の」構造における真偽を考えました。本節では、どんな構造を持ってきても必ず真になる「妥当式」と、仮定から論理的に必ず導かれる「意味論的帰結」について考えます。これらが述語論理における「真理」の最終的な定義となります。
+                これまでに、第一基本形式が曲面の長さや面積を決定することを見ました。この事実は「第一基本形式が等しい曲面は、幾何学的に同じものである」という極めて重要な帰結を導きます。この章では、等長写像と内的幾何の概念を学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">妥当式と論理的帰結</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">等長写像の定義</h2>
+
+            <p className="leading-relaxed">
+                2つの曲面の間で、すべての長さの測定ルール（内積）を保つような写像を考えます。
+            </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 3.3-1 (妥当式)"
+                title="Definition 3.3-1 (等長写像)"
             >
                 <p>
-                    論理式 <InlineMath math="\varphi" /> が、<strong>あらゆるすべての構造 <InlineMath math="\mathcal{M}" /> とすべての付値 <InlineMath math="\sigma" /> に対して充足される</strong>（すなわち常に <InlineMath math="\mathcal{M}, \sigma \models \varphi" /> が成り立つ）とき、<InlineMath math="\varphi" /> を<strong>妥当式（valid formula）</strong>と呼び、
-                    <BlockMath math="\models \varphi" />
-                    と書く。
+                    曲面 <InlineMath math="S_1" /> から曲面 <InlineMath math="S_2" /> への微分同相写像（滑らかで逆も滑らかな全単射）<InlineMath math="\phi : S_1 \to S_2" /> が<strong>等長写像（isometry）</strong>であるとは、任意の点 <InlineMath math="p \in S_1" /> とその接平面の任意のベクトル <InlineMath math="v, w \in T_p S_1" /> に対して、内積が保存されることをいう。
+                    <BlockMath math="\langle v, w \rangle_p = \langle d\phi_p(v), d\phi_p(w) \rangle_{\phi(p)}" />
                 </p>
                 <p>
-                    これは命題論理における「トートロジー（恒真式）」の述語論理版に相当する。
+                    （ここで <InlineMath math="d\phi_p" /> は <InlineMath math="\phi" /> の微分写像であり、接ベクトルを写す線形写像である。）<br />
+                    等長写像が存在する2つの曲面は、互いに<strong>等長（isometric）</strong>であるという。
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                等長写像の存在は、2つの曲面が「曲げたりねじったり」するだけで互いに移り合う（伸縮や破れを伴わない）ことを意味します。
+            </p>
+
             <ContentBox
                 type="example"
-                title="Example 3.3-1 (妥当式の例)"
+                title="Example 3.3-1 (円柱と平面の等長写像)"
             >
                 <p>
-                    以下の論理式は、どんな集合や関数・関係を解釈として選ぼうとも、意味論の定義から必然的に真となるため妥当式である。
+                    半径 1 の円柱面 <InlineMath math="S_1" />（<InlineMath math="\mathbf{x}(u,v) = (\cos u, \sin u, v)" />）と、平面 <InlineMath math="S_2" />（<InlineMath math="\mathbf{y}(u,v) = (u, v, 0)" />）を考える。
                 </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>反射律：</strong> <InlineMath math="\forall x\,(x = x)" /> <br/><span className="text-sm text-gray-500">（等号は常に「同じ元である」こととして解釈されるため）</span></li>
-                    <li><strong>全称例化：</strong> <InlineMath math="\forall x\,P(x) \to P(c)" /> <br/><span className="text-sm text-gray-500">（「すべての元で <InlineMath math="P" /> が成り立つ」ならば、「特定の元 <InlineMath math="c" /> でも <InlineMath math="P" /> が成り立つ」のは明らか）</span></li>
-                    <li><strong>命題論理的妥当式：</strong> <InlineMath math="\forall x\,P(x) \lor \neg\forall x\,P(x)" /> <br/><span className="text-sm text-gray-500">（排中律の形をしているため、<InlineMath math="P" /> の意味によらず真）</span></li>
+                <p>
+                    写像 <InlineMath math="\phi : S_1 \to S_2" /> を、パラメータ <InlineMath math="(u,v)" /> の値をそのまま対応させる写像 <InlineMath math="\phi(\mathbf{x}(u,v)) = \mathbf{y}(u,v)" /> として定める。
+                    Example 3.1-1 と Example 3.1-3 で計算した通り、平面も円柱も第一基本形式の係数は <InlineMath math="E=1, F=0, G=1" /> で完全に一致する。
+                </p>
+                <p>
+                    第一基本形式（すなわち内積）が一致するため、この <InlineMath math="\phi" /> は等長写像である。日常的な感覚でも、紙を丸めて円柱を作ることができる（伸縮させずに変形できる）ため、平面と円柱が等長であることは直感に合致する。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">内的幾何と外的幾何</h2>
+
+            <p className="leading-relaxed">
+                等長写像の概念を通して、曲面の性質を「内的」なものと「外的」なものに分類することができます。これは微分幾何学におけるパラダイムシフトと言える重要な概念です。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 3.3-2 (内的幾何と外的幾何)"
+            >
+                <ul className="list-disc list-inside space-y-2">
+                    <li><strong>内的（intrinsic）性質：</strong> 曲面が3次元空間に「どのように埋め込まれているか」に依存せず、等長写像によって完全に保存される性質。第一基本形式（計量）のみから計算できる量のこと。</li>
+                    <li><strong>外的（extrinsic）性質：</strong> 空間内での曲がり方など、埋め込み方に依存する性質。等長写像で別の曲面に移したときに値が変わってしまう量のこと。</li>
                 </ul>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                数学の定理は通常「無条件に真」なわけではなく、「ある公理系（群の公理など）を仮定すれば真」という形をしています。これを表現するのが「論理的帰結」です。
-            </p>
-
             <ContentBox
-                type="definition"
-                title="Definition 3.3-2 (論理的帰結 / 意味論的帰結)"
+                type="proposition"
+                title="Proposition 3.3-1 (等長写像は弧長・面積・角度を保存する)"
             >
                 <p>
-                    <InlineMath math="T" /> を文の集合（理論、公理系）、<InlineMath math="\varphi" /> を文とする。
-                </p>
-                <p>
-                    <InlineMath math="T" /> に含まれるすべての文が真となるような<strong>あらゆる構造 <InlineMath math="\mathcal{M}" /> において、例外なく <InlineMath math="\varphi" /> も真となる</strong>とき、「<InlineMath math="\varphi" /> は <InlineMath math="T" /> の<strong>論理的帰結（logical consequence）</strong>である」または「<InlineMath math="\varphi" /> は <InlineMath math="T" /> から意味論的に導かれる」といい、
-                    <BlockMath math="T \models \varphi" />
-                    と書く。
+                    弧長、面積、および曲線同士のなす角度は、曲面の<strong>内的性質</strong>である。すなわち、等長写像で保存される。
                 </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">反例によるモデル理論的論証</h2>
-
-            <p className="leading-relaxed">
-                ある主張 <InlineMath math="\varphi" /> が公理系 <InlineMath math="T" /> から「導かれない（<InlineMath math="T \not\models \varphi" />）」ことを示すにはどうすればよいでしょうか？
-                定義に従えば、「<InlineMath math="T" /> を満たすが、<InlineMath math="\varphi" /> は満たさない」ような具体的な構造（<strong>反例モデル</strong>）を一つ作って見せればよいのです。
-            </p>
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    等長写像 <InlineMath math="\phi" /> のもとでは、対応する接ベクトルの内積が等しい。すなわち、対応するパラメータ系において第一基本形式の係数 <InlineMath math="E, F, G" /> が等しい。
+                </p>
+                <p>
+                    <strong>弧長：</strong> Theorem 3.2-1 より、弧長は <InlineMath math="\int \sqrt{E\dot{u}^2 + 2F\dot{u}\dot{v} + G\dot{v}^2} \,dt" /> で計算される。<InlineMath math="E, F, G" /> が等しければ弧長も等しい。
+                </p>
+                <p>
+                    <strong>面積：</strong> Theorem 3.2-2 より、面積素元は <InlineMath math="\sqrt{EG - F^2} \,du\,dv" /> で計算される。<InlineMath math="E, F, G" /> が等しければ面積も保存される。
+                </p>
+                <p>
+                    <strong>角度：</strong> 2つの接ベクトル <InlineMath math="\mathbf{u}, \mathbf{v}" /> のなす角 <InlineMath math="\theta" /> は <InlineMath math="\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}||\mathbf{v}|}" /> で定義される。内積とノルム（内積から定まる）が保存されるため、角度も保存される。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
 
             <ContentBox
                 type="example"
-                title={<span>Example 3.3-2 (<InlineMath math="T \not\models \varphi" /> の示し方)</span>}
+                title="Example 3.3-2 (地図投影の内的幾何)"
             >
                 <p>
-                    順序の公理系として、<InlineMath math="T = \{\forall x\,\exists y\,(x < y)\}" /> （上界が存在しない）を考える。
-                    結論として <InlineMath math="\varphi \equiv \exists y\,\forall x\,(x < y)" /> （全体の上界、すなわち最大元が存在する）が <InlineMath math="T" /> から導かれるか（<InlineMath math="T \models \varphi" /> か）を問う。
+                    地球の表面（球面）の地図を平面の紙に描くことを考える。
                 </p>
                 <p>
-                    直感的に導かれないことは明らかだが、これを厳密に証明するには反例モデルを提示する。
-                    構造 <InlineMath math="\mathcal{M} = (\mathbb{Z}, <)" /> （整数全体と通常の大小関係）を考える。
+                    もし球面と平面の間に等長写像が存在すれば、距離、面積、角度のすべてを正確に保った完璧な地図が作れるはずである。しかし、球面と平面は等長ではない（次章以降で学ぶ「ガウス曲率」が異なるため）。
                 </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><InlineMath math="\mathcal{M} \models T" /> である。なぜなら、任意の整数 <InlineMath math="x" /> には <InlineMath math="x+1" /> というより大きな整数が存在するからである。</li>
-                    <li><InlineMath math="\mathcal{M} \not\models \varphi" /> である。なぜなら、すべての整数より大きな単一の整数は存在しないからである。</li>
-                </ol>
                 <p>
-                    したがって、「<InlineMath math="T" /> が真で <InlineMath math="\varphi" /> が偽」となる構造が存在したため、定義により <InlineMath math="T \not\models \varphi" /> が証明された。
+                    したがって、距離、面積、角度の<strong>すべてを同時に保存する地図投影法は存在しない</strong>ことが、数学的に厳密に証明される。（例えばメルカトル図法は角度を保存するが面積が歪み、モルワイデ図法は面積を保存するが角度や形が歪む。）
                 </p>
             </ContentBox>
 
             <ContentBox
                 type="remark"
-                title="モデル理論の視点"
+                title="リーマン幾何への接続"
             >
                 <p>
-                    「<InlineMath math="T \models \varphi" /> を示すには、抽象的な論証によってすべてのモデルで真であることを示す」のに対し、「<InlineMath math="T \not\models \varphi" /> を示すには、具体的な反例モデルを一つ構成する」という非対称性があります。
+                    内的幾何の視点は、「3次元空間に浮かぶ曲面」という制約を取り払うことを可能にします。
                 </p>
                 <p>
-                    この「論理式の反証のために都合のよいモデルを人工的に作り出す」という技法は、数理論理学の主要分野である<strong>モデル理論（model theory）</strong>の核心的なアプローチです。後の章で学ぶ「スコーレムのパラドックス」や「非標準モデル」も、この技法の鮮やかな応用例です。
+                    「第一基本形式（微小な長さの測り方）」さえ与えられれば、外側の空間がなくても、曲面上の生物は距離や面積や角度を計算して幾何学を展開できます。この発想を一般次元の抽象空間に押し広げたのが、後の多様体論（4-5）で学ぶ<strong>リーマン幾何学（Riemannian geometry）</strong>であり、アインシュタインの一般相対性理論の数学的基礎となりました。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>どんな構造でも常に真となる論理式を<strong>妥当式（<InlineMath math="\models \varphi" />）</strong>という。</li>
-                    <li>公理系 <InlineMath math="T" /> を満たすどんな構造でも必ず <InlineMath math="\varphi" /> が真になるとき、<InlineMath math="\varphi" /> は <InlineMath math="T" /> の<strong>論理的帰結（<InlineMath math="T \models \varphi" />）</strong>であるという。</li>
-                    <li><InlineMath math="T \not\models \varphi" /> を示すには、<InlineMath math="T" /> を満たして <InlineMath math="\varphi" /> を満たさない反例モデルを一つ構成すればよい。</li>
+                    <li>接ベクトルの内積（第一基本形式）を保存する微分同相写像を等長写像という。</li>
+                    <li>等長写像で保存される性質（弧長、面積、角度など）を内的性質と呼ぶ。第一基本形式だけで決まる。</li>
+                    <li>空間への埋め込み方に依存する性質を外的性質と呼び、これらは等長変形（紙を曲げるなど）によって変化しうる。</li>
                 </ul>
             </ContentBox>
         </section>

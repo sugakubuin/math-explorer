@@ -16,14 +16,18 @@ export default function TaylorTheoremProof() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">テイラー多項式と剰余項</h2>
 
+            <p>
+                関数 <InlineMath math="f" /> を点 <InlineMath math="a" /> の近くで多項式 <InlineMath math="P" /> によって近似したいとき、最も自然な要求は、<InlineMath math="P" /> が <InlineMath math="f" /> と <InlineMath math="a" /> での値だけでなく、<InlineMath math="1" /> 階、<InlineMath math="2" /> 階、…の微分係数まで一致することです。この要求をみたす多項式がテイラー多項式であり、近似の誤差を表す量が剰余項です。
+            </p>
+
             <ContentBox type="definition" title="Definition 3.1-1 (テイラー多項式・剰余項)">
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> の周りで <InlineMath math="n" /> 回微分可能であるとする。
-                    <InlineMath math="f" /> の <InlineMath math="a" /> を中心とする <InlineMath math="n" /> 次<strong>テイラー多項式</strong>を
+                    <InlineMath math="f" /> の <InlineMath math="a" /> を中心とする <InlineMath math="n" /> 次<b>テイラー多項式</b>を
                 </p>
                 <BlockMath math="\begin{aligned} P_n(x) &= \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k \\ &= f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \\ &\quad \cdots + \frac{f^{(n)}(a)}{n!}(x-a)^n \end{aligned}" />
                 <p className="leading-relaxed">
-                    と定義する。また、<strong>剰余項</strong>（remainder）を
+                    と定義する。また、<b>剰余項</b>（remainder）を
                 </p>
                 <BlockMath math="R_n(x) = f(x) - P_n(x)" />
                 <p className="leading-relaxed">
@@ -31,6 +35,14 @@ export default function TaylorTheoremProof() {
                     テイラー多項式は <InlineMath math="f" /> と <InlineMath math="x = a" /> で「<InlineMath math="n" /> 階微分まで一致する」ように設計された多項式であり、
                     剰余項 <InlineMath math="R_n(x)" /> はその近似誤差を表す。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-1 (指数関数のテイラー多項式)">
+                <p><InlineMath math="f(x) = e^x" />、<InlineMath math="a = 0" /> では、すべての <InlineMath math="k" /> に対し <InlineMath math="f^{(k)}(0) = 1" /> であるから、<InlineMath math="P_3(x) = 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}" /> である。<InlineMath math="x = 1" /> を代入すると <InlineMath math="P_3(1) = \dfrac{8}{3} \approx 2.667" /> となり、<InlineMath math="e \approx 2.718" /> の近似値が得られる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 3.1-2 (正弦関数の <InlineMath math="\pi/2" /> まわりのテイラー多項式)</span>}>
+                <p><InlineMath math="f(x) = \sin x" />、<InlineMath math="a = \dfrac{\pi}{2}" /> では、<InlineMath math="f^{(k)}(\pi/2)" /> は <InlineMath math="k = 0, 1, 2, 3, 4" /> に対して <InlineMath math="1, 0, -1, 0, 1" /> と循環する。したがって <InlineMath math="P_4(x) = 1 - \dfrac{1}{2}\left(x - \dfrac{\pi}{2}\right)^2 + \dfrac{1}{24}\left(x - \dfrac{\pi}{2}\right)^4" /> である。</p>
             </ContentBox>
 
             <p>
@@ -87,6 +99,18 @@ export default function TaylorTheoremProof() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                ラグランジュ剰余項の具体的な形を、対数関数と指数関数で確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 3.1-3 (対数関数のラグランジュ剰余項)">
+                <p><InlineMath math="f(x) = \ln(1 + x)" />、<InlineMath math="a = 0" />、<InlineMath math="n = 2" /> では、<InlineMath math="f'''(t) = \dfrac{2}{(1 + t)^3}" /> であるから、<InlineMath math="R_2(x) = \dfrac{f'''(c)}{3!}x^3 = \dfrac{x^3}{3(1 + c)^3}" /> となる <InlineMath math="c" /> が <InlineMath math="0" /> と <InlineMath math="x" /> の間に存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-4 (ネイピア数の上からの評価)">
+                <p><InlineMath math="f(x) = e^x" />、<InlineMath math="a = 0" />、<InlineMath math="n = 2" />、<InlineMath math="x = 1" /> とすると、<InlineMath math="P_2(1) = \dfrac{5}{2}" />、<InlineMath math="R_2(1) = \dfrac{e^c}{6}" />（<InlineMath math="0 < c < 1" />）である。<InlineMath math="e = \dfrac{5}{2} + \dfrac{e^c}{6} < \dfrac{5}{2} + \dfrac{e}{6}" /> より <InlineMath math="\dfrac{5}{6}e < \dfrac{5}{2}" />、すなわち <InlineMath math="e < 3" /> が得られる。</p>
             </ContentBox>
 
             <p>
@@ -154,6 +178,18 @@ export default function TaylorTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p>
+                積分剰余項の使い方を、対数関数で確かめます。誤差が積分として厳密に書けることが利点です。
+            </p>
+
+            <ContentBox type="example" title="Example 3.1-5 (対数関数の積分剰余項)">
+                <p><InlineMath math="f(x) = \ln(1 + x)" />、<InlineMath math="a = 0" />、<InlineMath math="n = 1" /> のとき、<InlineMath math="f''(t) = -\dfrac{1}{(1 + t)^2}" /> であるから <InlineMath math="R_1(x) = -\displaystyle\int_0^x \dfrac{x - t}{(1 + t)^2}\,dt" /> である。<InlineMath math="x = 1" /> では、<InlineMath math="\dfrac{1 - t}{(1 + t)^2} = \dfrac{2}{(1 + t)^2} - \dfrac{1}{1 + t}" /> より <InlineMath math="R_1(1) = -(1 - \ln 2) = \ln 2 - 1" /> となり、<InlineMath math="\ln 2 = P_1(1) + R_1(1) = 1 + (\ln 2 - 1)" /> と確かに一致する。</p>
+            </ContentBox>
+
+            <p>
+                2つの形の剰余項の違いを整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="2つの剰余項形式はどう使い分けるか">
                 <p className="leading-relaxed">
                     ラグランジュ剰余項と積分剰余項は、同じ「テイラーの定理」の異なる見方です。
@@ -174,6 +210,7 @@ export default function TaylorTheoremProof() {
                     <li>ラグランジュ剰余項 <InlineMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}" /> はコーシーの平均値定理の繰り返し適用で証明される（Theorem 3.1-1）。</li>
                     <li>積分剰余項 <InlineMath math="R_n(x) = \frac{1}{n!}\int_a^x(x-t)^n f^{(n+1)}(t)dt" /> は帰納法と部分積分で証明される（Theorem 3.1-2）。</li>
                     <li><InlineMath math="n = 0" /> のときテイラーの定理はラグランジュの平均値定理に帰着する。</li>
+                    <li>剰余項の具体的な形は、指数関数や対数関数などで計算でき、<InlineMath math="n = 0" /> では平均値定理に一致する。</li>
                 </ul>
             </ContentBox>
         </section>

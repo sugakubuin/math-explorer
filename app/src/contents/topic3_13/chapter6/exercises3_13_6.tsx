@@ -1,136 +1,114 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_13_Chapter6() {
+export default function Exercises3_12_Chapter6() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="6" number={1}>
                     <p>
-                        曲面 <InlineMath math="S" /> 上の曲線 <InlineMath math="\alpha(s)" />（<InlineMath math="s" /> は弧長パラメータ）が測地線（geodesic）であるための幾何学的な定義を述べよ。また、加速度ベクトル <InlineMath math="\alpha''(s)" /> と法ベクトル <InlineMath math="\mathbf{N}" /> の関係について記述せよ。
+                        被覆写像 <InlineMath math="p : \tilde{X} \to X" /> の定義（Definition 6.1-1）において、底空間 <InlineMath math="X" /> の点 <InlineMath math="x" /> の「均等被覆近傍（evenly covered neighborhood）」<InlineMath math="U" /> が満たすべき条件を述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 6.1-1 より、曲面上の曲線が測地線であるとは、その曲線の加速度ベクトル <InlineMath math="\alpha''(s)" /> が常に曲面の法線方向を向いていることをいう。
-                            すなわち、接平面方向の加速度成分がゼロであることを意味する。数式では、定数 <InlineMath math="\lambda" /> を用いて次のように表される。
+                            Definition 6.1-1 より、逆像 <InlineMath math="p^{-1}(U)" /> が互いに素な開集合の和 <InlineMath math="\bigsqcup V_\alpha" /> として表され、各シート <InlineMath math="V_\alpha" /> への制限写像 <InlineMath math="p|_{V_\alpha} : V_\alpha \to U" /> が同相写像となることである。
                         </p>
-                        <BlockMath math="\alpha''(s) = \lambda \mathbf{N}(\alpha(s))" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
                     <p>
-                        クリストッフェル記号を用いた測地方程式（geodesic equations）の連立微分方程式系を記述せよ。
+                        指数写像 <InlineMath math="p : \mathbb{R} \to S^1, p(t) = e^{2\pi i t}" />（Example 6.1-1）において、点 <InlineMath math="1 \in S^1" /> のファイバー（逆像）はどのような集合になるか。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 6.1-2 より、パラメータ <InlineMath math="u(t), v(t)" /> に関する測地方程式は次の通りである。
+                            Example 6.1-1 より、<InlineMath math="e^{2\pi i t} = 1" /> となる実数 <InlineMath math="t" /> 全体、すなわち <b>整数全体の集合 <InlineMath math="\mathbb{Z}" /></b> である。
                         </p>
-                        <BlockMath math="\begin{aligned} \ddot{u} + \Gamma^1_{11} \dot{u}^2 + 2\Gamma^1_{12} \dot{u}\dot{v} + \Gamma^1_{22} \dot{v}^2 &= 0 \\ \ddot{v} + \Gamma^2_{11} \dot{u}^2 + 2\Gamma^2_{12} \dot{u}\dot{v} + \Gamma^2_{22} \dot{v}^2 &= 0 \end{aligned}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
                     <p>
-                        曲面 <InlineMath math="S" /> が測地的完備（geodesically complete）であるとはどういう意味か、簡潔に述べよ。
+                        <b>道の持ち上げ定理</b>（Theorem 6.2-1）によれば、底空間上の道 <InlineMath math="\gamma : [0,1] \to X" /> と始点の上にあるリフト <InlineMath math="\tilde{x}_0 \in p^{-1}(\gamma(0))" /> が与えられたとき、持ち上げられた道 <InlineMath math="\tilde{\gamma}" /> の一意性はどのように保証されるか。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Definition 6.3-1 より、曲面上の任意の点から任意の方向に出発するすべての測地線が、パラメータを無限大（すべての時間）まで延長できることをいう。
-                            直感的には、曲面に「縁（ふち）」や「特異点」がなく、測地線が途切れることなく伸び続けられる状態を指す。
+                            Theorem 6.2-1 より、条件を満たすリフト <InlineMath math="\tilde{\gamma}" /> は <b>ただ一つ存在する</b> と保証されている。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="6" number={4}>
                     <p>
-                        平面上の測地線の方程式が <InlineMath math="\ddot{u} = 0, \ddot{v} = 0" /> となることを示し、その解が直線であることを確認せよ。ただし平面ではすべてのクリストッフェル記号が 0 であるとする。
+                        被覆写像 <InlineMath math="p : \tilde{X} \to X" /> が必ず開写像（開集合を開集合に写す写像）であることを、定義に基づいて簡潔に説明せよ（Proposition 6.1-1 参照）。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            平面においてクリストッフェル記号がすべて 0 である場合、測地方程式（Definition 6.1-2）に代入すると、2次項がすべて消滅し、
-                        </p>
-                        <BlockMath math="\ddot{u}(t) = 0, \quad \ddot{v}(t) = 0" />
-                        <p>
-                            となる。これらをそれぞれ 2回積分すると、定数 <InlineMath math="a, b, c, d" /> を用いて
-                        </p>
-                        <BlockMath math="u(t) = at + b, \quad v(t) = ct + d" />
-                        <p>
-                            を得る。これはパラメータ <InlineMath math="t" /> に関する直線の形式であり、平面上の測地線が直線であることを示している。
+                            Proposition 6.1-1 より、被覆写像は局所同相写像である。任意の開集合 <InlineMath math="\tilde{W} \subset \tilde{X}" /> の各点において、局所的に同相な開近傍が取れ、その像も <InlineMath math="X" /> の開集合となる。それらの和集合も開集合であるため、像 <InlineMath math="p(\tilde{W})" /> は開集合となる。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
                     <p>
-                        半径 <InlineMath math="r" /> の球面 <InlineMath math="S^2(r)" /> 上の測地線は大円（great circle）であることを、加速度ベクトルの幾何的性質（Definition 6.1-1）を用いて説明せよ。
+                        円周から円周への <InlineMath math="n" />-重被覆 <InlineMath math="p_n : S^1 \to S^1, p_n(z) = z^n" /> において、<InlineMath math="S^1" /> をちょうど 1 周するループ <InlineMath math="\gamma(t) = e^{2\pi i t}" /> を被覆空間側へ持ち上げたとき、それはループになるか。理由とともに答えよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 6.2-1 参照。
-                            球面の法ベクトル <InlineMath math="\mathbf{N}" /> は、常に中心（原点）を指す方向にある。
-                            測地線の定義より、測地線の加速度ベクトル <InlineMath math="\alpha''(s)" /> は法ベクトルに平行であるため、<InlineMath math="\alpha''(s)" /> も常に原点を指す。
-                            これは、曲線 <InlineMath math="\alpha(s)" /> が常に「原点を含む平面」内にあることを意味する。
-                            原点を含む平面と球面の交わりは、まさに大円である。したがって、球面の測地線は大円である。
+                            <b>ループにはならない。</b>
+                        </p>
+                        <p>
+                            例えば始点を <InlineMath math="\tilde{z}_0 = 1" /> とすると、持ち上げられた道は <InlineMath math="\tilde{\gamma}(t) = e^{2\pi i t / n}" /> となる（<InlineMath math="n \geq 2" /> とする）。終点は <InlineMath math="\tilde{\gamma}(1) = e^{2\pi i / n}" /> であり、これは始点 <InlineMath math="1" /> と一致しないため、ループを構成しない。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
                     <p>
-                        回転面において、測地線上の点における回転軸からの距離を <InlineMath math="r" />、測地線と緯線（あるいは経線）とのなす角を <InlineMath math="\beta" /> としたとき、<InlineMath math="r \sin \beta = \text{const}" /> が成り立つという「クレローの関係式（Clairaut's relation）」を用いて、経線（<InlineMath math="\beta = \text{const}" />）が常に測地線となることを示せ。
+                        道の持ち上げが一意的であることの証明において、区間 <InlineMath math="[0,1]" /> の連結性がどのように使われているか述べよ（Theorem 6.2-1 の証明参照）。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Theorem 6.2-1 より、回転面上の測地線では <InlineMath math="r \sin \beta = \text{const}" /> が成り立つ。
-                            経線方向は、回転面において緯線方向と直交する方向である。
-                            緯線と測地線のなす角を <InlineMath math="\beta" /> とすると、経線に沿う場合は測地線が緯線と常に直角（<InlineMath math="\beta = \pi/2" /> または経線となす角が 0）で交わる特別な場合を考える。
-                            経線そのものを測地線と仮定すると、<InlineMath math="\beta = \pi/2" /> （経線方向への進行）のとき <InlineMath math="\sin \beta = 1" /> であり、関係式は <InlineMath math="r \cdot 1 = \text{const}" /> となるはずである。
-                            しかし、一般に回転面では <InlineMath math="r" /> は一定ではない。
-                            実際には、経線においては角度の変化率の微分がゼロであることを測地方程式で直接示すのが一般的であるが、クレローの関係式において <InlineMath math="\beta=0" />（経線そのものを進行方向とする）とすれば <InlineMath math="\sin 0 = 0" /> となり、<InlineMath math="0 = \text{const}" /> は常に満たされる。
-                            したがって、経線は回転面の測地線である。
+                            証明において、2 つの持ち上げが一致する時刻の集合 <InlineMath math="A" /> が開かつ閉であることを示す。空でない開かつ閉集合が存在するとき、全体集合が <b>連結</b> であれば、<InlineMath math="A" /> は全体集合 <InlineMath math="[0,1]" /> に一致せざるを得ない。これにより時刻 0 での一致が全ての時刻での一致を導く。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
                     <p>
-                        測地的完備でない例として、平面から原点を除いた「パンクチャド平面（punctured plane）」 <InlineMath math="\mathbb{R}^2 \setminus \{\mathbf{0}\}" /> を考える。この曲面において測地線が無限に延長できない理由を説明せよ。
+                        ホモトピーの持ち上げ定理（Theorem 6.2-2）において、道ホモトピックな 2 つのループを同じ始点から持ち上げたとき、それらの終点が一致する理由を述べよ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Example 6.3-1 参照。
-                            この曲面上の測地線は、通常の平面と同じく直線である。
-                            原点に向かって進む測地線（直線）を考えると、その測地線は有限のパラメータ時間で「穴（原点）」に到達してしまい、それ以上パラメータを延長することができなくなる。
-                            完備性の定義（Definition 6.3-1）は「すべての」測地線が無限に延長できることを要求するため、一本でも途切れるものがあれば完備ではない。
+                            Theorem 6.2-2 より、道ホモトピー <InlineMath math="H" /> も一意に持ち上げられる。道ホモトピーの定義より両端点は固定されているため、持ち上げられたホモトピー <InlineMath math="\tilde{H}" /> においても終点の軌跡 <InlineMath math="\tilde{H}(1, s)" /> は一点に留まらなければならない（ファイバーは離散集合であるため）。したがって終点は常に同じ位置になる。
                         </p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="6" number={8}>
                     <p>
-                        曲面上の曲線 <InlineMath math="\alpha(s)" /> が測地線であるならば、その速さは一定（<InlineMath math="|\alpha'(s)| = \text{const}" />）であることを証明せよ。
+                        被覆写像 <InlineMath math="p : \tilde{X} \to X" /> は常に <b>局所同相写像</b> であることを証明せよ（Proposition 6.1-1 の証明）。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            速さの2乗 <InlineMath math="f(s) = \langle \alpha'(s), \alpha'(s) \rangle" /> を <InlineMath math="s" /> で微分する。
+                            任意の点 <InlineMath math="\tilde{x} \in \tilde{X}" /> をとる。その像 <InlineMath math="x = p(\tilde{x})" /> に対して、被覆写像の定義より均等被覆近傍 <InlineMath math="U" /> が存在する。
                         </p>
-                        <BlockMath math="f'(s) = 2 \langle \alpha''(s), \alpha'(s) \rangle" />
                         <p>
-                            測地線の定義（Definition 6.1-1）より、加速度ベクトル <InlineMath math="\alpha''(s)" /> は法ベクトル <InlineMath math="\mathbf{N}" /> に平行である。
-                            一方、速度ベクトル <InlineMath math="\alpha'(s)" /> は接ベクトルであるため、法ベクトル <InlineMath math="\mathbf{N}" /> とは常に直交する。
-                            したがって、
+                            定義により <InlineMath math="p^{-1}(U) = \bigsqcup V_\alpha" /> であり、<InlineMath math="\tilde{x}" /> はただ一つのシート（これを <InlineMath math="V_{\alpha_0}" /> とする）に含まれる。
+                            被覆写像の条件より、制限写像 <InlineMath math="p|_{V_{\alpha_0}} : V_{\alpha_0} \to U" /> は同相写像である。
                         </p>
-                        <BlockMath math="\langle \alpha''(s), \alpha'(s) \rangle = 0" />
                         <p>
-                            となり、<InlineMath math="f'(s) = 0" /> を得る。
-                            これは速さの2乗が一定であることを意味し、よって速さそのものも一定である。
-                            （弧長パラメータの場合は元々速さ 1 であるが、一般のパラメータでも測地方程式の解の速さは一定となる。）
+                            <InlineMath math="V_{\alpha_0}" /> は <InlineMath math="\tilde{x}" /> の開近傍であり、<InlineMath math="U" /> は <InlineMath math="x" /> の開近傍であって、それらの間に同相写像が存在するため、<InlineMath math="p" /> は局所同相写像である。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -138,19 +116,18 @@ export default function Exercises3_13_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={9}>
                     <p>
-                        回転面において、経線（生成曲線）が常に測地線となることを、測地方程式（Proposition 6.1-1 関連）を用いて形式的に証明せよ。
-                        回転面の第一基本形式は <InlineMath math="ds^2 = du^2 + G(u)dv^2" />、非ゼロなクリストッフェル記号は <InlineMath math="\Gamma^1_{22} = -G'/2, \Gamma^2_{12} = G'/2G" /> とせよ。
+                        写像 <InlineMath math="f : Y \to X" /> の持ち上げ <InlineMath math="\tilde{f} : Y \to \tilde{X}" /> が存在するとき、誘導される準同型の間に包含関係 <InlineMath math="f_*(\pi_1(Y, y_0)) \subset p_*(\pi_1(\tilde{X}, \tilde{x}_0))" /> が成り立つことを証明せよ（Theorem 6.3-1 の必要性の証明）。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            経線は <InlineMath math="v = \text{const}" />（すなわち <InlineMath math="\dot{v}=0, \ddot{v}=0" />）で表される曲線である。
-                            弧長パラメータ <InlineMath math="s" /> を <InlineMath math="u" /> ととる（<InlineMath math="\dot{u}=1, \ddot{u}=0" />）。
-                            これらを測地方程式（Definition 6.1-2）の左辺に代入する。
+                            持ち上げ <InlineMath math="\tilde{f}" /> が存在すると仮定する。このとき、定義により <InlineMath math="p \circ \tilde{f} = f" /> が成り立つ。
                         </p>
-                        <BlockMath math="\begin{aligned} (\text{第一式}) &= \ddot{u} + \Gamma^1_{11} \dot{u}^2 + 2\Gamma^1_{12} \dot{u}\dot{v} + \Gamma^1_{22} \dot{v}^2 \\ &= 0 + 0 \cdot 1^2 + 0 + \Gamma^1_{22} \cdot 0^2 = 0 \\ (\text{第二式}) &= \ddot{v} + \Gamma^2_{11} \dot{u}^2 + 2\Gamma^2_{12} \dot{u}\dot{v} + \Gamma^2_{22} \dot{v}^2 \\ &= 0 + 0 + 2\Gamma^2_{12} \cdot 1 \cdot 0 + 0 = 0 \end{aligned}" />
                         <p>
-                            両方の式が <InlineMath math="0 = 0" /> となり、恒等的に満たされる。
-                            したがって、回転面における経線（<InlineMath math="v = \text{const}" />）は常に測地線の条件を満たす。
+                            基本群の誘導準同型をとると、共変性より <InlineMath math="p_* \circ \tilde{f}_* = f_*" /> が得られる。
+                        </p>
+                        <p>
+                            よって、<InlineMath math="f_*(\pi_1(Y, y_0)) = p_*(\tilde{f}_*(\pi_1(Y, y_0)))" /> である。
+                            <InlineMath math="\tilde{f}_*(\pi_1(Y, y_0))" /> は <InlineMath math="\pi_1(\tilde{X}, \tilde{x}_0)" /> の部分群であるため、その像は <InlineMath math="p_*(\pi_1(\tilde{X}, \tilde{x}_0))" /> に含まれる。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -158,19 +135,22 @@ export default function Exercises3_13_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={10}>
                     <p>
-                        ハドマール（Hadamard）の定理に関連して、ガウス曲率が常に 0 以下（<InlineMath math="K \leq 0" />）であるような単連結で完備な曲面において、任意の 2 点を結ぶ測地線が一意に存在することを、完備性の性質（Theorem 6.3-1）を背景に論理的に説明せよ。
+                        単連結な弧状連結空間 <InlineMath math="Y" /> から底空間 <InlineMath math="X" /> への任意の連続写像 <InlineMath math="f : Y \to X" /> は、任意の被覆空間 <InlineMath math="\tilde{X}" /> 上に必ず持ち上げ可能であることを、持ち上げ定理（Theorem 6.3-1）を用いて示せ。
                     </p>
                     <ExerciseSolution>
                         <p>
-                            ホップ＝リノウの定理（Theorem 6.3-1）より、曲面が測地的完備であれば、任意の 2 点間を結ぶ「最短の測地線」が少なくとも一つ存在することが保証される。
-                            さらに、ガウス曲率が負または 0（<InlineMath math="K \leq 0" />）という条件は、隣接する測地線同士が互いに遠ざかる（あるいは平行を保つ）傾向にあることを意味する。
-                            曲面が単連結（ループを一点に収縮できる）であれば、測地線が一周して自分自身と交差したり多重に結びついたりするトポロジカルな障害がない。
-                            これらの条件が組み合わさることで、2 点を結ぶ測地線がちょうど一つ（一意的）に定まる。
-                            これは負曲率の幾何学における基本的な大域的性質である。
+                            Theorem 6.3-1 によれば、持ち上げが存在するための必要十分条件は <InlineMath math="f_*(\pi_1(Y, y_0)) \subset p_*(\pi_1(\tilde{X}, \tilde{x}_0))" /> である。
+                        </p>
+                        <p>
+                            仮定より <InlineMath math="Y" /> は単連結であるため、その基本群は自明群 <InlineMath math="\{e\}" /> である。したがって、誘導写像の像も自明群 <InlineMath math="f_*(\pi_1(Y, y_0)) = \{e\}" /> となる。
+                        </p>
+                        <p>
+                            自明群はどのような群の部分群としても含まれるため、包含関係 <InlineMath math="\{e\} \subset p_*(\pi_1(\tilde{X}, \tilde{x}_0))" /> は必ず成り立つ。ゆえに、持ち上げ定理の条件は常に満たされ、持ち上げが存在する。
                         </p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

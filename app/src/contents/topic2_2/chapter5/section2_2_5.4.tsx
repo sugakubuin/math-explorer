@@ -51,7 +51,7 @@ export default function VariableTransformation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">一般の変数変換</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">一般の変数変換と2階微分</h2>
 
             <ContentBox type="proposition" title="Proposition 5.4-1 (変数変換後の2階偏微分の計算手順)">
                 <p className="leading-relaxed">
@@ -64,7 +64,11 @@ export default function VariableTransformation() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="極座標のラプラシアンの導出概要">
+            <p>
+                実際に、極座標のラプラシアンをこの手順で導出してみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 5.4-2 (極座標のラプラシアンの導出)">
                 <p className="leading-relaxed">
                     極座標変換の例で <InlineMath math="f_{xx} + f_{yy}" /> （ラプラシアン <InlineMath math="\Delta f" />）を <InlineMath math="r, \theta" /> で表す。
                     まず、連鎖律の結果を逆解きして <InlineMath math="f_x, f_y" /> を <InlineMath math="Z_r, Z_\theta" /> で表す。
@@ -89,6 +93,10 @@ export default function VariableTransformation() {
                     （このとき、<InlineMath math="Z" /> が <InlineMath math="C^2" /> 級であり <InlineMath math="Z_{r\theta} = Z_{\theta r}" /> が成り立つという「シュワルツの定理」を暗黙に利用している。）
                 </p>
             </ContentBox>
+
+            <p>
+                この計算の意味を、微分作用素という観点から捉え直しておきます。
+            </p>
 
             <ContentBox type="remark" title="微分作用素としての理解">
                 <p className="leading-relaxed">

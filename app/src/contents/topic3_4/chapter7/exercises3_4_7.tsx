@@ -8,7 +8,7 @@ export default function Exercises3_4_Chapter7() {
             <ExerciseCategory type="confirmation">
                 <ExerciseProblem chapterId="7" number={1}>
                     <p>
-                        離散時間信号 <InlineMath math="\{x_n\}" /> に対する <b>Z 変換</b> <InlineMath math="X(z)" /> の定義式を記せ。また、その級数が絶対収束する領域（収束域、ROC）の一般的な形状について説明せよ。
+                        離散時間信号 <InlineMath math="\{x_n\}" /> に対する <b>z 変換</b> <InlineMath math="X(z)" /> の定義式を記せ。また、その級数が絶対収束する領域（収束域、ROC）の一般的な形状について説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -23,7 +23,7 @@ export default function Exercises3_4_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={2}>
                     <p>
-                        次の信号の Z 変換（一側 Z 変換）を記せ。
+                        次の信号の z 変換（一側 z 変換）を記せ。
                     </p>
                     <ul className="list-disc list-inside space-y-1">
                         <li>(1) 単位インパルス <InlineMath math="\delta_{n,0}" /></li>
@@ -39,7 +39,7 @@ export default function Exercises3_4_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={3}>
                     <p>
-                        Z 変換の<b>時間シフト則</b>（Proposition 7.2-1）を記せ。また、制御理論において変数の逆数 <InlineMath math="z^{-1}" /> がどのような物理的意味を持つか説明せよ。
+                        z 変換の<b>時間シフト則</b>（Proposition 7.2-1）を記せ。また、制御理論において変数の逆数 <InlineMath math="z^{-1}" /> がどのような物理的意味を持つか説明せよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -55,7 +55,7 @@ export default function Exercises3_4_Chapter7() {
             <ExerciseCategory type="basic">
                 <ExerciseProblem chapterId="7" number={4}>
                     <p>
-                        指数信号 <InlineMath math="x_n = a^n u[n]" /> （因果的信号）の Z 変換を等比級数の和を用いて求め、その ROC を示せ（Example 7.1-3）。
+                        指数信号 <InlineMath math="x_n = a^n u[n]" /> （因果的信号）の z 変換を等比級数の和を用いて求め、その ROC を示せ（Example 7.1-3）。
                     </p>
                     <ExerciseSolution>
                         <BlockMath math="X(z) = \sum_{n=0}^\infty a^n z^{-n} = \sum_{n=0}^\infty (az^{-1})^n" />
@@ -71,7 +71,7 @@ export default function Exercises3_4_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={5}>
                     <p>
-                        線形性とシフト則を用いて、有限長パルス信号 <InlineMath math="x_n = \{1, 1, 1, 0, 0, \dots\}" /> （即ち <InlineMath math="x_n = u[n] - u[n-3]" />）の Z 変換を求めよ。
+                        線形性とシフト則を用いて、有限長パルス信号 <InlineMath math="x_n = \{1, 1, 1, 0, 0, \dots\}" /> （即ち <InlineMath math="x_n = u[n] - u[n-3]" />）の z 変換を求めよ。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -87,7 +87,7 @@ export default function Exercises3_4_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={6}>
                     <p>
-                        逆 Z 変換 <InlineMath math="X(z) = \frac{z}{z-0.5}" /> （因果的、ROC: <InlineMath math="|z| > 0.5" />）を、部分分数分解または既知のペアを用いて求めよ（Example 7.3-1 参照）。
+                        逆 z 変換 <InlineMath math="X(z) = \frac{z}{z-0.5}" /> （因果的、ROC: <InlineMath math="|z| > 0.5" />）を、部分分数分解または既知のペアを用いて求めよ（Example 7.3-1 参照）。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -116,7 +116,7 @@ export default function Exercises3_4_Chapter7() {
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="7" number={8}>
                     <p>
-                        留数定理（Proposition 7.3-3）を用いて、非因果的信号 <InlineMath math="X(z) = \frac{z}{z-2}" /> （ROC: <InlineMath math="|z| < 2" />）の逆 Z 変換を求めよ（Example 7.1-3(2) 証参照）。
+                        留数定理（Proposition 7.3-3）を用いて、非因果的信号 <InlineMath math="X(z) = \frac{z}{z-2}" /> （ROC: <InlineMath math="|z| < 2" />）の逆 z 変換を求めよ（Example 7.1-3(2) 証参照）。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -138,7 +138,7 @@ export default function Exercises3_4_Chapter7() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            Z 変換すると <InlineMath math="Y(z) - 0.8 z^{-1} Y(z) = X(z)" /> より、伝達関数は
+                            z 変換すると <InlineMath math="Y(z) - 0.8 z^{-1} Y(z) = X(z)" /> より、伝達関数は
                             <BlockMath math="H(z) = \frac{Y(z)}{X(z)} = \frac{1}{1 - 0.8 z^{-1}} = \frac{z}{z - 0.8}" />
                         </p>
                         <p>

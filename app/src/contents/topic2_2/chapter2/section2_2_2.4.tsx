@@ -16,7 +16,7 @@ export default function LHopitalRule() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ロピタルの定理</h2>
 
-            <ContentBox type="theorem" title="Theorem 2.4-1 (ロピタルの定理：0/0 型)">
+            <ContentBox type="theorem" title={<span>Theorem 2.4-1 (ロピタルの定理：<InlineMath math="0/0" /> 型)</span>}>
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f, g" /> が次の条件を満たすとする。
                 </p>
@@ -33,25 +33,23 @@ export default function LHopitalRule() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p className="leading-relaxed">
-                    <InlineMath math="f(a) = g(a) = 0" /> と再定義しても連続性は保たれる（除去可能不連続点）。
-                    <InlineMath math="a < x" /> の場合を考える（<InlineMath math="x < a" /> の場合も同様）。
-                </p>
-                <p className="leading-relaxed mt-2">
-                    <InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> 上で連続、<InlineMath math="(a, x)" /> 上で微分可能であるから、
-                    コーシーの平均値定理（Theorem 2.3-1）より、ある <InlineMath math="c_x \in (a, x)" /> が存在して、
-                </p>
-                <BlockMath math="\frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c_x)}{g'(c_x)}" />
-                <p className="leading-relaxed">
-                    ここで <InlineMath math="x \to a" /> とすると、<InlineMath math="a < c_x < x" /> より <InlineMath math="c_x \to a" /> であるから、
-                </p>
-                <BlockMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{c_x \to a} \frac{f'(c_x)}{g'(c_x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}" />
-                <p className="leading-relaxed">
-                    が成り立つ。
-                </p>
+                <p><InlineMath math="x \to a+" /> の場合を示す（<InlineMath math="x \to a-" /> も同様である）。<InlineMath math="a" /> が有限であるとし、<InlineMath math="a" /> の右側の区間 <InlineMath math="(a, a + r)" /> で <InlineMath math="f, g" /> が微分可能、<InlineMath math="g' \neq 0" /> とする。<InlineMath math="f(a) = g(a) = 0" /> と定めると、<InlineMath math="\lim f = \lim g = 0" /> より <InlineMath math="f, g" /> は <InlineMath math="[a, a + r)" /> で連続になる。</p>
+                <p className="mt-2"><InlineMath math="a < x < a + r" /> をとる。<InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> で連続、<InlineMath math="(a, x)" /> で微分可能で <InlineMath math="g' \neq 0" /> であるから、Theorem 2.3-1 より、ある <InlineMath math="c_x \in (a, x)" /> が存在して</p>
+                <BlockMath math="\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c_x)}{g'(c_x)}" />
+                <p className="mt-2">となる（<InlineMath math="g(x) \neq g(a) = 0" /> は Theorem 2.3-1 の証明の前半により保証される）。</p>
+                <p className="mt-2"><InlineMath math="\lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> とする。<InlineMath math="L" /> が有限のとき、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="a < t < a + \delta" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。このとき <InlineMath math="a < x < a + \delta" /> ならば <InlineMath math="a < c_x < x < a + \delta" /> であるから <InlineMath math="\left|\dfrac{f(x)}{g(x)} - L\right| = \left|\dfrac{f'(c_x)}{g'(c_x)} - L\right| < \varepsilon" /> である。よって <InlineMath math="\lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合も、「<InlineMath math="\left|\dfrac{f'}{g'} - L\right| < \varepsilon" />」を「<InlineMath math="\dfrac{f'}{g'} > M" />（または <InlineMath math="< -M" />）」に置き換えれば同様に示される。</p>
+                <p className="mt-2"><InlineMath math="a = \pm\infty" /> の場合は、<InlineMath math="t = 1/x" /> とおいて <InlineMath math="a = 0" /> の場合に帰着させればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                定理の使い方を、典型的な不定形の例で確かめます。1回の微分で不定形が解消しないときは、仮定を確認しながら繰り返し適用します。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-1 (ロピタルの定理を2回適用する例)">
+                <p><InlineMath math="\lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}" /> は <InlineMath math="\dfrac{0}{0}" /> 型である。分子分母を微分すると <InlineMath math="\dfrac{e^x - 1}{2x}" /> で、これも <InlineMath math="\dfrac{0}{0}" /> 型であるからもう一度微分して <InlineMath math="\dfrac{e^x}{2} \to \dfrac{1}{2}" /> を得る。各段階で <InlineMath math="\dfrac{f'}{g'}" /> の極限が存在する（最後の段階で <InlineMath math="\dfrac{1}{2}" /> に収束する）ことを確認したうえで、さかのぼって元の極限が <InlineMath math="\dfrac{1}{2}" /> であると結論する。</p>
             </ContentBox>
 
             <p>
@@ -62,7 +60,7 @@ export default function LHopitalRule() {
                 同様の結果は <InlineMath math="\frac{\infty}{\infty}" /> 型に対しても成り立ちます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.4-2 (ロピタルの定理：∞/∞ 型)">
+            <ContentBox type="theorem" title={<span>Theorem 2.4-2 (ロピタルの定理：<InlineMath math="\infty/\infty" /> 型)</span>}>
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f, g" /> が次の条件を満たすとする。
                 </p>
@@ -78,6 +76,28 @@ export default function LHopitalRule() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \to a+" /> の場合に <InlineMath math="L" /> が有限であるとして示す（他の場合も同様である）。任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="\lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> より、ある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="a < t < a + \delta_0" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。1つの点 <InlineMath math="x_1 \in (a, a + \delta_0)" /> を固定する。</p>
+                <p className="mt-2"><InlineMath math="\lim_{x \to a+} |g(x)| = \infty" /> であるから、<InlineMath math="a" /> に十分近い <InlineMath math="x < x_1" /> では <InlineMath math="|g(x)| > |g(x_1)|" /> が成り立ち、特に <InlineMath math="g(x) \neq 0" />、<InlineMath math="g(x) \neq g(x_1)" /> である（<InlineMath math="g' \neq 0" /> なので <InlineMath math="g" /> は単調であり、後者もロルの定理から従う）。そのような <InlineMath math="x" /> に対して <InlineMath math="[x, x_1]" /> にコーシーの平均値定理を適用すると、ある <InlineMath math="c \in (x, x_1)" /> が存在して</p>
+                <BlockMath math="Q(x) := \dfrac{f(x) - f(x_1)}{g(x) - g(x_1)} = \dfrac{f'(c)}{g'(c)}" />
+                <p className="mt-2">となり、<InlineMath math="|Q(x) - L| < \varepsilon" /> である。さらに恒等式</p>
+                <BlockMath math="\dfrac{f(x)}{g(x)} = Q(x)\left(1 - \dfrac{g(x_1)}{g(x)}\right) + \dfrac{f(x_1)}{g(x)}" />
+                <p className="mt-2">が成り立つ。<InlineMath math="|g(x)| \to \infty" /> より <InlineMath math="x \to a+" /> のとき <InlineMath math="\dfrac{g(x_1)}{g(x)} \to 0" />、<InlineMath math="\dfrac{f(x_1)}{g(x)} \to 0" /> であるから、</p>
+                <BlockMath math="\left|\dfrac{f(x)}{g(x)} - L\right| \leq |Q(x) - L|\left|1 - \dfrac{g(x_1)}{g(x)}\right| + |L|\left|\dfrac{g(x_1)}{g(x)}\right| + \left|\dfrac{f(x_1)}{g(x)}\right|" />
+                <p className="mt-2">の右辺は、<InlineMath math="a" /> に十分近い <InlineMath math="x" /> で <InlineMath math="2\varepsilon" /> 未満になる。<InlineMath math="\varepsilon" /> は任意であるから <InlineMath math="\lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合と <InlineMath math="a = \pm\infty" /> の場合も同様である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                <InlineMath math="\dfrac{\infty}{\infty}" /> 型の定理の使い方を確かめます。指数関数や対数関数が絡む極限では、この型の不定形がよく現れます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-2 (無限大型の不定形)">
+                <p><InlineMath math="\lim_{x \to \infty} \dfrac{x}{e^x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型であり、分子分母を微分した <InlineMath math="\dfrac{1}{e^x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。また <InlineMath math="\lim_{x \to \infty} \dfrac{\ln x}{x}" /> も <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{1} \to 0" /> より極限は <InlineMath math="0" /> である。これらは、指数関数が多項式よりも速く、対数関数が多項式よりも遅く増大することを示している。</p>
+            </ContentBox>
+
             <p>
                 ロピタルの定理の強力さは、<InlineMath math="\frac{0}{0}" /> や <InlineMath math="\frac{\infty}{\infty}" /> に限りません。
                 他の不定形も、適切な変形によりロピタルの定理が適用できる形に帰着させることができます。
@@ -89,8 +109,8 @@ export default function LHopitalRule() {
 
             <ContentBox type="proposition" title={<span>Proposition 2.4-1 (<InlineMath math="0 \cdot \infty" />, <InlineMath math="\infty - \infty" />, <InlineMath math="1^\infty" /> 型への適用)</span>}>
                 <p className="leading-relaxed">
-                    ロピタルの定理は <InlineMath math="\frac{0}{0}" /> または <InlineMath math="\frac{\infty}{\infty}" /> 型にのみ直接適用できますが、
-                    他の不定形も適切な変形により帰着できます。
+                    ロピタルの定理は <InlineMath math="\frac{0}{0}" /> または <InlineMath math="\frac{\infty}{\infty}" /> 型にのみ直接適用できるが、
+                    他の不定形も適切な変形により帰着できる。
                 </p>
 
                 <h3 className="text-lg font-semibold mt-4 mb-2">1. <InlineMath math="0 \cdot \infty" /> 型</h3>
@@ -114,7 +134,20 @@ export default function LHopitalRule() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.4-1 (各種不定形の計算例)">
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="0 \cdot \infty" /> 型。<InlineMath math="f \to 0" />、<InlineMath math="g \to \infty" /> のとき <InlineMath math="\dfrac{1}{g} \to 0" /> であるから、<InlineMath math="fg = \dfrac{f}{1/g}" /> は <InlineMath math="\dfrac{0}{0}" /> 型である。</p>
+                <p className="mt-2">(2) <InlineMath math="\infty - \infty" /> 型。<InlineMath math="f \to \infty" />、<InlineMath math="g \to \infty" /> のとき、<InlineMath math="f - g = \dfrac{1/g - 1/f}{1/(fg)}" /> と書くと、分子・分母がともに <InlineMath math="0" /> に収束する <InlineMath math="\dfrac{0}{0}" /> 型になる。通分や有理化で直接変形できる場合も多い。</p>
+                <p className="mt-2">(3) べき型。<InlineMath math="f > 0" /> として <InlineMath math="f^g = \exp(g \ln f)" /> と書く。<InlineMath math="1^\infty" /> 型では <InlineMath math="\ln f \to 0" />、<InlineMath math="g \to \infty" />、<InlineMath math="0^0" /> 型では <InlineMath math="g \to 0" />、<InlineMath math="\ln f \to -\infty" />、<InlineMath math="\infty^0" /> 型では <InlineMath math="g \to 0" />、<InlineMath math="\ln f \to \infty" /> であるから、いずれも指数 <InlineMath math="g \ln f" /> が <InlineMath math="0 \cdot \infty" /> 型となる。(1) により <InlineMath math="g \ln f \to A" /> が求まれば、<InlineMath math="\exp" /> の連続性により <InlineMath math="f^g \to e^A" /> である（<InlineMath math="A = \pm\infty" /> のときは <InlineMath math="f^g \to \infty" /> または <InlineMath math="0" />）。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                ロピタルの定理を各種の不定形に適用する例を見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-3 (各種不定形の計算例)">
                 <h3 className="text-lg font-semibold mt-2 mb-2"><InlineMath math="1^\infty" /> 型の例</h3>
                 <p className="leading-relaxed">
                     <InlineMath math="\lim_{x \to 0+} (1 + x)^{1/x}" /> を求める。<InlineMath math="y = (1 + x)^{1/x}" /> とおくと、
@@ -127,6 +160,11 @@ export default function LHopitalRule() {
                 <p className="leading-relaxed">
                     よって <InlineMath math="\ln y \to 1" /> であるから、<InlineMath math="y \to e" /> となり、<InlineMath math="\lim_{x \to 0+} (1 + x)^{1/x} = e" /> である。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.4-4 (べき型と無限大の差の不定形)">
+                <p><InlineMath math="\lim_{x \to 0+} x^x = 1" /> を示す。<InlineMath math="x^x = \exp(x \ln x)" /> であり、<InlineMath math="x \ln x = \dfrac{\ln x}{1/x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{-1/x^2} = -x \to 0" /> より <InlineMath math="x \ln x \to 0" /> である。よって <InlineMath math="x^x \to e^0 = 1" /> である。</p>
+                <p className="mt-2">また <InlineMath math="\lim_{x \to 0}\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right) = \lim_{x \to 0} \dfrac{x - \sin x}{x \sin x}" /> は <InlineMath math="\dfrac{0}{0}" /> 型で、微分して <InlineMath math="\dfrac{1 - \cos x}{\sin x + x\cos x}" />、もう一度微分して <InlineMath math="\dfrac{\sin x}{2\cos x - x\sin x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
             </ContentBox>
 
             <p>
@@ -166,6 +204,14 @@ export default function LHopitalRule() {
                 </p>
             </ContentBox>
 
+            <p>
+                最後にもう1つ、導関数の比の極限が存在しないのに、もとの極限は存在する例を見ておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-5 (ロピタルの定理が使えない場合の正しい計算)">
+                <p><InlineMath math="\lim_{x \to 0} \dfrac{x^2\sin(1/x)}{\sin x}" /> を考える。<InlineMath math="\dfrac{0}{0}" /> 型であるが、分子分母を微分した <InlineMath math="\dfrac{2x\sin(1/x) - \cos(1/x)}{\cos x}" /> は <InlineMath math="x \to 0" /> で極限をもたないので、ロピタルの定理は使えない。しかし <InlineMath math="\dfrac{x^2\sin(1/x)}{\sin x} = \dfrac{x}{\sin x} \cdot x\sin\dfrac{1}{x}" /> と書くと、<InlineMath math="\dfrac{x}{\sin x} \to 1" />（Example 1.2-5）、<InlineMath math="\left|x\sin\dfrac{1}{x}\right| \leq |x| \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
@@ -173,6 +219,7 @@ export default function LHopitalRule() {
                     <li>ロピタルの定理は <InlineMath math="\frac{0}{0}" /> 型・<InlineMath math="\frac{\infty}{\infty}" /> 型の不定形に対し、分子・分母を微分して極限を求める手法である。</li>
                     <li><InlineMath math="0 \cdot \infty" />, <InlineMath math="\infty - \infty" />, <InlineMath math="1^\infty" /> 型などの不定形も、適切な変形により帰着できる。</li>
                     <li><InlineMath math="\frac{f'(x)}{g'(x)}" /> の極限が存在しない場合は定理を適用できない。直接計算が可能か先に検討すべきである。</li>
+                    <li>ロピタルの定理は、<InlineMath math="\dfrac{0}{0}" /> 型・<InlineMath math="\dfrac{\infty}{\infty}" /> 型ともにコーシーの平均値定理を用いて証明される。<InlineMath math="\dfrac{f'}{g'}" /> の極限が存在しなくても元の極限が存在する場合がある。</li>
                 </ul>
             </ContentBox>
         </section>

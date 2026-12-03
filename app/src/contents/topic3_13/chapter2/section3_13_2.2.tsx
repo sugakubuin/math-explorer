@@ -2,66 +2,45 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function TangentPlaneAndNormalVector() {
+export default function SectionFundamentalGroup() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                正則曲面の各点では、2つの独立した偏微分ベクトルによって「接平面」が定まります。接平面は、曲面を局所的に線形近似した最も重要な幾何学的対象です。この章では、接平面とその平面に垂直な「法ベクトル」を厳密に定義します。
+                前節で定義した「道の結合」は、そのままでは結合律などの群の公理を満たしません。しかし、道を連続変形させる「道ホモトピー」によって道をグループ分け（同値類に分類）すると、美しい群の構造が現れます。これが「基本群」です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">接平面と法ベクトル</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基点を固定したホモトピー</h2>
 
             <p className="leading-relaxed">
-                曲面上の点における接ベクトルの全体がなす2次元のベクトル空間を接平面として定義します。
+                道の連続変形を考える際、始点と終点が動いてしまっては別の道になってしまいます。そこで、端点を固定したままのホモトピーを定義します。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 2.2-1 (接平面)"
+                title="Definition 2.2-1 (道ホモトピー)"
             >
                 <p>
-                    正則曲面 <InlineMath math="S" /> のパラメータ表示 <InlineMath math="\mathbf{x}(u,v)" /> による点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> における<strong>接平面（tangent plane）</strong> <InlineMath math="T_p S" /> とは、その点における2つの偏微分ベクトル <InlineMath math="\mathbf{x}_u(u_0,v_0)" /> と <InlineMath math="\mathbf{x}_v(u_0,v_0)" /> によって張られる、<InlineMath math="\mathbb{R}^3" /> の2次元部分空間（原点を通る平面）のことである。
+                    位相空間 <InlineMath math="X" /> 上の 2 つの道 <InlineMath math="\alpha, \beta : [0,1] \to X" /> が、同じ始点 <InlineMath math="x_0" /> と同じ終点 <InlineMath math="x_1" /> をもつとする。
+                    この 2 つの道が<strong>道ホモトピック（path-homotopic）</strong>であるとは、連続写像 <InlineMath math="H : [0,1] \times [0,1] \to X" /> が存在して、以下の条件をすべて満たすことをいう。
                 </p>
+                <ul className="list-disc list-inside space-y-2">
+                    <li><InlineMath math="H(t, 0) = \alpha(t)" /> （時刻 <InlineMath math="s=0" /> では道 <InlineMath math="\alpha" />）</li>
+                    <li><InlineMath math="H(t, 1) = \beta(t)" /> （時刻 <InlineMath math="s=1" /> では道 <InlineMath math="\beta" />）</li>
+                    <li><InlineMath math="H(0, s) = x_0" /> （すべての <InlineMath math="s" /> において始点は <InlineMath math="x_0" /> に固定）</li>
+                    <li><InlineMath math="H(1, s) = x_1" /> （すべての <InlineMath math="s" /> において終点は <InlineMath math="x_1" /> に固定）</li>
+                </ul>
                 <p>
-                    幾何学的には、<InlineMath math="T_p S" /> は「曲面 <InlineMath math="S" /> 上にあり、点 <InlineMath math="p" /> を通るすべての曲線の、<InlineMath math="p" /> における接ベクトル全体」の集合に一致する。
+                    このとき <InlineMath math="\alpha \simeq_p \beta" /> と書く。
                 </p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                接平面が定まれば、それに直交する方向（曲面から垂直に立ち上がる方向）も一意に（符号を除いて）定まります。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 2.2-2 (単位法ベクトル)"
-            >
-                <p>
-                    点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> において、接平面 <InlineMath math="T_p S" /> に直交し、長さが 1 のベクトルを<strong>単位法ベクトル（unit normal vector）</strong>といい、<InlineMath math="\mathbf{N}(p)" /> で表す。
-                </p>
-                <p>
-                    外積を用いて、具体的に次のように計算できる。
-                    <BlockMath math="\mathbf{N}(p) = \frac{\mathbf{x}_u \times \mathbf{x}_v}{|\mathbf{x}_u \times \mathbf{x}_v|}" />
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                定義から直接、接平面と法ベクトルの関係が導かれます。
-            </p>
 
             <ContentBox
                 type="proposition"
-                title="Proposition 2.2-1 (接平面の記述)"
+                title="Proposition 2.2-1 (道ホモトピーは同値関係)"
             >
                 <p>
-                    点 <InlineMath math="p" /> における接平面 <InlineMath math="T_p S" /> の任意のベクトル <InlineMath math="w" /> は、実数 <InlineMath math="a, b" /> を用いて
-                    <BlockMath math="w = a\mathbf{x}_u + b\mathbf{x}_v" />
-                    の形に一意に表される。
-                </p>
-                <p>
-                    また、接平面 <InlineMath math="T_p S" /> は単位法ベクトル <InlineMath math="\mathbf{N}(p)" /> に直交するベクトルの全体からなる平面と一致する。すなわち、
-                    <BlockMath math="w \in T_p S \iff w \cdot \mathbf{N}(p) = 0" />
-                    が成り立つ。
+                    道ホモトピー <InlineMath math="\simeq_p" /> は、始点と終点を共有する道の集合上に同値関係を定める。すなわち、反射律、対称律、推移律が成立する。
                 </p>
             </ContentBox>
 
@@ -70,15 +49,12 @@ export default function TangentPlaneAndNormalVector() {
                 title="Proof"
             >
                 <p>
-                    正則性の条件 <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}" /> より、<InlineMath math="\mathbf{x}_u" /> と <InlineMath math="\mathbf{x}_v" /> は線形独立である。したがって、これらが張る空間は2次元のベクトル空間となり、任意の元はその線形結合 <InlineMath math="a\mathbf{x}_u + b\mathbf{x}_v" /> で一意に書ける。
+                    反射律（<InlineMath math="\alpha \simeq_p \alpha" />）と対称律（<InlineMath math="\alpha \simeq_p \beta \implies \beta \simeq_p \alpha" />）は、通常のホモトピー（Proposition 1.1-1）と全く同様に、<InlineMath math="H(t,s) = \alpha(t)" /> や <InlineMath math="\bar{H}(t,s) = H(t, 1-s)" /> を考えることで示される。端点の固定条件が保たれることは自明である。
                 </p>
                 <p>
-                    単位法ベクトル <InlineMath math="\mathbf{N}" /> は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v" /> と平行であるから、外積の性質より <InlineMath math="\mathbf{x}_u" /> および <InlineMath math="\mathbf{x}_v" /> の両方に直交する（<InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />, <InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" />）。
-                </p>
-                <p>
-                    よって、任意の <InlineMath math="w = a\mathbf{x}_u + b\mathbf{x}_v \in T_p S" /> に対して
-                    <BlockMath math="w \cdot \mathbf{N} = (a\mathbf{x}_u + b\mathbf{x}_v) \cdot \mathbf{N} = a(\mathbf{x}_u \cdot \mathbf{N}) + b(\mathbf{x}_v \cdot \mathbf{N}) = 0" />
-                    となる。<InlineMath math="\mathbb{R}^3" /> において1つの非零ベクトルに直交する空間は2次元であるため、<InlineMath math="T_p S" /> と完全に一致する。
+                    推移律（<InlineMath math="\alpha \simeq_p \beta" /> かつ <InlineMath math="\beta \simeq_p \gamma \implies \alpha \simeq_p \gamma" />）も同様に、<InlineMath math="\alpha" /> から <InlineMath math="\beta" /> へのホモトピー <InlineMath math="H_1" /> と、<InlineMath math="\beta" /> から <InlineMath math="\gamma" /> へのホモトピー <InlineMath math="H_2" /> を繋ぎ合わせた
+                    <BlockMath math="H(t, s) = \begin{cases} H_1(t, 2s) & (0 \leq s \leq 1/2) \\ H_2(t, 2s-1) & (1/2 \leq s \leq 1) \end{cases}" />
+                    を考えればよい。<InlineMath math="H_1" /> も <InlineMath math="H_2" /> も端点を固定しているため、繋ぎ合わせた <InlineMath math="H" /> も常に端点を固定する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -87,61 +63,94 @@ export default function TangentPlaneAndNormalVector() {
 
             <ContentBox
                 type="example"
-                title="Example 2.2-1 (球面の接平面と法ベクトル)"
+                title="Example 2.2-1 (道ホモトピーの具体例)"
             >
                 <p>
-                    Example 2.1-1 で扱った半径 1 の球面上の点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> について考える。
-                    外積は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v = (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u)" /> であり、そのノルムは <InlineMath math="\sin u" /> （<InlineMath math="u \in (0, \pi)" /> において）であった。
+                    <InlineMath math="\mathbb{R}^2" /> 上で、同じ始点 <InlineMath math="x_0" /> と同じ終点 <InlineMath math="x_1" /> を結ぶ任意の 2 つの道 <InlineMath math="\alpha, \beta" /> はすべて道ホモトピックである。
                 </p>
                 <p>
-                    これをノルムで割って単位法ベクトルを求めると、
-                    <BlockMath math="\begin{aligned} \mathbf{N}(p) &= \frac{1}{\sin u} (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u) \\ &= (-\sin u \cos v, -\sin u \sin v, -\cos u) \end{aligned}" />
-                    となる。
-                </p>
-                <p>
-                    元の位置ベクトル <InlineMath math="p = (\sin u \cos v, \sin u \sin v, \cos u)" /> と比較すると、<InlineMath math="\mathbf{N}(p) = -p" /> であることがわかる。これは、<strong>原点を中心とする球面の単位法ベクトルが、常に原点方向（内向き）を向いている</strong>という直感的な事実と一致している。接平面はこの位置ベクトル <InlineMath math="p" /> に直交する平面となる。
+                    実際、直線ホモトピー <InlineMath math="H(t, s) = (1-s)\alpha(t) + s\beta(t)" /> を考えると、
+                    <BlockMath math="H(0, s) = (1-s)\alpha(0) + s\beta(0) = (1-s)x_0 + sx_0 = x_0" />
+                    となり、終点 <InlineMath math="t=1" /> についても同様に <InlineMath math="x_1" /> に固定される。したがって、これは妥当な道ホモトピーである。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">向きと法ベクトルの一致</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本群の定義と群構造</h2>
 
             <p className="leading-relaxed">
-                曲面の各点で単位法ベクトル <InlineMath math="\mathbf{N}" /> は「表」か「裏」かの2つの向きを選べます。この向きを曲面全体で矛盾なく（滑らかに）選べるかどうかは、曲面の位相的な性質に関わります。
+                道ホモトピー同値類に対して「道の結合」を定義すると、それは群の公理を見事に満たします。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 2.2-3 (向き付け可能曲面)"
+                title="Definition 2.2-2 (基本群)"
             >
                 <p>
-                    曲面 <InlineMath math="S" /> が<strong>向き付け可能（orientable）</strong>であるとは、<InlineMath math="S" /> 上のすべての点で定義された、連続な単位法ベクトル場 <InlineMath math="\mathbf{N}(p)" /> が存在することをいう。
+                    位相空間 <InlineMath math="X" /> とその基点 <InlineMath math="x_0 \in X" /> を固定する。<InlineMath math="x_0" /> を基点とするループ（<InlineMath math="\gamma(0) = \gamma(1) = x_0" />）全体の集合を道ホモトピー関係 <InlineMath math="\simeq_p" /> で割った商集合を考え、これを
+                    <BlockMath math="\pi_1(X, x_0)" />
+                    と表す。ループ <InlineMath math="\gamma" /> の属する同値類（ホモトピー類）を <InlineMath math="[\gamma]" /> と書く。
                 </p>
                 <p>
-                    このような <InlineMath math="\mathbf{N}" /> を一つ選んで固定することを「曲面に向きを与える」といい、向きが与えられた曲面を<strong>有向曲面（oriented surface）</strong>と呼ぶ。
+                    この集合上に、道の結合による乗法を
+                    <BlockMath math="[\alpha] \cdot [\beta] = [\alpha * \beta]" />
+                    で定める。この乗法によって <InlineMath math="\pi_1(X, x_0)" /> は群をなし、これを <InlineMath math="X" /> の <InlineMath math="x_0" /> を基点とする<strong>基本群（fundamental group）</strong>、または<strong>第 1 ホモトピー群</strong>と呼ぶ。
                 </p>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="パラメータ変換と法ベクトルの向き"
+                type="theorem"
+                title={<span>Theorem 2.2-1 (<InlineMath math="\pi_1(X, x_0)" /> は群である)</span>}
             >
                 <p>
-                    球面やトーラスのように「内側」と「外側」が明確に分かれている曲面は向き付け可能です。一方、メビウスの帯やクラインの壺のように、表面をたどっていくといつの間にか裏面に出てしまうような曲面は、連続な法ベクトル場を作ることができないため「向き付け不可能」となります。
+                    上記の乗法は well-defined であり、<InlineMath math="\pi_1(X, x_0)" /> は以下の群の公理を満たす。
+                </p>
+                <ul className="list-disc list-inside space-y-2">
+                    <li><strong>結合律：</strong> <InlineMath math="([\alpha] \cdot [\beta]) \cdot [\gamma] = [\alpha] \cdot ([\beta] \cdot [\gamma])" /></li>
+                    <li><strong>単位元：</strong> 定値ループ <InlineMath math="c_{x_0}(t) = x_0" /> のクラス <InlineMath math="[c_{x_0}]" /> が単位元となる（<InlineMath math="[c_{x_0}] \cdot [\alpha] = [\alpha] \cdot [c_{x_0}] = [\alpha]" />）。</li>
+                    <li><strong>逆元：</strong> 逆道 <InlineMath math="\bar{\alpha}" /> のクラス <InlineMath math="[\bar{\alpha}]" /> が逆元となる（<InlineMath math="[\alpha] \cdot [\bar{\alpha}] = [\bar{\alpha}] \cdot [\alpha] = [c_{x_0}]" />）。</li>
+                </ul>
+            </ContentBox>
+
+            <ContentBox
+                type="proof"
+                title="Proof"
+            >
+                <p>
+                    <strong>well-definedness：</strong> <InlineMath math="\alpha \simeq_p \alpha'" />（ホモトピー <InlineMath math="H" />）かつ <InlineMath math="\beta \simeq_p \beta'" />（ホモトピー <InlineMath math="K" />）のとき、<InlineMath math="H" /> と <InlineMath math="K" /> を「横に並べて」結合したホモトピーを考えることで <InlineMath math="\alpha * \beta \simeq_p \alpha' * \beta'" /> が示される。
                 </p>
                 <p>
-                    法ベクトル <InlineMath math="\mathbf{N} = (\mathbf{x}_u \times \mathbf{x}_v)/|\dots|" /> の向きは、パラメータ <InlineMath math="(u,v)" /> の「並び順」に依存しています。もし <InlineMath math="u" /> と <InlineMath math="v" /> の役割を入れ替えると、外積の性質（<InlineMath math="\mathbf{x}_v \times \mathbf{x}_u = - \mathbf{x}_u \times \mathbf{x}_v" />）から、法ベクトルは完全に逆を向きます。
+                    <strong>結合律：</strong> <InlineMath math="(\alpha * \beta) * \gamma" /> は、区間を 1/4, 1/4, 1/2 の割合で進む道であり、<InlineMath math="\alpha * (\beta * \gamma)" /> は 1/2, 1/4, 1/4 の割合で進む道である。これらは単にパラメータの進む「速さ」が異なるだけなので、パラメータ <InlineMath math="t" /> を線形に再スケールする連続な変形（端点を固定するホモトピー）で互いに移り変わる。
                 </p>
                 <p>
-                    次節で扱うパラメータ変換において、変換のヤコビアン（行列式）が正であればこの向きは保たれ、負であれば向きが反転します。
+                    <strong>逆元：</strong> <InlineMath math="\alpha * \bar{\alpha}" /> が <InlineMath math="c_{x_0}" /> に道ホモトピックであることを示す。直感的には、「少し進んで同じ道を戻る」という往復の深さをパラメータ <InlineMath math="s" /> に従って徐々に浅くし、最終的に一歩も動かない定値ループに変形する。具体的には、
+                    <BlockMath math="H(t, s) = \alpha\left( (1-s) \cdot \begin{cases} 2t & (0 \leq t \leq 1/2) \\ 2(1-t) & (1/2 \leq t \leq 1) \end{cases} \right)" />
+                    とすれば、<InlineMath math="s=0" /> で <InlineMath math="\alpha * \bar{\alpha}" />、<InlineMath math="s=1" /> で <InlineMath math="\alpha(0) = c_{x_0}" /> となり、道ホモトピーの条件を満たす。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title={<span>Example 2.2-2 (<InlineMath math="\mathbb{R}^n" /> の基本群)</span>}
+            >
+                <p>
+                    <InlineMath math="\mathbb{R}^n" /> において、任意のループ <InlineMath math="\gamma" /> は、直線ホモトピー <InlineMath math="H(t, s) = (1-s)\gamma(t) + s(0)" />（原点を基点とする）によって定値ループ <InlineMath math="c_0" /> へと連続的に縮めることができる。
+                </p>
+                <p>
+                    したがって、すべてのループは定値ループと道ホモトピックであり、基本群は単位元のみからなる自明群となる。
+                    <BlockMath math="\pi_1(\mathbb{R}^n, 0) = \{e\}" />
+                    一般に、可縮空間の基本群は自明群である（Proposition 1.2-1）。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>接平面 <InlineMath math="T_p S" /> は、曲面上の点 <InlineMath math="p" /> における偏微分ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> によって張られる2次元部分空間である。</li>
-                    <li>接平面に直交する長さ 1 のベクトルを単位法ベクトル <InlineMath math="\mathbf{N}" /> という。</li>
-                    <li>曲面全体で連続的な単位法ベクトルを矛盾なく選べる曲面を、向き付け可能な曲面という。</li>
+                    <li>始点と終点を動かさずに道を連続変形させることを<strong>道ホモトピー</strong>という。</li>
+                    <li>基点 <InlineMath math="x_0" /> を固定したループの道ホモトピー同値類全体は、道の結合を演算として群をなし、これを<strong>基本群</strong> <InlineMath math="\pi_1(X, x_0)" /> と呼ぶ。</li>
+                    <li>道の結合は厳密には結合律を満たさないが、ホモトピー同値類をとることで結合律を満たすようになり、定値ループが単位元、逆道が逆元となる。</li>
                 </ul>
             </ContentBox>
         </section>

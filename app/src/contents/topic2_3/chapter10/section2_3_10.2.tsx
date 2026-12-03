@@ -32,45 +32,12 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 <p>
                     と表す。（極限が存在しない場合は発散するという）
                 </p>
-                <p className="mt-4">
-                    ※ 左端点 <InlineMath math="x=a" /> が特異点の場合は <InlineMath math="\lim_{\varepsilon \to +0} \int_{a+\varepsilon}^b f(x) dx" /> で定義され、区間の内部に特異点 <InlineMath math="c \in (a, b)" /> がある場合は、そこで区間を分割し、<InlineMath math="\int_a^c + \int_c^b" /> の2つの広義積分が<strong>両方とも独立して</strong>収束するときに全体が収束すると定義される。
-                </p>
+                <p className="mt-4">※ 左端点 <InlineMath math="x=a" /> が特異点の場合は</p>
+                <BlockMath math="\lim_{\varepsilon \to +0} \int_{a+\varepsilon}^b f(x) dx" />
+                <p className="mt-4">で定義され、区間の内部に特異点 <InlineMath math="c \in (a, b)" /> がある場合は、そこで区間を分割し、<InlineMath math="\int_a^c + \int_c^b" /> の2つの広義積分が<strong>両方とも独立して</strong>収束するときに全体が収束すると定義される。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの主値積分</h2>
-
-            <p>
-                特異点が区間の内部 <InlineMath math="c" /> にあり、本来なら「左側からの積分と右側からの積分が独立して収束しなければならない」にもかかわらず、プラスとマイナスの相殺効果を利用して「特異点へ向かう左右のスピードを同期させる」ことで、強引に極限値を取り出すテクニックがあります。これがコーシーの主値積分です。
-            </p>
-
-            <ContentBox type="definition" title="Definition 10.2-2 (コーシーの主値積分)">
-                <p>
-                    関数 <InlineMath math="f(x)" /> が点 <InlineMath math="x=c \in (a,b)" /> で特異点を持つとする。次で定義される極限
-                </p>
-                <BlockMath math="\mathrm{P.V.} \int_a^b f(x) dx = \lim_{\varepsilon \to +0} \left( \int_a^{c-\varepsilon} f(x) dx + \int_{c+\varepsilon}^b f(x) dx \right)" />
-                <p>
-                    が存在するとき、これを特異点 <InlineMath math="c" /> におけるコーシーの<strong>主値積分</strong>（Cauchy Principal Value）と呼ぶ。（<InlineMath math="\mathrm{v.p.}" /> や <InlineMath math="\mathrm{P}" /> などとも表記する）
-                </p>
-                <p className="mt-4">
-                    ※ 単なる広義積分の定義では <InlineMath math="\varepsilon_1 \to +0" /> と <InlineMath math="\varepsilon_2 \to +0" /> が独立に極限をとられるため発散するような場合でも、主値積分では <InlineMath math="\varepsilon_1 = \varepsilon_2 = \varepsilon" /> と強制的に揃えて特異点に「対称に」近づくことで、値が確定することがある。
-                </p>
-            </ContentBox>
-
-            <p>
-                たとえば <InlineMath math="\int_{-1}^1 \frac{1}{x} dx" /> は、<InlineMath math="x=0" /> 近傍で面積が正の無限大と負の無限大に発散するため広義積分としては「発散」しますが、コーシーの主値積分としては綺麗に打ち消し合って <InlineMath math="0" /> となります。これは複素関数論などで強力な威力を発揮します。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例：壁際の面積</h2>
-
-            <p>
-                無限区間の例（Example 10.1-1）と対比させる形で、原点に迫る「壁」における積分を評価してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 10.2-1">
+            <ContentBox type="example" title={<span>Example 10.2-1 (<InlineMath math="\int_0^1 x^{-p}\,dx" /> の収束・発散)</span>}>
                 <p>
                     <InlineMath math="p > 0" /> とする。<InlineMath math="f(x) = \frac{1}{x^p}" /> は <InlineMath math="x=0" /> で無限大に発散する特異点を持つ。<br />
                     広義積分
@@ -108,19 +75,81 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.2-2 (対数の積分と逆正弦関数)">
+                <BlockMath math="\int_0^1\ln x\,dx = \lim_{\varepsilon \to +0}\left[x\ln x - x\right]_{\varepsilon}^1 = \lim_{\varepsilon \to +0}\{-1 - \varepsilon\ln\varepsilon + \varepsilon\} = -1" />
+                <p>である。また、<InlineMath math="\dfrac{1}{\sqrt{1 - x^2}}" /> は <InlineMath math="x = 1" /> で特異であり、</p>
+                <BlockMath math="\int_0^1\frac{dx}{\sqrt{1 - x^2}} = \lim_{\varepsilon \to +0}\arcsin(1 - \varepsilon) = \frac{\pi}{2}" />
+            </ContentBox>
+
+            <ContentBox type="proposition" title="Proposition 10.2-1 (無界関数と無限区間の相互変換)">
+                <p><InlineMath math="f" /> が <InlineMath math="(0, 1]" /> 上で連続ならば、<InlineMath math="\int_0^1f(x)\,dx" /> が収束することは</p>
+                <BlockMath math="\int_1^{\infty}f\left(\frac{1}{t}\right)\frac{dt}{t^2}" />
+                <p className="mt-2">が収束することと同値であり、このとき両者は等しい。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="0 < \varepsilon < 1" /> に対して、置換 <InlineMath math="x = 1/t" />（Theorem 11.2-1）により</p>
+                <BlockMath math="\int_{\varepsilon}^1f(x)\,dx = \int_1^{1/\varepsilon}f\left(\frac{1}{t}\right)\frac{dt}{t^2}" />
+                <p className="mt-2"><InlineMath math="\varepsilon \to +0" /> のとき <InlineMath math="1/\varepsilon \to \infty" /> であるから、一方の極限が存在することと他方の極限が存在することは同値であり、値も一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-3 (変換による判定)">
+                <p><InlineMath math="\int_0^1x^{-p}\,dx" /> は、置換により</p>
+                <BlockMath math="\int_1^{\infty}t^{p}\cdot t^{-2}\,dt = \int_1^{\infty}t^{p-2}\,dt" />
+                <p className="mt-2">となる。Example 10.1-1 により、これが収束するのは <InlineMath math="2 - p > 1" />、すなわち <InlineMath math="p < 1" /> のときであり、Example 10.2-1 の結果と一致する。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの主値積分</h2>
+
             <p>
-                驚くべきことに、<strong>無限の彼方（<InlineMath math="x \to \infty" />）への収束条件 <InlineMath math="p > 1" /> と、特異点（<InlineMath math="x \to 0" />）への収束条件 <InlineMath math="p < 1" /> は、みごとに逆転</strong>しています。
-            </p>
-            <p>
-                直感的に言えば、無限遠での面積はグラフが「速く平らになる（<InlineMath math="p" /> が大きい）」ほど小さくなって収束しますが、原点近傍ではグラフの立ち上がりが「遅い（<InlineMath math="p" /> が小さい）」ほど壁に張り付く面積が細くなって収束する、という物理的な構造の裏返しによるものです。
+                特異点が区間の内部 <InlineMath math="c" /> にあり、本来なら「左側からの積分と右側からの積分が独立して収束しなければならない」にもかかわらず、プラスとマイナスの相殺効果を利用して「特異点へ向かう左右のスピードを同期させる」ことで、強引に極限値を取り出すテクニックがあります。これがコーシーの主値積分です。
             </p>
 
+            <ContentBox type="definition" title="Definition 10.2-2 (コーシーの主値積分)">
+                <p>
+                    関数 <InlineMath math="f(x)" /> が点 <InlineMath math="x=c \in (a,b)" /> で特異点を持つとする。次で定義される極限
+                </p>
+                <BlockMath math="\mathrm{P.V.} \int_a^b f(x) dx = \lim_{\varepsilon \to +0} \left( \int_a^{c-\varepsilon} f(x) dx + \int_{c+\varepsilon}^b f(x) dx \right)" />
+                <p>
+                    が存在するとき、これを特異点 <InlineMath math="c" /> におけるコーシーの<strong>主値積分</strong>（Cauchy Principal Value）と呼ぶ。（<InlineMath math="\mathrm{v.p.}" /> や <InlineMath math="\mathrm{P}" /> などとも表記する）
+                </p>
+                <p className="mt-4">
+                    ※ 単なる広義積分の定義では <InlineMath math="\varepsilon_1 \to +0" /> と <InlineMath math="\varepsilon_2 \to +0" /> が独立に極限をとられるため発散するような場合でも、主値積分では <InlineMath math="\varepsilon_1 = \varepsilon_2 = \varepsilon" /> と強制的に揃えて特異点に「対称に」近づくことで、値が確定することがある。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-4 (主値の例)">
+                <p><InlineMath math="\int_{-1}^1\frac{dx}{x}" /> について、</p>
+                <BlockMath math="\int_{-1}^{-\varepsilon_1}\frac{dx}{x} + \int_{\varepsilon_2}^{1}\frac{dx}{x} = \ln\varepsilon_1 - \ln\varepsilon_2 = \ln\frac{\varepsilon_1}{\varepsilon_2}" />
+                <p className="mt-2"><InlineMath math="\varepsilon_1 = \varepsilon_2 \to +0" /> とすれば <InlineMath math="0" /> であるから、主値は</p>
+                <BlockMath math="\mathrm{P.V.}\int_{-1}^1\frac{dx}{x} = 0" />
+                <p className="mt-2">である。しかし <InlineMath math="\varepsilon_1 = 2\varepsilon_2" /> とすれば極限は <InlineMath math="\ln 2" /> となり、極限の取り方によって値が変わるので、広義積分としては収束しない。同様に、<InlineMath math="\int_{-R}^Rx\,dx = 0" /> であるが、</p>
+                <BlockMath math="\int_{-R}^{2R}x\,dx = \frac{3R^2}{2} \to \infty" />
+                <p className="mt-2">であるから、<InlineMath math="\int_{-\infty}^{\infty}x\,dx" /> は発散する。</p>
+            </ContentBox>
+
+            <p>
+                たとえば <InlineMath math="\int_{-1}^1 \frac{1}{x} dx" /> は、<InlineMath math="x=0" /> 近傍で面積が正の無限大と負の無限大に発散するため広義積分としては「発散」しますが、コーシーの主値積分としては綺麗に打ち消し合って <InlineMath math="0" /> となります。これは複素関数論などで強力な威力を発揮します。
+            </p>
+
+
+
+
+            <ContentBox type="remark" title="無限区間と特異点、主値積分">
+                <p><InlineMath math="\int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（3-4 フーリエ解析）で重要であり、複素積分の留数計算（3-2 複素解析I）にも現れます。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>関数が発散する点（特異点）を含む積分は、特異点の直前まで積分してから極限をとる広義積分として定義される。</li>
                     <li>プラスとマイナスの極限を同期させることで発散を相殺する「コーシーの主値積分」という拡張された概念も存在する。</li>
                     <li>基準となる関数 <InlineMath math="1/x^p" /> の原点における広義積分は、<InlineMath math="p < 1" /> （発散が緩やか）のときのみ有限値となる。無限区間とは条件が反転する点に注意が必要である。</li>
+                    <li>特異点を含む積分は特異点の直前までの積分の極限として定義され、<InlineMath math="\int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束する。主値積分は対称な極限による拡張である。</li>
                 </ul>
             </ContentBox>
         </section>

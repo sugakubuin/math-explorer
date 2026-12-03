@@ -2,141 +2,136 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RepresentableFunctors() {
+export default function NaturalDeductionSystem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                対象をその要素から理解するのではなく、他の対象との関係性（射）から完全に理解しようとするのが圏論の基本的な視点です。その際、ある対象からの（または対象への）射の全体が、ある関手と本質的に同じ振る舞いをすることがあります。このような関手を「表現可能関手」と呼びます。
+                これまでに、論理式が構造の中で「真」になるという意味論を学びました。本章からは再び構文論に戻り、記号操作だけで定理を導く「証明」について考えます。
+                ここでは、人間の直感的な思考プロセスに最も近い「自然演繹（Natural Deduction）」という証明体系を紹介します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">表現可能関手の定義</h2>
-
-            <ContentBox
-                type="definition"
-                title="Definition 4.1-1 (表現可能関手)"
-            >
-                <p>
-                    局所小圏 <InlineMath math="\mathcal{C}" /> から集合の圏 <InlineMath math="\mathbf{Set}" /> への共変関手 <InlineMath math="F : \mathcal{C} \to \mathbf{Set}" /> が<strong>表現可能（representable）</strong>であるとは、<InlineMath math="\mathcal{C}" /> のある対象 <InlineMath math="A" /> と、自然同型
-                    <BlockMath math="\alpha : \mathrm{Hom}(A, -) \xrightarrow{\sim} F" />
-                    が存在することである。このとき、対 <InlineMath math="(A, \alpha)" /> を <InlineMath math="F" /> の<strong>表現（representation）</strong>といい、<InlineMath math="A" /> を表現対象という。
-                </p>
-                <p>
-                    反変関手 <InlineMath math="F : \mathcal{C}^{op} \to \mathbf{Set}" /> の表現可能性も同様に、反変 hom 関手を用いた自然同型
-                    <BlockMath math="\mathrm{Hom}(-, A) \cong F" />
-                    の存在として定義される。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 4.1-1 (忘却関手の表現可能性)"
-            >
-                <p>
-                    群の圏 <InlineMath math="\mathbf{Grp}" /> の忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> は表現可能である。
-                </p>
-                <p>
-                    表現対象として、整数の加法群 <InlineMath math="\mathbb{Z}" /> をとる。任意の群 <InlineMath math="G" /> に対して、群準同型 <InlineMath math="f : \mathbb{Z} \to G" /> は、「<InlineMath math="1 \in \mathbb{Z}" /> をどの元 <InlineMath math="g \in G" /> に送るか」という選択によって完全に一意に定まる。
-                    すなわち、全単射
-                    <BlockMath math="\mathrm{Hom}_{\mathbf{Grp}}(\mathbb{Z}, G) \cong U(G)" />
-                    が自然に存在するため、忘却関手 <InlineMath math="U" /> は <InlineMath math="\mathbb{Z}" /> によって表現される。
-                </p>
-            </ContentBox>
+            <h2 className="text-2xl font-bold mt-8 mb-6">自然演繹の推論規則</h2>
 
             <p className="leading-relaxed">
-                もう一つ、環論における重要な関手の表現可能性の例を見てみましょう。
-            </p>
-
-            <ContentBox
-                type="example"
-                title="Example 4.1-2 (行列環の表現可能性)"
-            >
-                <p>
-                    可換環の圏 <InlineMath math="\mathbf{Ring}" /> において、各環 <InlineMath math="R" /> に <InlineMath math="n \times n" /> 行列環を対応させる関手 <InlineMath math="M_n(R)" /> を考える。
-                    この関手も表現可能であり、表現対象は <InlineMath math="n^2" /> 個の変数を持つ多項式環（に適当な関係式を入れたもの）となる。
-                    <BlockMath math="M_n(R) \cong \mathrm{Hom}_{\mathbf{Ring}}(\mathbb{Z}[x_{11}, \ldots, x_{nn}], R)" />
-                    つまり、「多項式環からの準同型を決めること」と「行列を1つ指定すること」が完全に同じ情報を持っているということである。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">普遍元と表現可能性</h2>
-
-            <p className="leading-relaxed">
-                表現可能関手における自然同型を、より扱いやすい「普遍元」という1つの要素として特徴づけることができます。
+                自然演繹は、各論理記号に対して「それを結論として導くための規則（導入規則）」と「それが仮定にあるときに使える規則（除去規則）」のペアを定めた体系です。
             </p>
 
             <ContentBox
                 type="definition"
-                title="Definition 4.1-2 (普遍元 / Universal Element)"
+                title="Definition 4.1-1 (自然演繹体系)"
             >
                 <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathbf{Set}" /> の表現 <InlineMath math="(A, \alpha)" /> が与えられたとき、自然同型の成分 <InlineMath math="\alpha_A : \mathrm{Hom}(A, A) \xrightarrow{\sim} F(A)" /> によって恒等射 <InlineMath math="\mathrm{id}_A" /> を送った先の元
-                    <BlockMath math="u = \alpha_A(\mathrm{id}_A) \in F(A)" />
-                    を<strong>普遍元</strong>という。
+                    <strong>自然演繹（Natural Deduction, ND）体系：</strong> 仮定の集合 <InlineMath math="\Gamma" /> から論理式 <InlineMath math="\varphi" /> への証明を、木構造（証明木）として表す形式的証明体系。
+                    各論理結合子に対して、以下の「導入規則（Introduction rule, <InlineMath math="I" />）」と「除去規則（Elimination rule, <InlineMath math="E" />）」が定められている。
                 </p>
-                <p>
-                    逆に、表現対象 <InlineMath math="A" /> と普遍元 <InlineMath math="u \in F(A)" /> が与えられれば、任意の <InlineMath math="B" /> と射 <InlineMath math="f : A \to B" /> に対して
-                    <BlockMath math="\alpha_B(f) = F(f)(u)" />
-                    と定めることで、自然同型 <InlineMath math="\alpha" /> を完全に再構成することができる。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 4.1-1 (普遍性による特徴づけ)"
-            >
-                <p>
-                    元 <InlineMath math="u \in F(A)" /> が普遍元であるための必要十分条件は、任意の対象 <InlineMath math="B \in \mathcal{C}" /> と任意の元 <InlineMath math="v \in F(B)" /> に対して、
-                    ある一意な射 <InlineMath math="f : A \to B" /> が存在して
-                    <BlockMath math="F(f)(u) = v" />
-                    となることである。これが「普遍性（universal property）」の一般的な定式化である。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    自然同型 <InlineMath math="\alpha : \mathrm{Hom}(A, -) \xrightarrow{\sim} F" /> が存在すると仮定し、<InlineMath math="u = \alpha_A(\mathrm{id}_A)" /> と置く。
-                </p>
-                <p>
-                    任意の <InlineMath math="B \in \mathcal{C}" /> と <InlineMath math="v \in F(B)" /> をとる。<InlineMath math="\alpha_B : \mathrm{Hom}(A, B) \to F(B)" /> は全単射なので、<InlineMath math="\alpha_B(f) = v" /> を満たす射 <InlineMath math="f : A \to B" /> が一意に存在する。
-                </p>
-                <p>
-                    ここで、<InlineMath math="\alpha" /> は自然同型なので、射 <InlineMath math="f : A \to B" /> に関する自然性条件 <InlineMath math="\alpha_B \circ (f \circ -) = F(f) \circ \alpha_A" /> が成り立つ。
-                    両辺に <InlineMath math="\mathrm{id}_A \in \mathrm{Hom}(A, A)" /> を代入すると、
-                    <BlockMath math="\alpha_B(f \circ \mathrm{id}_A) = F(f)(\alpha_A(\mathrm{id}_A))" />
-                    すなわち
-                    <BlockMath math="\alpha_B(f) = F(f)(u)" />
-                    となる。したがって <InlineMath math="F(f)(u) = v" /> を満たす <InlineMath math="f" /> が一意に存在することが示された。
-                </p>
-                <p>
-                    逆も同様に、この性質を持つ <InlineMath math="u" /> から構成した写像 <InlineMath math="\alpha_B(f) = F(f)(u)" /> が全単射を与え、自然性を満たすことが確認できる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
+                <div className="overflow-x-auto my-4">
+                    <table className="min-w-max border-collapse border border-slate-300 dark:border-slate-600 mx-auto">
+                        <thead>
+                            <tr className="bg-slate-100 dark:bg-slate-800">
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">記号</th>
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">導入規則</th>
+                                <th className="border border-slate-300 dark:border-slate-600 px-4 py-2">除去規則</th>
+                            </tr>
+                        </thead>
+                        <tbody className="text-center">
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2 font-bold"><InlineMath math="\land" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
+                                    <BlockMath math="\frac{\varphi \quad \psi}{\varphi \land \psi} (\land I)" />
+                                </td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
+                                    <BlockMath math="\frac{\varphi \land \psi}{\varphi} (\land E_1) \quad \frac{\varphi \land \psi}{\psi} (\land E_2)" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2 font-bold"><InlineMath math="\to" /></td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
+                                    <BlockMath math="\frac{\begin{matrix} [\varphi] \\ \vdots \\ \psi \end{matrix}}{\varphi \to \psi} (\to I)" />
+                                    <span className="text-xs text-gray-500">（仮定 <InlineMath math="\varphi" /> を解放）</span>
+                                </td>
+                                <td className="border border-slate-300 dark:border-slate-600 px-4 py-2">
+                                    <BlockMath math="\frac{\varphi \quad \varphi \to \psi}{\psi} (\to E)" />
+                                    <span className="text-xs text-gray-500">（＝モーダスポネンス）</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="普遍性の遍在"
+                type="example"
+                title={<span>Example 4.1-1 (自然演繹の証明例：<InlineMath math="p \land q \vdash q \land p" />)</span>}
             >
                 <p>
-                    自由群、テンソル積、直積、直和、完備化など、数学のあらゆる分野に現れる「自由な構成」や「普遍的な構成」は、例外なくこの「普遍元」の言語で統一的に記述することができます。
+                    「<InlineMath math="p" /> かつ <InlineMath math="q" />」が成り立つなら「<InlineMath math="q" /> かつ <InlineMath math="p" />」が成り立つという直感的な事実を、自然演繹の証明木で形式化する。
+                </p>
+                <BlockMath math="\frac{\frac{p \land q}{q} (\land E_2) \quad \frac{p \land q}{p} (\land E_1)}{q \land p} (\land I)" />
+                <p>
+                    まず仮定 <InlineMath math="p \land q" /> から <InlineMath math="\land" />-除去規則によって <InlineMath math="q" /> と <InlineMath math="p" /> をそれぞれ取り出す。次にそれらを <InlineMath math="\land" />-導入規則で結合し、<InlineMath math="q \land p" /> を導いている。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">量化子規則と仮定の管理</h2>
+
+            <p className="leading-relaxed">
+                述語論理における量化子（<InlineMath math="\forall, \exists" />）についても、同様に導入と除去のペアが定義されます。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title={<span>Definition 4.1-2 (<InlineMath math="\forall" />-導入と <InlineMath math="\forall" />-除去)</span>}
+            >
+                <ul className="list-disc list-inside space-y-4 mt-2">
+                    <li>
+                        <strong><InlineMath math="\forall" />-導入規則（<InlineMath math="\forall I" />）：</strong>
+                        <BlockMath math="\frac{\varphi}{\forall x\,\varphi} (\forall I)" />
+                        <strong>条件：</strong> 変数 <InlineMath math="x" /> が、この証明で解放されていない（現在生きている）いかなる仮定の中にも自由変数として現れないこと。
+                        （「任意の <InlineMath math="x" /> で成り立つ」と結論づけるためには、<InlineMath math="x" /> に特別な制約が課されていない状態から <InlineMath math="\varphi" /> を導く必要があるため）
+                    </li>
+                    <li>
+                        <strong><InlineMath math="\forall" />-除去規則（全称例化, <InlineMath math="\forall E" />）：</strong>
+                        <BlockMath math="\frac{\forall x\,\varphi}{\varphi[t/x]} (\forall E)" />
+                        <strong>条件：</strong> 項 <InlineMath math="t" /> が、<InlineMath math="\varphi" /> において <InlineMath math="x" /> に対して自由であること。
+                    </li>
+                </ul>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title={<span>Example 4.1-2 (<InlineMath math="\vdash \forall x\,P(x) \to P(c)" /> の証明)</span>}
+            >
+                <p>
+                    全称例化の公理そのものを自然演繹で証明する。
+                </p>
+                <ol className="list-decimal list-inside space-y-2 mt-2">
+                    <li>まず、<InlineMath math="\forall x\,P(x)" /> を仮定として導入する（これを <InlineMath math="[1]" /> と名付ける）。</li>
+                    <li><InlineMath math="\forall" />-除去規則により、<InlineMath math="\forall x\,P(x)" /> から <InlineMath math="P(c)" /> を導く。</li>
+                    <li><InlineMath math="\to" />-導入規則により、仮定 <InlineMath math="[1]" /> を解放（discharge）し、結論 <InlineMath math="\forall x\,P(x) \to P(c)" /> を得る。</li>
+                </ol>
+                <p>これを証明木で書くと以下のようになる。</p>
+                <BlockMath math="\frac{\frac{[\forall x\,P(x)]^1}{P(c)} (\forall E)}{\forall x\,P(x) \to P(c)} (\to I)^1" />
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="自然演繹の特徴"
+            >
+                <p>
+                    自然演繹は、ヒルベルト流（後述）と比べて証明がより直感的で、「数学の実際の証明」に近い構造を持ちます。特に、「仮定を置いて議論を進め、後でその仮定を『〜ならば』という形で回収する（仮定の解放）」という人間の思考プロセスが、証明木の「枝の切断」として視覚的に表現されているのが特徴です。
                 </p>
                 <p>
-                    特定の対象が持つ性質を、その内部構造（要素）ではなく「他のすべての対象への関係性（関手と自然同型）」によって完全に特徴づけられるというこの視点は、圏論の核心をなすものです。
+                    また、カリー＝ハワード対応を通じて、自然演繹の証明図はプログラミング言語の型付きラムダ計算（プログラムそのもの）と完全に1対1に対応することが知られています。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>hom 関手と同型になる関手を<strong>表現可能関手</strong>と呼ぶ。</li>
-                    <li>表現可能関手は、表現対象 <InlineMath math="A" /> とそこからの<strong>普遍元</strong>によって完全に決定される。</li>
-                    <li>数学における「普遍性（universal property）」は、表現可能関手と普遍元の存在として極めて厳密かつ一般的に定式化される。</li>
+                    <li><strong>自然演繹（ND）</strong>は、各論理記号の「導入規則」と「除去規則」からなる証明体系である。</li>
+                    <li>証明は木構造（証明図）で表され、仮定の「導入」と「解放」を明示的に管理する。</li>
+                    <li><InlineMath math="\forall" />-導入のような量化子の規則には、変数の自由性に関する厳密な適用条件がある。</li>
                 </ul>
             </ContentBox>
         </section>

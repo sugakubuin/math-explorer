@@ -24,7 +24,7 @@ export default function FundamentalTheoremOfCalculus() {
                 </p>
                 <BlockMath math="F(x) = \int_a^x f(t) dt \quad (x \in [a, b])" />
                 <p>
-                    とする（<InlineMath math="f" /> は連続なので定理9.2-2より可積分であり、この関数は常に意味を持つ）。
+                    とする（<InlineMath math="f" /> は連続なのでTheorem 9.2-2より可積分であり、この関数は常に意味を持つ）。
                 </p>
                 <p className="mt-4">
                     このとき、関数 <InlineMath math="F(x)" /> は開区間 <InlineMath math="(a, b)" /> 上で微分可能であり、その導関数は <InlineMath math="f(x)" /> に等しい。すなわち、
@@ -72,6 +72,16 @@ export default function FundamentalTheoremOfCalculus() {
                 </div>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 9.4-1 (合成関数の積分の微分)">
+                <p><InlineMath math="F(x) = \int_0^{x^2}\sin(t^2)\,dt" /> は、<InlineMath math="G(u) = \int_0^u\sin(t^2)\,dt" /> と <InlineMath math="u = x^2" /> の合成 <InlineMath math="F(x) = G(x^2)" /> である。第1基本定理により <InlineMath math="G'(u) = \sin(u^2)" /> であるから、連鎖律により <InlineMath math="F'(x) = G'(x^2)\cdot 2x = 2x\sin(x^4)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.4-2 (連続でない被積分関数)">
+                <p><InlineMath math="f(x) = \mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で連続でない。</p>
+                <BlockMath math="F(x) = \int_0^x\mathrm{sgn}(t)\,dt = |x|" />
+                <p className="mt-2">は、<InlineMath math="x = 0" /> で微分可能でない。このように、第1基本定理では <InlineMath math="f" /> が連続であることが本質的である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微積分の第2基本定理（積分の計算）</h2>
@@ -81,43 +91,29 @@ export default function FundamentalTheoremOfCalculus() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 9.4-2 (微積分の第2基本定理)">
-                <p>
-                    関数 <InlineMath math="f(x)" /> は閉区間 <InlineMath math="[a, b]" /> 上で連続であり、<InlineMath math="G(x)" /> を <InlineMath math="f(x)" /> の任意の<strong>原始関数</strong>とする（すなわち区間全体で <InlineMath math="G'(x) = f(x)" /> を満たす関数）。
-                </p>
-                <p className="mt-4">
-                    このとき、<InlineMath math="f(x)" /> の区間 <InlineMath math="[a, b]" /> における定積分は、原始関数の両端での値の差として次のように計算できる。
-                </p>
-                <BlockMath math="\int_a^b f(x) dx = \left[ G(x) \right]_a^b = G(b) - G(a)" />
+                <p>関数 <InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上でリーマン可積分であり、<InlineMath math="G" /> が <InlineMath math="[a, b]" /> 上で連続、<InlineMath math="(a, b)" /> 上で <InlineMath math="G' = f" /> をみたすならば、</p>
+                <BlockMath math="\int_a^bf(x)\,dx = G(b) - G(a)" />
+                <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    第1基本定理により、関数 <InlineMath math="F(x) = \int_a^x f(t) dt" /> も導関数が <InlineMath math="f(x)" /> となる関数、すなわち原始関数の一つである。<br />
-                    微分の理論における「ラグランジュの平均値定理」（あるいはその系として、導関数が常に0の関数は定数関数のみであるという性質）より、2つの原始関数 <InlineMath math="F(x)" /> と <InlineMath math="G(x)" /> は、その傾きが常に一致するため、差は「定数」になるはずである。
-                </p>
-                <BlockMath math="F(x) - G(x) = C \quad (\text{定数})" />
-                <p className="mt-4">
-                    したがって、すべての <InlineMath math="x \in [a, b]" /> について
-                </p>
-                <BlockMath math="F(x) = G(x) + C" />
-                <p>
-                    と書ける。この未知の定数 <InlineMath math="C" /> を決定するために、左端点 <InlineMath math="x = a" /> を代入する。<br />
-                    <InlineMath math="F(x)" /> の定義から <InlineMath math="F(a) = \int_a^a f(t) dt = 0" /> であるため、
-                </p>
-                <BlockMath math="F(a) = G(a) + C = 0 \implies C = -G(a)" />
-                <p>
-                    となる。
-                </p>
-                <p className="mt-4">
-                    関数 <InlineMath math="F(x)" /> の全貌が <InlineMath math="F(x) = G(x) - G(a)" /> と決定された。ここで目的である積分区間の右端点 <InlineMath math="x = b" /> を代入すると、
-                </p>
-                <BlockMath math="\int_a^b f(t) dt = F(b) = G(b) - G(a)" />
-                <p>
-                    が得られ、定理は証明された。
-                </p>
+                <p><InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> をみたす分割 <InlineMath math="\Delta = \{x_0, \dots, x_n\}" /> をとる。各小区間 <InlineMath math="[x_{i-1}, x_i]" /> に平均値定理を適用すると、<InlineMath math="G(x_i) - G(x_{i-1}) = f(c_i)\Delta x_i" /> となる <InlineMath math="c_i \in (x_{i-1}, x_i)" /> が存在する。これらを足し合わせると、</p>
+                <BlockMath math="G(b) - G(a) = \sum_{i=1}^{n}f(c_i)\Delta x_i" />
+                <p className="mt-2">であり、右辺は <InlineMath math="L(f, \Delta)" /> 以上 <InlineMath math="U(f, \Delta)" /> 以下である。積分 <InlineMath math="\int_a^bf" /> も同じ範囲にあるので、</p>
+                <BlockMath math="\left|G(b) - G(a) - \int_a^bf\right| \le U(f, \Delta) - L(f, \Delta) < \varepsilon" />
+                <p className="mt-2"><InlineMath math="\varepsilon" /> は任意であるから、<InlineMath math="\int_a^bf = G(b) - G(a)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.4-3 (定積分の計算)">
+                <p><InlineMath math="G(x) = \dfrac{x^{n+1}}{n + 1}" /> は <InlineMath math="G'(x) = x^n" /> をみたすので、<InlineMath math="\int_0^1x^n\,dx = \dfrac{1}{n + 1}" /> である。また <InlineMath math="G(x) = -\cos x" /> は <InlineMath math="G'(x) = \sin x" /> をみたすので、</p>
+                <BlockMath math="\int_0^{\pi}\sin x\,dx = -\cos\pi + \cos 0 = 2" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.4-4 (導関数が可積分でない例)">
+                <p><InlineMath math="F(x) = x^2\sin(1/x^2)" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="F(0) = 0" /> は、<InlineMath math="x \neq 0" /> で <InlineMath math="F'(x) = 2x\sin(1/x^2) - \dfrac{2}{x}\cos(1/x^2)" /> であり、<InlineMath math="x = 0" /> では <InlineMath math="\dfrac{F(h) - F(0)}{h} = h\sin(1/h^2) \to 0" /> より <InlineMath math="F'(0) = 0" /> である。したがって <InlineMath math="F" /> は <InlineMath math="\mathbb{R}" /> 上で微分可能であるが、<InlineMath math="F'" /> は <InlineMath math="0" /> の近くで有界でない（<InlineMath math="x_n = 1/\sqrt{2n\pi}" /> で <InlineMath math="F'(x_n) = -2\sqrt{2n\pi} \to -\infty" />）ので、リーマン積分できない。第2基本定理では、<InlineMath math="f" /> が可積分であるという仮定が必要である。</p>
             </ContentBox>
 
             <p>
@@ -125,11 +121,16 @@ export default function FundamentalTheoremOfCalculus() {
                 ここまでのChapterで構築された「上限・極限・連続・微分・ダルブー和」という実解析のすべての成果が、この「基本定理」という一本の美しい線に収束し、結実したのです。
             </p>
 
+
+            <ContentBox type="remark" title="導関数に対する基本定理とルベーグ積分">
+                <p>導関数が有界でない場合も含めて、微積分の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は 3-3 測度論で扱います。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>第1基本定理</strong>：連続関数の「定積分の上限変数関数」は微分可能であり、元の関数に戻る。<br />これは関数の連続性と積分の絶対値評価 <InlineMath math="\varepsilon-\delta" /> を用いて証明される。</li>
                     <li><strong>第2基本定理</strong>：定積分は、任意の原始関数の両端での差によって完全に計算される。<br />これは第1基本定理とラグランジュの平均値定理（導関数が等しい関数は定数差）による系である。</li>
+                    <li>第2基本定理は、可積分な <InlineMath math="f" /> の原始関数 <InlineMath math="G" /> の差 <InlineMath math="G(b) - G(a)" /> として定積分を計算できることを保証する (Theorem 9.4-2)。</li>
                 </ul>
             </ContentBox>
         </section>

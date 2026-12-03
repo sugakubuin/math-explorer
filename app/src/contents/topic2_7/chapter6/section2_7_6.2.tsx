@@ -12,7 +12,7 @@ export default function EulerPhiMultiplicativity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">\phi の乗法性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\phi" /> の乗法性</h2>
 
             <p>
                 互いに素な2つの整数の積に対するオイラー関数値は、それぞれの関数の積になります。

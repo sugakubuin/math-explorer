@@ -1,145 +1,141 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SyntacticVsSemantic() {
+export default function GaussianAndMeanCurvatures() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでの章で、論理の「正しさ」を決定する2つの全く異なるアプローチを定義しました。この2つを明確に区別することが、現代論理学を理解する上での最重要事項です。本節ではその違いを総括します。
+                2つの主曲率 <InlineMath math="\kappa_1, \kappa_2" /> を得たことで、曲面がどのように曲がっているかを完全に記述できるようになりました。しかし、これら2つの値を個別に扱うよりも、それらの積と和（平均）を考えることで、曲面の極めて重要な幾何学的性質が浮かび上がってきます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">構文論と意味論の区別</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ガウス曲率と平均曲率</h2>
+
+            <p className="leading-relaxed">
+                主曲率の積をガウス曲率、平均を平均曲率と定義します。これらは前節で求めた根と係数の関係から、第一・第二基本形式の係数だけで直接計算できます。
+            </p>
 
             <ContentBox
                 type="definition"
-                title={<span>Definition 4.3-1 (<InlineMath math="\vdash" /> と <InlineMath math="\models" /> の定義の整理)</span>}
-            >
-                <div className="space-y-4">
-                    <div>
-                        <strong>構文論的帰結（Syntactic consequence）： <InlineMath math="T \vdash \varphi" /></strong>
-                        <p>
-                            理論 <InlineMath math="T" /> と公理から出発し、<strong>推論規則（MPなど）という機械的な記号操作だけ</strong>を有限回用いて、論理式 <InlineMath math="\varphi" /> を導き出せること。
-                            （対象が何であるか、記号が何を意味するかは一切考慮しない、パズルのルールのようなもの）
-                        </p>
-                    </div>
-                    <hr className="border-slate-200 dark:border-slate-600" />
-                    <div>
-                        <strong>意味論的帰結（Semantic consequence）： <InlineMath math="T \models \varphi" /></strong>
-                        <p>
-                            理論 <InlineMath math="T" /> を真とする<strong>あらゆるすべての構造（モデル） <InlineMath math="\mathcal{M}" /> において</strong>、例外なく <InlineMath math="\varphi" /> も真となること。
-                            （記号の意味、真偽、集合や関数といった「現実」を考慮したもの）
-                        </p>
-                    </div>
-                </div>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title={<span>Example 4.3-1 (<InlineMath math="\vdash" /> と <InlineMath math="\models" /> のそれぞれの計算)</span>}
+                title="Definition 4.3-1 (ガウス曲率と平均曲率)"
             >
                 <p>
-                    仮定の集合を <InlineMath math="T = \{\forall x\,(P(x) \to Q(x)), P(a)\}" /> とし、結論を <InlineMath math="Q(a)" /> とする。
+                    点 <InlineMath math="p" /> における2つの主曲率を <InlineMath math="\kappa_1, \kappa_2" /> とする。
                 </p>
-                <div className="space-y-4 mt-2">
-                    <div>
-                        <strong>1. <InlineMath math="T \vdash Q(a)" /> の示し方（構文論）：</strong>
-                        <p>
-                            記号操作のみで示す。
-                            まず <InlineMath math="\forall x\,(P(x) \to Q(x))" /> に全称例化（公理 H4）を適用し、<InlineMath math="P(a) \to Q(a)" /> を得る。
-                            次に、この結果と仮定 <InlineMath math="P(a)" /> に対してモーダスポネンス（MP）を適用し、結論 <InlineMath math="Q(a)" /> を得る。
-                            これで証明列が完成した。
-                        </p>
-                    </div>
-                    <div>
-                        <strong>2. <InlineMath math="T \models Q(a)" /> の示し方（意味論）：</strong>
-                        <p>
-                            構造 <InlineMath math="\mathcal{M}" /> の性質として示す。
-                            任意の構造 <InlineMath math="\mathcal{M}" /> において <InlineMath math="\mathcal{M} \models T" /> であると仮定する。
-                            充足関係の定義から、<InlineMath math="M" /> のすべての元で <InlineMath math="P \to Q" /> が真であり、かつ特定の元 <InlineMath math="a^\mathcal{M}" /> で <InlineMath math="P" /> が真である。
-                            真理値の定義（含意）より、<InlineMath math="a^\mathcal{M}" /> で <InlineMath math="Q" /> も真でなければならない。
-                            ゆえに <InlineMath math="\mathcal{M} \models Q(a)" /> が成り立つ。
-                        </p>
-                    </div>
-                </div>
+                <p>
+                    これらの積を<strong>ガウス曲率（Gaussian curvature）</strong>といい、<InlineMath math="K" /> で表す。
+                    <BlockMath math="K = \kappa_1 \kappa_2 = \frac{eg - f^2}{EG - F^2}" />
+                </p>
+                <p>
+                    これらの算術平均を<strong>平均曲率（mean curvature）</strong>といい、<InlineMath math="H" /> で表す。
+                    <BlockMath math="H = \frac{\kappa_1 + \kappa_2}{2} = \frac{eG - 2fF + gE}{2(EG - F^2)}" />
+                </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">健全性と完全性の意義</h2>
-
             <p className="leading-relaxed">
-                これら2つの全く異なる定義によって定まる関係が、実は一致しているというのが、数理論理学において最も重要な定理です。
+                代表的な曲面について、これらの曲率を計算して比較してみましょう。
             </p>
 
             <ContentBox
-                type="proposition"
-                title="Proposition 4.3-1 (健全性の言い換え)"
+                type="example"
+                title="Example 4.3-1 (各曲面の曲率の比較)"
             >
-                <p>
-                    <strong>健全性定理（Soundness Theorem）：</strong> <InlineMath math="T \vdash \varphi \implies T \models \varphi" />
-                </p>
-                <p>
-                    <strong>意味：</strong> 形式的な「証明」によって導かれた結論は、必ず意味論的にも「正しい」。推論システムは決して嘘の定理を生み出さない（無矛盾性の保証）。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    証明体系の公理（H1〜H5など）がすべて妥当式であることを確認し、推論規則（MPや一般化規則）が意味論的帰結を保存すること（前提が真なら結論も真になること）を示す。証明列の長さに関する数学的帰納法により、証明可能な式はすべて意味論的に正しいことが導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 4.3-2 (完全性の言い換え)"
-            >
-                <p>
-                    <strong>完全性定理（Completeness Theorem）：</strong> <InlineMath math="T \models \varphi \implies T \vdash \varphi" />
-                </p>
-                <p>
-                    <strong>意味：</strong> 意味論的に「正しい（どんなモデルでも成り立つ）」主張は、必ず形式的な記号操作の有限回のステップで「証明」できる。推論システムには（一階述語論理の枠組み内において）不足がない。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    完全性定理の証明は非常に深く、意味論的なモデルの構成を伴う。具体的な証明の詳細は、次章 Chapter 5（§5.1〜5.2）のヘンキン構成を通じて与えられる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <ul className="list-disc list-inside space-y-4">
+                    <li><strong>半径 <InlineMath math="r" /> の球面：</strong><br />
+                        主曲率はすべての方向で <InlineMath math="\kappa_1 = \kappa_2 = 1/r" />。<br />
+                        ガウス曲率 <InlineMath math="K = (1/r) \cdot (1/r) = 1/r^2 > 0" />。<br />
+                        平均曲率 <InlineMath math="H = (1/r + 1/r)/2 = 1/r" />。
+                    </li>
+                    <li><strong>平面：</strong><br />
+                        全く曲がっていないので <InlineMath math="\kappa_1 = \kappa_2 = 0" />。<br />
+                        ガウス曲率 <InlineMath math="K = 0 \cdot 0 = 0" />。<br />
+                        平均曲率 <InlineMath math="H = 0" />。
+                    </li>
+                    <li><strong>半径 <InlineMath math="r" /> の円柱：</strong><br />
+                        周方向と軸方向で主曲率は <InlineMath math="\kappa_1 = 1/r, \kappa_2 = 0" />。<br />
+                        ガウス曲率 <InlineMath math="K = (1/r) \cdot 0 = 0" />。<br />
+                        平均曲率 <InlineMath math="H = (1/r + 0)/2 = 1/(2r)" />。
+                    </li>
+                    <li><strong>鞍点型曲面（双曲放物面）：</strong><br />
+                        馬の鞍のように、ある方向には上に反り、別の方向には下に反っている曲面では、主曲率の符号が逆になる（<InlineMath math="\kappa_1 > 0 > \kappa_2" /> など）。<br />
+                        このとき、ガウス曲率は必ず負（<InlineMath math="K < 0" />）となる。
+                    </li>
+                </ul>
             </ContentBox>
 
             <ContentBox
                 type="remark"
-                title="完全性定理の衝撃"
+                title="ガウス曲率の符号と曲面の局所的形状"
             >
                 <p>
-                    健全性（<InlineMath math="\vdash \implies \models" />）は、「私たちが作ったルールが間違っていないか」を確認するだけであり、比較的簡単に証明できます。
+                    ガウス曲率 <InlineMath math="K" /> の符号は、接平面の近くで曲面がどのような形をしているか（局所的な形）を見事に特徴づけます。
+                </p>
+                <ul className="list-disc list-inside space-y-2 mt-2">
+                    <li><strong><InlineMath math="K > 0" />（楕円点）：</strong> 2つの主曲率が同符号。曲面はお椀のように一つの方向に丸く膨らんでおり、接平面の片側に完全に留まります。</li>
+                    <li><strong><InlineMath math="K < 0" />（双曲点）：</strong> 2つの主曲率が異符号。曲面は鞍（ポテトチップス）のような形をしており、接平面を突き抜けて交差します。</li>
+                    <li><strong><InlineMath math="K = 0" />（放物点）：</strong> 少なくとも一方の主曲率がゼロ。円柱のように、一方向には真っ直ぐな線が含まれるような形状になります。</li>
+                </ul>
+                <p>
+                    円柱と平面はどちらも <InlineMath math="K=0" /> であり、これらが等長（紙を曲げて作れる）であることと符合しています。
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">極小曲面</h2>
+
+            <p className="leading-relaxed">
+                平均曲率 <InlineMath math="H" /> が常にゼロであるような曲面は、物理的にも数学的にも特別な意味を持ちます。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 4.3-2 (極小曲面)"
+            >
+                <p>
+                    曲面上のすべての点において、平均曲率がゼロ（<InlineMath math="H = 0" />）であるような曲面を<strong>極小曲面（minimal surface）</strong>という。
                 </p>
                 <p>
-                    しかし完全性（<InlineMath math="\models \implies \vdash" />）は驚くべき主張です。「すべての無限に広がる数学的構造で真であることを確認する」という神業のような意味論的真理が、「紙の上の有限回の記号遊び」という人間的で機械的な作業に完全に還元できるということを意味しているからです。
+                    <InlineMath math="H = (\kappa_1 + \kappa_2)/2 = 0" /> であるから、極小曲面の各点では常に <InlineMath math="\kappa_1 = -\kappa_2" /> が成り立っている。すなわち、どの点も鞍点（<InlineMath math="K = -\kappa_1^2 \leq 0" />）であるか、完全に平らな点である。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                極小曲面という名前は、固定された境界枠（例えば針金の輪）に張られた曲面の中で「面積が最小」になる曲面がこの条件を満たすことに由来します。つまり、石鹸水のシャボン膜が形成する自然な形が極小曲面です。
+            </p>
+
+            <ContentBox
+                type="example"
+                title="Example 4.3-2 (カテノイド / 懸垂面)"
+            >
+                <p>
+                    2つの平行な円形の針金枠の間にシャボン膜を張ると、「カテノイド（懸垂面）」と呼ばれるくびれた筒状の曲面が現れる。これは次のようにパラメータ表示される。
+                    <BlockMath math="\mathbf{x}(u,v) = (\cosh u \cos v, \cosh u \sin v, u)" />
+                    （<InlineMath math="\cosh u" /> は双曲線関数）
                 </p>
                 <p>
-                    1929年にクルト・ゲーデルがこの一階述語論理の完全性定理を証明したことで、近代の形式的数学はその強固な基礎を獲得しました。次章では、この完全性定理の内容と、その証明の核心に迫ります。
+                    この曲面について第一・第二基本形式を計算して平均曲率を求めると、見事に <InlineMath math="H = 0" /> となる。また、ガウス曲率は <InlineMath math="K = -1/\cosh^4 u < 0" /> となり、至る所が鞍点型（くびれている）であることがわかる。
+                </p>
+            </ContentBox>
+
+            <ContentBox
+                type="remark"
+                title="極小曲面の微分方程式"
+            >
+                <p>
+                    ある関数 <InlineMath math="z = f(x,y)" /> のグラフとして表される曲面が極小曲面（<InlineMath math="H=0" />）となる条件は、ラグランジュの極小曲面方程式と呼ばれる準線形偏微分方程式で記述されます。
+                    <BlockMath math="(1 + f_y^2)f_{xx} - 2f_x f_y f_{xy} + (1 + f_x^2)f_{yy} = 0" />
+                </p>
+                <p>
+                    この方程式の解の性質は、複素解析（正則関数）や変分法と深く結びついており、幾何解析と呼ばれる広大な研究分野を形成しています。詳しくは「微分幾何II（4-6）」などで扱われます。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li><InlineMath math="T \vdash \varphi" /> は<strong>構文論的</strong>な記号操作による「証明」である。</li>
-                    <li><InlineMath math="T \models \varphi" /> は<strong>意味論的</strong>な構造における「真理」である。</li>
-                    <li>健全性定理と完全性定理によって、一階述語論理においては<strong>「証明できること」と「常に正しいこと」が完全に一致</strong>することが保証される。</li>
+                    <li>2つの主曲率の積をガウス曲率 <InlineMath math="K" />、平均を平均曲率 <InlineMath math="H" /> といい、行列式とトレースを用いて基本形式の係数から直接計算できる。</li>
+                    <li>ガウス曲率の符号（正、負、ゼロ）は、曲面がお椀型か、鞍型か、筒型かという局所的な形状を完全に分類する。</li>
+                    <li>平均曲率が常にゼロの曲面を極小曲面といい、シャボン膜のような面積を最小化する物理的形状に対応する。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -7,20 +7,20 @@ export default function WeierstrassPLaurentExpansion() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 前節では、ワイエルシュトラスの <InlineMath math="\wp" /> 関数が偶関数であり、二重周期性を持つことを確認しました。また、各格子点に <InlineMath math="2" /> 位の極を持つことも分かりました。
-                本節では、この <InlineMath math="\wp" /> 関数の原点近傍における振る舞いをより詳細に調べるために、Laurent 展開（ローラン展開）を導出します。この展開係数に現れる級数は、格子に依存する重要な量であり、楕円関数の理論において中心的な役割を果たします。
+                本節では、この <InlineMath math="\wp" /> 関数の原点近傍における振る舞いをより詳細に調べるために、ローラン展開を導出します。この展開係数に現れる級数は、格子に依存する重要な量であり、楕円関数の理論において中心的な役割を果たします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">Laurent 展開</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ローラン展開</h2>
 
             <p>
                 まずは <InlineMath math="\wp(z)" /> の定義式から出発し、<InlineMath math="z = 0" /> の周りでの展開を求めます。ここで登場する級数はアイゼンシュタイン級数と呼ばれます。
             </p>
 
-            <ContentBox type="theorem" title={<span>Theorem 3.3-1 (<InlineMath math="\wp(z)" /> の原点近傍での Laurent 展開)</span>}>
+            <ContentBox type="theorem" title={<span>Theorem 3.3-1 (<InlineMath math="\wp(z)" /> の原点近傍でのローラン展開)</span>}>
                 <p>
-                    ワイエルシュトラスの <InlineMath math="\wp" /> 関数の原点 <InlineMath math="z = 0" /> 近傍（<InlineMath math="0 < |z| < \min_{\omega \in \Lambda \setminus \{0\}} |\omega|" />）における Laurent 展開は次で与えられる。
+                    ワイエルシュトラスの <InlineMath math="\wp" /> 関数の原点 <InlineMath math="z = 0" /> 近傍（<InlineMath math="0 < |z| < \min_{\omega \in \Lambda \setminus \{0\}} |\omega|" />）におけるローラン展開は次で与えられる。
                 </p>
                 <BlockMath math="\wp(z) = \frac{1}{z^2} + \sum_{n=1}^\infty (2n+1)G_{2n+2}z^{2n}" />
                 <p>
@@ -82,7 +82,7 @@ export default function WeierstrassPLaurentExpansion() {
             <h2 className="text-2xl font-bold mt-8 mb-6">不変量 <InlineMath math="g_2, g_3" /> とアイゼンシュタイン級数</h2>
 
             <p>
-                Laurent 展開の係数に現れたアイゼンシュタイン級数 <InlineMath math="G_4" /> と <InlineMath math="G_6" /> は、楕円関数論において極めて重要な役割を果たします。これらを定数倍したものを特別に定義します。
+                ローラン展開の係数に現れたアイゼンシュタイン級数 <InlineMath math="G_4" /> と <InlineMath math="G_6" /> は、楕円関数論において極めて重要な役割を果たします。これらを定数倍したものを特別に定義します。
             </p>
 
             <ContentBox type="definition" title={<span>Definition 3.3-1 (不変量 <InlineMath math="g_2, g_3" />)</span>}>
@@ -131,7 +131,7 @@ export default function WeierstrassPLaurentExpansion() {
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\wp(z)" /> の原点近傍における Laurent 展開は定数項を持たず、<InlineMath math="\wp(z) = z^{-2} + 3G_4 z^2 + 5G_6 z^4 + \cdots" /> となる。</li>
+                    <li><InlineMath math="\wp(z)" /> の原点近傍におけるローラン展開は定数項を持たず、<InlineMath math="\wp(z) = z^{-2} + 3G_4 z^2 + 5G_6 z^4 + \cdots" /> となる。</li>
                     <li>展開係数に現れる <InlineMath math="G_{2k} = \sum_{\omega \neq 0} \omega^{-2k}" /> をアイゼンシュタイン級数と呼ぶ。</li>
                     <li>格子に付随する不変量として、<InlineMath math="g_2 = 60G_4" /> と <InlineMath math="g_3 = 140G_6" /> が定義され、今後の理論展開で重要な役割を担う。</li>
                 </ul>

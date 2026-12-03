@@ -25,7 +25,7 @@ export default function Exercises2_1_Chapter3() {
                 <ExerciseProblem chapterId="3" number={2}>
                     <p>
                         線形写像 <InlineMath math="f: V \to W" /> の「核（<InlineMath math="\ker f" />）」の定義を述べよ。<br />
-                        また、<InlineMath math="f" /> が単射であることは、核を用いてどのように判定できるか（Proposition 3.2-3）。
+                        また、<InlineMath math="f" /> が単射であることは、核を用いてどのように判定できるか（Proposition 3.2-4）。
                     </p>
                     <ExerciseSolution>
                         <p>
@@ -193,7 +193,7 @@ export default function Exercises2_1_Chapter3() {
                     </p>
                     <ExerciseSolution>
                         <p>
-                            <InlineMath math="f" /> が単射であると仮定する。Proposition 3.2-3 より、<InlineMath math="f" /> が単射であることは <InlineMath math="\ker f = \{\boldsymbol{0}_V\}" /> であることと同値である。
+                            <InlineMath math="f" /> が単射であると仮定する。Proposition 3.2-4 より、<InlineMath math="f" /> が単射であることは <InlineMath math="\ker f = \{\boldsymbol{0}_V\}" /> であることと同値である。
                             したがって、核の次元は <InlineMath math="\dim (\ker f) = 0" /> である。
                         </p>
                         <p>

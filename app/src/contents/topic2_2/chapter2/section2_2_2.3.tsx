@@ -69,6 +69,18 @@ export default function CauchyMeanValueTheorem() {
             </ContentBox>
 
             <p>
+                コーシーの平均値定理が示す <InlineMath math="c" /> を、具体的な2つの関数で求めてみます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 2.3-1 (中間点 <InlineMath math="c" /> の計算（多項式）)</span>}>
+                <p><InlineMath math="f(x) = x^3" />、<InlineMath math="g(x) = x^2" /> を <InlineMath math="[1, 2]" /> で考える。<InlineMath math="g'(x) = 2x \neq 0" /> は <InlineMath math="(1, 2)" /> で成り立つ。左辺は <InlineMath math="\dfrac{8 - 1}{4 - 1} = \dfrac{7}{3}" />、右辺は <InlineMath math="\dfrac{3c^2}{2c} = \dfrac{3c}{2}" /> であるから <InlineMath math="c = \dfrac{14}{9} \in (1, 2)" /> を得る。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 2.3-2 (中間点 <InlineMath math="c" /> の計算（三角関数）)</span>}>
+                <p><InlineMath math="f(x) = \sin x" />、<InlineMath math="g(x) = \cos x" /> を <InlineMath math="[0, \tfrac{\pi}{2}]" /> で考える。<InlineMath math="g'(x) = -\sin x \neq 0" /> は <InlineMath math="(0, \tfrac{\pi}{2})" /> で成り立つ。左辺は <InlineMath math="\dfrac{1 - 0}{0 - 1} = -1" /> であり、右辺は <InlineMath math="\dfrac{\cos c}{-\sin c}" /> であるから、<InlineMath math="\cot c = 1" /> より <InlineMath math="c = \dfrac{\pi}{4}" /> を得る。</p>
+            </ContentBox>
+
+            <p>
                 コーシーの平均値定理の証明も、ラグランジュの場合と同様に「補助関数を作ってロルの定理に帰着」という共通のパターンに従っています。
                 実際、コーシーの定理はラグランジュの定理を一般化したものであり、その関係を確認しておくことは重要です。
             </p>
@@ -93,6 +105,14 @@ export default function CauchyMeanValueTheorem() {
                 </p>
             </ContentBox>
 
+            <p>
+                この関係を、仮定 <InlineMath math="g' \neq 0" /> が不要ではないことを示す反例でも確認しておきます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 2.3-3 (仮定 <InlineMath math="g'" /> が <InlineMath math="0" /> にならないことの必要性)</span>}>
+                <p><InlineMath math="f(x) = x^3" />、<InlineMath math="g(x) = x^2" /> を <InlineMath math="[-1, 1]" /> で考える。<InlineMath math="g(1) = g(-1) = 1" /> であるから、コーシーの平均値定理の左辺 <InlineMath math="\dfrac{f(1) - f(-1)}{g(1) - g(-1)}" /> は分母が <InlineMath math="0" /> となって定義できない。これは <InlineMath math="g'(0) = 0" /> により <InlineMath math="g' \neq 0" /> の仮定が破れていることの現れである。</p>
+            </ContentBox>
+
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
@@ -100,6 +120,7 @@ export default function CauchyMeanValueTheorem() {
                     <li>コーシーの平均値定理は2つの関数に対する平均値定理であり、補助関数とロルの定理で証明される。</li>
                     <li><InlineMath math="g(x) = x" /> とおけばラグランジュの平均値定理が得られる（一般化の関係）。</li>
                     <li>パラメータ曲線の接線として幾何学的に解釈でき、次節のロピタルの定理の証明に不可欠である。</li>
+                    <li>仮定 <InlineMath math="g' \neq 0" /> が破れると、<InlineMath math="g(a) = g(b)" /> となって定理の左辺が定義できないことがある。</li>
                 </ul>
             </ContentBox>
         </section>

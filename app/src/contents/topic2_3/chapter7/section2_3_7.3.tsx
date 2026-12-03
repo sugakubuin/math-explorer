@@ -25,10 +25,10 @@ export default function PreservationUnderUniformConvergence() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (ε-δ 論法)">
-                <p>
-                    任意の点 <InlineMath math="a \in I" /> と任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="f" /> が <InlineMath math="a" /> で連続であること（<InlineMath math="\lim_{x \to a} f(x) = f(a)" />）、すなわち「ある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|x - a| < \delta \implies |f(x) - f(a)| < \varepsilon" />」を示せばよい。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>任意の点 <InlineMath math="a \in I" /> と任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="f" /> が <InlineMath math="a" /> で連続であること（<InlineMath math="\lim_{x \to a} f(x) = f(a)" />）、すなわち「ある <InlineMath math="\delta > 0" /> が存在して、</p>
+                <BlockMath math="|x - a| < \delta \implies |f(x) - f(a)| < \varepsilon" />
+                <p className="mt-2">」を示せばよい。</p>
                 <p className="mt-4">
                     目的の差 <InlineMath math="|f(x) - f(a)|" /> を、三角不等式を用いて次のように3つの部分（「現在の<InlineMath math="x" />での一様収束の誤差」「関数 <InlineMath math="f_n" /> の連続性の誤差」「点 <InlineMath math="a" /> での一様収束の誤差」）に分割して評価する。
                 </p>
@@ -54,6 +54,10 @@ export default function PreservationUnderUniformConvergence() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.3-1 (一様収束しないと成り立たない例)">
+                <p><InlineMath math="f_n(x) = x^n" /> は <InlineMath math="[0, 1]" /> 上で連続であるが、各点極限は <InlineMath math="x = 1" /> で不連続である（Example 7.1-1）。Theorem 7.3-1 の対偶により、この収束は一様ではない（Example 7.2-2）。一方、<InlineMath math="[0, a]" /> (<InlineMath math="a < 1" />) 上では <InlineMath math="x^n" /> は <InlineMath math="0" /> に一様収束し（Example 7.2-3）、極限関数 <InlineMath math="0" /> は確かに連続である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -89,10 +93,10 @@ export default function PreservationUnderUniformConvergence() {
                     よって、<InlineMath math="n \geq N" /> のとき、上記の積分の不等式は次のように上から評価される。
                 </p>
                 <BlockMath math="\begin{aligned} \int_a^b |f_n(x) - f(x)| dx &< \int_a^b \frac{\varepsilon}{b - a} dx \\ &= \frac{\varepsilon}{b - a} \times (b - a) = \varepsilon \end{aligned}" />
-                <p className="mt-4">
-                    したがって、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \geq N \implies \left| \int_a^b f_n(x) dx - \int_a^b f(x) dx \right| < \varepsilon" /> が示された。<br />
-                    これはまさに数列 <InlineMath math="\left\{ \int_a^b f_n(x) dx \right\}" /> が <InlineMath math="\int_a^b f(x) dx" /> に収束することを意味しており、定理が証明された。
-                </p>
+                <p className="mt-4">したがって、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、</p>
+                <BlockMath math="n \geq N \implies \left| \int_a^b f_n(x) dx - \int_a^b f(x) dx \right| < \varepsilon" />
+                <p className="mt-4">が示された。<br />
+                    これはまさに数列 <InlineMath math="\left\{ \int_a^b f_n(x) dx \right\}" /> が <InlineMath math="\int_a^b f(x) dx" /> に収束することを意味しており、定理が証明された。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -102,7 +106,7 @@ export default function PreservationUnderUniformConvergence() {
                 証明からも分かる通り、もし各点収束しかしていない場合、区間内に「幅は狭いが極端に背が高いピークの山（例えば高さが <InlineMath math="n" />、幅が <InlineMath math="1/n" />）」が残っていると、その部分の積分の面積が消えず <InlineMath math="\int_a^b \varepsilon dx" /> のように一様にフタをすることができなくなります。
             </p>
 
-            <ContentBox type="example" title="Example 7.3-1 (各点収束のみでは積分が交換できない反例)">
+            <ContentBox type="example" title="Example 7.3-2 (各点収束のみでは積分が交換できない反例)">
                 <p>
                     区間 <InlineMath math="[0, 1]" /> 上で、<InlineMath math="f_n(x)" /> を次のような「三角形の山」をもつ連続関数とする。
                 </p>
@@ -128,17 +132,47 @@ export default function PreservationUnderUniformConvergence() {
                 </p>
             </ContentBox>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">ディニの定理</h2>
+
             <p>
-                こうした病的（しかし決して珍しくはない）反例の存在こそが、「各点収束だけでは限界があり、一様収束の保証を要する」という現代解析学における一様収束の絶対的地位を確固たるものにしています。
-                次節 §7.4 では、積分よりもさらにデリケートな操作である「微分」と極限の交換について議論します。
+                一様収束は、各点収束に単調性などの条件を加えることで保証される場合があります。その代表がディニの定理です。
             </p>
 
+            <ContentBox type="theorem" title="Theorem 7.3-3 (ディニの定理（Dini's theorem）)">
+                <p><InlineMath math="[a, b]" /> 上の連続関数の列 <InlineMath math="\{f_n\}" /> が、連続関数 <InlineMath math="f" /> に各点収束し、各 <InlineMath math="x" /> について <InlineMath math="f_n(x) \ge f_{n+1}(x)" />（単調減少）または <InlineMath math="f_n(x) \le f_{n+1}(x)" />（単調増加）であるならば、<InlineMath math="f_n" /> は <InlineMath math="f" /> に <InlineMath math="[a, b]" /> 上で一様収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>単調減少の場合を示す（増加の場合は <InlineMath math="-f_n" /> に適用する）。<InlineMath math="g_n = f_n - f" /> とおくと、<InlineMath math="g_n" /> は連続で <InlineMath math="g_n \ge g_{n+1} \ge 0" />、各点で <InlineMath math="g_n \to 0" /> である。<InlineMath math="g_n" /> が <InlineMath math="0" /> に一様収束しないと仮定すると、ある <InlineMath math="\varepsilon_0 > 0" /> があって、どんな <InlineMath math="N" /> に対しても <InlineMath math="g_n(x) \ge \varepsilon_0" /> となる <InlineMath math="n \ge N" /> と <InlineMath math="x" /> が存在する。<InlineMath math="g_N \ge g_n" /> であるから、各 <InlineMath math="N" /> について <InlineMath math="g_N(x_N) \ge \varepsilon_0" /> となる <InlineMath math="x_N \in [a, b]" /> が存在する。ボルツァーノ・ワイエルシュトラスの定理により、<InlineMath math="\{x_N\}" /> は収束部分列 <InlineMath math="x_{N_k} \to c \in [a, b]" /> をもつ。各 <InlineMath math="m" /> を固定すると、<InlineMath math="N_k \ge m" /> のとき</p>
+                <BlockMath math="g_m(x_{N_k}) \ge g_{N_k}(x_{N_k}) \ge \varepsilon_0" />
+                <p className="mt-2">であり、<InlineMath math="g_m" /> の連続性から <InlineMath math="g_m(c) \ge \varepsilon_0" /> となる。これがすべての <InlineMath math="m" /> で成り立つが、<InlineMath math="g_m(c) \to 0" /> に矛盾する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.3-3 (ディニの定理の適用)">
+                <p><InlineMath math="f_n(x) = \sqrt{x^2 + 1/n}" /> は <InlineMath math="[-1, 1]" /> 上の連続関数で、<InlineMath math="n" /> について単調減少であり、各点で <InlineMath math="|x|" /> に収束する。極限関数 <InlineMath math="|x|" /> は連続であるから、ディニの定理により、この収束は一様である。実際、</p>
+                <BlockMath math="0 \le f_n(x) - |x| = \dfrac{1/n}{\sqrt{x^2 + 1/n} + |x|} \le \dfrac{1}{\sqrt{n}}" />
+                <p className="mt-2">からも確かめられる。</p>
+            </ContentBox>
+
+            <ContentBox type="remark" title="ディニの定理の仮定">
+                <p>ディニの定理の仮定は、どれも欠かせません。極限関数の連続性を欠く例は <InlineMath math="x^n" />（<InlineMath math="[0, 1]" /> 上で単調減少だが、極限は不連続で一様収束しない）、閉区間でない例は <InlineMath math="[0, 1)" /> 上の <InlineMath math="x^n" />（極限 <InlineMath math="0" /> は連続で単調減少だが一様収束しない）、単調性を欠く例は山が移動する関数列（極限 <InlineMath math="0" /> は連続だが一様収束しない）です。なお、ルベーグ積分では、優収束定理により一様収束を仮定せずに積分と極限の交換ができます（3-3 測度論）。</p>
+            </ContentBox>
+
+            <p>
+                こうした反例の存在こそが、各点収束だけでは限界があり、一様収束の保証を要する理由です。次節 §7.4 では、積分よりもさらにデリケートな操作である微分と極限の交換について議論します。
+            </p>
             {/* まとめ */}
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>一様収束のもとでは、連続関数の極限は必ず連続になる（<InlineMath math="\varepsilon/3" />論法）。</li>
                     <li>一様収束のもとでは、関数の極限と定積分は順序を交換してよい。</li>
                     <li>各点収束に過ぎない場合は、「幅は狭いが高さが無限大に向かう山」が面積を保ち続けることがあり、積分の極限と極限の積分は一致しないことがある。</li>
+                    <li>閉区間上では、単調で連続な極限関数に各点収束すれば一様収束する (Theorem 7.3-3)。</li>
                 </ul>
             </ContentBox>
         </section>

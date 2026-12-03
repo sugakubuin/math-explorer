@@ -9,7 +9,7 @@ export default function Exercises2_2_Chapter9() {
 
                 <ExerciseProblem chapterId="9" number={1}>
                     <p>
-                        多変数関数の逆写像定理（Theorem 9.2-1）において、ある点 <InlineMath math="\mathbf{a}" /> の近傍で写像 <InlineMath math="\mathbf{f}" /> が局所的に全単射（微分同相）となるための十分条件を、ヤコビ行列 <InlineMath math="J_{\mathbf{f}}(\mathbf{a})" /> を用いて記せ。
+                        多変数関数の逆写像定理（Theorem 9.2-2）において、ある点 <InlineMath math="\mathbf{a}" /> の近傍で写像 <InlineMath math="\mathbf{f}" /> が局所的に全単射（微分同相）となるための十分条件を、ヤコビ行列 <InlineMath math="J_{\mathbf{f}}(\mathbf{a})" /> を用いて記せ。
                     </p>
                     <ExerciseSolution>
                         <p>

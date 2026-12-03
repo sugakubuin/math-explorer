@@ -6,20 +6,20 @@ export default function DifferenceEquationsSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                離散時間信号を処理するシステムの多くは、<b>差分方程式</b>によって記述されます。Z 変換を用いることで、差分方程式を代数方程式として解くことができ、システムの動的な特性を極の配置から容易に判定できるようになります。
+                離散時間信号を処理するシステムの多くは、<b>差分方程式</b>によって記述されます。z 変換を用いることで、差分方程式を代数方程式として解くことができ、システムの動的な特性を極の配置から容易に判定できるようになります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">差分方程式の Z 変換解法</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">差分方程式の z 変換解法</h2>
 
             <p>
-                定数係数線形差分方程式は、Z 変換によって <InlineMath math="z" /> の有理関数の形へと変換されます。
+                定数係数線形差分方程式は、z 変換によって <InlineMath math="z" /> の有理関数の形へと変換されます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.4-1 (差分方程式の Z 変換解法)">
+            <ContentBox type="theorem" title="Theorem 7.4-1 (差分方程式の z 変換解法)">
                 <p>
-                    定数係数線形差分方程式 <InlineMath math="\sum_{k=0}^N a_k y_{n-k} = \sum_{k=0}^M b_k x_{n-k}" /> （ただし <InlineMath math="a_0 \neq 0" />）に Z 変換を施すと、入出力の間には次の代数的な関係が成立する：
+                    定数係数線形差分方程式 <InlineMath math="\sum_{k=0}^N a_k y_{n-k} = \sum_{k=0}^M b_k x_{n-k}" /> （ただし <InlineMath math="a_0 \neq 0" />）に z 変換を施すと、入出力の間には次の代数的な関係が成立する：
                 </p>
                 <BlockMath math="A(z) Y(z) = B(z) X(z) + I(z)" />
                 <p>
@@ -50,7 +50,7 @@ export default function DifferenceEquationsSection() {
                     差分方程式 <InlineMath math="y_n - 0.5 y_{n-1} = x_n" /> （初期値ゼロ）のインパルス応答を求める。
                 </p>
                 <p>
-                    Z 変換すると <InlineMath math="(1 - 0.5 z^{-1}) Y(z) = X(z)" /> より：
+                    z 変換すると <InlineMath math="(1 - 0.5 z^{-1}) Y(z) = X(z)" /> より：
                 </p>
                 <BlockMath math="H(z) = \frac{1}{1 - 0.5 z^{-1}} = \frac{z}{z - 0.5}" />
                 <p>
@@ -126,7 +126,7 @@ export default function DifferenceEquationsSection() {
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>差分方程式は Z 変換によって代数方程式に変換され、伝達関数 <InlineMath math="H(z)" /> を用いて解析できる。</li>
+                    <li>差分方程式は z 変換によって代数方程式に変換され、伝達関数 <InlineMath math="H(z)" /> を用いて解析できる。</li>
                     <li>離散時間システムが安定であるためには、伝達関数のすべての極が単位円の内部（<InlineMath math="|z| < 1" />）になければならない。</li>
                     <li>単位円周上の極は不安定（または限界安定）であり、有界な入力に対しても出力が発散する可能性がある。</li>
                 </ul>

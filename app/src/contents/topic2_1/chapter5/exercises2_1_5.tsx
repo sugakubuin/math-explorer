@@ -164,7 +164,7 @@ export default function Exercises2_1_Chapter5() {
                         </p>
 
                         <p className="mt-4"><strong>2. 幾何的重複度（固有空間の次元）</strong></p>
-                        <p>・<InlineMath math="\lambda = 5" /> のとき：代数的重複度が 1 なので、Proposition 5.4-1 より幾何的重複度も自動的に <strong>1</strong> となる。</p>
+                        <p>・<InlineMath math="\lambda = 5" /> のとき：代数的重複度が 1 なので、Proposition 5.4-2 より幾何的重複度も自動的に <strong>1</strong> となる。</p>
                         <p>・<InlineMath math="\lambda = 2" /> のとき：<InlineMath math="(A - 2I)\boldsymbol{x} = \boldsymbol{0}" /> を解く。</p>
                         <BlockMath math="
                             \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 3 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}

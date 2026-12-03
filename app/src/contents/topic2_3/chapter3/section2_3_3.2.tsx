@@ -1,4 +1,4 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -27,6 +27,25 @@ export default function Section2_3_3_2() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.2-1 (部分列の例)">
+                <p><InlineMath math="a_n = (-1)^n" /> から偶数番目の項を取り出すと部分列 <InlineMath math="a_{2k} = 1" />（定数列）、奇数番目の項を取り出すと <InlineMath math="a_{2k-1} = -1" /> が得られる。また <InlineMath math="a_n = 1/n" /> から <InlineMath math="n_k = k^2" /> ととると <InlineMath math="a_{n_k} = 1/k^2" /> という部分列が得られる。</p>
+            </ContentBox>
+
+            <p>
+                部分列の基本的な性質として、全体が収束するときの部分列の振る舞いを確認しておきます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-1 (収束列の部分列)">
+                <p>数列 <InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束するならば、その任意の部分列 <InlineMath math="\{a_{n_k}\}" /> も <InlineMath math="\alpha" /> に収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="n_1 < n_2 < \cdots" /> は自然数の狭義単調増加列であるから <InlineMath math="n_k \ge k" /> である。<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="n \ge N" /> ならば <InlineMath math="|a_n - \alpha| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="k \ge N" /> ならば <InlineMath math="n_k \ge k \ge N" /> であるから <InlineMath math="|a_{n_k} - \alpha| < \varepsilon" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p>
                 これに関連して、部分列が向かおうとする「地点」を集積点と呼びます。
             </p>
@@ -40,9 +59,25 @@ export default function Section2_3_3_2() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.2-2 (集積点の決定)">
+                <p><InlineMath math="a_n = \sin(n\pi/2)" /> の値は <InlineMath math="n = 4k, 4k+1, 4k+2, 4k+3" /> に対してそれぞれ <InlineMath math="0, 1, 0, -1" /> である。したがって、<InlineMath math="n = 4k+1" /> の項からなる部分列は定数列 <InlineMath math="1" />、<InlineMath math="n = 4k+3" /> の項は定数列 <InlineMath math="-1" />、<InlineMath math="n = 4k" /> の項は定数列 <InlineMath math="0" /> となり、<InlineMath math="1, -1, 0" /> は集積点である。数列は3つの値しかとらないので、これら以外の点の近くに無限個の項は存在せず、集積点は <InlineMath math="-1, 0, 1" /> のちょうど3つである。</p>
+            </ContentBox>
+
             <p>
                 数列全体が <InlineMath math="\alpha" /> に収束する場合、そのいかなる部分列も同じ <InlineMath math="\alpha" /> に収束するため、集積点は <InlineMath math="\alpha" /> ただ1つとなります。しかし振動する列は複数の集積点を持つ可能性があります（先程の例では <InlineMath math="1" /> と <InlineMath math="-1" />）。
             </p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-2 (有界数列の収束と集積点)">
+                <p>有界な実数列 <InlineMath math="\{a_n\}" /> が収束することは、集積点がただ1つであることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>収束するとき、極限値 <InlineMath math="\alpha" /> は集積点であり、Proposition 3.2-1 により任意の部分列は <InlineMath math="\alpha" /> に収束するから、集積点は <InlineMath math="\alpha" /> のみである。</p>
+                <p className="mt-2">逆に、集積点がただ1つの <InlineMath math="\alpha" /> であるとして、<InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束しないと仮定する。このとき、ある <InlineMath math="\varepsilon_0 > 0" /> について、<InlineMath math="|a_n - \alpha| \ge \varepsilon_0" /> となる <InlineMath math="n" /> が無限個ある。これらの項からなる部分列は有界であるから、ボルツァーノ・ワイエルシュトラスの定理（Theorem 2.3-3）により収束する部分列を持ち、その極限 <InlineMath math="\beta" /> は <InlineMath math="|\beta - \alpha| \ge \varepsilon_0" /> をみたす。この <InlineMath math="\beta" /> は元の数列の集積点でもあるので、集積点が <InlineMath math="\alpha" /> のみであることに反する。よって <InlineMath math="a_n \to \alpha" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -52,55 +87,46 @@ export default function Section2_3_3_2() {
                 第2章で「完備性の同値命題」の1つとして紹介したこの定理は、実解析において絶大な威力を発揮します。「有界な数列は、どんなに出鱈目に振動していても、必ず最低1つの集積点を持つ（＝収束する部分列を隠し持っている）」という強力な存在定理です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 3.2-1 (ボルツァーノ・ワイエルシュトラスの定理)">
-                <p>
-                    有界な実数列 <InlineMath math="\{x_n\}" /> は、必ず<strong>収束する部分列</strong>を持つ。
-                </p>
+
+            <p>
+                第2章では、ボルツァーノ・ワイエルシュトラスの定理を区間縮小法から証明しました。ここでは、「単調な部分列は必ず取り出せる」という補題を経由する別の証明を与えます。
+            </p>
+
+            <ContentBox type="lemma" title="Lemma 3.2-1 (単調部分列の存在)">
+                <p>任意の実数列 <InlineMath math="\{x_n\}" /> は、単調増加または単調減少な部分列を持つ。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof [区間縮小法を用いた二分法による証明]">
-                <p>
-                    数列 <InlineMath math="\{x_n\}" /> は有界なので、ある閉区間 <InlineMath math="I_1 = [a_1, b_1]" /> が存在して、すべての <InlineMath math="n \in \mathbb{N}" /> について <InlineMath math="x_n \in I_1" /> となる。<br />
-                    当然ながら、この区間 <InlineMath math="I_1" /> には数列の項が<strong>無限個</strong>（すべての項）含まれている。
-                </p>
-                <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[Step 1: 区間の再帰的選択]</p>
-                <p className="mt-2">
-                    区間 <InlineMath math="I_1" /> を中点 <InlineMath math="m_1 = \frac{a_1 + b_1}{2}" /> で2つの小閉区間 <InlineMath math="[a_1, m_1]" /> と <InlineMath math="[m_1, b_1]" /> に分割する。
-                    数列の項は全体で無限個あるため、鳩の巣原理により、これら2つの小閉区間の<strong>少なくとも一方には、数列の項が無限個</strong>含まれている。
-                    無限個の項を含む方の小閉区間を選び（両方無限個なら左端を選ぶなどルールを決める）、それを改めて <InlineMath math="I_2 = [a_2, b_2]" /> とする。
-                </p>
-                <p className="mt-2">
-                    次に <InlineMath math="I_2" /> をさらに中点で2分割し、同様に無限個の項を含む方を選んで <InlineMath math="I_3 = [a_3, b_3]" /> とする。
-                    この操作を無限に繰り返す。
-                </p>
-                <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[Step 2: 縮小する閉区間と単一の極限点]</p>
-                <p className="mt-2">
-                    構成から、閉区間列は <InlineMath math="I_1 \supseteq I_2 \supseteq I_3 \supseteq \dots" /> を満たし、第 <InlineMath math="k" /> 番目の区間 <InlineMath math="I_k" /> の幅は
-                    <BlockMath math="b_k - a_k = \frac{b_1 - a_1}{2^{k-1}}" />
-                    となる。したがって <InlineMath math="k \to \infty" /> とすると区間の幅は <InlineMath math="0" /> に収束する。
-                    <strong>閉区間縮小法（Theorem 2.3-2）</strong>より、すべての <InlineMath math="I_k" /> に共通して含まれるただ一つの実数 <InlineMath math="c" /> が存在する（<InlineMath math="\lim_{k\to\infty} a_k = \lim_{k\to\infty} b_k = c" />）。
-                </p>
-                <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">[Step 3: 収束する部分列の抽出]</p>
-                <p className="mt-2">
-                    最後に、この <InlineMath math="c" /> に収束する部分列 <InlineMath math="x_{n_k}" /> を構成する。<br />
-                    まず <InlineMath math="I_1" /> から適当な項 <InlineMath math="x_{n_1}" /> を1つ選ぶ。<br />
-                    次に <InlineMath math="I_2" /> を考える。<InlineMath math="I_2" /> には項が無限個あるため、インデックスが <InlineMath math="n_1" /> より大きい項 <InlineMath math="x_{n_2} \ (n_2 > n_1)" /> が必ず存在する。これを一つ選ぶ。<br />
-                    以下同様に、<InlineMath math="I_k" /> には無限個の項があるため、既に選んだ最後のインデックス <InlineMath math="n_{k-1}" /> より大きい <InlineMath math="n_k > n_{k-1}" /> を満たす項 <InlineMath math="x_{n_k} \in I_k" /> を必ず選び出すことができる。
-                </p>
-                <p className="mt-2">
-                    このように構築された部分列 <InlineMath math="\{x_{n_k}\}_{k=1}^\infty" /> は、任意の <InlineMath math="k" /> に対して <InlineMath math="x_{n_k} \in I_k = [a_k, b_k]" /> すなわち
-                    <BlockMath math="a_k \le x_{n_k} \le b_k" />
-                    を満たす。<InlineMath math="k \to \infty" /> のとき両端が <InlineMath math="c" /> に収束するため、はさみうちの原理より部分列 <InlineMath math="\{x_{n_k}\}" /> も <InlineMath math="c" /> に収束する。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>自然数 <InlineMath math="m" /> が <InlineMath math="x_m > x_n" />（すべての <InlineMath math="n > m" />）をみたすとき、<InlineMath math="m" /> を山頂という。山頂が無限個ある場合、それらを <InlineMath math="m_1 < m_2 < \cdots" /> と並べると <InlineMath math="x_{m_1} > x_{m_2} > \cdots" /> となり、狭義単調減少な部分列が得られる。山頂が有限個の場合、それらすべてより大きい番号 <InlineMath math="n_1" /> をとる。<InlineMath math="n_1" /> は山頂でないので、ある <InlineMath math="n_2 > n_1" /> で <InlineMath math="x_{n_2} \ge x_{n_1}" /> となる。<InlineMath math="n_2" /> も山頂でないので、ある <InlineMath math="n_3 > n_2" /> で <InlineMath math="x_{n_3} \ge x_{n_2}" /> となる。これを続けて、単調増加な部分列 <InlineMath math="x_{n_1} \le x_{n_2} \le \cdots" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                このように、区間を半分にし続ける「二分法」を用いた証明は、部分列やコンパクト性の議論において非常に汎用性が高い直感的なアプローチです。
+                この補題を使うと、ボルツァーノ・ワイエルシュトラスの定理は単調収束定理から直ちに従います。
             </p>
+            <ContentBox type="theorem" title="Theorem 3.2-1 (ボルツァーノ・ワイエルシュトラスの定理)">
+                <p>
+                    有界な実数列 <InlineMath math="\{x_n\}" /> は、必ず<strong>収束する部分列</strong>を持つ。
+                </p>
+            </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>補題（Lemma 3.2-1）により、数列 <InlineMath math="\{x_n\}" /> は単調な部分列 <InlineMath math="\{x_{n_k}\}" /> を持つ。<InlineMath math="\{x_n\}" /> は有界であるから、この部分列も有界である。単調増加ならば上に有界な単調増加列として、単調減少ならば下に有界な単調減少列として、単調収束定理（Theorem 2.3-1、単調減少の場合は <InlineMath math="-x_{n_k}" /> に適用）により収束する。よって収束する部分列が存在する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.2-3 (単調部分列の取り出し)">
+                <p><InlineMath math="a_n = (-1)^n(1 - 1/n)" /> は有界である。偶数番目の部分列 <InlineMath math="a_{2k} = 1 - 1/(2k)" /> は狭義単調増加で上に有界、奇数番目の部分列 <InlineMath math="a_{2k-1} = -(1 - 1/(2k-1))" /> は狭義単調減少で下に有界であり、それぞれ <InlineMath math="1" />、<InlineMath math="-1" /> に収束する。Lemma 3.2-1 が保証する単調部分列が、具体的に取り出せていることが確認できる。</p>
+            </ContentBox>
+
+
+            <ContentBox type="remark" title="部分列と収束の関係">
+                <p>数列が収束すれば、すべての部分列が同じ極限に収束します。逆に、収束しない有界な数列でも、収束する部分列は必ず存在します（ボルツァーノ・ワイエルシュトラスの定理）。「収束する部分列を取り出す」手法は、以降の章で最大値の存在や一様連続性などを示すときに繰り返し用いられます。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

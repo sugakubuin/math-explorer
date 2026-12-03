@@ -60,7 +60,7 @@ export default function TopologyOfComplexPlane() {
             <h2 className="text-2xl font-bold mt-8 mb-6">有界性とコンパクト性</h2>
 
             <p>
-                複素解析の多くの定理（リュービルの定理や最大値原理など）において、集合が「有界」であるか、あるいは「コンパクト」であるかが決定的な役割を果たします。
+                複素解析の多くの定理（リウヴィルの定理や最大値原理など）において、集合が「有界」であるか、あるいは「コンパクト」であるかが決定的な役割を果たします。
             </p>
 
             <ContentBox type="definition" title="Definition 1.4-4 (有界集合)">

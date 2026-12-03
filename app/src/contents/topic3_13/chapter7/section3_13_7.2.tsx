@@ -2,32 +2,42 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LocalGaussBonnetTheorem() {
+export default function UniversalCoveringSpace() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                曲面の「幾何学（ガウス曲率）」と「曲線の曲がり方（測地曲率）」、そして「形（多角形の角度）」を結びつける美しい公式が、局所版のガウス＝ボンネの定理です。これは微分幾何学におけるグリーンの定理とも言うべきものです。
+                被覆空間の中でも「最も穴がない（単連結である）」ものを普遍被覆空間と呼びます。これはすべての被覆空間の頂点に立つ重要な空間です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">局所版ガウス＝ボンネの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">普遍被覆空間の定義と存在</h2>
 
             <p className="leading-relaxed">
-                曲面上の領域を囲む境界線を一周したとき、境界線の曲がり具合と領域内部の曲率の総和が、常に一定の値（<InlineMath math="2\pi" />）になるという法則です。
+                まず普遍被覆空間の定義を確認し、それがどのような条件で存在するかを述べます。
+            </p>
+
+            <ContentBox
+                type="definition"
+                title="Definition 7.2-1 (普遍被覆空間)"
+            >
+                <p>
+                    底空間 <InlineMath math="X" /> の被覆空間 <InlineMath math="\tilde{X}" /> が<strong>単連結（simply connected）</strong>であるとき、<InlineMath math="\tilde{X}" />（および被覆写像 <InlineMath math="p : \tilde{X} \to X" />）を <InlineMath math="X" /> の<strong>普遍被覆空間（universal covering space）</strong>という。
+                </p>
+                <p>
+                    「普遍」という名前は、<InlineMath math="X" /> の任意の被覆空間 <InlineMath math="\tilde{X}'" /> に対して、普遍被覆空間 <InlineMath math="\tilde{X}" /> が <InlineMath math="\tilde{X}'" /> の被覆空間になる（つまり、他のすべての被覆を覆う最大の被覆である）という性質に由来する。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                滑らかな多様体や CW複体のような行儀の良い空間であれば、普遍被覆空間は常に存在します。
             </p>
 
             <ContentBox
                 type="theorem"
-                title="Theorem 7.2-1 (局所版ガウス＝ボンネの定理)"
+                title="Theorem 7.2-1 (普遍被覆空間の存在)"
             >
                 <p>
-                    向き付け可能な正則曲面 <InlineMath math="S" /> 上の単連結な領域（穴のない領域）<InlineMath math="D" /> を考える。<InlineMath math="D" /> の境界 <InlineMath math="\partial D" /> は、区分的に滑らかな単純閉曲線であるとし、頂点（角が折れ曲がる点）を <InlineMath math="p_1, \dots, p_n" /> とする。
-                </p>
-                <p>
-                    各頂点における外角（進行方向がどれだけ折れ曲がるか。すなわち <InlineMath math="\pi - \text{内角}" />）を <InlineMath math="\theta_i" /> とし、滑らかな辺に沿った測地曲率を <InlineMath math="\kappa_g" /> とする。
-                    このとき、次の等式が成り立つ。
-                    <BlockMath math="\int_{\partial D} \kappa_g \,ds + \iint_D K \,dA + \sum_{i=1}^n \theta_i = 2\pi" />
-                    （ここで <InlineMath math="K" /> はガウス曲率、<InlineMath math="ds" /> は弧長素片、<InlineMath math="dA" /> は面積素片である。）
+                    位相空間 <InlineMath math="X" /> が弧状連結、局所弧状連結、かつ<strong>半局所単連結（semilocally simply connected）</strong>であるならば、<InlineMath math="X" /> には普遍被覆空間 <InlineMath math="\tilde{X}" /> が存在する。
                 </p>
             </ContentBox>
 
@@ -36,91 +46,92 @@ export default function LocalGaussBonnetTheorem() {
                 title="Proof"
             >
                 <p>
-                    この定理の証明は、ベクトル解析におけるグリーンの定理（3-1）の一般化である。
+                    普遍被覆空間 <InlineMath math="\tilde{X}" /> は、<InlineMath math="X" /> 上の基点 <InlineMath math="x_0" /> から出発する「道のホモトピー類」全体を集めた空間として構成できる。
                 </p>
                 <p>
-                    曲面 <InlineMath math="S" /> 上に正規直交標構場（動標構）を設定し、その回転の変化率を記述する「接続形式（1次微分形式）」を考える。
-                    この接続形式を境界 <InlineMath math="\partial D" /> に沿って線積分すると、接ベクトルが境界を一周する間にどれだけ回転するかが得られる。これは測地曲率 <InlineMath math="\kappa_g" /> の積分と、角でのジャンプ（外角 <InlineMath math="\theta_i" /> の和）の合計に等しい。
+                    すなわち、集合として
+                    <BlockMath math="\tilde{X} = \{ [\gamma] \mid \gamma \text{ は } x_0 \text{ を始点とする } X \text{ 上の道} \}" />
+                    を考える（<InlineMath math="[\gamma]" /> は端点を固定した道ホモトピー類）。
                 </p>
                 <p>
-                    一方、グリーンの定理（ストークスの定理）を用いてこの線積分を領域 <InlineMath math="D" /> 全体の面積分に変換すると、被積分関数として「接続形式の外微分」が現れる。
-                    ガウス方程式（前章）によれば、この外微分はまさにガウス曲率 <InlineMath math="K" /> に等しい（曲率形式）。
+                    被覆写像 <InlineMath math="p : \tilde{X} \to X" /> は、道の終点を対応させる写像 <InlineMath math="p([\gamma]) = \gamma(1)" /> として自然に定義できる。
                 </p>
                 <p>
-                    平面（曲率 0）における単純閉曲線の接ベクトルの回転角の総和が <InlineMath math="2\pi" /> になること（ホイットニーの定理）に帰着させることで、この差分が <InlineMath math="2\pi" /> となることが示され、定理の式が導かれる。
+                    半局所単連結性（任意の点の近傍で、その近傍内のループが <InlineMath math="X" /> 全体の中で1点に縮められるような近傍が存在するという条件）を用いることで、この集合 <InlineMath math="\tilde{X}" /> に適切な位相を入れることができ、<InlineMath math="p" /> が被覆写像となることが示される。さらに、道の空間という構成そのものから <InlineMath math="\tilde{X}" /> が単連結になることも証明できる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                この定理を用いると、前節で紹介した「測地三角形の角の余剰」の公式をあっという間に導くことができます。
-            </p>
-
             <ContentBox
                 type="example"
-                title="Example 7.2-1 (測地三角形への適用)"
+                title={<span>Example 7.2-1 (<InlineMath math="S^1" /> の普遍被覆空間)</span>}
             >
                 <p>
-                    領域 <InlineMath math="D" /> として、3つの辺がすべて測地線である測地三角形を考える。
-                    測地線の定義より、すべての辺において測地曲率は <InlineMath math="\kappa_g = 0" /> である。
+                    円周 <InlineMath math="S^1" /> の普遍被覆空間は実数直線 <InlineMath math="\mathbb{R}" /> である。
                 </p>
                 <p>
-                    したがって、局所版ガウス＝ボンネの定理の第1項（線積分）はゼロになる。
-                    <BlockMath math="0 + \iint_D K \,dA + \sum_{i=1}^3 \theta_i = 2\pi" />
-                </p>
-                <p>
-                    頂点は3つあり、それぞれの外角 <InlineMath math="\theta_i" /> は内角 <InlineMath math="A, B, C" /> を用いて <InlineMath math="\theta_1 = \pi - A" />, <InlineMath math="\theta_2 = \pi - B" />, <InlineMath math="\theta_3 = \pi - C" /> と表せる。これを代入する。
-                    <BlockMath math="\iint_D K \,dA + (\pi - A) + (\pi - B) + (\pi - C) = 2\pi" />
-                </p>
-                <p>
-                    式を整理すると、
-                    <BlockMath math="\iint_D K \,dA + 3\pi - (A + B + C) = 2\pi" />
-                    <BlockMath math="A + B + C = \pi + \iint_D K \,dA" />
-                    となり、Proposition 7.1-1 が一般の曲面に対しても成り立つことが証明された。
+                    上の証明の構成に沿って考えると、基点 <InlineMath math="1 \in S^1" /> から出発する道のホモトピー類 <InlineMath math="[\gamma]" /> を指定することは、「円周をどちら回りに何周回ってある点に到達したか」を指定することに等しい。これはまさに実数直線上の「巻き角（偏角）」の値を実数 <InlineMath math="t \in \mathbb{R}" /> として与えることと1対1に対応しており、道のホモトピー類の空間が <InlineMath math="\mathbb{R}" /> に他ならないことが直感的に理解できる。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">曲率積分の位相的意味</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">普遍被覆空間の一意性</h2>
 
             <p className="leading-relaxed">
-                ガウス＝ボンネの定理は、私たちがよく知っている「平面上の図形の性質」を特別なケースとして含んでいます。
+                普遍被覆空間は、同相というだけでなく「被覆構造を保つ同型」の意味で一意に定まります。
             </p>
 
             <ContentBox
-                type="example"
-                title="Example 7.2-2 (平面三角形の確認)"
+                type="theorem"
+                title="Theorem 7.2-2 (普遍被覆空間の一意性)"
             >
                 <p>
-                    平らな紙（平面）の上に描かれた三角形を考える。平面のガウス曲率は至る所 <InlineMath math="K = 0" /> である。
+                    <InlineMath math="X" /> の2つの普遍被覆空間 <InlineMath math="\tilde{X}, \tilde{X}'" /> が存在したとする。このとき、これらは <InlineMath math="X" /> 上で同型である。すなわち、同相写像 <InlineMath math="h : \tilde{X} \to \tilde{X}'" /> であって、<InlineMath math="p' \circ h = p" /> を満たすものが存在する。
                 </p>
                 <p>
-                    先の測地三角形の公式に <InlineMath math="K = 0" /> を代入すると、面積分の項がゼロになるため、
-                    <BlockMath math="A + B + C = \pi + 0 = \pi \text{ （180度）}" />
-                    となる。これは中学校の幾何学で習う「三角形の内角の和は180度」という定理そのものである。ユークリッド幾何の定理は、ガウス＝ボンネの定理の <InlineMath math="K=0" /> における帰結に過ぎないことがわかる。
+                    さらに、普遍被覆空間 <InlineMath math="\tilde{X}" /> の被覆変換群は、底空間の基本群と同型になる。
+                    <BlockMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X, x_0)" />
                 </p>
             </ContentBox>
 
             <ContentBox
-                type="remark"
-                title="局所版から大域版へ"
+                type="proof"
+                title="Proof"
             >
                 <p>
-                    局所版ガウス＝ボンネの定理は「穴のない1つの領域（単連結領域）」についての定理でした。
+                    <strong>同型（一意性）について：</strong><br />
+                    持ち上げ定理（Theorem 6.3-1）を用いる。<InlineMath math="\tilde{X}" /> は単連結であるから、基本群の像は自明群であり、任意の包含条件を満たす。したがって被覆写像 <InlineMath math="p : \tilde{X} \to X" /> は、被覆空間 <InlineMath math="\tilde{X}'" /> への連続写像 <InlineMath math="h : \tilde{X} \to \tilde{X}'" /> に持ち上げられる（<InlineMath math="p' \circ h = p" />）。対称性より逆向きの持ち上げ <InlineMath math="h' : \tilde{X}' \to \tilde{X}" /> も存在し、これらが互いに逆写像となることが持ち上げの一意性から従い、同相写像が得られる。
                 </p>
                 <p>
-                    では、もし曲面全体（例えば地球儀全体や、ドーナツの表面全体）にわたってガウス曲率 <InlineMath math="K" /> を積分するとどうなるでしょうか？
-                    実は、曲面全体を小さな三角形に分割（三角測地分割）し、それぞれの三角形にこの局所版ガウス＝ボンネの定理を適用して足し合わせることで、驚くべき「大域的な定理」が導かれます。次節でその美しさを堪能しましょう。
+                    <strong>被覆変換群と同型の対応：</strong><br />
+                    <InlineMath math="\tilde{X}" /> は単連結であるから、その基本群の像は自明群 <InlineMath math="\{e\}" /> である。自明群は <InlineMath math="\pi_1(X)" /> の正規部分群であるから、普遍被覆は自動的に正規被覆となる。
+                    Definition 7.1-2 で述べたように正規被覆においては <InlineMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X) / p_*(\pi_1(\tilde{X}))" /> が成り立つ。<InlineMath math="p_*(\pi_1(\tilde{X})) = \{e\}" /> であるから、<InlineMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X)" /> となる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <ContentBox
+                type="example"
+                title={<span>Example 7.2-2 (<InlineMath math="\mathrm{Deck}(\mathbb{R}/S^1) \cong \pi_1(S^1)" />)</span>}
+            >
+                <p>
+                    <InlineMath math="S^1" /> の普遍被覆 <InlineMath math="\mathbb{R}" /> の場合、被覆変換群 <InlineMath math="\mathrm{Deck}(\mathbb{R}/S^1)" /> は整数分の平行移動のなす群であり、<InlineMath math="\mathbb{Z}" /> に同型であった（Example 7.1-1）。
+                </p>
+                <p>
+                    一方で、<InlineMath math="S^1" /> の基本群も <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> であった。
+                    この2つの <InlineMath math="\mathbb{Z}" /> は、Theorem 7.2-2 によって同型として結びついている。具体的には、底空間のループ <InlineMath math="\gamma_n" />（<InlineMath math="n" />周回るループ）を持ち上げると、実数直線上で始点から終点まで「<InlineMath math="+n" />」だけ移動する道になる。この「<InlineMath math="+n" /> の移動」が被覆変換 <InlineMath math="\varphi_n(t) = t+n" /> に対応しているのである。
                 </p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-2">
-                    <li>局所版ガウス＝ボンネの定理は、領域の境界の曲がり具合（<InlineMath math="\kappa_g, \theta_i" />）と内部の曲がり具合（<InlineMath math="K" />）の合計が <InlineMath math="2\pi" /> になることを主張する。</li>
-                    <li>これを測地三角形に適用すると、辺の測地曲率がゼロであることから、内角の和に関する公式が直ちに導かれる。</li>
-                    <li>平面（<InlineMath math="K=0" />）に適用すると、おなじみの「多角形の外角の和は360度」「三角形の内角の和は180度」というユークリッド幾何の定理と完全に一致する。</li>
+                    <li>単連結な被覆空間を普遍被覆空間といい、適当な条件（半局所単連結性など）のもとで同型の意味で一意に存在する。</li>
+                    <li>普遍被覆空間は「道のホモトピー類の空間」として具体的に構成できる。</li>
+                    <li>普遍被覆空間の被覆変換群は、底空間の基本群そのものと同型になる（<InlineMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X)" />）。</li>
                 </ul>
             </ContentBox>
         </section>
