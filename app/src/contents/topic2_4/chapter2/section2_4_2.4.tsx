@@ -19,7 +19,7 @@ export default function ImageAndPreimageProperties() {
                 写像による像の操作が、集合の和や積に対してどのように作用するかを見てみましょう。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 2.4-1 (像と集合演算)">
+            <ContentBox type="proposition" title="Proposition 2.4-1 (像と集合演算)">
                 <p>
                     写像 <InlineMath math="f \colon X \to Y" /> と、<InlineMath math="X" /> の部分集合 <InlineMath math="A, B" /> に対して以下が成り立つ。
                 </p>
@@ -75,7 +75,7 @@ export default function ImageAndPreimageProperties() {
                 一方、逆像は驚くほど「行儀が良い」性質を持っています。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 2.4-2 (逆像と集合演算)">
+            <ContentBox type="proposition" title="Proposition 2.4-2 (逆像と集合演算)">
                 <p>
                     写像 <InlineMath math="f \colon X \to Y" /> と、<InlineMath math="Y" /> の部分集合 <InlineMath math="A, B" /> に対して以下が成り立つ。
                 </p>
@@ -105,6 +105,21 @@ export default function ImageAndPreimageProperties() {
                 </div>
             </ContentBox>
 
+            <p>
+                逆像と集合演算の関係を、具体的な集合で確かめましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-2 (逆像と集合演算の確認)">
+                <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> とし、<InlineMath math="A = [0, 2]" />、<InlineMath math="B = [1, 4]" /> とする。<InlineMath math="f^{-1}(A) = [-\sqrt{2}, \sqrt{2}]" />、<InlineMath math="f^{-1}(B) = [-2, -1] \cup [1, 2]" /> であるから、</p>
+                <BlockMath math="f^{-1}(A) \cap f^{-1}(B) = [-\sqrt{2}, -1] \cup [1, \sqrt{2}]" />
+                <p className="mt-2">である。一方 <InlineMath math="A \cap B = [1, 2]" /> であるから</p>
+                <BlockMath math="f^{-1}(A \cap B) = [-\sqrt{2}, -1] \cup [1, \sqrt{2}]" />
+                <p className="mt-2">であり、一致する。</p>
+                <p className="mt-2">また <InlineMath math="A^c = (-\infty, 0) \cup (2, \infty)" /> であり、</p>
+                <BlockMath math="f^{-1}(A^c) = (-\infty, -\sqrt{2}) \cup (\sqrt{2}, \infty)" />
+                <p className="mt-2">は <InlineMath math="(f^{-1}(A))^c" /> と一致する。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">像と逆像の包含関係</h2>
@@ -113,7 +128,7 @@ export default function ImageAndPreimageProperties() {
                 最後に、「写して戻す」あるいは「戻して写す」という連続操作を行ったときに、集合の大きさがどのように変化するかを確認します。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 2.4-3 (像と逆像の包含関係)">
+            <ContentBox type="proposition" title="Proposition 2.4-3 (像と逆像の包含関係)">
                 <p>
                     写像 <InlineMath math="f \colon X \to Y" /> について次が成り立つ。
                 </p>
@@ -138,6 +153,19 @@ export default function ImageAndPreimageProperties() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                包含関係が等号にならない場合を、具体例で確認しておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-3 (等号が成り立たない例)">
+                <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> とする。<InlineMath math="A = [0, 1]" /> とすると、<InlineMath math="f(A) = [0, 1]" /> であり <InlineMath math="f^{-1}(f(A)) = [-1, 1]" /> である。したがって <InlineMath math="A \subsetneq f^{-1}(f(A))" /> であり、<InlineMath math="f" /> が単射でないために等号が成り立たない。</p>
+                <p className="mt-2">また <InlineMath math="B = [-1, 4]" /> とすると、<InlineMath math="f^{-1}(B) = [-2, 2]" /> であり <InlineMath math="f(f^{-1}(B)) = [0, 4]" /> である。したがって <InlineMath math="f(f^{-1}(B)) \subsetneq B" /> であり、<InlineMath math="f" /> が全射でないために等号が成り立たない。</p>
+            </ContentBox>
+
+            <p>
+                像と逆像を比べると、逆像のほうが集合演算とうまく噛み合うことが分かります。その理由を、次の備考で考えてみましょう。
+            </p>
 
             <ContentBox type="remark" title="逆像が愛される理由">
                 <p>

@@ -43,6 +43,53 @@ export default function OrderProperties() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.2-1 (整除関係での最大元と極大元)">
+                <p><InlineMath math="(\mathbb{N}_{>0}, \mid)" /> の部分集合 <InlineMath math="A = \{2, 3, 4, 6\}" /> を考える。<InlineMath math="4" /> の倍数となる <InlineMath math="A" /> の元は <InlineMath math="4" /> のみ、<InlineMath math="6" /> の倍数となる <InlineMath math="A" /> の元は <InlineMath math="6" /> のみであるから、<InlineMath math="4" /> と <InlineMath math="6" /> は極大元である。<InlineMath math="4 \nmid 6" /> かつ <InlineMath math="6 \nmid 4" /> であるから、最大元は存在しない。</p>
+                <p className="mt-2">また、<InlineMath math="2" /> を割り切る <InlineMath math="A" /> の元は <InlineMath math="2" /> のみ、<InlineMath math="3" /> を割り切る <InlineMath math="A" /> の元は <InlineMath math="3" /> のみであるから、<InlineMath math="2" /> と <InlineMath math="3" /> は極小元であり、最小元は存在しない。</p>
+            </ContentBox>
+
+            <p>
+                最大元と極大元の違いを例で見ました。このうち最大元には、存在すれば一意であるという良い性質があります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-1 (最大元の一意性)">
+                <p>半順序集合 <InlineMath math="P" /> の部分集合 <InlineMath math="A" /> の最大元は、存在すれば1つである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a, a'" /> をともに <InlineMath math="A" /> の最大元とする。<InlineMath math="a'" /> は最大元であるから <InlineMath math="a \le a'" /> であり、<InlineMath math="a" /> は最大元であるから <InlineMath math="a' \le a" /> である。反対称律により <InlineMath math="a = a'" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                一方、極大元は複数あり得ます。ただし、全順序集合では最大元と極大元が一致します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-2 (全順序集合での極大元)">
+                <p>全順序集合 <InlineMath math="P" /> の部分集合 <InlineMath math="A" /> について、<InlineMath math="a \in A" /> が <InlineMath math="A" /> の極大元であることと、<InlineMath math="a" /> が <InlineMath math="A" /> の最大元であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>最大元は定義より極大元である。逆に <InlineMath math="a" /> を極大元とし、<InlineMath math="x \in A" /> とする。全順序であるから <InlineMath math="x \le a" /> または <InlineMath math="a \le x" /> である。<InlineMath math="a \le x" /> ならば、極大元の定義により <InlineMath math="x = a" /> であるから、いずれの場合も <InlineMath math="x \le a" /> が成り立つ。したがって <InlineMath math="a" /> は最大元である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                全順序集合での様子を、具体例で確かめましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-2 (全順序での確認)">
+                <p><InlineMath math="(\mathbb{R}, \le)" /> の部分集合 <InlineMath math="[0, 1]" /> では、<InlineMath math="1" /> が最大元であり極大元でもある。一方 <InlineMath math="[0, 1)" /> には、最大元も極大元も存在しない。実際、任意の <InlineMath math="x \in [0, 1)" /> に対して <InlineMath math="x < (x + 1)/2 \in [0, 1)" /> である。</p>
+            </ContentBox>
+
+            <p>
+                最大元と極大元の違いは重要なので、次の備考でもう一度整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="最大元と極大元の決定的な違い">
                 <p>
                     全順序（一本道の並び）では、最大元と極大元は一致します。しかし、枝分かれがある半順序では状況が異なります。
@@ -92,12 +139,16 @@ export default function OrderProperties() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.2-3 (包含関係での上限と下限)">
+                <p><InlineMath math="P = \mathcal{P}(\{1, 2, 3\})" /> に包含関係 <InlineMath math="\subset" /> を入れ、<InlineMath math="A = \{\{1\}, \{2\}\}" /> とする。<InlineMath math="A" /> の上界は <InlineMath math="\{1, 2\}" /> と <InlineMath math="\{1, 2, 3\}" /> であり、このうち最小のものは <InlineMath math="\{1, 2\}" /> であるから、<InlineMath math="\sup A = \{1, 2\}" /> である。<InlineMath math="A" /> の下界は <InlineMath math="\emptyset" /> のみであるから、<InlineMath math="\inf A = \emptyset" /> である。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 上限 <InlineMath math="\sup A" /> は「上界のなかで最も小さいもの」です。
                 最大元が集合に含まれる「内部の実力者」であるのに対し、上限は「これより上には誰もいない、ギリギリの境界線（ガードレール）」のようなイメージです。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-1 (数直線での例)">
+            <ContentBox type="example" title="Example 4.2-4 (数直線での例)">
                 <p>
                     実数の集合 <InlineMath math="P = \mathbb{R}" /> において、開区間 <InlineMath math="A = (0, 1)" /> を考える。
                 </p>
@@ -113,6 +164,38 @@ export default function OrderProperties() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <p>
+                上限・下限についても、基本的な性質を押さえておきましょう。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-3 (上限の基本性質)">
+                <p>半順序集合 <InlineMath math="P" /> の部分集合 <InlineMath math="A" /> について次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="A" /> の上限は、存在すれば1つである。</p>
+                <p className="mt-2">(2) <InlineMath math="A" /> に最大元 <InlineMath math="a" /> が存在するならば、<InlineMath math="\sup A = a" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="\sup A \in A" /> ならば、<InlineMath math="\sup A" /> は <InlineMath math="A" /> の最大元である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 上限は、上界全体の集合の最小元である。最小元は Proposition 4.2-1 と同様に反対称律から一意である。</p>
+                <p className="mt-2">(2) 最大元 <InlineMath math="a" /> は <InlineMath math="A" /> の上界である。また、<InlineMath math="A" /> の任意の上界 <InlineMath math="u" /> は <InlineMath math="a \in A" /> より <InlineMath math="a \le u" /> をみたす。したがって <InlineMath math="a" /> は上界の最小元である。</p>
+                <p className="mt-2">(3) <InlineMath math="\sup A" /> は <InlineMath math="A" /> の上界であるから、すべての <InlineMath math="x \in A" /> に対して <InlineMath math="x \le \sup A" /> である。<InlineMath math="\sup A \in A" /> であるから、これは <InlineMath math="\sup A" /> が <InlineMath math="A" /> の最大元であることを意味する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                上限は常に存在するとは限りません。有理数の集合を考えると、その典型的な例が見えてきます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-5 (有理数での上限の非存在)">
+                <p><InlineMath math="(\mathbb{Q}, \le)" /> の部分集合 <InlineMath math="A = \{q \in \mathbb{Q} \mid q > 0,\ q^2 < 2\}" /> は上限をもたない。上界は <InlineMath math="u^2 > 2" /> をみたす正の有理数 <InlineMath math="u" /> である（<InlineMath math="\sqrt{2}" /> は無理数であるから <InlineMath math="u^2 = 2" /> はない）。そのような <InlineMath math="u" /> に対し <InlineMath math="u' = u/2 + 1/u" /> とおくと、<InlineMath math="u'" /> は有理数であり、<InlineMath math="u' - u = (2 - u^2)/(2u) < 0" />、<InlineMath math="u'^2 - 2 = (u^2 - 2)^2/(4u^2) > 0" /> であるから、<InlineMath math="u'" /> はより小さい上界である。したがって、上界の最小元は存在しない。</p>
+            </ContentBox>
+
+            <p>
+                この例は、実数の完備性という概念につながります。その意義を、次の備考で述べます。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

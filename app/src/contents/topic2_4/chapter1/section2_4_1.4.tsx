@@ -71,9 +71,37 @@ export default function RussellsParadox() {
                 </div>
             </ContentBox>
 
-            <p className="mt-4">
-                「自分自身自身のヒゲを剃らない村人全員のヒゲを剃る床屋は、自分のヒゲを剃るか？」という有名な<strong>床屋のパラドックス</strong>は、ラッセルのパラドックスを平易な比喩で表現したものです。
+            <p>
+                ラッセルのパラドックスと同じ構造の矛盾は、日常の言葉でも作ることができます。有名な床屋のパラドックスを見てみましょう。
             </p>
+
+            <ContentBox type="example" title="Example 1.4-1 (床屋のパラドックス)">
+                <p>ある村で、床屋 <InlineMath math="B" /> が「自分のヒゲを自分で剃らない村人全員のヒゲを剃り、それ以外の人のヒゲは剃らない」とする。<InlineMath math="B" /> 自身が自分のヒゲを剃るとすると、<InlineMath math="B" /> は「自分で剃らない人」ではないから剃ってはならない。逆に剃らないとすると、<InlineMath math="B" /> は「自分で剃らない人」であるから剃らなければならない。どちらも矛盾するので、そのような床屋は存在しない。これはラッセルの集合 <InlineMath math="R" /> に対する <InlineMath math="R \in R \iff R \notin R" /> と同じ構造である。</p>
+            </ContentBox>
+
+            <p>
+                ラッセルのパラドックスは、「すべての集合を元とする集合」を認めると矛盾が生じることを意味しています。この事実を、命題の形で明示しておきます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.4-1 (すべての集合を元とする集合の非存在)">
+                <p>任意の集合 <InlineMath math="A" /> に対して、<InlineMath math="R_A = \{x \in A \mid x \notin x\}" /> とおくと、<InlineMath math="R_A \notin A" /> である。特に、すべての集合を元とする集合 <InlineMath math="V" /> は存在しない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="R_A \in A" /> と仮定する。<InlineMath math="R_A \in R_A" /> ならば、<InlineMath math="R_A" /> の定義より <InlineMath math="R_A \notin R_A" /> であり矛盾する。<InlineMath math="R_A \notin R_A" /> ならば、<InlineMath math="R_A \in A" /> であるから <InlineMath math="R_A" /> は <InlineMath math="R_A" /> の定義の条件をみたし、<InlineMath math="R_A \in R_A" /> となり矛盾する。したがって <InlineMath math="R_A \notin A" /> である。</p>
+                <p className="mt-2"><InlineMath math="V" /> が存在するとすると、<InlineMath math="R_V \in V" /> となり上の結論に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                では、矛盾を避けるにはどうすればよいのでしょうか。条件を満たすものを無制限に集めるのではなく、すでにある集合から切り出すという考え方を、具体的に確認しておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.4-2 (切り出した集合の確認)">
+                <p><InlineMath math="A = \{\emptyset, \{\emptyset\}\}" /> とする。<InlineMath math="\emptyset \notin \emptyset" />、<InlineMath math="\{\emptyset\} \notin \{\emptyset\}" />（<InlineMath math="\{\emptyset\}" /> の元は <InlineMath math="\emptyset" /> のみである）であるから、<InlineMath math="R_A = A" /> である。また <InlineMath math="A" /> の元は <InlineMath math="\emptyset" /> と <InlineMath math="\{\emptyset\}" /> であり <InlineMath math="A" /> 自身ではないから、<InlineMath math="R_A = A \notin A" /> であり、命題の結論と一致する。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -85,7 +113,7 @@ export default function RussellsParadox() {
 
             <ContentBox type="remark" title="パラドックスをいかに回避するか">
                 <p>
-                    ラッセルの集合 <InlineMath math="R = \{ x \mid x \notin x \}" /> に関する矛盾は、「何もない 허空の空間から、条件式だけをポンと投げて新しい袋（集合）を無から生成した」ことが直接の原因でした。
+                    ラッセルの集合 <InlineMath math="R = \{ x \mid x \notin x \}" /> に関する矛盾は、「何もない空間から、条件式だけをポンと投げて新しい袋（集合）を無から生成した」ことが直接の原因でした。
                 </p>
                 <p className="mt-4">
                     これを防ぐための現代数学の処方箋は次のようなものです。

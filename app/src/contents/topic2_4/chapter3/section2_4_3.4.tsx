@@ -30,6 +30,10 @@ export default function QuotientMapsAndUniversality() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.4-1 (自然な射影の計算)">
+                <p>法 <InlineMath math="3" /> の合同関係による <InlineMath math="\pi \colon \mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}" /> は、<InlineMath math="\pi(5) = [5] = [2]" />、<InlineMath math="\pi(-1) = [-1] = [2]" /> である。<InlineMath math="\pi(a) = \pi(b)" /> は <InlineMath math="[a] = [b]" />、すなわち <InlineMath math="a \sim b" /> と同値であるから、<InlineMath math="\pi(5) = \pi(-1)" /> である。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 商集合の本質は、「元の集合 <InlineMath math="A" /> からの写像のうち、同値関係と矛盾しないものはすべて、商集合を経由して一意に表現できる」点にあります。これが商集合の<strong>普遍性</strong>です。
             </p>
@@ -53,6 +57,17 @@ export default function QuotientMapsAndUniversality() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                普遍性が使える場合と使えない場合を、具体例で比べてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-2 (普遍性の適用と反例)">
+                <p><InlineMath math="\mathbb{Z}" /> 上の法 <InlineMath math="4" /> の合同関係を <InlineMath math="\sim" /> とし、<InlineMath math="f \colon \mathbb{Z} \to \{0, 1\}" /> を <InlineMath math="f(a) = " /> (<InlineMath math="a" /> を <InlineMath math="2" /> で割った余り) とする。<InlineMath math="a \sim a'" /> ならば <InlineMath math="a - a'" /> は <InlineMath math="4" /> の倍数、したがって <InlineMath math="2" /> の倍数であり、<InlineMath math="f(a) = f(a')" /> である。よって <InlineMath math="f" /> は <InlineMath math="\sim" /> と両立し、</p>
+                <BlockMath math="\bar{f} \colon \mathbb{Z}/4\mathbb{Z} \to \{0, 1\}" />
+                <p className="mt-2"><InlineMath math="\bar{f}([a]) = f(a)" /> が定まる（<InlineMath math="\bar{f}([0]) = \bar{f}([2]) = 0" />、<InlineMath math="\bar{f}([1]) = \bar{f}([3]) = 1" />）。</p>
+                <p className="mt-2">一方、<InlineMath math="g(a) = " /> (<InlineMath math="a" /> を <InlineMath math="3" /> で割った余り) は <InlineMath math="\sim" /> と両立しない。<InlineMath math="0 \sim 4" /> であるが <InlineMath math="g(0) = 0 \ne 1 = g(4)" /> であり、<InlineMath math="[0] = [4]" /> に対する値が定まらないからである。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -89,6 +104,20 @@ export default function QuotientMapsAndUniversality() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                標準分解を、具体的な写像で計算してみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-3 (標準分解の計算)">
+                <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> に対して、<InlineMath math="x \sim x' \iff x^2 = x'^2 \iff x' = \pm x" /> である。同値類は <InlineMath math="[x] = \{x, -x\}" /> であり、<InlineMath math="f(\mathbb{R}) = [0, \infty)" /> である。誘導される写像 <InlineMath math="\bar{f} \colon \mathbb{R}/{\sim} \to [0, \infty)" />、<InlineMath math="\bar{f}([x]) = x^2" /> は、<InlineMath math="[x]" /> が <InlineMath math="|x|" /> で定まることから全単射である。したがって <InlineMath math="f" /> は、射影 <InlineMath math="\pi" />、全単射 <InlineMath math="\bar{f}" />、包含写像</p>
+                <BlockMath math="\iota \colon [0, \infty) \hookrightarrow \mathbb{R}" />
+                <p className="mt-2">の合成に分解される。</p>
+            </ContentBox>
+
+            <p>
+                普遍性は、対象を中身ではなく「他の対象との関わり方」で特徴づける考え方の入り口です。この視点を、次の備考で紹介します。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

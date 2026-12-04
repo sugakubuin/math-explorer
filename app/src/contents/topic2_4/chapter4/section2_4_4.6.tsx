@@ -29,6 +29,11 @@ export default function TransfiniteInductionAndOrdinals() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.6-1 (順序数の確認)">
+                <p><InlineMath math="2 = \{\emptyset, \{\emptyset\}\}" /> は順序数である。推移的であることは、<InlineMath math="x \in y \in 2" /> のとき <InlineMath math="y = \{\emptyset\}" />、<InlineMath math="x = \emptyset \in 2" /> であることから分かる。また <InlineMath math="2" /> の元 <InlineMath math="\emptyset \in \{\emptyset\}" /> により、<InlineMath math="\in" /> は全順序であり整列している。</p>
+                <p className="mt-2">一方、<InlineMath math="\{\{\emptyset\}\}" /> は順序数ではない。<InlineMath math="\emptyset \in \{\emptyset\} \in \{\{\emptyset\}\}" /> であるが、<InlineMath math="\emptyset \notin \{\{\emptyset\}\}" /> であるから、推移的でない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 すべての自然数 <InlineMath math="0, 1, 2, \dots" /> は順序数です。そして、これらすべての自然数を元として集めた集合
                 <BlockMath math="\omega = \{0, 1, 2, \dots\}" />
@@ -74,6 +79,14 @@ export default function TransfiniteInductionAndOrdinals() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                超限帰納法を適用するには、仮定を確認する必要があります。仮定が成り立たない場合の例を見ておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.6-2 (仮定が成り立たない例)">
+                <p><InlineMath math="W = \{1 - 1/n \mid n \ge 1\} \cup \{1\}" /> に通常の順序を入れると、整列集合である。<InlineMath math="P(x)" /> を「<InlineMath math="x" /> より小さい元は有限個である」とする。<InlineMath math="x = 1 - 1/n" /> では、<InlineMath math="x" /> より小さい元は <InlineMath math="n - 1" /> 個であるから <InlineMath math="P(x)" /> は真である。しかし <InlineMath math="x = 1" /> では、<InlineMath math="x" /> より小さい元は無限個あるので <InlineMath math="P(1)" /> は偽である。これは超限帰納法の仮定「<InlineMath math="a" /> より小さいすべての <InlineMath math="x" /> で <InlineMath math="P(x)" /> ならば <InlineMath math="P(a)" />」が <InlineMath math="a = 1" /> で成り立たないためであり、結論も成り立たない。</p>
             </ContentBox>
 
             <p className="mt-4">

@@ -27,10 +27,39 @@ export default function ZornsLemma() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 6.2-1 (帰納的順序集合の例と反例)">
+                <p>空でない集合 <InlineMath math="X" /> のべき集合 <InlineMath math="(\mathcal{P}(X), \subset)" /> は帰納的である。実際、鎖 <InlineMath math="\mathcal{C}" /> の和集合 <InlineMath math="\bigcup \mathcal{C}" /> は <InlineMath math="X" /> の部分集合であり、<InlineMath math="\mathcal{C}" /> のすべての元を含むので上界である（空の鎖の上界は <InlineMath math="\emptyset" /> である）。</p>
+                <p className="mt-2">一方、<InlineMath math="(\mathbb{N}, \le)" /> は帰納的でない。鎖 <InlineMath math="\mathbb{N}" /> 自身が上界をもたないからである。</p>
+            </ContentBox>
+
+            <p>
+                帰納的順序集合の条件が分かったので、いよいよツォルンの補題を述べます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 6.2-1 (ツォルンの補題)">
                 <p>
                     <InlineMath math="P" /> が空でない帰納的順序集合ならば、<InlineMath math="P" /> には少なくとも一つの<strong>極大元</strong>が存在する。
                 </p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>整列定理（Theorem 6.3-1）を認めて証明する。<InlineMath math="P" /> の整列順序 <InlineMath math="\preceq" /> をとる。<InlineMath math="P" /> の元を <InlineMath math="\preceq" /> の順に調べ、それまでに選んだすべての元以上であるような元を順に選んでいき、選ばれた元の全体を <InlineMath math="C" /> とする。すなわち</p>
+                <BlockMath math="C = \{ p \in P \mid p \ge q \ (\text{すべての } q \in C,\ q \prec p) \}" />
+                <p className="mt-2">である（<InlineMath math="\prec" /> に関する超限再帰で定まる）。</p>
+                <p className="mt-2"><InlineMath math="C" /> の任意の2元は、後に選ばれた方が先に選ばれた方以上であるから比較可能であり、<InlineMath math="C" /> は鎖である。<InlineMath math="P" /> は帰納的であるから、<InlineMath math="C" /> の上界 <InlineMath math="u \in P" /> が存在する。</p>
+                <p className="mt-2"><InlineMath math="u" /> が極大元であることを示す。<InlineMath math="v > u" /> をみたす <InlineMath math="v \in P" /> が存在したとする。このとき、すべての <InlineMath math="c \in C" /> について <InlineMath math="v > u \ge c" /> であるから、<InlineMath math="v" /> を調べる段階で <InlineMath math="v" /> はそれまでに選ばれた元以上であり、<InlineMath math="v \in C" /> である。すると <InlineMath math="u" /> が <InlineMath math="C" /> の上界であることから <InlineMath math="v \le u" /> となり、<InlineMath math="v > u" /> に矛盾する。よって <InlineMath math="u" /> は極大元である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                ツォルンの補題が保証するのは極大元であり、最大元ではありません。有限の例で確認しましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 6.2-2 (極大元が複数ある場合)">
+                <BlockMath math="P = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}\}" />
+                <p>を包含関係で考える（<InlineMath math="\{1, 2, 3\}" /> を除いたもの）。有限な空でない半順序集合は帰納的であるから、ツォルンの補題より極大元が存在する。実際、<InlineMath math="\{1, 2\}" />、<InlineMath math="\{1, 3\}" />、<InlineMath math="\{2, 3\}" /> の3つが極大元であり、最大元は存在しない。極大元は一意とは限らない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -41,14 +70,26 @@ export default function ZornsLemma() {
                 ツォルンの補題は、「ある性質を満たす最大（極大）のものを探したいが、具体的にどう作ればよいか分からない」という場面で真価を発揮します。
             </p>
 
-            <ContentBox type="example" title="Example 6.2-1 (すべてのベクトル空間は基底を持つ)">
-                <p>
-                    線形代数学における有名な定理です。
-                    有限次元であれば構成的に基底を作れますが、無限次元（関数のつくる空間など）の場合、基底の存在を具体的に示すのは困難です。
-                </p>
-                <p className="mt-4">
-                    しかし、ツォルンの補題を「線形独立な部分集合の集まり」という半順序集合に適用することで、<strong>「これ以上元を増やせない極大の線形独立集合」</strong>、すなわち基底の存在を即座に導くことができます。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.2-1 (ベクトル空間の基底の存在)">
+                <p>体 <InlineMath math="K" /> 上の任意のベクトル空間 <InlineMath math="V" /> は基底をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="P" /> を <InlineMath math="V" /> の線形独立な部分集合全体とし、包含関係で順序づける。<InlineMath math="\emptyset \in P" /> であるから <InlineMath math="P" /> は空でない。</p>
+                <p className="mt-2"><InlineMath math="P" /> は帰納的である。鎖 <InlineMath math="\mathcal{C} \subset P" /> に対し、<InlineMath math="U = \bigcup \mathcal{C}" /> は線形独立である。実際、<InlineMath math="U" /> の有限個の元 <InlineMath math="u_1, \dots, u_k" /> をとると、各 <InlineMath math="u_i" /> を含む <InlineMath math="\mathcal{C}" /> の元があり、鎖であるからその中の最大のものにすべて含まれ、線形独立である。したがって <InlineMath math="u_1, \dots, u_k" /> は線形独立である。<InlineMath math="U" /> は <InlineMath math="\mathcal{C}" /> の上界である。</p>
+                <p className="mt-2">ツォルンの補題により、極大元 <InlineMath math="M \in P" /> が存在する。<InlineMath math="M" /> が <InlineMath math="V" /> を生成しないとすると、<InlineMath math="M" /> の張る部分空間に属さない <InlineMath math="v \in V" /> がある。このとき <InlineMath math="M \cup \{v\}" /> は線形独立であり、<InlineMath math="M" /> の極大性に反する。よって <InlineMath math="M" /> は <InlineMath math="V" /> を生成し、基底である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                基底が「極大な線形独立集合」であることを、具体的なベクトル空間で確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 6.2-3 (基底の極大性)">
+                <p><InlineMath math="V = \mathbb{R}^2" /> で <InlineMath math="M = \{(1, 0), (0, 1)\}" /> は線形独立であり、これに任意のベクトル <InlineMath math="(x, y)" /> を加えると <InlineMath math="(x, y) = x(1, 0) + y(0, 1)" /> より線形従属になる。したがって <InlineMath math="M" /> は極大な線形独立集合であり、基底である。<InlineMath math="\{(1, 0), (1, 1)\}" /> も同様に極大であり、極大元は一意とは限らない。</p>
+                <p className="mt-2"><InlineMath math="\mathbb{R}" /> を <InlineMath math="\mathbb{Q}" /> 上のベクトル空間と見ても基底は存在するが、その具体的な姿は書き下せない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -59,32 +100,34 @@ export default function ZornsLemma() {
                 ここでは、ツォルンの補題を用いて選択公理（選択関数の存在）を証明する流れを見てみましょう。
             </p>
 
-            <ContentBox type="proof" title="Proof: ツォルンの補題 ⇒ 選択公理">
-                <p>
-                    空でない集合の族 <InlineMath math="\mathcal{F} = \{A_\alpha\}_{\alpha \in \Lambda}" /> に対して、選択関数が存在することを示す。
-                </p>
-                <p className="mt-4">
-                    1. <strong>部分的な選択関数の集合</strong> <InlineMath math="P" /> を次のように定義する：
-                    <BlockMath math="P = \{ (S, f) \mid S \subset \Lambda, f \text{ は } S \text{ 上の選択関数} \}" />
-                    ここで、<InlineMath math="P" /> 上の順序 <InlineMath math="\leq" /> を「写像の延長」として定義する：
-                    <BlockMath math="(S_1, f_1) \leq (S_2, f_2) \iff S_1 \subset S_2 \text{ かつ } f_2|_{S_1} = f_1" />
-                </p>
-                <p className="mt-4">
-                    2. <strong>帰納的であることの確認：</strong> <InlineMath math="P" /> の任​​意の鎖 <InlineMath math="\mathcal{C} = \{(S_i, f_i)\}" /> に対して、
-                    <InlineMath math="\hat{S} = \bigcup S_i" /> とし、<InlineMath math="\hat{f}(x) = f_i(x) \quad (x \in S_i)" /> と定義すれば、これが上界となる。
-                </p>
-                <p className="mt-4">
-                    3. <strong>極大元の適用：</strong> ツォルンの補題より、<InlineMath math="P" /> には極大元 <InlineMath math="(M, \Phi)" /> が存在する。
-                </p>
-                <p className="mt-4">
-                    4. <strong>結論：</strong> もし <InlineMath math="M \neq \Lambda" /> ならば、まだ選ばれていない <InlineMath math="\alpha \in \Lambda \setminus M" /> を取り、
-                    <InlineMath math="\Phi" /> を <InlineMath math="\alpha" /> まで延長することで極大性に矛盾する。
-                    したがって <InlineMath math="M = \Lambda" /> であり、<InlineMath math="\Phi" /> は全域で定義された選択関数である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.2-2 (ツォルンの補題から選択公理)">
+                <p>ツォルンの補題を認めると、空でない集合の族 <InlineMath math="\{A_\alpha\}_{\alpha \in \Lambda}" /> に対して選択関数が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="P" /> を、<InlineMath math="\Lambda" /> の部分集合 <InlineMath math="S" /> とその上の選択関数 <InlineMath math="f \colon S \to \bigcup A_\alpha" /> の組 <InlineMath math="(S, f)" /> 全体とし、順序を</p>
+                <BlockMath math="(S_1, f_1) \le (S_2, f_2) \iff S_1 \subset S_2 \text{ かつ } f_2|_{S_1} = f_1" />
+                <p className="mt-2">で定める。<InlineMath math="(\emptyset, \emptyset) \in P" /> であるから <InlineMath math="P" /> は空でない。</p>
+                <p className="mt-2"><InlineMath math="P" /> は帰納的である。鎖 <InlineMath math="\{(S_i, f_i)\}" /> に対し、<InlineMath math="\hat{S} = \bigcup S_i" /> とし、<InlineMath math="x \in S_i" /> のとき <InlineMath math="\hat{f}(x) = f_i(x)" /> と定める。鎖であるから <InlineMath math="f_i" /> の値は互いに矛盾せず、<InlineMath math="\hat{f}" /> は well-defined な選択関数であり、<InlineMath math="(\hat{S}, \hat{f})" /> は鎖の上界である。</p>
+                <p className="mt-2">ツォルンの補題より極大元 <InlineMath math="(M, \Phi)" /> が存在する。<InlineMath math="M \ne \Lambda" /> とすると、<InlineMath math="\alpha \in \Lambda \setminus M" /> をとり、<InlineMath math="A_\alpha \ne \emptyset" /> より <InlineMath math="a \in A_\alpha" /> を1つ選んで <InlineMath math="\Phi" /> を <InlineMath math="M \cup \{\alpha\}" /> に <InlineMath math="\alpha \mapsto a" /> で延長できる。これは <InlineMath math="(M, \Phi)" /> の極大性に反する。したがって <InlineMath math="M = \Lambda" /> であり、<InlineMath math="\Phi" /> が求める選択関数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                証明で使った部分選択関数の延長の様子を、小さな例で見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 6.2-4 (延長の様子)">
+                <p><InlineMath math="\Lambda = \{1, 2\}" />、<InlineMath math="A_1 = \{a, b\}" />、<InlineMath math="A_2 = \{c\}" /> のとき、</p>
+                <BlockMath math="(\emptyset, \emptyset) \le (\{1\}, 1 \mapsto a) \le (\{1, 2\}, (1 \mapsto a, 2 \mapsto c))" />
+                <p className="mt-2">は <InlineMath math="P" /> の鎖であり、最後の元が極大元である。部分選択関数が1ステップずつ延長されていく。</p>
+            </ContentBox>
+
+            <p>
+                ツォルンの補題の力と、その代償について、次の備考で述べます。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

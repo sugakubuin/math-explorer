@@ -8,46 +8,31 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>
-                        2変数関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> の近くで定義されているとする。<br />
-                        極限 <InlineMath math="\lim_{(x,y) \to (a,b)} f(x,y) = L" /> が成り立つことの定義を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法を用いて述べよ（Definition 4.1-1）。
-                    </p>
+                    <p>2 変数関数の極限 <InlineMath math="\lim_{(x, y) \to (a, b)} f(x, y) = L" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義を述べよ。また、<InlineMath math="\lim_{(x, y) \to (0, 0)} (x^2 + y^2) = 0" /> を定義に従って示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> に対して、ある <InlineMath math="\delta > 0" /> が存在して、
-                        </p>
-                        <BlockMath math="0 < \sqrt{(x-a)^2 + (y-b)^2} < \delta \implies |f(x,y) - L| < \varepsilon" />
-                        <p>
-                            が成り立つことである。
-                        </p>
+                        <p>次の条件が成り立つことである（Definition 4.1-1）。</p>
+                        <BlockMath math="\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall (x, y)\ \Bigl(0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta \Rightarrow |f(x, y) - L| < \varepsilon\Bigr)" />
+                        <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \sqrt{\varepsilon}" /> とおく。<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば <InlineMath math="|x^2 + y^2 - 0| < \delta^2 = \varepsilon" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>
-                        2変数関数 <InlineMath math="f(x, y)" /> の点 <InlineMath math="(a, b)" /> における <InlineMath math="x" /> に関する偏導関数の定義式を、極限を用いて記せ（Definition 4.2-1）。
-                    </p>
+                    <p>偏導関数、方向微分、勾配の定義を述べよ。また、<InlineMath math="f(x, y) = x^2y + y^3" /> の点 <InlineMath math="(1, 2)" /> における勾配と、単位ベクトル <InlineMath math="\boldsymbol{u} = \left(\frac{3}{5}, \frac{4}{5}\right)" /> 方向の方向微分を求めよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\frac{\partial f}{\partial x}(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h}" />
+                        <p>偏導関数は <InlineMath math="f_x(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h}" />（<InlineMath math="f_y" /> も同様）（Definition 4.2-1）、方向微分は <InlineMath math="D_{\boldsymbol{u}}f(a, b) = \lim_{t \to 0} \frac{f(a + tu_1, b + tu_2) - f(a, b)}{t}" />（Definition 4.2-2）、勾配は <InlineMath math="\nabla f = (f_x, f_y)" /> である（Definition 4.2-3）。</p>
+                        <p className="mt-2"><InlineMath math="f_x = 2xy" />、<InlineMath math="f_y = x^2 + 3y^2" /> なので、<InlineMath math="\nabla f(1, 2) = (4, 13)" /> である。<InlineMath math="f" /> は多項式で全微分可能なので、<InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> で計算でき（Proposition 4.3-1）</p>
+                        <BlockMath math="D_{\boldsymbol{u}}f(1, 2) = 4 \cdot \frac{3}{5} + 13 \cdot \frac{4}{5} = \frac{64}{5}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={3}>
-                    <p>
-                        多変数関数の「全微分可能」、「偏微分可能」、「連続」の3つの性質の間に成り立つ包含関係を挙げよ。<br />
-                        また、1変数関数では真であった「微分可能（偏微分可能）ならば連続である」という命題は、多変数関数においては真か偽か答えよ。
-                    </p>
+                    <p>全微分可能性の定義を述べ、全微分可能性、偏微分可能性、連続性、<InlineMath math="C^1" /> 級の間の関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>包含関係：</strong><br />
-                            「全微分可能」ならば「連続」である。<br />
-                            「全微分可能」ならば「偏微分可能」である。
-                        </p>
-                        <p className="mt-2">
-                            <strong>真偽：</strong><br />
-                            多変数関数において「偏微分可能ならば連続である」は<strong>偽</strong>である。<br />
-                            （各座標軸方向の極限が存在しても、他の経路で極限が一致するとは限らないため。）
-                        </p>
+                        <p>定数 <InlineMath math="A, B" /> があって</p>
+                        <BlockMath math="f(a + h, b + k) = f(a, b) + Ah + Bk + \varepsilon(h, k), \qquad \lim_{(h, k) \to (0, 0)} \frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} = 0" />
+                        <p className="mt-2">となるとき、<InlineMath math="f" /> は <InlineMath math="(a, b)" /> で全微分可能であるという（Definition 4.3-1）。</p>
+                        <p className="mt-2">全微分可能ならば連続かつ偏微分可能で、<InlineMath math="A = f_x(a, b)" />、<InlineMath math="B = f_y(a, b)" /> である（Proposition 4.3-1）。<InlineMath math="C^1" /> 級（偏導関数が存在して連続）ならば全微分可能である（Theorem 4.4-1）。逆向きはいずれも成り立たず、偏微分可能でも連続とは限らない（Example 4.2-3、§4.3 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -56,105 +41,39 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p>
-                        近づく経路を変えることで、次の極限が存在しないことを示せ。
-                    </p>
-                    <BlockMath math="\lim_{(x,y) \to (0,0)} \frac{x^2 - y^2}{x^2 + y^2}" />
+                    <p><InlineMath math="f(x, y) = \frac{xy^2}{x^2 + y^4}" />（<InlineMath math="(x, y) \neq (0, 0)" />）について、原点を通るすべての直線に沿った極限は <InlineMath math="0" /> であるが、<InlineMath math="\lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong><InlineMath math="x" /> 軸に沿ったアプローチ（<InlineMath math="y = 0" />）：</strong>
-                        </p>
-                        <BlockMath math="\lim_{x \to 0} \frac{x^2 - 0^2}{x^2 + 0^2} = \lim_{x \to 0} \frac{x^2}{x^2} = 1" />
-                        <p className="mt-2">
-                            <strong><InlineMath math="y" /> 軸に沿ったアプローチ（<InlineMath math="x = 0" />）：</strong>
-                        </p>
-                        <BlockMath math="\lim_{y \to 0} \frac{0^2 - y^2}{0^2 + y^2} = \lim_{y \to 0} \frac{-y^2}{y^2} = -1" />
-                        <p className="mt-2">
-                            異なる経路（<InlineMath math="x" /> 軸と <InlineMath math="y" /> 軸）に沿って原点に近づいたとき、異なる極限値（<InlineMath math="1" /> と <InlineMath math="-1" />）が得られた。
-                        </p>
-                        <p>
-                            多変数極限が存在するためにはあらゆる経路で同じ値に収束する必要があるため、この極限は<strong>存在しない</strong>。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>直線 <InlineMath math="y = mx" /> に沿うと、<InlineMath math="x \neq 0" /> で</p>
+                        <BlockMath math="f(x, mx) = \frac{m^2x^3}{x^2 + m^4x^4} = \frac{m^2x}{1 + m^4x^2} \to 0" />
+                        <p className="mt-2">である。直線 <InlineMath math="x = 0" /> に沿うと <InlineMath math="f(0, y) = 0" /> である。</p>
+                        <p className="mt-2">一方、放物線 <InlineMath math="x = y^2" /> に沿うと、<InlineMath math="y \neq 0" /> で <InlineMath math="f(y^2, y) = \frac{y^4}{2y^4} = \frac{1}{2}" /> である。経路によって極限が異なるので、Proposition 4.1-1 より極限は存在しない（§4.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p>
-                        次の関数の偏導関数 <InlineMath math="\frac{\partial f}{\partial x}" /> と <InlineMath math="\frac{\partial f}{\partial y}" /> を求めよ。
-                    </p>
-                    <BlockMath math="f(x, y) = x^3 y^2 + e^{xy}" />
+                    <p><InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^2y^2}{x^2 + y^2} = 0" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="x" /> で偏微分するときは <InlineMath math="y" /> を定数とみなし、<InlineMath math="y" /> で偏微分するときは <InlineMath math="x" /> を定数とみなして計算する。
-                        </p>
-                        <p className="mt-2">
-                            <strong><InlineMath math="x" /> に関する偏導関数：</strong>
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial x} = 3x^2 \cdot y^2 + e^{xy} \cdot \frac{\partial}{\partial x}(xy) = 3x^2 y^2 + y e^{xy}" />
-                        <p className="mt-2">
-                            <strong><InlineMath math="y" /> に関する偏導関数：</strong>
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial y} = x^3 \cdot 2y + e^{xy} \cdot \frac{\partial}{\partial y}(xy) = 2x^3 y + x e^{xy}" />
+                        <p><InlineMath math="(x, y) \neq (0, 0)" /> のとき、<InlineMath math="\frac{x^2}{x^2 + y^2} \leq 1" /> なので</p>
+                        <BlockMath math="\left|\frac{x^2y^2}{x^2 + y^2}\right| \leq y^2 \leq x^2 + y^2" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \sqrt{\varepsilon}" /> とおくと、<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば値の絶対値は <InlineMath math="\delta^2 = \varepsilon" /> より小さい（Definition 4.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={6}>
-                    <p>
-                        関数 <InlineMath math="f(x,y) = x^2 + 3xy - y^2" /> について、点 <InlineMath math="(1, 2)" /> における勾配ベクトル <InlineMath math="\nabla f(1, 2)" /> を求めよ。<br />
-                        また、その結果を用いて、単位ベクトル <InlineMath math="\boldsymbol{u} = \left(\frac{3}{5}, \frac{4}{5}\right)" /> の方向への方向微分 <InlineMath math="D_{\boldsymbol{u}} f(1, 2)" /> を計算せよ。
-                    </p>
+                    <p><InlineMath math="f(x, y) = x^2 + 3xy" /> の点 <InlineMath math="(1, 1)" /> における、単位ベクトル <InlineMath math="\boldsymbol{u} = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)" /> 方向の方向微分を、定義に従って計算せよ。また、勾配との内積と一致することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず、偏導関数を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial x} = 2x + 3y" />
-                        <BlockMath math="\frac{\partial f}{\partial y} = 3x - 2y" />
-                        <p>
-                            点 <InlineMath math="(1, 2)" /> の値を代入する。
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial x}(1, 2) = 2(1) + 3(2) = 8" />
-                        <BlockMath math="\frac{\partial f}{\partial y}(1, 2) = 3(1) - 2(2) = -1" />
-                        <p>
-                            したがって、勾配ベクトルは
-                        </p>
-                        <BlockMath math="\nabla f(1, 2) = (8, -1)" />
-                        <p>
-                            である。（<InlineMath math="f" /> は多項式であり全微分可能なので）方向微分は勾配ベクトルと方向ベクトルの内積で計算できる。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            D_{\boldsymbol{u}} f(1, 2) &= \nabla f(1, 2) \cdot \boldsymbol{u} \\
-                            &= (8, -1) \cdot \left(\frac{3}{5}, \frac{4}{5}\right) \\
-                            &= 8\left(\frac{3}{5}\right) + (-1)\left(\frac{4}{5}\right) \\
-                            &= \frac{24}{5} - \frac{4}{5} = \frac{20}{5} = 4
-                        \end{aligned}
-                        " />
-                        <p>
-                            よって、方向微分は <InlineMath math="4" /> である。
-                        </p>
+                        <p><InlineMath math="s = \frac{t}{\sqrt{2}}" /> とおくと、<InlineMath math="f(1 + s, 1 + s) = (1 + s)^2 + 3(1 + s)^2 = 4(1 + s)^2" /> である。よって</p>
+                        <BlockMath math="\frac{f(1 + s, 1 + s) - f(1, 1)}{t} = \frac{4(2s + s^2)}{t} = \frac{4}{\sqrt{2}}(2 + s) \to \frac{8}{\sqrt{2}} = 4\sqrt{2}" />
+                        <p className="mt-2">である（Definition 4.2-2）。</p>
+                        <p className="mt-2"><InlineMath math="\nabla f = (2x + 3y, 3x)" /> より <InlineMath math="\nabla f(1, 1) = (5, 3)" /> であり、<InlineMath math="\nabla f \cdot \boldsymbol{u} = \frac{5 + 3}{\sqrt{2}} = 4\sqrt{2}" /> となって一致する（Proposition 4.3-1、Example 4.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>
-                        関数 <InlineMath math="f(x,y) = \sin(xy)" /> が平面上の任意の点 <InlineMath math="(a,b)" /> で全微分可能であることを、Theorem 4.4-1 を用いて説明せよ。
-                    </p>
+                    <p><InlineMath math="f(x, y) = x^2 + 2y^2" /> について、点 <InlineMath math="(1, 1)" /> で <InlineMath math="f" /> が最も速く増加する方向の単位ベクトルと、その方向の方向微分の値を求めよ。また、方向微分が <InlineMath math="0" /> となる方向を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 4.4-1 によれば、関数が <InlineMath math="C^1" /> 級（偏導関数が存在し、それらが連続）であれば全微分可能である。
-                        </p>
-                        <p>
-                            <InlineMath math="f(x,y) = \sin(xy)" /> の偏導関数を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial x} = y \cos(xy)" />
-                        <BlockMath math="\frac{\partial f}{\partial y} = x \cos(xy)" />
-                        <p>
-                            これらの偏導関数 <InlineMath math="y \cos(xy)" /> と <InlineMath math="x \cos(xy)" /> は、多項式と三角関数の合成および積で表されているため、平面上のすべての点で連続である。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="f(x,y)" /> は <InlineMath math="C^1" /> 級関数であり、Theorem 4.4-1 より任意の点 <InlineMath math="(a,b)" /> で全微分可能である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\nabla f = (2x, 4y)" /> より <InlineMath math="\nabla f(1, 1) = (2, 4)" /> で、<InlineMath math="|\nabla f| = 2\sqrt{5}" /> である。Theorem 4.4-2 より、最も速く増加する方向は <InlineMath math="\frac{1}{\sqrt{5}}(1, 2)" /> で、その方向微分は <InlineMath math="2\sqrt{5}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u} = 0" /> となるのは、<InlineMath math="\boldsymbol{u}" /> が <InlineMath math="(2, 4)" /> と直交する <InlineMath math="\pm\frac{1}{\sqrt{5}}(2, -1)" /> のときである。これは等高線 <InlineMath math="x^2 + 2y^2 = 3" /> の点 <InlineMath math="(1, 1)" /> での接線方向である（§4.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -163,133 +82,36 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p>
-                        <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法を用いて、次の極限を証明せよ。
-                    </p>
-                    <BlockMath math="\lim_{(x,y) \to (0,0)} \frac{x^3}{x^2 + y^2} = 0" />
-                    <p>
-                        （ヒント：不等式 <InlineMath math="x^2 \leq x^2 + y^2" /> より <InlineMath math="|x| \leq \sqrt{x^2 + y^2}" /> が成り立つことを利用せよ。）
-                    </p>
+                    <p><InlineMath math="\lim_{(x, y) \to (1, 2)} (x^2 + y) = 3" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。
-                        </p>
-                        <p>
-                            <InlineMath math="\delta = \varepsilon" /> とおく。このとき、<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> を満たす任意の <InlineMath math="(x, y)" /> を考える。
-                        </p>
-                        <p>
-                            評価すべき差の絶対値は <InlineMath math="\left| \frac{x^3}{x^2 + y^2} - 0 \right|" /> である。これを変形・評価する。
-                        </p>
-                        <BlockMath math="\left| \frac{x^3}{x^2 + y^2} \right| = \frac{|x|^3}{x^2 + y^2} = |x| \cdot \frac{x^2}{x^2 + y^2}" />
-                        <p>
-                            ここで、<InlineMath math="y^2 \geq 0" /> であるから <InlineMath math="x^2 \leq x^2 + y^2" />、すなわち <InlineMath math="\frac{x^2}{x^2 + y^2} \leq 1" /> が成り立つ。<br />
-                            また、<InlineMath math="|x| = \sqrt{x^2} \leq \sqrt{x^2 + y^2}" /> である。
-                        </p>
-                        <p>
-                            これらを用いると、
-                        </p>
-                        <BlockMath math="|x| \cdot \frac{x^2}{x^2 + y^2} \leq |x| \cdot 1 \leq \sqrt{x^2 + y^2}" />
-                        <p>
-                            仮定より <InlineMath math="\sqrt{x^2 + y^2} < \delta" /> であり、<InlineMath math="\delta = \varepsilon" /> と選んだため、
-                        </p>
-                        <BlockMath math="\left| \frac{x^3}{x^2 + y^2} - 0 \right| \leq \sqrt{x^2 + y^2} < \delta = \varepsilon" />
-                        <p>
-                            が成り立つ。
-                        </p>
-                        <p>
-                            よって、定義より <InlineMath math="\lim_{(x,y) \to (0,0)} \frac{x^3}{x^2 + y^2} = 0" /> が示された。
-                        </p>
+                        <p><InlineMath math="r = \sqrt{(x - 1)^2 + (y - 2)^2}" /> とおくと、<InlineMath math="|x - 1| \leq r" />、<InlineMath math="|y - 2| \leq r" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="\delta = \min\left\{1, \frac{\varepsilon}{4}\right\}" /> とおく。<InlineMath math="0 < r < \delta" /> ならば <InlineMath math="|x - 1| < 1" /> より <InlineMath math="0 < x < 2" /> なので <InlineMath math="|x + 1| < 3" /> である。よって</p>
+                        <BlockMath math="|x^2 + y - 3| = |(x - 1)(x + 1) + (y - 2)| \leq 3|x - 1| + |y - 2| \leq 4r < 4\delta \leq \varepsilon" />
+                        <p className="mt-2">である（Definition 4.1-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={9}>
-                    <p>
-                        次の関数について、原点 <InlineMath math="(0,0)" /> で偏微分可能であるかを調べ、可能ならばその値を求めよ。<br />
-                        また、原点で全微分可能であるか調べ、その理由を述べよ。
-                    </p>
-                    <BlockMath math="f(x, y) = \begin{cases} \dfrac{xy^2}{x^2 + y^2} & (x, y) \neq (0, 0) \\ 0 & (x, y) = (0, 0) \end{cases}" />
+                    <p><InlineMath math="f(x, y) = \frac{x^3 - y^3}{x^2 + y^2}" />（<InlineMath math="(x, y) \neq (0, 0)" />）、<InlineMath math="f(0, 0) = 0" /> とする。<InlineMath math="f" /> は原点で連続であり、<InlineMath math="f_x(0, 0) = 1" />、<InlineMath math="f_y(0, 0) = -1" /> であるが、原点で全微分可能でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>偏微分可能性について：</strong>
-                        </p>
-                        <p>
-                            定義に従って原点での偏微分係数を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial f}{\partial x}(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0" />
-                        <BlockMath math="\frac{\partial f}{\partial y}(0, 0) = \lim_{h \to 0} \frac{f(0, h) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0 - 0}{h} = 0" />
-                        <p>
-                            極限が存在するため、原点で<strong>偏微分可能</strong>であり、偏微分係数はともに <InlineMath math="0" /> である。
-                        </p>
-                        <p className="mt-4">
-                            <strong>全微分可能性について：</strong>
-                        </p>
-                        <p>
-                            もし全微分可能であれば、<InlineMath math="A = \frac{\partial f}{\partial x}(0,0) = 0" />、<InlineMath math="B = \frac{\partial f}{\partial y}(0,0) = 0" /> となるはずである。
-                            全微分可能性の定義式において誤差項 <InlineMath math="\varepsilon(h, k)" /> は次のように表される。
-                        </p>
-                        <BlockMath math="\varepsilon(h, k) = f(h, k) - f(0, 0) - A h - B k = \frac{h k^2}{h^2 + k^2}" />
-                        <p>
-                            全微分可能であるためには、次の極限が <InlineMath math="0" /> になる必要がある。
-                        </p>
-                        <BlockMath math="\lim_{(h,k) \to (0,0)} \frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} = \lim_{(h,k) \to (0,0)} \frac{h k^2}{(h^2 + k^2)\sqrt{h^2 + k^2}}" />
-                        <p>
-                            ここで、経路として直線 <InlineMath math="h = k" /> に沿って原点に近づけてみる。
-                        </p>
-                        <BlockMath math="\frac{k \cdot k^2}{(k^2 + k^2)\sqrt{k^2 + k^2}} = \frac{k^3}{2k^2 \cdot \sqrt{2}|k|} = \frac{k}{2\sqrt{2}|k|}" />
-                        <p>
-                            <InlineMath math="k \to 0+" /> のとき極限は <InlineMath math="\frac{1}{2\sqrt{2}}" /> となり、<InlineMath math="0" /> にならない。<br />
-                            したがって条件を満たさず、この関数は原点で<strong>全微分可能ではない</strong>。
-                        </p>
+                        <p>連続性：<InlineMath math="|x^3| \leq |x|(x^2 + y^2)" />、<InlineMath math="|y^3| \leq |y|(x^2 + y^2)" /> なので <InlineMath math="|f(x, y)| \leq |x| + |y| \leq 2\sqrt{x^2 + y^2}" /> であり、<InlineMath math="\delta = \frac{\varepsilon}{2}" /> とすれば定義（Definition 4.1-2）をみたす。</p>
+                        <p className="mt-2">偏導関数：<InlineMath math="f(h, 0) = h" />、<InlineMath math="f(0, h) = -h" /> なので、<InlineMath math="f_x(0, 0) = 1" />、<InlineMath math="f_y(0, 0) = -1" /> である（Definition 4.2-1）。</p>
+                        <p className="mt-2">全微分可能でないこと：全微分可能なら <InlineMath math="A = 1" />、<InlineMath math="B = -1" /> でなければならない（Proposition 4.3-1）。このとき</p>
+                        <BlockMath math="\varepsilon(h, k) = f(h, k) - h + k = \frac{h^3 - k^3 - (h - k)(h^2 + k^2)}{h^2 + k^2} = \frac{hk(h - k)}{h^2 + k^2}" />
+                        <p className="mt-2">である。<InlineMath math="k = -h" />（<InlineMath math="h > 0" />）とすると <InlineMath math="\varepsilon(h, -h) = \frac{-2h^3}{2h^2} = -h" />、<InlineMath math="\sqrt{h^2 + k^2} = \sqrt{2}h" /> なので、比は <InlineMath math="-\frac{1}{\sqrt{2}}" /> であり <InlineMath math="0" /> に収束しない。Definition 4.3-1 をみたさないので、全微分可能でない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={10}>
-                    <p>
-                        2変数関数 <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> で全微分可能であるとき、<InlineMath math="f" /> が <InlineMath math="(a, b)" /> で連続であることを証明せよ（Proposition 4.3-1 の (1)）。
-                    </p>
+                    <p><InlineMath math="f(x, y) = \sqrt{|xy|}" /> は原点で偏微分可能であるが、全微分可能でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f" /> が点 <InlineMath math="(a, b)" /> で全微分可能であるという仮定から、定数 <InlineMath math="A, B" /> が存在して
-                        </p>
-                        <BlockMath math="f(a + h, b + k) = f(a, b) + Ah + Bk + \varepsilon(h, k)" />
-                        <p>
-                            と書ける。ここで <InlineMath math="\varepsilon(h, k)" /> は、<InlineMath math="(h, k) \to (0, 0)" /> のとき
-                        </p>
-                        <BlockMath math="\lim_{(h,k) \to (0,0)} \frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} = 0" />
-                        <p>
-                            を満たす。
-                        </p>
-                        <p>
-                            連続性を示すには、<InlineMath math="\lim_{(h,k) \to (0,0)} f(a + h, b + k) = f(a, b)" /> を示せばよい。
-                            すなわち、<InlineMath math="\lim_{(h,k) \to (0,0)} |f(a + h, b + k) - f(a, b)| = 0" /> を示す。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            |f(a + h, b + k) - f(a, b)| &= |Ah + Bk + \varepsilon(h, k)| \\
-                            &\leq |A||h| + |B||k| + |\varepsilon(h, k)|
-                        \end{aligned}
-                        " />
-                        <p>
-                            ここで、<InlineMath math="|h| \leq \sqrt{h^2 + k^2}" /> および <InlineMath math="|k| \leq \sqrt{h^2 + k^2}" /> であるから、
-                        </p>
-                        <BlockMath math="|A||h| + |B||k| \leq (|A| + |B|)\sqrt{h^2 + k^2}" />
-                        <p>
-                            となり、<InlineMath math="(h, k) \to (0, 0)" /> のときこれは <InlineMath math="0" /> に収束する。
-                        </p>
-                        <p>
-                            また、誤差項については
-                        </p>
-                        <BlockMath math="|\varepsilon(h, k)| = \frac{|\varepsilon(h, k)|}{\sqrt{h^2 + k^2}} \cdot \sqrt{h^2 + k^2}" />
-                        <p>
-                            と変形でき、全微分可能性の条件より第1因子は <InlineMath math="0" /> に収束し、第2因子も <InlineMath math="0" /> に収束するため、<InlineMath math="|\varepsilon(h, k)| \to 0" /> である。
-                        </p>
-                        <p>
-                            以上より、
-                        </p>
-                        <BlockMath math="\lim_{(h,k) \to (0,0)} |f(a + h, b + k) - f(a, b)| = 0" />
-                        <p>
-                            が成り立ち、<InlineMath math="f" /> は <InlineMath math="(a, b)" /> で連続であることが示された。
-                        </p>
+                        <p>偏導関数：<InlineMath math="f(h, 0) = 0" />、<InlineMath math="f(0, h) = 0" /> なので、<InlineMath math="f_x(0, 0) = f_y(0, 0) = 0" /> である（Definition 4.2-1）。</p>
+                        <p className="mt-2">全微分可能でないこと：全微分可能なら <InlineMath math="A = B = 0" /> であり（Proposition 4.3-1）、<InlineMath math="\varepsilon(h, k) = \sqrt{|hk|}" /> について <InlineMath math="\frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} \to 0" /> でなければならない。しかし <InlineMath math="k = h \neq 0" /> とすると</p>
+                        <BlockMath math="\frac{\sqrt{h^2}}{\sqrt{2h^2}} = \frac{1}{\sqrt{2}}" />
+                        <p className="mt-2">であり、<InlineMath math="0" /> に収束しない。よって全微分可能でない（Definition 4.3-1）。</p>
+                        <p className="mt-2">この <InlineMath math="f" /> は原点で連続であり（<InlineMath math="\sqrt{|xy|} \leq \sqrt{x^2 + y^2}" />）、偏微分可能かつ連続でも全微分可能とは限らないことを示している（Example 4.3-4）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

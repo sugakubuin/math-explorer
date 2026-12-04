@@ -13,6 +13,10 @@ export default function SetOperations() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本的な集合演算</h2>
 
+            <p>
+                2つの集合から新しい集合を作る方法として、まず和集合・共通部分・差集合・補集合の4つを導入します。これらは数学のあらゆる場面で使われる基本的な道具です。
+            </p>
+
             <ContentBox type="definition" title="Definition 1.2-1 (基本的な集合演算)">
                 <p>
                     2つの集合 <InlineMath math="A, B" /> について、以下の演算により作られる新しい集合を定義する。
@@ -42,6 +46,16 @@ export default function SetOperations() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.2-1 (有限集合の演算)">
+                <p>全体集合を <InlineMath math="U = \{1, 2, 3, 4, 5, 6\}" /> とし、<InlineMath math="A = \{1, 2, 3, 4\}" />、<InlineMath math="B = \{3, 4, 5\}" /> とする。このとき次が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="A \cup B = \{1, 2, 3, 4, 5\}" />、<InlineMath math="A \cap B = \{3, 4\}" /></p>
+                <p className="mt-2"><InlineMath math="A \setminus B = \{1, 2\}" />、<InlineMath math="B \setminus A = \{5\}" />、<InlineMath math="A^c = \{5, 6\}" /></p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.2-2 (区間の演算)">
+                <p><InlineMath math="\mathbb{R}" /> を全体集合とし、<InlineMath math="A = [0, 2]" />、<InlineMath math="B = (1, 3]" /> とする。このとき、<InlineMath math="A \cup B = [0, 3]" />、<InlineMath math="A \cap B = (1, 2]" />、<InlineMath math="A \setminus B = [0, 1]" /> であり、<InlineMath math="A^c = (-\infty, 0) \cup (2, \infty)" /> である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">集合演算の基本性質</h2>
@@ -50,7 +64,7 @@ export default function SetOperations() {
                 和集合 <InlineMath math="\cup" /> と共通部分 <InlineMath math="\cap" /> は、数の足し算や掛け算とよく似た法則（可換律、結合律、分配律）を満たすと同時に、集合特有の「吸収律」も満たします。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 1.2-1 (集合演算の代数的性質)">
+            <ContentBox type="proposition" title="Proposition 1.2-1 (集合演算の代数的性質)">
                 <p>
                     任意の集合 <InlineMath math="A, B, C" /> に対して、以下が成り立つ。
                 </p>
@@ -78,22 +92,27 @@ export default function SetOperations() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (結合律および分配律の代表例)">
-                <p>
-                    これらの性質は、すべて論理学における対応する法則から直接導かれる。ここでは代表として「分配律 <InlineMath math="A \cap (B \cup C) = (A \cap B) \cup (A \cap C)" />」のみを証明する（他も同様に示される）。
-                </p>
-                <p className="mt-4">
-                    <InlineMath math="x \in A \cap (B \cup C)" /> とすると、定義より「<InlineMath math="x \in A" /> かつ <InlineMath math="x \in B \cup C" />」である。<br />
-                    これは論理的に「<InlineMath math="x \in A" /> かつ（<InlineMath math="x \in B" /> または <InlineMath math="x \in C" />）」と同値である。<br />
-                    論理演算の分配法則より、これは「（<InlineMath math="x \in A" /> かつ <InlineMath math="x \in B" />）または（<InlineMath math="x \in A" /> かつ <InlineMath math="x \in C" />）」と同値となる。<br />
-                    よって <InlineMath math="x \in (A \cap B)" /> または <InlineMath math="x \in (A \cap C)" /> が成り立ち、和集合の定義から <InlineMath math="x \in (A \cap B) \cup (A \cap C)" /> となる。
-                </p>
-                <p className="mt-4">
-                    この一連の同値変形により、左辺の集合と右辺の集合が全く同じ元を持つことが示されたため、<InlineMath math="A \cap (B \cup C) = (A \cap B) \cup (A \cap C)" /> が成り立つ。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>各等式は、元の所属を表す命題の「または」「かつ」に関する法則から従う。いずれも、両辺が同じ元をもつことを同値変形で示す。</p>
+                <p className="mt-2">分配律 <InlineMath math="A \cap (B \cup C) = (A \cap B) \cup (A \cap C)" />：<InlineMath math="x \in A \cap (B \cup C)" /> は「<InlineMath math="x \in A" /> かつ（<InlineMath math="x \in B" /> または <InlineMath math="x \in C" />）」と同値である。論理の分配法則により、これは「（<InlineMath math="x \in A" /> かつ <InlineMath math="x \in B" />）または（<InlineMath math="x \in A" /> かつ <InlineMath math="x \in C" />）」、すなわち <InlineMath math="x \in (A \cap B) \cup (A \cap C)" /> と同値である。</p>
+                <p className="mt-2">もう一方の分配律 <InlineMath math="A \cup (B \cap C) = (A \cup B) \cap (A \cup C)" />：<InlineMath math="x \in A \cup (B \cap C)" /> は「<InlineMath math="x \in A" /> または（<InlineMath math="x \in B" /> かつ <InlineMath math="x \in C" />）」と同値であり、これは「（<InlineMath math="x \in A" /> または <InlineMath math="x \in B" />）かつ（<InlineMath math="x \in A" /> または <InlineMath math="x \in C" />）」と同値である。</p>
+                <p className="mt-2">吸収律 <InlineMath math="A \cup (A \cap B) = A" />：<InlineMath math="x \in A \cup (A \cap B)" /> は「<InlineMath math="x \in A" /> または（<InlineMath math="x \in A" /> かつ <InlineMath math="x \in B" />）」と同値であり、これは <InlineMath math="x \in A" /> と同値である。<InlineMath math="A \cap (A \cup B) = A" /> も、「<InlineMath math="x \in A" /> かつ（<InlineMath math="x \in A" /> または <InlineMath math="x \in B" />）」が <InlineMath math="x \in A" /> と同値であることから従う。</p>
+                <p className="mt-2">可換律・結合律は、「または」「かつ」がそれぞれ可換・結合的であることから同様に従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                代数的な性質は、具体的な集合で計算してみると実感が湧きます。分配律を例に確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-3 (分配律の数値確認)">
+                <p><InlineMath math="A = \{1, 2\}" />、<InlineMath math="B = \{2, 3\}" />、<InlineMath math="C = \{3, 4\}" /> とする。</p>
+                <BlockMath math="A \cap (B \cup C) = \{1, 2\} \cap \{2, 3, 4\} = \{2\}" />
+                <p className="mt-2">であり、</p>
+                <BlockMath math="(A \cap B) \cup (A \cap C) = \{2\} \cup \emptyset = \{2\}" />
+                <p className="mt-2">であるから、両辺は一致する。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -117,25 +136,29 @@ export default function SetOperations() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    最初の等式のみ証明する。集合の相等を示す定石通り、互いの包含関係（<InlineMath math="\subset" /> と <InlineMath math="\supset" />）を示す。<br />
-                    任意の元 <InlineMath math="x \in U" /> について考える。
-                </p>
-                <p className="mt-4">
-                    <strong>1. <InlineMath math="(A \cup B)^c \subset A^c \cap B^c" /> の証明</strong><br />
-                    <InlineMath math="x \in (A \cup B)^c" /> とすると、補集合の定義より <InlineMath math="x \notin A \cup B" /> である。<br />
-                    和集合の定義より「<InlineMath math="x \in A" /> または <InlineMath math="x \in B" />」の否定となるため、「<InlineMath math="x \notin A" /> かつ <InlineMath math="x \notin B" />」である。<br />
-                    これは <InlineMath math="x \in A^c" /> かつ <InlineMath math="x \in B^c" /> を意味するので、積集合の定義から <InlineMath math="x \in (A^c \cap B^c)" />。
-                </p>
-                <p className="mt-4">
-                    <strong>2. <InlineMath math="(A \cup B)^c \supset A^c \cap B^c" /> の証明</strong><br />
-                    <InlineMath math="x \in (A^c \cap B^c)" /> とすると、<InlineMath math="x \in A^c" /> かつ <InlineMath math="x \in B^c" /> である。<br />
-                    すなわち <InlineMath math="x \notin A" /> かつ <InlineMath math="x \notin B" /> である。これは「<InlineMath math="x \in A" /> と <InlineMath math="x \in B" /> のどちらも成立しない」ということなので、和集合には属さない。<br />
-                    よって <InlineMath math="x \notin (A \cup B)" /> であり、<InlineMath math="x \in (A \cup B)^c" /> となる。
-                </p>
+                <p>(1) <InlineMath math="(A \cup B)^c = A^c \cap B^c" /> を示す。集合の相等を示す定石どおり、互いの包含関係を示す。</p>
+                <p className="mt-2"><InlineMath math="(A \cup B)^c \subset A^c \cap B^c" />：<InlineMath math="x \in (A \cup B)^c" /> とすると、補集合の定義より <InlineMath math="x \notin A \cup B" /> である。和集合の定義より、これは「<InlineMath math="x \in A" /> または <InlineMath math="x \in B" />」の否定であるから、「<InlineMath math="x \notin A" /> かつ <InlineMath math="x \notin B" />」が成り立つ。すなわち <InlineMath math="x \in A^c" /> かつ <InlineMath math="x \in B^c" /> であり、<InlineMath math="x \in A^c \cap B^c" /> である。</p>
+                <p className="mt-2"><InlineMath math="(A \cup B)^c \supset A^c \cap B^c" />：<InlineMath math="x \in A^c \cap B^c" /> とすると、<InlineMath math="x \notin A" /> かつ <InlineMath math="x \notin B" /> である。これは「<InlineMath math="x \in A" /> または <InlineMath math="x \in B" />」の否定であるから <InlineMath math="x \notin A \cup B" /> であり、<InlineMath math="x \in (A \cup B)^c" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="(A \cap B)^c = A^c \cup B^c" /> を示す。</p>
+                <p className="mt-2">(1) を <InlineMath math="A^c, B^c" /> に適用すると</p>
+                <BlockMath math="(A^c \cup B^c)^c = (A^c)^c \cap (B^c)^c = A \cap B" />
+                <p className="mt-2">である。両辺の補集合をとると <InlineMath math="A^c \cup B^c = (A \cap B)^c" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                ド・モルガンの法則は、補集合をとると和集合と共通部分が入れ替わることを述べています。具体的な集合で両辺を計算し、確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-4 (ド・モルガンの法則の確認)">
+                <p><InlineMath math="U = \{1, 2, 3, 4, 5, 6\}" />、<InlineMath math="A = \{1, 2, 3\}" />、<InlineMath math="B = \{3, 4\}" /> とする。<InlineMath math="(A \cup B)^c = \{1, 2, 3, 4\}^c = \{5, 6\}" /> であり、</p>
+                <BlockMath math="A^c \cap B^c = \{4, 5, 6\} \cap \{1, 2, 5, 6\} = \{5, 6\}" />
+                <p className="mt-2">であるから一致する。</p>
+                <p className="mt-2">また <InlineMath math="(A \cap B)^c = \{3\}^c = \{1, 2, 4, 5, 6\}" /> であり、</p>
+                <BlockMath math="A^c \cup B^c = \{4, 5, 6\} \cup \{1, 2, 5, 6\} = \{1, 2, 4, 5, 6\}" />
+                <p className="mt-2">であるから一致する。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -162,7 +185,16 @@ export default function SetOperations() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="theorem" title="Proposition 1.2-2 (一般化されたド・モルガンの法則)">
+            <ContentBox type="example" title="Example 1.2-5 (区間の族の和と共通部分)">
+                <p>自然数 <InlineMath math="n \ge 1" /> に対して <InlineMath math="A_n = [0, 1/n]" /> とする。<InlineMath math="\bigcup_{n \ge 1} A_n = [0, 1]" /> であり、<InlineMath math="\bigcap_{n \ge 1} A_n = \{0\}" /> である。実際、<InlineMath math="0" /> はすべての <InlineMath math="A_n" /> に属し、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n < x" /> となる <InlineMath math="n" /> があるので <InlineMath math="x \notin A_n" /> である。</p>
+                <p className="mt-2"><InlineMath math="B_n = (0, 1/n)" /> とすると、<InlineMath math="\bigcup_{n \ge 1} B_n = (0, 1)" /> であり、<InlineMath math="\bigcap_{n \ge 1} B_n = \emptyset" /> である。実際、<InlineMath math="x \le 0" /> ならば <InlineMath math="x \notin B_1" /> であり、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n \le x" /> となる <InlineMath math="n" /> に対して <InlineMath math="x \notin B_n" /> である。</p>
+            </ContentBox>
+
+            <p>
+                有限個の集合だけでなく、添字族に対してもド・モルガンの法則が成り立ちます。この一般化は、2-5 位相空間論で開集合と閉集合の関係を調べる際にも繰り返し使われます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.2-2 (一般化されたド・モルガンの法則)">
                 <p>
                     任意の添字集合 <InlineMath math="\Gamma" /> について、次が成立する。
                 </p>
@@ -171,15 +203,14 @@ export default function SetOperations() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    最初の等式 <InlineMath math="\left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c = \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" /> について証明する。
-                </p>
-                <p className="mt-4">
-                    <InlineMath math="x \in \left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c" /> とすると、定義より <InlineMath math="x \notin \bigcup_{\gamma \in \Gamma} A_\gamma" /> である。<br />
+                <p>最初の等式</p>
+                <BlockMath math="\left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c = \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" />
+                <p className="mt-2">について証明する。</p>
+                <BlockMath math="x \in \left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c" />
+                <p className="mt-4">とすると、定義より <InlineMath math="x \notin \bigcup_{\gamma \in \Gamma} A_\gamma" /> である。<br />
                     和集合に属さないということは、「<InlineMath math="\exists \gamma \in \Gamma, x \in A_\gamma" />」という命題の否定であるから、「論理記号の否定規則」により「<InlineMath math="\forall \gamma \in \Gamma, x \notin A_\gamma" />」となる。<br />
                     これは、すべての <InlineMath math="\gamma \in \Gamma" /> に対して <InlineMath math="x \in (A_\gamma)^c" /> であることを意味する。<br />
-                    したがって、共通部分の定義により <InlineMath math="x \in \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" /> が導かれる。
-                </p>
+                    したがって、共通部分の定義により <InlineMath math="x \in \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" /> が導かれる。</p>
                 <p className="mt-4">
                     以上の各ステップは逆方向にも完全に辿れる（同値変形である）ため、両辺の集合は等しい。もう1つの等式も同様の手順で示される。無限や非可算の族であっても完全に成立する強力な法則である。
                 </p>
@@ -187,6 +218,21 @@ export default function SetOperations() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                区間の族を使って、この法則が実際に何を述べているのかを具体的に見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-6 (一般化されたド・モルガンの法則の確認)">
+                <p><InlineMath math="\mathbb{R}" /> を全体集合とし、<InlineMath math="A_n = (-n, n)" /> (<InlineMath math="n \ge 1" />) とする。<InlineMath math="A_n^c = (-\infty, -n] \cup [n, \infty)" /> である。</p>
+                <p className="mt-2"><InlineMath math="\bigcup A_n = \mathbb{R}" /> であるから <InlineMath math="\left(\bigcup A_n\right)^c = \emptyset" /> であり、<InlineMath math="\bigcap A_n^c = \emptyset" /> と一致する。また <InlineMath math="\bigcap A_n = (-1, 1)" /> であるから</p>
+                <BlockMath math="\left(\bigcap A_n\right)^c = (-\infty, -1] \cup [1, \infty)" />
+                <p className="mt-2">であり、これは <InlineMath math="\bigcup A_n^c" /> と一致する。</p>
+            </ContentBox>
+
+            <p>
+                集合演算の等式は、論理演算の等式と同じ形をしています。この対応を、次の備考で整理します。
+            </p>
 
             <ContentBox type="remark" title="集合演算と論理演算の対応関係">
                 <p>

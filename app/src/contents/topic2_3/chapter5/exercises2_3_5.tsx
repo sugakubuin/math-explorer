@@ -8,47 +8,26 @@ export default function Exercises2_3_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>
-                        関数 <InlineMath math="f(x)" /> が区間 <InlineMath math="I" /> 上で<strong>一様連続</strong>であることの定義を述べよ。また、各点連続の定義との論理的な違いを簡潔に説明せよ。
-                    </p>
+                    <p>区間 <InlineMath math="I" /> 上の関数 <InlineMath math="f" /> が一様連続であることの定義を述べよ。また、各点での連続性の定義との違いを、量化子の順序に注目して説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 5.1-1 より、任意の <InlineMath math="\varepsilon > 0" /> に対し、ある <InlineMath math="\delta > 0" /> が存在して、区間内の<strong>任意の</strong>2点 <InlineMath math="x, y" /> について、
-                        </p>
-                        <BlockMath math="|x - y| < \delta \implies |f(x) - f(y)| < \varepsilon" />
-                        <p className="mt-2">
-                            が成り立つことである。
-                        </p>
-                        <p className="mt-2">
-                            各点連続との違いは、<InlineMath math="\delta" /> の選び方にある。
-                            各点連続では <InlineMath math="\delta" /> が各点 <InlineMath math="x" /> に依存してよいが、一様連続では<strong>区間全体で共通の（点に依存しない）</strong> <InlineMath math="\delta" /> を選ぶ必要がある点（§5.1 備考参照）に論理的な強さがある。
-                        </p>
+                        <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="x, y \in I" /> が <InlineMath math="|x - y| < \delta" /> をみたせば <InlineMath math="|f(x) - f(y)| < \varepsilon" /> となるとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上で一様連続であるという（Definition 5.1-1）。</p>
+                        <p className="mt-2">各点での連続性では「任意の点 <InlineMath math="a" /> と任意の <InlineMath math="\varepsilon" /> に対して <InlineMath math="\delta" /> が存在する」ので、<InlineMath math="\delta" /> は <InlineMath math="\varepsilon" /> と点 <InlineMath math="a" /> の両方に依存してよい。一様連続性では <InlineMath math="\delta" /> を選んだ後に点 <InlineMath math="x, y" /> を動かすので、<InlineMath math="\delta" /> は <InlineMath math="\varepsilon" /> だけで決まり、区間内のすべての点で共通にとれる（§5.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>
-                        ハイネ・カントールの定理（Theorem 5.2-1）の主張を述べよ。
-                    </p>
+                    <p>ハイネ・カントールの定理を述べよ。また、区間 <InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = \frac{1}{x}" /> がこの定理の結論をみたさないことから、定理のどの仮定が必要であるとわかるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            関数 <InlineMath math="f" /> が<strong>有界な閉区間</strong> <InlineMath math="[a, b]" /> 上で連続であるならば、<InlineMath math="f" /> はその区間上で一様連続である、という定理である。
-                        </p>
+                        <p>有界閉区間 <InlineMath math="[a, b]" /> 上で連続な関数は、<InlineMath math="[a, b]" /> 上で一様連続である（Theorem 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="\frac{1}{x}" /> は <InlineMath math="(0, 1]" /> 上で連続であるが、一様連続でない（Example 5.1-3）。<InlineMath math="(0, 1]" /> は有界だが閉区間でないので、区間が閉じているという仮定は外せない（Example 5.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>
-                        定数 <InlineMath math="L \ge 0" /> を用いたリプシッツ連続（Definition 5.4-1）の条件式を記せ。
-                    </p>
+                    <p>リプシッツ連続の定義を述べ、リプシッツ連続、一様連続、各点連続の間の包含関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            区間内の任意の2点 <InlineMath math="x, y" /> に対して、
-                        </p>
-                        <BlockMath math="|f(x) - f(y)| \le L |x - y|" />
-                        <p className="mt-2">
-                            が成り立つことである。
-                        </p>
+                        <p>ある定数 <InlineMath math="L \geq 0" /> があって、任意の <InlineMath math="x, y \in I" /> について <InlineMath math="|f(x) - f(y)| \leq L|x - y|" /> となるとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上でリプシッツ連続であるという（Definition 5.4-1）。</p>
+                        <p className="mt-2">リプシッツ連続ならば一様連続であり、一様連続ならば各点で連続である。逆はどちらも一般には成り立たない（Proposition 5.4-1）。たとえば <InlineMath math="\sqrt{x}" /> は <InlineMath math="[0, 1]" /> 上で一様連続だが、リプシッツ連続でない（Example 5.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -57,80 +36,42 @@ export default function Exercises2_3_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>
-                        関数 <InlineMath math="f(x) = 3x + 2" /> が実数全体 <InlineMath math="\mathbb{R}" /> 上で一様連続であることを証明せよ。
-                    </p>
+                    <p>次の関数が指定された区間で一様連続であることを、定義に従って示せ。<InlineMath math="\delta" /> を <InlineMath math="\varepsilon" /> の式で与えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f(x) = 3x + 1" />、区間 <InlineMath math="\mathbb{R}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="g(x) = x^2" />、区間 <InlineMath math="[0, 2]" /></p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> をとる。このとき、<InlineMath math="\delta = \varepsilon/3" /> と選ぶ。
-                        </p>
-                        <p className="mt-2">
-                            任意の <InlineMath math="x, y \in \mathbb{R}" /> に対して、<InlineMath math="|x - y| < \delta" /> のとき、
-                        </p>
-                        <BlockMath math="\begin{aligned} |f(x) - f(y)| &= |(3x + 2) - (3y + 2)| \\ &= |3x - 3y| = 3|x - y| \\ &< 3\delta = 3 \cdot \frac{\varepsilon}{3} = \varepsilon \end{aligned}" />
-                        <p className="mt-2">
-                            が成り立つ。<InlineMath math="\delta" /> の選び方は <InlineMath math="x, y" /> に依存しないため、<InlineMath math="f(x)" /> は一様連続である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="|f(x) - f(y)| = 3|x - y|" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \frac{\varepsilon}{3}" /> とすれば、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f(x) - f(y)| < \varepsilon" /> である（Definition 5.1-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="x, y \in [0, 2]" /> ならば <InlineMath math="|x + y| \leq 4" /> なので、<InlineMath math="|g(x) - g(y)| = |x + y||x - y| \leq 4|x - y|" /> である。<InlineMath math="\delta = \frac{\varepsilon}{4}" /> とすればよい（Example 5.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>
-                        開区間 <InlineMath math="(0, 1)" /> 上の関数 <InlineMath math="f(x) = 1/x" /> が、この区間上で一様連続ではない理由を、傾き（微分の大きさ）の観点から説明せよ。
-                    </p>
+                    <p><InlineMath math="f(x) = x^2" /> は <InlineMath math="\mathbb{R}" /> 上で一様連続でないことを、数列による判定法で示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 5.1-2 の議論と同様に説明する。
-                            関数 <InlineMath math="f(x) = 1/x" /> は、<InlineMath math="x \to +0" /> において、その傾き（微分係数 <InlineMath math="f'(x) = -1/x^2" />）の絶対値が際限なく大きくなる。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            一様連続であるためには、定義域全体で通用する「安全な幅 <InlineMath math="\delta" />」が必要である。
-                            しかし、原点付近では関数値の変動が激しすぎるため、どんなに小さな幅 <InlineMath math="\delta" /> を固定しても、それより小さな変化で関数の値が大きく変動してしまい、共通の <InlineMath math="\delta" /> を取ることができないためである。
-                        </p>
+                        <p><InlineMath math="x_n = n + \frac{1}{n}" />、<InlineMath math="y_n = n" /> とおく。<InlineMath math="|x_n - y_n| = \frac{1}{n} \to 0" /> である。一方</p>
+                        <BlockMath math="|f(x_n) - f(y_n)| = \left(n + \frac{1}{n}\right)^2 - n^2 = 2 + \frac{1}{n^2} \geq 2" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon_0 = 2" /> として Proposition 5.1-1 の条件がみたされるので、<InlineMath math="f" /> は <InlineMath math="\mathbb{R}" /> 上で一様連続でない（Example 5.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>
-                        リプシッツ連続な関数は一様連続であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="f(x) = \sin\frac{1}{x}" /> は区間 <InlineMath math="(0, 1)" /> 上で一様連続でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 5.4-1 (Step 1) の証明を再現する。
-                        </p>
-                        <p className="mt-2">
-                            <InlineMath math="f" /> をリプシッツ定数 <InlineMath math="L" /> を持つリプシッツ連続な関数とする。
-                            <InlineMath math="L=0" /> なら定数関数なので明らか。<InlineMath math="L > 0" /> の場合を考える。
-                        </p>
-                        <p className="mt-2">
-                            任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="\delta = \varepsilon/L" /> とおくと、
-                            <BlockMath math="\begin{aligned} |x - y| < \delta \implies |f(x) - f(y)| &\le L|x - y| \\ &< L\delta = L \cdot \frac{\varepsilon}{L} = \varepsilon \end{aligned}" />
-                            が成り立つ。
-                            この <InlineMath math="\delta" /> は点に依存しないため、<InlineMath math="f" /> は一様連続である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="x_n = \frac{1}{2n\pi + \frac{\pi}{2}}" />、<InlineMath math="y_n = \frac{1}{2n\pi}" /> とおくと、どちらも <InlineMath math="(0, 1)" /> に属し、<InlineMath math="f(x_n) = 1" />、<InlineMath math="f(y_n) = 0" /> である。</p>
+                        <BlockMath math="|x_n - y_n| = \frac{\frac{\pi}{2}}{2n\pi\left(2n\pi + \frac{\pi}{2}\right)} < \frac{1}{8\pi n^2} \to 0" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon_0 = 1" /> として Proposition 5.1-1 の条件がみたされるので、一様連続でない（Example 5.1-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>
-                        すべての点において <InlineMath math="|f'(x)| \le L" /> （導関数が有界）な微分可能関数は、リプシッツ定数 <InlineMath math="L" /> を持つリプシッツ連続であることを説明せよ。
-                    </p>
+                    <p>次の関数がリプシッツ連続であることを示し、リプシッツ定数を一つ与えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f(x) = \sin x" />、区間 <InlineMath math="\mathbb{R}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="g(x) = x^2" />、区間 <InlineMath math="[-1, 3]" /></p>
                     <ExerciseSolution>
-                        <p>
-                            平均値の定理（Chapter 6 で詳しく扱う内容の先取り）を用いて説明する。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            任意の2点 <InlineMath math="x, y" /> に対して、平均値の定理より
-                            <BlockMath math="\frac{f(x) - f(y)}{x - y} = f'(c)" />
-                            を満たす点 <InlineMath math="c" /> が <InlineMath math="x, y" /> の間に存在する。
-                        </p>
-                        <p className="mt-2">
-                            導関数が有界（<InlineMath math="|f'(c)| \le L" />）という仮定より、
-                            <BlockMath math="\left| \frac{f(x) - f(y)}{x - y} \right| \le L \implies |f(x) - f(y)| \le L |x - y|" />
-                            が成り立つ。これはリプシッツ連続の定義式の形そのものである。
-                        </p>
+                        <p>(1) 和積の公式と、すべての実数 <InlineMath math="t" /> について <InlineMath math="|\sin t| \leq |t|" />、<InlineMath math="|\cos t| \leq 1" /> であることを用いると</p>
+                        <BlockMath math="|\sin x - \sin y| = 2\left|\cos\frac{x + y}{2}\right|\left|\sin\frac{x - y}{2}\right| \leq 2 \cdot \frac{|x - y|}{2} = |x - y|" />
+                        <p className="mt-2">である。よって <InlineMath math="L = 1" /> のリプシッツ連続である（Definition 5.4-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="x, y \in [-1, 3]" /> ならば <InlineMath math="|x + y| \leq 6" /> なので、<InlineMath math="|g(x) - g(y)| = |x + y||x - y| \leq 6|x - y|" /> である。<InlineMath math="L = 6" /> のリプシッツ連続である（Example 5.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -139,66 +80,35 @@ export default function Exercises2_3_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p>
-                        関数 <InlineMath math="f, g" /> が区間 <InlineMath math="I" /> 上で一様連続であるならば、それらの和 <InlineMath math="f + g" /> もまた <InlineMath math="I" /> 上で一様連続であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="f(x) = \sqrt{x}" /> について、次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f" /> は <InlineMath math="[0, \infty)" /> 上で一様連続である。</p>
+                    <p className="mt-2">(2) <InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上でリプシッツ連続でない。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> をとる。一様連続性の定義より、
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-2">
-                            <li><InlineMath math="f" /> に対してある <InlineMath math="\delta_1 > 0" /> が存在して、<InlineMath math="|x - y| < \delta_1 \implies |f(x) - f(y)| < \varepsilon/2" />。</li>
-                            <li><InlineMath math="g" /> に対してある <InlineMath math="\delta_2 > 0" /> が存在して、<InlineMath math="|x - y| < \delta_2 \implies |g(x) - g(y)| < \varepsilon/2" />。</li>
-                        </ul>
-                        <p className="mt-2">
-                            ここで <InlineMath math="\delta = \min(\delta_1, \delta_2)" /> と選ぶ。<InlineMath math="|x - y| < \delta" /> のとき、
-                            三角不等式を用いて評価すると、
-                        </p>
-                        <BlockMath math="\begin{aligned} &|(f+g)(x) - (f+g)(y)| \\ &= |(f(x) - f(y)) + (g(x) - g(y))| \\ &\le |f(x) - f(y)| + |g(x) - g(y)| \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \end{aligned}" />
-                        <p className="mt-2">
-                            よって <InlineMath math="f + g" /> は <InlineMath math="I" /> 上で一様連続である。
-                        </p>
+                        <p>(1) <InlineMath math="x \geq y \geq 0" /> とする。</p>
+                        <BlockMath math="\left(\sqrt{y} + \sqrt{x - y}\right)^2 = x + 2\sqrt{y(x - y)} \geq x" />
+                        <p className="mt-2">なので <InlineMath math="\sqrt{x} \leq \sqrt{y} + \sqrt{x - y}" />、すなわち <InlineMath math="|\sqrt{x} - \sqrt{y}| \leq \sqrt{|x - y|}" /> である。<InlineMath math="x < y" /> の場合も同様である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \varepsilon^2" /> とすれば、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|\sqrt{x} - \sqrt{y}| < \varepsilon" /> である（Definition 5.1-1）。</p>
+                        <p className="mt-4">(2) 定数 <InlineMath math="L" /> でリプシッツ連続であると仮定する。<InlineMath math="0 < x \leq 1" /> について <InlineMath math="\sqrt{x} = |f(x) - f(0)| \leq Lx" /> なので、<InlineMath math="\frac{1}{\sqrt{x}} \leq L" /> である。<InlineMath math="x = \frac{1}{(L + 1)^2}" /> とすると <InlineMath math="L + 1 \leq L" /> となり矛盾する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>
-                        関数 <InlineMath math="f(x) = \sqrt{x}" /> は閉区間 <InlineMath math="[0, 1]" /> 上で一様連続であるが、リプシッツ連続ではないことを証明せよ。
-                    </p>
+                    <p>有界な開区間 <InlineMath math="(a, b)" /> 上で一様連続な関数 <InlineMath math="f" /> は、<InlineMath math="(a, b)" /> 上で有界であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 5.4-3 の証明を再現する。
-                        </p>
-                        <ol className="list-decimal list-inside ml-4 mt-2 space-y-4 text-slate-700 dark:text-slate-300">
-                            <li>
-                                <strong>一様連続性：</strong> <InlineMath math="f(x) = \sqrt{x}" /> は閉区間 <InlineMath math="[0, 1]" /> で（点ごとに）連続である。ハイネ・カントールの定理（Theorem 5.2-1）より、有界閉区間上の連続関数は一様連続となるため示された。
-                            </li>
-                            <li>
-                                <strong>リプシッツ連続性の否定：</strong> リプシッツ連続であると仮定し、定数 <InlineMath math="L" /> が存在するとする。
-                                任意の <InlineMath math="x \in (0, 1]" /> に対して、<InlineMath math="y=0" /> を考える。
-                                <BlockMath math="|\sqrt{x} - \sqrt{0}| \le L|x - 0| \implies \sqrt{x} \le Lx \implies L \ge \frac{1}{\sqrt{x}}" />
-                                ここで <InlineMath math="x \to +0" /> とすると、右辺は無限大に発散する。ゆえに、これを上から抑える有限の定数 <InlineMath math="L" /> は存在し得ない。よってリプシッツ連続ではない。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="\varepsilon = 1" /> に対して、一様連続性の <InlineMath math="\delta > 0" /> をとる（Definition 5.1-1）。<InlineMath math="h = \frac{b - a}{m + 1} < \delta" /> となる自然数 <InlineMath math="m" /> をとり、<InlineMath math="c_j = a + jh" />（<InlineMath math="j = 1, \ldots, m" />）とおく。</p>
+                        <p className="mt-2">任意の <InlineMath math="x \in (a, b)" /> について、<InlineMath math="|x - c_j| \leq h" /> となる <InlineMath math="j" /> がある。実際、<InlineMath math="x \leq c_1" /> ならば <InlineMath math="j = 1" />、<InlineMath math="x \geq c_m" /> ならば <InlineMath math="j = m" />、<InlineMath math="c_j \leq x \leq c_{j+1}" /> ならばその <InlineMath math="j" /> をとればよい。<InlineMath math="h < \delta" /> なので <InlineMath math="|f(x) - f(c_j)| < 1" /> である。</p>
+                        <p className="mt-2">よって、<InlineMath math="M = \max\{|f(c_1)|, \ldots, |f(c_m)|\}" /> とおくと、すべての <InlineMath math="x \in (a, b)" /> について <InlineMath math="|f(x)| < M + 1" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p>
-                        稠密部分集合上の一様連続関数の延長定理（Theorem 5.3-1）において、「一様連続性」が必要な理由を述べよ。なぜ単なる「各点連続」では実数全体への確定した一意的な拡張が保障されないのか、直感的に説明せよ。
-                    </p>
+                    <p><InlineMath math="f" /> を区間 <InlineMath math="(0, 1]" /> 上で一様連続な関数とする。極限 <InlineMath math="\lim_{x \to 0+} f(x)" /> が存在することを示せ。また、このことから <InlineMath math="\frac{1}{x}" /> と <InlineMath math="\sin\frac{1}{x}" /> が <InlineMath math="(0, 1]" /> 上で一様連続でないことを導け。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 5.3-1 およびその証明概要に基づく。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            <strong>1. コーシー列の保存：</strong> 一様連続であれば、実数の穴（無理数）に向かう「コーシー列」を、関数の値の方でも「コーシー列」として保つことができる。これによって、無理数における極限値が一意に定まる。
-                        </p>
-                        <p className="mt-2">
-                            <strong>2. 単なる連続性との違い：</strong> 各点連続のみを仮定した場合、無理数への近づき方によって関数の傾きが激しく変動したり、発散したりする可能性がある。例えば <InlineMath math="f(x) = \sin(1/x)" /> のような関数を原点付近で実数全体に広げる際、単なる連続関数の部分集合からの極限では、極限自体が振動して定まらないことがある。一様連続性は「区間全体でのなめらかさ」を保証するため、そのような不安定な振る舞いを防ぎ、すべての「穴（無理数）」を矛盾なく埋めることができるのである。
-                        </p>
+                        <p><InlineMath math="\{x_n\}" /> を <InlineMath math="(0, 1]" /> 内の <InlineMath math="0" /> に収束する数列とする。<InlineMath math="\varepsilon > 0" /> に対して、一様連続性の <InlineMath math="\delta" /> をとる。<InlineMath math="n \geq N" /> で <InlineMath math="x_n < \frac{\delta}{2}" /> となる <InlineMath math="N" /> をとると、<InlineMath math="m, n \geq N" /> で <InlineMath math="|x_m - x_n| < \delta" /> なので <InlineMath math="|f(x_m) - f(x_n)| < \varepsilon" /> である。よって <InlineMath math="\{f(x_n)\}" /> はコーシー列であり、収束する（Theorem 3.3-1）。</p>
+                        <p className="mt-2">極限が数列の取り方によらないことを示す。<InlineMath math="0" /> に収束する 2 つの数列 <InlineMath math="\{x_n\}" />、<InlineMath math="\{y_n\}" /> について、交互に並べた <InlineMath math="x_1, y_1, x_2, y_2, \ldots" /> も <InlineMath math="0" /> に収束するので、その像も収束する。<InlineMath math="\{f(x_n)\}" /> と <InlineMath math="\{f(y_n)\}" /> はその部分列なので、同じ極限をもつ（Proposition 3.2-1）。したがって、<InlineMath math="0" /> に収束する任意の数列について <InlineMath math="f(x_n)" /> は共通の値 <InlineMath math="\alpha" /> に収束し、<InlineMath math="\lim_{x \to 0+} f(x) = \alpha" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\frac{1}{x}" /> は <InlineMath math="x \to 0+" /> で発散し、<InlineMath math="\sin\frac{1}{x}" /> は <InlineMath math="x \to 0+" /> で極限をもたない（<InlineMath math="x_n" />、<InlineMath math="y_n" /> を問題 5.6 のようにとると値が <InlineMath math="1" /> と <InlineMath math="0" />）。よってどちらも <InlineMath math="(0, 1]" /> 上で一様連続でない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

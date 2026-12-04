@@ -8,52 +8,26 @@ export default function Exercises2_3_Chapter10() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="10" number={1}>
-                    <p>
-                        <b>微積分学の第1基本定理</b>（ Theorem 9.4-1 ）の定義を記せ。特に、積分変数の上限を動かした関数 <InlineMath math="\Phi(x) = \int_a^x f(t) dt" /> の微分について述べよ。
-                    </p>
+                    <p>無限区間上の広義積分 <InlineMath math="\int_a^\infty f(x)\,dx" /> の定義を述べよ。また、<InlineMath math="\int_1^\infty x^{-p}\,dx" /> が収束する <InlineMath math="p" /> の範囲と、そのときの値を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            関数 <InlineMath math="f" /> が閉区間 <InlineMath math="[a, b]" /> 上で<b>連続</b>であるとき、
-                            <BlockMath math="\Phi(x) = \int_a^x f(t) dt" />
-                            は開区間 <InlineMath math="(a, b)" /> で微分可能であり、すべての <InlineMath math="x \in (a, b)" /> に対して次が成り立つ：
-                            <BlockMath math="\Phi'(x) = f(x)" />
-                        </p>
+                        <p>各 <InlineMath math="R > a" /> で <InlineMath math="f" /> が <InlineMath math="[a, R]" /> 上可積分で、極限 <InlineMath math="\lim_{R \to \infty}\int_a^R f(x)\,dx" /> が存在するとき、その値を <InlineMath math="\int_a^\infty f(x)\,dx" /> と書き、広義積分は収束するという（Definition 10.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="p \neq 1" /> のとき <InlineMath math="\int_1^R x^{-p}\,dx = \frac{R^{1-p} - 1}{1 - p}" />、<InlineMath math="p = 1" /> のとき <InlineMath math="\ln R" /> である。よって収束するのは <InlineMath math="p > 1" /> のときで、値は <InlineMath math="\frac{1}{p - 1}" /> である（Example 10.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={2}>
-                    <p>
-                        <b>微積分学の第2基本定理</b>（ Theorem 9.4-2 / ニュートン・ライプニッツの公式）の主張を記せ。この定理により、定積分の計算がどのような操作に置き換わるか説明せよ。
-                    </p>
+                    <p>被積分関数が端点 <InlineMath math="b" /> で無界になる場合の広義積分の定義を述べよ。また、<InlineMath math="\int_0^1 x^{-p}\,dx" />（<InlineMath math="p > 0" />）が収束する <InlineMath math="p" /> の範囲と、そのときの値を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連続関数 <InlineMath math="f" /> に対して、ある原始関数 <InlineMath math="F" /> （すなわち <InlineMath math="F' = f" />）が存在するとき、定積分について以下の等式が成り立つ：
-                            <BlockMath math="\int_a^b f(x) dx = F(b) - F(a)" />
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            この定理により、極限としての面積計算である「定積分」を、微分の逆操作である「原始関数の値の差」によって直接求めることができるようになる。
-                        </p>
+                        <p>各 <InlineMath math="\varepsilon \in (0, b - a)" /> で <InlineMath math="f" /> が <InlineMath math="[a, b - \varepsilon]" /> 上可積分のとき、<InlineMath math="\lim_{\varepsilon \to 0+}\int_a^{b-\varepsilon} f(x)\,dx" /> が存在すれば、その値を広義積分 <InlineMath math="\int_a^b f(x)\,dx" /> と定める。左端点で無界な場合も同様である（Definition 10.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="p \neq 1" /> のとき <InlineMath math="\int_\varepsilon^1 x^{-p}\,dx = \frac{1 - \varepsilon^{1-p}}{1 - p}" />、<InlineMath math="p = 1" /> のとき <InlineMath math="-\ln\varepsilon" /> である。収束するのは <InlineMath math="0 < p < 1" /> のときで、値は <InlineMath math="\frac{1}{1 - p}" /> である（Example 10.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={3}>
-                    <p>
-                        <b>広義積分</b>（ Definition 10.1-1 および Definition 10.2-1 ）の定義を、無限区間 <InlineMath math="[a, \infty)" /> の場合と、端点 <InlineMath math="b" /> で発散する非有界関数の場合に分けて記せ。
-                    </p>
+                    <p>広義積分の絶対収束と条件収束の定義を述べ、両者の関係を述べよ。また、非負関数に対する比較判定法を述べよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-4 text-slate-700 dark:text-slate-300">
-                            <li>
-                                <b>無限区間の広義積分:</b>
-                                <BlockMath math="\int_a^\infty f(x) dx = \lim_{R \to \infty} \int_a^R f(x) dx" />
-                            </li>
-                            <li>
-                                <b>非有界関数の広義積分:</b>
-                                <BlockMath math="\int_a^b f(x) dx = \lim_{\varepsilon \to +0} \int_a^{b-\varepsilon} f(x) dx" />
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            （それぞれの右辺の極限が有限な値として存在するとき、広義積分は「収束する」という。）
-                        </p>
+                        <p><InlineMath math="\int_a^\infty |f(x)|\,dx" /> が収束するとき絶対収束、<InlineMath math="\int_a^\infty f(x)\,dx" /> は収束するが絶対収束しないとき条件収束という（Definition 10.1-2）。絶対収束する広義積分は収束する（Proposition 10.1-1）。</p>
+                        <p className="mt-2">比較判定法：<InlineMath math="0 \leq f \leq g" /> のとき、<InlineMath math="\int_a^\infty g" /> が収束すれば <InlineMath math="\int_a^\infty f" /> も収束し、<InlineMath math="\int_a^\infty f" /> が発散すれば <InlineMath math="\int_a^\infty g" /> も発散する（Theorem 10.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -62,69 +36,51 @@ export default function Exercises2_3_Chapter10() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="10" number={4}>
-                    <p>
-                        次の関数の導関数を求めよ：
-                        <BlockMath math="\Phi(x) = \int_0^x \sin(t^2) dt" />
-                    </p>
+                    <p>次の広義積分の値を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\int_0^\infty e^{-x}\,dx" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\int_0^\infty \frac{dx}{1 + x^2}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\int_0^1 \ln x\,dx" /></p>
                     <ExerciseSolution>
-                        <p>
-                            被積分関数 <InlineMath math="f(t) = \sin(t^2)" /> は連続関数である。
-                            微積分学の第1基本定理を直接適用することにより：
-                        </p>
-                        <BlockMath math="\Phi'(x) = \sin(x^2)" />
+                        <p>(1) <InlineMath math="\int_0^R e^{-x}\,dx = 1 - e^{-R} \to 1" /> である（Definition 10.1-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="\int_0^R \frac{dx}{1 + x^2} = \arctan R \to \frac{\pi}{2}" /> である（Example 10.1-2）。</p>
+                        <p className="mt-4">(3) <InlineMath math="x = 0" /> で無界なので、<InlineMath math="\varepsilon \to 0+" /> の極限を考える（Definition 10.2-1）。<InlineMath math="(x\ln x - x)' = \ln x" /> より</p>
+                        <BlockMath math="\int_\varepsilon^1 \ln x\,dx = -1 - \varepsilon\ln\varepsilon + \varepsilon" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon\ln\varepsilon \to 0" />（問題 6.6 の (2)）なので、値は <InlineMath math="-1" /> である（Example 10.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={5}>
-                    <p>
-                        広義積分の定義に基づき、次の値を求めよ（または発散することを示せ）：
-                        <BlockMath math="\int_1^\infty \frac{1}{x^2} dx" />
-                    </p>
+                    <p>比較判定法を用いて、次の広義積分の収束・発散を判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\int_1^\infty \frac{dx}{x^2 + x}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\int_2^\infty \frac{dx}{\ln x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\int_1^\infty e^{-x^2}\,dx" /></p>
                     <ExerciseSolution>
-                        <p>
-                            定義通り、有限な端点 <InlineMath math="R" /> での定積分の極限を計算する。
-                        </p>
-                        <BlockMath math="\begin{aligned} \int_1^\infty \frac{1}{x^2} dx &= \lim_{R \to \infty} \int_1^R x^{-2} dx \\ &= \lim_{R \to \infty} \left[ -x^{-1} \right]_1^R \\ &= \lim_{R \to \infty} \left( -\frac{1}{R} + 1 \right) = 1 \end{aligned}" />
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            よって収束し、値は <InlineMath math="1" /> である。
-                        </p>
+                        <p>Theorem 10.3-1 を用いる。</p>
+                        <p className="mt-4">(1) <InlineMath math="0 < \frac{1}{x^2 + x} \leq \frac{1}{x^2}" /> であり、<InlineMath math="\int_1^\infty x^{-2}\,dx" /> は収束するので、収束する。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \geq 2" /> では <InlineMath math="0 < \ln x < x" /> なので <InlineMath math="\frac{1}{\ln x} > \frac{1}{x}" /> である。<InlineMath math="\int_2^\infty \frac{dx}{x}" /> は発散するので、発散する。</p>
+                        <p className="mt-4">(3) <InlineMath math="x \geq 1" /> では <InlineMath math="x^2 \geq x" /> なので <InlineMath math="0 < e^{-x^2} \leq e^{-x}" /> である。<InlineMath math="\int_1^\infty e^{-x}\,dx" /> は収束するので、収束する（Example 10.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={6}>
-                    <p>
-                        次の広義積分の収束判定を行え：
-                        <BlockMath math="\int_0^1 \frac{1}{\sqrt{x}} dx" />
-                    </p>
+                    <p>積分判定法を述べ、それを用いて <InlineMath math="\sum_{n=1}^\infty \frac{1}{n^p}" /> が <InlineMath math="p > 1" /> で収束することを示せ。また、<InlineMath math="1 < \sum_{n=1}^\infty \frac{1}{n^2} < 2" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            被積分関数は <InlineMath math="x \to 0" /> において非有界となる。定義に基づいて極限をとる。
-                        </p>
-                        <BlockMath math="\begin{aligned} \int_0^1 x^{-1/2} dx &= \lim_{\varepsilon \to +0} \int_\varepsilon^1 x^{-1/2} dx \\ &= \lim_{\varepsilon \to +0} \left[ 2x^{1/2} \right]_\varepsilon^1 \\ &= \lim_{\varepsilon \to +0} \left( 2 - 2\sqrt{\varepsilon} \right) = 2 \end{aligned}" />
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            極限が有限値として存在するため、収束する。
-                        </p>
+                        <p><InlineMath math="f" /> が <InlineMath math="[1, \infty)" /> 上で非負かつ単調減少ならば、<InlineMath math="\sum f(n)" /> と <InlineMath math="\int_1^\infty f(x)\,dx" /> は同時に収束または発散する（Theorem 10.3-2）。<InlineMath math="f(x) = x^{-p}" /> は非負単調減少で、<InlineMath math="p > 1" /> で <InlineMath math="\int_1^\infty x^{-p}\,dx" /> は収束する（問題 10.1）ので、<InlineMath math="\sum n^{-p}" /> は収束する。</p>
+                        <p className="mt-2"><InlineMath math="n \geq 2" /> と <InlineMath math="x \in [n - 1, n]" /> について <InlineMath math="\frac{1}{n^2} \leq \frac{1}{x^2}" /> であり、<InlineMath math="n - 1 < x < n" /> では狭義の不等号が成り立つので、<InlineMath math="\frac{1}{n^2} < \int_{n-1}^n \frac{dx}{x^2}" /> である。<InlineMath math="n = 2, 3, \ldots" /> で和をとると</p>
+                        <BlockMath math="\sum_{n=2}^\infty \frac{1}{n^2} < \int_1^\infty \frac{dx}{x^2} = 1" />
+                        <p className="mt-2">である。よって <InlineMath math="1 < \sum_{n=1}^\infty \frac{1}{n^2} < 1 + 1 = 2" /> である（Example 10.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={7}>
-                    <p>
-                        比較判定法（ Theorem 10.3-1 ）を用いて、広義積分 <InlineMath math="\int_1^\infty e^{-x^2} dx" /> が収束することを示せ（値は求めなくてよい）。
-                    </p>
+                    <p>次の主値積分の値を求めよ。</p>
+                    <BlockMath math="\mathrm{P.V.}\int_{-1}^2 \frac{dx}{x}" />
+                    <p className="mt-2">また、通常の広義積分 <InlineMath math="\int_{-1}^2 \frac{dx}{x}" /> は収束しないことを説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            優関数（積分が収束することが既知の関数）と比較する。
-                            <InlineMath math="x \ge 1" /> において、<InlineMath math="x^2 \ge x" /> であるから、指数関数の単調減少性より
-                            <BlockMath math="0 \le e^{-x^2} \le e^{-x}" />
-                            が成り立つ。
-                        </p>
-                        <p className="mt-4">
-                            ここで優関数 <InlineMath math="e^{-x}" /> の広義積分を考えると：
-                        </p>
-                        <BlockMath math="\int_1^\infty e^{-x} dx = \lim_{R \to \infty} [-e^{-x}]_1^R = e^{-1} < \infty" />
-                        <p className="mt-4">
-                            優関数の積分が収束するため、比較判定法により元の広義積分も収束する。
-                        </p>
+                        <p><InlineMath math="\varepsilon > 0" /> について</p>
+                        <BlockMath math="\int_{-1}^{-\varepsilon}\frac{dx}{x} + \int_\varepsilon^2 \frac{dx}{x} = (\ln\varepsilon - \ln 1) + (\ln 2 - \ln\varepsilon) = \ln 2" />
+                        <p className="mt-2">なので、主値は <InlineMath math="\ln 2" /> である（Definition 10.2-2）。</p>
+                        <p className="mt-2">通常の広義積分では、<InlineMath math="0" /> の両側の極限を独立にとる必要がある。<InlineMath math="\int_\varepsilon^2 \frac{dx}{x} = \ln 2 - \ln\varepsilon \to \infty" /> なので、右側の広義積分がすでに発散し、全体も収束しない（Example 10.2-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -133,68 +89,42 @@ export default function Exercises2_3_Chapter10() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="10" number={8}>
-                    <p>
-                        第2基本定理（ <InlineMath math="\int_a^b F'(x) dx = F(b) - F(a)" /> ）を、第1基本定理の結果を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は収束することを、部分積分を用いて示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 9.4-2 の証明に準拠する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li><InlineMath math="\Phi(x) = \int_a^x f(t) dt" /> と置くと、第1基本定理より <InlineMath math="\Phi'(x) = f(x)" /> である。</li>
-                            <li>仮定より <InlineMath math="F" /> も <InlineMath math="F' = f" /> を満たす原始関数であるから、両者の差は定数となる：<InlineMath math="\Phi(x) = F(x) + C" />。</li>
-                            <li><InlineMath math="x = a" /> のとき、<InlineMath math="\Phi(a) = \int_a^a f(t) dt = 0" /> であることから、<InlineMath math="0 = F(a) + C \implies C = -F(a)" />。</li>
-                            <li>よって、<InlineMath math="\Phi(x) = F(x) - F(a)" /> となり、<InlineMath math="x = b" /> を代入すると：
-                                <BlockMath math="\int_a^b f(t) dt = F(b) - F(a)" />
-                                が示される。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="R > 1" /> について、部分積分（Theorem 11.3-1）より</p>
+                        <BlockMath math="\int_1^R \frac{\sin x}{x}\,dx = \left[-\frac{\cos x}{x}\right]_1^R - \int_1^R \frac{\cos x}{x^2}\,dx = \cos 1 - \frac{\cos R}{R} - \int_1^R \frac{\cos x}{x^2}\,dx" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="R \to \infty" /> で <InlineMath math="\left|\frac{\cos R}{R}\right| \leq \frac{1}{R} \to 0" /> である。<InlineMath math="\left|\frac{\cos x}{x^2}\right| \leq \frac{1}{x^2}" /> で <InlineMath math="\int_1^\infty x^{-2}\,dx" /> は収束するので、比較判定法（Theorem 10.3-1）より <InlineMath math="\int_1^\infty \frac{\cos x}{x^2}\,dx" /> は絶対収束し、したがって収束する（Proposition 10.1-1）。</p>
+                        <p className="mt-2">よって右辺は <InlineMath math="R \to \infty" /> で極限をもち、<InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は収束する（Example 10.3-4）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={9}>
-                    <p>
-                        実数 <InlineMath math="p" /> の値に応じて、広義積分 <InlineMath math="\int_1^\infty \frac{1}{x^p} dx" /> がいつ収束し、いつ発散するか、定義に基づいて分類せよ。
-                    </p>
+                    <p><InlineMath math="\int_1^\infty \frac{|\sin x|}{x}\,dx" /> は発散することを示せ。問題 10.8 と合わせて、<InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は条件収束であることを結論せよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-4">
-                            <li>
-                                <b><InlineMath math="p = 1" /> のとき:</b>
-                                <BlockMath math="\int_1^R \frac{1}{x} dx = \log R \to \infty \quad (R \to \infty)" />
-                                より、<b>発散する</b>。
-                            </li>
-                            <li>
-                                <b><InlineMath math="p \neq 1" /> のとき:</b>
-                                <BlockMath math="\int_1^R x^{-p} dx = \left[ \frac{x^{1-p}}{1-p} \right]_1^R = \frac{R^{1-p} - 1}{1-p}" />
-                                ここで、
-                                <ul className="list-none ml-8 mt-2 space-y-2">
-                                    <li>・ <InlineMath math="p > 1" /> ならば、肩の指数 <InlineMath math="1-p < 0" /> なので <InlineMath math="R^{1-p} \to 0" /> となり、<b>収束する</b>。</li>
-                                    <li>・ <InlineMath math="p < 1" /> ならば、肩の指数 <InlineMath math="1-p > 0" /> なので <InlineMath math="R^{1-p} \to \infty" /> となり、<b>発散する</b>。</li>
-                                </ul>
-                            </li>
-                        </ul>
+                        <p>自然数 <InlineMath math="k \geq 1" /> について、区間 <InlineMath math="[k\pi, (k + 1)\pi]" /> では <InlineMath math="\frac{1}{x} \geq \frac{1}{(k + 1)\pi}" /> なので</p>
+                        <BlockMath math="\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx \geq \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx = \frac{2}{(k + 1)\pi}" />
+                        <p className="mt-2">である。<InlineMath math="\pi > 1" /> なので、<InlineMath math="R = (N + 1)\pi" /> について</p>
+                        <BlockMath math="\int_1^R \frac{|\sin x|}{x}\,dx \geq \sum_{k=1}^N \frac{2}{(k + 1)\pi}" />
+                        <p className="mt-2">である。右辺は調和級数の部分和の定数倍なので <InlineMath math="N \to \infty" /> で発散する。被積分関数は非負なので、<InlineMath math="\int_1^R" /> は <InlineMath math="R" /> について単調増加であり、広義積分は発散する。</p>
+                        <p className="mt-2">問題 10.8 より <InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は収束するので、条件収束である（Definition 10.1-2）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={10}>
-                    <p>
-                        微分法の連鎖律と微積分学の基本定理を組み合わせて、次の関数の導関数を求めよ：
-                        <BlockMath math="G(x) = \int_x^{x^2} f(t) dt" />
-                    </p>
+                    <p><InlineMath math="t > 0" /> について <InlineMath math="\int_0^\infty e^{-tx}\,dx = \frac{1}{t}" /> である。パラメータに関する微分と積分の交換を用いて、自然数 <InlineMath math="n" /> と <InlineMath math="t > 0" /> について</p>
+                    <BlockMath math="\int_0^\infty x^ne^{-tx}\,dx = \frac{n!}{t^{n+1}}" />
+                    <p className="mt-2">を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            積分の端点を分ける：
-                            <BlockMath math="G(x) = \int_a^{x^2} f(t) dt - \int_a^x f(t) dt" />
-                        </p>
-                        <p className="mt-4">
-                            第一項を <InlineMath math="\Phi(u) = \int_a^u f(t) dt" /> とおくと、<InlineMath math="\Phi(x^2)" /> である。
-                            合成関数の微分公式（連鎖律）を適用すると：
-                        </p>
-                        <BlockMath math="\begin{aligned} \frac{d}{dx} \Phi(x^2) &= \Phi'(x^2) \cdot (x^2)' \\ &= f(x^2) \cdot 2x \end{aligned}" />
-                        <p className="mt-4">
-                            第二項の微分は単に <InlineMath math="f(x)" /> である。まとめると：
-                        </p>
-                        <BlockMath math="G'(x) = 2x f(x^2) - f(x)" />
+                        <p><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 0" /> のとき、<InlineMath math="\int_0^R e^{-tx}\,dx = \frac{1 - e^{-tR}}{t} \to \frac{1}{t}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="n" /> で成り立つとし、<InlineMath math="F_n(t) = \int_0^\infty x^ne^{-tx}\,dx = \frac{n!}{t^{n+1}}" /> とする。<InlineMath math="0 < \alpha < \beta" /> を任意にとり、<InlineMath math="t \in [\alpha, \beta]" /> で考える。<InlineMath math="f(x, t) = x^ne^{-tx}" /> と <InlineMath math="\frac{\partial f}{\partial t} = -x^{n+1}e^{-tx}" /> は連続で</p>
+                        <BlockMath math="\left|\frac{\partial f}{\partial t}(x, t)\right| \leq x^{n+1}e^{-\alpha x}" />
+                        <p className="mt-2">である。右辺は <InlineMath math="t" /> によらない。<InlineMath math="x^{n+1}e^{-\alpha x/2}" /> は <InlineMath math="[0, \infty)" /> 上で有界なので、ある定数 <InlineMath math="C" /> について <InlineMath math="x^{n+1}e^{-\alpha x} \leq Ce^{-\alpha x/2}" /> であり、比較判定法（Theorem 10.3-1）より <InlineMath math="\int_0^\infty x^{n+1}e^{-\alpha x}\,dx" /> は収束する。よって広義積分のライプニッツ則（Theorem 10.4-3）が適用でき</p>
+                        <BlockMath math="F_n'(t) = -\int_0^\infty x^{n+1}e^{-tx}\,dx" />
+                        <p className="mt-2">である。左辺は <InlineMath math="\frac{d}{dt}\frac{n!}{t^{n+1}} = -\frac{(n + 1)!}{t^{n+2}}" /> なので、<InlineMath math="\int_0^\infty x^{n+1}e^{-tx}\,dx = \frac{(n + 1)!}{t^{n+2}}" /> である。<InlineMath math="\alpha, \beta" /> は任意なので、すべての <InlineMath math="t > 0" /> で成り立つ（Example 10.4-5）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

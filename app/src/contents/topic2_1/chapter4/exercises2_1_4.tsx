@@ -8,41 +8,31 @@ export default function Exercises2_1_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>
-                        スカラー体 <InlineMath math="K" /> 上のベクトル空間 <InlineMath math="V" /> について、線形汎関数（Definition 4.1-1）とはどのような写像のことか。写像の定義域と値域を明記して答えよ。
-                    </p>
+                    <p>ベクトル空間 <InlineMath math="V" /> 上の線形汎関数と双対空間 <InlineMath math="V^*" /> の定義を述べよ。また、<InlineMath math="\mathbb{R}[x]_{\leq 2}" /> 上の次の写像が線形汎関数であるかどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\varphi(p) = p(2)" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\psi(p) = \int_0^1 p(x)\,dx" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\chi(p) = p(0)^2" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.1-1 より、ベクトル空間 <InlineMath math="V" /> を定義域とし、スカラー体 <InlineMath math="K" /> を値域とする線形写像のことである。<br />
-                            （式で表すと <InlineMath math="f: V \to K" /> となる）
-                        </p>
+                        <p><InlineMath math="V" /> からスカラー体への線形写像を線形汎関数といい（Definition 4.1-1）、<InlineMath math="V" /> 上の線形汎関数全体を双対空間 <InlineMath math="V^*" /> という（Definition 4.1-2）。</p>
+                        <p className="mt-4">(1) <InlineMath math="(p + q)(2) = p(2) + q(2)" />、<InlineMath math="(cp)(2) = cp(2)" /> なので線形汎関数である（Example 4.1-2）。</p>
+                        <p className="mt-4">(2) 積分の線形性より線形汎関数である（Example 4.1-3）。</p>
+                        <p className="mt-4">(3) <InlineMath math="\chi(2 \cdot 1) = 4" />、<InlineMath math="2\chi(1) = 2" /> で一致しないので、線形汎関数ではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>
-                        有限次元ベクトル空間 <InlineMath math="V" /> の次元が <InlineMath math="n" /> であるとき、その双対空間 <InlineMath math="V^*" /> の次元はいくつか。
-                    </p>
+                    <p><InlineMath math="n" /> 次元ベクトル空間 <InlineMath math="V" /> の基底 <InlineMath math="\{\boldsymbol{e}_1, \ldots, \boldsymbol{e}_n\}" /> に対する双対基底の定義を述べよ。また、<InlineMath math="\mathbb{R}^3" /> の標準基底の双対基底 <InlineMath math="\boldsymbol{e}_i^*" /> が <InlineMath math="(x_1, x_2, x_3)" /> に何を対応させるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 4.2-1 より、双対空間の次元は元の空間の次元と等しくなる。
-                        </p>
-                        <p className="mt-2">
-                            <strong>答．</strong> <InlineMath math="n" />
-                        </p>
+                        <p><InlineMath math="\boldsymbol{e}_i^*(\boldsymbol{e}_j) = \delta_{ij}" /> で定まる線形汎関数 <InlineMath math="\boldsymbol{e}_1^*, \ldots, \boldsymbol{e}_n^*" /> を双対基底という（Definition 4.2-1）。これは <InlineMath math="V^*" /> の基底であり、<InlineMath math="\dim V^* = n" /> である（Theorem 4.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="\boldsymbol{e}_i^*(x_1\boldsymbol{e}_1 + x_2\boldsymbol{e}_2 + x_3\boldsymbol{e}_3) = x_i" /> なので、<InlineMath math="\boldsymbol{e}_i^*" /> は第 <InlineMath math="i" /> 成分を取り出す汎関数である（Example 4.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={3}>
-                    <p>
-                        二重双対空間における「自然な埋め込み写像 <InlineMath math="J: V \to V^{**}" />」は、ベクトル <InlineMath math="\boldsymbol{x} \in V" /> をどのような関数 <InlineMath math="\Phi_{\boldsymbol{x}}" /> に対応させるか。
-                        <InlineMath math="\Phi_{\boldsymbol{x}}" /> の働きを、任意の線形汎関数 <InlineMath math="f \in V^*" /> を用いた式で表せ。
-                    </p>
+                    <p>線形写像 <InlineMath math="f: V \to W" /> の双対写像 <InlineMath math="f^*: W^* \to V^*" /> の定義を述べよ。また、<InlineMath math="f(x, y) = (x + y, y)" />、<InlineMath math="g(u, v) = 2u - v" /> のとき、<InlineMath math="f^*(g)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.4-2 より、線形汎関数 <InlineMath math="f" /> にベクトル <InlineMath math="\boldsymbol{x}" /> を代入した値を返す関数として定義される。
-                        </p>
-                        <BlockMath math="\Phi_{\boldsymbol{x}}(f) = f(\boldsymbol{x})" />
+                        <p><InlineMath math="g \in W^*" /> に対し、<InlineMath math="f^*(g) = g \circ f" />、すなわち <InlineMath math="(f^*(g))(\boldsymbol{x}) = g(f(\boldsymbol{x}))" /> で定まる写像 <InlineMath math="f^*" /> を双対写像という（Definition 4.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="(f^*(g))(x, y) = g(x + y, y) = 2(x + y) - y = 2x + y" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,98 +41,41 @@ export default function Exercises2_1_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p>
-                        <InlineMath math="V = \mathbb{R}^3" /> 上の関数 <InlineMath math="f: \mathbb{R}^3 \to \mathbb{R}" /> を、<InlineMath math="\boldsymbol{x} = (x_1, x_2, x_3)^T" /> に対して
-                    </p>
-                    <BlockMath math="f(\boldsymbol{x}) = 2x_1 - x_2 + 4x_3" />
-                    <p>
-                        と定める。これが線形汎関数であることを、加法性と斉次性の2つの条件を満たすことを確認して示せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="\boldsymbol{v}_1 = (1, 1)" />、<InlineMath math="\boldsymbol{v}_2 = (1, 2)" /> に対する双対基底 <InlineMath math="\boldsymbol{v}_1^*" />、<InlineMath math="\boldsymbol{v}_2^*" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>加法性の確認：</strong><br />
-                            任意のベクトル <InlineMath math="\boldsymbol{x} = (x_1, x_2, x_3)^T, \boldsymbol{y} = (y_1, y_2, y_3)^T" /> に対して、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            f(\boldsymbol{x} + \boldsymbol{y}) &= f(x_1+y_1, x_2+y_2, x_3+y_3) \\
-                            &= 2(x_1+y_1) - (x_2+y_2) + 4(x_3+y_3) \\
-                            &= (2x_1 - x_2 + 4x_3) + (2y_1 - y_2 + 4y_3) \\
-                            &= f(\boldsymbol{x}) + f(\boldsymbol{y})
-                            \end{aligned}
-                        " />
-                        <p>よって加法性を満たす。</p>
-                        <p className="mt-4">
-                            <strong>斉次性の確認：</strong><br />
-                            スカラー <InlineMath math="c" /> に対して、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            f(c\boldsymbol{x}) &= f(cx_1, cx_2, cx_3) \\
-                            &= 2(cx_1) - (cx_2) + 4(cx_3) \\
-                            &= c(2x_1 - x_2 + 4x_3) \\
-                            &= c f(\boldsymbol{x})
-                            \end{aligned}
-                        " />
-                        <p>よって斉次性を満たす。</p>
-                        <p>
-                            これらより、<InlineMath math="f" /> は線形汎関数である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\boldsymbol{v}_1^*(x, y) = ax + by" /> とおく。条件 <InlineMath math="\boldsymbol{v}_1^*(\boldsymbol{v}_1) = 1" />、<InlineMath math="\boldsymbol{v}_1^*(\boldsymbol{v}_2) = 0" /> より <InlineMath math="a + b = 1" />、<InlineMath math="a + 2b = 0" /> なので、<InlineMath math="b = -1" />、<InlineMath math="a = 2" /> である。同様に <InlineMath math="\boldsymbol{v}_2^*(x, y) = cx + dy" /> について <InlineMath math="c + d = 0" />、<InlineMath math="c + 2d = 1" /> なので、<InlineMath math="d = 1" />、<InlineMath math="c = -1" /> である。よって</p>
+                        <BlockMath math="\boldsymbol{v}_1^*(x, y) = 2x - y, \qquad \boldsymbol{v}_2^*(x, y) = -x + y" />
+                        <p className="mt-2">である（Definition 4.2-1、Example 4.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> の標準基底 <InlineMath math="\boldsymbol{e}_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \boldsymbol{e}_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}" /> に対する双対基底を <InlineMath math="\boldsymbol{e}_1^*, \boldsymbol{e}_2^*" /> とする。<br />
-                        線形汎関数 <InlineMath math="f \in (\mathbb{R}^2)^*" /> が <InlineMath math="f(x, y) = 3x - 5y" /> で与えられているとき、この <InlineMath math="f" /> を双対基底 <InlineMath math="\boldsymbol{e}_1^*, \boldsymbol{e}_2^*" /> の線形結合として表せ。
-                    </p>
+                    <p><InlineMath math="V = \mathbb{R}[x]_{\leq 1}" /> 上の線形汎関数 <InlineMath math="\varphi_0(p) = p(0)" />、<InlineMath math="\varphi_1(p) = p(1)" /> を考える。<InlineMath math="\{\varphi_0, \varphi_1\}" /> がちょうど双対基底となるような <InlineMath math="V" /> の基底 <InlineMath math="\{p_0, p_1\}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            双対基底 <InlineMath math="\boldsymbol{e}_1^*, \boldsymbol{e}_2^*" /> はそれぞれ第1成分、第2成分を取り出す関数である。
-                        </p>
-                        <BlockMath math="\boldsymbol{e}_1^*(\boldsymbol{x}) = x, \quad \boldsymbol{e}_2^*(\boldsymbol{x}) = y" />
-                        <p>
-                            与えられた関数 <InlineMath math="f" /> を変形すると、
-                        </p>
-                        <BlockMath math="
-                            f(\boldsymbol{x}) = 3x - 5y = 3\boldsymbol{e}_1^*(\boldsymbol{x}) - 5\boldsymbol{e}_2^*(\boldsymbol{x})
-                        " />
-                        <p>
-                            となる。これはすべての <InlineMath math="\boldsymbol{x}" /> に対して成り立つため、関数としての等式
-                        </p>
-                        <BlockMath math="f = 3\boldsymbol{e}_1^* - 5\boldsymbol{e}_2^*" />
-                        <p>
-                            が得られる。
-                        </p>
-                        <p className="text-sm mt-2">（※別解として、係数は <InlineMath math="c_i = f(\boldsymbol{e}_i)" /> で求まるため、<InlineMath math="f(\boldsymbol{e}_1) = f(1,0) = 3" />、<InlineMath math="f(\boldsymbol{e}_2) = f(0,1) = -5" /> と計算してもよい）</p>
+                        <p>求める条件は <InlineMath math="\varphi_i(p_j) = \delta_{ij}" />、すなわち</p>
+                        <BlockMath math="p_0(0) = 1, \quad p_0(1) = 0, \qquad p_1(0) = 0, \quad p_1(1) = 1" />
+                        <p className="mt-2">である（Definition 4.2-1）。1 次以下の多項式でこれをみたすのは <InlineMath math="p_0(x) = 1 - x" />、<InlineMath math="p_1(x) = x" /> である。これらは比例しないので線形独立であり、<InlineMath math="\dim V = 2" /> なので基底である。Theorem 4.2-1 より、その双対基底は <InlineMath math="\{\varphi_0, \varphi_1\}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={6}>
-                    <p>
-                        線形写像 <InlineMath math="f: \mathbb{R}^2 \to \mathbb{R}^2" /> を <InlineMath math="f\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2x - y \\ x + 3y \end{pmatrix}" /> とする。<br />
-                        <InlineMath math="(\mathbb{R}^2)^*" /> の元である線形汎関数 <InlineMath math="g(s, t) = 4s + t" /> に対して、双対写像 <InlineMath math="f^*(g)" /> はどのような関数になるか。変数 <InlineMath math="x, y" /> の式で表せ。
-                    </p>
+                    <p><InlineMath math="f(\boldsymbol{x}) = A\boldsymbol{x}" />、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 1 & 0 \end{pmatrix}" /> で定まる <InlineMath math="f: \mathbb{R}^2 \to \mathbb{R}^3" /> について、<InlineMath math="\mathbb{R}^3" /> と <InlineMath math="\mathbb{R}^2" /> の標準基底の双対基底に関する <InlineMath math="f^*" /> の表現行列を求め、それが <InlineMath math="A^T" /> であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            双対写像の定義（Definition 4.3-1）より、任意のベクトル <InlineMath math="\boldsymbol{x} = (x, y)^T" /> に対して
-                        </p>
-                        <BlockMath math="(f^*(g))(\boldsymbol{x}) = g(f(\boldsymbol{x}))" />
-                        <p>
-                            となる。<InlineMath math="f(\boldsymbol{x})" /> の結果を <InlineMath math="g" /> に代入すればよい。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            g(f(x, y)) &= g(2x - y, \, x + 3y) \\
-                            &= 4(2x - y) + 1(x + 3y) \\
-                            &= 8x - 4y + x + 3y \\
-                            &= 9x - y
-                            \end{aligned}
-                        " />
-                        <p>
-                            したがって、求める関数は <InlineMath math="(x, y) \mapsto 9x - y" /> である。
-                        </p>
+                        <p><InlineMath math="\mathbb{R}^3" /> の双対基底を <InlineMath math="\boldsymbol{e}_1^*, \boldsymbol{e}_2^*, \boldsymbol{e}_3^*" />、<InlineMath math="\mathbb{R}^2" /> の双対基底を <InlineMath math="\boldsymbol{\varepsilon}_1^*, \boldsymbol{\varepsilon}_2^*" /> とする。<InlineMath math="f(x, y) = (x + 2y,\ y,\ x)" /> なので（Definition 4.3-1）</p>
+                        <BlockMath math="f^*(\boldsymbol{e}_1^*) = \boldsymbol{\varepsilon}_1^* + 2\boldsymbol{\varepsilon}_2^*, \qquad f^*(\boldsymbol{e}_2^*) = \boldsymbol{\varepsilon}_2^*, \qquad f^*(\boldsymbol{e}_3^*) = \boldsymbol{\varepsilon}_1^*" />
+                        <p className="mt-2">である。係数を列に並べると</p>
+                        <BlockMath math="\begin{pmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \end{pmatrix} = A^T" />
+                        <p className="mt-2">であり、Proposition 4.3-2 と一致する（§4.3 備考）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="4" number={7}>
+                    <p><InlineMath math="V = \mathbb{R}^2" /> とし、<InlineMath math="\boldsymbol{x} = (1, 2)" /> に対応する <InlineMath math="V^{**}" /> の元を <InlineMath math="\Phi_{\boldsymbol{x}}" /> とする。<InlineMath math="\boldsymbol{e}_1^*" />、<InlineMath math="\boldsymbol{e}_2^*" /> を標準基底の双対基底とするとき、<InlineMath math="\Phi_{\boldsymbol{x}}(3\boldsymbol{e}_1^* - \boldsymbol{e}_2^*)" /> を求めよ。また、<InlineMath math="\Phi_{\boldsymbol{x}} = \Phi_{\boldsymbol{e}_1} + 2\Phi_{\boldsymbol{e}_2}" /> を確かめよ。</p>
+                    <ExerciseSolution>
+                        <p>自然な埋め込みは <InlineMath math="\Phi_{\boldsymbol{x}}(f) = f(\boldsymbol{x})" /> で定まる（Definition 4.4-2）。よって</p>
+                        <BlockMath math="\Phi_{\boldsymbol{x}}(3\boldsymbol{e}_1^* - \boldsymbol{e}_2^*) = 3 \cdot 1 - 2 = 1" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">任意の <InlineMath math="f \in V^*" /> について <InlineMath math="f(\boldsymbol{x}) = f(\boldsymbol{e}_1) + 2f(\boldsymbol{e}_2)" /> なので、<InlineMath math="\Phi_{\boldsymbol{x}}(f) = \Phi_{\boldsymbol{e}_1}(f) + 2\Phi_{\boldsymbol{e}_2}(f)" /> である。これは <InlineMath math="\boldsymbol{x} \mapsto \Phi_{\boldsymbol{x}}" /> の線形性（Proposition 4.4-1）の具体例である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -150,81 +83,34 @@ export default function Exercises2_1_Chapter4() {
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="4" number={7}>
-                    <p>
-                        <InlineMath math="V = \mathbb{R}^2" /> の基底を <InlineMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \boldsymbol{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}" /> とする。<br />
-                        この基底に対する双対基底 <InlineMath math="\boldsymbol{v}_1^*, \boldsymbol{v}_2^*" /> を求めよ。
-                        すなわち、任意のベクトル <InlineMath math="\boldsymbol{x} = \begin{pmatrix} x \\ y \end{pmatrix}" /> を入力したときにスカラーを返す関数として、<InlineMath math="\boldsymbol{v}_1^*(x, y)" /> と <InlineMath math="\boldsymbol{v}_2^*(x, y)" /> を具体的に <InlineMath math="x, y" /> の式で表せ。
-                    </p>
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p><InlineMath math="V" /> を有限次元ベクトル空間とし、<InlineMath math="\boldsymbol{x} \in V" />、<InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> とする。<InlineMath math="\varphi(\boldsymbol{x}) \neq 0" /> をみたす <InlineMath math="\varphi \in V^*" /> が存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            双対基底の定義（Theorem 4.2-1）より、以下の条件を満たす必要がある。
-                        </p>
-                        <BlockMath math="\boldsymbol{v}_1^*(\boldsymbol{v}_1) = 1, \quad \boldsymbol{v}_1^*(\boldsymbol{v}_2) = 0" />
-                        <BlockMath math="\boldsymbol{v}_2^*(\boldsymbol{v}_1) = 0, \quad \boldsymbol{v}_2^*(\boldsymbol{v}_2) = 1" />
-                        <p>
-                            線形汎関数を <InlineMath math="\boldsymbol{v}_1^*(x,y) = ax + by" /> とおく。条件を代入すると、
-                        </p>
-                        <BlockMath math="
-                            \begin{cases}
-                            a(1) + b(1) = 1 \\
-                            a(1) + b(-1) = 0
-                            \end{cases}
-                        " />
-                        <p>
-                            これを解くと、2式の和から <InlineMath math="2a = 1 \implies a = 1/2" />。差から <InlineMath math="2b = 1 \implies b = 1/2" />。
-                        </p>
-                        <p>
-                            同様に <InlineMath math="\boldsymbol{v}_2^*(x,y) = cx + dy" /> とおく。条件より、
-                        </p>
-                        <BlockMath math="
-                            \begin{cases}
-                            c(1) + d(1) = 0 \\
-                            c(1) + d(-1) = 1
-                            \end{cases}
-                        " />
-                        <p>
-                            これを解くと、2式の和から <InlineMath math="2c = 1 \implies c = 1/2" />。差から <InlineMath math="2d = -1 \implies d = -1/2" />。
-                        </p>
-                        <p>
-                            したがって、求める双対基底は以下の関数となる。
-                        </p>
-                        <BlockMath math="\boldsymbol{v}_1^*(x, y) = \frac{1}{2}x + \frac{1}{2}y" />
-                        <BlockMath math="\boldsymbol{v}_2^*(x, y) = \frac{1}{2}x - \frac{1}{2}y" />
+                        <p><InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> なので、<InlineMath math="\{\boldsymbol{x}\}" /> は線形独立である。Theorem 2.4-1 より、これを拡張して <InlineMath math="V" /> の基底 <InlineMath math="\{\boldsymbol{e}_1 = \boldsymbol{x}, \boldsymbol{e}_2, \ldots, \boldsymbol{e}_n\}" /> がとれる。その双対基底の <InlineMath math="\boldsymbol{e}_1^*" /> をとると（Definition 4.2-1）</p>
+                        <BlockMath math="\boldsymbol{e}_1^*(\boldsymbol{x}) = \boldsymbol{e}_1^*(\boldsymbol{e}_1) = 1 \neq 0" />
+                        <p className="mt-2">である。よって <InlineMath math="\varphi = \boldsymbol{e}_1^*" /> とすればよい。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={8}>
-                    <p>
-                        関数空間 <InlineMath math="V" /> を、実数全体で定義された2次以下の多項式の集合 <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> とする。<br />
-                        <InlineMath math="V" /> 上の線形汎関数 <InlineMath math="f_1, f_2, f_3" /> を次のように定義する。
-                    </p>
-                    <BlockMath math="f_1(p) = \int_0^1 p(x) dx, \quad f_2(p) = p'(0), \quad f_3(p) = p(1)" />
-                    <p>
-                        多項式 <InlineMath math="p(x) = 2x^2 - 3x + 1" /> に対して、これらの汎関数の値 <InlineMath math="f_1(p), f_2(p), f_3(p)" /> をそれぞれ計算せよ。
-                    </p>
+                <ExerciseProblem chapterId="4" number={9}>
+                    <p><InlineMath math="V" /> を <InlineMath math="n" /> 次元ベクトル空間、<InlineMath math="W" /> を <InlineMath math="k" /> 次元の部分空間とする。<InlineMath math="W^0 = \{\varphi \in V^* \mid \text{for all } \boldsymbol{w} \in W,\ \varphi(\boldsymbol{w}) = 0\}" /> とおくと、<InlineMath math="W^0" /> は <InlineMath math="V^*" /> の部分空間であり、<InlineMath math="\dim W^0 = n - k" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            それぞれ定義に従って計算する。
-                        </p>
-                        <p><strong><InlineMath math="f_1(p)" /> の計算：</strong></p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            f_1(p) &= \int_0^1 (2x^2 - 3x + 1) dx \\
-                            &= \left[ \frac{2}{3}x^3 - \frac{3}{2}x^2 + x \right]_0^1 \\
-                            &= \frac{2}{3} - \frac{3}{2} + 1 = \frac{4 - 9 + 6}{6} = \frac{1}{6}
-                            \end{aligned}
-                        " />
-                        <p><strong><InlineMath math="f_2(p)" /> の計算：</strong></p>
-                        <p>導関数は <InlineMath math="p'(x) = 4x - 3" /> である。これに <InlineMath math="x=0" /> を代入する。</p>
-                        <BlockMath math="
-                            f_2(p) = p'(0) = 4(0) - 3 = -3
-                        " />
-                        <p><strong><InlineMath math="f_3(p)" /> の計算：</strong></p>
-                        <p><InlineMath math="x=1" /> を代入する。</p>
-                        <BlockMath math="
-                            f_3(p) = p(1) = 2(1)^2 - 3(1) + 1 = 2 - 3 + 1 = 0
-                        " />
+                        <p>部分空間であること：零汎関数は <InlineMath math="W^0" /> に属する。<InlineMath math="\varphi, \psi \in W^0" /> ならば、<InlineMath math="\boldsymbol{w} \in W" /> について <InlineMath math="(\varphi + \psi)(\boldsymbol{w}) = 0" />、<InlineMath math="(c\varphi)(\boldsymbol{w}) = 0" /> である（Theorem 1.3-1）。</p>
+                        <p className="mt-2">次元：<InlineMath math="W" /> の基底 <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_k" /> を <InlineMath math="V" /> の基底 <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_n" /> に拡張し（Theorem 2.4-1）、双対基底を <InlineMath math="\boldsymbol{e}_1^*, \ldots, \boldsymbol{e}_n^*" /> とする（Theorem 4.2-1）。<InlineMath math="W^0 = \mathrm{Span}\{\boldsymbol{e}_{k+1}^*, \ldots, \boldsymbol{e}_n^*\}" /> を示す。</p>
+                        <p className="mt-2"><InlineMath math="j > k" /> のとき、<InlineMath math="\boldsymbol{e}_j^*" /> は <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_k" /> で <InlineMath math="0" /> なので、その線形結合である <InlineMath math="W" /> の元でも <InlineMath math="0" /> である。よって <InlineMath math="\boldsymbol{e}_j^* \in W^0" /> である。</p>
+                        <p className="mt-2">逆に <InlineMath math="\varphi \in W^0" /> とする。<InlineMath math="\psi = \sum_{i=1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> は各 <InlineMath math="\boldsymbol{e}_j" /> で <InlineMath math="\varphi(\boldsymbol{e}_j)" /> をとるので、線形写像は基底での値で決まることから <InlineMath math="\varphi = \psi" /> である（Example 3.1-6）。<InlineMath math="i \leq k" /> では <InlineMath math="\varphi(\boldsymbol{e}_i) = 0" /> なので、<InlineMath math="\varphi = \sum_{i=k+1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\boldsymbol{e}_{k+1}^*, \ldots, \boldsymbol{e}_n^*" /> は基底の一部なので線形独立である。よって <InlineMath math="\dim W^0 = n - k" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="4" number={10}>
+                    <p><InlineMath math="f: V \to W" /> を線形写像とする。<InlineMath math="f" /> が全射ならば、双対写像 <InlineMath math="f^*: W^* \to V^*" /> は単射であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f^*" /> は線形写像なので（Proposition 4.3-1）、<InlineMath math="\mathrm{Ker}\,f^* = \{0\}" /> を示せばよい（Proposition 3.2-4）。</p>
+                        <p className="mt-2"><InlineMath math="g \in W^*" /> が <InlineMath math="f^*(g) = 0" /> をみたすとする。Definition 4.3-1 より、すべての <InlineMath math="\boldsymbol{x} \in V" /> について <InlineMath math="g(f(\boldsymbol{x})) = 0" /> である。<InlineMath math="f" /> は全射なので、任意の <InlineMath math="\boldsymbol{w} \in W" /> は <InlineMath math="\boldsymbol{w} = f(\boldsymbol{x})" /> と書ける。よって <InlineMath math="g(\boldsymbol{w}) = 0" /> であり、<InlineMath math="g" /> は零汎関数である。したがって <InlineMath math="f^*" /> は単射である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

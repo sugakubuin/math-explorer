@@ -25,10 +25,24 @@ export default function SecondCountability() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.6-1 (第二可算性の判定)">
+                <p><InlineMath math="\mathbb{R}^n" /> は、有理点を中心とし有理数を半径とする開球の全体が可算な開基をなす（Example 1.3-5）ので、第二可算である。</p>
+                <p className="mt-2">一方、非可算集合 <InlineMath math="X" /> に離散位相を入れた空間は第二可算でない。各点 <InlineMath math="x" /> に対して <InlineMath math="\{x\}" /> は開集合であり、<InlineMath math="\{x\}" /> を和集合として表せる開基の元は <InlineMath math="\{x\}" /> 自身に限られる。したがって開基は <InlineMath math="\{x\}" /> をすべて含まなければならず、非可算個の元が必要である。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> において、有理数を中心とし半径が有理数である開球の全体を考えると、
                 これは可算集合であり、かつ開基をなすため、ユークリッド空間は第二可算空間です。
             </p>
+
+            <ContentBox type="definition" title="Definition 2.6-2 (リンデレーフ空間)">
+                <p>位相空間 <InlineMath math="X" /> が <b>リンデレーフ空間（Lindelöf space）</b> であるとは、<InlineMath math="X" /> の任意の開被覆（開集合の族で <InlineMath math="X" /> を覆うもの）が、可算個の元からなる部分被覆をもつことをいう。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.6-2 (リンデレーフ性の例)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相はリンデレーフである。たとえば開被覆 <InlineMath math="\{(-n, n) \mid n \in \mathbb{N}\}" /> は、そのまま可算である。また、区間の族 <InlineMath math="\{(x - 1, x + 1) \mid x \in \mathbb{R}\}" /> は非可算個であるが、整数 <InlineMath math="k" /> に対する <InlineMath math="(k - 1, k + 1)" /> の可算個だけで <InlineMath math="\mathbb{R}" /> を覆える。</p>
+                <p className="mt-2">一方、非可算集合に離散位相を入れた空間はリンデレーフでない。1点集合の族 <InlineMath math="\{\{x\} \mid x \in X\}" /> は開被覆であるが、可算個の部分族では <InlineMath math="X" /> を覆えない。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -56,35 +70,10 @@ export default function SecondCountability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\mathcal{B} = \{B_n\}_{n=1}^\infty" /> を可算な開基とする。
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4 ml-4">
-                    <li>
-                        <strong>C2 <InlineMath math="\implies" /> C1：</strong>
-                        <br />
-                        任意の点 <InlineMath math="x \in X" /> に対して、<InlineMath math="\mathcal{B}_x = \{ B \in \mathcal{B} \mid x \in B \}" /> とおく。
-                        これは可算集合 <InlineMath math="\mathcal{B}" /> の部分集合なので可算である。
-                        任意の近傍 <InlineMath math="V \in \mathcal{V}(x)" /> に対し、開基の定義より <InlineMath math="x \in B \subset V" /> を満たす <InlineMath math="B \in \mathcal{B}" /> が存在する。
-                        この <InlineMath math="B" /> は定義より <InlineMath math="\mathcal{B}_x" /> の元である。
-                        よって <InlineMath math="\mathcal{B}_x" /> は <InlineMath math="x" /> の可算な近傍基であり、<InlineMath math="X" /> は C1 である。
-                    </li>
-                    <li>
-                        <strong>C2 <InlineMath math="\implies" /> 可分：</strong>
-                        <br />
-                        各 <InlineMath math="B_n \neq \emptyset" /> から一点ずつ <InlineMath math="x_n \in B_n" /> を選び、集合 <InlineMath math="D = \{x_n \mid B_n \neq \emptyset\}" /> を作る。
-                        <InlineMath math="D" /> は可算集合である。
-                        任意の空でない開集合 <InlineMath math="U" /> に対し、開基の定義よりある <InlineMath math="B_n \neq \emptyset" /> が存在して <InlineMath math="B_n \subset U" /> となる。
-                        このとき <InlineMath math="x_n \in B_n \subset U" /> より <InlineMath math="D \cap U \neq \emptyset" /> である。
-                        これは <InlineMath math="D" /> が <InlineMath math="X" /> で稠密であることを意味する。
-                    </li>
-                    <li>
-                        <strong>C2 <InlineMath math="\implies" /> リンデレーフ（概略）：</strong>
-                        <br />
-                        空間全体を覆うような開集合の集まり（開被覆）が与えられたとき、それらの中から<strong>可算個</strong>だけを選び出しても、まだ全体を覆い尽くせるという性質をリンデレーフの性質という（詳細は Chapter 7 参照）。
-                        第二可算空間では、任意の開集合を開基の元の和集合として表せるため、この「選別」が開基の可算性を経由して可能になる。
-                    </li>
-                </ol>
+                <p><InlineMath math="\mathcal{B} = \{B_n\}_{n=1}^\infty" /> を可算な開基とする。</p>
+                <p className="mt-2">(1) C2 <InlineMath math="\Rightarrow" /> C1：点 <InlineMath math="x \in X" /> に対して <InlineMath math="\mathcal{B}_x = \{ B \in \mathcal{B} \mid x \in B \}" /> とおく。これは可算集合 <InlineMath math="\mathcal{B}" /> の部分集合なので可算である。任意の近傍 <InlineMath math="V" /> に対し、<InlineMath math="x \in U \subset V" /> をみたす開集合 <InlineMath math="U" /> があり、<InlineMath math="U" /> は開基の元の和集合であるから、<InlineMath math="x \in B \subset U \subset V" /> をみたす <InlineMath math="B \in \mathcal{B}" /> がある。この <InlineMath math="B" /> は <InlineMath math="\mathcal{B}_x" /> の元である。よって <InlineMath math="\mathcal{B}_x" /> は <InlineMath math="x" /> の可算な近傍基であり、<InlineMath math="X" /> は C1 である。</p>
+                <p className="mt-2">(2) C2 <InlineMath math="\Rightarrow" /> 可分：空でない各 <InlineMath math="B_n" /> から点 <InlineMath math="x_n \in B_n" /> を1つ選び、<InlineMath math="D = \{x_n\}" /> とおく。<InlineMath math="D" /> は可算である。空でない任意の開集合 <InlineMath math="U" /> は、開基の元の和集合であるから、<InlineMath math="B_n \subset U" /> をみたす空でない <InlineMath math="B_n" /> を含む。このとき <InlineMath math="x_n \in B_n \subset U" /> であるから <InlineMath math="D \cap U \neq \emptyset" /> である。Proposition 2.3-1 により <InlineMath math="D" /> は <InlineMath math="X" /> で稠密であり、<InlineMath math="X" /> は可分である。</p>
+                <p className="mt-2">(3) C2 <InlineMath math="\Rightarrow" /> リンデレーフ：<InlineMath math="\{U_\alpha\}_{\alpha \in \Lambda}" /> を <InlineMath math="X" /> の開被覆とする。ある <InlineMath math="U_\alpha" /> に含まれるような <InlineMath math="B_n" /> の添字 <InlineMath math="n" /> の全体を <InlineMath math="N" /> とし、各 <InlineMath math="n \in N" /> に対して <InlineMath math="B_n \subset U_{\alpha_n}" /> をみたす <InlineMath math="\alpha_n" /> を1つ選ぶ。任意の <InlineMath math="x \in X" /> について、<InlineMath math="x \in U_\alpha" /> をみたす <InlineMath math="\alpha" /> があり、開基の性質から <InlineMath math="x \in B_n \subset U_\alpha" /> をみたす <InlineMath math="n" /> があるので <InlineMath math="n \in N" /> であり、<InlineMath math="x \in B_n \subset U_{\alpha_n}" /> となる。したがって <InlineMath math="\{U_{\alpha_n}\}_{n \in N}" /> は可算個の部分被覆である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -99,22 +88,10 @@ export default function SecondCountability() {
             </p>
 
             <ContentBox type="remark" title="公理の強弱と反例">
-                <p>
-                    一般に <strong>C2 <InlineMath math="\implies" /> C1</strong> および <strong>C2 <InlineMath math="\implies" /> 可分</strong> が成り立ちますが、その逆は必ずしも成り立ちません。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
-                    <li>
-                        <strong>可分 ⇏ C2</strong>：例えば、実数直線に「補可算位相」（可算集合の補集合を開集合とする位相）を入れると、
-                        可分ではありますが第二可算ではありません。
-                    </li>
-                    <li>
-                        <strong>C1 ⇏ C2</strong>：非可算個の点からなる離散空間は第一可算ですが、第二可算ではありません。
-                    </li>
-                </ul>
-                <p className="mt-4">
-                    ただし、非常に重要な例外として、<strong>距離空間においてはこれら 3 つ（C2, 可分, リンデレーフ）はすべて同値</strong>になります。
-                    これが、実数や多変数の解析が非常に扱いやすい理由の根源にあります。
-                </p>
+                <p>一般に C2 <InlineMath math="\Rightarrow" /> C1 および C2 <InlineMath math="\Rightarrow" /> 可分 が成り立ちますが、逆は一般には成り立ちません。</p>
+                <p className="mt-2">C1 でも C2 でない例：非可算集合に離散位相を入れた空間は第一可算ですが、第二可算ではありません（Example 2.6-1）。</p>
+                <p className="mt-2">可分でも C2 でない例：ゾルゲンフライ直線（Example 1.3-2 の位相）は、有理数全体 <InlineMath math="\mathbb{Q}" /> が稠密で可分であり、各点 <InlineMath math="x" /> で <InlineMath math="\{[x, x + 1/n)\}" /> が近傍基となって第一可算ですが、第二可算ではありません。また、非可算集合に有限補位相を入れた空間は可分ですが、第一可算でもありません（Example 2.5-2）。</p>
+                <p className="mt-2">ただし、距離空間においては、C2、可分、リンデレーフの 3 つがすべて同値になることが知られています（第9章）。これが、実数や多変数の解析が扱いやすい理由の根源にあります。</p>
             </ContentBox>
 
             {/* まとめ */}

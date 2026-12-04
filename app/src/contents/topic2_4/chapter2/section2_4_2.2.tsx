@@ -93,6 +93,36 @@ export default function SurjectiveInjectiveBijective() {
                 これは写像の重要な落とし穴の一つです。
             </p>
 
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <h2 className="text-2xl font-bold mt-8 mb-6">有限集合上の写像</h2>
+
+            <p>
+                有限集合の間の写像では、単射性と全射性が結びつきます。無限集合では成り立たないこの性質は、§5.1 で扱う「無限集合の奇妙な性質」と対照をなします。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-1 (有限集合上の写像の単射性と全射性)">
+                <p><InlineMath math="A, B" /> を元の個数が等しい有限集合とし、<InlineMath math="f \colon A \to B" /> を写像とする。このとき、<InlineMath math="f" /> が単射であること、<InlineMath math="f" /> が全射であること、<InlineMath math="f" /> が全単射であることは、互いに同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="A, B" /> の元の個数を <InlineMath math="n" /> とする。</p>
+                <p className="mt-2">単射ならば全射：<InlineMath math="f" /> が単射ならば <InlineMath math="f(A)" /> の元の個数は <InlineMath math="n" /> である。<InlineMath math="f(A) \subset B" /> であり <InlineMath math="B" /> の元の個数も <InlineMath math="n" /> であるから、<InlineMath math="f(A) = B" /> である。</p>
+                <p className="mt-2">全射ならば単射：<InlineMath math="f" /> が全射で単射でないとすると、<InlineMath math="f(a_1) = f(a_2)" /> となる <InlineMath math="a_1 \ne a_2" /> が存在し、<InlineMath math="f(A)" /> の元の個数は <InlineMath math="n" /> より小さい。これは <InlineMath math="f(A) = B" /> に反する。したがって <InlineMath math="f" /> は単射である。</p>
+                <p className="mt-2">以上より、単射と全射は同値であり、どちらもそのとき全単射である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                有限集合では単射と全射が一致します。この性質が、無限集合では成り立たなくなることを具体例で確認しておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-2 (有限と無限の違い)">
+                <p><InlineMath math="A = B = \{1, 2, 3\}" /> とすると、<InlineMath math="f(1) = 2" />、<InlineMath math="f(2) = 3" />、<InlineMath math="f(3) = 1" /> で定める写像 <InlineMath math="f \colon A \to B" /> は単射であり、命題により全射でもある。実際、<InlineMath math="f(A) = \{2, 3, 1\} = B" /> である。</p>
+                <p className="mt-2">一方、無限集合では成り立たない。<InlineMath math="g \colon \mathbb{N} \to \mathbb{N}" />、<InlineMath math="g(n) = n + 1" /> は単射であるが、<InlineMath math="1" /> に写される元がないので全射でない。</p>
+            </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">判定の注意</h2>

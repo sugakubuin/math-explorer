@@ -6,228 +6,130 @@ export default function Exercises2_4_Chapter1() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        次の内包的記法で表された集合を、外延的記法（要素を列挙する形）で表せ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li><InlineMath math="A = \{ n \in \mathbb{N} \mid n \text{ は 12 の約数 } \}" /></li>
-                        <li><InlineMath math="B = \{ x \in \mathbb{R} \mid x^2 - 5x + 6 = 0 \}" /></li>
-                    </ol>
+                    <p><InlineMath math="A = \{1, \{2\}, \{1, 2\}\}" /> とする。次の各主張の真偽を答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="1 \in A" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\{1\} \subset A" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\{2\} \in A" /></p>
+                    <p className="mt-2">(4) <InlineMath math="\{2\} \subset A" /></p>
+                    <p className="mt-2">(5) <InlineMath math="\emptyset \subset A" /></p>
+                    <p className="mt-2">(6) <InlineMath math="\{1, 2\} \subset A" /></p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>12 の正の約数を列挙して、<b><InlineMath math="A = \{1, 2, 3, 4, 6, 12\}" /></b>。</li>
-                            <li>方程式 <InlineMath math="(x-2)(x-3) = 0" /> の解を求めて、<b><InlineMath math="B = \{2, 3\}" /></b>。</li>
-                        </ol>
+                        <p><InlineMath math="A" /> の元は <InlineMath math="1" />、<InlineMath math="\{2\}" />、<InlineMath math="\{1, 2\}" /> の 3 つである。元であること（<InlineMath math="\in" />）と部分集合であること（<InlineMath math="\subset" />）を区別する（§1.1 備考）。</p>
+                        <p className="mt-4">(1) 真。<InlineMath math="1" /> は <InlineMath math="A" /> の元である。</p>
+                        <p className="mt-4">(2) 真。<InlineMath math="\{1\}" /> の唯一の元 <InlineMath math="1" /> が <InlineMath math="A" /> に属する（Definition 1.1-3）。</p>
+                        <p className="mt-4">(3) 真。<InlineMath math="\{2\}" /> は <InlineMath math="A" /> の元である。</p>
+                        <p className="mt-4">(4) 偽。<InlineMath math="\{2\}" /> の元 <InlineMath math="2" /> は <InlineMath math="A" /> の元でない。</p>
+                        <p className="mt-4">(5) 真。空集合はどの集合の部分集合でもある（Example 1.1-4）。</p>
+                        <p className="mt-4">(6) 偽。<InlineMath math="\{1, 2\}" /> は <InlineMath math="A" /> の元ではあるが、その元 <InlineMath math="2" /> が <InlineMath math="A" /> に属さないので、部分集合ではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        <InlineMath math="A = \{1, 2\}" /> とするとき、次の集合を外延的記法で表せ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li><InlineMath math="A" /> のべき集合 <InlineMath math="\mathcal{P}(A)" /></li>
-                        <li>直積集合 <InlineMath math="A \times A" /></li>
-                    </ol>
+                    <p>全体集合を <InlineMath math="U = \{1, 2, 3, 4, 5, 6\}" />、<InlineMath math="A = \{1, 2, 3, 4\}" />、<InlineMath math="B = \{3, 4, 5\}" /> とする。<InlineMath math="A \cup B" />、<InlineMath math="A \cap B" />、<InlineMath math="A \setminus B" />、<InlineMath math="A^c" /> を求めよ。また、<InlineMath math="(A \cup B)^c = A^c \cap B^c" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li><InlineMath math="A" /> のすべての部分集合を列挙して、<b><InlineMath math="\mathcal{P}(A) = \{ \emptyset, \{1\}, \{2\}, \{1, 2\} \}" /></b>。</li>
-                            <li><InlineMath math="A" /> の元のすべての順序対を列挙して、<b><InlineMath math="A \times A = \{ (1, 1), (1, 2), (2, 1), (2, 2) \}" /></b>。</li>
-                        </ol>
+                        <p>Definition 1.2-1 より</p>
+                        <BlockMath math="A \cup B = \{1, 2, 3, 4, 5\}, \quad A \cap B = \{3, 4\}, \quad A \setminus B = \{1, 2\}, \quad A^c = \{5, 6\}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="(A \cup B)^c = \{6\}" /> である。<InlineMath math="B^c = \{1, 2, 6\}" /> なので <InlineMath math="A^c \cap B^c = \{5, 6\} \cap \{1, 2, 6\} = \{6\}" /> であり、両者は一致する（Theorem 1.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        集合 <InlineMath math="A, B, C" /> が次のように与えられているとき、指定された集合を求めよ。<br />
-                        <InlineMath math="A = \{1, 2, 3, 4\}, \ B = \{3, 4, 5, 6\}, \ C = \{2, 4, 6, 8\}" />
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li><InlineMath math="(A \cap B) \cup C" /></li>
-                        <li><InlineMath math="A \setminus (B \cup C)" /></li>
-                    </ol>
+                    <p><InlineMath math="X = \{a, b, c\}" /> のべき集合 <InlineMath math="\mathcal{P}(X)" /> の元をすべて書き、その個数を答えよ。また、<InlineMath math="A = \{1, 2\}" />、<InlineMath math="B = \{x, y\}" /> の直積 <InlineMath math="A \times B" /> を書け。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <InlineMath math="A \cap B = \{3, 4\}" /> であるから、<br />
-                                <b><InlineMath math="(A \cap B) \cup C = \{3, 4\} \cup \{2, 4, 6, 8\} = \{2, 3, 4, 6, 8\}" /></b>。
-                            </li>
-                            <li>
-                                <InlineMath math="B \cup C = \{2, 3, 4, 5, 6, 8\}" /> であるから、<br />
-                                <b><InlineMath math="A \setminus (B \cup C) = \{1, 2, 3, 4\} \setminus \{2, 3, 4, 5, 6, 8\} = \{1\}" /></b>。
-                            </li>
-                        </ol>
+                        <BlockMath math="\mathcal{P}(X) = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}" />
+                        <p className="mt-2">であり、元の個数は <InlineMath math="2^3 = 8" /> である（Proposition 1.3-1）。べき集合は <InlineMath math="P(X)" />、<InlineMath math="\mathfrak{P}(X)" />、<InlineMath math="2^X" /> とも書く（Definition 1.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="A \times B = \{(1, x), (1, y), (2, x), (2, y)\}" /> である（Definition 1.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        集合の包含関係について、以下の命題が真か偽か答えよ。偽の場合は反例を挙げよ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li><InlineMath math="A \subset B" /> かつ <InlineMath math="B \subset C" /> ならば <InlineMath math="A \subset C" /> である。</li>
-                        <li><InlineMath math="A \cup B = A \cup C" /> ならば <InlineMath math="B = C" /> である。</li>
-                    </ol>
+                    <p>任意の集合 <InlineMath math="A, B, C" /> について</p>
+                    <BlockMath math="A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)" />
+                    <p className="mt-2">が成り立つことを、元の帰属を追って示せ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <b>真</b>。定義より、任意の <InlineMath math="x \in A" /> について <InlineMath math="x \in B" /> であり、さらに <InlineMath math="x \in C" /> となるため、<InlineMath math="A \subset C" /> が成り立つ。
-                            </li>
-                            <li>
-                                <b>偽</b>。反例として、<InlineMath math="A = \{1, 2\}, B = \{1\}, C = \{2\}" /> とすると、<InlineMath math="A \cup B = \{1, 2\}, A \cup C = \{1, 2\}" /> となり等しいが、<InlineMath math="B \neq C" /> である。
-                            </li>
-                        </ol>
+                        <p>各元について、左辺に属することと右辺に属することが同値であることを示す（Proposition 1.1-2）。</p>
+                        <BlockMath math="x \in A \setminus (B \cup C) \iff x \in A \text{ and } x \notin B \text{ and } x \notin C" />
+                        <p className="mt-2">である。<InlineMath math="x \notin B \cup C" /> は「<InlineMath math="x \notin B" /> かつ <InlineMath math="x \notin C" />」と同値だからである。右辺は「<InlineMath math="x \in A" /> かつ <InlineMath math="x \notin B" />」かつ「<InlineMath math="x \in A" /> かつ <InlineMath math="x \notin C" />」であり、これは <InlineMath math="(A \setminus B) \cap (A \setminus C)" /> に属することと同値である。各段階が同値変形なので、両辺は等しい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        全体集合を <InlineMath math="U = \{ n \in \mathbb{N} \mid n \leq 10 \}" /> とし、その部分集合を <InlineMath math="A = \{2, 4, 6, 8, 10\}, \ B = \{3, 6, 9\}" /> とする。<br />
-                        ド・モルガンの法則 <InlineMath math="(A \cup B)^c = A^c \cap B^c" /> が成り立つことを、各辺の集合を具体的に求めて確認せよ。
-                    </p>
+                    <p>次の集合を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\bigcup_{n=1}^\infty \left[\frac{1}{n}, 2\right]" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\bigcap_{n=1}^\infty \left(-\frac{1}{n}, \frac{1}{n}\right)" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\bigcap_{n=1}^\infty \left(0, \frac{1}{n}\right)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            まず、各集合の補集合と和集合を求める：
-                        </p>
-                        <ul className="list-disc list-inside ml-4 space-y-1">
-                            <li><InlineMath math="A \cup B = \{2, 3, 4, 6, 8, 9, 10\}" /></li>
-                            <li><InlineMath math="A^c = \{1, 3, 5, 7, 9\}" /></li>
-                            <li><InlineMath math="B^c = \{1, 2, 4, 5, 7, 8, 10\}" /></li>
-                        </ul>
-                        <p className="mt-4">
-                            各辺を計算すると：
-                        </p>
-                        <ul className="list-disc list-inside ml-4 space-y-1">
-                            <li>左辺：<InlineMath math="(A \cup B)^c = \{1, 5, 7\}" /></li>
-                            <li>右辺：<InlineMath math="A^c \cap B^c = \{1, 5, 7\}" /></li>
-                        </ul>
-                        <p className="mt-4">
-                            両者は一致するため、ド・モルガンの法則が成り立つことが確認できた。
-                        </p>
+                        <p>Definition 1.2-2 に従う。</p>
+                        <p className="mt-4">(1) <InlineMath math="(0, 2]" /> である。各 <InlineMath math="\left[\frac{1}{n}, 2\right]" /> は <InlineMath math="(0, 2]" /> に含まれる。逆に <InlineMath math="0 < x \leq 2" /> ならば、<InlineMath math="\frac{1}{n} \leq x" /> となる <InlineMath math="n" /> があり、<InlineMath math="x \in \left[\frac{1}{n}, 2\right]" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\{0\}" /> である。<InlineMath math="0" /> はすべての区間に属する。<InlineMath math="x \neq 0" /> ならば <InlineMath math="\frac{1}{n} \leq |x|" /> となる <InlineMath math="n" /> があり、<InlineMath math="x" /> はその区間に属さない。</p>
+                        <p className="mt-4">(3) <InlineMath math="\emptyset" /> である。<InlineMath math="x \leq 0" /> はどの区間にも属さず、<InlineMath math="x > 0" /> は <InlineMath math="\frac{1}{n} \leq x" /> となる <InlineMath math="n" /> の区間に属さない（Example 1.2-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        空集合 <InlineMath math="\emptyset" /> と、ある空ではない集合 <InlineMath math="A" /> について、次の問いに答えよ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li>直積集合 <InlineMath math="A \times \emptyset" /> はどのような集合か。</li>
-                        <li>空集合のべき集合 <InlineMath math="\mathcal{P}(\emptyset)" /> を求めよ。</li>
-                    </ol>
+                    <p>次を示せ。</p>
+                    <p className="mt-2">(1) 任意の集合 <InlineMath math="A, B, C" /> について <InlineMath math="A \times (B \cap C) = (A \times B) \cap (A \times C)" /> である。</p>
+                    <p className="mt-2">(2) <InlineMath math="(A \times B) \cup (C \times D) = (A \cup C) \times (B \cup D)" /> は一般には成り立たない。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <b>空集合 <InlineMath math="\emptyset" /></b>。直積の定義は <InlineMath math="\{ (a, b) \mid a \in A, b \in \emptyset \}" /> であるが、<InlineMath math="\emptyset" /> には元が存在しないため、順序対を構成することができない。
-                            </li>
-                            <li>
-                                <b><InlineMath math="\{ \emptyset \}" /></b>。空集合の唯一の部分集合は空集合自身である。よってそれを元に持つ集合となる。（空集合ではないことに注意）
-                            </li>
-                        </ol>
+                        <p>(1) <InlineMath math="(a, x) \in A \times (B \cap C)" /> は「<InlineMath math="a \in A" /> かつ <InlineMath math="x \in B" /> かつ <InlineMath math="x \in C" />」と同値である。これは「<InlineMath math="(a, x) \in A \times B" /> かつ <InlineMath math="(a, x) \in A \times C" />」と同値なので、両辺は等しい（Proposition 1.3-2）。</p>
+                        <p className="mt-4">(2) <InlineMath math="A = B = \{1\}" />、<InlineMath math="C = D = \{2\}" /> とすると、左辺は <InlineMath math="\{(1, 1), (2, 2)\}" /> である。右辺は <InlineMath math="\{1, 2\} \times \{1, 2\}" /> で、<InlineMath math="(1, 2)" /> を含むので左辺と異なる（Example 1.3-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        自然数の集合族 <InlineMath math="A_n = \{ x \in \mathbb{N} \mid x \geq n \} \ (n \in \mathbb{N})" /> について、次の集合を求めよ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li><InlineMath math="\bigcup_{n=1}^{10} A_n" /></li>
-                        <li><InlineMath math="\bigcap_{n=1}^{\infty} A_n" /></li>
-                    </ol>
+                    <p><InlineMath math="A = \{\emptyset, \{\emptyset\}\}" /> とし、<InlineMath math="R_A = \{x \in A \mid x \notin x\}" /> とおく。<InlineMath math="R_A" /> を求め、<InlineMath math="R_A \notin A" /> であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <InlineMath math="A_1 \supset A_2 \supset \dots \supset A_{10}" /> であるから、和集合は最も大きい <b><InlineMath math="A_1 = \mathbb{N}" /></b> である。
-                            </li>
-                            <li>
-                                任意の自然数 <InlineMath math="k" /> に対して、それより大きい <InlineMath math="n = k+1" /> を選べば <InlineMath math="k \notin A_n" /> となる。よって、すべての <InlineMath math="n" /> に共通して属する自然数は存在しない。したがって <b><InlineMath math="\emptyset" /></b> である。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="\emptyset \notin \emptyset" /> である（空集合は元をもたない）。<InlineMath math="\{\emptyset\}" /> の唯一の元は <InlineMath math="\emptyset" /> で、<InlineMath math="\{\emptyset\} \neq \emptyset" /> なので <InlineMath math="\{\emptyset\} \notin \{\emptyset\}" /> である。よって <InlineMath math="A" /> のどちらの元も条件をみたし、<InlineMath math="R_A = A" /> である。</p>
+                        <p className="mt-2"><InlineMath math="A" /> の元は <InlineMath math="\emptyset" />（元が 0 個）と <InlineMath math="\{\emptyset\}" />（元が 1 個）であり、元を 2 個もつ <InlineMath math="R_A" /> はどちらとも等しくない。よって <InlineMath math="R_A \notin A" /> であり、Proposition 1.4-1 と合っている（Example 1.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        任意の集合 <InlineMath math="A, B, C" /> について、次の分配法則が成り立つことを証明せよ。
-                        <BlockMath math="A \cup (B \cap C) = (A \cup B) \cap (A \cup C)" />
-                    </p>
+                    <p>任意の集合 <InlineMath math="A, B" /> について、次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A \subset B" /> であることと、<InlineMath math="\mathcal{P}(A) \subset \mathcal{P}(B)" /> であることは同値である。</p>
+                    <p className="mt-2">(2) <InlineMath math="\mathcal{P}(A) \cap \mathcal{P}(B) = \mathcal{P}(A \cap B)" /> である。</p>
+                    <p className="mt-2">(3) <InlineMath math="\mathcal{P}(A) \cup \mathcal{P}(B) \subset \mathcal{P}(A \cup B)" /> であり、等号は一般には成り立たない。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 1.1-2 に従い、両方向の包含関係を示す。
-                        </p>
-                        <p className="mt-4">
-                            <b>(i) <InlineMath math="A \cup (B \cap C) \subset (A \cup B) \cap (A \cup C)" /> の証明：</b><br />
-                            <InlineMath math="x \in A \cup (B \cap C)" /> とすると、<InlineMath math="x \in A" /> または <InlineMath math="x \in B \cap C" /> である。
-                        </p>
-                        <ul className="list-disc list-inside ml-4 space-y-1">
-                            <li><InlineMath math="x \in A" /> のとき、<InlineMath math="x \in A \cup B" /> かつ <InlineMath math="x \in A \cup C" /> であるから、<InlineMath math="x \in (A \cup B) \cap (A \cup C)" />。</li>
-                            <li><InlineMath math="x \in B \cap C" /> のとき、<InlineMath math="x \in B" /> かつ <InlineMath math="x \in C" /> である。よって <InlineMath math="x \in A \cup B" /> かつ <InlineMath math="x \in A \cup C" /> となり、<InlineMath math="x \in (A \cup B) \cap (A \cup C)" />。</li>
-                        </ul>
-                        <p className="mt-4">
-                            <b>(ii) <InlineMath math="(A \cup B) \cap (A \cup C) \subset A \cup (B \cap C)" /> の証明：</b><br />
-                            <InlineMath math="x \in (A \cup B) \cap (A \cup C)" /> とすると、<InlineMath math="x \in A \cup B" /> かつ <InlineMath math="x \in A \cup C" /> である。
-                        </p>
-                        <ul className="list-disc list-inside ml-4 space-y-1">
-                            <li><InlineMath math="x \in A" /> ならば、直ちに <InlineMath math="x \in A \cup (B \cap C)" /> である。</li>
-                            <li><InlineMath math="x \notin A" /> と仮定すると、<InlineMath math="x \in A \cup B \implies x \in B" /> であり、同様に <InlineMath math="x \in A \cup C \implies x \in C" /> である。よって <InlineMath math="x \in B \cap C" /> となり、<InlineMath math="x \in A \cup (B \cap C)" /> が成り立つ。</li>
-                        </ul>
-                        <p className="mt-4">
-                            以上より、両方向の包含関係が示されたため、等号が成立する。
-                        </p>
+                        <p>(1) <InlineMath math="A \subset B" /> とする。<InlineMath math="S \in \mathcal{P}(A)" /> ならば <InlineMath math="S \subset A \subset B" /> なので <InlineMath math="S \in \mathcal{P}(B)" /> である。逆に <InlineMath math="\mathcal{P}(A) \subset \mathcal{P}(B)" /> とすると、<InlineMath math="A \in \mathcal{P}(A)" /> なので <InlineMath math="A \in \mathcal{P}(B)" />、すなわち <InlineMath math="A \subset B" /> である（Definition 1.3-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="S \in \mathcal{P}(A) \cap \mathcal{P}(B)" /> は「<InlineMath math="S \subset A" /> かつ <InlineMath math="S \subset B" />」と同値であり、これは <InlineMath math="S \subset A \cap B" /> と同値である。</p>
+                        <p className="mt-4">(3) <InlineMath math="S \subset A" /> または <InlineMath math="S \subset B" /> ならば <InlineMath math="S \subset A \cup B" /> なので、包含が成り立つ。<InlineMath math="A = \{1\}" />、<InlineMath math="B = \{2\}" /> とすると、<InlineMath math="\{1, 2\} \in \mathcal{P}(A \cup B)" /> だが、<InlineMath math="\{1, 2\}" /> は <InlineMath math="\mathcal{P}(A)" /> にも <InlineMath math="\mathcal{P}(B)" /> にも属さない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        <b>ラッセルのパラドックス</b>に関連して、次の問いに答えよ。<br />
-                        集合 <InlineMath math="R" /> を <InlineMath math="R = \{ x \mid x \notin x \}" /> と定義したとき、<InlineMath math="R \in R" /> および <InlineMath math="R \notin R" /> のいずれの仮定も矛盾を導くことを説明せよ。
-                    </p>
+                    <p>集合 <InlineMath math="A, B" /> の対称差を <InlineMath math="A \triangle B = (A \setminus B) \cup (B \setminus A)" /> と定める。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A \triangle B = (A \cup B) \setminus (A \cap B)" /></p>
+                    <p className="mt-2">(2) <InlineMath math="(A \triangle B) \triangle C = A \triangle (B \triangle C)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.4-1 の証明に基づき説明する：
-                        </p>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <b><InlineMath math="R \in R" /> と仮定した場合</b>：<br />
-                                <InlineMath math="R" /> は自身の定義を満たす元であるはずだが、定義によれば「自分自身を元として含まない（<InlineMath math="x \notin x" />）」必要がある。これは矛盾である。
-                            </li>
-                            <li>
-                                <b><InlineMath math="R \notin R" /> と仮定した場合</b>：<br />
-                                <InlineMath math="R" /> は「自分自身を元として含まない」という性質を満たしている。集合 <InlineMath math="R" /> はまさにその性質を満たすものすべての集まりであるから、定義より <InlineMath math="R" /> は <InlineMath math="R" /> の元でなければならない（<InlineMath math="R \in R" />）。これは矛盾である。
-                            </li>
-                        </ol>
-                        <p className="mt-4">
-                            どちらのケースも矛盾するため、「いかなる条件からも自由に集合を作れる」という素朴な前提が誤りであることが示される。
-                        </p>
+                        <p>(1) <InlineMath math="x \in A \triangle B" /> は「<InlineMath math="x" /> が <InlineMath math="A" />、<InlineMath math="B" /> のちょうど一方に属する」ことと同値である。これは「少なくとも一方に属し、かつ両方には属さない」こと、すなわち <InlineMath math="x \in (A \cup B) \setminus (A \cap B)" /> と同値である（Proposition 1.1-2）。</p>
+                        <p className="mt-4">(2) (1) より、<InlineMath math="x \in A \triangle B" /> であることは、<InlineMath math="A, B" /> のうち <InlineMath math="x" /> が属するものの個数が奇数（<InlineMath math="1" />）であることと同値である。</p>
+                        <p className="mt-2"><InlineMath math="x" /> が <InlineMath math="A, B, C" /> のうち属するものの個数を <InlineMath math="k" /> とする。<InlineMath math="x \in (A \triangle B) \triangle C" /> は「<InlineMath math="x \in A \triangle B" /> と <InlineMath math="x \in C" /> のちょうど一方が成り立つ」ことであり、<InlineMath math="A, B" /> について属する個数の奇偶と <InlineMath math="C" /> に属するかどうかを合わせて、<InlineMath math="k" /> が奇数であることと同値である。同様に、<InlineMath math="x \in A \triangle (B \triangle C)" /> も <InlineMath math="k" /> が奇数であることと同値である。よって両辺は等しい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        公理的集合論における<b>分出公理（Axiom Schema of Separation）</b>の役割について簡潔に述べよ。特に、どのようにしてラッセルのパラドックスを回避しているかに触れよ。
-                    </p>
+                    <p>正則性公理（任意の空でない集合 <InlineMath math="X" /> は、<InlineMath math="X" /> と共通の元をもたない元 <InlineMath math="y \in X" /> をもつ）を仮定する。<InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> となる集合 <InlineMath math="x, y" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            分出公理は、任意の条件 <InlineMath math="P(x)" /> から新しい集合を無制限に作るのではなく、<b>「既知の集合 <InlineMath math="A" /> の中から条件を満たす元のみを取り出して部分集合を構成する」</b>ことを定める公理である（<InlineMath math="\{ x \in A \mid P(x) \}" />）。
-                        </p>
-                        <p className="mt-4">
-                            この公理の下では、ラッセルの集合 <InlineMath math="R_A = \{ x \in A \mid x \notin x \}" /> を考えても、
-                        </p>
-                        <BlockMath math="R_A \in R_A \iff (R_A \in A \text{ かつ } R_A \notin R_A)" />
-                        <p>
-                            という形になる。ここから導かれるのは「<InlineMath math="R_A \notin A" />」という結論のみであり、自己矛盾は生じない。つまり、「すべての集合を含むような全的な集合（宇宙）」が存在しないことを保証することで、パラドックスの発生を防いでいる。
-                        </p>
+                        <p><InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> と仮定し、<InlineMath math="X = \{x, y\}" /> を考える。対の公理（Axiom 1.5-3）より <InlineMath math="X" /> は集合で、空でない。</p>
+                        <p className="mt-2">正則性公理（Axiom 1.5-7）より、<InlineMath math="X" /> の元で <InlineMath math="X" /> と共通の元をもたないものがある。しかし、<InlineMath math="x" /> については <InlineMath math="y \in x" /> かつ <InlineMath math="y \in X" /> なので <InlineMath math="x \cap X \neq \emptyset" /> である。<InlineMath math="y" /> については <InlineMath math="x \in y" /> かつ <InlineMath math="x \in X" /> なので <InlineMath math="y \cap X \neq \emptyset" /> である。どちらの元も条件をみたさず、矛盾する。</p>
+                        <p className="mt-2"><InlineMath math="x = y" /> の場合は <InlineMath math="x \in x" /> となり、これも Proposition 1.5-1 に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

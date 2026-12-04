@@ -62,41 +62,24 @@ export default function SubbaseOfTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>1. <InlineMath math="\mathcal{B}" /> が開基の条件を満たすことの確認：</strong>
-                    <br />
-                    <InlineMath math="\mathcal{B} = \{ S_1 \cap \dots \cap S_n \mid S_i \in \mathcal{S}, n \geq 0 \}" /> とする（<InlineMath math="n=0" /> のときは <InlineMath math="X" />）。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                    <li>
-                        定義より <InlineMath math="X \in \mathcal{B}" /> であるから、<InlineMath math="\bigcup_{B \in \mathcal{B}} B = X" /> となり、条件 1 を満たす。
-                    </li>
-                    <li>
-                        <InlineMath math="B_1, B_2 \in \mathcal{B}" /> とすると、<InlineMath math="B_1, B_2" /> はそれぞれ <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分である。
-                        したがって、その共通部分 <InlineMath math="B_1 \cap B_2" /> もまた <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分であり、<InlineMath math="B_1 \cap B_2 \in \mathcal{B}" /> となる。
-                        これは Theorem 1.3-1 の条件 2 を（<InlineMath math="B_3 = B_1 \cap B_2" /> として）より強く満たしている。
-                    </li>
-                </ul>
-                <p className="mt-4">
-                    <strong>2. 最小性の確認：</strong>
-                    <br />
-                    <InlineMath math="\mathcal{S} \subset \mathcal{O}" /> を満たす任意の位相 <InlineMath math="\mathcal{O}" /> を考える。
-                    位相の公理より、<InlineMath math="\mathcal{O}" /> は有限交叉と任意の和集合について閉じている。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                    <li>
-                        <InlineMath math="\mathcal{B}" /> の各元は <InlineMath math="\mathcal{S}" /> の有限交叉であるから、<InlineMath math="\mathcal{B} \subset \mathcal{O}" /> である。
-                    </li>
-                    <li>
-                        位相 <InlineMath math="\mathcal{O}'" /> の各元は <InlineMath math="\mathcal{B}" /> の元の和集合であるから、<InlineMath math="\mathcal{O}' \subset \mathcal{O}" /> となる。
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    ゆえに、この構成による <InlineMath math="\mathcal{O}'" /> は <InlineMath math="\mathcal{S}" /> を含む最小の位相である。
-                </p>
+                <p><InlineMath math="\mathcal{B} = \{ S_1 \cap \dots \cap S_n \mid S_i \in \mathcal{S}, n \geq 0 \}" /> とする（<InlineMath math="n = 0" /> のときの共通部分は <InlineMath math="X" /> とみなす）。</p>
+                <p className="mt-2">(1) <InlineMath math="\mathcal{B}" /> は Theorem 1.3-1 の条件を満たす。<InlineMath math="X \in \mathcal{B}" /> であるから <InlineMath math="\bigcup_{B \in \mathcal{B}} B = X" /> である。また、<InlineMath math="B_1, B_2 \in \mathcal{B}" /> はそれぞれ <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分であるから、<InlineMath math="B_1 \cap B_2" /> も <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分であり、<InlineMath math="B_1 \cap B_2 \in \mathcal{B}" /> である。したがって、条件 2 は <InlineMath math="B_3 = B_1 \cap B_2" /> として成り立つ。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathcal{O}" /> を <InlineMath math="\mathcal{B}" /> の元の和集合全体とすると、Proposition 1.3-1 により <InlineMath math="\mathcal{O}" /> は位相であり、<InlineMath math="\mathcal{S} \subset \mathcal{B} \subset \mathcal{O}" /> である。</p>
+                <p className="mt-2">(3) 最小性を示す。<InlineMath math="\mathcal{S}" /> を含む任意の位相を <InlineMath math="\mathcal{O}'" /> とする。<InlineMath math="\mathcal{O}'" /> は有限交叉について閉じているので <InlineMath math="\mathcal{B} \subset \mathcal{O}'" /> であり、さらに任意個の和集合について閉じているので <InlineMath math="\mathcal{O} \subset \mathcal{O}'" /> である。よって <InlineMath math="\mathcal{O}" /> は <InlineMath math="\mathcal{S}" /> を含む最小の位相である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+
+            <p>
+                準開基から位相を実際に生成する手順を、具体例で追ってみましょう。
+            </p>
+            <ContentBox type="example" title="Example 1.4-2 (準開基から位相を生成する計算)">
+                <p><InlineMath math="X = \{1, 2, 3, 4\}" /> 上の族 <InlineMath math="\mathcal{S} = \{\{1, 2, 3\}, \{2, 3, 4\}, \{3, 4\}\}" /> を準開基とする。有限交叉をすべて求めると、<InlineMath math="X" />（空個の共通部分）、<InlineMath math="\{1, 2, 3\}" />、<InlineMath math="\{2, 3, 4\}" />、<InlineMath math="\{3, 4\}" />、<InlineMath math="\{2, 3\}" />、<InlineMath math="\{3\}" /> である。</p>
+                <p className="mt-2">これらの和集合全体が生成される位相であり、次のようになる。</p>
+                <BlockMath math="\mathcal{O} = \{\emptyset, \{3\}, \{2, 3\}, \{3, 4\}, \{1, 2, 3\}, \{2, 3, 4\}, X\}" />
+                <p className="mt-2">たとえば <InlineMath math="\{2, 3\} \cup \{3, 4\} = \{2, 3, 4\}" /> であり、<InlineMath math="\{2, 3\} \cap \{3, 4\} = \{3\}" /> であるから、公理が成り立つ。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -107,17 +90,20 @@ export default function SubbaseOfTopology() {
                 準開基が最も力を発揮するのは、新しい空間を構成するときです。
             </p>
 
-            <ContentBox type="example" title="Example 1.4-1 (積位相への応用)">
-                <p>
-                    2 つの位相空間 <InlineMath math="X, Y" /> の直積集合 <InlineMath math="X \times Y" /> において、
-                    <BlockMath math="\mathcal{S} = \{ U \times Y \mid U \in \mathcal{O}_X \} \cup \{ X \times V \mid V \in \mathcal{O}_Y \}" />
-                    を準開基として生成される位相を<strong>積位相</strong>という。
-                </p>
-                <p className="mt-4">
-                    この準開基の有限交叉をとると、開基として使い慣れた「長方形」の形 <InlineMath math="U \times V" /> が現れます。
-                </p>
+            <ContentBox type="example" title="Example 1.4-3 (積位相への応用)">
+                <p><InlineMath math="X = Y = \mathbb{R}" /> とし、通常の位相を考える。<InlineMath math="X \times Y" /> の部分集合族 <InlineMath math="\mathcal{S} = \{ U \times \mathbb{R} \mid U \text{ は開集合} \} \cup \{ \mathbb{R} \times V \mid V \text{ は開集合} \}" /> を準開基とする。</p>
+                <p className="mt-2">たとえば <InlineMath math="(0, 1) \times \mathbb{R}" /> と <InlineMath math="\mathbb{R} \times (2, 3)" /> の共通部分は、開長方形 <InlineMath math="(0, 1) \times (2, 3)" /> である。一般に、<InlineMath math="(U \times \mathbb{R}) \cap (\mathbb{R} \times V) = U \times V" /> であるから、有限交叉全体は開集合どうしの直積 <InlineMath math="U \times V" /> を含み、これが開基となる。この位相が §5.2 で扱う積位相である。</p>
             </ContentBox>
 
+
+
+            <p>
+                準開基の利点は、位相を指定するのに必要な情報が少なくて済むことです。
+            </p>
+            <ContentBox type="remark" title="準開基の経済性">
+                <p>位相を指定するとき、すべての開集合を列挙するのは現実的ではありません。開基を与えれば和集合で十分ですが、準開基はさらに少ない情報で位相を指定できます。たとえば有限個の元からなる準開基が、無限個の開集合をもつ位相を生成することもあります。</p>
+                <p className="mt-2">この「条件を与えて、それを含む最小の位相を作る」という構成は、§3.4 の初期位相・終位相や、§5.2 の積位相でも中心的な役割を果たします。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -19,31 +19,26 @@ export default function HeineBorelTheorem() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-1 (ハイネ・ボレルの定理)">
-                <p>
-                    <InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="K" /> （通常の位相）について、次の条件は同値である：
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2 ml-4">
-                    <li><InlineMath math="K" /> はコンパクトである。</li>
-                    <li><InlineMath math="K" /> は<strong>有界</strong>かつ<strong>閉集合</strong>である。</li>
-                </ol>
+                <p><InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="K" />（通常の位相）について、次の条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="K" /> はコンパクトである。</p>
+                <p className="mt-2">(2) <InlineMath math="K" /> は有界かつ閉集合である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (概略)">
-                <p>
-                    <strong>(1 <InlineMath math="\implies" /> 2)</strong>:
-                    <InlineMath math="\mathbb{R}^n" /> はハウスドルフ空間なので、コンパクト集合 <InlineMath math="K" /> は閉集合である（Theorem 7.2-2）。
-                    また、原点中心の半径 <InlineMath math="m" /> の開球族 <InlineMath math="\{B(0, m)\}_{m=1, 2, \dots}" /> は <InlineMath math="\mathbb{R}^n" /> の開被覆なので、当然 <InlineMath math="K" /> も覆う。
-                    <InlineMath math="K" /> のコンパクト性より有限部分被覆が選べるため、ある有限な <InlineMath math="M" /> に対して <InlineMath math="K \subset B(0, M)" /> となり、<InlineMath math="K" /> は有界である。
-                </p>
-                <p className="mt-2">
-                    <strong>(2 <InlineMath math="\implies" /> 1)</strong>:
-                    まず、一変数の有界閉区間 <InlineMath math="[a, b]" /> がコンパクトであることを示す（「有限被覆の存在」を区間の分割などで証明する）。
-                    次に、<InlineMath math="n" /> 次元の場合、有界な集合 <InlineMath math="K" /> はある大きな <InlineMath math="n" /> 次元閉立方体 <InlineMath math="C = [a_1, b_1] \times \dots \times [a_n, b_n]" /> に含まれる。
-                    閉立方体はコンパクト空間の有限積としてコンパクトであり（チコノフの定理の有限版）、<InlineMath math="K" /> はその中の閉部分集合なので、Proposition 7.2-1 より <InlineMath math="K" /> もコンパクトである。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="\mathbb{R}^n" /> はハウスドルフ空間であるから、コンパクト集合 <InlineMath math="K" /> は閉集合である（Theorem 7.2-2）。また、<InlineMath math="\{B(0, m)\}_{m = 1, 2, \dots}" /> は <InlineMath math="\mathbb{R}^n" /> の開被覆であるから <InlineMath math="K" /> も覆い、<InlineMath math="K" /> のコンパクト性より有限部分被覆が選べる。したがって、ある <InlineMath math="M" /> について <InlineMath math="K \subset B(0, M)" /> であり、<InlineMath math="K" /> は有界である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：まず閉区間 <InlineMath math="[a, b]" /> がコンパクトであることを示す。<InlineMath math="\mathcal{U}" /> を <InlineMath math="[a, b]" /> の開被覆とし、<InlineMath math="S = \{ x \in [a, b] \mid [a, x]" /> は <InlineMath math="\mathcal{U}" /> の有限個の元で覆われる <InlineMath math="\}" /> とおく。<InlineMath math="a \in S" /> であるから <InlineMath math="S \neq \emptyset" /> であり、<InlineMath math="c = \sup S" /> が存在する。<InlineMath math="c \in U_0" /> をみたす <InlineMath math="U_0 \in \mathcal{U}" /> をとり、<InlineMath math="(c - \delta, c + \delta) \cap [a, b] \subset U_0" /> となる <InlineMath math="\delta > 0" /> をとる。<InlineMath math="c = \sup S" /> より <InlineMath math="x \in S" /> で <InlineMath math="x > c - \delta" /> となるものがあり、<InlineMath math="[a, x]" /> を覆う有限個の元に <InlineMath math="U_0" /> を加えると、<InlineMath math="[a, \min\{c + \delta/2, b\}]" /> が覆われるから <InlineMath math="\min\{c + \delta/2, b\} \in S" /> である。<InlineMath math="c < b" /> ならば <InlineMath math="\min\{c + \delta/2, b\} > c" /> となって <InlineMath math="c = \sup S" /> に反するから、<InlineMath math="c = b" /> であり、<InlineMath math="b \in S" /> である。よって <InlineMath math="[a, b]" /> はコンパクトである。</p>
+                <p className="mt-2">次に、<InlineMath math="K" /> を有界閉集合とする。<InlineMath math="K" /> は有界であるから、ある閉立方体 <InlineMath math="C = [-R, R]^n" /> に含まれる。<InlineMath math="C" /> は <InlineMath math="n" /> 個のコンパクト空間 <InlineMath math="[-R, R]" /> の積空間であるから、Proposition 5.3-3 を <InlineMath math="n - 1" /> 回用いてコンパクトである。<InlineMath math="K" /> は <InlineMath math="\mathbb{R}^n" /> の閉集合であるから、<InlineMath math="K = K \cap C" /> は <InlineMath math="C" /> の閉集合であり、Proposition 7.2-1 より <InlineMath math="K" /> はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+
+            <p>
+                ユークリッド空間のコンパクト集合を特徴づける定理を、具体的な集合に当てはめます。
+            </p>
+            <ContentBox type="example" title="Example 7.4-1 (閉球と球面のコンパクト性)">
+                <p><InlineMath math="\mathbb{R}^n" /> の閉球 <InlineMath math="\{ x \mid |x| \leq r \}" /> と球面 <InlineMath math="S^{n-1} = \{ x \mid |x| = 1 \}" /> は有界閉集合であるから、Theorem 7.4-1 よりコンパクトである。また、<InlineMath math="S^1 \times S^1" />（トーラス）は、コンパクト空間の積としてコンパクトである（Proposition 5.3-3）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -54,26 +49,26 @@ export default function HeineBorelTheorem() {
                 ハイネ・ボレルの定理において、「有界」と「閉」のどちらか一方が欠けてもコンパクト性は成り立ちません。
             </p>
 
-            <ContentBox type="example" title="Example 7.4-1 (有界だが閉でない例)">
+            <ContentBox type="example" title="Example 7.4-2 (有界だが閉でない例)">
                 <p>
                     <InlineMath math="\mathbb{R}" /> において、開区間 <InlineMath math="(0, 1)" /> は有界ですが、閉集合ではありません。
                     §7.1 で見た通り、これはコンパクトではありません。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.4-2 (閉だが有界でない例)">
+            <ContentBox type="example" title="Example 7.4-3 (閉だが有界でない例)">
                 <p>
                     <InlineMath math="\mathbb{R}" /> において、半開区間 <InlineMath math="[0, \infty)" /> は閉集合ですが、有界ではありません。
                     開被覆 <InlineMath math="\{(-1, n)\}_{n=1, 2, \dots}" /> を考えると、どのような有限個を選んでも全体を覆うことはできず、コンパクトではありません。
                 </p>
             </ContentBox>
 
+
+            <p>
+                閉かつ有界でも、一般の距離空間ではコンパクトとは限りません。この点に注意が必要です。
+            </p>
             <ContentBox type="remark" title="一般の距離空間での注意">
-                <p>
-                    <strong>注意：</strong> ハイネ・ボレルの定理は一般の距離空間では必ずしも成り立ちません。
-                    「コンパクト $\implies$ 有界かつ閉」は常に成り立ちますが、逆の「有界閉 $\implies$ コンパクト」は、例えば無限次元のヒルベルト空間などでは一般に成立しません。
-                    ユークリッド空間（あるいはより一般に有限次元空間）特有の非常に強力な性質であることを意識しておく必要があります。
-                </p>
+                <p>ハイネ・ボレルの定理は、一般の距離空間では必ずしも成り立ちません。「コンパクト <InlineMath math="\implies" /> 有界かつ閉」は常に成り立ちますが、逆の「有界閉 <InlineMath math="\implies" /> コンパクト」は、無限次元の空間では一般に成立しません。たとえば、数列空間 <InlineMath math="\ell^2" /> の閉単位球は有界閉集合ですが、標準基底 <InlineMath math="e_1, e_2, \dots" /> は互いの距離が <InlineMath math="\sqrt{2}" /> であり、収束部分列をもたないので、コンパクトではありません（§7.5）。ハイネ・ボレルの定理は、ユークリッド空間（有限次元空間）に特有の性質であることを意識しておく必要があります。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -82,6 +77,7 @@ export default function HeineBorelTheorem() {
                     <li><strong>ハイネ・ボレルの定理</strong>：<InlineMath math="\mathbb{R}^n" /> において、コンパクトであることと<strong>有界閉集合</strong>であることは同値。</li>
                     <li>コンパクト性を「目で見て」あるいは「不等式で」判定できる非常に強力な道具。</li>
                     <li>無限次元空間など、より一般の空間へ進む際にはこの同値性が崩れることに注意が必要。</li>
+                    <li>有界閉集合であっても、無限次元の空間ではコンパクトとは限らない。</li>
                 </ul>
             </ContentBox>
         </section>

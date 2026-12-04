@@ -8,59 +8,32 @@ export default function Exercises1_2_Chapter2() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        関数 <InlineMath math="f(x) = x^2" /> について、<InlineMath math="x" /> が <InlineMath math="1" /> から <InlineMath math="1+h" /> まで変化するときの差分商（平均変化率）を求めよ。
-                    </p>
+                    <p>関数 <InlineMath math="f" /> の導関数の定義を述べよ。また、定義に従って <InlineMath math="f(x) = \frac{1}{x}" />（<InlineMath math="x \neq 0" />）の導関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.1-1 より、差分商は <InlineMath math="\frac{f(x+h) - f(x)}{h}" /> で与えられる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \frac{f(1+h) - f(1)}{h} &= \frac{(1+h)^2 - 1^2}{h} \\
-                            &= \frac{(1 + 2h + h^2) - 1}{h} \\
-                            &= \frac{2h + h^2}{h} \\
-                            &= 2 + h
-                            \end{aligned}
-                        " />
-                        <p>
-                            よって、差分商は <InlineMath math="2 + h" /> となる。
-                        </p>
+                        <p>差分商の <InlineMath math="h \to 0" /> での極限</p>
+                        <BlockMath math="f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}" />
+                        <p className="mt-2">が存在するとき、<InlineMath math="f" /> は <InlineMath math="x" /> で微分可能であるといい、これを導関数という（Definition 2.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="f(x) = 1/x" /> について、<InlineMath math="h \neq 0" /> が十分小さいとき</p>
+                        <BlockMath math="\frac{f(x + h) - f(x)}{h} = \frac{1}{h}\left(\frac{1}{x + h} - \frac{1}{x}\right) = \frac{-1}{x(x + h)}" />
+                        <p className="mt-2">である。<InlineMath math="h \to 0" /> とすると <InlineMath math="-\frac{1}{x^2}" /> に収束するので、<InlineMath math="f'(x) = -\frac{1}{x^2}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        次の関数の導関数を、Proposition 2.1-1 （基本関数の導関数）などの公式を用いて求めよ。
-                    </p>
-                    <p className="mt-2">(1) <InlineMath math="y = x^5" /> &nbsp;&nbsp;&nbsp; (2) <InlineMath math="y = e^x" /> &nbsp;&nbsp;&nbsp; (3) <InlineMath math="y = \sin x" /> &nbsp;&nbsp;&nbsp; (4) <InlineMath math="y = \log x" /></p>
+                    <p>微分可能性と連続性の関係について成り立つ定理を述べよ。また、その逆が成り立たない例を挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 2.1-1 の公式に当てはめる。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li><strong>(1)</strong> べき関数の微分：<InlineMath math="(x^\alpha)' = \alpha x^{\alpha - 1}" /> より、<InlineMath math="y' = 5x^4" /></li>
-                            <li><strong>(2)</strong> 指数関数の微分：<InlineMath math="(e^x)' = e^x" /> より、<InlineMath math="y' = e^x" /></li>
-                            <li><strong>(3)</strong> 三角関数の微分：<InlineMath math="(\sin x)' = \cos x" /> より、<InlineMath math="y' = \cos x" /></li>
-                            <li><strong>(4)</strong> 対数関数の微分：<InlineMath math="(\log x)' = \frac{1}{x}" /> より、<InlineMath math="y' = \frac{1}{x}" /></li>
-                        </ul>
+                        <p><InlineMath math="f" /> が <InlineMath math="x = a" /> で微分可能ならば、<InlineMath math="f" /> は <InlineMath math="x = a" /> で連続である（Theorem 2.1-1）。</p>
+                        <p className="mt-2">逆は成り立たない。<InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で連続だが、差分商 <InlineMath math="\frac{|h|}{h}" /> は <InlineMath math="h \to 0+" /> で <InlineMath math="1" />、<InlineMath math="h \to 0-" /> で <InlineMath math="-1" /> に近づくので極限をもたず、<InlineMath math="x = 0" /> で微分可能でない（Example 2.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        関数 <InlineMath math="f(x) = x^4" /> の第3次導関数 <InlineMath math="f'''(x)" /> を求めよ。
-                    </p>
+                    <p>ロルの定理と平均値の定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.4-1 に従い、順次微分していく。
-                        </p>
-                        <BlockMath math="f'(x) = 4x^3" />
-                        <BlockMath math="f''(x) = (f'(x))' = 4 \cdot 3x^2 = 12x^2" />
-                        <BlockMath math="f'''(x) = (f''(x))' = 12 \cdot 2x = 24x" />
-                        <p>
-                            よって、<InlineMath math="f'''(x) = 24x" /> である。
-                        </p>
+                        <p>ロルの定理（Theorem 2.6-1）：<InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能で、<InlineMath math="f(a) = f(b)" /> ならば、<InlineMath math="f'(c) = 0" /> となる <InlineMath math="c \in (a, b)" /> が存在する。</p>
+                        <p className="mt-2">平均値の定理（Theorem 2.6-2）：<InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能ならば</p>
+                        <BlockMath math="\frac{f(b) - f(a)}{b - a} = f'(c)" />
+                        <p className="mt-2">となる <InlineMath math="c \in (a, b)" /> が存在する。ロルの定理は、平均値の定理で <InlineMath math="f(a) = f(b)" /> とした特別な場合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -69,99 +42,63 @@ export default function Exercises1_2_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        積の微分法則（Theorem 2.2-1）を用いて、次の関数の導関数を求めよ。
-                    </p>
-                    <BlockMath math="y = x^3 e^x" />
+                    <p>次の関数の導関数を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="y = x^3e^x" /></p>
+                    <p className="mt-2">(2) <InlineMath math="y = rac{\log x}{x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="y = \cos(x^2 + 1)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.2-1 より、<InlineMath math="\{f(x)g(x)\}' = f'(x)g(x) + f(x)g'(x)" /> を用いる。
-                        </p>
-                        <p>
-                            <InlineMath math="f(x) = x^3, g(x) = e^x" /> とすると、
-                            <InlineMath math="f'(x) = 3x^2, g'(x) = e^x" /> である。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            y' &= (x^3)' \cdot e^x + x^3 \cdot (e^x)' \\
-                            &= 3x^2 e^x + x^3 e^x \\
-                            &= x^2 e^x (x + 3)
-                            \end{aligned}
-                        " />
+                        <p>(1) 積の微分法則（Theorem 2.2-1）より</p>
+                        <BlockMath math="y' = 3x^2e^x + x^3e^x = (x^3 + 3x^2)e^x" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(2) 商の微分法則（Proposition 2.2-2）より</p>
+                        <BlockMath math="y' = \frac{\frac{1}{x} \cdot x - \log x \cdot 1}{x^2} = \frac{1 - \log x}{x^2}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(3) <InlineMath math="u = x^2 + 1" /> とおくと <InlineMath math="y = \cos u" /> であり、連鎖律（Theorem 2.3-1）より</p>
+                        <BlockMath math="y' = -\sin u \cdot 2x = -2x\sin(x^2 + 1)" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        商の微分法則（Proposition 2.2-2）を用いて、次の関数の導関数を求めよ。
-                    </p>
-                    <BlockMath math="y = \frac{\log x}{x}" />
+                    <p>次の問いに答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="y = x^{\sin x}" />（<InlineMath math="x > 0" />）の導関数を、対数微分法で求めよ。</p>
+                    <p className="mt-2">(2) 曲線 <InlineMath math="x^2 + xy + y^2 = 7" /> 上の点 <InlineMath math="(1, 2)" /> における接線の傾きを求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 2.2-2 より、<InlineMath math="\left\{ \frac{f(x)}{g(x)} \right\}' = \frac{f'(x)g(x) - f(x)g'(x)}{\{g(x)\}^2}" /> を用いる。
-                        </p>
-                        <p>
-                            <InlineMath math="f(x) = \log x, g(x) = x" /> とすると、
-                            <InlineMath math="f'(x) = \frac{1}{x}, g'(x) = 1" /> である。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            y' &= \frac{(\log x)' \cdot x - (\log x) \cdot (x)'}{x^2} \\
-                            &= \frac{\frac{1}{x} \cdot x - (\log x) \cdot 1}{x^2} \\
-                            &= \frac{1 - \log x}{x^2}
-                            \end{aligned}
-                        " />
+                        <p>(1) <InlineMath math="y > 0" /> なので両辺の自然対数をとると <InlineMath math="\log y = \sin x \cdot \log x" /> である。両辺を <InlineMath math="x" /> で微分すると、左辺は連鎖律、右辺は積の微分法則により</p>
+                        <BlockMath math="\frac{y'}{y} = \cos x \cdot \log x + \frac{\sin x}{x}" />
+                        <p className="mt-2">となる（Proposition 2.3-1）。よって</p>
+                        <BlockMath math="y' = x^{\sin x}\left(\cos x \log x + \frac{\sin x}{x}\right)" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(2) 点 <InlineMath math="(1, 2)" /> は <InlineMath math="1 + 2 + 4 = 7" /> より曲線上にある。両辺を <InlineMath math="x" /> で微分すると、<InlineMath math="y" /> を含む項には連鎖律で <InlineMath math="y'" /> が掛かるので（Proposition 2.3-2）</p>
+                        <BlockMath math="2x + (y + xy') + 2yy' = 0" />
+                        <p className="mt-2">である。<InlineMath math="y'" /> について解くと <InlineMath math="y' = -\frac{2x + y}{x + 2y}" /> であり、点 <InlineMath math="(1, 2)" /> では <InlineMath math="y' = -\frac{4}{5}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        連鎖律（Theorem 2.3-1）を用いて、次の関数の導関数を求めよ。
-                    </p>
-                    <BlockMath math="y = \cos(x^2 + 1)" />
+                    <p>次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to \infty} \frac{\log x}{x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0+} x^x" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.3-1 より、<InlineMath math="\{f(g(x))\}' = f'(g(x)) \cdot g'(x)" /> を用いる。
-                        </p>
-                        <p>
-                            <InlineMath math="u = x^2 + 1" /> とおくと、<InlineMath math="y = \cos u" /> となる。
-                        </p>
-                        <p>
-                            <InlineMath math="\frac{dy}{du} = -\sin u, \quad \frac{du}{dx} = 2x" /> であるから、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            y' &= \frac{dy}{du} \cdot \frac{du}{dx} \\
-                            &= -\sin u \cdot (2x) \\
-                            &= -2x \sin(x^2 + 1)
-                            \end{aligned}
-                        " />
+                        <p>(1) <InlineMath math="0/0" /> 型なので、ロピタルの定理（Theorem 2.5-1）より</p>
+                        <BlockMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} = \lim_{x \to 0} \frac{e^x - 1}{2x}" />
+                        <p className="mt-2">である。右辺も <InlineMath math="0/0" /> 型なので、もう一度適用して <InlineMath math="\lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\infty/\infty" /> 型なので、ロピタルの定理より <InlineMath math="\lim_{x \to \infty} \frac{1/x}{1} = 0" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="x^x = e^{x\log x}" /> である。<InlineMath math="x\log x" /> は <InlineMath math="0 \cdot \infty" /> 型で、<InlineMath math="x\log x = \frac{\log x}{1/x}" /> と変形してロピタルの定理を使うと</p>
+                        <BlockMath math="\lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
+                        <p className="mt-2">である（Example 2.5-3）。指数関数は連続なので（Proposition 1.4-1）、<InlineMath math="x^x \to e^0 = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        次の極限を、ロピタルの定理（Theorem 2.5-1）を用いて求めよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{1 - \cos x}{x^2}" />
+                    <p>関数 <InlineMath math="y = x^3 - 3x^2 + 1" /> の増減と凹凸を調べ、極値と変曲点を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="x \to 0" /> のとき、分子は <InlineMath math="1 - \cos 0 = 0" />、分母は <InlineMath math="0^2 = 0" /> となり、<InlineMath math="0/0" /> 型の不定形であるため、ロピタルの定理を適用できる。
-                        </p>
-                        <p>分子・分母をそれぞれ <InlineMath math="x" /> で微分する。</p>
-                        <ul className="list-disc pl-5 mt-1 space-y-1">
-                            <li>分子：<InlineMath math="(1 - \cos x)' = \sin x" /></li>
-                            <li>分母：<InlineMath math="(x^2)' = 2x" /></li>
-                        </ul>
-                        <BlockMath math="\lim_{x \to 0} \frac{1 - \cos x}{x^2} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0} \frac{\sin x}{2x}" />
-                        <p>
-                            ここで、再び <InlineMath math="x \to 0" /> のとき分子 <InlineMath math="\sin 0 = 0" />、分母 <InlineMath math="2(0) = 0" /> となり <InlineMath math="0/0" /> 型であるため、もう一度ロピタルの定理を適用する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-1 space-y-1">
-                            <li>分子：<InlineMath math="(\sin x)' = \cos x" /></li>
-                            <li>分母：<InlineMath math="(2x)' = 2" /></li>
-                        </ul>
-                        <BlockMath math="\lim_{x \to 0} \frac{\sin x}{2x} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0} \frac{\cos x}{2} = \frac{\cos 0}{2} = \frac{1}{2}" />
+                        <p>導関数は</p>
+                        <BlockMath math="y' = 3x^2 - 6x = 3x(x - 2), \qquad y'' = 6x - 6 = 6(x - 1)" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">増減：<InlineMath math="x < 0" /> と <InlineMath math="x > 2" /> で <InlineMath math="y' > 0" />、<InlineMath math="0 < x < 2" /> で <InlineMath math="y' < 0" /> なので、Proposition 2.6-1 より <InlineMath math="y" /> は <InlineMath math="x \leq 0" /> で増加、<InlineMath math="0 \leq x \leq 2" /> で減少、<InlineMath math="x \geq 2" /> で増加する。よって <InlineMath math="x = 0" /> で極大値 <InlineMath math="1" />、<InlineMath math="x = 2" /> で極小値 <InlineMath math="8 - 12 + 1 = -3" /> をとる（Definition 2.6-1）。</p>
+                        <p className="mt-2">凹凸：<InlineMath math="x < 1" /> で <InlineMath math="y'' < 0" /> なので上に凸、<InlineMath math="x > 1" /> で <InlineMath math="y'' > 0" /> なので下に凸である。<InlineMath math="x = 1" /> の前後で <InlineMath math="y''" /> の符号が変わるので、点 <InlineMath math="(1, -1)" /> は変曲点である（Proposition 2.6-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -170,150 +107,39 @@ export default function Exercises1_2_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        関数 <InlineMath math="y = x \sin x" /> の第 <InlineMath math="n" /> 次導関数 <InlineMath math="y^{(n)}" /> を、ライプニッツの公式（Theorem 2.4-1）を用いて求めよ。
-                    </p>
+                    <p>正の整数 <InlineMath math="n" /> について、次の等式を示せ。</p>
+                    <BlockMath math="(x\sin x)^{(n)} = x\sin\left(x + \frac{n\pi}{2}\right) + n\sin\left(x + \frac{(n - 1)\pi}{2}\right)" />
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.4-1 より、<InlineMath math="(uv)^{(n)} = \sum_{k=0}^{n} \binom{n}{k} u^{(n-k)} v^{(k)}" /> を用いる。
-                        </p>
-                        <p>
-                            <InlineMath math="u(x) = \sin x, v(x) = x" /> とおく。
-                        </p>
-                        <p>
-                            <InlineMath math="v(x)" /> の高階導関数を考えると、<InlineMath math="v^{(0)}(x) = x, v^{(1)}(x) = 1" /> であり、<InlineMath math="k \geq 2" /> に対して <InlineMath math="v^{(k)}(x) = 0" /> となる。
-                        </p>
-                        <p>
-                            <InlineMath math="u(x)" /> の高階導関数は、<InlineMath math="u^{(m)}(x) = \sin\left(x + \frac{m\pi}{2}\right)" /> と表せる。
-                        </p>
-                        <p>
-                            したがって、ライプニッツの公式において <InlineMath math="k=0" /> と <InlineMath math="k=1" /> の項のみが残る。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            (x \sin x)^{(n)} &= \binom{n}{0} u^{(n)}(x) v^{(0)}(x) + \binom{n}{1} u^{(n-1)}(x) v^{(1)}(x) \\
-                            &= 1 \cdot \sin\left(x + \frac{n\pi}{2}\right) \cdot x \\ &\qquad + n \cdot \sin\left(x + \frac{(n-1)\pi}{2}\right) \cdot 1 \\
-                            &= x \sin\left(x + \frac{n\pi}{2}\right) + n \sin\left(x + \frac{(n-1)\pi}{2}\right)
-                            \end{aligned}
-                        " />
+                        <p>まず、<InlineMath math="0" /> 以上の整数 <InlineMath math="k" /> について <InlineMath math="(\sin x)^{(k)} = \sin\left(x + \frac{k\pi}{2}\right)" /> を帰納法で示す。<InlineMath math="k = 0" /> では成り立つ。<InlineMath math="k" /> で成り立つとすると、連鎖律より</p>
+                        <BlockMath math="(\sin x)^{(k+1)} = \cos\left(x + \frac{k\pi}{2}\right) = \sin\left(x + \frac{k\pi}{2} + \frac{\pi}{2}\right)" />
+                        <p className="mt-2">であり、<InlineMath math="k + 1" /> でも成り立つ。</p>
+                        <p className="mt-2"><InlineMath math="u = \sin x" />、<InlineMath math="v = x" /> としてライプニッツの公式（Theorem 2.4-1）を使う。<InlineMath math="v' = 1" />、<InlineMath math="v^{(k)} = 0" />（<InlineMath math="k \geq 2" />）なので、和の <InlineMath math="k = 0, 1" /> の項だけが残り</p>
+                        <BlockMath math="(x\sin x)^{(n)} = \binom{n}{0}u^{(n)}v + \binom{n}{1}u^{(n-1)}v' = x\sin\left(x + \frac{n\pi}{2}\right) + n\sin\left(x + \frac{(n - 1)\pi}{2}\right)" />
+                        <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        関数 <InlineMath math="y = x^3 - 3x^2 + 1" /> について、以下の問いに答えよ。
-                    </p>
-                    <p className="mt-2">(1) 導関数 <InlineMath math="y'" /> と第2次導関数 <InlineMath math="y''" /> を求めよ。</p>
-                    <p className="mt-2">(2) 増減、極値、グラフの凹凸、および変曲点を調べ、増減表を作成せよ。</p>
+                    <p><InlineMath math="0 < a < b" /> のとき、次の不等式が成り立つことを示せ。</p>
+                    <BlockMath math="\frac{b - a}{b} < \log b - \log a < \frac{b - a}{a}" />
                     <ExerciseSolution>
-                        <p><strong>(1)</strong></p>
-                        <BlockMath math="y' = 3x^2 - 6x = 3x(x - 2)" />
-                        <BlockMath math="y'' = 6x - 6 = 6(x - 1)" />
-                        
-                        <p className="mt-4"><strong>(2)</strong></p>
-                        <p>
-                            <InlineMath math="y' = 0" /> となる <InlineMath math="x" /> は、<InlineMath math="3x(x - 2) = 0" /> より <InlineMath math="x = 0, 2" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="y'' = 0" /> となる <InlineMath math="x" /> は、<InlineMath math="6(x - 1) = 0" /> より <InlineMath math="x = 1" /> である。
-                        </p>
-                        <p>これらを元に増減表を作成する。</p>
-
-                        <div className="overflow-x-auto mt-2">
-                            <table className="min-w-full border-collapse border border-slate-300 dark:border-slate-600 text-center">
-                                <thead>
-                                    <tr className="bg-slate-100 dark:bg-slate-800">
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="x" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="1" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="2" /></th>
-                                        <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="y'" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="y''" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="y" /></td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">⤴</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">1 (極大)</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">⤵</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">-1 (変曲点)</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">⤵</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">-3 (極小)</td>
-                                        <td className="border border-slate-300 dark:border-slate-600 p-2">⤴</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                        <p><InlineMath math="f(x) = \log x" /> は <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能で、<InlineMath math="f'(x) = 1/x" /> である（Proposition 2.1-1）。平均値の定理（Theorem 2.6-2）より</p>
+                        <BlockMath math="\frac{\log b - \log a}{b - a} = \frac{1}{c}" />
+                        <p className="mt-2">となる <InlineMath math="c \in (a, b)" /> が存在する。<InlineMath math="0 < a < c < b" /> なので <InlineMath math="\frac{1}{b} < \frac{1}{c} < \frac{1}{a}" /> である。各辺に <InlineMath math="b - a > 0" /> を掛けると</p>
+                        <BlockMath math="\frac{b - a}{b} < \log b - \log a < \frac{b - a}{a}" />
+                        <p className="mt-2">を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        陰関数定理（Proposition 2.3-2）を用いて、双曲線 <InlineMath math="\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1" /> （<InlineMath math="a > 0, b > 0" />）上の点 <InlineMath math="(x_1, y_1)" /> における接線の方程式を求めよ。<br />
-                        （ただし <InlineMath math="y_1 \neq 0" /> とする。）
-                    </p>
+                    <p>すべての実数 <InlineMath math="x" /> について <InlineMath math="e^x \geq 1 + x" /> が成り立ち、等号が成り立つのは <InlineMath math="x = 0" /> のときに限ることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            方程式の両辺を <InlineMath math="x" /> で微分する。このとき、<InlineMath math="y" /> は <InlineMath math="x" /> の関数とみなして連鎖律を適用する。
-                        </p>
-                        <BlockMath math="\frac{d}{dx}\left(\frac{x^2}{a^2}\right) - \frac{d}{dx}\left(\frac{y^2}{b^2}\right) = \frac{d}{dx}(1)" />
-                        <BlockMath math="\frac{2x}{a^2} - \frac{2y}{b^2} \cdot y' = 0" />
-                        <p>
-                            これを <InlineMath math="y'" /> について解く（<InlineMath math="y \neq 0" /> より）。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \frac{2y}{b^2} y' &= \frac{2x}{a^2} \\
-                            y' &= \frac{b^2 x}{a^2 y}
-                            \end{aligned}
-                        " />
-                        <p>
-                            したがって、点 <InlineMath math="(x_1, y_1)" /> における接線の傾きは <InlineMath math="\frac{b^2 x_1}{a^2 y_1}" /> となる。
-                        </p>
-                        <p>
-                            接線の方程式は、傾きと通過点 <InlineMath math="(x_1, y_1)" /> より、
-                        </p>
-                        <BlockMath math="y - y_1 = \frac{b^2 x_1}{a^2 y_1} (x - x_1)" />
-                        <p>
-                            分母を払って整理すると、
-                        </p>
-                        <BlockMath math="a^2 y_1 y - a^2 y_1^2 = b^2 x_1 x - b^2 x_1^2" />
-                        <BlockMath math="b^2 x_1 x - a^2 y_1 y = b^2 x_1^2 - a^2 y_1^2" />
-                        <p>
-                            両辺を <InlineMath math="a^2 b^2" /> で割る。
-                        </p>
-                        <BlockMath math="\frac{x_1 x}{a^2} - \frac{y_1 y}{b^2} = \frac{x_1^2}{a^2} - \frac{y_1^2}{b^2}" />
-                        <p>
-                            点 <InlineMath math="(x_1, y_1)" /> は双曲線 <InlineMath math="\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1" /> 上の点であるため、右辺は <InlineMath math="1" /> に等しい。
-                        </p>
-                        <p>
-                            よって、接線の方程式は次のように得られる。
-                        </p>
-                        <BlockMath math="\frac{x_1 x}{a^2} - \frac{y_1 y}{b^2} = 1" />
+                        <p><InlineMath math="g(x) = e^x - 1 - x" /> とおくと、<InlineMath math="g" /> は微分可能で <InlineMath math="g'(x) = e^x - 1" />、<InlineMath math="g(0) = 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="x > 0" /> のとき：平均値の定理（Theorem 2.6-2）より、<InlineMath math="g(x) - g(0) = g'(c)x" /> となる <InlineMath math="c \in (0, x)" /> がある。<InlineMath math="c > 0" /> なので <InlineMath math="g'(c) = e^c - 1 > 0" /> であり、<InlineMath math="g(x) = g'(c)x > 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="x < 0" /> のとき：同様に <InlineMath math="g(0) - g(x) = g'(c)(0 - x)" /> となる <InlineMath math="c \in (x, 0)" /> がある。<InlineMath math="c < 0" /> なので <InlineMath math="g'(c) = e^c - 1 < 0" /> であり、<InlineMath math="-x > 0" /> と合わせて <InlineMath math="g(0) - g(x) < 0" />、すなわち <InlineMath math="g(x) > 0" /> である。</p>
+                        <p className="mt-2">以上より、<InlineMath math="x \neq 0" /> では <InlineMath math="g(x) > 0" />、すなわち <InlineMath math="e^x > 1 + x" /> であり、<InlineMath math="x = 0" /> では等号が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

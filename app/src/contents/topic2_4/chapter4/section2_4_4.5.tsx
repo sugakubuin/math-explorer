@@ -18,7 +18,7 @@ export default function NaturalNumbersConstruction() {
                 19世紀、ジュゼッペ・ペアノは自然数が満たすべき本質的な性質を、以下の5つの公理にまとめました。
             </p>
 
-            <ContentBox type="definition" title="Axiom 4.5-1 (ペアノの公理)">
+            <ContentBox type="axiom" title="Axiom 4.5-1 (ペアノの公理)">
                 <p>
                     集合 <InlineMath math="\mathbb{N}" />、その特定の元 <InlineMath math="0" />、および写像 <InlineMath math="s \colon \mathbb{N} \to \mathbb{N}" />（後者関数：<InlineMath math="n" /> に対しその「次」の数を対応させる）について、以下を満たす。
                 </p>
@@ -29,6 +29,11 @@ export default function NaturalNumbersConstruction() {
                     <li><InlineMath math="s(n) = s(m) \implies n = m" /> である。（後者関数は単射である）。</li>
                     <li><InlineMath math="\mathbb{N}" /> の部分集合 <InlineMath math="K" /> が「<InlineMath math="0 \in K" />」かつ「<InlineMath math="n \in K \implies s(n) \in K" />」を満たすなら、<InlineMath math="K = \mathbb{N}" /> である。</li>
                 </ol>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.5-1 (ペアノの公理の確認)">
+                <p><InlineMath math="\mathbb{N} = \{0, 1, 2, \dots\}" />、<InlineMath math="s(n) = n + 1" /> は、<InlineMath math="n + 1 \ne 0" />、<InlineMath math="n + 1 = m + 1 \Rightarrow n = m" /> が成り立ち、通常の数学的帰納法が (5) に当たるので、ペアノの公理をみたす。</p>
+                <p className="mt-2">一方、<InlineMath math="X = \{0, 1, 2\}" />、<InlineMath math="s(0) = 1" />、<InlineMath math="s(1) = 2" />、<InlineMath math="s(2) = 0" /> は、<InlineMath math="s(2) = 0" /> により (3) をみたさないので、ペアノの公理を満たさない。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -59,6 +64,35 @@ export default function NaturalNumbersConstruction() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.5-2 (フォン・ノイマンの自然数の確認)">
+                <BlockMath math="s(2) = 2 \cup \{2\} = \{\emptyset, \{\emptyset\}\} \cup \{\{\emptyset, \{\emptyset\}\}\} = \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\} = 3" />
+                <p><InlineMath math="3 = \{0, 1, 2\}" /> は3個の元をもち、<InlineMath math="2 \subset 3" />、<InlineMath math="2 \in 3" /> が成り立つ。</p>
+            </ContentBox>
+
+            <p>
+                フォン・ノイマンの構成で得た自然数が、ペアノの公理を満たすことを確かめていきます。まず、後者関数が単射であることを示します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.5-1 (後者関数の単射性)">
+                <p>正則性公理のもとで、集合 <InlineMath math="n, m" /> が <InlineMath math="n \cup \{n\} = m \cup \{m\}" /> をみたすならば、<InlineMath math="n = m" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="n \ne m" /> と仮定する。<InlineMath math="n \in n \cup \{n\} = m \cup \{m\}" /> かつ <InlineMath math="n \ne m" /> より <InlineMath math="n \in m" /> である。同様に <InlineMath math="m \in n" /> である。このとき集合 <InlineMath math="\{n, m\}" /> の元 <InlineMath math="n" /> は <InlineMath math="m \in n" /> により <InlineMath math="\{n, m\}" /> と交わり、元 <InlineMath math="m" /> も <InlineMath math="n \in m" /> により <InlineMath math="\{n, m\}" /> と交わる。これは正則性公理（Axiom 1.5-7）に反する。したがって <InlineMath math="n = m" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                後者関数の単射性を、具体的な値で確認しましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.5-3 (後者関数の確認)">
+                <BlockMath math="s(1) = 1 \cup \{1\} = \{\emptyset, \{\emptyset\}\} = 2" />
+                <p><InlineMath math="s(2) = 3" /> であり、<InlineMath math="1 \ne 2" /> に対して <InlineMath math="s(1) \ne s(2)" /> である。また <InlineMath math="s(n) \ne 0 = \emptyset" /> は、<InlineMath math="n \in s(n)" /> より <InlineMath math="s(n)" /> が空でないことから従う。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 この驚くべき構成法により、自然数 <InlineMath math="n" /> はちょうど <InlineMath math="n" /> 個の元を持つ集合となり、さらに包含関係 <InlineMath math="n \subset m" /> がそのまま大小関係 <InlineMath math="n \le m" /> と一致します。
             </p>
@@ -80,6 +114,33 @@ export default function NaturalNumbersConstruction() {
                     <li><InlineMath math="a(0) = x_0" /></li>
                     <li>任意の <InlineMath math="n \in \mathbb{N}" /> に対して、<InlineMath math="a(s(n)) = f(a(n))" /></li>
                 </ol>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>（一意性）<InlineMath math="a, b" /> がともに条件をみたすとする。<InlineMath math="K = \{n \in \mathbb{N} \mid a(n) = b(n)\}" /> とおくと、<InlineMath math="a(0) = x_0 = b(0)" /> より <InlineMath math="0 \in K" /> であり、<InlineMath math="n \in K" /> ならば <InlineMath math="a(s(n)) = f(a(n)) = f(b(n)) = b(s(n))" /> より <InlineMath math="s(n) \in K" /> である。ペアノの公理 (5) により <InlineMath math="K = \mathbb{N}" /> である。</p>
+                <p className="mt-2">（存在）<InlineMath math="G \subset \mathbb{N} \times X" /> が「<InlineMath math="(0, x_0) \in G" /> かつ <InlineMath math="(n, x) \in G \Rightarrow (s(n), f(x)) \in G" />」をみたすとき、<InlineMath math="G" /> を良い部分集合という。<InlineMath math="\mathbb{N} \times X" /> は良い部分集合であり、良い部分集合すべての共通部分を <InlineMath math="a" /> とすると <InlineMath math="a" /> も良い部分集合である。各 <InlineMath math="n" /> に対し、<InlineMath math="(n, x) \in a" /> となる <InlineMath math="x" /> がちょうど1つあることを帰納法で示す。</p>
+                <p className="mt-2"><InlineMath math="n = 0" />：<InlineMath math="(0, x_0) \in a" /> である。<InlineMath math="(0, y) \in a" /> かつ <InlineMath math="y \ne x_0" /> とすると、<InlineMath math="a \setminus \{(0, y)\}" /> は良い部分集合である（<InlineMath math="s(n) \ne 0" /> により、<InlineMath math="(s(n), f(x))" /> は <InlineMath math="(0, y)" /> にならない）。これは <InlineMath math="a" /> の最小性に反する。</p>
+                <p className="mt-2"><InlineMath math="n \to s(n)" />：<InlineMath math="n" /> に対する唯一の <InlineMath math="x_n" /> について <InlineMath math="(s(n), f(x_n)) \in a" /> である。<InlineMath math="(s(n), y) \in a" /> かつ <InlineMath math="y \ne f(x_n)" /> とすると、<InlineMath math="a \setminus \{(s(n), y)\}" /> は良い部分集合である。実際、<InlineMath math="(m, z) \in a \setminus \{(s(n), y)\}" /> に対して <InlineMath math="(s(m), f(z)) = (s(n), y)" /> となるのは、後者関数の単射性により <InlineMath math="m = n" /> であり、帰納法の仮定により <InlineMath math="z = x_n" /> となるが、このとき <InlineMath math="y = f(x_n)" /> となって仮定に反する。これも <InlineMath math="a" /> の最小性に反する。</p>
+                <p className="mt-2">よって <InlineMath math="a" /> は写像のグラフであり、条件をみたす。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                帰納的定義の原理を、具体的な関数の定義に適用してみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.5-4 (帰納的定義の例)">
+                <p><InlineMath math="X = \mathbb{N}" />、<InlineMath math="x_0 = 1" />、<InlineMath math="f(x) = 2x" /> とすると、<InlineMath math="a(0) = 1" />、<InlineMath math="a(s(n)) = 2a(n)" /> をみたす <InlineMath math="a" /> が一意に存在し、<InlineMath math="a(1) = 2" />、<InlineMath math="a(2) = 4" />、<InlineMath math="a(3) = 8" /> と計算される。すなわち <InlineMath math="a(n) = 2^n" /> である。</p>
+            </ContentBox>
+
+            <p>
+                自然数から整数・有理数・実数へと数の体系を広げていく際の出発点が、ここで構成した自然数です。その流れを、次の備考で概観します。
+            </p>
+
+            <ContentBox type="remark" title="ペアノ算術と数体系の構成">
+                <p>帰納的定義の原理により、足し算を <InlineMath math="m + 0 = m" />、<InlineMath math="m + s(n) = s(m + n)" /> で、掛け算を <InlineMath math="m \cdot 0 = 0" />、<InlineMath math="m \cdot s(n) = m \cdot n + m" /> で定義できます。自然数から、整数、有理数、実数へと数を拡張する過程では、商集合（§3.3）が用いられます（実数の構成は 2-3 実解析で扱います）。</p>
             </ContentBox>
 
             <p className="mt-4">

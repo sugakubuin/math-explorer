@@ -8,43 +8,29 @@ export default function Exercises2_1_Chapter13() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="13" number={1}>
-                    <p>
-                        実対称行列 <InlineMath math="A" /> の互いに異なる固有値を <InlineMath math="\lambda_1, \dots, \lambda_k" /> とし、それぞれの固有空間への直交射影行列を <InlineMath math="P_1, \dots, P_k" /> とする。<br />
-                        このとき、<InlineMath math="A" /> の「スペクトル分解」の式を記せ。また、射影行列 <InlineMath math="P_i" /> が満たすべき3つの基本的な性質を挙げよ。
-                    </p>
+                    <p>実対称行列のスペクトル分解定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p><strong>スペクトル分解の式：</strong></p>
-                        <BlockMath math="A = \lambda_1 P_1 + \lambda_2 P_2 + \dots + \lambda_k P_k = \sum_{i=1}^k \lambda_i P_i" />
-                        <p className="mt-4"><strong>射影行列が満たす3つの性質：</strong></p>
-                        <ol className="list-decimal pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="P_i^2 = P_i = P_i^T" /> （冪等かつ対称、すなわち直交射影である）</li>
-                            <li><InlineMath math="i \neq j" /> のとき <InlineMath math="P_i P_j = O" /> （異なる固有空間への射影は互いに直交する）</li>
-                            <li><InlineMath math="\sum_{i=1}^k P_i = I" /> （完全性の関係、全空間を覆う）</li>
-                        </ol>
+                        <p><InlineMath math="n" /> 次実対称行列 <InlineMath math="A" /> の相異なる固有値を <InlineMath math="\lambda_1, \ldots, \lambda_k" />、固有空間 <InlineMath math="W(\lambda_i)" /> への直交射影行列を <InlineMath math="P_i" /> とすると</p>
+                        <BlockMath math="A = \lambda_1P_1 + \lambda_2P_2 + \cdots + \lambda_kP_k" />
+                        <p className="mt-2">が成り立つ。さらに <InlineMath math="P_i^2 = P_i" />、<InlineMath math="P_i^T = P_i" />、<InlineMath math="i \neq j" /> のとき <InlineMath math="P_iP_j = O" />、<InlineMath math="P_1 + \cdots + P_k = I" /> である（Theorem 13.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={2}>
-                    <p>
-                        複素行列の世界において、実対称行列のように「互いに直交する固有空間への射影の和（スペクトル分解）」として表現できる（ユニタリ対角化可能である）ための必要十分条件となる行列のクラスを何と呼ぶか。また、その定義式を記せ。
-                    </p>
+                    <p>スペクトル分解を用いた行列関数 <InlineMath math="f(A)" /> の定義を述べよ。また、<InlineMath math="A = \mathrm{diag}(1, 2)" /> について <InlineMath math="e^A" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>正規行列（Normal Matrix）</strong>と呼ぶ。
-                        </p>
-                        <p className="mt-2">
-                            定義式：
-                        </p>
-                        <BlockMath math="A A^* = A^* A" />
+                        <p><InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> をスペクトル分解とし、<InlineMath math="f" /> を固有値の上で定義された関数とする。<InlineMath math="f(A) = \sum_{i=1}^k f(\lambda_i)P_i" /> と定める（Definition 13.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="A = 1 \cdot \mathrm{diag}(1, 0) + 2 \cdot \mathrm{diag}(0, 1)" /> がスペクトル分解なので</p>
+                        <BlockMath math="e^A = e\,\mathrm{diag}(1, 0) + e^2\,\mathrm{diag}(0, 1) = \begin{pmatrix} e & 0 \\ 0 & e^2 \end{pmatrix}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={3}>
-                    <p>
-                        行列 <InlineMath math="A" /> がスペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> を持つとき、任意のスカラー関数 <InlineMath math="f(x)" /> を用いて、行列関数 <InlineMath math="f(A)" /> はどのように定義されるか。式で答えよ。
-                    </p>
+                    <p>半正定値行列の平方根の存在と一意性の定理を述べよ。また、<InlineMath math="\begin{pmatrix} 4 & 0 \\ 0 & 9 \end{pmatrix}" /> の平方根を答えよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="f(A) = \sum_{i=1}^k f(\lambda_i) P_i" />
+                        <p>半正定値な実対称行列 <InlineMath math="A" /> に対し、<InlineMath math="R^2 = A" /> をみたす半正定値対称行列 <InlineMath math="R" /> がただ一つ存在する。これを <InlineMath math="\sqrt{A}" /> と書く（Theorem 13.4-1）。スペクトル分解 <InlineMath math="A = \sum \lambda_iP_i" /> を用いると <InlineMath math="\sqrt{A} = \sum \sqrt{\lambda_i}P_i" /> である。</p>
+                        <p className="mt-2">与えられた行列では <InlineMath math="\sqrt{A} = \mathrm{diag}(2, 3)" /> である。<InlineMath math="\mathrm{diag}(-2, 3)" /> も 2 乗すると <InlineMath math="A" /> になるが、半正定値でないので除かれる（§13.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -53,97 +39,38 @@ export default function Exercises2_1_Chapter13() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="13" number={4}>
-                    <p>
-                        実対称行列 <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> のスペクトル分解 <InlineMath math="A = \lambda_1 P_1 + \lambda_2 P_2" /> を求めよ。<br />
-                        （固有値 <InlineMath math="\lambda_1, \lambda_2" /> と、対応する直交射影行列 <InlineMath math="P_1, P_2" /> を具体的に成分で表せ。）
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> のスペクトル分解を求めよ。</p>
                     <ExerciseSolution>
-                        <p><strong>1. 固有値の計算</strong></p>
-                        <BlockMath math="\begin{aligned}
-                            \det(A - \lambda I) &= (2-\lambda)^2 - 1 \\
-                            &= \lambda^2 - 4\lambda + 3 \\
-                            &= (\lambda-3)(\lambda-1) = 0
-                            \end{aligned}
-                        " />
-                        <p>固有値は <InlineMath math="\lambda_1 = 3, \lambda_2 = 1" />。</p>
-
-                        <p className="mt-4"><strong>2. 固有ベクトルと射影行列の計算</strong></p>
-                        <p>・<InlineMath math="\lambda_1 = 3" /> のとき</p>
-                        <InlineMath math="(A - 3I)\boldsymbol{x} = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \boldsymbol{0} \implies x = y" />。<br />
-                        正規化された固有ベクトルは <InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}" />。<br />
-                        射影行列 <InlineMath math="P_1" /> は <InlineMath math="\boldsymbol{u}_1 \boldsymbol{u}_1^T" /> により計算できる。
-                        <BlockMath math="P_1 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix} \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}" />
-
-                        <p className="mt-4">・<InlineMath math="\lambda_2 = 1" /> のとき</p>
-                        <InlineMath math="(A - I)\boldsymbol{x} = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \boldsymbol{0} \implies x = -y" />。<br />
-                        正規化された固有ベクトルは <InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -1 \end{pmatrix}" />。<br />
-                        射影行列 <InlineMath math="P_2" /> は <InlineMath math="\boldsymbol{u}_2 \boldsymbol{u}_2^T" /> により計算できる。
-                        <BlockMath math="P_2 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -1 \end{pmatrix} \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>3. 結論</strong></p>
-                        <BlockMath math="A = 3 \left[ \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \right] + 1 \left[ \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \right]" />
-                        <p className="text-sm text-slate-500">（確認： 右辺を足し合わせると <InlineMath math="\frac{1}{2}\begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = A" /> となり一致する。また <InlineMath math="P_1 + P_2 = I" /> も満たしている。）</p>
+                        <p>固有値は <InlineMath math="3" /> と <InlineMath math="1" /> で、正規化した固有ベクトルは <InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}}(1, 1)^T" />、<InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{2}}(1, -1)^T" /> である（問題 11.1）。固有空間への直交射影は <InlineMath math="P_i = \boldsymbol{u}_i\boldsymbol{u}_i^T" /> なので（Proposition 8.5-1）</p>
+                        <BlockMath math="P_1 = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad P_2 = \frac{1}{2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}" />
+                        <p className="mt-2">である。<InlineMath math="3P_1 + P_2 = \frac{1}{2}\begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix} = A" />、<InlineMath math="P_1 + P_2 = I" /> となり、Theorem 13.1-1 が成り立つ（Example 13.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={5}>
-                    <p>
-                        前問（問題4）で求めたスペクトル分解を利用して、行列 <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> の3乗 <InlineMath math="A^3" /> を計算せよ。<br />
-                        （行列の直接の掛け算ではなく、スペクトル分解の性質 <InlineMath math="A^3 = \lambda_1^3 P_1 + \lambda_2^3 P_2" /> を用いること。）
-                    </p>
+                    <p>問題 13.4 の射影 <InlineMath math="P_1" />、<InlineMath math="P_2" /> を、射影の多項式表示を用いて <InlineMath math="A" /> から直接求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列関数 <InlineMath math="f(A) = A^3" /> の性質より、各固有値を3乗して射影行列と結合すればよい。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            A^3 &= 3^3 P_1 + 1^3 P_2 \\
-                            &= 27 \left[ \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \right] + 1 \left[ \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \right] \\
-                            &= \frac{1}{2} \begin{pmatrix} 27 & 27 \\ 27 & 27 \end{pmatrix} + \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \\
-                            &= \frac{1}{2} \begin{pmatrix} 28 & 26 \\ 26 & 28 \end{pmatrix} \\
-                            &= \begin{pmatrix} 14 & 13 \\ 13 & 14 \end{pmatrix}
-                            \end{aligned}
-                        " />
+                        <p>Proposition 13.1-2 より、相異なる固有値が <InlineMath math="\lambda_1 = 3" />、<InlineMath math="\lambda_2 = 1" /> のとき</p>
+                        <BlockMath math="P_1 = \frac{A - I}{3 - 1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad P_2 = \frac{A - 3I}{1 - 3} = -\frac{1}{2}\begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}" />
+                        <p className="mt-2">であり、問題 13.4 の結果と一致する。固有ベクトルを求めずに射影が得られる（Example 13.1-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={6}>
-                    <p>
-                        前問（問題4）で求めたスペクトル分解を利用して、行列の指数関数 <InlineMath math="e^A" /> を求めよ。（成分は <InlineMath math="e" /> を用いたままでよい）
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> と実数 <InlineMath math="t" /> について、<InlineMath math="e^{tA}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列関数 <InlineMath math="f(A) = e^A" /> の性質より、各固有値を指数関数の肩に乗せて射影行列と結合する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            e^A &= e^3 P_1 + e^1 P_2 \\
-                            &= e^3 \left[ \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \right] + e \left[ \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \right] \\
-                            &= \frac{1}{2} \begin{pmatrix} e^3 + e & e^3 - e \\ e^3 - e & e^3 + e \end{pmatrix}
-                            \end{aligned}
-                        " />
+                        <p><InlineMath math="tA = 3tP_1 + tP_2" /> がスペクトル分解である（問題 13.4）。Definition 13.3-1 より</p>
+                        <BlockMath math="e^{tA} = e^{3t}P_1 + e^tP_2 = \frac{1}{2}\begin{pmatrix} e^{3t} + e^t & e^{3t} - e^t \\ e^{3t} - e^t & e^{3t} + e^t \end{pmatrix}" />
+                        <p className="mt-2">である（Example 13.3-1）。<InlineMath math="t = 0" /> で <InlineMath math="I" /> になる。これは連立微分方程式 <InlineMath math="\boldsymbol{x}' = A\boldsymbol{x}" /> の解 <InlineMath math="\boldsymbol{x}(t) = e^{tA}\boldsymbol{x}(0)" /> を与える（§13.3 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={7}>
-                    <p>
-                        前問（問題4）で求めたスペクトル分解を利用して、行列 <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> の正定値平方根 <InlineMath math="\sqrt{A}" /> を求めよ。<br />
-                        （まず、<InlineMath math="A" /> が平方根を持つための条件「半正定値であること」を満たしているか確認すること。）
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}" /> の平方根 <InlineMath math="\sqrt{A}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="A" /> の固有値は <InlineMath math="3, 1" /> であり、すべて正（<InlineMath math=">0" />）である。したがって <InlineMath math="A" /> は正定値行列（当然、半正定値行列でもある）であり、一意な正定値平方根 <InlineMath math="\sqrt{A}" /> が存在する。
-                        </p>
-                        <p>
-                            行列関数 <InlineMath math="f(A) = \sqrt{A}" /> の性質より、各固有値の平方根を計算して射影行列と結合する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \sqrt{A} &= \sqrt{3} P_1 + \sqrt{1} P_2 \\
-                            &= \sqrt{3} \left[ \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \right] + 1 \left[ \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \right] \\
-                            &= \frac{1}{2} \begin{pmatrix} \sqrt{3} + 1 & \sqrt{3} - 1 \\ \sqrt{3} - 1 & \sqrt{3} + 1 \end{pmatrix}
-                            \end{aligned}
-                        " />
+                        <p><InlineMath math="A" /> の固有値は <InlineMath math="9" />（固有ベクトル <InlineMath math="(1, 1)^T" />）と <InlineMath math="1" />（固有ベクトル <InlineMath math="(1, -1)^T" />）で、ともに正なので <InlineMath math="A" /> は正定値である。射影は問題 13.4 と同じ <InlineMath math="P_1" />、<InlineMath math="P_2" /> である。Theorem 13.4-1 より</p>
+                        <BlockMath math="\sqrt{A} = 3P_1 + 1 \cdot P_2 = \frac{1}{2}\begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" />
+                        <p className="mt-2">である。実際 <InlineMath math="\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}" /> である（Example 13.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -152,107 +79,38 @@ export default function Exercises2_1_Chapter13() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="13" number={8}>
-                    <p>
-                        <InlineMath math="A" /> が任意のスペクトル分解可能な実対称行列であるとする。このとき、行列の指数関数 <InlineMath math="e^A" /> は必ず<strong>正定値行列</strong>になることを証明せよ。<br />
-                        （ヒント：<InlineMath math="e^A" /> が対称行列であることと、その固有値の符号を確認せよ。）
-                    </p>
+                    <p>実対称行列 <InlineMath math="A" /> のスペクトル分解を <InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> とする。正の整数 <InlineMath math="m" /> について <InlineMath math="A^m = \sum_{i=1}^k \lambda_i^mP_i" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="A" /> のスペクトル分解を <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> とする。ここで <InlineMath math="\lambda_i" /> は実数であり、<InlineMath math="P_i" /> は直交射影行列（<InlineMath math="P_i^T = P_i" />）である。
-                        </p>
-                        <p>
-                            行列指数関数の定義より、
-                        </p>
-                        <BlockMath math="e^A = \sum_{i=1}^k e^{\lambda_i} P_i" />
-                        <p>
-                            まず、<InlineMath math="e^A" /> が対称行列であることを確認する。
-                        </p>
-                        <BlockMath math="(e^A)^T = \left( \sum_{i=1}^k e^{\lambda_i} P_i \right)^T = \sum_{i=1}^k e^{\lambda_i} P_i^T = \sum_{i=1}^k e^{\lambda_i} P_i = e^A" />
-                        <p>
-                            よって <InlineMath math="e^A" /> は対称行列である。
-                        </p>
-                        <p>
-                            次に、定値性を判定するために固有値を調べる。この分解式自体が <InlineMath math="e^A" /> のスペクトル分解の形をしており、射影行列 <InlineMath math="P_i" /> に対する係数 <InlineMath math="e^{\lambda_i}" /> がそのまま <InlineMath math="e^A" /> の固有値となる。<br />
-                            <InlineMath math="\lambda_i" /> は任意の実数であるが、実数の指数関数 <InlineMath math="e^x" /> の値は常に正（<InlineMath math=">0" />）である。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="e^A" /> のすべての固有値 <InlineMath math="e^{\lambda_i}" /> は正である。<br />
-                            対称行列のすべての固有値が正であるため、Theorem 12.2-1 より <InlineMath math="e^A" /> は<strong>正定値行列</strong>である。
-                        </p>
+                        <p><InlineMath math="m" /> についての帰納法で示す。<InlineMath math="m = 1" /> はスペクトル分解そのものである。<InlineMath math="m" /> で成り立つとすると</p>
+                        <BlockMath math="A^{m+1} = A^mA = \left(\sum_{i=1}^k \lambda_i^mP_i\right)\left(\sum_{j=1}^k \lambda_jP_j\right) = \sum_{i,j} \lambda_i^m\lambda_jP_iP_j" />
+                        <p className="mt-2">である。Theorem 13.1-1 より <InlineMath math="i \neq j" /> のとき <InlineMath math="P_iP_j = O" />、<InlineMath math="P_i^2 = P_i" /> なので、<InlineMath math="i = j" /> の項だけが残り</p>
+                        <BlockMath math="A^{m+1} = \sum_{i=1}^k \lambda_i^{m+1}P_i" />
+                        <p className="mt-2">である。したがって、<InlineMath math="f(t) = t^m" /> に対する Definition 13.3-1 の <InlineMath math="f(A)" /> は、通常の行列のべきと一致する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={9}>
-                    <p>
-                        <InlineMath math="A" /> が実対称行列であり、そのスペクトル分解を <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> とする。<br />
-                        行列関数として <InlineMath math="\sin(A)" /> と <InlineMath math="\cos(A)" /> を定義したとき、「行列のピタゴラスの定理」とも呼べる以下の等式が成り立つことを、射影行列の性質を用いて証明せよ。
-                    </p>
-                    <BlockMath math="\sin^2(A) + \cos^2(A) = I" />
+                    <p><InlineMath math="A" /> を実対称行列とする。<InlineMath math="e^A" /> は正定値対称行列であり、<InlineMath math="e^Ae^{-A} = I" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列関数の定義より、
-                        </p>
-                        <BlockMath math="\sin(A) = \sum_{i=1}^k \sin(\lambda_i) P_i, \quad \cos(A) = \sum_{i=1}^k \cos(\lambda_i) P_i" />
-                        <p>
-                            それぞれの2乗を計算する。このとき、射影行列の直交性（<InlineMath math="i \neq j" /> で <InlineMath math="P_i P_j = O" />）と冪等性（<InlineMath math="P_i^2 = P_i" />）を用いると、クロスタームがすべて消え、以下のようになる。
-                        </p>
-                        <BlockMath math="\sin^2(A) = \left( \sum_{i=1}^k \sin(\lambda_i) P_i \right)^2 = \sum_{i=1}^k \sin^2(\lambda_i) P_i" />
-                        <BlockMath math="\cos^2(A) = \left( \sum_{i=1}^k \cos(\lambda_i) P_i \right)^2 = \sum_{i=1}^k \cos^2(\lambda_i) P_i" />
-                        <p>
-                            これらを足し合わせる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \sin^2(A) + \cos^2(A) &= \sum_{i=1}^k \sin^2(\lambda_i) P_i + \sum_{i=1}^k \cos^2(\lambda_i) P_i \\
-                            &= \sum_{i=1}^k \left( \sin^2(\lambda_i) + \cos^2(\lambda_i) \right) P_i
-                            \end{aligned}
-                        " />
-                        <p>
-                            実数の三角関数の性質 <InlineMath math="\sin^2 \theta + \cos^2 \theta = 1" /> より、括弧の中はすべて <InlineMath math="1" /> になる。
-                        </p>
-                        <BlockMath math="= \sum_{i=1}^k 1 \cdot P_i = \sum_{i=1}^k P_i" />
-                        <p>
-                            射影行列の完全性の関係（全固有空間への射影の和は空間全体になる）より、<InlineMath math="\sum_{i=1}^k P_i = I" /> である。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="\sin^2(A) + \cos^2(A) = I" /> が示された。
-                        </p>
+                        <p>スペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> をとる（Theorem 13.1-1）。Definition 13.3-1 より <InlineMath math="e^A = \sum_i e^{\lambda_i}P_i" />、<InlineMath math="e^{-A} = \sum_i e^{-\lambda_i}P_i" /> である。</p>
+                        <p className="mt-2">対称性：各 <InlineMath math="P_i" /> は対称なので、<InlineMath math="e^A" /> も対称である。</p>
+                        <p className="mt-2">正定値性：<InlineMath math="\boldsymbol{x} \in W(\lambda_j)" /> ならば、<InlineMath math="P_i\boldsymbol{x}" /> は <InlineMath math="i = j" /> のとき <InlineMath math="\boldsymbol{x}" />、<InlineMath math="i \neq j" /> のとき <InlineMath math="\boldsymbol{0}" /> である。よって <InlineMath math="e^A\boldsymbol{x} = e^{\lambda_j}\boldsymbol{x}" /> であり、<InlineMath math="e^A" /> の固有値は <InlineMath math="e^{\lambda_1}, \ldots, e^{\lambda_k}" /> である。これらはすべて正なので、Theorem 12.2-1 より <InlineMath math="e^A" /> は正定値である。</p>
+                        <p className="mt-2">逆行列：<InlineMath math="P_iP_j = O" />（<InlineMath math="i \neq j" />）、<InlineMath math="P_i^2 = P_i" /> より</p>
+                        <BlockMath math="e^Ae^{-A} = \sum_{i,j} e^{\lambda_i}e^{-\lambda_j}P_iP_j = \sum_i P_i = I" />
+                        <p className="mt-2">である（Proposition 13.3-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="13" number={10}>
-                    <p>
-                        正定値行列 <InlineMath math="A" /> に対して、その一意な正定値平方根 <InlineMath math="R = \sqrt{A}" /> が存在する。<br />
-                        <InlineMath math="A" /> が正定値であるため <InlineMath math="A" /> は逆行列 <InlineMath math="A^{-1}" /> を持つ。このとき、<InlineMath math="R" /> も逆行列 <InlineMath math="R^{-1}" /> を持ち、さらにそれが <InlineMath math="A^{-1}" /> の正定値平方根になっている（すなわち <InlineMath math="R^{-1} = \sqrt{A^{-1}}" /> である）ことを証明せよ。
-                    </p>
+                    <p><InlineMath math="A" /> を半正定値な実対称行列とし、<InlineMath math="R = \sqrt{A}" /> とする。任意の <InlineMath math="\boldsymbol{x}" /> について <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x} = \|R\boldsymbol{x}\|^2" /> が成り立つことを示せ。さらに、<InlineMath math="\mathrm{Ker}(A) = \mathrm{Ker}(R)" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="A" /> のスペクトル分解を <InlineMath math="A = \sum \lambda_i P_i" /> とする。<InlineMath math="A" /> は正定値なので、すべての <InlineMath math="\lambda_i > 0" /> である。
-                        </p>
-                        <p>
-                            正定値平方根 <InlineMath math="R" /> は <InlineMath math="R = \sum \sqrt{\lambda_i} P_i" /> で与えられる。<br />
-                            <InlineMath math="\sqrt{\lambda_i} > 0" /> であるため、<InlineMath math="R" /> のすべての固有値は非ゼロであり、<InlineMath math="R" /> は正則（逆行列を持つ）である。<br />
-                            行列関数の性質により、<InlineMath math="R^{-1}" /> は各固有値の逆数をとることで得られる。
-                        </p>
-                        <BlockMath math="R^{-1} = \sum \frac{1}{\sqrt{\lambda_i}} P_i" />
-                        <p>
-                            次に、<InlineMath math="R^{-1}" /> が <InlineMath math="A^{-1}" /> の正定値平方根であることを示すには、「(1) 2乗すると <InlineMath math="A^{-1}" /> になること」「(2) <InlineMath math="R^{-1}" /> 自身が正定値であること」を示せばよい。
-                        </p>
-                        <p>
-                            (1) <InlineMath math="R^{-1}" /> を2乗する。
-                        </p>
-                        <BlockMath math="(R^{-1})^2 = \sum \left(\frac{1}{\sqrt{\lambda_i}}\right)^2 P_i = \sum \frac{1}{\lambda_i} P_i" />
-                        <p>
-                            右辺はまさに行列関数の定義による <InlineMath math="A^{-1}" /> そのものである。よって <InlineMath math="(R^{-1})^2 = A^{-1}" /> が成り立つ。
-                        </p>
-                        <p>
-                            (2) <InlineMath math="R^{-1}" /> は対称行列（射影行列の線形結合）であり、その固有値は <InlineMath math="\frac{1}{\sqrt{\lambda_i}}" /> である。<InlineMath math="\lambda_i > 0" /> よりこれらもすべて正（<InlineMath math=">0" />）であるため、<InlineMath math="R^{-1}" /> は正定値行列である。
-                        </p>
-                        <p>
-                            正定値行列の正定値平方根はただ一つ（一意的）であるため、この <InlineMath math="R^{-1}" /> こそが <InlineMath math="A^{-1}" /> の唯一の正定値平方根 <InlineMath math="\sqrt{A^{-1}}" /> である。
-                        </p>
+                        <p><InlineMath math="R" /> は対称で <InlineMath math="R^2 = A" /> である（Theorem 13.4-1）。よって</p>
+                        <BlockMath math="\boldsymbol{x}^TA\boldsymbol{x} = \boldsymbol{x}^TR^TR\boldsymbol{x} = (R\boldsymbol{x})^T(R\boldsymbol{x}) = \|R\boldsymbol{x}\|^2" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="\mathrm{Ker}(R) \subseteq \mathrm{Ker}(A)" />：<InlineMath math="R\boldsymbol{x} = \boldsymbol{0}" /> ならば <InlineMath math="A\boldsymbol{x} = R(R\boldsymbol{x}) = \boldsymbol{0}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\mathrm{Ker}(A) \subseteq \mathrm{Ker}(R)" />：<InlineMath math="A\boldsymbol{x} = \boldsymbol{0}" /> ならば <InlineMath math="\|R\boldsymbol{x}\|^2 = \boldsymbol{x}^TA\boldsymbol{x} = 0" /> なので、<InlineMath math="R\boldsymbol{x} = \boldsymbol{0}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

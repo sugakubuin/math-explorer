@@ -186,6 +186,7 @@ A problem statement MUST be answerable from mathematical knowledge alone. The le
 - **Layout & Aligned formulas**: For multi-step calculations or long proofs, use the `\begin{aligned}...\end{aligned}` environment to align equal signs or logical steps. This improves readability significantly on both desktop and mobile.
 - **Problem text tone**: Use the imperative form (常体) for problem statements — "〜を求めよ", "〜を証明せよ", "〜を示せ".
 - **Solution text tone**: Use the standard "da/dearu" tone (常体) — "〜である", "〜が成り立つ", "〜を得る".
+- **Natural Japanese wording**: Prefer the expression most commonly and naturally used in Japanese. Do not use a rare synonym as the running term. Write 長方形, not 矩形, because 矩形 is almost never used.
 
 ## 5. Example Template
 
@@ -272,4 +273,5 @@ After creating exercise content, the agent MUST verify the following.
 - [ ] **Mobile-friendly math**: Long formulas use `aligned` or are split into multiple blocks.
 - [ ] **Bolding & Math Syntax**: No `**` bolding (use `<b>`); no `$` math (use `<InlineMath>`).
 - [ ] **Tone consistency**: Problem statements use 常体 imperative ("求めよ", "示せ"); solutions use 常体.
+- [ ] **Natural Japanese wording**: The running term is the one most commonly used in Japanese (write 長方形, not 矩形).
 - [ ] **Self-contained statements**: Problem text states the mathematical claim itself. It does not say 「Theorem … によると」. A trailing 「（Theorem …）」 is allowed. 確認問題 prefer definitions and basic properties (§3.5).

@@ -8,33 +8,26 @@ export default function Exercises2_5_Chapter8() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>位相空間 <InlineMath math="X" /> が<b>連結 (Connected)</b> であることの定義を述べよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> が連結であることの定義を述べ、開かつ閉な部分集合を用いた同値条件を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.1-1 より：</p>
-                        <p className="mt-2 ml-4">
-                            互いに素で空でない 2 つの開集合 <InlineMath math="U, V \subset X" /> が存在して、<InlineMath math="X = U \cup V" /> となることがないとき、<InlineMath math="X" /> は連結であるという。
-                        </p>
+                        <p>Definition 8.1-1 より、<InlineMath math="X" /> が連結であるとは、<InlineMath math="X = U \cup V" />、<InlineMath math="U \cap V = \emptyset" />、<InlineMath math="U \neq \emptyset" />、<InlineMath math="V \neq \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在しないことをいう。</p>
+                        <p className="mt-2">Proposition 8.1-1 (2) より、これは <InlineMath math="X" /> の開かつ閉な部分集合が <InlineMath math="\emptyset" /> と <InlineMath math="X" /> のみであることと同値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>実数直線 <InlineMath math="\mathbb{R}" /> において、連結な部分集合はどのようなものに限られるか述べよ。</p>
+                    <p>位相空間が弧状連結であることの定義を述べ、連結性との関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Example 8.1-2 より：</p>
-                        <p className="mt-2 ml-4">
-                            実数直線 <InlineMath math="\mathbb{R}" /> の連結な部分集合は、<b>区間</b>（開区間、閉区間、半開区間、点集合、空集合）に限られる。
-                        </p>
+                        <p>Definition 8.3-1 より、<InlineMath math="X" /> が弧状連結であるとは、任意の2点 <InlineMath math="x, y \in X" /> に対して、連続写像 <InlineMath math="\gamma: [0, 1] \to X" /> で <InlineMath math="\gamma(0) = x" />、<InlineMath math="\gamma(1) = y" /> をみたすもの（道）が存在することをいう。</p>
+                        <p className="mt-2">Theorem 8.3-1 より、弧状連結な空間は連結である。逆は一般には成り立たない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>位相空間 <InlineMath math="X" /> が<b>弧状連結 (Path-connected)</b> であることの定義、および <b>道 (Path)</b> の定義を述べよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の点 <InlineMath math="x" /> を含む連結成分の定義と、局所連結であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.3-1 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>弧状連結：</b> 任意の 2 点 <InlineMath math="x, y \in X" /> に対して、それらを結ぶ道が存在すること。</li>
-                            <li><b>道：</b> 閉区間からの連続写像 <InlineMath math="\gamma: [0, 1] \to X" /> で、<InlineMath math="\gamma(0) = x, \gamma(1) = y" /> を満たすもの。</li>
-                        </ul>
+                        <p>Definition 8.4-1 より、<InlineMath math="x" /> を含む連結成分とは、<InlineMath math="x" /> を含むすべての連結部分集合の和集合である。</p>
+                        <p className="mt-2">Definition 8.4-2 より、<InlineMath math="X" /> が点 <InlineMath math="x" /> で局所連結であるとは、<InlineMath math="x" /> の任意の近傍が、<InlineMath math="x" /> を含む連結な部分近傍をもつことをいう。すべての点で局所連結な空間を局所連結空間という。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -43,40 +36,42 @@ export default function Exercises2_5_Chapter8() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>位相空間の間の連続写像 <InlineMath math="f: X \to Y" /> について、<InlineMath math="X" /> が連結であれば像 <InlineMath math="f(X)" /> も連結であることを証明せよ。</p>
+                    <p>次の空間が連結かどうかを判定せよ。</p>
+                    <p>(1) 2点以上をもつ集合 <InlineMath math="X" /> に離散位相を入れた空間。</p>
+                    <p>(2) 集合 <InlineMath math="X" /> に密着位相を入れた空間。</p>
+                    <p>(3) 有理数全体 <InlineMath math="\mathbb{Q}" />（<InlineMath math="\mathbb{R}" /> の相対位相）。</p>
                     <ExerciseSolution>
-                        <p>Theorem 8.2-1 より：</p>
-                        <p>像 <InlineMath math="f(X)" /> が非連結であると仮定し、分割を <InlineMath math="(U, V)" /> とする。<InlineMath math="U, V" /> は <InlineMath math="f(X)" /> の開集合であり、<InlineMath math="f(X) = U \cup V" />, <InlineMath math="U \cap V = \emptyset" />, <InlineMath math="U, V \neq \emptyset" /> を満たす。</p>
-                        <p className="mt-2">写像 <InlineMath math="f" /> の連続性より、逆像 <InlineMath math="A = f^{-1}(U)" /> と <InlineMath math="B = f^{-1}(V)" /> は <InlineMath math="X" /> の開集合である。このとき、<InlineMath math="A \cup B = f^{-1}(U \cup V) = X" />, <InlineMath math="A \cap B = \emptyset" />, <InlineMath math="A, B \neq \emptyset" /> が成り立つため、<InlineMath math="(A, B)" /> は <InlineMath math="X" /> の分割を与える。これは <InlineMath math="X" /> が連結であることに矛盾する。よって像 <InlineMath math="f(X)" /> は連結である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) 連結でない。<InlineMath math="x \in X" /> をとり、<InlineMath math="U = \{x\}" />、<InlineMath math="V = X \setminus \{x\}" /> とおくと、離散位相ではこれらは開集合であり、空でなく、互いに素で <InlineMath math="X = U \cup V" /> である。よって分割が存在する（Definition 8.1-1）。</p>
+                        <p className="mt-4">(2) 連結である。開集合は <InlineMath math="\emptyset" /> と <InlineMath math="X" /> のみなので、空でない互いに素な2つの開集合は存在しない。</p>
+                        <p className="mt-4">(3) 連結でない。<InlineMath math="U = \mathbb{Q} \cap (-\infty, \sqrt{2})" />、<InlineMath math="V = \mathbb{Q} \cap (\sqrt{2}, \infty)" /> とおくと、これらは <InlineMath math="\mathbb{Q}" /> の開集合であり、<InlineMath math="\sqrt{2} \notin \mathbb{Q}" /> より <InlineMath math="\mathbb{Q} = U \cup V" />、<InlineMath math="U \cap V = \emptyset" /> で、どちらも空でない。よって <InlineMath math="\mathbb{Q}" /> は連結でない（これは Theorem 8.1-1 の「連結集合は区間である」とも整合する）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p><b>中間値の定理</b>を用いて、方程式 <InlineMath math="x^3 + x = 1" /> が閉区間 <InlineMath math="[0, 1]" /> 内に少なくとも一つの解を持つことを示せ。</p>
+                    <p>連結空間から <InlineMath math="\mathbb{R}" /> への連続関数の像が区間になることを用いて、次を示せ。（Corollary 8.2-1）</p>
+                    <p>(1) 方程式 <InlineMath math="x^3 + x - 1 = 0" /> は区間 <InlineMath math="(0, 1)" /> に解をもつ。</p>
+                    <p>(2) 連続写像 <InlineMath math="f: [0, 1] \to [0, 1]" /> は不動点（<InlineMath math="f(x) = x" /> をみたす点）をもつ。</p>
                     <ExerciseSolution>
-                        <p>Example 8.2-1 と同様の手法を用いる：</p>
-                        <p>関数 <InlineMath math="g(x) = x^3 + x - 1" /> を考える。これは多項式なので <InlineMath math="[0, 1]" /> 上で連続である。</p>
-                        <p className="mt-2"><InlineMath math="g(0) = -1 < 0" />, <InlineMath math="g(1) = 1 + 1 - 1 = 1 > 0" /> である。<InlineMath math="[0, 1]" /> は連結であり、中間値の定理（Corollary 8.2-1）より <InlineMath math="g(x) = 0" /> を満たす <InlineMath math="x \in [0, 1]" /> が存在する。これは <InlineMath math="x^3 + x = 1" /> の解である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="g(x) = x^3 + x - 1" /> は <InlineMath math="[0, 1]" /> 上の連続関数であり、<InlineMath math="[0, 1]" /> は連結である（Theorem 8.1-1）。<InlineMath math="g(0) = -1 < 0 < 1 = g(1)" /> であるから、Corollary 8.2-1 より <InlineMath math="g(x) = 0" /> となる <InlineMath math="x \in [0, 1]" /> が存在する。<InlineMath math="g(0) \neq 0" />、<InlineMath math="g(1) \neq 0" /> なので <InlineMath math="x \in (0, 1)" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="g(x) = f(x) - x" /> とおくと、<InlineMath math="g" /> は <InlineMath math="[0, 1]" /> 上連続で、<InlineMath math="g(0) = f(0) \geq 0" />、<InlineMath math="g(1) = f(1) - 1 \leq 0" /> である。<InlineMath math="g(0) = 0" /> または <InlineMath math="g(1) = 0" /> ならばそれが不動点である。そうでなければ <InlineMath math="g(0) > 0 > g(1)" /> であり、Corollary 8.2-1 より <InlineMath math="g(x) = 0" /> となる <InlineMath math="x" /> が存在する。この <InlineMath math="x" /> が <InlineMath math="f(x) = x" /> をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>弧状連結な空間は必ず連結であることを証明せよ。</p>
+                    <p>半開区間 <InlineMath math="[0, 1)" /> と実数直線 <InlineMath math="\mathbb{R}" /> は同相でないことを示せ。（Proposition 8.2-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 8.3-1 より：</p>
-                        <p><InlineMath math="X" /> を弧状連結とし、非連結であると仮定する。分割を <InlineMath math="(U, V)" /> とし、<InlineMath math="a \in U, b \in V" /> をとる。<InlineMath math="X" /> は弧状連結なので道 <InlineMath math="\gamma: [0, 1] \to X" /> で <InlineMath math="\gamma(0)=a, \gamma(1)=b" /> となるものが存在する。</p>
-                        <p className="mt-2">像 <InlineMath math="\Gamma = \gamma([0, 1])" /> は、連結集合 <InlineMath math="[0, 1]" /> の連続像であるため連結である。しかし <InlineMath math="\Gamma \cap U" /> と <InlineMath math="\Gamma \cap V" /> はいずれも空でなく、<InlineMath math="\Gamma" /> の分割を与えてしまう。連結集合が分割されることは矛盾である。よって <InlineMath math="X" /> は連結である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>同相写像 <InlineMath math="h: [0, 1) \to \mathbb{R}" /> が存在したと仮定する。<InlineMath math="h" /> の <InlineMath math="[0, 1) \setminus \{0\} = (0, 1)" /> への制限は、<InlineMath math="(0, 1)" /> から <InlineMath math="\mathbb{R} \setminus \{h(0)\}" /> への同相写像を与える（全単射であり、制限とその逆写像の制限はともに連続である、Proposition 3.3-2）。</p>
+                        <p className="mt-2">一方、<InlineMath math="(0, 1)" /> は区間であるから連結である（Theorem 8.1-1）。しかし <InlineMath math="\mathbb{R} \setminus \{h(0)\}" /> は区間でない（<InlineMath math="h(0) - 1" /> と <InlineMath math="h(0) + 1" /> を含むが、その間の <InlineMath math="h(0)" /> を含まない）ので連結でない（Theorem 8.1-1）。これは連結性が位相的不変量であること（Proposition 8.2-1）に反する。したがって <InlineMath math="[0, 1) \not\cong \mathbb{R}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>有理数全体の集合 <InlineMath math="\mathbb{Q}" /> において、点 <InlineMath math="x" /> を含む <b>連結成分 (Connected Component)</b> は一点集合 <InlineMath math="\{x\}" /> に限られることを説明せよ。</p>
+                    <p>次の空間の連結成分を求めよ。</p>
+                    <p>(1) <InlineMath math="X = (-1, 0) \cup (0, 1] \cup [2, 3] \subset \mathbb{R}" /></p>
+                    <p>(2) <InlineMath math="\mathbb{Q}" />（<InlineMath math="\mathbb{R}" /> の相対位相）</p>
                     <ExerciseSolution>
-                        <p>Example 8.1-2 および Definition 8.4-1 より：</p>
-                        <p><InlineMath math="\mathbb{Q}" /> において、2点以上を含む任意の部分集合 <InlineMath math="A" /> は、その間に存在する無理数 <InlineMath math="\alpha" /> を用いて分離することができ、非連結となる。したがって、<InlineMath math="\mathbb{Q}" /> 内の任意の連結部分集合は空集合または一点集合に限られる。よって連結成分（極大連結集合）は一点集合である。</p>
+                        <p>(1) 区間は連結であり（Theorem 8.1-1）、<InlineMath math="(-1, 0)" />、<InlineMath math="(0, 1]" />、<InlineMath math="[2, 3]" /> は互いに離れている。これらのうち2つにまたがる集合は、2つの区間の間の点（<InlineMath math="0" /> や <InlineMath math="(1, 2)" /> の点）を含まないので区間でなく、連結でない。よって各区間は極大な連結集合であり、連結成分は <InlineMath math="(-1, 0)" />、<InlineMath math="(0, 1]" />、<InlineMath math="[2, 3]" /> の3つである（Definition 8.4-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="A \subset \mathbb{Q}" /> が2点以上を含むとき、<InlineMath math="a < b" /> をとり、<InlineMath math="a < c < b" /> となる無理数 <InlineMath math="c" /> をとれば <InlineMath math="c \notin A" /> なので、<InlineMath math="A" /> は区間でなく連結でない（Theorem 8.1-1）。したがって連結集合は1点集合のみであり、各点の連結成分はその点自身 <InlineMath math="\{q\}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -85,32 +80,30 @@ export default function Exercises2_5_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>位相空間 <InlineMath math="X" /> が連結であるための必要十分条件は、<InlineMath math="X" /> の <b>開かつ閉な部分集合 (Clopen set)</b> が、空集合と全体集合のみであることを証明せよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の連結部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が共通の点 <InlineMath math="p" /> を含むならば、和集合 <InlineMath math="A = \bigcup_\lambda A_\lambda" /> は連結であることを証明せよ。（Proposition 8.1-2 (1)）</p>
                     <ExerciseSolution>
-                        <p>Proposition 8.1-1 の証明より：</p>
-                        <p>1) (<InlineMath math="\implies" />) <InlineMath math="X" /> が連結であるとし、自明でない開閉集合 <InlineMath math="A" />（<InlineMath math="\emptyset, X" /> 以外）が存在すると仮定する。このとき <InlineMath math="U = A, V = X \setminus A" /> とおくと、ともに空でない開集合（<InlineMath math="A" /> は閉なので補集合は開）であり、<InlineMath math="X" /> の分割を与える。これは連結性に矛盾する。</p>
-                        <p className="mt-2">2) (<InlineMath math="\impliedby" />) 自明な開閉集合のみが存在するとする。もし <InlineMath math="X" /> が非連結であれば分割 <InlineMath math="(U, V)" /> が存在する。<InlineMath math="U" /> は開集合であり、かつ補集合 <InlineMath math="V" /> も開集合であるため、<InlineMath math="U" /> は閉集合でもある。これは自明でない開閉集合が存在することを意味し、仮定に矛盾する。</p>
+                        <p>Proposition 8.1-1 (3) より、<InlineMath math="A" /> から2点離散空間 <InlineMath math="\{0, 1\}" /> への任意の連続写像 <InlineMath math="g" /> が定数写像であることを示せばよい。</p>
+                        <p className="mt-2">各 <InlineMath math="\lambda" /> について、制限 <InlineMath math="g|_{A_\lambda}: A_\lambda \to \{0, 1\}" /> は連続である（Proposition 3.3-2）。<InlineMath math="A_\lambda" /> は連結なので、Proposition 8.1-1 (3) より <InlineMath math="g|_{A_\lambda}" /> は定数であり、<InlineMath math="p \in A_\lambda" /> より、その値は <InlineMath math="g(p)" /> である。したがって、任意の <InlineMath math="x \in A" /> について、<InlineMath math="x \in A_\lambda" /> となる <InlineMath math="\lambda" /> をとれば <InlineMath math="g(x) = g(p)" /> である。よって <InlineMath math="g" /> は定数写像であり、<InlineMath math="A" /> は連結である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>連結部分集合 <InlineMath math="A \subset X" /> について、その <b>閉包</b> <InlineMath math="\overline{A}" /> もまた連結であることを証明せよ。</p>
+                    <p><InlineMath math="f: X \to Y" /> を連続写像とする。<InlineMath math="X" /> が連結ならば、像 <InlineMath math="f(X)" />（<InlineMath math="Y" /> の相対位相）も連結であることを証明せよ。（Theorem 8.2-1）</p>
                     <ExerciseSolution>
-                        <p>連結集合の閉包の連結性（Proposition 8.4-1 の証明内言及）を示す：</p>
-                        <p><InlineMath math="\overline{A}" /> が非連結であると仮定し、分割を <InlineMath math="(U, V)" /> とする。<InlineMath math="U, V" /> は <InlineMath math="\overline{A}" /> における相対開集合である。</p>
-                        <p className="mt-2"><InlineMath math="A" /> は <InlineMath math="\overline{A}" /> の部分集合なので、<InlineMath math="A = (A \cap U) \cup (A \cap V)" /> と分割される。各項は <InlineMath math="A" /> における開集合である。<InlineMath math="A" /> は連結なので、一方が空でなければならない。仮に <InlineMath math="A \cap V = \emptyset" /> とすると、<InlineMath math="A \subset U" /> である。</p>
-                        <p className="mt-2"><InlineMath math="U" /> は閉包 <InlineMath math="\overline{A}" /> における閉集合でもある（<InlineMath math="V" /> が開であるため）。閉集合の定義より、<InlineMath math="A \subset U" /> ならば <InlineMath math="\overline{A} \subset U" /> である。これは <InlineMath math="V \cap \overline{A}" /> が空であることを意味し、<InlineMath math="V \neq \emptyset" /> に矛盾する。よって閉包は連結である。</p>
+                        <p><InlineMath math="h: f(X) \to \{0, 1\}" /> を連続写像とする。Proposition 8.1-1 (3) より、<InlineMath math="h" /> が定数写像であることを示せばよい。</p>
+                        <p className="mt-2">写像 <InlineMath math="\tilde{f}: X \to f(X)" />（<InlineMath math="\tilde{f}(x) = f(x)" />）は連続である（Proposition 5.1-4）。したがって <InlineMath math="h \circ \tilde{f}: X \to \{0, 1\}" /> は連続写像の合成として連続であり（Proposition 3.3-1）、<InlineMath math="X" /> が連結であるから、Proposition 8.1-1 (3) より定数写像である。<InlineMath math="\tilde{f}" /> は <InlineMath math="f(X)" /> への全射であるから、<InlineMath math="h" /> も定数写像である。</p>
+                        <p className="mt-2">したがって、Proposition 8.1-1 (3) より <InlineMath math="f(X)" /> は連結である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p><b>局所連結空間</b>（Definition 8.4-2）において、各連結成分は開集合であることを証明せよ。</p>
+                    <p>弧状連結な位相空間は連結であることを証明せよ。（Theorem 8.3-1）</p>
                     <ExerciseSolution>
-                        <p>Proposition 8.4-2 より：</p>
-                        <p><InlineMath math="C" /> を局所連結空間 <InlineMath math="X" /> の連結成分とする。任意の <InlineMath math="x \in C" /> をとる。局所連結性より、点 <InlineMath math="x" /> を含む連結な開近傍 <InlineMath math="V" /> が存在する。</p>
-                        <p className="mt-2"><InlineMath math="x \in V \subset X" /> かつ <InlineMath math="V" /> は連結である。連結成分 <InlineMath math="C" /> は <InlineMath math="x" /> を含む極大な連結集合であるから、包含関係により <InlineMath math="V \subset C" /> となる。よって、各点 <InlineMath math="x \in C" /> は内点であり、連結成分 <InlineMath math="C" /> は開集合である。</p>
+                        <p><InlineMath math="X" /> を弧状連結とし、<InlineMath math="g: X \to \{0, 1\}" /> を連続写像とする。Proposition 8.1-1 (3) より、<InlineMath math="g" /> が定数であることを示せばよい。</p>
+                        <p className="mt-2"><InlineMath math="x, y \in X" /> を任意にとる。<InlineMath math="X" /> は弧状連結なので、連続写像 <InlineMath math="\gamma: [0, 1] \to X" /> で <InlineMath math="\gamma(0) = x" />、<InlineMath math="\gamma(1) = y" /> をみたすものがある。合成 <InlineMath math="g \circ \gamma: [0, 1] \to \{0, 1\}" /> は連続である（Proposition 3.3-1）。閉区間 <InlineMath math="[0, 1]" /> は区間であるから連結であり（Theorem 8.1-1）、Proposition 8.1-1 (3) より <InlineMath math="g \circ \gamma" /> は定数写像である。したがって <InlineMath math="g(x) = g(\gamma(0)) = g(\gamma(1)) = g(y)" /> である。</p>
+                        <p className="mt-2"><InlineMath math="x, y" /> は任意なので <InlineMath math="g" /> は定数写像であり、Proposition 8.1-1 (3) より <InlineMath math="X" /> は連結である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

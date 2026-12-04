@@ -8,36 +8,28 @@ export default function Exercises2_5_Chapter9() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="9" number={1}>
-                    <p>集合 <InlineMath math="X" /> 上の <b>距離関数 (Metric)</b> <InlineMath math="d: X \times X \to \mathbb{R}" /> が満たすべき 3 つの公理を述べよ。</p>
+                    <p>集合 <InlineMath math="X" /> 上の距離関数が満たすべき3つの公理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 9.1-1 より：</p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                            <li><b>正値性：</b> 任意の <InlineMath math="x, y \in X" /> に対して <InlineMath math="d(x, y) \geq 0" /> であり、<InlineMath math="d(x, y) = 0 \iff x = y" /></li>
-                            <li><b>対称性：</b> 任意の <InlineMath math="x, y \in X" /> に対して <InlineMath math="d(x, y) = d(y, x)" /></li>
-                            <li><b>三角不等式：</b> 任意の <InlineMath math="x, y, z \in X" /> に対して <InlineMath math="d(x, z) \leq d(x, y) + d(y, z)" /></li>
-                        </ol>
+                        <p>Definition 9.1-1 より、写像 <InlineMath math="d: X \times X \to \mathbb{R}" /> が距離関数であるとは、任意の <InlineMath math="x, y, z \in X" /> について次が成り立つことをいう。</p>
+                        <p className="mt-2">(1) 正値性：<InlineMath math="d(x, y) \geq 0" /> であり、<InlineMath math="d(x, y) = 0 \iff x = y" />。</p>
+                        <p className="mt-2">(2) 対称性：<InlineMath math="d(x, y) = d(y, x)" />。</p>
+                        <p className="mt-2">(3) 三角不等式：<InlineMath math="d(x, z) \leq d(x, y) + d(y, z)" />。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={2}>
-                    <p>距離空間 <InlineMath math="(X, d)" /> における <b>開球 (Open ball)</b> <InlineMath math="B(a; \varepsilon)" /> の定義を述べよ。また、距離空間においてある部分集合 <InlineMath math="U" /> が距離位相に関して開集合であるための必要十分条件を、開球を用いて述べよ。</p>
+                    <p>距離空間 <InlineMath math="(X, d)" /> の開球と、距離から定まる距離位相（開集合の定義）を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 9.1-2 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>開球の定義：</b> <InlineMath math="B(a; \varepsilon) = \{ x \in X \mid d(x, a) < \varepsilon \}" /></li>
-                            <li><b>開集合の条件：</b> <InlineMath math="U" /> の任意の点 <InlineMath math="x" /> に対して、ある <InlineMath math="\varepsilon > 0" /> が存在して <InlineMath math="B(x; \varepsilon) \subset U" /> となること。</li>
-                        </ul>
+                        <p>Definition 9.1-2 より、点 <InlineMath math="a \in X" /> と <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="B(a; \varepsilon) = \{ x \in X \mid d(x, a) < \varepsilon \}" /> を <InlineMath math="a" /> を中心とする半径 <InlineMath math="\varepsilon" /> の開球という。</p>
+                        <p className="mt-2">部分集合 <InlineMath math="U \subset X" /> が開集合であるとは、任意の <InlineMath math="a \in U" /> に対して <InlineMath math="B(a; \varepsilon) \subset U" /> をみたす <InlineMath math="\varepsilon > 0" /> が存在することをいう。この開集合全体が距離位相 <InlineMath math="\mathcal{O}_d" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>位相空間における <b>疎集合 (Nowhere dense set)</b> および <b>第一類集合 (Meager set)</b> の定義を述べよ。</p>
+                    <p>距離空間の間の等長写像、および距離空間の全有界性の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 9.4-1 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>疎集合：</b> その閉包の内部が空である（<InlineMath math="\mathrm{Int}(\overline{A}) = \emptyset" />）集合。</li>
-                            <li><b>第一類集合：</b> 可算個の疎集合の和集合として表せる集合。</li>
-                        </ul>
+                        <p>Definition 9.3-1 より、写像 <InlineMath math="f: X \to Y" /> が等長写像であるとは、任意の <InlineMath math="x, x' \in X" /> に対して <InlineMath math="d_Y(f(x), f(x')) = d_X(x, x')" /> が成り立つことをいう。</p>
+                        <p className="mt-2">Definition 9.5-1 より、距離空間 <InlineMath math="X" /> が全有界であるとは、任意の <InlineMath math="\varepsilon > 0" /> に対して、半径 <InlineMath math="\varepsilon" /> の有限個の開球で <InlineMath math="X" /> を覆えることをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -46,46 +38,38 @@ export default function Exercises2_5_Chapter9() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p>任意の集合 <InlineMath math="X" /> 上で、<InlineMath math="x=y" /> ならば <InlineMath math="d(x, y) = 0" />、<InlineMath math="x \neq y" /> ならば <InlineMath math="d(x, y) = 1" /> と定義される <b>離散距離</b> が、距離の公理、特に三角不等式を満たすことを示せ。</p>
+                    <p><InlineMath math="\mathbb{R}^2" /> 上の距離 <InlineMath math="d_1(x, y) = |x_1 - y_1| + |x_2 - y_2|" />、<InlineMath math="d_2(x, y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2}" />、<InlineMath math="d_\infty(x, y) = \max\{|x_1 - y_1|, |x_2 - y_2|\}" /> は、すべて同じ距離位相を定めることを示せ。（Proposition 9.1-2）</p>
                     <ExerciseSolution>
-                        <p>Example 9.1-1 より：</p>
-                        <p>三角不等式 <InlineMath math="d(x, z) \leq d(x, y) + d(y, z)" /> をチェックする。</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><InlineMath math="x = z" /> のとき：左辺は 0 となり、右辺は常に 0 以上なので成立。</li>
-                            <li><InlineMath math="x \neq z" /> のとき：左辺は 1 である。このとき、<InlineMath math="y" /> は <InlineMath math="x" /> または <InlineMath math="z" /> の少なくとも一方とは異なる点である。したがって右辺の <InlineMath math="d(x, y)" /> または <InlineMath math="d(y, z)" /> のうち少なくとも一つは 1 となり、右辺全体は 1 以上になる。よって成立。</li>
-                        </ul>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="a = |x_1 - y_1|" />、<InlineMath math="b = |x_2 - y_2|" /> とおくと、<InlineMath math="d_\infty = \max\{a, b\}" />、<InlineMath math="d_1 = a + b" />、<InlineMath math="d_2 = \sqrt{a^2 + b^2}" /> である。</p>
+                        <p className="mt-2">不等式 <InlineMath math="\max\{a, b\} \leq a + b \leq 2 \max\{a, b\}" /> より、<InlineMath math="d_\infty \leq d_1 \leq 2 d_\infty" /> が成り立つ。また、<InlineMath math="\max\{a, b\}^2 \leq a^2 + b^2 \leq 2 \max\{a, b\}^2" /> より、<InlineMath math="d_\infty \leq d_2 \leq \sqrt{2}\, d_\infty" /> が成り立つ。</p>
+                        <p className="mt-2">よって Proposition 9.1-2 より、<InlineMath math="d_1" /> と <InlineMath math="d_\infty" />、<InlineMath math="d_2" /> と <InlineMath math="d_\infty" /> はそれぞれ同じ距離位相を定める。したがって3つの距離は同じ距離位相を定める。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p>等長写像 <InlineMath math="f: X \to Y" /> が常に単射であることを証明せよ。</p>
+                    <p>集合 <InlineMath math="X" /> 上の離散距離（<InlineMath math="x \neq y" /> のとき <InlineMath math="d(x, y) = 1" />、<InlineMath math="d(x, x) = 0" />）が定める距離位相は、離散位相であることを示せ。また、<InlineMath math="B(a; \varepsilon)" /> を <InlineMath math="\varepsilon" /> の値によって場合分けして求めよ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 9.3-1 の証明より：</p>
-                        <p><InlineMath math="f(x) = f(x')" /> と仮定すると、<InlineMath math="d_Y(f(x), f(x')) = 0" /> である。等長写像の定義より <InlineMath math="d_Y(f(x), f(x')) = d_X(x, x') = 0" /> となる。距離の公理（正値性）より <InlineMath math="d_X(x, x') = 0 \iff x = x'" /> であるから、<InlineMath math="x = x'" /> が従う。よって <InlineMath math="f" /> は単射である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>開球は、<InlineMath math="0 < \varepsilon \leq 1" /> のとき <InlineMath math="B(a; \varepsilon) = \{a\}" />（<InlineMath math="x \neq a" /> ならば <InlineMath math="d(x, a) = 1 \geq \varepsilon" />）、<InlineMath math="\varepsilon > 1" /> のとき <InlineMath math="B(a; \varepsilon) = X" /> である。</p>
+                        <p className="mt-2">よって、任意の <InlineMath math="a \in X" /> について <InlineMath math="B(a; 1/2) = \{a\}" /> が成り立ち、1点集合 <InlineMath math="\{a\}" /> は開集合である（Proposition 9.1-1 (2)：開球は開集合）。任意の部分集合は1点集合の和集合なので開集合となり、距離位相は離散位相である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={6}>
-                    <p>有理数全体の集合 <InlineMath math="\mathbb{Q}" /> は、実数直線 <InlineMath math="\mathbb{R}" /> の中で第一類集合であることを、疎集合の定義に基づいて説明せよ。</p>
+                    <p>点列を用いて、次を示せ。（Proposition 9.2-1）</p>
+                    <p>(1) <InlineMath math="\sqrt{2}" /> は <InlineMath math="\mathbb{R}" /> において <InlineMath math="\mathbb{Q}" /> の閉包に属する。</p>
+                    <p>(2) <InlineMath math="f(x) = 1\ (x \in \mathbb{Q})" />、<InlineMath math="f(x) = 0\ (x \notin \mathbb{Q})" /> で定まる <InlineMath math="f: \mathbb{R} \to \mathbb{R}" /> は、有理数 <InlineMath math="a" /> において連続でない。</p>
                     <ExerciseSolution>
-                        <p>Example 9.4-1 より：</p>
-                        <p>1) <InlineMath math="\mathbb{R}" /> において、一点集合 <InlineMath math="\{q\}" /> は閉集合であり、その内部は空であるため、疎集合である。</p>
-                        <p className="mt-2">2) 有理数集合 <InlineMath math="\mathbb{Q}" /> は可算集合であり、<InlineMath math="\mathbb{Q} = \bigcup_{q \in \mathbb{Q}} \{q\}" /> と書ける。</p>
-                        <p className="mt-2">3) これは可算個の疎集合の和集合であるから、定義より <InlineMath math="\mathbb{Q}" /> は第一類集合である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="a_n" /> を <InlineMath math="\sqrt{2}" /> の小数第 <InlineMath math="n" /> 位までの切り捨てとすると、<InlineMath math="a_n \in \mathbb{Q}" /> であり <InlineMath math="|a_n - \sqrt{2}| < 10^{-n}" /> であるから <InlineMath math="a_n \to \sqrt{2}" /> である。Proposition 9.2-1 (1) より、<InlineMath math="\sqrt{2} \in \overline{\mathbb{Q}}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="a \in \mathbb{Q}" /> とし、<InlineMath math="x_n = a + \sqrt{2}/n" /> とおく。<InlineMath math="x_n" /> は無理数である（有理数であるとすると、<InlineMath math="\sqrt{2} = n(x_n - a)" /> が有理数になってしまう）。また <InlineMath math="x_n \to a" /> である。しかし <InlineMath math="f(x_n) = 0" /> であり、<InlineMath math="f(a) = 1" /> には収束しない。Proposition 9.2-1 (2) より、<InlineMath math="f" /> は <InlineMath math="a" /> で連続でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={7}>
-                    <p>距離空間における <b>全有界性 (Totally bounded)</b> の定義を述べ、開区間 <InlineMath math="(0, 1)" /> が通常の距離に関して全有界であることを説明せよ。</p>
+                    <p>(1) 閉区間 <InlineMath math="[0, 1]" /> は全有界であることを示せ。</p>
+                    <p>(2) 実数直線 <InlineMath math="\mathbb{R}" /> は全有界でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 9.5-1 より：</p>
-                        <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
-                            <li><b>定義：</b> 任意の <InlineMath math="\varepsilon > 0" /> に対し、半径 <InlineMath math="\varepsilon" /> の有限個の開球で全体を覆えること。</li>
-                            <li><b>(0, 1) の場合：</b> 任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="k > 1/\varepsilon" /> となる自然数 <InlineMath math="k" /> を選ぶことで、中心点を <InlineMath math="x_i = i/k" /> とした有限個の球 <InlineMath math="B(x_i; \varepsilon)" /> で <InlineMath math="(0, 1)" /> 全体を覆うことができる。よって全有界である。</li>
-                        </ul>
+                        <p>(1) <InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="N > 1/\varepsilon" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="x \in [0, 1]" /> に対し、<InlineMath math="|x - k/N| \leq 1/(2N)" /> となる <InlineMath math="k \in \{0, 1, \dots, N\}" /> がある。<InlineMath math="1/(2N) < \varepsilon" /> であるから、<InlineMath math="[0, 1] \subset \bigcup_{k=0}^{N} B(k/N; \varepsilon)" /> となり、有限個の開球で覆える。よって全有界である（Definition 9.5-1）。</p>
+                        <p className="mt-4">(2) 有限個の開球 <InlineMath math="B(c_1; 1/2), \dots, B(c_m; 1/2)" /> が <InlineMath math="\mathbb{R}" /> を覆うと仮定する。<InlineMath math="x = \max_i c_i + 1" /> とおくと、すべての <InlineMath math="i" /> について <InlineMath math="|x - c_i| \geq 1 > 1/2" /> であるから、<InlineMath math="x" /> はどの球にも含まれない。これは矛盾である。よって <InlineMath math="\mathbb{R}" /> は半径 <InlineMath math="1/2" /> の有限個の開球で覆えず、全有界でない（Definition 9.5-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -94,33 +78,30 @@ export default function Exercises2_5_Chapter9() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="9" number={8}>
-                    <p>連続性の定義の同値性（Theorem 9.2-1）：距離空間の間の写像 <InlineMath math="f: X \to Y" /> が、位相的な意味で連続であることと、任意の <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta > 0" /> が存在する通常の連続性の定義を満たすことが同値であることを証明せよ。</p>
+                    <p>等長写像 <InlineMath math="f: X \to Y" /> は単射であり、一様連続であること、さらに全単射ならば同相写像であることを証明せよ。（Proposition 9.3-1）</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                            <li>(<InlineMath math="\implies" />) <InlineMath math="f" /> が位相的に連続とし、<InlineMath math="V = B(f(x); \varepsilon)" /> をとる。<InlineMath math="V" /> は開集合なので逆像 <InlineMath math="f^{-1}(V)" /> は開集合である。<InlineMath math="x \in f^{-1}(V)" /> なので、ある開球 <InlineMath math="B(x; \delta) \subset f^{-1}(V)" /> がとれる。これは <InlineMath math="d(x, x') < \delta \implies d(f(x), f(x')) < \varepsilon" /> を意味する。</li>
-                            <li>(<InlineMath math="\impliedby" />) 任意の開集合 <InlineMath math="V \subset Y" /> をとる。<InlineMath math="x \in f^{-1}(V)" /> に対し <InlineMath math="f(x) \in V" /> なので <InlineMath math="B(f(x); \varepsilon) \subset V" /> となる <InlineMath math="\varepsilon" /> がとれる。仮定より対応する <InlineMath math="\delta" /> が存在し <InlineMath math="B(x; \delta) \subset f^{-1}(B(f(x); \varepsilon)) \subset f^{-1}(V)" /> となる。よって逆像は開集合である。</li>
-                        </ol>
+                        <p>単射：<InlineMath math="f(x) = f(x')" /> とすると、<InlineMath math="d_X(x, x') = d_Y(f(x), f(x')) = 0" /> であるから、距離の公理（Definition 9.1-1 (1)）より <InlineMath math="x = x'" /> である。</p>
+                        <p className="mt-2">一様連続：<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon" /> とすると、<InlineMath math="d_X(x, x') < \delta" /> ならば <InlineMath math="d_Y(f(x), f(x')) = d_X(x, x') < \varepsilon" /> である。<InlineMath math="\delta" /> は <InlineMath math="x" /> によらないので <InlineMath math="f" /> は一様連続であり、特に Theorem 9.2-1 より連続である。</p>
+                        <p className="mt-2">全単射の場合：逆写像 <InlineMath math="f^{-1}: Y \to X" /> も等長写像である。実際、<InlineMath math="y = f(x)" />、<InlineMath math="y' = f(x')" /> とすると、<InlineMath math="d_X(f^{-1}(y), f^{-1}(y')) = d_X(x, x') = d_Y(y, y')" /> である。したがって <InlineMath math="f^{-1}" /> も連続であり、<InlineMath math="f" /> は連続な全単射で逆写像も連続なので同相写像である（Definition 4.1-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={9}>
-                    <p>距離空間 <InlineMath math="(X, d)" /> が <b>ハウスドルフ空間 (T2)</b> であることを証明せよ。</p>
+                    <p>距離空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> と点 <InlineMath math="x \in X" /> について、<InlineMath math="x \in \overline{A}" /> であることは、<InlineMath math="A" /> の点列 <InlineMath math="\{a_n\}" /> で <InlineMath math="x" /> に収束するものが存在することと同値であることを証明せよ。（Proposition 9.2-1 (1)）</p>
                     <ExerciseSolution>
-                        <p>異なる 2 点 <InlineMath math="x, y \in X" /> をとる。定義より <InlineMath math="d(x, y) = r > 0" /> である。</p>
-                        <p className="mt-2"><InlineMath math="\varepsilon = r/2" /> とおき、開球 <InlineMath math="U = B(x; \varepsilon), V = B(y; \varepsilon)" /> を考える。</p>
-                        <p className="mt-2">もし <InlineMath math="z \in U \cap V" /> が存在すると仮定すると、三角不等式より <InlineMath math="d(x, y) \leq d(x, z) + d(z, y) < \varepsilon + \varepsilon = r" /> となり、<InlineMath math="d(x, y) = r" /> であることに矛盾する。</p>
-                        <p className="mt-2">したがって <InlineMath math="U \cap V = \emptyset" /> となり、異なる点を開集合で分離できるためハウスドルフ空間である。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="x \in \overline{A}" /> とする。各 <InlineMath math="n \in \mathbb{N}" /> について、開球 <InlineMath math="B(x; 1/n)" /> は <InlineMath math="x" /> を含む開集合（Proposition 9.1-1 (2)）なので、Proposition 2.2-2 (1) より <InlineMath math="B(x; 1/n) \cap A \neq \emptyset" /> である。そこで <InlineMath math="a_n \in B(x; 1/n) \cap A" /> を選ぶ。このとき <InlineMath math="d(a_n, x) < 1/n \to 0" /> であるから、<InlineMath math="a_n \to x" /> である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) <InlineMath math="a_n \in A" /> が <InlineMath math="a_n \to x" /> をみたすとする。<InlineMath math="x" /> を含む任意の開集合 <InlineMath math="U" /> をとると、<InlineMath math="B(x; \varepsilon) \subset U" /> をみたす <InlineMath math="\varepsilon > 0" /> があり、収束の定義より、ある <InlineMath math="n" /> について <InlineMath math="a_n \in B(x; \varepsilon) \subset U" /> である。よって <InlineMath math="U \cap A \neq \emptyset" /> であり、Proposition 2.2-2 (1) より <InlineMath math="x \in \overline{A}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p><b>コンパクト性の大域的特徴づけ</b>（Theorem 9.5-1）より、コンパクトな距離空間 <InlineMath math="X" /> は必ず <b>全有界</b> であることを証明せよ。</p>
+                    <p>孤立点（<InlineMath math="\{x\}" /> が開集合となる点 <InlineMath math="x" />）をもたない空でない完備距離空間は、非可算集合であることを証明せよ。（Theorem 9.4-1）</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="X" /> がコンパクトであるとする。任意の <InlineMath math="\varepsilon > 0" /> をとる。</p>
-                        <p className="mt-2">すべての点 <InlineMath math="x \in X" /> を中心とした半径 <InlineMath math="\varepsilon" /> の開球の族 <InlineMath math="\{ B(x; \varepsilon) \mid x \in X \}" /> は、明らかに <InlineMath math="X" /> の開被覆である。</p>
-                        <p className="mt-2"><InlineMath math="X" /> のコンパクト性より、この被覆から有限個の集合を選んで全体を覆うことができる。すなわち、ある有限個の点 <InlineMath math="x_1, \dots, x_n" /> が存在して <InlineMath math="X \subset B(x_1; \varepsilon) \cup \dots \cup B(x_n; \varepsilon)" /> となる。これは全有界の定義そのものである。</p>
+                        <p><InlineMath math="X" /> を孤立点をもたない空でない完備距離空間とし、<InlineMath math="X" /> が可算であると仮定して矛盾を導く。<InlineMath math="X" /> は空でなく、孤立点をもたないので有限集合ではない（有限の距離空間は離散位相をもち、すべての点が孤立点となるため）。したがって <InlineMath math="X = \{x_1, x_2, \dots\}" /> と番号づけられる。</p>
+                        <p className="mt-2">距離空間はハウスドルフ空間であるから（Proposition 9.2-2）、1点集合 <InlineMath math="\{x_n\}" /> は閉集合である（Proposition 6.1-1）。したがって <InlineMath math="\overline{\{x_n\}} = \{x_n\}" /> である。<InlineMath math="x_n" /> は孤立点でないので <InlineMath math="\{x_n\}" /> は開集合でなく、その内部は <InlineMath math="\mathrm{Int}(\{x_n\}) = \emptyset" /> である。よって <InlineMath math="\{x_n\}" /> は疎集合である（Definition 9.4-1 (1)）。</p>
+                        <p className="mt-2">このとき <InlineMath math="X = \bigcup_{n} \{x_n\}" /> は可算個の疎集合の和集合であるから、<InlineMath math="X" /> は第一類集合である。これは、空でない完備距離空間が第二類集合であるというベールのカテゴリー定理（Theorem 9.4-1）に矛盾する。したがって <InlineMath math="X" /> は非可算である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

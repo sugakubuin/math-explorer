@@ -72,6 +72,10 @@ export default function T0T1Spaces() {
                 </ul>
             </ContentBox>
 
+
+            <p>
+                T1 空間であることを、一点集合が閉集合になることで特徴づけます。
+            </p>
             <ContentBox type="proposition" title="Proposition 6.1-1 (T1 の特徴づけ)">
                 <p>
                     位相空間 <InlineMath math="X" /> が T1 空間であるための必要十分条件は、
@@ -99,6 +103,41 @@ export default function T0T1Spaces() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                T1 空間の例を見てみましょう。
+            </p>
+            <ContentBox type="example" title="Example 6.1-4 (T1 空間の例)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相では、任意の一点集合 <InlineMath math="\{x\}" /> は閉集合（補集合 <InlineMath math="(-\infty, x) \cup (x, \infty)" /> が開集合）であるから、Proposition 6.1-1 より <InlineMath math="\mathbb{R}" /> は T1 である。離散位相の空間も、一点集合が開集合かつ閉集合であるから T1 である。</p>
+            </ContentBox>
+
+            <p>
+                有限個の点からなる空間では、T1 性は非常に強い条件になります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 6.1-2 (有限 T1 空間は離散)">
+                <p>有限集合 <InlineMath math="X" /> に T1 空間となる位相が入っているならば、その位相は離散位相である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \in X" /> とする。<InlineMath math="X \setminus \{x\}" /> は有限個の一点集合 <InlineMath math="\{y\}" />（<InlineMath math="y \neq x" />）の和集合であり、各 <InlineMath math="\{y\}" /> は閉集合である（Proposition 6.1-1）。有限個の閉集合の和集合は閉集合であるから、<InlineMath math="X \setminus \{x\}" /> は閉集合であり、<InlineMath math="\{x\}" /> は開集合である。したがって、すべての一点集合が開集合であり、任意の部分集合は一点集合の和集合として開集合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                有限空間では、分離公理が意外に強い条件になります。
+            </p>
+            <ContentBox type="example" title="Example 6.1-5 (有限空間の分離性)">
+                <p><InlineMath math="X = \{a, b, c\}" /> に <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, \{a, b\}, X\}" /> を入れる。<InlineMath math="a, b" /> は <InlineMath math="\{a\}" /> で、<InlineMath math="a, c" /> は <InlineMath math="\{a\}" /> で、<InlineMath math="b, c" /> は <InlineMath math="\{a, b\}" /> で区別されるから、<InlineMath math="X" /> は T0 である。しかし <InlineMath math="\mathcal{O}" /> は離散位相でないので、Proposition 6.1-2 より <InlineMath math="X" /> は T1 でない。実際、<InlineMath math="b" /> を含む開集合 <InlineMath math="\{a, b\}" /> は <InlineMath math="a" /> も含む。</p>
+            </ContentBox>
+
+
+            <p>
+                ここまでに定義した分離公理の間には、強さの順序があります。その関係を整理します。
+            </p>
             <ContentBox type="remark" title="包含関係">
                 <p>
                     定義より明らかに <strong>T1 <InlineMath math="\implies" /> T0</strong> です。
@@ -112,6 +151,7 @@ export default function T0T1Spaces() {
                     <li><strong>T0</strong>：相異なる2点のどちらかも片方を「開集合で分離」できる。</li>
                     <li><strong>T1</strong>：相異なる2点の両方を、それぞれ相手を含まない開集合で分離できる。</li>
                     <li><strong>T1 性の核</strong>：1点集合が閉集合であること。</li>
+                    <li>有限集合上の T1 空間は離散空間に限られる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -8,53 +8,34 @@ export default function Exercises1_2_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>
-                        関数 <InlineMath math="f(x, y) = x^2 y + \sin y" /> について、<InlineMath math="x" /> に関する偏導関数 <InlineMath math="f_x(x,y)" /> を求めよ。
-                    </p>
+                    <p>2 変数関数 <InlineMath math="f(x, y)" /> の <InlineMath math="x" /> に関する偏導関数の定義を述べよ。また、<InlineMath math="f(x, y) = x^2y^3 + e^{xy}" /> の偏導関数 <InlineMath math="f_x" />、<InlineMath math="f_y" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 5.2-1 より、<InlineMath math="y" /> を定数とみなして <InlineMath math="x" /> について微分する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            f_x(x,y) &= \frac{\partial}{\partial x}(x^2 y + \sin y) \\
-                            &= y \frac{\partial}{\partial x}(x^2) + \frac{\partial}{\partial x}(\sin y) \\
-                            &= y(2x) + 0 \\
-                            &= 2xy
-                            \end{aligned}
-                        " />
+                        <p><InlineMath math="y" /> を定数とみなして <InlineMath math="x" /> だけで微分したもの</p>
+                        <BlockMath math="f_x(x, y) = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}" />
+                        <p className="mt-2">を、<InlineMath math="x" /> に関する偏導関数という。<InlineMath math="\frac{\partial f}{\partial x}" /> とも書く（Definition 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="y" /> を定数とみなすと、<InlineMath math="e^{xy}" /> の <InlineMath math="x" /> による微分は連鎖律より <InlineMath math="ye^{xy}" /> なので</p>
+                        <BlockMath math="f_x = 2xy^3 + ye^{xy}, \qquad f_y = 3x^2y^2 + xe^{xy}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>
-                        Theorem 5.3-1 （偏微分が連続ならば全微分可能）に関する以下の文の空欄に適する言葉を答えよ。
-                    </p>
-                    <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-md my-4">
-                        <p>
-                            関数 <InlineMath math="f(x, y)" /> の偏導関数 <InlineMath math="f_x, f_y" /> が存在して、点 <InlineMath math="(a, b)" /> の近傍で（　　）であるならば、<InlineMath math="f(x, y)" /> は点 <InlineMath math="(a, b)" /> において全微分可能である。
-                        </p>
-                    </div>
+                    <p>全微分の定義を述べよ。また、偏微分の存在と全微分可能性の関係について成り立つ定理を述べよ。さらに、<InlineMath math="z = x^2y" /> の点 <InlineMath math="(1, 2)" /> における全微分を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 5.3-1 にある通り、偏導関数が「連続」であることが全微分可能の十分条件である。
-                        </p>
-                        <p className="mt-2">
-                            <strong>答．</strong> 連続
-                        </p>
+                        <p><InlineMath math="z = f(x, y)" /> が全微分可能であるとき、<InlineMath math="dz = f_x\,dx + f_y\,dy" /> をその全微分という（Definition 5.3-1、Definition 5.3-2）。</p>
+                        <p className="mt-2">偏導関数 <InlineMath math="f_x" />、<InlineMath math="f_y" /> が点 <InlineMath math="(a, b)" /> の近傍で存在して連続ならば、<InlineMath math="f" /> はその点で全微分可能である（Theorem 5.3-1）。偏導関数が存在するだけでは全微分可能とは限らない。</p>
+                        <p className="mt-2"><InlineMath math="z_x = 2xy" />、<InlineMath math="z_y = x^2" /> なので、点 <InlineMath math="(1, 2)" /> で <InlineMath math="z_x = 4" />、<InlineMath math="z_y = 1" /> であり、<InlineMath math="dz = 4\,dx + dy" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>
-                        多変数関数の合成関数の微分（連鎖律、Theorem 5.4-1）において、<InlineMath math="z = f(x, y)" /> であり <InlineMath math="x = x(t), y = y(t)" /> のとき、<InlineMath math="\frac{dz}{dt}" /> を表す公式を答えよ。
-                    </p>
+                    <p>2 変数関数の臨界点の定義を述べよ。また、臨界点で極値を判定する定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 5.4-1 のパターン1より、
-                        </p>
-                        <BlockMath math="\frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}" />
-                        <p>である。</p>
+                        <p><InlineMath math="f_x(a, b) = 0" /> と <InlineMath math="f_y(a, b) = 0" /> を同時にみたす点 <InlineMath math="(a, b)" /> を臨界点（停留点）という（Definition 5.5-1）。全微分可能な関数が極値をとる点は臨界点である（Proposition 5.5-1）。</p>
+                        <p className="mt-2">臨界点 <InlineMath math="(a, b)" /> の近傍で 2 階偏導関数が連続であるとき、<InlineMath math="D = f_{xx}f_{yy} - (f_{xy})^2" /> をその点で計算する（Theorem 5.5-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="D > 0" /> かつ <InlineMath math="f_{xx} > 0" /> なら極小値をとり、<InlineMath math="D > 0" /> かつ <InlineMath math="f_{xx} < 0" /> なら極大値をとる。</p>
+                        <p className="mt-4">(2) <InlineMath math="D < 0" /> なら極値をとらない（鞍点である）。</p>
+                        <p className="mt-4">(3) <InlineMath math="D = 0" /> なら、この方法では判定できない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -63,86 +44,48 @@ export default function Exercises1_2_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>
-                        関数 <InlineMath math="f(x, y) = x^3 y^2 + e^{xy}" /> について、偏導関数 <InlineMath math="f_x(x,y)" /> と <InlineMath math="f_y(x,y)" /> を求めよ。
-                    </p>
+                    <p>次の極限が存在するかどうかを調べ、存在する場合はその値を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^2 - y^2}{x^2 + y^2}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="y" /> を定数とみなして <InlineMath math="x" /> で微分する。合成関数の微分により <InlineMath math="(e^{xy})_x' = y e^{xy}" /> となる。
-                        </p>
-                        <BlockMath math="f_x(x,y) = 3x^2 y^2 + y e^{xy}" />
-                        <p>
-                            次に、<InlineMath math="x" /> を定数とみなして <InlineMath math="y" /> で微分する。<InlineMath math="(e^{xy})_y' = x e^{xy}" /> となる。
-                        </p>
-                        <BlockMath math="f_y(x,y) = 2x^3 y + x e^{xy}" />
+                        <p>(1) <InlineMath math="x" /> 軸に沿って（<InlineMath math="y = 0" />、<InlineMath math="x \neq 0" />）近づくと値は <InlineMath math="\frac{x^2}{x^2} = 1" />、<InlineMath math="y" /> 軸に沿って（<InlineMath math="x = 0" />、<InlineMath math="y \neq 0" />）近づくと値は <InlineMath math="\frac{-y^2}{y^2} = -1" /> である。近づき方で異なる値に近づくので、極限は存在しない（Definition 5.1-3、Example 5.1-2）。</p>
+                        <p className="mt-4">(2) 極座標 <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r > 0" />）を用いると</p>
+                        <BlockMath math="\frac{x^3 + y^3}{x^2 + y^2} = r(\cos^3\theta + \sin^3\theta)" />
+                        <p className="mt-2">である。<InlineMath math="|\cos^3\theta + \sin^3\theta| \leq 2" /> なので、この値の絶対値は <InlineMath math="\theta" /> によらず <InlineMath math="2r" /> 以下である。<InlineMath math="(x, y) \to (0, 0)" /> のとき <InlineMath math="r \to 0" /> なので、極限は <InlineMath math="0" /> である（Example 5.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>
-                        関数 <InlineMath math="f(x, y) = x^2 \cos y" /> について、シュワルツの定理が成り立つこと、すなわち混合偏導関数 <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> が等しくなることを計算によって確かめよ。
-                    </p>
+                    <p><InlineMath math="f(x, y) = e^x\sin y + x^2y^3" /> について、2 階偏導関数 <InlineMath math="f_{xx}" />、<InlineMath math="f_{xy}" />、<InlineMath math="f_{yx}" />、<InlineMath math="f_{yy}" /> をすべて求め、<InlineMath math="f_{xy} = f_{yx}" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず <InlineMath math="f_x" /> と <InlineMath math="f_y" /> を求める。
-                        </p>
-                        <BlockMath math="f_x = 2x \cos y" />
-                        <BlockMath math="f_y = -x^2 \sin y" />
-                        <p>
-                            次に混合偏導関数を計算する。<InlineMath math="f_{xy}" /> は <InlineMath math="f_x" /> を <InlineMath math="y" /> で偏微分する。
-                        </p>
-                        <BlockMath math="f_{xy} = \frac{\partial}{\partial y}(2x \cos y) = -2x \sin y" />
-                        <p>
-                            <InlineMath math="f_{yx}" /> は <InlineMath math="f_y" /> を <InlineMath math="x" /> で偏微分する。
-                        </p>
-                        <BlockMath math="f_{yx} = \frac{\partial}{\partial x}(-x^2 \sin y) = -2x \sin y" />
-                        <p>
-                            よって、<InlineMath math="f_{xy} = f_{yx} = -2x \sin y" /> となり、シュワルツの定理が成り立つことが確認できた。
-                        </p>
+                        <p>1 階偏導関数は</p>
+                        <BlockMath math="f_x = e^x\sin y + 2xy^3, \qquad f_y = e^x\cos y + 3x^2y^2" />
+                        <p className="mt-2">である。これをさらに偏微分すると（Definition 5.2-2）</p>
+                        <BlockMath math="f_{xx} = e^x\sin y + 2y^3, \qquad f_{xy} = e^x\cos y + 6xy^2" />
+                        <BlockMath math="f_{yx} = e^x\cos y + 6xy^2, \qquad f_{yy} = -e^x\sin y + 6x^2y" />
+                        <p className="mt-2">である。<InlineMath math="f_{xy} = f_{yx}" /> が成り立つ。これは、混合偏導関数が連続なので両者が一致するという Theorem 5.2-1 と合っている。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>
-                        関数 <InlineMath math="z = x^2 + 3xy + y^2" /> において、点 <InlineMath math="(1, 2)" /> における全微分 <InlineMath math="dz" /> を求めよ。
-                    </p>
+                    <p>曲面 <InlineMath math="z = x^2y" /> 上の点 <InlineMath math="(2, 1, 4)" /> における接平面の方程式を求めよ。また、線形近似を用いて <InlineMath math="(2.01)^2 \times 0.98" /> の近似値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 5.3-2 より、全微分は <InlineMath math="dz = z_x dx + z_y dy" /> である。
-                        </p>
-                        <p>
-                            偏導関数を計算する。
-                        </p>
-                        <BlockMath math="z_x = 2x + 3y" />
-                        <BlockMath math="z_y = 3x + 2y" />
-                        <p>
-                            点 <InlineMath math="(1, 2)" /> における偏微分係数を求める。
-                        </p>
-                        <BlockMath math="z_x(1,2) = 2(1) + 3(2) = 8" />
-                        <BlockMath math="z_y(1,2) = 3(1) + 2(2) = 7" />
-                        <p>
-                            したがって、求める全微分 <InlineMath math="dz" /> は、
-                        </p>
-                        <BlockMath math="dz = 8 dx + 7 dy" />
+                        <p><InlineMath math="f(x, y) = x^2y" /> とすると <InlineMath math="f_x = 2xy" />、<InlineMath math="f_y = x^2" /> であり、点 <InlineMath math="(2, 1)" /> で <InlineMath math="f = 4" />、<InlineMath math="f_x = 4" />、<InlineMath math="f_y = 4" /> である。Proposition 5.3-1 より接平面は</p>
+                        <BlockMath math="z - 4 = 4(x - 2) + 4(y - 1), \qquad \text{i.e.} \quad z = 4x + 4y - 8" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="(x, y) = (2.01, 0.98)" /> は <InlineMath math="(2, 1)" /> に近いので、線形近似より</p>
+                        <BlockMath math="f(2.01, 0.98) \approx 4 + 4 \times 0.01 + 4 \times (-0.02) = 3.96" />
+                        <p className="mt-2">である。実際の値は <InlineMath math="4.0401 \times 0.98 = 3.959298" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>
-                        陰関数定理（Proposition 5.4-2）を用いて、方程式 <InlineMath math="x^3 + y^3 - 3xy = 0" /> で定められる関数 <InlineMath math="y(x)" /> の導関数 <InlineMath math="\frac{dy}{dx}" /> を求めよ。
-                    </p>
+                    <p>関数 <InlineMath math="f(x, y) = x^3 + y^3 - 3xy" /> の極値をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="F(x,y) = x^3 + y^3 - 3xy" /> とおく。偏導関数 <InlineMath math="F_x, F_y" /> を計算する。
-                        </p>
-                        <BlockMath math="F_x = 3x^2 - 3y = 3(x^2 - y)" />
-                        <BlockMath math="F_y = 3y^2 - 3x = 3(y^2 - x)" />
-                        <p>
-                            Proposition 5.4-2 より、<InlineMath math="\frac{dy}{dx} = -\frac{F_x}{F_y}" /> であるから代入する。
-                        </p>
-                        <BlockMath math="
-                            \frac{dy}{dx} = -\frac{3(x^2 - y)}{3(y^2 - x)} = -\frac{x^2 - y}{y^2 - x} = \frac{y - x^2}{y^2 - x}
-                        " />
+                        <p><InlineMath math="f_x = 3x^2 - 3y" />、<InlineMath math="f_y = 3y^2 - 3x" /> である。臨界点（Definition 5.5-1）は <InlineMath math="y = x^2" /> かつ <InlineMath math="x = y^2" /> をみたす。代入すると <InlineMath math="x = x^4" />、すなわち <InlineMath math="x(x - 1)(x^2 + x + 1) = 0" /> である。<InlineMath math="x^2 + x + 1 > 0" /> なので <InlineMath math="x = 0, 1" /> であり、臨界点は <InlineMath math="(0, 0)" /> と <InlineMath math="(1, 1)" /> である。</p>
+                        <p className="mt-2">2 階偏導関数は <InlineMath math="f_{xx} = 6x" />、<InlineMath math="f_{yy} = 6y" />、<InlineMath math="f_{xy} = -3" /> なので、<InlineMath math="D = 36xy - 9" /> である。Theorem 5.5-1 で判定する。</p>
+                        <p className="mt-4">(1) 点 <InlineMath math="(0, 0)" /> では <InlineMath math="D = -9 < 0" /> なので、極値をとらない（鞍点）。</p>
+                        <p className="mt-4">(2) 点 <InlineMath math="(1, 1)" /> では <InlineMath math="D = 27 > 0" />、<InlineMath math="f_{xx} = 6 > 0" /> なので極小であり、極小値は <InlineMath math="f(1, 1) = 1 + 1 - 3 = -1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -151,120 +94,38 @@ export default function Exercises1_2_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p>
-                        関数 <InlineMath math="f(x,y) = x^3 + y^3 - 3xy" /> の極値をすべて求めよ。
-                    </p>
+                    <p><InlineMath math="z = f(x, y)" /> は連続な偏導関数をもつとし、<InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r > 0" />）とする。このとき</p>
+                    <BlockMath math="\left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2 = \left(\frac{\partial z}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial z}{\partial \theta}\right)^2" />
+                    <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. まず臨界点を求めるため、<InlineMath math="f_x = 0, f_y = 0" /> を解く。
-                        </p>
-                        <BlockMath math="f_x = 3x^2 - 3y = 0 \implies y = x^2 \quad \dots (1)" />
-                        <BlockMath math="f_y = 3y^2 - 3x = 0 \implies x = y^2 \quad \dots (2)" />
-                        <p>
-                            (1) を (2) に代入すると、<InlineMath math="x = (x^2)^2 = x^4" /> より <InlineMath math="x^4 - x = 0" />。
-                        </p>
-                        <BlockMath math="x(x^3 - 1) = x(x-1)(x^2+x+1) = 0" />
-                        <p>
-                            実数解は <InlineMath math="x = 0, 1" />。これに対応する <InlineMath math="y" /> は (1) より <InlineMath math="y = 0, 1" />。
-                            よって臨界点は <InlineMath math="(0,0)" /> と <InlineMath math="(1,1)" /> の2点である。
-                        </p>
-
-                        <p className="mt-4">
-                            2. 2階偏導関数を計算する。
-                        </p>
-                        <BlockMath math="f_{xx} = 6x, \quad f_{yy} = 6y, \quad f_{xy} = -3" />
-                        <p>ヘッシアン <InlineMath math="D = f_{xx}f_{yy} - (f_{xy})^2" /> を求める。</p>
-                        <BlockMath math="D(x,y) = (6x)(6y) - (-3)^2 = 36xy - 9" />
-
-                        <p className="mt-4">
-                            3. 各臨界点について判定する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li>
-                                <strong>点 <InlineMath math="(0,0)" /> の場合：</strong><br />
-                                <InlineMath math="D(0,0) = -9 < 0" /> なので、この点は<strong>鞍点</strong>であり極値を持たない。
-                            </li>
-                            <li>
-                                <strong>点 <InlineMath math="(1,1)" /> の場合：</strong><br />
-                                <InlineMath math="D(1,1) = 36(1)(1) - 9 = 27 > 0" /> であり、<InlineMath math="f_{xx}(1,1) = 6 > 0" /> である。
-                                したがって、この点で<strong>極小値</strong>をとる。
-                            </li>
-                        </ul>
-                        <p>
-                            極小値は <InlineMath math="f(1,1) = 1^3 + 1^3 - 3(1)(1) = -1" />。
-                        </p>
+                        <p><InlineMath math="\frac{\partial x}{\partial r} = \cos\theta" />、<InlineMath math="\frac{\partial y}{\partial r} = \sin\theta" />、<InlineMath math="\frac{\partial x}{\partial \theta} = -r\sin\theta" />、<InlineMath math="\frac{\partial y}{\partial \theta} = r\cos\theta" /> である。連鎖律（Theorem 5.4-1）より、<InlineMath math="z_x" />、<InlineMath math="z_y" /> を偏導関数の略記として</p>
+                        <BlockMath math="z_r = z_x\cos\theta + z_y\sin\theta, \qquad z_\theta = -z_xr\sin\theta + z_yr\cos\theta" />
+                        <p className="mt-2">である（Proposition 5.4-1）。よって</p>
+                        <BlockMath math="z_r^2 + \frac{1}{r^2}z_\theta^2 = (z_x\cos\theta + z_y\sin\theta)^2 + (-z_x\sin\theta + z_y\cos\theta)^2" />
+                        <p className="mt-2">である。右辺を展開すると、交差項 <InlineMath math="2z_xz_y\cos\theta\sin\theta" /> と <InlineMath math="-2z_xz_y\sin\theta\cos\theta" /> が打ち消し合い、<InlineMath math="\cos^2\theta + \sin^2\theta = 1" /> より <InlineMath math="z_x^2 + z_y^2" /> に等しい。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>
-                        ラグランジュの未定乗数法を用いて、条件 <InlineMath math="x^2 + \frac{y^2}{4} = 1" /> のもとで、関数 <InlineMath math="f(x,y) = 2x + y" /> の最大値と最小値を求めよ。
-                    </p>
+                    <p>条件 <InlineMath math="xy = 1" /> のもとで、<InlineMath math="f(x, y) = x^2 + y^2" /> の最小値は <InlineMath math="2" /> であることを示せ。さらに、ラグランジュの未定乗数法の連立方程式の解が <InlineMath math="(x, y, \lambda) = (1, 1, 2)" />、<InlineMath math="(-1, -1, 2)" /> のちょうど 2 組であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            条件式を <InlineMath math="g(x,y) = x^2 + \frac{y^2}{4} - 1 = 0" /> とおく。ラグランジュの未定乗数法の連立方程式を立てる。
-                        </p>
-                        <BlockMath math="\begin{cases} f_x = \lambda g_x \implies 2 = \lambda (2x) \implies 1 = \lambda x \quad \dots (1) \\ f_y = \lambda g_y \implies 1 = \lambda \left(\frac{y}{2}\right) \implies 2 = \lambda y \quad \dots (2) \\ x^2 + \frac{y^2}{4} = 1 \quad \dots (3) \end{cases}" />
-                        <p>
-                            (1)より <InlineMath math="\lambda \neq 0" /> であるから、<InlineMath math="x = \frac{1}{\lambda}" />。<br />
-                            (2)より <InlineMath math="y = \frac{2}{\lambda}" />。
-                        </p>
-                        <p>
-                            これらを (3) に代入する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \left(\frac{1}{\lambda}\right)^2 + \frac{1}{4}\left(\frac{2}{\lambda}\right)^2 &= 1 \\
-                            \frac{1}{\lambda^2} + \frac{1}{\lambda^2} &= 1 \\
-                            \frac{2}{\lambda^2} &= 1 \implies \lambda^2 = 2 \implies \lambda = \pm\sqrt{2}
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="\lambda" /> の値に応じて <InlineMath math="(x,y)" /> の組が決まる。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li><InlineMath math="\lambda = \sqrt{2}" /> のとき：<InlineMath math="x = \frac{1}{\sqrt{2}}, y = \frac{2}{\sqrt{2}} = \sqrt{2}" />。
-                                このとき <InlineMath math="f = 2\left(\frac{1}{\sqrt{2}}\right) + \sqrt{2} = 2\sqrt{2}" />。
-                            </li>
-                            <li><InlineMath math="\lambda = -\sqrt{2}" /> のとき：<InlineMath math="x = -\frac{1}{\sqrt{2}}, y = -\sqrt{2}" />。
-                                このとき <InlineMath math="f = 2\left(-\frac{1}{\sqrt{2}}\right) - \sqrt{2} = -2\sqrt{2}" />。
-                            </li>
-                        </ul>
-                        <p>
-                            したがって、最大値は <InlineMath math="2\sqrt{2}" />、最小値は <InlineMath math="-2\sqrt{2}" /> である。
-                        </p>
+                        <p>最小値：<InlineMath math="(x - y)^2 \geq 0" /> より <InlineMath math="x^2 + y^2 \geq 2xy = 2" /> である。等号は <InlineMath math="x = y" /> のときに成り立ち、<InlineMath math="xy = 1" /> と合わせて <InlineMath math="(x, y) = (1, 1)" /> または <InlineMath math="(-1, -1)" /> で <InlineMath math="f = 2" /> となる。よって最小値は <InlineMath math="2" /> である。</p>
+                        <p className="mt-2">連立方程式：<InlineMath math="g(x, y) = xy - 1" /> とおくと、Theorem 5.5-2 の連立方程式は</p>
+                        <BlockMath math="2x = \lambda y, \qquad 2y = \lambda x, \qquad xy = 1" />
+                        <p className="mt-2">である。第 1 式に <InlineMath math="x" />、第 2 式に <InlineMath math="y" /> を掛けると、<InlineMath math="2x^2 = \lambda xy = \lambda" />、<InlineMath math="2y^2 = \lambda xy = \lambda" /> である。よって <InlineMath math="x^2 = y^2" /> であり、<InlineMath math="xy = 1 > 0" /> より <InlineMath math="x = y" /> である。<InlineMath math="x^2 = 1" /> より <InlineMath math="x = \pm 1" />、<InlineMath math="\lambda = 2x^2 = 2" /> である。逆に <InlineMath math="(1, 1, 2)" /> と <InlineMath math="(-1, -1, 2)" /> は 3 式をみたす。よって解はちょうどこの 2 組であり、最小値をとる点と一致する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p>
-                        極座標変換 <InlineMath math="x = r \cos \theta, y = r \sin \theta" /> を行う。<br />
-                        関数 <InlineMath math="z = f(x,y)" /> について、Proposition 5.4-1 にある偏微分の変換則を用いて、
-                        <BlockMath math="x \frac{\partial z}{\partial x} + y \frac{\partial z}{\partial y} = r \frac{\partial z}{\partial r}" />
-                        が成り立つことを証明せよ。
-                    </p>
+                    <p>関数 <InlineMath math="f(x, y)" /> を、<InlineMath math="(x, y) \neq (0, 0)" /> で <InlineMath math="f(x, y) = \frac{xy}{x^2 + y^2}" />、<InlineMath math="f(0, 0) = 0" /> と定める。<InlineMath math="f" /> は原点で偏導関数 <InlineMath math="f_x(0, 0)" />、<InlineMath math="f_y(0, 0)" /> をもつが、原点で連続でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連鎖律より、<InlineMath math="r" /> と <InlineMath math="\theta" /> による偏微分は次のように表される。
-                        </p>
-                        <BlockMath math="\frac{\partial z}{\partial r} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial r} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial r} = \cos\theta \frac{\partial z}{\partial x} + \sin\theta \frac{\partial z}{\partial y}" />
-                        <BlockMath math="\frac{\partial z}{\partial \theta} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial \theta} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial \theta} = -r\sin\theta \frac{\partial z}{\partial x} + r\cos\theta \frac{\partial z}{\partial y}" />
-                        <p>
-                            証明すべき等式の右辺 <InlineMath math="r \frac{\partial z}{\partial r}" /> を計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            r \frac{\partial z}{\partial r} &= r \left( \cos\theta \frac{\partial z}{\partial x} + \sin\theta \frac{\partial z}{\partial y} \right) \\
-                            &= (r \cos\theta) \frac{\partial z}{\partial x} + (r \sin\theta) \frac{\partial z}{\partial y}
-                            \end{aligned}
-                        " />
-                        <p>
-                            極座標の定義より <InlineMath math="x = r \cos \theta, y = r \sin \theta" /> であるから、これを代入する。
-                        </p>
-                        <BlockMath math="= x \frac{\partial z}{\partial x} + y \frac{\partial z}{\partial y}" />
-                        <p>
-                            ゆえに、左辺と一致し証明された。
-                        </p>
+                        <p>偏導関数：<InlineMath math="h \neq 0" /> のとき <InlineMath math="f(h, 0) = \frac{0}{h^2} = 0" /> なので</p>
+                        <BlockMath math="f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0}{h} = 0" />
+                        <p className="mt-2">である（Definition 5.2-1）。同様に <InlineMath math="f(0, h) = 0" /> より <InlineMath math="f_y(0, 0) = 0" /> である。</p>
+                        <p className="mt-2">不連続性：直線 <InlineMath math="y = x" /> 上で <InlineMath math="x \neq 0" /> とすると <InlineMath math="f(x, x) = \frac{x^2}{2x^2} = \frac{1}{2}" /> である。一方、<InlineMath math="x" /> 軸上では <InlineMath math="f(x, 0) = 0" /> である。近づき方で異なる値に近づくので、<InlineMath math="\lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しない（Example 5.1-2）。よって Definition 5.1-4 の条件をみたさず、<InlineMath math="f" /> は原点で連続でない。</p>
+                        <p className="mt-2">この例は、偏導関数が存在するだけでは連続性すら保証されないことを示している。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

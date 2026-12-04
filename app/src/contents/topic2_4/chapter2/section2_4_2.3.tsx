@@ -34,7 +34,7 @@ export default function MappingCompositionAndInverse() {
                 写像の合成は、数の掛け算のように「結合法則」を満たします。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 2.3-1 (合成写像の結合律)">
+            <ContentBox type="proposition" title="Proposition 2.3-1 (合成写像の結合律)">
                 <p>
                     3つの写像 <InlineMath math="f \colon A \to B, g \colon B \to C, h \colon C \to D" /> があるとき、次が成り立つ。
                     <BlockMath math="(h \circ g) \circ f = h \circ (g \circ f)" />
@@ -69,6 +69,17 @@ export default function MappingCompositionAndInverse() {
                 </div>
             </ContentBox>
 
+            <p>
+                結合律の意味を、具体的な写像の合成で確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.3-1 (合成写像の計算)">
+                <p><InlineMath math="f, g, h \colon \mathbb{R} \to \mathbb{R}" /> を <InlineMath math="f(x) = x + 1" />、<InlineMath math="g(x) = 2x" />、<InlineMath math="h(x) = x^2" /> とする。</p>
+                <BlockMath math="((h \circ g) \circ f)(1) = (h \circ g)(2) = h(4) = 16" />
+                <p className="mt-2">であり、<InlineMath math="(h \circ (g \circ f))(1) = h(g(2)) = h(4) = 16" /> で一致する。</p>
+                <p className="mt-2">一方、合成は一般に可換でない。<InlineMath math="(g \circ f)(x) = 2x + 2" /> であるが、<InlineMath math="(f \circ g)(x) = 2x + 1" /> であるから <InlineMath math="g \circ f \ne f \circ g" /> である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">全射・単射の合成</h2>
@@ -77,7 +88,7 @@ export default function MappingCompositionAndInverse() {
                 「全射同士」や「単射同士」を合成すると、その性質は保存されるのでしょうか。答えは Yes です。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 2.3-2 (全射同士・単射同士の合成)">
+            <ContentBox type="proposition" title="Proposition 2.3-2 (全射同士・単射同士の合成)">
                 <p>
                     写像 <InlineMath math="f \colon A \to B" /> と <InlineMath math="g \colon B \to C" /> について次が成り立つ。
                 </p>
@@ -111,6 +122,14 @@ export default function MappingCompositionAndInverse() {
                 </div>
             </ContentBox>
 
+            <p>
+                合成が全射や単射になることの逆は、一般には成り立ちません。反例を見ておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.3-2 (逆向きが成り立たない例)">
+                <p><InlineMath math="A = \{1\}" />、<InlineMath math="B = \{1, 2\}" />、<InlineMath math="C = \{1\}" /> とし、<InlineMath math="f \colon A \to B" /> を <InlineMath math="f(1) = 1" />、<InlineMath math="g \colon B \to C" /> を <InlineMath math="g(1) = g(2) = 1" /> で定める。<InlineMath math="g \circ f" /> は <InlineMath math="A" /> から <InlineMath math="C" /> への写像として単射（かつ全射）であるが、<InlineMath math="g(1) = g(2)" /> であるから <InlineMath math="g" /> は単射ではない。また <InlineMath math="f" /> は全射ではない。したがって、<InlineMath math="g \circ f" /> が単射（全射）であっても、<InlineMath math="g" /> が単射（<InlineMath math="f" /> が全射）とは限らない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">逆写像</h2>
@@ -129,6 +148,27 @@ export default function MappingCompositionAndInverse() {
                 <p className="mt-4">
                     （注：もし逆写像が存在するならば、それはただ一つに定まることが証明できる。）
                 </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.3-3 (逆写像の計算)">
+                <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = 2x + 1" /> に対して <InlineMath math="g(y) = (y - 1)/2" /> とおくと、<InlineMath math="(g \circ f)(x) = (2x + 1 - 1)/2 = x" />、<InlineMath math="(f \circ g)(y) = 2 \cdot (y - 1)/2 + 1 = y" /> である。したがって <InlineMath math="f^{-1}(y) = (y - 1)/2" /> である。</p>
+            </ContentBox>
+
+            <p>
+                逆写像が存在するなら、それはただ1つに定まります。この一意性を確認しておきましょう。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.3-3 (逆写像の一意性)">
+                <p>写像 <InlineMath math="f \colon A \to B" /> が逆写像をもつならば、それはただ1つである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g_1, g_2 \colon B \to A" /> がともに <InlineMath math="f" /> の逆写像であるとする。このとき、任意の <InlineMath math="b \in B" /> に対して、</p>
+                <BlockMath math="g_1(b) = g_1(f(g_2(b))) = (g_1 \circ f)(g_2(b)) = g_2(b)" />
+                <p className="mt-2">である。最初の等号は <InlineMath math="f \circ g_2 = \mathrm{id}_B" /> により、最後の等号は <InlineMath math="g_1 \circ f = \mathrm{id}_A" /> による。したがって <InlineMath math="g_1 = g_2" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <p className="mt-4">
@@ -162,6 +202,18 @@ export default function MappingCompositionAndInverse() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                全単射でなければ逆写像は作れません。逆写像をもたない写像の例と、定義域を制限して逆写像を作る工夫を見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.3-4 (逆写像をもたない写像と制限)">
+                <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> は、<InlineMath math="f(1) = f(-1)" /> より単射でなく、また負の数が像に含まれず全射でもないから、逆写像をもたない。定義域と終域を <InlineMath math="[0, \infty)" /> に制限した <InlineMath math="\tilde f \colon [0, \infty) \to [0, \infty)" />、<InlineMath math="\tilde f(x) = x^2" /> は全単射であり、逆写像は <InlineMath math="\tilde f^{-1}(y) = \sqrt{y}" /> である。</p>
+            </ContentBox>
+
+            <p>
+                逆写像の記号 <InlineMath math="f^{-1}" /> は、次節で扱う逆像の記号と見た目が同じです。混同しないよう、次の備考で整理しておきます。
+            </p>
 
             <ContentBox type="remark" title="逆写像と関数の記号">
                 <p>

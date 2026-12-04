@@ -19,7 +19,7 @@ export default function PowerSetsAndCartesianProducts() {
 
             <ContentBox type="definition" title="Definition 1.3-1 (べき集合)">
                 <p>
-                    集合 <InlineMath math="A" /> の部分集合全体の集合を <InlineMath math="A" /> の<strong>べき集合（Power Set）</strong>と呼び、<InlineMath math="\mathcal{P}(A)" /> や <InlineMath math="2^A" /> で表す。
+                    集合 <InlineMath math="A" /> の部分集合全体の集合を <InlineMath math="A" /> の<strong>べき集合（Power Set）</strong>と呼び、<InlineMath math="\mathcal{P}(A)" />、<InlineMath math="P(A)" />、<InlineMath math="\mathfrak{P}(A)" />、<InlineMath math="2^A" /> などで表す。
                 </p>
                 <BlockMath math="\mathcal{P}(A) = \{ X \mid X \subset A \}" />
                 <p className="mt-4">
@@ -53,6 +53,34 @@ export default function PowerSetsAndCartesianProducts() {
                 </p>
             </ContentBox>
 
+            <p>
+                べき集合の元の個数には規則性があります。元が2個の集合で部分集合が4個だったことを、一般の個数の場合に確かめましょう。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-1 (有限集合のべき集合の元の個数)">
+                <p><InlineMath math="A" /> が <InlineMath math="n" /> 個の元をもつ有限集合ならば、<InlineMath math="\mathcal{P}(A)" /> は <InlineMath math="2^n" /> 個の元をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>部分集合 <InlineMath math="X \subset A" /> は、<InlineMath math="A" /> の各元 <InlineMath math="a" /> について「<InlineMath math="X" /> に含める」か「含めない」かを決めると一通りに定まり、逆に <InlineMath math="X" /> から各元の所属が決まる。各元の選択は独立に2通りであるから、部分集合の個数は <InlineMath math="2^n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                個数の式 <InlineMath math="2^n" /> が、小さな <InlineMath math="n" /> で実際に成り立つことを確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-2 (べき集合の個数の確認)">
+                <p><InlineMath math="A = \{1, 2, 3\}" /> のとき、</p>
+                <BlockMath math="\mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}" />
+                <p className="mt-2">であり、元の個数は <InlineMath math="8 = 2^3" /> である。</p>
+                <p className="mt-2">また <InlineMath math="\mathcal{P}(\emptyset) = \{\emptyset\}" /> であり元の個数は <InlineMath math="1 = 2^0" /> である。さらに</p>
+                <BlockMath math="\mathcal{P}(\{\emptyset\}) = \{\emptyset, \{\emptyset\}\}" />
+                <p className="mt-2">であり元の個数は <InlineMath math="2 = 2^1" /> である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">直積集合</h2>
@@ -71,7 +99,18 @@ export default function PowerSetsAndCartesianProducts() {
                 <BlockMath math="A \times B = \{ (a, b) \mid a \in A \text{ かつ } b \in B \}" />
             </ContentBox>
 
-            <ContentBox type="theorem" title="Proposition 1.3-1 (直積の基本性質)">
+            <ContentBox type="example" title="Example 1.3-3 (直積集合の計算)">
+                <p><InlineMath math="A = \{1, 2\}" />、<InlineMath math="B = \{a, b, c\}" /> とすると、</p>
+                <BlockMath math="A \times B = \{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\}" />
+                <p className="mt-2">であり、元の個数は <InlineMath math="2 \times 3 = 6" /> である。</p>
+                <p className="mt-2"><InlineMath math="(1, a) \in A \times B" /> であるが、<InlineMath math="1 \notin B" /> であるから <InlineMath math="(1, a) \notin B \times A" /> である。したがって <InlineMath math="A \times B \ne B \times A" /> である。</p>
+            </ContentBox>
+
+            <p>
+                直積集合の基本的な性質を調べましょう。直積は順序づけられた組の集合なので、組の順序や和集合との関係には注意が必要です。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-2 (直積の基本性質)">
                 <p>
                     任意の集合 <InlineMath math="A, B, C, D" /> について次が成り立つ。
                 </p>
@@ -105,6 +144,27 @@ export default function PowerSetsAndCartesianProducts() {
                 </div>
             </ContentBox>
 
+            <p>
+                直積と和集合の関係では、直感に反して等式が成り立たない場合があります。その典型的な例を、具体的な集合で確認しておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-4 (和集合と直積の順序交換の反例)">
+                <p>直積が和集合と可換であるとは限らない。<InlineMath math="A = B = \{1\}" />、<InlineMath math="C = D = \{2\}" /> とすると、</p>
+                <BlockMath math="(A \times B) \cup (C \times D) = \{(1, 1), (2, 2)\}" />
+                <p className="mt-2">であるが、</p>
+                <BlockMath math="(A \cup C) \times (B \cup D) = \{1, 2\} \times \{1, 2\}" />
+                <p className="mt-2">は <InlineMath math="(1, 2)" /> も含む4個の元をもつ。したがって両者は一致しない。</p>
+            </ContentBox>
+
+            <p>
+                直積という概念は、座標平面の考え方とも深く結びついています。その背景を、次の備考で見ておきましょう。
+            </p>
+
+            <ContentBox type="remark" title="直積集合とデカルト座標">
+                <p>直積集合（Cartesian Product）の名は、哲学者・数学者のルネ・デカルトに由来します。</p>
+                <p className="mt-2">私たちが平面上の点を <InlineMath math="(x, y)" /> と座標で表すとき、それは数学的には実数全体の集合 <InlineMath math="\mathbb{R}" /> 同士の直積集合 <InlineMath math="\mathbb{R} \times \mathbb{R}" />（または <InlineMath math="\mathbb{R}^2" />）の元を扱っていることに他なりません。「図形」という幾何学的な対象を「数」という代数学的な対象に結びつけたこのアイデアは、近代数学における最大の革命の一つでした。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">集合族と添字集合</h2>
@@ -126,6 +186,12 @@ export default function PowerSetsAndCartesianProducts() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.3-5 (集合族の例)">
+                <p><InlineMath math="\Gamma = \mathbb{R}" /> とし、各 <InlineMath math="r \in \mathbb{R}" /> に対して <InlineMath math="A_r = \{r\} \times \mathbb{R}" />（<InlineMath math="x = r" /> の縦線）とおく。これは <InlineMath math="\mathbb{R}" /> を添字集合とする集合族である。</p>
+                <BlockMath math="\bigcup_{r \in \mathbb{R}} A_r = \mathbb{R} \times \mathbb{R}" />
+                <p className="mt-2">であり、<InlineMath math="r \ne s" /> ならば <InlineMath math="A_r \cap A_s = \emptyset" /> であるから <InlineMath math="\bigcap_{r \in \mathbb{R}} A_r = \emptyset" /> である。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -135,15 +201,6 @@ export default function PowerSetsAndCartesianProducts() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="remark" title="直積集合とデカルト座標">
-                <p>
-                    直積集合（Cartesian Product）の名は、哲学者・数学者のルネ・デカルトに由来します。
-                </p>
-                <p className="mt-4">
-                    私たちが平面上の点を <InlineMath math="(x, y)" /> と座標で表すとき、それは数学的には実数全体の集合 <InlineMath math="\mathbb{R}" /> 同士の直積集合 <InlineMath math="\mathbb{R} \times \mathbb{R}" />（または <InlineMath math="\mathbb{R}^2" />）の元を扱っていることに他なりません。
-                    「図形」という幾何学的な対象を「数」という代数学的な対象に結びつけたこのアイデアは、近代数学における最大の革命の一つでした。
-                </p>
-            </ContentBox>
         </section>
     );
 }

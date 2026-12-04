@@ -1,4 +1,4 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,10 +6,7 @@ export default function LipschitzCondition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前節では解の「存在」と定義域について見ましたが、もう一つ重要な問いがあります。
-                それは「初期条件を与えたとき、解はただ一つに決まるのか？」という「一意性」の問題です。
-                一意性が保証されないと、同じ設定から異なる未来が予測されることになり、科学的なモデルとして不完全になってしまいます。
-                本節では、一意性を保証するための鍵となる「リプシッツ条件」について学びます。
+                §2.1 で見たように、初期値問題の解の存在や一意性は自明ではありません。本節では、解の一意性を保証する鍵となるリプシッツ条件を導入します。リプシッツ条件は「右辺 <InlineMath math="f" /> が <InlineMath math="y" /> について急激に変化しない」ことを表す条件で、<InlineMath math="f" /> が滑らかならたいてい成り立ちますが、微分可能でなくても成り立つことがあります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -17,116 +14,126 @@ export default function LipschitzCondition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">リプシッツ条件</h2>
 
             <p>
-                関数の「滑らかさ」の指標の一つであるリプシッツ条件を定義します。
-                これは通常の連続性よりも強く、微分可能性よりはわずかに弱い条件です。
+                二つの解の差がどのように広がるかを調べるには、<InlineMath math="f(x, y_1)" /> と <InlineMath math="f(x, y_2)" /> の差を <InlineMath math="y_1 - y_2" /> で抑えられると便利です。この評価を条件として定めます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-1 (リプシッツ条件)">
-                <p>
-                    領域 <InlineMath math="D \subset \mathbb{R}^2" /> 上で定義された関数 <InlineMath math="f(x, y)" /> が、
-                    変数 <InlineMath math="y" /> に関して<strong>リプシッツ条件 (Lipschitz condition)</strong> を満たすとは、
-                    ある定数 <InlineMath math="L > 0" /> が存在して、すべての <InlineMath math="(x, y_1), (x, y_2) \in D" /> に対して
-                    <BlockMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" />
-                    が成り立つことをいう。この定数 <InlineMath math="L" /> を<strong>リプシッツ定数</strong>と呼ぶ。
-                </p>
+                <p><InlineMath math="D" /> を平面の部分集合とし、<InlineMath math="f : D \to \mathbb{R}" /> とする。定数 <InlineMath math="L \geq 0" /> が存在して、<InlineMath math="(x, y_1), (x, y_2) \in D" /> ならば</p>
+                <BlockMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" />
+                <p className="mt-2">が成り立つとき、<InlineMath math="f" /> は <InlineMath math="D" /> 上で@@<InlineMath math="y" /> に関するリプシッツ条件（Lipschitz condition）@@をみたすといい、<InlineMath math="L" /> を<b>リプシッツ定数（Lipschitz constant）</b>という。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.2-1 (リプシッツ条件の判定)">
-                <p>
-                    次の関数が指定された領域でリプシッツ条件を満たすか確認せよ。
-                </p>
-                <div className="mt-4 space-y-4">
-                    <p>
-                        <strong>1. <InlineMath math="f(x, y) = y^2" /> （領域 <InlineMath math="|y| \leq M" /> ）</strong>
-                        <br />
-                        <InlineMath math="|y_1^2 - y_2^2| = |y_1 + y_2| \cdot |y_1 - y_2| \leq (M + M)|y_1 - y_2| = 2M|y_1 - y_2|" />
-                        となり、リプシッツ定数 <InlineMath math="L = 2M" /> で条件を満たす。
-                    </p>
-                    <p>
-                        <strong>2. <InlineMath math="f(x, y) = \sin y" /> （領域 <InlineMath math="\mathbb{R}^2" /> 全体）</strong>
-                        <br />
-                        平均値の定理より <InlineMath math="|\sin y_1 - \sin y_2| = |\cos \xi| \cdot |y_1 - y_2|" /> であり、
-                        <InlineMath math="|\cos \xi| \leq 1" /> なので <InlineMath math="L = 1" /> として条件を満たす。
-                    </p>
-                </div>
+            <ContentBox type="example" title="Example 2.2-1 (領域によってリプシッツ条件が変わる例)">
+                <p><InlineMath math="f(x, y) = y^2" /> を考える。</p>
+                <p className="mt-2">(1) 帯 <InlineMath math="D = \{(x, y) : |y| \leq M\}" /> 上では</p>
+                <BlockMath math="|y_1^2 - y_2^2| = |y_1 + y_2|\,|y_1 - y_2| \leq 2M|y_1 - y_2|" />
+                <p className="mt-2">であるから、<InlineMath math="L = 2M" /> のリプシッツ条件をみたす。</p>
+                <p className="mt-2">(2) 平面全体ではリプシッツ条件をみたさない。仮に <InlineMath math="L" /> があるとすると、<InlineMath math="y_1 = n + 1" />、<InlineMath math="y_2 = n" /> として <InlineMath math="|y_1^2 - y_2^2| = 2n + 1 \leq L" /> がすべての自然数 <InlineMath math="n" /> で成り立つことになり、矛盾する。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-2 (微分可能でないリプシッツ関数)">
+                <p><InlineMath math="f(x, y) = |y|" /> は <InlineMath math="y = 0" /> で <InlineMath math="y" /> について微分可能でない。しかし三角不等式から <InlineMath math="\bigl||y_1| - |y_2|\bigr| \leq |y_1 - y_2|" /> が成り立つので、平面全体で <InlineMath math="L = 1" /> のリプシッツ条件をみたす。</p>
+
             </ContentBox>
 
             <p>
-                実用的な判定法として、偏導関数が有界であればリプシッツ条件が満たされます。
+                Example 2.2-1 のように、リプシッツ条件をみたすかどうかは考える領域に依存します。微分方程式の理論では、初期点のまわりの閉長方形の上でこの条件を確かめるのが基本です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-1 (微分による十分条件)">
-                <p>
-                    関数 <InlineMath math="f(x, y)" /> が <InlineMath math="y" /> に関して微分可能であり、
-                    その偏導関数 <InlineMath math="\dfrac{\partial f}{\partial y}" /> が領域 <InlineMath math="D" /> 上で連続、かつ有界であれば、
-                    <InlineMath math="f" /> は <InlineMath math="D" /> 上でリプシッツ条件を満たす。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">偏微分によるリプシッツ条件の十分条件</h2>
+
+            <p>
+                定義に従ってリプシッツ条件を確かめるのは手間がかかります。<InlineMath math="f" /> が <InlineMath math="y" /> について微分可能なら、偏導関数の大きさを調べるだけで済みます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-1 (偏導関数による十分条件)">
+                <p><InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> を閉長方形とする。<InlineMath math="R" /> の各点で偏導関数 <InlineMath math="\partial f/\partial y" /> が存在し、ある定数 <InlineMath math="L" /> について <InlineMath math="R" /> 上で <InlineMath math="|\partial f/\partial y| \leq L" /> ならば、<InlineMath math="f" /> は <InlineMath math="R" /> 上で定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたす。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    平均値の定理より、ある <InlineMath math="\xi" /> （ <InlineMath math="y_1" /> と <InlineMath math="y_2" /> の間）が存在して
-                    <BlockMath math="f(x, y_1) - f(x, y_2) = \frac{\partial f}{\partial y}(x, \xi) \cdot (y_1 - y_2)" />
-                    が成り立つ。偏導関数が有界である（ <InlineMath math="|\partial f / \partial y| \leq L" /> ）と仮定すれば、
-                    両辺の絶対値をとることで
-                    <BlockMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" />
-                    を得る。
-                </p>
+                <p><InlineMath math="(x, y_1), (x, y_2) \in R" /> とし、<InlineMath math="y_1 \neq y_2" /> とする。<InlineMath math="x" /> を固定すると、関数 <InlineMath math="y \mapsto f(x, y)" /> は <InlineMath math="y_1" /> と <InlineMath math="y_2" /> を結ぶ区間（<InlineMath math="[y_0 - b, y_0 + b]" /> に含まれる）で微分可能である。平均値の定理より、<InlineMath math="y_1" /> と <InlineMath math="y_2" /> の間のある <InlineMath math="\eta" /> について</p>
+                <BlockMath math="f(x, y_1) - f(x, y_2) = \frac{\partial f}{\partial y}(x, \eta)\,(y_1 - y_2)" />
+                <p className="mt-2">が成り立つ。<InlineMath math="(x, \eta) \in R" /> であるから <InlineMath math="|\partial f/\partial y(x, \eta)| \leq L" /> であり、<InlineMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" /> を得る。<InlineMath math="y_1 = y_2" /> のときは両辺とも 0 である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">一意性が破れる例</h2>
-
             <p>
-                リプシッツ条件が満たされない場合、微分方程式の解が一意に定まらない「非一意性」が生じることがあります。
+                この命題を使えば、リプシッツ定数は偏導関数の最大値として計算できます。
             </p>
 
-            <ContentBox type="example" title="Example 2.2-2 (一意性の欠如)">
-                <p>
-                    <strong>初期値問題：</strong> <InlineMath math="\dfrac{dy}{dx} = y^{1/3}, \quad y(0) = 0" />
-                </p>
-                <div className="mt-4 space-y-4">
-                    <p>
-                        <strong>1. 複数の解の存在：</strong>
-                        <br />
-                        この問題には、少なくとも次の 2 つの異なる解が存在する：
-                        <ul className="list-disc list-inside ml-4 mt-2">
-                            <li>解 A： <InlineMath math="y(x) = 0" /> （恒等的に 0）</li>
-                            <li>解 B： <InlineMath math="y(x) = \left(\frac{2}{3}x\right)^{3/2}" /> （ <InlineMath math="x \geq 0" /> のとき）</li>
-                        </ul>
-                        実際に代入してみると、どちらも微分方程式と初期条件を満たすことが確認できる。
-                    </p>
-                    <p>
-                        <strong>2. なぜ一意性が破れたのか：</strong>
-                        <br />
-                        右辺の関数 <InlineMath math="f(y) = y^{1/3}" /> を <InlineMath math="y" /> で微分すると、
-                        <BlockMath math="f'(y) = \frac{1}{3y^{2/3}}" />
-                        となり、初期点 <InlineMath math="y=0" /> において微分係数が無限大に発散する。
-                        これにより、 <InlineMath math="y=0" /> の近傍でリプシッツ条件が満たされず、一意性が保証されなくなったのである。
-                    </p>
+            <ContentBox type="example" title="Example 2.2-3 (リプシッツ定数の計算)">
+                <p>(1) <InlineMath math="f(x, y) = \sin y" /> では <InlineMath math="|\partial f/\partial y| = |\cos y| \leq 1" /> であるから、どの閉長方形の上でも <InlineMath math="L = 1" /> である。さらに平均値の定理の議論はどの <InlineMath math="x" />、<InlineMath math="y_1" />、<InlineMath math="y_2" /> でも使えるので、平面全体で <InlineMath math="L = 1" /> のリプシッツ条件をみたす。</p>
+                <p className="mt-2">(2) <InlineMath math="f(x, y) = xy" /> を <InlineMath math="|x| \leq a" /> の範囲で考えると、<InlineMath math="|\partial f/\partial y| = |x| \leq a" /> であるから <InlineMath math="L = a" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                Proposition 2.2-1 では偏導関数が有界であることを仮定しました。偏導関数が連続であれば、有界閉集合の上で最大値をとるので、この仮定は自動的にみたされます。
+            </p>
+
+            <ContentBox type="corollary" title={<span>Corollary 2.2-1 (<InlineMath math="C^1" /> 級関数のリプシッツ性)</span>}>
+                <p><InlineMath math="D" /> を平面の開集合とし、<InlineMath math="f" /> と <InlineMath math="\partial f/\partial y" /> が <InlineMath math="D" /> 上で連続であるとする。<InlineMath math="D" /> に含まれる任意の閉長方形 <InlineMath math="R" /> の上で、<InlineMath math="f" /> は <InlineMath math="L = \max_R |\partial f/\partial y|" /> を定数とする <InlineMath math="y" /> に関するリプシッツ条件をみたす。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>閉長方形 <InlineMath math="R" /> は有界閉集合であり、<InlineMath math="|\partial f/\partial y|" /> は <InlineMath math="R" /> 上で連続なので、最大値の定理（2-2 微分積分学II）により最大値 <InlineMath math="L" /> をもつ。<InlineMath math="R" /> 上で <InlineMath math="|\partial f/\partial y| \leq L" /> であるから、Proposition 2.2-1 より <InlineMath math="f" /> は <InlineMath math="R" /> 上で定数 <InlineMath math="L" /> のリプシッツ条件をみたす。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="リプシッツ条件の直観的意味">
-                <p>
-                    リプシッツ条件 <InlineMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" /> は、
-                    「解の『変化の勢い（傾き）』の変化が、解そのものの差に対して暴走しすぎない」ことを要求しています。
-                    <InlineMath math="y^{1/3}" /> の例では、 <InlineMath math="y=0" /> 付近での傾きの変化が急激すぎて、
-                    0 という「動かない解」から、ある瞬間に別の解へと分岐してしまう隙を与えてしまっていると解釈できます。
-                </p>
+            <p>
+                Example 2.2-1 で調べた <InlineMath math="y^2" /> に、この系を当てはめてみましょう。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 2.2-4 (<InlineMath math="y^2" /> の局所的なリプシッツ性)</span>}>
+                <p><InlineMath math="f(x, y) = y^2" /> は平面全体で <InlineMath math="C^1" /> 級である。閉長方形 <InlineMath math="R = [-a, a] \times [-b, b]" /> では <InlineMath math="|\partial f/\partial y| = 2|y| \leq 2b" /> であり、等号は <InlineMath math="y = \pm b" /> で成り立つので、Corollary 2.2-1 のリプシッツ定数は <InlineMath math="L = 2b" /> である。Example 2.2-1 (2) のように平面全体では条件をみたさなくても、閉長方形ごとには条件をみたしている。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">リプシッツ条件と一意性の関係</h2>
+
+            <p>
+                リプシッツ条件をみたさない関数では、初期値問題の解がただ一つに決まらないことがあります。代表的な例を見ましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-5 (一意性が破れる例)">
+                <p><InlineMath math="f(x, y) = y^{1/3}" />（実数の3乗根）とし、初期値問題 <InlineMath math="y' = y^{1/3}" />、<InlineMath math="y(0) = 0" /> を考える。</p>
+                <p className="mt-2">(1) <InlineMath math="y = 0" /> は解である。</p>
+                <p className="mt-2">(2) <InlineMath math="\phi(x) = (2x/3)^{3/2}" />（<InlineMath math="x \geq 0" />）、<InlineMath math="\phi(x) = 0" />（<InlineMath math="x < 0" />）も解である。実際、<InlineMath math="x > 0" /> では</p>
+                <BlockMath math="\phi'(x) = \frac{3}{2}\left(\frac{2x}{3}\right)^{1/2} \cdot \frac{2}{3} = \left(\frac{2x}{3}\right)^{1/2} = \phi(x)^{1/3}" />
+                <p className="mt-2">であり、<InlineMath math="x = 0" /> での右微分係数も <InlineMath math="\lim_{x \to +0}(2x/3)^{3/2}/x = 0" /> となるので、<InlineMath math="\phi" /> は <InlineMath math="\mathbb{R}" /> 上で微分可能で方程式をみたす。</p>
+                <p className="mt-2">さらに任意の <InlineMath math="c \geq 0" /> について、<InlineMath math="\phi(x - c)" /> も解であり、解は無数にある。このとき <InlineMath math="f" /> は原点を含むどの長方形でもリプシッツ条件をみたさない。実際 <InlineMath math="y \neq 0" /> について</p>
+                <BlockMath math="\frac{|f(x, y) - f(x, 0)|}{|y - 0|} = |y|^{-2/3}" />
+                <p className="mt-2">であり、<InlineMath math="y \to 0" /> でこの比は限りなく大きくなる。</p>
+
+            </ContentBox>
+
+            <p>
+                Example 2.2-5 の解は、<InlineMath math="y = 0" /> に「いつまでもとどまる」ことも「好きなときに離れる」こともできます。リプシッツ条件はこのような振る舞いを禁じる条件だと考えられます。
+            </p>
+
+            <ContentBox type="remark" title="リプシッツ条件の直観的な意味">
+                <p>方程式 <InlineMath math="y' = f(x, y)" /> は、平面の各点に傾き <InlineMath math="f(x, y)" /> の小さな線分を描いた「傾きの場」と考えられます。リプシッツ条件は、同じ <InlineMath math="x" /> で <InlineMath math="y" /> を少しずらしたとき傾きも少ししか変わらない、という条件です。このとき二つの解の差は、たかだか指数関数的にしか広がらず、最初に一致していれば離れることができません。§2.3 では、グロンウォールの不等式を使ってこの直観を一意性定理として証明します。<InlineMath math="y^{1/3}" /> は <InlineMath math="y = 0" /> で傾きの変化が無限に急になるので、この議論が成り立ちません。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>リプシッツ条件</strong>： 変数 <InlineMath math="y" /> に関する変化率が有界であること。</li>
-                    <li><strong>判定法</strong>： <InlineMath math="\partial f / \partial y" /> が有界ならリプシッツ連続である。</li>
-                    <li><strong>一意性</strong>： 1 階微分方程式の解を一意に決定するために不可欠な条件。</li>
-                    <li><strong>非一意的な例</strong>： <InlineMath math="y' = y^{1/3}" /> のように初期点でリプシッツ性を欠くと、解が複数現れることがある。</li>
+                    <li><InlineMath math="f" /> が <InlineMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" /> をみたすとき、<InlineMath math="y" /> に関するリプシッツ条件をみたすという。</li>
+                    <li>閉長方形上で <InlineMath math="|\partial f/\partial y| \leq L" /> ならば、定数 <InlineMath math="L" /> のリプシッツ条件をみたす（Proposition 2.2-1）。</li>
+                    <li><InlineMath math="f" /> と <InlineMath math="\partial f/\partial y" /> が連続ならば、領域内の各閉長方形の上でリプシッツ条件をみたす（Corollary 2.2-1）。</li>
+                    <li><InlineMath math="y' = y^{1/3}" />、<InlineMath math="y(0) = 0" /> のようにリプシッツ条件が成り立たないと、解が一意に定まらないことがある。</li>
                 </ul>
             </ContentBox>
         </section>

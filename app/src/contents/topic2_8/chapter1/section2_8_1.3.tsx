@@ -2,90 +2,147 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function AbelianGroupsAndPowers() {
+export default function AbelianGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群の演算において、元の順番を入れ替えても結果が変わらない性質を「可換性」と呼びます。
-                本節では、可換な群（アーベル群）と、そうでない群の区別、および元の「べき乗」の性質を調べます。
+            <p>
+                §1.2 では、数の群のように演算の順序によらない群と、対称群や一般線形群のように順序が重要な群の両方を見ました。本節では、この違いを「可換性」として定式化し、可換な群をアーベル群と呼びます。さらに、群が可換かどうかを簡単な等式で判定する方法を学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">アーベル群</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">アーベル群の定義と例</h2>
+
+            <p>
+                群の公理には交換律が含まれていません。交換律まで成り立つ群には特別な名前がついています。
+            </p>
 
             <ContentBox type="definition" title="Definition 1.3-1 (アーベル群)">
-                <p>
-                    群 <InlineMath math="G" /> の任意の元 <InlineMath math="a, b" /> について、交換律
-                    <BlockMath math="ab = ba" />
-                    が成り立つとき、<InlineMath math="G" /> を<b>アーベル群 (Abelian group)</b>、あるいは可換群という。
-                </p>
+                <p>群 <InlineMath math="G" /> で、すべての <InlineMath math="a, b \in G" /> について</p>
+                <BlockMath math="ab = ba" />
+                <p className="mt-2">が成り立つものを<b>アーベル群（Abelian group）</b>または<b>可換群（commutative group）</b>という。アーベル群でない群を<b>非可換群（non-commutative group）</b>という。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.3-1 (可換と非可換)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>アーベル群の例</b>：<InlineMath math="(\mathbb{Z}, +)" />、<InlineMath math="(\mathbb{R} \setminus \{0\}, \cdot)" />、剰余加法群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" />。
-                    </li>
-                    <li>
-                        <b>非アーベル群の例</b>：対称群 <InlineMath math="S_3" />（<InlineMath math="n \geq 3" />）、一般線形群 <InlineMath math={"GL_n(\\mathbb{R})"} />（<InlineMath math="n \geq 2" />）。
-                        行列の積や置換の合成は一般に順番を入れ替えると結果が異なります。
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 1.3-1 (アーベル群の例)">
+                <p>(1) <InlineMath math="(\mathbb{Z}, +)" />、<InlineMath math="(\mathbb{Q}, +)" />、<InlineMath math="\mathbb{Q}^{\times}" />、<InlineMath math="\mathbb{R}^{\times}" />、<InlineMath math="\mu_n" /> はアーベル群である。数の加法と乗法が可換だからである。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> はアーベル群である。実際 <InlineMath math="\overline{a} + \overline{b} = \overline{a + b} = \overline{b + a} = \overline{b} + \overline{a}" /> である。同様に <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^{\times}" /> もアーベル群である。</p>
+                <p className="mt-2">(3) アーベル群 <InlineMath math="G, H" /> の直積 <InlineMath math="G \times H" /> は、成分ごとに可換なのでアーベル群である。</p>
+
             </ContentBox>
 
-            <ContentBox type="remark" title="記法の慣習">
-                <p>
-                    アーベル群を扱う際（特に加法を意識する場合）には、演算を <InlineMath math="+" />、単位元を <InlineMath math="0" />、逆元を <InlineMath math="-a" /> と書くことが多いです。
-                    これに対し、非アーベル群を許容する一般的な文脈では乗法的記法（演算 <InlineMath math="\cdot" />、単位元 <InlineMath math="e" />、逆元 <InlineMath math="a^{-1}" />）を用います。
-                </p>
+            <ContentBox type="example" title="Example 1.3-2 (非可換群の例)">
+                <p>(1) <InlineMath math="S_3" /> は非可換群である。Example 1.2-8 (2) より <InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" />、<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" /> であり、両者は異なる。</p>
+                <p className="mt-2">(2) <InlineMath math="GL_2(\mathbb{R})" /> は非可換群である。Example 1.2-6 (2) で <InlineMath math="AB \neq BA" /> となる行列 <InlineMath math="A, B" /> を見た。</p>
+
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">べき乗と指数法則</h2>
-
-            <p className="leading-relaxed">
-                群の元を繰り返し演算することを「べき乗」として定義します。
+            <p>
+                <InlineMath math="S_3" /> が非可換であることは、より大きな対称群にもそのまま引き継がれます。
             </p>
 
-            <ContentBox type="definition" title="Definition 1.3-2 (元のべき乗)">
-                <p>
-                    群 <InlineMath math="G" /> の元 <InlineMath math="a" /> と整数 <InlineMath math="n" /> に対して、次のように定義する。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="a^0 = e" /></li>
-                    <li><InlineMath math="a^n = a \cdot a^{n-1} \quad (n > 0)" /></li>
-                    <li><InlineMath math="a^{-n} = (a^{-1})^n \quad (n > 0)" /></li>
-                </ul>
-            </ContentBox>
+            <ContentBox type="proposition" title="Proposition 1.3-1 (対称群の可換性)">
+                <p><InlineMath math="n \geq 3" /> のとき <InlineMath math="S_n" /> は非可換群である。<InlineMath math="S_1" /> と <InlineMath math="S_2" /> はアーベル群である。</p>
 
-            <ContentBox type="proposition" title="Proposition 1.3-1 (指数法則)">
-                <p>
-                    群 <InlineMath math="G" /> の任意の元 <InlineMath math="a" />、および整数 <InlineMath math="m, n" /> について次が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="a^m a^n = a^{m+n}" /></li>
-                    <li><InlineMath math="(a^ m)^n = a^{mn}" /></li>
-                </ol>
-                <p className="mt-2 text-slate-600 dark:text-slate-400">
-                    ※ <b>注意</b>：一般に <InlineMath math="(ab)^n = a^n b^n" /> は成り立ちません。これが成り立つのは <InlineMath math="ab=ba" />（アーベル群）の場合に限られます。
-                </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    自然数 <InlineMath math="m, n" /> については、定義から再帰的に明らかである。
-                    一方が負の場合などは、逆元の定義 <InlineMath math="a a^{-1} = e" /> を用いてキャンセルを繰り返すことで導ける。
-                </p>
+                <p><InlineMath math="n \geq 3" /> とし、<InlineMath math="(1\,2), (1\,3) \in S_n" /> を考える。これらは <InlineMath math="1, 2, 3" /> 以外の文字を固定する。文字 <InlineMath math="1" /> の行き先を調べると、<InlineMath math="(1\,2)(1\,3)" /> では <InlineMath math="1 \mapsto 3 \mapsto 3" /> より <InlineMath math="1" /> は <InlineMath math="3" /> に移り、<InlineMath math="(1\,3)(1\,2)" /> では <InlineMath math="1 \mapsto 2 \mapsto 2" /> より <InlineMath math="1" /> は <InlineMath math="2" /> に移る。よって <InlineMath math="(1\,2)(1\,3) \neq (1\,3)(1\,2)" /> であり、<InlineMath math="S_n" /> は非可換である。</p>
+                <p className="mt-2"><InlineMath math="S_1 = \{e\}" />、<InlineMath math="S_2 = \{e, (1\,2)\}" /> である。単位元はどの元とも可換であり、元 <InlineMath math="a" /> は自分自身と可換なので、元が 2 個以下の群はアーベル群である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
-            {/* まとめ */}
+            <p>
+                アーベル群では、演算の書き方にも慣習があります。
+            </p>
+
+            <ContentBox type="remark" title="加法的記法と乗法的記法">
+                <p>アーベル群では、演算を <InlineMath math="a + b" />、単位元を <InlineMath math="0" />、逆元を <InlineMath math="-a" /> と書く加法的記法がよく使われます。<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> がその例です。一方、一般の群では演算を <InlineMath math="ab" />、単位元を <InlineMath math="e" />、逆元を <InlineMath math="a^{-1}" /> と書く乗法的記法を使います。記法は見かけだけの違いであり、アーベル群を乗法的に書いても理論は変わりません。たとえば <InlineMath math="\mathbb{Q}^{\times}" /> はアーベル群ですが、ふつう乗法的に書きます。</p>
+
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">可換性の判定</h2>
+
+            <p>
+                群が可換かどうかを、すべての組 <InlineMath math="a, b" /> について <InlineMath math="ab = ba" /> を調べずに判定できる場合があります。以下では <InlineMath math="aa" /> を <InlineMath math="a^2" /> と書きます（累乗の一般的な定義は §1.4 で行います）。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-2 (2 乗による可換性の判定)">
+                <p>群 <InlineMath math="G" /> について、次の 2 条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="G" /> はアーベル群である。</p>
+                <p className="mt-2">(2) すべての <InlineMath math="a, b \in G" /> について <InlineMath math="(ab)^2 = a^2 b^2" /> が成り立つ。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="ba = ab" /> を使うと</p>
+                <BlockMath math="(ab)^2 = a(ba)b = a(ab)b = a^2 b^2" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="a, b \in G" /> とする。仮定より <InlineMath math="abab = aabb" /> である。両辺に左から <InlineMath math="a^{-1}" /> を掛けると <InlineMath math="bab = abb" /> となり、さらに右から <InlineMath math="b^{-1}" /> を掛けると <InlineMath math="ba = ab" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                非可換群では、この等式が実際に崩れることを確かめておきます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 1.3-3 (<InlineMath math="S_3" /> で等式が崩れる例)</span>}>
+                <p><InlineMath math="S_3" /> で <InlineMath math="a = (1\,2)" />、<InlineMath math="b = (1\,3)" /> とする。Example 1.2-8 より <InlineMath math="ab = (1\,3\,2)" /> である。<InlineMath math="(1\,3\,2)" /> を 2 回施すと <InlineMath math="1 \mapsto 3 \mapsto 2" />、<InlineMath math="2 \mapsto 1 \mapsto 3" />、<InlineMath math="3 \mapsto 2 \mapsto 1" /> なので</p>
+                <BlockMath math="(ab)^2 = (1\,2\,3)" />
+                <p className="mt-2">である。一方、互換は 2 回施すと元に戻るので <InlineMath math="a^2 = b^2 = e" />、したがって <InlineMath math="a^2 b^2 = e" /> である。<InlineMath math="(ab)^2 \neq a^2 b^2" /> であり、Proposition 1.3-2 と整合する。</p>
+
+            </ContentBox>
+
+            <p>
+                次の命題は、すべての元が「2 回で元に戻る」群がかならず可換になることを述べています。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-3 (すべての元の 2 乗が単位元となる群)">
+                <p>群 <InlineMath math="G" /> のすべての元 <InlineMath math="a" /> が <InlineMath math="a^2 = e" /> をみたすならば、<InlineMath math="G" /> はアーベル群である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a, b \in G" /> とする。仮定を <InlineMath math="ab" /> に使うと <InlineMath math="abab = e" /> である。両辺に左から <InlineMath math="a" />、右から <InlineMath math="b" /> を掛けると</p>
+                <BlockMath math="a(abab)b = ab" />
+                <p className="mt-2">となる。左辺は <InlineMath math="(aa)ba(bb) = ebae = ba" /> なので、<InlineMath math="ba = ab" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この命題の仮定をみたす群は、すでにいくつか登場しています。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-4 (条件をみたす群とみたさない群)">
+                <p>(1) <InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> では、Example 1.2-9 よりすべての元が <InlineMath math="x + x = e" /> をみたす。加法的記法の <InlineMath math="x + x = e" /> は乗法的記法の <InlineMath math="x^2 = e" /> にあたるので、Proposition 1.3-3 よりアーベル群である。</p>
+                <p className="mt-2">(2) <InlineMath math="(\mathbb{Z}/8\mathbb{Z})^{\times}" /> では、Example 1.2-5 より <InlineMath math="\overline{3}^2 = \overline{5}^2 = \overline{7}^2 = \overline{1}" /> である。よってアーベル群である。</p>
+                <p className="mt-2">(3) 逆は成り立たない。<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> はアーベル群だが、<InlineMath math="\overline{1} + \overline{1} = \overline{2} \neq \overline{0}" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                可換性の有無は、群が表している「操作」の性質を反映しています。
+            </p>
+
+            <ContentBox type="remark" title="非可換性の由来">
+                <p>本を手に持って「縦軸のまわりに <InlineMath math="90^\circ" /> 回す」操作と「横軸のまわりに <InlineMath math="90^\circ" /> 回す」操作を、順序を変えて続けて行うと、最後の向きが変わります。このように、変換を続けて行う操作は一般に可換ではありません。対称群や一般線形群は変換の合成から作られた群なので、非可換になるのが自然です。一方、数の足し算のように「量を合わせる」操作は可換です。群論では、非可換性こそが豊かな構造の源になります。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>交換律が成り立つ群をアーベル群と呼び、加法的記法がよく使われる。</li>
-                    <li>置換群や行列群は典型的な非アーベル群である。</li>
-                    <li>指数法則は群の任意の元で成り立つが、<InlineMath math="(ab)^n = a^n b^n" /> は可換性が必要である。</li>
+                    <li>すべての <InlineMath math="a, b" /> で <InlineMath math="ab = ba" /> となる群をアーベル群（可換群）という。数の群、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/n\mathbb{Z})^{\times}" /> はアーベル群である。</li>
+                    <li><InlineMath math="n \geq 3" /> の <InlineMath math="S_n" /> と <InlineMath math="GL_2(\mathbb{R})" /> は非可換群である。</li>
+                    <li>群がアーベル群であることと、すべての <InlineMath math="a, b" /> で <InlineMath math="(ab)^2 = a^2 b^2" /> が成り立つことは同値である。</li>
+                    <li>すべての元が <InlineMath math="a^2 = e" /> をみたす群はアーベル群であるが、逆は成り立たない。</li>
                 </ul>
             </ContentBox>
         </section>

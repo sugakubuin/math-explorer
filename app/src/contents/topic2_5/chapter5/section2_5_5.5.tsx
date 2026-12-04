@@ -19,24 +19,16 @@ export default function QuotientExamplesAndTychonoff() {
             </p>
 
             <ContentBox type="example" title="Example 5.5-1 (線分を繋いで円を作る)">
-                <p>
-                    閉区間 <InlineMath math="[0, 1]" /> において、両端点 <InlineMath math="0 \sim 1" /> を同一視する商空間を考えると、
-                    これは単位円 <InlineMath math="S^1 \subset \mathbb{R}^2" /> と同相になる。
-                </p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    写像 <InlineMath math="f: [0, 1] \to S^1, f(t) = (\cos 2\pi t, \sin 2\pi t)" /> を通じて、
-                    「端点をくっつける」ことがトポロジー的に数学的な円そのものになることが示される。
-                </p>
+                <p>閉区間 <InlineMath math="[0, 1]" /> の両端点だけを同一視した商空間 <InlineMath math="[0, 1]/\sim" />（<InlineMath math="0 \sim 1" />）は、単位円 <InlineMath math="S^1 \subset \mathbb{R}^2" /> と同相である。</p>
+                <p className="mt-2"><InlineMath math="f: [0, 1] \to S^1" />、<InlineMath math="f(t) = (\cos 2\pi t, \sin 2\pi t)" /> は連続な全射であり、<InlineMath math="f(s) = f(t)" /> となるのは <InlineMath math="s = t" /> または <InlineMath math="\{s, t\} = \{0, 1\}" /> のときに限る。したがって <InlineMath math="f" /> が定める同値関係は <InlineMath math="0 \sim 1" /> に他ならない。</p>
+                <p className="mt-2"><InlineMath math="f" /> は閉写像である。<InlineMath math="F \subset [0, 1]" /> を閉集合とし、<InlineMath math="t_n \in F" /> について <InlineMath math="f(t_n) \to p \in S^1" /> とする。<InlineMath math="\{t_n\}" /> は有界であるから収束部分列 <InlineMath math="t_{n_k} \to t" /> をもち（ボルツァノ・ワイエルシュトラスの定理）、<InlineMath math="F" /> は閉集合であるから <InlineMath math="t \in F" /> である。<InlineMath math="f" /> は連続であるから <InlineMath math="f(t) = \lim f(t_{n_k}) = p" /> であり、<InlineMath math="p \in f(F)" /> である。したがって <InlineMath math="f(F)" /> は、距離空間 <InlineMath math="S^1" /> の閉集合である。</p>
+                <p className="mt-2">Proposition 5.4-1 より <InlineMath math="f" /> は商写像であり、Proposition 5.4-2 より <InlineMath math="[0, 1]/\sim\ \cong S^1" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.5-2 (トーラスとクラインの壺)">
-                <p>
-                    正方形 <InlineMath math="[0, 1] \times [0, 1]" /> の辺どうしを貼り合わせることで、様々な「閉じた曲面」が得られる。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                    <li><strong>トーラス</strong>：向かい合う2対の辺を、向きを保って貼り合わせる（ドーナツの表面）。</li>
-                    <li><strong>クラインの壺</strong>：片方の対は向きを保ち、もう片方は逆にして貼り合わせる（3次元空間内では自己交差なしには実現できない不思議な空間）。</li>
-                </ul>
+                <p>正方形 <InlineMath math="Q = [0, 1] \times [0, 1]" /> の辺を貼り合わせて得られる、2つの曲面を考える。</p>
+                <p className="mt-2">(1) <InlineMath math="(0, t) \sim (1, t)" />、<InlineMath math="(s, 0) \sim (s, 1)" /> で貼り合わせた商空間を <b>トーラス（torus）</b> という。<InlineMath math="g: Q \to S^1 \times S^1" />、<InlineMath math="g(s, t) = (f(s), f(t))" />（<InlineMath math="f" /> は Example 5.5-1 の写像）は連続な全射であり、<InlineMath math="g(s, t) = g(s', t')" /> となることは上の同値関係に他ならない。<InlineMath math="S^1 \times S^1" /> を <InlineMath math="\mathbb{R}^4" /> の部分空間とみなすと、Example 5.5-1 と同様の点列の議論により <InlineMath math="g" /> は閉写像である。よって Proposition 5.4-1 と Proposition 5.4-2 より、トーラスは <InlineMath math="S^1 \times S^1" /> と同相である。</p>
+                <p className="mt-2">(2) <InlineMath math="(0, t) \sim (1, 1 - t)" />、<InlineMath math="(s, 0) \sim (s, 1)" /> で貼り合わせた商空間を <b>クラインの壺（Klein bottle）</b> という。左右の辺を、向きを逆にして貼り合わせたものであり、3次元空間の中には自己交差なしには実現できない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -48,12 +40,7 @@ export default function QuotientExamplesAndTychonoff() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.5-1 (チコノフの定理)">
-                <p>
-                    <strong>コンパクト空間の任意個（無限個でもよい）の積空間は、再びコンパクトである。</strong>
-                </p>
-                <p className="mt-4">
-                    <InlineMath math="\{X_\alpha\}_{\alpha \in \Lambda}" /> がすべてコンパクト空間であれば、それらの積空間 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> も積位相に関してコンパクトである。
-                </p>
+                <p>コンパクト空間の族 <InlineMath math="\{X_\alpha\}_{\alpha \in \Lambda}" />（<InlineMath math="\Lambda" /> は無限集合でもよい）の積空間 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> は、積位相（Definition 5.2-2）に関してコンパクトである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -91,6 +78,18 @@ export default function QuotientExamplesAndTychonoff() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                無限個の空間の積の例として、ヒルベルト立方体を取り上げます。
+            </p>
+            <ContentBox type="example" title="Example 5.5-3 (ヒルベルト立方体)">
+                <p><InlineMath math="[0, 1]" /> はコンパクトであるから、チコノフの定理より、可算個の積 <InlineMath math="[0, 1]^\mathbb{N} = \prod_{n \geq 1} [0, 1]" />（ヒルベルト立方体）は積位相に関してコンパクトである。同様に、2点離散空間 <InlineMath math="\{0, 1\}" /> はコンパクトであるから、<InlineMath math="\{0, 1\}^\mathbb{N}" /> もコンパクトである。</p>
+            </ContentBox>
+
+
+            <p>
+                任意個の積の定理は、選択公理と深く結びついています。この点に触れておきます。
+            </p>
             <ContentBox type="remark" title="選択公理との関わり">
                 <p>
                     チコノフの定理 (Tychonoff's Theorem) は、驚くべきことに<strong>選択公理 (Axiom of Choice)</strong> と同値であることが知られています。
@@ -105,6 +104,7 @@ export default function QuotientExamplesAndTychonoff() {
                     <li>商空間を用いることで、線分や正方形から円・トーラスなどの「閉じた」空間を構成できる。</li>
                     <li><strong>チコノフの定理</strong>は、積空間のコンパクト性を保証するトポロジーの金字塔である。</li>
                     <li>複雑な空間を「組み立てる」ための理論（部分・積・商）を使いこなすことが、位相空間論を理解する鍵となる。</li>
+                    <li>商写像による同定を用いると、<InlineMath math="[0, 1]/\sim" /> が円周と、正方形の貼り合わせがトーラスと同相であることが示される。</li>
                 </ul>
             </ContentBox>
         </section>

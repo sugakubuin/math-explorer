@@ -41,10 +41,30 @@ export default function DensitySeparability() {
                 </ul>
             </ContentBox>
 
-            <p className="mt-4">
-                「稠密である」ことの同値な言い換えとして、「どんなに小さな（空でない）開集合をとってきても、必ず <InlineMath math="A" /> の点とぶつかる」というものがあります。
-                これは直感的に「<InlineMath math="A" /> を避けて開集合を作ることができない」という稠密性の本質を表しています。
+
+            <p>
+                稠密性を、開集合を用いた条件で言い換えられます。
             </p>
+            <ContentBox type="proposition" title="Proposition 2.3-1 (稠密性の同値条件)">
+                <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> について、<InlineMath math="A" /> が <InlineMath math="X" /> で稠密であることは、<InlineMath math="X" /> の空でないすべての開集合 <InlineMath math="U" /> について <InlineMath math="U \cap A \neq \emptyset" /> であることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="A" /> が稠密、すなわち <InlineMath math="\overline{A} = X" /> とする。空でない開集合 <InlineMath math="U" /> から点 <InlineMath math="x \in U" /> をとると、<InlineMath math="x \in \overline{A}" /> であり、Proposition 2.2-2 (1) より <InlineMath math="x" /> を含む開集合 <InlineMath math="U" /> は <InlineMath math="A" /> と交わる。</p>
+                <p className="mt-2">逆に、空でないすべての開集合が <InlineMath math="A" /> と交わるとする。任意の <InlineMath math="x \in X" /> と <InlineMath math="x" /> を含む任意の開集合 <InlineMath math="U" /> について、<InlineMath math="U \neq \emptyset" /> であるから <InlineMath math="U \cap A \neq \emptyset" /> である。Proposition 2.2-2 (1) より <InlineMath math="x \in \overline{A}" /> となり、<InlineMath math="\overline{A} = X" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                この条件を使って、稠密かどうかを確認し、稠密でない反例も見ておきます。
+            </p>
+            <ContentBox type="example" title="Example 2.3-2 (稠密性の確認と反例)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相で、<InlineMath math="\mathbb{R} \setminus \mathbb{Q}" />（無理数全体）は稠密である。実際、空でない開集合は開区間を含み、開区間は無理数を含むので、空でない任意の開集合が <InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> と交わる。</p>
+                <p className="mt-2">一方、整数全体 <InlineMath math="\mathbb{Z}" /> は稠密でない。開集合 <InlineMath math="(0.2, 0.8)" /> は空でないが <InlineMath math="\mathbb{Z}" /> と交わらない。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -61,7 +81,7 @@ export default function DensitySeparability() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.3-1 (有理数と実数)">
+            <ContentBox type="example" title="Example 2.3-3 (有理数と実数)">
                 <p>
                     実数全体の集合 <InlineMath math="\mathbb{R}" /> において、有理数全体の集合 <InlineMath math="\mathbb{Q}" /> は可算な稠密部分集合である。
                 </p>
@@ -74,8 +94,17 @@ export default function DensitySeparability() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.3-4 (可分でない空間の検証)">
+                <p>非可算集合 <InlineMath math="X" /> に離散位相を入れる。部分集合 <InlineMath math="D \subset X" /> について、<InlineMath math="X \setminus D" /> が空でなければ、その元 <InlineMath math="x" /> に対して <InlineMath math="\{x\}" /> は開集合で <InlineMath math="D" /> と交わらない。したがって <InlineMath math="D" /> が稠密であるためには <InlineMath math="D = X" /> でなければならない。<InlineMath math="X" /> は非可算であるから、可算な稠密部分集合は存在せず、<InlineMath math="X" /> は可分でない。</p>
+                <p className="mt-2">一方、有限集合は有限集合自身が可算な稠密部分集合であるから、任意の位相について可分である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p>
+                可分でない空間が存在することを、例で確かめます。
+            </p>
             <ContentBox type="remark" title="可分でない空間の例">
                 <p>
                     すべての空間が可分というわけではありません。例えば、非可算集合に離散位相（すべての 1 点集合を開集合とする）を入れた空間を考えます。

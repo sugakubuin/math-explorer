@@ -6,209 +6,118 @@ export default function Exercises2_4_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        集合 <InlineMath math="A" /> 上の関係 <InlineMath math="R" /> が、次の4つの性質を持つための定義をそれぞれ記せ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li>反射律 (Reflexivity)</li>
-                        <li>対称律 (Symmetry)</li>
-                        <li>推移律 (Transitivity)</li>
-                        <li>反対称律 (Antisymmetry)</li>
-                    </ol>
+                    <p>集合 <InlineMath math="A" /> 上の関係について、反射律、対称律、推移律の定義を述べよ。また、整数全体 <InlineMath math="\mathbb{Z}" /> 上の関係 <InlineMath math="a \leq b" /> がそれぞれをみたすかどうかを答えよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4">
-                            <li><b>反射律</b>：すべての <InlineMath math="a \in A" /> に対して <InlineMath math="a R a" /> が成り立つ。</li>
-                            <li><b>対称律</b>：任意の <InlineMath math="a, b \in A" /> に対して <InlineMath math="a R b \implies b R a" /> が成り立つ。</li>
-                            <li><b>推移律</b>：任意の <InlineMath math="a, b, c \in A" /> に対して <InlineMath math="a R b" /> かつ <InlineMath math="b R c \implies a R c" /> が成り立つ。</li>
-                            <li><b>反対称律</b>：任意の <InlineMath math="a, b \in A" /> に対して <InlineMath math="a R b" /> かつ <InlineMath math="b R a \implies a = b" /> が成り立つ。</li>
-                        </ol>
+                        <p>すべての <InlineMath math="a" /> で <InlineMath math="aRa" /> のとき反射律、<InlineMath math="aRb" /> ならば <InlineMath math="bRa" /> のとき対称律、<InlineMath math="aRb" /> かつ <InlineMath math="bRc" /> ならば <InlineMath math="aRc" /> のとき推移律をみたすという（Definition 3.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="\leq" /> は反射律（<InlineMath math="a \leq a" />）と推移律をみたす。<InlineMath math="1 \leq 2" /> だが <InlineMath math="2 \leq 1" /> でないので、対称律はみたさない（Example 3.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        関係が<b>同値関係 (Equivalence Relation)</b>であるために必要な3つの性質を挙げよ。
-                    </p>
+                    <p>同値関係の定義を述べよ。また、<InlineMath math="\mathbb{Z}" /> 上の関係「<InlineMath math="a \equiv b \pmod 3" />（<InlineMath math="a - b" /> が <InlineMath math="3" /> の倍数）」による同値類と商集合を書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            以下の3つの性質をすべて満たすとき、同値関係と呼ばれる：
-                        </p>
-                        <ul className="list-decimal list-inside ml-4 mt-2 space-y-2">
-                            <li><b>反射律</b></li>
-                            <li><b>対称律</b></li>
-                            <li><b>推移律</b></li>
-                        </ul>
+                        <p>反射律、対称律、推移律をみたす関係を同値関係という（Definition 3.2-1）。</p>
+                        <p className="mt-2">同値類は 3 つである（Definition 3.3-1）。</p>
+                        <BlockMath math="[0] = \{\ldots, -3, 0, 3, 6, \ldots\}, \quad [1] = \{\ldots, -2, 1, 4, 7, \ldots\}, \quad [2] = \{\ldots, -1, 2, 5, 8, \ldots\}" />
+                        <p className="mt-2">商集合は <InlineMath math="\mathbb{Z}/{\equiv} = \{[0], [1], [2]\}" /> である（Definition 3.3-2、Example 3.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        集合 <InlineMath math="A" /> 上の同値関係 <InlineMath math="\sim" /> について、元 <InlineMath math="a \in A" /> の<b>同値類 (Equivalence Class)</b> <InlineMath math="[a]" /> の定義を記せ。
-                    </p>
+                    <p>集合の同値関係と分割の対応を述べよ。また、<InlineMath math="A = \{1, 2, 3, 4\}" /> の分割 <InlineMath math="\{\{1, 2\}, \{3\}, \{4\}\}" /> に対応する同値関係を、順序対の集合として書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="a" /> と関係を持つ <InlineMath math="A" /> の元全体の集合として定義される：
-                        </p>
-                        <BlockMath math="[a] = \{ x \in A \mid x \sim a \}" />
+                        <p>集合 <InlineMath math="A" /> 上の同値関係と <InlineMath math="A" /> の分割は一対一に対応する。同値関係からは同値類全体が分割を与え、分割からは「同じブロックに属する」という関係が同値関係を与える（Theorem 3.3-1）。</p>
+                        <p className="mt-2">対応する関係は、同じブロックの元どうしの順序対全体である。</p>
+                        <BlockMath math="\{(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)\}" />
+                        <p className="mt-2">である（Example 3.3-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        整数全体の集合 <InlineMath math="\mathbb{Z}" /> 上の次の関係が、どの性質（反射・対称・推移・反対称）を持つか答えよ。
-                    </p>
-                    <ol className="list-decimal list-inside mt-2 space-y-2">
-                        <li>不等号 <InlineMath math="<" /></li>
-                        <li>絶対値が等しい関係 <InlineMath math="R = \{ (a, b) \in \mathbb{Z} \times \mathbb{Z} \mid |a| = |b| \}" /></li>
-                    </ol>
+                    <p><InlineMath math="\mathbb{R}" /> 上の次の関係について、反射律、対称律、推移律をみたすかを判定し、同値関係かどうかを答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="x \sim y \iff x - y \in \mathbb{Z}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="x \sim y \iff |x - y| \leq 1" /></p>
+                    <p className="mt-2">(3) <InlineMath math="x \sim y \iff xy > 0" /></p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4">
-                            <li>
-                                <b>推移律のみ</b>。
-                                <InlineMath math="a < a" /> は成り立たない（反射でない）。また、<InlineMath math="a < b \implies b < a" /> は成り立たない（対称でない）。さらに、<InlineMath math="a < b" /> かつ <InlineMath math="b < a" /> となることはない（前提が偽となり反対称律は形式的に真とも取れるが、一般には順序関係の反対称性は <InlineMath math="\leq" /> について議論される）。本設問の意図としては<b>推移律</b>である。
-                            </li>
-                            <li>
-                                <b>反射律・対称律・推移律</b>。
-                                同値関係である。<InlineMath math="a = b" /> かつ <InlineMath math="b = a \implies a = b" /> は成り立つが、<InlineMath math="1 R (-1)" /> かつ <InlineMath math="(-1) R 1" /> だが <InlineMath math="1 \neq -1" /> であるため、反対称律は満たさない。
-                            </li>
-                        </ol>
+                        <p>(1) <InlineMath math="x - x = 0 \in \mathbb{Z}" />、<InlineMath math="x - y \in \mathbb{Z}" /> ならば <InlineMath math="y - x \in \mathbb{Z}" />、<InlineMath math="x - y, y - z \in \mathbb{Z}" /> ならば和 <InlineMath math="x - z \in \mathbb{Z}" /> である。同値関係である（Example 3.2-1）。</p>
+                        <p className="mt-4">(2) 反射律と対称律はみたす。<InlineMath math="0 \sim 1" />、<InlineMath math="1 \sim 2" /> だが <InlineMath math="|0 - 2| = 2 > 1" /> なので、推移律をみたさない。同値関係でない（Example 3.2-2）。</p>
+                        <p className="mt-4">(3) 対称律はみたす。<InlineMath math="xy > 0" /> かつ <InlineMath math="yz > 0" /> ならば <InlineMath math="x, y, z" /> は同符号で <InlineMath math="xz > 0" /> なので、推移律もみたす。<InlineMath math="0 \cdot 0 = 0" /> なので反射律をみたさず、同値関係でない。<InlineMath math="\mathbb{R} \setminus \{0\}" /> に制限すれば同値関係になる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        <InlineMath math="n = 5" /> としたとき、整数の合同関係 <InlineMath math="a \equiv b \pmod{5}" /> による商集合 <InlineMath math="\mathbb{Z} / \equiv" /> を外延的記法で表せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> 上の関係を <InlineMath math="(x, y) \sim (x', y') \iff x^2 + y^2 = x'^2 + y'^2" /> で定める。これが同値関係であることを示し、同値類と商集合を説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            5で割った余りによって整数を分類すると、余りは 0, 1, 2, 3, 4 のいずれかになる。
-                            したがって、商集合は以下の5つの同値類からなる集合である：
-                        </p>
-                        <BlockMath math="\mathbb{Z}/{\equiv} = \{ [0], [1], [2], [3], [4] \}" />
+                        <p><InlineMath math="\phi(x, y) = x^2 + y^2" /> とおくと、<InlineMath math="p \sim q" /> は <InlineMath math="\phi(p) = \phi(q)" /> と同値である。等号は反射律、対称律、推移律をみたすので、<InlineMath math="\sim" /> は同値関係である（Definition 3.2-1）。</p>
+                        <p className="mt-2">点 <InlineMath math="(a, b)" /> の同値類は、<InlineMath math="r = \sqrt{a^2 + b^2}" /> として、原点中心で半径 <InlineMath math="r" /> の円である。<InlineMath math="r = 0" /> のときは原点 1 点からなる。<InlineMath math="r \geq 0" /> に半径 <InlineMath math="r" /> の同値類を対応させると、商集合 <InlineMath math="\mathbb{R}^2/{\sim}" /> と <InlineMath math="[0, \infty)" /> の間の全単射が得られる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        集合 <InlineMath math="A = \{ a, b, c \}" /> 上の2項関係 <InlineMath math="R = \{ (a, a), (b, b), (c, c), (a, b), (b, a) \}" /> が同値関係であることを確認せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}" /> 上の同値関係「<InlineMath math="a - b" /> が偶数」を考え、<InlineMath math="\pi: \mathbb{Z} \to \mathbb{Z}/{\sim}" /> を自然な射影とする。</p>
+                    <p className="mt-2">(1) <InlineMath math="f(n) = (-1)^n" /> はこの同値関係と両立することを示し、<InlineMath math="f = \bar{f} \circ \pi" /> となる <InlineMath math="\bar{f}" /> を書け。</p>
+                    <p className="mt-2">(2) <InlineMath math="g(n) = n" /> は両立しないことを示せ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-3">
-                            <li><b>反射律</b>：<InlineMath math="(a, a), (b, b), (c, c) \in R" /> より。</li>
-                            <li><b>対称律</b>：<InlineMath math="(a, b) \in R \iff (b, a) \in R" /> より。</li>
-                            <li><b>推移律</b>：<InlineMath math="(a, b) \in R" /> かつ <InlineMath math="(b, a) \in R \implies (a, a) \in R" /> 、および <InlineMath math="(b, a) \in R" /> かつ <InlineMath math="(a, b) \in R \implies (b, b) \in R" /> 等がすべて成立することを直接確認できる。</li>
-                        </ul>
-                        <p className="mt-4">
-                            3つの性質を満たすため、これは同値関係である。
-                        </p>
+                        <p>(1) <InlineMath math="a - b" /> が偶数ならば <InlineMath math="a" /> と <InlineMath math="b" /> の偶奇は同じなので、<InlineMath math="(-1)^a = (-1)^b" /> である。Theorem 3.4-1 より、<InlineMath math="\bar{f}([0]) = 1" />、<InlineMath math="\bar{f}([1]) = -1" /> で定まる <InlineMath math="\bar{f}" /> がただ一つ存在し、<InlineMath math="f = \bar{f} \circ \pi" /> である（Definition 3.4-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="0 \sim 2" /> だが <InlineMath math="g(0) = 0 \neq 2 = g(2)" /> なので両立しない。このとき <InlineMath math="\bar{g}([0])" /> を <InlineMath math="0" /> と <InlineMath math="2" /> のどちらにするか決まらず、<InlineMath math="\bar{g}" /> は定義できない（Example 3.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        集合 <InlineMath math="A" /> において、同値関係 <InlineMath math="\sim" /> による商写像を <InlineMath math="\pi \colon A \to A/\sim, \ a \mapsto [a]" /> とする。<br />
-                        <InlineMath math="\pi" /> が必ず全射であることを示せ。
-                    </p>
+                    <p><InlineMath math="f: \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> の標準分解を具体的に書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            商集合 <InlineMath math="A/\sim" /> の任意の元を <InlineMath math="X" /> とすると、商集合の定義により、ある <InlineMath math="a \in A" /> が存在して <InlineMath math="X = [a]" /> と表される。
-                        </p>
-                        <p className="mt-4">
-                            商写像の定義 <InlineMath math="\pi(a) = [a]" /> より、<InlineMath math="\pi(a) = X" /> である。
-                            したがって、商集合の任意の元に対して対応する定義域の元が存在するため、<InlineMath math="\pi" /> は全射である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="x \sim x' \iff x^2 = x'^2 \iff x' = \pm x" /> である。同値類は <InlineMath math="\{x, -x\}" /> であり、<InlineMath math="x = 0" /> のときは <InlineMath math="\{0\}" /> である。</p>
+                        <p className="mt-2">Theorem 3.4-2 より、<InlineMath math="f" /> は次の合成に分解される。</p>
+                        <BlockMath math="\mathbb{R} \xrightarrow{\pi} \mathbb{R}/{\sim} \xrightarrow{\bar{f}} f(\mathbb{R}) = [0, \infty) \xrightarrow{\iota} \mathbb{R}" />
+                        <p className="mt-2">ここで <InlineMath math="\pi(x) = \{x, -x\}" /> は全射、<InlineMath math="\bar{f}(\{x, -x\}) = x^2" /> は全単射、<InlineMath math="\iota" /> は包含写像で単射である（Example 3.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        同値類について、次の命題（ Proposition 3.3-1 ）を証明せよ。<br />
-                        「 <InlineMath math="[a] = [b] \iff a \sim b" /> 」
-                    </p>
+                    <p><InlineMath math="R" />、<InlineMath math="S" /> を集合 <InlineMath math="A" /> 上の同値関係とする。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="R \cap S" /> は <InlineMath math="A" /> 上の同値関係である。</p>
+                    <p className="mt-2">(2) <InlineMath math="R \cup S" /> は同値関係とは限らない。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b>(<InlineMath math="\implies" />) の証明：</b><br />
-                            <InlineMath math="[a] = [b]" /> と仮定する。反射律より <InlineMath math="a \in [a]" /> であるから、<InlineMath math="a \in [b]" /> である。<br />
-                            同値類の定義より <InlineMath math="a \sim b" /> が成り立つ。
-                        </p>
-                        <p className="mt-4">
-                            <b>(<InlineMath math="\impliedby" />) の証明：</b><br />
-                            <InlineMath math="a \sim b" /> と仮定する。集合の一致を示すために両方向の包含関係を示す。
-                        </p>
-                        <ul className="list-disc list-inside ml-4 space-y-2">
-                            <li>
-                                <InlineMath math="x \in [a]" /> とすると、<InlineMath math="x \sim a" />。仮定 <InlineMath math="a \sim b" /> との推移律により <InlineMath math="x \sim b" />、よって <InlineMath math="x \in [b]" />。
-                            </li>
-                            <li>
-                                <InlineMath math="x \in [b]" /> とすると、<InlineMath math="x \sim b" />。仮定 <InlineMath math="a \sim b" /> から対称律より <InlineMath math="b \sim a" /> なので、推移律により <InlineMath math="x \sim a" />、よって <InlineMath math="x \in [a]" />。
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            以上より <InlineMath math="[a] = [b]" /> である。
-                        </p>
+                        <p>関係を <InlineMath math="A \times A" /> の部分集合とみなす（Definition 3.1-1）。</p>
+                        <p className="mt-4">(1) 任意の <InlineMath math="a" /> について <InlineMath math="(a, a) \in R" /> かつ <InlineMath math="(a, a) \in S" /> なので、反射律をみたす。<InlineMath math="(a, b) \in R \cap S" /> ならば、<InlineMath math="R" />、<InlineMath math="S" /> の対称律より <InlineMath math="(b, a) \in R \cap S" /> である。<InlineMath math="(a, b), (b, c) \in R \cap S" /> ならば、<InlineMath math="R" />、<InlineMath math="S" /> の推移律より <InlineMath math="(a, c) \in R \cap S" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="A = \mathbb{Z}" /> とし、<InlineMath math="R" /> を「差が <InlineMath math="2" /> の倍数」、<InlineMath math="S" /> を「差が <InlineMath math="3" /> の倍数」とする。<InlineMath math="(0, 2) \in R" />、<InlineMath math="(2, 5) \in S" /> なので、両方とも <InlineMath math="R \cup S" /> に属する。しかし <InlineMath math="5 - 0 = 5" /> は <InlineMath math="2" /> の倍数でも <InlineMath math="3" /> の倍数でもないので <InlineMath math="(0, 5) \notin R \cup S" /> であり、推移律をみたさない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        集合 <InlineMath math="A" /> の分割 <InlineMath math="\mathcal{P}" /> （互いに素な空ではない部分集合の集まりで、和集合が <InlineMath math="A" /> に一致するもの）が与えられたとき、関係 <InlineMath math="R" /> を次のように定める：
-                        <BlockMath math="x R y \iff \text{ある } X \in \mathcal{P} \text{ が存在して } (x \in X \text{ かつ } y \in X)" />
-                        このとき、<InlineMath math="R" /> は <InlineMath math="A" /> 上の同値関係になることを証明せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{N} \times \mathbb{N}" /> 上の関係を <InlineMath math="(a, b) \sim (c, d) \iff a + d = b + c" /> で定める。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\sim" /> は同値関係である。</p>
+                    <p className="mt-2">(2) <InlineMath math="\Phi([(a, b)]) = a - b" /> は商集合から <InlineMath math="\mathbb{Z}" /> への写像として定義でき、全単射である。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4">
-                            <li>
-                                <b>反射律</b>：分割は <InlineMath math="A" /> を覆うため、任意の <InlineMath math="a \in A" /> は必ずいずれかの <InlineMath math="X \in \mathcal{P}" /> に属する。よって <InlineMath math="a \in X, a \in X" /> より <InlineMath math="a R a" />。
-                            </li>
-                            <li>
-                                <b>対称律</b>：<InlineMath math="x R y" /> ならば、同一の <InlineMath math="X" /> に属しているため <InlineMath math="y R x" /> も明らかに成り立つ。
-                            </li>
-                            <li>
-                                <b>推移律</b>：<InlineMath math="x R y" /> かつ <InlineMath math="y R z" /> とする。<InlineMath math="x, y \in X" /> および <InlineMath math="y, z \in Y" /> となる <InlineMath math="X, Y \in \mathcal{P}" /> が存在する。
-                                分割の定義より、<InlineMath math="y \in X \cap Y" /> であれば <InlineMath math="X = Y" /> でなければならない。よって <InlineMath math="x, z \in X" /> となり、<InlineMath math="x R z" />。
-                            </li>
-                        </ol>
-                        <p className="mt-4">
-                            3条件を満たすため、<InlineMath math="R" /> は同値関係である。
-                        </p>
+                        <p>(1) 反射律：<InlineMath math="a + b = b + a" /> である。対称律：<InlineMath math="a + d = b + c" /> ならば <InlineMath math="c + b = d + a" /> である。推移律：<InlineMath math="a + d = b + c" /> かつ <InlineMath math="c + f = d + e" /> とすると、辺々加えて <InlineMath math="a + d + c + f = b + c + d + e" /> であり、<InlineMath math="c + d" /> を消去して <InlineMath math="a + f = b + e" />、すなわち <InlineMath math="(a, b) \sim (e, f)" /> である。</p>
+                        <p className="mt-4">(2) 定義できること：<InlineMath math="(a, b) \sim (c, d)" /> ならば <InlineMath math="a - b = c - d" /> なので、値は代表元によらない（Theorem 3.4-1）。</p>
+                        <p className="mt-2">単射：<InlineMath math="a - b = c - d" /> ならば <InlineMath math="a + d = b + c" /> なので、<InlineMath math="[(a, b)] = [(c, d)]" /> である（Proposition 3.3-1）。</p>
+                        <p className="mt-2">全射：<InlineMath math="n \geq 0" /> ならば <InlineMath math="\Phi([(n + 1, 1)]) = n" />、<InlineMath math="n < 0" /> ならば <InlineMath math="\Phi([(1, 1 - n)]) = n" /> である。</p>
+                        <p className="mt-2">これは自然数から整数を構成する方法である（§3.3 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        <b>商写像の普遍性 (Theorem 3.4-1)</b>について、次の問いに答えよ。<br />
-                        写像 <InlineMath math="f \colon A \to B" /> について、<InlineMath math="x \sim y \iff f(x) = f(y)" /> という同値関係を考える（このとき <InlineMath math="\sim" /> を <InlineMath math="f" /> によって誘導される同値関係という）。<br />
-                        このとき、商写像 <InlineMath math="\pi \colon A \to A/\sim" /> に対して、次の図式を可換にする<b>単射</b> <InlineMath math="\bar{f} \colon A/\sim \to B" /> が一意に存在することを示せ。
-                        <BlockMath math="f = \bar{f} \circ \pi" />
-                    </p>
+                    <p>集合 <InlineMath math="A" /> 上の関係 <InlineMath math="R" /> が対称律と推移律をみたし、さらに任意の <InlineMath math="a \in A" /> に対して <InlineMath math="aRb" /> となる <InlineMath math="b \in A" /> が存在するとする。<InlineMath math="R" /> は反射律もみたすことを示せ。また、最後の条件を外すと反射律が成り立たない例を挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b>1. <InlineMath math="\bar{f}" /> の構成とウェル定義性：</b><br />
-                            <InlineMath math="\bar{f}([a]) = f(a)" /> と定義する。同値関係の定義より、<InlineMath math="[a] = [a'] \iff a \sim a' \iff f(a) = f(a')" /> であるため、代表元の選び方によらず値が定まり、この定義はウェル定義である。
-                        </p>
-                        <p className="mt-2">
-                            <b>2. 可換性：</b><br />
-                            定義より <InlineMath math="(\bar{f} \circ \pi)(a) = \bar{f}([a]) = f(a)" /> となり、<InlineMath math="f = \bar{f} \circ \pi" /> を満たす。
-                        </p>
-                        <p className="mt-2">
-                            <b>3. 単射性：</b><br />
-                            <InlineMath math="\bar{f}([a]) = \bar{f}([a'])" /> とすると、<InlineMath math="f(a) = f(a')" />。これは同値関係の定義より <InlineMath math="a \sim a'" /> すなわち <InlineMath math="[a] = [a']" /> を意味する。よって単射である。
-                        </p>
-                        <p className="mt-2">
-                            <b>4. 一意性：</b><br />
-                            もし <InlineMath math="f = h \circ \pi" /> を満たす別の <InlineMath math="h" /> があれば、<InlineMath math="h([a]) = h(\pi(a)) = f(a)" /> となり、構成した <InlineMath math="\bar{f}" /> と一致する。
-                        </p>
+                        <p><InlineMath math="a \in A" /> を任意にとり、<InlineMath math="aRb" /> となる <InlineMath math="b" /> をとる。対称律より <InlineMath math="bRa" /> である。<InlineMath math="aRb" /> と <InlineMath math="bRa" /> に推移律を適用して <InlineMath math="aRa" /> を得る。よって反射律をみたす（Definition 3.1-2）。</p>
+                        <p className="mt-2">例：<InlineMath math="A = \{1, 2\}" />、<InlineMath math="R = \{(1, 1)\}" /> とする。対称律と推移律はみたすが、<InlineMath math="(2, 2) \notin R" /> なので反射律をみたさない。<InlineMath math="2" /> と関係する元が存在しないので、上の議論が使えない（Example 3.1-4）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

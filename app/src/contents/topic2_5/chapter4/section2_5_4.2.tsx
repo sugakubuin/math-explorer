@@ -31,13 +31,33 @@ export default function HomeomorphismExamples() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.2-2 (円と楕円)">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> 内の単位円 <InlineMath math="S^1 = \{ (x, y) \mid x^2 + y^2 = 1 \}" /> と、
-                    楕円 <InlineMath math="E = \{ (x, y) \mid \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \}" /> は同相である。
-                </p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    写像 <InlineMath math="h(x, y) = (ax, by)" /> によって一方を他方へ連続的に引き伸ばせる。
-                </p>
+                <p><InlineMath math="\mathbb{R}^2" /> 内の単位円 <InlineMath math="S^1 = \{ (x, y) \mid x^2 + y^2 = 1 \}" /> と、楕円 <InlineMath math="E = \{ (x, y) \mid x^2/a^2 + y^2/b^2 = 1 \}" />（<InlineMath math="a, b > 0" />）は同相である。<InlineMath math="h: \mathbb{R}^2 \to \mathbb{R}^2" />、<InlineMath math="h(x, y) = (ax, by)" /> は連続であり、<InlineMath math="(x, y) \in S^1" /> のとき <InlineMath math="(ax)^2/a^2 + (by)^2/b^2 = x^2 + y^2 = 1" /> であるから、<InlineMath math="h" /> の <InlineMath math="S^1" /> への制限は <InlineMath math="S^1" /> から <InlineMath math="E" /> への写像を与える。逆写像 <InlineMath math="(u, v) \mapsto (u/a, v/b)" /> も <InlineMath math="\mathbb{R}^2" /> 上連続であるから、その <InlineMath math="E" /> への制限も連続である（Proposition 3.3-2）。したがって <InlineMath math="S^1 \cong E" /> である。</p>
+            </ContentBox>
+
+            <p>
+                開区間の例を一般化すると、すべての有界な開区間と実数直線が互いに同相であることがわかります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-1 (開区間の同相類)">
+                <p>(1) 実数 <InlineMath math="a < b" /> に対して、<InlineMath math="(a, b) \cong (0, 1)" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="(0, 1) \cong \mathbb{R}" /> である。したがって、任意の開区間 <InlineMath math="(a, b)" /> は <InlineMath math="\mathbb{R}" /> と同相である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="f: (a, b) \to (0, 1)" />、<InlineMath math="f(x) = (x - a)/(b - a)" /> は全単射であり、逆写像 <InlineMath math="f^{-1}(y) = a + (b - a) y" /> とともに連続である。</p>
+                <p className="mt-2">(2) <InlineMath math="g: (0, 1) \to \mathbb{R}" />、<InlineMath math="g(x) = \tan(\pi(x - 1/2))" /> は、狭義単調増加な連続関数であり、<InlineMath math="x \to 0+" /> のとき <InlineMath math="-\infty" /> に、<InlineMath math="x \to 1-" /> のとき <InlineMath math="+\infty" /> に発散するから、中間値の定理により <InlineMath math="(0, 1)" /> から <InlineMath math="\mathbb{R}" /> への全単射である。逆写像 <InlineMath math="g^{-1}(y) = 1/2 + \arctan(y)/\pi" /> は連続である。</p>
+                <p className="mt-2">以上と Proposition 4.1-1 (3) より、<InlineMath math="(a, b) \cong (0, 1) \cong \mathbb{R}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                同相な空間の例を、さらに見てみましょう。
+            </p>
+            <ContentBox type="example" title="Example 4.2-3 (開半直線と実数直線)">
+                <p>開半直線 <InlineMath math="(0, \infty)" /> も <InlineMath math="\mathbb{R}" /> と同相である。<InlineMath math="\exp: \mathbb{R} \to (0, \infty)" /> は連続な全単射であり、逆写像 <InlineMath math="\ln: (0, \infty) \to \mathbb{R}" /> も連続である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -48,17 +68,20 @@ export default function HomeomorphismExamples() {
                 逆に、どのように変形しても重ならない空間が存在します。これらを区別するには、後の節で学ぶ「位相的不変量」が必要になります。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-3 (開区間と閉区間)">
-                <p>
-                    開区間 <InlineMath math="(0, 1)" /> と閉区間 <InlineMath math="[0, 1]" /> は同相ではない。
-                </p>
-                <p className="mt-2">
-                    直感的には、閉区間には「端点」があり、開区間にはないという違いがあります。
-                    厳密な証明には、第7章で学ぶ<strong>コンパクト性</strong>を利用します。
-                    <InlineMath math="[0, 1]" /> はコンパクトですが、<InlineMath math="(0, 1)" /> はコンパクトではありません。
-                    同相写像はコンパクト性を保存するため、これらは同相になり得ません。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.2-2 (開区間と閉区間は同相でない)">
+                <p>開区間 <InlineMath math="(0, 1)" /> と閉区間 <InlineMath math="[0, 1]" /> は同相でない。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>同相写像 <InlineMath math="h: [0, 1] \to (0, 1)" /> が存在したと仮定する。<InlineMath math="h" /> は <InlineMath math="[0, 1]" /> 上の実数値連続関数であるから、最大値の定理により、ある <InlineMath math="t_0 \in [0, 1]" /> で最大値 <InlineMath math="M = h(t_0)" /> をとる。<InlineMath math="M \in (0, 1)" /> であるから、<InlineMath math="M < c < 1" /> をみたす <InlineMath math="c" /> がある。<InlineMath math="h" /> は全射であるから <InlineMath math="h(t) = c" /> となる <InlineMath math="t \in [0, 1]" /> が存在するが、これは <InlineMath math="M" /> が最大値であることに反する。よって <InlineMath math="(0, 1)" /> と <InlineMath math="[0, 1]" /> は同相でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この証明は、<InlineMath math="[0, 1]" /> 上の連続関数が最大値をとるという性質（有界閉区間のコンパクト性）を使っています。コンパクト性は同相で保たれる性質であり、第7章で一般の位相空間について扱います。
+            </p>
 
             <ContentBox type="example" title="Example 4.2-4 (円と直線)">
                 <p>
@@ -72,6 +95,10 @@ export default function HomeomorphismExamples() {
                 </p>
             </ContentBox>
 
+
+            <p>
+                同相という考え方が、図形のどのような性質を捨てているかを整理します。
+            </p>
             <ContentBox type="remark" title="トポロジーの柔軟な視点">
                 <p>
                     よく「トポロジーではドーナツとコーヒーカップを区別しない」と言われます。
@@ -86,6 +113,8 @@ export default function HomeomorphismExamples() {
                     <li>開区間と実数直線のように、有界性が異なっても同相であり得る。</li>
                     <li>同相であることを示すには、具体的な同相写像（関数の式など）を1つ提示すればよい。</li>
                     <li>同相でないことを示すには、コンパクト性や連結性といった「トポロジーの性質」の違いを指摘する必要がある。</li>
+                    <li>すべての開区間 <InlineMath math="(a, b)" /> は <InlineMath math="(0, 1)" /> や <InlineMath math="\mathbb{R}" /> と同相である。</li>
+                    <li>開区間 <InlineMath math="(0, 1)" /> と閉区間 <InlineMath math="[0, 1]" /> は同相でない。</li>
                 </ul>
             </ContentBox>
         </section>

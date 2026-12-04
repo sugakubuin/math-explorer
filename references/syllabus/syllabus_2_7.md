@@ -10,56 +10,91 @@
 ### §1.1 整除の定義と基本性質
 **内容:** 整除の定義とその推移性や線形性などの基本性質
 
-- **1. 整数の整除**
-  - Definition 1.1-1（整除：整数 $a, b$ に対し、ある整数 $k$ が存在して $b = ka$ が成り立つとき $a$ は $b$ を割り切るといい $a \mid b$ と書く；このとき $a$ を $b$ の約数という）
-  - Remark（$a \mid 0$ はすべての整数 $a \neq 0$ に対して成立する。また $1 \mid b$ もすべての整数 $b$ について成立する）
+- **1. 整除の定義**
+  - Definition 1.1-1 (整除：整数 $b = ka$ となる整数 $k$ があるとき $a$ は $b$ を割り切る（divide）といい $a \mid b$ と書く；約数（divisor、因数）と倍数（multiple）、割り切らないときの記号 $a \nmid b$)
+  - Example 1.1-1 ($3 \mid 12$、$-4 \mid 12$、$5 \nmid 12$ の確認；任意の $a$ について $a \mid 0$、$0 \mid b$ となるのは $b = 0$ のときだけであることの確認)
 
-- **2. 整除の基本性質**
-  - Proposition 1.1-1（整除の推移性：$a \mid b$ かつ $b \mid c$ ならば $a \mid c$）
-  - Proposition 1.1-2（整除の線形性：$a \mid b$ かつ $a \mid c$ ならば、任意の整数 $m, n$ に対して $a \mid (mb + nc)$）
-  - Example 1.1-1（$6 \mid 24$ かつ $24 \mid 120$ ならば $6 \mid 120$ の確認；$6 \mid 18$ かつ $6 \mid 42$ ならば $6 \mid (3 \cdot 18 - 42) = 12$ の確認）
+- **2. 推移性と線形性**
+  - Proposition 1.1-1 (整除の推移性：$a \mid b$ かつ $b \mid c$ ならば $a \mid c$)
+  - Proof ($b = ka$、$c = lb$ を代入して $c = (lk)a$ と書く)
+  - Example 1.1-2 ($6 \mid 24$ と $24 \mid 120$ から $6 \mid 120$ を導き、$120 = 20 \times 6$ で確かめる)
+  - Proposition 1.1-2 (整除の線形性：$a \mid b$ かつ $a \mid c$ ならば、任意の整数 $m, n$ について $a \mid (mb + nc)$)
+  - Proof ($b = ka$、$c = la$ から $mb + nc = (mk + nl)a$ と変形する)
+  - Example 1.1-3 ($6 \mid 18$、$6 \mid 42$ から $6 \mid (3 \cdot 18 - 42) = 12$ の確認；$d$ が $n$ と $n + 1$ を割り切るなら $d \mid 1$ となり、連続する2整数の公約数は $\pm 1$ だけであることの導出)
 
 - **3. 整除と大小関係**
-  - Proposition 1.1-3（$a \mid b$ かつ $b \mid a$ かつ $a, b > 0$ ならば $a = b$）
-  - Remark（負の整数も含めると $a \mid b$ かつ $b \mid a$ ならば $b = \pm a$；これは整数の整除関係が反対称律を「符号を除いて」満たすことを示す）
+  - Proposition 1.1-3 ($a \mid b$ かつ $b \neq 0$ ならば $|a| \leq |b|$)
+  - Proof ($b = ka$ で $b \neq 0$ なので $k \neq 0$、したがって $|k| \geq 1$ を使う)
+  - Proposition 1.1-4 ($a \mid b$ かつ $b \mid a$ ならば $b = \pm a$)
+  - Proof ($a = 0$ の場合と $a \neq 0$ の場合に分け、後者は Proposition 1.1-3 を両方向に使う)
+  - Example 1.1-4 ($12$ の正の約数が $1, 2, 3, 4, 6, 12$ の6個に限られることの確認；$b = 0$ を除く仮定が必要な例として $5 \mid 0$ だが $|5| > 0$)
+  - Remark (整除関係は正の整数の上では順序（反射律・反対称律・推移律）になり、2-4 素朴集合論で学ぶ半順序の典型例であること)
 
 ### §1.2 最大公約数の定義と性質
 **内容:** 最大公約数の定義と最小公倍数との関係
 
 - **1. 最大公約数**
-  - Definition 1.2-1（最大公約数（gcd）：整数 $a, b$（少なくとも一方は $0$ でない）の最大公約数 $\gcd(a, b)$ とは、$a$ と $b$ の両方を割り切る正整数のうち最大のもの）
-  - Example 1.2-1（$\gcd(48, 36)$：$48$ の正の約数は $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$、$36$ の正の約数は $1, 2, 3, 4, 6, 9, 12, 18, 36$；共通するものの最大値は $12$；よって $\gcd(48, 36) = 12$）
+  - Definition 1.2-1 (公約数（common divisor）と最大公約数（greatest common divisor, GCD）：少なくとも一方が $0$ でない $a, b$ の公約数のうち最大のもの；記号 $\gcd(a, b)$、$(a, b)$)
+  - Example 1.2-1 ($48$ と $36$ の正の約数を列挙して共通のものの最大値 $\gcd(48, 36) = 12$ を求める計算；$\gcd(-8, 12) = 4$、$\gcd(7, 0) = 7$ の確認)
+  - Proposition 1.2-1 ($\gcd(a, b) = \gcd(b, a) = \gcd(|a|, |b|)$；$a \neq 0$ のとき $\gcd(a, 0) = |a|$)
+  - Proof ($a$ と $-a$ の約数が一致すること、すべての整数が $0$ を割り切ること、Proposition 1.1-3 による $a$ の最大の約数が $|a|$ であることを使う)
 
 - **2. 最小公倍数**
-  - Definition 1.2-2（最小公倍数（lcm）：整数 $a, b$ の最小公倍数 $\text{lcm}(a, b)$ とは、$a$ と $b$ の両方で割り切られる正整数のうち最小のもの）
-  - Theorem 1.2-1（最大公約数と最小公倍数の関係：$a, b > 0$ のとき $\gcd(a, b) \cdot \text{lcm}(a, b) = ab$）
-  - Example 1.2-2（$a = 12$、$b = 18$；$\gcd(12,18) = 6$、$\text{lcm}(12,18) = 36$；$6 \times 36 = 216 = 12 \times 18$ の確認）
+  - Definition 1.2-2 (公倍数（common multiple）と最小公倍数（least common multiple, LCM）：$0$ でない $a, b$ の正の公倍数のうち最小のもの；記号 $\mathrm{lcm}(a, b)$、$[a, b]$)
+  - Example 1.2-2 ($12$ と $18$ の正の倍数を並べて $\mathrm{lcm}(12, 18) = 36$ を求める計算)
+  - Proposition 1.2-2 (公倍数はすべて最小公倍数の倍数である)
+  - Proof (公倍数 $M$ を最小公倍数 $L$ で割った余り $r$ も公倍数になることを Proposition 1.1-2 で示し、最小性から $r = 0$ を導く；除算の原理（Theorem 1.3-1）を使う)
+  - Theorem 1.2-1 (最大公約数と最小公倍数の関係：$a, b > 0$ のとき $\gcd(a, b) \cdot \mathrm{lcm}(a, b) = ab$)
+  - Proof ($L = \mathrm{lcm}(a, b)$ が $ab$ を割り切ることから $g = ab/L$ を作り、$g$ が公約数であること、$ab/\gcd(a, b)$ が公倍数であることを示して $g = \gcd(a, b)$ を導く；Proposition 1.2-2 を使う)
+  - Example 1.2-3 ($\gcd(12, 18) = 6$、$\mathrm{lcm}(12, 18) = 36$ で $6 \times 36 = 216 = 12 \times 18$ の確認)
 
-- **3. gcd の多変数への拡張**
-  - Definition 1.2-3（$n$ 個の整数 $a_1, \ldots, a_n$ の最大公約数 $\gcd(a_1, \ldots, a_n)$；帰納的に $\gcd(a_1, \ldots, a_n) = \gcd(\gcd(a_1, \ldots, a_{n-1}), a_n)$ で定義できる）
+- **3. 3個以上の整数の最大公約数**
+  - Definition 1.2-3 ($0$ でない整数 $a_1, \ldots, a_n$ の最大公約数 $\gcd(a_1, \ldots, a_n)$ と最小公倍数 $\mathrm{lcm}(a_1, \ldots, a_n)$)
+  - Example 1.2-4 ($\gcd(12, 18, 30) = 6$ と $\mathrm{lcm}(4, 6, 10) = 60$ の計算)
+  - Remark (全体の最大公約数が $1$ でも、2つずつの最大公約数が $1$ とは限らないこと；$\gcd(6, 10, 15) = 1$ だが $\gcd(6, 10) = 2$；$\gcd$ を2つずつ順に計算してよいことは Proposition 2.1-2 で示す)
 
 ### §1.3 ユークリッドの互除法
 **内容:** 除算の原理を用いた最大公約数を求めるアルゴリズムとその証明
 
-- **1. 整数の除算**
-  - Theorem 1.3-1（除算の原理（割り算の基本定理）：整数 $a$ と正整数 $b$ に対し、$a = bq + r$（$0 \leq r < b$）を満たす整数 $q$（商）と $r$（余り）が一意に存在する）
-  - Example 1.3-1（$a = 47$、$b = 13$；$47 = 13 \times 3 + 8$；$q = 3$、$r = 8$）
+- **1. 除算の原理**
+  - Theorem 1.3-1 (除算の原理（割り算の原理、division algorithm）：整数 $a$ と正の整数 $b$ に対し、$a = bq + r$、$0 \leq r < b$ をみたす整数 $q, r$ がただ一組存在する)
+  - Proof (存在は $a - bk$ の形の非負整数の最小値を余りにとる整列性による議論；一意性は2通りの表示の差をとって $b \mid (r - r')$ と $|r - r'| < b$ から導く)
+  - Definition 1.3-1 (商（quotient）$q$ と余り（remainder）$r$；余りの記号 $a \bmod b$)
+  - Example 1.3-1 ($47 = 13 \times 3 + 8$ の商と余り；負の数 $-47 = 13 \times (-4) + 5$ では余りが $5$ になることの確認)
 
-- **2. ユークリッドの互除法**
-  - Lemma 1.3-1（互除法の基本補題：$a = bq + r$ のとき $\gcd(a, b) = \gcd(b, r)$）
-  - Theorem 1.3-2（ユークリッドの互除法：$a > b > 0$ とする。$r_0 = a$、$r_1 = b$ として $r_{k-1} = r_k q_k + r_{k+1}$（$0 \leq r_{k+1} < r_k$）を繰り返すと有限ステップで $r_{n+1} = 0$ となり、このとき $\gcd(a, b) = r_n$）
-  - Example 1.3-2（$\gcd(252, 105)$ の計算：$252 = 105 \times 2 + 42$、$105 = 42 \times 2 + 21$、$42 = 21 \times 2 + 0$；よって $\gcd(252, 105) = 21$）
+- **2. 互除法の原理**
+  - Lemma 1.3-1 (互除法の基本補題：$a = bq + r$ ならば $a, b$ の公約数と $b, r$ の公約数は一致し、特に $\gcd(a, b) = \gcd(b, r)$)
+  - Proof (Proposition 1.1-2 により $r = a - bq$ と $a = bq + r$ を使って公約数の集合が互いに含まれることを示す)
+  - Example 1.3-2 ($91 = 35 \times 2 + 21$ について、$91, 35$ の公約数と $35, 21$ の公約数がともに $\{1, 7\}$（正のもの）であることの確認)
+
+- **3. ユークリッドの互除法**
+  - Theorem 1.3-2 (ユークリッドの互除法（Euclidean algorithm）：$a > b > 0$ から割り算を繰り返すと有限回で余りが $0$ になり、最後の $0$ でない余りが $\gcd(a, b)$ である)
+  - Proof (余りが真に減少する非負整数の列であることから停止性を示し、Lemma 1.3-1 を繰り返し使う)
+  - Example 1.3-3 ($\gcd(252, 105)$ の計算：$252 = 105 \times 2 + 42$、$105 = 42 \times 2 + 21$、$42 = 21 \times 2$ より $21$)
+  - Example 1.3-4 ($\gcd(1071, 462) = 21$ の計算と、約数の列挙より速いことの確認)
+  - Remark (ユークリッド『原論』第7巻に記された、現存する最古のアルゴリズムの一つであること)
 
 ### §1.4 互除法の計算量と応用
 **内容:** フィボナッチ数列を用いた最悪計算量の評価と実装
 
-- **1. 計算量の評価**
-  - Theorem 1.4-1（ラメの定理：$\gcd(a, b)$（$a > b > 0$）を求めるユークリッドの互除法のステップ数は $b$ の十進桁数を $d$ として高々 $5d$ 回以下である）
-  - Proposition 1.4-1（最悪ケースはフィボナッチ数のとき：$a = F_{n+1}$、$b = F_n$（フィボナッチ数列）のとき互除法は $n-1$ ステップ要し、これが同じ桁数の入力に対する最大ステップ数を与える）
-  - Example 1.4-1（$\gcd(F_6, F_5) = \gcd(8, 5)$；$8 = 5 \times 1 + 3$、$5 = 3 \times 1 + 2$、$3 = 2 \times 1 + 1$、$2 = 1 \times 2 + 0$；4ステップで $\gcd = 1$）
+- **1. ステップ数とフィボナッチ数列**
+  - Definition 1.4-1 (互除法のステップ数：余りが $0$ になるまでに行う割り算の回数)
+  - Example 1.4-1 ($\gcd(252, 105)$ のステップ数が $3$、$b \mid a$ のときステップ数が $1$ であることの確認)
+  - Definition 1.4-2 (フィボナッチ数列（Fibonacci sequence）$F_1 = F_2 = 1$、$F_{n+2} = F_{n+1} + F_n$)
+  - Example 1.4-2 ($F_1$ から $F_{12} = 144$ までの計算；$(F_6, F_5) = (8, 5)$ に互除法を適用するとステップ数が $4$ になることの確認)
+  - Proposition 1.4-1 ($n \geq 2$ のとき、$(F_{n+1}, F_n)$ に対する互除法はちょうど $n - 1$ ステップで終わり、$\gcd(F_{n+1}, F_n) = 1$)
+  - Proof (各ステップの商が $1$ で余りが一つ前のフィボナッチ数になることを示し、$n$ についての帰納法)
 
-- **2. 互除法の実装イメージ**
-  - Remark（擬似コードによる互除法の実装：`while b != 0: a, b = b, a mod b; return a`；再帰的定義と反復的実装の等価性）
+- **2. ラメの定理**
+  - Lemma 1.4-1 ($a > b > 0$ に対する互除法のステップ数が $k$ ならば $b \geq F_{k+1}$ かつ $a \geq F_{k+2}$)
+  - Proof ($k$ についての帰納法；最初の割り算 $a = bq_1 + r_1$ で $a \geq b + r_1$ となることを使う)
+  - Theorem 1.4-1 (ラメの定理（Lamé's theorem）：$b$ の十進法での桁数を $d$ とすると、互除法のステップ数は $5d$ 以下)
+  - Proof ($F_{n+5} > 10F_n$（$n \geq 2$）を示し、Lemma 1.4-1 と組み合わせて背理法で導く)
+  - Example 1.4-3 ($b = 89$（2桁）、$a = 144$ ではステップ数がちょうど $10 = 5 \times 2$ となり、評価が最良であることの確認)
+
+- **3. 互除法の実装**
+  - Example 1.4-4 (「$b \neq 0$ の間 $(a, b)$ を $(b, a \bmod b)$ に置き換える」反復型の手順を $(252, 105)$ で追跡し、変数の推移 $(252, 105) \to (105, 42) \to (42, 21) \to (21, 0)$ を確かめる)
+  - Remark (ラメの定理はアルゴリズムの計算量を解析した最初期の結果であり、互除法の計算量が入力の桁数に比例すること；巨大な整数を扱う暗号計算（A-7 暗号理論）でも実用的である理由)
 
 
 ---
@@ -71,48 +106,78 @@
 **内容:** 最大公約数を表す線形結合の存在と拡張ユークリッド法
 
 - **1. ベズーの等式**
-  - Theorem 2.1-1（ベズーの等式：整数 $a, b$（少なくとも一方は $0$ でない）に対し、$\gcd(a, b) = ax + by$ を満たす整数 $x, y$ が存在する）
-  - Remark（ベズーの等式は $\gcd(a,b)$ が $a$ と $b$ の整数係数線形結合として表せることを主張するが、その $x, y$ は一般に一意でない）
-  - Example 2.1-1（$\gcd(252, 105) = 21$；逆算により $21 = 252 \times 1 + 105 \times (-2)$；すなわち $x = 1$、$y = -2$）
+  - Theorem 2.1-1 (ベズーの等式（Bézout's identity、ベズーの補題）：少なくとも一方が $0$ でない整数 $a, b$ に対し $ax + by = \gcd(a, b)$ をみたす整数 $x, y$ が存在する)
+  - Proof ($ax + by$ の形の正の整数のうち最小のもの $d$ をとり、除算の原理で $d \mid a$、$d \mid b$ を示し、公約数が $d$ を割り切ることから $d = \gcd(a, b)$ を導く)
+  - Example 2.1-1 ($\gcd(252, 105) = 21 = 252 \times (-2) + 105 \times 5$ の確認；$252 \times 3 + 105 \times (-7) = 21$ もみたし、係数が一意でないことの確認)
 
-- **2. 証明（互除法の逆算）**
-  - Remark（証明の方針：ユークリッドの互除法の各ステップを逆向きに辿り、各余りを $a$ と $b$ の線形結合として書き直すことで $\gcd(a,b)$ の線形結合表示を構成する）
-  - Example 2.1-2（$\gcd(35, 13)$ の逆算：$35 = 13 \times 2 + 9$、$13 = 9 \times 1 + 4$、$9 = 4 \times 2 + 1$、$4 = 1 \times 4 + 0$；逆算して $1 = 9 - 4 \times 2 = 9 - (13 - 9) \times 2 = 9 \times 3 - 13 = (35 - 13 \times 2) \times 3 - 13 = 35 \times 3 - 13 \times 7$；よって $x = 3$、$y = -7$）
+- **2. 最大公約数の特徴づけ**
+  - Corollary 2.1-1 ($a, b$ の公約数はすべて $\gcd(a, b)$ の約数である)
+  - Proof (ベズーの等式と Proposition 1.1-2)
+  - Example 2.1-2 ($48$ と $36$ の正の公約数 $1, 2, 3, 4, 6, 12$ がすべて $12$ の約数であることの確認)
+  - Proposition 2.1-1 ($m > 0$ のとき $\gcd(ma, mb) = m \gcd(a, b)$)
+  - Proof ($m\gcd(a, b)$ が公約数であることと、Corollary 2.1-1 とベズーの等式から $\gcd(ma, mb) \mid m\gcd(a, b)$ を示す)
+  - Example 2.1-3 ($\gcd(60, 84) = 12 \gcd(5, 7) = 12$ の計算)
+  - Proposition 2.1-2 ($0$ でない $a_1, \ldots, a_n$ の公約数全体は $\gcd(a_1, \ldots, a_n)$ の約数全体に一致し、$\gcd(a_1, \ldots, a_n) = \gcd(\gcd(a_1, \ldots, a_{n-1}), a_n)$)
+  - Proof ($n$ についての帰納法；$n = 2$ の場合は Corollary 2.1-1)
+  - Example 2.1-4 ($\gcd(12, 18, 30) = \gcd(\gcd(12, 18), 30) = \gcd(6, 30) = 6$ の計算)
+  - Remark (ベズーの名は18世紀のフランスの数学者に由来し、等式自体はそれ以前にバシェが知っていたこと；$a\mathbb{Z} + b\mathbb{Z} = \gcd(a, b)\mathbb{Z}$ というイデアルの言葉への言い換えと 3-9 環論への接続)
 
 ### §2.2 1次不定方程式の解全体
 **内容:** 1次不定方程式の整数解の存在条件と解全体の記述
 
 - **1. 解の存在条件**
-  - Theorem 2.2-1（1次不定方程式の可解性：整数係数方程式 $ax + by = c$ が整数解を持つための必要十分条件は $\gcd(a, b) \mid c$）
-  - Example 2.2-1（$6x + 10y = 15$；$\gcd(6,10) = 2$ は $15$ を割り切らないので解なし）
-  - Example 2.2-2（$6x + 10y = 8$；$\gcd(6,10) = 2 \mid 8$ なので解が存在する；$\gcd(3,5) = 1$ の関係を使い $3x + 5y = 4$ を解く）
+  - Definition 2.2-1 (1次不定方程式（linear Diophantine equation、1次ディオファントス方程式）$ax + by = c$ とその整数解)
+  - Example 2.2-1 ($3x + 5y = 1$ が整数解 $(2, -1)$ をもつことの確認；$6x + 10y = 15$ は左辺が偶数で右辺が奇数なので整数解をもたないことの確認)
+  - Theorem 2.2-1 (1次不定方程式の可解性：$ax + by = c$ が整数解をもつための必要十分条件は $\gcd(a, b) \mid c$)
+  - Proof (必要性は Proposition 1.1-2、十分性はベズーの等式の両辺を $c/\gcd(a, b)$ 倍する)
+  - Example 2.2-2 ($6x + 10y = 8$：$6 \times 2 + 10 \times (-1) = 2$ を $4$ 倍して特殊解 $(8, -4)$ を得る計算)
 
 - **2. 解全体の記述**
-  - Theorem 2.2-2（解全体の構造：$ax + by = c$ の特殊解 $(x_0, y_0)$ が得られたとき、一般解は $x = x_0 + \dfrac{b}{d}t$、$y = y_0 - \dfrac{a}{d}t$（$d = \gcd(a,b)$、$t \in \mathbb{Z}$））
-  - Example 2.2-3（$21x + 35y = 14$；$\gcd(21,35) = 7$；$3x + 5y = 2$ の特殊解 $(x_0, y_0) = (4, -2)$；一般解 $x = 4 + 5t$、$y = -2 - 3t$（$t \in \mathbb{Z}$））
+  - Theorem 2.2-2 (解全体の構造：$a, b \neq 0$、$d = \gcd(a, b)$ とし、$(x_0, y_0)$ を一つの解とすると、解全体は $x = x_0 + (b/d)t$、$y = y_0 - (a/d)t$（$t \in \mathbb{Z}$）)
+  - Proof (2つの解の差が $a(x - x_0) = -b(y - y_0)$ をみたすことから、$a/d$ と $b/d$ についてのベズーの等式を使って $(b/d) \mid (x - x_0)$ を導く；Proposition 2.1-1 で $\gcd(a/d, b/d) = 1$ を確かめる)
+  - Example 2.2-3 ($21x + 35y = 14$ の一般解：$3x + 5y = 2$ に帰着し、特殊解 $(4, -2)$ から $x = 4 + 5t$、$y = -2 - 3t$)
+  - Example 2.2-4 ($7x + 11y = 100$ の非負整数解が $(8, 4)$ だけであることを、一般解 $x = 8 + 11t$、$y = 4 - 7t$ の範囲から求める計算)
+  - Remark (不定方程式の名は3世紀のディオファントス『算術』に由来すること；2次の不定方程式の代表例であるペル方程式を Chapter 8 で扱うこと)
 
 ### §2.3 拡張ユークリッド法のアルゴリズム
 **内容:** ベズー係数を求める具体的な計算手順
 
 - **1. 拡張ユークリッド法**
-  - Definition 2.3-1（拡張ユークリッド法：通常の互除法に加え、各ステップで現在の余りを $a, b$ の線形結合として保持しながら進めるアルゴリズム；$r_k = s_k a + t_k b$ の形を維持する）
-  - Example 2.3-1（$\gcd(99, 78)$ の拡張ユークリッド法：各行に $(r_k, s_k, t_k)$ を並べた表形式の計算；$99 = 99 \times 1 + 78 \times 0$、$78 = 99 \times 0 + 78 \times 1$、以降順次更新し最終的に $\gcd = 3 = 99 \times (-7) + 78 \times 9$ を得る）
+  - Definition 2.3-1 (拡張ユークリッド法（extended Euclidean algorithm）：互除法の商 $q_k$ を使い、$r_{k+1} = r_{k-1} - q_k r_k$ と同じ漸化式で数列 $s_k, t_k$ を初期値 $s_0 = 1$、$s_1 = 0$、$t_0 = 0$、$t_1 = 1$ から計算する手順)
+  - Example 2.3-1 ($(99, 78)$ に対する表形式の計算：商 $1, 3, 1, 2, 2$ から最終的に $\gcd(99, 78) = 3 = 99 \times (-11) + 78 \times 14$ を得る)
+  - Proposition 2.3-1 (すべての $k$ について $r_k = a s_k + b t_k$ が成り立ち、特に最後の $0$ でない余りの行がベズーの等式を与える)
+  - Proof ($k$ についての帰納法；漸化式が線形であることを使う)
+  - Example 2.3-2 (Example 2.3-1 の途中の行 $15 = 99 \times (-3) + 78 \times 4$ の検算)
 
-- **2. 剰余逆元の計算**
-  - Corollary 2.3-1（$\gcd(a, m) = 1$ ならば、拡張ユークリッド法により $ax \equiv 1 \pmod{m}$ の解 $x$（$a$ の mod $m$ 逆元）を求めることができる）
-  - Example 2.3-2（$7x \equiv 1 \pmod{15}$ の解：拡張ユークリッド法で $\gcd(7,15) = 1 = 7 \times 13 + 15 \times (-6)$ を得るので $x \equiv 13 \pmod{15}$；確認 $7 \times 13 = 91 = 15 \times 6 + 1$）
+- **2. 割った余りが1になる倍数の計算**
+  - Corollary 2.3-1 ($m \geq 2$ と $\gcd(a, m) = 1$ のとき、$ax$ を $m$ で割った余りが $1$ になる整数 $x$（$1 \leq x \leq m - 1$）が存在し、拡張ユークリッド法で求められる)
+  - Proof (ベズー係数 $s$ を $m$ で割った余りを $x$ とし、$ax - 1$ が $m$ の倍数であることを確かめる)
+  - Example 2.3-3 ($a = 7$、$m = 15$：$15 \times 1 + 7 \times (-2) = 1$ から $x = 13$ を得て、$7 \times 13 = 91 = 15 \times 6 + 1$ で確認する)
+  - Remark (この計算は Chapter 4 で合同式の逆元（Theorem 4.3-1）として、Chapter 5 で RSA 暗号の秘密鍵の計算として再登場すること)
 
 ### §2.4 互いに素な整数の性質
 **内容:** 互いに素である場合の特別な性質とベズー等式の応用
 
-- **1. 互いに素の定義**
-  - Definition 2.4-1（互いに素：$\gcd(a, b) = 1$ のとき $a$ と $b$ は互いに素であるという）
+- **1. 互いに素の定義と特徴づけ**
+  - Definition 2.4-1 (互いに素（coprime、relatively prime）：$\gcd(a, b) = 1$)
+  - Example 2.4-1 ($8$ と $15$ は互いに素、$12$ と $18$ は互いに素でないことの確認；連続する2整数 $n$、$n + 1$ は常に互いに素であることの確認)
+  - Theorem 2.4-1 ($a$ と $b$ が互いに素であるための必要十分条件は、$ax + by = 1$ となる整数 $x, y$ が存在すること)
+  - Proof (必要性はベズーの等式、十分性は公約数が $1$ を割り切ることから)
+  - Example 2.4-2 ($8 \times 2 + 15 \times (-1) = 1$ から $\gcd(8, 15) = 1$ を確認する計算)
+  - Corollary 2.4-1 ($d = \gcd(a, b)$ ならば $a/d$ と $b/d$ は互いに素である)
+  - Proof (ベズーの等式の両辺を $d$ で割り、Theorem 2.4-1 を使う)
+  - Example 2.4-3 ($\gcd(84, 60) = 12$ で $84/12 = 7$ と $60/12 = 5$ が互いに素であることの確認)
 
-- **2. 互いに素な整数の特徴づけ**
-  - Theorem 2.4-1（$a$ と $b$ が互いに素 $\Leftrightarrow$ ある整数 $x, y$ に対して $ax + by = 1$；これはベズーの等式の $d = 1$ の場合）
-  - Proposition 2.4-1（$a \mid bc$ かつ $\gcd(a, b) = 1$ ならば $a \mid c$（ユークリッドの補題））
-  - Example 2.4-1（$7 \mid 3 \times 14$ かつ $\gcd(7, 3) = 1$ なので $7 \mid 14$；一方 $6 \mid 4 \times 9 = 36$ だが $\gcd(6, 4) = 2 \neq 1$ なので $6 \nmid 9$；互いに素の仮定が不可欠であることの確認）
-  - Proposition 2.4-2（$\gcd(a, b) = 1$ かつ $\gcd(a, c) = 1$ ならば $\gcd(a, bc) = 1$）
+- **2. ユークリッドの補題とその応用**
+  - Proposition 2.4-1 (ユークリッドの補題（Euclid's lemma）：$a \mid bc$ かつ $\gcd(a, b) = 1$ ならば $a \mid c$)
+  - Proof ($ax + by = 1$ の両辺に $c$ を掛けて Proposition 1.1-2 を使う)
+  - Example 2.4-4 ($7 \mid 3 \times 14$ と $\gcd(7, 3) = 1$ から $7 \mid 14$；仮定を外した反例として $6 \mid 4 \times 9$ だが $6 \nmid 4$、$6 \nmid 9$)
+  - Proposition 2.4-2 ($\gcd(a, b) = \gcd(a, c) = 1$ ならば $\gcd(a, bc) = 1$)
+  - Proof (2つのベズーの等式の積をとり、$a$ と $bc$ の整数係数の和で $1$ を表す)
+  - Proposition 2.4-3 ($a \mid c$、$b \mid c$ かつ $\gcd(a, b) = 1$ ならば $ab \mid c$)
+  - Proof ($c = ak$ とおいてユークリッドの補題で $b \mid k$ を導く)
+  - Example 2.4-5 ($4 \mid n$ かつ $9 \mid n$ ならば $36 \mid n$；互いに素でない反例 $4 \mid 12$、$6 \mid 12$ だが $24 \nmid 12$)
+  - Remark (互いに素の仮定が積の約数を「分解」できるようにすること；中国剰余定理（Theorem 4.4-2）やトーシェント関数の乗法性（Theorem 6.2-1）の土台になること)
 
 
 ---
@@ -123,52 +188,88 @@
 ### §3.1 素数の定義と基本性質
 **内容:** 素数と合成数の定義、素数が積を割り切る性質
 
-- **1. 素数の定義**
-  - Definition 3.1-1（素数：$p \geq 2$ であって、正の約数が $1$ と $p$ のみである整数；$1$ は素数でも合成数でもない）
-  - Definition 3.1-2（合成数：$n \geq 2$ であって素数でない整数；すなわち $1 < a < n$ となる約数 $a$ を持つ整数）
-  - Example 3.1-1（$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31$ は素数；$4 = 2^2$、$6 = 2 \times 3$、$15 = 3 \times 5$ は合成数）
+- **1. 素数と合成数**
+  - Definition 3.1-1 (素数（prime number）：$2$ 以上の整数で、正の約数が $1$ と自分自身だけのもの)
+  - Example 3.1-1 ($30$ 以下の素数 $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$ の列挙；$1$ は素数でないことの確認)
+  - Definition 3.1-2 (合成数（composite number）：$2$ 以上の整数で素数でないもの；$1 < a < n$ となる約数 $a$ をもつこと)
+  - Example 3.1-2 ($4 = 2 \times 2$、$15 = 3 \times 5$、$91 = 7 \times 13$ が合成数であることの確認)
+  - Proposition 3.1-1 ($2$ 以上の整数の $1$ より大きい最小の約数は素数であり、特に $2$ 以上の整数は素因数をもつ)
+  - Proof (最小の約数が合成数だとするとより小さな約数が得られる、という背理法；Proposition 1.1-1 を使う)
+  - Example 3.1-3 ($91$ の $1$ より大きい最小の約数 $7$、$221$ の最小の約数 $13$ が素数であることの確認)
+  - Proposition 3.1-2 (合成数 $n$ は $\sqrt{n}$ 以下の素因数をもつ)
+  - Proof ($n = ab$、$1 < a \leq b$ とすると $a^2 \leq n$；$a$ の素因数をとる)
+  - Example 3.1-4 ($97$ が $2, 3, 5, 7$ で割り切れないことから素数であると判定する計算)
 
-- **2. 素数に関する基本命題**
-  - Proposition 3.1-1（$2$ 以上のすべての整数は素因数を持つ：$n \geq 2$ の最小の約数（$1$ を除く）は素数である）
-  - Theorem 3.1-1（素数の積への割り切り性：素数 $p$ が積 $ab$ を割り切るならば、$p \mid a$ または $p \mid b$）
-  - Remark（Theorem 3.1-1 の証明はユークリッドの補題 $\gcd(p, a) = 1 \Rightarrow p \mid b$ を用いる；これが「素数」と「既約元」の区別に関わる重要な性質である）
+- **2. 素数が積を割り切る性質**
+  - Theorem 3.1-1 (素数 $p$ が積 $ab$ を割り切るならば $p \mid a$ または $p \mid b$)
+  - Proof ($\gcd(p, a)$ は $1$ か $p$ のどちらかであることと、ユークリッドの補題（Proposition 2.4-1）)
+  - Corollary 3.1-1 (素数 $p$ が積 $a_1 a_2 \cdots a_n$ を割り切るならば、ある $i$ について $p \mid a_i$)
+  - Proof ($n$ についての帰納法)
+  - Example 3.1-5 ($7 \mid 3 \times 14$ から $7 \mid 14$；合成数では成り立たない例 $6 \mid 2 \times 3$ だが $6 \nmid 2$、$6 \nmid 3$)
+  - Remark (「約数が自明なものだけ」と「積を割り切れば因数を割り切る」という素数の2つの特徴づけが整数では一致すること；一般の環では一致しない場合があり、既約元と素元として 3-9 環論で区別されること)
 
 ### §3.2 算術の基本定理
 **内容:** 素因数分解の存在と一意性の証明
 
 - **1. 素因数分解の存在**
-  - Theorem 3.2-1（素因数分解の存在：$n \geq 2$ のすべての整数は素数の積として表せる；$n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$（$p_1 < p_2 < \cdots < p_k$ は素数、$e_i \geq 1$））
-  - Remark（証明は強い数学的帰納法による；$n$ が素数ならばそれ自身が素因数分解；合成数ならば $n = ab$（$1 < a, b < n$）と分解し帰納法を適用する）
+  - Definition 3.2-1 (素因数分解（prime factorization）：$n$ を素数の積で表すこと；同じ素数をまとめた標準形 $n = p_1^{e_1} \cdots p_k^{e_k}$)
+  - Example 3.2-1 ($360 = 2^3 \times 3^2 \times 5$、$1001 = 7 \times 11 \times 13$ の計算)
+  - Theorem 3.2-1 (素因数分解の存在：$2$ 以上の整数はすべて素数の積で表せる)
+  - Proof (強い数学的帰納法；素数ならそのまま、合成数なら2つの小さな因数に分けて帰納法の仮定を使う)
 
-- **2. 素因数分解の一意性（算術の基本定理）**
-  - Theorem 3.2-2（算術の基本定理（素因数分解の一意性）：$n \geq 2$ の素因数分解は順序を除いて一意である）
-  - Remark（証明の核心は §3.1 の Theorem 3.1-1（素数の積への割り切り性）である；一意性がなければ $\gcd$ や $\text{lcm}$ の計算が不定になる）
-  - Example 3.2-1（$360 = 2^3 \times 3^2 \times 5$；$\gcd(360, 504)$ を素因数分解 $504 = 2^3 \times 3^2 \times 7$ から計算：各素数の指数の最小値を取り $\gcd = 2^3 \times 3^2 = 72$；$\text{lcm} = 2^3 \times 3^2 \times 5 \times 7 = 2520$）
+- **2. 素因数分解の一意性**
+  - Theorem 3.2-2 (算術の基本定理（fundamental theorem of arithmetic、素因数分解の一意性）：$2$ 以上の整数の素因数分解は、因数の順序を除いてただ一通りである)
+  - Proof (2つの分解を比べ、Corollary 3.1-1 により一方の素因数が他方に現れることを示して約分し、帰納法で進める)
+  - Example 3.2-2 (一意性が自明でないことを示す例：$4$ で割って $1$ 余る数の集合 $\{1, 5, 9, 13, \ldots\}$ の中では $441 = 9 \times 49 = 21 \times 21$ がそれ以上分解できない数の積として2通りに書けることの確認)
+
+- **3. 素因数分解と約数・最大公約数**
+  - Proposition 3.2-1 ($n = p_1^{e_1} \cdots p_k^{e_k}$ の正の約数は $p_1^{f_1} \cdots p_k^{f_k}$（$0 \leq f_i \leq e_i$）の形のものに限り、その個数は $(e_1 + 1) \cdots (e_k + 1)$)
+  - Proof (約数の素因数が $p_i$ のどれかであることを Corollary 3.1-1 で示し、指数の上限を一意性から導く)
+  - Example 3.2-3 ($12 = 2^2 \times 3$ の約数 $6$ 個の列挙；$360$ の約数の個数 $4 \times 3 \times 2 = 24$ の計算)
+  - Proposition 3.2-2 ($a = \prod p_i^{e_i}$、$b = \prod p_i^{f_i}$ のとき $\gcd(a, b) = \prod p_i^{\min(e_i, f_i)}$、$\mathrm{lcm}(a, b) = \prod p_i^{\max(e_i, f_i)}$)
+  - Proof (Proposition 3.2-1 により公約数・公倍数の指数の範囲を決める)
+  - Example 3.2-4 ($360 = 2^3 \times 3^2 \times 5$、$504 = 2^3 \times 3^2 \times 7$ から $\gcd = 72$、$\mathrm{lcm} = 2520$ を求め、$72 \times 2520 = 360 \times 504$ で Theorem 1.2-1 を確かめる)
+  - Remark (素因数分解は理論上は万能だが、大きな数の分解は非常に難しいこと；互除法による $\gcd$ の計算との速さの違いが RSA 暗号（§5.3）の安全性の根拠になること)
 
 ### §3.3 素数の無限性
 **内容:** ユークリッドの証明やディリクレの算術級数定理の紹介
 
-- **1. 素数は無限に多い**
-  - Theorem 3.3-1（素数の無限性：素数は無限に多く存在する）
-  - Remark（ユークリッドの証明（背理法）：有限個の素数 $p_1, \ldots, p_k$ のみが存在すると仮定し $N = p_1 p_2 \cdots p_k + 1$ を考えると、$N$ のいかなる素因数も $p_1, \ldots, p_k$ に等しくない——矛盾）
-  - Example 3.3-1（$p_1 = 2$、$p_2 = 3$、$p_3 = 5$ のとき $N = 31$（素数）；$p_1 = 2$、$p_2 = 3$、$p_3 = 5$、$p_4 = 7$ のとき $N = 211$（素数）；$N$ 自身が常に素数になるわけではないことの確認：$2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031 = 59 \times 509$）
+- **1. ユークリッドの証明**
+  - Theorem 3.3-1 (素数は無限に存在する)
+  - Proof (有限個の素数 $p_1, \ldots, p_k$ しかないと仮定し、$N = p_1 \cdots p_k + 1$ の素因数がどの $p_i$ とも異なることから矛盾を導く)
+  - Example 3.3-1 ($2 \times 3 \times 5 \times 7 + 1 = 211$ は素数だが、$2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031 = 59 \times 509$ は素数でないことの確認；新しい素因数が得られることの確認)
 
-- **2. ディリクレの算術級数定理（紹介）**
-  - Theorem 3.3-2（ディリクレの算術級数定理（主張のみ）：$\gcd(a, d) = 1$ のとき、等差数列 $a, a+d, a+2d, \ldots$ の中に無限個の素数が含まれる）
-  - Remark（例：$a = 1$、$d = 4$ のとき $5, 13, 17, 29, 37, 41, \ldots$（$4k + 1$ 型素数）が無限に存在する；この定理の証明にはディリクレ指標と $L$ 関数が必要であり、解析的数論（5-9）へ続く）
+- **2. 特定の形の素数**
+  - Proposition 3.3-1 ($4$ で割って $3$ 余る素数は無限に存在する)
+  - Proof ($N = 4p_1 \cdots p_k - 1$ を考え、$4$ で割って $1$ 余る数どうしの積は $4$ で割って $1$ 余ることを使う)
+  - Example 3.3-2 ($4$ で割って $3$ 余る素数 $3, 7, 11, 19, 23, 31$ の列挙と、$p_1 = 3$、$p_2 = 7$ のとき $N = 83$ が新しい素数を与えることの確認)
+
+- **3. ディリクレの算術級数定理**
+  - Theorem 3.3-2 (ディリクレの算術級数定理（Dirichlet's theorem on arithmetic progressions）：$\gcd(a, d) = 1$ ならば等差数列 $a, a + d, a + 2d, \ldots$ は無限個の素数を含む)
+  - Proof (証明の概略のみ：ディリクレ指標と $L$ 関数 $L(s, \chi)$ を導入し、$L(1, \chi) \neq 0$ を示すことが核心；本講義の範囲を大きく超えるため、5-9 解析的数論で扱う)
+  - Example 3.3-3 ($a = 1$、$d = 4$ の数列に現れる素数 $5, 13, 17, 29, 37, 41$ の列挙；$\gcd(a, d) \neq 1$ の例 $4, 10, 16, \ldots$（$a = 4$、$d = 6$）がすべて偶数で素数を含まないことの確認)
+  - Remark (ユークリッド型の初等的な証明は限られた形の等差数列にしか使えず、一般の場合には解析的な方法が必要になること；5-9 解析的数論への接続)
 
 ### §3.4 エラトステネスの篩と素数分布
 **内容:** 素数を列挙するアルゴリズムと素数定理の紹介
 
 - **1. エラトステネスの篩**
-  - Definition 3.4-1（エラトステネスの篩：$2$ から $n$ までの整数のうち素数をすべて列挙するアルゴリズム；$2$ から始めて各素数 $p$ の倍数を順に消去し残ったものが素数）
-  - Remark（計算量：$n$ 以下の合成数の削除に要するステップ数は $O(n \log \log n)$；$\sqrt{n}$ 以下の素数の倍数だけ消せばよい）
-  - Example 3.4-1（$2$ から $30$ までの素数の篩による列挙：$2, 3, 5, 7, 11, 13, 17, 19, 23, 29$ の11個）
+  - Definition 3.4-1 (エラトステネスの篩（sieve of Eratosthenes）：$2$ から $n$ までの整数から、$\sqrt{n}$ 以下の素数の自分自身以外の倍数を順に消していく手順)
+  - Example 3.4-1 ($n = 50$ のとき $2, 3, 5, 7$ の倍数を消して $15$ 個の素数が残ることの確認)
+  - Proposition 3.4-1 (篩の手順で最後に残る数は、$n$ 以下の素数全体と一致する)
+  - Proof (素数は消されないこと、合成数は Proposition 3.1-2 の素因数の倍数として消されることを示す)
+  - Example 3.4-2 ($n = 100$ でも $\sqrt{100} = 10$ 以下の $2, 3, 5, 7$ の倍数を消すだけでよく、$25$ 個の素数が残ることの確認)
 
-- **2. 素数定理（紹介）**
-  - Definition 3.4-2（素数計数関数：$\pi(n)$ を $n$ 以下の素数の個数とする）
-  - Theorem 3.4-1（素数定理（主張のみ）：$\pi(n) \sim \dfrac{n}{\ln n}$（$n \to \infty$）；より精密には $\pi(n) \sim \text{Li}(n) = \displaystyle\int_2^n \frac{dt}{\ln t}$）
-  - Example 3.4-2（$\pi(100) = 25$（実際の値）；素数定理の近似 $100/\ln 100 \approx 21.7$；対数積分の近似 $\text{Li}(100) \approx 29.1$；$\text{Li}$ の方が $n/\ln n$ より精度が高いことの確認）
+- **2. 素数の分布**
+  - Definition 3.4-2 (素数計数関数（prime-counting function）$\pi(x)$：$x$ 以下の素数の個数)
+  - Example 3.4-3 ($\pi(10) = 4$、$\pi(30) = 10$、$\pi(100) = 25$ の確認)
+  - Proposition 3.4-2 (素数の間隔はいくらでも大きくなる：任意の $n \geq 2$ に対し $n! + 2, \ldots, n! + n$ はすべて合成数である)
+  - Proof ($2 \leq k \leq n$ について $k \mid n! + k$ を示す)
+  - Example 3.4-4 ($5! + 2 = 122$ から $5! + 5 = 125$ までの4つの連続する合成数の確認)
+  - Theorem 3.4-1 (素数定理（prime number theorem）：$x \to \infty$ のとき $\pi(x) \log x / x \to 1$；すなわち $\pi(x) \sim x / \log x$)
+  - Proof (証明の概略のみ：リーマンのゼータ関数 $\zeta(s)$ が直線 $\mathrm{Re}\, s = 1$ 上に零点をもたないことが核心；1896年にアダマールとド・ラ・ヴァレ・プサンが独立に証明した；5-9 解析的数論で扱う)
+  - Example 3.4-5 ($\pi(1000) = 168$ と $1000/\log 1000 \approx 144.8$、$\pi(10^6) = 78498$ と $10^6/\log 10^6 \approx 72382$ の比較；比が $1.16$ から $1.08$ へ $1$ に近づくことの確認)
+  - Remark (ガウスが少年時代に素数表から $\pi(x)$ の近似を予想したこと；誤差項の精密な評価がリーマン予想と同値であること)
 
 
 ---
@@ -180,55 +281,85 @@
 **内容:** 合同の定義と和・積・べき乗の演算規則
 
 - **1. 合同の定義**
-  - Definition 4.1-1（合同：整数 $a, b$ と正整数 $m$ に対し $m \mid (a - b)$ のとき $a$ は $b$ に mod $m$ で合同であるといい $a \equiv b \pmod{m}$ と書く）
-  - Remark（合同は同値関係をなす：反射律 $a \equiv a$；対称律 $a \equiv b \Rightarrow b \equiv a$；推移律 $a \equiv b$、$b \equiv c$ ならば $a \equiv c$）
-  - Example 4.1-1（$17 \equiv 5 \pmod{6}$（$17 - 5 = 12 = 6 \times 2$）；$-3 \equiv 9 \pmod{6}$（$-3 - 9 = -12 = 6 \times (-2)$））
+  - Definition 4.1-1 (合同（congruence）：正の整数 $m$ について $m \mid (a - b)$ のとき $a \equiv b \pmod{m}$ と書き、$a$ と $b$ は $m$ を法として合同であるという；法（modulus）、合同式、記号 $a \not\equiv b \pmod{m}$)
+  - Example 4.1-1 ($17 \equiv 5 \pmod{6}$、$-3 \equiv 9 \pmod{6}$、$20 \not\equiv 3 \pmod{6}$ の確認；時計の時刻が $12$ を法とする計算であること)
+  - Proposition 4.1-1 ($a \equiv b \pmod{m}$ であることと、$a$ と $b$ を $m$ で割った余りが等しいことは同値である)
+  - Proof (除算の原理で $a, b$ を割った式の差をとり、余りの差の絶対値が $m$ 未満であることを使う)
+  - Example 4.1-2 ($-7$ と $5$ を $4$ で割った余りがともに $1$ で、$-7 \equiv 5 \pmod{4}$ となることの確認)
+  - Proposition 4.1-2 (合同は同値関係である：反射律、対称律、推移律)
+  - Proof (Proposition 1.1-2 による差の計算)
 
 - **2. 合同の演算規則**
-  - Theorem 4.1-1（合同の加減乗算：$a \equiv a' \pmod{m}$ かつ $b \equiv b' \pmod{m}$ ならば $a \pm b \equiv a' \pm b' \pmod{m}$；$ab \equiv a'b' \pmod{m}$）
-  - Corollary 4.1-1（べき乗の合同：$a \equiv b \pmod{m}$ ならば $a^n \equiv b^n \pmod{m}$（$n \geq 0$））
-  - Example 4.1-2（$13^{10} \pmod{7}$；$13 \equiv 6 \equiv -1 \pmod{7}$ なので $13^{10} \equiv (-1)^{10} = 1 \pmod{7}$；大きなべき乗の計算が合同式で簡略化される）
+  - Theorem 4.1-1 (合同式の加法・減法・乗法：$a \equiv a'$、$b \equiv b' \pmod{m}$ ならば $a \pm b \equiv a' \pm b'$、$ab \equiv a'b' \pmod{m}$)
+  - Proof (差を $m$ の倍数の和で表す；積は $ab - a'b' = a(b - b') + b'(a - a')$ と変形する)
+  - Corollary 4.1-1 ($a \equiv b \pmod{m}$ ならば、整数係数の多項式 $f$ について $f(a) \equiv f(b) \pmod{m}$；特に $a^n \equiv b^n$)
+  - Proof (Theorem 4.1-1 を繰り返し使う帰納法)
+  - Example 4.1-3 ($13 \equiv -1 \pmod{7}$ から $13^{10} \equiv 1 \pmod{7}$ を求める計算)
+  - Example 4.1-4 ($10 \equiv 1 \pmod{9}$ から整数とその各桁の和が $9$ を法として合同であることを導き、$123456789$ が $9$ で割り切れることを確かめる計算)
 
-- **3. 割り算の注意**
-  - Proposition 4.1-1（合同式の割り算：$ac \equiv bc \pmod{m}$ かつ $\gcd(c, m) = d$ ならば $a \equiv b \pmod{m/d}$；特に $\gcd(c, m) = 1$ ならば $a \equiv b \pmod{m}$）
-  - Example 4.1-3（$6 \equiv 18 \pmod{12}$；両辺を $6$ で割ると $1 \equiv 3 \pmod{2}$（$m/d = 12/6 = 2$）；$\gcd(6,12) = 6 \neq 1$ なので mod $12$ で割れない）
+- **3. 合同式の割り算**
+  - Proposition 4.1-3 ($ac \equiv bc \pmod{m}$、$d = \gcd(c, m)$ ならば $a \equiv b \pmod{m/d}$；特に $\gcd(c, m) = 1$ なら $c$ で割ってよい)
+  - Proof (Corollary 2.4-1 とユークリッドの補題)
+  - Example 4.1-5 ($6 \equiv 18 \pmod{12}$ を $6$ で割ると $1 \equiv 3 \pmod{2}$ になるが、$1 \not\equiv 3 \pmod{12}$ であることの確認)
+  - Remark (合同式の記号はガウスが1801年の『整数論研究』で導入したこと；割り算だけは法を変える必要があるという注意)
 
 ### §4.2 剰余類と環構造
 **内容:** 剰余類の概念と加法・乗法における代数構造
 
-- **1. 剰余類の定義**
-  - Definition 4.2-1（剰余類：整数 $a$ の mod $m$ 剰余類 $\overline{a} = \{a + km \mid k \in \mathbb{Z}\}$；$\mathbb{Z}$ は $m$ 個の剰余類 $\overline{0}, \overline{1}, \ldots, \overline{m-1}$ に分割される）
-  - Definition 4.2-2（剰余環：$\mathbb{Z}/m\mathbb{Z} = \{\overline{0}, \overline{1}, \ldots, \overline{m-1}\}$ に加法 $\overline{a} + \overline{b} = \overline{a+b}$、乗法 $\overline{a} \cdot \overline{b} = \overline{ab}$ を定めた代数系；これは環（代数学の用語）をなす）
+- **1. 剰余類**
+  - Definition 4.2-1 (剰余類（residue class、合同類）：$a$ と合同な整数全体 $\overline{a} = \{a + km \mid k \in \mathbb{Z}\}$；記号 $\overline{a}$、$[a]$、$a + m\mathbb{Z}$)
+  - Example 4.2-1 ($m = 3$ の剰余類 $\overline{0}, \overline{1}, \overline{2}$ の具体的な要素；$\overline{5} = \overline{2} = \overline{-1}$ の確認)
+  - Proposition 4.2-1 ($\overline{a} = \overline{b}$ であることと $a \equiv b \pmod{m}$ は同値で、合同でなければ $\overline{a} \cap \overline{b} = \emptyset$；整数全体はちょうど $m$ 個の剰余類 $\overline{0}, \ldots, \overline{m-1}$ に分かれる)
+  - Proof (Proposition 4.1-2 の推移律と除算の原理)
+  - Definition 4.2-2 (完全剰余系（complete residue system）：各剰余類から一つずつ代表を選んだ $m$ 個の整数)
+  - Example 4.2-2 ($m = 3$ について $\{0, 1, 2\}$、$\{-1, 0, 1\}$、$\{0, 7, 14\}$ がいずれも完全剰余系であることの確認)
 
-- **2. 環構造の具体例**
-  - Example 4.2-1（$\mathbb{Z}/5\mathbb{Z}$ の加法表・乗法表の作成；$\overline{3} + \overline{4} = \overline{2}$、$\overline{3} \times \overline{4} = \overline{2}$ の確認）
-  - Example 4.2-2（$\mathbb{Z}/6\mathbb{Z}$ において $\overline{2} \times \overline{3} = \overline{0}$；$\overline{2} \neq \overline{0}$ かつ $\overline{3} \neq \overline{0}$ だが積が $\overline{0}$ になる（零因子の存在）；$6$ が合成数であることとの関係）
+- **2. 剰余環**
+  - Proposition 4.2-2 (剰余類の和と積は代表の選び方によらない（well-defined）：$\overline{a} = \overline{a'}$、$\overline{b} = \overline{b'}$ ならば $\overline{a + b} = \overline{a' + b'}$、$\overline{ab} = \overline{a'b'}$)
+  - Proof (Theorem 4.1-1 と Proposition 4.2-1)
+  - Definition 4.2-3 (剰余環（residue ring）$\mathbb{Z}/m\mathbb{Z}$：剰余類全体に $\overline{a} + \overline{b} = \overline{a + b}$、$\overline{a}\,\overline{b} = \overline{ab}$ を定めたもの；記号 $\mathbb{Z}/m\mathbb{Z}$、$\mathbb{Z}/(m)$、$\mathbb{Z}_m$)
+  - Example 4.2-3 ($\mathbb{Z}/5\mathbb{Z}$ の加法表と乗法表の作成；$\overline{3} + \overline{4} = \overline{2}$、$\overline{3}\,\overline{4} = \overline{2}$ の確認)
+  - Proposition 4.2-3 ($\mathbb{Z}/m\mathbb{Z}$ の加法と乗法は結合法則・交換法則・分配法則をみたし、$\overline{0}$ と $\overline{1}$ がそれぞれの単位元、$\overline{-a}$ が $\overline{a}$ の加法の逆元である)
+  - Proof (整数の演算法則を代表に適用し、Definition 4.2-3 で剰余類に移す)
+  - Example 4.2-4 ($\mathbb{Z}/6\mathbb{Z}$ で $\overline{2}\,\overline{3} = \overline{0}$ となり、$0$ でない元の積が $0$ になる（零因子）ことの確認；$\overline{2}\,\overline{1} = \overline{2}\,\overline{4}$ で約分できないことの確認)
+  - Remark (Proposition 4.2-3 の法則をみたす代数系を可換環と呼ぶこと；剰余環は環の最も基本的な例であり、2-8 群論I と 3-9 環論で一般化されること)
 
 ### §4.3 逆元の存在条件
 **内容:** モジュロ演算における逆元の存在条件と計算方法
 
-- **1. 逆元の定義と存在条件**
-  - Definition 4.3-1（乗法逆元：$\overline{a} \in \mathbb{Z}/m\mathbb{Z}$ の逆元とは $\overline{a} \cdot \overline{x} = \overline{1}$ を満たす $\overline{x}$；$a^{-1} \pmod{m}$ とも書く）
-  - Theorem 4.3-1（逆元の存在条件：$\overline{a}$ が $\mathbb{Z}/m\mathbb{Z}$ において逆元を持つ $\Leftrightarrow$ $\gcd(a, m) = 1$）
-  - Remark（$m$ が素数のとき、$\overline{0}$ 以外のすべての元が逆元を持つ。これは $\mathbb{Z}/p\mathbb{Z}$ が体（field）をなすことを意味し、有限体 $\mathbb{F}_p$ とも書く）
+- **1. 乗法の逆元**
+  - Definition 4.3-1 (乗法の逆元（inverse）：$\overline{a}\,\overline{x} = \overline{1}$ となる $\overline{x}$；記号 $\overline{a}^{-1}$、$a^{-1} \bmod m$；逆元をもつ元を可逆元（unit、単元）と呼び、その全体を $(\mathbb{Z}/m\mathbb{Z})^\times$ と書く)
+  - Example 4.3-1 ($\mathbb{Z}/7\mathbb{Z}$ の逆元の一覧 $\overline{2}^{-1} = \overline{4}$、$\overline{3}^{-1} = \overline{5}$、$\overline{6}^{-1} = \overline{6}$ などの確認)
+  - Theorem 4.3-1 (逆元の存在条件：$\overline{a}$ が $\mathbb{Z}/m\mathbb{Z}$ で逆元をもつための必要十分条件は $\gcd(a, m) = 1$；逆元はただ一つ)
+  - Proof ($ax \equiv 1$ を $ax + my = 1$ に言い換えて Theorem 2.4-1 を使う；一意性は結合法則による)
+  - Example 4.3-2 ($\mathbb{Z}/8\mathbb{Z}$ の可逆元が $\overline{1}, \overline{3}, \overline{5}, \overline{7}$ でそれぞれ自分自身が逆元であること、$\overline{2}$ は逆元をもたないことの確認)
 
-- **2. 逆元の具体的計算**
-  - Example 4.3-1（$\mathbb{Z}/7\mathbb{Z}$ の乗法逆元：$\overline{1}^{-1} = \overline{1}$、$\overline{2}^{-1} = \overline{4}$（$2 \times 4 = 8 \equiv 1$）、$\overline{3}^{-1} = \overline{5}$、$\overline{4}^{-1} = \overline{2}$、$\overline{5}^{-1} = \overline{3}$、$\overline{6}^{-1} = \overline{6}$（$6 \times 6 = 36 \equiv 1$）の一覧）
-  - Example 4.3-2（$\mathbb{Z}/8\mathbb{Z}$ では $\overline{2}$, $\overline{4}$, $\overline{6}$ は逆元を持たない（$\gcd(2,8) = 2 \neq 1$ など）；逆元を持つのは $\overline{1}, \overline{3}, \overline{5}, \overline{7}$ のみ）
+- **2. 逆元の計算と有限体**
+  - Example 4.3-3 (拡張ユークリッド法による $17^{-1} \bmod 43$ の計算：$1 = 2 \times 43 - 5 \times 17$ から $17^{-1} \equiv 38$；$17 \times 38 = 646 = 15 \times 43 + 1$ で確認する)
+  - Definition 4.3-2 (体（field）：Proposition 4.2-3 の法則をみたし、$1 \neq 0$ で $0$ 以外のすべての元が乗法の逆元をもつ代数系)
+  - Example 4.3-4 ($\mathbb{Q}$、$\mathbb{R}$ は体であり、$\mathbb{Z}$ は $2$ に逆元がないので体でないことの確認)
+  - Corollary 4.3-1 ($m \geq 2$ のとき、$\mathbb{Z}/m\mathbb{Z}$ が体であるための必要十分条件は $m$ が素数であること；素数 $p$ について $\mathbb{Z}/p\mathbb{Z}$ を有限体 $\mathbb{F}_p$ と書く)
+  - Proof (Theorem 4.3-1 により、$1$ から $m - 1$ までのすべてが $m$ と互いに素であることと $m$ が素数であることの同値性に帰着する)
+  - Example 4.3-5 ($\mathbb{F}_7$ で $\overline{3}x = \overline{5}$ を $x = \overline{3}^{-1}\,\overline{5} = \overline{4}$ と解き、$3 \times 4 = 12 \equiv 5$ で確認する)
+  - Remark (有限体 $\mathbb{F}_p$ は符号理論や暗号で使われること；素数べき個の元をもつ有限体 $\mathbb{F}_{p^n}$ が 3-10 体論I で構成されること)
 
 ### §4.4 1次合同方程式の解法
 **内容:** 合同方程式の解の存在条件と解の個数の決定
 
 - **1. 1次合同方程式**
-  - Definition 4.4-1（1次合同方程式：$ax \equiv b \pmod{m}$（$a, b, m \in \mathbb{Z}$、$m > 0$）を未知数 $x$ について解く問題）
-  - Theorem 4.4-1（1次合同方程式の可解性：$ax \equiv b \pmod{m}$ が解を持つ $\Leftrightarrow$ $\gcd(a, m) \mid b$；解は mod $m$ で $\gcd(a, m)$ 個だけ存在する）
-  - Example 4.4-1（$3x \equiv 6 \pmod{9}$；$\gcd(3,9) = 3 \mid 6$ なので解あり；$x \equiv 2 \pmod{3}$（mod $9$ で $3$ 個）；解は $x \equiv 2, 5, 8 \pmod{9}$）
-  - Example 4.4-2（$4x \equiv 3 \pmod{6}$；$\gcd(4,6) = 2$、$2 \nmid 3$ なので解なし）
+  - Definition 4.4-1 (1次合同方程式（linear congruence）$ax \equiv b \pmod{m}$ とその解；解を $m$ を法とする剰余類として数えること)
+  - Example 4.4-1 ($3x \equiv 6 \pmod{9}$ に $x = 0, 1, \ldots, 8$ を代入して解 $x \equiv 2, 5, 8 \pmod{9}$ を求める計算)
+  - Theorem 4.4-1 (1次合同方程式の可解性：$d = \gcd(a, m)$ とすると、$ax \equiv b \pmod{m}$ が解をもつための必要十分条件は $d \mid b$ であり、そのとき解は $m$ を法としてちょうど $d$ 個ある)
+  - Proof (Theorem 2.2-1 による可解性；解全体が $x_0 + (m/d)t$ の形であることを Corollary 2.4-1 とユークリッドの補題で示して個数を数える)
+  - Example 4.4-2 ($12x \equiv 18 \pmod{30}$：$d = 6 \mid 18$ なので $2x \equiv 3 \pmod{5}$ に帰着し、$x \equiv 4 \pmod{5}$ から $30$ を法として $6$ 個の解 $4, 9, 14, 19, 24, 29$ を得る計算)
+  - Example 4.4-3 ($4x \equiv 3 \pmod{6}$ は $\gcd(4, 6) = 2 \nmid 3$ なので解をもたないことの確認)
 
 - **2. 中国剰余定理**
-  - Theorem 4.4-2（中国剰余定理（CRT）：$m_1, \ldots, m_k$ が互いに素な正整数のとき、連立合同方程式 $x \equiv a_1 \pmod{m_1}$、…、$x \equiv a_k \pmod{m_k}$ は mod $M = m_1 \cdots m_k$ で一意な解を持つ）
-  - Example 4.4-3（$x \equiv 2 \pmod{3}$、$x \equiv 3 \pmod{5}$、$x \equiv 2 \pmod{7}$；$M = 105$；$M_1 = 35$、$M_2 = 21$、$M_3 = 15$ とし各逆元を求めて合成：$x \equiv 2 \times 35 \times 2 + 3 \times 21 \times 1 + 2 \times 15 \times 1 \equiv 233 \equiv 23 \pmod{105}$）
-  - Remark（CRT の応用：大きな整数の演算を小さな法での演算に分解して並列化できる（コンピュータ演算への応用）；中国の古典『孫子算経』に由来するアルゴリズム）
+  - Theorem 4.4-2 (中国剰余定理（Chinese remainder theorem, CRT）：$m_1, \ldots, m_k$ が2つずつ互いに素ならば、連立合同式 $x \equiv a_i \pmod{m_i}$（$i = 1, \ldots, k$）は $M = m_1 \cdots m_k$ を法としてただ一つの解をもつ)
+  - Proof ($M_i = M/m_i$ の $m_i$ を法とする逆元 $y_i$ を使って $x = \sum a_i M_i y_i$ を構成する；一意性は Proposition 2.4-3 による)
+  - Example 4.4-4 ($x \equiv 2 \pmod{3}$、$x \equiv 3 \pmod{5}$、$x \equiv 2 \pmod{7}$ の解：$x = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 233 \equiv 23 \pmod{105}$ の計算と検算)
+  - Example 4.4-5 (法が互いに素でない反例：$x \equiv 1 \pmod{4}$ と $x \equiv 2 \pmod{6}$ は偶奇が合わず解をもたないことの確認)
+  - Remark (『孫子算経』の「物不知数」の問題に由来すること；大きな数の計算を小さな法での並列計算に分解する応用と、Theorem 6.2-1 の証明で使うこと)
 
 
 ---
@@ -240,88 +371,344 @@
 **内容:** フェルマーの小定理の主張とその基本的な証明
 
 - **1. フェルマーの小定理**
-  - Theorem 5.1-1（フェルマーの小定理：素数 $p$ と $\gcd(a, p) = 1$ なる整数 $a$ に対して $a^{p-1} \equiv 1 \pmod{p}$；同値な形として $a^p \equiv a \pmod{p}$ はすべての整数 $a$ について成立）
-  - Example 5.1-1（$a = 3$、$p = 7$；$3^6 = 729 = 7 \times 104 + 1 \equiv 1 \pmod 7$；$a = 5$、$p = 11$；$5^{10} = 9765625$；$9765625 / 11 = 887784 \cdots 1$、よって $5^{10} \equiv 1 \pmod{11}$）
+  - Theorem 5.1-1 (フェルマーの小定理（Fermat's little theorem）：素数 $p$ と $p \nmid a$ なる整数 $a$ について $a^{p-1} \equiv 1 \pmod{p}$；すべての整数 $a$ について $a^p \equiv a \pmod{p}$)
+  - Proof ($a, 2a, \ldots, (p-1)a$ が $p$ を法として $1, 2, \ldots, p - 1$ の並べ替えになることを示し、積を比べて Proposition 4.1-3 で $(p-1)!$ を約す)
+  - Example 5.1-1 ($3^6 = 729 = 7 \times 104 + 1$、$2^{10} = 1024 = 11 \times 93 + 1$ による確認)
+  - Example 5.1-2 ($3^{100} \bmod 7$ の計算：$100 = 6 \times 16 + 4$ から $3^{100} \equiv 3^4 \equiv 4$)
+  - Example 5.1-3 (仮定が必要な例：$7^6 \equiv 0 \pmod{7}$；合成数の法では成り立たない例 $2^3 = 8 \equiv 0 \pmod{4}$)
 
-- **2. 証明（2通り）**
-  - Remark（証明1：集合 $\{a, 2a, 3a, \ldots, (p-1)a\}$ は mod $p$ で $\{1, 2, \ldots, p-1\}$ の置換をなすことを示し、積を比較する；$(p-1)! \cdot a^{p-1} \equiv (p-1)! \pmod{p}$、$\gcd((p-1)!, p) = 1$ なので両辺 $(p-1)!$ で割れる）
-  - Remark（証明2（二項定理によるもの）：$(a+1)^p \equiv a^p + 1 \pmod{p}$（$p$ が素数のとき $\binom{p}{k} \equiv 0 \pmod{p}$（$1 \leq k \leq p-1$））を用いた帰納法）
+- **2. 二項係数による別証明**
+  - Lemma 5.1-1 (素数 $p$ と $1 \leq k \leq p - 1$ について $p \mid \binom{p}{k}$)
+  - Proof ($k!\,(p-k)! \binom{p}{k} = p!$ の両辺の素因数 $p$ を比べ、Corollary 3.1-1 を使う)
+  - Example 5.1-4 ($\binom{7}{k}$ が $7, 21, 35, 35, 21, 7$ でいずれも $7$ の倍数；合成数 $6$ では $\binom{6}{2} = 15$ が $6$ の倍数でないことの確認)
+  - Proposition 5.1-1 ($(a + b)^p \equiv a^p + b^p \pmod{p}$)
+  - Proof (二項定理と Lemma 5.1-1)
+  - Proposition 5.1-2 (すべての非負整数 $a$ について $a^p \equiv a \pmod{p}$（Theorem 5.1-1 の別証明）)
+  - Proof ($a$ についての帰納法で $(a + 1)^p \equiv a^p + 1$ を使う)
+  - Remark (1640年のフェルマーの書簡で述べられ、最初の証明はオイラーによること；「小定理」は「最終定理」と区別するための呼び名であること)
 
 ### §5.2 ウィルソンの定理
 **内容:** ウィルソンの定理の主張と素数判定への応用
 
 - **1. ウィルソンの定理**
-  - Theorem 5.2-1（ウィルソンの定理：$p$ が素数 $\Leftrightarrow$ $(p-1)! \equiv -1 \pmod{p}$）
-  - Example 5.2-1（$p = 5$；$4! = 24 = 5 \times 5 - 1 \equiv -1 \pmod{5}$；$p = 7$；$6! = 720 = 7 \times 103 - 1 \equiv -1 \pmod{7}$；$p = 11$；$10! = 3628800 \equiv -1 \pmod{11}$ の確認）
-  - Remark（素数判定法としての限界：$(p-1)!$ を実際に計算するのは $p$ が大きい場合に現実的でない；ウィルソンの定理は理論的重要性が高いが実用的な素数判定には使われない）
+  - Lemma 5.2-1 (素数 $p$ について $x^2 \equiv 1 \pmod{p}$ の解は $x \equiv \pm 1$ だけである)
+  - Proof ($p \mid (x - 1)(x + 1)$ に Theorem 3.1-1 を適用する)
+  - Example 5.2-1 ($p = 7$ では $x^2 \equiv 1$ の解が $1, 6$ だけ；合成数 $8$ では $1, 3, 5, 7$ の4つが解になることの確認)
+  - Theorem 5.2-1 (ウィルソンの定理（Wilson's theorem）：$n \geq 2$ が素数であるための必要十分条件は $(n-1)! \equiv -1 \pmod{n}$)
+  - Proof ($2$ から $p - 2$ までを互いに逆元どうしの組に分けて積が $1$ になることを示す；逆は $n$ の約数 $a$ が $(n-1)!$ と $(n-1)! + 1$ の両方を割り切ることから)
+  - Example 5.2-2 ($p = 7$ で $2 \times 4 \equiv 1$、$3 \times 5 \equiv 1$ と組にして $6! \equiv 6 \equiv -1$；$6! = 720 = 7 \times 103 - 1$ で確認する)
 
-### §5.3 フェルマーの小定理と RSA 暗号への応用
+- **2. 素数判定への応用とその限界**
+  - Proposition 5.2-1 ($n > 4$ が合成数ならば $(n-1)! \equiv 0 \pmod{n}$)
+  - Proof ($n = ab$（$1 < a < b < n$）と書ける場合と $n = a^2$（$a > 2$）の場合に分ける)
+  - Example 5.2-3 ($5! = 120 \equiv 0 \pmod{6}$、$8! = 40320 \equiv 0 \pmod{9}$ と、例外 $3! = 6 \equiv 2 \pmod{4}$ の確認)
+  - Remark ($(n-1)!$ の計算は $n$ が大きいと現実的でなく、実用的な素数判定には使われないこと；実用的な判定法はフェルマーの小定理に基づくこと（§5.4）)
+
+### §5.3 フェルマーの小定理とRSA暗号への応用
 **内容:** RSA 暗号の仕組みにおける基礎定理の役割
 
-- **1. RSA 暗号の原理（概説）**
-  - Remark（RSA 暗号の骨格：大きな素数 $p, q$ を選び $n = pq$ とする；$\phi(n) = (p-1)(q-1)$ と互いに素な $e$ を選び、$ed \equiv 1 \pmod{\phi(n)}$ を満たす $d$ を求める；暗号化 $C \equiv M^e \pmod{n}$、復号 $M \equiv C^d \pmod{n}$）
-  - Theorem 5.3-1（RSA 復号の正当性：$\gcd(M, n) = 1$ のとき $C^d = M^{ed} = M^{1 + k\phi(n)} \equiv M \pmod{n}$；フェルマーの小定理（またはその一般化であるオイラーの定理）が鍵となる）
-  - Example 5.3-1（小さな RSA の例：$p = 11$、$q = 13$、$n = 143$、$\phi(n) = 120$；$e = 7$（$\gcd(7,120) = 1$）；拡張ユークリッド法で $d = 103$（$7 \times 103 = 721 = 6 \times 120 + 1$）；$M = 9$ の暗号化 $C = 9^7 \pmod{143}$、復号 $C^{103} \pmod{143}$）
+- **1. RSA 暗号の仕組み**
+  - Definition 5.3-1 (RSA 暗号（RSA cryptosystem）：異なる素数 $p, q$ と $n = pq$、$(p-1)(q-1)$ と互いに素な $e$、$ed \equiv 1 \pmod{(p-1)(q-1)}$ となる $d$ を選び、$(n, e)$ を公開鍵、$d$ を秘密鍵とする；暗号化 $C = M^e \bmod n$、復号 $C^d \bmod n$)
+  - Example 5.3-1 ($p = 11$、$q = 13$、$n = 143$、$(p-1)(q-1) = 120$、$e = 7$、$d = 103$（$7 \times 103 = 721 = 6 \times 120 + 1$）で $M = 9$ を暗号化し $C = 48$ を得る計算)
+
+- **2. 復号の正当性**
+  - Lemma 5.3-1 (素数 $p$、非負整数 $t$、任意の整数 $M$ について $M^{1 + t(p-1)} \equiv M \pmod{p}$)
+  - Proof ($p \mid M$ の場合と、そうでない場合にフェルマーの小定理を使う場合に分ける)
+  - Theorem 5.3-1 (RSA 復号の正当性：すべての整数 $M$ について $M^{ed} \equiv M \pmod{n}$)
+  - Proof (Lemma 5.3-1 を $p$ と $q$ のそれぞれに適用し、Proposition 2.4-3 で $pq$ を法とする合同式にまとめる)
+  - Example 5.3-2 ($C = 48$ の復号を $11$ と $13$ を法として別々に確かめる計算；$n$ と互いに素でない $M = 13$ でも $13^{721} \equiv 13 \pmod{143}$ となることの確認)
+  - Remark (1977年にリベスト、シャミア、エーデルマンが発表したこと；安全性は $n$ の素因数分解の難しさに依存し、実用では $2048$ ビット程度の $n$ と、詳細は A-7 暗号理論で扱う追加の工夫が使われること)
 
 ### §5.4 べき乗の高速計算
 **内容:** 反復自乗法と合同式を用いた効率的なべき乗計算
 
-- **1. 反復自乗法（バイナリ法）**
-  - Definition 5.4-1（反復自乗法：$a^n \pmod{m}$ を計算する際、$n$ の二進数表示 $n = \sum_{i} b_i 2^i$ を使い $a, a^2, a^4, a^8, \ldots$ を順次二乗しながら $b_i = 1$ の項を掛け合わせる手法）
-  - Theorem 5.4-1（反復自乗法の計算量：$a^n \pmod{m}$ の計算に要する乗算回数は $O(\log n)$ 回で済む（単純な繰り返し乗算の $O(n)$ 回と比べて指数的に速い））
-  - Example 5.4-1（$3^{19} \pmod{7}$ の計算；$19 = 10011_2$；$3^1 = 3$、$3^2 = 9 \equiv 2$、$3^4 \equiv 4$、$3^8 \equiv 2$、$3^{16} \equiv 4$；$3^{19} = 3^{16} \times 3^2 \times 3^1 \equiv 4 \times 2 \times 3 = 24 \equiv 3 \pmod 7$；計算ステップの削減の確認）
-  - Example 5.4-2（RSA 暗号の文脈での応用：$n$ が1000桁の整数であっても $O(\log n) \approx 3000$ 回程度の乗算で $a^n \pmod{m}$ が計算できることの重要性）
+- **1. 反復二乗法**
+  - Definition 5.4-1 (反復二乗法（repeated squaring、反復自乗法、バイナリ法、square-and-multiply）：$n$ の2進表示を使い、$a, a^2, a^4, \ldots$ を順に二乗して作り、2進表示の $1$ の桁に対応するものを掛け合わせて $a^n \bmod m$ を計算する方法)
+  - Example 5.4-1 ($3^{19} \bmod 7$ の計算：$19 = 10011_{(2)}$、$3^{16} \cdot 3^2 \cdot 3 \equiv 4 \cdot 2 \cdot 3 \equiv 3$；フェルマーの小定理による検算)
+  - Theorem 5.4-1 (反復二乗法の計算量：$a^n \bmod m$ の計算に必要な乗算は $2 \lfloor \log_2 n \rfloor$ 回以下)
+  - Proof ($2^L \leq n < 2^{L+1}$ とすると二乗が $L$ 回、掛け合わせが高々 $L$ 回であることを数える)
+  - Example 5.4-2 ($n = 1000$ のとき乗算が $18$ 回以下で済み、単純な繰り返しの $999$ 回と比べて大幅に少ないことの確認)
+
+- **2. 応用**
+  - Example 5.4-3 (Example 5.3-1 の復号 $48^{103} \bmod 143$ を、$103 = 1100111_{(2)}$ と $48^{2^i} \bmod 143$ の表から計算して $9$ を得る)
+  - Proposition 5.4-1 (フェルマーテスト：$n \nmid a$ かつ $a^{n-1} \not\equiv 1 \pmod{n}$ となる $a$ があれば $n$ は合成数である)
+  - Proof (フェルマーの小定理の対偶)
+  - Example 5.4-4 ($n = 91$、$a = 2$ について $2^{90} \bmod 91$ を $7$ と $13$ を法として計算し、$1$ でないことから $91$ が合成数と判定する計算)
+  - Remark (フェルマーテストを通過する合成数（カーマイケル数、最小のものは $561 = 3 \times 11 \times 17$）があること；これを改良したミラー・ラビン判定法が実用されていること)
 
 
 ---
 
 ## Chapter 6: オイラーのトーシェント関数
-**テーマ:** $\varphi(n)$ の性質、オイラーの定理
+**テーマ:** $\phi(n)$ の性質、オイラーの定理
 
-### §6.1 $\varphi(n)$ の定義と計算公式
-**内容:** オイラーのトーティエント関数 $\varphi(n)$ の定義と素数べきでの公式
+### §6.1 $\phi(n)$ の定義と計算公式
+**内容:** オイラーのトーシェント関数 $\phi(n)$ の定義と素数べきでの公式
 
-- **1. オイラーのトーティエント関数**
-  - Definition 6.1-1（オイラーのトーティエント関数：$\varphi(n)$ を $1 \leq k \leq n$ かつ $\gcd(k, n) = 1$ を満たす整数 $k$ の個数とする）
-  - Example 6.1-1（$\varphi(1) = 1$；$\varphi(2) = 1$；$\varphi(6) = 2$（$k = 1, 5$）；$\varphi(7) = 6$（$k = 1,2,3,4,5,6$；$7$ は素数）；$\varphi(12) = 4$（$k = 1, 5, 7, 11$））
+- **1. オイラーのトーシェント関数**
+  - Definition 6.1-1 (オイラーのトーシェント関数（Euler's totient function、オイラーの $\phi$ 関数）$\phi(n)$：$1$ 以上 $n$ 以下で $n$ と互いに素な整数の個数；記号 $\phi(n)$、$\varphi(n)$)
+  - Example 6.1-1 ($\phi(1) = 1$、$\phi(6) = 2$、$\phi(7) = 6$、$\phi(12) = 4$ の列挙による計算)
+  - Proposition 6.1-1 ($\phi(n)$ は可逆元の個数 $|(\mathbb{Z}/n\mathbb{Z})^\times|$ に等しい；$n \geq 2$ のとき $n$ が素数であることと $\phi(n) = n - 1$ は同値)
+  - Proof (Theorem 4.3-1 と完全剰余系 $\{1, \ldots, n\}$；$1 < a < n$ の約数があれば $\phi(n) < n - 1$ となる)
+  - Example 6.1-2 ($\phi(9) = 6$ と、$\mathbb{Z}/9\mathbb{Z}$ の可逆元 $\overline{1}, \overline{2}, \overline{4}, \overline{5}, \overline{7}, \overline{8}$ の確認)
 
 - **2. 素数べきの場合の公式**
-  - Theorem 6.1-1（素数べきの $\varphi$：素数 $p$ と $k \geq 1$ に対して $\varphi(p^k) = p^k - p^{k-1} = p^{k-1}(p-1)$）
-  - Remark（証明：$1$ から $p^k$ のうち $p$ の倍数の個数は $p^{k-1}$ 個；それ以外が $p$ と互いに素）
-  - Example 6.1-2（$\varphi(8) = \varphi(2^3) = 2^2 \times 1 = 4$；$\varphi(27) = \varphi(3^3) = 3^2 \times 2 = 18$；$\varphi(25) = \varphi(5^2) = 5 \times 4 = 20$）
+  - Theorem 6.1-1 (素数 $p$ と $k \geq 1$ について $\phi(p^k) = p^k - p^{k-1} = p^{k-1}(p - 1)$)
+  - Proof ($p^k$ と互いに素でない数は $p$ の倍数であり、$1$ から $p^k$ までに $p^{k-1}$ 個あることを数える)
+  - Example 6.1-3 ($\phi(8) = 4$、$\phi(27) = 18$、$\phi(25) = 20$ の計算と、$\phi(8)$ の列挙による検算)
+  - Remark (関数そのものは1763年にオイラーが導入し、「トーシェント」の名はシルベスターによること)
 
-### §6.2 $\varphi$ の乗法性
+### §6.2 $\phi$ の乗法性
 **内容:** 互いに素な整数に対する乗法性の証明
 
 - **1. 乗法性**
-  - Theorem 6.2-1（$\varphi$ の乗法性：$\gcd(m, n) = 1$ ならば $\varphi(mn) = \varphi(m)\varphi(n)$）
-  - Remark（証明：中国剰余定理により $\mathbb{Z}/mn\mathbb{Z} \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}$（環の同型）；この同型が乗法的可逆元の集合を対応させることから従う）
+  - Definition 6.2-1 (乗法的関数（multiplicative function）：$\gcd(m, n) = 1$ のとき $f(mn) = f(m)f(n)$ をみたす関数；すべての $m, n$ で成り立つときは完全乗法的（completely multiplicative）)
+  - Example 6.2-1 ($f(n) = n^2$ は完全乗法的であること；約数の個数 $\tau(n)$ について $\tau(12) = 6 = \tau(4)\tau(3)$ だが $\tau(4) = 3 \neq \tau(2)^2$ であることの確認)
+  - Lemma 6.2-1 ($\gcd(m, n) = 1$ のとき、$\gcd(a, mn) = 1$ であることと $\gcd(a, m) = \gcd(a, n) = 1$ は同値である)
+  - Proof (Proposition 2.4-2 と、公約数が約数の約数であること)
+  - Theorem 6.2-1 ($\phi$ の乗法性：$\gcd(m, n) = 1$ ならば $\phi(mn) = \phi(m)\phi(n)$)
+  - Proof (中国剰余定理により $mn$ を法とする剰余類と、$m$ と $n$ を法とする剰余類の組が一対一に対応し、Lemma 6.2-1 により互いに素なもの同士が対応することを示す)
+  - Example 6.2-2 ($\phi(15) = 8 = \phi(3)\phi(5)$ の列挙による確認；互いに素でない場合の反例 $\phi(4) = 2 \neq \phi(2)^2 = 1$)
 
-- **2. 一般の $n$ の計算公式**
-  - Corollary 6.2-1（$\varphi$ の一般公式：$n = p_1^{e_1} \cdots p_k^{e_k}$ のとき $\varphi(n) = n\displaystyle\prod_{p \mid n}\!\!\left(1 - \frac{1}{p}\right) = \prod_{i=1}^k p_i^{e_i - 1}(p_i - 1)$）
-  - Example 6.2-1（$\varphi(360)$；$360 = 2^3 \times 3^2 \times 5$；$\varphi(360) = 360 \times \dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{4}{5} = 96$；RSA 暗号で $n = pq$ の場合 $\varphi(n) = (p-1)(q-1) = pq - p - q + 1$ の特別な簡単さの確認）
+- **2. 一般の $n$ に対する公式**
+  - Corollary 6.2-1 ($n = p_1^{e_1} \cdots p_k^{e_k}$ のとき $\phi(n) = \prod p_i^{e_i - 1}(p_i - 1) = n \prod (1 - 1/p_i)$)
+  - Proof (Theorem 6.2-1 を繰り返し使い、Theorem 6.1-1 を代入する)
+  - Example 6.2-3 ($\phi(360) = 360 \times \frac{1}{2} \times \frac{2}{3} \times \frac{4}{5} = 96$ の計算)
+  - Example 6.2-4 (異なる素数 $p, q$ について $\phi(pq) = (p-1)(q-1)$；$\phi(143) = 120$ が §5.3 の RSA の例の数と一致することの確認)
+  - Remark (RSA の $n = pq$ について $\phi(n)$ を知ることは素因数分解と同じ難しさであること：$p + q = n - \phi(n) + 1$ から2次方程式で $p, q$ が求まる)
 
 ### §6.3 オイラーの定理
 **内容:** フェルマーの小定理の一般化としてのオイラーの定理とその証明
 
 - **1. オイラーの定理**
-  - Theorem 6.3-1（オイラーの定理：$\gcd(a, m) = 1$ ならば $a^{\varphi(m)} \equiv 1 \pmod{m}$）
-  - Remark（フェルマーの小定理は $m = p$（素数）の特別な場合；$\varphi(p) = p - 1$ だから $a^{p-1} \equiv 1 \pmod{p}$ が再現される）
-  - Remark（証明の方針：$\gcd(a,m) = 1$ のとき、$\{a \cdot r \pmod{m} \mid r \in (\mathbb{Z}/m\mathbb{Z})^\times\}$ は $(\mathbb{Z}/m\mathbb{Z})^\times$ と一致する；その元の積を両辺で比較する（フェルマーの小定理と同様の議論））
+  - Definition 6.3-1 (既約剰余系（reduced residue system）：$m$ と互いに素な剰余類のそれぞれから一つずつ代表を選んだ $\phi(m)$ 個の整数)
+  - Example 6.3-1 ($m = 12$ について $\{1, 5, 7, 11\}$ と $\{1, -1, 5, -5\}$ がともに既約剰余系であることの確認)
+  - Lemma 6.3-1 ($\{r_1, \ldots, r_{\phi(m)}\}$ が既約剰余系で $\gcd(a, m) = 1$ ならば、$\{ar_1, \ldots, ar_{\phi(m)}\}$ も既約剰余系である)
+  - Proof (Proposition 2.4-2 で $m$ と互いに素であること、Proposition 4.1-3 で互いに合同でないことを示す)
+  - Theorem 6.3-1 (オイラーの定理（Euler's theorem）：$\gcd(a, m) = 1$ ならば $a^{\phi(m)} \equiv 1 \pmod{m}$)
+  - Proof (Lemma 6.3-1 の2つの既約剰余系の積を比べ、Proposition 4.1-3 で約す)
+  - Example 6.3-2 ($5^4 = 625 = 52 \times 12 + 1$ による $m = 12$ の確認；$m = p$ のとき $\phi(p) = p - 1$ でフェルマーの小定理に戻ることの確認)
 
 - **2. 応用例**
-  - Example 6.3-1（$\gcd(5, 12) = 1$；$\varphi(12) = 4$；$5^4 = 625 = 52 \times 12 + 1 \equiv 1 \pmod{12}$ の確認）
-  - Example 6.3-2（$2^{100} \pmod{35}$；$\gcd(2,35) = 1$、$\varphi(35) = \varphi(5)\varphi(7) = 4 \times 6 = 24$；$100 = 4 \times 24 + 4$；$2^{100} = (2^{24})^4 \times 2^4 \equiv 1^4 \times 16 = 16 \pmod{35}$）
+  - Example 6.3-3 ($2^{100} \bmod 35$ の計算：$\phi(35) = 24$、$100 = 4 \times 24 + 4$ から $2^{100} \equiv 16$)
+  - Example 6.3-4 ($7^{222}$ の下2桁の計算：$\phi(100) = 40$ から $7^{222} \equiv 7^{22}$、さらに $7^4 \equiv 1 \pmod{100}$ を使って $49$)
+  - Corollary 6.3-1 (一般の $n$ についての RSA 型の等式：$ed \equiv 1 \pmod{\phi(n)}$ かつ $\gcd(M, n) = 1$ ならば $M^{ed} \equiv M \pmod{n}$)
+  - Proof ($ed = 1 + t\phi(n)$ とおいてオイラーの定理を使う)
+  - Remark (オイラーの定理は、有限群の元の位数が群の位数を割り切るというラグランジュの定理の特別な場合であり、2-8 群論I で一般化されること)
 
-### §6.4 $\varphi$ の合計公式と素因数分解への応用
+### §6.4 $\phi$ の合計公式と素因数分解への応用
 **内容:** 約数にわたる和の公式と直接計算への応用
 
 - **1. 約数和の公式**
-  - Theorem 6.4-1（$\varphi$ の約数和：$\displaystyle\sum_{d \mid n} \varphi(d) = n$；すなわち $n$ の正の約数 $d$ にわたる $\varphi(d)$ の和は $n$ に等しい）
-  - Remark（証明：分数 $\{1/n, 2/n, \ldots, n/n\}$ を既約分数 $k/d$（$d \mid n$、$\gcd(k,d) = 1$）に書き直すと、分母 $d$ を持つものの個数がちょうど $\varphi(d)$ 個になることから従う）
-  - Example 6.4-1（$n = 12$；$d = 1, 2, 3, 4, 6, 12$；$\varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6) + \varphi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12$ の確認）
+  - Theorem 6.4-1 (ガウスの公式：$n$ の正の約数 $d$ にわたる和について $\sum_{d \mid n} \phi(d) = n$)
+  - Proof ($1$ から $n$ までの整数を $\gcd(k, n)$ の値で分類し、$\gcd(k, n) = g$ となるものが $\phi(n/g)$ 個あることを数える)
+  - Example 6.4-1 ($n = 12$ で $\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12$ の確認と、分数 $k/12$ を既約分数に直した分母による分類)
 
-- **2. メビウス関数と素因数分解への展望**
-  - Definition 6.4-1（メビウス関数：$\mu(n) = 1$（$n = 1$のとき）、$\mu(n) = (-1)^k$（$n$ が $k$ 個の相異なる素因数の積のとき）、$\mu(n) = 0$（$n$ が平方因子を持つとき））
-  - Theorem 6.4-2（メビウスの反転公式：$f(n) = \displaystyle\sum_{d \mid n} g(d)$ ならば $g(n) = \displaystyle\sum_{d \mid n} \mu(n/d) f(d)$；特に $\varphi(n) = \displaystyle\sum_{d \mid n} \mu(n/d) d$ が成立する）
-  - Remark（メビウス関数は解析的数論において重要な役割を果たし、リーマンのゼータ関数 $\zeta(s)$ との関係（$1/\zeta(s) = \displaystyle\sum_{n=1}^\infty \mu(n)/n^s$）を通じて素数分布の研究へと繋がる；詳細は解析的数論（5-9）で扱う）
+- **2. メビウス関数と反転公式**
+  - Definition 6.4-1 (メビウス関数（Möbius function）$\mu(n)$：$\mu(1) = 1$、$n$ が相異なる $k$ 個の素数の積なら $(-1)^k$、平方因子をもてば $0$)
+  - Example 6.4-2 ($\mu(1), \ldots, \mu(12)$ の値 $1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0$ の計算)
+  - Lemma 6.4-1 ($\sum_{d \mid n} \mu(d)$ は $n = 1$ のとき $1$、$n \geq 2$ のとき $0$)
+  - Proof (平方因子をもたない約数だけが寄与し、相異なる素因数の部分集合の数え上げから二項定理で $(1 - 1)^k = 0$)
+  - Example 6.4-3 ($n = 12$ で $\mu(1) + \mu(2) + \mu(3) + \mu(4) + \mu(6) + \mu(12) = 0$ の確認)
+  - Theorem 6.4-2 (メビウスの反転公式（Möbius inversion formula）：$f(n) = \sum_{d \mid n} g(d)$ ならば $g(n) = \sum_{d \mid n} \mu(n/d) f(d)$)
+  - Proof (右辺に $f$ の定義を代入して和の順序を入れ替え、Lemma 6.4-1 を使う)
+  - Corollary 6.4-1 ($\phi(n) = \sum_{d \mid n} \mu(d) \, n/d$)
+  - Proof (Theorem 6.4-1 に反転公式を適用する)
+  - Example 6.4-4 ($n = 12$ で $12 - 6 - 4 + 2 = 4 = \phi(12)$ の確認と、Corollary 6.2-1 の積の公式を展開した式との一致の確認)
+  - Remark (メビウス関数はリーマンのゼータ関数の逆数 $1/\zeta(s) = \sum \mu(n) n^{-s}$ の係数として現れ、素数分布の研究に使われること；5-9 解析的数論への接続)
+
+
+---
+
+## Chapter 7: 連分数
+**テーマ:** 有理数・無理数の連分数展開と、近似の理論
+
+### §7.1 有理数の連分数展開
+**内容:** ユークリッドの互除法との関係、有限連分数と収束子
+
+- **1. 有限連分数と互除法**
+  - Definition 7.1-1 (有限連分数（finite continued fraction）$[a_0; a_1, \ldots, a_n]$；整数 $a_0$ と正の整数 $a_1, \ldots, a_n$ からなる単純連分数（simple continued fraction、正則連分数）と部分商（partial quotient）)
+  - Example 7.1-1 ($[2; 3, 4] = 2 + 1/(3 + 1/4) = 30/13$ の計算)
+  - Theorem 7.1-1 (有理数はすべて有限単純連分数で表せ、部分商は互除法の商として得られる)
+  - Proof (分母についての強い帰納法で、除算の原理 $a = bq + r$ を $a/b = q + 1/(b/r)$ と読み替える)
+  - Example 7.1-2 ($67/24$ に互除法を適用し、商 $2, 1, 3, 1, 4$ から $67/24 = [2; 1, 3, 1, 4]$ を得て検算する)
+  - Proposition 7.1-1 (最後の部分商を $2$ 以上（$n \geq 1$ のとき）とする表示は一意である)
+  - Proof (末尾以外の部分を $1$ より大きい数として、$a_0$ が $x$ 以下の最大の整数であることを示し、$n$ についての帰納法)
+  - Example 7.1-3 ($[2; 1, 3, 1, 4] = [2; 1, 3, 1, 3, 1]$ となり、末尾の条件がないと一意性が崩れることの確認)
+
+- **2. 収束子とその漸化式**
+  - Definition 7.1-2 (収束子（convergent、近似分数）$C_k = [a_0; a_1, \ldots, a_k]$ と、漸化式 $p_k = a_k p_{k-1} + p_{k-2}$、$q_k = a_k q_{k-1} + q_{k-2}$（$p_{-2} = 0$、$p_{-1} = 1$、$q_{-2} = 1$、$q_{-1} = 0$）で定まる数列)
+  - Example 7.1-4 ($67/24$ の $p_k$、$q_k$ の表と、収束子 $2, 3, 11/4, 14/5, 67/24$ の直接計算との一致)
+  - Theorem 7.1-2 (正の実数 $x$ について $[a_0; a_1, \ldots, a_{k-1}, x] = (x p_{k-1} + p_{k-2})/(x q_{k-1} + q_{k-2})$；特に $C_k = p_k / q_k$)
+  - Proof ($k$ についての帰納法で、末尾を $a_{k-1} + 1/x$ に置き換える)
+  - Theorem 7.1-3 ($p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$；特に $p_k$ と $q_k$ は互いに素で、$p_k / q_k$ は既約分数)
+  - Proof (漸化式を代入して $k$ についての帰納法；互いに素であることは Theorem 2.4-1)
+  - Example 7.1-5 ($67/24$ の表で $p_1 q_0 - p_0 q_1 = 1$、$p_4 q_3 - p_3 q_4 = 67 \times 5 - 14 \times 24 = -1$ の確認)
+  - Corollary 7.1-1 (既約分数 $a/b = [a_0; \ldots, a_n]$ について $a q_{n-1} - b p_{n-1} = (-1)^{n-1}$ であり、1次不定方程式 $ax + by = 1$ の解が収束子から読み取れる)
+  - Proof (Theorem 7.1-3 で $k = n$ とし、既約分数の表示の一意性から $p_n = a$、$q_n = b$)
+  - Example 7.1-6 ($67x + 24y = 1$ の解 $(x, y) = (-5, 14)$ を収束子 $14/5$ から読み取り、$-335 + 336 = 1$ で確認する)
+  - Remark (連分数は互除法を記録したものであること；ホイヘンスが惑星儀の歯車比の設計に収束子を使った歴史)
+
+### §7.2 無理数の無限連分数展開
+**内容:** 連分数展開の存在と一意性、収束子の漸化式
+
+- **1. 連分数展開のアルゴリズム**
+  - Definition 7.2-1 (床関数（floor function、ガウス記号）$\lfloor x \rfloor$、$[x]$ と、実数 $x$ の連分数展開アルゴリズム：$x_0 = x$、$a_k = \lfloor x_k \rfloor$、$x_{k+1} = 1/(x_k - a_k)$；$x_k$ を完全商（complete quotient）と呼ぶ)
+  - Example 7.2-1 ($\sqrt{2}$ に適用して $x_1 = x_2 = \cdots = \sqrt{2} + 1$ となり、部分商が $1, 2, 2, 2, \ldots$ となる計算)
+  - Proposition 7.2-1 ($x$ が無理数ならアルゴリズムは停止せず、$k \geq 1$ で $x_k > 1$、$a_k \geq 1$ であり、すべての $k$ で $x = [a_0; a_1, \ldots, a_{k-1}, x_k]$)
+  - Proof (無理数から整数を引いた逆数は無理数であることと、$0 < x_k - a_k < 1$ を使う帰納法)
+  - Example 7.2-2 ($\pi = 3.14159\ldots$ の部分商 $3, 7, 15, 1, 292$ と収束子 $3$、$22/7$、$333/106$、$355/113$ の計算)
+
+- **2. 収束と一意性**
+  - Theorem 7.2-1 (無理数 $x$ の収束子について $x - p_k/q_k = (-1)^k / (q_k(x_{k+1} q_k + q_{k-1}))$；したがって $|x - p_k/q_k| < 1/(q_k q_{k+1})$ で、偶数番目は $x$ より小さく奇数番目は大きく、$p_k/q_k \to x$)
+  - Proof (Theorem 7.1-2 で $x = [a_0; \ldots, a_k, x_{k+1}]$ と書き、Theorem 7.1-3 を使う；$q_k \geq F_{k+1}$ から $q_k \to \infty$)
+  - Example 7.2-3 ($\sqrt{2}$ の収束子 $1, 3/2, 7/5, 17/12$ が $\sqrt{2}$ の両側に交互に並び、誤差が評価式の範囲に入ることの確認)
+  - Theorem 7.2-2 (整数 $a_0$ と正の整数 $a_1, a_2, \ldots$ の任意の列について、$[a_0; a_1, \ldots, a_k]$ は $k \to \infty$ で収束し、極限 $\alpha$ は無理数で、その連分数展開は元の列 $(a_k)$ に一致する)
+  - Proof (隣り合う収束子の差が $1/(q_k q_{k-1})$ であることからコーシー列を示し、末尾 $\alpha_k$ について $\alpha_k = a_k + 1/\alpha_{k+1}$、$\alpha_{k+1} > 1$ から $a_k = \lfloor \alpha_k \rfloor$ を導く；有理数の展開は有限で終わること（Theorem 7.1-1）を使う)
+  - Definition 7.2-2 (無限連分数（infinite continued fraction）$[a_0; a_1, a_2, \ldots]$ を収束子の極限として定め、無理数の連分数展開と呼ぶ)
+  - Example 7.2-4 ($[1; 1, 1, \ldots] = \alpha$ が $\alpha = 1 + 1/\alpha$ をみたし黄金比 $(1 + \sqrt{5})/2$ になること；収束子がフィボナッチ数の比 $F_{k+2}/F_{k+1}$ であることの確認)
+  - Remark ($\pi$ の部分商には規則性が知られていないのに対し、$e = [2; 1, 2, 1, 1, 4, 1, 1, 6, \ldots]$ には規則性があること；祖沖之の密率 $355/113$)
+
+### §7.3 収束子と最良近似
+**内容:** 収束子による近似の精度、ディリクレの近似定理
+
+- **1. 収束子による近似の精度**
+  - Theorem 7.3-1 (無理数 $x$ の収束子は $|x - p_k/q_k| < 1/q_k^2$ をみたす)
+  - Proof (Theorem 7.2-1 と $q_{k+1} \geq q_k$)
+  - Example 7.3-1 ($|\pi - 22/7| \approx 0.00126 < 1/49$、$|\pi - 355/113| \approx 2.7 \times 10^{-7} < 1/113^2$ の確認)
+  - Proposition 7.3-1 (隣り合う2つの収束子の少なくとも一方は $|x - p/q| < 1/(2q^2)$ をみたす)
+  - Proof ($x$ が2つの収束子の間にあることと、相加相乗平均の不等式による背理法)
+  - Example 7.3-2 ($\sqrt{2}$ の収束子 $3/2$、$7/5$ について誤差と $1/(2q^2)$ を比べる計算)
+
+- **2. ディリクレの近似定理**
+  - Theorem 7.3-2 (ディリクレの近似定理（Dirichlet's approximation theorem）：実数 $x$ と正の整数 $N$ に対し、$1 \leq q \leq N$ かつ $|qx - p| < 1/N$ となる整数 $p, q$ が存在する)
+  - Proof ($qx$ の小数部分 $N + 1$ 個を長さ $1/N$ の $N$ 個の区間に分ける鳩の巣原理)
+  - Example 7.3-3 ($x = \sqrt{2}$、$N = 10$ のとき $q = 5$、$p = 7$ で $|5\sqrt{2} - 7| \approx 0.071 < 0.1$ となることの確認)
+  - Corollary 7.3-1 (無理数 $x$ に対し、$|x - p/q| < 1/q^2$ をみたす既約分数 $p/q$ は無限に存在する)
+  - Proof (有限個しかないと仮定し、それらの誤差より小さい $1/N$ で Theorem 7.3-2 を適用して新しい分数を得る)
+  - Example 7.3-4 (有理数では成り立たない例：$x = a/b$ と異なる $p/q$ は $|x - p/q| \geq 1/(bq)$ をみたし、$|x - p/q| < 1/q^2$ となる $q$ は $b$ 未満に限られることの確認)
+
+- **3. 最良近似**
+  - Theorem 7.3-3 (最良近似の定理：$0 < q < q_{k+1}$ をみたす整数 $p, q$ について $|qx - p| \geq |q_k x - p_k|$ であり、等号は $(p, q) = (p_k, q_k)$ のときに限る)
+  - Proof ($(p, q) = u(p_k, q_k) + v(p_{k+1}, q_{k+1})$ と整数 $u, v$ で書き（Theorem 7.1-3）、$u$ と $v$ が異符号、$q_k x - p_k$ と $q_{k+1}x - p_{k+1}$ が異符号であることを使う)
+  - Corollary 7.3-2 ($k \geq 1$ のとき、分母が $q_k$ 以下で $p_k/q_k$ と異なる分数 $p/q$ は $|x - p/q| > |x - p_k/q_k|$ をみたす)
+  - Proof (Theorem 7.3-3 に $q \leq q_k$ を代入する)
+  - Example 7.3-5 (分母が $113$ 以下の分数の中で $355/113$ が $\pi$ に最も近いこと；$311/99$ の誤差 $1.8 \times 10^{-4}$ との比較)
+  - Theorem 7.3-4 (ルジャンドルの判定法：既約分数 $p/q$（$q \geq 1$）が $|x - p/q| < 1/(2q^2)$ をみたせば、$p/q$ は $x$ の収束子である)
+  - Proof ($q_k \leq q < q_{k+1}$ となる $k$ をとり、Theorem 7.3-3 と $|p/q - p_k/q_k| \geq 1/(q q_k)$ から矛盾を導く)
+  - Example 7.3-6 ($|\sqrt{2} - 17/12| < 1/288$ なので $17/12$ は収束子；$10/7$ は条件をみたさず、実際に収束子でないことの確認)
+  - Remark (暦の閏年の規則が1年の日数の小数部分 $0.2422$ の連分数近似 $1/4$、$7/29$、$8/33$、$31/128$ と関係すること)
+
+### §7.4 周期連分数と二次無理数
+**内容:** ラグランジュの定理、$\sqrt{2}$ や黄金比の連分数展開
+
+- **1. 二次無理数と共役**
+  - Definition 7.4-1 (二次無理数（quadratic irrational）：整数係数の2次方程式の解となる実数の無理数)
+  - Example 7.4-1 ($\sqrt{2}$、黄金比 $(1 + \sqrt{5})/2$、$(3 + \sqrt{7})/2$ がそれぞれ $x^2 - 2 = 0$、$x^2 - x - 1 = 0$、$2x^2 - 6x + 1 = 0$ の解であることの確認；$\sqrt{4} = 2$ は二次無理数でないことの確認)
+  - Lemma 7.4-1 (平方数でない正の整数 $d$ について $\sqrt{d}$ は無理数であり、実数 $x$ が二次無理数であるための必要十分条件は、有理数 $\alpha$、$\beta \neq 0$ と平方数でない正の整数 $d$ により $x = \alpha + \beta\sqrt{d}$ と書けること)
+  - Proof ($\sqrt{d} = m/n$ から素因数分解の一意性で矛盾を導く；解の公式で判別式が平方数でないことを使う)
+  - Definition 7.4-2 ($d$ を固定したときの集合 $\mathbb{Q}(\sqrt{d}) = \{\alpha + \beta\sqrt{d}\}$ と、共役（conjugate）$x' = \alpha - \beta\sqrt{d}$)
+  - Example 7.4-2 (黄金比 $(1 + \sqrt{5})/2$ の共役 $(1 - \sqrt{5})/2$ について、和が $1$、積が $-1$ で $x^2 - x - 1 = 0$ のもう一つの解であることの確認)
+  - Lemma 7.4-2 ($\mathbb{Q}(\sqrt{d})$ は四則演算で閉じ、共役をとる操作は和・積を保つ；$y$ が $\mathbb{Q}(\sqrt{d})$ の二次無理数で $ru - st \neq 0$ なる整数 $r, s, t, u$ について $(ry + s)/(ty + u)$ も二次無理数である)
+  - Proof (有理化による計算と、$\sqrt{d}$ の無理性による表示の一意性)
+
+- **2. 周期連分数とオイラーの定理**
+  - Definition 7.4-3 (周期連分数（periodic continued fraction）：ある番号から先で部分商が周期的に繰り返す無限連分数；記号 $[a_0; \ldots, a_{k-1}, \overline{b_0, \ldots, b_{l-1}}]$；最初から周期的なものを純周期（purely periodic）と呼ぶ)
+  - Example 7.4-3 ($\sqrt{2} = [1; \overline{2}]$、黄金比 $= [\overline{1}]$、$\sqrt{3} = [1; \overline{1, 2}]$ の計算)
+  - Theorem 7.4-1 (オイラーの定理：周期連分数の値は二次無理数である)
+  - Proof (周期部分 $y$ が Theorem 7.1-2 により $y = (y p + p')/(y q + q')$ という2次方程式をみたすことを示し、Lemma 7.4-2 で前の部分を戻す)
+  - Example 7.4-4 ($x = [\overline{1, 2}]$ が $2x^2 - 2x - 1 = 0$ をみたし $x = (1 + \sqrt{3})/2$ となる計算)
+
+- **3. ラグランジュの定理**
+  - Theorem 7.4-2 (ラグランジュの定理（Lagrange's theorem）：二次無理数の連分数展開は周期的である)
+  - Proof (完全商を $x_k = (P_k + \sqrt{d})/Q_k$（$Q_k \mid d - P_k^2$）の形に保つ漸化式を作り、共役 $x_k'$ が十分先で負になることから $|P_k| < \sqrt{d}$、$0 < Q_k \leq d$ を導き、組 $(P_k, Q_k)$ が有限通りしかないことから周期性を示す)
+  - Example 7.4-5 ($\sqrt{7}$ に漸化式を適用し、$(P_k, Q_k) = (0, 1), (2, 3), (1, 2), (1, 3), (2, 1), (2, 3), \ldots$ から $\sqrt{7} = [2; \overline{1, 1, 1, 4}]$ を得る計算)
+  - Remark ($\sqrt{d}$ の展開は $[a_0; \overline{a_1, \ldots, a_{l-1}, 2a_0}]$ の形になり、周期の中央部分が左右対称であることが知られていること（ガロアの定理）；周期の長さが Chapter 8 のペル方程式の解の大きさを左右すること)
+
+
+---
+
+## Chapter 8: ペル方程式
+**テーマ:** 連分数による解法と、解全体の構造
+
+### §8.1 ペル方程式の定式化
+**内容:** 方程式 $x^2 - dy^2 = 1$、自明な解と解の存在の問題
+
+- **1. ペル方程式と自明な解**
+  - Definition 8.1-1 (ペル方程式（Pell's equation）：平方数でない正の整数 $d$ についての $x^2 - dy^2 = 1$ の整数解を求める問題；自明な解 $(\pm 1, 0)$ と正の解（$x, y > 0$）)
+  - Example 8.1-1 ($d = 2$ で $(3, 2)$、$(17, 12)$、$d = 3$ で $(2, 1)$ が解であることの代入による確認)
+  - Proposition 8.1-1 ($d$ が平方数 $n^2$ のとき $x^2 - dy^2 = 1$ の整数解は自明な解だけである)
+  - Proof ($(x - ny)(x + ny) = 1$ から両因数が $\pm 1$ に限られることを使う)
+  - Example 8.1-2 ($d = 4$ のとき $(x - 2y)(x + 2y) = 1$ から $y = 0$ となる計算)
+
+- **2. ノルムと解の積**
+  - Definition 8.1-2 (集合 $\mathbb{Z}[\sqrt{d}] = \{x + y\sqrt{d} \mid x, y \in \mathbb{Z}\}$ と、ノルム（norm）$N(x + y\sqrt{d}) = x^2 - dy^2 = (x + y\sqrt{d})(x - y\sqrt{d})$)
+  - Example 8.1-3 ($N(3 + 2\sqrt{2}) = 1$、$N(1 + \sqrt{2}) = -1$、$N(5 + 2\sqrt{3}) = 13$ の計算)
+  - Proposition 8.1-2 (ノルムの乗法性：$N(\alpha\beta) = N(\alpha)N(\beta)$；ブラーマグプタの恒等式)
+  - Proof (共役が積を保つこと（Lemma 7.4-2）を使い、$N(\alpha) = \alpha\alpha'$ と書く)
+  - Example 8.1-4 ($(3 + 2\sqrt{2})^2 = 17 + 12\sqrt{2}$ からノルム $1$ の新しい解 $(17, 12)$ が得られることの確認)
+  - Proposition 8.1-3 (ペル方程式が正の解を一つもてば、正の解は無限に存在する)
+  - Proof ($\varepsilon = x + y\sqrt{d} > 1$ のべき $\varepsilon^n$ がノルム $1$ で互いに異なることを示す)
+  - Remark (7世紀のブラーマグプタ、12世紀のバースカラ2世による解法；1657年のフェルマーの挑戦問題 $d = 61$ と、オイラーの誤解によるペルの名)
+
+### §8.2 連分数による基本解の構成
+**内容:** $\sqrt{d}$ の連分数展開と、基本解の存在
+
+- **1. $\sqrt{d}$ の連分数展開とノルム**
+  - Definition 8.2-1 ($\sqrt{d}$ の展開の漸化式：$P_0 = 0$、$Q_0 = 1$、$a_k = \lfloor (P_k + \sqrt{d})/Q_k \rfloor$、$P_{k+1} = a_k Q_k - P_k$、$Q_{k+1} = (d - P_{k+1}^2)/Q_k$)
+  - Example 8.2-1 ($d = 7$ について $(P_k, Q_k, a_k)$ の表を作り、$\sqrt{7} = [2; \overline{1, 1, 1, 4}]$ と照合する計算)
+  - Proposition 8.2-1 ($P_k$、$Q_k$ は整数で $Q_k \neq 0$、完全商は $x_k = (P_k + \sqrt{d})/Q_k$ であり、$k \geq 1$ について $p_{k-1}^2 - d q_{k-1}^2 = (-1)^k Q_k$)
+  - Proof (漸化式による帰納法；$\sqrt{d} = (x_k p_{k-1} + p_{k-2})/(x_k q_{k-1} + q_{k-2})$ の分母を払って有理部分と無理部分を比べ、Theorem 7.1-3 を使う)
+  - Example 8.2-2 ($\sqrt{7}$ の収束子 $2, 3, 5/2, 8/3$ について $p^2 - 7q^2 = -3, 2, -3, 1$ が $(-1)^k Q_k$ と一致し、$(8, 3)$ が解になることの確認)
+
+- **2. 基本解の存在と構成**
+  - Theorem 8.2-1 (解の存在：平方数でない正の整数 $d$ について $x^2 - dy^2 = 1$ は正の解をもつ)
+  - Proof (Corollary 7.3-1 から $|p^2 - dq^2| < 2\sqrt{d} + 1$ をみたす $(p, q)$ が無限にあり、ある値 $N$ を無限回とることを示す；$N$ を法として合同な2組の商 $(p_1 + q_1\sqrt{d})/(p_2 + q_2\sqrt{d})$ が解を与える)
+  - Theorem 8.2-2 ($x^2 - dy^2 = \pm 1$ の正の解 $(x, y)$ について $x/y$ は $\sqrt{d}$ の収束子である)
+  - Proof ($|\sqrt{d} - x/y| < 1/(2y^2)$ を示してルジャンドルの判定法（Theorem 7.3-4）を使う)
+  - Definition 8.2-2 (基本解（fundamental solution）：正の解のうち $y$ が最小のもの；$x + y\sqrt{d}$ が最小のものと言っても同じ)
+  - Example 8.2-3 ($d = 2$ の基本解 $(3, 2)$、$d = 3$ の基本解 $(2, 1)$、$d = 7$ の基本解 $(8, 3)$ の確認)
+  - Corollary 8.2-1 (基本解は、$\sqrt{d}$ の収束子 $p_k/q_k$ を順に調べて最初に $p_k^2 - dq_k^2 = 1$ となるもので与えられる)
+  - Proof (Theorem 8.2-1 で正の解の存在を、Theorem 8.2-2 で収束子であることを示し、$q_k$ の単調性を使う)
+  - Example 8.2-4 ($d = 13$：$\sqrt{13} = [3; \overline{1, 1, 1, 1, 6}]$ の収束子を順に調べ、基本解 $(649, 180)$ を得る計算)
+  - Remark (周期の長さ $l$ が偶数なら $p_{l-1}/q_{l-1}$、奇数なら $p_{2l-1}/q_{2l-1}$ が基本解になること；$d = 61$ の基本解 $(1766319049, 226153980)$ のように、小さな $d$ でも基本解が巨大になる例)
+
+### §8.3 解全体の構造
+**内容:** 基本解のべきによる全解の表示、漸化式
+
+- **1. 基本解のべきによる表示**
+  - Lemma 8.3-1 ($x^2 - dy^2 = 1$ の解について、$x + y\sqrt{d} > 1$ であることと $x, y > 0$ は同値である)
+  - Proof ($\alpha = x + y\sqrt{d}$ と $\alpha' = 1/\alpha$ の和と差から $x$、$y$ の符号を読む)
+  - Theorem 8.3-1 (基本解を $(x_1, y_1)$、$\varepsilon = x_1 + y_1\sqrt{d}$ とすると、正の解はすべて $x_n + y_n\sqrt{d} = \varepsilon^n$（$n \geq 1$）で与えられる)
+  - Proof ($\varepsilon^n \leq \alpha < \varepsilon^{n+1}$ となる $n$ をとり、$\alpha\varepsilon^{-n}$ が $1 \leq \alpha\varepsilon^{-n} < \varepsilon$ をみたす解であることから、基本解の最小性で $\alpha = \varepsilon^n$ を導く)
+  - Example 8.3-1 ($d = 2$ で $(3 + 2\sqrt{2})^2 = 17 + 12\sqrt{2}$、$(3 + 2\sqrt{2})^3 = 99 + 70\sqrt{2}$ の計算と $99^2 - 2 \times 70^2 = 1$ の確認)
+  - Corollary 8.3-1 (整数解全体は $x + y\sqrt{d} = \pm\varepsilon^n$（$n \in \mathbb{Z}$）で与えられる)
+  - Proof (共役と符号の入れ替えで4つの象限の解を正の解に移す)
+
+- **2. 解の漸化式と応用**
+  - Proposition 8.3-1 (漸化式 $x_{n+1} = x_1 x_n + d y_1 y_n$、$y_{n+1} = y_1 x_n + x_1 y_n$、および3項漸化式 $x_{n+2} = 2x_1 x_{n+1} - x_n$、$y_{n+2} = 2x_1 y_{n+1} - y_n$)
+  - Proof ($\varepsilon^{n+1} = \varepsilon^n \varepsilon$ を展開し、$\varepsilon + \varepsilon' = 2x_1$、$\varepsilon\varepsilon' = 1$ から $\varepsilon^2 = 2x_1\varepsilon - 1$ を使う)
+  - Example 8.3-2 ($d = 2$ の解 $x_n = 3, 17, 99, 577$、$y_n = 2, 12, 70, 408$ を3項漸化式で求め、$577^2 - 2 \times 408^2 = 1$ を確かめる計算)
+  - Example 8.3-3 (平方数でもある三角数 $n(n+1)/2 = m^2$ が $(2n + 1)^2 - 2(2m)^2 = 1$ に帰着し、$1, 36, 1225, \ldots$ が得られる応用)
+  - Remark (解全体が掛け算で群をなし、無限巡回群と符号 $\pm 1$ の積になること；ディリクレの単数定理への一般化と 4-16 整数論II への接続)
+
+### §8.4 関連する不定方程式
+**内容:** 負のペル方程式 $x^2 - dy^2 = -1$、一般の $x^2 - dy^2 = N$
+
+- **1. 負のペル方程式**
+  - Definition 8.4-1 (負のペル方程式（negative Pell equation）$x^2 - dy^2 = -1$)
+  - Example 8.4-1 ($d = 2$ で $(1, 1)$、$d = 5$ で $(2, 1)$、$d = 10$ で $(3, 1)$ が解であることの確認)
+  - Proposition 8.4-1 ($d$ が $4$ で割り切れるか、$4$ で割って $3$ 余る素因数をもつならば、負のペル方程式は解をもたない)
+  - Proof ($4$ を法とした平方数の余りと、$p$ を法として $x^2 \equiv -1$ にフェルマーの小定理を適用した矛盾)
+  - Example 8.4-2 ($d = 3, 7, 12$ で解がないことの確認；条件をみたさないが解をもたない例 $d = 34$ の紹介)
+  - Proposition 8.4-2 ($(a, b)$ が負のペル方程式の解ならば、$(a + b\sqrt{d})^2$ はペル方程式の解を与える)
+  - Proof (ノルムの乗法性（Proposition 8.1-2）)
+  - Example 8.4-3 ($d = 13$ で収束子 $18/5$ が $18^2 - 13 \times 5^2 = -1$ をみたし、$(18 + 5\sqrt{13})^2 = 649 + 180\sqrt{13}$ が基本解を与えることの確認)
+
+- **2. 一般の $x^2 - dy^2 = N$**
+  - Definition 8.4-2 (一般化されたペル方程式（generalized Pell equation）$x^2 - dy^2 = N$（$N$ は $0$ でない整数）)
+  - Example 8.4-4 ($x^2 - 2y^2 = 7$ の解 $(3, 1)$ の確認；$x^2 - 5y^2 = 2$ は $5$ を法とする平方の余りが $0, 1, 4$ に限られることから解をもたないことの確認)
+  - Proposition 8.4-3 ($(u, v)$ が $x^2 - dy^2 = N$ の解で $(x, y)$ がペル方程式の解ならば、$(u + v\sqrt{d})(x + y\sqrt{d})$ も $x^2 - dy^2 = N$ の解を与え、一つ解があれば解は無限に存在する)
+  - Proof (ノルムの乗法性と Proposition 8.1-3)
+  - Example 8.4-5 ($(3 + \sqrt{2})(3 + 2\sqrt{2}) = 13 + 9\sqrt{2}$ から $x^2 - 2y^2 = 7$ の新しい解 $(13, 9)$ を得て、$169 - 162 = 7$ で確認する)
+  - Remark (一般化されたペル方程式の解は有限個の系列に分かれること；ガウスの2次形式の理論や類数につながり、4-16 整数論II で扱うこと)

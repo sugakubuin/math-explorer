@@ -2,227 +2,127 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_8_Chapter7() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="7" number={1}>
-          <p>
-            5次対称群 <InlineMath math="S_5" /> の置換 <InlineMath math="\sigma = (1\,3\,4)(2\,5)" /> を考える。
-          </p>
-          <ul className="list-decimal list-inside space-y-1">
-            <li><InlineMath math="\sigma" /> を互いに素な巡回置換の積として表せ。</li>
-            <li><InlineMath math="\sigma" /> を互換の積として表し、その符号 <InlineMath math="\mathrm{sgn}(\sigma)" /> を求めよ。</li>
-          </ul>
-          <ExerciseSolution>
-            <ol className="list-decimal list-inside space-y-4">
-              <li>
-                与えられた形式自体が互いに素な巡回置換の積であるため、そのまま <b><InlineMath math="(1\,3\,4)(2\,5)" /></b> である。
-              </li>
-              <li>
-                巡回置換を互換の積に分解すると、<InlineMath math="(1\,3\,4) = (1\,4)(1\,3)" />。
-                よって <InlineMath math="\sigma = (1\,4)(1\,3)(2\,5)" /> と書ける。
-                互換の個数は 3 個（奇数）であるため、符号は <b>-1</b> （奇置換）である。
-              </li>
-            </ol>
-          </ExerciseSolution>
-        </ExerciseProblem>
+export default function Exercises2_8_Chapter7() {
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="7" number={2}>
-          <p>
-            交代群 <InlineMath math="A_n" /> について、以下の問いに答えよ。
-          </p>
-          <ul className="list-decimal list-inside space-y-1">
-            <li><InlineMath math="n \geq 2" /> のときの指数 <InlineMath math="[S_n : A_n]" /> の値を答えよ。</li>
-            <li>4次交代群 <InlineMath math="A_4" /> の位数を求めよ。</li>
-          </ul>
-          <ExerciseSolution>
-            <ol className="list-decimal list-inside space-y-2">
-              <li>Proposition 7.2-1 より、指数は <b>2</b> である。</li>
-              <li>ラグランジュの定理より、<InlineMath math="|A_4| = |S_4| / 2 = 24 / 2 = 12" />。したがって位数は <b>12</b> である。</li>
-            </ol>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="7" number={1}>
+                    <p>置換 <InlineMath math="\sigma = (1\,2)(1\,3\,4)" /> を互いに素な巡回置換の積で表し、<InlineMath math="\sigma" /> の位数と符号を求めよ。ただし積は右の因子を先に施す。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="(1\,3\,4)" /> を先に施すと、<InlineMath math="1 \mapsto 3 \mapsto 3" />、<InlineMath math="3 \mapsto 4 \mapsto 4" />、<InlineMath math="4 \mapsto 1 \mapsto 2" />、<InlineMath math="2 \mapsto 2 \mapsto 1" /> なので</p>
+                        <BlockMath math="\sigma = (1\,3\,4\,2)" />
+                        <p className="mt-2">である（Theorem 7.1-1）。長さ <InlineMath math="4" /> の巡回置換なので、位数は <InlineMath math="4" />（Proposition 7.1-2）、符号は <InlineMath math="(-1)^{4-1} = -1" /> である（Corollary 7.1-1）。これは <InlineMath math="\mathrm{sgn}((1\,2))\,\mathrm{sgn}((1\,3\,4)) = (-1) \cdot 1" /> とも一致する（Theorem 7.1-2）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="7" number={3}>
-          <p>
-            4次二面体群 <InlineMath math="D_4 = \{e, r, r^2, r^3, s, rs, r^2s, r^3s\}" /> において、基本関係式 <InlineMath math="r^4 = s^2 = e, \ srs = r^{-1}" /> を用いて以下の元を標準形で表せ。
-          </p>
-          <ul className="list-decimal list-inside space-y-1">
-            <li><InlineMath math="s r^2 s" /></li>
-            <li><InlineMath math="s r s" /></li>
-          </ul>
-          <ExerciseSolution>
-            <ol className="list-decimal list-inside space-y-4">
-              <li>
-                関係式 <InlineMath math="sr = r^{-1}s" /> を繰り返し用いる。
-                <BlockMath math="\begin{aligned} s r^2 s &= (s r) r s = (r^{-1} s) r s \\ &= r^{-1} (s r) s = r^{-1} (r^{-1} s) s \\ &= r^{-2} s^2 = r^{-2} = r^2 \end{aligned}" />
-                よって、<b><InlineMath math="r^2" /></b> となる。
-              </li>
-              <li>
-                関係式より直ちに <InlineMath math="srs = r^{-1}" /> である。<InlineMath math="D_4" /> において <InlineMath math="r^{-1} = r^3" /> なので、標準形では <b><InlineMath math="r^3" /></b> となる。
-              </li>
-            </ol>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="7" number={2}>
+                    <p>交代群 <InlineMath math="A_n" /> の定義を述べよ。また、<InlineMath math="|A_5|" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n \geq 2" /> について、偶置換全体 <InlineMath math="A_n = \mathrm{Ker}\, \mathrm{sgn} = \{\sigma \in S_n \mid \mathrm{sgn}(\sigma) = 1\}" /> を <InlineMath math="n" /> 次の交代群という（Definition 7.2-1）。</p>
+                        <p className="mt-2">Proposition 7.2-1 より <InlineMath math="|A_n| = n!/2" /> なので、<InlineMath math="|A_5| = 120/2 = 60" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="7" number={4}>
-          <p>
-            四元数群 <InlineMath math="Q_8" /> と 4 次二面体群 <InlineMath math="D_4" /> は、ともに位数 8 の非可換群であるが、同型ではない。この理由を「位数 2 の元の個数」に着目して証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Example 7.4-3 の比較に基づく。
-            </p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li><b><InlineMath math="Q_8" /> において：</b> 2乗して単位元 1 になる非単位元は、<InlineMath math="-1" /> のただ 1 つである（<InlineMath math="i^2=j^2=k^2=-1" /> より、<InlineMath math="i, j, k" /> 等の位数は 4 である）。</li>
-              <li><b><InlineMath math="D_4" /> において：</b> 2乗して単位元 <InlineMath math="e" /> になる非単位元は、回転の <InlineMath math="r^2" /> に加え、反転である <InlineMath math="s, rs, r^2s, r^3s" /> の合計 5 つ存在する。</li>
-            </ul>
-            <p className="mt-2">
-              同型写像は元の位数を保存するため、位数 2 の元の個数が異なるこれら 2 つの群は同型ではない。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="7" number={3}>
+                    <p>二面体群 <InlineMath math="D_n" /> の生成元 <InlineMath math="r" />、<InlineMath math="s" /> がみたす関係式を述べよ。また、<InlineMath math="D_5" /> において <InlineMath math="(r^2s)(rs)" /> を <InlineMath math="r^k" /> または <InlineMath math="r^ks" />（<InlineMath math="0 \leq k < 5" />）の形で表せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="r^n = s^2 = e" />、<InlineMath math="srs^{-1} = r^{-1}" />、<InlineMath math="sr^k = r^{-k}s" /> が成り立つ（Proposition 7.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="sr = r^{-1}s" /> を使うと</p>
+                        <BlockMath math="(r^2s)(rs) = r^2(sr)s = r^2r^{-1}s^2 = r" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="7" number={5}>
-          <p>
-            有限体 <InlineMath math="\mathbb{F}_2 = \{0, 1\}" /> 上の 2 次一般線形群 <InlineMath math="GL_2(\mathbb{F}_2)" /> の位数を求め、それが 3 次対称群 <InlineMath math="S_3" /> と等しいことを示せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Proposition 7.5-2 の位数公式を用いる（<InlineMath math="n=2, p=2" />）。
-            </p>
-            <BlockMath math="\begin{aligned} |GL_2(\mathbb{F}_2)| &= (2^2 - 1)(2^2 - 2) \\ &= (4 - 1)(4 - 2) = 3 \times 2 = 6 \end{aligned}" />
-            <p>
-              3 次対称群 <InlineMath math="S_3" /> の位数は <InlineMath math="3! = 6" /> であるため、両者の位数は <b>6</b> で一致する。
-              （実際、位数 6 の非可換群は同型を除いて <InlineMath math="S_3" /> しか存在しないため、これらは同型である。）
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="7" number={6}>
-          <p>
-            クラインの四元群 <InlineMath math="V_4 = \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z} = \{e, a, b, ab\}" />（ここで <InlineMath math="a^2=b^2=(ab)^2=e" />）の、すべての部分群を書き出せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              位数は 4 であるため、部分群の位数は 1, 2, 4 のいずれかである。
-            </p>
-            <ul className="list-disc list-inside space-y-1 mt-2">
-              <li>位数 1（自明な群）：<InlineMath math="\{e\}" /></li>
-              <li>位数 2：
-                <ul className="list-circle list-inside ml-6">
-                  <li><InlineMath math="\langle a \rangle = \{e, a\}" /></li>
-                  <li><InlineMath math="\langle b \rangle = \{e, b\}" /></li>
-                  <li><InlineMath math="\langle ab \rangle = \{e, ab\}" /></li>
-                </ul>
-              </li>
-              <li>位数 4（全体）：<InlineMath math="V_4" /></li>
-            </ul>
-            <p className="mt-2">
-              したがって、以上の 5 つがすべての部分群である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="7" number={7}>
-          <p>
-            4 次交代群 <InlineMath math="A_4" /> （位数 12）には、位数 6 の部分群が存在しない（ラグランジュの逆の不成立）。
-            この事実を認めた上で、<InlineMath math="A_4" /> の元にはどのような位数のものが存在するか答えよ（Example 7.2-1 参照）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <InlineMath math="A_4" /> の元の型と位数を整理する：
-            </p>
-            <ul className="list-disc list-inside space-y-1 mt-2">
-              <li>単位置換 <InlineMath math="e" />：位数 <b>1</b></li>
-              <li>型 <InlineMath math="(3, 1)" /> の巡回置換（例：<InlineMath math="(1\,2\,3)" />）：巡回置換の長さが 3 なので、位数 <b>3</b></li>
-              <li>型 <InlineMath math="(2, 2)" /> の互換の積（例：<InlineMath math="(1\,2)(3\,4)" />）：互換は互いに素なため、<InlineMath math="\mathrm{lcm}(2, 2) = 2" /> より、位数 <b>2</b></li>
-            </ul>
-            <p className="mt-2">
-              よって、存在する元の位数は <b>1, 2, 3</b> の 3 種類である（位数 4, 6, 12 の元は存在しない）。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="7" number={4}>
+                    <p><InlineMath math="S_5" /> の共役類はいくつあるか。また、<InlineMath math="(1\,2\,3)(4\,5)" /> の共役類の元の個数を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Theorem 7.1-3 より、<InlineMath math="S_5" /> の共役類は巡回型、すなわち <InlineMath math="5" /> を正の整数の和に分ける方法と 1 対 1 に対応する。分け方は</p>
+                        <BlockMath math="5, \quad 4 + 1, \quad 3 + 2, \quad 3 + 1 + 1, \quad 2 + 2 + 1, \quad 2 + 1 + 1 + 1, \quad 1 + 1 + 1 + 1 + 1" />
+                        <p className="mt-2">の 7 通りなので、共役類は 7 個である。</p>
+                        <p className="mt-2"><InlineMath math="(1\,2\,3)(4\,5)" /> の巡回型は <InlineMath math="(3, 2)" /> である。この型の置換は、3-巡回置換に使う 3 文字の選び方 <InlineMath math="\binom{5}{3} = 10" /> 通りと、その 3 文字の巡回の向き <InlineMath math="2" /> 通りで決まり、残り 2 文字は互換になる。よって共役類の元の個数は <InlineMath math="10 \cdot 2 = 20" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="7" number={8}>
-          <p>
-            対称群 <InlineMath math="S_4" /> において、巡回置換 <InlineMath math="\sigma = (1\,2\,3)" /> と <InlineMath math="\tau = (1\,2\,3\,4)" /> が共役でない理由を、Theorem 7.1-2 に基づいて答えよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 7.1-2 より、対称群において 2 つの置換が共役であるための必要十分条件は、それらの巡回置換の「型」が一致することである。
-            </p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li><InlineMath math="\sigma = (1\,2\,3)" /> の型は <b>(3,1)</b> である（長さ 3 の巡回置換と固定される 1 点）。</li>
-              <li><InlineMath math="\tau = (1\,2\,3\,4)" /> の型は <b>(4)</b> である（長さ 4 の巡回置換）。</li>
-            </ul>
-            <p className="mt-2">
-              型が異なるため、これら 2 つの置換は共役ではない（どのような共役変換 <InlineMath math="\rho\sigma\rho^{-1}" /> を施しても、巡回置換の長さは保存されるため）。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="7" number={5}>
+                    <p>二面体群 <InlineMath math="D_4" /> の共役類をすべて求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="D_4 = \{e, r, r^2, r^3, s, rs, r^2s, r^3s\}" /> で、<InlineMath math="sr^k = r^{-k}s" /> が成り立つ（Proposition 7.3-1）。</p>
+                        <p className="mt-4">(1) 回転の共役：<InlineMath math="r^j" /> による共役は <InlineMath math="r^k" /> を変えず、<InlineMath math="r^js" /> による共役は <InlineMath math="r^js\,r^k\,(r^js)^{-1} = r^j r^{-k} r^{-j} = r^{-k}" /> である。よって <InlineMath math="\{e\}" />、<InlineMath math="\{r^2\}" />、<InlineMath math="\{r, r^3\}" /> が共役類である。</p>
+                        <p className="mt-4">(2) 鏡映の共役：<InlineMath math="r^j(r^ks)r^{-j} = r^{j+k}r^{j}s = r^{k+2j}s" /> であり、鏡映の位数は <InlineMath math="2" /> なので <InlineMath math="(r^js)(r^ks)(r^js)^{-1} = (r^js)(r^ks)(r^js) = r^{j-k} \cdot r^js = r^{2j-k}s" /> である。<InlineMath math="k" /> の偶奇は変わらず、<InlineMath math="r^ks" /> と <InlineMath math="r^{k+2}s" /> が共役になる。よって <InlineMath math="\{s, r^2s\}" />、<InlineMath math="\{rs, r^3s\}" /> が共役類である。</p>
+                        <p className="mt-2">共役類は <InlineMath math="\{e\}" />、<InlineMath math="\{r^2\}" />、<InlineMath math="\{r, r^3\}" />、<InlineMath math="\{s, r^2s\}" />、<InlineMath math="\{rs, r^3s\}" /> の 5 個で、大きさの合計は <InlineMath math="1 + 1 + 2 + 2 + 2 = 8" /> である（Definition 7.1-4）。中心は大きさ <InlineMath math="1" /> の共役類の和 <InlineMath math="\{e, r^2\}" /> であり、Proposition 7.3-2 と一致する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="7" number={9}>
-          <p>
-            特殊直交群 <InlineMath math="SO_n(\mathbb{R})" /> が直交群 <InlineMath math="O_n(\mathbb{R})" /> の正規部分群であることを、行列式写像を用いた準同型定理の観点から証明せよ（Proposition 7.5-1）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              写像 <InlineMath math="f: O_n(\mathbb{R}) \to \{1, -1\}" /> を、<InlineMath math="f(A) = \det A" /> で定める。
-            </p>
-            <ol className="list-decimal list-inside space-y-4 mt-4">
-              <li>
-                <b>準同型性：</b> 行列式の性質より <InlineMath math="\det(AB) = \det A \det B" /> なので、<InlineMath math="f" /> は準同型である。
-              </li>
-              <li>
-                <b>行き先の妥当性：</b> <InlineMath math="A \in O_n(\mathbb{R})" /> のとき <InlineMath math="AA^T = I" /> ゆえ <InlineMath math="(\det A)^2 = \det I = 1" />。よって <InlineMath math="\det A = \pm 1" /> であり、行き先は <InlineMath math="\{1, -1\}" /> に含まれる。
-              </li>
-              <li>
-                <b>核の確認：</b> 準同型の核は、行き先の単位元 1 に移る元の集合である。<br />
-                <InlineMath math="\ker f = \{A \in O_n(\mathbb{R}) \mid \det A = 1\}" />。<br />
-                これは定義まさに <InlineMath math="SO_n(\mathbb{R})" /> である。
-              </li>
-              <li>
-                <b>結論：</b> 準同型写像の核は常に元の群の正規部分群であるため、<InlineMath math="SO_n(\mathbb{R}) \trianglelefteq O_n(\mathbb{R})" /> が成り立つ。
-              </li>
-            </ol>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="7" number={6}>
+                    <p><InlineMath math="(\mathbb{Z}/15\mathbb{Z})^{\times}" /> の各元の位数を求めよ。さらに、この群が <InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> と同型であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="(\mathbb{Z}/15\mathbb{Z})^{\times} = \{\overline{1}, \overline{2}, \overline{4}, \overline{7}, \overline{8}, \overline{11}, \overline{13}, \overline{14}\}" /> は位数 <InlineMath math="\phi(15) = 8" /> のアーベル群である。<InlineMath math="15" /> を法として</p>
+                        <BlockMath math="2^2 = 4, \ 2^4 = 16 \equiv 1, \qquad 7^2 = 49 \equiv 4, \qquad 8^2 = 64 \equiv 4, \qquad 13^2 = 169 \equiv 4" />
+                        <BlockMath math="4^2 = 16 \equiv 1, \qquad 11^2 = 121 \equiv 1, \qquad 14^2 = 196 \equiv 1" />
+                        <p className="mt-2">なので、位数 <InlineMath math="4" /> の元は <InlineMath math="\overline{2}, \overline{7}, \overline{8}, \overline{13}" />、位数 <InlineMath math="2" /> の元は <InlineMath math="\overline{4}, \overline{11}, \overline{14}" />、位数 <InlineMath math="1" /> の元は <InlineMath math="\overline{1}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\langle \overline{2} \rangle = \{\overline{1}, \overline{2}, \overline{4}, \overline{8}\}" /> は <InlineMath math="\overline{11}" /> を含まない。<InlineMath math="\varphi : \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z} \to (\mathbb{Z}/15\mathbb{Z})^{\times}" />、<InlineMath math="\varphi(a, b) = \overline{2}^a\,\overline{11}^b" /> と定める。<InlineMath math="\overline{2}^4 = \overline{11}^2 = \overline{1}" /> なので代表の選び方によらず定まり、群がアーベル群なので準同型である。<InlineMath math="\varphi(a, b) = \overline{1}" /> なら <InlineMath math="\overline{11}^b = \overline{2}^{-a} \in \langle \overline{2} \rangle" /> なので <InlineMath math="b = 0" />、すると <InlineMath math="\overline{2}^a = \overline{1}" /> より <InlineMath math="a = 0" /> である。よって <InlineMath math="\varphi" /> は単射で（Proposition 5.1-4）、両辺の位数がともに <InlineMath math="8" /> なので全単射であり、同型である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="7" number={10}>
-          <p>
-            交代群 <InlineMath math="A_n" /> （<InlineMath math="n \geq 3" />）が 3 次巡回置換 <InlineMath math="(a\,b\,c)" /> 全体の集合によって生成されることを、互換の積の性質を用いて説明せよ（Theorem 7.2-2 の証明背景）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              交代群は偶数個の互換の積である。したがって、2 つの互換の積 <InlineMath math="(ab)(cd)" /> または <InlineMath math="(ab)(ac)" /> が 3 次巡回置換で表せることを示せばよい。
-            </p>
-            <ol className="list-decimal list-inside space-y-4 mt-4">
-              <li>
-                <b>共通の要素を持つ場合：</b><br />
-                <BlockMath math="(ab)(bc) = (abc)" />
-                となり、直接 3 次巡回置換になる。
-              </li>
-              <li>
-                <b>すべての要素が異なる場合：</b><br />
-                <BlockMath math="(ab)(cd) = (abc)(bcd)" />
-                （確認：右辺を左から順に適用すると、<InlineMath math="a \to b, b \to a" />（互換 <InlineMath math="(ab)" /> 同等）、<InlineMath math="c \to d, d \to c" /> となり一致する）<br />
-                より、2 つの 3 次巡回置換の積として表せる。
-              </li>
-            </ol>
-            <p className="mt-4">
-              あらゆる偶置換はこれら 2 つのパターンの組み合わせとして互換分解の結果をまとめられるため、<InlineMath math="A_n" /> は 3 次巡回置換のみで生成される。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="7" number={7}>
+                    <p><InlineMath math="2" /> 次の直交群において、<InlineMath math="S = \mathrm{diag}(1, -1)" />、<InlineMath math="R(\theta)" /> を回転行列とする。<InlineMath math="O_2(\mathbb{R})" /> の元のうち <InlineMath math="SO_2(\mathbb{R})" /> に属さないものはすべて位数 <InlineMath math="2" /> であることを示せ。また、<InlineMath math="(R(\alpha)S)(R(\beta)S) = R(\alpha - \beta)" /> を示せ。</p>
+                    <ExerciseSolution>
+                        <p>Proposition 7.5-3 より、<InlineMath math="O_2(\mathbb{R}) \setminus SO_2(\mathbb{R})" /> の元は <InlineMath math="R(\theta)S" /> の形である。証明中の計算 <InlineMath math="SR(\theta)S = R(-\theta)" /> と <InlineMath math="S^2 = I" /> から <InlineMath math="SR(\beta) = R(-\beta)S" /> なので</p>
+                        <BlockMath math="(R(\alpha)S)(R(\beta)S) = R(\alpha)\,(SR(\beta))\,S = R(\alpha)R(-\beta)S^2 = R(\alpha - \beta)" />
+                        <p className="mt-2">である（Example 7.5-2 (3)）。<InlineMath math="\alpha = \beta = \theta" /> とすると <InlineMath math="(R(\theta)S)^2 = R(0) = I" /> であり、<InlineMath math="R(\theta)S" /> は行列式が <InlineMath math="-1" /> なので <InlineMath math="I" /> でない。よって位数は <InlineMath math="2" /> である。幾何学的には、<InlineMath math="R(\theta)S" /> は原点を通る直線に関する鏡映である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="7" number={8}>
+                    <p><InlineMath math="n \geq 3" /> のとき、<InlineMath math="Z(S_n) = \{e\}" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\sigma \in S_n" />、<InlineMath math="\sigma \neq e" /> とし、<InlineMath math="\sigma" /> が中心に属さないことを示す。<InlineMath math="\sigma(i) = j \neq i" /> となる文字 <InlineMath math="i" /> がある。<InlineMath math="n \geq 3" /> なので、<InlineMath math="i, j" /> と異なる文字 <InlineMath math="k" /> がある。<InlineMath math="\tau = (j\ k)" /> とおく。</p>
+                        <p className="mt-2">Proposition 7.1-4 を使わずに直接計算する。<InlineMath math="\tau^{-1} = \tau" /> であり、<InlineMath math="i \notin \{j, k\}" /> なので <InlineMath math="\tau(i) = i" /> である。よって</p>
+                        <BlockMath math="\tau\sigma\tau^{-1}(i) = \tau(\sigma(i)) = \tau(j) = k" />
+                        <p className="mt-2">である。一方 <InlineMath math="\sigma(i) = j \neq k" /> なので、<InlineMath math="\tau\sigma\tau^{-1} \neq \sigma" />、すなわち <InlineMath math="\tau\sigma \neq \sigma\tau" /> である。よって <InlineMath math="\sigma \notin Z(S_n)" /> であり、<InlineMath math="Z(S_n) = \{e\}" /> である（Definition 2.1-2）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="7" number={9}>
+                    <p><InlineMath math="n \geq 2" /> のとき、<InlineMath math="S_n" /> は互換 <InlineMath math="(1\,2)" /> と巡回置換 <InlineMath math="c = (1\,2\,\cdots\,n)" /> で生成されることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="H = \langle (1\,2), c \rangle" /> とおく。<InlineMath math="n = 2" /> では <InlineMath math="S_2 = \{e, (1\,2)\} = H" /> である。<InlineMath math="n \geq 3" /> とする。</p>
+                        <p className="mt-4">(1) 隣り合う互換：Proposition 7.1-4 より、<InlineMath math="1 \leq k \leq n - 2" /> について</p>
+                        <BlockMath math="c^k(1\,2)c^{-k} = (c^k(1)\ c^k(2)) = (k{+}1\ \ k{+}2)" />
+                        <p className="mt-2">であり、<InlineMath math="(1\,2)" /> と合わせて、隣り合う互換 <InlineMath math="(i\ i{+}1)" />（<InlineMath math="1 \leq i \leq n - 1" />）はすべて <InlineMath math="H" /> に属する。</p>
+                        <p className="mt-4">(2) 一般の互換：<InlineMath math="a < b" /> について、<InlineMath math="b - a" /> についての帰納法で <InlineMath math="(a\ b) \in H" /> を示す。<InlineMath math="b - a = 1" /> は (1) である。<InlineMath math="b - a \geq 2" /> なら、帰納法の仮定より <InlineMath math="(a\ \ b{-}1) \in H" /> であり、Proposition 7.1-4 より</p>
+                        <BlockMath math="(b{-}1\ \ b)\,(a\ \ b{-}1)\,(b{-}1\ \ b)^{-1} = (a\ b)" />
+                        <p className="mt-2">である（<InlineMath math="a" /> は <InlineMath math="(b{-}1\ \ b)" /> で動かない）。よって <InlineMath math="(a\ b) \in H" /> である。</p>
+                        <p className="mt-4">(3) Proposition 7.1-3 より、<InlineMath math="S_n" /> の任意の置換は互換の積なので <InlineMath math="H" /> に属する。よって <InlineMath math="H = S_n" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="7" number={10}>
+                    <p><InlineMath math="n \geq 3" /> のとき、二面体群 <InlineMath math="D_n" /> の交換子群は <InlineMath math="[D_n, D_n] = \langle r^2 \rangle" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\langle r^2 \rangle \subset [D_n, D_n]" />：関係式 <InlineMath math="sr^{-1}s^{-1} = r" />（Proposition 7.3-1 で <InlineMath math="k = -1" /> とした <InlineMath math="sr^{-1} = rs" /> による）を使うと</p>
+                        <BlockMath math="[r, s] = rsr^{-1}s^{-1} = r\,(sr^{-1}s^{-1}) = r \cdot r = r^2" />
+                        <p className="mt-2">である。よって <InlineMath math="r^2 \in [D_n, D_n]" /> であり、<InlineMath math="\langle r^2 \rangle \subset [D_n, D_n]" /> である（Proposition 2.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="[D_n, D_n] \subset \langle r^2 \rangle" />：<InlineMath math="N = \langle r^2 \rangle" /> は <InlineMath math="\langle r \rangle" /> の部分群なので <InlineMath math="N \trianglelefteq D_n" /> である（Theorem 7.3-1 (1)）。<InlineMath math="D_n/N" /> がアーベル群であることを示す。<InlineMath math="D_n" /> の元は <InlineMath math="r^ks^{\varepsilon}" /> の形なので、<InlineMath math="D_n/N" /> は <InlineMath math="rN" /> と <InlineMath math="sN" /> で生成される。</p>
+                        <BlockMath math="(rs)^{-1}(sr) = s^{-1}r^{-1}sr = (sr^{-1}s^{-1})\,r = r \cdot r = r^2 \in N" />
+                        <p className="mt-2">なので <InlineMath math="rsN = srN" />、すなわち <InlineMath math="(rN)(sN) = (sN)(rN)" /> である。生成元どうしが可換なので、それらの積で表される <InlineMath math="D_n/N" /> の元どうしも可換であり、<InlineMath math="D_n/N" /> はアーベル群である。Proposition 4.4-2 より <InlineMath math="[D_n, D_n] \subset N" /> である。</p>
+                        <p className="mt-2">以上より <InlineMath math="[D_n, D_n] = \langle r^2 \rangle" /> である。とくに <InlineMath math="n" /> が奇数なら <InlineMath math="\langle r^2 \rangle = \langle r \rangle" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

@@ -8,39 +8,27 @@ export default function Exercises2_1_Chapter9() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="9" number={1}>
-                    <p>
-                        ベクトルの集合 <InlineMath math="S = \{ \boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_k \}" /> が「正規直交系」であるための2つの条件（正規性と直交性）を、内積の記号を用いてそれぞれ式で表せ（Definition 9.1-1）。
-                    </p>
+                    <p>正規直交系と正規直交基底の定義を述べよ。また、<InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}}(1, 1)" />、<InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{2}}(1, -1)" /> が <InlineMath math="\mathbb{R}^2" />（標準内積）の正規直交基底であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 正規性：すべての <InlineMath math="i" /> について <InlineMath math="\langle \boldsymbol{u}_i, \boldsymbol{u}_i \rangle = 1" /> （または <InlineMath math="\| \boldsymbol{u}_i \| = 1" />）<br />
-                            2. 直交性：<InlineMath math="i \neq j" /> なるすべての <InlineMath math="i, j" /> について <InlineMath math="\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = 0" />
-                        </p>
+                        <p>各ベクトルのノルムが <InlineMath math="1" /> で、互いに直交するベクトルの組を正規直交系という。正規直交系であり、かつ基底であるものを正規直交基底という（Definition 9.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="\|\boldsymbol{u}_1\|^2 = \frac{1}{2}(1 + 1) = 1" />、<InlineMath math="\|\boldsymbol{u}_2\|^2 = 1" />、<InlineMath math="\langle \boldsymbol{u}_1, \boldsymbol{u}_2 \rangle = \frac{1}{2}(1 - 1) = 0" /> なので正規直交系である。正規直交系は線形独立であり（Proposition 9.1-1）、<InlineMath math="\dim \mathbb{R}^2 = 2" /> なので基底でもある（Proposition 2.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={2}>
-                    <p>
-                        正規直交基底 <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_n \}" /> が与えられているとき、任意のベクトル <InlineMath math="\boldsymbol{v}" /> は <InlineMath math="\boldsymbol{v} = c_1\boldsymbol{u}_1 + \dots + c_n\boldsymbol{u}_n" /> と展開できる。このときの各係数 <InlineMath math="c_i" /> は、<InlineMath math="\boldsymbol{v}" /> と <InlineMath math="\boldsymbol{u}_i" /> を用いてどのように計算できるか（Proposition 9.1-2）。
-                    </p>
+                    <p>正規直交基底 <InlineMath math="\{\boldsymbol{u}_1, \ldots, \boldsymbol{u}_n\}" /> に関するフーリエ係数による座標表示とパーセヴァルの等式を述べよ。また、問題 9.1 の基底で <InlineMath math="\boldsymbol{v} = (3, 1)" /> について両方を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            係数は内積として計算できる。
-                        </p>
-                        <BlockMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" />
-                        <p>（これをフーリエ係数と呼ぶ）</p>
+                        <p>任意の <InlineMath math="\boldsymbol{v}" /> は <InlineMath math="\boldsymbol{v} = \sum_{i=1}^n \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle\boldsymbol{u}_i" /> と表され（Proposition 9.1-2）、<InlineMath math="\|\boldsymbol{v}\|^2 = \sum_{i=1}^n |\langle \boldsymbol{v}, \boldsymbol{u}_i \rangle|^2" /> が成り立つ（Proposition 9.1-3）。</p>
+                        <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}, \boldsymbol{u}_1 \rangle = \frac{4}{\sqrt{2}} = 2\sqrt{2}" />、<InlineMath math="\langle \boldsymbol{v}, \boldsymbol{u}_2 \rangle = \frac{2}{\sqrt{2}} = \sqrt{2}" /> である。<InlineMath math="2\sqrt{2}\boldsymbol{u}_1 + \sqrt{2}\boldsymbol{u}_2 = (2, 2) + (1, -1) = (3, 1)" /> であり、<InlineMath math="8 + 2 = 10 = \|\boldsymbol{v}\|^2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>
-                        行列 <InlineMath math="A" /> の「QR分解（<InlineMath math="A = QR" />）」において、行列 <InlineMath math="Q" /> と行列 <InlineMath math="R" /> はそれぞれどのような性質を持つ行列か。簡潔に説明せよ（Theorem 9.4-1）。
-                    </p>
+                    <p>グラム・シュミットの直交化の手順を、線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \ldots" /> について式で述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong><InlineMath math="Q" />：</strong> 直交行列（または列ベクトルが正規直交系をなす行列。<InlineMath math="Q^T Q = I" /> を満たす）。<br />
-                            <strong><InlineMath math="R" />：</strong> 正則な上三角行列（対角成分がすべて正の実数）。
-                        </p>
+                        <p><InlineMath math="\boldsymbol{u}_1 = \frac{\boldsymbol{v}_1}{\|\boldsymbol{v}_1\|}" /> とし、<InlineMath math="k \geq 2" /> について順に</p>
+                        <BlockMath math="\boldsymbol{w}_k = \boldsymbol{v}_k - \sum_{i=1}^{k-1} \langle \boldsymbol{v}_k, \boldsymbol{u}_i \rangle\boldsymbol{u}_i, \qquad \boldsymbol{u}_k = \frac{\boldsymbol{w}_k}{\|\boldsymbol{w}_k\|}" />
+                        <p className="mt-2">とおく。<InlineMath math="\boldsymbol{w}_k" /> は、<InlineMath math="\boldsymbol{v}_k" /> からそれまでの <InlineMath math="\boldsymbol{u}_i" /> 方向の成分を引いたものである。得られる <InlineMath math="\boldsymbol{u}_1, \boldsymbol{u}_2, \ldots" /> は正規直交系で、各 <InlineMath math="k" /> について <InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k" /> と同じ部分空間を張る（Theorem 9.2-1、§9.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -49,67 +37,42 @@ export default function Exercises2_1_Chapter9() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> のベクトル <InlineMath math="\boldsymbol{v}_1 = \begin{pmatrix} 3 \\ 4 \end{pmatrix}, \boldsymbol{v}_2 = \begin{pmatrix} -1 \\ 2 \end{pmatrix}" /> に対して、グラム・シュミットの直交化法を適用し、正規直交基底 <InlineMath math="\{ \boldsymbol{u}_1, \boldsymbol{u}_2 \}" /> を構成せよ。<br />
-                        （標準内積を用いること）
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^3" />（標準内積）の基底 <InlineMath math="\boldsymbol{v}_1 = (1, 1, 0)" />、<InlineMath math="\boldsymbol{v}_2 = (1, 0, 1)" />、<InlineMath math="\boldsymbol{v}_3 = (0, 1, 1)" /> をグラム・シュミットの方法で正規直交化せよ。</p>
                     <ExerciseSolution>
-                        <p><strong>Step 1: <InlineMath math="\boldsymbol{u}_1" /> の構成</strong></p>
-                        <p><InlineMath math="\boldsymbol{v}_1" /> のノルムを計算し、正規化する。</p>
-                        <BlockMath math="\| \boldsymbol{v}_1 \| = \sqrt{3^2 + 4^2} = \sqrt{25} = 5" />
-                        <BlockMath math="\boldsymbol{u}_1 = \frac{1}{5} \begin{pmatrix} 3 \\ 4 \end{pmatrix} = \begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>Step 2: <InlineMath math="\boldsymbol{u}_2" /> の構成</strong></p>
-                        <p><InlineMath math="\boldsymbol{v}_2" /> から <InlineMath math="\boldsymbol{u}_1" /> 方向の射影を引き算する。</p>
-                        <BlockMath math="\langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle = (-1)\left(\frac{3}{5}\right) + 2\left(\frac{4}{5}\right) = \frac{-3 + 8}{5} = \frac{5}{5} = 1" />
-                        <BlockMath math="
-                            \boldsymbol{w}_2 = \boldsymbol{v}_2 - \langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle \boldsymbol{u}_1 = \begin{pmatrix} -1 \\ 2 \end{pmatrix} - 1 \begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix} = \begin{pmatrix} -8/5 \\ 6/5 \end{pmatrix}
-                        " />
-                        <p><InlineMath math="\boldsymbol{w}_2" /> のノルムを計算し、正規化する。</p>
-                        <BlockMath math="\begin{aligned}
-                            \| \boldsymbol{w}_2 \| &= \sqrt{\left(-\frac{8}{5}\right)^2 + \left(\frac{6}{5}\right)^2} = \sqrt{\frac{64 + 36}{25}} \\
-                            &= \sqrt{\frac{100}{25}} = \sqrt{4} = 2
-                            \end{aligned}
-                        " />
-                        <BlockMath math="\boldsymbol{u}_2 = \frac{1}{2} \begin{pmatrix} -8/5 \\ 6/5 \end{pmatrix} = \begin{pmatrix} -4/5 \\ 3/5 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>結論：</strong></p>
-                        <p>求める正規直交基底は</p>
-                        <BlockMath math="\boldsymbol{u}_1 = \begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix}, \quad \boldsymbol{u}_2 = \begin{pmatrix} -4/5 \\ 3/5 \end{pmatrix}" />
+                        <p><InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle = \frac{1}{\sqrt{2}}" /> なので、<InlineMath math="\boldsymbol{w}_2 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2}, -\frac{1}{2}, 1\right)" /> であり、<InlineMath math="\|\boldsymbol{w}_2\|^2 = \frac{3}{2}" /> より <InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{6}}(1, -1, 2)" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}_3, \boldsymbol{u}_1 \rangle = \frac{1}{\sqrt{2}}" />、<InlineMath math="\langle \boldsymbol{v}_3, \boldsymbol{u}_2 \rangle = \frac{1}{\sqrt{6}}" /> なので</p>
+                        <BlockMath math="\boldsymbol{w}_3 = (0, 1, 1) - \frac{1}{2}(1, 1, 0) - \frac{1}{6}(1, -1, 2) = \left(-\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right)" />
+                        <p className="mt-2">であり、<InlineMath math="\boldsymbol{u}_3 = \frac{1}{\sqrt{3}}(-1, 1, 1)" /> である（Theorem 9.2-1、Example 9.3-1）。<InlineMath math="\langle \boldsymbol{u}_3, \boldsymbol{u}_1 \rangle = 0" />、<InlineMath math="\langle \boldsymbol{u}_3, \boldsymbol{u}_2 \rangle = 0" /> も確かめられる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> の正規直交基底 <InlineMath math="\boldsymbol{u}_1 = \begin{pmatrix} 1/\sqrt{3} \\ 1/\sqrt{3} \\ 1/\sqrt{3} \end{pmatrix}, \boldsymbol{u}_2 = \begin{pmatrix} 1/\sqrt{2} \\ -1/\sqrt{2} \\ 0 \end{pmatrix}, \boldsymbol{u}_3 = \begin{pmatrix} 1/\sqrt{6} \\ 1/\sqrt{6} \\ -2/\sqrt{6} \end{pmatrix}" /> がある。<br />
-                        ベクトル <InlineMath math="\boldsymbol{v} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}" /> をこの基底の線形結合 <InlineMath math="\boldsymbol{v} = c_1\boldsymbol{u}_1 + c_2\boldsymbol{u}_2 + c_3\boldsymbol{u}_3" /> で表すとき、各係数（フーリエ係数） <InlineMath math="c_1, c_2, c_3" /> を計算せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> に内積 <InlineMath math="\langle p, q \rangle = \int_{-1}^1 p(x)q(x)\,dx" /> を入れる。基底 <InlineMath math="1, x, x^2" /> にグラム・シュミットの方法を適用し、直交基底（正規化はしない）を求めよ。</p>
                     <ExerciseSolution>
-                        <p>フーリエ係数の公式 <InlineMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" /> を用いて内積を計算する。</p>
+                        <p>正規化しない形で、<InlineMath math="p_k = v_k - \sum_{i<k} \frac{\langle v_k, p_i \rangle}{\langle p_i, p_i \rangle}p_i" /> と順に定める（Theorem 9.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="p_0 = 1" /> である。<InlineMath math="\langle x, 1 \rangle = 0" /> なので <InlineMath math="p_1 = x" /> である。<InlineMath math="\langle x^2, 1 \rangle = \frac{2}{3}" />、<InlineMath math="\langle 1, 1 \rangle = 2" />、<InlineMath math="\langle x^2, x \rangle = 0" /> なので</p>
+                        <BlockMath math="p_2 = x^2 - \frac{2/3}{2} \cdot 1 = x^2 - \frac{1}{3}" />
+                        <p className="mt-2">である（Example 9.3-2）。よって直交基底は <InlineMath math="\left\{1,\ x,\ x^2 - \frac{1}{3}\right\}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-                        <p className="mt-2"><strong><InlineMath math="c_1" /> の計算：</strong></p>
-                        <BlockMath math="\begin{aligned}
-                            c_1 &= \langle \boldsymbol{v}, \boldsymbol{u}_1 \rangle = 1\left(\frac{1}{\sqrt{3}}\right) + 2\left(\frac{1}{\sqrt{3}}\right) + 3\left(\frac{1}{\sqrt{3}}\right) \\
-                            &= \frac{6}{\sqrt{3}} = 2\sqrt{3}
-                            \end{aligned}
-                        " />
+                <ExerciseProblem chapterId="9" number={6}>
+                    <p><InlineMath math="A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix}" /> の QR 分解 <InlineMath math="A = QR" /> を求めよ。ここで <InlineMath math="Q" /> は正規直交な列をもつ <InlineMath math="3 \times 2" /> 行列、<InlineMath math="R" /> は対角成分が正の上三角行列とする。</p>
+                    <ExerciseSolution>
+                        <p>列 <InlineMath math="\boldsymbol{a}_1 = (1, 1, 0)^T" />、<InlineMath math="\boldsymbol{a}_2 = (1, 0, 1)^T" /> をグラム・シュミットで正規直交化する。問題 9.4 と同じ計算で <InlineMath math="\boldsymbol{q}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T" />、<InlineMath math="\boldsymbol{q}_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^T" /> である。</p>
+                        <p className="mt-2"><InlineMath math="R" /> の成分は <InlineMath math="r_{11} = \|\boldsymbol{a}_1\| = \sqrt{2}" />、<InlineMath math="r_{12} = \langle \boldsymbol{a}_2, \boldsymbol{q}_1 \rangle = \frac{1}{\sqrt{2}}" />、<InlineMath math="r_{22} = \|\boldsymbol{w}_2\| = \sqrt{\frac{3}{2}}" /> である（Theorem 9.4-1、Example 9.4-1）。よって</p>
+                        <BlockMath math="Q = \begin{pmatrix} 1/\sqrt{2} & 1/\sqrt{6} \\ 1/\sqrt{2} & -1/\sqrt{6} \\ 0 & 2/\sqrt{6} \end{pmatrix}, \qquad R = \begin{pmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{pmatrix}" />
+                        <p className="mt-2">である。第 2 列を確かめると、<InlineMath math="\frac{1}{\sqrt{2}}\boldsymbol{q}_1 + \sqrt{\frac{3}{2}}\boldsymbol{q}_2 = \left(\frac{1}{2}, \frac{1}{2}, 0\right)^T + \left(\frac{1}{2}, -\frac{1}{2}, 1\right)^T = \boldsymbol{a}_2" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-                        <p className="mt-2"><strong><InlineMath math="c_2" /> の計算：</strong></p>
-                        <BlockMath math="\begin{aligned}
-                            c_2 &= \langle \boldsymbol{v}, \boldsymbol{u}_2 \rangle = 1\left(\frac{1}{\sqrt{2}}\right) + 2\left(-\frac{1}{\sqrt{2}}\right) + 3(0) \\
-                            &= \frac{1 - 2}{\sqrt{2}} = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}
-                            \end{aligned}
-                        " />
-
-                        <p className="mt-2"><strong><InlineMath math="c_3" /> の計算：</strong></p>
-                        <BlockMath math="\begin{aligned}
-                            c_3 &= \langle \boldsymbol{v}, \boldsymbol{u}_3 \rangle = 1\left(\frac{1}{\sqrt{6}}\right) + 2\left(\frac{1}{\sqrt{6}}\right) + 3\left(-\frac{2}{\sqrt{6}}\right) \\
-                            &= \frac{1 + 2 - 6}{\sqrt{6}} = -\frac{3}{\sqrt{6}} = -\frac{\sqrt{6}}{2}
-                            \end{aligned}
-                        " />
-
-                        <p className="mt-4"><strong>結論：</strong></p>
-                        <BlockMath math="c_1 = 2\sqrt{3}, \quad c_2 = -\frac{\sqrt{2}}{2}, \quad c_3 = -\frac{\sqrt{6}}{2}" />
+                <ExerciseProblem chapterId="9" number={7}>
+                    <p>3 点 <InlineMath math="(0, 1)" />、<InlineMath math="(1, 2)" />、<InlineMath math="(2, 4)" /> に最小二乗法で直線 <InlineMath math="y = a + bx" /> を当てはめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}" />、<InlineMath math="\boldsymbol{b} = (1, 2, 4)^T" /> として、<InlineMath math="A\boldsymbol{x} \approx \boldsymbol{b}" /> の最小二乗解 <InlineMath math="\boldsymbol{x} = (a, b)^T" /> を求める。Proposition 9.4-2 の正規方程式 <InlineMath math="A^TA\boldsymbol{x} = A^T\boldsymbol{b}" /> は</p>
+                        <BlockMath math="\begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 7 \\ 10 \end{pmatrix}" />
+                        <p className="mt-2">である。2 式の差から <InlineMath math="2b = 3" /> なので <InlineMath math="b = \frac{3}{2}" />、<InlineMath math="a = \frac{7}{3} - \frac{3}{2} = \frac{5}{6}" /> である。よって直線は <InlineMath math="y = \frac{5}{6} + \frac{3}{2}x" /> である（Example 9.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -117,93 +80,39 @@ export default function Exercises2_1_Chapter9() {
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="9" number={6}>
-                    <p>
-                        問題4の計算結果を用いて、行列 <InlineMath math="A = \begin{pmatrix} 3 & -1 \\ 4 & 2 \end{pmatrix}" /> の QR分解（<InlineMath math="A = QR" />）を求めよ。
-                    </p>
+                <ExerciseProblem chapterId="9" number={8}>
+                    <p>実内積空間 <InlineMath math="V" /> の正規直交系 <InlineMath math="\boldsymbol{u}_1, \ldots, \boldsymbol{u}_k" />（基底とは限らない）と任意の <InlineMath math="\boldsymbol{v} \in V" /> について、ベッセルの不等式</p>
+                    <BlockMath math="\sum_{i=1}^k \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle^2 \leq \|\boldsymbol{v}\|^2" />
+                    <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列 <InlineMath math="A" /> の各列ベクトルは、問題4で用いた <InlineMath math="\boldsymbol{v}_1 = \begin{pmatrix} 3 \\ 4 \end{pmatrix}, \boldsymbol{v}_2 = \begin{pmatrix} -1 \\ 2 \end{pmatrix}" /> である。<br />
-                            グラム・シュミット法によって得られた正規直交基底は
-                        </p>
-                        <BlockMath math="\boldsymbol{u}_1 = \begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix}, \quad \boldsymbol{u}_2 = \begin{pmatrix} -4/5 \\ 3/5 \end{pmatrix}" />
-                        <p>であった。</p>
-
-                        <p className="mt-4"><strong>直交行列 <InlineMath math="Q" /> の構成：</strong></p>
-                        <p>正規直交ベクトルを列として並べる。</p>
-                        <BlockMath math="Q = (\boldsymbol{u}_1, \boldsymbol{u}_2) = \begin{pmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>上三角行列 <InlineMath math="R" /> の構成：</strong></p>
-                        <p>
-                            定理の導出（Theorem 9.4-1 の証明）より、<InlineMath math="R" /> の各成分 <InlineMath math="r_{ij}" /> は <InlineMath math="r_{ij} = \langle \boldsymbol{v}_j, \boldsymbol{u}_i \rangle" /> （<InlineMath math="j \geq i" />）である。<br />
-                            問題4の計算過程で以下の値をすでに求めている。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="r_{11} = \| \boldsymbol{v}_1 \| = 5" /></li>
-                            <li><InlineMath math="r_{12} = \langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle = 1" /></li>
-                            <li><InlineMath math="r_{22} = \| \boldsymbol{w}_2 \| = 2" /></li>
-                            <li><InlineMath math="r_{21} = 0" />（上三角行列であるため）</li>
-                        </ul>
-                        <p>したがって、</p>
-                        <BlockMath math="R = \begin{pmatrix} 5 & 1 \\ 0 & 2 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>結論：</strong></p>
-                        <BlockMath math="A = QR = \begin{pmatrix} 3/5 & -4/5 \\ 4/5 & 3/5 \end{pmatrix} \begin{pmatrix} 5 & 1 \\ 0 & 2 \end{pmatrix}" />
-                        <p className="text-sm text-slate-500 mt-2">（※ 実際に右辺の積を計算すると <InlineMath math="A" /> に一致することが確認できる）</p>
+                        <p><InlineMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" />、<InlineMath math="\boldsymbol{p} = \sum_{i=1}^k c_i\boldsymbol{u}_i" />、<InlineMath math="\boldsymbol{w} = \boldsymbol{v} - \boldsymbol{p}" /> とおく。各 <InlineMath math="j" /> について、正規直交性（Definition 9.1-1）より</p>
+                        <BlockMath math="\langle \boldsymbol{w}, \boldsymbol{u}_j \rangle = c_j - \sum_{i=1}^k c_i\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = c_j - c_j = 0" />
+                        <p className="mt-2">なので、<InlineMath math="\boldsymbol{w}" /> は <InlineMath math="\boldsymbol{p}" /> と直交する。ピタゴラスの定理（Proposition 8.4-1）より</p>
+                        <BlockMath math="\|\boldsymbol{v}\|^2 = \|\boldsymbol{p}\|^2 + \|\boldsymbol{w}\|^2 \geq \|\boldsymbol{p}\|^2" />
+                        <p className="mt-2">である。<InlineMath math="\|\boldsymbol{p}\|^2 = \sum_{i,j} c_ic_j\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = \sum_{i=1}^k c_i^2" /> なので、主張を得る。<InlineMath math="k = \dim V" /> で基底になる場合が、パーセヴァルの等式（Proposition 9.1-3）である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="9" number={7}>
-                    <p>
-                        区間 <InlineMath math="[-1, 1]" /> 上の関数空間 <InlineMath math="C[-1, 1]" /> において、内積を <InlineMath math="\langle f, g \rangle = \int_{-1}^1 f(x)g(x) dx" /> とする。<br />
-                        多項式の基底 <InlineMath math="v_1(x) = 1, v_2(x) = x, v_3(x) = x^2" /> に対してグラム・シュミットの直交化法を適用し、最初の3つの正規直交多項式 <InlineMath math="u_1(x), u_2(x), u_3(x)" /> を求めよ。<br />
-                        （これらは、ルジャンドル多項式を定数倍して正規化したものに等しい。）
-                    </p>
+                <ExerciseProblem chapterId="9" number={9}>
+                    <p><InlineMath math="A" /> を正則な <InlineMath math="n" /> 次実正方行列とし、<InlineMath math="A = QR" /> をその QR 分解とする（<InlineMath math="Q^TQ = I" />、<InlineMath math="R" /> は対角成分 <InlineMath math="r_{11}, \ldots, r_{nn}" /> が正の上三角行列）。このとき <InlineMath math="|\det A| = r_{11}r_{22}\cdots r_{nn}" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><strong>Step 1: <InlineMath math="u_1(x)" /> の構成</strong></p>
-                        <BlockMath math="\| v_1 \|^2 = \int_{-1}^1 1^2 dx = \left[ x \right]_{-1}^1 = 2 \implies \| v_1 \| = \sqrt{2}" />
-                        <BlockMath math="u_1(x) = \frac{v_1(x)}{\| v_1 \|} = \frac{1}{\sqrt{2}}" />
+                        <p><InlineMath math="Q^TQ = I" /> の両辺の行列式をとると、<InlineMath math="\det(Q^T) = \det Q" /> より <InlineMath math="(\det Q)^2 = 1" /> であり、<InlineMath math="\det Q = \pm 1" /> である。</p>
+                        <p className="mt-2">上三角行列の行列式は対角成分の積なので、<InlineMath math="\det R = r_{11}\cdots r_{nn} > 0" /> である。行列式の乗法性より</p>
+                        <BlockMath math="|\det A| = |\det Q||\det R| = r_{11}r_{22}\cdots r_{nn}" />
+                        <p className="mt-2">である（Theorem 9.4-1）。</p>
+                        <p className="mt-2"><InlineMath math="r_{kk} = \|\boldsymbol{w}_k\|" /> は、<InlineMath math="k" /> 番目の列からそれまでの列の方向の成分を除いた長さなので、この等式は「平行体の体積は底面積と高さの積」という事実の <InlineMath math="n" /> 次元版になっている。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-                        <p className="mt-4"><strong>Step 2: <InlineMath math="u_2(x)" /> の構成</strong></p>
-                        <BlockMath math="\langle v_2, u_1 \rangle = \int_{-1}^1 x \left(\frac{1}{\sqrt{2}}\right) dx = 0 \quad (\text{奇関数の積分})" />
-                        <p>よって射影成分は <InlineMath math="0" /> であり、<InlineMath math="w_2(x) = v_2(x) - 0 = x" />。</p>
-                        <BlockMath math="\| w_2 \|^2 = \int_{-1}^1 x^2 dx = \left[ \frac{1}{3}x^3 \right]_{-1}^1 = \frac{2}{3} \implies \| w_2 \| = \sqrt{\frac{2}{3}}" />
-                        <BlockMath math="u_2(x) = \frac{w_2(x)}{\| w_2 \|} = \sqrt{\frac{3}{2}} x" />
-
-                        <p className="mt-4"><strong>Step 3: <InlineMath math="u_3(x)" /> の構成</strong></p>
-                        <BlockMath math="\begin{aligned}
-                            \langle v_3, u_1 \rangle &= \int_{-1}^1 x^2 \left(\frac{1}{\sqrt{2}}\right) dx \\
-                            &= \frac{1}{\sqrt{2}} \left[ \frac{1}{3}x^3 \right]_{-1}^1 = \frac{\sqrt{2}}{3}
-                            \end{aligned}
-                        " />
-                        <BlockMath math="\begin{aligned}
-                            \langle v_3, u_2 \rangle &= \int_{-1}^1 x^2 \left(\sqrt{\frac{3}{2}} x\right) dx \\
-                            &= \sqrt{\frac{3}{2}} \int_{-1}^1 x^3 dx = 0 \quad (\text{奇関数の積分})
-                            \end{aligned}
-                        " />
-                        <p>これらを用いて直交成分 <InlineMath math="w_3(x)" /> を計算する。</p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            w_3(x) &= v_3(x) - \langle v_3, u_1 \rangle u_1(x) - \langle v_3, u_2 \rangle u_2(x) \\
-                            &= x^2 - \left(\frac{\sqrt{2}}{3}\right)\left(\frac{1}{\sqrt{2}}\right) - 0 \\
-                            &= x^2 - \frac{1}{3}
-                            \end{aligned}
-                        " />
-                        <p>ノルムを計算し、正規化する。</p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \| w_3 \|^2 &= \int_{-1}^1 \left(x^2 - \frac{1}{3}\right)^2 dx = \int_{-1}^1 \left(x^4 - \frac{2}{3}x^2 + \frac{1}{9}\right) dx \\
-                            &= \left[ \frac{1}{5}x^5 - \frac{2}{9}x^3 + \frac{1}{9}x \right]_{-1}^1 = 2 \left( \frac{1}{5} - \frac{2}{9} + \frac{1}{9} \right) \\
-                            &= 2 \left( \frac{9 - 5}{45} \right) = \frac{8}{45} \\
-                            \implies &\| w_3 \| = \sqrt{\frac{8}{45}} = \frac{2\sqrt{2}}{3\sqrt{5}} = \frac{2\sqrt{10}}{15}
-                            \end{aligned}
-                        " />
-                        <BlockMath math="
-                            u_3(x) = \frac{w_3(x)}{\| w_3 \|} = \frac{3\sqrt{5}}{2\sqrt{2}} \left(x^2 - \frac{1}{3}\right) = \sqrt{\frac{5}{8}} (3x^2 - 1)
-                        " />
-
-                        <p className="mt-4"><strong>結論：</strong></p>
-                        <BlockMath math="u_1(x) = \frac{1}{\sqrt{2}}, \quad u_2(x) = \sqrt{\frac{3}{2}}x, \quad u_3(x) = \frac{\sqrt{5}}{2\sqrt{2}}(3x^2 - 1)" />
+                <ExerciseProblem chapterId="9" number={10}>
+                    <p><InlineMath math="\{\boldsymbol{u}_1, \ldots, \boldsymbol{u}_n\}" /> を実内積空間 <InlineMath math="V" /> の正規直交基底とし、線形変換 <InlineMath math="T: V \to V" /> のこの基底に関する表現行列を <InlineMath math="A = (a_{ij})" /> とする。このとき <InlineMath math="a_{ij} = \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p>表現行列の定義（Definition 3.4-1）より、<InlineMath math="T\boldsymbol{u}_j = \sum_{k=1}^n a_{kj}\boldsymbol{u}_k" /> である。一方、フーリエ係数による座標表示（Proposition 9.1-2）より</p>
+                        <BlockMath math="T\boldsymbol{u}_j = \sum_{i=1}^n \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle\boldsymbol{u}_i" />
+                        <p className="mt-2">である。基底による表示は一意なので（Proposition 2.3-1）、係数を比較して <InlineMath math="a_{ij} = \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -47,6 +47,15 @@ export default function SetDefinitionsAndNotations() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.1-1 (集合の記法の確認)">
+                <p>外延的記法で <InlineMath math="A = \{1, 2, 3\}" /> と書かれる集合は、内包的記法では <InlineMath math="A = \{x \in \mathbb{N} \mid x \le 3\}" /> とも書ける。このとき <InlineMath math="2 \in A" />、<InlineMath math="4 \notin A" /> である。</p>
+                <p className="mt-2"><InlineMath math="B = \{x \in \mathbb{Z} \mid x^2 < 10\}" /> は、<InlineMath math="x^2 < 10" /> をみたす整数が <InlineMath math="-3, -2, \dots, 3" /> であるから、外延的記法では <InlineMath math="B = \{-3, -2, -1, 0, 1, 2, 3\}" /> と書ける。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.1-2 (集合を元とする集合)">
+                <p><InlineMath math="X = \{1, \{2\}\}" /> とする。<InlineMath math="X" /> の元は <InlineMath math="1" /> と <InlineMath math="\{2\}" /> の2つであるから、<InlineMath math="1 \in X" />、<InlineMath math="\{2\} \in X" /> であるが、<InlineMath math="2 \notin X" /> である。また <InlineMath math="\{1, 2\}" /> の元は <InlineMath math="1" /> と <InlineMath math="2" /> の2つであるから、<InlineMath math="X \ne \{1, 2\}" /> である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">特別な集合：空集合</h2>
@@ -64,11 +73,16 @@ export default function SetDefinitionsAndNotations() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.1-3 (空集合の例)">
+                <p><InlineMath math="\{x \in \mathbb{R} \mid x^2 < 0\}" /> は、実数の平方が負にならないので元を持たず、空集合である。同様に <InlineMath math="\{n \in \mathbb{N} \mid n < 0\}" /> も空集合である。</p>
+                <p className="mt-2"><InlineMath math="\emptyset" /> と <InlineMath math="\{\emptyset\}" /> は異なる集合である。<InlineMath math="\emptyset" /> の元の個数は <InlineMath math="0" /> であるが、<InlineMath math="\{\emptyset\}" /> は <InlineMath math="\emptyset" /> をただ1つの元とする集合であり、元の個数は <InlineMath math="1" /> である。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 「何もない」という状態を一つの対象として扱うのは奇妙に思えるかもしれませんが、空集合は数学の体系を構築する上で「0」のような役割を果たす極めて重要な存在です。さらに、この空集合は世界にたった一つしか存在しないことが証明できます。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 1.1-1 (空集合の一意性)">
+            <ContentBox type="proposition" title="Proposition 1.1-1 (空集合の一意性)">
                 <p>
                     元を全く持たない集合は、ただ1つしか存在しない。（したがって「ある空集合」ではなく「空集合」という定冠詞付きの呼び方が正当化される）
                 </p>
@@ -108,9 +122,23 @@ export default function SetDefinitionsAndNotations() {
                 <p className="mt-4">
                     ※ 空集合 <InlineMath math="\emptyset" /> は、任意の集合 <InlineMath math="A" /> の部分集合である（<InlineMath math="\forall x (x \in \emptyset \implies x \in A)" /> において、前提が常に偽であるため命題全体は常に真となるため）。
                 </p>
+                
+                <p><InlineMath math="A \subset B" /> かつ <InlineMath math="A \ne B" /> のとき、<InlineMath math="A" /> を <InlineMath math="B" /> の<b>真部分集合</b>（Proper subset）といい、<InlineMath math="A \subsetneq B" /> と書く。なお、本書の <InlineMath math="\subset" /> は等号の場合を含む包含を表す（<InlineMath math="\subseteq" /> と同じ意味である）。</p>
+                
             </ContentBox>
 
-            <ContentBox type="theorem" title="Proposition 1.1-2 (集合の相等)">
+            <ContentBox type="example" title="Example 1.1-4 (包含関係の確認)">
+                <p><InlineMath math="\{1, 2\} \subset \{1, 2, 3\}" /> である。実際、<InlineMath math="1 \in \{1, 2, 3\}" /> かつ <InlineMath math="2 \in \{1, 2, 3\}" /> が成り立つ。同様に</p>
+                <BlockMath math="\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}" />
+                <p className="mt-2">であり、<InlineMath math="\emptyset \subset \{1, 2, 3\}" /> である。</p>
+                <p className="mt-2">一方、<InlineMath math="\{1, 4\}" /> は <InlineMath math="4 \notin \{1, 2, 3\}" /> であるから <InlineMath math="\{1, 2, 3\}" /> の部分集合ではない（<InlineMath math="\{1, 4\} \not\subset \{1, 2, 3\}" />）。</p>
+            </ContentBox>
+
+            <p>
+                包含関係を使うと、2つの集合が等しいことを「互いに他方の部分集合である」という形で言い換えられます。集合の等式を示す際の基本手順になるので、命題として確認しておきましょう。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.1-2 (集合の相等)">
                 <p>
                     2つの集合 <InlineMath math="A" /> と <InlineMath math="B" /> が等しい（<InlineMath math="A = B" />）ための必要十分条件は、各々が互いの部分集合であることである。
                 </p>
@@ -127,6 +155,20 @@ export default function SetDefinitionsAndNotations() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                この命題は、集合の等式を証明する標準的な方法を与えます。実際に使ってみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-5 (集合の相等の証明)">
+                <p><InlineMath math="A = \{x \in \mathbb{R} \mid x^2 - 3x + 2 = 0\}" />、<InlineMath math="B = \{1, 2\}" /> とすると <InlineMath math="A = B" /> である。</p>
+                <p className="mt-2"><InlineMath math="A \subset B" />：<InlineMath math="x \in A" /> とすると <InlineMath math="(x - 1)(x - 2) = 0" /> より <InlineMath math="x = 1" /> または <InlineMath math="x = 2" /> であるから <InlineMath math="x \in B" /> である。</p>
+                <p className="mt-2"><InlineMath math="B \subset A" />：<InlineMath math="x = 1" /> のとき <InlineMath math="1 - 3 + 2 = 0" />、<InlineMath math="x = 2" /> のとき <InlineMath math="4 - 6 + 2 = 0" /> であるから <InlineMath math="1, 2 \in A" /> である。</p>
+            </ContentBox>
+
+            <p>
+                ここまでに <InlineMath math="\in" /> と <InlineMath math="\subset" /> という2種類の記号が登場しました。見た目も意味も近いので初学者が混同しやすい点です。次の備考で整理しておきます。
+            </p>
 
             <ContentBox type="remark" title="記法の注意：元の帰属と集合の包含の混同">
                 <p>

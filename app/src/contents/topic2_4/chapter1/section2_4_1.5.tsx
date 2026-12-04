@@ -28,6 +28,10 @@ export default function AxiomaticSetTheory() {
                 </p>
             </ContentBox>
 
+            <p>
+                外延の公理は、集合が元によって決まることを保証します。次に、そもそも集合が1つも存在しなければ議論が始まらないので、最初の集合として空集合の存在を要請します。
+            </p>
+
             <ContentBox type="axiom" title="Axiom 1.5-2 (空集合の公理：Axiom of Empty Set)">
                 <p>
                     「元を持たない集合が存在する。」
@@ -37,11 +41,23 @@ export default function AxiomaticSetTheory() {
                 </p>
             </ContentBox>
 
+            <p>
+                空集合だけでは新しい集合を作る手段がありません。そこで、すでにある集合から新しい集合を作る公理を順に導入します。まず、2つの集合を元とする集合を作る対の公理です。
+            </p>
+
             <ContentBox type="axiom" title="Axiom 1.5-3 (対の公理：Axiom of Pairing)">
                 <p>
                     「任意の2つの元 <InlineMath math="a, b" /> に対して、その両方のみを要素とする新しい集合 <InlineMath math="\{a, b\}" /> が存在する。」
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 1.5-1 (小さな集合の構成)">
+                <p>空集合の公理により <InlineMath math="\emptyset" /> が存在する。対の公理を <InlineMath math="a = b = \emptyset" /> に適用すると <InlineMath math="\{\emptyset\}" /> が、<InlineMath math="a = \emptyset" />、<InlineMath math="b = \{\emptyset\}" /> に適用すると <InlineMath math="\{\emptyset, \{\emptyset\}\}" /> が存在する。外延の公理により、元の等しい集合は同一であるから、これらは一意に定まる。</p>
+            </ContentBox>
+
+            <p>
+                対の公理で集められる元は2個までです。もっと多くの元を一度に集めるための操作が、次の和集合の公理です。
+            </p>
 
             <ContentBox type="axiom" title="Axiom 1.5-4 (和集合の公理：Axiom of Union)">
                 <p>
@@ -52,6 +68,14 @@ export default function AxiomaticSetTheory() {
                     が存在することを保証します。
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 1.5-2 (和集合の公理の適用)">
+                <p><InlineMath math="\mathcal{F} = \{\{1, 2\}, \{2, 3\}\}" /> に和集合の公理を適用すると、<InlineMath math="\bigcup_{X \in \mathcal{F}} X = \{1, 2, 3\}" /> が存在する。</p>
+            </ContentBox>
+
+            <p>
+                ここまでの公理は、小さな集合を組み合わせるものでした。次は、ある集合のすべての部分集合を1つの集合としてまとめる公理です。
+            </p>
 
             <ContentBox type="axiom" title="Axiom 1.5-5 (べき集合の公理：Axiom of Power Set)">
                 <p>
@@ -66,6 +90,10 @@ export default function AxiomaticSetTheory() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">パラドックスを防ぐ「分出公理」と「正則性公理」</h2>
 
+            <p>
+                ここからの2つの公理は、§1.4 で見たラッセルのパラドックスを避けるための要になります。まず、条件を満たす元を集める範囲を、すでにある集合の中に限定する分出公理です。
+            </p>
+
             <ContentBox type="axiom" title="Axiom 1.5-6 (分出公理：Axiom of Separation / Specification)">
                 <p>
                     「任意の集合 <InlineMath math="A" /> と、任意の条件（論理式） <InlineMath math="P(x)" /> が与えられたとき、<strong><InlineMath math="A" /> の元であって、かつ <InlineMath math="P(x)" /> を満たすもの全体の集合</strong>が存在する。」
@@ -76,13 +104,44 @@ export default function AxiomaticSetTheory() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.5-3 (分出公理の適用)">
+                <p><InlineMath math="A = \mathbb{N}" /> に対して、条件 <InlineMath math="P(x)" /> を「<InlineMath math="x" /> は偶数」とすると、分出公理により <InlineMath math="\{x \in \mathbb{N} \mid x \text{ は偶数}\}" /> は集合である。一方、ラッセルの集合 <InlineMath math="\{x \mid x \notin x\}" /> は、切り出す元となる集合 <InlineMath math="A" /> を指定していないので、分出公理では集合として存在が保証されない。</p>
+            </ContentBox>
+
+            <p>
+                分出公理によって、「すべての集合の集合」のような巨大すぎる集まりは排除されました。さらに、自分自身を元とするような奇妙な集合も、次の公理で排除します。
+            </p>
+
             <ContentBox type="axiom" title="Axiom 1.5-7 (正則性公理：Axiom of Regularity / Foundation)">
                 <p>
-                    「すべての空でない集合 <InlineMath math="A" /> は、自分自身と互いに素な要素を少なくとも1群つ持つ。」
+                    「すべての空でない集合 <InlineMath math="A" /> は、自分自身と互いに素な要素を少なくとも1つ持つ。」
                 </p>
                 <p>
                     ※ この公理の最たる効用は、「<InlineMath math="x \in x" />（自分が自分の要素になる）」や「<InlineMath math="x_1 \in x_2 \in x_3 \dots" /> （無限に所属関係が後退する）」といった<strong>異常な状態を禁止する</strong>ことです。数学の宇宙にある集合はすべて、「空集合」を出発点とする有限ステップの階層的（木構造）な袋の入れ子として作られていることを保証します。
                 </p>
+            </ContentBox>
+
+            <p>
+                正則性公理の最も基本的な帰結を、命題として示しておきます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.5-1 (自分自身を元とする集合の非存在)">
+                <p>正則性公理のもとで、任意の集合 <InlineMath math="x" /> に対して <InlineMath math="x \notin x" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>集合 <InlineMath math="\{x\}" /> は空でないから、正則性公理により、<InlineMath math="\{x\}" /> の元で <InlineMath math="\{x\}" /> と互いに素なものが存在する。<InlineMath math="\{x\}" /> の元は <InlineMath math="x" /> のみであるから、<InlineMath math="x \cap \{x\} = \emptyset" /> である。もし <InlineMath math="x \in x" /> ならば、<InlineMath math="x \in x \cap \{x\}" /> となり矛盾する。したがって <InlineMath math="x \notin x" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この命題の主張を、具体的な集合で確認しておきましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 1.5-4 (正則性公理の帰結)">
+                <p><InlineMath math="x \notin x" /> が常に成り立つので、ラッセルの集合 <InlineMath math="R = \{x \mid x \notin x\}" /> は、すべての集合を元とする集まりになる。このような集まりは集合ではない（Proposition 1.4-1）ため、正則性公理が成り立つ世界でもラッセルのパラドックスを避けるには分出公理による制限が必要である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -102,18 +161,33 @@ export default function AxiomaticSetTheory() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.5-5 (無限公理の帰結)">
+                <p>無限公理が保証する集合 <InlineMath math="I" /> は、<InlineMath math="\emptyset \in I" />、</p>
+                <BlockMath math="\{\emptyset\} = \emptyset \cup \{\emptyset\} \in I" />
+                <BlockMath math="\{\emptyset, \{\emptyset\}\} = \{\emptyset\} \cup \{\{\emptyset\}\} \in I" />
+                <p className="mt-2">と続き、<InlineMath math="0 = \emptyset" />、<InlineMath math="1 = \{\emptyset\}" />、<InlineMath math="2 = \{\emptyset, \{\emptyset\}\}" /> のような列を元として含む。これが §4.5 で扱う自然数の集合論的な構成の出発点となる。</p>
+            </ContentBox>
+
+            <p>
+                ここまでの公理で、有限集合や自然数全体のような無限集合を扱えるようになりました。最後に、写像による像を再び集合として認める、強力な置換公理を導入します。
+            </p>
+
             <ContentBox type="axiom" title="Axiom 1.5-9 (置換公理：Axiom of Replacement)">
                 <p>
                     「集合を関数（一意な対応）で写した先の『元であること』の集まりも、また集合となる。」
                 </p>
                 <p>
-                    ※ 分出公理が「引き算」であるなら、置換公理は「要素の張り替え（等大）」です。巨大な無限（カントールの超限順序数など）を再帰的な写像によって構築していく際に必要となった、フレンケルによる強力な追加公理です。
+                    ※ 分出公理が「引き算」であるなら、置換公理は「要素の張り替え」です。巨大な無限（カントールの超限順序数など）を再帰的な写像によって構築していく際に必要となった、フレンケルによる強力な追加公理です。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ZFC 公理系</h2>
+
+            <p>
+                ここまでに見てきた公理の全体が ZF 公理系です。これに選択公理（第6章）を加えたものが、現代数学の標準的な土台として使われています。
+            </p>
 
             <ContentBox type="remark" title="ZFC：ZF + 選択公理 (Axiom of Choice)">
                 <p>

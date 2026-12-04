@@ -27,17 +27,8 @@ export default function SequentialCompactness() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.5-1 (逐次コンパクトな集合の例)">
-                <p>
-                    閉区間 <InlineMath math="K = [0, 1]" /> における点列 <InlineMath math="x_n = \frac{1}{n}" /> を考えます。
-                </p>
-                <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>
-                        この点列自体は <InlineMath math="0" /> に収束します。したがって、それ自身が「収束する部分列」とみなせます。
-                    </li>
-                    <li>
-                        一方、開区間 <InlineMath math="(0, 1)" /> では、点列 <InlineMath math="1/n" /> は <InlineMath math="0" /> に収束しようとしますが、<InlineMath math="0" /> は集合に含まれないため、「集合内の点に収束する部分列」を持つことができず、逐次コンパクトではありません。
-                    </li>
-                </ul>
+                <p>閉区間 <InlineMath math="[0, 1]" /> は逐次コンパクトである。<InlineMath math="[0, 1]" /> 内の点列 <InlineMath math="\{x_n\}" /> は有界であるから、ボルツァーノ・ワイエルシュトラスの定理より収束部分列 <InlineMath math="x_{n_k} \to x" /> をもち、<InlineMath math="[0, 1]" /> は閉集合であるから <InlineMath math="x \in [0, 1]" /> である。</p>
+                <p className="mt-2">一方、開区間 <InlineMath math="(0, 1)" /> は逐次コンパクトでない。点列 <InlineMath math="x_n = 1/n" /> は <InlineMath math="0" /> に収束するので、任意の部分列も <InlineMath math="0 \notin (0, 1)" /> に収束し、<InlineMath math="(0, 1)" /> 内の点に収束する部分列をもたない。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -54,44 +45,34 @@ export default function SequentialCompactness() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.5-1 (距離空間におけるコンパクト性の同値条件)">
-                <p>
-                    距離空間 <InlineMath math="X" /> について、次の条件は互いに同値である：
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2 ml-4">
-                    <li><InlineMath math="X" /> はコンパクトである。</li>
-                    <li><InlineMath math="X" /> は逐次コンパクトである。</li>
-                </ol>
+                <p>距離空間 <InlineMath math="X" /> について、次の条件は互いに同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="X" /> はコンパクトである。</p>
+                <p className="mt-2">(2) <InlineMath math="X" /> は逐次コンパクトである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>(1 <InlineMath math="\implies" /> 2)</strong>: 
-                    <InlineMath math="X" /> がコンパクトであるとする。任意の点列 <InlineMath math="\{x_n\}" /> をとる。
-                    もし収束する部分列を持たないと仮定すると、集合 <InlineMath math="A = \{x_n \mid n \in \mathbb{N}\}" /> は集積点を持たない閉集合となる。
-                    各点 <InlineMath math="x \in X" /> に対し、<InlineMath math="A" /> の点（自分自身を除く）を高々有限個しか含まないような近傍 <InlineMath math="U_x" /> がとれる。
-                    族 <InlineMath math="\{U_x\}_{x \in X}" /> は <InlineMath math="X" /> の開被覆なので、コンパクト性より有限部分被覆 <InlineMath math="\{U_{x_1}, \dots, U_{x_k}\}" /> が選べる。
-                    しかし、これら有限個の集合の和集合は <InlineMath math="A" /> の点を有限個しか含めないため、無限集合である <InlineMath math="A" />（もし点が重複していれば話は別だが、その場合は収束部分列を容易にとれる）を覆うことができず矛盾する。
-                </p>
-                <p className="mt-4">
-                    <strong>(2 <InlineMath math="\implies" /> 1)</strong>: 
-                    逐次コンパクト性からコンパクト性を導くには、距離空間の「全有界性」と「完備性」を経由するのが一般的です。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                    <li>
-                        <strong>全有界性</strong>: 逐次コンパクトであれば、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="X" /> は有限個の半径 <InlineMath math="\varepsilon" /> の球で覆える（全有界）。もし覆えないとすると、互いに距離が <InlineMath math="\varepsilon" /> 以上離れた無限点列が作れてしまい、収束部分列を持たなくなるため矛盾する。
-                    </li>
-                    <li>
-                        <strong>ルベーグ数の存在</strong>: 距離空間の任意の開被覆 <InlineMath math="\mathcal{U}" /> に対し、ある <InlineMath math="\delta > 0" />（ルベーグ数）が存在して、直径が <InlineMath math="\delta" /> 未満の任意の集合はどれか一つの <InlineMath math="U \in \mathcal{U}" /> に含まれる。
-                    </li>
-                </ol>
-                <p className="mt-2">
-                    全有界性より、<InlineMath math="X" /> を半径 <InlineMath math="\delta/2" /> の有限個の球で覆うことができる。各球はある <InlineMath math="U \in \mathcal{U}" /> に含まれるため、結果として有限個の開集合で <InlineMath math="X" /> が覆われ、コンパクト性が示される。
-                </p>
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="X" /> をコンパクトとし、<InlineMath math="\{x_n\}" /> を点列とする。収束する部分列がないと仮定する。このとき、各点 <InlineMath math="x \in X" /> には、<InlineMath math="x_n \in U_x" /> となる <InlineMath math="n" /> が有限個しかないような開近傍 <InlineMath math="U_x" /> が存在する。実際、そうでなければ、<InlineMath math="x" /> の任意の近傍が無限個の <InlineMath math="x_n" /> を含むから、<InlineMath math="n_1 < n_2 < \cdots" /> を <InlineMath math="x_{n_k} \in B(x, 1/k)" /> となるようにとれて、<InlineMath math="x_{n_k} \to x" /> となり仮定に反する。<InlineMath math="\{U_x\}_{x \in X}" /> は <InlineMath math="X" /> の開被覆であるから、有限部分被覆 <InlineMath math="U_{x_1}, \dots, U_{x_m}" /> がある。しかし各 <InlineMath math="U_{x_i}" /> は有限個の <InlineMath math="n" /> について <InlineMath math="x_n" /> を含むだけであるから、<InlineMath math="\bigcup_i U_{x_i} = X" /> はすべての <InlineMath math="x_n" />（<InlineMath math="n" /> は無限個）を含むことができず、矛盾する。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="X" /> を逐次コンパクトとし、<InlineMath math="\mathcal{U}" /> を <InlineMath math="X" /> の開被覆とする。</p>
+                <p className="mt-2">(a) ルベーグ数の存在：ある <InlineMath math="\delta > 0" /> が存在して、任意の <InlineMath math="x \in X" /> について開球 <InlineMath math="B(x, \delta)" /> は <InlineMath math="\mathcal{U}" /> のある元に含まれる。実際、そうでなければ、各 <InlineMath math="n" /> について、<InlineMath math="B(x_n, 1/n)" /> が <InlineMath math="\mathcal{U}" /> のどの元にも含まれないような <InlineMath math="x_n" /> がある。逐次コンパクト性により、部分列 <InlineMath math="x_{n_k} \to x^*" /> がとれる。<InlineMath math="x^* \in U \in \mathcal{U}" /> をみたす <InlineMath math="U" /> と、<InlineMath math="B(x^*, \varepsilon) \subset U" /> となる <InlineMath math="\varepsilon > 0" /> をとる。十分大きい <InlineMath math="k" /> について <InlineMath math="d(x_{n_k}, x^*) < \varepsilon/2" /> かつ <InlineMath math="1/n_k < \varepsilon/2" /> であるから、<InlineMath math="B(x_{n_k}, 1/n_k) \subset B(x^*, \varepsilon) \subset U" /> となり矛盾する。</p>
+                <p className="mt-2">(b) 全有界性：任意の <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="X" /> は有限個の半径 <InlineMath math="\varepsilon" /> の開球で覆われる。そうでなければ、<InlineMath math="x_1" /> をとり、<InlineMath math="x_{n+1} \notin B(x_1, \varepsilon) \cup \dots \cup B(x_n, \varepsilon)" /> となる <InlineMath math="x_{n+1}" /> を帰納的にとれる。このとき <InlineMath math="m \neq n" /> について <InlineMath math="d(x_m, x_n) \geq \varepsilon" /> であるから、<InlineMath math="\{x_n\}" /> は収束部分列をもたず、矛盾する。</p>
+                <p className="mt-2">(c) (a) の <InlineMath math="\delta" /> について、(b) より <InlineMath math="X = B(y_1, \delta) \cup \dots \cup B(y_k, \delta)" /> となる <InlineMath math="y_1, \dots, y_k" /> がとれる。各 <InlineMath math="B(y_i, \delta)" /> は <InlineMath math="\mathcal{U}" /> のある元 <InlineMath math="U_i" /> に含まれるから、<InlineMath math="X = U_1 \cup \dots \cup U_k" /> であり、有限部分被覆が得られた。よって <InlineMath math="X" /> はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+
+            <p>
+                距離空間でのコンパクト性と逐次コンパクト性の関係を、例で確かめます。
+            </p>
+            <ContentBox type="example" title="Example 7.5-2 (コンパクト性と逐次コンパクト性の確認)">
+                <p><InlineMath math="\mathbb{R}" /> の部分空間（距離空間）について、<InlineMath math="[0, 1]" /> はコンパクトであり（Theorem 7.4-1）、逐次コンパクトでもある（Example 7.5-1）。<InlineMath math="(0, 1)" /> はコンパクトでなく（Example 7.1-3）、逐次コンパクトでもない。<InlineMath math="\mathbb{R}" /> も、点列 <InlineMath math="x_n = n" /> が収束部分列をもたないので逐次コンパクトでなく、コンパクトでもない。いずれも Theorem 7.5-1 の同値と整合する。</p>
+            </ContentBox>
+
+
+            <p>
+                逐次コンパクト性は、実解析で学ぶ定理とも関わっています。
+            </p>
             <ContentBox type="remark" title="ボルツァーノ・ワイエルシュトラスの定理との関係">
                 <p>
                     実数直線 <InlineMath math="\mathbb{R}" /> における「有界な点列は収束する部分列を持つ」という<strong>ボルツァーノ・ワイエルシュトラスの定理</strong>は、この逐次コンパクト性の文脈で理解できます。
@@ -110,13 +91,13 @@ export default function SequentialCompactness() {
             <ul className="list-disc list-inside space-y-4 font-normal mt-4 ml-4">
                 <li>
                     <strong>コンパクトだが逐次コンパクトでない例</strong>: 
-                    非可算個の積空間 <InlineMath math="[0, 1]^I" /> など。
+                    積空間 <InlineMath math="[0, 1]^{[0, 1]}" />（Example 7.5-3）。
                     空間全体はコンパクト（チコノフの定理より）ですが、点列が収束する部分列を持たないことがあります。
                 </li>
                 <li>
                     <strong>逐次コンパクトだがコンパクトでない例</strong>:
                     最小の非可算順序数までの集合 <InlineMath math="[0, \omega_1)" /> など。
-                    任意の点列は収束部分列を持ちますが、ある開被覆からは有限部分被覆が選べません。
+                    任意の点列は収束部分列を持ちますが、開被覆 <InlineMath math="\{[0, \alpha)\}_{\alpha < \omega_1}" /> からは有限部分被覆が選べません（詳細は割愛します）。
                 </li>
             </ul>
 
@@ -124,12 +105,17 @@ export default function SequentialCompactness() {
                 このように、一般の位相空間では「開被覆（大域的）」と「点列（可算・局所的）」の間には超えられない壁がある場合があります。第9章で距離空間を詳しく学ぶ際にこの違いを再確認します。
             </p>
 
+            <ContentBox type="example" title="Example 7.5-3 (コンパクトだが逐次コンパクトでない空間)">
+                <p><InlineMath math="X = [0, 1]^{[0, 1]} = \prod_{t \in [0, 1]} [0, 1]" />（積位相）は、チコノフの定理（Theorem 5.5-1）よりコンパクトである。<InlineMath math="d_n: [0, 1] \to [0, 1]" /> を、<InlineMath math="t" /> の二進展開（<InlineMath math="1" /> が無限に続かないもの）の第 <InlineMath math="n" /> 桁とすると、<InlineMath math="\{d_n\}" /> は <InlineMath math="X" /> の点列である。任意の部分列 <InlineMath math="\{d_{n_k}\}" /> について、第 <InlineMath math="n_k" /> 桁が（<InlineMath math="k" /> が偶数のとき）<InlineMath math="1" />、それ以外の桁がすべて <InlineMath math="0" /> である <InlineMath math="t" /> をとる。このとき <InlineMath math="d_{n_k}(t)" /> は <InlineMath math="k" /> について <InlineMath math="0, 1" /> を交互にとるから収束しない。積位相での収束は各成分での収束であるから（射影 <InlineMath math="p_t" /> は連続）、<InlineMath math="\{d_{n_k}\}" /> は <InlineMath math="X" /> で収束しない。よって <InlineMath math="X" /> は逐次コンパクトでない。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>逐次コンパクト</strong>：任意の点列が収束する部分列を持つ。</li>
                     <li><strong>距離空間</strong>においては、コンパクト性と逐次コンパクト性は<strong>同値</strong>。</li>
                     <li>一般の位相空間では両者は一致しない場合があり、コンパクト性はより強力な「位相的有限性」を表している。</li>
+                    <li>距離空間では、コンパクト性と逐次コンパクト性は同値であるが、一般の位相空間では一致しない。</li>
                 </ul>
             </ContentBox>
         </section>

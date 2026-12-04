@@ -2,215 +2,118 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_8_Chapter5() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="5" number={1}>
-          <p>
-            写像 <InlineMath math="\phi: \mathbb{Z} \to \mathbb{Z}" /> を <InlineMath math="\phi(x) = 3x" /> で定めるとき、これが加法に関する準同型写像であること、すなわち <InlineMath math="\phi(x+y) = \phi(x) + \phi(y)" /> が成り立つことを示せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              任意の <InlineMath math="x, y \in \mathbb{Z}" /> に対して：
-            </p>
-            <BlockMath math="\phi(x+y) = 3(x+y) = 3x + 3y" />
-            <p>
-              であり、一方で
-            </p>
-            <BlockMath math="\phi(x) + \phi(y) = 3x + 3y" />
-            <p>
-              である。両者は一致するため、<InlineMath math="\phi" /> は準同型写像である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+export default function Exercises2_8_Chapter5() {
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="5" number={2}>
-          <p>
-            一般線形群 <InlineMath math="GL_n(\mathbb{R})" /> から乗法群 <InlineMath math="\mathbb{R}^* = \mathbb{R} \setminus \{0\}" /> への準同型写像である行列式 <InlineMath math="\det" /> の核 <InlineMath math="\ker(\det)" /> はどのような集合か。
-          </p>
-          <ExerciseSolution>
-            <p>
-              準同型の核は、行き先の単位元に移る元の集合である。乗法群 <InlineMath math="\mathbb{R}^*" /> の単位元は 1 である。
-            </p>
-            <BlockMath math="\ker(\det) = \{ A \in GL_n(\mathbb{R}) \mid \det(A) = 1 \}" />
-            <p>
-              この集合は、行列式が 1 である行列全体の集合であり、<b>特殊線形群 <InlineMath math="SL_n(\mathbb{R})" /></b> と呼ばれる。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={1}>
+                    <p>群の準同型写像の定義を述べよ。また、準同型 <InlineMath math="f : G \to G'" /> は単位元を単位元に写すことを示せ。</p>
+                    <ExerciseSolution>
+                        <p>群 <InlineMath math="G, G'" /> の間の写像 <InlineMath math="f : G \to G'" /> が、すべての <InlineMath math="a, b \in G" /> について</p>
+                        <BlockMath math="f(ab) = f(a)f(b)" />
+                        <p className="mt-2">をみたすとき、<InlineMath math="f" /> を準同型写像（準同型）という（Definition 5.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="f(e) = f(ee) = f(e)f(e)" /> の両辺に左から <InlineMath math="f(e)^{-1}" /> を掛けると <InlineMath math="e' = f(e)" /> である（Proposition 5.1-1 (1)）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={3}>
-          <p>
-            群 <InlineMath math="G" /> と <InlineMath math="G'" /> が「同型である」ことの定義を、同型写像の言葉を用いて述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Definition 5.3-1 によれば、2つの群 <InlineMath math="G, G'" /> に対し、
-            </p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li>準同型写像 <InlineMath math="\phi: G \to G'" /> が存在し、</li>
-              <li>かつ、<InlineMath math="\phi" /> が全単射（1対1の対応）であるとき、</li>
-            </ul>
-            <p className="mt-2">
-              <InlineMath math="\phi" /> を同型写像といい、このような写像が存在するときに <InlineMath math="G" /> と <InlineMath math="G'" /> は<b>同型</b>であるという。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="5" number={2}>
+                    <p>準同型 <InlineMath math="f : G \to G'" /> の核と像の定義を述べよ。また、<InlineMath math="\det : GL_n(\mathbb{R}) \to \mathbb{R}^{\times}" /> の核を答えよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="G'" /> の単位元を <InlineMath math="e'" /> とすると、核は <InlineMath math="\mathrm{Ker}\, f = \{a \in G \mid f(a) = e'\}" />、像は <InlineMath math="\mathrm{Im}\, f = \{f(a) \mid a \in G\}" /> である（Definition 5.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="\det" /> の核は、行列式が <InlineMath math="1" /> の行列全体 <InlineMath math="SL_n(\mathbb{R})" /> である（Example 5.1-4）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="5" number={4}>
-          <p>
-            写像 <InlineMath math="f: \mathbb{Z} \to \mathbb{Z}" /> を <InlineMath math="f(x) = x+1" /> で定めるとき、これが加法に関する準同型でないことを一例を挙げて示せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              準同型であれば <InlineMath math="f(x+y) = f(x) + f(y)" /> が全ての <InlineMath math="x, y" /> で成り立つ必要がある。
-            </p>
-            <p>
-              <InlineMath math="x=1, y=1" /> のとき：
-            </p>
-              <BlockMath math="f(1+1) = f(2) = 2+1 = 3" />
-            <p>
-              一方で、
-            </p>
-              <BlockMath math="f(1) + f(1) = (1+1) + (1+1) = 2 + 2 = 4" />
-            <p>
-              となり、<InlineMath math="f(1+1) \neq f(1) + f(1)" /> である。したがって準同型ではない。
-              （あるいは、準同型なら単位元を単位元に写すはずだが、<InlineMath math="f(0) = 1 \neq 0" /> であることから直ちに否定できる。）
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={3}>
+                    <p>群の同型の定義を述べよ。また、<InlineMath math="\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}" /> であるが <InlineMath math="\mathbb{Z}/4\mathbb{Z} \not\cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> であることを、既知の判定法を用いて確かめよ。</p>
+                    <ExerciseSolution>
+                        <p>全単射な準同型を同型写像といい、<InlineMath math="G" /> から <InlineMath math="G'" /> への同型写像が存在するとき <InlineMath math="G" /> と <InlineMath math="G'" /> は同型であるといって <InlineMath math="G \cong G'" /> と書く（Definition 5.3-1）。</p>
+                        <p className="mt-2">Theorem 5.3-2 より、<InlineMath math="\mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/mn\mathbb{Z}" /> は <InlineMath math="\gcd(m, n) = 1" /> と同値である。<InlineMath math="\gcd(2, 3) = 1" /> なので前者は同型であり、<InlineMath math="\gcd(2, 2) = 2" /> なので後者は同型でない。後者は、<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> には位数 <InlineMath math="4" /> の元 <InlineMath math="\overline{1}" /> があるが <InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> の元の位数は <InlineMath math="2" /> 以下であること（Proposition 5.3-2 (3)）からもわかる。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={5}>
-          <p>
-            準同型写像 <InlineMath math="\phi: G \to G'" /> について、逆元の対応 <InlineMath math="\phi(a^{-1}) = \phi(a)^{-1}" /> が成り立つことを Proposition 5.1-1 の証明に沿って示せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              単位元の対応 <InlineMath math="\phi(e) = e'" />（<InlineMath math="e, e'" /> はそれぞれの単位元）を用いる。
-            </p>
-            <BlockMath math="\phi(a)\phi(a^{-1}) = \phi(aa^{-1}) = \phi(e) = e'" />
-            <p>
-              同様に、
-            </p>
-            <BlockMath math="\phi(a^{-1})\phi(a) = \phi(a^{-1}a) = \phi(e) = e'" />
-            <p>
-              が成り立つ。
-              <InlineMath math="G'" /> における逆元の一意性より、<InlineMath math="\phi(a^{-1})" /> は <InlineMath math="\phi(a)" /> の逆元、すなわち <InlineMath math="\phi(a)^{-1}" /> と一致する。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="5" number={6}>
-          <p>
-            内部自己同型 <InlineMath math="\mathrm{inn}_g(x) = gxg^{-1}" /> について、合成の性質 <InlineMath math="\mathrm{inn}_g \circ \mathrm{inn}_h = \mathrm{inn}_{gh}" /> が成り立つことを示せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              任意の元 <InlineMath math="x \in G" /> に対する挙動を計算する。
-            </p>
-            <BlockMath math="\begin{aligned} (\mathrm{inn}_g \circ \mathrm{inn}_h)(x) &= \mathrm{inn}_g(\mathrm{inn}_h(x)) \\ &= \mathrm{inn}_g(hxh^{-1}) \\ &= g(hxh^{-1})g^{-1} \\ &= (gh)x(h^{-1}g^{-1}) \end{aligned}" />
-            <p>
-              逆元の性質 <InlineMath math="(gh)^{-1} = h^{-1}g^{-1}" /> を用いると：
-            </p>
-            <BlockMath math="(gh)x(gh)^{-1} = \mathrm{inn}_{gh}(x)" />
-            <p>
-              となる。全称としての写像が一致するため、<InlineMath math="\mathrm{inn}_g \circ \mathrm{inn}_h = \mathrm{inn}_{gh}" /> である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="5" number={7}>
-          <p>
-            3次対称群 <InlineMath math="S_3" /> と巡回群 <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> は、ともに位数が 6 であるが、同型ではない。その理由を「可換性」に注目して説明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Example 5.3-2 に示されている通り、同型写像は群の構造的性質を保存する。
-            </p>
-            <ul className="list-decimal list-inside space-y-2 mt-2">
-              <li><InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> は、任意の元について <InlineMath math="a+b = b+a" /> が成り立つアーベル群（可換群）である。</li>
-              <li>一方、<InlineMath math="S_3" /> は、例えば <InlineMath math="(12)(13) = (132)" /> かつ <InlineMath math="(13)(12) = (123)" /> のように非可換な元を含む非巡回群（非可換群）である。</li>
-            </ul>
-            <p className="mt-2">
-              もし同型写像 <InlineMath math="\phi" /> が存在すれば、<InlineMath math="\phi(ab) = \phi(a)\phi(b)" /> および <InlineMath math="\phi(ba) = \phi(b)\phi(a)" /> となり、可換な群は可換な群にしか移り得ない。
-              したがって、これらは同型ではない。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="5" number={4}>
+                    <p><InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> から <InlineMath math="\mathbb{Z}/8\mathbb{Z}" /> への準同型をすべて求め、それぞれの核と像を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>準同型 <InlineMath math="f" /> は <InlineMath math="f(\overline{1}) = \overline{k}" /> で決まり、<InlineMath math="f(\overline{x}) = x\overline{k} = \overline{xk}" /> である（Proposition 5.1-1 (3)）。<InlineMath math="\overline{12} = \overline{0}" /> より <InlineMath math="12\overline{k} = \overline{0}" />、すなわち <InlineMath math="8 \mid 12k" /> が必要で、これは <InlineMath math="2 \mid 3k" />、すなわち <InlineMath math="k" /> が偶数であることと同値である。逆に <InlineMath math="k" /> が偶数なら、<InlineMath math="x \equiv x' \pmod{12}" /> のとき <InlineMath math="xk - x'k" /> は <InlineMath math="12k" /> の倍数で <InlineMath math="8" /> の倍数なので、<InlineMath math="\overline{x} \mapsto \overline{xk}" /> は well-defined な準同型である。よって準同型は <InlineMath math="k = 0, 2, 4, 6" /> の 4 個である。</p>
+                        <p className="mt-4">(1) <InlineMath math="k = 0" />：自明な準同型で、核は全体、像は <InlineMath math="\{\overline{0}\}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="k = 2" />：像は <InlineMath math="\{\overline{0}, \overline{2}, \overline{4}, \overline{6}\}" />、核は <InlineMath math="8 \mid 2x" />、すなわち <InlineMath math="4 \mid x" /> となる <InlineMath math="\{\overline{0}, \overline{4}, \overline{8}\}" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="k = 4" />：像は <InlineMath math="\{\overline{0}, \overline{4}\}" />、核は <InlineMath math="8 \mid 4x" />、すなわち <InlineMath math="x" /> が偶数となる <InlineMath math="\{\overline{0}, \overline{2}, \ldots, \overline{10}\}" /> である。</p>
+                        <p className="mt-4">(4) <InlineMath math="k = 6" />：<InlineMath math="6x" /> は <InlineMath math="x = 1, 2, 3" /> で <InlineMath math="\overline{6}, \overline{4}, \overline{2}" /> なので像は <InlineMath math="\{\overline{0}, \overline{2}, \overline{4}, \overline{6}\}" />、核は <InlineMath math="8 \mid 6x" />、すなわち <InlineMath math="4 \mid x" /> となる <InlineMath math="\{\overline{0}, \overline{4}, \overline{8}\}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="5" number={8}>
-          <p>
-            準同型写像 <InlineMath math="\phi: G \to G'" /> の核 <InlineMath math="\ker \phi" /> は、<InlineMath math="G" /> の正規部分群であることを証明せよ（Theorem 5.2-1）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <InlineMath math="K = \ker \phi" /> とおく。まず <InlineMath math="K" /> が部分群であることを示し（省略可）、次に正規性を示す。
-            </p>
-            <p>
-              任意の <InlineMath math="g \in G" /> および <InlineMath math="k \in K" /> に対して、共役 <InlineMath math="gkg^{-1}" /> をとり、その像を計算する。
-            </p>
-            <BlockMath math="\begin{aligned} \phi(gkg^{-1}) &= \phi(g)\phi(k)\phi(g^{-1}) & (\text{準同型の性質}) \\ &= \phi(g)e'\phi(g)^{-1} & (k \in K \text{ より } \phi(k)=e') \\ &= \phi(g)\phi(g)^{-1} = e' \end{aligned}" />
-            <p>
-              移った先が <InlineMath math="G'" /> の単位元であるため、定義より <InlineMath math="gkg^{-1} \in \ker \phi" /> である。
-              これにより <InlineMath math="gKg^{-1} \subset K" /> が示されたため、<InlineMath math="K" /> は正規部分群である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={5}>
+                    <p><InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times}" /> が巡回群であることを示し、自己同型群 <InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z})" /> がどの巡回群と同型かを答えよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} = \{\overline{1}, \overline{2}, \overline{4}, \overline{5}, \overline{7}, \overline{8}\}" /> は位数 <InlineMath math="\phi(9) = 6" /> の群である。<InlineMath math="9" /> を法として</p>
+                        <BlockMath math="2^1 = 2, \quad 2^2 = 4, \quad 2^3 = 8, \quad 2^4 \equiv 7, \quad 2^5 \equiv 5, \quad 2^6 \equiv 1" />
+                        <p className="mt-2">なので、<InlineMath math="\overline{2}" /> の位数は <InlineMath math="6" /> であり、<InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} = \langle \overline{2} \rangle" /> は巡回群である。Theorem 5.3-1 より <InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} \cong \mathbb{Z}/6\mathbb{Z}" /> である。</p>
+                        <p className="mt-2">Theorem 5.4-1 より <InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z}) \cong (\mathbb{Z}/9\mathbb{Z})^{\times}" /> なので、<InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z}) \cong \mathbb{Z}/6\mathbb{Z}" /> である。生成元は <InlineMath math="x \mapsto 2x" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={9}>
-          <p>
-            準同型写像 <InlineMath math="\phi: G \to G'" /> が単射であるための必要十分条件は、<InlineMath math="\ker \phi = \{e\}" /> であることを証明せよ（Proposition 5.1-2）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. (単射なら核は単位元のみ)</b>：<br />
-              単射とは <InlineMath math="\phi(a) = \phi(b) \implies a = b" /> である。<br />
-              <InlineMath math="x \in \ker \phi" /> とすると、<InlineMath math="\phi(x) = e'" />。準同型より <InlineMath math="\phi(e) = e'" /> なので、<InlineMath math="\phi(x) = \phi(e)" />。<br />
-              単射性より <InlineMath math="x = e" /> が得られる。
-            </p>
-            <p className="mt-4">
-              <b>2. (核が単位元のみなら単射)</b>：<br />
-              <InlineMath math="\phi(a) = \phi(b)" /> と仮定する。このとき：
-              <BlockMath math="\phi(a)\phi(b)^{-1} = e' \implies \phi(ab^{-1}) = e'" />
-              となり、定義より <InlineMath math="ab^{-1} \in \ker \phi" /> である。<br />
-              仮定 <InlineMath math="\ker \phi = \{e\}" /> より <InlineMath math="ab^{-1} = e" /> 、すなわち <InlineMath math="a = b" /> となり、単射性が示された。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={6}>
+                    <p><InlineMath math="S_3" /> の内部自己同型 <InlineMath math="\iota_g(x) = gxg^{-1}" /> について、<InlineMath math="g = (1\,2\,3)" /> のとき、互換 <InlineMath math="(1\,2)" />、<InlineMath math="(1\,3)" />、<InlineMath math="(2\,3)" /> の像を求めよ。ただし積 <InlineMath math="\sigma\tau" /> は <InlineMath math="\tau" /> を先に施す置換とする。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="g^{-1} = (1\,3\,2)" /> である。<InlineMath math="g x g^{-1}" /> を、右から順に置換を施して計算する。</p>
+                        <p className="mt-4">(1) <InlineMath math="x = (1\,2)" />：<InlineMath math="1 \mapsto 3 \mapsto 3 \mapsto 1" />、<InlineMath math="2 \mapsto 1 \mapsto 2 \mapsto 3" />、<InlineMath math="3 \mapsto 2 \mapsto 1 \mapsto 2" /> なので、<InlineMath math="\iota_g((1\,2)) = (2\,3)" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="x = (1\,3)" />：<InlineMath math="1 \mapsto 3 \mapsto 1 \mapsto 2" />、<InlineMath math="2 \mapsto 1 \mapsto 3 \mapsto 1" />、<InlineMath math="3 \mapsto 2 \mapsto 2 \mapsto 3" /> なので、<InlineMath math="\iota_g((1\,3)) = (1\,2)" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="x = (2\,3)" />：<InlineMath math="1 \mapsto 3 \mapsto 2 \mapsto 3" />、<InlineMath math="3 \mapsto 2 \mapsto 3 \mapsto 1" />、<InlineMath math="2 \mapsto 1 \mapsto 1 \mapsto 2" /> なので、<InlineMath math="\iota_g((2\,3)) = (1\,3)" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\iota_g" /> は自己同型なので（Proposition 5.4-2 (1)）互換の集合を並べ替えており、ここでは <InlineMath math="(1\,2) \mapsto (2\,3) \mapsto (1\,3) \mapsto (1\,2)" /> と巡回的に写している。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={10}>
-          <p>
-            実数の加法群 <InlineMath math="(\mathbb{R}, +)" /> から正の実数の乗法群 <InlineMath math="(\mathbb{R}_{>0}, \cdot)" /> への写像 <InlineMath math="\phi(x) = e^x" /> が同型写像であることを証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 準同型性</b>：<br />
-              任意の <InlineMath math="x, y \in \mathbb{R}" /> に対し、指数法則より
-              <BlockMath math="\phi(x+y) = e^{x+y} = e^x \cdot e^y = \phi(x)\phi(y)" />
-              が成り立つ。よって準同型である。
-            </p>
-            <p className="mt-4">
-              <b>2. 全単射性</b>：<br />
-              実数から正の実数への指数関数 <InlineMath math="y = e^x" /> は連続かつ狭義単調増加であり、値域は正の実数全体である。
-              具体的には、逆写像（逆関数）となる対数関数 <InlineMath math="x = \ln(y)" /> が正の実数全体で定義されている。
-              逆写像が存在するため、<InlineMath math="\phi" /> は全単射である。
-            </p>
-            <p className="mt-2">
-              準同型かつ全単射であるため、<InlineMath math="\phi" /> は同型写像である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="5" number={7}>
+                    <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="f : \mathbb{C}^{\times} \to \mathbb{C}^{\times}" />、<InlineMath math="f(z) = z^n" /> が準同型であることを示し、その核と像を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\mathbb{C}^{\times}" /> はアーベル群なので、Proposition 1.4-7 より <InlineMath math="f(zw) = (zw)^n = z^nw^n = f(z)f(w)" /> であり、<InlineMath math="f" /> は準同型である。</p>
+                        <p className="mt-2">核は <InlineMath math="z^n = 1" /> となる <InlineMath math="z" />、すなわち <InlineMath math="1" /> の <InlineMath math="n" /> 乗根全体</p>
+                        <BlockMath math="\mathrm{Ker}\, f = \{e^{2\pi ik/n} \mid k = 0, 1, \ldots, n - 1\}" />
+                        <p className="mt-2">であり、<InlineMath math="n" /> 個の元からなる。像については、<InlineMath math="0" /> でない複素数 <InlineMath math="w = re^{i\theta}" />（<InlineMath math="r > 0" />）に対して <InlineMath math="z = r^{1/n}e^{i\theta/n}" /> とおくと <InlineMath math="z^n = w" /> なので、<InlineMath math="f" /> は全射であり <InlineMath math="\mathrm{Im}\, f = \mathbb{C}^{\times}" /> である。核が <InlineMath math="\{1\}" /> でないので、<InlineMath math="n \geq 2" /> のとき <InlineMath math="f" /> は単射でない（Proposition 5.1-4）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>加法群 <InlineMath math="\mathbb{Z}" /> の自己同型群 <InlineMath math="\mathrm{Aut}(\mathbb{Z})" /> は位数 <InlineMath math="2" /> の群であり、<InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> と同型であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f \in \mathrm{Aut}(\mathbb{Z})" /> とし、<InlineMath math="k = f(1)" /> とおく。Proposition 5.1-1 (3) より <InlineMath math="f(n) = nk" /> なので、<InlineMath math="f" /> は <InlineMath math="k" /> で決まり、像は <InlineMath math="k\mathbb{Z}" /> である。<InlineMath math="f" /> は全射なので <InlineMath math="k\mathbb{Z} = \mathbb{Z}" /> であり、<InlineMath math="1 \in k\mathbb{Z}" /> より <InlineMath math="k" /> は <InlineMath math="1" /> の約数、すなわち <InlineMath math="k = \pm 1" /> である。</p>
+                        <p className="mt-2">逆に、<InlineMath math="k = 1" /> なら <InlineMath math="f = \mathrm{id}" />、<InlineMath math="k = -1" /> なら <InlineMath math="f(n) = -n" /> であり、どちらも全単射な準同型なので自己同型である（Definition 5.4-1）。よって <InlineMath math="\mathrm{Aut}(\mathbb{Z}) = \{\mathrm{id}, -\mathrm{id}\}" /> は位数 <InlineMath math="2" /> の群であり、<InlineMath math="2" /> は素数なので Corollary 5.3-1 より <InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> と同型である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="5" number={9}>
+                    <p>群 <InlineMath math="G" /> について、写像 <InlineMath math="f : G \to G" />、<InlineMath math="f(x) = x^{-1}" /> が自己同型であるための必要十分条件は、<InlineMath math="G" /> がアーベル群であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f" /> は <InlineMath math="f(f(x)) = x" /> をみたすので全単射である（Proposition 1.4-3 (1)）。よって <InlineMath math="f" /> が自己同型であることは、準同型であることと同値である。</p>
+                        <p className="mt-2"><InlineMath math="G" /> がアーベル群なら、Proposition 1.4-3 (2) より</p>
+                        <BlockMath math="f(xy) = (xy)^{-1} = y^{-1}x^{-1} = x^{-1}y^{-1} = f(x)f(y)" />
+                        <p className="mt-2">であり、<InlineMath math="f" /> は準同型である。</p>
+                        <p className="mt-2">逆に <InlineMath math="f" /> が準同型とすると、すべての <InlineMath math="x, y" /> について <InlineMath math="y^{-1}x^{-1} = (xy)^{-1} = f(xy) = f(x)f(y) = x^{-1}y^{-1}" /> である。<InlineMath math="x, y" /> をそれぞれ <InlineMath math="x^{-1}, y^{-1}" /> に置き換えると <InlineMath math="yx = xy" /> であり、<InlineMath math="G" /> はアーベル群である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="5" number={10}>
+                    <p><InlineMath math="S_3" /> から <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> への準同型は、自明な準同型（すべての元を <InlineMath math="\overline{0}" /> に写すもの）だけであることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f : S_3 \to \mathbb{Z}/3\mathbb{Z}" /> を準同型とする。互換 <InlineMath math="\tau" /> の位数は <InlineMath math="2" /> なので、Proposition 5.1-2 (2) より <InlineMath math="\mathrm{ord}(f(\tau))" /> は <InlineMath math="2" /> を割り切る。一方 <InlineMath math="\mathrm{ord}(f(\tau))" /> は <InlineMath math="|\mathbb{Z}/3\mathbb{Z}| = 3" /> を割り切る（Corollary 3.2-1）。よって <InlineMath math="\mathrm{ord}(f(\tau)) = 1" />、すなわち <InlineMath math="f(\tau) = \overline{0}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="S_3" /> は互換 <InlineMath math="(1\,2)" />、<InlineMath math="(2\,3)" /> で生成される（Example 2.4-4）。Proposition 2.4-3 より <InlineMath math="S_3" /> の任意の元はこれらとその逆元の積であり、準同型の性質から <InlineMath math="f" /> の値は <InlineMath math="\overline{0}" /> の和、すなわち <InlineMath math="\overline{0}" /> である。よって <InlineMath math="f" /> は自明な準同型である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

@@ -8,42 +8,27 @@ export default function Exercises2_1_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>
-                        正方行列 <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> と固有ベクトル <InlineMath math="\boldsymbol{v}" /> が満たすべき定義式（Definition 5.1-1）を記せ。
-                        また、ベクトル <InlineMath math="\boldsymbol{v}" /> が満たさなければならない重要な条件は何か。
-                    </p>
+                    <p>正方行列 <InlineMath math="A" /> の固有値と固有ベクトルの定義を述べよ。また、<InlineMath math="\boldsymbol{v} = (1, 1)^T" /> が <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> の固有ベクトルであることを確かめ、対応する固有値を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            固有値と固有ベクトルの定義式は以下の通りである。
-                        </p>
-                        <BlockMath math="A\boldsymbol{v} = \lambda \boldsymbol{v}" />
-                        <p>
-                            また、固有ベクトル <InlineMath math="\boldsymbol{v}" /> は<strong>零ベクトルではない</strong>（<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" />）という条件を満たさなければならない。
-                        </p>
+                        <p>零ベクトルでない <InlineMath math="\boldsymbol{v}" /> とスカラー <InlineMath math="\lambda" /> が <InlineMath math="A\boldsymbol{v} = \lambda\boldsymbol{v}" /> をみたすとき、<InlineMath math="\lambda" /> を固有値、<InlineMath math="\boldsymbol{v}" /> を <InlineMath math="\lambda" /> に属する固有ベクトルという（Definition 5.1-1）。<InlineMath math="\boldsymbol{v} = \boldsymbol{0}" /> を許すと、すべての <InlineMath math="\lambda" /> について <InlineMath math="A\boldsymbol{0} = \lambda\boldsymbol{0}" /> となり固有値が意味を失うので、零ベクトルは除外する（§5.1 備考）。</p>
+                        <p className="mt-2"><InlineMath math="A\boldsymbol{v} = (3, 3)^T = 3\boldsymbol{v}" /> なので、<InlineMath math="\boldsymbol{v}" /> は固有値 <InlineMath math="3" /> に属する固有ベクトルである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>
-                        <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> の特性方程式（固有方程式）の式を記せ。
-                    </p>
+                    <p>特性多項式の定義と、固有値であるための必要十分条件を述べよ。また、<InlineMath math="A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}" /> の固有値を求め、その和と積をトレース・行列式と比べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 5.2-1 より、特性方程式は次のように表される。（<InlineMath math="I" /> は単位行列）
-                        </p>
-                        <BlockMath math="\det(A - \lambda I) = 0 \quad (\text{または } \det(\lambda I - A) = 0)" />
+                        <p><InlineMath math="n" /> 次正方行列 <InlineMath math="A" /> の特性多項式は <InlineMath math="\Phi_A(t) = \det(tI - A)" /> である（Definition 5.2-1）。<InlineMath math="\lambda" /> が <InlineMath math="A" /> の固有値であるための必要十分条件は <InlineMath math="\Phi_A(\lambda) = 0" /> である（Theorem 5.2-1）。</p>
+                        <BlockMath math="\Phi_A(t) = (t - 4)(t - 3) - 2 = t^2 - 7t + 10 = (t - 2)(t - 5)" />
+                        <p className="mt-2">なので、固有値は <InlineMath math="2" /> と <InlineMath math="5" /> である。和は <InlineMath math="7 = \mathrm{tr}\,A" />、積は <InlineMath math="10 = \det A" /> であり、Proposition 5.3-1 と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>
-                        行列 <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> に関して、「代数的重複度」と「幾何的重複度」はそれぞれ何を意味するか。簡潔に説明せよ。
-                    </p>
+                    <p>固有値の代数的重複度と幾何的重複度の定義を述べ、両者の関係を述べよ。また、<InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> の固有値 <InlineMath math="2" /> について、それぞれの重複度を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>代数的重複度：</strong> 特性方程式 <InlineMath math="\det(A - tI) = 0" /> を解いたときの、その固有値 <InlineMath math="\lambda" /> の重解の個数（因数 <InlineMath math="(t - \lambda)" /> の指数）。<br />
-                            <strong>幾何的重複度：</strong> その固有値 <InlineMath math="\lambda" /> に属する固有空間 <InlineMath math="W(\lambda)" /> の次元（その固有値に対する線形独立な固有ベクトルの最大数）。
-                        </p>
+                        <p>代数的重複度は特性多項式の根としての重複度、幾何的重複度は固有空間 <InlineMath math="W(\lambda)" /> の次元である（Definition 5.4-2）。任意の固有値について、<InlineMath math="1 \leq" /> 幾何的重複度 <InlineMath math="\leq" /> 代数的重複度 が成り立つ（Proposition 5.4-2）。</p>
+                        <p className="mt-2"><InlineMath math="\Phi_A(t) = (t - 2)^2" /> なので、代数的重複度は <InlineMath math="2" /> である。<InlineMath math="A - 2I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> より、<InlineMath math="W(2) = \{(x, 0)^T\} = \mathrm{Span}\{(1, 0)^T\}" /> で、幾何的重複度は <InlineMath math="1" /> である（Example 5.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -52,129 +37,42 @@ export default function Exercises2_1_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>
-                        行列 <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}" /> の特性多項式を求め、固有値を計算せよ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" /> の固有値と、それぞれに属する固有ベクトルを求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            特性多項式は <InlineMath math="\det(A - \lambda I)" /> である。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            \det \begin{pmatrix} 2 - \lambda & 1 \\ 0 & 3 - \lambda \end{pmatrix} &= (2 - \lambda)(3 - \lambda) - 1(0) \\
-                            &= (2 - \lambda)(3 - \lambda)
-                            \end{aligned}
-                        " />
-                        <p>
-                            これを <InlineMath math="0" /> とおくと、
-                        </p>
-                        <BlockMath math="(2 - \lambda)(3 - \lambda) = 0" />
-                        <p>
-                            よって、固有値は <InlineMath math="\lambda = 2, 3" /> である。
-                        </p>
+                        <p><InlineMath math="\Phi_A(t) = (t - 1)^2 - 4 = (t - 3)(t + 1)" /> なので、固有値は <InlineMath math="3" /> と <InlineMath math="-1" /> である（Theorem 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 3" />：<InlineMath math="(A - 3I)\boldsymbol{x} = \boldsymbol{0}" /> は <InlineMath math="-2x + 2y = 0" /> なので、固有ベクトルは <InlineMath math="c(1, 1)^T" />（<InlineMath math="c \neq 0" />）である。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = -1" />：<InlineMath math="(A + I)\boldsymbol{x} = \boldsymbol{0}" /> は <InlineMath math="2x + 2y = 0" /> なので、固有ベクトルは <InlineMath math="c(1, -1)^T" />（<InlineMath math="c \neq 0" />）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>
-                        行列 <InlineMath math="A = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}" /> のすべての固有値と、それぞれに対応する固有ベクトルを求めよ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 3 & 0 \\ 0 & 1 & 1 \end{pmatrix}" /> の固有値と、それぞれに属する固有ベクトルを求めよ。</p>
                     <ExerciseSolution>
-                        <p><strong>1. 特性方程式から固有値を求める</strong></p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det(A - \lambda I) &= \det \begin{pmatrix} 1 - \lambda & 4 \\ 2 & 3 - \lambda \end{pmatrix} \\
-                            &= (1 - \lambda)(3 - \lambda) - 8 \\
-                            &= \lambda^2 - 4\lambda + 3 - 8 \\
-                            &= \lambda^2 - 4\lambda - 5 \\
-                            &= (\lambda - 5)(\lambda + 1) = 0
-                            \end{aligned}
-                        " />
-                        <p>よって固有値は <InlineMath math="\lambda = 5, -1" />。</p>
-
-                        <p className="mt-4"><strong>2. 固有ベクトルを求める</strong></p>
-                        <p>・<InlineMath math="\lambda = 5" /> のとき</p>
-                        <BlockMath math="
-                            (A - 5I)\boldsymbol{x} = \begin{pmatrix} -4 & 4 \\ 2 & -2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            <InlineMath math="-4x + 4y = 0 \implies x = y" />。よって固有ベクトルは <InlineMath math="\boldsymbol{v}_1 = c_1 \begin{pmatrix} 1 \\ 1 \end{pmatrix}" />（<InlineMath math="c_1 \neq 0" />）。
-                        </p>
-
-                        <p className="mt-4">・<InlineMath math="\lambda = -1" /> のとき</p>
-                        <BlockMath math="
-                            (A - (-1)I)\boldsymbol{x} = \begin{pmatrix} 2 & 4 \\ 2 & 4 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            <InlineMath math="2x + 4y = 0 \implies x = -2y" />。よって固有ベクトルは <InlineMath math="\boldsymbol{v}_2 = c_2 \begin{pmatrix} -2 \\ 1 \end{pmatrix}" />（<InlineMath math="c_2 \neq 0" />）。
-                        </p>
+                        <p><InlineMath math="A" /> は下三角行列なので、固有値は対角成分 <InlineMath math="2, 3, 1" /> である（Proposition 5.3-2）。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 1" />：<InlineMath math="(A - I)\boldsymbol{x} = \boldsymbol{0}" /> は <InlineMath math="x = 0" />、<InlineMath math="x + 2y = 0" /> なので <InlineMath math="x = y = 0" /> であり、固有ベクトルは <InlineMath math="c(0, 0, 1)^T" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 2" />：<InlineMath math="(A - 2I)\boldsymbol{x} = \boldsymbol{0}" /> は <InlineMath math="x + y = 0" />、<InlineMath math="y - z = 0" /> なので、固有ベクトルは <InlineMath math="c(-1, 1, 1)^T" /> である。実際 <InlineMath math="A(-1, 1, 1)^T = (-2, 2, 2)^T" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 3" />：<InlineMath math="(A - 3I)\boldsymbol{x} = \boldsymbol{0}" /> は <InlineMath math="-x = 0" />、<InlineMath math="x = 0" />、<InlineMath math="y - 2z = 0" /> なので、固有ベクトルは <InlineMath math="c(0, 2, 1)^T" /> である。実際 <InlineMath math="A(0, 2, 1)^T = (0, 6, 3)^T" /> である。</p>
+                        <p className="mt-2">いずれも <InlineMath math="c \neq 0" /> とする。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>
-                        行列 <InlineMath math="A = \begin{pmatrix} 3 & -2 \\ 1 & 1 \end{pmatrix}" /> について、複素数の範囲で固有値と固有ベクトルを求めよ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}" /> の各固有値について、固有空間を求め、代数的重複度と幾何的重複度を比べよ。</p>
                     <ExerciseSolution>
-                        <p><strong>1. 固有値を求める</strong></p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det(A - \lambda I) &= \det \begin{pmatrix} 3 - \lambda & -2 \\ 1 & 1 - \lambda \end{pmatrix} \\
-                            &= (3 - \lambda)(1 - \lambda) - (-2)(1) \\
-                            &= \lambda^2 - 4\lambda + 3 + 2 \\
-                            &= \lambda^2 - 4\lambda + 5 = 0
-                            \end{aligned}
-                        " />
-                        <p>二次方程式の解の公式より、<InlineMath math="\lambda = \frac{4 \pm \sqrt{16 - 20}}{2} = \frac{4 \pm \sqrt{-4}}{2} = 2 \pm i" />。</p>
-
-                        <p className="mt-4"><strong>2. 固有ベクトルを求める</strong></p>
-                        <p>・<InlineMath math="\lambda = 2 + i" /> のとき</p>
-                        <BlockMath math="
-                            (A - (2+i)I)\boldsymbol{x} = \begin{pmatrix} 1 - i & -2 \\ 1 & -1 - i \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            第2行の式より <InlineMath math="x - (1+i)y = 0 \implies x = (1+i)y" />。よって <InlineMath math="\boldsymbol{v}_1 = c_1 \begin{pmatrix} 1+i \\ 1 \end{pmatrix}" />。
-                        </p>
-
-                        <p className="mt-4">・<InlineMath math="\lambda = 2 - i" /> のとき</p>
-                        <BlockMath math="
-                            (A - (2-i)I)\boldsymbol{x} = \begin{pmatrix} 1 + i & -2 \\ 1 & -1 + i \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            第2行の式より <InlineMath math="x + (-1+i)y = 0 \implies x = (1-i)y" />。よって <InlineMath math="\boldsymbol{v}_2 = c_2 \begin{pmatrix} 1-i \\ 1 \end{pmatrix}" />。
-                        </p>
+                        <p>上三角行列なので <InlineMath math="\Phi_A(t) = (t - 1)^2(t - 2)" /> であり、固有値 <InlineMath math="1" /> の代数的重複度は <InlineMath math="2" />、固有値 <InlineMath math="2" /> の代数的重複度は <InlineMath math="1" /> である（Definition 5.4-2）。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 1" />：<InlineMath math="A - I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}" /> より <InlineMath math="y = 0" />、<InlineMath math="z = 0" /> なので、<InlineMath math="W(1) = \mathrm{Span}\{(1, 0, 0)^T\}" /> で、幾何的重複度は <InlineMath math="1" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 2" />：<InlineMath math="A - 2I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}" /> より <InlineMath math="x = y = 0" /> なので、<InlineMath math="W(2) = \mathrm{Span}\{(0, 0, 1)^T\}" /> で、幾何的重複度は <InlineMath math="1" /> である。</p>
+                        <p className="mt-2">固有値 <InlineMath math="1" /> では幾何的重複度 <InlineMath math="1" /> が代数的重複度 <InlineMath math="2" /> より小さい（Proposition 5.4-2、§5.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>
-                        <InlineMath math="3 \times 3" /> 行列 <InlineMath math="A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}" /> の固有値と、各固有値の「代数的重複度」および「幾何的重複度」を求めよ。
-                    </p>
+                    <p><InlineMath math="R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" /> の固有値と固有ベクトルを、複素数の範囲で求めよ。</p>
                     <ExerciseSolution>
-                        <p><strong>1. 特性多項式と代数的重複度</strong></p>
-                        <p>行列 <InlineMath math="A" /> は上三角行列であるため、特性多項式は対角成分の積で得られる。</p>
-                        <BlockMath math="\begin{aligned}
-                            \det(A - \lambda I) &= (2 - \lambda)(2 - \lambda)(5 - \lambda) \\
-                            &= (2 - \lambda)^2 (5 - \lambda) \\
-                            &= 0
-                            \end{aligned}
-                        " />
-                        <p>
-                            固有値は <InlineMath math="\lambda = 2" />（重解）と <InlineMath math="\lambda = 5" /> である。<br />
-                            したがって、<strong>代数的重複度は <InlineMath math="\lambda = 2" /> が 2、<InlineMath math="\lambda = 5" /> が 1</strong> である。
-                        </p>
-
-                        <p className="mt-4"><strong>2. 幾何的重複度（固有空間の次元）</strong></p>
-                        <p>・<InlineMath math="\lambda = 5" /> のとき：代数的重複度が 1 なので、Proposition 5.4-2 より幾何的重複度も自動的に <strong>1</strong> となる。</p>
-                        <p>・<InlineMath math="\lambda = 2" /> のとき：<InlineMath math="(A - 2I)\boldsymbol{x} = \boldsymbol{0}" /> を解く。</p>
-                        <BlockMath math="
-                            \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 3 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            これより <InlineMath math="y = 0" /> かつ <InlineMath math="3z = 0 \implies z = 0" />。<InlineMath math="x" /> だけが任意の定数 <InlineMath math="t" /> となれる。<br />
-                            固有ベクトルは <InlineMath math="\begin{pmatrix} t \\ 0 \\ 0 \end{pmatrix} = t \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}" />。<br />
-                            基底のベクトルは1つであるため、<InlineMath math="\lambda = 2" /> の<strong>幾何的重複度は 1</strong> である。<br />
-                            （この行列は代数的重複度 <InlineMath math="\neq" /> 幾何的重複度 となる例である）
-                        </p>
+                        <p><InlineMath math="\Phi_R(t) = t^2 + 1" /> なので、固有値は <InlineMath math="i" /> と <InlineMath math="-i" /> であり、実数の固有値はない（Example 5.3-5）。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = i" />：<InlineMath math="(R - iI)\boldsymbol{x} = \boldsymbol{0}" /> の第 1 行は <InlineMath math="-ix - y = 0" /> なので <InlineMath math="y = -ix" /> であり、固有ベクトルは <InlineMath math="c(1, -i)^T" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = -i" />：同様に <InlineMath math="ix - y = 0" /> より <InlineMath math="y = ix" /> であり、固有ベクトルは <InlineMath math="c(1, i)^T" /> である。</p>
+                        <p className="mt-2">いずれも <InlineMath math="c \neq 0" /> とする。実行列の複素固有値は共役な組で現れ、固有ベクトルも互いに共役になる（§5.3 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -183,74 +81,37 @@ export default function Exercises2_1_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p>
-                        <InlineMath math="A" /> を正則な <InlineMath math="n \times n" /> 行列とし、<InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値、<InlineMath math="\boldsymbol{v}" /> を対応する固有ベクトルとする。<br />
-                        このとき、<InlineMath math="\lambda \neq 0" /> であり、<InlineMath math="\frac{1}{\lambda}" /> が逆行列 <InlineMath math="A^{-1}" /> の固有値になることを証明せよ。また、そのときの固有ベクトルは何か。
-                    </p>
+                    <p><InlineMath math="A" /> を正則な正方行列とし、<InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値とする。このとき <InlineMath math="\lambda \neq 0" /> であり、<InlineMath math="\frac{1}{\lambda}" /> は <InlineMath math="A^{-1}" /> の固有値であることを示せ。また、正の整数 <InlineMath math="k" /> について <InlineMath math="\lambda^k" /> は <InlineMath math="A^k" /> の固有値であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            固有値と固有ベクトルの定義より、<InlineMath math="A\boldsymbol{v} = \lambda \boldsymbol{v}" /> （<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" />）が成り立つ。
-                        </p>
-                        <p>
-                            まず <InlineMath math="\lambda \neq 0" /> を背理法で示す。もし <InlineMath math="\lambda = 0" /> ならば <InlineMath math="A\boldsymbol{v} = \boldsymbol{0}" /> となる。
-                            行列 <InlineMath math="A" /> は正則であるため、<InlineMath math="A\boldsymbol{v} = \boldsymbol{0}" /> を満たすベクトルは自明な解 <InlineMath math="\boldsymbol{v} = \boldsymbol{0}" /> のみである。
-                            これは <InlineMath math="\boldsymbol{v}" /> が固有ベクトルである（<InlineMath math="\neq \boldsymbol{0}" />）ことに矛盾する。よって <InlineMath math="\lambda \neq 0" /> である。
-                        </p>
-                        <p>
-                            次に、式 <InlineMath math="A\boldsymbol{v} = \lambda \boldsymbol{v}" /> の両辺の左から <InlineMath math="A^{-1}" /> を掛ける。
-                        </p>
-                        <BlockMath math="A^{-1}(A\boldsymbol{v}) = A^{-1}(\lambda \boldsymbol{v})" />
-                        <BlockMath math="\boldsymbol{v} = \lambda (A^{-1}\boldsymbol{v})" />
-                        <p>
-                            <InlineMath math="\lambda \neq 0" /> であるから、両辺を <InlineMath math="\lambda" /> で割ることができる。
-                        </p>
-                        <BlockMath math="A^{-1}\boldsymbol{v} = \frac{1}{\lambda} \boldsymbol{v}" />
-                        <p>
-                            この式は、<InlineMath math="A^{-1}" /> にベクトル <InlineMath math="\boldsymbol{v}" /> を掛けると <InlineMath math="\frac{1}{\lambda}" /> 倍になって返ってくることを示している。
-                            したがって、<InlineMath math="\frac{1}{\lambda}" /> は <InlineMath math="A^{-1}" /> の固有値であり、その固有ベクトルは元の行列と同じ <strong><InlineMath math="\boldsymbol{v}" /></strong> である。
-                        </p>
+                        <p><InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> を <InlineMath math="\lambda" /> に属する固有ベクトルとする（Definition 5.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="\lambda = 0" /> とすると <InlineMath math="A\boldsymbol{v} = \boldsymbol{0}" /> であり、両辺に左から <InlineMath math="A^{-1}" /> を掛けると <InlineMath math="\boldsymbol{v} = \boldsymbol{0}" /> となって矛盾する。よって <InlineMath math="\lambda \neq 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="A\boldsymbol{v} = \lambda\boldsymbol{v}" /> に左から <InlineMath math="A^{-1}" /> を掛けると <InlineMath math="\boldsymbol{v} = \lambda A^{-1}\boldsymbol{v}" /> であり、<InlineMath math="A^{-1}\boldsymbol{v} = \frac{1}{\lambda}\boldsymbol{v}" /> である。<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> なので、<InlineMath math="\frac{1}{\lambda}" /> は <InlineMath math="A^{-1}" /> の固有値である。</p>
+                        <p className="mt-2"><InlineMath math="A^k\boldsymbol{v} = \lambda^k\boldsymbol{v}" /> を帰納法で示す。<InlineMath math="k = 1" /> では成り立つ。<InlineMath math="k" /> で成り立てば <InlineMath math="A^{k+1}\boldsymbol{v} = A(\lambda^k\boldsymbol{v}) = \lambda^k A\boldsymbol{v} = \lambda^{k+1}\boldsymbol{v}" /> である。よって <InlineMath math="\lambda^k" /> は <InlineMath math="A^k" /> の固有値である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>
-                        <InlineMath math="3 \times 3" /> 行列 <InlineMath math="A" /> の特性多項式を <InlineMath math="\Phi_A(t) = t^3 - c_1 t^2 + c_2 t - c_3" /> とする。
-                        Proposition 5.2-1 によれば、<InlineMath math="c_1" /> と <InlineMath math="c_3" /> はそれぞれ行列のトレース（対角成分の和）と行列式に等しい（<InlineMath math="c_1 = \mathrm{tr}\, A, \, c_3 = \det(A)" />）。
-                    </p>
-                    <p>
-                        代数学の基本定理と根と係数の関係を用いて、「行列のすべての固有値の和はその行列のトレースに等しく、すべての固有値の積はその行列の行列式に等しい」ことを証明せよ。
-                    </p>
+                    <p>相似な正方行列 <InlineMath math="A" /> と <InlineMath math="B = P^{-1}AP" /> は、同じ特性多項式をもつことを示せ。さらに、両者の固有値は重複度を込めて一致することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            代数学の基本定理より、特性方程式 <InlineMath math="\Phi_A(t) = 0" /> は複素数の範囲に3つの根（固有値）<InlineMath math="\lambda_1, \lambda_2, \lambda_3" /> を持つ。
-                            したがって特性多項式は次のように因数分解できる。
-                        </p>
-                        <BlockMath math="\Phi_A(t) = (t - \lambda_1)(t - \lambda_2)(t - \lambda_3)" />
-                        <p>
-                            この式を展開する。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            (t - \lambda_1)(t - \lambda_2)(t - \lambda_3) = t^3 &- (\lambda_1 + \lambda_2 + \lambda_3)t^2 \\ &+ (\lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_3\lambda_1)t \\ &- (\lambda_1\lambda_2\lambda_3)
-                            \end{aligned}
-                        " />
-                        <p>
-                            これを元の特性多項式の式 <InlineMath math="\Phi_A(t) = t^3 - c_1 t^2 + c_2 t - c_3" /> と係数比較する。
-                        </p>
-                        <p>
-                            <InlineMath math="t^2" /> の係数を比較すると、
-                        </p>
-                        <BlockMath math="c_1 = \lambda_1 + \lambda_2 + \lambda_3" />
-                        <p>
-                            Proposition 5.2-1 より <InlineMath math="c_1 = \mathrm{tr}\, A" /> であるため、<strong><InlineMath math="\mathrm{tr}\, A = \lambda_1 + \lambda_2 + \lambda_3" />（固有値の和）</strong>が成り立つ。
-                        </p>
-                        <p>
-                            定数項を比較すると、
-                        </p>
-                        <BlockMath math="c_3 = \lambda_1\lambda_2\lambda_3" />
-                        <p>
-                            Proposition 5.2-1 より <InlineMath math="c_3 = \det(A)" /> であるため、<strong><InlineMath math="\det(A) = \lambda_1\lambda_2\lambda_3" />（固有値の積）</strong>が成り立つ。
-                        </p>
+                        <p><InlineMath math="tI = P^{-1}(tI)P" /> なので</p>
+                        <BlockMath math="tI - B = P^{-1}(tI)P - P^{-1}AP = P^{-1}(tI - A)P" />
+                        <p className="mt-2">である。行列式の乗法性と <InlineMath math="\det(P^{-1}) = \frac{1}{\det P}" /> より</p>
+                        <BlockMath math="\Phi_B(t) = \det(P^{-1})\det(tI - A)\det P = \det(tI - A) = \Phi_A(t)" />
+                        <p className="mt-2">である（Definition 5.2-1）。</p>
+                        <p className="mt-2">固有値は特性多項式の根であり（Theorem 5.2-1）、代数的重複度は根の重複度である（Definition 5.4-2）。特性多項式が一致するので、固有値は重複度を込めて一致する（Definition 3.5-1、Proposition 3.5-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="5" number={10}>
+                    <p>正方行列 <InlineMath math="A" /> について、次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A^2 = A" /> ならば、<InlineMath math="A" /> の固有値は <InlineMath math="0" /> または <InlineMath math="1" /> である。</p>
+                    <p className="mt-2">(2) ある正の整数 <InlineMath math="m" /> について <InlineMath math="A^m = O" /> ならば、<InlineMath math="A" /> の固有値は <InlineMath math="0" /> だけである。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値、<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> をその固有ベクトルとする。問題 5.8 と同様の帰納法により、正の整数 <InlineMath math="k" /> について <InlineMath math="A^k\boldsymbol{v} = \lambda^k\boldsymbol{v}" /> である（Definition 5.1-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="A^2\boldsymbol{v} = A\boldsymbol{v}" /> より <InlineMath math="\lambda^2\boldsymbol{v} = \lambda\boldsymbol{v}" />、すなわち <InlineMath math="(\lambda^2 - \lambda)\boldsymbol{v} = \boldsymbol{0}" /> である。<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> なので <InlineMath math="\lambda(\lambda - 1) = 0" /> であり、<InlineMath math="\lambda = 0" /> または <InlineMath math="\lambda = 1" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="A^m\boldsymbol{v} = \boldsymbol{0}" /> より <InlineMath math="\lambda^m\boldsymbol{v} = \boldsymbol{0}" /> である。<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> なので <InlineMath math="\lambda^m = 0" /> であり、<InlineMath math="\lambda = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

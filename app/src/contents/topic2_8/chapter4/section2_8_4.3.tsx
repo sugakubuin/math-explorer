@@ -5,171 +5,143 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function SimpleGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群の構造を商群によって「分解」していくと、最終的にはそれ以上分解できない、つまり「非自明な正規部分群を持たない」群に行き当たります。
-                これが単純群という概念で、群論における「素数」のような役割を果たします。
+            <p>
+                §4.2 では、正規部分群があれば商群が作れることを見ました。正規部分群 <InlineMath math="N" /> と商群 <InlineMath math="G/N" /> は、群 <InlineMath math="G" /> を「より小さな二つの群」に分解したものと考えられます。では、自明でない正規部分群をもたず、これ以上分解できない群とはどのようなものでしょうか。本節ではそのような群を単純群と呼び、アーベル群の場合に完全に決定します。さらに、単純性を判定するための道具として正規閉包を導入します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">単純群の定義と例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">単純群の定義とアーベル単純群</h2>
+
+            <p>
+                整数における素数のように、分解できない群に名前をつけます。
+            </p>
 
             <ContentBox type="definition" title="Definition 4.3-1 (単純群)">
-                <p>
-                    群 <InlineMath math="G \neq \{e\}" /> が、正規部分群として自明なもの（<InlineMath math="\{e\}" /> と <InlineMath math="G" /> 自身）しか持たないとき、<InlineMath math="G" /> を<b>単純群 (Simple group)</b> という。
-                </p>
+                <p>単位元だけからなる群でない群 <InlineMath math="G" /> で、正規部分群が <InlineMath math="\{e\}" /> と <InlineMath math="G" /> だけであるものを<b>単純群（simple group）</b>という。</p>
+
             </ContentBox>
 
-            <p className="leading-relaxed">
-                商群を構成するには正規部分群が必要ですから、単純群であるということは「自分自身以外の商群を作ることができない＝これ以上分解できない」ことを意味します。
-            </p>
+            <ContentBox type="example" title="Example 4.3-1 (単純群の例と非例)">
+                <p>(1) <InlineMath math="p" /> を素数とすると、<InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> は単純群である。Theorem 3.3-1 より部分群が <InlineMath math="\{\overline{0}\}" /> と全体しかないので、正規部分群もこの二つだけである。</p>
+                <p className="mt-2">(2) <InlineMath math="S_3" /> は単純群ではない。<InlineMath math="\langle (1\,2\,3) \rangle" /> は自明でない正規部分群である（Example 4.1-1）。</p>
+                <p className="mt-2">(3) <InlineMath math="\mathbb{Z}" /> は単純群ではない。<InlineMath math="2\mathbb{Z}" /> は自明でない部分群であり、<InlineMath math="\mathbb{Z}" /> はアーベル群なので正規部分群である。</p>
 
-            <ContentBox type="example" title="Example 4.3-1 (代表的な単純群)">
-                <ul className="list-disc list-inside space-y-4">
-                    <li>
-                        <b>素数位数の巡回群</b>：<br />
-                        位数 <InlineMath math="p" />（素数）の群には、ラグランジュの定理より自明でない部分群自体が存在しないため、自動的に単純群となる（§3.3 参照）。
-                    </li>
-                    <li>
-                        <b>交代群 <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）</b>：<br />
-                        5次以上の交代群はすべて単純群であることが知られている。これは「5次以上の代数方程式が根の公式を持たない」というガロア理論の核心部分に密接に関係している。
-                    </li>
-                </ul>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                逆に、巡回群であっても位数が合成数（例：<InlineMath math="6 = 2 \times 3" />）の場合は、非自明な正規部分群を持つため、単純群ではありません。
+            <p>
+                アーベル群では部分群がすべて正規なので、単純性は「部分群が自明なものしかない」という条件になります。このことから、アーベル単純群は完全に決定できます。
             </p>
 
-            <ContentBox type="example" title="Example 4.3-2 (単純でない例：A4)">
-                <p>
-                    位数 12 の交代群 <InlineMath math="A_4" /> は、位数 4 の正規部分群
-                    <BlockMath math="V_4 = \{e, (12)(34), (13)(24), (14)(23)\}" />
-                    （クラインの 4 群）を含んでいる。
-                    したがって、交代群であっても <InlineMath math="A_4" /> は単純群ではない。
-                    一方で、商群 <InlineMath math="A_4/V_4" /> は位数 3（素数）の巡回群となり、これは単純群である。
-                </p>
-            </ContentBox>
+            <ContentBox type="theorem" title="Theorem 4.3-1 (アーベル単純群)">
+                <p>アーベル群 <InlineMath math="G" /> が単純群であるための必要十分条件は、<InlineMath math="|G|" /> が素数であることである。</p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">組成列と Jordan-Hölder の定理</h2>
-
-            <p className="leading-relaxed">
-                有限群を正規部分群で次々と割っていくプロセスは、最終的に「それ以上分解できない部品」である単純群に行き着きます。この分解のプロセスを厳密に定式化したものが組成列です。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.3-2 (組成列)">
-                <p>
-                    有限群 <InlineMath math="G" /> の部分群の列
-                    <BlockMath math="G = G_0 \triangleright G_1 \triangleright G_2 \triangleright \dots \triangleright G_n = \{e\}" />
-                    において、すべての因子群 <InlineMath math="G_i / G_{i+1} \ (i=0, 1, \dots, n-1)" /> が単純群であるとき、この列を <InlineMath math="G" /> の<strong>組成列 (Composition series)</strong> と呼び、各因子群を<strong>組成因子 (Composition factor)</strong> と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                ある群に対して、組成列の作り方は一通りとは限りません。しかし、どのような順序で分解したとしても、最終的に得られる「部品（単純群）」のセットは本質的に同じになることが保証されています。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 4.3-1 (Jordan-Hölder の定理)">
-                <p>
-                    有限群 <InlineMath math="G" /> について、以下のことが成り立つ。
-                </p>
-                <ol className="list-decimal pl-5 space-y-2 mt-2">
-                    <li><InlineMath math="G" /> は必ず組成列を持つ。</li>
-                    <li>
-                        <InlineMath math="G" /> の任意の 2 つの組成列に対して、それらの長さ（項数）は等しく、かつ出現する組成因子の集合は同型を除いて（順序を入れ替えれば）一致する。
-                    </li>
-                </ol>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p className="font-semibold">1. 存在の証明</p>
-                <p>
-                    群の位数 <InlineMath math="|G|" /> に関する数学的帰納法を用いる。<br />
-                    <InlineMath math="|G| = 1" /> のときは自明である。<InlineMath math="|G| > 1" /> とし、<InlineMath math="|G|" /> より小さな位数の群に対しては組成列が存在すると仮定する。
-                </p>
-                <ul className="list-disc pl-5 space-y-2 mt-2">
-                    <li><InlineMath math="G" /> が単純群ならば、列 <InlineMath math="G \triangleright \{e\}" /> が組成列である。</li>
-                    <li><InlineMath math="G" /> が単純群でないならば、自明でない正規部分群を持つ。有限群であるから、包含関係に関して極大な正規部分群 <InlineMath math="G_1 \subsetneq G" /> が存在する。
-                        このとき、<InlineMath math="G_1" /> は極大であるから、対応定理より <InlineMath math="G/G_1" /> は単純群である。
-                        帰納法の仮定より <InlineMath math="G_1" /> には組成列 <InlineMath math="G_1 \triangleright G_2 \triangleright \dots \triangleright \{e\}" /> が存在する。
-                        これに <InlineMath math="G \triangleright G_1" /> を繋げれば、<InlineMath math="G" /> の組成列が得られる。
-                    </li>
-                </ul>
-
-                <p className="font-semibold mt-4">2. 一意性の証明</p>
-                <p>
-                    組成列の長さ <InlineMath math="n" /> に関する帰納法を用いる。<InlineMath math="n=1" />（単純群）のときは明らかである。
-                    2 つの組成列
-                    <BlockMath math="(1) \ G = G_0 \triangleright G_1 \triangleright \dots \triangleright G_n = \{e\}" />
-                    <BlockMath math="(2) \ G = H_0 \triangleright H_1 \triangleright \dots \triangleright H_m = \{e\}" />
-                    を考える。<InlineMath math="G_1 = H_1" /> ならば、帰納法の仮定より残りの部分（<InlineMath math="G_1" /> の組成列）に関して一意性が示される。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="G_1 \neq H_1" /> の場合を考える。
-                    <InlineMath math="K = G_1 \cap H_1" /> とおくと、<InlineMath math="G_1, H_1" /> が極大正規部分群であることから <InlineMath math="G_1 H_1 = G" /> となり、第二同型定理より次が成り立つ：
-                    <BlockMath math="G/G_1 \cong H_1/K, \quad G/H_1 \cong G_1/K" />
-                    これらが単純群であることから、<InlineMath math="K" /> もそれぞれの極大正規部分群となる。
-                    ここで <InlineMath math="K" /> の組成列をひとつ選び、それを経由する 2 つの「仮想的な組成列」を考えると、帰納法の仮定により、列(1)と列(2)の組成因子が（順序を除いて）同一のセットに収束することが示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p><InlineMath math="|G|" /> が素数なら、Theorem 3.3-1 より <InlineMath math="G" /> の部分群は <InlineMath math="\{e\}" /> と <InlineMath math="G" /> だけであり、<InlineMath math="G \neq \{e\}" /> なので <InlineMath math="G" /> は単純群である。</p>
+                <p className="mt-2">逆に、アーベル群 <InlineMath math="G" /> が単純群であるとする。Proposition 4.1-2 より部分群はすべて正規なので、<InlineMath math="G" /> の部分群は <InlineMath math="\{e\}" /> と <InlineMath math="G" /> だけである。<InlineMath math="G \neq \{e\}" /> なので <InlineMath math="a \neq e" /> がとれ、<InlineMath math="\langle a \rangle \neq \{e\}" /> より <InlineMath math="\langle a \rangle = G" /> である。</p>
+                <p className="mt-2"><InlineMath math="G" /> が無限群だとすると、Theorem 2.2-1 (1) より <InlineMath math="a" /> の累乗はすべて相異なる。部分群 <InlineMath math="\langle a^2 \rangle" /> を考えると、<InlineMath math="a^2 \neq e" /> なので <InlineMath math="\langle a^2 \rangle \neq \{e\}" /> であり、<InlineMath math="a = a^{2k}" /> となる整数 <InlineMath math="k" /> はない（<InlineMath math="1 \neq 2k" />）ので <InlineMath math="a \notin \langle a^2 \rangle" />、すなわち <InlineMath math="\langle a^2 \rangle \neq G" /> である。これは矛盾である。</p>
+                <p className="mt-2">よって <InlineMath math="G" /> は有限で、<InlineMath math="n = |G| = \mathrm{ord}(a) \geq 2" /> である。<InlineMath math="n" /> が合成数なら <InlineMath math="1 < d < n" /> となる約数 <InlineMath math="d" /> があり、Theorem 2.3-2 より位数 <InlineMath math="d" /> の部分群が存在して、それは <InlineMath math="\{e\}" /> でも <InlineMath math="G" /> でもない。これも矛盾なので、<InlineMath math="n" /> は素数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-
-            <p className="leading-relaxed">
-                この定理は、群における「素因数分解の一意性」に相当する極めて重要な結果です。例えば、整数 <InlineMath math="12" /> を <InlineMath math="(2 \times 2) \times 3" /> と分解しても <InlineMath math="2 \times (2 \times 3)" /> と分解しても現れる素数は同じであるように、群も分解の経路に依存しない固有の構造を持っているのです。
+            <p>
+                この定理を巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> に当てはめてみます。
             </p>
 
-            <ContentBox type="example" title="Example 4.3-3 (組成因子の一意性)">
-                <p>
-                    位数 6 の巡回群 <InlineMath math="\mathbb{Z}_6" /> を例にとる。
-                </p>
-                <ul className="list-disc pl-5 mt-2 space-y-2">
-                    <li>列1：<InlineMath math="\mathbb{Z}_6 \triangleright \mathbb{Z}_3 \triangleright \{0\}" /> <br />
-                        組成因子は <InlineMath math="\mathbb{Z}_6/\mathbb{Z}_3 \cong \mathbb{Z}_2" /> と <InlineMath math="\mathbb{Z}_3/\{0\} \cong \mathbb{Z}_3" />。
-                    </li>
-                    <li>列2：<InlineMath math="\mathbb{Z}_6 \triangleright \mathbb{Z}_2 \triangleright \{0\}" /> <br />
-                        組成因子は <InlineMath math="\mathbb{Z}_6/\mathbb{Z}_2 \cong \mathbb{Z}_3" /> と <InlineMath math="\mathbb{Z}_2/\{0\} \cong \mathbb{Z}_2" />。
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    分解の順序は異なりますが、得られる部品のセットはどちらも <InlineMath math="\{\mathbb{Z}_2, \mathbb{Z}_3\}" /> で一致していることがわかる。
-                </p>
+            <ContentBox type="example" title={<span>Example 4.3-2 (<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の単純性)</span>}>
+                <p>Theorem 4.3-1 より、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" />（<InlineMath math="n \geq 2" />）が単純群であるのは <InlineMath math="n" /> が素数のときに限る。たとえば <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> は、自明でない正規部分群</p>
+                <BlockMath math="\langle \overline{2} \rangle = \{\overline{0}, \overline{2}, \overline{4}\}, \qquad \langle \overline{3} \rangle = \{\overline{0}, \overline{3}\}" />
+                <p className="mt-2">をもつので単純群ではない。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限単純群の分類：数学の「周期表」</h2>
 
-            <p className="leading-relaxed">
-                Jordan-Hölder の定理により、「世の中のすべての有限単純群をリストアップできれば、理論上すべての有限群をその部品から理解できる」という見通しが立ちました。
+            <h2 className="text-2xl font-bold mt-8 mb-6">正規閉包による単純性の判定</h2>
+
+            <p>
+                非可換群の単純性を調べるには、ある元を含む正規部分群がどこまで大きくなるかを考えるのが有効です。正規部分群は共役で閉じているので、元 <InlineMath math="a" /> を含めば <InlineMath math="a" /> のすべての共役元も含みます。そこで、共役元全体が生成する部分群を考えます。
             </p>
 
-            <ContentBox type="note" title="有限単純群の分類定理">
-                <p>
-                    20世紀後半、世界中の数学者の協力によって「すべての有限単純群の分類」が完遂されました。それは以下の 4 つのカテゴリーに集約されます。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>素数位数の巡回群</li>
-                    <li>交代群 <InlineMath math="A_n \ (n \geq 5)" /></li>
-                    <li>リー型の群（行列群から構成される無限系列）</li>
-                    <li>26個の<b>散在型単純群 (Sporadic groups)</b>：モンスター群などの例外的な群</li>
-                </ul>
-                <p className="mt-2 font-semibold">
-                    これは化学における「周期表」のようなものであり、数学史上最も巨大な定理の一つと言われています。
-                </p>
+            <ContentBox type="definition" title="Definition 4.3-2 (正規閉包)">
+                <p>群 <InlineMath math="G" /> の部分集合 <InlineMath math="S" /> について、<InlineMath math="S" /> の元のすべての共役元で生成される部分群</p>
+                <BlockMath math="\langle\langle S \rangle\rangle = \langle gsg^{-1} \mid g \in G, \ s \in S \rangle" />
+                <p className="mt-2">を <InlineMath math="S" /> の<b>正規閉包（normal closure）</b>という。<InlineMath math="S = \{a\}" /> のときは <InlineMath math="\langle\langle a \rangle\rangle" /> と書く。</p>
+
             </ContentBox>
 
+            <ContentBox type="example" title={<span>Example 4.3-3 (<InlineMath math="S_3" /> の正規閉包)</span>}>
+                <p>(1) <InlineMath math="(1\,2)" /> の共役元は、Example 4.1-5 (1) の計算より <InlineMath math="(1\,2)" />、<InlineMath math="(1\,3)" />、<InlineMath math="(2\,3)" /> である。これらで生成される部分群は、Example 2.4-4 より <InlineMath math="S_3" /> 全体である。よって <InlineMath math="\langle\langle (1\,2) \rangle\rangle = S_3" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="(1\,2\,3)" /> の共役元を求める。<InlineMath math="\langle (1\,2\,3) \rangle" /> は正規部分群なので、共役元はこの部分群に属し、Proposition 2.3-3 より位数 <InlineMath math="3" /> をもつので <InlineMath math="(1\,2\,3)" /> か <InlineMath math="(1\,3\,2)" /> である。実際 <InlineMath math="(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)" /> である。よって <InlineMath math="\langle\langle (1\,2\,3) \rangle\rangle = \langle (1\,2\,3) \rangle" /> である。</p>
 
-            {/* まとめ */}
+            </ContentBox>
+
+            <p>
+                名前のとおり、正規閉包は正規部分群になっています。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.3-1 (正規閉包の最小性)">
+                <p>群 <InlineMath math="G" /> の部分集合 <InlineMath math="S" /> について、<InlineMath math="\langle\langle S \rangle\rangle" /> は <InlineMath math="S" /> を含む <InlineMath math="G" /> の正規部分群であり、<InlineMath math="S" /> を含む任意の正規部分群 <InlineMath math="N" /> について <InlineMath math="\langle\langle S \rangle\rangle \subset N" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T = \{gsg^{-1} \mid g \in G, s \in S\}" /> とおくと、<InlineMath math="\langle\langle S \rangle\rangle = \langle T \rangle" /> である。<InlineMath math="x \in G" /> について <InlineMath math="x(gsg^{-1})x^{-1} = (xg)s(xg)^{-1} \in T" /> なので、<InlineMath math="T" /> は共役で閉じている。Proposition 2.4-3 より <InlineMath math="\langle T \rangle" /> の元は <InlineMath math="t_1^{\varepsilon_1} \cdots t_k^{\varepsilon_k}" />（<InlineMath math="t_i \in T" />、<InlineMath math="\varepsilon_i = \pm 1" />）と書け、</p>
+                <BlockMath math="x\,t_1^{\varepsilon_1} \cdots t_k^{\varepsilon_k}\,x^{-1} = (xt_1x^{-1})^{\varepsilon_1} \cdots (xt_kx^{-1})^{\varepsilon_k}" />
+                <p className="mt-2">である（隣り合う <InlineMath math="x^{-1}x" /> が打ち消し合い、<InlineMath math="(xtx^{-1})^{-1} = xt^{-1}x^{-1}" />）。右辺も同じ形の元なので <InlineMath math="\langle T \rangle" /> に属し、Proposition 4.1-1 (4) より <InlineMath math="\langle T \rangle \trianglelefteq G" /> である。<InlineMath math="g = e" /> とすれば <InlineMath math="S \subset T \subset \langle T \rangle" /> である。</p>
+                <p className="mt-2"><InlineMath math="N" /> が <InlineMath math="S" /> を含む正規部分群なら、Proposition 4.1-1 (4) より <InlineMath math="T \subset N" /> であり、<InlineMath math="\langle T \rangle" /> の最小性（Definition 2.4-1）より <InlineMath math="\langle T \rangle \subset N" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この最小性を使うと、単純性を一つ一つの元の正規閉包で判定できます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.3-2 (正規閉包による単純性の判定)">
+                <p>単位元だけからなる群でない群 <InlineMath math="G" /> について、次の 2 条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="G" /> は単純群である。</p>
+                <p className="mt-2">(2) 単位元以外のすべての元 <InlineMath math="a" /> について <InlineMath math="\langle\langle a \rangle\rangle = G" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="a \neq e" /> とする。Proposition 4.3-1 より <InlineMath math="\langle\langle a \rangle\rangle" /> は <InlineMath math="a" /> を含む正規部分群であり、<InlineMath math="\{e\}" /> ではない。<InlineMath math="G" /> は単純なので <InlineMath math="\langle\langle a \rangle\rangle = G" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="N \trianglelefteq G" />、<InlineMath math="N \neq \{e\}" /> とし、<InlineMath math="a \in N" />、<InlineMath math="a \neq e" /> をとる。Proposition 4.3-1 より <InlineMath math="G = \langle\langle a \rangle\rangle \subset N" /> なので <InlineMath math="N = G" /> である。よって <InlineMath math="G" /> の正規部分群は <InlineMath math="\{e\}" /> と <InlineMath math="G" /> だけである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この判定法を <InlineMath math="S_3" /> に当てはめます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.3-4 (<InlineMath math="S_3" /> の単純性の判定)</span>}>
+                <p>Example 4.3-3 (2) より <InlineMath math="\langle\langle (1\,2\,3) \rangle\rangle = \langle (1\,2\,3) \rangle \neq S_3" /> なので、Proposition 4.3-2 より <InlineMath math="S_3" /> は単純群でない。一方、互換 <InlineMath math="(1\,2)" /> については <InlineMath math="\langle\langle (1\,2) \rangle\rangle = S_3" /> である。単純でないことを示すには、正規閉包が全体にならない元を一つ見つければよい。§7.2 で <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）の単純性を証明するときには、逆向きの (2) <InlineMath math="\Rightarrow" /> (1) の考え方を使う。</p>
+
+            </ContentBox>
+
+            <p>
+                アーベル単純群は素数位数の巡回群だけでしたが、非可換単純群には豊かな世界が広がっています。
+            </p>
+
+            <ContentBox type="remark" title="非可換単純群と有限単純群の分類">
+                <p>もっとも小さい非可換単純群は、位数 <InlineMath math="60" /> の交代群 <InlineMath math="A_5" /> です（§7.2 で <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）の単純性を証明します）。有限単純群は、素数位数の巡回群、交代群 <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）、行列群から作られるリー型の群の系列と、どの系列にも属さない 26 個の散在型単純群に分類されることが知られています。この分類定理は 20 世紀後半に多くの数学者の共同作業で完成した、数学史上もっとも長い証明の一つです。単純群を「素数」にたとえると、有限群を単純群に分解する理論（ジョルダン＝ヘルダーの定理）は 3-8 群論II で扱います。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>非自明な正規部分群を持たない群を<strong>単純群</strong>という。</li>
-                    <li>因子群がすべて単純群となるような部分群の列を<strong>組成列</strong>と呼ぶ。</li>
-                    <li>組成列に現れる組成因子のセットは、列の作り方によらず一意的である（<strong>Jordan-Hölder の定理</strong>）。</li>
-                    <li>有限単純群は完全に分類されており、すべての有限群の構造を支える基礎的な「部品」となっている。</li>
+                    <li>正規部分群が <InlineMath math="\{e\}" /> と自身だけの群（<InlineMath math="\neq \{e\}" />）を単純群という。</li>
+                    <li>アーベル群が単純群であるのは、位数が素数のときに限る。<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> が単純なのは <InlineMath math="n" /> が素数のときである。</li>
+                    <li>正規閉包 <InlineMath math="\langle\langle S \rangle\rangle" /> は <InlineMath math="S" /> を含む最小の正規部分群である。</li>
+                    <li>群が単純であることは、単位元以外のすべての元の正規閉包が全体になることと同値である。</li>
                 </ul>
             </ContentBox>
         </section>

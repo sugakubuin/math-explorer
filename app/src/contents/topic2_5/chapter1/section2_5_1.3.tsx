@@ -95,6 +95,15 @@ export default function BaseOfTopology() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                定理の条件を、実際の集合族に当てはめて確かめてみましょう。条件が成り立たない反例も合わせて見ます。
+            </p>
+            <ContentBox type="example" title="Example 1.3-2 (開基の条件の確認と反例)">
+                <p><InlineMath math="X = \mathbb{R}" /> 上の半開区間の族 <InlineMath math="\mathcal{B} = \{ [a, b) \mid a < b \}" /> を考える。すべての実数 <InlineMath math="x" /> は <InlineMath math="[x, x + 1)" /> に属するので条件 1 が成り立つ。また <InlineMath math="[a, b) \cap [c, d) = [\max\{a, c\}, \min\{b, d\})" /> は空集合であるか、ふたたび半開区間であるから、条件 2 も成り立つ。したがって <InlineMath math="\mathcal{B}" /> はある位相の開基であり、この位相は <b>ゾルゲンフライ直線</b> の位相とよばれる。</p>
+                <p className="mt-2">一方、<InlineMath math="X = \{1, 2, 3\}" /> 上の族 <InlineMath math="\mathcal{B} = \{\{1, 2\}, \{2, 3\}\}" /> は条件 1 を満たす。しかし <InlineMath math="2 \in \{1, 2\} \cap \{2, 3\}" /> に対して、<InlineMath math="\{2\} \subset \{1, 2\} \cap \{2, 3\}" /> をみたす <InlineMath math="\mathcal{B}" /> の元は存在しないので、条件 2 が成り立たず、開基ではない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">開基から生成される位相</h2>
@@ -112,22 +121,34 @@ export default function BaseOfTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    Theorem 1.3-1 の十分性の証明において示した通りである。
-                    <InlineMath math="\mathcal{B}" /> の条件 1 は <InlineMath math="X \in \mathcal{O}" /> を保証し、
-                    条件 2 は有限交叉 <InlineMath math="U \cap V" /> が再び <InlineMath math="\mathcal{O}" /> に属することを保証する。
-                    任意の和集合が <InlineMath math="\mathcal{O}" /> に属することは構成から明らかである。
-                </p>
+                <p><InlineMath math="\mathcal{B}" /> が Theorem 1.3-1 の条件 1、2 を満たすとする。<InlineMath math="\mathcal{O}" /> が位相の公理を満たすことを確かめる。</p>
+                <p className="mt-2">(1) <InlineMath math="\emptyset" /> は空個の元の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。条件 1 より <InlineMath math="X = \bigcup_{B \in \mathcal{B}} B \in \mathcal{O}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathcal{O}" /> の元の族 <InlineMath math="\{U_\alpha\}" /> について、各 <InlineMath math="U_\alpha" /> は <InlineMath math="\mathcal{B}" /> の部分族 <InlineMath math="\mathcal{B}_\alpha" /> の和集合である。このとき <InlineMath math="\bigcup_\alpha U_\alpha = \bigcup_\alpha \bigcup \mathcal{B}_\alpha" /> は、部分族 <InlineMath math="\bigcup_\alpha \mathcal{B}_\alpha" /> の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。</p>
+                <p className="mt-2">(3) <InlineMath math="U, V \in \mathcal{O}" /> とし、<InlineMath math="x \in U \cap V" /> をとる。<InlineMath math="x \in B_U \subset U" />、<InlineMath math="x \in B_V \subset V" /> をみたす <InlineMath math="B_U, B_V \in \mathcal{B}" /> がある。条件 2 より、<InlineMath math="x \in B_x \subset B_U \cap B_V \subset U \cap V" /> をみたす <InlineMath math="B_x \in \mathcal{B}" /> がある。したがって <InlineMath math="U \cap V = \bigcup_{x \in U \cap V} B_x \in \mathcal{O}" /> である。帰納法により、有限個の共通部分についても成り立つ。</p>
+                <p className="mt-2">以上より <InlineMath math="\mathcal{O}" /> は位相であり、構成から <InlineMath math="\mathcal{B}" /> は <InlineMath math="\mathcal{O}" /> の開基である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+
+            <p>
+                開基が与えられたとき、それが生成する位相を具体的に書き下してみます。
+            </p>
+            <ContentBox type="example" title="Example 1.3-3 (開基から位相を生成する計算)">
+                <p><InlineMath math="X = \{1, 2, 3\}" /> 上の族 <InlineMath math="\mathcal{B} = \{\{2\}, \{1, 2\}, \{2, 3\}\}" /> を考える。<InlineMath math="\mathcal{B}" /> の和集合は <InlineMath math="X" /> を覆い、<InlineMath math="\{1, 2\} \cap \{2, 3\} = \{2\} \in \mathcal{B}" /> であるから、条件 1、2 が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="\mathcal{B}" /> の部分族の和集合をすべて求めると、<InlineMath math="\emptyset" />、<InlineMath math="\{2\}" />、<InlineMath math="\{1, 2\}" />、<InlineMath math="\{2, 3\}" />、<InlineMath math="\{1, 2\} \cup \{2, 3\} = X" /> である。したがって生成される位相は <InlineMath math="\mathcal{O} = \{\emptyset, \{2\}, \{1, 2\}, \{2, 3\}, X\}" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">具体例</h2>
 
-            <ContentBox type="example" title="Example 1.3-1 (ユークリッド空間の開基)">
+
+            <p>
+                ユークリッド空間の通常の位相が、どのような開基をもつかを見ます。
+            </p>
+            <ContentBox type="example" title="Example 1.3-4 (ユークリッド空間の開基)">
                 <p>
                     <InlineMath math="\mathbb{R}^n" /> において、すべての開球の集合
                     <InlineMath math="\mathcal{B} = \{ B(x, \varepsilon) \mid x \in \mathbb{R}^n, \varepsilon > 0 \}" />
@@ -139,6 +160,20 @@ export default function BaseOfTopology() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.3-5 (有理開球による可算開基)">
+                <p><InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="U" /> と点 <InlineMath math="x \in U" /> をとる。<InlineMath math="B(x, \varepsilon) \subset U" /> をみたす <InlineMath math="\varepsilon > 0" /> がある。座標がすべて有理数の点 <InlineMath math="q" /> を <InlineMath math="|x - q| < \varepsilon / 3" /> となるようにとり、有理数 <InlineMath math="r" /> を <InlineMath math="\varepsilon / 3 < r < 2\varepsilon / 3" /> となるようにとる。</p>
+                <p className="mt-2">このとき <InlineMath math="x \in B(q, r)" /> であり、<InlineMath math="y \in B(q, r)" /> に対して <InlineMath math="|y - x| \leq |y - q| + |q - x| < r + \varepsilon / 3 < \varepsilon" /> であるから <InlineMath math="B(q, r) \subset B(x, \varepsilon) \subset U" /> である。したがって、有理点を中心とし有理数を半径とする開球の全体は可算な開基である。</p>
+            </ContentBox>
+
+
+
+            <p>
+                ここまでの例から、開基をとる自由度が大きいことがわかります。この点を整理します。
+            </p>
+            <ContentBox type="remark" title="開基・基底という呼び方と可算開基">
+                <p>開基は「基底」あるいは「開基底」とも呼ばれ、英語では base または basis といいます。ベクトル空間の基底との類似はありますが、開基の表し方は一意ではなく、また和集合は重なりを許す点が異なります。</p>
+                <p className="mt-2">可算個の元からなる開基が存在するかどうかは、後で第二可算公理（§2.6）として扱う重要な性質です。ユークリッド空間はこの条件を満たします。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

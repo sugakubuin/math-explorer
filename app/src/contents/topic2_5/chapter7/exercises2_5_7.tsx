@@ -8,33 +8,26 @@ export default function Exercises2_5_Chapter7() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>位相空間 <InlineMath math="X" /> における、部分集合 <InlineMath math="K" /> の<b>開被覆 (Open cover)</b> および <b>コンパクト (Compact)</b> であることの定義を述べよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の開被覆、有限部分被覆、および <InlineMath math="X" /> がコンパクトであることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.1-1 および 7.1-2 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>開被覆：</b> <InlineMath math="X" /> の開集合族 <InlineMath math="\mathcal{U} = \{U_\lambda\}_{\lambda \in \Lambda}" /> であって、<InlineMath math="K \subset \bigcup_{\lambda \in \Lambda} U_\lambda" /> を満たすもの。</li>
-                            <li><b>コンパクト：</b> <InlineMath math="K" /> の任意の開被覆が、少なくとも一つの有限個の集合からなる部分被覆（有限部分被覆）を持つこと。</li>
-                        </ul>
+                        <p>Definition 7.1-1 より、<InlineMath math="X" /> の開集合族 <InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> が <InlineMath math="K \subset X" /> の開被覆であるとは、<InlineMath math="K \subset \bigcup_{\lambda} U_\lambda" /> が成り立つことをいう。開被覆の部分族で再び <InlineMath math="K" /> の開被覆となるものを部分被覆といい、有限個の集合からなるものを有限部分被覆という。</p>
+                        <p className="mt-2">Definition 7.1-2 より、<InlineMath math="X" /> がコンパクトであるとは、<InlineMath math="X" /> の任意の開被覆が有限部分被覆をもつことをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p><b>連続像の保存定理</b>（Theorem 7.2-1）の主張を述べよ。</p>
+                    <p>連続写像によるコンパクト集合の像に関する定理と、<InlineMath math="\mathbb{R}^n" /> におけるコンパクト集合の特徴づけ（ハイネ・ボレルの定理）を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.2-1 より：</p>
-                        <p className="mt-2 ml-4">
-                            位相空間 <InlineMath math="X, Y" /> の間の連続写像 <InlineMath math="f: X \to Y" /> について、部分集合 <InlineMath math="K \subset X" /> がコンパクトであれば、その像 <InlineMath math="f(K) \subset Y" /> もコンパクトである。
-                        </p>
+                        <p>Theorem 7.2-1 より、連続写像 <InlineMath math="f: X \to Y" /> と、<InlineMath math="X" /> のコンパクト部分集合 <InlineMath math="K" /> に対して、像 <InlineMath math="f(K)" /> は <InlineMath math="Y" /> のコンパクト集合である。</p>
+                        <p className="mt-2">Theorem 7.4-1 より、<InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="K" /> がコンパクトであることは、<InlineMath math="K" /> が有界な閉集合であることと同値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> における <b>ハイネ・ボレルの定理 (Heine-Borel Theorem)</b> の主張を述べよ。</p>
+                    <p>逐次コンパクト性と局所コンパクト空間の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.4-1 より：</p>
-                        <p className="mt-2 ml-4">
-                            <InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="K" /> がコンパクトであるための必要十分条件は、<InlineMath math="K" /> が<b>有界</b>かつ<b>閉集合</b>であることである。
-                        </p>
+                        <p>Definition 7.5-1 より、位相空間 <InlineMath math="X" /> が逐次コンパクトであるとは、<InlineMath math="X" /> の任意の点列が、<InlineMath math="X" /> の点に収束する部分列をもつことをいう。</p>
+                        <p className="mt-2">Definition 7.6-1 より、ハウスドルフ空間 <InlineMath math="X" /> が局所コンパクトであるとは、すべての点 <InlineMath math="x" /> に対して、コンパクト集合 <InlineMath math="K" /> と開集合 <InlineMath math="U" /> で <InlineMath math="x \in U \subset K" /> をみたすものが存在することをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -43,41 +36,42 @@ export default function Exercises2_5_Chapter7() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p>位相空間における有限集合 <InlineMath math="K = \{x_1, \dots, x_n\}" /> は常にコンパクトであることを証明せよ。</p>
+                    <p>次を示せ。</p>
+                    <p>(1) 開区間 <InlineMath math="(0, 1)" /> は、通常の位相に関してコンパクトでない。</p>
+                    <p>(2) 位相空間の有限部分集合はコンパクトである。</p>
                     <ExerciseSolution>
-                        <p>Proposition 7.1-1 より：</p>
-                        <p><InlineMath math="K" /> の任意の開被覆 <InlineMath math="\mathcal{U} = \{U_\lambda\}_{\lambda \in \Lambda}" /> をとる。被覆の定義より、各点 <InlineMath math="x_i \in K" /> (<InlineMath math="i=1,\dots,n" />) に対して、<InlineMath math="x_i \in U_{\lambda_i}" /> となる添字 <InlineMath math="\lambda_i \in \Lambda" /> が存在する。</p>
-                        <p className="mt-2">このとき、有限集合 <InlineMath math="\mathcal{U}' = \{U_{\lambda_1}, \dots, U_{\lambda_n}\}" /> は <InlineMath math="\mathcal{U}" /> の部分族であり、これら全体の和集合は <InlineMath math="K" /> を含む。したがって有限部分被覆が常に存在するため、<InlineMath math="K" /> はコンパクトである。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="U_n = (1/n, 1)" />（<InlineMath math="n \geq 2" />）とおくと、<InlineMath math="\bigcup_{n} U_n = (0, 1)" /> であり、<InlineMath math="\{U_n\}" /> は <InlineMath math="(0, 1)" /> の開被覆である。有限個 <InlineMath math="U_{n_1}, \dots, U_{n_k}" /> をとると、<InlineMath math="N = \max n_i" /> として <InlineMath math="\bigcup_i U_{n_i} = U_N = (1/N, 1)" /> であり、<InlineMath math="1/(N+1) \in (0, 1)" /> を含まない。よって有限部分被覆は存在せず、<InlineMath math="(0, 1)" /> はコンパクトでない（Definition 7.1-2）。</p>
+                        <p className="mt-4">(2) <InlineMath math="K = \{x_1, \dots, x_n\}" /> と <InlineMath math="K" /> の開被覆 <InlineMath math="\{U_\lambda\}" /> をとる。各 <InlineMath math="x_i" /> に対し <InlineMath math="x_i \in U_{\lambda_i}" /> となる <InlineMath math="\lambda_i" /> を選ぶと、<InlineMath math="\{U_{\lambda_1}, \dots, U_{\lambda_n}\}" /> は有限部分被覆である（Proposition 7.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>実数直線 <InlineMath math="\mathbb{R}" /> において、半開区間 <InlineMath math="(0, 1]" /> はコンパクトではない。これを、有限部分被覆を持たない具体的な開被覆を一つ挙げることで証明せよ。</p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の部分集合 <InlineMath math="A = \{ (x, y) \mid x^2 + y^2 \leq 1 \}" />、<InlineMath math="B = \{ (x, y) \mid x^2 + y^2 < 1 \}" />、<InlineMath math="C = \{ (x, y) \mid xy = 1 \}" /> のうち、コンパクトであるものを選べ。（Theorem 7.4-1）</p>
                     <ExerciseSolution>
-                        <p>Example 7.1-1 等の議論を応用する。</p>
-                        <p><InlineMath math="U_n = (1/n, 2)" /> (<InlineMath math="n = 1, 2, \dots" />) という開集合族を考える。これは <InlineMath math="(0, 1] \subset \bigcup_{n=1}^\infty U_n = (0, 2)" /> であるため、<InlineMath math="(0, 1]" /> の開被覆である。</p>
-                        <p className="mt-2">いかなる有限個の集合を選んでも、その添字の最大値を <InlineMath math="N" /> とすれば、それらの和集合は <InlineMath math="(1/N, 2)" /> となる。これは <InlineMath math="(0, 1/N]" /> の部分を含まないため、<InlineMath math="(0, 1]" /> を覆うことができない。したがって有限部分被覆が存在せず、コンパクトではない。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>Theorem 7.4-1 より、有界かつ閉であるかどうかを調べる。</p>
+                        <p className="mt-2"><InlineMath math="A" />：<InlineMath math="A" /> は原点中心の閉円板で、<InlineMath math="(x, y) \in A" /> ならば <InlineMath math="|x|, |y| \leq 1" /> なので有界である。また、<InlineMath math="A" /> の補集合 <InlineMath math="\{ x^2 + y^2 > 1 \}" /> は開集合（Corollary 3.2-1）なので閉集合である。よってコンパクトである。</p>
+                        <p className="mt-2"><InlineMath math="B" />：<InlineMath math="B" /> は有界であるが、点 <InlineMath math="(1, 0) \notin B" /> は <InlineMath math="B" /> の点列 <InlineMath math="(1 - 1/n, 0)" /> の極限なので <InlineMath math="B" /> は閉集合でない。よってコンパクトでない。</p>
+                        <p className="mt-2"><InlineMath math="C" />：<InlineMath math="C" /> は閉集合であるが、<InlineMath math="(n, 1/n) \in C" /> であるから有界でない。よってコンパクトでない。</p>
+                        <p className="mt-2">したがって、コンパクトであるのは <InlineMath math="A" /> のみである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p><b>最大値定理</b>（Theorem 7.3-1）を用いて、コンパクト空間 <InlineMath math="X" /> 上の実数値連続関数 <InlineMath math="f: X \to \mathbb{R}" /> が有界であることを示せ。</p>
+                    <p>単位円周 <InlineMath math="S^1 = \{ (x, y) \mid x^2 + y^2 = 1 \}" /> はコンパクトであることを示し、連続関数 <InlineMath math="f(x, y) = x + 2y" /> の <InlineMath math="S^1" /> 上の最大値と最小値を求めよ。（Theorem 7.2-1、Theorem 7.3-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.3-1 より、<InlineMath math="f" /> は最大値 <InlineMath math="M" /> と最小値 <InlineMath math="m" /> を達成する。すなわち、全ての <InlineMath math="x \in X" /> に対して <InlineMath math="m \le f(x) \le M" /> が成り立つ。これは <InlineMath math="f" /> が有界であることを意味する。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>写像 <InlineMath math="\gamma: [0, 2\pi] \to \mathbb{R}^2" />、<InlineMath math="\gamma(t) = (\cos t, \sin t)" /> は連続であり、像は <InlineMath math="S^1" /> である。<InlineMath math="[0, 2\pi]" /> は有界閉集合なのでコンパクトであり（Theorem 7.4-1）、Theorem 7.2-1 より <InlineMath math="S^1 = \gamma([0, 2\pi])" /> はコンパクトである。</p>
+                        <p className="mt-2"><InlineMath math="f" /> は <InlineMath math="S^1" /> 上の連続関数であるから、Theorem 7.3-1 より最大値と最小値をとる。具体的に求める。<InlineMath math="f(\cos t, \sin t) = \cos t + 2 \sin t" /> であり、<InlineMath math="\cos\varphi = 1/\sqrt{5}" />、<InlineMath math="\sin\varphi = 2/\sqrt{5}" /> となる <InlineMath math="\varphi" /> をとると、</p>
+                        <p className="mt-2 ml-4"><InlineMath math="\cos t + 2 \sin t = \sqrt{5} \cos(t - \varphi)" /></p>
+                        <p>である。よって最大値は <InlineMath math="\sqrt{5}" />（<InlineMath math="t = \varphi" /> のとき）、最小値は <InlineMath math="-\sqrt{5}" />（<InlineMath math="t = \varphi + \pi" /> のとき）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p>位相空間が<b>逐次コンパクト (Sequentially compact)</b> であることの定義を述べよ。また、距離空間においてコンパクト性と逐次コンパクト性はどのような関係にあるか述べよ。</p>
+                    <p>(1) 開区間 <InlineMath math="(0, 1)" /> は逐次コンパクトでないことを示せ。</p>
+                    <p>(2) 実数直線 <InlineMath math="\mathbb{R}" /> は局所コンパクトであるが、コンパクトでないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.5-1 および Theorem 7.5-1 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>定義：</b> 空間内の任意の点列が、空間内の点に収束する部分列を持つこと。</li>
-                            <li><b>距離空間での関係：</b> コンパクトであることと逐次コンパクトであることは互いに同値である。</li>
-                        </ul>
+                        <p>(1) 点列 <InlineMath math="x_n = 1/n" /> は <InlineMath math="(0, 1)" /> の点列（<InlineMath math="n \geq 2" />）であり、<InlineMath math="\mathbb{R}" /> で <InlineMath math="0" /> に収束する。したがって任意の部分列も <InlineMath math="0" /> に収束し、極限の一意性より <InlineMath math="(0, 1)" /> の点には収束しない。よって <InlineMath math="(0, 1)" /> は逐次コンパクトでない（Definition 7.5-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="\mathbb{R}" /> はハウスドルフ空間である。<InlineMath math="x \in \mathbb{R}" /> に対し、<InlineMath math="U = (x - 1, x + 1)" />、<InlineMath math="K = [x - 1, x + 1]" /> とおくと、<InlineMath math="K" /> は有界閉集合なのでコンパクトであり（Theorem 7.4-1）、<InlineMath math="x \in U \subset K" /> である。よって <InlineMath math="\mathbb{R}" /> は局所コンパクトである（Definition 7.6-1）。一方、<InlineMath math="\mathbb{R}" /> は有界でないので、Theorem 7.4-1 よりコンパクトでない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -86,36 +80,32 @@ export default function Exercises2_5_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>ハウスドルフ空間 <InlineMath math="X" /> において、任意のコンパクト部分集合 <InlineMath math="K" /> が閉集合であることを証明せよ。</p>
+                    <p>連続写像 <InlineMath math="f: X \to Y" /> と、<InlineMath math="X" /> のコンパクト部分集合 <InlineMath math="K" /> について、像 <InlineMath math="f(K)" /> は <InlineMath math="Y" /> のコンパクト集合であることを証明せよ。（Theorem 7.2-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.2-2 より：</p>
-                        <p>1) 任意の <InlineMath math="x \notin K" /> をとる。ハウスドルフ性より、各 <InlineMath math="y \in K" /> に対し <InlineMath math="x \in U_y, y \in V_y" /> かつ <InlineMath math="U_y \cap V_y = \emptyset" /> となる開集合がとれる。</p>
-                        <p className="mt-2">2) 族 <InlineMath math="\{V_y\}_{y \in K}" /> は <InlineMath math="K" /> の開被覆である。コンパクト性より有限部分被覆 <InlineMath math="V_{y_1}, \dots, V_{y_n}" /> が選べる。</p>
-                        <p className="mt-2">3) 対応する開集合の共通部分 <InlineMath math="U = U_{y_1} \cap \dots \cap U_{y_n}" /> は、<InlineMath math="x" /> を含む開集合であり、かつどの <InlineMath math="V_{y_i}" /> とも交わらない。したがって <InlineMath math="U \cap K = \emptyset" /> である。これは <InlineMath math="X \setminus K" /> が開集合であることを示しており、よって <InlineMath math="K" /> は閉集合である。</p>
+                        <p><InlineMath math="\{V_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="f(K)" /> の開被覆（<InlineMath math="Y" /> の開集合族で <InlineMath math="f(K) \subset \bigcup V_\lambda" />）とする（Proposition 7.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="f" /> は連続なので、各 <InlineMath math="f^{-1}(V_\lambda)" /> は <InlineMath math="X" /> の開集合である。また、<InlineMath math="x \in K" /> ならば <InlineMath math="f(x) \in V_\lambda" /> となる <InlineMath math="\lambda" /> があり、<InlineMath math="x \in f^{-1}(V_\lambda)" /> である。よって <InlineMath math="K \subset \bigcup_\lambda f^{-1}(V_\lambda)" /> であり、<InlineMath math="\{f^{-1}(V_\lambda)\}" /> は <InlineMath math="K" /> の開被覆である。</p>
+                        <p className="mt-2"><InlineMath math="K" /> はコンパクトなので、有限個 <InlineMath math="\lambda_1, \dots, \lambda_n" /> が存在して <InlineMath math="K \subset \bigcup_{i=1}^n f^{-1}(V_{\lambda_i})" /> となる。このとき <InlineMath math="f(K) \subset \bigcup_{i=1}^n V_{\lambda_i}" /> である。したがって、<InlineMath math="\{V_\lambda\}" /> の有限部分被覆が得られ、<InlineMath math="f(K)" /> はコンパクトである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p><b>コンパクト同相定理</b>（Theorem 7.3-2）：コンパクト空間 <InlineMath math="X" /> からハウスドルフ空間 <InlineMath math="Y" /> への連続な全単射 <InlineMath math="f: X \to Y" /> が、同相写像であることを証明せよ。</p>
+                    <p><InlineMath math="X" /> をハウスドルフ空間、<InlineMath math="K \subset X" /> をコンパクト集合とする。<InlineMath math="x \in X \setminus K" /> に対して、<InlineMath math="x \in U" />、<InlineMath math="K \subset V" />、<InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在すること、したがって <InlineMath math="K" /> は閉集合であることを証明せよ。（Theorem 7.2-2 (1)）</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.3-2 の証明より、逆写像が連続、あるいは <InlineMath math="f" /> が閉写像であることを示す。</p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                            <li><InlineMath math="A \subset X" /> を任意の閉集合とする。<InlineMath math="X" /> はコンパクトなので <InlineMath math="A" /> もコンパクトである（Proposition 7.2-1）。</li>
-                            <li>連続像の保存（Theorem 7.2-1）より、像 <InlineMath math="f(A)" /> もコンパクトである。</li>
-                            <li>ハウスドルフ空間内のコンパクト集合は閉集合なので（Theorem 7.2-2）、<InlineMath math="f(A)" /> は <InlineMath math="Y" /> の閉集合である。</li>
-                        </ol>
-                        <p className="mt-2">閉集合の像が閉集合となることは、連続な全単射において逆写像が連続であることを意味し、したがって <InlineMath math="f" /> は同相写像である。</p>
+                        <p>各 <InlineMath math="y \in K" /> について、<InlineMath math="x \neq y" /> であり、<InlineMath math="X" /> はハウスドルフなので、<InlineMath math="x \in U_y,\ y \in V_y" /> かつ <InlineMath math="U_y \cap V_y = \emptyset" /> をみたす開集合 <InlineMath math="U_y, V_y" /> がある。</p>
+                        <p className="mt-2"><InlineMath math="\{V_y\}_{y \in K}" /> は <InlineMath math="K" /> の開被覆であり、<InlineMath math="K" /> はコンパクトなので、有限個 <InlineMath math="y_1, \dots, y_n" /> によって <InlineMath math="K \subset V = V_{y_1} \cup \dots \cup V_{y_n}" /> となる。<InlineMath math="U = U_{y_1} \cap \dots \cap U_{y_n}" /> とおく（<InlineMath math="K" /> が空でなければ <InlineMath math="n \geq 1" />。<InlineMath math="K = \emptyset" /> のときは <InlineMath math="U = X,\ V = \emptyset" /> とする）。</p>
+                        <p className="mt-2">有限個の開集合の共通部分なので <InlineMath math="U" /> は開集合で <InlineMath math="x \in U" /> であり、<InlineMath math="V" /> は開集合で <InlineMath math="K \subset V" /> である。また、各 <InlineMath math="i" /> について <InlineMath math="U \subset U_{y_i}" /> であるから <InlineMath math="U \cap V_{y_i} = \emptyset" /> であり、<InlineMath math="U \cap V = \emptyset" /> が成り立つ。</p>
+                        <p className="mt-2">したがって <InlineMath math="U \subset X \setminus K" /> であり、各 <InlineMath math="x \in X \setminus K" /> が <InlineMath math="X \setminus K" /> に含まれる開近傍 <InlineMath math="U" /> をもつので、<InlineMath math="X \setminus K" /> は開集合である。よって <InlineMath math="K" /> は閉集合である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p>局所コンパクト・ハウスドルフ空間 <InlineMath math="X" /> の 1 点コンパクト化 <InlineMath math="X^* = X \cup \{\infty\}" /> がコンパクトであることを証明せよ。</p>
+                    <p><InlineMath math="X" /> をコンパクト空間、<InlineMath math="Y" /> をハウスドルフ空間とする。連続な全単射 <InlineMath math="f: X \to Y" /> は同相写像であることを証明せよ。（Theorem 7.3-2）</p>
                     <ExerciseSolution>
-                        <p>Proposition 7.6-1 の証明より：</p>
-                        <p><InlineMath math="X^*" /> の任意の開被覆 <InlineMath math="\mathcal{U}" /> をとる。無限遠点を含む集合 <InlineMath math="U_\infty \in \mathcal{U}" /> が存在する。1 点コンパクト化の定義より、<InlineMath math="K = X^* \setminus U_\infty" /> は <InlineMath math="X" /> のコンパクト部分集合である。</p>
-                        <p className="mt-2"><InlineMath math="\mathcal{U}" /> は <InlineMath math="K" /> も覆っているため、<InlineMath math="K" /> のコンパクト性より有限個の集合 <InlineMath math="U_1, \dots, U_m \in \mathcal{U}" /> で覆うことができる。これらと <InlineMath math="U_\infty" /> を合わせれば <InlineMath math="X^*" /> 全体を覆う有限部分被覆となる。よって <InlineMath math="X^*" /> はコンパクトである。</p>
+                        <p>Proposition 4.1-2 より、連続な全単射 <InlineMath math="f" /> について、閉写像であることを示せば同相写像であることが従う。</p>
+                        <p className="mt-2"><InlineMath math="F" /> を <InlineMath math="X" /> の閉集合とする。コンパクト空間の閉部分集合はコンパクトであるから（Proposition 7.2-1）、<InlineMath math="F" /> はコンパクトである。<InlineMath math="f" /> は連続なので、Theorem 7.2-1 より <InlineMath math="f(F)" /> は <InlineMath math="Y" /> のコンパクト集合である。<InlineMath math="Y" /> はハウスドルフ空間なので、Theorem 7.2-2 (1) より、コンパクト集合 <InlineMath math="f(F)" /> は <InlineMath math="Y" /> の閉集合である。</p>
+                        <p className="mt-2">したがって <InlineMath math="f" /> は閉写像であり、Proposition 4.1-2 より同相写像である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -8,43 +8,36 @@ export default function Exercises2_3_Chapter11() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="11" number={1}>
-                    <p>
-                        有限な有界閉区間 <InlineMath math="[a, b]" /> において、定積分と極限の順序交換（ Proposition 11.1-1 ）が成り立つための、関数列 <InlineMath math="\{f_n\}" /> に対する十分条件を述べよ。
-                    </p>
+                    <p><InlineMath math="[a, b]" /> 上で <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するとき、積分の差を評価する不等式を述べよ。また、各点収束だけでは積分と極限が交換できないことを示す例を一つ述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            関数列 <InlineMath math="\{f_n\}" /> が極限関数 <InlineMath math="f" /> に <b>一様収束</b> することである。
-                            （この条件下で、各 <InlineMath math="f_n" /> がリーマン可積分であれば、<InlineMath math="f" /> も可積分であり、極限と積分の交換が保証される。）
-                        </p>
+                        <p><InlineMath math="f_n" />、<InlineMath math="f" /> が可積分ならば</p>
+                        <BlockMath math="\left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| \leq (b - a)\sup_{x \in [a, b]}|f_n(x) - f(x)|" />
+                        <p className="mt-2">である（Proposition 11.1-1）。一様収束すれば右辺は <InlineMath math="0" /> に収束する。</p>
+                        <p className="mt-2"><InlineMath math="f_n(x) = n^2x(1 - x)^n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\int_0^1 f_n\,dx \to 1" /> である（問題 7.6）。高さが増えながら幅が縮む山も同様の例である（Example 11.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={2}>
-                    <p>
-                        <b>置換積分の定理</b>（ Theorem 11.2-1 ）の主張を記せ。特に、変換関数 <InlineMath math="\phi(t)" /> に要求される微分可能性の条件に注意せよ。
-                    </p>
+                    <p>置換積分の定理を述べよ。また、<InlineMath math="\int_0^1 x\sqrt{1 - x^2}\,dx" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            関数 <InlineMath math="x = \phi(t)" /> が閉区間 <InlineMath math="[\alpha, \beta]" /> 上で <b><InlineMath math="C^1" /> 級</b>（微分可能であり、その導関数が連続）であるとする。
-                            このとき、連続関数 <InlineMath math="f" /> に対して：
-                            <BlockMath math="\int_{\phi(\alpha)}^{\phi(\beta)} f(x) dx = \int_\alpha^\beta f(\phi(t)) \phi'(t) dt" />
-                            が成り立つ。
-                        </p>
+                        <p><InlineMath math="\phi" /> が <InlineMath math="[\alpha, \beta]" /> 上で <InlineMath math="C^1" /> 級、<InlineMath math="f" /> が <InlineMath math="\phi" /> の値域で連続ならば</p>
+                        <BlockMath math="\int_{\phi(\alpha)}^{\phi(\beta)} f(x)\,dx = \int_\alpha^\beta f(\phi(t))\phi'(t)\,dt" />
+                        <p className="mt-2">である（Theorem 11.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="u = 1 - x^2" /> とおくと <InlineMath math="du = -2x\,dx" /> で、<InlineMath math="x = 0, 1" /> に <InlineMath math="u = 1, 0" /> が対応する。</p>
+                        <BlockMath math="\int_0^1 x\sqrt{1 - x^2}\,dx = \frac{1}{2}\int_0^1 \sqrt{u}\,du = \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}" />
+                        <p className="mt-2">である（Example 11.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={3}>
-                    <p>
-                        <b>部分積分の定理</b>（ Theorem 11.3-1 ）の公式を記せ。また、この定理が微分法のどの法則の逆操作であるか述べよ。
-                    </p>
+                    <p>部分積分の定理を述べよ。また、<InlineMath math="\int_0^1 xe^x\,dx" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            2つの関数 <InlineMath math="f, g" /> が <InlineMath math="C^1" /> 級であるとき：
-                            <BlockMath math="\int_a^b f(x) g'(x) dx = \left[ f(x)g(x) \right]_a^b - \int_a^b f'(x) g(x) dx" />
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            この定理は、微分法の <b>積の微分法則</b> （ライプニッツ則）の逆操作（積分の適用）である。
-                        </p>
+                        <p><InlineMath math="f" />、<InlineMath math="g" /> が <InlineMath math="[a, b]" /> 上で <InlineMath math="C^1" /> 級ならば</p>
+                        <BlockMath math="\int_a^b f(x)g'(x)\,dx = \left[f(x)g(x)\right]_a^b - \int_a^b f'(x)g(x)\,dx" />
+                        <p className="mt-2">である（Theorem 11.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="f(x) = x" />、<InlineMath math="g(x) = e^x" /> とすると</p>
+                        <BlockMath math="\int_0^1 xe^x\,dx = \left[xe^x\right]_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1" />
+                        <p className="mt-2">である（Example 11.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -53,58 +46,53 @@ export default function Exercises2_3_Chapter11() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="11" number={4}>
-                    <p>
-                        関数列 <InlineMath math="f_n(x) = \frac{x^n}{1+x}" /> が区間 <InlineMath math="[0, a]" /> （<InlineMath math="0 < a < 1" />）で <InlineMath math="0" /> に一様収束することを利用して、次の極限値を求めよ：
-                        <BlockMath math="\lim_{n \to \infty} \int_0^a \frac{x^n}{1+x} dx" />
-                    </p>
+                    <p><InlineMath math="W_n = \int_0^{\pi/2}\sin^n x\,dx" /> とする。漸化式 <InlineMath math="W_n = \frac{n - 1}{n}W_{n-2}" /> を用いて、<InlineMath math="W_4" /> と <InlineMath math="W_5" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            区間 <InlineMath math="[0, a]" /> において、<InlineMath math="0 \le f_n(x) \le a^n" /> であり、<InlineMath math="0 < a < 1" /> より <InlineMath math="a^n \to 0" /> なので一様収束する。
-                            定積分と極限の交換定理を適用すると：
-                        </p>
-                        <BlockMath math="\begin{aligned} \lim_{n \to \infty} \int_0^a \frac{x^n}{1+x} dx &= \int_0^a \left( \lim_{n \to \infty} \frac{x^n}{1+x} \right) dx \\ &= \int_0^a 0 \, dx = 0 \end{aligned}" />
+                        <p><InlineMath math="W_0 = \frac{\pi}{2}" />、<InlineMath math="W_1 = \int_0^{\pi/2}\sin x\,dx = 1" /> である。Proposition 11.3-1 の漸化式より</p>
+                        <BlockMath math="W_2 = \frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4}, \qquad W_4 = \frac{3}{4} \cdot \frac{\pi}{4} = \frac{3\pi}{16}" />
+                        <BlockMath math="W_3 = \frac{2}{3} \cdot 1 = \frac{2}{3}, \qquad W_5 = \frac{4}{5} \cdot \frac{2}{3} = \frac{8}{15}" />
+                        <p className="mt-2">である（Example 11.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={5}>
-                    <p>
-                        置換積分（ <InlineMath math="x = \sin \theta" /> ）を用いて、次の値を求めよ：
-                        <BlockMath math="\int_0^1 \sqrt{1-x^2} dx" />
-                    </p>
+                    <p>ガンマ関数 <InlineMath math="\Gamma(s) = \int_0^\infty x^{s-1}e^{-x}\,dx" />（<InlineMath math="s > 0" />）について、次を求めよ。ただし <InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> を用いてよい。</p>
+                    <p className="mt-2">(1) <InlineMath math="\Gamma(1)" /> と <InlineMath math="\Gamma(5)" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\Gamma\left(\frac{5}{2}\right)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="x = \sin \theta" /> と置くと、<InlineMath math="dx = \cos \theta d\theta" />。
-                            積分範囲は <InlineMath math="x: 0 \to 1" /> のとき <InlineMath math="\theta: 0 \to \pi/2" />。
-                        </p>
-                        <BlockMath math="\begin{aligned} \int_0^1 \sqrt{1-x^2} dx &= \int_0^{\pi/2} \sqrt{1-\sin^2 \theta} \cos \theta d\theta \\ &= \int_0^{\pi/2} \cos^2 \theta d\theta \\ &= \int_0^{\pi/2} \frac{1 + \cos 2\theta}{2} d\theta \\ &= \left[ \frac{\theta}{2} + \frac{\sin 2\theta}{4} \right]_0^{\pi/2} = \frac{\pi}{4} \end{aligned}" />
+                        <p>(1) <InlineMath math="\Gamma(1) = \int_0^\infty e^{-x}\,dx = 1" /> である（問題 10.4）。関数等式 <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" />（Proposition 11.3-2）より <InlineMath math="\Gamma(5) = 4! = 24" /> である。</p>
+                        <p className="mt-4">(2) 関数等式を 2 回用いて</p>
+                        <BlockMath math="\Gamma\left(\frac{5}{2}\right) = \frac{3}{2}\Gamma\left(\frac{3}{2}\right) = \frac{3}{2} \cdot \frac{1}{2}\Gamma\left(\frac{1}{2}\right) = \frac{3\sqrt{\pi}}{4}" />
+                        <p className="mt-2">である（Example 11.3-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={6}>
-                    <p>
-                        部分積分を用いて、次の定積分の値を求めよ：
-                        <BlockMath math="\int_1^e \log x dx" />
-                    </p>
+                    <p>広義積分の置換積分を用いて、次を計算せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\int_0^\infty \frac{dx}{1 + x^2}" />（<InlineMath math="x = \tan\theta" />）</p>
+                    <p className="mt-2">(2) <InlineMath math="\int_0^1 \frac{dx}{\sqrt{x}}" />（<InlineMath math="x = t^2" />）</p>
                     <ExerciseSolution>
-                        <p>
-                            被積分関数を <InlineMath math="1 \cdot \log x" /> と見て部分積分を行う。
-                        </p>
-                        <BlockMath math="\begin{aligned} \int_1^e (x)' \log x dx &= \left[ x \log x \right]_1^e - \int_1^e x \cdot (1/x) dx \\ &= (e \log e - 1 \log 1) - \int_1^e 1 dx \\ &= e - [x]_1^e \\ &= e - (e - 1) = 1 \end{aligned}" />
+                        <p>Proposition 11.2-1 を用いる。</p>
+                        <p className="mt-4">(1) <InlineMath math="\phi(\theta) = \tan\theta" /> は <InlineMath math="\left(0, \frac{\pi}{2}\right)" /> 上で狭義単調増加な <InlineMath math="C^1" /> 級関数で、<InlineMath math="\theta \to 0+" /> で <InlineMath math="0" />、<InlineMath math="\theta \to \frac{\pi}{2}-" /> で <InlineMath math="\infty" /> に近づく。<InlineMath math="\phi'(\theta) = 1 + \tan^2\theta" /> なので</p>
+                        <BlockMath math="\int_0^\infty \frac{dx}{1 + x^2} = \int_0^{\pi/2}\frac{1 + \tan^2\theta}{1 + \tan^2\theta}\,d\theta = \frac{\pi}{2}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\phi(t) = t^2" /> は <InlineMath math="(0, 1)" /> 上で狭義単調増加で、<InlineMath math="\phi'(t) = 2t" /> である。</p>
+                        <BlockMath math="\int_0^1 \frac{dx}{\sqrt{x}} = \int_0^1 \frac{2t}{t}\,dt = 2" />
+                        <p className="mt-2">であり、右辺は通常の積分になる（Example 11.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={7}>
-                    <p>
-                        ウォリス積分の漸化式の導出過程（ Proposition 11.3-1 ）を参考に、次のウォリス積分の具体的な値を求めよ：
-                        <BlockMath math="I_4 = \int_0^{\pi/2} \sin^4 x dx" />
-                    </p>
+                    <p>次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{n \to \infty}\int_0^1 \frac{x^n}{1 + x}\,dx" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{n \to \infty}\int_0^1 e^{-x^2/n}\,dx" /></p>
                     <ExerciseSolution>
-                        <p>
-                            漸化式 <InlineMath math="I_n = \frac{n-1}{n} I_{n-2}" /> を用いる。
-                        </p>
-                        <BlockMath math="I_0 = \int_0^{\pi/2} 1 dx = \frac{\pi}{2}" />
-                        <BlockMath math="I_2 = \frac{2-1}{2} I_0 = \frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4}" />
-                        <BlockMath math="I_4 = \frac{4-1}{4} I_2 = \frac{3}{4} \cdot \frac{\pi}{4} = \frac{3\pi}{16}" />
+                        <p>(1) <InlineMath math="0 \leq \frac{x^n}{1 + x} \leq x^n" /> なので、積分の単調性（Proposition 9.3-2）より</p>
+                        <BlockMath math="0 \leq \int_0^1 \frac{x^n}{1 + x}\,dx \leq \int_0^1 x^n\,dx = \frac{1}{n + 1} \to 0" />
+                        <p className="mt-2">である。極限は <InlineMath math="0" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \in [0, 1]" /> について <InlineMath math="0 \leq 1 - e^{-x^2/n} \leq 1 - e^{-1/n}" /> なので、<InlineMath math="\sup_{[0, 1]}|e^{-x^2/n} - 1| \leq 1 - e^{-1/n} \to 0" /> である。Proposition 11.1-1 より</p>
+                        <BlockMath math="\left|\int_0^1 e^{-x^2/n}\,dx - 1\right| \leq 1 - e^{-1/n} \to 0" />
+                        <p className="mt-2">なので、極限は <InlineMath math="1" /> である（Example 11.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -113,72 +101,42 @@ export default function Exercises2_3_Chapter11() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="11" number={8}>
-                    <p>
-                        置換積分の定理（ Theorem 11.2-1 ）を、微積分学の第2基本定理と合成関数の連鎖律を用いて厳密に証明せよ。
-                    </p>
+                    <p>非負整数 <InlineMath math="m, n" /> について、次を示せ。</p>
+                    <BlockMath math="\int_0^1 x^m(1 - x)^n\,dx = \frac{m!\,n!}{(m + n + 1)!}" />
                     <ExerciseSolution>
-                        <p>
-                            Proof ( Theorem 11.2-1 ) のロジックを構成する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li><InlineMath math="f(x)" /> が連続であるため、原始関数 <InlineMath math="F(x)" /> が存在し、左辺は <InlineMath math="F(b) - F(a)" />。</li>
-                            <li>合成関数 <InlineMath math="F(\phi(t))" /> の微分を考える。連鎖律より：
-                                <BlockMath math="\frac{d}{dt} F(\phi(t)) = F'(\phi(t)) \phi'(t) = f(\phi(t)) \phi'(t)" />
-                            </li>
-                            <li>上式は、右辺の被積分関数 <InlineMath math="f(\phi(t)) \phi'(t)" /> の原始関数が <InlineMath math="F(\phi(t))" /> であることを示す。</li>
-                            <li>右辺の定積分を第2基本定理を用いて計算する：
-                                <BlockMath math="\int_\alpha^\beta f(\phi(t)) \phi'(t) dt = \left[ F(\phi(t)) \right]_\alpha^\beta = F(\phi(\beta)) - F(\phi(\alpha))" />
-                            </li>
-                            <li>端点の条件 <InlineMath math="\phi(\alpha) = a, \phi(\beta) = b" /> を代入すれば、左辺の結果と一致する。</li>
-                        </ol>
+                        <p><InlineMath math="I(m, n) = \int_0^1 x^m(1 - x)^n\,dx" /> とおく。<InlineMath math="n \geq 1" /> のとき、部分積分（Theorem 11.3-1）より</p>
+                        <BlockMath math="I(m, n) = \left[\frac{x^{m+1}}{m + 1}(1 - x)^n\right]_0^1 + \frac{n}{m + 1}\int_0^1 x^{m+1}(1 - x)^{n-1}\,dx = \frac{n}{m + 1}I(m + 1, n - 1)" />
+                        <p className="mt-2">である。境界項は <InlineMath math="x = 0, 1" /> でともに <InlineMath math="0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 0" /> のとき <InlineMath math="I(m, 0) = \frac{1}{m + 1} = \frac{m!\,0!}{(m + 1)!}" /> である。<InlineMath math="n - 1" /> で（すべての <InlineMath math="m" /> について）成り立つとすると</p>
+                        <BlockMath math="I(m, n) = \frac{n}{m + 1} \cdot \frac{(m + 1)!\,(n - 1)!}{(m + n + 1)!} = \frac{m!\,n!}{(m + n + 1)!}" />
+                        <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={9}>
-                    <p>
-                        部分積分公式の厳密な証明を、積の微分法則と積分の線形性、微積分学の第2基本定理を用いて再現せよ。
-                    </p>
+                    <p><InlineMath math="W_n = \int_0^{\pi/2}\sin^n x\,dx" /> とする。<InlineMath math="\lim_{n \to \infty}\frac{W_{2n}}{W_{2n+1}} = 1" /> を示せ。ただし、漸化式 <InlineMath math="W_n = \frac{n - 1}{n}W_{n-2}" />（<InlineMath math="n \geq 2" />）を用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proof ( Theorem 11.3-1 ) のロジックを構成する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li>積の微分法則を記す：
-                                <BlockMath math="\frac{d}{dx}\{ f(x)g(x) \} = f'(x)g(x) + f(x)g'(x)" />
-                            </li>
-                            <li>両辺を閉区間 <InlineMath math="[a, b]" /> 上で定積分する。</li>
-                            <li>左辺に対して積分の基本定理を、右辺に対して積分の線形性を適用する：
-                                <BlockMath math="\left[ f(x)g(x) \right]_a^b = \int_a^b f'(x)g(x) dx + \int_a^b f(x)g'(x) dx" />
-                            </li>
-                            <li>第1項を右辺に移項して整理することにより、
-                                <BlockMath math="\int_a^b f(x)g'(x) dx = [f(x)g(x)]_a^b - \int_a^b f'(x)g(x) dx" />
-                                が示される。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="0 \leq x \leq \frac{\pi}{2}" /> で <InlineMath math="0 \leq \sin x \leq 1" /> なので <InlineMath math="\sin^{k+1}x \leq \sin^kx" /> であり、積分の単調性（Proposition 9.3-2）より <InlineMath math="W_{k+1} \leq W_k" /> である。また <InlineMath math="W_k > 0" /> である（被積分関数は連続で非負、かつ恒等的に <InlineMath math="0" /> でない。問題 9.9）。よって</p>
+                        <BlockMath math="W_{2n+1} \leq W_{2n} \leq W_{2n-1}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">漸化式（Proposition 11.3-1）より <InlineMath math="W_{2n+1} = \frac{2n}{2n + 1}W_{2n-1}" /> なので、上の不等式を <InlineMath math="W_{2n+1}" /> で割ると</p>
+                        <BlockMath math="1 \leq \frac{W_{2n}}{W_{2n+1}} \leq \frac{W_{2n-1}}{W_{2n+1}} = \frac{2n + 1}{2n}" />
+                        <p className="mt-2">である。右辺は <InlineMath math="1" /> に収束するので、はさみうちにより極限は <InlineMath math="1" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="11" number={10}>
-                    <p>
-                        広義積分（無限区間）における極限と積分の交換においては、一様収束性だけでなく、全体を抑え込む「優関数（フタ）」の存在（ Example 11.1-1 の考察 ）が必要な理由を説明せよ。
-                    </p>
+                    <p><InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の <InlineMath math="C^1" /> 級関数とする。次を示せ。</p>
+                    <BlockMath math="\lim_{\lambda \to \infty}\int_a^b f(x)\sin(\lambda x)\,dx = 0" />
                     <ExerciseSolution>
-                        <p>
-                            Example 11.1-1 （動く三角形）の反例が示唆する内容を述べる。
-                        </p>
-                        <ul className="list-disc list-inside space-y-4 text-slate-700 dark:text-slate-300">
-                            <li>
-                                <b>有限区間</b>の場合、一様収束は「関数の帯（誤差）」を全域で同時に縮小できるため、誤差の積計（積分）も必ずゼロに収束する。
-                            </li>
-                            <li>
-                                <b>無限区間</b>の場合、波のしっぽの部分が極めて長く（あるいは無限に）続くため、局所的な誤差が小さくとも、それを無限の区間長で積み上げると、面積の総和が有限値に収束しなくなったり、予期せぬ値に化けたりする可能性がある。
-                            </li>
-                            <li>
-                                したがって、全域を上から抑え込む可積分な <b>優関数 <InlineMath math="g(x)" /></b> （フタ）が存在して、それを超えないように制御されていなければ、極限と積分の順序交換の安全性が確保されない。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="\lambda > 0" /> について、部分積分（Theorem 11.3-1）を <InlineMath math="g(x) = -\frac{\cos(\lambda x)}{\lambda}" /> として適用すると</p>
+                        <BlockMath math="\int_a^b f(x)\sin(\lambda x)\,dx = \left[-\frac{f(x)\cos(\lambda x)}{\lambda}\right]_a^b + \frac{1}{\lambda}\int_a^b f'(x)\cos(\lambda x)\,dx" />
+                        <p className="mt-2">である。<InlineMath math="f'" /> は連続なので可積分であり、絶対値不等式（Proposition 9.3-4）と単調性より</p>
+                        <BlockMath math="\left|\int_a^b f(x)\sin(\lambda x)\,dx\right| \leq \frac{1}{\lambda}\left(|f(a)| + |f(b)| + \int_a^b |f'(x)|\,dx\right)" />
+                        <p className="mt-2">である。括弧内は <InlineMath math="\lambda" /> によらない定数なので、右辺は <InlineMath math="\lambda \to \infty" /> で <InlineMath math="0" /> に収束する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -1,4 +1,4 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,8 +6,7 @@ export default function DivisibilityBasics() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                「整数論」は、私たちの最も身近にある「整数」の性質を研究する数学の分野です。
-                その出発点となるのは、ある整数が別の整数で「割り切れる」という関係、すなわち<strong>整除性</strong>です。
+                整数論は、整数の性質を調べる数学の分野です。その出発点は「割り切れる」という関係です。本節では整除を定義し、以後のすべての議論で使う推移性と線形性、そして整除と大小関係のつながりを確かめます。証明はどれも短いものですが、Chapter 2 以降でくり返し引用する基本的な道具になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,114 +14,154 @@ export default function DivisibilityBasics() {
             <h2 className="text-2xl font-bold mt-8 mb-6">整除の定義</h2>
 
             <p>
-                「割り切れる」という概念を、あまりの出ない掛け算の形で厳密に定義します。
+                小学校以来、「12 は 3 で割り切れる」といった言い方をしてきました。これを、割り算を使わずに掛け算だけで表すのが整数論の流儀です。割り算を避けると、負の数や <InlineMath math="0" /> も同じ形で扱えます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (整除)">
-                <p>
-                    2つの整数 <InlineMath math="a, b" /> について、ある整数 <InlineMath math="k" /> が存在して
-                    <BlockMath math="b = ka" />
-                    が成り立つとき、<InlineMath math="a" /> は <InlineMath math="b" /> を<strong>割り切る</strong>といい、
-                    <InlineMath math="a \mid b" /> と書く。
-                    このとき、 <InlineMath math="a" /> を <InlineMath math="b" /> の<strong>約数 (divisor)</strong>、
-                    <InlineMath math="b" /> を <InlineMath math="a" /> の<strong>倍数 (multiple)</strong> と呼ぶ。
-                </p>
+                <p>整数 <InlineMath math="a, b" /> について、<InlineMath math="b = ka" /> となる整数 <InlineMath math="k" /> が存在するとき、<InlineMath math="a" /> は <InlineMath math="b" /> を<b>割り切る（divide）</b>といい、</p>
+                <BlockMath math="a \mid b" />
+                <p className="mt-2">と書く。このとき <InlineMath math="a" /> を <InlineMath math="b" /> の<b>約数（divisor）</b>または<b>因数</b>といい、<InlineMath math="b" /> を <InlineMath math="a" /> の<b>倍数（multiple）</b>という。<InlineMath math="a" /> が <InlineMath math="b" /> を割り切らないことを <InlineMath math="a \nmid b" /> と書く。</p>
+
             </ContentBox>
 
-            <ContentBox type="remark" title="0 と 1 の性質">
-                <ul className="list-disc list-inside space-y-1">
-                    <li>0 は、0 以外のすべての整数の倍数である（ <InlineMath math="a \neq 0" /> のとき、 <InlineMath math="0 = 0 \cdot a" /> より <InlineMath math="a \mid 0" />）。</li>
-                    <li>1 は、すべての整数の約数である（すべての <InlineMath math="b" /> に対して、 <InlineMath math="b = b \cdot 1" /> より <InlineMath math="1 \mid b" />）。</li>
-                </ul>
+            <ContentBox type="example" title="Example 1.1-1 (整除の判定)">
+                <p>(1) <InlineMath math="12 = 4 \cdot 3" /> なので <InlineMath math="3 \mid 12" /> である。<InlineMath math="12 = (-3) \cdot (-4)" /> なので <InlineMath math="-4 \mid 12" /> でもある。</p>
+                <p className="mt-2">(2) <InlineMath math="12 = 5k" /> となる整数 <InlineMath math="k" /> は存在しないので <InlineMath math="5 \nmid 12" /> である。</p>
+                <p className="mt-2">(3) 任意の整数 <InlineMath math="a" /> について <InlineMath math="0 = 0 \cdot a" /> なので <InlineMath math="a \mid 0" /> である。</p>
+                <p className="mt-2">(4) <InlineMath math="0 \mid b" /> とすると <InlineMath math="b = k \cdot 0 = 0" /> である。したがって <InlineMath math="0" /> が割り切るのは <InlineMath math="0" /> だけである。</p>
+
             </ContentBox>
+
+            <p>
+                定義の記号 <InlineMath math="a \mid b" /> は「<InlineMath math="a" /> が <InlineMath math="b" /> を割る」という関係を表す記号で、分数 <InlineMath math="a/b" /> や割り算の結果を表すものではありません。<InlineMath math="a \mid b" /> は真か偽かのどちらかをとる主張であり、数ではないことに注意してください。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">整除の基本性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">推移性と線形性</h2>
 
             <p>
-                整除関係が持つ基本的な構造を確認しましょう。これらは以降の議論で暗黙のうちに使用される重要な道具です。
+                整除の関係を組み合わせて使うための、二つの基本性質を示します。一つ目は、約数の約数はまた約数であるという性質です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.1-1 (整除の推移性)">
-                <p>
-                    <InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid c" /> ならば、 <InlineMath math="a \mid c" /> である。
-                </p>
+                <p>整数 <InlineMath math="a, b, c" /> について、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid c" /> ならば <InlineMath math="a \mid c" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    仮定より、 <InlineMath math="b = k_1 a" /> および <InlineMath math="c = k_2 b" /> を満たす整数 <InlineMath math="k_1, k_2" /> が存在する。
-                    これらを組み合わせると、
-                    <BlockMath math="c = k_2 (k_1 a) = (k_2 k_1) a" />
-                    となる。 <InlineMath math="k_2 k_1" /> は整数であるから、定義より <InlineMath math="a \mid c" /> である。
-                </p>
+                <p><InlineMath math="a \mid b" /> より <InlineMath math="b = ka" /> となる整数 <InlineMath math="k" /> があり、<InlineMath math="b \mid c" /> より <InlineMath math="c = lb" /> となる整数 <InlineMath math="l" /> がある。代入すると</p>
+                <BlockMath math="c = lb = l(ka) = (lk)a" />
+                <p className="mt-2">であり、<InlineMath math="lk" /> は整数なので <InlineMath math="a \mid c" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                推移性を数値で確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-2 (推移性の確認)">
+                <p><InlineMath math="24 = 4 \cdot 6" /> より <InlineMath math="6 \mid 24" />、<InlineMath math="120 = 5 \cdot 24" /> より <InlineMath math="24 \mid 120" /> である。Proposition 1.1-1 より <InlineMath math="6 \mid 120" /> であり、実際 <InlineMath math="120 = 20 \cdot 6" /> で、<InlineMath math="20 = 5 \cdot 4" /> は証明中の <InlineMath math="lk" /> にあたる。</p>
+
+            </ContentBox>
+
+            <p>
+                二つ目の性質は、共通の約数をもつ数どうしを足したり引いたりしても、その約数で割り切れるというものです。最大公約数やユークリッドの互除法の議論では、この性質を何度も使います。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 1.1-2 (整除の線形性)">
-                <p>
-                    <InlineMath math="a \mid b" /> かつ <InlineMath math="a \mid c" /> ならば、任意の整数 <InlineMath math="m, n" /> に対して
-                    <BlockMath math="a \mid (mb + nc)" />
-                    が成り立つ。
-                </p>
+                <p>整数 <InlineMath math="a, b, c" /> について、<InlineMath math="a \mid b" /> かつ <InlineMath math="a \mid c" /> ならば、任意の整数 <InlineMath math="m, n" /> に対して</p>
+                <BlockMath math="a \mid (mb + nc)" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    仮定より、 <InlineMath math="b = k_1 a, \ c = k_2 a" /> となる整数 <InlineMath math="k_1, k_2" /> が存在する。
-                    これを用いて式を整理すると、
-                    <BlockMath math="mb + nc = m(k_1 a) + n(k_2 a) = (mk_1 + nk_2) a" />
-                    となる。 <InlineMath math="mk_1 + nk_2" /> は整数であるから、 <InlineMath math="a \mid (mb + nc)" /> である。
-                </p>
+                <p><InlineMath math="b = ka" />、<InlineMath math="c = la" /> となる整数 <InlineMath math="k, l" /> がある。すると</p>
+                <BlockMath math="mb + nc = mka + nla = (mk + nl)a" />
+                <p className="mt-2">であり、<InlineMath math="mk + nl" /> は整数なので <InlineMath math="a \mid (mb + nc)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.1-1 (性質の確認)">
-                <p>
-                    ・ <InlineMath math="6 \mid 18" /> かつ <InlineMath math="18 \mid 54" /> なので、 <InlineMath math="6 \mid 54" /> である（推移性）。
-                    <br />・ <InlineMath math="4 \mid 12" /> かつ <InlineMath math="4 \mid 20" /> なので、 <InlineMath math="4 \mid (2 \cdot 12 + 3 \cdot 20) = 4 \mid 84" /> である（線形性）。
-                </p>
+            <p>
+                <InlineMath math="m = 1" />、<InlineMath math="n = \pm 1" /> とすると、<InlineMath math="a" /> は和 <InlineMath math="b + c" /> と差 <InlineMath math="b - c" /> をともに割り切ることがわかります。次の例の (2) のように、この性質から公約数についての情報を引き出せます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-3 (線形性の応用)">
+                <p>(1) <InlineMath math="18 = 3 \cdot 6" />、<InlineMath math="42 = 7 \cdot 6" /> より <InlineMath math="6 \mid 18" />、<InlineMath math="6 \mid 42" /> である。Proposition 1.1-2 で <InlineMath math="m = 3" />、<InlineMath math="n = -1" /> とすると <InlineMath math="6 \mid (3 \cdot 18 - 42) = 12" /> であり、実際 <InlineMath math="12 = 2 \cdot 6" /> である。</p>
+                <p className="mt-2">(2) 整数 <InlineMath math="d" /> が <InlineMath math="n" /> と <InlineMath math="n + 1" /> をともに割り切るとする。Proposition 1.1-2 を <InlineMath math="b = n + 1" />、<InlineMath math="c = n" /> と係数 <InlineMath math="1, -1" /> に使うと</p>
+                <BlockMath math="d \mid \bigl((n + 1) - n\bigr) = 1" />
+                <p className="mt-2">となる。<InlineMath math="1" /> の約数は <InlineMath math="\pm 1" /> だけなので、連続する二つの整数の公約数は <InlineMath math="\pm 1" /> に限られる。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">整除と大小関係</h2>
 
-            <ContentBox type="proposition" title="Proposition 1.1-3 (反対称性と一致)">
-                <p>
-                    正整数 <InlineMath math="a, b" /> について、 <InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば、 <InlineMath math="a = b" /> である。
-                </p>
+            <p>
+                割り切る数は、割り切られる数より絶対値が大きくなれません。この当たり前に見える事実は、約数が有限個しかないことや、最大公約数が存在することを保証します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.1-3 (約数の大きさ)">
+                <p>整数 <InlineMath math="a, b" /> について、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \neq 0" /> ならば <InlineMath math="|a| \leq |b|" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="b = k_1 a" /> かつ <InlineMath math="a = k_2 b" /> となる整数 <InlineMath math="k_1, k_2" /> が存在する。
-                    <InlineMath math="a, b" /> は正なので <InlineMath math="k_1, k_2" /> も正、すなわち <InlineMath math="k_1, k_2 \ge 1" /> である。
-                    代入すると <InlineMath math="b = k_1 (k_2 b) = (k_1 k_2) b" /> となり、 <InlineMath math="b \neq 0" /> より <InlineMath math="k_1 k_2 = 1" />。
-                    正整数どうしの積が 1 になるのは <InlineMath math="k_1 = k_2 = 1" /> の場合に限られるため、 <InlineMath math="a = b" />。
-                </p>
+                <p><InlineMath math="b = ka" /> となる整数 <InlineMath math="k" /> がある。<InlineMath math="b \neq 0" /> なので <InlineMath math="k \neq 0" /> であり、<InlineMath math="k" /> は整数だから <InlineMath math="|k| \geq 1" /> である。したがって</p>
+                <BlockMath math="|b| = |k||a| \geq |a|" />
+                <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="負の整数を含む場合">
-                <p>
-                    整数全体で考える場合、 <InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="b = \pm a" /> となる。
-                    整数論ではしばしば正の整数に対象を絞る、あるいは「符号の違い」を同一視して議論を進めることがある。
-                </p>
+            <p>
+                この命題を両方向に使うと、互いに割り切り合う二つの整数は符号を除いて等しいことがわかります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.1-4 (互いに割り切り合う整数)">
+                <p>整数 <InlineMath math="a, b" /> について、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="b = \pm a" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a = 0" /> のとき、<InlineMath math="a \mid b" /> より <InlineMath math="b = k \cdot 0 = 0" /> なので <InlineMath math="b = a" /> である。</p>
+                <p className="mt-2"><InlineMath math="a \neq 0" /> のとき、<InlineMath math="b \mid a" /> より <InlineMath math="a = lb" /> と書け、<InlineMath math="a \neq 0" /> なので <InlineMath math="b \neq 0" /> である。Proposition 1.1-3 を <InlineMath math="a \mid b" /> と <InlineMath math="b \mid a" /> に使うと <InlineMath math="|a| \leq |b|" /> かつ <InlineMath math="|b| \leq |a|" /> なので <InlineMath math="|a| = |b|" />、すなわち <InlineMath math="b = \pm a" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                Proposition 1.1-3 の仮定 <InlineMath math="b \neq 0" /> が必要であることも、例で確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-4 (約数の列挙と仮定の必要性)">
+                <p>(1) <InlineMath math="12" /> の正の約数 <InlineMath math="a" /> は、Proposition 1.1-3 より <InlineMath math="1 \leq a \leq 12" /> をみたす。この範囲を調べると、正の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> の <InlineMath math="6" /> 個である。負の約数はその符号を変えたものなので、約数は全部で <InlineMath math="12" /> 個ある。</p>
+                <p className="mt-2">(2) <InlineMath math="b = 0" /> を許すと結論は成り立たない。<InlineMath math="5 \mid 0" /> であるが <InlineMath math="|5| > |0|" /> である。実際 <InlineMath math="0" /> はすべての整数を約数にもつ。</p>
+
+            </ContentBox>
+
+            <p>
+                ここまでで、整除の関係について必要な基本性質がそろいました。最後に、整除を「順序」の観点から眺めておきます。
+            </p>
+
+            <ContentBox type="remark" title="整除関係は順序に近い">
+                <p>正の整数だけを考えると、整除関係 <InlineMath math="a \mid b" /> は、反射律（<InlineMath math="a \mid a" />）、推移律（Proposition 1.1-1）、反対称律（<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="a = b" />、Proposition 1.1-4）をみたします。このような関係を半順序といい、2-4 素朴集合論で学ぶ順序集合の典型例です。ただし大小関係 <InlineMath math="\leq" /> と違い、<InlineMath math="2" /> と <InlineMath math="3" /> のようにどちらもどちらを割り切らない組があります。負の数まで含めると反対称律は「符号を除いて」しか成り立たない点にも注意してください。</p>
+
             </ContentBox>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>定義</strong>： 割り切れるとは「整数の積で表現できる」こと。</li>
-                    <li><strong>線形性</strong>： 約数は、元の数のどんな整数倍の和（一次結合）も割り切る強力な性質。</li>
-                    <li><strong>順序構造</strong>： 整除関係は、正の整数の集合上に一種の順序（半順序）を定めている。</li>
+                    <li><InlineMath math="b = ka" /> となる整数 <InlineMath math="k" /> があるとき <InlineMath math="a \mid b" /> と書き、<InlineMath math="a" /> を <InlineMath math="b" /> の約数、<InlineMath math="b" /> を <InlineMath math="a" /> の倍数という。</li>
+                    <li>整除は推移性（Proposition 1.1-1）と線形性（Proposition 1.1-2）をもつ。</li>
+                    <li><InlineMath math="a \mid b" />、<InlineMath math="b \neq 0" /> ならば <InlineMath math="|a| \leq |b|" /> であり、互いに割り切り合う整数は符号を除いて等しい（Proposition 1.1-3、Proposition 1.1-4）。</li>
                 </ul>
             </ContentBox>
         </section>

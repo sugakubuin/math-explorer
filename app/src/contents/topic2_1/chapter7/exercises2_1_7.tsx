@@ -8,51 +8,28 @@ export default function Exercises2_1_Chapter7() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>
-                        正方行列 <InlineMath math="A" /> と固有値 <InlineMath math="\lambda" /> に対して、広義固有空間（一般化固有空間）<InlineMath math="\widetilde{W}(\lambda)" /> はどのように定義されるか。Definition 7.1-1 を参考に簡潔に説明せよ。
-                    </p>
+                    <p>ジョルダン細胞とジョルダン標準形の定義を述べ、ジョルダン標準形の存在定理を述べよ。また、固有値 <InlineMath math="2" /> の 3 次ジョルダン細胞 <InlineMath math="J_3(2)" /> を書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="(A - \lambda I)" /> を複数回掛けることで零ベクトルになるようなベクトルの集合（<InlineMath math="\ker((A - \lambda I)^k)" /> の極限）として定義される。
-                        </p>
+                        <p>対角成分がすべて <InlineMath math="\lambda" />、そのすぐ上の成分がすべて <InlineMath math="1" />、他の成分が <InlineMath math="0" /> である <InlineMath math="k" /> 次正方行列をジョルダン細胞 <InlineMath math="J_k(\lambda)" /> という（Definition 7.2-1）。ジョルダン細胞を対角線上に並べたブロック対角行列をジョルダン標準形という（Definition 7.2-2）。複素正方行列 <InlineMath math="A" /> には、<InlineMath math="P^{-1}AP" /> がジョルダン標準形となる正則行列 <InlineMath math="P" /> が存在し、標準形は細胞の並べ方を除いて一意である（Theorem 7.2-1）。</p>
+                        <BlockMath math="J_3(2) = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p>
-                        Theorem 7.1-1 によれば、広義固有空間 <InlineMath math="\widetilde{W}(\lambda)" /> の次元は、行列の特性方程式におけるどの値と必ず一致するか。
-                    </p>
+                    <p>最小多項式の定義を述べ、ケーリー・ハミルトンの定理を述べよ。また、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}" /> について <InlineMath math="\Phi_A(A) = O" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            その固有値 <InlineMath math="\lambda" /> の<strong>代数的重複度</strong>（特性多項式における重解の個数）。
-                        </p>
+                        <p><InlineMath math="m(A) = O" /> をみたす多項式のうち、次数が最小で最高次係数が <InlineMath math="1" /> のものを最小多項式 <InlineMath math="\mu_A(t)" /> という（Definition 7.3-1）。ケーリー・ハミルトンの定理は、任意の正方行列 <InlineMath math="A" /> について <InlineMath math="\Phi_A(A) = O" /> が成り立つという主張である（Theorem 7.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="\Phi_A(t) = t^2 - 5t - 2" /> である。<InlineMath math="A^2 = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix}" /> なので</p>
+                        <BlockMath math="A^2 - 5A - 2I = \begin{pmatrix} 7 - 5 - 2 & 10 - 10 \\ 15 - 15 & 22 - 20 - 2 \end{pmatrix} = O" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>
-                        サイズ <InlineMath math="3 \times 3" /> で、固有値が <InlineMath math="\lambda = 4" /> であるジョルダン細胞 <InlineMath math="J(4, 3)" /> の行列の成分をすべて書き下せ。
-                    </p>
+                    <p>広義固有空間の定義を述べ、その次元について成り立つ定理を述べよ。また、<InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> の固有値 <InlineMath math="2" /> に対する固有空間と広義固有空間を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            対角成分に固有値が並び、その一つ上の副対角成分に <InlineMath math="1" /> が並ぶ。それ以外はすべて <InlineMath math="0" /> である。
-                        </p>
-                        <BlockMath math="
-                            J(4, 3) = \begin{pmatrix} 4 & 1 & 0 \\ 0 & 4 & 1 \\ 0 & 0 & 4 \end{pmatrix}
-                        " />
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
-                <ExerciseProblem chapterId="7" number={4}>
-                    <p>
-                        ケーリー・ハミルトンの定理（Theorem 7.3-1）とはどのような定理か。行列 <InlineMath math="A" /> とその特性多項式 <InlineMath math="\Phi_A(t)" /> を用いて式で表せ。
-                    </p>
-                    <ExerciseSolution>
-                        <p>
-                            行列 <InlineMath math="A" /> 自身がその特性多項式の零点になるという定理である。
-                        </p>
-                        <BlockMath math="\Phi_A(A) = O" />
-                        <p>（<InlineMath math="O" /> は零行列）</p>
+                        <p>固有値 <InlineMath math="\lambda" /> に対し、<InlineMath math="\mathrm{Ker}(A - \lambda I)^k" /> を <InlineMath math="k = 1, 2, \ldots" /> と増やしていったときの和集合（増大列が止まったところ）を広義固有空間 <InlineMath math="\widetilde{W}(\lambda)" /> という（Definition 7.1-1）。その次元は <InlineMath math="\lambda" /> の代数的重複度に等しく、全空間は広義固有空間の直和に分解される（Theorem 7.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="A - 2I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> の核は <InlineMath math="\mathrm{Span}\{\boldsymbol{e}_1\}" /> で、これが固有空間である。<InlineMath math="(A - 2I)^2 = O" /> なので、広義固有空間は <InlineMath math="\mathbb{C}^2" /> 全体であり、次元 <InlineMath math="2" /> は代数的重複度に一致する（Example 7.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -60,79 +37,48 @@ export default function Exercises2_1_Chapter7() {
 
             <ExerciseCategory type="basic">
 
-                <ExerciseProblem chapterId="7" number={5}>
-                    <p>
-                        ある <InlineMath math="5 \times 5" /> 行列 <InlineMath math="A" /> の特性多項式が <InlineMath math="\Phi_A(t) = (t - 2)^5" /> であり、固有値 <InlineMath math="\lambda = 2" /> の幾何的重複度（固有空間の次元）が 2 であった。<br />
-                        このとき、この行列のジョルダン標準形には、いくつのジョルダン細胞が含まれているか。
-                    </p>
+                <ExerciseProblem chapterId="7" number={4}>
+                    <p><InlineMath math="A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}" /> のジョルダン標準形 <InlineMath math="J" /> と、<InlineMath math="P^{-1}AP = J" /> となる正則行列 <InlineMath math="P" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ジョルダン標準形におけるジョルダン細胞の「個数」は、その固有値の幾何的重複度（線形独立な固有ベクトルの数）に等しい。
-                        </p>
-                        <p className="mt-2">
-                            <strong>答．</strong> 2 個
-                        </p>
+                        <p><InlineMath math="\Phi_A(t) = (t - 3)(t - 1) + 1 = (t - 2)^2" /> なので、固有値は <InlineMath math="2" /> だけである。<InlineMath math="A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} \neq O" /> の階数は <InlineMath math="1" /> なので、幾何的重複度は <InlineMath math="1" /> であり、<InlineMath math="J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="(A - 2I)\boldsymbol{p}_2 \neq \boldsymbol{0}" /> となる <InlineMath math="\boldsymbol{p}_2 = (1, 0)^T" /> をとり、<InlineMath math="\boldsymbol{p}_1 = (A - 2I)\boldsymbol{p}_2 = (1, -1)^T" /> とおく（Definition 7.4-1、Example 7.4-2）。<InlineMath math="P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}" /> とすると</p>
+                        <BlockMath math="A\boldsymbol{p}_1 = (2, -2)^T = 2\boldsymbol{p}_1, \qquad A\boldsymbol{p}_2 = (3, -1)^T = \boldsymbol{p}_1 + 2\boldsymbol{p}_2" />
+                        <p className="mt-2">であり、<InlineMath math="AP = PJ" />、すなわち <InlineMath math="P^{-1}AP = J" /> が成り立つ。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="7" number={5}>
+                    <p>次の行列の最小多項式を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="B = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" /></p>
+                    <ExerciseSolution>
+                        <p>どちらも特性多項式は <InlineMath math="(t - 2)^2(t - 3)" /> である。最小多項式はこれを割り切り（Theorem 7.3-1、Proposition 7.3-1）、各固有値を根にもつので、<InlineMath math="(t - 2)(t - 3)" /> か <InlineMath math="(t - 2)^2(t - 3)" /> である。</p>
+                        <p className="mt-4">(1) <InlineMath math="(A - 2I)(A - 3I) = \mathrm{diag}(0, 0, 1)\,\mathrm{diag}(-1, -1, 0) = O" /> なので、<InlineMath math="\mu_A(t) = (t - 2)(t - 3)" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="(B - 2I)(B - 3I) = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \neq O" /> なので、<InlineMath math="\mu_B(t) = (t - 2)^2(t - 3)" /> である。これは <InlineMath math="B" /> が固有値 <InlineMath math="2" /> のサイズ <InlineMath math="2" /> の細胞をもつことと合っている（Proposition 7.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p>
-                        前問（問題5）の行列 <InlineMath math="A" /> について、さらに最小多項式が <InlineMath math="\mu_A(t) = (t - 2)^3" /> であることがわかった。<br />
-                        この行列のジョルダン標準形 <InlineMath math="J" /> を推測し、ブロック行列の形で書き下せ（対角成分の並び順は問わない）。
-                    </p>
+                    <p>4 次正方行列 <InlineMath math="A" /> の特性多項式が <InlineMath math="(t - 1)^4" />、最小多項式が <InlineMath math="(t - 1)^2" /> であるとする。次のそれぞれの場合に、<InlineMath math="A" /> のジョルダン標準形を細胞のサイズで答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\dim \mathrm{Ker}(A - I) = 3" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\dim \mathrm{Ker}(A - I) = 2" /></p>
                     <ExerciseSolution>
-                        <p>
-                            与えられた情報から以下のことが分かる。
-                        </p>
-                        <ul className="list-disc pl-5 mt-1 space-y-1">
-                            <li>代数的重複度が 5：ジョルダン細胞のサイズの合計は 5</li>
-                            <li>幾何的重複度が 2：ジョルダン細胞の個数は 2 個</li>
-                            <li>最小多項式の次数が 3：最も大きいジョルダン細胞のサイズは 3</li>
-                        </ul>
-                        <p>
-                            「サイズ 3」の細胞が1つあり、残り1つの細胞で合計サイズを 5 にするためには、もう一つの細胞のサイズは <InlineMath math="5 - 3 = 2" /> でなければならない。<br />
-                            したがって、ジョルダン細胞の構成は「3次細胞と2次細胞」である。
-                        </p>
-                        <BlockMath math="
-                            J = \begin{pmatrix} 2 & 1 & 0 & 0 & 0 \\ 0 & 2 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 & 0 \\ 0 & 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 0 & 2 \end{pmatrix}
-                        " />
+                        <p>細胞の個数は固有空間の次元（幾何的重複度）に等しく、最大の細胞のサイズは最小多項式の指数 <InlineMath math="2" /> に等しい（Proposition 7.3-2、§7.3 備考）。サイズの合計は <InlineMath math="4" /> である。</p>
+                        <p className="mt-4">(1) 細胞は 3 個で、最大サイズは <InlineMath math="2" /> なので、サイズは <InlineMath math="2, 1, 1" /> である。</p>
+                        <p className="mt-4">(2) 細胞は 2 個で、最大サイズは <InlineMath math="2" /> なので、サイズは <InlineMath math="2, 2" /> である。</p>
+                        <p className="mt-4">(1) と (2) は特性多項式も最小多項式も同じだが、標準形は異なる（Example 7.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p>
-                        行列 <InlineMath math="A = \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix}" /> の特性多項式を求め、この行列が対角化不可能であることを示せ。<br />
-                        さらに、この行列のジョルダン標準形 <InlineMath math="J" /> を求めよ。（変換行列 <InlineMath math="P" /> を求める必要はない）
-                    </p>
+                    <p>ジョルダン細胞 <InlineMath math="J = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}" /> について <InlineMath math="J^n = \begin{pmatrix} \lambda^n & n\lambda^{n-1} \\ 0 & \lambda^n \end{pmatrix}" /> であることを確かめよ。さらに、問題 7.4 の <InlineMath math="A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}" /> について <InlineMath math="A^n" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><strong>1. 特性多項式と代数的重複度</strong></p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det(A - \lambda I) &= \det \begin{pmatrix} 1 - \lambda & 1 \\ -1 & 3 - \lambda \end{pmatrix} \\
-                            &= (1 - \lambda)(3 - \lambda) - (1)(-1) \\
-                            &= \lambda^2 - 4\lambda + 3 + 1 \\
-                            &= \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2
-                            \end{aligned}
-                        " />
-                        <p>固有値は <InlineMath math="\lambda = 2" />（重解）であり、<strong>代数的重複度は 2</strong> である。</p>
-
-                        <p className="mt-4"><strong>2. 幾何的重複度と対角化の判定</strong></p>
-                        <BlockMath math="
-                            (A - 2I)\boldsymbol{x} = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            これより <InlineMath math="-x + y = 0 \implies x = y" />。<br />
-                            固有ベクトルは <InlineMath math="c \begin{pmatrix} 1 \\ 1 \end{pmatrix}" /> の1本のみであるため、<strong>幾何的重複度は 1</strong> である。<br />
-                            幾何的重複度 (1) <InlineMath math="<" /> 代数的重複度 (2) であるため、この行列は<strong>対角化不可能</strong>である。
-                        </p>
-
-                        <p className="mt-4"><strong>3. ジョルダン標準形</strong></p>
-                        <p>
-                            代数的重複度が2で、固有ベクトルが1本しか取れないため、サイズ2のジョルダン細胞が1つ形成される。
-                        </p>
-                        <BlockMath math="
-                            J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}
-                        " />
+                        <p><InlineMath math="J^n" /> の式を <InlineMath math="n" /> についての帰納法で確かめる。<InlineMath math="n = 1" /> では成り立つ。<InlineMath math="n" /> で成り立つとすると</p>
+                        <BlockMath math="J^{n+1} = \begin{pmatrix} \lambda^n & n\lambda^{n-1} \\ 0 & \lambda^n \end{pmatrix}\begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix} = \begin{pmatrix} \lambda^{n+1} & \lambda^n + n\lambda^n \\ 0 & \lambda^{n+1} \end{pmatrix}" />
+                        <p className="mt-2">であり、<InlineMath math="n + 1" /> でも成り立つ。</p>
+                        <p className="mt-2">問題 7.4 より <InlineMath math="A = PJP^{-1}" />、<InlineMath math="P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}" />、<InlineMath math="\lambda = 2" /> である。<InlineMath math="\det P = 1" /> より <InlineMath math="P^{-1} = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}" /> なので（Example 7.4-4）</p>
+                        <BlockMath math="A^n = PJ^nP^{-1} = \begin{pmatrix} 2^n + n2^{n-1} & n2^{n-1} \\ -n2^{n-1} & 2^n - n2^{n-1} \end{pmatrix}" />
+                        <p className="mt-2">である。<InlineMath math="n = 1" /> とすると <InlineMath math="A" /> に一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -141,63 +87,34 @@ export default function Exercises2_1_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>
-                        前問（問題7）の行列 <InlineMath math="A = \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix}" /> について、ジョルダン標準形への変換行列（ジョルダン基底） <InlineMath math="P" /> を求めよ。
-                    </p>
+                    <p>2 次正方行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> について、直接計算によってケーリー・ハミルトンの定理 <InlineMath math="\Phi_A(A) = O" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            固有値 <InlineMath math="\lambda = 2" /> の真の固有ベクトルは、前問より <InlineMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}" /> である。
-                        </p>
-                        <p>
-                            次に、ランク2の一般化固有ベクトル <InlineMath math="\boldsymbol{v}_2" /> を求めるため、方程式 <InlineMath math="(A - 2I)\boldsymbol{v}_2 = \boldsymbol{v}_1" /> を解く。
-                        </p>
-                        <BlockMath math="
-                            \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}
-                        " />
-                        <p>
-                            これより <InlineMath math="-x + y = 1 \implies y = x + 1" /> を得る。<br />
-                            <InlineMath math="x = 0" /> と選ぶと、<InlineMath math="y = 1" /> となるため、<InlineMath math="\boldsymbol{v}_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}" /> とする。
-                        </p>
-                        <p>
-                            これらを順番に並べて変換行列 <InlineMath math="P" /> を構成する。
-                        </p>
-                        <BlockMath math="
-                            P = (\boldsymbol{v}_1, \boldsymbol{v}_2) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}
-                        " />
-                        <p className="mt-2 text-sm text-slate-500">
-                            （確認： 
-                            <BlockMath math="\begin{aligned}
-                                P^{-1} A P &= \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \\
-                                &= \begin{pmatrix} 1 & 1 \\ -2 & 2 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \\
-                                &= \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = J
-                            \end{aligned}" />
-                            となり、正しくジョルダン標準形が得られる。）
-                        </p>
+                        <p><InlineMath math="\Phi_A(t) = \det(tI - A) = (t - a)(t - d) - bc = t^2 - (a + d)t + (ad - bc)" /> である。</p>
+                        <BlockMath math="A^2 = \begin{pmatrix} a^2 + bc & ab + bd \\ ca + dc & bc + d^2 \end{pmatrix}, \qquad (a + d)A = \begin{pmatrix} a^2 + ad & ab + bd \\ ac + dc & ad + d^2 \end{pmatrix}" />
+                        <p className="mt-2">なので</p>
+                        <BlockMath math="A^2 - (a + d)A = \begin{pmatrix} bc - ad & 0 \\ 0 & bc - ad \end{pmatrix} = -(ad - bc)I" />
+                        <p className="mt-2">である。よって <InlineMath math="\Phi_A(A) = A^2 - (a + d)A + (ad - bc)I = O" /> である（Theorem 7.3-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p>
-                        ある行列 <InlineMath math="A" /> の特性多項式が <InlineMath math="\Phi_A(t) = t^3" /> であり、最小多項式が <InlineMath math="\mu_A(t) = t^2" /> であるとする。<br />
-                        このとき、この行列 <InlineMath math="A" /> が<strong>べき零行列（ある自然数 <InlineMath math="k" /> に対して <InlineMath math="A^k = O" /> となる行列）</strong>であることを示せ。<br />
-                        また、<InlineMath math="A \neq O" /> かつ <InlineMath math="A^2 = O" /> となる理由を説明せよ。
-                    </p>
+                    <p>複素正方行列 <InlineMath math="A" /> が対角化可能であるための必要十分条件は、最小多項式 <InlineMath math="\mu_A(t)" /> が重根をもたないことであることを、ジョルダン標準形を用いて示せ。さらに、<InlineMath math="A^2 = A" /> をみたす行列は対角化可能であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ケーリー・ハミルトンの定理より、行列 <InlineMath math="A" /> は自身の特性多項式を満たすため、
-                        </p>
-                        <BlockMath math="\Phi_A(A) = A^3 = O" />
-                        <p>
-                            となる。したがって <InlineMath math="A" /> はべき零行列である。
-                        </p>
-                        <p className="mt-4">
-                            最小多項式 <InlineMath math="\mu_A(t) = t^2" /> の定義より、<InlineMath math="\mu_A(A) = A^2 = O" /> が成り立つ。<br />
-                            また、最小多項式は「<InlineMath math="A" /> を代入して零行列になる<strong>最も次数の低い</strong>多項式」である。もし <InlineMath math="A = O" /> であれば、最小多項式は1次の多項式 <InlineMath math="t" /> になるはずである。<br />
-                            しかし最小多項式は <InlineMath math="t^2" /> であるため、1次の多項式 <InlineMath math="t" /> では <InlineMath math="A" /> は零行列にならない。よって <InlineMath math="A \neq O" /> である。
-                        </p>
-                        <p className="mt-2 text-sm text-slate-500">
-                            （補足：この行列のジョルダン標準形は、サイズ2のジョルダン細胞とサイズ1のジョルダン細胞の組み合わせ <InlineMath math="\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}" /> になる。）
-                        </p>
+                        <p>Theorem 7.2-1 より、<InlineMath math="A" /> のジョルダン標準形 <InlineMath math="J = P^{-1}AP" /> がとれる。<InlineMath math="A" /> と相似な対角行列は、サイズ <InlineMath math="1" /> の細胞だけからなるジョルダン標準形であり、標準形の一意性から、<InlineMath math="A" /> が対角化可能であることは <InlineMath math="J" /> の細胞がすべてサイズ <InlineMath math="1" /> であることと同値である（§7.2 備考）。</p>
+                        <p className="mt-2">Proposition 7.3-2 より、<InlineMath math="\mu_A(t)" /> の因子 <InlineMath math="(t - \lambda)^m" /> の指数 <InlineMath math="m" /> は、固有値 <InlineMath math="\lambda" /> の最大の細胞のサイズに等しい。よって、すべての細胞がサイズ <InlineMath math="1" /> であることは、<InlineMath math="\mu_A(t)" /> のすべての指数が <InlineMath math="1" />、すなわち重根をもたないことと同値である。</p>
+                        <p className="mt-2"><InlineMath math="A^2 = A" /> のとき、<InlineMath math="m(t) = t(t - 1)" /> は <InlineMath math="m(A) = O" /> をみたすので、Proposition 7.3-1 より <InlineMath math="\mu_A(t)" /> は <InlineMath math="t(t - 1)" /> を割り切る。よって <InlineMath math="\mu_A(t)" /> は <InlineMath math="t" />、<InlineMath math="t - 1" />、<InlineMath math="t(t - 1)" /> のいずれかで、重根をもたない。前半より <InlineMath math="A" /> は対角化可能である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="7" number={10}>
+                    <p><InlineMath math="k" /> 次ジョルダン細胞 <InlineMath math="J = J_k(\lambda)" /> の最小多項式は <InlineMath math="(t - \lambda)^k" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="N = J - \lambda I" /> とおくと、<InlineMath math="N" /> は対角線のすぐ上だけが <InlineMath math="1" /> の行列で、標準基底について <InlineMath math="N\boldsymbol{e}_1 = \boldsymbol{0}" />、<InlineMath math="N\boldsymbol{e}_j = \boldsymbol{e}_{j-1}" />（<InlineMath math="2 \leq j \leq k" />）である。繰り返すと、<InlineMath math="N^m\boldsymbol{e}_j" /> は <InlineMath math="j > m" /> なら <InlineMath math="\boldsymbol{e}_{j-m}" />、<InlineMath math="j \leq m" /> なら <InlineMath math="\boldsymbol{0}" /> である。</p>
+                        <p className="mt-2">よって <InlineMath math="N^k\boldsymbol{e}_j = \boldsymbol{0}" />（すべての <InlineMath math="j" />）なので <InlineMath math="N^k = O" /> であり、<InlineMath math="N^{k-1}\boldsymbol{e}_k = \boldsymbol{e}_1 \neq \boldsymbol{0}" /> なので <InlineMath math="N^{k-1} \neq O" /> である。</p>
+                        <p className="mt-2"><InlineMath math="(t - \lambda)^k" /> に <InlineMath math="J" /> を代入すると <InlineMath math="N^k = O" /> なので、Proposition 7.3-1 より <InlineMath math="\mu_J(t)" /> は <InlineMath math="(t - \lambda)^k" /> を割り切り、<InlineMath math="\mu_J(t) = (t - \lambda)^m" />（<InlineMath math="1 \leq m \leq k" />）と書ける。<InlineMath math="m < k" /> なら <InlineMath math="\mu_J(J) = N^m" /> であり、<InlineMath math="N^{k-1} = N^{k-1-m}N^m = O" /> となって矛盾する。よって <InlineMath math="m = k" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

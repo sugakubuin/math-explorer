@@ -289,6 +289,10 @@ export default function MappingDefinitionsAndProperties() {
                 </p>
             </ContentBox>
 
+            <p>
+                写像は、文脈によって「関数」「変換」「作用素」などと呼ばれることもあります。呼び名の違いを、次の備考で整理しておきます。
+            </p>
+
             <ContentBox type="remark" title="写像・関数・変換・作用素という用語について">
                 <p>
                     「写像（Map）」「関数（Function）」「変換（Transformation）」「作用素（Operator）」はいずれも定義上ほぼ同じ概念だが、分野や文脈によって使い分けられることが多い。

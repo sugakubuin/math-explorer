@@ -8,47 +8,27 @@ export default function Exercises2_3_Chapter7() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>
-                        関数列 <InlineMath math="\{f_n(x)\}" /> が <InlineMath math="f(x)" /> に<strong>一様収束</strong>することの定義（ Definition 7.2-1 ）を述べよ。また、各点収束の定義との論理的な違い（量化子の順序）を説明せよ。
-                    </p>
+                    <p>関数列 <InlineMath math="\{f_n\}" /> が区間 <InlineMath math="I" /> 上で <InlineMath math="f" /> に各点収束することの定義を述べよ。また、<InlineMath math="[0, 1]" /> 上の <InlineMath math="f_n(x) = x^n" /> の各点極限を求め、連続性について何がわかるかを述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> に対して、ある自然数 <InlineMath math="N" /> が存在して、区間内の<strong>すべての点 <InlineMath math="x" /> に対して同時に</strong>
-                            <BlockMath math="n \geq N \implies |f_n(x) - f(x)| < \varepsilon" />
-                            が成り立つことである。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            論理的な違いは、収束の速さを決める <InlineMath math="N" /> の選び方にある。
-                            各点収束では <InlineMath math="N = N(\varepsilon, x)" /> のように点ごとに異なる番号を選んでよいが、一様収束では<strong>すべての点 <InlineMath math="x" /> に共通して通用する 大域的な番号 <InlineMath math="N = N(\varepsilon)" /></strong> を見つけなければならない点にある（§7.2 備考参照）。
-                        </p>
+                        <p>各 <InlineMath math="x \in I" /> について、数列 <InlineMath math="\{f_n(x)\}" /> が <InlineMath math="f(x)" /> に収束するとき、各点収束するという（Definition 7.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="0 \leq x < 1" /> ならば <InlineMath math="x^n \to 0" />、<InlineMath math="x = 1" /> ならば <InlineMath math="x^n = 1" /> である。よって極限関数は <InlineMath math="[0, 1)" /> で <InlineMath math="0" />、<InlineMath math="x = 1" /> で <InlineMath math="1" /> である。各 <InlineMath math="f_n" /> は連続だが、極限関数は <InlineMath math="x = 1" /> で連続でない。各点収束は連続性を保たない（Example 7.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p>
-                        <strong>連続性の保存定理</strong>（ Theorem 7.3-1 ）の主張を述べよ。また、各点収束のみではこの定理が成り立たない具体例を一つ挙げよ。
-                    </p>
+                    <p>関数列の一様収束の定義を述べ、上限を用いた言い換えを述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連続関数の列 <InlineMath math="\{f_n\}" /> が <InlineMath math="f" /> に一様収束するならば、極限関数 <InlineMath math="f" /> も連続である、という定理である。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            反例として、区間 <InlineMath math="[0, 1]" /> 上の関数列 <InlineMath math="f_n(x) = x^n" /> がある（ Example 7.1-1 ）。
-                            これは各項が連続関数だが、各点極限関数は <InlineMath math="x=1" /> で不連続（値が <InlineMath math="0" /> から <InlineMath math="1" /> ヘ跳躍する）となる。一様収束していないことが原因である。
-                        </p>
+                        <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \geq N" /> ならばすべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> となるとき、<InlineMath math="f_n" /> は <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するという（Definition 7.2-1）。</p>
+                        <p className="mt-2">これは <InlineMath math="\sup_{x \in I}|f_n(x) - f(x)| \to 0" />（<InlineMath math="n \to \infty" />）と同値である。一様収束すれば各点収束するが、逆は成り立たない（Proposition 7.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>
-                        一様収束と積分の順序交換（ Theorem 7.3-2 ）の等式を記せ。
-                    </p>
+                    <p>一様収束によって保たれる性質を 2 つ述べよ。また、ディニの定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f_n \to f" /> （一様）ならば、
-                            <BlockMath math="\lim_{n \to \infty} \int_a^b f_n(x) dx = \int_a^b \left( \lim_{n \to \infty} f_n(x) \right) dx = \int_a^b f(x) dx" />
-                            が成り立つ。
-                        </p>
+                        <p>連続関数の列が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="f" /> も連続である（Theorem 7.3-1）。</p>
+                        <p className="mt-2">閉区間 <InlineMath math="[a, b]" /> 上の連続関数の列が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="\int_a^b f_n(x)\,dx \to \int_a^b f(x)\,dx" /> である（Theorem 7.3-2）。</p>
+                        <p className="mt-2">ディニの定理：<InlineMath math="[a, b]" /> 上の連続関数の列が連続関数 <InlineMath math="f" /> に各点収束し、各 <InlineMath math="x" /> で <InlineMath math="\{f_n(x)\}" /> が単調ならば、収束は一様である（Theorem 7.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -57,65 +37,41 @@ export default function Exercises2_3_Chapter7() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p>
-                        有界区間 <InlineMath math="[0, 1]" /> 上の関数列 <InlineMath math="f_n(x) = \frac{x}{n}" /> が <InlineMath math="0" /> に一様収束することを証明せよ。
-                    </p>
+                    <p><InlineMath math="f_n(x) = \frac{x}{n}" /> とする。</p>
+                    <p className="mt-2">(1) <InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に一様収束することを示せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="f_n" /> は <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="\varepsilon > 0" /> をとる。アルキメデスの性質より、<InlineMath math="1/N < \varepsilon" /> となる自然数 <InlineMath math="N" /> が存在する。
-                        </p>
-                        <p className="mt-2">
-                            このとき、任意の <InlineMath math="x \in [0, 1]" /> と <InlineMath math="n \geq N" /> に対して、
-                            <BlockMath math="|f_n(x) - 0| = \left| \frac{x}{n} \right| \leq \frac{1}{n} \leq \frac{1}{N} < \varepsilon" />
-                            が成り立つ。この <InlineMath math="N" /> は <InlineMath math="x" /> の選び方に依存しない。
-                            よって、<InlineMath math="f_n" /> は <InlineMath math="0" /> に一様収束する。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="\sup_{x \in [0, 1]}\left|\frac{x}{n}\right| = \frac{1}{n} \to 0" /> なので、Proposition 7.2-1 より一様収束する。</p>
+                        <p className="mt-4">(2) 各 <InlineMath math="x" /> について <InlineMath math="\frac{x}{n} \to 0" /> である。一方、<InlineMath math="x = n" /> とすると <InlineMath math="f_n(n) = 1" /> なので、<InlineMath math="\sup_{x \in \mathbb{R}}|f_n(x)| \geq 1" /> であり、<InlineMath math="0" /> に収束しない。よって一様収束しない（Proposition 7.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>
-                        関数列 <InlineMath math="f_n(x) = x^n" /> が <InlineMath math="[0, 1]" /> 上で一様収束しないことを、背理法を用いて簡潔に証明せよ。
-                    </p>
+                    <p><InlineMath math="f_n(x) = x^n" /> について、次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="[0, \frac{1}{2}]" /> 上で <InlineMath math="0" /> に一様収束する。</p>
+                    <p className="mt-2">(2) <InlineMath math="[0, 1)" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しない。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 7.2-2 の議論を再現する。
-                            極限関数は <InlineMath math="f(x) = 0 \ (0 \le x < 1)" /> である。
-                            一様収束すると仮定すると、<InlineMath math="\varepsilon = 1/2" /> に対し、ある <InlineMath math="N" /> があって、すべての <InlineMath math="0 \le x < 1" /> で <InlineMath math="x^N < 1/2" /> となるはずである。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            しかし、<InlineMath math="x \to 1-0" /> の極限をとると、左辺は <InlineMath math="1" /> に近づくため、<InlineMath math="1 \le 1/2" /> という矛盾が生じる。
-                            よって一様収束しない。
-                        </p>
+                        <p>(1) <InlineMath math="\sup_{x \in [0, 1/2]} x^n = 2^{-n} \to 0" /> なので一様収束する（Proposition 7.2-1）。</p>
+                        <p className="mt-4">(2) 各 <InlineMath math="x \in [0, 1)" /> で <InlineMath math="x^n \to 0" /> である。<InlineMath math="x = 2^{-1/n} \in [0, 1)" /> とすると <InlineMath math="x^n = \frac{1}{2}" /> なので、<InlineMath math="\sup_{x \in [0, 1)} x^n \geq \frac{1}{2}" /> であり、一様収束しない（Example 7.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p>
-                        Example 7.3-2 の「移動する三角形の山」の例（高さ <InlineMath math="2n" />、幅 <InlineMath math="1/n" />）において、各点極限の積分と積分の極限が一致しなかった理由を一様収束の観点から説明せよ。
-                    </p>
+                    <p><InlineMath math="f_n(x) = n^2x(1 - x)^n" /> とする。<InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\int_0^1 f_n(x)\,dx \to 1" /> であることを示せ。このことから、収束が一様でないことを結論せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            この列の各点極限は恒等的に <InlineMath math="0" /> なので、その積分は <InlineMath math="0" /> である。一方、各項の積分（三角形の面積）は常に <InlineMath math="1" /> であるため、極限値も <InlineMath math="1" /> となる。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            一致しない理由は、この関数列が一様収束していないからである。具体的には、山の高さが無限に大きくなるため、どんなに大きな <InlineMath math="N" /> を選んでも、関数の最大値（<InlineMath math="2n" />）を一定の小さな幅 <InlineMath math="\varepsilon" /> の帯の中に抑え込むことができないためである。
-                        </p>
+                        <p>各点収束：<InlineMath math="f_n(0) = f_n(1) = 0" /> である。<InlineMath math="0 < x < 1" /> のとき <InlineMath math="b_n = n^2(1 - x)^n" /> とおくと、<InlineMath math="\frac{b_{n+1}}{b_n} = \left(\frac{n + 1}{n}\right)^2(1 - x) \to 1 - x < 1" /> である。比判定法（Theorem 3.5-2）より <InlineMath math="\sum b_n" /> は収束するので、<InlineMath math="b_n \to 0" /> であり（Proposition 3.5-1）、<InlineMath math="f_n(x) = xb_n \to 0" /> である。</p>
+                        <p className="mt-2">積分：<InlineMath math="t = 1 - x" /> と置換すると</p>
+                        <BlockMath math="\int_0^1 x(1 - x)^n\,dx = \int_0^1 (1 - t)t^n\,dt = \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)}" />
+                        <p className="mt-2">なので、<InlineMath math="\int_0^1 f_n(x)\,dx = \frac{n^2}{(n + 1)(n + 2)} \to 1" /> である。</p>
+                        <p className="mt-2">極限関数の積分は <InlineMath math="0" /> なので、積分と極限が交換できない。一様収束すれば交換できる（Theorem 7.3-2）ので、収束は一様でない（Example 7.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p>
-                        関数列の一様収束を示すための実用的な判定法として、
-                        <BlockMath math="\sup_{x \in I} |f_n(x) - f(x)| \to 0 \quad (n \to \infty)" />
-                        が成り立つことと同値であることを説明せよ。
-                    </p>
+                    <p><InlineMath math="f_n(x) = \frac{\sin nx}{n}" /> は <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束するが、導関数の列 <InlineMath math="\{f_n'\}" /> は <InlineMath math="0" /> に収束しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定義によれば、すべての <InlineMath math="x" /> で誤差が <InlineMath math="\varepsilon" /> 未満であることが要求される。
-                            これは、誤差の「最大値（または上限）」が <InlineMath math="\varepsilon" /> 未満、すなわち極限において <InlineMath math="0" /> に収束することと言い換えられる。
-                        </p>
+                        <p><InlineMath math="\sup_{x \in \mathbb{R}}|f_n(x)| = \frac{1}{n} \to 0" /> なので、<InlineMath math="0" /> に一様収束する（Proposition 7.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="f_n'(x) = \cos nx" /> である。<InlineMath math="x = 0" /> では <InlineMath math="f_n'(0) = 1" /> であり、<InlineMath math="0" /> に収束しない。<InlineMath math="x = \pi" /> では <InlineMath math="f_n'(\pi) = (-1)^n" /> であり、収束すらしない。極限関数 <InlineMath math="0" /> の導関数は <InlineMath math="0" /> なので、一様収束だけでは微分と極限は交換できない（§7.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -124,53 +80,36 @@ export default function Exercises2_3_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>
-                        <strong>連続性の保存</strong>（ Theorem 7.3-1 ）の証明で用いられる「<InlineMath math="\varepsilon/3" /> 論法」の不等式評価を再現し、なぜ一様収束性が不可欠なのか説明せよ。
-                    </p>
+                    <p><InlineMath math="f_n" />、<InlineMath math="g_n" /> を区間 <InlineMath math="I" /> 上の有界関数とし、<InlineMath math="I" /> 上で <InlineMath math="f_n \to f" />、<InlineMath math="g_n \to g" /> と一様収束するとする。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f" /> と <InlineMath math="g" /> は有界である。</p>
+                    <p className="mt-2">(2) <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に <InlineMath math="I" /> 上で一様収束する。</p>
                     <ExerciseSolution>
-                        <p>
-                            次の分割を用いる：
-                            <BlockMath math="\begin{aligned} |f(x) - f(a)| \leq |f(x) - f_N(x)| + &|f_N(x) - f_N(a)| \\ &+ |f_N(a) - f(a)| \end{aligned}" />
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            1番目と3番目の項を一括で <InlineMath math="\varepsilon/3" /> 未満にするためには、点 <InlineMath math="x" /> に依存しない共通の番号 <InlineMath math="N" /> を選ぶ必要がある。これが<strong>一様収束</strong>の役割である。
-                            もし各点収束であれば、1番目の項を小さくするための <InlineMath math="N" /> が <InlineMath math="x" /> の動きに合わせて変わってしまい、2番目の項（<InlineMath math="f_N" /> の連続性）で選ぶべき <InlineMath math="\delta" /> を固定することができなくなるからである。
-                        </p>
+                        <p>(1) <InlineMath math="\varepsilon = 1" /> に対して、<InlineMath math="n \geq N" /> で <InlineMath math="\sup_I|f_n - f| < 1" /> となる <InlineMath math="N" /> をとる（Definition 7.2-1）。<InlineMath math="|f_N| \leq M" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="|f(x)| < M + 1" /> である。<InlineMath math="g" /> も同様である。</p>
+                        <p className="mt-4">(2) (1) より <InlineMath math="|f| \leq A" />、<InlineMath math="|g| \leq B" /> となる定数がある。ある <InlineMath math="N" /> 以降で <InlineMath math="\sup_I|g_n - g| < 1" /> なので、<InlineMath math="n \geq N" /> で <InlineMath math="|g_n| \leq B + 1" /> である。このとき</p>
+                        <BlockMath math="|f_ng_n - fg| \leq |f_n - f||g_n| + |f||g_n - g| \leq (B + 1)\sup_I|f_n - f| + A\sup_I|g_n - g|" />
+                        <p className="mt-2">である。右辺は <InlineMath math="x" /> によらず <InlineMath math="0" /> に収束するので、Proposition 7.2-1 より <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に一様収束する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p>
-                        一様収束するからといって、微分と極限が交換できるとは限らないことを、
-                        <BlockMath math="f_n(x) = \frac{\sin(nx)}{\sqrt{n}}" />
-                        の例（ Example 7.4-1 ）を用いて示せ。
-                    </p>
+                    <p><InlineMath math="f_n(x) = \frac{nx}{1 + n^2x^2}" /> とする。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しない。</p>
+                    <p className="mt-2">(2) 任意の <InlineMath math="0 < a < 1" /> について、<InlineMath math="f_n" /> は <InlineMath math="[a, 1]" /> 上で <InlineMath math="0" /> に一様収束する。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <b>一様収束性</b>: <InlineMath math="|f_n(x) - 0| \le 1/\sqrt{n} \to 0" /> なので、<InlineMath math="f_n \to 0" /> （一様）。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            2. <b>微分の破綻</b>: 原点での微分係数を計算すると、
-                            <BlockMath math="f'_n(x) = \sqrt{n} \cos(nx) \implies f'_n(0) = \sqrt{n} \to \infty" />
-                            となり、発散する。極限関数 <InlineMath math="f(x)=0" /> の微分は <InlineMath math="0" /> なので、一致しない。
-                        </p>
-                        <p className="mt-2">
-                            この原因は、関数自体が小さくてもその振動（傾き）が極端に大きくなっているためであり、微分を交換するには<strong>導関数列 <InlineMath math="f'_n" /> 自体の一様収束</strong>が必要となる。
-                        </p>
+                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> では <InlineMath math="0 < f_n(x) < \frac{nx}{n^2x^2} = \frac{1}{nx} \to 0" /> である。よって各点収束する。一方 <InlineMath math="f_n\left(\frac{1}{n}\right) = \frac{1}{2}" /> なので <InlineMath math="\sup_{[0, 1]} f_n \geq \frac{1}{2}" /> であり、一様収束しない（Proposition 7.2-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \in [a, 1]" /> について <InlineMath math="0 < f_n(x) < \frac{1}{nx} \leq \frac{1}{na}" /> である。<InlineMath math="\sup_{[a, 1]} f_n \leq \frac{1}{na} \to 0" /> なので一様収束する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p>
-                        一様収束と微分の交換定理（ Theorem 7.4-1 ）の証明において、なぜ「積分」を経由して証明を進めることが可能なのか、その論理的な動機を説明せよ。
-                    </p>
+                    <p>区間 <InlineMath math="I" /> 上の一様連続関数の列 <InlineMath math="\{f_n\}" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するならば、<InlineMath math="f" /> も <InlineMath math="I" /> 上で一様連続であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            直接微分の極限を扱うのは困難だが、微積分の基本定理
-                            <BlockMath math="f_n(x) = f_n(x_0) + \int_{x_0}^x f'_n(t) dt" />
-                            を用いることで、微分の問題を「積分の極限」の問題に変換できるからである。
-                            積分であれば、「導関数の一様収束」という仮定から、前節の Theorem 7.3-2 により極限と積分の順序交換が正当化され、最終的に微積分学の基本定理で微分に戻すことで目的の結論を得られるためである。
-                        </p>
+                        <p><InlineMath math="\varepsilon > 0" /> をとる。一様収束より、<InlineMath math="\sup_I|f_N - f| < \frac{\varepsilon}{3}" /> となる <InlineMath math="N" /> がある（Definition 7.2-1）。<InlineMath math="f_N" /> は一様連続なので、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_N(x) - f_N(y)| < \frac{\varepsilon}{3}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 5.1-1）。<InlineMath math="|x - y| < \delta" /> ならば</p>
+                        <BlockMath math="|f(x) - f(y)| \leq |f(x) - f_N(x)| + |f_N(x) - f_N(y)| + |f_N(y) - f(y)| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon" />
+                        <p className="mt-2">である。<InlineMath math="\delta" /> は <InlineMath math="x, y" /> によらないので、<InlineMath math="f" /> は一様連続である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -8,42 +8,31 @@ export default function Exercises2_3_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        有理数体 <InlineMath math="\mathbb{Q}" /> のデデキント切断 <InlineMath math="(A, B)" /> が満たすべき3つの条件を挙げよ。
-                    </p>
+                    <p><InlineMath math="\sqrt{2}" /> の無理数性に関する定理を述べよ。また、集合 <InlineMath math="A = \{q \in \mathbb{Q} \mid q > 0,\ q^2 < 2\}" /> について、有理数の範囲で上限が存在しないことが何を意味するかを説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-1 より、以下の3条件である：
-                        </p>
-                        <ol className="list-decimal list-inside ml-4 mt-2 space-y-1">
-                            <li><strong>分割性：</strong> <InlineMath math="\mathbb{Q} = A \cup B, A \cap B = \emptyset, A \neq \emptyset, B \neq \emptyset" /> である。</li>
-                            <li><strong>順序性：</strong> 任意の <InlineMath math="a \in A" /> と <InlineMath math="b \in B" /> に対して <InlineMath math="a < b" /> が成り立つ。</li>
-                            <li><strong>最大元の非存在：</strong> 下組 <InlineMath math="A" /> は最大元を持たない。（※定義の流儀により上組が最小元を持たないとしてもよいが、本教材では A に制約を置いている）</li>
-                        </ol>
+                        <p><InlineMath math="x^2 = 2" /> をみたす有理数 <InlineMath math="x" /> は存在しない（Theorem 1.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="A" /> は有理数の範囲で上に有界（たとえば <InlineMath math="2" /> が上界）であるが、有理数の中に最小の上界は存在しない（Proposition 1.1-1）。上限の候補は <InlineMath math="\sqrt{2}" /> であり、それが有理数でないからである。これは、有理数全体には「すき間」があり、上に有界な集合が上限をもつという性質（連続性）が成り立たないことを意味する。実数はこのすき間を埋めるために構成される（§1.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        有理数列 <InlineMath math="\{a_n\}" /> がコーシー列であることの定義を述べよ。
-                    </p>
+                    <p>デデキント切断の定義を述べよ。また、<InlineMath math="\sqrt{2}" /> に対応する切断 <InlineMath math="(A, B)" /> を書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-1 より、任意の有理数 <InlineMath math="\varepsilon > 0" /> に対して、ある自然数 <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> となるすべての <InlineMath math="m, n" /> について次が成り立つことである：
-                        </p>
-                        <BlockMath math="|a_m - a_n| < \varepsilon" />
+                        <p><InlineMath math="\mathbb{Q}" /> を 2 つの空でない部分集合 <InlineMath math="A" />、<InlineMath math="B" /> に分割した組 <InlineMath math="(A, B)" /> で、次をみたすものをデデキント切断という（Definition 1.2-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="\mathbb{Q} = A \cup B" />、<InlineMath math="A \cap B = \emptyset" /> である。</p>
+                        <p className="mt-4">(2) 任意の <InlineMath math="a \in A" />、<InlineMath math="b \in B" /> について <InlineMath math="a < b" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="A" /> は最大元をもたない。</p>
+                        <p className="mt-2"><InlineMath math="\sqrt{2}" /> に対応する切断は</p>
+                        <BlockMath math="A = \{q \in \mathbb{Q} \mid q \leq 0 \text{ or } q^2 < 2\}, \qquad B = \{q \in \mathbb{Q} \mid q > 0,\ q^2 > 2\}" />
+                        <p className="mt-2">である。<InlineMath math="q^2 = 2" /> となる有理数はないので、これは <InlineMath math="\mathbb{Q}" /> の分割である。<InlineMath math="B" /> も最小元をもたない（Example 1.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        デデキント切断による構成とコーシー列による構成は、どのような意味で「同じもの」とみなせるか答えよ。
-                    </p>
+                    <p>有理数列がコーシー列であることの定義と、2 つの有理コーシー列が同値であることの定義を述べよ。また、<InlineMath math="a_n = \frac{1}{n}" /> と <InlineMath math="b_n = \frac{1}{n^2}" /> が同値であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.4-1 および §1.4 備考より、完備順序体として<strong>同型（Isomorphic）</strong>である。
-                            これは、2つの実数体の間に、加法・乗法・順序関係をすべて保存する全単射写像が存在することを意味し、数学的構造として一意であることを示している。
-                        </p>
+                        <p>任意の正の有理数 <InlineMath math="\varepsilon" /> に対して、ある <InlineMath math="N" /> があって、<InlineMath math="m, n \geq N" /> ならば <InlineMath math="|a_m - a_n| < \varepsilon" /> となるとき、<InlineMath math="\{a_n\}" /> をコーシー列という（Definition 1.3-1）。2 つのコーシー列の差 <InlineMath math="a_n - b_n" /> が <InlineMath math="0" /> に収束するとき、両者は同値であるという（Definition 1.3-2）。</p>
+                        <p className="mt-2"><InlineMath math="|a_n - b_n| = \frac{1}{n} - \frac{1}{n^2} < \frac{1}{n}" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N > \frac{1}{\varepsilon}" /> をとれば、<InlineMath math="n \geq N" /> で <InlineMath math="|a_n - b_n| < \varepsilon" /> である。よって同値であり、どちらも実数 <InlineMath math="0" /> を表す（Definition 1.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -52,62 +41,39 @@ export default function Exercises2_3_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        有理数 <InlineMath math="2" /> を表すデデキント切断 <InlineMath math="(A, B)" /> を集合の内包的記法で表せ。
-                    </p>
+                    <p>有理数列 <InlineMath math="a_n = \sum_{k=1}^n \frac{1}{k^2}" /> がコーシー列であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-2 における「最小元が上組に含まれる」流儀に基づくと、有理数 <InlineMath math="r" /> は下組を <InlineMath math="\{x \in \mathbb{Q} \mid x < r\}" /> とする切断に対応する。
-                        </p>
-                        <p className="mt-2">
-                            したがって、<InlineMath math="2" /> を表す切断は：
-                        </p>
-                        <BlockMath math="A = \{x \in \mathbb{Q} \mid x < 2\}, \quad B = \{x \in \mathbb{Q} \mid x \ge 2\}" />
+                        <p><InlineMath math="m > n \geq 1" /> とする。<InlineMath math="k \geq 2" /> について <InlineMath math="\frac{1}{k^2} < \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}" /> なので</p>
+                        <BlockMath math="|a_m - a_n| = \sum_{k=n+1}^m \frac{1}{k^2} < \sum_{k=n+1}^m \left(\frac{1}{k - 1} - \frac{1}{k}\right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n}" />
+                        <p className="mt-2">である。任意の正の有理数 <InlineMath math="\varepsilon" /> に対して <InlineMath math="N > \frac{1}{\varepsilon}" /> となる自然数 <InlineMath math="N" /> をとると、<InlineMath math="m > n \geq N" /> ならば <InlineMath math="|a_m - a_n| < \frac{1}{N} < \varepsilon" /> である（Definition 1.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        有理数列 <InlineMath math="a_n = \frac{1}{n}" /> がコーシー列であることを定義に基づいて示せ。
-                    </p>
+                    <p>有理数列 <InlineMath math="a_n = 1 - 10^{-n}" />（<InlineMath math="0.9,\ 0.99,\ 0.999,\ \ldots" />）と定数列 <InlineMath math="b_n = 1" /> は、同値な有理コーシー列であることを示せ。これは <InlineMath math="0.999\ldots = 1" /> の厳密な意味を与える。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の有理数 <InlineMath math="\varepsilon > 0" /> をとる。アルキメデスの原理より（または直感的に）<InlineMath math="\frac{2}{N} < \varepsilon" /> を満たす自然数 <InlineMath math="N" /> を選ぶことができる。
-                        </p>
-                        <p className="mt-2">
-                            このとき、任意の <InlineMath math="m, n \ge N" /> について、三角不等式より：
-                        </p>
-                        <BlockMath math="|a_m - a_n| = \left| \frac{1}{m} - \frac{1}{n} \right| \le \frac{1}{m} + \frac{1}{n} \le \frac{1}{N} + \frac{1}{N} = \frac{2}{N} < \varepsilon" />
-                        <p className="mt-2">
-                            よって、Definition 1.3-1 の条件を満たし、<InlineMath math="a_n = 1/n" /> はコーシー列である。
-                        </p>
+                        <p><InlineMath math="m > n" /> のとき <InlineMath math="|a_m - a_n| = 10^{-n} - 10^{-m} < 10^{-n} \leq \frac{1}{n}" /> なので、<InlineMath math="\{a_n\}" /> はコーシー列である（Definition 1.3-1）。定数列 <InlineMath math="\{b_n\}" /> もコーシー列である。</p>
+                        <p className="mt-2"><InlineMath math="|a_n - b_n| = 10^{-n} \leq \frac{1}{n}" /> なので、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N > \frac{1}{\varepsilon}" /> とすれば、<InlineMath math="n \geq N" /> で <InlineMath math="|a_n - b_n| < \varepsilon" /> である。よって 2 つは同値であり（Definition 1.3-2）、同じ実数を表す（Definition 1.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        2つの実数（切断）<InlineMath math="x = (A_x, B_x)" /> と <InlineMath math="y = (A_y, B_y)" /> の和 <InlineMath math="x + y" /> の下組 <InlineMath math="A_{x+y}" /> がどのように定義されるか答えよ。
-                    </p>
+                    <p>各 <InlineMath math="n" /> について、有理数 <InlineMath math="1 - \frac{1}{n}" /> に対応する切断の下組を <InlineMath math="A_n = \left\{q \in \mathbb{Q} \mid q < 1 - \frac{1}{n}\right\}" /> とする。これらの実数全体の上限を表す切断の下組を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-3 より、下組同士の元をすべて足し合わせた集合として定義される：
-                        </p>
-                        <BlockMath math="A_{x+y} = \{a + b \mid a \in A_x, b \in A_y\}" />
+                        <p>上に有界な切断の集合の上限は、下組の和集合を下組とする切断である（Theorem 1.2-1）。</p>
+                        <BlockMath math="\bigcup_{n=1}^\infty A_n = \{q \in \mathbb{Q} \mid q < 1\}" />
+                        <p className="mt-2">を示す。<InlineMath math="q < 1 - \frac{1}{n}" /> ならば <InlineMath math="q < 1" /> なので、左辺は右辺に含まれる。逆に <InlineMath math="q < 1" /> ならば、<InlineMath math="\frac{1}{n} < 1 - q" /> となる <InlineMath math="n" /> をとると <InlineMath math="q < 1 - \frac{1}{n}" /> なので、<InlineMath math="q \in A_n" /> である。</p>
+                        <p className="mt-2">よって上限は下組 <InlineMath math="\{q \in \mathbb{Q} \mid q < 1\}" /> の切断、すなわち有理数 <InlineMath math="1" /> に対応する実数である（Example 1.2-1、Example 1.2-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        2つの有理コーシー列 <InlineMath math="a_n = \frac{1}{n}" /> と <InlineMath math="b_n = 0" /> が同値であることを示せ。
-                    </p>
+                    <p><InlineMath math="u" /> を <InlineMath math="u > 0" />、<InlineMath math="u^2 > 2" /> をみたす有理数とし、<InlineMath math="u' = \frac{u}{2} + \frac{1}{u}" /> とおく。<InlineMath math="u'" /> は有理数で <InlineMath math="0 < u' < u" /> かつ <InlineMath math="u'^2 > 2" /> であることを示せ。これから、<InlineMath math="A = \{q \in \mathbb{Q} \mid q > 0,\ q^2 < 2\}" /> の有理数の上界に最小のものがないことを説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-2 より、差の数列が 0 に収束することを示せばよい。
-                        </p>
-                        <BlockMath math="\lim_{n \to \infty} (a_n - b_n) = \lim_{n \to \infty} \left( \frac{1}{n} - 0 \right) = \lim_{n \to \infty} \frac{1}{n} = 0" />
-                        <p className="mt-2">
-                            任意の有理数 <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="n \ge N \implies 1/n < \varepsilon" /> となる <InlineMath math="N" /> が存在するため、定義の条件 <InlineMath math="|a_n - b_n| < \varepsilon" /> が満たされる。よって <InlineMath math="\{a_n\} \sim \{b_n\}" /> である。
-                        </p>
+                        <p><InlineMath math="u'" /> は有理数の和と商なので有理数で、<InlineMath math="u' > 0" /> である。</p>
+                        <BlockMath math="u - u' = \frac{u}{2} - \frac{1}{u} = \frac{u^2 - 2}{2u} > 0, \qquad u'^2 - 2 = \frac{u^2}{4} + 1 + \frac{1}{u^2} - 2 = \left(\frac{u}{2} - \frac{1}{u}\right)^2 = \frac{(u^2 - 2)^2}{4u^2} > 0" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="A" /> の正の有理数の上界 <InlineMath math="u" /> は <InlineMath math="u^2 \geq 2" /> をみたし、Theorem 1.1-1 より <InlineMath math="u^2 > 2" /> である。上の <InlineMath math="u'" /> は <InlineMath math="u'^2 > 2" /> なので <InlineMath math="A" /> の上界であり、<InlineMath math="u" /> より小さい。よって最小の上界は有理数の中にない（Proposition 1.1-1、Example 1.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -116,65 +82,38 @@ export default function Exercises2_3_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        <InlineMath math="x^2 = 3" /> を満たすような有理数 <InlineMath math="x" /> は存在しないことを証明せよ。
-                    </p>
+                    <p><InlineMath math="\sqrt{2} + \sqrt{3}" /> は無理数であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.1-1 の証明と同様に背理法を用いる。<InlineMath math="\sqrt{3}" /> が有理数であると仮定し、互いに素な自然数 <InlineMath math="p, q" /> を用いて <InlineMath math="\sqrt{3} = p/q" /> と表す。
-                        </p>
-                        <BlockMath math="3 = \frac{p^2}{q^2} \implies p^2 = 3q^2" />
-                        <p className="mt-2">
-                            <InlineMath math="p^2" /> は 3 の倍数なので、<InlineMath math="p" /> も 3 の倍数である（3は素数より）。<InlineMath math="p = 3k" /> とおくと：
-                        </p>
-                        <BlockMath math="(3k)^2 = 3q^2 \implies 9k^2 = 3q^2 \implies 3k^2 = q^2" />
-                        <p className="mt-2">
-                            <InlineMath math="q^2" /> は 3 の倍数となり、<InlineMath math="q" /> も 3 の倍数である。
-                        </p>
-                        <p className="mt-2">
-                            すると <InlineMath math="p, q" /> は共に 3 を公約数に持つことになり、互いに素であるという仮定に矛盾する。したがって、<InlineMath math="\sqrt{3}" /> は有理数ではない。
-                        </p>
+                        <p><InlineMath math="r = \sqrt{2} + \sqrt{3}" /> が有理数であると仮定する。<InlineMath math="r^2 = 5 + 2\sqrt{6}" /> なので <InlineMath math="\sqrt{6} = \frac{r^2 - 5}{2}" /> は有理数である。</p>
+                        <p className="mt-2"><InlineMath math="\sqrt{6} = \frac{p}{q}" />（<InlineMath math="p, q" /> は互いに素な正の整数）とおくと <InlineMath math="p^2 = 6q^2" /> なので <InlineMath math="p^2" /> は偶数であり、<InlineMath math="p" /> も偶数である。<InlineMath math="p = 2p'" /> とおくと <InlineMath math="4p'^2 = 6q^2" />、すなわち <InlineMath math="2p'^2 = 3q^2" /> なので、<InlineMath math="3q^2" /> は偶数で <InlineMath math="q" /> も偶数である。<InlineMath math="p, q" /> がともに偶数となり、互いに素であることに反する。</p>
+                        <p className="mt-2">よって <InlineMath math="\sqrt{2} + \sqrt{3}" /> は無理数である（Theorem 1.1-1 と同じ論法）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        次の集合 <InlineMath math="A" /> がデデキント切断の下組の条件を満たすことを証明せよ。
-                    </p>
-                    <BlockMath math="A = \{ q \in \mathbb{Q} \mid q < 0 \text{ または } q^2 < 2 \}" />
+                    <p><InlineMath math="\{a_n\}" />、<InlineMath math="\{b_n\}" /> を有理コーシー列とする。<InlineMath math="\{a_n + b_n\}" /> と <InlineMath math="\{a_nb_n\}" /> もコーシー列であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-1 の条件を確認する。
-                        </p>
-                        <p className="mt-2">
-                            (1) <InlineMath math="0 \in A" /> より <InlineMath math="A \neq \emptyset" />。<InlineMath math="2^2 = 4 > 2" /> より <InlineMath math="2 \notin A" /> なので <InlineMath math="B = \mathbb{Q} \setminus A \neq \emptyset" />。
-                        </p>
-                        <p className="mt-2">
-                            (2) <InlineMath math="a \in A" /> かつ <InlineMath math="b \in B" /> とする。<InlineMath math="B" /> の定義より <InlineMath math="b \ge 0" /> かつ <InlineMath math="b^2 \ge 2" /> である。<InlineMath math="a < 0" /> ならば明らかに <InlineMath math="a < b" />。 <InlineMath math="a \ge 0" /> ならば <InlineMath math="a^2 < 2 \le b^2" /> より <InlineMath math="a < b" />。
-                        </p>
-                        <p className="mt-2">
-                            (3) <InlineMath math="a \in A" /> （特に <InlineMath math="a > 0" />）に対し、<InlineMath math="a < r < \sqrt{2}" /> となる有理数 <InlineMath math="r" /> が存在すれば最大元を持たないと言える。有理数の稠密性または具体的な構成（例：<InlineMath math="r = a + \frac{2-a^2}{a+2}" />）により、<InlineMath math="a < r" /> かつ <InlineMath math="r^2 < 2" /> を満たす有理数 <InlineMath math="r" /> は常に存在する。
-                        </p>
-                        <p className="mt-2">
-                            よって <InlineMath math="A" /> はデデキント切断の下組の条件を満たす。
-                        </p>
+                        <p>和：<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="m, n \geq N_1" /> で <InlineMath math="|a_m - a_n| < \frac{\varepsilon}{2}" />、<InlineMath math="m, n \geq N_2" /> で <InlineMath math="|b_m - b_n| < \frac{\varepsilon}{2}" /> となる <InlineMath math="N_1, N_2" /> をとる。<InlineMath math="N = \max\{N_1, N_2\}" /> とすると、<InlineMath math="m, n \geq N" /> で</p>
+                        <BlockMath math="|(a_m + b_m) - (a_n + b_n)| \leq |a_m - a_n| + |b_m - b_n| < \varepsilon" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">積：Lemma 1.3-1 より、すべての <InlineMath math="n" /> で <InlineMath math="|a_n| \leq M" />、<InlineMath math="|b_n| \leq M" /> となる正の有理数 <InlineMath math="M" /> がある。</p>
+                        <BlockMath math="|a_mb_m - a_nb_n| = |a_m(b_m - b_n) + b_n(a_m - a_n)| \leq M|b_m - b_n| + M|a_m - a_n|" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="m, n \geq N" /> で <InlineMath math="|a_m - a_n| < \frac{\varepsilon}{2M}" />、<InlineMath math="|b_m - b_n| < \frac{\varepsilon}{2M}" /> となる <InlineMath math="N" /> をとれば、右辺は <InlineMath math="\varepsilon" /> より小さい（Definition 1.3-1）。</p>
+                        <p className="mt-2">この性質により、同値類の上の和と積（Proposition 1.3-2）が定義できる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        コーシー列の同値類からデデキント切断への同型写像を構成する際、同値類 <InlineMath math="x = [\{a_n\}]" /> に対応する下組 <InlineMath math="A_x" /> はどのように定義されたか述べよ。
-                    </p>
+                    <p><InlineMath math="A = \{q \in \mathbb{Q} \mid q \leq 0 \text{ or } q^2 < 2\}" /> は最大元をもたないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.4-1 の証明（Step 1）より、次のように定義される：
-                        </p>
-                        <BlockMath math="A_x = \{ q \in \mathbb{Q} \mid \exists \varepsilon > 0, \exists N \in \mathbb{N}, \forall n \ge N, \; q < a_n - \varepsilon \}" />
-                        <p className="mt-2">
-                            これは、「コーシー列 <InlineMath math="\{a_n\}" /> が収束しようとしている極限値よりも、有理数的に確実に（一定の幅 <InlineMath math="\varepsilon" /> を持って）小さい有理数」の集合を集めたものである。
-                        </p>
+                        <p><InlineMath math="a \in A" /> を任意にとり、<InlineMath math="a" /> より大きい <InlineMath math="A" /> の元を見つける。</p>
+                        <p className="mt-2"><InlineMath math="a \leq 0" /> のとき：<InlineMath math="1 \in A" />（<InlineMath math="1^2 < 2" />）で、<InlineMath math="1 > a" /> である。</p>
+                        <p className="mt-2"><InlineMath math="a > 0" /> のとき：<InlineMath math="a^2 < 2" /> である。有理数 <InlineMath math="h = \min\left\{\frac{1}{2}, \frac{2 - a^2}{2a + 1}\right\} > 0" /> をとる。<InlineMath math="h \leq \frac{1}{2} < 1" /> より <InlineMath math="h^2 < h" /> なので</p>
+                        <BlockMath math="(a + h)^2 = a^2 + 2ah + h^2 < a^2 + h(2a + 1) \leq a^2 + (2 - a^2) = 2" />
+                        <p className="mt-2">である。よって <InlineMath math="a + h \in A" /> で、<InlineMath math="a + h > a" /> である。</p>
+                        <p className="mt-2">いずれの場合も <InlineMath math="a" /> は最大元でないので、<InlineMath math="A" /> は最大元をもたず、Definition 1.2-1 の条件 (3) をみたす。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

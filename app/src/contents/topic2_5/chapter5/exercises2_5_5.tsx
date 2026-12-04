@@ -8,24 +8,26 @@ export default function Exercises2_5_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> に対し、<b>相対位相（Relative Topology）</b>における開集合の定義を述べよ。</p>
+                    <p>位相空間 <InlineMath math="(X, \mathcal{O})" /> の部分集合 <InlineMath math="A" /> 上の相対位相の定義を述べよ。また、部分空間 <InlineMath math="A" /> の閉集合はどのように表されるか述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 5.1-1 より、<InlineMath math="U" /> が <InlineMath math="X" /> の開集合であるとき、<InlineMath math="U \cap A" /> という形で表される集合を <InlineMath math="A" /> の開集合と定義する。</p>
+                        <p>Definition 5.1-1 より、相対位相とは <InlineMath math="\mathcal{O}_A = \{ U \cap A \mid U \in \mathcal{O} \}" /> で定まる <InlineMath math="A" /> 上の位相である。</p>
+                        <p className="mt-2">Proposition 5.1-2 (1) より、<InlineMath math="F \subset A" /> が <InlineMath math="A" /> の閉集合であることは、<InlineMath math="X" /> のある閉集合 <InlineMath math="E" /> によって <InlineMath math="F = E \cap A" /> と書けることと同値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>有限個の位相空間の積 <InlineMath math="X_1 \times \dots \times X_n" /> における <b>積位相（Product Topology）</b>の定義およびその代表的な開基を述べよ。</p>
+                    <p>2つの位相空間 <InlineMath math="X, Y" /> の積位相の定義を述べ、その開基を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 5.2-1 より、各射影 <InlineMath math="p_i: \prod X_i \to X_i" /> を連続にする最小（最粗）の位相を積位相という。</p>
-                        <p>その開基は、各成分の開集合 <InlineMath math="U_i \subset X_i" /> の直積 <InlineMath math="U_1 \times \dots \times U_n" /> の形をした集合全体（直積開集合の族）で与えられる。</p>
+                        <p>Definition 5.2-1 より、積位相とは、射影 <InlineMath math="p_X, p_Y" /> による集合族 <InlineMath math="\{ p_X^{-1}(U) \mid U \in \mathcal{O}_X \} \cup \{ p_Y^{-1}(V) \mid V \in \mathcal{O}_Y \}" /> を準開基として生成される <InlineMath math="X \times Y" /> 上の位相である。</p>
+                        <p className="mt-2">Proposition 5.2-1 より、<InlineMath math="\{ U \times V \mid U \in \mathcal{O}_X,\ V \in \mathcal{O}_Y \}" /> がその開基である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>位相空間 <InlineMath math="X" /> と全射写像 <InlineMath math="\pi: X \to Y" /> （または同値関係 <InlineMath math="\sim" />）が与えられたとき、<InlineMath math="Y" /> に導入される <b>商位相（Quotient Topology）</b>の定義を答えよ。</p>
+                    <p>同値関係 <InlineMath math="\sim" /> による位相空間 <InlineMath math="X" /> の商位相の定義と、商写像の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 5.4-1 より、<InlineMath math="V \subset Y" /> が開集合であることの定義を、<InlineMath math="\pi^{-1}(V)" /> が <InlineMath math="X" /> の開集合であること、として定める位相を商位相という。</p>
+                        <p>Definition 5.4-1 より、商位相とは、自然な射影 <InlineMath math="\pi: X \to X/\sim" /> による終位相、すなわち <InlineMath math="V \subset X/\sim" /> が開集合であることを <InlineMath math="\pi^{-1}(V)" /> が <InlineMath math="X" /> の開集合であることで定めた位相である。</p>
+                        <p className="mt-2">Definition 5.4-2 より、全射 <InlineMath math="p: X \to Y" /> が商写像であるとは、<InlineMath math="V \subset Y" /> が開集合であることと <InlineMath math="p^{-1}(V)" /> が開集合であることが同値であることをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -34,38 +36,44 @@ export default function Exercises2_5_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>位相空間 <InlineMath math="X" /> の部分空間 <InlineMath math="A" /> において、<InlineMath math="B \subset A" /> が <InlineMath math="A" /> の閉集合であることの必要十分条件を述べよ。また、<InlineMath math="B" /> の <InlineMath math="A" /> における閉包 <InlineMath math="\overline{B}_{A}" /> を <InlineMath math="X" /> における閉包を用いて表せ。</p>
+                    <p><InlineMath math="\mathbb{R}" /> の通常の位相から誘導される次の部分空間について、指定された事実を示せ。</p>
+                    <p>(1) <InlineMath math="A = [0, 1]" /> において、<InlineMath math="[0, 1/2)" /> は開集合であるが、<InlineMath math="\mathbb{R}" /> の開集合ではない。</p>
+                    <p>(2) <InlineMath math="\mathbb{Z}" /> の相対位相は離散位相である。</p>
+                    <p>(3) <InlineMath math="B = \{0\} \cup \{ 1/n \mid n \in \mathbb{N} \}" /> において、各 <InlineMath math="\{1/n\}" /> は開集合であるが、<InlineMath math="\{0\}" /> は開集合でない。</p>
                     <ExerciseSolution>
-                        <p>1) Proposition 5.1-1 より、<InlineMath math="B" /> が <InlineMath math="A" /> の閉集合である必要十分条件は、<InlineMath math="X" /> のある閉集合 <InlineMath math="F" /> を用いて <InlineMath math="B = F \cap A" /> と書けることである。</p>
-                        <p>2) 閉包の関係式：<InlineMath math="\overline{B}_{A} = \overline{B}_{X} \cap A" />。</p>
+                        <p>(1) <InlineMath math="[0, 1/2) = (-1, 1/2) \cap [0, 1]" /> であり、<InlineMath math="(-1, 1/2)" /> は <InlineMath math="\mathbb{R}" /> の開集合なので、Definition 5.1-1 より <InlineMath math="A" /> の開集合である。一方、<InlineMath math="0 \in [0, 1/2)" /> を含む開区間は負の数を含むので <InlineMath math="[0, 1/2)" /> に含まれず、<InlineMath math="[0, 1/2)" /> は <InlineMath math="\mathbb{R}" /> の開集合でない。</p>
+                        <p className="mt-4">(2) <InlineMath math="n \in \mathbb{Z}" /> に対し、<InlineMath math="\{n\} = (n - 1/2, n + 1/2) \cap \mathbb{Z}" /> であるから、<InlineMath math="\{n\}" /> は <InlineMath math="\mathbb{Z}" /> の開集合である。任意の部分集合は1点集合の和集合なので開集合であり、相対位相は離散位相である。</p>
+                        <p className="mt-4">(3) <InlineMath math="n \in \mathbb{N}" /> に対し、<InlineMath math="\varepsilon_n = \frac{1}{2}\left( \frac{1}{n} - \frac{1}{n+1} \right)" /> とおく。<InlineMath math="B" /> の点で <InlineMath math="1/n" /> に最も近いものは <InlineMath math="1/(n-1)" /> と <InlineMath math="1/(n+1)" /> のうちの近い方であり、その距離は <InlineMath math="1/n - 1/(n+1) = 2\varepsilon_n" /> 以上であるから、<InlineMath math="(1/n - \varepsilon_n,\ 1/n + \varepsilon_n) \cap B = \{1/n\}" /> である。よって各 <InlineMath math="\{1/n\}" /> は <InlineMath math="B" /> の開集合である。一方、<InlineMath math="0" /> を含む任意の開区間 <InlineMath math="(-\varepsilon, \varepsilon)" /> は、<InlineMath math="1/n < \varepsilon" /> となる <InlineMath math="1/n \in B" /> を含むので、<InlineMath math="(-\varepsilon, \varepsilon) \cap B \neq \{0\}" /> である。したがって <InlineMath math="\{0\}" /> は <InlineMath math="B" /> の開集合でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>位相的性質が「遺伝的である」とはどのような意味か。また、<b>ハウスドルフ性</b>が遺伝的であることを証明せよ。</p>
+                    <p><InlineMath math="\mathbb{R}" /> の部分空間 <InlineMath math="A = (0, 1]" /> において、<InlineMath math="S_1 = (0, 1/2)" /> と <InlineMath math="S_2 = (0, 1)" /> の <InlineMath math="A" /> における閉包 <InlineMath math="\overline{S_1}^A" />、<InlineMath math="\overline{S_2}^A" /> を求めよ。（Proposition 5.1-2）</p>
                     <ExerciseSolution>
-                        <p>1) 意味：ある空間がその性質を持つとき、その任意の（相対位相を導入した）部分空間も同じ性質を持つこと。</p>
-                        <p>2) ハウスドルフ性の証明：<InlineMath math="X" /> をハウスドルフ、<InlineMath math="A \subset X" /> を部分空間とする。相異なる <InlineMath math="a, b \in A" /> は <InlineMath math="X" /> の元でもあるため、<InlineMath math="X" /> のハウスドルフ性より <InlineMath math="a \in U, b \in V, U \cap V = \emptyset" /> となる <InlineMath math="X" /> の開集合が存在する。このとき <InlineMath math="U \cap A, V \cap A" /> は <InlineMath math="A" /> の開集合であり、互いに素で各点を含む。よって <InlineMath math="A" /> もハウスドルフである。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>Proposition 5.1-2 (2) より、<InlineMath math="\overline{S}^A = \overline{S} \cap A" /> である（右辺の <InlineMath math="\overline{S}" /> は <InlineMath math="\mathbb{R}" /> での閉包）。</p>
+                        <p className="mt-2"><InlineMath math="\mathbb{R}" /> での閉包は <InlineMath math="\overline{S_1} = [0, 1/2]" />、<InlineMath math="\overline{S_2} = [0, 1]" /> であるから、</p>
+                        <p className="mt-2 ml-4"><InlineMath math="\overline{S_1}^A = [0, 1/2] \cap (0, 1] = (0, 1/2]" />、<InlineMath math="\overline{S_2}^A = [0, 1] \cap (0, 1] = (0, 1]" /></p>
+                        <p>である。特に、<InlineMath math="S_2 = (0, 1)" /> は <InlineMath math="A" /> で稠密であり、<InlineMath math="0 \notin A" /> なので <InlineMath math="A" /> における閉包に <InlineMath math="0" /> は現れない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>積空間の<b>普遍性（Universal Property）</b>とはどのような主張か。位相空間 <InlineMath math="Z" /> から積空間 <InlineMath math="X \times Y" /> への写像 <InlineMath math="f" /> の連続性を用いて述べよ。</p>
+                    <p>積空間 <InlineMath math="\mathbb{R} \times \mathbb{R}" />（各因子に通常の位相）において、開円板 <InlineMath math="D = \{ (x, y) \mid x^2 + y^2 < 1 \}" /> は開集合であることを、積位相の開基を用いて示せ。（Proposition 5.2-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 5.2-1 より。写像 <InlineMath math="f: Z \to X \times Y" /> が連続であるための必要十分条件は、各成分との合成（射影）<InlineMath math="p_X \circ f: Z \to X" /> および <InlineMath math="p_Y \circ f: Z \to Y" /> が共に連続であることである。</p>
+                        <p>Proposition 5.2-1 より、<InlineMath math="D" /> の各点が、<InlineMath math="D" /> に含まれる開区間の直積（開長方形）に含まれることを示せばよい。</p>
+                        <p className="mt-2"><InlineMath math="(x, y) \in D" /> とし、<InlineMath math="\varepsilon = 1 - \sqrt{x^2 + y^2} > 0" />、<InlineMath math="\delta = \varepsilon/2" /> とおく。開長方形 <InlineMath math="R = (x - \delta, x + \delta) \times (y - \delta, y + \delta)" /> の点 <InlineMath math="(x', y')" /> について、<InlineMath math="\mathbb{R}^2" /> の三角不等式より</p>
+                        <p className="mt-2 ml-4"><InlineMath math="\sqrt{x'^2 + y'^2} \leq \sqrt{x^2 + y^2} + \sqrt{(x' - x)^2 + (y' - y)^2} < \sqrt{x^2 + y^2} + \sqrt{2}\,\delta" /></p>
+                        <p>であり、<InlineMath math="\sqrt{2}\,\delta = \varepsilon/\sqrt{2} < \varepsilon" /> であるから、<InlineMath math="\sqrt{x'^2 + y'^2} < 1" />、すなわち <InlineMath math="R \subset D" /> である。したがって <InlineMath math="D" /> は開長方形の和集合として表され、積位相の開集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>無限個の積空間 <InlineMath math="\prod_{\lambda \in \Lambda} X_\lambda" /> において、<b>積位相</b>と<b>箱位相</b>の開基の構成の違いを、開集合の個数の観点から説明せよ。</p>
+                    <p>閉区間 <InlineMath math="[0, 1]" /> の両端点を同一視する同値関係 <InlineMath math="0 \sim 1" />（他の点は自分自身とのみ同値）による商空間を <InlineMath math="Q = [0, 1]/\!\sim" />、射影を <InlineMath math="\pi" /> とする。<InlineMath math="U = [0, 1/3) \cup (2/3, 1]" /> に対して <InlineMath math="\pi(U)" /> は <InlineMath math="Q" /> の開集合であるが、<InlineMath math="W = [0, 1/3)" /> に対して <InlineMath math="\pi(W)" /> は開集合でないことを示せ。（Definition 5.4-1）</p>
                     <ExerciseSolution>
-                        <p>§5.2 備考より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>箱位相：</b> 各成分 <InlineMath math="X_\lambda" /> の開集合 <InlineMath math="U_\lambda" /> を任意に選んだ直積 <InlineMath math="\prod U_\lambda" /> を開基とする。</li>
-                            <li><b>積位相：</b> 直積 <InlineMath math="\prod U_\lambda" /> のうち、<b>有限個を除いて <InlineMath math="U_\lambda = X_\lambda" /> であるもの</b>（有限個の成分のみ制限があるもの）を開基とする。</li>
-                        </ul>
-                        <p className="mt-2">積位相は箱位相よりも粗い位相であり、無限積において連続性やコンパクト性を保つために採用される。</p>
+                        <p>Definition 5.4-1 より、<InlineMath math="V \subset Q" /> が開集合であることは、<InlineMath math="\pi^{-1}(V)" /> が <InlineMath math="[0, 1]" /> の開集合であることと同値である。</p>
+                        <p className="mt-2"><InlineMath math="U" /> は <InlineMath math="0, 1" /> をともに含むので、<InlineMath math="\pi^{-1}(\pi(U)) = U" /> である。<InlineMath math="U = ((-1, 1/3) \cup (2/3, 2)) \cap [0, 1]" /> は <InlineMath math="[0, 1]" /> の開集合であるから、<InlineMath math="\pi(U)" /> は <InlineMath math="Q" /> の開集合である。</p>
+                        <p className="mt-2"><InlineMath math="W = [0, 1/3)" /> は <InlineMath math="0" /> を含み <InlineMath math="1" /> を含まないので、<InlineMath math="\pi^{-1}(\pi(W)) = W \cup \{1\} = [0, 1/3) \cup \{1\}" /> である。この集合は <InlineMath math="1" /> を含むが、<InlineMath math="1" /> を含む <InlineMath math="[0, 1]" /> の開集合は <InlineMath math="(1 - \varepsilon, 1]" /> を含み、それは <InlineMath math="[0, 1/3) \cup \{1\}" /> に含まれない。よって <InlineMath math="\pi^{-1}(\pi(W))" /> は <InlineMath math="[0, 1]" /> の開集合でなく、<InlineMath math="\pi(W)" /> は <InlineMath math="Q" /> の開集合でない。</p>
+                        <p className="mt-2">開集合の像が開集合とは限らないこと（<InlineMath math="\pi" /> が開写像でないこと）が確認できる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -74,26 +82,33 @@ export default function Exercises2_5_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p><b>チコノフの定理 (Tychonoff's Theorem)</b> の主張を述べ、この定理が数学全体において強力とされる理由、および証明に必要となる公理について簡潔に記せ。</p>
+                    <p>位相空間 <InlineMath math="X, Y" /> がともに可分ならば、積空間 <InlineMath math="X \times Y" /> も可分であることを証明せよ。（Proposition 5.3-1 (4)）</p>
                     <ExerciseSolution>
-                        <p>主張：Theorem 5.5-1 より、<b>「コンパクトな位相空間の任意個（無限個も含む）の直積空間は、積位相においてコンパクトである」</b>。</p>
-                        <p>理由：無限個の対象の集まりから全体のコンパクト性を導く強力な道具であり、関数解析学の「バナッハ・アラオグルの定理」など、現代数学の根幹を支える多くの定理の証明に不可欠であるから。</p>
-                        <p>公理：この定理の証明には、本質的に<b>選択公理</b>（またはそれと同値なツォルンの補題など）が必要であり、それと論理的に同値であることも知られている。</p>
+                        <p><InlineMath math="D \subset X" />、<InlineMath math="E \subset Y" /> を可算な稠密部分集合とする（Definition 2.3-2）。<InlineMath math="D \times E" /> は可算集合である。<InlineMath math="D \times E" /> が <InlineMath math="X \times Y" /> で稠密であることを示す。</p>
+                        <p className="mt-2"><InlineMath math="W" /> を <InlineMath math="X \times Y" /> の空でない開集合とする。Proposition 5.2-1 より、<InlineMath math="W" /> は空でない開基の元 <InlineMath math="U \times V" />（<InlineMath math="U, V" /> は <InlineMath math="X, Y" /> の空でない開集合）を含む。<InlineMath math="D, E" /> は稠密なので、Proposition 2.3-1 より、<InlineMath math="U \cap D \neq \emptyset" />、<InlineMath math="V \cap E \neq \emptyset" /> である。点 <InlineMath math="d \in U \cap D" />、<InlineMath math="e \in V \cap E" /> をとると、<InlineMath math="(d, e) \in (U \times V) \cap (D \times E) \subset W \cap (D \times E)" /> である。よって <InlineMath math="W \cap (D \times E) \neq \emptyset" /> となり、Proposition 2.3-1 より <InlineMath math="D \times E" /> は <InlineMath math="X \times Y" /> で稠密である。</p>
+                        <p className="mt-2">したがって <InlineMath math="X \times Y" /> は可算な稠密部分集合をもち、可分である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>閉区間 <InlineMath math="I = [0, 1]" /> において、両端点を同一視する同値関係 <InlineMath math="0 \sim 1" /> を考える。この商空間 <InlineMath math="I/{\sim}" /> が円 <InlineMath math="S^1" /> と同相であることを、商写像の性質を用いて説明せよ。</p>
+                    <p><InlineMath math="p: X \to Y" /> を商写像とする。写像 <InlineMath math="f: Y \to Z" /> が連続であることは、合成 <InlineMath math="f \circ p: X \to Z" /> が連続であることと同値であることを証明せよ。（Theorem 5.4-1）</p>
                     <ExerciseSolution>
-                        <p>Example 5.5-1 より。写像 <InlineMath math="f: [0, 1] \to S^1" /> を <InlineMath math="f(t) = (\cos 2\pi t, \sin 2\pi t)" /> と定義する。この写像は、<InlineMath math="f(0) = f(1)" /> を満たし、商空間の普遍性（Theorem 5.4-1）により商空間からの単射連続写像 <InlineMath math="\bar{f}: I/{\sim} \to S^1" /> を誘導する。この <InlineMath math="\bar{f}" /> は全単射であり、コンパクト空間からハウスドルフ空間への連続写像であるため（Theorem 7.3-2 より）同相写像となる。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="p" /> は連続であり（商写像の定義 Definition 5.4-2 で、開集合の逆像が開集合）、連続写像の合成は連続である（Proposition 3.3-1）。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) <InlineMath math="f \circ p" /> が連続であるとする。<InlineMath math="W" /> を <InlineMath math="Z" /> の開集合とすると、<InlineMath math="p^{-1}(f^{-1}(W)) = (f \circ p)^{-1}(W)" /> は <InlineMath math="X" /> の開集合である。<InlineMath math="p" /> は商写像なので、Definition 5.4-2 より、<InlineMath math="p^{-1}(f^{-1}(W))" /> が開集合であることは <InlineMath math="f^{-1}(W)" /> が <InlineMath math="Y" /> の開集合であることを意味する。<InlineMath math="W" /> は任意であるから、<InlineMath math="f" /> は連続である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p>商写像の<b>普遍性（Universal Property）</b>（Theorem 5.4-1）に基づき、連続写像 <InlineMath math="f: X \to Z" /> が与えられたとき、<InlineMath math="f" /> が商空間 <InlineMath math="X/{\sim}" /> からの写像として分解可能であるための条件、およびそのときの連続性について述べよ。</p>
+                    <p>位相空間の間の連続な全射 <InlineMath math="p: X \to Y" /> が開写像または閉写像であるならば、<InlineMath math="p" /> は商写像であることを証明せよ。また、これを用いて、射影 <InlineMath math="p_1: \mathbb{R} \times \mathbb{R} \to \mathbb{R}" /> が商写像であることを示せ。（Proposition 5.4-1）</p>
                     <ExerciseSolution>
-                        <p>1) 条件：<InlineMath math="x \sim y \implies f(x) = f(y)" /> が成り立つこと。すなわち、<InlineMath math="f" /> が同一視される点を同じ点へ移す（同値関係と両立する）こと。</p>
-                        <p>2) 結論：このとき、連続写像 <InlineMath math="\bar{f}: X/{\sim} \to Z" /> で <InlineMath math="f = \bar{f} \circ \pi" /> を満たすものが唯一存在する。<InlineMath math="f" /> が連続であれば、誘導された <InlineMath math="\bar{f}" /> も商位相の定義により自動的に連続となる。</p>
+                        <p><InlineMath math="V \subset Y" /> が開集合ならば、<InlineMath math="p" /> の連続性より <InlineMath math="p^{-1}(V)" /> は開集合である。逆向きを示す。<InlineMath math="p^{-1}(V)" /> が開集合であるとする。</p>
+                        <p className="mt-2"><InlineMath math="p" /> が開写像の場合：<InlineMath math="p" /> は全射なので <InlineMath math="V = p(p^{-1}(V))" /> であり、開集合 <InlineMath math="p^{-1}(V)" /> の像として <InlineMath math="V" /> は開集合である。</p>
+                        <p className="mt-2"><InlineMath math="p" /> が閉写像の場合：<InlineMath math="p^{-1}(Y \setminus V) = X \setminus p^{-1}(V)" /> は閉集合であり、<InlineMath math="p" /> は全射なので <InlineMath math="Y \setminus V = p(p^{-1}(Y \setminus V))" /> は閉集合である。よって <InlineMath math="V" /> は開集合である。</p>
+                        <p className="mt-2">いずれの場合も、<InlineMath math="V" /> が開集合であることと <InlineMath math="p^{-1}(V)" /> が開集合であることが同値となり、<InlineMath math="p" /> は商写像である（Definition 5.4-2）。</p>
+                        <p className="mt-2">後半：射影 <InlineMath math="p_1: \mathbb{R} \times \mathbb{R} \to \mathbb{R}" /> は連続な全射であり（Definition 5.2-1）、開写像である（Proposition 5.2-2）。よって前半より商写像である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

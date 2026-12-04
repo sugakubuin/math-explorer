@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -49,6 +49,30 @@ export default function WellOrderedSets() {
                 </ul>
             </ContentBox>
 
+            <p>
+                整列集合の部分集合もまた整列集合になります。この基本的な性質を確認しておきましょう。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-1 (整列集合の部分集合)">
+                <p>整列集合 <InlineMath math="W" /> の部分集合は、<InlineMath math="W" /> の順序の制限により、整列集合である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="A \subset W" /> とする。<InlineMath math="W" /> の全順序の制限により <InlineMath math="A" /> は全順序集合である。<InlineMath math="A" /> の空でない部分集合 <InlineMath math="B" /> は、<InlineMath math="W" /> の空でない部分集合でもあるから、<InlineMath math="W" /> の整列性により最小元をもつ。したがって <InlineMath math="A" /> は整列集合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                整列性は、順序の入れ方に依存する性質です。同じ集合でも、順序を変えると整列集合になったりならなかったりします。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-2 (順序を変えた整列集合)">
+                <p><InlineMath math="\mathbb{N}" /> の部分集合である偶数全体 <InlineMath math="\{0, 2, 4, \dots\}" /> は、命題により整列集合である。</p>
+                <p className="mt-2"><InlineMath math="S = \{1/n \mid n \ge 1\}" /> に通常の順序 <InlineMath math="\le" /> を入れると、<InlineMath math="S" /> 自身に最小元がないので整列集合でない。一方、逆の順序 <InlineMath math="\ge" /> を入れると、空でない部分集合 <InlineMath math="A \subset S" /> の最小元（<InlineMath math="\ge" /> に関する）は、<InlineMath math="A" /> の最大の数 <InlineMath math="1/n_0" />（<InlineMath math="n_0" /> は <InlineMath math="A" /> に現れる <InlineMath math="n" /> の最小値）であり、整列集合になる。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">数学的帰納法の正当化</h2>
@@ -68,14 +92,14 @@ export default function WellOrderedSets() {
                 <p className="mt-4">このとき、すべての自然数 <InlineMath math="n" /> について <InlineMath math="P(n)" /> は真である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (整列性による証明)">
+            <ContentBox type="proof" title="Proof">
                 <p>
                     「命題が偽となる自然数が存在する」と仮定して、矛盾を導く（背理法）。
                 </p>
-                <p className="mt-4">
-                    <InlineMath math="P(n)" /> が偽となる自然数全体の集合を <InlineMath math="F = \{ n \in \mathbb{N} \mid P(n) \text{ is false} \}" /> とする。<br />
-                    仮定より <InlineMath math="F" /> は空でない。<InlineMath math="\mathbb{N}" /> の整列性より、<InlineMath math="F" /> には最小元 <InlineMath math="m" /> が存在する。
-                </p>
+                <p className="mt-4"><InlineMath math="P(n)" /> が偽となる自然数全体の集合を</p>
+                <BlockMath math="F = \{ n \in \mathbb{N} \mid P(n) \text{ is false} \}" />
+                <p className="mt-4">とする。<br />
+                    仮定より <InlineMath math="F" /> は空でない。<InlineMath math="\mathbb{N}" /> の整列性より、<InlineMath math="F" /> には最小元 <InlineMath math="m" /> が存在する。</p>
                 <p className="mt-4">
                     条件(1)より <InlineMath math="P(0)" /> は真なので、<InlineMath math="0 \notin F" />。よって <InlineMath math="m > 0" /> である。<br />
                     すると、<InlineMath math="m-1" /> という自然数が考えられる。
@@ -90,6 +114,20 @@ export default function WellOrderedSets() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p>
+                数学的帰納法を、具体的な命題に適用してみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-3 (数学的帰納法の適用)">
+                <p>すべての自然数 <InlineMath math="n" /> について <InlineMath math="0 + 1 + \cdots + n = n(n + 1)/2" /> を示す。<InlineMath math="P(n)" /> をこの等式とする。<InlineMath math="P(0)" /> は <InlineMath math="0 = 0" /> で成り立つ。<InlineMath math="P(k)" /> を仮定すると、</p>
+                <BlockMath math="0 + 1 + \cdots + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2" />
+                <p className="mt-2">であるから <InlineMath math="P(k + 1)" /> が成り立つ。したがって、すべての <InlineMath math="n" /> について <InlineMath math="P(n)" /> が成り立つ。</p>
+            </ContentBox>
+
+            <p>
+                自然数以外の集合も整列できるのか、という自然な疑問が生まれます。次の備考で、この問いを紹介します。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -8,27 +8,25 @@ export default function Exercises2_5_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>位相空間 <InlineMath math="X" /> から <InlineMath math="Y" /> への写像 <InlineMath math="f: X \to Y" /> が、<b>連続（Continuous）</b>であることの開集合を用いた定義を述べよ。</p>
+                    <p>位相空間の間の写像 <InlineMath math="f: X \to Y" /> が連続であることの定義を述べよ。また、閉集合を用いた同値な条件を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 3.1-1 より、<InlineMath math="Y" /> の任意の開集合 <InlineMath math="V" /> に対して、その逆像 <InlineMath math="f^{-1}(V)" /> が <InlineMath math="X" /> の開集合であるとき、<InlineMath math="f" /> は連続であるという。</p>
+                        <p>Definition 3.1-1 より、<InlineMath math="f" /> が連続であるとは、<InlineMath math="Y" /> の任意の開集合 <InlineMath math="V" /> に対して、逆像 <InlineMath math="f^{-1}(V)" /> が <InlineMath math="X" /> の開集合であることをいう。</p>
+                        <p className="mt-2">Theorem 3.2-1 (2) より、これは <InlineMath math="Y" /> の任意の閉集合 <InlineMath math="F" /> に対して <InlineMath math="f^{-1}(F)" /> が <InlineMath math="X" /> の閉集合であることと同値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p><b>貼り合わせ補題 (Pasting Lemma)</b> の主張（閉集合による有限分割の場合）を述べよ。</p>
+                    <p>写像 <InlineMath math="f: X \to Y" /> が点 <InlineMath math="x \in X" /> において連続であることの定義を、近傍を用いて述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 3.3-1 より、位相空間 <InlineMath math="X" /> が有限個の閉集合の合併 <InlineMath math="X = F_1 \cup \dots \cup F_n" /> であるとき、各 <InlineMath math="F_i" /> への制限 <InlineMath math="f|_{F_i}" /> がそれぞれ連続であれば、写像 <InlineMath math="f: X \to Y" /> は連続である。</p>
+                        <p>Definition 3.1-2 より、<InlineMath math="f(x)" /> の任意の近傍 <InlineMath math="V" /> に対して、<InlineMath math="f(U) \subset V" /> をみたす <InlineMath math="x" /> の近傍 <InlineMath math="U" /> が存在するとき、<InlineMath math="f" /> は <InlineMath math="x" /> において連続であるという。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p><b>初期位相（Initial topology）</b>と<b>終位相（Final topology）</b>の定義を、写像族を連続にすることの観点から簡潔に説明せよ。</p>
+                    <p>写像の族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による初期位相と、写像の族 <InlineMath math="\{g_\alpha: X_\alpha \to Y\}_{\alpha \in \Lambda}" /> による終位相の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 3.4-1 および 3.4-2 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>初期位相：</b> 与えられた写像族 <InlineMath math="\{f_i: X \to Y_i\}" /> をすべて連続にする<b>最粗（最弱）</b>の位相。例：部分空間位相、積位相。</li>
-                            <li><b>終位相：</b> 与えられた写像族 <InlineMath math="\{g_i: X_i \to Y\}" /> をすべて連続にする<b>最細（最強）</b>の位相。例：商位相。</li>
-                        </ul>
+                        <p>Definition 3.4-1 より、初期位相とは、<InlineMath math="X" /> 上の位相のうちすべての <InlineMath math="f_\alpha" /> を連続にするものの中で最も粗い（最小の）位相である。</p>
+                        <p className="mt-2">Definition 3.4-2 より、終位相とは、<InlineMath math="Y" /> 上の位相のうちすべての <InlineMath math="g_\alpha" /> を連続にするものの中で最も細かい（最大の）位相である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -37,45 +35,42 @@ export default function Exercises2_5_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>位相空間 <InlineMath math="(X, \mathcal{O}_X)" /> から <InlineMath math="(Y, \mathcal{O}_Y)" /> への<b>定数写像</b> <InlineMath math="f(x) = y_0" /> （<InlineMath math="y_0 \in Y" /> は定点）が連続であることを示せ。</p>
+                    <p>次の写像の連続性を判定せよ。</p>
+                    <p>(1) 通常の位相をもつ <InlineMath math="\mathbb{R}" /> の写像 <InlineMath math="f(x) = 0\ (x < 0)" />、<InlineMath math="f(x) = 1\ (x \geq 0)" />。</p>
+                    <p>(2) 離散位相をもつ空間 <InlineMath math="X" /> から、任意の位相空間 <InlineMath math="Y" /> への任意の写像。</p>
+                    <p>(3) 任意の位相空間 <InlineMath math="X" /> から、密着位相をもつ空間 <InlineMath math="Y" /> への任意の写像。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="Y" /> の任意の開集合 <InlineMath math="V" /> をとる。</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li>もし <InlineMath math="y_0 \in V" /> ならば、<InlineMath math="f^{-1}(V) = X" /> であり、これは <InlineMath math="X" /> の開集合である。</li>
-                            <li>もし <InlineMath math="y_0 \notin V" /> ならば、<InlineMath math="f^{-1}(V) = \emptyset" /> であり、これも <InlineMath math="X" /> の開集合である。</li>
-                        </ul>
-                        <p className="mt-2">いずれの場合も逆像が開集合となるため、<InlineMath math="f" /> は連続である。</p>
+                        <p>(1) 連続でない。<InlineMath math="V = (1/2, 3/2)" /> は開集合であり、<InlineMath math="f^{-1}(V) = [0, \infty)" /> である。<InlineMath math="0 \in [0, \infty)" /> を含む開区間は負の数を含むので <InlineMath math="[0, \infty)" /> に含まれず、<InlineMath math="[0, \infty)" /> は開集合でない。よって Definition 3.1-1 を満たさない。</p>
+                        <p className="mt-4">(2) 連続である。離散位相ではすべての部分集合が開集合であるから、<InlineMath math="Y" /> の任意の開集合 <InlineMath math="V" /> に対して <InlineMath math="f^{-1}(V)" /> は <InlineMath math="X" /> の開集合である。</p>
+                        <p className="mt-4">(3) 連続である。<InlineMath math="Y" /> の開集合は <InlineMath math="\emptyset" /> と <InlineMath math="Y" /> のみであり、<InlineMath math="f^{-1}(\emptyset) = \emptyset" />、<InlineMath math="f^{-1}(Y) = X" /> はともに <InlineMath math="X" /> の開集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>連続写像 <InlineMath math="f: X \to Y" /> と <InlineMath math="g: Y \to Z" /> の合成写像 <InlineMath math="g \circ f: X \to Z" /> が連続であることを証明せよ。</p>
+                    <p>通常の位相をもつ <InlineMath math="\mathbb{R}" /> について、<InlineMath math="f(x) = x^2" /> が連続であることを、開区間の逆像を調べることで示せ。（Proposition 3.1-1）</p>
                     <ExerciseSolution>
-                        <p>Proposition 3.3-1 より。任意の <InlineMath math="Z" /> の開集合 <InlineMath math="W" /> をとる。</p>
-                        <p>1) <InlineMath math="g" /> は連続であるから、<InlineMath math="g^{-1}(W)" /> は <InlineMath math="Y" /> の開集合である。</p>
-                        <p>2) <InlineMath math="f" /> は連続であるから、その逆像 <InlineMath math="f^{-1}(g^{-1}(W))" /> は <InlineMath math="X" /> の開集合である。</p>
-                        <p>3) 合成写像の逆像の性質より、<InlineMath math="(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))" />。これが開集合であるため、<InlineMath math="g \circ f" /> は連続である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>開区間全体は通常の位相の開基であるから、Proposition 3.1-1 (1) より、任意の開区間 <InlineMath math="(a, b)" /> の逆像が開集合であることを示せばよい。<InlineMath math="f^{-1}((a, b)) = \{ x \mid a < x^2 < b \}" /> を場合分けして求める。</p>
+                        <p className="mt-2"><InlineMath math="b \leq 0" /> のとき、<InlineMath math="x^2 \geq 0 \geq b" /> なので <InlineMath math="f^{-1}((a, b)) = \emptyset" /> である。</p>
+                        <p className="mt-2"><InlineMath math="a < 0 < b" /> のとき、条件は <InlineMath math="x^2 < b" />、すなわち <InlineMath math="f^{-1}((a, b)) = (-\sqrt{b}, \sqrt{b})" /> である。</p>
+                        <p className="mt-2"><InlineMath math="0 \leq a < b" /> のとき、条件は <InlineMath math="\sqrt{a} < |x| < \sqrt{b}" /> であり、<InlineMath math="f^{-1}((a, b)) = (-\sqrt{b}, -\sqrt{a}) \cup (\sqrt{a}, \sqrt{b})" /> である。</p>
+                        <p className="mt-2">いずれの場合も開区間の和集合（または空集合）なので開集合である。よって <InlineMath math="f" /> は連続である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>部分集合 <InlineMath math="A \subset X" /> において、<InlineMath math="A" /> に相対位相（部分空間位相）を導入したとき、包含写像 <InlineMath math="i: A \to X" /> が連続であることを示せ。</p>
+                    <p><InlineMath math="\mathcal{O}_{\mathrm{std}}" /> を <InlineMath math="\mathbb{R}" /> の通常の位相、<InlineMath math="\mathcal{O}_S" /> をゾルゲンフライ位相（<InlineMath math="[a, b)" /> を開基とする位相）とする。恒等写像 <InlineMath math="\mathrm{id}: (\mathbb{R}, \mathcal{O}_S) \to (\mathbb{R}, \mathcal{O}_{\mathrm{std}})" /> と、<InlineMath math="\mathrm{id}: (\mathbb{R}, \mathcal{O}_{\mathrm{std}}) \to (\mathbb{R}, \mathcal{O}_S)" /> の連続性をそれぞれ判定せよ。ただし <InlineMath math="\mathcal{O}_{\mathrm{std}} \subsetneq \mathcal{O}_S" /> であることは用いてよい。</p>
                     <ExerciseSolution>
-                        <p>Proposition 3.3-2 および 3.4-1 より。相対位相の定義では、<InlineMath math="A" /> の開集合は 「<InlineMath math="X" /> の開集合 <InlineMath math="U" /> と <InlineMath math="A" /> の共通部分 <InlineMath math="U \cap A" />」 として定められる。</p>
-                        <p>任意の <InlineMath math="X" /> の開集合 <InlineMath math="U" /> に対して、その包含写像による逆像は <InlineMath math="i^{-1}(U) = U \cap A" /> である。これは相対位相の定義そのものによって <InlineMath math="A" /> の開集合である。よって包含写像は連続である。</p>
+                        <p>Proposition 3.1-2 より、恒等写像 <InlineMath math="\mathrm{id}: (X, \mathcal{O}_1) \to (X, \mathcal{O}_2)" /> が連続であることは、<InlineMath math="\mathcal{O}_2 \subset \mathcal{O}_1" /> と同値である。</p>
+                        <p className="mt-2"><InlineMath math="\mathrm{id}: (\mathbb{R}, \mathcal{O}_S) \to (\mathbb{R}, \mathcal{O}_{\mathrm{std}})" /> は、<InlineMath math="\mathcal{O}_{\mathrm{std}} \subset \mathcal{O}_S" /> であるから連続である。</p>
+                        <p className="mt-2"><InlineMath math="\mathrm{id}: (\mathbb{R}, \mathcal{O}_{\mathrm{std}}) \to (\mathbb{R}, \mathcal{O}_S)" /> は、<InlineMath math="\mathcal{O}_S \subset \mathcal{O}_{\mathrm{std}}" /> が成り立たないので連続でない。実際、<InlineMath math="[0, 1) \in \mathcal{O}_S" /> であるが、その逆像 <InlineMath math="[0, 1)" /> は通常の位相の開集合でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>実数 <InlineMath math="\mathbb{R}" /> 上の通常の位相を考え、絶対値関数 <InlineMath math="f(x) = |x|" /> が連続であることを示せ。</p>
+                    <p><InlineMath math="f(x) = x\ (x \geq 0)" />、<InlineMath math="f(x) = -x\ (x \leq 0)" /> で定まる写像 <InlineMath math="f: \mathbb{R} \to \mathbb{R}" /> が連続であることを、貼り合わせ補題を用いて示せ。また、<InlineMath math="F_1 = (-\infty, 0)" />、<InlineMath math="F_2 = [0, \infty)" /> 上で <InlineMath math="g = 0,\ 1" /> とおいた <InlineMath math="g: \mathbb{R} \to \mathbb{R}" /> が連続でないことから、貼り合わせ補題で「閉集合」の仮定が必要であることを説明せよ。（Lemma 3.3-1）</p>
                     <ExerciseSolution>
-                        <p>貼り合わせ補題（Theorem 3.3-1）を用いる。実数全体を二つの閉集合 <InlineMath math="F_1 = [0, +\infty)" /> と <InlineMath math="F_2 = (-\infty, 0]" /> に分ける。</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><InlineMath math="F_1" /> 上では <InlineMath math="f(x) = x" />。これは恒等写像であり連続である。</li>
-                            <li><InlineMath math="F_2" /> 上では <InlineMath math="f(x) = -x" />。これは連続な線形写像である。</li>
-                        </ul>
-                        <p>どちらの閉集合上でも連続であり、共通部分 <InlineMath math="\{0\}" /> において関数の値は一致している（共に0）。よって貼り合わせ補題より <InlineMath math="f(x)" /> は全体で連続である。</p>
+                        <p><InlineMath math="F_1 = (-\infty, 0]" />、<InlineMath math="F_2 = [0, \infty)" /> はともに閉集合であり、<InlineMath math="\mathbb{R} = F_1 \cup F_2" /> である。<InlineMath math="f_1(x) = -x" />（<InlineMath math="F_1" /> 上）と <InlineMath math="f_2(x) = x" />（<InlineMath math="F_2" /> 上）はそれぞれ連続であり、共通部分 <InlineMath math="F_1 \cap F_2 = \{0\}" /> では <InlineMath math="f_1(0) = f_2(0) = 0" /> で一致する。したがって Lemma 3.3-1 より、<InlineMath math="f" /> は連続である。</p>
+                        <p className="mt-2">後半：<InlineMath math="g" /> は <InlineMath math="F_1" /> 上で定数 <InlineMath math="0" />、<InlineMath math="F_2" /> 上で定数 <InlineMath math="1" /> であり、それぞれの上では連続で、<InlineMath math="F_1 \cap F_2 = \emptyset" /> なので貼り合わせの条件も満たす。しかし <InlineMath math="g" /> は問題 4 (1) の写像と一致し、連続でない。<InlineMath math="\mathbb{R} = F_1 \cup F_2" /> と覆えるが、<InlineMath math="F_1 = (-\infty, 0)" /> は閉集合でないので、Lemma 3.3-1 の仮定が満たされない。これは「閉集合」の仮定が外せないことを示している。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -84,33 +79,37 @@ export default function Exercises2_5_Chapter3() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>写像 <InlineMath math="f: X \to Y" /> が連続であるための必要十分条件は、任意の閉集合 <InlineMath math="F \subset Y" /> に対して <InlineMath math="f^{-1}(F)" /> が <InlineMath math="X" /> の閉集合であることであることを証明せよ。</p>
+                    <p>位相空間の間の写像 <InlineMath math="f: X \to Y" /> について、次の3条件が同値であることを証明せよ。（Theorem 3.2-1）</p>
+                    <p>(1) <InlineMath math="f" /> は連続である。</p>
+                    <p>(2) <InlineMath math="Y" /> の任意の閉集合 <InlineMath math="F" /> に対し、<InlineMath math="f^{-1}(F)" /> は <InlineMath math="X" /> の閉集合である。</p>
+                    <p>(3) 任意の部分集合 <InlineMath math="A \subset X" /> に対し、<InlineMath math="f(\overline{A}) \subset \overline{f(A)}" /> が成り立つ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 3.2-1 より。補集合の性質と連続性の定義を用いる。</p>
-                        <p>1) (<InlineMath math="\implies" />) <InlineMath math="F" /> を <InlineMath math="Y" /> の閉集合とする。このとき <InlineMath math="Y \setminus F" /> は開集合である。<InlineMath math="f" /> の連続性から <InlineMath math="f^{-1}(Y \setminus F) = X \setminus f^{-1}(F)" /> は <InlineMath math="X" /> の開集合である。したがって、その補集合である <InlineMath math="f^{-1}(F)" /> は閉集合である。</p>
-                        <p>2) (<InlineMath math="\impliedby" />) 任意の開集合 <InlineMath math="V \subset Y" /> をとる。補集合 <InlineMath math="Y \setminus V" /> は閉集合であり、仮定より <InlineMath math="f^{-1}(Y \setminus V) = X \setminus f^{-1}(V)" /> は閉集合である。したがって、その補集合 <InlineMath math="f^{-1}(V)" /> は開集合であり、<InlineMath math="f" /> は連続である。</p>
+                        <p>(1) <InlineMath math="\Leftrightarrow" /> (2)：<InlineMath math="f^{-1}(Y \setminus F) = X \setminus f^{-1}(F)" /> であり、閉集合は開集合の補集合であるから、(1) と (2) は互いに言い換えられる。</p>
+                        <p className="mt-2">(1) <InlineMath math="\Rightarrow" /> (3)：<InlineMath math="x \in \overline{A}" /> とし、<InlineMath math="f(x)" /> を含む任意の開集合 <InlineMath math="V" /> をとる。(1) より <InlineMath math="f^{-1}(V)" /> は <InlineMath math="x" /> を含む開集合であるから、Proposition 2.2-2 (1) より <InlineMath math="f^{-1}(V) \cap A \neq \emptyset" /> である。点 <InlineMath math="a" /> をこの共通部分からとると、<InlineMath math="f(a) \in V \cap f(A)" /> であるから <InlineMath math="V \cap f(A) \neq \emptyset" /> である。<InlineMath math="V" /> は任意なので、Proposition 2.2-2 (1) より <InlineMath math="f(x) \in \overline{f(A)}" /> である。</p>
+                        <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="F" /> を <InlineMath math="Y" /> の閉集合とし、<InlineMath math="A = f^{-1}(F)" /> とおく。(3) より <InlineMath math="f(\overline{A}) \subset \overline{f(A)} \subset \overline{F} = F" /> である（<InlineMath math="f(A) \subset F" /> と <InlineMath math="F" /> が閉集合であることによる）。したがって <InlineMath math="\overline{A} \subset f^{-1}(F) = A" /> であり、<InlineMath math="\overline{A} = A" /> となる。よって <InlineMath math="A = f^{-1}(F)" /> は閉集合である（Proposition 2.2-1）。</p>
+                        <p className="mt-2">以上より (1) <InlineMath math="\Leftrightarrow" /> (2)、(1) <InlineMath math="\Rightarrow" /> (3) <InlineMath math="\Rightarrow" /> (2) <InlineMath math="\Rightarrow" /> (1) が成り立ち、3条件は同値である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>写像 <InlineMath math="f: X \to Y" /> が連続であれば、任意の部分集合 <InlineMath math="A \subset X" /> に対して <InlineMath math="f(\overline{A}) \subset \overline{f(A)}" /> が成り立つことを証明せよ。</p>
+                    <p><InlineMath math="X" /> に写像族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による初期位相が入っているとする。位相空間 <InlineMath math="Z" /> からの写像 <InlineMath math="g: Z \to X" /> が連続であることは、すべての <InlineMath math="\alpha" /> について <InlineMath math="f_\alpha \circ g: Z \to Y_\alpha" /> が連続であることと同値であることを証明せよ。（Theorem 3.4-1）</p>
                     <ExerciseSolution>
-                        <p>1) <InlineMath math="\overline{f(A)}" /> は <InlineMath math="Y" /> の閉集合である。</p>
-                        <p>2) <InlineMath math="f" /> が連続であれば、その逆像 <InlineMath math="f^{-1}(\overline{f(A)})" /> は <InlineMath math="X" /> の閉集合である。</p>
-                        <p>3) <InlineMath math="f(A) \subset \overline{f(A)}" /> より、<InlineMath math="A \subset f^{-1}(\overline{f(A)})" /> が成り立つ。</p>
-                        <p>4) 閉包の性質（包含集合のうち最小の閉集合であること）より、<InlineMath math="\overline{A} \subset f^{-1}(\overline{f(A)})" /> となる。これに <InlineMath math="f" /> を施すと <InlineMath math="f(\overline{A}) \subset \overline{f(A)}" /> を得る。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) 初期位相の定義（Definition 3.4-1）より、各 <InlineMath math="f_\alpha" /> は連続である。<InlineMath math="g" /> が連続ならば、合成写像の連続性（Proposition 3.3-1）より <InlineMath math="f_\alpha \circ g" /> は連続である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての <InlineMath math="f_\alpha \circ g" /> が連続であるとする。Proposition 3.4-1 より、初期位相は <InlineMath math="\mathcal{S} = \{ f_\alpha^{-1}(U) \mid \alpha \in \Lambda,\ U \in \mathcal{O}_\alpha \}" /> を準開基とする位相である。<InlineMath math="S = f_\alpha^{-1}(U) \in \mathcal{S}" /> に対し、</p>
+                        <p className="mt-2 ml-4"><InlineMath math="g^{-1}(S) = g^{-1}(f_\alpha^{-1}(U)) = (f_\alpha \circ g)^{-1}(U)" /></p>
+                        <p>は、<InlineMath math="f_\alpha \circ g" /> の連続性より <InlineMath math="Z" /> の開集合である。したがって、準開基による連続性の判定（Proposition 3.1-1 (2)）より、<InlineMath math="g" /> は連続である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>開基 <InlineMath math="\mathcal{B}" /> を持つ位相空間 <InlineMath math="Y" /> への写像 <InlineMath math="f: X \to Y" /> が連続であるための必要十分条件は、任意の開基の元 <InlineMath math="B \in \mathcal{B}" /> に対して <InlineMath math="f^{-1}(B)" /> が <InlineMath math="X" /> の開集合となることであることを示せ。</p>
+                    <p><InlineMath math="Y" /> に写像族 <InlineMath math="\{f_\alpha: X_\alpha \to Y\}_{\alpha \in \Lambda}" /> による終位相が入っているとする。位相空間 <InlineMath math="Z" /> への写像 <InlineMath math="h: Y \to Z" /> が連続であることは、すべての <InlineMath math="\alpha" /> について <InlineMath math="h \circ f_\alpha: X_\alpha \to Z" /> が連続であることと同値であることを証明せよ。（Theorem 3.4-2）</p>
                     <ExerciseSolution>
-                        <p>1) 必要性は、開基の元が開集合であることから自明である。</p>
-                        <p>2) 十分性について。任意の開集合 <InlineMath math="U \subset Y" /> をとる。開基の定義より、<InlineMath math="U = \bigcup_{\lambda \in \Lambda} B_\lambda" /> （各 <InlineMath math="B_\lambda \in \mathcal{B}" />）と表せる。</p>
-                        <p>3) 逆像の集合演算に関する性質より、<InlineMath math="f^{-1}(U) = f^{-1}(\bigcup B_\lambda) = \bigcup f^{-1}(B_\lambda)" /> となる。</p>
-                        <p>4) 仮定より各 <InlineMath math="f^{-1}(B_\lambda)" /> は開集合である。位相の公理により、開集合の任意個の合併は開集合であるから、<InlineMath math="f^{-1}(U)" /> もまた開集合である。よって <InlineMath math="f" /> は連続である。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) 終位相の定義（Definition 3.4-2）より各 <InlineMath math="f_\alpha" /> は連続であるから、<InlineMath math="h" /> が連続ならば、合成写像の連続性（Proposition 3.3-1）より <InlineMath math="h \circ f_\alpha" /> は連続である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての <InlineMath math="h \circ f_\alpha" /> が連続であるとする。<InlineMath math="W" /> を <InlineMath math="Z" /> の開集合とする。各 <InlineMath math="\alpha" /> について</p>
+                        <p className="mt-2 ml-4"><InlineMath math="f_\alpha^{-1}(h^{-1}(W)) = (h \circ f_\alpha)^{-1}(W)" /></p>
+                        <p>は <InlineMath math="X_\alpha" /> の開集合である。Proposition 3.4-2 より、終位相は「すべての <InlineMath math="\alpha" /> について <InlineMath math="f_\alpha^{-1}(V)" /> が開集合となる <InlineMath math="V \subset Y" /> 全体」であるから、<InlineMath math="h^{-1}(W)" /> は <InlineMath math="Y" /> の開集合である。<InlineMath math="W" /> は任意であるから、<InlineMath math="h" /> は連続である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

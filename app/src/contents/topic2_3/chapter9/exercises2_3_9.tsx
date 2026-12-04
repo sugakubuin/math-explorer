@@ -8,55 +8,28 @@ export default function Exercises2_3_Chapter9() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="9" number={1}>
-                    <p>
-                        有界閉区間 <InlineMath math="[a, b]" /> の<b>分割</b>（ Definition 9.1-1 ）の定義を記せ。また、分割の大きさを測る「大きさ（メッシュ）」の定義も述べよ。
-                    </p>
+                    <p>有界関数 <InlineMath math="f" /> と <InlineMath math="[a, b]" /> の分割 <InlineMath math="\Delta = \{x_0, \ldots, x_n\}" /> に対する上リーマン和 <InlineMath math="U(f, \Delta)" /> と下リーマン和 <InlineMath math="L(f, \Delta)" /> の定義を述べよ。また、分割を細かくしたときの変化と、異なる分割の間の大小関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            区間 <InlineMath math="[a, b]" /> において、
-                            <BlockMath math="\Delta = \{x_0, x_1, x_2, \dots, x_n\}" />
-                            ただし <InlineMath math="a = x_0 < x_1 < x_2 < \dots < x_n = b" /> を満たす有限個の点の集合を<b>分割</b>と呼ぶ。
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300">
-                            分割の<b>大きさ</b> <InlineMath math="|\Delta|" /> は、小区間 <InlineMath math="I_i = [x_{i-1}, x_i]" /> の幅の最大値、すなわち
-                            <BlockMath math="|\Delta| = \max_{1 \leq i \leq n} (x_i - x_{i-1})" />
-                            で定義される。
-                        </p>
+                        <p><InlineMath math="M_i = \sup_{[x_{i-1}, x_i]} f" />、<InlineMath math="m_i = \inf_{[x_{i-1}, x_i]} f" /> とおき</p>
+                        <BlockMath math="U(f, \Delta) = \sum_{i=1}^n M_i(x_i - x_{i-1}), \qquad L(f, \Delta) = \sum_{i=1}^n m_i(x_i - x_{i-1})" />
+                        <p className="mt-2">と定める（Definition 9.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="\Delta_2" /> が <InlineMath math="\Delta_1" /> の細分ならば、<InlineMath math="L(f, \Delta_1) \leq L(f, \Delta_2) \leq U(f, \Delta_2) \leq U(f, \Delta_1)" /> である（Proposition 9.1-1）。任意の 2 つの分割 <InlineMath math="\Delta" />、<InlineMath math="\Delta'" /> について <InlineMath math="L(f, \Delta) \leq U(f, \Delta')" /> である（Proposition 9.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={2}>
-                    <p>
-                        有界関数 <InlineMath math="f" /> と分割 <InlineMath math="\Delta" /> に対して定義される<b>ダルブーの上和</b> <InlineMath math="U(f, \Delta)" /> と<b>下和</b> <InlineMath math="L(f, \Delta)" /> の定義式を記せ。
-                    </p>
+                    <p>上積分・下積分とリーマン可積分性の定義を述べよ。また、<InlineMath math="[0, 1]" /> 上のディリクレ関数（有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" />）が可積分でないことを説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            小区間 <InlineMath math="I_i = [x_{i-1}, x_i]" /> における <InlineMath math="f" /> の上限を <InlineMath math="M_i" />、下限を <InlineMath math="m_i" />、幅を <InlineMath math="\Delta x_i" /> とすると：
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-4 ml-4 text-slate-700 dark:text-slate-300">
-                            <li>
-                                <b>上和:</b> <InlineMath math="U(f, \Delta) = \sum_{i=1}^n M_i \Delta x_i \quad \text{where } M_i = \sup_{x \in I_i} f(x)" />
-                            </li>
-                            <li>
-                                <b>下和:</b> <InlineMath math="L(f, \Delta) = \sum_{i=1}^n m_i \Delta x_i \quad \text{where } m_i = \inf_{x \in I_i} f(x)" />
-                            </li>
-                        </ul>
+                        <p>下和の上限を下積分、上和の下限を上積分という（Definition 9.2-1）。両者が一致するとき <InlineMath math="f" /> はリーマン可積分であるといい、その値を <InlineMath math="\int_a^b f(x)\,dx" /> と書く（Definition 9.2-2）。</p>
+                        <p className="mt-2">どの小区間にも有理数と無理数が含まれるので、任意の分割で <InlineMath math="M_i = 1" />、<InlineMath math="m_i = 0" /> である。よって上和は常に <InlineMath math="1" />、下和は常に <InlineMath math="0" /> で、上積分 <InlineMath math="1" /> と下積分 <InlineMath math="0" /> が一致しないので可積分でない（Example 9.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>
-                        有界関数 <InlineMath math="f" /> が有界閉区間 <InlineMath math="[a, b]" /> 上で<b>リーマン可積分</b>であることの、ダルブーの和を用いた必要十分条件（可積分条件）を記せ。
-                    </p>
+                    <p>リーマン可積分であるための必要十分条件を、上和と下和を用いて述べよ。また、この条件から可積分性が保証される関数のクラスを 2 つ挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定義によれば、上積分と下積分が一致することであるが、実用的な判定条件は次の通りである：
-                        </p>
-                        <p className="mt-2 text-slate-700 dark:text-slate-300 font-bold">
-                            任意の <InlineMath math="\varepsilon > 0" /> に対して、ある分割 <InlineMath math="\Delta" /> が存在して、
-                            <BlockMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" />
-                            が成り立つことである。
-                        </p>
+                        <p>有界関数 <InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で可積分であるための必要十分条件は、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> となる分割 <InlineMath math="\Delta" /> が存在することである（Theorem 9.2-1）。</p>
+                        <p className="mt-2">閉区間上の連続関数（Theorem 9.2-2）と、閉区間上の単調関数（Theorem 9.2-3）は可積分である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -65,71 +38,45 @@ export default function Exercises2_3_Chapter9() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p>
-                        関数 <InlineMath math="f(x) = x" /> を区間 <InlineMath math="[0, 1]" /> 上で積分する場合を考える。<InlineMath math="n" /> 等分による分割を <InlineMath math="\Delta_n" /> とするとき、上和 <InlineMath math="U(f, \Delta_n)" /> と下和 <InlineMath math="L(f, \Delta_n)" /> をそれぞれ計算せよ。
-                    </p>
+                    <p><InlineMath math="f(x) = x" /> と <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割 <InlineMath math="\Delta_n" /> について、<InlineMath math="U(f, \Delta_n)" /> と <InlineMath math="L(f, \Delta_n)" /> を求めよ。また、<InlineMath math="\int_0^1 x\,dx = \frac{1}{2}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            分割点 <InlineMath math="x_i = i/n" />、小区間の幅 <InlineMath math="\Delta x_i = 1/n" /> である。<InlineMath math="f(x) = x" /> は単調増加なので、<InlineMath math="I_i = [\frac{i-1}{n}, \frac{i}{n}]" /> における上限・下限は端点での値と一致する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-4 mt-4 ml-4">
-                            <li>
-                                <b>下和:</b>
-                                <BlockMath math="\begin{aligned} L(f, \Delta_n) &= \sum_{i=1}^n \frac{i-1}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \sum_{k=0}^{n-1} k \\ &= \frac{1}{n^2} \frac{(n-1)n}{2} = \frac{1}{2} - \frac{1}{2n} \end{aligned}" />
-                            </li>
-                            <li>
-                                <b>上和:</b>
-                                <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \sum_{i=1}^n \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \sum_{i=1}^n i \\ &= \frac{1}{n^2} \frac{n(n+1)}{2} = \frac{1}{2} + \frac{1}{2n} \end{aligned}" />
-                            </li>
-                        </ul>
+                        <p><InlineMath math="f" /> は単調増加なので、小区間 <InlineMath math="\left[\frac{i - 1}{n}, \frac{i}{n}\right]" /> で <InlineMath math="M_i = \frac{i}{n}" />、<InlineMath math="m_i = \frac{i - 1}{n}" /> である。</p>
+                        <BlockMath math="U(f, \Delta_n) = \sum_{i=1}^n \frac{i}{n^2} = \frac{n + 1}{2n}, \qquad L(f, \Delta_n) = \sum_{i=1}^n \frac{i - 1}{n^2} = \frac{n - 1}{2n}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="U - L = \frac{1}{n} \to 0" /> なので可積分である（Theorem 9.2-1）。積分値は <InlineMath math="L(f, \Delta_n)" /> と <InlineMath math="U(f, \Delta_n)" /> の間にあり、両者は <InlineMath math="\frac{1}{2}" /> に収束するので、<InlineMath math="\int_0^1 x\,dx = \frac{1}{2}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p>
-                        分割を細かく（細分）すると、上和は減少し（削られ）、下和は増加（補填）することを、小区間を1つ分ける図形的なイメージに基づいて説明せよ。
-                    </p>
+                    <p><InlineMath math="f(x) = x^2" /> と <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割について上和と下和を求め、<InlineMath math="\int_0^1 x^2\,dx = \frac{1}{3}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1つの小区間 <InlineMath math="I" /> を点 <InlineMath math="p" /> で2つの小区間 <InlineMath math="I_1, I_2" /> に分割することを考える。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-4 ml-4 text-slate-700 dark:text-slate-300">
-                            <li>
-                                <b>下和</b>の場合：元の区間の最小値 <InlineMath math="m" /> よりも、細分された各区間の最小値 <InlineMath math="m_1, m_2" /> のほうが「内側の隙間」が埋められるため、値は小さくならない（<InlineMath math="m \leq m_1, m \leq m_2" />）。したがって面積の合計は増える。
-                            </li>
-                            <li>
-                                <b>上和</b>の場合：元の区間の最大値 <InlineMath math="M" /> よりも、細分された各区間の最大値 <InlineMath math="M_1, M_2" /> のほうが「はみ出した部分」が削られるため、値は大きくならない（<InlineMath math="M \geq M_1, M \geq M_2" />）。したがって面積の合計は減る。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="f" /> は <InlineMath math="[0, 1]" /> で単調増加なので、<InlineMath math="M_i = \frac{i^2}{n^2}" />、<InlineMath math="m_i = \frac{(i - 1)^2}{n^2}" /> である。<InlineMath math="\sum_{i=1}^n i^2 = \frac{n(n + 1)(2n + 1)}{6}" /> より</p>
+                        <BlockMath math="U = \frac{1}{n^3}\sum_{i=1}^n i^2 = \frac{(n + 1)(2n + 1)}{6n^2}, \qquad L = \frac{1}{n^3}\sum_{i=0}^{n-1} i^2 = \frac{(n - 1)(2n - 1)}{6n^2}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">どちらも <InlineMath math="\frac{1}{3}" /> に収束し、下積分と上積分はその間にあるので、両者は <InlineMath math="\frac{1}{3}" /> に等しい（Definition 9.2-2、Example 9.1-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={6}>
-                    <p>
-                        連続関数がリーマン可積分であることの証明において、<b>一様連続性</b>（ Chapter 5 ）がどのように使われているか概説せよ。
-                    </p>
+                    <p>リーマン和を定積分とみなして、次の極限を求めよ。</p>
+                    <BlockMath math="\lim_{n \to \infty}\left(\frac{1}{n + 1} + \frac{1}{n + 2} + \cdots + \frac{1}{2n}\right)" />
                     <ExerciseSolution>
-                        <p>
-                            Theorem 9.2-2 の証明のロジックを説明する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li>可積分性を示すには、<InlineMath math="U - L" /> を任意に小さくできる分割を見つければよい。</li>
-                            <li>閉区間上の連続関数は<b>一様連続</b>である（ハイネ・カントールの定理）。したがって、どんなに小さな <InlineMath math="\varepsilon" /> に対しても、適切な細かさの分割をとれば、各小区間内での最大値と最小値の差 <InlineMath math="M_i - m_i" /> を区間全体で一様に（均一に）小さくできる。</li>
-                            <li>この一様性により、偏差の合計である差分 <InlineMath math="\sum (M_i - m_i) \Delta x_i" /> を、区間の全幅 <InlineMath math="b-a" /> との関係から <InlineMath math="\varepsilon(b-a)" /> として制御可能となるため、可積分性が保証される。</li>
-                        </ol>
+                        <BlockMath math="\sum_{k=1}^n \frac{1}{n + k} = \sum_{k=1}^n \frac{1}{1 + \frac{k}{n}} \cdot \frac{1}{n}" />
+                        <p className="mt-2">は、<InlineMath math="f(x) = \frac{1}{1 + x}" /> の <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割に関するリーマン和（各小区間の右端で評価）である。<InlineMath math="f" /> は連続なので可積分であり（Theorem 9.2-2）、分割の幅が <InlineMath math="0" /> に近づくときリーマン和は積分に収束する（Theorem 9.2-4）。よって</p>
+                        <BlockMath math="\lim_{n \to \infty}\sum_{k=1}^n \frac{1}{n + k} = \int_0^1 \frac{dx}{1 + x} = \ln 2" />
+                        <p className="mt-2">である（Example 9.2-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={7}>
-                    <p>
-                        積分の線形性（ Proposition 9.3-1 ）を用いて、次の値を求めよ。ただし <InlineMath math="f, g" /> は可積分とする。
-                        <BlockMath math="\int_1^3 \{2f(x) - 3g(x)\} dx \\ \left( \text{ただし } \int_1^3 f(x) dx = 5, \ \int_1^3 g(x) dx = 2 \right)" />
-                    </p>
+                    <p>次を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\frac{d}{dx}\int_0^{x^2}\sin(t^2)\,dt" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\int_0^\pi \sin x\,dx" /></p>
                     <ExerciseSolution>
-                        <p>
-                            積分の線形性により、定数倍を外に出し、加法を分割することができる。
-                        </p>
-                        <BlockMath math="\begin{aligned} \int_1^3 \{2f(x) - 3g(x)\} dx &= 2\int_1^3 f(x) dx - 3\int_1^3 g(x) dx \\ &= 2(5) - 3(2) \\ &= 10 - 6 = 4 \end{aligned}" />
+                        <p>(1) <InlineMath math="F(u) = \int_0^u \sin(t^2)\,dt" /> とおくと、第 1 基本定理（Theorem 9.4-1）より <InlineMath math="F'(u) = \sin(u^2)" /> である。合成関数の微分より</p>
+                        <BlockMath math="\frac{d}{dx}F(x^2) = F'(x^2) \cdot 2x = 2x\sin(x^4)" />
+                        <p className="mt-2">である（Example 9.4-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="G(x) = -\cos x" /> は <InlineMath math="G' = \sin x" /> をみたすので、第 2 基本定理（Theorem 9.4-2）より <InlineMath math="\int_0^\pi \sin x\,dx = -\cos\pi + \cos 0 = 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -138,67 +85,37 @@ export default function Exercises2_3_Chapter9() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="9" number={8}>
-                    <p>
-                        有界閉区間上において、単調増加（または単調減少）な関数は必ずリーマン可積分であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="[0, 1]" /> 上の関数 <InlineMath math="f" /> を、<InlineMath math="x = \frac{1}{2}" /> で <InlineMath math="f\left(\frac{1}{2}\right) = 1" />、それ以外の点で <InlineMath math="f(x) = 0" /> と定める。<InlineMath math="f" /> は可積分で <InlineMath math="\int_0^1 f(x)\,dx = 0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 9.2-3 の証明を等分割を用いて構成する。
-                            <InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の単調増加関数とする。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li>区間を <InlineMath math="n" /> 等分する。幅は <InlineMath math="h = \frac{b-a}{n}" /> である。</li>
-                            <li>各小区間 <InlineMath math="I_i = [x_{i-1}, x_i]" /> において、単調性より <InlineMath math="M_i = f(x_i)" /> かつ <InlineMath math="m_i = f(x_{i-1})" /> である。</li>
-                            <li>上和と下和の差を計算する。
-                                <BlockMath math="\begin{aligned} U(f, \Delta_n) - L(f, \Delta_n) &= \sum_{i=1}^n \{f(x_i) - f(x_{i-1})\} h \\ &= h \cdot \{f(x_n) - f(x_0)\} \\ &= \frac{b-a}{n} \{f(b) - f(a)\} \end{aligned}" />
-                            </li>
-                            <li>ここで <InlineMath math="n \to \infty" /> とすれば、右辺は <InlineMath math="0" /> に収束する。</li>
-                            <li>したがって、任意の <InlineMath math="\varepsilon" /> に対し、十分に大きい <InlineMath math="n" /> を選べば差を <InlineMath math="\varepsilon" /> 未満にできるため、可積分である。</li>
-                        </ol>
+                        <p><InlineMath math="0 < \delta < \frac{1}{2}" /> について分割 <InlineMath math="\Delta_\delta = \left\{0, \frac{1}{2} - \delta, \frac{1}{2} + \delta, 1\right\}" /> を考える。両端の小区間では <InlineMath math="f = 0" /> なので <InlineMath math="M_i = m_i = 0" /> である。中央の小区間では <InlineMath math="M_2 = 1" />、<InlineMath math="m_2 = 0" /> である。よって</p>
+                        <BlockMath math="U(f, \Delta_\delta) = 2\delta, \qquad L(f, \Delta_\delta) = 0" />
+                        <p className="mt-2">である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta < \frac{\varepsilon}{2}" /> とすれば <InlineMath math="U - L < \varepsilon" /> なので、Theorem 9.2-1 より可積分である。</p>
+                        <p className="mt-2">任意の分割で、どの小区間にも <InlineMath math="f = 0" /> となる点があるので、下和は常に <InlineMath math="0" /> であり、下積分は <InlineMath math="0" /> である。可積分なので積分値も <InlineMath math="0" /> である（Example 9.2-4）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={9}>
-                    <p>
-                        区間 <InlineMath math="[0, 1]" /> 上のディリクレ関数（有理数で 1、無理数で 0）がいかなる分割に対してもリーマン可積分ではないことを、上積分と下積分の不一致を用いて示せ。
-                    </p>
+                    <p><InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の連続関数で、<InlineMath math="f \geq 0" /> かつ <InlineMath math="\int_a^b f(x)\,dx = 0" /> とする。<InlineMath math="[a, b]" /> 上で <InlineMath math="f \equiv 0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            実数の<b>稠密性</b>（ Chapter 2 ）を用いる。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
-                            <li>いかなる小区間 <InlineMath math="I_i = [x_{i-1}, x_i]" /> にも、必ず有理数と無理数が含まれる。</li>
-                            <li>そのため、すべての小区間において上限は <InlineMath math="M_i = 1" />、下限は <InlineMath math="m_i = 0" /> となる。</li>
-                        </ul>
-                        <p className="mt-4">
-                            このとき、任意の分割 <InlineMath math="\Delta" /> に対して：
-                        </p>
-                        <BlockMath math="\begin{aligned} L(f, \Delta) &= \sum 0 \cdot \Delta x_i = 0 \\ U(f, \Delta) &= \sum 1 \cdot \Delta x_i = 1 \cdot (b-a) = 1 \end{aligned}" />
-                        <p className="mt-4">
-                            下積分（下和の上限）は <InlineMath math="0" />、上積分（上和の下限）は <InlineMath math="1" /> となり、これらが一致しないため、リーマン可積分ではない。
-                        </p>
+                        <p>ある <InlineMath math="c \in [a, b]" /> で <InlineMath math="f(c) > 0" /> と仮定する。連続性より、<InlineMath math="|x - c| < \delta" /> かつ <InlineMath math="x \in [a, b]" /> ならば <InlineMath math="f(x) > \frac{f(c)}{2}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 4.1-1）。<InlineMath math="[a, b]" /> と <InlineMath math="(c - \delta, c + \delta)" /> の共通部分は、長さ <InlineMath math="\eta > 0" /> の閉区間 <InlineMath math="[p, q]" /> を含む。</p>
+                        <p className="mt-2">積分の区間加法性（Proposition 9.3-3）と単調性（Proposition 9.3-2）より</p>
+                        <BlockMath math="\int_a^b f(x)\,dx \geq \int_p^q f(x)\,dx \geq \frac{f(c)}{2}\eta > 0" />
+                        <p className="mt-2">である。最初の不等号は <InlineMath math="[a, p]" />、<InlineMath math="[q, b]" /> 上の積分が <InlineMath math="f \geq 0" /> より非負であることによる。これは仮定に反するので、<InlineMath math="f \equiv 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p>
-                        有界関数 <InlineMath math="f" /> について、<b>いかなる下和もいかなる上和を超えることはない</b>（ <InlineMath math="L(f, \Delta_1) \leq U(f, \Delta_2)" /> ）ことの証明の要点を説明せよ。
-                    </p>
+                    <p><InlineMath math="f" />、<InlineMath math="g" /> を <InlineMath math="[a, b]" /> 上の可積分関数とする。次のコーシー・シュワルツの不等式を示せ。</p>
+                    <BlockMath math="\left(\int_a^b f(x)g(x)\,dx\right)^2 \leq \int_a^b f(x)^2\,dx \int_a^b g(x)^2\,dx" />
                     <ExerciseSolution>
-                        <p>
-                            異なる2つの分割 <InlineMath math="\Delta_1, \Delta_2" /> を比較するために、共通の<b>細分</b>（共通細分）を利用することがポイントである。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                            <li><InlineMath math="\Delta^* = \Delta_1 \cup \Delta_2" /> とする。これは <InlineMath math="\Delta_1" /> と <InlineMath math="\Delta_2" /> の両方の細分である。</li>
-                            <li>「細分によって下和は増加し、上和は減少する」という単調性の定理を用いると：
-                                <BlockMath math="\begin{aligned} L(f, \Delta_1) &\leq L(f, \Delta^*) \\ U(f, \Delta^*) &\leq U(f, \Delta_2) \end{aligned}" />
-                            </li>
-                            <li>同じ分割（共通細分）において常に <InlineMath math="L(f, \Delta^*) \leq U(f, \Delta^*)" /> であるから、これらを繋いで：
-                                <BlockMath math="L(f, \Delta_1) \leq L(f, \Delta^*) \leq U(f, \Delta^*) \leq U(f, \Delta_2)" />
-                                が得られ、証明される。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="f^2" />、<InlineMath math="g^2" />、<InlineMath math="fg" /> は可積分である（Proposition 9.3-4、Proposition 9.3-5）。<InlineMath math="A = \int_a^b f^2" />、<InlineMath math="B = \int_a^b fg" />、<InlineMath math="C = \int_a^b g^2" /> とおく。任意の実数 <InlineMath math="t" /> について <InlineMath math="(tf + g)^2 \geq 0" /> なので、線形性（Proposition 9.3-1）と単調性（Proposition 9.3-2）より</p>
+                        <BlockMath math="0 \leq \int_a^b (tf + g)^2\,dx = At^2 + 2Bt + C" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="A > 0" /> のとき、この 2 次式がすべての <InlineMath math="t" /> で非負なので判別式は <InlineMath math="0" /> 以下であり、<InlineMath math="B^2 \leq AC" /> である。</p>
+                        <p className="mt-2"><InlineMath math="A = 0" /> のとき、<InlineMath math="2Bt + C \geq 0" /> がすべての <InlineMath math="t" /> で成り立つ。<InlineMath math="B \neq 0" /> ならば <InlineMath math="t = -\frac{C + 1}{2B}" /> で左辺は <InlineMath math="-1" /> となり矛盾するので、<InlineMath math="B = 0" /> であり、不等式は成り立つ。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

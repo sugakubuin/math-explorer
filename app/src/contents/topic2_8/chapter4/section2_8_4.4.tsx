@@ -5,139 +5,196 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function SolvableGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                群論の発展において、「代数方程式がベキ根（ルート）で解けるか」という問いは最大の関心事の一つでした。
-                この問題を解決するために導入されたのが「可解群」という概念です。
+            <p>
+                §4.3 では、自明でない正規部分群をもたない単純群を調べました。本節では反対に、アーベル群を積み重ねて作られる群、すなわち可解群を定義します。その道具が交換子と交換子群で、交換子群は群が可換からどれだけ離れているかを測る正規部分群です。可解群はガロア理論を通じて、方程式が累乗根で解けるかどうかという古典的な問題と結びついています。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">交換子群と群の可換化</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">交換子と交換子群</h2>
 
-            <p className="leading-relaxed">
-                群がどの程度「非可換」であるかを測るための指標が、交換子群です。
+            <p>
+                <InlineMath math="ab = ba" /> は <InlineMath math="aba^{-1}b^{-1} = e" /> と書き直せます。左辺は二つの元がどれだけ可換でないかを測る量と考えられます。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.4-1 (交換子群)">
-                <p>
-                    群 <InlineMath math="G" /> の 2 つの元 <InlineMath math="a, b" /> の<b>交換子 (Commutator)</b> を <InlineMath math="[a, b] = a^{-1}b^{-1}ab" /> と定義する。
-                    すべての交換子によって生成される部分群
-                    <BlockMath math="[G, G] = \langle \{ a^{-1}b^{-1}ab \mid a, b \in G \} \rangle" />
-                    を、<InlineMath math="G" /> の<b>交換子群 (Derived subgroup)</b> という。
-                </p>
+            <ContentBox type="definition" title="Definition 4.4-1 (交換子と交換子群)">
+                <p>群 <InlineMath math="G" /> の元 <InlineMath math="a, b" /> について</p>
+                <BlockMath math="[a, b] = aba^{-1}b^{-1}" />
+                <p className="mt-2">を <InlineMath math="a" /> と <InlineMath math="b" /> の<b>交換子（commutator）</b>という。交換子全体で生成される部分群</p>
+                <BlockMath math="[G, G] = \langle [a, b] \mid a, b \in G \rangle" />
+                <p className="mt-2">を <InlineMath math="G" /> の<b>交換子群（commutator subgroup）</b>または<b>導来部分群（derived subgroup）</b>といい、<InlineMath math="D(G)" />、<InlineMath math="G'" /> とも書く。</p>
+
             </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 4.4-1 (交換子群の性質)">
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li><InlineMath math="[G, G]" /> は常に <InlineMath math="G" /> の正規部分群である（<InlineMath math="[G, G] \trianglelefteq G" />）。</li>
-                    <li>商群 <InlineMath math="G/[G, G]" /> は必ずアーベル群となる。</li>
-                </ul>
+            <ContentBox type="example" title="Example 4.4-1 (交換子の計算)">
+                <p>(1) <InlineMath math="[a, b] = e" /> は <InlineMath math="ab = ba" /> と同値である。とくに <InlineMath math="G" /> がアーベル群なら、すべての交換子が <InlineMath math="e" /> なので <InlineMath math="[G, G] = \{e\}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="S_3" /> で <InlineMath math="[(1\,2), (1\,3)]" /> を計算する。互換は自分自身が逆元なので、Example 1.2-8 (2) と Example 1.3-3 を使って</p>
+                <BlockMath math="[(1\,2), (1\,3)] = (1\,2)(1\,3)(1\,2)(1\,3) = \bigl((1\,2)(1\,3)\bigr)^2 = (1\,3\,2)^2 = (1\,2\,3)" />
+                <p className="mt-2">である。</p>
+
+            </ContentBox>
+
+            <p>
+                交換子群には、二つの基本的な性質があります。一つ目は、つねに正規部分群であることです。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-1 (交換子群の正規性)">
+                <p>任意の群 <InlineMath math="G" /> について <InlineMath math="[G, G] \trianglelefteq G" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <ul className="list-decimal list-inside space-y-4">
-                    <li>
-                        <b>正規性の証明</b>：<br />
-                        任意の <InlineMath math="g \in G" /> と交換子 <InlineMath math="[a, b]" /> に対し、
-                        <BlockMath math="\begin{aligned} g[a, b]g^{-1} &= g(a^{-1}b^{-1}ab)g^{-1} \\ &= (gag^{-1})^{-1}(gbg^{-1})^{-1}(gag^{-1})(gbg^{-1}) \\ &= [gag^{-1}, gbg^{-1}] \end{aligned}" />
-                        となる。これは再び交換子の形をしているため、<InlineMath math="[G, G]" /> に属する（生成系の共役が再び属するため）。
-                    </li>
-                    <li>
-                        <b>可換性の証明</b>：<br />
-                        商群 <InlineMath math="G/[G, G]" /> の任意の元 <InlineMath math="\bar{a}, \bar{b}" /> に対し、その交換子を考えると、
-                        <BlockMath math="\bar{a}^{-1}\bar{b}^{-1}\bar{a}\bar{b} = \overline{a^{-1}b^{-1}ab} = \overline{[a, b]}" />
-                        となる。<InlineMath math="[a, b] \in [G, G]" /> であるから、商群においてこれは単位元 <InlineMath math="\bar{e}" /> に一致する。
-                        したがって、<InlineMath math="\bar{a}\bar{b} = \bar{b}\bar{a}" /> が成り立ち、<InlineMath math="G/[G, G]" /> はアーベル群である。
-                    </li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p><InlineMath math="g, a, b \in G" /> について、<InlineMath math="(gag^{-1})^{-1} = ga^{-1}g^{-1}" /> などを使うと</p>
+                <BlockMath math="g[a, b]g^{-1} = (gag^{-1})(gbg^{-1})(ga^{-1}g^{-1})(gb^{-1}g^{-1}) = [gag^{-1}, gbg^{-1}]" />
+                <p className="mt-2">である。よって交換子全体の集合 <InlineMath math="C" /> は共役で閉じている。Proposition 4.3-1 の証明と同じ議論により、共役で閉じた集合が生成する部分群は正規部分群なので、<InlineMath math="[G, G] = \langle C \rangle \trianglelefteq G" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="mt-4 leading-relaxed">
-                つまり <InlineMath math="[G, G]" /> は、群から非可換性を「削ぎ落とす」ために必要な最小限の部分群であると言えます。
+            <p>
+                二つ目は、商群が可換になる条件を交換子群が完全に支配していることです。
             </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-2 (アーベル商群と交換子群)">
+                <p><InlineMath math="N \trianglelefteq G" /> とする。<InlineMath math="G/N" /> がアーベル群であるための必要十分条件は、<InlineMath math="[G, G] \subset N" /> であることである。とくに <InlineMath math="G/[G, G]" /> はアーベル群である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a, b \in G" /> について、Corollary 3.1-1 より</p>
+                <BlockMath math="(aN)(bN) = (bN)(aN) \iff abN = baN \iff (ba)^{-1}ab = a^{-1}b^{-1}ab \in N" />
+                <p className="mt-2">である。<InlineMath math="a^{-1}b^{-1}ab = [a^{-1}, b^{-1}]" /> であり、<InlineMath math="a, b" /> が <InlineMath math="G" /> 全体を動くと <InlineMath math="a^{-1}, b^{-1}" /> も <InlineMath math="G" /> 全体を動く。よって <InlineMath math="G/N" /> がアーベル群であることは、すべての交換子が <InlineMath math="N" /> に属することと同値である。<InlineMath math="N" /> は部分群なので、これは <InlineMath math="[G, G] \subset N" /> と同値である（Definition 2.4-1 の最小性）。最後の主張は、Proposition 4.4-1 より <InlineMath math="N = [G, G]" /> にこの結果を適用すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                二つの命題を組み合わせると、<InlineMath math="S_3" /> の交換子群が決定できます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.4-2 (<InlineMath math="S_3" /> の交換子群)</span>}>
+                <p><InlineMath math="N = \langle (1\,2\,3) \rangle" /> とする。<InlineMath math="S_3/N" /> は位数 <InlineMath math="2" /> の群なので、Corollary 3.3-1 よりアーベル群であり、Proposition 4.4-2 より <InlineMath math="[S_3, S_3] \subset N" /> である。一方 Example 4.4-1 (2) より <InlineMath math="(1\,2\,3) \in [S_3, S_3]" /> なので <InlineMath math="N \subset [S_3, S_3]" /> である。よって</p>
+                <BlockMath math="[S_3, S_3] = \langle (1\,2\,3) \rangle" />
+                <p className="mt-2">である。</p>
+
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">可解群の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可解群の定義と例</h2>
 
-            <p className="leading-relaxed">
-                交換子群を次々と作っていくことで、「いつか単位元のみの群に到達する」ような群を可解群と呼びます。
+            <p>
+                交換子群をとる操作をくり返すと、部分群の減少列が得られます。この列がいつか単位元に到達する群を考えます。
             </p>
 
             <ContentBox type="definition" title="Definition 4.4-2 (導来列と可解群)">
-                <p>
-                    <InlineMath math="G^{(0)} = G, \ G^{(1)} = [G, G], \ G^{(2)} = [G^{(1)}, G^{(1)}], \dots" /> のように、交換子群を順に取っていく操作で得られる列を<b>導来列 (Derived series)</b>という。
-                    ある整数 <InlineMath math="k" /> が存在して
-                    <BlockMath math="G^{(k)} = \{e\}" />
-                    となるとき、群 <InlineMath math="G" /> は<b>可解群 (Solvable group)</b> であるという。
-                </p>
+                <p>群 <InlineMath math="G" /> について、部分群の列</p>
+                <BlockMath math="G^{(0)} = G, \qquad G^{(k+1)} = [G^{(k)}, G^{(k)}] \quad (k \geq 0)" />
+                <p className="mt-2">を <InlineMath math="G" /> の<b>導来列（derived series）</b>という。ある <InlineMath math="k" /> で <InlineMath math="G^{(k)} = \{e\}" /> となるとき、<InlineMath math="G" /> を<b>可解群（solvable group）</b>という。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.4-1 (可解群の具体例)">
-                <ul className="list-disc list-inside space-y-4">
-                    <li>
-                        <b>アーベル群</b>：<br />
-                        定義より <InlineMath math="[a, b] = e" /> が常に成り立つので、<InlineMath math="G^{(1)} = \{e\}" /> となり、必ず可解群である。
-                    </li>
-                    <li>
-                        <b>3次対称群 <InlineMath math="S_3" /></b>：<br />
-                        <InlineMath math="G^{(1)} = [S_3, S_3] = A_3" />（交代群）であり、<InlineMath math="A_3" /> はアーベル群なので <InlineMath math="G^{(2)} = [A_3, A_3] = \{e\}" /> となる。
-                        よって <InlineMath math="S_3" /> は可解群である。
-                    </li>
-                    <li>
-                        <b>4次対称群 <InlineMath math="S_4" /></b>：<br />
-                        導来列は <InlineMath math="S_4 \supset A_4 \supset V_4 \supset \{e\}" /> となり、<InlineMath math="G^{(3)} = \{e\}" /> となるため可解群である。
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 4.4-3 (可解群の例)">
+                <p>(1) アーベル群 <InlineMath math="G" /> は <InlineMath math="G^{(1)} = [G, G] = \{e\}" /> なので可解群である。</p>
+                <p className="mt-2">(2) <InlineMath math="S_3" /> は可解群である。Example 4.4-2 より <InlineMath math="S_3^{(1)} = \langle (1\,2\,3) \rangle" /> であり、これは巡回群なのでアーベル群で、<InlineMath math="S_3^{(2)} = \{e\}" /> である。導来列は <InlineMath math="S_3 \supset \langle (1\,2\,3) \rangle \supset \{e\}" /> である。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.4-2 (可解でない群：S5)">
-                <p>
-                    5次対称群 <InlineMath math="S_5" /> の交換子群は交代群 <InlineMath math="A_5" /> である。
-                    しかし、<InlineMath math="A_5" /> は単純群であり、かつ非可換である。
-                </p>
-                <p className="mt-2">
-                    単純群はそれより小さな正規部分群（＝自分以外の交換子群）を持てないため、
-                    <BlockMath math="G^{(1)} = A_5, \ G^{(2)} = [A_5, A_5] = A_5, \ \dots" />
-                    と、いつまで経っても <InlineMath math="\{e\}" /> に到達しない。したがって、<InlineMath math="S_5" /> は可解群ではない。
-                </p>
+            <p>
+                導来列そのものを計算するのは大変なことが多いので、可解性を別の列で判定できると便利です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 4.4-1 (可解群の特徴づけ)">
+                <p>群 <InlineMath math="G" /> について、次の 2 条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="G" /> は可解群である。</p>
+                <p className="mt-2">(2) 部分群の列</p>
+                <BlockMath math="G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}" />
+                <p className="mt-2">で、各 <InlineMath math="i" /> について <InlineMath math="G_{i+1} \trianglelefteq G_i" /> かつ <InlineMath math="G_i/G_{i+1}" /> がアーベル群となるものが存在する。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="G^{(k)} = \{e\}" /> とし、<InlineMath math="G_i = G^{(i)}" />、<InlineMath math="r = k" /> とおく。Proposition 4.4-1 を群 <InlineMath math="G^{(i)}" /> に適用すると <InlineMath math="G^{(i+1)} \trianglelefteq G^{(i)}" /> であり、Proposition 4.4-2 より <InlineMath math="G^{(i)}/G^{(i+1)}" /> はアーベル群である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="i" /> についての帰納法で <InlineMath math="G^{(i)} \subset G_i" /> を示す。<InlineMath math="i = 0" /> では等号である。<InlineMath math="G^{(i)} \subset G_i" /> とする。<InlineMath math="G_i/G_{i+1}" /> はアーベル群なので、Proposition 4.4-2 を群 <InlineMath math="G_i" /> に適用すると <InlineMath math="[G_i, G_i] \subset G_{i+1}" /> である。<InlineMath math="G^{(i)}" /> の元どうしの交換子は <InlineMath math="G_i" /> の元どうしの交換子なので、<InlineMath math="G^{(i+1)} = [G^{(i)}, G^{(i)}] \subset [G_i, G_i] \subset G_{i+1}" /> である。よって <InlineMath math="G^{(r)} \subset G_r = \{e\}" /> であり、<InlineMath math="G" /> は可解群である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                行列の群で、導来列を具体的に計算してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-4 (上三角行列の群の可解性)">
+                <p>可逆な上三角 <InlineMath math="2 \times 2" /> 実行列の群 <InlineMath math="B" />（Example 4.1-4）と、対角成分が <InlineMath math="1" /> の上三角行列全体</p>
+                <BlockMath math="U = \left\{ \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} \,\middle|\, t \in \mathbb{R} \right\}" />
+                <p className="mt-2">を考える。上三角行列の積の対角成分は対角成分どうしの積であり、<InlineMath math="X = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}" /> の逆行列の対角成分は <InlineMath math="a^{-1}, d^{-1}" /> である。よって交換子 <InlineMath math="XYX^{-1}Y^{-1}" /> の対角成分は <InlineMath math="aa'a^{-1}a'^{-1} = 1" /> と <InlineMath math="dd'd^{-1}d'^{-1} = 1" /> であり、交換子はすべて <InlineMath math="U" /> に属する。<InlineMath math="U" /> は部分群なので <InlineMath math="B^{(1)} = [B, B] \subset U" /> である。さらに</p>
+                <BlockMath math="\begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & s + t \\ 0 & 1 \end{pmatrix}" />
+                <p className="mt-2">より <InlineMath math="U" /> はアーベル群なので、<InlineMath math="B^{(1)}" /> の元どうしの交換子は <InlineMath math="I" /> であり、<InlineMath math="B^{(2)} = \{I\}" /> である。よって <InlineMath math="B" /> は可解群である。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ガロア理論への展望</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可解性の遺伝と非可解性</h2>
 
-            <p className="leading-relaxed">
-                なぜ「可解 (Solvable)」という名前がついているのでしょうか。
-                それは、代数方程式の解法と群の構造が密接にリンクしているからです。
+            <p>
+                可解性は部分群に受け継がれます。
             </p>
 
-            <ContentBox type="note" title="代数方程式と群論のつながり">
-                <p>
-                    ガロア（Evariste Galois）は、「方程式が根号（ベキ根）で解けるための必要十分条件は、その方程式に対応する群（ガロア群）が<b>可解群</b>であること」を証明しました。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2 font-semibold">
-                    <li>2次・3次・4次の方程式のガロア群は、それぞれ <InlineMath math="S_2, S_3, S_4" /> に関連し、これらはすべて<b>可解群</b>である。</li>
-                    <li>5次以上の一般の方程式のガロア群は <InlineMath math="S_n \ (n \geq 5)" /> になり得て、これらは<b>可解群ではない</b>。</li>
-                </ul>
-                <p className="mt-4">
-                    この劇的な事実により、数学者たちは「5次方程式に解の公式が存在しない」ことを、群の可解性を調べるという強力な手法で解決しました。
-                </p>
-                <p className="text-sm italic mt-2 text-slate-500">
-                    ※ 詳細は「体論」で学びます。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.4-3 (可解群の部分群)">
+                <p>可解群 <InlineMath math="G" /> の部分群 <InlineMath math="H" /> は可解群である。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="k" /> についての帰納法で <InlineMath math="H^{(k)} \subset G^{(k)}" /> を示す。<InlineMath math="k = 0" /> では <InlineMath math="H \subset G" /> である。<InlineMath math="H^{(k)} \subset G^{(k)}" /> なら、<InlineMath math="H^{(k)}" /> の元どうしの交換子は <InlineMath math="G^{(k)}" /> の元どうしの交換子なので、<InlineMath math="H^{(k+1)} \subset G^{(k+1)}" /> である。<InlineMath math="G^{(k)} = \{e\}" /> となる <InlineMath math="k" /> について <InlineMath math="H^{(k)} = \{e\}" /> であり、<InlineMath math="H" /> は可解群である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                一方、単純群のうち非可換なものは、可解群からもっとも遠い群です。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-4 (非可換単純群は可解でない)">
+                <p>非可換な単純群は可解群ではない。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="G" /> を非可換な単純群とする。可換でない <InlineMath math="a, b" /> があるので <InlineMath math="[a, b] \neq e" /> であり、<InlineMath math="[G, G] \neq \{e\}" /> である。Proposition 4.4-1 より <InlineMath math="[G, G]" /> は正規部分群なので、単純性から <InlineMath math="[G, G] = G" /> である。すると帰納法によりすべての <InlineMath math="k" /> で <InlineMath math="G^{(k)} = G \neq \{e\}" /> となり、<InlineMath math="G" /> は可解群でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                「非可換」という仮定を外すことはできません。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-5 (仮定の必要性)">
+                <p><InlineMath math="p" /> を素数とすると、<InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> は単純群である（Example 4.3-1）が、アーベル群なので可解群でもある（Example 4.4-3 (1)）。単純群が可解でないことを結論するには、非可換性が必要である。</p>
+
+            </ContentBox>
+
+            <p>
+                §7.2 では、<InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）が非可換単純群であることを示し、この二つの命題から <InlineMath math="S_n" />（<InlineMath math="n \geq 5" />）が可解でないことを導きます。この事実は、方程式論の歴史的な問題と深く結びついています。
+            </p>
+
+            <ContentBox type="remark" title="方程式論との関わり">
+                <p>2 次方程式には解の公式があり、3 次・4 次方程式にも累乗根を使った解の公式があります。しかし 5 次以上の一般の方程式には、四則演算と累乗根だけで解を表す公式が存在しません。ガロアは、方程式に「ガロア群」と呼ばれる群を対応させ、方程式が累乗根で解けることとガロア群が可解群であることが同値であることを示しました。5 次の一般方程式のガロア群は <InlineMath math="S_5" /> であり、<InlineMath math="S_5" /> が可解でないことから解の公式がないことが従います。「可解群」という名前はこの歴史に由来します。詳細は 3-10 体論I、4-11 体論II で扱います。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>交換子群の列（導来列）が最終的に単位元に収束する群を可解群という。</li>
-                    <li>アーベル群や <InlineMath math="S_3, S_4" /> は可解群の代表例である。</li>
-                    <li><InlineMath math="S_5" /> 以上は可解群ではなく、これが「5次方程式の解の公式」が存在しない理由の根幹にある。</li>
-                    <li>可解群の概念は、群論が方程式論と結びつき、現代代数学へと進化する契機となった。</li>
+                    <li>交換子 <InlineMath math="[a, b] = aba^{-1}b^{-1}" /> で生成される交換子群 <InlineMath math="[G, G]" /> は正規部分群であり、<InlineMath math="G/N" /> がアーベル群 <InlineMath math="\Leftrightarrow" /> <InlineMath math="[G, G] \subset N" /> である。<InlineMath math="[S_3, S_3] = \langle (1\,2\,3) \rangle" /> である。</li>
+                    <li>導来列 <InlineMath math="G^{(k)}" /> がいつか <InlineMath math="\{e\}" /> に到達する群を可解群という。可解群は、各段の商がアーベル群となる正規列をもつ群として特徴づけられる。</li>
+                    <li>アーベル群、<InlineMath math="S_3" />、上三角行列の群は可解群である。可解群の部分群は可解群であり、非可換単純群は可解群でない。</li>
                 </ul>
             </ContentBox>
         </section>

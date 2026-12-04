@@ -34,6 +34,15 @@ export default function OrderDefinitions() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.1-1 (整除関係の半順序)">
+                <p>正の整数の集合 <InlineMath math="\{1, 2, 3, 6\}" /> に整除関係 <InlineMath math="a \mid b" /> を入れる。<InlineMath math="a \mid a" />（反射律）、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="a = b" />（反対称律）、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid c" /> ならば <InlineMath math="a \mid c" />（推移律）が成り立つので、半順序集合である。</p>
+                <p className="mt-2"><InlineMath math="2 \mid 6" /> かつ <InlineMath math="3 \mid 6" /> であるが、<InlineMath math="2 \nmid 3" /> かつ <InlineMath math="3 \nmid 2" /> であるから、<InlineMath math="2" /> と <InlineMath math="3" /> は比較できない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.1-2 (半順序でない関係)">
+                <p>整数全体 <InlineMath math="\mathbb{Z}" /> における整除関係は、半順序ではない。<InlineMath math="2 \mid (-2)" /> かつ <InlineMath math="(-2) \mid 2" /> であるが <InlineMath math="2 \ne -2" /> であるから、反対称律が成り立たない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 同値関係との違いは、「対称律」の代わりに<strong>「反対称律」</strong>（双方向なら同一物であること）を要求している点にあります。
             </p>
@@ -58,6 +67,10 @@ export default function OrderDefinitions() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 4.1-3 (辞書式順序)">
+                <p><InlineMath math="\mathbb{N} \times \mathbb{N}" /> に、<InlineMath math="(a, b) \le (c, d) \iff a < c" /> または（<InlineMath math="a = c" /> かつ <InlineMath math="b \le d" />）で順序を入れる（辞書式順序）。任意の <InlineMath math="(a, b), (c, d)" /> について、<InlineMath math="a \ne c" /> ならば第1成分の大小で、<InlineMath math="a = c" /> ならば第2成分の大小で比較できるので全順序である。たとえば <InlineMath math="(1, 5) < (2, 0)" /> であり、<InlineMath math="(2, 0) < (2, 3)" /> である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">具体例</h2>
@@ -66,7 +79,7 @@ export default function OrderDefinitions() {
                 「並んでいるもの」だけが順序ではありません。枝分かれした構造もまた順序として捉えられます。
             </p>
 
-            <ContentBox type="example" title="Example 4.1-1 (順序のバリエーション)">
+            <ContentBox type="example" title="Example 4.1-4 (順序のバリエーション)">
                 <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
                     <li>
                         <strong>実数の大小関係 <InlineMath math="(\mathbb{R}, \leq)" /></strong>：<br />
@@ -83,6 +96,10 @@ export default function OrderDefinitions() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <p>
+                順序集合の様子は、図にすると見通しがよくなります。次の備考で、半順序を描くためのハッセ図を紹介します。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -26,10 +26,6 @@ export default function ConnectednessProperties() {
                 </p>
             </ContentBox>
 
-            <p className="mt-4">
-                この定理は、連結な空間を「ちぎることなく」変形させる連続写像が、その連結性を維持することを保証しています。
-            </p>
-
             <ContentBox type="proof" title="Proof">
                 <p>
                     像 <InlineMath math="f(X)" /> が非連結であると仮定し、矛盾を導く（背理法）。
@@ -52,6 +48,14 @@ export default function ConnectednessProperties() {
                 </p>
             </ContentBox>
 
+            <p>
+                この定理は、連結な空間を「ちぎることなく」変形させる連続写像が、その連結性を維持することを保証しています。簡単な例で確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-1 (円周の連結性)">
+                <p><InlineMath math="f: [0, 1] \to S^1" />、<InlineMath math="f(t) = (\cos 2\pi t, \sin 2\pi t)" /> は連続な全射であり、<InlineMath math="[0, 1]" /> は連結である（Theorem 8.1-1）。したがって Theorem 8.2-1 より、円周 <InlineMath math="S^1" /> は連結である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">中間値定理の位相的一般化</h2>
@@ -71,11 +75,18 @@ export default function ConnectednessProperties() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f(X)" /> は連結であるから（Theorem 8.2-1）、Theorem 8.1-1 より <InlineMath math="\mathbb{R}" /> の区間である。<InlineMath math="f(x_1) < c < f(x_2)" />（または <InlineMath math="f(x_2) < c < f(x_1)" />）ならば、区間の定義より <InlineMath math="c \in f(X)" /> であり、<InlineMath math="f(x) = c" /> となる <InlineMath math="x \in X" /> が存在する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p className="mt-4">
                 以下の例で、この一般化がどのように役立つかを確認しましょう。
             </p>
 
-            <ContentBox type="example" title="Example 8.2-1 (不動点の存在)">
+            <ContentBox type="example" title="Example 8.2-2 (不動点の存在)">
                 <p>
                     閉区間 <InlineMath math="[0, 1]" /> から自分自身への連続関数 <InlineMath math="f: [0, 1] \to [0, 1]" /> を考える。
                     このとき、 <InlineMath math="f(c) = c" /> を満たす点 <InlineMath math="c \in [0, 1]" /> （不動点）が少なくとも1つ存在することを示す。
@@ -88,19 +99,44 @@ export default function ConnectednessProperties() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="連結性は「全空間」の定義">
-                <p>
-                    注意すべき点として、ある部分集合が連結であるかどうかは、その部分空間としての位相において判断されます。
-                    しかし、連結像の保存定理により、全空間の連結性が保たれることで、結果として部分集合の連結性も制御できるのがこの理論の美しいところです。
-                </p>
+            <p>
+                連結性は同相写像でも保たれるので、位相的不変量として空間の区別に使えます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 8.2-1 (連結性は位相的不変量)">
+                <p><InlineMath math="X" /> と <InlineMath math="Y" /> が同相であるとき、<InlineMath math="X" /> が連結であることと <InlineMath math="Y" /> が連結であることは同値である。</p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f: X \to Y" /> を同相写像とする。<InlineMath math="X" /> が連結ならば、Theorem 8.2-1 より <InlineMath math="f(X) = Y" /> は連結である。<InlineMath math="Y" /> が連結ならば、同相写像 <InlineMath math="f^{-1}: Y \to X" /> に同じ議論を適用して <InlineMath math="X" /> は連結である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                連結性を使うと、直線と円周が同相でないことを示せます。
+            </p>
+            <ContentBox type="example" title="Example 8.2-3 (直線と円周は同相でない)">
+                <p><InlineMath math="\mathbb{R}" /> と <InlineMath math="S^1" /> は同相でない。同相写像 <InlineMath math="h: \mathbb{R} \to S^1" /> があったとする。<InlineMath math="h" /> を <InlineMath math="\mathbb{R} \setminus \{0\}" /> に制限すると、<InlineMath math="\mathbb{R} \setminus \{0\}" /> から <InlineMath math="S^1 \setminus \{h(0)\}" /> への同相写像が得られる（全単射で、<InlineMath math="h" /> も <InlineMath math="h^{-1}" /> も連続であり、制限は連続である）。しかし <InlineMath math="\mathbb{R} \setminus \{0\} = (-\infty, 0) \cup (0, \infty)" /> は連結でない。一方、<InlineMath math="S^1 \setminus \{p\}" /> は、円周を回転して <InlineMath math="p = (1, 0)" /> としてよく、開区間 <InlineMath math="(0, 1)" /> の連続像 <InlineMath math="\{ (\cos 2\pi t, \sin 2\pi t) \mid 0 < t < 1 \}" /> であるから連結である（Theorem 8.2-1）。Proposition 8.2-1 により、これは矛盾である。同様に <InlineMath math="[0, 1]" /> と <InlineMath math="S^1" /> も同相でない（<InlineMath math="[0, 1]" /> から内点を除くと連結でなくなる）。</p>
+            </ContentBox>
+
+
+
+            <p>
+                連結性を、部分集合に対して考えるときの注意点を整理します。
+            </p>
+            <ContentBox type="remark" title="部分集合の連結性">
+                <p>部分集合が連結であるかどうかは、その部分集合に相対位相を入れた空間の連結性として定義されます。したがって、<InlineMath math="\mathbb{R}^2" /> の部分集合が連結であるかどうかは、<InlineMath math="\mathbb{R}^2" /> の開集合ではなく、その部分集合自身の位相だけで決まります。連結像の保存定理により、連続写像による像の連結性は、もとの空間の連結性から制御できます。これは、図形を連続的に動かしても「ひと塊であること」が保たれるという、直観的な事実の厳密な表現です。</p>
+            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>連結像の保存</strong>：連結空間を連続的に移した像は必ず連結になる。</li>
                     <li><strong>中間値の定理</strong>：微積分の基本的な定理は、連結性が連続写像で保たれることの帰結である。</li>
                     <li><strong>応用</strong>：不動点の存在証明など、存在を保証する強力な道具となる。</li>
+                    <li>連結性は位相的不変量であり、点を取り除いたときの連結性の変化により空間を区別できる。</li>
                 </ul>
             </ContentBox>
         </section>

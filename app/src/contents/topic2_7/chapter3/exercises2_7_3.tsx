@@ -1,197 +1,130 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
 export default function Exercises2_7_Chapter3() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="3" number={1}>
-          <p>
-            「素数」と「合成数」の厳密な定義を、約数の個数に注目して述べよ。（Definition 3.1-1, 3.1-2）
-          </p>
-          <ExerciseSolution>
-            <p>
-              Definition 3.1-1, 3.1-2 より、 2 以上の整数のうち：
-              <br />・ 正の約数が 1 と自分自身のみ（計 2 個）であるものを <b>素数</b>
-              <br />・ 素数でないもの（正の約数が 3 個以上）を <b>合成数</b>
-              と呼ぶ。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="3" number={2}>
-          <p>
-            算術の基本定理（Theorem 3.2-2）が主張する、2 以上の整数の素因数分解における 2 つの性質は何か。
-          </p>
-          <ExerciseSolution>
-            <p>
-              次の 2 点である：
-              <br />1. <b>存在性</b>： 常に素数の積として表せる。
-              <br />2. <b>一意性</b>： 分解の方法は（因数の順序を除いて）一通りである。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="3" number={1}>
+                    <p>素数と合成数の定義を述べよ。また、<InlineMath math="1" />、<InlineMath math="91" />、<InlineMath math="97" /> のそれぞれが素数・合成数・そのどちらでもないのいずれであるかを判定せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="2" /> 以上の整数 <InlineMath math="p" /> で、正の約数が <InlineMath math="1" /> と <InlineMath math="p" /> だけであるものを素数という（Definition 3.1-1）。<InlineMath math="2" /> 以上の整数で素数でないものを合成数という（Definition 3.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="1" /> は <InlineMath math="2" /> 以上でないので、素数でも合成数でもない。</p>
+                        <p className="mt-2"><InlineMath math="91 = 7 \times 13" /> なので、<InlineMath math="91" /> は合成数である。</p>
+                        <p className="mt-2"><InlineMath math="97" /> について、<InlineMath math="\sqrt{97} < 10" /> なので、<InlineMath math="10" /> 未満の素数 <InlineMath math="2, 3, 5, 7" /> で割り切れるかを調べればよい（Proposition 3.1-2）。<InlineMath math="97 = 2 \times 48 + 1 = 3 \times 32 + 1 = 5 \times 19 + 2 = 7 \times 13 + 6" /> なので、どれでも割り切れない。よって <InlineMath math="97" /> は素数である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={3}>
-          <p>
-            素数定理（Theorem 3.4-1）において、十分大きな <InlineMath math="x" /> 以下に含まれる素数の個数 <InlineMath math="\pi(x)" />
-            はどのような式で近似されるか。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 3.4-1 より、 <b><InlineMath math="\pi(x) \sim \frac{x}{\ln x}" /></b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="3" number={2}>
+                    <p>算術の基本定理の主張を述べよ。また、<InlineMath math="360" /> を素因数分解し、<InlineMath math="360" /> の正の約数の個数を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="2" /> 以上のすべての整数は素数の積に分解でき、その分解は素数の並べ方を除いてただ一通りである（Theorem 3.2-2）。</p>
+                        <p className="mt-2"><InlineMath math="360 = 2 \times 180 = 2^2 \times 90 = 2^3 \times 45 = 2^3 \times 3^2 \times 5" /> である。Proposition 3.2-1 より、正の約数は <InlineMath math="2^{f_1} 3^{f_2} 5^{f_3}" />（<InlineMath math="0 \leq f_1 \leq 3" />、<InlineMath math="0 \leq f_2 \leq 2" />、<InlineMath math="0 \leq f_3 \leq 1" />）の形であり、その個数は</p>
+                        <BlockMath math="(3 + 1)(2 + 1)(1 + 1) = 24" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="3" number={4}>
-          <p>
-            エラトステネスの篩（Definition 3.4-1）を用いて、 30 以下の素数をすべて列挙せよ。
-            その際、篩の操作（消去）をどの数まで行えば十分であるかを根拠とともに述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 篩の操作</b>
-              <br />
-              ・2の倍数（4, 6, ... 30）を消去。
-              <br />
-              ・3の倍数（9, 15, ... 27）を消去。
-              <br />
-              ・5の倍数（25）を消去。
-              <br />
-              残った数は： <b>{"{2, 3, 5, 7, 11, 13, 17, 19, 23, 29}"}</b> である。
-            </p>
-            <p>
-              <b>2. 根拠</b>
-              <br />
-              <InlineMath math="\sqrt{30} \approx 5.47" /> なので、 <b>5 までの素数の倍数</b>を消せば十分である。
-              （ <InlineMath math="n" /> 以下の合成数は必ず <InlineMath math="\sqrt{n}" /> 以下の素因数を持つため）
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="3" number={3}>
+                    <p>素数計数関数 <InlineMath math="\pi(x)" /> の定義を述べよ。また、エラトステネスの篩を用いて <InlineMath math="\pi(30)" /> を求め、<InlineMath math="30 / \log 30 \approx 8.82" /> と比べよ。</p>
+                    <ExerciseSolution>
+                        <p>実数 <InlineMath math="x" /> に対し、<InlineMath math="x" /> 以下の素数の個数を <InlineMath math="\pi(x)" /> と書く（Definition 3.4-2）。</p>
+                        <p className="mt-2"><InlineMath math="\sqrt{30} < 6" /> なので、篩（Definition 3.4-1）では <InlineMath math="2, 3, 5" /> の倍数（その数自身を除く）を <InlineMath math="2" /> から <InlineMath math="30" /> までの整数から消せばよい（Proposition 3.4-1）。残る数は</p>
+                        <BlockMath math="2, 3, 5, 7, 11, 13, 17, 19, 23, 29" />
+                        <p className="mt-2">であり、<InlineMath math="\pi(30) = 10" /> である。素数定理（Theorem 3.4-1）の近似値 <InlineMath math="30 / \log 30 \approx 8.82" /> は実際の値よりやや小さい。素数定理は比が <InlineMath math="1" /> に近づくという極限の主張であり、小さな <InlineMath math="x" /> では誤差がある。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={5}>
-          <p>
-            整数 <InlineMath math="360" /> を標準分解（Definition 3.2-1）の形で表せ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              順次素数で割っていく：
-              <br />
-              <InlineMath math="360 = 10 \times 36 = (2 \times 5) \times (2^2 \times 3^2) = 2^3 \times 3^2 \times 5" />
-              <br />
-              よって、 <b><InlineMath math="360 = 2^3 \cdot 3^2 \cdot 5" /></b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="3" number={6}>
-          <p>
-            ユークリッドによる素数の無限性の証明（Theorem 3.3-1）において、有限個の素数 <InlineMath math="p_1, \dots, p_k" />
-            の積に 1 を加えた数 <InlineMath math="N = p_1 \cdots p_k + 1" /> を考える目的は何か。
-          </p>
-          <ExerciseSolution>
-            <p>
-              目的は、<b>「既存の素数リストに含まれない新たな素数」の存在を導き出すため</b>である。
-            </p>
-            <p>
-              <InlineMath math="N" /> はいかなる <InlineMath math="p_i" /> でも割り切れない（あまりが 1 になる）ため、
-              <InlineMath math="N" /> 自身の素因数として、リストにはない新しい素数が必ず存在することになり、
-              「素数が有限である」という仮定を覆すことができる。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="3" number={7}>
-          <p>
-            素数 <InlineMath math="p" /> が積 <InlineMath math="a^2" /> を割り切るならば、
-            必ず <InlineMath math="p \mid a" /> であることを Theorem 3.1-1（素数の特性）を用いて証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. 仮定より <InlineMath math="p \mid a^2 = a \cdot a" /> である。
-              <br />
-              2. Theorem 3.1-1 より、「素数が積を割り切るなら、必ずその因数の少なくとも一方を割り切る」ので：
-              <InlineMath math="p \mid a" /> または <InlineMath math="p \mid a" />
-              <br />
-              3. いずれにせよ <b><InlineMath math="p \mid a" /></b> が成り立つ。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="3" number={4}>
+                    <p><InlineMath math="a = 504" />、<InlineMath math="b = 300" /> を素因数分解し、<InlineMath math="\gcd(a, b)" /> と <InlineMath math="\mathrm{lcm}(a, b)" /> を求めよ。また、その積が <InlineMath math="ab" /> に等しいことを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="504 = 2^3 \times 3^2 \times 7" />、<InlineMath math="300 = 2^2 \times 3 \times 5^2" /> である。Proposition 3.2-2 より、各素数について指数の小さいほうをとると最大公約数、大きいほうをとると最小公倍数になる。<InlineMath math="504 = 2^3 \cdot 3^2 \cdot 5^0 \cdot 7^1" />、<InlineMath math="300 = 2^2 \cdot 3^1 \cdot 5^2 \cdot 7^0" /> と書くと</p>
+                        <BlockMath math="\gcd(504, 300) = 2^2 \cdot 3^1 \cdot 5^0 \cdot 7^0 = 12, \quad \mathrm{lcm}(504, 300) = 2^3 \cdot 3^2 \cdot 5^2 \cdot 7^1 = 12600" />
+                        <p className="mt-2">である。<InlineMath math="12 \times 12600 = 151200" />、<InlineMath math="504 \times 300 = 151200" /> なので、積は <InlineMath math="ab" /> に等しい（Theorem 1.2-1）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="3" number={8}>
-          <p>
-            <InlineMath math="a = 360, \ b = 504" /> の最大公約数を、それぞれの標準分解を用いて算出せよ。
-            （ <InlineMath math="504 = 2^3 \times 3^2 \times 7" /> とする）
-          </p>
-          <ExerciseSolution>
-            <p>
-              Example 3.2-1 の手法を用いる：
-              <br />
-              <InlineMath math="a = 2^3 \cdot 3^2 \cdot 5^1 \cdot 7^0" />
-              <br />
-              <InlineMath math="b = 2^3 \cdot 3^2 \cdot 5^0 \cdot 7^1" />
-              <br />
-              最大公約数は、各素数の指数の最小値（min）を取るので：
-              <BlockMath math="\begin{aligned} \gcd(a, b) &= 2^{\min(3,3)} \cdot 3^{\min(2,2)} \cdot 5^{\min(1,0)} \cdot 7^{\min(0,1)} \\ &= 2^3 \cdot 3^2 \cdot 5^0 \cdot 7^0 = 8 \cdot 9 = 72 \end{aligned}" />
-            </p>
-            <p>
-              よって、 <b><InlineMath math="\gcd(360, 504) = 72" /></b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="3" number={5}>
+                    <p>連続する <InlineMath math="5" /> 個の合成数を、階乗を用いて一組構成せよ。また、<InlineMath math="100" /> 以下でそのような <InlineMath math="5" /> 個の連続する合成数を一組見つけよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n = 6" /> として、<InlineMath math="6! = 720" /> から作った</p>
+                        <BlockMath math="722, \ 723, \ 724, \ 725, \ 726" />
+                        <p className="mt-2">を考える。<InlineMath math="2 \leq k \leq 6" /> について <InlineMath math="k \mid 6!" /> かつ <InlineMath math="k \mid k" /> なので <InlineMath math="k \mid 6! + k" /> であり、<InlineMath math="1 < k < 6! + k" /> である。よって、これらはすべて合成数である（Proposition 3.4-2）。</p>
+                        <p className="mt-2">小さな例として、<InlineMath math="24 = 2^3 \cdot 3" />、<InlineMath math="25 = 5^2" />、<InlineMath math="26 = 2 \cdot 13" />、<InlineMath math="27 = 3^3" />、<InlineMath math="28 = 2^2 \cdot 7" /> はすべて合成数である。<InlineMath math="23" /> と <InlineMath math="29" /> は素数なので、これは素数の間に挟まれた長さ <InlineMath math="5" /> の合成数の列である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={9}>
-          <p>
-            <InlineMath math="n! + 2, \ n! + 3, \dots, n! + n" /> の <InlineMath math="n-1" /> 個の整数はすべて合成数であることを示せ。
-            これより、素数の間隔（ギャップ）がいくらでも大きくなりうることを述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. 任意の <InlineMath math="k \in \{2, 3, \dots, n\}" /> に対して、
-              <InlineMath math="n! = 1 \cdot 2 \cdots k \cdots n" /> は <InlineMath math="k" /> を因数に持つ。
-              <br />
-              2. よって、 <InlineMath math="n! + k = k \times (\frac{n!}{k} + 1)" /> と書け、
-              <InlineMath math="k \ge 2" /> かつ <InlineMath math="\frac{n!}{k} + 1 > 1" /> なので、これは合成数である。
-              <br />
-              3. つまり、この <InlineMath math="n-1" /> 個の連続する整数の中には素数が一つも存在しない。
-              <br />
-              4. <InlineMath math="n" /> は任意に大きく取れるため、素数の現れない「砂漠」のような区間をいくらでも長く設定できることになる。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="3" number={6}>
+                    <p><InlineMath math="\sqrt{6}" /> が無理数であることを、素因数分解の一意性を用いて示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\sqrt{6} = m/n" />（<InlineMath math="m, n" /> は正の整数）と仮定すると、<InlineMath math="6n^2 = m^2" /> である。</p>
+                        <p className="mt-2">正の整数 <InlineMath math="k" /> の素因数分解に現れる <InlineMath math="2" /> の指数を <InlineMath math="e(k)" /> と書く（<InlineMath math="2 \nmid k" /> なら <InlineMath math="e(k) = 0" />）。<InlineMath math="k = 2^{e(k)} k'" />（<InlineMath math="k'" /> は奇数）と書けるので、<InlineMath math="k^2 = 2^{2e(k)} k'^2" /> であり、<InlineMath math="k'^2" /> は奇数である。算術の基本定理（Theorem 3.2-2）の一意性より、<InlineMath math="m^2" /> の素因数分解における <InlineMath math="2" /> の指数は <InlineMath math="2e(m)" /> で偶数である。一方、<InlineMath math="6n^2 = 2^{2e(n) + 1} \cdot 3n'^2" /> であり、<InlineMath math="3n'^2" /> は奇数なので、<InlineMath math="6n^2" /> の <InlineMath math="2" /> の指数は <InlineMath math="2e(n) + 1" /> で奇数である。</p>
+                        <p className="mt-2"><InlineMath math="6n^2 = m^2" /> なので、分解の一意性より <InlineMath math="2" /> の指数は等しくなければならないが、偶数と奇数は等しくない。これは矛盾であり、<InlineMath math="\sqrt{6}" /> は無理数である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="3" number={10}>
-          <p>
-            算術の基本定理（一意性）を用いて、 <InlineMath math="\sqrt{2}" /> が無理数であることを背理法で証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. <InlineMath math="\sqrt{2} = \frac{a}{b}" /> （ <InlineMath math="a, b" /> は整数）と仮定する。
-              <br />
-              2. 両辺を平決して整理すると、 <InlineMath math="2b^2 = a^2" /> となる。
-              <br />
-              3. ここで、 <InlineMath math="a, b" /> の素因数分解における素数 2 の合計の指数（べき数）に注目する。
-              <br />・ <InlineMath math="a" /> における 2 の指数を <InlineMath math="k" /> とすると、 <InlineMath math="a^2" /> における 2 の指数は <b><InlineMath math="2k" /> （偶数）</b>。
-              <br />・ <InlineMath math="b" /> における 2 の指数を <InlineMath math="m" /> とすると、 <InlineMath math="b^2" /> における 2 の指数は <InlineMath math="2m" />。
-              そこに 2 を掛けた <b><InlineMath math="2b^2" /> における 2 の指数は <InlineMath math="2m+1" /> （奇数）</b>。
-              <br />
-              4. 一意性により、 <InlineMath math="2b^2" /> と <InlineMath math="a^2" /> が等しければ、 2 のべき指数も一致しなければならない。
-              しかし、「奇数 ＝ 偶数」となり矛盾が生じる。
-              <br />
-              5. したがって、 <InlineMath math="\sqrt{2}" /> は有理数ではなく、無理数である。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="3" number={7}>
+                    <p><InlineMath math="N = 2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031" /> について、<InlineMath math="N = 59 \times 509" /> であること、および <InlineMath math="59" /> と <InlineMath math="509" /> が素数であることを確かめよ。また、<InlineMath math="N" /> が <InlineMath math="2, 3, 5, 7, 11, 13" /> のいずれでも割り切れない理由を説明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="59 \times 509 = 59 \times 500 + 59 \times 9 = 29500 + 531 = 30031" /> である。</p>
+                        <p className="mt-2"><InlineMath math="59" /> について、<InlineMath math="\sqrt{59} < 8" /> であり、<InlineMath math="2, 3, 5, 7" /> のいずれでも割り切れないので素数である（Proposition 3.1-2）。<InlineMath math="509" /> について、<InlineMath math="\sqrt{509} < 23" /> なので <InlineMath math="19" /> 以下の素数で調べればよい。</p>
+                        <BlockMath math="\begin{aligned} 509 &= 2 \times 254 + 1 = 3 \times 169 + 2 = 5 \times 101 + 4 = 7 \times 72 + 5, \\ 509 &= 11 \times 46 + 3 = 13 \times 39 + 2 = 17 \times 29 + 16 = 19 \times 26 + 15 \end{aligned}" />
+                        <p className="mt-2">なので、どれでも割り切れず、<InlineMath math="509" /> は素数である。</p>
+                        <p className="mt-2"><InlineMath math="p \in \{2, 3, 5, 7, 11, 13\}" /> が <InlineMath math="N" /> を割り切るとすると、<InlineMath math="p" /> は <InlineMath math="2 \times 3 \times \cdots \times 13" /> も割り切るので、Proposition 1.1-2 より <InlineMath math="p \mid 1" /> となり矛盾する。このように <InlineMath math="N" /> 自身は素数とは限らないが、<InlineMath math="N" /> の素因数は（ここでは <InlineMath math="59" /> と <InlineMath math="509" />）最初の6個の素数とは異なる新しい素数である。これが Theorem 3.3-1 の証明の要点である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="6" /> で割って <InlineMath math="5" /> 余る素数が無限に存在することを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>準備。<InlineMath math="6" /> で割って <InlineMath math="1" /> 余る整数どうしの積は、<InlineMath math="6" /> で割って <InlineMath math="1" /> 余る。実際</p>
+                        <BlockMath math="(6a + 1)(6b + 1) = 6(6ab + a + b) + 1" />
+                        <p className="mt-2">である。帰納法により、<InlineMath math="6" /> で割って <InlineMath math="1" /> 余る整数を有限個掛けた積も <InlineMath math="6" /> で割って <InlineMath math="1" /> 余る。</p>
+                        <p className="mt-2">証明。<InlineMath math="6" /> で割って <InlineMath math="5" /> 余る素数が有限個 <InlineMath math="p_1, \ldots, p_r" /> しかないと仮定する（<InlineMath math="5" /> がそうなので <InlineMath math="r \geq 1" />）。</p>
+                        <BlockMath math="N = 6p_1 p_2 \cdots p_r - 1 = 6(p_1 \cdots p_r - 1) + 5" />
+                        <p className="mt-2">とおくと、<InlineMath math="N \geq 29" /> であり、<InlineMath math="N" /> を <InlineMath math="6" /> で割った余りは <InlineMath math="5" /> である。<InlineMath math="N" /> は <InlineMath math="2" /> でも <InlineMath math="3" /> でも割り切れない（割り切れれば <InlineMath math="6p_1 \cdots p_r - N = 1" /> も割り切れる）。よって <InlineMath math="N" /> の素因数分解（Theorem 3.2-1）に現れる素数 <InlineMath math="q" /> は <InlineMath math="2, 3" /> と異なり、<InlineMath math="6" /> で割った余りは <InlineMath math="1" /> か <InlineMath math="5" /> である（余りが <InlineMath math="0, 2, 4" /> なら <InlineMath math="2" /> の倍数、<InlineMath math="3" /> なら <InlineMath math="3" /> の倍数になる）。</p>
+                        <p className="mt-2">すべての素因数の余りが <InlineMath math="1" /> なら、準備より <InlineMath math="N" /> の余りも <InlineMath math="1" /> になり矛盾する。よって <InlineMath math="6" /> で割って <InlineMath math="5" /> 余る素因数 <InlineMath math="q" /> がある。仮定より <InlineMath math="q = p_i" /> となる <InlineMath math="i" /> があるが、すると <InlineMath math="q \mid 6p_1 \cdots p_r" /> と <InlineMath math="q \mid N" /> から <InlineMath math="q \mid 1" /> となり矛盾する。したがって、<InlineMath math="6" /> で割って <InlineMath math="5" /> 余る素数は無限に存在する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={9}>
+                    <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="2^n - 1" /> が素数ならば <InlineMath math="n" /> は素数であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>対偶を示す。<InlineMath math="n" /> が素数でないとする。</p>
+                        <p className="mt-2"><InlineMath math="n = 1" /> なら <InlineMath math="2^1 - 1 = 1" /> は素数でない。</p>
+                        <p className="mt-2"><InlineMath math="n \geq 2" /> が合成数なら、Definition 3.1-2 より <InlineMath math="n = ab" />（<InlineMath math="1 < a < n" />、<InlineMath math="1 < b < n" />）と書ける。<InlineMath math="X = 2^a" /> とおくと、恒等式</p>
+                        <BlockMath math="X^b - 1 = (X - 1)(X^{b-1} + X^{b-2} + \cdots + X + 1)" />
+                        <p className="mt-2">より、<InlineMath math="2^a - 1 \mid 2^{ab} - 1 = 2^n - 1" /> である。<InlineMath math="a \geq 2" /> より <InlineMath math="2^a - 1 \geq 3 > 1" /> であり、<InlineMath math="a < n" /> より <InlineMath math="2^a - 1 < 2^n - 1" /> である。よって <InlineMath math="2^n - 1" /> は <InlineMath math="1" /> と自身以外の正の約数をもち、合成数である。</p>
+                        <p className="mt-2">いずれの場合も <InlineMath math="2^n - 1" /> は素数でないので、対偶により主張が成り立つ。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={10}>
+                    <p>正の整数 <InlineMath math="n" /> の正の約数の個数が奇数であるための必要十分条件は、<InlineMath math="n" /> が平方数であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n = 1" /> のとき、約数は <InlineMath math="1" /> の1個で奇数であり、<InlineMath math="1 = 1^2" /> は平方数である。以下 <InlineMath math="n \geq 2" /> とし、標準形を <InlineMath math="n = p_1^{e_1} \cdots p_k^{e_k}" />（<InlineMath math="e_i \geq 1" />）とする。Proposition 3.2-1 より、正の約数の個数は</p>
+                        <BlockMath math="(e_1 + 1)(e_2 + 1) \cdots (e_k + 1)" />
+                        <p className="mt-2">である。積が奇数であるのは、すべての因数 <InlineMath math="e_i + 1" /> が奇数のとき、すなわちすべての <InlineMath math="e_i" /> が偶数のときに限る（偶数の因数が一つでもあれば積は偶数である）。</p>
+                        <p className="mt-2">すべての <InlineMath math="e_i" /> が偶数なら、<InlineMath math="m = p_1^{e_1/2} \cdots p_k^{e_k/2}" /> とおくと <InlineMath math="n = m^2" /> であり、<InlineMath math="n" /> は平方数である。</p>
+                        <p className="mt-2">逆に <InlineMath math="n = m^2" /> とし、<InlineMath math="m" /> の標準形を <InlineMath math="m = q_1^{f_1} \cdots q_l^{f_l}" /> とすると、<InlineMath math="n = q_1^{2f_1} \cdots q_l^{2f_l}" /> は <InlineMath math="n" /> の素因数分解である。算術の基本定理（Theorem 3.2-2）の一意性より、これは <InlineMath math="p_1^{e_1} \cdots p_k^{e_k}" /> と一致するので、各 <InlineMath math="e_i" /> はある <InlineMath math="2f_j" /> に等しく偶数である。</p>
+                        <p className="mt-2">以上より、約数の個数が奇数であることと <InlineMath math="n" /> が平方数であることは同値である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

@@ -30,6 +30,15 @@ export default function EquivalenceRelations() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.2-1 (等号と整数差による同値関係)">
+                <p>任意の集合 <InlineMath math="A" /> 上で、等号 <InlineMath math="a \sim b \iff a = b" /> は同値関係である。</p>
+                <p className="mt-2">また <InlineMath math="\mathbb{R}" /> 上の関係を <InlineMath math="x \sim y \iff x - y \in \mathbb{Z}" /> で定めると、<InlineMath math="x - x = 0 \in \mathbb{Z}" />（反射）、<InlineMath math="x - y \in \mathbb{Z}" /> ならば <InlineMath math="y - x = -(x - y) \in \mathbb{Z}" />（対称）、<InlineMath math="x - y, y - z \in \mathbb{Z}" /> ならば <InlineMath math="x - z = (x - y) + (y - z) \in \mathbb{Z}" />（推移）であるから、同値関係である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.2-2 (同値関係でない例)">
+                <p><InlineMath math="\mathbb{Z}" /> 上の関係 <InlineMath math="a R b \iff |a - b| \le 1" /> は、Example 3.1-2 で見たように推移律をみたさないので、同値関係ではない。また <InlineMath math="\le" /> は対称律をみたさないので、同値関係ではない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 これらは、「=（等号）」が持っている基本的な性質を抽出したものです。
                 実際、通常の等号は「最も細かい」同値関係と言えます。
@@ -43,7 +52,7 @@ export default function EquivalenceRelations() {
                 概念を具体化するために、非常に重要な実例を2つ紹介します。
             </p>
 
-            <ContentBox type="example" title="Example 3.2-1 (整数の合同関係)">
+            <ContentBox type="example" title="Example 3.2-3 (整数の合同関係)">
                 <p>
                     固定された自然数 <InlineMath math="n \in \mathbb{N}" /> に対して、2つの整数 <InlineMath math="a, b \in \mathbb{Z}" /> が「<InlineMath math="a - b" /> が <InlineMath math="n" /> で割り切れる」とき（すなわち <InlineMath math="n \mid (a-b)" /> ）、これを<strong>法 <InlineMath math="n" /> について合同</strong>といい
                     <BlockMath math="a \equiv b \pmod{n}" />
@@ -60,7 +69,7 @@ export default function EquivalenceRelations() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.2-2 (有理数の定義としての同値関係)">
+            <ContentBox type="example" title="Example 3.2-4 (有理数の定義としての同値関係)">
                 <p>
                     「分数」を集合論的に定義する際にも同値関係が役立ちます。
                     集合 <InlineMath math="X = \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})" /> の元（整数のペア）<InlineMath math="(a, b)" /> と <InlineMath math="(c, d)" /> の間の関係を
@@ -72,6 +81,37 @@ export default function EquivalenceRelations() {
                     これにより、<InlineMath math="\frac{1}{2}" /> と <InlineMath math="\frac{2}{4}" /> が「異なるペアでありながら、同じ数（有理数）を指している」ことを論理的に説明できます。
                 </p>
             </ContentBox>
+
+            <p>
+                整数の組を使った分数の同一視が、本当に同値関係の3条件を満たすのかを確かめておきましょう。分数という数の構成の土台となる、大切な確認です。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-1 (分数の関係は同値関係)">
+                <BlockMath math="X = \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})" />
+                <p>上の関係 <InlineMath math="(a, b) \sim (c, d) \iff ad = bc" /> は同値関係である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>反射律：<InlineMath math="ab = ba" /> より <InlineMath math="(a, b) \sim (a, b)" /> である。</p>
+                <p className="mt-2">対称律：<InlineMath math="(a, b) \sim (c, d)" /> とすると <InlineMath math="ad = bc" /> であり、<InlineMath math="cb = da" /> と書き直せるので <InlineMath math="(c, d) \sim (a, b)" /> である。</p>
+                <p className="mt-2">推移律：<InlineMath math="(a, b) \sim (c, d)" />、<InlineMath math="(c, d) \sim (e, f)" /> とすると <InlineMath math="ad = bc" />、<InlineMath math="cf = de" /> である。このとき <InlineMath math="adf = bcf = bde" /> であるから <InlineMath math="d(af - be) = 0" /> である。<InlineMath math="d \ne 0" /> であるから <InlineMath math="af = be" /> であり、<InlineMath math="(a, b) \sim (e, f)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この同値関係で、どの組が同じ分数を表すのかを具体的に見てみます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.2-5 (分数の同一視)">
+                <p><InlineMath math="(1, 2) \sim (2, 4)" /> である。実際 <InlineMath math="1 \cdot 4 = 4 = 2 \cdot 2" /> が成り立つ。したがって、異なるペア <InlineMath math="(1, 2)" /> と <InlineMath math="(2, 4)" /> は、同じ分数 <InlineMath math="1/2" /> を表す。</p>
+                <p className="mt-2">一方、<InlineMath math="(1, 2) \sim (2, 3)" /> は成り立たない。<InlineMath math="1 \cdot 3 = 3" /> と <InlineMath math="2 \cdot 2 = 4" /> が等しくないからである。</p>
+            </ContentBox>
+
+            <p>
+                同値関係は、同一視によって新しい対象を作るための道具でもあります。幾何学での例を、次の備考で見てみましょう。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

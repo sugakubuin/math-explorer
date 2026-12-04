@@ -5,139 +5,159 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function Cosets() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                部分群を用いて群の元を「グループ分け」する理論を学びます。
-                この分割によって得られる各々の集合を剰余類と呼び、群の構造を解析する上で極めて重要な役割を果たします。
+            <p>
+                Chapter 2 では部分群を調べ、<InlineMath math="S_3" /> や <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の部分群の位数がいつも群の位数の約数になっていることを観察しました。この現象を説明する鍵が剰余類です。本節では、部分群 <InlineMath math="H" /> を使って群 <InlineMath math="G" /> を互いに交わらない部分集合に分割する方法を学びます。2-7 整数論I で <InlineMath math="\mathbb{Z}" /> を <InlineMath math="n" /> で割った余りで分類したことの、一般の群への拡張にあたります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">左右剰余類の定義と分割</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">左剰余類と右剰余類</h2>
 
-            <p className="leading-relaxed">
-                まず、部分群の元をある一つの元で「平行移動」させることで得られる集合を定義します。
+            <p>
+                整数を <InlineMath math="3" /> で割った余りで分類すると、余りが <InlineMath math="1" /> の整数全体は <InlineMath math="1 + 3\mathbb{Z} = \{\ldots, -2, 1, 4, 7, \ldots\}" /> と書けます。これは部分群 <InlineMath math="3\mathbb{Z}" /> を <InlineMath math="1" /> だけ平行移動した集合です。一般の群でも、部分群を一つの元で「ずらした」集合を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.1-1 (左剰余類・右剰余類)">
-                <p>
-                    群 <InlineMath math="G" /> とその部分群 <InlineMath math="H \leq G" /> に対し、元 <InlineMath math="a \in G" /> によって定まる部分集合
-                    <BlockMath math="aH = \{ ah \mid h \in H \}" />
-                    を <InlineMath math="H" /> を法とする <InlineMath math="a" /> の<b>左剰余類 (Left coset)</b>という。同様に、
-                    <BlockMath math="Ha = \{ ha \mid h \in H \}" />
-                    を<b>右剰余類 (Right coset)</b>という。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-1 (剰余類)">
+                <p><InlineMath math="H" /> を群 <InlineMath math="G" /> の部分群とし、<InlineMath math="a \in G" /> とする。</p>
+                <BlockMath math="aH = \{ah \mid h \in H\}, \qquad Ha = \{ha \mid h \in H\}" />
+                <p className="mt-2">をそれぞれ <InlineMath math="H" /> による <InlineMath math="a" /> の<b>左剰余類（left coset）</b>、<b>右剰余類（right coset）</b>という。加法的記法では <InlineMath math="a + H = \{a + h \mid h \in H\}" /> と書く。</p>
+
             </ContentBox>
 
-            <p className="leading-relaxed">
-                これらの剰余類は、群全体を重なりなく、かつ漏れなく分割する性質を持っています。
+            <ContentBox type="example" title={<span>Example 3.1-1 (<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類)</span>}>
+                <p><InlineMath math="G = \mathbb{Z}" />、<InlineMath math="H = 3\mathbb{Z}" /> とする。剰余類は</p>
+                <BlockMath math="0 + 3\mathbb{Z} = \{\ldots, -3, 0, 3, \ldots\}, \quad 1 + 3\mathbb{Z} = \{\ldots, -2, 1, 4, \ldots\}, \quad 2 + 3\mathbb{Z} = \{\ldots, -1, 2, 5, \ldots\}" />
+                <p className="mt-2">の 3 個であり、2-7 整数論I の剰余類 <InlineMath math="\overline{0}, \overline{1}, \overline{2}" /> にほかならない。たとえば <InlineMath math="4 + 3\mathbb{Z} = 1 + 3\mathbb{Z}" /> のように、異なる元が同じ剰余類を与えることがある。<InlineMath math="\mathbb{Z}" /> はアーベル群なので、左剰余類と右剰余類は一致する。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 3.1-2 (<InlineMath math="S_3" /> の左右の剰余類)</span>}>
+                <p><InlineMath math="G = S_3" />、<InlineMath math="H = \langle (1\,2) \rangle = \{e, (1\,2)\}" /> とする。Example 1.2-8 (2) と Example 1.4-2 の計算（<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" />、<InlineMath math="(1\,3\,2)(1\,2) = (2\,3)" />）から、左剰余類は</p>
+                <BlockMath math="H = \{e, (1\,2)\}, \quad (1\,3)H = \{(1\,3), (1\,2\,3)\}, \quad (2\,3)H = \{(2\,3), (1\,3\,2)\}" />
+                <p className="mt-2">の 3 個である。一方、<InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" />、<InlineMath math="(1\,2)(2\,3) = (1\,2\,3)" /> から、右剰余類は</p>
+                <BlockMath math="H = \{e, (1\,2)\}, \quad H(1\,3) = \{(1\,3), (1\,3\,2)\}, \quad H(2\,3) = \{(2\,3), (1\,2\,3)\}" />
+                <p className="mt-2">の 3 個である。<InlineMath math="(1\,3)H \neq H(1\,3)" /> であり、非可換群では左剰余類と右剰余類が一致するとは限らない。</p>
+
+            </ContentBox>
+
+            <p>
+                どちらの例でも、剰余類は <InlineMath math="G" /> を重なりなく覆っています。このことを一般に示すには、剰余類を同値関係の同値類として捉えるのが近道です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 3.1-1 (剰余類の分割性)">
-                <p>
-                    左剰余類全体 <InlineMath math="\{aH \mid a \in G\}" /> は <InlineMath math="G" /> の分割をなす。
-                    すなわち、任意の <InlineMath math="a, b \in G" /> について <InlineMath math="aH = bH" /> か <InlineMath math="aH \cap bH = \emptyset" /> のいずれか一方が成り立つ。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">同値関係としての剰余類</h2>
+
+            <p>
+                2-4 素朴集合論で学んだように、同値関係があると集合は同値類に分割されます。剰余類を与える同値関係は次のものです。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.1-1 (剰余類を定める同値関係)">
+                <p><InlineMath math="H \leq G" /> とする。<InlineMath math="a, b \in G" /> について</p>
+                <BlockMath math="a \sim b \iff a^{-1}b \in H" />
+                <p className="mt-2">と定めると、<InlineMath math="\sim" /> は <InlineMath math="G" /> 上の同値関係であり、<InlineMath math="a" /> の同値類は左剰余類 <InlineMath math="aH" /> に一致する。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="aH \cap bH \neq \emptyset" /> と仮定し、共通の元 <InlineMath math="c" /> をとる。このとき <InlineMath math="aH = bH" /> となることを示す：
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4">
-                    <li>
-                        ある <InlineMath math="h_1, h_2 \in H" /> を用いて <InlineMath math="c = ah_1 = bh_2" /> と書けるため、
-                        <InlineMath math="a = bh_2 h_1^{-1}" /> である。
-                    </li>
-                    <li>
-                        任意の <InlineMath math="ah \in aH" /> に対し、
-                        <BlockMath math="ah = (bh_2 h_1^{-1})h = b(h_2 h_1^{-1} h)" />
-                        であり、<InlineMath math="h_2 h_1^{-1} h \in H" /> より <InlineMath math="ah \in bH" />、すなわち <InlineMath math="aH \subset bH" /> が得られる。
-                    </li>
-                    <li>
-                        全く同様にして <InlineMath math="bH \subset aH" /> も示されるため、<InlineMath math="aH = bH" /> である。
-                    </li>
-                </ol>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p>反射律：<InlineMath math="a^{-1}a = e \in H" /> より <InlineMath math="a \sim a" /> である。</p>
+                <p className="mt-2">対称律：<InlineMath math="a^{-1}b \in H" /> なら、<InlineMath math="H" /> は逆元で閉じるので <InlineMath math="(a^{-1}b)^{-1} = b^{-1}a \in H" />、すなわち <InlineMath math="b \sim a" /> である。</p>
+                <p className="mt-2">推移律：<InlineMath math="a^{-1}b \in H" />、<InlineMath math="b^{-1}c \in H" /> なら、<InlineMath math="H" /> は積で閉じるので <InlineMath math="a^{-1}c = (a^{-1}b)(b^{-1}c) \in H" />、すなわち <InlineMath math="a \sim c" /> である。</p>
+                <p className="mt-2"><InlineMath math="a" /> の同値類は <InlineMath math="\{b \mid a^{-1}b \in H\}" /> である。<InlineMath math="a^{-1}b = h \in H" /> は <InlineMath math="b = ah" /> と同値なので、この集合は <InlineMath math="aH" /> に等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体例として、整数の加法群における分割を見てみましょう。
+            <p>
+                同値類の一般論から、ただちに次の系が得られます。
             </p>
 
-            <ContentBox type="example" title="Example 3.1-1 (nℤ による ℤ の分割)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>n = 2 の場合</b>：<InlineMath math="2\mathbb{Z}" />（偶数）による分割は、<InlineMath math="0 + 2\mathbb{Z}" />（偶数全体）と <InlineMath math="1 + 2\mathbb{Z}" />（奇数全体）の 2 つのクラスになる。
-                    </li>
-                    <li>
-                        <b>n = 3 の場合</b>：<InlineMath math="3\mathbb{Z}" /> による分割は、<InlineMath math="0 + 3\mathbb{Z}, 1 + 3\mathbb{Z}, 2 + 3\mathbb{Z}" /> の 3 つのクラスになる。
-                    </li>
-                </ul>
+            <ContentBox type="corollary" title="Corollary 3.1-1 (剰余類による分割)">
+                <p><InlineMath math="H \leq G" /> とする。左剰余類全体は <InlineMath math="G" /> の分割をなす。すなわち、各元はちょうど一つの左剰余類に属し、二つの左剰余類は一致するか交わらないかのどちらかである。さらに、<InlineMath math="a, b \in G" /> について</p>
+                <BlockMath math="aH = bH \iff a^{-1}b \in H \iff b \in aH" />
+                <p className="mt-2">が成り立つ。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>同値関係の同値類全体は集合の分割をなし、二つの同値類が一致するのは代表元が同値であるときに限る（2-4 素朴集合論）。Proposition 3.1-1 の同値関係に適用すると、左剰余類全体は <InlineMath math="G" /> の分割をなし、<InlineMath math="aH = bH \Leftrightarrow a \sim b \Leftrightarrow a^{-1}b \in H" /> である。また <InlineMath math="a^{-1}b = h \in H" /> は <InlineMath math="b = ah \in aH" /> と同値である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                剰余類による分割を、幾何的に見える例で確かめます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 3.1-3 (<InlineMath math="\mathbb{C}^{\times}" /> の単位円による剰余類)</span>}>
+                <p>単位円 <InlineMath math="S^1 = \{z \in \mathbb{C} \mid |z| = 1\}" /> は <InlineMath math="\mathbb{C}^{\times}" /> の部分群である。<InlineMath math="|zw| = |z||w|" />、<InlineMath math="|1/z| = 1/|z|" /> なので、<InlineMath math="S^1" /> は積と逆元で閉じている。<InlineMath math="z \in \mathbb{C}^{\times}" /> の剰余類 <InlineMath math="zS^1" /> を求める。<InlineMath math="w \in S^1" /> なら <InlineMath math="|zw| = |z|" /> である。逆に <InlineMath math="|u| = |z|" /> なら <InlineMath math="w = u/z" /> は <InlineMath math="|w| = 1" /> をみたし <InlineMath math="u = zw" /> である。よって</p>
+                <BlockMath math="zS^1 = \{u \in \mathbb{C}^{\times} \mid |u| = |z|\}" />
+                <p className="mt-2">であり、これは原点を中心とする半径 <InlineMath math="|z|" /> の円である。<InlineMath math="\mathbb{C}^{\times}" /> は、半径の異なる同心円たちに分割される。</p>
+
+            </ContentBox>
+
+            <p>
+                剰余類全体の集合には、名前と記号があります。
+            </p>
+
+            <ContentBox type="remark" title="剰余類全体の集合">
+                <p>左剰余類全体の集合を <InlineMath math="G/H" />、右剰余類全体の集合を <InlineMath math="H \backslash G" /> と書きます。これらは同値関係による商集合（2-4 素朴集合論）です。たとえば <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> は、<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類全体の集合という意味の記号だったわけです。この段階の <InlineMath math="G/H" /> は単なる集合ですが、<InlineMath math="H" /> がよい性質をもつときには <InlineMath math="G/H" /> に群の構造が入ります。それが §4.2 の商群です。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">同値関係としての解釈と左右の違い</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">剰余類の大きさと個数</h2>
 
-            <p className="leading-relaxed">
-                剰余類による分割は、数学的には「同値関係による類別」として理解できます。
+            <p>
+                分割の各ピースである剰余類は、どれも同じ大きさをもちます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 3.1-2 (同値関係との対応)">
-                <p>
-                    <InlineMath math="x, y \in G" /> に対する関係 <InlineMath math="x \sim_H y \iff x^{-1}y \in H" /> は <InlineMath math="G" /> 上の同値関係であり、
-                    元 <InlineMath math="b" /> を含む同値類は左剰余類 <InlineMath math="bH" /> に一致する。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.1-2 (剰余類の大きさ)">
+                <p><InlineMath math="H \leq G" />、<InlineMath math="a \in G" /> とする。写像 <InlineMath math="H \to aH" />、<InlineMath math="h \mapsto ah" /> と <InlineMath math="H \to Ha" />、<InlineMath math="h \mapsto ha" /> はいずれも全単射である。とくに <InlineMath math="H" /> が有限なら <InlineMath math="|aH| = |Ha| = |H|" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、関係 <InlineMath math="\sim_H" /> が同値関係の公理を満たすことを確認する：
-                </p>
-                <ul className="list-disc list-inside space-y-4 mt-4">
-                    <li><b>反射律</b>：<InlineMath math="x^{-1}x = e \in H" /> より <InlineMath math="x \sim_H x" />。</li>
-                    <li><b>対称律</b>：<InlineMath math="x \sim_H y \implies x^{-1}y \in H \implies (x^{-1}y)^{-1} = y^{-1}x \in H \implies y \sim_H x" />。</li>
-                    <li><b>推移律</b>：<InlineMath math="x^{-1}y \in H, y^{-1}z \in H \implies (x^{-1}y)(y^{-1}z) = x^{-1}z \in H \implies x \sim_H z" />。</li>
-                </ul>
-                <p className="mt-4">
-                    次に、同値類 <InlineMath math="C(b) = \{ y \in G \mid b \sim_H y \}" /> が <InlineMath math="bH" /> に一致することを示す：
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>元 <InlineMath math="y" /> が同値類に属することは <InlineMath math="b^{-1}y = h \in H" /> と同値である。</li>
-                    <li>これは <InlineMath math="y = bh" /> すなわち <InlineMath math="y \in bH" /> に他ならない。</li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p><InlineMath math="h \mapsto ah" /> が全射であることは <InlineMath math="aH" /> の定義から従う。<InlineMath math="ah = ah'" /> なら、左簡約法則（Proposition 1.4-4）より <InlineMath math="h = h'" /> なので単射である。<InlineMath math="h \mapsto ha" /> についても、右簡約法則で同様に示される。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                最後に、左剰余類と右剰余類が必ずしも一致しない例を確認します。
+            <p>
+                左剰余類と右剰余類は一般に異なりますが、その個数は等しくなります。ただし、対応のつけ方には注意が必要です。
             </p>
 
-            <ContentBox type="example" title="Example 3.1-2 (S_3 における左右の違い)">
-                <p>
-                    <InlineMath math="S_3" /> と部分群 <InlineMath math="H = \{e, (12)\}" /> を考える。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                    <li>左剰余類：<InlineMath math="(13)H = \{ (13)e, (13)(12) \} = \{ (13), (132) \}" /></li>
-                    <li>右剰余類：<InlineMath math="H(13) = \{ e(13), (12)(13) \} = \{ (13), (123) \}" /></li>
-                </ul>
-                <p className="mt-2 leading-relaxed">
-                    このように、一般には <InlineMath math="(13)H \neq H(13)" /> となり、左右で群の分割の仕方が異なる。
-                    （※後の Chapter 4 で学ぶ「正規部分群」では、これらが常に一致する。）
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.1-3 (左右の剰余類の個数)">
+                <p><InlineMath math="H \leq G" /> とする。左剰余類 <InlineMath math="aH" /> に右剰余類 <InlineMath math="Ha^{-1}" /> を対応させる写像は well-defined であり、左剰余類全体から右剰余類全体への全単射である。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="proof" title="Proof">
+                <p>まず右剰余類について、<InlineMath math="x, y \in G" /> に対し <InlineMath math="Hx = Hy \Leftrightarrow xy^{-1} \in H" /> を示す。<InlineMath math="Hx = Hy" /> なら <InlineMath math="x = ex \in Hy" /> なので <InlineMath math="x = hy" />（<InlineMath math="h \in H" />）と書け、<InlineMath math="xy^{-1} = h \in H" /> である。逆に <InlineMath math="xy^{-1} = h \in H" /> なら <InlineMath math="x = hy" /> であり、<InlineMath math="Hh = H" />（<InlineMath math="H" /> は積で閉じ、<InlineMath math="H = (Hh^{-1})h \subset Hh" />）より <InlineMath math="Hx = Hhy = Hy" /> である。</p>
+                <p className="mt-2">これを <InlineMath math="x = a^{-1}" />、<InlineMath math="y = b^{-1}" /> に使うと <InlineMath math="Ha^{-1} = Hb^{-1} \Leftrightarrow a^{-1}b \in H" /> であり、Corollary 3.1-1 より右辺は <InlineMath math="aH = bH" /> と同値である。「<InlineMath math="\Leftarrow" />」は対応が well-defined であること、「<InlineMath math="\Rightarrow" />」は単射であることを意味する。任意の右剰余類 <InlineMath math="Hx" /> は <InlineMath math="x^{-1}H" /> の像なので全射でもある。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                対応を <InlineMath math="aH \mapsto Ha" /> としなかった理由を、例で確かめておきます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 3.1-4 (<InlineMath math="aH \mapsto Ha" /> は well-defined でない)</span>}>
+                <p>Example 3.1-2 の <InlineMath math="S_3" />、<InlineMath math="H = \langle (1\,2) \rangle" /> で、<InlineMath math="(1\,3)H = (1\,2\,3)H = \{(1\,3), (1\,2\,3)\}" /> である。もし <InlineMath math="aH \mapsto Ha" /> と対応させると、同じ左剰余類に対して <InlineMath math="H(1\,3) = \{(1\,3), (1\,3\,2)\}" /> と <InlineMath math="H(1\,2\,3) = \{(1\,2\,3), (2\,3)\}" /> という異なる右剰余類が対応してしまう。ここで <InlineMath math="(1\,2)(1\,2\,3) = (2\,3)" />（Example 1.4-2）を使った。一方 Proposition 3.1-3 の対応では、<InlineMath math="(1\,3)H \mapsto H(1\,3)^{-1} = H(1\,3)" />、<InlineMath math="(1\,2\,3)H \mapsto H(1\,3\,2) = \{(1\,3\,2), (1\,3)\} = H(1\,3)" /> となり、矛盾は生じない。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>部分群 <InlineMath math="H" /> による群 <InlineMath math="G" /> の平行移動的な集合を剰余類という。</li>
-                    <li>左（または右）剰余類全体は、群 <InlineMath math="G" /> を重なりなく分割する（直和分割）。</li>
-                    <li>この分割は、<InlineMath math="x^{-1}y \in H" /> という同値関係による類別に対応している。</li>
-                    <li>非可換群では、左剰余類と右剰余類が一致するとは限らない。</li>
+                    <li><InlineMath math="H \leq G" /> について、左剰余類 <InlineMath math="aH" /> と右剰余類 <InlineMath math="Ha" /> を定める。非可換群では <InlineMath math="aH \neq Ha" /> となることがある。</li>
+                    <li><InlineMath math="a \sim b \Leftrightarrow a^{-1}b \in H" /> は同値関係で、その同値類が左剰余類である。左剰余類全体は <InlineMath math="G" /> の分割をなし、<InlineMath math="aH = bH \Leftrightarrow a^{-1}b \in H" /> である。</li>
+                    <li>各剰余類は <InlineMath math="H" /> と同じ濃度をもち、<InlineMath math="aH \mapsto Ha^{-1}" /> により左右の剰余類は 1 対 1 に対応する。</li>
                 </ul>
             </ContentBox>
         </section>

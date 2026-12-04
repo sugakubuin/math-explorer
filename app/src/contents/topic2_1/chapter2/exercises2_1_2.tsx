@@ -8,41 +8,28 @@ export default function Exercises2_1_Chapter2() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        ベクトル空間 <InlineMath math="V" /> のベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n" /> が「線形独立（一次独立）である」とはどういうことか。スカラー <InlineMath math="c_1, c_2, \dots, c_n" /> を用いた関係式 <InlineMath math="c_1 \boldsymbol{v}_1 + c_2 \boldsymbol{v}_2 + \dots + c_n \boldsymbol{v}_n = \boldsymbol{0}" /> に触れながら簡潔に説明せよ。
-                    </p>
+                    <p>ベクトル <InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n" /> が線形独立であることの定義を述べよ。また、<InlineMath math="\mathbb{R}^3" /> のベクトル <InlineMath math="(1, 0, 1)" />、<InlineMath math="(0, 1, 1)" />、<InlineMath math="(1, 1, 0)" /> が線形独立であるかどうかを判定せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.1-1 より、関係式 <InlineMath math="c_1 \boldsymbol{v}_1 + c_2 \boldsymbol{v}_2 + \dots + c_n \boldsymbol{v}_n = \boldsymbol{0}" /> が成り立つようなスカラーの組が、
-                            <InlineMath math="c_1 = c_2 = \dots = c_n = 0" /> のただ1通りしかない（自明な解しかもたない）ことである。
-                        </p>
+                        <p><InlineMath math="c_1\boldsymbol{v}_1 + \cdots + c_n\boldsymbol{v}_n = \boldsymbol{0}" /> をみたすスカラーが <InlineMath math="c_1 = \cdots = c_n = 0" /> に限るとき、線形独立という。そうでないとき線形従属という（Definition 2.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="a(1, 0, 1) + b(0, 1, 1) + c(1, 1, 0) = \boldsymbol{0}" /> とおくと</p>
+                        <BlockMath math="a + c = 0, \qquad b + c = 0, \qquad a + b = 0" />
+                        <p className="mt-2">である。第 1 式と第 2 式から <InlineMath math="a = b = -c" /> であり、第 3 式に代入すると <InlineMath math="-2c = 0" /> なので <InlineMath math="c = 0" />、<InlineMath math="a = b = 0" /> である。よって線形独立である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        あるベクトルの集合 <InlineMath math="B" /> がベクトル空間 <InlineMath math="V" /> の「基底」であるための2つの条件を答えよ。
-                    </p>
+                    <p>基底と次元の定義を述べよ。また、<InlineMath math="\mathbb{R}[x]_{\leq 3}" />（3 次以下の実係数多項式全体）と <InlineMath math="M_2(\mathbb{R})" />（2 次実正方行列全体）の次元を、基底を一つ挙げて答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.3-1 より、以下の2条件を満たすことである。
-                        </p>
-                        <ol className="list-decimal pl-5 space-y-1">
-                            <li><InlineMath math="V" /> の生成系（スパン）であること（<InlineMath math="V" /> の任意のベクトルが <InlineMath math="B" /> の線形結合で表せること）。</li>
-                            <li>線形独立であること。</li>
-                        </ol>
+                        <p>線形独立であり、かつ <InlineMath math="V" /> を生成するベクトルの組を <InlineMath math="V" /> の基底という（Definition 2.3-1）。有限次元の空間では基底の個数は基底のとり方によらず（Theorem 2.3-1）、その個数を次元 <InlineMath math="\dim V" /> という（Definition 2.4-1）。</p>
+                        <p className="mt-2"><InlineMath math="\mathbb{R}[x]_{\leq 3}" /> は基底 <InlineMath math="\{1, x, x^2, x^3\}" /> をもつので <InlineMath math="\dim = 4" /> である。<InlineMath math="M_2(\mathbb{R})" /> は、<InlineMath math="(i, j)" /> 成分だけが <InlineMath math="1" /> で他が <InlineMath math="0" /> の行列 <InlineMath math="E_{11}, E_{12}, E_{21}, E_{22}" /> を基底にもつので <InlineMath math="\dim = 4" /> である（Example 2.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        古い基底 <InlineMath math="B" /> から新しい基底 <InlineMath math="B'" /> への基底変換行列を <InlineMath math="P" /> とする。あるベクトル <InlineMath math="\boldsymbol{x}" /> の古い基底に関する座標ベクトル <InlineMath math="[\boldsymbol{x}]_B" /> と新しい基底に関する座標ベクトル <InlineMath math="[\boldsymbol{x}]_{B'}" /> の間に成り立つ関係式を答えよ。
-                    </p>
+                    <p><InlineMath math="n" /> 次元ベクトル空間の基底 <InlineMath math="B = \{\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n\}" /> に関する座標ベクトルの定義を述べよ。また、<InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="B = \{(1, 1), (1, -1)\}" /> に関する <InlineMath math="(3, 1)" /> の座標ベクトルを求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.5-1 より、以下の関係が成り立つ。
-                        </p>
-                        <BlockMath math="[\boldsymbol{x}]_B = P [\boldsymbol{x}]_{B'}" />
+                        <p><InlineMath math="\boldsymbol{x} = c_1\boldsymbol{v}_1 + \cdots + c_n\boldsymbol{v}_n" /> と表したときの係数を並べた列ベクトル <InlineMath math="[\boldsymbol{x}]_B = (c_1, \ldots, c_n)^T" /> を、<InlineMath math="B" /> に関する座標ベクトルという（Definition 2.5-1）。この表し方は一意である（Proposition 2.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="a(1, 1) + b(1, -1) = (3, 1)" /> とおくと <InlineMath math="a + b = 3" />、<InlineMath math="a - b = 1" /> なので <InlineMath math="a = 2" />、<InlineMath math="b = 1" /> である。よって <InlineMath math="[(3, 1)]_B = (2, 1)^T" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,91 +38,42 @@ export default function Exercises2_1_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        次の <InlineMath math="\mathbb{R}^3" /> のベクトルの組が線形独立か線形従属か判定せよ。
-                    </p>
-                    <BlockMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}, \quad \boldsymbol{v}_2 = \begin{pmatrix} 2 \\ 4 \\ 6 \end{pmatrix}" />
+                    <p>行列 <InlineMath math="A = \begin{pmatrix} 1 & 2 & 1 & 0 \\ 2 & 4 & 0 & 2 \end{pmatrix}" /> の零空間 <InlineMath math="\mathrm{Ker}(A)" /> の基底と次元を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\boldsymbol{v}_2 = 2 \boldsymbol{v}_1" /> であるため、<InlineMath math="2\boldsymbol{v}_1 - \boldsymbol{v}_2 = \boldsymbol{0}" /> という関係式が成り立つ。
-                            これは係数が <InlineMath math="(2, -1)" /> であり、すべてが0ではないため、定義より<strong>線形従属</strong>である。
-                        </p>
+                        <p>第 2 行から第 1 行の 2 倍を引くと <InlineMath math="\begin{pmatrix} 1 & 2 & 1 & 0 \\ 0 & 0 & -2 & 2 \end{pmatrix}" /> となる（Proposition 2.2-1）。<InlineMath math="A\boldsymbol{x} = \boldsymbol{0}" /> は</p>
+                        <BlockMath math="x_1 + 2x_2 + x_3 = 0, \qquad -2x_3 + 2x_4 = 0" />
+                        <p className="mt-2">と同値である。<InlineMath math="x_2 = s" />、<InlineMath math="x_4 = t" /> を自由変数とすると <InlineMath math="x_3 = t" />、<InlineMath math="x_1 = -2s - t" /> なので</p>
+                        <BlockMath math="\boldsymbol{x} = s(-2, 1, 0, 0)^T + t(-1, 0, 1, 1)^T" />
+                        <p className="mt-2">である（Definition 2.2-1）。この 2 本は、第 2 成分と第 4 成分を見ると線形独立であることがわかる。よって <InlineMath math="\mathrm{Ker}(A)" /> の基底は <InlineMath math="\{(-2, 1, 0, 0)^T, (-1, 0, 1, 1)^T\}" /> で、次元は <InlineMath math="2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> における次の3つのベクトルが線形独立かどうかを行基本変形を用いて判定せよ。
-                    </p>
-                    <BlockMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \quad \boldsymbol{v}_2 = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}, \quad \boldsymbol{v}_3 = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}" />
+                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> の 3 つの多項式 <InlineMath math="1 + x" />、<InlineMath math="x + x^2" />、<InlineMath math="1 + x^2" /> が線形独立であることを示し、これらが <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> の基底であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            これらを列ベクトルとする行列 <InlineMath math="A" /> を作り、行基本変形を行う。
-                        </p>
-                        <BlockMath math="
-                            A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 2 \end{pmatrix}
-                        " />
-                        <p>
-                            3行目から1行目を引く。
-                        </p>
-                        <BlockMath math="
-                            \longrightarrow \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix}
-                        " />
-                        <p>
-                            3行目から2行目を引く。
-                        </p>
-                        <BlockMath math="
-                            \longrightarrow \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix}
-                        " />
-                        <p>
-                            ピボットの数は2個であり、ベクトルの本数（列の数）の3より小さい（<InlineMath math="r = 2 < 3" />）。
-                            Proposition 2.2-1 より、これらは<strong>線形従属</strong>である。
-                        </p>
-                        <p className="text-sm mt-2">（実際、<InlineMath math="\boldsymbol{v}_1 + \boldsymbol{v}_2 = \boldsymbol{v}_3" /> となっている）</p>
+                        <p><InlineMath math="a(1 + x) + b(x + x^2) + c(1 + x^2) = 0" />（零多項式）とおく。係数を比較すると</p>
+                        <BlockMath math="a + c = 0, \qquad a + b = 0, \qquad b + c = 0" />
+                        <p className="mt-2">である。第 1 式と第 2 式から <InlineMath math="c = -a" />、<InlineMath math="b = -a" /> であり、第 3 式に代入すると <InlineMath math="-2a = 0" /> である。よって <InlineMath math="a = b = c = 0" /> であり、線形独立である（Definition 2.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="\dim \mathbb{R}[x]_{\leq 2} = 3" /> であり、次元と同数の線形独立なベクトルは基底をなす（Proposition 2.4-2）。よってこれらは基底である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        行列 <InlineMath math="A = \begin{pmatrix} 1 & -2 \\ -3 & 6 \end{pmatrix}" /> の零空間 <InlineMath math="\mathrm{Ker}(A)" /> を求め、その次元を答えよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^3" /> の線形独立なベクトル <InlineMath math="(1, 1, 0)" />、<InlineMath math="(0, 1, 1)" /> に 1 本のベクトルを加えて、<InlineMath math="\mathbb{R}^3" /> の基底をつくれ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\mathrm{Ker}(A)" /> は連立方程式 <InlineMath math="A\boldsymbol{x} = \boldsymbol{0}" /> を満たす <InlineMath math="\boldsymbol{x}" /> の集合である。
-                            <InlineMath math="\boldsymbol{x} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}" /> とおくと、
-                        </p>
-                        <BlockMath math="
-                            \begin{pmatrix} 1 & -2 \\ -3 & 6 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
-                        " />
-                        <p>
-                            2行目は1行目の-3倍なので、実質的な方程式は <InlineMath math="x_1 - 2x_2 = 0" /> のみである。<br />
-                            <InlineMath math="x_2 = t" /> （<InlineMath math="t" /> は任意の実数）とおくと、<InlineMath math="x_1 = 2t" /> となる。
-                        </p>
-                        <BlockMath math="
-                            \boldsymbol{x} = \begin{pmatrix} 2t \\ t \end{pmatrix} = t \begin{pmatrix} 2 \\ 1 \end{pmatrix}
-                        " />
-                        <p>
-                            よって、零空間は
-                        </p>
-                        <BlockMath math="\mathrm{Ker}(A) = \left\{ t \begin{pmatrix} 2 \\ 1 \end{pmatrix} \;\middle|\; t \in \mathbb{R} \right\} = \mathrm{Span}\left\{ \begin{pmatrix} 2 \\ 1 \end{pmatrix} \right\}" />
-                        <p>
-                            基底を構成するベクトルが1つなので、次元は <InlineMath math="\dim \mathrm{Ker}(A) = 1" /> である。
-                        </p>
+                        <p>Theorem 2.4-1 より、線形独立な組は基底に拡張できる。<InlineMath math="\boldsymbol{e}_1 = (1, 0, 0)" /> を加えてみる。</p>
+                        <BlockMath math="a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 0) = \boldsymbol{0}" />
+                        <p className="mt-2">とおくと、第 3 成分から <InlineMath math="b = 0" />、第 2 成分から <InlineMath math="a + b = 0" /> より <InlineMath math="a = 0" />、第 1 成分から <InlineMath math="a + c = 0" /> より <InlineMath math="c = 0" /> である。よって 3 本は線形独立であり、<InlineMath math="\dim \mathbb{R}^3 = 3" /> なので Proposition 2.4-2 より基底 <InlineMath math="\{(1, 1, 0), (0, 1, 1), (1, 0, 0)\}" /> を得る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        部分空間の次元の性質（Proposition 2.4-1）について考える。
-                        ベクトル空間 <InlineMath math="V = \mathbb{R}^4" /> の部分空間 <InlineMath math="W" /> の次元が4であった場合、<InlineMath math="W" /> と <InlineMath math="V" /> の関係はどうなるか。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="B = \{\boldsymbol{u}_1, \boldsymbol{u}_2\}" />、<InlineMath math="B' = \{\boldsymbol{v}_1, \boldsymbol{v}_2\}" /> を、<InlineMath math="\boldsymbol{u}_1 = (1, 1)" />、<InlineMath math="\boldsymbol{u}_2 = (1, 2)" />、<InlineMath math="\boldsymbol{v}_1 = (2, 3)" />、<InlineMath math="\boldsymbol{v}_2 = (0, 1)" /> で定める。<InlineMath math="B" /> から <InlineMath math="B'" /> への基底変換行列 <InlineMath math="P" /> を求めよ。また、<InlineMath math="\boldsymbol{x} = (2, 5)" /> について <InlineMath math="[\boldsymbol{x}]_B = P[\boldsymbol{x}]_{B'}" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 2.4-1 の2番目の性質より、部分空間の次元が全体空間の次元と一致する（<InlineMath math="\dim W = \dim V = 4" />）ならば、その部分空間は全体空間そのものである。
-                        </p>
-                        <p>
-                            よって、<strong><InlineMath math="W = V" />（または <InlineMath math="W = \mathbb{R}^4" />）</strong>となる。
-                        </p>
+                        <p><InlineMath math="\boldsymbol{v}_1 = a\boldsymbol{u}_1 + b\boldsymbol{u}_2" /> とおくと <InlineMath math="a + b = 2" />、<InlineMath math="a + 2b = 3" /> より <InlineMath math="a = b = 1" /> である。<InlineMath math="\boldsymbol{v}_2 = a\boldsymbol{u}_1 + b\boldsymbol{u}_2" /> とおくと <InlineMath math="a + b = 0" />、<InlineMath math="a + 2b = 1" /> より <InlineMath math="a = -1" />、<InlineMath math="b = 1" /> である。係数を列として並べて（Definition 2.5-2）</p>
+                        <BlockMath math="P = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="\boldsymbol{x} = (2, 5)" /> について、<InlineMath math="c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 = (2c_1, 3c_1 + c_2)" /> より <InlineMath math="[\boldsymbol{x}]_{B'} = (1, 2)^T" /> である。また <InlineMath math="a\boldsymbol{u}_1 + b\boldsymbol{u}_2 = (a + b, a + 2b)" /> より <InlineMath math="[\boldsymbol{x}]_B = (-1, 3)^T" /> である。<InlineMath math="P(1, 2)^T = (1 - 2, 1 + 2)^T = (-1, 3)^T" /> なので、Theorem 2.5-1 の関係が成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -144,80 +82,36 @@ export default function Exercises2_1_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> の線形独立なベクトルの組 <InlineMath math="\left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} \right\}" /> に、標準基底のベクトルを1つ付け加えて（拡張して）、<InlineMath math="\mathbb{R}^3" /> の基底を作れ。
-                    </p>
+                    <p>ベクトル空間 <InlineMath math="V" /> の <InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n" /> が線形独立で、<InlineMath math="\boldsymbol{v} \notin \mathrm{Span}\{\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n\}" /> とする。このとき <InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n, \boldsymbol{v}" /> は線形独立であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            追加するベクトルを <InlineMath math="\boldsymbol{e}_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}" /> としてみる。
-                            この3つのベクトルが線形独立であるかを行列の階数（ピボットの数）で判定する。
-                        </p>
-                        <BlockMath math="
-                            A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
-                        " />
-                        <p>
-                            この行列はすでに階段行列（上三角行列）の形をしており、対角成分がすべて1（0でない）である。
-                            したがってピボットの数は3であり、これら3つのベクトルは線形独立である。
-                        </p>
-                        <p>
-                            <InlineMath math="\mathbb{R}^3" /> において3つの線形独立なベクトルは基底となるため（定理2.4-1）、
-                            拡張された基底の1つの例は以下のようになる。
-                        </p>
-                        <BlockMath math="
-                            \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} \right\}
-                        " />
+                        <p><InlineMath math="c_1\boldsymbol{v}_1 + \cdots + c_n\boldsymbol{v}_n + c\boldsymbol{v} = \boldsymbol{0}" /> とする。<InlineMath math="c \neq 0" /> と仮定すると</p>
+                        <BlockMath math="\boldsymbol{v} = -\frac{c_1}{c}\boldsymbol{v}_1 - \cdots - \frac{c_n}{c}\boldsymbol{v}_n" />
+                        <p className="mt-2">となり、<InlineMath math="\boldsymbol{v}" /> がスパンに属することになって仮定に反する。よって <InlineMath math="c = 0" /> である。</p>
+                        <p className="mt-2">すると <InlineMath math="c_1\boldsymbol{v}_1 + \cdots + c_n\boldsymbol{v}_n = \boldsymbol{0}" /> であり、<InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n" /> の線形独立性から <InlineMath math="c_1 = \cdots = c_n = 0" /> である。Definition 2.1-1 より、<InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n, \boldsymbol{v}" /> は線形独立である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        2次以下の多項式空間 <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> を考える。<br />
-                        古い基底を <InlineMath math="B = \{1, x, x^2\}" />、新しい基底を <InlineMath math="B' = \{1, 1+x, 1+x+x^2\}" /> とする。
-                    </p>
-                    <p className="mt-2">(1) 基底 <InlineMath math="B" /> から <InlineMath math="B'" /> への基底変換行列 <InlineMath math="P" /> を求めよ。</p>
-                    <p className="mt-2">(2) 多項式 <InlineMath math="p(x) = 2 - x + 3x^2" /> について、古い基底での座標ベクトル <InlineMath math="[p]_B" /> を求めよ。</p>
-                    <p className="mt-2">(3) 行列の計算を用いて、新しい基底での座標ベクトル <InlineMath math="[p]_{B'}" /> を求めよ。（<InlineMath math="P^{-1}" /> を計算して用いること）</p>
+                    <p>実ベクトル空間 <InlineMath math="V" /> の <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3" /> が線形独立ならば、<InlineMath math="\boldsymbol{v}_1 + \boldsymbol{v}_2" />、<InlineMath math="\boldsymbol{v}_2 + \boldsymbol{v}_3" />、<InlineMath math="\boldsymbol{v}_3 + \boldsymbol{v}_1" /> も線形独立であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><strong>(1)</strong></p>
-                        <p>
-                            新しい基底の要素を古い基底で展開する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \boldsymbol{u}_1 &= 1 = 1\cdot 1 + 0\cdot x + 0\cdot x^2 \\
-                            \boldsymbol{u}_2 &= 1+x = 1\cdot 1 + 1\cdot x + 0\cdot x^2 \\
-                            \boldsymbol{u}_3 &= 1+x+x^2 = 1\cdot 1 + 1\cdot x + 1\cdot x^2
-                            \end{aligned}
-                        " />
-                        <p>
-                            これらの係数を列ベクトルとして並べたものが基底変換行列 <InlineMath math="P" /> である。
-                        </p>
-                        <BlockMath math="P = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}" />
+                        <p><InlineMath math="a(\boldsymbol{v}_1 + \boldsymbol{v}_2) + b(\boldsymbol{v}_2 + \boldsymbol{v}_3) + c(\boldsymbol{v}_3 + \boldsymbol{v}_1) = \boldsymbol{0}" /> とする。整理すると</p>
+                        <BlockMath math="(a + c)\boldsymbol{v}_1 + (a + b)\boldsymbol{v}_2 + (b + c)\boldsymbol{v}_3 = \boldsymbol{0}" />
+                        <p className="mt-2">である。<InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3" /> は線形独立なので（Definition 2.1-1）</p>
+                        <BlockMath math="a + c = 0, \qquad a + b = 0, \qquad b + c = 0" />
+                        <p className="mt-2">である。3 式を足すと <InlineMath math="2(a + b + c) = 0" /> なので <InlineMath math="a + b + c = 0" /> であり、各式との差から <InlineMath math="b = 0" />、<InlineMath math="c = 0" />、<InlineMath math="a = 0" /> を得る。よって 3 本は線形独立である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-                        <p className="mt-4"><strong>(2)</strong></p>
-                        <p>
-                            <InlineMath math="p(x) = 2\cdot 1 + (-1)\cdot x + 3\cdot x^2" /> であるから、基底 <InlineMath math="B" /> に関する座標ベクトルは
-                        </p>
-                        <BlockMath math="[p]_B = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}" />
-
-                        <p className="mt-4"><strong>(3)</strong></p>
-                        <p>
-                            Theorem 2.5-1 より、<InlineMath math="[p]_B = P [p]_{B'}" /> である。よって <InlineMath math="[p]_{B'} = P^{-1} [p]_B" /> を計算すればよい。<br />
-                            <InlineMath math="P" /> の逆行列 <InlineMath math="P^{-1}" /> を求める。
-                        </p>
-                        <BlockMath math="
-                            \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix}
-                        " />
-                        <p>
-                            これを用いて座標ベクトルを計算する。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            [p]_{B'} &= \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} \\
-                            &= \begin{pmatrix} 2 - (-1) + 0 \\ 0 + (-1) - 3 \\ 0 + 0 + 3 \end{pmatrix} = \begin{pmatrix} 3 \\ -4 \\ 3 \end{pmatrix}
-                        \end{aligned}" />
-                        <p className="mt-2 text-sm">
-                            （確認：<InlineMath math="3(1) - 4(1+x) + 3(1+x+x^2) = 3 - 4 - 4x + 3 + 3x + 3x^2 = 2 - x + 3x^2 = p(x)" /> となり一致する）
-                        </p>
+                <ExerciseProblem chapterId="2" number={10}>
+                    <p>実数全体で定義された実数値連続関数のベクトル空間 <InlineMath math="C(\mathbb{R})" /> において、<InlineMath math="1" />、<InlineMath math="e^x" />、<InlineMath math="e^{2x}" /> が線形独立であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p>すべての実数 <InlineMath math="x" /> で</p>
+                        <BlockMath math="a + be^x + ce^{2x} = 0" />
+                        <p className="mt-2">が成り立つとする。両辺を <InlineMath math="x" /> で微分すると <InlineMath math="be^x + 2ce^{2x} = 0" /> であり、<InlineMath math="e^x > 0" /> で割ると <InlineMath math="b + 2ce^x = 0" /> である。これをもう一度微分すると <InlineMath math="2ce^x = 0" /> なので <InlineMath math="c = 0" /> である。すると <InlineMath math="b = 0" /> であり、最初の式から <InlineMath math="a = 0" /> である。</p>
+                        <p className="mt-2">よって <InlineMath math="a = b = c = 0" /> に限るので、Definition 2.1-1 より <InlineMath math="1" />、<InlineMath math="e^x" />、<InlineMath math="e^{2x}" /> は線形独立である（Example 2.1-4）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

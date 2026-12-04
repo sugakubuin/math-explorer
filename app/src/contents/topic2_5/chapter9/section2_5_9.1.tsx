@@ -20,17 +20,11 @@ export default function MetricSpacesDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 9.1-1 (距離関数・距離空間)">
-                <p>
-                    集合 <InlineMath math="X" /> 上の<strong>距離関数 (Metric, Distance function)</strong> とは、任意の <InlineMath math="x, y, z \in X" /> に対して次の条件（距離の公理）を満たす写像 <InlineMath math="d: X \times X \to \mathbb{R}" /> のことである：
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                    <li><strong>正値性</strong>： <InlineMath math="d(x, y) \geq 0" /> であり、 <InlineMath math="d(x, y) = 0 \iff x = y" /></li>
-                    <li><strong>対称性</strong>： <InlineMath math="d(x, y) = d(y, x)" /></li>
-                    <li><strong>三角不等式</strong>： <InlineMath math="d(x, z) \leq d(x, y) + d(y, z)" /></li>
-                </ol>
-                <p className="mt-4">
-                    距離関数 <InlineMath math="d" /> が定義された集合 <InlineMath math="X" /> を<strong>距離空間</strong>と呼び、 <InlineMath math="(X, d)" /> と表記する。
-                </p>
+                <p>集合 <InlineMath math="X" /> 上の <b>距離関数（metric、distance function）</b> とは、任意の <InlineMath math="x, y, z \in X" /> に対して次の距離の公理を満たす写像 <InlineMath math="d: X \times X \to \mathbb{R}" /> のことである。</p>
+                <p className="mt-2">(1) 正値性：<InlineMath math="d(x, y) \geq 0" /> であり、<InlineMath math="d(x, y) = 0 \iff x = y" /></p>
+                <p className="mt-2">(2) 対称性：<InlineMath math="d(x, y) = d(y, x)" /></p>
+                <p className="mt-2">(3) 三角不等式：<InlineMath math="d(x, z) \leq d(x, y) + d(y, z)" /></p>
+                <p className="mt-2">距離関数 <InlineMath math="d" /> をもつ集合 <InlineMath math="X" /> を <b>距離空間（metric space）</b> といい、<InlineMath math="(X, d)" /> と表す。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -39,15 +33,14 @@ export default function MetricSpacesDefinition() {
             </p>
 
             <ContentBox type="example" title="Example 9.1-1 (代表的な距離の例)">
-                <p>
-                    実数ベクトル空間 <InlineMath math="\mathbb{R}^n" /> において、 <InlineMath math="x = (x_i), y = (y_i)" /> に対して以下の距離がよく用いられます。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                    <li><strong>ユークリッド距離</strong>： <InlineMath math="d_2(x, y) = \sqrt{\sum (x_i - y_i)^2}" /> （直感的な最短距離）</li>
-                    <li><strong>タクシー距離</strong>： <InlineMath math="d_1(x, y) = \sum |x_i - y_i|" /> （マンハッタン距離とも呼ばれる）</li>
-                    <li><strong>一様距離</strong>： <InlineMath math="d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
-                    <li><strong>離散距離</strong>： 任意の集合上で、 <InlineMath math="x=y" /> なら 0、 <InlineMath math="x \neq y" /> なら 1 と定義する距離。</li>
+                <p>実数ベクトル空間 <InlineMath math="\mathbb{R}^n" /> において、<InlineMath math="x = (x_i)" />、<InlineMath math="y = (y_i)" /> に対して、次の距離がよく用いられる。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li>ユークリッド距離：<InlineMath math="d_2(x, y) = \sqrt{\sum_i (x_i - y_i)^2}" /></li>
+                    <li>タクシー距離：<InlineMath math="d_1(x, y) = \sum_i |x_i - y_i|" /></li>
+                    <li>一様距離：<InlineMath math="d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
                 </ul>
+                <p className="mt-2">いずれも距離の公理を満たす。<InlineMath math="d_1" /> と <InlineMath math="d_\infty" /> の三角不等式は、実数の不等式 <InlineMath math="|a + b| \leq |a| + |b|" /> から従う。<InlineMath math="d_2" /> の三角不等式はコーシー・シュワルツの不等式から従う。</p>
+                <p className="mt-2">また、任意の集合 <InlineMath math="X" /> 上で、<InlineMath math="x = y" /> ならば <InlineMath math="d(x, y) = 0" />、<InlineMath math="x \neq y" /> ならば <InlineMath math="d(x, y) = 1" /> と定めたものを <b>離散距離</b> という。三角不等式は、<InlineMath math="x \neq z" /> のとき <InlineMath math="y" /> は <InlineMath math="x" /> または <InlineMath math="z" /> と異なるので、右辺が <InlineMath math="1" /> 以上になることから従う。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -59,14 +52,14 @@ export default function MetricSpacesDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 9.1-2 (開球・距離位相)">
-                <p>
-                    距離空間 <InlineMath math="(X, d)" /> において、点 <InlineMath math="a \in X" /> と半径 <InlineMath math="\varepsilon > 0" /> に対し、
-                    <BlockMath math="B(a; \varepsilon) = \{ x \in X \mid d(x, a) < \varepsilon \}" />
-                    を <InlineMath math="a" /> を中心とする半径 <InlineMath math="\varepsilon" /> の<strong>開球 (Open ball)</strong> と呼ぶ。
-                </p>
-                <p className="mt-4">
-                    この開球全体の族を開基として生成される位相 <InlineMath math="\mathcal{O}_d" /> を、距離 <InlineMath math="d" /> による<strong>距離位相 (Metric topology)</strong> と呼ぶ。
-                </p>
+                <p>距離空間 <InlineMath math="(X, d)" /> において、点 <InlineMath math="a \in X" /> と半径 <InlineMath math="\varepsilon > 0" /> に対し、</p>
+                <BlockMath math="B(a; \varepsilon) = \{ x \in X \mid d(x, a) < \varepsilon \}" />
+                <p className="mt-2">を <InlineMath math="a" /> を中心とする半径 <InlineMath math="\varepsilon" /> の <b>開球（open ball）</b> という。部分集合 <InlineMath math="U \subset X" /> が <b>開集合</b> であるとは、任意の <InlineMath math="a \in U" /> に対して、<InlineMath math="B(a; \varepsilon) \subset U" /> をみたす <InlineMath math="\varepsilon > 0" /> が存在することをいう。この開集合全体 <InlineMath math="\mathcal{O}_d" /> を、距離 <InlineMath math="d" /> による <b>距離位相（metric topology）</b> という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.1-2 (実数直線と離散距離の開球)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の距離 <InlineMath math="d(x, y) = |x - y|" /> では、<InlineMath math="B(a; \varepsilon) = (a - \varepsilon, a + \varepsilon)" /> である。開区間 <InlineMath math="U = (0, 1)" /> は開集合である。<InlineMath math="a \in U" /> に対して <InlineMath math="\varepsilon = \min\{a, 1 - a\}" /> とすれば <InlineMath math="B(a; \varepsilon) \subset U" /> となるからである。</p>
+                <p className="mt-2">離散距離では、<InlineMath math="B(a; 1/2) = \{a\}" /> であるから、すべての一点集合が開集合であり、距離位相は離散位相である。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -74,24 +67,41 @@ export default function MetricSpacesDefinition() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 9.1-1 (開球の役割)">
-                <p>
-                    開球全体の族 <InlineMath math="\mathcal{B} = \{ B(x; \varepsilon) \mid x \in X, \varepsilon > 0 \}" /> は、距離位相の開基をなす。
-                    したがって、距離空間において開集合は開球の（任意個の）和集合として表される。
-                </p>
+                <p>距離空間 <InlineMath math="(X, d)" /> について、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="\mathcal{O}_d" /> は <InlineMath math="X" /> の位相である。</p>
+                <p className="mt-2">(2) 開球は開集合であり、開球全体の族 <InlineMath math="\mathcal{B} = \{ B(x; \varepsilon) \mid x \in X,\ \varepsilon > 0 \}" /> は <InlineMath math="\mathcal{O}_d" /> の開基をなす。したがって、距離空間の開集合は開球の（任意個の）和集合として表される。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 9.1-2 (距離によって変わる開球の形)">
-                <p>
-                    平面 <InlineMath math="\mathbb{R}^2" /> において、「開球」の形は距離の定義によって異なります。
-                </p>
-                <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>ユークリッド距離：通常の「円」の内部。</li>
-                    <li>タクシー距離：斜めに傾いた「正方形」（ひし形）の内部。</li>
-                    <li>一様距離：軸に平行な「正方形」の内部。</li>
-                </ul>
-                <p className="mt-2">
-                    これらは形こそ違いますが、互いに相手を包含し合えるため、実は全て同じ距離位相を生成します。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\emptyset" /> は条件を空虚に満たし、<InlineMath math="X" /> は任意の開球を含む。<InlineMath math="U_\lambda \in \mathcal{O}_d" /> として <InlineMath math="a \in \bigcup U_\lambda" /> とすると、<InlineMath math="a \in U_\lambda" /> となる <InlineMath math="\lambda" /> があり、<InlineMath math="B(a; \varepsilon) \subset U_\lambda \subset \bigcup U_\lambda" /> となる <InlineMath math="\varepsilon" /> がある。<InlineMath math="U, U' \in \mathcal{O}_d" /> として <InlineMath math="a \in U \cap U'" /> とすると、<InlineMath math="B(a; \varepsilon) \subset U" />、<InlineMath math="B(a; \varepsilon') \subset U'" /> をみたす <InlineMath math="\varepsilon, \varepsilon'" /> があり、<InlineMath math="B(a; \min\{\varepsilon, \varepsilon'\}) \subset U \cap U'" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="B(a; \varepsilon)" /> が開集合であることを示す。<InlineMath math="y \in B(a; \varepsilon)" /> とし <InlineMath math="r = \varepsilon - d(a, y) > 0" /> とおく。<InlineMath math="z \in B(y; r)" /> ならば、三角不等式より <InlineMath math="d(z, a) \leq d(z, y) + d(y, a) < r + d(y, a) = \varepsilon" /> であるから <InlineMath math="B(y; r) \subset B(a; \varepsilon)" /> である。次に、<InlineMath math="U" /> を開集合とする。各 <InlineMath math="a \in U" /> について <InlineMath math="B(a; \varepsilon_a) \subset U" /> となる <InlineMath math="\varepsilon_a" /> がとれ、<InlineMath math="U = \bigcup_{a \in U} B(a; \varepsilon_a)" /> は開球の和集合である。よって <InlineMath math="\mathcal{B}" /> は開基をなす。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                距離を取り替えても、変形が一様に制御できるならば、距離位相は変わりません。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 9.1-2 (距離の比較)">
+                <p>集合 <InlineMath math="X" /> 上の2つの距離 <InlineMath math="d, d'" /> について、定数 <InlineMath math="c, C > 0" /> が存在して、任意の <InlineMath math="x, y \in X" /> について <InlineMath math="c\, d(x, y) \leq d'(x, y) \leq C\, d(x, y)" /> が成り立つならば、<InlineMath math="d" /> と <InlineMath math="d'" /> が定める距離位相は一致する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="U" /> を <InlineMath math="d" /> による開集合とし、<InlineMath math="a \in U" /> とする。<InlineMath math="B_d(a; \varepsilon) \subset U" /> となる <InlineMath math="\varepsilon" /> をとると、<InlineMath math="d'(x, a) < c\varepsilon" /> ならば <InlineMath math="d(x, a) \leq d'(x, a)/c < \varepsilon" /> であるから、<InlineMath math="B_{d'}(a; c\varepsilon) \subset B_d(a; \varepsilon) \subset U" /> である。よって <InlineMath math="U" /> は <InlineMath math="d'" /> による開集合である。逆に <InlineMath math="U" /> を <InlineMath math="d'" /> による開集合とし、<InlineMath math="a \in U" />、<InlineMath math="B_{d'}(a; \varepsilon) \subset U" /> とすると、<InlineMath math="d(x, a) < \varepsilon / C" /> ならば <InlineMath math="d'(x, a) \leq C d(x, a) < \varepsilon" /> であるから、<InlineMath math="B_d(a; \varepsilon/C) \subset U" /> である。よって <InlineMath math="U" /> は <InlineMath math="d" /> による開集合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                距離を取り替えると、開球の形がどう変わるかを見ます。
+            </p>
+            <ContentBox type="example" title="Example 9.1-3 (距離によって変わる開球の形)">
+                <p>平面 <InlineMath math="\mathbb{R}^2" /> において、「開球」の形は距離の定義によって異なる。ユークリッド距離では円の内部、タクシー距離では斜めに傾いた正方形（ひし形）の内部、一様距離では軸に平行な正方形の内部である。</p>
+                <p className="mt-2">しかし、<InlineMath math="\mathbb{R}^n" /> では <InlineMath math="d_\infty \leq d_2 \leq d_1 \leq n\, d_\infty" /> が成り立つ。<InlineMath math="d_2 \leq d_1" /> は <InlineMath math="\left(\sum |u_i|\right)^2 \geq \sum u_i^2" /> から、<InlineMath math="d_1 \leq n\, d_\infty" /> は各 <InlineMath math="|u_i| \leq d_\infty" /> から従う。したがって Proposition 9.1-2 より、<InlineMath math="d_1, d_2, d_\infty" /> は同じ距離位相を定める。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -130,6 +140,18 @@ export default function MetricSpacesDefinition() {
                 </p>
             </ContentBox>
 
+
+            <p>
+                正規性の定理を使って、閉集合を分離します。
+            </p>
+            <ContentBox type="example" title="Example 9.1-4 (閉集合の分離)">
+                <p><InlineMath math="\mathbb{R}" /> の互いに交わらない閉集合 <InlineMath math="A = (-\infty, 0]" /> と <InlineMath math="B = [1, \infty)" /> について、<InlineMath math="d(a, B) = 1 - a" />、<InlineMath math="d(b, A) = b" /> であり、Theorem 9.1-1 の構成の <InlineMath math="U, V" /> は交わらない開集合で、<InlineMath math="A \subset U" />、<InlineMath math="B \subset V" /> をみたす。たとえば <InlineMath math="U = (-\infty, 1/2)" />、<InlineMath math="V = (1/2, \infty)" /> も分離する開集合である。</p>
+            </ContentBox>
+
+
+            <p>
+                距離空間は、距離があるぶん位相空間より多くの手法を使えます。
+            </p>
             <ContentBox type="remark" title="距離空間の強み">
                 <p>
                     一般の位相空間では「互いに素な閉集合を分離できるか」は深刻な問題でしたが、距離空間では上記のように距離関数を用いて明示的に開集合を構成できます。
@@ -143,6 +165,7 @@ export default function MetricSpacesDefinition() {
                     <li><strong>距離の公理</strong>：正値性、対称性、三角不等式の 3 条件。</li>
                     <li><strong>距離位相</strong>：開球全体の族を開基として生成される自然な位相。</li>
                     <li><strong>分離性質</strong>：全ての距離空間は T4 （正規空間）であり、非常に素直な構造を持つ。</li>
+                    <li>距離位相は開球を開基とする位相であり、距離を一様に比較できれば位相は一致する。</li>
                 </ul>
             </ContentBox>
         </section>

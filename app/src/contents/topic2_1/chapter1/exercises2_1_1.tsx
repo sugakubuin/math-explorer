@@ -8,49 +8,31 @@ export default function Exercises2_1_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        ベクトル空間の公理（Definition 1.1-1）において、「零ベクトルの存在」とはどのような性質を指すか。式を用いて簡潔に答えよ。
-                    </p>
+                    <p>ベクトル空間 <InlineMath math="V" /> の部分集合 <InlineMath math="W" /> が部分空間であるための 3 条件を述べよ。また、<InlineMath math="W = \{(x, y, z) \in \mathbb{R}^3 \mid x + 2y - z = 0\}" /> が <InlineMath math="\mathbb{R}^3" /> の部分空間であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.1-1 より、ある <InlineMath math="\boldsymbol{0} \in V" /> が存在して、すべてのベクトル <InlineMath math="\boldsymbol{u} \in V" /> に対して
-                        </p>
-                        <BlockMath math="\boldsymbol{u} + \boldsymbol{0} = \boldsymbol{u}" />
-                        <p>
-                            を満たすことである。
-                        </p>
+                        <p><InlineMath math="W" /> が <InlineMath math="V" /> の部分空間であるための必要十分条件は、次の 3 条件である（Theorem 1.3-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="\boldsymbol{0} \in W" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\boldsymbol{u}, \boldsymbol{v} \in W" /> ならば <InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="\boldsymbol{u} \in W" />、<InlineMath math="c \in \mathbb{R}" /> ならば <InlineMath math="c\boldsymbol{u} \in W" /> である。</p>
+                        <p className="mt-2">与えられた <InlineMath math="W" /> について確かめる。<InlineMath math="0 + 0 - 0 = 0" /> なので <InlineMath math="(0, 0, 0) \in W" /> である。<InlineMath math="(x_1, y_1, z_1)" />、<InlineMath math="(x_2, y_2, z_2) \in W" /> ならば</p>
+                        <BlockMath math="(x_1 + x_2) + 2(y_1 + y_2) - (z_1 + z_2) = (x_1 + 2y_1 - z_1) + (x_2 + 2y_2 - z_2) = 0" />
+                        <p className="mt-2">なので和も <InlineMath math="W" /> に属する。<InlineMath math="c(x + 2y - z) = 0" /> よりスカラー倍も <InlineMath math="W" /> に属する。よって <InlineMath math="W" /> は部分空間である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        Theorem 1.3-1 において、ベクトル空間 <InlineMath math="V" /> の部分集合 <InlineMath math="W" /> が <InlineMath math="V" /> の部分空間であるための3つの必要十分条件を答えよ。
-                    </p>
+                    <p>ベクトルの線形結合と、ベクトルの組が生成する部分空間（スパン）の定義を述べよ。また、<InlineMath math="\boldsymbol{v}_1 = (1, 1, 1)" />、<InlineMath math="\boldsymbol{v}_2 = (0, 2, 1)" /> とするとき、<InlineMath math="\boldsymbol{w} = (1, 5, 3)" /> が <InlineMath math="\mathrm{Span}\{\boldsymbol{v}_1, \boldsymbol{v}_2\}" /> に属するかどうかを調べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.3-1 より、以下の3条件を満たすことである。
-                        </p>
-                        <ol className="list-decimal pl-5 space-y-1">
-                            <li>零ベクトルを含む（<InlineMath math="\boldsymbol{0} \in W" />）</li>
-                            <li>和について閉じている（<InlineMath math="\boldsymbol{u}, \boldsymbol{v} \in W \implies \boldsymbol{u} + \boldsymbol{v} \in W" />）</li>
-                            <li>スカラー倍について閉じている（<InlineMath math="\boldsymbol{u} \in W, c \in K \implies c\boldsymbol{u} \in W" />）</li>
-                        </ol>
+                        <p>スカラー <InlineMath math="c_1, \ldots, c_n" /> を用いて <InlineMath math="c_1\boldsymbol{v}_1 + \cdots + c_n\boldsymbol{v}_n" /> と表されるベクトルを、<InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n" /> の線形結合という（Definition 1.4-1）。その全体を <InlineMath math="\mathrm{Span}\{\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n\}" /> と書き、<InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n" /> が生成する部分空間という（Definition 1.4-2）。</p>
+                        <p className="mt-2"><InlineMath math="a\boldsymbol{v}_1 + b\boldsymbol{v}_2 = (a, a + 2b, a + b) = (1, 5, 3)" /> とおくと、<InlineMath math="a = 1" />、<InlineMath math="1 + 2b = 5" /> より <InlineMath math="b = 2" /> であり、第 3 成分も <InlineMath math="1 + 2 = 3" /> で一致する。よって <InlineMath math="\boldsymbol{w} = \boldsymbol{v}_1 + 2\boldsymbol{v}_2" /> であり、<InlineMath math="\boldsymbol{w}" /> はスパンに属する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        有限次元ベクトル空間 <InlineMath math="V" /> の部分空間 <InlineMath math="W_1, W_2" /> について、和空間の次元定理（Theorem 1.5-1）の公式を記せ。また、この和が直和 <InlineMath math="W_1 \oplus W_2" /> となる場合、この公式はどのように簡略化されるか。
-                    </p>
+                    <p>部分空間 <InlineMath math="W_1" />、<InlineMath math="W_2" /> の和空間と直和の定義を述べよ。また、和が直和であるための条件を、共通部分を用いて述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            和空間の次元定理の公式は以下の通りである。
-                        </p>
-                        <BlockMath math="\dim(W_1 + W_2) = \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2)" />
-                        <p>
-                            また、和が直和であるとき、共通部分は零ベクトルのみからなるため <InlineMath math="\dim(W_1 \cap W_2) = 0" /> となる。したがって公式は次のように簡略化される。
-                        </p>
-                        <BlockMath math="\dim(W_1 \oplus W_2) = \dim W_1 + \dim W_2" />
+                        <p>和空間は <InlineMath math="W_1 + W_2 = \{\boldsymbol{w}_1 + \boldsymbol{w}_2 \mid \boldsymbol{w}_1 \in W_1,\ \boldsymbol{w}_2 \in W_2\}" /> である（Definition 1.5-1）。<InlineMath math="W_1 + W_2" /> の各ベクトルが <InlineMath math="\boldsymbol{w}_1 + \boldsymbol{w}_2" /> の形にただ一通りに表されるとき、和は直和であるといい、<InlineMath math="W_1 \oplus W_2" /> と書く（Definition 1.5-2）。</p>
+                        <p className="mt-2">和が直和であるための必要十分条件は、<InlineMath math="W_1 \cap W_2 = \{\boldsymbol{0}\}" /> である（Theorem 1.5-2）。たとえば <InlineMath math="\mathbb{R}^2" /> で <InlineMath math="W_1 = \mathrm{Span}\{(1, 0)\}" />、<InlineMath math="W_2 = \mathrm{Span}\{(1, 1)\}" /> とすると、共通部分は <InlineMath math="\{\boldsymbol{0}\}" /> なので和は直和である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -59,146 +41,50 @@ export default function Exercises2_1_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        次の集合が実数体 <InlineMath math="\mathbb{R}" /> 上のベクトル空間（部分空間）であるかどうかを判定し、その理由を述べよ。
-                    </p>
-                    <p className="mt-2">
-                        (1) <InlineMath math="W_1 = \{ (x,y) \in \mathbb{R}^2 \mid y = 2x + 1 \}" />
-                    </p>
-                    <p className="mt-2">
-                        (2) <InlineMath math="W_2 = \{ (x,y,z) \in \mathbb{R}^3 \mid x + y + z = 0 \}" />
-                    </p>
+                    <p>次の <InlineMath math="\mathbb{R}^3" /> の部分集合が部分空間であるかどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="W_1 = \{(x, y, z) \mid x + y + z = 1\}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="W_2 = \{(x, y, z) \mid xy = 0\}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="W_3 = \{(x, y, z) \mid x = 2y,\ z = 0\}" /></p>
                     <ExerciseSolution>
-                        <p><strong>(1) について：</strong></p>
-                        <p>
-                            部分空間ではない。<br />
-                            理由：零ベクトル <InlineMath math="(0,0)" /> について、<InlineMath math="0 = 2(0) + 1" /> は成り立たない。すなわち <InlineMath math="\boldsymbol{0} \notin W_1" /> であるため、部分空間の条件を満たさない。（原点を通らない直線は部分空間にならない）
-                        </p>
-                        <p className="mt-4"><strong>(2) について：</strong></p>
-                        <p>
-                            部分空間である。<br />
-                            理由：
-                        </p>
-                        <ul className="list-disc pl-5 space-y-1">
-                            <li><InlineMath math="0 + 0 + 0 = 0" /> より、<InlineMath math="\boldsymbol{0} = (0,0,0) \in W_2" />。</li>
-                            <li><InlineMath math="\boldsymbol{u} = (x_1, y_1, z_1), \boldsymbol{v} = (x_2, y_2, z_2) \in W_2" /> とすると、<InlineMath math="x_1+y_1+z_1=0, x_2+y_2+z_2=0" />。<br />
-                            和の成分の和は <InlineMath math="(x_1+x_2) + (y_1+y_2) + (z_1+z_2) = (x_1+y_1+z_1) + (x_2+y_2+z_2) = 0 + 0 = 0" /> となり、<InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W_2" />（和について閉じている）。</li>
-                            <li>スカラー <InlineMath math="c" /> について、<InlineMath math="cx_1 + cy_1 + cz_1 = c(x_1+y_1+z_1) = c(0) = 0" /> となり、<InlineMath math="c\boldsymbol{u} \in W_2" />（スカラー倍について閉じている）。</li>
-                        </ul>
-                        <p>以上より3条件を満たすため、部分空間である。（原点を通る平面）</p>
+                        <p>Theorem 1.3-1 の 3 条件で判定する。</p>
+                        <p className="mt-4">(1) <InlineMath math="0 + 0 + 0 \neq 1" /> なので <InlineMath math="\boldsymbol{0} \notin W_1" /> であり、部分空間ではない（§1.3 備考）。</p>
+                        <p className="mt-4">(2) <InlineMath math="(1, 0, 0)" /> と <InlineMath math="(0, 1, 0)" /> は <InlineMath math="W_2" /> に属するが、和 <InlineMath math="(1, 1, 0)" /> は <InlineMath math="1 \cdot 1 \neq 0" /> なので属さない。和について閉じていないので、部分空間ではない。</p>
+                        <p className="mt-4">(3) <InlineMath math="W_3 = \{(2t, t, 0) \mid t \in \mathbb{R}\}" /> である。<InlineMath math="t = 0" /> で零ベクトルを含み、<InlineMath math="(2s, s, 0) + (2t, t, 0) = (2(s + t), s + t, 0)" />、<InlineMath math="c(2t, t, 0) = (2ct, ct, 0)" /> はいずれも <InlineMath math="W_3" /> に属する。よって部分空間である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> のベクトル <InlineMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}" /> と <InlineMath math="\boldsymbol{v}_2 = \begin{pmatrix} 3 \\ 1 \end{pmatrix}" /> について、ベクトル <InlineMath math="\boldsymbol{u} = \begin{pmatrix} 7 \\ 4 \end{pmatrix}" /> を <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2" /> の線形結合として表せ。
-                    </p>
+                    <p>次の集合が、指定されたベクトル空間の部分空間であるかどうかを判定せよ。ここで <InlineMath math="M_2(\mathbb{R})" /> は 2 次実正方行列全体、<InlineMath math="\mathbb{R}[x]_{\leq 2}" /> は 2 次以下の実係数多項式全体である。</p>
+                    <p className="mt-2">(1) <InlineMath math="\{A \in M_2(\mathbb{R}) \mid \mathrm{tr}\,A = 0\}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\{A \in M_2(\mathbb{R}) \mid \det A = 0\}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\{p \in \mathbb{R}[x]_{\leq 2} \mid p(1) = 0\}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\boldsymbol{u} = c_1 \boldsymbol{v}_1 + c_2 \boldsymbol{v}_2" /> とおく。
-                        </p>
-                        <BlockMath math="
-                            \begin{pmatrix} 7 \\ 4 \end{pmatrix} = c_1 \begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2 \begin{pmatrix} 3 \\ 1 \end{pmatrix}
-                        " />
-                        <p>
-                            成分ごとの連立方程式を立てる。
-                        </p>
-                        <BlockMath math="
-                            \begin{cases}
-                            c_1 + 3c_2 = 7 \quad \dots (1) \\
-                            2c_1 + c_2 = 4 \quad \dots (2)
-                            \end{cases}
-                        " />
-                        <p>
-                            (1)より <InlineMath math="c_1 = 7 - 3c_2" />。これを(2)に代入する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            2(7 - 3c_2) + c_2 &= 4 \\
-                            14 - 6c_2 + c_2 &= 4 \\
-                            -5c_2 &= -10 \implies c_2 = 2
-                            \end{aligned}
-                        " />
-                        <p>
-                            これを(1)に代入して、<InlineMath math="c_1 = 7 - 3(2) = 1" />。
-                        </p>
-                        <p>
-                            したがって、求める線形結合は
-                        </p>
-                        <BlockMath math="\boldsymbol{u} = 1\boldsymbol{v}_1 + 2\boldsymbol{v}_2 \quad (\text{または単に } \boldsymbol{v}_1 + 2\boldsymbol{v}_2)" />
+                        <p>(1) 部分空間である。<InlineMath math="\mathrm{tr}\,O = 0" /> であり、<InlineMath math="\mathrm{tr}(A + B) = \mathrm{tr}\,A + \mathrm{tr}\,B" />、<InlineMath math="\mathrm{tr}(cA) = c\,\mathrm{tr}\,A" /> なので、和とスカラー倍について閉じている（Theorem 1.3-1）。</p>
+                        <p className="mt-4">(2) 部分空間ではない。<InlineMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}" />、<InlineMath math="B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}" /> はともに行列式が <InlineMath math="0" /> だが、<InlineMath math="A + B = I" /> の行列式は <InlineMath math="1" /> である。</p>
+                        <p className="mt-4">(3) 部分空間である。零多項式は <InlineMath math="1" /> で値 <InlineMath math="0" /> をとる。<InlineMath math="p(1) = q(1) = 0" /> ならば <InlineMath math="(p + q)(1) = 0" />、<InlineMath math="(cp)(1) = cp(1) = 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        変数 <InlineMath math="x" /> についての2次以下の多項式空間 <InlineMath math="P_2(x)" /> の部分集合 <InlineMath math="W" /> を、次のように定める。
-                    </p>
-                    <BlockMath math="W = \{ p(x) \in P_2(x) \mid p(1) = 0 \}" />
-                    <p>
-                        <InlineMath math="W" /> が <InlineMath math="P_2(x)" /> の部分空間であることを示せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^3" /> の部分空間 <InlineMath math="W_1 = \{(x, y, z) \mid x + y + z = 0\}" /> と <InlineMath math="W_2 = \mathrm{Span}\{(1, 1, 1)\}" /> について、<InlineMath math="\mathbb{R}^3 = W_1 \oplus W_2" /> であることを確かめよ。また、<InlineMath math="(3, 0, 0)" /> を <InlineMath math="W_1" /> の元と <InlineMath math="W_2" /> の元の和に分解せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.3-1 の3条件を確認する。
-                        </p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            <li>
-                                <strong>零ベクトルの包含：</strong> <InlineMath math="P_2(x)" /> の零ベクトルは定数関数 <InlineMath math="0(x) = 0" /> である。このとき <InlineMath math="0(1) = 0" /> となるので、零ベクトルは <InlineMath math="W" /> に含まれる。
-                            </li>
-                            <li>
-                                <strong>和について閉じている：</strong> <InlineMath math="p(x), q(x) \in W" /> とする。すなわち <InlineMath math="p(1) = 0, q(1) = 0" />。
-                                このとき、和の関数 <InlineMath math="(p+q)(x) = p(x) + q(x)" /> について <InlineMath math="x=1" /> を代入すると、
-                                <InlineMath math="(p+q)(1) = p(1) + q(1) = 0 + 0 = 0" />。よって <InlineMath math="p(x)+q(x) \in W" /> である。
-                            </li>
-                            <li>
-                                <strong>スカラー倍について閉じている：</strong> <InlineMath math="p(x) \in W" /> （<InlineMath math="p(1)=0" />）とスカラー <InlineMath math="c" /> について、
-                                スカラー倍された関数 <InlineMath math="(cp)(x) = c \cdot p(x)" /> に <InlineMath math="x=1" /> を代入すると、
-                                <InlineMath math="(cp)(1) = c \cdot p(1) = c \cdot 0 = 0" />。よって <InlineMath math="cp(x) \in W" /> である。
-                            </li>
-                        </ul>
-                        <p>
-                            以上より、<InlineMath math="W" /> は部分空間である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>共通部分：<InlineMath math="t(1, 1, 1) \in W_1" /> とすると <InlineMath math="3t = 0" /> より <InlineMath math="t = 0" /> なので、<InlineMath math="W_1 \cap W_2 = \{\boldsymbol{0}\}" /> である。</p>
+                        <p className="mt-2">和が全体になること：任意の <InlineMath math="\boldsymbol{x} = (x, y, z)" /> について <InlineMath math="m = \frac{x + y + z}{3}" /> とおくと</p>
+                        <BlockMath math="\boldsymbol{x} = (x - m,\ y - m,\ z - m) + m(1, 1, 1)" />
+                        <p className="mt-2">であり、第 1 項の成分の和は <InlineMath math="x + y + z - 3m = 0" /> なので <InlineMath math="W_1" /> に属する。よって <InlineMath math="W_1 + W_2 = \mathbb{R}^3" /> である。</p>
+                        <p className="mt-2">Theorem 1.5-2 より、和は直和である。<InlineMath math="(3, 0, 0)" /> では <InlineMath math="m = 1" /> なので</p>
+                        <BlockMath math="(3, 0, 0) = (2, -1, -1) + (1, 1, 1)" />
+                        <p className="mt-2">と分解される。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        <InlineMath math="V = \mathbb{R}^3" /> において、次の2つの部分空間 <InlineMath math="W_1, W_2" /> を考える。
-                    </p>
-                    <BlockMath math="W_1 = \{ (x,y,0) \mid x,y \in \mathbb{R} \} \quad (\text{xy平面})" />
-                    <BlockMath math="W_2 = \{ (0,y,z) \mid y,z \in \mathbb{R} \} \quad (\text{yz平面})" />
-                    <p>
-                        (1) 共通部分 <InlineMath math="W_1 \cap W_2" /> を求め、その次元を答えよ。
-                    </p>
-                    <p>
-                        (2) 和空間 <InlineMath math="W_1 + W_2" /> の次元を、次元定理を用いて求めよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^3" /> の部分空間 <InlineMath math="W_1 = \{(x, y, z) \mid z = 0\}" />、<InlineMath math="W_2 = \{(x, y, z) \mid x = 0\}" /> について、<InlineMath math="W_1 \cap W_2" /> と <InlineMath math="W_1 + W_2" /> を求め、和空間の次元定理が成り立つことを確かめよ。また、和が直和であるかどうかを答えよ。</p>
                     <ExerciseSolution>
-                        <p><strong>(1)</strong></p>
-                        <p>
-                            <InlineMath math="\boldsymbol{v} = (x,y,z) \in W_1 \cap W_2" /> とすると、<InlineMath math="\boldsymbol{v} \in W_1" /> より <InlineMath math="z = 0" /> であり、<InlineMath math="\boldsymbol{v} \in W_2" /> より <InlineMath math="x = 0" /> である。
-                            したがって <InlineMath math="y" /> 成分だけが自由になり、
-                        </p>
-                        <BlockMath math="W_1 \cap W_2 = \{ (0,y,0) \mid y \in \mathbb{R} \}" />
-                        <p>
-                            これはy軸を表す1次元の部分空間である。よって <InlineMath math="\dim(W_1 \cap W_2) = 1" />。
-                        </p>
-                        <p className="mt-4"><strong>(2)</strong></p>
-                        <p>
-                            <InlineMath math="W_1" /> はxy平面なので <InlineMath math="\dim W_1 = 2" />。<InlineMath math="W_2" /> はyz平面なので <InlineMath math="\dim W_2 = 2" /> である。<br />
-                            和空間の次元定理（Theorem 1.5-1）より、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \dim(W_1 + W_2) &= \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) \\
-                            &= 2 + 2 - 1 = 3
-                            \end{aligned}
-                        " />
-                        <p>
-                            （実際、和空間 <InlineMath math="W_1+W_2" /> は <InlineMath math="\mathbb{R}^3" /> 全体となる）
-                        </p>
+                        <p><InlineMath math="W_1 \cap W_2 = \{(0, y, 0) \mid y \in \mathbb{R}\}" /> であり、これは <InlineMath math="y" /> 軸で次元は <InlineMath math="1" /> である。任意の <InlineMath math="(x, y, z)" /> は</p>
+                        <BlockMath math="(x, y, z) = (x, y, 0) + (0, 0, z)" />
+                        <p className="mt-2">と <InlineMath math="W_1" /> の元と <InlineMath math="W_2" /> の元の和で書けるので、<InlineMath math="W_1 + W_2 = \mathbb{R}^3" /> である。</p>
+                        <p className="mt-2"><InlineMath math="\dim W_1 = \dim W_2 = 2" /> なので、<InlineMath math="\dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) = 2 + 2 - 1 = 3 = \dim(W_1 + W_2)" /> となり、Theorem 1.5-1 が成り立つ。共通部分が <InlineMath math="\{\boldsymbol{0}\}" /> でないので、Theorem 1.5-2 より和は直和でない。たとえば <InlineMath math="(0, 1, 0)" /> は <InlineMath math="(0, 1, 0) + \boldsymbol{0}" /> とも <InlineMath math="\boldsymbol{0} + (0, 1, 0)" /> とも書ける。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -207,60 +93,32 @@ export default function Exercises2_1_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        ベクトル空間 <InlineMath math="V" /> の2つの部分空間 <InlineMath math="W_1, W_2" /> について、共通部分 <InlineMath math="W_1 \cap W_2" /> が部分空間になることを、部分空間の3条件（Theorem 1.3-1）を用いて証明せよ。（Proposition 1.5-1 の証明）
-                    </p>
+                    <p><InlineMath math="W_1" />、<InlineMath math="W_2" /> をベクトル空間 <InlineMath math="V" /> の部分空間とする。和集合 <InlineMath math="W_1 \cup W_2" /> が <InlineMath math="V" /> の部分空間であるための必要十分条件は、<InlineMath math="W_1 \subseteq W_2" /> または <InlineMath math="W_2 \subseteq W_1" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.3-1 の3条件を満たすことを示す。
-                        </p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            <li>
-                                <strong>零ベクトルを含む：</strong> <InlineMath math="W_1" /> および <InlineMath math="W_2" /> はそれぞれ部分空間であるため、ともに零ベクトル <InlineMath math="\boldsymbol{0}" /> を含む。したがって <InlineMath math="\boldsymbol{0} \in W_1 \cap W_2" /> である。
-                            </li>
-                            <li>
-                                <strong>和について閉じている：</strong> 任意の <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in W_1 \cap W_2" /> をとる。定義より <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in W_1" /> かつ <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in W_2" /> である。
-                                <InlineMath math="W_1" /> は部分空間なので <InlineMath math="\boldsymbol{x} + \boldsymbol{y} \in W_1" /> であり、同様に <InlineMath math="W_2" /> も部分空間なので <InlineMath math="\boldsymbol{x} + \boldsymbol{y} \in W_2" /> である。
-                                両方に属するため、<InlineMath math="\boldsymbol{x} + \boldsymbol{y} \in W_1 \cap W_2" /> となる。
-                            </li>
-                            <li>
-                                <strong>スカラー倍について閉じている：</strong> 任意の <InlineMath math="\boldsymbol{x} \in W_1 \cap W_2" /> と任意のスカラー <InlineMath math="c" /> をとる。
-                                同様に <InlineMath math="\boldsymbol{x} \in W_1" /> かつ <InlineMath math="\boldsymbol{x} \in W_2" /> であり、それぞれ部分空間であるため <InlineMath math="c\boldsymbol{x} \in W_1" /> かつ <InlineMath math="c\boldsymbol{x} \in W_2" /> となる。
-                                したがって <InlineMath math="c\boldsymbol{x} \in W_1 \cap W_2" /> である。
-                            </li>
-                        </ul>
-                        <p>
-                            以上3条件を満たすため、<InlineMath math="W_1 \cap W_2" /> は <InlineMath math="V" /> の部分空間である。
-                        </p>
+                        <p>十分性：<InlineMath math="W_1 \subseteq W_2" /> なら <InlineMath math="W_1 \cup W_2 = W_2" />、<InlineMath math="W_2 \subseteq W_1" /> なら <InlineMath math="W_1 \cup W_2 = W_1" /> であり、いずれも部分空間である。</p>
+                        <p className="mt-2">必要性：対偶を示す。<InlineMath math="W_1 \not\subseteq W_2" /> かつ <InlineMath math="W_2 \not\subseteq W_1" /> とすると、<InlineMath math="\boldsymbol{u} \in W_1 \setminus W_2" /> と <InlineMath math="\boldsymbol{v} \in W_2 \setminus W_1" /> がとれる。<InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W_1 \cup W_2" /> と仮定する。<InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W_1" /> なら、<InlineMath math="W_1" /> は部分空間なので <InlineMath math="\boldsymbol{v} = (\boldsymbol{u} + \boldsymbol{v}) + (-1)\boldsymbol{u} \in W_1" /> となり矛盾する。<InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W_2" /> なら、同様に <InlineMath math="\boldsymbol{u} \in W_2" /> となり矛盾する。よって <InlineMath math="\boldsymbol{u} + \boldsymbol{v} \notin W_1 \cup W_2" /> であり、和について閉じていないので部分空間ではない（Theorem 1.3-1、Example 1.5-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> の部分空間 <InlineMath math="W_1 = \{ (x, y, 0) \mid x, y \in \mathbb{R} \}" /> と <InlineMath math="W_2 = \{ (0, 0, z) \mid z \in \mathbb{R} \}" /> を考える。
-                        このとき、和空間 <InlineMath math="W_1 + W_2" /> が直和 <InlineMath math="W_1 \oplus W_2" /> になることを、同値条件（Theorem 1.5-2 の条件3：共通部分が零ベクトルのみであること）を用いて示せ。
-                    </p>
+                    <p><InlineMath math="W_1" />、<InlineMath math="W_2" /> をベクトル空間 <InlineMath math="V" /> の部分空間とする。<InlineMath math="W_1 + W_2" /> は <InlineMath math="W_1" /> と <InlineMath math="W_2" /> をともに含む部分空間であり、<InlineMath math="W_1" /> と <InlineMath math="W_2" /> をともに含む任意の部分空間 <InlineMath math="U" /> について <InlineMath math="W_1 + W_2 \subseteq U" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="W_1 \cap W_2" /> を調べる。<br />
-                            任意のベクトル <InlineMath math="\boldsymbol{v} \in W_1 \cap W_2" /> をとる。
-                        </p>
-                        <p>
-                            <InlineMath math="\boldsymbol{v} \in W_1" /> より、<InlineMath math="\boldsymbol{v} = (x, y, 0)" /> と書ける。<br />
-                            また、<InlineMath math="\boldsymbol{v} \in W_2" /> より、<InlineMath math="\boldsymbol{v} = (0, 0, z)" /> と書ける。
-                        </p>
-                        <p>
-                            これらが同じベクトルを表すため、成分を比較すると
-                        </p>
-                        <BlockMath math="x = 0, \quad y = 0, \quad 0 = z" />
-                        <p>
-                            となる。したがって、<InlineMath math="\boldsymbol{v} = (0, 0, 0) = \boldsymbol{0}" /> のみである。
-                        </p>
-                        <p>
-                            よって <InlineMath math="W_1 \cap W_2 = \{\boldsymbol{0}\}" /> が成り立つ。Theorem 1.5-2 より、共通部分が零ベクトルのみであることは和が直和であることと同値であるため、
-                            <InlineMath math="W_1 + W_2 = W_1 \oplus W_2" /> となる。
-                        </p>
+                        <p><InlineMath math="W_1 + W_2" /> は部分空間である（Proposition 1.5-1）。<InlineMath math="\boldsymbol{w}_1 \in W_1" /> は <InlineMath math="\boldsymbol{w}_1 + \boldsymbol{0}" /> と書け、<InlineMath math="\boldsymbol{0} \in W_2" /> なので <InlineMath math="\boldsymbol{w}_1 \in W_1 + W_2" /> である。よって <InlineMath math="W_1 \subseteq W_1 + W_2" /> であり、同様に <InlineMath math="W_2 \subseteq W_1 + W_2" /> である。</p>
+                        <p className="mt-2"><InlineMath math="U" /> を <InlineMath math="W_1" /> と <InlineMath math="W_2" /> をともに含む部分空間とする。<InlineMath math="W_1 + W_2" /> の任意の元 <InlineMath math="\boldsymbol{w}_1 + \boldsymbol{w}_2" /> について、<InlineMath math="\boldsymbol{w}_1, \boldsymbol{w}_2 \in U" /> であり、<InlineMath math="U" /> は和について閉じているので <InlineMath math="\boldsymbol{w}_1 + \boldsymbol{w}_2 \in U" /> である。よって <InlineMath math="W_1 + W_2 \subseteq U" /> である。</p>
+                        <p className="mt-2">したがって、<InlineMath math="W_1 + W_2" /> は <InlineMath math="W_1 \cup W_2" /> を含む最小の部分空間である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="1" number={10}>
+                    <p><InlineMath math="V = C[-1, 1]" /> を区間 <InlineMath math="[-1, 1]" /> 上の実数値連続関数全体のベクトル空間とする。偶関数全体 <InlineMath math="W_e = \{f \in V \mid f(-x) = f(x)\}" /> と奇関数全体 <InlineMath math="W_o = \{f \in V \mid f(-x) = -f(x)\}" /> について、<InlineMath math="V = W_e \oplus W_o" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="W_e" /> と <InlineMath math="W_o" /> が部分空間であること：零関数は偶関数かつ奇関数である。<InlineMath math="f, g" /> が偶関数なら <InlineMath math="(f + g)(-x) = f(x) + g(x)" />、<InlineMath math="(cf)(-x) = cf(x)" /> なので、和とスカラー倍も偶関数である。奇関数についても同様である（Theorem 1.3-1）。</p>
+                        <p className="mt-2">和が <InlineMath math="V" /> 全体になること：<InlineMath math="f \in V" /> に対し</p>
+                        <BlockMath math="f_e(x) = \frac{f(x) + f(-x)}{2}, \qquad f_o(x) = \frac{f(x) - f(-x)}{2}" />
+                        <p className="mt-2">とおく。これらは連続で、<InlineMath math="f_e(-x) = f_e(x)" />、<InlineMath math="f_o(-x) = -f_o(x)" /> をみたし、<InlineMath math="f = f_e + f_o" /> である。よって <InlineMath math="V = W_e + W_o" /> である。</p>
+                        <p className="mt-2">共通部分：<InlineMath math="f \in W_e \cap W_o" /> ならば、すべての <InlineMath math="x" /> で <InlineMath math="f(x) = f(-x) = -f(x)" /> なので <InlineMath math="f(x) = 0" /> である。よって <InlineMath math="W_e \cap W_o = \{0\}" /> であり、Theorem 1.5-2 より <InlineMath math="V = W_e \oplus W_o" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

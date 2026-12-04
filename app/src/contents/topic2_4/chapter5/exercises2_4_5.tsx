@@ -8,26 +8,26 @@ export default function Exercises2_4_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>二つの集合 <InlineMath math="A" /> と <InlineMath math="B" /> が<b>対等（Equipotent）</b>であることの、写像を用いた定義を述べよ。</p>
+                    <p>2 つの集合が対等であることの定義を述べよ。また、<InlineMath math="\mathbb{N}" /> と偶数全体 <InlineMath math="E = \{0, 2, 4, \ldots\}" /> が対等であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 5.1-1 より、<InlineMath math="A" /> から <InlineMath math="B" /> への<b>全単射</b>が存在するとき、<InlineMath math="A" /> と <InlineMath math="B" /> は対等であるという。これを <InlineMath math="A \cong B" /> または <InlineMath math="|A| = |B|" /> と表す。</p>
+                        <p>全単射 <InlineMath math="f: A \to B" /> が存在するとき、<InlineMath math="A" /> と <InlineMath math="B" /> は対等であるといい、<InlineMath math="A \sim B" /> と書く（Definition 5.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="f(n) = 2n" /> は <InlineMath math="\mathbb{N}" /> から <InlineMath math="E" /> への写像である。<InlineMath math="2n = 2m" /> ならば <InlineMath math="n = m" /> なので単射、<InlineMath math="E" /> の元 <InlineMath math="2k" /> は <InlineMath math="f(k)" /> なので全射である。よって <InlineMath math="\mathbb{N} \sim E" /> である。<InlineMath math="E" /> は <InlineMath math="\mathbb{N}" /> の真部分集合であり、有限集合ではこのようなことは起こらない（Proposition 5.1-2、§5.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p><b>可算集合</b>とはどのような集合か、定義を答えよ。</p>
+                    <p>可算集合の定義を述べよ。また、<InlineMath math="\mathbb{Z}" /> が可算無限であることを、<InlineMath math="\mathbb{N} = \{0, 1, 2, \ldots\}" /> からの全単射を具体的に与えて示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 5.2-1 より、自然数の集合 <InlineMath math="\mathbb{N}" /> と対等な集合を<b>可算無限集合</b>といい、有限集合または可算無限集合である集合を総称して<b>可算集合</b>という。</p>
+                        <p><InlineMath math="\mathbb{N}" /> と対等な集合を可算無限といい、有限集合または可算無限集合を可算集合という（Definition 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="f: \mathbb{N} \to \mathbb{Z}" /> を <InlineMath math="f(0) = 0" />、<InlineMath math="f(2k) = k" />、<InlineMath math="f(2k - 1) = -k" />（<InlineMath math="k \geq 1" />）で定める。値は <InlineMath math="0, -1, 1, -2, 2, \ldots" /> となる。正の整数 <InlineMath math="k" /> には <InlineMath math="2k" /> がただ一つ、負の整数 <InlineMath math="-k" /> には <InlineMath math="2k - 1" /> がただ一つ対応するので、全単射である（Example 5.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p><b>カントールの定理</b>（Theorem 5.4-1）の主張を、集合 <InlineMath math="A" /> とそのべき集合 <InlineMath math="\mathcal{P}(A)" /> の濃度の関係として述べよ。</p>
+                    <p>カントールの定理とシュレーダー・ベルンシュタインの定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>任意の集合 <InlineMath math="A" /> に対して、そのべき集合 <InlineMath math="\mathcal{P}(A)" /> の濃度は <InlineMath math="A" /> の濃度より真に大きい。すなわち：</p>
-                        <p className="mt-2">
-                            <BlockMath math="|A| < |\mathcal{P}(A)|" />
-                        </p>
+                        <p>カントールの定理：任意の集合 <InlineMath math="A" /> について <InlineMath math="|A| < |\mathcal{P}(A)|" /> である。すなわち、<InlineMath math="A" /> から <InlineMath math="\mathcal{P}(A)" /> への全単射は存在しない（Theorem 5.4-1）。</p>
+                        <p className="mt-2">シュレーダー・ベルンシュタインの定理：単射 <InlineMath math="f: A \to B" /> と単射 <InlineMath math="g: B \to A" /> が存在するならば、<InlineMath math="A" /> と <InlineMath math="B" /> は対等である（Theorem 5.5-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -36,42 +36,44 @@ export default function Exercises2_4_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>自然数の集合 <InlineMath math="\mathbb{N} = \{1, 2, 3, \dots\}" /> と、正の偶数の集合 <InlineMath math="2\mathbb{N} = \{2, 4, 6, \dots\}" /> が対等であることを、具体的な全単射を構成することで示せ。</p>
+                    <p>写像 <InlineMath math="\pi: \mathbb{N} \times \mathbb{N} \to \mathbb{N}" /> を</p>
+                    <BlockMath math="\pi(m, n) = \frac{(m + n)(m + n + 1)}{2} + n" />
+                    <p className="mt-2">で定める（これは全単射である）。</p>
+                    <p className="mt-2">(1) <InlineMath math="\pi(2, 1)" /> を求めよ。</p>
+                    <p className="mt-2">(2) <InlineMath math="\pi(m, n) = 10" /> となる <InlineMath math="(m, n)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>写像 <InlineMath math="f: \mathbb{N} \to 2\mathbb{N}" /> を <InlineMath math="f(n) = 2n" /> と定義する。</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>単射性：</b> <InlineMath math="2n_1 = 2n_2 \implies n_1 = n_2" /> より成り立つ。</li>
-                            <li><b>全射性：</b> 任意の偶数 <InlineMath math="m \in 2\mathbb{N}" /> はある自然数 <InlineMath math="k" /> を用いて <InlineMath math="m = 2k" /> と書けるため、<InlineMath math="f(k) = m" /> となる <InlineMath math="k" /> が存在する。</li>
-                        </ul>
-                        <p className="mt-2">したがって <InlineMath math="f" /> は全単射であり、<InlineMath math="\mathbb{N} \cong 2\mathbb{N}" /> である。</p>
+                        <p>(1) <InlineMath math="m + n = 3" /> なので <InlineMath math="\pi(2, 1) = \frac{3 \cdot 4}{2} + 1 = 7" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="w = m + n" /> とおくと、<InlineMath math="\frac{w(w + 1)}{2} \leq \pi(m, n) < \frac{(w + 1)(w + 2)}{2}" /> である（<InlineMath math="0 \leq n \leq w" /> より）。<InlineMath math="\frac{4 \cdot 5}{2} = 10 \leq 10 < 15" /> なので <InlineMath math="w = 4" />、<InlineMath math="n = 10 - 10 = 0" />、<InlineMath math="m = 4" /> である。よって <InlineMath math="(m, n) = (4, 0)" /> である（Theorem 5.2-1、Example 5.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>可算無限の濃度を <InlineMath math="\aleph_0" /> とするとき、和の定義に基づき <InlineMath math="\aleph_0 + \aleph_0 = \aleph_0" /> が成り立つことを説明せよ。</p>
+                    <p>次の対等性を、全単射を具体的に与えて示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="(0, 1) \sim (a, b)" />（<InlineMath math="a < b" />）</p>
+                    <p className="mt-2">(2) <InlineMath math="(0, 1) \sim \mathbb{R}" /></p>
                     <ExerciseSolution>
-                        <p>Definition 5.1-3 より、濃度の和は互いに素な集合の和集合の濃度で定義される。</p>
-                        <p><InlineMath math="A = \{ (0, n) \mid n \in \mathbb{N} \}" />、<InlineMath math="B = \{ (1, n) \mid n \in \mathbb{N} \}" /> とすると、これらは互いに素で、共に濃度 <InlineMath math="\aleph_0" /> を持つ。</p>
-                        <p>これらの和集合 <InlineMath math="A \cup B" /> の元を <InlineMath math="(0, 1), (1, 1), (0, 2), (1, 2), \dots" /> と交互に並べることで、自然数全体と一対一に対応させることができる。よって <InlineMath math="|A \cup B| = \aleph_0" /> となり、<InlineMath math="\aleph_0 + \aleph_0 = \aleph_0" /> が得られる。</p>
+                        <p>(1) <InlineMath math="f(x) = a + (b - a)x" /> は狭義単調増加で、<InlineMath math="(0, 1)" /> を <InlineMath math="(a, b)" /> の上へ写す。逆写像は <InlineMath math="f^{-1}(y) = \frac{y - a}{b - a}" /> なので全単射である（Theorem 2.3-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="g(x) = \tan\left(\pi x - \frac{\pi}{2}\right)" /> とする。<InlineMath math="\pi x - \frac{\pi}{2}" /> は <InlineMath math="(0, 1)" /> を <InlineMath math="\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)" /> へ全単射に写し、<InlineMath math="\tan" /> はこの区間で狭義単調増加かつ値域が <InlineMath math="\mathbb{R}" /> である。よって <InlineMath math="g" /> は全単射である（Example 5.5-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>二つの写像の対等性を用いて、開区間 <InlineMath math="(0, 1)" /> と実数全体 <InlineMath math="\mathbb{R}" /> が対等であることを示せ（ヒント：第1象限の関数などを用いる）。</p>
+                    <p><InlineMath math="[0, 1]" /> と <InlineMath math="[0, 1)" /> が対等であることを、次の 2 通りで示せ。</p>
+                    <p className="mt-2">(1) シュレーダー・ベルンシュタインの定理を用いる。</p>
+                    <p className="mt-2">(2) 全単射を具体的に構成する。</p>
                     <ExerciseSolution>
-                        <p>例えば、写像 <InlineMath math="f: (0, 1) \to \mathbb{R}" /> を次のように定義する：</p>
-                        <p className="mt-2">
-                            <BlockMath math="f(x) = \tan\left( \pi x - \frac{\pi}{2} \right)" />
-                        </p>
-                        <p>この関数は <InlineMath math="x \to 0" /> で <InlineMath math="-\infty" /> に、<InlineMath math="x \to 1" /> で <InlineMath math="+\infty" /> に近づき、区間全体で単調増加する連続関数である。したがって全単射となり、<InlineMath math="|(0, 1)| = |\mathbb{R}|" /> が成り立つ。</p>
+                        <p>(1) 包含写像 <InlineMath math="[0, 1) \to [0, 1]" /> は単射である。<InlineMath math="g(x) = \frac{x}{2}" /> は <InlineMath math="[0, 1]" /> から <InlineMath math="\left[0, \frac{1}{2}\right] \subset [0, 1)" /> への単射である。Theorem 5.5-1 より対等である（Example 5.5-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="h: [0, 1] \to [0, 1)" /> を、<InlineMath math="n \geq 1" /> について <InlineMath math="h\left(\frac{1}{n}\right) = \frac{1}{n + 1}" />、それ以外の <InlineMath math="x" /> について <InlineMath math="h(x) = x" /> で定める。<InlineMath math="h(1) = \frac{1}{2}" />、<InlineMath math="h\left(\frac{1}{2}\right) = \frac{1}{3}" />、<InlineMath math="\ldots" /> と点を一つずつずらすので、<InlineMath math="1" /> だけが像から外れる。<InlineMath math="\left\{\frac{1}{n}\right\}" /> の上では <InlineMath math="\left\{\frac{1}{n} \mid n \geq 1\right\}" /> から <InlineMath math="\left\{\frac{1}{n} \mid n \geq 2\right\}" /> への全単射、それ以外では恒等写像なので、<InlineMath math="h" /> は全単射である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p><b>デデキント無限</b>（§5.1 備考）の性質として、「ある集合が無限集合であるための必要十分条件は、その集合が自分自身の真の部分集合と対等であることである」という主張がある。これを自然数 <InlineMath math="\mathbb{N}" /> とその部分集合 <InlineMath math="\mathbb{N} \setminus \{1\}" /> を例に説明せよ。</p>
+                    <p><InlineMath math="|A| = 2" />、<InlineMath math="|B| = 3" /> とする。<InlineMath math="|A \times B|" />、<InlineMath math="|A^B|" />、<InlineMath math="|B^A|" />、<InlineMath math="|\mathcal{P}(B)|" /> を求めよ。ここで <InlineMath math="A^B" /> は <InlineMath math="B" /> から <InlineMath math="A" /> への写像全体である。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\mathbb{N} = \{1, 2, 3, \dots\}" /> に対し、<InlineMath math="S = \{2, 3, 4, \dots\}" /> は <InlineMath math="1" /> を含まないため真の部分集合である。</p>
-                        <p>ここで、写像 <InlineMath math="f: \mathbb{N} \to S" /> を <InlineMath math="f(n) = n+1" /> と定義すると、これは全単射となる。したがって、無限集合である <InlineMath math="\mathbb{N}" /> は、真の部分集合 <InlineMath math="S" /> と対等（同じ濃度）である。これは有限集合では決して起こり得ない無限集合特有の性質である。</p>
+                        <p>Definition 5.1-4 より</p>
+                        <BlockMath math="|A \times B| = 2 \cdot 3 = 6, \quad |A^B| = 2^3 = 8, \quad |B^A| = 3^2 = 9" />
+                        <p className="mt-2">である。<InlineMath math="B" /> の各元の行き先を <InlineMath math="A" /> から独立に選ぶので <InlineMath math="|A^B| = 2^3" /> となる。</p>
+                        <p className="mt-2"><InlineMath math="\mathcal{P}(B)" /> は特性関数を通じて <InlineMath math="\{0, 1\}^B" /> と対等なので、<InlineMath math="|\mathcal{P}(B)| = 2^3 = 8" /> である（Proposition 5.1-4、Example 5.1-6）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -80,38 +82,33 @@ export default function Exercises2_4_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p><b>カントールの対角線論法</b>を用いて、自然数から定義される無限列全体の集合 <InlineMath math="X = \{ (a_1, a_2, \dots) \mid a_i \in \{0, 1\} \}" /> が非可算であることを証明せよ。</p>
+                    <p><InlineMath math="\mathbb{N}" /> の有限部分集合全体の集合 <InlineMath math="\mathcal{F}" /> は可算無限であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 5.3-1 の手法を用いる。</p>
-                        <p><InlineMath math="X" /> が可算であると仮定し、すべての元を次のようにリストアップできるとする：</p>
-                        <p className="mt-2">
-                            <BlockMath math="\begin{aligned} s_1 &= (a_{11}, a_{12}, a_{13}, \dots) \\ s_2 &= (a_{21}, a_{22}, a_{23}, \dots) \\ s_3 &= (a_{31}, a_{32}, a_{33}, \dots) \\ \dots \end{aligned}" />
-                        </p>
-                        <p>ここで、新しい列 <InlineMath math="d = (d_1, d_2, d_3, \dots)" /> を次のように構成する：</p>
-                        <p className="mt-2">
-                            <BlockMath math="d_i = \begin{cases} 1 & (a_{ii} = 0) \\ 0 & (a_{ii} = 1) \end{cases}" />
-                        </p>
-                        <p>この列 <InlineMath math="d" /> は、どのリスト上の元 <InlineMath math="s_i" /> とも第 <InlineMath math="i" /> 成分が異なるため、リストに含まれていない。これはリストがすべての元を網羅しているという仮定に矛盾する。したがって、<InlineMath math="X" /> は非可算である。</p>
+                        <p><InlineMath math="\Phi: \mathcal{F} \to \mathbb{N}" /> を <InlineMath math="\Phi(S) = \sum_{k \in S} 2^k" />（<InlineMath math="\Phi(\emptyset) = 0" />）で定める。<InlineMath math="S" /> は有限集合なので、和は有限和である。</p>
+                        <p className="mt-2">全単射であることを示す。任意の <InlineMath math="m \in \mathbb{N}" /> は 2 進法でただ一通りに <InlineMath math="m = \sum_{k \in S} 2^k" />（<InlineMath math="S" /> は有限集合）と表される。存在より <InlineMath math="\Phi" /> は全射であり、一意性より単射である。</p>
+                        <p className="mt-2">よって <InlineMath math="\mathcal{F} \sim \mathbb{N}" /> であり、<InlineMath math="\mathcal{F}" /> は可算無限である（Definition 5.2-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p><b>シュレーダー・ベルンシュタインの定理</b>（Theorem 5.5-1）を用いて、閉区間 <InlineMath math="[0, 1]" /> と開区間 <InlineMath math="(0, 1)" /> の濃度が等しいことを証明せよ。</p>
+                    <p><InlineMath math="0" /> と <InlineMath math="1" /> からなる無限列 <InlineMath math="(x_0, x_1, x_2, \ldots)" /> のうち、ある番号から先がすべて <InlineMath math="0" /> であるもの全体を <InlineMath math="Z" /> とする。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="Z" /> は可算である。</p>
+                    <p className="mt-2">(2) ある番号から先がすべて <InlineMath math="0" /> ではない列全体は、非可算である。</p>
                     <ExerciseSolution>
-                        <p>二つの集合間に双方向の単射を構成する。</p>
-                        <p>1) 包含写像 <InlineMath math="i: (0, 1) \to [0, 1]" />（<InlineMath math="i(x) = x" />）は明らかに単射である。よって <InlineMath math="|(0, 1)| \leq |[0, 1]|" />。</p>
-                        <p>2) 写像 <InlineMath math="j: [0, 1] \to (0, 1)" /> を、例えば <InlineMath math="j(x) = \frac{1}{4} + \frac{1}{2}x" /> と定義する。この写像は閉区間 <InlineMath math="[0, 1]" /> を開区間内の <InlineMath math="[1/4, 3/4]" /> に移す単射である。よって <InlineMath math="|[0, 1]| \leq |(0, 1)|" />。</p>
-                        <p>以上の双方向の単射の存在により、シュレーダー・ベルンシュタインの定理から <InlineMath math="|[0, 1]| = |(0, 1)|" /> が得られる。</p>
+                        <p>(1) 列 <InlineMath math="x \in Z" /> に、<InlineMath math="x_k = 1" /> となる <InlineMath math="k" /> 全体の集合 <InlineMath math="S_x" /> を対応させる。<InlineMath math="x \in Z" /> なので <InlineMath math="S_x" /> は有限集合である。逆に有限集合 <InlineMath math="S" /> からは <InlineMath math="k \in S" /> で <InlineMath math="1" />、それ以外で <InlineMath math="0" /> の列が得られ、これは <InlineMath math="Z" /> に属する。よって <InlineMath math="Z" /> は <InlineMath math="\mathbb{N}" /> の有限部分集合全体と対等であり、問題 5.8 より可算である。</p>
+                        <p className="mt-4">(2) 0-1 列全体を <InlineMath math="\{0, 1\}^{\mathbb{N}}" /> とし、求める集合を <InlineMath math="Y = \{0, 1\}^{\mathbb{N}} \setminus Z" /> とする。<InlineMath math="Y" /> が可算と仮定すると、<InlineMath math="\{0, 1\}^{\mathbb{N}} = Z \cup Y" /> は 2 つの可算集合の和集合なので可算である（Proposition 5.2-2）。これは <InlineMath math="\{0, 1\}^{\mathbb{N}}" /> が非可算であること（Proposition 5.3-1）に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p><b>連続体仮説 (CH)</b> の内容を、可算無限の濃度 <InlineMath math="\aleph_0" /> と連続体濃度 <InlineMath math="\mathfrak{c} = 2^{\aleph_0}" /> を用いて説明せよ。また、現在の数学の標準的な公理系においてこの仮説がどのような状態にあるか述べよ。</p>
+                    <p><InlineMath math="\mathbb{N}" /> から <InlineMath math="\mathbb{N}" /> への写像全体の集合 <InlineMath math="\mathbb{N}^{\mathbb{N}}" /> は非可算であることを、対角線論法で示せ。</p>
                     <ExerciseSolution>
-                        <p>連続体仮説とは、<InlineMath math="\aleph_0" /> と <InlineMath math="\mathfrak{c}" /> の中間に位置する濃度が存在しない、すなわち、「<InlineMath math="\aleph_0 < \kappa < \mathfrak{c}" /> となるような濃度 <InlineMath math="\kappa" /> は存在しない」という主張である（Definition 5.6-2）。</p>
-                        <p>この仮説は、現代数学の標準的な公理系である ZFC から<b>独立</b>であることが証明されている。つまり、ZFC のもとでは連続体仮説を証明することも、その否定を証明することもできない（ゲーデルによる無矛盾性の証明と、コーエンによる独立性の証明）。</p>
+                        <p><InlineMath math="\mathbb{N}^{\mathbb{N}}" /> が可算と仮定する。空でないので、全射 <InlineMath math="n \mapsto f_n" />（<InlineMath math="\mathbb{N} \to \mathbb{N}^{\mathbb{N}}" />）が存在する（Proposition 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="g: \mathbb{N} \to \mathbb{N}" /> を <InlineMath math="g(n) = f_n(n) + 1" /> で定める。任意の <InlineMath math="n" /> について <InlineMath math="g(n) \neq f_n(n)" /> なので <InlineMath math="g \neq f_n" /> である。よって <InlineMath math="g" /> はどの <InlineMath math="f_n" /> とも異なり、全射であることに反する。</p>
+                        <p className="mt-2">したがって <InlineMath math="\mathbb{N}^{\mathbb{N}}" /> は非可算である（Definition 5.3-1、Theorem 5.3-1 と同じ論法）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

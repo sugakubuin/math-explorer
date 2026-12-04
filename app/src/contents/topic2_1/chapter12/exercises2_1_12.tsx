@@ -8,35 +8,28 @@ export default function Exercises2_1_Chapter12() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="12" number={1}>
-                    <p>
-                        任意の二次形式 <InlineMath math="q(\boldsymbol{x})" /> は、ある実対称行列 <InlineMath math="A" /> を用いて行列とベクトルの積の形でどのように表されるか（Proposition 12.1-1）。
-                    </p>
+                    <p>二次形式の定義を述べよ。また、<InlineMath math="q(x, y) = 3x^2 + 4xy - y^2" /> を <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x}" />（<InlineMath math="A" /> は実対称行列）の形で表せ。</p>
                     <ExerciseSolution>
-                        <p>列ベクトルを <InlineMath math="\boldsymbol{x}" /> として、次のように表される。</p>
-                        <BlockMath math="q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}" />
-                        <p>（または内積を用いて <InlineMath math="\langle \boldsymbol{x}, A\boldsymbol{x} \rangle" /> とも書ける）</p>
+                        <p>すべての項の次数が <InlineMath math="2" /> である多項式を二次形式という（Definition 12.1-1）。任意の二次形式は実対称行列 <InlineMath math="A" /> を用いて <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x}" /> と表され、その <InlineMath math="A" /> は一意である（Proposition 12.1-1、Proposition 12.1-2）。</p>
+                        <p className="mt-2">交差項 <InlineMath math="4xy" /> を <InlineMath math="2xy + 2yx" /> と半分ずつ非対角成分に割り振ると</p>
+                        <BlockMath math="q(x, y) = \begin{pmatrix} x & y \end{pmatrix}\begin{pmatrix} 3 & 2 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}" />
+                        <p className="mt-2">である（Example 12.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={2}>
-                    <p>
-                        Theorem 12.2-1 によれば、実対称行列 <InlineMath math="A" /> が「正定値（Positive Definite）」であることは、その固有値についてどのような条件が成り立つことと同値か。
-                    </p>
+                    <p>実対称行列が正定値、半正定値、負定値、不定であることの定義を述べ、固有値による判定法を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="A" /> の<strong>すべての固有値が正（<InlineMath math="\lambda_i > 0" />）</strong>であることと同値である。
-                        </p>
+                        <p>任意の <InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> について <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x} > 0" /> のとき正定値、<InlineMath math="\geq 0" /> のとき半正定値、<InlineMath math="< 0" /> のとき負定値という。正の値も負の値もとるとき不定という（Definition 12.2-1）。</p>
+                        <p className="mt-2">固有値で判定すると、正定値はすべての固有値が正、半正定値はすべて <InlineMath math="0" /> 以上、負定値はすべて負、不定は正の固有値と負の固有値がともに存在することと同値である（Theorem 12.2-1）。たとえば <InlineMath math="\mathrm{diag}(2, 3)" /> は正定値、<InlineMath math="\mathrm{diag}(1, 0)" /> は半正定値、<InlineMath math="\mathrm{diag}(1, -1)" /> は不定である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={3}>
-                    <p>
-                        二次形式の標準化において、変数変換に用いる正則行列を変えたとしても「標準形の正の係数の個数と負の係数の個数は変わらない」という法則を何と呼ぶか（Theorem 12.4-1）。
-                    </p>
+                    <p>シルベスターの判定法を述べよ。また、<InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}" /> が正定値であることを、この判定法で確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>シルベスターの慣性法則</strong>（Sylvester's Law of Inertia）
-                        </p>
+                        <p>実対称行列 <InlineMath math="A" /> の第 <InlineMath math="k" /> 次首座小行列式を <InlineMath math="D_k" /> とする。<InlineMath math="A" /> が正定値であるための必要十分条件は、すべての <InlineMath math="k" /> について <InlineMath math="D_k > 0" /> であることである（Theorem 12.2-2）。</p>
+                        <p className="mt-2"><InlineMath math="D_1 = 2 > 0" />、<InlineMath math="D_2 = 4 - 1 = 3 > 0" /> なので、<InlineMath math="A" /> は正定値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -45,84 +38,42 @@ export default function Exercises2_1_Chapter12() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="12" number={4}>
-                    <p>
-                        次の二次形式 <InlineMath math="q(x, y, z) = 2x^2 + 5y^2 + 3z^2 - 4xy + 6xz - 8yz" /> を、実対称行列 <InlineMath math="A" /> を用いて <InlineMath math="q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}" /> の形に表したとき、行列 <InlineMath math="A" /> の成分をすべて答えよ。
-                    </p>
+                    <p>二次形式 <InlineMath math="q(x, y) = x^2 + 4xy + y^2" /> の定値性を判定せよ。また、<InlineMath math="q" /> が正の値と負の値をとる点を一つずつ挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            2乗の項の係数はそのまま対角成分へ、交差項（クロスターム）の係数は半分にして対称な非対角成分へ配置する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="x^2, y^2, z^2" /> の係数 2, 5, 3 は対角成分 <InlineMath math="a_{11}, a_{22}, a_{33}" /></li>
-                            <li><InlineMath math="xy" /> の係数 -4 は半分にして <InlineMath math="-2" /> を <InlineMath math="a_{12}" /> と <InlineMath math="a_{21}" /> へ</li>
-                            <li><InlineMath math="xz" /> の係数 6 は半分にして <InlineMath math="3" /> を <InlineMath math="a_{13}" /> と <InlineMath math="a_{31}" /> へ</li>
-                            <li><InlineMath math="yz" /> の係数 -8 は半分にして <InlineMath math="-4" /> を <InlineMath math="a_{23}" /> と <InlineMath math="a_{32}" /> へ</li>
-                        </ul>
-                        <p>したがって、対称行列 <InlineMath math="A" /> は次のようになる。</p>
-                        <BlockMath math="A = \begin{pmatrix} 2 & -2 & 3 \\ -2 & 5 & -4 \\ 3 & -4 & 3 \end{pmatrix}" />
+                        <p>対称行列は <InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" /> で、<InlineMath math="\Phi_A(t) = (t - 3)(t + 1)" /> より固有値は <InlineMath math="3" /> と <InlineMath math="-1" /> である。正の固有値と負の固有値があるので、Theorem 12.2-1 より不定である。</p>
+                        <p className="mt-2"><InlineMath math="q(1, 1) = 1 + 4 + 1 = 6 > 0" />、<InlineMath math="q(1, -1) = 1 - 4 + 1 = -2 < 0" /> である（Example 12.2-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={5}>
-                    <p>
-                        二次形式 <InlineMath math="q(x, y) = 3x^2 + 8xy + 7y^2" /> は正定値であるかどうかを、「シルベスターの判定法（首座小行列式）」を用いて判定せよ。
-                    </p>
+                    <p>次の問いに答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}" /> が正定値であることを、シルベスターの判定法で示せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="\begin{pmatrix} 1 & a \\ a & 4 \end{pmatrix}" /> が正定値となる実数 <InlineMath math="a" /> の範囲を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず、二次形式を対称行列 <InlineMath math="A" /> で表す。<InlineMath math="xy" /> の係数 <InlineMath math="8" /> を半分にして非対角成分に配置する。
-                        </p>
-                        <BlockMath math="A = \begin{pmatrix} 3 & 4 \\ 4 & 7 \end{pmatrix}" />
-                        <p>
-                            シルベスターの判定法に従い、首座小行列式を計算する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li>第1次首座小行列式：<InlineMath math="D_1 = |3| = 3 > 0" /></li>
-                            <li>第2次首座小行列式：<InlineMath math="D_2 = \det \begin{pmatrix} 3 & 4 \\ 4 & 7 \end{pmatrix} = 3(7) - 4(4) = 21 - 16 = 5 > 0" /></li>
-                        </ul>
-                        <p>
-                            すべての首座小行列式が正であるため、この二次形式（行列 <InlineMath math="A" />）は<strong>正定値である</strong>。
-                        </p>
+                        <p>(1) 首座小行列式は</p>
+                        <BlockMath math="D_1 = 2, \qquad D_2 = 4 - 1 = 3, \qquad D_3 = 2(4 - 1) - (-1)(-2 - 0) = 6 - 2 = 4" />
+                        <p className="mt-2">であり、すべて正なので正定値である（Theorem 12.2-2）。</p>
+                        <p className="mt-4">(2) <InlineMath math="D_1 = 1 > 0" /> は常に成り立つ。<InlineMath math="D_2 = 4 - a^2 > 0" /> より <InlineMath math="-2 < a < 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={6}>
-                    <p>
-                        二次形式 <InlineMath math="q(x, y) = x^2 + 4xy + y^2" /> を直交変換 <InlineMath math="\boldsymbol{x} = Q\boldsymbol{y}" /> によって標準化（<InlineMath math="\lambda_1 y_1^2 + \lambda_2 y_2^2" /> の形に変形）せよ。<br />
-                        （変換後の標準形だけを答えればよい。変換行列 <InlineMath math="Q" /> を具体的に求める必要はない。）
-                    </p>
+                    <p>二次形式 <InlineMath math="q(x, y) = 5x^2 + 4xy + 2y^2" /> を、直交変換によって標準形に直せ。また、単位円 <InlineMath math="x^2 + y^2 = 1" /> 上での <InlineMath math="q" /> の最大値と最小値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            二次形式に対応する対称行列 <InlineMath math="A" /> は次のようになる。
-                        </p>
-                        <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" />
-                        <p>
-                            標準形の係数は、この行列の固有値である。特性方程式を解く。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det(A - \lambda I) &= \det \begin{pmatrix} 1 - \lambda & 2 \\ 2 & 1 - \lambda \end{pmatrix} \\
-                            &= (1 - \lambda)^2 - 4 = \lambda^2 - 2\lambda - 3 \\
-                            &= (\lambda - 3)(\lambda + 1) = 0
-                            \end{aligned}
-                        " />
-                        <p>
-                            固有値は <InlineMath math="\lambda = 3, -1" /> である。<br />
-                            したがって、直交変換による標準形は次のようになる。
-                        </p>
-                        <BlockMath math="q(y_1, y_2) = 3y_1^2 - y_2^2" />
-                        <p className="mt-2 text-sm text-slate-500">（※ 固有値の順番を入れ替えた <InlineMath math="-y_1^2 + 3y_2^2" /> も正解である。）</p>
+                        <p><InlineMath math="A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}" /> の特性多項式は <InlineMath math="(t - 5)(t - 2) - 4 = (t - 1)(t - 6)" /> である。固有値 <InlineMath math="6" /> の固有ベクトルは <InlineMath math="(A - 6I)\boldsymbol{x} = \boldsymbol{0}" /> より <InlineMath math="(2, 1)^T" />、固有値 <InlineMath math="1" /> の固有ベクトルは <InlineMath math="(1, -2)^T" /> である。</p>
+                        <p className="mt-2"><InlineMath math="Q = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix}" /> として <InlineMath math="\boldsymbol{x} = Q\boldsymbol{y}" /> とおくと、Theorem 12.3-1 より</p>
+                        <BlockMath math="q = 6y_1^2 + y_2^2" />
+                        <p className="mt-2">である。<InlineMath math="Q" /> は直交行列なので <InlineMath math="\|\boldsymbol{y}\| = \|\boldsymbol{x}\|" /> である。単位円上では最大値は <InlineMath math="6" />（<InlineMath math="\boldsymbol{x} = \pm\frac{1}{\sqrt{5}}(2, 1)" />）、最小値は <InlineMath math="1" />（<InlineMath math="\boldsymbol{x} = \pm\frac{1}{\sqrt{5}}(1, -2)" />）である（Proposition 12.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={7}>
-                    <p>
-                        前問（問題6）の二次形式 <InlineMath math="q(x, y) = x^2 + 4xy + y^2" /> の定値性を、その固有値から判定せよ。（正定値、半正定値、負定値、半負定値、不定のいずれか）
-                    </p>
+                    <p>次の二次形式の符号数 <InlineMath math="(p, n_-, z)" /> を求め、定値性を答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="q_1(x, y) = 2xy" /></p>
+                    <p className="mt-2">(2) <InlineMath math="q_2(x, y, z) = x^2 + 2xy + y^2 + z^2" /></p>
                     <ExerciseSolution>
-                        <p>
-                            前問より、行列の固有値は <InlineMath math="\lambda = 3, -1" /> である。<br />
-                            正の固有値（<InlineMath math="3" />）と負の固有値（<InlineMath math="-1" />）が混在しているため、Theorem 12.2-1 の基準に従い、この二次形式は<strong>不定（Indefinite）</strong>である。
-                        </p>
+                        <p>(1) 対称行列は <InlineMath math="\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" /> で、固有値は <InlineMath math="1" /> と <InlineMath math="-1" /> である。符号数は <InlineMath math="(1, 1, 0)" /> であり（Definition 12.4-1）、不定である（Proposition 12.4-1）。</p>
+                        <p className="mt-4">(2) 対称行列は <InlineMath math="\begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}" /> である。左上の <InlineMath math="2 \times 2" /> ブロックの固有値は <InlineMath math="2" /> と <InlineMath math="0" />、右下は <InlineMath math="1" /> なので、固有値は <InlineMath math="2, 1, 0" /> である。符号数は <InlineMath math="(2, 0, 1)" /> で、半正定値であるが正定値ではない。実際 <InlineMath math="q_2 = (x + y)^2 + z^2" /> であり、<InlineMath math="(1, -1, 0)" /> で <InlineMath math="0" /> になる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -131,111 +82,35 @@ export default function Exercises2_1_Chapter12() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="12" number={8}>
-                    <p>
-                        <InlineMath math="A" /> と <InlineMath math="B" /> がともに <InlineMath math="n \times n" /> の正定値実対称行列であるとき、その和 <InlineMath math="C = A + B" /> も正定値行列であることを、正定値の定義（二次形式が常に正）を用いて証明せよ。
-                    </p>
+                    <p>実対称行列 <InlineMath math="A" /> が正定値ならば、<InlineMath math="A" /> は正則であり、<InlineMath math="A^{-1}" /> も正定値であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="C = A + B" /> は実対称行列の和であるため、転置をとっても <InlineMath math="C^T = (A+B)^T = A^T + B^T = A + B = C" /> となり実対称行列である。
-                        </p>
-                        <p>
-                            <InlineMath math="C" /> が正定値であることを示すには、任意の非零ベクトル <InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> に対して <InlineMath math="\boldsymbol{x}^T C \boldsymbol{x} > 0" /> となることを示せばよい。
-                        </p>
-                        <p>
-                            左辺に <InlineMath math="C = A + B" /> を代入して展開する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \boldsymbol{x}^T C \boldsymbol{x} &= \boldsymbol{x}^T (A + B) \boldsymbol{x} \\
-                            &= \boldsymbol{x}^T A \boldsymbol{x} + \boldsymbol{x}^T B \boldsymbol{x}
-                            \end{aligned}
-                        " />
-                        <p>
-                            仮定より <InlineMath math="A" /> は正定値であるため、任意の <InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> について <InlineMath math="\boldsymbol{x}^T A \boldsymbol{x} > 0" /> である。<br />
-                            同様に <InlineMath math="B" /> も正定値であるため、<InlineMath math="\boldsymbol{x}^T B \boldsymbol{x} > 0" /> である。
-                        </p>
-                        <p>
-                            したがって、それらの和も必ず正になる。
-                        </p>
-                        <BlockMath math="\boldsymbol{x}^T A \boldsymbol{x} + \boldsymbol{x}^T B \boldsymbol{x} > 0 + 0 = 0" />
-                        <p>
-                            ゆえに <InlineMath math="\boldsymbol{x}^T C \boldsymbol{x} > 0" /> であり、<InlineMath math="C = A + B" /> は正定値行列である。
-                        </p>
+                        <p><InlineMath math="A" /> の固有値はすべて正である（Theorem 12.2-1）。<InlineMath math="\det A" /> は固有値の積なので（Proposition 5.3-1）<InlineMath math="\det A > 0" /> であり、<InlineMath math="A" /> は正則である。</p>
+                        <p className="mt-2"><InlineMath math="A^{-1}" /> は対称である。実際、<InlineMath math="AA^{-1} = I" /> の転置をとると <InlineMath math="(A^{-1})^TA = I" /> なので <InlineMath math="(A^{-1})^T = A^{-1}" /> である。スペクトル定理（Theorem 11.3-1）より <InlineMath math="A = QDQ^T" /> と書くと、<InlineMath math="A^{-1} = QD^{-1}Q^T" /> であり（Proposition 11.3-1）、<InlineMath math="A^{-1}" /> の固有値は <InlineMath math="A" /> の固有値の逆数で、すべて正である。Theorem 12.2-1 より <InlineMath math="A^{-1}" /> は正定値である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={9}>
-                    <p>
-                        二次形式 <InlineMath math="q(x, y) = 5x^2 - 4xy + 8y^2" /> を標準化するための<strong>直交行列 <InlineMath math="Q" /></strong> を求め、変数変換 <InlineMath math="\begin{pmatrix} x \\ y \end{pmatrix} = Q \begin{pmatrix} y_1 \\ y_2 \end{pmatrix}" /> を行ったときの標準形を答えよ。
-                    </p>
+                    <p><InlineMath math="B" /> を任意の <InlineMath math="m \times n" /> 実行列とする。<InlineMath math="B^TB" /> は半正定値であることを示せ。さらに、<InlineMath math="B^TB" /> が正定値であるための必要十分条件は、<InlineMath math="B" /> の列ベクトルが線形独立であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            対応する対称行列 <InlineMath math="A" /> は <InlineMath math="A = \begin{pmatrix} 5 & -2 \\ -2 & 8 \end{pmatrix}" /> である。固有値と固有ベクトルを求める。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det(A - \lambda I) &= (5-\lambda)(8-\lambda) - 4 \\
-                            &= \lambda^2 - 13\lambda + 40 - 4 \\
-                            &= \lambda^2 - 13\lambda + 36 \\
-                            &= (\lambda - 4)(\lambda - 9) = 0
-                            \end{aligned}
-                        " />
-                        <p>固有値は <InlineMath math="\lambda = 4, 9" />。</p>
-                        <p>
-                            ・<InlineMath math="\lambda = 4" /> の固有ベクトル：<br />
-                            <InlineMath math="\begin{pmatrix} 1 & -2 \\ -2 & 4 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \boldsymbol{0} \implies x - 2y = 0 \implies \begin{pmatrix} 2 \\ 1 \end{pmatrix}" />。<br />
-                            正規化して <InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{5}} \begin{pmatrix} 2 \\ 1 \end{pmatrix}" />。
-                        </p>
-                        <p>
-                            ・<InlineMath math="\lambda = 9" /> の固有ベクトル：<br />
-                            <InlineMath math="\begin{pmatrix} -4 & -2 \\ -2 & -1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \boldsymbol{0} \implies 2x + y = 0 \implies \begin{pmatrix} -1 \\ 2 \end{pmatrix}" />。<br />
-                            正規化して <InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{5}} \begin{pmatrix} -1 \\ 2 \end{pmatrix}" />。
-                        </p>
-                        <p>
-                            したがって、直交行列 <InlineMath math="Q" /> は以下となる。
-                        </p>
-                        <BlockMath math="Q = \frac{1}{\sqrt{5}} \begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix}" />
-                        <p>
-                            この変換による標準形は、固有値を係数とするため、以下のようになる。
-                        </p>
-                        <BlockMath math="q(y_1, y_2) = 4y_1^2 + 9y_2^2" />
+                        <p><InlineMath math="(B^TB)^T = B^TB" /> なので対称である。任意の <InlineMath math="\boldsymbol{x} \in \mathbb{R}^n" /> について</p>
+                        <BlockMath math="\boldsymbol{x}^TB^TB\boldsymbol{x} = (B\boldsymbol{x})^T(B\boldsymbol{x}) = \|B\boldsymbol{x}\|^2 \geq 0" />
+                        <p className="mt-2">なので、<InlineMath math="B^TB" /> は半正定値である（Definition 12.2-1）。</p>
+                        <p className="mt-2">正定値であることは、<InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> のとき <InlineMath math="\|B\boldsymbol{x}\|^2 > 0" />、すなわち <InlineMath math="B\boldsymbol{x} = \boldsymbol{0}" /> となる <InlineMath math="\boldsymbol{x}" /> が <InlineMath math="\boldsymbol{0}" /> だけであることと同値である。これは <InlineMath math="\mathrm{Ker}(B) = \{\boldsymbol{0}\}" /> であり、Theorem 2.2-1 より <InlineMath math="B" /> の列ベクトルが線形独立であることと同値である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={10}>
-                    <p>
-                        実対称行列 <InlineMath math="A = \begin{pmatrix} 2 & k & 0 \\ k & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" /> が<strong>正定値</strong>となるような、実数の定数 <InlineMath math="k" /> の値の範囲を求めよ。<br />
-                        ヒント：シルベスターの判定法（首座小行列式）を用いると計算が早い。
-                    </p>
+                    <p><InlineMath math="A" />、<InlineMath math="B" /> を <InlineMath math="n" /> 次の正定値実対称行列とする。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A + B" /> は正定値である。</p>
+                    <p className="mt-2">(2) <InlineMath math="A" /> の対角成分 <InlineMath math="a_{ii}" /> はすべて正である。</p>
                     <ExerciseSolution>
-                        <p>
-                            シルベスターの判定法によれば、すべての首座小行列式が正（<InlineMath math=">0" />）であることが正定値の必要十分条件である。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-4">
-                            <li>
-                                第1次首座小行列式：<br />
-                                <InlineMath math="D_1 = |2| = 2" />。<br />
-                                これは無条件で <InlineMath math="2 > 0" /> を満たす。
-                            </li>
-                            <li>
-                                第2次首座小行列式：<br />
-                                <InlineMath math="D_2 = \det \begin{pmatrix} 2 & k \\ k & 2 \end{pmatrix} = 4 - k^2" />。<br />
-                                正定値であるためには <InlineMath math="4 - k^2 > 0 \implies k^2 < 4 \implies -2 < k < 2" /> が必要である。
-                            </li>
-                            <li>
-                                第3次首座小行列式（行列式全体）：<br />
-                                行列の形から第3行で余因子展開すると簡単である。<br />
-                                <InlineMath math="D_3 = \det A = 3 \cdot \det \begin{pmatrix} 2 & k \\ k & 2 \end{pmatrix} = 3(4 - k^2)" />。<br />
-                                これが正である条件は <InlineMath math="3(4 - k^2) > 0 \implies 4 - k^2 > 0" /> となり、第2次の場合と全く同じ条件 <InlineMath math="-2 < k < 2" /> が導かれる。
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            すべての条件を同時に満たす範囲が求める答えである。
-                        </p>
-                        <p className="mt-2 font-bold">
-                            答． <InlineMath math="-2 < k < 2" />
-                        </p>
+                        <p>(1) <InlineMath math="A + B" /> は対称である。<InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> について、<InlineMath math="\boldsymbol{x}^TA\boldsymbol{x} > 0" /> と <InlineMath math="\boldsymbol{x}^TB\boldsymbol{x} > 0" /> より</p>
+                        <BlockMath math="\boldsymbol{x}^T(A + B)\boldsymbol{x} = \boldsymbol{x}^TA\boldsymbol{x} + \boldsymbol{x}^TB\boldsymbol{x} > 0" />
+                        <p className="mt-2">である。Definition 12.2-1 より <InlineMath math="A + B" /> は正定値である。</p>
+                        <p className="mt-4">(2) 標準基底ベクトル <InlineMath math="\boldsymbol{e}_i \neq \boldsymbol{0}" /> について、<InlineMath math="\boldsymbol{e}_i^TA\boldsymbol{e}_i = a_{ii}" /> である。<InlineMath math="A" /> は正定値なので <InlineMath math="a_{ii} > 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

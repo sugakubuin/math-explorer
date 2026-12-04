@@ -33,10 +33,11 @@ export default function CompactnessInMetricSpaces() {
             </p>
 
             <ContentBox type="example" title="Example 9.5-1 (有界だが全有界でない例)">
-                <p>
-                    無限次元のヒルベルト空間 <InlineMath math="\ell^2" /> における単位閉球は有界ですが、全有界ではありません。
-                    実際、互いの距離が <InlineMath math="\sqrt{2}" /> 離れている無限個の点列（標準基底ベクトルなど）を含むため、小さな半径の有限個の球では決して覆い尽くせません。
-                </p>
+                <p>数列空間 <InlineMath math="\ell^2 = \{ (a_n) \mid \sum |a_n|^2 < \infty \}" />（距離 <InlineMath math="d(a, b) = (\sum |a_n - b_n|^2)^{1/2}" />）の単位閉球は有界であるが、全有界でない。標準基底ベクトル <InlineMath math="e_1, e_2, \dots" /> について、<InlineMath math="d(e_n, e_m) = \sqrt{2}" />（<InlineMath math="n \neq m" />）であるから、半径 <InlineMath math="1/2" /> の開球は <InlineMath math="e_n" /> を高々1つしか含まない。したがって、半径 <InlineMath math="1/2" /> の有限個の球では、無限個の <InlineMath math="e_n" /> を覆い尽くせない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.5-2 (全有界だが完備でない例)">
+                <p>開区間 <InlineMath math="(0, 1)" /> は全有界である。任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="N > 1/\varepsilon" /> をとれば、<InlineMath math="k/N" />（<InlineMath math="k = 1, \dots, N - 1" />）を中心とする半径 <InlineMath math="\varepsilon" /> の有限個の開球で <InlineMath math="(0, 1)" /> を覆える。しかし、コーシー列 <InlineMath math="1/n" /> は <InlineMath math="(0, 1)" /> の中で収束しないので、<InlineMath math="(0, 1)" /> は完備でない。Theorem 9.5-1 により、<InlineMath math="(0, 1)" /> はコンパクトでない（Example 7.1-3）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -48,53 +49,41 @@ export default function CompactnessInMetricSpaces() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 9.5-1 (距離空間のコンパクト性の同値条件)">
-                <p>
-                    距離空間 <InlineMath math="X" /> に対して、次は同値である：
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4 ml-4">
-                    <li><InlineMath math="X" /> はコンパクトである。</li>
-                    <li><InlineMath math="X" /> は点列コンパクトである（任意の点列が収束部分列を持つ）。</li>
-                    <li><InlineMath math="X" /> は<strong>完備</strong>かつ<strong>全有界</strong>である。</li>
-                </ol>
+                <p>距離空間 <InlineMath math="X" /> に対して、次は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="X" /> はコンパクトである。</p>
+                <p className="mt-2">(2) <InlineMath math="X" /> は点列コンパクトである（任意の点列が収束部分列をもつ）。</p>
+                <p className="mt-2">(3) <InlineMath math="X" /> は完備かつ全有界である。</p>
             </ContentBox>
 
-            <p className="mt-4">
-                この定理により、ユークリッド空間における「有界閉集合がコンパクトである（ハイネ・ボレルの定理）」という事実は、
-                実数の完備性と、有界集合の全有界性から導かれる特殊ケースであることが明確になります。
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\iff" /> (2)：Theorem 7.5-1 である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (3)：全有界性：全有界でないとすると、ある <InlineMath math="\varepsilon > 0" /> があり、有限個の半径 <InlineMath math="\varepsilon" /> の球では <InlineMath math="X" /> が覆えない。したがって、<InlineMath math="x_1" /> をとり、<InlineMath math="x_{n+1} \notin B(x_1; \varepsilon) \cup \dots \cup B(x_n; \varepsilon)" /> となる <InlineMath math="x_{n+1}" /> を順にとれる。このとき <InlineMath math="m \neq n" /> について <InlineMath math="d(x_m, x_n) \geq \varepsilon" /> であるから、<InlineMath math="\{x_n\}" /> は収束部分列をもたず、(2) に反する。完備性：<InlineMath math="\{x_n\}" /> をコーシー列とする。(2) より収束部分列 <InlineMath math="x_{n_k} \to x" /> がある。任意の <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="N" /> を <InlineMath math="m, n \geq N \implies d(x_m, x_n) < \varepsilon/2" /> となるようにとり、<InlineMath math="n_k \geq N" />、<InlineMath math="d(x_{n_k}, x) < \varepsilon/2" /> となる <InlineMath math="k" /> をとれば、<InlineMath math="n \geq N" /> で <InlineMath math="d(x_n, x) \leq d(x_n, x_{n_k}) + d(x_{n_k}, x) < \varepsilon" /> である。よって <InlineMath math="x_n \to x" /> であり、<InlineMath math="X" /> は完備である。</p>
+                <p className="mt-2">(3) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="\{x_n\}" /> を点列とする。全有界性より、<InlineMath math="X" /> は有限個の半径 <InlineMath math="1" /> の球で覆われるから、そのうちの1つが <InlineMath math="\{x_n\}" /> の無限個の項を含む。それらの項からなる部分列 <InlineMath math="\{x^{(1)}_n\}" /> をとる。次に、<InlineMath math="X" /> を有限個の半径 <InlineMath math="1/2" /> の球で覆うと、そのうちの1つが <InlineMath math="\{x^{(1)}_n\}" /> の無限個の項を含み、部分列 <InlineMath math="\{x^{(2)}_n\}" /> がとれる。これを繰り返し、<InlineMath math="\{x^{(k)}_n\}" /> の項はすべて半径 <InlineMath math="1/k" /> の1つの球に含まれるようにする。対角線上の項 <InlineMath math="y_k = x^{(k)}_k" /> からなる点列は <InlineMath math="\{x_n\}" /> の部分列であり、<InlineMath math="j \geq k" /> ならば <InlineMath math="y_j" /> は <InlineMath math="\{x^{(k)}_n\}" /> の項であるから <InlineMath math="d(y_j, y_k) < 2/k" /> となり、コーシー列である。<InlineMath math="X" /> は完備であるから、<InlineMath math="\{y_k\}" /> は収束する。よって <InlineMath math="X" /> は点列コンパクトである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この定理により、ユークリッド空間における「有界閉集合がコンパクトである」というハイネ・ボレルの定理が、実数の完備性と、有界集合の全有界性から導かれる特殊な場合であることが明確になります。
             </p>
 
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>(1) ⇒ (2)</strong>：
-                    コンパクト空間における点列は常に収束部分列を持つ（位相空間論の一般論）。
-                </p>
-                <p className="mt-4">
-                    <strong>(2) ⇒ (3)</strong>：
-                    (i) <strong>全有界性</strong>： もし全有界でないとすると、ある <InlineMath math="\varepsilon > 0" /> が存在して、有限個の半径 <InlineMath math="\varepsilon" /> の球では覆えない。
-                    これを利用して、互いの距離が <InlineMath math="\varepsilon" /> 以上離れた点列 <InlineMath math="\{x_n\}" /> を構成できる。
-                    この点列は収束部分列を持ち得ない（Cauchy列にならないため）ので、(2) に矛盾する。
-                    <br />
-                    (ii) <strong>完備性</strong>： 点列コンパクトな空間において、任意の Cauchy 列は収束部分列を持つ。
-                    Cauchy 列が収束部分列を持てば、その Cauchy 列自身も同じ極限に収束するため、完備である。
-                </p>
-                <p className="mt-4">
-                    <strong>(3) ⇒ (2)</strong>：
-                    全有界性より、任意の <InlineMath math="k \in \mathbb{N}" /> に対して有限個の半径 <InlineMath math="1/k" /> の球で覆える。
-                    これを用いて、点列から Cauchy 部分列を抽出する（対角線論法的な手順）。
-                    空間の完備性より、この Cauchy 部分列は収束するため、点列コンパクト性が示される。
-                </p>
-                <p className="mt-4">
-                    <strong>(2) ⇒ (1)</strong>：
-                    距離空間において、点列コンパクト性はコンパクト性を導く（Lindelöf の性質と全有界性を用いることで示せる）。
-                    これにより、3つの条件の同値性が完結する。
-                    <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
-                </p>
+
+            <p>
+                全有界性を使うと、距離空間のコンパクト性を特徴づけられます。具体的に確かめます。
+            </p>
+            <ContentBox type="example" title="Example 9.5-3 (閉区間のコンパクト性)">
+                <p>閉区間 <InlineMath math="[0, 1]" /> は、有限個の閉区間（あるいは長さ <InlineMath math="\varepsilon" /> の開球）で覆えるので全有界であり、完備である（実数の完備性）。したがって、Theorem 9.5-1 より <InlineMath math="[0, 1]" /> はコンパクトである。これは Theorem 7.4-1 の別証明を与える。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">全有界性の重要性</h2>
 
+
+            <p>
+                コンパクト性の特徴づけで、「有界」ではなく「全有界」が必要な理由を整理します。
+            </p>
             <ContentBox type="remark" title="なぜ「有界」では足りないのか">
                 <p>
                     無限次元空間を扱う関数解析学において、有界性はしばしば無力です。
@@ -109,6 +98,7 @@ export default function CompactnessInMetricSpaces() {
                     <li><strong>全有界</strong>：どんなに小さい球を使っても、有限個で空間全体を覆い尽くせる性質。</li>
                     <li><strong>同値条件</strong>：距離空間でのコンパクト性は「完備」かつ「全有界」と完璧に一致する。</li>
                     <li><strong>解析学への恩恵</strong>：複雑な開被覆の議論を、点列の収束や有限網の議論に置き換えて考えることができる。</li>
+                    <li>距離空間がコンパクトであることは、完備かつ全有界であることと同値である。</li>
                 </ul>
             </ContentBox>
         </section>

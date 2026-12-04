@@ -8,29 +8,30 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="12" number={1}>
-                    <p>
-                        フビニの定理（Theorem 12.2-1）に従い、長方形領域 <InlineMath math="D = [a, b] \times [c, d]" /> 上での連続関数 <InlineMath math="f(x,y)" /> の二重積分 <InlineMath math="\iint_D f(x, y) \, dx \, dy" /> を、累次積分として2通りの積分順序で表せ。
-                    </p>
+                    <p>長方形領域上の連続関数に関するフビニの定理を述べよ。また、<InlineMath math="\iint_{[0,1] \times [0,2]} xy^2\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\int_a^b \left( \int_c^d f(x, y) \, dy \right) dx = \int_c^d \left( \int_a^b f(x, y) \, dx \right) dy" />
+                        <p><InlineMath math="f" /> が <InlineMath math="D = [a, b] \times [c, d]" /> 上で連続ならば、二重積分はどちらの順序の累次積分とも等しい（Theorem 12.2-1）。</p>
+                        <BlockMath math="\iint_D f\,dx\,dy = \int_a^b\left(\int_c^d f\,dy\right)dx = \int_c^d\left(\int_a^b f\,dx\right)dy" />
+                        <p className="mt-2">被積分関数が <InlineMath math="x" /> の関数と <InlineMath math="y" /> の関数の積なので</p>
+                        <BlockMath math="\int_0^1 x\,dx\int_0^2 y^2\,dy = \frac{1}{2} \cdot \frac{8}{3} = \frac{4}{3}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={2}>
-                    <p>
-                        領域 <InlineMath math="D" /> での二重積分 <InlineMath math="\iint_D f(x, y) \, dx \, dy" /> を極座標 <InlineMath math="(r, \theta)" /> に変換して計算するとき、微小面積要素 <InlineMath math="dx \, dy" /> はヤコビアンを用いてどのように変換されるか記せ（Theorem 12.3-1）。
-                    </p>
+                    <p>二重積分の極座標変換の公式と、ガウス積分の値を述べよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="dx \, dy = r \, dr \, d\theta" />
+                        <p><InlineMath math="D" /> が極座標で <InlineMath math="E = \{\alpha \leq \theta \leq \beta,\ r_1(\theta) \leq r \leq r_2(\theta)\}" /> と表されるとき</p>
+                        <BlockMath math="\iint_D f(x, y)\,dx\,dy = \int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta" />
+                        <p className="mt-2">である（Theorem 12.3-1）。ガウス積分は <InlineMath math="\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}" /> である（Theorem 12.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={3}>
-                    <p>
-                        三重積分を球座標 <InlineMath math="(r, \phi, \theta)" /> （<InlineMath math="x = r\sin\phi\cos\theta" />, <InlineMath math="y = r\sin\phi\sin\theta" />, <InlineMath math="z = r\cos\phi" />）に変換するとき、微小体積要素 <InlineMath math="dx \, dy \, dz" /> はヤコビアンを用いてどのように変換されるか記せ（Proposition 12.4-1）。
-                    </p>
+                    <p>ガンマ関数とベータ関数の定義、および両者の関係を述べよ。また、<InlineMath math="\Gamma(1)" />、<InlineMath math="\Gamma(2)" />、<InlineMath math="B(1, 1)" /> を求めて関係式を確かめよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="dx \, dy \, dz = r^2 \sin \phi \, dr \, d\phi \, d\theta" />
+                        <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" />、<InlineMath math="p, q > 0" /> について <InlineMath math="B(p, q) = \int_0^1 t^{p-1}(1 - t)^{q-1}\,dt" /> である（Definition 12.5-3）。<InlineMath math="B(p, q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p + q)}" /> が成り立つ（Theorem 12.5-1）。</p>
+                        <p className="mt-2"><InlineMath math="\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="\Gamma(2) = \int_0^\infty te^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="B(1, 1) = \int_0^1 dt = 1" /> である。<InlineMath math="\frac{\Gamma(1)\Gamma(1)}{\Gamma(2)} = 1 = B(1, 1)" /> となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -39,109 +40,38 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="12" number={4}>
-                    <p>
-                        次の累次積分を計算せよ。
-                    </p>
-                    <BlockMath math="\int_0^1 \left( \int_0^2 (2x + 3y) \, dy \right) dx" />
+                    <p>積分の順序を交換して、<InlineMath math="\int_0^1\left(\int_{\sqrt{y}}^1 \sqrt{1 + x^3}\,dx\right)dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず内側の <InlineMath math="y" /> についての積分を計算する（このとき <InlineMath math="x" /> は定数として扱う）。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \int_0^2 (2x + 3y) \, dy &= \left[ 2xy + \frac{3}{2}y^2 \right]_0^2 \\
-                            &= \left( 2x(2) + \frac{3}{2}(2)^2 \right) - (0 + 0) \\
-                            &= 4x + 6
-                            \end{aligned}
-                        " />
-                        <p>
-                            次に、この結果を外側の <InlineMath math="x" /> について積分する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \int_0^1 (4x + 6) \, dx &= \left[ 2x^2 + 6x \right]_0^1 \\
-                            &= (2(1)^2 + 6(1)) - 0 \\
-                            &= 8
-                            \end{aligned}
-                        " />
-                        <p>
-                            よって、積分の値は <InlineMath math="8" /> である。
-                        </p>
+                        <p>積分領域は <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="\sqrt{y} \leq x \leq 1" /> であり、これは <InlineMath math="0 \leq x \leq 1" />、<InlineMath math="0 \leq y \leq x^2" /> と同じである（Proposition 12.2-1）。よって</p>
+                        <BlockMath math="\int_0^1\left(\int_0^{x^2} \sqrt{1 + x^3}\,dy\right)dx = \int_0^1 x^2\sqrt{1 + x^3}\,dx = \Bigl[\frac{2}{9}(1 + x^3)^{3/2}\Bigr]_0^1 = \frac{2}{9}(2\sqrt{2} - 1)" />
+                        <p className="mt-2">である。内側の積分を <InlineMath math="x" /> で行う元の順序では計算できない（§12.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={5}>
-                    <p>
-                        次の累次積分の積分順序を交換して、<InlineMath math="y" /> についての積分を外側に（最後に）行う形に書き直せ。
-                    </p>
-                    <BlockMath math="\int_0^1 \left( \int_x^1 f(x,y) \, dy \right) dx" />
+                    <p><InlineMath math="D = \{(x, y) \mid 1 \leq x^2 + y^2 \leq 4\}" /> とする。<InlineMath math="\iint_D \frac{1}{x^2 + y^2}\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            与えられた積分範囲は <InlineMath math="0 \le x \le 1" /> かつ <InlineMath math="x \le y \le 1" /> である。<br />
-                            これを <InlineMath math="xy" /> 平面上に図示すると、頂点が <InlineMath math="(0,0), (1,1), (0,1)" /> である三角形の領域（縦線領域）となる。
-                        </p>
-                        <p>
-                            この領域を <InlineMath math="y" /> の範囲を先に固定する横線領域として見直す。<br />
-                            <InlineMath math="y" /> の取りうる範囲は <InlineMath math="0 \le y \le 1" /> である。<br />
-                            <InlineMath math="y" /> を一つ固定したとき、<InlineMath math="x" /> は左側の直線 <InlineMath math="x = 0" /> から右側の直線 <InlineMath math="x = y" /> まで動く。<br />
-                            したがって、新しい積分範囲は <InlineMath math="0 \le y \le 1, \, 0 \le x \le y" /> となる。
-                        </p>
-                        <p>
-                            これを累次積分で表すと次のようになる。
-                        </p>
-                        <BlockMath math="\int_0^1 \left( \int_0^y f(x,y) \, dx \right) dy" />
+                        <p><InlineMath math="D" /> は極座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="1 \leq r \leq 2" /> に対応する。Theorem 12.3-1 より</p>
+                        <BlockMath math="\int_0^{2\pi}\int_1^2 \frac{1}{r^2}\,r\,dr\,d\theta = 2\pi\bigl[\ln r\bigr]_1^2 = 2\pi\ln 2" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={6}>
-                    <p>
-                        二重積分 <InlineMath math="\iint_D (x^2 + y^2) \, dx \, dy" /> を計算せよ。<br />
-                        ただし、積分領域は原点中心、半径 <InlineMath math="R" /> の円板 <InlineMath math="D = \{ (x, y) \mid x^2 + y^2 \le R^2 \}" /> とする。（極座標に変換して計算すること）
-                    </p>
+                    <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた立体の体積を、円柱座標を用いて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            極座標 <InlineMath math="x = r\cos\theta, y = r\sin\theta" /> に変換する。<br />
-                            領域 <InlineMath math="D" /> は極座標では <InlineMath math="0 \le r \le R, \, 0 \le \theta \le 2\pi" /> という長方形領域 <InlineMath math="E" /> になる。<br />
-                            被積分関数は <InlineMath math="x^2 + y^2 = r^2" /> となり、面積要素は <InlineMath math="dx \, dy = r \, dr \, d\theta" /> となる。
-                        </p>
-                        <p>
-                            積分を書き換えて計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \iint_D (x^2 + y^2) \, dx \, dy &= \iint_E (r^2) \, r \, dr \, d\theta \\
-                            &= \int_0^{2\pi} \int_0^R r^3 \, dr \, d\theta \\
-                            &= \left( \int_0^{2\pi} d\theta \right) \left( \int_0^R r^3 \, dr \right) \\
-                            &= \big[ \theta \big]_0^{2\pi} \left[ \frac{r^4}{4} \right]_0^R \\
-                            &= 2\pi \cdot \frac{R^4}{4} = \frac{\pi R^4}{2}
-                            \end{aligned}
-                        " />
+                        <p>立体は円柱座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="0 \leq r \leq 2" />、<InlineMath math="r^2 \leq z \leq 4" /> と表される。<InlineMath math="dx\,dy\,dz = r\,dr\,d\theta\,dz" />（Proposition 12.4-1）より</p>
+                        <BlockMath math="V = \int_0^{2\pi}\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi\Bigl[2r^2 - \frac{r^4}{4}\Bigr]_0^2 = 2\pi(8 - 4) = 8\pi" />
+                        <p className="mt-2">である（Example 12.4-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={7}>
-                    <p>
-                        三重積分 <InlineMath math="\iiint_V z \, dx \, dy \, dz" /> を計算せよ。<br />
-                        ただし、積分領域 <InlineMath math="V" /> は円柱領域 <InlineMath math="\{ (x, y, z) \mid x^2 + y^2 \le 1, \, 0 \le z \le 2 \}" /> とする。（円柱座標を用いて計算すること）
-                    </p>
+                    <p>広義重積分 <InlineMath math="\iint_{\mathbb{R}^2} \frac{1}{(1 + x^2 + y^2)^2}\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            円柱座標 <InlineMath math="x = r\cos\theta, y = r\sin\theta, z = z" /> に変換する。<br />
-                            領域 <InlineMath math="V" /> は <InlineMath math="0 \le r \le 1, \, 0 \le \theta \le 2\pi, \, 0 \le z \le 2" /> と表される。<br />
-                            体積要素は <InlineMath math="dx \, dy \, dz = r \, dr \, d\theta \, dz" /> である。
-                        </p>
-                        <p>
-                            積分を書き換えて計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \iiint_V z \, dx \, dy \, dz &= \int_0^2 \int_0^{2\pi} \int_0^1 z \cdot r \, dr \, d\theta \, dz \\
-                            &= \left( \int_0^2 z \, dz \right) \left( \int_0^{2\pi} d\theta \right) \left( \int_0^1 r \, dr \right) \\
-                            &= \left[ \frac{z^2}{2} \right]_0^2 \big[ \theta \big]_0^{2\pi} \left[ \frac{r^2}{2} \right]_0^1 \\
-                            &= \left( \frac{4}{2} \right) (2\pi) \left( \frac{1}{2} \right) \\
-                            &= 2 \cdot 2\pi \cdot \frac{1}{2} = 2\pi
-                            \end{aligned}
-                        " />
+                        <p>原点中心、半径 <InlineMath math="R" /> の円板 <InlineMath math="D_R" /> 上の積分を極座標で計算すると</p>
+                        <BlockMath math="\int_0^{2\pi}\int_0^R \frac{r}{(1 + r^2)^2}\,dr\,d\theta = 2\pi\Bigl[-\frac{1}{2(1 + r^2)}\Bigr]_0^R = \pi\left(1 - \frac{1}{1 + R^2}\right)" />
+                        <p className="mt-2">である。被積分関数は正なので、<InlineMath math="R \to \infty" /> の極限が広義重積分の値であり（Definition 12.5-1、Example 12.5-1）、値は <InlineMath math="\pi" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -150,119 +80,37 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="12" number={8}>
-                    <p>
-                        次の累次積分はそのままの順序では初等関数で計算できない。<br />
-                        積分順序を交換することで、この積分の値を求めよ。
-                    </p>
-                    <BlockMath math="\int_0^1 \left( \int_y^1 e^{x^2} \, dx \right) dy" />
+                    <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> が成り立つことを示せ。さらに、<InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="\Gamma(n + 1) = n!" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            積分領域は <InlineMath math="0 \le y \le 1" /> かつ <InlineMath math="y \le x \le 1" /> である。<br />
-                            これは <InlineMath math="xy" /> 平面において、頂点が <InlineMath math="(0,0), (1,1), (1,0)" /> の三角形領域である。<br />
-                            この領域を <InlineMath math="x" /> が先の順序（縦線領域）に書き換えると、<InlineMath math="0 \le x \le 1" /> かつ <InlineMath math="0 \le y \le x" /> となる。
-                        </p>
-                        <p>
-                            積分順序を交換して計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \int_0^1 \left( \int_0^x e^{x^2} \, dy \right) dx &= \int_0^1 \left[ y e^{x^2} \right]_{y=0}^{y=x} dx \\
-                            &= \int_0^1 x e^{x^2} \, dx
-                            \end{aligned}
-                        " />
-                        <p>
-                            ここで <InlineMath math="u = x^2" /> と置換積分を行うと、<InlineMath math="du = 2x \, dx \implies x \, dx = \frac{1}{2} du" />。<br />
-                            積分範囲は <InlineMath math="x=0 \to 1" /> のとき <InlineMath math="u=0 \to 1" /> である。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \int_0^1 x e^{x^2} \, dx &= \int_0^1 \frac{1}{2} e^u \, du \\
-                            &= \frac{1}{2} \big[ e^u \big]_0^1 \\
-                            &= \frac{1}{2}(e - 1)
-                            \end{aligned}
-                        " />
-                        <p>
-                            したがって、求める値は <InlineMath math="\frac{1}{2}(e - 1)" /> である。
-                        </p>
+                        <p><InlineMath math="0 < \varepsilon < R" /> として部分積分を行うと</p>
+                        <BlockMath math="\int_\varepsilon^R t^se^{-t}\,dt = \bigl[-t^se^{-t}\bigr]_\varepsilon^R + s\int_\varepsilon^R t^{s-1}e^{-t}\,dt" />
+                        <p className="mt-2">である。<InlineMath math="s > 0" /> より <InlineMath math="\varepsilon^se^{-\varepsilon} \to 0" />（<InlineMath math="\varepsilon \to 0+" />）であり、<InlineMath math="R^se^{-R} \to 0" />（<InlineMath math="R \to \infty" />）である。後者は、指数関数が任意のべきより速く増大することによる（Proposition 2.4-1 の繰り返し）。極限をとると <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> を得る（Definition 12.5-3）。</p>
+                        <p className="mt-2"><InlineMath math="\Gamma(1) = 1" />（問題 12.3）なので、帰納法により <InlineMath math="\Gamma(n + 1) = n\Gamma(n) = n \cdot (n - 1)! = n!" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={9}>
-                    <p>
-                        半径 <InlineMath math="R" /> の球の第1八分空間（<InlineMath math="x \ge 0, y \ge 0, z \ge 0" />）にある部分の体積 <InlineMath math="V" /> を、球座標変換を用いて求めよ。（結果が球全体の体積の <InlineMath math="1/8" /> になることを確かめよ。）
-                    </p>
+                    <p>ベータ関数の値 <InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right)" /> を置換積分で計算し、ベータ関数とガンマ関数の関係を用いて <InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            球の第1八分空間の領域 <InlineMath math="D" /> は、直交座標では <InlineMath math="x^2+y^2+z^2 \le R^2, x \ge 0, y \ge 0, z \ge 0" /> である。<br />
-                            これを球座標 <InlineMath math="(r, \phi, \theta)" /> で表すと、
-                        </p>
-                        <ul className="list-disc pl-5">
-                            <li><InlineMath math="0 \le r \le R" /></li>
-                            <li><InlineMath math="z \ge 0" /> より、天頂角は <InlineMath math="0 \le \phi \le \pi/2" /></li>
-                            <li><InlineMath math="x \ge 0, y \ge 0" /> より、偏角は <InlineMath math="0 \le \theta \le \pi/2" /></li>
-                        </ul>
-                        <p>
-                            体積要素は <InlineMath math="dx \, dy \, dz = r^2\sin\phi \, dr \, d\phi \, d\theta" /> である。<br />
-                            積分を計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            V &= \int_0^{\pi/2} \int_0^{\pi/2} \int_0^R r^2\sin\phi \, dr \, d\phi \, d\theta \\
-                            &= \left( \int_0^{\pi/2} d\theta \right) \left( \int_0^{\pi/2} \sin\phi \, d\phi \right) \left( \int_0^R r^2 \, dr \right) \\
-                            &= \big[ \theta \big]_0^{\pi/2} \big[ -\cos\phi \big]_0^{\pi/2} \left[ \frac{r^3}{3} \right]_0^R \\
-                            &= \left( \frac{\pi}{2} \right) (0 - (-1)) \left( \frac{R^3}{3} \right) \\
-                            &= \frac{\pi}{2} \cdot 1 \cdot \frac{R^3}{3} = \frac{\pi R^3}{6}
-                            \end{aligned}
-                        " />
-                        <p>
-                            球全体の体積 <InlineMath math="\frac{4\pi R^3}{3}" /> の <InlineMath math="1/8" /> 倍は <InlineMath math="\frac{\pi R^3}{6}" /> であり、計算結果と一致する。
-                        </p>
+                        <p><InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^1 \frac{dt}{\sqrt{t(1 - t)}}" /> において <InlineMath math="t = \sin^2\theta" />（<InlineMath math="0 < \theta < \frac{\pi}{2}" />）とおくと、<InlineMath math="dt = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{t(1 - t)} = \sin\theta\cos\theta" /> なので</p>
+                        <BlockMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^{\pi/2} 2\,d\theta = \pi" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">Theorem 12.5-1 と <InlineMath math="\Gamma(1) = 1" /> より、<InlineMath math="\Gamma\left(\frac{1}{2}\right)^2 = \Gamma(1)B\left(\frac{1}{2}, \frac{1}{2}\right) = \pi" /> である。<InlineMath math="\Gamma\left(\frac{1}{2}\right)" /> は正の関数の積分なので正であり、<InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> である。これはガウス積分（Theorem 12.3-2）と <InlineMath math="t = x^2" /> の置換から得られる値と一致する（Example 12.5-6）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={10}>
-                    <p>
-                        第1象限の非有界領域 <InlineMath math="D = \{ (x, y) \mid x \ge 0, y \ge 0 \}" /> における次の広義重積分を計算せよ。
-                    </p>
-                    <BlockMath math="\iint_D \frac{1}{(1+x^2+y^2)^2} \, dx \, dy" />
-                    <p>
-                        （ヒント：近似列として原点中心、半径 <InlineMath math="R" /> の四分円領域 <InlineMath math="D_R = \{ (x, y) \mid x \ge 0, y \ge 0, x^2+y^2 \le R^2 \}" /> での積分を極座標で計算し、最後に <InlineMath math="\lim_{R \to \infty}" /> をとること。）
-                    </p>
+                    <p><InlineMath math="\alpha > 0" /> とし、<InlineMath math="D = \{(x, y) \mid 0 < x^2 + y^2 \leq 1\}" /> とする。広義重積分 <InlineMath math="\iint_D \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}}" /> は、<InlineMath math="\alpha < 2" /> のとき収束し、<InlineMath math="\alpha \geq 2" /> のとき発散することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            近似列 <InlineMath math="D_R" /> における積分 <InlineMath math="I_R" /> を極座標で計算する。<br />
-                            領域は <InlineMath math="0 \le r \le R, \, 0 \le \theta \le \pi/2" /> となる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            I_R &= \iint_{D_R} \frac{1}{(1+r^2)^2} r \, dr \, d\theta \\
-                            &= \left( \int_0^{\pi/2} d\theta \right) \left( \int_0^R \frac{r}{(1+r^2)^2} \, dr \right)
-                            \end{aligned}
-                        " />
-                        <p>
-                            後半の積分は、<InlineMath math="u = 1+r^2" /> と置換すると <InlineMath math="du = 2r \, dr" />（<InlineMath math="r \, dr = \frac{1}{2} du" />）より、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \int_0^R \frac{r}{(1+r^2)^2} \, dr &= \int_1^{1+R^2} \frac{1}{2u^2} \, du \\
-                            &= \left[ -\frac{1}{2u} \right]_1^{1+R^2} \\
-                            &= -\frac{1}{2(1+R^2)} - \left(-\frac{1}{2}\right) \\
-                            &= \frac{1}{2} \left( 1 - \frac{1}{1+R^2} \right)
-                            \end{aligned}
-                        " />
-                        <p>
-                            これに <InlineMath math="\theta" /> の積分値 <InlineMath math="\frac{\pi}{2}" /> を掛ける。
-                        </p>
-                        <BlockMath math="I_R = \frac{\pi}{2} \cdot \frac{1}{2} \left( 1 - \frac{1}{1+R^2} \right) = \frac{\pi}{4} \left( 1 - \frac{1}{1+R^2} \right)" />
-                        <p>
-                            最後に <InlineMath math="R \to \infty" /> の極限をとる。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            \iint_D \frac{1}{(1+x^2+y^2)^2} \, dx \, dy &= \lim_{R \to \infty} \frac{\pi}{4} \left( 1 - \frac{1}{1+R^2} \right) \\
-                            &= \frac{\pi}{4} \cdot 1 = \frac{\pi}{4}
-                            \end{aligned}
-                        " />
+                        <p>被積分関数は原点で無限大に発散するので、<InlineMath math="D_\varepsilon = \{\varepsilon^2 \leq x^2 + y^2 \leq 1\}" /> 上の積分の <InlineMath math="\varepsilon \to 0+" /> の極限を考える（Definition 12.5-2）。極座標で</p>
+                        <BlockMath math="\iint_{D_\varepsilon} \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}} = 2\pi\int_\varepsilon^1 r^{1 - \alpha}\,dr" />
+                        <p className="mt-2">である（Theorem 12.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="\alpha < 2" /> のとき：<InlineMath math="2\pi\Bigl[\frac{r^{2 - \alpha}}{2 - \alpha}\Bigr]_\varepsilon^1 = \frac{2\pi}{2 - \alpha}(1 - \varepsilon^{2 - \alpha}) \to \frac{2\pi}{2 - \alpha}" /> なので収束する。</p>
+                        <p className="mt-2"><InlineMath math="\alpha = 2" /> のとき：<InlineMath math="2\pi\int_\varepsilon^1 \frac{dr}{r} = -2\pi\ln\varepsilon \to \infty" /> なので発散する。</p>
+                        <p className="mt-2"><InlineMath math="\alpha > 2" /> のとき：<InlineMath math="\frac{2\pi}{\alpha - 2}(\varepsilon^{2 - \alpha} - 1) \to \infty" /> なので発散する（Example 12.5-2）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -34,6 +34,11 @@ export default function BinaryRelationsDefinition() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.1-1 (有限集合上の関係)">
+                <p><InlineMath math="A = \{1, 2, 3\}" />、<InlineMath math="B = \{a, b\}" /> とし、<InlineMath math="R = \{(1, a), (1, b), (2, a)\} \subset A \times B" /> とする。<InlineMath math="R" /> は <InlineMath math="A" /> から <InlineMath math="B" /> への2項関係であり、<InlineMath math="1 R a" />、<InlineMath math="1 R b" />、<InlineMath math="2 R a" /> が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="1" /> は <InlineMath math="a" /> と <InlineMath math="b" /> の2つと関係をもち、<InlineMath math="3" /> はどの元とも関係をもたない。したがって <InlineMath math="R" /> は写像のグラフではない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 「写像」は各入力に対して出力がちょうど1つでしたが、「関係」は1つの元が複数の元と繋がっていても、あるいは誰とも繋がっていなくても構いません。
             </p>
@@ -70,11 +75,16 @@ export default function BinaryRelationsDefinition() {
                 </ul>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.1-2 (推移律を満たさない関係)">
+                <p><InlineMath math="\mathbb{Z}" /> 上の関係 <InlineMath math="R" /> を、<InlineMath math="a R b \iff |a - b| \le 1" /> で定める。<InlineMath math="|a - a| = 0 \le 1" /> より反射律が成り立ち、<InlineMath math="|a - b| = |b - a|" /> より対称律が成り立つ。</p>
+                <p className="mt-2">しかし、<InlineMath math="0 R 1" /> かつ <InlineMath math="1 R 2" /> であるが <InlineMath math="|0 - 2| = 2 > 1" /> より <InlineMath math="0 R 2" /> は成り立たない。したがって推移律は成り立たない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 私たちがよく知る具体的な関係が、どの性質を持っているか整理してみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 3.1-1 (関係の分類)">
+            <ContentBox type="example" title="Example 3.1-3 (関係の分類)">
                 <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
                     <li>
                         <strong>整数の大小関係 <InlineMath math="\leq" /></strong>：<br />
@@ -90,6 +100,14 @@ export default function BinaryRelationsDefinition() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-4 (空虚に成り立つ性質)">
+                <p><InlineMath math="A = \{1, 2, 3\}" /> 上の関係 <InlineMath math="R = \{(1, 1)\}" /> は、<InlineMath math="1 R 1" /> であるから反対称律をみたす（<InlineMath math="a R b" /> かつ <InlineMath math="b R a" /> となる組は <InlineMath math="a = b = 1" /> のみ）。一方、<InlineMath math="2 R 2" /> が成り立たないので反射律はみたさない。また、空関係 <InlineMath math="R = \emptyset" /> は、仮定を満たす組が存在しないため、対称律・反対称律・推移律をすべて空虚にみたす。</p>
+            </ContentBox>
+
+            <p>
+                関係という枠組みを使うと、前章の写像を関係の特別な場合として捉え直すことができます。次の備考で見ておきましょう。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

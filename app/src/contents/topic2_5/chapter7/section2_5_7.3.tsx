@@ -29,35 +29,22 @@ export default function ContinuousMapsOnCompactSpaces() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    前節（Theorem 7.2-1）より、コンパクト空間の連続像 <InlineMath math="f(X) \subset \mathbb{R}" /> はコンパクトである。
-                    実数直線 <InlineMath math="\mathbb{R}" /> におにおいて、コンパクト集合は有界かつ閉集合である（これは次節で一般の <InlineMath math="\mathbb{R}^n" /> について証明するハイネ・ボレルの定理の内容である）。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="f(X)" /> は有界なので、上限 <InlineMath math="M = \sup f(X)" /> と下限 <InlineMath math="m = \inf f(X)" /> が存在する。
-                    また <InlineMath math="f(X)" /> は閉集合なので、上限と下限はどちらも集合 <InlineMath math="f(X)" /> に属する。
-                    （もし属さないとすると、例えば <InlineMath math="M" /> の任意の近傍が <InlineMath math="f(X)" /> と交わるため <InlineMath math="M" /> は <InlineMath math="f(X)" /> の触点であり、閉集合であることから <InlineMath math="M \in f(X)" /> となるはずである）。
-                </p>
-                <p className="mt-2">
-                    したがって、ある点 <InlineMath math="x_{max}, x_{min} \in X" /> が存在して <InlineMath math="f(x_{max}) = M" /> かつ <InlineMath math="f(x_{min}) = m" /> となる。
-                </p>
+                <p><InlineMath math="f(X) \subset \mathbb{R}" /> は、Theorem 7.2-1 よりコンパクトである。</p>
+                <p className="mt-2"><InlineMath math="f(X)" /> は有界である。<InlineMath math="\{(-n, n)\}_{n \geq 1}" /> は <InlineMath math="f(X)" /> の開被覆であるから、有限部分被覆があり、<InlineMath math="f(X) \subset (-N, N)" /> となる <InlineMath math="N" /> がある。したがって、<InlineMath math="M = \sup f(X)" /> と <InlineMath math="m = \inf f(X)" /> が存在する（<InlineMath math="X" /> は空でない）。</p>
+                <p className="mt-2"><InlineMath math="f(X)" /> は閉集合である。<InlineMath math="\mathbb{R}" /> はハウスドルフ空間であるから、コンパクト集合 <InlineMath math="f(X)" /> は閉集合である（Theorem 7.2-2）。上限 <InlineMath math="M" /> は <InlineMath math="f(X)" /> の触点であるから（<InlineMath math="M" /> の任意の近傍は <InlineMath math="f(X)" /> の点を含む）、<InlineMath math="M \in \overline{f(X)} = f(X)" /> である。同様に <InlineMath math="m \in f(X)" /> である。</p>
+                <p className="mt-2">よって、<InlineMath math="f(x_{\max}) = M" />、<InlineMath math="f(x_{\min}) = m" /> をみたす <InlineMath math="x_{\max}, x_{\min} \in X" /> が存在し、任意の <InlineMath math="x \in X" /> について <InlineMath math="f(x_{\min}) \leq f(x) \leq f(x_{\max})" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+
+            <p>
+                最大値の定理が、コンパクト空間上の連続関数に対して成り立つことを使ってみます。
+            </p>
             <ContentBox type="example" title="Example 7.3-1 (最大値定理の適用)">
-                <p>
-                    関数 <InlineMath math="f(x) = x^3 - x" /> を閉区間 <InlineMath math="[-1, 1]" /> 上で考えます。
-                </p>
-                <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>
-                        定義域 <InlineMath math="[-1, 1]" /> はコンパクトなので、<InlineMath math="f" /> は必ず最大値と最小値を持ちます。
-                    </li>
-                    <li>
-                        一方、開区間 <InlineMath math="(-1, 1)" /> 上では、値域が <InlineMath math="(-2\sqrt{3}/9, 2\sqrt{3}/9)" /> のようになり、境界点を含まないため最大値・最小値を持たない場合があります。このようにコンパクト性は「端点での振る舞い」を保証する強力な道具です。
-                    </li>
-                </ul>
+                <p>関数 <InlineMath math="f(x) = x^3 - x" /> を閉区間 <InlineMath math="[-1, 1]" /> 上で考える。<InlineMath math="[-1, 1]" /> はコンパクトであるから、<InlineMath math="f" /> は最大値と最小値をもつ。実際、<InlineMath math="f'(x) = 3x^2 - 1" /> より、<InlineMath math="f" /> は <InlineMath math="x = -1/\sqrt{3}" /> で最大値 <InlineMath math="2\sqrt{3}/9" />、<InlineMath math="x = 1/\sqrt{3}" /> で最小値 <InlineMath math="-2\sqrt{3}/9" /> をとる（端点では <InlineMath math="f(\pm 1) = 0" /> である）。</p>
+                <p className="mt-2">一方、コンパクトでない <InlineMath math="(0, 1)" /> 上の関数 <InlineMath math="g(x) = x" /> は、値域が <InlineMath math="(0, 1)" /> であり、最大値も最小値ももたない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -98,14 +85,21 @@ export default function ContinuousMapsOnCompactSpaces() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                コンパクト空間からハウスドルフ空間への連続な全単射が同相写像になる定理を、具体例で使います。
+            </p>
+            <ContentBox type="example" title="Example 7.3-2 (コンパクト同相定理の応用)">
+                <p><InlineMath math="f: [0, 1] \to [0, 1]" />、<InlineMath math="f(x) = x^2" /> は連続な全単射であり、<InlineMath math="[0, 1]" /> はコンパクト、ハウスドルフであるから、Theorem 7.3-2 より同相写像である（逆写像は <InlineMath math="\sqrt{x}" />）。</p>
+                <p className="mt-2">また、Example 5.5-1 の <InlineMath math="[0, 1]/\sim" /> から <InlineMath math="S^1" /> への写像 <InlineMath math="\bar{f}([t]) = (\cos 2\pi t, \sin 2\pi t)" /> は連続な全単射である（Theorem 5.4-1）。<InlineMath math="[0, 1]/\sim" /> は <InlineMath math="[0, 1]" /> の連続像としてコンパクトであり（Theorem 7.2-1）、<InlineMath math="S^1" /> はハウスドルフであるから、Theorem 7.3-2 より <InlineMath math="\bar{f}" /> は同相写像である。これは Example 5.5-1 の別証明を与える。</p>
+            </ContentBox>
+
+
+            <p>
+                定理の仮定にハウスドルフ性が必要な理由を整理します。
+            </p>
             <ContentBox type="remark" title="なぜハウスドルフ性が必要か">
-                <p>
-                    値域 <InlineMath math="Y" /> がハウスドルフでない場合、この定理は成り立たないことがあります。
-                    例えば、同じ集合 <InlineMath math="X" /> の上に異なる2つの位相 <InlineMath math="\mathcal{O}_1, \mathcal{O}_2" /> があり、
-                    <InlineMath math="\mathcal{O}_1" /> がコンパクトかつ <InlineMath math="\mathcal{O}_2" /> よりも真に強い（細かい）場合、
-                    恒等写像 <InlineMath math="\text{id}: (X, \mathcal{O}_1) \to (X, \mathcal{O}_2)" /> は連続な全単射ですが、同相ではありません。
-                    ハウスドルフ性は、「コンパクト集合が閉集合である」ことを保証するために不可欠な条件です。
-                </p>
+                <p>値域 <InlineMath math="Y" /> がハウスドルフでない場合、Theorem 7.3-2 は成り立たないことがあります。たとえば、<InlineMath math="X = [0, 1]" /> の通常の位相 <InlineMath math="\mathcal{O}_1" />（コンパクト）と、同じ集合上の密着位相 <InlineMath math="\mathcal{O}_2 = \{\emptyset, X\}" /> について、恒等写像 <InlineMath math="(X, \mathcal{O}_1) \to (X, \mathcal{O}_2)" /> は連続な全単射ですが、<InlineMath math="\mathcal{O}_1 \neq \mathcal{O}_2" /> であるから同相ではありません。密着位相の空間はハウスドルフでなく、コンパクト集合が閉集合になるとは限らないため（Theorem 7.2-2）、証明が成り立たないのです。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -113,7 +107,7 @@ export default function ContinuousMapsOnCompactSpaces() {
             <p>
                 「連続であること」と「一様連続であること」の間には、通常大きな隔たりがあります。
                 しかし、定義域がコンパクトな距離空間であれば、連続性は自動的に一様連続性を引き起こします。
-                この結果は、積分論（リーマン落分の可積分性など）において決定的な役割を果たします。
+                この結果は、積分論（リーマン積分の可積分性など）において決定的な役割を果たします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -124,7 +118,7 @@ export default function ContinuousMapsOnCompactSpaces() {
                 まず、距離空間における一様連続性の定義を思い出しましょう。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.3-3 (一様連続性)">
+            <ContentBox type="definition" title="Definition 7.3-1 (一様連続性)">
                 <p>
                     2つの距離空間 <InlineMath math="(X, d_X), (Y, d_Y)" /> の間の写像 <InlineMath math="f: X \to Y" /> が<strong>一様連続 (Uniformly continuous)</strong> であるとは、
                     任意の <InlineMath math="\varepsilon > 0" /> に対し、<strong><InlineMath math="x" /> に依存しない</strong> <InlineMath math="\delta > 0" /> が存在して、
@@ -137,19 +131,13 @@ export default function ContinuousMapsOnCompactSpaces() {
                 通常の連続性では、点 <InlineMath math="x" /> ごとに適切な <InlineMath math="\delta" /> を選ぶ必要がありますが、一様連続性では「空間全体で通用する単一の <InlineMath math="\delta" />」が取れることを要求しています。
             </p>
 
-            <ContentBox type="example" title="Example 7.3-2 (一様連続な関数の例)">
-                <p>
-                    <InlineMath math="\mathbb{R}" /> 上の関数 <InlineMath math="f(x) = ax + b" /> (一次関数) は一様連続です。
-                </p>
-                <p className="mt-2 text-sm">
-                    実際、任意の <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon / |a|" /> とおけば、
-                    <InlineMath math="|x_1 - x_2| < \delta" /> のとき
-                    <BlockMath math="|f(x_1) - f(x_2)| = |a(x_1 - x_2)| < |a| \delta = \varepsilon" />
-                    となり、この <InlineMath math="\delta" /> は位置 <InlineMath math="x" /> に依存しません。
-                </p>
+            <ContentBox type="example" title="Example 7.3-3 (一様連続な関数の例)">
+                <p><InlineMath math="\mathbb{R}" /> 上の一次関数 <InlineMath math="f(x) = ax + b" />（<InlineMath math="a \neq 0" />）は一様連続である。任意の <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon / |a|" /> とおくと、<InlineMath math="|x_1 - x_2| < \delta" /> のとき、次が成り立つ。</p>
+                <BlockMath math="|f(x_1) - f(x_2)| = |a| |x_1 - x_2| < |a| \delta = \varepsilon" />
+                <p className="mt-2">この <InlineMath math="\delta" /> は位置 <InlineMath math="x" /> に依存しない。<InlineMath math="a = 0" /> のとき、<InlineMath math="f" /> は定数関数で、任意の <InlineMath math="\delta" /> でよい。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.3-3 (連続だが一様連続でない例)">
+            <ContentBox type="example" title="Example 7.3-4 (連続だが一様連続でない例)">
                 <p>
                     <InlineMath math="\mathbb{R}" /> 上の関数 <InlineMath math="f(x) = x^2" /> は連続ですが、一様連続ではありません。
                 </p>
@@ -205,6 +193,18 @@ export default function ContinuousMapsOnCompactSpaces() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                コンパクト区間上の連続関数が一様連続になることを、定理から導きます。
+            </p>
+            <ContentBox type="example" title="Example 7.3-5 (コンパクト区間上の関数の一様連続性)">
+                <p><InlineMath math="f(x) = x^2" /> は <InlineMath math="\mathbb{R}" /> 上では一様連続でないが、コンパクトな閉区間 <InlineMath math="[0, 2]" /> 上では、Theorem 7.3-3 により一様連続である。実際、<InlineMath math="|f(x) - f(y)| = |x + y||x - y| \leq 4|x - y|" /> であるから、<InlineMath math="\delta = \varepsilon / 4" /> とすればよい。</p>
+            </ContentBox>
+
+
+            <p>
+                一様連続性は、積分論でも重要な役割を果たします。
+            </p>
             <ContentBox type="remark" title="積分論への応用">
                 <p>
                     一様連続性は、解析学において「近似」を行う際に極めて重要です。
@@ -221,6 +221,7 @@ export default function ContinuousMapsOnCompactSpaces() {
                     <li>この定理は、図形の同一視（商空間）が元の図形といつ同相になるかを判定する際などに非常に強力な道具となる。</li>
                     <li><strong>一様連続</strong>：<InlineMath math="\delta" /> の選択が場所（点）に依存しない強力な連続性。</li>
                     <li><strong>ハイネ・カントールの定理</strong>：コンパクトな距離空間上の連続関数は、必ず一様連続になる。</li>
+                    <li>コンパクト・ハウスドルフ空間への連続な全単射は、同相写像である。</li>
                 </ul>
             </ContentBox>
         </section>

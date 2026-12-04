@@ -1,4 +1,4 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,9 +6,7 @@ export default function SuccessiveApproximation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前節で紹介したピカール・リンデレーフの定理は、どのようにして「解の存在」を証明するのでしょうか。
-                その核となるのが<strong>ピカールの逐次近似法 (Picard's successive approximation)</strong> です。
-                これは、適当な初期関数から始めて、積分を繰り返すことで真の解に近づけていくアルゴリズム的な手法です。
+                §2.3 では、逐次近似で作った関数列が収束することを、差の評価を積み重ねて示しました。本節では、この関数列をピカール反復列として改めて定義し、具体例で計算してみます。そのうえで、同じ結果を「縮小写像の原理」という一般的な原理から導き直します。この見方は、誤差の見積もりを与えるだけでなく、2-5 位相空間論 や関数解析で学ぶ不動点定理への入り口にもなります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,129 +14,160 @@ export default function SuccessiveApproximation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ピカール反復列</h2>
 
             <p>
-                積分方程式 <InlineMath math="y(x) = y_0 + \int_{x_0}^{x} f(t, y(t)) dt" /> を解くために、次のような関数の列を構成します。
+                Theorem 2.3-2 の証明で使った関数列に名前をつけておきます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-1 (ピカール反復列)">
-                <p>
-                    初期値問題に対して、次の手順で定義される関数の列 <InlineMath math="\{ \phi_n(x) \}" /> を<strong>ピカール反復列</strong>と呼ぶ：
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
-                    <li>初期関数： <BlockMath math="\phi_0(x) = y_0" /></li>
-                    <li>再帰的定義： <BlockMath math="\phi_{n+1}(x) = y_0 + \int_{x_0}^{x} f(t, \phi_n(t)) \, dt" /></li>
-                </ul>
-            </ContentBox>
+                <p>初期値問題 <InlineMath math="y' = f(x, y)" />、<InlineMath math="y(x_0) = y_0" /> に対し、関数列</p>
+                <BlockMath math="\phi_0(x) = y_0, \quad \phi_{k+1}(x) = y_0 + \int_{x_0}^{x} f(t, \phi_k(t))\,dt \quad (k = 0, 1, 2, \ldots)" />
+                <p className="mt-2">を<b>ピカール反復列（Picard iteration）</b>または<b>逐次近似列（successive approximations）</b>という。</p>
 
-            <p className="mt-4">
-                この反復を繰り返すことで、関数の列が「真の解」へと吸い寄せられるように収束していきます。
-            </p>
+            </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-1 (指数関数の導出)">
-                <p>
-                    <strong>初期値問題：</strong> <InlineMath math="y' = y, y(0) = 1" /> に逐次近似法を適用する。
-                </p>
-                <div className="mt-4 space-y-4">
-                    <p>
-                        <strong>ステップ 1：反復列の計算</strong>
-                        <ul className="list-disc list-inside ml-4 mt-2">
-                            <li><InlineMath math="\phi_0(x) = 1" /></li>
-                            <li><InlineMath math="\phi_1(x) = 1 + \int_0^x 1 \, dt = 1 + x" /></li>
-                            <li><InlineMath math="\phi_2(x) = 1 + \int_0^x (1 + t) \, dt = 1 + x + \frac{x^2}{2}" /></li>
-                            <li><InlineMath math="\phi_3(x) = 1 + \int_0^x (1 + t + \frac{t^2}{2}) \, dt = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}" /></li>
-                        </ul>
-                    </p>
-                    <p>
-                        <strong>ステップ 2：一般項と極限</strong>
-                        <br />
-                        数学的帰納法により、 <BlockMath math="\phi_n(x) = \sum_{k=0}^n \frac{x^k}{k!}" /> となることがわかる。
-                        これは指数関数 <InlineMath math="e^x" /> のテイラー展開（マクローリン展開）の第 <InlineMath math="n" /> 部分和であり、
-                        <BlockMath math="\lim_{n \to \infty} \phi_n(x) = e^x" />
-                        となる。これは我々が知っている微分方程式の解と一致する。
-                    </p>
-                </div>
+                <p><InlineMath math="y' = y" />、<InlineMath math="y(0) = 1" /> のピカール反復列を計算する。<InlineMath math="\phi_0 = 1" /> であり</p>
+                <BlockMath math="\phi_1(x) = 1 + \int_0^x 1\,dt = 1 + x, \quad \phi_2(x) = 1 + \int_0^x (1 + t)\,dt = 1 + x + \frac{x^2}{2}" />
+                <p className="mt-2">となる。帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^j/j!" /> であることが確かめられる。実際、これを積分方程式の右辺に代入すると</p>
+                <BlockMath math="1 + \int_0^x \sum_{j=0}^{k}\frac{t^j}{j!}\,dt = 1 + \sum_{j=0}^{k}\frac{x^{j+1}}{(j+1)!} = \sum_{j=0}^{k+1}\frac{x^j}{j!}" />
+                <p className="mt-2">となる。<InlineMath math="\phi_k" /> は <InlineMath math="e^x" /> のテイラー多項式であり、<InlineMath math="k \to \infty" /> で真の解 <InlineMath math="e^x" /> に収束する。</p>
+
             </ContentBox>
+
+            <ContentBox type="example" title="Example 2.4-2 (ガウス型関数の導出)">
+                <p><InlineMath math="y' = 2xy" />、<InlineMath math="y(0) = 1" /> のピカール反復列は</p>
+                <BlockMath math="\phi_1(x) = 1 + \int_0^x 2t\,dt = 1 + x^2, \quad \phi_2(x) = 1 + \int_0^x 2t(1 + t^2)\,dt = 1 + x^2 + \frac{x^4}{2}" />
+                <p className="mt-2">となり、帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^{2j}/j!" /> である。実際 <InlineMath math="\int_0^x 2t \cdot t^{2j}/j!\,dt = x^{2j+2}/(j+1)!" /> である。これは <InlineMath math="e^{x^2}" /> のテイラー展開の部分和であり、Example 2.3-1 の解 <InlineMath math="e^{x^2}" /> に収束する。</p>
+
+            </ContentBox>
+
+            <p>
+                どちらの例でも、反復列は真の解のテイラー多項式になりました。一般の <InlineMath math="f" /> では反復列をこれほどきれいに計算できませんが、収束することは常に保証されます。その理由を、関数を「点」とみなす見方で説明し直します。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">縮小写像の原理による収束証明</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">縮小写像の原理</h2>
 
             <p>
-                「反復すれば必ず収束する」という事実は、現代数学における非常に強力な道具である<strong>縮小写像の原理</strong>によって裏付けられています。
+                ピカール反復列は、関数 <InlineMath math="\phi" /> を関数 <InlineMath math="T\phi(x) = y_0 + \int_{x_0}^x f(t, \phi(t))\,dt" /> に写す写像 <InlineMath math="T" /> を繰り返し適用したものです。初期値問題の解は <InlineMath math="T\phi = \phi" /> をみたす関数、つまり <InlineMath math="T" /> の不動点です。そこで、関数どうしの「距離」を定めて、<InlineMath math="T" /> が距離を縮める写像であることを利用します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 2.4-2 (一様ノルムと縮小写像)">
+                <p><InlineMath math="I" /> を有界閉区間とし、<InlineMath math="I" /> 上の実数値連続関数全体を <InlineMath math="C(I)" /> と書く。<InlineMath math="\phi \in C(I)" /> に対し</p>
+                <BlockMath math="\|\phi\|_\infty = \max_{x \in I}|\phi(x)|" />
+                <p className="mt-2">を<b>一様ノルム（uniform norm、sup ノルム）</b>という。<InlineMath math="X \subset C(I)" /> とし、写像 <InlineMath math="T : X \to X" /> について、定数 <InlineMath math="0 \leq k < 1" /> が存在して</p>
+                <BlockMath math="\|T\phi - T\psi\|_\infty \leq k\|\phi - \psi\|_\infty \quad (\phi, \psi \in X)" />
+                <p className="mt-2">が成り立つとき、<InlineMath math="T" /> を<b>縮小写像（contraction）</b>といい、<InlineMath math="k" /> を縮小率という。また、<InlineMath math="X" /> の関数列が一様ノルムで <InlineMath math="\phi \in C(I)" /> に収束するとき常に <InlineMath math="\phi \in X" /> となるならば、<InlineMath math="X" /> は<b>閉部分集合</b>であるという。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.4-3 (縮小写像の例)">
+                <p><InlineMath math="I = [0, 1]" />、<InlineMath math="X = C(I)" /> とし、<InlineMath math="T\phi(x) = 1 + \frac{1}{2}\int_0^x \phi(t)\,dt" /> と定める。<InlineMath math="\phi, \psi \in C(I)" /> に対し、<InlineMath math="x \in [0, 1]" /> で</p>
+                <BlockMath math="|T\phi(x) - T\psi(x)| \leq \frac{1}{2}\int_0^x |\phi(t) - \psi(t)|\,dt \leq \frac{1}{2}x\|\phi - \psi\|_\infty \leq \frac{1}{2}\|\phi - \psi\|_\infty" />
+                <p className="mt-2">であるから、<InlineMath math="T" /> は縮小率 <InlineMath math="k = 1/2" /> の縮小写像である。<InlineMath math="T\phi = \phi" /> は <InlineMath math="\phi' = \phi/2" />、<InlineMath math="\phi(0) = 1" /> と同値なので（Lemma 2.3-1）、不動点は <InlineMath math="\phi = e^{x/2}" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                不動点を反復列の極限として得るには、反復列が「収束先をもつ」ことが必要です。実数の完備性に対応する性質が、<InlineMath math="C(I)" /> でも成り立つことを示します。
+            </p>
+
+            <ContentBox type="lemma" title={<span>Lemma 2.4-1 (<InlineMath math="C(I)" /> の完備性)</span>}>
+                <p><InlineMath math="\{\phi_n\}" /> を <InlineMath math="C(I)" /> の関数列とし、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在して、<InlineMath math="m, n \geq N" /> ならば <InlineMath math="\|\phi_m - \phi_n\|_\infty < \varepsilon" /> が成り立つとする（一様ノルムに関するコーシー列）。このとき、ある <InlineMath math="\phi \in C(I)" /> が存在して <InlineMath math="\|\phi_n - \phi\|_\infty \to 0" /> となる。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>各 <InlineMath math="x \in I" /> について <InlineMath math="|\phi_m(x) - \phi_n(x)| \leq \|\phi_m - \phi_n\|_\infty" /> であるから、<InlineMath math="\{\phi_n(x)\}" /> は実数のコーシー列であり、実数の完備性により極限 <InlineMath math="\phi(x)" /> をもつ。</p>
+                <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対し上の <InlineMath math="N" /> をとる。<InlineMath math="m, n \geq N" /> ならばすべての <InlineMath math="x" /> で <InlineMath math="|\phi_n(x) - \phi_m(x)| < \varepsilon" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|\phi_n(x) - \phi(x)| \leq \varepsilon" /> となる。よって <InlineMath math="n \geq N" /> で <InlineMath math="\sup_x|\phi_n(x) - \phi(x)| \leq \varepsilon" /> であり、<InlineMath math="\phi_n" /> は <InlineMath math="\phi" /> に一様収束する。</p>
+                <p className="mt-2"><InlineMath math="\phi" /> の連続性を示す。<InlineMath math="x \in I" /> と <InlineMath math="\varepsilon > 0" /> をとり、<InlineMath math="n" /> を <InlineMath math="\sup|\phi_n - \phi| \leq \varepsilon/3" /> となるように固定する。<InlineMath math="\phi_n" /> は連続なので、<InlineMath math="|z - x| < \delta" /> ならば <InlineMath math="|\phi_n(z) - \phi_n(x)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
+                <BlockMath math="|\phi(z) - \phi(x)| \leq |\phi(z) - \phi_n(z)| + |\phi_n(z) - \phi_n(x)| + |\phi_n(x) - \phi(x)| < \varepsilon" />
+                <p className="mt-2">である。よって <InlineMath math="\phi \in C(I)" /> であり、<InlineMath math="\|\phi_n - \phi\|_\infty \to 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この完備性を使うと、縮小写像の反復列は必ず収束し、その極限が唯一の不動点になります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.4-1 (縮小写像の原理)">
-                <p>
-                    完備距離空間 <InlineMath math="X" /> 上の写像 <InlineMath math="T: X \to X" /> が、ある定数 <InlineMath math="0 \leq k < 1" /> に対して
-                    <BlockMath math="d(T(x), T(y)) \leq k \cdot d(x, y)" />
-                    を満たす（縮小写像である）ならば、 <InlineMath math="T" /> は <InlineMath math="X" /> 内にただ一つの不動点
-                    （ <InlineMath math="T(x) = x" /> を満たす点）を持つ。
-                </p>
+                <p><InlineMath math="X" /> を <InlineMath math="C(I)" /> の空でない閉部分集合とし、<InlineMath math="T : X \to X" /> を縮小率 <InlineMath math="k" /> の縮小写像とする。このとき、<InlineMath math="T\phi^* = \phi^*" /> をみたす <InlineMath math="\phi^* \in X" /> がただ一つ存在する。さらに、任意の <InlineMath math="\phi_0 \in X" /> から <InlineMath math="\phi_{n+1} = T\phi_n" /> で定めた列は <InlineMath math="\phi^*" /> に一様収束し、次の誤差評価が成り立つ。</p>
+                <BlockMath math="\|\phi_n - \phi^*\|_\infty \leq \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty" />
+                <p className="mt-2">この定理を<b>バナッハの不動点定理（Banach fixed-point theorem）</b>ともいう。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>1. 一意性：</strong>
-                    <InlineMath math="x, y" /> がともに不動点であるとすると、
-                    <BlockMath math="d(x, y) = d(T(x), T(y)) \leq k \cdot d(x, y)" />
-                    <InlineMath math="k < 1" /> より、 <InlineMath math="(1-k)d(x, y) \leq 0" /> となるが、距離の非負性より <InlineMath math="d(x, y) = 0" /> 、すなわち <InlineMath math="x = y" /> である。
-                </p>
-                <p className="mt-4">
-                    <strong>2. 存在：</strong>
-                    任意の点 <InlineMath math="x_0" /> から反復列 <InlineMath math="x_{n+1} = T(x_n)" /> を作ると、
-                    <BlockMath math="d(x_{n+1}, x_n) \leq k d(x_n, x_{n-1}) \leq \dots \leq k^n d(x_1, x_0)" />
-                    である。三角不等式より <InlineMath math="m > n" /> に対して
-                    <BlockMath math="d(x_m, x_n) \leq \sum_{j=n}^{m-1} d(x_{j+1}, x_j) \leq \frac{k^n}{1-k} d(x_1, x_0)" />
-                    となり、これは <InlineMath math="n \to \infty" /> で 0 に収束する。よって <InlineMath math="\{x_n\}" /> はコーシー列であり、完備性よりある点 <InlineMath math="x" /> に収束する。
-                    連続性から <InlineMath math="T(x) = \lim T(x_n) = \lim x_{n+1} = x" /> となり、 <InlineMath math="x" /> は不動点である。
-                </p>
+                <p>縮小性を繰り返し使うと <InlineMath math="\|\phi_{j+1} - \phi_j\|_\infty \leq k^j\|\phi_1 - \phi_0\|_\infty" /> である。<InlineMath math="m > n" /> のとき、三角不等式と等比数列の和により</p>
+                <BlockMath math="\|\phi_m - \phi_n\|_\infty \leq \sum_{j=n}^{m-1}\|\phi_{j+1} - \phi_j\|_\infty \leq \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty" />
+                <p className="mt-2">となる。<InlineMath math="k^n \to 0" /> なので <InlineMath math="\{\phi_n\}" /> はコーシー列であり、Lemma 2.4-1 よりある <InlineMath math="\phi^* \in C(I)" /> に一様収束する。<InlineMath math="X" /> は閉部分集合なので <InlineMath math="\phi^* \in X" /> である。</p>
+                <p className="mt-2"><InlineMath math="\|T\phi_n - T\phi^*\|_\infty \leq k\|\phi_n - \phi^*\|_\infty \to 0" /> であるから <InlineMath math="\phi_{n+1} = T\phi_n" /> は <InlineMath math="T\phi^*" /> にも一様収束する。極限は一つなので <InlineMath math="T\phi^* = \phi^*" /> である。上の不等式で <InlineMath math="m \to \infty" /> とすると誤差評価を得る。</p>
+                <p className="mt-2">一意性を示す。<InlineMath math="\psi^*" /> も不動点ならば <InlineMath math="\|\phi^* - \psi^*\|_\infty = \|T\phi^* - T\psi^*\|_\infty \leq k\|\phi^* - \psi^*\|_\infty" /> であり、<InlineMath math="k < 1" /> より <InlineMath math="\|\phi^* - \psi^*\|_\infty = 0" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 2.4-2 (主定理の証明の要旨)">
-                <p>
-                    ピカール・リンデレーフの定理は、適切な関数空間（完備距離空間）上の積分作用素 <InlineMath math="T" /> に対して、縮小写像の原理を適用することで証明される。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    初期値問題の積分方程式を <InlineMath math="y = T[y]" /> と表す。
-                    領域 <InlineMath math="D" /> 上で <InlineMath math="|f| \leq M" /> 、リプシッツ定数を <InlineMath math="L" /> とする。
-                    <InlineMath math="h < \min(a, b/M, 1/L)" /> となる小さな区間 <InlineMath math="I = [x_0-h, x_0+h]" /> を考えると、
-                    <InlineMath math="T" /> は連続関数の成すバナッハ空間 <InlineMath math="C(I)" /> の閉部分集合を自身に写し、
-                    <BlockMath math="\begin{aligned} |T[y_1](x) - T[y_2](x)| &\leq \int_{x_0}^x |f(t, y_1(t)) - f(t, y_2(t))| dt \\ &\leq L \int_{x_0}^x |y_1(t) - y_2(t)| dt \\ &\leq L h \|y_1 - y_2\| \end{aligned}" />
-                    となる。 <InlineMath math="kh = Lh < 1" /> となるように <InlineMath math="h" /> を選ぶことで縮小写像の原理が適用でき、
-                    不動点（＝微分方程式の唯一の解）の存在が示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="mt-4">
-                ピカール・リンデレーフの定理の証明の本質は、積分作用素
-                <BlockMath math="T[\phi](x) = y_0 + \int_{x_0}^{x} f(t, \phi(t)) \, dt" />
-                が「十分近い範囲」において縮小写像になることを示すことにあります。
-                この不動点こそが、私たちが求めていた微分方程式の唯一の解なのです。
+            <p>
+                縮小写像の原理は、存在と一意性と近似の方法を一度に与えてくれる強力な定理です。これを初期値問題に当てはめましょう。
             </p>
 
-            <ContentBox type="remark" title="リプシッツ条件の役割（再考）">
-                <p>
-                    作用素 <InlineMath math="T" /> が縮小性を獲得するためには、 <InlineMath math="f" /> の中身が大きく変動しすぎないことが必要です。
-                    ここで §2.2 で学んだ<strong>リプシッツ条件</strong>が牙を剥きます。
-                    リプシッツ定数 <InlineMath math="L" /> を用いて、関数の差が積分のたびに縮まっていくことを保証するのが証明の核心です。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">縮小写像による存在と一意性の証明</h2>
+
+            <p>
+                ピカール作用素が縮小写像になるように区間を選べば、Theorem 2.4-1 からただちに解の存在と一意性が従います。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 2.4-2 (縮小写像による存在と一意性)">
+                <p>Theorem 2.3-2 の仮定のもとで、<InlineMath math="h_1 > 0" /> を <InlineMath math="h_1 \leq \min(a, b/M)" /> かつ <InlineMath math="Lh_1 < 1" /> をみたすようにとり、<InlineMath math="I_1 = [x_0 - h_1, x_0 + h_1]" /> とする。</p>
+                <BlockMath math="X = \{\phi \in C(I_1) : |\phi(x) - y_0| \leq b \ (x \in I_1)\}" />
+                <p className="mt-2">とし、<InlineMath math="\phi \in X" /> に対し <InlineMath math="T\phi(x) = y_0 + \int_{x_0}^{x} f(t, \phi(t))\,dt" /> と定める。このとき、<InlineMath math="T" /> は <InlineMath math="X" /> 上の縮小率 <InlineMath math="Lh_1" /> の縮小写像であり、初期値問題の <InlineMath math="I_1" /> 上の解はただ一つ存在して <InlineMath math="T" /> の不動点に一致する。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="X" /> は定数関数 <InlineMath math="y_0" /> を含むので空でない。<InlineMath math="X" /> の関数列が <InlineMath math="\phi" /> に一様収束すれば各点でも収束するので、<InlineMath math="|\phi(x) - y_0| \leq b" /> が保たれ、<InlineMath math="X" /> は閉部分集合である。</p>
+                <p className="mt-2"><InlineMath math="\phi \in X" /> ならば <InlineMath math="(t, \phi(t)) \in R" /> であり、<InlineMath math="T\phi" /> は連続で</p>
+                <BlockMath math="|T\phi(x) - y_0| \leq M|x - x_0| \leq Mh_1 \leq b" />
+                <p className="mt-2">となるので、<InlineMath math="T\phi \in X" /> である。また <InlineMath math="\phi, \psi \in X" /> に対し、リプシッツ条件より</p>
+                <BlockMath math="|T\phi(x) - T\psi(x)| \leq \left|\int_{x_0}^{x} L|\phi(t) - \psi(t)|\,dt\right| \leq Lh_1\|\phi - \psi\|_\infty" />
+                <p className="mt-2">となるので、<InlineMath math="T" /> は縮小率 <InlineMath math="Lh_1 < 1" /> の縮小写像である。Theorem 2.4-1 より <InlineMath math="T" /> はただ一つの不動点 <InlineMath math="\phi^*" /> をもつ。</p>
+                <p className="mt-2"><InlineMath math="f" /> は <InlineMath math="R" /> 上で定義されているので、<InlineMath math="I_1" /> 上の解は <InlineMath math="X" /> に属する。Lemma 2.3-1 より、<InlineMath math="\phi \in X" /> が解であることと <InlineMath math="T\phi = \phi" /> であることは同値である。したがって解はただ一つ存在し、<InlineMath math="\phi^*" /> に一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                縮小写像の原理の利点は、誤差評価が明示的に得られることです。具体的な数値で確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-4 (誤差評価の計算)">
+                <p><InlineMath math="y' = y" />、<InlineMath math="y(0) = 1" /> を <InlineMath math="a = 1/2" />、<InlineMath math="b = 1" /> の長方形 <InlineMath math="R = [-1/2, 1/2] \times [0, 2]" /> で考える。<InlineMath math="M = 2" />、<InlineMath math="L = 1" /> であり、<InlineMath math="h_1 = 1/2" /> とすると <InlineMath math="h_1 \leq \min(1/2, 1/2)" />、<InlineMath math="Lh_1 = 1/2 < 1" /> である。<InlineMath math="\phi_0 = 1" />、<InlineMath math="\phi_1 = 1 + x" /> より <InlineMath math="\|\phi_1 - \phi_0\|_\infty = 1/2" /> であり、Theorem 2.4-1 の誤差評価は</p>
+                <BlockMath math="\|\phi_n - e^x\|_\infty \leq \frac{(1/2)^n}{1 - 1/2} \cdot \frac{1}{2} = 2^{-n}" />
+                <p className="mt-2">となる。たとえば <InlineMath math="n = 3" /> では評価は <InlineMath math="1/8 = 0.125" /> である。実際の誤差は <InlineMath math="x = 1/2" /> で <InlineMath math="e^{1/2} - (1 + 0.5 + 0.125 + 0.0208\ldots) \approx 0.0029" /> なので、評価は正しいが控えめである。</p>
+
+            </ContentBox>
+
+            <p>
+                Theorem 2.4-2 では <InlineMath math="Lh_1 < 1" /> という追加の条件のために、区間が Theorem 2.3-2 より狭くなることがあります。この制限は本質的なものではありません。
+            </p>
+
+            <ContentBox type="remark" title="区間の制限と一般化">
+                <p>一様ノルムの代わりに重み付きのノルム <InlineMath math="\max_{x \in I}e^{-2L|x - x_0|}|\phi(x)|" /> を使うと、<InlineMath math="T" /> は区間 <InlineMath math="[x_0 - h, x_0 + h]" /> 全体で縮小率 <InlineMath math="1/2" /> の縮小写像になり、条件 <InlineMath math="Lh_1 < 1" /> を外せます（ビエレツキのノルム）。また縮小写像の原理は、<InlineMath math="C(I)" /> に限らず一般の完備距離空間で成り立ちます。その形は 2-5 位相空間論 で扱い、関数解析では偏微分方程式や積分方程式の解の存在を示す基本的な道具として使われます。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>ピカール反復</strong>： 関数を積分し続けることで解へと近づける具体的なアルゴリズム。</li>
-                    <li><strong>極限としての解</strong>： 指数関数の多項式近似のように、反復の極限が真の解を構成する。</li>
-                    <li><strong>縮小写像の原理</strong>： 定理の証明を支える背骨。積分作用素の「不動点」が解に相当する。</li>
-                    <li><strong>論理の繋がり</strong>： 連続性・リプシッツ性という「材料」から、縮小写像という「道具」を経て、存在と一意性という「結果」が導かれる。</li>
+                    <li>ピカール反復列 <InlineMath math="\phi_{k+1} = y_0 + \int_{x_0}^x f(t, \phi_k)\,dt" /> は、<InlineMath math="y' = y" /> では <InlineMath math="e^x" /> のテイラー多項式になる。</li>
+                    <li>一様ノルムに関して <InlineMath math="C(I)" /> は完備である（Lemma 2.4-1）。</li>
+                    <li>閉部分集合上の縮小写像はただ一つの不動点をもち、反復列の誤差は <InlineMath math="k^n\|\phi_1 - \phi_0\|_\infty/(1 - k)" /> 以下である（Theorem 2.4-1）。</li>
+                    <li><InlineMath math="Lh_1 < 1" /> となる区間ではピカール作用素が縮小写像になり、解の存在と一意性が従う（Theorem 2.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

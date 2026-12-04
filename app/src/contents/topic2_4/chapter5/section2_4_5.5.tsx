@@ -27,6 +27,16 @@ export default function BernsteinTheorem() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="C_0 = A \setminus g(B)" />、<InlineMath math="C_{n+1} = g(f(C_n))" /> とおき、<InlineMath math="C = \bigcup_{n \ge 0} C_n" /> とする。写像 <InlineMath math="h \colon A \to B" /> を、<InlineMath math="x \in C" /> のとき <InlineMath math="h(x) = f(x)" />、<InlineMath math="x \notin C" /> のとき <InlineMath math="h(x) = g^{-1}(x)" /> で定める。<InlineMath math="x \notin C" /> ならば <InlineMath math="x \notin C_0" /> より <InlineMath math="x \in g(B)" /> であり、<InlineMath math="g" /> が単射であるから <InlineMath math="g^{-1}(x)" /> がただ1つ定まる。</p>
+                <p className="mt-2">単射性：<InlineMath math="h(x) = h(y)" /> とする。<InlineMath math="x, y \in C" /> のとき <InlineMath math="f(x) = f(y)" /> より <InlineMath math="x = y" /> である。<InlineMath math="x, y \notin C" /> のとき <InlineMath math="g^{-1}(x) = g^{-1}(y)" /> より <InlineMath math="x = y" /> である。<InlineMath math="x \in C" />、<InlineMath math="y \notin C" /> とすると、<InlineMath math="f(x) = g^{-1}(y)" /> より <InlineMath math="y = g(f(x))" /> である。<InlineMath math="x \in C_n" /> であれば <InlineMath math="y \in C_{n+1} \subset C" /> となり、<InlineMath math="y \notin C" /> に反する。</p>
+                <p className="mt-2">全射性：<InlineMath math="b \in B" /> とする。<InlineMath math="g(b) \notin C" /> ならば、<InlineMath math="h(g(b)) = g^{-1}(g(b)) = b" /> である。<InlineMath math="g(b) \in C" /> ならば、<InlineMath math="g(b) \in C_n" /> となる <InlineMath math="n" /> がある。<InlineMath math="g(b) \in g(B)" /> より <InlineMath math="g(b) \notin C_0" /> であるから <InlineMath math="n \ge 1" /> であり、<InlineMath math="g(b) \in g(f(C_{n-1}))" /> である。よって <InlineMath math="x \in C_{n-1}" /> で <InlineMath math="g(b) = g(f(x))" /> となるものがあり、<InlineMath math="g" /> の単射性により <InlineMath math="b = f(x)" /> である。<InlineMath math="x \in C" /> であるから <InlineMath math="h(x) = f(x) = b" /> である。</p>
+                <p className="mt-2">したがって <InlineMath math="h" /> は全単射であり、<InlineMath math="A \sim B" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p className="mt-4">
                 この定理がなぜ強力かというと、<strong>「全単射（ぴったりの対応）」を直接作らなくても、2つの「単射（埋め込み）」を見つけるだけで「同じ大きさ」だと言い切れる</strong>からです。
             </p>
@@ -57,23 +67,14 @@ export default function BernsteinTheorem() {
                 </p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">証明のアイデア</h2>
+            <ContentBox type="example" title="Example 5.5-2 (実数全体と開区間の対等性)">
+                <p>包含写像 <InlineMath math="(0, 1) \hookrightarrow \mathbb{R}" /> は単射であり、<InlineMath math="x \mapsto 1/2 + \arctan(x)/\pi" /> は <InlineMath math="\mathbb{R}" /> から <InlineMath math="(0, 1)" /> への単射である（<InlineMath math="\arctan x \in (-\pi/2, \pi/2)" /> であるから値は <InlineMath math="(0, 1)" /> に入り、<InlineMath math="\arctan" /> は単射である）。ベルンシュタインの定理により <InlineMath math="\mathbb{R} \sim (0, 1)" /> である。</p>
+            </ContentBox>
 
             <p>
-                この定理の証明は非常に独創的です。2つの写像 <InlineMath math="f, g" /> を往復させることで、集合 <InlineMath math="A" /> を「いつか元に辿れるグループ」や「永遠に往復し続けるグループ」に切り分け、それぞれで適切な写像を選びます。
+                ベルンシュタインの定理によって、濃度の大小に反対称性が成り立つことが分かりました。では、任意の2つの集合の濃度は、必ず比べられるのでしょうか。次の備考でこの問いに触れます。
             </p>
 
-            <ContentBox type="proof" title="Proof (概要)">
-                <p>
-                    <InlineMath math="A" /> の各元 <InlineMath math="a" /> に対して、写像の履歴を <InlineMath math="\dots \to B \xrightarrow{g} A \xrightarrow{f} B \xrightarrow{g} A" /> と遡る。<br />
-                    1. 遡りが <InlineMath math="A" /> の元で止まるもの。<br />
-                    2. 遡りが <InlineMath math="B" /> の元で止まるもの。<br />
-                    3. 永遠に遡れる、または循環するもの。<br />
-                    これらのグループごとに <InlineMath math="f" /> または <InlineMath math="g^{-1}" /> を適切に繋ぎ合わせることで、<InlineMath math="A" /> から <InlineMath math="B" /> への全単射を構成できる。
-                </p>
-            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

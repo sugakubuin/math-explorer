@@ -138,21 +138,44 @@ export default function Neighborhoods() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title="Example 2.4-1 (実数直線上の近傍)">
-                <p>
-                    <InlineMath math="\mathbb{R}" /> の点 <InlineMath math="0" /> において、
-                    <InlineMath math="[-1, 1]" /> は <InlineMath math="0" /> の近傍です（開区間 <InlineMath math="(-1, 1)" /> を含んでいるため）。
-                    一方で、<InlineMath math="[0, 1]" /> は <InlineMath math="0" /> の近傍ではありません。
-                    なぜなら、<InlineMath math="0" /> を含むどんな開区間 <InlineMath math="(-\varepsilon, \varepsilon)" /> も <InlineMath math="[0, 1]" /> には含まれないからです。
-                </p>
+            <ContentBox type="example" title="Example 2.4-2 (実数直線上の近傍)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相で、点 <InlineMath math="0" /> の近傍を調べる。<InlineMath math="[-1, 1]" /> は、開区間 <InlineMath math="(-1, 1)" /> を含み、<InlineMath math="0 \in (-1, 1) \subset [-1, 1]" /> であるから <InlineMath math="0" /> の近傍である。</p>
+                <p className="mt-2">一方 <InlineMath math="[0, 1]" /> は <InlineMath math="0" /> の近傍でない。<InlineMath math="0" /> を含む開区間 <InlineMath math="(-\varepsilon, \varepsilon)" /> は、負の数 <InlineMath math="-\varepsilon/2" /> を含むので <InlineMath math="[0, 1]" /> に含まれず、<InlineMath math="0 \in U \subset [0, 1]" /> をみたす開集合 <InlineMath math="U" /> は存在しないからである。</p>
             </ContentBox>
 
+
+            <p>
+                近傍系がもつ性質を公理として取り出すと、逆に位相を復元できます。
+            </p>
+            <ContentBox type="theorem" title="Theorem 2.4-2 (近傍系の公理から位相を復元する)">
+                <p>集合 <InlineMath math="X" /> の各点 <InlineMath math="x" /> に、空でない部分集合の族 <InlineMath math="\mathcal{V}(x)" /> が与えられ、Theorem 2.4-1 の 4 つの性質をみたすとする。このとき、<InlineMath math="U \subset X" /> が開集合であることを「すべての <InlineMath math="x \in U" /> について <InlineMath math="U \in \mathcal{V}(x)" />」で定めると、<InlineMath math="X" /> 上の位相が定まり、この位相における <InlineMath math="x" /> の近傍系はもとの <InlineMath math="\mathcal{V}(x)" /> に一致する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>開集合の族を <InlineMath math="\mathcal{O}" /> とする。</p>
+                <p className="mt-2">(位相の公理) <InlineMath math="\emptyset" /> は条件が空虚に成り立つので <InlineMath math="\mathcal{O}" /> に属する。<InlineMath math="\mathcal{V}(x)" /> は空でなく、その元 <InlineMath math="V" /> は性質 2 により <InlineMath math="X \supset V" /> を含むので <InlineMath math="X \in \mathcal{V}(x)" /> であり、<InlineMath math="X \in \mathcal{O}" /> である。<InlineMath math="U_1, U_2 \in \mathcal{O}" /> で <InlineMath math="x \in U_1 \cap U_2" /> とすると、性質 3 により <InlineMath math="U_1 \cap U_2 \in \mathcal{V}(x)" /> であるから、<InlineMath math="U_1 \cap U_2 \in \mathcal{O}" /> であり、帰納法により有限交叉について閉じている。<InlineMath math="U_\alpha \in \mathcal{O}" /> で <InlineMath math="x \in \bigcup U_\alpha" /> とすると、<InlineMath math="x \in U_\alpha" /> をみたす <InlineMath math="\alpha" /> があり、<InlineMath math="U_\alpha \in \mathcal{V}(x)" /> と性質 2 により <InlineMath math="\bigcup U_\alpha \in \mathcal{V}(x)" /> となる。よって任意の和集合について閉じている。</p>
+                <p className="mt-2">(近傍系の一致) この位相での <InlineMath math="x" /> の近傍を <InlineMath math="V" /> とすると、<InlineMath math="x \in U \subset V" /> をみたす <InlineMath math="U \in \mathcal{O}" /> がある。<InlineMath math="U \in \mathcal{V}(x)" /> であるから、性質 2 により <InlineMath math="V \in \mathcal{V}(x)" /> である。逆に <InlineMath math="V \in \mathcal{V}(x)" /> とし、<InlineMath math="U = \{ y \in X \mid V \in \mathcal{V}(y) \}" /> とおく。<InlineMath math="x \in U" /> であり、性質 1 により <InlineMath math="U \subset V" /> である。<InlineMath math="U" /> が開集合であることを示す。<InlineMath math="y \in U" /> とすると <InlineMath math="V \in \mathcal{V}(y)" /> であり、性質 4 により、すべての <InlineMath math="z \in W" /> について <InlineMath math="V \in \mathcal{V}(z)" /> となる <InlineMath math="W \in \mathcal{V}(y)" /> がある。これは <InlineMath math="W \subset U" /> を意味するので、性質 2 により <InlineMath math="U \in \mathcal{V}(y)" /> である。したがって <InlineMath math="U \in \mathcal{O}" /> であり、<InlineMath math="V" /> は <InlineMath math="x" /> の近傍である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                近傍系の公理を使って、具体的に位相を作ってみましょう。
+            </p>
+            <ContentBox type="example" title="Example 2.4-3 (近傍系の指定から位相を作る)">
+                <p><InlineMath math="X = \{a, b\}" /> とし、<InlineMath math="\mathcal{V}(a) = \{\{a\}, \{a, b\}\}" />、<InlineMath math="\mathcal{V}(b) = \{\{a, b\}\}" /> と定める。Theorem 2.4-1 の 4 つの性質が成り立つことは、各元が自身の点を含むこと、上位集合について閉じていること、交叉について閉じていることから確かめられる。</p>
+                <p className="mt-2">開集合の族は、<InlineMath math="\{a\}" /> は <InlineMath math="a" /> について <InlineMath math="\{a\} \in \mathcal{V}(a)" /> であるから開集合、<InlineMath math="\{b\}" /> は <InlineMath math="\{b\} \notin \mathcal{V}(b)" /> であるから開集合でない。したがって <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, X\}" /> であり、これはシェルピンスキー位相である。</p>
+            </ContentBox>
+
+
+            <p>
+                近傍系から位相が作れることの意味を、整理します。
+            </p>
             <ContentBox type="remark" title="近傍系から位相を作る">
-                <p>
-                    もし各点に対して上の性質 1〜4 を満たす集合族 <InlineMath math="\mathcal{V}(x)" /> が与えられたなら、
-                    Proposition 2.4-1 の性質を満たす集合を「開集合」と定義することで、<InlineMath math="X" /> 上に位相を導入することができます。
-                    これは「開集合」から「近傍」を定義するのと逆のプロセスであり、幾何学的な直感を位相の定義に持ち込む際に有用な視点です。
-                </p>
+                <p>各点に対して近傍系の公理 4 つ（Theorem 2.4-1）をみたす集合族 <InlineMath math="\mathcal{V}(x)" /> を与えれば、Theorem 2.4-2 のように、それを近傍系とする位相がただ1つ定まります。これは「開集合から近傍を定義する」のと逆向きの構成であり、幾何学的な「近さ」の直感を位相の定義に持ち込む際に有用です。</p>
+                <p className="mt-2">近傍系による位相の定義は、フィルターの理論や一様空間の理論へ自然に拡張されます。</p>
             </ContentBox>
 
             {/* まとめ */}

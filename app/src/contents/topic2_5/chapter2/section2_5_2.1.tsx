@@ -72,6 +72,16 @@ export default function ClosedSets() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                有限個の場合には閉集合の和は閉集合になりますが、無限個では成り立ちません。その例を示します。
+            </p>
+            <ContentBox type="example" title="Example 2.1-1 (無限個の和集合が閉集合でない例)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相で、閉区間 <InlineMath math="F_n = [1/n, 1]" /> <InlineMath math="(n = 1, 2, \dots)" /> はすべて閉集合である。有限個の和集合は <InlineMath math="[1/N, 1]" /> となり閉集合であるが、無限個の和集合は次のようになる。</p>
+                <BlockMath math="\bigcup_{n=1}^\infty [1/n, 1] = (0, 1]" />
+                <p className="mt-2">これは閉集合でない。補集合 <InlineMath math="(-\infty, 0] \cup (1, \infty)" /> は、<InlineMath math="0" /> を含む開区間を含まないので開集合でないからである。したがって、閉集合の無限個の和集合は閉集合とは限らない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 開集合のときとは逆に、共通部分については無限個でも閉じていますが、和集合については有限個までしか保証されていない点に注意が必要です。
             </p>
@@ -84,7 +94,7 @@ export default function ClosedSets() {
                 具体的な空間において、どのような集合が閉集合となるかを見てみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-1 (実数直線上の閉集合)">
+            <ContentBox type="example" title="Example 2.1-2 (実数直線上の閉集合)">
                 <p>
                     実数直線 <InlineMath math="\mathbb{R}" /> の通常の位相において：
                 </p>
@@ -97,6 +107,10 @@ export default function ClosedSets() {
                 </ul>
             </ContentBox>
 
+
+            <p>
+                通常の距離をもつ空間では、閉集合が点列を用いて特徴づけられます。
+            </p>
             <ContentBox type="remark" title="距離空間における閉集合">
                 <p>
                     Chapter 9 で詳しく学びますが、距離空間において集合 <InlineMath math="F" /> が閉集合であることは、

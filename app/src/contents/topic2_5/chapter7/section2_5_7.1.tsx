@@ -54,30 +54,23 @@ export default function CompactnessDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.1-2 (コンパクト空間・コンパクト集合)">
-                <p>
-                    位相空間 <InlineMath math="X" /> が<strong>コンパクト (Compact)</strong> であるとは、
-                    <InlineMath math="X" /> の<strong>任意の</strong>開被覆が、少なくとも一つの<strong>有限部分被覆</strong>を持つことをいう。
-                </p>
-                <p className="mt-2">
-                    また、部分集合 <InlineMath math="K \subset X" /> がコンパクトであるとは、相対位相において <InlineMath math="K" /> がコンパクト空間であることをいう。
-                    これは、「<InlineMath math="K" /> の任意の開被覆（<InlineMath math="X" /> の開集合によるもの）が <InlineMath math="K" /> の有限部分被覆を持つ」ことと同値である。
-                </p>
+                <p>位相空間 <InlineMath math="X" /> が <b>コンパクト（compact）</b> であるとは、<InlineMath math="X" /> の任意の開被覆が有限部分被覆をもつことをいう。また、部分集合 <InlineMath math="K \subset X" /> がコンパクトであるとは、相対位相に関して <InlineMath math="K" /> がコンパクト空間であることをいう。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-2 (コンパクトな集合の例)">
-                <p>
-                    後ほど詳しく学びますが、典型的なコンパクト集合の例は以下の通りです：
-                </p>
-                <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>実数直線の閉区間 <InlineMath math="[a, b]" /> （有界閉区間）</li>
-                    <li>有限個の点からなる集合</li>
-                    <li>ユークリッド空間内の閉球や球面</li>
+                <p><InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{R}^n" /> の次の集合はコンパクトである。</p>
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                    <li>有限個の点からなる集合（Proposition 7.1-1）</li>
+                    <li>有界閉区間 <InlineMath math="[a, b]" />（Theorem 7.4-1）</li>
+                    <li>ユークリッド空間内の閉球や球面（Theorem 7.4-1）</li>
                 </ul>
-                <p className="mt-2">
-                    これらの集合は、どのように細かい開集合で覆おうとしても、必ず有限個のセットで全体を覆い尽くせることが証明されています。
-                </p>
+                <p className="mt-2">これらの集合は、どのように細かい開集合で覆っても、必ず有限個の開集合で全体を覆い尽くせる。証明は §7.4 で行う。</p>
             </ContentBox>
 
+
+            <p>
+                コンパクト性の定義が、直感的に何を表しているかを整理します。
+            </p>
             <ContentBox type="remark" title="コンパクト性の直感的な意味">
                 <p>
                     コンパクト性は、一見すると非常に抽象的で分かりにくい定義ですが、直感的には<strong>「広がりすぎず、有限に近い性質を持っている」</strong>ことを意味します。
@@ -118,7 +111,11 @@ export default function CompactnessDefinition() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.1-1 (コンパクトでない集合の例)">
+
+            <p>
+                コンパクトでない集合の例も、見てみましょう。
+            </p>
+            <ContentBox type="example" title="Example 7.1-3 (コンパクトでない集合の例)">
                 <p>
                     実数直線 <InlineMath math="\mathbb{R}" />（通常の位相）において、開区間 <InlineMath math="I = (0, 1)" /> はコンパクトではありません。
                 </p>
@@ -132,6 +129,57 @@ export default function CompactnessDefinition() {
                 </p>
             </ContentBox>
 
+            <p>
+                部分集合のコンパクト性は、相対位相の開集合ではなく、もとの空間の開集合による被覆で調べることができます。また、コンパクト性は閉集合族の有限交叉性とも言い換えられます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 7.1-2 (部分集合のコンパクト性の言い換え)">
+                <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="K" /> について、次は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="K" /> はコンパクトである（相対位相に関して）。</p>
+                <p className="mt-2">(2) <InlineMath math="K" /> の任意の開被覆（<InlineMath math="X" /> の開集合の族 <InlineMath math="\{U_\lambda\}" /> で <InlineMath math="K \subset \bigcup U_\lambda" /> となるもの）は、有限部分被覆をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="\{U_\lambda\}" /> を <InlineMath math="K" /> の開被覆とする。<InlineMath math="\{U_\lambda \cap K\}" /> は <InlineMath math="K" /> の相対位相による開被覆であるから、(1) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="K = \bigcup_i (U_{\lambda_i} \cap K)" /> となる。よって <InlineMath math="K \subset U_{\lambda_1} \cup \dots \cup U_{\lambda_n}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="\{V_\lambda\}" /> を <InlineMath math="K" /> の相対位相による開被覆とする。各 <InlineMath math="\lambda" /> について <InlineMath math="V_\lambda = U_\lambda \cap K" /> をみたす <InlineMath math="X" /> の開集合 <InlineMath math="U_\lambda" /> をとると、<InlineMath math="K \subset \bigcup U_\lambda" /> である。(2) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="K \subset \bigcup_i U_{\lambda_i}" /> となり、<InlineMath math="K = \bigcup_i V_{\lambda_i}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                収束する点列は、極限と合わせると必ずコンパクトな集合をなします。
+            </p>
+            <ContentBox type="example" title="Example 7.1-4 (収束列とその極限のなす集合)">
+                <p><InlineMath math="K = \{0\} \cup \{ 1/n \mid n = 1, 2, \dots \} \subset \mathbb{R}" /> はコンパクトである。<InlineMath math="K" /> の開被覆 <InlineMath math="\{U_\lambda\}" /> をとると、<InlineMath math="0" /> を含む <InlineMath math="U_{\lambda_0}" /> があり、これは <InlineMath math="0" /> を含む開区間を含むので、ある <InlineMath math="N" /> について <InlineMath math="n \geq N" /> のすべての <InlineMath math="1/n" /> を含む。残りの有限個の点 <InlineMath math="1, 1/2, \dots, 1/(N-1)" /> を覆う有限個の <InlineMath math="U_\lambda" /> を加えれば、有限部分被覆が得られる。</p>
+            </ContentBox>
+
+
+            <p>
+                コンパクト性を、閉集合の族の性質として言い換えられます。
+            </p>
+            <ContentBox type="proposition" title="Proposition 7.1-3 (有限交叉性による特徴づけ)">
+                <p>位相空間 <InlineMath math="X" /> がコンパクトであることは、次の条件と同値である。<InlineMath math="X" /> の閉集合の族 <InlineMath math="\{F_\lambda\}_{\lambda \in \Lambda}" /> が有限交叉性（任意の有限個の元の共通部分が空でない）をもつならば、<InlineMath math="\bigcap_\lambda F_\lambda \neq \emptyset" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>閉集合の族 <InlineMath math="\{F_\lambda\}" /> と、その補集合の族 <InlineMath math="\{U_\lambda = X \setminus F_\lambda\}" /> を対応させる。<InlineMath math="\{F_\lambda\}" /> が有限交叉性をもたないことは、有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="F_{\lambda_1} \cap \dots \cap F_{\lambda_n} = \emptyset" />、すなわち <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} = X" /> となることである。また <InlineMath math="\bigcap_\lambda F_\lambda = \emptyset" /> は <InlineMath math="\bigcup_\lambda U_\lambda = X" /> と同値である。</p>
+                <p className="mt-2"><InlineMath math="X" /> がコンパクトで、<InlineMath math="\{F_\lambda\}" /> が有限交叉性をもつとして、<InlineMath math="\bigcap F_\lambda = \emptyset" /> と仮定する。すると <InlineMath math="\{U_\lambda\}" /> は開被覆であるから、有限部分被覆 <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} = X" /> があり、<InlineMath math="F_{\lambda_1} \cap \dots \cap F_{\lambda_n} = \emptyset" /> となって有限交叉性に反する。よって <InlineMath math="\bigcap F_\lambda \neq \emptyset" /> である。</p>
+                <p className="mt-2">逆に条件が成り立つとする。<InlineMath math="\{U_\lambda\}" /> を <InlineMath math="X" /> の開被覆とし、有限部分被覆をもたないと仮定する。すると、有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> について <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} \neq X" /> であるから、閉集合の族 <InlineMath math="\{F_\lambda = X \setminus U_\lambda\}" /> は有限交叉性をもつ。条件より <InlineMath math="\bigcap F_\lambda \neq \emptyset" /> であるが、これは <InlineMath math="\{U_\lambda\}" /> が被覆であること（<InlineMath math="\bigcap F_\lambda = \emptyset" />）に反する。よって <InlineMath math="X" /> はコンパクトである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                この言い換えを使って、コンパクトでないことを確認します。
+            </p>
+            <ContentBox type="example" title="Example 7.1-5 (有限交叉性によるコンパクトでないことの確認)">
+                <p><InlineMath math="X = (0, 1]" />（<InlineMath math="\mathbb{R}" /> の部分空間）において、<InlineMath math="F_n = (0, 1/n]" /> は <InlineMath math="X" /> の閉集合（<InlineMath math="X \cap [0, 1/n]" />）であり、有限交叉性をもつ（<InlineMath math="F_{n_1} \cap \dots \cap F_{n_k} = F_{\max n_i} \neq \emptyset" />）。しかし <InlineMath math="\bigcap_n F_n = \emptyset" /> であるから、Proposition 7.1-3 より <InlineMath math="X" /> はコンパクトでない。</p>
+            </ContentBox>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -139,6 +187,8 @@ export default function CompactnessDefinition() {
                     <li><strong>コンパクト</strong>：任意の開被覆が必ず有限部分被覆を持つ。</li>
                     <li>有限集合は常にコンパクトである。</li>
                     <li>開区間 <InlineMath math="(0, 1)" /> など、境界を含まない（あるいは無限に広がる）集合は一般にコンパクトではない。</li>
+                    <li>部分集合 <InlineMath math="K" /> のコンパクト性は、もとの空間の開集合による被覆を調べても判定できる。</li>
+                    <li>空間がコンパクトであることは、閉集合の族が有限交叉性をもてば共通部分が空でないことと同値である。</li>
                 </ul>
             </ContentBox>
         </section>

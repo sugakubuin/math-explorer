@@ -8,36 +8,31 @@ export default function Exercises2_2_Chapter5() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>
-                        関数 <InlineMath math="x = x(t)" />, <InlineMath math="y = y(t)" /> が微分可能であり、2変数関数 <InlineMath math="z = f(x, y)" /> が全微分可能であるとする。<br />
-                        このとき、合成関数 <InlineMath math="z(t) = f(x(t), y(t))" /> の導関数 <InlineMath math="\frac{dz}{dt}" /> を与える連鎖律の公式を記せ（Theorem 5.1-1）。
-                    </p>
+                    <p>1 つのパラメータによる多変数連鎖律を述べよ。また、<InlineMath math="f(x, y) = x^2 + xy" />、<InlineMath math="x = \cos t" />、<InlineMath math="y = \sin t" /> のとき、<InlineMath math="\frac{d}{dt}f(x(t), y(t))" /> を連鎖律で求めよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\frac{dz}{dt} = \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y} \frac{dy}{dt}" />
+                        <p><InlineMath math="x(t)" />、<InlineMath math="y(t)" /> が <InlineMath math="t = a" /> で微分可能で、<InlineMath math="f" /> が <InlineMath math="(x(a), y(a))" /> で全微分可能ならば、<InlineMath math="z(t) = f(x(t), y(t))" /> は <InlineMath math="t = a" /> で微分可能で</p>
+                        <BlockMath math="\frac{dz}{dt} = f_x\frac{dx}{dt} + f_y\frac{dy}{dt}" />
+                        <p className="mt-2">である（Theorem 5.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="f_x = 2x + y" />、<InlineMath math="f_y = x" /> なので</p>
+                        <BlockMath math="\frac{dz}{dt} = (2\cos t + \sin t)(-\sin t) + \cos t\cos t = \cos 2t - \sin 2t" />
+                        <p className="mt-2">である。<InlineMath math="z = \cos^2 t + \cos t\sin t" /> を直接微分しても同じ結果になる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>
-                        2変数ベクトル値関数 <InlineMath math="\boldsymbol{f}(x, y) = \begin{pmatrix} f_1(x, y) \\ f_2(x, y) \end{pmatrix}" /> のヤコビ行列 <InlineMath math="J_{\boldsymbol{f}}(x, y)" /> の定義式を、偏導関数を成分とする <InlineMath math="2 \times 2" /> 行列として記せ（Definition 5.2-1）。
-                    </p>
+                    <p>写像 <InlineMath math="\boldsymbol{f}: \mathbb{R}^n \to \mathbb{R}^m" /> のヤコビ行列の定義を述べよ。また、<InlineMath math="\boldsymbol{f}(u, v) = (u^2 - v^2,\ 2uv)" /> のヤコビ行列とその行列式を求めよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="J_{\boldsymbol{f}}(x, y) = \begin{pmatrix} 
-                        \frac{\partial f_1}{\partial x} & \frac{\partial f_1}{\partial y} \\
-                        \frac{\partial f_2}{\partial x} & \frac{\partial f_2}{\partial y}
-                        \end{pmatrix}" />
+                        <p>成分関数 <InlineMath math="f_1, \ldots, f_m" /> の偏導関数 <InlineMath math="\frac{\partial f_i}{\partial x_j}" /> を <InlineMath math="(i, j)" /> 成分とする <InlineMath math="m \times n" /> 行列をヤコビ行列という（Definition 5.2-1）。</p>
+                        <BlockMath math="J_{\boldsymbol{f}} = \begin{pmatrix} 2u & -2v \\ 2v & 2u \end{pmatrix}, \qquad \det J_{\boldsymbol{f}} = 4u^2 + 4v^2" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>
-                        シュワルツの定理（Theorem 5.3-1）によれば、2変数関数 <InlineMath math="f(x, y)" /> について、ある条件を満たすとき混合偏導関数の順序交換 <InlineMath math="f_{xy} = f_{yx}" /> が成り立つ。<br />
-                        そのために必要な <InlineMath math="f_{xy}" /> および <InlineMath math="f_{yx}" /> に関する条件（関数の「良さ」のクラス）を述べよ。
-                    </p>
+                    <p>シュワルツの定理を述べよ。また、<InlineMath math="f(x, y) = x^3y^2 + \sin(xy)" /> について <InlineMath math="f_{xy} = f_{yx}" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            混合偏導関数 <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> が存在し、かつそれらが<strong>連続</strong>であること（<InlineMath math="C^2" /> 級関数であること）。
-                        </p>
+                        <p><InlineMath math="f_{xy}" />、<InlineMath math="f_{yx}" /> が点 <InlineMath math="(a, b)" /> の近傍で存在し、<InlineMath math="(a, b)" /> で連続ならば、<InlineMath math="f_{xy}(a, b) = f_{yx}(a, b)" /> である（Theorem 5.3-1）。連続性の仮定を外すと成り立たない例がある（Example 5.3-3）。</p>
+                        <p className="mt-2"><InlineMath math="f_x = 3x^2y^2 + y\cos(xy)" /> を <InlineMath math="y" /> で偏微分すると <InlineMath math="f_{xy} = 6x^2y + \cos(xy) - xy\sin(xy)" /> である。<InlineMath math="f_y = 2x^3y + x\cos(xy)" /> を <InlineMath math="x" /> で偏微分すると <InlineMath math="f_{yx} = 6x^2y + \cos(xy) - xy\sin(xy)" /> である。両者は一致する（Definition 5.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -46,121 +41,41 @@ export default function Exercises2_2_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>
-                        <InlineMath math="z = x^2 y" />、<InlineMath math="x = e^t" />、<InlineMath math="y = \sin t" /> のとき、多変数の連鎖律を用いて導関数 <InlineMath math="\frac{dz}{dt}" /> を <InlineMath math="t" /> の式として求めよ。
-                    </p>
+                    <p><InlineMath math="z = x^2y" />、<InlineMath math="x = u + v" />、<InlineMath math="y = uv" /> のとき、<InlineMath math="\frac{\partial z}{\partial u}" /> を連鎖律で求め、直接計算した結果と一致することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連鎖律の公式は <InlineMath math="\frac{dz}{dt} = \frac{\partial z}{\partial x} \frac{dx}{dt} + \frac{\partial z}{\partial y} \frac{dy}{dt}" /> である。
-                        </p>
-                        <p>
-                            まず、各偏微分・微分を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial z}{\partial x} = 2xy, \quad \frac{\partial z}{\partial y} = x^2" />
-                        <BlockMath math="\frac{dx}{dt} = e^t, \quad \frac{dy}{dt} = \cos t" />
-                        <p>
-                            これらを連鎖律に代入する。
-                        </p>
-                        <BlockMath math="\frac{dz}{dt} = (2xy)(e^t) + (x^2)(\cos t)" />
-                        <p>
-                            <InlineMath math="x, y" /> を <InlineMath math="t" /> の式で置き換える。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \frac{dz}{dt} &= 2(e^t)(\sin t)(e^t) + (e^t)^2(\cos t) \\
-                            &= 2e^{2t}\sin t + e^{2t}\cos t \\
-                            &= e^{2t}(2\sin t + \cos t)
-                            \end{aligned}
-                        " />
+                        <p>連鎖律（Theorem 5.1-1 を <InlineMath math="v" /> を固定して適用、Example 5.1-2）より</p>
+                        <BlockMath math="\frac{\partial z}{\partial u} = z_x\frac{\partial x}{\partial u} + z_y\frac{\partial y}{\partial u} = 2xy \cdot 1 + x^2 \cdot v = 2(u + v)uv + (u + v)^2v = v(u + v)(3u + v)" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">直接計算では <InlineMath math="z = (u + v)^2uv" /> なので、<InlineMath math="\frac{\partial z}{\partial u} = 2(u + v)uv + (u + v)^2v" /> となり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>
-                        極座標変換 <InlineMath math="x = r \cos \theta, y = r \sin \theta" /> を考える。<br />
-                        この変換に対応する写像 <InlineMath math="\boldsymbol{g}(r, \theta) = \begin{pmatrix} r \cos \theta \\ r \sin \theta \end{pmatrix}" /> のヤコビ行列 <InlineMath math="J_{\boldsymbol{g}}(r, \theta)" /> を求め、さらにそのヤコビアン（行列式） <InlineMath math="\det J_{\boldsymbol{g}}(r, \theta)" /> を計算せよ。
-                    </p>
+                    <p><InlineMath math="\boldsymbol{g}(r, \theta) = (r\cos\theta,\ r\sin\theta)" />、<InlineMath math="\boldsymbol{f}(x, y) = (x^2 - y^2,\ 2xy)" /> とする。合成 <InlineMath math="\boldsymbol{f} \circ \boldsymbol{g}" /> のヤコビ行列式を、ヤコビ行列の積として求めよ。また、直接計算した結果と一致することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            成分関数は <InlineMath math="g_1(r, \theta) = r \cos \theta" />、<InlineMath math="g_2(r, \theta) = r \sin \theta" /> である。<br />
-                            偏導関数を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial g_1}{\partial r} = \cos \theta, \quad \frac{\partial g_1}{\partial \theta} = -r \sin \theta" />
-                        <BlockMath math="\frac{\partial g_2}{\partial r} = \sin \theta, \quad \frac{\partial g_2}{\partial \theta} = r \cos \theta" />
-                        <p>
-                            したがって、ヤコビ行列は
-                        </p>
-                        <BlockMath math="J_{\boldsymbol{g}}(r, \theta) = \begin{pmatrix} 
-                        \cos \theta & -r \sin \theta \\
-                        \sin \theta & r \cos \theta
-                        \end{pmatrix}" />
-                        <p>
-                            となる。<br />
-                            次に、この行列式（ヤコビアン）を計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det J_{\boldsymbol{g}}(r, \theta) &= (\cos \theta)(r \cos \theta) - (-r \sin \theta)(\sin \theta) \\
-                            &= r \cos^2 \theta + r \sin^2 \theta \\
-                            &= r(\cos^2 \theta + \sin^2 \theta) \\
-                            &= r
-                            \end{aligned}
-                        " />
+                        <p>Proposition 5.2-1 より <InlineMath math="J_{\boldsymbol{f} \circ \boldsymbol{g}} = J_{\boldsymbol{f}}(\boldsymbol{g}(r, \theta))\,J_{\boldsymbol{g}}(r, \theta)" /> であり、行列式は積になる。<InlineMath math="\det J_{\boldsymbol{g}} = r" />（Example 5.2-1）、<InlineMath math="\det J_{\boldsymbol{f}} = 4(x^2 + y^2) = 4r^2" />（問題 5.2）なので、<InlineMath math="\det J_{\boldsymbol{f} \circ \boldsymbol{g}} = 4r^3" /> である。</p>
+                        <p className="mt-2">直接計算では <InlineMath math="\boldsymbol{f} \circ \boldsymbol{g} = (r^2\cos 2\theta,\ r^2\sin 2\theta)" /> なので</p>
+                        <BlockMath math="\det\begin{pmatrix} 2r\cos 2\theta & -2r^2\sin 2\theta \\ 2r\sin 2\theta & 2r^2\cos 2\theta \end{pmatrix} = 4r^3(\cos^2 2\theta + \sin^2 2\theta) = 4r^3" />
+                        <p className="mt-2">であり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>
-                        関数 <InlineMath math="f(x, y) = x^3 e^y - y^2 \sin x" /> について、2階混合偏導関数 <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> をそれぞれ計算し、それらが一致することを確認せよ。
-                    </p>
+                    <p><InlineMath math="u(x, y) = \ln(x^2 + y^2)" />（<InlineMath math="(x, y) \neq (0, 0)" />）について、<InlineMath math="u_{xx} + u_{yy} = 0" /> を確かめよ。また、極座標のラプラシアン <InlineMath math="u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta}" /> でも確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず、1階偏導関数 <InlineMath math="f_x" /> と <InlineMath math="f_y" /> を求める。
-                        </p>
-                        <BlockMath math="f_x = \frac{\partial}{\partial x}(x^3 e^y - y^2 \sin x) = 3x^2 e^y - y^2 \cos x" />
-                        <BlockMath math="f_y = \frac{\partial}{\partial y}(x^3 e^y - y^2 \sin x) = x^3 e^y - 2y \sin x" />
-                        <p>
-                            次に、混合偏導関数を計算する。
-                        </p>
-                        <p>
-                            <InlineMath math="f_{xy}" /> （<InlineMath math="f_x" /> を <InlineMath math="y" /> で偏微分）：
-                        </p>
-                        <BlockMath math="f_{xy} = \frac{\partial}{\partial y}(3x^2 e^y - y^2 \cos x) = 3x^2 e^y - 2y \cos x" />
-                        <p>
-                            <InlineMath math="f_{yx}" /> （<InlineMath math="f_y" /> を <InlineMath math="x" /> で偏微分）：
-                        </p>
-                        <BlockMath math="f_{yx} = \frac{\partial}{\partial x}(x^3 e^y - 2y \sin x) = 3x^2 e^y - 2y \cos x" />
-                        <p>
-                            結果が一致することが確認できた。
-                        </p>
-                        <BlockMath math="f_{xy} = f_{yx} = 3x^2 e^y - 2y \cos x" />
+                        <p><InlineMath math="s = x^2 + y^2" /> とおくと、<InlineMath math="u_x = \frac{2x}{s}" />、<InlineMath math="u_{xx} = \frac{2s - 4x^2}{s^2} = \frac{2(y^2 - x^2)}{s^2}" /> である。同様に <InlineMath math="u_{yy} = \frac{2(x^2 - y^2)}{s^2}" /> なので、和は <InlineMath math="0" /> である（Definition 5.3-1）。</p>
+                        <p className="mt-2">極座標では <InlineMath math="u = 2\ln r" /> で <InlineMath math="\theta" /> によらない。<InlineMath math="u_r = \frac{2}{r}" />、<InlineMath math="u_{rr} = -\frac{2}{r^2}" />、<InlineMath math="u_{\theta\theta} = 0" /> なので、<InlineMath math="-\frac{2}{r^2} + \frac{1}{r} \cdot \frac{2}{r} = 0" /> である（Example 5.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>
-                        変数変換 <InlineMath math="x = u + v" />, <InlineMath math="y = u - v" /> により、関数 <InlineMath math="z = f(x, y)" /> を <InlineMath math="Z(u, v) = f(u+v, u-v)" /> と見なす。<br />
-                        連鎖律を用いて <InlineMath math="Z_u" /> と <InlineMath math="Z_v" /> を、<InlineMath math="f_x" /> と <InlineMath math="f_y" /> を用いて表せ。
-                    </p>
+                    <p><InlineMath math="z = f(x, y)" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r > 0" />）とする。<InlineMath math="z_x" /> と <InlineMath math="z_y" /> を、<InlineMath math="z_r" />、<InlineMath math="z_\theta" /> を用いて表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連鎖律より、
-                        </p>
-                        <BlockMath math="Z_u = \frac{\partial Z}{\partial u} = \frac{\partial f}{\partial x} \frac{\partial x}{\partial u} + \frac{\partial f}{\partial y} \frac{\partial y}{\partial u}" />
-                        <BlockMath math="Z_v = \frac{\partial Z}{\partial v} = \frac{\partial f}{\partial x} \frac{\partial x}{\partial v} + \frac{\partial f}{\partial y} \frac{\partial y}{\partial v}" />
-                        <p>
-                            変換式 <InlineMath math="x = u + v" />, <InlineMath math="y = u - v" /> の偏微分を計算する。
-                        </p>
-                        <BlockMath math="\frac{\partial x}{\partial u} = 1, \quad \frac{\partial y}{\partial u} = 1" />
-                        <BlockMath math="\frac{\partial x}{\partial v} = 1, \quad \frac{\partial y}{\partial v} = -1" />
-                        <p>
-                            これらを代入して、
-                        </p>
-                        <BlockMath math="Z_u = f_x \cdot 1 + f_y \cdot 1 = f_x + f_y" />
-                        <BlockMath math="Z_v = f_x \cdot 1 + f_y \cdot (-1) = f_x - f_y" />
-                        <p>
-                            となる。
-                        </p>
+                        <p>連鎖律（Theorem 5.1-1、Example 5.4-1）より</p>
+                        <BlockMath math="z_r = \cos\theta\,z_x + \sin\theta\,z_y, \qquad z_\theta = -r\sin\theta\,z_x + r\cos\theta\,z_y" />
+                        <p className="mt-2">である。これを <InlineMath math="z_x" />、<InlineMath math="z_y" /> についての連立一次方程式とみると、係数行列の行列式は <InlineMath math="r \neq 0" /> である。第 1 式に <InlineMath math="r\cos\theta" />、第 2 式に <InlineMath math="\sin\theta" /> を掛けて引くと <InlineMath math="rz_x" /> が得られ、同様にして</p>
+                        <BlockMath math="z_x = \cos\theta\,z_r - \frac{\sin\theta}{r}z_\theta, \qquad z_y = \sin\theta\,z_r + \frac{\cos\theta}{r}z_\theta" />
+                        <p className="mt-2">である（Proposition 5.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -169,125 +84,37 @@ export default function Exercises2_2_Chapter5() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p>
-                        <InlineMath math="f(x, y) = x y^2" /> のとき、変数変換 <InlineMath math="x = r \cos \theta" />, <InlineMath math="y = r \sin \theta" /> を行った後の関数 <InlineMath math="Z(r, \theta) = f(r \cos \theta, r \sin \theta)" /> について、連鎖律を用いて <InlineMath math="\frac{\partial Z}{\partial r}" /> と <InlineMath math="\frac{\partial Z}{\partial \theta}" /> を計算せよ。<br />
-                        また、直接 <InlineMath math="Z(r, \theta)" /> を <InlineMath math="r, \theta" /> の式としてから偏微分して、結果が一致することを確認せよ。
-                    </p>
+                    <p><InlineMath math="f(x, y)" /> を <InlineMath math="\mathbb{R}^2 \setminus \{(0, 0)\}" /> 上の <InlineMath math="C^1" /> 級関数とし、ある実数 <InlineMath math="k" /> について、すべての <InlineMath math="t > 0" /> と <InlineMath math="(x, y)" /> で <InlineMath math="f(tx, ty) = t^kf(x, y)" /> が成り立つとする（<InlineMath math="k" /> 次同次関数）。このとき</p>
+                    <BlockMath math="xf_x(x, y) + yf_y(x, y) = kf(x, y)" />
+                    <p className="mt-2">が成り立つことを示せ（オイラーの同次関数定理）。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>連鎖律を用いる方法：</strong>
-                        </p>
-                        <BlockMath math="f_x = y^2, \quad f_y = 2xy" />
-                        <p>
-                            極座標の連鎖律公式より、
-                        </p>
-                        <BlockMath math="Z_r = f_x \cos\theta + f_y \sin\theta = y^2 \cos\theta + 2xy \sin\theta" />
-                        <BlockMath math="Z_\theta = -f_x r\sin\theta + f_y r\cos\theta = -y^2 r\sin\theta + 2xy r\cos\theta" />
-                        <p>
-                            これらに <InlineMath math="x = r\cos\theta, y = r\sin\theta" /> を代入する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            Z_r &= (r\sin\theta)^2 \cos\theta + 2(r\cos\theta)(r\sin\theta) \sin\theta \\
-                            &= r^2 \sin^2\theta \cos\theta + 2r^2 \cos\theta \sin^2\theta \\
-                            &= 3r^2 \sin^2\theta \cos\theta
-                            \end{aligned}
-                        " />
-                        <BlockMath math="
-                            \begin{aligned}
-                            Z_\theta &= -(r\sin\theta)^2 r\sin\theta + 2(r\cos\theta)(r\sin\theta) r\cos\theta \\
-                            &= -r^3 \sin^3\theta + 2r^3 \cos^2\theta \sin\theta
-                            \end{aligned}
-                        " />
-                        <p className="mt-4">
-                            <strong>直接計算する方法：</strong>
-                        </p>
-                        <p>
-                            <InlineMath math="Z(r, \theta)" /> の式を作る。
-                        </p>
-                        <BlockMath math="Z(r, \theta) = (r \cos\theta)(r \sin\theta)^2 = r^3 \cos\theta \sin^2\theta" />
-                        <p>
-                            これを <InlineMath math="r" /> と <InlineMath math="\theta" /> で偏微分する。
-                        </p>
-                        <BlockMath math="Z_r = \frac{\partial}{\partial r}(r^3 \cos\theta \sin^2\theta) = 3r^2 \cos\theta \sin^2\theta" />
-                        <BlockMath math="
-                            \begin{aligned}
-                            Z_\theta &= r^3 \frac{\partial}{\partial \theta}(\cos\theta \cdot \sin^2\theta) \\
-                            &= r^3 \left( (-\sin\theta)\sin^2\theta + \cos\theta(2\sin\theta\cos\theta) \right) \\
-                            &= r^3(-\sin^3\theta + 2\cos^2\theta\sin\theta) \\
-                            &= -r^3\sin^3\theta + 2r^3\cos^2\theta\sin\theta
-                            \end{aligned}
-                        " />
-                        <p>
-                            連鎖律を用いた結果と直接計算した結果が完全に一致することが確認できた。
-                        </p>
+                        <p><InlineMath math="(x, y)" /> を固定し、<InlineMath math="\varphi(t) = f(tx, ty)" /> とおく。<InlineMath math="f" /> は <InlineMath math="C^1" /> 級なので全微分可能であり（Theorem 4.4-1）、連鎖律（Theorem 5.1-1）より</p>
+                        <BlockMath math="\varphi'(t) = f_x(tx, ty) \cdot x + f_y(tx, ty) \cdot y" />
+                        <p className="mt-2">である。一方、仮定より <InlineMath math="\varphi(t) = t^kf(x, y)" /> なので <InlineMath math="\varphi'(t) = kt^{k-1}f(x, y)" /> である。<InlineMath math="t = 1" /> とおいて比べると、主張の等式を得る。</p>
+                        <p className="mt-2">たとえば <InlineMath math="f(x, y) = x^2 + xy" /> は <InlineMath math="k = 2" /> で、<InlineMath math="x(2x + y) + y \cdot x = 2(x^2 + xy)" /> となる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>
-                        問題7の変数変換 <InlineMath math="x = u + v" />, <InlineMath math="y = u - v" /> について、2階偏導関数 <InlineMath math="Z_{uu}" /> を <InlineMath math="f_{xx}, f_{xy}, f_{yy}" /> を用いて表せ。<br />
-                        （関数 <InlineMath math="f" /> は <InlineMath math="C^2" /> 級であり、<InlineMath math="f_{xy} = f_{yx}" /> が成り立つとする。）
-                    </p>
+                    <p><InlineMath math="\varphi" />、<InlineMath math="\psi" /> を <InlineMath math="\mathbb{R}" /> 上の <InlineMath math="C^2" /> 級関数、<InlineMath math="c" /> を正の定数とし、<InlineMath math="u(x, t) = \varphi(x - ct) + \psi(x + ct)" /> とおく。<InlineMath math="u" /> は波動方程式 <InlineMath math="u_{tt} = c^2u_{xx}" /> をみたすことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            問題7より、1階偏導関数は次のように表される。
-                        </p>
-                        <BlockMath math="Z_u = f_x + f_y" />
-                        <p>
-                            これは、微分作用素として
-                        </p>
-                        <BlockMath math="\frac{\partial}{\partial u} = \frac{\partial}{\partial x} + \frac{\partial}{\partial y}" />
-                        <p>
-                            が成り立つことを意味する。
-                        </p>
-                        <p>
-                            <InlineMath math="Z_{uu}" /> を計算するため、<InlineMath math="Z_u" /> にもう一度 <InlineMath math="\frac{\partial}{\partial u}" /> を適用する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            Z_{uu} &= \frac{\partial}{\partial u}(Z_u) \\
-                            &= \left(\frac{\partial}{\partial x} + \frac{\partial}{\partial y}\right)(f_x + f_y) \\
-                            &= \frac{\partial}{\partial x}(f_x + f_y) + \frac{\partial}{\partial y}(f_x + f_y) \\
-                            &= (f_{xx} + f_{yx}) + (f_{xy} + f_{yy})
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="f" /> は <InlineMath math="C^2" /> 級であるためシュワルツの定理より <InlineMath math="f_{yx} = f_{xy}" /> が成り立つ。
-                            これを代入して整理する。
-                        </p>
-                        <BlockMath math="Z_{uu} = f_{xx} + 2f_{xy} + f_{yy}" />
+                        <p>連鎖律（Theorem 5.1-1）を <InlineMath math="\xi = x - ct" />、<InlineMath math="\eta = x + ct" /> に用いると</p>
+                        <BlockMath math="u_t = -c\varphi'(\xi) + c\psi'(\eta), \qquad u_{tt} = c^2\varphi''(\xi) + c^2\psi''(\eta)" />
+                        <p className="mt-2">である。同様に</p>
+                        <BlockMath math="u_x = \varphi'(\xi) + \psi'(\eta), \qquad u_{xx} = \varphi''(\xi) + \psi''(\eta)" />
+                        <p className="mt-2">である。よって <InlineMath math="u_{tt} = c^2u_{xx}" /> が成り立つ（Definition 5.3-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p>
-                        Theorem 5.1-1 の証明において、合成関数の微分 <InlineMath math="\frac{dz}{dt}" /> が偏微分 <InlineMath math="\frac{\partial f}{\partial x}" /> などの和で表されるための評価を行う際、<InlineMath math="f(x, y)" /> が「偏微分可能」であるだけでは不十分であり、「全微分可能」であることが本質的に用いられている。<br />
-                        全微分可能性による 1次近似式
-                    </p>
-                    <BlockMath math="\Delta z = \frac{\partial f}{\partial x} \Delta x + \frac{\partial f}{\partial y} \Delta y + \varepsilon(\Delta x, \Delta y)" />
-                    <p>
-                        のどのような性質が、連鎖律の証明を完結させるために決定的な役割を果たしているか、簡潔に説明せよ。
-                    </p>
+                    <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}^2" /> 上の <InlineMath math="C^1" /> 級関数とし、すべての点で <InlineMath math="f_x = f_y = 0" /> とする。このとき <InlineMath math="f" /> は定数関数であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連鎖律の証明では、両辺を <InlineMath math="\Delta t" /> で割って極限をとる際、誤差項の処理
-                        </p>
-                        <BlockMath math="\lim_{\Delta t \to 0} \frac{\varepsilon(\Delta x, \Delta y)}{\Delta t} = 0" />
-                        <p>
-                            を示す必要がある。全微分可能性の定義には
-                        </p>
-                        <BlockMath math="\lim_{(\Delta x, \Delta y) \to (0,0)} \frac{\varepsilon(\Delta x, \Delta y)}{\sqrt{\Delta x^2 + \Delta y^2}} = 0" />
-                        <p>
-                            という性質が含まれているため、誤差項を
-                        </p>
-                        <BlockMath math="\frac{\varepsilon(\Delta x, \Delta y)}{\sqrt{\Delta x^2 + \Delta y^2}} \cdot \frac{\sqrt{\Delta x^2 + \Delta y^2}}{\Delta t}" />
-                        <p>
-                            と分解でき、「<InlineMath math="0" /> に収束する部分」×「有界な部分」として全体が <InlineMath math="0" /> に収束することを示せる。
-                        </p>
-                        <p>
-                            単なる偏微分可能性では、誤差項が座標軸方向（<InlineMath math="\Delta x=0" /> または <InlineMath math="\Delta y=0" />）でしか小さくならないため、斜めの経路（<InlineMath math="\Delta x" /> と <InlineMath math="\Delta y" /> が同時に変化する経路）において誤差項が <InlineMath math="\Delta t" /> よりも速く <InlineMath math="0" /> に収束する保証が得られず、証明が成り立たない。
-                        </p>
+                        <p>任意の 2 点 <InlineMath math="(a, b)" />、<InlineMath math="(x, y)" /> をとり、<InlineMath math="\varphi(t) = f(a + t(x - a),\ b + t(y - b))" />（<InlineMath math="0 \leq t \leq 1" />）とおく。<InlineMath math="f" /> は <InlineMath math="C^1" /> 級なので全微分可能であり（Theorem 4.4-1）、連鎖律（Theorem 5.1-1）より</p>
+                        <BlockMath math="\varphi'(t) = f_x \cdot (x - a) + f_y \cdot (y - b) = 0" />
+                        <p className="mt-2">である。導関数が <InlineMath math="0" /> なので <InlineMath math="\varphi" /> は定数であり（Corollary 2.2-1）、<InlineMath math="f(x, y) = \varphi(1) = \varphi(0) = f(a, b)" /> である。2 点は任意なので、<InlineMath math="f" /> は定数である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

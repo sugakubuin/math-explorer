@@ -55,6 +55,11 @@ export default function TopologyDefinition() {
                 </ul>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 1.1-2 (位相でない集合族)">
+                <p><InlineMath math="X = \{a, b, c\}" /> 上の集合族 <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, \{b\}, X\}" /> は位相でない。実際、<InlineMath math="\{a\}, \{b\} \in \mathcal{O}" /> であるが、和集合 <InlineMath math="\{a\} \cup \{b\} = \{a, b\}" /> は <InlineMath math="\mathcal{O}" /> に属さないので、任意合併の公理が成り立たない。</p>
+                <p className="mt-2">また、<InlineMath math="\mathcal{O}' = \{\emptyset, \{a, b\}, \{b, c\}, X\}" /> も位相でない。<InlineMath math="\{a, b\} \cap \{b, c\} = \{b\}" /> が <InlineMath math="\mathcal{O}'" /> に属さないので、有限交叉の公理が成り立たない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">開集合・閉集合</h2>
@@ -73,6 +78,11 @@ export default function TopologyDefinition() {
                         <InlineMath math="F" /> を<strong>閉集合 (Closed Set)</strong> という。
                     </li>
                 </ul>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.1-3 (開集合と閉集合の判定)">
+                <p><InlineMath math="X = \{a, b\}" /> にシェルピンスキー位相 <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, X\}" /> を入れる。開集合は <InlineMath math="\emptyset" />、<InlineMath math="\{a\}" />、<InlineMath math="X" /> の3つである。閉集合は補集合が開集合となるもの、すなわち <InlineMath math="X" />、<InlineMath math="\{b\}" />、<InlineMath math="\emptyset" /> の3つである。</p>
+                <p className="mt-2">したがって、<InlineMath math="\{a\}" /> は開集合であるが閉集合ではなく、<InlineMath math="\{b\}" /> は閉集合であるが開集合ではない。<InlineMath math="\emptyset" /> と <InlineMath math="X" /> は開集合かつ閉集合である。</p>
             </ContentBox>
 
             <p className="mt-4">
@@ -101,6 +111,11 @@ export default function TopologyDefinition() {
                         逆にこのとき、<InlineMath math="\mathcal{O}_1" /> は <InlineMath math="\mathcal{O}_2" /> より<strong>弱い</strong>（または粗い、Weaker / Coarser）という。
                     </li>
                 </ul>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.1-4 (位相の比較)">
+                <p><InlineMath math="X = \{a, b, c\}" /> 上の位相 <InlineMath math="\mathcal{O}_1 = \{\emptyset, X\}" />、<InlineMath math="\mathcal{O}_2 = \{\emptyset, \{a\}, X\}" />、<InlineMath math="\mathcal{O}_3 = \mathcal{P}(X)" /> は、<InlineMath math="\mathcal{O}_1 \subset \mathcal{O}_2 \subset \mathcal{O}_3" /> であるから、<InlineMath math="\mathcal{O}_3" /> が最も強く、<InlineMath math="\mathcal{O}_1" /> が最も弱い。</p>
+                <p className="mt-2">一方、<InlineMath math="\mathcal{O}_2" /> と <InlineMath math="\mathcal{O}_4 = \{\emptyset, \{b\}, X\}" /> はどちらも位相であるが、<InlineMath math="\{a\} \in \mathcal{O}_2 \setminus \mathcal{O}_4" />、<InlineMath math="\{b\} \in \mathcal{O}_4 \setminus \mathcal{O}_2" /> であるから、互いに強弱を比較できない。位相の強弱は、一般には半順序であり全順序ではない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

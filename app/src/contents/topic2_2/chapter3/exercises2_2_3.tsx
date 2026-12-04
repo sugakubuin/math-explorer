@@ -8,35 +8,35 @@ export default function Exercises2_2_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        関数 <InlineMath math="f(x)" /> の <InlineMath math="x=a" /> を中心とする <InlineMath math="n" /> 次テイラー多項式 <InlineMath math="P_n(x)" /> の定義式を記せ。
-                    </p>
+                    <p>関数 <InlineMath math="f" /> の点 <InlineMath math="a" /> を中心とする <InlineMath math="n" /> 次テイラー多項式と、ラグランジュ剰余項によるテイラーの定理を述べよ。また、<InlineMath math="e^x" /> の <InlineMath math="0" /> を中心とする 3 次テイラー多項式と剰余項を書け。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\begin{aligned}
-                            P_n(x) &= \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k \\
-                            &= f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \\ &\quad \cdots + \frac{f^{(n)}(a)}{n!}(x-a)^n
-                            \end{aligned}
-                        " />
+                        <p><InlineMath math="P_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k" /> を <InlineMath math="n" /> 次テイラー多項式、<InlineMath math="R_n(x) = f(x) - P_n(x)" /> を剰余項という（Definition 3.1-1）。適切な微分可能性のもとで、<InlineMath math="a" /> と <InlineMath math="x" /> の間のある <InlineMath math="c" /> について</p>
+                        <BlockMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}" />
+                        <p className="mt-2">が成り立つ（Theorem 3.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="e^x" /> ではすべての導関数が <InlineMath math="e^x" /> なので</p>
+                        <BlockMath math="P_3(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}, \qquad R_3(x) = \frac{e^c}{24}x^4" />
+                        <p className="mt-2">である（<InlineMath math="c" /> は <InlineMath math="0" /> と <InlineMath math="x" /> の間）（Example 3.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        テイラーの定理における「ラグランジュの剰余項 <InlineMath math="R_n(x)" />」の式を、ある中間点 <InlineMath math="c" /> を用いて表せ（Theorem 3.1-1）。
-                    </p>
+                    <p><InlineMath math="e^x" />、<InlineMath math="\sin x" />、<InlineMath math="\cos x" />、<InlineMath math="\ln(1 + x)" /> のマクローリン展開を、成り立つ <InlineMath math="x" /> の範囲とともに述べよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}" />
-                        <p>（ただし、<InlineMath math="c" /> は <InlineMath math="a" /> と <InlineMath math="x" /> の間に存在するある点である。）</p>
+                        <p>すべての実数 <InlineMath math="x" /> で次が成り立つ（Theorem 3.3-1）。</p>
+                        <BlockMath math="e^x = \sum_{n=0}^\infty \frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^\infty \frac{(-1)^n}{(2n + 1)!}x^{2n+1}, \qquad \cos x = \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}x^{2n}" />
+                        <p className="mt-2">また、<InlineMath math="|x| < 1" /> で次が成り立つ（Theorem 3.3-2）。</p>
+                        <BlockMath math="\ln(1 + x) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n" />
+                        <p className="mt-2">端点 <InlineMath math="x = 1" /> でも成り立ち、<InlineMath math="\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \cdots" /> となる（Example 3.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        べき級数の収束半径 <InlineMath math="R" /> を求めるための「ダランベールの判定法」の公式を記せ（Proposition 3.3-1）。
-                    </p>
+                    <p>階乗の優越（Proposition 3.2-2）の内容を述べ、それが <InlineMath math="e^x" /> のマクローリン展開がすべての実数 <InlineMath math="x" /> で成り立つことにどう使われるかを説明せよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\frac{1}{R} = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right|" />
-                        <p>（ただし、<InlineMath math="1/R = 0" /> のときは <InlineMath math="R = \infty" />、<InlineMath math="1/R = \infty" /> のときは <InlineMath math="R = 0" /> とする。）</p>
+                        <p>任意の実数 <InlineMath math="r" /> について <InlineMath math="\lim_{n \to \infty} \frac{r^n}{n!} = 0" /> である（Proposition 3.2-2）。</p>
+                        <p className="mt-2"><InlineMath math="e^x" /> のラグランジュ剰余項は、<InlineMath math="0" /> と <InlineMath math="x" /> の間の <InlineMath math="c" /> を用いて <InlineMath math="R_n(x) = \frac{e^c}{(n + 1)!}x^{n+1}" /> である。<InlineMath math="e^c \leq e^{|x|}" /> なので</p>
+                        <BlockMath math="|R_n(x)| \leq e^{|x|}\frac{|x|^{n+1}}{(n + 1)!}" />
+                        <p className="mt-2">であり、階乗の優越より右辺は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束する。よってテイラー多項式は <InlineMath math="e^x" /> に収束する（§3.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -45,209 +45,93 @@ export default function Exercises2_2_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        <InlineMath math="f(x) = \sin x" /> の <InlineMath math="x = 0" /> を中心とする3次マクローリン多項式 <InlineMath math="P_3(x)" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="f(x) = \sqrt{x}" /> の <InlineMath math="a = 4" /> を中心とする 2 次テイラー多項式 <InlineMath math="P_2(x)" /> を求め、<InlineMath math="\sqrt{4.1}" /> の近似値を計算せよ。また、ラグランジュ剰余項を用いて誤差を評価せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            各階の導関数を計算し、<InlineMath math="x = 0" /> を代入する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li><InlineMath math="f(x) = \sin x \implies f(0) = 0" /></li>
-                            <li><InlineMath math="f'(x) = \cos x \implies f'(0) = 1" /></li>
-                            <li><InlineMath math="f''(x) = -\sin x \implies f''(0) = 0" /></li>
-                            <li><InlineMath math="f'''(x) = -\cos x \implies f'''(0) = -1" /></li>
-                        </ul>
-                        <p>
-                            公式に従ってマクローリン多項式 <InlineMath math="P_3(x)" /> を作る。
-                        </p>
-                        <BlockMath math="P_3(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f'''(0)}{3!}x^3" />
-                        <BlockMath math="P_3(x) = 0 + 1\cdot x + \frac{0}{2}x^2 + \frac{-1}{6}x^3 = x - \frac{1}{6}x^3" />
-                        <p>
-                            よって、<InlineMath math="P_3(x) = x - \frac{x^3}{6}" /> である。
-                        </p>
+                        <p><InlineMath math="f'(x) = \frac{1}{2}x^{-1/2}" />、<InlineMath math="f''(x) = -\frac{1}{4}x^{-3/2}" />、<InlineMath math="f'''(x) = \frac{3}{8}x^{-5/2}" /> であり、<InlineMath math="f(4) = 2" />、<InlineMath math="f'(4) = \frac{1}{4}" />、<InlineMath math="f''(4) = -\frac{1}{32}" /> である。よって</p>
+                        <BlockMath math="P_2(x) = 2 + \frac{x - 4}{4} - \frac{(x - 4)^2}{64}" />
+                        <p className="mt-2">であり、<InlineMath math="P_2(4.1) = 2 + 0.025 - 0.00015625 = 2.02484375" /> である。</p>
+                        <p className="mt-2"><InlineMath math="[4, 4.1]" /> 上で <InlineMath math="|f'''(t)| \leq \frac{3}{8} \cdot 4^{-5/2} = \frac{3}{256}" /> なので、Proposition 3.2-1 より</p>
+                        <BlockMath math="|R_2(4.1)| \leq \frac{3}{256} \cdot \frac{(0.1)^3}{3!} = \frac{1}{512000} < 2 \times 10^{-6}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        べき級数 <InlineMath math="\sum_{n=1}^{\infty} \frac{x^n}{n \cdot 2^n}" /> の収束半径 <InlineMath math="R" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="e" /> を <InlineMath math="\sum_{k=0}^n \frac{1}{k!}" /> で近似するとき、誤差が <InlineMath math="10^{-4}" /> 未満となる最小の <InlineMath math="n" /> を、ラグランジュ剰余項を用いて求めよ。ただし <InlineMath math="2 < e < 3" /> は用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            一般項の係数は <InlineMath math="a_n = \frac{1}{n \cdot 2^n}" /> である。ダランベールの判定法を用いる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \left| \frac{a_{n+1}}{a_n} \right| &= \frac{\frac{1}{(n+1)2^{n+1}}}{\frac{1}{n \cdot 2^n}} \\
-                            &= \frac{n \cdot 2^n}{(n+1)2^{n+1}} \\
-                            &= \frac{n}{n+1} \cdot \frac{1}{2}
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="n \to \infty" /> の極限をとる。
-                        </p>
-                        <BlockMath math="\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| = \lim_{n \to \infty} \frac{1}{1+1/n} \cdot \frac{1}{2} = 1 \cdot \frac{1}{2} = \frac{1}{2}" />
-                        <p>
-                            公式 <InlineMath math="\frac{1}{R} = \frac{1}{2}" /> より、収束半径は <InlineMath math="R = 2" /> である。
-                        </p>
+                        <p><InlineMath math="e^x" /> に Theorem 3.1-1 を <InlineMath math="x = 1" /> で用いると、<InlineMath math="0 < c < 1" /> のある <InlineMath math="c" /> について</p>
+                        <BlockMath math="e - \sum_{k=0}^n \frac{1}{k!} = \frac{e^c}{(n + 1)!}" />
+                        <p className="mt-2">である。<InlineMath math="1 < e^c < e < 3" /> なので、誤差は <InlineMath math="\frac{1}{(n + 1)!}" /> より大きく、<InlineMath math="\frac{3}{(n + 1)!}" /> より小さい。</p>
+                        <p className="mt-2"><InlineMath math="\frac{3}{(n + 1)!} < 10^{-4}" />、すなわち <InlineMath math="(n + 1)! > 30000" /> であれば十分である。<InlineMath math="7! = 5040" />、<InlineMath math="8! = 40320" /> なので <InlineMath math="n = 7" /> で十分である。一方 <InlineMath math="n = 6" /> では誤差は <InlineMath math="\frac{1}{7!} = \frac{1}{5040} > 10^{-4}" /> より大きいので不十分である。よって最小の <InlineMath math="n" /> は <InlineMath math="7" /> である（Example 3.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        テイラー展開を用いて、次の不定形の極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{\cos x - 1 + \frac{x^2}{2}}{x^4}" />
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="\cos x" /> のマクローリン展開（4次まで）を用いる。
-                    </p>
-                    <BlockMath math="\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots = 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots" />
-                    <p>
-                        これを分子に代入する。
-                    </p>
-                    <BlockMath math="
-                        \begin{aligned}
-                        \cos x - 1 + \frac{x^2}{2} &= \left( 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots \right) - 1 + \frac{x^2}{2} \\
-                        &= \frac{x^4}{24} - \cdots
-                        \end{aligned}
-                    " />
-                    <p>
-                        極限の式に代入する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{\frac{x^4}{24} - \cdots}{x^4} = \lim_{x \to 0} \left( \frac{1}{24} - (\text{xを含む項}) \right) = \frac{1}{24}" />
-                    <p>
-                        よって、求める極限は <InlineMath math="\frac{1}{24}" /> である。
-                    </p>
-                </ExerciseSolution>
+                    <p>次のべき級数の収束半径を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\sum_{n=0}^\infty n!\,x^n" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\sum_{n=1}^\infty \frac{x^n}{n^2}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\sum_{n=0}^\infty 2^nx^{2n}" /></p>
+                    <ExerciseSolution>
+                        <p>(1) <InlineMath math="\left|\frac{(n + 1)!}{n!}\right| = n + 1 \to \infty" /> なので、Proposition 3.3-1 の比による方法で <InlineMath math="R = 0" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\frac{n^2}{(n + 1)^2} \to 1" /> なので <InlineMath math="R = 1" /> である。</p>
+                        <p className="mt-4">(3) 奇数次の係数が <InlineMath math="0" /> なので比の方法は直接使えない。根による方法（コーシー・アダマールの公式）を一般項に適用すると、<InlineMath math="|2^nx^{2n}|^{1/n} = 2x^2" /> である。<InlineMath math="2x^2 < 1" /> で収束し、<InlineMath math="2x^2 > 1" /> で一般項が <InlineMath math="0" /> に収束せず発散するので、<InlineMath math="R = \frac{1}{\sqrt{2}}" /> である（Proposition 3.3-1、Example 3.3-6）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={7}>
+                    <p>テイラー展開を用いて、次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x - \frac{x^2}{2}}{x^3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} \frac{\cos x - 1 + \frac{x^2}{2}}{x^4}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}" /></p>
+                    <ExerciseSolution>
+                        <p>Theorem 3.3-1 の展開を用いる（Proposition 3.4-1）。</p>
+                        <p className="mt-4">(1) 分子は <InlineMath math="\frac{x^3}{6} + o(x^3)" /> なので、極限は <InlineMath math="\frac{1}{6}" /> である。</p>
+                        <p className="mt-4">(2) 分子は <InlineMath math="\frac{x^4}{24} + o(x^4)" /> なので、極限は <InlineMath math="\frac{1}{24}" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="\sin x = x - \frac{x^3}{6} + o(x^3)" />、<InlineMath math="x\cos x = x - \frac{x^3}{2} + o(x^3)" /> なので、分子は <InlineMath math="\frac{x^3}{3} + o(x^3)" /> であり、極限は <InlineMath math="\frac{1}{3}" /> である。</p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        関数 <InlineMath math="f(x) = \ln(1+x)" /> の <InlineMath math="x = 0" /> を中心とする <InlineMath math="n" /> 次マクローリン多項式のラグランジュ剰余項 <InlineMath math="R_n(x)" /> を用いて、区間 <InlineMath math="[0, 1]" /> における近似誤差 <InlineMath math="|R_n(x)|" /> の上界が <InlineMath math="\frac{1}{n+1}" /> であることを示せ。
-                    </p>
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="f(x) = \ln(1+x)" /> の導関数を求める。
-                    </p>
-                    <ul className="list-disc pl-5 mt-2 space-y-1">
-                        <li><InlineMath math="f'(x) = (1+x)^{-1}" /></li>
-                        <li><InlineMath math="f''(x) = -(1+x)^{-2}" /></li>
-                        <li><InlineMath math="f'''(x) = 2(1+x)^{-3}" /></li>
-                        <li>一般に <InlineMath math="f^{(k)}(x) = (-1)^{k-1}(k-1)!(1+x)^{-k}" /></li>
-                    </ul>
-                    <p>
-                        したがって、<InlineMath math="n+1" /> 階導関数は
-                    </p>
-                    <BlockMath math="f^{(n+1)}(x) = (-1)^n n! (1+x)^{-(n+1)} = \frac{(-1)^n n!}{(1+x)^{n+1}}" />
-                    <p>
-                        ラグランジュ剰余項は、ある <InlineMath math="c \in (0, x)" /> が存在して
-                    </p>
-                    <BlockMath math="\begin{aligned}
-                        R_n(x) &= \frac{f^{(n+1)}(c)}{(n+1)!} x^{n+1} \\
-                        &= \frac{(-1)^n n!}{(1+c)^{n+1} (n+1)!} x^{n+1} \\
-                        &= \frac{(-1)^n}{(n+1)(1+c)^{n+1}} x^{n+1}
-                        \end{aligned}
-                    " />
-                    <p>
-                        誤差の絶対値をとる。
-                    </p>
-                    <BlockMath math="|R_n(x)| = \frac{x^{n+1}}{(n+1)(1+c)^{n+1}}" />
-                    <p>
-                        ここで、<InlineMath math="0 \leq x \leq 1" /> であり、<InlineMath math="c" /> は <InlineMath math="0 < c < x" /> であるため <InlineMath math="c > 0" />。<br />
-                        したがって、分母について <InlineMath math="(1+c)^{n+1} > 1^{n+1} = 1" /> が成り立つ。<br />
-                        また、分子について <InlineMath math="x \leq 1" /> より <InlineMath math="x^{n+1} \leq 1" /> である。
-                    </p>
-                    <p>
-                        これらを用いて上から評価すると、
-                    </p>
-                    <BlockMath math="|R_n(x)| = \frac{x^{n+1}}{(n+1)(1+c)^{n+1}} \leq \frac{1}{(n+1) \cdot 1} = \frac{1}{n+1}" />
-                    <p>
-                        以上より、区間 <InlineMath math="[0, 1]" /> における近似誤差の上界が <InlineMath math="\frac{1}{n+1}" /> であることが示された。
-                    </p>
-                    <p className="text-right"><InlineMath math="\square" /></p>
-                </ExerciseSolution>
-                </ExerciseProblem>
-
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        ラグランジュ剰余項を用いた2次テイラー展開を利用して、すべての実数 <InlineMath math="x" /> に対して次の不等式が成り立つことを証明せよ。
-                    </p>
-                    <BlockMath math="\cos x \geq 1 - \frac{x^2}{2}" />
-                <ExerciseSolution>
-                    <p>
-                        関数 <InlineMath math="f(x) = \cos x" /> を <InlineMath math="a = 0" /> の周りで展開する。
-                    </p>
-                    <p>
-                        導関数は <InlineMath math="f'(x) = -\sin x" />、<InlineMath math="f''(x) = -\cos x" />、<InlineMath math="f'''(x) = \sin x" /> である。<br />
-                        もし2次テイラー展開とすると、剰余項は3階導関数 <InlineMath math="\sin c" /> となり符号が定まらないため、<strong>3次テイラー多項式（4階導関数による剰余項）</strong>を考える。
-                    </p>
-                    <p>
-                        <InlineMath math="a = 0" /> での係数は、<InlineMath math="f(0) = 1" />、<InlineMath math="f'(0) = 0" />、<InlineMath math="f''(0) = -1" />、<InlineMath math="f'''(0) = 0" /> である。
-                    </p>
-                    <p>
-                        テイラーの定理より、任意の <InlineMath math="x" /> に対してある <InlineMath math="c" /> （<InlineMath math="0" /> と <InlineMath math="x" /> の間）が存在して、
-                    </p>
-                    <BlockMath math="f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f'''(0)}{3!}x^3 + \frac{f^{(4)}(c)}{4!}x^4" />
-                    <BlockMath math="\cos x = 1 + 0 - \frac{1}{2}x^2 + 0 + \frac{\cos c}{24}x^4" />
-                    <BlockMath math="\cos x = 1 - \frac{x^2}{2} + \frac{\cos c}{24}x^4" />
-                    <p>
-                        が成り立つ。
-                    </p>
-                    <p>
-                        しかし、この剰余項 <InlineMath math="\frac{\cos c}{24}x^4" /> は <InlineMath math="\cos c" /> が負になる場合（例：<InlineMath math="c = \pi" />）に負となるため、<strong>この単純なラグランジュ剰余項では不等式をすべての <InlineMath math="x" /> で示すことができない。</strong>
-                    </p>
-                    <p>
-                        （解説のセクション3.4のRemarkに従い、ここでは積分剰余項あるいは別の方法を用いる必要があるが、問題の指定に従いラグランジュ剰余項で可能な範囲に制限するか、問題の意図を汲んで「積分剰余項」での証明に切り替える。ここでは平均値定理の直接応用による別証明を示す。）
-                    </p>
-                    <p>
-                        <strong>別証明：</strong> 関数 <InlineMath math="g(x) = \cos x - \left(1 - \frac{x^2}{2}\right)" /> を定義し、<InlineMath math="g(x) \geq 0" /> を示す。
-                    </p>
-                    <p>
-                        <InlineMath math="g'(x) = -\sin x + x" />。<br />
-                        <InlineMath math="x \geq 0" /> において <InlineMath math="x \geq \sin x" /> が成り立つ（1次テイラー展開等より）ため、<InlineMath math="g'(x) \geq 0" />。<br />
-                        よって <InlineMath math="x \geq 0" /> で <InlineMath math="g(x)" /> は単調増加。<InlineMath math="g(0) = 1 - 1 = 0" /> より、<InlineMath math="x \geq 0" /> で <InlineMath math="g(x) \geq 0" />。
-                    </p>
-                    <p>
-                        <InlineMath math="g(x)" /> は偶関数（<InlineMath math="g(-x) = g(x)" />）であるため、<InlineMath math="x < 0" /> でも <InlineMath math="g(x) \geq 0" />。
-                    </p>
-                    <p>
-                        よって、すべての <InlineMath math="x" /> に対して <InlineMath math="\cos x \geq 1 - \frac{x^2}{2}" /> が成り立つ。
-                    </p>
-                    <p className="text-right"><InlineMath math="\square" /></p>
-                </ExerciseSolution>
+                    <p><InlineMath math="e" /> は無理数であることを示せ。ただし <InlineMath math="2 < e < 3" /> は用いてよい。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="e = \frac{p}{q}" />（<InlineMath math="p, q" /> は正の整数）と仮定する。<InlineMath math="e" /> は整数でないので <InlineMath math="q \geq 2" /> としてよい。</p>
+                        <p className="mt-2"><InlineMath math="e^x" /> に Theorem 3.1-1 を <InlineMath math="x = 1" />、<InlineMath math="n = q" /> で用いると、<InlineMath math="0 < c < 1" /> のある <InlineMath math="c" /> について</p>
+                        <BlockMath math="e - \sum_{k=0}^q \frac{1}{k!} = \frac{e^c}{(q + 1)!}" />
+                        <p className="mt-2">である。両辺に <InlineMath math="q!" /> を掛けると</p>
+                        <BlockMath math="q!\,e - \sum_{k=0}^q \frac{q!}{k!} = \frac{e^c}{q + 1}" />
+                        <p className="mt-2">である。<InlineMath math="q!\,e = (q - 1)!\,p" /> と <InlineMath math="\frac{q!}{k!}" />（<InlineMath math="k \leq q" />）は整数なので、左辺は整数である。一方 <InlineMath math="1 < e^c < 3" />、<InlineMath math="q + 1 \geq 3" /> より右辺は <InlineMath math="0" /> より大きく <InlineMath math="1" /> より小さい。<InlineMath math="0" /> と <InlineMath math="1" /> の間に整数はないので矛盾である。よって <InlineMath math="e" /> は無理数である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        Proposition 3.4-3 を用いて、関数 <InlineMath math="f(x) = x^4 - 4x^3 + 6x^2 - 4x + 1" /> が <InlineMath math="x = 1" /> において極大値をもつか、極小値をもつか、あるいはどちらでもない（変曲点）かを判定せよ。
-                    </p>
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="f(x)" /> の <InlineMath math="x=1" /> における導関数を順に計算する。
-                    </p>
-                    <ul className="list-disc pl-5 mt-2 space-y-2">
-                        <li><InlineMath math="f'(x) = 4x^3 - 12x^2 + 12x - 4 \implies f'(1) = 4 - 12 + 12 - 4 = 0" /></li>
-                        <li><InlineMath math="f''(x) = 12x^2 - 24x + 12 \implies f''(1) = 12 - 24 + 12 = 0" /></li>
-                        <li><InlineMath math="f'''(x) = 24x - 24 \implies f'''(1) = 24 - 24 = 0" /></li>
-                        <li><InlineMath math="f^{(4)}(x) = 24 \implies f^{(4)}(1) = 24 \neq 0" /></li>
-                    </ul>
-                    <p>
-                        最初に <InlineMath math="0" /> でなくなる導関数は <strong>4階</strong>導関数（<InlineMath math="2n" />階、偶数階）である。<br />
-                        その値は <InlineMath math="f^{(4)}(1) = 24 > 0" /> と正である。
-                    </p>
-                    <p>
-                        Proposition 3.4-3 より、偶数階の導関数が正であるため、関数 <InlineMath math="f(x)" /> は <InlineMath math="x = 1" /> において<strong>極小値</strong>をとる。
-                    </p>
-                    <p className="mt-2 text-sm text-slate-500">
-                        （実際、<InlineMath math="f(x) = (x - 1)^4" /> であり、<InlineMath math="x = 1" /> で明らかに極小かつ最小となる。）
-                    </p>
-                </ExerciseSolution>
+                    <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}" /> 上で 2 回微分可能な関数とし、すべての <InlineMath math="x" /> で <InlineMath math="f''(x) \geq 0" /> とする。任意の <InlineMath math="a, x" /> について</p>
+                    <BlockMath math="f(x) \geq f(a) + f'(a)(x - a)" />
+                    <p className="mt-2">が成り立つことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="x = a" /> では等号が成り立つ。<InlineMath math="x \neq a" /> のとき、テイラーの定理（Theorem 3.1-1）を <InlineMath math="n = 1" /> で用いると、<InlineMath math="a" /> と <InlineMath math="x" /> の間のある <InlineMath math="c" /> について</p>
+                        <BlockMath math="f(x) = f(a) + f'(a)(x - a) + \frac{f''(c)}{2}(x - a)^2" />
+                        <p className="mt-2">である。<InlineMath math="f''(c) \geq 0" />、<InlineMath math="(x - a)^2 > 0" /> なので、最後の項は <InlineMath math="0" /> 以上である。よって主張が成り立つ。</p>
+                        <p className="mt-2">これは、<InlineMath math="f'' \geq 0" /> の関数のグラフが各点での接線の上側にあることを意味する。<InlineMath math="f(x) = e^x" />、<InlineMath math="a = 0" /> とすると <InlineMath math="e^x \geq 1 + x" />（Proposition 3.4-2）が得られる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={10}>
+                    <p>実数 <InlineMath math="\alpha" /> について <InlineMath math="f(x) = (1 + x)^\alpha" />（<InlineMath math="x > -1" />）とする。正の整数 <InlineMath math="n" /> について</p>
+                    <BlockMath math="f^{(n)}(0) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)" />
+                    <p className="mt-2">であることを示せ。さらに <InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f" /> のマクローリン級数が <InlineMath math="\sum_{n=0}^\infty (-1)^nx^n" /> となることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f^{(n)}(x) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)(1 + x)^{\alpha - n}" /> を帰納法で示す。<InlineMath math="n = 1" /> では <InlineMath math="f'(x) = \alpha(1 + x)^{\alpha - 1}" /> で成り立つ。<InlineMath math="n" /> で成り立つとすると</p>
+                        <BlockMath math="f^{(n+1)}(x) = \alpha(\alpha - 1)\cdots(\alpha - n + 1) \cdot (\alpha - n)(1 + x)^{\alpha - n - 1}" />
+                        <p className="mt-2">であり、<InlineMath math="n + 1" /> でも成り立つ。<InlineMath math="x = 0" /> を代入して主張を得る。</p>
+                        <p className="mt-2"><InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f^{(n)}(0) = (-1)(-2)\cdots(-n) = (-1)^nn!" /> なので、マクローリン級数の係数は <InlineMath math="\frac{f^{(n)}(0)}{n!} = (-1)^n" /> である（Definition 3.1-1）。これは <InlineMath math="|x| < 1" /> での幾何級数 <InlineMath math="\frac{1}{1 + x} = \sum (-1)^nx^n" />（Theorem 3.3-2）と一致し、二項級数（Theorem 3.3-3）の特別な場合になっている。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>

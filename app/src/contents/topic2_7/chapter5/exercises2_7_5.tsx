@@ -1,191 +1,128 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
 export default function Exercises2_7_Chapter5() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="5" number={1}>
-          <p>
-            フェルマーの小定理（Theorem 5.1-1）の主張を述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 5.1-1 より、 <b><InlineMath math="p" /> を素数、 <InlineMath math="a" /> を <InlineMath math="p" /> で割り切れない整数</b> とするとき、
-              <BlockMath math="a^{p-1} \equiv 1 \pmod{p}" />
-              が成り立つ。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="5" number={2}>
-          <p>
-            ウィルソンの定理（Theorem 5.2-1）の主張を述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 5.2-1 より、 <b>整数 <InlineMath math="p > 1" /> が素数であるための必要十分条件</b> は、
-              <BlockMath math="(p-1)! \equiv -1 \pmod{p}" />
-              が成り立つことである。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={1}>
+                    <p>フェルマーの小定理の主張を述べよ。また、<InlineMath math="p = 11" />、<InlineMath math="a = 2" /> の場合に <InlineMath math="a^{p-1} \equiv 1 \pmod p" /> が成り立つことを直接計算で確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="p" /> を素数とする。<InlineMath math="p \nmid a" /> をみたす整数 <InlineMath math="a" /> について <InlineMath math="a^{p-1} \equiv 1 \pmod p" /> が成り立つ。また、すべての整数 <InlineMath math="a" /> について <InlineMath math="a^p \equiv a \pmod p" /> が成り立つ（Theorem 5.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="2^{10} = 1024 = 11 \times 93 + 1" /> なので、<InlineMath math="2^{10} \equiv 1 \pmod{11}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={3}>
-          <p>
-            RSA 暗号において、公開鍵 <InlineMath math="(e, n)" /> から秘密鍵 <InlineMath math="d" /> を生成するための合同方程式を述べよ。（§5.3）
-          </p>
-          <ExerciseSolution>
-            <p>
-              <InlineMath math="\phi(n) = (p-1)(q-1)" /> とするとき、 <b><InlineMath math="ed \equiv 1 \pmod{\phi(n)}" /></b> を満たす <InlineMath math="d" /> を拡張ユークリッド法などで求める。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="5" number={2}>
+                    <p>ウィルソンの定理の主張を述べよ。また、<InlineMath math="n = 7" /> の場合に成り立つことを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n \geq 2" /> を整数とする。<InlineMath math="n" /> が素数であるための必要十分条件は <InlineMath math="(n - 1)! \equiv -1 \pmod n" /> である（Theorem 5.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="6! = 720" /> であり、<InlineMath math="720 + 1 = 721 = 7 \times 103" /> なので、<InlineMath math="6! \equiv -1 \pmod 7" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="5" number={4}>
-          <p>
-            フェルマーの小定理を用いて、 <InlineMath math="3^{100}" /> を 7 で割った余りを計算せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. 7 は素数であり、 <InlineMath math="\gcd(3, 7) = 1" /> なのでフェルマーの小定理より <InlineMath math="3^{6} \equiv 1 \pmod{7}" /> である。
-              <br />
-              2. 指数 100 を 6 で割ると、 <InlineMath math="100 = 6 \times 16 + 4" />。
-              <br />
-              3. <InlineMath math="3^{100} = (3^6)^{16} \times 3^4 \equiv 1^{16} \times 81 \pmod{7}" />。
-              <br />
-              4. <InlineMath math="81 / 7 = 11 \dots 4 \equiv 4 \pmod{7}" />。
-              <br />
-              よって、 <b>余りは 4</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={3}>
+                    <p>RSA 暗号の公開鍵と秘密鍵がどのように作られるかを述べよ。また、<InlineMath math="p = 3" />、<InlineMath math="q = 11" />、<InlineMath math="e = 3" /> のときの公開鍵と秘密鍵 <InlineMath math="d" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>異なる素数 <InlineMath math="p, q" /> を選んで <InlineMath math="n = pq" /> とし、<InlineMath math="(p - 1)(q - 1)" /> と互いに素な正の整数 <InlineMath math="e" /> を選ぶ。<InlineMath math="ed \equiv 1 \pmod{(p - 1)(q - 1)}" /> をみたす正の整数 <InlineMath math="d" /> を求め、<InlineMath math="(n, e)" /> を公開鍵、<InlineMath math="d" /> を秘密鍵とする（Definition 5.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="n = 33" />、<InlineMath math="(p - 1)(q - 1) = 2 \times 10 = 20" /> であり、<InlineMath math="\gcd(3, 20) = 1" /> である。<InlineMath math="3d \equiv 1 \pmod{20}" /> を解くと、<InlineMath math="3 \times 7 = 21 \equiv 1" /> より <InlineMath math="d = 7" /> である。公開鍵は <InlineMath math="(33, 3)" />、秘密鍵は <InlineMath math="7" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={5}>
-          <p>
-            反復自乗法（Example 5.4-1）の手順に従い、 <InlineMath math="3^{11} \pmod{7}" /> を計算せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. <InlineMath math="11 = 8 + 2 + 1 = (1011)_2" /> である。
-              <br />
-              2. 表を作って計算する：
-            </p>
-            <ul className="list-disc list-inside">
-              <li><InlineMath math="3^{2^0} \equiv 3 \pmod{7}" /></li>
-              <li><InlineMath math="3^{2^1} = 9 \equiv 2 \pmod{7}" /></li>
-              <li><InlineMath math="3^{2^2} = 2^2 = 4 \pmod{7}" /></li>
-              <li><InlineMath math="3^{2^3} = 4^2 = 16 \equiv 2 \pmod{7}" /></li>
-            </ul>
-            <p>
-              3. 結果： <InlineMath math="3^{11} = 3^8 \cdot 3^2 \cdot 3^1 \equiv 2 \cdot 2 \cdot 3 = 12 \equiv 5 \pmod{7}" />。
-              <br />
-              よって、 <b>5</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="5" number={6}>
-          <p>
-            RSA 暗号のモデルケース： <InlineMath math="p = 3, q = 11" /> のとき、 <InlineMath math="n = 33, \phi(n) = 2 \times 10 = 20" /> となる。
-            公開鍵 <InlineMath math="e = 3" /> を選ぶとき、秘密鍵 <InlineMath math="d" /> を求めよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. <InlineMath math="3d \equiv 1 \pmod{20}" /> を解く。
-              <br />
-              2. <InlineMath math="21 \equiv 1 \pmod{20}" /> を利用すると、 <InlineMath math="3 \times 7 = 21" /> なので <InlineMath math="d = 7" />。
-              <br />
-              よって、 <b>秘密鍵 <InlineMath math="d = 7" /></b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="5" number={7}>
-          <p>
-            ウィルソンの定理が <InlineMath math="p=7" /> の場合に成り立つことを具体的に計算して確認せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <BlockMath math="(7-1)! = 6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = 720" />
-              <InlineMath math="720 / 7 = 102 \dots 6" /> であり、 <InlineMath math="6 \equiv -1 \pmod{7}" />。
-              よって成り立つ。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="5" number={4}>
+                    <p><InlineMath math="3^{2026}" /> を <InlineMath math="13" /> で割った余りを求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="13" /> は素数で <InlineMath math="13 \nmid 3" /> なので、フェルマーの小定理（Theorem 5.1-1）より <InlineMath math="3^{12} \equiv 1 \pmod{13}" /> である。<InlineMath math="2026 = 12 \times 168 + 10" /> なので</p>
+                        <BlockMath math="3^{2026} = (3^{12})^{168} \cdot 3^{10} \equiv 3^{10} \pmod{13}" />
+                        <p className="mt-2">である。さらに <InlineMath math="3^3 = 27 = 2 \times 13 + 1 \equiv 1 \pmod{13}" /> なので</p>
+                        <BlockMath math="3^{10} = (3^3)^3 \cdot 3 \equiv 3 \pmod{13}" />
+                        <p className="mt-2">である。求める余りは <InlineMath math="3" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="5" number={8}>
-          <p>
-            <InlineMath math="a^p \equiv a \pmod{p}" /> を、数学的帰納法と二項定理を用いて証明せよ。（§5.1 証明 2）
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. <InlineMath math="a=1" /> のとき： <InlineMath math="1^p \equiv 1 \pmod{p}" /> は明らかに成り立つ。
-              <br />
-              2. <InlineMath math="a" /> で成り立つ、すなわち <InlineMath math="a^p \equiv a \pmod{p}" /> と仮定する。
-              <br />
-              3. 二項展開 <InlineMath math="(a+1)^p = a^p + \sum_{k=1}^{p-1} \binom{p}{k}a^{p-k} + 1" /> を考える。
-              ここで素数 <InlineMath math="p" /> に対して <InlineMath math="\binom{p}{k} \equiv 0 \pmod{p} \ (1 \le k \le p-1)" /> なので、
-              <BlockMath math="(a+1)^p \equiv a^p + 1 \pmod{p}" />
-              <br />
-              4. 帰納法の仮定 <InlineMath math="a^p \equiv a" /> を用いると：
-              <BlockMath math="(a+1)^p \equiv a + 1 \pmod{p}" />
-              となり、 <InlineMath math="a+1" /> でも成り立つ。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={5}>
+                    <p>RSA 暗号の公開鍵 <InlineMath math="(n, e) = (33, 3)" /> と秘密鍵 <InlineMath math="d = 7" /> を用いて、平文 <InlineMath math="M = 4" /> を暗号化し、得られた暗号文を復号すると <InlineMath math="M" /> に戻ることを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p>暗号文は <InlineMath math="C = 4^3 \bmod 33 = 64 \bmod 33 = 31" /> である。</p>
+                        <p className="mt-2">復号では <InlineMath math="31^7 \bmod 33" /> を計算する。<InlineMath math="31 \equiv -2 \pmod{33}" /> なので</p>
+                        <BlockMath math="31^7 \equiv (-2)^7 = -128 = -132 + 4 \equiv 4 \pmod{33}" />
+                        <p className="mt-2">であり、平文 <InlineMath math="M = 4" /> に戻る。これは Theorem 5.3-1 の主張の例である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={9}>
-          <p>
-            ウィルソンの定理の逆、「 <InlineMath math="(p-1)! \equiv -1 \pmod{p}" /> ならば <InlineMath math="p" /> は素数である」ことを、
-            対偶を用いて証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              対偶：「 <InlineMath math="p" /> が合成数ならば、 <InlineMath math="(p-1)! \not\equiv -1 \pmod{p}" /> 」を証明する。
-              <br />
-              1. <InlineMath math="p" /> を合成数とする。 <InlineMath math="p = ab \ (1 < a < p, \ 1 < b < p)" /> と分解できる。
-              <br />
-              2. もし <InlineMath math="a \neq b" /> ならば、 <InlineMath math="a, b" /> はともに <InlineMath math="(p-1)!" /> の因子に含まれる。
-              よって <InlineMath math="p = ab \mid (p-1)!" /> 、すなわち <InlineMath math="(p-1)! \equiv 0 \pmod{p}" />。
-              <br />
-              3. もし <InlineMath math="a = b" /> ならば、 <InlineMath math="p = a^2" /> 。 <InlineMath math="a > 2" /> のとき、 <InlineMath math="a" /> と <InlineMath math="2a" /> はともに <InlineMath math="a^2-1" /> 以下に含まれる（ <InlineMath math="a^2 > 2a" /> ）。
-              よって <InlineMath math="2a^2 \mid (p-1)!" /> より、やはり <InlineMath math="(p-1)! \equiv 0 \pmod{p}" />。
-              （ <InlineMath math="p=4" /> の場合は個別に確認すると <InlineMath math="3! = 6 \equiv 2 \not\equiv -1 \pmod{4}" /> ）
-              <br />
-              4. 以上より、 <InlineMath math="(p-1)!" /> は <InlineMath math="\pmod{p}" /> で -1 にはならない。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="5" number={6}>
+                    <p>反復二乗法を用いて <InlineMath math="5^{45} \bmod 23" /> を計算せよ。また、用いた掛け算の回数が <InlineMath math="2\lfloor \log_2 45 \rfloor" /> 以下であることを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="45 = 32 + 8 + 4 + 1" /> なので、2進法で <InlineMath math="45 = (101101)_2" /> であり、<InlineMath math="b_0 = b_2 = b_3 = b_5 = 1" />、<InlineMath math="b_1 = b_4 = 0" />、<InlineMath math="L = 5" /> である（Definition 5.4-1）。<InlineMath math="c_i \equiv 5^{2^i} \pmod{23}" /> を順に求めると</p>
+                        <BlockMath math="c_0 = 5, \quad c_1 = 25 \bmod 23 = 2, \quad c_2 = 4, \quad c_3 = 16, \quad c_4 = 256 \bmod 23 = 3, \quad c_5 = 9" />
+                        <p className="mt-2">である（<InlineMath math="256 = 23 \times 11 + 3" />）。<InlineMath math="b_i = 1" /> の <InlineMath math="c_i" /> を掛けると</p>
+                        <BlockMath math="c_0 c_2 c_3 c_5 = 5 \cdot 4 \cdot 16 \cdot 9 \equiv 20 \cdot 16 \cdot 9 = 320 \cdot 9 \equiv 21 \cdot 9 = 189 \equiv 5 \pmod{23}" />
+                        <p className="mt-2">である（<InlineMath math="320 = 23 \times 13 + 21" />、<InlineMath math="189 = 23 \times 8 + 5" />）。よって <InlineMath math="5^{45} \bmod 23 = 5" /> である。</p>
+                        <p className="mt-2">掛け算は二乗が <InlineMath math="5" /> 回、<InlineMath math="c_i" /> どうしの積が <InlineMath math="3" /> 回の計 <InlineMath math="8" /> 回である。<InlineMath math="2^5 \leq 45 < 2^6" /> より <InlineMath math="\lfloor \log_2 45 \rfloor = 5" /> なので、Theorem 5.4-1 の上限は <InlineMath math="10" /> であり、確かに <InlineMath math="8 \leq 10" /> である。</p>
+                        <p className="mt-2">検算として、フェルマーの小定理より <InlineMath math="5^{22} \equiv 1 \pmod{23}" /> なので <InlineMath math="5^{45} = (5^{22})^2 \cdot 5 \equiv 5" /> であり、結果と一致する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="5" number={10}>
-          <p>
-            RSA 暗号の正当性において、 <InlineMath math="\gcd(M, n) = d > 1" /> となるケース（メッセージが偶然素因数 <InlineMath math="p, q" /> のいずれかを含む場合）
-            でも、依然として <InlineMath math="M^{ed} \equiv M \pmod{n}" /> が成り立つ理由を、法 <InlineMath math="p" /> と法 <InlineMath math="q" /> について個別に考えることで概説せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              1. <InlineMath math="M" /> が <InlineMath math="p" /> の倍数であるとき、 <InlineMath math="M \equiv 0 \pmod{p}" /> である。
-              よって <InlineMath math="M^{ed} \equiv 0 \equiv M \pmod{p}" /> は自明に成り立つ。
-              <br />
-              2. 一方、 <InlineMath math="M" /> は <InlineMath math="q" /> の倍数ではないはずである（さもなくば <InlineMath math="M" /> が <InlineMath math="n" /> の倍数となり、剰余の範囲外）。
-              このときフェルマーの小定理より <InlineMath math="M^{q-1} \equiv 1 \pmod{q}" />。
-              <InlineMath math="ed = 1 + k(p-1)(q-1)" /> なので、 <InlineMath math="M^{ed} = M \cdot (M^{q-1})^{k(p-1)} \equiv M \cdot 1 \equiv M \pmod{q}" />。
-              <br />
-              3. 以上より、 <InlineMath math="M^{ed} \equiv M" /> が <InlineMath math="\pmod{p}" /> と <InlineMath math="\pmod{q}" /> の両方で成り立つ。
-              <br />
-              4. 中国剰余定理により、法 <InlineMath math="n = pq" /> においても <InlineMath math="M^{ed} \equiv M \pmod{n}" /> が完全に保証される。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="5" number={7}>
+                    <p>反復二乗法で <InlineMath math="2^{90} \bmod 91" /> を計算し、フェルマーテストにより <InlineMath math="91" /> が合成数であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="90 = 64 + 16 + 8 + 2 = (1011010)_2" /> である。<InlineMath math="c_i \equiv 2^{2^i} \pmod{91}" /> を求めると</p>
+                        <BlockMath math="c_0 = 2, \ c_1 = 4, \ c_2 = 16, \ c_3 = 256 - 182 = 74, \ c_4 = 74^2 \bmod 91 = 16, \ c_5 = 74, \ c_6 = 16" />
+                        <p className="mt-2">である（<InlineMath math="74^2 = 5476 = 91 \times 60 + 16" />）。<InlineMath math="b_1 = b_3 = b_4 = b_6 = 1" /> なので</p>
+                        <BlockMath math="2^{90} \equiv c_1 c_3 c_4 c_6 = 4 \cdot 74 \cdot 16 \cdot 16 \pmod{91}" />
+                        <p className="mt-2">である。<InlineMath math="16 \cdot 16 = 256 \equiv 74" />、<InlineMath math="74 \cdot 74 \equiv 16" />、<InlineMath math="16 \cdot 4 = 64" /> なので、<InlineMath math="2^{90} \equiv 64 \pmod{91}" /> である。</p>
+                        <p className="mt-2"><InlineMath math="91 \nmid 2" /> かつ <InlineMath math="2^{90} \not\equiv 1 \pmod{91}" /> なので、フェルマーテスト（Proposition 5.4-1）より <InlineMath math="91" /> は合成数である。実際 <InlineMath math="91 = 7 \times 13" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>すべての整数 <InlineMath math="n" /> について、<InlineMath math="n^{13} - n" /> は <InlineMath math="2730" /> で割り切れることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="2730 = 2 \times 3 \times 5 \times 7 \times 13" /> である。<InlineMath math="p \in \{2, 3, 5, 7, 13\}" /> について <InlineMath math="p - 1 \in \{1, 2, 4, 6, 12\}" /> はすべて <InlineMath math="12" /> を割り切るので、<InlineMath math="12 = t(p - 1)" /> をみたす非負整数 <InlineMath math="t" /> がある。Lemma 5.3-1 より</p>
+                        <BlockMath math="n^{13} = n^{1 + t(p-1)} \equiv n \pmod p" />
+                        <p className="mt-2">であり、<InlineMath math="p \mid n^{13} - n" /> である。</p>
+                        <p className="mt-2"><InlineMath math="2, 3, 5, 7, 13" /> は相異なる素数なので、2つずつ互いに素である。Proposition 2.4-3 をくり返し使う。<InlineMath math="2 \mid n^{13} - n" />、<InlineMath math="3 \mid n^{13} - n" />、<InlineMath math="\gcd(2, 3) = 1" /> より <InlineMath math="6 \mid n^{13} - n" /> である。<InlineMath math="\gcd(6, 5) = 1" /> より <InlineMath math="30 \mid n^{13} - n" />、<InlineMath math="\gcd(30, 7) = 1" /> より <InlineMath math="210 \mid n^{13} - n" />、<InlineMath math="\gcd(210, 13) = 1" /> より <InlineMath math="2730 \mid n^{13} - n" /> である。ここで、例えば <InlineMath math="\gcd(210, 13) = 1" /> は、<InlineMath math="13" /> の正の約数が <InlineMath math="1" /> と <InlineMath math="13" /> だけであり、<InlineMath math="210 = 13 \times 16 + 2" /> より <InlineMath math="13 \nmid 210" /> であることによる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="5" number={9}>
+                    <p><InlineMath math="p" /> を <InlineMath math="4" /> で割って <InlineMath math="1" /> 余る素数とし、<InlineMath math="h = (p - 1)/2" /> とする。このとき</p>
+                    <BlockMath math="(h!)^2 \equiv -1 \pmod p" />
+                    <p className="mt-2">であることを証明せよ。特に、合同方程式 <InlineMath math="x^2 \equiv -1 \pmod p" /> は解をもつ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="(p - 1)!" /> の因数を <InlineMath math="k" /> と <InlineMath math="p - k" />（<InlineMath math="k = 1, \ldots, h" />）の組に分けると、<InlineMath math="\{1, \ldots, p - 1\} = \{1, \ldots, h\} \cup \{p - h, \ldots, p - 1\}" /> であり、<InlineMath math="h + 1 = p - h" /> なので</p>
+                        <BlockMath math="(p - 1)! = \prod_{k=1}^{h} k(p - k)" />
+                        <p className="mt-2">である。<InlineMath math="p - k \equiv -k \pmod p" /> なので、Theorem 4.1-1 より</p>
+                        <BlockMath math="(p - 1)! \equiv \prod_{k=1}^{h} k \cdot (-k) = (-1)^h (h!)^2 \pmod p" />
+                        <p className="mt-2">である。<InlineMath math="p = 4m + 1" /> より <InlineMath math="h = 2m" /> は偶数なので <InlineMath math="(-1)^h = 1" /> である。ウィルソンの定理（Theorem 5.2-1）より <InlineMath math="(p - 1)! \equiv -1 \pmod p" /> なので、<InlineMath math="(h!)^2 \equiv -1 \pmod p" /> を得る。<InlineMath math="x = h!" /> が <InlineMath math="x^2 \equiv -1 \pmod p" /> の解である。</p>
+                        <p className="mt-2">例えば <InlineMath math="p = 13" /> では <InlineMath math="h = 6" />、<InlineMath math="6! = 720 = 13 \times 55 + 5" /> であり、<InlineMath math="5^2 = 25 = 26 - 1 \equiv -1 \pmod{13}" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="5" number={10}>
+                    <p><InlineMath math="561 = 3 \times 11 \times 17" /> は合成数であるが、<InlineMath math="\gcd(a, 561) = 1" /> をみたすすべての整数 <InlineMath math="a" /> について <InlineMath math="a^{560} \equiv 1 \pmod{561}" /> が成り立つことを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="p \in \{3, 11, 17\}" /> とする。<InlineMath math="\gcd(a, 561) = 1" /> より <InlineMath math="p \nmid a" /> なので、フェルマーの小定理（Theorem 5.1-1）より <InlineMath math="a^{p-1} \equiv 1 \pmod p" /> である。<InlineMath math="p - 1 \in \{2, 10, 16\}" /> について</p>
+                        <BlockMath math="560 = 2 \times 280 = 10 \times 56 = 16 \times 35" />
+                        <p className="mt-2">なので、<InlineMath math="a^{560} = (a^{p-1})^{560/(p-1)} \equiv 1 \pmod p" /> である。したがって <InlineMath math="3, 11, 17" /> はいずれも <InlineMath math="a^{560} - 1" /> を割り切る。これらは相異なる素数で2つずつ互いに素なので、Proposition 2.4-3 をくり返し使って <InlineMath math="3 \times 11 \times 17 = 561 \mid a^{560} - 1" /> を得る。</p>
+                        <p className="mt-2">この結果は、<InlineMath math="561" /> が合成数であるにもかかわらず、<InlineMath math="561" /> と互いに素などの底 <InlineMath math="a" /> を使ってもフェルマーテスト（Proposition 5.4-1）では合成数と判定できないことを示している（§5.4 備考）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

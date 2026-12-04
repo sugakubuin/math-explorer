@@ -1,249 +1,141 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
 export default function Exercises2_6_Chapter4() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="4" number={1}>
-          <p>
-            定数係数斉次線形方程式 <InlineMath math="a_n y^{(n)} + \cdots + a_0 y = 0" /> に対して、
-            <InlineMath math="y = e^{\lambda x}" /> を仮定して得られる代数方程式を何と呼ぶか。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>特性方程式 (Characteristic equation)</b> と呼ぶ（Definition 4.1-1）。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="4" number={2}>
-          <p>
-            特性方程式が <InlineMath math="m" /> 重根 <InlineMath math="\lambda" /> を持つとき、
-            それに対応する <InlineMath math="m" /> 個の独立な基本解をすべて挙げよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 4.2-1 より、次の通りである：
-            </p>
-            <BlockMath math="e^{\lambda x}, x e^{\lambda x}, x^2 e^{\lambda x}, \dots, x^{m-1} e^{\lambda x}" />
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="4" number={1}>
+                    <p>定数係数の斉次線形方程式の特性多項式の定義を述べよ。また、<InlineMath math="y''' - 6y'' + 11y' - 6y = 0" /> の特性根を求め、一般解を書け。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = 0" />（<InlineMath math="a_k" /> は定数）に対し、多項式 <InlineMath math="p(\lambda) = \lambda^n + a_{n-1}\lambda^{n-1} + \cdots + a_0" /> を特性多項式といい、<InlineMath math="p(\lambda) = 0" /> の根を特性根という（Definition 4.1-2）。</p>
+                        <p className="mt-2">この方程式の特性多項式は</p>
+                        <BlockMath math="p(\lambda) = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = (\lambda - 1)(\lambda - 2)(\lambda - 3)" />
+                        <p className="mt-2">であり、特性根は <InlineMath math="1, 2, 3" /> である。相異なる実数根なので、Theorem 4.1-1 より一般解は</p>
+                        <BlockMath math="y = c_1e^x + c_2e^{2x} + c_3e^{3x}" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="4" number={3}>
-          <p>
-            特性方程式が複素共役根 <InlineMath math="\alpha \pm \beta i" /> を持つとき、
-            基本解系を構成する 2 つの実数関数を述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              Theorem 4.3-1 より、次の通りである：
-            </p>
-            <BlockMath math="e^{\alpha x} \cos \beta x, \quad e^{\alpha x} \sin \beta x" />
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="4" number={2}>
+                    <p>方程式 <InlineMath math="y'' + 4y' + 4y = 0" /> の一般解を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>特性多項式は <InlineMath math="\lambda^2 + 4\lambda + 4 = (\lambda + 2)^2" /> であり、<InlineMath math="-2" /> は2重根である。Theorem 4.2-1 より <InlineMath math="e^{-2x}" /> と <InlineMath math="xe^{-2x}" /> は解であり、Theorem 4.2-2 よりこれらは基本解系をなす。よって一般解は</p>
+                        <BlockMath math="y = (c_1 + c_2x)e^{-2x}" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="4" number={4}>
-          <p>
-            次の 2 階微分方程式の一般解を求めよ。
-            <BlockMath math="y'' - 5y' + 6y = 0" />
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 特性方程式の作成</b>
-              <br />
-              <BlockMath math="\lambda^2 - 5\lambda + 6 = 0" />
-            </p>
-            <p>
-              <b>2. 特性根の算出</b>
-              <br />
-              <BlockMath math="(\lambda - 2)(\lambda - 3) = 0 \implies \lambda = 2, 3" />
-            </p>
-            <p>
-              <b>3. 一般解の構成</b>
-              <br />
-              基本解系は <InlineMath math="\{e^{2x}, e^{3x}\}" /> である。よって一般解は：
-              <BlockMath math="y = c_1 e^{2x} + c_2 e^{3x}" />
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="4" number={3}>
+                    <p>方程式 <InlineMath math="y'' + 2y' + 5y = 0" /> の実数値の一般解を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>特性多項式は <InlineMath math="\lambda^2 + 2\lambda + 5" /> であり、根は</p>
+                        <BlockMath math="\lambda = \frac{-2 \pm \sqrt{4 - 20}}{2} = -1 \pm 2i" />
+                        <p className="mt-2">である。Theorem 4.3-1 より <InlineMath math="e^{-x}\cos 2x" />、<InlineMath math="e^{-x}\sin 2x" /> が実数値の基本解系であり、一般解は</p>
+                        <BlockMath math="y = e^{-x}(c_1\cos 2x + c_2\sin 2x)" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="4" number={5}>
-          <p>
-            次の 2 階微分方程式の一般解を求めよ。
-            <BlockMath math="y'' + 4y' + 4y = 0" />
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 特性方程式の作成</b>
-              <br />
-              <BlockMath math="\lambda^2 + 4\lambda + 4 = 0" />
-            </p>
-            <p>
-              <b>2. 特性根の算出</b>
-              <br />
-              <BlockMath math="(\lambda + 2)^2 = 0 \implies \lambda = -2 \ (\text{重根})" />
-            </p>
-            <p>
-              <b>3. 一般解の構成</b>
-              <br />
-              基本解系は <InlineMath math="\{e^{-2x}, x e^{-2x}\}" /> である。よって一般解は：
-              <BlockMath math="y = (c_1 + c_2 x) e^{-2x}" />
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="4" number={6}>
-          <p>
-            次の 2 階微分方程式の一般解を求めよ。
-            <BlockMath math="y'' - 2y' + 5y = 0" />
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 特性方程式の作成</b>
-              <br />
-              <BlockMath math="\lambda^2 - 2\lambda + 5 = 0" />
-            </p>
-            <p>
-              <b>2. 特性根の算出</b>
-              <br />
-              解の公式より：
-              <BlockMath math="\lambda = \frac{2 \pm \sqrt{4 - 20}}{2} = 1 \pm 2i" />
-              実部 <InlineMath math="\alpha = 1" />、虚部 <InlineMath math="\beta = 2" /> である。
-            </p>
-            <p>
-              <b>3. 一般解の構成</b>
-              <br />
-              基本解系は <InlineMath math="\{e^x \cos 2x, e^x \sin 2x\}" /> である。よって一般解は：
-              <BlockMath math="y = e^x (c_1 \cos 2x + c_2 \sin 2x)" />
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="4" number={7}>
-          <p>
-            次の初期値問題を解け。
-            <BlockMath math="y''' - y'' - y' + y = 0, \quad y(0)=1, y'(0)=0, y''(0)=0" />
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 特性方程式の作成</b>
-              <br />
-              <BlockMath math="\lambda^3 - \lambda^2 - \lambda + 1 = 0 \implies (\lambda - 1)^2(\lambda + 1) = 0" />
-              特性根は <InlineMath math="\lambda = 1" /> (重根) と <InlineMath math="\lambda = -1" /> である。
-            </p>
-            <p>
-              <b>2. 一般解の構成</b>
-              <br />
-              <BlockMath math="y = (c_1 + c_2 x) e^x + c_3 e^{-x}" />
-              <BlockMath math="y' = (c_1 + c_2 + c_2 x) e^x - c_3 e^{-x}" />
-              <BlockMath math="y'' = (c_1 + 2c_2 + c_2 x) e^x + c_3 e^{-x}" />
-            </p>
-            <p>
-              <b>3. 初期条件の代入</b>
-              <br />
-              <InlineMath math="x=0" /> を代入すると：
-              <BlockMath math="\begin{cases} c_1 + c_3 = 1 \\ c_1 + c_2 - c_3 = 0 \\ c_1 + 2c_2 + c_3 = 0 \end{cases}" />
-              これを解くと、<InlineMath math="c_1 = 3/4, c_2 = -1/2, c_3 = 1/4" /> を得る。
-            </p>
-            <p>
-              <b>4. 結論</b>
-              <br />
-              <BlockMath math="y = \left(\frac{3}{4} - \frac{1}{2}x\right) e^x + \frac{1}{4} e^{-x}" />
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="4" number={4}>
+                    <p>初期値問題 <InlineMath math="y'' - 2y' + 2y = 0" />、<InlineMath math="y(0) = 1" />、<InlineMath math="y'(0) = 0" /> を解け。</p>
+                    <ExerciseSolution>
+                        <p>特性多項式 <InlineMath math="\lambda^2 - 2\lambda + 2" /> の根は <InlineMath math="1 \pm i" /> なので、Theorem 4.3-1 より一般解は <InlineMath math="y = e^x(c_1\cos x + c_2\sin x)" /> である。微分すると</p>
+                        <BlockMath math="y' = e^x\bigl((c_1 + c_2)\cos x + (c_2 - c_1)\sin x\bigr)" />
+                        <p className="mt-2">である。<InlineMath math="y(0) = c_1 = 1" />、<InlineMath math="y'(0) = c_1 + c_2 = 0" /> より <InlineMath math="c_2 = -1" /> であり、解は</p>
+                        <BlockMath math="y = e^x(\cos x - \sin x)" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="4" number={8}>
-          <p>
-            抵抗のあるばね振り子の方程式 <InlineMath math="\ddot{y} + 2\gamma\dot{y} + 4y = 0" /> において、
-            解が<b>不足減衰</b>（振動しながら減衰する）となるための減衰係数 <InlineMath math="\gamma \ (> 0)" /> の範囲を求めよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              特性方程式は <InlineMath math="\lambda^2 + 2\gamma\lambda + 4 = 0" /> である。
-              解が振動（不足減衰）となるためには、特性根が虚数（複素共役根）でなければならない。
-            </p>
-            <p>
-              2 次方程式の判別式 <InlineMath math="D/4" /> を考えると：
-              <BlockMath math="D/4 = \gamma^2 - 4" />
-            </p>
-            <p>
-              虚数解をもつ条件は <InlineMath math="D/4 < 0" /> なので：
-              <BlockMath math="\gamma^2 < 4 \implies -2 < \gamma < 2" />
-            </p>
-            <p>
-              <InlineMath math="\gamma > 0" /> の条件と合わせると、求める範囲は <b><InlineMath math="0 < \gamma < 2" /></b> となる。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="4" number={5}>
+                    <p>次の方程式の実数値の一般解を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="y^{(4)} - y = 0" /></p>
+                    <p className="mt-2">(2) <InlineMath math="y^{(4)} + 2y'' + y = 0" /></p>
+                    <ExerciseSolution>
+                        <p>(1) 特性多項式は <InlineMath math="\lambda^4 - 1 = (\lambda - 1)(\lambda + 1)(\lambda^2 + 1)" /> であり、根は <InlineMath math="1, -1, \pm i" /> である。Theorem 4.4-1 より一般解は</p>
+                        <BlockMath math="y = c_1e^x + c_2e^{-x} + c_3\cos x + c_4\sin x" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(2) 特性多項式は <InlineMath math="\lambda^4 + 2\lambda^2 + 1 = (\lambda^2 + 1)^2" /> であり、<InlineMath math="\pm i" /> がそれぞれ2重根である。Theorem 4.3-2 より <InlineMath math="\cos x" />、<InlineMath math="\sin x" />、<InlineMath math="x\cos x" />、<InlineMath math="x\sin x" /> が基本解系であり（Theorem 4.4-1）、一般解は</p>
+                        <BlockMath math="y = (c_1 + c_2x)\cos x + (c_3 + c_4x)\sin x" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="4" number={9}>
-          <p>
-            次の 4 階微分方程式の一般解を求めよ。
-            <BlockMath math="y^{(4)} + 2y'' + y = 0" />
-          </p>
-          <ExerciseSolution>
-            <p>
-              <b>1. 特性方程式の作成</b>
-              <br />
-              <BlockMath math="\lambda^4 + 2\lambda^2 + 1 = 0 \implies (\lambda^2 + 1)^2 = 0" />
-            </p>
-            <p>
-              <b>2. 特性根の算出</b>
-              <br />
-              <InlineMath math="\lambda^2 = -1" /> より <InlineMath math="\lambda = \pm i" /> である。
-              これらがそれぞれ 2 重根（重複度 2）となる。
-            </p>
-            <p>
-              <b>3. 一般解の構成</b>
-              <br />
-              複素重根（Theorem 4.3-2）の規則に従い、基本解は：
-              <BlockMath math="\{\cos x, \sin x, x \cos x, x \sin x\}" />
-              である。よって一般解は：
-              <BlockMath math="y = (c_1 + c_2 x) \cos x + (c_3 + c_4 x) \sin x" />
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="4" number={6}>
+                    <p>微分作用素を <InlineMath math="D = d/dx" /> と書く。次を、直接の計算と指数シフト公式の両方で確かめよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="(D - 2)^2(xe^{2x}) = 0" /></p>
+                    <p className="mt-2">(2) <InlineMath math="(D - 2)^3(x^2e^{2x}) = 0" /></p>
+                    <ExerciseSolution>
+                        <p>（直接の計算）(1) <InlineMath math="(D - 2)(xe^{2x}) = e^{2x} + 2xe^{2x} - 2xe^{2x} = e^{2x}" /> であり、<InlineMath math="(D - 2)e^{2x} = 2e^{2x} - 2e^{2x} = 0" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="(D - 2)(x^2e^{2x}) = 2xe^{2x} + 2x^2e^{2x} - 2x^2e^{2x} = 2xe^{2x}" /> であり、(1) の計算から <InlineMath math="(D - 2)^2(2xe^{2x}) = 0" /> である。</p>
+                        <p className="mt-2">（指数シフト公式）Lemma 4.2-1 で <InlineMath math="\lambda = 2" /> とすると、<InlineMath math="p(\mu) = (\mu - 2)^k" /> に対し <InlineMath math="p(\mu + 2) = \mu^k" /> なので</p>
+                        <BlockMath math="(D - 2)^k\bigl(u\,e^{2x}\bigr) = e^{2x}D^ku" />
+                        <p className="mt-2">である。(1) は <InlineMath math="e^{2x}D^2x = 0" />、(2) は <InlineMath math="e^{2x}D^3x^2 = 0" /> となり、どちらも成り立つ。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="4" number={10}>
-          <p>
-            特性方程式が 2 重根 <InlineMath math="\lambda" /> を持つとき、
-            <InlineMath math="y = x e^{\lambda x}" /> が元の微分方程式 <InlineMath math="a y'' + b y' + c y = 0" /> の解になることを、
-            実際に代入して証明せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              特性方程式 <InlineMath math="a\lambda^2 + b\lambda + c = 0" /> が重根 <InlineMath math="\lambda" /> を持つとき、
-              重根の性質より <b><InlineMath math="\lambda = -b/2a" /></b> であり、かつ <b><InlineMath math="a\lambda^2 + b\lambda + c = 0" /></b> である。
-              また、 <InlineMath math="2a\lambda + b = 0" /> も成り立つ。
-            </p>
-            <p>
-              <InlineMath math="y = x e^{\lambda x}" /> を微分すると：
-              <BlockMath math="\begin{aligned} y' &= e^{\lambda x} + \lambda x e^{\lambda x} = (1 + \lambda x) e^{\lambda x} \\ y'' &= \lambda e^{\lambda x} + \lambda(1 + \lambda x) e^{\lambda x} = (2\lambda + \lambda^2 x) e^{\lambda x} \end{aligned}" />
-            </p>
-            <p>
-              これらを方程式の左辺に代入すると：
-              <BlockMath math="\begin{aligned} &ay'' + by' + cy \\ &= a(2\lambda + \lambda^2 x)e^{\lambda x} + b(1 + \lambda x)e^{\lambda x} + c(x e^{\lambda x}) \\ &= \left[ (a\lambda^2 + b\lambda + c)x + (2a\lambda + b) \right] e^{\lambda x} \end{aligned}" />
-            </p>
-            <p>
-              ここで、特性方程式の値は 0 であり、また重根の条件より <InlineMath math="2a\lambda + b = 0" /> なので：
-              <BlockMath math="\text{左辺} = [ 0 \cdot x + 0 ] e^{\lambda x} = 0" />
-            </p>
-            <p>
-              よって、 <InlineMath math="y = x e^{\lambda x}" /> は方程式を満たす解であることが証明された。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="4" number={7}>
+                    <p><InlineMath math="xe^{-x}" /> と <InlineMath math="\sin 2x" /> をともに解にもつ、実数係数の定数係数斉次線形方程式で、階数が最小のものを一つ求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="xe^{-x}" /> が解であるためには、<InlineMath math="-1" /> が特性多項式の2重以上の根でなければならない（Theorem 4.4-1 の基本解系の形）。<InlineMath math="\sin 2x = (e^{2ix} - e^{-2ix})/(2i)" /> が解であるためには <InlineMath math="\pm 2i" /> が根でなければならない。係数が実数なので、<InlineMath math="2i" /> が根なら共役 <InlineMath math="-2i" /> も根である。よって特性多項式は <InlineMath math="(\lambda + 1)^2(\lambda^2 + 4)" /> で割り切れ、階数は 4 以上である。</p>
+                        <BlockMath math="(\lambda + 1)^2(\lambda^2 + 4) = \lambda^4 + 2\lambda^3 + 5\lambda^2 + 8\lambda + 4" />
+                        <p className="mt-2">なので、方程式</p>
+                        <BlockMath math="y^{(4)} + 2y''' + 5y'' + 8y' + 4y = 0" />
+                        <p className="mt-2">が求めるものである。実際、Theorem 4.4-1 より一般解は <InlineMath math="(c_1 + c_2x)e^{-x} + c_3\cos 2x + c_4\sin 2x" /> であり、<InlineMath math="xe^{-x}" /> と <InlineMath math="\sin 2x" /> を含む。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p><InlineMath math="\lambda_1, \ldots, \lambda_n" /> を相異なる実数とする。関数 <InlineMath math="e^{\lambda_1x}, \ldots, e^{\lambda_nx}" /> が <InlineMath math="\mathbb{R}" /> 上で一次独立であることを、<InlineMath math="n" /> に関する帰納法で示せ。（Theorem 4.1-1）</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n = 1" /> のとき、<InlineMath math="c_1e^{\lambda_1x} = 0" /> なら <InlineMath math="e^{\lambda_1x} > 0" /> より <InlineMath math="c_1 = 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="n - 1" /> 個の場合に成り立つとし、すべての <InlineMath math="x" /> で</p>
+                        <BlockMath math="c_1e^{\lambda_1x} + \cdots + c_ne^{\lambda_nx} = 0" />
+                        <p className="mt-2">とする。両辺に <InlineMath math="e^{-\lambda_nx}" /> を掛けると <InlineMath math="\sum_{k=1}^{n-1}c_ke^{(\lambda_k - \lambda_n)x} + c_n = 0" /> であり、これを微分すると</p>
+                        <BlockMath math="\sum_{k=1}^{n-1}c_k(\lambda_k - \lambda_n)e^{(\lambda_k - \lambda_n)x} = 0" />
+                        <p className="mt-2">となる。<InlineMath math="\lambda_k - \lambda_n" />（<InlineMath math="k = 1, \ldots, n - 1" />）は相異なるので、帰納法の仮定より <InlineMath math="c_k(\lambda_k - \lambda_n) = 0" /> である。<InlineMath math="\lambda_k \neq \lambda_n" /> より <InlineMath math="c_1 = \cdots = c_{n-1} = 0" /> であり、最初の式から <InlineMath math="c_ne^{\lambda_nx} = 0" />、すなわち <InlineMath math="c_n = 0" /> である。よって一次独立である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="4" number={9}>
+                    <p><InlineMath math="\gamma > 0" />、<InlineMath math="\omega > 0" /> を定数とする。減衰振動の方程式 <InlineMath math="y'' + 2\gamma y' + \omega^2y = 0" /> のすべての解は、<InlineMath math="x \to \infty" /> で 0 に収束することを示せ。</p>
+                    <ExerciseSolution>
+                        <p>特性多項式 <InlineMath math="\lambda^2 + 2\gamma\lambda + \omega^2" /> の根は <InlineMath math="\lambda = -\gamma \pm \sqrt{\gamma^2 - \omega^2}" /> である。</p>
+                        <p className="mt-2">（<InlineMath math="\gamma > \omega" /> のとき）根は相異なる実数 <InlineMath math="\lambda_\pm = -\gamma \pm \sqrt{\gamma^2 - \omega^2}" /> である。<InlineMath math="\sqrt{\gamma^2 - \omega^2} < \gamma" /> なので、どちらも負である。一般解 <InlineMath math="c_1e^{\lambda_+x} + c_2e^{\lambda_-x}" /> は 0 に収束する。</p>
+                        <p className="mt-2">（<InlineMath math="\gamma = \omega" /> のとき）<InlineMath math="-\gamma" /> が2重根であり、一般解は <InlineMath math="(c_1 + c_2x)e^{-\gamma x}" /> である（Theorem 4.2-2）。<InlineMath math="xe^{-\gamma x} \to 0" /> なので、0 に収束する。</p>
+                        <p className="mt-2">（<InlineMath math="\gamma < \omega" /> のとき）根は <InlineMath math="-\gamma \pm i\nu" />（<InlineMath math="\nu = \sqrt{\omega^2 - \gamma^2} > 0" />）であり、一般解は <InlineMath math="e^{-\gamma x}(c_1\cos\nu x + c_2\sin\nu x)" /> である（Theorem 4.3-1）。</p>
+                        <BlockMath math="|y(x)| \leq (|c_1| + |c_2|)e^{-\gamma x} \to 0" />
+                        <p className="mt-2">である。いずれの場合もすべての解が 0 に収束する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="4" number={10}>
+                    <p>実数係数の多項式 <InlineMath math="p" /> に対し、複素数値関数 <InlineMath math="\phi = u + iv" />（<InlineMath math="u, v" /> は実数値）が <InlineMath math="p(D)\phi = 0" /> をみたすならば、<InlineMath math="u" />、<InlineMath math="v" /> も <InlineMath math="p(D)y = 0" /> の解であることを示せ（Proposition 4.3-1）。さらに <InlineMath math="\alpha, \beta \in \mathbb{R}" />、<InlineMath math="\beta \neq 0" /> のとき、<InlineMath math="u = e^{\alpha x}\cos\beta x" />、<InlineMath math="v = e^{\alpha x}\sin\beta x" /> について <InlineMath math="W[u, v] = \beta e^{2\alpha x}" /> を示し、両者が一次独立であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p>複素数値関数の微分は実部と虚部をそれぞれ微分したものなので、<InlineMath math="D^k\phi = D^ku + iD^kv" /> である。<InlineMath math="p" /> の係数は実数なので</p>
+                        <BlockMath math="p(D)\phi = p(D)u + i\,p(D)v" />
+                        <p className="mt-2">であり、<InlineMath math="p(D)u" />、<InlineMath math="p(D)v" /> は実数値である。これが 0 なので、実部と虚部を比べて <InlineMath math="p(D)u = 0" />、<InlineMath math="p(D)v = 0" /> を得る。</p>
+                        <p className="mt-2">次に、<InlineMath math="u' = e^{\alpha x}(\alpha\cos\beta x - \beta\sin\beta x)" />、<InlineMath math="v' = e^{\alpha x}(\alpha\sin\beta x + \beta\cos\beta x)" /> なので</p>
+                        <BlockMath math="\begin{aligned} W[u, v] &= uv' - u'v \\ &= e^{2\alpha x}\bigl(\cos\beta x(\alpha\sin\beta x + \beta\cos\beta x) - \sin\beta x(\alpha\cos\beta x - \beta\sin\beta x)\bigr) \\ &= \beta e^{2\alpha x} \end{aligned}" />
+                        <p className="mt-2">である。<InlineMath math="\beta \neq 0" /> よりどの点でも <InlineMath math="W \neq 0" /> であり、Proposition 3.2-1 より <InlineMath math="u" />、<InlineMath math="v" /> は一次独立である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

@@ -1,4 +1,4 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,8 +6,7 @@ export default function EuclideanAlgorithm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                数千年にわたり受け継がれてきた「ユークリッドの互除法」は、最大公約数を求めるための最も美しく、力強いアルゴリズムです。
-                その根底には、整数の「割り算」に関する根本的な定理があります。
+                §1.2 では約数を列挙して最大公約数を求めましたが、数が大きくなるとこの方法は現実的ではありません。本節では、割り算をくり返すだけで最大公約数が求まるユークリッドの互除法を学びます。その土台となるのは、余りのある割り算がただ一通りにできるという除算の原理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,119 +14,137 @@ export default function EuclideanAlgorithm() {
             <h2 className="text-2xl font-bold mt-8 mb-6">除算の原理</h2>
 
             <p>
-                「余りのある割り算」が常にただ一通りに定まるという事実は、整数論のすべての議論を支える土台となります。
+                <InlineMath math="47" /> を <InlineMath math="13" /> で割ると、商が <InlineMath math="3" /> で余りが <InlineMath math="8" /> です。このとき余りは割る数 <InlineMath math="13" /> より小さく選びます。この条件のもとで商と余りがただ一組に決まることを、きちんと証明しておきます。証明では、整数の<b>整列性</b>（空でない非負整数の集合には最小元が存在する）を使います。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (除算の原理)">
-                <p>
-                    整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> に対して、
-                    <BlockMath math="a = bq + r, \quad 0 \le r < b" />
-                    を満たす整数 <InlineMath math="q" /> （商）と <InlineMath math="r" /> （余り）が、ただ一組だけ存在する。
-                </p>
+                <p>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> に対し、</p>
+                <BlockMath math="a = bq + r, \quad 0 \leq r < b" />
+                <p className="mt-2">をみたす整数 <InlineMath math="q, r" /> がただ一組存在する。この事実を<b>除算の原理（割り算の原理、division algorithm）</b>という。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><strong>1. 存在性</strong><br />
-                    集合 <InlineMath math="S = \{a - bk \mid k \in \mathbb{Z}, a - bk \ge 0\}" /> を考える。
-                    <InlineMath math="a" /> が正ならば <InlineMath math="k=0" /> で <InlineMath math="a \in S" />、
-                    <InlineMath math="a" /> が負ならば十分小さな <InlineMath math="k" /> を選ぶことで <InlineMath math="a - bk > 0" /> とできるため、 <InlineMath math="S" /> は空でない。
-                    整数の整列性（空でない非負整数の集合には最小元が存在する）より、 <InlineMath math="S" /> の最小元を <InlineMath math="r" /> とおく。
-                    このときある整数 <InlineMath math="q" /> が存在して <InlineMath math="r = a - bq \ge 0" /> すなわち <InlineMath math="a = bq + r" /> と書ける。
-                    もし <InlineMath math="r \ge b" /> とすると、 <InlineMath math="r - b = a - b(q+1) \ge 0" /> となり、 <InlineMath math="r - b \in S" /> である。
-                    これは <InlineMath math="r" /> が最小元であることに矛盾するため、 <InlineMath math="r < b" /> である。
-                </p>
-                <p><strong>2. 一意性</strong><br />
-                    <InlineMath math="a = bq + r = bq' + r'" /> （ <InlineMath math="0 \le r, r' < b" /> ）の2通りの表現があると仮定する。
-                    このとき <InlineMath math="b(q - q') = r' - r" /> である。
-                    辺々の絶対値をとると <InlineMath math="|b(q - q')| = |r' - r|" /> となるが、
-                    もし <InlineMath math="q \neq q'" /> ならば左辺は <InlineMath math="b" /> 以上、右辺は <InlineMath math="b" /> より小さいため矛盾する。
-                    ゆえに <InlineMath math="q = q'" /> であり、必然的に <InlineMath math="r = r'" /> となる。
-                </p>
+                <p>存在を示す。集合 <InlineMath math="S = \{a - bk \mid k \in \mathbb{Z},\ a - bk \geq 0\}" /> を考える。<InlineMath math="k = -|a|" /> とすると <InlineMath math="a - bk = a + b|a| \geq a + |a| \geq 0" /> なので（<InlineMath math="b \geq 1" /> を使った）、<InlineMath math="S" /> は空でない非負整数の集合である。整列性により <InlineMath math="S" /> には最小元 <InlineMath math="r" /> があり、ある整数 <InlineMath math="q" /> について <InlineMath math="r = a - bq \geq 0" />、すなわち <InlineMath math="a = bq + r" /> である。もし <InlineMath math="r \geq b" /> なら <InlineMath math="r - b = a - b(q + 1) \geq 0" /> は <InlineMath math="S" /> の元で、<InlineMath math="r" /> より小さいので最小性に反する。よって <InlineMath math="0 \leq r < b" /> である。</p>
+                <p className="mt-2">一意性を示す。<InlineMath math="a = bq + r = bq' + r'" />、<InlineMath math="0 \leq r, r' < b" /> とする。差をとると <InlineMath math="b(q - q') = r' - r" /> なので <InlineMath math="b \mid (r' - r)" /> である。一方 <InlineMath math="-b < r' - r < b" />、すなわち <InlineMath math="|r' - r| < b" /> である。もし <InlineMath math="r' - r \neq 0" /> なら Proposition 1.1-3 より <InlineMath math="b \leq |r' - r|" /> となり矛盾する。よって <InlineMath math="r = r'" /> であり、<InlineMath math="b(q - q') = 0" />、<InlineMath math="b \neq 0" /> から <InlineMath math="q = q'" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.3-1 (割り算の例)">
-                <p>
-                    <InlineMath math="a = 47, \ b = 13" /> のとき、
-                    <BlockMath math="47 = 13 \times 3 + 8" />
-                    であり、商 <InlineMath math="q = 3" />、余り <InlineMath math="r = 8" /> となる。
-                    余り <InlineMath math="r" /> が <InlineMath math="0 \le 8 < 13" /> を満たしていることに注目せよ。
-                </p>
+            <p>
+                除算の原理で得られる <InlineMath math="q" /> と <InlineMath math="r" /> に、名前と記号を与えておきます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 1.3-1 (商と余り)">
+                <p>Theorem 1.3-1 の <InlineMath math="q" /> を <InlineMath math="a" /> を <InlineMath math="b" /> で割った<b>商（quotient）</b>、<InlineMath math="r" /> を<b>余り（remainder、剰余）</b>という。余り <InlineMath math="r" /> を <InlineMath math="a \bmod b" /> と書く。</p>
+
             </ContentBox>
+
+            <ContentBox type="example" title="Example 1.3-1 (商と余りの計算)">
+                <p>(1) <InlineMath math="a = 47" />、<InlineMath math="b = 13" /> のとき <InlineMath math="47 = 13 \times 3 + 8" /> であり、商は <InlineMath math="3" />、余りは <InlineMath math="47 \bmod 13 = 8" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="a = -47" />、<InlineMath math="b = 13" /> のとき、<InlineMath math="-47 = 13 \times (-3) + (-8)" /> は余りが負になるので条件をみたさない。条件 <InlineMath math="0 \leq r < 13" /> をみたすのは</p>
+                <BlockMath math="-47 = 13 \times (-4) + 5" />
+                <p className="mt-2">であり、商は <InlineMath math="-4" />、余りは <InlineMath math="(-47) \bmod 13 = 5" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                負の数を割るときは、余りが <InlineMath math="0" /> 以上になるように商を一つ小さくとる点に注意してください。こうして余りの範囲を固定したことで、一意性が保証されています。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">互除法を支える補題</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">互除法の原理</h2>
 
             <p>
-                互除法がなぜ成立するのか。その秘密は「余り」を計算しても最大公約数が変わらないという性質にあります。
+                ユークリッドの互除法の鍵は、割り算をしても最大公約数が変わらないという次の補題です。
             </p>
 
             <ContentBox type="lemma" title="Lemma 1.3-1 (互除法の基本補題)">
-                <p>
-                    <InlineMath math="a, b, q, r" /> が <InlineMath math="a = bq + r" /> を満たすならば、
-                    <BlockMath math="\gcd(a, b) = \gcd(b, r)" />
-                    が成り立つ。
-                </p>
+                <p>整数 <InlineMath math="a, b, q, r" /> が <InlineMath math="a = bq + r" /> をみたすとする。このとき <InlineMath math="a, b" /> の公約数全体と <InlineMath math="b, r" /> の公約数全体は一致する。特に <InlineMath math="b \neq 0" /> ならば</p>
+                <BlockMath math="\gcd(a, b) = \gcd(b, r)" />
+                <p className="mt-2">である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    集合 <InlineMath math="D(a, b)" /> を <InlineMath math="a, b" /> の公約数全体の集合とする。
-                    <br />1. <InlineMath math="d \in D(a, b)" /> ならば、 <InlineMath math="d \mid a" /> かつ <InlineMath math="d \mid b" />。
-                    整除の線形性より <InlineMath math="d \mid (a - bq)" /> であるから <InlineMath math="d \mid r" />。よって <InlineMath math="d \in D(b, r)" />。
-                    <br />2. 逆に <InlineMath math="d \in D(b, r)" /> ならば、 <InlineMath math="d \mid b" /> かつ <InlineMath math="d \mid r" />。
-                    同様に <InlineMath math="d \mid (bq + r)" /> であるから <InlineMath math="d \mid a" />。よって <InlineMath math="d \in D(a, b)" />。
-                    <br />以上より <InlineMath math="D(a, b) = D(b, r)" /> である。公約数の集合が一致する以上、その最大値も一致する。
-                </p>
+                <p><InlineMath math="c" /> を <InlineMath math="a, b" /> の公約数とする。<InlineMath math="r = a - bq" /> なので、Proposition 1.1-2 より <InlineMath math="c \mid r" /> であり、<InlineMath math="c" /> は <InlineMath math="b, r" /> の公約数である。</p>
+                <p className="mt-2">逆に <InlineMath math="c" /> を <InlineMath math="b, r" /> の公約数とする。<InlineMath math="a = bq + r" /> なので、Proposition 1.1-2 より <InlineMath math="c \mid a" /> であり、<InlineMath math="c" /> は <InlineMath math="a, b" /> の公約数である。</p>
+                <p className="mt-2">よって二つの公約数の集合は一致する。<InlineMath math="b \neq 0" /> ならどちらの最大公約数も定義され、同じ集合の最大値なので等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                補題の主張を、公約数を実際に列挙して確かめてみます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-2 (公約数の集合の一致)">
+                <p><InlineMath math="91 = 35 \times 2 + 21" /> である。<InlineMath math="91 = 7 \times 13" /> の正の約数は <InlineMath math="1, 7, 13, 91" />、<InlineMath math="35" /> の正の約数は <InlineMath math="1, 5, 7, 35" /> なので、<InlineMath math="91, 35" /> の正の公約数は <InlineMath math="1, 7" /> である。一方 <InlineMath math="21" /> の正の約数は <InlineMath math="1, 3, 7, 21" /> なので、<InlineMath math="35, 21" /> の正の公約数も <InlineMath math="1, 7" /> であり、Lemma 1.3-1 のとおり一致する。<InlineMath math="\gcd(91, 35) = \gcd(35, 21) = 7" /> である。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ユークリッドの互除法</h2>
 
+            <p>
+                Lemma 1.3-1 をくり返し使うと、最大公約数を求める問題をどんどん小さな数の問題に置き換えられます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 1.3-2 (ユークリッドの互除法)">
-                <p>
-                    <InlineMath math="a > b > 0" /> とする。割り算を繰り返し、
-                    <BlockMath math="\begin{aligned} a &= b q_1 + r_1 && (0 \le r_1 < b) \\ b &= r_1 q_2 + r_2 && (0 \le r_2 < r_1) \\ r_1 &= r_2 q_3 + r_3 && (0 \le r_3 < r_2) \\ & \vdots \end{aligned}" />
-                    としていくと、余りは必ず減少していき、いずれ 0 になる。
-                    最後に 0 でない余りが得られたときのその値が、 <InlineMath math="\gcd(a, b)" /> である。
-                </p>
+                <p><InlineMath math="a > b > 0" /> とし、<InlineMath math="r_0 = a" />、<InlineMath math="r_1 = b" /> とおく。<InlineMath math="r_k > 0" /> である限り、除算の原理により</p>
+                <BlockMath math="r_{k-1} = r_k q_k + r_{k+1}, \quad 0 \leq r_{k+1} < r_k" />
+                <p className="mt-2">と <InlineMath math="q_k, r_{k+1}" /> を定める。このとき有限回の後にある <InlineMath math="n \geq 1" /> で <InlineMath math="r_{n+1} = 0" /> となり、最後の <InlineMath math="0" /> でない余り <InlineMath math="r_n" /> について</p>
+                <BlockMath math="\gcd(a, b) = r_n" />
+                <p className="mt-2">が成り立つ。この手順を<b>ユークリッドの互除法（Euclidean algorithm）</b>という。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    除算の原理より、余りの連鎖は <InlineMath math="b > r_1 > r_2 > r_3 > \dots \ge 0" /> となる。
-                    非負整数の各項が厳密に減少しているため、この手続きは有限回（高々 <InlineMath math="b" /> 回）で終了し、ある <InlineMath math="n" /> で <InlineMath math="r_n = 0" /> となる。
-                    このとき、互除法の基本補題（Lemma 1.3-1）により、
-                    <BlockMath math="\gcd(a, b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \dots = \gcd(r_{n-1}, r_n)" />
-                    が成り立つ。 <InlineMath math="r_n = 0" /> であるから、 <InlineMath math="\gcd(r_{n-1}, 0) = r_{n-1}" /> である。
-                    ゆえに、最後に 0 でない余り <InlineMath math="r_{n-1}" /> が最大公約数に一致する。
-                </p>
+                <p>停止性を示す。余りの列は <InlineMath math="r_1 > r_2 > r_3 > \cdots \geq 0" /> と真に減少する非負整数の列である。<InlineMath math="r_1 = b" /> から始まって毎回少なくとも <InlineMath math="1" /> ずつ減るので、高々 <InlineMath math="b" /> 回の割り算で <InlineMath math="0" /> に達する。最初に <InlineMath math="0" /> になる番号を <InlineMath math="n + 1" /> とすると <InlineMath math="r_n > 0" />、<InlineMath math="r_{n+1} = 0" /> である。</p>
+                <p className="mt-2">最大公約数を求める。各 <InlineMath math="k = 1, \ldots, n" /> について <InlineMath math="r_{k-1} = r_k q_k + r_{k+1}" />、<InlineMath math="r_k \neq 0" /> なので、Lemma 1.3-1 より <InlineMath math="\gcd(r_{k-1}, r_k) = \gcd(r_k, r_{k+1})" /> である。これをつなげると</p>
+                <BlockMath math="\gcd(a, b) = \gcd(r_0, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0)" />
+                <p className="mt-2">となる。Proposition 1.2-1 (2) より <InlineMath math="\gcd(r_n, 0) = r_n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.3-2 (互除法による計算)">
-                <p><strong>問題：</strong> <InlineMath math="\gcd(252, 105)" /> を求めよ。</p>
-                <div className="mt-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                    <BlockMath math="\begin{aligned} 252 &= 105 \times 2 + 42 \\ 105 &= 42 \times 2 + 21 \\ 42 &= 21 \times 2 + 0 \end{aligned}" />
-                    最後に 0 でない余りは 21 である。したがって、 <InlineMath math="\gcd(252, 105) = 21" /> である。
-                </div>
+            <p>
+                具体的な数で計算してみましょう。割り算の式を縦に並べると見通しがよくなります。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-3 (互除法による計算)">
+                <p><InlineMath math="\gcd(252, 105)" /> を求める。</p>
+                <BlockMath math="\begin{aligned} 252 &= 105 \times 2 + 42 \\ 105 &= 42 \times 2 + 21 \\ 42 &= 21 \times 2 + 0 \end{aligned}" />
+                <p className="mt-2">最後の <InlineMath math="0" /> でない余りは <InlineMath math="21" /> なので、<InlineMath math="\gcd(252, 105) = 21" /> である。実際 <InlineMath math="252 = 21 \times 12" />、<InlineMath math="105 = 21 \times 5" /> で、<InlineMath math="12" /> と <InlineMath math="5" /> の公約数は <InlineMath math="1" /> だけである。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 1.3-4 (約数の列挙との比較)">
+                <p><InlineMath math="\gcd(1071, 462)" /> を求める。</p>
+                <BlockMath math="\begin{aligned} 1071 &= 462 \times 2 + 147 \\ 462 &= 147 \times 3 + 21 \\ 147 &= 21 \times 7 + 0 \end{aligned}" />
+                <p className="mt-2">よって <InlineMath math="\gcd(1071, 462) = 21" /> である。約数を列挙する方法では <InlineMath math="462" /> 以下の数を一つずつ調べる必要があるが、互除法では割り算 <InlineMath math="3" /> 回で済む。</p>
+
+            </ContentBox>
+
+            <p>
+                互除法は、紀元前から使われ続けている計算法です。その来歴に触れておきます。
+            </p>
+
+            <ContentBox type="remark" title="最古のアルゴリズム">
+                <p>互除法は、紀元前300年ごろに編まれたユークリッドの『原論』第7巻に記されています。手順が明確で必ず停止し、正しい答えを返すという、現代のアルゴリズムの条件をすべて備えた、現存する最古のアルゴリズムの一つです。『原論』では割り算ではなく「大きい方から小さい方を引く」操作をくり返す形で書かれており、「互いに除く」という名前はここに由来します。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>除算の原理</strong>： あまりの概念が「一意に定まる」ことが論理の正当性を保証している。</li>
-                    <li><strong>効率的な削減</strong>： 互除法は「大きな数どうしの最大公約数」を「小さな数どうしの最大公約数」へと段階的にすり替えていく手法。</li>
-                    <li><strong>コンピュータの基盤</strong>： このアルゴリズムの簡潔さと速さは、現代の暗号処理などの高速化を陰で支えている。</li>
+                    <li>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> について、<InlineMath math="a = bq + r" />、<InlineMath math="0 \leq r < b" /> をみたす商 <InlineMath math="q" /> と余り <InlineMath math="r" /> がただ一組存在する（Theorem 1.3-1）。</li>
+                    <li><InlineMath math="a = bq + r" /> ならば <InlineMath math="a, b" /> の公約数と <InlineMath math="b, r" /> の公約数は一致し、<InlineMath math="\gcd(a, b) = \gcd(b, r)" /> である（Lemma 1.3-1）。</li>
+                    <li>割り算をくり返すと有限回で余りが <InlineMath math="0" /> になり、最後の <InlineMath math="0" /> でない余りが最大公約数である（Theorem 1.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

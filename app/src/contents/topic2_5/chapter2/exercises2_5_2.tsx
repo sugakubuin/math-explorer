@@ -8,30 +8,31 @@ export default function Exercises2_5_Chapter2() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> に対して、<b>内部（Interior）</b>と<b>閉包（Closure）</b>を最大・最小の概念を用いて定義せよ。</p>
+                    <p>位相空間 <InlineMath math="(X, \mathcal{O})" /> の閉集合の定義を述べ、閉集合全体のなす族が満たす3つの性質を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 2.2-1 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>内部 <InlineMath math="\mathrm{Int}(A)" />：</b> <InlineMath math="A" /> に含まれる最大の開部分集合。</li>
-                            <li><b>閉包 <InlineMath math="\overline{A}" />：</b> <InlineMath math="A" /> を包含する最小の閉集合。</li>
-                        </ul>
+                        <p>部分集合 <InlineMath math="F \subset X" /> が閉集合であるとは、補集合 <InlineMath math="X \setminus F" /> が開集合であることをいう。</p>
+                        <p className="mt-2">Proposition 2.1-1 より、閉集合全体の族 <InlineMath math="\mathcal{F}" /> について次が成り立つ。</p>
+                        <p className="mt-2">(1) <InlineMath math="\emptyset, X \in \mathcal{F}" />。</p>
+                        <p className="mt-2">(2) 有限個の閉集合の和集合は閉集合である。</p>
+                        <p className="mt-2">(3) 任意個の閉集合の共通部分は閉集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>位相空間 <InlineMath math="X" /> が<b>可分（Separable）</b>であることの定義を答えよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> の内部 <InlineMath math="\mathrm{Int}(A)" />、閉包 <InlineMath math="\overline{A}" />、境界 <InlineMath math="\partial A" /> の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.3-2 より、<InlineMath math="X" /> が可算な稠密部分集合を持つとき、<InlineMath math="X" /> は可分であるという。</p>
+                        <p>Definition 2.2-1 と Definition 2.2-2 より、次のとおりである。</p>
+                        <p className="mt-2">内部：<InlineMath math="A" /> に含まれるすべての開集合の和集合 <InlineMath math="\mathrm{Int}(A) = \bigcup \{ U \in \mathcal{O} \mid U \subset A \}" />。</p>
+                        <p className="mt-2">閉包：<InlineMath math="A" /> を含むすべての閉集合の共通部分 <InlineMath math="\overline{A} = \bigcap \{ F \mid A \subset F,\ X \setminus F \in \mathcal{O} \}" />。</p>
+                        <p className="mt-2">境界：<InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A)" />。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p><b>第一可算公理 (C1)</b> と<b>第二可算公理 (C2)</b> の定義を答えよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> が稠密であることの定義と、可分空間の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>第一可算公理 (C1)：</b> 各点 <InlineMath math="x \in X" /> に対して、可算な近傍基が存在すること。</li>
-                            <li><b>第二可算公理 (C2)：</b> 位相空間が可算な開基を持つこと。</li>
-                        </ul>
+                        <p>Definition 2.3-1 より、<InlineMath math="A" /> が <InlineMath math="X" /> で稠密であるとは <InlineMath math="\overline{A} = X" /> が成り立つことをいう。</p>
+                        <p className="mt-2">Definition 2.3-2 より、<InlineMath math="X" /> が可分であるとは、<InlineMath math="X" /> の可算な稠密部分集合が存在することをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -40,46 +41,40 @@ export default function Exercises2_5_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>実数 <InlineMath math="\mathbb{R}" /> 上の通常の位相において、部分集合 <InlineMath math="A = (0, 1] \cup \{2\}" /> に対する以下の集合を求めよ。</p>
-                    <ol className="list-decimal list-inside space-y-1 mt-2 ml-4">
-                        <li>内部 <InlineMath math="\mathrm{Int}(A)" /></li>
-                        <li>閉包 <InlineMath math="\overline{A}" /></li>
-                        <li>境界 <InlineMath math="\partial A" /></li>
-                    </ol>
+                    <p><InlineMath math="\mathbb{R}" /> の通常の位相で、<InlineMath math="A = (0, 1] \cup \{2\}" /> とする。<InlineMath math="\mathrm{Int}(A)" />、<InlineMath math="\overline{A}" />、<InlineMath math="\partial A" />、および導集合 <InlineMath math="A'" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4">
-                            <li>
-                                <b>内部：</b> 開集合として含まれる最大の部分集合は <InlineMath math="(0, 1)" /> である（点は境界を含むため内点ではない）。よって <InlineMath math="\mathrm{Int}(A) = (0, 1)" />。
-                            </li>
-                            <li>
-                                <b>閉包：</b> <InlineMath math="A" /> を包含する最小の閉集合は、端点を含む。よって <InlineMath math="\overline{A} = [0, 1] \cup \{2\}" />。
-                            </li>
-                            <li>
-                                <b>境界：</b> <InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A)" /> より計算すると、<InlineMath math="\partial A = \{0, 1, 2\}" />。
-                            </li>
-                        </ol>
+                        <p>内部：<InlineMath math="x \in (0, 1)" /> は開区間 <InlineMath math="(0, 1) \subset A" /> に含まれるので内点である。<InlineMath math="x = 1" /> を含む開区間は <InlineMath math="1" /> より大きい点を含み <InlineMath math="A" /> に含まれない。<InlineMath math="x = 2" /> を含む開区間も <InlineMath math="2" /> 以外の点を含み <InlineMath math="A" /> に含まれない。よって Proposition 2.2-2 (2) より、<InlineMath math="\mathrm{Int}(A) = (0, 1)" /> である。</p>
+                        <p className="mt-2">閉包：<InlineMath math="F = [0, 1] \cup \{2\}" /> の補集合 <InlineMath math="(-\infty, 0) \cup (1, 2) \cup (2, \infty)" /> は開集合であるから <InlineMath math="F" /> は閉集合で、<InlineMath math="A \subset F" /> である。よって <InlineMath math="\overline{A} \subset F" /> である。一方、<InlineMath math="0" /> を含む任意の開区間は <InlineMath math="(0, 1]" /> と交わるので、Proposition 2.2-2 (1) より <InlineMath math="0 \in \overline{A}" /> である。<InlineMath math="A \subset \overline{A}" /> と合わせて <InlineMath math="\overline{A} = [0, 1] \cup \{2\}" /> である。</p>
+                        <p className="mt-2">境界：<InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A) = \{0, 1, 2\}" /> である。</p>
+                        <p className="mt-2">導集合：<InlineMath math="x \in [0, 1]" /> を含む任意の開区間は、<InlineMath math="x" /> 以外の <InlineMath math="(0, 1]" /> の点を含むので <InlineMath math="x \in A'" /> である。<InlineMath math="x = 2" /> については、開区間 <InlineMath math="(3/2, 5/2)" /> は <InlineMath math="A \setminus \{2\} = (0, 1]" /> と交わらないので <InlineMath math="2 \notin A'" /> である。他の点も同様に <InlineMath math="A'" /> に属さない。よって <InlineMath math="A' = [0, 1]" /> である（Proposition 2.2-3 の <InlineMath math="\overline{A} = A \cup A'" /> とも整合する）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>実数の集合 <InlineMath math="\mathbb{R}" /> において、有理数の集合 <InlineMath math="\mathbb{Q}" /> が稠密であることを示せ。</p>
+                    <p><InlineMath math="X = \{a, b, c\}" /> に位相 <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, \{a, b\}, X\}" /> を入れる。<InlineMath math="A = \{b\}" /> について、<InlineMath math="\mathrm{Int}(A)" />、<InlineMath math="\overline{A}" />、<InlineMath math="\partial A" />、<InlineMath math="A'" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.3-1 より、<InlineMath math="\overline{\mathbb{Q}} = \mathbb{R}" /> を示せばよい。任意の開区間 <InlineMath math="(a, b)" /> （通常の位相の開基）には、有理数の性質（密実性）より少なくとも一つの有理数 <InlineMath math="q" /> が含まれる。したがって、実数全体の中で有理数が「至る処に存在する」ため、閉包は <InlineMath math="\mathbb{R}" /> となり、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密である。</p>
+                        <p>閉集合は開集合の補集合であるから、閉集合全体は <InlineMath math="X, \{b, c\}, \{c\}, \emptyset" /> である（Definition 1.1-2）。</p>
+                        <p className="mt-2">内部：<InlineMath math="\{b\}" /> に含まれる開集合は <InlineMath math="\emptyset" /> のみなので、<InlineMath math="\mathrm{Int}(A) = \emptyset" /> である。</p>
+                        <p className="mt-2">閉包：<InlineMath math="b" /> を含む閉集合は <InlineMath math="X" /> と <InlineMath math="\{b, c\}" /> であり、その共通部分は <InlineMath math="\{b, c\}" /> である。よって <InlineMath math="\overline{A} = \{b, c\}" /> である。</p>
+                        <p className="mt-2">境界：<InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A) = \{b, c\}" /> である。</p>
+                        <p className="mt-2">導集合：<InlineMath math="a" /> は開集合 <InlineMath math="\{a\}" /> を含むが <InlineMath math="\{a\} \cap (A \setminus \{a\}) = \emptyset" /> なので <InlineMath math="a \notin A'" />。<InlineMath math="b" /> について、<InlineMath math="A \setminus \{b\} = \emptyset" /> なので <InlineMath math="b \notin A'" />。<InlineMath math="c" /> を含む開集合は <InlineMath math="X" /> のみで、<InlineMath math="X \cap (A \setminus \{c\}) = \{b\} \neq \emptyset" /> なので <InlineMath math="c \in A'" /> である。よって <InlineMath math="A' = \{c\}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>集合 <InlineMath math="X" /> とその部分集合 <InlineMath math="A" /> に対して、閉包が <InlineMath math="\overline{A} = A \cup A'" /> （<InlineMath math="A'" /> は集積点全体の集合＝導集合）と表せることを説明せよ。</p>
+                    <p><InlineMath math="\mathbb{R}" /> の通常の位相について、<InlineMath math="\mathbb{Q}" /> は稠密であり、<InlineMath math="\mathbb{Z}" /> は疎集合であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 2.2-2 より、閉包は「本人」と「限りなく近い点」の合併である。</p>
-                        <p><InlineMath math="x \in A'" /> ならば、<InlineMath math="x" /> の任意の近傍は <InlineMath math="A" /> の点を含むため、<InlineMath math="x" /> は <InlineMath math="\overline{A}" /> に属する（<InlineMath math="A \subset \overline{A}" /> も自明）。逆に <InlineMath math="x \in \overline{A}" /> ならば、<InlineMath math="x" /> の任意の近傍は <InlineMath math="A" /> の元を含む。もし <InlineMath math="x \notin A" /> ならば、その近傍は <InlineMath math="x" /> 以外の <InlineMath math="A" /> の元を含む必要があるため、<InlineMath math="x" /> は集積点である。よって等号が成り立つ。</p>
+                        <p><InlineMath math="\mathbb{Q}" /> は稠密：<InlineMath math="\mathbb{R}" /> の空でない開集合は開区間を含み、開区間は有理数を含む（有理数の稠密性）。よって Proposition 2.3-1 より、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密である。</p>
+                        <p className="mt-2"><InlineMath math="\mathbb{Z}" /> は疎集合：<InlineMath math="\mathbb{R} \setminus \mathbb{Z} = \bigcup_{n \in \mathbb{Z}} (n, n + 1)" /> は開集合なので、<InlineMath math="\mathbb{Z}" /> は閉集合であり <InlineMath math="\overline{\mathbb{Z}} = \mathbb{Z}" /> である（Proposition 2.2-1）。<InlineMath math="\mathbb{Z}" /> は空でない開区間を含まないので、<InlineMath math="\mathrm{Int}(\overline{\mathbb{Z}}) = \mathrm{Int}(\mathbb{Z}) = \emptyset" /> である。よって Definition 2.3-1 より <InlineMath math="\mathbb{Z}" /> は疎集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>第二可算空間 (C2) は必ず第一可算空間 (C1) であることを説明せよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="U" /> について、<InlineMath math="U" /> が開集合であることと、<InlineMath math="U" /> が <InlineMath math="U" /> の各点の近傍であることが同値であることを示せ。（Proposition 2.4-1）</p>
                     <ExerciseSolution>
-                        <p>Definition 2.6-1 における可算開基を <InlineMath math="\mathcal{B} = \{B_n\}_{n \in \mathbb{N}}" /> とする。各点 <InlineMath math="x \in X" /> に対して、<InlineMath math="x" /> を含む開基の元の部分集合 <InlineMath math="\mathcal{B}_x = \{B \in \mathcal{B} \mid x \in B\}" /> を考える。これは可算集合の部分集合であるから可算であり、かつ開集合による近傍の基底をなす。よって <InlineMath math="x" /> における可算近傍基を構成できるため、C1 である。</p>
+                        <p>Definition 2.4-1 より、<InlineMath math="V" /> が <InlineMath math="x" /> の近傍であるとは、<InlineMath math="x \in W \subset V" /> をみたす開集合 <InlineMath math="W" /> が存在することである。</p>
+                        <p className="mt-2">(<InlineMath math="\Rightarrow" />) <InlineMath math="U" /> が開集合ならば、各 <InlineMath math="x \in U" /> について <InlineMath math="W = U" /> とすれば <InlineMath math="x \in W \subset U" /> であるから、<InlineMath math="U" /> は <InlineMath math="x" /> の近傍である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) 各 <InlineMath math="x \in U" /> について <InlineMath math="U" /> が <InlineMath math="x" /> の近傍であるとする。すると、<InlineMath math="x \in W_x \subset U" /> をみたす開集合 <InlineMath math="W_x" /> がある。このとき <InlineMath math="U = \bigcup_{x \in U} W_x" /> であり、開集合の和集合は開集合であるから、<InlineMath math="U" /> は開集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -88,28 +83,32 @@ export default function Exercises2_5_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>境界の等価な定義 <InlineMath math="\partial A = \overline{A} \cap \overline{X \setminus A}" /> を証明せよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A, B" /> について、<InlineMath math="\overline{A \cup B} = \overline{A} \cup \overline{B}" /> を証明せよ。また、<InlineMath math="\overline{A \cap B} \subset \overline{A} \cap \overline{B}" /> は成り立つが、等号は一般には成り立たないことを、<InlineMath math="\mathbb{R}" /> の例で示せ。（Proposition 2.2-1）</p>
                     <ExerciseSolution>
-                        <p>1) <InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A)" /> である（Definition 2.2-2）。</p>
-                        <p>2) 内部の定義より <InlineMath math="\mathrm{Int}(A) = X \setminus \overline{X \setminus A}" /> が成り立つ（開集合の合併が閉集合の共通部分に対応するド・モルガンの法則による）。</p>
-                        <p>3) これらを代入すると、<InlineMath math="\partial A = \overline{A} \setminus (X \setminus \overline{X \setminus A}) = \overline{A} \cap \overline{X \setminus A}" /> となる。</p>
+                        <p>Proposition 2.2-1 より、閉包 <InlineMath math="\overline{A}" /> は <InlineMath math="A" /> を含む最小の閉集合である。特に、<InlineMath math="A \subset B" /> ならば <InlineMath math="\overline{A} \subset \overline{B}" /> である（<InlineMath math="\overline{B}" /> は <InlineMath math="A" /> を含む閉集合だから）。</p>
+                        <p className="mt-2">(<InlineMath math="\supset" />) <InlineMath math="A \subset A \cup B" /> より <InlineMath math="\overline{A} \subset \overline{A \cup B}" /> であり、同様に <InlineMath math="\overline{B} \subset \overline{A \cup B}" /> である。よって <InlineMath math="\overline{A} \cup \overline{B} \subset \overline{A \cup B}" /> である。</p>
+                        <p className="mt-2">(<InlineMath math="\subset" />) <InlineMath math="\overline{A} \cup \overline{B}" /> は2つの閉集合の和集合なので閉集合であり（Proposition 2.1-1）、<InlineMath math="A \cup B" /> を含む。<InlineMath math="\overline{A \cup B}" /> は <InlineMath math="A \cup B" /> を含む最小の閉集合であるから、<InlineMath math="\overline{A \cup B} \subset \overline{A} \cup \overline{B}" /> である。</p>
+                        <p className="mt-2">共通部分：<InlineMath math="A \cap B \subset A" /> より <InlineMath math="\overline{A \cap B} \subset \overline{A}" />、同様に <InlineMath math="\overline{A \cap B} \subset \overline{B}" /> であるから、<InlineMath math="\overline{A \cap B} \subset \overline{A} \cap \overline{B}" /> である。等号が成り立たない例として、<InlineMath math="A = (0, 1)" />、<InlineMath math="B = (1, 2)" /> をとる。<InlineMath math="A \cap B = \emptyset" /> なので <InlineMath math="\overline{A \cap B} = \emptyset" /> であるが、<InlineMath math="\overline{A} \cap \overline{B} = [0, 1] \cap [1, 2] = \{1\}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>位相空間 <InlineMath math="X" /> において、部分集合 <InlineMath math="A" /> が<b>開集合</b>であるための必要十分条件は、<InlineMath math="A \cap \partial A = \emptyset" /> であることを示せ。</p>
+                    <p><InlineMath math="D" /> を位相空間 <InlineMath math="X" /> の稠密な部分集合、<InlineMath math="U" /> を <InlineMath math="X" /> の開集合とする。このとき <InlineMath math="U \subset \overline{U \cap D}" /> が成り立つことを証明せよ。（Proposition 2.3-1）</p>
                     <ExerciseSolution>
-                        <p>1) (<InlineMath math="\implies" />) <InlineMath math="A" /> が開集合ならば <InlineMath math="A = \mathrm{Int}(A)" />。境界の定義より <InlineMath math="\partial A = \overline{A} \setminus \mathrm{Int}(A)" /> であるから、<InlineMath math="\partial A" /> は <InlineMath math="\mathrm{Int}(A)" /> すなわち <InlineMath math="A" /> と交わらない。</p>
-                        <p>2) (<InlineMath math="\impliedby" />) <InlineMath math="A \cap \partial A = \emptyset" /> とする。<InlineMath math="A \subset \overline{A} = \mathrm{Int}(A) \cup \partial A" /> であるが、仮定により <InlineMath math="A" /> の元は <InlineMath math="\partial A" /> に含まれないため、すべての <InlineMath math="A" /> の元は <InlineMath math="\mathrm{Int}(A)" /> に含まれる必要がある、すなわち <InlineMath math="A \subset \mathrm{Int}(A)" />。包含関係 <InlineMath math="\mathrm{Int}(A) \subset A" /> は常に成り立つため、<InlineMath math="A = \mathrm{Int}(A)" /> となり、<InlineMath math="A" /> は開集合である。</p>
+                        <p><InlineMath math="x \in U" /> を任意にとる。Proposition 2.2-2 (1) より、<InlineMath math="x \in \overline{U \cap D}" /> を示すには、<InlineMath math="x" /> を含む任意の開集合 <InlineMath math="V" /> について <InlineMath math="V \cap (U \cap D) \neq \emptyset" /> を示せばよい。</p>
+                        <p className="mt-2"><InlineMath math="V \cap U" /> は開集合であり、<InlineMath math="x" /> を含むので空でない。<InlineMath math="D" /> は稠密なので、Proposition 2.3-1 より、空でない開集合 <InlineMath math="V \cap U" /> は <InlineMath math="D" /> と交わる。すなわち <InlineMath math="(V \cap U) \cap D \neq \emptyset" /> であり、これは <InlineMath math="V \cap (U \cap D) \neq \emptyset" /> を意味する。したがって <InlineMath math="x \in \overline{U \cap D}" /> であり、<InlineMath math="U \subset \overline{U \cap D}" /> が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p><b>第一可算空間</b>における「閉包の点列による特徴づけ（Theorem 2.5-1）」の内容として、点 <InlineMath math="x" /> が閉包 <InlineMath math="\overline{A}" /> に属することと、<InlineMath math="x" /> に収束する <InlineMath math="A" /> 内の点列が存在することは同値である。この証明において「可算な近傍基」がどこで使われるか説明せよ。</p>
+                    <p>非可算集合 <InlineMath math="X" /> に離散位相を入れた空間は、第一可算公理を満たすが、可分ではなく、第二可算公理も満たさないことを証明せよ。（Definition 2.5-2、Definition 2.6-1）</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="x \in \overline{A}" /> から点列を構成する段階で使用する。<InlineMath math="x" /> における可算な近傍基を <InlineMath math="\{V_1, V_2, \dots\}" /> とし、単調減少（<InlineMath math="V_k \supset V_{k+1}" />）になるように構成できる。閉包の性質により、各 <InlineMath math="V_k" /> の中から <InlineMath math="A" /> の元 <InlineMath math="x_k" /> を一つ選ぶことができる。近傍基であるため、この点列 <InlineMath math="\{x_k\}" /> は <InlineMath math="x" /> に収束する。近傍族が可算でない場合、整数インデックスによる点列の構成が一般にはできないため、C1 条件が重要となる。</p>
+                        <p>第一可算：各点 <InlineMath math="x \in X" /> について、<InlineMath math="\{\{x\}\}" /> は <InlineMath math="x" /> の近傍基である。実際、<InlineMath math="\{x\}" /> は開集合であり、<InlineMath math="x" /> の任意の近傍 <InlineMath math="V" /> は <InlineMath math="x \in \{x\} \subset V" /> をみたす（Definition 2.5-1）。これは1元からなる可算近傍基である。</p>
+                        <p className="mt-2">可分でない：離散位相ではすべての部分集合が閉集合なので、任意の <InlineMath math="D \subset X" /> について <InlineMath math="\overline{D} = D" /> である。したがって稠密な部分集合は <InlineMath math="X" /> 自身のみであるが、<InlineMath math="X" /> は非可算なので、可算な稠密部分集合は存在しない（Definition 2.3-2）。</p>
+                        <p className="mt-2">第二可算でない：<InlineMath math="\mathcal{B}" /> を開基とする。各 <InlineMath math="x \in X" /> について、開集合 <InlineMath math="\{x\}" /> は <InlineMath math="\mathcal{B}" /> の元の和集合であり、空でないので、ある <InlineMath math="B_x \in \mathcal{B}" /> が <InlineMath math="B_x \subset \{x\}" /> かつ <InlineMath math="x \in B_x" /> をみたす。すなわち <InlineMath math="B_x = \{x\}" /> である。よって <InlineMath math="x \mapsto B_x" /> は <InlineMath math="X" /> から <InlineMath math="\mathcal{B}" /> への単射であり、<InlineMath math="\mathcal{B}" /> は非可算である。したがって、可算な開基は存在しない（Definition 2.6-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

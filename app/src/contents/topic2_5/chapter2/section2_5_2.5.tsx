@@ -59,6 +59,11 @@ export default function NeighborhoodBaseFirstCountability() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.5-2 (第一可算な空間と第一可算でない空間)">
+                <p>離散位相の空間では、各点 <InlineMath math="x" /> について <InlineMath math="\{\{x\}\}" /> が近傍基であるから、第一可算である。<InlineMath math="\mathbb{R}" /> の通常の位相でも、Example 2.5-1 により、各点で可算な近傍基をもつ。</p>
+                <p className="mt-2">一方、非可算集合 <InlineMath math="X" /> に有限補位相を入れた空間は第一可算でない。点 <InlineMath math="x \in X" /> に可算な近傍基 <InlineMath math="\{B_n\}" /> があるとする。各 <InlineMath math="y \ne x" /> に対して <InlineMath math="X \setminus \{y\}" /> は <InlineMath math="x" /> の開近傍であるから、<InlineMath math="B_n \subset X \setminus \{y\}" /> をみたす <InlineMath math="n" /> があり、<InlineMath math="y \notin B_n" /> である。したがって <InlineMath math="\bigcap_n B_n = \{x\}" /> である。各 <InlineMath math="B_n" /> は <InlineMath math="x" /> を含む開集合を含み、その補集合は有限であるから、<InlineMath math="X \setminus B_n" /> は有限である。すると <InlineMath math="X \setminus \{x\} = \bigcup_n (X \setminus B_n)" /> は可算になり、<InlineMath math="X" /> の非可算性に矛盾する。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 すべての距離空間は、各点において中心がその点で半径が <InlineMath math="1/n" /> の開球の族を考えればよいので、第一可算空間です。
             </p>
@@ -69,6 +74,10 @@ export default function NeighborhoodBaseFirstCountability() {
 
             <p>
                 第一可算空間では、位相的な議論を「点列」によって完全に置き換えることができます。
+            </p>
+
+            <p>
+                なお、定理の (2) に現れる連続性は §3.1 で厳密に定義する概念です。ここでは、「<InlineMath math="f(x)" /> の任意の近傍 <InlineMath math="W" /> について、<InlineMath math="f^{-1}(W)" /> が <InlineMath math="x" /> の近傍になること」と理解して読み進めてください。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.5-1 (C1 空間における点列の特徴づけ)">
@@ -113,6 +122,15 @@ export default function NeighborhoodBaseFirstCountability() {
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+
+            <p>
+                可算性の仮定が重要であることを、点列で閉包を捉えられない例で確かめます。
+            </p>
+            <ContentBox type="example" title="Example 2.5-3 (点列で閉包を捉えられない例)">
+                <p><InlineMath math="\mathbb{R}" /> の通常の位相は第一可算であるから、<InlineMath math="x \in \overline{A}" /> は点列で特徴づけられる。たとえば <InlineMath math="A = (0, 1)" /> で <InlineMath math="x = 0" /> のとき、点列 <InlineMath math="x_n = 1/n \in A" /> は <InlineMath math="0" /> に収束し、<InlineMath math="0 \in \overline{A}" /> である。</p>
+                <p className="mt-2">第一可算でない場合には、この特徴づけは成り立たない。非可算集合 <InlineMath math="X" /> に可算補位相を入れ、<InlineMath math="x \in X" />、<InlineMath math="A = X \setminus \{x\}" /> とする。閉集合は可算集合または <InlineMath math="X" /> であり、<InlineMath math="A" /> は非可算で閉集合でないので <InlineMath math="\overline{A} = X \ni x" /> である。しかし、<InlineMath math="A" /> の点列 <InlineMath math="(x_n)" /> について、<InlineMath math="U = X \setminus \{x_n \mid n \in \mathbb{N}\}" /> は補集合が可算であるから <InlineMath math="x" /> を含む開集合であり、どの <InlineMath math="x_n" /> も <InlineMath math="U" /> に属さない。したがって <InlineMath math="x_n" /> は <InlineMath math="x" /> に収束しない。</p>
             </ContentBox>
 
             <p className="mt-4">

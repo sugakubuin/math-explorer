@@ -8,43 +8,29 @@ export default function Exercises2_2_Chapter2() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        ロルの定理（Theorem 2.1-2）が成り立つために必要な、関数 <InlineMath math="f(x)" /> が満たすべき3つの仮定をすべて挙げよ。
-                    </p>
+                    <p>ロルの定理とラグランジュの平均値定理を述べよ。また、<InlineMath math="f(x) = x^3" /> の区間 <InlineMath math="[0, 2]" /> について、平均値定理の <InlineMath math="c" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="f" /> は閉区間 <InlineMath math="[a, b]" /> 上で連続である。</li>
-                            <li><InlineMath math="f" /> は開区間 <InlineMath math="(a, b)" /> 上で微分可能である。</li>
-                            <li>両端点での値が等しい（<InlineMath math="f(a) = f(b)" />）。</li>
-                        </ol>
+                        <p>ロルの定理（Theorem 2.1-2）：<InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能で <InlineMath math="f(a) = f(b)" /> ならば、<InlineMath math="f'(c) = 0" /> となる <InlineMath math="c \in (a, b)" /> が存在する。</p>
+                        <p className="mt-2">平均値定理（Theorem 2.2-1）：<InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能ならば、<InlineMath math="f'(c) = \frac{f(b) - f(a)}{b - a}" /> となる <InlineMath math="c \in (a, b)" /> が存在する。</p>
+                        <p className="mt-2"><InlineMath math="f(x) = x^3" /> では <InlineMath math="\frac{8 - 0}{2 - 0} = 4 = 3c^2" /> より <InlineMath math="c = \frac{2}{\sqrt{3}}" /> であり、<InlineMath math="0 < \frac{2}{\sqrt{3}} < 2" /> をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        ラグランジュの平均値定理（Theorem 2.2-1）の主張を数式を用いて述べよ。また、その幾何学的な意味を簡潔に説明せよ。
-                    </p>
+                    <p>コーシーの平均値定理を述べよ。また、<InlineMath math="f(x) = x^2" />、<InlineMath math="g(x) = x^3" /> の区間 <InlineMath math="[1, 2]" /> について、定理の <InlineMath math="c" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><strong>主張：</strong></p>
-                        <p>関数 <InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能なとき、ある <InlineMath math="c \in (a, b)" /> が存在して、</p>
-                        <BlockMath math="f'(c) = \frac{f(b) - f(a)}{b - a}" />
-                        <p>が成り立つ。</p>
-                        <p className="mt-4"><strong>幾何学的な意味：</strong></p>
-                        <p>区間の両端点 <InlineMath math="(a, f(a))" /> と <InlineMath math="(b, f(b))" /> を結ぶ直線（割線）と平行な接線が、区間内のどこか（<InlineMath math="x = c" />）に少なくとも一つ引けること。</p>
+                        <p><InlineMath math="f, g" /> が <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で微分可能で、<InlineMath math="(a, b)" /> 上で <InlineMath math="g'(x) \neq 0" /> ならば</p>
+                        <BlockMath math="\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}" />
+                        <p className="mt-2">となる <InlineMath math="c \in (a, b)" /> が存在する（Theorem 2.3-1）。<InlineMath math="g(x) = x" /> とすると、ラグランジュの平均値定理になる（§2.3 備考）。</p>
+                        <p className="mt-2">左辺は <InlineMath math="\frac{4 - 1}{8 - 1} = \frac{3}{7}" />、右辺は <InlineMath math="\frac{2c}{3c^2} = \frac{2}{3c}" /> なので、<InlineMath math="c = \frac{14}{9}" /> であり、<InlineMath math="1 < \frac{14}{9} < 2" /> をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        コーシーの平均値定理（Theorem 2.3-1）において、ある特別な関数 <InlineMath math="g(x)" /> を選ぶとラグランジュの平均値定理と完全に一致する。その関数 <InlineMath math="g(x)" /> とは何であるか。
-                    </p>
+                    <p><InlineMath math="0/0" /> 型のロピタルの定理を述べよ。また、<InlineMath math="\lim_{x \to \infty} \frac{x + \sin x}{x}" /> にロピタルの定理を適用できない理由を述べ、正しい極限を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="g(x) = x" /> （恒等関数）
-                        </p>
-                        <p className="mt-2 text-sm text-slate-500">
-                            （解説：<InlineMath math="g(x) = x" /> のとき <InlineMath math="g'(x) = 1" />、<InlineMath math="g(b) - g(a) = b - a" /> となり、コーシーの平均値定理の式に代入するとラグランジュの平均値定理の式が得られる。）
-                        </p>
+                        <p><InlineMath math="f, g" /> が <InlineMath math="a" /> の近く（<InlineMath math="a" /> を除く）で微分可能、<InlineMath math="\lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0" />、<InlineMath math="a" /> の近くで <InlineMath math="g'(x) \neq 0" /> であり、<InlineMath math="\lim_{x \to a} \frac{f'(x)}{g'(x)} = L" /> が存在するならば、<InlineMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = L" /> である（Theorem 2.4-1）。</p>
+                        <p className="mt-2">与えられた極限は <InlineMath math="\infty/\infty" /> 型だが、導関数の比 <InlineMath math="\frac{1 + \cos x}{1}" /> は極限をもたないので、定理の仮定をみたさない（§2.4 備考）。実際には <InlineMath math="\left|\frac{\sin x}{x}\right| \leq \frac{1}{x}" /> より <InlineMath math="\frac{x + \sin x}{x} = 1 + \frac{\sin x}{x} \to 1" /> である（Example 2.4-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -53,211 +39,82 @@ export default function Exercises2_2_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        関数 <InlineMath math="f(x) = x^3 - 3x^2 + 2x + 5" /> について、区間 <InlineMath math="[0, 2]" /> においてラグランジュの平均値定理を満たす <InlineMath math="c" /> の値をすべて求めよ。
-                    </p>
+                    <p>平均値定理を用いて、次の不等式を示せ。</p>
+                    <BlockMath math="10 + \frac{1}{22} < \sqrt{101} < 10 + \frac{1}{20}" />
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f(x)" /> は多項式であるため、<InlineMath math="[0, 2]" /> で連続かつ <InlineMath math="(0, 2)" /> で微分可能である。
-                        </p>
-                        <p>
-                            まず、両端点の値を計算する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li><InlineMath math="f(0) = 5" /></li>
-                            <li><InlineMath math="f(2) = 2^3 - 3(2^2) + 2(2) + 5 = 8 - 12 + 4 + 5 = 5" /></li>
-                        </ul>
-                        <p>
-                            （両端点の値が等しいため、実質的にロルの定理の条件を満たしている。）
-                        </p>
-                        <p>
-                            次に、導関数を求める。
-                        </p>
-                        <BlockMath math="f'(x) = 3x^2 - 6x + 2" />
-                        <p>
-                            平均値定理より、<InlineMath math="f'(c) = \frac{f(2) - f(0)}{2 - 0} = \frac{5 - 5}{2} = 0" /> となる <InlineMath math="c" /> を探す。
-                        </p>
-                        <BlockMath math="3c^2 - 6c + 2 = 0" />
-                        <p>
-                            解の公式より、
-                        </p>
-                        <BlockMath math="c = \frac{6 \pm \sqrt{36 - 24}}{6} = \frac{6 \pm \sqrt{12}}{6} = 1 \pm \frac{\sqrt{3}}{3}" />
-                        <p>
-                            <InlineMath math="\sqrt{3} \approx 1.732" /> より <InlineMath math="\frac{\sqrt{3}}{3} \approx 0.577" />。したがって <InlineMath math="c \approx 1 \pm 0.577" /> となり、どちらの解も開区間 <InlineMath math="(0, 2)" /> に含まれている。
-                        </p>
-                        <p>
-                            よって、求める値は <InlineMath math="c = 1 \pm \frac{\sqrt{3}}{3}" /> である。
-                        </p>
+                        <p><InlineMath math="f(x) = \sqrt{x}" /> を <InlineMath math="[100, 101]" /> で考えると、平均値定理（Theorem 2.2-1）より</p>
+                        <BlockMath math="\sqrt{101} - 10 = \frac{1}{2\sqrt{c}}" />
+                        <p className="mt-2">となる <InlineMath math="c \in (100, 101)" /> が存在する。<InlineMath math="10 = \sqrt{100} < \sqrt{c} < \sqrt{101} < 11" /> なので</p>
+                        <BlockMath math="\frac{1}{22} < \frac{1}{2\sqrt{c}} < \frac{1}{20}" />
+                        <p className="mt-2">であり、主張を得る（Example 2.2-5、§2.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        ロピタルの定理を用いて、次の極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" />
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="x \to 0" /> のとき、分子は <InlineMath math="e^0 - 1 - 0 = 0" />、分母は <InlineMath math="0^2 = 0" /> となり、<InlineMath math="\frac{0}{0}" /> 型の不定形である。よってロピタルの定理を適用する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} = \lim_{x \to 0} \frac{\frac{d}{dx}(e^x - 1 - x)}{\frac{d}{dx}(x^2)} = \lim_{x \to 0} \frac{e^x - 1}{2x}" />
-                    <p>
-                        再び <InlineMath math="x \to 0" /> とすると、分子 <InlineMath math="e^0 - 1 = 0" />、分母 <InlineMath math="2(0) = 0" /> となり、また <InlineMath math="\frac{0}{0}" /> 型の不定形であるため、もう一度ロピタルの定理を適用する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{e^x - 1}{2x} = \lim_{x \to 0} \frac{\frac{d}{dx}(e^x - 1)}{\frac{d}{dx}(2x)} = \lim_{x \to 0} \frac{e^x}{2}" />
-                    <p>
-                        この極限は不定形ではないため、そのまま <InlineMath math="x = 0" /> を代入して計算できる。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0} \frac{e^x}{2} = \frac{e^0}{2} = \frac{1}{2}" />
-                    <p>
-                        よって、求める極限は <InlineMath math="\frac{1}{2}" /> である。
-                    </p>
-                </ExerciseSolution>
+                    <p>方程式 <InlineMath math="x^5 + x - 1 = 0" /> は、ちょうど 1 個の実数解をもつことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f(x) = x^5 + x - 1" /> とおく。<InlineMath math="f(0) = -1 < 0" />、<InlineMath math="f(1) = 1 > 0" /> であり、<InlineMath math="f" /> は連続なので、中間値の定理より <InlineMath math="(0, 1)" /> に解が少なくとも 1 個ある。</p>
+                        <p className="mt-2">一方、<InlineMath math="f'(x) = 5x^4 + 1 > 0" /> なので、Corollary 2.2-1 より <InlineMath math="f" /> は <InlineMath math="\mathbb{R}" /> 上で狭義単調増加である。よって解は 2 個以上ない。以上より、実数解はちょうど 1 個である。</p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        次の極限を適切な変形を行ってからロピタルの定理を用いて求めよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} x \ln x" />
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="x \to 0+" /> のとき、<InlineMath math="x \to 0" /> かつ <InlineMath math="\ln x \to -\infty" /> であるため、これは <InlineMath math="0 \cdot (-\infty)" /> 型の不定形である。
-                        ロピタルの定理を適用するために、分数（<InlineMath math="\frac{\infty}{\infty}" /> 型）に変形する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} x \ln x = \lim_{x \to 0+} \frac{\ln x}{1/x}" />
-                    <p>
-                        これで分子が <InlineMath math="-\infty" />、分母が <InlineMath math="\infty" /> となるので、ロピタルの定理を適用する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} \frac{\ln x}{x^{-1}} = \lim_{x \to 0+} \frac{\frac{d}{dx}(\ln x)}{\frac{d}{dx}(x^{-1})} = \lim_{x \to 0+} \frac{\frac{1}{x}}{-x^{-2}}" />
-                    <p>
-                        この式を整理する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} \frac{\frac{1}{x}}{-\frac{1}{x^2}} = \lim_{x \to 0+} \left( \frac{1}{x} \cdot (-x^2) \right) = \lim_{x \to 0+} (-x) = 0" />
-                    <p>
-                        よって、求める極限は <InlineMath math="0" /> である。
-                    </p>
-                </ExerciseSolution>
+                    <p>次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0+} x\ln x" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} (1 + 2x)^{1/x}" /></p>
+                    <ExerciseSolution>
+                        <p>(1) <InlineMath math="0/0" /> 型なので、ロピタルの定理（Theorem 2.4-1）を繰り返し用いる。</p>
+                        <BlockMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3} = \lim_{x \to 0} \frac{1 - \cos x}{3x^2} = \lim_{x \to 0} \frac{\sin x}{6x} = \frac{1}{6}" />
+                        <p className="mt-2">途中の各段階も <InlineMath math="0/0" /> 型であり、最後の極限が存在するので、各等号が成り立つ。</p>
+                        <p className="mt-4">(2) <InlineMath math="0 \cdot \infty" /> 型なので、<InlineMath math="\frac{\ln x}{1/x}" /> と変形して <InlineMath math="\infty/\infty" /> 型にする（Proposition 2.4-1）。Theorem 2.4-2 より</p>
+                        <BlockMath math="\lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(3) <InlineMath math="1^\infty" /> 型なので、対数をとる。<InlineMath math="\ln(1 + 2x)^{1/x} = \frac{\ln(1 + 2x)}{x}" /> は <InlineMath math="0/0" /> 型で、ロピタルの定理より <InlineMath math="\lim_{x \to 0} \frac{2/(1 + 2x)}{1} = 2" /> である。指数関数の連続性より、極限は <InlineMath math="e^2" /> である（Example 2.4-3）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="2" number={7}>
+                    <p><InlineMath math="f(x) = \frac{\ln x}{x}" />（<InlineMath math="x > 0" />）の増減を調べ、それを用いて <InlineMath math="\pi^e" /> と <InlineMath math="e^\pi" /> の大小を比較せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f'(x) = \frac{1 - \ln x}{x^2}" /> である。<InlineMath math="0 < x < e" /> で <InlineMath math="f'(x) > 0" />、<InlineMath math="x > e" /> で <InlineMath math="f'(x) < 0" /> なので、Corollary 2.2-1 より <InlineMath math="f" /> は <InlineMath math="(0, e]" /> で狭義単調増加、<InlineMath math="[e, \infty)" /> で狭義単調減少である。</p>
+                        <p className="mt-2"><InlineMath math="e < \pi" /> なので <InlineMath math="f(\pi) < f(e)" />、すなわち <InlineMath math="\frac{\ln \pi}{\pi} < \frac{1}{e}" /> である。両辺に <InlineMath math="e\pi > 0" /> を掛けると <InlineMath math="e\ln\pi < \pi" />、すなわち <InlineMath math="\ln(\pi^e) < \ln(e^\pi)" /> である。<InlineMath math="\ln" /> は狭義単調増加なので、<InlineMath math="\pi^e < e^\pi" /> である。</p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        平均値定理を用いて、<InlineMath math="0 < a < b" /> である任意の2つの実数 <InlineMath math="a, b" /> について、次の不等式が成り立つことを証明せよ。
-                    </p>
-                    <BlockMath math="\frac{b - a}{b} < \ln b - \ln a < \frac{b - a}{a}" />
-                <ExerciseSolution>
-                    <p>
-                        関数 <InlineMath math="f(x) = \ln x" /> は、区間 <InlineMath math="[a, b]" /> （<InlineMath math="0 < a < b" />）上で連続であり、開区間 <InlineMath math="(a, b)" /> 上で微分可能である。
-                    </p>
-                    <p>
-                        導関数は <InlineMath math="f'(x) = \frac{1}{x}" /> である。
-                    </p>
-                    <p>
-                        ラグランジュの平均値定理により、ある <InlineMath math="c \in (a, b)" /> が存在して次が成り立つ。
-                    </p>
-                    <BlockMath math="\frac{\ln b - \ln a}{b - a} = f'(c) = \frac{1}{c}" />
-                    <p>
-                        ここで、<InlineMath math="c" /> は <InlineMath math="a < c < b" /> を満たす。各辺はすべて正であるから、逆数をとると大小関係が反転する。
-                    </p>
-                    <BlockMath math="\frac{1}{b} < \frac{1}{c} < \frac{1}{a}" />
-                    <p>
-                        この不等式の真ん中を <InlineMath math="\frac{\ln b - \ln a}{b - a}" /> に置き換える。
-                    </p>
-                    <BlockMath math="\frac{1}{b} < \frac{\ln b - \ln a}{b - a} < \frac{1}{a}" />
-                    <p>
-                        仮定より <InlineMath math="b - a > 0" /> なので、各辺に <InlineMath math="b - a" /> を掛けても大小関係は変わらない。
-                    </p>
-                    <BlockMath math="\frac{b - a}{b} < \ln b - \ln a < \frac{b - a}{a}" />
-                    <p>
-                        以上より、示された。
-                    </p>
-                    <p className="text-right"><InlineMath math="\square" /></p>
-                </ExerciseSolution>
-                </ExerciseProblem>
-
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        関数 <InlineMath math="f" /> が <InlineMath math="[0, \infty)" /> 上で微分可能であり、すべての <InlineMath math="x > 0" /> に対して <InlineMath math="f'(x) \leq 1" /> が成り立つとする。さらに <InlineMath math="f(0) = 0" /> である。<br />
-                        このとき、すべての <InlineMath math="x \geq 0" /> に対して <InlineMath math="f(x) \leq x" /> が成り立つことを、平均値定理を用いて証明せよ。
-                    </p>
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="x = 0" /> のときは <InlineMath math="f(0) = 0 \leq 0" /> であり自明に成り立つ。<InlineMath math="x > 0" /> の場合を考える。
-                    </p>
-                    <p>
-                        関数 <InlineMath math="f" /> は区間 <InlineMath math="[0, x]" /> で連続（微分可能なので連続）、開区間 <InlineMath math="(0, x)" /> で微分可能である。
-                    </p>
-                    <p>
-                        ラグランジュの平均値定理より、ある <InlineMath math="c \in (0, x)" /> が存在して
-                    </p>
-                    <BlockMath math="\frac{f(x) - f(0)}{x - 0} = f'(c)" />
-                    <p>
-                        が成り立つ。
-                    </p>
-                    <p>
-                        <InlineMath math="f(0) = 0" /> であるため、左辺は <InlineMath math="\frac{f(x)}{x}" /> となる。
-                    </p>
-                    <p>
-                        仮定より、任意の正の実数に対して導関数は <InlineMath math="1" /> 以下であるから、当然 <InlineMath math="c" /> に対しても <InlineMath math="f'(c) \leq 1" /> が成り立つ。
-                    </p>
-                    <p>
-                        したがって、
-                    </p>
-                    <BlockMath math="\frac{f(x)}{x} = f'(c) \leq 1" />
-                    <p>
-                        <InlineMath math="x > 0" /> であるから、両辺に <InlineMath math="x" /> を掛けて
-                    </p>
-                    <BlockMath math="f(x) \leq x" />
-                    <p>
-                        が得られる。以上より、すべての <InlineMath math="x \geq 0" /> に対して <InlineMath math="f(x) \leq x" /> が成り立つことが示された。
-                    </p>
-                    <p className="text-right"><InlineMath math="\square" /></p>
-                </ExerciseSolution>
+                    <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}" /> 上の微分可能な関数とし、すべての <InlineMath math="x" /> で <InlineMath math="f'(x) = f(x)" />、かつ <InlineMath math="f(0) = 1" /> とする。このとき <InlineMath math="f(x) = e^x" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="g(x) = f(x)e^{-x}" /> とおく。積の微分法則と連鎖律（Theorem 1.4-2）より</p>
+                        <BlockMath math="g'(x) = f'(x)e^{-x} - f(x)e^{-x} = (f'(x) - f(x))e^{-x} = 0" />
+                        <p className="mt-2">である。導関数が恒等的に <InlineMath math="0" /> なので、Corollary 2.2-1 より <InlineMath math="g" /> は定数であり、<InlineMath math="g(x) = g(0) = f(0) = 1" /> である。よって <InlineMath math="f(x) = e^x" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        次の極限を求めよ。<br />
-                        （対数をとって <InlineMath math="0 \cdot \infty" /> 型に変形し、そこから分数型にしてロピタルの定理を用いること。）
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} (\sin x)^x" />
-                <ExerciseSolution>
-                    <p>
-                        <InlineMath math="x \to 0+" /> のとき、<InlineMath math="\sin x \to 0" /> であり、これは <InlineMath math="0^0" /> 型の不定形である。<br />
-                        <InlineMath math="y = (\sin x)^x" /> とおいて、両辺の自然対数をとる。
-                    </p>
-                    <BlockMath math="\ln y = \ln\bigl((\sin x)^x\bigr) = x \ln(\sin x)" />
-                    <p>
-                        この右辺の極限 <InlineMath math="\lim_{x \to 0+} x \ln(\sin x)" /> を考える。これは <InlineMath math="0 \cdot (-\infty)" /> 型の不定形であるため、分数の形に変形する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} x \ln(\sin x) = \lim_{x \to 0+} \frac{\ln(\sin x)}{1/x}" />
-                    <p>
-                        これで <InlineMath math="\frac{-\infty}{\infty}" /> 型の不定形になったため、ロピタルの定理を適用する。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} \frac{\frac{d}{dx}\ln(\sin x)}{\frac{d}{dx}(x^{-1})} = \lim_{x \to 0+} \frac{\frac{\cos x}{\sin x}}{-x^{-2}} = \lim_{x \to 0+} \frac{-x^2 \cos x}{\sin x}" />
-                    <p>
-                        この式を少し変形して極限を計算しやすくする。
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} \left( -x \cdot \cos x \cdot \frac{x}{\sin x} \right)" />
-                    <p>
-                        ここで、<InlineMath math="\lim_{x \to 0+} (-x) = 0" />、<InlineMath math="\lim_{x \to 0+} \cos x = 1" />、<InlineMath math="\lim_{x \to 0+} \frac{x}{\sin x} = 1" />（有名な極限公式）であるため、
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} \ln y = 0 \cdot 1 \cdot 1 = 0" />
-                    <p>
-                        となる。
-                    </p>
-                    <p>
-                        求めたい極限は <InlineMath math="y" /> の極限であるから、指数関数が連続である性質を用いて、
-                    </p>
-                    <BlockMath math="\lim_{x \to 0+} y = \lim_{x \to 0+} e^{\ln y} = e^0 = 1" />
-                    <p>
-                        よって、求める極限は <InlineMath math="1" /> である。
-                    </p>
-                </ExerciseSolution>
+                    <p>すべての <InlineMath math="x > 0" /> について、<InlineMath math="\ln(1 + x) > x - \frac{x^2}{2}" /> が成り立つことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="g(x) = \ln(1 + x) - x + \frac{x^2}{2}" />（<InlineMath math="x \geq 0" />）とおく。<InlineMath math="g(0) = 0" /> であり</p>
+                        <BlockMath math="g'(x) = \frac{1}{1 + x} - 1 + x = \frac{1 - (1 + x) + x(1 + x)}{1 + x} = \frac{x^2}{1 + x}" />
+                        <p className="mt-2">である。<InlineMath math="x > 0" /> で <InlineMath math="g'(x) > 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="x > 0" /> とする。<InlineMath math="g" /> は <InlineMath math="[0, x]" /> で連続、<InlineMath math="(0, x)" /> で微分可能なので、平均値定理（Theorem 2.2-1）より <InlineMath math="g(x) - g(0) = g'(c)x" /> となる <InlineMath math="c \in (0, x)" /> がある。<InlineMath math="g'(c) > 0" />、<InlineMath math="x > 0" /> なので <InlineMath math="g(x) > 0" /> である。</p>
+                        <p className="mt-2">Proposition 2.2-1 の <InlineMath math="\ln(1 + x) < x" /> と合わせると、<InlineMath math="x - \frac{x^2}{2} < \ln(1 + x) < x" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="2" number={10}>
+                    <p><InlineMath math="n \geq 2" /> 次の実係数多項式 <InlineMath math="p(x)" /> が相異なる <InlineMath math="n" /> 個の実数解をもつならば、<InlineMath math="p'(x)" /> は相異なる <InlineMath math="n - 1" /> 個の実数解をもつことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="p(x) = 0" /> の解を <InlineMath math="a_1 < a_2 < \cdots < a_n" /> とする。各 <InlineMath math="i = 1, \ldots, n - 1" /> について、<InlineMath math="p" /> は <InlineMath math="[a_i, a_{i+1}]" /> で連続、<InlineMath math="(a_i, a_{i+1})" /> で微分可能で、<InlineMath math="p(a_i) = p(a_{i+1}) = 0" /> である。ロルの定理（Theorem 2.1-2）より、<InlineMath math="p'(c_i) = 0" /> となる <InlineMath math="c_i \in (a_i, a_{i+1})" /> が存在する。</p>
+                        <p className="mt-2">区間 <InlineMath math="(a_i, a_{i+1})" /> は互いに交わらないので、<InlineMath math="c_1 < c_2 < \cdots < c_{n-1}" /> は相異なる。よって <InlineMath math="p'(x) = 0" /> は相異なる実数解を少なくとも <InlineMath math="n - 1" /> 個もつ。<InlineMath math="p'" /> は <InlineMath math="n - 1" /> 次多項式なので、解は高々 <InlineMath math="n - 1" /> 個であり、ちょうど <InlineMath math="n - 1" /> 個である（Example 2.1-4）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>

@@ -49,6 +49,10 @@ export default function BasicPropertiesOfCompactSets() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                連続写像による像の例を、具体的に見てみます。
+            </p>
             <ContentBox type="example" title="Example 7.2-1 (連続像の例)">
                 <p>
                     実数直線上の連続関数 <InlineMath math="f(x) = \sin x" /> を考えます。
@@ -72,38 +76,25 @@ export default function BasicPropertiesOfCompactSets() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-2 (ハウスドルフ空間内のコンパクト集合)">
-                <p>
-                    ハウスドルフ空間 <InlineMath math="X" /> の任意のコンパクト部分集合 <InlineMath math="K" /> は閉集合である。
-                </p>
+                <p><InlineMath math="X" /> をハウスドルフ空間とする。</p>
+                <p className="mt-2">(1) <InlineMath math="K \subset X" /> をコンパクト集合、<InlineMath math="x \in X \setminus K" /> とすると、<InlineMath math="x \in U" />、<InlineMath math="K \subset V" />、<InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在する。特に <InlineMath math="K" /> は閉集合である。</p>
+                <p className="mt-2">(2) <InlineMath math="K, L \subset X" /> を交わらないコンパクト集合とすると、<InlineMath math="K \subset U" />、<InlineMath math="L \subset V" />、<InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="X \setminus K" /> が開集合であることを示す。すなわち、任意の点 <InlineMath math="x \in X \setminus K" /> に対して、<InlineMath math="x \in U" /> かつ <InlineMath math="U \cap K = \emptyset" /> となる開集合 <InlineMath math="U" /> が存在することを示す。
-                </p>
-                <p className="mt-2">
-                    固定された <InlineMath math="x \notin K" /> に対し、各点 <InlineMath math="y \in K" /> を考える。
-                    <InlineMath math="X" /> はハウスドルフなので、<InlineMath math="x" /> と <InlineMath math="y" /> は交わらない開集合 <InlineMath math="U_y, V_y" /> (<InlineMath math="x \in U_y, y \in V_y, U_y \cap V_y = \emptyset" />) で分離できる。
-                </p>
-                <p className="mt-2">
-                    族 <InlineMath math="\{V_y\}_{y \in K}" /> は <InlineMath math="K" /> の開被覆である。
-                    <InlineMath math="K" /> のコンパクト性より、有限個の点 <InlineMath math="y_1, \dots, y_n \in K" /> が存在して、
-                    <InlineMath math="K \subset V_{y_1} \cup \dots \cup V_{y_n}" />
-                    となる。
-                </p>
-                <p className="mt-2">
-                    ここで、<InlineMath math="U = U_{y_1} \cap \dots \cap U_{y_n}" /> とおき、<InlineMath math="V = V_{y_1} \cup \dots \cup V_{y_n}" /> とおくと、
-                    <InlineMath math="U" /> は有限個の開集合の共通部分なので開集合であり、<InlineMath math="x" /> を含む。
-                    また、各 <InlineMath math="i" /> に対して <InlineMath math="U \subset U_{y_i}" /> かつ <InlineMath math="V_{y_i} \subset V" /> であり、さらに <InlineMath math="U_{y_i} \cap V_{y_i} = \emptyset" /> なので、
-                    <InlineMath math="U \cap V = \emptyset" /> である。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="K \subset V" /> なので、当然 <InlineMath math="U \cap K = \emptyset" /> である。
-                    したがって、<InlineMath math="X \setminus K" /> は開集合であり、<InlineMath math="K" /> は閉集合である。
-                </p>
+                <p>(1) 各 <InlineMath math="y \in K" /> について、<InlineMath math="x \neq y" /> であるから、ハウスドルフ性より <InlineMath math="x \in U_y" />、<InlineMath math="y \in V_y" />、<InlineMath math="U_y \cap V_y = \emptyset" /> をみたす開集合 <InlineMath math="U_y, V_y" /> がある。<InlineMath math="\{V_y\}_{y \in K}" /> は <InlineMath math="K" /> の開被覆であるから、<InlineMath math="K" /> のコンパクト性（Proposition 7.1-2）より有限個の <InlineMath math="y_1, \dots, y_n" /> で <InlineMath math="K \subset V_{y_1} \cup \dots \cup V_{y_n}" /> となる。<InlineMath math="U = U_{y_1} \cap \dots \cap U_{y_n}" />、<InlineMath math="V = V_{y_1} \cup \dots \cup V_{y_n}" /> とおくと、<InlineMath math="U" /> は <InlineMath math="x" /> を含む開集合、<InlineMath math="V" /> は <InlineMath math="K" /> を含む開集合である。各 <InlineMath math="i" /> について <InlineMath math="U \cap V_{y_i} \subset U_{y_i} \cap V_{y_i} = \emptyset" /> であるから <InlineMath math="U \cap V = \emptyset" /> である。特に <InlineMath math="U \cap K = \emptyset" /> であり、<InlineMath math="X \setminus K" /> の各点が <InlineMath math="X \setminus K" /> に含まれる開集合をもつので、<InlineMath math="X \setminus K" /> は開集合、すなわち <InlineMath math="K" /> は閉集合である。</p>
+                <p className="mt-2">(2) 各 <InlineMath math="x \in L" /> について、<InlineMath math="x \notin K" /> であるから (1) より <InlineMath math="x \in U_x" />、<InlineMath math="K \subset V_x" />、<InlineMath math="U_x \cap V_x = \emptyset" /> をみたす開集合がある。<InlineMath math="\{U_x\}_{x \in L}" /> は <InlineMath math="L" /> の開被覆であるから、有限個の <InlineMath math="x_1, \dots, x_m" /> で <InlineMath math="L \subset U_{x_1} \cup \dots \cup U_{x_m}" /> となる。<InlineMath math="U = V_{x_1} \cap \dots \cap V_{x_m}" />、<InlineMath math="V = U_{x_1} \cup \dots \cup U_{x_m}" /> とおくと、<InlineMath math="U" /> は <InlineMath math="K" /> を含む開集合、<InlineMath math="V" /> は <InlineMath math="L" /> を含む開集合であり、各 <InlineMath math="j" /> について <InlineMath math="U \cap U_{x_j} \subset V_{x_j} \cap U_{x_j} = \emptyset" /> であるから <InlineMath math="U \cap V = \emptyset" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+
+            <p>
+                ハウスドルフ空間では、コンパクト集合を開集合で分離できます。実際に確かめます。
+            </p>
+            <ContentBox type="example" title="Example 7.2-2 (離れたコンパクト集合の分離)">
+                <p><InlineMath math="\mathbb{R}" /> はハウスドルフであり、<InlineMath math="K = [0, 1]" /> と <InlineMath math="L = [2, 3]" /> はコンパクトで交わらない。<InlineMath math="U = (-1, 3/2)" /> と <InlineMath math="V = (3/2, 4)" /> は交わらない開集合で、<InlineMath math="K \subset U" />、<InlineMath math="L \subset V" /> をみたす。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -139,6 +130,41 @@ export default function BasicPropertiesOfCompactSets() {
                 </div>
             </ContentBox>
 
+
+            <p>
+                コンパクト空間の閉部分集合がコンパクトであることを、例で確認します。
+            </p>
+            <ContentBox type="example" title="Example 7.2-3 (閉部分集合のコンパクト性)">
+                <p><InlineMath math="[0, 1]" /> はコンパクトであり、<InlineMath math="\{0\} \cup \{ 1/n \mid n \in \mathbb{N} \}" /> は <InlineMath math="[0, 1]" /> の閉集合であるから、Proposition 7.2-1 よりコンパクトである（Example 7.1-4 の別証明）。</p>
+            </ContentBox>
+
+            <p>
+                コンパクト性とハウスドルフ性を組み合わせると、分離公理の階層で最も強い正規性が得られます。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 7.2-1 (コンパクト・ハウスドルフ空間は正規)">
+                <p>コンパクト・ハウスドルフ空間は正規空間（T4 空間）である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="X" /> をコンパクト・ハウスドルフ空間とし、<InlineMath math="F_1, F_2" /> を交わらない閉集合とする。Proposition 7.2-1 より <InlineMath math="F_1, F_2" /> はコンパクトであるから、Theorem 7.2-2 (2) より、<InlineMath math="F_1 \subset U" />、<InlineMath math="F_2 \subset V" />、<InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> がある。よって <InlineMath math="X" /> は正規である。ハウスドルフ空間は T1 であるから、<InlineMath math="X" /> は T4 空間である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                コンパクト・ハウスドルフ空間の具体例を見ます。
+            </p>
+            <ContentBox type="example" title="Example 7.2-4 (コンパクト・ハウスドルフ空間の例)">
+                <p>閉区間 <InlineMath math="[0, 1]" /> や、単位円 <InlineMath math="S^1" />、閉円板 <InlineMath math="\{ (x, y) \mid x^2 + y^2 \leq 1 \}" /> は、いずれも <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{R}^2" /> のコンパクトな部分集合（Theorem 7.4-1）であり、ハウスドルフ空間の部分空間としてハウスドルフであるから（Proposition 5.1-5）、Corollary 7.2-1 より正規である。</p>
+            </ContentBox>
+
+
+            <p>
+                コンパクト性と閉集合性の間には、ハウスドルフ性の下で密接な関係があります。
+            </p>
             <ContentBox type="remark" title="コンパクト性と閉集合性">
                 <p>
                     以上の定理をまとめると、ハウスドルフ空間においては「コンパクト」と「閉集合」は非常に密接な関係にあることが分かります。
@@ -158,6 +184,7 @@ export default function BasicPropertiesOfCompactSets() {
                     <li><strong>連続像の保存</strong>：コンパクト集合を連続写像で送った先もコンパクトである。</li>
                     <li><strong>ハウスドルフ空間</strong>においては、コンパクト集合は常に<strong>閉集合</strong>である。</li>
                     <li><strong>コンパクト空間</strong>内の<strong>閉部分集合</strong>は常にコンパクトである。</li>
+                    <li>ハウスドルフ空間では、コンパクト集合と点、あるいは交わらない2つのコンパクト集合は開集合で分離でき、コンパクト・ハウスドルフ空間は正規である。</li>
                 </ul>
             </ContentBox>
         </section>

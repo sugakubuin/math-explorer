@@ -50,14 +50,10 @@ export default function IsometriesInMetricSpaces() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 9.3-1 (等長写像の位相的性質)">
-                <p>
-                    等長写像 <InlineMath math="f: X \to Y" /> に対して、次が成り立つ：
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4 ml-4">
-                    <li><InlineMath math="f" /> は単射である。</li>
-                    <li><InlineMath math="f" /> は一様連続（したがって連続）である。</li>
-                    <li>全単射な等長写像（等長同型）は、同相写像である。</li>
-                </ol>
+                <p>等長写像 <InlineMath math="f: X \to Y" /> に対して、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="f" /> は単射である。</p>
+                <p className="mt-2">(2) <InlineMath math="f" /> は一様連続（したがって連続）である。</p>
+                <p className="mt-2">(3) 全単射な等長写像（等長同型）は、同相写像である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -79,6 +75,33 @@ export default function IsometriesInMetricSpaces() {
                 </p>
             </ContentBox>
 
+            <p>
+                等長写像の合成や逆写像も等長写像であり、等長同型は同値関係をなします。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 9.3-2 (等長同型は同値関係)">
+                <p>距離空間の間の「等長同型である」という関係は、同値関係である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>恒等写像は等長同型である。<InlineMath math="f: X \to Y" /> が等長同型ならば、<InlineMath math="f^{-1}" /> も全単射で、<InlineMath math="d_X(f^{-1}(y), f^{-1}(y')) = d_Y(y, y')" /> をみたす（Proposition 9.3-1 (3) の証明）。<InlineMath math="f: X \to Y" />、<InlineMath math="g: Y \to Z" /> が等長同型ならば、<InlineMath math="g \circ f" /> は全単射で <InlineMath math="d_Z(g(f(x)), g(f(x'))) = d_Y(f(x), f(x')) = d_X(x, x')" /> をみたす。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+
+            <p>
+                回転や伸縮が、等長写像かどうかを確かめます。
+            </p>
+            <ContentBox type="example" title="Example 9.3-2 (回転と伸縮)">
+                <p>平面 <InlineMath math="\mathbb{R}^2" /> の原点まわりの回転 <InlineMath math="R" /> は、<InlineMath math="|R x - R y| = |R(x - y)| = |x - y|" /> をみたすから等長同型である。一方、<InlineMath math="f(x) = 2x" /> は <InlineMath math="\mathbb{R}" /> から <InlineMath math="\mathbb{R}" /> への同相写像であるが、<InlineMath math="|f(x) - f(y)| = 2|x - y|" /> であるから等長写像ではない。</p>
+            </ContentBox>
+
+
+            <p>
+                等長同型は、同相より強い同一視です。その違いを整理します。
+            </p>
             <ContentBox type="remark" title="同相との違い">
                 <p>
                     同相は「ゴムのように伸び縮みしてもよい」という緩い基準でしたが、等長同型は「距離を 1 ミリも変えてはならない」という非常に厳しい基準です。
@@ -92,6 +115,7 @@ export default function IsometriesInMetricSpaces() {
                     <li><strong>等長写像</strong>： 2点間の距離を不変に保つ写像。</li>
                     <li><strong>自動的な性質</strong>： 等長写像は常に単射かつ連続となる。</li>
                     <li><strong>同一視の基準</strong>： 距離空間としての本質的な違いがないことを「等長同型」で表現する。</li>
+                    <li>等長同型は同値関係であり、同相より強い同一視の基準である。</li>
                 </ul>
             </ContentBox>
         </section>

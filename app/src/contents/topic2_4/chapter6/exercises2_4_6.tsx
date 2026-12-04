@@ -8,23 +8,26 @@ export default function Exercises2_4_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p><b>選択公理 (Axiom of Choice, AC)</b> の主張を、集合族 <InlineMath math="\{S_i\}_{i \in I}" /> と選択関数を用いて述べよ。</p>
+                    <p>選択公理を述べよ。また、集合族 <InlineMath math="\{\{1, 2\}, \{3, 4, 5\}, \{6\}\}" /> の選択関数を一つ与えよ。</p>
                     <ExerciseSolution>
-                        <p>Axiom 6.1-1 より、空でない集合の族 <InlineMath math="\{S_i\}_{i \in I}" /> に対して、各 <InlineMath math="i \in I" /> に対して <InlineMath math="f(i) \in S_i" /> を満たすような<b>選択関数</b> <InlineMath math="f" /> が存在するという主張である。</p>
+                        <p>空でない集合からなる任意の族 <InlineMath math="\{A_\alpha\}_{\alpha \in \Lambda}" /> に対して、各 <InlineMath math="\alpha" /> について <InlineMath math="c(\alpha) \in A_\alpha" /> となる写像 <InlineMath math="c" />（選択関数）が存在する（Axiom 6.1-1）。</p>
+                        <p className="mt-2">各集合から最小元を選べばよい。<InlineMath math="c(\{1, 2\}) = 1" />、<InlineMath math="c(\{3, 4, 5\}) = 3" />、<InlineMath math="c(\{6\}) = 6" /> である。有限個の集合族では、選択公理を用いずに選択関数を構成できる（Example 6.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p><b>ツォルンの補題 (Zorn's Lemma, ZL)</b> の主張を、半順序集合の言葉を用いて述べよ。</p>
+                    <p>帰納的順序集合の定義と、ツォルンの補題を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 6.2-1 より、空でない半順序集合 <InlineMath math="P" /> において、その任意の全順序部分集合（鎖）が <InlineMath math="P" /> 内に上界を持つならば、<InlineMath math="P" /> は少なくとも一つの<b>極大元</b>を持つという主張である。</p>
+                        <p>半順序集合 <InlineMath math="(P, \leq)" /> の任意の全順序部分集合（鎖）が <InlineMath math="P" /> 内に上界をもつとき、<InlineMath math="P" /> を帰納的順序集合という（Definition 6.2-1）。</p>
+                        <p className="mt-2">ツォルンの補題：空でない帰納的順序集合は、少なくとも一つの極大元をもつ（Theorem 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p><b>整列定理 (Well-ordering Theorem)</b> の主張を述べよ。</p>
+                    <p>ツェルメロの整列定理を述べよ。また、選択公理、ツォルンの補題、整列定理の関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 6.3-1 より、任意の集合の上に、それを<b>整列集合</b>とするような順序関係を導入することができるという主張である。</p>
+                        <p>任意の集合 <InlineMath math="A" /> に対して、<InlineMath math="A" /> を整列集合にする全順序が存在する（Theorem 6.3-1）。</p>
+                        <p className="mt-2">ZF 公理系のもとで、選択公理、ツォルンの補題、整列定理は互いに同値である（Theorem 6.4-1）。たとえば <InlineMath math="\mathbb{Z}" /> は <InlineMath math="0, -1, 1, -2, 2, \ldots" /> の順に並べれば整列順序になるが、<InlineMath math="\mathbb{R}" /> の整列順序は具体的に書くことができない（Example 6.3-1、§6.3 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -33,37 +36,39 @@ export default function Exercises2_4_Chapter6() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>「自然数個（可算個）の可算集合の和集合は、再び可算集合である」という定理の証明において、選択公理がどのように必要となるか説明せよ。</p>
+                    <p>次の集合族について、選択公理を用いずに選択関数を具体的に与えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\mathbb{N}" /> の空でない部分集合全体</p>
+                    <p className="mt-2">(2) 有界な空でない開区間 <InlineMath math="(a, b)" />（<InlineMath math="a < b" />）全体</p>
                     <ExerciseSolution>
-                        <p>Example 6.1-1 の議論に基づく。各可算集合 <InlineMath math="S_n" /> を可算であることを示すためには、自然数からの全単射（＝元を一列に並べる方法）を一つ選ぶ必要がある。しかし、各 <InlineMath math="S_n" /> に対してそのような並べ方は無数に存在する可能性があり、無限個の集合に対して<b>「一斉に並べ方を一つずつ選び出す」</b>操作は、選択公理なしには正当化できない。</p>
+                        <p>(1) 各部分集合 <InlineMath math="S" /> に、その最小元 <InlineMath math="\min S" /> を対応させる。<InlineMath math="\mathbb{N}" /> は整列集合なので最小元が存在する（Definition 4.4-1）。</p>
+                        <p className="mt-4">(2) 各開区間 <InlineMath math="(a, b)" /> に、その中点 <InlineMath math="\frac{a + b}{2}" /> を対応させる。<InlineMath math="a < \frac{a + b}{2} < b" /> である。</p>
+                        <p className="mt-2">どちらも選び方の規則が明示できるので、選択公理は要らない。<InlineMath math="\mathbb{R}" /> の空でない部分集合全体のように規則が与えられない場合に、選択公理が必要になる（§6.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>半順序集合 <InlineMath math="(\mathbb{N}, \leq)" /> が<b>帰納的順序集合</b>（Definition 6.2-1）でない理由を説明せよ。</p>
+                    <p>次の半順序集合が帰納的順序集合かどうかを判定し、帰納的な場合は極大元を答えよ。</p>
+                    <p className="mt-2">(1) 集合 <InlineMath math="X" /> のべき集合 <InlineMath math="\mathcal{P}(X)" /> と包含関係</p>
+                    <p className="mt-2">(2) <InlineMath math="\mathbb{N}" /> と通常の大小関係</p>
                     <ExerciseSolution>
-                        <p>帰納的順序集合の条件は「任意の全順序部分集合が上界を持つこと」である。</p>
-                        <p>ここで、<InlineMath math="P = \mathbb{N}" /> の全順序部分集合として自分自身 <InlineMath math="A = \mathbb{N}" /> を考えると、<InlineMath math="\mathbb{N}" /> には上界（実数など外側の集合ではなく、<InlineMath math="\mathbb{N}" /> 自身の元）が存在しない。したがって仮定を満たさないため、<InlineMath math="\mathbb{N}" /> は帰納的順序集合ではない。</p>
+                        <p>(1) 帰納的である。任意の鎖 <InlineMath math="\mathcal{C}" /> について、和集合 <InlineMath math="\bigcup\mathcal{C}" /> は <InlineMath math="X" /> の部分集合で、<InlineMath math="\mathcal{C}" /> のすべての元を含むので上界である（Definition 6.2-1）。極大元は <InlineMath math="X" /> であり、これは最大元でもある。</p>
+                        <p className="mt-4">(2) 帰納的でない。<InlineMath math="\mathbb{N}" /> 自身は鎖であるが、すべての自然数以上である自然数は存在しないので、上界をもたない。実際、極大元も存在しない（Example 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>整列定理によれば、実数の集合 <InlineMath math="\mathbb{R}" /> も整列可能である。このとき、標準的な大小関係（<InlineMath math="\leq" />）ではない「特殊な整列順序」において最初に来る元（最小元）は存在するか。また、その順序を具体的に書き出すことは可能か。</p>
+                    <p>集合族 <InlineMath math="A_1 = \{a, b\}" />、<InlineMath math="A_2 = \{1, 2, 3\}" />、<InlineMath math="A_3 = \{x, y, z, w\}" /> の直積 <InlineMath math="\prod_{i=1}^3 A_i" /> の元の個数を求めよ。また、<InlineMath math="A_2" /> を空集合に置き換えると直積はどうなるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p>1) 整列定理の主張により、整列順序が定義されているのであれば、空でない <InlineMath math="\mathbb{R}" /> には必ず<b>最小元が存在する</b>。</p>
-                        <p>2) しかし、整列定理は選択公理に基づく存在証明であり、具体的な順序の「構成方法」を教えてくれるわけではない。実際に、<InlineMath math="\mathbb{R}" /> 上の整列順序を具体的に数式で書き下すことは、現代数学においても不可能であることが知られている（§6.3 備考）。</p>
+                        <p>直積の元は、各 <InlineMath math="i" /> について <InlineMath math="c(i) \in A_i" /> となる写像 <InlineMath math="c" />、すなわち選択関数である（Proposition 6.1-1）。各成分を独立に選ぶので、元の個数は <InlineMath math="2 \cdot 3 \cdot 4 = 24" /> である（Example 6.1-2）。</p>
+                        <p className="mt-2"><InlineMath math="A_2 = \emptyset" /> ならば <InlineMath math="c(2) \in A_2" /> となる値がないので、直積は空集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>選択公理 (AC)、ツォルンの補題 (ZL)、整列定理 (WT) の関係について、正しいものを選べ。</p>
-                    <ol className="list-decimal list-inside space-y-1 mt-2 ml-4">
-                        <li>AC は ZL から導かれるが、逆は成り立たない。</li>
-                        <li>これら三つは互いに独立であり、関係がない。</li>
-                        <li>これら三つは ZF 公理系のもとで互いに同値である。</li>
-                    </ol>
+                    <p><InlineMath math="V" /> をベクトル空間とし、<InlineMath math="V" /> の 1 次独立な部分集合全体を包含関係で順序づける。この半順序集合の鎖 <InlineMath math="\mathcal{C}" /> について、和集合 <InlineMath math="\bigcup\mathcal{C}" /> が 1 次独立であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>正解は <b>3</b>。Theorem 6.4-1 で述べられている通り、これら三つの命題は互いに同値であり、どれか一つを公理として認めれば、他の二つが定理として導かれる。現代数学ではこれらを総称して「選択公理」の枠組みで扱うことが多い。</p>
+                        <p><InlineMath math="v_1, \ldots, v_k \in \bigcup\mathcal{C}" /> を相異なる元とし、<InlineMath math="c_1v_1 + \cdots + c_kv_k = 0" /> とする。各 <InlineMath math="v_i" /> はある <InlineMath math="S_i \in \mathcal{C}" /> に属する。<InlineMath math="\mathcal{C}" /> は鎖なので、<InlineMath math="S_1, \ldots, S_k" /> は包含関係で一列に並び、その最大のもの <InlineMath math="S" /> がすべての <InlineMath math="v_i" /> を含む。<InlineMath math="S" /> は 1 次独立なので <InlineMath math="c_1 = \cdots = c_k = 0" /> である。</p>
+                        <p className="mt-2">よって <InlineMath math="\bigcup\mathcal{C}" /> は 1 次独立であり、鎖の上界になる。この半順序集合は帰納的なので、ツォルンの補題により極大な 1 次独立集合、すなわち基底が存在する（Proposition 6.2-1、Example 6.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -72,35 +77,34 @@ export default function Exercises2_4_Chapter6() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p><b>ツォルンの補題</b>を用いて、「任意のベクトル空間 <InlineMath math="V" /> は基底を持つ」ことを証明する際、どのような半順序集合を考え、その極大元がどのように基底となるか、証明の骨子を説明せよ。</p>
+                    <p>選択公理を用いて、全射 <InlineMath math="f: A \to B" /> に対して <InlineMath math="f \circ h = \mathrm{id}_B" /> をみたす写像 <InlineMath math="h: B \to A" /> が存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p>Example 6.2-1 の議論に基づく。</p>
-                        <p>1) <InlineMath math="V" /> の一次独立な部分集合全体の族を <InlineMath math="\mathcal{I}" /> とし、包含関係 <InlineMath math="\subset" /> を順序とする。</p>
-                        <p>2) 任意の鎖（一次独立な集合の包含列）の和集合もまた一次独立であることを示し、これが <InlineMath math="\mathcal{I}" /> 内での上界となる（帰納的順序集合）。</p>
-                        <p>3) ツォルンの補題より、<InlineMath math="\mathcal{I}" /> には極大元 <InlineMath math="B" /> が存在する。</p>
-                        <p>4) この極大元 <InlineMath math="B" /> が <InlineMath math="V" /> を生成しないと仮定すると、さらに元を加えてより大きな一次独立集合が作れてしまい、極大性に矛盾する。したがって <InlineMath math="B" /> は基底である。</p>
+                        <p><InlineMath math="f" /> は全射なので、各 <InlineMath math="b \in B" /> について <InlineMath math="f^{-1}(\{b\})" /> は空でない。集合族 <InlineMath math="\{f^{-1}(\{b\})\}_{b \in B}" /> に選択公理（Axiom 6.1-1）を適用して、選択関数 <InlineMath math="c" /> をとる。<InlineMath math="h(b) = c(b)" /> と定めると、<InlineMath math="h(b) \in f^{-1}(\{b\})" /> なので <InlineMath math="f(h(b)) = b" /> である。よって <InlineMath math="f \circ h = \mathrm{id}_B" /> である。</p>
+                        <p className="mt-2"><InlineMath math="h" /> は単射である。<InlineMath math="h(b) = h(b')" /> ならば <InlineMath math="b = f(h(b)) = f(h(b')) = b'" /> だからである。したがって、全射 <InlineMath math="A \to B" /> が存在すれば <InlineMath math="|B| \leq |A|" /> である（Definition 5.4-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p><b>バナッハ＝タルスキーのパラドックス</b>とはどのような主張か。また、この驚くべき結果が「選択公理」とどのように関わっているか説明せよ。</p>
+                    <p>集合 <InlineMath math="A" />、<InlineMath math="B" /> について、<InlineMath math="A" /> の部分集合 <InlineMath math="D" /> から <InlineMath math="B" /> への単射 <InlineMath math="g: D \to B" /> の組 <InlineMath math="(D, g)" /> 全体を <InlineMath math="\mathcal{F}" /> とする。<InlineMath math="(D, g) \preceq (D', g')" /> を「<InlineMath math="D \subset D'" /> かつ <InlineMath math="g'" /> の <InlineMath math="D" /> への制限が <InlineMath math="g" />」で定める。次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\mathcal{F}" /> は帰納的順序集合である。</p>
+                    <p className="mt-2">(2) <InlineMath math="\mathcal{F}" /> の極大元 <InlineMath math="(D, g)" /> について、<InlineMath math="D = A" /> または <InlineMath math="g(D) = B" /> である。</p>
                     <ExerciseSolution>
-                        <p>バナッハ＝タルスキーのパラドックスとは、「一つの球体を有限個の断片に分割し、それらを回転・移動させて組み直すことで、元の球体と同じ大きさの球体を二つ作ることができる」という反直観的な定理である（§6.4 備考）。</p>
-                        <p>この証明の中で、分割する際の「バラバラな断片」を取り出すために<b>選択公理</b>が本質的に使われている。この断片は「体積（ルベーグ測度）」が定義できない<b>非可測集合</b>であり、選択公理を認めない世界ではこのような極端な分割は生じない。このため、選択公理の妥当性に関する議論の際によく引用される。</p>
+                        <p>(1) 定義域が空集合の写像 <InlineMath math="e" /> について <InlineMath math="(\emptyset, e)" /> が属するので <InlineMath math="\mathcal{F}" /> は空でない。<InlineMath math="\preceq" /> が半順序であることは定義から従う。鎖 <InlineMath math="\mathcal{C} = \{(D_\lambda, g_\lambda)\}" /> について、<InlineMath math="D^* = \bigcup D_\lambda" /> とし、<InlineMath math="x \in D_\lambda" /> のとき <InlineMath math="g^*(x) = g_\lambda(x)" /> とする。鎖なので 2 つの <InlineMath math="g_\lambda" /> は共通の定義域で一致し、<InlineMath math="g^*" /> は矛盾なく定まる。</p>
+                        <p className="mt-2"><InlineMath math="g^*" /> は単射である。<InlineMath math="g^*(x) = g^*(y)" /> とすると、<InlineMath math="x, y" /> を含む <InlineMath math="D_\lambda" /> が鎖の中にとれ、<InlineMath math="g_\lambda" /> の単射性より <InlineMath math="x = y" /> である。よって <InlineMath math="(D^*, g^*) \in \mathcal{F}" /> は鎖の上界であり、<InlineMath math="\mathcal{F}" /> は帰納的である（Definition 6.2-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="D \neq A" /> かつ <InlineMath math="g(D) \neq B" /> と仮定する。<InlineMath math="a \in A \setminus D" />、<InlineMath math="b \in B \setminus g(D)" /> をとり、<InlineMath math="g" /> を <InlineMath math="g(a) = b" /> で <InlineMath math="D \cup \{a\}" /> に延長すると単射であり、<InlineMath math="(D, g)" /> より真に大きい。これは極大性に反する。</p>
+                        <p className="mt-2">ツォルンの補題（Theorem 6.2-1）より極大元が存在するので、<InlineMath math="A" /> から <InlineMath math="B" /> への単射、または <InlineMath math="B" /> から <InlineMath math="A" /> への単射（<InlineMath math="g^{-1}" /> を延長したもの）が存在する。これは濃度の比較可能性を意味する（§5.5 備考）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>選択公理 (AC) を認めない場合に生じる不都合な例を一つ挙げよ。</p>
+                    <p>選択公理を用いて、任意の無限集合 <InlineMath math="A" /> は可算無限部分集合をもつことを示せ。</p>
                     <ExerciseSolution>
-                        <p>もし選択公理を認めない場合、現代数学の多くの基本的な結果が成立しなくなる。例えば：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li>任意のベクトル空間が基底を持つとは限らなくなる。</li>
-                            <li>「一様連続な関数の列の極限が再び一様連続である」といった解析学の基本性質の一部が証明できなくなる。</li>
-                            <li>「可算個の可算集合の和が必ずしも可算ではなくなる」可能性がある。</li>
-                        </ul>
-                        <p>このように、直感的には当然と思える主張さえも崩れるため、現代数学のほとんどの分野では ZFC（選択公理を含む公理系）が標準として採用されている。</p>
+                        <p>選択公理（Axiom 6.1-1）より、<InlineMath math="A" /> の空でない部分集合全体の族に対する選択関数 <InlineMath math="c" /> がある。</p>
+                        <p className="mt-2"><InlineMath math="a_0 = c(A)" /> とし、<InlineMath math="a_0, \ldots, a_{n-1}" /> が定まったとき <InlineMath math="a_n = c(A \setminus \{a_0, \ldots, a_{n-1}\})" /> と定める。<InlineMath math="A" /> は無限集合なので、<InlineMath math="A \setminus \{a_0, \ldots, a_{n-1}\}" /> は空でなく、<InlineMath math="a_n" /> は定まる。この定義は帰納的定義の原理（Theorem 4.5-1）により、有限列 <InlineMath math="(a_0, \ldots, a_{n-1})" /> を次の列に写す写像を用いて正当化される。</p>
+                        <p className="mt-2"><InlineMath math="a_n \notin \{a_0, \ldots, a_{n-1}\}" /> なので、<InlineMath math="a_0, a_1, \ldots" /> は相異なる。よって <InlineMath math="n \mapsto a_n" /> は <InlineMath math="\mathbb{N}" /> から <InlineMath math="A" /> への単射であり、その像は可算無限部分集合である（Definition 5.2-1、Example 6.1-3）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

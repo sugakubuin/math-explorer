@@ -5,207 +5,129 @@ import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../co
 export default function Exercises1_1_Chapter3() {
     return (
         <div>
-            {/* ═══════════════════════════════
-                 確認問題
-            ═══════════════════════════════ */}
             <ExerciseCategory type="confirmation">
 
-                {/* Q1 */}
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>次の連立方程式を <InlineMath math="A\mathbf{x} = \mathbf{b}" /> の形で表し、拡大係数行列 <InlineMath math="[A \mid \mathbf{b}]" /> を書け。</p>
+                    <p>次の連立 1 次方程式の拡大係数行列を書け。</p>
                     <BlockMath math="\begin{cases} 2x - y + 3z = 1 \\ x + 4y = -2 \\ -3x + 2y - z = 5 \end{cases}" />
                     <ExerciseSolution>
-                        <p>Definition 3.1-1, 3.1-2 より、</p>
-                        <BlockMath math="A = \begin{pmatrix} 2 & -1 & 3 \\ 1 & 4 & 0 \\ -3 & 2 & -1 \end{pmatrix}, \quad \mathbf{x} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}, \quad \mathbf{b} = \begin{pmatrix} 1 \\ -2 \\ 5 \end{pmatrix}." />
-                        <p>2つ目の式に <InlineMath math="z" /> の項がないので、係数は <InlineMath math="0" /> である。拡大係数行列は</p>
-                        <BlockMath math="[A \mid \mathbf{b}] = \begin{pmatrix} 2 & -1 & 3 & 1 \\ 1 & 4 & 0 & -2 \\ -3 & 2 & -1 & 5 \end{pmatrix}." />
+                        <p>係数行列 <InlineMath math="A" /> の右に定数項ベクトル <InlineMath math="\mathbf{b}" /> を付け加えた行列が拡大係数行列である（Definition 3.1-2）。第 2 式には <InlineMath math="z" /> がないので、その係数は <InlineMath math="0" /> とする。</p>
+                        <BlockMath math="[A \mid \mathbf{b}] = \left(\begin{array}{ccc|c} 2 & -1 & 3 & 1 \\ 1 & 4 & 0 & -2 \\ -3 & 2 & -1 & 5 \end{array}\right)" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                {/* Q2 */}
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>次の行列に行基本変形 <InlineMath math="R_2 \leftarrow R_2 - 3R_1" /> を施した結果を書け。</p>
-                    <BlockMath math="\begin{pmatrix} 1 & 2 & 4 \\ 3 & 5 & 7 \end{pmatrix}" />
+                    <p>3 種類の行基本変形を述べよ。また、行基本変形を拡大係数行列に施しても連立方程式の解が変わらない理由を簡潔に述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 3.2-1 の第 3 種の行基本変形より、2 行目から 1 行目の 3 倍を引く。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 4 \\ 3-3(1) & 5-3(2) & 7-3(4) \end{pmatrix} = \begin{pmatrix} 1 & 2 & 4 \\ 0 & -1 & -5 \end{pmatrix}." />
+                        <p>行基本変形は次の 3 種類である（Definition 3.2-1）。</p>
+                        <p className="mt-4">(1) 二つの行を入れ替える。</p>
+                        <p className="mt-4">(2) ある行を <InlineMath math="0" /> でない定数 <InlineMath math="c" /> 倍する。</p>
+                        <p className="mt-4">(3) ある行に、他の行の定数倍を加える。</p>
+                        <p className="mt-2">これらは、方程式の順序を入れ替える、方程式の両辺に <InlineMath math="0" /> でない数を掛ける、ある方程式に他の方程式の定数倍を加える、という操作にあたる。どの操作も逆の操作で元に戻せるので、変形の前後で連立方程式の解の集合は変わらない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                {/* Q3 */}
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>次の行列の階数（rank）を求めよ。</p>
-                    <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}" />
+                    <p>行列の階数の定義を述べよ。また、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}" /> の階数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>行基本変形 <InlineMath math="R_2 \leftarrow R_2 - 3R_1" /> を施すと、</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}." />
-                        <p>非零行は 1 行だけなので、Definition 3.4-1 より <InlineMath math="\mathrm{rank}(A) = 1" />。</p>
+                        <p>行列を行基本変形で階段行列に変形したときの、零でない行の数を階数といい、<InlineMath math="\mathrm{rank}(A)" /> と書く（Definition 3.4-1）。</p>
+                        <p className="mt-2">第 2 行から第 1 行の <InlineMath math="3" /> 倍を引くと</p>
+                        <BlockMath math="\begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix} \to \begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}" />
+                        <p className="mt-2">となり、零でない行は 1 本なので <InlineMath math="\mathrm{rank}(A) = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>
 
-            {/* ═══════════════════════════════
-                 基本問題
-            ═══════════════════════════════ */}
             <ExerciseCategory type="basic">
 
-                {/* Q4 */}
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>次の連立方程式をガウスの消去法（掃き出し法）で解け。</p>
+                    <p>次の連立方程式をガウスの消去法で解け。</p>
                     <BlockMath math="\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}" />
                     <ExerciseSolution>
-                        <p>拡大係数行列を作り、行基本変形を行う。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{pmatrix}" />
-                        <p><InlineMath math="R_2 \leftarrow R_2 - 2R_1" />、<InlineMath math="R_3 \leftarrow R_3 - R_1" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 6 \\ 0 & -3 & -1 & -9 \\ 0 & 1 & -2 & -4 \end{pmatrix}" />
-                        <p><InlineMath math="R_2 \leftrightarrow R_3" />（計算を簡単にするため）：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & -3 & -1 & -9 \end{pmatrix}" />
-                        <p><InlineMath math="R_3 \leftarrow R_3 + 3R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & -7 & -21 \end{pmatrix}" />
-                        <p><InlineMath math="R_3 \leftarrow -\tfrac{1}{7}R_3" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & 1 & 3 \end{pmatrix}" />
-                        <p>後退代入：<InlineMath math="R_2 \leftarrow R_2 + 2R_3" />、<InlineMath math="R_1 \leftarrow R_1 - R_3" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 0 & 3 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{pmatrix}" />
-                        <p><InlineMath math="R_1 \leftarrow R_1 - R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{pmatrix}" />
-                        <p>よって <InlineMath math="x = 1,\; y = 2,\; z = 3" />。</p>
+                        <p>拡大係数行列に行基本変形を施す（Proposition 3.3-1）。第 2 行から第 1 行の <InlineMath math="2" /> 倍を、第 3 行から第 1 行を引くと</p>
+                        <BlockMath math="\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -3 & -1 & -9 \\ 0 & 1 & -2 & -4 \end{array}\right)" />
+                        <p className="mt-2">である。第 2 行と第 3 行を入れ替え、新しい第 3 行に新しい第 2 行の <InlineMath math="3" /> 倍を加えると</p>
+                        <BlockMath math="\to \left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & -7 & -21 \end{array}\right)" />
+                        <p className="mt-2">となる。後退代入により <InlineMath math="z = 3" />、<InlineMath math="y = -4 + 2z = 2" />、<InlineMath math="x = 6 - y - z = 1" /> である。検算すると <InlineMath math="2 \cdot 1 - 2 + 3 = 3" />、<InlineMath math="1 + 4 - 3 = 2" /> でどの式もみたされる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                {/* Q5 */}
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>次の連立方程式をガウスの消去法で解け。</p>
-                    <BlockMath math="\begin{cases} x + 2y + 3z = 1 \\ 2x + 4y + 7z = 4 \\ 3x + 6y + 10z = 5 \end{cases}" />
-                    <ExerciseSolution>
-                        <p>拡大係数行列に行基本変形を施す。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 3 & 1 \\ 2 & 4 & 7 & 4 \\ 3 & 6 & 10 & 5 \end{pmatrix}" />
-                        <p><InlineMath math="R_2 - 2R_1" />、<InlineMath math="R_3 - 3R_1" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 3 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 2 \end{pmatrix}" />
-                        <p><InlineMath math="R_3 - R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 3 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}" />
-                        <p>後退代入：<InlineMath math="R_1 - 3R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 0 & -5 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}" />
-                        <p>
-                            <InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A|\mathbf{b}]) = 2 < 3 = n" /> なので不定（Theorem 3.4-1）。
-                            <InlineMath math="y" /> が自由変数であり、<InlineMath math="y = t" />（任意定数）とおくと
-                        </p>
-                        <BlockMath math="z = 2, \qquad x = -5 - 2t." />
-                        <p>すなわち、</p>
-                        <BlockMath math="\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} -5 \\ 0 \\ 2 \end{pmatrix} + t\begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix} \quad (t \in \mathbb{R})." />
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
-                {/* Q6 */}
-                <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        次の連立方程式が解を持たないことを、ルシェ・カペリの定理（Theorem 3.4-1）を用いて示せ。
-                    </p>
-                    <BlockMath math="\begin{cases} x + y + z = 1 \\ 2x + 2y + 2z = 5 \end{cases}" />
-                    <ExerciseSolution>
-                        <p>拡大係数行列を変形する。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 1 \\ 2 & 2 & 2 & 5 \end{pmatrix} \xrightarrow{R_2 - 2R_1} \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 3 \end{pmatrix}." />
-                        <p>
-                            係数行列部分の非零行は 1 行なので <InlineMath math="\mathrm{rank}(A) = 1" />。
-                            拡大係数行列の非零行は 2 行なので <InlineMath math="\mathrm{rank}([A|\mathbf{b}]) = 2" />。
-                        </p>
-                        <p>
-                            <InlineMath math="\mathrm{rank}(A) = 1 < 2 = \mathrm{rank}([A|\mathbf{b}])" /> であるから、
-                            Theorem 3.4-1 より解は存在しない（不能）。
-                        </p>
-                        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                            （第2行目 <InlineMath math="0 = 3" /> が矛盾を表している。）
-                        </p>
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
-                {/* Q7 */}
-                <ExerciseProblem chapterId="3" number={7}>
                     <p>次の行列の階数を求めよ。</p>
                     <BlockMath math="A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 0 \\ 3 & 5 & 1 \end{pmatrix}" />
                     <ExerciseSolution>
-                        <p>行基本変形を施す。</p>
-                        <p><InlineMath math="R_2 - 2R_1" />、<InlineMath math="R_3 - 3R_1" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & -2 \\ 0 & -1 & -2 \end{pmatrix}" />
-                        <p><InlineMath math="R_3 - R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & -2 \\ 0 & 0 & 0 \end{pmatrix}" />
-                        <p>非零行は 2 行なので <InlineMath math="\mathrm{rank}(A) = 2" />。</p>
+                        <p>第 2 行から第 1 行の <InlineMath math="2" /> 倍を、第 3 行から第 1 行の <InlineMath math="3" /> 倍を引き、さらに第 3 行から第 2 行を引くと</p>
+                        <BlockMath math="A \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & -2 \\ 0 & -1 & -2 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & -2 \\ 0 & 0 & 0 \end{pmatrix}" />
+                        <p className="mt-2">となる。これは階段行列で、零でない行は 2 本なので <InlineMath math="\mathrm{rank}(A) = 2" /> である（Definition 3.4-1）。第 3 行がもとの第 1 行と第 2 行の和になっていることが、階数が <InlineMath math="3" /> にならない理由である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={6}>
+                    <p>次の連立方程式を解け。解が無数にある場合は、任意定数を用いて表せ。</p>
+                    <BlockMath math="\begin{cases} x + 2y + 3z = 1 \\ 2x + 4y + 7z = 4 \\ 3x + 6y + 10z = 5 \end{cases}" />
+                    <ExerciseSolution>
+                        <p>第 2 行から第 1 行の <InlineMath math="2" /> 倍を、第 3 行から第 1 行の <InlineMath math="3" /> 倍を引き、さらに第 3 行から第 2 行を引くと</p>
+                        <BlockMath math="\left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 2 & 4 & 7 & 4 \\ 3 & 6 & 10 & 5 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 2 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{array}\right)" />
+                        <p className="mt-2">となる。<InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{b}]) = 2 < 3" /> なので、Theorem 3.4-1 より解は無数にある。</p>
+                        <p className="mt-2"><InlineMath math="z = 2" /> であり、第 1 式から <InlineMath math="x + 2y = 1 - 6 = -5" /> である。<InlineMath math="y = t" />（<InlineMath math="t" /> は任意の実数）とおくと</p>
+                        <BlockMath math="x = -5 - 2t, \qquad y = t, \qquad z = 2" />
+                        <p className="mt-2">である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="3" number={7}>
+                    <p>実数 <InlineMath math="a" /> の値によって、次の連立方程式の解がどうなるかを分類し、解があるときは求めよ。</p>
+                    <BlockMath math="\begin{cases} x + y = 2 \\ ax + y = a + 1 \end{cases}" />
+                    <ExerciseSolution>
+                        <p>第 2 行から第 1 行の <InlineMath math="a" /> 倍を引くと</p>
+                        <BlockMath math="\left(\begin{array}{cc|c} 1 & 1 & 2 \\ a & 1 & a + 1 \end{array}\right) \to \left(\begin{array}{cc|c} 1 & 1 & 2 \\ 0 & 1 - a & 1 - a \end{array}\right)" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(1) <InlineMath math="a \neq 1" /> のとき：<InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{b}]) = 2" /> なので解はただ一つである（Theorem 3.4-1）。第 2 行を <InlineMath math="1 - a" /> で割って <InlineMath math="y = 1" />、第 1 式から <InlineMath math="x = 1" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="a = 1" /> のとき：第 2 行は <InlineMath math="0 = 0" /> となり、<InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{b}]) = 1 < 2" /> なので解は無数にある。<InlineMath math="y = t" /> とおくと <InlineMath math="x = 2 - t" /> である。</p>
+                        <p className="mt-2">どの <InlineMath math="a" /> についても <InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{b}])" /> なので、解が存在しない場合は起こらない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
             </ExerciseCategory>
 
-            {/* ═══════════════════════════════
-                 発展問題
-            ═══════════════════════════════ */}
             <ExerciseCategory type="advanced">
 
-                {/* Q8 */}
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        実数 <InlineMath math="a" /> の値によって、次の連立方程式の解の個数がどう変わるか分類せよ。
-                    </p>
-                    <BlockMath math="\begin{cases} x + y = 2 \\ ax + y = a + 1 \end{cases}" />
+                    <p><InlineMath math="A" /> を <InlineMath math="m \times n" /> 行列とする。次を証明せよ。</p>
+                    <p className="mt-2">(1) 同次連立方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解 <InlineMath math="\mathbf{x}_1, \mathbf{x}_2" /> と実数 <InlineMath math="c_1, c_2" /> について、<InlineMath math="c_1\mathbf{x}_1 + c_2\mathbf{x}_2" /> も解である。</p>
+                    <p className="mt-2">(2) <InlineMath math="A\mathbf{x} = \mathbf{b}" /> の解 <InlineMath math="\mathbf{x}_0" /> が一つ与えられたとき、<InlineMath math="A\mathbf{x} = \mathbf{b}" /> の解全体は、<InlineMath math="\mathbf{x}_0 + \mathbf{y}" />（<InlineMath math="\mathbf{y}" /> は <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解）の形のベクトル全体に一致する。</p>
                     <ExerciseSolution>
-                        <p>拡大係数行列を変形する。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 2 \\ a & 1 & a+1 \end{pmatrix} \xrightarrow{R_2 - aR_1} \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1-a & 1-a \end{pmatrix}." />
-                        <p><strong>場合 1：</strong><InlineMath math="a \neq 1" /> のとき、<InlineMath math="1 - a \neq 0" /> なので 2 行目を <InlineMath math="(1-a)" /> で割れる。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 1 \end{pmatrix}" />
-                        <p>
-                            <InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A|\mathbf{b}]) = 2 = n" /> なので一意解。
-                            後退代入より <InlineMath math="y = 1,\; x = 1" />。
-                        </p>
-                        <p className="mt-3"><strong>場合 2：</strong><InlineMath math="a = 1" /> のとき、</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}." />
-                        <p>
-                            <InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A|\mathbf{b}]) = 1 < 2 = n" /> なので不定。
-                            <InlineMath math="y = t" /> とおけば <InlineMath math="x = 2 - t" />（<InlineMath math="t \in \mathbb{R}" />）。
-                        </p>
-                        <p className="mt-3">
-                            まとめると、<InlineMath math="a \neq 1" /> のとき一意解 <InlineMath math="(x,y) = (1,1)" />、
-                            <InlineMath math="a = 1" /> のとき無数の解。いずれの場合も解なし（不能）にはならない。
-                        </p>
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
-                {/* Q9 */}
-                <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        同次連立方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> について、
-                        <InlineMath math="\mathrm{rank}(A) < n" />（未知数の個数）ならば非自明な解（<InlineMath math="\mathbf{x} \neq \mathbf{0}" />）が存在することを、
-                        Theorem 3.4-1 を用いて説明せよ。
-                    </p>
-                    <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\mathbf{b} = \mathbf{0}" /> のとき、拡大係数行列 <InlineMath math="[A|\mathbf{0}]" /> の最後の列はすべて <InlineMath math="0" /> である。
-                            行基本変形を施しても最後の列は <InlineMath math="0" /> のままなので、拡大係数行列において「左側がすべて <InlineMath math="0" /> で右側だけ非零」という行は決して生じない。
-                            したがって
-                        </p>
-                        <BlockMath math="\mathrm{rank}(A) = \mathrm{rank}([A|\mathbf{0}])." />
-                        <p>
-                            Theorem 3.4-1 より、<InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A|\mathbf{0}]) < n" /> のとき、
-                            解は無数に存在し、自由度は <InlineMath math="n - \mathrm{rank}(A) \geq 1" /> である。
-                            自明解 <InlineMath math="\mathbf{x} = \mathbf{0}" /> 以外にも解があるので、非自明な解が存在する。
-                        </p>
+                        <p>行列の積の分配法則とスカラー倍の性質（Theorem 2.2-1）を使う。</p>
+                        <p className="mt-4">(1) <InlineMath math="A(c_1\mathbf{x}_1 + c_2\mathbf{x}_2) = c_1A\mathbf{x}_1 + c_2A\mathbf{x}_2 = c_1\mathbf{0} + c_2\mathbf{0} = \mathbf{0}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="A\mathbf{y} = \mathbf{0}" /> なら <InlineMath math="A(\mathbf{x}_0 + \mathbf{y}) = A\mathbf{x}_0 + A\mathbf{y} = \mathbf{b}" /> なので、<InlineMath math="\mathbf{x}_0 + \mathbf{y}" /> は解である。逆に <InlineMath math="\mathbf{x}" /> を <InlineMath math="A\mathbf{x} = \mathbf{b}" /> の解とし、<InlineMath math="\mathbf{y} = \mathbf{x} - \mathbf{x}_0" /> とおくと、<InlineMath math="A\mathbf{y} = A\mathbf{x} - A\mathbf{x}_0 = \mathbf{b} - \mathbf{b} = \mathbf{0}" /> であり、<InlineMath math="\mathbf{x} = \mathbf{x}_0 + \mathbf{y}" /> と書ける。よって解全体は <InlineMath math="\mathbf{x}_0 + \mathbf{y}" /> の形のベクトル全体に一致する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                {/* Q10 */}
+                <ExerciseProblem chapterId="3" number={9}>
+                    <p><InlineMath math="A" /> を <InlineMath math="m \times n" /> 行列とする。<InlineMath math="\mathrm{rank}(A) < n" /> ならば、同次連立方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> は <InlineMath math="\mathbf{x} = \mathbf{0}" /> 以外の解をもつことを示せ。さらに、未知数の数が方程式の数より多い同次連立方程式（<InlineMath math="m < n" />）は、<InlineMath math="\mathbf{0}" /> 以外の解をもつことを示せ。</p>
+                    <ExerciseSolution>
+                        <p>拡大係数行列 <InlineMath math="[A \mid \mathbf{0}]" /> に行基本変形を施しても、最後の列は <InlineMath math="0" /> のままである。よって <InlineMath math="[A \mid \mathbf{0}]" /> を階段行列にしたときの零でない行の数は、<InlineMath math="A" /> の部分のそれと等しく、<InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{0}])" /> である。とくに解は存在する（<InlineMath math="\mathbf{x} = \mathbf{0}" /> がその一つである）。</p>
+                        <p className="mt-2"><InlineMath math="\mathrm{rank}(A) < n" /> のとき、Theorem 3.4-1 より解は無数にあり、とくに <InlineMath math="\mathbf{0}" /> 以外の解が存在する。</p>
+                        <p className="mt-2"><InlineMath math="m < n" /> のとき、階段行列の零でない行の数は行の総数 <InlineMath math="m" /> 以下なので、<InlineMath math="\mathrm{rank}(A) \leq m < n" /> である（Definition 3.4-1）。前半の結果より、<InlineMath math="\mathbf{0}" /> 以外の解が存在する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>次の連立方程式をガウスの消去法で解き、解を「特殊解＋同次方程式の一般解」の形で表せ。</p>
+                    <p>次の連立方程式の解全体が、<InlineMath math="s, t" /> を任意の実数として</p>
+                    <BlockMath math="\mathbf{x} = \begin{pmatrix} 0 \\ 2 \\ 0 \\ 0 \end{pmatrix} + s\begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 1 \\ -2 \\ 0 \\ 1 \end{pmatrix}" />
+                    <p className="mt-2">と表されることを示せ。</p>
                     <BlockMath math="\begin{cases} x_1 + x_2 + x_3 + x_4 = 2 \\ x_1 + 2x_2 + x_3 + 3x_4 = 4 \end{cases}" />
                     <ExerciseSolution>
-                        <p>拡大係数行列を変形する。</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 1 & 1 & 1 & 2 \\ 1 & 2 & 1 & 3 & 4 \end{pmatrix} \xrightarrow{R_2 - R_1} \begin{pmatrix} 1 & 1 & 1 & 1 & 2 \\ 0 & 1 & 0 & 2 & 2 \end{pmatrix}" />
-                        <p><InlineMath math="R_1 - R_2" />：</p>
-                        <BlockMath math="\begin{pmatrix} 1 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 2 & 2 \end{pmatrix}" />
-                        <p>
-                            ピボット変数は <InlineMath math="x_1, x_2" />。自由変数は <InlineMath math="x_3 = s,\; x_4 = t" /> とおくと、
-                        </p>
-                        <BlockMath math="x_1 = -s + t, \qquad x_2 = 2 - 2t." />
-                        <p>ベクトル形式にまとめると、</p>
-                        <BlockMath math="\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = \underbrace{\begin{pmatrix} 0 \\ 2 \\ 0 \\ 0 \end{pmatrix}}_{\text{特殊解}} + s\underbrace{\begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix}}_{\text{同次解1}} + t\underbrace{\begin{pmatrix} 1 \\ -2 \\ 0 \\ 1 \end{pmatrix}}_{\text{同次解2}} \quad (s, t \in \mathbb{R})." />
+                        <p>拡大係数行列を簡約行階段形に変形する（Definition 3.2-2）。第 2 行から第 1 行を引き、次に第 1 行から新しい第 2 行を引くと</p>
+                        <BlockMath math="\left(\begin{array}{cccc|c} 1 & 1 & 1 & 1 & 2 \\ 1 & 2 & 1 & 3 & 4 \end{array}\right) \to \left(\begin{array}{cccc|c} 1 & 1 & 1 & 1 & 2 \\ 0 & 1 & 0 & 2 & 2 \end{array}\right) \to \left(\begin{array}{cccc|c} 1 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 2 & 2 \end{array}\right)" />
+                        <p className="mt-2">となる。行基本変形で解は変わらないので、もとの方程式は</p>
+                        <BlockMath math="x_1 + x_3 - x_4 = 0, \qquad x_2 + 2x_4 = 2" />
+                        <p className="mt-2">と同値である。主成分のない列に対応する <InlineMath math="x_3, x_4" /> は自由に選べるので、<InlineMath math="x_3 = s" />、<InlineMath math="x_4 = t" /> とおくと、<InlineMath math="x_1 = -s + t" />、<InlineMath math="x_2 = 2 - 2t" /> である。逆に、任意の <InlineMath math="s, t" /> についてこの <InlineMath math="x_1, \ldots, x_4" /> は 2 式をみたす。成分ごとに並べると、解全体は問題の式で表される。</p>
+                        <p className="mt-2">なお、<InlineMath math="(0, 2, 0, 0)" /> は <InlineMath math="s = t = 0" /> としたもとの方程式の一つの解であり、残りの部分は同次方程式の解である。これは問題 3.8 (2) の構造の具体例である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

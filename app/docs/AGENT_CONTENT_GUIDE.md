@@ -209,7 +209,12 @@ export default function DescriptiveSectionName() {
     - Do **NOT** use phrases like "Chapter 2-3" or "実解析（Chapter 2-3）" because the number represents the Topic ID, not a Chapter.
     - Do **NOT** use phrases like "Topic X-Y" or "TopicName (Topic X-Y)". Only the exact format `X-Y TopicName` is allowed.
 - **Term Definitions**: When defining a new term inside a `definition` ContentBox, the term being defined MUST be bolded using `<b>` tags, not Markdown `**`. If the term is followed by its English translation in parentheses, include the parentheses and English term within the bold tag (e.g., `<b>ノルム（norm）</b>`).
+- **Names at first occurrence**: When a term first appears and has more than one name or notation, list every one of them at that first occurrence. Include the Japanese name, the English name, aliases, and abbreviations. This includes mathematical notations: if the same object is written in several formulas, list each standard one. Do not keep only one and omit the rest. For a power set, list <InlineMath math="2^X" />, <InlineMath math="P(X)" />, and fraktur <InlineMath math="\mathfrak{P}(X)" />, not just one of them. Write those formulas with `<InlineMath>`, not Unicode. After that first listing, keep the same wording the rest of the site already uses.
+  ```tsx
+  <b>べき集合（power set）</b>は <InlineMath math="2^X" />、<InlineMath math="P(X)" />、<InlineMath math="\mathfrak{P}(X)" /> と書く。
+  ```
 - **Terminology**: Use "well-defined" or "well-definedness" instead of Katakana like "ウェルディファインド".
+- **Natural Japanese wording**: Prefer the expression most commonly and naturally used in Japanese. Do not use a rare synonym as the running term. Write 長方形, not 矩形, because 矩形 is almost never used. A rare synonym may be listed once at the first occurrence, then the common word is the one used afterward.
 - **Counterexamples**: When discussing properties (e.g., commutativity), provide counterexamples if the property does not hold in general.
 - **Prose Between ContentBoxes (地の文)**: ContentBox components (definition, theorem, proof, etc.) MUST NOT be placed directly one after another without connecting prose. **Between consecutive Example boxes, prose is optional.** It is not required and not forbidden. Add a `<p>` when a short transition would read more naturally; otherwise the Example boxes may follow one another directly. An Example that immediately follows its Definition still has no prose between those two boxes. Between every other pair of ContentBoxes, include at least one `<p>` paragraph that:
   - Explains the significance or motivation of what was just shown (e.g., "この定理は〜を保証する根本的な結果です")
@@ -240,6 +245,8 @@ After creating the content, the agent MUST perform a self-check on the following
 
 ### 6.2 Mathematical Accuracy & Educational Considerations
 - [ ] **Check Undefined Terms**: Ensure no terms (especially those covered in later chapters) are used abruptly without prerequisite explanation. Add annotations if necessary.
+- [ ] **Names at first occurrence**: A term that has several names or mathematical notations lists all of them at its first appearance (Japanese name, English name, aliases, abbreviations, and formulas such as `2^X`, `P(X)`, and fraktur `\mathfrak{P}(X)`). None is omitted.
+- [ ] **Natural Japanese wording**: The running term is the one most commonly used in Japanese. Rare synonyms are not used in place of it (write 長方形, not 矩形).
 - [ ] **Definition-Example Pairing**: Ensure an Example is placed immediately after every Definition to aid understanding (prioritize reader understanding over syllabus numbering). No prose between that Definition and its Example.
 - [ ] **Motivation before definitions**: Where possible, prose before a Definition explains why the concept is introduced.
 - [ ] **Tone inside boxes**: Definition, Theorem, Lemma, Proposition, Corollary, Axiom, Proof, Example, and the summary Note use 常体 only. No 敬体 (です・ます) in those boxes. Remark and Column stay 敬体, as in §5.

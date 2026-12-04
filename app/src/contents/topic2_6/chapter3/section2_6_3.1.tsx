@@ -1,81 +1,84 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LinearEquationsAndSuperposition() {
+export default function LinearEquationsAndSolutionSpace() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                微分方程式の世界において、「線形性」を持つ方程式は格別に美しい構造を持っています。
-                線形代数学で学んだ「線形結合」や「ベクトル空間」の概念が、微分方程式の解の集まり（解空間）にもそのまま適用できるからです。
-                本節では、高階線形微分方程式の定義と、その解の最も基本的な性質である「重ね合わせの原理」について学びます。
+                Chapter 2 では、一般の1階方程式について解の存在と一意性を調べました。Chapter 3 では、未知関数とその導関数について1次式になっている線形微分方程式に話を絞ります。線形方程式の解全体はベクトル空間をなすので、2-1 線形代数学II の道具がそのまま使えます。本節では、重ね合わせの原理と、解空間の次元が方程式の階数に等しいという基本定理を学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">高階線形微分方程式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="n" /> 階線形常微分方程式</h2>
 
             <p>
-                未知関数とその導関数の 1 次式のみで構成される方程式を線形微分方程式と呼びます。
+                §1.2 では1階の線形方程式を扱いました。これを高階に一般化します。物理に現れるばね・おもり系や電気回路の方程式の多くは、2階の線形方程式です。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.1-1 (n 階線形微分方程式)">
-                <p>
-                    未知関数 <InlineMath math="y(x)" /> に関する次の方程式を <strong><InlineMath math="n" /> 階線形微分方程式</strong> と呼ぶ：
-                    <BlockMath math="\begin{aligned} a_n(x)y^{(n)} + &a_{n-1}(x)y^{(n-1)} + \cdots \\ &+ a_1(x)y' + a_0(x)y = q(x) \end{aligned}" />
-                    ここで <InlineMath math="a_i(x)" /> および <InlineMath math="q(x)" /> はある区間 <InlineMath math="I" /> で連続な関数であり、 <InlineMath math="a_n(x) \neq 0" /> とする。
-                </p>
-                <ul className="list-disc list-inside mt-4 space-y-2">
-                    <li><InlineMath math="q(x) = 0" /> のとき、この方程式を<strong>斉次 (homogeneous)</strong> であるという。</li>
-                    <li><InlineMath math="q(x) \neq 0" /> のとき、この方程式を<strong>非斉次 (non-homogeneous)</strong> であるという。</li>
-                </ul>
+            <ContentBox type="definition" title={<span>Definition 3.1-1 (<InlineMath math="n" /> 階線形常微分方程式)</span>}>
+                <p><InlineMath math="I" /> を区間とし、<InlineMath math="p_0(x), \ldots, p_{n-1}(x)" />、<InlineMath math="q(x)" /> を <InlineMath math="I" /> 上の連続関数とする。方程式</p>
+                <BlockMath math="y^{(n)} + p_{n-1}(x)y^{(n-1)} + \cdots + p_1(x)y' + p_0(x)y = q(x)" />
+                <p className="mt-2">を@@<InlineMath math="n" /> 階線形常微分方程式（linear ODE of order <InlineMath math="n" />）@@という。<InlineMath math="I" /> 上の <InlineMath math="n" /> 回微分可能な関数 <InlineMath math="y" /> に対し、左辺を <InlineMath math="L[y]" /> と書き、<InlineMath math="L" /> を<b>線形微分作用素（linear differential operator）</b>という。<InlineMath math="q" /> が恒等的に 0 のとき方程式 <InlineMath math="L[y] = 0" /> を<b>斉次</b>、そうでないとき<b>非斉次</b>という。</p>
+
             </ContentBox>
 
-            <p className="mt-4">
-                微分演算子 <InlineMath math="L = a_n(x)\frac{d^n}{dx^n} + \cdots + a_0(x)" /> を用いると、線形方程式は簡潔に <InlineMath math="Ly = q" /> と書き表すことができます。
-                この演算子 <InlineMath math="L" /> は線形性（ <InlineMath math="L(c_1y_1 + c_2y_2) = c_1Ly_1 + c_2Ly_2" /> ）を持つため、次の重要な原理が導かれます。
+            <ContentBox type="example" title="Example 3.1-1 (変数係数の2階方程式)">
+                <p><InlineMath math="x^2y'' + xy' - y = 0" /> を区間 <InlineMath math="I = (0, \infty)" /> で考えると、<InlineMath math="x^2" /> で割って</p>
+                <BlockMath math="y'' + \frac{1}{x}y' - \frac{1}{x^2}y = 0" />
+                <p className="mt-2">と書けるので、<InlineMath math="p_1 = 1/x" />、<InlineMath math="p_0 = -1/x^2" /> の2階斉次線形方程式である。<InlineMath math="y = x" /> を代入すると <InlineMath math="0 + 1/x - 1/x = 0" />、<InlineMath math="y = 1/x" /> を代入すると <InlineMath math="y' = -1/x^2" />、<InlineMath math="y'' = 2/x^3" /> より</p>
+                <BlockMath math="\frac{2}{x^3} - \frac{1}{x^3} - \frac{1}{x^3} = 0" />
+                <p className="mt-2">となるので、<InlineMath math="x" /> と <InlineMath math="1/x" /> はどちらも <InlineMath math="I" /> 上の解である。</p>
+
+            </ContentBox>
+
+            <p>
+                Definition 3.1-1 では最高階の係数を 1 にそろえました。Example 3.1-1 のように最高階の係数が <InlineMath math="x^2" /> のときは、それが 0 にならない区間で割って考えます。以下の議論では、線形方程式の初期値問題が解をもつことを使います。
             </p>
+
+            <ContentBox type="remark" title="線形方程式の存在と一意性">
+                <p>係数 <InlineMath math="p_k" /> と <InlineMath math="q" /> が区間 <InlineMath math="I" /> 上で連続ならば、<InlineMath math="x_0 \in I" /> と任意の値 <InlineMath math="\eta_0, \ldots, \eta_{n-1}" /> に対し、初期条件 <InlineMath math="y^{(k)}(x_0) = \eta_k" />（<InlineMath math="0 \leq k \leq n - 1" />）をみたす解が <InlineMath math="I" /> 全体でただ一つ存在します。これは §3.4 の Corollary 3.4-2 で証明します。その証明は Chapter 2 の方法だけを使い、§3.1〜§3.3 の結果には依存しないので、ここで先に使っても循環論法にはなりません。</p>
+
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">重ね合わせの原理</h2>
 
             <p>
-                斉次線形方程式の解を組み合わせて新しい解を作ることができる、という性質です。
+                線形方程式の最も重要な性質は、解を足し合わせたり定数倍したりしても、斉次方程式の解であり続けることです。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (重ね合わせの原理)">
-                <p>
-                    斉次線形微分方程式 <InlineMath math="Ly = 0" /> の 2 つの解を <InlineMath math="\phi_1(x), \phi_2(x)" /> とすると、
-                    その任意の線形結合
-                    <BlockMath math="y = c_1\phi_1(x) + c_2\phi_2(x) \quad (c_1, c_2 \text{ は定数})" />
-                    もまた、この方程式の解である。
-                </p>
+                <p><InlineMath math="L" /> を Definition 3.1-1 の線形微分作用素とする。</p>
+                <p className="mt-2">(1) <InlineMath math="I" /> 上の <InlineMath math="n" /> 回微分可能な関数 <InlineMath math="y_1" />、<InlineMath math="y_2" /> と実数 <InlineMath math="c_1" />、<InlineMath math="c_2" /> に対し</p>
+                <BlockMath math="L[c_1y_1 + c_2y_2] = c_1L[y_1] + c_2L[y_2]" />
+                <p className="mt-2">が成り立つ。</p>
+                <p className="mt-2">(2) 斉次方程式 <InlineMath math="L[y] = 0" /> の解の線形結合は、再び <InlineMath math="L[y] = 0" /> の解である。</p>
+                <p className="mt-2">(3) <InlineMath math="y_1" />、<InlineMath math="y_2" /> が非斉次方程式 <InlineMath math="L[y] = q" /> の解ならば、<InlineMath math="y_1 - y_2" /> は斉次方程式 <InlineMath math="L[y] = 0" /> の解である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    微分演算子 <InlineMath math="L" /> の線形性を利用する。
-                    <InlineMath math="Ly_1 = 0" /> かつ <InlineMath math="Ly_2 = 0" /> であるとき、次の計算が成り立つ：
-                    <BlockMath math="\begin{aligned} L(c_1\phi_1 + c_2\phi_2) &= L(c_1\phi_1) + L(c_2\phi_2) \\ &= c_1L(\phi_1) + c_2L(\phi_2) \\ &= c_1 \cdot 0 + c_2 \cdot 0 = 0 \end{aligned}" />
-                    したがって、線形結合 <InlineMath math="c_1\phi_1 + c_2\phi_2" /> も元の斉次方程式を満たす。
-                </p>
+                <p>(1) 微分は線形なので、各 <InlineMath math="k" /> について <InlineMath math="(c_1y_1 + c_2y_2)^{(k)} = c_1y_1^{(k)} + c_2y_2^{(k)}" /> である。これに <InlineMath math="p_k(x)" /> を掛けて <InlineMath math="k = 0, \ldots, n" />（<InlineMath math="p_n = 1" />）について足し合わせると、<InlineMath math="L[c_1y_1 + c_2y_2] = c_1L[y_1] + c_2L[y_2]" /> を得る。</p>
+                <p className="mt-2">(2) <InlineMath math="L[y_1] = L[y_2] = 0" /> ならば、(1) より <InlineMath math="L[c_1y_1 + c_2y_2] = 0" /> である。</p>
+                <p className="mt-2">(3) (1) より <InlineMath math="L[y_1 - y_2] = L[y_1] - L[y_2] = q - q = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.1-1 (重ね合わせの利用)">
-                <p>
-                    2 階微分方程式 <InlineMath math="y'' + y = 0" /> を考える。
-                    <ul className="list-disc list-inside mt-2 space-y-1">
-                        <li><InlineMath math="\phi_1 = \sin x" /> は解である（ <InlineMath math="-\sin x + \sin x = 0" /> ）。</li>
-                        <li><InlineMath math="\phi_2 = \cos x" /> は解である（ <InlineMath math="-\cos x + \cos x = 0" /> ）。</li>
-                    </ul>
-                    重ね合わせの原理より、任意の定数 <InlineMath math="c_1, c_2" /> を用いて
-                    <BlockMath math="y = c_1 \sin x + c_2 \cos x" />
-                    と書ける関数はすべてこの方程式の解となる。
-                </p>
+            <p>
+                重ね合わせの原理は線形性から直接従いますが、非線形の方程式では成り立ちません。両者を比べてみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.1-2 (線形と非線形の比較)">
+                <p>(1) <InlineMath math="y'' + y = 0" /> の解 <InlineMath math="\cos x" />、<InlineMath math="\sin x" />（Example 1.1-1）に対し、<InlineMath math="y = c_1\cos x + c_2\sin x" /> とすると</p>
+                <BlockMath math="y'' + y = (-c_1\cos x - c_2\sin x) + (c_1\cos x + c_2\sin x) = 0" />
+                <p className="mt-2">となり、線形結合も解である。</p>
+                <p className="mt-2">(2) 非線形方程式 <InlineMath math="y' = y^2" /> の解 <InlineMath math="y = 1/(1 - x)" />（<InlineMath math="x < 1" />）の2倍 <InlineMath math="z = 2/(1 - x)" /> を考えると、<InlineMath math="z' = 2/(1 - x)^2" />、<InlineMath math="z^2 = 4/(1 - x)^2" /> であり、<InlineMath math="z' \neq z^2" /> である。よって <InlineMath math="z" /> は解でなく、重ね合わせの原理は成り立たない。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -83,51 +86,53 @@ export default function LinearEquationsAndSuperposition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">解空間の構造</h2>
 
             <p>
-                重ね合わせの原理は、斉次方程式の解の集合が「ベクトル空間」をなすことを意味しています。
+                Theorem 3.1-1 (2) より、斉次方程式の解全体は <InlineMath math="I" /> 上の関数のなすベクトル空間の部分空間になります。この部分空間の次元を決定するのが本節の主定理です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 3.1-2 (斉次方程式の解空間の次元)">
-                <p>
-                    <InlineMath math="n" /> 階斉次線形微分方程式 <InlineMath math="Ly = 0" /> の解全体が成す集合 <InlineMath math="V" /> は、
-                    通常の関数の加法とスカラー倍に関して、 <InlineMath math="n" /> 次元のベクトル空間をなす。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.1-2 (解空間の次元)">
+                <p><InlineMath math="I" /> 上の <InlineMath math="n" /> 階斉次線形方程式 <InlineMath math="L[y] = 0" /> の解全体を <InlineMath math="S" /> とし、<InlineMath math="x_0 \in I" /> を一つ固定する。写像 <InlineMath math="\Psi : S \to \mathbb{R}^n" /> を</p>
+                <BlockMath math="\Psi(y) = \bigl(y(x_0), y'(x_0), \ldots, y^{(n-1)}(x_0)\bigr)" />
+                <p className="mt-2">で定めると、<InlineMath math="\Psi" /> は線形同型写像である。特に <InlineMath math="S" /> は <InlineMath math="n" /> 次元の実ベクトル空間である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    重ね合わせの原理（Theorem 3.1-1）より、解の集合 <InlineMath math="V" /> がベクトル空間であることは既知とする。
-                    次元が <InlineMath math="n" /> であることを示すため、固定した点 <InlineMath math="x_0 \in I" /> に対して、解 <InlineMath math="\phi(x)" /> にその値ベクトルを対応させる写像 <InlineMath math="\Phi: V \to \mathbb{R}^n" /> を次のように定義する：
-                    <BlockMath math="\Phi(\phi) = \begin{pmatrix} \phi(x_0) \\ \phi'(x_0) \\ \vdots \\ \phi^{(n-1)}(x_0) \end{pmatrix}" />
-                    この写像 <InlineMath math="\Phi" /> について以下が成り立つ：
-                </p>
-                <ol className="list-decimal list-inside mt-4 space-y-2 ml-4">
-                    <li><strong>線形性：</strong> 微分の線形性より明らかである。</li>
-                    <li><strong>単射性：</strong> <InlineMath math="\Phi(\phi) = \mathbf{0}" /> とすると、初期値問題の一意性（Theorem 2.3-1 の高階版）により <InlineMath math="\phi(x) \equiv 0" /> となる。よって <InlineMath math="\ker \Phi = \{0\}" /> である。</li>
-                    <li><strong>全射性：</strong> 任意の値ベクトル <InlineMath math="\mathbf{v} \in \mathbb{R}^n" /> に対して、初期値問題の存在定理により、 <InlineMath math="\Phi(\phi) = \mathbf{v}" /> を満たす解 <InlineMath math="\phi \in V" /> が少なくとも一つ存在する。</li>
-                </ol>
-                <p className="mt-4">
-                    これより、 <InlineMath math="\Phi" /> はベクトル空間の同型写像である。
-                    したがって、 <InlineMath math="\dim V = \dim \mathbb{R}^n = n" /> となる。
-                </p>
+                <p><InlineMath math="S" /> は Theorem 3.1-1 (2) によりベクトル空間であり、微分と点での値をとる操作は線形なので <InlineMath math="\Psi" /> は線形写像である。</p>
+                <p className="mt-2">（単射）<InlineMath math="\Psi(y) = \boldsymbol{0}" /> とすると、<InlineMath math="y" /> は初期条件 <InlineMath math="y^{(k)}(x_0) = 0" />（<InlineMath math="0 \leq k \leq n - 1" />）をみたす解である。定数関数 0 も同じ初期条件をみたす解なので、Corollary 3.4-2 の一意性より <InlineMath math="y = 0" /> である。よって <InlineMath math="\ker\Psi = \{0\}" /> であり、<InlineMath math="\Psi" /> は単射である。</p>
+                <p className="mt-2">（全射）任意の <InlineMath math="(\eta_0, \ldots, \eta_{n-1}) \in \mathbb{R}^n" /> に対し、Corollary 3.4-2 の存在定理より、初期条件 <InlineMath math="y^{(k)}(x_0) = \eta_k" /> をみたす解 <InlineMath math="y \in S" /> が <InlineMath math="I" /> 全体で存在する。このとき <InlineMath math="\Psi(y) = (\eta_0, \ldots, \eta_{n-1})" /> であり、<InlineMath math="\Psi" /> は全射である。</p>
+                <p className="mt-2">したがって <InlineMath math="\Psi" /> は線形同型写像であり、<InlineMath math="\dim S = \dim\mathbb{R}^n = n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="次元が n であることの意義">
-                <p>
-                    解空間が <InlineMath math="n" /> 次元であるということは、<strong>「 <InlineMath math="n" /> 個の一次独立な解を見つけさえすれば、すべての解をその線形結合で表せる」</strong>という非常に強力な結論を導きます。
-                    この「 <InlineMath math="n" /> 個の独立な解」のセットを<strong>基本解系</strong>と呼び、それを決めるための道具として、次節で学ぶ「ロンスキアン」が活躍します。
-                </p>
+            <p>
+                同型写像 <InlineMath math="\Psi" /> によって、解の一次独立性は <InlineMath math="\mathbb{R}^n" /> のベクトルの一次独立性に翻訳されます。具体例で確かめてみましょう。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 3.1-3 (<InlineMath math="y'' - y = 0" /> の解空間)</span>}>
+                <p><InlineMath math="y'' - y = 0" /> を <InlineMath math="I = \mathbb{R}" /> で考え、<InlineMath math="x_0 = 0" /> とする。<InlineMath math="e^x" />、<InlineMath math="e^{-x}" /> はともに解であり</p>
+                <BlockMath math="\Psi(e^x) = (1, 1), \quad \Psi(e^{-x}) = (1, -1)" />
+                <p className="mt-2">である。この2つのベクトルは一次独立なので、<InlineMath math="e^x" /> と <InlineMath math="e^{-x}" /> は2次元の解空間 <InlineMath math="S" /> の基底をなす。</p>
+                <p className="mt-2"><InlineMath math="\cosh x = (e^x + e^{-x})/2" />、<InlineMath math="\sinh x = (e^x - e^{-x})/2" /> も解であり、<InlineMath math="\Psi(\cosh x) = (1, 0)" />、<InlineMath math="\Psi(\sinh x) = (0, 1)" /> は <InlineMath math="\mathbb{R}^2" /> の標準基底である。よって <InlineMath math="\{\cosh x, \sinh x\}" /> も <InlineMath math="S" /> の基底である。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <p>
+                基底の取り方は一通りではありませんが、どの基底も <InlineMath math="n" /> 個の解からなる点は変わりません。
+            </p>
+
+            <ContentBox type="remark" title={<span>次元が <InlineMath math="n" /> であることの意義</span>}>
+                <p>解空間が <InlineMath math="n" /> 次元であることから、<InlineMath math="n" /> 個の一次独立な解 <InlineMath math="\phi_1, \ldots, \phi_n" /> を見つければ、すべての解が <InlineMath math="c_1\phi_1 + \cdots + c_n\phi_n" /> と書けることがわかります。<InlineMath math="n" /> 階の方程式の一般解が <InlineMath math="n" /> 個の任意定数を含む（Definition 1.1-2）ことの、厳密な裏づけです。逆に、<InlineMath math="n" /> 個より少ない解ではすべての解を表せず、<InlineMath math="n" /> 個より多い解は必ず一次従属になります。一次独立性を具体的に判定する方法は、§3.2 のロンスキアンで与えます。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>線形微分方程式</strong>： 未知関数とその導関数に関する 1 次の方程式。</li>
-                    <li><strong>重ね合わせの原理</strong>： 解の線形結合もまた解となる（斉次の場合）。</li>
-                    <li><strong>解空間の次元</strong>： <InlineMath math="n" /> 階なら解空間は必ず <InlineMath math="n" /> 次元になる。</li>
-                    <li><strong>一般解の構成</strong>： <InlineMath math="n" /> 個の独立な解の線形結合が、解のすべてを尽くす。</li>
+                    <li><InlineMath math="n" /> 階線形方程式は <InlineMath math="L[y] = y^{(n)} + p_{n-1}y^{(n-1)} + \cdots + p_0y = q" /> と書け、<InlineMath math="L" /> は線形写像である。</li>
+                    <li>斉次方程式の解の線形結合は解であり、非斉次方程式の二つの解の差は斉次方程式の解である（Theorem 3.1-1）。</li>
+                    <li>斉次方程式の解空間は <InlineMath math="n" /> 次元であり、解に初期値ベクトルを対応させる写像は線形同型である（Theorem 3.1-2）。</li>
+                    <li>非線形方程式では重ね合わせの原理は成り立たない。</li>
                 </ul>
             </ContentBox>
         </section>

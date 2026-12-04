@@ -1,14 +1,12 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function NonHomogeneousEquations() {
+export default function VariationOfParameters() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前節までは、右辺が 0 である「斉次方程式」の解の構造を見てきました。
-                しかし、物理現象の多くは、外力や外部入力に相当する右辺の項 <InlineMath math="q(x)" /> を持つ「非斉次方程式」によって記述されます。
-                本節では、非斉次方程式の解がどのように構成されるか、また、特殊解を見つけるための系統的な手法である「定数変化法」について学びます。
+                §3.1、§3.2 では斉次方程式の解の構造を明らかにしました。本節では右辺 <InlineMath math="q(x)" /> のある非斉次方程式を扱います。非斉次方程式の解は、特殊解を一つ見つければ、斉次方程式の解を足すことですべて得られます。そして特殊解は、斉次方程式の基本解系から「定数変化法」で構成できます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,29 +14,70 @@ export default function NonHomogeneousEquations() {
             <h2 className="text-2xl font-bold mt-8 mb-6">非斉次方程式の一般解の構造</h2>
 
             <p>
-                非斉次方程式のすべての解（一般解）は、斉次方程式の解と、たった一つの「特殊な解」を知っていれば完全に記述できます。
+                重ね合わせの原理（Theorem 3.1-1 (3)）により、非斉次方程式の二つの解の差は斉次方程式の解でした。このことから、非斉次方程式の解全体の形がわかります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.3-1 (非斉次方程式の一般解)">
-                <p>
-                    非斉次線形微分方程式 <InlineMath math="Ly = q" /> の任意の解 <InlineMath math="y(x)" /> は、
-                    対応する斉次方程式 <InlineMath math="Ly = 0" /> の一般解 <InlineMath math="y_h(x)" /> と、
-                    非斉次方程式の何か一つの特殊解 <InlineMath math="y_p(x)" /> を用いて次のように表される：
-                    <BlockMath math="y(x) = y_h(x) + y_p(x)" />
-                </p>
+                <p><InlineMath math="y_p" /> を区間 <InlineMath math="I" /> 上の非斉次方程式 <InlineMath math="L[y] = q" /> の一つの解とし、<InlineMath math="\{\phi_1, \ldots, \phi_n\}" /> を斉次方程式 <InlineMath math="L[y] = 0" /> の基本解系とする。このとき、<InlineMath math="I" /> 上の関数 <InlineMath math="y" /> が <InlineMath math="L[y] = q" /> の解であるための必要十分条件は、ある定数 <InlineMath math="c_1, \ldots, c_n" /> について</p>
+                <BlockMath math="y = y_p + c_1\phi_1 + \cdots + c_n\phi_n" />
+                <p className="mt-2">と書けることである。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="y" /> と <InlineMath math="y_p" /> がともに <InlineMath math="Ly = q" /> の解であるとする。
-                    このとき、それらの差 <InlineMath math="u = y - y_p" /> について微分演算子 <InlineMath math="L" /> を作用させると、演算子の線形性より
-                    <BlockMath math="Lu = L(y - y_p) = Ly - Ly_p = q - q = 0" />
-                    となる。したがって、差 <InlineMath math="u" /> は斉次方程式 <InlineMath math="Ly = 0" /> の解である。
-                    ゆえに、 <InlineMath math="y = u + y_p = y_h + y_p" /> と書ける。
-                </p>
+                <p><InlineMath math="y" /> が <InlineMath math="L[y] = q" /> の解ならば、Theorem 3.1-1 (3) より <InlineMath math="y - y_p" /> は斉次方程式の解であり、Theorem 3.2-3 より <InlineMath math="y - y_p = c_1\phi_1 + \cdots + c_n\phi_n" /> と書ける。</p>
+                <p className="mt-2">逆に <InlineMath math="y = y_p + c_1\phi_1 + \cdots + c_n\phi_n" /> ならば、Theorem 3.1-1 (1) より</p>
+                <BlockMath math="L[y] = L[y_p] + c_1L[\phi_1] + \cdots + c_nL[\phi_n] = q + 0 = q" />
+                <p className="mt-2">となり、<InlineMath math="y" /> は解である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                非斉次方程式の一般解は「特殊解 + 斉次方程式の一般解」という形をしています。簡単な例で確かめましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-1 (一般解の構造の確認)">
+                <p><InlineMath math="y'' - y = 1" /> を考える。定数関数 <InlineMath math="y_p = -1" /> は <InlineMath math="y_p'' - y_p = 0 + 1 = 1" /> をみたすので特殊解である。斉次方程式 <InlineMath math="y'' - y = 0" /> の基本解系は <InlineMath math="\{e^x, e^{-x}\}" />（Example 3.2-4）なので、Theorem 3.3-1 より一般解は</p>
+                <BlockMath math="y = c_1e^x + c_2e^{-x} - 1" />
+                <p className="mt-2">である。</p>
+
+            </ContentBox>
+
+            <p>
+                一般解の形を幾何学的に言い換えておきます。
+            </p>
+
+            <ContentBox type="remark" title="解全体はアフィン空間">
+                <p>斉次方程式の解全体 <InlineMath math="S" /> は原点を通る <InlineMath math="n" /> 次元の部分空間でしたが、非斉次方程式の解全体は、<InlineMath math="S" /> を <InlineMath math="y_p" /> だけ平行移動した集合 <InlineMath math="y_p + S" /> です。これは連立1次方程式 <InlineMath math="A\boldsymbol{x} = \boldsymbol{b}" /> の解全体が「一つの解 + <InlineMath math="A\boldsymbol{x} = \boldsymbol{0}" /> の解全体」となることと全く同じ構造で、線形代数でいうアフィン部分空間です。特殊解の選び方は一通りではありませんが、どれを選んでも同じ集合が得られます。</p>
+
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">定数変化法の考え方（1階の場合）</h2>
+
+            <p>
+                特殊解を見つける一般的な方法が定数変化法です。まず1階の場合で考え方を見ましょう。斉次方程式の一般解に現れる任意定数を、<InlineMath math="x" /> の関数に置き換えて非斉次方程式に代入します。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-2 (1階方程式の定数変化法)">
+                <p><InlineMath math="y' + y = x" /> を解く。斉次方程式 <InlineMath math="y' + y = 0" /> の一般解は <InlineMath math="Ce^{-x}" /> である。定数 <InlineMath math="C" /> を関数 <InlineMath math="v(x)" /> に置き換えて <InlineMath math="y = v(x)e^{-x}" /> とおくと</p>
+                <BlockMath math="y' + y = (v'e^{-x} - ve^{-x}) + ve^{-x} = v'e^{-x}" />
+                <p className="mt-2">となるので、方程式は <InlineMath math="v' = xe^x" /> と同値である。部分積分で <InlineMath math="v = (x - 1)e^x + C" /> を得て</p>
+                <BlockMath math="y = x - 1 + Ce^{-x}" />
+                <p className="mt-2">が一般解である。検算すると <InlineMath math="y' + y = (1 - Ce^{-x}) + (x - 1 + Ce^{-x}) = x" /> となる。</p>
+
+            </ContentBox>
+
+            <p>
+                <InlineMath math="v" /> の項が打ち消し合い、<InlineMath math="v'" /> だけの方程式になったことがこの方法の要点です。
+            </p>
+
+            <ContentBox type="remark" title="定数変化法の由来">
+                <p>定数変化法（variation of parameters）はラグランジュが天体力学の摂動計算のために整理した方法です。1階線形方程式 <InlineMath math="y' + Py = Q" /> に適用すると、<InlineMath math="y = v(x)e^{-\int P\,dx}" /> から <InlineMath math="v' = Qe^{\int P\,dx}" /> が得られ、§1.2 の Theorem 1.2-1 と同じ公式になります。積分因子法と定数変化法は、同じ計算を別の見方で行っていることになります。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -46,71 +85,68 @@ export default function NonHomogeneousEquations() {
             <h2 className="text-2xl font-bold mt-8 mb-6">定数変化法（2階の場合）</h2>
 
             <p>
-                右辺の関数 <InlineMath math="q(x)" /> が複雑な場合でも、基本解系さえ分かれば特殊解を積分形式で求めることができる手法です。
+                2階の方程式では、基本解系 <InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> の係数をともに関数 <InlineMath math="v_1(x)" />、<InlineMath math="v_2(x)" /> に置き換えます。未知関数が二つになるので、方程式のほかにもう一つ条件を課す余地があり、それを計算が簡単になるように選びます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.3-2 (定数変化法の公式)">
-                <p>
-                    2 階線形方程式 <InlineMath math="y'' + p(x)y' + r(x)y = q(x)" /> の基本解系を <InlineMath math="\{\phi_1, \phi_2\}" /> とし、
-                    それらのロンスキアンを <InlineMath math="W" /> とする。このとき、特殊解 <InlineMath math="y_p(x)" /> は次のように与えられる：
-                    <BlockMath math="y_p(x) = v_1(x)\phi_1(x) + v_2(x)\phi_2(x)" />
-                    ただし、 <InlineMath math="v_1, v_2" /> は次の条件を満たす関数である：
-                    <BlockMath math="v_1' = -\frac{\phi_2 q}{W}, \quad v_2' = \frac{\phi_1 q}{W}" />
-                </p>
+                <p>区間 <InlineMath math="I" /> 上の連続関数 <InlineMath math="p(x)" />、<InlineMath math="q(x)" />、<InlineMath math="r(x)" /> について、2階方程式</p>
+                <BlockMath math="y'' + p(x)y' + q(x)y = r(x)" />
+                <p className="mt-2">を考える。<InlineMath math="\{\phi_1, \phi_2\}" /> を斉次方程式の基本解系、<InlineMath math="W = W[\phi_1, \phi_2]" /> とする。<InlineMath math="v_1" />、<InlineMath math="v_2" /> を</p>
+                <BlockMath math="v_1' = -\frac{\phi_2\,r}{W}, \quad v_2' = \frac{\phi_1\,r}{W}" />
+                <p className="mt-2">をみたす関数とすると、<InlineMath math="y_p = v_1\phi_1 + v_2\phi_2" /> は特殊解である。たとえば <InlineMath math="x_0 \in I" /> として</p>
+                <BlockMath math="y_p(x) = \int_{x_0}^{x}\frac{\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t)}{W(t)}\,r(t)\,dt" />
+                <p className="mt-2">は特殊解である。</p>
+
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (導出)">
-                <p>
-                    特殊解を <InlineMath math="y = v_1\phi_1 + v_2\phi_2" /> と置く。微分すると
-                    <BlockMath math="y' = (v_1'\phi_1 + v_2'\phi_2) + (v_1\phi_1' + v_2\phi_2')" />
-                    ここで計算を簡略化するため、条件 <strong><InlineMath math="v_1'\phi_1 + v_2'\phi_2 = 0" /></strong> を課す。すると <InlineMath math="y' = v_1\phi_1' + v_2\phi_2'" /> となり、再度の微分は
-                    <BlockMath math="y'' = (v_1'\phi_1' + v_2'\phi_2') + (v_1\phi_1'' + v_2\phi_2'')" />
-                    これらを元の方程式に代入し、 <InlineMath math="\phi_i" /> が斉次解である事実を用いると、
-                    <BlockMath math="v_1'\phi_1' + v_2'\phi_2' = q" />
-                    が残る。先の条件と合わせて、 <InlineMath math="v_1', v_2'" /> に関する連立方程式を得る：
-                    <BlockMath math="\begin{pmatrix} \phi_1 & \phi_2 \\ \phi_1' & \phi_2' \end{pmatrix} \begin{pmatrix} v_1' \\ v_2' \end{pmatrix} = \begin{pmatrix} 0 \\ q \end{pmatrix}" />
-                    これをクラメルの公式（または逆行列）で解くと、ロンスキアン <InlineMath math="W" /> を用いて定理の公式が得られる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 3.2-1 より <InlineMath math="W" /> は <InlineMath math="I" /> 上で 0 にならないので、右辺の関数は連続であり、<InlineMath math="v_1" />、<InlineMath math="v_2" /> は原始関数としてとれる。</p>
+                <p className="mt-2">まず公式の由来を述べる。<InlineMath math="y = v_1\phi_1 + v_2\phi_2" /> とおき、補助条件 <InlineMath math="v_1'\phi_1 + v_2'\phi_2 = 0" /> を課すと <InlineMath math="y' = v_1\phi_1' + v_2\phi_2'" /> となる。これを微分して方程式に代入すると、<InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> が斉次方程式の解であることから <InlineMath math="v_1'\phi_1' + v_2'\phi_2' = r" /> が要求される。連立方程式</p>
+                <BlockMath math="\begin{pmatrix} \phi_1 & \phi_2 \\ \phi_1' & \phi_2' \end{pmatrix}\begin{pmatrix} v_1' \\ v_2' \end{pmatrix} = \begin{pmatrix} 0 \\ r \end{pmatrix}" />
+                <p className="mt-2">の係数行列の行列式は <InlineMath math="W \neq 0" /> なので、クラメルの公式により <InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> を得る。</p>
+                <p className="mt-2">次に、このように定めた <InlineMath math="y_p" /> が実際に解であることを確かめる。<InlineMath math="v_1'\phi_1 + v_2'\phi_2 = (-\phi_2\phi_1 + \phi_1\phi_2)r/W = 0" /> であるから</p>
+                <BlockMath math="y_p' = v_1\phi_1' + v_2\phi_2', \quad y_p'' = v_1\phi_1'' + v_2\phi_2'' + v_1'\phi_1' + v_2'\phi_2'" />
+                <p className="mt-2">である。ここで <InlineMath math="v_1'\phi_1' + v_2'\phi_2' = (\phi_1\phi_2' - \phi_2\phi_1')r/W = r" /> である。したがって</p>
+                <BlockMath math="y_p'' + py_p' + qy_p = v_1(\phi_1'' + p\phi_1' + q\phi_1) + v_2(\phi_2'' + p\phi_2' + q\phi_2) + r = r" />
+                <p className="mt-2">となる。積分による表示は、<InlineMath math="v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> と選んで <InlineMath math="v_1\phi_1 + v_2\phi_2" /> を一つの積分にまとめたものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.3-1 (公式の適用)">
-                <p>
-                    <strong>問題：</strong> <InlineMath math="y'' + y = \tan x" /> の一般解を求めよ。
-                </p>
-                <div className="mt-4 space-y-4">
-                    <p>
-                        <strong>ステップ 1：斉次方程式の解</strong>
-                        <br />
-                        斉次方程式 <InlineMath math="y'' + y = 0" /> の基本解系は <InlineMath math="\phi_1 = \cos x, \phi_2 = \sin x" /> であり、
-                        ロンスキアンは <InlineMath math="W = \cos^2 x + \sin^2 x = 1" /> である。
-                    </p>
-                    <p>
-                        <strong>ステップ 2：定数変化法の適用</strong>
-                        <br />
-                        公式より、
-                        <ul className="list-disc list-inside ml-4 mt-2">
-                            <li><InlineMath math="v_1' = -\frac{\sin x \tan x}{1} = -\frac{\sin^2 x}{\cos x} = \cos x - \frac{1}{\cos x}" /></li>
-                            <li><InlineMath math="v_2' = \frac{\cos x \tan x}{1} = \sin x" /></li>
-                        </ul>
-                    </p>
-                    <p>
-                        <strong>ステップ 3：積分と特殊解</strong>
-                        <br />
-                        積分すると、 <InlineMath math="v_1 = \sin x - \ln|\sec x + \tan x|" /> 、 <InlineMath math="v_2 = -\cos x" /> 。
-                        特殊解は <InlineMath math="y_p = v_1 \cos x + v_2 \sin x = -\cos x \ln|\sec x + \tan x|" /> となる。
-                    </p>
-                </div>
+            <p>
+                この公式は、右辺 <InlineMath math="r(x)" /> がどのような連続関数でも使えるのが強みです。まず定数係数の例で計算してみましょう。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 3.3-3 (<InlineMath math="y'' + y = \tan x" />)</span>}>
+                <p>区間 <InlineMath math="(-\pi/2, \pi/2)" /> で <InlineMath math="y'' + y = \tan x" /> を考える。<InlineMath math="\phi_1 = \cos x" />、<InlineMath math="\phi_2 = \sin x" />、<InlineMath math="W = 1" /> である（Example 3.2-1）。</p>
+                <BlockMath math="v_1' = -\sin x\tan x = -\frac{\sin^2 x}{\cos x} = \cos x - \sec x, \quad v_2' = \cos x\tan x = \sin x" />
+                <p className="mt-2">より、<InlineMath math="v_1 = \sin x - \ln(\sec x + \tan x)" />、<InlineMath math="v_2 = -\cos x" /> ととれる（この区間で <InlineMath math="\sec x + \tan x > 0" />）。よって</p>
+                <BlockMath math="y_p = \cos x\bigl(\sin x - \ln(\sec x + \tan x)\bigr) - \sin x\cos x = -\cos x\,\ln(\sec x + \tan x)" />
+                <p className="mt-2">が特殊解であり、一般解は <InlineMath math="y = c_1\cos x + c_2\sin x - \cos x\,\ln(\sec x + \tan x)" /> である。</p>
+
             </ContentBox>
 
-            {/* まとめ */}
+            <p>
+                定数変化法は、係数が変数の方程式でも基本解系さえわかれば使えます。Example 3.1-1 の方程式に右辺を加えた例を計算します。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-4 (変数係数の方程式)">
+                <p><InlineMath math="x^2y'' + xy' - y = x" />（<InlineMath math="x > 0" />）を考える。<InlineMath math="x^2" /> で割ると <InlineMath math="y'' + \frac{1}{x}y' - \frac{1}{x^2}y = \frac{1}{x}" /> であり、<InlineMath math="r = 1/x" /> である。基本解系 <InlineMath math="\phi_1 = x" />、<InlineMath math="\phi_2 = 1/x" />、<InlineMath math="W = -2/x" />（Example 3.2-3）を使うと</p>
+                <BlockMath math="v_1' = -\frac{(1/x)(1/x)}{-2/x} = \frac{1}{2x}, \quad v_2' = \frac{x \cdot (1/x)}{-2/x} = -\frac{x}{2}" />
+                <p className="mt-2">となり、<InlineMath math="v_1 = \frac{1}{2}\ln x" />、<InlineMath math="v_2 = -\frac{x^2}{4}" /> である。よって <InlineMath math="y_p = \frac{x\ln x}{2} - \frac{x}{4}" /> であるが、<InlineMath math="-x/4" /> は斉次方程式の解なので、特殊解として <InlineMath math="y_p = \frac{x\ln x}{2}" /> をとれる。</p>
+                <p className="mt-2">検算する。<InlineMath math="y_p' = \frac{\ln x + 1}{2}" />、<InlineMath math="y_p'' = \frac{1}{2x}" /> より</p>
+                <BlockMath math="x^2y_p'' + xy_p' - y_p = \frac{x}{2} + \frac{x\ln x + x}{2} - \frac{x\ln x}{2} = x" />
+                <p className="mt-2">となり、方程式をみたす。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>非斉次方程式の一般解</strong>： 「斉次解の和」＋「たった一つの特殊解」で決まる。</li>
-                    <li><strong>定数変化法</strong>： 特殊解を見つけるための万能な公式。基本解系とロンスキアンを用いる。</li>
-                    <li><strong>導出の妙</strong>： 任意定数を関数に置き換える（変化させる）ことで、方程式を積分可能な形に持ち込む。</li>
+                    <li>非斉次方程式の一般解は「特殊解 + 斉次方程式の一般解」であり、解全体はアフィン空間をなす（Theorem 3.3-1）。</li>
+                    <li>定数変化法は、斉次方程式の一般解の任意定数を関数に置き換えて特殊解を求める方法である。</li>
+                    <li>2階の場合、補助条件 <InlineMath math="v_1'\phi_1 + v_2'\phi_2 = 0" /> を課すと <InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> が得られる（Theorem 3.3-2）。</li>
+                    <li>定数変化法は右辺が任意の連続関数でも、係数が変数でも使える。</li>
                 </ul>
             </ContentBox>
         </section>

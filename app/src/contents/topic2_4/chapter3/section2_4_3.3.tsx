@@ -27,11 +27,15 @@ export default function EquivalenceClassesAndQuotientSets() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.3-1 (合同関係の同値類)">
+                <p><InlineMath math="\mathbb{Z}" /> 上の法 <InlineMath math="3" /> の合同関係による同値類は、<InlineMath math="[0] = \{\dots, -6, -3, 0, 3, 6, \dots\}" />、<InlineMath math="[1] = \{\dots, -5, -2, 1, 4, 7, \dots\}" />、<InlineMath math="[2] = \{\dots, -4, -1, 2, 5, 8, \dots\}" /> である。<InlineMath math="4 \equiv 1 \pmod{3}" /> であるから <InlineMath math="[4] = [1]" /> であり、代表元はひと通りに定まらない。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 同値類には、非常にクリーンな性質があります。「重なっているか、完全に離れているか」のどちらかしかないのです。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 3.3-1 (同値類の基本性質)">
+            <ContentBox type="proposition" title="Proposition 3.3-1 (同値類の基本性質)">
                 <p>
                     同値関係 <InlineMath math="\sim" /> において、以下の3条件は互いに同値である。
                 </p>
@@ -43,14 +47,23 @@ export default function EquivalenceClassesAndQuotientSets() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) <InlineMath math="\implies" /> (2) を示す。<InlineMath math="x \in [a]" /> とすると <InlineMath math="x \sim a" />。仮定 <InlineMath math="a \sim b" /> と推移律より <InlineMath math="x \sim b" /> なので <InlineMath math="x \in [b]" />。逆も同様に示せる。<br />
-                    (2) <InlineMath math="\implies" /> (3) は、反射律より <InlineMath math="a \in [a]" /> なので、<InlineMath math="a \in [a] \cap [b]" /> となり明らか。<br />
-                    (3) <InlineMath math="\implies" /> (1) を示す。<InlineMath math="c \in [a] \cap [b]" /> とすると、<InlineMath math="c \sim a" /> かつ <InlineMath math="c \sim b" />。対称律より <InlineMath math="a \sim c" /> なので、推移律より <InlineMath math="a \sim b" /> となる。
-                </p>
+                <p>(1) <InlineMath math="\implies" /></p>
+                <p className="mt-2">(2) を示す。<InlineMath math="x \in [a]" /> とすると <InlineMath math="x \sim a" />。仮定 <InlineMath math="a \sim b" /> と推移律より <InlineMath math="x \sim b" /> なので <InlineMath math="x \in [b]" />。逆も同様に示せる。</p>
+                <p className="mt-2">(2) <InlineMath math="\implies" /></p>
+                <p className="mt-2">(3) は、反射律より <InlineMath math="a \in [a]" /> なので、<InlineMath math="a \in [a] \cap [b]" /> となり明らか。</p>
+                <p className="mt-2">(3) <InlineMath math="\implies" /></p>
+                <p className="mt-2">(1) を示す。<InlineMath math="c \in [a] \cap [b]" /> とすると、<InlineMath math="c \sim a" /> かつ <InlineMath math="c \sim b" />。対称律より <InlineMath math="a \sim c" /> なので、推移律より <InlineMath math="a \sim b" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                同値類が「一致するか互いに素か」のどちらかになることを、具体的な例で確認しましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-2 (同値類の重なりの確認)">
+                <p>法 <InlineMath math="3" /> の合同関係で、<InlineMath math="[4] \cap [1] \ni 4" /> より共通部分は空でないので <InlineMath math="[4] = [1]" /> である。一方 <InlineMath math="[0] \cap [1] = \emptyset" /> であり、<InlineMath math="0 \not\equiv 1 \pmod{3}" /> である。これは、同値類が「一致するか、互いに素か」のどちらかになることを示している。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -69,6 +82,11 @@ export default function EquivalenceClassesAndQuotientSets() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 3.3-3 (商集合の例)">
+                <p>法 <InlineMath math="3" /> の合同関係による <InlineMath math="\mathbb{Z}" /> の商集合は <InlineMath math="\mathbb{Z}/3\mathbb{Z} = \{[0], [1], [2]\}" /> であり、3つの元をもつ。各整数はこの3つの同値類のちょうど1つに属する。</p>
+                <p className="mt-2"><InlineMath math="\mathbb{R}" /> 上の関係 <InlineMath math="x \sim y \iff x - y \in \mathbb{Z}" /> による商集合 <InlineMath math="\mathbb{R}/\mathbb{Z}" /> の各同値類は、<InlineMath math="[x] = \{x + n \mid n \in \mathbb{Z}\}" /> であり、<InlineMath math="[0, 1)" /> の点ちょうど1つを含む。</p>
+            </ContentBox>
+
             <p className="mt-4">
                 Proposition 3.3-1 からわかるように、商集合は元の集合 <InlineMath math="A" /> を「隙間なく、かつ重なりなく」いくつかのブロックに切り分けたものになっています。これを数学用語で<strong>分割</strong>と呼びます。
             </p>
@@ -78,6 +96,29 @@ export default function EquivalenceClassesAndQuotientSets() {
                     集合 <InlineMath math="A" /> 上の同値関係を与えることと、<InlineMath math="A" /> の分割 <InlineMath math="\mathcal{D}" />（互いに素な部分集合の族で、その合併が <InlineMath math="A" /> となるもの）を与えることは、一対一に対応する。
                 </p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>（同値関係から分割）<InlineMath math="\sim" /> を <InlineMath math="A" /> 上の同値関係とする。Proposition 3.3-1 により、2つの同値類は一致するか互いに素である。また反射律により <InlineMath math="a \in [a]" /> であるから、同値類の合併は <InlineMath math="A" /> に等しい。したがって <InlineMath math="A/{\sim}" /> は <InlineMath math="A" /> の分割である。</p>
+                <p className="mt-2">（分割から同値関係）<InlineMath math="\mathcal{D}" /> を <InlineMath math="A" /> の分割とし、<InlineMath math="a \sim b" /> を「<InlineMath math="a" /> と <InlineMath math="b" /> が <InlineMath math="\mathcal{D}" /> の同じ元（ブロック）に属する」で定める。各 <InlineMath math="a" /> はちょうど1つのブロックに属するので、反射律・対称律・推移律が成り立つ。<InlineMath math="a" /> の同値類 <InlineMath math="[a]" /> は、<InlineMath math="a" /> が属するブロックに等しい。したがって <InlineMath math="A/{\sim} = \mathcal{D}" /> である。</p>
+                <p className="mt-2">2つの対応は、互いの逆になっている。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                同値関係と分割の対応を、有限集合の具体例で見てみましょう。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-4 (分割と同値関係の対応)">
+                <p><InlineMath math="A = \{1, 2, 3, 4\}" /> の分割 <InlineMath math="\mathcal{D} = \{\{1, 3\}, \{2\}, \{4\}\}" /> に対応する同値関係は、</p>
+                <BlockMath math="\{(1, 1), (1, 3), (3, 1), (3, 3), (2, 2), (4, 4)\}" />
+                <p className="mt-2">である。同値類は <InlineMath math="[1] = [3] = \{1, 3\}" />、<InlineMath math="[2] = \{2\}" />、<InlineMath math="[4] = \{4\}" /> であり、商集合は <InlineMath math="\mathcal{D}" /> に一致する。</p>
+            </ContentBox>
+
+            <p>
+                商集合の考え方は、数の体系を作る場面でも活躍します。その応用を、次の備考で概観します。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

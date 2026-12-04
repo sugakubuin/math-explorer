@@ -8,65 +8,34 @@ export default function Exercises1_2_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        次の極限のうち、Theorem 1.1-1 （基本極限公式）などを用いて <InlineMath math="0" /> に収束するものをすべて選べ。
-                    </p>
-                    <p className="mt-2">
-                        (A) <InlineMath math="\displaystyle \lim_{n \to \infty} \frac{1}{n^3}" /> &nbsp;&nbsp;&nbsp;
-                        (B) <InlineMath math="\displaystyle \lim_{n \to \infty} (-1)^n" /> &nbsp;&nbsp;&nbsp; <br />
-                        (C) <InlineMath math="\displaystyle \lim_{n \to \infty} \left(\frac{3}{2}\right)^n" /> &nbsp;&nbsp;&nbsp;
-                        (D) <InlineMath math="\displaystyle \lim_{n \to \infty} \left(-\frac{1}{2}\right)^n" />
-                    </p>
+                    <p>関数 <InlineMath math="f" /> が <InlineMath math="x = a" /> で連続であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            各選択肢の極限を評価する。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-1">
-                            <li>(A) Theorem 1.1-1 より、<InlineMath math="k = 3 > 0" /> なので <InlineMath math="0" /> に収束する。</li>
-                            <li>(B) Definition 1.1-3 の Example にある通り、<InlineMath math="1" /> と <InlineMath math="-1" /> を行き来するため<strong>振動</strong>（発散）する。</li>
-                            <li>(C) Theorem 1.1-2 より、公比 <InlineMath math="r = 3/2 > 1" /> なので<strong>正の無限大に発散</strong>する。</li>
-                            <li>(D) Theorem 1.1-2 より、公比 <InlineMath math="r = -1/2" /> は <InlineMath math="|r| < 1" /> を満たすため <InlineMath math="0" /> に収束する。</li>
-                        </ul>
-                        <p className="mt-3">
-                            よって、<InlineMath math="0" /> に収束するのは (A) と (D) である。
-                        </p>
+                        <p>次の 3 条件がすべて成り立つとき、<InlineMath math="f" /> は <InlineMath math="x = a" /> で連続であるという（Definition 1.4-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="f(a)" /> が定義されている。</p>
+                        <p className="mt-4">(2) 極限 <InlineMath math="\lim_{x \to a} f(x)" /> が存在する。</p>
+                        <p className="mt-4">(3) <InlineMath math="\lim_{x \to a} f(x) = f(a)" /> である。</p>
+                        <p className="mt-4">(2) だけでは不十分で、極限値が関数値に一致すること (3) まで必要である（§1.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        関数 <InlineMath math="f(x)" /> について、左側極限と右側極限が次のように与えられているとする。
-                    </p>
-                    <BlockMath math="\lim_{x \to 2-} f(x) = 3, \quad \lim_{x \to 2+} f(x) = 3" />
-                    <p>
-                        このとき、極限 <InlineMath math="\displaystyle \lim_{x \to 2} f(x)" /> は存在するか。存在する場合はその値を答えよ。
-                    </p>
+                    <p>等比数列 <InlineMath math="\{r^n\}" /> の極限を、公比 <InlineMath math="r" /> の値で分類して述べよ。また、次の数列の極限を調べよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\left(-\frac{1}{2}\right)^n" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\left(\frac{3}{2}\right)^n" /></p>
+                    <p className="mt-2">(3) <InlineMath math="(-1)^n" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.3-1 （極限の存在条件）より、左側極限と右側極限がともに存在して等しいとき、その点での極限が存在し、その値に一致する。
-                        </p>
-                        <p>
-                            本問では <InlineMath math="\displaystyle \lim_{x \to 2-} f(x) = \lim_{x \to 2+} f(x) = 3" /> と等しいため、極限は存在する。
-                        </p>
-                        <p className="mt-2">
-                            <strong>答．</strong> 存在する（極限値は <InlineMath math="3" />）
-                        </p>
+                        <p>Theorem 1.1-2 より、<InlineMath math="r > 1" /> なら <InlineMath math="+\infty" /> に発散、<InlineMath math="r = 1" /> なら <InlineMath math="1" /> に収束、<InlineMath math="|r| < 1" /> なら <InlineMath math="0" /> に収束、<InlineMath math="r \leq -1" /> なら振動して発散する。</p>
+                        <p className="mt-4">(1) <InlineMath math="|-1/2| < 1" /> なので <InlineMath math="0" /> に収束する。</p>
+                        <p className="mt-4">(2) <InlineMath math="3/2 > 1" /> なので <InlineMath math="+\infty" /> に発散する。</p>
+                        <p className="mt-4">(3) <InlineMath math="r = -1 \leq -1" /> なので、<InlineMath math="-1, 1, -1, \ldots" /> と振動して発散する（Definition 1.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        関数 <InlineMath math="f(x)" /> が <InlineMath math="x = a" /> で連続であるための3つの条件（Definition 1.4-1）をすべて挙げよ。
-                    </p>
+                    <p>単調数列と有界数列の定義を述べ、単調有界数列の収束に関する定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.4-1 にある通り、以下の3条件がすべて成り立つことである。
-                        </p>
-                        <ol className="list-decimal pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="f(a)" /> が定義されている。</li>
-                            <li>極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在する。</li>
-                            <li>その極限値と関数値が等しい（<InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" />）。</li>
-                        </ol>
+                        <p>すべての <InlineMath math="n" /> で <InlineMath math="a_n \leq a_{n+1}" /> となる数列を単調増加、<InlineMath math="a_n \geq a_{n+1}" /> となる数列を単調減少という。すべての <InlineMath math="n" /> で <InlineMath math="a_n \leq M" /> となる定数 <InlineMath math="M" /> があるとき上に有界、<InlineMath math="a_n \geq m" /> となる定数 <InlineMath math="m" /> があるとき下に有界という（Definition 1.2-1）。</p>
+                        <p className="mt-2">単調増加かつ上に有界な数列は収束し、単調減少かつ下に有界な数列も収束する（Theorem 1.2-2）。たとえば <InlineMath math="a_n = 1 - 1/n" /> は単調増加で <InlineMath math="a_n \leq 1" /> なので収束し、極限は <InlineMath math="1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -75,100 +44,58 @@ export default function Exercises1_2_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        次の数列の極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{n \to \infty} \frac{5n^2 - 3n + 2}{2n^2 + n - 4}" />
+                    <p>次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{n \to \infty} \frac{5n^2 - 3n + 2}{2n^2 + n - 4}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{n \to \infty} \frac{4^n - 3^n}{4^n + 2^n}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Corollary 1.1-1 および Example 1.1-2 に従い、分母の最高次である <InlineMath math="n^2" /> で分母・分子を割る。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \lim_{n \to \infty} \frac{5n^2 - 3n + 2}{2n^2 + n - 4} &= \lim_{n \to \infty} \frac{5 - \frac{3}{n} + \frac{2}{n^2}}{2 + \frac{1}{n} - \frac{4}{n^2}}
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="n \to \infty" /> のとき、<InlineMath math="\frac{1}{n} \to 0, \frac{1}{n^2} \to 0" /> であるから、
-                        </p>
-                        <BlockMath math="
-                            = \frac{5 - 0 + 0}{2 + 0 - 0} = \frac{5}{2}
-                        " />
-                        <p>となる。</p>
+                        <p>(1) 分母と分子を <InlineMath math="n^2" /> で割ると</p>
+                        <BlockMath math="\frac{5n^2 - 3n + 2}{2n^2 + n - 4} = \frac{5 - 3/n + 2/n^2}{2 + 1/n - 4/n^2}" />
+                        <p className="mt-2">である。Theorem 1.1-1 より <InlineMath math="1/n \to 0" />、<InlineMath math="1/n^2 \to 0" /> であり、分母の極限は <InlineMath math="2 \neq 0" /> なので、Proposition 1.1-1 より極限は <InlineMath math="5/2" /> である。これは Corollary 1.1-1 の、次数が等しいときは最高次係数の比になるという結果と一致する。</p>
+                        <p className="mt-4">(2) 分母と分子を <InlineMath math="4^n" /> で割ると</p>
+                        <BlockMath math="\frac{4^n - 3^n}{4^n + 2^n} = \frac{1 - (3/4)^n}{1 + (1/2)^n}" />
+                        <p className="mt-2">である。Theorem 1.1-2 より <InlineMath math="(3/4)^n \to 0" />、<InlineMath math="(1/2)^n \to 0" /> なので、Proposition 1.1-1 より極限は <InlineMath math="1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        次の等比数列を含む極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{n \to \infty} \frac{4^n - 3^n}{4^n + 2^n}" />
+                    <p>次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} \frac{\sin 3x}{\sin 5x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} \frac{1 - \cos 2x}{x^2}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Example 1.1-4 のように、絶対値が最も大きい項である <InlineMath math="4^n" /> で分母・分子を割る。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \lim_{n \to \infty} \frac{4^n - 3^n}{4^n + 2^n} &= \lim_{n \to \infty} \frac{1 - \left(\frac{3}{4}\right)^n}{1 + \left(\frac{2}{4}\right)^n} \\
-                            &= \lim_{n \to \infty} \frac{1 - \left(\frac{3}{4}\right)^n}{1 + \left(\frac{1}{2}\right)^n}
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="\left|\frac{3}{4}\right| < 1" /> および <InlineMath math="\left|\frac{1}{2}\right| < 1" /> より、<InlineMath math="\left(\frac{3}{4}\right)^n \to 0" />、<InlineMath math="\left(\frac{1}{2}\right)^n \to 0" /> となるため、
-                        </p>
-                        <BlockMath math="
-                            = \frac{1 - 0}{1 + 0} = 1
-                        " />
-                        <p>となる。</p>
+                        <p>(1) <InlineMath math="x \neq 3" /> では <InlineMath math="\frac{x^2 - x - 6}{x - 3} = \frac{(x - 3)(x + 2)}{x - 3} = x + 2" /> である。極限は <InlineMath math="x \neq 3" /> での値だけで決まるので（Definition 1.3-1）、極限は <InlineMath math="3 + 2 = 5" /> である。</p>
+                        <p className="mt-4">(2) 次のように変形する。</p>
+                        <BlockMath math="\frac{\sin 3x}{\sin 5x} = \frac{3}{5} \cdot \frac{\sin 3x}{3x} \cdot \frac{5x}{\sin 5x}" />
+                        <p className="mt-2">Theorem 1.2-4 より <InlineMath math="\frac{\sin 3x}{3x} \to 1" />、<InlineMath math="\frac{\sin 5x}{5x} \to 1" /> なので、Proposition 1.3-1 より極限は <InlineMath math="3/5" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="u = 2x" /> とおくと <InlineMath math="x \to 0" /> のとき <InlineMath math="u \to 0" /> であり、</p>
+                        <BlockMath math="\frac{1 - \cos 2x}{x^2} = 4 \cdot \frac{1 - \cos u}{u^2}" />
+                        <p className="mt-2">である。Corollary 1.2-1 より極限は <InlineMath math="4 \cdot \frac{1}{2} = 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        次の関数の極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}" />
+                    <p>次の問いに答えよ。</p>
+                    <p className="mt-2">(1) 関数 <InlineMath math="f(x) = \frac{x^2 - 4}{x - 2}" />（<InlineMath math="x \neq 2" />）、<InlineMath math="f(2) = a" /> が <InlineMath math="x = 2" /> で連続となるように、定数 <InlineMath math="a" /> を定めよ。</p>
+                    <p className="mt-2">(2) 関数 <InlineMath math="g(x) = \frac{|x - 1|}{x - 1}" /> について、極限 <InlineMath math="\lim_{x \to 1} g(x)" /> が存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            そのまま <InlineMath math="x = 3" /> を代入すると <InlineMath math="0/0" /> の不定形となるため、分子を因数分解する。
-                        </p>
-                        <BlockMath math="x^2 - x - 6 = (x - 3)(x + 2)" />
-                        <p>
-                            <InlineMath math="x \to 3" /> の極限を考える際、<InlineMath math="x \neq 3" /> としてよいので、<InlineMath math="x - 3" /> で約分できる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \lim_{x \to 3} \frac{x^2 - x - 6}{x - 3} &= \lim_{x \to 3} \frac{(x - 3)(x + 2)}{x - 3} \\
-                            &= \lim_{x \to 3} (x + 2)
-                            \end{aligned}
-                        " />
-                        <p>
-                            最後に <InlineMath math="x = 3" /> を代入して、
-                        </p>
-                        <BlockMath math="= 3 + 2 = 5" />
-                        <p>となる。</p>
+                        <p>(1) <InlineMath math="x \neq 2" /> では <InlineMath math="f(x) = x + 2" /> なので、<InlineMath math="\lim_{x \to 2} f(x) = 4" /> である。Definition 1.4-1 の (3) より <InlineMath math="a = f(2) = 4" /> であればよい。</p>
+                        <p className="mt-4">(2) <InlineMath math="x > 1" /> では <InlineMath math="|x - 1| = x - 1" /> なので <InlineMath math="g(x) = 1" />、<InlineMath math="x < 1" /> では <InlineMath math="|x - 1| = -(x - 1)" /> なので <InlineMath math="g(x) = -1" /> である。よって</p>
+                        <BlockMath math="\lim_{x \to 1+} g(x) = 1, \qquad \lim_{x \to 1-} g(x) = -1" />
+                        <p className="mt-2">であり、片側極限が一致しない（Definition 1.3-2）。Theorem 1.3-1 より <InlineMath math="\lim_{x \to 1} g(x)" /> は存在しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        次の極限を調べよ。
-                    </p>
-                    <BlockMath math="\lim_{x \to \infty} \frac{x^2 + 3x}{2x^3 - 1}" />
+                    <p>はさみうちの原理を用いて、次の極限を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\lim_{n \to \infty} \frac{\cos(n\pi)}{n^2 + 1}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} x\sin\frac{1}{x}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            変数 <InlineMath math="x \to \infty" /> の場合も、数列のときと同様に分母の最高次（ここでは <InlineMath math="x^3" />）で分母・分子を割る。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \lim_{x \to \infty} \frac{x^2 + 3x}{2x^3 - 1} &= \lim_{x \to \infty} \frac{\frac{1}{x} + \frac{3}{x^2}}{2 - \frac{1}{x^3}}
-                            \end{aligned}
-                        " />
-                        <p>
-                            <InlineMath math="x \to \infty" /> のとき、<InlineMath math="\frac{1}{x}, \frac{1}{x^2}, \frac{1}{x^3} \to 0" /> となるので、
-                        </p>
-                        <BlockMath math="= \frac{0 + 0}{2 - 0} = 0" />
-                        <p>となる。</p>
+                        <p>(1) <InlineMath math="-1 \leq \cos(n\pi) \leq 1" /> なので</p>
+                        <BlockMath math="-\frac{1}{n^2 + 1} \leq \frac{\cos(n\pi)}{n^2 + 1} \leq \frac{1}{n^2 + 1}" />
+                        <p className="mt-2">である。両端は <InlineMath math="0" /> に収束するので、Theorem 1.1-3 より極限は <InlineMath math="0" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \neq 0" /> では <InlineMath math="\left|\sin\frac{1}{x}\right| \leq 1" /> なので</p>
+                        <BlockMath math="-|x| \leq x\sin\frac{1}{x} \leq |x|" />
+                        <p className="mt-2">である。<InlineMath math="x \to 0" /> のとき両端は <InlineMath math="0" /> に収束するので、Theorem 1.2-1 より極限は <InlineMath math="0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -177,90 +104,35 @@ export default function Exercises1_2_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        はさみうちの原理（Theorem 1.1-3）を用いて、次の極限を求めよ。
-                    </p>
-                    <BlockMath math="\lim_{n \to \infty} \frac{\cos(n \pi)}{n^2 + 1}" />
+                    <p>方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> は、ちょうど 3 個の実数解をもつことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            すべての自然数 <InlineMath math="n" /> に対して、余弦関数の性質から <InlineMath math="-1 \leq \cos(n \pi) \leq 1" /> が成り立つ。
-                        </p>
-                        <p>
-                            <InlineMath math="n^2 + 1 > 0" /> であるから、各辺を <InlineMath math="n^2 + 1" /> で割ると大小関係は保たれ、次のような不等式が得られる。
-                        </p>
-                        <BlockMath math="-\frac{1}{n^2 + 1} \leq \frac{\cos(n \pi)}{n^2 + 1} \leq \frac{1}{n^2 + 1}" />
-                        <p>
-                            ここで、両端の数列の極限を考えると、
-                        </p>
-                        <BlockMath math="\lim_{n \to \infty} \left( -\frac{1}{n^2 + 1} \right) = 0" />
-                        <BlockMath math="\lim_{n \to \infty} \frac{1}{n^2 + 1} = 0" />
-                        <p>
-                            である。したがって、はさみうちの原理より、真ん中の数列も <InlineMath math="0" /> に収束する。
-                        </p>
-                        <BlockMath math="\lim_{n \to \infty} \frac{\cos(n \pi)}{n^2 + 1} = 0" />
+                        <p><InlineMath math="f(x) = x^3 - 4x + 1" /> は多項式なので <InlineMath math="\mathbb{R}" /> 全体で連続である（Proposition 1.4-1）。値を計算すると</p>
+                        <BlockMath math="f(-3) = -14, \qquad f(-2) = 1, \qquad f(0) = 1, \qquad f(1) = -2, \qquad f(2) = 1" />
+                        <p className="mt-2">である。区間 <InlineMath math="[-3, -2]" />、<InlineMath math="[0, 1]" />、<InlineMath math="[1, 2]" /> のそれぞれで、両端の値は異符号であり、<InlineMath math="0" /> はその間にある。中間値の定理（Theorem 1.4-2）より、開区間 <InlineMath math="(-3, -2)" />、<InlineMath math="(0, 1)" />、<InlineMath math="(1, 2)" /> のそれぞれに <InlineMath math="f(\xi) = 0" /> となる <InlineMath math="\xi" /> が存在する。これらの区間は互いに交わらないので、実数解は少なくとも 3 個ある。</p>
+                        <p className="mt-2">一方、3 次方程式の実数解は高々 3 個である（解 <InlineMath math="\alpha" /> があれば <InlineMath math="f(x)" /> は <InlineMath math="x - \alpha" /> で割り切れ、残りは 2 次式になる）。よって実数解はちょうど 3 個である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        関数 <InlineMath math="f(x)" /> を次のように定義する。
-                    </p>
-                    <BlockMath math="
-                        f(x) = \begin{cases} 
-                        \dfrac{x^2 - 4}{x - 2} & (x \neq 2) \\[10pt]
-                        a & (x = 2) 
-                        \end{cases}
-                    " />
-                    <p>
-                        この関数が <InlineMath math="x = 2" /> で連続になるように、定数 <InlineMath math="a" /> の値を定めよ。
-                    </p>
+                    <p>数列 <InlineMath math="\{a_n\}" /> を <InlineMath math="a_1 = 1" />、<InlineMath math="a_{n+1} = \sqrt{2 + a_n}" /> で定める。<InlineMath math="\{a_n\}" /> は収束し、その極限は <InlineMath math="2" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.4-1 （連続性）より、<InlineMath math="f(x)" /> が <InlineMath math="x = 2" /> で連続であるための条件は
-                            <InlineMath math="\displaystyle \lim_{x \to 2} f(x) = f(2)" /> が成り立つことである。
-                        </p>
-                        <p>
-                            まず、極限 <InlineMath math="\displaystyle \lim_{x \to 2} f(x)" /> を計算する。<InlineMath math="x \to 2" /> の極限を考える際は <InlineMath math="x \neq 2" /> なので、上の式を用いる。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \lim_{x \to 2} \frac{x^2 - 4}{x - 2} &= \lim_{x \to 2} \frac{(x - 2)(x + 2)}{x - 2} \\
-                            &= \lim_{x \to 2} (x + 2) \\
-                            &= 2 + 2 = 4
-                            \end{aligned}
-                        " />
-                        <p>
-                            次に、定義より <InlineMath math="f(2) = a" /> である。
-                        </p>
-                        <p>
-                            連続であるためにはこれらが等しくなければならないので、<InlineMath math="a = 4" /> である。
-                        </p>
+                        <p>上に有界であること：<InlineMath math="a_n < 2" /> を帰納法で示す。<InlineMath math="a_1 = 1 < 2" /> である。<InlineMath math="a_n < 2" /> なら <InlineMath math="a_{n+1} = \sqrt{2 + a_n} < \sqrt{4} = 2" /> である。また帰納法により <InlineMath math="a_n > 0" /> である。</p>
+                        <p className="mt-2">単調増加であること：<InlineMath math="a_{n+1} > 0" />、<InlineMath math="a_n > 0" /> であり</p>
+                        <BlockMath math="a_{n+1}^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) > 0" />
+                        <p className="mt-2">なので、<InlineMath math="a_{n+1} > a_n" /> である。</p>
+                        <p className="mt-2">Theorem 1.2-2 より <InlineMath math="\{a_n\}" /> は収束する。極限を <InlineMath math="\alpha" /> とすると、<InlineMath math="a_n \geq a_1 = 1" /> より <InlineMath math="\alpha \geq 1" /> である。<InlineMath math="a_{n+1}^2 = 2 + a_n" /> の両辺の極限をとると、Proposition 1.1-1 より <InlineMath math="\alpha^2 = 2 + \alpha" />、すなわち <InlineMath math="(\alpha - 2)(\alpha + 1) = 0" /> である。<InlineMath math="\alpha \geq 1" /> なので <InlineMath math="\alpha = 2" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> は、区間 <InlineMath math="(0, 1)" /> に少なくとも1つの実数解を持つことを、中間値の定理（Theorem 1.4-2）を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="f" /> を閉区間 <InlineMath math="[0, 1]" /> 上の連続関数とし、すべての <InlineMath math="x \in [0, 1]" /> で <InlineMath math="0 \leq f(x) \leq 1" /> とする。このとき <InlineMath math="f(c) = c" /> をみたす <InlineMath math="c \in [0, 1]" /> が存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f(x) = x^3 - 4x + 1" /> とおく。多項式関数はすべての実数で連続であるため、特に閉区間 <InlineMath math="[0, 1]" /> においても連続である。
-                        </p>
-                        <p>
-                            区間の両端での関数値を調べる。
-                        </p>
-                        <BlockMath math="f(0) = 0^3 - 4 \cdot 0 + 1 = 1 > 0" />
-                        <BlockMath math="f(1) = 1^3 - 4 \cdot 1 + 1 = 1 - 4 + 1 = -2 < 0" />
-                        <p>
-                            よって、<InlineMath math="f(0) \neq f(1)" /> であり、<InlineMath math="f(0)" /> と <InlineMath math="f(1)" /> の間に <InlineMath math="0" /> が存在する（<InlineMath math="-2 < 0 < 1" />）。
-                        </p>
-                        <p>
-                            したがって、中間値の定理により、<InlineMath math="f(c) = 0" /> となるような <InlineMath math="c" /> が開区間 <InlineMath math="(0, 1)" /> 内に少なくとも1つ存在する。
-                        </p>
-                        <p>
-                            これは、方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> が区間 <InlineMath math="(0, 1)" /> に少なくとも1つの実数解を持つことを意味する。
-                        </p>
+                        <p><InlineMath math="g(x) = f(x) - x" /> とおくと、<InlineMath math="g" /> は連続関数の差なので <InlineMath math="[0, 1]" /> 上で連続である（Proposition 1.4-1）。仮定より</p>
+                        <BlockMath math="g(0) = f(0) \geq 0, \qquad g(1) = f(1) - 1 \leq 0" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2"><InlineMath math="g(0) = 0" /> なら <InlineMath math="c = 0" />、<InlineMath math="g(1) = 0" /> なら <InlineMath math="c = 1" /> とすればよい。そうでなければ <InlineMath math="g(0) > 0 > g(1)" /> であり、中間値の定理（Theorem 1.4-2）より <InlineMath math="g(c) = 0" /> となる <InlineMath math="c \in (0, 1)" /> が存在する。いずれの場合も <InlineMath math="f(c) = c" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

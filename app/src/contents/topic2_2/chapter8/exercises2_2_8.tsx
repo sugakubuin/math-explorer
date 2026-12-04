@@ -8,35 +8,31 @@ export default function Exercises2_2_Chapter8() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>
-                        方程式 <InlineMath math="F(x, y) = 0" /> が点 <InlineMath math="(a, b)" /> の近傍で陰関数 <InlineMath math="y = f(x)" /> を定めるための、陰関数定理（Theorem 8.1-1）における2つの条件を述べよ。
-                    </p>
+                    <p>陰関数定理（1 変数版）と陰関数の微分公式を述べよ。また、<InlineMath math="x^2 + y^2 = 1" /> について、点 <InlineMath math="(0, 1)" /> と点 <InlineMath math="(1, 0)" /> で定理が適用できるかどうかを答えよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="F(a, b) = 0" /> （点が図形上にあること）</li>
-                            <li><InlineMath math="F_y(a, b) \neq 0" /> （<InlineMath math="y" /> 方向の偏微分が <InlineMath math="0" /> でないこと）</li>
-                        </ol>
+                        <p><InlineMath math="F" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="F(a, b) = 0" />、<InlineMath math="F_y(a, b) \neq 0" /> とする。このとき <InlineMath math="a" /> を含む開区間 <InlineMath math="I" /> と <InlineMath math="C^1" /> 級関数 <InlineMath math="y = f(x)" /> が存在して、<InlineMath math="b = f(a)" /> かつ <InlineMath math="I" /> 上で <InlineMath math="F(x, f(x)) = 0" /> となる（Theorem 8.1-1）。その導関数は <InlineMath math="f'(x) = -\frac{F_x}{F_y}" /> である（Proposition 8.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="F = x^2 + y^2 - 1" /> では <InlineMath math="F_y = 2y" /> である。点 <InlineMath math="(0, 1)" /> では <InlineMath math="F_y = 2 \neq 0" /> なので適用でき、<InlineMath math="y' = -\frac{x}{y} = 0" /> である。点 <InlineMath math="(1, 0)" /> では <InlineMath math="F_y = 0" /> なので適用できない（Example 8.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>
-                        多変数関数において、<InlineMath math="m" /> 個の方程式 <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" /> から <InlineMath math="m" /> 個の変数 <InlineMath math="\mathbf{y}" /> を <InlineMath math="n" /> 個の変数 <InlineMath math="\mathbf{x}" /> の関数として解くための、多変数陰関数定理（Theorem 8.2-1）における非零条件をヤコビ行列を用いて記せ。
-                    </p>
+                    <p>陰関数表示された曲線 <InlineMath math="F(x, y) = 0" /> の接線の方程式と、曲面 <InlineMath math="F(x, y, z) = 0" /> の接平面の方程式を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\mathbf{y}" /> に関するヤコビ行列の行列式が <InlineMath math="0" /> でないこと。すなわち、
-                        </p>
-                        <BlockMath math="\det J_{\mathbf{y}} \mathbf{F}(\mathbf{a}, \mathbf{b}) \neq 0" />
+                        <p>点 <InlineMath math="(a, b)" /> で <InlineMath math="\nabla F \neq \boldsymbol{0}" /> のとき、接線は</p>
+                        <BlockMath math="F_x(a, b)(x - a) + F_y(a, b)(y - b) = 0" />
+                        <p className="mt-2">である（Proposition 8.4-1）。点 <InlineMath math="(a, b, c)" /> で <InlineMath math="\nabla F \neq \boldsymbol{0}" /> のとき、<InlineMath math="\nabla F(a, b, c)" /> は法線ベクトルであり、接平面は</p>
+                        <BlockMath math="F_x(x - a) + F_y(y - b) + F_z(z - c) = 0" />
+                        <p className="mt-2">である（Proposition 8.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>
-                        方程式 <InlineMath math="F(x, y, z) = 0" /> で表される曲面上の点 <InlineMath math="P(a, b, c)" /> における法線ベクトルの一つを、関数 <InlineMath math="F" /> の偏導関数を用いて表せ。
-                    </p>
+                    <p>多変数陰関数定理における、ヤコビ行列式の条件を述べよ。また、連立方程式 <InlineMath math="x + y + z = 0" />、<InlineMath math="x^2 + y^2 + z^2 = 2" /> の点 <InlineMath math="(1, 0, -1)" /> の近くで、<InlineMath math="y, z" /> を <InlineMath math="x" /> の関数として解くための条件を確かめよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\mathbf{n} = \nabla F(a, b, c) = (F_x(a,b,c), F_y(a,b,c), F_z(a,b,c))" />
+                        <p><InlineMath math="\boldsymbol{F}(\boldsymbol{x}, \boldsymbol{y}) = \boldsymbol{0}" />（<InlineMath math="\boldsymbol{y} \in \mathbb{R}^m" />）が点 <InlineMath math="(\boldsymbol{a}, \boldsymbol{b})" /> でみたされ、<InlineMath math="\boldsymbol{y}" /> についてのヤコビ行列式 <InlineMath math="\det\frac{\partial(F_1, \ldots, F_m)}{\partial(y_1, \ldots, y_m)}" /> が <InlineMath math="0" /> でなければ、近くで <InlineMath math="\boldsymbol{y}" /> を <InlineMath math="\boldsymbol{x}" /> の <InlineMath math="C^1" /> 級関数として解ける（Theorem 8.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="F_1 = x + y + z" />、<InlineMath math="F_2 = x^2 + y^2 + z^2 - 2" /> について、点 <InlineMath math="(1, 0, -1)" /> は両式をみたし</p>
+                        <BlockMath math="\det\begin{pmatrix} 1 & 1 \\ 2y & 2z \end{pmatrix} = 2z - 2y = -2 \neq 0" />
+                        <p className="mt-2">なので、条件をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -45,107 +41,38 @@ export default function Exercises2_2_Chapter8() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>
-                        方程式 <InlineMath math="x^3 + y^3 - 3xy = 0" /> で定まる曲線について、陰関数微分法を用いて導関数 <InlineMath math="\frac{dy}{dx}" /> を求めよ。
-                    </p>
+                    <p>曲線 <InlineMath math="x^3 + y^3 - 3xy = 0" /> 上の点 <InlineMath math="\left(\frac{3}{2}, \frac{3}{2}\right)" /> における接線の方程式を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="F(x, y) = x^3 + y^3 - 3xy" /> とおく。偏導関数は
-                        </p>
-                        <BlockMath math="F_x = 3x^2 - 3y, \quad F_y = 3y^2 - 3x" />
-                        <p>
-                            である。陰関数の微分公式より、
-                        </p>
-                        <BlockMath math="\frac{dy}{dx} = -\frac{F_x}{F_y} = -\frac{3x^2 - 3y}{3y^2 - 3x} = -\frac{x^2 - y}{y^2 - x} = \frac{x^2 - y}{x - y^2}" />
-                        <p>
-                            となる。（ただし <InlineMath math="x \neq y^2" /> とする。）
-                        </p>
+                        <p><InlineMath math="\frac{27}{8} + \frac{27}{8} - \frac{27}{4} = 0" /> より、点は曲線上にある。<InlineMath math="F = x^3 + y^3 - 3xy" /> とすると <InlineMath math="F_x = 3x^2 - 3y" />、<InlineMath math="F_y = 3y^2 - 3x" /> で、点では <InlineMath math="F_x = F_y = \frac{27}{4} - \frac{9}{2} = \frac{9}{4}" /> である。<InlineMath math="F_y \neq 0" /> なので Proposition 8.1-1 より <InlineMath math="y' = -\frac{F_x}{F_y} = -1" /> である。</p>
+                        <p className="mt-2">Proposition 8.4-1 より、接線は <InlineMath math="\frac{9}{4}\left(x - \frac{3}{2}\right) + \frac{9}{4}\left(y - \frac{3}{2}\right) = 0" />、すなわち <InlineMath math="x + y = 3" /> である（Example 8.1-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p>
-                        方程式 <InlineMath math="x^2 + \frac{y^2}{4} = 1" /> で定まる楕円上の点 <InlineMath math="\left(\frac{1}{\sqrt{2}}, \sqrt{2}\right)" /> における接線の方程式を求めよ。
-                    </p>
+                    <p>方程式 <InlineMath math="x^2 + 2y^2 + 3z^2 = 6" /> は点 <InlineMath math="(1, 1, 1)" /> の近くで <InlineMath math="z = z(x, y)" /> を定める。<InlineMath math="z_x" /> と <InlineMath math="z_y" /> を点 <InlineMath math="(1, 1)" /> で求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="F(x, y) = x^2 + \frac{y^2}{4} - 1" /> とおく。偏導関数は
-                        </p>
-                        <BlockMath math="F_x = 2x, \quad F_y = \frac{y}{2}" />
-                        <p>
-                            点 <InlineMath math="\left(\frac{1}{\sqrt{2}}, \sqrt{2}\right)" /> での値を計算する。
-                        </p>
-                        <BlockMath math="F_x\left(\frac{1}{\sqrt{2}}, \sqrt{2}\right) = \frac{2}{\sqrt{2}} = \sqrt{2}" />
-                        <BlockMath math="F_y\left(\frac{1}{\sqrt{2}}, \sqrt{2}\right) = \frac{\sqrt{2}}{2} = \frac{1}{\sqrt{2}}" />
-                        <p>
-                            接線の方程式は <InlineMath math="F_x(a,b)(x-a) + F_y(a,b)(y-b) = 0" /> であるから、
-                        </p>
-                        <BlockMath math="\sqrt{2} \left(x - \frac{1}{\sqrt{2}}\right) + \frac{1}{\sqrt{2}} (y - \sqrt{2}) = 0" />
-                        <p>
-                            展開して整理する。
-                        </p>
-                        <BlockMath math="\sqrt{2} x - 1 + \frac{1}{\sqrt{2}} y - 1 = 0 \implies \sqrt{2} x + \frac{1}{\sqrt{2}} y = 2" />
-                        <p>
-                            （両辺に <InlineMath math="\sqrt{2}" /> を掛けると <InlineMath math="2x + y = 2\sqrt{2}" /> となる。）
-                        </p>
+                        <p><InlineMath math="F = x^2 + 2y^2 + 3z^2 - 6" /> とすると <InlineMath math="F(1, 1, 1) = 0" />、<InlineMath math="F_z = 6z = 6 \neq 0" /> なので、<InlineMath math="z(x, y)" /> が定まる（Theorem 8.2-1）。Proposition 8.3-1 より</p>
+                        <BlockMath math="z_x = -\frac{F_x}{F_z} = -\frac{2x}{6z}, \qquad z_y = -\frac{F_y}{F_z} = -\frac{4y}{6z}" />
+                        <p className="mt-2">であり、点 <InlineMath math="(1, 1, 1)" /> で <InlineMath math="z_x = -\frac{1}{3}" />、<InlineMath math="z_y = -\frac{2}{3}" /> である（Example 8.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>
-                        曲面 <InlineMath math="z = x^2 + y^2" /> 上の点 <InlineMath math="(1, 2, 5)" /> における接平面の方程式を求めよ。<br />
-                        （ヒント：方程式を <InlineMath math="F(x,y,z) = 0" /> の形に変形せよ。）
-                    </p>
+                    <p>楕円面 <InlineMath math="\frac{x^2}{4} + y^2 + \frac{z^2}{9} = 3" /> 上の点 <InlineMath math="(2, 1, 3)" /> における接平面の方程式と、法線の方程式を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            方程式を <InlineMath math="F(x, y, z) = x^2 + y^2 - z = 0" /> とする。勾配ベクトルを計算する。
-                        </p>
-                        <BlockMath math="\nabla F = (2x, 2y, -1)" />
-                        <p>
-                            点 <InlineMath math="(1, 2, 5)" /> での勾配ベクトル（法線ベクトル）は
-                        </p>
-                        <BlockMath math="\mathbf{n} = \nabla F(1, 2, 5) = (2(1), 2(2), -1) = (2, 4, -1)" />
-                        <p>
-                            である。よって接平面の方程式は、
-                        </p>
-                        <BlockMath math="2(x - 1) + 4(y - 2) - 1(z - 5) = 0" />
-                        <p>
-                            展開して整理する。
-                        </p>
-                        <BlockMath math="2x - 2 + 4y - 8 - z + 5 = 0 \implies 2x + 4y - z = 5" />
+                        <p><InlineMath math="1 + 1 + 1 = 3" /> より、点は曲面上にある。<InlineMath math="F = \frac{x^2}{4} + y^2 + \frac{z^2}{9} - 3" /> とすると <InlineMath math="\nabla F = \left(\frac{x}{2}, 2y, \frac{2z}{9}\right)" /> で、点では <InlineMath math="\left(1, 2, \frac{2}{3}\right)" /> である。Proposition 8.4-2 より、接平面は</p>
+                        <BlockMath math="(x - 2) + 2(y - 1) + \frac{2}{3}(z - 3) = 0, \qquad \text{i.e.} \quad 3x + 6y + 2z = 18" />
+                        <p className="mt-2">である。法線は <InlineMath math="(x, y, z) = (2, 1, 3) + t(3, 6, 2)" />（<InlineMath math="t \in \mathbb{R}" />）である（Example 8.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>
-                        方程式 <InlineMath math="e^z - xyz = 1" /> は点 <InlineMath math="(1, 1, 0)" /> の近傍で陰関数 <InlineMath math="z = f(x, y)" /> を定める。<br />
-                        点 <InlineMath math="(1, 1)" /> における偏微分係数 <InlineMath math="\frac{\partial z}{\partial x}" /> および <InlineMath math="\frac{\partial z}{\partial y}" /> を求めよ。
-                    </p>
+                    <p>球面 <InlineMath math="x^2 + y^2 + z^2 = 6" /> と平面 <InlineMath math="x + y + z = 0" /> の交線について、点 <InlineMath math="(1, 1, -2)" /> における接線の方向ベクトルを求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="F(x, y, z) = e^z - xyz - 1" /> とおく。偏導関数は
-                        </p>
-                        <BlockMath math="F_x = -yz, \quad F_y = -xz, \quad F_z = e^z - xy" />
-                        <p>
-                            である。陰関数の偏微分公式 <InlineMath math="\frac{\partial z}{\partial x} = -\frac{F_x}{F_z}" /> と <InlineMath math="\frac{\partial z}{\partial y} = -\frac{F_y}{F_z}" /> を用いる。
-                        </p>
-                        <p>
-                            点 <InlineMath math="(1, 1, 0)" /> における各偏微分係数の値を計算する。
-                        </p>
-                        <BlockMath math="F_x(1, 1, 0) = -(1)(0) = 0" />
-                        <BlockMath math="F_y(1, 1, 0) = -(1)(0) = 0" />
-                        <BlockMath math="F_z(1, 1, 0) = e^0 - (1)(1) = 1 - 1 = 0" />
-                        <p>
-                            おっと、<InlineMath math="F_z(1, 1, 0) = 0" /> となってしまった。これは陰関数定理の条件 <InlineMath math="F_z \neq 0" /> を満たしていない！
-                        </p>
-                        <p>
-                            <strong>注意：</strong> 問題設定の確認。方程式 <InlineMath math="e^z - xyz = 1" /> に <InlineMath math="x=1, y=1, z=0" /> を代入すると <InlineMath math="e^0 - 0 = 1" /> で式は成り立つが、<InlineMath math="F_z = 0" /> のため、通常の陰関数定理はこの点では使えない。<br />
-                            （この関数は <InlineMath math="z" /> について解く際に分岐が生じる特異点である。）<br />
-                            したがって、偏微分係数 <InlineMath math="\frac{\partial z}{\partial x}" /> および <InlineMath math="\frac{\partial z}{\partial y}" /> は<strong>定義されない（存在しない）</strong>。
-                        </p>
-                        <p className="mt-4 text-sm text-slate-500">
-                            ※ 別の点、例えば <InlineMath math="(e, 1, 1)" /> などを考えた場合は計算可能である。
-                        </p>
+                        <p>点 <InlineMath math="(1, 1, -2)" /> は <InlineMath math="1 + 1 + 4 = 6" />、<InlineMath math="1 + 1 - 2 = 0" /> より両方の曲面上にある。交線の接線は両方の曲面の接平面に含まれるので、2 つの法線ベクトルの両方と直交する（Proposition 8.4-2、Example 8.4-4）。</p>
+                        <p className="mt-2">法線ベクトルは <InlineMath math="\nabla(x^2 + y^2 + z^2) = (2, 2, -4)" /> と <InlineMath math="(1, 1, 1)" /> である。外積をとると</p>
+                        <BlockMath math="(2, 2, -4) \times (1, 1, 1) = (2 \cdot 1 - (-4) \cdot 1,\ (-4) \cdot 1 - 2 \cdot 1,\ 2 \cdot 1 - 2 \cdot 1) = (6, -6, 0)" />
+                        <p className="mt-2">なので、方向ベクトルは <InlineMath math="(1, -1, 0)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -154,101 +81,36 @@ export default function Exercises2_2_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>
-                        方程式 <InlineMath math="x^2 + y^2 + z^2 = 3" /> で定まる関数 <InlineMath math="z = f(x, y)" /> （<InlineMath math="z > 0" /> とする）について、方程式の両辺を直接偏微分する方法により、点 <InlineMath math="(1, 1, 1)" /> における2階偏導関数 <InlineMath math="\frac{\partial^2 z}{\partial x^2}" /> を求めよ。
-                    </p>
+                    <p>単位円 <InlineMath math="x^2 + y^2 = 1" /> は点 <InlineMath math="(1, 0)" /> のどんな近くでも <InlineMath math="y = f(x)" /> の形のグラフとしては表せないが、<InlineMath math="x = g(y)" /> の形のグラフとしては表せることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            方程式 <InlineMath math="x^2 + y^2 + z^2 = 3" /> の両辺を <InlineMath math="x" /> で偏微分する（<InlineMath math="y" /> は定数扱い）。
-                        </p>
-                        <BlockMath math="2x + 0 + 2z \frac{\partial z}{\partial x} = 0 \implies x + z \frac{\partial z}{\partial x} = 0" />
-                        <p>
-                            ここから、1階偏導関数は <InlineMath math="\frac{\partial z}{\partial x} = -\frac{x}{z}" /> となる。点 <InlineMath math="(1, 1, 1)" /> では <InlineMath math="\frac{\partial z}{\partial x} = -1" /> である。
-                        </p>
-                        <p>
-                            次に、式 <InlineMath math="x + z \frac{\partial z}{\partial x} = 0" /> の両辺をさらに <InlineMath math="x" /> で偏微分する。<InlineMath math="z" /> も <InlineMath math="\frac{\partial z}{\partial x}" /> も <InlineMath math="x" /> の関数であるから積の微分を用いる。
-                        </p>
-                        <BlockMath math="1 + \frac{\partial z}{\partial x} \cdot \frac{\partial z}{\partial x} + z \cdot \frac{\partial^2 z}{\partial x^2} = 0" />
-                        <p>
-                            点 <InlineMath math="(1, 1, 1)" /> での値を代入する。<InlineMath math="z = 1" />、<InlineMath math="\frac{\partial z}{\partial x} = -1" /> である。
-                        </p>
-                        <BlockMath math="1 + (-1)^2 + 1 \cdot \frac{\partial^2 z}{\partial x^2} = 0" />
-                        <BlockMath math="1 + 1 + \frac{\partial^2 z}{\partial x^2} = 0 \implies \frac{\partial^2 z}{\partial x^2} = -2" />
-                        <p>
-                            よって、求める値は <InlineMath math="-2" /> である。
-                        </p>
+                        <p><InlineMath math="y = f(x)" /> と表せないこと：<InlineMath math="\delta > 0" /> を任意にとる。<InlineMath math="0 < s < \delta" /> を十分小さくとり <InlineMath math="x = \sqrt{1 - s^2}" /> とおくと、<InlineMath math="(x, s)" /> と <InlineMath math="(x, -s)" /> はともに円上の点で、<InlineMath math="(1, 0)" /> から距離 <InlineMath math="\delta" /> 以内にある。同じ <InlineMath math="x" /> に <InlineMath math="y = s" /> と <InlineMath math="y = -s" /> の 2 つが対応するので、<InlineMath math="(1, 0)" /> の近くの円の部分は <InlineMath math="x" /> の関数のグラフではない。</p>
+                        <p className="mt-2"><InlineMath math="x = g(y)" /> と表せること：<InlineMath math="F = x^2 + y^2 - 1" /> について <InlineMath math="F_x(1, 0) = 2 \neq 0" /> である。Theorem 8.1-1 を <InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えて適用すると、<InlineMath math="0" /> を含む開区間上の <InlineMath math="C^1" /> 級関数 <InlineMath math="g" /> で <InlineMath math="g(0) = 1" />、<InlineMath math="F(g(y), y) = 0" /> となるものが存在する。具体的には <InlineMath math="g(y) = \sqrt{1 - y^2}" /> である。</p>
+                        <p className="mt-2">このように、陰関数定理の条件 <InlineMath math="F_y \neq 0" /> が破れる点でも、別の変数について解ける場合がある（§8.1 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>
-                        連立方程式
-                        <BlockMath math="\begin{aligned} u^2 + v^2 + x^2 - y^2 &= 0 \\ u + v - x + y &= 0 \end{aligned}" />
-                        は、点 <InlineMath math="(x,y,u,v) = (1, 1, 0, 0)" /> の近傍で、<InlineMath math="u, v" /> を <InlineMath math="x, y" /> の関数として定めるか判定せよ。<br />
-                        （ヤコビ行列の行列式を用いてTheorem 8.2-1 の条件を確認せよ。）
-                    </p>
+                    <p><InlineMath math="y > 0" /> の範囲で <InlineMath math="x^2 + y^2 = 1" /> が定める陰関数 <InlineMath math="y = y(x)" /> について、<InlineMath math="y'' = -\frac{1}{y^3}" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="F_1 = u^2 + v^2 + x^2 - y^2" />、<InlineMath math="F_2 = u + v - x + y" /> とおく。<br />
-                            <InlineMath math="u, v" /> を <InlineMath math="x, y" /> の関数として解くためには、<InlineMath math="u, v" /> に関するヤコビ行列の行列式が <InlineMath math="0" /> でないことを確認すればよい。
-                        </p>
-                        <p>
-                            ヤコビ行列を計算する。
-                        </p>
-                        <BlockMath math="J_{(u,v)} \mathbf{F} = \begin{pmatrix} \frac{\partial F_1}{\partial u} & \frac{\partial F_1}{\partial v} \\ \frac{\partial F_2}{\partial u} & \frac{\partial F_2}{\partial v} \end{pmatrix} = \begin{pmatrix} 2u & 2v \\ 1 & 1 \end{pmatrix}" />
-                        <p>
-                            点 <InlineMath math="(x,y,u,v) = (1, 1, 0, 0)" /> におけるヤコビ行列は、
-                        </p>
-                        <BlockMath math="J_{(u,v)} \mathbf{F}(1, 1, 0, 0) = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}" />
-                        <p>
-                            その行列式は
-                        </p>
-                        <BlockMath math="\det J = (0)(1) - (0)(1) = 0" />
-                        <p>
-                            である。行列式が <InlineMath math="0" /> となってしまったため、陰関数定理の条件を満たさず、この方程式系から<strong>一意な陰関数 <InlineMath math="u(x,y), v(x,y)" /> は定まらない</strong>。
-                        </p>
+                        <p><InlineMath math="F_y = 2y \neq 0" /> なので、Theorem 8.1-1 より <InlineMath math="y(x)" /> は <InlineMath math="C^1" /> 級であり、Proposition 8.1-1 より <InlineMath math="y' = -\frac{x}{y}" /> である。右辺は <InlineMath math="C^1" /> 級関数の商なので <InlineMath math="y'" /> も微分可能である。</p>
+                        <p className="mt-2"><InlineMath math="x^2 + y(x)^2 = 1" /> を <InlineMath math="x" /> で微分すると <InlineMath math="x + yy' = 0" /> である。これをもう一度微分すると</p>
+                        <BlockMath math="1 + (y')^2 + yy'' = 0" />
+                        <p className="mt-2">である（§8.3 備考）。<InlineMath math="y' = -\frac{x}{y}" /> を代入すると</p>
+                        <BlockMath math="y'' = -\frac{1 + x^2/y^2}{y} = -\frac{y^2 + x^2}{y^3} = -\frac{1}{y^3}" />
+                        <p className="mt-2">である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>
-                        方程式 <InlineMath math="F(x, y) = x^3 + y^3 - 3xy = 0" /> のグラフ（デカルトの正葉線）において、接線が水平（<InlineMath math="x" /> 軸と平行）になる点の座標を求めよ。
-                    </p>
+                    <p>連立方程式 <InlineMath math="x + y + z = 0" />、<InlineMath math="x^2 + y^2 + z^2 = 2" /> は、点 <InlineMath math="(1, 0, -1)" /> の近くで <InlineMath math="y = y(x)" />、<InlineMath math="z = z(x)" /> を <InlineMath math="C^1" /> 級関数として定めることを示せ。さらに、<InlineMath math="x = 1" /> における <InlineMath math="y'(1)" /> と <InlineMath math="z'(1)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            接線が水平になる条件は、傾き <InlineMath math="\frac{dy}{dx} = 0" /> である。
-                            陰関数微分法より、
-                        </p>
-                        <BlockMath math="\frac{dy}{dx} = -\frac{F_x}{F_y} = -\frac{3x^2 - 3y}{3y^2 - 3x} = 0" />
-                        <p>
-                            したがって、分子が <InlineMath math="0" />、すなわち <InlineMath math="3x^2 - 3y = 0 \implies y = x^2" /> が成り立つ必要がある。（このとき分母 <InlineMath math="F_y \neq 0" /> を後で確認する。）
-                        </p>
-                        <p>
-                            <InlineMath math="y = x^2" /> を元の方程式に代入する。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            x^3 + (x^2)^3 &- 3x(x^2) = 0 \\
-                            &\implies x^3 + x^6 - 3x^3 = 0 \\
-                            &\implies x^6 - 2x^3 = 0 \\
-                            &\implies x^3(x^3 - 2) = 0
-                        \end{aligned}
-                        " />
-                        <p>
-                            よって <InlineMath math="x = 0" /> または <InlineMath math="x = \sqrt[3]{2}" />。
-                        </p>
-                        <ul className="list-disc pl-5 mt-2 space-y-2">
-                            <li>
-                                <InlineMath math="x = 0" /> のとき、<InlineMath math="y = 0" />。しかしこの点 <InlineMath math="(0,0)" /> では分母 <InlineMath math="F_y = 3(0)^2 - 3(0) = 0" /> となり、陰関数定理の条件を満たさず、接線は定義できない（特異点）。
-                            </li>
-                            <li>
-                                <InlineMath math="x = \sqrt[3]{2} = 2^{1/3}" /> のとき、<InlineMath math="y = (2^{1/3})^2 = 2^{2/3} = \sqrt[3]{4}" />。<br />
-                                このとき分母は <InlineMath math="F_y = 3(2^{4/3}) - 3(2^{1/3}) \neq 0" /> であり問題ない。
-                            </li>
-                        </ul>
-                        <p>
-                            したがって、接線が水平になる点は <strong><InlineMath math="(2^{1/3}, 2^{2/3})" /></strong> である。
-                        </p>
+                        <p>問題 8.3 で確かめたとおり、点 <InlineMath math="(1, 0, -1)" /> で <InlineMath math="(y, z)" /> についてのヤコビ行列式は <InlineMath math="-2 \neq 0" /> である。Theorem 8.2-1 より、<InlineMath math="x = 1" /> を含む開区間上の <InlineMath math="C^1" /> 級関数 <InlineMath math="y(x)" />、<InlineMath math="z(x)" /> で、<InlineMath math="y(1) = 0" />、<InlineMath math="z(1) = -1" /> かつ両式をみたすものが存在する。</p>
+                        <p className="mt-2">両式を <InlineMath math="x" /> で微分すると（連鎖律、Theorem 5.1-1）</p>
+                        <BlockMath math="1 + y' + z' = 0, \qquad 2x + 2yy' + 2zz' = 0" />
+                        <p className="mt-2">である。<InlineMath math="x = 1" />、<InlineMath math="y = 0" />、<InlineMath math="z = -1" /> を代入すると、<InlineMath math="y' + z' = -1" />、<InlineMath math="2 - 2z' = 0" /> なので <InlineMath math="z'(1) = 1" />、<InlineMath math="y'(1) = -2" /> である（Example 8.2-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

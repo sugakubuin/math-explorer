@@ -5,152 +5,111 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ThirdIsomorphismTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                第三同型定理は、商群の商という「2段階の構造」が、より単純な1段階の商群と同型になることを示しています。
-                この定理を用いると、複雑に重なった商群の構造を、元の群のより大きな正規部分群による商へと一気に単純化できます。
-                分数の約分のような直感的な理解が可能であるため、商群の構造を整理する際に非常に役立ちます。
+            <p>
+                §6.2 では、部分群と正規部分群の積に関する同型定理を学びました。本節では、商群をさらに商群で割った「商の商」に関する第三同型定理を学びます。<InlineMath math="(G/N)/(H/N) \cong G/H" /> という主張は、分数の約分に似た形をしており、商群の計算を大幅に簡単にします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">第三同型定理</h2>
 
-            <p className="leading-relaxed mb-4">
-                定理の主張を確認しましょう。正規部分群の包含関係 <InlineMath math="K \subseteq H \subseteq G" /> が、商群の階層構造をどのように規定するかを記述します。
+            <p>
+                <InlineMath math="N \subset H" /> がどちらも <InlineMath math="G" /> の正規部分群のとき、<InlineMath math="N" /> で割ってから <InlineMath math="H/N" /> で割ることと、最初から <InlineMath math="H" /> で割ることは同じ結果を与えます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 (第三同型定理)">
-                <p>
-                    <InlineMath math="G" /> を群とし、<InlineMath math="K" /> と <InlineMath math="H" /> を <InlineMath math="G" /> の正規部分群で、<InlineMath math="K \subseteq H" /> を満たすものとする。このとき、以下が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4">
-                    <li>
-                        <InlineMath math="H/K \trianglelefteq G/K" /> である。
-                    </li>
-                    <li>
-                        次の同型が成り立つ：
-                        <BlockMath math="(G/K)/(H/K) \cong G/H" />
-                    </li>
-                </ol>
+                <p><InlineMath math="N, H" /> を <InlineMath math="G" /> の正規部分群とし、<InlineMath math="N \subset H" /> とする。このとき <InlineMath math="H/N = \{hN \mid h \in H\}" /> は <InlineMath math="G/N" /> の正規部分群であり、</p>
+                <BlockMath math="(G/N)/(H/N) \cong G/H" />
+                <p className="mt-2">が成り立つ。この定理を<b>第三同型定理（third isomorphism theorem）</b>という。</p>
+
             </ContentBox>
-
-            <p className="leading-relaxed my-4">
-                ここで、この定理が持つ「分数の約分」のような直感的な意味を整理しておきましょう。
-            </p>
-
-            <ContentBox type="remark" title="商群の約分としての直感">
-                <p>
-                    第三同型定理の主張 <InlineMath math="(G/K)/(H/K) \cong G/H" /> は、
-                    形式的には分数の計算 <BlockMath math="\frac{G/K}{H/K} = \frac{G}{H}" /> と非常によく似ています。
-                    もちろん、群論における商は数値の割り算ではありませんが、「共通の法 <InlineMath math="K" /> を取り除いて考える」という意味で、このアナロジーは非常に強力な直感を与えてくれます。
-                    複雑な式を見かけたら、まずはこの「約分」のイメージを思い浮かべると良いでしょう。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed my-4">
-                この定理も、§6.1 で学んだ第一同型定理を用いることで、鮮やかに証明することができます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    第一同型定理を用いて証明する。
-                </p>
-                <ul className="list-decimal list-inside space-y-6 mt-6">
-                    <li>
-                        <b>写像の構成</b>：<br />
-                        写像 <InlineMath math="\psi: G/K \to G/H" /> を <InlineMath math="\psi(gK) = gH" /> と定義する。
-                    </li>
-                    <li>
-                        <b>ウェルディファインド性（Well-definedness）</b>：<br />
-                        <InlineMath math="g_1K = g_2K" /> とすると <InlineMath math="g_1^{-1}g_2 \in K" /> である。
-                        条件 <InlineMath math="K \subseteq H" /> より <InlineMath math="g_1^{-1}g_2 \in H" /> も成り立つため、<InlineMath math="g_1H = g_2H" /> となる。
-                        よって、写像の値は代表元の取り方に依らず定まる。
-                    </li>
-                    <li>
-                        <b>準同型性と全射性</b>：<br />
-                        定義より明らかに <InlineMath math="\psi" /> は全射準同型である。
-                    </li>
-                    <li>
-                        <b>核（Kernel）</b>：<br />
-                        <BlockMath math="\begin{aligned} \ker\psi &= \{ gK \in G/K \mid \psi(gK) = eH = H \} \\ &= \{ gK \in G/K \mid gH = H \} \\ &= \{ gK \in G/K \mid g \in H \} = H/K \end{aligned}" />
-                        したがって、核は <InlineMath math="H/K" /> である。
-                    </li>
-                    <li>
-                        <b>結論</b>：<br />
-                        第一同型定理より、<InlineMath math="\ker\psi \trianglelefteq G/K" /> かつ <InlineMath math="(G/K)/\ker\psi \cong \mathrm{Im}\,\psi" /> である。
-                        これに上記の結果を代入すれば、<InlineMath math="H/K \trianglelefteq G/K" /> および <InlineMath math="(G/K)/(H/K) \cong G/H" /> が得られる。
-                    </li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400 mt-4">
+                <p><InlineMath math="N \trianglelefteq G" /> かつ <InlineMath math="N \subset H" /> なので <InlineMath math="N \trianglelefteq H" /> であり、<InlineMath math="H/N" /> は群である。<InlineMath math="\psi : G/N \to G/H" />、<InlineMath math="\psi(gN) = gH" /> と定める。</p>
+                <p className="mt-2">well-defined であること：<InlineMath math="gN = g'N" /> なら <InlineMath math="g^{-1}g' \in N \subset H" /> なので <InlineMath math="gH = g'H" /> である。</p>
+                <p className="mt-2">準同型で全射であること：<InlineMath math="\psi(gN\,g'N) = \psi(gg'N) = gg'H = (gH)(g'H)" /> であり、<InlineMath math="G/H" /> の任意の元 <InlineMath math="gH" /> は <InlineMath math="\psi(gN)" /> である。</p>
+                <p className="mt-2">核：<InlineMath math="\psi(gN) = H" /> は <InlineMath math="g \in H" /> と同値である。<InlineMath math="g \in H" /> なら <InlineMath math="gN \in H/N" /> である。逆に <InlineMath math="gN \in H/N" /> なら <InlineMath math="gN = hN" />（<InlineMath math="h \in H" />）であり、<InlineMath math="g \in hN \subset H" /> である。よって <InlineMath math="\mathrm{Ker}\, \psi = H/N" /> である。</p>
+                <p className="mt-2">Theorem 5.2-1 より <InlineMath math="H/N \trianglelefteq G/N" /> であり、第一同型定理（Theorem 6.1-1）より <InlineMath math="(G/N)/(H/N) \cong G/H" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed my-6">
-                では、具体例を通じて「分数の約分」のような振る舞いを実際に計算してみましょう。
+            <p>
+                <InlineMath math="\mathbb{Z}" /> の商群で確かめます。
             </p>
+
+            <ContentBox type="example" title={<span>Example 6.3-1 (<InlineMath math="(\mathbb{Z}/12\mathbb{Z})/(4\mathbb{Z}/12\mathbb{Z})" />)</span>}>
+                <p><InlineMath math="G = \mathbb{Z}" />、<InlineMath math="N = 12\mathbb{Z}" />、<InlineMath math="H = 4\mathbb{Z}" /> とする。<InlineMath math="12\mathbb{Z} \subset 4\mathbb{Z}" /> であり、<InlineMath math="4\mathbb{Z}/12\mathbb{Z} = \{\overline{0}, \overline{4}, \overline{8}\} = \langle \overline{4} \rangle \leq \mathbb{Z}/12\mathbb{Z}" /> である。定理より</p>
+                <BlockMath math="(\mathbb{Z}/12\mathbb{Z})/\langle \overline{4} \rangle \cong \mathbb{Z}/4\mathbb{Z}" />
+                <p className="mt-2">である。左辺の位数は <InlineMath math="12/3 = 4" /> であり、同型写像は <InlineMath math="\overline{k} + \langle \overline{4} \rangle \mapsto k + 4\mathbb{Z}" /> である。たとえば剰余類 <InlineMath math="\{\overline{1}, \overline{5}, \overline{9}\}" /> は <InlineMath math="1 + 4\mathbb{Z}" /> に対応する。これは Example 4.2-5 で直接計算した結果と一致する。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 6.3-2 (一般の <InlineMath math="m \mid n" />)</span>}>
+                <p>正の整数 <InlineMath math="m, n" /> が <InlineMath math="m \mid n" /> をみたすとき、<InlineMath math="n\mathbb{Z} \subset m\mathbb{Z}" /> であり、定理より</p>
+                <BlockMath math="(\mathbb{Z}/n\mathbb{Z})/(m\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/m\mathbb{Z}" />
+                <p className="mt-2">である。これは「<InlineMath math="n" /> で割った余りがわかれば、<InlineMath math="m" /> で割った余りもわかる」ことの群論的な表現である。同型写像は、<InlineMath math="n" /> を法とする剰余類を <InlineMath math="m" /> を法とする剰余類に読み替える写像から得られる。</p>
+
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">具体例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">第三同型定理の応用</h2>
 
-            <p className="leading-relaxed mb-4">
-                まずは、最も親しみやすい整数の加法群を例に挙げます。
+            <p>
+                行列の群にも適用してみます。
             </p>
 
-            <ContentBox type="example" title="Example 6.3-1 (整数加法群)">
-                <p>
-                    <InlineMath math="G = \mathbb{Z}" />、<InlineMath math="H = 2\mathbb{Z}" />、<InlineMath math="K = 6\mathbb{Z}" /> とすると、<InlineMath math="6\mathbb{Z} \subseteq 2\mathbb{Z}" /> である。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>
-                        商群 <InlineMath math="G/K = \mathbb{Z}/6\mathbb{Z}" /> 、<InlineMath math="G/H = \mathbb{Z}/2\mathbb{Z}" /> 。
-                    </li>
-                    <li>
-                        商群 <InlineMath math="H/K = 2\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/3\mathbb{Z}" /> 。
-                    </li>
-                    <li>
-                        第三同型定理より：
-                        <BlockMath math="(\mathbb{Z}/6\mathbb{Z})/(\mathbb{Z}/3\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}" />
-                        となり、位数が <InlineMath math="6/3 = 2" /> で整合していることが確認できる。
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 6.3-3 (行列群での第三同型定理)">
+                <p><InlineMath math="G = GL_2(\mathbb{R})" />、<InlineMath math="H = GL_2^{+}(\mathbb{R})" />（行列式が正の行列全体、Example 6.2-2）、<InlineMath math="N = SL_2(\mathbb{R})" /> とする。<InlineMath math="H" /> は、<InlineMath math="A" /> に <InlineMath math="\det A" /> の符号を対応させる <InlineMath math="G" /> から <InlineMath math="\{\pm 1\}" /> への準同型の核なので正規部分群であり、<InlineMath math="N \subset H" /> である。定理より</p>
+                <BlockMath math="(G/N)/(H/N) \cong G/H" />
+                <p className="mt-2">である。左辺は、<InlineMath math="\det" /> による同型 <InlineMath math="G/N \cong \mathbb{R}^{\times}" /> のもとで <InlineMath math="H/N" /> が <InlineMath math="\mathbb{R}_{>0}" /> に対応するので <InlineMath math="\mathbb{R}^{\times}/\mathbb{R}_{>0}" /> と同型である。右辺は符号の準同型に第一同型定理を適用して <InlineMath math="\{\pm 1\}" /> と同型である。よって <InlineMath math="\mathbb{R}^{\times}/\mathbb{R}_{>0} \cong \{\pm 1\}" /> が得られる。</p>
+
             </ContentBox>
 
-            <p className="leading-relaxed my-4">
-                続いて、対称群の正規部分群の列を用いる例です。より複雑な群の構造を整理する際にもこの定理が役立ちます。
+            <p>
+                有限群では、定理から位数の関係が読み取れます。
             </p>
 
-            <ContentBox type="example" title="Example 6.3-2 (S_4, A_4, V_4)">
-                <p>
-                    <InlineMath math="G = S_4" />、<InlineMath math="H = A_4" />、<InlineMath math="K = V_4" />（クラインの4群）とする。
-                    ここで <InlineMath math="V_4 \trianglelefteq A_4 \trianglelefteq S_4" /> である。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>
-                        <InlineMath math="S_4/V_4" /> は位数 <InlineMath math="24/4 = 6" /> の群。
-                    </li>
-                    <li>
-                        <InlineMath math="A_4/V_4" /> は位数 <InlineMath math="12/4 = 3" /> の群。
-                    </li>
-                    <li>
-                        第三同型定理より：
-                        <BlockMath math="(S_4/V_4)/(A_4/V_4) \cong S_4/A_4 \cong \mathbb{Z}/2\mathbb{Z}" />
-                        が得られ、複雑な商群のさらなる商が簡単な群（位数2）になる。
-                    </li>
-                </ul>
+            <ContentBox type="proposition" title="Proposition 6.3-1 (商群の位数の関係)">
+                <p><InlineMath math="G" /> を有限群、<InlineMath math="N, H" /> を <InlineMath math="G" /> の正規部分群で <InlineMath math="N \subset H" /> とすると</p>
+                <BlockMath math="|G/H| = \frac{|G/N|}{|H/N|}" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
-            <p className="leading-relaxed my-6">
-                第三同型定理は、群を「割っていく」操作が、包含関係にある正規部分群に対して一貫性を持っていることを示しています。
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.3-1 より <InlineMath math="|G/H| = |(G/N)/(H/N)|" /> である。ラグランジュの定理を群 <InlineMath math="G/N" /> とその部分群 <InlineMath math="H/N" /> に適用すると、右辺は <InlineMath math="|G/N|/|H/N|" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この関係は、指数の乗法性（Proposition 3.4-1）を商群の言葉で述べたものになっています。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title={<span>Example 6.3-4 (<InlineMath math="S_3" /> での確認)</span>}>
+                <p><InlineMath math="G = S_3" />、<InlineMath math="H = \langle (1\,2\,3) \rangle" />、<InlineMath math="N = \{e\}" /> とする。<InlineMath math="|G/N| = 6" />、<InlineMath math="|H/N| = 3" /> であり、Proposition 6.3-1 より <InlineMath math="|G/H| = 6/3 = 2" /> である。これは <InlineMath math="[S_3 : \langle (1\,2\,3) \rangle] = 2" /> と一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                第三同型定理の形は、分数の計算を思い起こさせます。
+            </p>
+
+            <ContentBox type="remark" title="分数の約分との類似">
+                <p><InlineMath math="(G/N)/(H/N) \cong G/H" /> は、分数の計算 <InlineMath math="\frac{a/c}{b/c} = \frac{a}{b}" /> のように「<InlineMath math="N" /> を約分した」形をしているので覚えやすい定理です。ただし <InlineMath math="G/N" /> は数の割り算ではなく剰余類の集合であり、この類似はあくまで記憶の助けにすぎません。実際、<InlineMath math="N" /> や <InlineMath math="H" /> が正規部分群でなければ商群そのものが定義できず、等式は意味をもちません。</p>
+
+            </ContentBox>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>第三同型定理の内容は、直感的には「分数の約分」のように振る舞う。</li>
-                    <li><InlineMath math="(G/K)/(H/K) \cong G/H" /> という式は、商群の構造を簡略化する際の強力な公式である。</li>
-                    <li>正規部分群の包含関係 <InlineMath math="K \subseteq H \subseteq G" /> があるとき、商をとる操作の順序を入れ替えられることを示している。</li>
+                    <li>第三同型定理：<InlineMath math="N \subset H" /> がともに <InlineMath math="G" /> の正規部分群なら、<InlineMath math="H/N \trianglelefteq G/N" /> かつ <InlineMath math="(G/N)/(H/N) \cong G/H" /> である。</li>
+                    <li>証明は <InlineMath math="gN \mapsto gH" /> に第一同型定理を適用する。</li>
+                    <li><InlineMath math="m \mid n" /> なら <InlineMath math="(\mathbb{Z}/n\mathbb{Z})/(m\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/m\mathbb{Z}" /> である。</li>
+                    <li>有限群では <InlineMath math="|G/H| = |G/N|/|H/N|" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

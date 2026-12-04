@@ -8,36 +8,26 @@ export default function Exercises2_2_Chapter9() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="9" number={1}>
-                    <p>
-                        多変数関数の逆写像定理（Theorem 9.2-2）において、ある点 <InlineMath math="\mathbf{a}" /> の近傍で写像 <InlineMath math="\mathbf{f}" /> が局所的に全単射（微分同相）となるための十分条件を、ヤコビ行列 <InlineMath math="J_{\mathbf{f}}(\mathbf{a})" /> を用いて記せ。
-                    </p>
+                    <p>逆写像定理を述べよ。また、<InlineMath math="\boldsymbol{f}(x, y) = (e^x\cos y,\ e^x\sin y)" /> はすべての点でヤコビ行列式が <InlineMath math="0" /> でないが、<InlineMath math="\mathbb{R}^2" /> 上で単射でないことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ヤコビ行列の行列式（ヤコビアン）が <InlineMath math="0" /> でないこと。すなわち、
-                        </p>
-                        <BlockMath math="\det J_{\mathbf{f}}(\mathbf{a}) \neq 0" />
+                        <p><InlineMath math="D \subset \mathbb{R}^n" /> を開集合、<InlineMath math="\boldsymbol{f}: D \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級とし、点 <InlineMath math="\boldsymbol{a}" /> で <InlineMath math="\det J_{\boldsymbol{f}}(\boldsymbol{a}) \neq 0" /> とする。このとき <InlineMath math="\boldsymbol{a}" /> の開近傍 <InlineMath math="U" /> と <InlineMath math="\boldsymbol{f}(\boldsymbol{a})" /> の開近傍 <InlineMath math="V" /> があって、<InlineMath math="\boldsymbol{f}: U \to V" /> は全単射で、逆写像も <InlineMath math="C^1" /> 級である（Theorem 9.2-2）。</p>
+                        <p className="mt-2"><InlineMath math="J_{\boldsymbol{f}} = \begin{pmatrix} e^x\cos y & -e^x\sin y \\ e^x\sin y & e^x\cos y \end{pmatrix}" /> の行列式は <InlineMath math="e^{2x} > 0" /> である。しかし <InlineMath math="\boldsymbol{f}(x, y + 2\pi) = \boldsymbol{f}(x, y)" /> なので単射でない。逆写像定理は局所的な主張であり、大域的な単射性は保証しない（§9.2 備考、Example 9.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={2}>
-                    <p>
-                        逆写像定理が成り立つとき、元の写像 <InlineMath math="\mathbf{f}" /> の点 <InlineMath math="\mathbf{x}" /> におけるヤコビ行列 <InlineMath math="J_{\mathbf{f}}(\mathbf{x})" /> と、その逆写像 <InlineMath math="\mathbf{g} = \mathbf{f}^{-1}" /> の対応する点 <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> におけるヤコビ行列 <InlineMath math="J_{\mathbf{g}}(\mathbf{y})" /> との間には、どのような関係があるか記せ。
-                    </p>
+                    <p>縮小写像の原理を述べよ。また、<InlineMath math="T(x) = \cos x" /> が区間 <InlineMath math="[0, 1]" /> 上の縮小写像であることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            互いに逆行列の関係にある。すなわち、
-                        </p>
-                        <BlockMath math="J_{\mathbf{g}}(\mathbf{y}) = \big[ J_{\mathbf{f}}(\mathbf{x}) \big]^{-1}" />
+                        <p><InlineMath math="X \subset \mathbb{R}^n" /> を空でない閉集合とし、<InlineMath math="T: X \to X" /> がある <InlineMath math="0 \leq k < 1" /> について <InlineMath math="\|T(\boldsymbol{x}) - T(\boldsymbol{y})\| \leq k\|\boldsymbol{x} - \boldsymbol{y}\|" /> をみたすとする。このとき <InlineMath math="T" /> はただ一つの不動点をもち、任意の初期値からの反復 <InlineMath math="\boldsymbol{x}_{n+1} = T(\boldsymbol{x}_n)" /> はそれに収束する（Theorem 9.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="0 \leq x \leq 1" /> では <InlineMath math="0 < \cos 1 \leq \cos x \leq 1" /> なので、<InlineMath math="T" /> は <InlineMath math="[0, 1]" /> をそれ自身に写す。平均値定理より <InlineMath math="|\cos x - \cos y| = |\sin c||x - y| \leq \sin 1 \cdot |x - y|" /> であり、<InlineMath math="k = \sin 1 < 1" /> である（Example 9.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>
-                        座標変換 <InlineMath math="\mathbf{x} = \mathbf{f}(\mathbf{u})" /> （<InlineMath math="\mathbf{u} \in U, \mathbf{x} \in V" />）において、微小な <InlineMath math="n" /> 次元体積要素 <InlineMath math="d\mathbf{x} = dx_1 \cdots dx_n" /> と <InlineMath math="d\mathbf{u} = du_1 \cdots du_n" /> の間の変換則を、ヤコビアンを用いて記せ（Proposition 9.4-1）。
-                    </p>
+                    <p>線形写像による体積の拡大率に関する補題を述べよ。また、<InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" /> による単位正方形の像の面積を求めよ。</p>
                     <ExerciseSolution>
-                        <BlockMath math="d\mathbf{x} = |\det J_{\mathbf{f}}(\mathbf{u})| \, d\mathbf{u}" />
-                        <p className="text-sm text-slate-500 mt-2">（※ 行列式の絶対値がつくことに注意。）</p>
+                        <p><InlineMath math="n" /> 次正方行列 <InlineMath math="A" /> と可測集合 <InlineMath math="E" /> について、<InlineMath math="\mathrm{vol}(A(E)) = |\det A|\,\mathrm{vol}(E)" /> である（Lemma 9.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="\det A = 6 - 1 = 5" /> なので、単位正方形の像（ベクトル <InlineMath math="(2, 1)" />、<InlineMath math="(1, 3)" /> が張る平行四辺形）の面積は <InlineMath math="5" /> である（Example 9.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -46,119 +36,41 @@ export default function Exercises2_2_Chapter9() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p>
-                        写像 <InlineMath math="\mathbf{f}(u, v) = \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} u^2 - v^2 \\ 2uv \end{pmatrix}" /> について、点 <InlineMath math="(u, v) = (1, 1)" /> の近傍で局所的な逆写像が存在するかどうか、逆写像定理を用いて判定せよ。
-                    </p>
+                    <p><InlineMath math="\boldsymbol{f}(x, y) = (x^2 - y^2,\ 2xy)" /> について、ヤコビ行列式が <InlineMath math="0" /> となる点を求めよ。また、点 <InlineMath math="(1, 1)" /> の近くの局所逆写像 <InlineMath math="\boldsymbol{g}" /> について、<InlineMath math="\boldsymbol{f}(1, 1) = (0, 2)" /> におけるヤコビ行列 <InlineMath math="J_{\boldsymbol{g}}(0, 2)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            成分関数は <InlineMath math="x = u^2 - v^2" />、<InlineMath math="y = 2uv" /> である。<br />
-                            ヤコビ行列 <InlineMath math="J_{\mathbf{f}}(u, v)" /> を計算する。
-                        </p>
-                        <BlockMath math="J_{\mathbf{f}}(u, v) = \begin{pmatrix} \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\ \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{pmatrix} = \begin{pmatrix} 2u & -2v \\ 2v & 2u \end{pmatrix}" />
-                        <p>
-                            その行列式（ヤコビアン）は、
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            \det J_{\mathbf{f}}(u, v) &= (2u)(2u) - (-2v)(2v) \\
-                            &= 4u^2 + 4v^2 = 4(u^2 + v^2)
-                        \end{aligned}
-                        " />
-                        <p>
-                            点 <InlineMath math="(1, 1)" /> におけるヤコビアンの値を計算する。
-                        </p>
-                        <BlockMath math="\det J_{\mathbf{f}}(1, 1) = 4(1^2 + 1^2) = 8" />
-                        <p>
-                            <InlineMath math="8 \neq 0" /> であるため、逆写像定理により、点 <InlineMath math="(1, 1)" /> の近傍において<strong>局所的な逆写像は存在する</strong>。
-                        </p>
+                        <p><InlineMath math="J_{\boldsymbol{f}} = \begin{pmatrix} 2x & -2y \\ 2y & 2x \end{pmatrix}" /> で、<InlineMath math="\det J_{\boldsymbol{f}} = 4(x^2 + y^2)" /> なので、<InlineMath math="0" /> となるのは原点だけである。</p>
+                        <p className="mt-2"><InlineMath math="(1, 1)" /> では <InlineMath math="\det J_{\boldsymbol{f}} = 8 \neq 0" /> なので、逆写像定理（Theorem 9.2-2）より局所逆写像 <InlineMath math="\boldsymbol{g}" /> がある。<InlineMath math="\boldsymbol{g} \circ \boldsymbol{f} = \mathrm{id}" /> に連鎖律（Proposition 5.2-1）を用いると <InlineMath math="J_{\boldsymbol{g}}(\boldsymbol{f}(1, 1)) = J_{\boldsymbol{f}}(1, 1)^{-1}" /> なので</p>
+                        <BlockMath math="J_{\boldsymbol{g}}(0, 2) = \begin{pmatrix} 2 & -2 \\ 2 & 2 \end{pmatrix}^{-1} = \frac{1}{8}\begin{pmatrix} 2 & 2 \\ -2 & 2 \end{pmatrix} = \begin{pmatrix} 1/4 & 1/4 \\ -1/4 & 1/4 \end{pmatrix}" />
+                        <p className="mt-2">である。なお <InlineMath math="\boldsymbol{f}(-x, -y) = \boldsymbol{f}(x, y)" /> なので、<InlineMath math="\boldsymbol{f}" /> は大域的には単射でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p>
-                        問題4の写像 <InlineMath math="\mathbf{f}" /> について、逆写像 <InlineMath math="\mathbf{g}(x, y) = \begin{pmatrix} u(x,y) \\ v(x,y) \end{pmatrix}" /> が存在する点 <InlineMath math="(x,y) = \mathbf{f}(1,1)" /> において、逆写像のヤコビ行列 <InlineMath math="J_{\mathbf{g}}" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="T(x) = \frac{1}{2}\left(x + \frac{2}{x}\right)" /> について、次の問いに答えよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="T" /> が区間 <InlineMath math="[1, 2]" /> 上の縮小写像であることを示せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="x_0 = 1" /> から反復 <InlineMath math="x_{n+1} = T(x_n)" /> を 2 回行い、不動点を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず、点 <InlineMath math="(u,v)=(1,1)" /> の写像先 <InlineMath math="(x,y)" /> を求める。
-                        </p>
-                        <BlockMath math="x = 1^2 - 1^2 = 0, \quad y = 2(1)(1) = 2" />
-                        <p>
-                            よって <InlineMath math="(x, y) = (0, 2)" /> である。
-                        </p>
-                        <p>
-                            点 <InlineMath math="(1, 1)" /> における <InlineMath math="\mathbf{f}" /> のヤコビ行列は、
-                        </p>
-                        <BlockMath math="J_{\mathbf{f}}(1, 1) = \begin{pmatrix} 2(1) & -2(1) \\ 2(1) & 2(1) \end{pmatrix} = \begin{pmatrix} 2 & -2 \\ 2 & 2 \end{pmatrix}" />
-                        <p>
-                            逆写像定理より、逆写像 <InlineMath math="\mathbf{g}" /> の点 <InlineMath math="(0, 2)" /> におけるヤコビ行列は、<InlineMath math="J_{\mathbf{f}}(1, 1)" /> の逆行列に等しい。
-                        </p>
-                        <BlockMath math="J_{\mathbf{g}}(0, 2) = \begin{pmatrix} 2 & -2 \\ 2 & 2 \end{pmatrix}^{-1}" />
-                        <p>
-                            逆行列を計算する（行列式は問題4で求めた通り <InlineMath math="8" /> である）。
-                        </p>
-                        <BlockMath math="J_{\mathbf{g}}(0, 2) = \frac{1}{8} \begin{pmatrix} 2 & 2 \\ -2 & 2 \end{pmatrix} = \begin{pmatrix} \frac{1}{4} & \frac{1}{4} \\ -\frac{1}{4} & \frac{1}{4} \end{pmatrix}" />
+                        <p>(1) <InlineMath math="T'(x) = \frac{1}{2} - \frac{1}{x^2}" /> は <InlineMath math="[1, 2]" /> で <InlineMath math="-\frac{1}{2} \leq T'(x) \leq \frac{1}{4}" /> なので、<InlineMath math="|T'(x)| \leq \frac{1}{2}" /> である。平均値定理より <InlineMath math="|T(x) - T(y)| \leq \frac{1}{2}|x - y|" /> である。また、相加・相乗平均より <InlineMath math="T(x) \geq \sqrt{2} > 1" />、端点で <InlineMath math="T(1) = T(2) = \frac{3}{2}" /> で <InlineMath math="T" /> は <InlineMath math="[1, \sqrt{2}]" /> で減少、<InlineMath math="[\sqrt{2}, 2]" /> で増加するので、<InlineMath math="T(x) \leq \frac{3}{2}" /> である。よって <InlineMath math="T" /> は <InlineMath math="[1, 2]" /> を自身に写し、<InlineMath math="k = \frac{1}{2}" /> の縮小写像である（Theorem 9.2-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="x_1 = T(1) = \frac{3}{2}" />、<InlineMath math="x_2 = \frac{1}{2}\left(\frac{3}{2} + \frac{4}{3}\right) = \frac{17}{12} \approx 1.4167" /> である。不動点は <InlineMath math="x = \frac{1}{2}\left(x + \frac{2}{x}\right)" />、すなわち <InlineMath math="x^2 = 2" /> の解で、<InlineMath math="\sqrt{2} \approx 1.4142" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={6}>
-                    <p>
-                        2次元の変数変換（極座標の変形）<InlineMath math="x = a r \cos \theta, y = b r \sin \theta" /> （ただし <InlineMath math="a > 0, b > 0" /> は定数）を考える。<br />
-                        この変換のヤコビアン <InlineMath math="\frac{\partial(x, y)}{\partial(r, \theta)}" /> を計算し、微小面積要素 <InlineMath math="dx dy" /> が <InlineMath math="dr d\theta" /> を用いてどのように表されるか答えよ。
-                    </p>
+                    <p>変数変換 <InlineMath math="x = u(1 - v)" />、<InlineMath math="y = uv" /> のヤコビ行列式を求めよ。また、この変換が <InlineMath math="u > 0" />、<InlineMath math="0 < v < 1" /> の領域で単射であることを、逆変換を求めて確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ヤコビ行列を計算する。
-                        </p>
-                        <BlockMath math="J(r, \theta) = \begin{pmatrix} \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} \\ \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} \end{pmatrix} = \begin{pmatrix} a \cos \theta & -a r \sin \theta \\ b \sin \theta & b r \cos \theta \end{pmatrix}" />
-                        <p>
-                            ヤコビアンはその行列式である。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det J &= (a \cos \theta)(b r \cos \theta) - (-a r \sin \theta)(b \sin \theta) \\
-                            &= abr \cos^2 \theta + abr \sin^2 \theta \\
-                            &= abr(\cos^2 \theta + \sin^2 \theta) \\
-                            &= abr
-                            \end{aligned}
-                        " />
-                        <p>
-                            面積素の変換公式 <InlineMath math="dx dy = |\det J| dr d\theta" /> より（<InlineMath math="a, b > 0, r \geq 0" /> なので絶対値はそのまま外れる）、
-                        </p>
-                        <BlockMath math="dx dy = abr \, dr d\theta" />
+                        <BlockMath math="\det\frac{\partial(x, y)}{\partial(u, v)} = \det\begin{pmatrix} 1 - v & -u \\ v & u \end{pmatrix} = u(1 - v) + uv = u" />
+                        <p className="mt-2">である。<InlineMath math="u > 0" /> では <InlineMath math="0" /> にならず、面積要素は <InlineMath math="dx\,dy = u\,du\,dv" /> に変わる（Proposition 9.4-1）。</p>
+                        <p className="mt-2"><InlineMath math="x + y = u" />、<InlineMath math="\frac{y}{x + y} = v" /> なので、逆変換は <InlineMath math="u = x + y" />、<InlineMath math="v = \frac{y}{x + y}" /> である。<InlineMath math="u > 0" />、<InlineMath math="0 < v < 1" /> は <InlineMath math="x > 0" />、<InlineMath math="y > 0" /> に対応し、各点 <InlineMath math="(x, y)" /> に <InlineMath math="(u, v)" /> がただ一つ対応するので単射である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={7}>
-                    <p>
-                        写像 <InlineMath math="\mathbf{f}: \mathbb{R}^2 \to \mathbb{R}^2" /> を <InlineMath math="\mathbf{f}(x, y) = (e^x \cos y, e^x \sin y)" /> と定義する。<br />
-                        この写像のヤコビアンを計算し、平面 <InlineMath math="\mathbb{R}^2" /> 上のすべての点において局所的に逆写像が存在することを示せ。<br />
-                        また、大域的（<InlineMath math="\mathbb{R}^2" /> 全体）には単射ではない（逆写像を持たない）理由を簡潔に述べよ。
-                    </p>
+                    <p><InlineMath math="f(x) = x + x^3" /> は <InlineMath math="\mathbb{R}" /> 上で逆関数 <InlineMath math="g" /> をもつことを示し、<InlineMath math="g'(2)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            成分を <InlineMath math="u = e^x \cos y" />、<InlineMath math="v = e^x \sin y" /> とおく。<br />
-                            ヤコビ行列を計算する。
-                        </p>
-                        <BlockMath math="J_{\mathbf{f}}(x, y) = \begin{pmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\ \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{pmatrix} = \begin{pmatrix} e^x \cos y & -e^x \sin y \\ e^x \sin y & e^x \cos y \end{pmatrix}" />
-                        <p>
-                            ヤコビアンは、
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det J_{\mathbf{f}}(x, y) &= (e^x \cos y)(e^x \cos y) - (-e^x \sin y)(e^x \sin y) \\
-                            &= e^{2x} \cos^2 y + e^{2x} \sin^2 y \\
-                            &= e^{2x}(\cos^2 y + \sin^2 y) \\
-                            &= e^{2x}
-                            \end{aligned}
-                        " />
-                        <p>
-                            すべての実数 <InlineMath math="x" /> について <InlineMath math="e^{2x} > 0" /> であり、ヤコビアンは決して <InlineMath math="0" /> にならない。したがって、逆写像定理により、平面上の<strong>すべての点において局所的な逆写像が存在する</strong>。
-                        </p>
-                        <p className="mt-4">
-                            <strong>大域的に単射でない理由：</strong><br />
-                            三角関数 <InlineMath math="\cos y, \sin y" /> は周期 <InlineMath math="2\pi" /> を持つため、任意の整数 <InlineMath math="k" /> に対して <InlineMath math="\mathbf{f}(x, y) = \mathbf{f}(x, y + 2k\pi)" /> が成り立つ。<br />
-                            異なる点（例えば <InlineMath math="(0, 0)" /> と <InlineMath math="(0, 2\pi)" />）が同じ点 <InlineMath math="(1, 0)" /> に写されるため、単射（1対1）ではなく、大域的な逆写像は存在しない。
-                        </p>
+                        <p><InlineMath math="f'(x) = 1 + 3x^2 > 0" /> なので <InlineMath math="f" /> は狭義単調増加であり、<InlineMath math="x \to \pm\infty" /> で <InlineMath math="f(x) \to \pm\infty" /> なので、中間値の定理より全射である。よって逆関数 <InlineMath math="g" /> をもつ。</p>
+                        <p className="mt-2"><InlineMath math="f(1) = 2" /> であり、<InlineMath math="f'(1) = 4 \neq 0" /> なので、逆写像定理（Theorem 9.2-2 の 1 変数の場合、Example 9.3-1）より</p>
+                        <BlockMath math="g'(2) = \frac{1}{f'(1)} = \frac{1}{4}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -167,119 +79,41 @@ export default function Exercises2_2_Chapter9() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="9" number={8}>
-                    <p>
-                        3次元空間における円柱座標変換 <InlineMath math="x = r \cos \theta, y = r \sin \theta, z = z" /> について、この変換のヤコビ行列 <InlineMath math="J(r, \theta, z)" /> を書き下し、そのヤコビアンを計算せよ。<br />
-                        また、その結果を用いて微小体積要素 <InlineMath math="dx dy dz" /> の表式を導け。
-                    </p>
+                    <p>縮小写像の原理（Theorem 9.2-1）の仮定のもとで、次を示せ。</p>
+                    <p className="mt-2">(1) 不動点は高々 1 個である。</p>
+                    <p className="mt-2">(2) <InlineMath math="\boldsymbol{p}" /> を不動点とすると、反復 <InlineMath math="\boldsymbol{x}_{n+1} = T(\boldsymbol{x}_n)" /> について <InlineMath math="\|\boldsymbol{x}_n - \boldsymbol{p}\| \leq k^n\|\boldsymbol{x}_0 - \boldsymbol{p}\|" /> である。</p>
                     <ExerciseSolution>
-                        <p>
-                            ヤコビ行列 <InlineMath math="J(r, \theta, z)" /> は <InlineMath math="3 \times 3" /> 行列となる。
-                        </p>
-                        <BlockMath math="J(r, \theta, z) = \begin{pmatrix} 
-                        \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} & \frac{\partial x}{\partial z} \\
-                        \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} & \frac{\partial y}{\partial z} \\
-                        \frac{\partial z}{\partial r} & \frac{\partial z}{\partial \theta} & \frac{\partial z}{\partial z}
-                        \end{pmatrix} = \begin{pmatrix}
-                        \cos \theta & -r \sin \theta & 0 \\
-                        \sin \theta & r \cos \theta & 0 \\
-                        0 & 0 & 1
-                        \end{pmatrix}" />
-                        <p>
-                            この行列の行列式（ヤコビアン）を計算する。第3行または第3列で余因子展開すると簡単である。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det J(r, \theta, z) &= 1 \cdot \begin{vmatrix} \cos \theta & -r \sin \theta \\ \sin \theta & r \cos \theta \end{vmatrix} \\
-                            &= (\cos \theta)(r \cos \theta) - (-r \sin \theta)(\sin \theta) \\
-                            &= r \cos^2 \theta + r \sin^2 \theta = r
-                            \end{aligned}
-                        " />
-                        <p>
-                            したがって、ヤコビアンは <InlineMath math="r" /> である。
-                        </p>
-                        <p>
-                            体積素の変換公式より、
-                        </p>
-                        <BlockMath math="dx dy dz = |\det J| \, dr d\theta dz = r \, dr d\theta dz" />
-                        <p>
-                            となる。
-                        </p>
+                        <p>(1) <InlineMath math="\boldsymbol{p}" />、<InlineMath math="\boldsymbol{q}" /> を不動点とすると</p>
+                        <BlockMath math="\|\boldsymbol{p} - \boldsymbol{q}\| = \|T(\boldsymbol{p}) - T(\boldsymbol{q})\| \leq k\|\boldsymbol{p} - \boldsymbol{q}\|" />
+                        <p className="mt-2">である。<InlineMath math="(1 - k)\|\boldsymbol{p} - \boldsymbol{q}\| \leq 0" /> と <InlineMath math="1 - k > 0" /> より <InlineMath math="\|\boldsymbol{p} - \boldsymbol{q}\| = 0" />、すなわち <InlineMath math="\boldsymbol{p} = \boldsymbol{q}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 0" /> では等号で成り立つ。<InlineMath math="n" /> で成り立つとすると、<InlineMath math="T(\boldsymbol{p}) = \boldsymbol{p}" /> より</p>
+                        <BlockMath math="\|\boldsymbol{x}_{n+1} - \boldsymbol{p}\| = \|T(\boldsymbol{x}_n) - T(\boldsymbol{p})\| \leq k\|\boldsymbol{x}_n - \boldsymbol{p}\| \leq k^{n+1}\|\boldsymbol{x}_0 - \boldsymbol{p}\|" />
+                        <p className="mt-2">である。<InlineMath math="0 \leq k < 1" /> より右辺は <InlineMath math="0" /> に収束するので、反復は <InlineMath math="\boldsymbol{p}" /> に収束する（§9.2 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={9}>
-                    <p>
-                        写像 <InlineMath math="\mathbf{f}(x, y) = (x^3 - 3xy^2, 3x^2y - y^3)" /> を考える。
-                    </p>
-                    <ol className="list-decimal pl-5 space-y-2">
-                        <li>ヤコビアン <InlineMath math="\det J_{\mathbf{f}}(x, y)" /> を求めよ。</li>
-                        <li>局所的な逆写像が存在しない（ヤコビアンが <InlineMath math="0" /> になる）点の集合を求めよ。</li>
-                    </ol>
+                    <p>極座標の写像 <InlineMath math="\boldsymbol{f}(r, \theta) = (r\cos\theta,\ r\sin\theta)" /> について、次を示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="r > 0" /> のすべての点で、<InlineMath math="\boldsymbol{f}" /> は局所的に逆写像をもつ。</p>
+                    <p className="mt-2">(2) <InlineMath math="\boldsymbol{f}" /> は <InlineMath math="(0, \infty) \times \mathbb{R}" /> 上で単射でないが、<InlineMath math="(0, \infty) \times (-\pi, \pi)" /> 上では単射である。</p>
                     <ExerciseSolution>
-                        <p>
-                            成分を <InlineMath math="u = x^3 - 3xy^2" />、<InlineMath math="v = 3x^2y - y^3" /> とおく。
-                        </p>
-                        <p>
-                            <strong>1. ヤコビアンの計算：</strong><br />
-                            偏導関数を計算してヤコビ行列を作る。
-                        </p>
-                        <BlockMath math="\frac{\partial u}{\partial x} = 3x^2 - 3y^2, \quad \frac{\partial u}{\partial y} = -6xy" />
-                        <BlockMath math="\frac{\partial v}{\partial x} = 6xy, \quad \frac{\partial v}{\partial y} = 3x^2 - 3y^2" />
-                        <BlockMath math="J_{\mathbf{f}}(x, y) = \begin{pmatrix} 3x^2 - 3y^2 & -6xy \\ 6xy & 3x^2 - 3y^2 \end{pmatrix}" />
-                        <p>
-                            行列式を計算する。
-                        </p>
-                        <BlockMath math="
-                            \begin{aligned}
-                            \det J_{\mathbf{f}}(x, y) &= (3x^2 - 3y^2)^2 - (-6xy)(6xy) \\
-                            &= 9(x^2 - y^2)^2 + 36x^2y^2 \\
-                            &= 9(x^4 - 2x^2y^2 + y^4) + 36x^2y^2 \\
-                            &= 9x^4 - 18x^2y^2 + 9y^4 + 36x^2y^2 \\
-                            &= 9x^4 + 18x^2y^2 + 9y^4 \\
-                            &= 9(x^2 + y^2)^2
-                            \end{aligned}
-                        " />
-                        <p className="mt-4">
-                            <strong>2. 逆写像が存在しない点の集合：</strong><br />
-                            局所的な逆写像の存在が保証されないのは <InlineMath math="\det J_{\mathbf{f}}(x, y) = 0" /> となる点である。
-                        </p>
-                        <BlockMath math="\begin{aligned}
-                            9(x^2 + y^2)^2 = 0 &\iff x^2 + y^2 = 0 \\
-                            &\iff x = 0 \text{ かつ } y = 0
-                        \end{aligned}
-                        " />
-                        <p>
-                            したがって、ヤコビアンが <InlineMath math="0" /> になるのは<strong>原点 <InlineMath math="(0, 0)" /> のみ</strong>である。
-                        </p>
-                        <p className="mt-2 text-sm text-slate-500">
-                            （※ 複素関数論の知識があれば、この写像が複素関数 <InlineMath math="f(z) = z^3" /> （<InlineMath math="z = x + iy" />）の実部と虚部を表しており、導関数 <InlineMath math="f'(z) = 3z^2" /> が <InlineMath math="0" /> になるのが <InlineMath math="z = 0" /> のみであることと整合していることがわかる。）
-                        </p>
+                        <p>(1) <InlineMath math="\det J_{\boldsymbol{f}} = r" />（Example 9.4-3）なので、<InlineMath math="r > 0" /> では <InlineMath math="0" /> でない。逆写像定理（Theorem 9.2-2）より、各点の近くで <InlineMath math="C^1" /> 級の逆写像をもつ。</p>
+                        <p className="mt-4">(2) <InlineMath math="\boldsymbol{f}(r, \theta + 2\pi) = \boldsymbol{f}(r, \theta)" /> なので、<InlineMath math="(0, \infty) \times \mathbb{R}" /> 上では単射でない。</p>
+                        <p className="mt-2"><InlineMath math="(0, \infty) \times (-\pi, \pi)" /> 上で <InlineMath math="\boldsymbol{f}(r_1, \theta_1) = \boldsymbol{f}(r_2, \theta_2)" /> とする。両辺のノルムをとると <InlineMath math="r_1 = r_2" /> である。すると <InlineMath math="\cos\theta_1 = \cos\theta_2" />、<InlineMath math="\sin\theta_1 = \sin\theta_2" /> なので、<InlineMath math="\theta_1 - \theta_2" /> は <InlineMath math="2\pi" /> の整数倍である。<InlineMath math="|\theta_1 - \theta_2| < 2\pi" /> なので <InlineMath math="\theta_1 = \theta_2" /> である。よって単射である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p>
-                        「逆写像定理」と「陰関数定理」は数学的に同値である（Proposition 9.3-1）。<br />
-                        関数 <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> の逆写像の存在を示すために陰関数定理を用いる際、どのような「新しい関数 <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" />」を構成して証明を進めるか、その定義式と、着目すべきヤコビ行列を簡潔に述べよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> のベクトル <InlineMath math="\boldsymbol{u} = (a, c)" />、<InlineMath math="\boldsymbol{v} = (b, d)" /> が張る平行四辺形の面積が <InlineMath math="|ad - bc|" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>構成する新しい関数：</strong><br />
-                            <InlineMath math="\mathbf{x}, \mathbf{y}" /> を独立な変数とみなして、次のように関数 <InlineMath math="\mathbf{F}" /> を構成する。
-                        </p>
-                        <BlockMath math="\mathbf{F}(\mathbf{y}, \mathbf{x}) = \mathbf{f}(\mathbf{x}) - \mathbf{y} = \mathbf{0}" />
-                        <p>
-                            <strong>着目すべきヤコビ行列：</strong><br />
-                            この方程式から「<InlineMath math="\mathbf{x}" /> を <InlineMath math="\mathbf{y}" /> の関数として解く」ことを目標とするため、<strong>解きたい変数である <InlineMath math="\mathbf{x}" /> に関するヤコビ行列</strong> <InlineMath math="J_{\mathbf{x}}\mathbf{F}" /> に着目する。
-                        </p>
-                        <p>
-                            実際、
-                        </p>
-                        <BlockMath math="J_{\mathbf{x}}\mathbf{F}(\mathbf{y}, \mathbf{x}) = J_{\mathbf{f}}(\mathbf{x})" />
-                        <p>
-                            となるため、元の関数 <InlineMath math="\mathbf{f}" /> のヤコビ行列式が非零（<InlineMath math="\det J_{\mathbf{f}}(\mathbf{x}) \neq 0" />）であれば、陰関数定理の条件 <InlineMath math="\det J_{\mathbf{x}}\mathbf{F} \neq 0" /> が満たされ、局所的に一意な関数 <InlineMath math="\mathbf{x} = \mathbf{g}(\mathbf{y})" /> （すなわち逆写像）が存在することが導かれる。
-                        </p>
+                        <p><InlineMath math="\boldsymbol{u}" /> と <InlineMath math="\boldsymbol{v}" /> のなす角を <InlineMath math="\theta" /> とすると、面積 <InlineMath math="S" /> は底辺 <InlineMath math="\|\boldsymbol{u}\|" /> と高さ <InlineMath math="\|\boldsymbol{v}\||\sin\theta|" /> の積である。<InlineMath math="\cos\theta = \frac{\boldsymbol{u} \cdot \boldsymbol{v}}{\|\boldsymbol{u}\|\|\boldsymbol{v}\|}" /> より</p>
+                        <BlockMath math="S^2 =\|\boldsymbol{u}\|^2\|\boldsymbol{v}\|^2(1 - \cos^2\theta) = \|\boldsymbol{u}\|^2\|\boldsymbol{v}\|^2 - (\boldsymbol{u} \cdot \boldsymbol{v})^2" />
+                        <p className="mt-2">である。成分で計算すると</p>
+                        <BlockMath math="(a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 = a^2d^2 + b^2c^2 - 2abcd = (ad - bc)^2" />
+                        <p className="mt-2">である。面積は <InlineMath math="0" /> 以上なので <InlineMath math="|ad - bc|" /> に等しい。これは Lemma 9.1-1 の 2 次元・単位正方形の場合である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

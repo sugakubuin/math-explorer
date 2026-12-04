@@ -1,4 +1,4 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
@@ -8,38 +8,28 @@ export default function Exercises2_5_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>位相空間の分離公理における <b><InlineMath math="T_0" />（コルモゴロフ）</b>、<b><InlineMath math="T_1" />（フレシェ）</b>、<b><InlineMath math="T_2" />（ハウスドルフ）</b> のそれぞれの定義を述べよ。</p>
+                    <p>位相空間が <InlineMath math="T_1" /> 空間であること、およびハウスドルフ空間（<InlineMath math="T_2" /> 空間）であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>各定義（Definition 6.1-1, 6.1-2, 6.2-1）より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b><InlineMath math="T_0" />：</b> 相異なる2点に対して、どちらか一方のみを含む開集合が存在する。</li>
-                            <li><b><InlineMath math="T_1" />：</b> 相異なる2点に対して、一方は含みもう一方は含まない開集合がそれぞれに存在する。</li>
-                            <li><b><InlineMath math="T_2" />：</b> 相異なる2点に対して、それらを分離する（交わらない）それぞれの開近傍が存在する。</li>
-                        </ul>
+                        <p>Definition 6.1-2 より、<InlineMath math="X" /> が <InlineMath math="T_1" /> 空間であるとは、任意の相異なる2点 <InlineMath math="x, y" /> に対し、<InlineMath math="x \in U,\ y \notin U" /> をみたす開集合 <InlineMath math="U" /> と、<InlineMath math="y \in V,\ x \notin V" /> をみたす開集合 <InlineMath math="V" /> が存在することをいう。</p>
+                        <p className="mt-2">Definition 6.2-1 より、<InlineMath math="X" /> がハウスドルフ空間であるとは、任意の相異なる2点 <InlineMath math="x, y" /> に対し、<InlineMath math="x \in U,\ y \in V" /> かつ <InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在することをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p><b>正則空間（Regular Space / <InlineMath math="T_3" />）</b>と<b>正規空間（Normal Space / <InlineMath math="T_4" />）</b>の定義を述べよ。</p>
+                    <p>位相空間が正則空間であること、および正規空間であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 6.3-1 および 6.4-1 より：</p>
-                        <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
-                            <li><b>正則空間：</b> 点とそれを含まない閉集合に対して、それらを分離するそれぞれの開近傍が存在する。</li>
-                            <li><b>正規空間：</b> 互いに素な二つの閉集合に対して、それらを分離するそれぞれの開近傍が存在する。</li>
-                        </ul>
-                        <p className="mt-2">（注：一般的には <InlineMath math="T_1" /> の仮定を伴うことが多いが、本教材の定義に従うこと。）</p>
+                        <p>Definition 6.3-1 より、<InlineMath math="X" /> が正則空間であるとは、閉集合 <InlineMath math="F" /> と <InlineMath math="x \notin F" /> に対し、<InlineMath math="x \in U,\ F \subset V" /> かつ <InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在することをいう。</p>
+                        <p className="mt-2">Definition 6.4-1 より、<InlineMath math="X" /> が正規空間であるとは、互いに交わらない閉集合 <InlineMath math="F_1, F_2" /> に対し、<InlineMath math="F_1 \subset U,\ F_2 \subset V" /> かつ <InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> が存在することをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p><b>ウリゾーンの補題（Urysohn's Lemma）</b>の主張を述べよ。</p>
+                    <p>(1) <InlineMath math="T_0, T_1, T_2, T_3, T_{3.5}, T_4" /> の間の含意関係を述べよ。</p>
+                    <p>(2) ウリゾーンの補題の主張を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Lemma 6.4-1 より、正規空間 <InlineMath math="X" /> において、互いに素な二つの閉集合 <InlineMath math="F_1, F_2 \subset X" /> が与えられたとき、</p>
-                        <ol className="list-decimal list-inside space-y-1 mt-2 ml-4">
-                            <li><InlineMath math="x \in F_1" /> ならば <InlineMath math="f(x) = 0" /></li>
-                            <li><InlineMath math="x \in F_2" /> ならば <InlineMath math="f(x) = 1" /></li>
-                        </ol>
-                        <p className="mt-2">を満たすような連続関数 <InlineMath math="f: X \to [0, 1]" /> が存在するという主張である。</p>
+                        <p>(1) Corollary 6.4-1 より、次の含意が成り立つ。</p>
+                        <p className="mt-2 ml-4"><InlineMath math="T_4 \implies T_{3.5} \implies T_3 \implies T_2 \implies T_1 \implies T_0" /></p>
+                        <p className="mt-2">(2) Lemma 6.4-1 より、<InlineMath math="X" /> が正規空間で、<InlineMath math="F_1, F_2" /> が互いに交わらない閉集合ならば、連続関数 <InlineMath math="f: X \to [0, 1]" /> で <InlineMath math="f(F_1) \subset \{0\}" />、<InlineMath math="f(F_2) \subset \{1\}" /> をみたすものが存在する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -48,37 +38,34 @@ export default function Exercises2_5_Chapter6() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>位相空間が <InlineMath math="T_1" /> 空間であるための必要十分条件は、「任意の一点集合が常に閉集合であること」であることを証明せよ。</p>
+                    <p><InlineMath math="X = \{a, b, c\}" /> に位相 <InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, \{a, b\}, X\}" /> を入れる。<InlineMath math="X" /> は <InlineMath math="T_0" /> 空間であるが <InlineMath math="T_1" /> 空間でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 6.1-1 より：</p>
-                        <p>1) (<InlineMath math="\implies" />) <InlineMath math="X" /> を <InlineMath math="T_1" /> とし、<InlineMath math="x \in X" /> とする。任意の <InlineMath math="y \neq x" /> に対して <InlineMath math="y" /> を含み <InlineMath math="x" /> を含まない開集合 <InlineMath math="U_y" /> が存在する。このとき <InlineMath math="X \setminus \{x\} = \bigcup_{y \neq x} U_y" /> は開集合の合併となり、開集合である。よって <InlineMath math="\{x\}" /> は閉集合である。</p>
-                        <p>2) (<InlineMath math="\impliedby" />) 任意の一点集合が閉集合であるとする。相異なる <InlineMath math="x, y \in X" /> に対し、<InlineMath math="X \setminus \{y\}" /> は <InlineMath math="x" /> を含み <InlineMath math="y" /> を含まない開集合である。同様に <InlineMath math="X \setminus \{x\}" /> は <InlineMath math="y" /> を含み <InlineMath math="x" /> を含まない開集合である。よって <InlineMath math="X" /> は <InlineMath math="T_1" /> である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="T_0" /> であること（Definition 6.1-1）：相異なる2点の組を調べる。<InlineMath math="a, b" /> については、開集合 <InlineMath math="\{a\}" /> が <InlineMath math="a" /> を含み <InlineMath math="b" /> を含まない。<InlineMath math="a, c" /> についても、<InlineMath math="\{a\}" /> が <InlineMath math="a" /> を含み <InlineMath math="c" /> を含まない。<InlineMath math="b, c" /> については、<InlineMath math="\{a, b\}" /> が <InlineMath math="b" /> を含み <InlineMath math="c" /> を含まない。よって <InlineMath math="X" /> は <InlineMath math="T_0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="T_1" /> でないこと（Definition 6.1-2）：2点 <InlineMath math="a, b" /> について、<InlineMath math="b" /> を含み <InlineMath math="a" /> を含まない開集合が必要であるが、<InlineMath math="b" /> を含む開集合は <InlineMath math="\{a, b\}" /> と <InlineMath math="X" /> のみで、どちらも <InlineMath math="a" /> を含む。よって <InlineMath math="X" /> は <InlineMath math="T_1" /> でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>ハウスドルフ空間において、収束する点列の極限は一意に定まることを証明せよ。</p>
+                    <p>無限集合 <InlineMath math="X" /> に有限補位相を入れた空間は <InlineMath math="T_1" /> 空間であるが、ハウスドルフ空間でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 6.2-1 より、背理法を用いる。点列 <InlineMath math="\{x_n\}" /> が相異なる2点 <InlineMath math="a, b" /> に収束すると仮定する。</p>
-                        <p>ハウスドルフ空間の定義より、<InlineMath math="a \in U, b \in V, U \cap V = \emptyset" /> となる開近傍が存在する。収束の定義より、ある <InlineMath math="N" /> 以降ではすべての <InlineMath math="n \geq N" /> で <InlineMath math="x_n \in U" /> かつ <InlineMath math="x_n \in V" /> となる。これは <InlineMath math="U \cap V = \emptyset" /> に矛盾する。したがって極限は一意である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="T_1" /> であること：任意の <InlineMath math="x \in X" /> について、<InlineMath math="X \setminus \{x\}" /> の補集合 <InlineMath math="\{x\}" /> は有限であるから、<InlineMath math="X \setminus \{x\}" /> は開集合であり、<InlineMath math="\{x\}" /> は閉集合である。よって Proposition 6.1-1 より <InlineMath math="X" /> は <InlineMath math="T_1" /> である。</p>
+                        <p className="mt-2">ハウスドルフでないこと：空でない開集合 <InlineMath math="U, V" /> をとると、<InlineMath math="X \setminus U" /> と <InlineMath math="X \setminus V" /> は有限集合であり、<InlineMath math="X \setminus (U \cap V) = (X \setminus U) \cup (X \setminus V)" /> も有限である。<InlineMath math="X" /> は無限集合なので <InlineMath math="U \cap V \neq \emptyset" /> である。したがって、空でない2つの開集合は必ず交わり、相異なる2点を互いに素な開集合で分離することはできない。よって <InlineMath math="X" /> はハウスドルフでない（Example 6.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>正規空間（<InlineMath math="T_4" /> 空間かつ <InlineMath math="T_1" /> である空間とする）は、正則空間であることを示せ。</p>
+                    <p>連続写像 <InlineMath math="f, g: \mathbb{R} \to \mathbb{R}" />（通常の位相）が、すべての有理数 <InlineMath math="q \in \mathbb{Q}" /> で <InlineMath math="f(q) = g(q)" /> をみたすならば、<InlineMath math="f = g" /> であることを示せ。（Proposition 6.2-3）</p>
                     <ExerciseSolution>
-                        <p>正規空間 <InlineMath math="X" /> において、点 <InlineMath math="x" /> とそれを含まない閉集合 <InlineMath math="F" /> をとる。</p>
-                        <p><InlineMath math="T_1" /> 空間であるから、一点集合 <InlineMath math="\{x\}" /> は閉集合である。また、点を含まないことから <InlineMath math="\{x\} \cap F = \emptyset" /> である。正規性の定義より、互いに素なこれら二つの閉集合を分離するそれぞれの開近傍が存在する。これは正則空間の定義そのものである。よって正規空間は正則である。</p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\mathbb{R}" /> はハウスドルフ空間である（異なる2点 <InlineMath math="x < y" /> に対し、<InlineMath math="r = (y - x)/2" /> として開区間 <InlineMath math="(x - r, x + r)" /> と <InlineMath math="(y - r, y + r)" /> は交わらない）。Proposition 6.2-3 より、<InlineMath math="E = \{ x \mid f(x) = g(x) \}" /> は <InlineMath math="\mathbb{R}" /> の閉集合である。</p>
+                        <p className="mt-2"><InlineMath math="\mathbb{Q} \subset E" /> であり、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密なので、<InlineMath math="\mathbb{R} = \overline{\mathbb{Q}} \subset \overline{E} = E" /> である（Definition 2.3-1）。よって <InlineMath math="E = \mathbb{R}" />、すなわち <InlineMath math="f = g" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>集合 <InlineMath math="X" /> （元が2つ以上）上の<b>密着位相</b>が <InlineMath math="T_0" /> でない理由を説明せよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> が <InlineMath math="T_1" /> 空間であることと、任意の1点集合 <InlineMath math="\{x\}" /> が閉集合であることは同値であることを示せ。（Proposition 6.1-1）</p>
                     <ExerciseSolution>
-                        <p>Example 6.1-1 より。<InlineMath math="T_0" /> 空間であるためには、相異なる2点のうち「片方のみを含む開集合」が存在しなければならない。しかし、密着位相における空でない開集合は全体集合 <InlineMath math="X" /> 唯一つであり、これは必ず両方の点を含んでしまう。よって位相的に2点を区別できず、<InlineMath math="T_0" /> ではない。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="X" /> を <InlineMath math="T_1" /> とし、<InlineMath math="x \in X" /> を固定する。各 <InlineMath math="y \neq x" /> に対し、<InlineMath math="y \in V_y,\ x \notin V_y" /> をみたす開集合 <InlineMath math="V_y" /> がある（Definition 6.1-2）。このとき <InlineMath math="X \setminus \{x\} = \bigcup_{y \neq x} V_y" /> であるから、<InlineMath math="X \setminus \{x\}" /> は開集合であり、<InlineMath math="\{x\}" /> は閉集合である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての1点集合が閉集合であるとする。相異なる <InlineMath math="x, y" /> に対し、<InlineMath math="U = X \setminus \{y\}" /> は開集合で <InlineMath math="x \in U,\ y \notin U" /> をみたし、<InlineMath math="V = X \setminus \{x\}" /> は開集合で <InlineMath math="y \in V,\ x \notin V" /> をみたす。よって <InlineMath math="X" /> は <InlineMath math="T_1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -87,31 +74,31 @@ export default function Exercises2_5_Chapter6() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p><b>ティーツェの拡張定理（Tietze Extension Theorem）</b>の主張を述べよ。また、これがウリゾーンの補題の一般化（または応用）とみなされる理由を簡潔に記せ。</p>
+                    <p>ハウスドルフ空間 <InlineMath math="X" /> において、収束する点列の極限はただ一つであることを証明せよ。（Theorem 6.2-1）</p>
                     <ExerciseSolution>
-                        <p>主張：Theorem 6.4-2 より。正規空間 <InlineMath math="X" /> の閉部分集合 <InlineMath math="F" /> 上で定義された連続な有界関数 <InlineMath math="f: F \to \mathbb{R}" /> は、必ず <InlineMath math="X" /> 全体で定義された連続関数 <InlineMath math="f': X \to \mathbb{R}" /> に拡張できる。</p>
-                        <p>理由：ウリゾーンの補題は「二つの閉集合を分離する 0 と 1 の値」のみを保証するものであるが、ティーツェの定理はそれを任意の実数値連続関数に対して適用可能にしたものであり、情報の量を関数値そのものまで広げているからである。実際に、ウリゾーンの補題はこの定理の特別な場合といえる。</p>
+                        <p>点列 <InlineMath math="x_n" /> が <InlineMath math="x" /> と <InlineMath math="y" /> の両方に収束し、<InlineMath math="x \neq y" /> であると仮定する。<InlineMath math="X" /> はハウスドルフなので、<InlineMath math="x \in U,\ y \in V" /> かつ <InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> がある（Definition 6.2-1）。</p>
+                        <p className="mt-2"><InlineMath math="x_n \to x" /> より、ある <InlineMath math="N_1" /> が存在して <InlineMath math="n > N_1" /> ならば <InlineMath math="x_n \in U" /> である。同様に、<InlineMath math="x_n \to y" /> より、ある <InlineMath math="N_2" /> が存在して <InlineMath math="n > N_2" /> ならば <InlineMath math="x_n \in V" /> である。<InlineMath math="n > \max\{N_1, N_2\}" /> をとると、<InlineMath math="x_n \in U \cap V = \emptyset" /> となり矛盾する。したがって <InlineMath math="x = y" /> であり、極限は一意である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>ハウスドルフ空間 <InlineMath math="X" /> において、任意の<b>コンパクト部分集合</b> <InlineMath math="K" /> は 閉集合であることを証明せよ。</p>
+                    <p>位相空間 <InlineMath math="X" /> がハウスドルフ空間であることと、対角集合 <InlineMath math="\Delta = \{ (x, x) \mid x \in X \}" /> が積空間 <InlineMath math="X \times X" /> の閉集合であることは同値であることを証明せよ。（Proposition 6.2-2）</p>
                     <ExerciseSolution>
-                        <p>Proposition 6.2-1 より。補集合 <InlineMath math="X \setminus K" /> が開集合であることを示す。任意の <InlineMath math="y \notin K" /> をとる。</p>
-                        <p>1) 各 <InlineMath math="x \in K" /> に対し、ハウスドルフ性より交わらない開集合 <InlineMath math="x \in U_x, y \in V_x" /> が存在する。</p>
-                        <p>2) 族 <InlineMath math="\{U_x\}_{x \in K}" /> は <InlineMath math="K" /> の開被覆となる。コンパクト性より有限個の開集合で覆える：<InlineMath math="K \subset U_{x_1} \cup \dots \cup U_{x_n}" />。</p>
-                        <p>3) 対応する有限個の近傍の共通部分 <InlineMath math="V = V_{x_1} \cap \dots \cap V_{x_n}" /> は、<InlineMath math="y" /> の開近傍であり、全ての <InlineMath math="U_{x_i}" /> と交わらないため、<InlineMath math="K" /> とも交わらない。よって <InlineMath math="V \subset X \setminus K" /> となり、補集合は開集合である。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="(x, y) \notin \Delta" /> とすると <InlineMath math="x \neq y" /> である。ハウスドルフ性より、<InlineMath math="x \in U,\ y \in V" /> かつ <InlineMath math="U \cap V = \emptyset" /> をみたす開集合 <InlineMath math="U, V" /> がある。<InlineMath math="U \times V" /> は <InlineMath math="(x, y)" /> を含む <InlineMath math="X \times X" /> の開集合であり（Proposition 5.2-1）、<InlineMath math="(a, a) \in U \times V" /> とすると <InlineMath math="a \in U \cap V = \emptyset" /> となり矛盾するので、<InlineMath math="(U \times V) \cap \Delta = \emptyset" /> である。よって <InlineMath math="X \times X \setminus \Delta" /> の各点は開近傍をもち、補集合は開集合であるから、<InlineMath math="\Delta" /> は閉集合である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) <InlineMath math="\Delta" /> が閉集合であるとし、<InlineMath math="x \neq y" /> をとる。<InlineMath math="(x, y) \in X \times X \setminus \Delta" /> は開集合であるから、積位相の開基 <InlineMath math="U \times V" />（Proposition 5.2-1）で <InlineMath math="(x, y) \in U \times V \subset X \times X \setminus \Delta" /> をみたすものがある。このとき <InlineMath math="x \in U,\ y \in V" /> であり、<InlineMath math="a \in U \cap V" /> があれば <InlineMath math="(a, a) \in (U \times V) \cap \Delta" /> となり矛盾するので、<InlineMath math="U \cap V = \emptyset" /> である。よって <InlineMath math="X" /> はハウスドルフである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>位相空間 <InlineMath math="X" /> がハウスドルフ空間であるための必要十分条件は、直積空間 <InlineMath math="X \times X" /> における対角集合</p>
-                    <BlockMath math="\Delta = \{(x, x) \mid x \in X\}" />
-                    <p>が閉集合であることであることを証明せよ。</p>
+                    <p>距離空間 <InlineMath math="(X, d)" /> は正規空間であることを証明せよ。ただし、<InlineMath math="X" /> の位相は距離から定まる位相とし、閉集合 <InlineMath math="F \neq \emptyset" /> に対して <InlineMath math="d(x, F) = \inf_{a \in F} d(x, a)" /> と定める。（Definition 6.4-1）</p>
                     <ExerciseSolution>
-                        <p>1) (<InlineMath math="\implies" />) <InlineMath math="X" /> をハウスドルフ空間とする。任意の <InlineMath math="(x, y) \notin \Delta" /> すなわち <InlineMath math="x \neq y" /> をとる。ハウスドルフ性より、交わらない開近傍 <InlineMath math="x \in U, y \in V" />（<InlineMath math="U \cap V = \emptyset" />）が存在する。このとき、直積空間の定義より <InlineMath math="U \times V" /> は <InlineMath math="(x, y)" /> の開近傍であり、<InlineMath math="U \cap V = \emptyset" /> より <InlineMath math="(U \times V) \cap \Delta = \emptyset" /> である。よって <InlineMath math="\Delta^c" /> は開集合となり、<InlineMath math="\Delta" /> は閉集合である。</p>
-                        <p className="mt-4">2) (<InlineMath math="\impliedby" />) <InlineMath math="\Delta" /> が閉集合であるとする。相異なる任意の <InlineMath math="x, y \in X" /> に対し、<InlineMath math="(x, y) \notin \Delta" /> である。<InlineMath math="\Delta^c" /> は開集合であるから、直積位相の基本開集合の定義より、ある開集合 <InlineMath math="U, V" /> が存在して <InlineMath math="(x, y) \in U \times V \subset \Delta^c" /> となる。<InlineMath math="(U \times V) \cap \Delta = \emptyset" /> であることは、<InlineMath math="U \cap V = \emptyset" /> と同値である。したがって、<InlineMath math="x" /> と <InlineMath math="y" /> を分離する開近傍が存在し、<InlineMath math="X" /> はハウスドルフ空間である。</p>
+                        <p>準備：(a) <InlineMath math="x \mapsto d(x, F)" /> は連続である。実際、<InlineMath math="a \in F" /> に対し <InlineMath math="d(x, a) \leq d(x, y) + d(y, a)" /> であるから、<InlineMath math="d(x, F) \leq d(x, y) + d(y, F)" /> であり、対称性より <InlineMath math="|d(x, F) - d(y, F)| \leq d(x, y)" /> である。(b) <InlineMath math="F" /> が閉集合で <InlineMath math="x \notin F" /> ならば、<InlineMath math="d(x, F) > 0" /> である。実際、<InlineMath math="X \setminus F" /> は開集合であるから、<InlineMath math="B(x; \varepsilon) \subset X \setminus F" /> となる <InlineMath math="\varepsilon > 0" /> があり、すべての <InlineMath math="a \in F" /> に対して <InlineMath math="d(x, a) \geq \varepsilon" /> となる。</p>
+                        <p className="mt-2"><InlineMath math="F_1, F_2" /> を互いに交わらない閉集合とする。どちらかが空集合のときは、<InlineMath math="U = X" />（または <InlineMath math="\emptyset" />）などとして自明に分離できる。以下、<InlineMath math="F_1, F_2" /> を空でないとし、</p>
+                        <p className="mt-2 ml-4"><InlineMath math="U = \{ x \in X \mid d(x, F_1) < d(x, F_2) \}" />、<InlineMath math="V = \{ x \in X \mid d(x, F_2) < d(x, F_1) \}" /></p>
+                        <p>とおく。(a) より <InlineMath math="x \mapsto d(x, F_2) - d(x, F_1)" /> は連続であるから、<InlineMath math="U" /> と <InlineMath math="V" /> は開集合である（Corollary 3.2-1）。また、<InlineMath math="U \cap V = \emptyset" /> は、2 つの定義の不等式が同時には成り立たないことから従う。<InlineMath math="x \in F_1" /> ならば、<InlineMath math="d(x, F_1) = 0" /> であり、<InlineMath math="F_2" /> は閉集合で <InlineMath math="x \notin F_2" /> なので (b) より <InlineMath math="d(x, F_2) > 0" /> となり、<InlineMath math="x \in U" /> である。よって <InlineMath math="F_1 \subset U" />、同様に <InlineMath math="F_2 \subset V" /> である。</p>
+                        <p className="mt-2">以上より、<InlineMath math="X" /> は正規空間である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
