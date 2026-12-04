@@ -1074,18 +1074,18 @@ export const roadmapData: Stage[] = [
                     {
                         id: "1", title: "測度論の基礎", description: "集合族と測度の定義",
                         sections: [
-                            { id: "1.1", title: "集合族と$\\sigma$-加法族", description: "集合代数と$\\sigma$-加法族の定義・生成、ボレル集合族" },
+                            { id: "1.1", title: "集合族と$\\sigma$-加法族", description: "有限加法族と$\\sigma$-加法族の定義・生成、ボレル集合族、$\\pi$-$\\lambda$定理" },
                             { id: "1.2", title: "測度の定義と基本的性質", description: "測度の有限加法性・可算加法性と連続性" },
-                            { id: "1.3", title: "外測度と可測性", description: "外測度の定義とカラテオドリの可測条件" },
-                            { id: "1.4", title: "ルベーグ測度の構成", description: "区間の体積からの拡張とルベーグ測度の完備性" },
-                            { id: "1.5", title: "ボレル集合族とルベーグ可測集合", description: "二つの集合族の違いと包含関係" },
+                            { id: "1.3", title: "外測度と可測性", description: "外測度の定義とカラテオドリの可測条件、ホップの拡張定理" },
+                            { id: "1.4", title: "ルベーグ測度の構成", description: "区間の長さからの拡張とルベーグ測度の正則性・完備性" },
+                            { id: "1.5", title: "ボレル集合族とルベーグ可測集合", description: "非可測集合の存在、カントール関数、二つの集合族の違いと包含関係" },
                             { id: "1.6", title: "測度空間の完備化", description: "零集合から完備測度空間への拡張" }
                         ]
                     },
                     {
                         id: "2", title: "可測関数", description: "可測性の定義と性質",
                         sections: [
-                            { id: "2.1", title: "可測関数の定義と例", description: "可測空間上の関数とその具体例" },
+                            { id: "2.1", title: "可測関数の定義と例", description: "可測空間上の関数・写像と像測度の具体例" },
                             { id: "2.2", title: "可測関数の性質と演算", description: "代数演算や極限操作による可測性の保存" },
                             { id: "2.3", title: "単関数による近似", description: "非負値可測関数を単関数で近似する定理" },
                             { id: "2.4", title: "概収束と測度収束", description: "ほとんど至る所の収束と測度収束、リース＝ワイルの定理" },
@@ -1112,7 +1112,7 @@ export const roadmapData: Stage[] = [
                             { id: "4.3", title: "主要な不等式", description: "ヘルダーの不等式やミンコフスキーの不等式の証明" },
                             { id: "4.4", title: "$L^p$空間の完備性", description: "リース＝フィッシャーの定理とバナッハ空間としての性質" },
                             { id: "4.5", title: "稠密性", description: "連続関数などの$L^p$空間における稠密性" },
-                            { id: "4.6", title: "ヒルベルト空間としての$L^2$", description: "内積構造をもつ2乗可積分関数の空間の特別な位置づけ" }
+                            { id: "4.6", title: "ヒルベルト空間としての$L^2$", description: "内積構造をもつ2乗可積分関数の空間の特別な位置づけと射影定理" }
                         ]
                     },
                     {
@@ -1130,13 +1130,13 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "6.1", title: "有界変動関数", description: "関数の全変動の概念と有界変動関数の分解定理" },
                             { id: "6.2", title: "絶対連続関数", description: "微分積分学の基本定理（ルベーグ版）の前提となる絶対連続性の定義" },
-                            { id: "6.3", title: "ルベーグの微分定理", description: "ルベーグ点の存在と積分の微分が元の関数と一致すること" },
+                            { id: "6.3", title: "ルベーグの微分定理", description: "ヴィタリの被覆補題と極大関数、ルベーグ点の存在、単調関数の微分可能性" },
                             { id: "6.4", title: "微分積分学の基本定理（ルベーグ版）", description: "絶対連続関数がその導関数の不定積分として復元されること" },
                             { id: "6.5", title: "カントール関数", description: "特異関数である「悪魔の階段」の性質と反例としての役割" }
                         ]
                     },
                     {
-                        id: "7", title: "測度の分解と表現定理", description: "ラドン＝ニコディム、リースの表現定理",
+                        id: "7", title: "測度の分解と表現定理", description: "ハーン・ジョルダン分解、ラドン＝ニコディムの定理、リースの表現定理",
                         sections: [
                             { id: "7.1", title: "符号付き測度", description: "符号付き測度の定義と、空間を正集合と負集合に分けるハーン分解定理" },
                             { id: "7.2", title: "ジョルダン分解", description: "符号付き測度の正変動・負変動への分解と全変動" },

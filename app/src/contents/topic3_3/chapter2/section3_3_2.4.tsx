@@ -5,124 +5,149 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ConvergenceConcepts() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                測度論では、関数が「すべての点で収束する（各点収束）」という条件は、しばしば強すぎます。
-                積分の値に影響を与えない「測度 0 の集合（零集合）」の上での不規則な挙動を許容する<b>概収束</b>や、集合全体の測度の減少を捉える<b>測度収束</b>といった概念が重要になります。
+            <p className="leading-relaxed">
+                測度論では、関数列の収束にいくつかの種類があります。零集合を無視する「概収束」と、ずれの大きい点の集合の測度が小さくなる「測度収束」です。この節では2つの収束を定義し、その関係を調べます。以下、<InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間とし、<InlineMath math="f_n, f" /> は実数値可測関数とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">概収束 (a.e. 収束)</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">概収束</h2>
 
-            <p>
-                「ほとんど至る所（almost everywhere, a.e.）」という言葉は、測度論において最も頻出する表現の1つです。
+            <p className="leading-relaxed">
+                積分は零集合上の値に影響されないので、収束も零集合を除いて考えれば十分です。
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-1 (概収束)">
-                <p>
-                    可測関数列 <InlineMath math="\{f_n\}" /> が関数 <InlineMath math="f" /> に<b>ほとんど至る所収束する</b> (converge almost everywhere) とは、
-                    <BlockMath math="\mu(\{x \in X \mid f_n(x) \not\to f(x)\}) = 0" />
-                    が成り立つことをいう。これを <InlineMath math="f_n \to f \text{ a.e.}" /> と書く。
-                </p>
+                <p>零集合 <InlineMath math="N" /> があって、すべての <InlineMath math="x \notin N" /> について <InlineMath math="f_n(x) \to f(x)" /> となるとき、<InlineMath math="f_n" /> は <InlineMath math="f" /> に<b>概収束（ほとんど至るところ収束、a.e. 収束、almost everywhere convergence）</b>するといい、<InlineMath math="f_n \to f" /> a.e. と書く。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.4-1 (冪関数の概収束)">
-                <p>
-                    区間 <InlineMath math="[0, 1]" /> 上のルベーグ測度において、関数列 <InlineMath math="f_n(x) = x^n" /> を考える。
-                </p>
-                <ul className="list-disc list-inside mt-4">
-                    <li><InlineMath math="x \in [0, 1)" /> のとき、<InlineMath math="f_n(x) \to 0" /> である。</li>
-                    <li><InlineMath math="x = 1" /> のとき、<InlineMath math="f_n(1) = 1 \to 1" /> である。</li>
-                </ul>
-                <p className="mt-4">
-                    収束先が 0 でない点は <InlineMath math="\{1\}" /> という 1 点のみであり、そのルベーグ測度は 0 です。したがって、<InlineMath math="f_n" /> は定数関数 <InlineMath math="f(x) = 0" /> に<b>概収束します</b>。
-                </p>
+            <ContentBox type="example" title="Example 2.4-1 (べき関数の概収束)">
+                <p><InlineMath math="([0, 1], \mathcal{L}, \lambda)" /> 上で <InlineMath math="f_n(x) = x^n" /> とする。<InlineMath math="0 \le x < 1" /> では <InlineMath math="x^n \to 0" /> であり、収束先が <InlineMath math="0" /> でない点は <InlineMath math="x = 1" /> だけである。<InlineMath math="N = \{1\}" /> は <InlineMath math="\lambda(N) = 0" /> を満たすので、<InlineMath math="f_n \to 0" /> a.e. である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="a.e. の直感的な意味">
-                <p>
-                    これは「収束しない点の集合がゴミ（測度 0）のように小さい」ことを意味します。
-                    例えば、有理数全体の上で発散していても、実数全体のルベーグ測度では 0 なので、無理数全体の上で収束していているなら、その関数は a.e. で収束しているとみなせます。
-                </p>
+            <p className="leading-relaxed">
+                概収束の極限は、零集合上の値を除いてしか決まりません。逆に言えば、その違いを除けば一意に決まります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.4-1 (概収束の極限の一意性)">
+                <p><InlineMath math="f_n \to f" /> a.e. かつ <InlineMath math="f_n \to g" /> a.e. ならば、<InlineMath math="f = g" /> a.e. である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>零集合 <InlineMath math="N_1, N_2" /> で、<InlineMath math="x \notin N_1" /> ならば <InlineMath math="f_n(x) \to f(x)" />、<InlineMath math="x \notin N_2" /> ならば <InlineMath math="f_n(x) \to g(x)" /> となるものをとる。<InlineMath math="x \notin N_1 \cup N_2" /> ならば、数列の極限の一意性より <InlineMath math="f(x) = g(x)" /> である。<InlineMath math="\mu(N_1 \cup N_2) \le \mu(N_1) + \mu(N_2) = 0" /> なので、<InlineMath math="f = g" /> a.e. である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 2.4-1 の極限を、別の関数として見ることもできます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-2 (極限の取り替え)">
+                <p>Example 2.4-1 の <InlineMath math="f_n(x) = x^n" /> は、すべての点で <InlineMath math="\mathbf{1}_{\{1\}}" /> に収束するので、<InlineMath math="f_n \to \mathbf{1}_{\{1\}}" /> a.e. でもある。Proposition 2.4-1 のとおり、2つの極限 <InlineMath math="0" /> と <InlineMath math="\mathbf{1}_{\{1\}}" /> は <InlineMath math="\{1\}" /> の外で一致し、a.e. で等しい。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">測度収束</h2>
 
-            <p>
-                概収束が「各点での挙動」に注目するのに対し、「収束しない部分のサイズ（測度）」に注目するのが測度収束です。
+            <p className="leading-relaxed">
+                各点での収束を問わず、「<InlineMath math="f_n" /> と <InlineMath math="f" /> が大きく離れる点の集合が小さくなる」ことだけを要求する収束もあります。
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-2 (測度収束)">
-                <p>
-                    可測関数列 <InlineMath math="\{f_n\}" /> が関数 <InlineMath math="f" /> に<b>測度収束する</b> (converge in measure) とは、任意の <InlineMath math="\varepsilon > 0" /> に対して、
-                    <BlockMath math="\lim_{n\to\infty} \mu(\{x \in X \mid |f_n(x) - f(x)| > \varepsilon\}) = 0" />
-                    が成り立つことをいう。これを <InlineMath math="f_n \xrightarrow{\mu} f" /> と書く。
-                </p>
+                <p>任意の <InlineMath math="\varepsilon > 0" /> について</p>
+                <BlockMath math="\lim_{n \to \infty} \mu(\{|f_n - f| \ge \varepsilon\}) = 0" />
+                <p>となるとき、<InlineMath math="f_n" /> は <InlineMath math="f" /> に<b>測度収束（convergence in measure）</b>するという。確率空間では<b>確率収束（convergence in probability）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.4-2 (測度収束のイメージ)">
-                <p>
-                    関数列 <InlineMath math="f_n(x) = \frac{1}{n}" /> （定数関数）を考える。
-                    任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="n > 1/\varepsilon" /> であれば常に <InlineMath math="|f_n(x) - 0| < \varepsilon" /> となる。
-                </p>
-                <p className="mt-4">
-                    したがって、集合 <InlineMath math="\{x \mid |f_n(x) - 0| \geq \varepsilon\}" /> は <InlineMath math="n" /> が十分大きければ空集合となり、その測度は 0 に収束します。これは一様収束（より強く各点収束）から測度収束が導かれる簡単な例です。
-                </p>
+            <ContentBox type="example" title="Example 2.4-3 (測度収束の計算)">
+                <p><InlineMath math="([0, 1], \mathcal{L}, \lambda)" /> 上で <InlineMath math="f_n = n \mathbf{1}_{[0, 1/n]}" /> とする。<InlineMath math="\varepsilon > 0" /> を固定すると、<InlineMath math="n \ge \varepsilon" /> のとき <InlineMath math="\{|f_n| \ge \varepsilon\} = [0, 1/n]" /> なので</p>
+                <BlockMath math="\lambda(\{|f_n - 0| \ge \varepsilon\}) = \frac{1}{n} \to 0" />
+                <p>である。よって <InlineMath math="f_n" /> は <InlineMath math="0" /> に測度収束する。<InlineMath math="f_n" /> の最大値 <InlineMath math="n" /> は発散するが、大きな値をとる集合が小さくなるので、測度収束の意味では <InlineMath math="0" /> に近づく。</p>
             </ContentBox>
 
-            <p>
-                これらの収束概念には、測度空間が有限である場合に特別な関係があります。
+            <p className="leading-relaxed">
+                有限測度空間では、概収束から測度収束が従います。証明には測度の連続性を使います。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.4-1 (概収束と測度収束の関係)">
-                <p>
-                    測度空間が有限測度空間（<InlineMath math="\mu(X) < \infty" />）であるとき、概収束から測度収束が導かれる。
-                </p>
-                <BlockMath math="f_n \to f \text{ a.e.} \implies f_n \xrightarrow{\mu} f" />
+            <ContentBox type="theorem" title="Theorem 2.4-1 (有限測度空間での関係)">
+                <p><InlineMath math="\mu(X) < \infty" /> とする。<InlineMath math="f_n \to f" /> a.e. ならば、<InlineMath math="f_n" /> は <InlineMath math="f" /> に測度収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    任意の <InlineMath math="\varepsilon > 0" /> に対して、集合 <InlineMath math="E_n = \{x \in X \mid |f_n(x) - f(x)| > \varepsilon\}" /> とおく。
-                    さらに <InlineMath math="A_k = \bigcup_{n=k}^\infty E_n" /> とおくと、<InlineMath math="A_1 \supset A_2 \supset \cdots" /> という単調減少な集合列が得られる。
-                </p>
-                <p className="mt-4">
-                    <InlineMath math="f_n \to f \text{ a.e.}" /> より、共通部分 <InlineMath math="\bigcap_{k=1}^\infty A_k" /> の点は a.e. で収束しない点のみであるため、<InlineMath math="\mu(\bigcap A_k) = 0" /> である。
-                    ここで測度の連続性（測度空間が有限であることを利用）より、
-                    <BlockMath math="\lim_{k\to\infty} \mu(A_k) = \mu\left(\bigcap_{k=1}^\infty A_k\right) = 0" />
-                    が成り立つ。<InlineMath math="E_k \subset A_k" /> であるため、<InlineMath math="\mu(E_k) \leq \mu(A_k) \to 0" /> となり、測度収束が示された。
-                </p>
+                <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。<InlineMath math="\varepsilon > 0" /> を固定し、</p>
+                <BlockMath math="E_n = \bigcup_{k \ge n} \{|f_k - f| \ge \varepsilon\}" />
+                <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="E_1 \supset E_2 \supset \cdots" /> である。<InlineMath math="x \in \bigcap_n E_n" /> ならば、無限個の <InlineMath math="k" /> について <InlineMath math="|f_k(x) - f(x)| \ge \varepsilon" /> なので、<InlineMath math="f_k(x) \to f(x)" /> とならず、<InlineMath math="x \in N" /> である。<InlineMath math="\mu(E_1) \le \mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より</p>
+                <BlockMath math="\lim_{n \to \infty} \mu(E_n) = \mu\Bigl(\bigcap_n E_n\Bigr) \le \mu(N) = 0" />
+                <p>である。<InlineMath math="\{|f_n - f| \ge \varepsilon\} \subset E_n" /> なので、<InlineMath math="\mu(\{|f_n - f| \ge \varepsilon\}) \to 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                しかし、この逆や、無限測度空間（例：実数直線全体）では一般に成り立ちません。
+            <p className="leading-relaxed">
+                有限測度の仮定は外せません。関数の「山」が無限遠へ逃げていく例があります。
             </p>
 
-            <ContentBox type="example" title="Example 2.4-3 (移動する突起：測度収束するが各点収束しない例)">
-                <p>
-                    区間 <InlineMath math="[0, 1]" /> における以下の関数列を考える。
-                </p>
-                <BlockMath math="f_1 = \mathbf{1}_{[0, 1]}, \quad f_2 = \mathbf{1}_{[0, 1/2]}, \quad f_3 = \mathbf{1}_{[1/2, 1]}, \quad f_4 = \mathbf{1}_{[0, 1/4]}, \quad \ldots" />
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>各 <InlineMath math="f_n" /> の測度（台の長さ）は順次小さくなるため、<InlineMath math="f_n \xrightarrow{\lambda} 0" /> である。</li>
-                    <li>しかし、どの点 <InlineMath math="x" /> を取っても「高さ 1 の突起」が無限に回ってきて通過するため、<InlineMath math="f_n(x) \not\to 0" /> である。</li>
-                </ul>
-                <p className="mt-4">
-                    この例は、全体の測度が 0 に収束していても、各点レベルでは激しく変動し続け得ることを示しています。
-                </p>
+            <ContentBox type="example" title="Example 2.4-4 (有限性が必要な例)">
+                <p><InlineMath math="(\mathbb{R}, \mathcal{L}, \lambda)" /> 上で <InlineMath math="f_n = \mathbf{1}_{[n, n + 1]}" /> とする。各 <InlineMath math="x" /> について、<InlineMath math="n > x" /> ならば <InlineMath math="f_n(x) = 0" /> なので、<InlineMath math="f_n \to 0" /> は各点で成り立つ。しかし</p>
+                <BlockMath math="\lambda(\{|f_n| \ge 1/2\}) = \lambda([n, n + 1]) = 1" />
+                <p>はすべての <InlineMath math="n" /> で <InlineMath math="1" /> なので、<InlineMath math="f_n" /> は <InlineMath math="0" /> に測度収束しない。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">リース＝ワイルの定理</h2>
+
+            <p className="leading-relaxed">
+                逆に、測度収束から概収束は従いません（Example 2.4-5）。しかし、部分列をとれば概収束します。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 2.4-2 (リース＝ワイルの定理)">
+                <p><InlineMath math="f_n" /> が <InlineMath math="f" /> に測度収束するならば、部分列 <InlineMath math="f_{n_k}" /> で <InlineMath math="f_{n_k} \to f" /> a.e. となるものが存在する。この定理は<b>リースの定理</b>とも呼ばれる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>測度収束の定義を <InlineMath math="\varepsilon = 2^{-k}" /> に適用すると、各 <InlineMath math="k" /> について <InlineMath math="\mu(\{|f_n - f| \ge 2^{-k}\}) < 2^{-k}" /> が十分大きい <InlineMath math="n" /> で成り立つ。そこで <InlineMath math="n_1 < n_2 < \cdots" /> を、</p>
+                <BlockMath math="A_k = \{|f_{n_k} - f| \ge 2^{-k}\}, \qquad \mu(A_k) < 2^{-k}" />
+                <p>となるように選ぶ。<InlineMath math="B_m = \bigcup_{k \ge m} A_k" />、<InlineMath math="N = \bigcap_m B_m" /> とおくと、劣加法性より</p>
+                <BlockMath math="\mu(N) \le \mu(B_m) \le \sum_{k \ge m} 2^{-k} = 2^{-m + 1}" />
+                <p>がすべての <InlineMath math="m" /> で成り立つので、<InlineMath math="\mu(N) = 0" /> である。</p>
+                <p><InlineMath math="x \notin N" /> ならば、ある <InlineMath math="m" /> で <InlineMath math="x \notin B_m" />、すなわち <InlineMath math="k \ge m" /> のすべてで <InlineMath math="x \notin A_k" /> である。よって <InlineMath math="k \ge m" /> ならば <InlineMath math="|f_{n_k}(x) - f(x)| < 2^{-k}" /> であり、<InlineMath math="f_{n_k}(x) \to f(x)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                部分列が必要になる典型例が、区間を往復しながら細くなっていく「移動する突起」です。
+            </p>
+
+            <ContentBox type="example" title="Example 2.4-5 (移動する突起（タイプライター列）)">
+                <p><InlineMath math="([0, 1], \mathcal{L}, \lambda)" /> 上で、<InlineMath math="m = 0, 1, 2, \dots" /> と <InlineMath math="j = 0, 1, \dots, 2^m - 1" /> について</p>
+                <BlockMath math="g_{m,j} = \mathbf{1}_{[j 2^{-m},\ (j + 1)2^{-m}]}" />
+                <p>とおき、<InlineMath math="f_{2^m + j} = g_{m,j}" /> と順に並べる（<InlineMath math="f_1 = \mathbf{1}_{[0, 1]}" />、<InlineMath math="f_2 = \mathbf{1}_{[0, 1/2]}" />、<InlineMath math="f_3 = \mathbf{1}_{[1/2, 1]}" />、<InlineMath math="f_4 = \mathbf{1}_{[0, 1/4]}, \dots" />）。</p>
+                <p>(1) <InlineMath math="n = 2^m + j" /> のとき、<InlineMath math="0 < \varepsilon \le 1" /> について <InlineMath math="\lambda(\{|f_n| \ge \varepsilon\}) = 2^{-m}" /> であり、<InlineMath math="n \to \infty" /> で <InlineMath math="m \to \infty" /> なので、<InlineMath math="f_n" /> は <InlineMath math="0" /> に測度収束する。</p>
+                <p>(2) 各 <InlineMath math="x \in [0, 1]" /> と各 <InlineMath math="m" /> について、<InlineMath math="x" /> を含む区間 <InlineMath math="[j2^{-m}, (j + 1)2^{-m}]" /> があるので、<InlineMath math="f_n(x) = 1" /> となる <InlineMath math="n" /> は無限個ある。また <InlineMath math="m \ge 2" /> では <InlineMath math="x" /> を含まない区間もあるので、<InlineMath math="f_n(x) = 0" /> となる <InlineMath math="n" /> も無限個ある。よって <InlineMath math="f_n(x)" /> はどの点でも収束しない。</p>
+                <p>(3) 部分列 <InlineMath math="f_{2^m} = \mathbf{1}_{[0, 2^{-m}]}" /> は、<InlineMath math="x > 0" /> ならば <InlineMath math="2^{-m} < x" /> となる <InlineMath math="m" /> 以降で <InlineMath math="0" /> なので、<InlineMath math="x \neq 0" /> で <InlineMath math="0" /> に収束する。<InlineMath math="\lambda(\{0\}) = 0" /> なので、この部分列は <InlineMath math="0" /> に概収束する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの結果を整理すると、収束概念どうしの関係が見えてきます。
+            </p>
+
+            <ContentBox type="remark" title="収束概念の相互関係">
+                <p>一様収束は各点収束を、各点収束は概収束を導きます。有限測度空間では、概収束は測度収束を導きます（Theorem 2.4-1）。測度収束からは、部分列の概収束が従います（Theorem 2.4-2）。第4章で導入する <InlineMath math="L^p" /> 収束は、チェビシェフの不等式により測度収束を導きます。逆向きの矢印は一般には成り立たず、Example 2.4-4（有限性の欠如）や Example 2.4-5（測度収束だが概収束しない）がその反例です。さらに §2.5 のエゴロフの定理は、有限測度空間で概収束を「ほとんど一様収束」に格上げします。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>概収束</b>は測度 0 の例外を認める各点収束である。</li>
-                    <li><b>測度収束</b>は、誤差が一定以上の集合のサイズが 0 に消えていく収束である。</li>
-                    <li><b>有限測度空間</b>では、概収束から測度収束が導かれる。</li>
-                    <li>「移動する突起」の例のように、測度収束しても各点では収束しない場合がある。</li>
+                    <li>零集合を除いて各点収束することを概収束という。極限は a.e. の意味で一意に決まる。</li>
+                    <li>任意の <InlineMath math="\varepsilon > 0" /> で <InlineMath math="\mu(\{|f_n - f| \ge \varepsilon\}) \to 0" /> となることを測度収束という。</li>
+                    <li>有限測度空間では、概収束は測度収束を導く。無限測度では成り立たない。</li>
+                    <li>測度収束する列は、概収束する部分列をもつ（リース＝ワイルの定理）。列全体は概収束するとは限らない（タイプライター列）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -5,142 +5,121 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MeasurableFunctionBasics() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                測度論の次のステップは、定義した測度を用いて「積分」を定義することです。
-                リーマン積分では関数の不連続性が積分の可否を左右しましたが、ルベーグ積分では「逆像が可測集合になるか」という<b>可測性</b>が本質的な役割を果たします。
-                本節では、積分計算の土台となる可測関数の定義とその性質を学びます。
+            <p className="leading-relaxed">
+                第1章では、集合に「大きさ」を与える測度を作りました。積分を定義するには、次に「どんな関数なら積分できるか」を決める必要があります。ルベーグ積分では、関数の値域を細かく分け、「関数の値が一定の範囲にある点の集合」の測度を測ります。そのためには、そうした集合が可測でなければなりません。この条件を満たす関数が可測関数です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">可測関数の定義</h2>
 
-            <p>
-                直感的には、可測関数とは「関数の値を観測したとき、その結果（水準集合）が可測集合として測れる」ような関数のことです。
+            <p className="leading-relaxed">
+                関数 <InlineMath math="f" /> が値 <InlineMath math="a" /> より大きくなる点の集合を <InlineMath math="\{f > a\} = \{x \in X \mid f(x) > a\}" /> と略記します。<InlineMath math="\{f \ge a\}" />、<InlineMath math="\{f = a\}" /> なども同様です。
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-1 (可測関数)">
-                <p>
-                    可測空間 <InlineMath math="(X, \mathcal{A})" /> から実数直線のボレル可測空間 <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> への関数 <InlineMath math="f : X \to \mathbb{R}" /> が<b>可測である</b> (measurable) とは、任意の <InlineMath math="a \in \mathbb{R}" /> に対して、
-                    <BlockMath math="\{x \in X \mid f(x) > a\} \in \mathcal{A}" />
-                    が成り立つことをいう。
-                </p>
+                <p><InlineMath math="(X, \mathcal{A})" /> を可測空間とする。関数 <InlineMath math="f: X \to \mathbb{R}" /> が、すべての <InlineMath math="a \in \mathbb{R}" /> について</p>
+                <BlockMath math="\{f > a\} \in \mathcal{A}" />
+                <p>を満たすとき、<InlineMath math="f" /> を <InlineMath math="\mathcal{A}" />-<b>可測関数（measurable function）</b>、あるいは単に可測関数という。</p>
+                <p><InlineMath math="X = \mathbb{R}" /> のとき、<InlineMath math="\mathcal{A} = \mathcal{L}" /> に関して可測な関数を<b>ルベーグ可測関数</b>、<InlineMath math="\mathcal{A} = \mathcal{B}(\mathbb{R})" /> に関して可測な関数を<b>ボレル可測関数</b>という。<InlineMath math="\mathcal{B}(\mathbb{R}) \subset \mathcal{L}" /> なので、ボレル可測関数はルベーグ可測関数である。<InlineMath math="E \in \mathcal{L}" /> 上の関数についても、<InlineMath math="\{x \in E \mid f(x) > a\} \in \mathcal{L}" /> によって同様に定める。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.1-1 (階段関数の可測性)">
-                <p>
-                    <InlineMath math="X = \mathbb{R}" /> において、集合 <InlineMath math="A = [0, 1]" /> の特性関数 <InlineMath math="f = \mathbf{1}_A" /> を考える。
-                </p>
-                <BlockMath math="f(x) = \begin{cases} 1 & (x \in [0, 1]) \\ 0 & (x \notin [0, 1]) \end{cases}" />
-                <p className="mt-4">
-                    このとき、<InlineMath math="\{f > a\}" /> は以下のようになる：
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="a \geq 1" /> のとき、<InlineMath math="\emptyset" /> （可測）</li>
-                    <li><InlineMath math="0 \leq a < 1" /> のとき、<InlineMath math="[0, 1]" /> （可測）</li>
-                    <li><InlineMath math="a < 0" /> のとき、<InlineMath math="\mathbb{R}" /> （可測）</li>
-                </ul>
-                <p className="mt-4">
-                    すべてのケースで逆像がボレル集合（可測集合）となるため、<InlineMath math="f" /> は可測関数です。
-                </p>
+            <ContentBox type="example" title="Example 2.1-1 (特性関数の可測性)">
+                <p>集合 <InlineMath math="A \subset X" /> に対して、<InlineMath math="x \in A" /> のとき <InlineMath math="1" />、<InlineMath math="x \notin A" /> のとき <InlineMath math="0" /> をとる関数を <InlineMath math="A" /> の<b>特性関数（指示関数、characteristic function、indicator function）</b>といい、<InlineMath math="\mathbf{1}_A" /> または <InlineMath math="\chi_A" /> と書く。</p>
+                <BlockMath math="\{\mathbf{1}_A > a\} = \begin{cases} X & (a < 0) \\ A & (0 \le a < 1) \\ \emptyset & (a \ge 1) \end{cases}" />
+                <p>であるから、<InlineMath math="\mathbf{1}_A" /> が可測であることと <InlineMath math="A \in \mathcal{A}" /> であることは同値である。たとえば <InlineMath math="\mathbf{1}_{\mathbb{Q}}" /> はボレル可測であり、ヴィタリ集合 <InlineMath math="V" />（Theorem 1.5-1）の特性関数 <InlineMath math="\mathbf{1}_V" /> はルベーグ可測でない。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="定義の同値性">
-                <p>
-                    上記の定義では「<InlineMath math="> a" />」という半無限区間を用いましたが、これを「<InlineMath math="\geq a" />」「<InlineMath math="< a" />」「<InlineMath math="\leq a" />」に置き換えても、あるいは任意のボレル集合 <InlineMath math="B \in \mathcal{B}(\mathbb{R})" /> の逆像 <InlineMath math="f^{-1}(B) \in \mathcal{A}" /> が可測であるという条件に置き換えても、すべて同値になります。
-                    これは、<InlineMath math="\sigma" />-加法族が補集合や可算和について閉じている性質から導かれます。
-                </p>
-            </ContentBox>
-
-            <p>
-                可測関数の定義を理解するために、いくつかの重要な例を確認しましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-3 (代表的な可測関数)">
-                <ul className="list-disc list-inside space-y-4">
-                    <li>
-                        <b>連続関数</b>: <InlineMath math="f : \mathbb{R} \to \mathbb{R}" /> が連続ならば、<InlineMath math="\{f > a\}" /> は開集合である。開集合は常にボレル集合であるため、連続関数はボレル可測である。
-                    </li>
-                    <li>
-                        <b>特性関数</b>: 集合 <InlineMath math="A \subset X" /> の特性関数
-                        <BlockMath math="\mathbf{1}_A(x) = \begin{cases} 1 & (x \in A) \\ 0 & (x \notin A) \end{cases}" />
-                        は、<InlineMath math="A \in \mathcal{A}" /> のときに限り可測関数となる。これはルベーグ積分の構成における最も基本的な「部品」となる。
-                    </li>
-                    <li>
-                        <b>単調関数</b>: <InlineMath math="\mathbb{R}" /> 上の単調増加関数（または減少関数）は常に可測である。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <p>
-                可測性の判定において、次の命題は定義の拡張性を保証する重要な結果です。
+            <p className="leading-relaxed">
+                定義では <InlineMath math="\{f > a\}" /> を使いましたが、不等号の種類はどれを選んでも同じ概念になります。さらに、ボレル集合の逆像はすべて可測になります。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (可測性の同値条件)">
-                <p>
-                    関数 <InlineMath math="f : X \to \mathbb{R}" /> に対して、以下はすべて同値である。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li>任意の <InlineMath math="a \in \mathbb{R}" /> に対し <InlineMath math="\{f > a\} \in \mathcal{A}" /></li>
-                    <li>任意の <InlineMath math="a \in \mathbb{R}" /> に対し <InlineMath math="\{f \leq a\} \in \mathcal{A}" /></li>
-                    <li>任意のボレル集合 <InlineMath math="B \in \mathcal{B}(\mathbb{R})" /> に対し <InlineMath math="f^{-1}(B) \in \mathcal{A}" /></li>
-                </ol>
+                <p><InlineMath math="(X, \mathcal{A})" /> を可測空間、<InlineMath math="f: X \to \mathbb{R}" /> とする。次の5条件は同値である。</p>
+                <p>(1) すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f > a\} \in \mathcal{A}" /></p>
+                <p>(2) すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f \ge a\} \in \mathcal{A}" /></p>
+                <p>(3) すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f < a\} \in \mathcal{A}" /></p>
+                <p>(4) すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f \le a\} \in \mathcal{A}" /></p>
+                <p>(5) すべての <InlineMath math="B \in \mathcal{B}(\mathbb{R})" /> について <InlineMath math="f^{-1}(B) \in \mathcal{A}" /></p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) <InlineMath math="\iff" /> (2): <InlineMath math="\{f \leq a\} = \{f > a\}^c" /> である。<InlineMath math="\sigma" />-加法族は補集合について閉じているため、一方が可測なら他方も可測である。
-                </p>
-                <p className="mt-2">
-                    (3) <InlineMath math="\implies" /> (1): <InlineMath math="(a, \infty)" /> はボレル集合（開集合）であるため、その逆像は可測である。
-                </p>
-                <p className="mt-2">
-                    (1) <InlineMath math="\implies" /> (3): 集合族 <InlineMath math="\mathcal{E} = \{ (a, \infty) \mid a \in \mathbb{R} \}" /> はボレル集合族 <InlineMath math="\mathcal{B}(\mathbb{R})" /> を生成する。逆像操作は集合演算と可換（<InlineMath math="f^{-1}(\cup B_n) = \cup f^{-1}(B_n)" /> 等）であるため、生成元の逆像が可測であれば、それらから生成されるすべてのボレル集合の逆像も可測となる。
-                </p>
+                <p>(1) から (2)：<InlineMath math="\{f \ge a\} = \bigcap_{n=1}^\infty \{f > a - 1/n\}" /> であり、<InlineMath math="\sigma" />-加法族は可算個の共通部分で閉じている（Proposition 1.1-1）。</p>
+                <p>(2) から (3)：<InlineMath math="\{f < a\} = \{f \ge a\}^c" /> である。</p>
+                <p>(3) から (4)：<InlineMath math="\{f \le a\} = \bigcap_{n=1}^\infty \{f < a + 1/n\}" /> である。</p>
+                <p>(4) から (1)：<InlineMath math="\{f > a\} = \{f \le a\}^c" /> である。</p>
+                <p>(5) から (1)：<InlineMath math="(a, \infty)" /> はボレル集合である。</p>
+                <p>(1) から (5)：<InlineMath math="\mathcal{S} = \{B \subset \mathbb{R} \mid f^{-1}(B) \in \mathcal{A}\}" /> とおく。逆像は補集合と和集合を保つので</p>
+                <BlockMath math="\begin{aligned} f^{-1}(B^c) &= f^{-1}(B)^c, \\ f^{-1}\Bigl(\bigcup_n B_n\Bigr) &= \bigcup_n f^{-1}(B_n) \end{aligned}" />
+                <p>であり、<InlineMath math="f^{-1}(\mathbb{R}) = X" /> である。よって <InlineMath math="\mathcal{S}" /> は <InlineMath math="\mathbb{R}" /> 上の <InlineMath math="\sigma" />-加法族である。(1) より <InlineMath math="\mathcal{S}" /> は半直線 <InlineMath math="(a, \infty)" /> をすべて含むので、Proposition 1.1-3 (3) より <InlineMath math="\mathcal{B}(\mathbb{R}) \subset \mathcal{S}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                この同値条件を使うと、身近な関数の可測性がすぐにわかります。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-2 (連続関数と単調関数)">
+                <p>(1) <InlineMath math="f: \mathbb{R} \to \mathbb{R}" /> が連続ならば、<InlineMath math="\{f > a\} = f^{-1}((a, \infty))" /> は開集合の逆像なので開集合であり、ボレル集合である。よって連続関数はボレル可測である。</p>
+                <p>(2) <InlineMath math="f" /> が単調増加ならば、<InlineMath math="x \in \{f > a\}" />、<InlineMath math="y > x" /> のとき <InlineMath math="f(y) \ge f(x) > a" /> なので、<InlineMath math="\{f > a\}" /> は「ある点より右」をすべて含む集合、すなわち <InlineMath math="\emptyset" />、<InlineMath math="\mathbb{R}" />、<InlineMath math="(c, \infty)" />、<InlineMath math="[c, \infty)" /> のいずれかである。よって単調増加関数はボレル可測である。たとえば床関数 <InlineMath math="\lfloor x \rfloor" /> は不連続点を無数にもつが、ボレル可測である。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">拡張実数値可測関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">拡張実数値関数と可測写像</h2>
 
-            <p>
-                積分論では、「無限大」の値を許容する方が理論がすっきりとまとまります。
-                例えば、非負関数の積分の値が無限になることを許すように、関数そのものの値も <InlineMath math="\pm\infty" /> を取りうるものとして扱います。
+            <p className="leading-relaxed">
+                関数列の上限や極限は、値が <InlineMath math="\infty" /> になることがあります。また、非負値関数の積分は値 <InlineMath math="\infty" /> も許して定義します。そこで、<InlineMath math="\pm\infty" /> も値にとる関数を扱えるようにしておきます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-2 (拡張実数値可測関数)">
-                <p>
-                    関数 <InlineMath math="f : X \to [-\infty, +\infty]" /> が<b>可測である</b>とは、任意の <InlineMath math="a \in \mathbb{R}" /> に対して <InlineMath math="\{x \in X \mid f(x) > a\} \in \mathcal{A}" /> が成り立つことをいう。
-                    このとき、
-                    <BlockMath math="\begin{aligned} \{f = +\infty\} &= \bigcap_{n=1}^\infty \{f > n\}, \\ \{f = -\infty\} &= \left(\bigcup_{n=1}^\infty \{f > -n\}\right)^c \end{aligned}" />
-                    より、無限大をとる点集合も可測集合となることが保証される。
-                </p>
+                <p><InlineMath math="\overline{\mathbb{R}} = [-\infty, \infty] = \mathbb{R} \cup \{-\infty, \infty\}" /> を<b>拡張実数（補完数直線、extended real line）</b>という。可測空間 <InlineMath math="(X, \mathcal{A})" /> 上の関数 <InlineMath math="f: X \to \overline{\mathbb{R}}" /> が、すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f > a\} \in \mathcal{A}" /> を満たすとき、<InlineMath math="f" /> を<b>拡張実数値可測関数</b>という。このとき Proposition 2.1-1 の (1)〜(4) の同値性は同じ証明で成り立ち、</p>
+                <BlockMath math="\begin{aligned} \{f = \infty\} &= \bigcap_{n=1}^\infty \{f > n\}, \\ \{f = -\infty\} &= \bigcap_{n=1}^\infty \{f < -n\} \end{aligned}" />
+                <p>も可測である。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.1-2 (常に無限大を取る関数)">
-                <p>
-                    すべての点 <InlineMath math="x \in X" /> で <InlineMath math="f(x) = +\infty" /> となる定数関数を考える。
-                </p>
-                <p className="mt-4">
-                    任意の <InlineMath math="a \in \mathbb{R}" /> に対し、<InlineMath math="\{f > a\}" /> は常に全集合 <InlineMath math="X" /> となり、これは可測集合です。したがって、この「至る所無限大」の関数も可測関数の範疇に含まれます。
-                </p>
+            <ContentBox type="example" title="Example 2.1-3 (拡張実数値関数)">
+                <p><InlineMath math="\mathbb{R}" /> 上の関数 <InlineMath math="f" /> を、<InlineMath math="x \neq 0" /> のとき <InlineMath math="f(x) = 1/x" />、<InlineMath math="f(0) = \infty" /> と定める。<InlineMath math="\{f > a\}" /> を計算すると</p>
+                <BlockMath math="\{f > a\} = \begin{cases} [0, 1/a) & (a > 0) \\ [0, \infty) & (a = 0) \\ (-\infty, 1/a) \cup [0, \infty) & (a < 0) \end{cases}" />
+                <p>であり、いずれもボレル集合である。よって <InlineMath math="f" /> は拡張実数値ボレル可測関数であり、<InlineMath math="\{f = \infty\} = \{0\}" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="なぜ無限大を扱うのか？">
-                <p>
-                    実数のみを値域とする関数だけを考えていると、可測関数の列の上限 <InlineMath math="\sup f_n(x)" /> をとったときに、値が無限に発散してしまい、可測関数の範疇（実数への写像）から外れてしまうことがあります。
-                    拡張実数値を認めることで、上限や制限などの極限操作に対して「可測関数の世界」が閉じていることが保証され、議論が非常にスムーズになります。
-                </p>
+            <p className="leading-relaxed">
+                可測関数の考え方は、一般の可測空間の間の写像にも広げられます。可測写像を使うと、ある空間の測度を別の空間へ「運ぶ」ことができます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 2.1-3 (可測写像と像測度)">
+                <p><InlineMath math="(X, \mathcal{A})" />、<InlineMath math="(Y, \mathcal{B})" /> を可測空間とする。写像 <InlineMath math="T: X \to Y" /> が、すべての <InlineMath math="B \in \mathcal{B}" /> について <InlineMath math="T^{-1}(B) \in \mathcal{A}" /> を満たすとき、<InlineMath math="T" /> を<b>可測写像（measurable map）</b>という。Proposition 2.1-1 より、実数値関数 <InlineMath math="f" /> が可測関数であることは、<InlineMath math="f: (X, \mathcal{A}) \to (\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> が可測写像であることと同値である。</p>
+                <p><InlineMath math="\mu" /> を <InlineMath math="(X, \mathcal{A})" /> 上の測度とするとき、</p>
+                <BlockMath math="T_*\mu(B) = \mu(T^{-1}(B)) \quad (B \in \mathcal{B})" />
+                <p>で定まる <InlineMath math="(Y, \mathcal{B})" /> 上の測度 <InlineMath math="T_*\mu = \mu \circ T^{-1}" /> を、<InlineMath math="T" /> による <InlineMath math="\mu" /> の<b>像測度（押し出し、pushforward measure）</b>という。<InlineMath math="T^{-1}" /> は互いに素な集合を互いに素な集合に移し、可算和を保つので、<InlineMath math="T_*\mu" /> は可算加法的であり、<InlineMath math="T_*\mu(\emptyset) = \mu(\emptyset) = 0" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-4 (像測度の計算)">
+                <p>(1) <InlineMath math="T: \mathbb{R} \to \mathbb{R}" />、<InlineMath math="T(x) = 2x" /> は連続なのでボレル可測写像である。<InlineMath math="T^{-1}(B) = \frac{1}{2}B" /> なので、Proposition 1.4-2 より</p>
+                <BlockMath math="T_*\lambda(B) = \lambda\Bigl(\frac{1}{2}B\Bigr) = \frac{1}{2}\lambda(B)" />
+                <p>である。すなわち <InlineMath math="T_*\lambda = \lambda / 2" /> である。区間を2倍に引き伸ばすので、像の側では単位長さあたりの重みが半分になる。</p>
+                <p>(2) <InlineMath math="\mu" /> を <InlineMath math="[0, 1]" /> 上に制限したルベーグ測度とし、<InlineMath math="T(x) = x^2" /> とする。<InlineMath math="0 \le b \le 1" /> について <InlineMath math="T^{-1}([0, b]) = [0, \sqrt{b}]" /> なので</p>
+                <BlockMath math="T_*\mu([0, b]) = \sqrt{b}" />
+                <p>である。たとえば <InlineMath math="T_*\mu([0, 1/4]) = 1/2" /> であり、像測度は <InlineMath math="0" /> の近くに重みが集中する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                可測関数と像測度は、確率論の基本的な概念そのものです。
+            </p>
+
+            <ContentBox type="remark" title="確率変数との関係">
+                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の可測関数 <InlineMath math="X: \Omega \to \mathbb{R}" /> を、確率論では<b>確率変数（random variable）</b>と呼びます。可測性の条件は「<InlineMath math="X \le a" /> となる確率 <InlineMath math="P(X \le a)" />」が意味をもつための条件です。像測度 <InlineMath math="X_*P" /> は <InlineMath math="\mathbb{R}" /> 上の確率測度で、<InlineMath math="X" /> の<b>分布（distribution）</b>と呼ばれます。分布関数 <InlineMath math="F(a) = X_*P((-\infty, a])" /> は Theorem 1.2-2 により分布を一意に決定します（3-7 確率論I）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>可測関数</b>は、任意のボレル集合の逆像が可測集合となる関数である。</li>
-                    <li>連続関数、単調関数、可測集合の<b>特性関数</b>は、代表的な可測関数である。</li>
-                    <li>極限操作を自由に扱うため、<InlineMath math="\pm\infty" /> を値に含む<b>拡張実数値関数</b>を導入する。</li>
+                    <li>すべての <InlineMath math="a" /> について <InlineMath math="\{f > a\}" /> が可測である関数を可測関数という。不等号の向きや等号の有無を変えても同じ概念であり、ボレル集合の逆像はすべて可測になる。</li>
+                    <li>特性関数 <InlineMath math="\mathbf{1}_A" /> の可測性は <InlineMath math="A" /> の可測性と同値である。連続関数と単調関数はボレル可測である。</li>
+                    <li><InlineMath math="\pm\infty" /> を値にとる拡張実数値可測関数も、同じ条件で定義する。</li>
+                    <li>可測写像 <InlineMath math="T" /> は、測度 <InlineMath math="\mu" /> を像測度 <InlineMath math="T_*\mu = \mu \circ T^{-1}" /> に運ぶ。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -6,197 +6,158 @@ export default function Exercises3_3_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        測度空間 <InlineMath math="(X, \mathcal{A}, \mu)" /> 上の単関数 <InlineMath math="s(x) = \sum_{j=1}^k c_j \mathbf{1}_{A_j}(x)" /> （標準形）に対して、その積分 <InlineMath math="\int_X s \, d\mu" /> の定義を記せ。
-                    </p>
+                    <p>測度空間 <InlineMath math="(X, \mathcal{A}, \mu)" /> について、次の定義を述べよ。</p>
+                    <p>(1) 非負値単関数 <InlineMath math="s" /> の積分 <InlineMath math="\int s \, d\mu" /></p>
+                    <p>(2) 非負値可測関数 <InlineMath math="f: X \to [0, \infty]" /> の積分 <InlineMath math="\int f \, d\mu" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-1（単関数の積分）に基づき、以下のように定義される。
-                        </p>
-                        <BlockMath math="\int_X s \, d\mu = \sum_{j=1}^k c_j \mu(A_j)" />
-                        <p className="mt-2 text-sm text-slate-500">
-                            ※ ただし、 <InlineMath math="0 \cdot \infty = 0" /> と約束する。
-                        </p>
+                        <p>(1) <InlineMath math="s" /> の標準形を <InlineMath math="s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />（<InlineMath math="a_i \ge 0" /> は相異なり <InlineMath math="A_i = \{s = a_i\}" />）とするとき、</p>
+                        <BlockMath math="\int s \, d\mu = \sum_{i=1}^m a_i \mu(A_i)" />
+                        <p>と定める。ここで <InlineMath math="0 \cdot \infty = 0" /> と約束する（Definition 3.1-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="0 \le s \le f" /> を満たす単関数 <InlineMath math="s" /> の積分の上限として定める（Definition 3.2-1）。</p>
+                        <BlockMath math="\int f \, d\mu = \sup \Bigl\{\int s \, d\mu \Bigm| 0 \le s \le f\Bigr\}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        可測関数 <InlineMath math="f" /> の<b>正部分</b> <InlineMath math="f^+" /> と<b>負部分</b> <InlineMath math="f^-" /> の定義を述べよ。また、これらを用いて元の関数 <InlineMath math="f" /> と絶対値 <InlineMath math="|f|" /> をどのように表せるか記せ。
-                    </p>
+                    <p>可測関数 <InlineMath math="f" /> がルベーグ可積分であることの定義と、そのときの積分 <InlineMath math="\int f \, d\mu" /> の定義を述べよ。また、条件 <InlineMath math="\int |f| \, d\mu < \infty" /> を課す理由を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.5-1（正部分と負部分）に基づき、以下のように定義される。
-                        </p>
-                        <BlockMath math="f^+(x) = \max\{f(x), 0\}, \quad f^-(x) = \max\{-f(x), 0\}" />
-                        <p>
-                             これらを用いると、元の関数と絶対値は次のように表される。
-                        </p>
-                        <BlockMath math="f = f^+ - f^-, \quad |f| = f^+ + f^-" />
+                        <p><InlineMath math="\int |f| \, d\mu < \infty" /> となるとき <InlineMath math="f" /> を可積分といい、正部分 <InlineMath math="f^+" /> と負部分 <InlineMath math="f^-" /> を用いて</p>
+                        <BlockMath math="\int f \, d\mu = \int f^+ \, d\mu - \int f^- \, d\mu" />
+                        <p>と定める（Definition 3.5-1）。</p>
+                        <p className="mt-4"><InlineMath math="|f| = f^+ + f^-" /> と加法性（Corollary 3.3-1）より、<InlineMath math="\int |f| < \infty" /> ならば <InlineMath math="\int f^+" /> と <InlineMath math="\int f^-" /> がともに有限になり、差に <InlineMath math="\infty - \infty" /> が現れない。この条件により、積分が実数として定まり、線形性（Proposition 3.5-1）が成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        関数 <InlineMath math="f" /> が<b>ルベーグ可積分</b>であることの、 <InlineMath math="L^1" /> 空間の定義に基づいた必要十分条件を述べよ。
-                    </p>
+                    <p>ルベーグ測度 <InlineMath math="\lambda" /> に関する次の単関数の積分を求めよ。</p>
+                    <BlockMath math="s = \mathbf{1}_{[0, 2]} + 2 \cdot \mathbf{1}_{[1, 4]} + 5 \cdot \mathbf{1}_{\mathbb{Q}}" />
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.5-2 および 3.5-3 に基づき、可測関数 <InlineMath math="f" /> が以下を満たすとき、ルベーグ可積分（ <InlineMath math="f \in L^1" /> ）であるという。
-                        </p>
-                        <BlockMath math="\int_X |f| \, d\mu < \infty" />
-                        <p>
-                            これは、正部分と負部分の積分がいずれも有限（ <InlineMath math="\int f^+ < \infty" /> かつ <InlineMath math="\int f^- < \infty" /> ）であることと同値である。
-                        </p>
+                        <p>集合が重なっていても、非負係数の表示から積分を計算してよい（Lemma 3.1-1）。</p>
+                        <BlockMath math="\begin{aligned} \int s \, d\lambda &= 1 \cdot \lambda([0, 2]) + 2 \cdot \lambda([1, 4]) + 5 \cdot \lambda(\mathbb{Q}) \\ &= 2 + 6 + 0 = 8 \end{aligned}" />
+                        <p>である。<InlineMath math="\lambda(\mathbb{Q}) = 0" /> なので、有理数上の値 <InlineMath math="5" /> は積分に寄与しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        実数直線上のルベーグ測度 <InlineMath math="\lambda" /> について、関数 <InlineMath math="f(x) = e^{-x} \mathbf{1}_{[0, \infty)}(x)" /> の積分値を求めよ。
-                    </p>
+                    <p><InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = x^{-1/2}" /> について、ルベーグ積分 <InlineMath math="\int_{(0, 1]} f \, d\lambda" /> を求めよ。また、マルコフの不等式から得られる <InlineMath math="\lambda(\{f \ge 4\})" /> の上界と、実際の値を比べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.2-1（非負値可測関数の積分）に基づき計算する。非負関数のルベーグ積分は、通常の広義リーマン積分と一致するため、
-                        </p>
-                        <BlockMath math="\int_{\mathbb{R}} f \, d\lambda = \int_0^\infty e^{-x} \, dx = \left[ -e^{-x} \right]_0^\infty = 0 - (-1) = 1" />
-                        <p>
-                            したがって、積分値は <b>1</b> である。
-                        </p>
+                        <p><InlineMath math="f_n = f \mathbf{1}_{[1/n, 1]}" /> は非負値可測関数の増大列で、各点で <InlineMath math="f" /> に収束する。<InlineMath math="f" /> は <InlineMath math="[1/n, 1]" /> 上で連続なので、Theorem 3.2-1 より</p>
+                        <BlockMath math="\int f_n \, d\lambda = \int_{1/n}^1 x^{-1/2} \, dx = 2 - \frac{2}{\sqrt{n}}" />
+                        <p>である。単調収束定理（Theorem 3.3-1）より <InlineMath math="\int_{(0, 1]} f \, d\lambda = 2" /> である。</p>
+                        <p className="mt-4">マルコフの不等式（Proposition 3.2-2）より</p>
+                        <BlockMath math="\lambda(\{f \ge 4\}) \le \frac{1}{4} \int f \, d\lambda = \frac{1}{2}" />
+                        <p>である。実際は <InlineMath math="x^{-1/2} \ge 4 \iff x \le 1/16" /> なので <InlineMath math="\lambda(\{f \ge 4\}) = \lambda((0, 1/16]) = 1/16" /> であり、上界 <InlineMath math="1/2" /> よりずっと小さい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        点別極限 <InlineMath math="\lim_{n \to \infty} \int_0^\infty \frac{1}{1 + x^n} \, dx" /> を求める際、<b>優収束定理</b> (Theorem 3.6-1) が適用可能であることを示し、その極限値を求めよ。
-                    </p>
+                    <p>次の等式を、項別積分を用いて示せ。ただし <InlineMath math="\sum_{n=1}^\infty 1/n^2 = \pi^2/6" /> は用いてよい。</p>
+                    <BlockMath math="\int_0^\infty \frac{x}{e^x - 1} \, dx = \frac{\pi^2}{6}" />
                     <ExerciseSolution>
-                        <p>
-                            被積分関数を <InlineMath math="f_n(x) = \frac{1}{1 + x^n}" /> とおく。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li>
-                                <b>点別極限</b>: 
-                                <BlockMath math="f(x) = \lim_{n \to \infty} f_n(x) = \begin{cases} 1 & (0 \le x < 1) \\ 1/2 & (x = 1) \\ 0 & (x > 1) \end{cases}" />
-                            </li>
-                            <li>
-                                <b>優関数</b>: 
-                                <BlockMath math="g(x) = \begin{cases} 1 & (0 \le x \le 1) \\ 1/x^2 & (x > 1) \end{cases}" />
-                                とおくと、 <InlineMath math="n \ge 2" /> で <InlineMath math="|f_n(x)| \le g(x)" /> であり、 <InlineMath math="g \in L^1(0, \infty)" /> である。
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            優収束定理より、極限と積分の順序交換が可能であり、
-                            <BlockMath math="\lim_{n \to \infty} \int_0^\infty f_n \, dx = \int_0^\infty f \, dx = \int_0^1 1 \, dx = 1" />
-                            を得る。
-                        </p>
+                        <p><InlineMath math="x > 0" /> では <InlineMath math="0 < e^{-x} < 1" /> なので、等比級数より</p>
+                        <BlockMath math="\frac{x}{e^x - 1} = \frac{xe^{-x}}{1 - e^{-x}} = \sum_{n=1}^\infty xe^{-nx}" />
+                        <p>であり、各項 <InlineMath math="xe^{-nx}" /> は非負値可測関数である。各項の積分は、単調収束定理により <InlineMath math="[0, R]" /> 上の積分の <InlineMath math="R \to \infty" /> での極限であり、部分積分より</p>
+                        <BlockMath math="\begin{aligned} \int_0^R xe^{-nx} \, dx &= \frac{1}{n^2} - \Bigl(\frac{R}{n} + \frac{1}{n^2}\Bigr)e^{-nR} \\ &\to \frac{1}{n^2} \end{aligned}" />
+                        <p>である。項別積分（Corollary 3.3-2）より</p>
+                        <BlockMath math="\int_0^\infty \frac{x}{e^x - 1} \, dx = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        <b>単調収束定理</b> (Theorem 3.3-1) を用いて、次の等式を示せ：
-                        <BlockMath math="\int_0^1 \sum_{n=1}^\infty x^n \, dx = \sum_{n=1}^\infty \int_0^1 x^n \, dx" />
-                    </p>
+                    <p>次の極限を求めよ。極限と積分の交換は、根拠を示して正当化せよ。</p>
+                    <BlockMath math="\lim_{n \to \infty} \int_0^\infty \Bigl(1 + \frac{x}{n}\Bigr)^{-n} dx" />
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f_k(x) = \sum_{n=1}^k x^n" /> とおくと、これは各点 <InlineMath math="x \in [0, 1]" /> で非負かつ単調増加な関数列である。
-                        </p>
-                        <p>
-                            単調収束定理より、項別積分が可能である：
-                            <BlockMath math="\int_0^1 \left( \lim_{k \to \infty} \sum_{n=1}^k x^n \right) dx = \lim_{k \to \infty} \int_0^1 \sum_{n=1}^k x^n \, dx = \lim_{k \to \infty} \sum_{n=1}^k \int_0^1 x^n \, dx" />
-                        </p>
-                        <p>
-                            これより、無限和と積分の順序が交換され、等式が成り立つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><b>各点収束</b>：<InlineMath math="x \ge 0" /> を固定すると <InlineMath math="(1 + x/n)^n \to e^x" /> なので、被積分関数 <InlineMath math="f_n(x)" /> は <InlineMath math="e^{-x}" /> に収束する。</p>
+                        <p className="mt-4"><b>優関数</b>：<InlineMath math="s > 0" /> の関数 <InlineMath math="\varphi(s) = s \log(1 + x/s)" /> は、<InlineMath math="u = x/s" /> とおくと</p>
+                        <BlockMath math="\varphi'(s) = \log(1 + u) - \frac{u}{1 + u} \ge 0" />
+                        <p>を満たす（<InlineMath math="u \ge 0" /> で <InlineMath math="\log(1 + u) \ge u/(1 + u)" />）。よって <InlineMath math="(1 + x/n)^n = e^{\varphi(n)}" /> は <InlineMath math="n" /> について増加し、<InlineMath math="n \ge 2" /> のとき</p>
+                        <BlockMath math="0 \le f_n(x) \le \Bigl(1 + \frac{x}{2}\Bigr)^{-2} = g(x)" />
+                        <p>である。単調収束定理と Theorem 3.2-1 より <InlineMath math="\int_0^\infty g = \lim_R \bigl[-2(1 + x/2)^{-1}\bigr]_0^R = 2 < \infty" /> なので、<InlineMath math="g" /> は可積分である。</p>
+                        <p className="mt-4"><b>結論</b>：優収束定理（Theorem 3.6-1）より</p>
+                        <BlockMath math="\lim_{n \to \infty} \int_0^\infty f_n \, dx = \int_0^\infty e^{-x} \, dx = 1" />
+                        <p>である。実際、<InlineMath math="n \ge 2" /> では <InlineMath math="\int_0^\infty (1 + x/n)^{-n} dx = n/(n - 1)" /> であり、<InlineMath math="1" /> に収束する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        可積分な非負値関数列 <InlineMath math="\{f_n\}" /> に対して成り立つ積分記号下の線形性、すなわち複素数 <InlineMath math="\alpha, \beta" /> に対して
-                        <BlockMath math="\int_X (\alpha f + \beta g) \, d\mu = \alpha \int_X f \, d\mu + \beta \int_X g \, d\mu" />
-                        が成り立つ。これが非負値可測関数（積分値が無限大を許容する場合）においても矛盾なく定義される理由を、積分の定義（Definition 3.2-1）に基づいて説明せよ。
-                    </p>
+                    <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = n^2 x e^{-nx}" /> とする。</p>
+                    <p>(1) <InlineMath math="f_n" /> は各点で <InlineMath math="0" /> に収束することを示し、<InlineMath math="\lim_n \int_0^1 f_n \, dx" /> を求めよ。</p>
+                    <p>(2) この列に対して、ファトゥの補題の不等式が等号にならないことを確かめよ。</p>
+                    <p>(3) <InlineMath math="0 < x \le 1" /> について <InlineMath math="\sup_n f_n(x) \ge e^{-2}/x" /> を示し、可積分な優関数が存在しないことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            非負値可測関数の積分は、それを下から近似する単関数の積分の「上限」として定義される。
-                        </p>
-                        <p>
-                            単関数の積分において線形性が成り立つことは、 Definition 3.1-1 および測度の有限加法性から直接導かれる。
-                            一般の非負値可測関数については、上限をとる操作と和の操作が可換であること（単調近似定理 Theorem 2.3-1 の適用）により、単関数の線形性が極限においても継承されるため、線形性が保持される。
-                        </p>
+                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> ならば、指数関数は多項式より速く増大するので <InlineMath math="n^2 e^{-nx} \to 0" /> であり、<InlineMath math="f_n(x) \to 0" /> である。<InlineMath math="t = nx" /> と置換すると、Theorem 3.2-1 と部分積分より</p>
+                        <BlockMath math="\int_0^1 n^2 x e^{-nx} \, dx = \int_0^n te^{-t} \, dt = 1 - (n + 1)e^{-n}" />
+                        <p>であり、<InlineMath math="n \to \infty" /> で <InlineMath math="1" /> に収束する。</p>
+                        <p className="mt-4">(2) <InlineMath math="\liminf f_n = 0" /> なので左辺は <InlineMath math="\int 0 = 0" />、右辺は <InlineMath math="\liminf \int f_n = 1" /> である。ファトゥの補題（Lemma 3.4-1）の不等式 <InlineMath math="0 \le 1" /> は成り立つが、等号ではない。</p>
+                        <p className="mt-4">(3) <InlineMath math="0 < x \le 1" /> とし、<InlineMath math="n = \lceil 1/x \rceil" /> とすると、<InlineMath math="1 \le nx < 1 + x \le 2" /> である。よって</p>
+                        <BlockMath math="f_n(x) = n \cdot (nx) e^{-nx} \ge n \cdot 1 \cdot e^{-2} \ge \frac{e^{-2}}{x}" />
+                        <p>である。優関数 <InlineMath math="g" /> があれば <InlineMath math="g \ge \sup_n f_n \ge e^{-2}/x" /> a.e. であるが、Example 3.5-1 (2)（<InlineMath math="\alpha = 1" />）より <InlineMath math="\int_{(0, 1]} x^{-1} \, dx = \infty" /> なので、<InlineMath math="g" /> は可積分でない。したがって優収束定理（Theorem 3.6-1）の仮定は満たされず、(1) の結果と矛盾しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        <b>ファトゥの補題</b> (Lemma 3.4-1) を用いて、<b>優収束定理</b> (Theorem 3.6-1) の証明の骨子を説明せよ。具体的には、非負関数 <InlineMath math="g \pm f_n" /> にどのようにファトゥの補題を適用するか述べよ。
-                    </p>
+                    <p><InlineMath math="f" /> を測度空間 <InlineMath math="(X, \mathcal{A}, \mu)" /> 上の可積分関数とする。任意の <InlineMath math="\varepsilon > 0" /> について、ある <InlineMath math="\delta > 0" /> があって、<InlineMath math="\mu(E) < \delta" /> を満たすすべての <InlineMath math="E \in \mathcal{A}" /> について</p>
+                    <BlockMath math="\int_E |f| \, d\mu < \varepsilon" />
+                    <p>が成り立つことを証明せよ（積分の絶対連続性）。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.6-1 の証明にある通り、可積分な優関数 <InlineMath math="g" /> に対して <InlineMath math="g + f_n \ge 0" /> および <InlineMath math="g - f_n \ge 0" /> を考える。
-                        </p>
-                        <ul className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                <InlineMath math="g + f_n" /> にファトゥの補題を適用すると、 <InlineMath math="\int f \le \liminf \int f_n" /> が得られる。
-                            </li>
-                            <li>
-                                <InlineMath math="g - f_n" /> にファトゥの補題を適用すると、 <InlineMath math="\limsup \int f_n \le \int f" /> が得られる。
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            これら二つの不等式を組み合わせることで、 <InlineMath math="\limsup \int f_n \le \int f \le \liminf \int f_n" /> となり、極限が存在して積分と一致することが示される。
-                        </p>
+                        <p><InlineMath math="g_n = \min\{|f|, n\}" /> とおくと、<InlineMath math="g_n" /> は非負値可測関数の増大列で、各点で <InlineMath math="|f|" /> に収束する。単調収束定理（Theorem 3.3-1）より <InlineMath math="\int g_n \to \int |f| < \infty" /> なので、加法性（Corollary 3.3-1）より</p>
+                        <BlockMath math="\int (|f| - g_n) \, d\mu = \int |f| \, d\mu - \int g_n \, d\mu \to 0" />
+                        <p>である。そこで <InlineMath math="\int (|f| - g_N) < \varepsilon/2" /> となる <InlineMath math="N" /> をとり、<InlineMath math="\delta = \varepsilon/(2N)" /> とおく。</p>
+                        <p className="mt-4"><InlineMath math="\mu(E) < \delta" /> ならば、<InlineMath math="g_N \le N" /> と Proposition 3.2-1 より</p>
+                        <BlockMath math="\begin{aligned} \int_E |f| &= \int_E (|f| - g_N) + \int_E g_N \\ &\le \int (|f| - g_N) + N\mu(E) \\ &< \frac{\varepsilon}{2} + N \cdot \frac{\varepsilon}{2N} = \varepsilon \end{aligned}" />
+                        <p>である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        関数列 <InlineMath math="f_n(x) = n \cdot \mathbf{1}_{(0, 1/n)}(x)" /> について、以下の値をそれぞれ求め、優収束定理が適用できない理由（優関数の非存在）を説明せよ。
-                        <ol className="list-decimal list-inside mt-2">
-                            <li>各点極限関数の積分： <InlineMath math="\int_0^1 (\lim_{n \to \infty} f_n(x)) dx" /></li>
-                            <li>積分値の極限： <InlineMath math="\lim_{n \to \infty} \int_0^1 f_n(x) dx" /></li>
-                        </ol>
-                    </p>
+                    <p><InlineMath math="f_n, f" /> を非負値可測関数とし、<InlineMath math="f_n \to f" /> a.e.、<InlineMath math="\int f \, d\mu < \infty" />、かつ <InlineMath math="\int f_n \, d\mu \to \int f \, d\mu" /> とする。このとき</p>
+                    <BlockMath math="\lim_{n \to \infty} \int |f_n - f| \, d\mu = 0" />
+                    <p>であることを証明せよ（シェッフェの補題）。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 各点において、十分大きな <InlineMath math="n" /> で <InlineMath math="x > 1/n" /> となるため、点別極限は <InlineMath math="f(x) = 0" /> である。よって積分値は <b>0</b> である。
-                        </p>
-                        <p className="mt-2 text-sm">
-                            2. 各 <InlineMath math="n" /> に対し積分は <InlineMath math="\int_0^1 f_n(x) dx = n \cdot \lambda(0, 1/n) = n \cdot (1/n) = 1" />。よって極限値は <b>1</b> である。
-                        </p>
-                        <p className="mt-4">
-                            両者が一致しないのは、優収束定理の条件である「可積分な優関数 <InlineMath math="g" /> 」がこの範囲で存在しないためである。
-                            実際、 <InlineMath math="g(x) = \sup_n f_n(x)" /> を考えると、 <InlineMath math="x \in (1/(n+1), 1/n)" /> で <InlineMath math="g(x) \ge n \approx 1/x" /> となり、 <InlineMath math="1/x" /> は原点付近で可積分でない。
-                        </p>
+                        <p><InlineMath math="\int f_n \to \int f < \infty" /> なので、十分大きい <InlineMath math="n" /> では <InlineMath math="\int f_n < \infty" /> であり、<InlineMath math="f_n" /> は可積分である。以下このような <InlineMath math="n" /> だけを考える。<InlineMath math="f" /> は a.e. で有限なので（Corollary 3.2-1 (2)）、零集合を除いて <InlineMath math="f_n - f" /> は実数値である。</p>
+                        <p className="mt-4"><InlineMath math="f_n \ge 0" /> より <InlineMath math="0 \le (f - f_n)^+ \le f" /> であり、<InlineMath math="(f - f_n)^+ \to 0" /> a.e. である。<InlineMath math="f" /> を優関数として優収束定理（Theorem 3.6-1）を使うと</p>
+                        <BlockMath math="\int (f - f_n)^+ \, d\mu \to 0" />
+                        <p>である。一方、<InlineMath math="|h| = 2h^+ - h" /> を <InlineMath math="h = f - f_n" /> に使い、線形性（Proposition 3.5-1）を適用すると</p>
+                        <BlockMath math="\begin{aligned} \int |f_n - f| &= 2\int (f - f_n)^+ - \Bigl(\int f - \int f_n\Bigr) \\ &\to 2 \cdot 0 - 0 = 0 \end{aligned}" />
+                        <p>である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                         区間 <InlineMath math="[0, 1]" /> 上のディリクレ関数 <InlineMath math="\mathbf{1}_{\mathbb{Q} \cap [0, 1]}" /> のルベーグ積分が 0 であることを、測度の性質を用いて説明せよ（Example 3.4-1 関連）。
-                    </p>
+                    <p><InlineMath math="\int_0^\infty e^{-x^2} \, dx = \sqrt{\pi}/2" /> を用いてよいとする。<InlineMath math="t \in \mathbb{R}" /> について</p>
+                    <BlockMath math="F(t) = \int_0^\infty e^{-x^2} \cos(tx) \, dx" />
+                    <p>とおくとき、<InlineMath math="F(t) = \dfrac{\sqrt{\pi}}{2} e^{-t^2/4}" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            有理数全体の集合 <InlineMath math="\mathbb{Q}" /> は可算集合である。ルベーグ測度の <InlineMath math="\sigma" />-加法性、および一点集合の測度が 0 であることから、
-                            <BlockMath math="\lambda(\mathbb{Q} \cap [0, 1]) \le \lambda(\mathbb{Q}) = \sum_{q \in \mathbb{Q}} \lambda(\{q\}) = \sum_{q \in \mathbb{Q}} 0 = 0" />
-                        </p>
-                        <p>
-                            したがって、ディリクレ関数の積分は：
-                            <BlockMath math="\int_{[0, 1]} \mathbf{1}_{\mathbb{Q}} \, d\lambda = 1 \cdot \lambda(\mathbb{Q} \cap [0, 1]) = 1 \cdot 0 = 0" />
-                            となり、 0 である。これはリーマン積分不可能（振動が激しいため）な関数であっても、ルベーグ積分では明快な値を定義できる一つの例である。
-                        </p>
+                        <p><b>Step 1（微分）</b>：<InlineMath math="f(x, t) = e^{-x^2}\cos(tx)" /> は <InlineMath math="|f| \le e^{-x^2}" /> なので各 <InlineMath math="t" /> で可積分であり、<InlineMath math="\partial_t f = -xe^{-x^2}\sin(tx)" /> は</p>
+                        <BlockMath math="|\partial_t f(x, t)| \le g(x) = xe^{-x^2}" />
+                        <p>を満たす。単調収束定理より <InlineMath math="\int_0^\infty g = \lim_R \bigl[-e^{-x^2}/2\bigr]_0^R = 1/2" /> なので、<InlineMath math="g" /> は可積分である。積分記号下の微分（Theorem 3.6-2）より</p>
+                        <BlockMath math="F'(t) = -\int_0^\infty xe^{-x^2}\sin(tx) \, dx" />
+                        <p>である。</p>
+                        <p className="mt-4"><b>Step 2（部分積分）</b>：<InlineMath math="R > 0" /> について</p>
+                        <BlockMath math="\begin{aligned} &\int_0^R xe^{-x^2}\sin(tx) \, dx \\ &\quad = \Bigl[-\frac{e^{-x^2}}{2}\sin(tx)\Bigr]_0^R + \frac{t}{2}\int_0^R e^{-x^2}\cos(tx) \, dx \end{aligned}" />
+                        <p>である。<InlineMath math="R \to \infty" /> とすると、第1項は <InlineMath math="|e^{-R^2}\sin(tR)|/2 \to 0" /> である。両辺の積分は、被積分関数に <InlineMath math="\mathbf{1}_{[0, R]}" /> を掛けたものが可積分関数 <InlineMath math="g" /> および <InlineMath math="e^{-x^2}" /> で押さえられるので、優収束定理により <InlineMath math="[0, \infty)" /> 上の積分に収束する。よって</p>
+                        <BlockMath math="\int_0^\infty xe^{-x^2}\sin(tx) \, dx = \frac{t}{2} F(t)" />
+                        <p>であり、Step 1 と合わせて <InlineMath math="F'(t) = -\frac{t}{2}F(t)" /> である。</p>
+                        <p className="mt-4"><b>Step 3（微分方程式を解く）</b>：<InlineMath math="G(t) = F(t)e^{t^2/4}" /> とおくと</p>
+                        <BlockMath math="G'(t) = \Bigl(F'(t) + \frac{t}{2}F(t)\Bigr)e^{t^2/4} = 0" />
+                        <p>なので、<InlineMath math="G" /> は定数で <InlineMath math="G(t) = G(0) = F(0) = \sqrt{\pi}/2" /> である。したがって <InlineMath math="F(t) = \frac{\sqrt{\pi}}{2} e^{-t^2/4}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

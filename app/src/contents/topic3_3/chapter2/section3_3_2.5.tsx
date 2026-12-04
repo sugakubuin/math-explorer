@@ -5,103 +5,112 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function EgorovsTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                概収束は「ほとんどの点で収束する」ことを意味しますが、各点での収束の速さはバラバラです。
-                一様収束のような強い性質は一般には期待できませんが、<b>エゴロフの定理</b>は「ほんの少しの例外（測度がいくらでも小さい集合）を削り取れば、残りの部分では一様収束する」ことを保証します。
+            <p className="leading-relaxed">
+                各点収束は一様収束よりずっと弱い収束です。しかし有限測度空間では、測度の小さい集合を除けば、概収束する列は一様収束します。これがエゴロフの定理です。「ほとんど一様収束」という性質は、ルジンの定理（§2.6）や積分論で、各点収束を扱いやすい一様収束に置き換えるときに使われます。以下、<InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間とし、<InlineMath math="f_n, f" /> は実数値可測関数とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">エゴロフの定理</h2>
 
-            <ContentBox type="theorem" title="Theorem 2.5-1 (エゴロフの定理)">
-                <p>
-                    有限測度空間 <InlineMath math="(X, \mathcal{A}, \mu)" /> 上で、可測関数列 <InlineMath math="\{f_n\}" /> が有限値の可測関数 <InlineMath math="f" /> に a.e. で収束するとする。
-                    このとき、任意の <InlineMath math="\varepsilon > 0" /> に対して、以下の条件を満たす可測集合 <InlineMath math="E \in \mathcal{A}" /> が存在する。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                    <li><InlineMath math="\mu(X \setminus E) < \varepsilon" /></li>
-                    <li><InlineMath math="f_n" /> は <InlineMath math="E" /> 上で <InlineMath math="f" /> に<b>一様収束</b>する。</li>
-                </ol>
-            </ContentBox>
+            <p className="leading-relaxed">
+                一様収束を妨げるのは、収束が極端に遅い点の集まりです。その集まりの測度をいくらでも小さくできることを示します。
+            </p>
 
-            <ContentBox type="example" title="Example 2.5-1 (収束を阻む点を除外する)">
-                <p>
-                    <InlineMath math="f_n(x) = x^n" /> on <InlineMath math="[0, 1]" /> を考える。
-                    この数列は <InlineMath math="x=1" /> の近傍で収束が非常に遅く、全区間では一様収束しません。
-                </p>
-                <p className="mt-4">
-                    しかし、<InlineMath math="\varepsilon = 0.01" /> とし、<InlineMath math="[0, 0.99]" /> を集合 <InlineMath math="E" /> として選べば、
-                    <InlineMath math="\mu(X \setminus E) = 0.01 = \varepsilon" /> となり、この <InlineMath math="E" /> 上では <InlineMath math="x^n" /> は 0 に一様収束します。
-                    エゴロフの定理は、どんなに複雑な概収束であっても、このような「収束の遅い部分」をわずかに削り取るだけで一様収束が実現できることを一般的に証明しています。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.5-1 (エゴロフの定理)">
+                <p><InlineMath math="\mu(X) < \infty" /> とし、<InlineMath math="f_n \to f" /> a.e. とする。このとき任意の <InlineMath math="\delta > 0" /> について、<InlineMath math="\mu(E) < \delta" /> を満たす <InlineMath math="E \in \mathcal{A}" /> で、<InlineMath math="X \setminus E" /> 上で <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するものが存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    各 <InlineMath math="k, n \in \mathbb{N}" /> に対して、集合 <InlineMath math="A_{n, k}" /> を以下のように定義する。
-                </p>
-                <BlockMath math="A_{n, k} = \bigcup_{m=n}^\infty \{x \in X \mid |f_m(x) - f(x)| \geq 1/k\}" />
-                <p>
-                    各 <InlineMath math="k" /> に対して、<InlineMath math="A_{1, k} \supset A_{2, k} \supset \cdots" /> は単調減少な集合列である。
-                    また <InlineMath math="f_n(x) \to f(x)" /> a.e. より、<InlineMath math="\mu(\bigcap_n A_{n, k}) = 0" /> である。
-                    ここで <InlineMath math="\mu(X) < \infty" /> であるから、測度の連続性より、
-                    <BlockMath math="\lim_{n\to\infty} \mu(A_{n, k}) = 0" />
-                    となる。
-                </p>
-                <p className="mt-4">
-                    そこで、任意の <InlineMath math="\varepsilon > 0" /> に対し、各 <InlineMath math="k" /> について <InlineMath math="\mu(A_{n_k, k}) < \varepsilon / 2^k" /> となるような十分大きな <InlineMath math="n_k" /> を選ぶ。
-                    いま、集合 <InlineMath math="E" /> を以下のように定める。
-                </p>
-                <BlockMath math="E = X \setminus \bigcup_{k=1}^\infty A_{n_k, k}" />
-                <p className="pt-2">
-                    1. <b>測度の評価</b>:
-                    <BlockMath math="\mu(X \setminus E) = \mu\left(\bigcup_{k=1}^\infty A_{n_k, k}\right) \leq \sum_{k=1}^\infty \mu(A_{n_k, k}) < \sum_{k=1}^\infty \frac{\varepsilon}{2^k} = \varepsilon" />
-                </p>
-                <p className="pt-2 pb-2">
-                    2. <b>一様収束性</b>:
-                    任意の <InlineMath math="\eta > 0" /> に対し、<InlineMath math="1/k < \eta" /> となる <InlineMath math="k" /> を1つ固定する。
-                    <InlineMath math="x \in E" /> ならば <InlineMath math="x \notin A_{n_k, k}" /> であるから、定義より
-                    <InlineMath math="\forall m \geq n_k, \; |f_m(x) - f(x)| < 1/k < \eta" />
-                    が成り立つ。この <InlineMath math="n_k" /> は <InlineMath math="x" /> によらず <InlineMath math="\eta" /> だけで決まるため、<InlineMath math="E" /> 上で一様収束する。
-                </p>
+                <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。正の整数 <InlineMath math="n, k" /> について</p>
+                <BlockMath math="E_{n,k} = \bigcup_{m \ge n} \Bigl\{|f_m - f| \ge \frac{1}{k}\Bigr\}" />
+                <p>とおく。<InlineMath math="k" /> を固定すると、<InlineMath math="E_{n,k}" /> は <InlineMath math="n" /> について減少し、Theorem 2.4-1 の証明と同じ理由で <InlineMath math="\bigcap_n E_{n,k} \subset N" /> である。<InlineMath math="\mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より <InlineMath math="\lim_n \mu(E_{n,k}) = 0" /> である。そこで各 <InlineMath math="k" /> について</p>
+                <BlockMath math="\mu(E_{n_k, k}) < \frac{\delta}{2^k}" />
+                <p>となる <InlineMath math="n_k" /> を選び、<InlineMath math="E = \bigcup_k E_{n_k, k}" /> とおく。劣加法性より <InlineMath math="\mu(E) < \sum_k \delta / 2^k = \delta" /> である。</p>
+                <p><InlineMath math="x \in X \setminus E" /> ならば、すべての <InlineMath math="k" /> について <InlineMath math="x \notin E_{n_k, k}" /> なので、</p>
+                <BlockMath math="m \ge n_k \implies |f_m(x) - f(x)| < \frac{1}{k}" />
+                <p>である。<InlineMath math="n_k" /> は <InlineMath math="x" /> によらないので、<InlineMath math="\sup_{x \in X \setminus E} |f_m(x) - f(x)| \le 1/k" />（<InlineMath math="m \ge n_k" />）であり、<InlineMath math="X \setminus E" /> 上で一様収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">定理の解釈と反例</h2>
-
-            <p>
-                エゴロフの定理は非常に強力ですが、全ての点で一様収束するわけではなく、あくまで「わずかな集合を無視すれば」という但し書きがつきます。
+            <p className="leading-relaxed">
+                Example 2.4-1 のべき関数で、除く集合を具体的に作ってみます。
             </p>
 
-            <ContentBox type="example" title="Example 2.5-2 (典型的な例：冪関数)">
-                <p>
-                    区間 <InlineMath math="[0, 1]" /> 上の関数列 <InlineMath math="f_n(x) = x^n" /> を考える。
-                    この関数列は <InlineMath math="[0, 1)" /> で各点 0 に収束し、<InlineMath math="x=1" /> で 1 となる。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>全区間 <InlineMath math="[0, 1]" /> 上では収束は一様ではない。</li>
-                    <li>しかし、適当な <InlineMath math="\delta > 0" /> を選んで <InlineMath math="[0, 1-\delta]" /> という部分集合を考えれば、そこでは一様収束する。</li>
-                    <li>エゴロフの定理は、この <InlineMath math="\delta" /> をいくらでも小さく取れることを保証している。</li>
-                </ul>
+            <ContentBox type="example" title="Example 2.5-1 (べき関数の場合)">
+                <p><InlineMath math="([0, 1], \mathcal{L}, \lambda)" /> 上で <InlineMath math="f_n(x) = x^n" /> は <InlineMath math="0" /> に概収束する。<InlineMath math="0 < \delta < 1" /> について <InlineMath math="E = [1 - \delta/2, 1]" /> とおくと <InlineMath math="\lambda(E) = \delta/2 < \delta" /> であり、</p>
+                <BlockMath math="\sup_{0 \le x < 1 - \delta/2} x^n \le \Bigl(1 - \frac{\delta}{2}\Bigr)^n \to 0" />
+                <p>なので、<InlineMath math="[0, 1] \setminus E" /> 上で <InlineMath math="f_n \to 0" /> は一様収束である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="有限測度の仮定は必須か？">
-                <p>
-                    もし <InlineMath math="\mu(X) = \infty" /> の場合、定理は必ずしも成り立ちません。
-                    例えば <InlineMath math="\mathbb{R}" /> 上の特性関数 <InlineMath math="f_n = \mathbf{1}_{[n, n+1]}" /> は各点 0 に収束しますが、どの点でも収束の速さは同じでありながら、実数全体から「何を削っても（有限測度の範囲では）」一様収束に持ち込むことはできません。
-                </p>
+            <ContentBox type="example" title="Example 2.5-2 (除外集合が必要な理由)">
+                <p>同じ <InlineMath math="f_n(x) = x^n" /> について、<InlineMath math="[0, 1)" /> 全体では</p>
+                <BlockMath math="\sup_{0 \le x < 1} x^n = 1" />
+                <p>がすべての <InlineMath math="n" /> で成り立つので、一様収束しない。<InlineMath math="x" /> が <InlineMath math="1" /> に近いほど収束が遅く、<InlineMath math="1" /> の近くの小さな集合を除くことが必要である。除く集合の測度はいくらでも小さくできるが、<InlineMath math="0" /> にはできない。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">仮定の必要性と応用</h2>
+
+            <p className="leading-relaxed">
+                エゴロフの定理でも、有限測度の仮定は本質的です。Example 2.4-4 の列を再び考えます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.5-3 (有限測度の仮定が必要な例)">
+                <p><InlineMath math="(\mathbb{R}, \mathcal{L}, \lambda)" /> 上で <InlineMath math="f_n = \mathbf{1}_{[n, n + 1]}" /> は各点で <InlineMath math="0" /> に収束する。<InlineMath math="E" /> を <InlineMath math="\lambda(E) < \infty" /> の可測集合とし、<InlineMath math="\mathbb{R} \setminus E" /> 上で一様収束すると仮定する。<InlineMath math="f_n" /> の値は <InlineMath math="0" /> か <InlineMath math="1" /> なので、ある <InlineMath math="n_0" /> 以降 <InlineMath math="\mathbb{R} \setminus E" /> 上で <InlineMath math="f_n = 0" />、すなわち <InlineMath math="[n, n + 1] \subset E" />（<InlineMath math="n \ge n_0" />）である。すると</p>
+                <BlockMath math="\lambda(E) \ge \lambda\Bigl(\bigcup_{n \ge n_0} [n, n + 1]\Bigr) = \infty" />
+                <p>となり矛盾する。よって有限測度のどんな集合を除いても、一様収束にはならない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                エゴロフの定理の結論、すなわち「任意の <InlineMath math="\delta" /> について測度 <InlineMath math="\delta" /> 未満の集合の外で一様収束する」ことを<b>概一様収束（almost uniform convergence）</b>といいます。概一様収束は、有限性の仮定なしに測度収束を導きます。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 2.5-1 (概一様収束からの測度収束)">
+                <p>任意の <InlineMath math="\delta > 0" /> について、<InlineMath math="\mu(E) < \delta" /> を満たす <InlineMath math="E \in \mathcal{A}" /> があって <InlineMath math="X \setminus E" /> 上で <InlineMath math="f_n \to f" /> が一様収束するならば、<InlineMath math="f_n" /> は <InlineMath math="f" /> に測度収束する。特に、Theorem 2.5-1 と合わせて Theorem 2.4-1 の別証明が得られる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\varepsilon > 0" />、<InlineMath math="\delta > 0" /> とし、仮定の <InlineMath math="E" /> をとる。一様収束より、ある <InlineMath math="n_0" /> があって、<InlineMath math="n \ge n_0" /> ならば <InlineMath math="X \setminus E" /> 上で <InlineMath math="|f_n - f| < \varepsilon" /> である。よって <InlineMath math="n \ge n_0" /> のとき <InlineMath math="\{|f_n - f| \ge \varepsilon\} \subset E" /> であり、</p>
+                <BlockMath math="\mu(\{|f_n - f| \ge \varepsilon\}) \le \mu(E) < \delta" />
+                <p>である。<InlineMath math="\delta" /> は任意なので <InlineMath math="\mu(\{|f_n - f| \ge \varepsilon\}) \to 0" /> である。</p>
+                <p>有限測度空間で <InlineMath math="f_n \to f" /> a.e. ならば、Theorem 2.5-1 より仮定が満たされるので、測度収束する。これは Theorem 2.4-1 の主張である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                振動する項と、端点の近くで収束が遅い項を組み合わせた例で、一様収束する範囲を評価してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.5-4 (応用)">
+                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = \sin(nx)/n + x^n" /> とする。<InlineMath math="|\sin(nx)/n| \le 1/n" /> なので、<InlineMath math="0 \le x < 1" /> では <InlineMath math="f_n(x) \to 0" /> である。<InlineMath math="x = 1" /> では <InlineMath math="f_n(1) = \sin n / n + 1 \to 1" /> なので、<InlineMath math="f_n \to 0" /> a.e. である。<InlineMath math="0 < \delta < 1" /> について、<InlineMath math="[0, 1 - \delta]" /> 上では</p>
+                <BlockMath math="|f_n(x)| \le \frac{1}{n} + (1 - \delta)^n \to 0" />
+                <p>なので一様収束する。除いた集合 <InlineMath math="(1 - \delta, 1]" /> の測度は <InlineMath math="\delta" /> であり、<InlineMath math="\delta" /> はいくらでも小さくとれるので、エゴロフの定理の結論が具体的に確かめられる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                エゴロフの定理は、測度論のある種の「経験則」の1つとして知られています。
+            </p>
+
+            <ContentBox type="remark" title="リトルウッドの3原理">
+                <p>リトルウッドは、実解析の直観を次の3原理にまとめました。</p>
+                <p>(1) 可測集合は、ほぼ区間の有限和である（Theorem 1.4-2 の正則性から導かれる）。</p>
+                <p>(2) 可測関数は、ほぼ連続である（ルジンの定理、§2.6）。</p>
+                <p>(3) 収束する可測関数列は、ほぼ一様収束する（エゴロフの定理）。</p>
+                <p>「ほぼ」はいずれも「測度の小さい集合を除けば」という意味です。この3原理を意識すると、測度論の多くの証明は「まず区間・連続関数・一様収束で示し、誤差が小さいことを確かめる」という流れで理解できます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>エゴロフの定理</b>は、概収束を「ほぼ一様収束」に持ち込めることを示す。</li>
-                    <li>任意の <InlineMath math="\varepsilon > 0" /> に対し、測度 <InlineMath math="\varepsilon" /> の部分を除けば一様収束する。</li>
-                    <li>測度空間が<b>有限</b>であることは、この定理が成り立つための本質的な要請である。</li>
+                    <li>有限測度空間で概収束する列は、測度がいくらでも小さい集合を除けば一様収束する（エゴロフの定理）。</li>
+                    <li>除外集合は一般には必要であり、有限測度の仮定も外せない。</li>
+                    <li>概一様収束は、測度の有限性なしに測度収束を導く。</li>
+                    <li>エゴロフの定理は、リトルウッドの3原理の3番目「収束列はほぼ一様収束」にあたる。</li>
                 </ul>
             </ContentBox>
         </section>
