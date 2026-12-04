@@ -19,7 +19,7 @@ export default function Exercises2_1_Chapter5() {
                     <p>特性多項式の定義と、固有値であるための必要十分条件を述べよ。また、<InlineMath math="A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}" /> の固有値を求め、その和と積をトレース・行列式と比べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="n" /> 次正方行列 <InlineMath math="A" /> の特性多項式は <InlineMath math="\Phi_A(t) = \det(tI - A)" /> である（Definition 5.2-1）。<InlineMath math="\lambda" /> が <InlineMath math="A" /> の固有値であるための必要十分条件は <InlineMath math="\Phi_A(\lambda) = 0" /> である（Theorem 5.2-1）。</p>
-                        <BlockMath math="\Phi_A(t) = (t - 4)(t - 3) - 2 = t^2 - 7t + 10 = (t - 2)(t - 5)" />
+                        <BlockMath math="\begin{aligned} \Phi_A(t) &= (t - 4)(t - 3) - 2 \\ &= t^2 - 7t + 10 = (t - 2)(t - 5) \end{aligned}" />
                         <p className="mt-2">なので、固有値は <InlineMath math="2" /> と <InlineMath math="5" /> である。和は <InlineMath math="7 = \mathrm{tr}\,A" />、積は <InlineMath math="10 = \det A" /> であり、Proposition 5.3-1 と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -97,7 +97,7 @@ export default function Exercises2_1_Chapter5() {
                         <p><InlineMath math="tI = P^{-1}(tI)P" /> なので</p>
                         <BlockMath math="tI - B = P^{-1}(tI)P - P^{-1}AP = P^{-1}(tI - A)P" />
                         <p className="mt-2">である。行列式の乗法性と <InlineMath math="\det(P^{-1}) = \frac{1}{\det P}" /> より</p>
-                        <BlockMath math="\Phi_B(t) = \det(P^{-1})\det(tI - A)\det P = \det(tI - A) = \Phi_A(t)" />
+                        <BlockMath math="\begin{aligned} \Phi_B(t) &= \det(P^{-1})\det(tI - A)\det P \\ &= \det(tI - A) = \Phi_A(t) \end{aligned}" />
                         <p className="mt-2">である（Definition 5.2-1）。</p>
                         <p className="mt-2">固有値は特性多項式の根であり（Theorem 5.2-1）、代数的重複度は根の重複度である（Definition 5.4-2）。特性多項式が一致するので、固有値は重複度を込めて一致する（Definition 3.5-1、Proposition 3.5-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

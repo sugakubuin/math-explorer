@@ -23,7 +23,7 @@ export default function Exercises2_2_Chapter3() {
                     <p><InlineMath math="e^x" />、<InlineMath math="\sin x" />、<InlineMath math="\cos x" />、<InlineMath math="\ln(1 + x)" /> のマクローリン展開を、成り立つ <InlineMath math="x" /> の範囲とともに述べよ。</p>
                     <ExerciseSolution>
                         <p>すべての実数 <InlineMath math="x" /> で次が成り立つ（Theorem 3.3-1）。</p>
-                        <BlockMath math="e^x = \sum_{n=0}^\infty \frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^\infty \frac{(-1)^n}{(2n + 1)!}x^{2n+1}, \qquad \cos x = \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}x^{2n}" />
+                        <BlockMath math="\begin{aligned} e^x &= \sum_{n=0}^\infty \frac{x^n}{n!}, \\ \sin x &= \sum_{n=0}^\infty \frac{(-1)^n}{(2n + 1)!}x^{2n+1}, \\ \cos x &= \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!}x^{2n} \end{aligned}" />
                         <p className="mt-2">また、<InlineMath math="|x| < 1" /> で次が成り立つ（Theorem 3.3-2）。</p>
                         <BlockMath math="\ln(1 + x) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n" />
                         <p className="mt-2">端点 <InlineMath math="x = 1" /> でも成り立ち、<InlineMath math="\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \cdots" /> となる（Example 3.3-3）。</p>
@@ -74,7 +74,7 @@ export default function Exercises2_2_Chapter3() {
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\left|\frac{(n + 1)!}{n!}\right| = n + 1 \to \infty" /> なので、Proposition 3.3-1 の比による方法で <InlineMath math="R = 0" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="\frac{n^2}{(n + 1)^2} \to 1" /> なので <InlineMath math="R = 1" /> である。</p>
-                        <p className="mt-4">(3) 奇数次の係数が <InlineMath math="0" /> なので比の方法は直接使えない。根による方法（コーシー・アダマールの公式）を一般項に適用すると、<InlineMath math="|2^nx^{2n}|^{1/n} = 2x^2" /> である。<InlineMath math="2x^2 < 1" /> で収束し、<InlineMath math="2x^2 > 1" /> で一般項が <InlineMath math="0" /> に収束せず発散するので、<InlineMath math="R = \frac{1}{\sqrt{2}}" /> である（Proposition 3.3-1、Example 3.3-6）。</p>
+                        <p className="mt-4">(3) 奇数次の係数が <InlineMath math="0" /> なので比の方法は直接使えない。根による方法（コーシー＝アダマールの公式）を一般項に適用すると、<InlineMath math="|2^nx^{2n}|^{1/n} = 2x^2" /> である。<InlineMath math="2x^2 < 1" /> で収束し、<InlineMath math="2x^2 > 1" /> で一般項が <InlineMath math="0" /> に収束せず発散するので、<InlineMath math="R = \frac{1}{\sqrt{2}}" /> である（Proposition 3.3-1、Example 3.3-6）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -127,7 +127,7 @@ export default function Exercises2_2_Chapter3() {
                     <p className="mt-2">であることを示せ。さらに <InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f" /> のマクローリン級数が <InlineMath math="\sum_{n=0}^\infty (-1)^nx^n" /> となることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f^{(n)}(x) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)(1 + x)^{\alpha - n}" /> を帰納法で示す。<InlineMath math="n = 1" /> では <InlineMath math="f'(x) = \alpha(1 + x)^{\alpha - 1}" /> で成り立つ。<InlineMath math="n" /> で成り立つとすると</p>
-                        <BlockMath math="f^{(n+1)}(x) = \alpha(\alpha - 1)\cdots(\alpha - n + 1) \cdot (\alpha - n)(1 + x)^{\alpha - n - 1}" />
+                        <BlockMath math="\begin{aligned} f^{(n+1)}(x) &= \alpha(\alpha - 1)\cdots(\alpha - n + 1) \\ &\qquad \cdot (\alpha - n)(1 + x)^{\alpha - n - 1} \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="n + 1" /> でも成り立つ。<InlineMath math="x = 0" /> を代入して主張を得る。</p>
                         <p className="mt-2"><InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f^{(n)}(0) = (-1)(-2)\cdots(-n) = (-1)^nn!" /> なので、マクローリン級数の係数は <InlineMath math="\frac{f^{(n)}(0)}{n!} = (-1)^n" /> である（Definition 3.1-1）。これは <InlineMath math="|x| < 1" /> での幾何級数 <InlineMath math="\frac{1}{1 + x} = \sum (-1)^nx^n" />（Theorem 3.3-2）と一致し、二項級数（Theorem 3.3-3）の特別な場合になっている。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

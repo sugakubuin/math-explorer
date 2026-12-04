@@ -6,9 +6,7 @@ export default function ComplexPlaneAndPolarForm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                複素数 <InlineMath math="z = a + bi" /> は、2つの実数 <InlineMath math="a, b" /> の組として捉えることができます。
-                これを平面上の点 <InlineMath math="(a, b)" /> と対応させることで、複素数に豊かな幾何学的意味を与えることができます。
-                この平面を「複素平面」あるいは「ガウス平面」と呼びます。
+                複素数 <InlineMath math="a + bi" /> は実数の組 <InlineMath math="(a, b)" /> なので、平面上の点として描くことができます。こうすると、複素数の演算に幾何学的な意味が与えられます。本節では絶対値と偏角を導入し、積が「回転と拡大」として理解できることを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,119 +14,53 @@ export default function ComplexPlaneAndPolarForm() {
             <h2 className="text-2xl font-bold mt-8 mb-6">複素平面と絶対値</h2>
 
             <p>
-                複素数を平面上の点として扱うことで、「距離」という概念が自然に導入されます。
+                複素数を平面上の点と見なすことから始めます。
             </p>
 
-            <ContentBox type="definition" title="Definition 1.2-1 (複素平面：ガウス平面)">
-                <p>
-                    複素数 <InlineMath math="z = a + bi" /> に対して、平面上の点 <InlineMath math="(a, b)" /> を対応させた平面を<strong>複素平面 (complex plane)</strong> または<strong>ガウス平面</strong>と呼ぶ。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li><InlineMath math="x" /> 軸を<strong>実軸 (real axis)</strong> といい、実数 <InlineMath math="a" /> の場所を表す。</li>
-                    <li><InlineMath math="y" /> 軸を<strong>虚軸 (imaginary axis)</strong> といい、純虚数 <InlineMath math="bi" /> の場所を表す。</li>
-                </ul>
+            <ContentBox type="definition" title="Definition 1.2-1 (複素平面と絶対値)">
+                <p>複素数 <InlineMath math="z = a + bi" /> を座標平面の点 <InlineMath math="(a, b)" /> と同一視したものを<b>複素平面（complex plane）</b>または<b>ガウス平面（Gaussian plane）</b>という。横軸を<b>実軸（real axis）</b>、縦軸を<b>虚軸（imaginary axis）</b>という。実数 <InlineMath math="|z| = \sqrt{a^2 + b^2}" /> を <InlineMath math="z" /> の<b>絶対値（absolute value、modulus）</b>という。</p>
+
             </ContentBox>
 
-            <div className="flex flex-col items-center my-10">
-                <svg width="440" height="360" viewBox="-70 -110 440 360" className="max-w-full overflow-visible">
-                    <defs>
-                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
-                            <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" />
-                        </marker>
-                    </defs>
+            <ContentBox type="example" title="Example 1.2-1 (絶対値と距離)">
+                <p><InlineMath math="|3 + 4i| = \sqrt{9 + 16} = 5" /> である。<InlineMath math="z = a + bi" />、<InlineMath math="w = c + di" /> に対し <InlineMath math="|z - w| = \sqrt{(a - c)^2 + (b - d)^2}" /> は、平面上の2点 <InlineMath math="(a, b)" /> と <InlineMath math="(c, d)" /> の距離に等しい。したがって <InlineMath math="\{z \mid |z - 1| = 2\}" /> は、点 <InlineMath math="1" /> を中心とする半径 <InlineMath math="2" /> の円である。</p>
 
-                    {/* Grid */}
-                    <g className="stroke-slate-100 dark:stroke-slate-800" strokeWidth="1">
-                        {[-50, 0, 50, 100, 150, 200].map(y => (
-                            <line key={`y${y}`} x1="-50" y1={y} x2="330" y2={y} />
-                        ))}
-                        {[0, 50, 100, 150, 200, 250, 300].map(x => (
-                            <line key={`x${x}`} x1={x} y1="-70" x2={x} y2="230" />
-                        ))}
-                    </g>
-
-                    {/* Axes */}
-                    <line x1="-50" y1="200" x2="355" y2="200" className="stroke-slate-800 dark:stroke-slate-200" strokeWidth="2" markerEnd="url(#arrowhead)" />
-                    <line x1="0" y1="240" x2="0" y2="-90" className="stroke-slate-800 dark:stroke-slate-200" strokeWidth="2" markerEnd="url(#arrowhead)" />
-
-                    <text x="340" y="180" textAnchor="start" dominantBaseline="middle" className="fill-slate-800 dark:fill-slate-200 font-serif italic" fontSize="18">Re</text>
-                    <text x="-25" y="-100" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 font-serif italic" fontSize="18">Im</text>
-                    <text x="-8" y="215" textAnchor="end" className="fill-slate-800 dark:fill-slate-200 font-serif font-bold" fontSize="16">O</text>
-
-                    {/* Helper Lines & Ticks */}
-                    <line x1="200" y1="200" x2="200" y2="50" className="stroke-slate-400 dark:stroke-slate-500" strokeWidth="1" strokeDasharray="4" />
-                    <line x1="0" y1="50" x2="200" y2="50" className="stroke-slate-400 dark:stroke-slate-500" strokeWidth="1" strokeDasharray="4" />
-                    <line x1="200" y1="195" x2="200" y2="205" className="stroke-slate-800 dark:stroke-slate-200" strokeWidth="1.5" />
-                    <line x1="-5" y1="50" x2="5" y2="50" className="stroke-slate-800 dark:stroke-slate-200" strokeWidth="1.5" />
-
-                    {/* Vector / Distance r */}
-                    <line x1="0" y1="200" x2="197" y2="53" className="stroke-blue-600 dark:stroke-blue-400" strokeWidth="3" />
-
-                    {/* Angle theta */}
-                    <path d="M 45 200 A 45 45 0 0 0 35 165" fill="none" className="stroke-amber-500" strokeWidth="2.5" />
-                    <text x="52" y="182" className="fill-amber-600 dark:fill-amber-400 font-serif italic font-bold" fontSize="18">θ</text>
-
-                    {/* Points and Labels */}
-                    <circle cx="200" cy="50" r="5" className="fill-blue-600 dark:fill-blue-400" />
-                    <text x="212" y="45" textAnchor="start" className="fill-blue-700 dark:fill-blue-300 font-bold" fontSize="18">z = a + bi</text>
-
-                    <text x="200" y="222" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 font-serif italic" fontSize="16">a</text>
-                    <text x="-12" y="50" textAnchor="end" dominantBaseline="middle" className="fill-slate-600 dark:fill-slate-400 font-serif italic" fontSize="16">b</text>
-                    <text x="95" y="120" textAnchor="end" className="fill-blue-700 dark:fill-blue-400 font-bold" fontSize="18">r = |z|</text>
-                </svg>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic text-center">
-                    図 1.1：複素平面と複素数 <InlineMath math="z" /> の表現
-                </p>
-            </div>
-
-            <p>
-                複素平面上での原点からの距離は、実数における絶対値の概念を拡張したものになります。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.2-2 (絶対値)">
-                <p>
-                    複素数 <InlineMath math="z = a + bi" /> の<strong>絶対値 (absolute value)</strong> を次のように定義する：
-                    <BlockMath math="|z| = \sqrt{a^2 + b^2} = \sqrt{z\overline{z}}" />
-                    幾何学的には、図 1.1 のように、複素平面における原点から点 <InlineMath math="z" /> までの距離に対応する。
-                </p>
             </ContentBox>
 
             <p>
-                この絶対値については、実数の場合と同様に重要な性質がいくつか成り立ちます。
+                絶対値は次の基本的な性質をもちます。とくに三角不等式は、以後のあらゆる評価の基礎になります。
             </p>
 
-            <ContentBox type="theorem" title="Proposition 1.2-1 (絶対値の性質)">
-                <p>
-                    任意の複素数 <InlineMath math="z, w" /> に対して以下が成り立つ：
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4">
-                    <li><InlineMath math="|zw| = |z||w|" /></li>
-                    <li><InlineMath math="|z + w| \le |z| + |w|" /> （<strong>三角不等式</strong>）</li>
-                    <li><InlineMath math="\bigl||z| - |w|\bigr| \le |z - w|" /></li>
-                </ol>
+            <ContentBox type="proposition" title="Proposition 1.2-1 (絶対値の性質)">
+                <p><InlineMath math="z, w \in \mathbb{C}" /> に対して次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="|z|^2 = z\overline{z}" />、<InlineMath math="|\overline{z}| = |z|" />。</p>
+                <p className="mt-2">(2) <InlineMath math="|zw| = |z||w|" />。</p>
+                <p className="mt-2">(3) <InlineMath math="|\mathrm{Re}\, z| \le |z|" />、<InlineMath math="|\mathrm{Im}\, z| \le |z|" />。</p>
+                <p className="mt-2">(4) <InlineMath math="|z + w| \le |z| + |w|" />（<b>三角不等式（triangle inequality）</b>）。</p>
+                <p className="mt-2">(5) <InlineMath math="\bigl||z| - |w|\bigr| \le |z - w|" />。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. <InlineMath math="|zw|^2 = (zw)\overline{(zw)} = zw\overline{z}\overline{w} = (z\overline{z})(w\overline{w}) = |z|^2|w|^2" />。
-                    両辺ともに非負であるから、平方根をとることで <InlineMath math="|zw| = |z||w|" /> を得る。
-                </p>
-                <p>
-                    2. 次の不等式を示す：
-                    <BlockMath math="\begin{aligned} |z+w|^2 &= (z+w)(\overline{z}+\overline{w}) \\ &= z\overline{z} + z\overline{w} + w\overline{z} + w\overline{w} \\ &= |z|^2 + |w|^2 + (z\overline{w} + \overline{z\overline{w}}) \\ &= |z|^2 + |w|^2 + 2\text{Re}(z\overline{w}) \end{aligned}" />
-                    ここで <InlineMath math="\text{Re}(z\overline{w}) \le |z\overline{w}| = |z||\overline{w}| = |z||w|" /> であるから、
-                    <BlockMath math="|z+w|^2 \le |z|^2 + |w|^2 + 2|z||w| = (|z|+|w|)^2" />
-                    ゆえに <InlineMath math="|z+w| \le |z|+|w|" /> が成り立つ。
-                </p>
-                <p>
-                    3. 三角不等式において <InlineMath math="z = (z-w) + w" /> とおくと、
-                    <InlineMath math="|z| \le |z-w| + |w|" /> より <InlineMath math="|z| - |w| \le |z-w|" />。
-                    同様に <InlineMath math="w = (w-z) + z" /> とおくと <InlineMath math="|w| - |z| \le |w-z| = |z-w|" />。
-                    これらを合わせることで <InlineMath math="\bigl||z|-|w|\bigr| \le |z-w|" /> を得る。
-                </p>
+                <p>(1) <InlineMath math="z = a + bi" /> なら <InlineMath math="z\overline{z} = a^2 + b^2 = |z|^2" /> である。また <InlineMath math="|\overline{z}| = \sqrt{a^2 + (-b)^2} = |z|" /> である。</p>
+                <p className="mt-2">(2) (1) と Proposition 1.1-2 より <InlineMath math="|zw|^2 = zw\overline{zw} = z\overline{z} \cdot w\overline{w} = |z|^2|w|^2" /> であり、両辺は負でないので平方根をとればよい。</p>
+                <p className="mt-2">(3) <InlineMath math="|z|^2 = (\mathrm{Re}\, z)^2 + (\mathrm{Im}\, z)^2 \ge (\mathrm{Re}\, z)^2" /> による。虚部も同様である。</p>
+                <p className="mt-2">(4) (1) より</p>
+                <BlockMath math="\begin{aligned} |z + w|^2 &= (z + w)(\overline{z} + \overline{w}) \\ &= |z|^2 + z\overline{w} + \overline{z\overline{w}} + |w|^2 \\ &= |z|^2 + 2\,\mathrm{Re}(z\overline{w}) + |w|^2 \end{aligned}" />
+                <p className="mt-2">である。(3) と (2) より <InlineMath math="\mathrm{Re}(z\overline{w}) \le |z\overline{w}| = |z||w|" /> なので、右辺は <InlineMath math="(|z| + |w|)^2" /> 以下である。両辺の平方根をとればよい。</p>
+                <p className="mt-2">(5) (4) より <InlineMath math="|z| = |(z - w) + w| \le |z - w| + |w|" /> なので <InlineMath math="|z| - |w| \le |z - w|" /> である。<InlineMath math="z" /> と <InlineMath math="w" /> を入れ替えて <InlineMath math="|w| - |z| \le |z - w|" /> も得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                三角不等式と (5) を組み合わせると、絶対値の上からの評価と下からの評価が得られます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.2-2 (絶対値の評価)">
+                <p><InlineMath math="|z| = 2" /> のとき、三角不等式より <InlineMath math="|z^2 + 3| \le |z|^2 + 3 = 7" /> であり、(5) より <InlineMath math="|z^2 + 3| \ge |z|^2 - 3 = 1" /> である。<InlineMath math="z = \pm 2" /> では <InlineMath math="|4 + 3| = 7" />、<InlineMath math="z = \pm 2i" /> では <InlineMath math="|-4 + 3| = 1" /> となるので、どちらの評価も等号が達成され、これ以上改善できない。このような評価は、Chapter 7 で積分の値を見積もるときに繰り返し用いる。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -136,78 +68,72 @@ export default function ComplexPlaneAndPolarForm() {
             <h2 className="text-2xl font-bold mt-8 mb-6">偏角と極形式</h2>
 
             <p>
-                平面上の点は、直交座標 <InlineMath math="(a, b)" /> だけでなく、原点からの距離 <InlineMath math="r" /> と、実軸正の向きとのなす角 <InlineMath math="\theta" /> によっても指定できます。
+                原点からの距離 <InlineMath math="|z|" /> に加えて、原点から見た方向を角度で表すと、複素数を極座標で表示できます。
             </p>
 
-            <ContentBox type="definition" title="Definition 1.2-3 (偏角：arg)">
-                <p>
-                    <InlineMath math="z \neq 0" /> に対して、実軸の正の向きとベクトル <InlineMath math="z" /> のなす角を <InlineMath math="\theta" /> とするとき、これを <InlineMath math="z" /> の<strong>偏角 (argument)</strong> といい、 <InlineMath math="\arg z" /> と記す。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>偏角は <InlineMath math="2\pi" /> の整数倍の不確定性を持つ。</li>
-                    <li><InlineMath math="-\pi < \theta \le \pi" /> の範囲にある偏角を<strong>主値 (principal value)</strong> と呼び、 <InlineMath math="\text{Arg}\,z" /> と記す。</li>
-                </ul>
+            <ContentBox type="definition" title="Definition 1.2-2 (偏角と極形式)">
+                <p><InlineMath math="z \neq 0" /> に対し、<InlineMath math="z = |z|(\cos\theta + i\sin\theta)" /> を満たす実数 <InlineMath math="\theta" /> を <InlineMath math="z" /> の<b>偏角（argument）</b>といい、<InlineMath math="\arg z" /> で表す。偏角は <InlineMath math="2\pi" /> の整数倍の差を除いて定まる。偏角のうち <InlineMath math="-\pi < \theta \le \pi" /> を満たすものはただ1つであり、これを<b>偏角の主値（principal value）</b>といい <InlineMath math="\mathrm{Arg}\, z" /> で表す。<InlineMath math="r = |z|" /> と偏角 <InlineMath math="\theta" /> による表示 <InlineMath math="z = r(\cos\theta + i\sin\theta)" /> を <InlineMath math="z" /> の<b>極形式（polar form）</b>という。<InlineMath math="z = 0" /> の偏角は定めない。</p>
+
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 1.2-4 (極形式)">
-                <p>
-                    <InlineMath math="r = |z|, \, \theta = \arg z" /> とするとき、複素数 <InlineMath math="z" /> を
-                    <BlockMath math="z = r(\cos \theta + i \sin \theta)" />
-                    と表すことを<strong>極形式 (polar form)</strong> と呼ぶ。
-                </p>
+            <ContentBox type="example" title="Example 1.2-3 (極形式の計算)">
+                <p><InlineMath math="1 + i" /> は <InlineMath math="|1 + i| = \sqrt{2}" /> で、点 <InlineMath math="(1, 1)" /> は実軸の正の方向から角 <InlineMath math="\pi/4" /> の方向にあるので <InlineMath math="1 + i = \sqrt{2}(\cos(\pi/4) + i\sin(\pi/4))" />、<InlineMath math="\mathrm{Arg}(1 + i) = \pi/4" /> である。<InlineMath math="-1" /> は <InlineMath math="\mathrm{Arg}(-1) = \pi" /> である（主値の範囲は <InlineMath math="\pi" /> を含み <InlineMath math="-\pi" /> を含まない）。<InlineMath math="-\sqrt{3} - i" /> は絶対値 <InlineMath math="2" /> で、<InlineMath math="\cos\theta = -\sqrt{3}/2" />、<InlineMath math="\sin\theta = -1/2" /> を満たす <InlineMath math="(-\pi, \pi]" /> の <InlineMath math="\theta" /> は <InlineMath math="-5\pi/6" /> なので、<InlineMath math="\mathrm{Arg}(-\sqrt{3} - i) = -5\pi/6" /> である。</p>
+
             </ContentBox>
 
             <p>
-                極形式を用いると、複素数の積を非常に簡潔に記述できます。
+                極形式を使うと、積の幾何学的意味が明らかになります。
             </p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <ContentBox type="proposition" title="Proposition 1.2-2 (積と商の極形式)">
+                <p><InlineMath math="z = r(\cos\theta + i\sin\theta)" />、<InlineMath math="w = s(\cos\varphi + i\sin\varphi)" /> に対し</p>
+                <BlockMath math="zw = rs\bigl(\cos(\theta + \varphi) + i\sin(\theta + \varphi)\bigr)" />
+                <p className="mt-2">が成り立つ。<InlineMath math="w \neq 0" /> なら <InlineMath math="z/w = (r/s)\bigl(\cos(\theta - \varphi) + i\sin(\theta - \varphi)\bigr)" /> である。とくに <InlineMath math="z, w \neq 0" /> のとき、<InlineMath math="\theta + \varphi" /> は <InlineMath math="zw" /> の偏角の1つであり、<InlineMath math="\arg(zw) = \arg z + \arg w" /> が <InlineMath math="2\pi" /> の整数倍の差を除いて成り立つ。</p>
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">積の幾何学的意味</h2>
-
-            <p>
-                複素数の積を極形式で考えると、幾何学的な回転と拡大の性質が見えてきます。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 1.2-2 (積と偏角)">
-                <p>
-                    <InlineMath math="z_1 = r_1(\cos \theta_1 + i \sin \theta_1), \, z_2 = r_2(\cos \theta_2 + i \sin \theta_2)" /> のとき、
-                    <BlockMath math="z_1 z_2 = r_1 r_2 \{ \cos(\theta_1 + \theta_2) + i \sin(\theta_1 + \theta_2) \}" />
-                    すなわち、複素数の積は「<strong>絶対値の積</strong>」と「<strong>偏角の和</strong>」によって得られる。
-                </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定義通りに積を計算し、三角関数の加法定理を適用する：
-                    <BlockMath math="\begin{aligned} z_1 z_2 &= r_1 r_2 (\cos \theta_1 + i \sin \theta_1)(\cos \theta_2 + i \sin \theta_2) \\ &= r_1 r_2 \{ (\cos \theta_1 \cos \theta_2 - \sin \theta_1 \sin \theta_2) \\ &\quad + i(\sin \theta_1 \cos \theta_2 + \cos \theta_1 \sin \theta_2) \} \\ &= r_1 r_2 \{ \cos(\theta_1 + \theta_2) + i \sin(\theta_1 + \theta_2) \} \end{aligned}" />
-                </p>
+                <p>積を展開して三角関数の加法定理を用いると</p>
+                <BlockMath math="\begin{aligned} zw &= rs\bigl((\cos\theta\cos\varphi - \sin\theta\sin\varphi) + i(\sin\theta\cos\varphi + \cos\theta\sin\varphi)\bigr) \\ &= rs\bigl(\cos(\theta + \varphi) + i\sin(\theta + \varphi)\bigr) \end{aligned}" />
+                <p className="mt-2">となる。商については、<InlineMath math="u = (r/s)(\cos(\theta - \varphi) + i\sin(\theta - \varphi))" /> とおくと、前半より <InlineMath math="uw = r(\cos\theta + i\sin\theta) = z" /> となるので <InlineMath math="u = z/w" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                これは、複素数 <InlineMath math="w" /> を掛けるという操作が、複素平面上では「<strong>原点中心に <InlineMath math="|w|" /> 倍拡大し、 <InlineMath math="\arg w" /> だけ回転させる</strong>」ことに相当することを意味しています。
+                この公式を用いると、三角関数の値を複素数の計算から求めることもできます。
             </p>
 
-            <ContentBox type="example" title="Example 1.2-1 (極形式の計算)">
-                <p>
-                    <InlineMath math="z = 1 + i" /> と <InlineMath math="w = \sqrt{3} - i" /> の積を考える。
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li><InlineMath math="z = \sqrt{2}(\cos \frac{\pi}{4} + i \sin \frac{\pi}{4})" /></li>
-                    <li><InlineMath math="w = 2(\cos (-\frac{\pi}{6}) + i \sin (-\frac{\pi}{6}))" /></li>
-                    <li><InlineMath math="zw = 2\sqrt{2}(\cos (\frac{\pi}{4} - \frac{\pi}{6}) + i \sin (\frac{\pi}{4} - \frac{\pi}{6})) = 2\sqrt{2}(\cos \frac{\pi}{12} + i \sin \frac{\pi}{12})" /></li>
-                </ul>
+            <ContentBox type="example" title="Example 1.2-4 (積の極形式から三角関数の値を求める)">
+                <p><InlineMath math="1 + i = \sqrt{2}(\cos(\pi/4) + i\sin(\pi/4))" />、<InlineMath math="\sqrt{3} + i = 2(\cos(\pi/6) + i\sin(\pi/6))" /> なので、Proposition 1.2-2 より</p>
+                <BlockMath math="(1 + i)(\sqrt{3} + i) = 2\sqrt{2}\left(\cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}\right)" />
+                <p className="mt-2">である。一方、直接展開すると <InlineMath math="(1 + i)(\sqrt{3} + i) = (\sqrt{3} - 1) + (\sqrt{3} + 1)i" /> である。実部を比べて</p>
+                <BlockMath math="\cos\frac{5\pi}{12} = \frac{\sqrt{3} - 1}{2\sqrt{2}} = \frac{\sqrt{6} - \sqrt{2}}{4}" />
+                <p className="mt-2">を得る。</p>
+
             </ContentBox>
+
+            <p>
+                偏角の加法性は「<InlineMath math="2\pi" /> の整数倍の差を除いて」成り立つものであり、主値については注意が必要です。
+            </p>
+
+            <ContentBox type="remark" title="主値の加法性と積の幾何学的意味">
+                <p><InlineMath math="\mathrm{Arg}(zw) = \mathrm{Arg}\, z + \mathrm{Arg}\, w" /> は一般には成り立ちません。たとえば <InlineMath math="z = w = -1" /> なら <InlineMath math="\mathrm{Arg}\, z + \mathrm{Arg}\, w = 2\pi" /> ですが、<InlineMath math="zw = 1" /> なので <InlineMath math="\mathrm{Arg}(zw) = 0" /> です。右辺が <InlineMath math="(-\pi, \pi]" /> からはみ出すと、<InlineMath math="2\pi" /> だけずれます。</p>
+                <p className="mt-2">幾何学的には、Proposition 1.2-2 は「<InlineMath math="w" /> を掛ける写像 <InlineMath math="z \mapsto wz" /> は、原点を中心とする角 <InlineMath math="\arg w" /> の回転と <InlineMath math="|w|" /> 倍の拡大の合成である」ことを意味します。とくに <InlineMath math="i" /> を掛けることは <InlineMath math="\pi/2" /> の回転です。</p>
+
+            </ContentBox>
+
+            <p>
+                本節の要点をまとめます。
+            </p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>複素平面</strong>：複素数 <InlineMath math="a + bi" /> を点 <InlineMath math="(a, b)" /> として可視化したもの。</li>
-                    <li><strong>絶対値 <InlineMath math="|z|" /></strong>：原点からの距離。三角不等式 <InlineMath math="|z+w| \le |z|+|w|" /> を満たす。</li>
-                    <li><strong>極形式</strong>： <InlineMath math="r(\cos \theta + i \sin \theta)" />。角度と距離による表現。</li>
-                    <li><strong>積の図形的意味</strong>：原点中心の回転と拡大。偏角は足し算、絶対値は掛け算になる。</li>
+                    <li>複素数 <InlineMath math="a + bi" /> を点 <InlineMath math="(a, b)" /> と見なしたものが複素平面であり、<InlineMath math="|z - w|" /> は2点間の距離である。</li>
+                    <li><InlineMath math="|z|^2 = z\overline{z}" />、<InlineMath math="|zw| = |z||w|" />、三角不等式 <InlineMath math="|z + w| \le |z| + |w|" />、<InlineMath math="\bigl||z| - |w|\bigr| \le |z - w|" /> が成り立つ。</li>
+                    <li><InlineMath math="z \neq 0" /> は極形式 <InlineMath math="z = r(\cos\theta + i\sin\theta)" /> で表され、偏角の主値 <InlineMath math="\mathrm{Arg}\, z" /> は <InlineMath math="(-\pi, \pi]" /> にとる。</li>
+                    <li>積では絶対値が掛け合わされ、偏角が加わる。ただし主値の加法性は成り立たない。</li>
                 </ul>
             </ContentBox>
         </section>

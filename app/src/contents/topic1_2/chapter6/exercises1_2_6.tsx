@@ -11,7 +11,7 @@ export default function Exercises1_2_Chapter6() {
                     <p>長方形領域上の二重積分に関するフビニの定理を述べよ。また、<InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq 2\}" /> として <InlineMath math="\iint_D (x + y)\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x, y)" /> が長方形領域 <InlineMath math="D = \{(x, y) \mid a \leq x \leq b,\ c \leq y \leq d\}" /> 上で連続ならば、二重積分は累次積分で計算でき、積分の順序によらない（Theorem 6.1-1）。</p>
-                        <BlockMath math="\iint_D f(x, y)\,dx\,dy = \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx = \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy" />
+                        <BlockMath math="\begin{aligned} \iint_D f(x, y)\,dx\,dy &= \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx \\ &= \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy \end{aligned}" />
                         <p className="mt-2"><InlineMath math="y" /> から先に積分すると</p>
                         <BlockMath math="\int_0^1 \left(\int_0^2 (x + y)\,dy\right)dx = \int_0^1 (2x + 2)\,dx = 1 + 2 = 3" />
                         <p className="mt-2">である。</p>
@@ -46,7 +46,7 @@ export default function Exercises1_2_Chapter6() {
                     <p><InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ x^2 \leq y \leq x\}" /> とする。<InlineMath math="\iint_D xy\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="D" /> は縦線領域なので、<InlineMath math="y" /> から先に積分する（§6.1 備考）。</p>
-                        <BlockMath math="\iint_D xy\,dx\,dy = \int_0^1 x\Bigl[\frac{y^2}{2}\Bigr]_{x^2}^{x}dx = \frac{1}{2}\int_0^1 (x^3 - x^5)\,dx = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{24}" />
+                        <BlockMath math="\begin{aligned} \iint_D xy\,dx\,dy &= \int_0^1 x\Bigl[\frac{y^2}{2}\Bigr]_{x^2}^{x}dx \\ &= \frac{1}{2}\int_0^1 (x^3 - x^5)\,dx = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{24} \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -56,7 +56,7 @@ export default function Exercises1_2_Chapter6() {
                     <BlockMath math="\int_0^2 \left(\int_{x/2}^1 \cos(y^2)\,dy\right)dx" />
                     <ExerciseSolution>
                         <p><InlineMath math="\cos(y^2)" /> の原始関数は初等関数で表せないので、このままでは内側の積分を計算できない。積分領域は <InlineMath math="0 \leq x \leq 2" />、<InlineMath math="\frac{x}{2} \leq y \leq 1" /> であり、これは横線領域 <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="0 \leq x \leq 2y" /> と同じである（§6.1 備考、Example 6.1-1）。よって</p>
-                        <BlockMath math="\int_0^1 \left(\int_0^{2y} \cos(y^2)\,dx\right)dy = \int_0^1 2y\cos(y^2)\,dy = \Bigl[\sin(y^2)\Bigr]_0^1 = \sin 1" />
+                        <BlockMath math="\begin{aligned} \int_0^1 \left(\int_0^{2y} \cos(y^2)\,dx\right)dy &= \int_0^1 2y\cos(y^2)\,dy \\ &= \Bigl[\sin(y^2)\Bigr]_0^1 = \sin 1 \end{aligned}" />
                         <p className="mt-2">である。最後の積分は <InlineMath math="t = y^2" /> の置換による（Theorem 3.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -76,7 +76,7 @@ export default function Exercises1_2_Chapter6() {
                         <p><InlineMath math="D" /> は <InlineMath math="0 \leq u \leq 2" />、<InlineMath math="-1 \leq v \leq 1" /> に対応する。<InlineMath math="x = \frac{u + v}{2}" />、<InlineMath math="y = \frac{u - v}{2}" /> なので、ヤコビアン（Definition 6.3-1）は</p>
                         <BlockMath math="J = \det\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{pmatrix} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2}" />
                         <p className="mt-2">であり、<InlineMath math="|J| = \frac{1}{2}" /> である。Theorem 6.3-1 より</p>
-                        <BlockMath math="\iint_D (x - y)^2e^{x+y}\,dx\,dy = \frac{1}{2}\int_{-1}^1 v^2\,dv\int_0^2 e^u\,du = \frac{1}{2} \cdot \frac{2}{3} \cdot (e^2 - 1) = \frac{e^2 - 1}{3}" />
+                        <BlockMath math="\begin{aligned} \iint_D (x - y)^2e^{x+y}\,dx\,dy &= \frac{1}{2}\int_{-1}^1 v^2\,dv\int_0^2 e^u\,du \\ &= \frac{1}{2} \cdot \frac{2}{3} \cdot (e^2 - 1) = \frac{e^2 - 1}{3} \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -90,7 +90,7 @@ export default function Exercises1_2_Chapter6() {
                     <BlockMath math="\int_0^1 \left(\int_0^x f(y)\,dy\right)dx = \int_0^1 (1 - y)f(y)\,dy" />
                     <ExerciseSolution>
                         <p>左辺は、縦線領域 <InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq x\}" /> 上の二重積分 <InlineMath math="\iint_D f(y)\,dx\,dy" /> の累次積分である。同じ <InlineMath math="D" /> は横線領域 <InlineMath math="\{(x, y) \mid 0 \leq y \leq 1,\ y \leq x \leq 1\}" /> とも表せる。被積分関数は <InlineMath math="D" /> 上で連続なので、<InlineMath math="x" /> から先に積分してもよい（§6.1 備考）。よって</p>
-                        <BlockMath math="\iint_D f(y)\,dx\,dy = \int_0^1 \left(\int_y^1 f(y)\,dx\right)dy = \int_0^1 (1 - y)f(y)\,dy" />
+                        <BlockMath math="\begin{aligned} \iint_D f(y)\,dx\,dy &= \int_0^1 \left(\int_y^1 f(y)\,dx\right)dy \\ &= \int_0^1 (1 - y)f(y)\,dy \end{aligned}" />
                         <p className="mt-2">であり、等式が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -102,7 +102,7 @@ export default function Exercises1_2_Chapter6() {
                         <p>直円錐を、底面が <InlineMath math="xy" /> 平面上の円板 <InlineMath math="x^2 + y^2 \leq a^2" /> で頂点が <InlineMath math="(0, 0, h)" /> にある立体とする。円柱座標（Definition 6.4-2）では、中心軸からの距離 <InlineMath math="r" /> における高さが <InlineMath math="h\left(1 - \frac{r}{a}\right)" /> なので、立体は</p>
                         <BlockMath math="0 \leq r \leq a, \qquad 0 \leq \theta \leq 2\pi, \qquad 0 \leq z \leq h\left(1 - \frac{r}{a}\right)" />
                         <p className="mt-2">と表される。体積は被積分関数 <InlineMath math="1" /> の三重積分で（§6.2 備考）、<InlineMath math="dx\,dy\,dz = r\,dr\,d\theta\,dz" />（Proposition 6.4-2）なので</p>
-                        <BlockMath math="V = \int_0^{2\pi}\int_0^a h\left(1 - \frac{r}{a}\right)r\,dr\,d\theta = 2\pi h\left(\frac{a^2}{2} - \frac{a^2}{3}\right) = \frac{1}{3}\pi a^2h" />
+                        <BlockMath math="\begin{aligned} V &= \int_0^{2\pi}\int_0^a h\left(1 - \frac{r}{a}\right)r\,dr\,d\theta \\ &= 2\pi h\left(\frac{a^2}{2} - \frac{a^2}{3}\right) = \frac{1}{3}\pi a^2h \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

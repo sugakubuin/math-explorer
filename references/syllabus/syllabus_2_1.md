@@ -77,7 +77,7 @@
   - Example 1.4-4 ($\mathrm{Span}\{\boldsymbol{v}_1,\boldsymbol{v}_2\}=\mathrm{Span}\{\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_1+\boldsymbol{v}_2\}$ の確認；追加したベクトルが既存の線形結合のためスパンが変わらない)
 
 ### §1.5 部分空間の和と直和
-**内容:** 部分空間の共通部分、和空間と次元定理、直和の条件
+**内容:** 部分空間の共通部分、和空間の次元公式、直和の条件
 
 - **1. 共通部分と和空間**
   - Definition 1.5-1 (部分空間の共通部分（Intersection）・和空間（Sum）：$W_1\cap W_2$ と $W_1+W_2=\{\boldsymbol{x}_1+\boldsymbol{x}_2 \mid \boldsymbol{x}_i\in W_i\}$)
@@ -162,7 +162,7 @@
   - Proof (ステイニッツの交換補題：基底を構成するベクトルを順に交換して、独立な集合の個数は生成系の個数以下であることを示し、これを2つの基底の双方向に適用する)
   - Example 2.3-5 (異なる基底でも個数が一致する確認：$\mathbb{R}[x]_{\leq 2}$ の基底 $\{1,x,x^2\}$ と $\{1,1+x,1+x+x^2\}$ はともに3個で、後者が基底であることを $1,x,x^2$ を係数比較で表して確認)
 
-### §2.4 次元と拡張定理
+### §2.4 次元と基底の拡張定理
 **内容:** 次元の定義、線形独立なベクトル群の基底への拡張
 
 - **1. 次元の定義**
@@ -228,7 +228,7 @@
   - Example 3.1-7 ($f(\boldsymbol{x})=A\boldsymbol{x}$、$g(\boldsymbol{y})=B\boldsymbol{y}$ の合成 $g\circ f$ が $\boldsymbol{x}\mapsto BA\boldsymbol{x}$ で与えられることの計算)
 
 ### §3.2 核と像
-**内容:** 核 Ker と像 Im の定義、これらが部分空間となることの確認
+**内容:** 核$\mathrm{Ker}$と像$\mathrm{Im}$の定義、これらが部分空間となることの確認
 
 - **1. 核と像の定義**
   - Definition 3.2-1 (核（Kernel）：$\ker f=\{\boldsymbol{v}\in V \mid f(\boldsymbol{v})=\boldsymbol{0}_W\}$)
@@ -250,8 +250,8 @@
   - Proof (単射なら $f(\boldsymbol{v})=\boldsymbol{0}=f(\boldsymbol{0})$ より $\boldsymbol{v}=\boldsymbol{0}$；逆に $f(\boldsymbol{x})=f(\boldsymbol{y})$ なら $\boldsymbol{x}-\boldsymbol{y}\in\ker f$)
   - Example 3.2-4 (Example 3.2-1 の $f$ は $\ker f\neq\{\boldsymbol{0}\}$ ゆえ単射でなく、$\mathrm{Im}\,f=\mathbb{R}^2$ ゆえ全射である；$g(x,y)=(x+y,\,x-y)$ は $\ker g=\{\boldsymbol{0}\}$ より単射であることの確認)
 
-### §3.3 次元公式（核・像定理）
-**内容:** 次元定理の証明、単射と全射の判定
+### §3.3 次元定理
+**内容:** 次元定理（階数と退化次数の関係）の証明、単射と全射の判定
 
 - **1. 次元定理**
   - Theorem 3.3-1 (次元定理（核・像定理、Rank-Nullity Theorem）：$\dim V=\dim\ker f+\dim\mathrm{Im}\,f$)
@@ -507,10 +507,10 @@
   - Example 6.3-3 (Example 6.3-1 の $A$ に対し $A-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ が $(A-2I)^2=O$ を満たすことの確認；固有ベクトルを補う「広義固有ベクトル」の必要性を示す)
 
 ## Chapter 7: ジョルダン標準形
-**テーマ:** 一般固有空間（広義固有空間）、ジョルダン細胞、最小多項式
+**テーマ:** 広義固有空間、ジョルダン細胞、最小多項式
 
 ### §7.1 広義固有空間
-**内容:** 幾何的重複度が代数的重複度を下回る場合の拡張固有空間
+**内容:** 広義固有空間の定義と、幾何的重複度が代数的重複度より小さい場合の役割
 
 - **1. 広義固有空間の定義**
   - Definition 7.1-1 (広義固有空間（一般固有空間、Generalized Eigenspace）：固有値 $\lambda$ に対し $W_k(\lambda)=\ker(A-\lambda I)^k$ の増大列の極限 $\widetilde{W}(\lambda)=\bigcup_k W_k(\lambda)$)
@@ -551,7 +551,7 @@
   - Example 7.3-1 ($A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ は $A-2I\neq O$、$(A-2I)^2=O$ より $\mu_A(t)=(t-2)^2$；$A=2I$ では $\mu_A(t)=t-2$)
   - Proposition 7.3-1 (最小多項式の性質：$m(A)=O$ を満たす任意の多項式は $\mu_A(t)$ で割り切れる；特に $\mu_A(t)$ は一意に定まる)
   - Proof (割り算 $m=q\mu_A+r$ で余り $r$ が $r(A)=O$ かつ $\deg r<\deg\mu_A$ となることから $r=0$)
-  - Theorem 7.3-1 (ケーリー・ハミルトンの定理（Cayley-Hamilton Theorem）：$\Phi_A(A)=O$；したがって $\mu_A(t)$ は $\Phi_A(t)$ を割り切る)
+  - Theorem 7.3-1 (ケーリー＝ハミルトンの定理（Cayley-Hamilton Theorem）：$\Phi_A(A)=O$；したがって $\mu_A(t)$ は $\Phi_A(t)$ を割り切る)
   - Proof (Theorem 7.1-1 により $\mathbb{C}^n=\bigoplus\widetilde{W}(\lambda_i)$ で $(A-\lambda_i I)^{a_i}$ は $\widetilde{W}(\lambda_i)$ 上で零；したがって $\Phi_A(A)=\prod(A-\lambda_i I)^{a_i}$ はすべての成分空間で零写像)
   - Example 7.3-2 (2次行列での確認：$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ の $\Phi_A(t)=t^2-5t-2$ に対し $A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}$ を代入して $A^2-5A-2I=O$ を確認)
   - Remark (誤った証明「$t$ に $A$ を代入して $\det(AI-A)=0$」は行列式の中のスカラー $t$ と行列の代入を混同しているため無効)
@@ -579,10 +579,10 @@
   - Remark (ジョルダン標準形は対角化不可能な行列のべき乗、行列指数関数、線形微分方程式系の解の構造（詳細は微分方程式I（2-6）を参照）に応用される)
 
 ## Chapter 8: 内積空間
-**テーマ:** 内積の公理、ノルム、コーシー・シュワルツの不等式
+**テーマ:** 内積の公理、ノルム、コーシー＝シュワルツの不等式
 
 ### §8.1 内積の公理と例
-**内容:** 正値性・対称性・双線形性、標準内積や関数空間の内積
+**内容:** 正値性・対称性（エルミート性）・線形性、標準内積や関数空間の内積
 
 - **1. 内積の定義**
   - Definition 8.1-1 (内積・内積空間（Inner Product、Inner Product Space）：実ベクトル空間 $V$ 上で対称性・双線形性・正値性 $\langle\boldsymbol{x},\boldsymbol{x}\rangle>0$（$\boldsymbol{x}\neq\boldsymbol{0}$）を満たす $\langle\cdot,\cdot\rangle$)
@@ -610,21 +610,21 @@
 
 - **2. 三角不等式**
   - Theorem 8.2-1 (三角不等式（Triangle Inequality）：$\|\boldsymbol{x}+\boldsymbol{y}\|\leq\|\boldsymbol{x}\|+\|\boldsymbol{y}\|$)
-  - Proof (両辺を2乗し、内積の展開から交差項 $2\langle\boldsymbol{x},\boldsymbol{y}\rangle$ をコーシー・シュワルツの不等式（§8.3、証明はこの定理に依存しない）で評価する)
+  - Proof (両辺を2乗し、内積の展開から交差項 $2\langle\boldsymbol{x},\boldsymbol{y}\rangle$ をコーシー＝シュワルツの不等式（§8.3、証明はこの定理に依存しない）で評価する)
   - Example 8.2-4 ($\boldsymbol{x}=(3,4)$、$\boldsymbol{y}=(1,0)$：$\|\boldsymbol{x}+\boldsymbol{y}\|=\|(4,4)\|=4\sqrt{2}\approx 5.66\leq 6=5+1$ の確認；平行なベクトル $(3,4)$ と $(6,8)$ では等号が成立すること)
 
-### §8.3 コーシー・シュワルツの不等式
+### §8.3 コーシー＝シュワルツの不等式
 **内容:** 不等式の証明と等号成立条件、なす角の定義
 
-- **1. コーシー・シュワルツの不等式**
-  - Theorem 8.3-1 (コーシー・シュワルツの不等式（Cauchy-Schwarz Inequality）：$|\langle\boldsymbol{x},\boldsymbol{y}\rangle|\leq\|\boldsymbol{x}\|\|\boldsymbol{y}\|$；等号成立は $\boldsymbol{x},\boldsymbol{y}$ が線形従属のとき、かつそのときに限る)
+- **1. コーシー＝シュワルツの不等式**
+  - Theorem 8.3-1 (コーシー＝シュワルツの不等式（Cauchy-Schwarz Inequality）：$|\langle\boldsymbol{x},\boldsymbol{y}\rangle|\leq\|\boldsymbol{x}\|\|\boldsymbol{y}\|$；等号成立は $\boldsymbol{x},\boldsymbol{y}$ が線形従属のとき、かつそのときに限る)
   - Proof ($\boldsymbol{y}\neq\boldsymbol{0}$ のとき $\|\boldsymbol{x}-t\boldsymbol{y}\|^2\geq 0$ を $t$ の2次式とみなして判別式 $\leq 0$ を用いる；等号は判別式が $0$ となり $\boldsymbol{x}=t\boldsymbol{y}$ をとれる場合)
   - Example 8.3-1 ($\boldsymbol{x}=(1,2,3)$、$\boldsymbol{y}=(2,0,1)$：$\langle\boldsymbol{x},\boldsymbol{y}\rangle=5$、$\|\boldsymbol{x}\|^2=14$、$\|\boldsymbol{y}\|^2=5$ より $25\leq 70$ の確認)
   - Example 8.3-2 (等号の成立：$\boldsymbol{x}=(1,2)$、$\boldsymbol{y}=(2,4)$ で $\langle\boldsymbol{x},\boldsymbol{y}\rangle^2=100=5\cdot 20=\|\boldsymbol{x}\|^2\|\boldsymbol{y}\|^2$)
   - Example 8.3-3 (関数空間：$C[0,1]$ の $f=1$、$g=x$ に対し $\langle f,g\rangle=1/2$、$\|f\|^2=1$、$\|g\|^2=1/3$ より $1/4\leq 1/3$ の確認)
 
 - **2. なす角**
-  - Definition 8.3-1 (ベクトルのなす角（Angle Between Vectors）：非零ベクトル $\boldsymbol{x},\boldsymbol{y}$ に対し $\cos\theta=\dfrac{\langle\boldsymbol{x},\boldsymbol{y}\rangle}{\|\boldsymbol{x}\|\|\boldsymbol{y}\|}$ で定まる $\theta\in[0,\pi]$；コーシー・シュワルツの不等式によりこの比は $[-1,1]$ に入る)
+  - Definition 8.3-1 (ベクトルのなす角（Angle Between Vectors）：非零ベクトル $\boldsymbol{x},\boldsymbol{y}$ に対し $\cos\theta=\dfrac{\langle\boldsymbol{x},\boldsymbol{y}\rangle}{\|\boldsymbol{x}\|\|\boldsymbol{y}\|}$ で定まる $\theta\in[0,\pi]$；コーシー＝シュワルツの不等式によりこの比は $[-1,1]$ に入る)
   - Example 8.3-4 ($(1,0,1)$ と $(0,1,1)$ のなす角：$\cos\theta=1/2$ より $\theta=\pi/3$)
   - Remark (関数空間でも角度が定義でき、$C[-\pi,\pi]$ の $\sin x$ と $\cos x$ は $\cos\theta=0$、すなわち直交する)
 
@@ -669,7 +669,7 @@
   - Example 8.5-5 (Example 8.5-1 の $P$ に対し $I-P=\frac{1}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ が直線 $\mathrm{Span}\{(1,-1)\}$ への射影であることの確認)
 
 ## Chapter 9: 正規直交基底
-**テーマ:** グラム・シュミットの直交化法、QR分解
+**テーマ:** グラム＝シュミットの直交化法、QR分解
 
 ### §9.1 正規直交系と正規直交基底
 **内容:** 正規直交基底の性質、フーリエ係数による表示
@@ -691,11 +691,11 @@
   - Example 9.1-5 (Example 9.1-4 の確認：$\|\boldsymbol{v}\|^2=10=(2\sqrt{2})^2+(\sqrt{2})^2=8+2$)
   - Remark (各項 $\langle\boldsymbol{v},\boldsymbol{u}_i\rangle\boldsymbol{u}_i$ は $\boldsymbol{u}_i$ の張る直線への直交射影（§8.5）であり、正規直交基底は座標が内積だけで求まる点が利点である)
 
-### §9.2 グラム・シュミット直交化のアルゴリズム
+### §9.2 グラム＝シュミット直交化のアルゴリズム
 **内容:** 正規直交系を構成するアルゴリズムの導出
 
-- **1. グラム・シュミットの直交化定理**
-  - Theorem 9.2-1 (グラム・シュミットの直交化定理（Gram-Schmidt Process）：線形独立な $\boldsymbol{v}_1,\dots,\boldsymbol{v}_k$ に対し、$\boldsymbol{w}_m=\boldsymbol{v}_m-\sum_{j<m}\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle\boldsymbol{u}_j$、$\boldsymbol{u}_m=\boldsymbol{w}_m/\|\boldsymbol{w}_m\|$ とすると $\{\boldsymbol{u}_i\}$ は正規直交系で、各 $m$ について $\mathrm{Span}\{\boldsymbol{u}_1,\dots,\boldsymbol{u}_m\}=\mathrm{Span}\{\boldsymbol{v}_1,\dots,\boldsymbol{v}_m\}$)
+- **1. グラム＝シュミットの直交化定理**
+  - Theorem 9.2-1 (グラム＝シュミットの直交化定理（Gram-Schmidt Process）：線形独立な $\boldsymbol{v}_1,\dots,\boldsymbol{v}_k$ に対し、$\boldsymbol{w}_m=\boldsymbol{v}_m-\sum_{j<m}\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle\boldsymbol{u}_j$、$\boldsymbol{u}_m=\boldsymbol{w}_m/\|\boldsymbol{w}_m\|$ とすると $\{\boldsymbol{u}_i\}$ は正規直交系で、各 $m$ について $\mathrm{Span}\{\boldsymbol{u}_1,\dots,\boldsymbol{u}_m\}=\mathrm{Span}\{\boldsymbol{v}_1,\dots,\boldsymbol{v}_m\}$)
   - Proof (帰納法：既に作った $\boldsymbol{u}_1,\dots,\boldsymbol{u}_{m-1}$ との内積が $\langle\boldsymbol{w}_m,\boldsymbol{u}_i\rangle=\langle\boldsymbol{v}_m,\boldsymbol{u}_i\rangle-\langle\boldsymbol{v}_m,\boldsymbol{u}_i\rangle=0$ となること；$\boldsymbol{w}_m\neq\boldsymbol{0}$ は $\boldsymbol{v}_m$ が前のスパンに属さないこと；スパンの一致は両者が互いの線形結合となることから)
   - Example 9.2-1 (2本のベクトルの直交化：$\boldsymbol{v}_1=(1,1)$、$\boldsymbol{v}_2=(1,0)$ から $\boldsymbol{u}_1=(1,1)/\sqrt{2}$、$\boldsymbol{w}_2=(1,0)-\tfrac{1}{\sqrt{2}}\boldsymbol{u}_1=(1/2,-1/2)$、$\boldsymbol{u}_2=(1,-1)/\sqrt{2}$ の計算)
 
@@ -703,16 +703,16 @@
   - Remark (各段階で既に求めた方向の成分を引き算して残りを直交成分として取り出す「彫刻」の操作；$\langle\boldsymbol{v}_m,\boldsymbol{u}_j\rangle\boldsymbol{u}_j$ は直交射影である)
   - Example 9.2-2 (線形従属な入力：$\boldsymbol{v}_1=(1,0)$、$\boldsymbol{v}_2=(0,1)$、$\boldsymbol{v}_3=(1,1)$ では $\boldsymbol{w}_3=(1,1)-(1,0)-(0,1)=\boldsymbol{0}$ となり、線形従属性が $\boldsymbol{w}_m=\boldsymbol{0}$ として検出されることの確認)
 
-### §9.3 グラム・シュミット法の計算例
+### §9.3 グラム＝シュミット法の計算例
 **内容:** 具体例による正規直交基底の構成
 
 - **1. 数ベクトル空間と多項式空間での計算**
-  - Example 9.3-1 ($\mathbb{R}^3$ における正規直交基底の構成：線形独立な3ベクトルからグラム・シュミット法で $\boldsymbol{u}_1,\boldsymbol{u}_2,\boldsymbol{u}_3$ を順に求める計算)
+  - Example 9.3-1 ($\mathbb{R}^3$ における正規直交基底の構成：線形独立な3ベクトルからグラム＝シュミット法で $\boldsymbol{u}_1,\boldsymbol{u}_2,\boldsymbol{u}_3$ を順に求める計算)
   - Example 9.3-2 (多項式空間の直交化：$\mathbb{R}[x]_{\leq 2}$ に内積 $\langle f,g\rangle=\int_{-1}^{1}fg\,dx$ を入れ、$1,x,x^2$ から $\boldsymbol{u}_1=1/\sqrt{2}$、$\boldsymbol{u}_2=\sqrt{3/2}\,x$、$\boldsymbol{w}_3=x^2-1/3$（$\|\boldsymbol{w}_3\|^2=8/45$）、$\boldsymbol{u}_3=\sqrt{45/8}\,(x^2-1/3)$ を得る計算（ルジャンドル多項式））
 
 - **2. 正規直交基底の存在と部分空間**
   - Corollary 9.3-1 (有限次元内積空間は正規直交基底をもち、任意の正規直交系は正規直交基底に拡張できる)
-  - Proof (任意の基底にグラム・シュミットの直交化定理を適用する；拡張は Theorem 2.4-1 の拡張と合わせて直交化する)
+  - Proof (任意の基底にグラム＝シュミットの直交化定理を適用する；拡張は Theorem 2.4-1 の拡張と合わせて直交化する)
   - Example 9.3-3 (平面の正規直交基底：$\mathbb{R}^3$ の平面 $x+y+z=0$ の基底 $(1,-1,0)$、$(0,1,-1)$ から $\boldsymbol{u}_1=(1,-1,0)/\sqrt{2}$、$\boldsymbol{w}_2=(1/2,1/2,-1)$、$\boldsymbol{u}_2=(1,1,-2)/\sqrt{6}$ を得ることの計算)
   - Remark (各ステップで途中の $\boldsymbol{w}_m$ をスカラー倍で整数ベクトルにしてから正規化すると計算が楽になる)
 
@@ -721,7 +721,7 @@
 
 - **1. QR分解の存在と一意性**
   - Theorem 9.4-1 (QR分解（QR Decomposition）の存在：列フルランクな $m\times n$ 実行列 $A$ は、列が正規直交な $Q$ と対角成分が正の上三角行列 $R$ の積 $A=QR$ に書ける)
-  - Proof (列ベクトルにグラム・シュミット法を適用して $\boldsymbol{a}_j=\sum_{i\leq j}\langle\boldsymbol{a}_j,\boldsymbol{u}_i\rangle\boldsymbol{u}_i$ を行列の形に書き直す)
+  - Proof (列ベクトルにグラム＝シュミット法を適用して $\boldsymbol{a}_j=\sum_{i\leq j}\langle\boldsymbol{a}_j,\boldsymbol{u}_i\rangle\boldsymbol{u}_i$ を行列の形に書き直す)
   - Example 9.4-1 ($A=\begin{pmatrix}1&1\\1&0\\0&1\end{pmatrix}$ の QR分解：$\boldsymbol{u}_1=(1,1,0)/\sqrt{2}$、$\boldsymbol{u}_2=(1,-1,2)/\sqrt{6}$、$R=\begin{pmatrix}\sqrt{2}&1/\sqrt{2}\\0&\sqrt{6}/2\end{pmatrix}$ を求め、$QR$ が $A$ に一致することの確認)
   - Proposition 9.4-1 (QR分解の一意性：$R$ の対角成分を正と定めるとき、$A=QR$ は一意である)
   - Proof ($Q_1R_1=Q_2R_2$ とすると $Q_2^TQ_1=R_2R_1^{-1}$ は直交かつ上三角で対角成分が正であり、単位行列に限られる)
@@ -819,8 +819,8 @@
   - Example 11.2-2 (3次の例：$A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$ の固有ベクトル $(1,0,-1)^T$、$(1,-\sqrt{2},1)^T$、$(1,\sqrt{2},1)^T$（固有値 $2,\,2+\sqrt{2},\,2-\sqrt{2}$）が互いに直交することの確認)
 
 - **2. 重複固有値の場合**
-  - Proposition 11.2-1 (実対称行列の異なる固有空間は互いに直交し、同じ固有空間内ではグラム・シュミット法で正規直交基底をとれる)
-  - Proof (Theorem 11.2-1 を異なる固有空間の任意のベクトルに適用し、各固有空間にグラム・シュミットの直交化定理を適用する)
+  - Proposition 11.2-1 (実対称行列の異なる固有空間は互いに直交し、同じ固有空間内ではグラム＝シュミット法で正規直交基底をとれる)
+  - Proof (Theorem 11.2-1 を異なる固有空間の任意のベクトルに適用し、各固有空間にグラム＝シュミットの直交化定理を適用する)
   - Example 11.2-3 ($A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$：$W(2)=\mathrm{Span}\{(1,1,1)\}$ と $W(-1)=\{x+y+z=0\}$ は直交し、$W(-1)$ の正規直交基底 $(1,-1,0)/\sqrt{2}$、$(1,1,-2)/\sqrt{6}$ が Example 9.3-3 と同様に得られることの確認)
   - Remark (重複固有値の場合、同じ固有空間内のベクトルは自動では直交しない。基底を選んで直交化する必要がある)
 
@@ -885,7 +885,7 @@
   - Example 12.1-5 (非対称な行列による同じ二次形式：$B=\begin{pmatrix}1&4\\0&2\end{pmatrix}$ の $\boldsymbol{x}^TB\boldsymbol{x}=x^2+4xy+2y^2$ は対称行列 $\begin{pmatrix}1&2\\2&2\end{pmatrix}$ の二次形式と一致することの確認)
 
 ### §12.2 定値性の分類
-**内容:** 正定値・半正定値・負定値・不定の定義、主小行列式による判定
+**内容:** 正定値・半正定値・負定値・不定の定義、首座小行列式による判定（シルベスターの判定法）
 
 - **1. 定値性の定義**
   - Definition 12.2-1 (定値性（Definiteness）：実対称行列 $A$（二次形式 $q=\boldsymbol{x}^TA\boldsymbol{x}$）が、すべての $\boldsymbol{x}\neq\boldsymbol{0}$ で $q>0$ なら正定値（Positive Definite）、$q\geq 0$ なら半正定値（Positive Semi-definite）、$q<0$ なら負定値（Negative Definite）、$q\leq 0$ なら半負定値（Negative Semi-definite）、正負の値の両方をとるなら不定（Indefinite）)
@@ -1039,7 +1039,7 @@
   - Proof ($\|A\boldsymbol{x}\|^2=\boldsymbol{x}^TA^TA\boldsymbol{x}$ に Proposition 12.3-1（単位球面上の最大・最小）を適用する)
   - Example 14.2-3 (Example 14.2-2 の $A$ に対し $\boldsymbol{x}=\boldsymbol{v}_1=(1,1)^T/\sqrt{2}$ で $\|A\boldsymbol{x}\|=\|(3,9)^T/\sqrt{2}\|=3\sqrt{5}=\sigma_1$ となることの確認)
 
-### §14.3 低ランク近似とエッカート・ヤングの定理
+### §14.3 低ランク近似とエッカート＝ヤングの定理
 **内容:** フロベニウスノルムによる最良低ランク近似
 
 - **1. フロベニウスノルム**
@@ -1049,20 +1049,20 @@
   - Proof ($\mathrm{tr}(A^TA)=\mathrm{tr}(V\Sigma^T\Sigma V^T)=\mathrm{tr}(\Sigma^T\Sigma)$ をトレースの巡回性で変形する)
   - Example 14.3-2 (Example 14.2-2 の $A$ で $\|A\|_F^2=9+16+25=50=45+5=(3\sqrt{5})^2+(\sqrt{5})^2$ の確認)
 
-- **2. エッカート・ヤングの定理**
-  - Theorem 14.3-1 (エッカート・ヤングの定理（Eckart-Young Theorem）：$A=\sum_{i=1}^r\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ に対し $A_k=\sum_{i=1}^k\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ は階数 $k$ 以下の行列の中で $\|A-B\|_F$ を最小にし、その誤差は $\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$)
+- **2. エッカート＝ヤングの定理**
+  - Theorem 14.3-1 (エッカート＝ヤングの定理（Eckart-Young Theorem）：$A=\sum_{i=1}^r\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ に対し $A_k=\sum_{i=1}^k\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ は階数 $k$ 以下の行列の中で $\|A-B\|_F$ を最小にし、その誤差は $\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$)
   - Proof ($A-A_k$ の特異値から誤差を計算し、階数 $k$ 以下の任意の $B$ に対し部分空間の次元の議論で $\|A-B\|_F^2\geq\sum_{i>k}\sigma_i^2$ を示す)
   - Example 14.3-3 (Example 14.2-2 の $A$ の階数1近似：$A_1=\frac{3}{2}\begin{pmatrix}1&1\\3&3\end{pmatrix}$ を求め、$A-A_1=\begin{pmatrix}3/2&-3/2\\-1/2&1/2\end{pmatrix}$ の $\|A-A_1\|_F^2=5=\sigma_2^2$ の確認)
   - Remark (級数展開 $A=\sum\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ は階数1行列の重ね合わせであり、画像圧縮や主成分分析に用いられる)
 
-### §14.4 ムーア・ペンローズ擬逆行列
+### §14.4 ムーア＝ペンローズ擬逆行列
 **内容:** 擬逆行列の定義、最小二乗解への応用
 
 - **1. 擬逆行列の定義**
-  - Definition 14.4-1 (ムーア・ペンローズ擬逆行列（Moore-Penrose Pseudoinverse）：$A=U\Sigma V^T$ に対し $A^+=V\Sigma^+U^T$、ここで $\Sigma^+$ は非零特異値を逆数にして転置した行列)
+  - Definition 14.4-1 (ムーア＝ペンローズ擬逆行列（Moore-Penrose Pseudoinverse）：$A=U\Sigma V^T$ に対し $A^+=V\Sigma^+U^T$、ここで $\Sigma^+$ は非零特異値を逆数にして転置した行列)
   - Example 14.4-1 (正則行列の場合：$A=\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ では $A^+=A^{-1}=\mathrm{diag}(1/3,-1/2)$ となることの確認)
   - Example 14.4-2 (階数1の行列：$A=\begin{pmatrix}1&2\\2&4\end{pmatrix}=5\boldsymbol{u}\boldsymbol{v}^T$ の擬逆行列 $A^+=\frac{1}{5}\boldsymbol{v}\boldsymbol{u}^T=\frac{1}{25}\begin{pmatrix}1&2\\2&4\end{pmatrix}$ の計算)
-  - Proposition 14.4-1 (ムーア・ペンローズの4条件：$AA^+A=A$、$A^+AA^+=A^+$、$(AA^+)^T=AA^+$、$(A^+A)^T=A^+A$)
+  - Proposition 14.4-1 (ムーア＝ペンローズの4条件：$AA^+A=A$、$A^+AA^+=A^+$、$(AA^+)^T=AA^+$、$(A^+A)^T=A^+A$)
   - Proof ($A=U\Sigma V^T$ と $A^+=V\Sigma^+U^T$ を代入し、$\Sigma\Sigma^+\Sigma=\Sigma$ などの対角行列の関係に帰着する)
   - Example 14.4-3 (Example 14.4-2 の $A$ で $AA^+A=\frac{1}{25}A^3=\frac{25A}{25}=A$（$A^2=5A$ より $A^3=25A$）の確認)
 

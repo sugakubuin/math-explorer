@@ -56,7 +56,7 @@ export default function Exercises2_1_Chapter10() {
                         <BlockMath math="U^*U = \frac{1}{2}\begin{pmatrix} 1 + (-i)(i) & i - i \\ -i + i & (-i)(i) + 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I" />
                         <p className="mt-2">である。正方行列なので <InlineMath math="UU^* = I" /> も成り立ち、<InlineMath math="U" /> はユニタリである（Definition 10.2-1）。</p>
                         <p className="mt-2">列ベクトル <InlineMath math="\boldsymbol{c}_1 = \frac{1}{\sqrt{2}}(1, i)^T" />、<InlineMath math="\boldsymbol{c}_2 = \frac{1}{\sqrt{2}}(i, 1)^T" /> について、標準内積 <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \sum x_k\overline{y_k}" /> で計算すると</p>
-                        <BlockMath math="\langle \boldsymbol{c}_1, \boldsymbol{c}_1 \rangle = \frac{1}{2}(1 + i \cdot \overline{i}) = 1, \qquad \langle \boldsymbol{c}_1, \boldsymbol{c}_2 \rangle = \frac{1}{2}(1 \cdot \overline{i} + i \cdot 1) = 0" />
+                        <BlockMath math="\begin{aligned} \langle \boldsymbol{c}_1, \boldsymbol{c}_1 \rangle &= \frac{1}{2}(1 + i \cdot \overline{i}) = 1, \\ \langle \boldsymbol{c}_1, \boldsymbol{c}_2 \rangle &= \frac{1}{2}(1 \cdot \overline{i} + i \cdot 1) = 0 \end{aligned}" />
                         <p className="mt-2">であり、同様に <InlineMath math="\langle \boldsymbol{c}_2, \boldsymbol{c}_2 \rangle = 1" /> である。列が正規直交基底をなすので、Proposition 10.2-2 からもユニタリである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -110,7 +110,7 @@ export default function Exercises2_1_Chapter10() {
                     <p><InlineMath math="T" /> を有限次元の複素内積空間上の正規作用素とし、<InlineMath math="T\boldsymbol{x} = \lambda\boldsymbol{x}" /> とする。このとき <InlineMath math="T^*\boldsymbol{x} = \overline{\lambda}\boldsymbol{x}" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="S = T - \lambda I" /> とおく。随伴の演算規則（Proposition 10.1-2）と <InlineMath math="I^* = I" /> より <InlineMath math="S^* = T^* - \overline{\lambda}I" /> である。<InlineMath math="TT^* = T^*T" /> なので</p>
-                        <BlockMath math="SS^* = TT^* - \overline{\lambda}T - \lambda T^* + |\lambda|^2I = T^*T - \lambda T^* - \overline{\lambda}T + |\lambda|^2I = S^*S" />
+                        <BlockMath math="\begin{aligned} SS^* &= TT^* - \overline{\lambda}T - \lambda T^* + |\lambda|^2I \\ &= T^*T - \lambda T^* - \overline{\lambda}T + |\lambda|^2I = S^*S \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="S" /> も正規である（Definition 10.3-1）。</p>
                         <p className="mt-2">正規作用素はすべての <InlineMath math="\boldsymbol{x}" /> で <InlineMath math="\|S\boldsymbol{x}\| = \|S^*\boldsymbol{x}\|" /> をみたす（Proposition 10.3-2）。<InlineMath math="S\boldsymbol{x} = \boldsymbol{0}" /> なので <InlineMath math="\|S^*\boldsymbol{x}\| = 0" /> であり、<InlineMath math="(T^* - \overline{\lambda}I)\boldsymbol{x} = \boldsymbol{0}" />、すなわち <InlineMath math="T^*\boldsymbol{x} = \overline{\lambda}\boldsymbol{x}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

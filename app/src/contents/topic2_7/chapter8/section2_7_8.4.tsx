@@ -58,7 +58,7 @@ export default function RelatedDiophantineEquations() {
 
             <ContentBox type="example" title="Example 8.4-2 (解をもたない例)">
                 <p>(1) <InlineMath math="d = 3" />、<InlineMath math="d = 7" /> は <InlineMath math="4" /> で割って <InlineMath math="3" /> 余る素数そのものなので、Proposition 8.4-1 (2) より解をもたない。<InlineMath math="d = 12" /> は <InlineMath math="4" /> で割り切れるので (1) より解をもたない。</p>
-                <p className="mt-2">(2) <InlineMath math="d = 34 = 2 \times 17" /> はどちらの条件にもあてはまらないが、負のペル方程式は解をもたない。実際、Definition 8.2-1 の漸化式で計算すると、<InlineMath math="k = 0, 1, 2, 3, 4" /> で <InlineMath math="(P_k, Q_k) = (0, 1), (5, 9), (4, 2), (4, 9), (5, 1)" />、<InlineMath math="(P_5, Q_5) = (5, 9)" /> であり、<InlineMath math="\sqrt{34} = [5; \overline{1, 4, 1, 10}]" /> である。<InlineMath math="k \geq 1" /> で <InlineMath math="Q_k = 1" /> となるのは <InlineMath math="k" /> が <InlineMath math="4" /> の倍数のときだけなので、Proposition 8.2-1 よりノルムが <InlineMath math="\pm 1" /> の収束子は <InlineMath math="p_{k-1}^2 - 34 q_{k-1}^2 = (-1)^k = 1" /> をみたすものだけである。Theorem 8.2-2 より負のペル方程式の正の解は収束子から得られるので、解は存在しない。なおペル方程式の基本解は <InlineMath math="k = 4" /> の <InlineMath math="35/6" /> で、<InlineMath math="35^2 - 34 \times 6^2 = 1225 - 1224 = 1" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="d = 34 = 2 \times 17" /> はどちらの条件にもあてはまらないが、負のペル方程式は解をもたない。実際、Definition 8.2-1 の漸化式で計算すると、<InlineMath math="k = 0, 1, 2, 3, 4" /> で <InlineMath math="(P_k, Q_k) = (0, 1), (5, 9), (4, 2), (4, 9), (5, 1)" />、<InlineMath math="(P_5, Q_5) = (5, 9)" /> であり、<InlineMath math="\sqrt{34} = [5; \overline{1, 4, 1, 10}]" /> である。<InlineMath math="k \geq 1" /> で <InlineMath math="Q_k = 1" /> となるのは <InlineMath math="k" /> が <InlineMath math="4" /> の倍数のときだけなので、Proposition 8.2-1 よりノルムが <InlineMath math="\pm 1" /> の近似分数は <InlineMath math="p_{k-1}^2 - 34 q_{k-1}^2 = (-1)^k = 1" /> をみたすものだけである。Theorem 8.2-2 より負のペル方程式の正の解は近似分数から得られるので、解は存在しない。なおペル方程式の基本解は <InlineMath math="k = 4" /> の <InlineMath math="35/6" /> で、<InlineMath math="35^2 - 34 \times 6^2 = 1225 - 1224 = 1" /> である。</p>
                 <p className="mt-2">このように、Proposition 8.4-1 の条件は解をもたないための十分条件だが、必要条件ではない。</p>
 
             </ContentBox>
@@ -86,9 +86,9 @@ export default function RelatedDiophantineEquations() {
             </p>
 
             <ContentBox type="example" title={<span>Example 8.4-3 (<InlineMath math="d = 13" /> の場合)</span>}>
-                <p>Example 8.2-4 の収束子 <InlineMath math="18/5" /> は <InlineMath math="18^2 - 13 \times 5^2 = 324 - 325 = -1" /> をみたす。Proposition 8.4-2 より</p>
-                <BlockMath math="(18 + 5\sqrt{13})^2 = (324 + 13 \times 25) + 2 \times 18 \times 5\sqrt{13} = 649 + 180\sqrt{13}" />
-                <p className="mt-2">であり、ペル方程式の基本解 <InlineMath math="(649, 180)" /> が得られる。第9収束子まで調べなくても、第4収束子から基本解がわかる。</p>
+                <p>Example 8.2-4 の近似分数 <InlineMath math="18/5" /> は <InlineMath math="18^2 - 13 \times 5^2 = 324 - 325 = -1" /> をみたす。Proposition 8.4-2 より</p>
+                <BlockMath math="\begin{aligned} (18 + 5\sqrt{13})^2 &= (324 + 13 \times 25) + 2 \times 18 \times 5\sqrt{13} \\ &= 649 + 180\sqrt{13} \end{aligned}" />
+                <p className="mt-2">であり、ペル方程式の基本解 <InlineMath math="(649, 180)" /> が得られる。第9近似分数まで調べなくても、第4近似分数から基本解がわかる。</p>
 
             </ContentBox>
 

@@ -88,7 +88,7 @@ export default function TaylorSeries() {
                 <p className="mt-2">
                     特に <InlineMath math="a = 0" /> のときのテイラー展開を、<strong>マクローリン展開 (Maclaurin series expansion)</strong> という。
                 </p>
-                <BlockMath math="f(x) = \sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!} x^n = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \dots" />
+                <BlockMath math="\begin{aligned} f(x) &= \sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!} x^n \\ &= f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \dots \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="theorem" title="Theorem 4.4-2 （主要関数のマクローリン展開）">
@@ -109,7 +109,7 @@ export default function TaylorSeries() {
                     </li>
                     <li>
                         <strong>二項展開（一般化）：</strong> <InlineMath math="\alpha" /> が実数のとき
-                        <BlockMath math="(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!} x^2 + \dots \quad (|x| < 1)" />
+                        <BlockMath math="\begin{aligned} (1+x)^\alpha &= 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!} x^2 + \dots \\ &\quad (|x| < 1) \end{aligned}" />
                     </li>
                 </ul>
             </ContentBox>
@@ -151,7 +151,7 @@ export default function TaylorSeries() {
                 <p className="mt-3"><strong>解 (1) 近似．</strong></p>
                 <BlockMath math="e^x \approx 1 + x + \frac{x^2}{2}" />
                 <p>に <InlineMath math="x = 0.1" /> を代入すると：</p>
-                <BlockMath math="e^{0.1} \approx 1 + 0.1 + \frac{(0.1)^2}{2} = 1 + 0.1 + 0.005 = 1.105" />
+                <BlockMath math="\begin{aligned} e^{0.1} &\approx 1 + 0.1 + \frac{(0.1)^2}{2} \\ &= 1 + 0.1 + 0.005 = 1.105 \end{aligned}" />
 
                 <p className="mt-5"><strong>解 (2) 極限．</strong></p>
                 <p>

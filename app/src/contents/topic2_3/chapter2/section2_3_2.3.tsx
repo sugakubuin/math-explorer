@@ -62,7 +62,7 @@ export default function Section2_3_2_3() {
 
             <ContentBox type="example" title="Example 2.3-2 (ネイピア数の存在)">
                 <p><InlineMath math="a_n = (1 + 1/n)^n" /> が収束することを示す。二項定理により</p>
-                <BlockMath math="a_n = \sum_{k=0}^n \binom{n}{k}\frac{1}{n^k} = \sum_{k=0}^n \frac{1}{k!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right)" />
+                <BlockMath math="\begin{aligned} a_n &= \sum_{k=0}^n \binom{n}{k}\frac{1}{n^k} \\ &= \sum_{k=0}^n \frac{1}{k!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right) \end{aligned}" />
                 <p className="mt-2">と書ける。<InlineMath math="n" /> を <InlineMath math="n+1" /> に替えると、各項の因子 <InlineMath math="1 - j/n" /> は増加し、さらに正の項が1つ加わるので、<InlineMath math="a_{n+1} \ge a_n" /> である。また、各因子を <InlineMath math="1" /> で押さえると</p>
                 <BlockMath math="a_n \le \sum_{k=0}^n 1/k! \le 1 + \sum_{k=1}^n 2^{-(k-1)} < 3" />
                 <p className="mt-2">となる。単調収束定理により <InlineMath math="a_n" /> は収束し、その極限を <InlineMath math="e" /> と書く。</p>
@@ -132,13 +132,13 @@ export default function Section2_3_2_3() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ボルツァーノ・ワイエルシュトラスの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ボルツァーノ＝ワイエルシュトラスの定理</h2>
 
             <p>
                 単調でない一般の数列に対しても、「有界」という条件さえあれば、そこから必ず収束する「部分列」を引っこ抜けるという強力な定理です。コンパクト性の概念に直結します。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.3-3 (ボルツァーノ・ワイエルシュトラスの定理)">
+            <ContentBox type="theorem" title="Theorem 2.3-3 (ボルツァーノ＝ワイエルシュトラスの定理)">
                 <p>
                     有界な実数列 <InlineMath math="\{x_n\}" /> は、必ず<strong>収束する部分列</strong>を持つ。
                 </p>
@@ -186,7 +186,7 @@ export default function Section2_3_2_3() {
             <h2 className="text-2xl font-bold mt-8 mb-6">完備性の同値性の循環と他の表現</h2>
 
             <p>
-                前節までの証明により、「上限公理 <InlineMath math="\implies" /> 単調収束定理 <InlineMath math="\implies" /> 区間縮小法 <InlineMath math="\implies" /> ボルツァーノ・ワイエルシュトラスの定理」という一方向の流れが示されました。
+                前節までの証明により、「上限公理 <InlineMath math="\implies" /> 単調収束定理 <InlineMath math="\implies" /> 区間縮小法 <InlineMath math="\implies" /> ボルツァーノ＝ワイエルシュトラスの定理」という一方向の流れが示されました。
                 本節では、さらに「コーシー列の収束」という別の表現もこの同値な輪に加わること、そして逆向きの矢印（区間縮小法 <InlineMath math="\implies" /> 上限公理など）も成り立つことを証明し、完備性の表現が完全に同値であることを確認します。
             </p>
 
@@ -197,7 +197,7 @@ export default function Section2_3_2_3() {
             </p>
 
             <p>
-                これがボルツァーノ・ワイエルシュトラス（BW）の定理から導けることを示し、さらにコーシー列の収束性が単調収束定理を導くことを示します。
+                これがボルツァーノ＝ワイエルシュトラス（BW）の定理から導けることを示し、さらにコーシー列の収束性が単調収束定理を導くことを示します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.3-4 (コーシーの収束判定法)">
@@ -306,7 +306,7 @@ export default function Section2_3_2_3() {
                 <li>上限公理（上に有界な空でない集合は上限を持つ）</li>
                 <li>単調収束定理（上に有界な単調増加列は収束する）</li>
                 <li>区間縮小法（幅が0になる閉区間の縮小列は1点に収束する）</li>
-                <li>ボルツァーノ・ワイエルシュトラスの定理（有界な数列は収束する部分列を持つ）</li>
+                <li>ボルツァーノ＝ワイエルシュトラスの定理（有界な数列は収束する部分列を持つ）</li>
                 <li>実数のコーシー完備性（すべてのコーシー列は収束する）</li>
             </ul>
             <p>
@@ -349,7 +349,7 @@ export default function Section2_3_2_3() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>単調収束定理</strong>：上に有界な単調増加列は必ず収束する。</li>
                     <li><strong>閉区間縮小法</strong>：無限に狭まるマトリョーシカ状の閉区間は、最終的に1点に潰れる。</li>
-                    <li><strong>ボルツァーノ・ワイエルシュトラスの定理</strong>：有界な数列からは、必ず収束する部分列を選び出せる。</li>
+                    <li><strong>ボルツァーノ＝ワイエルシュトラスの定理</strong>：有界な数列からは、必ず収束する部分列を選び出せる。</li>
                     <li><strong>コーシー完備性</strong>：すべてのコーシー列は必ず収束する。</li>
                     <li>これらはすべて「実数の完備性（上限公理）」と互いに証明しあえる同値な表現であり、解析学を支える強力な道具である。</li>
                 </ul>

@@ -6,83 +6,107 @@ export default function StokesTheoremStatement() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                「ストークスの定理」は、2 次元のグリーンの定理を、3 次元空間内の一般の曲面へと拡張したものです。
-                これは、曲面上の「渦（回転）」の総和が、その曲面の「縁（境界曲線）」に沿った循環に等しいことを主張しています。
+                Chapter 4 のグリーンの定理の回転形式（Proposition 4.4-1）は、平面領域の境界に沿った循環が、内部の回転の積分に等しいことを述べていました。本章では、これを空間内の曲面に広げたストークスの定理を扱います。本節では、曲面の向きと境界の向きの関係を定めて定理を述べ、証明に必要な補題は §7.2 で示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">境界曲線の向き</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">境界の向きの規約</h2>
 
             <p>
-                定理を述べる前に、曲面の法線と、その境界を回る向きとの間の「整合性」を定義する必要があります。
+                ストークスの定理では、曲面の向き（法線の向き）と境界曲線の向きを対応させる必要があります。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.1-1 (境界の正方向)">
-                <p>
-                    向きつき曲面 <InlineMath math="S" /> の境界曲線を <InlineMath math="\partial S" /> とする。
-                    <InlineMath math="\partial S" /> の<strong>正の向き</strong>は、曲面の単位法線ベクトル <InlineMath math="\hat{\mathbf{n}}" /> に対して<strong>右ねじの法則</strong>に従う向きとして定められる。
-                </p>
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg mt-4 text-sm">
-                    <p><strong>イメージ：</strong></p>
-                    <p>
-                        法線ベクトルの方向に右ねじを回したとき、ねじが進む方向に指が回る向きが正方向です。
-                        または、曲面の「表側」を、法線ベクトルを頭にして歩くとき、常に曲面が自分の<strong>左手側</strong>に見えるように歩く向き、とも説明されます。
-                    </p>
-                </div>
+            <ContentBox type="definition" title="Definition 7.1-1 (曲面の境界の正の向き)">
+                <p><InlineMath math="D \subset \mathbb{R}^2" /> をグリーンの定理が成り立つ有界閉領域、<InlineMath math="\mathbf{r} : D \to \mathbb{R}^3" /> を正則曲面とし、<InlineMath math="S" /> を <InlineMath math="\mathbf{n} = \mathbf{N}/|\mathbf{N}|" /> で向きづける。<InlineMath math="\partial D" /> を正の向き（Definition 4.1-1）にたどる曲線を <InlineMath math="\mathbf{r}" /> で写したものを考え、そのうち逆向きに2回たどられる部分と1点に退化する部分を除いたものを、<InlineMath math="S" /> の<b>境界（boundary）</b><InlineMath math="\partial S" /> という。<InlineMath math="\partial S" /> にこのたどり方で定まる向きを、<InlineMath math="S" /> の向きに関する<b>境界の正の向き</b>という。これは、法線 <InlineMath math="\mathbf{n}" /> の向きに右ねじが進むように回す向き、すなわち <InlineMath math="\mathbf{n}" /> の側に立って <InlineMath math="S" /> を左手に見ながら進む向きである。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-1 (上半球面の境界)">
+                <p>単位球面の上半分を <InlineMath math="\mathbf{r}(\phi, \theta) = (\sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi)" />、<InlineMath math="D = [0, \pi/2] \times [0, 2\pi]" /> と表すと、法線 <InlineMath math="\mathbf{N} = \sin\phi\,\hat{\mathbf{e}}_r" /> は上向き（外向き）である。<InlineMath math="\partial D" /> を反時計回りにたどると、<InlineMath math="\mathbf{r}" /> による像は次の4つの部分からなる。</p>
+                <p className="mt-2">(1) <InlineMath math="\theta = 0" />、<InlineMath math="\phi" /> が <InlineMath math="0" /> から <InlineMath math="\pi/2" />：北極から赤道へ下る経線。</p>
+                <p className="mt-2">(2) <InlineMath math="\phi = \pi/2" />、<InlineMath math="\theta" /> が <InlineMath math="0" /> から <InlineMath math="2\pi" />：赤道 <InlineMath math="(\cos\theta, \sin\theta, 0)" />。</p>
+                <p className="mt-2">(3) <InlineMath math="\theta = 2\pi" />、<InlineMath math="\phi" /> が <InlineMath math="\pi/2" /> から <InlineMath math="0" />：(1) と同じ経線を逆向きに上る。</p>
+                <p className="mt-2">(4) <InlineMath math="\phi = 0" />：北極の1点に退化する。</p>
+                <p className="mt-2">(1) と (3) は打ち消し合い、(4) は退化しているので、<InlineMath math="\partial S" /> は赤道であり、その正の向きは上から見て反時計回りである。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ストークスの定理</h2>
 
+            <p>
+                本章の主定理を述べます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 7.1-1 (ストークスの定理)">
-                <p>
-                    境界曲線 <InlineMath math="\partial S" /> を持つ滑らかな向きつき曲面 <InlineMath math="S" /> において、
-                    <InlineMath math="C^1" /> 級のベクトル場 <InlineMath math="\mathbf{F}" /> が定義されているとき、次の等号が成り立つ：
-                    <BlockMath math="\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S (\text{rot}\, \mathbf{F}) \cdot d\mathbf{S}" />
-                    ここで <InlineMath math="\partial S" /> の向きは、 <InlineMath math="S" /> の法線ベクトルに対して正の向きに取られているものとする。
-                </p>
+                <p><InlineMath math="D" /> をグリーンの定理が成り立つ有界閉領域、<InlineMath math="\mathbf{r} : D \to \mathbb{R}^3" /> を <InlineMath math="D" /> を含む開集合上の <InlineMath math="C^2" /> 級の正則曲面とし、<InlineMath math="S" /> を <InlineMath math="\mathbf{n} = \mathbf{N}/|\mathbf{N}|" /> で向きづける。<InlineMath math="\mathbf{F}" /> を <InlineMath math="S" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場とすると</p>
+                <BlockMath math="\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" />
+                <p className="mt-2">が成り立つ。ここで <InlineMath math="\partial S" /> は正の向きにとる。</p>
+
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\mathbf{F} = (P, Q, R) = (P, 0, 0) + (0, Q, 0) + (0, 0, R)" /> と分解する。両辺は <InlineMath math="\mathbf{F}" /> について線形であり、Definition 7.1-1 で除いた部分の線積分は打ち消し合うか <InlineMath math="0" /> である。§7.2 で示す Lemma 7.2-1 より、<InlineMath math="(P, 0, 0)" /> について等式が成り立つ。その証明は <InlineMath math="x" /> を <InlineMath math="y" /> や <InlineMath math="z" /> に置き換えても同じように成り立つので、<InlineMath math="(0, Q, 0)" />、<InlineMath math="(0, 0, R)" /> についても等式が成り立つ。3つを加えれば主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                定理の両辺を計算して確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.1-2 (放物面での確認)">
+                <p><InlineMath math="\mathbf{F} = (-y, x, z^2)" /> と、放物面 <InlineMath math="S" />：<InlineMath math="z = 1 - x^2 - y^2" />（<InlineMath math="z \ge 0" />）を上向きに向きづけたものを考える。境界は <InlineMath math="xy" /> 平面上の単位円で、上から見て反時計回りである。左辺は、<InlineMath math="(\cos t, \sin t, 0)" /> に沿って <InlineMath math="dz = 0" /> なので</p>
+                <BlockMath math="\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\,dt = 2\pi" />
+                <p className="mt-2">である。右辺について、<InlineMath math="\mathrm{rot}\,\mathbf{F} = (0 - 0,\ 0 - 0,\ 1 - (-1)) = (0, 0, 2)" /> であり、Proposition 5.4-1 (3) の被積分関数は <InlineMath math="-0 \cdot f_x - 0 \cdot f_y + 2 = 2" /> なので、流束は <InlineMath math="2 \cdot \pi = 2\pi" /> である。両辺は一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                右辺の流束が境界だけで決まることから、次の帰結が得られます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 7.1-1 (回転の流束の曲面によらなさ)">
+                <p><InlineMath math="S_1" />、<InlineMath math="S_2" /> を Theorem 7.1-1 の仮定をみたす2つの向きつき曲面で、正の向きの境界 <InlineMath math="\partial S_1" /> と <InlineMath math="\partial S_2" /> が向きも含めて同じ閉曲線であるとする。<InlineMath math="\mathbf{F}" /> を <InlineMath math="S_1 \cup S_2" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場とすると</p>
+                <BlockMath math="\iint_{S_1} \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S} = \iint_{S_2} \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" />
+                <p className="mt-2">が成り立つ。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 7.1-1 より、両辺はともに <InlineMath math="\oint_{\partial S_1} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial S_2} \mathbf{F} \cdot d\mathbf{r}" /> に等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この命題を使うと、流束を計算しやすい曲面に取り替えることができます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.1-3 (平らな円板への取り替え)">
+                <p>Example 7.1-2 の放物面を、同じ境界をもつ <InlineMath math="xy" /> 平面上の単位円板（上向き）に取り替える。円板上では <InlineMath math="\mathbf{n} = \mathbf{e}_3" /> なので <InlineMath math="\mathrm{rot}\,\mathbf{F} \cdot \mathbf{n} = 2" /> であり、流束は <InlineMath math="2\pi" /> である。放物面での計算と一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                ストークスの定理は、グリーンの定理を含んでいます。
+            </p>
 
             <ContentBox type="remark" title="グリーンの定理との関係">
-                <p>
-                    曲面 <InlineMath math="S" /> が <InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> である場合、法線ベクトルは <InlineMath math="\mathbf{k} = (0, 0, 1)" /> となります。
-                    このとき <InlineMath math="(\text{rot}\, \mathbf{F}) \cdot \mathbf{k} = \partial Q/\partial x - \partial P/\partial y" /> となり、
-                    ストークスの定理はまさに第 4 章で学んだグリーンの定理に一致します。
-                </p>
-            </ContentBox>
+                <p>曲面 <InlineMath math="S" /> が <InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> そのもので、<InlineMath math="\mathbf{r}(u, v) = (u, v, 0)" /> と表されるとき、<InlineMath math="\mathbf{N} = \mathbf{e}_3" /> であり、境界の正の向きは Definition 4.1-1 の向きに一致します。このときストークスの定理は <InlineMath math="\oint_{\partial D} P\,dx + Q\,dy = \iint_D (\partial Q/\partial x - \partial P/\partial y)\,dx\,dy" /> となり、Proposition 4.4-1 が再現されます。ただし §7.2 の証明はグリーンの定理を使うので、これはグリーンの定理の別証明ではなく、両者が整合していることの確認です。</p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算例：放物面での確認</h2>
-
-            <ContentBox type="example" title="Example 7.1-1 (定理の確認)">
-                <p>
-                    ベクトル場 <InlineMath math="\mathbf{F} = (-y, x, z^2)" /> について、放物面 <InlineMath math="S: z = 1 - x^2 - y^2 \quad (z \ge 0)" /> で両辺を計算します。
-                    境界 <InlineMath math="\partial S" /> は <InlineMath math="xy" /> 平面上の単位円 <InlineMath math="x^2 + y^2 = 1 \quad (z = 0)" /> です。
-                </p>
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg space-y-4">
-                    <div>
-                        <strong>(1) 左辺（線積分）</strong>：
-                        境界曲線を <InlineMath math="\mathbf{r}(t) = (\cos t, \sin t, 0)" /> とすると、
-                        <BlockMath math="\begin{aligned} &\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} \\ &\quad = \int_0^{2\pi} (-\sin t, \cos t, 0) \cdot (-\sin t, \cos t, 0)\, dt \\ &\quad = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\, dt = \int_0^{2\pi} 1\, dt = 2\pi \end{aligned}" />
-                    </div>
-                    <div>
-                        <strong>(2) 右辺（面積分）</strong>：
-                        <InlineMath math="\text{rot}\, \mathbf{F} = (0, 0, 1 - (-1)) = (0, 0, 2)" /> となります。
-                        曲面 <InlineMath math="S" /> の法線ベクトルの <InlineMath math="z" /> 成分を用いた面積分は、
-                        <BlockMath math="\begin{aligned} \iint_S (0, 0, 2) \cdot \mathbf{n}\, dS &= \iint_D 2\, dA \\ &= 2 \times (\text{円の面積}) = 2\pi \end{aligned}" />
-                        （ここで <InlineMath math="D" /> は単位円板）となり、両辺が一致します。
-                    </div>
-                </div>
             </ContentBox>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>ストークスの定理</strong>：境界での循環を、曲面全体での渦（回転）の集計に変換する。</li>
-                    <li><strong>右ねじの法則</strong>：面を貫く法線の向きが、境界の回る向きを決定する。</li>
-                    <li><strong>普遍性</strong>：グリーンの定理を包含し、3 次元空間内の任意の曲面に適用できる強力な積分定理。</li>
+                    <li>曲面の境界の正の向きは、パラメータ領域の境界の正の向きを写したものであり、法線に対して右ねじの向きである。</li>
+                    <li>ストークスの定理：<InlineMath math="\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" />。</li>
+                    <li>同じ境界をもつ曲面では回転の流束が等しいので、計算しやすい曲面に取り替えられる。</li>
+                    <li>平面領域に適用するとグリーンの定理の回転形式になる。</li>
                 </ul>
             </ContentBox>
         </section>

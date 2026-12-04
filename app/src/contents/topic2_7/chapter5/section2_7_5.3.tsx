@@ -30,7 +30,7 @@ export default function RSAApplication() {
             <ContentBox type="example" title="Example 5.3-1 (小さな数による RSA)">
                 <p>(1) 鍵の生成：<InlineMath math="p = 11" />、<InlineMath math="q = 13" /> とすると <InlineMath math="n = 143" />、<InlineMath math="(p - 1)(q - 1) = 120" /> である。<InlineMath math="\gcd(7, 120) = 1" /> なので <InlineMath math="e = 7" /> とする。<InlineMath math="7 \times 103 = 721 = 6 \times 120 + 1" /> なので <InlineMath math="d = 103" /> である。公開鍵は <InlineMath math="(143, 7)" />、秘密鍵は <InlineMath math="103" /> である。</p>
                 <p className="mt-2">(2) 暗号化：平文 <InlineMath math="M = 9" /> を暗号化する。<InlineMath math="143" /> を法として</p>
-                <BlockMath math="9^2 = 81, \quad 9^4 = 81^2 = 6561 = 143 \times 45 + 126 \equiv 126" />
+                <BlockMath math="\begin{aligned} 9^2 &= 81, \\ 9^4 &= 81^2 = 6561 = 143 \times 45 + 126 \equiv 126 \end{aligned}" />
                 <p className="mt-2">なので</p>
                 <BlockMath math="9^7 = 9^4 \cdot 9^2 \cdot 9 \equiv 126 \times 81 \times 9 \pmod{143}" />
                 <p className="mt-2">である。<InlineMath math="126 \times 81 = 10206 = 143 \times 71 + 53" />、<InlineMath math="53 \times 9 = 477 = 143 \times 3 + 48" /> なので、暗号文は <InlineMath math="C = 48" /> である。</p>

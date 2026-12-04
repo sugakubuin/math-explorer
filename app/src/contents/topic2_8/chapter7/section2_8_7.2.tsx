@@ -27,8 +27,8 @@ export default function AlternatingGroups() {
             <ContentBox type="example" title={<span>Example 7.2-1 (<InlineMath math="A_3" /> と <InlineMath math="A_4" /> の元)</span>}>
                 <p>(1) <InlineMath math="S_3" /> の偶置換は単位元と 3-巡回置換なので、<InlineMath math="A_3 = \{e, (1\,2\,3), (1\,3\,2)\}" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="S_4" /> の巡回型ごとに符号を調べると（Example 7.1-6）、偶置換は単位元、巡回型 <InlineMath math="(2, 2)" /> の 3 個、3-巡回置換 8 個である。よって <InlineMath math="A_4" /> は次の 12 個の元からなる。</p>
-                <BlockMath math="e, \quad (1\,2)(3\,4), \quad (1\,3)(2\,4), \quad (1\,4)(2\,3)," />
-                <BlockMath math="(1\,2\,3), \ (1\,3\,2), \ (1\,2\,4), \ (1\,4\,2), \ (1\,3\,4), \ (1\,4\,3), \ (2\,3\,4), \ (2\,4\,3)" />
+                <BlockMath math="\begin{aligned} &e, \quad (1\,2)(3\,4), \quad (1\,3)(2\,4), \\ &(1\,4)(2\,3), \end{aligned}" />
+                <BlockMath math="\begin{aligned} &(1\,2\,3), \ (1\,3\,2), \ (1\,2\,4), \ (1\,4\,2), \\ &(1\,3\,4), \ (1\,4\,3), \ (2\,3\,4), \ (2\,4\,3) \end{aligned}" />
 
             </ContentBox>
 
@@ -140,7 +140,7 @@ export default function AlternatingGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p>任意の 3-巡回置換 <InlineMath math="(a\ b\ c)" /> が <InlineMath math="A_n" /> の中で <InlineMath math="(1\,2\,3)" /> と共役であることを示せばよい。<InlineMath math="\pi(1) = a" />、<InlineMath math="\pi(2) = b" />、<InlineMath math="\pi(3) = c" /> となる <InlineMath math="\pi \in S_n" /> をとると、Proposition 7.1-4 より <InlineMath math="\pi(1\,2\,3)\pi^{-1} = (a\ b\ c)" /> である。<InlineMath math="\pi" /> が偶置換なら示された。<InlineMath math="\pi" /> が奇置換なら、<InlineMath math="n \geq 5" /> なので <InlineMath math="\pi' = \pi(4\,5)" /> を考えると、<InlineMath math="\pi'" /> は偶置換である。<InlineMath math="(4\,5)" /> と <InlineMath math="(1\,2\,3)" /> は互いに素なので可換であり（Proposition 7.1-1）、</p>
-                <BlockMath math="\pi'(1\,2\,3)\pi'^{-1} = \pi(4\,5)(1\,2\,3)(4\,5)^{-1}\pi^{-1} = \pi(1\,2\,3)\pi^{-1} = (a\ b\ c)" />
+                <BlockMath math="\begin{aligned} \pi'(1\,2\,3)\pi'^{-1} &= \pi(4\,5)(1\,2\,3)(4\,5)^{-1}\pi^{-1} \\ &= \pi(1\,2\,3)\pi^{-1} = (a\ b\ c) \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -164,7 +164,7 @@ export default function AlternatingGroups() {
                 <p className="mt-2">場合 2：3-巡回置換を二つ以上含むとき。<InlineMath math="\sigma = (a_1\ a_2\ a_3)(a_4\ a_5\ a_6)\mu" /> と書き、<InlineMath math="\rho = (a_1\ a_2\ a_4)" /> とすると、上の式は <InlineMath math="(a_1\ a_2\ a_4)(a_5\ a_3\ a_2)" /> となり、同様に計算すると 5-巡回置換 <InlineMath math="(a_1\ a_2\ a_5\ a_3\ a_4)" /> である。これは <InlineMath math="N" /> の元なので、場合 1 を適用して <InlineMath math="N" /> は 3-巡回置換を含む。</p>
                 <p className="mt-2">場合 3：3-巡回置換をちょうど一つ含み、他の因子が互換であるとき。<InlineMath math="\sigma = (a_1\ a_2\ a_3)\mu" />（<InlineMath math="\mu" /> は互いに素な互換の積）と書くと、因子が可換なので <InlineMath math="\sigma^2 = (a_1\ a_2\ a_3)^2\mu^2 = (a_1\ a_3\ a_2)" /> であり、これは <InlineMath math="N" /> に属する。</p>
                 <p className="mt-2">場合 4：互いに素な互換の積であるとき。<InlineMath math="\sigma" /> は偶置換なので互換は 2 個以上あり、<InlineMath math="\sigma = (a_1\ a_2)(a_3\ a_4)\mu" /> と書ける。<InlineMath math="\rho = (a_1\ a_2\ a_3)" /> とすると、上の式は <InlineMath math="(a_1\ a_2\ a_3)(a_4\ a_1\ a_2)" /> となり、計算すると <InlineMath math="\pi = (a_1\ a_3)(a_2\ a_4)" /> である。<InlineMath math="n \geq 5" /> なので <InlineMath math="a_1, \ldots, a_4" /> と異なる文字 <InlineMath math="a_5" /> がある。<InlineMath math="\pi \in N" /> に <InlineMath math="\xi = (a_1\ a_3\ a_5)" /> で同じ操作を行うと、<InlineMath math="\pi(a_1) = a_3" />、<InlineMath math="\pi(a_3) = a_1" />、<InlineMath math="\pi(a_5) = a_5" /> より</p>
-                <BlockMath math="\xi\pi\xi^{-1}\pi^{-1} = (a_1\ a_3\ a_5)(a_5\ a_1\ a_3) = (a_1\ a_3\ a_5)^2 = (a_1\ a_5\ a_3)" />
+                <BlockMath math="\begin{aligned} \xi\pi\xi^{-1}\pi^{-1} &= (a_1\ a_3\ a_5)(a_5\ a_1\ a_3) \\ &= (a_1\ a_3\ a_5)^2 = (a_1\ a_5\ a_3) \end{aligned}" />
                 <p className="mt-2">であり、これは <InlineMath math="N" /> に属する。</p>
                 <p className="mt-2">巡回置換の長さがすべて <InlineMath math="3" /> 以下の場合は 3-巡回置換の個数で場合 2、3、4 に分かれるので、すべての場合が尽くされた。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -196,7 +196,7 @@ export default function AlternatingGroups() {
                 <p><InlineMath math="N \trianglelefteq A_5" /> が <InlineMath math="\sigma = (1\,2)(3\,4)" /> を含むとする。これは Lemma 7.2-2 の場合 4 で <InlineMath math="a_1 = 1" />、<InlineMath math="a_2 = 2" />、<InlineMath math="a_3 = 3" />、<InlineMath math="a_4 = 4" /> としたものである。<InlineMath math="\rho = (1\,2\,3)" /> とすると</p>
                 <BlockMath math="\rho\sigma\rho^{-1}\sigma^{-1} = (1\,2\,3)(4\,1\,2) = (1\,3)(2\,4)" />
                 <p className="mt-2">が <InlineMath math="N" /> に属する。<InlineMath math="a_5 = 5" />、<InlineMath math="\xi = (1\,3\,5)" /> とすると</p>
-                <BlockMath math="\xi\,(1\,3)(2\,4)\,\xi^{-1}\,\bigl((1\,3)(2\,4)\bigr)^{-1} = (1\,3\,5)(5\,1\,3) = (1\,5\,3)" />
+                <BlockMath math="\begin{aligned} \xi\,(1\,3)(2\,4)\,\xi^{-1}\,\bigl((1\,3)(2\,4)\bigr)^{-1} &= (1\,3\,5)(5\,1\,3) \\ &= (1\,5\,3) \end{aligned}" />
                 <p className="mt-2">が <InlineMath math="N" /> に属する。Lemma 7.2-1 と Proposition 7.2-2 より <InlineMath math="N = A_5" /> である。</p>
 
             </ContentBox>
@@ -233,7 +233,7 @@ export default function AlternatingGroups() {
             </p>
 
             <ContentBox type="remark" title="正二十面体の回転群">
-                <p>正二十面体を自分自身に重ねる回転全体は位数 <InlineMath math="60" /> の群をなし、<InlineMath math="A_5" /> と同型であることが知られています。回転軸のうち、互いに直交する 3 本ずつの組が 5 組あり、各回転はこの 5 組を偶置換として入れ替えます。位数 <InlineMath math="60" /> の <InlineMath math="A_5" /> は最小の非可換単純群であり、5 次方程式が一般には根号で解けないというアーベル–ルフィニの定理も、Corollary 7.2-1 の <InlineMath math="S_5" /> の非可解性に基づいています（3-10 体論I）。</p>
+                <p>正二十面体を自分自身に重ねる回転全体は位数 <InlineMath math="60" /> の群をなし、<InlineMath math="A_5" /> と同型であることが知られています。回転軸のうち、互いに直交する 3 本ずつの組が 5 組あり、各回転はこの 5 組を偶置換として入れ替えます。位数 <InlineMath math="60" /> の <InlineMath math="A_5" /> は最小の非可換単純群であり、5 次方程式が一般には根号で解けないというアーベル＝ルフィニの定理も、Corollary 7.2-1 の <InlineMath math="S_5" /> の非可解性に基づいています（3-10 体論I）。</p>
 
             </ContentBox>
 

@@ -31,7 +31,7 @@ export default function Exercises2_3_Chapter4() {
                         <BlockMath math="f(tx + (1 - t)y) \leq tf(x) + (1 - t)f(y)" />
                         <p className="mt-2">をみたすとき、凸関数という（Definition 4.5-2）。</p>
                         <p className="mt-2"><InlineMath math="f(x) = x^2" /> では</p>
-                        <BlockMath math="tx^2 + (1 - t)y^2 - (tx + (1 - t)y)^2 = t(1 - t)(x^2 - 2xy + y^2) = t(1 - t)(x - y)^2 \geq 0" />
+                        <BlockMath math="\begin{aligned} &tx^2 + (1 - t)y^2 - (tx + (1 - t)y)^2 \\ &\quad = t(1 - t)(x^2 - 2xy + y^2) \\ &\quad = t(1 - t)(x - y)^2 \geq 0 \end{aligned}" />
                         <p className="mt-2">なので、凸関数である（Example 4.5-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -100,7 +100,7 @@ export default function Exercises2_3_Chapter4() {
                     <p><InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続関数で <InlineMath math="f(0) = f(1)" /> とする。<InlineMath math="f(c) = f\left(c + \frac{1}{2}\right)" /> をみたす <InlineMath math="c \in \left[0, \frac{1}{2}\right]" /> が存在することを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g(x) = f\left(x + \frac{1}{2}\right) - f(x)" /> を <InlineMath math="\left[0, \frac{1}{2}\right]" /> 上で考える。<InlineMath math="g" /> は連続関数の合成と差なので連続である（Proposition 4.2-1）。</p>
-                        <BlockMath math="g(0) + g\left(\frac{1}{2}\right) = \left(f\left(\frac{1}{2}\right) - f(0)\right) + \left(f(1) - f\left(\frac{1}{2}\right)\right) = f(1) - f(0) = 0" />
+                        <BlockMath math="\begin{aligned} g(0) + g\left(\frac{1}{2}\right) &= \left(f\left(\frac{1}{2}\right) - f(0)\right) + \left(f(1) - f\left(\frac{1}{2}\right)\right) \\ &= f(1) - f(0) = 0 \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="g(0) = 0" /> なら <InlineMath math="c = 0" /> とすればよい。そうでなければ <InlineMath math="g(0)" /> と <InlineMath math="g\left(\frac{1}{2}\right)" /> は異符号であり、中間値の定理（Theorem 4.3-1）より <InlineMath math="g(c) = 0" /> となる <InlineMath math="c \in \left(0, \frac{1}{2}\right)" /> がある。いずれの場合も <InlineMath math="f(c) = f\left(c + \frac{1}{2}\right)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

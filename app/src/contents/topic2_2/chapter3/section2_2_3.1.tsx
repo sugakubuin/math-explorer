@@ -165,7 +165,7 @@ export default function TaylorTheoremProof() {
                 <p className="leading-relaxed">
                     したがって、
                 </p>
-                <BlockMath math="R_{n-1}(x) = \frac{f^{(n)}(a)}{n!}(x-a)^n + \frac{1}{n!} \int_a^x (x-t)^n f^{(n+1)}(t) \, dt" />
+                <BlockMath math="\begin{aligned} R_{n-1}(x) &= \frac{f^{(n)}(a)}{n!}(x-a)^n \\ &\quad + \frac{1}{n!} \int_a^x (x-t)^n f^{(n+1)}(t) \, dt \end{aligned}" />
                 <p className="leading-relaxed">
                     一方、<InlineMath math="R_{n-1}(x) = R_n(x) + \frac{f^{(n)}(a)}{n!}(x-a)^n" /> であるから（<InlineMath math="P_{n-1}" /> と <InlineMath math="P_n" /> の差が <InlineMath math="\frac{f^{(n)}(a)}{n!}(x-a)^n" />）、
                 </p>

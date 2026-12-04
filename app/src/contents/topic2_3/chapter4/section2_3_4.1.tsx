@@ -16,7 +16,7 @@ export default function ContinuityAndDiscontinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">点における連続性</h2>
 
             <p>
-                ある点における関数の連続性は、極限の概念を用いて定義されます。Chapter 3 で点列の極限を用いたように、ここでは実数の近傍を用いた <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法によって定式化します。
+                ある点における関数の連続性は、極限の概念を用いて定義されます。Chapter 3 で数列の極限を用いたように、ここでは実数の近傍を用いた <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法によって定式化します。
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-1 (点における連続性)">

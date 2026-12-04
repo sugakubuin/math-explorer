@@ -119,7 +119,7 @@ export default function Exercises2_6_Chapter1() {
                     <p className="mt-2">をみたすことは同値であることを示せ。また、<InlineMath math="y' = 1 - x^2 + y^2" /> が <InlineMath math="y_1 = x" /> を解にもつことを確かめ、対応する <InlineMath math="v" /> の方程式を書け。（Theorem 1.4-2）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="y = y_1 + 1/v" /> を微分すると <InlineMath math="y' = y_1' - v'/v^2" /> である。一方、<InlineMath math="y_1' = P + Qy_1 + Ry_1^2" /> を用いると</p>
-                        <BlockMath math="P + Qy + Ry^2 = (P + Qy_1 + Ry_1^2) + \frac{Q}{v} + \frac{2Ry_1}{v} + \frac{R}{v^2} = y_1' + \frac{Q + 2Ry_1}{v} + \frac{R}{v^2}" />
+                        <BlockMath math="\begin{aligned} P + Qy + Ry^2 &= (P + Qy_1 + Ry_1^2) + \frac{Q}{v} + \frac{2Ry_1}{v} + \frac{R}{v^2} \\ &= y_1' + \frac{Q + 2Ry_1}{v} + \frac{R}{v^2} \end{aligned}" />
                         <p className="mt-2">である。したがって <InlineMath math="y' = P + Qy + Ry^2" /> は</p>
                         <BlockMath math="-\frac{v'}{v^2} = \frac{Q + 2Ry_1}{v} + \frac{R}{v^2}" />
                         <p className="mt-2">と同値である。両辺に <InlineMath math="-v^2 \neq 0" /> を掛けると、これは <InlineMath math="v' = -(Q + 2Ry_1)v - R" /> と同値である。</p>

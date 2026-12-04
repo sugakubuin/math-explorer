@@ -10,7 +10,7 @@ import * as path from 'path';
 const VIRTUAL_MODULE_ID = 'virtual:content-box-data';
 const RESOLVED_VIRTUAL_MODULE_ID = '\0' + VIRTUAL_MODULE_ID;
 
-const TARGET_TYPES = ['definition', 'theorem', 'lemma', 'proposition', 'corollary'];
+const TARGET_TYPES = ['definition', 'theorem', 'lemma', 'proposition', 'corollary', 'example', 'axiom'];
 
 interface ExtractedMeta {
     type: string;

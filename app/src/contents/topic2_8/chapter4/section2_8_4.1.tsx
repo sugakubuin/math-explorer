@@ -147,8 +147,8 @@ export default function NormalSubgroups() {
 
             <ContentBox type="example" title={<span>Example 4.1-5 (<InlineMath math="S_3" /> の正規化群)</span>}>
                 <p>(1) <InlineMath math="H = \langle (1\,2) \rangle" /> とする。<InlineMath math="gHg^{-1} = \{e, g(1\,2)g^{-1}\}" /> なので、<InlineMath math="g \in N_{S_3}(H)" /> は <InlineMath math="g(1\,2)g^{-1} = (1\,2)" /> と同値である。各元で計算すると</p>
-                <BlockMath math="(1\,3)(1\,2)(1\,3)^{-1} = (2\,3), \quad (2\,3)(1\,2)(2\,3)^{-1} = (1\,3)," />
-                <BlockMath math="(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3), \quad (1\,3\,2)(1\,2)(1\,3\,2)^{-1} = (1\,3)" />
+                <BlockMath math="\begin{aligned} (1\,3)(1\,2)(1\,3)^{-1} &= (2\,3), \\ (2\,3)(1\,2)(2\,3)^{-1} &= (1\,3), \end{aligned}" />
+                <BlockMath math="\begin{aligned} (1\,2\,3)(1\,2)(1\,2\,3)^{-1} &= (2\,3), \\ (1\,3\,2)(1\,2)(1\,3\,2)^{-1} &= (1\,3) \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="(1\,2)" /> を変えないのは <InlineMath math="e" /> と <InlineMath math="(1\,2)" /> だけである。よって <InlineMath math="N_{S_3}(H) = H" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="\langle (1\,2\,3) \rangle" /> は <InlineMath math="S_3" /> の正規部分群なので、Proposition 4.1-1 (2) より <InlineMath math="N_{S_3}(\langle (1\,2\,3) \rangle) = S_3" /> である。</p>
 

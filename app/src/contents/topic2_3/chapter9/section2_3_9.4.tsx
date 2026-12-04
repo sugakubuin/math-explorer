@@ -7,7 +7,7 @@ export default function FundamentalTheoremOfCalculus() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 ここまで「微分論」（接線の傾き）と「積分論」（極限としての面積）は、それぞれ極限とダルブー和という全く別の定義体系のもとで独立して構築されてきました。
-                微積分学（Calculus）という学問の最大の劇的な結末こそが、これら2つの全く異なる操作が「互いに逆の操作である」ということを明らかにする<strong>微積分の基本定理</strong>です。
+                微積分学（Calculus）という学問の最大の劇的な結末こそが、これら2つの全く異なる操作が「互いに逆の操作である」ということを明らかにする<strong>微分積分学の基本定理</strong>です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -52,7 +52,7 @@ export default function FundamentalTheoremOfCalculus() {
                 <p className="mt-4">
                     定数関数 <InlineMath math="g(t) = f(x)" /> の定積分が <InlineMath math="\int_x^{x+h} f(x) dt = h f(x)" /> であることを活用するため、差をとって絶対値評価（Proposition 9.3-4）を行う。
                 </p>
-                <BlockMath math="\begin{aligned} \left| \frac{1}{h} \int_x^{x+h} f(t) dt - f(x) \right| &= \left| \frac{1}{h} \int_x^{x+h} f(t) dt - \frac{1}{h} \int_x^{x+h} f(x) dt \right| \\ &= \frac{1}{|h|} \left| \int_x^{x+h} \{f(t) - f(x)\} dt \right| \\ &\leq \frac{1}{|h|} \left| \int_x^{x+h} |f(t) - f(x)| dt \right| \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\left| \frac{1}{h} \int_x^{x+h} f(t) dt - f(x) \right| \\ &\quad = \left| \frac{1}{h} \int_x^{x+h} f(t) dt - \frac{1}{h} \int_x^{x+h} f(x) dt \right| \\ &\quad = \frac{1}{|h|} \left| \int_x^{x+h} \{f(t) - f(x)\} dt \right| \\ &\quad \leq \frac{1}{|h|} \left| \int_x^{x+h} |f(t) - f(x)| dt \right| \end{aligned}" />
                 <p className="mt-4">
                     <InlineMath math="f" /> は <InlineMath math="x" /> において連続なので、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|t - x| \leq |h| < \delta" /> のとき、常に <InlineMath math="|f(t) - f(x)| < \varepsilon" /> とできる。これを用いると上の積分は
                 </p>
@@ -123,7 +123,7 @@ export default function FundamentalTheoremOfCalculus() {
 
 
             <ContentBox type="remark" title="導関数に対する基本定理とルベーグ積分">
-                <p>導関数が有界でない場合も含めて、微積分の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は 3-3 測度論で扱います。</p>
+                <p>導関数が有界でない場合も含めて、微分積分学の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は 3-3 測度論で扱います。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">

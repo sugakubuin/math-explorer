@@ -67,7 +67,7 @@ export default function Exercises2_3_Chapter3() {
                     <p>数列 <InlineMath math="\{a_n\}" /> を <InlineMath math="a_1 = 1" />、<InlineMath math="a_{n+1} = \frac{1}{1 + a_n}" /> で定める。縮小列の収束を用いて <InlineMath math="\{a_n\}" /> が収束することを示し、極限を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\frac{1}{2} \leq a_n \leq 1" /> を帰納法で示す。<InlineMath math="a_1 = 1" /> で成り立つ。<InlineMath math="\frac{1}{2} \leq a_n \leq 1" /> ならば <InlineMath math="a_{n+1} = \frac{1}{1 + a_n}" /> は <InlineMath math="\frac{1}{2}" /> 以上 <InlineMath math="\frac{2}{3}" /> 以下である。</p>
-                        <BlockMath math="|a_{n+2} - a_{n+1}| = \left|\frac{1}{1 + a_{n+1}} - \frac{1}{1 + a_n}\right| = \frac{|a_{n+1} - a_n|}{(1 + a_n)(1 + a_{n+1})} \leq \frac{4}{9}|a_{n+1} - a_n|" />
+                        <BlockMath math="\begin{aligned} |a_{n+2} - a_{n+1}| &= \left|\frac{1}{1 + a_{n+1}} - \frac{1}{1 + a_n}\right| \\ &= \frac{|a_{n+1} - a_n|}{(1 + a_n)(1 + a_{n+1})} \\ &\leq \frac{4}{9}|a_{n+1} - a_n| \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="1 + a_n \geq \frac{3}{2}" /> だからである。Proposition 3.3-3 より <InlineMath math="\{a_n\}" /> は収束する（Example 3.3-3）。</p>
                         <p className="mt-2">極限を <InlineMath math="\alpha" /> とすると <InlineMath math="\frac{1}{2} \leq \alpha \leq 1" /> で、<InlineMath math="\alpha = \frac{1}{1 + \alpha}" /> より <InlineMath math="\alpha^2 + \alpha - 1 = 0" /> である。正の解をとって <InlineMath math="\alpha = \frac{\sqrt{5} - 1}{2}" /> である。</p>
                     </ExerciseSolution>
@@ -82,7 +82,7 @@ export default function Exercises2_3_Chapter3() {
                     <ExerciseSolution>
                         <p><InlineMath math="b_n = a_n - \alpha" /> とおくと <InlineMath math="b_n \to 0" /> であり、<InlineMath math="\frac{a_1 + \cdots + a_n}{n} - \alpha = \frac{b_1 + \cdots + b_n}{n}" /> である。これが <InlineMath math="0" /> に収束することを示す。</p>
                         <p className="mt-2"><InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="n > N_1" /> で <InlineMath math="|b_n| < \frac{\varepsilon}{2}" /> となる <InlineMath math="N_1" /> がある（Definition 3.1-1）。<InlineMath math="C = |b_1| + \cdots + |b_{N_1}|" /> とおくと、<InlineMath math="n > N_1" /> で</p>
-                        <BlockMath math="\left|\frac{b_1 + \cdots + b_n}{n}\right| \leq \frac{C}{n} + \frac{|b_{N_1+1}| + \cdots + |b_n|}{n} < \frac{C}{n} + \frac{n - N_1}{n} \cdot \frac{\varepsilon}{2} < \frac{C}{n} + \frac{\varepsilon}{2}" />
+                        <BlockMath math="\begin{aligned} \left|\frac{b_1 + \cdots + b_n}{n}\right| &\leq \frac{C}{n} + \frac{|b_{N_1+1}| + \cdots + |b_n|}{n} \\ &< \frac{C}{n} + \frac{n - N_1}{n} \cdot \frac{\varepsilon}{2} < \frac{C}{n} + \frac{\varepsilon}{2} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="N > \max\left\{N_1, \frac{2C}{\varepsilon}\right\}" /> とすれば、<InlineMath math="n \geq N" /> で <InlineMath math="\frac{C}{n} < \frac{\varepsilon}{2}" /> なので、全体は <InlineMath math="\varepsilon" /> より小さい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

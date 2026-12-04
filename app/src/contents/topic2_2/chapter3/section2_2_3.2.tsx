@@ -37,7 +37,7 @@ export default function RemainderEstimation() {
                     なる <InlineMath math="c" /> が <InlineMath math="a" /> と <InlineMath math="x" /> の間に存在する。
                     <InlineMath math="c \in I" /> であるから、仮定より <InlineMath math="|f^{(n+1)}(c)| \leq M_{n+1}" /> である。したがって、
                 </p>
-                <BlockMath math="|R_n(x)| = \frac{|f^{(n+1)}(c)|}{(n+1)!}|x - a|^{n+1} \leq \frac{M_{n+1}}{(n+1)!}|x - a|^{n+1}" />
+                <BlockMath math="\begin{aligned} |R_n(x)| &= \frac{|f^{(n+1)}(c)|}{(n+1)!}|x - a|^{n+1} \\ &\leq \frac{M_{n+1}}{(n+1)!}|x - a|^{n+1} \end{aligned}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

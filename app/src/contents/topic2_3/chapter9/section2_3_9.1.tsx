@@ -74,7 +74,7 @@ export default function PartitionsAndDarbouxSums() {
 
             <ContentBox type="example" title="Example 9.1-2 (上和・下和の計算)">
                 <p><InlineMath math="f(x) = x" /> を <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割 <InlineMath math="\Delta_n" /> で考える。<InlineMath math="I_i = [(i-1)/n, i/n]" /> では <InlineMath math="M_i = i/n" />、<InlineMath math="m_i = (i-1)/n" /> であるから、</p>
-                <BlockMath math="U(f, \Delta_n) = \sum_{i=1}^{n}\frac{i}{n}\cdot\frac{1}{n} = \frac{n + 1}{2n}, \qquad L(f, \Delta_n) = \sum_{i=1}^{n}\frac{i - 1}{n}\cdot\frac{1}{n} = \frac{n - 1}{2n}" />
+                <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \sum_{i=1}^{n}\frac{i}{n}\cdot\frac{1}{n} = \frac{n + 1}{2n}, \\ L(f, \Delta_n) &= \sum_{i=1}^{n}\frac{i - 1}{n}\cdot\frac{1}{n} = \frac{n - 1}{2n} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="n \to \infty" /> で、どちらも <InlineMath math="1/2" /> に収束する。</p>
             </ContentBox>
 
@@ -115,7 +115,7 @@ export default function PartitionsAndDarbouxSums() {
                     まずは下和について考える。<br />
                     区間 <InlineMath math="I_k', I_k''" /> はどちらも <InlineMath math="I_k" /> の部分集合である。下限（<InlineMath math="\inf" />）の性質により、より狭い範囲を考えたとき、最小値の候補は減るため、下限は「変わらないか、大きくなる」かのいずれかである。すなわち、
                 </p>
-                <BlockMath math="m_k = \inf_{I_k} f(x) \leq \inf_{I_k'} f(x) = m_k', \quad m_k \leq \inf_{I_k''} f(x) = m_k''" />
+                <BlockMath math="\begin{aligned} m_k &= \inf_{I_k} f(x) \leq \inf_{I_k'} f(x) = m_k', \\ m_k &\leq \inf_{I_k''} f(x) = m_k'' \end{aligned}" />
                 <p>
                     したがって、区間の幅に着目すると <InlineMath math="\Delta x_k = (p - x_{k-1}) + (x_k - p)" /> であるから、この部分における下和の寄与は
                 </p>
@@ -150,7 +150,7 @@ export default function PartitionsAndDarbouxSums() {
 
             <ContentBox type="example" title={<span>Example 9.1-4 (<InlineMath math="x^2" /> のダルブー和)</span>}>
                 <p><InlineMath math="f(x) = x^2" /> を <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割で考えると、<InlineMath math="M_i = (i/n)^2" />、<InlineMath math="m_i = ((i - 1)/n)^2" /> であるから、</p>
-                <BlockMath math="U(f, \Delta_n) = \frac{1}{n^3}\sum_{i=1}^{n}i^2 = \frac{(n + 1)(2n + 1)}{6n^2}, \qquad L(f, \Delta_n) = \frac{1}{n^3}\sum_{i=1}^{n}(i - 1)^2 = \frac{(n - 1)(2n - 1)}{6n^2}" />
+                <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \frac{1}{n^3}\sum_{i=1}^{n}i^2 \\ &= \frac{(n + 1)(2n + 1)}{6n^2}, \\ L(f, \Delta_n) &= \frac{1}{n^3}\sum_{i=1}^{n}(i - 1)^2 \\ &= \frac{(n - 1)(2n - 1)}{6n^2} \end{aligned}" />
                 <p className="mt-2">である。たとえば <InlineMath math="n = 10" /> では <InlineMath math="L = 0.285" />、<InlineMath math="U = 0.385" /> であり、<InlineMath math="1/3" /> を挟んでいる。</p>
             </ContentBox>
 

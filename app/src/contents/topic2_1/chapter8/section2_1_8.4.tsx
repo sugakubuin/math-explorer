@@ -177,7 +177,7 @@ export default function OrthogonalityAndComplements() {
                     </li>
                     <li>
                         <strong>任意の <InlineMath math="\boldsymbol{v}" /> が分解できること（存在証明）：</strong><br />
-                        次章（§9.2）で扱う「グラム・シュミットの直交化法」により、部分空間 <InlineMath math="W" /> には正規直交基底（互いに直交し、長さが1の基底） <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_k \}" /> が存在する。<br />
+                        次章（§9.2）で扱う「グラム＝シュミットの直交化法」により、部分空間 <InlineMath math="W" /> には正規直交基底（互いに直交し、長さが1の基底） <InlineMath math="\{ \boldsymbol{u}_1, \dots, \boldsymbol{u}_k \}" /> が存在する。<br />
                         任意の <InlineMath math="\boldsymbol{v} \in V" /> に対して、次のようなベクトル <InlineMath math="\boldsymbol{w}" /> を作ってみる（これを直交射影と呼ぶ）。
                         <BlockMath math="\boldsymbol{w} = \sum_{i=1}^k \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle \boldsymbol{u}_i" />
                         このとき、<InlineMath math="\boldsymbol{w}" /> は基底の線形結合なので <InlineMath math="\boldsymbol{w} \in W" /> である。<br />

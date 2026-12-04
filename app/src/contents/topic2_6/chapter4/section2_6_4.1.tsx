@@ -20,7 +20,7 @@ export default function CharacteristicEquation() {
             <ContentBox type="definition" title="Definition 4.1-1 (定数係数斉次線形方程式)">
                 <p>実数 <InlineMath math="a_0, \ldots, a_n" />（<InlineMath math="a_n \neq 0" />）を係数とする方程式</p>
                 <BlockMath math="a_ny^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_1y' + a_0y = 0" />
-                <p className="mt-2">を@@<InlineMath math="n" /> 階定数係数斉次線形方程式（homogeneous linear equation with constant coefficients）@@という。微分作用素 <InlineMath math="D = d/dx" /> を用いて <InlineMath math="D^k y = y^{(k)}" /> と書き、多項式 <InlineMath math="p(\lambda) = a_n\lambda^n + \cdots + a_1\lambda + a_0" /> に対し</p>
+                <p className="mt-2">を<b><InlineMath math="n" /> 階定数係数斉次線形方程式（homogeneous linear equation with constant coefficients）</b>という。微分作用素 <InlineMath math="D = d/dx" /> を用いて <InlineMath math="D^k y = y^{(k)}" /> と書き、多項式 <InlineMath math="p(\lambda) = a_n\lambda^n + \cdots + a_1\lambda + a_0" /> に対し</p>
                 <BlockMath math="p(D) = a_nD^n + \cdots + a_1D + a_0" />
                 <p className="mt-2">と定めると、方程式は <InlineMath math="p(D)y = 0" /> と表せる。</p>
 
@@ -28,7 +28,7 @@ export default function CharacteristicEquation() {
 
             <ContentBox type="example" title="Example 4.1-1 (微分作用素の因数分解)">
                 <p><InlineMath math="y'' - 3y' + 2y = 0" /> は <InlineMath math="(D^2 - 3D + 2)y = 0" /> と書ける。<InlineMath math="(D - 1)(D - 2)y" /> を計算すると</p>
-                <BlockMath math="(D - 1)(y' - 2y) = (y'' - 2y') - (y' - 2y) = y'' - 3y' + 2y" />
+                <BlockMath math="\begin{aligned} (D - 1)(y' - 2y) &= (y'' - 2y') - (y' - 2y) \\ &= y'' - 3y' + 2y \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="\lambda^2 - 3\lambda + 2 = (\lambda - 1)(\lambda - 2)" /> と同じように因数分解できる。<InlineMath math="(D - 2)(D - 1)y" /> も同じ結果になるので、因数の順序は入れ替えてよい。一般に、定数係数の微分作用素の積は多項式の積と同じ規則に従う。</p>
 
             </ContentBox>
@@ -57,7 +57,7 @@ export default function CharacteristicEquation() {
 
             <ContentBox type="example" title="Example 4.1-2 (3階方程式の特性多項式)">
                 <p><InlineMath math="y''' - 6y'' + 11y' - 6y = 0" /> の特性多項式は <InlineMath math="p(\lambda) = \lambda^3 - 6\lambda^2 + 11\lambda - 6" /> である。<InlineMath math="p(1) = 1 - 6 + 11 - 6 = 0" /> より <InlineMath math="\lambda - 1" /> で割り切れ、</p>
-                <BlockMath math="p(\lambda) = (\lambda - 1)(\lambda^2 - 5\lambda + 6) = (\lambda - 1)(\lambda - 2)(\lambda - 3)" />
+                <BlockMath math="\begin{aligned} p(\lambda) &= (\lambda - 1)(\lambda^2 - 5\lambda + 6) \\ &= (\lambda - 1)(\lambda - 2)(\lambda - 3) \end{aligned}" />
                 <p className="mt-2">と因数分解できる。特性根は <InlineMath math="1, 2, 3" /> である。</p>
 
             </ContentBox>
@@ -123,7 +123,7 @@ export default function CharacteristicEquation() {
 
             <ContentBox type="example" title="Example 4.1-4 (3階の初期値問題)">
                 <p><InlineMath math="y''' - 6y'' + 11y' - 6y = 0" />、<InlineMath math="y(0) = 0" />、<InlineMath math="y'(0) = 0" />、<InlineMath math="y''(0) = 2" /> を解く。Example 4.1-2 と Theorem 4.1-1 より一般解は <InlineMath math="y = c_1e^x + c_2e^{2x} + c_3e^{3x}" /> である。初期条件から</p>
-                <BlockMath math="c_1 + c_2 + c_3 = 0, \quad c_1 + 2c_2 + 3c_3 = 0, \quad c_1 + 4c_2 + 9c_3 = 2" />
+                <BlockMath math="\begin{aligned} c_1 + c_2 + c_3 &= 0, \quad c_1 + 2c_2 + 3c_3 = 0, \\ c_1 + 4c_2 + 9c_3 &= 2 \end{aligned}" />
                 <p className="mt-2">を得る。第2式から第1式を引くと <InlineMath math="c_2 + 2c_3 = 0" />、第3式から第2式を引いて2で割ると <InlineMath math="c_2 + 3c_3 = 1" /> となる。この2式から <InlineMath math="c_3 = 1" />、<InlineMath math="c_2 = -2" /> であり、第1式から <InlineMath math="c_1 = 1" /> である。よって</p>
                 <BlockMath math="y = e^x - 2e^{2x} + e^{3x} = e^x(e^x - 1)^2" />
                 <p className="mt-2">である。検算すると <InlineMath math="y(0) = 0" />、<InlineMath math="y'(0) = 1 - 4 + 3 = 0" />、<InlineMath math="y''(0) = 1 - 8 + 9 = 2" /> となる。</p>

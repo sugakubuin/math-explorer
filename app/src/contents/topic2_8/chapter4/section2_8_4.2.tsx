@@ -58,7 +58,7 @@ export default function QuotientGroups() {
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 4.2-1 より、この演算は <InlineMath math="G/N" /> 上の二項演算である。</p>
                 <p className="mt-2">結合律：<InlineMath math="G" /> の結合律より</p>
-                <BlockMath math="\bigl((aN)(bN)\bigr)(cN) = (ab)cN = a(bc)N = (aN)\bigl((bN)(cN)\bigr)" />
+                <BlockMath math="\begin{aligned} \bigl((aN)(bN)\bigr)(cN) &= (ab)cN \\ &= a(bc)N = (aN)\bigl((bN)(cN)\bigr) \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">単位元：<InlineMath math="(eN)(aN) = eaN = aN" />、<InlineMath math="(aN)(eN) = aeN = aN" /> である。</p>
                 <p className="mt-2">逆元：<InlineMath math="(aN)(a^{-1}N) = aa^{-1}N = eN" />、<InlineMath math="(a^{-1}N)(aN) = eN" /> である。</p>
@@ -106,7 +106,7 @@ export default function QuotientGroups() {
 
             <ContentBox type="example" title={<span>Example 4.2-5 (<InlineMath math="(\mathbb{Z}/12\mathbb{Z})/\langle \overline{4} \rangle" />)</span>}>
                 <p><InlineMath math="N = \langle \overline{4} \rangle = \{\overline{0}, \overline{4}, \overline{8}\}" /> とする。剰余類は</p>
-                <BlockMath math="\overline{0} + N, \quad \overline{1} + N = \{\overline{1}, \overline{5}, \overline{9}\}, \quad \overline{2} + N = \{\overline{2}, \overline{6}, \overline{10}\}, \quad \overline{3} + N = \{\overline{3}, \overline{7}, \overline{11}\}" />
+                <BlockMath math="\begin{aligned} &\overline{0} + N, \quad \overline{1} + N = \{\overline{1}, \overline{5}, \overline{9}\}, \\ \overline{2} + N &= \{\overline{2}, \overline{6}, \overline{10}\}, \\ \overline{3} + N &= \{\overline{3}, \overline{7}, \overline{11}\} \end{aligned}" />
                 <p className="mt-2">の 4 個である。<InlineMath math="\overline{1} + N" /> の倍数は <InlineMath math="\overline{1} + N, \overline{2} + N, \overline{3} + N, \overline{0} + N" /> と進むので、商群は <InlineMath math="\overline{1} + N" /> で生成される位数 <InlineMath math="4" /> の巡回群である。</p>
 
             </ContentBox>
@@ -145,7 +145,7 @@ export default function QuotientGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="Z = Z(G)" /> とおく（Proposition 4.1-2 より正規部分群）。<InlineMath math="G/Z = \langle gZ \rangle" /> とする。任意の <InlineMath math="x \in G" /> について <InlineMath math="xZ = (gZ)^m = g^mZ" /> となる整数 <InlineMath math="m" /> があり、<InlineMath math="x = g^m z" />（<InlineMath math="z \in Z" />）と書ける。同様に <InlineMath math="y \in G" /> を <InlineMath math="y = g^n w" />（<InlineMath math="w \in Z" />）と書く。<InlineMath math="z, w" /> はすべての元と可換なので</p>
-                <BlockMath math="xy = g^m z g^n w = g^m g^n zw = g^{m+n} zw, \qquad yx = g^n w g^m z = g^{n+m} wz = g^{m+n} zw" />
+                <BlockMath math="\begin{aligned} xy &= g^m z g^n w = g^m g^n zw = g^{m+n} zw, \\ yx &= g^n w g^m z = g^{n+m} wz = g^{m+n} zw \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="xy = yx" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

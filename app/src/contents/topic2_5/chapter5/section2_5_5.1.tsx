@@ -107,7 +107,7 @@ export default function SubspaceTopology() {
             <h2 className="text-2xl font-bold mt-8 mb-6">包含写像と遺伝的性質</h2>
 
             <p>
-                部分空間への写像の連続性は、包含写像との合成を調べれば判定できます。これは、相対位相が包含写像による初期位相であること（Example 3.4-1）から従います。
+                部分空間への写像の連続性は、包含写像との合成を調べれば判定できます。これは、相対位相が包含写像による始位相であること（Example 3.4-1）から従います。
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.1-4 (部分空間への写像の連続性)">
@@ -115,7 +115,7 @@ export default function SubspaceTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>相対位相は包含写像 <InlineMath math="i" /> による初期位相である（Example 3.4-1）。よって Theorem 3.4-1 より、<InlineMath math="g" /> が連続であることは <InlineMath math="i \circ g" /> が連続であることと同値である。</p>
+                <p>相対位相は包含写像 <InlineMath math="i" /> による始位相である（Example 3.4-1）。よって Theorem 3.4-1 より、<InlineMath math="g" /> が連続であることは <InlineMath math="i \circ g" /> が連続であることと同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

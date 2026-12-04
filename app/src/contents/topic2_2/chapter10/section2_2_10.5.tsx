@@ -2,7 +2,7 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function Section2_2_12_5() {
+export default function Section2_2_10_5() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
@@ -19,7 +19,7 @@ export default function Section2_2_12_5() {
                 ここで重要なのは、「関数の正の部分と負の部分を別々に広義積分が収束するかどうか」です（<strong>絶対収束性</strong>）。極限の取り方（領域の広げ方）によって積分値が変わってしまうような条件収束は、重積分では「可積分ではない（積分できない）」と扱われます。
             </p>
 
-            <ContentBox type="definition" title="Definition 12.5-1 (非有界領域上の広義重積分)">
+            <ContentBox type="definition" title="Definition 10.5-1 (非有界領域上の広義重積分)">
                 <p>
                     <InlineMath math="D" /> を <InlineMath math="\mathbb{R}^2" /> （または <InlineMath math="\mathbb{R}^n" />）全体、あるいはその部分領域で非有界なもの（どこまでも広がる領域）とする。
                     <InlineMath math="f(x, y)" /> が <InlineMath math="D" /> 上のすべての有界閉部分領域上で可積分であるとする。
@@ -37,15 +37,15 @@ export default function Section2_2_12_5() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.5-1 (全平面でのガウス型積分)">
-                <p><InlineMath math="\displaystyle\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}\,dx\,dy" /> は非有界領域上の広義重積分である。円板 <InlineMath math="D_n = \{x^2 + y^2 \le n^2\}" /> の増大列では、極座標変換により <InlineMath math="\displaystyle\iint_{D_n} = \int_0^{2\pi}\!\!\int_0^ne^{-r^2}r\,dr\,d\theta = \pi(1 - e^{-n^2}) \to \pi" /> である。正方形 <InlineMath math="[-n,n]^2" /> の増大列では、フビニの定理より <InlineMath math="\left(\displaystyle\int_{-n}^ne^{-x^2}dx\right)^2 \to (\sqrt{\pi})^2 = \pi" />（Theorem 12.3-2）であり、同じ値になる。</p>
+            <ContentBox type="example" title="Example 10.5-1 (全平面でのガウス型積分)">
+                <p><InlineMath math="\displaystyle\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}\,dx\,dy" /> は非有界領域上の広義重積分である。円板 <InlineMath math="D_n = \{x^2 + y^2 \le n^2\}" /> の増大列では、極座標変換により <InlineMath math="\displaystyle\iint_{D_n} = \int_0^{2\pi}\!\!\int_0^ne^{-r^2}r\,dr\,d\theta = \pi(1 - e^{-n^2}) \to \pi" /> である。正方形 <InlineMath math="[-n,n]^2" /> の増大列では、フビニの定理より <InlineMath math="\left(\displaystyle\int_{-n}^ne^{-x^2}dx\right)^2 \to (\sqrt{\pi})^2 = \pi" />（Theorem 10.3-2）であり、同じ値になる。</p>
             </ContentBox>
 
             <p>
                 次に、被積分関数が特異点で発散する場合を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 12.5-2 (無界関数の広義重積分)">
+            <ContentBox type="definition" title="Definition 10.5-2 (無界関数の広義重積分)">
                 <p>
                     領域 <InlineMath math="D" /> は有界であるが、領域内のある特異点 <InlineMath math="P \in D" /> （例えば原点）の周りで関数 <InlineMath math="f(x, y)" /> の値が無限大に発散する場合を考える。
                 </p>
@@ -61,9 +61,9 @@ export default function Section2_2_12_5() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.5-2 (特異点をもつ積分)">
+            <ContentBox type="example" title="Example 10.5-2 (特異点をもつ積分)">
                 <p><InlineMath math="\displaystyle\iint_{x^2+y^2\le1}\frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}}" /> は、特異点 <InlineMath math="(0,0)" /> を除いた <InlineMath math="D_\varepsilon = \{\varepsilon^2 \le x^2 + y^2 \le 1\}" /> 上で極座標変換を行うと</p>
-                <BlockMath math="\int_0^{2\pi}\!\!\int_\varepsilon^1r^{1-\alpha}\,dr\,d\theta = 2\pi\int_\varepsilon^1r^{1-\alpha}\,dr" />
+                <BlockMath math="\begin{aligned} &\int_0^{2\pi}\!\!\int_\varepsilon^1r^{1-\alpha}\,dr\,d\theta \\ &\quad = 2\pi\int_\varepsilon^1r^{1-\alpha}\,dr \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\alpha < 2" /> ならば <InlineMath math="\varepsilon \to 0" /> で <InlineMath math="\dfrac{2\pi}{2 - \alpha}" /> に収束し、<InlineMath math="\alpha = 2" /> では <InlineMath math="2\pi\log\dfrac{1}{\varepsilon} \to \infty" />、<InlineMath math="\alpha > 2" /> では <InlineMath math="\dfrac{2\pi(\varepsilon^{2-\alpha} - 1)}{\alpha - 2} \to \infty" /> となる。よって <InlineMath math="\alpha < 2" /> で収束し、<InlineMath math="\alpha \ge 2" /> で発散する。</p>
             </ContentBox>
 
@@ -76,7 +76,7 @@ export default function Section2_2_12_5() {
                 1変数の広義積分や無限級数の収束判定と全く同様に、重積分においても「関数をより簡単な関数で上（または下）から抑え込む」ことで、収束・発散を判定する<strong>比較判定法</strong>が最も基本的です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 12.5-1 (比較判定法)">
+            <ContentBox type="proposition" title="Proposition 10.5-1 (比較判定法)">
                 <p>
                     領域 <InlineMath math="D" /> 上で <InlineMath math="0 \le f(x, y) \le g(x, y)" /> が常に成り立っているとする。
                 </p>
@@ -97,11 +97,11 @@ export default function Section2_2_12_5() {
                 比較判定法を、極座標で計算できる積分に適用します。
             </p>
 
-            <ContentBox type="example" title="Example 12.5-3 (収束する例)">
+            <ContentBox type="example" title="Example 10.5-3 (収束する例)">
                 <p><InlineMath math="\displaystyle\iint_{\mathbb{R}^2}\frac{dx\,dy}{(1 + x^2 + y^2)^2}" /> は、極座標で <InlineMath math="2\pi\displaystyle\int_0^\infty\frac{r}{(1 + r^2)^2}\,dr = 2\pi\left[-\frac{1}{2(1 + r^2)}\right]_0^\infty = \pi" /> と直接計算できる。比較判定法を用いる場合は、<InlineMath math="r \ge 1" /> で <InlineMath math="\dfrac{1}{(1 + r^2)^2} \le \dfrac{1}{r^4}" /> であり、<InlineMath math="\displaystyle\iint_{r\ge1}\frac{dA}{r^4} = 2\pi\int_1^\infty r^{-3}\,dr = \pi" /> が収束するので、<InlineMath math="r \ge 1" /> の部分の収束が確認できる（<InlineMath math="r \le 1" /> の部分は有界領域上の連続関数の積分である）。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.5-4 (発散する例)">
+            <ContentBox type="example" title="Example 10.5-4 (発散する例)">
                 <p><InlineMath math="\displaystyle\iint_{r\ge1}\frac{dx\,dy}{x^2 + y^2}" /> は、極座標で <InlineMath math="2\pi\displaystyle\int_1^\infty\frac{dr}{r} = \infty" /> となり、発散する。</p>
             </ContentBox>
 
@@ -114,7 +114,7 @@ export default function Section2_2_12_5() {
                 広義積分の応用として、階乗の拡張であるガンマ関数と、その仲間であるベータ関数を定義します。
             </p>
 
-            <ContentBox type="definition" title="Definition 12.5-3 (ガンマ関数・ベータ関数)">
+            <ContentBox type="definition" title="Definition 10.5-3 (ガンマ関数・ベータ関数)">
                 <p><InlineMath math="s > 0" /> に対して</p>
                 <BlockMath math="\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" />
                 <p className="mt-2">を<b>ガンマ関数</b>といい、<InlineMath math="p, q > 0" /> に対して</p>
@@ -122,7 +122,7 @@ export default function Section2_2_12_5() {
                 <p className="mt-2">を<b>ベータ関数</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.5-5 (ガンマ関数の値)">
+            <ContentBox type="example" title="Example 10.5-5 (ガンマ関数の値)">
                 <p><InlineMath math="\Gamma(1) = \displaystyle\int_0^\infty e^{-t}\,dt = 1" /> である。部分積分により <InlineMath math="\Gamma(s+1) = \displaystyle\int_0^\infty t^se^{-t}\,dt = \big[-t^se^{-t}\big]_0^\infty + s\int_0^\infty t^{s-1}e^{-t}\,dt = s\Gamma(s)" /> であるから、<InlineMath math="\Gamma(n) = (n-1)!" /> である。また、<InlineMath math="t = x^2" /> とおくと <InlineMath math="\Gamma\!\left(\dfrac{1}{2}\right) = \displaystyle\int_0^\infty t^{-1/2}e^{-t}\,dt = 2\int_0^\infty e^{-x^2}\,dx = \sqrt{\pi}" />（ガウス積分）である。</p>
             </ContentBox>
 
@@ -130,7 +130,7 @@ export default function Section2_2_12_5() {
                 ガンマ関数とベータ関数は、次の関係で結ばれます。証明に二重積分の変数変換を用います。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 12.5-1 (ベータ関数とガンマ関数の関係)">
+            <ContentBox type="theorem" title="Theorem 10.5-1 (ベータ関数とガンマ関数の関係)">
                 <p><InlineMath math="p, q > 0" /> に対して</p>
                 <BlockMath math="B(p,q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p + q)}" />
                 <p className="mt-2">が成り立つ。</p>
@@ -138,10 +138,10 @@ export default function Section2_2_12_5() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\Gamma(p)\Gamma(q) = \displaystyle\iint_{(0,\infty)^2}x^{p-1}y^{q-1}e^{-(x+y)}\,dx\,dy" /> である（被積分関数は非負であり、累次積分と広義重積分は一致する）。変数変換 <InlineMath math="x = uv" />、<InlineMath math="y = u(1 - v)" /> を、<InlineMath math="(u,v) \in (0,\infty) \times (0,1)" /> から <InlineMath math="(x,y) \in (0,\infty)^2" /> への写像として考える。これは <InlineMath math="C^1" /> 級の全単射で、逆写像は <InlineMath math="u = x + y" />、<InlineMath math="v = \dfrac{x}{x + y}" /> であり、ヤコビ行列式は <InlineMath math="\dfrac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix}v & u \\ 1 - v & -u\end{vmatrix} = -u" /> である。被積分関数は</p>
-                <BlockMath math="(uv)^{p-1}\big(u(1 - v)\big)^{q-1}e^{-u} = u^{p+q-2}e^{-u}v^{p-1}(1 - v)^{q-1}" />
-                <p className="mt-2">となるので、Theorem 12.4-1 により</p>
-                <BlockMath math="\Gamma(p)\Gamma(q) = \int_0^\infty\!\!\int_0^1u^{p+q-1}e^{-u}v^{p-1}(1 - v)^{q-1}\,dv\,du = \Gamma(p + q)\,B(p,q)" />
-                <p className="mt-2">を得る。ここで、非有界領域 <InlineMath math="(0,\infty)^2" /> への適用は、コンパクトな増大列で Theorem 12.4-1 を適用し、非負関数の積分の単調収束によって極限をとることで正当化される。<InlineMath math="\Gamma(p + q) > 0" /> で割れば主張を得る。</p>
+                <BlockMath math="\begin{aligned} &(uv)^{p-1}\big(u(1 - v)\big)^{q-1}e^{-u} \\ &\quad = u^{p+q-2}e^{-u}v^{p-1}(1 - v)^{q-1} \end{aligned}" />
+                <p className="mt-2">となるので、Theorem 10.4-1 により</p>
+                <BlockMath math="\begin{aligned} \Gamma(p)\Gamma(q) &= \int_0^\infty\!\!\int_0^1u^{p+q-1}e^{-u} \\ &\qquad \times v^{p-1}(1 - v)^{q-1}\,dv\,du \\ &= \Gamma(p + q)\,B(p,q) \end{aligned}" />
+                <p className="mt-2">を得る。ここで、非有界領域 <InlineMath math="(0,\infty)^2" /> への適用は、コンパクトな増大列で Theorem 10.4-1 を適用し、非負関数の積分の単調収束によって極限をとることで正当化される。<InlineMath math="\Gamma(p + q) > 0" /> で割れば主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -151,9 +151,9 @@ export default function Section2_2_12_5() {
                 この関係を用いて、ベータ関数の特別な値と、三角関数の積分への応用を見ます。
             </p>
 
-            <ContentBox type="example" title="Example 12.5-6 (ベータ関数の値とウォリス積分)">
+            <ContentBox type="example" title="Example 10.5-6 (ベータ関数の値とウォリス積分)">
                 <p><InlineMath math="B\!\left(\dfrac{1}{2}, \dfrac{1}{2}\right) = \dfrac{\Gamma(1/2)^2}{\Gamma(1)} = \pi" /> である。また、<InlineMath math="t = \sin^2\theta" /> と置換すると <InlineMath math="dt = 2\sin\theta\cos\theta\,d\theta" /> であるから</p>
-                <BlockMath math="\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \frac{1}{2}\int_0^1t^{m-1}(1 - t)^{n-1}\,dt = \frac{1}{2}B(m,n)" />
+                <BlockMath math="\begin{aligned} \int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta &= \frac{1}{2}\int_0^1t^{m-1}(1 - t)^{n-1}\,dt \\ &= \frac{1}{2}B(m,n) \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="n = \dfrac{1}{2}" /> とすると <InlineMath math="\displaystyle\int_0^{\pi/2}\sin^{2m-1}\theta\,d\theta = \dfrac{\sqrt{\pi}}{2}\cdot\dfrac{\Gamma(m)}{\Gamma(m + 1/2)}" /> となり、これがウォリス積分の値を与える。たとえば <InlineMath math="m = \dfrac{3}{2}" /> とすると <InlineMath math="\displaystyle\int_0^{\pi/2}\sin^2\theta\,d\theta = \dfrac{\sqrt{\pi}}{2}\cdot\dfrac{\Gamma(3/2)}{\Gamma(2)} = \dfrac{\pi}{4}" /> である。</p>
             </ContentBox>
 
@@ -165,7 +165,7 @@ export default function Section2_2_12_5() {
                 <p>ガンマ関数は階乗の実数・複素数への拡張であり、<InlineMath math="\Gamma(n) = (n-1)!" /> をみたします。複素解析（3-2 複素解析I）や確率論（3-7 確率論I）でも再び現れます。</p>
             </ContentBox>
             {/* まとめ */}
-            <ContentBox type="note" title="§12.5 のまとめ">
+            <ContentBox type="note" title="§10.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>広義重積分は、非有界領域や無界関数に対する積分を、有界な領域での積分の極限として定義する。</li>
                     <li>重積分における広義積分は「絶対収束」を前提としており、極限の取り方（近似列の選び方）によらず一定値に収束する必要がある。</li>

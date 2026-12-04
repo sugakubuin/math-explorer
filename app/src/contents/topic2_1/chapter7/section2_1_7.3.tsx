@@ -58,12 +58,12 @@ export default function JordanNormalFormCalculation() {
 
 
 
-            <ContentBox type="theorem" title="Theorem 7.3-1 （ケーリー・ハミルトンの定理 / Cayley-Hamilton Theorem）">
+            <ContentBox type="theorem" title="Theorem 7.3-1 （ケーリー＝ハミルトンの定理 / Cayley-Hamilton Theorem）">
                 <p>任意の正方行列 <InlineMath math="A" /> は自分自身の特性多項式の零点である。すなわち <InlineMath math="\Phi_A(A)=O" /> が成り立つ。したがって最小多項式 <InlineMath math="\mu_A(t)" /> は <InlineMath math="\Phi_A(t)" /> を割り切る。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                ケーリー・ハミルトンの定理を、広義固有空間への分解を利用して証明します。
+                ケーリー＝ハミルトンの定理を、広義固有空間への分解を利用して証明します。
             </p>
 
 
@@ -84,7 +84,7 @@ export default function JordanNormalFormCalculation() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ケーリー・ハミルトンの定理には、一見もっともらしい誤った証明があります。その理由を補足しておきます。
+                ケーリー＝ハミルトンの定理には、一見もっともらしい誤った証明があります。その理由を補足しておきます。
             </p>
 
 

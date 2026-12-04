@@ -6,7 +6,7 @@ export default function QRDecomposition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                グラム・シュミット直交化法は、単に「きれいな基底を作る」だけのアルゴリズムではありません。<br />
+                グラム＝シュミット直交化法は、単に「きれいな基底を作る」だけのアルゴリズムではありません。<br />
                 この「ベクトルを順番に直交化していく」というプロセスそのものを、行列の言葉（積の分解）として翻訳し直すと、数値線形代数や統計学における強力なツールである<strong>「QR分解（QR Decomposition）」</strong>が自然と姿を現します。
             </p>
 
@@ -15,7 +15,7 @@ export default function QRDecomposition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">QR分解の存在と一意性</h2>
 
             <p>
-                グラム・シュミット過程を「元のベクトル <InlineMath math="\boldsymbol{v}_j" />」を「新しい直交基底 <InlineMath math="\boldsymbol{u}_i" />」で表す形に逆算してみましょう。
+                グラム＝シュミット過程を「元のベクトル <InlineMath math="\boldsymbol{v}_j" />」を「新しい直交基底 <InlineMath math="\boldsymbol{u}_i" />」で表す形に逆算してみましょう。
             </p>
 
             <ContentBox type="theorem" title="Theorem 9.4-1 （QR分解の存在 / QR Decomposition）">
@@ -40,13 +40,13 @@ export default function QRDecomposition() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                グラム・シュミット法の手順を行列の積として書き直すと、QR分解が得られます。構成的に証明します。
+                グラム＝シュミット法の手順を行列の積として書き直すと、QR分解が得られます。構成的に証明します。
             </p>
 
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    行列 <InlineMath math="A" /> の各列ベクトルを <InlineMath math="A = (\boldsymbol{a}_1, \boldsymbol{a}_2, \dots, \boldsymbol{a}_n)" /> とする。この列群に対してグラム・シュミット直交化法を適用し、正規直交基底 <InlineMath math="\{ \boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n \}" /> を得たとする。<br />
+                    行列 <InlineMath math="A" /> の各列ベクトルを <InlineMath math="A = (\boldsymbol{a}_1, \boldsymbol{a}_2, \dots, \boldsymbol{a}_n)" /> とする。この列群に対してグラム＝シュミット直交化法を適用し、正規直交基底 <InlineMath math="\{ \boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n \}" /> を得たとする。<br />
                     このとき、正規直交ベクトルを列として並べた行列を <InlineMath math="Q = (\boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n)" /> と定義する。
                 </p>
                 <p>
@@ -65,10 +65,10 @@ export default function QRDecomposition() {
                 <p>
                     右側の行列を <InlineMath math="R" /> とすると、まさに <InlineMath math="A = QR" /> となっている。<br />
                     <InlineMath math="R" /> は下半分がすべてゼロの「上三角行列」である。<br />
-                    また、対角成分 <InlineMath math="r_{kk}" /> は、グラム・シュミット法における垂直成分の「ノルム（長さ）」そのものであるため、必ず正の実数となる。
+                    また、対角成分 <InlineMath math="r_{kk}" /> は、グラム＝シュミット法における垂直成分の「ノルム（長さ）」そのものであるため、必ず正の実数となる。
                 </p>
                 <p>
-                    以上より、グラム・シュミット法を実行することは、背後で行列のQR分解を行っていることと完全に等価であることが証明された。
+                    以上より、グラム＝シュミット法を実行することは、背後で行列のQR分解を行っていることと完全に等価であることが証明された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -182,7 +182,7 @@ export default function QRDecomposition() {
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>グラム・シュミットのプロセスを行列の塊として見直すと、行列 <InlineMath math="A" /> を直交行列 <InlineMath math="Q" /> と上三角行列 <InlineMath math="R" /> の積に分解する<strong>QR分解</strong>が得られる（Theorem 9.4-1）。</li>
+                    <li>グラム＝シュミットのプロセスを行列の塊として見直すと、行列 <InlineMath math="A" /> を直交行列 <InlineMath math="Q" /> と上三角行列 <InlineMath math="R" /> の積に分解する<strong>QR分解</strong>が得られる（Theorem 9.4-1）。</li>
                     <li><InlineMath math="Q" /> は「直交化した基底」、<InlineMath math="R" /> は「元のベクトルをどうやって元の場所に戻すかのレシピ（内積係数）」を表している。</li>
                     <li>QR分解を用いると、データを最も誤差なく近似曲線に当てはめる<strong>最小二乗法</strong>において、<InlineMath math="R\boldsymbol{x} = Q^T\boldsymbol{b}" /> という極めて安定して解きやすい連立方程式に還元できる（Proposition 9.4-2）。</li>
                 </ul>

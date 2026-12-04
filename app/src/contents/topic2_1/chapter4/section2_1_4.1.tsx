@@ -91,8 +91,8 @@ export default function LinearFunctionalAndDualSpace() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="f,g\in V^*" /> とスカラー <InlineMath math="a,b,c" />、<InlineMath math="\boldsymbol{x},\boldsymbol{y}\in V" /> をとる。まず、<InlineMath math="f+g" /> と <InlineMath math="cf" /> が再び線形汎関数であることを示す。<InlineMath math="f,g" /> の線形性より</p>
-                <BlockMath math="(f+g)(a\boldsymbol{x}+b\boldsymbol{y})=af(\boldsymbol{x})+bf(\boldsymbol{y})+ag(\boldsymbol{x})+bg(\boldsymbol{y})=a(f+g)(\boldsymbol{x})+b(f+g)(\boldsymbol{y})" />
-                <BlockMath math="(cf)(a\boldsymbol{x}+b\boldsymbol{y})=c(af(\boldsymbol{x})+bf(\boldsymbol{y}))=a(cf)(\boldsymbol{x})+b(cf)(\boldsymbol{y})" />
+                <BlockMath math="\begin{aligned} (f+g)(a\boldsymbol{x}+b\boldsymbol{y}) &= af(\boldsymbol{x})+bf(\boldsymbol{y})+ag(\boldsymbol{x})+bg(\boldsymbol{y}) \\ &= a(f+g)(\boldsymbol{x})+b(f+g)(\boldsymbol{y}) \end{aligned}" />
+                <BlockMath math="\begin{aligned} (cf)(a\boldsymbol{x}+b\boldsymbol{y}) &= c(af(\boldsymbol{x})+bf(\boldsymbol{y})) \\ &= a(cf)(\boldsymbol{x})+b(cf)(\boldsymbol{y}) \end{aligned}" />
                 <p className="mt-2">である。次に、すべての <InlineMath math="\boldsymbol{x}" /> に対して <InlineMath math="0" /> を返す関数 <InlineMath math="\boldsymbol{0}_{V^*}" /> は線形汎関数であり、<InlineMath math="f+\boldsymbol{0}_{V^*}=f" /> を満たすので零元である。また <InlineMath math="-f=(-1)f" /> は線形汎関数で、<InlineMath math="f+(-f)=\boldsymbol{0}_{V^*}" /> である。残りの公理（結合法則、交換法則、分配法則、スカラー乗法の結合法則、単位元の作用）は、関数の和とスカラー倍が各点 <InlineMath math="\boldsymbol{x}" /> での値 <InlineMath math="f(\boldsymbol{x})\in K" /> の和とスカラー倍で定義されており、<InlineMath math="K" /> の演算が同じ法則を満たすことから、各点ごとに従う。例えば <InlineMath math="((f+g)+h)(\boldsymbol{x})=(f(\boldsymbol{x})+g(\boldsymbol{x}))+h(\boldsymbol{x})=f(\boldsymbol{x})+(g(\boldsymbol{x})+h(\boldsymbol{x}))=(f+(g+h))(\boldsymbol{x})" /> である。したがって <InlineMath math="V^*" /> はベクトル空間である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

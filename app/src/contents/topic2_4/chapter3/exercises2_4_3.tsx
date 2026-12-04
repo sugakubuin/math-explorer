@@ -20,7 +20,7 @@ export default function Exercises2_4_Chapter3() {
                     <ExerciseSolution>
                         <p>反射律、対称律、推移律をみたす関係を同値関係という（Definition 3.2-1）。</p>
                         <p className="mt-2">同値類は 3 つである（Definition 3.3-1）。</p>
-                        <BlockMath math="[0] = \{\ldots, -3, 0, 3, 6, \ldots\}, \quad [1] = \{\ldots, -2, 1, 4, 7, \ldots\}, \quad [2] = \{\ldots, -1, 2, 5, 8, \ldots\}" />
+                        <BlockMath math="\begin{aligned} [0] &= \{\ldots, -3, 0, 3, 6, \ldots\}, \\ [1] &= \{\ldots, -2, 1, 4, 7, \ldots\}, \\ [2] &= \{\ldots, -1, 2, 5, 8, \ldots\} \end{aligned}" />
                         <p className="mt-2">商集合は <InlineMath math="\mathbb{Z}/{\equiv} = \{[0], [1], [2]\}" /> である（Definition 3.3-2、Example 3.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

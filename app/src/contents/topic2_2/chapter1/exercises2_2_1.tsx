@@ -11,9 +11,9 @@ export default function Exercises2_2_Chapter1() {
                     <p><InlineMath math="\lim_{x \to a} f(x) = L" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義を述べよ。また、その否定「<InlineMath math="\lim_{x \to a} f(x) = L" /> でない」を論理式で書け。</p>
                     <ExerciseSolution>
                         <p>次の条件が成り立つことである（Definition 1.1-1）。</p>
-                        <BlockMath math="\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x\ \bigl(0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon\bigr)" />
+                        <BlockMath math="\begin{aligned} &\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \\ &\quad \bigl(0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon\bigr) \end{aligned}" />
                         <p className="mt-2">量化子を入れ替えて結論を否定すると、否定は</p>
-                        <BlockMath math="\exists \varepsilon > 0,\ \forall \delta > 0,\ \exists x\ \bigl(0 < |x - a| < \delta \text{ and } |f(x) - L| \geq \varepsilon\bigr)" />
+                        <BlockMath math="\begin{aligned} &\exists \varepsilon > 0,\ \forall \delta > 0,\ \exists x \\ &\quad \bigl(0 < |x - a| < \delta \text{ and } |f(x) - L| \geq \varepsilon\bigr) \end{aligned}" />
                         <p className="mt-2">である。どんなに <InlineMath math="\delta" /> を小さくしても、<InlineMath math="a" /> の <InlineMath math="\delta" /> 近くに <InlineMath math="f(x)" /> が <InlineMath math="L" /> から <InlineMath math="\varepsilon" /> 以上離れる点がある、という意味である（§1.1 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -70,7 +70,7 @@ export default function Exercises2_2_Chapter1() {
                     <p><InlineMath math="\lim_{x \to \infty} \frac{2x + 1}{x + 3} = 2" /> を、定義に従って証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="R = \frac{5}{\varepsilon}" /> とおく。<InlineMath math="x > R" /> ならば <InlineMath math="x + 3 > R > 0" /> であり</p>
-                        <BlockMath math="\left|\frac{2x + 1}{x + 3} - 2\right| = \frac{|2x + 1 - 2x - 6|}{x + 3} = \frac{5}{x + 3} < \frac{5}{R} = \varepsilon" />
+                        <BlockMath math="\begin{aligned} \left|\frac{2x + 1}{x + 3} - 2\right| &= \frac{|2x + 1 - 2x - 6|}{x + 3} \\ &= \frac{5}{x + 3} < \frac{5}{R} = \varepsilon \end{aligned}" />
                         <p className="mt-2">である。Definition 1.1-3 より主張が成り立つ（Example 1.1-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

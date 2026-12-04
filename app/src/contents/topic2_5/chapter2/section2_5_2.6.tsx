@@ -91,7 +91,7 @@ export default function SecondCountability() {
                 <p>一般に C2 <InlineMath math="\Rightarrow" /> C1 および C2 <InlineMath math="\Rightarrow" /> 可分 が成り立ちますが、逆は一般には成り立ちません。</p>
                 <p className="mt-2">C1 でも C2 でない例：非可算集合に離散位相を入れた空間は第一可算ですが、第二可算ではありません（Example 2.6-1）。</p>
                 <p className="mt-2">可分でも C2 でない例：ゾルゲンフライ直線（Example 1.3-2 の位相）は、有理数全体 <InlineMath math="\mathbb{Q}" /> が稠密で可分であり、各点 <InlineMath math="x" /> で <InlineMath math="\{[x, x + 1/n)\}" /> が近傍基となって第一可算ですが、第二可算ではありません。また、非可算集合に有限補位相を入れた空間は可分ですが、第一可算でもありません（Example 2.5-2）。</p>
-                <p className="mt-2">ただし、距離空間においては、C2、可分、リンデレーフの 3 つがすべて同値になることが知られています（第9章）。これが、実数や多変数の解析が扱いやすい理由の根源にあります。</p>
+                <p className="mt-2">ただし、距離空間においては、C2、可分、リンデレーフの 3 つがすべて同値になります（Theorem 9.4-1）。これが、実数や多変数の解析が扱いやすい理由の根源にあります。</p>
             </ContentBox>
 
             {/* まとめ */}

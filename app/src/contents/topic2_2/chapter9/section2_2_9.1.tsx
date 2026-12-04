@@ -36,7 +36,7 @@ export default function Section2_2_9_1() {
                     <li>第 <InlineMath math="i" /> 座標に第 <InlineMath math="j" /> 座標の <InlineMath math="c" /> 倍を加える行列（<InlineMath math="i \neq j" />）：他の座標を固定すると、<InlineMath math="x_i" /> 方向の切り口は平行移動されるだけで長さは変わらない。フビニの定理により体積は変わらない。このとき <InlineMath math="\det A = 1" /> である。</li>
                 </ul>
                 <p className="mt-2">したがって、基本行列 <InlineMath math="E_0" /> については <InlineMath math="\mathrm{vol}(E_0(E)) = |\det E_0|\,\mathrm{vol}(E)" /> が成り立つ。正則な <InlineMath math="A" /> は基本行列の積 <InlineMath math="A = E_1E_2\cdots E_k" /> に書けるので、これを順に適用して</p>
-                <BlockMath math="\mathrm{vol}(A(E)) = |\det E_1|\cdots|\det E_k|\,\mathrm{vol}(E) = |\det A|\,\mathrm{vol}(E)" />
+                <BlockMath math="\begin{aligned} \mathrm{vol}(A(E)) &= |\det E_1|\cdots|\det E_k|\,\mathrm{vol}(E) \\ &= |\det A|\,\mathrm{vol}(E) \end{aligned}" />
                 <p className="mt-2">を得る。ただし最後の等号で行列式の積に関する性質 <InlineMath math="\det(BC) = \det B \det C" /> を用いた。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

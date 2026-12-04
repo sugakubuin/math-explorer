@@ -73,7 +73,7 @@ export default function GCDandLCM() {
             </ContentBox>
 
             <p>
-                <InlineMath math="|ab|" /> は正の公倍数なので、正の公倍数の集合は空でなく、最小値が存在します。最小公倍数には、「すべての公倍数を割り切る」という性質があります。この証明には §1.3 で証明する除算の原理（Theorem 1.3-1）を使います。除算の原理は「余りのある割り算がただ一通りにできる」という高校数学でおなじみの事実で、循環論法にはなりません。
+                <InlineMath math="|ab|" /> は正の公倍数なので、正の公倍数の集合は空でなく、最小値が存在します。最小公倍数には、「すべての公倍数を割り切る」という性質があります。この証明には §1.3 で証明する除法の原理（Theorem 1.3-1）を使います。除法の原理は「余りのある割り算がただ一通りにできる」という高校数学でおなじみの事実で、循環論法にはなりません。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.2-2 (公倍数は最小公倍数の倍数)">
@@ -82,7 +82,7 @@ export default function GCDandLCM() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>除算の原理（Theorem 1.3-1）により <InlineMath math="M = Lq + r" />、<InlineMath math="0 \leq r < L" /> となる整数 <InlineMath math="q, r" /> がある。<InlineMath math="a \mid M" /> かつ <InlineMath math="a \mid L" /> なので、Proposition 1.1-2 より <InlineMath math="a \mid (M - qL) = r" /> である。同様に <InlineMath math="b \mid r" /> なので、<InlineMath math="r" /> は <InlineMath math="a, b" /> の公倍数である。</p>
+                <p>除法の原理（Theorem 1.3-1）により <InlineMath math="M = Lq + r" />、<InlineMath math="0 \leq r < L" /> となる整数 <InlineMath math="q, r" /> がある。<InlineMath math="a \mid M" /> かつ <InlineMath math="a \mid L" /> なので、Proposition 1.1-2 より <InlineMath math="a \mid (M - qL) = r" /> である。同様に <InlineMath math="b \mid r" /> なので、<InlineMath math="r" /> は <InlineMath math="a, b" /> の公倍数である。</p>
                 <p className="mt-2">もし <InlineMath math="r > 0" /> なら、<InlineMath math="r" /> は <InlineMath math="L" /> より小さい正の公倍数となり、<InlineMath math="L" /> の最小性に反する。したがって <InlineMath math="r = 0" /> であり、<InlineMath math="M = Lq" />、すなわち <InlineMath math="L \mid M" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

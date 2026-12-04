@@ -78,7 +78,7 @@ export default function Exercises2_3_Chapter10() {
                     <p className="mt-2">また、通常の広義積分 <InlineMath math="\int_{-1}^2 \frac{dx}{x}" /> は収束しないことを説明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> について</p>
-                        <BlockMath math="\int_{-1}^{-\varepsilon}\frac{dx}{x} + \int_\varepsilon^2 \frac{dx}{x} = (\ln\varepsilon - \ln 1) + (\ln 2 - \ln\varepsilon) = \ln 2" />
+                        <BlockMath math="\begin{aligned} &\int_{-1}^{-\varepsilon}\frac{dx}{x} + \int_\varepsilon^2 \frac{dx}{x} \\ &\quad = (\ln\varepsilon - \ln 1) + (\ln 2 - \ln\varepsilon) \\ &\quad = \ln 2 \end{aligned}" />
                         <p className="mt-2">なので、主値は <InlineMath math="\ln 2" /> である（Definition 10.2-2）。</p>
                         <p className="mt-2">通常の広義積分では、<InlineMath math="0" /> の両側の極限を独立にとる必要がある。<InlineMath math="\int_\varepsilon^2 \frac{dx}{x} = \ln 2 - \ln\varepsilon \to \infty" /> なので、右側の広義積分がすでに発散し、全体も収束しない（Example 10.2-4）。</p>
                     </ExerciseSolution>
@@ -92,7 +92,7 @@ export default function Exercises2_3_Chapter10() {
                     <p><InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は収束することを、部分積分を用いて示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="R > 1" /> について、部分積分（Theorem 11.3-1）より</p>
-                        <BlockMath math="\int_1^R \frac{\sin x}{x}\,dx = \left[-\frac{\cos x}{x}\right]_1^R - \int_1^R \frac{\cos x}{x^2}\,dx = \cos 1 - \frac{\cos R}{R} - \int_1^R \frac{\cos x}{x^2}\,dx" />
+                        <BlockMath math="\begin{aligned} \int_1^R \frac{\sin x}{x}\,dx &= \left[-\frac{\cos x}{x}\right]_1^R - \int_1^R \frac{\cos x}{x^2}\,dx \\ &= \cos 1 - \frac{\cos R}{R} - \int_1^R \frac{\cos x}{x^2}\,dx \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="R \to \infty" /> で <InlineMath math="\left|\frac{\cos R}{R}\right| \leq \frac{1}{R} \to 0" /> である。<InlineMath math="\left|\frac{\cos x}{x^2}\right| \leq \frac{1}{x^2}" /> で <InlineMath math="\int_1^\infty x^{-2}\,dx" /> は収束するので、比較判定法（Theorem 10.3-1）より <InlineMath math="\int_1^\infty \frac{\cos x}{x^2}\,dx" /> は絶対収束し、したがって収束する（Proposition 10.1-1）。</p>
                         <p className="mt-2">よって右辺は <InlineMath math="R \to \infty" /> で極限をもち、<InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は収束する（Example 10.3-4）。</p>
@@ -104,7 +104,7 @@ export default function Exercises2_3_Chapter10() {
                     <p><InlineMath math="\int_1^\infty \frac{|\sin x|}{x}\,dx" /> は発散することを示せ。問題 10.8 と合わせて、<InlineMath math="\int_1^\infty \frac{\sin x}{x}\,dx" /> は条件収束であることを結論せよ。</p>
                     <ExerciseSolution>
                         <p>自然数 <InlineMath math="k \geq 1" /> について、区間 <InlineMath math="[k\pi, (k + 1)\pi]" /> では <InlineMath math="\frac{1}{x} \geq \frac{1}{(k + 1)\pi}" /> なので</p>
-                        <BlockMath math="\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx \geq \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx = \frac{2}{(k + 1)\pi}" />
+                        <BlockMath math="\begin{aligned} \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx &\geq \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx \\ &= \frac{2}{(k + 1)\pi} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="\pi > 1" /> なので、<InlineMath math="R = (N + 1)\pi" /> について</p>
                         <BlockMath math="\int_1^R \frac{|\sin x|}{x}\,dx \geq \sum_{k=1}^N \frac{2}{(k + 1)\pi}" />
                         <p className="mt-2">である。右辺は調和級数の部分和の定数倍なので <InlineMath math="N \to \infty" /> で発散する。被積分関数は非負なので、<InlineMath math="\int_1^R" /> は <InlineMath math="R" /> について単調増加であり、広義積分は発散する。</p>

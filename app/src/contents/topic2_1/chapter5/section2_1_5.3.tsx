@@ -66,7 +66,7 @@ export default function EigenvalueCalculationExamples() {
                     第1行について余因子展開する。
                 </p>
                 <BlockMath math="\begin{aligned} (1 - \lambda)\det\begin{pmatrix} 2 - \lambda & -1 \\ -1 & 1 - \lambda \end{pmatrix} - (-1)\det\begin{pmatrix} -1 & -1 \\ 0 & 1 - \lambda \end{pmatrix} \\ = 0 \end{aligned}" />
-                <BlockMath math="(1-\lambda) \{ (2-\lambda)(1-\lambda) - 1 \} + 1 \cdot \{ -(1-\lambda) - 0 \} = 0" />
+                <BlockMath math="\begin{aligned} &(1-\lambda) \{ (2-\lambda)(1-\lambda) - 1 \} + 1 \cdot \{ -(1-\lambda) - 0 \} \\ &\quad = 0 \end{aligned}" />
                 <BlockMath math="(1-\lambda) \{ \lambda^2 - 3\lambda + 1 \} - (1-\lambda) = 0" />
                 <p>
                     共通因数 <InlineMath math="(1-\lambda)" /> で括る。

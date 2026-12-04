@@ -103,7 +103,7 @@ export default function ComplexityAndApplication() {
 
             <ContentBox type="proof" title="Proof">
                 <p>まず <InlineMath math="n \geq 2" /> について <InlineMath math="F_{n+5} > 10F_n" /> を示す。<InlineMath math="n = 2" /> のときは <InlineMath math="F_7 = 13 > 10 = 10F_2" /> である。<InlineMath math="n \geq 3" /> のときは、漸化式をくり返し使って</p>
-                <BlockMath math="F_{n+5} = F_{n+4} + F_{n+3} = 2F_{n+3} + F_{n+2} = 3F_{n+2} + 2F_{n+1} = 5F_{n+1} + 3F_n = 8F_n + 5F_{n-1}" />
+                <BlockMath math="\begin{aligned} F_{n+5} &= F_{n+4} + F_{n+3} = 2F_{n+3} + F_{n+2} \\ &= 3F_{n+2} + 2F_{n+1} = 5F_{n+1} + 3F_n \\ &= 8F_n + 5F_{n-1} \end{aligned}" />
                 <p className="mt-2">と書ける。<InlineMath math="F_n = F_{n-1} + F_{n-2}" /> と <InlineMath math="F_{n-1} \geq F_{n-2}" /> より</p>
                 <BlockMath math="5F_{n-1} - 2F_n = 3F_{n-1} - 2F_{n-2} \geq F_{n-2} > 0" />
                 <p className="mt-2">なので <InlineMath math="F_{n+5} > 8F_n + 2F_n = 10F_n" /> である。これを <InlineMath math="n = 5d - 3, 5d - 8, \ldots, 2" /> に順に使うと</p>

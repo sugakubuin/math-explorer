@@ -55,7 +55,7 @@ export default function Exercises2_6_Chapter7() {
 
                 <ExerciseProblem chapterId="7" number={5}>
                     <p>競争系</p>
-                    <BlockMath math="y_1' = y_1(3 - y_1 - 2y_2), \quad y_2' = y_2(2 - y_1 - y_2)" />
+                    <BlockMath math="\begin{aligned} y_1' &= y_1(3 - y_1 - 2y_2), \\ y_2' &= y_2(2 - y_1 - y_2) \end{aligned}" />
                     <p className="mt-2">の平衡点をすべて求め、各平衡点のヤコビ行列を計算せよ。また、線形化安定性定理によって漸近安定であると判定できる平衡点を答えよ。</p>
                     <ExerciseSolution>
                         <p>平衡点は、<InlineMath math="y_1 = 0" /> または <InlineMath math="3 - y_1 - 2y_2 = 0" />、かつ <InlineMath math="y_2 = 0" /> または <InlineMath math="2 - y_1 - y_2 = 0" /> をみたす点である。組合せを調べて <InlineMath math="(0, 0)" />、<InlineMath math="(0, 2)" />、<InlineMath math="(3, 0)" />、<InlineMath math="(1, 1)" /> を得る。ヤコビ行列は</p>
@@ -87,7 +87,7 @@ export default function Exercises2_6_Chapter7() {
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="x(2 - y) = 0" /> かつ <InlineMath math="y(x - 3) = 0" /> より、平衡点は <InlineMath math="(0, 0)" /> と <InlineMath math="(3, 2)" /> である。</p>
                         <p className="mt-4">(2) 解に沿って</p>
-                        <BlockMath math="\frac{dH}{dt} = \left(1 - \frac{3}{x}\right)x(2 - y) + \left(1 - \frac{2}{y}\right)y(x - 3) = (x - 3)(2 - y) + (y - 2)(x - 3) = 0" />
+                        <BlockMath math="\begin{aligned} \frac{dH}{dt} &= \left(1 - \frac{3}{x}\right)x(2 - y) + \left(1 - \frac{2}{y}\right)y(x - 3) \\ &= (x - 3)(2 - y) + (y - 2)(x - 3) = 0 \end{aligned}" />
                         <p className="mt-2">である（Proposition 7.4-1 で <InlineMath math="a = 2" />、<InlineMath math="b = 1" />、<InlineMath math="c = 3" />、<InlineMath math="d = 1" /> の場合）。</p>
                         <p className="mt-4">(3) Proposition 7.4-2 より、時間平均は <InlineMath math="x" /> が <InlineMath math="c/d = 3" />、<InlineMath math="y" /> が <InlineMath math="a/b = 2" /> である。</p>
                     </ExerciseSolution>

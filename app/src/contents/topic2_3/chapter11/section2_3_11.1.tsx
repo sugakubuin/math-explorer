@@ -28,12 +28,12 @@ export default function InterchangeOfIntegralAndLimit() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 積分の線形性（Proposition 9.3-1）、絶対値不等式（Proposition 9.3-4）、単調性（Proposition 9.3-2）により、</p>
-                <BlockMath math="\left|\int_a^bf_n - \int_a^bf\right| = \left|\int_a^b(f_n - f)\right| \le \int_a^b|f_n - f| \le (b - a)\sup|f_n - f|" />
+                <BlockMath math="\begin{aligned} \left|\int_a^bf_n - \int_a^bf\right| &= \left|\int_a^b(f_n - f)\right| \\ &\le \int_a^b|f_n - f| \le (b - a)\sup|f_n - f| \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">(2) <InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="\sup|f_n - f| < \dfrac{\varepsilon}{3(b - a)}" /> となる <InlineMath math="n" /> をとり、さらに</p>
                 <BlockMath math="U(f_n, \Delta) - L(f_n, \Delta) < \dfrac{\varepsilon}{3}" />
                 <p className="mt-2">となる分割 <InlineMath math="\Delta" /> をとる。各小区間で <InlineMath math="\sup f \le \sup f_n + \sup|f - f_n|" />、<InlineMath math="\inf f \ge \inf f_n - \sup|f - f_n|" /> であるから、</p>
-                <BlockMath math="U(f, \Delta) - L(f, \Delta) \le U(f_n, \Delta) - L(f_n, \Delta) + 2(b - a)\sup|f - f_n| < \varepsilon" />
+                <BlockMath math="\begin{aligned} U(f, \Delta) - L(f, \Delta) &\le U(f_n, \Delta) - L(f_n, \Delta) \\ &\quad + 2(b - a)\sup|f - f_n| < \varepsilon \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="f" /> は可積分である。したがって</p>
                 <p className="mt-2">(1) により、<InlineMath math="n \to \infty" /> で <InlineMath math="\int_a^bf_n \to \int_a^bf" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -100,7 +100,7 @@ export default function InterchangeOfIntegralAndLimit() {
                 <p><InlineMath math="|f_n| \le g" /> の極限により <InlineMath math="|f| \le g" /> であるから、比較判定法により <InlineMath math="\int_a^{\infty}f_n" />、<InlineMath math="\int_a^{\infty}f" /> は（絶対）収束する。<InlineMath math="\varepsilon > 0" /> に対して、</p>
                 <BlockMath math="\int_R^{\infty}g < \dfrac{\varepsilon}{4}" />
                 <p className="mt-2"><InlineMath math="R > a" /> をとる。このとき</p>
-                <BlockMath math="\left|\int_a^{\infty}f_n - \int_a^{\infty}f\right| \le \int_a^R|f_n - f| + \int_R^{\infty}(|f_n| + |f|) \le (R - a)\sup_{[a, R]}|f_n - f| + 2\int_R^{\infty}g" />
+                <BlockMath math="\begin{aligned} \left|\int_a^{\infty}f_n - \int_a^{\infty}f\right| &\le \int_a^R|f_n - f| + \int_R^{\infty}(|f_n| + |f|) \\ &\le (R - a)\sup_{[a, R]}|f_n - f| + 2\int_R^{\infty}g \end{aligned}" />
                 <p className="mt-2">である。右辺の第2項は <InlineMath math="\varepsilon/2" /> 未満であり、第1項は <InlineMath math="[a, R]" /> 上の一様収束により十分大きい <InlineMath math="n" /> で <InlineMath math="\varepsilon/2" /> 未満となる。よって <InlineMath math="\int_a^{\infty}f_n \to \int_a^{\infty}f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

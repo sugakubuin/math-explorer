@@ -44,7 +44,7 @@ export default function LyapunovFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="V" /> は <InlineMath math="C^1" /> 級なので全微分可能であり、多変数の連鎖律（2-2 微分積分学II 第5章）より</p>
-                <BlockMath math="\frac{d}{dt}V(\boldsymbol{\phi}(t)) = \sum_{i=1}^{n}\frac{\partial V}{\partial y_i}(\boldsymbol{\phi}(t))\,\phi_i'(t) = \sum_{i=1}^{n}\frac{\partial V}{\partial y_i}(\boldsymbol{\phi}(t))\,f_i(\boldsymbol{\phi}(t)) = \dot{V}(\boldsymbol{\phi}(t))" />
+                <BlockMath math="\begin{aligned} \frac{d}{dt}V(\boldsymbol{\phi}(t)) &= \sum_{i=1}^{n}\frac{\partial V}{\partial y_i}(\boldsymbol{\phi}(t))\,\phi_i'(t) \\ &= \sum_{i=1}^{n}\frac{\partial V}{\partial y_i}(\boldsymbol{\phi}(t))\,f_i(\boldsymbol{\phi}(t)) \\ &= \dot{V}(\boldsymbol{\phi}(t)) \end{aligned}" />
                 <p className="mt-2">となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -62,7 +62,7 @@ export default function LyapunovFunctions() {
 
             <ContentBox type="example" title="Example 7.3-2 (狭義リャプノフ関数の例)">
                 <p>自律系 <InlineMath math="y_1' = -y_2 - y_1^3" />、<InlineMath math="y_2' = y_1 - y_2^3" /> の平衡点 <InlineMath math="(0, 0)" /> に対し、<InlineMath math="V = y_1^2 + y_2^2" /> とすると</p>
-                <BlockMath math="\dot{V} = 2y_1(-y_2 - y_1^3) + 2y_2(y_1 - y_2^3) = -2(y_1^4 + y_2^4)" />
+                <BlockMath math="\begin{aligned} \dot{V} &= 2y_1(-y_2 - y_1^3) + 2y_2(y_1 - y_2^3) \\ &= -2(y_1^4 + y_2^4) \end{aligned}" />
                 <p className="mt-2">である。原点以外では <InlineMath math="y_1^4 + y_2^4 > 0" /> なので <InlineMath math="\dot{V} < 0" /> であり、<InlineMath math="V" /> は平面全体で狭義リャプノフ関数である。</p>
 
             </ContentBox>
@@ -109,7 +109,7 @@ export default function LyapunovFunctions() {
 
             <ContentBox type="example" title="Example 7.3-4 (線形系への適用)">
                 <p>線形系 <InlineMath math="y_1' = -y_1 + y_2" />、<InlineMath math="y_2' = -y_1 - y_2" /> に対し <InlineMath math="V = y_1^2 + y_2^2" /> とすると</p>
-                <BlockMath math="\dot{V} = 2y_1(-y_1 + y_2) + 2y_2(-y_1 - y_2) = -2(y_1^2 + y_2^2)" />
+                <BlockMath math="\begin{aligned} \dot{V} &= 2y_1(-y_1 + y_2) + 2y_2(-y_1 - y_2) \\ &= -2(y_1^2 + y_2^2) \end{aligned}" />
                 <p className="mt-2">であり、原点以外で負である。Theorem 7.3-1 (2) より原点は漸近安定である。係数行列の跡は <InlineMath math="-2 < 0" />、行列式は <InlineMath math="1 + 1 = 2 > 0" /> であり、Corollary 7.2-1 の判定とも一致する。</p>
 
             </ContentBox>

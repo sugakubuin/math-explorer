@@ -53,7 +53,7 @@ export default function Exercises2_1_Chapter4() {
                     <p><InlineMath math="V = \mathbb{R}[x]_{\leq 1}" /> 上の線形汎関数 <InlineMath math="\varphi_0(p) = p(0)" />、<InlineMath math="\varphi_1(p) = p(1)" /> を考える。<InlineMath math="\{\varphi_0, \varphi_1\}" /> がちょうど双対基底となるような <InlineMath math="V" /> の基底 <InlineMath math="\{p_0, p_1\}" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>求める条件は <InlineMath math="\varphi_i(p_j) = \delta_{ij}" />、すなわち</p>
-                        <BlockMath math="p_0(0) = 1, \quad p_0(1) = 0, \qquad p_1(0) = 0, \quad p_1(1) = 1" />
+                        <BlockMath math="\begin{aligned} p_0(0) &= 1, \quad p_0(1) = 0, \quad p_1(0) = 0, \\ p_1(1) &= 1 \end{aligned}" />
                         <p className="mt-2">である（Definition 4.2-1）。1 次以下の多項式でこれをみたすのは <InlineMath math="p_0(x) = 1 - x" />、<InlineMath math="p_1(x) = x" /> である。これらは比例しないので線形独立であり、<InlineMath math="\dim V = 2" /> なので基底である。Theorem 4.2-1 より、その双対基底は <InlineMath math="\{\varphi_0, \varphi_1\}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -62,7 +62,7 @@ export default function Exercises2_1_Chapter4() {
                     <p><InlineMath math="f(\boldsymbol{x}) = A\boldsymbol{x}" />、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 1 & 0 \end{pmatrix}" /> で定まる <InlineMath math="f: \mathbb{R}^2 \to \mathbb{R}^3" /> について、<InlineMath math="\mathbb{R}^3" /> と <InlineMath math="\mathbb{R}^2" /> の標準基底の双対基底に関する <InlineMath math="f^*" /> の表現行列を求め、それが <InlineMath math="A^T" /> であることを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbb{R}^3" /> の双対基底を <InlineMath math="\boldsymbol{e}_1^*, \boldsymbol{e}_2^*, \boldsymbol{e}_3^*" />、<InlineMath math="\mathbb{R}^2" /> の双対基底を <InlineMath math="\boldsymbol{\varepsilon}_1^*, \boldsymbol{\varepsilon}_2^*" /> とする。<InlineMath math="f(x, y) = (x + 2y,\ y,\ x)" /> なので（Definition 4.3-1）</p>
-                        <BlockMath math="f^*(\boldsymbol{e}_1^*) = \boldsymbol{\varepsilon}_1^* + 2\boldsymbol{\varepsilon}_2^*, \qquad f^*(\boldsymbol{e}_2^*) = \boldsymbol{\varepsilon}_2^*, \qquad f^*(\boldsymbol{e}_3^*) = \boldsymbol{\varepsilon}_1^*" />
+                        <BlockMath math="\begin{aligned} f^*(\boldsymbol{e}_1^*) &= \boldsymbol{\varepsilon}_1^* + 2\boldsymbol{\varepsilon}_2^*, \quad f^*(\boldsymbol{e}_2^*) = \boldsymbol{\varepsilon}_2^*, \\ f^*(\boldsymbol{e}_3^*) &= \boldsymbol{\varepsilon}_1^* \end{aligned}" />
                         <p className="mt-2">である。係数を列に並べると</p>
                         <BlockMath math="\begin{pmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \end{pmatrix} = A^T" />
                         <p className="mt-2">であり、Proposition 4.3-2 と一致する（§4.3 備考）。</p>

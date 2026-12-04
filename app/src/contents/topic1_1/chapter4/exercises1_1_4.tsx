@@ -45,7 +45,7 @@ export default function Exercises1_1_Chapter4() {
                     <BlockMath math="\begin{vmatrix} 2 & 1 & 0 \\ 3 & -1 & 2 \\ 1 & 0 & 4 \end{vmatrix}" />
                     <ExerciseSolution>
                         <p>サラスの方法（Definition 4.2-1）では、プラスの項が</p>
-                        <BlockMath math="2 \cdot (-1) \cdot 4 + 1 \cdot 2 \cdot 1 + 0 \cdot 3 \cdot 0 = -8 + 2 + 0 = -6" />
+                        <BlockMath math="\begin{aligned} 2 \cdot (-1) \cdot 4 + 1 \cdot 2 \cdot 1 + 0 \cdot 3 \cdot 0 &= -8 + 2 + 0 \\ &= -6 \end{aligned}" />
                         <p className="mt-2">マイナスの項が</p>
                         <BlockMath math="0 \cdot (-1) \cdot 1 + 1 \cdot 3 \cdot 4 + 2 \cdot 2 \cdot 0 = 0 + 12 + 0 = 12" />
                         <p className="mt-2">なので、行列式は <InlineMath math="-6 - 12 = -18" /> である。</p>
@@ -62,7 +62,7 @@ export default function Exercises1_1_Chapter4() {
                         <p>第 1 列の余因子は</p>
                         <BlockMath math="C_{11} = \begin{vmatrix} 3 & 4 \\ 1 & 0 \end{vmatrix} = -4, \qquad C_{21} = -\begin{vmatrix} 0 & 2 \\ 1 & 0 \end{vmatrix} = 2, \qquad C_{31} = \begin{vmatrix} 0 & 2 \\ 3 & 4 \end{vmatrix} = -6" />
                         <p className="mt-2">である（Definition 4.3-1）。Theorem 4.3-1 より</p>
-                        <BlockMath math="1 \cdot (-4) + (-1) \cdot 2 + 2 \cdot (-6) = -4 - 2 - 12 = -18" />
+                        <BlockMath math="\begin{aligned} 1 \cdot (-4) + (-1) \cdot 2 + 2 \cdot (-6) &= -4 - 2 - 12 \\ &= -18 \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -122,7 +122,7 @@ export default function Exercises1_1_Chapter4() {
                         <p>ある行に他の行の定数倍を加えても行列式は変わらず（Theorem 4.4-2）、転置しても行列式は変わらない（Theorem 4.4-1）ので、列についても同じ操作で行列式は変わらない。第 2 列と第 3 列からそれぞれ第 1 列を引くと</p>
                         <BlockMath math="\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix} = \begin{vmatrix} 1 & 0 & 0 \\ a & b - a & c - a \\ a^2 & b^2 - a^2 & c^2 - a^2 \end{vmatrix}" />
                         <p className="mt-2">である。第 1 行で余因子展開すると（Theorem 4.3-1）</p>
-                        <BlockMath math="= (b - a)(c^2 - a^2) - (c - a)(b^2 - a^2) = (b - a)(c - a)\bigl((c + a) - (b + a)\bigr) = (b - a)(c - a)(c - b)" />
+                        <BlockMath math="\begin{aligned} &= (b - a)(c^2 - a^2) - (c - a)(b^2 - a^2) \\ &= (b - a)(c - a)\bigl((c + a) - (b + a)\bigr) \\ &= (b - a)(c - a)(c - b) \end{aligned}" />
                         <p className="mt-2">である。とくに <InlineMath math="a, b, c" /> が相異なるとき、この行列式は <InlineMath math="0" /> でない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

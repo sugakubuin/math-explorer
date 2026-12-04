@@ -59,7 +59,7 @@ export default function Exercises2_1_Chapter14() {
                     <p><InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" /> の特異値分解を求め、フロベニウスノルムの意味で最良の階数 1 近似 <InlineMath math="A_1" /> を求めよ。また、誤差 <InlineMath math="\|A - A_1\|_F" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>問題 14.3 より特異値は <InlineMath math="\sigma_1 = 3" />、<InlineMath math="\sigma_2 = 1" /> である。<InlineMath math="\boldsymbol{v}_1 = \frac{1}{\sqrt{2}}(1, 1)^T" />、<InlineMath math="\boldsymbol{v}_2 = \frac{1}{\sqrt{2}}(1, -1)^T" /> とすると、<InlineMath math="\boldsymbol{u}_i = \frac{1}{\sigma_i}A\boldsymbol{v}_i" /> より <InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}}(1, 1)^T" />、<InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{2}}(-1, 1)^T" /> である。よって <InlineMath math="A = 3\boldsymbol{u}_1\boldsymbol{v}_1^T + \boldsymbol{u}_2\boldsymbol{v}_2^T" /> である。</p>
-                        <p className="mt-2">エッカート・ヤングの定理（Theorem 14.3-1）より、最良の階数 1 近似は最初の項で</p>
+                        <p className="mt-2">エッカート＝ヤングの定理（Theorem 14.3-1）より、最良の階数 1 近似は最初の項で</p>
                         <BlockMath math="A_1 = 3\boldsymbol{u}_1\boldsymbol{v}_1^T = \frac{3}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}" />
                         <p className="mt-2">である。<InlineMath math="A - A_1 = \frac{1}{2}\begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}" /> なので、<InlineMath math="\|A - A_1\|_F = \sqrt{4 \cdot \frac{1}{4}} = 1 = \sigma_2" /> である。</p>
                     </ExerciseSolution>

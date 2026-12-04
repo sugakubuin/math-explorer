@@ -36,14 +36,14 @@ export default function WeierstrassApproximationTheorem() {
 
             <ContentBox type="lemma" title="Lemma 8.4-1 (ベルンシュタイン多項式の恒等式)">
                 <p><InlineMath math="q_k(x) = \dbinom{n}{k}x^k(1 - x)^{n-k}" /> とおくと、次が成り立つ。</p>
-                <BlockMath math="\sum_{k=0}^{n}q_k(x) = 1, \qquad \sum_{k=0}^{n}\frac{k}{n}q_k(x) = x, \qquad \sum_{k=0}^{n}\left(\frac{k}{n} - x\right)^2q_k(x) = \frac{x(1 - x)}{n}" />
+                <BlockMath math="\begin{aligned} \sum_{k=0}^{n}q_k(x) &= 1, \quad \sum_{k=0}^{n}\frac{k}{n}q_k(x) = x, \\ \sum_{k=0}^{n}\left(\frac{k}{n} - x\right)^2q_k(x) &= \frac{x(1 - x)}{n} \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>二項定理により <InlineMath math="(x + y)^n = \sum_{k}\binom{n}{k}x^ky^{n-k}" /> である。<InlineMath math="y = 1 - x" /> とおけば第1式を得る。<InlineMath math="x" /> について微分して <InlineMath math="x" /> をかけると <InlineMath math="nx(x + y)^{n-1} = \sum_kk\binom{n}{k}x^ky^{n-k}" /> であり、<InlineMath math="y = 1 - x" /> として <InlineMath math="\sum_kkq_k = nx" /> を得る（第2式）。もう一度微分すると</p>
                 <BlockMath math="n(n - 1)x^2(x + y)^{n-2} = \sum_kk(k - 1)\binom{n}{k}x^ky^{n-k}" />
                 <p className="mt-2">であるから、<InlineMath math="y = 1 - x" /> として <InlineMath math="\sum_kk(k - 1)q_k = n(n - 1)x^2" /> となる。よって <InlineMath math="\sum_kk^2q_k = n(n - 1)x^2 + nx" /> であり、</p>
-                <BlockMath math="\sum_k(k - nx)^2q_k = n(n - 1)x^2 + nx - 2nx\cdot nx + n^2x^2 = nx(1 - x)" />
+                <BlockMath math="\begin{aligned} \sum_k(k - nx)^2q_k &= n(n - 1)x^2 + nx - 2nx\cdot nx + n^2x^2 \\ &= nx(1 - x) \end{aligned}" />
                 <p className="mt-2">である。両辺を <InlineMath math="n^2" /> で割ると第3式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -75,7 +75,7 @@ export default function WeierstrassApproximationTheorem() {
                 <p className="mt-2">である。この和を <InlineMath math="|k/n - x| < \delta" /> をみたす項（集合 <InlineMath math="A" />）とそうでない項（集合 <InlineMath math="B" />）に分ける。<InlineMath math="A" /> の項については <InlineMath math="|f(x) - f(k/n)| < \varepsilon/2" /> であるから、</p>
                 <BlockMath math="\sum_{k \in A}|\cdots|q_k \le \frac{\varepsilon}{2}\sum_kq_k = \frac{\varepsilon}{2}" />
                 <p className="mt-2"><InlineMath math="B" /> の項については <InlineMath math="|f(x) - f(k/n)| \le 2M" /> であり、<InlineMath math="1 \le (k/n - x)^2/\delta^2" /> であるから、Lemma 8.4-1 の第3式により</p>
-                <BlockMath math="\sum_{k \in B}\left|f(x) - f\left(\frac{k}{n}\right)\right|q_k \le \frac{2M}{\delta^2}\sum_{k}\left(\frac{k}{n} - x\right)^2q_k = \frac{2M}{\delta^2}\cdot\frac{x(1 - x)}{n} \le \frac{M}{2\delta^2n}" />
+                <BlockMath math="\begin{aligned} \sum_{k \in B}\left|f(x) - f\left(\frac{k}{n}\right)\right|q_k &\le \frac{2M}{\delta^2}\sum_{k}\left(\frac{k}{n} - x\right)^2q_k \\ &= \frac{2M}{\delta^2}\cdot\frac{x(1 - x)}{n} \le \frac{M}{2\delta^2n} \end{aligned}" />
                 <p className="mt-2">となる。したがって、<InlineMath math="n > \dfrac{M}{\delta^2\varepsilon}" /> ならば、すべての <InlineMath math="x \in [0, 1]" /> で <InlineMath math="|f(x) - B_n(f; x)| < \varepsilon" /> となる。<InlineMath math="n" /> のとり方は <InlineMath math="x" /> によらないので、<InlineMath math="B_n(f; x)" /> は <InlineMath math="f" /> に一様収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -84,8 +84,8 @@ export default function WeierstrassApproximationTheorem() {
 
             <ContentBox type="example" title="Example 8.4-2 (多項式近似の誤差評価)">
                 <p><InlineMath math="f(x) = |x - 1/2|" /> は <InlineMath math="|f(s) - f(t)| \le |s - t|" /> をみたすので、</p>
-                <BlockMath math="|f(x) - B_n(f; x)| \le \sum_k\left|x - \frac{k}{n}\right|q_k \le \sqrt{\sum_k\left(x - \frac{k}{n}\right)^2q_k} = \sqrt{\frac{x(1 - x)}{n}} \le \frac{1}{2\sqrt{n}}" />
-                <p className="mt-2">である（コーシー・シュワルツの不等式と Lemma 8.4-1 による）。したがって <InlineMath math="B_n(f; x)" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="f" /> に一様収束し、<InlineMath math="n = 2" /> の誤差が <InlineMath math="1/4" /> であることと整合する。</p>
+                <BlockMath math="\begin{aligned} |f(x) - B_n(f; x)| &\le \sum_k\left|x - \frac{k}{n}\right|q_k \\ &\le \sqrt{\sum_k\left(x - \frac{k}{n}\right)^2q_k} = \sqrt{\frac{x(1 - x)}{n}} \le \frac{1}{2\sqrt{n}} \end{aligned}" />
+                <p className="mt-2">である（コーシー＝シュワルツの不等式と Lemma 8.4-1 による）。したがって <InlineMath math="B_n(f; x)" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="f" /> に一様収束し、<InlineMath math="n = 2" /> の誤差が <InlineMath math="1/4" /> であることと整合する。</p>
             </ContentBox>
 
             <ContentBox type="corollary" title="Corollary 8.4-1 (モーメントが零ならば関数は零)">
@@ -124,8 +124,8 @@ export default function WeierstrassApproximationTheorem() {
             </p>
 
 
-            <ContentBox type="remark" title="ストーン・ワイエルシュトラスの定理と確率論的解釈">
-                <p>ワイエルシュトラスの近似定理は、コンパクト空間上の連続関数に対するストーン・ワイエルシュトラスの定理に一般化されます（4-1 関数解析）。また、<InlineMath math="B_n(f; x)" /> は、成功確率 <InlineMath math="x" /> のコインを <InlineMath math="n" /> 回投げたときの表の割合 <InlineMath math="S_n/n" /> に対する <InlineMath math="f(S_n/n)" /> の期待値であり、本節の証明は大数の法則（チェビシェフの不等式）の議論に対応しています（3-7 確率論I）。</p>
+            <ContentBox type="remark" title="ストーン＝ワイエルシュトラスの定理と確率論的解釈">
+                <p>ワイエルシュトラスの近似定理は、コンパクト空間上の連続関数に対するストーン＝ワイエルシュトラスの定理に一般化されます（4-1 関数解析）。また、<InlineMath math="B_n(f; x)" /> は、成功確率 <InlineMath math="x" /> のコインを <InlineMath math="n" /> 回投げたときの表の割合 <InlineMath math="S_n/n" /> に対する <InlineMath math="f(S_n/n)" /> の期待値であり、本節の証明は大数の法則（チェビシェフの不等式）の議論に対応しています（3-7 確率論I）。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">

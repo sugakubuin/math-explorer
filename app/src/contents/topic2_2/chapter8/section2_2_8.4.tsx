@@ -81,7 +81,7 @@ export default function Section2_2_8_4() {
                 <p className="mt-2">
                     このとき、曲面の点 <InlineMath math="P" /> における<strong>法線ベクトル</strong>（の1つ）は、勾配ベクトルに等しい：
                 </p>
-                <BlockMath math="\mathbf{n} = \nabla F(a, b, c) = (F_x(a,b,c), F_y(a,b,c), F_z(a,b,c))" />
+                <BlockMath math="\begin{aligned} \mathbf{n} &= \nabla F(a, b, c) \\ &= (F_x(a,b,c), F_y(a,b,c), F_z(a,b,c)) \end{aligned}" />
                 <p className="mt-2">
                     また、点 <InlineMath math="P" /> における曲面の<strong>接平面の方程式</strong>は、点 <InlineMath math="P" /> を通り法線ベクトルが <InlineMath math="\mathbf{n}" /> の平面であるから次で与えられる：
                 </p>

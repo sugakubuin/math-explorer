@@ -6,7 +6,7 @@ export default function IntegrationBySubstitution() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前節で積分の極限操作についての理論的な枠組みを見直しましたが、本節および次節では「定積分の計算テクニック」である置換積分と部分積分の公式が、いかにして実解析（微積分の基本定理）から厳密に導かれるかを確認します。
+                前節で積分の極限操作についての理論的な枠組みを見直しましたが、本節および次節では「定積分の計算テクニック」である置換積分と部分積分の公式が、いかにして実解析（微分積分学の基本定理）から厳密に導かれるかを確認します。
                 見慣れた「<InlineMath math="dt" /> と <InlineMath math="dx" /> の変数変換」が、単なる形式的な記号操作ではなく、合成関数の連鎖律（チェーンルール）の逆操作であることが証明によって明らかになります。
             </p>
 
@@ -38,7 +38,7 @@ export default function IntegrationBySubstitution() {
                 <p className="mt-4">
                     一方、合成関数 <InlineMath math="F(\phi(t))" /> の導関数を、微分法の連鎖律（チェーンルール）を用いて計算する。<InlineMath math="F, \phi" /> はともに微分可能であるから、
                 </p>
-                <BlockMath math="\frac{d}{dt} F(\phi(t)) = F'(\phi(t)) \cdot \phi'(t) = f(\phi(t)) \cdot \phi'(t)" />
+                <BlockMath math="\begin{aligned} \frac{d}{dt} F(\phi(t)) &= F'(\phi(t)) \cdot \phi'(t) \\ &= f(\phi(t)) \cdot \phi'(t) \end{aligned}" />
                 <p>
                     となる。<br />
                     この等式は、関数 <InlineMath math="f(\phi(t)) \phi'(t)" /> の<strong>原始関数の一つが <InlineMath math="F(\phi(t))" /> である</strong>ことを示している。
@@ -65,7 +65,7 @@ export default function IntegrationBySubstitution() {
 
             <ContentBox type="example" title="Example 11.2-1 (置換積分の例)">
                 <p><InlineMath math="\int_0^1\sqrt{1 - x^2}\,dx" /> に <InlineMath math="x = \sin\theta" />（<InlineMath math="\theta \in [0, \pi/2]" />、<InlineMath math="C^1" /> 級）を適用すると、</p>
-                <BlockMath math="\int_0^{\pi/2}\sqrt{1 - \sin^2\theta}\cos\theta\,d\theta = \int_0^{\pi/2}\cos^2\theta\,d\theta = \int_0^{\pi/2}\frac{1 + \cos 2\theta}{2}\,d\theta = \frac{\pi}{4}" />
+                <BlockMath math="\begin{aligned} \int_0^{\pi/2}\sqrt{1 - \sin^2\theta}\cos\theta\,d\theta &= \int_0^{\pi/2}\cos^2\theta\,d\theta \\ &= \int_0^{\pi/2}\frac{1 + \cos 2\theta}{2}\,d\theta = \frac{\pi}{4} \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.2-2 (適用条件の確認)">

@@ -59,7 +59,7 @@ export default function LimitUniquenessAndRules() {
             <p>
                 極限の一意性は、「極限値」という概念が well-defined（矛盾なく定まる）であることを保証する根本的な定理です。
                 次に、極限の計算を実際に行うための基本的な道具——四則演算の極限定理——を証明します。
-                これらの証明はすべて <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法の実践的な練習となります。
+                これらの証明はすべて <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法の実践的な練習となります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -81,13 +81,13 @@ export default function LimitUniquenessAndRules() {
             <ContentBox type="proof" title="Proof">
                 <p>任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。</p>
                 <p className="mt-2">(1) 和の極限。<InlineMath math="\lim f = L" /> より、ある <InlineMath math="\delta_1 > 0" /> が存在して <InlineMath math="0 < |x - a| < \delta_1" /> ならば <InlineMath math="|f(x) - L| < \dfrac{\varepsilon}{2}" /> となる。同様に <InlineMath math="\lim g = M" /> より、ある <InlineMath math="\delta_2 > 0" /> が存在して <InlineMath math="0 < |x - a| < \delta_2" /> ならば <InlineMath math="|g(x) - M| < \dfrac{\varepsilon}{2}" /> となる。<InlineMath math="\delta = \min(\delta_1, \delta_2)" /> とおくと、<InlineMath math="0 < |x - a| < \delta" /> のとき</p>
-                <BlockMath math="|(f(x) + g(x)) - (L + M)| \leq |f(x) - L| + |g(x) - M| < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon" />
+                <BlockMath math="\begin{aligned} |(f(x) + g(x)) - (L + M)| &\leq |f(x) - L| \\ &\quad + |g(x) - M| \\ &< \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">(2) スカラー倍の極限。<InlineMath math="c = 0" /> なら自明である。<InlineMath math="c \neq 0" /> のとき、<InlineMath math="\lim f = L" /> より <InlineMath math="\dfrac{\varepsilon}{|c|}" /> に対する <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta" /> ならば <InlineMath math="|cf(x) - cL| = |c||f(x) - L| < \varepsilon" /> となる。</p>
                 <p className="mt-2">(3) 積の極限。<InlineMath math="\lim g = M" /> より、<InlineMath math="\varepsilon = 1" /> に対するある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta_0" /> ならば <InlineMath math="|g(x) - M| < 1" />、したがって <InlineMath math="|g(x)| < |M| + 1 =: K" /> となる。また</p>
-                <BlockMath math="|f(x)g(x) - LM| \leq |g(x)||f(x) - L| + |L||g(x) - M|" />
+                <BlockMath math="\begin{aligned} |f(x)g(x) - LM| &\leq |g(x)||f(x) - L| \\ &\quad + |L||g(x) - M| \end{aligned}" />
                 <p className="mt-2">と評価できる。<InlineMath math="\delta_1, \delta_2 > 0" /> を、<InlineMath math="0 < |x - a| < \delta_1" /> ならば <InlineMath math="|f(x) - L| < \dfrac{\varepsilon}{2K}" />、<InlineMath math="0 < |x - a| < \delta_2" /> ならば <InlineMath math="|g(x) - M| < \dfrac{\varepsilon}{2(|L| + 1)}" /> をみたすようにとり、<InlineMath math="\delta = \min(\delta_0, \delta_1, \delta_2)" /> とおく。<InlineMath math="0 < |x - a| < \delta" /> のとき</p>
-                <BlockMath math="|f(x)g(x) - LM| < K \cdot \dfrac{\varepsilon}{2K} + |L| \cdot \dfrac{\varepsilon}{2(|L| + 1)} < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon" />
+                <BlockMath math="\begin{aligned} |f(x)g(x) - LM| &< K \cdot \dfrac{\varepsilon}{2K} + |L| \cdot \dfrac{\varepsilon}{2(|L| + 1)} \\ &< \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">(4) 商の極限。まず <InlineMath math="\lim \dfrac{1}{g} = \dfrac{1}{M}" /> を示す。<InlineMath math="M \neq 0" /> であるから、<InlineMath math="\varepsilon = \dfrac{|M|}{2}" /> に対するある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="0 < |x - a| < \delta_0" /> ならば <InlineMath math="|g(x) - M| < \dfrac{|M|}{2}" />、したがって <InlineMath math="|g(x)| > \dfrac{|M|}{2}" /> となる。このとき</p>
                 <BlockMath math="\left|\dfrac{1}{g(x)} - \dfrac{1}{M}\right| = \dfrac{|g(x) - M|}{|g(x)||M|} < \dfrac{2}{M^2}|g(x) - M|" />

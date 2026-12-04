@@ -33,9 +33,9 @@ export default function LHopitalsRule() {
                 <p className="mt-2"><InlineMath math="\delta > 0" /> をとる。<InlineMath math="y \in (a, a + \delta)" /> を固定し、<InlineMath math="a < x < y" /> とする。<InlineMath math="g'" /> が零にならないので <InlineMath math="g(x) \neq g(y)" /> であり、コーシーの平均値定理により</p>
                 <BlockMath math="\dfrac{f(x) - f(y)}{g(x) - g(y)} = \dfrac{f'(c)}{g'(c)}" />
                 <p className="mt-2"><InlineMath math="c \in (x, y)" /> が存在する。恒等式</p>
-                <BlockMath math="\frac{f(x)}{g(x)} = \frac{f(x) - f(y)}{g(x) - g(y)}\cdot\rho(x), \qquad \rho(x) = \frac{1 - g(y)/g(x)}{1 - f(y)/f(x)}" />
+                <BlockMath math="\begin{aligned} \frac{f(x)}{g(x)} &= \frac{f(x) - f(y)}{g(x) - g(y)}\cdot\rho(x), \\ \rho(x) &= \frac{1 - g(y)/g(x)}{1 - f(y)/f(x)} \end{aligned}" />
                 <p className="mt-2">が成り立ち、<InlineMath math="|f(x)|, |g(x)| \to \infty" /> より <InlineMath math="x \to a + 0" /> で <InlineMath math="\rho(x) \to 1" /> である。したがって</p>
-                <BlockMath math="\left|\frac{f(x)}{g(x)} - L\right| \le \varepsilon|\rho(x)| + |L||\rho(x) - 1| \to \varepsilon \quad (x \to a + 0)" />
+                <BlockMath math="\begin{aligned} \left|\frac{f(x)}{g(x)} - L\right| &\le \varepsilon|\rho(x)| + |L||\rho(x) - 1| \to \varepsilon \\ &\quad (x \to a + 0) \end{aligned}" />
                 <p className="mt-2">となり、</p>
                 <BlockMath math="\limsup\left|\dfrac{f(x)}{g(x)} - L\right| \le \varepsilon" />
                 <p className="mt-2"><InlineMath math="\varepsilon" /> は任意であるから、<InlineMath math="\dfrac{f(x)}{g(x)} \to L" /> である。<InlineMath math="L = \pm\infty" /> の場合も同様に示される。</p>
@@ -94,7 +94,7 @@ export default function LHopitalsRule() {
                 <p><InlineMath math="\infty/\infty" /> 型の例として、<InlineMath math="n" /> を自然数とするとき</p>
                 <BlockMath math="\lim_{x \to \infty}\frac{x^n}{e^x} = \lim_{x \to \infty}\frac{nx^{n-1}}{e^x} = \cdots = \lim_{x \to \infty}\frac{n!}{e^x} = 0" />
                 <p className="mt-2">である（<InlineMath math="n" /> 回適用）。また、</p>
-                <BlockMath math="\lim_{x \to 0+}x\ln x = \lim_{x \to 0+}\frac{\ln x}{1/x} = \lim_{x \to 0+}\frac{1/x}{-1/x^2} = \lim_{x \to 0+}(-x) = 0" />
+                <BlockMath math="\begin{aligned} \lim_{x \to 0+}x\ln x &= \lim_{x \to 0+}\frac{\ln x}{1/x} \\ &= \lim_{x \to 0+}\frac{1/x}{-1/x^2} = \lim_{x \to 0+}(-x) = 0 \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.4-3 (適用条件の確認)">
@@ -122,7 +122,7 @@ export default function LHopitalsRule() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 1" /> は積の微分公式である。<InlineMath math="n" /> のとき成り立つとして両辺を微分すると、</p>
-                <BlockMath math="(fg)^{(n+1)} = \sum_{k=0}^{n}\binom{n}{k}\left(f^{(k+1)}g^{(n-k)} + f^{(k)}g^{(n-k+1)}\right) = \sum_{k=0}^{n+1}\left\{\binom{n}{k-1} + \binom{n}{k}\right\}f^{(k)}g^{(n+1-k)}" />
+                <BlockMath math="\begin{aligned} (fg)^{(n+1)} &= \sum_{k=0}^{n}\binom{n}{k}\left(f^{(k+1)}g^{(n-k)} + f^{(k)}g^{(n-k+1)}\right) \\ &= \sum_{k=0}^{n+1}\left\{\binom{n}{k-1} + \binom{n}{k}\right\}f^{(k)}g^{(n+1-k)} \end{aligned}" />
                 <p className="mt-2">である（<InlineMath math="\binom{n}{-1} = \binom{n}{n+1} = 0" /> とする）。二項係数の関係 <InlineMath math="\dbinom{n}{k-1} + \dbinom{n}{k} = \dbinom{n+1}{k}" /> より、<InlineMath math="n + 1" /> のときの公式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -131,7 +131,7 @@ export default function LHopitalsRule() {
 
             <ContentBox type="example" title="Example 6.4-4 (ライプニッツの公式の適用)">
                 <p><InlineMath math="f(x) = x^2e^x" /> について、<InlineMath math="(x^2)' = 2x" />、<InlineMath math="(x^2)'' = 2" />、<InlineMath math="(x^2)''' = 0" /> であり <InlineMath math="(e^x)^{(k)} = e^x" /> であるから、</p>
-                <BlockMath math="f^{(n)}(x) = x^2e^x + n\cdot 2xe^x + \dbinom{n}{2}\cdot 2e^x = \{x^2 + 2nx + n(n - 1)\}e^x" />
+                <BlockMath math="\begin{aligned} f^{(n)}(x) &= x^2e^x + n\cdot 2xe^x + \dbinom{n}{2}\cdot 2e^x \\ &= \{x^2 + 2nx + n(n - 1)\}e^x \end{aligned}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -147,9 +147,9 @@ export default function LHopitalsRule() {
 
             <ContentBox type="proof" title="Proof">
                 <p>十分小さい <InlineMath math="h, k \ne 0" /> に対して、</p>
-                <BlockMath math="\Delta = f(a + h, b + k) - f(a + h, b) - f(a, b + k) + f(a, b)" />
+                <BlockMath math="\begin{aligned} \Delta &= f(a + h, b + k) - f(a + h, b) \\ &\quad - f(a, b + k) + f(a, b) \end{aligned}" />
                 <p className="mt-2">とおく。<InlineMath math="\varphi(x) = f(x, b + k) - f(x, b)" /> とおくと <InlineMath math="\Delta = \varphi(a + h) - \varphi(a)" /> であり、平均値定理により</p>
-                <BlockMath math="\Delta = h\varphi'(a + \theta_1 h) = h\{f_x(a + \theta_1 h, b + k) - f_x(a + \theta_1 h, b)\}" />
+                <BlockMath math="\begin{aligned} \Delta &= h\varphi'(a + \theta_1 h) \\ &= h\{f_x(a + \theta_1 h, b + k) - f_x(a + \theta_1 h, b)\} \end{aligned}" />
                 <p className="mt-2">(<InlineMath math="0 < \theta_1 < 1" />) となる。<InlineMath math="y" /> の関数 <InlineMath math="f_x(a + \theta_1 h, y)" /> にもう一度平均値定理を適用すると、</p>
                 <BlockMath math="\Delta = hk\,f_{xy}(a + \theta_1 h, b + \theta_2 k)" />
                 <p className="mt-2">(<InlineMath math="0 < \theta_2 < 1" />) を得る。</p>

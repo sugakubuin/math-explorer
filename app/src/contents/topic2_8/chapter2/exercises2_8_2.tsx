@@ -68,7 +68,7 @@ export default function Exercises2_8_Chapter2() {
                     <p><InlineMath math="(\mathbb{Z}/7\mathbb{Z})^{\times}" /> において <InlineMath math="\overline{3}" /> と <InlineMath math="\overline{2}" /> の位数を求めよ。さらに、<InlineMath math="(\mathbb{Z}/7\mathbb{Z})^{\times}" /> の位数 <InlineMath math="3" /> の部分群を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="7" /> を法として <InlineMath math="3" /> の累乗を計算すると</p>
-                        <BlockMath math="3^1 = 3, \quad 3^2 \equiv 2, \quad 3^3 \equiv 6, \quad 3^4 \equiv 4, \quad 3^5 \equiv 5, \quad 3^6 \equiv 1" />
+                        <BlockMath math="\begin{aligned} 3^1 &= 3, \quad 3^2 \equiv 2, \quad 3^3 \equiv 6, \quad 3^4 \equiv 4, \\ 3^5 &\equiv 5, \quad 3^6 \equiv 1 \end{aligned}" />
                         <p className="mt-2">なので <InlineMath math="\mathrm{ord}(\overline{3}) = 6" /> であり、<InlineMath math="(\mathbb{Z}/7\mathbb{Z})^{\times} = \langle \overline{3} \rangle" /> は位数 <InlineMath math="6" /> の巡回群である。</p>
                         <p className="mt-2"><InlineMath math="2^1 = 2" />、<InlineMath math="2^2 = 4" />、<InlineMath math="2^3 = 8 \equiv 1" /> なので <InlineMath math="\mathrm{ord}(\overline{2}) = 3" /> である。これは <InlineMath math="\overline{2} = \overline{3}^2" /> と Proposition 2.3-2 から得られる <InlineMath math="6/\gcd(6, 2) = 3" /> とも一致する。</p>
                         <p className="mt-2">Theorem 2.3-2 より、位数 <InlineMath math="6" /> の巡回群の位数 <InlineMath math="3" /> の部分群はただ一つで、<InlineMath math="\langle \overline{3}^{6/3} \rangle = \langle \overline{2} \rangle = \{\overline{1}, \overline{2}, \overline{4}\}" /> である。</p>
@@ -125,7 +125,7 @@ export default function Exercises2_8_Chapter2() {
                     <p><InlineMath math="H" /> を群 <InlineMath math="G" /> の部分群、<InlineMath math="g \in G" /> とする。<InlineMath math="gHg^{-1} = \{ghg^{-1} \mid h \in H\}" /> は <InlineMath math="G" /> の部分群であることを示せ。さらに、<InlineMath math="H" /> が有限群なら <InlineMath math="|gHg^{-1}| = |H|" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="e = geg^{-1} \in gHg^{-1}" /> なので空でない。<InlineMath math="gh_1g^{-1}, gh_2g^{-1} \in gHg^{-1}" />（<InlineMath math="h_1, h_2 \in H" />）について、Proposition 1.4-3 より <InlineMath math="(gh_2g^{-1})^{-1} = gh_2^{-1}g^{-1}" /> なので</p>
-                        <BlockMath math="(gh_1g^{-1})(gh_2g^{-1})^{-1} = gh_1g^{-1}gh_2^{-1}g^{-1} = g(h_1h_2^{-1})g^{-1}" />
+                        <BlockMath math="\begin{aligned} (gh_1g^{-1})(gh_2g^{-1})^{-1} &= gh_1g^{-1}gh_2^{-1}g^{-1} \\ &= g(h_1h_2^{-1})g^{-1} \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="h_1h_2^{-1} \in H" /> よりこれは <InlineMath math="gHg^{-1}" /> に属する。Proposition 2.1-3 より <InlineMath math="gHg^{-1} \leq G" /> である。</p>
                         <p className="mt-2">写像 <InlineMath math="c : H \to gHg^{-1}" />、<InlineMath math="c(h) = ghg^{-1}" /> は定義から全射である。<InlineMath math="ghg^{-1} = gh'g^{-1}" /> なら、左から <InlineMath math="g^{-1}" />、右から <InlineMath math="g" /> を掛けて <InlineMath math="h = h'" /> となるので単射である（Proposition 1.4-4）。よって <InlineMath math="c" /> は全単射であり、<InlineMath math="H" /> が有限なら <InlineMath math="|gHg^{-1}| = |H|" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

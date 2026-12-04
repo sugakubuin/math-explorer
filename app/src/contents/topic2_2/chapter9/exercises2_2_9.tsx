@@ -87,7 +87,7 @@ export default function Exercises2_2_Chapter9() {
                         <BlockMath math="\|\boldsymbol{p} - \boldsymbol{q}\| = \|T(\boldsymbol{p}) - T(\boldsymbol{q})\| \leq k\|\boldsymbol{p} - \boldsymbol{q}\|" />
                         <p className="mt-2">である。<InlineMath math="(1 - k)\|\boldsymbol{p} - \boldsymbol{q}\| \leq 0" /> と <InlineMath math="1 - k > 0" /> より <InlineMath math="\|\boldsymbol{p} - \boldsymbol{q}\| = 0" />、すなわち <InlineMath math="\boldsymbol{p} = \boldsymbol{q}" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 0" /> では等号で成り立つ。<InlineMath math="n" /> で成り立つとすると、<InlineMath math="T(\boldsymbol{p}) = \boldsymbol{p}" /> より</p>
-                        <BlockMath math="\|\boldsymbol{x}_{n+1} - \boldsymbol{p}\| = \|T(\boldsymbol{x}_n) - T(\boldsymbol{p})\| \leq k\|\boldsymbol{x}_n - \boldsymbol{p}\| \leq k^{n+1}\|\boldsymbol{x}_0 - \boldsymbol{p}\|" />
+                        <BlockMath math="\begin{aligned} \|\boldsymbol{x}_{n+1} - \boldsymbol{p}\| &= \|T(\boldsymbol{x}_n) - T(\boldsymbol{p})\| \\ &\leq k\|\boldsymbol{x}_n - \boldsymbol{p}\| \leq k^{n+1}\|\boldsymbol{x}_0 - \boldsymbol{p}\| \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="0 \leq k < 1" /> より右辺は <InlineMath math="0" /> に収束するので、反復は <InlineMath math="\boldsymbol{p}" /> に収束する（§9.2 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -111,7 +111,7 @@ export default function Exercises2_2_Chapter9() {
                         <p><InlineMath math="\boldsymbol{u}" /> と <InlineMath math="\boldsymbol{v}" /> のなす角を <InlineMath math="\theta" /> とすると、面積 <InlineMath math="S" /> は底辺 <InlineMath math="\|\boldsymbol{u}\|" /> と高さ <InlineMath math="\|\boldsymbol{v}\||\sin\theta|" /> の積である。<InlineMath math="\cos\theta = \frac{\boldsymbol{u} \cdot \boldsymbol{v}}{\|\boldsymbol{u}\|\|\boldsymbol{v}\|}" /> より</p>
                         <BlockMath math="S^2 =\|\boldsymbol{u}\|^2\|\boldsymbol{v}\|^2(1 - \cos^2\theta) = \|\boldsymbol{u}\|^2\|\boldsymbol{v}\|^2 - (\boldsymbol{u} \cdot \boldsymbol{v})^2" />
                         <p className="mt-2">である。成分で計算すると</p>
-                        <BlockMath math="(a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 = a^2d^2 + b^2c^2 - 2abcd = (ad - bc)^2" />
+                        <BlockMath math="\begin{aligned} &(a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 \\ &\quad = a^2d^2 + b^2c^2 - 2abcd \\ &\quad = (ad - bc)^2 \end{aligned}" />
                         <p className="mt-2">である。面積は <InlineMath math="0" /> 以上なので <InlineMath math="|ad - bc|" /> に等しい。これは Lemma 9.1-1 の 2 次元・単位正方形の場合である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

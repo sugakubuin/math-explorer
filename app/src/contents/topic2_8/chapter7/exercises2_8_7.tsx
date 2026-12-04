@@ -42,7 +42,7 @@ export default function Exercises2_8_Chapter7() {
                     <p><InlineMath math="S_5" /> の共役類はいくつあるか。また、<InlineMath math="(1\,2\,3)(4\,5)" /> の共役類の元の個数を求めよ。</p>
                     <ExerciseSolution>
                         <p>Theorem 7.1-3 より、<InlineMath math="S_5" /> の共役類は巡回型、すなわち <InlineMath math="5" /> を正の整数の和に分ける方法と 1 対 1 に対応する。分け方は</p>
-                        <BlockMath math="5, \quad 4 + 1, \quad 3 + 2, \quad 3 + 1 + 1, \quad 2 + 2 + 1, \quad 2 + 1 + 1 + 1, \quad 1 + 1 + 1 + 1 + 1" />
+                        <BlockMath math="\begin{aligned} &5, \quad 4 + 1, \quad 3 + 2, \quad 3 + 1 + 1, \\ &2 + 2 + 1, \quad 2 + 1 + 1 + 1, \\ &1 + 1 + 1 + 1 + 1 \end{aligned}" />
                         <p className="mt-2">の 7 通りなので、共役類は 7 個である。</p>
                         <p className="mt-2"><InlineMath math="(1\,2\,3)(4\,5)" /> の巡回型は <InlineMath math="(3, 2)" /> である。この型の置換は、3-巡回置換に使う 3 文字の選び方 <InlineMath math="\binom{5}{3} = 10" /> 通りと、その 3 文字の巡回の向き <InlineMath math="2" /> 通りで決まり、残り 2 文字は互換になる。よって共役類の元の個数は <InlineMath math="10 \cdot 2 = 20" /> である。</p>
                     </ExerciseSolution>
@@ -62,8 +62,8 @@ export default function Exercises2_8_Chapter7() {
                     <p><InlineMath math="(\mathbb{Z}/15\mathbb{Z})^{\times}" /> の各元の位数を求めよ。さらに、この群が <InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> と同型であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="(\mathbb{Z}/15\mathbb{Z})^{\times} = \{\overline{1}, \overline{2}, \overline{4}, \overline{7}, \overline{8}, \overline{11}, \overline{13}, \overline{14}\}" /> は位数 <InlineMath math="\phi(15) = 8" /> のアーベル群である。<InlineMath math="15" /> を法として</p>
-                        <BlockMath math="2^2 = 4, \ 2^4 = 16 \equiv 1, \qquad 7^2 = 49 \equiv 4, \qquad 8^2 = 64 \equiv 4, \qquad 13^2 = 169 \equiv 4" />
-                        <BlockMath math="4^2 = 16 \equiv 1, \qquad 11^2 = 121 \equiv 1, \qquad 14^2 = 196 \equiv 1" />
+                        <BlockMath math="\begin{aligned} 2^2 &= 4, \ 2^4 = 16 \equiv 1, \quad 7^2 = 49 \equiv 4, \\ 8^2 &= 64 \equiv 4, \quad 13^2 = 169 \equiv 4 \end{aligned}" />
+                        <BlockMath math="\begin{aligned} 4^2 &= 16 \equiv 1, \quad 11^2 = 121 \equiv 1, \\ 14^2 &= 196 \equiv 1 \end{aligned}" />
                         <p className="mt-2">なので、位数 <InlineMath math="4" /> の元は <InlineMath math="\overline{2}, \overline{7}, \overline{8}, \overline{13}" />、位数 <InlineMath math="2" /> の元は <InlineMath math="\overline{4}, \overline{11}, \overline{14}" />、位数 <InlineMath math="1" /> の元は <InlineMath math="\overline{1}" /> である。</p>
                         <p className="mt-2"><InlineMath math="\langle \overline{2} \rangle = \{\overline{1}, \overline{2}, \overline{4}, \overline{8}\}" /> は <InlineMath math="\overline{11}" /> を含まない。<InlineMath math="\varphi : \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z} \to (\mathbb{Z}/15\mathbb{Z})^{\times}" />、<InlineMath math="\varphi(a, b) = \overline{2}^a\,\overline{11}^b" /> と定める。<InlineMath math="\overline{2}^4 = \overline{11}^2 = \overline{1}" /> なので代表の選び方によらず定まり、群がアーベル群なので準同型である。<InlineMath math="\varphi(a, b) = \overline{1}" /> なら <InlineMath math="\overline{11}^b = \overline{2}^{-a} \in \langle \overline{2} \rangle" /> なので <InlineMath math="b = 0" />、すると <InlineMath math="\overline{2}^a = \overline{1}" /> より <InlineMath math="a = 0" /> である。よって <InlineMath math="\varphi" /> は単射で（Proposition 5.1-4）、両辺の位数がともに <InlineMath math="8" /> なので全単射であり、同型である。</p>
                     </ExerciseSolution>
@@ -73,7 +73,7 @@ export default function Exercises2_8_Chapter7() {
                     <p><InlineMath math="2" /> 次の直交群において、<InlineMath math="S = \mathrm{diag}(1, -1)" />、<InlineMath math="R(\theta)" /> を回転行列とする。<InlineMath math="O_2(\mathbb{R})" /> の元のうち <InlineMath math="SO_2(\mathbb{R})" /> に属さないものはすべて位数 <InlineMath math="2" /> であることを示せ。また、<InlineMath math="(R(\alpha)S)(R(\beta)S) = R(\alpha - \beta)" /> を示せ。</p>
                     <ExerciseSolution>
                         <p>Proposition 7.5-3 より、<InlineMath math="O_2(\mathbb{R}) \setminus SO_2(\mathbb{R})" /> の元は <InlineMath math="R(\theta)S" /> の形である。証明中の計算 <InlineMath math="SR(\theta)S = R(-\theta)" /> と <InlineMath math="S^2 = I" /> から <InlineMath math="SR(\beta) = R(-\beta)S" /> なので</p>
-                        <BlockMath math="(R(\alpha)S)(R(\beta)S) = R(\alpha)\,(SR(\beta))\,S = R(\alpha)R(-\beta)S^2 = R(\alpha - \beta)" />
+                        <BlockMath math="\begin{aligned} (R(\alpha)S)(R(\beta)S) &= R(\alpha)\,(SR(\beta))\,S \\ &= R(\alpha)R(-\beta)S^2 = R(\alpha - \beta) \end{aligned}" />
                         <p className="mt-2">である（Example 7.5-2 (3)）。<InlineMath math="\alpha = \beta = \theta" /> とすると <InlineMath math="(R(\theta)S)^2 = R(0) = I" /> であり、<InlineMath math="R(\theta)S" /> は行列式が <InlineMath math="-1" /> なので <InlineMath math="I" /> でない。よって位数は <InlineMath math="2" /> である。幾何学的には、<InlineMath math="R(\theta)S" /> は原点を通る直線に関する鏡映である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -115,7 +115,7 @@ export default function Exercises2_8_Chapter7() {
                         <BlockMath math="[r, s] = rsr^{-1}s^{-1} = r\,(sr^{-1}s^{-1}) = r \cdot r = r^2" />
                         <p className="mt-2">である。よって <InlineMath math="r^2 \in [D_n, D_n]" /> であり、<InlineMath math="\langle r^2 \rangle \subset [D_n, D_n]" /> である（Proposition 2.2-1）。</p>
                         <p className="mt-2"><InlineMath math="[D_n, D_n] \subset \langle r^2 \rangle" />：<InlineMath math="N = \langle r^2 \rangle" /> は <InlineMath math="\langle r \rangle" /> の部分群なので <InlineMath math="N \trianglelefteq D_n" /> である（Theorem 7.3-1 (1)）。<InlineMath math="D_n/N" /> がアーベル群であることを示す。<InlineMath math="D_n" /> の元は <InlineMath math="r^ks^{\varepsilon}" /> の形なので、<InlineMath math="D_n/N" /> は <InlineMath math="rN" /> と <InlineMath math="sN" /> で生成される。</p>
-                        <BlockMath math="(rs)^{-1}(sr) = s^{-1}r^{-1}sr = (sr^{-1}s^{-1})\,r = r \cdot r = r^2 \in N" />
+                        <BlockMath math="\begin{aligned} (rs)^{-1}(sr) &= s^{-1}r^{-1}sr \\ &= (sr^{-1}s^{-1})\,r = r \cdot r = r^2 \in N \end{aligned}" />
                         <p className="mt-2">なので <InlineMath math="rsN = srN" />、すなわち <InlineMath math="(rN)(sN) = (sN)(rN)" /> である。生成元どうしが可換なので、それらの積で表される <InlineMath math="D_n/N" /> の元どうしも可換であり、<InlineMath math="D_n/N" /> はアーベル群である。Proposition 4.4-2 より <InlineMath math="[D_n, D_n] \subset N" /> である。</p>
                         <p className="mt-2">以上より <InlineMath math="[D_n, D_n] = \langle r^2 \rangle" /> である。とくに <InlineMath math="n" /> が奇数なら <InlineMath math="\langle r^2 \rangle = \langle r \rangle" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

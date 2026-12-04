@@ -6,200 +6,123 @@ export default function Section2_2_12_4() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                二重積分を「3次元上の体積の質量（すなわち積分変数3つ）」に拡張したものが<strong>三重積分</strong>（Triple integral）です。フビニの定理に基づく累次積分や、線形代数の強力なツールを取り入れた一般の変数変換公式は、次元が変わっても同様に成立します。
+                解析学における「基本定理」は、常に「領域全体での積分（高次元）」と「その境界での積分（低次元）」を結びつける役割を果たします。
+                1次元の場合の「関数の積分は、両端点（境界）での値の差に等しい」という微分積分学の基本定理を、2次元（平面）に拡張した最初の偉大な定理が<strong>グリーンの定理</strong>です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">三重積分の一般変数変換公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">グリーンの定理</h2>
 
-            <p>
-                1変数の置換積分における倍率 <InlineMath math="dx/du" />、2変数でのヤコビ行列式を一般の <InlineMath math="n" /> 次元に拡張した定理を与えます。本節の主な応用先は三重積分（<InlineMath math="n=3" />）ですが、定理は一般の <InlineMath math="n" /> 次元で述べます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 12.4-1 (三重積分の一般変数変換公式)">
-                <p><InlineMath math="U \subset \mathbb{R}^n" /> を開集合とし、<InlineMath math="\boldsymbol{f}: U \to \mathbb{R}^n" /> を単射な <InlineMath math="C^1" /> 級写像で、<InlineMath math="U" /> 上で <InlineMath math="\det J_{\boldsymbol{f}} \neq 0" /> をみたすものとする。<InlineMath math="E \subset U" /> を、境界の体積が <InlineMath math="0" /> であるコンパクト集合とし、<InlineMath math="D = \boldsymbol{f}(E)" /> とおく。このとき、<InlineMath math="D" /> 上の連続関数 <InlineMath math="g" /> に対して</p>
-                <BlockMath math="\int_D g(\boldsymbol{x})\,d\boldsymbol{x} = \int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" />
-                <p className="mt-2">が成り立つ。特に <InlineMath math="n = 3" /> では、<InlineMath math="(x,y,z) = \boldsymbol{f}(u,v,w)" /> として <InlineMath math="dx\,dy\,dz = \left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw" /> である。</p>
+            <ContentBox type="theorem" title="Theorem 12.4-1 (グリーンの定理)">
+                <p><InlineMath math="D \subset \mathbb{R}^2" /> を有界閉領域とし、その境界 <InlineMath math="\partial D" /> は区分的に滑らかな曲線（複数の成分をもってもよい）からなるとする。さらに <InlineMath math="D" /> は、内部が互いに交わらない有限個の閉領域 <InlineMath math="D_1, \dots, D_m" /> に分割でき、各 <InlineMath math="D_k" /> は縦線領域でもあり横線領域でもあるとする。<InlineMath math="\partial D" /> の向きは、領域 <InlineMath math="D" /> を左に見ながら進む向き（正の向き）とする。</p>
+                <p className="mt-2"><InlineMath math="P(x,y)" />、<InlineMath math="Q(x,y)" /> が <InlineMath math="D" /> を含む開集合上で <InlineMath math="C^1" /> 級ならば、次の等式が成り立つ：</p>
+                <BlockMath math="\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="J = J_{\boldsymbol{f}}" /> とおく。<InlineMath math="K = \{\boldsymbol{x} : \mathrm{dist}(\boldsymbol{x}, E) \le \rho\} \subset U" /> となる <InlineMath math="\rho > 0" /> を取ると、<InlineMath math="K" /> はコンパクトであり、<InlineMath math="K" /> 上で <InlineMath math="\|J\| \le M" />、<InlineMath math="\|J^{-1}\| \le C" />（<InlineMath math="\det J \neq 0" /> と連続性による）であり、<InlineMath math="J" /> は一様連続である。</p>
-                <p className="mt-2">立方体の像の体積。<InlineMath math="\omega(\varepsilon) = \sup\{\|J(\boldsymbol{u} + \boldsymbol{z}) - J(\boldsymbol{u})\| : \boldsymbol{u} \in K,\ \|\boldsymbol{z}\| \le \sqrt{n}\varepsilon\}" /> とおくと、<InlineMath math="J" /> の一様連続性より <InlineMath math="\omega(\varepsilon) \to 0" /> である。<InlineMath math="\gamma(\varepsilon) = \sqrt{n}\,C\,\omega(\varepsilon)" /> とおくと、Proposition 9.4-1 の証明の議論（<InlineMath math="\omega" /> と <InlineMath math="\|J^{-1}\|" /> を <InlineMath math="K" /> 全体での上限に取り替える）により、<InlineMath math="K" /> に含まれる任意の立方体 <InlineMath math="Q = \boldsymbol{u} + [0, \varepsilon]^n" /> に対して</p>
-                <BlockMath math="(1 - 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \le \mathrm{vol}\big(\boldsymbol{f}(Q)\big) \le (1 + 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \tag{1}" />
-                <p className="mt-2">が成り立つ（<InlineMath math="\varepsilon" /> は十分小さいとする）。この評価が <InlineMath math="\boldsymbol{u}" /> によらず一様であることが重要である。</p>
-                <p className="mt-2">格子による近似。<InlineMath math="\mathbb{R}^n" /> を1辺 <InlineMath math="\varepsilon" /> の格子の立方体に分け、<InlineMath math="E" /> に含まれるものを <InlineMath math="Q_1, \dots, Q_N" />（頂点を <InlineMath math="\boldsymbol{u}_k" />）、<InlineMath math="E" /> と交わるが <InlineMath math="E" /> に含まれないものを <InlineMath math="Q'_1, \dots, Q'_{N'}" /> とする。<InlineMath math="\partial E" /> の体積は <InlineMath math="0" /> であるから、<InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="N'\varepsilon^n \to 0" /> である。<InlineMath math="\boldsymbol{f}" /> は単射で連続であり、<InlineMath math="C^1" /> 級写像は零集合を零集合に写すので、<InlineMath math="\boldsymbol{f}(Q_k)" /> は境界を除いて互いに交わらない。<InlineMath math="D_\varepsilon = \bigcup_k\boldsymbol{f}(Q_k)" /> とおく。</p>
-                <p className="mt-2">積分の評価。<InlineMath math="g \circ \boldsymbol{f}" /> は <InlineMath math="E" /> 上で一様連続であるから、<InlineMath math="\mathrm{osc}(\varepsilon) = \sup\{|g(\boldsymbol{f}(\boldsymbol{u})) - g(\boldsymbol{f}(\boldsymbol{u}'))| : \boldsymbol{u}, \boldsymbol{u}' \in Q_k\} \to 0" /> である。各 <InlineMath math="k" /> について、<InlineMath math="\left|\displaystyle\int_{\boldsymbol{f}(Q_k)}g\,d\boldsymbol{x} - g(\boldsymbol{f}(\boldsymbol{u}_k))\,\mathrm{vol}(\boldsymbol{f}(Q_k))\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(\boldsymbol{f}(Q_k))" /> であり、式 (1) より <InlineMath math="\eta(\varepsilon) = (1 + 2\gamma)^n - 1 \to 0" /> に対して <InlineMath math="\big|\mathrm{vol}(\boldsymbol{f}(Q_k)) - |\det J(\boldsymbol{u}_k)|\varepsilon^n\big| \le \eta(\varepsilon)\,|\det J(\boldsymbol{u}_k)|\varepsilon^n" /> である。これを <InlineMath math="k" /> について足し、<InlineMath math="\sum_k\mathrm{vol}(\boldsymbol{f}(Q_k)) \le \mathrm{vol}(D)" /> および <InlineMath math="\sum_k|\det J(\boldsymbol{u}_k)|\varepsilon^n \le M^n\mathrm{vol}(K)" /> を用いると、</p>
-                <BlockMath math="\left|\int_{D_\varepsilon}g\,d\boldsymbol{x} - \sum_kg(\boldsymbol{f}(\boldsymbol{u}_k))\,|\det J(\boldsymbol{u}_k)|\,\varepsilon^n\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(D) + \sup|g|\,\eta(\varepsilon)\,M^n\mathrm{vol}(K) \to 0" />
-                <p className="mt-2">を得る。右辺の和は、連続関数 <InlineMath math="(g \circ \boldsymbol{f})\,|\det J|" /> の <InlineMath math="E" /> 上のリーマン和であり（境界にかかる立方体の体積の和は <InlineMath math="0" /> に収束する）、<InlineMath math="\varepsilon \to 0" /> で <InlineMath math="\displaystyle\int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J(\boldsymbol{u})|\,d\boldsymbol{u}" /> に収束する。</p>
-                <p className="mt-2">境界付近の寄与。<InlineMath math="D \setminus D_\varepsilon \subset \bigcup_l\boldsymbol{f}(Q'_l)" /> であり、式 (1) から <InlineMath math="\mathrm{vol}(D \setminus D_\varepsilon) \le \sum_l2^nM^n\varepsilon^n = 2^nM^nN'\varepsilon^n \to 0" /> である。よって <InlineMath math="\left|\displaystyle\int_Dg - \int_{D_\varepsilon}g\right| \le \sup|g|\cdot\mathrm{vol}(D \setminus D_\varepsilon) \to 0" /> である。以上を合わせて、等式が成り立つ。</p>
+                <p>まず <InlineMath math="D" /> が縦線領域 <InlineMath math="D = \{(x,y) : a \le x \le b,\ y_1(x) \le y \le y_2(x)\}" /> でもあり横線領域でもある場合を示す（<InlineMath math="y_1, y_2" /> は区分的に <InlineMath math="C^1" /> 級）。</p>
+                <p className="mt-2"><InlineMath math="P" /> の部分。フビニの定理と微分積分学の基本定理より</p>
+                <BlockMath math="\begin{aligned} &\iint_D\left(-\frac{\partial P}{\partial y}\right)dx\,dy \\ &\quad = -\int_a^b\Big[P(x, y_2(x)) - P(x, y_1(x))\Big]dx \\ &\quad = \int_a^b P(x, y_1(x))\,dx - \int_a^b P(x, y_2(x))\,dx \end{aligned}" />
+                <p className="mt-2">である。一方、<InlineMath math="\partial D" /> は、下側の曲線 <InlineMath math="y = y_1(x)" />（<InlineMath math="x" /> が <InlineMath math="a" /> から <InlineMath math="b" /> へ）、右側の線分 <InlineMath math="x = b" />、上側の曲線 <InlineMath math="y = y_2(x)" />（<InlineMath math="x" /> が <InlineMath math="b" /> から <InlineMath math="a" /> へ）、左側の線分 <InlineMath math="x = a" /> からなる。縦の線分上では <InlineMath math="dx = 0" /> なので <InlineMath math="\displaystyle\int P\,dx = 0" /> であり、</p>
+                <BlockMath math="\oint_{\partial D}P\,dx = \int_a^b P(x, y_1(x))\,dx + \int_b^a P(x, y_2(x))\,dx = -\iint_D\frac{\partial P}{\partial y}\,dx\,dy \tag{1}" />
+                <p className="mt-2">を得る。</p>
+                <p className="mt-2"><InlineMath math="Q" /> の部分。<InlineMath math="D" /> を横線領域 <InlineMath math="D = \{(x,y) : c \le y \le d,\ x_1(y) \le x \le x_2(y)\}" /> とみて同様に計算する。右側の曲線 <InlineMath math="x = x_2(y)" /> は上向き（<InlineMath math="y" /> が <InlineMath math="c" /> から <InlineMath math="d" /> へ）、左側の曲線 <InlineMath math="x = x_1(y)" /> は下向きにたどり、横の線分上では <InlineMath math="dy = 0" /> であるから</p>
+                <BlockMath math="\oint_{\partial D}Q\,dy = \int_c^d Q(x_2(y), y)\,dy - \int_c^d Q(x_1(y), y)\,dy = \iint_D\frac{\partial Q}{\partial x}\,dx\,dy \tag{2}" />
+                <p className="mt-2">となる。式 (1) と式 (2) を足せば、この場合の等式が得られる。</p>
+                <p className="mt-2">一般の <InlineMath math="D" /> は、<InlineMath math="D_1, \dots, D_m" /> に分割される。各 <InlineMath math="D_k" /> に上の結果を適用して足し合わせる。二重積分の和は <InlineMath math="D" /> 上の二重積分に等しい。また、隣り合う <InlineMath math="D_k" /> の共通の境界は、それぞれの正の向きで逆向きにたどられるので、線積分の和では打ち消し合い、残るのは <InlineMath math="\partial D" /> 上の線積分だけである。よって等式が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                一次変換による変数変換は、領域を簡単な形に直すために有効です。
+                定理の主張を、具体的な領域と関数で確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 12.4-1 (一次変換による変数変換)">
-                <p><InlineMath math="D = \{|x| + |y| \le 1\}" /> 上で <InlineMath math="\displaystyle\iint_D(x^2 - y^2)\,dA" /> を求める。<InlineMath math="u = x + y" />、<InlineMath math="v = x - y" /> とおくと <InlineMath math="|x| + |y| = \max(|u|, |v|)" /> であるから、<InlineMath math="D" /> は <InlineMath math="E = [-1,1]^2" /> に対応する。逆変換 <InlineMath math="x = \dfrac{u + v}{2}" />、<InlineMath math="y = \dfrac{u - v}{2}" /> のヤコビ行列式の絶対値は <InlineMath math="\dfrac{1}{2}" /> であり、<InlineMath math="x^2 - y^2 = uv" /> であるから</p>
-                <BlockMath math="\iint_D(x^2 - y^2)\,dA = \frac{1}{2}\iint_{[-1,1]^2}uv\,du\,dv = \frac{1}{2}\left(\int_{-1}^1u\,du\right)\left(\int_{-1}^1v\,dv\right) = 0" />
-                <p className="mt-2">である。</p>
+            <ContentBox type="example" title="Example 12.4-1 (グリーンの定理の確認)">
+                <p>単位円板 <InlineMath math="D" /> で <InlineMath math="P = -y" />、<InlineMath math="Q = x" /> とする。境界 <InlineMath math="(\cos t, \sin t)" />（<InlineMath math="0 \le t \le 2\pi" />）上で <InlineMath math="\displaystyle\oint P\,dx + Q\,dy = \int_0^{2\pi}\big(\sin^2 t + \cos^2 t\big)\,dt = 2\pi" /> である。一方、<InlineMath math="Q_x - P_y = 1 - (-1) = 2" /> であるから <InlineMath math="\displaystyle\iint_D 2\,dx\,dy = 2\pi" /> であり、両辺は一致する。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.4-2 (楕円領域の面積)">
-                <p><InlineMath math="x = au" />、<InlineMath math="y = bv" />（<InlineMath math="a, b > 0" />）とおくと、ヤコビ行列式は <InlineMath math="ab" /> であり、楕円領域 <InlineMath math="\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1" /> は単位円板 <InlineMath math="u^2 + v^2 \le 1" /> に対応する。よって楕円の面積は <InlineMath math="\displaystyle\iint dx\,dy = ab\iint_{u^2+v^2\le1}du\,dv = \pi ab" /> である。</p>
+            <ContentBox type="example" title="Example 12.4-2 (閉曲線に沿った線積分の計算)">
+                <p><InlineMath math="C" /> を正方形 <InlineMath math="[0,1]^2" /> の境界（反時計回り）として、<InlineMath math="\displaystyle\oint_C(x^2y\,dx + xy^2\,dy)" /> を求める。<InlineMath math="P = x^2y" />、<InlineMath math="Q = xy^2" /> であり、<InlineMath math="Q_x - P_y = y^2 - x^2" /> であるから、グリーンの定理より <InlineMath math="\displaystyle\iint_{[0,1]^2}(y^2 - x^2)\,dx\,dy = \frac{1}{3} - \frac{1}{3} = 0" /> を得る。</p>
             </ContentBox>
 
             <p>
-                変数変換公式の証明の範囲について、最後に補足しておきます。
+                最後に、この定理の意味を整理しておきます。
             </p>
 
-            <ContentBox type="remark" title="変数変換公式の厳密性">
-                <p>変数変換公式は、ルベーグ積分の枠組みでより一般に（可測関数と一般の微分同相に対して）示すことができます（3-3 測度論）。この節の証明は、連続関数と <InlineMath math="C^1" /> 級の微分同相に対するものです。極座標変換のように、境界で単射性やヤコビ行列式の非零性が失われる場合は、Theorem 12.3-1 の証明のように、内側からの近似を用いて扱います。</p>
+            <ContentBox type="remark" title="グリーンの定理の意味と一般性">
+                <p><InlineMath math="Q_x = P_y" /> ならば、グリーンの定理より閉曲線に沿った線積分は <InlineMath math="0" /> になります。これが、平面における保存力場の判定条件 <InlineMath math="Q_x = P_y" /> の根拠です。また、グリーンの定理は、ストークスの定理や発散定理（3-1 ベクトル解析）の2次元版にあたります。なお、定理の仮定にある「縦線領域でも横線領域でもある領域に分割できる」という条件は、円板、長方形、多角形、円環など、通常扱う領域ではすべて満たされます。任意の単純閉曲線で囲まれた領域への一般化には、位相的な議論が追加で必要になります。</p>
             </ContentBox>
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">円柱座標・球座標</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">面積の計算への応用</h2>
 
             <p>
-                空間における代表的な座標系が<strong>円柱座標</strong>（Cylindrical coordinates）と<strong>球座標</strong>（Spherical coordinates, または極座標）です。それぞれのヤコビアンを計算して公式を導出します。
+                グリーンの定理は、二重積分を線積分に（あるいはその逆に）変換する強力なツールです。
+                二重積分で面積を求めるとき、被積分関数は常に <InlineMath math="1" /> です（<InlineMath math="\iint_D 1 \, dx \, dy = \mathrm{Area}(D)" />）。
+                もし <InlineMath math="\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1" /> となるような <InlineMath math="P, Q" /> をうまく選べば、<strong>境界の線積分だけで図形の面積が求まる</strong>ことになります。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 12.4-1 (円柱座標・球座標のヤコビアンと積分公式)">
-                <p className="font-bold">[円柱座標]</p>
+            <ContentBox type="corollary" title="Corollary 12.4-1 (線積分による面積の公式)">
                 <p>
-                    底面が極座標で高さが <InlineMath math="z" />。<InlineMath math="x = r \cos \theta, \ y = r \sin \theta, \ z = z" />。ヤコビアンは <InlineMath math="r" />。
+                    領域 <InlineMath math="D" /> の面積 <InlineMath math="S" /> は、その正の向きの境界 <InlineMath math="\partial D" /> 上の線積分を用いて次のように計算できる：
                 </p>
-                <BlockMath math="dx \, dy \, dz = r \, dr \, d\theta \, dz" />
-
-                <p className="font-bold mt-4">[球座標]</p>
-                <p>
-                    原点からの距離 <InlineMath math="r" />、<InlineMath math="z" /> 軸の正の向きから測った天頂角 <InlineMath math="\phi" />（<InlineMath math="0 \le \phi \le \pi" />）、<InlineMath math="x" /> 軸からの偏角 <InlineMath math="\theta" />（<InlineMath math="0 \le \theta < 2\pi" />）。
-                </p>
-                <BlockMath math="x = r \sin \phi \cos \theta, \quad y = r \sin \phi \sin \theta, \quad z = r \cos \phi" />
-                <p>
-                    ヤコビアンの絶対値は <InlineMath math="r^2 \sin \phi" />。
-                </p>
-                <BlockMath math="dx \, dy \, dz = r^2 \sin \phi \, dr \, d\phi \, d\theta" />
+                <BlockMath math="S = \oint_{\partial D} x \, dy = -\oint_{\partial D} y \, dx = \frac{1}{2}\oint_{\partial D} (x \, dy - y \, dx)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    Theorem 12.4-1 の公式に従い、<InlineMath math="3 \times 3" /> 行列式 <InlineMath math="J = \frac{\partial(x, y, z)}{\partial(r, \phi, \theta)}" /> を計算する。
-                </p>
-                <BlockMath math="\begin{aligned} J &= \det \begin{pmatrix} 
-                                    \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \phi} & \frac{\partial x}{\partial \theta} \\
-                                    \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \phi} & \frac{\partial y}{\partial \theta} \\
-                                    \frac{\partial z}{\partial r} & \frac{\partial z}{\partial \phi} & \frac{\partial z}{\partial \theta}
-                                \end{pmatrix} \\
-                                &= \det \begin{pmatrix} 
-                                    \sin \phi \cos \theta & r \cos \phi \cos \theta & -r \sin \phi \sin \theta \\
-                                    \sin \phi \sin \theta & r \cos \phi \sin \theta & r \sin \phi \cos \theta \\
-                                    \cos \phi & -r \sin \phi & 0
-                                \end{pmatrix}
-                                \end{aligned}" />
-                <p className="mt-2">
-                    サラスの公式（あるいは余因子展開）を用いて3行目で展開する。要素が <InlineMath math="0" /> の項が1つ消える。
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    J &= \cos \phi \cdot \det \begin{pmatrix} r \cos \phi \cos \theta & -r \sin \phi \sin \theta \\ r \cos \phi \sin \theta & r \sin \phi \cos \theta \end{pmatrix} \\
-                                      &\quad - (-r \sin \phi) \cdot \det \begin{pmatrix} \sin \phi \cos \theta & -r \sin \phi \sin \theta \\ \sin \phi \sin \theta & r \sin \phi \cos \theta \end{pmatrix} + 0
-                                \end{aligned}" />
-                <p className="mt-2">
-                    それぞれの <InlineMath math="2 \times 2" /> 行列式を計算する。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>
-                        第1項の行列式：<br />
-                        <InlineMath math="(r \cos \phi \cos \theta)(r \sin \phi \cos \theta) - (-r \sin \phi \sin \theta)(r \cos \phi \sin \theta)" /><br />
-                        <InlineMath math="= r^2 \cos \phi \sin \phi \cos^2 \theta + r^2 \cos \phi \sin \phi \sin^2 \theta" /><br />
-                        <InlineMath math="= r^2 \cos \phi \sin \phi (\cos^2 \theta + \sin^2 \theta) = r^2 \cos \phi \sin \phi" />
-                    </li>
-                    <li>
-                        第2項の行列式：<br />
-                        <InlineMath math="(\sin \phi \cos \theta)(r \sin \phi \cos \theta) - (-r \sin \phi \sin \theta)(\sin \phi \sin \theta)" /><br />
-                        <InlineMath math="= r \sin^2 \phi \cos^2 \theta + r \sin^2 \phi \sin^2 \theta" /><br />
-                        <InlineMath math="= r \sin^2 \phi (\cos^2 \theta + \sin^2 \theta) = r \sin^2 \phi" />
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    これらを代入して整理する：
-                </p>
-                <BlockMath math="\begin{aligned}
-                                    J &= \cos \phi \cdot (r^2 \cos \phi \sin \phi) + r \sin \phi \cdot (r \sin^2 \phi) \\
-                                    &= r^2 \cos^2 \phi \sin \phi + r^2 \sin^3 \phi \\
-                                    &= r^2 \sin \phi (\cos^2 \phi + \sin^2 \phi) \\
-                                    &= r^2 \sin \phi
-                                \end{aligned}" />
-                <p className="mt-2">
-                    天頂角の範囲は <InlineMath math="0 \le \phi \le \pi" /> であるため、常に <InlineMath math="\sin \phi \ge 0" /> である。よって絶対値記号は不要であり、体積要素は <InlineMath math="dV = r^2 \sin \phi \, dr \, d\phi \, d\theta" /> となる。
-                </p>
-                
-                <p>円柱座標 <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />、<InlineMath math="z = z" /> では、ヤコビ行列式は</p>
-                <BlockMath math="\frac{\partial(x,y,z)}{\partial(r,\theta,z)} = \det\begin{pmatrix}\cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\cos\theta & 0 \\ 0 & 0 & 1\end{pmatrix} = r" />
-                <p className="mt-2">であり、<InlineMath math="dV = r\,dr\,d\theta\,dz" /> を得る。</p>
-                
+                <p>Theorem 12.4-1 において、<InlineMath math="(P, Q) = (0, x)" />、<InlineMath math="(-y, 0)" />、<InlineMath math="\left(-\dfrac{y}{2}, \dfrac{x}{2}\right)" /> とおくと、いずれの場合も <InlineMath math="Q_x - P_y = 1" /> である。したがって、それぞれ</p>
+                <BlockMath math="\begin{aligned} \oint_{\partial D}x\,dy &= \iint_D 1\,dx\,dy, \\ -\oint_{\partial D}y\,dx &= \iint_D 1\,dx\,dy, \\ \frac{1}{2}\oint_{\partial D}(x\,dy - y\,dx) &= \iint_D 1\,dx\,dy \end{aligned}" />
+                <p className="mt-2">となり、右辺は <InlineMath math="D" /> の面積 <InlineMath math="S" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                円柱座標・球座標の公式を、体積の計算に適用します。
+                この公式を、具体的な曲線で囲まれた領域の面積に適用します。
             </p>
 
-
-
-            <ContentBox type="example" title="Example 12.4-3 (球の体積)">
+            <ContentBox type="example" title="Example 12.4-3 (楕円の面積)">
                 <p>
-                    半径 <InlineMath math="R" /> の球 <InlineMath math="D = \{(x, y, z) \mid x^2 + y^2 + z^2 \le R^2\}" /> の体積 <InlineMath math="V" /> を求めよ。
+                    楕円 <InlineMath math="\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1" /> の面積 <InlineMath math="S" /> を求める。
                 </p>
                 <p className="font-bold text-slate-700 dark:text-slate-300 mt-4">[解答]</p>
                 <p className="mt-2">
-                    球の体積は、領域 <InlineMath math="D" /> において定数関数 <InlineMath math="1" /> を三重積分したものである。<InlineMath math="V = \iiint_D 1 \, dx \, dy \, dz" />
+                    境界である楕円の周は、パラメータ <InlineMath math="t \in [0, 2\pi]" /> を用いて正の向き（反時計回り）に
                 </p>
+                <BlockMath math="x(t) = a \cos t, \quad y(t) = b \sin t" />
                 <p className="mt-2">
-                    直交座標では複雑だが、球座標に変換すると積分領域 <InlineMath math="E" /> は <InlineMath math="0 \le r \le R" />、<InlineMath math="0 \le \phi \le \pi" />、<InlineMath math="0 \le \theta \le 2\pi" /> という直方体と同等の極めて単純な範囲となる。
+                    と表される。<InlineMath math="dx = -a \sin t \, dt, \, dy = b \cos t \, dt" /> であるから、線積分による面積公式の第3式を用いると、
                 </p>
                 <BlockMath math="\begin{aligned}
-                                    V &= \iiint_E 1 \cdot |J| \, dr \, d\phi \, d\theta \\
-                                    &= \int_0^{2\pi} \int_0^\pi \int_0^R r^2 \sin \phi \, dr \, d\phi \, d\theta
+                                    S &= \frac{1}{2}\oint_{\partial D} (x \, dy - y \, dx) \\
+                                    &= \frac{1}{2} \int_0^{2\pi} \big[ (a \cos t)(b \cos t) - (b \sin t)(-a \sin t) \big] \, dt \\
+                                    &= \frac{1}{2} \int_0^{2\pi} ab (\cos^2 t + \sin^2 t) \, dt \\
+                                    &= \frac{1}{2} \int_0^{2\pi} ab \, dt \\
+                                    &= \frac{1}{2} ab [t]_0^{2\pi} = \pi ab
                                 \end{aligned}" />
                 <p className="mt-2">
-                    フビニの定理を用いて塁次積分を行う。被積分関数がそれぞれの変数の関数の積で、積分区間がすべて定数であるため、それぞれの積分の積に完全に分解できる。
+                    二重積分の変数変換（ヤコビアンの計算）を用いずとも、1変数の積分のみで楕円の面積が求まった。
                 </p>
-                <BlockMath math="\begin{aligned}
-                                    V &= \left( \int_0^{2\pi} d\theta \right) \left( \int_0^\pi \sin \phi \, d\phi \right) \left( \int_0^R r^2 \, dr \right) \\
-                                    &= [\theta]_0^{2\pi} \cdot [-\cos \phi]_0^\pi \cdot \left[ \frac{r^3}{3} \right]_0^R \\
-                                    &= (2\pi) \cdot (-\cos \pi - (-\cos 0)) \cdot \left( \frac{R^3}{3} \right) \\
-                                    &= 2\pi \cdot (1 + 1) \cdot \frac{R^3}{3} \\
-                                    &= \frac{4\pi R^3}{3}
-                                \end{aligned}" />
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.4-4 (円柱座標を用いる積分)">
-                <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた領域は、円柱座標で <InlineMath math="0 \le r \le 2" />、<InlineMath math="r^2 \le z \le 4" /> と表される。その体積は</p>
-                <BlockMath math="\int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta = \int_0^{2\pi}\!\!\int_0^2(4 - r^2)\,r\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi" />
+            <ContentBox type="example" title="Example 12.4-4 (アステロイドの面積)">
+                <p>アステロイド <InlineMath math="x = a\cos^3 t" />、<InlineMath math="y = a\sin^3 t" />（<InlineMath math="0 \le t \le 2\pi" />）で囲まれた領域の面積を求める。<InlineMath math="x' = -3a\cos^2 t\sin t" />、<InlineMath math="y' = 3a\sin^2 t\cos t" /> であり、<InlineMath math="xy' - yx' = 3a^2\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t) = 3a^2\sin^2 t\cos^2 t = \dfrac{3a^2}{4}\sin^2 2t" /> である。よって</p>
+                <BlockMath math="S = \frac{1}{2}\int_0^{2\pi}\frac{3a^2}{4}\sin^2 2t\,dt = \frac{3a^2}{8}\cdot\pi = \frac{3\pi a^2}{8}" />
                 <p className="mt-2">である。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.4-5 (球殻上の積分)">
-                <p><InlineMath math="1 \le \sqrt{x^2 + y^2 + z^2} \le 2" /> 上で <InlineMath math="\dfrac{1}{x^2 + y^2 + z^2}" /> を積分する。球座標では被積分関数は <InlineMath math="\dfrac{1}{r^2}" /> であるから</p>
-                <BlockMath math="\iiint\frac{dV}{x^2 + y^2 + z^2} = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_1^2\frac{1}{r^2}\,r^2\sin\phi\,dr\,d\phi\,d\theta = 2\pi\cdot2\cdot1 = 4\pi" />
-                <p className="mt-2">である。</p>
-            </ContentBox>
-
-            {/* まとめ */}
             <ContentBox type="note" title="§12.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>三重積分の変数変換では、微小体積要素はヤコビアンの絶対値 <InlineMath math="|J|" /> を掛けて変換される。</li>
-                    <li>円柱座標の体積要素は <InlineMath math="r \, dr \, d\theta \, dz" />、球座標の体積要素は <InlineMath math="r^2 \sin \phi \, dr \, d\phi \, d\theta" /> である。</li>
-                    <li>球座標変換は、球の体積計算など、球対称な領域や関数を扱う際に強力な威力を発揮する。</li>
-                    <li>変数変換公式のヤコビアンを用いると、円柱座標・球座標・一次変換などでの三重積分が計算できる。</li>
+                    <li>線積分・面積分は、通常の定積分・二重積分を「曲がった空間（多様体）」上に拡張した概念である。</li>
+                    <li>保存力場におけるベクトル場の線積分は、ポテンシャル関数の両端での値の差となり、経路に依存しない。これは微分積分学の基本定理の自然な拡張である。</li>
+                    <li>グリーンの定理は「領域全体での二重積分」と「境界に沿う線積分」を結びつける。これは「内部の回転（微小な渦）の総和は、境界に沿う巨視的な循環に等しい」というストークスの定理（次章で扱う）の2次元版である。</li>
+                    <li>グリーンの定理を面積の計算に応用すると、境界の線積分だけで楕円やアステロイドの面積が求まる。</li>
                 </ul>
             </ContentBox>
 

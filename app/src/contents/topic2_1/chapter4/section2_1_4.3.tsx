@@ -47,7 +47,7 @@ export default function DualMap() {
                 <p>
                     で与える。<InlineMath math="W^*" /> の元として第1成分を取り出す汎関数 <InlineMath math="g(s, t) = s" />（標準基底に対する <InlineMath math="\boldsymbol{e}_1^*" /> に対応）をとると、任意の <InlineMath math="\boldsymbol{x} = (x, y)^T \in \mathbb{R}^2" /> に対して
                 </p>
-                <BlockMath math="(f^*(g))(x, y) = g(f(x, y)) = g(x + y,\, x - y) = x + y" />
+                <BlockMath math="\begin{aligned} (f^*(g))(x, y) &= g(f(x, y)) \\ &= g(x + y,\, x - y) = x + y \end{aligned}" />
                 <p>
                     となる。すなわち <InlineMath math="f^*(g)" /> は汎関数 <InlineMath math="(x, y) \mapsto x + y" /> である。
                 </p>

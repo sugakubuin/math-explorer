@@ -23,9 +23,9 @@ export default function Exercises2_5_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>写像の族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による初期位相と、写像の族 <InlineMath math="\{g_\alpha: X_\alpha \to Y\}_{\alpha \in \Lambda}" /> による終位相の定義を述べよ。</p>
+                    <p>写像の族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による始位相と、写像の族 <InlineMath math="\{g_\alpha: X_\alpha \to Y\}_{\alpha \in \Lambda}" /> による終位相の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 3.4-1 より、初期位相とは、<InlineMath math="X" /> 上の位相のうちすべての <InlineMath math="f_\alpha" /> を連続にするものの中で最も粗い（最小の）位相である。</p>
+                        <p>Definition 3.4-1 より、始位相とは、<InlineMath math="X" /> 上の位相のうちすべての <InlineMath math="f_\alpha" /> を連続にするものの中で最も粗い（最小の）位相である。</p>
                         <p className="mt-2">Definition 3.4-2 より、終位相とは、<InlineMath math="Y" /> 上の位相のうちすべての <InlineMath math="g_\alpha" /> を連続にするものの中で最も細かい（最大の）位相である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -93,10 +93,10 @@ export default function Exercises2_5_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p><InlineMath math="X" /> に写像族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による初期位相が入っているとする。位相空間 <InlineMath math="Z" /> からの写像 <InlineMath math="g: Z \to X" /> が連続であることは、すべての <InlineMath math="\alpha" /> について <InlineMath math="f_\alpha \circ g: Z \to Y_\alpha" /> が連続であることと同値であることを証明せよ。（Theorem 3.4-1）</p>
+                    <p><InlineMath math="X" /> に写像族 <InlineMath math="\{f_\alpha: X \to Y_\alpha\}_{\alpha \in \Lambda}" /> による始位相が入っているとする。位相空間 <InlineMath math="Z" /> からの写像 <InlineMath math="g: Z \to X" /> が連続であることは、すべての <InlineMath math="\alpha" /> について <InlineMath math="f_\alpha \circ g: Z \to Y_\alpha" /> が連続であることと同値であることを証明せよ。（Theorem 3.4-1）</p>
                     <ExerciseSolution>
-                        <p>(<InlineMath math="\Rightarrow" />) 初期位相の定義（Definition 3.4-1）より、各 <InlineMath math="f_\alpha" /> は連続である。<InlineMath math="g" /> が連続ならば、合成写像の連続性（Proposition 3.3-1）より <InlineMath math="f_\alpha \circ g" /> は連続である。</p>
-                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての <InlineMath math="f_\alpha \circ g" /> が連続であるとする。Proposition 3.4-1 より、初期位相は <InlineMath math="\mathcal{S} = \{ f_\alpha^{-1}(U) \mid \alpha \in \Lambda,\ U \in \mathcal{O}_\alpha \}" /> を準開基とする位相である。<InlineMath math="S = f_\alpha^{-1}(U) \in \mathcal{S}" /> に対し、</p>
+                        <p>(<InlineMath math="\Rightarrow" />) 始位相の定義（Definition 3.4-1）より、各 <InlineMath math="f_\alpha" /> は連続である。<InlineMath math="g" /> が連続ならば、合成写像の連続性（Proposition 3.3-1）より <InlineMath math="f_\alpha \circ g" /> は連続である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての <InlineMath math="f_\alpha \circ g" /> が連続であるとする。Proposition 3.4-1 より、始位相は <InlineMath math="\mathcal{S} = \{ f_\alpha^{-1}(U) \mid \alpha \in \Lambda,\ U \in \mathcal{O}_\alpha \}" /> を準開基とする位相である。<InlineMath math="S = f_\alpha^{-1}(U) \in \mathcal{S}" /> に対し、</p>
                         <p className="mt-2 ml-4"><InlineMath math="g^{-1}(S) = g^{-1}(f_\alpha^{-1}(U)) = (f_\alpha \circ g)^{-1}(U)" /></p>
                         <p>は、<InlineMath math="f_\alpha \circ g" /> の連続性より <InlineMath math="Z" /> の開集合である。したがって、準開基による連続性の判定（Proposition 3.1-1 (2)）より、<InlineMath math="g" /> は連続である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

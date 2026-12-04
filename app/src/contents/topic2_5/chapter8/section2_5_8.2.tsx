@@ -122,6 +122,35 @@ export default function ConnectednessProperties() {
                 <p><InlineMath math="\mathbb{R}" /> と <InlineMath math="S^1" /> は同相でない。同相写像 <InlineMath math="h: \mathbb{R} \to S^1" /> があったとする。<InlineMath math="h" /> を <InlineMath math="\mathbb{R} \setminus \{0\}" /> に制限すると、<InlineMath math="\mathbb{R} \setminus \{0\}" /> から <InlineMath math="S^1 \setminus \{h(0)\}" /> への同相写像が得られる（全単射で、<InlineMath math="h" /> も <InlineMath math="h^{-1}" /> も連続であり、制限は連続である）。しかし <InlineMath math="\mathbb{R} \setminus \{0\} = (-\infty, 0) \cup (0, \infty)" /> は連結でない。一方、<InlineMath math="S^1 \setminus \{p\}" /> は、円周を回転して <InlineMath math="p = (1, 0)" /> としてよく、開区間 <InlineMath math="(0, 1)" /> の連続像 <InlineMath math="\{ (\cos 2\pi t, \sin 2\pi t) \mid 0 < t < 1 \}" /> であるから連結である（Theorem 8.2-1）。Proposition 8.2-1 により、これは矛盾である。同様に <InlineMath math="[0, 1]" /> と <InlineMath math="S^1" /> も同相でない（<InlineMath math="[0, 1]" /> から内点を除くと連結でなくなる）。</p>
             </ContentBox>
 
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">積空間の連結性</h2>
+
+            <p>
+                連結性は、§5.2 で構成した積空間にも引き継がれます。証明では、積空間を「十字形」の連結集合の和集合として表し、Proposition 8.1-2 (1) を用います。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 8.2-2 (積空間の連結性)">
+                <p>
+                    位相空間 <InlineMath math="X, Y" /> が連結であれば、その積空間 <InlineMath math="X \times Y" /> も連結である。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="X" /> または <InlineMath math="Y" /> が空ならば <InlineMath math="X \times Y = \emptyset" /> は連結であるから、どちらも空でないとし、点 <InlineMath math="(x_0, y_0) \in X \times Y" /> を固定する。<InlineMath math="x \in X" /> について、写像 <InlineMath math="Y \to X \times Y" />、<InlineMath math="y \mapsto (x, y)" /> は、各成分が連続であるから Theorem 5.2-1 より連続である。その像 <InlineMath math="\{x\} \times Y" /> は、Theorem 8.2-1 より連結である。同様に <InlineMath math="X \times \{y_0\}" /> も連結である。</p>
+                <p className="mt-2">集合 <InlineMath math="C_x = (X \times \{y_0\}) \cup (\{x\} \times Y)" /> は、2つの連結集合が共通点 <InlineMath math="(x, y_0)" /> をもつので、Proposition 8.1-2 (1) より連結である。すべての <InlineMath math="C_x" /> は共通点 <InlineMath math="(x_0, y_0)" /> を含み、<InlineMath math="X \times Y = \bigcup_{x \in X} C_x" /> であるから、再び Proposition 8.1-2 (1) より <InlineMath math="X \times Y" /> は連結である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                連結性が積で保たれることから、ユークリッド空間の連結性が従います。
+            </p>
+            <ContentBox type="example" title="Example 8.2-4 (ユークリッド空間の連結性)">
+                <p><InlineMath math="\mathbb{R}" /> は連結である（Theorem 8.1-1）。Proposition 8.2-2 より <InlineMath math="\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}" /> は連結であり、<InlineMath math="\mathbb{R}^n = \mathbb{R}^{n-1} \times \mathbb{R}" /> と帰納法により <InlineMath math="\mathbb{R}^n" /> も連結である。同様に、閉区間の積 <InlineMath math="[0, 1]^n" /> も連結である。</p>
+            </ContentBox>
+
 
 
             <p>
@@ -137,6 +166,7 @@ export default function ConnectednessProperties() {
                     <li><strong>中間値の定理</strong>：微積分の基本的な定理は、連結性が連続写像で保たれることの帰結である。</li>
                     <li><strong>応用</strong>：不動点の存在証明など、存在を保証する強力な道具となる。</li>
                     <li>連結性は位相的不変量であり、点を取り除いたときの連結性の変化により空間を区別できる。</li>
+                    <li>連結空間の積は連結であり、特に <InlineMath math="\mathbb{R}^n" /> は連結である。</li>
                 </ul>
             </ContentBox>
         </section>

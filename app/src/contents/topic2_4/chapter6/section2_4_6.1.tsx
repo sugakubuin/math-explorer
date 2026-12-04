@@ -40,7 +40,7 @@ export default function AxiomOfChoice() {
 
             <ContentBox type="proposition" title="Proposition 6.1-1 (選択公理と直積)">
                 <p>空でない集合の族 <InlineMath math="\{A_\alpha\}_{\alpha \in \Lambda}" /> について、選択関数が存在することは、次の主張と同値である。</p>
-                <BlockMath math="\prod_{\alpha \in \Lambda} A_\alpha = \Bigl\{ f \colon \Lambda \to \bigcup_{\alpha \in \Lambda} A_\alpha \;\Big|\; f(\alpha) \in A_\alpha \ (\alpha \in \Lambda) \Bigr\} \neq \emptyset" />
+                <BlockMath math="\begin{aligned} &\prod_{\alpha \in \Lambda} A_\alpha \\ &\quad = \Bigl\{ f \colon \Lambda \to \bigcup_{\alpha \in \Lambda} A_\alpha \;\Big|\; f(\alpha) \in A_\alpha \ (\alpha \in \Lambda) \Bigr\} \\ &\quad \neq \emptyset \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

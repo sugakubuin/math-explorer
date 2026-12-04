@@ -102,7 +102,7 @@ export default function LinearCongruenceEquations() {
                 <p className="mt-2">(2) <InlineMath math="21 \equiv 1 \pmod{5}" /> なので <InlineMath math="y_2 = 1" /> である。</p>
                 <p className="mt-2">(3) <InlineMath math="15 \equiv 1 \pmod{7}" /> なので <InlineMath math="y_3 = 1" /> である。</p>
                 <p className="mt-2">よって</p>
-                <BlockMath math="x = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 + 30 = 233 \equiv 23 \pmod{105}" />
+                <BlockMath math="\begin{aligned} x &= 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 \\ &= 140 + 63 + 30 = 233 \equiv 23 \pmod{105} \end{aligned}" />
                 <p className="mt-2">である。検算すると <InlineMath math="23 = 3 \times 7 + 2 = 5 \times 4 + 3 = 7 \times 3 + 2" /> である。</p>
 
             </ContentBox>
@@ -117,7 +117,7 @@ export default function LinearCongruenceEquations() {
             </p>
 
             <ContentBox type="remark" title="孫子算経と中国剰余定理の応用">
-                <p>Example 4.4-4 の問題は、3〜5世紀ごろの中国の数学書『孫子算経』に「物不知数（物の数を知らず）」として現れ、答え <InlineMath math="23" /> も記されています。定理の名前はこれに由来します。中国剰余定理は、大きな <InlineMath math="M" /> を法とする計算を、小さな法 <InlineMath math="m_1, \ldots, m_k" /> での独立な計算に分解できることを意味します。コンピュータでは、巨大な整数の計算を小さな法での並列計算に分けて高速化するのに使われ、RSA 暗号の復号の高速化にも応用されています。理論面では、§6.2 でトーシェント関数の乗法性を証明する鍵になります。</p>
+                <p>Example 4.4-4 の問題は、3〜5世紀ごろの中国の数学書『孫子算経』に「物不知数（物の数を知らず）」として現れ、答え <InlineMath math="23" /> も記されています。定理の名前はこれに由来します。中国剰余定理は、大きな <InlineMath math="M" /> を法とする計算を、小さな法 <InlineMath math="m_1, \ldots, m_k" /> での独立な計算に分解できることを意味します。コンピュータでは、巨大な整数の計算を小さな法での並列計算に分けて高速化するのに使われ、RSA 暗号の復号の高速化にも応用されています。理論面では、§6.2 でオイラー関数の乗法性を証明する鍵になります。</p>
 
             </ContentBox>
 

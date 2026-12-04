@@ -90,51 +90,13 @@ export default function HausdorffSpaces() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト部分集合と閉集合性</h2>
-
-
-            <p>
-                ハウスドルフ性の下では、コンパクト集合について強い性質が成り立ちます。
-            </p>
-            <ContentBox type="proposition" title="Proposition 6.2-1 (ハウスドルフ空間のコンパクト部分集合)">
-                <p>
-                    ハウスドルフ空間において、<strong>コンパクトな部分集合は必ず閉集合である</strong>。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="X" /> をハウスドルフ空間、<InlineMath math="K \subset X" /> をコンパクト部分集合とする。
-                    <InlineMath math="X \setminus K" /> が開集合であることを示すため、任意の <InlineMath math="x \notin K" /> をとる。
-                </p>
-                <ul className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                    <li>各 <InlineMath math="y \in K" /> に対し <InlineMath math="x \neq y" /> なので、ハウスドルフ性より分離開集合 <InlineMath math="U_y \ni x, V_y \ni y, U_y \cap V_y = \emptyset" /> がとれる。</li>
-                    <li>族 <InlineMath math="\{V_y\}_{y \in K}" /> は <InlineMath math="K" /> の開被覆である。<InlineMath math="K" /> のコンパクト性より、有限部分被覆 <InlineMath math="V_{y_1}, \dots, V_{y_k}" /> が存在する。</li>
-                    <li><InlineMath math="U = U_{y_1} \cap \dots \cap U_{y_k}" /> とおくと、<InlineMath math="U" /> は <InlineMath math="x" /> を含む開集合であり、
-                        かつ <InlineMath math="V = V_{y_1} \cup \dots \cup V_{y_k}" /> と重ならない（<InlineMath math="U \cap V = \emptyset" />）。</li>
-                    <li><InlineMath math="K \subset V" /> なので、当然 <InlineMath math="U \cap K = \emptyset" /> すなわち <InlineMath math="U \subset X \setminus K" /> となる。</li>
-                </ul>
-                <p className="mt-2">
-                    以上より、<InlineMath math="X \setminus K" /> は各点の近傍を含むため開集合である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-
-            <p>
-                この命題の使い方を、具体的な例で見ます。
-            </p>
-            <ContentBox type="example" title="Example 6.2-4 (コンパクト集合は閉集合)">
-                <p><InlineMath math="\mathbb{R}" /> はハウスドルフ空間であるから、Proposition 6.2-1 より、コンパクトな部分集合は閉集合である。たとえば <InlineMath math="[0, 1]" /> はコンパクトで閉集合である。対偶をとると、閉集合でない <InlineMath math="(0, 1]" /> はコンパクトでないことがわかる。</p>
-            </ContentBox>
+            <h2 className="text-2xl font-bold mt-8 mb-6">対角集合と連続写像の一致集合</h2>
 
             <p>
                 ハウスドルフ性は、積空間の対角集合を用いても特徴づけられます。この特徴づけから、連続写像の値が稠密な部分集合の上で決まるという結果が導かれます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 6.2-2 (対角集合による特徴づけ)">
+            <ContentBox type="proposition" title="Proposition 6.2-1 (対角集合による特徴づけ)">
                 <p>位相空間 <InlineMath math="X" /> がハウスドルフ空間であることは、対角集合 <InlineMath math="\Delta = \{ (x, x) \mid x \in X \}" /> が積空間 <InlineMath math="X \times X" /> の閉集合であることと同値である。</p>
             </ContentBox>
 
@@ -150,7 +112,7 @@ export default function HausdorffSpaces() {
             <p>
                 ハウスドルフ空間では、対角集合が閉集合になります。実数直線で確かめます。
             </p>
-            <ContentBox type="example" title="Example 6.2-5 (実数直線の対角集合)">
+            <ContentBox type="example" title="Example 6.2-4 (実数直線の対角集合)">
                 <p><InlineMath math="\mathbb{R}^2" /> の対角集合 <InlineMath math="\Delta = \{ (x, x) \}" /> は直線 <InlineMath math="y = x" /> であり、連続関数 <InlineMath math="(x, y) \mapsto x - y" /> の零点集合として閉集合である（Example 3.2-1）。これは <InlineMath math="\mathbb{R}" /> がハウスドルフであることと整合する。</p>
             </ContentBox>
 
@@ -158,12 +120,12 @@ export default function HausdorffSpaces() {
             <p>
                 連続写像が一致する点の集合についても、同様の性質が成り立ちます。
             </p>
-            <ContentBox type="proposition" title="Proposition 6.2-3 (連続写像の一致集合)">
+            <ContentBox type="proposition" title="Proposition 6.2-2 (連続写像の一致集合)">
                 <p><InlineMath math="X" /> を位相空間、<InlineMath math="Y" /> をハウスドルフ空間とし、<InlineMath math="f, g: X \to Y" /> を連続写像とする。このとき <InlineMath math="\{ x \in X \mid f(x) = g(x) \}" /> は <InlineMath math="X" /> の閉集合である。特に、<InlineMath math="f" /> と <InlineMath math="g" /> が <InlineMath math="X" /> の稠密な部分集合 <InlineMath math="D" /> 上で一致するならば、<InlineMath math="f = g" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="h: X \to Y \times Y" />、<InlineMath math="h(x) = (f(x), g(x))" /> とおく。Theorem 5.2-1 より <InlineMath math="h" /> は連続である。<InlineMath math="\{ x \mid f(x) = g(x) \} = h^{-1}(\Delta_Y)" /> であり、Proposition 6.2-2 より <InlineMath math="\Delta_Y" /> は閉集合であるから、<InlineMath math="h^{-1}(\Delta_Y)" /> は閉集合である（Theorem 3.2-1 (2)）。</p>
+                <p><InlineMath math="h: X \to Y \times Y" />、<InlineMath math="h(x) = (f(x), g(x))" /> とおく。Theorem 5.2-1 より <InlineMath math="h" /> は連続である。<InlineMath math="\{ x \mid f(x) = g(x) \} = h^{-1}(\Delta_Y)" /> であり、Proposition 6.2-1 より <InlineMath math="\Delta_Y" /> は閉集合であるから、<InlineMath math="h^{-1}(\Delta_Y)" /> は閉集合である（Theorem 3.2-1 (2)）。</p>
                 <p className="mt-2"><InlineMath math="f, g" /> が稠密な部分集合 <InlineMath math="D" /> 上で一致すれば、この閉集合は <InlineMath math="D" /> を含むので、<InlineMath math="D" /> の閉包 <InlineMath math="\overline{D} = X" /> を含む。よって <InlineMath math="f = g" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -174,8 +136,8 @@ export default function HausdorffSpaces() {
             <p>
                 この性質を使って、連続関数が一部の点の値で決まる例を見ます。
             </p>
-            <ContentBox type="example" title="Example 6.2-6 (有理数上の値で決まる連続関数)">
-                <p>連続関数 <InlineMath math="f, g: \mathbb{R} \to \mathbb{R}" /> が、すべての有理数 <InlineMath math="q" /> で <InlineMath math="f(q) = g(q)" /> をみたすならば、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密であるから、Proposition 6.2-3 より <InlineMath math="f = g" /> である。たとえば、<InlineMath math="f(x) + f(y) = f(x + y)" /> をみたす連続関数は、<InlineMath math="f(1)" /> の値で決まる。</p>
+            <ContentBox type="example" title="Example 6.2-5 (有理数上の値で決まる連続関数)">
+                <p>連続関数 <InlineMath math="f, g: \mathbb{R} \to \mathbb{R}" /> が、すべての有理数 <InlineMath math="q" /> で <InlineMath math="f(q) = g(q)" /> をみたすならば、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密であるから、Proposition 6.2-2 より <InlineMath math="f = g" /> である。たとえば、<InlineMath math="f(x) + f(y) = f(x + y)" /> をみたす連続関数は、<InlineMath math="f(1)" /> の値で決まる。</p>
             </ContentBox>
 
 
@@ -183,7 +145,7 @@ export default function HausdorffSpaces() {
                 ハウスドルフ性が必要な理由を、反例を通して整理します。
             </p>
             <ContentBox type="remark" title="反例の重要性">
-                <p>Proposition 6.2-1 では、ハウスドルフ性を仮定から外すことはできません。無限集合 <InlineMath math="X" /> に余有限位相を入れた空間は T1 ですがハウスドルフでなく、そこでは任意の部分集合がコンパクトになります。実際、部分集合 <InlineMath math="K" /> の開被覆から、空でない1つの開集合 <InlineMath math="U_0" /> を選ぶと、<InlineMath math="K \setminus U_0" /> は有限集合であるから、残りの点を覆う有限個の開集合を加えれば有限部分被覆が得られます。一方、余有限位相の閉集合は有限集合か <InlineMath math="X" /> 全体だけですから、無限な真部分集合はコンパクトであっても閉集合ではありません。</p>
+                <p>Proposition 6.2-2 では、値域 <InlineMath math="Y" /> のハウスドルフ性を外すことはできません。2点集合 <InlineMath math="Y = \{a, b\}" /> に密着位相を入れると、開集合は <InlineMath math="\emptyset" /> と <InlineMath math="Y" /> だけですから、<InlineMath math="\mathbb{R}" /> から <InlineMath math="Y" /> への写像はすべて連続です。そこで、<InlineMath math="f" /> を恒等的に <InlineMath math="a" /> をとる写像とし、<InlineMath math="g" /> を有理数で <InlineMath math="a" />、無理数で <InlineMath math="b" /> をとる写像とします。<InlineMath math="f" /> と <InlineMath math="g" /> は稠密な <InlineMath math="\mathbb{Q}" /> 上で一致しますが、<InlineMath math="f \neq g" /> です。一致集合 <InlineMath math="\mathbb{Q}" /> も閉集合ではありません。</p>
             </ContentBox>
 
             {/* まとめ */}
@@ -191,7 +153,6 @@ export default function HausdorffSpaces() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>ハウスドルフ (T2) 空間</strong>：相異なる2点を、交わらない開集合で完全に分離できる。</li>
                     <li>極限値がただ一つに定まるための十分条件である。</li>
-                    <li>ハウスドルフ空間であれば、コンパクトな集合は必ず閉じる。</li>
                     <li>ハウスドルフ空間では、対角集合は閉集合であり、連続写像は稠密な部分集合上の値で決まる。</li>
                 </ul>
             </ContentBox>

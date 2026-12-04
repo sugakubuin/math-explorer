@@ -76,11 +76,20 @@ export default function Exercises2_5_Chapter10() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+                <ExerciseProblem chapterId="10" number={8}>
+                    <p>(1) 閉区間 <InlineMath math="[0, 1]" /> は全有界であることを示せ。</p>
+                    <p>(2) 実数直線 <InlineMath math="\mathbb{R}" /> は全有界でないことを示せ。</p>
+                    <ExerciseSolution>
+                        <p>(1) <InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="N > 1/\varepsilon" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="x \in [0, 1]" /> に対し、<InlineMath math="|x - k/N| \leq 1/(2N)" /> となる <InlineMath math="k \in \{0, 1, \dots, N\}" /> がある。<InlineMath math="1/(2N) < \varepsilon" /> であるから、<InlineMath math="[0, 1] \subset \bigcup_{k=0}^{N} B(k/N; \varepsilon)" /> となり、有限個の開球で覆える。よって全有界である（Definition 10.5-1）。</p>
+                        <p className="mt-4">(2) 有限個の開球 <InlineMath math="B(c_1; 1/2), \dots, B(c_m; 1/2)" /> が <InlineMath math="\mathbb{R}" /> を覆うと仮定する。<InlineMath math="x = \max_i c_i + 1" /> とおくと、すべての <InlineMath math="i" /> について <InlineMath math="|x - c_i| \geq 1 > 1/2" /> であるから、<InlineMath math="x" /> はどの球にも含まれない。これは矛盾である。よって <InlineMath math="\mathbb{R}" /> は半径 <InlineMath math="1/2" /> の有限個の開球で覆えず、全有界でない（Definition 10.5-1）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="10" number={8}>
+                <ExerciseProblem chapterId="10" number={9}>
                     <p><InlineMath math="(X, d)" /> を完備距離空間、<InlineMath math="A \subset X" /> とする。<InlineMath math="A" /> に <InlineMath math="d" /> を制限した距離空間が完備であることと、<InlineMath math="A" /> が <InlineMath math="X" /> の閉集合であることは同値であることを証明せよ。（Proposition 10.1-3）</p>
                     <ExerciseSolution>
                         <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="A" /> が完備であるとし、<InlineMath math="x \in \overline{A}" /> とする。距離空間では閉包の点は <InlineMath math="A" /> の点列の極限であるから（Proposition 9.2-1 (1)）、<InlineMath math="a_n \in A" /> で <InlineMath math="a_n \to x" /> となるものがある。収束列はコーシー列であるから（Proposition 10.1-1 (1)）、<InlineMath math="\{a_n\}" /> は <InlineMath math="A" /> のコーシー列であり、<InlineMath math="A" /> の完備性より <InlineMath math="a_n \to a \in A" /> となる。距離空間はハウスドルフ空間なので極限は一意であり（Theorem 6.2-1）、<InlineMath math="x = a \in A" /> である。よって <InlineMath math="\overline{A} = A" /> であり、<InlineMath math="A" /> は閉集合である。</p>
@@ -89,7 +98,7 @@ export default function Exercises2_5_Chapter10() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="10" number={9}>
+                <ExerciseProblem chapterId="10" number={10}>
                     <p>空でない完備距離空間 <InlineMath math="X" /> 上の縮小写像 <InlineMath math="f" /> は、ただ一つの不動点をもつことを証明せよ。（Theorem 10.4-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="k \in [0, 1)" /> を縮小の定数とする。</p>
@@ -101,7 +110,7 @@ export default function Exercises2_5_Chapter10() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="10" number={10}>
+                <ExerciseProblem chapterId="10" number={11}>
                     <p>有限閉区間 <InlineMath math="[a, b]" /> 上の連続関数全体 <InlineMath math="C[a, b]" /> は、一様距離 <InlineMath math="d_\infty(f, g) = \max_{x \in [a, b]} |f(x) - g(x)|" /> に関して完備であることを証明せよ。（Theorem 10.2-2）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\{f_n\}" /> を <InlineMath math="C[a, b]" /> のコーシー列とする。</p>
@@ -110,6 +119,16 @@ export default function Exercises2_5_Chapter10() {
                         <p className="mt-2">連続性：<InlineMath math="x_0 \in [a, b]" /> と <InlineMath math="\varepsilon > 0" /> をとる。上の結果より、すべての <InlineMath math="x" /> について <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon/3" /> となる <InlineMath math="n" /> がある。<InlineMath math="f_n" /> は連続なので、<InlineMath math="|x - x_0| < \delta" /> ならば <InlineMath math="|f_n(x) - f_n(x_0)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
                         <p className="mt-2 ml-4"><InlineMath math="|f(x) - f(x_0)| \leq |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \varepsilon" /></p>
                         <p>であり、<InlineMath math="f" /> は <InlineMath math="x_0" /> で連続である。したがって <InlineMath math="f \in C[a, b]" /> であり、<InlineMath math="d_\infty(f_n, f) \leq \varepsilon" />（<InlineMath math="n > N" />）より <InlineMath math="f_n \to f" /> である。よって <InlineMath math="C[a, b]" /> は完備である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="10" number={12}>
+                    <p>孤立点（<InlineMath math="\{x\}" /> が開集合となる点 <InlineMath math="x" />）をもたない空でない完備距離空間は、非可算集合であることを証明せよ。（Theorem 10.6-1）</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="X" /> を孤立点をもたない空でない完備距離空間とし、<InlineMath math="X" /> が可算であると仮定して矛盾を導く。<InlineMath math="X" /> は空でなく、孤立点をもたないので有限集合ではない（有限の距離空間は離散位相をもち、すべての点が孤立点となるため）。したがって <InlineMath math="X = \{x_1, x_2, \dots\}" /> と番号づけられる。</p>
+                        <p className="mt-2">距離空間はハウスドルフ空間であるから（Proposition 9.2-2）、1点集合 <InlineMath math="\{x_n\}" /> は閉集合である（Proposition 6.1-1）。したがって <InlineMath math="\overline{\{x_n\}} = \{x_n\}" /> である。<InlineMath math="x_n" /> は孤立点でないので <InlineMath math="\{x_n\}" /> は開集合でなく、その内部は <InlineMath math="\mathrm{Int}(\{x_n\}) = \emptyset" /> である。よって <InlineMath math="\{x_n\}" /> は疎集合である（Definition 10.6-1 (1)）。</p>
+                        <p className="mt-2">このとき <InlineMath math="X = \bigcup_{n} \{x_n\}" /> は可算個の疎集合の和集合であるから、<InlineMath math="X" /> は第一類集合である。これは、空でない完備距離空間が第二類集合であるというベールのカテゴリー定理（Theorem 10.6-1）に矛盾する。したがって <InlineMath math="X" /> は非可算である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

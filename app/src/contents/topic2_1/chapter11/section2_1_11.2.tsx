@@ -96,16 +96,16 @@ export default function SymmetricMatrixEigenvectors() {
             <h2 className="text-2xl font-bold mt-8 mb-6">重複固有値の場合</h2>
 
             <ContentBox type="proposition" title="Proposition 11.2-1 （重複固有値と固有空間）">
-                <p>実対称行列の異なる固有空間は互いに直交し、各固有空間にはグラム・シュミットの直交化によって正規直交基底をとれる。</p>
+                <p>実対称行列の異なる固有空間は互いに直交し、各固有空間にはグラム＝シュミットの直交化によって正規直交基底をとれる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                固有値が重複する場合には、固有空間の中でグラム・シュミットの直交化を行うことで、直交する基底が得られます。
+                固有値が重複する場合には、固有空間の中でグラム＝シュミットの直交化を行うことで、直交する基底が得られます。
             </p>
 
 
             <ContentBox type="proof" title="Proof">
-                <p>異なる固有値 <InlineMath math="\lambda\neq\mu" /> の固有空間から <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> をとると、Theorem 11.2-1 により <InlineMath math="\boldsymbol{x}\perp\boldsymbol{y}" /> である。各固有空間は部分空間であるから基底をもち、これにグラム・シュミットの直交化定理（Theorem 9.2-1）を適用して同じ固有空間の中の正規直交基底が得られる。直交化で作られるベクトルは元の基底の線形結合であるから、同じ固有空間に属する。</p>
+                <p>異なる固有値 <InlineMath math="\lambda\neq\mu" /> の固有空間から <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> をとると、Theorem 11.2-1 により <InlineMath math="\boldsymbol{x}\perp\boldsymbol{y}" /> である。各固有空間は部分空間であるから基底をもち、これにグラム＝シュミットの直交化定理（Theorem 9.2-1）を適用して同じ固有空間の中の正規直交基底が得られる。直交化で作られるベクトルは元の基底の線形結合であるから、同じ固有空間に属する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -131,8 +131,8 @@ export default function SymmetricMatrixEigenvectors() {
                 </p>
                 <p>
                     実は、実対称行列の場合は「重解を持つ固有値に対応する固有空間（固有ベクトルの集まり）」は、必ずその<strong>重解の数（代数的重複度）と同じ次元</strong>を持つことが証明されています（対角化可能であることの強力な保証）。<br />
-                    そして、同じ固有空間の中にある固有ベクトルたちは最初から直交しているわけではありませんが、Chapter 9 で学んだ<strong>「グラム・シュミットの直交化法」</strong>を使えば、その空間の中から互いに直交する固有ベクトル（正規直交基底）を人工的に選び出すことができるのです。<br /><br />
-                    つまり、<strong>「異なる固有値のグループ間は最初から自動的に直交しており、同じ固有値のグループ内はグラム・シュミット法で直交させることができる」</strong>ため、最終的に空間全体をカバーする<strong>直交する固有ベクトルのセット</strong>が必ず完成します。
+                    そして、同じ固有空間の中にある固有ベクトルたちは最初から直交しているわけではありませんが、Chapter 9 で学んだ<strong>「グラム＝シュミットの直交化法」</strong>を使えば、その空間の中から互いに直交する固有ベクトル（正規直交基底）を人工的に選び出すことができるのです。<br /><br />
+                    つまり、<strong>「異なる固有値のグループ間は最初から自動的に直交しており、同じ固有値のグループ内はグラム＝シュミット法で直交させることができる」</strong>ため、最終的に空間全体をカバーする<strong>直交する固有ベクトルのセット</strong>が必ず完成します。
                 </p>
             </ContentBox>
 
@@ -141,7 +141,7 @@ export default function SymmetricMatrixEigenvectors() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>実対称行列の、相異なる固有値に対応する固有ベクトルは必ず互いに<strong>直交</strong>する（Theorem 11.2-1）。</li>
                     <li>この証明は、内積の反対側へ作用素を移しても変化しない（<InlineMath math="A^T = A" />）という、自己随伴作用素の特性を利用して行われる。</li>
-                    <li>固有値が重複している場合でも、グラム・シュミットの直交化法を併用することで、空間全体の完全な「直交する固有ベクトル群」を構築できる。これが次節の「直交対角化（スペクトル定理）」への直接の準備となる。</li>
+                    <li>固有値が重複している場合でも、グラム＝シュミットの直交化法を併用することで、空間全体の完全な「直交する固有ベクトル群」を構築できる。これが次節の「直交対角化（スペクトル定理）」への直接の準備となる。</li>
                 </ul>
             </ContentBox>
         </section>

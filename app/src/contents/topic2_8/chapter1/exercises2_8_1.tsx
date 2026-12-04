@@ -44,7 +44,7 @@ export default function Exercises2_8_Chapter1() {
                     <ExerciseSolution>
                         <p><InlineMath math="a + b - 1" /> は整数なので、<InlineMath math="*" /> は <InlineMath math="\mathbb{Z}" /> 上の二項演算である（Definition 1.1-1）。</p>
                         <p className="mt-4">(1) 結合律：</p>
-                        <BlockMath math="(a * b) * c = (a + b - 1) + c - 1 = a + b + c - 2, \qquad a * (b * c) = a + (b + c - 1) - 1 = a + b + c - 2" />
+                        <BlockMath math="\begin{aligned} (a * b) * c &= (a + b - 1) + c - 1 \\ &= a + b + c - 2, \\ a * (b * c) &= a + (b + c - 1) - 1 \\ &= a + b + c - 2 \end{aligned}" />
                         <p className="mt-2">なので <InlineMath math="(a * b) * c = a * (b * c)" /> である。</p>
                         <p className="mt-4">(2) 単位元：<InlineMath math="a * 1 = a + 1 - 1 = a" />、<InlineMath math="1 * a = a" /> なので、<InlineMath math="1" /> が単位元である。</p>
                         <p className="mt-4">(3) 逆元：<InlineMath math="a * (2 - a) = a + (2 - a) - 1 = 1" />、<InlineMath math="(2 - a) * a = 1" /> なので、<InlineMath math="a" /> の逆元は <InlineMath math="2 - a" /> である。</p>
@@ -70,7 +70,7 @@ export default function Exercises2_8_Chapter1() {
                     <p>群 <InlineMath math="G" /> の元 <InlineMath math="a, b" /> について <InlineMath math="(ab)^{-1} = b^{-1}a^{-1}" /> が成り立つことを示せ。また、<InlineMath math="S_3" /> で <InlineMath math="a = (1\,2)" />、<InlineMath math="b = (1\,3)" /> とするとき、<InlineMath math="(ab)^{-1} \neq a^{-1}b^{-1}" /> であることを確かめよ。</p>
                     <ExerciseSolution>
                         <p>結合律を使うと</p>
-                        <BlockMath math="(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e, \qquad (b^{-1}a^{-1})(ab) = b^{-1}(a^{-1}a)b = b^{-1}b = e" />
+                        <BlockMath math="\begin{aligned} (ab)(b^{-1}a^{-1}) &= a(bb^{-1})a^{-1} \\ &= aa^{-1} = e, \\ (b^{-1}a^{-1})(ab) &= b^{-1}(a^{-1}a)b \\ &= b^{-1}b = e \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="b^{-1}a^{-1}" /> は <InlineMath math="ab" /> の逆元である。逆元はただ一つなので（Proposition 1.4-2）、<InlineMath math="(ab)^{-1} = b^{-1}a^{-1}" /> である（Proposition 1.4-3）。</p>
                         <p className="mt-2"><InlineMath math="S_3" /> では、互換は 2 回施すと元に戻るので <InlineMath math="a^{-1} = a" />、<InlineMath math="b^{-1} = b" /> である。問題 1.3 の計算より <InlineMath math="ab = (1\,3\,2)" /> なので、<InlineMath math="(ab)^{-1} = (1\,2\,3)" /> である。一方 <InlineMath math="a^{-1}b^{-1} = (1\,2)(1\,3) = (1\,3\,2)" /> であり、<InlineMath math="(ab)^{-1} \neq a^{-1}b^{-1}" /> である。正しい等式 <InlineMath math="(ab)^{-1} = b^{-1}a^{-1} = (1\,3)(1\,2) = (1\,2\,3)" /> とはたしかに一致している。</p>
                     </ExerciseSolution>
@@ -118,10 +118,10 @@ export default function Exercises2_8_Chapter1() {
                     <ExerciseSolution>
                         <p>直積の演算は成分ごとの演算 <InlineMath math="(g, h)(g', h') = (gg', hh')" /> である（Definition 1.2-6）。<InlineMath math="G, H" /> の単位元を <InlineMath math="e_G, e_H" /> と書く。</p>
                         <p className="mt-2">十分性：<InlineMath math="G, H" /> がアーベル群なら、</p>
-                        <BlockMath math="(g, h)(g', h') = (gg', hh') = (g'g, h'h) = (g', h')(g, h)" />
+                        <BlockMath math="\begin{aligned} (g, h)(g', h') &= (gg', hh') \\ &= (g'g, h'h) = (g', h')(g, h) \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="G \times H" /> はアーベル群である。</p>
                         <p className="mt-2">必要性：<InlineMath math="G \times H" /> がアーベル群とする。<InlineMath math="a, b \in G" /> について、<InlineMath math="(a, e_H)" /> と <InlineMath math="(b, e_H)" /> は可換なので</p>
-                        <BlockMath math="(ab, e_H) = (a, e_H)(b, e_H) = (b, e_H)(a, e_H) = (ba, e_H)" />
+                        <BlockMath math="\begin{aligned} (ab, e_H) &= (a, e_H)(b, e_H) \\ &= (b, e_H)(a, e_H) = (ba, e_H) \end{aligned}" />
                         <p className="mt-2">であり、第 1 成分を比べて <InlineMath math="ab = ba" /> である。よって <InlineMath math="G" /> はアーベル群である。<InlineMath math="H" /> についても <InlineMath math="(e_G, c)" />、<InlineMath math="(e_G, d)" /> を考えれば同様である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

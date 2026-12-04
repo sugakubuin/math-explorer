@@ -45,7 +45,7 @@ export default function Exercises2_7_Chapter3() {
                     <p><InlineMath math="a = 504" />、<InlineMath math="b = 300" /> を素因数分解し、<InlineMath math="\gcd(a, b)" /> と <InlineMath math="\mathrm{lcm}(a, b)" /> を求めよ。また、その積が <InlineMath math="ab" /> に等しいことを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="504 = 2^3 \times 3^2 \times 7" />、<InlineMath math="300 = 2^2 \times 3 \times 5^2" /> である。Proposition 3.2-2 より、各素数について指数の小さいほうをとると最大公約数、大きいほうをとると最小公倍数になる。<InlineMath math="504 = 2^3 \cdot 3^2 \cdot 5^0 \cdot 7^1" />、<InlineMath math="300 = 2^2 \cdot 3^1 \cdot 5^2 \cdot 7^0" /> と書くと</p>
-                        <BlockMath math="\gcd(504, 300) = 2^2 \cdot 3^1 \cdot 5^0 \cdot 7^0 = 12, \quad \mathrm{lcm}(504, 300) = 2^3 \cdot 3^2 \cdot 5^2 \cdot 7^1 = 12600" />
+                        <BlockMath math="\begin{aligned} \gcd(504, 300) &= 2^2 \cdot 3^1 \cdot 5^0 \cdot 7^0 = 12, \\ \mathrm{lcm}(504, 300) &= 2^3 \cdot 3^2 \cdot 5^2 \cdot 7^1 \\ &= 12600 \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="12 \times 12600 = 151200" />、<InlineMath math="504 \times 300 = 151200" /> なので、積は <InlineMath math="ab" /> に等しい（Theorem 1.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -7,7 +7,7 @@ export default function DefinitionOfUniformContinuity() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 Chapter 4 では、「各点における」関数の連続性について深く掘り下げました。
-                そこでの連続性の定義（点連続）は、ある一点 <InlineMath math="a" /> を固定した上で「<InlineMath math="a" /> に近づけば、関数値も <InlineMath math="f(a)" /> に近づく」という局所的な性質でした。
+                そこでの連続性の定義（各点連続）は、ある一点 <InlineMath math="a" /> を固定した上で「<InlineMath math="a" /> に近づけば、関数値も <InlineMath math="f(a)" /> に近づく」という局所的な性質でした。
                 本章で扱う<strong>一様連続性</strong>（uniform continuity）は、この連続性の概念を「区間（定義域）全体で均等に」成り立つように強めた大域的な性質です。
                 この「均等さ」が、関数列の一様収束性やリーマン積分の理論において決定的な役割を果たします。
             </p>
@@ -17,7 +17,7 @@ export default function DefinitionOfUniformContinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">一様連続の定義</h2>
 
             <p>
-                まずは点連続の定義を振り返り、それと比較する形で一様連続性を定義します。
+                まずは各点連続の定義を振り返り、それと比較する形で一様連続性を定義します。
             </p>
 
             <ContentBox type="definition" title="Definition 5.1-1 (一様連続)">
@@ -41,7 +41,7 @@ export default function DefinitionOfUniformContinuity() {
                 この定義と、Chapter 4 で学んだ「<InlineMath math="I" /> 上で連続（各点で連続）」の定義を注意深く比較してみましょう。
             </p>
 
-            <ContentBox type="remark" title="点連続との比較（量化子の順序）">
+            <ContentBox type="remark" title="各点連続との比較（量化子の順序）">
                 <p>
                     2つの定義の論理式（量化子の順序）を比較すると、一様連続性がどれほど強い条件であるかが明確になります。
                 </p>
@@ -129,14 +129,14 @@ export default function DefinitionOfUniformContinuity() {
 
             <p>
                 このように、定義域が有界でなかったり（<InlineMath math="\mathbb{R}" /> の例）、関数の端の方で発散したりする（<InlineMath math="(0, 1)" /> の例）場合、連続であっても一様連続性は崩れやすくなります。
-                では、どのような条件が揃えば「連続関数は自動的に一様連続である」と言えるのでしょうか。その答えが次節の「ハイネ・カントールの定理」です。
+                では、どのような条件が揃えば「連続関数は自動的に一様連続である」と言えるのでしょうか。その答えが次節の「ハイネ＝カントールの定理」です。
             </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>一様連続性とは、ある <InlineMath math="\varepsilon" /> に対して、区間内の「どこであっても」共通で通用する <InlineMath math="\delta" /> が取れるという性質である。</li>
-                    <li>量化子 <InlineMath math="\forall x" /> と <InlineMath math="\exists \delta" /> の順序が点連続とは異なり、「<InlineMath math="\delta" /> が <InlineMath math="x" /> に依存しない（場所によらない）」ことが核心である。</li>
+                    <li>量化子 <InlineMath math="\forall x" /> と <InlineMath math="\exists \delta" /> の順序が各点連続とは異なり、「<InlineMath math="\delta" /> が <InlineMath math="x" /> に依存しない（場所によらない）」ことが核心である。</li>
                     <li><InlineMath math="y = x^2" />（全体）や <InlineMath math="y = 1/x" />（<InlineMath math="(0, 1)" /> 上）のように、傾きが際限なく大きくなる領域を持つ関数は、連続であっても一様連続ではない。</li>
                     <li>一様連続でないことは、<InlineMath math="|x_n - y_n| \to 0" /> かつ <InlineMath math="|f(x_n) - f(y_n)|" /> が <InlineMath math="0" /> に近づかない数列で示せる (Proposition 5.1-1)。</li>
                 </ul>

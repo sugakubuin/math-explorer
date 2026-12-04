@@ -83,7 +83,7 @@ export default function LHopitalRule() {
                 <p className="mt-2">となり、<InlineMath math="|Q(x) - L| < \varepsilon" /> である。さらに恒等式</p>
                 <BlockMath math="\dfrac{f(x)}{g(x)} = Q(x)\left(1 - \dfrac{g(x_1)}{g(x)}\right) + \dfrac{f(x_1)}{g(x)}" />
                 <p className="mt-2">が成り立つ。<InlineMath math="|g(x)| \to \infty" /> より <InlineMath math="x \to a+" /> のとき <InlineMath math="\dfrac{g(x_1)}{g(x)} \to 0" />、<InlineMath math="\dfrac{f(x_1)}{g(x)} \to 0" /> であるから、</p>
-                <BlockMath math="\left|\dfrac{f(x)}{g(x)} - L\right| \leq |Q(x) - L|\left|1 - \dfrac{g(x_1)}{g(x)}\right| + |L|\left|\dfrac{g(x_1)}{g(x)}\right| + \left|\dfrac{f(x_1)}{g(x)}\right|" />
+                <BlockMath math="\begin{aligned} \left|\dfrac{f(x)}{g(x)} - L\right| &\leq |Q(x) - L|\left|1 - \dfrac{g(x_1)}{g(x)}\right| \\ &\quad + |L|\left|\dfrac{g(x_1)}{g(x)}\right| + \left|\dfrac{f(x_1)}{g(x)}\right| \end{aligned}" />
                 <p className="mt-2">の右辺は、<InlineMath math="a" /> に十分近い <InlineMath math="x" /> で <InlineMath math="2\varepsilon" /> 未満になる。<InlineMath math="\varepsilon" /> は任意であるから <InlineMath math="\lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合と <InlineMath math="a = \pm\infty" /> の場合も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

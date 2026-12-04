@@ -43,7 +43,7 @@ export default function EulerPhiSumFormula() {
 
             <ContentBox type="example" title={<span>Example 6.4-1 (<InlineMath math="n = 12" /> の場合)</span>}>
                 <p><InlineMath math="n = 12" /> の正の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> であり</p>
-                <BlockMath math="\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12" />
+                <BlockMath math="\begin{aligned} &\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) \\ &\quad = 1 + 1 + 2 + 2 + 2 + 4 \\ &\quad = 12 \end{aligned}" />
                 <p className="mt-2">である。分数 <InlineMath math="\frac{1}{12}, \frac{2}{12}, \ldots, \frac{12}{12}" /> を既約分数に直し、分母で分類すると次のようになる。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>分母 <InlineMath math="1" />：<InlineMath math="\frac{1}{1}" />（<InlineMath math="1" /> 個）</li>
@@ -111,7 +111,7 @@ export default function EulerPhiSumFormula() {
 
             <ContentBox type="example" title={<span>Example 6.4-3 (<InlineMath math="n = 12" /> の場合)</span>}>
                 <p><InlineMath math="12" /> の正の約数 <InlineMath math="1, 2, 3, 4, 6, 12" /> について、Example 6.4-2 より</p>
-                <BlockMath math="\mu(1) + \mu(2) + \mu(3) + \mu(4) + \mu(6) + \mu(12) = 1 - 1 - 1 + 0 + 1 + 0 = 0" />
+                <BlockMath math="\begin{aligned} &\mu(1) + \mu(2) + \mu(3) + \mu(4) + \mu(6) + \mu(12) \\ &\quad = 1 - 1 - 1 + 0 + 1 + 0 \quad = 0 \end{aligned}" />
                 <p className="mt-2">である。寄与しているのは平方因子をもたない約数 <InlineMath math="1, 2, 3, 6" /> で、素因数 <InlineMath math="\{2, 3\}" /> の部分集合 <InlineMath math="\emptyset, \{2\}, \{3\}, \{2, 3\}" /> に対応している。</p>
 
             </ContentBox>
@@ -166,7 +166,7 @@ export default function EulerPhiSumFormula() {
 
             <ContentBox type="example" title={<span>Example 6.4-4 (<InlineMath math="n = 12" /> での確認)</span>}>
                 <p>Corollary 6.4-1 で <InlineMath math="n = 12" /> とすると、平方因子をもたない約数 <InlineMath math="1, 2, 3, 6" /> だけが寄与し</p>
-                <BlockMath math="\phi(12) = \mu(1)\frac{12}{1} + \mu(2)\frac{12}{2} + \mu(3)\frac{12}{3} + \mu(6)\frac{12}{6} = 12 - 6 - 4 + 2 = 4" />
+                <BlockMath math="\begin{aligned} \phi(12) &= \mu(1)\frac{12}{1} + \mu(2)\frac{12}{2} + \mu(3)\frac{12}{3} + \mu(6)\frac{12}{6} \\ &= 12 - 6 - 4 + 2 = 4 \end{aligned}" />
                 <p className="mt-2">である。一方、Corollary 6.2-1 の積の公式を展開すると</p>
                 <BlockMath math="12\left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right) = 12 - \frac{12}{2} - \frac{12}{3} + \frac{12}{6}" />
                 <p className="mt-2">となり、各項が上の和の項とちょうど対応している。</p>

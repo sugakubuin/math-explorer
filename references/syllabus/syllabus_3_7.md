@@ -127,8 +127,8 @@
 
 - **2. 共分散と相関係数**
   - Definition 2.5-3 (共分散・相関係数：$\mathrm{Cov}(X,Y) = E[(X-EX)(Y-EY)]$；相関係数 $\rho(X,Y) = \mathrm{Cov}(X,Y)/(\sqrt{\mathrm{Var}X}\sqrt{\mathrm{Var}Y})$；$|\rho| \leq 1$)
-  - Proposition 2.5-1 ($|\rho| \leq 1$ の証明：コーシー・シュワルツ不等式 $|E[UV]|^2 \leq E[U^2]E[V^2]$ に $U = X - EX$、$V = Y - EY$ を代入する)
-  - Proof (コーシー・シュワルツ不等式は $E[(U + tV)^2] \geq 0$ を $t$ の 2 次式と見て判別式 $\leq 0$ から従う)
+  - Proposition 2.5-1 ($|\rho| \leq 1$ の証明：コーシー＝シュワルツ不等式 $|E[UV]|^2 \leq E[U^2]E[V^2]$ に $U = X - EX$、$V = Y - EY$ を代入する)
+  - Proof (コーシー＝シュワルツ不等式は $E[(U + tV)^2] \geq 0$ を $t$ の 2 次式と見て判別式 $\leq 0$ から従う)
   - Example 2.5-2 ($\rho = \pm 1$ の条件：$\rho = 1$ $\Leftrightarrow$ $Y = aX + b$（$a > 0$）とほぼ確実に成立；$\rho = 0$ だが独立でない例として $(X, Y) = (\cos\theta, \sin\theta)$（$\theta$ が一様分布）では $\mathrm{Cov} = 0$ だが $X^2 + Y^2 = 1$（完全な従属関係）)
 
 ---
@@ -148,7 +148,7 @@
 
 - **2. 期待値の計算公式**
   - Theorem 3.1-1 (変数変換公式：確率変数 $X$ の分布が $\mu_X$（$X$ の像測度）のとき $E[g(X)] = \int g(x)\,d\mu_X(x)$；連続型では $\int g(x)f(x)\,dx$)
-  - Proof (単純関数で確認し単調収束定理で一般化；3-3 の積分変換定理（ラドン・ニコディム）の特殊ケース)
+  - Proof (単純関数で確認し単調収束定理で一般化；3-3 の積分変換定理（ラドン＝ニコディム）の特殊ケース)
   - Example 3.1-2 ($E[X^2]$ の計算：$X \sim \mathcal{N}(0,1)$ のとき $E[X^2] = \int_{-\infty}^\infty x^2 \frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx = 1$；部分積分による確認)
 
 ### §3.2 期待値の基本性質
@@ -168,15 +168,15 @@
   - Example 3.2-1 (チェビシェフ不等式の応用：$X$ の分散が $\sigma^2$ のとき $P(|X - \mu| \geq 2\sigma) \leq 1/4$；正規分布では実際の確率は約 $0.046$ であり不等式が粗いことの確認)
 
 ### §3.3 分散・標準偏差・共分散
-**内容:** 2 次モーメントの理論とコーシー・シュワルツ不等式
+**内容:** 2 次モーメントの理論とコーシー＝シュワルツ不等式
 
 - **1. 分散の定義と計算公式**
   - Definition 3.3-1 (分散・標準偏差：$\mathrm{Var}(X) = E[(X - E[X])^2] = E[X^2] - (E[X])^2$；標準偏差 $\sigma(X) = \sqrt{\mathrm{Var}(X)}$)
   - Proposition 3.3-1 (分散の基本性質：$\mathrm{Var}(aX + b) = a^2\mathrm{Var}(X)$；$X, Y$ が独立なら $\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)$（Chapter 4 で独立性を定義後に証明）)
   - Example 3.3-1 (各分布の分散：$B(n,p)$ の分散 $np(1-p)$；$\mathrm{Po}(\lambda)$ の分散 $\lambda$；$\mathcal{N}(\mu,\sigma^2)$ の分散 $\sigma^2$ を定義から計算)
 
-- **2. $L^2$ 空間とコーシー・シュワルツ不等式**
-  - Theorem 3.3-1 (コーシー・シュワルツ不等式：$E[|XY|] \leq \sqrt{E[X^2]}\sqrt{E[Y^2]}$；等号は $X = cY$ a.s. のとき)
+- **2. $L^2$ 空間とコーシー＝シュワルツ不等式**
+  - Theorem 3.3-1 (コーシー＝シュワルツ不等式：$E[|XY|] \leq \sqrt{E[X^2]}\sqrt{E[Y^2]}$；等号は $X = cY$ a.s. のとき)
   - Proof ($E[(X + tY)^2] \geq 0$ を $t$ の 2 次式と見て判別式を評価する)
   - Remark ($L^2$ 空間の内積：$\langle X, Y \rangle = E[XY]$ と定義すると $L^2(\Omega, \mathcal{F}, P)$ はヒルベルト空間になる；条件付き期待値（Chapter 5）はこの空間への正射影として理解できる（関数解析（4-1）への接続）)
 
@@ -263,12 +263,12 @@
   - Example 5.1-2 (全期待値の応用：コイン投げで表が出る確率 $p$ がまず一様乱数で決まり、その後コインを $n$ 回投げる場合の成功回数の期待値；$E[X] = E[E[X \mid p]] = E[np] = n/2$)
 
 ### §5.2 $\sigma$-加法族による一般的定義
-**内容:** ラドン・ニコディム定理を用いた一般定義と存在・一意性
+**内容:** ラドン＝ニコディム定理を用いた一般定義と存在・一意性
 
 - **1. 一般定義と存在定理**
   - Definition 5.2-1 (条件付き期待値の一般定義：部分 $\sigma$-加法族 $\mathcal{G} \subset \mathcal{F}$ に対して $E[X \mid \mathcal{G}]$ は (i) $\mathcal{G}$-可測；(ii) 任意の $G \in \mathcal{G}$ に対して $\int_G E[X \mid \mathcal{G}]\,dP = \int_G X\,dP$（積分の一致）；の 2 条件を満たす $\mathcal{G}$-可測関数として定義する)
   - Theorem 5.2-1 (存在と a.s. 一意性：$X \in L^1$ ならば $E[X \mid \mathcal{G}]$ が a.s. 一意に存在する)
-  - Proof (ラドン・ニコディム定理（3-3 §5.2 の結果）を $\mathcal{G}$ 上の符号付き測度 $\nu(G) = \int_G X\,dP$ に適用する；$\nu \ll P|_\mathcal{G}$ が成立するので $d\nu/dP|_\mathcal{G}$ として $E[X \mid \mathcal{G}]$ が得られる)
+  - Proof (ラドン＝ニコディム定理（3-3 §5.2 の結果）を $\mathcal{G}$ 上の符号付き測度 $\nu(G) = \int_G X\,dP$ に適用する；$\nu \ll P|_\mathcal{G}$ が成立するので $d\nu/dP|_\mathcal{G}$ として $E[X \mid \mathcal{G}]$ が得られる)
   - Remark ($L^2$ の射影解釈：$X \in L^2$ のとき $E[X \mid \mathcal{G}]$ は $L^2(\Omega, \mathcal{G}, P)$ への直交射影になる；「$\mathcal{G}$ の情報のみを使った $X$ の最良線形予測」という直感があり、関数解析（4-1）の射影定理と結びつく)
 
 ### §5.3 条件付き期待値の性質
@@ -301,7 +301,7 @@
   - Example 6.1-2 (概収束しない例：同じ $\Omega = [0,1]$ 上で $X_n$ をスライドする指示関数（型渡り関数）で定義する；確率収束するが a.s. 収束しないことの古典例の概要)
 
 - **2. 概収束の判定**
-  - Theorem 6.1-1 (概収束の判定条件：$\sum_{n=1}^\infty P(|X_n - X| > \varepsilon) < \infty$（任意の $\varepsilon > 0$）ならば $X_n \to X$ a.s.；ボレル・カンテリの補題（§8.1）の応用)
+  - Theorem 6.1-1 (概収束の判定条件：$\sum_{n=1}^\infty P(|X_n - X| > \varepsilon) < \infty$（任意の $\varepsilon > 0$）ならば $X_n \to X$ a.s.；ボレル＝カンテリの補題（§8.1）の応用)
   - Remark (概収束と測度論：a.s. 収束は測度論の「零集合上での現象を無視する」という思想の自然な拡張；ルベーグの支配収束定理が「a.s. 収束 $+$ 可積分な支配」から $L^1$ 収束を導く点も同じ発想)
 
 ### §6.2 確率収束
@@ -312,7 +312,7 @@
   - Theorem 6.2-1 (概収束 $\Rightarrow$ 確率収束；逆は成立しない)
   - Proof (a.s. 収束の定義から $P(\sup_{k \geq n}|X_k - X| > \varepsilon) \to 0$ を示し確率収束を導く)
   - Theorem 6.2-2 (確率収束の部分列定理：$X_n \xrightarrow{P} X$ ならばある部分列 $X_{n_k}$ が $X$ に a.s. 収束する)
-  - Proof (任意の $k$ に対して $P(|X_{n_k} - X| > 1/k) < 1/2^k$ となる $n_k$ を選ぶ；ボレル・カンテリの補題から a.s. 収束が従う)
+  - Proof (任意の $k$ に対して $P(|X_{n_k} - X| > 1/k) < 1/2^k$ となる $n_k$ を選ぶ；ボレル＝カンテリの補題から a.s. 収束が従う)
 
 ### §6.3 $L^p$ 収束
 **内容:** $L^p$ 収束の定義・一様可積分性との関係
@@ -379,11 +379,11 @@
   - Proof ($E[e^{it(X+Y)}] = E[e^{itX}e^{itY}] = E[e^{itX}]E[e^{itY}]$（独立性から積の期待値が期待値の積）)
   - Example 7.3-1 (正規分布の安定性：$\varphi_{X+Y}(t) = e^{-\sigma_1^2t^2/2}e^{-\sigma_2^2t^2/2} = e^{-(\sigma_1^2+\sigma_2^2)t^2/2}$；逆転公式より $X+Y \sim \mathcal{N}(0, \sigma_1^2+\sigma_2^2)$；畳み込み計算より簡潔な証明)
 
-### §7.4 連続性定理（レビーの定理）
+### §7.4 連続性定理（レヴィの定理）
 **内容:** 分布収束と特性関数の収束の同値性
 
-- **1. レビーの連続性定理**
-  - Theorem 7.4-1 (レビーの連続性定理：$X_n \xrightarrow{d} X$ $\Leftrightarrow$ 任意の $t \in \mathbb{R}$ に対して $\varphi_{X_n}(t) \to \varphi_X(t)$（かつ極限が $t=0$ で連続）)
+- **1. レヴィの連続性定理**
+  - Theorem 7.4-1 (レヴィの連続性定理：$X_n \xrightarrow{d} X$ $\Leftrightarrow$ 任意の $t \in \mathbb{R}$ に対して $\varphi_{X_n}(t) \to \varphi_X(t)$（かつ極限が $t=0$ で連続）)
   - Proof (概略：$\Rightarrow$ 方向は分布収束の定義と $e^{itx}$ の有界連続性から；$\Leftarrow$ 方向は特性関数の一様収束から分布の弱収束を取り出す（タイトネス議論が必要）)
   - Remark (中心極限定理への応用：特性関数のテイラー展開と連続性定理を組み合わせることで中心極限定理が証明できる（Chapter 9 §9.2 で詳しく扱う）；フーリエ解析（3-4）の「フーリエ変換が収束を判定する道具」という役割の確率論版)
 
@@ -392,13 +392,13 @@
 ## Chapter 8: 大数の法則
 **テーマ:** 頻度と確率をつなぐ根本的な定理
 
-### §8.1 ボレル・カンテリの補題
+### §8.1 ボレル＝カンテリの補題
 **内容:** 確率列の上極限事象の確率ゼロ・1 を決定する補題
 
 - **1. 第 1・第 2 補題**
-  - Lemma 8.1-1 (ボレル・カンテリの補題（第 1）：$\sum_{n=1}^\infty P(A_n) < \infty$ ならば $P(\limsup_n A_n) = 0$；「$A_n$ の確率の和が収束すれば $A_n$ は有限個しか起きない（a.s.）」)
+  - Lemma 8.1-1 (ボレル＝カンテリの補題（第 1）：$\sum_{n=1}^\infty P(A_n) < \infty$ ならば $P(\limsup_n A_n) = 0$；「$A_n$ の確率の和が収束すれば $A_n$ は有限個しか起きない（a.s.）」)
   - Proof (測度の連続性：$P(\limsup_n A_n) = P(\bigcap_n \bigcup_{k \geq n} A_k) \leq P(\bigcup_{k \geq n}A_k) \leq \sum_{k=n}^\infty P(A_k) \to 0$)
-  - Lemma 8.1-2 (ボレル・カンテリの補題（第 2）：$\{A_n\}$ が独立で $\sum_{n=1}^\infty P(A_n) = \infty$ ならば $P(\limsup_n A_n) = 1$；「確率の和が発散して独立ならば $A_n$ は無限回起きる（a.s.）」)
+  - Lemma 8.1-2 (ボレル＝カンテリの補題（第 2）：$\{A_n\}$ が独立で $\sum_{n=1}^\infty P(A_n) = \infty$ ならば $P(\limsup_n A_n) = 1$；「確率の和が発散して独立ならば $A_n$ は無限回起きる（a.s.）」)
   - Proof ($P(\bigcap_{k=n}^m A_k^c) = \prod_{k=n}^m (1-P(A_k)) \leq \exp(-\sum_{k=n}^m P(A_k)) \to 0$（$m \to \infty$）；補事象での評価から $P(\limsup A_n) = 1$)
   - Example 8.1-1 (コイン投げへの応用：公正コインを無限回投げるとき「表が無限回出る」の確率；$\sum P(A_n) = \infty$（各回 $1/2$）かつ独立なので第 2 補題より確率 1；「最終的に必ず表が出る」ことの厳密な証明)
 
@@ -416,7 +416,7 @@
 
 - **1. 強大数の法則**
   - Theorem 8.3-1 (コルモゴロフの強大数の法則：$\{X_n\}$ が i.i.d. で $E[|X_1|] < \infty$ ならば $\bar{X}_n \xrightarrow{\text{a.s.}} \mu = E[X_1]$)
-  - Proof (4 次モーメント法による証明（$E[X_1^4] < \infty$ の場合）：$S_n = X_1 + \cdots + X_n$ とおくと $E[(S_n - n\mu)^4]$ を展開すると $O(n^2)$ 項のみ残る；$\sum_n P(|S_n - n\mu| > n\varepsilon) \leq \sum_n C/n^2 < \infty$；ボレル・カンテリの補題の第 1 補題から a.s. 収束が従う)
+  - Proof (4 次モーメント法による証明（$E[X_1^4] < \infty$ の場合）：$S_n = X_1 + \cdots + X_n$ とおくと $E[(S_n - n\mu)^4]$ を展開すると $O(n^2)$ 項のみ残る；$\sum_n P(|S_n - n\mu| > n\varepsilon) \leq \sum_n C/n^2 < \infty$；ボレル＝カンテリの補題の第 1 補題から a.s. 収束が従う)
   - Remark (コルモゴロフの大数の法則の一般版：有限 4 次モーメントの仮定は $E[|X_1|] < \infty$ まで弱められる；完全な証明はトランケーション（打ち切り）の議論が必要で教科書の中級的トピック)
 
 ### §8.4 応用：モンテカルロ法と数値積分
@@ -441,10 +441,10 @@
   - Remark (CLT の驚き：$X_i$ の分布の形によらず（一様・指数・ベルヌーイなど）平均の分布が必ず正規分布に収束する；このことが自然現象・測定誤差などに正規分布が現れる理由を説明する)
 
 ### §9.2 特性関数を用いた証明
-**内容:** テイラー展開とレビーの定理を用いた証明
+**内容:** テイラー展開とレヴィの定理を用いた証明
 
 - **1. 証明の手順**
-  - Theorem 9.2-1 (CLT の証明：$Z_n$ の特性関数 $\varphi_{Z_n}(t) \to e^{-t^2/2}$ を示し、レビーの連続性定理（Theorem 7.4-1）から $Z_n \xrightarrow{d} \mathcal{N}(0,1)$ を導く)
+  - Theorem 9.2-1 (CLT の証明：$Z_n$ の特性関数 $\varphi_{Z_n}(t) \to e^{-t^2/2}$ を示し、レヴィの連続性定理（Theorem 7.4-1）から $Z_n \xrightarrow{d} \mathcal{N}(0,1)$ を導く)
   - Proof (証明の計算：$Y_i = (X_i - \mu)/\sigma$ とおくと $E[Y_i] = 0$、$E[Y_i^2] = 1$；$\varphi_{Z_n}(t) = [\varphi_Y(t/\sqrt{n})]^n$；$E[Y_i^2] < \infty$ より $\varphi_Y(t) = 1 - t^2/2 + o(t^2)$（$t \to 0$）；$[1 - t^2/(2n) + o(1/n)]^n \to e^{-t^2/2}$（$n \to \infty$）)
   - Example 9.2-1 (指数分布での確認：$X_i \sim \mathrm{Exp}(1)$（$\mu = \sigma = 1$）；$\varphi_{X_i}(t) = 1/(1-it)$ の $t/\sqrt{n}$ での展開 $\approx 1 - it/\sqrt{n} - t^2/(2n) + \cdots$；$n$ 乗の極限が $e^{-t^2/2}$ になることを計算で確認)
 
@@ -459,11 +459,11 @@
   - Proposition 9.3-1 (多次元中心極限定理：i.i.d. の確率ベクトル $\boldsymbol{X}_i \in \mathbb{R}^d$（$E[\boldsymbol{X}_i] = \boldsymbol{\mu}$、共分散行列 $\Sigma$）に対して $\sqrt{n}(\bar{\boldsymbol{X}}_n - \boldsymbol{\mu}) \xrightarrow{d} \mathcal{N}(\boldsymbol{0}, \Sigma)$（多次元正規分布）)
   - Proof (各方向 $\boldsymbol{v}^T\boldsymbol{X}_i$（スカラー）に 1 次元 CLT を適用し、クラメールの定理（各方向の収束が多次元収束を含意）を利用する)
 
-### §9.4 収束の速さとベリー・エセーンの定理
+### §9.4 収束の速さとベリー＝エセーンの定理
 **内容:** CLT の収束精度の評価
 
-- **1. ベリー・エセーンの定理**
-  - Theorem 9.4-1 (ベリー・エセーンの定理：i.i.d.、$E[|X_1|^3] < \infty$ のとき $\sup_x |P(Z_n \leq x) - \Phi(x)| \leq \frac{C E[|X_1 - \mu|^3]}{\sigma^3 \sqrt{n}}$；$\Phi$ は標準正規の CDF、$C$ は普遍定数（$C \leq 0.4748$）)
+- **1. ベリー＝エセーンの定理**
+  - Theorem 9.4-1 (ベリー＝エセーンの定理：i.i.d.、$E[|X_1|^3] < \infty$ のとき $\sup_x |P(Z_n \leq x) - \Phi(x)| \leq \frac{C E[|X_1 - \mu|^3]}{\sigma^3 \sqrt{n}}$；$\Phi$ は標準正規の CDF、$C$ は普遍定数（$C \leq 0.4748$）)
   - Proof (特性関数の 3 次テイラー展開と差の評価；フーリエ変換の逆変換を通じて CDF の差を特性関数の差で上から評価する（証明のスケッチ）)
   - Example 9.4-1 (収束速度の確認：ベルヌーイ分布 $B(1, 1/2)$（$\mu=1/2$、$\sigma^2=1/4$、$E[|X-\mu|^3]=1/8$）の場合；$\sup_x|P(Z_n \leq x) - \Phi(x)| \leq C/\sqrt{n}$；$n = 100$ のとき上界は約 $0.05$)
-  - Remark (精度と応用：ベリー・エセーンの定理は CLT の収束速度が $O(1/\sqrt{n})$ であることを保証する；$n$ が大きいほど正規近似が良くなる定量的な保証として、数理統計学（4-15）での信頼区間や検定の正当化に使われる)
+  - Remark (精度と応用：ベリー＝エセーンの定理は CLT の収束速度が $O(1/\sqrt{n})$ であることを保証する；$n$ が大きいほど正規近似が良くなる定量的な保証として、数理統計学（4-15）での信頼区間や検定の正当化に使われる)

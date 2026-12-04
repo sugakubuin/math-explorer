@@ -16,9 +16,9 @@ export default function Exercises2_1_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p>最小多項式の定義を述べ、ケーリー・ハミルトンの定理を述べよ。また、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}" /> について <InlineMath math="\Phi_A(A) = O" /> を確かめよ。</p>
+                    <p>最小多項式の定義を述べ、ケーリー＝ハミルトンの定理を述べよ。また、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}" /> について <InlineMath math="\Phi_A(A) = O" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="m(A) = O" /> をみたす多項式のうち、次数が最小で最高次係数が <InlineMath math="1" /> のものを最小多項式 <InlineMath math="\mu_A(t)" /> という（Definition 7.3-1）。ケーリー・ハミルトンの定理は、任意の正方行列 <InlineMath math="A" /> について <InlineMath math="\Phi_A(A) = O" /> が成り立つという主張である（Theorem 7.3-1）。</p>
+                        <p><InlineMath math="m(A) = O" /> をみたす多項式のうち、次数が最小で最高次係数が <InlineMath math="1" /> のものを最小多項式 <InlineMath math="\mu_A(t)" /> という（Definition 7.3-1）。ケーリー＝ハミルトンの定理は、任意の正方行列 <InlineMath math="A" /> について <InlineMath math="\Phi_A(A) = O" /> が成り立つという主張である（Theorem 7.3-1）。</p>
                         <p className="mt-2"><InlineMath math="\Phi_A(t) = t^2 - 5t - 2" /> である。<InlineMath math="A^2 = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix}" /> なので</p>
                         <BlockMath math="A^2 - 5A - 2I = \begin{pmatrix} 7 - 5 - 2 & 10 - 10 \\ 15 - 15 & 22 - 20 - 2 \end{pmatrix} = O" />
                         <p className="mt-2">である。</p>
@@ -42,7 +42,7 @@ export default function Exercises2_1_Chapter7() {
                     <ExerciseSolution>
                         <p><InlineMath math="\Phi_A(t) = (t - 3)(t - 1) + 1 = (t - 2)^2" /> なので、固有値は <InlineMath math="2" /> だけである。<InlineMath math="A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} \neq O" /> の階数は <InlineMath math="1" /> なので、幾何的重複度は <InlineMath math="1" /> であり、<InlineMath math="J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> である。</p>
                         <p className="mt-2"><InlineMath math="(A - 2I)\boldsymbol{p}_2 \neq \boldsymbol{0}" /> となる <InlineMath math="\boldsymbol{p}_2 = (1, 0)^T" /> をとり、<InlineMath math="\boldsymbol{p}_1 = (A - 2I)\boldsymbol{p}_2 = (1, -1)^T" /> とおく（Definition 7.4-1、Example 7.4-2）。<InlineMath math="P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}" /> とすると</p>
-                        <BlockMath math="A\boldsymbol{p}_1 = (2, -2)^T = 2\boldsymbol{p}_1, \qquad A\boldsymbol{p}_2 = (3, -1)^T = \boldsymbol{p}_1 + 2\boldsymbol{p}_2" />
+                        <BlockMath math="\begin{aligned} A\boldsymbol{p}_1 &= (2, -2)^T = 2\boldsymbol{p}_1, \\ A\boldsymbol{p}_2 &= (3, -1)^T = \boldsymbol{p}_1 + 2\boldsymbol{p}_2 \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="AP = PJ" />、すなわち <InlineMath math="P^{-1}AP = J" /> が成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -87,7 +87,7 @@ export default function Exercises2_1_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>2 次正方行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> について、直接計算によってケーリー・ハミルトンの定理 <InlineMath math="\Phi_A(A) = O" /> を示せ。</p>
+                    <p>2 次正方行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> について、直接計算によってケーリー＝ハミルトンの定理 <InlineMath math="\Phi_A(A) = O" /> を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\Phi_A(t) = \det(tI - A) = (t - a)(t - d) - bc = t^2 - (a + d)t + (ad - bc)" /> である。</p>
                         <BlockMath math="A^2 = \begin{pmatrix} a^2 + bc & ab + bd \\ ca + dc & bc + d^2 \end{pmatrix}, \qquad (a + d)A = \begin{pmatrix} a^2 + ad & ab + bd \\ ac + dc & ad + d^2 \end{pmatrix}" />

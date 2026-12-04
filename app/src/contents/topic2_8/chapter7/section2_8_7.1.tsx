@@ -145,10 +145,10 @@ export default function SymmetricGroups() {
 
             <ContentBox type="example" title={<span>Example 7.1-3 (<InlineMath math="S_3" /> での符号の計算)</span>}>
                 <p>(1) <InlineMath math="\sigma = (1\,2)" /> では <InlineMath math="\sigma(1) = 2" />、<InlineMath math="\sigma(2) = 1" />、<InlineMath math="\sigma(3) = 3" /> なので、組 <InlineMath math="(i, j) = (1, 2), (1, 3), (2, 3)" /> について</p>
-                <BlockMath math="\mathrm{sgn}((1\,2)) = \frac{1 - 2}{1} \cdot \frac{3 - 2}{2} \cdot \frac{3 - 1}{1} = (-1) \cdot \frac{1}{2} \cdot 2 = -1" />
+                <BlockMath math="\begin{aligned} \mathrm{sgn}((1\,2)) &= \frac{1 - 2}{1} \cdot \frac{3 - 2}{2} \cdot \frac{3 - 1}{1} \\ &= (-1) \cdot \frac{1}{2} \cdot 2 = -1 \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">(2) <InlineMath math="\sigma = (1\,2\,3)" /> では <InlineMath math="\sigma(1) = 2" />、<InlineMath math="\sigma(2) = 3" />、<InlineMath math="\sigma(3) = 1" /> なので</p>
-                <BlockMath math="\mathrm{sgn}((1\,2\,3)) = \frac{3 - 2}{1} \cdot \frac{1 - 2}{2} \cdot \frac{1 - 3}{1} = 1 \cdot \left(-\frac{1}{2}\right) \cdot (-2) = 1" />
+                <BlockMath math="\begin{aligned} \mathrm{sgn}((1\,2\,3)) &= \frac{3 - 2}{1} \cdot \frac{1 - 2}{2} \cdot \frac{1 - 3}{1} \\ &= 1 \cdot \left(-\frac{1}{2}\right) \cdot (-2) = 1 \end{aligned}" />
                 <p className="mt-2">である。</p>
 
             </ContentBox>
@@ -168,10 +168,10 @@ export default function SymmetricGroups() {
                 <p>因子 <InlineMath math="\frac{\sigma(j) - \sigma(i)}{j - i}" /> は <InlineMath math="i" /> と <InlineMath math="j" /> を入れ替えても変わらないので、積は 2 元集合 <InlineMath math="\{i, j\}" /> 全体にわたる積と考えてよい。</p>
                 <p className="mt-2">値が <InlineMath math="\pm 1" /> であること：<InlineMath math="\{i, j\}" /> が 2 元集合全体を動くとき、<InlineMath math="\sigma" /> が全単射なので <InlineMath math="\{\sigma(i), \sigma(j)\}" /> も 2 元集合全体をちょうど一度ずつ動く。よって分子の絶対値の積は分母の積に等しく、<InlineMath math="|\mathrm{sgn}(\sigma)| = 1" /> である。</p>
                 <p className="mt-2">準同型であること：<InlineMath math="\tau(i) \neq \tau(j)" /> なので</p>
-                <BlockMath math="\mathrm{sgn}(\sigma\tau) = \prod_{\{i, j\}} \frac{\sigma(\tau(j)) - \sigma(\tau(i))}{\tau(j) - \tau(i)} \cdot \prod_{\{i, j\}} \frac{\tau(j) - \tau(i)}{j - i}" />
+                <BlockMath math="\begin{aligned} \mathrm{sgn}(\sigma\tau) &= \prod_{\{i, j\}} \frac{\sigma(\tau(j)) - \sigma(\tau(i))}{\tau(j) - \tau(i)} \\ &\qquad \cdot \prod_{\{i, j\}} \frac{\tau(j) - \tau(i)}{j - i} \end{aligned}" />
                 <p className="mt-2">と書ける。右の積は <InlineMath math="\mathrm{sgn}(\tau)" /> である。左の積では <InlineMath math="\{k, l\} = \{\tau(i), \tau(j)\}" /> が 2 元集合全体を一度ずつ動くので、左の積は <InlineMath math="\mathrm{sgn}(\sigma)" /> に等しい。</p>
                 <p className="mt-2">互換の符号：<InlineMath math="(1\,2)" /> では、組 <InlineMath math="(1, 2)" /> の因子が <InlineMath math="-1" /> である。<InlineMath math="j \geq 3" /> について組 <InlineMath math="(1, j)" />、<InlineMath math="(2, j)" /> の因子は <InlineMath math="\frac{j - 2}{j - 1}" />、<InlineMath math="\frac{j - 1}{j - 2}" /> で積は <InlineMath math="1" />、<InlineMath math="3 \leq i < j" /> の組の因子は <InlineMath math="1" /> である。よって <InlineMath math="\mathrm{sgn}((1\,2)) = -1" /> である。一般の互換 <InlineMath math="(a\ b)" /> については、<InlineMath math="\pi(1) = a" />、<InlineMath math="\pi(2) = b" /> となる <InlineMath math="\pi \in S_n" /> をとると、<InlineMath math="\pi(1\,2)\pi^{-1}" /> は <InlineMath math="a \mapsto b" />、<InlineMath math="b \mapsto a" /> で他の文字を固定するので <InlineMath math="(a\ b)" /> に等しい。<InlineMath math="\{\pm 1\}" /> は可換なので</p>
-                <BlockMath math="\mathrm{sgn}((a\ b)) = \mathrm{sgn}(\pi)\,\mathrm{sgn}((1\,2))\,\mathrm{sgn}(\pi)^{-1} = -1" />
+                <BlockMath math="\begin{aligned} \mathrm{sgn}((a\ b)) &= \mathrm{sgn}(\pi)\,\mathrm{sgn}((1\,2))\,\mathrm{sgn}(\pi)^{-1} \\ &= -1 \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -227,7 +227,7 @@ export default function SymmetricGroups() {
 
             <ContentBox type="example" title={<span>Example 7.1-5 (<InlineMath math="S_3" /> の共役類)</span>}>
                 <p><InlineMath math="S_3" /> の共役類は次の 3 個である。</p>
-                <BlockMath math="\{e\}, \qquad \{(1\,2), (1\,3), (2\,3)\}, \qquad \{(1\,2\,3), (1\,3\,2)\}" />
+                <BlockMath math="\begin{aligned} &\{e\}, \quad \{(1\,2), (1\,3), (2\,3)\}, \\ &\{(1\,2\,3), (1\,3\,2)\} \end{aligned}" />
                 <p className="mt-2">たとえば <InlineMath math="(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3)" />、<InlineMath math="(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)" /> である。共役な元は位数が等しいので、互換と 3-巡回置換が同じ共役類に入ることはない。巡回型はそれぞれ <InlineMath math="(1, 1, 1)" />、<InlineMath math="(2, 1)" />、<InlineMath math="(3)" /> である。</p>
 
             </ContentBox>

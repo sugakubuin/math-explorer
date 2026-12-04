@@ -208,7 +208,7 @@ export default function ConvergenceTests() {
 
             <ContentBox type="example" title="Example 10.3-4 (ディリクレ積分の条件収束)">
                 <p><InlineMath math="\int_0^{\infty}\frac{\sin x}{x}\,dx" /> について、<InlineMath math="[0, 1]" /> では <InlineMath math="\dfrac{\sin x}{x}" /> は連続関数（<InlineMath math="x = 0" /> で <InlineMath math="1" />）である。<InlineMath math="[1, \infty)" /> では、<InlineMath math="f(x) = \sin x" /> の <InlineMath math="\int_1^x\sin t\,dt = \cos 1 - \cos x" /> が有界であり、<InlineMath math="g(x) = 1/x" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。一方、<InlineMath math="\int_0^{\infty}\frac{|\sin x|}{x}\,dx" /> は発散する。実際、</p>
-                <BlockMath math="\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx \ge \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx = \frac{2}{(k + 1)\pi}" />
+                <BlockMath math="\begin{aligned} \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx &\ge \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx \\ &= \frac{2}{(k + 1)\pi} \end{aligned}" />
                 <p className="mt-2">であり、調和級数 <InlineMath math="\sum\dfrac{1}{k + 1}" /> が発散するので、積分も発散する。したがって条件収束である。</p>
             </ContentBox>
 

@@ -6,233 +6,132 @@ export default function Exercises3_2_Chapter6() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>
-                        関数 <InlineMath math="f(z) = \frac{1}{z(z-1)}" /> を点 <InlineMath math="z=0" /> の周りで、穴あき近傍 <InlineMath math="0 < |z| < 1" /> でローラン展開せよ。
-                    </p>
+                    <p><InlineMath math="f(z) = \frac{1}{z(z - 1)}" /> の <InlineMath math="0" /> を中心とするローラン展開を、次の各円環で求めよ。（Theorem 6.1-1）</p>
+                    <p className="mt-2">(1) <InlineMath math="0 < |z| < 1" /></p>
+                    <p className="mt-2">(2) <InlineMath math="|z| > 1" /></p>
                     <ExerciseSolution>
-                        <p>
-                            部部分分数分解を行うと：
-                        </p>
-                        <BlockMath math="\frac{1}{z(z-1)} = \frac{1}{z-1} - \frac{1}{z}" />
-                        <p>
-                            <InlineMath math="|z| < 1" /> において、第1項は等比級数展開できる：
-                        </p>
-                        <BlockMath math="\frac{1}{z-1} = -\frac{1}{1-z} = -\sum_{n=0}^\infty z^n = -1 - z - z^2 - \dots" />
-                        <p>
-                            したがって、
-                        </p>
-                        <BlockMath math="f(z) = -\frac{1}{z} - 1 - z - z^2 - \dots = \sum_{n=-1}^\infty -z^n" />
-                        <p>
-                            主要部は <InlineMath math="-1/z" /> である。
-                        </p>
+                        <p>(1) <InlineMath math="|z| < 1" /> では等比級数 <InlineMath math="1/(1 - z) = \sum_{n=0}^{\infty} z^n" /> が収束するので</p>
+                        <BlockMath math="\begin{aligned} f(z) &= -\frac{1}{z} \cdot \frac{1}{1 - z} = -\sum_{n=0}^{\infty} z^{n-1} \\ &= -\frac{1}{z} - 1 - z - z^2 - \cdots \end{aligned}" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-4">(2) <InlineMath math="|z| > 1" /> では <InlineMath math="|1/z| < 1" /> なので</p>
+                        <BlockMath math="f(z) = \frac{1}{z^2} \cdot \frac{1}{1 - 1/z} = \sum_{n=0}^{\infty} \frac{1}{z^{n+2}} = \frac{1}{z^2} + \frac{1}{z^3} + \cdots" />
+                        <p className="mt-2">である。いずれも各円環で収束する両側級数なので、Theorem 6.1-1 の一意性より、これらがローラン展開である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p>
-                        次の関数の <InlineMath math="z=0" /> における孤立特異点の種類を答えよ。
-                    </p>
-                    <ol className="list-decimal list-inside space-y-2 mt-2">
-                        <li><InlineMath math="f(z) = \frac{\sin z}{z^2}" /></li>
-                        <li><InlineMath math="g(z) = \frac{e^z - 1}{z}" /></li>
-                        <li><InlineMath math="h(z) = \cos(1/z)" /></li>
-                    </ol>
+                    <p>次の関数について、<InlineMath math="z = 0" /> が除去可能特異点、極（位数も答えよ）、真性特異点のいずれであるかを判定せよ。（Definition 6.2-2）</p>
+                    <p className="mt-2">(1) <InlineMath math="\frac{\sin z}{z}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\frac{\cos z - 1}{z^4}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="z e^{1/z}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 6.2-2 に基づき、ローラン展開の主要部を調べる。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <InlineMath math="f(z) = \frac{1}{z^2}(z - z^3/6 + \dots) = \frac{1}{z} - \frac{z}{6} + \dots" />
-                                主要部が有限項（最大次数 1）なので、<strong>1位の極</strong>である。
-                            </li>
-                            <li>
-                                <InlineMath math="g(z) = \frac{1}{z}(1 + z + z^2/2 + \dots - 1) = 1 + z/2 + \dots" />
-                                主要部が 0 なので、<strong>除去可能特異点</strong>である。
-                            </li>
-                            <li>
-                                <InlineMath math="h(z) = 1 - \frac{1}{2z^2} + \frac{1}{24z^4} - \dots" />
-                                主要部が無限項なので、<strong>真性特異点</strong>である。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="\sin z" />、<InlineMath math="\cos z" />、<InlineMath math="e^w" /> のテイラー展開（Theorem 5.4-1）を用いる。</p>
+                        <p className="mt-4">(1) <InlineMath math="\frac{\sin z}{z} = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \cdots" /> であり、主要部は <InlineMath math="0" /> なので、除去可能特異点である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\cos z - 1 = -\frac{z^2}{2!} + \frac{z^4}{4!} - \cdots" /> なので</p>
+                        <BlockMath math="\frac{\cos z - 1}{z^4} = -\frac{1}{2z^2} + \frac{1}{24} - \cdots" />
+                        <p className="mt-2">である。<InlineMath math="c_{-2} = -1/2 \neq 0" /> で、<InlineMath math="n > 2" /> で <InlineMath math="c_{-n} = 0" /> なので、2位の極である。</p>
+                        <p className="mt-4">(3) <InlineMath math="e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\,z^n}" />（<InlineMath math="z \neq 0" />）なので</p>
+                        <BlockMath math="z e^{1/z} = z + 1 + \sum_{n=1}^{\infty} \frac{1}{(n + 1)!\,z^n}" />
+                        <p className="mt-2">である。負の冪の係数はすべて <InlineMath math="0" /> でないので、真性特異点である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p>
-                        関数 <InlineMath math="f(z) = z^3 + 1" /> は無限遠点 <InlineMath math="z=\infty" /> においてどのような性質を持つか判定せよ。
-                    </p>
+                    <p>次の整関数または有理関数について、<InlineMath math="\infty" /> が除去可能特異点、極（位数も答えよ）、真性特異点のいずれであるかを判定せよ。（Definition 6.3-2、Theorem 6.3-1）</p>
+                    <p className="mt-2">(1) <InlineMath math="z^3 + z" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\frac{2z^2 + 1}{z^2 - 1}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\sin z" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 6.3-1 に従い、<InlineMath math="w = 1/z" /> と置換して <InlineMath math="g(w) = f(1/w)" /> の <InlineMath math="w=0" /> での挙動を調べる。
-                        </p>
-                        <BlockMath math="g(w) = f(1/w) = \left( \frac{1}{w} \right)^3 + 1 = \frac{1}{w^3} + 1" />
-                        <p>
-                            <InlineMath math="w=0" /> は <InlineMath math="g(w)" /> の <strong>3位の極</strong> である。
-                            したがって、<InlineMath math="f(z)" /> は <InlineMath math="z=\infty" /> において 3位の極を持つ。
-                        </p>
+                        <p>(1) 3次多項式なので、Theorem 6.3-1 (2) より <InlineMath math="\infty" /> は3位の極である。実際 <InlineMath math="f(1/w) = (1 + w^2)/w^3" /> であり、<InlineMath math="w = 0" /> は3位の極である。</p>
+                        <p className="mt-4">(2) <InlineMath math="g(w) = f(1/w) = \frac{2/w^2 + 1}{1/w^2 - 1} = \frac{2 + w^2}{1 - w^2}" /> は <InlineMath math="w = 0" /> の近傍で正則であり、<InlineMath math="g(0) = 2" /> である。よって <InlineMath math="\infty" /> は除去可能特異点で、<InlineMath math="f(\infty) = 2" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="\sin z" /> は整関数である。Proposition 3.2-1 (5) より零点 <InlineMath math="k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）を無限個もつので、定数でも多項式でもない（<InlineMath math="0" /> でない多項式の根は有限個）。Theorem 6.3-1 (3) より <InlineMath math="\infty" /> は真性特異点である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>
-                        関数 <InlineMath math="f(z) = \frac{1}{(z-1)(z-2)}" /> を、円環領域 <InlineMath math="1 < |z| < 2" /> でローラン展開せよ。
-                    </p>
+                    <p><InlineMath math="f(z) = \frac{1}{(z - 1)(z - 2)}" /> の、円環 <InlineMath math="1 < |z| < 2" /> におけるローラン展開を求め、主要部を答えよ。（Theorem 6.1-1、Definition 6.1-2）</p>
                     <ExerciseSolution>
-                        <p>
-                            部部分分数分解により：
-                        </p>
-                        <BlockMath math="f(z) = \frac{1}{z-2} - \frac{1}{z-1}" />
-                        <ul className="list-disc list-inside space-y-4 mt-2">
-                            <li>
-                                <InlineMath math="|z| < 2" /> の範囲では、第1項を次のように展開する：
-                                <BlockMath math="\frac{1}{z-2} = -\frac{1}{2} \frac{1}{1 - z/2} = -\frac{1}{2} \sum_{n=0}^\infty \left( \frac{z}{2} \right)^n = -\sum_{n=0}^\infty \frac{z^n}{2^{n+1}}" />
-                            </li>
-                            <li>
-                                <InlineMath math="|z| > 1" /> の範囲では、第2項を次のように展開する：
-                                <BlockMath math="-\frac{1}{z-1} = -\frac{1}{z} \frac{1}{1 - 1/z} = -\frac{1}{z} \sum_{n=0}^\infty \left( \frac{1}{z} \right)^n = -\sum_{n=1}^\infty \frac{1}{z^n}" />
-                            </li>
-                        </ul>
-                        <p>
-                            したがって、求める展開は：
-                        </p>
-                        <BlockMath math="f(z) = -\sum_{n=0}^\infty \frac{z^n}{2^{n+1}} - \sum_{n=1}^\infty \frac{1}{z^n}" />
+                        <p>部分分数分解すると <InlineMath math="f(z) = \frac{1}{z - 2} - \frac{1}{z - 1}" /> である。<InlineMath math="|z| < 2" /> なので</p>
+                        <BlockMath math="\frac{1}{z - 2} = -\frac{1}{2} \cdot \frac{1}{1 - z/2} = -\sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}" />
+                        <p className="mt-2">であり、<InlineMath math="|z| > 1" /> なので</p>
+                        <BlockMath math="-\frac{1}{z - 1} = -\frac{1}{z} \cdot \frac{1}{1 - 1/z} = -\sum_{n=1}^{\infty} \frac{1}{z^n}" />
+                        <p className="mt-2">である。よって</p>
+                        <BlockMath math="f(z) = -\sum_{n=1}^{\infty} \frac{1}{z^n} - \sum_{n=0}^{\infty} \frac{z^n}{2^{n+1}}" />
+                        <p className="mt-2">であり、両方の級数は円環で収束するので、Theorem 6.1-1 の一意性よりこれがローラン展開である。主要部は <InlineMath math="-\sum_{n=1}^{\infty} z^{-n} = -1/(z - 1)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>
-                        リーマンの除去可能特異点定理 (Theorem 6.2-1) を用いて、関数 <InlineMath math="f(z)" /> が孤立特異点 <InlineMath math="z_0" /> において <InlineMath math="\lim_{z\to z_0} (z-z_0)f(z) = 0" /> を満たすならば、<InlineMath math="z_0" /> は除去可能特異点であることを示せ。
-                    </p>
+                    <p><InlineMath math="f(z) = \frac{z}{1 - \cos z}" /> の極をすべて求め、それぞれの位数を答えよ。（Theorem 6.2-2）</p>
                     <ExerciseSolution>
-                        <p>
-                            補助関数 <InlineMath math="h(z) = (z-z_0)f(z)" /> を考える。
-                            仮定より <InlineMath math="\lim_{z\to z_0} h(z) = 0" /> であるため、<InlineMath math="z_0" /> の近傍で <InlineMath math="h(z)" /> は有界である。
-                            リーマンの除去可能特異点定理により、<InlineMath math="z_0" /> は <InlineMath math="h(z)" /> の除去可能特異点であり、<InlineMath math="h(z_0)=0" /> と補正すれば正則になる。
-                        </p>
-                        <p className="mt-2">
-                            正則関数 <InlineMath math="h(z)" /> のテイラー展開は <InlineMath math="h(z) = a_1(z-z_0) + a_2(z-z_0)^2 + \dots" /> となるはずである。
-                            したがって <InlineMath math="f(z) = h(z)/(z-z_0) = a_1 + a_2(z-z_0) + \dots" /> となり、<InlineMath math="f(z)" /> 自体も除去可能特異点を持つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="h(z) = 1 - \cos z" /> とする。Definition 3.2-1 より、<InlineMath math="\cos z = 1" /> は <InlineMath math="e^{iz} + e^{-iz} = 2" />、すなわち <InlineMath math="e^{2iz} - 2e^{iz} + 1 = (e^{iz} - 1)^2 = 0" /> と同値であり、Theorem 3.1-2 より <InlineMath math="e^{iz} = 1" /> は <InlineMath math="z = 2k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）と同値である。よって <InlineMath math="h" /> の零点は <InlineMath math="2k\pi" /> である。<InlineMath math="h'(z) = \sin z" />、<InlineMath math="h''(z) = \cos z" /> なので、<InlineMath math="h'(2k\pi) = 0" />、<InlineMath math="h''(2k\pi) = 1 \neq 0" /> であり、<InlineMath math="2k\pi" /> は <InlineMath math="h" /> の2位の零点である。Proposition 5.4-1 (1) より <InlineMath math="h(z) = (z - 2k\pi)^2 h_k(z)" />、<InlineMath math="h_k(2k\pi) \neq 0" /> と書ける。</p>
+                        <p className="mt-2"><InlineMath math="k \neq 0" /> のとき、<InlineMath math="z/h_k(z)" /> は <InlineMath math="2k\pi" /> の近傍で正則で <InlineMath math="0" /> でないので、<InlineMath math="f(z) = \frac{z/h_k(z)}{(z - 2k\pi)^2}" /> と Theorem 6.2-2 (2) より、<InlineMath math="2k\pi" /> は2位の極である。</p>
+                        <p className="mt-2"><InlineMath math="k = 0" /> のとき、<InlineMath math="f(z) = \frac{z}{z^2 h_0(z)} = \frac{1/h_0(z)}{z}" /> であり、<InlineMath math="1/h_0" /> は <InlineMath math="0" /> の近傍で正則で <InlineMath math="1/h_0(0) = 2 \neq 0" /> なので、<InlineMath math="0" /> は単純極である。<InlineMath math="f" /> は他の点で正則なので、極はこれらに限る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>
-                        複素平面上での <InlineMath math="m" /> 次多項式 <InlineMath math="P(z) = a_m z^m + \dots + a_0 \ (a_m \neq 0)" /> は、無限遠点において <InlineMath math="m" /> 位の極を持つことを示せ。
-                    </p>
+                    <p>(1) <InlineMath math="\sin(1/z)" /> の零点をすべて求めよ。また <InlineMath math="z = 0" /> は <InlineMath math="\sin(1/z)" /> の孤立特異点であることを示し、その種類を判定せよ。</p>
+                    <p className="mt-2">(2) <InlineMath math="z = 0" /> は <InlineMath math="1/\sin(1/z)" /> の孤立特異点でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="w = 1/z" /> と置換すると、
-                        </p>
-                        <BlockMath math="P(1/w) = a_m (1/w)^m + a_{m-1} (1/w)^{m-1} + \dots + a_0 = \frac{a_m + a_{m-1}w + \dots + a_0 w^m}{w^m}" />
-                        <p>
-                            この関数の <InlineMath math="w=0" /> におけるローラン展開の主要部は <InlineMath math="\frac{a_m}{w^m} + \dots + \frac{a_1}{w}" /> である。
-                            最大次数が <InlineMath math="m" />（<InlineMath math="a_m \neq 0" />）であるため、<InlineMath math="w=0" /> は <InlineMath math="m" /> 位の極である。
-                            Definition 6.3-1 より、<InlineMath math="P(z)" /> は <InlineMath math="\infty" /> において <InlineMath math="m" /> 位の極を持つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) Proposition 3.2-1 (5) より、<InlineMath math="\sin(1/z) = 0" /> は <InlineMath math="1/z = k\pi" />（<InlineMath math="k \in \mathbb{Z}" />、<InlineMath math="k \neq 0" />）と同値なので、零点は <InlineMath math="z = 1/(k\pi)" />（<InlineMath math="k \neq 0" />）である。<InlineMath math="\sin(1/z)" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で正則なので、<InlineMath math="0" /> は孤立特異点である（Definition 6.2-1）。<InlineMath math="\sin w = \sum_{n=0}^{\infty} (-1)^n w^{2n+1}/(2n + 1)!" /> より</p>
+                        <BlockMath math="\sin\frac{1}{z} = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n + 1)!\,z^{2n+1}}" />
+                        <p className="mt-2">であり、これは <InlineMath math="0 < |z| < \infty" /> で収束する両側級数なのでローラン展開である。負の冪の係数が無限個 <InlineMath math="0" /> でないので、<InlineMath math="0" /> は真性特異点である。</p>
+                        <p className="mt-4">(2) <InlineMath math="1/\sin(1/z)" /> は点 <InlineMath math="1/(k\pi)" /> で定義されない。任意の <InlineMath math="r > 0" /> に対し、<InlineMath math="|k|" /> を十分大きくとれば <InlineMath math="0 < 1/(|k|\pi) < r" /> となるので、穴あき円板 <InlineMath math="0 < |z| < r" /> はこれらの点を含み、<InlineMath math="1/\sin(1/z)" /> はその上で正則でない。よって <InlineMath math="0" /> は孤立特異点でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>
-                        <InlineMath math="z_0" /> が関数 <InlineMath math="f(z)" /> の <InlineMath math="m" /> 位の極であり、関数 <InlineMath math="g(z)" /> の <InlineMath math="k" /> 位の極であるとき、
-                        積 <InlineMath math="f(z)g(z)" /> は <InlineMath math="z_0" /> においてどのような特異点を持つか。
-                    </p>
+                    <p>立体射影（Definition 6.3-1）により <InlineMath math="z \in \mathbb{C}" /> に対応する球面上の点を <InlineMath math="P = (x_1, x_2, x_3)" /> とする。</p>
+                    <BlockMath math="x_1 + ix_2 = \frac{2z}{|z|^2 + 1}, \qquad x_3 = \frac{|z|^2 - 1}{|z|^2 + 1}" />
+                    <p className="mt-2">を示し、<InlineMath math="z = 1 + i" /> に対応する点を求めよ。また、単位円周 <InlineMath math="|z| = 1" /> と原点に対応する球面上の集合を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            極の定義（Definition 6.2-2）により、
-                            <InlineMath math="f(z) = (z-z_0)^{-m} \phi(z)" />、<InlineMath math="g(z) = (z-z_0)^{-k} \psi(z)" /> と表せる（ここで <InlineMath math="\phi, \psi" /> は <InlineMath math="z_0" /> で 0 でない正則関数）。
-                        </p>
-                        <p>
-                            積を計算すると、
-                            <BlockMath math="f(z)g(z) = (z-z_0)^{-(m+k)} \phi(z)\psi(z)" />
-                            である。
-                            <InlineMath math="\phi(z_0)\psi(z_0) \neq 0" /> であるから、積の主要部の最大次数は <InlineMath math="m+k" /> である。
-                            したがって、<InlineMath math="z_0" /> は <strong><InlineMath math="m+k" /> 位の極</strong> である。
-                        </p>
+                        <p><InlineMath math="z = (x_1 + ix_2)/(1 - x_3)" /> と <InlineMath math="x_1^2 + x_2^2 = 1 - x_3^2" /> より</p>
+                        <BlockMath math="|z|^2 = \frac{1 - x_3^2}{(1 - x_3)^2} = \frac{1 + x_3}{1 - x_3}" />
+                        <p className="mt-2">である（<InlineMath math="x_3 \neq 1" />）。これを <InlineMath math="x_3" /> について解くと <InlineMath math="x_3 = (|z|^2 - 1)/(|z|^2 + 1)" /> であり、<InlineMath math="1 - x_3 = 2/(|z|^2 + 1)" /> なので、<InlineMath math="x_1 + ix_2 = z(1 - x_3) = 2z/(|z|^2 + 1)" /> である。</p>
+                        <p className="mt-2"><InlineMath math="z = 1 + i" /> では <InlineMath math="|z|^2 = 2" /> なので、<InlineMath math="x_1 + ix_2 = (2 + 2i)/3" />、<InlineMath math="x_3 = 1/3" /> であり、<InlineMath math="P = (2/3, 2/3, 1/3)" /> である。<InlineMath math="(2/3)^2 + (2/3)^2 + (1/3)^2 = 1" /> であり、確かに球面上にある。</p>
+                        <p className="mt-2"><InlineMath math="|z| = 1" /> なら <InlineMath math="x_3 = 0" /> なので、単位円周は赤道 <InlineMath math="\{x_3 = 0\}" /> に対応する。<InlineMath math="z = 0" /> なら <InlineMath math="x_1 + ix_2 = 0" />、<InlineMath math="x_3 = -1" /> なので、原点は南極 <InlineMath math="(0, 0, -1)" /> に対応する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p>
-                        関数 <InlineMath math="f(z)" /> が真性特異点 <InlineMath math="z_0" /> を持つとき、任意の複素数 <InlineMath math="\alpha" /> と任意の <InlineMath math="\epsilon > 0" /> に対して、
-                        <InlineMath math="|f(z) - \alpha| < \epsilon" /> となるような点が近傍内に無限に存在すること（カゾラティ・ワイエルシュトラスの定理）を、リーマンの定理を用いた背理法で示せ。
-                    </p>
+                    <p><InlineMath math="c" /> を <InlineMath math="f" /> の孤立特異点とし、ある <InlineMath math="M > 0" />、<InlineMath math="r > 0" /> について <InlineMath math="0 < |z - c| < r" /> で <InlineMath math="|f(z)| \le M|z - c|^{-1/2}" /> が成り立つとする。このとき <InlineMath math="c" /> は <InlineMath math="f" /> の除去可能特異点であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ある近傍 <InlineMath math="0 < |z - z_0| < \delta" /> 内に、そのような条件を満たす点が有限個（または存在しない）と仮定する。
-                            すると、さらに小さな近傍内では常に <InlineMath math="|f(z) - \alpha| \ge \epsilon" /> となる。
-                        </p>
-                        <p>
-                            このとき補助関数 <InlineMath math="g(z) = \frac{1}{f(z) - \alpha}" /> はこの近傍で正則かつ有界（<InlineMath math="|g(z)| \le 1/\epsilon" />）である。
-                            Theorem 6.2-1 (リーマンの定理) により、<InlineMath math="z_0" /> は <InlineMath math="g(z)" /> の除去可能特異点となり、
-                            <InlineMath math="z \to z_0" /> で <InlineMath math="g(z)" /> はある極限値 <InlineMath math="C" /> を持つ。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><InlineMath math="C \neq 0" /> のとき、<InlineMath math="f(z) = \alpha + 1/g(z) \to \alpha + 1/C" /> となり、除去可能特異点。</li>
-                            <li><InlineMath math="C = 0" /> のとき、<InlineMath math="f(z)" /> は無限大へ発散し、極。</li>
-                        </ul>
-                        <p className="mt-2">
-                            これらはいずれも <InlineMath math="z_0" /> が真性特異点であるという仮定に矛盾する。
-                        </p>
+                        <p><InlineMath math="g(z) = (z - c)f(z)" /> とおくと、<InlineMath math="g" /> は <InlineMath math="0 < |z - c| < r" /> で正則で、<InlineMath math="|g(z)| \le M|z - c|^{1/2} \le Mr^{1/2}" /> を満たす。リーマンの除去可能特異点定理（Theorem 6.2-1）より、<InlineMath math="c" /> は <InlineMath math="g" /> の除去可能特異点であり、<InlineMath math="g(c) = \lim_{z \to c} g(z)" /> と定めれば <InlineMath math="g" /> は <InlineMath math="D(c, r)" /> 上で正則である。<InlineMath math="|g(z)| \le M|z - c|^{1/2} \to 0" /> なので <InlineMath math="g(c) = 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="g" /> が <InlineMath math="D(c, r)" /> 上で恒等的に <InlineMath math="0" /> なら、<InlineMath math="f" /> は穴あき円板上で <InlineMath math="0" /> であり、<InlineMath math="c" /> は除去可能特異点である。そうでなければ、一致の定理（Theorem 5.4-2）より <InlineMath math="g" /> は <InlineMath math="c" /> のどんな近傍でも恒等的に <InlineMath math="0" /> ではなく、Proposition 5.4-1 より <InlineMath math="g(z) = (z - c)^m h(z)" />（<InlineMath math="m \ge 1" />、<InlineMath math="h" /> は <InlineMath math="D(c, r)" /> 上で正則）と書ける。このとき <InlineMath math="0 < |z - c| < r" /> で <InlineMath math="f(z) = (z - c)^{m-1}h(z)" /> であり、右辺は <InlineMath math="D(c, r)" /> 上で正則なので、<InlineMath math="f" /> は <InlineMath math="c" /> の穴あき円板の上で有界である（たとえば <InlineMath math="\overline{D}(c, r/2)" /> 上で連続な関数の最大値で抑えられる）。Theorem 6.2-1 より <InlineMath math="c" /> は <InlineMath math="f" /> の除去可能特異点である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>
-                        円環領域 <InlineMath math="r < |z| < R" /> で正則な関数 <InlineMath math="f(z)" /> のローラン係数 <InlineMath math="c_{-1}" /> は、領域内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\oint_\gamma f(z) dz = 2\pi i c_{-1}" /> を満たすことを、ローラン展開定理 (Theorem 6.1-1) の項別積分を用いて示せ。
-                    </p>
+                    <p>整関数 <InlineMath math="f" /> が <InlineMath math="\lim_{z \to \infty}|f(z)| = \infty" /> を満たす（すなわち、任意の <InlineMath math="K > 0" /> に対しある <InlineMath math="R > 0" /> があって <InlineMath math="|z| > R" /> なら <InlineMath math="|f(z)| > K" /> となる）ならば、<InlineMath math="f" /> は多項式であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ローラン展開 <InlineMath math="f(z) = \sum_{n=-\infty}^\infty c_n z^n" /> を項別積分する。
-                            円環内の閉路積分において：
-                        </p>
-                        <BlockMath math="\oint_\gamma f(z) dz = \sum_{n=-\infty}^\infty c_n \oint_\gamma z^n dz" />
-                        <p>
-                            §4.1 の結果（または原始関数の存在）により、
-                            <InlineMath math="n \neq -1" /> のときは <InlineMath math="\oint_\gamma z^n dz = 0" /> である。
-                            一方、<InlineMath math="n = -1" /> のときは Example 4.3-3 により <InlineMath math="\oint_\gamma z^{-1} dz = 2\pi i" /> となる。
-                        </p>
-                        <p>
-                            したがって、
-                            <BlockMath math="\oint_\gamma f(z) dz = c_{-1} (2\pi i)" />
-                            が得られる。
-                        </p>
-                        <p className="mt-2 text-sm italic">
-                            ※ この係数 <InlineMath math="c_{-1}" /> は後に「留数」と呼ばれる重要な概念となる。
-                        </p>
+                        <p><InlineMath math="g(w) = f(1/w)" /> は <InlineMath math="0 < |w| < \infty" /> で正則であり、<InlineMath math="0" /> は <InlineMath math="g" /> の孤立特異点である（Definition 6.3-2）。仮定より、<InlineMath math="w \to 0" /> のとき <InlineMath math="|1/w| \to \infty" /> なので <InlineMath math="|g(w)| \to \infty" /> である。Theorem 6.2-2 の後半より、<InlineMath math="0" /> は <InlineMath math="g" /> のある位数 <InlineMath math="m" /> の極である。よって Definition 6.3-2 より <InlineMath math="\infty" /> は <InlineMath math="f" /> の <InlineMath math="m" /> 位の極であり、Theorem 6.3-1 (2) より <InlineMath math="f" /> は <InlineMath math="m" /> 次多項式である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>
-                        「無限遠点 <InlineMath math="z = \infty" /> で正則な多項式は、必ず定数関数である」ことを示せ。
-                    </p>
+                    <p><InlineMath math="f" /> を円環 <InlineMath math="A = A(0; r, R)" /> 上の正則関数とし、すべての <InlineMath math="z \in A" /> について <InlineMath math="f(-z) = f(z)" /> が成り立つとする。<InlineMath math="f" /> の <InlineMath math="0" /> を中心とするローラン展開 <InlineMath math="f(z) = \sum_{n=-\infty}^{\infty} c_n z^n" /> において、奇数 <InlineMath math="n" /> に対する係数 <InlineMath math="c_n" /> はすべて <InlineMath math="0" /> であることを示せ。とくに、<InlineMath math="r = 0" /> のとき <InlineMath math="\mathrm{Res}(f; 0) = 0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            多項式 <InlineMath math="P(z) = a_m z^m + \dots + a_0" /> について、無線遠点での挙動を調べるために <InlineMath math="g(w) = P(1/w)" /> を考える。
-                        </p>
-                        <p>
-                            <InlineMath math="z = \infty" /> で正則であるという定義は、<InlineMath math="g(w)" /> が <InlineMath math="w=0" /> で除去可能特異点（主要部が 0）であることを意味する。
-                            Example 6.3-1 (多項式のケース) で示した通り、<InlineMath math="g(w)" /> の主要部は <InlineMath math="\frac{a_m}{w^m} + \dots + \frac{a_1}{w}" /> である。
-                        </p>
-                        <p>
-                            これが 0 であるためには、正の次数に関する係数 <InlineMath math="a_m, a_{m-1}, \dots, a_1" /> がすべて 0 でなければならない。
-                            よって <InlineMath math="P(z) = a_0" />（定数）となる。
-                        </p>
+                        <p><InlineMath math="z \in A" /> なら <InlineMath math="|-z| = |z|" /> なので <InlineMath math="-z \in A" /> であり、ローラン展開より</p>
+                        <BlockMath math="f(-z) = \sum_{n=-\infty}^{\infty} c_n(-z)^n = \sum_{n=-\infty}^{\infty} (-1)^n c_n z^n" />
+                        <p className="mt-2">が成り立つ。右辺の2つの部分級数は、<InlineMath math="\sum c_n w^n" /> の部分級数に <InlineMath math="w = -z \in A" /> を代入したものなので、<InlineMath math="A" /> の各点で収束する。よって <InlineMath math="f(z) = f(-z)" /> は、<InlineMath math="A" /> 上で係数 <InlineMath math="(-1)^n c_n" /> の両側級数で表される。Theorem 6.1-1 の一意性より、すべての <InlineMath math="n" /> で <InlineMath math="(-1)^n c_n = c_n" /> である。<InlineMath math="n" /> が奇数なら <InlineMath math="-c_n = c_n" />、すなわち <InlineMath math="c_n = 0" /> である。</p>
+                        <p className="mt-2"><InlineMath math="r = 0" /> のとき、<InlineMath math="0" /> は <InlineMath math="f" /> の孤立特異点であり、Definition 7.1-1 より <InlineMath math="\mathrm{Res}(f; 0) = c_{-1}" /> である。<InlineMath math="-1" /> は奇数なので、<InlineMath math="\mathrm{Res}(f; 0) = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

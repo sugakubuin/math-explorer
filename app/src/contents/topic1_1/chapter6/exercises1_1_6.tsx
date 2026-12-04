@@ -22,7 +22,7 @@ export default function Exercises1_1_Chapter6() {
                     <ExerciseSolution>
                         <p><InlineMath math="\det(A - \lambda I) = 0" /> を <InlineMath math="A" /> の特性方程式という（Definition 6.2-1）。対角成分の和 <InlineMath math="\mathrm{tr}(A) = a_{11} + \cdots + a_{nn}" /> をトレースという（Definition 6.2-2）。</p>
                         <p className="mt-2">Theorem 6.2-1 より、固有値の和はトレース、積は行列式に等しいので</p>
-                        <BlockMath math="\lambda_1 + \lambda_2 = \mathrm{tr}(A) = 5 + 1 = 6, \qquad \lambda_1\lambda_2 = \det(A) = 5 + 8 = 13" />
+                        <BlockMath math="\begin{aligned} \lambda_1 + \lambda_2 &= \mathrm{tr}(A) = 5 + 1 = 6, \\ \lambda_1\lambda_2 &= \det(A) = 5 + 8 = 13 \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -45,7 +45,7 @@ export default function Exercises1_1_Chapter6() {
                     <p><InlineMath math="A = \begin{pmatrix} 3 & 2 \\ 1 & 4 \end{pmatrix}" /> の固有値と、それぞれの固有値に対する固有ベクトルを求めよ。</p>
                     <ExerciseSolution>
                         <p>特性方程式（Definition 6.2-1）は</p>
-                        <BlockMath math="\det(A - \lambda I) = (3 - \lambda)(4 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5) = 0" />
+                        <BlockMath math="\begin{aligned} \det(A - \lambda I) &= (3 - \lambda)(4 - \lambda) - 2 \\ &= \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5) = 0 \end{aligned}" />
                         <p className="mt-2">なので、固有値は <InlineMath math="\lambda = 2, 5" /> である。和 <InlineMath math="7 = \mathrm{tr}(A)" />、積 <InlineMath math="10 = \det(A)" /> は Theorem 6.2-1 と整合する。</p>
                         <p className="mt-2"><InlineMath math="\lambda = 2" />：<InlineMath math="(A - 2I)\mathbf{x} = \mathbf{0}" /> は <InlineMath math="x + 2y = 0" /> となるので、固有ベクトルは <InlineMath math="c\begin{pmatrix} 2 \\ -1 \end{pmatrix}" />（<InlineMath math="c \neq 0" />）である。</p>
                         <p className="mt-2"><InlineMath math="\lambda = 5" />：<InlineMath math="(A - 5I)\mathbf{x} = \mathbf{0}" /> は <InlineMath math="-2x + 2y = 0" />、<InlineMath math="x - y = 0" /> となるので、固有ベクトルは <InlineMath math="c\begin{pmatrix} 1 \\ 1 \end{pmatrix}" />（<InlineMath math="c \neq 0" />）である。</p>

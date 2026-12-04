@@ -24,7 +24,7 @@ export default function ChainRuleProof() {
                 <p className="leading-relaxed mt-2">
                     このとき、合成関数 <InlineMath math="z(t) = f(x(t), y(t))" /> は <InlineMath math="t = a" /> で微分可能であり、次の<strong>連鎖律</strong>が成り立つ：
                 </p>
-                <BlockMath math="\frac{dz}{dt}(a) = \frac{\partial f}{\partial x}\left(x(a), y(a)\right) \frac{dx}{dt}(a) + \frac{\partial f}{\partial y}\left(x(a), y(a)\right) \frac{dy}{dt}(a)" />
+                <BlockMath math="\begin{aligned} \frac{dz}{dt}(a) &= \frac{\partial f}{\partial x}\left(x(a), y(a)\right) \frac{dx}{dt}(a) \\ &\quad + \frac{\partial f}{\partial y}\left(x(a), y(a)\right) \frac{dy}{dt}(a) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

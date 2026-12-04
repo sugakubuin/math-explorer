@@ -4,17 +4,18 @@ import { motion } from 'framer-motion';
 import { ChevronRight, Construction, BookOpenCheck } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
-import { getTopicById, getStageByTopicId } from '../data/roadmapData';
+import { getTopicById } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
+import TopicIdCard from '../components/topic/TopicIdCard';
+import { useContentLabelLinks } from './SectionPage';
 
 export default function ExercisePage() {
     const { topicId, chapterId } = useParams();
 
     const topic = getTopicById(topicId || '');
     const chapter = topic?.chapters.find(c => c.id === chapterId);
-    const stage = topic ? getStageByTopicId(topic.id) : undefined;
-    const theme = getStageTheme(stage?.id);
-
+    const contentRef = React.useRef<HTMLDivElement>(null);
+    useContentLabelLinks(contentRef, topic?.id);
     // Chapter Navigation Logic
     const { prevChapter, nextChapter } = React.useMemo(() => {
         if (!topic || !chapter) return { prevChapter: null, nextChapter: null };
@@ -111,9 +112,7 @@ export default function ExercisePage() {
                         {/* Header */}
                         <div className="mb-8">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className={`h-8 px-3 rounded-md flex items-center justify-center font-bold text-sm shadow-sm border ${theme.idBox}`}>
-                                    <span>{topic.id}</span>
-                                </div>
+                                <TopicIdCard id={topic.id} size="sm" />
                                 <div className="font-bold text-slate-600 dark:text-slate-400">
                                     <MathText text={topic.title} />
                                 </div>
@@ -176,7 +175,7 @@ export default function ExercisePage() {
                         </div>
 
                         {/* Exercise Content */}
-                        <div className="content-container">
+                        <div ref={contentRef} className="content-container">
                             <style>{`
                                 @media (max-width: 639px) {
                                     .content-container .prose { font-size: 0.9rem; line-height: 1.6; }
@@ -249,22 +248,3 @@ export default function ExercisePage() {
         </div>
     );
 }
-
-const getStageTheme = (stageId: string | undefined) => {
-    switch (stageId) {
-        case 'stage-1':
-            return { idBox: 'bg-blue-50 border-blue-200 text-blue-700' };
-        case 'stage-2':
-            return { idBox: 'bg-emerald-50 border-emerald-200 text-emerald-700' };
-        case 'stage-3':
-            return { idBox: 'bg-amber-50 border-amber-200 text-amber-700' };
-        case 'stage-4':
-            return { idBox: 'bg-violet-50 border-violet-200 text-violet-700' };
-        case 'stage-5':
-            return { idBox: 'bg-rose-50 border-rose-200 text-rose-700' };
-        case 'stage-applied':
-            return { idBox: 'bg-indigo-50 border-indigo-200 text-indigo-700' };
-        default:
-            return { idBox: 'bg-slate-50 border-slate-200 text-slate-700' };
-    }
-};

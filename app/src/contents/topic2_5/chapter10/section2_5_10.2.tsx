@@ -26,7 +26,7 @@ export default function ExamplesOfCompleteMetricSpaces() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(Step 1: <InlineMath math="n = 1" />) <InlineMath math="\{x_k\}" /> を <InlineMath math="\mathbb{R}" /> のコーシー列とする。Proposition 10.1-1 (2) より有界であるから、ボルツァーノ・ワイエルシュトラスの定理により収束する部分列をもつ。Proposition 10.1-2 より、<InlineMath math="\{x_k\}" /> 自身も収束する。よって <InlineMath math="\mathbb{R}" /> は完備である。</p>
+                <p>(Step 1: <InlineMath math="n = 1" />) <InlineMath math="\{x_k\}" /> を <InlineMath math="\mathbb{R}" /> のコーシー列とする。Proposition 10.1-1 (2) より有界であるから、ボルツァーノ＝ワイエルシュトラスの定理により収束する部分列をもつ。Proposition 10.1-2 より、<InlineMath math="\{x_k\}" /> 自身も収束する。よって <InlineMath math="\mathbb{R}" /> は完備である。</p>
                 <p className="mt-2">(Step 2: 一般の <InlineMath math="n" />) <InlineMath math="\mathbb{R}^n" /> のコーシー列 <InlineMath math="\{\mathbf{x}_k\}" />、<InlineMath math="\mathbf{x}_k = (x_{k,1}, \dots, x_{k,n})" /> をとる。各成分について</p>
                 <BlockMath math="|x_{k,i} - x_{m,i}| \leq \sqrt{\sum_{j=1}^{n} (x_{k,j} - x_{m,j})^2} = d(\mathbf{x}_k, \mathbf{x}_m)" />
                 <p className="mt-2">が成り立つから、各成分の列 <InlineMath math="\{x_{k,i}\}_{k}" /> は <InlineMath math="\mathbb{R}" /> のコーシー列であり、Step 1 より <InlineMath math="a_i = \lim_{k \to \infty} x_{k,i}" /> が存在する。<InlineMath math="\mathbf{a} = (a_1, \dots, a_n)" /> とおく。</p>
@@ -60,7 +60,7 @@ export default function ExamplesOfCompleteMetricSpaces() {
                 <BlockMath math="|f_n(x) - f_m(x)| < \varepsilon \quad (n, m > N)" />
                 <p className="mt-2">であるから、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon" /> <InlineMath math="(n > N)" /> を得る。<InlineMath math="x" /> は任意なので、<InlineMath math="n > N" /> ならば <InlineMath math="\sup_x |f_n(x) - f(x)| \leq \varepsilon" /> である。すなわち <InlineMath math="f_n" /> は <InlineMath math="f" /> に一様収束する。</p>
                 <p className="mt-2"><InlineMath math="f" /> が連続であることを示す。<InlineMath math="x_0 \in [a, b]" /> と <InlineMath math="\varepsilon > 0" /> をとる。上の結果より、すべての <InlineMath math="x" /> について <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon/3" /> となる <InlineMath math="n" /> がある。<InlineMath math="f_n" /> は連続なので、<InlineMath math="|x - x_0| < \delta" /> ならば <InlineMath math="|f_n(x) - f_n(x_0)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
-                <BlockMath math="|f(x) - f(x_0)| \leq |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \varepsilon" />
+                <BlockMath math="\begin{aligned} |f(x) - f(x_0)| &\leq |f(x) - f_n(x)| \\ &\quad + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">となるから、<InlineMath math="f" /> は <InlineMath math="x_0" /> で連続である。よって <InlineMath math="f \in C[a, b]" /> であり、<InlineMath math="d_\infty(f_n, f) \leq \varepsilon" /> <InlineMath math="(n > N)" /> より <InlineMath math="f_n \to f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

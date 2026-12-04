@@ -6,21 +6,21 @@ export default function EuclideanAlgorithm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §1.2 では約数を列挙して最大公約数を求めましたが、数が大きくなるとこの方法は現実的ではありません。本節では、割り算をくり返すだけで最大公約数が求まるユークリッドの互除法を学びます。その土台となるのは、余りのある割り算がただ一通りにできるという除算の原理です。
+                §1.2 では約数を列挙して最大公約数を求めましたが、数が大きくなるとこの方法は現実的ではありません。本節では、割り算をくり返すだけで最大公約数が求まるユークリッドの互除法を学びます。その土台となるのは、余りのある割り算がただ一通りにできるという除法の原理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">除算の原理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">除法の原理</h2>
 
             <p>
                 <InlineMath math="47" /> を <InlineMath math="13" /> で割ると、商が <InlineMath math="3" /> で余りが <InlineMath math="8" /> です。このとき余りは割る数 <InlineMath math="13" /> より小さく選びます。この条件のもとで商と余りがただ一組に決まることを、きちんと証明しておきます。証明では、整数の<b>整列性</b>（空でない非負整数の集合には最小元が存在する）を使います。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 1.3-1 (除算の原理)">
+            <ContentBox type="theorem" title="Theorem 1.3-1 (除法の原理)">
                 <p>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> に対し、</p>
                 <BlockMath math="a = bq + r, \quad 0 \leq r < b" />
-                <p className="mt-2">をみたす整数 <InlineMath math="q, r" /> がただ一組存在する。この事実を<b>除算の原理（割り算の原理、division algorithm）</b>という。</p>
+                <p className="mt-2">をみたす整数 <InlineMath math="q, r" /> がただ一組存在する。この事実を<b>除法の原理（割り算の原理、division algorithm）</b>という。</p>
 
             </ContentBox>
 
@@ -33,7 +33,7 @@ export default function EuclideanAlgorithm() {
             </ContentBox>
 
             <p>
-                除算の原理で得られる <InlineMath math="q" /> と <InlineMath math="r" /> に、名前と記号を与えておきます。
+                除法の原理で得られる <InlineMath math="q" /> と <InlineMath math="r" /> に、名前と記号を与えておきます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.3-1 (商と余り)">
@@ -95,7 +95,7 @@ export default function EuclideanAlgorithm() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-2 (ユークリッドの互除法)">
-                <p><InlineMath math="a > b > 0" /> とし、<InlineMath math="r_0 = a" />、<InlineMath math="r_1 = b" /> とおく。<InlineMath math="r_k > 0" /> である限り、除算の原理により</p>
+                <p><InlineMath math="a > b > 0" /> とし、<InlineMath math="r_0 = a" />、<InlineMath math="r_1 = b" /> とおく。<InlineMath math="r_k > 0" /> である限り、除法の原理により</p>
                 <BlockMath math="r_{k-1} = r_k q_k + r_{k+1}, \quad 0 \leq r_{k+1} < r_k" />
                 <p className="mt-2">と <InlineMath math="q_k, r_{k+1}" /> を定める。このとき有限回の後にある <InlineMath math="n \geq 1" /> で <InlineMath math="r_{n+1} = 0" /> となり、最後の <InlineMath math="0" /> でない余り <InlineMath math="r_n" /> について</p>
                 <BlockMath math="\gcd(a, b) = r_n" />
@@ -106,7 +106,7 @@ export default function EuclideanAlgorithm() {
             <ContentBox type="proof" title="Proof">
                 <p>停止性を示す。余りの列は <InlineMath math="r_1 > r_2 > r_3 > \cdots \geq 0" /> と真に減少する非負整数の列である。<InlineMath math="r_1 = b" /> から始まって毎回少なくとも <InlineMath math="1" /> ずつ減るので、高々 <InlineMath math="b" /> 回の割り算で <InlineMath math="0" /> に達する。最初に <InlineMath math="0" /> になる番号を <InlineMath math="n + 1" /> とすると <InlineMath math="r_n > 0" />、<InlineMath math="r_{n+1} = 0" /> である。</p>
                 <p className="mt-2">最大公約数を求める。各 <InlineMath math="k = 1, \ldots, n" /> について <InlineMath math="r_{k-1} = r_k q_k + r_{k+1}" />、<InlineMath math="r_k \neq 0" /> なので、Lemma 1.3-1 より <InlineMath math="\gcd(r_{k-1}, r_k) = \gcd(r_k, r_{k+1})" /> である。これをつなげると</p>
-                <BlockMath math="\gcd(a, b) = \gcd(r_0, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0)" />
+                <BlockMath math="\begin{aligned} \gcd(a, b) &= \gcd(r_0, r_1) = \gcd(r_1, r_2) \\ &= \cdots = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0) \end{aligned}" />
                 <p className="mt-2">となる。Proposition 1.2-1 (2) より <InlineMath math="\gcd(r_n, 0) = r_n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

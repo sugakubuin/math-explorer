@@ -1,111 +1,121 @@
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LocalCompactnessAndCompactification() {
+export default function SequentialCompactness() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                本章の締めくくりとして、コンパクト性を少し弱めた概念である<strong>局所コンパクト性</strong>と、コンパクトでない空間に「無限遠点」を一つ付け加えてコンパクトにする<strong>1点コンパクト化</strong>について学びます。
+                これまで扱ってきた「任意の開被覆から有限部分被覆を取り出せる」というコンパクト性の定義は、非常に強力ですが、やや扱いにくい側面もあります。
+                一方、点列（シーケンス）の収束性に注目した<strong>逐次コンパクト性 (Sequential Compactness)</strong> は、微積分学での議論と親和性が高く、直感的にも理解しやすい概念です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">局所コンパクト空間</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">逐次コンパクト性の定義</h2>
 
             <p>
-                ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> は全体としてはコンパクトではありませんが、一箇所に注目すれば「コンパクトな近傍」に囲まれています。このような性質を局所コンパクト性と呼びます。
+                逐次コンパクト性は、集合内の任意の点列が「お行儀よく」振る舞うことを要求します。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.6-1 (局所コンパクト空間)">
+            <ContentBox type="definition" title="Definition 7.6-1 (逐次コンパクト性)">
                 <p>
-                    ハウスドルフ空間 <InlineMath math="X" /> が<strong>局所コンパクト (Locally compact)</strong> であるとは、
-                    すべての点 <InlineMath math="x \in X" /> がコンパクトな近傍を持つことをいう。
-                </p>
-                <p className="mt-2">
-                    すなわち、あるコンパクト集合 <InlineMath math="K \subset X" /> と開集合 <InlineMath math="U \subset X" /> が存在して、
-                    <BlockMath math="x \in U \subset K" />
-                    を満たす。
+                    位相空間 <InlineMath math="X" /> が<strong>逐次コンパクト (Sequentially compact)</strong> であるとは、
+                    <InlineMath math="X" /> 内の任意の点列 <InlineMath math="\{x_n\}_{n=1, 2, \dots}" /> が、
+                    <InlineMath math="X" /> 内の点に収束する<strong>部分列</strong>を持つことをいう。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.6-1 (局所コンパクト空間の例)">
-                <p>(1) コンパクト・ハウスドルフ空間 <InlineMath math="X" /> は局所コンパクトである。<InlineMath math="x \in X" /> について <InlineMath math="x \in U = X \subset K = X" /> とすればよい。</p>
-                <p className="mt-2">(2) <InlineMath math="\mathbb{R}^n" /> は局所コンパクトである。<InlineMath math="x" /> を中心とする半径 <InlineMath math="1" /> の開球 <InlineMath math="U" /> は、閉球 <InlineMath math="K" /> に含まれ、<InlineMath math="K" /> は有界閉集合であるからコンパクトである（Theorem 7.4-1）。</p>
-                <p className="mt-2">(3) 離散空間は局所コンパクトである。<InlineMath math="x \in \{x\} \subset \{x\}" /> であり、一点集合はコンパクトである。</p>
-                <p className="mt-2">(4) <InlineMath math="\mathbb{Q}" />（相対位相）は局所コンパクトでない。<InlineMath math="0 \in U \subset K" /> をみたすコンパクト集合 <InlineMath math="K \subset \mathbb{Q}" /> があったとする。<InlineMath math="K" /> は <InlineMath math="\mathbb{R}" /> でもコンパクトであるから、<InlineMath math="\mathbb{R}" /> の閉集合である（Theorem 7.2-2）。ところが <InlineMath math="U" /> は <InlineMath math="0" /> を含む開区間と <InlineMath math="\mathbb{Q}" /> の共通部分 <InlineMath math="(-\varepsilon, \varepsilon) \cap \mathbb{Q}" /> を含み、これは <InlineMath math="(-\varepsilon, \varepsilon)" /> で稠密であるから、<InlineMath math="K" /> の閉包は <InlineMath math="(-\varepsilon, \varepsilon)" /> を含む。<InlineMath math="K" /> は閉集合なので <InlineMath math="(-\varepsilon, \varepsilon) \subset K \subset \mathbb{Q}" /> となり、矛盾する。</p>
+            <ContentBox type="example" title="Example 7.6-1 (逐次コンパクトな集合の例)">
+                <p>閉区間 <InlineMath math="[0, 1]" /> は逐次コンパクトである。<InlineMath math="[0, 1]" /> 内の点列 <InlineMath math="\{x_n\}" /> は有界であるから、ボルツァーノ＝ワイエルシュトラスの定理より収束部分列 <InlineMath math="x_{n_k} \to x" /> をもち、<InlineMath math="[0, 1]" /> は閉集合であるから <InlineMath math="x \in [0, 1]" /> である。</p>
+                <p className="mt-2">一方、開区間 <InlineMath math="(0, 1)" /> は逐次コンパクトでない。点列 <InlineMath math="x_n = 1/n" /> は <InlineMath math="0" /> に収束するので、任意の部分列も <InlineMath math="0 \notin (0, 1)" /> に収束し、<InlineMath math="(0, 1)" /> 内の点に収束する部分列をもたない。</p>
             </ContentBox>
+
+            <p className="mt-4">
+                つまり、「無限に点があっても、どこか一点に凝縮していく部分が必ず見つかる」という性質です。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">Alexandroff の 1 点コンパクト化</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">距離空間における同値性</h2>
 
             <p>
-                局所コンパクトだがコンパクトでない空間に、仮想的な「1点」を付け加えることで、全体をコンパクトにすることができます。
+                一般の位相空間では、コンパクト性と逐次コンパクト性は必ずしも一致しません。
+                しかし、距離空間（より一般には第一可算空間）という枠組みの中では、これらは完全に同等な概念となります。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.6-2 (1 点コンパクト化)">
-                <p><InlineMath math="X" /> をコンパクトでない局所コンパクト・ハウスドルフ空間とする。<InlineMath math="X" /> に新しい点 <InlineMath math="\infty" />（無限遠点）を付け加えた集合 <InlineMath math="X^* = X \cup \{\infty\}" /> 上に、次の集合族を開集合系とする位相を定める。</p>
-                <BlockMath math="\mathcal{O}^* = \mathcal{O}_X \cup \{ X^* \setminus K \mid K \subset X \text{ はコンパクト} \}" />
-                <p className="mt-2">この位相空間 <InlineMath math="X^*" /> を <InlineMath math="X" /> の <b>1 点コンパクト化（one-point compactification）</b> という。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.6-2 (1 点コンパクト化のイメージ)">
-                <p>実数直線 <InlineMath math="\mathbb{R}" /> の 1 点コンパクト化 <InlineMath math="\mathbb{R}^* = \mathbb{R} \cup \{\infty\}" /> を考える。コンパクト集合 <InlineMath math="K" /> は有界閉集合であるから、<InlineMath math="\infty" /> を含む開集合は、<InlineMath math="M > 0" /> について <InlineMath math="(-\infty, -M) \cup (M, \infty) \cup \{\infty\}" /> を含む（<InlineMath math="K \subset [-M, M]" /> となるため）。したがって、<InlineMath math="\infty" /> の近傍は、プラス方向とマイナス方向の両方の「無限遠」を含む。これにより、直線の両端を1点 <InlineMath math="\infty" /> でつないだ円周のような空間が得られる（Example 7.6-3）。</p>
-            </ContentBox>
-
-
-            <p>
-                1 点コンパクト化の性質を、次の命題にまとめます。
-            </p>
-            <ContentBox type="proposition" title="Proposition 7.6-1 (コンパクト化の性質)">
-                <p><InlineMath math="X" /> を局所コンパクト・ハウスドルフ空間でコンパクトでないものとし、<InlineMath math="X^*" /> をその 1 点コンパクト化とする。</p>
-                <p className="mt-2">(1) <InlineMath math="\mathcal{O}^*" /> は <InlineMath math="X^*" /> の位相であり、<InlineMath math="X" /> はその開部分空間で、相対位相は <InlineMath math="X" /> の位相と一致する。</p>
-                <p className="mt-2">(2) <InlineMath math="X^*" /> はコンパクトである。</p>
-                <p className="mt-2">(3) <InlineMath math="X^*" /> はハウスドルフ空間である。</p>
+            <ContentBox type="theorem" title="Theorem 7.6-1 (距離空間におけるコンパクト性の同値条件)">
+                <p>距離空間 <InlineMath math="X" /> について、次の条件は互いに同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="X" /> はコンパクトである。</p>
+                <p className="mt-2">(2) <InlineMath math="X" /> は逐次コンパクトである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 以下では、<InlineMath math="X" /> のコンパクト集合は <InlineMath math="X" /> の閉集合であることを用いる（<InlineMath math="X" /> はハウスドルフ、Theorem 7.2-2）。<InlineMath math="\emptyset \in \mathcal{O}_X" />、<InlineMath math="X^* = X^* \setminus \emptyset" /> である。開集合 <InlineMath math="U_i \in \mathcal{O}_X" /> と、コンパクト集合 <InlineMath math="K_j" /> について、和集合は <InlineMath math="\bigcup U_i \cup \bigcup (X^* \setminus K_j) = X^* \setminus \left( \bigcap_j K_j \setminus \bigcup_i U_i \right)" /> であり、<InlineMath math="\bigcap_j K_j \setminus \bigcup U_i" /> は、コンパクト集合 <InlineMath math="K_{j_0}" /> の閉集合であるからコンパクトである（Proposition 7.2-1）。したがって、これは <InlineMath math="\mathcal{O}^*" /> に属する（<InlineMath math="K_j" /> がなければ <InlineMath math="\mathcal{O}_X" /> に属する）。有限個の共通部分については、<InlineMath math="U \cap U' \in \mathcal{O}_X" />、<InlineMath math="(X^* \setminus K) \cap (X^* \setminus K') = X^* \setminus (K \cup K')" />（<InlineMath math="K \cup K'" /> はコンパクト）、<InlineMath math="U \cap (X^* \setminus K) = U \setminus K = U \cap (X \setminus K) \in \mathcal{O}_X" />（<InlineMath math="K" /> は閉集合）である。よって <InlineMath math="\mathcal{O}^*" /> は位相である。<InlineMath math="X \in \mathcal{O}_X" /> より、<InlineMath math="X" /> は <InlineMath math="X^*" /> の開集合である。<InlineMath math="X^*" /> の開集合と <InlineMath math="X" /> の共通部分は、<InlineMath math="\mathcal{O}_X" /> の元か <InlineMath math="X \setminus K \in \mathcal{O}_X" /> であるから、相対位相は <InlineMath math="\mathcal{O}_X" /> に一致する。</p>
-                <p className="mt-2">(2) <InlineMath math="\mathcal{U}" /> を <InlineMath math="X^*" /> の開被覆とする。<InlineMath math="\infty \in U_\infty" /> をみたす <InlineMath math="U_\infty \in \mathcal{U}" /> をとると、<InlineMath math="U_\infty = X^* \setminus K" />（<InlineMath math="K" /> は <InlineMath math="X" /> のコンパクト集合）の形である。<InlineMath math="\mathcal{U}" /> の元は <InlineMath math="K" /> を覆うので、<InlineMath math="K" /> のコンパクト性（Proposition 7.1-2）より有限個の <InlineMath math="U_1, \dots, U_n" /> で <InlineMath math="K" /> が覆われる。<InlineMath math="U_\infty, U_1, \dots, U_n" /> は <InlineMath math="X^*" /> を覆う有限部分被覆である。</p>
-                <p className="mt-2">(3) 異なる 2 点 <InlineMath math="x, y \in X^*" /> をとる。<InlineMath math="x, y \in X" /> の場合は、<InlineMath math="X" /> のハウスドルフ性により、<InlineMath math="X" /> の開集合（<InlineMath math="X^*" /> の開集合でもある）で分離できる。<InlineMath math="x \in X" />、<InlineMath math="y = \infty" /> の場合は、<InlineMath math="X" /> の局所コンパクト性により <InlineMath math="x \in U \subset K" /> をみたす開集合 <InlineMath math="U" /> とコンパクト集合 <InlineMath math="K" /> がある。<InlineMath math="V = X^* \setminus K" /> は <InlineMath math="\infty" /> を含む開集合であり、<InlineMath math="U \cap V = \emptyset" /> である。</p>
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="X" /> をコンパクトとし、<InlineMath math="\{x_n\}" /> を点列とする。収束する部分列がないと仮定する。このとき、各点 <InlineMath math="x \in X" /> には、<InlineMath math="x_n \in U_x" /> となる <InlineMath math="n" /> が有限個しかないような開近傍 <InlineMath math="U_x" /> が存在する。実際、そうでなければ、<InlineMath math="x" /> の任意の近傍が無限個の <InlineMath math="x_n" /> を含むから、<InlineMath math="n_1 < n_2 < \cdots" /> を <InlineMath math="x_{n_k} \in B(x, 1/k)" /> となるようにとれて、<InlineMath math="x_{n_k} \to x" /> となり仮定に反する。<InlineMath math="\{U_x\}_{x \in X}" /> は <InlineMath math="X" /> の開被覆であるから、有限部分被覆 <InlineMath math="U_{x_1}, \dots, U_{x_m}" /> がある。しかし各 <InlineMath math="U_{x_i}" /> は有限個の <InlineMath math="n" /> について <InlineMath math="x_n" /> を含むだけであるから、<InlineMath math="\bigcup_i U_{x_i} = X" /> はすべての <InlineMath math="x_n" />（<InlineMath math="n" /> は無限個）を含むことができず、矛盾する。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="X" /> を逐次コンパクトとし、<InlineMath math="\mathcal{U}" /> を <InlineMath math="X" /> の開被覆とする。</p>
+                <p className="mt-2">(a) ルベーグ数の存在：ある <InlineMath math="\delta > 0" /> が存在して、任意の <InlineMath math="x \in X" /> について開球 <InlineMath math="B(x, \delta)" /> は <InlineMath math="\mathcal{U}" /> のある元に含まれる。実際、そうでなければ、各 <InlineMath math="n" /> について、<InlineMath math="B(x_n, 1/n)" /> が <InlineMath math="\mathcal{U}" /> のどの元にも含まれないような <InlineMath math="x_n" /> がある。逐次コンパクト性により、部分列 <InlineMath math="x_{n_k} \to x^*" /> がとれる。<InlineMath math="x^* \in U \in \mathcal{U}" /> をみたす <InlineMath math="U" /> と、<InlineMath math="B(x^*, \varepsilon) \subset U" /> となる <InlineMath math="\varepsilon > 0" /> をとる。十分大きい <InlineMath math="k" /> について <InlineMath math="d(x_{n_k}, x^*) < \varepsilon/2" /> かつ <InlineMath math="1/n_k < \varepsilon/2" /> であるから、<InlineMath math="B(x_{n_k}, 1/n_k) \subset B(x^*, \varepsilon) \subset U" /> となり矛盾する。</p>
+                <p className="mt-2">(b) 全有界性：任意の <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="X" /> は有限個の半径 <InlineMath math="\varepsilon" /> の開球で覆われる。そうでなければ、<InlineMath math="x_1" /> をとり、<InlineMath math="x_{n+1} \notin B(x_1, \varepsilon) \cup \dots \cup B(x_n, \varepsilon)" /> となる <InlineMath math="x_{n+1}" /> を帰納的にとれる。このとき <InlineMath math="m \neq n" /> について <InlineMath math="d(x_m, x_n) \geq \varepsilon" /> であるから、<InlineMath math="\{x_n\}" /> は収束部分列をもたず、矛盾する。</p>
+                <p className="mt-2">(c) (a) の <InlineMath math="\delta" /> について、(b) より <InlineMath math="X = B(y_1, \delta) \cup \dots \cup B(y_k, \delta)" /> となる <InlineMath math="y_1, \dots, y_k" /> がとれる。各 <InlineMath math="B(y_i, \delta)" /> は <InlineMath math="\mathcal{U}" /> のある元 <InlineMath math="U_i" /> に含まれるから、<InlineMath math="X = U_1 \cup \dots \cup U_k" /> であり、有限部分被覆が得られた。よって <InlineMath math="X" /> はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">幾何学的な例</h2>
 
             <p>
-                1 点コンパクト化を幾何学的に捉えると、開いた空間が無限遠点で閉じられる様子がよく分かります。
+                距離空間でのコンパクト性と逐次コンパクト性の関係を、例で確かめます。
             </p>
-
-            <ContentBox type="example" title="Example 7.6-3 (実数直線の 1 点コンパクト化)">
-                <p>実数直線 <InlineMath math="\mathbb{R}" /> の 1 点コンパクト化 <InlineMath math="\mathbb{R}^*" /> は、円周 <InlineMath math="S^1" /> と同相である。<InlineMath math="N = (0, 1) \in S^1" /> とし、<InlineMath math="h: S^1 \setminus \{N\} \to \mathbb{R}" />、<InlineMath math="h(x, y) = x/(1 - y)" />（ステレオ投影）は同相写像である（逆写像は <InlineMath math="t \mapsto (2t/(t^2 + 1), (t^2 - 1)/(t^2 + 1))" />）。<InlineMath math="H: S^1 \to \mathbb{R}^*" /> を、<InlineMath math="H(N) = \infty" />、その他では <InlineMath math="H = h" /> と定める。<InlineMath math="H" /> は全単射である。</p>
-                <p className="mt-2"><InlineMath math="H" /> は連続である。<InlineMath math="S^1 \setminus \{N\}" /> は <InlineMath math="S^1" /> の開集合で、そこで <InlineMath math="H = h" /> は連続である。<InlineMath math="\infty" /> を含む開集合 <InlineMath math="\mathbb{R}^* \setminus K" />（<InlineMath math="K \subset \mathbb{R}" /> はコンパクト）の逆像は <InlineMath math="S^1 \setminus h^{-1}(K)" /> であり、<InlineMath math="h^{-1}(K)" /> はコンパクトであるから <InlineMath math="S^1" /> の閉集合である（Theorem 7.2-1、Theorem 7.2-2）。よって逆像は開集合である。したがって <InlineMath math="H" /> は、コンパクト空間 <InlineMath math="S^1" /> からハウスドルフ空間 <InlineMath math="\mathbb{R}^*" />（Proposition 7.6-1）への連続な全単射であり、Theorem 7.3-2 より同相写像である。</p>
-                <p className="mt-2">同様に、平面 <InlineMath math="\mathbb{R}^2" /> の 1 点コンパクト化は球面 <InlineMath math="S^2" /> と同相になる（証明は同様である）。</p>
+            <ContentBox type="example" title="Example 7.6-2 (コンパクト性と逐次コンパクト性の確認)">
+                <p><InlineMath math="\mathbb{R}" /> の部分空間（距離空間）について、<InlineMath math="[0, 1]" /> はコンパクトであり（Theorem 7.5-1）、逐次コンパクトでもある（Example 7.6-1）。<InlineMath math="(0, 1)" /> はコンパクトでなく（Example 7.1-3）、逐次コンパクトでもない。<InlineMath math="\mathbb{R}" /> も、点列 <InlineMath math="x_n = n" /> が収束部分列をもたないので逐次コンパクトでなく、コンパクトでもない。いずれも Theorem 7.6-1 の同値と整合する。</p>
             </ContentBox>
 
 
             <p>
-                1 点コンパクト化が良い性質をもつためには、局所コンパクト性が必要です。
+                逐次コンパクト性は、実解析で学ぶ定理とも関わっています。
             </p>
-            <ContentBox type="remark" title="なぜ局所コンパクト性が必要か">
+            <ContentBox type="remark" title="ボルツァーノ＝ワイエルシュトラスの定理との関係">
                 <p>
-                    1 点コンパクト化がハウスドルフ空間になるためには、元の空間が局所コンパクトであることが必要です。
-                    局所コンパクトでない空間（例えば <InlineMath math="\mathbb{Q}" />）を 1 点コンパクト化しようとすると、無限遠点が既存の点ときれいに分離できず、非ハウスドルフな空間になってしまいます。
+                    実数直線 <InlineMath math="\mathbb{R}" /> における「有界な点列は収束する部分列を持つ」という<strong>ボルツァーノ＝ワイエルシュトラスの定理</strong>は、この逐次コンパクト性の文脈で理解できます。
+                    ハイネ＝ボレルの定理によれば、<InlineMath math="\mathbb{R}^n" /> の有界閉集合はコンパクトであり、したがって逐次コンパクトでもあります。この事実は、解析学における収束性の議論の強力な基盤となっています。
                 </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">一般の位相空間での違い</h2>
+
+            <p>
+                距離空間を離れると、これらの概念には「ずれ」が生じます。
+            </p>
+
+            <ul className="list-disc list-inside space-y-4 font-normal mt-4 ml-4">
+                <li>
+                    <strong>コンパクトだが逐次コンパクトでない例</strong>: 
+                    積空間 <InlineMath math="[0, 1]^{[0, 1]}" />（Example 7.6-3）。
+                    空間全体はコンパクト（チコノフの定理より）ですが、点列が収束する部分列を持たないことがあります。
+                </li>
+                <li>
+                    <strong>逐次コンパクトだがコンパクトでない例</strong>:
+                    最小の非可算順序数までの集合 <InlineMath math="[0, \omega_1)" /> など。
+                    任意の点列は収束部分列を持ちますが、開被覆 <InlineMath math="\{[0, \alpha)\}_{\alpha < \omega_1}" /> からは有限部分被覆が選べません（詳細は割愛します）。
+                </li>
+            </ul>
+
+            <p className="mt-4">
+                このように、一般の位相空間では「開被覆（大域的）」と「点列（可算・局所的）」の間には超えられない壁がある場合があります。第9章で距離空間を詳しく学ぶ際にこの違いを再確認します。
+            </p>
+
+            <ContentBox type="example" title="Example 7.6-3 (コンパクトだが逐次コンパクトでない空間)">
+                <p><InlineMath math="X = [0, 1]^{[0, 1]} = \prod_{t \in [0, 1]} [0, 1]" />（積位相）は、チコノフの定理（Theorem 7.4-1）よりコンパクトである。<InlineMath math="d_n: [0, 1] \to [0, 1]" /> を、<InlineMath math="t" /> の二進展開（<InlineMath math="1" /> が無限に続かないもの）の第 <InlineMath math="n" /> 桁とすると、<InlineMath math="\{d_n\}" /> は <InlineMath math="X" /> の点列である。任意の部分列 <InlineMath math="\{d_{n_k}\}" /> について、第 <InlineMath math="n_k" /> 桁が（<InlineMath math="k" /> が偶数のとき）<InlineMath math="1" />、それ以外の桁がすべて <InlineMath math="0" /> である <InlineMath math="t" /> をとる。このとき <InlineMath math="d_{n_k}(t)" /> は <InlineMath math="k" /> について <InlineMath math="0, 1" /> を交互にとるから収束しない。積位相での収束は各成分での収束であるから（射影 <InlineMath math="p_t" /> は連続）、<InlineMath math="\{d_{n_k}\}" /> は <InlineMath math="X" /> で収束しない。よって <InlineMath math="X" /> は逐次コンパクトでない。</p>
             </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>局所コンパクト</strong>：各点がコンパクトな近傍に囲まれている空間。</li>
-                    <li><strong>1 点コンパクト化</strong>：無限遠点を一つ加えることで空間を閉じる手法。</li>
-                    <li><InlineMath math="\mathbb{R} \to S^1" /> や <InlineMath math="\mathbb{R}^n \to S^n" /> など、開いたユークリッド空間を閉じた多様体に関連付ける強力な手段である。</li>
-                    <li>1 点コンパクト化 <InlineMath math="X^*" /> は、コンパクト・ハウスドルフ空間である。</li>
+                    <li><strong>逐次コンパクト</strong>：任意の点列が収束する部分列を持つ。</li>
+                    <li><strong>距離空間</strong>においては、コンパクト性と逐次コンパクト性は<strong>同値</strong>。</li>
+                    <li>一般の位相空間では両者は一致しない場合があり、コンパクト性はより強力な「位相的有限性」を表している。</li>
+                    <li>距離空間では、コンパクト性と逐次コンパクト性は同値であるが、一般の位相空間では一致しない。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -53,7 +53,7 @@ export default function PreservationOfDifferentiability() {
             <h2 className="text-2xl font-bold mt-8 mb-6">微分と極限の順序交換定理</h2>
 
             <p>
-                前述の反省を踏まえ、微積分の基本定理を利用して積分（前節ですでに一様収束による交換が証明されている）を経由して微分の交換を正当化するという、極めて巧妙な定理が以下に示されます。
+                前述の反省を踏まえ、微分積分学の基本定理を利用して積分（前節ですでに一様収束による交換が証明されている）を経由して微分の交換を正当化するという、極めて巧妙な定理が以下に示されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-1 (一様収束と微分の交換)">
@@ -67,14 +67,14 @@ export default function PreservationOfDifferentiability() {
                 <p className="mt-4">
                     このとき、元の関数列 <InlineMath math="f_n" /> はある関数 <InlineMath math="f" /> に<strong>一様収束</strong>し、その極限関数 <InlineMath math="f" /> は微分可能であって、次が成り立つ。
                 </p>
-                <BlockMath math="f'(x) = g(x) \quad \left(すなわち \left( \lim_{n \to \infty} f_n(x) \right)' = \lim_{n \to \infty} f'_n(x) \right)" />
+                <BlockMath math="\begin{aligned} &f'(x) = g(x) \\ &\left(すなわち \left( \lim_{n \to \infty} f_n(x) \right)' = \lim_{n \to \infty} f'_n(x) \right) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>&lt;b&gt;段階1（<InlineMath math="f_n" /> の一様収束）&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> とする。仮定より <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> かつ、すべての <InlineMath math="t \in [a, b]" /> で</p>
                 <BlockMath math="|f_n'(t) - f_m'(t)| < \dfrac{\varepsilon}{2(b - a)}" />
                 <p className="mt-2"><InlineMath math="f_n - f_m" /> に平均値定理を適用すると、<InlineMath math="x, t \in [a, b]" /> について</p>
-                <BlockMath math="|(f_n - f_m)(x) - (f_n - f_m)(t)| \le \frac{\varepsilon}{2(b - a)}|x - t| \le \frac{\varepsilon}{2} \qquad (\ast)" />
+                <BlockMath math="\begin{aligned} |(f_n - f_m)(x) - (f_n - f_m)(t)| &\le \frac{\varepsilon}{2(b - a)}|x - t| \\ &\le \frac{\varepsilon}{2} \qquad (\ast) \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="t = x_0" /> とおいて <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> と合わせると、すべての <InlineMath math="x" /> で <InlineMath math="|f_n(x) - f_m(x)| < \varepsilon" /> を得る。したがって <InlineMath math="\{f_n\}" /> は一様コーシー列であり、Theorem 7.2-1 により、ある関数 <InlineMath math="f" /> に一様収束する。</p>
                 <p className="mt-2">&lt;b&gt;段階2（極限関数の微分可能性）&lt;/b&gt;：点 <InlineMath math="x \in [a, b]" /> を固定し、<InlineMath math="t \neq x" /> に対して <InlineMath math="\varphi_n(t) = \dfrac{f_n(t) - f_n(x)}{t - x}" />、<InlineMath math="\varphi(t) = \dfrac{f(t) - f(x)}{t - x}" /> とおく。<InlineMath math="t \to x" /> のとき <InlineMath math="\varphi_n(t) \to f_n'(x)" /> であり、<InlineMath math="n \to \infty" /> のとき <InlineMath math="\varphi_n(t) \to \varphi(t)" /> である。<InlineMath math="(\ast)" /> を <InlineMath math="|t - x|" /> で割ると、<InlineMath math="m, n \ge N" /> のとき</p>
                 <BlockMath math="|\varphi_n(t) - \varphi_m(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
@@ -82,7 +82,7 @@ export default function PreservationOfDifferentiability() {
                 <BlockMath math="|\varphi_n(t) - \varphi(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
                 <p className="mt-2">（<InlineMath math="n \ge N" />、すべての <InlineMath math="t \ne x" />）を得る。</p>
                 <p className="mt-2"><InlineMath math="\varepsilon' > 0" /> に対して、上の評価が右辺 <InlineMath math="\varepsilon'/3" /> で成り立つように（段階1の <InlineMath math="\varepsilon" /> を小さくとって）<InlineMath math="n" /> をとり、さらに <InlineMath math="|f_n'(x) - g(x)| < \varepsilon'/3" /> となるようにする（<InlineMath math="f_n' \to g" /> による）。この <InlineMath math="n" /> を固定し、<InlineMath math="f_n" /> が <InlineMath math="x" /> で微分可能であることから、<InlineMath math="0 < |t - x| < \delta" /> ならば <InlineMath math="|\varphi_n(t) - f_n'(x)| < \varepsilon'/3" /> となる <InlineMath math="\delta > 0" /> をとる。このとき <InlineMath math="0 < |t - x| < \delta" /> ならば</p>
-                <BlockMath math="|\varphi(t) - g(x)| \le |\varphi(t) - \varphi_n(t)| + |\varphi_n(t) - f_n'(x)| + |f_n'(x) - g(x)| < \varepsilon'" />
+                <BlockMath math="\begin{aligned} |\varphi(t) - g(x)| &\le |\varphi(t) - \varphi_n(t)| \\ &\quad + |\varphi_n(t) - f_n'(x)| + |f_n'(x) - g(x)| < \varepsilon' \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="f'(x) = \lim_{t \to x}\varphi(t) = g(x)" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -119,7 +119,7 @@ export default function PreservationOfDifferentiability() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>関数列が一様収束したとしても、それだけでは「微分の極限」と「極限の微分」は一致しない（反例が存在する）。</li>
                     <li>微分と極限を交換するためには、「<strong>導関数列が</strong>一様収束する」という強力な条件が必要である。</li>
-                    <li>その証明には、微積分の基本定理を通じて「微分の問題を積分の問題にすり替え」、前節での一様収束と積分の交換定理を利用するという美しい論法が用いられる。</li>
+                    <li>その証明には、微分積分学の基本定理を通じて「微分の問題を積分の問題にすり替え」、前節での一様収束と積分の交換定理を利用するという美しい論法が用いられる。</li>
                     <li><InlineMath math="f_n'" /> が一様収束し、一点で <InlineMath math="f_n" /> が収束すれば、<InlineMath math="f_n" /> は一様収束し、極限関数は微分可能で導関数は <InlineMath math="f_n'" /> の極限になる (Theorem 7.4-1)。</li>
                 </ul>
             </ContentBox>

@@ -46,10 +46,10 @@ export default function DiagonalizableSystems() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="a = \max_{i,j}|a_{ij}|" /> とおく。<InlineMath math="k \geq 1" /> について <InlineMath math="|(A^k)_{ij}| \leq n^{k-1}a^k" /> であることを帰納法で示す。<InlineMath math="k = 1" /> では明らかであり、<InlineMath math="k" /> で成り立てば</p>
-                <BlockMath math="|(A^{k+1})_{ij}| = \left|\sum_{l=1}^{n}(A^k)_{il}a_{lj}\right| \leq n \cdot n^{k-1}a^k \cdot a = n^ka^{k+1}" />
+                <BlockMath math="\begin{aligned} |(A^{k+1})_{ij}| &= \left|\sum_{l=1}^{n}(A^k)_{il}a_{lj}\right| \\ &\leq n \cdot n^{k-1}a^k \cdot a = n^ka^{k+1} \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="e^{Ax}" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="x" /> のべき級数 <InlineMath math="\sum_k(A^k)_{ij}x^k/k!" /> であり、係数は <InlineMath math="n^{k-1}a^k/k!" /> で抑えられる。<InlineMath math="\sum_kn^{k-1}a^k|x|^k/k!" /> は収束するので（指数関数の級数と同様）、各成分の級数は任意の <InlineMath math="x" /> で絶対収束する。</p>
                 <p className="mt-2">(2) (1) より各成分は収束半径が無限大のべき級数なので、項別に微分できる（2-3 実解析 §8.3）。</p>
-                <BlockMath math="\frac{d}{dx}\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} = \sum_{k=1}^{\infty}\frac{A^kx^{k-1}}{(k-1)!} = A\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} = Ae^{Ax}" />
+                <BlockMath math="\begin{aligned} \frac{d}{dx}\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} &= \sum_{k=1}^{\infty}\frac{A^kx^{k-1}}{(k-1)!} \\ &= A\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} = Ae^{Ax} \end{aligned}" />
                 <p className="mt-2">(3) <InlineMath math="(P^{-1}AP)^k = P^{-1}A^kP" /> であるから、部分和について <InlineMath math="\sum_{k=0}^{m}(P^{-1}AP)^kx^k/k! = P^{-1}\left(\sum_{k=0}^{m}A^kx^k/k!\right)P" /> が成り立つ。右辺の各成分は部分和の成分の有限個の線形結合なので、<InlineMath math="m \to \infty" /> の極限をとれば (3) を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -6,7 +6,7 @@ export default function InfiniteContinuedFractions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §7.1 では有理数の連分数展開が有限で終わることを見ました。本節では無理数に対して同じ手順を適用し、展開が無限に続くことを示します。収束子の列が無理数に収束することを証明し、逆に任意の部分商の列が一つの無理数を定めることを示して、無理数と無限連分数の一対一対応を確立します。
+                §7.1 では有理数の連分数展開が有限で終わることを見ました。本節では無理数に対して同じ手順を適用し、展開が無限に続くことを示します。近似分数の列が無理数に収束することを証明し、逆に任意の部分商の列が一つの無理数を定めることを示して、無理数と無限連分数の一対一対応を確立します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -61,7 +61,7 @@ export default function InfiniteContinuedFractions() {
             <ContentBox type="example" title={<span>Example 7.2-2 (<InlineMath math="\pi" /> の展開)</span>}>
                 <p><InlineMath math="\pi = 3.14159265\ldots" /> について、小数で計算すると</p>
                 <BlockMath math="\begin{aligned} x_1 &= 1/0.14159265\ldots = 7.0625133\ldots, & a_1 &= 7, \\ x_2 &= 1/0.0625133\ldots = 15.996594\ldots, & a_2 &= 15, \\ x_3 &= 1/0.996594\ldots = 1.0034172\ldots, & a_3 &= 1, \\ x_4 &= 1/0.0034172\ldots = 292.63\ldots, & a_4 &= 292 \end{aligned}" />
-                <p className="mt-2">なので、<InlineMath math="\pi = [3; 7, 15, 1, 292, \ldots]" /> である。Theorem 7.1-2 の漸化式で収束子を計算すると</p>
+                <p className="mt-2">なので、<InlineMath math="\pi = [3; 7, 15, 1, 292, \ldots]" /> である。Theorem 7.1-2 の漸化式で近似分数を計算すると</p>
                 <BlockMath math="3, \quad \frac{22}{7}, \quad \frac{333}{106}, \quad \frac{355}{113}, \quad \frac{103993}{33102}" />
                 <p className="mt-2">を得る。例えば <InlineMath math="p_2 = 15 \cdot 22 + 3 = 333" />、<InlineMath math="q_2 = 15 \cdot 7 + 1 = 106" /> である。</p>
 
@@ -72,21 +72,21 @@ export default function InfiniteContinuedFractions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">収束と一意性</h2>
 
             <p>
-                <InlineMath math="\pi" /> の収束子 <InlineMath math="22/7 = 3.142857\ldots" />、<InlineMath math="355/113 = 3.14159292\ldots" /> は、<InlineMath math="\pi" /> に急速に近づいています。収束子と <InlineMath math="x" /> との誤差を正確に表す式を導きます。
+                <InlineMath math="\pi" /> の近似分数 <InlineMath math="22/7 = 3.142857\ldots" />、<InlineMath math="355/113 = 3.14159292\ldots" /> は、<InlineMath math="\pi" /> に急速に近づいています。近似分数と <InlineMath math="x" /> との誤差を正確に表す式を導きます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.2-1 (収束子の誤差)">
-                <p><InlineMath math="x" /> を無理数とし、<InlineMath math="p_k/q_k" /> をその収束子とする。すべての <InlineMath math="k \geq 0" /> について</p>
+            <ContentBox type="theorem" title="Theorem 7.2-1 (近似分数の誤差)">
+                <p><InlineMath math="x" /> を無理数とし、<InlineMath math="p_k/q_k" /> をその近似分数とする。すべての <InlineMath math="k \geq 0" /> について</p>
                 <BlockMath math="x - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(x_{k+1} q_k + q_{k-1})}" />
                 <p className="mt-2">が成り立つ。したがって</p>
                 <BlockMath math="\left| x - \frac{p_k}{q_k} \right| < \frac{1}{q_k q_{k+1}}" />
-                <p className="mt-2">であり、偶数番目の収束子は <InlineMath math="x" /> より小さく、奇数番目の収束子は <InlineMath math="x" /> より大きい。さらに <InlineMath math="k \to \infty" /> のとき <InlineMath math="p_k/q_k \to x" /> である。</p>
+                <p className="mt-2">であり、偶数番目の近似分数は <InlineMath math="x" /> より小さく、奇数番目の近似分数は <InlineMath math="x" /> より大きい。さらに <InlineMath math="k \to \infty" /> のとき <InlineMath math="p_k/q_k \to x" /> である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 7.2-1 と Theorem 7.1-2 より <InlineMath math="x = [a_0; \ldots, a_k, x_{k+1}] = (x_{k+1} p_k + p_{k-1})/(x_{k+1} q_k + q_{k-1})" /> である（<InlineMath math="k = 0" /> のときも <InlineMath math="p_{-1} = 1" />、<InlineMath math="q_{-1} = 0" /> で成り立つ）。よって</p>
-                <BlockMath math="x - \frac{p_k}{q_k} = \frac{q_k(x_{k+1} p_k + p_{k-1}) - p_k(x_{k+1} q_k + q_{k-1})}{q_k(x_{k+1} q_k + q_{k-1})} = \frac{q_k p_{k-1} - p_k q_{k-1}}{q_k(x_{k+1} q_k + q_{k-1})}" />
+                <BlockMath math="\begin{aligned} x - \frac{p_k}{q_k} &= \frac{q_k(x_{k+1} p_k + p_{k-1}) - p_k(x_{k+1} q_k + q_{k-1})}{q_k(x_{k+1} q_k + q_{k-1})} \\ &= \frac{q_k p_{k-1} - p_k q_{k-1}}{q_k(x_{k+1} q_k + q_{k-1})} \end{aligned}" />
                 <p className="mt-2">であり、Theorem 7.1-3 より分子は <InlineMath math="-(-1)^{k-1} = (-1)^k" /> である。</p>
                 <p className="mt-2"><InlineMath math="q_k" /> はすべて正である。実際 <InlineMath math="q_0 = 1" />、<InlineMath math="q_1 = a_1 \geq 1" /> であり、<InlineMath math="a_k \geq 1" /> なので <InlineMath math="q_k = a_k q_{k-1} + q_{k-2} \geq q_{k-1} + q_{k-2} > 0" /> である。分母は正なので、誤差の符号は <InlineMath math="(-1)^k" /> であり、偶数番目は <InlineMath math="x" /> より小さく、奇数番目は大きい。さらに <InlineMath math="x_{k+1} > a_{k+1}" />（<InlineMath math="x_{k+1}" /> は無理数）なので</p>
                 <BlockMath math="x_{k+1} q_k + q_{k-1} > a_{k+1} q_k + q_{k-1} = q_{k+1}" />
@@ -98,11 +98,11 @@ export default function InfiniteContinuedFractions() {
             </ContentBox>
 
             <p>
-                <InlineMath math="\sqrt{2}" /> で、収束子が両側から交互に近づく様子を確かめます。
+                <InlineMath math="\sqrt{2}" /> で、近似分数が両側から交互に近づく様子を確かめます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.2-3 (<InlineMath math="\sqrt{2}" /> の収束子)</span>}>
-                <p><InlineMath math="\sqrt{2} = [1; 2, 2, 2, \ldots]" /> の収束子は、<InlineMath math="p_k = 2p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = 2q_{k-1} + q_{k-2}" /> より</p>
+            <ContentBox type="example" title={<span>Example 7.2-3 (<InlineMath math="\sqrt{2}" /> の近似分数)</span>}>
+                <p><InlineMath math="\sqrt{2} = [1; 2, 2, 2, \ldots]" /> の近似分数は、<InlineMath math="p_k = 2p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = 2q_{k-1} + q_{k-2}" /> より</p>
                 <BlockMath math="\frac{1}{1}, \quad \frac{3}{2}, \quad \frac{7}{5}, \quad \frac{17}{12}, \quad \frac{41}{29}, \quad \ldots" />
                 <p className="mt-2">である。小数で書くと <InlineMath math="1" />、<InlineMath math="1.5" />、<InlineMath math="1.4" />、<InlineMath math="1.41666\ldots" />、<InlineMath math="1.41379\ldots" /> で、<InlineMath math="\sqrt{2} = 1.41421\ldots" /> の両側に交互に並ぶ。例えば <InlineMath math="k = 2" /> では <InlineMath math="|\sqrt{2} - 7/5| = 0.01421\ldots" /> であり、Theorem 7.2-1 の上限 <InlineMath math="1/(q_2 q_3) = 1/60 = 0.01666\ldots" /> より小さい。</p>
 
@@ -113,7 +113,7 @@ export default function InfiniteContinuedFractions() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-2 (無限連分数の存在と一意性)">
-                <p>整数 <InlineMath math="a_0" /> と正の整数 <InlineMath math="a_1, a_2, \ldots" /> の任意の無限列について、収束子 <InlineMath math="C_k = [a_0; a_1, \ldots, a_k]" /> は <InlineMath math="k \to \infty" /> で収束する。その極限 <InlineMath math="\alpha" /> は無理数であり、<InlineMath math="\alpha" /> に連分数展開のアルゴリズムを適用すると、部分商はもとの列 <InlineMath math="a_0, a_1, a_2, \ldots" /> に一致する。</p>
+                <p>整数 <InlineMath math="a_0" /> と正の整数 <InlineMath math="a_1, a_2, \ldots" /> の任意の無限列について、近似分数 <InlineMath math="C_k = [a_0; a_1, \ldots, a_k]" /> は <InlineMath math="k \to \infty" /> で収束する。その極限 <InlineMath math="\alpha" /> は無理数であり、<InlineMath math="\alpha" /> に連分数展開のアルゴリズムを適用すると、部分商はもとの列 <InlineMath math="a_0, a_1, a_2, \ldots" /> に一致する。</p>
 
             </ContentBox>
 
@@ -146,7 +146,7 @@ export default function InfiniteContinuedFractions() {
             <ContentBox type="example" title="Example 7.2-4 (黄金比)">
                 <p><InlineMath math="\alpha = [1; 1, 1, 1, \ldots]" /> を考える。Theorem 7.2-2 の証明より <InlineMath math="\alpha = 1 + 1/\alpha_1" /> であり、末尾の列も <InlineMath math="1, 1, \ldots" /> なので <InlineMath math="\alpha_1 = \alpha" /> である。よって <InlineMath math="\alpha = 1 + 1/\alpha" />、すなわち <InlineMath math="\alpha^2 - \alpha - 1 = 0" /> であり、<InlineMath math="\alpha > 1" /> より</p>
                 <BlockMath math="\alpha = \frac{1 + \sqrt{5}}{2} = 1.6180\ldots" />
-                <p className="mt-2">である。これは黄金比である。収束子は、漸化式 <InlineMath math="p_k = p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = q_{k-1} + q_{k-2}" /> と初期値から <InlineMath math="p_k = F_{k+2}" />、<InlineMath math="q_k = F_{k+1}" /> となり、<InlineMath math="1, 2, 3/2, 5/3, 8/5, \ldots" /> と隣り合うフィボナッチ数の比になる。</p>
+                <p className="mt-2">である。これは黄金比である。近似分数は、漸化式 <InlineMath math="p_k = p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = q_{k-1} + q_{k-2}" /> と初期値から <InlineMath math="p_k = F_{k+2}" />、<InlineMath math="q_k = F_{k+1}" /> となり、<InlineMath math="1, 2, 3/2, 5/3, 8/5, \ldots" /> と隣り合うフィボナッチ数の比になる。</p>
 
             </ContentBox>
 
@@ -157,7 +157,7 @@ export default function InfiniteContinuedFractions() {
             <ContentBox type="remark" title={<span><InlineMath math="\pi" /> と <InlineMath math="e" /> の連分数</span>}>
                 <p><InlineMath math="\pi" /> の部分商 <InlineMath math="3, 7, 15, 1, 292, 1, 1, 1, 2, \ldots" /> には、規則性が何も知られていません。一方、自然対数の底 <InlineMath math="e" /> は</p>
                 <BlockMath math="e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, \ldots]" />
-                <p className="mt-2">という規則正しい展開をもつことをオイラーが示しました。<InlineMath math="\pi" /> の収束子 <InlineMath math="355/113" /> は5世紀の中国の祖沖之が「密率」として用いた値で、小数第6位まで正しい驚くべき近似です。これは直後の部分商 <InlineMath math="292" /> が非常に大きいためで、その理由は §7.3 で明らかになります。</p>
+                <p className="mt-2">という規則正しい展開をもつことをオイラーが示しました。<InlineMath math="\pi" /> の近似分数 <InlineMath math="355/113" /> は5世紀の中国の祖沖之が「密率」として用いた値で、小数第6位まで正しい驚くべき近似です。これは直後の部分商 <InlineMath math="292" /> が非常に大きいためで、その理由は §7.3 で明らかになります。</p>
 
             </ContentBox>
 
@@ -165,7 +165,7 @@ export default function InfiniteContinuedFractions() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>実数 <InlineMath math="x" /> の連分数展開は <InlineMath math="a_k = \lfloor x_k \rfloor" />、<InlineMath math="x_{k+1} = 1/(x_k - a_k)" /> のくり返しで得られる。</li>
                     <li><InlineMath math="x" /> が無理数なら展開は無限に続き、<InlineMath math="x = [a_0; \ldots, a_{k-1}, x_k]" /> が成り立つ（Proposition 7.2-1）。</li>
-                    <li>収束子は <InlineMath math="|x - p_k/q_k| < 1/(q_k q_{k+1})" /> をみたし、<InlineMath math="x" /> の両側に交互に並んで <InlineMath math="x" /> に収束する（Theorem 7.2-1）。</li>
+                    <li>近似分数は <InlineMath math="|x - p_k/q_k| < 1/(q_k q_{k+1})" /> をみたし、<InlineMath math="x" /> の両側に交互に並んで <InlineMath math="x" /> に収束する（Theorem 7.2-1）。</li>
                     <li>任意の部分商の列は一つの無理数を定め、その展開はもとの列に一致する（Theorem 7.2-2）。無理数と無限単純連分数は一対一に対応する。</li>
                 </ul>
             </ContentBox>

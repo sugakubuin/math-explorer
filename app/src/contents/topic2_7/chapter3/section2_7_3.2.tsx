@@ -124,7 +124,7 @@ export default function FundamentalTheoremOfArithmetic() {
 
             <ContentBox type="proposition" title="Proposition 3.2-2 (素因数分解による最大公約数と最小公倍数)">
                 <p>正の整数 <InlineMath math="a = p_1^{e_1} \cdots p_k^{e_k}" />、<InlineMath math="b = p_1^{f_1} \cdots p_k^{f_k}" />（<InlineMath math="e_i, f_i \geq 0" />）について</p>
-                <BlockMath math="\gcd(a, b) = \prod_{i=1}^{k} p_i^{\min(e_i, f_i)}, \quad \mathrm{lcm}(a, b) = \prod_{i=1}^{k} p_i^{\max(e_i, f_i)}" />
+                <BlockMath math="\begin{aligned} \gcd(a, b) &= \prod_{i=1}^{k} p_i^{\min(e_i, f_i)}, \\ \mathrm{lcm}(a, b) &= \prod_{i=1}^{k} p_i^{\max(e_i, f_i)} \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
 
             </ContentBox>
@@ -143,7 +143,7 @@ export default function FundamentalTheoremOfArithmetic() {
 
             <ContentBox type="example" title="Example 3.2-4 (指数による計算)">
                 <p><InlineMath math="360 = 2^3 \times 3^2 \times 5^1 \times 7^0" />、<InlineMath math="504 = 2^3 \times 3^2 \times 5^0 \times 7^1" /> である。Proposition 3.2-2 より</p>
-                <BlockMath math="\gcd(360, 504) = 2^3 \times 3^2 = 72, \quad \mathrm{lcm}(360, 504) = 2^3 \times 3^2 \times 5 \times 7 = 2520" />
+                <BlockMath math="\begin{aligned} \gcd(360, 504) &= 2^3 \times 3^2 = 72, \\ \mathrm{lcm}(360, 504) &= 2^3 \times 3^2 \times 5 \times 7 \\ &= 2520 \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="72 \times 2520 = 181440 = 360 \times 504" /> であり、Theorem 1.2-1 が成り立っている。</p>
 
             </ContentBox>

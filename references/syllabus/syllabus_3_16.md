@@ -230,8 +230,8 @@
 - **2. 余極限の応用**
   - Remark (圏論的な視点での代数構造：環論・群論・加群論で登場する「商」「テンソル積」「自由生成」などの構成が余極限として統一的に記述できる；ホモロジー代数（§8.4，5-10）ではこれらが系統的に展開される)
 
-### §5.4 極限の保存
-**内容:** 随伴関手による極限および余極限の保存定理
+### §5.4 関手と極限の保存
+**内容:** 関手が極限を保存・反映することの定義と、hom関手による極限の保存
 
 - **1. 関手による極限の保存**
   - Definition 5.4-1 (極限保存関手：関手 $F : \mathcal{C} \to \mathcal{D}$ が $\mathcal{J}$-型極限を保存するとは，$\mathcal{C}$ の任意の $\mathcal{J}$-型極限 $(L, \{\pi_j\})$ を $\mathcal{D}$ の $\mathcal{J}$-型極限 $(F(L), \{F(\pi_j)\})$ に送ること；すなわち $F$ が極限錐を極限錐に送ること)
@@ -281,7 +281,7 @@
 - **2. 随伴関手と極限の保存（再訪）**
   - Proof (Theorem 5.4-1 の証明：$F \dashv G$ とする；$D : \mathcal{J} \to \mathcal{D}$ の極限 $(L, \pi)$ に対して $(G(L), G(\pi))$ が $G \circ D$ の極限であることを hom 全単射と極限の普遍性から示す)
   - Proof ($\mathrm{Hom}_\mathcal{C}(A, G(L)) \cong \mathrm{Hom}_\mathcal{D}(F(A), L) \cong \mathrm{Cone}_\mathcal{D}(F(A), D) \cong \mathrm{Cone}_\mathcal{C}(A, G \circ D) \cong \mathrm{Hom}_\mathcal{C}(A, \varprojlim(G \circ D))$；米田の補題より $G(L) \cong \varprojlim(G \circ D)$（自然に）)
-  - Remark (随伴関手定理の予告：逆に「（余）極限を保存する関手は（左/右）随伴をもつ」という随伴関手定理（Freydの定理）がある；関数解析のハーン-バナッハの定理・代数的トポロジーの Kan 拡張など，多くの数学的構成が随伴として理解できる)
+  - Remark (随伴関手定理の予告：逆に「（余）極限を保存する関手は（左/右）随伴をもつ」という随伴関手定理（Freydの定理）がある；関数解析のハーン＝バナッハの定理・代数的トポロジーの Kan 拡張など，多くの数学的構成が随伴として理解できる)
 
 ---
 
@@ -349,7 +349,7 @@
   - Proposition 8.2-1 ($\mathcal{A}$ がアーベル圏で $\mathcal{C}$ が小圏ならば関手圏 $[\mathcal{C}, \mathcal{A}]$ もアーベル圏：各対象ごとに演算を定義すると pointwise にアーベル圏の構造が引き継がれる)
   - Proof (hom 集合の加群構造：$(\eta + \mu)_A = \eta_A + \mu_A$ と定める；核・余核の pointwise な定義；自然変換の自然性が演算で保存されることを確認)
 
-### §8.3 完全系列とスネークの補題
+### §8.3 完全系列と蛇の補題
 **内容:** 完全系列の概念とホモロジー代数の重要補題
 
 - **1. 完全系列の定義**
@@ -357,10 +357,10 @@
   - Example 8.3-1 (短完全系列：$0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ が短完全系列であるとは $f$ が単射，$g$ が全射，かつ $\mathrm{Im}f = \ker g$；$\mathbf{Ab}$ では「$C \cong B/f(A)$」という含意；群論の同型定理（3-8・3-9）の完全系列言語への翻訳)
   - Example 8.3-2 (完全系列の例：$0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0$（$n$ 倍写像と商写像）；$0 \to \ker f \to A \xrightarrow{f} B \to \mathrm{coker}\,f \to 0$（任意の射 $f$ から）)
 
-- **2. スネークの補題**
-  - Theorem 8.3-1 (スネークの補題：可換図式 $0 \to A' \to B' \to C' \to 0$（上段），$0 \to A \to B \to C \to 0$（下段），縦射 $\alpha : A' \to A$，$\beta : B' \to B$，$\gamma : C' \to C$ があるとき，長完全系列 $0 \to \ker\alpha \to \ker\beta \to \ker\gamma \xrightarrow{\partial} \mathrm{coker}\,\alpha \to \mathrm{coker}\,\beta \to \mathrm{coker}\,\gamma \to 0$ が存在する；$\partial$ は「蛇の写像」)
+- **2. 蛇の補題**
+  - Theorem 8.3-1 (蛇の補題：可換図式 $0 \to A' \to B' \to C' \to 0$（上段），$0 \to A \to B \to C \to 0$（下段），縦射 $\alpha : A' \to A$，$\beta : B' \to B$，$\gamma : C' \to C$ があるとき，長完全系列 $0 \to \ker\alpha \to \ker\beta \to \ker\gamma \xrightarrow{\partial} \mathrm{coker}\,\alpha \to \mathrm{coker}\,\beta \to \mathrm{coker}\,\gamma \to 0$ が存在する；$\partial$ は「蛇の写像」)
   - Proof (蛇の写像の構成：$c' \in \ker\gamma$ に対して，$B'$ に $c'$ を持ち上げ（全射性），$B$ に送り（$\beta$），$A$ への持ち上げ（$B \to C$ の核の完全性），$\mathrm{coker}\,\alpha$ に射影する；各ステップで選択の任意性が消えることを確認する）
-  - Example 8.3-3 (スネークの補題の応用：短完全系列 $0 \to A' \to B' \to C' \to 0$ と $0 \to A \to B \to C \to 0$，縦準同型から $6$-項完全系列が得られる；ホモロジー代数での「コネクティング写像」の源泉)
+  - Example 8.3-3 (蛇の補題の応用：短完全系列 $0 \to A' \to B' \to C' \to 0$ と $0 \to A \to B \to C \to 0$，縦準同型から $6$-項完全系列が得られる；ホモロジー代数での「コネクティング写像」の源泉)
 
 ### §8.4 ホモロジー代数への接続
 **内容:** 鎖複体やコホモロジーの定義と分野間の橋渡し
@@ -369,9 +369,9 @@
   - Definition 8.4-1 (鎖複体：アーベル圏 $\mathcal{A}$ の鎖複体 $C_\bullet$ とは，対象の列 $\cdots \to C_{n+1} \xrightarrow{d_{n+1}} C_n \xrightarrow{d_n} C_{n-1} \to \cdots$ で $d_n \circ d_{n+1} = 0$（境界射の二重合成が零）を満たすもの；コホモロジー複体（$C^\bullet$）は添字方向が逆)
   - Definition 8.4-2 (ホモロジー群：$n$ 次ホモロジーは $H_n(C_\bullet) = \ker d_n / \mathrm{Im}\, d_{n+1}$（アーベル圏での商）；完全性の「欠如」を測る量；$H_n = 0 \Leftrightarrow d_n$ の前後が完全であること)
   - Example 8.4-1 (単体ホモロジーの導入：位相空間の三角形分割から鎖複体 $C_\bullet$ を構成；$C_n$ は $n$ 次元単体の形式的整数結合；$d_n$ は境界写像；$H_n$ が位相不変量（代数的トポロジー 4-8 のホモロジー群）に対応)
-  - Remark (ホモロジー代数の圏論的意義：アーベル圏の公理が「核・像・商が適切に振る舞う」ことを保証し，スネークの補題や完全系列の操作が一般的に機能する；3-9 の環論・加群論での具体的な計算が，圏論的言語で抽象化・統一される；ホモロジー代数（5-10）では導来圏・射影分解・Ext・Tor 関手が体系化される)
+  - Remark (ホモロジー代数の圏論的意義：アーベル圏の公理が「核・像・商が適切に振る舞う」ことを保証し，蛇の補題や完全系列の操作が一般的に機能する；3-9 の環論・加群論での具体的な計算が，圏論的言語で抽象化・統一される；ホモロジー代数（5-10）では導来圏・射影分解・Ext・Tor 関手が体系化される)
 
 - **2. 長完全系列と接続**
-  - Theorem 8.4-1 (短完全系列からの長完全系列：短完全系列 $0 \to A \to B \to C \to 0$ に（各次元で適用可能な）鎖複体の構造があるとき，ホモロジーの長完全系列 $\cdots \to H_n(A) \to H_n(B) \to H_n(C) \xrightarrow{\partial} H_{n-1}(A) \to \cdots$ が得られる；$\partial$ はスネークの補題から構成されるコネクティング写像)
-  - Proof (スネークの補題を各次数で繰り返す；コネクティング写像の自然性（選択によらないこと）と長完全系列の完全性を段階的に確認する)
-  - Example 8.4-2 (マイヤー・ビートリス系列の予告：空間 $X = U \cup V$ の分割から短完全系列 $0 \to C_\bullet(U \cap V) \to C_\bullet(U) \oplus C_\bullet(V) \to C_\bullet(X) \to 0$ が得られる；定理 8.4-1 を適用すると $\cdots \to H_n(U\cap V) \to H_n(U) \oplus H_n(V) \to H_n(X) \to H_{n-1}(U\cap V) \to \cdots$（マイヤー・ビートリス系列）；代数的トポロジー（4-9）への接続)
+  - Theorem 8.4-1 (短完全系列からの長完全系列：短完全系列 $0 \to A \to B \to C \to 0$ に（各次元で適用可能な）鎖複体の構造があるとき，ホモロジーの長完全系列 $\cdots \to H_n(A) \to H_n(B) \to H_n(C) \xrightarrow{\partial} H_{n-1}(A) \to \cdots$ が得られる；$\partial$ は蛇の補題から構成されるコネクティング写像)
+  - Proof (蛇の補題を各次数で繰り返す；コネクティング写像の自然性（選択によらないこと）と長完全系列の完全性を段階的に確認する)
+  - Example 8.4-2 (マイヤー＝ビートリス系列の予告：空間 $X = U \cup V$ の分割から短完全系列 $0 \to C_\bullet(U \cap V) \to C_\bullet(U) \oplus C_\bullet(V) \to C_\bullet(X) \to 0$ が得られる；定理 8.4-1 を適用すると $\cdots \to H_n(U\cap V) \to H_n(U) \oplus H_n(V) \to H_n(X) \to H_{n-1}(U\cap V) \to \cdots$（マイヤー＝ビートリス系列）；代数的トポロジー（4-9）への接続)

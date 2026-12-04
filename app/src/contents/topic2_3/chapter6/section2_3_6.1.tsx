@@ -36,7 +36,7 @@ export default function DefinitionOfDifferentiability() {
                 <p><InlineMath math="f(x) = x^n" /> (<InlineMath math="n" /> は自然数) について、二項定理により</p>
                 <BlockMath math="(x + h)^n - x^n = \sum_{k=1}^{n}\binom{n}{k}x^{n-k}h^k" />
                 <p className="mt-2">であるから、</p>
-                <BlockMath math="\frac{(x + h)^n - x^n}{h} = nx^{n-1} + \sum_{k=2}^{n}\binom{n}{k}x^{n-k}h^{k-1} \to nx^{n-1} \quad (h \to 0)" />
+                <BlockMath math="\begin{aligned} \frac{(x + h)^n - x^n}{h} &= nx^{n-1} + \sum_{k=2}^{n}\binom{n}{k}x^{n-k}h^{k-1} \to nx^{n-1} \\ &\quad (h \to 0) \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="f'(x) = nx^{n-1}" /> を得る。一方、<InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で <InlineMath math="\dfrac{f(h) - f(0)}{h} = \dfrac{|h|}{h}" /> であり、<InlineMath math="h \to +0" /> で <InlineMath math="1" />、<InlineMath math="h \to -0" /> で <InlineMath math="-1" /> に収束する。左右の極限が一致しないので、<InlineMath math="|x|" /> は <InlineMath math="0" /> で微分可能でない。</p>
             </ContentBox>
 
@@ -108,13 +108,13 @@ export default function DefinitionOfDifferentiability() {
 
             <ContentBox type="proof" title="Proof">
                 <p>和・差・定数倍は極限の線形性から従う。積については、</p>
-                <BlockMath math="\frac{f(a + h)g(a + h) - f(a)g(a)}{h} = f(a + h)\cdot\frac{g(a + h) - g(a)}{h} + \frac{f(a + h) - f(a)}{h}\cdot g(a)" />
+                <BlockMath math="\begin{aligned} &\frac{f(a + h)g(a + h) - f(a)g(a)}{h} \\ &\quad = f(a + h)\cdot\frac{g(a + h) - g(a)}{h} \\ &\qquad + \frac{f(a + h) - f(a)}{h}\cdot g(a) \end{aligned}" />
                 <p className="mt-2">と変形し、<InlineMath math="f" /> が <InlineMath math="a" /> で連続である（Theorem 6.1-1）ことから、<InlineMath math="h \to 0" /> で <InlineMath math="f(a)g'(a) + f'(a)g(a)" /> に収束する。</p>
                 <p className="mt-2">商については、まず <InlineMath math="1/g" /> を考える。<InlineMath math="g" /> は <InlineMath math="a" /> で連続で <InlineMath math="g(a) \neq 0" /> であるから、<InlineMath math="a" /> の近くで <InlineMath math="g \neq 0" /> であり、</p>
-                <BlockMath math="\frac{1}{h}\left(\frac{1}{g(a + h)} - \frac{1}{g(a)}\right) = -\frac{g(a + h) - g(a)}{h}\cdot\frac{1}{g(a + h)g(a)} \to -\frac{g'(a)}{g(a)^2}" />
+                <BlockMath math="\begin{aligned} &\frac{1}{h}\left(\frac{1}{g(a + h)} - \frac{1}{g(a)}\right) \\ &\quad = -\frac{g(a + h) - g(a)}{h}\cdot\frac{1}{g(a + h)g(a)} \to -\frac{g'(a)}{g(a)^2} \end{aligned}" />
                 <p className="mt-2">となる。これに積の公式を適用して <InlineMath math="(f/g)'" /> を得る。</p>
                 <p className="mt-2">合成については、<InlineMath math="b = f(a)" /> とおき、<InlineMath math="\varphi(y) = \dfrac{g(y) - g(b)}{y - b}" /> (<InlineMath math="y \neq b" />)、<InlineMath math="\varphi(b) = g'(b)" /> と定める。<InlineMath math="g" /> が <InlineMath math="b" /> で微分可能であるから <InlineMath math="\varphi" /> は <InlineMath math="b" /> で連続であり、すべての <InlineMath math="y" /> について <InlineMath math="g(y) - g(b) = \varphi(y)(y - b)" /> が成り立つ。したがって</p>
-                <BlockMath math="\frac{g(f(a + h)) - g(f(a))}{h} = \varphi(f(a + h))\cdot\frac{f(a + h) - f(a)}{h}" />
+                <BlockMath math="\begin{aligned} &\frac{g(f(a + h)) - g(f(a))}{h} \\ &\quad = \varphi(f(a + h))\cdot\frac{f(a + h) - f(a)}{h} \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="f" /> が <InlineMath math="a" /> で連続であるから <InlineMath math="f(a + h) \to b" />、<InlineMath math="\varphi" /> の連続性から <InlineMath math="\varphi(f(a + h)) \to \varphi(b) = g'(b)" /> となる。よって右辺は <InlineMath math="g'(f(a))f'(a)" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -123,7 +123,7 @@ export default function DefinitionOfDifferentiability() {
 
             <ContentBox type="example" title="Example 6.1-4 (連鎖律の確認)">
                 <p><InlineMath math="f(x) = \sin(x^2)" /> は、<InlineMath math="u(x) = x^2" /> と <InlineMath math="s(y) = \sin y" /> の合成 <InlineMath math="s \circ u" /> である。点 <InlineMath math="a" /> で <InlineMath math="b = a^2" /> とおくと、補助関数 <InlineMath math="\varphi(y) = \dfrac{\sin y - \sin b}{y - b}" /> (<InlineMath math="y \neq b" />)、<InlineMath math="\varphi(b) = \cos b" /> は <InlineMath math="b" /> で連続であり、</p>
-                <BlockMath math="\dfrac{f(a + h) - f(a)}{h} = \varphi((a + h)^2)\cdot\dfrac{(a + h)^2 - a^2}{h} \to \cos(a^2)\cdot 2a" />
+                <BlockMath math="\begin{aligned} \dfrac{f(a + h) - f(a)}{h} &= \varphi((a + h)^2)\cdot\dfrac{(a + h)^2 - a^2}{h} \\ &\to \cos(a^2)\cdot 2a \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="f'(x) = 2x\cos(x^2)" /> である。</p>
             </ContentBox>
 

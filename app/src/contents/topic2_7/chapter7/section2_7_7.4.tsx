@@ -114,7 +114,7 @@ export default function PeriodicContinuedFractions() {
                 <p>(1) Example 7.2-1 より <InlineMath math="\sqrt{2} = [1; \overline{2}]" /> であり、周期は <InlineMath math="1" /> である。</p>
                 <p className="mt-2">(2) Example 7.2-4 より黄金比 <InlineMath math="= [\overline{1}]" /> であり、純周期である。</p>
                 <p className="mt-2">(3) <InlineMath math="\sqrt{3} = 1.732\ldots" /> を展開すると、<InlineMath math="a_0 = 1" />、</p>
-                <BlockMath math="x_1 = \frac{1}{\sqrt{3} - 1} = \frac{\sqrt{3} + 1}{2} = 1.366\ldots, \quad a_1 = 1, \quad x_2 = \frac{1}{\frac{\sqrt{3} + 1}{2} - 1} = \frac{2}{\sqrt{3} - 1} = \sqrt{3} + 1, \quad a_2 = 2" />
+                <BlockMath math="\begin{aligned} x_1 &= \frac{1}{\sqrt{3} - 1} = \frac{\sqrt{3} + 1}{2} = 1.366\ldots, \\ a_1 &= 1, \\ x_2 &= \frac{1}{\frac{\sqrt{3} + 1}{2} - 1} = \frac{2}{\sqrt{3} - 1} \\ &= \sqrt{3} + 1, \\ a_2 &= 2 \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="x_3 = 1/(\sqrt{3} - 1) = x_1" /> となる。よって <InlineMath math="\sqrt{3} = [1; \overline{1, 2}]" /> であり、周期は <InlineMath math="2" /> である。</p>
 
             </ContentBox>
@@ -130,10 +130,10 @@ export default function PeriodicContinuedFractions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="x = [a_0; \ldots, a_{k-1}, \overline{b_0, \ldots, b_{l-1}}]" /> とし、純周期部分を <InlineMath math="y = [\overline{b_0, \ldots, b_{l-1}}]" /> とおく。Theorem 7.2-2 の証明で見たように、無限連分数の末尾の値 <InlineMath math="\alpha_j" /> は <InlineMath math="\alpha_j = a_j + 1/\alpha_{j+1}" /> をみたすので、<InlineMath math="y = [b_0; \ldots, b_{l-1}, y]" /> であり、<InlineMath math="y > 1" /> は無理数である（Theorem 7.2-2）。</p>
-                <p className="mt-2"><InlineMath math="[b_0; \ldots, b_{l-1}]" /> の収束子の分子・分母を <InlineMath math="p'_j, q'_j" /> とすると、Theorem 7.1-2 より</p>
+                <p className="mt-2"><InlineMath math="[b_0; \ldots, b_{l-1}]" /> の近似分数の分子・分母を <InlineMath math="p'_j, q'_j" /> とすると、Theorem 7.1-2 より</p>
                 <BlockMath math="y = \frac{y p'_{l-1} + p'_{l-2}}{y q'_{l-1} + q'_{l-2}}" />
                 <p className="mt-2">であり、分母を払うと <InlineMath math="q'_{l-1} y^2 + (q'_{l-2} - p'_{l-1}) y - p'_{l-2} = 0" /> である。<InlineMath math="q'_{l-1} \geq 1" /> なのでこれは整数係数の2次方程式であり、<InlineMath math="y" /> は二次無理数である。</p>
-                <p className="mt-2"><InlineMath math="k = 0" /> なら <InlineMath math="x = y" /> で証明は終わる。<InlineMath math="k \geq 1" /> なら、<InlineMath math="[a_0; \ldots, a_{k-1}]" /> の収束子の分子・分母を <InlineMath math="p_j, q_j" /> とすると、Theorem 7.1-2 より</p>
+                <p className="mt-2"><InlineMath math="k = 0" /> なら <InlineMath math="x = y" /> で証明は終わる。<InlineMath math="k \geq 1" /> なら、<InlineMath math="[a_0; \ldots, a_{k-1}]" /> の近似分数の分子・分母を <InlineMath math="p_j, q_j" /> とすると、Theorem 7.1-2 より</p>
                 <BlockMath math="x = [a_0; \ldots, a_{k-1}, y] = \frac{y p_{k-1} + p_{k-2}}{y q_{k-1} + q_{k-2}}" />
                 <p className="mt-2">である。Theorem 7.1-3 より <InlineMath math="p_{k-1} q_{k-2} - p_{k-2} q_{k-1} = \pm 1 \neq 0" /> なので、Lemma 7.4-2 (3) より <InlineMath math="x" /> は二次無理数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -168,8 +168,8 @@ export default function PeriodicContinuedFractions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>@@第1段：<InlineMath math="x" /> の標準的な表示。@@Lemma 7.4-1 より <InlineMath math="x = (a + b\sqrt{d_1})/c" />（<InlineMath math="a, b, c" /> は整数、<InlineMath math="b, c \neq 0" />、<InlineMath math="d_1" /> は平方数でない正の整数）と書ける。<InlineMath math="b > 0" /> なら <InlineMath math="b\sqrt{d_1} = \sqrt{b^2 d_1}" />、<InlineMath math="b < 0" /> なら分子と分母の符号を変えることで、<InlineMath math="x = (P + \sqrt{D})/Q" />（<InlineMath math="P, Q" /> は整数、<InlineMath math="Q \neq 0" />、<InlineMath math="D" /> は平方数でない正の整数）と書ける。さらに分子と分母に <InlineMath math="|Q|" /> を掛けて</p>
-                <BlockMath math="x = \frac{P_0 + \sqrt{d}}{Q_0}, \quad P_0 = P|Q|, \quad Q_0 = Q|Q|, \quad d = DQ^2" />
+                <p><b>第1段：<InlineMath math="x" /> の標準的な表示。</b>Lemma 7.4-1 より <InlineMath math="x = (a + b\sqrt{d_1})/c" />（<InlineMath math="a, b, c" /> は整数、<InlineMath math="b, c \neq 0" />、<InlineMath math="d_1" /> は平方数でない正の整数）と書ける。<InlineMath math="b > 0" /> なら <InlineMath math="b\sqrt{d_1} = \sqrt{b^2 d_1}" />、<InlineMath math="b < 0" /> なら分子と分母の符号を変えることで、<InlineMath math="x = (P + \sqrt{D})/Q" />（<InlineMath math="P, Q" /> は整数、<InlineMath math="Q \neq 0" />、<InlineMath math="D" /> は平方数でない正の整数）と書ける。さらに分子と分母に <InlineMath math="|Q|" /> を掛けて</p>
+                <BlockMath math="\begin{aligned} x &= \frac{P_0 + \sqrt{d}}{Q_0}, \quad P_0 = P|Q|, \quad Q_0 = Q|Q|, \\ d &= DQ^2 \end{aligned}" />
                 <p className="mt-2">とすると、<InlineMath math="d - P_0^2 = Q^2(D - P^2)" /> は <InlineMath math="Q_0" /> で割り切れる。よって、整数 <InlineMath math="P_0" />、<InlineMath math="Q_0 \neq 0" /> と平方数でない正の整数 <InlineMath math="d" /> により、<InlineMath math="Q_0 \mid d - P_0^2" /> をみたす表示 <InlineMath math="x = (P_0 + \sqrt{d})/Q_0" /> が得られる。</p>
                 <p className="mt-2"><b>第2段：完全商の表示。</b>連分数展開の部分商を <InlineMath math="a_k" /> とし、整数 <InlineMath math="P_k" />、<InlineMath math="Q_k" /> を</p>
                 <BlockMath math="P_{k+1} = a_k Q_k - P_k, \quad Q_{k+1} = \frac{d - P_{k+1}^2}{Q_k}" />

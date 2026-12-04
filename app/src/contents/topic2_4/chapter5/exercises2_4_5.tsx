@@ -24,10 +24,10 @@ export default function Exercises2_4_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>カントールの定理とシュレーダー・ベルンシュタインの定理を述べよ。</p>
+                    <p>カントールの定理とシュレーダー＝ベルンシュタインの定理を述べよ。</p>
                     <ExerciseSolution>
                         <p>カントールの定理：任意の集合 <InlineMath math="A" /> について <InlineMath math="|A| < |\mathcal{P}(A)|" /> である。すなわち、<InlineMath math="A" /> から <InlineMath math="\mathcal{P}(A)" /> への全単射は存在しない（Theorem 5.4-1）。</p>
-                        <p className="mt-2">シュレーダー・ベルンシュタインの定理：単射 <InlineMath math="f: A \to B" /> と単射 <InlineMath math="g: B \to A" /> が存在するならば、<InlineMath math="A" /> と <InlineMath math="B" /> は対等である（Theorem 5.5-1）。</p>
+                        <p className="mt-2">シュレーダー＝ベルンシュタインの定理：単射 <InlineMath math="f: A \to B" /> と単射 <InlineMath math="g: B \to A" /> が存在するならば、<InlineMath math="A" /> と <InlineMath math="B" /> は対等である（Theorem 5.5-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -59,7 +59,7 @@ export default function Exercises2_4_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={6}>
                     <p><InlineMath math="[0, 1]" /> と <InlineMath math="[0, 1)" /> が対等であることを、次の 2 通りで示せ。</p>
-                    <p className="mt-2">(1) シュレーダー・ベルンシュタインの定理を用いる。</p>
+                    <p className="mt-2">(1) シュレーダー＝ベルンシュタインの定理を用いる。</p>
                     <p className="mt-2">(2) 全単射を具体的に構成する。</p>
                     <ExerciseSolution>
                         <p>(1) 包含写像 <InlineMath math="[0, 1) \to [0, 1]" /> は単射である。<InlineMath math="g(x) = \frac{x}{2}" /> は <InlineMath math="[0, 1]" /> から <InlineMath math="\left[0, \frac{1}{2}\right] \subset [0, 1)" /> への単射である。Theorem 5.5-1 より対等である（Example 5.5-1）。</p>
@@ -71,7 +71,7 @@ export default function Exercises2_4_Chapter5() {
                     <p><InlineMath math="|A| = 2" />、<InlineMath math="|B| = 3" /> とする。<InlineMath math="|A \times B|" />、<InlineMath math="|A^B|" />、<InlineMath math="|B^A|" />、<InlineMath math="|\mathcal{P}(B)|" /> を求めよ。ここで <InlineMath math="A^B" /> は <InlineMath math="B" /> から <InlineMath math="A" /> への写像全体である。</p>
                     <ExerciseSolution>
                         <p>Definition 5.1-4 より</p>
-                        <BlockMath math="|A \times B| = 2 \cdot 3 = 6, \quad |A^B| = 2^3 = 8, \quad |B^A| = 3^2 = 9" />
+                        <BlockMath math="\begin{aligned} |A \times B| &= 2 \cdot 3 = 6, \quad |A^B| = 2^3 = 8, \\ |B^A| &= 3^2 = 9 \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="B" /> の各元の行き先を <InlineMath math="A" /> から独立に選ぶので <InlineMath math="|A^B| = 2^3" /> となる。</p>
                         <p className="mt-2"><InlineMath math="\mathcal{P}(B)" /> は特性関数を通じて <InlineMath math="\{0, 1\}^B" /> と対等なので、<InlineMath math="|\mathcal{P}(B)| = 2^3 = 8" /> である（Proposition 5.1-4、Example 5.1-6）。</p>
                     </ExerciseSolution>

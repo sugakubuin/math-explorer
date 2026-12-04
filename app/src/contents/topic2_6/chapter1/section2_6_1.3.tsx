@@ -45,7 +45,7 @@ export default function ExactEquations() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="F" /> は <InlineMath math="C^1" /> 級なので全微分可能であり、連鎖律（2-2 微分積分学II 第5章）より</p>
-                <BlockMath math="\frac{d}{dx}F(x, y(x)) = F_x(x, y(x)) + F_y(x, y(x))\,y'(x) = M(x, y(x)) + N(x, y(x))\,y'(x)" />
+                <BlockMath math="\begin{aligned} \frac{d}{dx}F(x, y(x)) &= F_x(x, y(x)) + F_y(x, y(x))\,y'(x) \\ &= M(x, y(x)) + N(x, y(x))\,y'(x) \end{aligned}" />
                 <p className="mt-2">が成り立つ。(1) は右辺が恒等的に 0 であることを意味し、それは平均値の定理により <InlineMath math="F(x, y(x))" /> が定数であることと同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -78,8 +78,8 @@ export default function ExactEquations() {
                 <p className="mt-2">（十分性）点 <InlineMath math="(x_0, y_0) \in D" /> を一つ固定し、</p>
                 <BlockMath math="F(x, y) = \int_{x_0}^{x} M(s, y_0)\,ds + \int_{y_0}^{y} N(x, t)\,dt" />
                 <p className="mt-2">と定める。<InlineMath math="D" /> は長方形なので、積分路の線分はすべて <InlineMath math="D" /> に含まれる。第1項は <InlineMath math="y" /> によらず、第2項は微分積分学の基本定理により <InlineMath math="y" /> で偏微分すると <InlineMath math="N(x, y)" /> になるので、<InlineMath math="F_y = N" /> である。</p>
-                <p className="mt-2">次に <InlineMath math="x" /> で偏微分する。第1項の偏導関数は <InlineMath math="M(x, y_0)" /> である。第2項を <InlineMath math="\Phi(x) = \int_{y_0}^{y} N(x, t)\,dt" />（<InlineMath math="y" /> は固定）とおく。<InlineMath math="N_x" /> は連続なので、長方形上の重積分の累次積分の順序を交換でき（2-2 微分積分学II 第12章）、</p>
-                <BlockMath math="\int_{x_0}^{x}\left(\int_{y_0}^{y} N_x(s, t)\,dt\right)ds = \int_{y_0}^{y}\bigl(N(x, t) - N(x_0, t)\bigr)\,dt = \Phi(x) - \Phi(x_0)" />
+                <p className="mt-2">次に <InlineMath math="x" /> で偏微分する。第1項の偏導関数は <InlineMath math="M(x, y_0)" /> である。第2項を <InlineMath math="\Phi(x) = \int_{y_0}^{y} N(x, t)\,dt" />（<InlineMath math="y" /> は固定）とおく。<InlineMath math="N_x" /> は連続なので、長方形上の重積分の累次積分の順序を交換でき（2-2 微分積分学II 第10章）、</p>
+                <BlockMath math="\begin{aligned} \int_{x_0}^{x}\left(\int_{y_0}^{y} N_x(s, t)\,dt\right)ds &= \int_{y_0}^{y}\bigl(N(x, t) - N(x_0, t)\bigr)\,dt \\ &= \Phi(x) - \Phi(x_0) \end{aligned}" />
                 <p className="mt-2">が成り立つ。左辺の内側の積分は <InlineMath math="s" /> の連続関数なので、微分積分学の基本定理により <InlineMath math="\Phi'(x) = \int_{y_0}^{y} N_x(x, t)\,dt" /> である。仮定 <InlineMath math="N_x = M_y" /> を使うと</p>
                 <BlockMath math="\Phi'(x) = \int_{y_0}^{y} M_y(x, t)\,dt = M(x, y) - M(x, y_0)" />
                 <p className="mt-2">となる。したがって <InlineMath math="F_x = M(x, y_0) + M(x, y) - M(x, y_0) = M(x, y)" /> である。<InlineMath math="F_x = M" />、<InlineMath math="F_y = N" /> は連続なので <InlineMath math="F" /> は <InlineMath math="C^1" /> 級であり、<InlineMath math="F" /> はポテンシャル関数である。</p>
@@ -149,7 +149,7 @@ export default function ExactEquations() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\mu = \mu(x)" /> は正で <InlineMath math="C^1" /> 級である。Theorem 1.3-1 より、<InlineMath math="\mu M\,dx + \mu N\,dy = 0" /> が完全であるためには <InlineMath math="(\mu M)_y = (\mu N)_x" /> であればよい。<InlineMath math="\mu" /> は <InlineMath math="y" /> によらないので</p>
-                <BlockMath math="(\mu M)_y - (\mu N)_x = \mu M_y - \mu' N - \mu N_x = \mu(M_y - N_x) - \mu' N" />
+                <BlockMath math="\begin{aligned} (\mu M)_y - (\mu N)_x &= \mu M_y - \mu' N - \mu N_x \\ &= \mu(M_y - N_x) - \mu' N \end{aligned}" />
                 <p className="mt-2">である。仮定より <InlineMath math="M_y - N_x = hN" /> であり、<InlineMath math="\mu' = h\mu" /> であるから、右辺は <InlineMath math="\mu hN - h\mu N = 0" /> となる。よって完全である。<InlineMath math="\mu(y)" /> の場合も、<InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えて同様に示せる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -107,7 +107,7 @@ export default function UndeterminedCoefficients() {
 
             <ContentBox type="example" title="Example 5.1-3 (共鳴の場合)">
                 <p><InlineMath math="y'' + y = \sin x" /> を考える。<InlineMath math="\sin x = \operatorname{Im}e^{ix}" /> であり、<InlineMath math="\mu = i" /> は <InlineMath math="p(\lambda) = \lambda^2 + 1" /> の単根なので <InlineMath math="s = 1" /> である。<InlineMath math="z = Axe^{ix}" /> とおき、<InlineMath math="z'' + z = e^{ix}" /> を解く。Lemma 4.2-1 より</p>
-                <BlockMath math="p(D)(Axe^{ix}) = e^{ix}\bigl((D + i)^2 + 1\bigr)(Ax) = e^{ix}(D^2 + 2iD)(Ax) = 2iAe^{ix}" />
+                <BlockMath math="\begin{aligned} p(D)(Axe^{ix}) &= e^{ix}\bigl((D + i)^2 + 1\bigr)(Ax) \\ &= e^{ix}(D^2 + 2iD)(Ax) = 2iAe^{ix} \end{aligned}" />
                 <p className="mt-2">であるから <InlineMath math="A = 1/(2i) = -i/2" /> である。</p>
                 <BlockMath math="z = -\frac{i}{2}x(\cos x + i\sin x) = \frac{x}{2}\sin x - \frac{i}{2}x\cos x" />
                 <p className="mt-2">の虚部をとって、特殊解 <InlineMath math="y_p = -\frac{x}{2}\cos x" /> を得る。直接代入すると <InlineMath math="y_p'' = \sin x + \frac{x}{2}\cos x" /> であり、<InlineMath math="y_p'' + y_p = \sin x" /> となる。</p>

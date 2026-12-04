@@ -7,7 +7,7 @@ export default function MoorePenrosePseudoinverse() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 逆行列は正方行列かつ正則な場合にしか定義されません。しかし、方程式 <InlineMath math="A\bm{x} = \bm{b}" /> において <InlineMath math="A" /> が長方行列（方程式の数と未知数の数が異なる）であったり、正則でなかったりする場合でも、「逆行列のようなもの」を考えて「最も妥当な解」を求めることができると便利です。
-                特異値分解を用いると、この「一般的な逆行列」である<strong>ムーア・ペンローズ擬逆行列</strong> (<InlineMath math="\text{Moore-Penrose pseudoinverse}" />) を自然に定義できます。
+                特異値分解を用いると、この「一般的な逆行列」である<strong>ムーア＝ペンローズ擬逆行列</strong> (<InlineMath math="\text{Moore-Penrose pseudoinverse}" />) を自然に定義できます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -18,9 +18,9 @@ export default function MoorePenrosePseudoinverse() {
                 逆行列は、正方行列で、かつ正則な場合にしか存在しません。そこで、特異値分解を使って、逆行列に代わる行列を構成してみましょう。非零の特異値だけを逆数にして、零の特異値はそのままにしておくのがポイントです。
             </p>
 
-            <ContentBox type="definition" title="Definition 14.4-1 （ムーア・ペンローズ擬逆行列）">
+            <ContentBox type="definition" title="Definition 14.4-1 （ムーア＝ペンローズ擬逆行列）">
                 <p className="leading-relaxed">
-                    <InlineMath math="m \times n" /> の実行列 <InlineMath math="A" /> の特異値分解を <InlineMath math="A = U \Sigma V^T" /> とする（<InlineMath math="\mathrm{rank}(A) = r" />）。このとき、<InlineMath math="A" /> の<b>ムーア・ペンローズ擬逆行列</b>（単に<b>擬逆行列</b>とも言う） <InlineMath math="A^+" /> は、次のように定義される <InlineMath math="n \times m" />行列である。
+                    <InlineMath math="m \times n" /> の実行列 <InlineMath math="A" /> の特異値分解を <InlineMath math="A = U \Sigma V^T" /> とする（<InlineMath math="\mathrm{rank}(A) = r" />）。このとき、<InlineMath math="A" /> の<b>ムーア＝ペンローズ擬逆行列</b>（単に<b>擬逆行列</b>とも言う） <InlineMath math="A^+" /> は、次のように定義される <InlineMath math="n \times m" />行列である。
                 </p>
                 <BlockMath math="A^+ = V \Sigma^+ U^T" />
                 <p className="leading-relaxed">
@@ -47,11 +47,11 @@ export default function MoorePenrosePseudoinverse() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                これらの例に共通する性質として、ムーア・ペンローズの4条件が得られます。
+                これらの例に共通する性質として、ムーア＝ペンローズの4条件が得られます。
             </p>
 
 
-            <ContentBox type="proposition" title="Proposition 14.4-1 （ムーア・ペンローズの4条件）">
+            <ContentBox type="proposition" title="Proposition 14.4-1 （ムーア＝ペンローズの4条件）">
                 <p>擬逆行列 <InlineMath math="A^+" /> は次の4条件を満たす。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li><InlineMath math="AA^+A=A" /></li>
@@ -119,7 +119,7 @@ export default function MoorePenrosePseudoinverse() {
                 <p className="leading-relaxed">
                     に帰着される。<InlineMath math="\mathrm{rank}(A) = r" /> であり、<InlineMath math="\Sigma" /> と <InlineMath math="\bm{c}" /> を成分で書き下すと、
                 </p>
-                <BlockMath math="\|\Sigma \bm{y} - \bm{c}\|^2 = \sum_{i=1}^r (\sigma_i y_i - c_i)^2 + \sum_{i=r+1}^m (0 \cdot y_i - c_i)^2" />
+                <BlockMath math="\begin{aligned} \|\Sigma \bm{y} - \bm{c}\|^2 &= \sum_{i=1}^r (\sigma_i y_i - c_i)^2 \\ &\quad + \sum_{i=r+1}^m (0 \cdot y_i - c_i)^2 \end{aligned}" />
                 <p className="leading-relaxed">
                     となる。右辺の第2項は <InlineMath math="\bm{y}" /> に依存しない定数であるため、これを最小にするには第1項を <InlineMath math="0" /> にすればよい。すなわち、
                 </p>
@@ -178,10 +178,10 @@ export default function MoorePenrosePseudoinverse() {
             {/* まとめ */}
             <ContentBox type="note" title="§14.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ムーア・ペンローズ擬逆行列 <InlineMath math="A^+" /> は、SVDを用いて <InlineMath math="A^+ = V \Sigma^+ U^T" /> と定義される。</li>
+                    <li>ムーア＝ペンローズ擬逆行列 <InlineMath math="A^+" /> は、SVDを用いて <InlineMath math="A^+ = V \Sigma^+ U^T" /> と定義される。</li>
                     <li>方程式 <InlineMath math="A\bm{x} = \bm{b}" /> の最小ノルム最小二乗解は <InlineMath math="\hat{\bm{x}} = A^+ \bm{b}" /> で一意に与えられる。</li>
                     <li><InlineMath math="A" /> が正則行列の場合、擬逆行列は通常の逆行列に一致する。</li>
-                    <li>擬逆行列はムーア・ペンローズの4条件を満たす（Proposition 14.4-1）。</li>
+                    <li>擬逆行列はムーア＝ペンローズの4条件を満たす（Proposition 14.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

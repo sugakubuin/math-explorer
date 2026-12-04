@@ -32,7 +32,7 @@ export default function Exercises1_2_Chapter3() {
                         <BlockMath math="\int_a^b f(x)\,dx = F(b) - F(a)" />
                         <p className="mt-2">が成り立つ（Theorem 3.3-2）。</p>
                         <p className="mt-2"><InlineMath math="F(x) = x^3 - x^2 + x" /> は <InlineMath math="3x^2 - 2x + 1" /> の原始関数なので</p>
-                        <BlockMath math="\int_0^2 (3x^2 - 2x + 1)\,dx = \Bigl[x^3 - x^2 + x\Bigr]_0^2 = 8 - 4 + 2 = 6" />
+                        <BlockMath math="\begin{aligned} \int_0^2 (3x^2 - 2x + 1)\,dx &= \Bigl[x^3 - x^2 + x\Bigr]_0^2 \\ &= 8 - 4 + 2 = 6 \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -50,7 +50,7 @@ export default function Exercises1_2_Chapter3() {
                         <BlockMath math="\int xe^{x^2}\,dx = \frac{1}{2}\int e^t\,dt = \frac{1}{2}e^{x^2} + C" />
                         <p className="mt-2">である。</p>
                         <p className="mt-4">(2) <InlineMath math="t = 2x + 1" /> とおくと <InlineMath math="dt = 2\,dx" /> であり、<InlineMath math="x = 0, 1" /> に <InlineMath math="t = 1, 3" /> が対応する。Proposition 3.4-1 より</p>
-                        <BlockMath math="\int_0^1 (2x + 1)^3\,dx = \frac{1}{2}\int_1^3 t^3\,dt = \frac{1}{2}\Bigl[\frac{t^4}{4}\Bigr]_1^3 = \frac{81 - 1}{8} = 10" />
+                        <BlockMath math="\begin{aligned} \int_0^1 (2x + 1)^3\,dx &= \frac{1}{2}\int_1^3 t^3\,dt \\ &= \frac{1}{2}\Bigl[\frac{t^4}{4}\Bigr]_1^3 = \frac{81 - 1}{8} = 10 \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -64,7 +64,7 @@ export default function Exercises1_2_Chapter3() {
                         <BlockMath math="\int x\cos x\,dx = x\sin x - \int \sin x\,dx = x\sin x + \cos x + C" />
                         <p className="mt-2">である。</p>
                         <p className="mt-4">(2) <InlineMath math="f'(x) = x" />、<InlineMath math="g(x) = \log x" /> とすると <InlineMath math="f(x) = x^2/2" /> であり、Proposition 3.5-1 より</p>
-                        <BlockMath math="\int_1^e x\log x\,dx = \Bigl[\frac{x^2}{2}\log x\Bigr]_1^e - \int_1^e \frac{x}{2}\,dx = \frac{e^2}{2} - \frac{e^2 - 1}{4} = \frac{e^2 + 1}{4}" />
+                        <BlockMath math="\begin{aligned} \int_1^e x\log x\,dx &= \Bigl[\frac{x^2}{2}\log x\Bigr]_1^e - \int_1^e \frac{x}{2}\,dx \\ &= \frac{e^2}{2} - \frac{e^2 - 1}{4} = \frac{e^2 + 1}{4} \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -73,7 +73,7 @@ export default function Exercises1_2_Chapter3() {
                     <p>放物線 <InlineMath math="y = x^2" /> と直線 <InlineMath math="y = x + 2" /> で囲まれた図形の面積を求めよ。</p>
                     <ExerciseSolution>
                         <p>交点の <InlineMath math="x" /> 座標は <InlineMath math="x^2 = x + 2" />、すなわち <InlineMath math="(x - 2)(x + 1) = 0" /> より <InlineMath math="x = -1, 2" /> である。<InlineMath math="-1 \leq x \leq 2" /> では <InlineMath math="x + 2 \geq x^2" /> なので、Proposition 3.6-1 より</p>
-                        <BlockMath math="S = \int_{-1}^2 (x + 2 - x^2)\,dx = \Bigl[\frac{x^2}{2} + 2x - \frac{x^3}{3}\Bigr]_{-1}^2 = \frac{10}{3} - \left(-\frac{7}{6}\right) = \frac{9}{2}" />
+                        <BlockMath math="\begin{aligned} S &= \int_{-1}^2 (x + 2 - x^2)\,dx \\ &= \Bigl[\frac{x^2}{2} + 2x - \frac{x^3}{3}\Bigr]_{-1}^2 \\ &= \frac{10}{3} - \left(-\frac{7}{6}\right) = \frac{9}{2} \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -87,7 +87,7 @@ export default function Exercises1_2_Chapter3() {
                         <BlockMath math="V = \pi\int_0^4 (\sqrt{x})^2\,dx = \pi\Bigl[\frac{x^2}{2}\Bigr]_0^4 = 8\pi" />
                         <p className="mt-2">である。</p>
                         <p className="mt-4">(2) <InlineMath math="y' = x^{1/2}" /> なので <InlineMath math="1 + (y')^2 = 1 + x" /> である。Theorem 3.6-1 より</p>
-                        <BlockMath math="L = \int_0^3 \sqrt{1 + x}\,dx = \Bigl[\frac{2}{3}(1 + x)^{3/2}\Bigr]_0^3 = \frac{2}{3}(8 - 1) = \frac{14}{3}" />
+                        <BlockMath math="\begin{aligned} L &= \int_0^3 \sqrt{1 + x}\,dx = \Bigl[\frac{2}{3}(1 + x)^{3/2}\Bigr]_0^3 \\ &= \frac{2}{3}(8 - 1) = \frac{14}{3} \end{aligned}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

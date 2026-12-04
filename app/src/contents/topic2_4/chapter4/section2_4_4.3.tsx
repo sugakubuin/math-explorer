@@ -159,7 +159,7 @@ export default function LatticesAndBooleanAlgebras() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="a', a''" /> がともに <InlineMath math="a" /> の補元であるとする。このとき、分配律を用いて</p>
-                <BlockMath math="a' = a' \wedge 1 = a' \wedge (a \vee a'') = (a' \wedge a) \vee (a' \wedge a'') = 0 \vee (a' \wedge a'') = a' \wedge a''" />
+                <BlockMath math="\begin{aligned} a' &= a' \wedge 1 = a' \wedge (a \vee a'') \\ &= (a' \wedge a) \vee (a' \wedge a'') \\ &= 0 \vee (a' \wedge a'') = a' \wedge a'' \end{aligned}" />
                 <p className="mt-2">である。同様に <InlineMath math="a'' = a'' \wedge a'" /> である。したがって <InlineMath math="a' = a''" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -184,8 +184,8 @@ export default function LatticesAndBooleanAlgebras() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="a' \wedge b'" /> が <InlineMath math="a \vee b" /> の補元であることを示せば、補元の一意性により第1式が従う。分配律により</p>
-                <BlockMath math="(a \vee b) \vee (a' \wedge b') = (a \vee b \vee a') \wedge (a \vee b \vee b') = 1 \wedge 1 = 1" />
-                <BlockMath math="(a \vee b) \wedge (a' \wedge b') = (a \wedge a' \wedge b') \vee (b \wedge a' \wedge b') = 0 \vee 0 = 0" />
+                <BlockMath math="\begin{aligned} (a \vee b) \vee (a' \wedge b') &= (a \vee b \vee a') \wedge (a \vee b \vee b') \\ &= 1 \wedge 1 = 1 \end{aligned}" />
+                <BlockMath math="\begin{aligned} (a \vee b) \wedge (a' \wedge b') &= (a \wedge a' \wedge b') \vee (b \wedge a' \wedge b') \\ &= 0 \vee 0 = 0 \end{aligned}" />
                 <p className="mt-2">である。第2式は、<InlineMath math="a'" /> の補元が <InlineMath math="a" /> である（補元の定義が対称であるため）ことと第1式を <InlineMath math="a', b'" /> に適用して得られる <InlineMath math="(a' \vee b')' = a \wedge b" /> から、補元の一意性により従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

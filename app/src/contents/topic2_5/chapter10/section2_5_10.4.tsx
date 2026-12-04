@@ -70,7 +70,7 @@ export default function BanachFixedPointTheorem() {
                 <p>(存在) <InlineMath math="x_0 \in X" /> を任意にとり、<InlineMath math="x_{n+1} = f(x_n)" /> と定める。<InlineMath math="d(x_{n+1}, x_n) = d(f(x_n), f(x_{n-1})) \leq k\, d(x_n, x_{n-1})" /> であるから、繰り返し適用して</p>
                 <BlockMath math="d(x_{n+1}, x_n) \leq k^n d(x_1, x_0)" />
                 <p className="mt-2">を得る。<InlineMath math="m > n" /> に対し、三角不等式より</p>
-                <BlockMath math="d(x_m, x_n) \leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \leq \sum_{i=n}^{m-1} k^i\, d(x_1, x_0) \leq \frac{k^n}{1 - k}\, d(x_1, x_0)" />
+                <BlockMath math="\begin{aligned} d(x_m, x_n) &\leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \\ &\leq \sum_{i=n}^{m-1} k^i\, d(x_1, x_0) \\ &\leq \frac{k^n}{1 - k}\, d(x_1, x_0) \end{aligned}" />
                 <p className="mt-2">が成り立つ。<InlineMath math="k < 1" /> なので右辺は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束し、<InlineMath math="\{x_n\}" /> はコーシー列である。<InlineMath math="X" /> は完備なので、<InlineMath math="x = \lim x_n" /> が存在する。Proposition 10.4-1 より <InlineMath math="f" /> は連続であるから、</p>
                 <BlockMath math="f(x) = \lim_{n \to \infty} f(x_n) = \lim_{n \to \infty} x_{n+1} = x" />
                 <p className="mt-2">となり、<InlineMath math="x" /> は不動点である。</p>
@@ -126,7 +126,7 @@ export default function BanachFixedPointTheorem() {
                 <p>微分方程式 <InlineMath math="y' = F(x, y)" />、<InlineMath math="y(x_0) = y_0" /> の解を求める問題は、積分方程式</p>
                 <BlockMath math="y(x) = y_0 + \int_{x_0}^{x} F(t, y(t))\, dt" />
                 <p className="mt-2">の解を求める問題と同値です。右辺を <InlineMath math="y" /> から新しい関数への写像 <InlineMath math="T" /> とみなすと、解は <InlineMath math="T" /> の不動点です。</p>
-                <p className="mt-2"><InlineMath math="F" /> が <InlineMath math="y" /> について定数 <InlineMath math="L" /> のリプシッツ連続性（<InlineMath math="|F(x, y) - F(x, y')| \leq L |y - y'|" />）をもつとき、<InlineMath math="x_0" /> のまわりの十分短い区間 <InlineMath math="[x_0 - h, x_0 + h]" />（<InlineMath math="hL < 1" /> となるようにとる）上の連続関数の空間に一様距離を与えると、<InlineMath math="T" /> は縮小写像になります。Theorem 10.2-2 によりこの空間（の適切な閉部分集合）は完備なので、Theorem 10.4-1 により解が唯一存在することが従います。これが解の存在と一意性に関する<b>ピカール・リンデレーフの定理</b>の証明の骨格であり、逐次近似 <InlineMath math="y_{n+1} = T(y_n)" /> を <b>ピカールの逐次近似法</b> といいます。詳しい証明は、微分方程式論で扱います。</p>
+                <p className="mt-2"><InlineMath math="F" /> が <InlineMath math="y" /> について定数 <InlineMath math="L" /> のリプシッツ連続性（<InlineMath math="|F(x, y) - F(x, y')| \leq L |y - y'|" />）をもつとき、<InlineMath math="x_0" /> のまわりの十分短い区間 <InlineMath math="[x_0 - h, x_0 + h]" />（<InlineMath math="hL < 1" /> となるようにとる）上の連続関数の空間に一様距離を与えると、<InlineMath math="T" /> は縮小写像になります。Theorem 10.2-2 によりこの空間（の適切な閉部分集合）は完備なので、Theorem 10.4-1 により解が唯一存在することが従います。これが解の存在と一意性に関する<b>ピカール＝リンデレーフの定理</b>の証明の骨格であり、逐次近似 <InlineMath math="y_{n+1} = T(y_n)" /> を <b>ピカールの逐次近似法</b> といいます。詳しい証明は、微分方程式論で扱います。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.4 のまとめ">

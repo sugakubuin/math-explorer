@@ -62,7 +62,7 @@ export default function Exercises2_6_Chapter5() {
                     <p>初期値問題 <InlineMath math="y'' + 4y = \sin 2x" />、<InlineMath math="y(0) = 0" />、<InlineMath math="y'(0) = 0" /> を解け。また、解が有界でないことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mu = 2i" /> は特性多項式 <InlineMath math="\lambda^2 + 4" /> の単根なので、Theorem 5.1-1 にならって <InlineMath math="y_p = xw" />、<InlineMath math="w = A\cos 2x + B\sin 2x" /> とおく。<InlineMath math="w'' = -4w" /> なので</p>
-                        <BlockMath math="y_p'' + 4y_p = (2w' + xw'') + 4xw = 2w' = -4A\sin 2x + 4B\cos 2x" />
+                        <BlockMath math="\begin{aligned} y_p'' + 4y_p &= (2w' + xw'') + 4xw \\ &= 2w' = -4A\sin 2x + 4B\cos 2x \end{aligned}" />
                         <p className="mt-2">である。これが <InlineMath math="\sin 2x" /> に等しいので <InlineMath math="A = -1/4" />、<InlineMath math="B = 0" /> であり、<InlineMath math="y_p = -\frac{x}{4}\cos 2x" /> である。一般解は</p>
                         <BlockMath math="y = c_1\cos 2x + c_2\sin 2x - \frac{x}{4}\cos 2x" />
                         <p className="mt-2">である。<InlineMath math="y(0) = c_1 = 0" /> であり、<InlineMath math="y'(0) = 2c_2 - 1/4 = 0" /> より <InlineMath math="c_2 = 1/8" /> である。よって</p>
@@ -90,7 +90,7 @@ export default function Exercises2_6_Chapter5() {
                         <p><InlineMath math="g" /> を <InlineMath math="y'' + 3y' + 2y = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。特性根は <InlineMath math="-1, -2" /> なので <InlineMath math="g = c_1e^{-x} + c_2e^{-2x}" /> とおくと、<InlineMath math="c_1 + c_2 = 0" />、<InlineMath math="-c_1 - 2c_2 = 1" /> より <InlineMath math="c_1 = 1" />、<InlineMath math="c_2 = -1" /> であり、<InlineMath math="g(x) = e^{-x} - e^{-2x}" /> である。Proposition 5.3-1 より、<InlineMath math="t \leq x" /> で</p>
                         <BlockMath math="G(x, t) = g(x - t) = e^{-(x - t)} - e^{-2(x - t)}" />
                         <p className="mt-2">である。Theorem 5.3-1 より</p>
-                        <BlockMath math="y(x) = \int_0^x\bigl(e^{-(x - t)} - e^{-2(x - t)}\bigr)dt = (1 - e^{-x}) - \frac{1 - e^{-2x}}{2} = \frac{1}{2} - e^{-x} + \frac{1}{2}e^{-2x}" />
+                        <BlockMath math="\begin{aligned} y(x) &= \int_0^x\bigl(e^{-(x - t)} - e^{-2(x - t)}\bigr)dt \\ &= (1 - e^{-x}) - \frac{1 - e^{-2x}}{2} \\ &= \frac{1}{2} - e^{-x} + \frac{1}{2}e^{-2x} \end{aligned}" />
                         <p className="mt-2">である。検算すると、<InlineMath math="y' = e^{-x} - e^{-2x}" />、<InlineMath math="y'' = -e^{-x} + 2e^{-2x}" /> より <InlineMath math="y'' + 3y' + 2y = 1" /> であり、<InlineMath math="y(0) = y'(0) = 0" /> をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -119,7 +119,7 @@ export default function Exercises2_6_Chapter5() {
                     <p><InlineMath math="p" />、<InlineMath math="q" /> を定数とし、<InlineMath math="g" /> を <InlineMath math="y'' + py' + qy = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。初期値問題のグリーン関数について、<InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = g(x - t)" /> が成り立つことを示せ。（Proposition 5.3-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\{\phi_1, \phi_2\}" /> を基本解系、<InlineMath math="W" /> をそのロンスキアンとし、<InlineMath math="t" /> を固定する。<InlineMath math="u(x) = G(x, t) = \frac{\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t)}{W(t)}" /> は <InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> の定数係数の線形結合なので、Theorem 3.1-1 より斉次方程式の解である。また</p>
-                        <BlockMath math="u(t) = \frac{\phi_1(t)\phi_2(t) - \phi_1(t)\phi_2(t)}{W(t)} = 0, \quad u'(t) = \frac{\phi_1(t)\phi_2'(t) - \phi_1'(t)\phi_2(t)}{W(t)} = 1" />
+                        <BlockMath math="\begin{aligned} u(t) &= \frac{\phi_1(t)\phi_2(t) - \phi_1(t)\phi_2(t)}{W(t)} = 0, \\ u'(t) &= \frac{\phi_1(t)\phi_2'(t) - \phi_1'(t)\phi_2(t)}{W(t)} = 1 \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">一方、<InlineMath math="w(x) = g(x - t)" /> とおくと、係数が定数なので <InlineMath math="w'' + pw' + qw = g''(x - t) + pg'(x - t) + qg(x - t) = 0" /> であり、<InlineMath math="w(t) = g(0) = 0" />、<InlineMath math="w'(t) = g'(0) = 1" /> である。<InlineMath math="u" /> と <InlineMath math="w" /> は同じ初期条件をみたす斉次方程式の解なので、Corollary 3.4-2 より一致する。よって <InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = g(x - t)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

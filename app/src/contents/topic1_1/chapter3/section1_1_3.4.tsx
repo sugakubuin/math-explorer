@@ -9,7 +9,7 @@ export default function SolutionExistence() {
             <p>
                 連立方程式は必ずしも「ただ一つの解」を持つわけではありません。
                 「解が存在しない」場合や、「無数の解が存在する」場合もあります。
-                これらのケースを行列の<strong>階数（rank）</strong>という概念を使って整理・判定する定理（ルシェ・カペリの定理）を学びます。
+                これらのケースを行列の<strong>階数（rank）</strong>という概念を使って整理・判定する定理（ルシェ＝カペリの定理）を学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -55,7 +55,7 @@ export default function SolutionExistence() {
             </p>
 
             {/* Theorem 3.4-1 */}
-            <ContentBox type="theorem" title="Theorem 3.4-1 （ルシェ・カペリの定理）">
+            <ContentBox type="theorem" title="Theorem 3.4-1 （ルシェ＝カペリの定理）">
                 <p>
                     未知数 <InlineMath math="n" /> 個の連立1次方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> について：
                 </p>
@@ -173,7 +173,7 @@ export default function SolutionExistence() {
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>階数（Rank）</strong>: 階段行列にしたときの非零行の数。</li>
-                    <li><strong>ルシェ・カペリの定理</strong>:
+                    <li><strong>ルシェ＝カペリの定理</strong>:
                         <ul className="list-disc list-inside ml-4">
                             <li>階数にズレがあれば解なし。</li>
                             <li>階数が一致し、未知数より少なければ解は無数（自由度 <InlineMath math="n-\mathrm{rank}" />）。</li>

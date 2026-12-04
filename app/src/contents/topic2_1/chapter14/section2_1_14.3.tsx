@@ -7,7 +7,7 @@ export default function LowRankApproximation() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 特異値分解の最も重要な応用の1つが<strong>低ランク近似</strong> (<InlineMath math="\text{low-rank approximation}" />) です。これは、与えられた行列をそれより低いランク（階数）を持つ行列で近似する問題であり、画像圧縮やノイズ除去、主成分分析（PCA）など、多くのデータ処理に応用されています。
-                この近似において、SVDが最良の解を与えることを保証するのがエッカート・ヤング (<InlineMath math="\text{Eckart-Young}" />) の定理です。
+                この近似において、SVDが最良の解を与えることを保証するのがエッカート＝ヤング (<InlineMath math="\text{Eckart-Young}" />) の定理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -50,7 +50,7 @@ export default function LowRankApproximation() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\|A\|_F^2=\sum_{i,j}a_{ij}^2" /> は <InlineMath math="A^TA" /> の対角成分の和、すなわち <InlineMath math="\mathrm{tr}(A^TA)" /> に等しい。特異値分解 <InlineMath math="A=U\Sigma V^T" /> より <InlineMath math="A^TA=V\Sigma^T\Sigma V^T" /> であるから、トレースの巡回性 <InlineMath math="\mathrm{tr}(XY)=\mathrm{tr}(YX)" /> により</p>
-                <BlockMath math="\mathrm{tr}(A^TA)=\mathrm{tr}(V\Sigma^T\Sigma V^T)=\mathrm{tr}(\Sigma^T\Sigma V^TV)=\mathrm{tr}(\Sigma^T\Sigma)=\sum_i\sigma_i^2" />
+                <BlockMath math="\begin{aligned} \mathrm{tr}(A^TA) &= \mathrm{tr}(V\Sigma^T\Sigma V^T) \\ &= \mathrm{tr}(\Sigma^T\Sigma V^TV) = \mathrm{tr}(\Sigma^T\Sigma) = \sum_i\sigma_i^2 \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -67,14 +67,14 @@ export default function LowRankApproximation() {
             </ContentBox>
 
             <p>
-                この距離の定義を用いて、行列の最適な近似について述べるのがエッカート・ヤングの定理です。
+                この距離の定義を用いて、行列の最適な近似について述べるのがエッカート＝ヤングの定理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">エッカート・ヤングの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">エッカート＝ヤングの定理</h2>
 
-            <ContentBox type="theorem" title="Theorem 14.3-1 （エッカート・ヤングの定理 / Eckart-Young Theorem）">
+            <ContentBox type="theorem" title="Theorem 14.3-1 （エッカート＝ヤングの定理 / Eckart-Young Theorem）">
                 <p className="leading-relaxed">
                     ランク <InlineMath math="r" /> の行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> の特異値分解を次のように表す。
                 </p>
@@ -93,7 +93,7 @@ export default function LowRankApproximation() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                エッカート・ヤングの定理は、特異値分解の上位 <InlineMath math="k" /> 項だけを残したものが最良の近似であることを述べています。特異値の大小に基づいて、誤差を評価して示します。
+                エッカート＝ヤングの定理は、特異値分解の上位 <InlineMath math="k" /> 項だけを残したものが最良の近似であることを述べています。特異値の大小に基づいて、誤差を評価して示します。
             </p>
 
 
@@ -103,7 +103,7 @@ export default function LowRankApproximation() {
                 <p className="mt-2">次に、<InlineMath math="\mathrm{rank}\,B\leq k" /> なる任意の <InlineMath math="B" /> に対して <InlineMath math="\|A-B\|_F^2\geq\sum_{i>k}\sigma_i^2" /> を示す。<InlineMath math="C=A-B" /> とし、<InlineMath math="C^TC" /> の固有値を <InlineMath math="\tau_1^2\geq\dots\geq\tau_n^2\geq 0" />、対応する正規直交な固有ベクトルを <InlineMath math="\boldsymbol{w}_1,\dots,\boldsymbol{w}_n" /> とする。Proposition 14.3-1 により <InlineMath math="\|C\|_F^2=\sum_i\tau_i^2" /> である。次の主張を示す：<InlineMath math="1\leq i\leq n-k" /> に対して <InlineMath math="\tau_i\geq\sigma_{k+i}" /> である。</p>
                 <p className="mt-2"><InlineMath math="S=\mathrm{span}\{\boldsymbol{v}_1,\dots,\boldsymbol{v}_{k+i}\}" />（次元 <InlineMath math="k+i" />）とすると、<InlineMath math="\boldsymbol{x}=\sum_{j\leq k+i}c_j\boldsymbol{v}_j\in S" /> に対して <InlineMath math="\|A\boldsymbol{x}\|^2=\sum_j\sigma_j^2c_j^2\geq\sigma_{k+i}^2\|\boldsymbol{x}\|^2" /> である。一方、<InlineMath math="\mathrm{rank}\,B\leq k" /> より <InlineMath math="\dim\ker B\geq n-k" /> であるから、次元定理（Theorem 1.5-1）により <InlineMath math="T=S\cap\ker B" /> の次元は <InlineMath math="(k+i)+(n-k)-n=i" /> 以上である。<InlineMath math="\boldsymbol{x}\in T" /> では <InlineMath math="C\boldsymbol{x}=A\boldsymbol{x}" /> であるから <InlineMath math="\|C\boldsymbol{x}\|^2\geq\sigma_{k+i}^2\|\boldsymbol{x}\|^2" /> が成り立つ。さらに <InlineMath math="W'=\mathrm{span}\{\boldsymbol{w}_i,\dots,\boldsymbol{w}_n\}" />（次元 <InlineMath math="n-i+1" />）とすると、<InlineMath math="\dim(T\cap W')\geq i+(n-i+1)-n=1" /> であるから、<InlineMath math="T\cap W'" /> に非零ベクトル <InlineMath math="\boldsymbol{x}" /> が存在する。<InlineMath math="\boldsymbol{x}\in W'" /> では <InlineMath math="\|C\boldsymbol{x}\|^2=\boldsymbol{x}^TC^TC\boldsymbol{x}\leq\tau_i^2\|\boldsymbol{x}\|^2" /> であるから、<InlineMath math="\sigma_{k+i}^2\|\boldsymbol{x}\|^2\leq\|C\boldsymbol{x}\|^2\leq\tau_i^2\|\boldsymbol{x}\|^2" /> となり、<InlineMath math="\tau_i\geq\sigma_{k+i}" /> を得る。</p>
                 <p className="mt-2">したがって</p>
-                <BlockMath math="\|A-B\|_F^2=\sum_{i=1}^n\tau_i^2\geq\sum_{i=1}^{n-k}\sigma_{k+i}^2=\sum_{j=k+1}^n\sigma_j^2=\sum_{j=k+1}^r\sigma_j^2" />
+                <BlockMath math="\begin{aligned} \|A-B\|_F^2 &= \sum_{i=1}^n\tau_i^2 \geq \sum_{i=1}^{n-k}\sigma_{k+i}^2 \\ &= \sum_{j=k+1}^n\sigma_j^2 = \sum_{j=k+1}^r\sigma_j^2 \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="A_k" /> はこの下限を達成するので、最小値であり、最小化する行列の一つである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -133,7 +133,7 @@ export default function LowRankApproximation() {
                 <p className="leading-relaxed">
                     を考えると、<InlineMath math="\bm{u}_i \bm{v}_i^T" /> は「縦ベクトル <InlineMath math="\times" /> 横ベクトル」という形をしており、これは階数が <InlineMath math="1" /> の行列（ランク1行列）です。
                     つまり、<strong>「任意の階数 <InlineMath math="r" /> の行列は、<InlineMath math="r" /> 個のランク1行列の重み付き和として表せる」</strong>ことになり、その重みが「特異値 <InlineMath math="\sigma_i" />」です。
-                    特異値が大きいものほど、元の行列に対する「情報の寄与度」が大きいため、上位 <InlineMath math="k" /> 個を残すことで最も効率的に情報を圧縮（近似）できる、というのがエッカート・ヤングの定理の直感的な意味です。
+                    特異値が大きいものほど、元の行列に対する「情報の寄与度」が大きいため、上位 <InlineMath math="k" /> 個を残すことで最も効率的に情報を圧縮（近似）できる、というのがエッカート＝ヤングの定理の直感的な意味です。
                 </p>
             </ContentBox>
 
@@ -141,7 +141,7 @@ export default function LowRankApproximation() {
             {/* まとめ */}
             <ContentBox type="note" title="§14.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>エッカート・ヤングの定理により、ランク <InlineMath math="k" /> 以下の行列で <InlineMath math="A" /> を最良に近似するものは、SVDの上位 <InlineMath math="k" /> 項を取った <InlineMath math="A_k = \sum_{i=1}^k \sigma_i \bm{u}_i \bm{v}_i^T" /> である。</li>
+                    <li>エッカート＝ヤングの定理により、ランク <InlineMath math="k" /> 以下の行列で <InlineMath math="A" /> を最良に近似するものは、SVDの上位 <InlineMath math="k" /> 項を取った <InlineMath math="A_k = \sum_{i=1}^k \sigma_i \bm{u}_i \bm{v}_i^T" /> である。</li>
                     <li>フロベニウスノルム <InlineMath math="\|A\|_F" /> は行列成分の二乗和の平方根であり、特異値の二乗和の平方根とも一致する。</li>
                     <li>任意の行列はランク1行列の重み付き和として表され、特異値が大きいほど情報の寄与度が大きい。</li>
                 </ul>

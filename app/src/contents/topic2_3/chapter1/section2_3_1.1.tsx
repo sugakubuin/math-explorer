@@ -123,7 +123,7 @@ export default function RationalNumbersAndCompleteness() {
                 <p>
                     次のような有理数の数列 <InlineMath math="\{a_n\}" /> を考えます。
                 </p>
-                <BlockMath math="a_1 = 1, \quad a_2 = 1.4, \quad a_3 = 1.41, \quad a_4 = 1.414, \quad a_5 = 1.4142, \dots" />
+                <BlockMath math="\begin{aligned} a_1 &= 1, \quad a_2 = 1.4, \quad a_3 = 1.41, \\ a_4 &= 1.414, \quad a_5 = 1.4142, \dots \end{aligned}" />
                 <p className="mt-2">
                     この数列の各項は明らかにすべて有理数です。<InlineMath math="n" /> が大きくなるにつれて、項同士の間隔はどんどん狭くなっていきます（このような数列を<strong>コーシー列</strong>と呼びます）。
                     極限の行き先が「ある」とすれば、それは紛れもなく <InlineMath math="\sqrt{2}" /> です。

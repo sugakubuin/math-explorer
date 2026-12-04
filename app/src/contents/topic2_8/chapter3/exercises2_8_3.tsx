@@ -28,7 +28,7 @@ export default function Exercises2_8_Chapter3() {
                     <p><InlineMath math="S_3" /> の部分群 <InlineMath math="H = \langle (1\,2) \rangle" /> の左剰余類をすべて求めよ。ただし積 <InlineMath math="\sigma\tau" /> は <InlineMath math="\tau" /> を先に施す置換とする。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="H = \{e, (1\,2)\}" /> である。左剰余類 <InlineMath math="gH = \{g, g(1\,2)\}" /> を計算する（Definition 3.1-1）。<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" />、<InlineMath math="(2\,3)(1\,2) = (1\,3\,2)" /> なので</p>
-                        <BlockMath math="H = \{e, (1\,2)\}, \qquad (1\,3)H = \{(1\,3), (1\,2\,3)\}, \qquad (2\,3)H = \{(2\,3), (1\,3\,2)\}" />
+                        <BlockMath math="\begin{aligned} H &= \{e, (1\,2)\}, \\ (1\,3)H &= \{(1\,3), (1\,2\,3)\}, \\ (2\,3)H &= \{(2\,3), (1\,3\,2)\} \end{aligned}" />
                         <p className="mt-2">である。この 3 個で <InlineMath math="S_3" /> の 6 個の元がちょうど一度ずつ現れるので、これらがすべての左剰余類である（Corollary 3.1-1）。<InlineMath math="[S_3 : H] = 3" /> であり、<InlineMath math="6 = 3 \cdot 2" /> はラグランジュの定理と整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

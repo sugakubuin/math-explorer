@@ -30,7 +30,7 @@ export default function FirstIsomorphismTheorem() {
                 <p>Theorem 5.2-1 より <InlineMath math="K \trianglelefteq G" /> なので、商群 <InlineMath math="G/K" /> が考えられる。</p>
                 <p className="mt-2">well-defined と単射性：Proposition 5.2-1 より <InlineMath math="aK = bK \Leftrightarrow f(a) = f(b)" /> である。「<InlineMath math="\Rightarrow" />」は <InlineMath math="\bar{f}" /> が代表の選び方によらず定まることを、「<InlineMath math="\Leftarrow" />」は <InlineMath math="\bar{f}" /> が単射であることを意味する。</p>
                 <p className="mt-2">準同型であること：商群の演算の定義より</p>
-                <BlockMath math="\bar{f}((aK)(bK)) = \bar{f}(abK) = f(ab) = f(a)f(b) = \bar{f}(aK)\,\bar{f}(bK)" />
+                <BlockMath math="\begin{aligned} \bar{f}((aK)(bK)) &= \bar{f}(abK) = f(ab) \\ &= f(a)f(b) = \bar{f}(aK)\,\bar{f}(bK) \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">全射であること：<InlineMath math="\mathrm{Im}\, f" /> の元は <InlineMath math="f(a) = \bar{f}(aK)" /> と書ける。</p>
                 <p className="mt-2">以上より <InlineMath math="\bar{f}" /> は同型写像である。最後に、<InlineMath math="a \in G" /> について <InlineMath math="(\iota \circ \bar{f} \circ \pi)(a) = \bar{f}(aK) = f(a)" /> である。</p>

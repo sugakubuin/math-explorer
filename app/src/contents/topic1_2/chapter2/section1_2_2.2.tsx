@@ -75,11 +75,11 @@ export default function DerivativeRules() {
                 <p>微分の定義に従って計算します。</p>
                 <BlockMath math="\begin{aligned} \{f(x)g(x)\}' &= \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h} \end{aligned}" />
                 <p>分子に便宜上 <InlineMath math="-f(x)g(x+h) + f(x)g(x+h)" /> を加えます：</p>
-                <BlockMath math="\begin{aligned} &= \lim_{h \to 0} \frac{f(x+h)g(x+h) - f(x)g(x+h) + f(x)g(x+h) - f(x)g(x)}{h} \\ &= \lim_{h \to 0} \left( \frac{f(x+h) - f(x)}{h}g(x+h) + f(x)\frac{g(x+h) - g(x)}{h} \right) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &= \lim_{h \to 0} \frac{1}{h}\bigl(f(x+h)g(x+h) - f(x)g(x+h) \\ &\qquad + f(x)g(x+h) - f(x)g(x)\bigr) \\ &= \lim_{h \to 0} \biggl( \frac{f(x+h) - f(x)}{h}g(x+h) \\ &\qquad + f(x)\frac{g(x+h) - g(x)}{h} \biggr) \end{aligned}" />
                 <p>
                     <InlineMath math="g" /> は微分可能なので連続であり、<InlineMath math="\displaystyle \lim_{h \to 0} g(x+h) = g(x)" />。また極限の性質を使うと：
                 </p>
-                <BlockMath math="\begin{aligned} &= \left(\lim_{h \to 0}\frac{f(x+h) - f(x)}{h}\right)\left(\lim_{h \to 0}g(x+h)\right) + f(x)\left(\lim_{h \to 0}\frac{g(x+h) - g(x)}{h}\right) \\ &= f'(x)g(x) + f(x)g'(x) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &= \left(\lim_{h \to 0}\frac{f(x+h) - f(x)}{h}\right)\left(\lim_{h \to 0}g(x+h)\right) \\ &\quad + f(x)\left(\lim_{h \to 0}\frac{g(x+h) - g(x)}{h}\right) \\ &= f'(x)g(x) + f(x)g'(x) \end{aligned}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

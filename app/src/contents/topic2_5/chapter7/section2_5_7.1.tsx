@@ -61,10 +61,10 @@ export default function CompactnessDefinition() {
                 <p><InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{R}^n" /> の次の集合はコンパクトである。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>有限個の点からなる集合（Proposition 7.1-1）</li>
-                    <li>有界閉区間 <InlineMath math="[a, b]" />（Theorem 7.4-1）</li>
-                    <li>ユークリッド空間内の閉球や球面（Theorem 7.4-1）</li>
+                    <li>有界閉区間 <InlineMath math="[a, b]" />（Theorem 7.5-1）</li>
+                    <li>ユークリッド空間内の閉球や球面（Theorem 7.5-1）</li>
                 </ul>
-                <p className="mt-2">これらの集合は、どのように細かい開集合で覆っても、必ず有限個の開集合で全体を覆い尽くせる。証明は §7.4 で行う。</p>
+                <p className="mt-2">これらの集合は、どのように細かい開集合で覆っても、必ず有限個の開集合で全体を覆い尽くせる。証明は §7.5 で行う。</p>
             </ContentBox>
 
 

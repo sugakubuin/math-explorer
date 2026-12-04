@@ -38,7 +38,7 @@ export default function Exercises2_7_Chapter8() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p><InlineMath math="\sqrt{8}" /> の展開の漸化式 <InlineMath math="P_0 = 0" />、<InlineMath math="Q_0 = 1" />、<InlineMath math="a_k = \lfloor (P_k + \sqrt{8})/Q_k \rfloor" />、<InlineMath math="P_{k+1} = a_k Q_k - P_k" />、<InlineMath math="Q_{k+1} = (8 - P_{k+1}^2)/Q_k" /> を計算して <InlineMath math="\sqrt{8}" /> の連分数展開を求めよ。また、収束子を用いて <InlineMath math="x^2 - 8y^2 = 1" /> の基本解を求めよ。</p>
+                    <p><InlineMath math="\sqrt{8}" /> の展開の漸化式 <InlineMath math="P_0 = 0" />、<InlineMath math="Q_0 = 1" />、<InlineMath math="a_k = \lfloor (P_k + \sqrt{8})/Q_k \rfloor" />、<InlineMath math="P_{k+1} = a_k Q_k - P_k" />、<InlineMath math="Q_{k+1} = (8 - P_{k+1}^2)/Q_k" /> を計算して <InlineMath math="\sqrt{8}" /> の連分数展開を求めよ。また、近似分数を用いて <InlineMath math="x^2 - 8y^2 = 1" /> の基本解を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="2 < \sqrt{8} < 3" />（<InlineMath math="\sqrt{8} = 2.828\ldots" />）に注意して計算する（Definition 8.2-1）。</p>
                         <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -47,8 +47,8 @@ export default function Exercises2_7_Chapter8() {
                             <li><InlineMath math="k = 2" />：<InlineMath math="x_2 = 2 + \sqrt{8} = 4.82\ldots" />、<InlineMath math="a_2 = 4" />。<InlineMath math="P_3 = 4 \cdot 1 - 2 = 2" />、<InlineMath math="Q_3 = (8 - 4)/1 = 4" /></li>
                         </ul>
                         <p className="mt-2"><InlineMath math="(P_3, Q_3) = (P_1, Q_1)" /> なので以後くり返し、<InlineMath math="\sqrt{8} = [2; \overline{1, 4}]" /> である。</p>
-                        <p className="mt-2">収束子は <InlineMath math="p_0/q_0 = 2/1" />、<InlineMath math="p_1/q_1 = (1 \cdot 2 + 1)/(1 \cdot 1 + 0) = 3/1" /> である。ノルムは</p>
-                        <BlockMath math="2^2 - 8 \cdot 1^2 = -4 = (-1)^1 Q_1, \quad 3^2 - 8 \cdot 1^2 = 1 = (-1)^2 Q_2" />
+                        <p className="mt-2">近似分数は <InlineMath math="p_0/q_0 = 2/1" />、<InlineMath math="p_1/q_1 = (1 \cdot 2 + 1)/(1 \cdot 1 + 0) = 3/1" /> である。ノルムは</p>
+                        <BlockMath math="\begin{aligned} 2^2 - 8 \cdot 1^2 &= -4 = (-1)^1 Q_1, \\ 3^2 - 8 \cdot 1^2 &= 1 = (-1)^2 Q_2 \end{aligned}" />
                         <p className="mt-2">であり（Proposition 8.2-1）、最初にノルムが <InlineMath math="1" /> になるのは <InlineMath math="k = 1" /> である。Corollary 8.2-1 より基本解は <InlineMath math="(3, 1)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -101,10 +101,10 @@ export default function Exercises2_7_Chapter8() {
                         <p className="mt-4">(2) <InlineMath math="\sqrt{d}" /> の連分数展開の最初の部分商を求める。<InlineMath math="n < \sqrt{d} < n + 1" /> より <InlineMath math="a_0 = n" /> であり、完全商は</p>
                         <BlockMath math="x_1 = \frac{1}{\sqrt{n^2 + 1} - n} = \sqrt{n^2 + 1} + n" />
                         <p className="mt-2">である。<InlineMath math="2n < x_1 < 2n + 1" /> より <InlineMath math="a_1 = 2n" /> である。Definition 7.1-2 の漸化式より</p>
-                        <BlockMath math="p_0 = n, \quad q_0 = 1, \quad p_1 = a_1 p_0 + 1 = 2n^2 + 1, \quad q_1 = a_1 q_0 + 0 = 2n" />
+                        <BlockMath math="\begin{aligned} p_0 &= n, \quad q_0 = 1, \\ p_1 &= a_1 p_0 + 1 = 2n^2 + 1, \\ q_1 &= a_1 q_0 + 0 = 2n \end{aligned}" />
                         <p className="mt-2">である。ノルムを計算すると</p>
                         <BlockMath math="\begin{aligned} p_0^2 - dq_0^2 &= n^2 - (n^2 + 1) = -1, \\ p_1^2 - dq_1^2 &= (4n^4 + 4n^2 + 1) - (n^2 + 1) \cdot 4n^2 = 1 \end{aligned}" />
-                        <p className="mt-2">である。収束子を順に調べて最初にノルムが <InlineMath math="1" /> となるのは <InlineMath math="k = 1" /> なので、Corollary 8.2-1 より基本解は <InlineMath math="(p_1, q_1) = (2n^2 + 1, 2n)" /> である。</p>
+                        <p className="mt-2">である。近似分数を順に調べて最初にノルムが <InlineMath math="1" /> となるのは <InlineMath math="k = 1" /> なので、Corollary 8.2-1 より基本解は <InlineMath math="(p_1, q_1) = (2n^2 + 1, 2n)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -112,8 +112,8 @@ export default function Exercises2_7_Chapter8() {
                 <ExerciseProblem chapterId="8" number={9}>
                     <p>負のペル方程式 <InlineMath math="x^2 - dy^2 = -1" /> が正の解をもつとする。正の解 <InlineMath math="(a, b)" /> のうち <InlineMath math="\eta = a + b\sqrt{d}" /> が最小のものをとると、<InlineMath math="\eta^2" /> はペル方程式 <InlineMath math="x^2 - dy^2 = 1" /> の基本解 <InlineMath math="\varepsilon" /> に等しいことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>@@補題：<InlineMath math="N(\alpha) = -1" /> かつ <InlineMath math="\alpha > 1" /> ならば、<InlineMath math="\alpha = x + y\sqrt{d}" /> の <InlineMath math="x, y" /> は正である。@@<InlineMath math="\alpha\alpha' = -1" /> より <InlineMath math="\alpha' = -1/\alpha" /> であり、<InlineMath math="-1 < \alpha' < 0" /> である。よって <InlineMath math="x = (\alpha + \alpha')/2 > (1 - 1)/2 = 0" />、<InlineMath math="y = (\alpha - \alpha')/(2\sqrt{d}) > 0" /> である。</p>
-                        <p className="mt-2">@@<InlineMath math="\eta < \varepsilon" /> であること。@@<InlineMath math="\eta" /> と <InlineMath math="\varepsilon" /> はノルムが異なるので <InlineMath math="\eta \neq \varepsilon" /> である。<InlineMath math="\eta > \varepsilon" /> と仮定し、<InlineMath math="\gamma = \eta\varepsilon^{-1} = \eta\varepsilon'" /> とおく。<InlineMath math="\varepsilon' \in \mathbb{Z}[\sqrt{d}]" /> なので <InlineMath math="\gamma \in \mathbb{Z}[\sqrt{d}]" /> であり、Proposition 8.1-2 より <InlineMath math="N(\gamma) = N(\eta)N(\varepsilon') = -1" /> である。<InlineMath math="\varepsilon > 1" /> より <InlineMath math="\gamma < \eta" />、仮定より <InlineMath math="\gamma > 1" /> である。補題より <InlineMath math="\gamma" /> は負のペル方程式の正の解を表すが、<InlineMath math="\gamma < \eta" /> は <InlineMath math="\eta" /> の最小性に反する。よって <InlineMath math="\eta < \varepsilon" /> である。</p>
+                        <p><b>補題：<InlineMath math="N(\alpha) = -1" /> かつ <InlineMath math="\alpha > 1" /> ならば、<InlineMath math="\alpha = x + y\sqrt{d}" /> の <InlineMath math="x, y" /> は正である。</b><InlineMath math="\alpha\alpha' = -1" /> より <InlineMath math="\alpha' = -1/\alpha" /> であり、<InlineMath math="-1 < \alpha' < 0" /> である。よって <InlineMath math="x = (\alpha + \alpha')/2 > (1 - 1)/2 = 0" />、<InlineMath math="y = (\alpha - \alpha')/(2\sqrt{d}) > 0" /> である。</p>
+                        <p className="mt-2"><b><InlineMath math="\eta < \varepsilon" /> であること。</b><InlineMath math="\eta" /> と <InlineMath math="\varepsilon" /> はノルムが異なるので <InlineMath math="\eta \neq \varepsilon" /> である。<InlineMath math="\eta > \varepsilon" /> と仮定し、<InlineMath math="\gamma = \eta\varepsilon^{-1} = \eta\varepsilon'" /> とおく。<InlineMath math="\varepsilon' \in \mathbb{Z}[\sqrt{d}]" /> なので <InlineMath math="\gamma \in \mathbb{Z}[\sqrt{d}]" /> であり、Proposition 8.1-2 より <InlineMath math="N(\gamma) = N(\eta)N(\varepsilon') = -1" /> である。<InlineMath math="\varepsilon > 1" /> より <InlineMath math="\gamma < \eta" />、仮定より <InlineMath math="\gamma > 1" /> である。補題より <InlineMath math="\gamma" /> は負のペル方程式の正の解を表すが、<InlineMath math="\gamma < \eta" /> は <InlineMath math="\eta" /> の最小性に反する。よって <InlineMath math="\eta < \varepsilon" /> である。</p>
                         <p className="mt-2">結論。Proposition 8.4-2 より <InlineMath math="N(\eta^2) = 1" /> であり、<InlineMath math="\eta > 1" /> より <InlineMath math="\eta^2 > 1" /> である。Lemma 8.3-1 より <InlineMath math="\eta^2" /> はペル方程式の正の解を表すので、Theorem 8.3-1 より <InlineMath math="\eta^2 = \varepsilon^n" />（<InlineMath math="n \geq 1" />）である。一方 <InlineMath math="1 < \eta < \varepsilon" /> より <InlineMath math="\eta^2 < \varepsilon^2" /> なので <InlineMath math="n < 2" />、すなわち <InlineMath math="n = 1" /> である。よって <InlineMath math="\eta^2 = \varepsilon" /> である。</p>
                         <p className="mt-2">なお、正の解 <InlineMath math="(a, b)" /> は <InlineMath math="a, b \geq 1" /> をみたすので、与えられた値以下の <InlineMath math="a + b\sqrt{d}" /> は有限個しかなく、最小の <InlineMath math="\eta" /> は確かに存在する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

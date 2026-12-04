@@ -237,7 +237,7 @@ export default function ExamplesOfGroups() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="G, H" /> の単位元を <InlineMath math="e_G, e_H" /> とする。</p>
                 <p className="mt-2">結合律：成分ごとに <InlineMath math="G" />、<InlineMath math="H" /> の結合律を使うと</p>
-                <BlockMath math="\bigl((g_1, h_1)(g_2, h_2)\bigr)(g_3, h_3) = \bigl((g_1 g_2) g_3, (h_1 h_2) h_3\bigr) = \bigl(g_1 (g_2 g_3), h_1 (h_2 h_3)\bigr) = (g_1, h_1)\bigl((g_2, h_2)(g_3, h_3)\bigr)" />
+                <BlockMath math="\begin{aligned} \bigl((g_1, h_1)(g_2, h_2)\bigr)(g_3, h_3) &= \bigl((g_1 g_2) g_3, (h_1 h_2) h_3\bigr) \\ &= \bigl(g_1 (g_2 g_3), h_1 (h_2 h_3)\bigr) \\ &= (g_1, h_1)\bigl((g_2, h_2)(g_3, h_3)\bigr) \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">単位元：<InlineMath math="(e_G, e_H)(g, h) = (g, h)(e_G, e_H) = (g, h)" /> なので、<InlineMath math="(e_G, e_H)" /> が単位元である。</p>
                 <p className="mt-2">逆元：<InlineMath math="(g, h)(g^{-1}, h^{-1}) = (g^{-1}, h^{-1})(g, h) = (e_G, e_H)" /> なので、<InlineMath math="(g^{-1}, h^{-1})" /> が <InlineMath math="(g, h)" /> の逆元である。</p>

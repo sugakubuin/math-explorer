@@ -49,11 +49,11 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
                         <strong><InlineMath math="p \neq 1" /> の場合:</strong>
-                        <BlockMath math="\int_\varepsilon^1 x^{-p} dx = \left[ \frac{x^{1-p}}{1-p} \right]_\varepsilon^1 = \frac{1 - \varepsilon^{1-p}}{1-p}" />
+                        <BlockMath math="\begin{aligned} \int_\varepsilon^1 x^{-p} dx &= \left[ \frac{x^{1-p}}{1-p} \right]_\varepsilon^1 \\ &= \frac{1 - \varepsilon^{1-p}}{1-p} \end{aligned}" />
                     </li>
                     <li>
                         <strong><InlineMath math="p = 1" /> の場合:</strong>
-                        <BlockMath math="\int_\varepsilon^1 \frac{1}{x} dx = \left[ \log x \right]_\varepsilon^1 = \log 1 - \log \varepsilon = -\log \varepsilon" />
+                        <BlockMath math="\begin{aligned} \int_\varepsilon^1 \frac{1}{x} dx &= \left[ \log x \right]_\varepsilon^1 \\ &= \log 1 - \log \varepsilon = -\log \varepsilon \end{aligned}" />
                     </li>
                 </ul>
                 <p className="mt-4">
@@ -76,7 +76,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.2-2 (対数の積分と逆正弦関数)">
-                <BlockMath math="\int_0^1\ln x\,dx = \lim_{\varepsilon \to +0}\left[x\ln x - x\right]_{\varepsilon}^1 = \lim_{\varepsilon \to +0}\{-1 - \varepsilon\ln\varepsilon + \varepsilon\} = -1" />
+                <BlockMath math="\begin{aligned} \int_0^1\ln x\,dx &= \lim_{\varepsilon \to +0}\left[x\ln x - x\right]_{\varepsilon}^1 \\ &= \lim_{\varepsilon \to +0}\{-1 - \varepsilon\ln\varepsilon + \varepsilon\} = -1 \end{aligned}" />
                 <p>である。また、<InlineMath math="\dfrac{1}{\sqrt{1 - x^2}}" /> は <InlineMath math="x = 1" /> で特異であり、</p>
                 <BlockMath math="\int_0^1\frac{dx}{\sqrt{1 - x^2}} = \lim_{\varepsilon \to +0}\arcsin(1 - \varepsilon) = \frac{\pi}{2}" />
             </ContentBox>
@@ -114,7 +114,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 <p>
                     関数 <InlineMath math="f(x)" /> が点 <InlineMath math="x=c \in (a,b)" /> で特異点を持つとする。次で定義される極限
                 </p>
-                <BlockMath math="\mathrm{P.V.} \int_a^b f(x) dx = \lim_{\varepsilon \to +0} \left( \int_a^{c-\varepsilon} f(x) dx + \int_{c+\varepsilon}^b f(x) dx \right)" />
+                <BlockMath math="\begin{aligned} &\mathrm{P.V.} \int_a^b f(x) dx \\ &\quad = \lim_{\varepsilon \to +0} \left( \int_a^{c-\varepsilon} f(x) dx + \int_{c+\varepsilon}^b f(x) dx \right) \end{aligned}" />
                 <p>
                     が存在するとき、これを特異点 <InlineMath math="c" /> におけるコーシーの<strong>主値積分</strong>（Cauchy Principal Value）と呼ぶ。（<InlineMath math="\mathrm{v.p.}" /> や <InlineMath math="\mathrm{P}" /> などとも表記する）
                 </p>

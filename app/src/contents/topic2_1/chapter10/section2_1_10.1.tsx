@@ -23,7 +23,7 @@ export default function AdjointOperatorDefinition() {
                     <InlineMath math="V" /> を（実または複素）内積空間とし、<InlineMath math="T: V \to V" /> を線形変換（作用素）とする。<br />
                     このとき、<b>すべての</b> <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> に対して次の関係式を満たすような線形変換 <InlineMath math="T^*: V \to V" /> がもし存在すれば、それを <InlineMath math="T" /> の<b>随伴作用素（Adjoint Operator）</b>と呼ぶ。
                 </p>
-                <BlockMath math="\langle T(\boldsymbol{x}), \boldsymbol{y} \rangle = \langle \boldsymbol{x}, T^*(\boldsymbol{y}) \rangle \quad \left( \text{または } \langle T\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}, T^*\boldsymbol{y} \rangle \right)" />
+                <BlockMath math="\begin{aligned} \langle T(\boldsymbol{x}), \boldsymbol{y} \rangle &= \langle \boldsymbol{x}, T^*(\boldsymbol{y}) \rangle \\ &\quad \left( \text{または } \langle T\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}, T^*\boldsymbol{y} \rangle \right) \end{aligned}" />
                 <p className="mt-2 text-sm text-slate-500">
                     ※ 数学分野（特に関数解析や量子力学など）によっては <InlineMath math="T^\dagger" /> （ダガー）という記号が使われることもある。
                 </p>

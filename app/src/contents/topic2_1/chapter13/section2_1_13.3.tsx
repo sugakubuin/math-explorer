@@ -68,7 +68,7 @@ export default function MatrixFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p>和については定義から直ちに従う。積については、<InlineMath math="P_iP_j=\delta_{ij}P_i" /> より</p>
-                <BlockMath math="f(A)g(A)=\sum_{i,j}f(\lambda_i)g(\lambda_j)P_iP_j=\sum_if(\lambda_i)g(\lambda_i)P_i=(fg)(A)" />
+                <BlockMath math="\begin{aligned} f(A)g(A) &= \sum_{i,j}f(\lambda_i)g(\lambda_j)P_iP_j \\ &= \sum_if(\lambda_i)g(\lambda_i)P_i = (fg)(A) \end{aligned}" />
                 <p className="mt-2">である。固有値については、<InlineMath math="A" /> の正規直交な固有ベクトル <InlineMath math="\boldsymbol{q}_1,\dots,\boldsymbol{q}_n" />（対応する固有値を <InlineMath math="\lambda_{(1)},\dots,\lambda_{(n)}" />、重複を込める）をとると、<InlineMath math="\boldsymbol{q}_m" /> は <InlineMath math="\lambda_{(m)}" /> に等しい固有値の射影 <InlineMath math="P_i" /> では不変、それ以外では <InlineMath math="P_i\boldsymbol{q}_m=\boldsymbol{0}" /> であるから <InlineMath math="f(A)\boldsymbol{q}_m=f(\lambda_{(m)})\boldsymbol{q}_m" /> となる。よって <InlineMath math="f(A)" /> の固有値は <InlineMath math="f(\lambda_{(1)}),\dots,f(\lambda_{(n)})" /> である。<InlineMath math="f=\exp" /> のとき、行列式は固有値の積であるから <InlineMath math="\det e^A=\prod_me^{\lambda_{(m)}}=e^{\sum_m\lambda_{(m)}}=e^{\mathrm{tr}A}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

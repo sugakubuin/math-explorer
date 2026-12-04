@@ -34,7 +34,7 @@ export default function CorrespondenceTheorem() {
                 <p className="mt-2">(2) <InlineMath math="H_1 \subset H_2" /> なら <InlineMath math="\pi(H_1) \subset \pi(H_2)" /> である。逆に <InlineMath math="\pi(H_1) \subset \pi(H_2)" /> なら、<InlineMath math="\pi^{-1}" /> をとって (1) より <InlineMath math="H_1 \subset H_2" /> である。</p>
                 <p className="mt-2">(3) <InlineMath math="H \trianglelefteq G" /> なら、<InlineMath math="\pi" /> は全射なので Proposition 5.2-2 (2) より <InlineMath math="\pi(H) \trianglelefteq G/N" /> である。逆に <InlineMath math="H/N \trianglelefteq G/N" /> なら、Proposition 5.2-2 (1) より <InlineMath math="H = \pi^{-1}(H/N) \trianglelefteq G" /> である。</p>
                 <p className="mt-2">(4) <InlineMath math="g, g' \in G" /> について、<InlineMath math="H = \pi^{-1}(H/N)" /> を使うと</p>
-                <BlockMath math="gH = g'H \iff g^{-1}g' \in H \iff \pi(g)^{-1}\pi(g') \in H/N \iff \pi(g)(H/N) = \pi(g')(H/N)" />
+                <BlockMath math="\begin{aligned} gH = g'H &\iff g^{-1}g' \in H \\ &\iff \pi(g)^{-1}\pi(g') \in H/N \\ &\iff \pi(g)(H/N) = \pi(g')(H/N) \end{aligned}" />
                 <p className="mt-2">である。よって <InlineMath math="gH \mapsto \pi(g)(H/N)" /> は well-defined な単射であり、<InlineMath math="\pi" /> が全射なので全射でもある。したがって剰余類の個数は等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

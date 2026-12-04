@@ -107,7 +107,7 @@ export default function Exercises1_2_Chapter1() {
                     <p>方程式 <InlineMath math="x^3 - 4x + 1 = 0" /> は、ちょうど 3 個の実数解をもつことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x) = x^3 - 4x + 1" /> は多項式なので <InlineMath math="\mathbb{R}" /> 全体で連続である（Proposition 1.4-1）。値を計算すると</p>
-                        <BlockMath math="f(-3) = -14, \qquad f(-2) = 1, \qquad f(0) = 1, \qquad f(1) = -2, \qquad f(2) = 1" />
+                        <BlockMath math="\begin{aligned} f(-3) &= -14, \quad f(-2) = 1, \\ f(0) &= 1, \quad f(1) = -2, \quad f(2) = 1 \end{aligned}" />
                         <p className="mt-2">である。区間 <InlineMath math="[-3, -2]" />、<InlineMath math="[0, 1]" />、<InlineMath math="[1, 2]" /> のそれぞれで、両端の値は異符号であり、<InlineMath math="0" /> はその間にある。中間値の定理（Theorem 1.4-2）より、開区間 <InlineMath math="(-3, -2)" />、<InlineMath math="(0, 1)" />、<InlineMath math="(1, 2)" /> のそれぞれに <InlineMath math="f(\xi) = 0" /> となる <InlineMath math="\xi" /> が存在する。これらの区間は互いに交わらないので、実数解は少なくとも 3 個ある。</p>
                         <p className="mt-2">一方、3 次方程式の実数解は高々 3 個である（解 <InlineMath math="\alpha" /> があれば <InlineMath math="f(x)" /> は <InlineMath math="x - \alpha" /> で割り切れ、残りは 2 次式になる）。よって実数解はちょうど 3 個である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

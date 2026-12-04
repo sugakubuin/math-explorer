@@ -46,7 +46,7 @@ export default function ExtensionOfUniformlyContinuousFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.3-1 (連続延長の例)">
-                <p><InlineMath math="f(x) = x\sin(1/x)" /> を <InlineMath math="D = (0, 1]" /> 上で考える。<InlineMath math="f(0) = 0" /> とおいた関数は <InlineMath math="[0, 1]" /> 上で連続であるから（Example 5.2-1）、ハイネ・カントールの定理により一様連続であり、その <InlineMath math="(0, 1]" /> への制限も一様連続である。Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数に一意に延長でき、その延長は <InlineMath math="f(0) = 0" /> で与えられる。</p>
+                <p><InlineMath math="f(x) = x\sin(1/x)" /> を <InlineMath math="D = (0, 1]" /> 上で考える。<InlineMath math="f(0) = 0" /> とおいた関数は <InlineMath math="[0, 1]" /> 上で連続であるから（Example 5.2-1）、ハイネ＝カントールの定理により一様連続であり、その <InlineMath math="(0, 1]" /> への制限も一様連続である。Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数に一意に延長でき、その延長は <InlineMath math="f(0) = 0" /> で与えられる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.3-2 (延長できない例)">

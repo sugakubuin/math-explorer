@@ -165,7 +165,7 @@ export default function PropertiesOfCoprimeIntegers() {
             </p>
 
             <ContentBox type="remark" title="互いに素がもたらす分解">
-                <p>互いに素な二つの整数は、共通の素因数をもたないので、それぞれの情報を独立に扱えます。Proposition 2.4-3 は「<InlineMath math="a" /> の倍数かつ <InlineMath math="b" /> の倍数」という二つの条件を「<InlineMath math="ab" /> の倍数」という一つの条件にまとめられることを述べており、これを合同式の言葉で一般化したのが中国剰余定理（Theorem 4.4-2）です。さらに中国剰余定理を経由して、オイラーのトーシェント関数の乗法性（Theorem 6.2-1）が導かれます。また Chapter 3 では、ユークリッドの補題を素数に適用して、素因数分解の一意性を証明します。</p>
+                <p>互いに素な二つの整数は、共通の素因数をもたないので、それぞれの情報を独立に扱えます。Proposition 2.4-3 は「<InlineMath math="a" /> の倍数かつ <InlineMath math="b" /> の倍数」という二つの条件を「<InlineMath math="ab" /> の倍数」という一つの条件にまとめられることを述べており、これを合同式の言葉で一般化したのが中国剰余定理（Theorem 4.4-2）です。さらに中国剰余定理を経由して、オイラー関数の乗法性（Theorem 6.2-1）が導かれます。また Chapter 3 では、ユークリッドの補題を素数に適用して、素因数分解の一意性を証明します。</p>
 
             </ContentBox>
 

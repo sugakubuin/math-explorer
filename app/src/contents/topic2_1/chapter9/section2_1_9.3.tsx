@@ -7,7 +7,7 @@ export default function GramSchmidtExample() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 定理でアルゴリズムの流れ（直交化と正規化の繰り返し）が理解できたところで、実際に <InlineMath math="\mathbb{R}^3" /> の空間で具体的なベクトルを用いて手を動かしてみましょう。<br />
-                グラム・シュミット法は計算過程で分数が頻出するため、慎重な計算が求められます。
+                グラム＝シュミット法は計算過程で分数が頻出するため、慎重な計算が求められます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,7 +16,7 @@ export default function GramSchmidtExample() {
 
             <ContentBox type="example" title="Example 9.3-1 （3次元数ベクトル空間における正規直交基底の構成）">
                 <p>
-                    <InlineMath math="\mathbb{R}^3" /> における次の3つの線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3" /> から出発し、グラム・シュミット法を用いて正規直交基底 <InlineMath math="\{ \boldsymbol{u}_1, \boldsymbol{u}_2, \boldsymbol{u}_3 \}" /> を構成する。
+                    <InlineMath math="\mathbb{R}^3" /> における次の3つの線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3" /> から出発し、グラム＝シュミット法を用いて正規直交基底 <InlineMath math="\{ \boldsymbol{u}_1, \boldsymbol{u}_2, \boldsymbol{u}_3 \}" /> を構成する。
                 </p>
                 <BlockMath math="\boldsymbol{v}_1 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}, \quad \boldsymbol{v}_2 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \quad \boldsymbol{v}_3 = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}" />
 
@@ -85,7 +85,7 @@ export default function GramSchmidtExample() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>任意の基底にグラム・シュミットの直交化定理（Theorem 9.2-1）を適用すれば正規直交基底が得られる。正規直交系 <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k" /> は線形独立であるから、Theorem 2.4-1 により基底 <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k,\boldsymbol{v}_{k+1},\dots,\boldsymbol{v}_n" /> に拡張できる。これにグラム・シュミットの直交化定理を適用すると、最初の <InlineMath math="k" /> 個は既に正規直交なので変わらず（<InlineMath math="\boldsymbol{w}_i=\boldsymbol{u}_i" />）、残りが直交化されて正規直交基底が得られる。</p>
+                <p>任意の基底にグラム＝シュミットの直交化定理（Theorem 9.2-1）を適用すれば正規直交基底が得られる。正規直交系 <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k" /> は線形独立であるから、Theorem 2.4-1 により基底 <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k,\boldsymbol{v}_{k+1},\dots,\boldsymbol{v}_n" /> に拡張できる。これにグラム＝シュミットの直交化定理を適用すると、最初の <InlineMath math="k" /> 個は既に正規直交なので変わらず（<InlineMath math="\boldsymbol{w}_i=\boldsymbol{u}_i" />）、残りが直交化されて正規直交基底が得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -108,7 +108,7 @@ export default function GramSchmidtExample() {
 
             <ContentBox type="remark" title="計算のテクニック">
                 <p>
-                    途中のステップで頻繁に「ルート」の付いた分数を扱うことになりますが、グラム・シュミット法では<strong>「各ステップで作った <InlineMath math="\boldsymbol{u}_i" /> を平方根のまま持ち回る」</strong>よりも、次のように計算する方がミスを減らせる場合があります。
+                    途中のステップで頻繁に「ルート」の付いた分数を扱うことになりますが、グラム＝シュミット法では<strong>「各ステップで作った <InlineMath math="\boldsymbol{u}_i" /> を平方根のまま持ち回る」</strong>よりも、次のように計算する方がミスを減らせる場合があります。
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-1">
                     <li><InlineMath math="\boldsymbol{v}_i" /> から「<InlineMath math="\boldsymbol{u}" />方向の射影」を引く公式は、<InlineMath math="\langle \boldsymbol{v}, \boldsymbol{u} \rangle \boldsymbol{u}" /> と書かれます。</li>
@@ -123,7 +123,7 @@ export default function GramSchmidtExample() {
             {/* まとめ */}
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>グラム・シュミット法は、紙の上で手計算を行うと分数が複雑になりやすいため、各ステップで確実に「直交成分だけが残っている（内積が <InlineMath math="0" /> になる）」ことを検算しながら進めることが重要である。</li>
+                    <li>グラム＝シュミット法は、紙の上で手計算を行うと分数が複雑になりやすいため、各ステップで確実に「直交成分だけが残っている（内積が <InlineMath math="0" /> になる）」ことを検算しながら進めることが重要である。</li>
                     <li>最終的に得られるベクトル群は、元のベクトル群と同じ部分空間を保ったまま、向きを完全に直交させ、長さを <InlineMath math="1" /> に統一した「理想的な基底」となる。</li>
                 </ul>
             </ContentBox>

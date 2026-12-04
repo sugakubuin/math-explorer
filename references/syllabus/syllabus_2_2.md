@@ -236,8 +236,8 @@
   - Example 3.3-4 ($\sqrt{1+x}$ の展開：$\alpha = 1/2$ として $1 + x/2 - x^2/8 + x^3/16 - \cdots$ を計算し、$\sqrt{1.1}$ を近似する)
 
 - **3. 収束半径の計算**
-  - Proposition 3.3-1 (収束半径の公式（Radius of convergence）：べき級数 $\sum a_n x^n$ の収束半径 $R$ は $1/R = \limsup |a_n|^{1/n}$（コーシー・アダマールの公式）で与えられ、$|a_{n+1}/a_n|$ の極限が存在すればそれが $1/R$ に等しい（ダランベールの判定法）)
-  - Proof (根判定法によるコーシー・アダマールの公式の導出；比判定法は、比の極限が存在するとき $\limsup |a_n|^{1/n}$ がその値に等しいことに帰着する)
+  - Proposition 3.3-1 (収束半径の公式（Radius of convergence）：べき級数 $\sum a_n x^n$ の収束半径 $R$ は $1/R = \limsup |a_n|^{1/n}$（コーシー＝アダマールの公式）で与えられ、$|a_{n+1}/a_n|$ の極限が存在すればそれが $1/R$ に等しい（ダランベールの判定法）)
+  - Proof (根判定法によるコーシー＝アダマールの公式の導出；比判定法は、比の極限が存在するとき $\limsup |a_n|^{1/n}$ がその値に等しいことに帰着する)
   - Example 3.3-5 ($e^x$、$\ln(1+x)$、$\sum n! x^n$ の収束半径：それぞれ比 $|a_{n+1}/a_n|$ の極限を計算して $R = \infty$、$1$、$0$ を得る)
   - Example 3.3-6 ($1/(1+x^2)$ の収束半径が $1$ であること：実数全体で滑らかであるにもかかわらず、$x = \pm i$ で分母が $0$ になるため収束半径が制限されることの確認)
   - Remark (複素解析（3-2）では、収束半径は展開の中心から最も近い特異点までの距離に等しいことが示される)
@@ -338,7 +338,7 @@
 
 - **2. 勾配の幾何学的意味**
   - Theorem 4.4-2 (勾配と最大増加方向（Direction of steepest ascent）：全微分可能な $f$ について、$\nabla f(a,b) \neq \boldsymbol{0}$ ならば、単位ベクトル $\boldsymbol{u}$ の中で $D_{\boldsymbol{u}}f$ は $\boldsymbol{u} = \nabla f/\|\nabla f\|$ のとき最大値 $\|\nabla f\|$ をとる)
-  - Proof (Proposition 4.3-1 の $D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}$ にコーシー・シュワルツの不等式を適用し、等号条件を調べる)
+  - Proof (Proposition 4.3-1 の $D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}$ にコーシー＝シュワルツの不等式を適用し、等号条件を調べる)
   - Example 4.4-3 ($f(x,y) = x^2 + y^2$ の $(1,2)$ での最大増加方向の計算：勾配 $(2,4)$ の方向で方向微分が最大値 $2\sqrt{5}$ をとり、等高線方向では $0$ となることの確認)
   - Remark (勾配は等高線（等位集合）に直交する。この性質は Chapter 7 のラグランジュの未定乗数法や Chapter 8 の接線・接平面の計算の基礎になる)
 
@@ -360,8 +360,8 @@
 - **2. 連鎖律が成り立たない例**
   - Example 5.1-3 (偏微分可能だが全微分可能でない関数で連鎖律が破れる例：$f(x,y) = xy/(x^2+y^2)$、$f(0,0) = 0$ と経路 $x = t$、$y = t$ を考えると、$t \ne 0$ で $z(t) = 1/2$ だが $z(0) = f(0,0) = 0$ なので $z$ は $t = 0$ で連続ですらなく、$f_x(0,0)x' + f_y(0,0)y' = 0$ という連鎖律の右辺が左辺の微分を与えないことを確認する)
 
-### §5.2 行列形式のヤコビアン
-**内容:** ヤコビ行列を用いた連鎖律の表現
+### §5.2 ヤコビ行列と連鎖律
+**内容:** ヤコビ行列の積としての連鎖律の表現
 
 - **1. ヤコビ行列**
   - Definition 5.2-1 (ヤコビ行列（Jacobian matrix）：$\boldsymbol{f} = (f_1, \dots, f_m): \mathbb{R}^n \to \mathbb{R}^m$ に対し、$(i,j)$ 成分が $\partial f_i/\partial x_j$ である $m \times n$ 行列 $J_{\boldsymbol{f}}$。$m = n$ のときの行列式をヤコビ行列式（ヤコビアン, Jacobian）という)
@@ -634,252 +634,253 @@
 
 - **1. 座標変換とヤコビアン**
   - Proposition 9.4-1 (座標変換における面積素・体積素の変換則（Change of area and volume elements）：$\boldsymbol f: U \to V$ が $C^1$ 級の全単射でヤコビアンが $0$ にならないとき、$\boldsymbol u$ の周りの微小な立方体 $Q$ の像の体積は $\mathrm{vol}(\boldsymbol f(Q)) \approx |\det J_{\boldsymbol f}(\boldsymbol u)|\,\mathrm{vol}(Q)$ と近似される)
-  - Proof (Lemma 9.1-1 と、$\boldsymbol f(\boldsymbol u + \boldsymbol h) = \boldsymbol f(\boldsymbol u) + J_{\boldsymbol f}(\boldsymbol u)\boldsymbol h + o(\|\boldsymbol h\|)$ から、像が平行体 $J_{\boldsymbol f}(Q)$ に近いことを示す。厳密な誤差評価は Theorem 12.4-1 の証明で扱う)
+  - Proof (Lemma 9.1-1 と、$\boldsymbol f(\boldsymbol u + \boldsymbol h) = \boldsymbol f(\boldsymbol u) + J_{\boldsymbol f}(\boldsymbol u)\boldsymbol h + o(\|\boldsymbol h\|)$ から、像が平行体 $J_{\boldsymbol f}(Q)$ に近いことを示す。厳密な誤差評価は Theorem 10.4-1 の証明で扱う)
   - Example 9.4-1 (一次変換の場合：$\boldsymbol f(\boldsymbol u) = A\boldsymbol u$ では近似でなく等式 $\mathrm{vol}(\boldsymbol f(Q)) = |\det A|\mathrm{vol}(Q)$ が成り立つことの確認)
 
 - **2. 代表的な座標系のヤコビアン**
   - Example 9.4-2 (極座標のヤコビアン：$dx\,dy = r\,dr\,d\theta$ の導出。$\boldsymbol f(r,\theta)$ の像の微小面積が、$r\,\Delta r\,\Delta\theta$ にほぼ等しいことの計算)
   - Example 9.4-3 (球座標のヤコビアン：$x = r\sin\phi\cos\theta$、$y = r\sin\phi\sin\theta$、$z = r\cos\phi$ について $\det J = r^2\sin\phi$ の計算と $dV = r^2\sin\phi\,dr\,d\phi\,d\theta$ の導出)
   - Example 9.4-4 (斜交座標の例：$u = x + y$、$v = x - y$ の逆変換 $x = (u+v)/2$、$y = (u-v)/2$ のヤコビアン $-1/2$ から $dx\,dy = (1/2)du\,dv$ を得て、領域 $|u| + |v| \le 2$ の面積が $4$ であることを計算する)
-  - Remark (面積素・体積素の変換則は、重積分の変数変換公式（Theorem 12.4-1）の核心であり、微分形式（3-14）の言葉では $dx^1\wedge\dots\wedge dx^n$ の変換則として定式化される)
+  - Remark (面積素・体積素の変換則は、重積分の変数変換公式（Theorem 10.4-1）の核心であり、微分形式（3-14）の言葉では $dx^1\wedge\dots\wedge dx^n$ の変換則として定式化される)
 
 ---
 
-## Chapter 10: 曲線と曲面
+## Chapter 10: 重積分
+**テーマ:** 二重積分、三重積分、累次積分、変数変換
+
+### §10.1 二重積分の定義
+**内容:** リーマン和による定義と一般領域上の積分
+
+- **1. リーマン和による定義**
+  - Definition 10.1-1 (二重リーマン積分（Double Riemann integral）：長方形 $R = [a,b]\times[c,d]$ の分割 $\Delta$ に対するリーマン和 $\sum f(\xi_{ij},\eta_{ij})\Delta A_{ij}$ が、$|\Delta| \to 0$ で代表点の取り方によらず同じ値 $I$ に収束するとき、$f$ は $R$ 上可積分であるといい、$I = \iint_R f\,dA$ と書く)
+  - Example 10.1-1 (定数関数と簡単な関数の積分：$f = 1$ の $[0,1]^2$ 上の積分が $1$、$f = x$ の積分が $1/2$ であることを、リーマン和の極限として確認する)
+  - Example 10.1-2 (可積分でない関数の例：$[0,1]^2$ 上のディリクレ型の関数（有理点で $1$、それ以外で $0$）では、代表点の選び方でリーマン和が $0$ と $1$ の両方になりうることの確認)
+
+- **2. 可積分性の条件**
+  - Theorem 10.1-1 (連続関数の可積分性（Integrability of continuous functions）：有界閉長方形 $R$ 上の連続関数は可積分である)
+  - Proof ($R$ 上で $f$ は一様連続であるので、分割を細かくすると各小長方形での最大値と最小値の差を一様に小さくできる。上積分と下積分の差が $0$ になり、リーマン和が挟まれて収束する)
+  - Example 10.1-3 ($f(x,y) = xy$ の $[0,1]^2$ 上のリーマン和：等分割で $\sum(i/n)(j/n)/n^2 = \frac{(n+1)^2}{4n^2} \to 1/4$ を計算し、可積分性を確認する)
+  - Remark (可積分性は、有界で不連続点の集合が面積 $0$ であることと同値である（ルベーグの判定条件、詳細は 2-3 と 3-3 で扱う）)
+
+- **3. 一般領域上の積分**
+  - Definition 10.1-2 (一般領域上の二重積分（Integral over a general domain）：有界領域 $D$ を含む長方形 $R$ に対し、$D$ の外では $0$ とした拡張 $\tilde f$ が $R$ 上可積分であるとき $\iint_D f\,dA = \iint_R\tilde f\,dA$ と定義する。面積確定集合 $D$ については、$\partial D$ の面積が $0$)
+  - Example 10.1-4 (円板上の積分：$D = \{x^2+y^2\le1\}$ 上で $f = 1$ の積分が面積 $\pi$ に等しいことを、拡張 $\tilde f = 1_D$ のリーマン和（格子点の数え上げの極限）として確認する)
+  - Remark (面積確定でない領域（境界が面積をもつ集合）では積分が定義できないことがあり、この困難は 3-3 測度論のルベーグ積分で解消される)
+
+### §10.2 累次積分とフビニの定理
+**内容:** 積分順序の交換とフビニの定理の条件
+
+- **1. フビニの定理**
+  - Theorem 10.2-1 (フビニの定理（長方形上の連続関数, Fubini's theorem）：$f$ が $R = [a,b]\times[c,d]$ 上で連続ならば、$\iint_R f\,dA = \int_a^b\!\left(\int_c^d f\,dy\right)dx = \int_c^d\!\left(\int_a^b f\,dx\right)dy$)
+  - Proof ($F(x) = \int_c^d f(x,y)dy$ が連続であることを一様連続性から示す。分割 $\Delta$ に対し $m_{ij} \le f \le M_{ij}$ として $\sum m_{ij}\Delta A_{ij} \le \int_a^b F\,dx \le \sum M_{ij}\Delta A_{ij}$ を示し、$|\Delta| \to 0$ とする。もう一方も同様)
+  - Example 10.2-1 ($\iint_{[0,1]\times[0,2]}(x + y^2)\,dA$ を両方の順序で累次積分し、ともに $1/2\cdot 2 + 8/3 = 11/3$ となることの確認)
+  - Example 10.2-2 (積分順序で計算の難しさが変わる例：$\int_0^1\!\!\int_0^1 ye^{xy}\,dx\,dy$ は $x$ を先に積分すると $\int_0^1(e^y - 1)\,dy = e - 2$ と簡単に計算できるが、$y$ を先に積分すると部分積分が必要になる)
+
+- **2. 一般領域における積分順序の交換**
+  - Proposition 10.2-1 (縦線領域・横線領域での累次積分（Iterated integral over elementary regions）：$D = \{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$ ($g_i$ 連続) ならば $\iint_D f\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx$。横線領域でも同様)
+  - Proof (Definition 10.1-2 の拡張 $\tilde f$ を長方形上で Theorem 10.2-1 の累次積分で計算する。内側の積分では $\tilde f$ は $y\in[g_1(x),g_2(x)]$ でのみ $f$ に等しく、外側では $g_i$ の連続性から可積分性が保たれる)
+  - Example 10.2-3 (三角形領域の積分と順序の交換：$\iint_D xy\,dA$、$D = \{0 \le y \le x\le 1\}$ を縦線領域として $\int_0^1\int_0^x xy\,dy\,dx = 1/8$ と計算し、横線領域として $\int_0^1\int_y^1xy\,dx\,dy$ で同じ値を得る)
+  - Example 10.2-4 (順序交換による計算：$\int_0^1\int_x^1 e^{y^2}\,dy\,dx$ は内側が初等関数で積分できないが、領域 $0 \le x \le y \le 1$ として順序を交換すると $\int_0^1 y e^{y^2}\,dy = (e-1)/2$ と計算できる)
+  - Remark (計算の簡便さに応じた積分順序の選び方：被積分関数の形と領域の形を見て、内側が初等関数で積分できる順序を選ぶ。より一般の関数に対するフビニの定理（絶対可積分）は 3-3 測度論で扱う)
+
+### §10.3 極座標への変換
+**内容:** 極座標変換のヤコビアンとガウス積分などの応用
+
+- **1. 極座標変換の公式**
+  - Theorem 10.3-1 (二重積分の極座標変換（Change to polar coordinates）：領域 $D$ が極座標で $E = \{(r,\theta): \alpha\le\theta\le\beta,\ r_1(\theta)\le r\le r_2(\theta)\}$ と表されるとき、連続関数 $f$ に対し $\iint_D f(x,y)\,dx\,dy = \iint_E f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$)
+  - Proof (極座標長方形 $[r_i, r_i+\Delta r]\times[\theta_j,\theta_j+\Delta\theta]$ の像の面積が $(r_i + \Delta r/2)\Delta r\Delta\theta$ であることを直接計算し、$f$ の連続性により極座標リーマン和が $\iint_D f\,dA$ に収束することを示す。一般の $D$ は極座標長方形の和で内側と外側から近似する)
+  - Example 10.3-1 (円板の面積と原点を含む領域の積分：$\iint_{x^2+y^2\le a^2}(x^2+y^2)\,dx\,dy = \int_0^{2\pi}\!\!\int_0^ar^3\,dr\,d\theta = \pi a^4/2$)
+  - Example 10.3-2 (扇形領域・半円領域の積分：$D = \{x^2 + y^2 \le 1,\ y \ge 0\}$ で $\iint y\,dA = \int_0^\pi\!\!\int_0^1 r^2\sin\theta\,dr\,d\theta = 2/3$ の計算)
+
+- **2. ガウス積分**
+  - Theorem 10.3-2 (ガウス積分（Gaussian integral）：$\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,dx = \sqrt\pi$)
+  - Proof ($I = \int_0^R e^{-x^2}dx$ について、正方形 $[0,R]^2$ 上の $e^{-(x^2+y^2)}$ の積分が $I^2$ であり、これを四半円板 $r \le R$ と $r \le \sqrt 2R$ の積分ではさみ、極座標変換で $\frac{\pi}{4}(1 - e^{-R^2})$ と $\frac{\pi}{4}(1 - e^{-2R^2})$ を得て、$R \to \infty$ とする。広義積分の収束は Definition 10.5-1 以降で扱うが、ここでは被積分関数が非負であることから極限が存在する)
+  - Example 10.3-3 (ガウス積分の応用：$\int_{-\infty}^\infty e^{-ax^2}dx = \sqrt{\pi/a}$ と、標準正規分布の密度 $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ の積分が $1$ であることの確認)
+  - Remark (ガウス積分はフーリエ変換（3-4）や確率論（3-7）で基本的な役割を果たす。$e^{-x^2}$ の不定積分は初等関数で表せないが、定積分の値は極座標変換による次元上げで求められる)
+
+### §10.4 三重積分と一般的な変数変換
+**内容:** 円柱座標・球座標への変換と一般のヤコビアン
+
+- **1. 三重積分の一般変数変換公式**
+  - Theorem 10.4-1 (一般の変数変換公式（Change of variables formula）：$\boldsymbol f: E\to D$ が境界を除いて $C^1$ 級の全単射で $\det J_{\boldsymbol f}\neq0$ のとき、連続関数 $g$ に対し $\iint\!\!\int_D g\,dV = \iint\!\!\int_E g(\boldsymbol f(\boldsymbol u))\,|\det J_{\boldsymbol f}(\boldsymbol u)|\,d\boldsymbol u$)
+  - Proof (小立方体 $Q$ の像の体積を、$|\det J_{\boldsymbol f}(\boldsymbol u_0)|\,\mathrm{vol}(Q)$ で上下から $(1\pm\varepsilon)$ 倍の誤差で評価する補題（Lemma 9.1-1 と平均値の不等式による）と、$g$ の連続性によるリーマン和の収束から等式を示す)
+  - Example 10.4-1 (一次変換による変数変換：$D$ を $|x| + |y| \le 1$ とし、$u = x + y$、$v = x - y$ により $\iint_D(x^2 - y^2)\,dA$ を $\frac12\iint_{[-1,1]^2}uv\,du\,dv = 0$ と計算する)
+  - Example 10.4-2 (楕円領域上の積分：$x = au$、$y = bv$ により $\iint_{x^2/a^2+y^2/b^2\le1}dx\,dy$ が $ab\iint_{u^2+v^2\le1}du\,dv = \pi ab$ となることの確認)
+  - Remark (変数変換公式の厳密な証明は、ルベーグ積分の枠組みでより一般に行える（3-3 測度論 §5.5）。この節の証明は連続関数と $C^1$ 級の微分同相に対するものである)
+
+- **2. 円柱座標・球座標**
+  - Proposition 10.4-1 (円柱座標・球座標の積分公式（Cylindrical and spherical coordinates）：円柱座標 $dV = r\,dr\,d\theta\,dz$、球座標 $dV = r^2\sin\phi\,dr\,d\phi\,d\theta$)
+  - Proof (Theorem 10.4-1 を適用し、ヤコビ行列式を計算する。球座標では $3\times3$ 行列式を第1列について余因子展開して $r^2\sin\phi$ を得る)
+  - Example 10.4-3 (球の体積：$\iiint_{x^2+y^2+z^2\le R^2}dV = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^Rr^2\sin\phi\,dr\,d\phi\,d\theta = \frac43\pi R^3$)
+  - Example 10.4-4 (円柱座標を用いる積分：放物面 $z = x^2+y^2$ と平面 $z = 4$ で囲まれた領域の体積 $\int_0^{2\pi}\!\!\int_0^2(4-r^2)r\,dr\,d\theta = 8\pi$ の計算)
+  - Example 10.4-5 (球殻上の積分：$\iiint_{1\le r\le2}\dfrac{1}{x^2+y^2+z^2}\,dV = 4\pi\int_1^2dr = 4\pi$ の計算)
+
+### §10.5 広義重積分と収束条件
+**内容:** 非有界領域・無界関数上の広義重積分の評価
+
+- **1. 広義重積分の定義**
+  - Definition 10.5-1 (非有界領域上の広義重積分（Improper multiple integral over unbounded domains）：$D$ に近づく有界領域の増大列 $D_n$ に対する積分の極限が、列の取り方によらず存在するとき広義重積分が収束するという。非負の関数では列の取り方によらない)
+  - Example 10.5-1 ($\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}dx\,dy = \pi$：円板の増大列で $\pi(1-e^{-n^2}) \to \pi$ を計算し、正方形の増大列でも同じ値になることを Theorem 10.3-2 から確認する)
+  - Definition 10.5-2 (無界関数の広義重積分（Improper integral of unbounded functions）：特異点 $P$ の周りを除いた $D_\varepsilon = D\setminus B_\varepsilon(P)$ での積分の $\varepsilon\to0$ の極限)
+  - Example 10.5-2 (特異点をもつ積分：$\iint_{x^2+y^2\le1}\dfrac{dx\,dy}{(x^2+y^2)^{\alpha/2}}$ は $\alpha < 2$ で $2\pi/(2-\alpha)$ に収束し、$\alpha\ge2$ で発散することの極座標による確認)
+
+- **2. 収束判定法**
+  - Proposition 10.5-1 (比較判定法（Comparison test）：$D$ 上で $0\le f\le g$ のとき、$\iint g$ が収束すれば $\iint f$ も収束し、$\iint f$ が発散すれば $\iint g$ も発散する)
+  - Proof (非負の関数の積分は増大列に対して単調増加であり、有界なら収束する。$\iint_{D_n}f \le \iint_{D_n}g$ から従う)
+  - Example 10.5-3 ($\iint_{\mathbb{R}^2}\dfrac{dx\,dy}{(1+x^2+y^2)^2}$ の収束：極座標で $2\pi\int_0^\infty r/(1+r^2)^2\,dr = \pi$ と直接計算できる。比較判定法を使う場合は、$1/(1+r^2)^2 \le 1/r^4$ ($r \ge 1$) により $r \ge 1$ の部分の収束を確認する)
+  - Example 10.5-4 (発散する例：$\iint_{r\ge1}\dfrac{dx\,dy}{x^2+y^2}$ が $2\pi\int_1^\infty dr/r = \infty$ により発散することの確認)
+
+- **3. ガンマ関数・ベータ関数への応用**
+  - Definition 10.5-3 (ガンマ関数・ベータ関数（Gamma function, Beta function）：$\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}dt$ ($s>0$)、$B(p,q) = \int_0^1t^{p-1}(1-t)^{q-1}dt$ ($p,q>0$))
+  - Example 10.5-5 (ガンマ関数の値：$\Gamma(1) = 1$、部分積分による $\Gamma(s+1) = s\Gamma(s)$ から $\Gamma(n) = (n-1)!$、$\Gamma(1/2) = \sqrt\pi$（ガウス積分で $t = x^2$ とおく）)
+  - Theorem 10.5-1 (ベータ関数とガンマ関数の関係：$B(p,q) = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$)
+  - Proof ($\Gamma(p)\Gamma(q) = \iint_{(0,\infty)^2}x^{p-1}y^{q-1}e^{-(x+y)}dx\,dy$ に変数変換 $x = uv$、$y = u(1-v)$（ヤコビアン $u$）を適用して $\Gamma(p+q)B(p,q)$ を得る。変数変換と累次積分の交換は非負関数であることから正当化される)
+  - Example 10.5-6 ($B(1/2,1/2) = \pi$ と $\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \frac12B(m,n)$ の確認、およびウォリス積分への応用)
+  - Remark (ガンマ関数は階乗の実数・複素数への拡張であり、複素解析（3-2）や確率論（3-7）で再び現れる)
+
+---
+
+## Chapter 11: 曲線と曲面
 **テーマ:** パラメータ表示、弧長、接線、法線の厳密な定義
 
-### §10.1 パラメータ曲線と正則性
+### §11.1 パラメータ曲線と正則性
 **内容:** 正則曲線の定義と弧長パラメータ
 
 - **1. パラメータ曲線の定義**
-  - Definition 10.1-1 (パラメータ曲線（Parametrized curve）：区間 $I \subset \mathbb{R}$ から $\mathbb{R}^n$ への連続写像 $\boldsymbol r(t)$。像を曲線、$\boldsymbol r'(t)$ を速度ベクトルという)
-  - Example 10.1-1 (円・楕円・螺旋のパラメータ表示：$\boldsymbol r(t) = (\cos t, \sin t)$、$(a\cos t, b\sin t)$、$(\cos t, \sin t, t)$ と、速度ベクトル $(-\sin t, \cos t)$ などの計算)
-  - Example 10.1-2 (同じ曲線の異なるパラメータ表示：$(\cos t, \sin t)$ と $(\cos 2t, \sin 2t)$ は同じ円を表すが、速度ベクトルの大きさが $1$ と $2$ で異なる。2つ目は $0 \le t \le \pi$ で1周する)
+  - Definition 11.1-1 (パラメータ曲線（Parametrized curve）：区間 $I \subset \mathbb{R}$ から $\mathbb{R}^n$ への連続写像 $\boldsymbol r(t)$。像を曲線、$\boldsymbol r'(t)$ を速度ベクトルという)
+  - Example 11.1-1 (円・楕円・螺旋のパラメータ表示：$\boldsymbol r(t) = (\cos t, \sin t)$、$(a\cos t, b\sin t)$、$(\cos t, \sin t, t)$ と、速度ベクトル $(-\sin t, \cos t)$ などの計算)
+  - Example 11.1-2 (同じ曲線の異なるパラメータ表示：$(\cos t, \sin t)$ と $(\cos 2t, \sin 2t)$ は同じ円を表すが、速度ベクトルの大きさが $1$ と $2$ で異なる。2つ目は $0 \le t \le \pi$ で1周する)
 
 - **2. 正則曲線**
-  - Definition 10.1-2 (正則曲線（Regular curve）：$C^1$ 級のパラメータ曲線で、すべての $t$ で $\boldsymbol r'(t) \neq \boldsymbol 0$ となるもの)
-  - Example 10.1-3 (正則でない曲線：$\boldsymbol r(t) = (t^2, t^3)$ は $t = 0$ で $\boldsymbol r' = \boldsymbol 0$ となり、尖点（cusp）をもつ。$\boldsymbol r(t) = (t^3, t^3)$ は直線を表すがパラメータ表示としては $t = 0$ で正則でない)
+  - Definition 11.1-2 (正則曲線（Regular curve）：$C^1$ 級のパラメータ曲線で、すべての $t$ で $\boldsymbol r'(t) \neq \boldsymbol 0$ となるもの)
+  - Example 11.1-3 (正則でない曲線：$\boldsymbol r(t) = (t^2, t^3)$ は $t = 0$ で $\boldsymbol r' = \boldsymbol 0$ となり、尖点（cusp）をもつ。$\boldsymbol r(t) = (t^3, t^3)$ は直線を表すがパラメータ表示としては $t = 0$ で正則でない)
   - Remark (正則性の幾何学的意味：速度ベクトルは曲線上の点における接ベクトルであり、正則性は接線が一意に定まることを保証する。$\boldsymbol r' = \boldsymbol 0$ の点では曲線が止まったり向きを変えたりして、接線が定まらないことがある)
 
 - **3. 弧長パラメータ**
-  - Definition 10.1-3 (弧長パラメータ（Arc-length parameter）：$s(t) = \int_a^t\|\boldsymbol r'(\tau)\|\,d\tau$。$s$ を新しいパラメータにしたとき $\|d\boldsymbol r/ds\| = 1$ となる)
-  - Example 10.1-4 (円の弧長パラメータ表示：$\boldsymbol r(t) = (R\cos t, R\sin t)$ では $s = Rt$ であり、$\boldsymbol r(s) = (R\cos(s/R), R\sin(s/R))$ と書き直せて $\|\boldsymbol r'(s)\| = 1$ となることの確認)
-  - Proposition 10.1-1 (正則曲線は弧長パラメータで再パラメータ化できる：$s(t)$ は狭義単調増加で $C^1$ 級、逆関数 $t(s)$ も $C^1$ 級であり、$\boldsymbol r(t(s))$ は単位速度をもつ)
+  - Definition 11.1-3 (弧長パラメータ（Arc-length parameter）：$s(t) = \int_a^t\|\boldsymbol r'(\tau)\|\,d\tau$。$s$ を新しいパラメータにしたとき $\|d\boldsymbol r/ds\| = 1$ となる)
+  - Example 11.1-4 (円の弧長パラメータ表示：$\boldsymbol r(t) = (R\cos t, R\sin t)$ では $s = Rt$ であり、$\boldsymbol r(s) = (R\cos(s/R), R\sin(s/R))$ と書き直せて $\|\boldsymbol r'(s)\| = 1$ となることの確認)
+  - Proposition 11.1-1 (正則曲線は弧長パラメータで再パラメータ化できる：$s(t)$ は狭義単調増加で $C^1$ 級、逆関数 $t(s)$ も $C^1$ 級であり、$\boldsymbol r(t(s))$ は単位速度をもつ)
   - Proof ($s'(t) = \|\boldsymbol r'(t)\| > 0$ から狭義単調増加であり、逆関数の微分法則（1-2 §2.3）により $t'(s) = 1/\|\boldsymbol r'\|$。連鎖律から $\|d\boldsymbol r/ds\| = \|\boldsymbol r'\|\,|t'(s)| = 1$)
   - Remark (弧長パラメータは曲線の幾何学的性質（曲率など）を、パラメータの取り方に依存せず調べるための標準的な道具である)
 
-### §10.2 曲線の弧長の計算
+### §11.2 曲線の弧長の計算
 **内容:** 曲線の長さの定義と計算例
 
 - **1. 弧長の定義**
-  - Definition 10.2-1 (曲線の弧長（Arc length）：$[a,b]$ の分割 $\Delta: a = t_0 < \dots < t_N = b$ に対する折れ線の長さ $\sum\|\boldsymbol r(t_i) - \boldsymbol r(t_{i-1})\|$ の、$|\Delta| \to 0$ での極限（上限）)
-  - Example 10.2-1 (折れ線近似による弧長：$\boldsymbol r(t) = (t, t)$ の $[0,1]$ では任意の分割で折れ線の長さが $\sqrt 2$ に等しく、弧長 $\sqrt 2$ が得られることの確認。円の内接多角形の周長が $2\pi$ に近づくことの観察)
+  - Definition 11.2-1 (曲線の弧長（Arc length）：$[a,b]$ の分割 $\Delta: a = t_0 < \dots < t_N = b$ に対する折れ線の長さ $\sum\|\boldsymbol r(t_i) - \boldsymbol r(t_{i-1})\|$ の、$|\Delta| \to 0$ での極限（上限）)
+  - Example 11.2-1 (折れ線近似による弧長：$\boldsymbol r(t) = (t, t)$ の $[0,1]$ では任意の分割で折れ線の長さが $\sqrt 2$ に等しく、弧長 $\sqrt 2$ が得られることの確認。円の内接多角形の周長が $2\pi$ に近づくことの観察)
 
 - **2. 弧長の計算公式**
-  - Theorem 10.2-1 (弧長の積分公式（Arc length formula）：$C^1$ 級曲線の弧長は存在し、$L = \int_a^b \|\boldsymbol r'(t)\|\,dt$ で与えられる)
+  - Theorem 11.2-1 (弧長の積分公式（Arc length formula）：$C^1$ 級曲線の弧長は存在し、$L = \int_a^b \|\boldsymbol r'(t)\|\,dt$ で与えられる)
   - Proof (各小区間で平均値の定理と $\boldsymbol r'$ の一様連続性を用いて、$\|\boldsymbol r(t_i) - \boldsymbol r(t_{i-1})\|$ と $\|\boldsymbol r'(t_i)\|\Delta t_i$ の差の総和が分割を細かくすると $0$ に収束することを示し、後者がリーマン和であることから積分に収束する)
-  - Example 10.2-2 (円柱螺旋の弧長：$\boldsymbol r(t) = (a\cos t, a\sin t, ct)$、$0 \le t \le 2\pi$ では $\|\boldsymbol r'\| = \sqrt{a^2+c^2}$ から $L = 2\pi\sqrt{a^2+c^2}$ を計算する)
-  - Example 10.2-3 (グラフの弧長：$y = f(x)$ の $[a,b]$ での弧長 $\int_a^b\sqrt{1 + f'(x)^2}\,dx$ と、$y = \cosh x$ の $[0,1]$ での弧長 $\sinh 1$ の計算)
-  - Example 10.2-4 (サイクロイドの1周期分の弧長：$\boldsymbol r(t) = (t - \sin t, 1 - \cos t)$、$0 \le t \le 2\pi$ では $\|\boldsymbol r'\| = 2\sin(t/2)$ より $L = 8$ を得る)
+  - Example 11.2-2 (円柱螺旋の弧長：$\boldsymbol r(t) = (a\cos t, a\sin t, ct)$、$0 \le t \le 2\pi$ では $\|\boldsymbol r'\| = \sqrt{a^2+c^2}$ から $L = 2\pi\sqrt{a^2+c^2}$ を計算する)
+  - Example 11.2-3 (グラフの弧長：$y = f(x)$ の $[a,b]$ での弧長 $\int_a^b\sqrt{1 + f'(x)^2}\,dx$ と、$y = \cosh x$ の $[0,1]$ での弧長 $\sinh 1$ の計算)
+  - Example 11.2-4 (サイクロイドの1周期分の弧長：$\boldsymbol r(t) = (t - \sin t, 1 - \cos t)$、$0 \le t \le 2\pi$ では $\|\boldsymbol r'\| = 2\sin(t/2)$ より $L = 8$ を得る)
   - Remark (楕円の周長 $\int\sqrt{a^2\sin^2 t + b^2\cos^2t}\,dt$ は初等関数では表せない楕円積分になる。弧長が初等的に計算できる曲線は限られる)
 
-### §10.3 パラメータ曲面と面積要素
+### §11.3 パラメータ曲面と面積要素
 **内容:** 曲面の正則性と面積素の導出
 
 - **1. パラメータ曲面の定義**
-  - Definition 10.3-1 (パラメータ曲面（Parametrized surface）：領域 $D \subset \mathbb{R}^2$ から $\mathbb{R}^3$ への連続写像 $\boldsymbol r(u,v)$)
-  - Example 10.3-1 (球面と円柱のパラメータ表示：$\boldsymbol r(\theta,\phi) = (R\sin\phi\cos\theta, R\sin\phi\sin\theta, R\cos\phi)$、$\boldsymbol r(u,v) = (\cos u, \sin u, v)$ と、グラフ $z = f(x,y)$ の表示 $\boldsymbol r(x,y) = (x,y,f(x,y))$)
-  - Definition 10.3-2 (正則曲面（Regular surface）：$C^1$ 級で、すべての点で $\boldsymbol r_u \times \boldsymbol r_v \neq \boldsymbol 0$（$\boldsymbol r_u$ と $\boldsymbol r_v$ が線形独立）なもの)
-  - Example 10.3-2 (球面の正則性：極 $\phi = 0, \pi$ を除いて $\boldsymbol r_\phi \times \boldsymbol r_\theta = R^2\sin\phi\,\hat{\boldsymbol r} \neq \boldsymbol 0$ であり、極では正則でないことの計算)
+  - Definition 11.3-1 (パラメータ曲面（Parametrized surface）：領域 $D \subset \mathbb{R}^2$ から $\mathbb{R}^3$ への連続写像 $\boldsymbol r(u,v)$)
+  - Example 11.3-1 (球面と円柱のパラメータ表示：$\boldsymbol r(\theta,\phi) = (R\sin\phi\cos\theta, R\sin\phi\sin\theta, R\cos\phi)$、$\boldsymbol r(u,v) = (\cos u, \sin u, v)$ と、グラフ $z = f(x,y)$ の表示 $\boldsymbol r(x,y) = (x,y,f(x,y))$)
+  - Definition 11.3-2 (正則曲面（Regular surface）：$C^1$ 級で、すべての点で $\boldsymbol r_u \times \boldsymbol r_v \neq \boldsymbol 0$（$\boldsymbol r_u$ と $\boldsymbol r_v$ が線形独立）なもの)
+  - Example 11.3-2 (球面の正則性：極 $\phi = 0, \pi$ を除いて $\boldsymbol r_\phi \times \boldsymbol r_\theta = R^2\sin\phi\,\hat{\boldsymbol r} \neq \boldsymbol 0$ であり、極では正則でないことの計算)
   - Remark (正則性の幾何学的意味：$\boldsymbol r_u$ と $\boldsymbol r_v$ が接平面を張り、外積 $\boldsymbol r_u\times\boldsymbol r_v$ が法線ベクトルを与える。$\boldsymbol r_u \times \boldsymbol r_v \neq \boldsymbol 0$ は、接平面が2次元であることを保証する)
 
 - **2. 曲面の面積要素と曲面積**
-  - Proposition 10.3-1 (ラグランジュの恒等式（Lagrange's identity）：$\|\boldsymbol a\times\boldsymbol b\|^2 = \|\boldsymbol a\|^2\|\boldsymbol b\|^2 - (\boldsymbol a\cdot\boldsymbol b)^2$)
+  - Proposition 11.3-1 (ラグランジュの恒等式（Lagrange's identity）：$\|\boldsymbol a\times\boldsymbol b\|^2 = \|\boldsymbol a\|^2\|\boldsymbol b\|^2 - (\boldsymbol a\cdot\boldsymbol b)^2$)
   - Proof (成分表示で両辺を展開して比較する)
-  - Example 10.3-3 (恒等式の利用：$\boldsymbol r_u = (1,0,f_x)$、$\boldsymbol r_v = (0,1,f_y)$ では $\|\boldsymbol r_u\times\boldsymbol r_v\| = \sqrt{1 + f_x^2 + f_y^2}$ を、右辺の $E = 1+f_x^2$、$G = 1+f_y^2$、$F = f_xf_y$ から $EG - F^2$ を計算して確認する)
-  - Definition 10.3-3 (曲面積と面積要素（Surface area, area element）：$dS = \|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$。曲面積は $\iint_D\|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$)
-  - Example 10.3-4 (球面の表面積：$\|\boldsymbol r_\phi\times\boldsymbol r_\theta\| = R^2\sin\phi$ より $\int_0^{2\pi}\!\!\int_0^\pi R^2\sin\phi\,d\phi\,d\theta = 4\pi R^2$ を計算する)
-  - Example 10.3-5 (グラフの曲面積と円錐側面：$z = \sqrt{x^2+y^2}$ の $x^2+y^2 \le a^2$ 上の面積 $\sqrt 2\pi a^2$ を、$\sqrt{1+f_x^2+f_y^2} = \sqrt 2$ から計算する)
-  - Remark (平行四辺形 $\boldsymbol r_u\Delta u$、$\boldsymbol r_v\Delta v$ の面積が $\|\boldsymbol r_u\times\boldsymbol r_v\|\Delta u\Delta v$ であることが面積要素の幾何学的な根拠である。この量はパラメータの取り替えに依存しない（Theorem 12.4-1 から従う）)
+  - Example 11.3-3 (恒等式の利用：$\boldsymbol r_u = (1,0,f_x)$、$\boldsymbol r_v = (0,1,f_y)$ では $\|\boldsymbol r_u\times\boldsymbol r_v\| = \sqrt{1 + f_x^2 + f_y^2}$ を、右辺の $E = 1+f_x^2$、$G = 1+f_y^2$、$F = f_xf_y$ から $EG - F^2$ を計算して確認する)
+  - Definition 11.3-3 (曲面積と面積要素（Surface area, area element）：$dS = \|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$。曲面積は $\iint_D\|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$)
+  - Example 11.3-4 (球面の表面積：$\|\boldsymbol r_\phi\times\boldsymbol r_\theta\| = R^2\sin\phi$ より $\int_0^{2\pi}\!\!\int_0^\pi R^2\sin\phi\,d\phi\,d\theta = 4\pi R^2$ を計算する)
+  - Example 11.3-5 (グラフの曲面積と円錐側面：$z = \sqrt{x^2+y^2}$ の $x^2+y^2 \le a^2$ 上の面積 $\sqrt 2\pi a^2$ を、$\sqrt{1+f_x^2+f_y^2} = \sqrt 2$ から計算する)
+  - Remark (平行四辺形 $\boldsymbol r_u\Delta u$、$\boldsymbol r_v\Delta v$ の面積が $\|\boldsymbol r_u\times\boldsymbol r_v\|\Delta u\Delta v$ であることが面積要素の幾何学的な根拠である。この量はパラメータの取り替えに依存しない（Theorem 10.4-1 から従う）)
 
-### §10.4 曲線の曲率とフルネ・セレ公式
+### §11.4 曲線の曲率とフルネ＝セレ公式
 **内容:** 曲率・捩率の定義と動標構の構成
 
 - **1. 曲率の定義**
-  - Definition 10.4-1 (曲率・曲率半径（Curvature, radius of curvature）：弧長パラメータ $s$ の曲線に対し $\kappa(s) = \|\boldsymbol r''(s)\|$、$1/\kappa$ を曲率半径という)
-  - Example 10.4-1 (円と直線の曲率：半径 $R$ の円では $\kappa = 1/R$、直線では $\kappa = 0$ であることの計算)
-  - Proposition 10.4-1 (一般のパラメータでの曲率の公式：$\kappa = \|\boldsymbol r'\times\boldsymbol r''\|/\|\boldsymbol r'\|^3$（3次元）、平面曲線では $\kappa = |x'y'' - y'x''|/(x'^2+y'^2)^{3/2}$)
+  - Definition 11.4-1 (曲率・曲率半径（Curvature, radius of curvature）：弧長パラメータ $s$ の曲線に対し $\kappa(s) = \|\boldsymbol r''(s)\|$、$1/\kappa$ を曲率半径という)
+  - Example 11.4-1 (円と直線の曲率：半径 $R$ の円では $\kappa = 1/R$、直線では $\kappa = 0$ であることの計算)
+  - Proposition 11.4-1 (一般のパラメータでの曲率の公式：$\kappa = \|\boldsymbol r'\times\boldsymbol r''\|/\|\boldsymbol r'\|^3$（3次元）、平面曲線では $\kappa = |x'y'' - y'x''|/(x'^2+y'^2)^{3/2}$)
   - Proof (弧長パラメータ $s$ と $t$ の関係 $d/ds = (1/\|\boldsymbol r'\|)d/dt$ から $\boldsymbol r_{ss}$ を計算し、外積のノルムをとる)
-  - Example 10.4-2 (楕円の曲率の計算：$(a\cos t, b\sin t)$ の曲率は $ab/(a^2\sin^2t + b^2\cos^2t)^{3/2}$ で、$t = 0$ のとき $a/b^2$ であることの確認)
+  - Example 11.4-2 (楕円の曲率の計算：$(a\cos t, b\sin t)$ の曲率は $ab/(a^2\sin^2t + b^2\cos^2t)^{3/2}$ で、$t = 0$ のとき $a/b^2$ であることの確認)
 
-- **2. フルネ・セレ標構**
-  - Definition 10.4-2 (フルネ・セレ標構（Frenet–Serret frame）：弧長パラメータの曲線で $\kappa > 0$ のとき、単位接ベクトル $\boldsymbol T = \boldsymbol r'$、主法線ベクトル $\boldsymbol N = \boldsymbol T'/\kappa$、従法線ベクトル $\boldsymbol B = \boldsymbol T\times\boldsymbol N$)
-  - Example 10.4-3 (円柱螺旋の標構：$\boldsymbol r(t) = (\cos t, \sin t, t)$ の弧長パラメータ化 $s = \sqrt 2 t$ に対して、$\boldsymbol T$、$\boldsymbol N$、$\boldsymbol B$ を計算し、正規直交基底になることを確認する)
+- **2. フルネ＝セレ標構**
+  - Definition 11.4-2 (フルネ＝セレ標構（Frenet–Serret frame）：弧長パラメータの曲線で $\kappa > 0$ のとき、単位接ベクトル $\boldsymbol T = \boldsymbol r'$、主法線ベクトル $\boldsymbol N = \boldsymbol T'/\kappa$、従法線ベクトル $\boldsymbol B = \boldsymbol T\times\boldsymbol N$)
+  - Example 11.4-3 (円柱螺旋の標構：$\boldsymbol r(t) = (\cos t, \sin t, t)$ の弧長パラメータ化 $s = \sqrt 2 t$ に対して、$\boldsymbol T$、$\boldsymbol N$、$\boldsymbol B$ を計算し、正規直交基底になることを確認する)
 
-- **3. フルネ・セレ公式**
-  - Definition 10.4-3 (捩率（Torsion）：$\boldsymbol B' = -\tau\boldsymbol N$ をみたす $\tau$。曲線が平面曲線から外れる度合いを表す)
-  - Theorem 10.4-1 (フルネ・セレの公式（Frenet–Serret formulas）：$\boldsymbol T' = \kappa\boldsymbol N$、$\boldsymbol N' = -\kappa\boldsymbol T + \tau\boldsymbol B$、$\boldsymbol B' = -\tau\boldsymbol N$)
+- **3. フルネ＝セレ公式**
+  - Definition 11.4-3 (捩率（Torsion）：$\boldsymbol B' = -\tau\boldsymbol N$ をみたす $\tau$。曲線が平面曲線から外れる度合いを表す)
+  - Theorem 11.4-1 (フルネ＝セレの公式（Frenet–Serret formulas）：$\boldsymbol T' = \kappa\boldsymbol N$、$\boldsymbol N' = -\kappa\boldsymbol T + \tau\boldsymbol B$、$\boldsymbol B' = -\tau\boldsymbol N$)
   - Proof (単位ベクトルの導関数は元のベクトルに直交する（$\|\boldsymbol v\|^2 = 1$ を微分する）ことと、$\{\boldsymbol T,\boldsymbol N,\boldsymbol B\}$ が正規直交基底であることを用いて、各導関数をこの基底で展開し、係数を決定する)
-  - Example 10.4-4 (円柱螺旋の曲率と捩率：$\kappa = 1/2$、$\tau = 1/2$（$\boldsymbol r = (\cos t,\sin t,t)$）をフルネ・セレ公式から確認する)
-  - Example 10.4-5 (平面曲線の捩率：平面内の曲線は $\boldsymbol B$ が定ベクトルなので $\tau = 0$。逆に $\tau \equiv 0$ ならば曲線は平面内にあることを $\boldsymbol B' = \boldsymbol 0$ から確認する)
+  - Example 11.4-4 (円柱螺旋の曲率と捩率：$\kappa = 1/2$、$\tau = 1/2$（$\boldsymbol r = (\cos t,\sin t,t)$）をフルネ＝セレ公式から確認する)
+  - Example 11.4-5 (平面曲線の捩率：平面内の曲線は $\boldsymbol B$ が定ベクトルなので $\tau = 0$。逆に $\tau \equiv 0$ ならば曲線は平面内にあることを $\boldsymbol B' = \boldsymbol 0$ から確認する)
   - Remark (曲率と捩率は、曲線を合同変換を除いて決定する（曲線論の基本定理）。詳細は微分幾何I（3-14）で扱う)
 
 ---
 
-## Chapter 11: 曲線積分・面積分
+## Chapter 12: 曲線積分・面積分
 **テーマ:** 線積分、面積分の厳密な定義
 
-### §11.1 スカラー場の線積分
+### §12.1 スカラー場の線積分
 **内容:** 弧長による積分の定義と計算
 
 - **1. 定義**
-  - Definition 11.1-1 (スカラー場の線積分（Line integral of a scalar field）：曲線 $C$ を分割して $\sum f(\boldsymbol r(t_i^*))\Delta s_i$ の極限として $\int_C f\,ds$ と定義する)
-  - Example 11.1-1 (針金の質量：線密度 $f(x,y) = x$ の右半円周 $x = \cos t$、$y = \sin t$（$-\pi/2\le t \le \pi/2$）に沿った線積分を、定義を折れ線近似で解釈したうえで $\int_C f\,ds = 2$ と求める)
+  - Definition 12.1-1 (スカラー場の線積分（Line integral of a scalar field）：曲線 $C$ を分割して $\sum f(\boldsymbol r(t_i^*))\Delta s_i$ の極限として $\int_C f\,ds$ と定義する)
+  - Example 12.1-1 (針金の質量：線密度 $f(x,y) = x$ の右半円周 $x = \cos t$、$y = \sin t$（$-\pi/2\le t \le \pi/2$）に沿った線積分を、定義を折れ線近似で解釈したうえで $\int_C f\,ds = 2$ と求める)
 
 - **2. 計算公式**
-  - Proposition 11.1-1 (線積分の計算公式（Computing line integrals）：正則曲線 $\boldsymbol r(t)$ ($a \le t \le b$) に対して $\int_C f\,ds = \int_a^b f(\boldsymbol r(t))\|\boldsymbol r'(t)\|\,dt$)
-  - Proof (弧長パラメータへの変換 $ds = \|\boldsymbol r'(t)\|\,dt$（Theorem 10.2-1）と、リーマン和 $\sum f(\boldsymbol r(t_i^*))\|\boldsymbol r'(t_i^*)\|\Delta t_i$ の収束から)
-  - Example 11.1-2 (螺旋に沿った線積分：$\boldsymbol r(t) = (\cos t,\sin t, t)$、$0 \le t \le 2\pi$ で $f = x^2 + y^2 + z^2$ を積分し、$\sqrt 2\int(1 + t^2)dt = \sqrt 2(2\pi + 8\pi^3/3)$ を得る)
-  - Example 11.1-3 (線分の線積分：$\boldsymbol r(t) = (t,2t)$、$0 \le t \le 1$ で $f = xy$ を積分して $2\sqrt5/3$ を求める)
+  - Proposition 12.1-1 (線積分の計算公式（Computing line integrals）：正則曲線 $\boldsymbol r(t)$ ($a \le t \le b$) に対して $\int_C f\,ds = \int_a^b f(\boldsymbol r(t))\|\boldsymbol r'(t)\|\,dt$)
+  - Proof (弧長パラメータへの変換 $ds = \|\boldsymbol r'(t)\|\,dt$（Theorem 11.2-1）と、リーマン和 $\sum f(\boldsymbol r(t_i^*))\|\boldsymbol r'(t_i^*)\|\Delta t_i$ の収束から)
+  - Example 12.1-2 (螺旋に沿った線積分：$\boldsymbol r(t) = (\cos t,\sin t, t)$、$0 \le t \le 2\pi$ で $f = x^2 + y^2 + z^2$ を積分し、$\sqrt 2\int(1 + t^2)dt = \sqrt 2(2\pi + 8\pi^3/3)$ を得る)
+  - Example 12.1-3 (線分の線積分：$\boldsymbol r(t) = (t,2t)$、$0 \le t \le 1$ で $f = xy$ を積分して $2\sqrt5/3$ を求める)
   - Remark (パラメータの取り方への非依存性：同じ曲線の別のパラメータ表示で計算しても、置換積分により同じ値を得る。これが「幾何学的な弧長要素 $ds$」で積分している理由である)
 
-### §11.2 ベクトル場の線積分（仕事）
+### §12.2 ベクトル場の線積分（仕事）
 **内容:** 曲線に沿ったベクトル場の積分と保存力場
 
 - **1. ベクトル場の線積分の定義**
-  - Definition 11.2-1 (ベクトル場の線積分（Line integral of a vector field）：向きの付いた曲線 $C$ に対し $\int_C\boldsymbol F\cdot d\boldsymbol r = \int_a^b\boldsymbol F(\boldsymbol r(t))\cdot\boldsymbol r'(t)\,dt$)
-  - Example 11.2-1 (仕事の計算：$\boldsymbol F = (-y, x)$ の円周 $x = \cos t$、$y = \sin t$ ($0 \le t \le 2\pi$) 沿いの線積分 $2\pi$ と、逆向きに回ると $-2\pi$ になることの確認)
-  - Example 11.2-2 (線分に沿った積分：$\boldsymbol F = (y, x)$ の $(0,0)$ から $(1,1)$ までの2つの経路（直線と放物線 $y = x^2$）に沿った積分がともに $1$ になることの確認)
+  - Definition 12.2-1 (ベクトル場の線積分（Line integral of a vector field）：向きの付いた曲線 $C$ に対し $\int_C\boldsymbol F\cdot d\boldsymbol r = \int_a^b\boldsymbol F(\boldsymbol r(t))\cdot\boldsymbol r'(t)\,dt$)
+  - Example 12.2-1 (仕事の計算：$\boldsymbol F = (-y, x)$ の円周 $x = \cos t$、$y = \sin t$ ($0 \le t \le 2\pi$) 沿いの線積分 $2\pi$ と、逆向きに回ると $-2\pi$ になることの確認)
+  - Example 12.2-2 (線分に沿った積分：$\boldsymbol F = (y, x)$ の $(0,0)$ から $(1,1)$ までの2つの経路（直線と放物線 $y = x^2$）に沿った積分がともに $1$ になることの確認)
   - Remark (スカラー場の線積分と異なり、向きを逆にすると符号が反転する。被積分関数は接ベクトルの方向成分 $\boldsymbol F\cdot\boldsymbol T$ に対応する)
 
 - **2. 保存力場とポテンシャル**
-  - Definition 11.2-2 (保存力場・ポテンシャル関数（Conservative vector field, potential）：$\boldsymbol F = \nabla f$ となる $f$ が存在するとき、$\boldsymbol F$ を保存力場、$f$ をポテンシャルという)
-  - Example 11.2-3 (保存力場の例：$\boldsymbol F = (2xy, x^2)$ はポテンシャル $f = x^2 y$ をもつ。$\boldsymbol F = (-y, x)$ は保存力場でなく、これは Example 11.2-1 の円周に沿った線積分が $0$ でないことと整合する)
-  - Theorem 11.2-1 (線積分の基本定理・経路独立性（Fundamental theorem for line integrals）：開領域 $D$ 上の連続なベクトル場 $\boldsymbol F$ について、(A) $\boldsymbol F$ が保存力場、(B) 任意の2点を結ぶ曲線に沿った線積分が経路によらない、(C) 任意の閉曲線に沿った線積分が $0$、はたがいに同値であり、(A) のとき $\int_C\boldsymbol F\cdot d\boldsymbol r = f(\text{終点}) - f(\text{始点})$)
+  - Definition 12.2-2 (保存力場・ポテンシャル関数（Conservative vector field, potential）：$\boldsymbol F = \nabla f$ となる $f$ が存在するとき、$\boldsymbol F$ を保存力場、$f$ をポテンシャルという)
+  - Example 12.2-3 (保存力場の例：$\boldsymbol F = (2xy, x^2)$ はポテンシャル $f = x^2 y$ をもつ。$\boldsymbol F = (-y, x)$ は保存力場でなく、これは Example 12.2-1 の円周に沿った線積分が $0$ でないことと整合する)
+  - Theorem 12.2-1 (線積分の基本定理・経路独立性（Fundamental theorem for line integrals）：開領域 $D$ 上の連続なベクトル場 $\boldsymbol F$ について、(A) $\boldsymbol F$ が保存力場、(B) 任意の2点を結ぶ曲線に沿った線積分が経路によらない、(C) 任意の閉曲線に沿った線積分が $0$、はたがいに同値であり、(A) のとき $\int_C\boldsymbol F\cdot d\boldsymbol r = f(\text{終点}) - f(\text{始点})$)
   - Proof ((A) ⇒ 値の公式：連鎖律で $\frac{d}{dt}f(\boldsymbol r(t)) = \nabla f\cdot\boldsymbol r'$ より微分積分学の基本定理を適用する；(B) ⇔ (C)：2つの経路をつなぐ閉曲線を考える；(B) ⇒ (A)：基準点からの線積分で $f$ を定義し、$x$ 方向の偏導関数を水平な線分に沿った積分で計算して $F_1$ に一致することを示す)
-  - Example 11.2-4 (ポテンシャルを利用した線積分の計算：$\boldsymbol F = (2xy, x^2)$ の $(0,0)$ から $(1,2)$ への経路に依存しない積分値 $f(1,2) - f(0,0) = 2$ を、直線と折れ線の2通りで確認する)
-  - Remark (2次元の単連結領域では、保存力場であることは $\partial F_2/\partial x = \partial F_1/\partial y$ と同値である。これはグリーンの定理（Theorem 11.4-1）の帰結であり、ベクトル解析（3-1）で一般化される)
+  - Example 12.2-4 (ポテンシャルを利用した線積分の計算：$\boldsymbol F = (2xy, x^2)$ の $(0,0)$ から $(1,2)$ への経路に依存しない積分値 $f(1,2) - f(0,0) = 2$ を、直線と折れ線の2通りで確認する)
+  - Remark (2次元の単連結領域では、保存力場であることは $\partial F_2/\partial x = \partial F_1/\partial y$ と同値である。これはグリーンの定理（Theorem 12.4-1）の帰結であり、ベクトル解析（3-1）で一般化される)
 
-### §11.3 スカラー場・ベクトル場の面積分
+### §12.3 スカラー場・ベクトル場の面積分
 **内容:** 曲面上の積分と流束の定義
 
 - **1. スカラー場の面積分**
-  - Definition 11.3-1 (スカラー場の面積分（Surface integral of a scalar field）：$\iint_S f\,dS = \iint_D f(\boldsymbol r(u,v))\|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$)
-  - Example 11.3-1 (球面上の面積分：単位球面上で $f = z^2$ の積分 $\iint_S z^2\,dS = \int_0^{2\pi}\!\!\int_0^\pi\cos^2\phi\sin\phi\,d\phi\,d\theta = 4\pi/3$ を計算する)
+  - Definition 12.3-1 (スカラー場の面積分（Surface integral of a scalar field）：$\iint_S f\,dS = \iint_D f(\boldsymbol r(u,v))\|\boldsymbol r_u\times\boldsymbol r_v\|\,du\,dv$)
+  - Example 12.3-1 (球面上の面積分：単位球面上で $f = z^2$ の積分 $\iint_S z^2\,dS = \int_0^{2\pi}\!\!\int_0^\pi\cos^2\phi\sin\phi\,d\phi\,d\theta = 4\pi/3$ を計算する)
 
 - **2. ベクトル場の面積分（流束）**
-  - Definition 11.3-2 (ベクトル場の面積分・流束（Flux）：向き付けられた曲面 $S$ に対し $\iint_S\boldsymbol F\cdot\boldsymbol n\,dS = \iint_D\boldsymbol F(\boldsymbol r)\cdot(\boldsymbol r_u\times\boldsymbol r_v)\,du\,dv$（パラメータ表示の向きが $\boldsymbol n$ に一致するとき）)
-  - Example 11.3-2 (球面を貫く流束：$\boldsymbol F = (x,y,z)$ の半径 $R$ の球面（外向き）を貫く流束が $\iint \boldsymbol F\cdot\boldsymbol n\,dS = R\cdot 4\pi R^2 = 4\pi R^3$ であることの計算)
-  - Example 11.3-3 (グラフ上の流束：$z = f(x,y)$ の上向きの面に対して $\boldsymbol r_x\times\boldsymbol r_y = (-f_x,-f_y,1)$ を使い、$\boldsymbol F = (0,0,z)$ の流束 $\iint f\,dx\,dy$ を計算する)
+  - Definition 12.3-2 (ベクトル場の面積分・流束（Flux）：向き付けられた曲面 $S$ に対し $\iint_S\boldsymbol F\cdot\boldsymbol n\,dS = \iint_D\boldsymbol F(\boldsymbol r)\cdot(\boldsymbol r_u\times\boldsymbol r_v)\,du\,dv$（パラメータ表示の向きが $\boldsymbol n$ に一致するとき）)
+  - Example 12.3-2 (球面を貫く流束：$\boldsymbol F = (x,y,z)$ の半径 $R$ の球面（外向き）を貫く流束が $\iint \boldsymbol F\cdot\boldsymbol n\,dS = R\cdot 4\pi R^2 = 4\pi R^3$ であることの計算)
+  - Example 12.3-3 (グラフ上の流束：$z = f(x,y)$ の上向きの面に対して $\boldsymbol r_x\times\boldsymbol r_y = (-f_x,-f_y,1)$ を使い、$\boldsymbol F = (0,0,z)$ の流束 $\iint f\,dx\,dy$ を計算する)
   - Remark (パラメータ表示を用いた流束の計算：向きの選び方で符号が変わる。法線ベクトルが曲面全体で連続的に選べる曲面を向き付け可能といい、メビウスの帯は向き付け不可能な例である)
 
-### §11.4 グリーンの定理
+### §12.4 グリーンの定理
 **内容:** 平面領域における線積分と二重積分の関係
 
 - **1. グリーンの定理**
-  - Theorem 11.4-1 (グリーンの定理（Green's theorem）：区分的に滑らかな単純閉曲線 $\partial D$ を正の向き（領域が左側）にとると、$\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D\left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dx\,dy$)
-  - Proof (縦線領域では $\iint \partial P/\partial y\,dx\,dy$ を累次積分（Theorem 12.2-1）で計算し、微分積分学の基本定理から境界の線積分に帰着する；横線領域で $Q$ について同様に示し、両方の型の領域でない一般の領域は有限個の領域に分割して境界の線積分が打ち消し合うことを使う)
-  - Example 11.4-1 (グリーンの定理の確認：単位円板で $P = -y$、$Q = x$ に対して左辺 $2\pi$、右辺 $2\cdot\pi = 2\pi$ が一致することの確認)
-  - Example 11.4-2 (閉曲線に沿った線積分の計算：$\oint_C (x^2 y\,dx + xy^2\,dy)$、$C$ が正方形 $[0,1]^2$ の境界のとき、グリーンの定理から $\iint(y^2 - x^2)\,dx\,dy = 0$ を得る)
+  - Theorem 12.4-1 (グリーンの定理（Green's theorem）：区分的に滑らかな単純閉曲線 $\partial D$ を正の向き（領域が左側）にとると、$\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D\left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dx\,dy$)
+  - Proof (縦線領域では $\iint \partial P/\partial y\,dx\,dy$ を累次積分（Theorem 10.2-1）で計算し、微分積分学の基本定理から境界の線積分に帰着する；横線領域で $Q$ について同様に示し、両方の型の領域でない一般の領域は有限個の領域に分割して境界の線積分が打ち消し合うことを使う)
+  - Example 12.4-1 (グリーンの定理の確認：単位円板で $P = -y$、$Q = x$ に対して左辺 $2\pi$、右辺 $2\cdot\pi = 2\pi$ が一致することの確認)
+  - Example 12.4-2 (閉曲線に沿った線積分の計算：$\oint_C (x^2 y\,dx + xy^2\,dy)$、$C$ が正方形 $[0,1]^2$ の境界のとき、グリーンの定理から $\iint(y^2 - x^2)\,dx\,dy = 0$ を得る)
   - Remark (保存力場の判定：$Q_x = P_y$ ならば、単連結領域の閉曲線積分は $0$ になる。グリーンの定理は、ストークスの定理や発散定理（3-1）の2次元版である)
 
 - **2. 面積の計算への応用**
-  - Corollary 11.4-1 (線積分による面積の公式（Area as a line integral）：$D$ の面積は $\dfrac12\oint_{\partial D}(x\,dy - y\,dx)$)
-  - Proof (Theorem 11.4-1 に $P = -y/2$、$Q = x/2$ を代入する)
-  - Example 11.4-3 (楕円の面積：$\partial D$ を $(a\cos t, b\sin t)$ ($0 \le t \le 2\pi$) としてこの公式を用い、$\frac12\int_0^{2\pi}ab\,dt = \pi ab$ を得る)
-  - Example 11.4-4 (アステロイドの面積：$x = a\cos^3 t$、$y = a\sin^3 t$ のとき、$\frac12\oint(x\,dy - y\,dx) = \frac{3}{8}\pi a^2$ を計算する)
+  - Corollary 12.4-1 (線積分による面積の公式（Area as a line integral）：$D$ の面積は $\dfrac12\oint_{\partial D}(x\,dy - y\,dx)$)
+  - Proof (Theorem 12.4-1 に $P = -y/2$、$Q = x/2$ を代入する)
+  - Example 12.4-3 (楕円の面積：$\partial D$ を $(a\cos t, b\sin t)$ ($0 \le t \le 2\pi$) としてこの公式を用い、$\frac12\int_0^{2\pi}ab\,dt = \pi ab$ を得る)
+  - Example 12.4-4 (アステロイドの面積：$x = a\cos^3 t$、$y = a\sin^3 t$ のとき、$\frac12\oint(x\,dy - y\,dx) = \frac{3}{8}\pi a^2$ を計算する)
 
----
-
-## Chapter 12: 重積分
-**テーマ:** 二重積分、三重積分、累次積分、変数変換
-
-### §12.1 二重積分の定義
-**内容:** リーマン和による定義と一般領域上の積分
-
-- **1. リーマン和による定義**
-  - Definition 12.1-1 (二重リーマン積分（Double Riemann integral）：長方形 $R = [a,b]\times[c,d]$ の分割 $\Delta$ に対するリーマン和 $\sum f(\xi_{ij},\eta_{ij})\Delta A_{ij}$ が、$|\Delta| \to 0$ で代表点の取り方によらず同じ値 $I$ に収束するとき、$f$ は $R$ 上可積分であるといい、$I = \iint_R f\,dA$ と書く)
-  - Example 12.1-1 (定数関数と簡単な関数の積分：$f = 1$ の $[0,1]^2$ 上の積分が $1$、$f = x$ の積分が $1/2$ であることを、リーマン和の極限として確認する)
-  - Example 12.1-2 (可積分でない関数の例：$[0,1]^2$ 上のディリクレ型の関数（有理点で $1$、それ以外で $0$）では、代表点の選び方でリーマン和が $0$ と $1$ の両方になりうることの確認)
-
-- **2. 可積分性の条件**
-  - Theorem 12.1-1 (連続関数の可積分性（Integrability of continuous functions）：有界閉長方形 $R$ 上の連続関数は可積分である)
-  - Proof ($R$ 上で $f$ は一様連続であるので、分割を細かくすると各小長方形での最大値と最小値の差を一様に小さくできる。上積分と下積分の差が $0$ になり、リーマン和が挟まれて収束する)
-  - Example 12.1-3 ($f(x,y) = xy$ の $[0,1]^2$ 上のリーマン和：等分割で $\sum(i/n)(j/n)/n^2 = \frac{(n+1)^2}{4n^2} \to 1/4$ を計算し、可積分性を確認する)
-  - Remark (可積分性は、有界で不連続点の集合が面積 $0$ であることと同値である（ルベーグの判定条件、詳細は 2-3 と 3-3 で扱う）)
-
-- **3. 一般領域上の積分**
-  - Definition 12.1-2 (一般領域上の二重積分（Integral over a general domain）：有界領域 $D$ を含む長方形 $R$ に対し、$D$ の外では $0$ とした拡張 $\tilde f$ が $R$ 上可積分であるとき $\iint_D f\,dA = \iint_R\tilde f\,dA$ と定義する。面積確定集合 $D$ については、$\partial D$ の面積が $0$)
-  - Example 12.1-4 (円板上の積分：$D = \{x^2+y^2\le1\}$ 上で $f = 1$ の積分が面積 $\pi$ に等しいことを、拡張 $\tilde f = 1_D$ のリーマン和（格子点の数え上げの極限）として確認する)
-  - Remark (面積確定でない領域（境界が面積をもつ集合）では積分が定義できないことがあり、この困難は 3-3 測度論のルベーグ積分で解消される)
-
-### §12.2 累次積分とフビニの定理
-**内容:** 積分順序の交換とフビニの定理の条件
-
-- **1. フビニの定理**
-  - Theorem 12.2-1 (フビニの定理（長方形上の連続関数, Fubini's theorem）：$f$ が $R = [a,b]\times[c,d]$ 上で連続ならば、$\iint_R f\,dA = \int_a^b\!\left(\int_c^d f\,dy\right)dx = \int_c^d\!\left(\int_a^b f\,dx\right)dy$)
-  - Proof ($F(x) = \int_c^d f(x,y)dy$ が連続であることを一様連続性から示す。分割 $\Delta$ に対し $m_{ij} \le f \le M_{ij}$ として $\sum m_{ij}\Delta A_{ij} \le \int_a^b F\,dx \le \sum M_{ij}\Delta A_{ij}$ を示し、$|\Delta| \to 0$ とする。もう一方も同様)
-  - Example 12.2-1 ($\iint_{[0,1]\times[0,2]}(x + y^2)\,dA$ を両方の順序で累次積分し、ともに $1/2\cdot 2 + 8/3 = 11/3$ となることの確認)
-  - Example 12.2-2 (積分順序で計算の難しさが変わる例：$\int_0^1\!\!\int_0^1 ye^{xy}\,dx\,dy$ は $x$ を先に積分すると $\int_0^1(e^y - 1)\,dy = e - 2$ と簡単に計算できるが、$y$ を先に積分すると部分積分が必要になる)
-
-- **2. 一般領域における積分順序の交換**
-  - Proposition 12.2-1 (縦線領域・横線領域での累次積分（Iterated integral over elementary regions）：$D = \{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$ ($g_i$ 連続) ならば $\iint_D f\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx$。横線領域でも同様)
-  - Proof (Definition 12.1-2 の拡張 $\tilde f$ を長方形上で Theorem 12.2-1 の累次積分で計算する。内側の積分では $\tilde f$ は $y\in[g_1(x),g_2(x)]$ でのみ $f$ に等しく、外側では $g_i$ の連続性から可積分性が保たれる)
-  - Example 12.2-3 (三角形領域の積分と順序の交換：$\iint_D xy\,dA$、$D = \{0 \le y \le x\le 1\}$ を縦線領域として $\int_0^1\int_0^x xy\,dy\,dx = 1/8$ と計算し、横線領域として $\int_0^1\int_y^1xy\,dx\,dy$ で同じ値を得る)
-  - Example 12.2-4 (順序交換による計算：$\int_0^1\int_x^1 e^{y^2}\,dy\,dx$ は内側が初等関数で積分できないが、領域 $0 \le x \le y \le 1$ として順序を交換すると $\int_0^1 y e^{y^2}\,dy = (e-1)/2$ と計算できる)
-  - Remark (計算の簡便さに応じた積分順序の選び方：被積分関数の形と領域の形を見て、内側が初等関数で積分できる順序を選ぶ。より一般の関数に対するフビニの定理（絶対可積分）は 3-3 測度論で扱う)
-
-### §12.3 極座標への変換
-**内容:** 極座標変換のヤコビアンとガウス積分などの応用
-
-- **1. 極座標変換の公式**
-  - Theorem 12.3-1 (二重積分の極座標変換（Change to polar coordinates）：領域 $D$ が極座標で $E = \{(r,\theta): \alpha\le\theta\le\beta,\ r_1(\theta)\le r\le r_2(\theta)\}$ と表されるとき、連続関数 $f$ に対し $\iint_D f(x,y)\,dx\,dy = \iint_E f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$)
-  - Proof (極座標長方形 $[r_i, r_i+\Delta r]\times[\theta_j,\theta_j+\Delta\theta]$ の像の面積が $(r_i + \Delta r/2)\Delta r\Delta\theta$ であることを直接計算し、$f$ の連続性により極座標リーマン和が $\iint_D f\,dA$ に収束することを示す。一般の $D$ は極座標長方形の和で内側と外側から近似する)
-  - Example 12.3-1 (円板の面積と原点を含む領域の積分：$\iint_{x^2+y^2\le a^2}(x^2+y^2)\,dx\,dy = \int_0^{2\pi}\!\!\int_0^ar^3\,dr\,d\theta = \pi a^4/2$)
-  - Example 12.3-2 (扇形領域・半円領域の積分：$D = \{x^2 + y^2 \le 1,\ y \ge 0\}$ で $\iint y\,dA = \int_0^\pi\!\!\int_0^1 r^2\sin\theta\,dr\,d\theta = 2/3$ の計算)
-
-- **2. ガウス積分**
-  - Theorem 12.3-2 (ガウス積分（Gaussian integral）：$\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,dx = \sqrt\pi$)
-  - Proof ($I = \int_0^R e^{-x^2}dx$ について、正方形 $[0,R]^2$ 上の $e^{-(x^2+y^2)}$ の積分が $I^2$ であり、これを四半円板 $r \le R$ と $r \le \sqrt 2R$ の積分ではさみ、極座標変換で $\frac{\pi}{4}(1 - e^{-R^2})$ と $\frac{\pi}{4}(1 - e^{-2R^2})$ を得て、$R \to \infty$ とする。広義積分の収束は Definition 12.5-1 以降で扱うが、ここでは被積分関数が非負であることから極限が存在する)
-  - Example 12.3-3 (ガウス積分の応用：$\int_{-\infty}^\infty e^{-ax^2}dx = \sqrt{\pi/a}$ と、標準正規分布の密度 $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ の積分が $1$ であることの確認)
-  - Remark (ガウス積分はフーリエ変換（3-4）や確率論（3-7）で基本的な役割を果たす。$e^{-x^2}$ の不定積分は初等関数で表せないが、定積分の値は極座標変換による次元上げで求められる)
-
-### §12.4 三重積分と一般的な変数変換
-**内容:** 円柱座標・球座標への変換と一般のヤコビアン
-
-- **1. 三重積分の一般変数変換公式**
-  - Theorem 12.4-1 (一般の変数変換公式（Change of variables formula）：$\boldsymbol f: E\to D$ が境界を除いて $C^1$ 級の全単射で $\det J_{\boldsymbol f}\neq0$ のとき、連続関数 $g$ に対し $\iint\!\!\int_D g\,dV = \iint\!\!\int_E g(\boldsymbol f(\boldsymbol u))\,|\det J_{\boldsymbol f}(\boldsymbol u)|\,d\boldsymbol u$)
-  - Proof (小立方体 $Q$ の像の体積を、$|\det J_{\boldsymbol f}(\boldsymbol u_0)|\,\mathrm{vol}(Q)$ で上下から $(1\pm\varepsilon)$ 倍の誤差で評価する補題（Lemma 9.1-1 と平均値の不等式による）と、$g$ の連続性によるリーマン和の収束から等式を示す)
-  - Example 12.4-1 (一次変換による変数変換：$D$ を $|x| + |y| \le 1$ とし、$u = x + y$、$v = x - y$ により $\iint_D(x^2 - y^2)\,dA$ を $\frac12\iint_{[-1,1]^2}uv\,du\,dv = 0$ と計算する)
-  - Example 12.4-2 (楕円領域上の積分：$x = au$、$y = bv$ により $\iint_{x^2/a^2+y^2/b^2\le1}dx\,dy$ が $ab\iint_{u^2+v^2\le1}du\,dv = \pi ab$ となることの確認)
-  - Remark (変数変換公式の厳密な証明は、ルベーグ積分の枠組みでより一般に行える（3-3 測度論 §5.5）。この節の証明は連続関数と $C^1$ 級の微分同相に対するものである)
-
-- **2. 円柱座標・球座標**
-  - Proposition 12.4-1 (円柱座標・球座標の積分公式（Cylindrical and spherical coordinates）：円柱座標 $dV = r\,dr\,d\theta\,dz$、球座標 $dV = r^2\sin\phi\,dr\,d\phi\,d\theta$)
-  - Proof (Theorem 12.4-1 を適用し、ヤコビ行列式を計算する。球座標では $3\times3$ 行列式を第1列について余因子展開して $r^2\sin\phi$ を得る)
-  - Example 12.4-3 (球の体積：$\iiint_{x^2+y^2+z^2\le R^2}dV = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^Rr^2\sin\phi\,dr\,d\phi\,d\theta = \frac43\pi R^3$)
-  - Example 12.4-4 (円柱座標を用いる積分：放物面 $z = x^2+y^2$ と平面 $z = 4$ で囲まれた領域の体積 $\int_0^{2\pi}\!\!\int_0^2(4-r^2)r\,dr\,d\theta = 8\pi$ の計算)
-  - Example 12.4-5 (球殻上の積分：$\iiint_{1\le r\le2}\dfrac{1}{x^2+y^2+z^2}\,dV = 4\pi\int_1^2dr = 4\pi$ の計算)
-
-### §12.5 広義重積分と収束条件
-**内容:** 非有界領域・無界関数上の広義重積分の評価
-
-- **1. 広義重積分の定義**
-  - Definition 12.5-1 (非有界領域上の広義重積分（Improper multiple integral over unbounded domains）：$D$ に近づく有界領域の増大列 $D_n$ に対する積分の極限が、列の取り方によらず存在するとき広義重積分が収束するという。非負の関数では列の取り方によらない)
-  - Example 12.5-1 ($\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}dx\,dy = \pi$：円板の増大列で $\pi(1-e^{-n^2}) \to \pi$ を計算し、正方形の増大列でも同じ値になることを Theorem 12.3-2 から確認する)
-  - Definition 12.5-2 (無界関数の広義重積分（Improper integral of unbounded functions）：特異点 $P$ の周りを除いた $D_\varepsilon = D\setminus B_\varepsilon(P)$ での積分の $\varepsilon\to0$ の極限)
-  - Example 12.5-2 (特異点をもつ積分：$\iint_{x^2+y^2\le1}\dfrac{dx\,dy}{(x^2+y^2)^{\alpha/2}}$ は $\alpha < 2$ で $2\pi/(2-\alpha)$ に収束し、$\alpha\ge2$ で発散することの極座標による確認)
-
-- **2. 収束判定法**
-  - Proposition 12.5-1 (比較判定法（Comparison test）：$D$ 上で $0\le f\le g$ のとき、$\iint g$ が収束すれば $\iint f$ も収束し、$\iint f$ が発散すれば $\iint g$ も発散する)
-  - Proof (非負の関数の積分は増大列に対して単調増加であり、有界なら収束する。$\iint_{D_n}f \le \iint_{D_n}g$ から従う)
-  - Example 12.5-3 ($\iint_{\mathbb{R}^2}\dfrac{dx\,dy}{(1+x^2+y^2)^2}$ の収束：極座標で $2\pi\int_0^\infty r/(1+r^2)^2\,dr = \pi$ と直接計算できる。比較判定法を使う場合は、$1/(1+r^2)^2 \le 1/r^4$ ($r \ge 1$) により $r \ge 1$ の部分の収束を確認する)
-  - Example 12.5-4 (発散する例：$\iint_{r\ge1}\dfrac{dx\,dy}{x^2+y^2}$ が $2\pi\int_1^\infty dr/r = \infty$ により発散することの確認)
-
-- **3. ガンマ関数・ベータ関数への応用**
-  - Definition 12.5-3 (ガンマ関数・ベータ関数（Gamma function, Beta function）：$\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}dt$ ($s>0$)、$B(p,q) = \int_0^1t^{p-1}(1-t)^{q-1}dt$ ($p,q>0$))
-  - Example 12.5-5 (ガンマ関数の値：$\Gamma(1) = 1$、部分積分による $\Gamma(s+1) = s\Gamma(s)$ から $\Gamma(n) = (n-1)!$、$\Gamma(1/2) = \sqrt\pi$（ガウス積分で $t = x^2$ とおく）)
-  - Theorem 12.5-1 (ベータ関数とガンマ関数の関係：$B(p,q) = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$)
-  - Proof ($\Gamma(p)\Gamma(q) = \iint_{(0,\infty)^2}x^{p-1}y^{q-1}e^{-(x+y)}dx\,dy$ に変数変換 $x = uv$、$y = u(1-v)$（ヤコビアン $u$）を適用して $\Gamma(p+q)B(p,q)$ を得る。変数変換と累次積分の交換は非負関数であることから正当化される)
-  - Example 12.5-6 ($B(1/2,1/2) = \pi$ と $\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \frac12B(m,n)$ の確認、およびウォリス積分への応用)
-  - Remark (ガンマ関数は階乗の実数・複素数への拡張であり、複素解析（3-2）や確率論（3-7）で再び現れる)

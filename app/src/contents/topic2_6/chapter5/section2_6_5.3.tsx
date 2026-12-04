@@ -21,7 +21,7 @@ export default function GreensFunction() {
                 <p><InlineMath math="a" /> を定数とし、<InlineMath math="y' + ay = q(x)" />、<InlineMath math="y(x_0) = 0" /> を考える。積分因子 <InlineMath math="e^{ax}" /> を掛けると <InlineMath math="(e^{ax}y)' = e^{ax}q" /> であり、<InlineMath math="x_0" /> から <InlineMath math="x" /> まで積分して <InlineMath math="e^{ax}y(x) = \int_{x_0}^{x}e^{at}q(t)\,dt" /> を得る。よって</p>
                 <BlockMath math="y(x) = \int_{x_0}^{x}e^{-a(x - t)}q(t)\,dt" />
                 <p className="mt-2">である。検算すると、<InlineMath math="y = e^{-ax}\int_{x_0}^x e^{at}q(t)\,dt" /> を積の微分法で微分して</p>
-                <BlockMath math="y' = -ae^{-ax}\int_{x_0}^{x}e^{at}q(t)\,dt + e^{-ax}e^{ax}q(x) = -ay + q" />
+                <BlockMath math="\begin{aligned} y' &= -ae^{-ax}\int_{x_0}^{x}e^{at}q(t)\,dt + e^{-ax}e^{ax}q(x) \\ &= -ay + q \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="y(x_0) = 0" /> もみたす。</p>
 
             </ContentBox>
@@ -71,7 +71,7 @@ export default function GreensFunction() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="t \leq x" /> では <InlineMath math="G" /> は第1式で与えられるので、</p>
-                <BlockMath math="y(x) = \phi_2(x)\int_{x_0}^{x}\frac{\phi_1(t)r(t)}{W(t)}\,dt - \phi_1(x)\int_{x_0}^{x}\frac{\phi_2(t)r(t)}{W(t)}\,dt" />
+                <BlockMath math="\begin{aligned} y(x) &= \phi_2(x)\int_{x_0}^{x}\frac{\phi_1(t)r(t)}{W(t)}\,dt \\ &\quad - \phi_1(x)\int_{x_0}^{x}\frac{\phi_2(t)r(t)}{W(t)}\,dt \end{aligned}" />
                 <p className="mt-2">と書ける。<InlineMath math="v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> とおくと <InlineMath math="y = v_1\phi_1 + v_2\phi_2" /> であり、<InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> である。Theorem 3.3-2 より <InlineMath math="y" /> は方程式の解である（この式は <InlineMath math="x < x_0" /> でも解を与える）。</p>
                 <p className="mt-2"><InlineMath math="x = x_0" /> では積分区間が退化するので <InlineMath math="v_1(x_0) = v_2(x_0) = 0" /> であり、<InlineMath math="y(x_0) = 0" /> である。また Theorem 3.3-2 の証明で示したとおり <InlineMath math="y' = v_1\phi_1' + v_2\phi_2'" /> であるから、<InlineMath math="y'(x_0) = 0" /> である。初期値問題の解がただ一つであることは Corollary 3.4-2 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -87,7 +87,7 @@ export default function GreensFunction() {
                 <p><InlineMath math="y'' + y = x" />、<InlineMath math="y(0) = y'(0) = 0" /> を解く。Example 5.3-2 より <InlineMath math="G(x, t) = \sin(x - t)" /> であるから、<InlineMath math="x \geq 0" /> で</p>
                 <BlockMath math="y(x) = \int_0^x \sin(x - t)\,t\,dt" />
                 <p className="mt-2">である。部分積分すると</p>
-                <BlockMath math="\int_0^x t\sin(x - t)\,dt = \Bigl[t\cos(x - t)\Bigr]_0^x - \int_0^x \cos(x - t)\,dt = x - \sin x" />
+                <BlockMath math="\begin{aligned} \int_0^x t\sin(x - t)\,dt &= \Bigl[t\cos(x - t)\Bigr]_0^x \\ &\quad - \int_0^x \cos(x - t)\,dt \\ &= x - \sin x \end{aligned}" />
                 <p className="mt-2">となる。検算すると <InlineMath math="y = x - \sin x" /> について <InlineMath math="y'' + y = \sin x + x - \sin x = x" />、<InlineMath math="y(0) = 0" />、<InlineMath math="y'(0) = 1 - 1 = 0" /> である。</p>
 
             </ContentBox>
@@ -133,7 +133,7 @@ export default function GreensFunction() {
                 <p>定数係数の方程式 <InlineMath math="y'' + py' + qy = r" />、<InlineMath math="y(x_0) = y'(x_0) = 0" /> に、時刻 <InlineMath math="t_0 > x_0" /> から幅 <InlineMath math="\varepsilon > 0" /> の間だけ大きさ <InlineMath math="1/\varepsilon" /> の入力</p>
                 <BlockMath math="r_\varepsilon(t) = \begin{cases} 1/\varepsilon & (t_0 \leq t \leq t_0 + \varepsilon) \\ 0 & (\text{それ以外}) \end{cases}" />
                 <p className="mt-2">を加える（入力の総量は <InlineMath math="\int r_\varepsilon\,dt = 1" />）。<InlineMath math="r_\varepsilon" /> は不連続であるが、応答を Theorem 5.3-1 の積分で定める。<InlineMath math="x \geq t_0 + \varepsilon" /> のとき、Proposition 5.3-1 より</p>
-                <BlockMath math="y_\varepsilon(x) = \frac{1}{\varepsilon}\int_{t_0}^{t_0 + \varepsilon}g(x - t)\,dt = g(x - \tau_\varepsilon)" />
+                <BlockMath math="\begin{aligned} y_\varepsilon(x) &= \frac{1}{\varepsilon}\int_{t_0}^{t_0 + \varepsilon}g(x - t)\,dt \\ &= g(x - \tau_\varepsilon) \end{aligned}" />
                 <p className="mt-2">となる <InlineMath math="\tau_\varepsilon \in [t_0, t_0 + \varepsilon]" /> が存在する（積分の平均値の定理）。<InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="\tau_\varepsilon \to t_0" /> であり、<InlineMath math="g" /> は連続なので、<InlineMath math="x > t_0" /> を固定すると <InlineMath math="y_\varepsilon(x) \to g(x - t_0)" /> である。たとえば <InlineMath math="y'' + y" /> では、応答は <InlineMath math="\sin(x - t_0)" /> に近づく。</p>
 
             </ContentBox>

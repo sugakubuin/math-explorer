@@ -71,7 +71,7 @@ export default function InverseExistenceCondition() {
 
             <ContentBox type="example" title="Example 4.3-3 (拡張ユークリッド法による逆元の計算)">
                 <p><InlineMath math="17^{-1} \bmod 43" /> を求める。<InlineMath math="\gcd(17, 43) = 1" /> なので逆元が存在する。互除法は</p>
-                <BlockMath math="43 = 17 \times 2 + 9, \quad 17 = 9 \times 1 + 8, \quad 9 = 8 \times 1 + 1" />
+                <BlockMath math="\begin{aligned} 43 &= 17 \times 2 + 9, \quad 17 = 9 \times 1 + 8, \\ 9 &= 8 \times 1 + 1 \end{aligned}" />
                 <p className="mt-2">であり、逆にたどると</p>
                 <BlockMath math="\begin{aligned} 1 &= 9 - 8 = 9 - (17 - 9) = 2 \times 9 - 17 \\ &= 2 \times (43 - 2 \times 17) - 17 = 2 \times 43 - 5 \times 17 \end{aligned}" />
                 <p className="mt-2">を得る。よって <InlineMath math="17 \times (-5) \equiv 1 \pmod{43}" /> であり、<InlineMath math="-5 \equiv 38" /> なので <InlineMath math="17^{-1} \equiv 38 \pmod{43}" /> である。検算すると <InlineMath math="17 \times 38 = 646 = 15 \times 43 + 1" /> である。</p>

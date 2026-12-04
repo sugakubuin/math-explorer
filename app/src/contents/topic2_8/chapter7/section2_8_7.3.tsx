@@ -51,7 +51,7 @@ export default function DihedralGroups() {
                 <p className="mt-2">群であること：<InlineMath math="\varepsilon, \delta \in \{\pm 1\}" /> について、<InlineMath math="x \mapsto \varepsilon x + k" /> と <InlineMath math="x \mapsto \delta x + l" /> の合成（後者を先に施す）は <InlineMath math="x \mapsto \varepsilon\delta x + (\varepsilon l + k)" /> で、再び <InlineMath math="D_n" /> に属する。恒等写像は <InlineMath math="r^0" /> であり、<InlineMath math="x \mapsto \varepsilon x + k" /> の逆写像は <InlineMath math="x \mapsto \varepsilon x - \varepsilon k" /> である。写像の合成は結合的なので、<InlineMath math="D_n" /> は <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の対称群の部分群である。</p>
                 <p className="mt-2">元が相異なること：<InlineMath math="r^k" /> どうしは <InlineMath math="0" /> の行き先 <InlineMath math="k" /> で区別される。<InlineMath math="r^k s" /> どうしも同様である。<InlineMath math="r^k = r^l s" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="x + k = -x + l" /> であり、<InlineMath math="x = 0" /> で <InlineMath math="k = l" />、<InlineMath math="x = 1" /> で <InlineMath math="2 = 0" /> となるが、<InlineMath math="n \geq 3" /> では <InlineMath math="\overline{2} \neq \overline{0}" /> なので矛盾する。よって <InlineMath math="|D_n| = 2n" /> である。</p>
                 <p className="mt-2">関係式：<InlineMath math="r^n(x) = x + n = x" />、<InlineMath math="s^2(x) = x" /> である。また</p>
-                <BlockMath math="srs^{-1}(x) = s(r(-x)) = -(-x + 1) = x - 1 = r^{-1}(x)" />
+                <BlockMath math="\begin{aligned} srs^{-1}(x) &= s(r(-x)) \\ &= -(-x + 1) = x - 1 = r^{-1}(x) \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="sr^k(x) = -(x + k) = -x - k = r^{-k}s(x)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -94,7 +94,7 @@ export default function DihedralGroups() {
                 <p className="mt-2">(2) <InlineMath math="N \trianglelefteq D_n" /> が <InlineMath math="\langle r \rangle" /> に含まれないとすると、ある鏡映 <InlineMath math="r^k s \in N" /> がある。正規性より</p>
                 <BlockMath math="r(r^k s)r^{-1} = r^{k+1}(sr^{-1}) = r^{k+1} r s = r^{k+2}s \in N" />
                 <p className="mt-2">であり、鏡映の位数が <InlineMath math="2" /> であることから</p>
-                <BlockMath math="(r^{k+2}s)(r^k s)^{-1} = (r^{k+2}s)(r^k s) = r^{k+2} r^{-k} s^2 = r^2 \in N" />
+                <BlockMath math="\begin{aligned} (r^{k+2}s)(r^k s)^{-1} &= (r^{k+2}s)(r^k s) \\ &= r^{k+2} r^{-k} s^2 = r^2 \in N \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="n" /> が奇数なら <InlineMath math="r = r^{n+1} = (r^2)^{(n+1)/2} \in N" /> なので <InlineMath math="\langle r \rangle \subset N" /> であり、さらにすべての鏡映 <InlineMath math="r^j s = r^{j-k}(r^k s)" /> が <InlineMath math="N" /> に属する。よって <InlineMath math="N = D_n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -78,7 +78,7 @@ export default function SubbaseOfTopology() {
             <ContentBox type="example" title="Example 1.4-2 (準開基から位相を生成する計算)">
                 <p><InlineMath math="X = \{1, 2, 3, 4\}" /> 上の族 <InlineMath math="\mathcal{S} = \{\{1, 2, 3\}, \{2, 3, 4\}, \{3, 4\}\}" /> を準開基とする。有限交叉をすべて求めると、<InlineMath math="X" />（空個の共通部分）、<InlineMath math="\{1, 2, 3\}" />、<InlineMath math="\{2, 3, 4\}" />、<InlineMath math="\{3, 4\}" />、<InlineMath math="\{2, 3\}" />、<InlineMath math="\{3\}" /> である。</p>
                 <p className="mt-2">これらの和集合全体が生成される位相であり、次のようになる。</p>
-                <BlockMath math="\mathcal{O} = \{\emptyset, \{3\}, \{2, 3\}, \{3, 4\}, \{1, 2, 3\}, \{2, 3, 4\}, X\}" />
+                <BlockMath math="\begin{aligned} \mathcal{O} = \{&\emptyset, \{3\}, \{2, 3\}, \{3, 4\}, \\ &\{1, 2, 3\}, \{2, 3, 4\}, X\} \end{aligned}" />
                 <p className="mt-2">たとえば <InlineMath math="\{2, 3\} \cup \{3, 4\} = \{2, 3, 4\}" /> であり、<InlineMath math="\{2, 3\} \cap \{3, 4\} = \{3\}" /> であるから、公理が成り立つ。</p>
             </ContentBox>
 
@@ -102,7 +102,7 @@ export default function SubbaseOfTopology() {
             </p>
             <ContentBox type="remark" title="準開基の経済性">
                 <p>位相を指定するとき、すべての開集合を列挙するのは現実的ではありません。開基を与えれば和集合で十分ですが、準開基はさらに少ない情報で位相を指定できます。たとえば有限個の元からなる準開基が、無限個の開集合をもつ位相を生成することもあります。</p>
-                <p className="mt-2">この「条件を与えて、それを含む最小の位相を作る」という構成は、§3.4 の初期位相・終位相や、§5.2 の積位相でも中心的な役割を果たします。</p>
+                <p className="mt-2">この「条件を与えて、それを含む最小の位相を作る」という構成は、§3.4 の始位相・終位相や、§5.2 の積位相でも中心的な役割を果たします。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">

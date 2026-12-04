@@ -15,7 +15,7 @@ export default function Exercises2_1_Chapter1() {
                         <p className="mt-4">(2) <InlineMath math="\boldsymbol{u}, \boldsymbol{v} \in W" /> ならば <InlineMath math="\boldsymbol{u} + \boldsymbol{v} \in W" /> である。</p>
                         <p className="mt-4">(3) <InlineMath math="\boldsymbol{u} \in W" />、<InlineMath math="c \in \mathbb{R}" /> ならば <InlineMath math="c\boldsymbol{u} \in W" /> である。</p>
                         <p className="mt-2">与えられた <InlineMath math="W" /> について確かめる。<InlineMath math="0 + 0 - 0 = 0" /> なので <InlineMath math="(0, 0, 0) \in W" /> である。<InlineMath math="(x_1, y_1, z_1)" />、<InlineMath math="(x_2, y_2, z_2) \in W" /> ならば</p>
-                        <BlockMath math="(x_1 + x_2) + 2(y_1 + y_2) - (z_1 + z_2) = (x_1 + 2y_1 - z_1) + (x_2 + 2y_2 - z_2) = 0" />
+                        <BlockMath math="\begin{aligned} &(x_1 + x_2) + 2(y_1 + y_2) - (z_1 + z_2) \\ &\quad = (x_1 + 2y_1 - z_1) + (x_2 + 2y_2 - z_2) \quad = 0 \end{aligned}" />
                         <p className="mt-2">なので和も <InlineMath math="W" /> に属する。<InlineMath math="c(x + 2y - z) = 0" /> よりスカラー倍も <InlineMath math="W" /> に属する。よって <InlineMath math="W" /> は部分空間である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -116,7 +116,7 @@ export default function Exercises2_1_Chapter1() {
                     <ExerciseSolution>
                         <p><InlineMath math="W_e" /> と <InlineMath math="W_o" /> が部分空間であること：零関数は偶関数かつ奇関数である。<InlineMath math="f, g" /> が偶関数なら <InlineMath math="(f + g)(-x) = f(x) + g(x)" />、<InlineMath math="(cf)(-x) = cf(x)" /> なので、和とスカラー倍も偶関数である。奇関数についても同様である（Theorem 1.3-1）。</p>
                         <p className="mt-2">和が <InlineMath math="V" /> 全体になること：<InlineMath math="f \in V" /> に対し</p>
-                        <BlockMath math="f_e(x) = \frac{f(x) + f(-x)}{2}, \qquad f_o(x) = \frac{f(x) - f(-x)}{2}" />
+                        <BlockMath math="\begin{aligned} f_e(x) &= \frac{f(x) + f(-x)}{2}, \\ f_o(x) &= \frac{f(x) - f(-x)}{2} \end{aligned}" />
                         <p className="mt-2">とおく。これらは連続で、<InlineMath math="f_e(-x) = f_e(x)" />、<InlineMath math="f_o(-x) = -f_o(x)" /> をみたし、<InlineMath math="f = f_e + f_o" /> である。よって <InlineMath math="V = W_e + W_o" /> である。</p>
                         <p className="mt-2">共通部分：<InlineMath math="f \in W_e \cap W_o" /> ならば、すべての <InlineMath math="x" /> で <InlineMath math="f(x) = f(-x) = -f(x)" /> なので <InlineMath math="f(x) = 0" /> である。よって <InlineMath math="W_e \cap W_o = \{0\}" /> であり、Theorem 1.5-2 より <InlineMath math="V = W_e \oplus W_o" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

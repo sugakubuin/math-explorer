@@ -88,7 +88,16 @@ For proofs that immediately follow a theorem or proposition, the title should si
 
 - **Math**: Use `react-katex` components: `<InlineMath>` for inline, `<BlockMath>` for display. 
   - **CRITICAL**: Do NOT use raw LaTeX delimiters like `$P_i$` or `$$...$$` directly in the JSX text. You MUST ALWAYS write out the component, e.g., `<InlineMath math="P_i" />`. This applies to all content, including regular text, `<ContentBox>`, lists, headers, etc.
-  - **Mobile-Friendly Formulas**: Be highly conscious of formula width on mobile screens. Long equations or matrices in `<BlockMath>` MUST be broken down into multiple lines using environments like `\begin{aligned} ... \end{aligned}` or split into multiple smaller `<BlockMath>` blocks. Avoid excessively long single-line formulas that will cause horizontal scrolling or break layout.
+  - **Mobile-Friendly Formulas**: Be highly conscious of formula width on mobile screens. Long equations or matrices in `<BlockMath>` MUST be broken down into multiple lines using environments like `\begin{aligned} ... \end{aligned}` or split into multiple smaller `<BlockMath>` blocks. Avoid excessively long single-line formulas that will cause horizontal scrolling or break layout. Apply these concrete rules:
+    - **When to break**: Break a `<BlockMath>` formula when one line would be longer than about 40 characters as rendered. Count a fraction as the width of its wider part, and a command such as `\alpha` as one character. One row of an `aligned` block should also stay within about 40 characters.
+    - **Chains of relations**: Break before a relation symbol (`=`, `\le`, `<`, and so on) and align on it: `\begin{aligned} A &= B \\ &= C \\ &\le D \end{aligned}`. Do not leave a last row that holds only a trivial value such as `&= 0`, when the previous row has room for it.
+    - **Parallel formulas separated by commas**: When two or more formulas stand side by side, as in `X = \ldots, \qquad Y = \ldots`, put each one on its own row, aligned on its relation: `\begin{aligned} X &= \ldots, \\ Y &= \ldots \end{aligned}`. Do this whenever the whole line is longer than about 35 characters. Keep the trailing comma at the end of each row except the last.
+    - **Long left-hand side or a single long term**: If the left-hand side is itself long, put it alone on the first row and start the next row with `&\quad =`: `\begin{aligned} &\text{(long LHS)} \\ &\quad = \ldots \end{aligned}`. If one side is a long sum or product, continue it on the next row with `&\quad + \ldots` or `&\quad \times \ldots`.
+    - **Qualifiers**: A trailing qualifier such as `\qquad (k = 0, 1, \ldots, n - 1)` or `\qquad (|z| < 1)` is not a separate formula. If the line is too long, move the qualifier to its own row as `\\ &\qquad (k = 0, 1, \ldots)`. Do not break inside it.
+    ```tsx
+    <BlockMath math="\begin{aligned} (\sin z)' &= \frac{ie^{iz} + ie^{-iz}}{2i} = \cos z, \\ (\cos z)' &= \frac{ie^{iz} - ie^{-iz}}{2} = -\sin z \end{aligned}" />
+    <BlockMath math="\begin{aligned} |z + i|^2 - |z - i|^2 &= (|z|^2 + 2\,\mathrm{Im}\, z + 1) \\ &\quad - (|z|^2 - 2\,\mathrm{Im}\, z + 1) \\ &= 4\,\mathrm{Im}\, z \end{aligned}" />
+    ```
   - **Block math inside ContentBoxes**: Inside a `ContentBox`, prefer `<BlockMath>` for a formula that is long or is the displayed claim: an estimate, a long integral, a matrix, or a chain of equalities. Do not leave that formula as one long `<InlineMath>`, and do not enlarge it with `\displaystyle` inside `<InlineMath>`. Inline math is not forbidden. A short equation that reads naturally inside the sentence, such as `<InlineMath math="a+b=c" />`, should stay inline.
   - **Numbered clauses**: When a definition, proposition, theorem, or proof lists items as (1), (2), (i), (ii), and so on, break the line at each item. Do not run them together in one paragraph, as in 「次が成り立つ。(1) …である。(2) …である。」. Start each item on its own line (`<p>` or `<br />`). If that item's formula is long, put it in `<BlockMath>`; a short equation may stay inline.
     ```tsx
@@ -106,6 +115,7 @@ For proofs that immediately follow a theorem or proposition, the title should si
 - **Section Dividers**: Place `<hr className="my-8 border-slate-200 dark:border-slate-700" />` before each `<h2>` to visually separate sub-sections.
 - **Text**: Use `<p className="leading-relaxed">`.
 - **Bold**: Never use Markdown bold (`**text**`) in JSX. Use `<b>` or `<strong>`. This applies to prose, lists, headings, and `ContentBox` bodies.
+  - **No leftover markers**: The final `.tsx` must contain no other bold marker either, such as `@@text@@` or `__text__`. This includes markers left by a conversion script. Such a marker is shown on the page as plain characters. A bold term that contains a formula is still written with `<b>`, with the `<InlineMath>` inside it: `<b><InlineMath math="n" /> 乗根（<InlineMath math="n" />-th root）</b>`. After writing a file, search it for `@@` and `**` and confirm that there is no match.
 
 ## 3. Example Template
 
@@ -239,7 +249,7 @@ After creating the content, the agent MUST perform a self-check on the following
 - [ ] **Build Check**: Run `npx tsc -b` to ensure there are no type or syntax errors.
 - [ ] **Math Components**: Ensure `InlineMath` and `BlockMath` are used exclusively, and no raw literals like `$` or `$$` remain.
 - [ ] **Math in headings and box titles**: Formulas in subsection headings (`<h2>`, `<h3>`) and `ContentBox` titles are TeX via `<InlineMath>`. No Unicode math symbols (φ, ∈, ℝ, …) and no raw `\phi` or `$...$`.
-- [ ] **Bold**: No Markdown `**` in JSX. Use `<b>` or `<strong>`.
+- [ ] **Bold**: No Markdown `**` in JSX. Use `<b>` or `<strong>`. A search of the file for `@@` and `**` finds nothing. Bold terms that contain formulas are also `<b>`.
 - [ ] **Remove Unused Imports**: Ensure no unused imports (e.g., `BlockMath`, `useEffect`) remain from the editing process.
 - [ ] **Function Naming Convention**: Use a specific function name indicating the content (e.g., `NormalSpacesAndUrysohn`) rather than a generic name like `SectionContent`.
 
@@ -256,7 +266,7 @@ After creating the content, the agent MUST perform a self-check on the following
 ### 6.3 Structure & Readability (UI/UX)
 - [ ] **Sufficient Prose**: ContentBoxes are not consecutive without a `<p>`, except a Definition followed immediately by its Example. Between consecutive Example boxes, prose is optional: include it when the transition is more natural.
 - [ ] **Logical Transitions**: Ensure appropriate transitional phrases are used (e.g., "Next, let's consider...", "Using this, we can see...").
-- [ ] **Mobile-Friendly**: Ensure long formulas are broken down using the `aligned` environment or similar, so horizontal scrolling does not occur on mobile.
+- [ ] **Mobile-Friendly**: Ensure long formulas are broken down using the `aligned` environment or similar, so horizontal scrolling does not occur on mobile. No `<BlockMath>` line, and no row of an `aligned` block, is longer than about 40 rendered characters. Chains are broken before relation symbols. Comma-separated parallel formulas (`X = \ldots, \qquad Y = \ldots`) longer than about 35 characters are put on separate rows (§2.2).
 - [ ] **Line breaks at (1), (2)**: Numbered clauses inside a box each start on their own line. They are not run together in one paragraph.
 - [ ] **Block math inside boxes**: A long claim, identity, or calculation inside a `ContentBox` uses `<BlockMath>`, not a long `<InlineMath>` or `\displaystyle`. A short equation that reads naturally in the sentence stays inline.
 - [ ] **Cross-Referencing**: Include links or references to previous/next sections and related learned topics.

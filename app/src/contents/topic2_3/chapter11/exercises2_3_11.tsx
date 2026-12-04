@@ -11,7 +11,7 @@ export default function Exercises2_3_Chapter11() {
                     <p><InlineMath math="[a, b]" /> 上で <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するとき、積分の差を評価する不等式を述べよ。また、各点収束だけでは積分と極限が交換できないことを示す例を一つ述べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f_n" />、<InlineMath math="f" /> が可積分ならば</p>
-                        <BlockMath math="\left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| \leq (b - a)\sup_{x \in [a, b]}|f_n(x) - f(x)|" />
+                        <BlockMath math="\begin{aligned} &\left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| \\ &\quad \leq (b - a)\sup_{x \in [a, b]}|f_n(x) - f(x)| \end{aligned}" />
                         <p className="mt-2">である（Proposition 11.1-1）。一様収束すれば右辺は <InlineMath math="0" /> に収束する。</p>
                         <p className="mt-2"><InlineMath math="f_n(x) = n^2x(1 - x)^n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\int_0^1 f_n\,dx \to 1" /> である（問題 7.6）。高さが増えながら幅が縮む山も同様の例である（Example 11.1-1）。</p>
                     </ExerciseSolution>
@@ -21,7 +21,7 @@ export default function Exercises2_3_Chapter11() {
                     <p>置換積分の定理を述べよ。また、<InlineMath math="\int_0^1 x\sqrt{1 - x^2}\,dx" /> を計算せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\phi" /> が <InlineMath math="[\alpha, \beta]" /> 上で <InlineMath math="C^1" /> 級、<InlineMath math="f" /> が <InlineMath math="\phi" /> の値域で連続ならば</p>
-                        <BlockMath math="\int_{\phi(\alpha)}^{\phi(\beta)} f(x)\,dx = \int_\alpha^\beta f(\phi(t))\phi'(t)\,dt" />
+                        <BlockMath math="\begin{aligned} &\int_{\phi(\alpha)}^{\phi(\beta)} f(x)\,dx \\ &\quad = \int_\alpha^\beta f(\phi(t))\phi'(t)\,dt \end{aligned}" />
                         <p className="mt-2">である（Theorem 11.2-1）。</p>
                         <p className="mt-2"><InlineMath math="u = 1 - x^2" /> とおくと <InlineMath math="du = -2x\,dx" /> で、<InlineMath math="x = 0, 1" /> に <InlineMath math="u = 1, 0" /> が対応する。</p>
                         <BlockMath math="\int_0^1 x\sqrt{1 - x^2}\,dx = \frac{1}{2}\int_0^1 \sqrt{u}\,du = \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}" />
@@ -33,7 +33,7 @@ export default function Exercises2_3_Chapter11() {
                     <p>部分積分の定理を述べよ。また、<InlineMath math="\int_0^1 xe^x\,dx" /> を計算せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" />、<InlineMath math="g" /> が <InlineMath math="[a, b]" /> 上で <InlineMath math="C^1" /> 級ならば</p>
-                        <BlockMath math="\int_a^b f(x)g'(x)\,dx = \left[f(x)g(x)\right]_a^b - \int_a^b f'(x)g(x)\,dx" />
+                        <BlockMath math="\begin{aligned} \int_a^b f(x)g'(x)\,dx &= \left[f(x)g(x)\right]_a^b \\ &\quad - \int_a^b f'(x)g(x)\,dx \end{aligned}" />
                         <p className="mt-2">である（Theorem 11.3-1）。</p>
                         <p className="mt-2"><InlineMath math="f(x) = x" />、<InlineMath math="g(x) = e^x" /> とすると</p>
                         <BlockMath math="\int_0^1 xe^x\,dx = \left[xe^x\right]_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1" />
@@ -105,10 +105,10 @@ export default function Exercises2_3_Chapter11() {
                     <BlockMath math="\int_0^1 x^m(1 - x)^n\,dx = \frac{m!\,n!}{(m + n + 1)!}" />
                     <ExerciseSolution>
                         <p><InlineMath math="I(m, n) = \int_0^1 x^m(1 - x)^n\,dx" /> とおく。<InlineMath math="n \geq 1" /> のとき、部分積分（Theorem 11.3-1）より</p>
-                        <BlockMath math="I(m, n) = \left[\frac{x^{m+1}}{m + 1}(1 - x)^n\right]_0^1 + \frac{n}{m + 1}\int_0^1 x^{m+1}(1 - x)^{n-1}\,dx = \frac{n}{m + 1}I(m + 1, n - 1)" />
+                        <BlockMath math="\begin{aligned} I(m, n) &= \left[\frac{x^{m+1}}{m + 1}(1 - x)^n\right]_0^1 \\ &\quad + \frac{n}{m + 1}\int_0^1 x^{m+1}(1 - x)^{n-1}\,dx \\ &= \frac{n}{m + 1}I(m + 1, n - 1) \end{aligned}" />
                         <p className="mt-2">である。境界項は <InlineMath math="x = 0, 1" /> でともに <InlineMath math="0" /> である。</p>
                         <p className="mt-2"><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 0" /> のとき <InlineMath math="I(m, 0) = \frac{1}{m + 1} = \frac{m!\,0!}{(m + 1)!}" /> である。<InlineMath math="n - 1" /> で（すべての <InlineMath math="m" /> について）成り立つとすると</p>
-                        <BlockMath math="I(m, n) = \frac{n}{m + 1} \cdot \frac{(m + 1)!\,(n - 1)!}{(m + n + 1)!} = \frac{m!\,n!}{(m + n + 1)!}" />
+                        <BlockMath math="\begin{aligned} I(m, n) &= \frac{n}{m + 1} \cdot \frac{(m + 1)!\,(n - 1)!}{(m + n + 1)!} \\ &= \frac{m!\,n!}{(m + n + 1)!} \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -132,9 +132,9 @@ export default function Exercises2_3_Chapter11() {
                     <BlockMath math="\lim_{\lambda \to \infty}\int_a^b f(x)\sin(\lambda x)\,dx = 0" />
                     <ExerciseSolution>
                         <p><InlineMath math="\lambda > 0" /> について、部分積分（Theorem 11.3-1）を <InlineMath math="g(x) = -\frac{\cos(\lambda x)}{\lambda}" /> として適用すると</p>
-                        <BlockMath math="\int_a^b f(x)\sin(\lambda x)\,dx = \left[-\frac{f(x)\cos(\lambda x)}{\lambda}\right]_a^b + \frac{1}{\lambda}\int_a^b f'(x)\cos(\lambda x)\,dx" />
+                        <BlockMath math="\begin{aligned} \int_a^b f(x)\sin(\lambda x)\,dx &= \left[-\frac{f(x)\cos(\lambda x)}{\lambda}\right]_a^b \\ &\quad + \frac{1}{\lambda}\int_a^b f'(x)\cos(\lambda x)\,dx \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="f'" /> は連続なので可積分であり、絶対値不等式（Proposition 9.3-4）と単調性より</p>
-                        <BlockMath math="\left|\int_a^b f(x)\sin(\lambda x)\,dx\right| \leq \frac{1}{\lambda}\left(|f(a)| + |f(b)| + \int_a^b |f'(x)|\,dx\right)" />
+                        <BlockMath math="\begin{aligned} &\left|\int_a^b f(x)\sin(\lambda x)\,dx\right| \\ &\quad \leq \frac{1}{\lambda}\left(|f(a)| + |f(b)| + \int_a^b |f'(x)|\,dx\right) \end{aligned}" />
                         <p className="mt-2">である。括弧内は <InlineMath math="\lambda" /> によらない定数なので、右辺は <InlineMath math="\lambda \to \infty" /> で <InlineMath math="0" /> に収束する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

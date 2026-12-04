@@ -130,7 +130,7 @@ export default function IndefiniteIntegral() {
                 <BlockMath math="\begin{aligned} \frac{d}{dx} \left( k \int f(x) \, dx \right) &= k \frac{d}{dx} \left( \int f(x) \, dx \right) \\ &= k f(x) \end{aligned}" />
                 <p>微分して <InlineMath math="kf(x)" /> になるのだから、左辺の <InlineMath math="\displaystyle \int kf(x) \, dx" /> と等しくなります。（積分定数の違いは吸収されます）</p>
                 <p>和や差についても微分の線形性より：</p>
-                <BlockMath math="\begin{aligned} \frac{d}{dx} \left( \int f(x)\,dx + \int g(x)\,dx \right) &= \frac{d}{dx}\left(\int f(x)\,dx\right) + \frac{d}{dx}\left(\int g(x)\,dx\right) \\ &= f(x) + g(x) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\frac{d}{dx} \left( \int f(x)\,dx + \int g(x)\,dx \right) \\ &\quad = \frac{d}{dx}\left(\int f(x)\,dx\right) + \frac{d}{dx}\left(\int g(x)\,dx\right) \\ &\quad = f(x) + g(x) \end{aligned}" />
                 <p>となり成立します。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

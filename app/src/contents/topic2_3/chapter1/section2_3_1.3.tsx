@@ -129,7 +129,7 @@ export default function CauchySequencesAndCompletion() {
 
             <ContentBox type="proof" title="Proof">
                 <p>和と積が再びコーシー列になることを示す。有理コーシー列は有界であるから（Lemma 1.3-1）、<InlineMath math="|a_n|, |b_n| \le M" /> とできる。このとき</p>
-                <BlockMath math="|a_m b_m - a_n b_n| \le |a_m||b_m - b_n| + |b_n||a_m - a_n| \le M(|b_m - b_n| + |a_m - a_n|)" />
+                <BlockMath math="\begin{aligned} |a_m b_m - a_n b_n| &\le |a_m||b_m - b_n| + |b_n||a_m - a_n| \\ &\le M(|b_m - b_n| + |a_m - a_n|) \end{aligned}" />
                 <p className="mt-2">であるから <InlineMath math="\{a_n b_n\}" /> はコーシー列である。和についても同様である。</p>
                 <p className="mt-2">代表元の取り方によらないことを示す。<InlineMath math="\{a_n\} \sim \{a_n'\}" />、<InlineMath math="\{b_n\} \sim \{b_n'\}" /> とすると、</p>
                 <BlockMath math="a_nb_n - a_n'b_n' = a_n(b_n - b_n') + b_n'(a_n - a_n')" />

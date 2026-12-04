@@ -27,7 +27,7 @@ export default function SecondIsomorphismTheorem() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="h \in H" />、<InlineMath math="n \in N" /> について、<InlineMath math="hn = (hnh^{-1})h" /> であり、<InlineMath math="N" /> の正規性より <InlineMath math="hnh^{-1} \in N" /> なので <InlineMath math="hn \in NH" /> である。同様に <InlineMath math="nh = h(h^{-1}nh) \in HN" /> である。よって <InlineMath math="HN = NH" /> である。<InlineMath math="HN" /> は <InlineMath math="e = ee" /> を含む。<InlineMath math="h_1n_1, h_2n_2 \in HN" /> について</p>
-                <BlockMath math="(h_1n_1)(h_2n_2)^{-1} = h_1n_1n_2^{-1}h_2^{-1} = (h_1h_2^{-1})\bigl(h_2(n_1n_2^{-1})h_2^{-1}\bigr)" />
+                <BlockMath math="\begin{aligned} (h_1n_1)(h_2n_2)^{-1} &= h_1n_1n_2^{-1}h_2^{-1} \\ &= (h_1h_2^{-1})\bigl(h_2(n_1n_2^{-1})h_2^{-1}\bigr) \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="h_1h_2^{-1} \in H" />、<InlineMath math="h_2(n_1n_2^{-1})h_2^{-1} \in N" /> なので、これは <InlineMath math="HN" /> に属する。Proposition 2.1-3 より <InlineMath math="HN \leq G" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="N \subset HN" /> であり、<InlineMath math="N" /> は <InlineMath math="G" /> のすべての元による共役で閉じているので、<InlineMath math="HN" /> の元による共役でも閉じている。</p>
                 <p className="mt-2">(3) <InlineMath math="H \cap N \leq H" /> である（Proposition 2.4-1）。<InlineMath math="h \in H" />、<InlineMath math="x \in H \cap N" /> なら、<InlineMath math="hxh^{-1}" /> は <InlineMath math="H" /> が積と逆元で閉じることから <InlineMath math="H" /> に属し、<InlineMath math="N" /> の正規性から <InlineMath math="N" /> に属する。</p>

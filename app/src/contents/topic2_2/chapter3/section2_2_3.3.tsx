@@ -111,12 +111,12 @@ export default function MaclaurinSeriesConvergence() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">収束半径の計算</h2>
 
-            <ContentBox type="proposition" title="Proposition 3.3-1 (コーシー・アダマールの公式による収束半径)">
+            <ContentBox type="proposition" title="Proposition 3.3-1 (コーシー＝アダマールの公式による収束半径)">
                 <p className="leading-relaxed">
                     べき級数 <InlineMath math="\sum_{n=0}^{\infty} a_n x^n" /> の収束半径 <InlineMath math="R" /> は、次のいずれかの方法で求められる。
                 </p>
                 <p className="leading-relaxed mt-2">
-                    <strong>（1）コーシー・アダマールの公式：</strong>
+                    <strong>（1）コーシー＝アダマールの公式：</strong>
                 </p>
                 <BlockMath math="\frac{1}{R} = \limsup_{n \to \infty} |a_n|^{1/n}" />
                 <p className="leading-relaxed mt-2">
@@ -153,12 +153,12 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
             <p>
-                他の関数でも収束半径を求めます。比の判定法が使えない場合には、コーシー・アダマールの公式を直接用います。
+                他の関数でも収束半径を求めます。比の判定法が使えない場合には、コーシー＝アダマールの公式を直接用います。
             </p>
 
             <ContentBox type="example" title="Example 3.3-6 (様々な収束半径)">
                 <p><InlineMath math="\ln(1 + x)" /> の展開では <InlineMath math="\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n}{n + 1} \to 1" /> より <InlineMath math="R = 1" />、<InlineMath math="\sum n!\,x^n" /> では <InlineMath math="\left|\dfrac{a_{n+1}}{a_n}\right| = n + 1 \to \infty" /> より <InlineMath math="R = 0" /> である。</p>
-                <p className="mt-2"><InlineMath math="\dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^n x^{2n}" /> では、奇数次の係数が <InlineMath math="0" /> で比の判定法は使えないが、<InlineMath math="|a_n|^{1/n}" /> の上極限は <InlineMath math="1" /> であるから、コーシー・アダマールの公式より <InlineMath math="R = 1" /> である。実数全体で滑らかな関数でも収束半径が <InlineMath math="1" /> に制限されることがある。</p>
+                <p className="mt-2"><InlineMath math="\dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^n x^{2n}" /> では、奇数次の係数が <InlineMath math="0" /> で比の判定法は使えないが、<InlineMath math="|a_n|^{1/n}" /> の上極限は <InlineMath math="1" /> であるから、コーシー＝アダマールの公式より <InlineMath math="R = 1" /> である。実数全体で滑らかな関数でも収束半径が <InlineMath math="1" /> に制限されることがある。</p>
             </ContentBox>
 
             <p>
@@ -185,7 +185,7 @@ export default function MaclaurinSeriesConvergence() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="e^x, \sin x, \cos x" /> は収束半径 <InlineMath math="\infty" /> のマクローリン展開を持つ。</li>
                     <li><InlineMath math="\ln(1+x)" />, <InlineMath math="\frac{1}{1-x}" />, <InlineMath math="(1+x)^\alpha" /> は収束半径 <InlineMath math="1" /> のマクローリン展開を持つ。</li>
-                    <li>収束半径はダランベールの判定法やコーシー・アダマールの公式で求められる。</li>
+                    <li>収束半径はダランベールの判定法やコーシー＝アダマールの公式で求められる。</li>
                     <li>収束半径は複素解析の視点では「最も近い特異点までの距離」と理解できる。</li>
                     <li>指数関数・三角関数は全実数で、対数関数・幾何級数・二項級数は <InlineMath math="|x| < 1" /> の範囲（対数関数は <InlineMath math="x = 1" /> も含む）でマクローリン展開が成り立つことを、剰余項の評価によって証明した。</li>
                 </ul>

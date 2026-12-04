@@ -203,7 +203,7 @@ export default function Section2_3_3_5() {
             <ContentBox type="theorem" title="Theorem 3.5-4 (ライプニッツの定理：交代級数の収束判定)">
                 <p>
                     符号が交互に入れ替わる級数（交代級数）
-                    <BlockMath math="\sum_{n=1}^\infty (-1)^{n-1} a_n = a_1 - a_2 + a_3 - a_4 + \dots \quad (a_n > 0)" />
+                    <BlockMath math="\begin{aligned} \sum_{n=1}^\infty (-1)^{n-1} a_n &= a_1 - a_2 + a_3 - a_4 + \dots \\ &\quad (a_n > 0) \end{aligned}" />
                     について、数列 <InlineMath math="a_n" /> が<strong>単調減少（<InlineMath math="a_{n+1} \le a_n" />）</strong>かつ<strong><InlineMath math="\lim_{n\to\infty} a_n = 0" /></strong>を満たすならば、この級数は収束する。
                 </p>
                 <p className="mt-2">（例：調和級数 <InlineMath math="\sum \frac{1}{n}" /> は発散するが、交代調和級数</p>

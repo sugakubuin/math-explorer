@@ -96,7 +96,7 @@ export default function HomomorphismsDefinition() {
 
             <ContentBox type="definition" title="Definition 5.1-2 (像と核)">
                 <p>準同型 <InlineMath math="f : G \to G'" /> について、</p>
-                <BlockMath math="\mathrm{Im}\, f = f(G) = \{f(a) \mid a \in G\}, \qquad \mathrm{Ker}\, f = \{a \in G \mid f(a) = e'\}" />
+                <BlockMath math="\begin{aligned} \mathrm{Im}\, f &= f(G) = \{f(a) \mid a \in G\}, \\ \mathrm{Ker}\, f &= \{a \in G \mid f(a) = e'\} \end{aligned}" />
                 <p className="mt-2">をそれぞれ <InlineMath math="f" /> の<b>像（image）</b>、<b>核（kernel）</b>という。核は <InlineMath math="\ker f" /> とも書く。</p>
 
             </ContentBox>

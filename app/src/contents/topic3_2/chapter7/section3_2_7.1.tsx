@@ -6,9 +6,7 @@ export default function ResidueDefinitionAndCalculation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前章で学んだローラン展開は、関数が特異点の周りでどのように振る舞うかを「無限次数の多項式」として記述するものでした。
-                この展開係数のうち、負の第1次数の係数 <InlineMath math="c_{-1}" /> は、積分計算において極めて特権的な地位を占めています。
-                本節では、この係数「留数」を定義し、それを効率的に算出するための手法を学びます。
+                本章では、孤立特異点をもつ関数の周回積分を計算する方法である留数定理を学び、実関数の定積分の計算などに応用します。本節ではその基礎として、ローラン展開の <InlineMath math="(z - c)^{-1}" /> の係数である留数を定義し、極における留数の計算公式を導きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,25 +14,28 @@ export default function ResidueDefinitionAndCalculation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">留数の定義</h2>
 
             <p>
-                孤立特異点の周りでの積分を考える際、正の次数の項や、マイナス2次より低い項は、一周積分するとすべて消えてしまいます。
-                唯一、値が残るのがマイナス1次の項です。
+                ローラン展開の係数のうち、ただ1つだけを取り出して名前をつけます。
             </p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (留数)">
-                <p>
-                    点 <InlineMath math="z_0" /> を孤立特異点とする関数 <InlineMath math="f(z)" /> のローラン展開を
-                    <BlockMath math="f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n" />
-                    とするとき、展開係数 <InlineMath math="c_{-1}" /> を <InlineMath math="f(z)" /> の <InlineMath math="z_0" /> における <strong>留数 (Residue)</strong> といい、
-                    <InlineMath math="\text{Res}(f; z_0)" /> または <InlineMath math="\text{Res}_{z=z_0} f(z)" /> と書く。
-                </p>
+                <p><InlineMath math="c" /> を <InlineMath math="f" /> の孤立特異点とし、<InlineMath math="c" /> のまわりのローラン展開を <InlineMath math="f(z) = \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> とする。係数 <InlineMath math="c_{-1}" /> を <InlineMath math="f" /> の <InlineMath math="c" /> における<b>留数（residue）</b>といい、<InlineMath math="\mathrm{Res}(f; c)" /> または <InlineMath math="\mathrm{Res}_{z = c} f(z)" /> で表す。</p>
+
             </ContentBox>
 
-            <ContentBox type="remark" title="留数（Residue）の直感的な意味">
-                <p>
-                    英単語の "Residue" は「残りカス」や「残差」を意味します。
-                    これは、関数を一周積分したときに他の項がすべて消えてしまい、最後にこの項だけが「残る」ことに由来しています。
-                    複素積分という舞台において、留数はその特異点が持つ「積分の種」のような役割を果たします。
-                </p>
+            <ContentBox type="example" title="Example 7.1-1 (留数の例)">
+                <p>Example 6.1-2 より <InlineMath math="e^z/z^2 = 1/z^2 + 1/z + 1/2 + \cdots" /> なので <InlineMath math="\mathrm{Res}(e^z/z^2; 0) = 1" /> である。<InlineMath math="e^{1/z} = 1 + 1/z + 1/(2z^2) + \cdots" /> なので、真性特異点 <InlineMath math="0" /> での留数は <InlineMath math="\mathrm{Res}(e^{1/z}; 0) = 1" /> である。<InlineMath math="\sin z/z = 1 - z^2/6 + \cdots" /> は主要部をもたないので、<InlineMath math="\mathrm{Res}(\sin z/z; 0) = 0" /> である。除去可能特異点での留数は常に <InlineMath math="0" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                ローラン係数の中で <InlineMath math="c_{-1}" /> だけが特別扱いされるのは、積分との関係のためです。
+            </p>
+
+            <ContentBox type="remark" title="留数が特別な理由">
+                <p><InlineMath math="f" /> が <InlineMath math="0 < |z - c| < r" /> で正則なら、<InlineMath math="0 < \rho < r" /> に対して、Theorem 6.1-1 の係数の公式で <InlineMath math="n = -1" /> とおくと</p>
+                <BlockMath math="\oint_{|z - c| = \rho} f(z)\,dz = 2\pi i\,c_{-1} = 2\pi i\,\mathrm{Res}(f; c)" />
+                <p className="mt-2">が得られます。ローラン展開を項別に積分すると考えると、<InlineMath math="(z - c)^n" />（<InlineMath math="n \neq -1" />）は原始関数 <InlineMath math="(z - c)^{n+1}/(n + 1)" /> をもつので積分は <InlineMath math="0" /> になり、<InlineMath math="(z - c)^{-1}" /> の項だけが <InlineMath math="2\pi i" /> を寄与します。つまり留数は、特異点のまわりを1周する積分の値を <InlineMath math="2\pi i" /> で割ったものであり、ローラン展開の中で「積分に生き残る」唯一の係数です。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -42,107 +43,73 @@ export default function ResidueDefinitionAndCalculation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">極における留数の計算公式</h2>
 
             <p>
-                留数を得るために常にローラン展開を行うのは現実的ではありません。
-                特に特異点が「極」である場合、極限操作や微分を用いて直接留数を求める公式が存在します。
+                極では、ローラン展開を求めずに留数を計算する公式があります。まず単純極の場合です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.1-1 (1位の極の留数)">
-                <p>
-                    <InlineMath math="z_0" /> が <InlineMath math="f(z)" /> の1位の極であるとき、
-                    <BlockMath math="\text{Res}(f; z_0) = \lim_{z \to z_0} (z - z_0) f(z)" />
-                </p>
+            <ContentBox type="proposition" title="Proposition 7.1-1 (単純極における留数)">
+                <p>(1) <InlineMath math="c" /> が <InlineMath math="f" /> の単純極なら <InlineMath math="\mathrm{Res}(f; c) = \lim_{z \to c} (z - c)f(z)" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="g" />、<InlineMath math="h" /> が <InlineMath math="c" /> の近傍で正則で、<InlineMath math="g(c) \neq 0" />、<InlineMath math="h(c) = 0" />、<InlineMath math="h'(c) \neq 0" /> ならば、<InlineMath math="c" /> は <InlineMath math="f = g/h" /> の単純極であり、<InlineMath math="\mathrm{Res}(g/h; c) = g(c)/h'(c)" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="z_0" /> が1位の極ならば、ローラン展開は
-                    <InlineMath math="f(z) = \frac{c_{-1}}{z - z_0} + c_0 + c_1(z - z_0) + \dots" />
-                    と書ける。両辺に <InlineMath math="z - z_0" /> をかけると、
-                    <InlineMath math="(z - z_0) f(z) = c_{-1} + c_0(z - z_0) + c_1(z - z_0)^2 + \dots" />
-                    となる。ここで <InlineMath math="z \to z_0" /> とすれば、右辺の第2項以降はすべて 0 に収束し、
-                    <InlineMath math="\lim_{z \to z_0} (z - z_0) f(z) = c_{-1}" /> が得られる。
-                </p>
+                <p>(1) <InlineMath math="c" /> の穴あき円板で <InlineMath math="f(z) = c_{-1}/(z - c) + \sum_{n \ge 0} c_n (z - c)^n" /> なので、<InlineMath math="(z - c)f(z) = c_{-1} + \sum_{n \ge 0} c_n (z - c)^{n+1}" /> である。右辺は冪級数なので連続であり、<InlineMath math="z \to c" /> で <InlineMath math="c_{-1}" /> に近づく。</p>
+                <p className="mt-2">(2) <InlineMath math="c" /> は <InlineMath math="h" /> の単純零点なので、Proposition 5.4-1 より <InlineMath math="h(z) = (z - c)h_1(z)" />、<InlineMath math="h_1" /> は正則で <InlineMath math="h_1(c) = h'(c) \neq 0" /> と書ける。<InlineMath math="c" /> の近くで <InlineMath math="f = (g/h_1)/(z - c)" /> であり、<InlineMath math="g/h_1" /> は <InlineMath math="c" /> の近くで正則で <InlineMath math="c" /> での値は <InlineMath math="g(c)/h'(c) \neq 0" /> なので、Theorem 6.2-2 より <InlineMath math="c" /> は単純極である。(1) より <InlineMath math="\mathrm{Res}(f; c) = \lim_{z \to c} g(z)/h_1(z) = g(c)/h'(c)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="mt-6">
-                極の位数が高くなった場合、微分を繰り返すことで目的の係数 <InlineMath math="c_{-1}" /> を取り出します。
+            <p>
+                (2) の公式は、分母を因数分解しなくても使えるので便利です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.1-2 (m位の極の留数)">
-                <p>
-                    <InlineMath math="z_0" /> が <InlineMath math="f(z)" /> の <InlineMath math="m" /> 位の極であるとき、
-                    <BlockMath math="\text{Res}(f; z_0) = \frac{1}{(m-1)!} \lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}} [ (z-z_0)^m f(z) ]" />
-                </p>
+            <ContentBox type="example" title="Example 7.1-2 (単純極の留数の計算)">
+                <p><InlineMath math="1/(z^2 + 1)" /> の <InlineMath math="i" /> での留数は、(1) より <InlineMath math="\lim_{z \to i} (z - i)/((z - i)(z + i)) = 1/(2i)" /> である。(2) で <InlineMath math="g = 1" />、<InlineMath math="h = z^2 + 1" /> としても <InlineMath math="1/h'(i) = 1/(2i)" /> となる。<InlineMath math="\cot z = \cos z/\sin z" /> は、<InlineMath math="\sin z" /> が <InlineMath math="k\pi" /> に単純零点（導関数 <InlineMath math="\cos k\pi = \pm 1 \neq 0" />）をもつので、<InlineMath math="\mathrm{Res}(\cot z; k\pi) = \cos k\pi/\cos k\pi = 1" /> である。<InlineMath math="z/(z^4 - 1)" /> の <InlineMath math="i" /> での留数は、<InlineMath math="g = z" />、<InlineMath math="h = z^4 - 1" /> として <InlineMath math="i/(4i^3) = i/(-4i) = -1/4" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                次に、一般の位数の極での公式を示します。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 7.1-2 (<InlineMath math="m" /> 位の極における留数)</span>}>
+                <p><InlineMath math="c" /> が <InlineMath math="f" /> の <InlineMath math="m" /> 位以下の極（または除去可能特異点）ならば</p>
+                <BlockMath math="\mathrm{Res}(f; c) = \frac{1}{(m - 1)!}\lim_{z \to c} \frac{d^{m-1}}{dz^{m-1}}\bigl((z - c)^m f(z)\bigr)" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="z_0" /> が <InlineMath math="m" /> 位の極のとき、
-                    <InlineMath math="f(z) = \frac{c_{-m}}{(z-z_0)^m} + \dots + \frac{c_{-1}}{z-z_0} + c_0 + c_1(z-z_0) + \dots" />
-                </p>
-                <p>
-                    両辺に <InlineMath math="(z-z_0)^m" /> をかけると
-                    <InlineMath math="(z-z_0)^m f(z) = c_{-m} + c_{-m+1}(z-z_0) + \dots + c_{-1}(z-z_0)^{m-1} + c_0(z-z_0)^m + \dots" />
-                </p>
-                <p>
-                    この右辺は <InlineMath math="z_0" /> で正則な冪級数である。
-                    求めたい係数 <InlineMath math="c_{-1}" /> は、この級数の <InlineMath math="(z-z_0)^{m-1}" /> の係数に相当する。
-                    テイラー展開の係数公式（あるいは <InlineMath math="m-1" /> 回微分して <InlineMath math="z \to z_0" /> とする操作）を適用すれば、
-                    <InlineMath math="(m-1)!\ c_{-1}" /> が残る。よって公式が成り立つ。
-                </p>
+                <p>仮定より、<InlineMath math="c" /> の穴あき円板で <InlineMath math="f(z) = \sum_{n \ge -m} c_n (z - c)^n" /> なので、<InlineMath math="\varphi(z) = (z - c)^m f(z) = \sum_{n \ge -m} c_n (z - c)^{n+m}" /> は冪級数で表され、<InlineMath math="\varphi(c) = c_{-m}" /> と定めると <InlineMath math="c" /> の近くで正則である。<InlineMath math="c_{-1}" /> はこの冪級数の <InlineMath math="(z - c)^{m-1}" /> の係数なので、Theorem 2.3-1 より <InlineMath math="c_{-1} = \varphi^{(m-1)}(c)/(m - 1)!" /> である。<InlineMath math="\varphi^{(m-1)}" /> は連続なので、<InlineMath math="\varphi^{(m-1)}(c) = \lim_{z \to c} \varphi^{(m-1)}(z)" /> であり、<InlineMath math="z \neq c" /> では <InlineMath math="\varphi(z) = (z - c)^m f(z)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="mt-6">
-                また、有理関数の形をしている場合、分母を微分するだけで留数が求まることがあります。
+            <p>
+                高位の極では、この公式とローラン展開の直接計算のどちらが簡単かを見極めます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.1-3 (分母の微分による計算)">
-                <p>
-                    <InlineMath math="f(z) = \frac{g(z)}{h(z)}" /> において、 <InlineMath math="g, h" /> が <InlineMath math="z_0" /> で正則であり、
-                    <InlineMath math="g(z_0) \neq 0, h(z_0) = 0, h'(z_0) \neq 0" /> であるとき、
-                    <BlockMath math="\text{Res}(f; z_0) = \frac{g(z_0)}{h'(z_0)}" />
-                </p>
+            <ContentBox type="example" title="Example 7.1-3 (高位の極の留数)">
+                <p><InlineMath math="f(z) = e^z/(z - 1)^3" /> は <InlineMath math="1" /> に3位の極をもち、<InlineMath math="(z - 1)^3 f(z) = e^z" /> なので</p>
+                <BlockMath math="\mathrm{Res}(f; 1) = \frac{1}{2!}\lim_{z \to 1} \frac{d^2}{dz^2}e^z = \frac{e}{2}" />
+                <p className="mt-2">である。これは <InlineMath math="e^z = e \cdot e^{z - 1} = e(1 + (z - 1) + (z - 1)^2/2 + \cdots)" /> を <InlineMath math="(z - 1)^3" /> で割ったローラン展開の <InlineMath math="(z - 1)^{-1}" /> の係数 <InlineMath math="e/2" /> と一致する。次に <InlineMath math="f(z) = 1/(z^2 + 1)^2" /> は <InlineMath math="i" /> に2位の極をもち、<InlineMath math="(z - i)^2 f(z) = 1/(z + i)^2" /> なので</p>
+                <BlockMath math="\begin{aligned} \mathrm{Res}(f; i) &= \lim_{z \to i} \frac{d}{dz}\frac{1}{(z + i)^2} \\ &= \lim_{z \to i} \frac{-2}{(z + i)^3} = \frac{-2}{(2i)^3} = \frac{-2}{-8i} \\ &= -\frac{i}{4} \end{aligned}" />
+                <p className="mt-2">である。</p>
+
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="h(z_0) = 0, h'(z_0) \neq 0" /> より、 <InlineMath math="z_0" /> は <InlineMath math="h(z)" /> の1位の零点である。
-                    したがって <InlineMath math="z_0" /> は <InlineMath math="f(z)" /> の1位の極となる。
-                    Proposition 7.1-1 を適用すると、
-                </p>
-                <BlockMath math="\begin{aligned} \text{Res}(f; z_0) &= \lim_{z \to z_0} (z-z_0) \frac{g(z)}{h(z)} \\ &= \lim_{z \to z_0} \frac{g(z)}{\frac{h(z) - h(z_0)}{z-z_0}} \\ &= \frac{g(z_0)}{h'(z_0)} \end{aligned}" />
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.1-1 (留数計算の例)">
-                <p>
-                    <InlineMath math="f(z) = \frac{1}{z^2+1}" /> の <InlineMath math="z = i" /> における留数を求めよ。
-                </p>
-                <p>
-                    <strong>解答（Proposition 7.1-1 を用いる場合）：</strong>
-                    <InlineMath math="f(z) = \frac{1}{(z+i)(z-i)}" /> より
-                    <BlockMath math="\text{Res}(f; i) = \lim_{z \to i} (z-i) \frac{1}{(z+i)(z-i)} = \frac{1}{2i}" />
-                </p>
-                <p>
-                    <strong>解答（Proposition 7.1-3 を用いる場合）：</strong>
-                    <InlineMath math="g(z)=1, h(z)=z^2+1" /> とすると <InlineMath math="h'(z)=2z" />。
-                    <BlockMath math="\text{Res}(f; i) = \frac{g(i)}{h'(i)} = \frac{1}{2i}" />
-                </p>
-            </ContentBox>
+            <p>
+                本節の要点をまとめます。
+            </p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>留数とは、孤立特異点の周りでのローラン展開における係数 <InlineMath math="c_{-1}" /> である。</li>
-                    <li>1位の極、高位の極、そして分母の微分を用いた留数計算公式を使い分けることが重要である。</li>
-                    <li>この留数の計算が、次節の「留数定理」による積分実行の核となる。</li>
+                    <li>孤立特異点 <InlineMath math="c" /> での留数 <InlineMath math="\mathrm{Res}(f; c)" /> は、ローラン展開の <InlineMath math="(z - c)^{-1}" /> の係数である。</li>
+                    <li>小円周上の積分は <InlineMath math="\oint f\,dz = 2\pi i\,\mathrm{Res}(f; c)" /> であり、留数は積分に寄与する唯一の係数である。</li>
+                    <li>単純極では <InlineMath math="\mathrm{Res}(f; c) = \lim (z - c)f(z)" />、また <InlineMath math="\mathrm{Res}(g/h; c) = g(c)/h'(c)" /> である。</li>
+                    <li><InlineMath math="m" /> 位の極では <InlineMath math="\mathrm{Res}(f; c) = \frac{1}{(m - 1)!}\lim \frac{d^{m-1}}{dz^{m-1}}((z - c)^m f(z))" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

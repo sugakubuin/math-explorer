@@ -43,7 +43,7 @@ export default function Exercises2_8_Chapter6() {
                     <ExerciseSolution>
                         <p>準同型 <InlineMath math="f" /> は <InlineMath math="f(\overline{1}) = \overline{k}" /> で決まり、<InlineMath math="f(\overline{x}) = \overline{xk}" /> である。<InlineMath math="12\overline{k} = \overline{0}" />、すなわち <InlineMath math="18 \mid 12k" /> が必要で、これは <InlineMath math="3 \mid 2k" />、すなわち <InlineMath math="3 \mid k" /> と同値である。逆に <InlineMath math="3 \mid k" /> なら <InlineMath math="12k" /> は <InlineMath math="18" /> の倍数なので、<InlineMath math="\overline{x} \mapsto \overline{xk}" /> は well-defined な準同型である。よって <InlineMath math="k = 0, 3, 6, 9, 12, 15" /> の 6 個である。</p>
                         <p className="mt-2">像は <InlineMath math="\overline{k}" /> が生成する巡回部分群で、その位数は Proposition 2.3-2 より <InlineMath math="18/\gcd(18, k)" /> である。</p>
-                        <BlockMath math="k = 0 : 1, \quad k = 3 : 6, \quad k = 6 : 3, \quad k = 9 : 2, \quad k = 12 : 3, \quad k = 15 : 6" />
+                        <BlockMath math="\begin{aligned} k &= 0 : 1, \quad k = 3 : 6, \quad k = 6 : 3, \\ k &= 9 : 2, \quad k = 12 : 3, \quad k = 15 : 6 \end{aligned}" />
                         <p className="mt-2">どれも <InlineMath math="6" /> の約数であり、Corollary 6.1-1 より像の位数が <InlineMath math="12" /> と <InlineMath math="18" /> をともに割り切ることと整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -88,7 +88,7 @@ export default function Exercises2_8_Chapter6() {
                     <ExerciseSolution>
                         <p><InlineMath math="\pi' : G' \to G'/N'" /> を自然な射影とし、合成 <InlineMath math="\varphi = \pi' \circ f : G \to G'/N'" /> を考える。準同型の合成は準同型であり（Proposition 5.1-2 (1)）、<InlineMath math="\pi'" /> は全射（Theorem 5.2-2）、<InlineMath math="f" /> も全射なので、<InlineMath math="\varphi" /> は全射準同型である。</p>
                         <p className="mt-2">核を求める。<InlineMath math="a \in G" /> について</p>
-                        <BlockMath math="\varphi(a) = N' \iff f(a)N' = N' \iff f(a) \in N' \iff a \in f^{-1}(N') = N" />
+                        <BlockMath math="\begin{aligned} \varphi(a) = N' &\iff f(a)N' = N' \\ &\iff f(a) \in N' \\ &\iff a \in f^{-1}(N') = N \end{aligned}" />
                         <p className="mt-2">なので <InlineMath math="\mathrm{Ker}\, \varphi = N" /> である。Theorem 5.2-1 より <InlineMath math="N \trianglelefteq G" /> であり、第一同型定理（Theorem 6.1-1）より <InlineMath math="G/N \cong G'/N'" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

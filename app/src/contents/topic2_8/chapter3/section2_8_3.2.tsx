@@ -120,7 +120,7 @@ export default function LagrangeTheorem() {
 
             <ContentBox type="example" title={<span>Example 3.2-4 (<InlineMath math="HK" /> が部分群にならない例)</span>}>
                 <p><InlineMath math="S_3" /> で <InlineMath math="H = \langle (1\,2) \rangle" />、<InlineMath math="K = \langle (1\,3) \rangle" /> とする。<InlineMath math="H \cap K = \{e\}" /> なので、Proposition 3.2-1 より <InlineMath math="|HK| = 2 \cdot 2 / 1 = 4" /> である。実際</p>
-                <BlockMath math="HK = \{e, (1\,3), (1\,2), (1\,2)(1\,3)\} = \{e, (1\,3), (1\,2), (1\,3\,2)\}" />
+                <BlockMath math="\begin{aligned} HK &= \{e, (1\,3), (1\,2), (1\,2)(1\,3)\} \\ &= \{e, (1\,3), (1\,2), (1\,3\,2)\} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="4" /> は <InlineMath math="6" /> の約数でないので、ラグランジュの定理より <InlineMath math="HK" /> は <InlineMath math="S_3" /> の部分群ではない。</p>
 
             </ContentBox>

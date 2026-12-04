@@ -6,69 +6,67 @@ export default function PrimitiveFunctionsAndIntegration() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                実関数の積分と同様に、複素関数においても「微分して元の関数に戻る関数」、すなわち原始関数の概念を導入できます。
-                原始関数が存在する場合、複素積分は始点と終点のみで決まるという極めて強力な性質を持ちます。
+                実数の積分では、原始関数を用いれば <InlineMath math="\int_a^b f\,dx = F(b) - F(a)" /> と計算できました。複素積分でも同じことが成り立ちますが、複素関数がいつ原始関数をもつかは自明ではありません。本節では、原始関数をもつことと、積分が経路によらないこととが同値であることを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">原始関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">原始関数と積分</h2>
 
             <p>
-                まずは原始関数の定義を明確にしましょう。これは領域上の各点での性質として定義されます。
+                まず原始関数を定義します。
             </p>
 
             <ContentBox type="definition" title="Definition 4.2-1 (原始関数)">
-                <p>
-                    領域 <InlineMath math="U" /> 上の正則関数 <InlineMath math="F(z)" /> が、全ての <InlineMath math="z \in U" /> に対して
-                </p>
-                <BlockMath math="F'(z) = f(z)" />
-                <p>
-                    を満たすとき、<InlineMath math="F(z)" /> を <InlineMath math="f(z)" /> の <strong>原始関数</strong>（primitive function）という。
-                </p>
+                <p>開集合 <InlineMath math="U" /> 上の連続関数 <InlineMath math="f" /> に対し、<InlineMath math="U" /> 上の正則関数 <InlineMath math="F" /> で <InlineMath math="F' = f" /> を満たすものを、<InlineMath math="f" /> の <InlineMath math="U" /> 上の<b>原始関数（primitive）</b>という。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 (原始関数の例)">
+                <p>整数 <InlineMath math="n \neq -1" /> に対し、<InlineMath math="z^n" /> は <InlineMath math="z^{n+1}/(n + 1)" /> を原始関数にもつ（<InlineMath math="n \le -2" /> なら <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で）。<InlineMath math="a \neq 0" /> なら <InlineMath math="e^{az}" /> は <InlineMath math="e^{az}/a" /> を原始関数にもつ。<InlineMath math="1/z" /> は、Theorem 3.3-1 より <InlineMath math="\mathbb{C} \setminus (-\infty, 0]" /> 上で <InlineMath math="\mathrm{Log}\, z" /> を原始関数にもつ。</p>
+
             </ContentBox>
 
             <p>
-                原始関数が存在するとき、積分計算は実積分の微積分学の基本定理と同様の形で行うことができます。
+                原始関数があれば、積分は端点での値の差になります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 4.2-1 (原始関数による積分)">
-                <p>
-                    関数 <InlineMath math="f(z)" /> が領域 <InlineMath math="U" /> 内で原始関数 <InlineMath math="F(z)" /> を持つとする。
-                    このとき、<InlineMath math="U" /> 内の任意の曲線 <InlineMath math="\gamma" />（始点を <InlineMath math="z_0" />、終点を <InlineMath math="z_1" /> とする）に対して、
-                </p>
-                <BlockMath math="\int_\gamma f(z) \, dz = F(z_1) - F(z_0)" />
-                <p>
-                    が成立する。
-                </p>
+                <p><InlineMath math="f" /> が開集合 <InlineMath math="U" /> 上で原始関数 <InlineMath math="F" /> をもつとき、<InlineMath math="U" /> 内の曲線 <InlineMath math="\gamma" /> の始点を <InlineMath math="z_0" />、終点を <InlineMath math="z_1" /> とすると</p>
+                <BlockMath math="\int_\gamma f(z)\,dz = F(z_1) - F(z_0)" />
+                <p className="mt-2">が成り立つ。とくに、<InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    曲線のパラメータ表示を <InlineMath math="\gamma(t) \quad (a \leq t \leq b)" /> とし、合成関数の微分法を用いる。
-                </p>
-                <BlockMath math="\begin{aligned} \int_\gamma f(z) \, dz &= \int_a^b f(\gamma(t)) \gamma'(t) \, dt \\ &= \int_a^b F'(\gamma(t)) \gamma'(t) \, dt \\ &= \int_a^b \frac{d}{dt} F(\gamma(t)) \, dt \\ &= \left[ F(\gamma(t)) \right]_a^b = F(z_1) - F(z_0) \end{aligned}" />
+                <p><InlineMath math="\gamma : [a, b] \to U" /> が滑らかな場合を示せば、区分的に滑らかな場合は各部分の和をとると途中の値が打ち消し合って従う。<InlineMath math="t \in [a, b]" /> を固定し、<InlineMath math="F(w + k) = F(w) + F'(w)k + \varepsilon(k)k" />（<InlineMath math="\varepsilon(k) \to 0" />、<InlineMath math="\varepsilon(0) = 0" />）を <InlineMath math="w = \gamma(t)" />、<InlineMath math="k = \gamma(t + s) - \gamma(t)" /> に適用すると</p>
+                <BlockMath math="\begin{aligned} \frac{F(\gamma(t + s)) - F(\gamma(t))}{s} &= \bigl(f(\gamma(t)) + \varepsilon(k)\bigr) \\ &\quad \times \frac{\gamma(t + s) - \gamma(t)}{s} \end{aligned}" />
+                <p className="mt-2">であり、<InlineMath math="s \to 0" /> で <InlineMath math="k \to 0" /> なので、<InlineMath math="(F \circ \gamma)'(t) = f(\gamma(t))\gamma'(t)" /> である。この導関数は連続なので、実部と虚部に微分積分学の基本定理を適用して</p>
+                <BlockMath math="\begin{aligned} \int_\gamma f\,dz &= \int_a^b (F \circ \gamma)'(t)\,dt \\ &= F(\gamma(b)) - F(\gamma(a)) \end{aligned}" />
+                <p className="mt-2">を得る。閉曲線では <InlineMath math="\gamma(b) = \gamma(a)" /> なので <InlineMath math="0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                この定理は、原始関数さえ見つかれば、積分の値が「経路の形状」に依存せず、端点だけで決まることを保証しています。
+                この定理を使えば、曲線の形をまったく調べずに積分が計算できます。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-1 (原始関数を用いた計算)">
-                <p>
-                    複素数 <InlineMath math="z^n \quad (n \neq -1)" /> の積分を考えましょう。
-                    この関数の原始関数は、実関数の場合と同様に <InlineMath math="F(z) = \frac{z^{n+1}}{n+1}" /> です。
-                </p>
-                <p>
-                    原点 <InlineMath math="0" /> から点 <InlineMath math="1+i" /> までの任意の経路 <InlineMath math="\gamma" /> に沿った <InlineMath math="z^2" /> の積分は、
-                </p>
-                <BlockMath math="\int_\gamma z^2 \, dz = \left[ \frac{z^3}{3} \right]_0^{1+i} = \frac{(1+i)^3}{3} = \frac{2i(1+i)}{3} = \frac{-2 + 2i}{3}" />
-                <p>
-                    となります。
-                </p>
+            <ContentBox type="example" title="Example 4.2-2 (原始関数による計算)">
+                <p><InlineMath math="0" /> から <InlineMath math="\pi i" /> への任意の曲線 <InlineMath math="\gamma" /> について <InlineMath math="\int_\gamma ze^z\,dz" /> を求める。<InlineMath math="F(z) = (z - 1)e^z" /> とおくと積の微分公式より <InlineMath math="F'(z) = e^z + (z - 1)e^z = ze^z" /> なので、<InlineMath math="F" /> は <InlineMath math="\mathbb{C}" /> 上の原始関数である。<InlineMath math="e^{\pi i} = -1" /> より</p>
+                <BlockMath math="\begin{aligned} \int_\gamma ze^z\,dz &= F(\pi i) - F(0) \\ &= (\pi i - 1)(-1) - (-1) \\ &= 2 - \pi i \end{aligned}" />
+                <p className="mt-2">である。</p>
+
+            </ContentBox>
+
+            <p>
+                逆に、閉曲線上の積分が <InlineMath math="0" /> にならなければ、原始関数は存在しません。
+            </p>
+
+            <ContentBox type="remark" title={<span><InlineMath math="1/z" /> は原点のまわりで原始関数をもたない</span>}>
+                <p><InlineMath math="1/z" /> が <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で原始関数 <InlineMath math="F" /> をもつとすると、Theorem 4.2-1 より単位円周上の積分は <InlineMath math="0" /> になるはずです。しかし Example 4.1-2 よりその値は <InlineMath math="2\pi i" /> です。したがって <InlineMath math="1/z" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で原始関数をもちません。<InlineMath math="\mathrm{Log}\, z" /> が負の実軸で連続にならないこと（§3.3）は、この事実の現れです。<InlineMath math="1/z" /> 自身は <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で正則なので、正則関数が常に原始関数をもつわけではありません。どのような領域なら原始関数が存在するかが、§4.3 と §4.4 の主題です。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -76,47 +74,51 @@ export default function PrimitiveFunctionsAndIntegration() {
             <h2 className="text-2xl font-bold mt-8 mb-6">経路独立性</h2>
 
             <p>
-                原始関数の存在は、積分が経路によらないことと密接に関連しています。
+                原始関数が存在するための条件を、積分の言葉で特徴づけます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.2-2 (経路独立性の同値条件)">
-                <p>
-                    領域 <InlineMath math="U" /> 上で連続な関数 <InlineMath math="f(z)" /> に対して、次の(1)〜(3)は互いに同値である。
-                </p>
-                <ul className="list-decimal list-inside space-y-2">
-                    <li><InlineMath math="f(z)" /> は <InlineMath math="U" /> 上で原始関数を持つ。</li>
-                    <li><InlineMath math="f(z)" /> の積分は <InlineMath math="U" /> 内で経路によらず、端点のみで定まる。</li>
-                    <li><InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して、<InlineMath math="\oint_\gamma f(z) \, dz = 0" />。</li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 4.2-2 (原始関数の存在条件)">
+                <p><InlineMath math="U" /> を領域とし、<InlineMath math="f" /> を <InlineMath math="U" /> 上の連続関数とする。次の3条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="f" /> は <InlineMath math="U" /> 上で原始関数をもつ。</p>
+                <p className="mt-2">(2) <InlineMath math="U" /> 内の曲線に沿った <InlineMath math="f" /> の積分は、始点と終点だけで決まる。</p>
+                <p className="mt-2">(3) <InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) <InlineMath math="\Rightarrow" /> (2) は Theorem 4.2-1 より明らか。(2) <InlineMath math="\Rightarrow" /> (3) は、閉曲線の始点と終点を一致させればよい。(3) <InlineMath math="\Rightarrow" /> (1) は、固定した点 <InlineMath math="z_0" /> からの積分 <InlineMath math="F(z) = \int_{z_0}^z f(\zeta) d\zeta" /> を定義することで示される。
-                </p>
+                <p>(1) <InlineMath math="\Rightarrow" /> (2) は Theorem 4.2-1 による。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (3)：閉曲線 <InlineMath math="\gamma" /> の始点を <InlineMath math="z_0" /> とすると、<InlineMath math="\gamma" /> と定数曲線 <InlineMath math="z_0" /> は始点と終点が同じであり、定数曲線の積分は <InlineMath math="\gamma' = 0" /> より <InlineMath math="0" /> なので、<InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="\gamma_1" />、<InlineMath math="\gamma_2" /> の始点と終点が同じなら、<InlineMath math="\gamma_1 + (-\gamma_2)" /> は閉曲線なので、Proposition 4.1-1 より <InlineMath math="\int_{\gamma_1} f\,dz - \int_{\gamma_2} f\,dz = 0" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="z_0 \in U" /> を固定する。<InlineMath math="z \in U" /> に対し、<InlineMath math="z_0" /> から <InlineMath math="z" /> への <InlineMath math="U" /> 内の折れ線 <InlineMath math="\sigma_z" /> をとり（<InlineMath math="U" /> は領域なので存在する）、<InlineMath math="F(z) = \int_{\sigma_z} f\,d\zeta" /> とおく。(2) よりこれは折れ線の選び方によらない。<InlineMath math="z \in U" /> と <InlineMath math="D(z, r) \subset U" /> をとり、<InlineMath math="|h| < r" /> とすると、<InlineMath math="\sigma_z + [z, z + h]" /> は <InlineMath math="z_0" /> から <InlineMath math="z + h" /> への <InlineMath math="U" /> 内の折れ線なので</p>
+                <BlockMath math="\begin{aligned} F(z + h) - F(z) &= \int_{[z, z + h]} f(\zeta)\,d\zeta \\ &= \int_0^1 f(z + th)h\,dt \end{aligned}" />
+                <p className="mt-2">である。したがって</p>
+                <BlockMath math="\begin{aligned} &\left|\frac{F(z + h) - F(z)}{h} - f(z)\right| \\ &\quad = \left|\int_0^1 \bigl(f(z + th) - f(z)\bigr)\,dt\right| \\ &\quad \le \max_{|\zeta - z| \le |h|} |f(\zeta) - f(z)| \end{aligned}" />
+                <p className="mt-2">であり、<InlineMath math="f" /> の連続性より右辺は <InlineMath math="h \to 0" /> で <InlineMath math="0" /> に近づく。よって <InlineMath math="F' = f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                この定理は、閉曲線上での積分が <InlineMath math="0" /> になることと、原始関数が存在することが表裏一体であることを示しています。
-                次節 §4.3 で学ぶ「コーシーの積分定理」は、正則関数であれば特定の条件下でこの閉路積分が <InlineMath math="0" /> になることを保証する衝撃的な定理です。
+                条件 (3) を1つの閉曲線で破れば、原始関数が存在しないことがわかります。
             </p>
 
-            <ContentBox type="remark" title="1/z の落とし穴">
-                <p>
-                    <InlineMath math="f(z) = 1/z" /> を原点を除いた全平面 <InlineMath math="\mathbb{C} \setminus \{0\}" /> で考えると、
-                    単位円周上の積分は <InlineMath math="2\pi i \neq 0" /> となります。
-                    これは、この領域全体では <InlineMath math="1/z" /> が 1 価の原始関数（対数関数）を持たないことと対応しています。
-                </p>
+            <ContentBox type="example" title={<span>Example 4.2-3 (<InlineMath math="\overline{z}" /> は原始関数をもたない)</span>}>
+                <p><InlineMath math="U" /> を任意の開集合とし、<InlineMath math="\overline{D}(a, r) \subset U" /> をとる。<InlineMath math="z = a + re^{it}" /> とすると <InlineMath math="\overline{z} = \overline{a} + re^{-it}" />、<InlineMath math="dz = ire^{it}\,dt" /> なので</p>
+                <BlockMath math="\begin{aligned} \oint_{|z - a| = r} \overline{z}\,dz &= \int_0^{2\pi} (\overline{a} + re^{-it})ire^{it}\,dt \\ &= i\overline{a}r\int_0^{2\pi} e^{it}\,dt + ir^2\int_0^{2\pi} dt \\ &= 2\pi ir^2 \neq 0 \end{aligned}" />
+                <p className="mt-2">である。よって <InlineMath math="\overline{z}" /> はどんな開集合上でも原始関数をもたない。</p>
+
             </ContentBox>
+
+            <p>
+                本節の要点をまとめます。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>原始関数 <InlineMath math="F'(z) = f(z)" /> が存在するとき、積分の値は <InlineMath math="F(z_1) - F(z_0)" /> となる。</li>
-                    <li>このとき、積分は経路の形に依存しない（経路独立性）。</li>
-                    <li>経路独立性は、任意の閉曲線での積分が <InlineMath math="0" /> であることと同値である。</li>
+                    <li>原始関数 <InlineMath math="F" /> があれば、始点 <InlineMath math="z_0" />、終点 <InlineMath math="z_1" /> の曲線について <InlineMath math="\int_\gamma f\,dz = F(z_1) - F(z_0)" /> であり、閉曲線上の積分は <InlineMath math="0" /> である。</li>
+                    <li>領域上の連続関数について、原始関数の存在、積分の経路独立性、すべての閉曲線上の積分が <InlineMath math="0" /> であることは同値である。</li>
+                    <li><InlineMath math="1/z" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で正則だが原始関数をもたない。<InlineMath math="\overline{z}" /> はどの開集合上でも原始関数をもたない。</li>
                 </ul>
             </ContentBox>
         </section>

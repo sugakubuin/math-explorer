@@ -8,7 +8,7 @@ export default function Exercises2_7_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>オイラーのトーシェント関数 <InlineMath math="\phi(n)" /> の定義を述べよ。また、定義に従って <InlineMath math="\phi(1)" /> と <InlineMath math="\phi(12)" /> を求めよ。</p>
+                    <p>オイラー関数 <InlineMath math="\phi(n)" /> の定義を述べよ。また、定義に従って <InlineMath math="\phi(1)" /> と <InlineMath math="\phi(12)" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>正の整数 <InlineMath math="n" /> に対し、<InlineMath math="1 \leq k \leq n" /> かつ <InlineMath math="\gcd(k, n) = 1" /> をみたす整数 <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書く（Definition 6.1-1）。</p>
                         <p className="mt-2"><InlineMath math="n = 1" /> では <InlineMath math="k = 1" /> が <InlineMath math="\gcd(1, 1) = 1" /> をみたすので <InlineMath math="\phi(1) = 1" /> である。<InlineMath math="n = 12" /> では、<InlineMath math="1 \leq k \leq 12" /> のうち <InlineMath math="12" /> と互いに素なのは <InlineMath math="1, 5, 7, 11" /> なので <InlineMath math="\phi(12) = 4" /> である。</p>
@@ -41,7 +41,7 @@ export default function Exercises2_7_Chapter6() {
                     <p><InlineMath math="\phi(360)" /> と <InlineMath math="\phi(1001)" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="360 = 2^3 \times 3^2 \times 5" /> なので、Corollary 6.2-1 より</p>
-                        <BlockMath math="\phi(360) = 360 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) = 360 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 96" />
+                        <BlockMath math="\begin{aligned} \phi(360) &= 360 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) \\ &= 360 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 96 \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="1001 = 7 \times 11 \times 13" /> なので、<InlineMath math="\phi" /> の乗法性（Theorem 6.2-1）と <InlineMath math="\phi(p) = p - 1" />（Theorem 6.1-1）より</p>
                         <BlockMath math="\phi(1001) = \phi(7)\phi(11)\phi(13) = 6 \times 10 \times 12 = 720" />
                         <p className="mt-2">である。</p>
@@ -62,7 +62,7 @@ export default function Exercises2_7_Chapter6() {
                     <p><InlineMath math="n = 12" /> について、ガウスの公式 <InlineMath math="\sum_{d \mid n} \phi(d) = n" /> が成り立つことを確かめよ。さらに、<InlineMath math="1 \leq k \leq 12" /> の整数を <InlineMath math="\gcd(k, 12)" /> の値で分類し、各組の個数と <InlineMath math="\phi" /> の値との対応を説明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="12" /> の正の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> であり</p>
-                        <BlockMath math="\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12" />
+                        <BlockMath math="\begin{aligned} &\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) \\ &\quad = 1 + 1 + 2 + 2 + 2 + 4 \\ &\quad = 12 \end{aligned}" />
                         <p className="mt-2">なので、ガウスの公式（Theorem 6.4-1）が成り立つ。</p>
                         <p className="mt-2"><InlineMath math="1 \leq k \leq 12" /> を <InlineMath math="g = \gcd(k, 12)" /> で分類すると次のようになる。</p>
                         <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -85,7 +85,7 @@ export default function Exercises2_7_Chapter6() {
                         <p className="mt-2">である。<InlineMath math="12" /> の約数 <InlineMath math="1, 2, 3, 4, 6, 12" /> について</p>
                         <BlockMath math="\sum_{d \mid 12} \mu(d) = 1 - 1 - 1 + 0 + 1 + 0 = 0" />
                         <p className="mt-2">であり、Lemma 6.4-1 のとおりである。Corollary 6.4-1 の式で計算すると</p>
-                        <BlockMath math="\phi(12) = 1 \cdot 12 + (-1) \cdot 6 + (-1) \cdot 4 + 0 \cdot 3 + 1 \cdot 2 + 0 \cdot 1 = 12 - 6 - 4 + 2 = 4" />
+                        <BlockMath math="\begin{aligned} \phi(12) &= 1 \cdot 12 + (-1) \cdot 6 + (-1) \cdot 4 + 0 \cdot 3 \\ &\quad + 1 \cdot 2 + 0 \cdot 1 \\ &= 12 - 6 - 4 + 2 = 4 \end{aligned}" />
                         <p className="mt-2">であり、問題 6.1 の値と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -113,7 +113,7 @@ export default function Exercises2_7_Chapter6() {
                         <BlockMath math="\frac{\phi(k)}{k} = \prod_{p \mid k} \left(1 - \frac{1}{p}\right)" />
                         <p className="mt-2">である。ここで積は <InlineMath math="k" /> を割り切る相異なる素数 <InlineMath math="p" /> 全体にわたり、<InlineMath math="k = 1" /> のときは空積 <InlineMath math="1" /> とする（<InlineMath math="\phi(1) = 1" /> と整合する）。</p>
                         <p className="mt-2">素数 <InlineMath math="p" /> について、<InlineMath math="p \mid mn" /> であることは <InlineMath math="p \mid m" /> または <InlineMath math="p \mid n" /> であることと同値であり（Theorem 3.1-1）、<InlineMath math="p \mid d" /> であることは <InlineMath math="p \mid m" /> かつ <InlineMath math="p \mid n" /> であることと同値である（Corollary 2.1-1 と、<InlineMath math="d" /> の約数は <InlineMath math="m" /> と <InlineMath math="n" /> を割り切ること）。<InlineMath math="m" /> を割り切る素数の積と <InlineMath math="n" /> を割り切る素数の積を掛けると、両方を割り切る素数の因数が2回現れるので</p>
-                        <BlockMath math="\prod_{p \mid m}\left(1 - \frac{1}{p}\right) \prod_{p \mid n}\left(1 - \frac{1}{p}\right) = \prod_{p \mid mn}\left(1 - \frac{1}{p}\right) \prod_{p \mid d}\left(1 - \frac{1}{p}\right)" />
+                        <BlockMath math="\begin{aligned} &\prod_{p \mid m}\left(1 - \frac{1}{p}\right) \prod_{p \mid n}\left(1 - \frac{1}{p}\right) \\ &\quad = \prod_{p \mid mn}\left(1 - \frac{1}{p}\right) \prod_{p \mid d}\left(1 - \frac{1}{p}\right) \end{aligned}" />
                         <p className="mt-2">である。これを上の式で書き直すと</p>
                         <BlockMath math="\frac{\phi(m)}{m} \cdot \frac{\phi(n)}{n} = \frac{\phi(mn)}{mn} \cdot \frac{\phi(d)}{d}" />
                         <p className="mt-2">であり、両辺に <InlineMath math="mn \cdot d / \phi(d)" /> を掛けて主張を得る。特に <InlineMath math="d = 1" /> なら <InlineMath math="\phi(mn) = \phi(m)\phi(n)" /> となり、Theorem 6.2-1 を含む。</p>

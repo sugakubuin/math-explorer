@@ -86,7 +86,7 @@ export default function MatrixGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="{}^t\!AA = I" /> なら <InlineMath math="(\det A)^2 = 1" /> なので <InlineMath math="A" /> は正則で、<InlineMath math="A^{-1} = {}^t\!A" /> である。このとき <InlineMath math="A\,{}^t\!A = I" /> も成り立つ。<InlineMath math="I \in O_n(\mathbb{R})" /> であり、<InlineMath math="A, B \in O_n(\mathbb{R})" /> なら</p>
-                <BlockMath math="{}^t(AB^{-1})(AB^{-1}) = {}^t(A\,{}^t\!B)(A\,{}^t\!B) = B\,{}^t\!AA\,{}^t\!B = B\,{}^t\!B = I" />
+                <BlockMath math="\begin{aligned} {}^t(AB^{-1})(AB^{-1}) &= {}^t(A\,{}^t\!B)(A\,{}^t\!B) \\ &= B\,{}^t\!AA\,{}^t\!B = B\,{}^t\!B = I \end{aligned}" />
                 <p className="mt-2">なので <InlineMath math="AB^{-1} \in O_n(\mathbb{R})" /> である。Proposition 2.1-3 より部分群である。</p>
                 <p className="mt-2">(2) <InlineMath math="(Ax) \cdot (Ay) = {}^t x\,{}^t\!AA\,y" /> なので、<InlineMath math="{}^t\!AA = I" /> なら内積は保たれる。逆に内積が保たれるなら、標準基底 <InlineMath math="e_i, e_j" /> を代入して <InlineMath math="{}^t\!AA" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="e_i \cdot e_j" />、すなわち <InlineMath math="i = j" /> なら <InlineMath math="1" />、そうでなければ <InlineMath math="0" /> であり、<InlineMath math="{}^t\!AA = I" /> である。</p>
                 <p className="mt-2">(3) <InlineMath math="\det" /> を <InlineMath math="O_n(\mathbb{R})" /> に制限すると、(1) より <InlineMath math="\{\pm 1\}" /> への準同型である。<InlineMath math="\mathrm{diag}(-1, 1, \ldots, 1) \in O_n(\mathbb{R})" /> の行列式は <InlineMath math="-1" /> なので全射であり、核は <InlineMath math="SO_n(\mathbb{R})" /> である。Theorem 5.2-1 と第一同型定理より <InlineMath math="SO_n(\mathbb{R}) \trianglelefteq O_n(\mathbb{R})" />、<InlineMath math="O_n(\mathbb{R})/SO_n(\mathbb{R}) \cong \{\pm 1\}" /> であり、指数は <InlineMath math="2" /> である。</p>
@@ -151,7 +151,7 @@ export default function MatrixGroups() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.5-1 (有限体上の一般線形群の位数)">
-                <BlockMath math="|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1})" />
+                <BlockMath math="\begin{aligned} &|GL_n(\mathbb{F}_p)| \\ &\quad = (p^n - 1)(p^n - p)(p^n - p^2) \cdots (p^n - p^{n-1}) \end{aligned}" />
                 <p className="mt-2">であり、</p>
                 <BlockMath math="|SL_n(\mathbb{F}_p)| = \frac{|GL_n(\mathbb{F}_p)|}{p - 1}" />
                 <p className="mt-2">である。</p>
@@ -172,7 +172,7 @@ export default function MatrixGroups() {
 
             <ContentBox type="example" title={<span>Example 7.5-5 (位数の計算と <InlineMath math="GL_2(\mathbb{F}_2) \cong S_3" />)</span>}>
                 <p>(1) <InlineMath math="p = 3" />、<InlineMath math="n = 2" /> では</p>
-                <BlockMath math="|GL_2(\mathbb{F}_3)| = (9 - 1)(9 - 3) = 48, \qquad |SL_2(\mathbb{F}_3)| = \frac{48}{2} = 24" />
+                <BlockMath math="\begin{aligned} |GL_2(\mathbb{F}_3)| &= (9 - 1)(9 - 3) = 48, \\ |SL_2(\mathbb{F}_3)| &= \frac{48}{2} = 24 \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="p = 2" />、<InlineMath math="n = 2" /> では <InlineMath math="(4 - 1)(4 - 2) = 6" /> で、Example 7.5-4 と一致する。</p>
                 <p className="mt-2">(2) <InlineMath math="\mathbb{F}_2^2" /> の <InlineMath math="0" /> でないベクトルは <InlineMath math="v_1 = (1, 0)" />、<InlineMath math="v_2 = (0, 1)" />、<InlineMath math="v_3 = (1, 1)" />（列ベクトル）の 3 個である。<InlineMath math="A \in GL_2(\mathbb{F}_2)" /> は <InlineMath math="\mathbb{F}_2^2" /> の全単射で <InlineMath math="0" /> を <InlineMath math="0" /> に写すので、<InlineMath math="\{v_1, v_2, v_3\}" /> を並べ替える。<InlineMath math="A" /> にこの並べ替えを対応させる写像 <InlineMath math="GL_2(\mathbb{F}_2) \to S_3" /> は、行列の積が写像の合成に対応するので準同型である。<InlineMath math="A" /> は <InlineMath math="Av_1" />、<InlineMath math="Av_2" />（<InlineMath math="A" /> の列）で決まるので単射であり、両辺の位数がともに <InlineMath math="6" /> なので全単射である。よって <InlineMath math="GL_2(\mathbb{F}_2) \cong S_3" /> である。</p>
 

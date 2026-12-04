@@ -131,7 +131,7 @@ export default function ResidueClassesAndRingStructure() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\alpha = \overline{a}" />、<InlineMath math="\beta = \overline{b}" />、<InlineMath math="\gamma = \overline{c}" /> とする。Definition 4.2-3 により、どの式も両辺を代表の計算に直せる。例えば分配法則は</p>
-                <BlockMath math="\overline{a}(\overline{b} + \overline{c}) = \overline{a}\,\overline{b + c} = \overline{a(b + c)} = \overline{ab + ac} = \overline{ab} + \overline{ac} = \overline{a}\,\overline{b} + \overline{a}\,\overline{c}" />
+                <BlockMath math="\begin{aligned} \overline{a}(\overline{b} + \overline{c}) &= \overline{a}\,\overline{b + c} = \overline{a(b + c)} \\ &= \overline{ab + ac} = \overline{ab} + \overline{ac} = \overline{a}\,\overline{b} + \overline{a}\,\overline{c} \end{aligned}" />
                 <p className="mt-2">であり、中央の等号は整数の分配法則による。(1)、(2) も同様に整数の結合法則・交換法則から従う。(4) は <InlineMath math="\overline{a} + \overline{0} = \overline{a + 0} = \overline{a}" />、<InlineMath math="\overline{a} \cdot \overline{1} = \overline{a}" /> であり、(5) は <InlineMath math="\overline{a} + \overline{-a} = \overline{0}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

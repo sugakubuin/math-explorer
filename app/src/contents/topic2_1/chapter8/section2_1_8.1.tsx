@@ -103,7 +103,7 @@ export default function InnerProductAxioms() {
                     これらを組み合わせると、第2引数に関するスカラー倍はどうなるでしょうか。<br />
                     エルミート対称性より、第2引数から定数 <InlineMath math="c" /> を外に出すと<strong>複素共役がついて出てきます。</strong>
                 </p>
-                <BlockMath math="\langle \boldsymbol{x}, c\boldsymbol{y} \rangle = \overline{\langle c\boldsymbol{y}, \boldsymbol{x} \rangle} = \overline{c \langle \boldsymbol{y}, \boldsymbol{x} \rangle} = \overline{c} \, \overline{\langle \boldsymbol{y}, \boldsymbol{x} \rangle} = \overline{c} \langle \boldsymbol{x}, \boldsymbol{y} \rangle" />
+                <BlockMath math="\begin{aligned} \langle \boldsymbol{x}, c\boldsymbol{y} \rangle &= \overline{\langle c\boldsymbol{y}, \boldsymbol{x} \rangle} = \overline{c \langle \boldsymbol{y}, \boldsymbol{x} \rangle} \\ &= \overline{c} \, \overline{\langle \boldsymbol{y}, \boldsymbol{x} \rangle} = \overline{c} \langle \boldsymbol{x}, \boldsymbol{y} \rangle \end{aligned}" />
                 <p>
                     このように、第1引数では線形性が成り立ち、第2引数では（複素共役がつく）反線形性が成り立つ性質を<strong>半双線形性（Sesquilinearity）</strong>と呼びます。<br />
                     <span className="text-sm text-slate-500">※ 物理学や一部の数学分野では、逆に「第1引数で反線形、第2引数で線形」と定義することもあります（ブラ・ケット記法など）。</span>

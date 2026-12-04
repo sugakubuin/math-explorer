@@ -24,12 +24,12 @@ export default function Exercises2_3_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>上限公理（連続性公理）と、そこから導かれる単調収束定理、閉区間縮小法、ボルツァーノ・ワイエルシュトラスの定理を述べよ。</p>
+                    <p>上限公理（連続性公理）と、そこから導かれる単調収束定理、閉区間縮小法、ボルツァーノ＝ワイエルシュトラスの定理を述べよ。</p>
                     <ExerciseSolution>
                         <p>上限公理：<InlineMath math="\mathbb{R}" /> の空でない上に有界な部分集合は上限をもつ（Axiom 2.2-1）。</p>
                         <p className="mt-2">単調収束定理：上に有界な単調増加列は収束する（Theorem 2.3-1）。</p>
                         <p className="mt-2">閉区間縮小法：閉区間の列 <InlineMath math="I_1 \supseteq I_2 \supseteq \cdots" /> で長さが <InlineMath math="0" /> に収束するものの共通部分は、ちょうど 1 点からなる（Theorem 2.3-2）。</p>
-                        <p className="mt-2">ボルツァーノ・ワイエルシュトラスの定理：有界な実数列は収束する部分列をもつ（Theorem 2.3-3）。</p>
+                        <p className="mt-2">ボルツァーノ＝ワイエルシュトラスの定理：有界な実数列は収束する部分列をもつ（Theorem 2.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

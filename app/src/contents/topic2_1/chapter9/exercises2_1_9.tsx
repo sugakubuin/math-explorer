@@ -24,7 +24,7 @@ export default function Exercises2_1_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>グラム・シュミットの直交化の手順を、線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \ldots" /> について式で述べよ。</p>
+                    <p>グラム＝シュミットの直交化の手順を、線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \ldots" /> について式で述べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{u}_1 = \frac{\boldsymbol{v}_1}{\|\boldsymbol{v}_1\|}" /> とし、<InlineMath math="k \geq 2" /> について順に</p>
                         <BlockMath math="\boldsymbol{w}_k = \boldsymbol{v}_k - \sum_{i=1}^{k-1} \langle \boldsymbol{v}_k, \boldsymbol{u}_i \rangle\boldsymbol{u}_i, \qquad \boldsymbol{u}_k = \frac{\boldsymbol{w}_k}{\|\boldsymbol{w}_k\|}" />
@@ -37,18 +37,18 @@ export default function Exercises2_1_Chapter9() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p><InlineMath math="\mathbb{R}^3" />（標準内積）の基底 <InlineMath math="\boldsymbol{v}_1 = (1, 1, 0)" />、<InlineMath math="\boldsymbol{v}_2 = (1, 0, 1)" />、<InlineMath math="\boldsymbol{v}_3 = (0, 1, 1)" /> をグラム・シュミットの方法で正規直交化せよ。</p>
+                    <p><InlineMath math="\mathbb{R}^3" />（標準内積）の基底 <InlineMath math="\boldsymbol{v}_1 = (1, 1, 0)" />、<InlineMath math="\boldsymbol{v}_2 = (1, 0, 1)" />、<InlineMath math="\boldsymbol{v}_3 = (0, 1, 1)" /> をグラム＝シュミットの方法で正規直交化せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{u}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)" /> である。</p>
                         <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}_2, \boldsymbol{u}_1 \rangle = \frac{1}{\sqrt{2}}" /> なので、<InlineMath math="\boldsymbol{w}_2 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2}, -\frac{1}{2}, 1\right)" /> であり、<InlineMath math="\|\boldsymbol{w}_2\|^2 = \frac{3}{2}" /> より <InlineMath math="\boldsymbol{u}_2 = \frac{1}{\sqrt{6}}(1, -1, 2)" /> である。</p>
                         <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}_3, \boldsymbol{u}_1 \rangle = \frac{1}{\sqrt{2}}" />、<InlineMath math="\langle \boldsymbol{v}_3, \boldsymbol{u}_2 \rangle = \frac{1}{\sqrt{6}}" /> なので</p>
-                        <BlockMath math="\boldsymbol{w}_3 = (0, 1, 1) - \frac{1}{2}(1, 1, 0) - \frac{1}{6}(1, -1, 2) = \left(-\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right)" />
+                        <BlockMath math="\begin{aligned} \boldsymbol{w}_3 &= (0, 1, 1) - \frac{1}{2}(1, 1, 0) - \frac{1}{6}(1, -1, 2) \\ &= \left(-\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right) \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="\boldsymbol{u}_3 = \frac{1}{\sqrt{3}}(-1, 1, 1)" /> である（Theorem 9.2-1、Example 9.3-1）。<InlineMath math="\langle \boldsymbol{u}_3, \boldsymbol{u}_1 \rangle = 0" />、<InlineMath math="\langle \boldsymbol{u}_3, \boldsymbol{u}_2 \rangle = 0" /> も確かめられる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> に内積 <InlineMath math="\langle p, q \rangle = \int_{-1}^1 p(x)q(x)\,dx" /> を入れる。基底 <InlineMath math="1, x, x^2" /> にグラム・シュミットの方法を適用し、直交基底（正規化はしない）を求めよ。</p>
+                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> に内積 <InlineMath math="\langle p, q \rangle = \int_{-1}^1 p(x)q(x)\,dx" /> を入れる。基底 <InlineMath math="1, x, x^2" /> にグラム＝シュミットの方法を適用し、直交基底（正規化はしない）を求めよ。</p>
                     <ExerciseSolution>
                         <p>正規化しない形で、<InlineMath math="p_k = v_k - \sum_{i<k} \frac{\langle v_k, p_i \rangle}{\langle p_i, p_i \rangle}p_i" /> と順に定める（Theorem 9.2-1）。</p>
                         <p className="mt-2"><InlineMath math="p_0 = 1" /> である。<InlineMath math="\langle x, 1 \rangle = 0" /> なので <InlineMath math="p_1 = x" /> である。<InlineMath math="\langle x^2, 1 \rangle = \frac{2}{3}" />、<InlineMath math="\langle 1, 1 \rangle = 2" />、<InlineMath math="\langle x^2, x \rangle = 0" /> なので</p>
@@ -60,7 +60,7 @@ export default function Exercises2_1_Chapter9() {
                 <ExerciseProblem chapterId="9" number={6}>
                     <p><InlineMath math="A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix}" /> の QR 分解 <InlineMath math="A = QR" /> を求めよ。ここで <InlineMath math="Q" /> は正規直交な列をもつ <InlineMath math="3 \times 2" /> 行列、<InlineMath math="R" /> は対角成分が正の上三角行列とする。</p>
                     <ExerciseSolution>
-                        <p>列 <InlineMath math="\boldsymbol{a}_1 = (1, 1, 0)^T" />、<InlineMath math="\boldsymbol{a}_2 = (1, 0, 1)^T" /> をグラム・シュミットで正規直交化する。問題 9.4 と同じ計算で <InlineMath math="\boldsymbol{q}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T" />、<InlineMath math="\boldsymbol{q}_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^T" /> である。</p>
+                        <p>列 <InlineMath math="\boldsymbol{a}_1 = (1, 1, 0)^T" />、<InlineMath math="\boldsymbol{a}_2 = (1, 0, 1)^T" /> をグラム＝シュミットで正規直交化する。問題 9.4 と同じ計算で <InlineMath math="\boldsymbol{q}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T" />、<InlineMath math="\boldsymbol{q}_2 = \frac{1}{\sqrt{6}}(1, -1, 2)^T" /> である。</p>
                         <p className="mt-2"><InlineMath math="R" /> の成分は <InlineMath math="r_{11} = \|\boldsymbol{a}_1\| = \sqrt{2}" />、<InlineMath math="r_{12} = \langle \boldsymbol{a}_2, \boldsymbol{q}_1 \rangle = \frac{1}{\sqrt{2}}" />、<InlineMath math="r_{22} = \|\boldsymbol{w}_2\| = \sqrt{\frac{3}{2}}" /> である（Theorem 9.4-1、Example 9.4-1）。よって</p>
                         <BlockMath math="Q = \begin{pmatrix} 1/\sqrt{2} & 1/\sqrt{6} \\ 1/\sqrt{2} & -1/\sqrt{6} \\ 0 & 2/\sqrt{6} \end{pmatrix}, \qquad R = \begin{pmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{pmatrix}" />
                         <p className="mt-2">である。第 2 列を確かめると、<InlineMath math="\frac{1}{\sqrt{2}}\boldsymbol{q}_1 + \sqrt{\frac{3}{2}}\boldsymbol{q}_2 = \left(\frac{1}{2}, \frac{1}{2}, 0\right)^T + \left(\frac{1}{2}, -\frac{1}{2}, 1\right)^T = \boldsymbol{a}_2" /> である。</p>

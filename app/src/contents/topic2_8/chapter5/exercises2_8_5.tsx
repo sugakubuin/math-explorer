@@ -52,7 +52,7 @@ export default function Exercises2_8_Chapter5() {
                     <p><InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times}" /> が巡回群であることを示し、自己同型群 <InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z})" /> がどの巡回群と同型かを答えよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} = \{\overline{1}, \overline{2}, \overline{4}, \overline{5}, \overline{7}, \overline{8}\}" /> は位数 <InlineMath math="\phi(9) = 6" /> の群である。<InlineMath math="9" /> を法として</p>
-                        <BlockMath math="2^1 = 2, \quad 2^2 = 4, \quad 2^3 = 8, \quad 2^4 \equiv 7, \quad 2^5 \equiv 5, \quad 2^6 \equiv 1" />
+                        <BlockMath math="\begin{aligned} 2^1 &= 2, \quad 2^2 = 4, \quad 2^3 = 8, \quad 2^4 \equiv 7, \\ 2^5 &\equiv 5, \quad 2^6 \equiv 1 \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="\overline{2}" /> の位数は <InlineMath math="6" /> であり、<InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} = \langle \overline{2} \rangle" /> は巡回群である。Theorem 5.3-1 より <InlineMath math="(\mathbb{Z}/9\mathbb{Z})^{\times} \cong \mathbb{Z}/6\mathbb{Z}" /> である。</p>
                         <p className="mt-2">Theorem 5.4-1 より <InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z}) \cong (\mathbb{Z}/9\mathbb{Z})^{\times}" /> なので、<InlineMath math="\mathrm{Aut}(\mathbb{Z}/9\mathbb{Z}) \cong \mathbb{Z}/6\mathbb{Z}" /> である。生成元は <InlineMath math="x \mapsto 2x" /> である。</p>
                     </ExerciseSolution>

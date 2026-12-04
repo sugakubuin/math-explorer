@@ -25,7 +25,7 @@ export default function IntegrationByParts() {
                 <p className="mt-4">
                     このとき、定積分に関して次の等式が成立する。
                 </p>
-                <BlockMath math="\int_a^b f(x) g'(x) dx = \left[ f(x)g(x) \right]_a^b - \int_a^b f'(x) g(x) dx" />
+                <BlockMath math="\begin{aligned} \int_a^b f(x) g'(x) dx &= \left[ f(x)g(x) \right]_a^b \\ &\quad - \int_a^b f'(x) g(x) dx \end{aligned}" />
                 <p>
                     （ただし <InlineMath math="\left[ f(x)g(x) \right]_a^b = f(b)g(b) - f(a)g(a)" /> である）
                 </p>
@@ -41,15 +41,15 @@ export default function IntegrationByParts() {
                 </p>
                 <p className="mt-4">
                     また仮定より、<InlineMath math="f, g, f', g'" /> はすべて連続であるため、それらの積空間での和である右辺の関数全体も連続関数であり、区間 <InlineMath math="[a, b]" /> 上でリーマン可積分である。<br />
-                    したがって、両辺を <InlineMath math="a" /> から <InlineMath math="b" /> まで定積分し、右辺には積分の線形性（Proposition 9.3-1）を、左辺には微積分の基本定理（Theorem 9.4-2）を適用すると、
+                    したがって、両辺を <InlineMath math="a" /> から <InlineMath math="b" /> まで定積分し、右辺には積分の線形性（Proposition 9.3-1）を、左辺には微分積分学の基本定理（Theorem 9.4-2）を適用すると、
                 </p>
                 <BlockMath math="\begin{aligned} \int_a^b \frac{d}{dx} \{ f(x)g(x) \} dx &= \int_a^b f'(x)g(x) dx \\ &\quad + \int_a^b f(x)g'(x) dx \end{aligned}" />
-                <BlockMath math="\left[ f(x)g(x) \right]_a^b = \int_a^b f'(x)g(x) dx + \int_a^b f(x)g'(x) dx" />
+                <BlockMath math="\begin{aligned} \left[ f(x)g(x) \right]_a^b &= \int_a^b f'(x)g(x) dx \\ &\quad + \int_a^b f(x)g'(x) dx \end{aligned}" />
                 <p>
                     となる。<br />
                     移項して整理すれば、目的の式が得られる。
                 </p>
-                <BlockMath math="\int_a^b f(x)g'(x) dx = \left[ f(x)g(x) \right]_a^b - \int_a^b f'(x)g(x) dx" />
+                <BlockMath math="\begin{aligned} \int_a^b f(x)g'(x) dx &= \left[ f(x)g(x) \right]_a^b \\ &\quad - \int_a^b f'(x)g(x) dx \end{aligned}" />
                 <p>
                     よって部分積分の公式が証明された。
                 </p>
@@ -103,7 +103,7 @@ export default function IntegrationByParts() {
 
             <ContentBox type="theorem" title="Theorem 11.3-2 (積分型剰余項のテイラーの定理（Taylor's theorem with integral remainder）)">
                 <p><InlineMath math="f" /> が <InlineMath math="a" /> と <InlineMath math="x" /> を含む区間で <InlineMath math="C^n" /> 級（<InlineMath math="n \ge 1" />）ならば、</p>
-                <BlockMath math="f(x) = \sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(x - a)^k + R_n(x), \qquad R_n(x) = \frac{1}{(n - 1)!}\int_a^x(x - t)^{n-1}f^{(n)}(t)\,dt" />
+                <BlockMath math="\begin{aligned} f(x) &= \sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(x - a)^k + R_n(x), \\ R_n(x) &= \frac{1}{(n - 1)!}\int_a^x(x - t)^{n-1}f^{(n)}(t)\,dt \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
@@ -111,7 +111,7 @@ export default function IntegrationByParts() {
                 <p><InlineMath math="n = 1" /> のときは第2基本定理により <InlineMath math="f(x) = f(a) + \int_a^xf'(t)\,dt" /> である。<InlineMath math="k < n" /> のとき、<InlineMath math="f" /> は <InlineMath math="C^{k+1}" /> 級であり、</p>
                 <BlockMath math="R_k(x) = \dfrac{1}{(k - 1)!}\int_a^x(x - t)^{k-1}f^{(k)}(t)\,dt" />
                 <p className="mt-2">に部分積分（<InlineMath math="u = f^{(k)}" />、<InlineMath math="v' = (x - t)^{k-1}" />、<InlineMath math="v = -(x - t)^k/k" />）を適用すると、</p>
-                <BlockMath math="R_k(x) = \frac{1}{(k - 1)!}\left\{\left[-\frac{(x - t)^k}{k}f^{(k)}(t)\right]_a^x + \frac{1}{k}\int_a^x(x - t)^kf^{(k+1)}(t)\,dt\right\} = \frac{f^{(k)}(a)}{k!}(x - a)^k + R_{k+1}(x)" />
+                <BlockMath math="\begin{aligned} R_k(x) &= \frac{1}{(k - 1)!}\biggl\{\left[-\frac{(x - t)^k}{k}f^{(k)}(t)\right]_a^x \\ &\qquad + \frac{1}{k}\int_a^x(x - t)^kf^{(k+1)}(t)\,dt\biggr\} \\ &= \frac{f^{(k)}(a)}{k!}(x - a)^k + R_{k+1}(x) \end{aligned}" />
                 <p className="mt-2">となる。これを <InlineMath math="k = 1, \dots, n - 1" /> について繰り返せばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -124,7 +124,7 @@ export default function IntegrationByParts() {
                 <p className="mt-2"><InlineMath math="0 \le x \le 1" /> のとき <InlineMath math="(1 + t)^{-n} \le 1" /> であるから</p>
                 <BlockMath math="|R_n(x)| \le \int_0^x(x - t)^{n-1}\,dt = \dfrac{x^n}{n} \to 0" />
                 <p className="mt-2"><InlineMath math="-1 < x < 0" /> のとき、<InlineMath math="t \in [x, 0]" /> で <InlineMath math="\dfrac{t - x}{1 + t} \le |x|" /> であるから</p>
-                <BlockMath math="|R_n(x)| \le |x|^{n-1}\int_x^0\frac{dt}{1 + t} = |x|^{n-1}\{-\ln(1 + x)\} \to 0" />
+                <BlockMath math="\begin{aligned} |R_n(x)| &\le |x|^{n-1}\int_x^0\frac{dt}{1 + t} \\ &= |x|^{n-1}\{-\ln(1 + x)\} \to 0 \end{aligned}" />
                 <p className="mt-2">である。したがって、<InlineMath math="-1 < x \le 1" /> で</p>
                 <BlockMath math="\ln(1 + x) = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n" />
             </ContentBox>
@@ -167,7 +167,7 @@ export default function IntegrationByParts() {
             {/* まとめ */}
             <ContentBox type="note" title="§11.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>部分積分の公式</strong>は、積の微分法則の逆の操作であり、微積分の基本定理によって保証される。</li>
+                    <li><strong>部分積分の公式</strong>は、積の微分法則の逆の操作であり、微分積分学の基本定理によって保証される。</li>
                     <li>直接計算が困難な積分であっても、階乗や漸化式など数学の他の分野と結びつけることで解を導ける。</li>
                     <li>ウォリス積分やガンマ関数の計算など、解析学の高度な理論の入り口となる重要な応用を支えている。</li>
                     <li>部分積分から、ウォリス積分の漸化式、積分型剰余項のテイラーの定理、ガンマ関数の関数等式が導かれる (Proposition 11.3-1、Theorem 11.3-2、Proposition 11.3-2)。</li>

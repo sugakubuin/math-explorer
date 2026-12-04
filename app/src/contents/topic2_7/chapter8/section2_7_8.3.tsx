@@ -61,7 +61,7 @@ export default function StructureOfAllSolutions() {
 
             <ContentBox type="example" title={<span>Example 8.3-1 (<InlineMath math="d = 2" /> の解)</span>}>
                 <p><InlineMath math="\varepsilon = 3 + 2\sqrt{2}" /> について</p>
-                <BlockMath math="\varepsilon^2 = 17 + 12\sqrt{2}, \quad \varepsilon^3 = (17 + 12\sqrt{2})(3 + 2\sqrt{2}) = 51 + 34\sqrt{2} + 36\sqrt{2} + 48 = 99 + 70\sqrt{2}" />
+                <BlockMath math="\begin{aligned} \varepsilon^2 &= 17 + 12\sqrt{2}, \\ \varepsilon^3 &= (17 + 12\sqrt{2})(3 + 2\sqrt{2}) \\ &= 51 + 34\sqrt{2} + 36\sqrt{2} + 48 \\ &= 99 + 70\sqrt{2} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="99^2 - 2 \times 70^2 = 9801 - 9800 = 1" /> であり、<InlineMath math="(99, 70)" /> は3番目に小さい正の解である。Theorem 8.3-1 より、<InlineMath math="(3, 2)" /> と <InlineMath math="(17, 12)" /> の間や <InlineMath math="(17, 12)" /> と <InlineMath math="(99, 70)" /> の間に正の解はない。</p>
 
             </ContentBox>

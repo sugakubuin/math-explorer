@@ -12,7 +12,7 @@ export default function Section2_3_3_1() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">点列の収束と発散の定義（<InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">数列の収束と発散の定義（<InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法）</h2>
 
             <p>
                 高校数学の「限りなく近づく」という直感的な言葉を、「任意の小さな誤差範囲内に入る」という論理式（<InlineMath math="\forall" /> と <InlineMath math="\exists" /> の組み合わせ）に翻訳します。これが解析学の標準言語であるイプシロン・エヌ（<InlineMath math="\varepsilon" />-<InlineMath math="N" />）論法です。

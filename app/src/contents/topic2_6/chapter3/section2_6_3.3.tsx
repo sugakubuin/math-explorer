@@ -105,9 +105,9 @@ export default function VariationOfParameters() {
                 <BlockMath math="\begin{pmatrix} \phi_1 & \phi_2 \\ \phi_1' & \phi_2' \end{pmatrix}\begin{pmatrix} v_1' \\ v_2' \end{pmatrix} = \begin{pmatrix} 0 \\ r \end{pmatrix}" />
                 <p className="mt-2">の係数行列の行列式は <InlineMath math="W \neq 0" /> なので、クラメルの公式により <InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> を得る。</p>
                 <p className="mt-2">次に、このように定めた <InlineMath math="y_p" /> が実際に解であることを確かめる。<InlineMath math="v_1'\phi_1 + v_2'\phi_2 = (-\phi_2\phi_1 + \phi_1\phi_2)r/W = 0" /> であるから</p>
-                <BlockMath math="y_p' = v_1\phi_1' + v_2\phi_2', \quad y_p'' = v_1\phi_1'' + v_2\phi_2'' + v_1'\phi_1' + v_2'\phi_2'" />
+                <BlockMath math="\begin{aligned} y_p' &= v_1\phi_1' + v_2\phi_2', \\ y_p'' &= v_1\phi_1'' + v_2\phi_2'' + v_1'\phi_1' + v_2'\phi_2' \end{aligned}" />
                 <p className="mt-2">である。ここで <InlineMath math="v_1'\phi_1' + v_2'\phi_2' = (\phi_1\phi_2' - \phi_2\phi_1')r/W = r" /> である。したがって</p>
-                <BlockMath math="y_p'' + py_p' + qy_p = v_1(\phi_1'' + p\phi_1' + q\phi_1) + v_2(\phi_2'' + p\phi_2' + q\phi_2) + r = r" />
+                <BlockMath math="\begin{aligned} y_p'' + py_p' + qy_p &= v_1(\phi_1'' + p\phi_1' + q\phi_1) \\ &\quad + v_2(\phi_2'' + p\phi_2' + q\phi_2) + r = r \end{aligned}" />
                 <p className="mt-2">となる。積分による表示は、<InlineMath math="v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> と選んで <InlineMath math="v_1\phi_1 + v_2\phi_2" /> を一つの積分にまとめたものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -120,9 +120,9 @@ export default function VariationOfParameters() {
 
             <ContentBox type="example" title={<span>Example 3.3-3 (<InlineMath math="y'' + y = \tan x" />)</span>}>
                 <p>区間 <InlineMath math="(-\pi/2, \pi/2)" /> で <InlineMath math="y'' + y = \tan x" /> を考える。<InlineMath math="\phi_1 = \cos x" />、<InlineMath math="\phi_2 = \sin x" />、<InlineMath math="W = 1" /> である（Example 3.2-1）。</p>
-                <BlockMath math="v_1' = -\sin x\tan x = -\frac{\sin^2 x}{\cos x} = \cos x - \sec x, \quad v_2' = \cos x\tan x = \sin x" />
+                <BlockMath math="\begin{aligned} v_1' &= -\sin x\tan x = -\frac{\sin^2 x}{\cos x} = \cos x - \sec x, \\ v_2' &= \cos x\tan x = \sin x \end{aligned}" />
                 <p className="mt-2">より、<InlineMath math="v_1 = \sin x - \ln(\sec x + \tan x)" />、<InlineMath math="v_2 = -\cos x" /> ととれる（この区間で <InlineMath math="\sec x + \tan x > 0" />）。よって</p>
-                <BlockMath math="y_p = \cos x\bigl(\sin x - \ln(\sec x + \tan x)\bigr) - \sin x\cos x = -\cos x\,\ln(\sec x + \tan x)" />
+                <BlockMath math="\begin{aligned} y_p &= \cos x\bigl(\sin x - \ln(\sec x + \tan x)\bigr) - \sin x\cos x \\ &= -\cos x\,\ln(\sec x + \tan x) \end{aligned}" />
                 <p className="mt-2">が特殊解であり、一般解は <InlineMath math="y = c_1\cos x + c_2\sin x - \cos x\,\ln(\sec x + \tan x)" /> である。</p>
 
             </ContentBox>
@@ -133,7 +133,7 @@ export default function VariationOfParameters() {
 
             <ContentBox type="example" title="Example 3.3-4 (変数係数の方程式)">
                 <p><InlineMath math="x^2y'' + xy' - y = x" />（<InlineMath math="x > 0" />）を考える。<InlineMath math="x^2" /> で割ると <InlineMath math="y'' + \frac{1}{x}y' - \frac{1}{x^2}y = \frac{1}{x}" /> であり、<InlineMath math="r = 1/x" /> である。基本解系 <InlineMath math="\phi_1 = x" />、<InlineMath math="\phi_2 = 1/x" />、<InlineMath math="W = -2/x" />（Example 3.2-3）を使うと</p>
-                <BlockMath math="v_1' = -\frac{(1/x)(1/x)}{-2/x} = \frac{1}{2x}, \quad v_2' = \frac{x \cdot (1/x)}{-2/x} = -\frac{x}{2}" />
+                <BlockMath math="\begin{aligned} v_1' &= -\frac{(1/x)(1/x)}{-2/x} = \frac{1}{2x}, \\ v_2' &= \frac{x \cdot (1/x)}{-2/x} = -\frac{x}{2} \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="v_1 = \frac{1}{2}\ln x" />、<InlineMath math="v_2 = -\frac{x^2}{4}" /> である。よって <InlineMath math="y_p = \frac{x\ln x}{2} - \frac{x}{4}" /> であるが、<InlineMath math="-x/4" /> は斉次方程式の解なので、特殊解として <InlineMath math="y_p = \frac{x\ln x}{2}" /> をとれる。</p>
                 <p className="mt-2">検算する。<InlineMath math="y_p' = \frac{\ln x + 1}{2}" />、<InlineMath math="y_p'' = \frac{1}{2x}" /> より</p>
                 <BlockMath math="x^2y_p'' + xy_p' - y_p = \frac{x}{2} + \frac{x\ln x + x}{2} - \frac{x\ln x}{2} = x" />

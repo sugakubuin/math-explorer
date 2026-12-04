@@ -8,19 +8,19 @@ export default function VectorCauchySchwarz() {
             {/* Intro */}
             <p>
                 §1.3 で導入した内積とノルムの間には、非常に重要な不等式が成り立ちます。
-                これを<strong>コーシー・シュワルツの不等式</strong>といいます。
+                これを<strong>コーシー＝シュワルツの不等式</strong>といいます。
                 この不等式は、ベクトル解析だけでなく、解析学や確率論など数学の広範な分野で基礎となる定理です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
-                 コーシー・シュワルツの不等式
+                 コーシー＝シュワルツの不等式
             ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー・シュワルツの不等式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー＝シュワルツの不等式</h2>
 
             {/* Theorem 1.4-1 */}
-            <ContentBox type="theorem" title="Theorem 1.4-1 （コーシー・シュワルツの不等式）">
+            <ContentBox type="theorem" title="Theorem 1.4-1 （コーシー＝シュワルツの不等式）">
                 <p>
                     任意の <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、次の不等式が成り立つ。
                 </p>
@@ -75,7 +75,7 @@ export default function VectorCauchySchwarz() {
                 <p>
                     前節で見た <InlineMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\| \|\mathbf{b}\| \cos\theta" /> を思い出せば、
                     この不等式は <InlineMath math="|\cos\theta| \leq 1" /> という事実に対応しています。
-                    コーシー・シュワルツの不等式は、<InlineMath math="\mathbb{R}^n" /> において「なす角」を定義するための論理的な支柱でもあります。
+                    コーシー＝シュワルツの不等式は、<InlineMath math="\mathbb{R}^n" /> において「なす角」を定義するための論理的な支柱でもあります。
                 </p>
             </ContentBox>
 
@@ -110,7 +110,7 @@ export default function VectorCauchySchwarz() {
                     &= \|\mathbf{a}\|^2 + 2(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2
                     \end{aligned}
                 " />
-                <p>ここでコーシー・シュワルツの不等式 <InlineMath math="\mathbf{a} \cdot \mathbf{b} \leq |\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\|\|\mathbf{b}\|" /> を用いると、</p>
+                <p>ここでコーシー＝シュワルツの不等式 <InlineMath math="\mathbf{a} \cdot \mathbf{b} \leq |\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\|\|\mathbf{b}\|" /> を用いると、</p>
                 <BlockMath math="
                     \begin{aligned}
                     \|\mathbf{a}\|^2 + 2(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2
@@ -231,7 +231,7 @@ export default function VectorCauchySchwarz() {
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>
-                        <strong>コーシー・シュワルツの不等式</strong>: <InlineMath math="|\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\| \|\mathbf{b}\|" /><br />
+                        <strong>コーシー＝シュワルツの不等式</strong>: <InlineMath math="|\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\| \|\mathbf{b}\|" /><br />
                         <span className="text-sm text-slate-600 dark:text-slate-400 ml-6">内積の絶対値は、各ノルムの積以下である。</span>
                     </li>
                     <li>

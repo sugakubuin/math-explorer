@@ -51,7 +51,7 @@ export default function Exercises2_4_Chapter2() {
                     <p><InlineMath math="f, g: \mathbb{R} \to \mathbb{R}" /> を <InlineMath math="f(x) = x + 1" />、<InlineMath math="g(x) = x^2" /> とする。<InlineMath math="g \circ f" /> と <InlineMath math="f \circ g" /> を求め、両者が写像として等しくないことを示せ。</p>
                     <ExerciseSolution>
                         <p>Definition 2.3-1 より</p>
-                        <BlockMath math="(g \circ f)(x) = (x + 1)^2, \qquad (f \circ g)(x) = x^2 + 1" />
+                        <BlockMath math="\begin{aligned} (g \circ f)(x) &= (x + 1)^2, \\ (f \circ g)(x) &= x^2 + 1 \end{aligned}" />
                         <p className="mt-2">である。定義域と終域はともに <InlineMath math="\mathbb{R}" /> だが、<InlineMath math="x = 1" /> で値が <InlineMath math="4" /> と <InlineMath math="2" /> になり異なるので、Definition 2.1-4 より等しくない。合成は一般に可換でない（Example 2.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

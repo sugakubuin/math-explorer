@@ -120,7 +120,7 @@ export default function LipschitzContinuity() {
                 <div className="mt-4 font-semibold">証明の概略:</div>
                 <p className="mt-2">
                     <strong>一様連続であること</strong>：<br />
-                    関数 <InlineMath math="f(x) = \sqrt{x}" /> は閉区間 <InlineMath math="[0, 1]" /> で連続であるから、ハイネ・カントールの定理（Theorem 5.2-1）により、自動的にこの区間上で一様連続となる。
+                    関数 <InlineMath math="f(x) = \sqrt{x}" /> は閉区間 <InlineMath math="[0, 1]" /> で連続であるから、ハイネ＝カントールの定理（Theorem 5.2-1）により、自動的にこの区間上で一様連続となる。
                 </p>
                 <p className="mt-4">
                     <strong>リプシッツ連続ではないこと</strong>：<br />

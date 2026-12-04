@@ -22,7 +22,7 @@ export default function PowerSeries() {
                 <p>
                     定数の数列 <InlineMath math="c_0, c_1, c_2, \dots" /> （係数）と定数 <InlineMath math="a" /> （中心）に対し、変数 <InlineMath math="x" /> の関数として
                 </p>
-                <BlockMath math="\sum_{n=0}^\infty c_n (x - a)^n = c_0 + c_1(x - a) + c_2(x - a)^2 + \dots" />
+                <BlockMath math="\begin{aligned} \sum_{n=0}^\infty c_n (x - a)^n &= c_0 + c_1(x - a) \\ &\quad + c_2(x - a)^2 + \dots \end{aligned}" />
                 <p>
                     の形で表される無限級数を、<InlineMath math="x = a" /> を中心とする<strong>べき級数 (Power Series)</strong> という。
                 </p>
@@ -70,7 +70,7 @@ export default function PowerSeries() {
                     絶対値をとった正項級数 <InlineMath math="\displaystyle \sum |c_n| |x-a|^n" /> に対して、比判定法（Theorem 4.2-2）を適用します。
                     <InlineMath math="n" /> 項と <InlineMath math="n+1" /> 項の比の極限を計算すると：
                 </p>
-                <BlockMath math="\lim_{n \to \infty} \frac{|c_{n+1}| |x-a|^{n+1}}{|c_n| |x-a|^n} = \lim_{n \to \infty} \left| \frac{c_{n+1}}{c_n} \right| |x-a| = L \cdot |x-a|" />
+                <BlockMath math="\begin{aligned} \lim_{n \to \infty} \frac{|c_{n+1}| |x-a|^{n+1}}{|c_n| |x-a|^n} &= \lim_{n \to \infty} \left| \frac{c_{n+1}}{c_n} \right| |x-a| \\ &= L \cdot |x-a| \end{aligned}" />
                 <p>
                     比判定法によれば、この極限が <InlineMath math="1" /> より小さければ絶対収束します。すなわち、
                 </p>

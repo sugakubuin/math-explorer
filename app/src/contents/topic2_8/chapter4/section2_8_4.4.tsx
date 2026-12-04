@@ -29,7 +29,7 @@ export default function SolvableGroups() {
             <ContentBox type="example" title="Example 4.4-1 (交換子の計算)">
                 <p>(1) <InlineMath math="[a, b] = e" /> は <InlineMath math="ab = ba" /> と同値である。とくに <InlineMath math="G" /> がアーベル群なら、すべての交換子が <InlineMath math="e" /> なので <InlineMath math="[G, G] = \{e\}" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="S_3" /> で <InlineMath math="[(1\,2), (1\,3)]" /> を計算する。互換は自分自身が逆元なので、Example 1.2-8 (2) と Example 1.3-3 を使って</p>
-                <BlockMath math="[(1\,2), (1\,3)] = (1\,2)(1\,3)(1\,2)(1\,3) = \bigl((1\,2)(1\,3)\bigr)^2 = (1\,3\,2)^2 = (1\,2\,3)" />
+                <BlockMath math="\begin{aligned} [(1\,2), (1\,3)] &= (1\,2)(1\,3)(1\,2)(1\,3) \\ &= \bigl((1\,2)(1\,3)\bigr)^2 = (1\,3\,2)^2 \\ &= (1\,2\,3) \end{aligned}" />
                 <p className="mt-2">である。</p>
 
             </ContentBox>
@@ -45,7 +45,7 @@ export default function SolvableGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="g, a, b \in G" /> について、<InlineMath math="(gag^{-1})^{-1} = ga^{-1}g^{-1}" /> などを使うと</p>
-                <BlockMath math="g[a, b]g^{-1} = (gag^{-1})(gbg^{-1})(ga^{-1}g^{-1})(gb^{-1}g^{-1}) = [gag^{-1}, gbg^{-1}]" />
+                <BlockMath math="\begin{aligned} g[a, b]g^{-1} &= (gag^{-1})(gbg^{-1})(ga^{-1}g^{-1})(gb^{-1}g^{-1}) \\ &= [gag^{-1}, gbg^{-1}] \end{aligned}" />
                 <p className="mt-2">である。よって交換子全体の集合 <InlineMath math="C" /> は共役で閉じている。Proposition 4.3-1 の証明と同じ議論により、共役で閉じた集合が生成する部分群は正規部分群なので、<InlineMath math="[G, G] = \langle C \rangle \trianglelefteq G" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -63,7 +63,7 @@ export default function SolvableGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="a, b \in G" /> について、Corollary 3.1-1 より</p>
-                <BlockMath math="(aN)(bN) = (bN)(aN) \iff abN = baN \iff (ba)^{-1}ab = a^{-1}b^{-1}ab \in N" />
+                <BlockMath math="\begin{aligned} (aN)(bN) = (bN)(aN) &\iff abN = baN \\ &\iff (ba)^{-1}ab = a^{-1}b^{-1}ab \in N \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="a^{-1}b^{-1}ab = [a^{-1}, b^{-1}]" /> であり、<InlineMath math="a, b" /> が <InlineMath math="G" /> 全体を動くと <InlineMath math="a^{-1}, b^{-1}" /> も <InlineMath math="G" /> 全体を動く。よって <InlineMath math="G/N" /> がアーベル群であることは、すべての交換子が <InlineMath math="N" /> に属することと同値である。<InlineMath math="N" /> は部分群なので、これは <InlineMath math="[G, G] \subset N" /> と同値である（Definition 2.4-1 の最小性）。最後の主張は、Proposition 4.4-1 より <InlineMath math="N = [G, G]" /> にこの結果を適用すればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

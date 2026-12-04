@@ -6,104 +6,146 @@ export default function Section2_2_12_2() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                前節で二重積分の「定義（極限）」を与えましたが、実際の極限計算で積分値を求めることは困難です。
-                二重積分を具体的な計算可能な形に落とし込むための極めて重要な定理が<strong>フビニの定理</strong>（Fubini's Theorem）であり、これによって二重積分を「1変数の積分を2回繰り返す計算（<strong>累次積分</strong>）」に置き換えることができます。
+                スカラー場の線積分が「針金の質量」という静的なモデルに基づいていたのに対し、物理学、特に力学や電磁気学で圧倒的に重要な役割を果たすのが<strong>ベクトル場の線積分</strong>です。
+                これは直感的には「力場の中を移動する粒子に対して、その力がする<strong>仕事（Work）</strong>」を計算する操作に相当します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">累次積分とフビニの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル場の線積分の定義</h2>
 
-            <ContentBox type="theorem" title="Theorem 12.2-1 (フビニの定理)">
+            <p>
+                物体に一定の力 <InlineMath math="\mathbf{F}" /> を加えながら直線的な変位ベクトル <InlineMath math="\mathbf{d}" /> だけ移動させたとき、力がした仕事は「力ベクトルと変位ベクトルの内積」 <InlineMath math="W = \mathbf{F} \cdot \mathbf{d}" /> で定義されます（進行方向に垂直な力は仕事をしません）。
+            </p>
+            <p>
+                力が場所によって変化し（ベクトル場 <InlineMath math="\mathbf{F}(\mathbf{x})" />）、移動経路も曲線 <InlineMath math="C" /> である場合、曲線を微小な変位ベクトル <InlineMath math="d\mathbf{r}" /> の連続と考え、各微小変位での仕事 <InlineMath math="\mathbf{F} \cdot d\mathbf{r}" /> を足し合わせることで線積分を定義します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 12.2-1 (ベクトル場の線積分)">
                 <p>
-                    関数 <InlineMath math="f(x, y)" /> が長方形領域 <InlineMath math="D = [a, b] \times [c, d]" /> 上で連続であるとする。
+                    <InlineMath math="C" /> を空間内の滑らかで<b>向き付けられた</b>曲線とし、<InlineMath math="\mathbf{F}" /> を <InlineMath math="C" /> 上で定義された連続なベクトル場とする。
                 </p>
                 <p className="mt-2">
-                    このとき、二重積分の値は、どちらの変数から先に積分しても等しくなる。すなわち、
+                    曲線 <InlineMath math="C" /> をパラメータ <InlineMath math="t" /> （<InlineMath math="a \le t \le b" />）を用いて <InlineMath math="\mathbf{r}(t)" /> として表す（ここで <InlineMath math="\mathbf{r}(a)" /> を始点、<InlineMath math="\mathbf{r}(b)" /> を終点とする向きを仮定する）。
+                    このとき、ベクトル場 <InlineMath math="\mathbf{F}" /> の曲線 <InlineMath math="C" /> に沿った<b>線積分</b>を次のように定義・計算する：
                 </p>
-                <BlockMath math="\begin{aligned} \iint_D f(x, y) \, dA &= \int_a^b \left( \int_c^d f(x, y) \, dy \right) dx \\ &= \int_c^d \left( \int_a^b f(x, y) \, dx \right) dy \end{aligned}" />
+                <BlockMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) \, dt" />
                 <p className="mt-2">
-                    この右辺や中央の式のように、一つの変数に着目して積分し、その結果（残った変数の関数）をさらにもう一つの変数で積分する操作を<strong>累次積分</strong>（Iterated integral）と呼ぶ。
+                    成分で表して、<InlineMath math="\mathbf{F} = (P, Q, R)" />、<InlineMath math="d\mathbf{r} = (dx, dy, dz)" /> とすると、次の微分形式の記法も頻繁に用いられる：
                 </p>
+                <BlockMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = \int_C P\, dx + Q\, dy + R\, dz" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
-                <p>以下の議論で用いるのは、<InlineMath math="f" /> が <InlineMath math="D" /> 上で可積分であることと、各 <InlineMath math="x" /> に対して <InlineMath math="y \mapsto f(x,y)" /> が <InlineMath math="[c,d]" /> 上で可積分であることだけである。連続関数ではこれらは Theorem 12.1-1 から従う。</p>
-                <p className="mt-2"><InlineMath math="F(x) = \displaystyle\int_c^d f(x,y)\,dy" /> とおく。<InlineMath math="[a,b]" /> を <InlineMath math="a = x_0 < \cdots < x_m = b" />、<InlineMath math="[c,d]" /> を <InlineMath math="c = y_0 < \cdots < y_n = d" /> と分割し、小長方形 <InlineMath math="D_{ij} = [x_{i-1}, x_i] \times [y_{j-1}, y_j]" /> 上での <InlineMath math="f" /> の下限を <InlineMath math="m_{ij}" />、上限を <InlineMath math="M_{ij}" /> とする。<InlineMath math="x \in [x_{i-1}, x_i]" /> に対して、<InlineMath math="m_{ij} \le f(x, y) \le M_{ij}" />（<InlineMath math="y \in [y_{j-1}, y_j]" />）であるから、<InlineMath math="y" /> で積分して</p>
-                <BlockMath math="\sum_{j=1}^n m_{ij}\Delta y_j \le F(x) \le \sum_{j=1}^n M_{ij}\Delta y_j" />
-                <p className="mt-2">を得る。したがって、<InlineMath math="F" /> の <InlineMath math="[x_{i-1}, x_i]" /> での下限は <InlineMath math="\sum_j m_{ij}\Delta y_j" /> 以上、上限は <InlineMath math="\sum_j M_{ij}\Delta y_j" /> 以下である。<InlineMath math="\Delta x_i" /> をかけて足し合わせると、<InlineMath math="F" /> の下ダルブー和は <InlineMath math="L(\Delta) = \sum m_{ij}\Delta A_{ij}" /> 以上、上ダルブー和は <InlineMath math="U(\Delta) = \sum M_{ij}\Delta A_{ij}" /> 以下である。</p>
-                <p className="mt-2"><InlineMath math="f" /> は可積分であるから、分割を細かくすると <InlineMath math="U(\Delta) - L(\Delta) \to 0" /> であり、<InlineMath math="L(\Delta) \le \displaystyle\iint_D f\,dA \le U(\Delta)" /> である。これより <InlineMath math="F" /> は <InlineMath math="[a,b]" /> 上で可積分で、<InlineMath math="\displaystyle\int_a^b F(x)\,dx = \iint_D f\,dA" /> が成り立つ。<InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えれば、もう一方の累次積分も同じ値になる。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+            <ContentBox type="example" title="Example 12.2-1 (円周に沿った仕事)">
+                <p><InlineMath math="\boldsymbol{F} = (-y, x)" /> の円周 <InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t)" />（<InlineMath math="0 \le t \le 2\pi" />、反時計回り）に沿った線積分は、<InlineMath math="\boldsymbol{F}(\boldsymbol{r}(t)) = (-\sin t, \cos t)" />、<InlineMath math="\boldsymbol{r}'(t) = (-\sin t, \cos t)" /> より</p>
+                <BlockMath math="\int_C\boldsymbol{F} \cdot d\boldsymbol{r} = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi" />
+                <p className="mt-2">である。逆向き（時計回り）に回ると、符号が反転して <InlineMath math="-2\pi" /> になる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.2-2 (経路による積分の比較)">
+                <p><InlineMath math="\boldsymbol{F} = (y, x)" /> の、<InlineMath math="(0,0)" /> から <InlineMath math="(1,1)" /> への2つの経路に沿った線積分を求める。直線 <InlineMath math="\boldsymbol{r}(t) = (t, t)" /> では <InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = (t, t) \cdot (1, 1) = 2t" /> であり、積分は <InlineMath math="\displaystyle\int_0^1 2t\,dt = 1" /> である。放物線 <InlineMath math="\boldsymbol{r}(t) = (t, t^2)" /> では <InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = (t^2, t) \cdot (1, 2t) = 3t^2" /> であり、積分は <InlineMath math="\displaystyle\int_0^1 3t^2\,dt = 1" /> である。2つの値は一致している。</p>
             </ContentBox>
 
             <p>
-                定理を具体的な関数に適用し、2つの順序で累次積分を計算してみます。
+                ここで、スカラー場の線積分との違いを整理しておきます。
             </p>
 
-            <ContentBox type="example" title="Example 12.2-1 (2つの順序での累次積分)">
-                <p><InlineMath math="\displaystyle\iint_{[0,1]\times[0,2]}(x + y^2)\,dA" /> を両方の順序で計算する。<InlineMath math="y" /> を先に積分すると <InlineMath math="\displaystyle\int_0^1\int_0^2(x + y^2)\,dy\,dx = \int_0^1\left(2x + \frac{8}{3}\right)dx = 1 + \frac{8}{3} = \frac{11}{3}" /> である。<InlineMath math="x" /> を先に積分すると <InlineMath math="\displaystyle\int_0^2\int_0^1(x + y^2)\,dx\,dy = \int_0^2\left(\frac{1}{2} + y^2\right)dy = 1 + \frac{8}{3} = \frac{11}{3}" /> であり、一致する。</p>
+            <ContentBox type="remark" title="スカラー場の線積分との関係と向きへの依存性">
+                <p>
+                    前節のスカラー場の線積分と異なり、今回の被積分関数は「内積」です。<InlineMath math="\mathbf{T}(t) = \mathbf{r}'(t) / \|\mathbf{r}'(t)\|" /> を単位接ベクトルとすれば、<InlineMath math="d\mathbf{r} = \mathbf{r}'(t) \, dt = \mathbf{T} \|\mathbf{r}'(t)\| \, dt = \mathbf{T} \, ds" /> と書けるため、
+                </p>
+                <BlockMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = \int_C (\mathbf{F} \cdot \mathbf{T}) \, ds" />
+                <p className="mt-2">
+                    となり、これは「ベクトル場 <InlineMath math="\mathbf{F}" /> の曲線に対する<strong>接成分</strong>（スカラー）の線積分」とみなせます。
+                </p>
+                <p className="mt-2">
+                    <strong>重要：</strong> 曲線の進む向きを逆（<InlineMath math="-C" />）にすると、変位ベクトル <InlineMath math="d\mathbf{r}" /> の向き（接ベクトル <InlineMath math="\mathbf{T}" /> の向き）が逆転するため、<strong>線積分の値は符号が反転します</strong>。
+                    <InlineMath math="\int_{-C} \mathbf{F} \cdot d\mathbf{r} = - \int_C \mathbf{F} \cdot d\mathbf{r}" />。
+                </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 12.2-2 (積分順序で計算の難しさが変わる例)">
-                <p><InlineMath math="\displaystyle\int_0^1\!\!\int_0^1 ye^{xy}\,dx\,dy" /> は、<InlineMath math="x" /> を先に積分すると <InlineMath math="\displaystyle\int_0^1ye^{xy}\,dx = e^y - 1" /> であり、<InlineMath math="\displaystyle\int_0^1(e^y - 1)\,dy = e - 2" /> と簡単に計算できる。<InlineMath math="y" /> を先に積分する順序では、<InlineMath math="\displaystyle\int_0^1ye^{xy}\,dy = \dfrac{e^x}{x} - \dfrac{e^x - 1}{x^2}" /> と部分積分が必要になり、計算が煩雑になる。</p>
-            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">一般領域における積分順序の交換</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">保存力場とポテンシャル</h2>
 
             <p>
-                上記のフビニの定理は長方形領域（積分範囲の上下限がすべて定数）のものでした。
-                実際の応用では、境界が曲線で囲まれた一般領域 <InlineMath math="D" /> において積分範囲を設定し、必要に応じて積分順序を交換する技術が求められます。
+                一般に、空間の2点 A から B へ移動する際、経路 <InlineMath math="C_1" /> を通るか <InlineMath math="C_2" /> を通るかによって、線積分の値（なされた仕事）は異なります。
+                しかし、ある特別なベクトル界においては、「<strong>どの経路を通っても仕事が同じになる（始点と終点だけで決まる）</strong>」という驚くべき性質が成り立ちます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 12.2-1 (積分順序の交換が可能な条件と範囲の書き換え)">
-                <p><InlineMath math="g_1, g_2" /> を <InlineMath math="[a,b]" /> 上の連続関数で <InlineMath math="g_1 \le g_2" /> とし、<InlineMath math="D = \{(x,y) : a \le x \le b,\ g_1(x) \le y \le g_2(x)\}" />（縦線領域）とする。<InlineMath math="f" /> が <InlineMath math="D" /> 上で連続ならば</p>
-                <BlockMath math="\iint_D f(x,y)\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\right)dx" />
-                <p className="mt-2">が成り立つ。同様に、<InlineMath math="h_1 \le h_2" /> を <InlineMath math="[c,d]" /> 上の連続関数とし、<InlineMath math="D = \{(x,y) : c \le y \le d,\ h_1(y) \le x \le h_2(y)\}" />（横線領域）ならば</p>
-                <BlockMath math="\iint_D f(x,y)\,dA = \int_c^d\left(\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\right)dy" />
-                <p className="mt-2">が成り立つ。</p>
+            <ContentBox type="definition" title="Definition 12.2-2 (保存力場・ポテンシャル関数)">
+                <p>
+                    ベクトル場 <InlineMath math="\mathbf{F}" /> が、あるスカラー関数 <InlineMath math="f" /> の勾配（gradient）として表されるとき、すなわち
+                </p>
+                <BlockMath math="\mathbf{F} = \nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z} \right)" />
+                <p className="mt-2">
+                    となるとき、<InlineMath math="\mathbf{F}" /> を<b>保存力場</b>（Conservative vector field）と呼び、<InlineMath math="f" /> を <InlineMath math="\mathbf{F}" /> の<b>ポテンシャル関数</b>（Potential function、位置エネルギー）と呼ぶ。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 12.2-3 (保存力場の例と反例)">
+                <p><InlineMath math="\boldsymbol{F} = (2xy, x^2)" /> は <InlineMath math="f = x^2y" /> のポテンシャルをもち、保存力場である。一方、<InlineMath math="\boldsymbol{F} = (-y, x)" /> は保存力場でない。実際、<InlineMath math="f_x = -y" /> とすると <InlineMath math="f = -xy + g(y)" /> であり、<InlineMath math="f_y = -x + g'(y)" /> が <InlineMath math="x" /> に一致するには <InlineMath math="g'(y) = 2x" /> が必要となるが、これは <InlineMath math="y" /> だけの関数 <InlineMath math="g'" /> としては不可能である。このことは、Example 12.2-1 で円周に沿った線積分が <InlineMath math="0" /> でなかったこととも整合している。</p>
+            </ContentBox>
+
+            <p>
+                保存力場の線積分には、経路によらないという著しい性質があります。これを定理として述べます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 12.2-1 (線積分の基本定理 / 経路独立性)">
+                <p>
+                    開領域 <InlineMath math="D" /> 上で定義された連続なベクトル場 <InlineMath math="\mathbf{F}" /> について、以下の3つの条件は互いに同値である：
+                </p>
+                <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li><strong>(A) ポテンシャルの存在：</strong> <InlineMath math="\mathbf{F}" /> は保存力場である（<InlineMath math="\mathbf{F} = \nabla f" /> となる <InlineMath math="f" /> が存在する）。</li>
+                    <li><strong>(B) 経路独立性：</strong> <InlineMath math="D" /> 内の任意の2点 <InlineMath math="A, B" /> を結ぶ任意の区分的に滑らかな曲線 <InlineMath math="C" /> について、積分 <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r}" /> の値は経路 <InlineMath math="C" /> の選び方に依存せず、始点 <InlineMath math="A" /> と終点 <InlineMath math="B" /> のみに依存する。</li>
+                    <li><strong>(C) 閉曲線上の積分がゼロ：</strong> <InlineMath math="D" /> 内の任意の閉曲線（始点と終点が一致する曲線）<InlineMath math="K" /> に沿う積分が <InlineMath math="0" /> になる（<InlineMath math="\oint_K \mathbf{F} \cdot d\mathbf{r} = 0" />）。</li>
+                </ul>
+                <p className="mt-2">
+                    特に、(A)が成り立つとき、積分値はポテンシャル関数の差のみで計算できる：
+                </p>
+                <BlockMath math="\int_C \nabla f \cdot d\mathbf{r} = f(\mathbf{B}) - f(\mathbf{A})" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="D" /> を含む長方形 <InlineMath math="R = [a,b] \times [c,d']" /> を取り、<InlineMath math="D" /> の外で <InlineMath math="0" /> とした拡張を <InlineMath math="\tilde{f}" /> とする。<InlineMath math="\tilde{f}" /> は有界で、不連続点は <InlineMath math="g_1, g_2" /> のグラフ上（面積 <InlineMath math="0" />）にしかないので、ルベーグの判定条件（Remark 可積分性の判定条件）により <InlineMath math="R" /> 上で可積分であり、Definition 12.1-2 より <InlineMath math="\displaystyle\iint_D f\,dA = \iint_R\tilde{f}\,dA" /> である。</p>
-                <p className="mt-2">各 <InlineMath math="x" /> に対して、<InlineMath math="y \mapsto \tilde{f}(x,y)" /> は区間 <InlineMath math="[g_1(x), g_2(x)]" /> では <InlineMath math="f" /> に等しく、その外では <InlineMath math="0" /> である有界な区分連続関数であり、可積分で、<InlineMath math="\displaystyle\int_c^{d'}\tilde{f}(x,y)\,dy = \int_{g_1(x)}^{g_2(x)}f(x,y)\,dy" /> となる。Theorem 12.2-1 の証明で用いたのは、<InlineMath math="f" /> の可積分性と各切断の可積分性だけであるから、<InlineMath math="\tilde{f}" /> に同じ議論が適用できて、<InlineMath math="\displaystyle\iint_R\tilde{f}\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)}f\,dy\right)dx" /> を得る。横線領域も同様である。</p>
+                <p><InlineMath math="\boldsymbol{F} = \nabla f" /> とする。(A) <InlineMath math="\Rightarrow" /> 値の公式、(A) <InlineMath math="\Rightarrow" /> (B)・(C)、(B) <InlineMath math="\Leftrightarrow" /> (C)、(B) <InlineMath math="\Rightarrow" /> (A) の順に示す。</p>
+                <p className="mt-2">(A) <InlineMath math="\Rightarrow" /> 値の公式。滑らかな曲線 <InlineMath math="C" />：<InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \le t \le b" />）に対して、連鎖律（Theorem 5.1-1）より <InlineMath math="\dfrac{d}{dt}f(\boldsymbol{r}(t)) = \nabla f(\boldsymbol{r}(t)) \cdot \boldsymbol{r}'(t)" /> であるから、微分積分学の基本定理により</p>
+                <BlockMath math="\begin{aligned} \int_C \nabla f \cdot d\boldsymbol{r} &= \int_a^b \frac{d}{dt}f(\boldsymbol{r}(t))\,dt \\ &= f(\boldsymbol{r}(b)) - f(\boldsymbol{r}(a)) \\ &= f(\mathrm{B}) - f(\mathrm{A}) \end{aligned}" />
+                <p className="mt-2">を得る。区分的に滑らかな曲線では、滑らかな部分ごとに適用して足し合わせればよい（途中の値が打ち消し合う）。</p>
+                <p className="mt-2">(A) <InlineMath math="\Rightarrow" /> (B)、(C)。上の公式より、積分値は端点 <InlineMath math="\mathrm{A}, \mathrm{B}" /> の値だけで決まるので (B) が成り立つ。閉曲線では <InlineMath math="\mathrm{A} = \mathrm{B}" /> であるから積分値は <InlineMath math="0" /> となり、(C) が成り立つ。</p>
+                <p className="mt-2">(B) <InlineMath math="\Rightarrow" /> (C)。閉曲線 <InlineMath math="K" /> 上に2点 <InlineMath math="\mathrm{A}, \mathrm{B}" /> を取り、<InlineMath math="K" /> を <InlineMath math="\mathrm{A}" /> から <InlineMath math="\mathrm{B}" /> への曲線 <InlineMath math="C_1" /> と、<InlineMath math="\mathrm{B}" /> から <InlineMath math="\mathrm{A}" /> への曲線 <InlineMath math="C_2" /> に分ける。<InlineMath math="-C_2" /> も <InlineMath math="\mathrm{A}" /> から <InlineMath math="\mathrm{B}" /> への曲線であるから、(B) より <InlineMath math="\displaystyle\int_{C_1}\boldsymbol{F} \cdot d\boldsymbol{r} = \int_{-C_2}\boldsymbol{F} \cdot d\boldsymbol{r} = -\int_{C_2}\boldsymbol{F} \cdot d\boldsymbol{r}" /> であり、<InlineMath math="\displaystyle\oint_K\boldsymbol{F} \cdot d\boldsymbol{r} = \int_{C_1} + \int_{C_2} = 0" /> を得る。</p>
+                <p className="mt-2">(C) <InlineMath math="\Rightarrow" /> (B)。<InlineMath math="\mathrm{A}" /> から <InlineMath math="\mathrm{B}" /> への2つの曲線 <InlineMath math="C_1, C_2" /> に対して、<InlineMath math="C_1" /> に続けて <InlineMath math="-C_2" /> をたどる閉曲線を考える。(C) より <InlineMath math="\displaystyle 0 = \int_{C_1}\boldsymbol{F} \cdot d\boldsymbol{r} - \int_{C_2}\boldsymbol{F} \cdot d\boldsymbol{r}" /> であり、(B) が従う。</p>
+                <p className="mt-2">(B) <InlineMath math="\Rightarrow" /> (A)。<InlineMath math="D" /> は領域（開かつ連結）であるから、任意の2点は区分的に滑らかな曲線（折れ線）で結べる。点 <InlineMath math="\boldsymbol{x}_0 \in D" /> を固定し、<InlineMath math="f(\boldsymbol{x}) = \displaystyle\int_{C_{\boldsymbol{x}}}\boldsymbol{F} \cdot d\boldsymbol{r}" />（<InlineMath math="C_{\boldsymbol{x}}" /> は <InlineMath math="\boldsymbol{x}_0" /> から <InlineMath math="\boldsymbol{x}" /> への任意の曲線）と定める。(B) により、これは曲線の取り方によらず定まる。<InlineMath math="\boldsymbol{x} \in D" /> と、十分小さい <InlineMath math="h" /> に対し、線分 <InlineMath math="\boldsymbol{x} \to \boldsymbol{x} + h\boldsymbol{e}_i" /> は <InlineMath math="D" /> に含まれる。<InlineMath math="C_{\boldsymbol{x}}" /> に、この線分をつなげた曲線を <InlineMath math="C_{\boldsymbol{x} + h\boldsymbol{e}_i}" /> として使えるので</p>
+                <BlockMath math="f(\boldsymbol{x} + h\boldsymbol{e}_i) - f(\boldsymbol{x}) = \int_0^h F_i(\boldsymbol{x} + t\boldsymbol{e}_i)\,dt" />
+                <p className="mt-2">である。<InlineMath math="F_i" /> は連続であるから、微分積分学の基本定理より <InlineMath math="\dfrac{\partial f}{\partial x_i}(\boldsymbol{x}) = F_i(\boldsymbol{x})" /> を得る。よって <InlineMath math="\nabla f = \boldsymbol{F}" /> であり、(A) が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                縦線領域と横線領域の両方で表せる領域では、2つの累次積分が一致します。三角形の領域で確かめます。
+                ポテンシャルが分かっていれば、線積分は始点と終点の値の差だけで計算できます。
             </p>
 
-            <ContentBox type="example" title="Example 12.2-3 (三角形領域の積分と順序の交換)">
-                <p><InlineMath math="D = \{0 \le y \le x \le 1\}" /> 上で <InlineMath math="\displaystyle\iint_D xy\,dA" /> を求める。縦線領域として <InlineMath math="\displaystyle\int_0^1\int_0^xxy\,dy\,dx = \int_0^1\frac{x^3}{2}\,dx = \frac{1}{8}" /> である。横線領域（<InlineMath math="0 \le y \le 1" />、<InlineMath math="y \le x \le 1" />）として <InlineMath math="\displaystyle\int_0^1\int_y^1xy\,dx\,dy = \int_0^1\frac{y(1 - y^2)}{2}\,dy = \frac{1}{2}\left(\frac{1}{2} - \frac{1}{4}\right) = \frac{1}{8}" /> であり、一致する。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 12.2-4 (順序交換による計算)">
-                <p><InlineMath math="\displaystyle\int_0^1\int_x^1e^{y^2}\,dy\,dx" /> は、内側の積分 <InlineMath math="\displaystyle\int_x^1e^{y^2}\,dy" /> が初等関数で表せないので、このままでは計算できない。積分領域 <InlineMath math="\{0 \le x \le 1,\ x \le y \le 1\}" /> は <InlineMath math="\{0 \le y \le 1,\ 0 \le x \le y\}" /> とも表せるので、順序を交換すると</p>
-                <BlockMath math="\int_0^1\int_0^ye^{y^2}\,dx\,dy = \int_0^1ye^{y^2}\,dy = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}" />
-                <p className="mt-2">と計算できる。</p>
+            <ContentBox type="example" title="Example 12.2-4 (ポテンシャルを利用した線積分の計算)">
+                <p><InlineMath math="\boldsymbol{F} = (2xy, x^2)" /> の <InlineMath math="(0,0)" /> から <InlineMath math="(1,2)" /> への線積分は、ポテンシャル <InlineMath math="f = x^2y" /> を用いて <InlineMath math="f(1,2) - f(0,0) = 2" /> である。実際、直線 <InlineMath math="\boldsymbol{r}(t) = (t, 2t)" /> では <InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = (4t^2, t^2) \cdot (1, 2) = 6t^2" /> より <InlineMath math="\displaystyle\int_0^1 6t^2\,dt = 2" /> である。折れ線 <InlineMath math="(0,0) \to (1,0) \to (1,2)" /> では、前半は <InlineMath math="\boldsymbol{F} = (0, x^2)" /> で <InlineMath math="d\boldsymbol{r} = (dx, 0)" /> なので <InlineMath math="0" />、後半は <InlineMath math="\boldsymbol{F} = (2y, 1)" /> で <InlineMath math="d\boldsymbol{r} = (0, dy)" /> なので <InlineMath math="\displaystyle\int_0^2 dy = 2" /> となり、どちらも <InlineMath math="2" /> で一致する。</p>
             </ContentBox>
 
             <p>
-                累次積分の順序は自由に選べますが、計算の難易度は選び方で大きく変わります。この点を整理しておきます。
+                最後に、平面の場合に保存力場であるかどうかを判定する方法を述べます。
             </p>
 
-            <ContentBox type="remark" title="積分順序を交換する意義と選び方">
-                <p>累次積分に行き詰まったら、領域を図示して積分順序を交換してみるのが有効です。被積分関数の形と領域の形を見て、内側の積分が初等関数で計算できる順序を選びます。この選び方は、Example 12.2-4 のように、片方の順序では計算できない積分を、もう片方の順序で計算可能にします。なお、ここで扱ったのは連続関数に対するフビニの定理であり、より一般の関数（絶対可積分な関数）に対するフビニの定理は、3-3 測度論で扱います。</p>
+            <ContentBox type="remark" title="平面における保存力場の判定">
+                <p><InlineMath math="\boldsymbol{F} = (P, Q)" /> が <InlineMath math="C^1" /> 級で <InlineMath math="f" /> のポテンシャルをもつならば、<InlineMath math="P = f_x" />、<InlineMath math="Q = f_y" /> であり、<InlineMath math="f" /> が <InlineMath math="C^2" /> 級であれば偏微分の順序が交換できて <InlineMath math="Q_x = f_{yx} = f_{xy} = P_y" /> が成り立ちます。逆に、領域 <InlineMath math="D" /> が単連結であれば、<InlineMath math="Q_x = P_y" /> ならば <InlineMath math="\boldsymbol{F}" /> は保存力場になります。これは、グリーンの定理（Theorem 12.4-1）から閉曲線に沿った線積分が <InlineMath math="0" /> になることが従うためで、3-1 ベクトル解析で一般化されます。</p>
             </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§12.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>フビニの定理により、二重積分は1変数の積分を2回繰り返す「累次積分」として計算できる。</li>
-                    <li>一般領域での累次積分では、領域の形状（縦線領域か横線領域か）に応じて積分範囲が変数となる。</li>
-                    <li>積分順序の交換は、領域を図示して積分範囲を作り直す操作であり、解析的に積分困難な関数を計算可能にする強力なテクニックである。</li>
-                    <li>フビニの定理により、二重積分は累次積分で計算でき、縦線領域・横線領域では積分順序を交換できる。</li>
+                    <li>ベクトル場の線積分は、力場の中を移動する粒子に対して力がする仕事を計算する操作に相当する。</li>
+                    <li>スカラー場の線積分とは異なり、ベクトル場の線積分は曲線の進む向きを逆にすると符号が反転する。</li>
+                    <li>ベクトル場が保存力場（ポテンシャルの勾配）であることと、線積分が経路に依存せず始点と終点のみで決まることは同値である（線積分の基本定理）。</li>
+                    <li>保存力場の線積分はポテンシャルの差で計算でき、Example 12.2-1 のように保存力場でない場では向きや経路で値が変わる。</li>
                 </ul>
             </ContentBox>
 

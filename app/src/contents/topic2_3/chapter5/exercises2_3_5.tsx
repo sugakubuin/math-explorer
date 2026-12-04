@@ -16,7 +16,7 @@ export default function Exercises2_3_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>ハイネ・カントールの定理を述べよ。また、区間 <InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = \frac{1}{x}" /> がこの定理の結論をみたさないことから、定理のどの仮定が必要であるとわかるかを答えよ。</p>
+                    <p>ハイネ＝カントールの定理を述べよ。また、区間 <InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = \frac{1}{x}" /> がこの定理の結論をみたさないことから、定理のどの仮定が必要であるとわかるかを答えよ。</p>
                     <ExerciseSolution>
                         <p>有界閉区間 <InlineMath math="[a, b]" /> 上で連続な関数は、<InlineMath math="[a, b]" /> 上で一様連続である（Theorem 5.2-1）。</p>
                         <p className="mt-2"><InlineMath math="\frac{1}{x}" /> は <InlineMath math="(0, 1]" /> 上で連続であるが、一様連続でない（Example 5.1-3）。<InlineMath math="(0, 1]" /> は有界だが閉区間でないので、区間が閉じているという仮定は外せない（Example 5.2-2）。</p>
@@ -69,7 +69,7 @@ export default function Exercises2_3_Chapter5() {
                     <p className="mt-2">(2) <InlineMath math="g(x) = x^2" />、区間 <InlineMath math="[-1, 3]" /></p>
                     <ExerciseSolution>
                         <p>(1) 和積の公式と、すべての実数 <InlineMath math="t" /> について <InlineMath math="|\sin t| \leq |t|" />、<InlineMath math="|\cos t| \leq 1" /> であることを用いると</p>
-                        <BlockMath math="|\sin x - \sin y| = 2\left|\cos\frac{x + y}{2}\right|\left|\sin\frac{x - y}{2}\right| \leq 2 \cdot \frac{|x - y|}{2} = |x - y|" />
+                        <BlockMath math="\begin{aligned} |\sin x - \sin y| &= 2\left|\cos\frac{x + y}{2}\right|\left|\sin\frac{x - y}{2}\right| \\ &\leq 2 \cdot \frac{|x - y|}{2} = |x - y| \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="L = 1" /> のリプシッツ連続である（Definition 5.4-1）。</p>
                         <p className="mt-4">(2) <InlineMath math="x, y \in [-1, 3]" /> ならば <InlineMath math="|x + y| \leq 6" /> なので、<InlineMath math="|g(x) - g(y)| = |x + y||x - y| \leq 6|x - y|" /> である。<InlineMath math="L = 6" /> のリプシッツ連続である（Example 5.4-1）。</p>
                     </ExerciseSolution>

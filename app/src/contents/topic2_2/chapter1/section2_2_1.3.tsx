@@ -16,14 +16,14 @@ export default function EpsilonDeltaContinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">連続性の定義</h2>
 
             <p>
-                関数のグラフが「切れ目なく」つながっているという直感は、極限を用いると正確に表現できます。点 <InlineMath math="a" /> で関数が連続であるとは、<InlineMath math="a" /> に近づいたときの極限値が実際の値と一致することだと考えられます。この考えを <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法で次のように述べます。
+                関数のグラフが「切れ目なく」つながっているという直感は、極限を用いると正確に表現できます。点 <InlineMath math="a" /> で関数が連続であるとは、<InlineMath math="a" /> に近づいたときの極限値が実際の値と一致することだと考えられます。この考えを <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で次のように述べます。
             </p>
 
-            <ContentBox type="definition" title={<span>Definition 1.3-1 (点における連続性：<InlineMath math="arepsilon" />-<InlineMath math="\delta" /> による定義)</span>}>
+            <ContentBox type="definition" title={<span>Definition 1.3-1 (点における連続性：<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義)</span>}>
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> で定義されているとする。<InlineMath math="f" /> が <InlineMath math="a" /> で<b>連続</b>であるとは、次の条件が成り立つことをいう：
                 </p>
-                <BlockMath math="\forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \; |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon" />
+                <BlockMath math="\begin{aligned} &\forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \\ &\quad |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon \end{aligned}" />
                 <p className="leading-relaxed mt-2">
                     これは極限の定義（Definition 1.1-1）と似ているが、次の2点が異なる。
                 </p>

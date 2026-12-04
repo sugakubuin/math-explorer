@@ -26,8 +26,8 @@ export default function BezoutsIdentityProof() {
 
             <ContentBox type="proof" title="Proof">
                 <p>集合 <InlineMath math="S = \{ax + by \mid x, y \in \mathbb{Z},\ ax + by > 0\}" /> を考える。<InlineMath math="a \neq 0" /> なら <InlineMath math="x = a" />、<InlineMath math="y = 0" /> として <InlineMath math="a^2 > 0" /> が <InlineMath math="S" /> に入り、<InlineMath math="b \neq 0" /> なら同様に <InlineMath math="b^2" /> が入るので、<InlineMath math="S" /> は空でない正の整数の集合である。整列性により最小元 <InlineMath math="d = ax_0 + by_0" /> が存在する。</p>
-                <p className="mt-2"><InlineMath math="d \mid a" /> を示す。除算の原理（Theorem 1.3-1）により <InlineMath math="a = dq + r" />、<InlineMath math="0 \leq r < d" /> と書ける。すると</p>
-                <BlockMath math="r = a - dq = a - (ax_0 + by_0)q = a(1 - qx_0) + b(-qy_0)" />
+                <p className="mt-2"><InlineMath math="d \mid a" /> を示す。除法の原理（Theorem 1.3-1）により <InlineMath math="a = dq + r" />、<InlineMath math="0 \leq r < d" /> と書ける。すると</p>
+                <BlockMath math="\begin{aligned} r &= a - dq = a - (ax_0 + by_0)q \\ &= a(1 - qx_0) + b(-qy_0) \end{aligned}" />
                 <p className="mt-2">は <InlineMath math="ax + by" /> の形である。もし <InlineMath math="r > 0" /> なら <InlineMath math="r \in S" /> で <InlineMath math="r < d" /> となり、<InlineMath math="d" /> の最小性に反する。よって <InlineMath math="r = 0" />、すなわち <InlineMath math="d \mid a" /> である。同様に <InlineMath math="d \mid b" /> である。</p>
                 <p className="mt-2"><InlineMath math="d" /> が最大であることを示す。<InlineMath math="c" /> を <InlineMath math="a, b" /> の任意の公約数とすると、Proposition 1.1-2 より <InlineMath math="c \mid (ax_0 + by_0) = d" /> であり、<InlineMath math="d > 0" /> なので Proposition 1.1-3 より <InlineMath math="c \leq |c| \leq d" /> である。</p>
                 <p className="mt-2">したがって <InlineMath math="d" /> は公約数の中で最大であり、<InlineMath math="d = \gcd(a, b) = ax_0 + by_0" /> である。</p>

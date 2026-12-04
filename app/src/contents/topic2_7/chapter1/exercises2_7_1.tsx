@@ -33,10 +33,10 @@ export default function Exercises2_7_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> についての除算の原理を述べよ。また、<InlineMath math="a = -17" />、<InlineMath math="b = 5" /> のときの商 <InlineMath math="q" /> と余り <InlineMath math="r" /> を求めよ。</p>
+                    <p>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> についての除法の原理を述べよ。また、<InlineMath math="a = -17" />、<InlineMath math="b = 5" /> のときの商 <InlineMath math="q" /> と余り <InlineMath math="r" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> に対し、<InlineMath math="a = bq + r" />、<InlineMath math="0 \leq r < b" /> をみたす整数 <InlineMath math="q, r" /> がただ一組存在する（Theorem 1.3-1）。<InlineMath math="q" /> を商、<InlineMath math="r" /> を余りという（Definition 1.3-1）。</p>
-                        <p className="mt-2"><InlineMath math="-17 = 5 \times (-4) + 3" /> であり、<InlineMath math="0 \leq 3 < 5" /> をみたすので、<InlineMath math="q = -4" />、<InlineMath math="r = 3" /> である。<InlineMath math="-17 = 5 \times (-3) - 2" /> という書き方もできるが、余り <InlineMath math="-2" /> は <InlineMath math="0 \leq r < 5" /> をみたさないので、除算の原理の余りではない。</p>
+                        <p className="mt-2"><InlineMath math="-17 = 5 \times (-4) + 3" /> であり、<InlineMath math="0 \leq 3 < 5" /> をみたすので、<InlineMath math="q = -4" />、<InlineMath math="r = 3" /> である。<InlineMath math="-17 = 5 \times (-3) - 2" /> という書き方もできるが、余り <InlineMath math="-2" /> は <InlineMath math="0 \leq r < 5" /> をみたさないので、除法の原理の余りではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -50,7 +50,7 @@ export default function Exercises2_7_Chapter1() {
                         <p>互除法（Theorem 1.3-2）を行うと</p>
                         <BlockMath math="\begin{aligned} 1071 &= 462 \times 2 + 147, \\ 462 &= 147 \times 3 + 21, \\ 147 &= 21 \times 7 + 0 \end{aligned}" />
                         <p className="mt-2">である。Lemma 1.3-1 より、各段で最大公約数は変わらないので</p>
-                        <BlockMath math="\gcd(1071, 462) = \gcd(462, 147) = \gcd(147, 21) = \gcd(21, 0) = 21" />
+                        <BlockMath math="\begin{aligned} \gcd(1071, 462) &= \gcd(462, 147) \\ &= \gcd(147, 21) = \gcd(21, 0) = 21 \end{aligned}" />
                         <p className="mt-2">である。最後の等号は Proposition 1.2-1 (2) による。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

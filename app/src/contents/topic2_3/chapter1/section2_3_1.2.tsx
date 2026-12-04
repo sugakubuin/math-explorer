@@ -47,7 +47,7 @@ export default function DedekindCutsAndRealNumbers() {
 
             <ContentBox type="example" title={<span>Example 1.2-2 (<InlineMath math="\sqrt{2}" /> に対応する切断)</span>}>
                 <p>次の2つの有理数の集合を考える。</p>
-                <BlockMath math="A = \{x \in \mathbb{Q} \mid x \le 0 \ \text{または}\ x^2 < 2\}, \qquad B = \{x \in \mathbb{Q} \mid x > 0 \ \text{かつ}\ x^2 > 2\}" />
+                <BlockMath math="\begin{aligned} A &= \{x \in \mathbb{Q} \mid x \le 0 \ \text{または}\ x^2 < 2\}, \\ B &= \{x \in \mathbb{Q} \mid x > 0 \ \text{かつ}\ x^2 > 2\} \end{aligned}" />
                 <p className="mt-2">Theorem 1.1-1 により <InlineMath math="x^2 = 2" /> をみたす有理数はないので、<InlineMath math="A \cup B = \mathbb{Q}" /> かつ <InlineMath math="A \cap B = \emptyset" /> である。<InlineMath math="a \in A" />、<InlineMath math="b \in B" /> とすると、<InlineMath math="a \le 0" /> ならば <InlineMath math="a < b" /> であり、<InlineMath math="a > 0" /> ならば <InlineMath math="a^2 < 2 < b^2" /> より <InlineMath math="a < b" /> である。</p>
                 <p className="mt-2"><InlineMath math="A" /> に最大元がないことを確かめる。<InlineMath math="a \in A" /> が <InlineMath math="a > 0" /> のとき、<InlineMath math="a' = \dfrac{2a + 2}{a + 2}" /> とおくと、Proposition 1.1-1 の証明の計算により <InlineMath math="a' > a" /> かつ <InlineMath math="a'^2 - 2 = \dfrac{2(a^2 - 2)}{(a + 2)^2} < 0" /> であるから、<InlineMath math="a' \in A" /> は <InlineMath math="a" /> より大きい。<InlineMath math="B" /> についても、<InlineMath math="b \in B" /> に対して <InlineMath math="b' = \dfrac{2b + 2}{b + 2}" /> は <InlineMath math="b" /> より小さく、<InlineMath math="b'^2 > 2" /> であるから <InlineMath math="b' \in B" /> となり、<InlineMath math="B" /> に最小元はない。したがって <InlineMath math="(A, B)" /> は有理数に対応しない切断であり、これを実数としての「<InlineMath math="\sqrt{2}" />」と呼ぶ。</p>
             </ContentBox>

@@ -18,7 +18,7 @@ export default function CongruenceDefinitionAndArithmetic() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-1 (合同)">
-                <p><InlineMath math="m" /> を正の整数とする。整数 <InlineMath math="a, b" /> について <InlineMath math="m \mid (a - b)" /> が成り立つとき、<InlineMath math="a" /> と <InlineMath math="b" /> は <InlineMath math="m" /> を@@法として合同（congruent modulo <InlineMath math="m" />）@@であるといい、</p>
+                <p><InlineMath math="m" /> を正の整数とする。整数 <InlineMath math="a, b" /> について <InlineMath math="m \mid (a - b)" /> が成り立つとき、<InlineMath math="a" /> と <InlineMath math="b" /> は <InlineMath math="m" /> を<b>法として合同（congruent modulo <InlineMath math="m" />）</b>であるといい、</p>
                 <BlockMath math="a \equiv b \pmod{m}" />
                 <p className="mt-2">と書く。<InlineMath math="m" /> を<b>法（modulus）</b>といい、このような式を<b>合同式（congruence）</b>という。合同でないときは <InlineMath math="a \not\equiv b \pmod{m}" /> と書く。</p>
 
@@ -42,7 +42,7 @@ export default function CongruenceDefinitionAndArithmetic() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>除算の原理（Theorem 1.3-1）により <InlineMath math="a = mq_1 + r_1" />、<InlineMath math="b = mq_2 + r_2" />（<InlineMath math="0 \leq r_1, r_2 < m" />）と書く。差をとると</p>
+                <p>除法の原理（Theorem 1.3-1）により <InlineMath math="a = mq_1 + r_1" />、<InlineMath math="b = mq_2 + r_2" />（<InlineMath math="0 \leq r_1, r_2 < m" />）と書く。差をとると</p>
                 <BlockMath math="a - b = m(q_1 - q_2) + (r_1 - r_2)" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2"><InlineMath math="r_1 = r_2" /> なら <InlineMath math="a - b = m(q_1 - q_2)" /> なので <InlineMath math="m \mid (a - b)" /> である。</p>
@@ -105,7 +105,7 @@ export default function CongruenceDefinitionAndArithmetic() {
                 <p>仮定より <InlineMath math="m \mid (a - a')" />、<InlineMath math="m \mid (b - b')" /> である。</p>
                 <p className="mt-2">(1) <InlineMath math="(a + b) - (a' + b') = (a - a') + (b - b')" />、<InlineMath math="(a - b) - (a' - b') = (a - a') - (b - b')" /> であり、Proposition 1.1-2 よりどちらも <InlineMath math="m" /> で割り切れる。</p>
                 <p className="mt-2">(2)</p>
-                <BlockMath math="ab - a'b' = ab - ab' + ab' - a'b' = a(b - b') + b'(a - a')" />
+                <BlockMath math="\begin{aligned} ab - a'b' &= ab - ab' + ab' - a'b' \\ &= a(b - b') + b'(a - a') \end{aligned}" />
                 <p className="mt-2">であり、Proposition 1.1-2 より <InlineMath math="m" /> で割り切れる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

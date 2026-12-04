@@ -70,7 +70,7 @@ export default function BasicPropertiesOfGroups() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="a^{-1}a = aa^{-1} = e" /> は、<InlineMath math="a" /> が <InlineMath math="a^{-1}" /> の逆元であることを意味する。逆元の一意性（Proposition 1.4-2）より <InlineMath math="(a^{-1})^{-1} = a" /> である。</p>
                 <p className="mt-2">(2) 結合律を使うと</p>
-                <BlockMath math="(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aea^{-1} = e, \qquad (b^{-1}a^{-1})(ab) = b^{-1}(a^{-1}a)b = b^{-1}eb = e" />
+                <BlockMath math="\begin{aligned} (ab)(b^{-1}a^{-1}) &= a(bb^{-1})a^{-1} \\ &= aea^{-1} = e, \\ (b^{-1}a^{-1})(ab) &= b^{-1}(a^{-1}a)b \\ &= b^{-1}eb = e \end{aligned}" />
                 <p className="mt-2">である。よって <InlineMath math="b^{-1}a^{-1}" /> は <InlineMath math="ab" /> の逆元であり、Proposition 1.4-2 より <InlineMath math="(ab)^{-1} = b^{-1}a^{-1}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -154,7 +154,7 @@ export default function BasicPropertiesOfGroups() {
 
             <ContentBox type="definition" title="Definition 1.4-1 (累乗)">
                 <p>群 <InlineMath math="G" /> の元 <InlineMath math="a" /> と整数 <InlineMath math="n" /> について、<b>累乗（power）</b> <InlineMath math="a^n" /> を次で定める。</p>
-                <BlockMath math="a^0 = e, \qquad a^{n+1} = a^n a \ (n \geq 0), \qquad a^{-n} = (a^{-1})^n \ (n \geq 1)" />
+                <BlockMath math="\begin{aligned} a^0 &= e, \quad a^{n+1} = a^n a \ (n \geq 0), \\ a^{-n} &= (a^{-1})^n \ (n \geq 1) \end{aligned}" />
                 <p className="mt-2">加法的記法では <InlineMath math="a^n" /> の代わりに <InlineMath math="na" /> と書き、<InlineMath math="a" /> の <InlineMath math="n" /> 倍という。</p>
 
             </ContentBox>
@@ -209,7 +209,7 @@ export default function BasicPropertiesOfGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="n \geq 0" /> のとき、<InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 0" /> では両辺とも <InlineMath math="e" /> である。<InlineMath math="n" /> で成り立つとすると、<InlineMath math="G" /> の元はすべて可換なので <InlineMath math="b^n a = a b^n" /> であり、</p>
-                <BlockMath math="(ab)^{n+1} = (ab)^n (ab) = a^n b^n a b = a^n a b^n b = a^{n+1} b^{n+1}" />
+                <BlockMath math="\begin{aligned} (ab)^{n+1} &= (ab)^n (ab) = a^n b^n a b \\ &= a^n a b^n b = a^{n+1} b^{n+1} \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2"><InlineMath math="n < 0" /> のとき、Proposition 1.4-3 (2) と可換性より <InlineMath math="(ab)^{-1} = b^{-1}a^{-1} = a^{-1}b^{-1}" /> である。<InlineMath math="-n > 0" /> なので前半の結果を <InlineMath math="a^{-1}, b^{-1}" /> に使い、Proposition 1.4-6 を合わせると</p>
                 <BlockMath math="(ab)^n = (a^{-1}b^{-1})^{-n} = (a^{-1})^{-n}(b^{-1})^{-n} = a^n b^n" />

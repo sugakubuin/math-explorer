@@ -6,158 +6,139 @@ export default function TrigAndHyperbolic() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                複素指数関数が定義されたことで、オイラーの公式を介して三角関数や双曲線関数を複素数へと拡張することが可能になります。
-                複素数領域での三角関数は、実数領域では決して見られなかった不思議な振る舞いを見せます。
+                オイラーの公式 <InlineMath math="e^{i\theta} = \cos\theta + i\sin\theta" /> と、<InlineMath math="\theta" /> を <InlineMath math="-\theta" /> に置き換えた式を連立させると、<InlineMath math="\cos\theta" /> と <InlineMath math="\sin\theta" /> を指数関数で表せます。本節ではこの表示を用いて三角関数と双曲線関数を複素数に拡張し、両者が複素数の世界では本質的に同じものであることを見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">複素三角関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">複素三角関数</h2>
 
             <p>
-                実数 <InlineMath math="\theta" /> に対して成立していた <InlineMath math="e^{i\theta} = \cos \theta + i \sin \theta" /> を基に、任意の複素数 <InlineMath math="z" /> に対して <InlineMath math="\sin z" /> と <InlineMath math="\cos z" /> を次のように定義します。
+                <InlineMath math="e^{i\theta} + e^{-i\theta} = 2\cos\theta" />、<InlineMath math="e^{i\theta} - e^{-i\theta} = 2i\sin\theta" /> の関係を、そのまま複素数の定義に用います。
             </p>
 
             <ContentBox type="definition" title="Definition 3.2-1 (複素三角関数)">
-                <p>
-                    複素数 <InlineMath math="z \in \mathbb{C}" /> に対して、複素三角関数を次のように定める：
-                    <BlockMath math="\sin z = \frac{e^{iz} - e^{-iz}}{2i}, \quad \cos z = \frac{e^{iz} + e^{-iz}}{2}" />
-                </p>
+                <p><InlineMath math="z \in \mathbb{C}" /> に対し</p>
+                <BlockMath math="\cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}" />
+                <p className="mt-2">と定める。<InlineMath math="\cos z \neq 0" /> のとき <InlineMath math="\tan z = \sin z/\cos z" /> と定める。<InlineMath math="z" /> が実数のとき、オイラーの公式よりこれらは実数の三角関数と一致する。</p>
+
             </ContentBox>
 
-            <ContentBox type="note" title="べき級数による定義">
-                <p>
-                    実関数のマクローリン展開に基づき、次のようなべき級数によって定義することもできる：
-                    <BlockMath math="\cos z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n}}{(2n)!} = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots" />
-                    <BlockMath math="\sin z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n+1}}{(2n+1)!} = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots" />
-                </p>
+            <ContentBox type="example" title="Example 3.2-1 (三角関数の値)">
+                <p><InlineMath math="\cos i = (e^{-1} + e^{1})/2 \approx 1.543" /> である。実数の範囲では <InlineMath math="|\cos x| \le 1" /> であったが、複素数では <InlineMath math="\cos z" /> の絶対値は <InlineMath math="1" /> を超えうる。また</p>
+                <BlockMath math="\begin{aligned} \sin\left(\frac{\pi}{2} + i\right) &= \frac{e^{i\pi/2 - 1} - e^{-i\pi/2 + 1}}{2i} \\ &= \frac{ie^{-1} + ie}{2i} = \frac{e + e^{-1}}{2} \end{aligned}" />
+                <p className="mt-2">であり、これも実数で <InlineMath math="1" /> より大きい。</p>
+
             </ContentBox>
 
             <p>
-                これらの関数は、<InlineMath math="e^z" /> の定数倍と和で構成されているため、複素平面全域で正則な<strong>整関数</strong>になります。<br />
-                また、指数関数 <InlineMath math="e^z" /> が三角関数を用いて定義されていたため、指数関数を用いた定義では循環論法になっているのではと思うかもしれませんが、そんなことはありません。指数関数の定義に用いていたのは<strong>実数における三角関数</strong>であり、複素数における三角関数の定義とは独立しています。
+                実数の三角関数の公式は、複素数でもそのまま成り立ちます。
             </p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <ContentBox type="proposition" title="Proposition 3.2-1 (三角関数の公式)">
+                <p>(1) <InlineMath math="\sin z" />、<InlineMath math="\cos z" /> は整関数であり、<InlineMath math="(\sin z)' = \cos z" />、<InlineMath math="(\cos z)' = -\sin z" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\cos z + i\sin z = e^{iz}" />、<InlineMath math="\sin^2 z + \cos^2 z = 1" /> である。</p>
+                <p className="mt-2">(3) 加法定理 <InlineMath math="\sin(z + w) = \sin z\cos w + \cos z\sin w" />、<InlineMath math="\cos(z + w) = \cos z\cos w - \sin z\sin w" /> が成り立つ。</p>
+                <p className="mt-2">(4) <InlineMath math="\sin(z + 2\pi) = \sin z" />、<InlineMath math="\cos(z + 2\pi) = \cos z" /> である。</p>
+                <p className="mt-2">(5) <InlineMath math="\sin z = 0" /> であるための必要十分条件は <InlineMath math="z = k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）であり、<InlineMath math="\cos z = 0" /> であるための必要十分条件は <InlineMath math="z = \pi/2 + k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）である。</p>
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの公式</h2>
-
-            <p>
-                複素指数関数と複素三角関数を級数によって定義すると、複素数領域においても「オイラーの公式」が極めて自然に導かれます。
-            </p>
-
-            <ContentBox type="proof" title="Proof (級数定義によるオイラーの公式)">
-                <p>
-                    指数関数のべき級数定義に <InlineMath math="iz" /> を代入すると：
-                    <BlockMath math="e^{iz} = \sum_{n=0}^{\infty} \frac{(iz)^n}{n!} = 1 + iz + \frac{(iz)^2}{2!} + \frac{(iz)^3}{3!} + \frac{(iz)^4}{4!} + \dots" />
-                    <InlineMath math="i^2 = -1" /> を用いて実部と虚部に分けると：
-                    <BlockMath math="e^{iz} = \left(1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots\right) + i\left(z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots\right)" />
-                    括弧の中身はそれぞれ <InlineMath math="\cos z" /> と <InlineMath math="\sin z" /> の級数定義と一致するため、
-                    <BlockMath math="e^{iz} = \cos z + i \sin z" />
-                    が導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="note" title="オイラーの等式">
-                <p>
-                    オイラーの公式において <InlineMath math="z = \pi" /> とすると、数学で最も美しいとされる<strong>オイラーの等式 (Euler's identity)</strong> が得られる：
-                    <BlockMath math="e^{i\pi} + 1 = 0" />
-                </p>
-                <p className="mt-2">
-                    この等式は、指数関数の底 <InlineMath math="e" />、円周率 <InlineMath math="\pi" />、虚数単位 <InlineMath math="i" />、そして基本数である <InlineMath math="0, 1" /> を結びつける驚異的な関係を示しています。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">公式の継承と「非有界性」</h2>
-
-            <p>
-                驚くべきことに、実数範囲で成り立っていた多くの三角関数の公式は、複素数範囲でもそのまま成立します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 3.2-1 (基本公式の継承)">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>ピタゴラスの基本公式</strong>：<InlineMath math="\sin^2 z + \cos^2 z = 1" /></li>
-                    <li><strong>加法定理</strong>：<InlineMath math="\sin(z_1 + z_2) = \sin z_1 \cos z_2 + \cos z_1 \sin z_2" /> など</li>
-                    <li><strong>微分公式</strong>：<InlineMath math="(\sin z)' = \cos z, \quad (\cos z)' = -\sin z" /></li>
-                </ul>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    これらの公式はすべて指数関数による定義から導かれる。
-                </p>
-                <ul className="list-decimal list-inside space-y-4">
-                    <li>
-                        <strong>ピタゴラスの公式</strong>：
-                        <BlockMath math="\begin{aligned} \cos^2 z + \sin^2 z &= \left(\frac{e^{iz} + e^{-iz}}{2}\right)^2 + \left(\frac{e^{iz} - e^{-iz}}{2i}\right)^2 \\ &= \frac{e^{2iz} + 2 + e^{-2iz}}{4} + \frac{e^{2iz} - 2 + e^{-2iz}}{-4} \\ &= \frac{4}{4} = 1 \end{aligned}" />
-                    </li>
-                    <li>
-                        <strong>加法定理（sin）</strong>：
-                        <BlockMath math="\begin{aligned} &\sin z_1 \cos z_2 + \cos z_1 \sin z_2 \\ &= \frac{e^{iz_1}-e^{-iz_1}}{2i} \cdot \frac{e^{iz_2}+e^{-iz_2}}{2} + \frac{e^{iz_1}+e^{-iz_1}}{2} \cdot \frac{e^{iz_2}-e^{-iz_2}}{2i} \\ &= \frac{e^{i(z_1+z_2)} + e^{i(z_1-z_2)} - e^{-i(z_1-z_2)} - e^{-i(z_1+z_2)}}{4i} \\ &\quad + \frac{e^{i(z_1+z_2)} - e^{i(z_1-z_2)} + e^{-i(z_1-z_2)} - e^{-i(z_1+z_2)}}{4i} \\ &= \frac{2(e^{i(z_1+z_2)} - e^{-i(z_1+z_2)})}{4i} = \sin(z_1+z_2) \end{aligned}" />
-                    </li>
-                    <li>
-                        <strong>微分公式</strong>：
-                        <InlineMath math="(e^{iz})' = i e^{iz}" /> および <InlineMath math="(e^{-iz})' = -i e^{-iz}" /> を用いると、
-                        <BlockMath math="\begin{aligned} (\sin z)' &= \left(\frac{e^{iz} - e^{-iz}}{2i}\right)' = \frac{i e^{iz} - (-i e^{-iz})}{2i} \\ &= \frac{e^{iz} + e^{-iz}}{2} = \cos z \end{aligned}" />
-                    </li>
-                </ul>
+                <p>(1) 連鎖律と Theorem 3.1-1 より <InlineMath math="(e^{\pm iz})' = \pm ie^{\pm iz}" /> なので</p>
+                <BlockMath math="\begin{aligned} (\sin z)' &= \frac{ie^{iz} + ie^{-iz}}{2i} = \cos z, \\ (\cos z)' &= \frac{ie^{iz} - ie^{-iz}}{2} = -\frac{e^{iz} - e^{-iz}}{2i} = -\sin z \end{aligned}" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(2) 定義から <InlineMath math="\cos z + i\sin z = e^{iz}" />、<InlineMath math="\cos z - i\sin z = e^{-iz}" /> であり、辺々掛けると指数法則より <InlineMath math="\cos^2 z + \sin^2 z = e^{iz}e^{-iz} = 1" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="A = \cos z\cos w - \sin z\sin w" />、<InlineMath math="B = \sin z\cos w + \cos z\sin w" /> とおく。(2) と指数法則より</p>
+                <BlockMath math="\begin{aligned} e^{i(z + w)} &= (\cos z + i\sin z)(\cos w + i\sin w) = A + iB, \\ e^{-i(z + w)} &= (\cos z - i\sin z)(\cos w - i\sin w) = A - iB \end{aligned}" />
+                <p className="mt-2">なので、<InlineMath math="\cos(z + w) = (e^{i(z + w)} + e^{-i(z + w)})/2 = A" />、<InlineMath math="\sin(z + w) = B" /> である。</p>
+                <p className="mt-2">(4) Theorem 3.1-2 より <InlineMath math="e^{\pm i(z + 2\pi)} = e^{\pm iz}" /> である。</p>
+                <p className="mt-2">(5) <InlineMath math="\sin z = 0" /> は <InlineMath math="e^{iz} = e^{-iz}" />、すなわち <InlineMath math="e^{2iz} = 1" /> と同値であり、Theorem 3.1-2 よりこれは <InlineMath math="2iz = 2k\pi i" />、すなわち <InlineMath math="z = k\pi" /> と同値である。<InlineMath math="\cos z = 0" /> は <InlineMath math="e^{2iz} = -1 = e^{i\pi}" /> と同値であり、Theorem 3.1-2 より <InlineMath math="2iz - i\pi \in 2\pi i\mathbb{Z}" />、すなわち <InlineMath math="z = \pi/2 + k\pi" /> と同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-4 my-4">
-                <strong>[実数との決定的な違い]</strong> <br />
-                実数のとき、<InlineMath math="|\sin x| \le 1" /> や <InlineMath math="|\cos x| \le 1" /> という有界性がありましたが、複素三角関数は<strong>有界ではありません</strong>。
-                例えば、虚軸上 <InlineMath math="z = iy" /> では <InlineMath math="|\sin iy| = |\frac{e^{-y} - e^y}{2i}| = |\sinh y|" /> となり、<InlineMath math="y \to \infty" /> で無限大に発散します。
+            <p>
+                (5) は、複素数の範囲に広げても <InlineMath math="\sin z" /> と <InlineMath math="\cos z" /> に新しい零点が現れないことを示しています。一方で、有界性は失われます。
             </p>
+
+            <ContentBox type="example" title="Example 3.2-2 (実部・虚部への分解と非有界性)">
+                <p><InlineMath math="z = x + iy" /> とする。定義から <InlineMath math="\cos(iy) = (e^{-y} + e^{y})/2 = \cosh y" />、<InlineMath math="\sin(iy) = (e^{-y} - e^{y})/(2i) = i\sinh y" /> である（右辺は実数の双曲線関数）。加法定理より</p>
+                <BlockMath math="\begin{aligned} \sin(x + iy) &= \sin x\cos(iy) + \cos x\sin(iy) \\ &= \sin x\cosh y + i\cos x\sinh y \end{aligned}" />
+                <p className="mt-2">である。<InlineMath math="\cosh^2 y = 1 + \sinh^2 y" /> を用いると</p>
+                <BlockMath math="|\sin z|^2 = \sin^2 x(1 + \sinh^2 y) + \cos^2 x\sinh^2 y = \sin^2 x + \sinh^2 y" />
+                <p className="mt-2">を得る。とくに <InlineMath math="|\sin(iy)| = |\sinh y| \to \infty" />（<InlineMath math="y \to \infty" />）なので、<InlineMath math="\sin z" /> は <InlineMath math="\mathbb{C}" /> 上で有界でない。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 3.2-3 (方程式 <InlineMath math="\sin z = 2" />)</span>}>
+                <p>実数の範囲では解をもたないが、複素数では解ける。<InlineMath math="\zeta = e^{iz}" /> とおくと <InlineMath math="\sin z = 2" /> は <InlineMath math="\zeta - \zeta^{-1} = 4i" />、すなわち <InlineMath math="\zeta^2 - 4i\zeta - 1 = 0" /> となり、<InlineMath math="\zeta = 2i \pm \sqrt{-4 + 1} = (2 \pm \sqrt{3})i" /> である。<InlineMath math="\zeta = (2 \pm \sqrt{3})e^{i\pi/2}" /> なので、Theorem 3.1-2 より <InlineMath math="iz = \log(2 \pm \sqrt{3}) + i(\pi/2 + 2k\pi)" /> である。<InlineMath math="(2 + \sqrt{3})(2 - \sqrt{3}) = 1" /> より <InlineMath math="\log(2 - \sqrt{3}) = -\log(2 + \sqrt{3})" /> なので</p>
+                <BlockMath math="z = \frac{\pi}{2} + 2k\pi \pm i\log(2 + \sqrt{3}) \qquad (k \in \mathbb{Z})" />
+                <p className="mt-2">である。検算として、Example 3.2-2 の式で <InlineMath math="x = \pi/2" /> とすると <InlineMath math="\sin(\pi/2 + iy) = \cosh y" /> であり、<InlineMath math="\cosh(\log(2 + \sqrt{3})) = ((2 + \sqrt{3}) + (2 - \sqrt{3}))/2 = 2" /> となる。</p>
+
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">双曲線関数との関係</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">双曲線関数</h2>
 
             <p>
-                定義から明らかなように、複素三角関数と複素双曲線関数は、虚数単位 <InlineMath math="i" /> を介して密接に結びついています。
+                実数の双曲線関数も、同じ式で複素数に拡張します。
             </p>
 
             <ContentBox type="definition" title="Definition 3.2-2 (複素双曲線関数)">
-                <p>
-                    複素数 <InlineMath math="z \in \mathbb{C}" /> に対して、双曲線関数を次のように定める：
-                    <BlockMath math="\sinh z = \frac{e^z - e^{-z}}{2}, \quad \cosh z = \frac{e^z + e^{-z}}{2}" />
-                </p>
+                <p><InlineMath math="z \in \mathbb{C}" /> に対し</p>
+                <BlockMath math="\cosh z = \frac{e^z + e^{-z}}{2}, \qquad \sinh z = \frac{e^z - e^{-z}}{2}" />
+                <p className="mt-2">と定め、これらを<b>双曲線関数（hyperbolic functions）</b>という。</p>
+
             </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 3.2-1 (三角関数と双曲線関数の相互変換)">
-                <p>
-                    変数に <InlineMath math="i" /> を乗じることで、次の変換が成り立つ：
-                    <BlockMath math="\begin{aligned} \sin(iz) &= i \sinh z, & \cos(iz) &= \cosh z \\ \sinh(iz) &= i \sin z, & \cosh(iz) &= \cos z \end{aligned}" />
-                </p>
+            <ContentBox type="example" title="Example 3.2-4 (双曲線関数の値)">
+                <p><InlineMath math="\cosh(i\pi) = (e^{i\pi} + e^{-i\pi})/2 = (-1 - 1)/2 = -1" />、<InlineMath math="\sinh(i\pi/2) = (e^{i\pi/2} - e^{-i\pi/2})/2 = (i - (-i))/2 = i" /> である。実数では <InlineMath math="\cosh x \ge 1" /> であったが、虚軸上では <InlineMath math="\cosh" /> は負の値もとる。</p>
+
             </ContentBox>
 
+            <p>
+                例の値は <InlineMath math="\cos\pi = -1" />、<InlineMath math="\sin(\pi/2) = 1" /> とよく似ています。次の命題はその理由を説明します。
+            </p>
 
-            <ContentBox type="example" title="Example 3.2-1 (実部・虚部への分解)">
-                <p>
-                    <InlineMath math="\sin z" /> を実部と虚部に分解せよ。
-                </p>
-                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg my-2">
-                    <InlineMath math="z = x + iy" /> として加法定理を用いる：
-                    <BlockMath math="\begin{aligned} \sin(x+iy) &= \sin x \cos(iy) + \cos x \sin(iy) \\ &= \sin x \cosh y + i \cos x \sinh y \end{aligned}" />
-                    <p className="mt-2">
-                        よって、実部は <InlineMath math="\sin x \cosh y" />、虚部は <InlineMath math="\cos x \sinh y" /> となる。
-                    </p>
+            <ContentBox type="proposition" title="Proposition 3.2-2 (三角関数と双曲線関数の関係)">
+                <p>任意の <InlineMath math="z \in \mathbb{C}" /> に対して次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="\cosh iz = \cos z" />、<InlineMath math="\sinh iz = i\sin z" />、<InlineMath math="\cos iz = \cosh z" />、<InlineMath math="\sin iz = i\sinh z" />。</p>
+                <p className="mt-2">(2) <InlineMath math="\cosh^2 z - \sinh^2 z = 1" />。</p>
+                <p className="mt-2">(3) <InlineMath math="\sinh z" />、<InlineMath math="\cosh z" /> は整関数で、<InlineMath math="(\sinh z)' = \cosh z" />、<InlineMath math="(\cosh z)' = \sinh z" />。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 定義に代入すると <InlineMath math="\cosh iz = (e^{iz} + e^{-iz})/2 = \cos z" />、<InlineMath math="\sinh iz = (e^{iz} - e^{-iz})/2 = i \cdot (e^{iz} - e^{-iz})/(2i) = i\sin z" /> である。<InlineMath math="\cos iz = (e^{-z} + e^{z})/2 = \cosh z" />、<InlineMath math="\sin iz = (e^{-z} - e^{z})/(2i) = i(e^z - e^{-z})/2 = i\sinh z" /> である。</p>
+                <p className="mt-2">(2) (1) と Proposition 3.2-1 (2) より <InlineMath math="\cosh^2 z - \sinh^2 z = \cos^2(-iz) - (i\sin(-iz))^2 = \cos^2(-iz) + \sin^2(-iz) = 1" /> である。ここで <InlineMath math="\cosh z = \cos(-iz)" />、<InlineMath math="\sinh z = i\sin(-iz)" /> は (1) の最初の2式で <InlineMath math="z" /> を <InlineMath math="-iz" /> に置き換えたものである。</p>
+                <p className="mt-2">(3) <InlineMath math="(e^{\pm z})' = \pm e^{\pm z}" /> から直ちに得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p>
+                この関係式が示すように、複素数の世界では三角関数と双曲線関数は別々のものではありません。
+            </p>
+
+            <ContentBox type="remark" title="三角関数と双曲線関数の統一">
+                <p>実数の範囲では、<InlineMath math="\cos x" /> は有界で周期的、<InlineMath math="\cosh x" /> は非有界で周期をもたず、まったく別の関数に見えます。しかし Proposition 3.2-2 によれば、<InlineMath math="\cosh" /> は <InlineMath math="\cos" /> の変数を <InlineMath math="i" /> 倍、すなわち <InlineMath math="\pi/2" /> だけ回転させたものにすぎません。実軸に沿って見ると <InlineMath math="\cos" /> が、虚軸に沿って見ると <InlineMath math="\cosh" /> が現れます。たとえば双曲線関数の加法定理 <InlineMath math="\cosh(z + w) = \cosh z\cosh w + \sinh z\sinh w" /> は、<InlineMath math="\cos" /> の加法定理で <InlineMath math="z" />、<InlineMath math="w" /> を <InlineMath math="iz" />、<InlineMath math="iw" /> に置き換えれば得られます。<InlineMath math="\cosh" /> が周期 <InlineMath math="2\pi i" /> をもつことも、<InlineMath math="\cos" /> が周期 <InlineMath math="2\pi" /> をもつことの言い換えです。</p>
+
+            </ContentBox>
+
+            <p>
+                本節の要点をまとめます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>定義</strong>：指数関数を基に定義される。加法定理などの公式はそのまま使える。</li>
-                    <li><strong>双曲線関数との関係</strong>：引数を虚数倍することで互いに行き来できる。</li>
-                    <li><strong>非有界性</strong>：虚軸方向へ進むと値が無限に大きくなる。これは実解析との大きな違いである。</li>
+                    <li><InlineMath math="\cos z = (e^{iz} + e^{-iz})/2" />、<InlineMath math="\sin z = (e^{iz} - e^{-iz})/(2i)" /> は整関数で、実数の三角関数の公式（微分、加法定理、<InlineMath math="\sin^2 z + \cos^2 z = 1" />、周期 <InlineMath math="2\pi" />）がそのまま成り立つ。</li>
+                    <li><InlineMath math="\sin z" /> と <InlineMath math="\cos z" /> の零点は実軸上のものだけであるが、複素平面上では有界でない。</li>
+                    <li><InlineMath math="\cosh z = (e^z + e^{-z})/2" />、<InlineMath math="\sinh z = (e^z - e^{-z})/2" /> と定め、<InlineMath math="\cosh iz = \cos z" />、<InlineMath math="\sinh iz = i\sin z" /> が成り立つ。</li>
+                    <li>複素数では三角関数と双曲線関数は変数の回転で互いに移り合う。</li>
                 </ul>
             </ContentBox>
         </section>

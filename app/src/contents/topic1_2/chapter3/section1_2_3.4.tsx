@@ -40,7 +40,7 @@ export default function SubstitutionIntegration() {
                 <p>
                     合成関数 <InlineMath math="F(g(t))" /> を連鎖律で <InlineMath math="t" /> について微分すると：
                 </p>
-                <BlockMath math="\frac{d}{dt} \Big[ F(g(t)) \Big] = F'(g(t)) \cdot g'(t) = f(g(t)) g'(t)" />
+                <BlockMath math="\begin{aligned} \frac{d}{dt} \Big[ F(g(t)) \Big] &= F'(g(t)) \cdot g'(t) \\ &= f(g(t)) g'(t) \end{aligned}" />
                 <p>
                     ゆえに、<InlineMath math="F(g(t))" /> は <InlineMath math="f(g(t))g'(t)" /> の（<InlineMath math="t" /> に関する）原始関数であり、公式が得られます。
                 </p>

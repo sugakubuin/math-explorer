@@ -110,7 +110,7 @@ export default function EulerPhiMultiplicativity() {
 
             <ContentBox type="example" title={<span>Example 6.2-3 (<InlineMath math="\phi(360)" /> の計算)</span>}>
                 <p><InlineMath math="360 = 2^3 \times 3^2 \times 5" /> なので</p>
-                <BlockMath math="\phi(360) = 360 \times \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) = 360 \times \frac{1}{2} \times \frac{2}{3} \times \frac{4}{5} = 96" />
+                <BlockMath math="\begin{aligned} \phi(360) &= 360 \times \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) \\ &= 360 \times \frac{1}{2} \times \frac{2}{3} \times \frac{4}{5} = 96 \end{aligned}" />
                 <p className="mt-2">である。一つ目の形でも <InlineMath math="2^2 \times 1 \times 3 \times 2 \times 1 \times 4 = 96" /> となり一致する。</p>
 
             </ContentBox>

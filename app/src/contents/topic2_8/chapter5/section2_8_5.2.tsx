@@ -24,7 +24,7 @@ export default function KernelsAndNormalSubgroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 5.1-3 より <InlineMath math="\mathrm{Ker}\, f \leq G" /> である。<InlineMath math="g \in G" />、<InlineMath math="k \in \mathrm{Ker}\, f" /> とすると、Proposition 5.1-1 より</p>
-                <BlockMath math="f(gkg^{-1}) = f(g)f(k)f(g)^{-1} = f(g)e'f(g)^{-1} = e'" />
+                <BlockMath math="\begin{aligned} f(gkg^{-1}) &= f(g)f(k)f(g)^{-1} \\ &= f(g)e'f(g)^{-1} = e' \end{aligned}" />
                 <p className="mt-2">なので <InlineMath math="gkg^{-1} \in \mathrm{Ker}\, f" /> である。Proposition 4.1-1 (4) より <InlineMath math="\mathrm{Ker}\, f \trianglelefteq G" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

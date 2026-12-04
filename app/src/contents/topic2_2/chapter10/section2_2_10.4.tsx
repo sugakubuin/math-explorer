@@ -6,241 +6,203 @@ export default function Section2_2_10_4() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                空間曲線の局所的な性質（どれくらい曲がっているか、どれくらいねじれているか）を完全に記述するための強力な枠組みが、<strong>フルネ・セレ標構</strong>（Frenet-Serret frame）とそれに付随する公式です。
-                これは、曲線上を動く粒子とともに移動する「局所的な直交座標系（動標構）」を構築するアイデア論に基づいています。
-            </p>
-
-            <p className="text-sm text-slate-600 dark:text-slate-400 my-4 p-4 bg-slate-100 dark:bg-slate-800 rounded-lg">
-                ※ 本節では、本質を簡明に示すため、曲線は全て「弧長パラメータ <InlineMath math="s" />」で表されているものとして議論します。
-                すなわち、速度ベクトルの大きさは常に <InlineMath math="1" />（<InlineMath math="\|\mathbf{r}'(s)\| = 1" />）です。
+                二重積分を「3次元上の体積の質量（すなわち積分変数3つ）」に拡張したものが<strong>三重積分</strong>（Triple integral）です。フビニの定理に基づく累次積分や、線形代数の強力なツールを取り入れた一般の変数変換公式は、次元が変わっても同様に成立します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">曲率の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">三重積分の一般変数変換公式</h2>
 
             <p>
-                曲線がどれだけ急に曲がっているかは、接線の向きの変化の速さで測れそうです。弧長でパラメータ付けしておけば、この変化の速さがパラメータの取り方に左右されずに定まります。そこで、曲率を次のように定義します。
+                1変数の置換積分における倍率 <InlineMath math="dx/du" />、2変数でのヤコビ行列式を一般の <InlineMath math="n" /> 次元に拡張した定理を与えます。本節の主な応用先は三重積分（<InlineMath math="n=3" />）ですが、定理は一般の <InlineMath math="n" /> 次元で述べます。
             </p>
 
-            <ContentBox type="definition" title="Definition 10.4-1 (曲率と曲率半径)">
-                <p>
-                    弧長パラメータ <InlineMath math="s" /> で表された正則曲線 <InlineMath math="\mathbf{r}(s)" /> （<InlineMath math="\|\mathbf{r}'(s)\| = 1" />）を考える。
-                </p>
-                <p className="mt-2">
-                    曲線に沿って進むときの「進行方向（速度ベクトル）の変化率」の大きさを<b>曲率</b>（curvature）と呼び、<InlineMath math="\kappa" /> （カッパ）で表す。
-                </p>
-                <BlockMath math="\kappa(s) = \|\mathbf{r}''(s)\|" />
-                <p className="mt-2">
-                    また、曲率の逆数 <InlineMath math="\rho(s) = 1/\kappa(s)" /> を<b>曲率半径</b>と呼ぶ（直線のように曲がっていない場合は <InlineMath math="\kappa=0, \rho=\infty" /> となる）。
-                </p>
+            <ContentBox type="theorem" title="Theorem 10.4-1 (三重積分の一般変数変換公式)">
+                <p><InlineMath math="U \subset \mathbb{R}^n" /> を開集合とし、<InlineMath math="\boldsymbol{f}: U \to \mathbb{R}^n" /> を単射な <InlineMath math="C^1" /> 級写像で、<InlineMath math="U" /> 上で <InlineMath math="\det J_{\boldsymbol{f}} \neq 0" /> をみたすものとする。<InlineMath math="E \subset U" /> を、境界の体積が <InlineMath math="0" /> であるコンパクト集合とし、<InlineMath math="D = \boldsymbol{f}(E)" /> とおく。このとき、<InlineMath math="D" /> 上の連続関数 <InlineMath math="g" /> に対して</p>
+                <BlockMath math="\int_D g(\boldsymbol{x})\,d\boldsymbol{x} = \int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" />
+                <p className="mt-2">が成り立つ。特に <InlineMath math="n = 3" /> では、<InlineMath math="(x,y,z) = \boldsymbol{f}(u,v,w)" /> として <InlineMath math="dx\,dy\,dz = \left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 10.4-1 (円と直線の曲率)">
-                <p>半径 <InlineMath math="R" /> の円 <InlineMath math="\boldsymbol{r}(s) = \left(R\cos\dfrac{s}{R}, R\sin\dfrac{s}{R}\right)" /> では、<InlineMath math="\boldsymbol{r}''(s) = \left(-\dfrac{1}{R}\cos\dfrac{s}{R}, -\dfrac{1}{R}\sin\dfrac{s}{R}\right)" /> であるから <InlineMath math="\kappa = \dfrac{1}{R}" /> である。直線 <InlineMath math="\boldsymbol{r}(s) = \boldsymbol{p} + s\boldsymbol{d}" />（<InlineMath math="\|\boldsymbol{d}\| = 1" />）では <InlineMath math="\boldsymbol{r}'' = \boldsymbol{0}" /> であるから <InlineMath math="\kappa = 0" /> である。</p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="J = J_{\boldsymbol{f}}" /> とおく。<InlineMath math="K = \{\boldsymbol{x} : \mathrm{dist}(\boldsymbol{x}, E) \le \rho\} \subset U" /> となる <InlineMath math="\rho > 0" /> を取ると、<InlineMath math="K" /> はコンパクトであり、<InlineMath math="K" /> 上で <InlineMath math="\|J\| \le M" />、<InlineMath math="\|J^{-1}\| \le C" />（<InlineMath math="\det J \neq 0" /> と連続性による）であり、<InlineMath math="J" /> は一様連続である。</p>
+                <p className="mt-2">立方体の像の体積。<InlineMath math="\omega(\varepsilon) = \sup\{\|J(\boldsymbol{u} + \boldsymbol{z}) - J(\boldsymbol{u})\| : \boldsymbol{u} \in K,\ \|\boldsymbol{z}\| \le \sqrt{n}\varepsilon\}" /> とおくと、<InlineMath math="J" /> の一様連続性より <InlineMath math="\omega(\varepsilon) \to 0" /> である。<InlineMath math="\gamma(\varepsilon) = \sqrt{n}\,C\,\omega(\varepsilon)" /> とおくと、Proposition 9.4-1 の証明の議論（<InlineMath math="\omega" /> と <InlineMath math="\|J^{-1}\|" /> を <InlineMath math="K" /> 全体での上限に取り替える）により、<InlineMath math="K" /> に含まれる任意の立方体 <InlineMath math="Q = \boldsymbol{u} + [0, \varepsilon]^n" /> に対して</p>
+                <BlockMath math="(1 - 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \le \mathrm{vol}\big(\boldsymbol{f}(Q)\big) \le (1 + 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \tag{1}" />
+                <p className="mt-2">が成り立つ（<InlineMath math="\varepsilon" /> は十分小さいとする）。この評価が <InlineMath math="\boldsymbol{u}" /> によらず一様であることが重要である。</p>
+                <p className="mt-2">格子による近似。<InlineMath math="\mathbb{R}^n" /> を1辺 <InlineMath math="\varepsilon" /> の格子の立方体に分け、<InlineMath math="E" /> に含まれるものを <InlineMath math="Q_1, \dots, Q_N" />（頂点を <InlineMath math="\boldsymbol{u}_k" />）、<InlineMath math="E" /> と交わるが <InlineMath math="E" /> に含まれないものを <InlineMath math="Q'_1, \dots, Q'_{N'}" /> とする。<InlineMath math="\partial E" /> の体積は <InlineMath math="0" /> であるから、<InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="N'\varepsilon^n \to 0" /> である。<InlineMath math="\boldsymbol{f}" /> は単射で連続であり、<InlineMath math="C^1" /> 級写像は零集合を零集合に写すので、<InlineMath math="\boldsymbol{f}(Q_k)" /> は境界を除いて互いに交わらない。<InlineMath math="D_\varepsilon = \bigcup_k\boldsymbol{f}(Q_k)" /> とおく。</p>
+                <p className="mt-2">積分の評価。<InlineMath math="g \circ \boldsymbol{f}" /> は <InlineMath math="E" /> 上で一様連続であるから、<InlineMath math="\mathrm{osc}(\varepsilon) = \sup\{|g(\boldsymbol{f}(\boldsymbol{u})) - g(\boldsymbol{f}(\boldsymbol{u}'))| : \boldsymbol{u}, \boldsymbol{u}' \in Q_k\} \to 0" /> である。各 <InlineMath math="k" /> について、<InlineMath math="\left|\displaystyle\int_{\boldsymbol{f}(Q_k)}g\,d\boldsymbol{x} - g(\boldsymbol{f}(\boldsymbol{u}_k))\,\mathrm{vol}(\boldsymbol{f}(Q_k))\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(\boldsymbol{f}(Q_k))" /> であり、式 (1) より <InlineMath math="\eta(\varepsilon) = (1 + 2\gamma)^n - 1 \to 0" /> に対して <InlineMath math="\big|\mathrm{vol}(\boldsymbol{f}(Q_k)) - |\det J(\boldsymbol{u}_k)|\varepsilon^n\big| \le \eta(\varepsilon)\,|\det J(\boldsymbol{u}_k)|\varepsilon^n" /> である。これを <InlineMath math="k" /> について足し、<InlineMath math="\sum_k\mathrm{vol}(\boldsymbol{f}(Q_k)) \le \mathrm{vol}(D)" /> および <InlineMath math="\sum_k|\det J(\boldsymbol{u}_k)|\varepsilon^n \le M^n\mathrm{vol}(K)" /> を用いると、</p>
+                <BlockMath math="\begin{aligned} &\left|\int_{D_\varepsilon}g\,d\boldsymbol{x} - \sum_kg(\boldsymbol{f}(\boldsymbol{u}_k))\,|\det J(\boldsymbol{u}_k)|\,\varepsilon^n\right| \\ &\quad \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(D) + \sup|g|\,\eta(\varepsilon)\,M^n\mathrm{vol}(K) \to 0 \end{aligned}" />
+                <p className="mt-2">を得る。右辺の和は、連続関数 <InlineMath math="(g \circ \boldsymbol{f})\,|\det J|" /> の <InlineMath math="E" /> 上のリーマン和であり（境界にかかる立方体の体積の和は <InlineMath math="0" /> に収束する）、<InlineMath math="\varepsilon \to 0" /> で <InlineMath math="\displaystyle\int_E g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J(\boldsymbol{u})|\,d\boldsymbol{u}" /> に収束する。</p>
+                <p className="mt-2">境界付近の寄与。<InlineMath math="D \setminus D_\varepsilon \subset \bigcup_l\boldsymbol{f}(Q'_l)" /> であり、式 (1) から <InlineMath math="\mathrm{vol}(D \setminus D_\varepsilon) \le \sum_l2^nM^n\varepsilon^n = 2^nM^nN'\varepsilon^n \to 0" /> である。よって <InlineMath math="\left|\displaystyle\int_Dg - \int_{D_\varepsilon}g\right| \le \sup|g|\cdot\mathrm{vol}(D \setminus D_\varepsilon) \to 0" /> である。以上を合わせて、等式が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <p>
-                曲率の定義は弧長パラメータを前提としています。一般のパラメータで表された曲線についても、曲率を直接計算できる公式を導いておきます。
+                一次変換による変数変換は、領域を簡単な形に直すために有効です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 10.4-1 (一般のパラメータでの曲率の公式)">
-                <p><InlineMath math="\boldsymbol{r}(t)" /> を <InlineMath math="C^2" /> 級の正則曲線とする。<InlineMath math="\boldsymbol{r}" /> を弧長パラメータで表したときの曲率は</p>
-                <BlockMath math="\kappa = \frac{\|\boldsymbol{r}' \times \boldsymbol{r}''\|}{\|\boldsymbol{r}'\|^3}" />
-                <p className="mt-2">で与えられる（3次元の場合）。平面曲線 <InlineMath math="\boldsymbol{r}(t) = (x(t), y(t))" /> では</p>
-                <BlockMath math="\kappa = \frac{|x'y'' - y'x''|}{(x'^2 + y'^2)^{3/2}}" />
+            <ContentBox type="example" title="Example 10.4-1 (一次変換による変数変換)">
+                <p><InlineMath math="D = \{|x| + |y| \le 1\}" /> 上で <InlineMath math="\displaystyle\iint_D(x^2 - y^2)\,dA" /> を求める。<InlineMath math="u = x + y" />、<InlineMath math="v = x - y" /> とおくと <InlineMath math="|x| + |y| = \max(|u|, |v|)" /> であるから、<InlineMath math="D" /> は <InlineMath math="E = [-1,1]^2" /> に対応する。逆変換 <InlineMath math="x = \dfrac{u + v}{2}" />、<InlineMath math="y = \dfrac{u - v}{2}" /> のヤコビ行列式の絶対値は <InlineMath math="\dfrac{1}{2}" /> であり、<InlineMath math="x^2 - y^2 = uv" /> であるから</p>
+                <BlockMath math="\begin{aligned} \iint_D(x^2 - y^2)\,dA &= \frac{1}{2}\iint_{[-1,1]^2}uv\,du\,dv \\ &= \frac{1}{2}\left(\int_{-1}^1u\,du\right)\left(\int_{-1}^1v\,dv\right) = 0 \end{aligned}" />
                 <p className="mt-2">である。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.4-2 (楕円領域の面積)">
+                <p><InlineMath math="x = au" />、<InlineMath math="y = bv" />（<InlineMath math="a, b > 0" />）とおくと、ヤコビ行列式は <InlineMath math="ab" /> であり、楕円領域 <InlineMath math="\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1" /> は単位円板 <InlineMath math="u^2 + v^2 \le 1" /> に対応する。よって楕円の面積は <InlineMath math="\displaystyle\iint dx\,dy = ab\iint_{u^2+v^2\le1}du\,dv = \pi ab" /> である。</p>
+            </ContentBox>
+
+            <p>
+                変数変換公式の証明の範囲について、最後に補足しておきます。
+            </p>
+
+            <ContentBox type="remark" title="変数変換公式の厳密性">
+                <p>変数変換公式は、ルベーグ積分の枠組みでより一般に（可測関数と一般の微分同相に対して）示すことができます（3-3 測度論）。この節の証明は、連続関数と <InlineMath math="C^1" /> 級の微分同相に対するものです。極座標変換のように、境界で単射性やヤコビ行列式の非零性が失われる場合は、Theorem 10.3-1 の証明のように、内側からの近似を用いて扱います。</p>
+            </ContentBox>
+
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">円柱座標・球座標</h2>
+
+            <p>
+                空間における代表的な座標系が<strong>円柱座標</strong>（Cylindrical coordinates）と<strong>球座標</strong>（Spherical coordinates, または極座標）です。それぞれのヤコビアンを計算して公式を導出します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 10.4-1 (円柱座標・球座標のヤコビアンと積分公式)">
+                <p className="font-bold">[円柱座標]</p>
+                <p>
+                    底面が極座標で高さが <InlineMath math="z" />。<InlineMath math="x = r \cos \theta, \ y = r \sin \theta, \ z = z" />。ヤコビアンは <InlineMath math="r" />。
+                </p>
+                <BlockMath math="dx \, dy \, dz = r \, dr \, d\theta \, dz" />
+
+                <p className="font-bold mt-4">[球座標]</p>
+                <p>
+                    原点からの距離 <InlineMath math="r" />、<InlineMath math="z" /> 軸の正の向きから測った天頂角 <InlineMath math="\phi" />（<InlineMath math="0 \le \phi \le \pi" />）、<InlineMath math="x" /> 軸からの偏角 <InlineMath math="\theta" />（<InlineMath math="0 \le \theta < 2\pi" />）。
+                </p>
+                <BlockMath math="x = r \sin \phi \cos \theta, \quad y = r \sin \phi \sin \theta, \quad z = r \cos \phi" />
+                <p>
+                    ヤコビアンの絶対値は <InlineMath math="r^2 \sin \phi" />。
+                </p>
+                <BlockMath math="dx \, dy \, dz = r^2 \sin \phi \, dr \, d\phi \, d\theta" />
+            </ContentBox>
+
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="v(t) = \|\boldsymbol{r}'(t)\|" /> とおく。弧長 <InlineMath math="s" /> について <InlineMath math="\dfrac{d}{ds} = \dfrac{1}{v}\dfrac{d}{dt}" /> であるから、</p>
-                <BlockMath math="\boldsymbol{r}_s = \frac{\boldsymbol{r}'}{v}, \qquad \boldsymbol{r}_{ss} = \frac{1}{v}\frac{d}{dt}\left(\frac{\boldsymbol{r}'}{v}\right) = \frac{\boldsymbol{r}''}{v^2} - \frac{v'\,\boldsymbol{r}'}{v^3}" />
-                <p className="mt-2">である。<InlineMath math="\boldsymbol{r}'" /> との外積をとると、平行なベクトル同士の外積は <InlineMath math="\boldsymbol{0}" /> であるから <InlineMath math="\boldsymbol{r}_s \times \boldsymbol{r}_{ss} = \dfrac{\boldsymbol{r}' \times \boldsymbol{r}''}{v^3}" /> である。<InlineMath math="\|\boldsymbol{r}_s\| = 1" /> より <InlineMath math="\boldsymbol{r}_s \cdot \boldsymbol{r}_{ss} = 0" />（単位ベクトルの導関数は元のベクトルと直交する）であるから、<InlineMath math="\|\boldsymbol{r}_s \times \boldsymbol{r}_{ss}\| = \|\boldsymbol{r}_s\|\,\|\boldsymbol{r}_{ss}\| = \kappa" /> となる。よって <InlineMath math="\kappa = \dfrac{\|\boldsymbol{r}' \times \boldsymbol{r}''\|}{v^3}" /> を得る。平面曲線では <InlineMath math="\boldsymbol{r}' \times \boldsymbol{r}'' = (0, 0, x'y'' - y'x'')" /> であるから、後半の式が従う。</p>
+                <p>
+                    Theorem 10.4-1 の公式に従い、<InlineMath math="3 \times 3" /> 行列式 <InlineMath math="J = \frac{\partial(x, y, z)}{\partial(r, \phi, \theta)}" /> を計算する。
+                </p>
+                <BlockMath math="\begin{aligned} J &= \det \begin{pmatrix} 
+                                    \frac{\partial x}{\partial r} & \frac{\partial x}{\partial \phi} & \frac{\partial x}{\partial \theta} \\
+                                    \frac{\partial y}{\partial r} & \frac{\partial y}{\partial \phi} & \frac{\partial y}{\partial \theta} \\
+                                    \frac{\partial z}{\partial r} & \frac{\partial z}{\partial \phi} & \frac{\partial z}{\partial \theta}
+                                \end{pmatrix} \\
+                                &= \det \begin{pmatrix} 
+                                    \sin \phi \cos \theta & r \cos \phi \cos \theta & -r \sin \phi \sin \theta \\
+                                    \sin \phi \sin \theta & r \cos \phi \sin \theta & r \sin \phi \cos \theta \\
+                                    \cos \phi & -r \sin \phi & 0
+                                \end{pmatrix}
+                                \end{aligned}" />
+                <p className="mt-2">
+                    サラスの公式（あるいは余因子展開）を用いて3行目で展開する。要素が <InlineMath math="0" /> の項が1つ消える。
+                </p>
+                <BlockMath math="\begin{aligned}
+                                    J &= \cos \phi \cdot \det \begin{pmatrix} r \cos \phi \cos \theta & -r \sin \phi \sin \theta \\ r \cos \phi \sin \theta & r \sin \phi \cos \theta \end{pmatrix} \\
+                                      &\quad - (-r \sin \phi) \cdot \det \begin{pmatrix} \sin \phi \cos \theta & -r \sin \phi \sin \theta \\ \sin \phi \sin \theta & r \sin \phi \cos \theta \end{pmatrix} + 0
+                                \end{aligned}" />
+                <p className="mt-2">
+                    それぞれの <InlineMath math="2 \times 2" /> 行列式を計算する。
+                </p>
+                <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>
+                        第1項の行列式：<br />
+                        <InlineMath math="(r \cos \phi \cos \theta)(r \sin \phi \cos \theta) - (-r \sin \phi \sin \theta)(r \cos \phi \sin \theta)" /><br />
+                        <InlineMath math="= r^2 \cos \phi \sin \phi \cos^2 \theta + r^2 \cos \phi \sin \phi \sin^2 \theta" /><br />
+                        <InlineMath math="= r^2 \cos \phi \sin \phi (\cos^2 \theta + \sin^2 \theta) = r^2 \cos \phi \sin \phi" />
+                    </li>
+                    <li>
+                        第2項の行列式：<br />
+                        <InlineMath math="(\sin \phi \cos \theta)(r \sin \phi \cos \theta) - (-r \sin \phi \sin \theta)(\sin \phi \sin \theta)" /><br />
+                        <InlineMath math="= r \sin^2 \phi \cos^2 \theta + r \sin^2 \phi \sin^2 \theta" /><br />
+                        <InlineMath math="= r \sin^2 \phi (\cos^2 \theta + \sin^2 \theta) = r \sin^2 \phi" />
+                    </li>
+                </ul>
+                <p className="mt-2">
+                    これらを代入して整理する：
+                </p>
+                <BlockMath math="\begin{aligned}
+                                    J &= \cos \phi \cdot (r^2 \cos \phi \sin \phi) + r \sin \phi \cdot (r \sin^2 \phi) \\
+                                    &= r^2 \cos^2 \phi \sin \phi + r^2 \sin^3 \phi \\
+                                    &= r^2 \sin \phi (\cos^2 \phi + \sin^2 \phi) \\
+                                    &= r^2 \sin \phi
+                                \end{aligned}" />
+                <p className="mt-2">
+                    天頂角の範囲は <InlineMath math="0 \le \phi \le \pi" /> であるため、常に <InlineMath math="\sin \phi \ge 0" /> である。よって絶対値記号は不要であり、体積要素は <InlineMath math="dV = r^2 \sin \phi \, dr \, d\phi \, d\theta" /> となる。
+                </p>
+                
+                <p>円柱座標 <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />、<InlineMath math="z = z" /> では、ヤコビ行列式は</p>
+                <BlockMath math="\frac{\partial(x,y,z)}{\partial(r,\theta,z)} = \det\begin{pmatrix}\cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\cos\theta & 0 \\ 0 & 0 & 1\end{pmatrix} = r" />
+                <p className="mt-2">であり、<InlineMath math="dV = r\,dr\,d\theta\,dz" /> を得る。</p>
+                
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                曲率の公式を具体的な曲線に適用してみましょう。
+                円柱座標・球座標の公式を、体積の計算に適用します。
             </p>
 
-            <ContentBox type="example" title="Example 10.4-2 (楕円の曲率)">
-                <p>楕円 <InlineMath math="\boldsymbol{r}(t) = (a\cos t, b\sin t)" />（<InlineMath math="a, b > 0" />）では、<InlineMath math="x' = -a\sin t" />、<InlineMath math="y' = b\cos t" />、<InlineMath math="x'' = -a\cos t" />、<InlineMath math="y'' = -b\sin t" /> であり、<InlineMath math="x'y'' - y'x'' = ab\sin^2 t + ab\cos^2 t = ab" /> である。よって</p>
-                <BlockMath math="\kappa = \frac{ab}{(a^2\sin^2 t + b^2\cos^2 t)^{3/2}}" />
-                <p className="mt-2">である。<InlineMath math="t = 0" /> では <InlineMath math="\kappa = \dfrac{ab}{b^3} = \dfrac{a}{b^2}" /> である。</p>
-            </ContentBox>
 
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">フルネ・セレ標構</h2>
-            <p>
-                次に、曲線上の各点において、曲線の性質を捉えるための3つの直交する単位ベクトルを定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 10.4-2 (フルネ・セレ標構)">
+            <ContentBox type="example" title="Example 10.4-3 (球の体積)">
                 <p>
-                    曲線 <InlineMath math="\mathbf{r}(s)" /> の各点に付随する、以下の3つの直交する単位ベクトルの組 <InlineMath math="\{\mathbf{T}, \mathbf{N}, \mathbf{B}\}" /> を<b>フルネ・セレ標構</b>と呼ぶ。
+                    半径 <InlineMath math="R" /> の球 <InlineMath math="D = \{(x, y, z) \mid x^2 + y^2 + z^2 \le R^2\}" /> の体積 <InlineMath math="V" /> を求めよ。
                 </p>
-                <ol className="list-decimal list-inside mt-2 space-y-4">
-                    <li>
-                        <b>単位接ベクトル (Tangent vector): <InlineMath math="\mathbf{T}(s)" /></b>
-                        <br />曲線の進行方向を示すベクトル。定義より初めから単位ベクトルである。
-                        <BlockMath math="\mathbf{T}(s) = \mathbf{r}'(s)" />
-                    </li>
-                    <li>
-                        <b>主法線ベクトル (Normal vector): <InlineMath math="\mathbf{N}(s)" /></b>
-                        <br />進行方向が「曲がる方向」を示すベクトル（<InlineMath math="\kappa \neq 0" /> とする）。<InlineMath math="\mathbf{T}'(s)" /> は <InlineMath math="\mathbf{T}(s)" /> に直交するため（※証明後述）、その向きを単位長にしたものとする。
-                        <BlockMath math="\mathbf{N}(s) = \frac{\mathbf{T}'(s)}{\|\mathbf{T}'(s)\|} = \frac{\mathbf{r}''(s)}{\kappa(s)}" />
-                    </li>
-                    <li>
-                        <b>従法線ベクトル (Binormal vector): <InlineMath math="\mathbf{B}(s)" /></b>
-                        <br /><InlineMath math="\mathbf{T}" /> と <InlineMath math="\mathbf{N}" /> の両方に直交するように外積で定義する。右手系の直交基底を構成する。
-                        <BlockMath math="\mathbf{B}(s) = \mathbf{T}(s) \times \mathbf{N}(s)" />
-                    </li>
-                </ol>
+                <p className="font-bold text-slate-700 dark:text-slate-300 mt-4">[解答]</p>
+                <p className="mt-2">
+                    球の体積は、領域 <InlineMath math="D" /> において定数関数 <InlineMath math="1" /> を三重積分したものである。<InlineMath math="V = \iiint_D 1 \, dx \, dy \, dz" />
+                </p>
+                <p className="mt-2">
+                    直交座標では複雑だが、球座標に変換すると積分領域 <InlineMath math="E" /> は <InlineMath math="0 \le r \le R" />、<InlineMath math="0 \le \phi \le \pi" />、<InlineMath math="0 \le \theta \le 2\pi" /> という直方体と同等の極めて単純な範囲となる。
+                </p>
+                <BlockMath math="\begin{aligned}
+                                    V &= \iiint_E 1 \cdot |J| \, dr \, d\phi \, d\theta \\
+                                    &= \int_0^{2\pi} \int_0^\pi \int_0^R r^2 \sin \phi \, dr \, d\phi \, d\theta
+                                \end{aligned}" />
+                <p className="mt-2">
+                    フビニの定理を用いて塁次積分を行う。被積分関数がそれぞれの変数の関数の積で、積分区間がすべて定数であるため、それぞれの積分の積に完全に分解できる。
+                </p>
+                <BlockMath math="\begin{aligned}
+                                    V &= \left( \int_0^{2\pi} d\theta \right) \left( \int_0^\pi \sin \phi \, d\phi \right) \left( \int_0^R r^2 \, dr \right) \\
+                                    &= [\theta]_0^{2\pi} \cdot [-\cos \phi]_0^\pi \cdot \left[ \frac{r^3}{3} \right]_0^R \\
+                                    &= (2\pi) \cdot (-\cos \pi - (-\cos 0)) \cdot \left( \frac{R^3}{3} \right) \\
+                                    &= 2\pi \cdot (1 + 1) \cdot \frac{R^3}{3} \\
+                                    &= \frac{4\pi R^3}{3}
+                                \end{aligned}" />
             </ContentBox>
 
-            <ContentBox type="example" title="Example 10.4-3 (円柱螺旋の標構)">
-                <p><InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t, t)" /> は <InlineMath math="\|\boldsymbol{r}'\| = \sqrt{2}" /> であるから、弧長パラメータは <InlineMath math="s = \sqrt{2}\,t" /> であり、<InlineMath math="\dfrac{d}{ds} = \dfrac{1}{\sqrt{2}}\dfrac{d}{dt}" /> である。このとき</p>
-                <BlockMath math="\boldsymbol{T} = \frac{1}{\sqrt{2}}(-\sin t, \cos t, 1), \qquad \frac{d\boldsymbol{T}}{ds} = \frac{1}{2}(-\cos t, -\sin t, 0)" />
-                <p className="mt-2">より <InlineMath math="\kappa = \dfrac{1}{2}" />、<InlineMath math="\boldsymbol{N} = (-\cos t, -\sin t, 0)" /> を得る。さらに</p>
-                <BlockMath math="\boldsymbol{B} = \boldsymbol{T} \times \boldsymbol{N} = \frac{1}{\sqrt{2}}(\sin t, -\cos t, 1)" />
-                <p className="mt-2">である。<InlineMath math="\boldsymbol{T} \cdot \boldsymbol{N} = \boldsymbol{T} \cdot \boldsymbol{B} = \boldsymbol{N} \cdot \boldsymbol{B} = 0" /> および <InlineMath math="\|\boldsymbol{T}\| = \|\boldsymbol{N}\| = \|\boldsymbol{B}\| = 1" /> が確かめられ、<InlineMath math="\{\boldsymbol{T}, \boldsymbol{N}, \boldsymbol{B}\}" /> は正規直交基底である。</p>
+            <ContentBox type="example" title="Example 10.4-4 (円柱座標を用いる積分)">
+                <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた領域は、円柱座標で <InlineMath math="0 \le r \le 2" />、<InlineMath math="r^2 \le z \le 4" /> と表される。その体積は</p>
+                <BlockMath math="\begin{aligned} \int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta &= \int_0^{2\pi}\!\!\int_0^2(4 - r^2)\,r\,dr\,d\theta \\ &= 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi \end{aligned}" />
+                <p className="mt-2">である。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">フルネ・セレの公式</h2>
-
-            <p>
-                曲線上を進んだとき、この「標構 <InlineMath math="\{\mathbf{T}, \mathbf{N}, \mathbf{B}\}" />」の向きが空間内でどのように変化して（回転して）いくかを表す微分方程式が、フルネ・セレの公式です。
-            </p>
-
-            <p>
-                公式には、曲線のねじれを表す量が現れます。これを捩率として定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 10.4-3 (捩率)">
-                <p>弧長パラメータの曲線で <InlineMath math="\kappa > 0" /> のとき、フルネ・セレ標構について</p>
-                <BlockMath math="\tau(s) = -\boldsymbol{B}'(s) \cdot \boldsymbol{N}(s)" />
-                <p className="mt-2">を<b>捩率</b>（torsion）という。曲線が接触平面（<InlineMath math="\boldsymbol{T}, \boldsymbol{N}" /> の張る平面）から離れていく度合いを表す。</p>
+            <ContentBox type="example" title="Example 10.4-5 (球殻上の積分)">
+                <p><InlineMath math="1 \le \sqrt{x^2 + y^2 + z^2} \le 2" /> 上で <InlineMath math="\dfrac{1}{x^2 + y^2 + z^2}" /> を積分する。球座標では被積分関数は <InlineMath math="\dfrac{1}{r^2}" /> であるから</p>
+                <BlockMath math="\begin{aligned} \iiint\frac{dV}{x^2 + y^2 + z^2} &= \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_1^2\frac{1}{r^2}\,r^2\sin\phi\,dr\,d\phi\,d\theta \\ &= 2\pi\cdot2\cdot1 = 4\pi \end{aligned}" />
+                <p className="mt-2">である。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 10.4-4 (円柱螺旋の捩率)">
-                <p>Example 10.4-3 の標構について、<InlineMath math="\dfrac{d\boldsymbol{B}}{ds} = \dfrac{1}{\sqrt{2}}\cdot\dfrac{1}{\sqrt{2}}(\cos t, \sin t, 0) = \dfrac{1}{2}(\cos t, \sin t, 0) = -\dfrac{1}{2}\boldsymbol{N}" /> である。したがって <InlineMath math="\tau = \dfrac{1}{2}" /> であり、曲率は <InlineMath math="\kappa = \dfrac{1}{2}" /> である。次の定理の公式 <InlineMath math="\boldsymbol{N}' = -\kappa\boldsymbol{T} + \tau\boldsymbol{B}" /> も確かめられる。実際、<InlineMath math="\boldsymbol{N}' = \dfrac{1}{\sqrt{2}}(\sin t, -\cos t, 0)" /> であり、<InlineMath math="-\dfrac{1}{2}\boldsymbol{T} + \dfrac{1}{2}\boldsymbol{B} = \dfrac{1}{2\sqrt{2}}(2\sin t, -2\cos t, 0)" /> と一致する。</p>
-            </ContentBox>
-
-            <p>
-                捩率を用いて、標構の変化を記述する公式を述べます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 10.4-1 (フルネ・セレの公式)">
-                <p>
-                    弧長パラメータ <InlineMath math="s" /> に対する標構の微分の関係式は、次のように行列で簡潔に表される。
-                </p>
-                <BlockMath math="\begin{pmatrix} \mathbf{T}'(s) \\ \mathbf{N}'(s) \\ \mathbf{B}'(s) \end{pmatrix} = \begin{pmatrix} 0 & \kappa(s) & 0 \\ -\kappa(s) & 0 & \tau(s) \\ 0 & -\tau(s) & 0 \end{pmatrix} \begin{pmatrix} \mathbf{T}(s) \\ \mathbf{N}(s) \\ \mathbf{B}(s) \end{pmatrix}" />
-                <p className="mt-2">
-                    ここで <InlineMath math="\tau(s)" /> （タウ）は<strong>捩率</strong>（torsion：れいりつ／ねじれりつ）と呼ばれるスカラー量であり、曲線が接触平面（<InlineMath math="\mathbf{T}, \mathbf{N}" /> が張る平面）から「浮き上がる（ねじれる）」度合いを表す。
-                </p>
-                <p>個別の式に書き下せば：</p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="\mathbf{T}' = \kappa \mathbf{N}" /></li>
-                    <li><InlineMath math="\mathbf{N}' = -\kappa \mathbf{T} + \tau \mathbf{B}" /></li>
-                    <li><InlineMath math="\mathbf{B}' = -\tau \mathbf{N}" /></li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    証明の要となるのは、「長さが常に <InlineMath math="1" /> であるベクトルの導関数は、元のベクトルと直交する」という補題である。
-                </p>
-                <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 font-bold">[補題の確認]</p>
-                <p className="mt-1">
-                    任意のベクトル関数 <InlineMath math="\mathbf{v}(s)" /> が <InlineMath math="\|\mathbf{v}(s)\|^2 = \mathbf{v}(s) \cdot \mathbf{v}(s) \equiv 1" /> を満たすとする。両辺を <InlineMath math="s" /> で微分すると
-                </p>
-                <BlockMath math="\frac{d}{ds} (\mathbf{v} \cdot \mathbf{v}) = \mathbf{v}' \cdot \mathbf{v} + \mathbf{v} \cdot \mathbf{v}' = 2(\mathbf{v} \cdot \mathbf{v}') = 0" />
-                <p className="mt-1">
-                    したがって、内積 <InlineMath math="\mathbf{v} \cdot \mathbf{v}' = 0" /> となり、<InlineMath math="\mathbf{v}" /> と <InlineMath math="\mathbf{v}'" /> は直交する。
-                </p>
-
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[式(1): <InlineMath math="\mathbf{T}'" /> の式の導出]</p>
-                <p className="mt-2">
-                    主法線の定義より <InlineMath math="\mathbf{N} = \frac{\mathbf{T}'}{\kappa}" /> である。これを移項すれば直ちに
-                </p>
-                <BlockMath math="\mathbf{T}' = \kappa \mathbf{N}" />
-                <p className="mt-2">
-                    が得られる。前述の補題により、<InlineMath math="\mathbf{T}'" /> は確かに <InlineMath math="\mathbf{T}" /> と直交しており（<InlineMath math="\mathbf{T} \cdot \mathbf{T}' = 0" />）、<InlineMath math="\mathbf{B}" /> 成分は持たない。
-                </p>
-
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[式(3): <InlineMath math="\mathbf{B}'" /> の式の導出と捩率の定義]</p>
-                <p className="mt-2">
-                    <InlineMath math="\mathbf{B}" /> も単位ベクトルなので、補題により <InlineMath math="\mathbf{B}' \cdot \mathbf{B} = 0" /> である。
-                    また、<InlineMath math="\mathbf{B}" /> は <InlineMath math="\mathbf{T}" /> と常に直交し続ける（<InlineMath math="\mathbf{T} \cdot \mathbf{B} \equiv 0" />）ので、これを微分して
-                </p>
-                <BlockMath math="\mathbf{T}' \cdot \mathbf{B} + \mathbf{T} \cdot \mathbf{B}' = (\kappa \mathbf{N}) \cdot \mathbf{B} + \mathbf{T} \cdot \mathbf{B}' = 0" />
-                <p className="mt-2">
-                    <InlineMath math="\mathbf{N}" /> と <InlineMath math="\mathbf{B}" /> は直交するから <InlineMath math="\mathbf{N} \cdot \mathbf{B} = 0" />。よって <InlineMath math="\mathbf{T} \cdot \mathbf{B}' = 0" /> となる。
-                </p>
-                <p className="mt-2">
-                    以上から、<InlineMath math="\mathbf{B}'" /> は <InlineMath math="\mathbf{B}" /> にも <InlineMath math="\mathbf{T}" /> にも直交するため、残る <InlineMath math="\mathbf{N}" /> の方向しか向き得ない。そこで、適当なスカラー関数 <InlineMath math="\tau(s)" /> を用いて
-                </p>
-                <BlockMath math="\mathbf{B}'(s) = -\tau(s) \mathbf{N}(s)" />
-                <p className="mt-2">
-                    と書くことができる。ここで <InlineMath math="\tau(s) = -\mathbf{B}'(s) \cdot \mathbf{N}(s)" /> は捩率（Definition 10.4-3）に他ならない。
-                </p>
-
-                <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[式(2): <InlineMath math="\mathbf{N}'" /> の式の導出]</p>
-                <p className="mt-2">
-                    基底 <InlineMath math="\{\mathbf{T}, \mathbf{N}, \mathbf{B}\}" /> は正規直交系であるため、任意のベクトルはこの3つのベクトルの線形結合として完全な分解ができる。
-                    <InlineMath math="\mathbf{N}'" /> を分解すると、
-                </p>
-                <BlockMath math="\mathbf{N}' = (\mathbf{N}' \cdot \mathbf{T})\mathbf{T} + (\mathbf{N}' \cdot \mathbf{N})\mathbf{N} + (\mathbf{N}' \cdot \mathbf{B})\mathbf{B}" />
-                <p className="mt-2">
-                    各係数を計算する。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="\mathbf{N}" /> は単位ベクトルなので、補題から <InlineMath math="\mathbf{N}' \cdot \mathbf{N} = 0" />。</li>
-                    <li><InlineMath math="\mathbf{N} \cdot \mathbf{T} \equiv 0" /> を微分すると、<InlineMath math="\mathbf{N}' \cdot \mathbf{T} + \mathbf{N} \cdot \mathbf{T}' = 0" />。よって <InlineMath math="\mathbf{N}' \cdot \mathbf{T} = -\mathbf{N} \cdot (\kappa \mathbf{N}) = -\kappa" />。</li>
-                    <li><InlineMath math="\mathbf{N} \cdot \mathbf{B} \equiv 0" /> を微分すると、<InlineMath math="\mathbf{N}' \cdot \mathbf{B} + \mathbf{N} \cdot \mathbf{B}' = 0" />。よって <InlineMath math="\mathbf{N}' \cdot \mathbf{B} = -\mathbf{N} \cdot (-\tau \mathbf{N}) = \tau" />。</li>
-                </ul>
-                <p className="mt-2">
-                    これを代入することで、
-                </p>
-                <BlockMath math="\mathbf{N}' = -\kappa \mathbf{T} + \tau \mathbf{B}" />
-                <p className="mt-2">
-                    が得られる。以上で係数行列が交代行列になり、式がすべて証明された。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                捩率が <InlineMath math="0" /> になるのはどのような場合かを、公式を用いて調べます。
-            </p>
-
-            <ContentBox type="example" title="Example 10.4-5 (平面曲線の捩率)">
-                <p>平面内の曲線では、<InlineMath math="\boldsymbol{T}" />、<InlineMath math="\boldsymbol{N}" /> がその平面内にあるので、<InlineMath math="\boldsymbol{B}" /> は平面の単位法線で定ベクトルである。よって <InlineMath math="\boldsymbol{B}' = \boldsymbol{0}" /> であり、<InlineMath math="\tau = 0" /> となる。逆に、<InlineMath math="\kappa > 0" /> の曲線で <InlineMath math="\tau \equiv 0" /> ならば <InlineMath math="\boldsymbol{B}' = \boldsymbol{0}" /> であるから <InlineMath math="\boldsymbol{B} = \boldsymbol{B}_0" /> は定ベクトルである。このとき <InlineMath math="(\boldsymbol{r} \cdot \boldsymbol{B}_0)' = \boldsymbol{T} \cdot \boldsymbol{B}_0 = 0" /> より <InlineMath math="\boldsymbol{r} \cdot \boldsymbol{B}_0" /> は定数であり、曲線は平面 <InlineMath math="\{\boldsymbol{x} : \boldsymbol{x} \cdot \boldsymbol{B}_0 = \text{定数}\}" /> の中にある。</p>
-            </ContentBox>
-
-            <p>
-                最後に、曲率と捩率の役割を整理しておきます。
-            </p>
-
-            <ContentBox type="remark" title="曲率と捩率による曲線の決定">
-                <p>曲率 <InlineMath math="\kappa(s)" /> と捩率 <InlineMath math="\tau(s)" /> は、曲線を合同変換（平行移動と回転）を除いて決定します。これを曲線論の基本定理といい、詳細は 3-14 微分幾何I で扱います。フルネ・セレ標構は、曲線に沿って動く直交座標系であり、その回転の速さが <InlineMath math="\kappa" /> と <InlineMath math="\tau" /> で与えられるのです。</p>
-            </ContentBox>
-
+            {/* まとめ */}
             <ContentBox type="note" title="§10.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>フルネ・セレ標構は、曲線自身に付随する「動く直交座標系」である。</li>
-                    <li>曲線の変化を外部の絶対座標から見るのではなく、曲線に寄り添って見るための視座を提供する。</li>
-                    <li>交代行列として表される方程式は、直交基底が「回転」しながら進む様子（微小回転）を正確に述べている。</li>
-                    <li><strong>曲線上の局所的な振る舞いは、2つのスカラー量「曲率 <InlineMath math="\kappa(s)" />」と「捩率 <InlineMath math="\tau(s)" />」に完全に集約される。（曲線の基本定理）</strong></li>
-                    <li>曲率と捩率は、フルネ・セレの公式により標構の変化を決め、平面曲線では捩率が <InlineMath math="0" /> になる。</li>
+                    <li>三重積分の変数変換では、微小体積要素はヤコビアンの絶対値 <InlineMath math="|J|" /> を掛けて変換される。</li>
+                    <li>円柱座標の体積要素は <InlineMath math="r \, dr \, d\theta \, dz" />、球座標の体積要素は <InlineMath math="r^2 \sin \phi \, dr \, d\phi \, d\theta" /> である。</li>
+                    <li>球座標変換は、球の体積計算など、球対称な領域や関数を扱う際に強力な威力を発揮する。</li>
+                    <li>変数変換公式のヤコビアンを用いると、円柱座標・球座標・一次変換などでの三重積分が計算できる。</li>
                 </ul>
             </ContentBox>
+
         </section>
     );
 }

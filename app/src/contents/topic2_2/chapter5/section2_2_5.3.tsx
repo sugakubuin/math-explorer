@@ -82,7 +82,7 @@ export default function HigherOrderDerivativesSchwarz() {
                 <p className="leading-relaxed">
                     次に <InlineMath math="g(y) = f_x(a + \theta_1 h, y)" /> に再度平均値定理を適用すると、ある <InlineMath math="\theta_2 \in (0, 1)" /> が存在して、
                 </p>
-                <BlockMath math="\Delta(h, k) = h \left[ k g'(b + \theta_2 k) \right] = hk f_{xy}(a + \theta_1 h, b + \theta_2 k)" />
+                <BlockMath math="\begin{aligned} \Delta(h, k) &= h \left[ k g'(b + \theta_2 k) \right] \\ &= hk f_{xy}(a + \theta_1 h, b + \theta_2 k) \end{aligned}" />
                 <p className="leading-relaxed mt-2">
                     <strong>2. <InlineMath math="y" /> について先に平均値定理を適用：</strong><br />
                     <InlineMath math="\psi(y) = f(a+h, y) - f(a, y)" /> とおくと、<InlineMath math="\Delta(h, k) = \psi(b+k) - \psi(b)" /> である。
@@ -142,8 +142,8 @@ export default function HigherOrderDerivativesSchwarz() {
                 <p className="leading-relaxed mt-2">
                     したがって、原点における2階混合偏微分は、
                 </p>
-                <BlockMath math="f_{xy}(0,0) = \lim_{k\to 0}\frac{f_x(0,k)-f_x(0,0)}{k} = \lim_{k\to 0}\frac{-k-0}{k} = -1" />
-                <BlockMath math="f_{yx}(0,0) = \lim_{h\to 0}\frac{f_y(h,0)-f_y(0,0)}{h} = \lim_{h\to 0}\frac{h-0}{h} = 1" />
+                <BlockMath math="\begin{aligned} f_{xy}(0,0) &= \lim_{k\to 0}\frac{f_x(0,k)-f_x(0,0)}{k} \\ &= \lim_{k\to 0}\frac{-k-0}{k} = -1 \end{aligned}" />
+                <BlockMath math="\begin{aligned} f_{yx}(0,0) &= \lim_{h\to 0}\frac{f_y(h,0)-f_y(0,0)}{h} \\ &= \lim_{h\to 0}\frac{h-0}{h} = 1 \end{aligned}" />
                 <p className="leading-relaxed mt-2">
                     なんと <InlineMath math="f_{xy}(0,0) = -1" />、<InlineMath math="f_{yx}(0,0) = 1" /> となり、<strong>一致しない</strong>。
                 </p>

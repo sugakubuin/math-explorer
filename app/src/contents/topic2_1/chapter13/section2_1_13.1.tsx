@@ -84,7 +84,7 @@ export default function SpectralDecompositionTheorem() {
 
             <ContentBox type="example" title="Example 13.1-2 （重複固有値をもつ場合）">
                 <p><InlineMath math="A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}" /> の固有値は <InlineMath math="2" />（固有ベクトル <InlineMath math="(1,1,1)^T" />）と <InlineMath math="-1" />（重複度 <InlineMath math="2" />）である。全成分が <InlineMath math="1" /> の行列を <InlineMath math="J" /> とすると、固有値 <InlineMath math="2" /> の固有空間への射影は <InlineMath math="P_1=\dfrac{1}{3}J" /> である。固有値 <InlineMath math="-1" /> の固有空間は <InlineMath math="(1,1,1)^T" /> の直交補空間（2次元）であるから、その射影は <InlineMath math="P_2=I-P_1" /> である。実際</p>
-                <BlockMath math="2P_1+(-1)P_2=2P_1-(I-P_1)=3P_1-I=J-I=A" />
+                <BlockMath math="\begin{aligned} 2P_1+(-1)P_2 &= 2P_1-(I-P_1) \\ &= 3P_1-I = J-I = A \end{aligned}" />
                 <p className="mt-2">となる。重複固有値 <InlineMath math="-1" /> に対する <InlineMath math="P_2" /> は階数 <InlineMath math="2" /> の射影行列であり、固有ベクトルの選び方によらず定まる。</p>
             </ContentBox>
 

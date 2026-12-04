@@ -33,7 +33,7 @@ export default function IntegrationByParts() {
                     積の微分法則 <InlineMath math="\displaystyle \{f(x)g(x)\}' = f'(x)g(x) + f(x)g'(x)" /> が出発点です。
                     両辺を <InlineMath math="x" /> について積分すると：
                 </p>
-                <BlockMath math="\int \{f(x)g(x)\}' \, dx = \int f'(x)g(x) \, dx + \int f(x)g'(x) \, dx" />
+                <BlockMath math="\begin{aligned} \int \{f(x)g(x)\}' \, dx &= \int f'(x)g(x) \, dx \\ &\quad + \int f(x)g'(x) \, dx \end{aligned}" />
                 <p>
                     左辺は <InlineMath math="f(x)g(x)" /> の微分を積分したものであるため、そのまま元の関数 <InlineMath math="f(x)g(x)" /> に戻ります。
                 </p>
@@ -71,7 +71,7 @@ export default function IntegrationByParts() {
                     <InlineMath math="g(x) = x \implies g'(x) = 1" />
                 </p>
                 <p>公式に当てはめる：</p>
-                <BlockMath math="\begin{aligned} \int \underbrace{(\sin x)}_{f'} \cdot \underbrace{x}_{g} \, dx &= \underbrace{(-\cos x)}_{f} \cdot \underbrace{x}_{g} - \int \underbrace{(-\cos x)}_{f} \cdot \underbrace{(x)'}_{g'} \, dx \\ &= -x \cos x - \int (-\cos x \cdot 1) \, dx \\ &= -x \cos x + \int \cos x \, dx \\ &= -x \cos x + \sin x + C \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\int \underbrace{(\sin x)}_{f'} \cdot \underbrace{x}_{g} \, dx \\ &\quad = \underbrace{(-\cos x)}_{f} \cdot \underbrace{x}_{g} - \int \underbrace{(-\cos x)}_{f} \cdot \underbrace{(x)'}_{g'} \, dx \\ &\quad = -x \cos x - \int (-\cos x \cdot 1) \, dx \\ &\quad = -x \cos x + \int \cos x \, dx \\ &\quad = -x \cos x + \sin x + C \end{aligned}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -89,7 +89,7 @@ export default function IntegrationByParts() {
                 <p>
                     関数 <InlineMath math="f(x), g(x)" /> が区間 <InlineMath math="[a, b]" /> で微分可能であり、導関数が連続であるとき：
                 </p>
-                <BlockMath math="\int_a^b f'(x) g(x) \, dx = \Big[ f(x) g(x) \Big]_a^b - \int_a^b f(x) g'(x) \, dx" />
+                <BlockMath math="\begin{aligned} \int_a^b f'(x) g(x) \, dx &= \Big[ f(x) g(x) \Big]_a^b \\ &\quad - \int_a^b f(x) g'(x) \, dx \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.5-2 （対数関数の積分）">

@@ -8,30 +8,34 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="12" number={1}>
-                    <p>長方形領域上の連続関数に関するフビニの定理を述べよ。また、<InlineMath math="\iint_{[0,1] \times [0,2]} xy^2\,dx\,dy" /> を求めよ。</p>
+                    <p>スカラー場の線積分を、曲線のパラメータ表示を用いて計算する公式を述べよ。また、原点から点 <InlineMath math="(1, 1)" /> への線分 <InlineMath math="C" /> について <InlineMath math="\int_C (x + y)\,ds" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f" /> が <InlineMath math="D = [a, b] \times [c, d]" /> 上で連続ならば、二重積分はどちらの順序の累次積分とも等しい（Theorem 12.2-1）。</p>
-                        <BlockMath math="\iint_D f\,dx\,dy = \int_a^b\left(\int_c^d f\,dy\right)dx = \int_c^d\left(\int_a^b f\,dx\right)dy" />
-                        <p className="mt-2">被積分関数が <InlineMath math="x" /> の関数と <InlineMath math="y" /> の関数の積なので</p>
-                        <BlockMath math="\int_0^1 x\,dx\int_0^2 y^2\,dy = \frac{1}{2} \cdot \frac{8}{3} = \frac{4}{3}" />
-                        <p className="mt-2">である。</p>
+                        <p><InlineMath math="C" /> が正則曲線 <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）で表されるとき</p>
+                        <BlockMath math="\int_C f\,ds = \int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" />
+                        <p className="mt-2">である（Proposition 12.1-1）。</p>
+                        <p className="mt-2"><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \leq t \leq 1" />）とすると <InlineMath math="\|\boldsymbol{r}'\| = \sqrt{2}" /> なので、<InlineMath math="\int_0^1 2t\sqrt{2}\,dt = \sqrt{2}" /> である（Example 12.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={2}>
-                    <p>二重積分の極座標変換の公式と、ガウス積分の値を述べよ。</p>
+                    <p>ベクトル場の線積分の定義を述べよ。また、線積分の基本定理（経路独立性）を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="D" /> が極座標で <InlineMath math="E = \{\alpha \leq \theta \leq \beta,\ r_1(\theta) \leq r \leq r_2(\theta)\}" /> と表されるとき</p>
-                        <BlockMath math="\iint_D f(x, y)\,dx\,dy = \int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta" />
-                        <p className="mt-2">である（Theorem 12.3-1）。ガウス積分は <InlineMath math="\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}" /> である（Theorem 12.3-2）。</p>
+                        <p>向き付けられた曲線 <InlineMath math="C" /> が <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）で表されるとき、<InlineMath math="\int_C \boldsymbol{F} \cdot d\boldsymbol{r} = \int_a^b \boldsymbol{F}(\boldsymbol{r}(t)) \cdot \boldsymbol{r}'(t)\,dt" /> である（Definition 12.2-1）。</p>
+                        <p className="mt-2">開領域 <InlineMath math="D" /> 上の連続なベクトル場 <InlineMath math="\boldsymbol{F}" /> について、次の 3 条件は同値である（Theorem 12.2-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="\boldsymbol{F} = \nabla f" /> となるポテンシャル <InlineMath math="f" /> が存在する。</p>
+                        <p className="mt-4">(2) 線積分は始点と終点だけで決まり、経路によらない。</p>
+                        <p className="mt-4">(3) <InlineMath math="D" /> 内の任意の閉曲線に沿う線積分は <InlineMath math="0" /> である。</p>
+                        <p className="mt-4">(1) のとき、始点 <InlineMath math="\boldsymbol{p}" /> から終点 <InlineMath math="\boldsymbol{q}" /> への曲線 <InlineMath math="C" /> について <InlineMath math="\int_C \boldsymbol{F} \cdot d\boldsymbol{r} = f(\boldsymbol{q}) - f(\boldsymbol{p})" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={3}>
-                    <p>ガンマ関数とベータ関数の定義、および両者の関係を述べよ。また、<InlineMath math="\Gamma(1)" />、<InlineMath math="\Gamma(2)" />、<InlineMath math="B(1, 1)" /> を求めて関係式を確かめよ。</p>
+                    <p>グリーンの定理を述べよ。また、それから得られる面積の公式を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" />、<InlineMath math="p, q > 0" /> について <InlineMath math="B(p, q) = \int_0^1 t^{p-1}(1 - t)^{q-1}\,dt" /> である（Definition 12.5-3）。<InlineMath math="B(p, q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p + q)}" /> が成り立つ（Theorem 12.5-1）。</p>
-                        <p className="mt-2"><InlineMath math="\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="\Gamma(2) = \int_0^\infty te^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="B(1, 1) = \int_0^1 dt = 1" /> である。<InlineMath math="\frac{\Gamma(1)\Gamma(1)}{\Gamma(2)} = 1 = B(1, 1)" /> となる。</p>
+                        <p><InlineMath math="D" /> を区分的に滑らかな境界をもつ有界閉領域とし、境界 <InlineMath math="\partial D" /> に正の向き（領域を左手に見る向き）をつける。<InlineMath math="P, Q" /> が <InlineMath math="D" /> を含む開集合上で <InlineMath math="C^1" /> 級ならば</p>
+                        <BlockMath math="\oint_{\partial D} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy" />
+                        <p className="mt-2">である（Theorem 12.4-1）。</p>
+                        <p className="mt-2"><InlineMath math="Q = x" />、<InlineMath math="P = 0" /> とすると右辺は面積になり、面積は <InlineMath math="\oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> と表される（Corollary 12.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -40,38 +44,40 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="12" number={4}>
-                    <p>積分の順序を交換して、<InlineMath math="\int_0^1\left(\int_{\sqrt{y}}^1 \sqrt{1 + x^3}\,dx\right)dy" /> を求めよ。</p>
+                    <p>ベクトル場 <InlineMath math="\boldsymbol{F} = (y, 2x)" /> の、単位円を反時計回りに 1 周する線積分を、直接計算せよ。また、グリーンの定理で確かめよ。</p>
                     <ExerciseSolution>
-                        <p>積分領域は <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="\sqrt{y} \leq x \leq 1" /> であり、これは <InlineMath math="0 \leq x \leq 1" />、<InlineMath math="0 \leq y \leq x^2" /> と同じである（Proposition 12.2-1）。よって</p>
-                        <BlockMath math="\int_0^1\left(\int_0^{x^2} \sqrt{1 + x^3}\,dy\right)dx = \int_0^1 x^2\sqrt{1 + x^3}\,dx = \Bigl[\frac{2}{9}(1 + x^3)^{3/2}\Bigr]_0^1 = \frac{2}{9}(2\sqrt{2} - 1)" />
-                        <p className="mt-2">である。内側の積分を <InlineMath math="x" /> で行う元の順序では計算できない（§12.2 備考）。</p>
+                        <p><InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t)" />（<InlineMath math="0 \leq t \leq 2\pi" />）とすると、<InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = \sin t(-\sin t) + 2\cos t\cos t" /> である（Definition 12.2-1）。</p>
+                        <BlockMath math="\int_0^{2\pi} (2\cos^2 t - \sin^2 t)\,dt = 2\pi - \pi = \pi" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">グリーンの定理（Theorem 12.4-1）では、<InlineMath math="\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 2 - 1 = 1" /> なので、右辺は単位円板の面積 <InlineMath math="\pi" /> であり、一致する（Example 12.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={5}>
-                    <p><InlineMath math="D = \{(x, y) \mid 1 \leq x^2 + y^2 \leq 4\}" /> とする。<InlineMath math="\iint_D \frac{1}{x^2 + y^2}\,dx\,dy" /> を求めよ。</p>
+                    <p><InlineMath math="\boldsymbol{F} = (2xy + 1,\ x^2 + 3y^2)" /> のポテンシャル関数を求め、原点から点 <InlineMath math="(1, 2)" /> への任意の経路に沿う線積分の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="D" /> は極座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="1 \leq r \leq 2" /> に対応する。Theorem 12.3-1 より</p>
-                        <BlockMath math="\int_0^{2\pi}\int_1^2 \frac{1}{r^2}\,r\,dr\,d\theta = 2\pi\bigl[\ln r\bigr]_1^2 = 2\pi\ln 2" />
-                        <p className="mt-2">である。</p>
+                        <p><InlineMath math="f_x = 2xy + 1" /> を <InlineMath math="x" /> で積分すると <InlineMath math="f = x^2y + x + h(y)" /> である。<InlineMath math="f_y = x^2 + h'(y) = x^2 + 3y^2" /> より <InlineMath math="h(y) = y^3" /> としてよい。よって <InlineMath math="f = x^2y + x + y^3" /> はポテンシャルであり、<InlineMath math="\boldsymbol{F}" /> は保存力場である（Definition 12.2-2）。</p>
+                        <p className="mt-2">Theorem 12.2-1 より、線積分は経路によらず</p>
+                        <BlockMath math="f(1, 2) - f(0, 0) = 2 + 1 + 8 = 11" />
+                        <p className="mt-2">である（Example 12.2-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={6}>
-                    <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた立体の体積を、円柱座標を用いて求めよ。</p>
+                    <p>グリーンの定理を用いて、<InlineMath math="\oint_C (x^2 - y)\,dx + (x + y^2)\,dy" /> を求めよ。ここで <InlineMath math="C" /> は正方形 <InlineMath math="[0, 1] \times [0, 1]" /> の境界を反時計回りに 1 周する曲線である。</p>
                     <ExerciseSolution>
-                        <p>立体は円柱座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="0 \leq r \leq 2" />、<InlineMath math="r^2 \leq z \leq 4" /> と表される。<InlineMath math="dx\,dy\,dz = r\,dr\,d\theta\,dz" />（Proposition 12.4-1）より</p>
-                        <BlockMath math="V = \int_0^{2\pi}\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi\Bigl[2r^2 - \frac{r^4}{4}\Bigr]_0^2 = 2\pi(8 - 4) = 8\pi" />
-                        <p className="mt-2">である（Example 12.4-4）。</p>
+                        <p><InlineMath math="P = x^2 - y" />、<InlineMath math="Q = x + y^2" /> なので、<InlineMath math="\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1 - (-1) = 2" /> である。Theorem 12.4-1 より</p>
+                        <BlockMath math="\oint_C P\,dx + Q\,dy = \iint_{[0,1]^2} 2\,dx\,dy = 2" />
+                        <p className="mt-2">である（Example 12.4-2）。4 本の辺を個別にパラメータ表示して計算するよりも簡単である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={7}>
-                    <p>広義重積分 <InlineMath math="\iint_{\mathbb{R}^2} \frac{1}{(1 + x^2 + y^2)^2}\,dx\,dy" /> を求めよ。</p>
+                    <p>曲面 <InlineMath math="S" />：<InlineMath math="z = x^2 + y^2" />（<InlineMath math="x^2 + y^2 \leq 1" />）に、<InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v" /> の向き（上向き）をつける。ベクトル場 <InlineMath math="\boldsymbol{F} = (x, y, z)" /> の <InlineMath math="S" /> を通る流束を求めよ。</p>
                     <ExerciseSolution>
-                        <p>原点中心、半径 <InlineMath math="R" /> の円板 <InlineMath math="D_R" /> 上の積分を極座標で計算すると</p>
-                        <BlockMath math="\int_0^{2\pi}\int_0^R \frac{r}{(1 + r^2)^2}\,dr\,d\theta = 2\pi\Bigl[-\frac{1}{2(1 + r^2)}\Bigr]_0^R = \pi\left(1 - \frac{1}{1 + R^2}\right)" />
-                        <p className="mt-2">である。被積分関数は正なので、<InlineMath math="R \to \infty" /> の極限が広義重積分の値であり（Definition 12.5-1、Example 12.5-1）、値は <InlineMath math="\pi" /> である。</p>
+                        <p><InlineMath math="\boldsymbol{r}(u, v) = (u, v, u^2 + v^2)" /> とすると <InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v = (-2u, -2v, 1)" /> で、第 3 成分が正なので上向きである。Proposition 12.3-1 より、流束は</p>
+                        <BlockMath math="\begin{aligned} \iint_D \boldsymbol{F} \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv &= \iint_D (-2u^2 - 2v^2 + u^2 + v^2)\,du\,dv \\ &= -\iint_D (u^2 + v^2)\,du\,dv \end{aligned}" />
+                        <p className="mt-2">である。極座標で <InlineMath math="-\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = -\frac{\pi}{2}" /> である（Example 12.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -80,36 +86,39 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="12" number={8}>
-                    <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> が成り立つことを示せ。さらに、<InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="\Gamma(n + 1) = n!" /> であることを示せ。</p>
+                    <p><InlineMath math="C" /> を正則曲線 <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）、<InlineMath math="\varphi: [\alpha, \beta] \to [a, b]" /> を <InlineMath math="\varphi' > 0" /> の <InlineMath math="C^1" /> 級全単射とし、<InlineMath math="\tilde{\boldsymbol{r}}(\tau) = \boldsymbol{r}(\varphi(\tau))" /> とおく。連続関数 <InlineMath math="f" /> について</p>
+                    <BlockMath math="\begin{aligned} &\int_\alpha^\beta f(\tilde{\boldsymbol{r}}(\tau))\|\tilde{\boldsymbol{r}}'(\tau)\|\,d\tau \\ &\quad = \int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt \end{aligned}" />
+                    <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="0 < \varepsilon < R" /> として部分積分を行うと</p>
-                        <BlockMath math="\int_\varepsilon^R t^se^{-t}\,dt = \bigl[-t^se^{-t}\bigr]_\varepsilon^R + s\int_\varepsilon^R t^{s-1}e^{-t}\,dt" />
-                        <p className="mt-2">である。<InlineMath math="s > 0" /> より <InlineMath math="\varepsilon^se^{-\varepsilon} \to 0" />（<InlineMath math="\varepsilon \to 0+" />）であり、<InlineMath math="R^se^{-R} \to 0" />（<InlineMath math="R \to \infty" />）である。後者は、指数関数が任意のべきより速く増大することによる（Proposition 2.4-1 の繰り返し）。極限をとると <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> を得る（Definition 12.5-3）。</p>
-                        <p className="mt-2"><InlineMath math="\Gamma(1) = 1" />（問題 12.3）なので、帰納法により <InlineMath math="\Gamma(n + 1) = n\Gamma(n) = n \cdot (n - 1)! = n!" /> である。</p>
+                        <p>連鎖律より <InlineMath math="\tilde{\boldsymbol{r}}'(\tau) = \boldsymbol{r}'(\varphi(\tau))\varphi'(\tau)" /> であり、<InlineMath math="\varphi' > 0" /> なので <InlineMath math="\|\tilde{\boldsymbol{r}}'(\tau)\| = \|\boldsymbol{r}'(\varphi(\tau))\|\varphi'(\tau)" /> である。よって左辺は</p>
+                        <BlockMath math="\begin{aligned} &\int_\alpha^\beta f(\boldsymbol{r}(\varphi(\tau))) \\ &\qquad \times \|\boldsymbol{r}'(\varphi(\tau))\|\varphi'(\tau)\,d\tau \end{aligned}" />
+                        <p className="mt-2">である。置換積分 <InlineMath math="t = \varphi(\tau)" /> を行うと、<InlineMath math="\varphi(\alpha) = a" />、<InlineMath math="\varphi(\beta) = b" /> より右辺に等しい。</p>
+                        <p className="mt-2">したがってスカラー場の線積分はパラメータの取り方によらない（Proposition 12.1-1、§12.1 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={9}>
-                    <p>ベータ関数の値 <InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right)" /> を置換積分で計算し、ベータ関数とガンマ関数の関係を用いて <InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> を示せ。</p>
+                    <p><InlineMath math="\mathbb{R}^2 \setminus \{(0, 0)\}" /> 上のベクトル場 <InlineMath math="\boldsymbol{F} = \left(\frac{-y}{x^2 + y^2},\ \frac{x}{x^2 + y^2}\right)" /> について、<InlineMath math="\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}" /> が成り立つが、<InlineMath math="\boldsymbol{F}" /> はこの領域で保存力場でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^1 \frac{dt}{\sqrt{t(1 - t)}}" /> において <InlineMath math="t = \sin^2\theta" />（<InlineMath math="0 < \theta < \frac{\pi}{2}" />）とおくと、<InlineMath math="dt = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{t(1 - t)} = \sin\theta\cos\theta" /> なので</p>
-                        <BlockMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^{\pi/2} 2\,d\theta = \pi" />
-                        <p className="mt-2">である。</p>
-                        <p className="mt-2">Theorem 12.5-1 と <InlineMath math="\Gamma(1) = 1" /> より、<InlineMath math="\Gamma\left(\frac{1}{2}\right)^2 = \Gamma(1)B\left(\frac{1}{2}, \frac{1}{2}\right) = \pi" /> である。<InlineMath math="\Gamma\left(\frac{1}{2}\right)" /> は正の関数の積分なので正であり、<InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> である。これはガウス積分（Theorem 12.3-2）と <InlineMath math="t = x^2" /> の置換から得られる値と一致する（Example 12.5-6）。</p>
+                        <p><InlineMath math="s = x^2 + y^2" /> とおくと</p>
+                        <BlockMath math="\begin{aligned} \frac{\partial Q}{\partial x} &= \frac{s - 2x^2}{s^2} = \frac{y^2 - x^2}{s^2}, \\ \frac{\partial P}{\partial y} &= \frac{-s + 2y^2}{s^2} = \frac{y^2 - x^2}{s^2} \end{aligned}" />
+                        <p className="mt-2">であり、両者は等しい。</p>
+                        <p className="mt-2">一方、単位円を反時計回りに 1 周する <InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t)" /> に沿うと</p>
+                        <BlockMath math="\oint \boldsymbol{F} \cdot d\boldsymbol{r} = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\,dt = 2\pi \neq 0" />
+                        <p className="mt-2">である。閉曲線に沿う線積分が <InlineMath math="0" /> でないので、Theorem 12.2-1 より <InlineMath math="\boldsymbol{F}" /> は保存力場でない。</p>
+                        <p className="mt-2">領域が原点を除いているため、単位円の内部全体ではグリーンの定理が使えない。条件 <InlineMath math="Q_x = P_y" /> だけでは保存力場とは限らない（§12.2 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={10}>
-                    <p><InlineMath math="\alpha > 0" /> とし、<InlineMath math="D = \{(x, y) \mid 0 < x^2 + y^2 \leq 1\}" /> とする。広義重積分 <InlineMath math="\iint_D \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}}" /> は、<InlineMath math="\alpha < 2" /> のとき収束し、<InlineMath math="\alpha \geq 2" /> のとき発散することを示せ。</p>
+                    <p>原点 <InlineMath math="O" />、点 <InlineMath math="A(x_1, y_1)" />、点 <InlineMath math="B(x_2, y_2)" /> が反時計回りに並ぶ三角形の面積が <InlineMath math="\frac{1}{2}(x_1y_2 - x_2y_1)" /> であることを、線積分による面積の公式を用いて示せ。</p>
                     <ExerciseSolution>
-                        <p>被積分関数は原点で無限大に発散するので、<InlineMath math="D_\varepsilon = \{\varepsilon^2 \leq x^2 + y^2 \leq 1\}" /> 上の積分の <InlineMath math="\varepsilon \to 0+" /> の極限を考える（Definition 12.5-2）。極座標で</p>
-                        <BlockMath math="\iint_{D_\varepsilon} \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}} = 2\pi\int_\varepsilon^1 r^{1 - \alpha}\,dr" />
-                        <p className="mt-2">である（Theorem 12.3-1）。</p>
-                        <p className="mt-2"><InlineMath math="\alpha < 2" /> のとき：<InlineMath math="2\pi\Bigl[\frac{r^{2 - \alpha}}{2 - \alpha}\Bigr]_\varepsilon^1 = \frac{2\pi}{2 - \alpha}(1 - \varepsilon^{2 - \alpha}) \to \frac{2\pi}{2 - \alpha}" /> なので収束する。</p>
-                        <p className="mt-2"><InlineMath math="\alpha = 2" /> のとき：<InlineMath math="2\pi\int_\varepsilon^1 \frac{dr}{r} = -2\pi\ln\varepsilon \to \infty" /> なので発散する。</p>
-                        <p className="mt-2"><InlineMath math="\alpha > 2" /> のとき：<InlineMath math="\frac{2\pi}{\alpha - 2}(\varepsilon^{2 - \alpha} - 1) \to \infty" /> なので発散する（Example 12.5-2）。</p>
+                        <p>Corollary 12.4-1 より、面積は <InlineMath math="S = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> である。点 <InlineMath math="\boldsymbol{p}" /> から点 <InlineMath math="\boldsymbol{q}" /> への線分 <InlineMath math="\boldsymbol{r}(t) = \boldsymbol{p} + t(\boldsymbol{q} - \boldsymbol{p})" />（<InlineMath math="0 \leq t \leq 1" />）に沿う積分を計算する。<InlineMath math="\boldsymbol{d} = \boldsymbol{q} - \boldsymbol{p}" /> とおくと</p>
+                        <BlockMath math="\begin{aligned} \int_0^1 \bigl((p_1 + td_1)d_2 - (p_2 + td_2)d_1\bigr)\,dt &= p_1d_2 - p_2d_1 \\ &= p_1q_2 - p_2q_1 \end{aligned}" />
+                        <p className="mt-2">である（<InlineMath math="t" /> を含む項は打ち消し合う）。</p>
+                        <p className="mt-2">境界は <InlineMath math="O \to A \to B \to O" /> である。<InlineMath math="O" /> を端点とする線分 <InlineMath math="O \to A" />、<InlineMath math="B \to O" /> では、上の式で <InlineMath math="\boldsymbol{p}" /> または <InlineMath math="\boldsymbol{q}" /> が原点なので値は <InlineMath math="0" /> である。<InlineMath math="A \to B" /> では値は <InlineMath math="x_1y_2 - x_2y_1" /> である。よって <InlineMath math="S = \frac{1}{2}(x_1y_2 - x_2y_1)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

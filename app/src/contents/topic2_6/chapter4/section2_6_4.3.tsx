@@ -26,9 +26,9 @@ export default function ComplexRoots() {
 
             <ContentBox type="example" title="Example 4.3-1 (複素指数関数の微分)">
                 <p><InlineMath math="\lambda = \alpha + i\beta" /> とする。実部と虚部をそれぞれ微分すると</p>
-                <BlockMath math="(e^{\alpha x}\cos\beta x)' = e^{\alpha x}(\alpha\cos\beta x - \beta\sin\beta x), \quad (e^{\alpha x}\sin\beta x)' = e^{\alpha x}(\alpha\sin\beta x + \beta\cos\beta x)" />
+                <BlockMath math="\begin{aligned} (e^{\alpha x}\cos\beta x)' &= e^{\alpha x}(\alpha\cos\beta x - \beta\sin\beta x), \\ (e^{\alpha x}\sin\beta x)' &= e^{\alpha x}(\alpha\sin\beta x + \beta\cos\beta x) \end{aligned}" />
                 <p className="mt-2">である。一方</p>
-                <BlockMath math="\lambda e^{\lambda x} = (\alpha + i\beta)e^{\alpha x}(\cos\beta x + i\sin\beta x) = e^{\alpha x}\bigl[(\alpha\cos\beta x - \beta\sin\beta x) + i(\alpha\sin\beta x + \beta\cos\beta x)\bigr]" />
+                <BlockMath math="\begin{aligned} \lambda e^{\lambda x} &= (\alpha + i\beta)e^{\alpha x}(\cos\beta x + i\sin\beta x) \\ &= e^{\alpha x}\bigl[(\alpha\cos\beta x - \beta\sin\beta x) + i(\alpha\sin\beta x + \beta\cos\beta x)\bigr] \end{aligned}" />
                 <p className="mt-2">であるから、<InlineMath math="(e^{\lambda x})' = \lambda e^{\lambda x}" /> が成り立つ。複素指数関数も、実数の場合と同じ微分公式をみたす。</p>
 
             </ContentBox>
@@ -73,7 +73,7 @@ export default function ComplexRoots() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\lambda = \alpha + i\beta" /> とする。Example 4.3-1 より <InlineMath math="(e^{\lambda x})' = \lambda e^{\lambda x}" /> であり、複素数の定数倍の微分も実数の場合と同様なので、Proposition 4.1-1 の証明と同じ帰納法で <InlineMath math="D^ke^{\lambda x} = \lambda^ke^{\lambda x}" />、したがって <InlineMath math="p(D)e^{\lambda x} = p(\lambda)e^{\lambda x} = 0" /> を得る。Proposition 4.3-1 より、実部 <InlineMath math="y_1 = e^{\alpha x}\cos\beta x" /> と虚部 <InlineMath math="y_2 = e^{\alpha x}\sin\beta x" /> は実数値の解である。</p>
                 <p className="mt-2">ロンスキアンを計算すると、Example 4.3-1 の導関数を使って</p>
-                <BlockMath math="W[y_1, y_2] = e^{2\alpha x}\bigl[\cos\beta x(\alpha\sin\beta x + \beta\cos\beta x) - \sin\beta x(\alpha\cos\beta x - \beta\sin\beta x)\bigr] = \beta e^{2\alpha x}" />
+                <BlockMath math="\begin{aligned} &W[y_1, y_2] \\ &\quad = e^{2\alpha x}\bigl[\cos\beta x(\alpha\sin\beta x + \beta\cos\beta x) \\ &\qquad - \sin\beta x(\alpha\cos\beta x - \beta\sin\beta x)\bigr] \\ &\quad = \beta e^{2\alpha x} \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\beta > 0" /> より <InlineMath math="W \neq 0" /> であり、Theorem 3.2-1 より <InlineMath math="y_1" />、<InlineMath math="y_2" /> は一次独立である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -88,7 +88,7 @@ export default function ComplexRoots() {
                 <p><InlineMath math="y'' + 2y' + 5y = 0" /> の特性方程式 <InlineMath math="\lambda^2 + 2\lambda + 5 = 0" /> の根は <InlineMath math="\lambda = -1 \pm 2i" /> である。Theorem 4.3-1 より一般解は</p>
                 <BlockMath math="y = e^{-x}(c_1\cos 2x + c_2\sin 2x)" />
                 <p className="mt-2">である。初期条件 <InlineMath math="y(0) = 1" />、<InlineMath math="y'(0) = 0" /> を課す。<InlineMath math="y(0) = c_1 = 1" /> であり</p>
-                <BlockMath math="y' = -e^{-x}(c_1\cos 2x + c_2\sin 2x) + e^{-x}(-2c_1\sin 2x + 2c_2\cos 2x)" />
+                <BlockMath math="\begin{aligned} y' &= -e^{-x}(c_1\cos 2x + c_2\sin 2x) \\ &\quad + e^{-x}(-2c_1\sin 2x + 2c_2\cos 2x) \end{aligned}" />
                 <p className="mt-2">より <InlineMath math="y'(0) = -c_1 + 2c_2 = 0" />、<InlineMath math="c_2 = 1/2" /> である。よって解は <InlineMath math="y = e^{-x}\left(\cos 2x + \frac{1}{2}\sin 2x\right)" /> である。</p>
 
             </ContentBox>
@@ -133,7 +133,7 @@ export default function ComplexRoots() {
             <ContentBox type="example" title="Example 4.3-3 (複素2重根の例)">
                 <p><InlineMath math="y^{(4)} + 2y'' + y = 0" /> の特性多項式は <InlineMath math="\lambda^4 + 2\lambda^2 + 1 = (\lambda^2 + 1)^2" /> であり、<InlineMath math="\pm i" /> が2重根である（<InlineMath math="\alpha = 0" />、<InlineMath math="\beta = 1" />）。Theorem 4.3-2 より <InlineMath math="\cos x" />、<InlineMath math="\sin x" />、<InlineMath math="x\cos x" />、<InlineMath math="x\sin x" /> は解である。</p>
                 <p className="mt-2"><InlineMath math="y = x\cos x" /> を検算する。順に微分すると</p>
-                <BlockMath math="y' = \cos x - x\sin x, \quad y'' = -2\sin x - x\cos x, \quad y''' = -3\cos x + x\sin x, \quad y^{(4)} = 4\sin x + x\cos x" />
+                <BlockMath math="\begin{aligned} y' &= \cos x - x\sin x, \\ y'' &= -2\sin x - x\cos x, \\ y''' &= -3\cos x + x\sin x, \\ y^{(4)} &= 4\sin x + x\cos x \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="y^{(4)} + 2y'' + y = 4\sin x + x\cos x - 4\sin x - 2x\cos x + x\cos x = 0" /> となる。</p>
 
             </ContentBox>

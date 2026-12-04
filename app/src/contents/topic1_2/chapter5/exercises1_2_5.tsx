@@ -71,10 +71,10 @@ export default function Exercises1_2_Chapter5() {
                     <p>曲面 <InlineMath math="z = x^2y" /> 上の点 <InlineMath math="(2, 1, 4)" /> における接平面の方程式を求めよ。また、線形近似を用いて <InlineMath math="(2.01)^2 \times 0.98" /> の近似値を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x, y) = x^2y" /> とすると <InlineMath math="f_x = 2xy" />、<InlineMath math="f_y = x^2" /> であり、点 <InlineMath math="(2, 1)" /> で <InlineMath math="f = 4" />、<InlineMath math="f_x = 4" />、<InlineMath math="f_y = 4" /> である。Proposition 5.3-1 より接平面は</p>
-                        <BlockMath math="z - 4 = 4(x - 2) + 4(y - 1), \qquad \text{i.e.} \quad z = 4x + 4y - 8" />
+                        <BlockMath math="\begin{aligned} z - 4 &= 4(x - 2) + 4(y - 1), \\ \text{i.e.} \quad z &= 4x + 4y - 8 \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="(x, y) = (2.01, 0.98)" /> は <InlineMath math="(2, 1)" /> に近いので、線形近似より</p>
-                        <BlockMath math="f(2.01, 0.98) \approx 4 + 4 \times 0.01 + 4 \times (-0.02) = 3.96" />
+                        <BlockMath math="\begin{aligned} f(2.01, 0.98) &\approx 4 + 4 \times 0.01 + 4 \times (-0.02) \\ &= 3.96 \end{aligned}" />
                         <p className="mt-2">である。実際の値は <InlineMath math="4.0401 \times 0.98 = 3.959298" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -99,9 +99,9 @@ export default function Exercises1_2_Chapter5() {
                     <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\frac{\partial x}{\partial r} = \cos\theta" />、<InlineMath math="\frac{\partial y}{\partial r} = \sin\theta" />、<InlineMath math="\frac{\partial x}{\partial \theta} = -r\sin\theta" />、<InlineMath math="\frac{\partial y}{\partial \theta} = r\cos\theta" /> である。連鎖律（Theorem 5.4-1）より、<InlineMath math="z_x" />、<InlineMath math="z_y" /> を偏導関数の略記として</p>
-                        <BlockMath math="z_r = z_x\cos\theta + z_y\sin\theta, \qquad z_\theta = -z_xr\sin\theta + z_yr\cos\theta" />
+                        <BlockMath math="\begin{aligned} z_r &= z_x\cos\theta + z_y\sin\theta, \\ z_\theta &= -z_xr\sin\theta + z_yr\cos\theta \end{aligned}" />
                         <p className="mt-2">である（Proposition 5.4-1）。よって</p>
-                        <BlockMath math="z_r^2 + \frac{1}{r^2}z_\theta^2 = (z_x\cos\theta + z_y\sin\theta)^2 + (-z_x\sin\theta + z_y\cos\theta)^2" />
+                        <BlockMath math="\begin{aligned} z_r^2 + \frac{1}{r^2}z_\theta^2 &= (z_x\cos\theta + z_y\sin\theta)^2 \\ &\quad + (-z_x\sin\theta + z_y\cos\theta)^2 \end{aligned}" />
                         <p className="mt-2">である。右辺を展開すると、交差項 <InlineMath math="2z_xz_y\cos\theta\sin\theta" /> と <InlineMath math="-2z_xz_y\sin\theta\cos\theta" /> が打ち消し合い、<InlineMath math="\cos^2\theta + \sin^2\theta = 1" /> より <InlineMath math="z_x^2 + z_y^2" /> に等しい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

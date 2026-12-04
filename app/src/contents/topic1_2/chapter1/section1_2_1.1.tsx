@@ -183,7 +183,7 @@ export default function LimitOfSequence() {
 
             <ContentBox type="theorem" title="Theorem 1.1-1 （基本極限公式）">
                 <p>以下が成り立つ。</p>
-                <BlockMath math="\lim_{n\to\infty}\frac{1}{n} = 0, \quad \lim_{n\to\infty}\frac{1}{n^k} = 0\ (k>0), \quad \lim_{n\to\infty}c = c\ (c\in\mathbb{R})" />
+                <BlockMath math="\begin{aligned} \lim_{n\to\infty}\frac{1}{n} &= 0, \quad \lim_{n\to\infty}\frac{1}{n^k} = 0\ (k>0), \\ \lim_{n\to\infty}c &= c\ (c\in\mathbb{R}) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="note" title="Remark">

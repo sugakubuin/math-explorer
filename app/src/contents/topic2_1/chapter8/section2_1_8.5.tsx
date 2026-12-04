@@ -125,7 +125,7 @@ export default function ProjectionOperators() {
                     このとき、<InlineMath math="P\boldsymbol{x} = \boldsymbol{x}_W" /> および <InlineMath math="P\boldsymbol{y} = \boldsymbol{y}_W" /> である。<br />
                     まず左辺 <InlineMath math="\langle P\boldsymbol{x}, \boldsymbol{y} \rangle" /> を計算する。
                 </p>
-                <BlockMath math="\langle P\boldsymbol{x}, \boldsymbol{y} \rangle = \langle \boldsymbol{x}_W, \boldsymbol{y}_W + \boldsymbol{y}_{W^\perp} \rangle = \langle \boldsymbol{x}_W, \boldsymbol{y}_W \rangle + \langle \boldsymbol{x}_W, \boldsymbol{y}_{W^\perp} \rangle" />
+                <BlockMath math="\begin{aligned} \langle P\boldsymbol{x}, \boldsymbol{y} \rangle &= \langle \boldsymbol{x}_W, \boldsymbol{y}_W + \boldsymbol{y}_{W^\perp} \rangle \\ &= \langle \boldsymbol{x}_W, \boldsymbol{y}_W \rangle + \langle \boldsymbol{x}_W, \boldsymbol{y}_{W^\perp} \rangle \end{aligned}" />
                 <p>
                     ここで、<InlineMath math="\boldsymbol{x}_W \in W" /> と <InlineMath math="\boldsymbol{y}_{W^\perp} \in W^\perp" /> は完全に直交しているため、第2項の内積は <InlineMath math="0" /> となる。よって、
                 </p>
@@ -133,7 +133,7 @@ export default function ProjectionOperators() {
                 <p>
                     次に右辺 <InlineMath math="\langle \boldsymbol{x}, P\boldsymbol{y} \rangle" /> を計算する。
                 </p>
-                <BlockMath math="\langle \boldsymbol{x}, P\boldsymbol{y} \rangle = \langle \boldsymbol{x}_W + \boldsymbol{x}_{W^\perp}, \boldsymbol{y}_W \rangle = \langle \boldsymbol{x}_W, \boldsymbol{y}_W \rangle + \langle \boldsymbol{x}_{W^\perp}, \boldsymbol{y}_W \rangle" />
+                <BlockMath math="\begin{aligned} \langle \boldsymbol{x}, P\boldsymbol{y} \rangle &= \langle \boldsymbol{x}_W + \boldsymbol{x}_{W^\perp}, \boldsymbol{y}_W \rangle \\ &= \langle \boldsymbol{x}_W, \boldsymbol{y}_W \rangle + \langle \boldsymbol{x}_{W^\perp}, \boldsymbol{y}_W \rangle \end{aligned}" />
                 <p>
                     同様に、<InlineMath math="\boldsymbol{x}_{W^\perp} \in W^\perp" /> と <InlineMath math="\boldsymbol{y}_W \in W" /> は直交しているため第2項は <InlineMath math="0" />。よって、
                 </p>

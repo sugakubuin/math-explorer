@@ -7,7 +7,7 @@ export default function ContinuousMapsOnCompactSpaces() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 コンパクト空間上の連続写像は、通常の位相空間では成り立たない極めて強力な性質をいくつか持っています。
-                本節では、解析学の基礎となる最大値定理、トポロジーにおいて同相写像を判定する際に非常に便利な「コンパクト同相定理」、およびコンパクト距離空間上の一様連続性（ハイネ・カントールの定理）を扱います。
+                本節では、解析学の基礎となる最大値定理、トポロジーにおいて同相写像を判定する際に非常に便利な「コンパクト同相定理」、およびコンパクト距離空間上の一様連続性（ハイネ＝カントールの定理）を扱います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -91,7 +91,7 @@ export default function ContinuousMapsOnCompactSpaces() {
             </p>
             <ContentBox type="example" title="Example 7.3-2 (コンパクト同相定理の応用)">
                 <p><InlineMath math="f: [0, 1] \to [0, 1]" />、<InlineMath math="f(x) = x^2" /> は連続な全単射であり、<InlineMath math="[0, 1]" /> はコンパクト、ハウスドルフであるから、Theorem 7.3-2 より同相写像である（逆写像は <InlineMath math="\sqrt{x}" />）。</p>
-                <p className="mt-2">また、Example 5.5-1 の <InlineMath math="[0, 1]/\sim" /> から <InlineMath math="S^1" /> への写像 <InlineMath math="\bar{f}([t]) = (\cos 2\pi t, \sin 2\pi t)" /> は連続な全単射である（Theorem 5.4-1）。<InlineMath math="[0, 1]/\sim" /> は <InlineMath math="[0, 1]" /> の連続像としてコンパクトであり（Theorem 7.2-1）、<InlineMath math="S^1" /> はハウスドルフであるから、Theorem 7.3-2 より <InlineMath math="\bar{f}" /> は同相写像である。これは Example 5.5-1 の別証明を与える。</p>
+                <p className="mt-2">また、Example 5.4-1 の <InlineMath math="[0, 1]/\sim" /> から <InlineMath math="S^1" /> への写像 <InlineMath math="\bar{f}([t]) = (\cos 2\pi t, \sin 2\pi t)" /> は連続な全単射である（Theorem 5.3-1）。<InlineMath math="[0, 1]/\sim" /> は <InlineMath math="[0, 1]" /> の連続像としてコンパクトであり（Theorem 7.2-1）、<InlineMath math="S^1" /> はハウスドルフであるから、Theorem 7.3-2 より <InlineMath math="\bar{f}" /> は同相写像である。これは Example 5.4-1 の別証明を与える。</p>
             </ContentBox>
 
 
@@ -144,23 +144,23 @@ export default function ContinuousMapsOnCompactSpaces() {
                 <p className="mt-2 text-sm">
                     <InlineMath math="x" /> が大きくなるほど、同じ幅 <InlineMath math="\delta" /> に対する関数の変化が激しくなるためです。
                     例えば <InlineMath math="x_n = n, y_n = n + 1/n" /> とおくと、<InlineMath math="|x_n - y_n| \to 0" /> ですが、
-                    <BlockMath math="|f(x_n) - f(y_n)| = |n^2 - (n + 1/n)^2| = |2 + 1/n^2| > 2" />
+                    <BlockMath math="\begin{aligned} |f(x_n) - f(y_n)| &= |n^2 - (n + 1/n)^2| \\ &= |2 + 1/n^2| > 2 \end{aligned}" />
                     となり、どれほど <InlineMath math="\delta" /> を小さくしても、遠くの方で差を <InlineMath math="\varepsilon" /> 以下に抑えることができません。
                 </p>
                 <p className="mt-2">
-                    しかし、<strong>定義域をコンパクトな閉区間 <InlineMath math="[a, b]" /> に制限すれば</strong>、ハイネ・カントールの定理により一様連続になります。
+                    しかし、<strong>定義域をコンパクトな閉区間 <InlineMath math="[a, b]" /> に制限すれば</strong>、ハイネ＝カントールの定理により一様連続になります。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ハイネ・カントールの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ハイネ＝カントールの定理</h2>
 
             <p>
                 コンパクト性は、局所的な <InlineMath math="\delta" /> を大域的な <InlineMath math="\delta" /> へと結びつける架け橋となります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.3-3 (ハイネ・カントールの定理 / Heine-Cantor Theorem)">
+            <ContentBox type="theorem" title="Theorem 7.3-3 (ハイネ＝カントールの定理 / Heine-Cantor Theorem)">
                 <p>
                     <InlineMath math="X" /> をコンパクト距離空間、<InlineMath math="Y" /> を距離空間とする。
                     連続写像 <InlineMath math="f: X \to Y" /> は一様連続である。
@@ -179,7 +179,7 @@ export default function ContinuousMapsOnCompactSpaces() {
                     を満たす点列 <InlineMath math="\{x_n\}, \{y_n\}" /> がとれる。
                 </p>
                 <p className="mt-2">
-                    <InlineMath math="X" /> はコンパクト（したがって §7.5 より逐次コンパクト）なので、<InlineMath math="\{x_n\}" /> はある点 <InlineMath math="x^* \in X" /> に収束する部分列 <InlineMath math="\{x_{n_k}\}" /> を持つ。
+                    <InlineMath math="X" /> はコンパクト（したがって §7.6 より逐次コンパクト）なので、<InlineMath math="\{x_n\}" /> はある点 <InlineMath math="x^* \in X" /> に収束する部分列 <InlineMath math="\{x_{n_k}\}" /> を持つ。
                     このとき <InlineMath math="d_X(y_{n_k}, x^*) \le d_X(y_{n_k}, x_{n_k}) + d_X(x_{n_k}, x^*) \to 0" /> なので、<InlineMath math="\{y_{n_k}\}" /> も同じ点 <InlineMath math="x^*" /> に収束する。
                 </p>
                 <p className="mt-2">
@@ -217,10 +217,10 @@ export default function ContinuousMapsOnCompactSpaces() {
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>最大値定理</strong>：コンパクト空間上の実数値連続関数は必ず最大値と最小値を持つ。</li>
-                    <li><strong>コンパクト同相定理</strong>：「コンパクト $\to$ ハウスドルフ」の連続全単射は、自動的に逆も連続になり、同相写像となる。</li>
+                    <li><strong>コンパクト同相定理</strong>：「コンパクト <InlineMath math="\to" /> ハウスドルフ」の連続全単射は、自動的に逆も連続になり、同相写像となる。</li>
                     <li>この定理は、図形の同一視（商空間）が元の図形といつ同相になるかを判定する際などに非常に強力な道具となる。</li>
                     <li><strong>一様連続</strong>：<InlineMath math="\delta" /> の選択が場所（点）に依存しない強力な連続性。</li>
-                    <li><strong>ハイネ・カントールの定理</strong>：コンパクトな距離空間上の連続関数は、必ず一様連続になる。</li>
+                    <li><strong>ハイネ＝カントールの定理</strong>：コンパクトな距離空間上の連続関数は、必ず一様連続になる。</li>
                     <li>コンパクト・ハウスドルフ空間への連続な全単射は、同相写像である。</li>
                 </ul>
             </ContentBox>

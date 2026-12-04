@@ -2,109 +2,110 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function VectorInterpretations() {
+export default function VectorFormsOfGreen() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                グリーンの定理は、単なる 2 変数関数の積分公式にとどまらず、ベクトル場の「回転」や「発散」といった物理量と結びつくことで、より深い意味を持ちます。
-                ここでは、定理をベクトル演算子の形式で書き換え、その幾何学的な意味を具体的な計算例とともに学びます。
+                グリーンの定理は、成分 <InlineMath math="P, Q" /> を使った式でした。本節では、これを平面のベクトル場 <InlineMath math="\mathbf{F} = (F_1, F_2)" /> の言葉で書き直します。すると、回転を使う形と発散を使う形の2通りの読み方ができ、それぞれ Chapter 7 のストークスの定理と Chapter 6 のガウスの発散定理の2次元版になっています。以下、<InlineMath math="D" /> はグリーンの定理が成り立つ有界閉領域とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">接線形式（循環形式）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">回転形式（2次元のストークスの定理）</h2>
 
             <p>
-                グリーンの定理の標準的な形は、ベクトル場を経路の「進む向き」に投影して集計したものです。
+                まず、境界に沿った循環を考えます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.4-1 (接線形式のグリーンの定理)">
-                <p>
-                    平面ベクトル場 <InlineMath math="\mathbf{F} = (P, Q)" /> に対し、次の等式が成り立つ：
-                    <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\text{rot}_z \mathbf{F})\, dA" />
-                    ここで <InlineMath math="\text{rot}_z \mathbf{F} = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}" /> は、ベクトル場の回転（渦の密度）の垂直成分である。
-                </p>
-                <p className="mt-2 text-slate-600 dark:text-slate-400 text-sm">
-                    ※ これは「境界に沿った循環（流れの正味の回転）」が「内部の渦の総和」に等しいことを示しています。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.4-1 (循環と回転)">
+                <p><InlineMath math="\mathbf{F} = (F_1, F_2)" /> を <InlineMath math="D" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場とすると</p>
+                <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D \left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right)dx\,dy" />
+                <p className="mt-2">が成り立つ。被積分関数は、<InlineMath math="\mathbf{F}" /> を空間のベクトル場 <InlineMath math="(F_1, F_2, 0)" /> とみたときの回転の <InlineMath math="z" /> 成分である。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.4-1 (循環の計算例)">
-                <p>
-                    回転するベクトル場 <InlineMath math="\mathbf{F} = (-y, x)" /> について、一辺の長さが <InlineMath math="a" /> の正方形領域 <InlineMath math="D = [0, a] \times [0, a]" /> で定理を確認します。
-                </p>
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg space-y-4">
-                    <div>
-                        <strong>(1) 内部の回転の積分</strong>：
-                        <InlineMath math="\text{rot}_z \mathbf{F} = \partial_x(x) - \partial_y(-y) = 1 - (-1) = 2" /> なので、
-                        <BlockMath math="\iint_D 2\, dA = 2 \times a^2 = 2a^2" />
-                    </div>
-                    <div>
-                        <strong>(2) 境界に沿った循環</strong>：
-                        正方形の 4 辺を順に積分すると、 <InlineMath math="y=0" /> と <InlineMath math="x=a" /> の辺などで寄与が蓄積され、最終的に <InlineMath math="2a^2" /> となります。
-                    </div>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial D} F_1\,dx + F_2\,dy" /> なので、グリーンの定理で <InlineMath math="P = F_1" />、<InlineMath math="Q = F_2" /> とおけばよい。回転の <InlineMath math="z" /> 成分であることは、Definition 1.3-1 で <InlineMath math="F_3 = 0" /> とし、<InlineMath math="F_1, F_2" /> が <InlineMath math="z" /> によらないとすれば得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">法線形式（フラックス形式）</h2>
-
             <p>
-                ベクトル場を境界の「外向き法線方向」に投影して集計すると、別の重要な形式が得られます。
+                循環を両辺から計算してみます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.4-2 (法線形式のグリーンの定理)">
-                <p>
-                    境界の外向き単位法線ベクトルを <InlineMath math="\mathbf{n}" /> とすると、次の等式が成り立つ：
-                    <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\, ds = \iint_D (\text{div}\, \mathbf{F})\, dA" />
-                    ここで <InlineMath math="\text{div}\, \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}" /> は、ベクトル場の発散（湧き出しの密度）である。
-                </p>
-                <p className="mt-2 text-slate-600 dark:text-slate-400 text-sm">
-                    ※ これは「境界を通り抜ける総流量（フラックス）」が「内部の湧き出しの総和」に等しいことを示しています。
-                </p>
+            <ContentBox type="example" title="Example 4.4-1 (単位円に沿った循環)">
+                <p><InlineMath math="\mathbf{F} = (x - y, x + y)" /> と単位円板 <InlineMath math="D" /> を考える。左辺は、<InlineMath math="(\cos t, \sin t)" /> に沿って</p>
+                <BlockMath math="\begin{aligned} \mathbf{F} \cdot \mathbf{r}' &= (\cos t - \sin t)(-\sin t) + (\cos t + \sin t)\cos t \\ &= \sin^2 t + \cos^2 t = 1 \end{aligned}" />
+                <p className="mt-2">なので <InlineMath math="2\pi" /> である。右辺は <InlineMath math="\partial F_2/\partial x - \partial F_1/\partial y = 1 - (-1) = 2" /> より <InlineMath math="2\pi" /> であり、一致する。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.4-2 (フラックスの計算例)">
-                <p>
-                    放射状に広がる場 <InlineMath math="\mathbf{F} = (x, y)" /> について、半径 <InlineMath math="R" /> の円領域 <InlineMath math="D" /> で定理を確認します。
-                </p>
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg space-y-4">
-                    <div>
-                        <strong>(1) 内部の発散の積分</strong>：
-                        <InlineMath math="\text{div}\, \mathbf{F} = \partial_x x + \partial_y y = 1 + 1 = 2" /> なので、
-                        <BlockMath math="\begin{aligned} \iint_D 2\, dA &= 2 \times (\text{面積}) \\ &= 2 \times \pi R^2 = 2\pi R^2 \end{aligned}" />
-                    </div>
-                    <div>
-                        <strong>(2) 境界のフラックス</strong>：
-                        円周上で <InlineMath math="\mathbf{F}" /> は常に外向き法線 <InlineMath math="\mathbf{n}" /> と同じ向きで、大きさは <InlineMath math="R" /> です。
-                        <BlockMath math="\begin{aligned} \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\, ds &= \oint_{\partial D} R\, ds \\ &= R \times (\text{円周の長さ}) \\ &= R \times 2\pi R = 2\pi R^2 \end{aligned}" />
-                    </div>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">発散形式（2次元の発散定理）</h2>
+
+            <p>
+                次に、境界を横切って外へ流れ出る量を考えます。そのために外向きの法線ベクトルを定義します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 4.4-1 (外向き単位法線と流出量)">
+                <p>正の向きにたどった <InlineMath math="\partial D" /> の正則な点で、単位接ベクトルを <InlineMath math="\mathbf{T} = (T_1, T_2)" /> とする。</p>
+                <BlockMath math="\mathbf{n} = (T_2, -T_1)" />
+                <p className="mt-2">を<b>外向き単位法線ベクトル（outward unit normal）</b>という。これは <InlineMath math="\mathbf{T}" /> を右に <InlineMath math="90^\circ" /> 回転させたもので、Definition 4.1-1 の内向きのベクトル <InlineMath math="(-T_2, T_1)" /> の <InlineMath math="-1" /> 倍である。連続なベクトル場 <InlineMath math="\mathbf{F}" /> に対して、スカラー場の線積分</p>
+                <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds" />
+                <p className="mt-2">を、<InlineMath math="\partial D" /> を通って <InlineMath math="D" /> から外へ出る <InlineMath math="\mathbf{F}" /> の<b>流出量（flux）</b>という。境界のパラメータ表示を <InlineMath math="(x(t), y(t))" /> とすると <InlineMath math="\mathbf{n}\,ds = (y'(t), -x'(t))\,dt" /> なので、流出量は <InlineMath math="\oint_{\partial D} F_1\,dy - F_2\,dx" /> に等しい。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.4-2 (単位円の外向き法線)">
+                <p>単位円を反時計回りに <InlineMath math="(\cos t, \sin t)" /> とたどると、<InlineMath math="\mathbf{T} = (-\sin t, \cos t)" /> なので <InlineMath math="\mathbf{n} = (\cos t, -(-\sin t)) = (\cos t, \sin t)" /> である。これは位置ベクトルそのものであり、確かに円の外側を向いている。</p>
+
+            </ContentBox>
+
+            <p>
+                流出量は、発散の二重積分で表されます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-2 (流出量と発散)">
+                <p><InlineMath math="\mathbf{F} = (F_1, F_2)" /> を <InlineMath math="D" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場とすると</p>
+                <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \left(\frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y}\right)dx\,dy = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" />
+                <p className="mt-2">が成り立つ。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Definition 4.4-1 より、左辺は <InlineMath math="\oint_{\partial D} (-F_2)\,dx + F_1\,dy" /> である。グリーンの定理で <InlineMath math="P = -F_2" />、<InlineMath math="Q = F_1" /> とおくと、<InlineMath math="\partial Q/\partial x - \partial P/\partial y = \partial F_1/\partial x + \partial F_2/\partial y" /> となり、主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <p>
+                放射状の場で確かめます。
+            </p>
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">まとめと展望</h2>
+            <ContentBox type="example" title="Example 4.4-3 (円板からの流出量)">
+                <p><InlineMath math="\mathbf{F} = (x, y)" /> と半径 <InlineMath math="R" /> の円板 <InlineMath math="D" /> を考える。境界上では <InlineMath math="\mathbf{n} = (x, y)/R" /> なので <InlineMath math="\mathbf{F} \cdot \mathbf{n} = (x^2 + y^2)/R = R" /> であり、流出量は <InlineMath math="R \cdot 2\pi R = 2\pi R^2" /> である。右辺は <InlineMath math="\mathrm{div}\,\mathbf{F} = 2" /> より <InlineMath math="2 \cdot \pi R^2 = 2\pi R^2" /> であり、一致する。</p>
 
-            <ContentBox type="remark" title="積分定理の階層">
-                <p>
-                    これらのベクトル形式は、高次元への架け橋となります：
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>接線形式</strong>：3 次元空間における「ストークスの定理」の平面版です。</li>
-                    <li><strong>法線形式</strong>：3 次元空間における「ガウスの発散定理」の平面版です。</li>
-                </ul>
-                <p className="mt-4">
-                    次章からは、これらの定理を 3 次元へと拡張し、電磁気学や流体力学の基礎となるより強力な道具を学んでいきます。
-                </p>
+            </ContentBox>
+
+            <p>
+                2つの形式は、それぞれ空間の積分定理へとつながっています。
+            </p>
+
+            <ContentBox type="remark" title="積分定理の統一的な見方">
+                <p>回転形式 <InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\mathrm{rot}\,\mathbf{F})_3\,dx\,dy" /> は、空間内の曲面に対する Chapter 7 のストークスの定理の平面版です。発散形式 <InlineMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" /> は、空間の立体に対する Chapter 6 のガウスの発散定理の平面版です。どちらも「領域の内部での微分の積分が、境界での値の積分に等しい」という形をしており、1変数の微分積分学の基本定理 <InlineMath math="\int_a^b f'(x)\,dx = f(b) - f(a)" /> の一般化です。これらは、微分形式を用いて多様体論（4-6）で1つのストークスの定理に統一されます。</p>
+
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>循環形式</strong>：回転の内部和 ＝ 境界の循環。渦の保存則。</li>
-                    <li><strong>法線形式</strong>：発散の内部和 ＝ 境界のフラックス。物質の保存則。</li>
-                    <li><strong>本質</strong>：ミクロな場（微分）とマクロな量（積分）を繋ぐ強力な手段である。</li>
+                    <li>回転形式：<InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\partial F_2/\partial x - \partial F_1/\partial y)\,dx\,dy" />（2次元のストークスの定理）。</li>
+                    <li>外向き単位法線は <InlineMath math="\mathbf{n} = (T_2, -T_1)" /> であり、<InlineMath math="\mathbf{n}\,ds = (dy, -dx)" /> である。</li>
+                    <li>発散形式：<InlineMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" />（2次元の発散定理）。</li>
+                    <li>どちらもグリーンの定理の書き換えであり、Chapter 6・7 の積分定理の平面版である。</li>
                 </ul>
             </ContentBox>
         </section>

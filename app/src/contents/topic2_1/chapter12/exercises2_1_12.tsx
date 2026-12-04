@@ -51,7 +51,7 @@ export default function Exercises2_1_Chapter12() {
                     <p className="mt-2">(2) <InlineMath math="\begin{pmatrix} 1 & a \\ a & 4 \end{pmatrix}" /> が正定値となる実数 <InlineMath math="a" /> の範囲を求めよ。</p>
                     <ExerciseSolution>
                         <p>(1) 首座小行列式は</p>
-                        <BlockMath math="D_1 = 2, \qquad D_2 = 4 - 1 = 3, \qquad D_3 = 2(4 - 1) - (-1)(-2 - 0) = 6 - 2 = 4" />
+                        <BlockMath math="\begin{aligned} D_1 &= 2, \quad D_2 = 4 - 1 = 3, \\ D_3 &= 2(4 - 1) - (-1)(-2 - 0) \\ &= 6 - 2 = 4 \end{aligned}" />
                         <p className="mt-2">であり、すべて正なので正定値である（Theorem 12.2-2）。</p>
                         <p className="mt-4">(2) <InlineMath math="D_1 = 1 > 0" /> は常に成り立つ。<InlineMath math="D_2 = 4 - a^2 > 0" /> より <InlineMath math="-2 < a < 2" /> である。</p>
                     </ExerciseSolution>

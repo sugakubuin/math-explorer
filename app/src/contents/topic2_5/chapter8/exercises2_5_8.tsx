@@ -75,11 +75,21 @@ export default function Exercises2_5_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+                <ExerciseProblem chapterId="8" number={8}>
+                    <p>次を示せ。</p>
+                    <p>(1) 正方形 <InlineMath math="[0, 1] \times [0, 1]" />（<InlineMath math="\mathbb{R}^2" /> の部分空間）は連結である。</p>
+                    <p>(2) <InlineMath math="[0, 1] \times \{0, 1\}" />（<InlineMath math="\mathbb{R}^2" /> の部分空間）は連結でない。</p>
+                    <ExerciseSolution>
+                        <p>(1) 閉区間 <InlineMath math="[0, 1]" /> は連結である（Theorem 8.1-1）。連結空間の積は連結であるから（Proposition 8.2-2）、<InlineMath math="[0, 1] \times [0, 1]" /> は連結である。ここで、<InlineMath math="\mathbb{R}^2" /> の部分空間としての位相と、<InlineMath math="[0, 1]" /> どうしの積位相は一致する（開長方形の和集合として表される集合が開集合である）。</p>
+                        <p className="mt-4">(2) <InlineMath math="A = [0, 1] \times \{0, 1\}" /> とし、<InlineMath math="U = A \cap \{ (x, y) \mid y < 1/2 \}" />、<InlineMath math="V = A \cap \{ (x, y) \mid y > 1/2 \}" /> とおく。<InlineMath math="U = [0, 1] \times \{0\}" />、<InlineMath math="V = [0, 1] \times \{1\}" /> は <InlineMath math="A" /> の空でない開集合であり、交わらず、和集合は <InlineMath math="A" /> である。よって <InlineMath math="A" /> は連結でない（Definition 8.1-1）。2点からなる離散空間 <InlineMath math="\{0, 1\}" /> が連結でないため、積も連結でなくなる。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="8" number={8}>
+                <ExerciseProblem chapterId="8" number={9}>
                     <p>位相空間 <InlineMath math="X" /> の連結部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が共通の点 <InlineMath math="p" /> を含むならば、和集合 <InlineMath math="A = \bigcup_\lambda A_\lambda" /> は連結であることを証明せよ。（Proposition 8.1-2 (1)）</p>
                     <ExerciseSolution>
                         <p>Proposition 8.1-1 (3) より、<InlineMath math="A" /> から2点離散空間 <InlineMath math="\{0, 1\}" /> への任意の連続写像 <InlineMath math="g" /> が定数写像であることを示せばよい。</p>
@@ -88,7 +98,7 @@ export default function Exercises2_5_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={9}>
+                <ExerciseProblem chapterId="8" number={10}>
                     <p><InlineMath math="f: X \to Y" /> を連続写像とする。<InlineMath math="X" /> が連結ならば、像 <InlineMath math="f(X)" />（<InlineMath math="Y" /> の相対位相）も連結であることを証明せよ。（Theorem 8.2-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="h: f(X) \to \{0, 1\}" /> を連続写像とする。Proposition 8.1-1 (3) より、<InlineMath math="h" /> が定数写像であることを示せばよい。</p>
@@ -98,7 +108,7 @@ export default function Exercises2_5_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={10}>
+                <ExerciseProblem chapterId="8" number={11}>
                     <p>弧状連結な位相空間は連結であることを証明せよ。（Theorem 8.3-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="X" /> を弧状連結とし、<InlineMath math="g: X \to \{0, 1\}" /> を連続写像とする。Proposition 8.1-1 (3) より、<InlineMath math="g" /> が定数であることを示せばよい。</p>

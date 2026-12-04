@@ -1,51 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, GitBranch, Construction, BookText, ScrollText } from 'lucide-react';
-import { roadmapData, getTopicById, getStageByTopicId } from '../data/roadmapData';
+import { roadmapData, getTopicById } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
 import MathText from '../components/math/MathText';
+import TopicIdCard from '../components/topic/TopicIdCard';
 import SEO from '../components/seo/SEO';
 import AdSense from '../components/ads/AdSense';
-
-const getStageTheme = (stageId: string | undefined) => {
-    switch (stageId) {
-        case 'stage-1':
-            return {
-                idBox: 'bg-blue-50 border-blue-200 text-blue-700',
-                text: 'text-blue-700'
-            };
-        case 'stage-2':
-            return {
-                idBox: 'bg-emerald-50 border-emerald-200 text-emerald-700',
-                text: 'text-emerald-700'
-            };
-        case 'stage-3':
-            return {
-                idBox: 'bg-amber-50 border-amber-200 text-amber-700',
-                text: 'text-amber-700'
-            };
-        case 'stage-4':
-            return {
-                idBox: 'bg-violet-50 border-violet-200 text-violet-700',
-                text: 'text-violet-700'
-            };
-        case 'stage-5':
-            return {
-                idBox: 'bg-rose-50 border-rose-200 text-rose-700',
-                text: 'text-rose-700'
-            };
-        case 'stage-applied':
-            return {
-                idBox: 'bg-indigo-50 border-indigo-200 text-indigo-700',
-                text: 'text-indigo-700'
-            };
-        default:
-            return {
-                idBox: 'bg-slate-50 border-slate-200 text-slate-700',
-                text: 'text-slate-700'
-            };
-    }
-};
 
 export default function TopicPage() {
     const { topicId } = useParams();
@@ -54,8 +15,6 @@ export default function TopicPage() {
     const topic = roadmapData
         .flatMap(stage => stage.topics)
         .find(t => t.id === topicId);
-
-    const stage = topic ? getStageByTopicId(topic.id) : undefined;
 
     if (!topic) {
         return (
@@ -72,8 +31,6 @@ export default function TopicPage() {
     }
 
     const hasContent = hasTopicContent(topic.id);
-
-    const theme = getStageTheme(stage?.id);
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -117,19 +74,15 @@ export default function TopicPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="mb-12"
                     >
-                        <div className="flex items-start gap-6 mb-8">
-                            <div className={`h-20 w-20 rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg border-2 ${theme.idBox} shrink-0`}>
-                                <span>{topic.id}</span>
-                            </div>
-                            <div className="flex-1">
-                                <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-2 leading-tight">
+                        <div className="mb-8">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <TopicIdCard id={topic.id} size="lg" />
+                                <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
                                     <MathText text={topic.title} />
                                 </h1>
+                            </div>
 
-                                {/* Removed Level Label */}
-
-                                {/* Prerequisites Section */}
-                                {topic.prerequisites && topic.prerequisites.length > 0 && (
+                            {topic.prerequisites && topic.prerequisites.length > 0 && (
                                     <div className="mt-4 flex flex-col items-start gap-3">
                                         <div className="flex flex-wrap items-center gap-2">
                                             <span className="text-sm font-semibold text-slate-400 mr-2">前提知識:</span>
@@ -159,8 +112,7 @@ export default function TopicPage() {
                                             学習フローを見る &rarr;
                                         </Link>
                                     </div>
-                                )}
-                            </div>
+                            )}
                         </div>
                     </motion.div>
 

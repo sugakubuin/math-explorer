@@ -1,13 +1,15 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, Construction } from 'lucide-react';
-import { getTopicById, getStageByTopicId } from '../data/roadmapData';
+import { getTopicById } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
 import AmazonAffiliate from '../components/ads/AmazonAffiliate';
 import AdSense from '../components/ads/AdSense';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
+import TopicIdCard from '../components/topic/TopicIdCard';
+import allContentBoxData from 'virtual:content-box-data';
 // Dynamic Import Loading Strategy will handle routing components based on IDs.
 
 /** h2 の表示内容を、$...$ 付きの文字列に戻す。KaTeX の HTML を目次へコピーすると MathML 側の TeX がそのまま出ることがある。 */
@@ -36,14 +38,179 @@ function headingToMathText(header: HTMLElement): string {
     return parts.join('').replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
+const LABEL_KINDS = 'Definition|Theorem|Proposition|Lemma|Corollary|Example|Axiom';
+const LABEL_PATTERN = `(${LABEL_KINDS})\\s+(\\d+\\.\\d+-\\d+)`;
+const SCROLL_OFFSET = 160;
+
+type ParsedLabel = { key: string; anchorId: string };
+type LabelTarget = { chapterId: string; sectionId: string; anchorId: string };
+
+function parseLabel(text: string): ParsedLabel | null {
+    const match = text.replace(/\s+/g, ' ').trim().match(new RegExp(`^${LABEL_PATTERN}\\b`));
+    if (!match) return null;
+    return {
+        key: `${match[1]} ${match[2]}`,
+        anchorId: `box-${match[1].toLowerCase()}-${match[2]}`,
+    };
+}
+
+let labelsByTopic: Map<string, Map<string, LabelTarget>> | null = null;
+
+function labelsForTopic(topicId: string): Map<string, LabelTarget> {
+    if (!labelsByTopic) {
+        labelsByTopic = new Map();
+        for (const item of allContentBoxData) {
+            const parsed = parseLabel(item.title);
+            if (!parsed) continue;
+            let topicMap = labelsByTopic.get(item.topicId);
+            if (!topicMap) {
+                topicMap = new Map();
+                labelsByTopic.set(item.topicId, topicMap);
+            }
+            if (!topicMap.has(parsed.key)) {
+                topicMap.set(parsed.key, {
+                    chapterId: item.chapterId,
+                    sectionId: item.sectionId,
+                    anchorId: parsed.anchorId,
+                });
+            }
+        }
+    }
+    return labelsByTopic.get(topicId) ?? new Map();
+}
+
+function scrollToElement(element: HTMLElement) {
+    const y = element.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+/**
+ * 本文中の "Definition 1.1-1" などを、同じページのボックス、またはそのボックスがある節へのリンクにする。
+ * コンテンツ側の文言は書き換えず、描画後のテキストノードだけを包む。
+ */
+export function linkContentLabels(
+    root: HTMLElement,
+    topicId: string,
+    navigate: (to: string) => void,
+    currentSectionId?: string,
+) {
+    const catalog = labelsForTopic(topicId);
+    const local = new Map<string, { element: HTMLElement; anchorId: string }>();
+
+    root.querySelectorAll<HTMLElement>('div.border-l-4').forEach((box) => {
+        const title = box.querySelector('h4');
+        if (!title) return;
+        const parsed = parseLabel(title.textContent ?? '');
+        if (!parsed) return;
+
+        let anchor = box.querySelector<HTMLElement>(':scope > .label-anchor');
+        if (!anchor) {
+            if (document.getElementById(parsed.anchorId)) return;
+            anchor = document.createElement('span');
+            anchor.id = parsed.anchorId;
+            anchor.className = 'label-anchor scroll-mt-40';
+            box.prepend(anchor);
+        }
+        local.set(parsed.key, { element: box, anchorId: anchor.id });
+    });
+
+    const textNodes: Text[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let current = walker.nextNode();
+    while (current) {
+        const textNode = current as Text;
+        const parent = textNode.parentElement;
+        if (
+            parent
+            && !parent.closest('a, button, h4, .katex, .label-anchor')
+            && new RegExp(LABEL_PATTERN).test(textNode.textContent ?? '')
+        ) {
+            textNodes.push(textNode);
+        }
+        current = walker.nextNode();
+    }
+
+    for (const textNode of textNodes) {
+        const text = textNode.textContent ?? '';
+        const matches = [...text.matchAll(new RegExp(LABEL_PATTERN, 'g'))];
+        if (matches.length === 0) continue;
+
+        const fragment = document.createDocumentFragment();
+        let cursor = 0;
+        let linked = false;
+
+        for (const match of matches) {
+            const start = match.index ?? 0;
+            const key = `${match[1]} ${match[2]}`;
+            const onPage = local.get(key);
+            const elsewhere = catalog.get(key);
+            const sameSection = elsewhere?.sectionId === currentSectionId;
+            if (!onPage && (!elsewhere || sameSection)) continue;
+
+            fragment.append(text.slice(cursor, start));
+            const link = document.createElement('a');
+            link.className = 'content-label-link text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary visited:text-primary';
+            link.textContent = match[0];
+
+            if (onPage) {
+                link.href = `#${onPage.anchorId}`;
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    scrollToElement(onPage.element);
+                });
+            } else if (elsewhere) {
+                const href = `/roadmap/${topicId}/${elsewhere.chapterId}/${elsewhere.sectionId}#${elsewhere.anchorId}`;
+                link.href = href;
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    navigate(href);
+                });
+            }
+
+            fragment.append(link);
+            cursor = start + match[0].length;
+            linked = true;
+        }
+
+        if (!linked) continue;
+        fragment.append(text.slice(cursor));
+        textNode.replaceWith(fragment);
+    }
+}
+
+export function useContentLabelLinks(
+    containerRef: React.RefObject<HTMLElement | null>,
+    topicId: string | undefined,
+    sectionId?: string,
+) {
+    const navigate = useNavigate();
+
+    React.useEffect(() => {
+        if (!topicId) return;
+
+        const run = () => {
+            const root = containerRef.current;
+            if (!root) return;
+            linkContentLabels(root, topicId, navigate, sectionId);
+        };
+
+        run();
+        const root = containerRef.current;
+        if (!root) return;
+
+        const observer = new MutationObserver(run);
+        observer.observe(root, { childList: true, subtree: true });
+        return () => observer.disconnect();
+    }, [containerRef, topicId, sectionId, navigate]);
+}
+
 export default function SectionPage() {
     const { topicId, chapterId, sectionId } = useParams();
+    const navigate = useNavigate();
 
     const topic = getTopicById(topicId || "");
     const chapter = topic?.chapters.find(c => c.id === chapterId);
     const section = chapter?.sections.find(s => s.id === sectionId);
-    const stage = topic ? getStageByTopicId(topic.id) : undefined;
-    const theme = getStageTheme(stage?.id);
 
     // Navigation Logic
     const { prev, next } = React.useMemo(() => {
@@ -112,6 +279,10 @@ export default function SectionPage() {
                 }
             });
 
+            if (topicId) {
+                linkContentLabels(contentRef.current, topicId, navigate, sectionId);
+            }
+
             // URLにハッシュがあり、かつまだスクロールしていない場合はスクロールする
             if (window.location.hash && !hasScrolledToHash.current) {
                 const targetId = window.location.hash.substring(1);
@@ -144,7 +315,7 @@ export default function SectionPage() {
 
             return () => observer.disconnect();
         }
-    }, [topicId, chapterId, sectionId]); // Re-run when page changes
+    }, [topicId, chapterId, sectionId, navigate]); // Re-run when page changes
 
     const scrollToHeader = (id: string) => {
         const element = document.getElementById(id);
@@ -240,9 +411,7 @@ export default function SectionPage() {
                     >
                         <div className="mb-8">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className={`h-8 px-3 rounded-md flex items-center justify-center font-bold text-sm shadow-sm border ${theme.idBox}`}>
-                                    <span>{topic.id}</span>
-                                </div>
+                                <TopicIdCard id={topic.id} size="sm" />
                                 <div className="font-bold text-slate-600 dark:text-slate-400">
                                     <MathText text={topic.title} />
                                 </div>
@@ -415,43 +584,3 @@ export default function SectionPage() {
         </div>
     );
 }
-
-const getStageTheme = (stageId: string | undefined) => {
-    switch (stageId) {
-        case 'stage-1':
-            return {
-                idBox: 'bg-blue-50 border-blue-200 text-blue-700',
-                text: 'text-blue-700'
-            };
-        case 'stage-2':
-            return {
-                idBox: 'bg-emerald-50 border-emerald-200 text-emerald-700',
-                text: 'text-emerald-700'
-            };
-        case 'stage-3':
-            return {
-                idBox: 'bg-amber-50 border-amber-200 text-amber-700',
-                text: 'text-amber-700'
-            };
-        case 'stage-4':
-            return {
-                idBox: 'bg-violet-50 border-violet-200 text-violet-700',
-                text: 'text-violet-700'
-            };
-        case 'stage-5':
-            return {
-                idBox: 'bg-rose-50 border-rose-200 text-rose-700',
-                text: 'text-rose-700'
-            };
-        case 'stage-applied':
-            return {
-                idBox: 'bg-indigo-50 border-indigo-200 text-indigo-700',
-                text: 'text-indigo-700'
-            };
-        default:
-            return {
-                idBox: 'bg-slate-50 border-slate-200 text-slate-700',
-                text: 'text-slate-700'
-            };
-    }
-};

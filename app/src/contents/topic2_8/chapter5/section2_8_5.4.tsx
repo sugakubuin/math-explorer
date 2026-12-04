@@ -91,7 +91,7 @@ export default function AutomorphismGroups() {
 
             <ContentBox type="example" title="Example 5.4-3 (内部自己同型の計算)">
                 <p>(1) <InlineMath math="S_3" /> で <InlineMath math="\iota_{(1\,2)}" /> を計算する。Example 1.4-2 などの計算から</p>
-                <BlockMath math="\iota_{(1\,2)}((1\,3)) = (1\,2)(1\,3)(1\,2) = (1\,3\,2)(1\,2) = (2\,3), \qquad \iota_{(1\,2)}((1\,2\,3)) = (1\,2)(1\,2\,3)(1\,2) = (2\,3)(1\,2) = (1\,3\,2)" />
+                <BlockMath math="\begin{aligned} \iota_{(1\,2)}((1\,3)) &= (1\,2)(1\,3)(1\,2) \\ &= (1\,3\,2)(1\,2) = (2\,3), \\ \iota_{(1\,2)}((1\,2\,3)) &= (1\,2)(1\,2\,3)(1\,2) \\ &= (2\,3)(1\,2) = (1\,3\,2) \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="\iota_{(1\,2)}" /> は文字 <InlineMath math="1" /> と <InlineMath math="2" /> の名前を入れ替える操作になっている。</p>
                 <p className="mt-2">(2) <InlineMath math="G" /> がアーベル群なら、<InlineMath math="\iota_g(x) = gxg^{-1} = x" /> なので、すべての内部自己同型は恒等写像である。</p>
 
@@ -111,11 +111,11 @@ export default function AutomorphismGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\iota_g(xy) = gxyg^{-1} = (gxg^{-1})(gyg^{-1}) = \iota_g(x)\iota_g(y)" /> なので準同型である。また</p>
-                <BlockMath math="\iota_g(\iota_h(x)) = g(hxh^{-1})g^{-1} = (gh)x(gh)^{-1} = \iota_{gh}(x)" />
+                <BlockMath math="\begin{aligned} \iota_g(\iota_h(x)) &= g(hxh^{-1})g^{-1} \\ &= (gh)x(gh)^{-1} = \iota_{gh}(x) \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="\iota_e = \mathrm{id}" /> なので、<InlineMath math="\iota_g \circ \iota_{g^{-1}} = \iota_{g^{-1}} \circ \iota_g = \mathrm{id}" /> である。よって <InlineMath math="\iota_g" /> は全単射であり、自己同型である。</p>
                 <p className="mt-2">(2) (1) の計算 <InlineMath math="\iota_{gh} = \iota_g \circ \iota_h" /> より準同型である。<InlineMath math="\iota_g = \mathrm{id}" /> は、すべての <InlineMath math="x" /> で <InlineMath math="gxg^{-1} = x" />、すなわち <InlineMath math="gx = xg" /> であることと同値なので、核は <InlineMath math="Z(G)" /> である。像が <InlineMath math="\mathrm{Inn}(G)" /> であることは定義による。Proposition 5.1-3 より <InlineMath math="\mathrm{Inn}(G) \leq \mathrm{Aut}(G)" /> である。</p>
                 <p className="mt-2">(3) <InlineMath math="x \in G" /> について、<InlineMath math="f" /> が準同型であることから</p>
-                <BlockMath math="f(\iota_g(f^{-1}(x))) = f(g)\,f(f^{-1}(x))\,f(g^{-1}) = f(g)\,x\,f(g)^{-1} = \iota_{f(g)}(x)" />
+                <BlockMath math="\begin{aligned} f(\iota_g(f^{-1}(x))) &= f(g)\,f(f^{-1}(x))\,f(g^{-1}) \\ &= f(g)\,x\,f(g)^{-1} = \iota_{f(g)}(x) \end{aligned}" />
                 <p className="mt-2">である。よって <InlineMath math="\mathrm{Inn}(G)" /> は <InlineMath math="\mathrm{Aut}(G)" /> の元による共役で閉じており、Proposition 4.1-1 (4) より正規部分群である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

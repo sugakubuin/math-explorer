@@ -18,7 +18,7 @@ export default function ImproperIntegralsInfiniteIntervals() {
             <h2 className="text-2xl font-bold mt-8 mb-6">無限区間上の広義積分</h2>
 
             <p>
-                無限区間での面積は、いきなり無限全体を測るのではなく、「有限区間 <InlineMath math="[a, R]" /> で測った面積を、<InlineMath math="R" /> を無限大に飛ばした極限」として定義されます。点列や多角形の極限と同様の、解析学らしいアプローチです。
+                無限区間での面積は、いきなり無限全体を測るのではなく、「有限区間 <InlineMath math="[a, R]" /> で測った面積を、<InlineMath math="R" /> を無限大に飛ばした極限」として定義されます。数列や多角形の極限と同様の、解析学らしいアプローチです。
             </p>
 
             <ContentBox type="definition" title="Definition 10.1-1 (無限区間上の広義積分)">
@@ -36,7 +36,7 @@ export default function ImproperIntegralsInfiniteIntervals() {
                     逆に、この極限が存在しない（無限大に発散する、または振動する）場合、この広義積分は<strong>発散する</strong>という。
                 </p>
                 <p className="mt-4">※ マイナス無限大への積分 <InlineMath math="\int_{-\infty}^b f(x) dx" /> や、両側への積分</p>
-                <BlockMath math="\int_{-\infty}^\infty f(x) dx = \int_{-\infty}^c f(x) dx + \int_c^\infty f(x) dx" />
+                <BlockMath math="\begin{aligned} \int_{-\infty}^\infty f(x) dx &= \int_{-\infty}^c f(x) dx \\ &\quad + \int_c^\infty f(x) dx \end{aligned}" />
                 <p className="mt-4">（ある点 <InlineMath math="c" /> を挟んでそれぞれが独立して収束する必要がある）についても同様に定義される。</p>
             </ContentBox>
 

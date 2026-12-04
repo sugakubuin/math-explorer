@@ -141,7 +141,7 @@ export default function PartialDirectionalDerivatives() {
                 <BlockMath math="D_{\boldsymbol{u}} f(a, b) = \nabla f(a, b) \cdot \boldsymbol{u}" />
                 <p className="leading-relaxed">
                     この公式から、勾配 <InlineMath math="\nabla f" /> の方向が <InlineMath math="f" /> の値が最も急激に増加する方向であることがわかる
-                    （コーシー・シュワルツの不等式より、内積は <InlineMath math="\boldsymbol{u}" /> が <InlineMath math="\nabla f" /> と同じ方向のとき最大）。
+                    （コーシー＝シュワルツの不等式より、内積は <InlineMath math="\boldsymbol{u}" /> が <InlineMath math="\nabla f" /> と同じ方向のとき最大）。
                 </p>
             </ContentBox>
 

@@ -89,7 +89,7 @@ export default function TotalDifferentiabilityDefinition() {
                 <p className="leading-relaxed">
                     <strong>(1) 連続性：</strong> 全微分可能性の定義より、
                 </p>
-                <BlockMath math="|f(a+h, b+k) - f(a,b)| = |Ah + Bk + \varepsilon(h,k)|" />
+                <BlockMath math="\begin{aligned} &|f(a+h, b+k) - f(a,b)| \\ &\quad = |Ah + Bk + \varepsilon(h,k)| \end{aligned}" />
                 <p className="leading-relaxed">
                     <InlineMath math="|Ah + Bk| \leq (|A| + |B|)\sqrt{h^2 + k^2}" /> であり、仮定より <InlineMath math="|\varepsilon(h,k)| = o(\sqrt{h^2+k^2})" /> であるから、
                     <InlineMath math="(h,k) \to (0,0)" /> とすれば右辺 <InlineMath math="\to 0" /> であり、<InlineMath math="f" /> は連続である。
@@ -108,7 +108,7 @@ export default function TotalDifferentiabilityDefinition() {
                 <p className="leading-relaxed mt-2">
                     <strong>(3) 方向微分：</strong> <InlineMath math="\boldsymbol{u} = (u_1, u_2)" /> に沿って <InlineMath math="(h, k) = (tu_1, tu_2)" /> とおくと、
                 </p>
-                <BlockMath math="\frac{f(a+tu_1, b+tu_2) - f(a,b)}{t} = Au_1 + Bu_2 + \frac{\varepsilon(tu_1, tu_2)}{t}" />
+                <BlockMath math="\begin{aligned} &\frac{f(a+tu_1, b+tu_2) - f(a,b)}{t} \\ &\quad = Au_1 + Bu_2 + \frac{\varepsilon(tu_1, tu_2)}{t} \end{aligned}" />
                 <p className="leading-relaxed">
                     <InlineMath math="\frac{|\varepsilon(tu_1, tu_2)|}{|t|} = \frac{|\varepsilon(tu_1, tu_2)|}{|t| \cdot 1} \leq \frac{|\varepsilon(tu_1, tu_2)|}{\sqrt{t^2(u_1^2+u_2^2)}} \to 0" /> であるから、
                     <InlineMath math="D_{\boldsymbol{u}} f = Au_1 + Bu_2 = \nabla f \cdot \boldsymbol{u}" /> が得られる。

@@ -59,7 +59,7 @@ export default function Exercises1_1_Chapter5() {
                         <p>第 1 行で展開すると</p>
                         <BlockMath math="|A| = 1 \cdot \begin{vmatrix} 1 & 0 \\ 1 & 1 \end{vmatrix} - 0 + (-1) \cdot \begin{vmatrix} 2 & 1 \\ 0 & 1 \end{vmatrix} = 1 - 2 = -1" />
                         <p className="mt-2">である。余因子を計算すると（Definition 4.3-1）</p>
-                        <BlockMath math="C_{11} = 1, \quad C_{12} = -2, \quad C_{13} = 2, \quad C_{21} = -1, \quad C_{22} = 1, \quad C_{23} = -1, \quad C_{31} = 1, \quad C_{32} = -2, \quad C_{33} = 1" />
+                        <BlockMath math="\begin{aligned} C_{11} &= 1, \quad C_{12} = -2, \quad C_{13} = 2, \\ C_{21} &= -1, \quad C_{22} = 1, \quad C_{23} = -1, \\ C_{31} &= 1, \quad C_{32} = -2, \quad C_{33} = 1 \end{aligned}" />
                         <p className="mt-2">である。たとえば <InlineMath math="C_{21} = -\begin{vmatrix} 0 & -1 \\ 1 & 1 \end{vmatrix} = -1" />、<InlineMath math="C_{32} = -\begin{vmatrix} 1 & -1 \\ 2 & 0 \end{vmatrix} = -2" /> である。余因子行列は <InlineMath math="(i, j)" /> 成分が <InlineMath math="C_{ji}" /> なので（Definition 5.2-1）</p>
                         <BlockMath math="\tilde{A} = \begin{pmatrix} 1 & -1 & 1 \\ -2 & 1 & -2 \\ 2 & -1 & 1 \end{pmatrix}, \qquad A^{-1} = \frac{1}{-1}\tilde{A} = \begin{pmatrix} -1 & 1 & -1 \\ 2 & -1 & 2 \\ -2 & 1 & -1 \end{pmatrix}" />
                         <p className="mt-2">である（Theorem 5.2-1）。検算すると、たとえば <InlineMath math="A" /> の第 1 行と <InlineMath math="A^{-1}" /> の第 1 列の積は <InlineMath math="-1 + 0 + 2 = 1" />、第 2 列との積は <InlineMath math="1 + 0 - 1 = 0" /> であり、<InlineMath math="AA^{-1} = I" /> が確かめられる。</p>
@@ -113,10 +113,10 @@ export default function Exercises1_1_Chapter5() {
                     <p className="mt-2">(2) <InlineMath math="{}^tA" /> は正則であり、<InlineMath math="({}^tA)^{-1} = {}^t(A^{-1})" /> である。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="k" /> についての帰納法で示す。<InlineMath math="k = 1" /> では、<InlineMath math="A" /> は正則で <InlineMath math="(A^1)^{-1} = A^{-1}" /> である（Definition 5.1-1）。<InlineMath math="k" /> で成り立つとすると、問題 5.8 の結果を <InlineMath math="A^k" /> と <InlineMath math="A" /> に適用して</p>
-                        <BlockMath math="(A^{k+1})^{-1} = (A^kA)^{-1} = A^{-1}(A^k)^{-1} = A^{-1}(A^{-1})^k = (A^{-1})^{k+1}" />
+                        <BlockMath math="\begin{aligned} (A^{k+1})^{-1} &= (A^kA)^{-1} = A^{-1}(A^k)^{-1} \\ &= A^{-1}(A^{-1})^k = (A^{-1})^{k+1} \end{aligned}" />
                         <p className="mt-2">である。よってすべての <InlineMath math="k" /> で成り立つ。</p>
                         <p className="mt-4">(2) Theorem 2.3-1 の <InlineMath math="{}^t(XY) = {}^tY\,{}^tX" /> を使うと</p>
-                        <BlockMath math="{}^tA\,{}^t(A^{-1}) = {}^t(A^{-1}A) = {}^tI = I, \qquad {}^t(A^{-1})\,{}^tA = {}^t(AA^{-1}) = I" />
+                        <BlockMath math="\begin{aligned} {}^tA\,{}^t(A^{-1}) &= {}^t(A^{-1}A) = {}^tI = I, \\ {}^t(A^{-1})\,{}^tA &= {}^t(AA^{-1}) = I \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="{}^tA" /> は正則で、逆行列の一意性（Theorem 5.1-1）より <InlineMath math="({}^tA)^{-1} = {}^t(A^{-1})" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

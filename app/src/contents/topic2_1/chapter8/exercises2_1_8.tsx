@@ -19,10 +19,10 @@ export default function Exercises2_1_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>コーシー・シュワルツの不等式と三角不等式を述べよ。また、<InlineMath math="\boldsymbol{x} = (1, 2, 2)" />、<InlineMath math="\boldsymbol{y} = (2, 0, 1)" />（標準内積）について両方を確かめよ。</p>
+                    <p>コーシー＝シュワルツの不等式と三角不等式を述べよ。また、<InlineMath math="\boldsymbol{x} = (1, 2, 2)" />、<InlineMath math="\boldsymbol{y} = (2, 0, 1)" />（標準内積）について両方を確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \|\boldsymbol{x}\|\|\boldsymbol{y}\|" />（Theorem 8.3-1）、<InlineMath math="\|\boldsymbol{x} + \boldsymbol{y}\| \leq \|\boldsymbol{x}\| + \|\boldsymbol{y}\|" />（Theorem 8.2-1）である。</p>
-                        <p className="mt-2"><InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = 2 + 0 + 2 = 4" />、<InlineMath math="\|\boldsymbol{x}\| = 3" />、<InlineMath math="\|\boldsymbol{y}\| = \sqrt{5}" /> である。<InlineMath math="3\sqrt{5} = \sqrt{45} > \sqrt{16} = 4" /> なので、コーシー・シュワルツの不等式が成り立つ。また <InlineMath math="\boldsymbol{x} + \boldsymbol{y} = (3, 2, 3)" /> で <InlineMath math="\|\boldsymbol{x} + \boldsymbol{y}\| = \sqrt{22}" /> であり、<InlineMath math="(3 + \sqrt{5})^2 = 14 + 6\sqrt{5} > 14 + 8 = 22" /> なので、三角不等式も成り立つ。</p>
+                        <p className="mt-2"><InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = 2 + 0 + 2 = 4" />、<InlineMath math="\|\boldsymbol{x}\| = 3" />、<InlineMath math="\|\boldsymbol{y}\| = \sqrt{5}" /> である。<InlineMath math="3\sqrt{5} = \sqrt{45} > \sqrt{16} = 4" /> なので、コーシー＝シュワルツの不等式が成り立つ。また <InlineMath math="\boldsymbol{x} + \boldsymbol{y} = (3, 2, 3)" /> で <InlineMath math="\|\boldsymbol{x} + \boldsymbol{y}\| = \sqrt{22}" /> であり、<InlineMath math="(3 + \sqrt{5})^2 = 14 + 6\sqrt{5} > 14 + 8 = 22" /> なので、三角不等式も成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

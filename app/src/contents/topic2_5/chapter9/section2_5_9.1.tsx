@@ -39,7 +39,7 @@ export default function MetricSpacesDefinition() {
                     <li>タクシー距離：<InlineMath math="d_1(x, y) = \sum_i |x_i - y_i|" /></li>
                     <li>一様距離：<InlineMath math="d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
                 </ul>
-                <p className="mt-2">いずれも距離の公理を満たす。<InlineMath math="d_1" /> と <InlineMath math="d_\infty" /> の三角不等式は、実数の不等式 <InlineMath math="|a + b| \leq |a| + |b|" /> から従う。<InlineMath math="d_2" /> の三角不等式はコーシー・シュワルツの不等式から従う。</p>
+                <p className="mt-2">いずれも距離の公理を満たす。<InlineMath math="d_1" /> と <InlineMath math="d_\infty" /> の三角不等式は、実数の不等式 <InlineMath math="|a + b| \leq |a| + |b|" /> から従う。<InlineMath math="d_2" /> の三角不等式はコーシー＝シュワルツの不等式から従う。</p>
                 <p className="mt-2">また、任意の集合 <InlineMath math="X" /> 上で、<InlineMath math="x = y" /> ならば <InlineMath math="d(x, y) = 0" />、<InlineMath math="x \neq y" /> ならば <InlineMath math="d(x, y) = 1" /> と定めたものを <b>離散距離</b> という。三角不等式は、<InlineMath math="x \neq z" /> のとき <InlineMath math="y" /> は <InlineMath math="x" /> または <InlineMath math="z" /> と異なるので、右辺が <InlineMath math="1" /> 以上になることから従う。</p>
             </ContentBox>
 

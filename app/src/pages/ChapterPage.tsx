@@ -2,10 +2,11 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, BookOpenCheck } from 'lucide-react';
-import { roadmapData, getStageByTopicId } from '../data/roadmapData';
+import { roadmapData } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
+import TopicIdCard from '../components/topic/TopicIdCard';
 
 export default function ChapterPage() {
     const { topicId, chapterId } = useParams();
@@ -17,10 +18,7 @@ export default function ChapterPage() {
         .flatMap(stage => stage.topics)
         .find(t => t.id === topicId);
 
-    const stage = topic ? getStageByTopicId(topic.id) : undefined;
     const chapter = topic?.chapters.find(c => c.id === chapterId);
-    
-    const theme = getStageTheme(stage?.id);
 
     // Navigation Logic
     const { prev, next } = React.useMemo(() => {
@@ -105,9 +103,7 @@ export default function ChapterPage() {
                     >
                         <div className="mb-8">
                             <div className="flex items-center gap-4 mb-4">
-                                <div className={`h-12 px-4 rounded-lg flex items-center justify-center font-bold text-xl shadow-sm border ${theme.idBox}`}>
-                                    <span>{topic.id}</span>
-                                </div>
+                                <TopicIdCard id={topic.id} size="md" />
                                 <div className="text-xl font-bold text-slate-600 dark:text-slate-400">
                                     <MathText text={topic.title} />
                                 </div>
@@ -233,43 +229,3 @@ export default function ChapterPage() {
         </div>
     );
 }
-
-const getStageTheme = (stageId: string | undefined) => {
-    switch (stageId) {
-        case 'stage-1':
-            return {
-                idBox: 'bg-blue-50 border-blue-200 text-blue-700',
-                text: 'text-blue-700'
-            };
-        case 'stage-2':
-            return {
-                idBox: 'bg-emerald-50 border-emerald-200 text-emerald-700',
-                text: 'text-emerald-700'
-            };
-        case 'stage-3':
-            return {
-                idBox: 'bg-amber-50 border-amber-200 text-amber-700',
-                text: 'text-amber-700'
-            };
-        case 'stage-4':
-            return {
-                idBox: 'bg-violet-50 border-violet-200 text-violet-700',
-                text: 'text-violet-700'
-            };
-        case 'stage-5':
-            return {
-                idBox: 'bg-rose-50 border-rose-200 text-rose-700',
-                text: 'text-rose-700'
-            };
-        case 'stage-applied':
-            return {
-                idBox: 'bg-indigo-50 border-indigo-200 text-indigo-700',
-                text: 'text-indigo-700'
-            };
-        default:
-            return {
-                idBox: 'bg-slate-50 border-slate-200 text-slate-700',
-                text: 'text-slate-700'
-            };
-    }
-};

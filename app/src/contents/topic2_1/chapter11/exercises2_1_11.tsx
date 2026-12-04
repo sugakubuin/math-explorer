@@ -67,7 +67,7 @@ export default function Exercises2_1_Chapter11() {
                     <p>正規行列 <InlineMath math="A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" /> をユニタリ行列 <InlineMath math="U" /> で対角化せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="A^TA = AA^T = I" /> なので <InlineMath math="A" /> は正規である。固有値は <InlineMath math="\pm i" /> であり、固有ベクトルとして <InlineMath math="\lambda = i" /> に <InlineMath math="(1, -i)^T" />、<InlineMath math="\lambda = -i" /> に <InlineMath math="(1, i)^T" /> がとれる。標準内積 <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \sum x_k\overline{y_k}" /> で</p>
-                        <BlockMath math="\langle (1, -i), (1, i) \rangle = 1 + (-i)\overline{i} = 1 + (-i)(-i) = 0" />
+                        <BlockMath math="\begin{aligned} \langle (1, -i), (1, i) \rangle &= 1 + (-i)\overline{i} \\ &= 1 + (-i)(-i) = 0 \end{aligned}" />
                         <p className="mt-2">なので直交しており、ノルムはともに <InlineMath math="\sqrt{2}" /> である。よって</p>
                         <BlockMath math="U = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -i & i \end{pmatrix}, \qquad U^*AU = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}" />
                         <p className="mt-2">である（Theorem 11.4-1、Example 11.4-4）。</p>
@@ -95,7 +95,7 @@ export default function Exercises2_1_Chapter11() {
                     <p><InlineMath math="A" /> を歪エルミート行列（<InlineMath math="A^* = -A" />）とする。<InlineMath math="A" /> の固有値は純虚数（実部が <InlineMath math="0" />）であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="A\boldsymbol{x} = \lambda\boldsymbol{x}" />、<InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> とする。<InlineMath math="\mathbb{C}^n" /> の標準内積は第 1 引数について線形、第 2 引数について共役線形である。随伴の定義と <InlineMath math="A^* = -A" /> より</p>
-                        <BlockMath math="\lambda\langle \boldsymbol{x}, \boldsymbol{x} \rangle = \langle A\boldsymbol{x}, \boldsymbol{x} \rangle = \langle \boldsymbol{x}, A^*\boldsymbol{x} \rangle = \langle \boldsymbol{x}, -\lambda\boldsymbol{x} \rangle = -\overline{\lambda}\langle \boldsymbol{x}, \boldsymbol{x} \rangle" />
+                        <BlockMath math="\begin{aligned} \lambda\langle \boldsymbol{x}, \boldsymbol{x} \rangle &= \langle A\boldsymbol{x}, \boldsymbol{x} \rangle = \langle \boldsymbol{x}, A^*\boldsymbol{x} \rangle \\ &= \langle \boldsymbol{x}, -\lambda\boldsymbol{x} \rangle = -\overline{\lambda}\langle \boldsymbol{x}, \boldsymbol{x} \rangle \end{aligned}" />
                         <p className="mt-2">である（Definition 10.1-1）。<InlineMath math="\langle \boldsymbol{x}, \boldsymbol{x} \rangle > 0" /> なので <InlineMath math="\lambda = -\overline{\lambda}" /> であり、<InlineMath math="\lambda = a + bi" /> と書くと <InlineMath math="a + bi = -a + bi" />、すなわち <InlineMath math="a = 0" /> である（Corollary 11.4-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

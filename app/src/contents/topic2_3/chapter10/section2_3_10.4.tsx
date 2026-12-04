@@ -22,7 +22,7 @@ export default function LeibnizIntegralRule() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f" /> は有界閉集合上の連続関数であるから一様連続である（ハイネ・カントールの定理の多変数版）。<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="|t - t_0| < \delta" /> ならばすべての <InlineMath math="x \in [a, b]" /> について</p>
+                <p><InlineMath math="f" /> は有界閉集合上の連続関数であるから一様連続である（ハイネ＝カントールの定理の多変数版）。<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="|t - t_0| < \delta" /> ならばすべての <InlineMath math="x \in [a, b]" /> について</p>
                 <BlockMath math="|f(x, t) - f(x, t_0)| < \dfrac{\varepsilon}{b - a}" />
                 <p className="mt-2"><InlineMath math="\delta > 0" /> がある。このとき</p>
                 <BlockMath math="|F(t) - F(t_0)| \le \int_a^b|f(x, t) - f(x, t_0)|\,dx \le \varepsilon" />
@@ -52,7 +52,7 @@ export default function LeibnizIntegralRule() {
                 <p>
                     微分商の定義から極限を計算する。<InlineMath math="\Delta t \neq 0" /> の増分ベクトルを考える。積分の線形性から、
                 </p>
-                <BlockMath math="\begin{aligned} \frac{F(t + \Delta t) - F(t)}{\Delta t} &= \frac{1}{\Delta t} \left( \int_a^b f(x, t+\Delta t) dx - \int_a^b f(x, t) dx \right) \\ &= \int_a^b \frac{f(x, t+\Delta t) - f(x, t)}{\Delta t} dx \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\frac{F(t + \Delta t) - F(t)}{\Delta t} \\ &\quad = \frac{1}{\Delta t} \left( \int_a^b f(x, t+\Delta t) dx - \int_a^b f(x, t) dx \right) \\ &\quad = \int_a^b \frac{f(x, t+\Delta t) - f(x, t)}{\Delta t} dx \end{aligned}" />
                 <p>
                     となる。
                 </p>
@@ -64,7 +64,7 @@ export default function LeibnizIntegralRule() {
                     と書ける。
                 </p>
                 <p className="mt-4">
-                    次に、<InlineMath math="\frac{\partial f}{\partial t}" /> が有界閉領域 <InlineMath math="D" /> 上で連続であるという仮定を強力に用いる。ハイネ・カントールの定理により、<InlineMath math="D" /> 上の連続関数は<strong>一様連続</strong>である。<br />
+                    次に、<InlineMath math="\frac{\partial f}{\partial t}" /> が有界閉領域 <InlineMath math="D" /> 上で連続であるという仮定を強力に用いる。ハイネ＝カントールの定理により、<InlineMath math="D" /> 上の連続関数は<strong>一様連続</strong>である。<br />
                     すなわち、十分小さな <InlineMath math="|\Delta t|" /> を選べば、積分区間のすべての <InlineMath math="x" /> において<strong>一斉に（一様に）</strong>、関数のずれを <InlineMath math="\varepsilon" /> 以下に抑えることができる。
                 </p>
                 <BlockMath math="\left| \frac{\partial f}{\partial t}(x, t + \theta \Delta t) - \frac{\partial f}{\partial t}(x, t) \right| < \frac{\varepsilon}{b - a}" />
@@ -103,7 +103,7 @@ export default function LeibnizIntegralRule() {
             <h2 className="text-2xl font-bold mt-8 mb-6">広義積分のライプニッツ則（無限区間版）</h2>
 
             <p>
-                さて、本章の主眼である「広義積分（無限区間）」の場合、積分区間が関数の定義域である無限の彼方にまで及ぶため、ハイネ・カントールの定理を用いた「全体が一様に<InlineMath math="\varepsilon" />に収束する（一様連続）」という論法が通用しなくなります。
+                さて、本章の主眼である「広義積分（無限区間）」の場合、積分区間が関数の定義域である無限の彼方にまで及ぶため、ハイネ＝カントールの定理を用いた「全体が一様に<InlineMath math="\varepsilon" />に収束する（一様連続）」という論法が通用しなくなります。
                 無限の積分と微分の順序を入れ替えるためには、Chapter 7で関数列の極限順序の入れ替えで重要となった「<strong>一様絶対収束</strong>」の概念が必要になります。
             </p>
 
@@ -193,7 +193,7 @@ export default function LeibnizIntegralRule() {
             <ContentBox type="example" title="Example 10.4-5 (ガンマ関数の微分)">
                 <BlockMath math="\Gamma(s) = \int_0^{\infty}t^{s-1}e^{-t}\,dt" />
                 <p>について、<InlineMath math="s \in [a, b] \subset (0, \infty)" /> のとき</p>
-                <BlockMath math="\left|\dfrac{\partial}{\partial s}t^{s-1}e^{-t}\right| = |t^{s-1}\ln t|e^{-t} \le (t^{a-1} + t^{b-1})|\ln t|e^{-t}" />
+                <BlockMath math="\begin{aligned} \left|\dfrac{\partial}{\partial s}t^{s-1}e^{-t}\right| &= |t^{s-1}\ln t|e^{-t} \\ &\le (t^{a-1} + t^{b-1})|\ln t|e^{-t} \end{aligned}" />
                 <p className="mt-2">であり、右辺は <InlineMath math="(0, \infty)" /> で積分可能である。したがって優関数により積分は一様収束し（特異点 <InlineMath math="t = 0" /> でも同様）、</p>
                 <BlockMath math="\Gamma'(s) = \int_0^{\infty}t^{s-1}(\ln t)e^{-t}\,dt" />
                 <p className="mt-2">が <InlineMath math="s > 0" /> で成り立つ。</p>

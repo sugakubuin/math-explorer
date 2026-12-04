@@ -75,7 +75,7 @@ export default function DoubleDualSpace() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\Phi_{\boldsymbol{x}}" /> が線形汎関数であることを示す。<InlineMath math="f,g\in V^*" />、スカラー <InlineMath math="c" /> に対して <InlineMath math="\Phi_{\boldsymbol{x}}(f+g)=(f+g)(\boldsymbol{x})=f(\boldsymbol{x})+g(\boldsymbol{x})=\Phi_{\boldsymbol{x}}(f)+\Phi_{\boldsymbol{x}}(g)" />、<InlineMath math="\Phi_{\boldsymbol{x}}(cf)=(cf)(\boldsymbol{x})=cf(\boldsymbol{x})=c\Phi_{\boldsymbol{x}}(f)" /> であるから <InlineMath math="\Phi_{\boldsymbol{x}}\in V^{**}" /> である。</p>
                 <p className="mt-2"><InlineMath math="J" /> が線形であることを示す。任意の <InlineMath math="f\in V^*" /> に対して</p>
-                <BlockMath math="[J(\boldsymbol{x}+\boldsymbol{y})](f)=f(\boldsymbol{x}+\boldsymbol{y})=f(\boldsymbol{x})+f(\boldsymbol{y})=[J(\boldsymbol{x})](f)+[J(\boldsymbol{y})](f)=[J(\boldsymbol{x})+J(\boldsymbol{y})](f)" />
+                <BlockMath math="\begin{aligned} [J(\boldsymbol{x}+\boldsymbol{y})](f) &= f(\boldsymbol{x}+\boldsymbol{y}) \\ &= f(\boldsymbol{x})+f(\boldsymbol{y}) \\ &= [J(\boldsymbol{x})](f)+[J(\boldsymbol{y})](f) \\ &= [J(\boldsymbol{x})+J(\boldsymbol{y})](f) \end{aligned}" />
                 <BlockMath math="[J(c\boldsymbol{x})](f)=f(c\boldsymbol{x})=cf(\boldsymbol{x})=[cJ(\boldsymbol{x})](f)" />
                 <p className="mt-2">であり、<InlineMath math="f" /> は任意であるから <InlineMath math="J(\boldsymbol{x}+\boldsymbol{y})=J(\boldsymbol{x})+J(\boldsymbol{y})" />、<InlineMath math="J(c\boldsymbol{x})=cJ(\boldsymbol{x})" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

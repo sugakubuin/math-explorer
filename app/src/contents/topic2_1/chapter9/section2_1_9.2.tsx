@@ -11,19 +11,19 @@ export default function GramSchmidtTheorem() {
             </p>
             <p>
                 では、「ただの基底」を「正規直交基底」に変換することは可能でしょうか？<br />
-                その答えは YES であり、それを実現するアルゴリズムが、本節で学ぶ<strong>「グラム・シュミットの直交化法（Gram-Schmidt Orthogonalization Process）」</strong>です。
+                その答えは YES であり、それを実現するアルゴリズムが、本節で学ぶ<strong>「グラム＝シュミットの直交化法（Gram-Schmidt Orthogonalization Process）」</strong>です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">グラム・シュミットの直交化定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">グラム＝シュミットの直交化定理</h2>
 
             <p>
                 「既に直交しているベクトルたちが張る空間へ、新しいベクトルから射影を落とし、その<b>残りの（垂直な）成分</b>だけを抽出して新たな仲間に加える」<br />
-                この「射影して切り捨てる」プロセスを順番に繰り返していくのが、グラム・シュミット法の中身です。
+                この「射影して切り捨てる」プロセスを順番に繰り返していくのが、グラム＝シュミット法の中身です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 9.2-1 （グラム・シュミットの直交化定理）">
+            <ContentBox type="theorem" title="Theorem 9.2-1 （グラム＝シュミットの直交化定理）">
                 <p>
                     内積空間 <InlineMath math="V" /> における任意の線形独立なベクトルの組 <InlineMath math="\{ \boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_k \}" /> に対して、これと同じ部分空間を張る<strong>正規直交系</strong> <InlineMath math="\{ \boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_k \}" /> を必ず構成することができる。<br />
                     すなわち、すべての <InlineMath math="i" /> について
@@ -110,7 +110,7 @@ export default function GramSchmidtTheorem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">アルゴリズムの意味と注意</h2>
             <ContentBox type="remark" title="引き算の順序（直感的なイメージ）">
                 <p>
-                    グラム・シュミット法は、「彫刻」に似ています。<br />
+                    グラム＝シュミット法は、「彫刻」に似ています。<br />
                     元のベクトル <InlineMath math="\boldsymbol{v}_m" /> という「石のブロック」から、すでに作ってある <InlineMath math="\boldsymbol{u}_1" /> 成分という「不要なでっぱり」を内積で測定して削り落とし、次に <InlineMath math="\boldsymbol{u}_2" /> 成分を削り落とし…と、直交しない不純な成分をどんどん引き算（射影の減算）していきます。<br />
                     すべての不純物を削り落として残った「純粋に新しい（誰とも直交する）垂直な成分」である <InlineMath math="\boldsymbol{w}_m" /> を、最後に磨いて長さを <InlineMath math="1" /> に揃える（正規化）。これがこのアルゴリズムの本質です。
                 </p>
@@ -128,7 +128,7 @@ export default function GramSchmidtTheorem() {
             {/* まとめ */}
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>線形独立なベクトルの組があれば、そこから必ず同じ空間を張る正規直交系を構成できる（Theorem 9.2-1：グラム・シュミットの定理）。</li>
+                    <li>線形独立なベクトルの組があれば、そこから必ず同じ空間を張る正規直交系を構成できる（Theorem 9.2-1：グラム＝シュミットの定理）。</li>
                     <li>手順は「元のベクトルから、既知の直交基底方向への直交射影成分をすべて引き算する（直交化）」→「残ったベクトルを自身の長さで割る（正規化）」の繰り返しである。</li>
                     <li>このアルゴリズムの正当性は、前章で証明した「射影定理」によって完全に保証されている。</li>
                 </ul>

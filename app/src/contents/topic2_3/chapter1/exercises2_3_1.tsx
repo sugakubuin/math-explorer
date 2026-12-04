@@ -23,7 +23,7 @@ export default function Exercises2_3_Chapter1() {
                         <p className="mt-4">(2) 任意の <InlineMath math="a \in A" />、<InlineMath math="b \in B" /> について <InlineMath math="a < b" /> である。</p>
                         <p className="mt-4">(3) <InlineMath math="A" /> は最大元をもたない。</p>
                         <p className="mt-2"><InlineMath math="\sqrt{2}" /> に対応する切断は</p>
-                        <BlockMath math="A = \{q \in \mathbb{Q} \mid q \leq 0 \text{ or } q^2 < 2\}, \qquad B = \{q \in \mathbb{Q} \mid q > 0,\ q^2 > 2\}" />
+                        <BlockMath math="\begin{aligned} A &= \{q \in \mathbb{Q} \mid q \leq 0 \text{ or } q^2 < 2\}, \\ B &= \{q \in \mathbb{Q} \mid q > 0,\ q^2 > 2\} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="q^2 = 2" /> となる有理数はないので、これは <InlineMath math="\mathbb{Q}" /> の分割である。<InlineMath math="B" /> も最小元をもたない（Example 1.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -44,7 +44,7 @@ export default function Exercises2_3_Chapter1() {
                     <p>有理数列 <InlineMath math="a_n = \sum_{k=1}^n \frac{1}{k^2}" /> がコーシー列であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="m > n \geq 1" /> とする。<InlineMath math="k \geq 2" /> について <InlineMath math="\frac{1}{k^2} < \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}" /> なので</p>
-                        <BlockMath math="|a_m - a_n| = \sum_{k=n+1}^m \frac{1}{k^2} < \sum_{k=n+1}^m \left(\frac{1}{k - 1} - \frac{1}{k}\right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n}" />
+                        <BlockMath math="\begin{aligned} |a_m - a_n| &= \sum_{k=n+1}^m \frac{1}{k^2} \\ &< \sum_{k=n+1}^m \left(\frac{1}{k - 1} - \frac{1}{k}\right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n} \end{aligned}" />
                         <p className="mt-2">である。任意の正の有理数 <InlineMath math="\varepsilon" /> に対して <InlineMath math="N > \frac{1}{\varepsilon}" /> となる自然数 <InlineMath math="N" /> をとると、<InlineMath math="m > n \geq N" /> ならば <InlineMath math="|a_m - a_n| < \frac{1}{N} < \varepsilon" /> である（Definition 1.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -71,7 +71,7 @@ export default function Exercises2_3_Chapter1() {
                     <p><InlineMath math="u" /> を <InlineMath math="u > 0" />、<InlineMath math="u^2 > 2" /> をみたす有理数とし、<InlineMath math="u' = \frac{u}{2} + \frac{1}{u}" /> とおく。<InlineMath math="u'" /> は有理数で <InlineMath math="0 < u' < u" /> かつ <InlineMath math="u'^2 > 2" /> であることを示せ。これから、<InlineMath math="A = \{q \in \mathbb{Q} \mid q > 0,\ q^2 < 2\}" /> の有理数の上界に最小のものがないことを説明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="u'" /> は有理数の和と商なので有理数で、<InlineMath math="u' > 0" /> である。</p>
-                        <BlockMath math="u - u' = \frac{u}{2} - \frac{1}{u} = \frac{u^2 - 2}{2u} > 0, \qquad u'^2 - 2 = \frac{u^2}{4} + 1 + \frac{1}{u^2} - 2 = \left(\frac{u}{2} - \frac{1}{u}\right)^2 = \frac{(u^2 - 2)^2}{4u^2} > 0" />
+                        <BlockMath math="\begin{aligned} u - u' &= \frac{u}{2} - \frac{1}{u} = \frac{u^2 - 2}{2u} > 0, \\ u'^2 - 2 &= \frac{u^2}{4} + 1 + \frac{1}{u^2} - 2 \\ &= \left(\frac{u}{2} - \frac{1}{u}\right)^2 = \frac{(u^2 - 2)^2}{4u^2} > 0 \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="A" /> の正の有理数の上界 <InlineMath math="u" /> は <InlineMath math="u^2 \geq 2" /> をみたし、Theorem 1.1-1 より <InlineMath math="u^2 > 2" /> である。上の <InlineMath math="u'" /> は <InlineMath math="u'^2 > 2" /> なので <InlineMath math="A" /> の上界であり、<InlineMath math="u" /> より小さい。よって最小の上界は有理数の中にない（Proposition 1.1-1、Example 1.1-2）。</p>
                     </ExerciseSolution>
@@ -98,7 +98,7 @@ export default function Exercises2_3_Chapter1() {
                         <BlockMath math="|(a_m + b_m) - (a_n + b_n)| \leq |a_m - a_n| + |b_m - b_n| < \varepsilon" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">積：Lemma 1.3-1 より、すべての <InlineMath math="n" /> で <InlineMath math="|a_n| \leq M" />、<InlineMath math="|b_n| \leq M" /> となる正の有理数 <InlineMath math="M" /> がある。</p>
-                        <BlockMath math="|a_mb_m - a_nb_n| = |a_m(b_m - b_n) + b_n(a_m - a_n)| \leq M|b_m - b_n| + M|a_m - a_n|" />
+                        <BlockMath math="\begin{aligned} |a_mb_m - a_nb_n| &= |a_m(b_m - b_n) + b_n(a_m - a_n)| \\ &\leq M|b_m - b_n| + M|a_m - a_n| \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="m, n \geq N" /> で <InlineMath math="|a_m - a_n| < \frac{\varepsilon}{2M}" />、<InlineMath math="|b_m - b_n| < \frac{\varepsilon}{2M}" /> となる <InlineMath math="N" /> をとれば、右辺は <InlineMath math="\varepsilon" /> より小さい（Definition 1.3-1）。</p>
                         <p className="mt-2">この性質により、同値類の上の和と積（Proposition 1.3-2）が定義できる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -111,7 +111,7 @@ export default function Exercises2_3_Chapter1() {
                         <p><InlineMath math="a \in A" /> を任意にとり、<InlineMath math="a" /> より大きい <InlineMath math="A" /> の元を見つける。</p>
                         <p className="mt-2"><InlineMath math="a \leq 0" /> のとき：<InlineMath math="1 \in A" />（<InlineMath math="1^2 < 2" />）で、<InlineMath math="1 > a" /> である。</p>
                         <p className="mt-2"><InlineMath math="a > 0" /> のとき：<InlineMath math="a^2 < 2" /> である。有理数 <InlineMath math="h = \min\left\{\frac{1}{2}, \frac{2 - a^2}{2a + 1}\right\} > 0" /> をとる。<InlineMath math="h \leq \frac{1}{2} < 1" /> より <InlineMath math="h^2 < h" /> なので</p>
-                        <BlockMath math="(a + h)^2 = a^2 + 2ah + h^2 < a^2 + h(2a + 1) \leq a^2 + (2 - a^2) = 2" />
+                        <BlockMath math="\begin{aligned} (a + h)^2 &= a^2 + 2ah + h^2 \\ &< a^2 + h(2a + 1) \leq a^2 + (2 - a^2) = 2 \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="a + h \in A" /> で、<InlineMath math="a + h > a" /> である。</p>
                         <p className="mt-2">いずれの場合も <InlineMath math="a" /> は最大元でないので、<InlineMath math="A" /> は最大元をもたず、Definition 1.2-1 の条件 (3) をみたす。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

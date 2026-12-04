@@ -60,9 +60,9 @@ export default function Exercises2_7_Chapter5() {
                     <p>反復二乗法を用いて <InlineMath math="5^{45} \bmod 23" /> を計算せよ。また、用いた掛け算の回数が <InlineMath math="2\lfloor \log_2 45 \rfloor" /> 以下であることを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="45 = 32 + 8 + 4 + 1" /> なので、2進法で <InlineMath math="45 = (101101)_2" /> であり、<InlineMath math="b_0 = b_2 = b_3 = b_5 = 1" />、<InlineMath math="b_1 = b_4 = 0" />、<InlineMath math="L = 5" /> である（Definition 5.4-1）。<InlineMath math="c_i \equiv 5^{2^i} \pmod{23}" /> を順に求めると</p>
-                        <BlockMath math="c_0 = 5, \quad c_1 = 25 \bmod 23 = 2, \quad c_2 = 4, \quad c_3 = 16, \quad c_4 = 256 \bmod 23 = 3, \quad c_5 = 9" />
+                        <BlockMath math="\begin{aligned} c_0 &= 5, \quad c_1 = 25 \bmod 23 = 2, \quad c_2 = 4, \\ c_3 &= 16, \quad c_4 = 256 \bmod 23 = 3, \quad c_5 = 9 \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="256 = 23 \times 11 + 3" />）。<InlineMath math="b_i = 1" /> の <InlineMath math="c_i" /> を掛けると</p>
-                        <BlockMath math="c_0 c_2 c_3 c_5 = 5 \cdot 4 \cdot 16 \cdot 9 \equiv 20 \cdot 16 \cdot 9 = 320 \cdot 9 \equiv 21 \cdot 9 = 189 \equiv 5 \pmod{23}" />
+                        <BlockMath math="\begin{aligned} c_0 c_2 c_3 c_5 &= 5 \cdot 4 \cdot 16 \cdot 9 \equiv 20 \cdot 16 \cdot 9 \\ &= 320 \cdot 9 \equiv 21 \cdot 9 = 189 \equiv 5 \pmod{23} \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="320 = 23 \times 13 + 21" />、<InlineMath math="189 = 23 \times 8 + 5" />）。よって <InlineMath math="5^{45} \bmod 23 = 5" /> である。</p>
                         <p className="mt-2">掛け算は二乗が <InlineMath math="5" /> 回、<InlineMath math="c_i" /> どうしの積が <InlineMath math="3" /> 回の計 <InlineMath math="8" /> 回である。<InlineMath math="2^5 \leq 45 < 2^6" /> より <InlineMath math="\lfloor \log_2 45 \rfloor = 5" /> なので、Theorem 5.4-1 の上限は <InlineMath math="10" /> であり、確かに <InlineMath math="8 \leq 10" /> である。</p>
                         <p className="mt-2">検算として、フェルマーの小定理より <InlineMath math="5^{22} \equiv 1 \pmod{23}" /> なので <InlineMath math="5^{45} = (5^{22})^2 \cdot 5 \equiv 5" /> であり、結果と一致する。</p>
@@ -73,7 +73,7 @@ export default function Exercises2_7_Chapter5() {
                     <p>反復二乗法で <InlineMath math="2^{90} \bmod 91" /> を計算し、フェルマーテストにより <InlineMath math="91" /> が合成数であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="90 = 64 + 16 + 8 + 2 = (1011010)_2" /> である。<InlineMath math="c_i \equiv 2^{2^i} \pmod{91}" /> を求めると</p>
-                        <BlockMath math="c_0 = 2, \ c_1 = 4, \ c_2 = 16, \ c_3 = 256 - 182 = 74, \ c_4 = 74^2 \bmod 91 = 16, \ c_5 = 74, \ c_6 = 16" />
+                        <BlockMath math="\begin{aligned} c_0 &= 2, \ c_1 = 4, \ c_2 = 16, \ c_3 \\ &= 256 - 182 = 74, \ c_4 = 74^2 \bmod 91 \\ &= 16, \ c_5 = 74, \ c_6 = 16 \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="74^2 = 5476 = 91 \times 60 + 16" />）。<InlineMath math="b_1 = b_3 = b_4 = b_6 = 1" /> なので</p>
                         <BlockMath math="2^{90} \equiv c_1 c_3 c_4 c_6 = 4 \cdot 74 \cdot 16 \cdot 16 \pmod{91}" />
                         <p className="mt-2">である。<InlineMath math="16 \cdot 16 = 256 \equiv 74" />、<InlineMath math="74 \cdot 74 \equiv 16" />、<InlineMath math="16 \cdot 4 = 64" /> なので、<InlineMath math="2^{90} \equiv 64 \pmod{91}" /> である。</p>

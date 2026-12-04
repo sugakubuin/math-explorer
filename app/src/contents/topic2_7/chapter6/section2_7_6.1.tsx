@@ -6,19 +6,19 @@ export default function EulerPhiDefinitionAndFormula() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                フェルマーの小定理は法が素数の場合の定理でした。Chapter 6 では、これを一般の法へ拡張します。その鍵になるのが、<InlineMath math="n" /> と互いに素な数がいくつあるかを数える関数、オイラーのトーシェント関数 <InlineMath math="\phi(n)" /> です。本節では <InlineMath math="\phi(n)" /> を定義し、可逆元の個数との関係と、素数べきに対する公式を示します。
+                フェルマーの小定理は法が素数の場合の定理でした。Chapter 6 では、これを一般の法へ拡張します。その鍵になるのが、<InlineMath math="n" /> と互いに素な数がいくつあるかを数える関数、オイラー関数 <InlineMath math="\phi(n)" /> です。本節では <InlineMath math="\phi(n)" /> を定義し、可逆元の個数との関係と、素数べきに対する公式を示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーのトーシェント関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">オイラー関数</h2>
 
             <p>
                 §4.3 で、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の元が逆元をもつのは代表が <InlineMath math="n" /> と互いに素なときだと学びました。可逆元がいくつあるかは、<InlineMath math="n" /> と互いに素な数を数えればわかります。
             </p>
 
-            <ContentBox type="definition" title="Definition 6.1-1 (オイラーのトーシェント関数)">
-                <p>正の整数 <InlineMath math="n" /> に対し、<InlineMath math="1 \leq k \leq n" /> かつ <InlineMath math="\gcd(k, n) = 1" /> をみたす整数 <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書く。<InlineMath math="\phi" /> を<b>オイラーのトーシェント関数（Euler's totient function）</b>または@@オイラーの <InlineMath math="\phi" /> 関数@@という。<InlineMath math="\phi(n)" /> は <InlineMath math="\varphi(n)" /> とも書く。</p>
+            <ContentBox type="definition" title="Definition 6.1-1 (オイラー関数)">
+                <p>正の整数 <InlineMath math="n" /> に対し、<InlineMath math="1 \leq k \leq n" /> かつ <InlineMath math="\gcd(k, n) = 1" /> をみたす整数 <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書く。<InlineMath math="\phi" /> を<b>オイラー関数（Euler's totient function）</b>または<b>オイラーの <InlineMath math="\phi" /> 関数</b>という。<InlineMath math="\phi(n)" /> は <InlineMath math="\varphi(n)" /> とも書く。</p>
 
             </ContentBox>
 
@@ -99,13 +99,13 @@ export default function EulerPhiDefinitionAndFormula() {
             </p>
 
             <ContentBox type="remark" title="トーシェントという名前">
-                <p>関数 <InlineMath math="\phi(n)" /> を導入したのはオイラーで、1763年の論文で §6.3 のオイラーの定理を証明するために使いました。記号 <InlineMath math="\phi" /> はガウスの『整数論研究』で広まったものです。「トーシェント（totient）」という英語名は、19世紀の数学者シルベスターが「quotient（商）」をもじって作った造語で、「<InlineMath math="n" /> 以下で <InlineMath math="n" /> と互いに素な数の個数」を表すために考案されました。日本語でも「オイラー関数」「オイラーの <InlineMath math="\phi" /> 関数」などの呼び名が併用されています。</p>
+                <p>関数 <InlineMath math="\phi(n)" /> を導入したのはオイラーで、1763年の論文で §6.3 のオイラーの定理を証明するために使いました。記号 <InlineMath math="\phi" /> はガウスの『整数論研究』で広まったものです。「トーシェント（totient）」という英語名は、19世紀の数学者シルベスターが「quotient（商）」をもじって作った造語で、「<InlineMath math="n" /> 以下で <InlineMath math="n" /> と互いに素な数の個数」を表すために考案されました。日本語では「オイラー関数」「オイラーの <InlineMath math="\phi" /> 関数」と呼ぶのが一般的で、本サイトでも「オイラー関数」と呼びます。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="1 \leq k \leq n" /> で <InlineMath math="n" /> と互いに素な <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書き、オイラーのトーシェント関数という。</li>
+                    <li><InlineMath math="1 \leq k \leq n" /> で <InlineMath math="n" /> と互いに素な <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書き、オイラー関数という。</li>
                     <li><InlineMath math="\phi(n)" /> は <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の可逆元の個数に等しく、<InlineMath math="n \geq 2" /> が素数であることは <InlineMath math="\phi(n) = n - 1" /> と同値である（Proposition 6.1-1）。</li>
                     <li>素数べきについて <InlineMath math="\phi(p^k) = p^{k-1}(p - 1)" /> が成り立つ（Theorem 6.1-1）。</li>
                 </ul>

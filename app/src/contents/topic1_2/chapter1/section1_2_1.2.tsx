@@ -218,7 +218,7 @@ export default function SqueezeTheoremAndBasicLimits() {
                 <p className="mt-2">
                     また <InlineMath math="k \ge 2" /> では括弧はすべて <InlineMath math="1" /> 以下なので
                 </p>
-                <BlockMath math="a_n \le 1 + 1 + \sum_{k=2}^{n} \frac{1}{k!} \le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}} = 2 + \left(1 - \frac{1}{2^{n-1}}\right) < 3." />
+                <BlockMath math="\begin{aligned} a_n &\le 1 + 1 + \sum_{k=2}^{n} \frac{1}{k!} \le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}} \\ &= 2 + \left(1 - \frac{1}{2^{n-1}}\right) < 3. \end{aligned}" />
                 <p>
                     ここで <InlineMath math="k! = 2 \cdot 3 \cdots k \ge 2^{k-1}" /> を用いた。よって上に有界である。
                     Theorem 1.2-2 より <InlineMath math="\{a_n\}" /> は収束する。

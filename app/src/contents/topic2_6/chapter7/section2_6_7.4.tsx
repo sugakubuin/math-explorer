@@ -50,7 +50,7 @@ export default function StabilityApplications() {
             </p>
 
             <ContentBox type="remark" title="ポテンシャルエネルギーと安定性">
-                <p>振り子の位置エネルギーは <InlineMath math="1 - \cos y_1" /> で、真下（<InlineMath math="y_1 = 0" />）で極小、真上（<InlineMath math="y_1 = \pi" />）で極大になります。一般に、エネルギーが保存される力学系 <InlineMath math="y'' = -U'(y)" /> では、エネルギー <InlineMath math="E = y'^2/2 + U(y)" /> がリャプノフ関数の候補になり、位置エネルギー <InlineMath math="U" /> の狭義極小点は安定な平衡点になります（ラグランジュ・ディリクレの定理）。谷底に置いた球が谷底の近くにとどまり、山頂に置いた球が転がり落ちるという直観が、数学的に正当化されているわけです。</p>
+                <p>振り子の位置エネルギーは <InlineMath math="1 - \cos y_1" /> で、真下（<InlineMath math="y_1 = 0" />）で極小、真上（<InlineMath math="y_1 = \pi" />）で極大になります。一般に、エネルギーが保存される力学系 <InlineMath math="y'' = -U'(y)" /> では、エネルギー <InlineMath math="E = y'^2/2 + U(y)" /> がリャプノフ関数の候補になり、位置エネルギー <InlineMath math="U" /> の狭義極小点は安定な平衡点になります（ラグランジュ＝ディリクレの定理）。谷底に置いた球が谷底の近くにとどまり、山頂に置いた球が転がり落ちるという直観が、数学的に正当化されているわけです。</p>
 
             </ContentBox>
 
@@ -91,7 +91,7 @@ export default function StabilityApplications() {
 
             <ContentBox type="proof" title="Proof">
                 <p>連鎖律と方程式より</p>
-                <BlockMath math="\frac{d}{dt}H = \left(d - \frac{c}{x}\right)x' + \left(b - \frac{a}{y}\right)y' = (dx - c)(a - by) + (by - a)(dx - c) = 0" />
+                <BlockMath math="\begin{aligned} \frac{d}{dt}H &= \left(d - \frac{c}{x}\right)x' + \left(b - \frac{a}{y}\right)y' \\ &= (dx - c)(a - by) + (by - a)(dx - c) = 0 \end{aligned}" />
                 <p className="mt-2">である。ここで <InlineMath math="x' = x(a - by)" />、<InlineMath math="y' = y(dx - c)" /> を使った。導関数が 0 なので <InlineMath math="H" /> は一定である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

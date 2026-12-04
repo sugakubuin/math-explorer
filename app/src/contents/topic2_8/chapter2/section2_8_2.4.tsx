@@ -129,7 +129,7 @@ export default function IntersectionsAndGeneratedSubgroups() {
 
             <ContentBox type="example" title={<span>Example 2.4-5 (<InlineMath math="S_3" /> の部分群の決定)</span>}>
                 <p><InlineMath math="S_3" /> の部分群 <InlineMath math="H" /> は、次の 6 個に限る。</p>
-                <BlockMath math="\{e\}, \quad \langle (1\,2) \rangle, \quad \langle (1\,3) \rangle, \quad \langle (2\,3) \rangle, \quad \langle (1\,2\,3) \rangle, \quad S_3" />
+                <BlockMath math="\begin{aligned} &\{e\}, \quad \langle (1\,2) \rangle, \quad \langle (1\,3) \rangle, \\ &\langle (2\,3) \rangle, \quad \langle (1\,2\,3) \rangle, \quad S_3 \end{aligned}" />
                 <p className="mt-2"><InlineMath math="H" /> が含む元で場合分けする。</p>
                 <p className="mt-2">(1) <InlineMath math="H" /> が互換と 3-巡回置換 <InlineMath math="c" /> を両方含むとき、上の事実より <InlineMath math="H" /> は 3 個の互換すべてを含み、<InlineMath math="c^2" /> も含むので <InlineMath math="H = S_3" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="H" /> が異なる二つの互換を含むとき、その積は 3-巡回置換である（Example 1.2-8 (2)、Example 2.4-4 のほか、たとえば <InlineMath math="(1\,3)(2\,3) = (1\,3\,2)" /> と直接計算できる）。よって (1) より <InlineMath math="H = S_3" /> である。</p>
@@ -140,7 +140,7 @@ export default function IntersectionsAndGeneratedSubgroups() {
 
             <ContentBox type="example" title={<span>Example 2.4-6 (<InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の部分群の包含関係)</span>}>
                 <p>Example 2.3-7 で求めた位数 <InlineMath math="d" /> の部分群を <InlineMath math="H_d = \langle \overline{12/d} \rangle" /> と書く。<InlineMath math="H_d" /> は <InlineMath math="12/d" /> の倍数の剰余類全体なので、<InlineMath math="H_d \subset H_{d'}" /> は「<InlineMath math="12/d" /> が <InlineMath math="12/d'" /> の倍数であること」、すなわち <InlineMath math="d \mid d'" /> と同値である。たとえば</p>
-                <BlockMath math="H_2 = \{\overline{0}, \overline{6}\} \subset H_4 = \{\overline{0}, \overline{3}, \overline{6}, \overline{9}\}, \qquad H_2 \subset H_6, \qquad H_3 \subset H_6" />
+                <BlockMath math="\begin{aligned} H_2 &= \{\overline{0}, \overline{6}\} \subset H_4 = \{\overline{0}, \overline{3}, \overline{6}, \overline{9}\}, \\ H_2 &\subset H_6, \quad H_3 \subset H_6 \end{aligned}" />
                 <p className="mt-2">であるが、<InlineMath math="4 \nmid 6" /> なので <InlineMath math="H_4 \not\subset H_6" /> である。部分群の包含関係は、<InlineMath math="12" /> の約数の整除関係とまったく同じ形をしている。</p>
 
             </ContentBox>

@@ -61,7 +61,7 @@ export default function Exercises2_3_Chapter7() {
                     <ExerciseSolution>
                         <p>各点収束：<InlineMath math="f_n(0) = f_n(1) = 0" /> である。<InlineMath math="0 < x < 1" /> のとき <InlineMath math="b_n = n^2(1 - x)^n" /> とおくと、<InlineMath math="\frac{b_{n+1}}{b_n} = \left(\frac{n + 1}{n}\right)^2(1 - x) \to 1 - x < 1" /> である。比判定法（Theorem 3.5-2）より <InlineMath math="\sum b_n" /> は収束するので、<InlineMath math="b_n \to 0" /> であり（Proposition 3.5-1）、<InlineMath math="f_n(x) = xb_n \to 0" /> である。</p>
                         <p className="mt-2">積分：<InlineMath math="t = 1 - x" /> と置換すると</p>
-                        <BlockMath math="\int_0^1 x(1 - x)^n\,dx = \int_0^1 (1 - t)t^n\,dt = \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)}" />
+                        <BlockMath math="\begin{aligned} \int_0^1 x(1 - x)^n\,dx &= \int_0^1 (1 - t)t^n\,dt \\ &= \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)} \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="\int_0^1 f_n(x)\,dx = \frac{n^2}{(n + 1)(n + 2)} \to 1" /> である。</p>
                         <p className="mt-2">極限関数の積分は <InlineMath math="0" /> なので、積分と極限が交換できない。一様収束すれば交換できる（Theorem 7.3-2）ので、収束は一様でない（Example 7.3-2）。</p>
                     </ExerciseSolution>
@@ -86,7 +86,7 @@ export default function Exercises2_3_Chapter7() {
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\varepsilon = 1" /> に対して、<InlineMath math="n \geq N" /> で <InlineMath math="\sup_I|f_n - f| < 1" /> となる <InlineMath math="N" /> をとる（Definition 7.2-1）。<InlineMath math="|f_N| \leq M" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="|f(x)| < M + 1" /> である。<InlineMath math="g" /> も同様である。</p>
                         <p className="mt-4">(2) (1) より <InlineMath math="|f| \leq A" />、<InlineMath math="|g| \leq B" /> となる定数がある。ある <InlineMath math="N" /> 以降で <InlineMath math="\sup_I|g_n - g| < 1" /> なので、<InlineMath math="n \geq N" /> で <InlineMath math="|g_n| \leq B + 1" /> である。このとき</p>
-                        <BlockMath math="|f_ng_n - fg| \leq |f_n - f||g_n| + |f||g_n - g| \leq (B + 1)\sup_I|f_n - f| + A\sup_I|g_n - g|" />
+                        <BlockMath math="\begin{aligned} |f_ng_n - fg| &\leq |f_n - f||g_n| + |f||g_n - g| \\ &\leq (B + 1)\sup_I|f_n - f| + A\sup_I|g_n - g| \end{aligned}" />
                         <p className="mt-2">である。右辺は <InlineMath math="x" /> によらず <InlineMath math="0" /> に収束するので、Proposition 7.2-1 より <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に一様収束する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -107,7 +107,7 @@ export default function Exercises2_3_Chapter7() {
                     <p>区間 <InlineMath math="I" /> 上の一様連続関数の列 <InlineMath math="\{f_n\}" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するならば、<InlineMath math="f" /> も <InlineMath math="I" /> 上で一様連続であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> をとる。一様収束より、<InlineMath math="\sup_I|f_N - f| < \frac{\varepsilon}{3}" /> となる <InlineMath math="N" /> がある（Definition 7.2-1）。<InlineMath math="f_N" /> は一様連続なので、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_N(x) - f_N(y)| < \frac{\varepsilon}{3}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 5.1-1）。<InlineMath math="|x - y| < \delta" /> ならば</p>
-                        <BlockMath math="|f(x) - f(y)| \leq |f(x) - f_N(x)| + |f_N(x) - f_N(y)| + |f_N(y) - f(y)| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon" />
+                        <BlockMath math="\begin{aligned} |f(x) - f(y)| &\leq |f(x) - f_N(x)| \\ &\quad + |f_N(x) - f_N(y)| + |f_N(y) - f(y)| \\ &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="\delta" /> は <InlineMath math="x, y" /> によらないので、<InlineMath math="f" /> は一様連続である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

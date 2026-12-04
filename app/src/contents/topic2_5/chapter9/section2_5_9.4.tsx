@@ -1,112 +1,101 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function BaireCategoryTheorem() {
+export default function CountabilityInMetricSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                完備な距離空間は、単に「穴があいていない」だけでなく、空間自体が「中身が詰まっている」という強力な性質を持っています。
-                この事実を定式化したものが<strong>ベール圏定理 (Baire Category Theorem)</strong> です。
-                本節では、空間を「スカスカな集合の集まり」として記述できるかという観点からこの定理を学びます。
+                §2.6 では、第2可算公理（C2）を満たす空間が可分であり、リンデレーフ空間であることを示しました（Theorem 2.6-1）。一般の位相空間では、この逆は成り立ちません。
+                本節では、距離空間ではこの3つの性質がすべて同値になることを示します。
+                距離空間では「可算な情報で位相が決まる」かどうかを、可算な稠密部分集合が存在するかどうかだけで判定できるようになります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">疎集合と圏の概念</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可分性・第2可算公理・リンデレーフ性の同値</h2>
 
             <p>
-                空間内で「どこでもスカスカ」であるような集合を、次のように定義します。
+                距離空間では、開球 <InlineMath math="B(a; \varepsilon)" /> の中心と半径を可算個に制限しても、位相を表すのに十分です。この事実が、次の定理の証明の鍵です。
             </p>
 
-            <ContentBox type="definition" title="Definition 9.4-1 (疎集合・第一類・第二類)">
-                <p>位相空間 <InlineMath math="X" /> の部分集合 <InlineMath math="A" /> に対して、次のように定める。</p>
-                <p className="mt-2">(1) <b>疎集合（nowhere dense set）</b>：その閉包 <InlineMath math="\overline{A}" /> の内部が空である（<InlineMath math="\mathrm{Int}(\overline{A}) = \emptyset" />）集合。</p>
-                <p className="mt-2">(2) <b>第一類集合（first category set、meager set）</b>：可算個の疎集合の和集合として表せる集合。</p>
-                <p className="mt-2">(3) <b>第二類集合（second category set、non-meager set）</b>：第一類でない集合。</p>
+            <ContentBox type="theorem" title="Theorem 9.4-1 (距離空間における可算性の同値条件)">
+                <p>距離空間 <InlineMath math="(X, d)" /> について、次の3条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="X" /> は第2可算公理を満たす。</p>
+                <p className="mt-2">(2) <InlineMath math="X" /> は可分である。</p>
+                <p className="mt-2">(3) <InlineMath math="X" /> はリンデレーフ空間である。</p>
             </ContentBox>
 
-            <p className="mt-4">
-                直感的には、疎集合は「面に置かれた線」や「空間に置かれた平面」のように、次元が足りず中身を持たない集合を指します。
-                第一類集合は、そのような「スカスカなもの」をせいぜい可算個集めただけの、やはり脆弱な集合です。
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)、(1) <InlineMath math="\Longrightarrow" /> (3) は、一般の位相空間で成り立つ（Theorem 2.6-1）。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="D" /> を可算な稠密部分集合とし、</p>
+                <BlockMath math="\mathcal{B} = \{ B(a; 1/n) \mid a \in D,\ n \geq 1 \}" />
+                <p className="mt-2">とおく。<InlineMath math="\mathcal{B}" /> は可算である。<InlineMath math="U" /> を開集合、<InlineMath math="x \in U" /> とし、<InlineMath math="B(x; \varepsilon) \subset U" /> となる <InlineMath math="\varepsilon > 0" /> と、<InlineMath math="2/n < \varepsilon" /> となる <InlineMath math="n" /> をとる。<InlineMath math="D" /> は稠密であるから、<InlineMath math="a \in D \cap B(x; 1/n)" /> がある。このとき <InlineMath math="x \in B(a; 1/n)" /> であり、<InlineMath math="y \in B(a; 1/n)" /> ならば</p>
+                <BlockMath math="d(x, y) \le d(x, a) + d(a, y) < \frac{2}{n} < \varepsilon" />
+                <p className="mt-2">であるから、<InlineMath math="x \in B(a; 1/n) \subset B(x; \varepsilon) \subset U" /> である。よって <InlineMath math="\mathcal{B}" /> は可算開基である。</p>
+                <p className="mt-2">(3) <InlineMath math="\Longrightarrow" /> (2)：各 <InlineMath math="n \geq 1" /> について、開被覆 <InlineMath math="\{ B(x; 1/n) \}_{x \in X}" /> は可算部分被覆 <InlineMath math="\{ B(c; 1/n) \}_{c \in C_n}" />（<InlineMath math="C_n" /> は可算集合）をもつ。<InlineMath math="D = \bigcup_n C_n" /> は可算である。任意の <InlineMath math="x \in X" /> と <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="1/n < \varepsilon" /> となる <InlineMath math="n" /> をとると、<InlineMath math="x \in B(c; 1/n)" /> となる <InlineMath math="c \in C_n" /> があり、<InlineMath math="d(x, c) < \varepsilon" /> である。よって <InlineMath math="B(x; \varepsilon) \cap D \neq \emptyset" /> であり、<InlineMath math="D" /> は稠密である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                この定理を、ユークリッド空間と、可分でない距離空間に当てはめてみます。
             </p>
 
-            <ContentBox type="example" title="Example 9.4-1 (集合の類別)">
-                <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>実数直線 <InlineMath math="\mathbb{R}" /> において、1点集合 <InlineMath math="\{x\}" /> は疎集合である。</li>
-                    <li>有理数全体 <InlineMath math="\mathbb{Q}" /> は、可算個の点（疎集合）の和集合なので、第一類集合である。</li>
-                    <li>しかし、次に見る通り <InlineMath math="\mathbb{R}" /> 自体は第一類にはなれません。</li>
-                </ul>
+            <ContentBox type="example" title="Example 9.4-1 (ユークリッド空間)">
+                <p><InlineMath math="\mathbb{R}^n" /> では、座標がすべて有理数の点全体 <InlineMath math="\mathbb{Q}^n" /> が可算な稠密部分集合である。Theorem 9.4-1 より、<InlineMath math="\mathbb{R}^n" /> は第2可算公理を満たし、リンデレーフ空間である。証明の (2) <InlineMath math="\Longrightarrow" /> (1) が与える開基は、中心が <InlineMath math="\mathbb{Q}^n" /> の点で半径が <InlineMath math="1/m" /> の開球全体であり、Example 1.3-5 の開基と同じ種類のものである。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 9.4-2 (非可算な離散距離空間)">
+                <p>非可算集合 <InlineMath math="X" /> に離散距離（<InlineMath math="x \neq y" /> のとき <InlineMath math="d(x, y) = 1" />）を入れる。<InlineMath math="B(x; 1/2) = \{x\}" /> であるから、各1点集合は開集合である。稠密部分集合 <InlineMath math="D" /> はすべての空でない開集合と交わるので、すべての <InlineMath math="\{x\}" /> と交わり、<InlineMath math="D = X" /> となる。よって <InlineMath math="X" /> は可分でない。Theorem 9.4-1 より、<InlineMath math="X" /> は第2可算公理を満たさず、リンデレーフ空間でもない。実際、開被覆 <InlineMath math="\{ \{x\} \}_{x \in X}" /> は可算部分被覆をもたないことが直接確かめられる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ベール圏定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">部分空間の可分性</h2>
 
             <p>
-                完備な空間（あるいは局所コンパクトハウスドルフ空間）は、決して「スカスカなものの集合」にはなり得ない、というのがベールの発見でした。
+                一般の位相空間では、可分性は部分空間に遺伝しません（Example 5.1-5）。しかし距離空間では、Theorem 9.4-1 によって可分性を第2可算公理に言い換えられるので、遺伝することが分かります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 9.4-1 (ベール圏定理)">
+            <ContentBox type="corollary" title="Corollary 9.4-1 (可分距離空間の部分空間)">
+                <p>可分な距離空間 <InlineMath math="X" /> の任意の部分空間 <InlineMath math="A" /> は可分である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 9.4-1 より、<InlineMath math="X" /> は第2可算公理を満たす。第2可算公理は部分空間に遺伝するから（Proposition 5.1-5 (3)）、<InlineMath math="A" /> も第2可算公理を満たす。Theorem 2.6-1 より <InlineMath math="A" /> は可分である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                系の主張を、可算な稠密部分集合を具体的に作って確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 9.4-3 (無理数全体の可分性)">
+                <p>Corollary 9.4-1 より、<InlineMath math="\mathbb{R}" /> の部分空間 <InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> は可分である。実際、<InlineMath math="D = \{ q + \sqrt{2} \mid q \in \mathbb{Q} \}" /> は可算であり、<InlineMath math="q + \sqrt{2}" /> はすべて無理数である。無理数 <InlineMath math="x" /> と <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="|q - (x - \sqrt{2})| < \varepsilon" /> となる有理数 <InlineMath math="q" /> をとれば、<InlineMath math="|(q + \sqrt{2}) - x| < \varepsilon" /> である。よって <InlineMath math="D" /> は <InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> で稠密である。</p>
+            </ContentBox>
+
+            <p>
+                距離空間であるという仮定がどこで効いているかを、距離空間でない例と比べておきます。
+            </p>
+
+            <ContentBox type="remark" title="距離という仮定の必要性">
                 <p>
-                    空でない完備距離空間 <InlineMath math="X" /> は、<strong>第二類集合</strong>である。
-                </p>
-                <p className="mt-4">
-                    （言い換え：可算個の任意の疎な閉集合の和集合は、 <InlineMath math="X" /> 全体を覆うことはできない）
+                    ゾルゲンフライ直線（Example 1.3-2 の位相）は、<InlineMath math="\mathbb{Q}" /> が稠密なので可分であり、リンデレーフ空間でもありますが、第2可算公理を満たしません（§2.6 備考）。Theorem 9.4-1 の対偶から、ゾルゲンフライ直線の位相は、どんな距離からも定まらないことが分かります。
+                    このように、位相がある距離から定まるかどうか（距離化可能性）を判定する際にも、本節の結果が使われます。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="X" /> が第一類であると仮定する。<InlineMath math="X = \bigcup_{n \geq 1} A_n" />（<InlineMath math="A_n" /> は疎集合）と書けるので、<InlineMath math="F_n = \overline{A_n}" /> とおくと、<InlineMath math="F_n" /> は内部が空の閉集合で <InlineMath math="X = \bigcup F_n" /> である。</p>
-                <p className="mt-2">空でない開集合 <InlineMath math="U_0 = X" /> から始める。<InlineMath math="n \geq 1" /> について、空でない開集合 <InlineMath math="U_{n-1}" /> が定まったとする。<InlineMath math="F_n" /> は内部が空の閉集合であるから <InlineMath math="U_{n-1} \not\subset F_n" /> であり、<InlineMath math="U_{n-1} \setminus F_n" /> は空でない開集合である。したがって、点 <InlineMath math="x_n \in U_{n-1} \setminus F_n" /> と <InlineMath math="0 < r_n < 1/n" /> で、閉球 <InlineMath math="\{ x \mid d(x, x_n) \leq r_n \}" /> が <InlineMath math="U_{n-1} \setminus F_n" /> に含まれるものがとれる。<InlineMath math="U_n = B(x_n; r_n)" /> とおく。</p>
-                <p className="mt-2"><InlineMath math="m \geq n" /> ならば <InlineMath math="x_m \in U_{m-1} \subset U_n" /> であるから <InlineMath math="d(x_m, x_n) < r_n < 1/n" /> であり、<InlineMath math="\{x_n\}" /> はコーシー列である。<InlineMath math="X" /> は完備であるから、<InlineMath math="x_n \to x" /> となる <InlineMath math="x \in X" /> がある。各 <InlineMath math="n" /> について、<InlineMath math="m \geq n" /> で <InlineMath math="x_m \in U_n" /> であるから、<InlineMath math="x" /> は閉球 <InlineMath math="\{ y \mid d(y, x_n) \leq r_n \}" /> に属し、<InlineMath math="U_{n-1} \setminus F_n" /> に含まれる。したがって <InlineMath math="x \notin F_n" /> がすべての <InlineMath math="n" /> で成り立ち、<InlineMath math="X = \bigcup F_n" /> に反する。よって <InlineMath math="X" /> は第二類である。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                この定理は、完備な空間が持つ「稠密性」を保証する非常に強力な道具です。たとえば、実数全体が非可算であることも、次のように導けます。
-            </p>
-
-            <ContentBox type="corollary" title="Corollary 9.4-1 (実数全体は非可算)">
-                <p>実数全体 <InlineMath math="\mathbb{R}" /> は非可算集合である。また、無理数全体 <InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> は第二類集合である。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathbb{R}" /> は完備距離空間であるから、Theorem 9.4-1 より第二類集合である。<InlineMath math="\mathbb{R}" /> が可算集合であるとすると、各一点集合 <InlineMath math="\{x\}" /> は疎集合（Example 9.4-1）であるから、<InlineMath math="\mathbb{R}" /> は可算個の疎集合の和集合として第一類となり、矛盾する。また、<InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> が第一類であるとすると、<InlineMath math="\mathbb{Q}" /> は第一類（Example 9.4-1）であるから、<InlineMath math="\mathbb{R} = \mathbb{Q} \cup (\mathbb{R} \setminus \mathbb{Q})" /> も第一類となって矛盾する（第一類集合の和集合は第一類）。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-
-            <p>
-                ベールのカテゴリー定理の使い方を、具体例で見ます。
-            </p>
-            <ContentBox type="example" title="Example 9.4-2 (可算個の疎閉集合では覆えない例)">
-                <p>区間 <InlineMath math="[0, 1]" /> の可算個の閉集合 <InlineMath math="F_1, F_2, \dots" /> がいずれも内部が空であれば、<InlineMath math="\bigcup F_n \neq [0, 1]" /> である。たとえば <InlineMath math="F_n = \{ q_n \}" />（<InlineMath math="q_n" /> は有理数の列挙）の和集合は <InlineMath math="\mathbb{Q} \cap [0, 1]" /> であり、<InlineMath math="[0, 1]" /> 全体にはならない。</p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">応用：到る処微分不可能な関数</h2>
-
-            <p>
-                ベール圏定理の最も有名な応用の一つは、解析学における「病的な存在」の証明です。
-            </p>
-
-
-            <ContentBox type="remark" title="ベール圏定理と微分不可能な関数">
-                <p>閉区間 <InlineMath math="[0, 1]" /> 上の連続関数全体の集合 <InlineMath math="C[0, 1]" /> は、一様距離に関して完備距離空間となります。ベール圏定理を用いると、「少なくとも一点で微分可能な関数」全体の集合が <InlineMath math="C[0, 1]" /> の中で第一類集合であることが示せます（証明は割愛します）。すなわち、連続関数のほとんど全ては、どの点においても微分不可能です。具体例を作るのが難しい「到る処微分不可能な関数」（ワイエルシュトラス関数など）は、実は空間の中では典型的な存在であることを、この定理は教えてくれます。</p>
-            </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>疎集合</strong>：内部が空な閉集合のような、スカスカな集合。</li>
-                    <li><strong>ベール圏定理</strong>：完備距離空間は、可算個の疎集合だけでは決して埋め尽くせない。</li>
-                    <li><strong>哲学的意味</strong>：完備性は空間に「実質的な厚み」を与え、関数の存在証明などに絶大な威力を発揮する。</li>
-                    <li>完備距離空間は第二類集合であり、実数全体が非可算であることも導かれる。</li>
+                    <li>距離空間では、第2可算公理・可分性・リンデレーフ性の3つが同値である。</li>
+                    <li>可算な稠密部分集合 <InlineMath math="D" /> があれば、中心が <InlineMath math="D" /> の点で半径が <InlineMath math="1/n" /> の開球全体が可算開基になる。</li>
+                    <li>可分な距離空間の部分空間は可分である。一般の位相空間では成り立たない。</li>
+                    <li>可分かつリンデレーフだが第2可算でないゾルゲンフライ直線は、距離化可能でない。</li>
                 </ul>
             </ContentBox>
         </section>

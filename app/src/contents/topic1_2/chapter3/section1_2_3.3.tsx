@@ -7,7 +7,7 @@ export default function FundamentalTheorem() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 前節で学んだ通り、<strong>定積分</strong>は「面積の計算（極限）」として定義され、<strong>不定積分</strong>は「微分の逆演算」として定義されました。
-                一見全く関係のなさそうなこの2つを劇的に結びつけるのが、<strong>微積分の基本定理 (Fundamental Theorem of Calculus)</strong> です。
+                一見全く関係のなさそうなこの2つを劇的に結びつけるのが、<strong>微分積分学の基本定理 (Fundamental Theorem of Calculus)</strong> です。
                 この定理により、複雑な極限計算をせずに、原始関数を求めるだけで定積分（面積）を計算できるようになります。
             </p>
 

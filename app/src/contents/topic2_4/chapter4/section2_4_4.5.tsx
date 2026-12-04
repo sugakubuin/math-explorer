@@ -65,7 +65,7 @@ export default function NaturalNumbersConstruction() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.5-2 (フォン・ノイマンの自然数の確認)">
-                <BlockMath math="s(2) = 2 \cup \{2\} = \{\emptyset, \{\emptyset\}\} \cup \{\{\emptyset, \{\emptyset\}\}\} = \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\} = 3" />
+                <BlockMath math="\begin{aligned} s(2) &= 2 \cup \{2\} \\ &= \{\emptyset, \{\emptyset\}\} \cup \{\{\emptyset, \{\emptyset\}\}\} \\ &= \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\} = 3 \end{aligned}" />
                 <p><InlineMath math="3 = \{0, 1, 2\}" /> は3個の元をもち、<InlineMath math="2 \subset 3" />、<InlineMath math="2 \in 3" /> が成り立つ。</p>
             </ContentBox>
 

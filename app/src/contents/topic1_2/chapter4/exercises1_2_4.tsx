@@ -106,7 +106,7 @@ export default function Exercises1_2_Chapter4() {
                     <p>級数 <InlineMath math="\sum_{n=1}^\infty \frac{1}{n(n + 2)}" /> は収束し、その和が <InlineMath math="\frac{3}{4}" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>部分分数分解により <InlineMath math="\frac{1}{k(k + 2)} = \frac{1}{2}\left(\frac{1}{k} - \frac{1}{k + 2}\right)" /> である。部分和を計算すると、途中の項が打ち消し合い</p>
-                        <BlockMath math="S_n = \frac{1}{2}\sum_{k=1}^n \left(\frac{1}{k} - \frac{1}{k + 2}\right) = \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{n + 1} - \frac{1}{n + 2}\right)" />
+                        <BlockMath math="\begin{aligned} S_n &= \frac{1}{2}\sum_{k=1}^n \left(\frac{1}{k} - \frac{1}{k + 2}\right) \\ &= \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{n + 1} - \frac{1}{n + 2}\right) \end{aligned}" />
                         <p className="mt-2">となる。<InlineMath math="n \to \infty" /> のとき <InlineMath math="\frac{1}{n + 1} \to 0" />、<InlineMath math="\frac{1}{n + 2} \to 0" /> なので、<InlineMath math="S_n \to \frac{1}{2} \cdot \frac{3}{2} = \frac{3}{4}" /> である。Definition 4.1-2 より、級数は収束して和は <InlineMath math="\frac{3}{4}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

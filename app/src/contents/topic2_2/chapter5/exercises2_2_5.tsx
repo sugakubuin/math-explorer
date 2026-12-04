@@ -44,7 +44,7 @@ export default function Exercises2_2_Chapter5() {
                     <p><InlineMath math="z = x^2y" />、<InlineMath math="x = u + v" />、<InlineMath math="y = uv" /> のとき、<InlineMath math="\frac{\partial z}{\partial u}" /> を連鎖律で求め、直接計算した結果と一致することを確かめよ。</p>
                     <ExerciseSolution>
                         <p>連鎖律（Theorem 5.1-1 を <InlineMath math="v" /> を固定して適用、Example 5.1-2）より</p>
-                        <BlockMath math="\frac{\partial z}{\partial u} = z_x\frac{\partial x}{\partial u} + z_y\frac{\partial y}{\partial u} = 2xy \cdot 1 + x^2 \cdot v = 2(u + v)uv + (u + v)^2v = v(u + v)(3u + v)" />
+                        <BlockMath math="\begin{aligned} \frac{\partial z}{\partial u} &= z_x\frac{\partial x}{\partial u} + z_y\frac{\partial y}{\partial u} \\ &= 2xy \cdot 1 + x^2 \cdot v \\ &= 2(u + v)uv + (u + v)^2v \\ &= v(u + v)(3u + v) \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">直接計算では <InlineMath math="z = (u + v)^2uv" /> なので、<InlineMath math="\frac{\partial z}{\partial u} = 2(u + v)uv + (u + v)^2v" /> となり、一致する。</p>
                     </ExerciseSolution>
@@ -72,9 +72,9 @@ export default function Exercises2_2_Chapter5() {
                     <p><InlineMath math="z = f(x, y)" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r > 0" />）とする。<InlineMath math="z_x" /> と <InlineMath math="z_y" /> を、<InlineMath math="z_r" />、<InlineMath math="z_\theta" /> を用いて表せ。</p>
                     <ExerciseSolution>
                         <p>連鎖律（Theorem 5.1-1、Example 5.4-1）より</p>
-                        <BlockMath math="z_r = \cos\theta\,z_x + \sin\theta\,z_y, \qquad z_\theta = -r\sin\theta\,z_x + r\cos\theta\,z_y" />
+                        <BlockMath math="\begin{aligned} z_r &= \cos\theta\,z_x + \sin\theta\,z_y, \\ z_\theta &= -r\sin\theta\,z_x + r\cos\theta\,z_y \end{aligned}" />
                         <p className="mt-2">である。これを <InlineMath math="z_x" />、<InlineMath math="z_y" /> についての連立一次方程式とみると、係数行列の行列式は <InlineMath math="r \neq 0" /> である。第 1 式に <InlineMath math="r\cos\theta" />、第 2 式に <InlineMath math="\sin\theta" /> を掛けて引くと <InlineMath math="rz_x" /> が得られ、同様にして</p>
-                        <BlockMath math="z_x = \cos\theta\,z_r - \frac{\sin\theta}{r}z_\theta, \qquad z_y = \sin\theta\,z_r + \frac{\cos\theta}{r}z_\theta" />
+                        <BlockMath math="\begin{aligned} z_x &= \cos\theta\,z_r - \frac{\sin\theta}{r}z_\theta, \\ z_y &= \sin\theta\,z_r + \frac{\cos\theta}{r}z_\theta \end{aligned}" />
                         <p className="mt-2">である（Proposition 5.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -100,9 +100,9 @@ export default function Exercises2_2_Chapter5() {
                     <p><InlineMath math="\varphi" />、<InlineMath math="\psi" /> を <InlineMath math="\mathbb{R}" /> 上の <InlineMath math="C^2" /> 級関数、<InlineMath math="c" /> を正の定数とし、<InlineMath math="u(x, t) = \varphi(x - ct) + \psi(x + ct)" /> とおく。<InlineMath math="u" /> は波動方程式 <InlineMath math="u_{tt} = c^2u_{xx}" /> をみたすことを示せ。</p>
                     <ExerciseSolution>
                         <p>連鎖律（Theorem 5.1-1）を <InlineMath math="\xi = x - ct" />、<InlineMath math="\eta = x + ct" /> に用いると</p>
-                        <BlockMath math="u_t = -c\varphi'(\xi) + c\psi'(\eta), \qquad u_{tt} = c^2\varphi''(\xi) + c^2\psi''(\eta)" />
+                        <BlockMath math="\begin{aligned} u_t &= -c\varphi'(\xi) + c\psi'(\eta), \\ u_{tt} &= c^2\varphi''(\xi) + c^2\psi''(\eta) \end{aligned}" />
                         <p className="mt-2">である。同様に</p>
-                        <BlockMath math="u_x = \varphi'(\xi) + \psi'(\eta), \qquad u_{xx} = \varphi''(\xi) + \psi''(\eta)" />
+                        <BlockMath math="\begin{aligned} u_x &= \varphi'(\xi) + \psi'(\eta), \\ u_{xx} &= \varphi''(\xi) + \psi''(\eta) \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="u_{tt} = c^2u_{xx}" /> が成り立つ（Definition 5.3-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

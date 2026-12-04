@@ -37,7 +37,7 @@ export default function VariableTransformation() {
                     積分領域 <InlineMath math="D" /> が、<InlineMath math="uv" /> 平面上の領域 <InlineMath math="E" /> からの変数変換 <InlineMath math="x = x(u,v), y=y(u,v)" /> によって写されるとする。
                     このとき、二重積分は以下のように置き換えられる：
                 </p>
-                <BlockMath math="\iint_D f(x, y) \, dx dy = \iint_E f(x(u,v), y(u,v)) \underbrace{| J |}_{\rm 拡大率} \, du dv" />
+                <BlockMath math="\begin{aligned} \iint_D f(x, y) \, dx dy &= \iint_E f(x(u,v), y(u,v)) \\ &\qquad \times \underbrace{| J |}_{\rm 拡大率} \, du dv \end{aligned}" />
                 <p className="mt-2 text-sm text-red-600 dark:text-red-400 font-bold">
                     【注意】面積は正である必要があるため、必ずヤコビアンの「絶対値」 <InlineMath math="|J|" /> を掛けます。
                 </p>

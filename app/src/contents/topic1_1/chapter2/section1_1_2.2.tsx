@@ -155,7 +155,7 @@ export default function MatrixOperations() {
                     和の定義より <InlineMath math="(B+C)_{kj} = b_{kj} + c_{kj}" /> であるから、積の定義より
                     <BlockMath math="d_{ij} = \sum_{k=1}^m a_{ik} (b_{kj} + c_{kj})" />
                     となる。実数の分配法則より <InlineMath math="a_{ik}(b_{kj} + c_{kj}) = a_{ik}b_{kj} + a_{ik}c_{kj}" /> なので
-                    <BlockMath math="d_{ij} = \sum_{k=1}^m (a_{ik}b_{kj} + a_{ik}c_{kj}) = \sum_{k=1}^m a_{ik}b_{kj} + \sum_{k=1}^m a_{ik}c_{kj}" />
+                    <BlockMath math="\begin{aligned} d_{ij} &= \sum_{k=1}^m (a_{ik}b_{kj} + a_{ik}c_{kj}) \\ &= \sum_{k=1}^m a_{ik}b_{kj} + \sum_{k=1}^m a_{ik}c_{kj} \end{aligned}" />
                     これは <InlineMath math="AB" /> の <InlineMath math="(i, j)" /> 成分と <InlineMath math="AC" /> の <InlineMath math="(i, j)" /> 成分の和に等しい。
                     すなわち <InlineMath math="A(B+C) = AB + AC" /> が成り立つ。（結合法則も同様に成分計算で示せるが、計算が長くなるため省略する）
                 </p>

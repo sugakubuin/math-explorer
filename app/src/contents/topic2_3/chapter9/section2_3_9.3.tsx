@@ -33,7 +33,7 @@ export default function PropertiesOfRiemannIntegrals() {
                 <p><InlineMath math="f + g" /> について。<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta_1) - L(f, \Delta_1) < \varepsilon/2" />、<InlineMath math="U(g, \Delta_2) - L(g, \Delta_2) < \varepsilon/2" /> をみたす分割 <InlineMath math="\Delta_1, \Delta_2" /> をとり、<InlineMath math="\Delta = \Delta_1 \cup \Delta_2" /> とおく。Proposition 9.1-1 により <InlineMath math="\Delta" /> でも同じ評価が成り立つ。各小区間で、上限・下限の性質から</p>
                 <BlockMath math="\inf f + \inf g \le \inf(f + g) \le \sup(f + g) \le \sup f + \sup g" />
                 <p className="mt-2">であるから、</p>
-                <BlockMath math="L(f, \Delta) + L(g, \Delta) \le L(f + g, \Delta) \le U(f + g, \Delta) \le U(f, \Delta) + U(g, \Delta)" />
+                <BlockMath math="\begin{aligned} L(f, \Delta) + L(g, \Delta) &\le L(f + g, \Delta) \\ &\le U(f + g, \Delta) \le U(f, \Delta) + U(g, \Delta) \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="U(f + g, \Delta) - L(f + g, \Delta) < \varepsilon" /> であり、<InlineMath math="f + g" /> は可積分である。さらに <InlineMath math="\int(f + g)" /> と <InlineMath math="\int f + \int g" /> はどちらも閉区間</p>
                 <BlockMath math="[L(f, \Delta) + L(g, \Delta),\ U(f, \Delta) + U(g, \Delta)]" />
                 <p className="mt-2">に属し、その幅は <InlineMath math="\varepsilon" /> 未満であるから、<InlineMath math="\varepsilon" /> の任意性により両者は等しい。</p>
@@ -92,7 +92,7 @@ export default function PropertiesOfRiemannIntegrals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.3-3 (区分的に定義された関数の積分)">
-                <BlockMath math="\int_0^2|x - 1|\,dx = \int_0^1(1 - x)\,dx + \int_1^2(x - 1)\,dx = \frac{1}{2} + \frac{1}{2} = 1" />
+                <BlockMath math="\begin{aligned} \int_0^2|x - 1|\,dx &= \int_0^1(1 - x)\,dx + \int_1^2(x - 1)\,dx \\ &= \frac{1}{2} + \frac{1}{2} = 1 \end{aligned}" />
             </ContentBox>
 
             <p>
@@ -117,7 +117,7 @@ export default function PropertiesOfRiemannIntegrals() {
                 <p><InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> をみたす分割 <InlineMath math="\Delta" /> をとる。各小区間 <InlineMath math="I_i" /> で <InlineMath math="f" /> の上限と下限の差を <InlineMath math="M_i - m_i" /> と書く。<InlineMath math="x, y \in I_i" /> に対して <InlineMath math="||f(x)| - |f(y)|| \le |f(x) - f(y)| \le M_i - m_i" /> であるから、<InlineMath math="|f|" /> の上限と下限の差も <InlineMath math="M_i - m_i" /> 以下であり、</p>
                 <BlockMath math="U(|f|, \Delta) - L(|f|, \Delta) \le U(f, \Delta) - L(f, \Delta) < \varepsilon" />
                 <p className="mt-2">となる。よって <InlineMath math="|f|" /> は可積分である。また、<InlineMath math="|f| \le K" /> とすると</p>
-                <BlockMath math="|f(x)^2 - f(y)^2| = |f(x) + f(y)||f(x) - f(y)| \le 2K(M_i - m_i)" />
+                <BlockMath math="\begin{aligned} |f(x)^2 - f(y)^2| &= |f(x) + f(y)||f(x) - f(y)| \\ &\le 2K(M_i - m_i) \end{aligned}" />
                 <p className="mt-2">であるから、<InlineMath math="U(f^2, \Delta) - L(f^2, \Delta) \le 2K\varepsilon" /> となり、<InlineMath math="f^2" /> も可積分である。</p>
                 <p className="mt-2">不等式については、<InlineMath math="-|f| \le f \le |f|" /> に単調性（Proposition 9.3-2）と線形性（Proposition 9.3-1）を適用すると <InlineMath math="-\int|f| \le \int f \le \int|f|" /> となり、<InlineMath math="\left|\int f\right| \le \int|f|" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

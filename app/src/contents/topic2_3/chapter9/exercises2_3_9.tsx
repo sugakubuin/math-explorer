@@ -11,7 +11,7 @@ export default function Exercises2_3_Chapter9() {
                     <p>有界関数 <InlineMath math="f" /> と <InlineMath math="[a, b]" /> の分割 <InlineMath math="\Delta = \{x_0, \ldots, x_n\}" /> に対する上リーマン和 <InlineMath math="U(f, \Delta)" /> と下リーマン和 <InlineMath math="L(f, \Delta)" /> の定義を述べよ。また、分割を細かくしたときの変化と、異なる分割の間の大小関係を述べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="M_i = \sup_{[x_{i-1}, x_i]} f" />、<InlineMath math="m_i = \inf_{[x_{i-1}, x_i]} f" /> とおき</p>
-                        <BlockMath math="U(f, \Delta) = \sum_{i=1}^n M_i(x_i - x_{i-1}), \qquad L(f, \Delta) = \sum_{i=1}^n m_i(x_i - x_{i-1})" />
+                        <BlockMath math="\begin{aligned} U(f, \Delta) &= \sum_{i=1}^n M_i(x_i - x_{i-1}), \\ L(f, \Delta) &= \sum_{i=1}^n m_i(x_i - x_{i-1}) \end{aligned}" />
                         <p className="mt-2">と定める（Definition 9.1-2）。</p>
                         <p className="mt-2"><InlineMath math="\Delta_2" /> が <InlineMath math="\Delta_1" /> の細分ならば、<InlineMath math="L(f, \Delta_1) \leq L(f, \Delta_2) \leq U(f, \Delta_2) \leq U(f, \Delta_1)" /> である（Proposition 9.1-1）。任意の 2 つの分割 <InlineMath math="\Delta" />、<InlineMath math="\Delta'" /> について <InlineMath math="L(f, \Delta) \leq U(f, \Delta')" /> である（Proposition 9.1-2）。</p>
                     </ExerciseSolution>
@@ -41,7 +41,7 @@ export default function Exercises2_3_Chapter9() {
                     <p><InlineMath math="f(x) = x" /> と <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割 <InlineMath math="\Delta_n" /> について、<InlineMath math="U(f, \Delta_n)" /> と <InlineMath math="L(f, \Delta_n)" /> を求めよ。また、<InlineMath math="\int_0^1 x\,dx = \frac{1}{2}" /> を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> は単調増加なので、小区間 <InlineMath math="\left[\frac{i - 1}{n}, \frac{i}{n}\right]" /> で <InlineMath math="M_i = \frac{i}{n}" />、<InlineMath math="m_i = \frac{i - 1}{n}" /> である。</p>
-                        <BlockMath math="U(f, \Delta_n) = \sum_{i=1}^n \frac{i}{n^2} = \frac{n + 1}{2n}, \qquad L(f, \Delta_n) = \sum_{i=1}^n \frac{i - 1}{n^2} = \frac{n - 1}{2n}" />
+                        <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \sum_{i=1}^n \frac{i}{n^2} = \frac{n + 1}{2n}, \\ L(f, \Delta_n) &= \sum_{i=1}^n \frac{i - 1}{n^2} = \frac{n - 1}{2n} \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="U - L = \frac{1}{n} \to 0" /> なので可積分である（Theorem 9.2-1）。積分値は <InlineMath math="L(f, \Delta_n)" /> と <InlineMath math="U(f, \Delta_n)" /> の間にあり、両者は <InlineMath math="\frac{1}{2}" /> に収束するので、<InlineMath math="\int_0^1 x\,dx = \frac{1}{2}" /> である。</p>
                     </ExerciseSolution>
@@ -51,7 +51,7 @@ export default function Exercises2_3_Chapter9() {
                     <p><InlineMath math="f(x) = x^2" /> と <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割について上和と下和を求め、<InlineMath math="\int_0^1 x^2\,dx = \frac{1}{3}" /> を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> は <InlineMath math="[0, 1]" /> で単調増加なので、<InlineMath math="M_i = \frac{i^2}{n^2}" />、<InlineMath math="m_i = \frac{(i - 1)^2}{n^2}" /> である。<InlineMath math="\sum_{i=1}^n i^2 = \frac{n(n + 1)(2n + 1)}{6}" /> より</p>
-                        <BlockMath math="U = \frac{1}{n^3}\sum_{i=1}^n i^2 = \frac{(n + 1)(2n + 1)}{6n^2}, \qquad L = \frac{1}{n^3}\sum_{i=0}^{n-1} i^2 = \frac{(n - 1)(2n - 1)}{6n^2}" />
+                        <BlockMath math="\begin{aligned} U &= \frac{1}{n^3}\sum_{i=1}^n i^2 = \frac{(n + 1)(2n + 1)}{6n^2}, \\ L &= \frac{1}{n^3}\sum_{i=0}^{n-1} i^2 \\ &= \frac{(n - 1)(2n - 1)}{6n^2} \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">どちらも <InlineMath math="\frac{1}{3}" /> に収束し、下積分と上積分はその間にあるので、両者は <InlineMath math="\frac{1}{3}" /> に等しい（Definition 9.2-2、Example 9.1-4）。</p>
                     </ExerciseSolution>
@@ -107,7 +107,7 @@ export default function Exercises2_3_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p><InlineMath math="f" />、<InlineMath math="g" /> を <InlineMath math="[a, b]" /> 上の可積分関数とする。次のコーシー・シュワルツの不等式を示せ。</p>
+                    <p><InlineMath math="f" />、<InlineMath math="g" /> を <InlineMath math="[a, b]" /> 上の可積分関数とする。次のコーシー＝シュワルツの不等式を示せ。</p>
                     <BlockMath math="\left(\int_a^b f(x)g(x)\,dx\right)^2 \leq \int_a^b f(x)^2\,dx \int_a^b g(x)^2\,dx" />
                     <ExerciseSolution>
                         <p><InlineMath math="f^2" />、<InlineMath math="g^2" />、<InlineMath math="fg" /> は可積分である（Proposition 9.3-4、Proposition 9.3-5）。<InlineMath math="A = \int_a^b f^2" />、<InlineMath math="B = \int_a^b fg" />、<InlineMath math="C = \int_a^b g^2" /> とおく。任意の実数 <InlineMath math="t" /> について <InlineMath math="(tf + g)^2 \geq 0" /> なので、線形性（Proposition 9.3-1）と単調性（Proposition 9.3-2）より</p>

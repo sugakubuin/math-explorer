@@ -12,7 +12,7 @@ export default function Exercises2_6_Chapter4() {
                     <ExerciseSolution>
                         <p><InlineMath math="y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = 0" />（<InlineMath math="a_k" /> は定数）に対し、多項式 <InlineMath math="p(\lambda) = \lambda^n + a_{n-1}\lambda^{n-1} + \cdots + a_0" /> を特性多項式といい、<InlineMath math="p(\lambda) = 0" /> の根を特性根という（Definition 4.1-2）。</p>
                         <p className="mt-2">この方程式の特性多項式は</p>
-                        <BlockMath math="p(\lambda) = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = (\lambda - 1)(\lambda - 2)(\lambda - 3)" />
+                        <BlockMath math="\begin{aligned} p(\lambda) &= \lambda^3 - 6\lambda^2 + 11\lambda - 6 \\ &= (\lambda - 1)(\lambda - 2)(\lambda - 3) \end{aligned}" />
                         <p className="mt-2">であり、特性根は <InlineMath math="1, 2, 3" /> である。相異なる実数根なので、Theorem 4.1-1 より一般解は</p>
                         <BlockMath math="y = c_1e^x + c_2e^{2x} + c_3e^{3x}" />
                         <p className="mt-2">である。</p>

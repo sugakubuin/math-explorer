@@ -22,7 +22,7 @@ export default function Exercises1_1_Chapter1() {
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> の内積は <InlineMath math="\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + \cdots + a_nb_n" /> であり（Definition 1.3-1）、<InlineMath math="\mathbf{a}" /> のノルムは <InlineMath math="\|\mathbf{a}\| = \sqrt{\mathbf{a} \cdot \mathbf{a}}" /> である（Definition 1.3-2）。内積の値は実数であり、ノルムは <InlineMath math="0" /> 以上の実数である。</p>
                         <p className="mt-2">定義より</p>
-                        <BlockMath math="\mathbf{a} \cdot \mathbf{b} = 2 \cdot 1 + (-1) \cdot 4 + 3 \cdot (-2) = 2 - 4 - 6 = -8" />
+                        <BlockMath math="\begin{aligned} \mathbf{a} \cdot \mathbf{b} &= 2 \cdot 1 + (-1) \cdot 4 + 3 \cdot (-2) \\ &= 2 - 4 - 6 = -8 \end{aligned}" />
                         <BlockMath math="\|\mathbf{a}\| = \sqrt{2^2 + (-1)^2 + 3^2} = \sqrt{14}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
@@ -46,7 +46,7 @@ export default function Exercises1_1_Chapter1() {
                     <p><InlineMath math="\mathbf{a} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}" />、<InlineMath math="\mathbf{b} = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}" /> のなす角 <InlineMath math="\theta" />（<InlineMath math="0 \leq \theta \leq \pi" />）を求めよ。</p>
                     <ExerciseSolution>
                         <p>内積とノルムは</p>
-                        <BlockMath math="\mathbf{a} \cdot \mathbf{b} = 1 \cdot 1 + 1 \cdot 0 + 0 \cdot 1 = 1, \qquad \|\mathbf{a}\| = \|\mathbf{b}\| = \sqrt{2}" />
+                        <BlockMath math="\begin{aligned} \mathbf{a} \cdot \mathbf{b} &= 1 \cdot 1 + 1 \cdot 0 + 0 \cdot 1 = 1, \\ \|\mathbf{a}\| &= \|\mathbf{b}\| = \sqrt{2} \end{aligned}" />
                         <p className="mt-2">である。Proposition 1.3-3 より</p>
                         <BlockMath math="\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} = \frac{1}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2}" />
                         <p className="mt-2">であり、<InlineMath math="0 \leq \theta \leq \pi" /> より <InlineMath math="\theta = \pi/3" /> である。</p>
@@ -101,8 +101,8 @@ export default function Exercises1_1_Chapter1() {
                     <BlockMath math="\|\mathbf{a} + \mathbf{b}\|^2 + \|\mathbf{a} - \mathbf{b}\|^2 = 2\left(\|\mathbf{a}\|^2 + \|\mathbf{b}\|^2\right)" />
                     <ExerciseSolution>
                         <p>Definition 1.3-2 より <InlineMath math="\|\mathbf{x}\|^2 = \mathbf{x} \cdot \mathbf{x}" /> である。内積の対称性と線形性（Proposition 1.3-1）を使って展開すると</p>
-                        <BlockMath math="\|\mathbf{a} + \mathbf{b}\|^2 = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) = \|\mathbf{a}\|^2 + 2\,\mathbf{a} \cdot \mathbf{b} + \|\mathbf{b}\|^2" />
-                        <BlockMath math="\|\mathbf{a} - \mathbf{b}\|^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \|\mathbf{a}\|^2 - 2\,\mathbf{a} \cdot \mathbf{b} + \|\mathbf{b}\|^2" />
+                        <BlockMath math="\begin{aligned} \|\mathbf{a} + \mathbf{b}\|^2 &= (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) \\ &= \|\mathbf{a}\|^2 + 2\,\mathbf{a} \cdot \mathbf{b} + \|\mathbf{b}\|^2 \end{aligned}" />
+                        <BlockMath math="\begin{aligned} \|\mathbf{a} - \mathbf{b}\|^2 &= (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) \\ &= \|\mathbf{a}\|^2 - 2\,\mathbf{a} \cdot \mathbf{b} + \|\mathbf{b}\|^2 \end{aligned}" />
                         <p className="mt-2">である。辺々を加えると <InlineMath math="\mathbf{a} \cdot \mathbf{b}" /> の項が打ち消し合い、</p>
                         <BlockMath math="\|\mathbf{a} + \mathbf{b}\|^2 + \|\mathbf{a} - \mathbf{b}\|^2 = 2\|\mathbf{a}\|^2 + 2\|\mathbf{b}\|^2" />
                         <p className="mt-2">を得る。平行四辺形の言葉では、二本の対角線の長さの 2 乗の和が、四辺の長さの 2 乗の和に等しいことを意味する。</p>
@@ -116,8 +116,8 @@ export default function Exercises1_1_Chapter1() {
                     <p className="mt-2">が成り立つことを示せ。さらに、等号が成り立つのは <InlineMath math="a_1 = a_2 = \cdots = a_n" /> のときに限ることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbf{a} = (a_1, \ldots, a_n)" />、<InlineMath math="\mathbf{e} = (1, \ldots, 1)" /> を <InlineMath math="\mathbb{R}^n" /> の列ベクトルとみなす（成分を横に並べて表記）。このとき</p>
-                        <BlockMath math="\mathbf{a} \cdot \mathbf{e} = \sum_{i=1}^{n} a_i, \qquad \|\mathbf{a}\|^2 = \sum_{i=1}^{n} a_i^2, \qquad \|\mathbf{e}\|^2 = n" />
-                        <p className="mt-2">である。コーシー・シュワルツの不等式（Theorem 1.4-1）<InlineMath math="|\mathbf{a} \cdot \mathbf{e}| \leq \|\mathbf{a}\|\,\|\mathbf{e}\|" /> の両辺は <InlineMath math="0" /> 以上なので、2 乗して</p>
+                        <BlockMath math="\begin{aligned} \mathbf{a} \cdot \mathbf{e} &= \sum_{i=1}^{n} a_i, \quad \|\mathbf{a}\|^2 = \sum_{i=1}^{n} a_i^2, \\ \|\mathbf{e}\|^2 &= n \end{aligned}" />
+                        <p className="mt-2">である。コーシー＝シュワルツの不等式（Theorem 1.4-1）<InlineMath math="|\mathbf{a} \cdot \mathbf{e}| \leq \|\mathbf{a}\|\,\|\mathbf{e}\|" /> の両辺は <InlineMath math="0" /> 以上なので、2 乗して</p>
                         <BlockMath math="\left(\sum_{i=1}^{n} a_i\right)^2 \leq n\sum_{i=1}^{n} a_i^2" />
                         <p className="mt-2">を得る。</p>
                         <p className="mt-2">等号成立条件：Theorem 1.4-1 より、等号が成り立つのは <InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{e}" /> が平行なとき、すなわち <InlineMath math="\mathbf{e} \neq \mathbf{0}" /> なので <InlineMath math="\mathbf{a} = k\mathbf{e}" /> となる実数 <InlineMath math="k" /> があるときに限る。これは <InlineMath math="a_1 = \cdots = a_n = k" /> と同値である。</p>

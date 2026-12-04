@@ -19,7 +19,7 @@ export default function BernsteinTheorem() {
                 通常の等式で言えば「<InlineMath math="x \leq y" /> かつ <InlineMath math="y \leq x" /> ならば <InlineMath math="x = y" />」に相当する性質です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.5-1 (シュレーダー・ベルンシュタインの定理)">
+            <ContentBox type="theorem" title="Theorem 5.5-1 (シュレーダー＝ベルンシュタインの定理)">
                 <p>
                     2つの集合 <InlineMath math="A, B" /> について、
                     単射 <InlineMath math="f \colon A \to B" /> と単射 <InlineMath math="g \colon B \to A" /> が存在するならば、

@@ -64,7 +64,7 @@ export default function CramersRule() {
                 <p>
                     よって、
                 </p>
-                <BlockMath math="x = \frac{|A_1|}{|A|} = \frac{-34}{-17} = 2, \quad y = \frac{|A_2|}{|A|} = \frac{-17}{-17} = 1" />
+                <BlockMath math="\begin{aligned} x &= \frac{|A_1|}{|A|} = \frac{-34}{-17} = 2, \\ y &= \frac{|A_2|}{|A|} = \frac{-17}{-17} = 1 \end{aligned}" />
                 <p>
                     解は <InlineMath math="(x, y) = (2, 1)" />。
                 </p>

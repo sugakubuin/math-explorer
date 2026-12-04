@@ -122,7 +122,7 @@ export default function ClairautEquations() {
 
             <ContentBox type="example" title="Example 1.5-3 (単位円の接線族)">
                 <p><InlineMath math="y = xp + \sqrt{1 + p^2}" /> を考える。<InlineMath math="f(p) = \sqrt{1 + p^2}" /> であり</p>
-                <BlockMath math="f'(p) = \frac{p}{\sqrt{1 + p^2}}, \quad f''(p) = \frac{1}{(1 + p^2)^{3/2}} > 0" />
+                <BlockMath math="\begin{aligned} f'(p) &= \frac{p}{\sqrt{1 + p^2}}, \\ f''(p) &= \frac{1}{(1 + p^2)^{3/2}} > 0 \end{aligned}" />
                 <p className="mt-2">である。Proposition 1.5-1 より <InlineMath math="x = -\dfrac{C}{\sqrt{1 + C^2}}" />、<InlineMath math="y = Cx + \sqrt{1 + C^2} = \dfrac{1}{\sqrt{1 + C^2}}" /> となる。このとき</p>
                 <BlockMath math="x^2 + y^2 = \frac{C^2 + 1}{1 + C^2} = 1, \quad y > 0" />
                 <p className="mt-2">であるから、特異解は半円 <InlineMath math="y = \sqrt{1 - x^2}" />（<InlineMath math="-1 < x < 1" />）である。一方、直線解 <InlineMath math="y = Cx + \sqrt{1 + C^2}" /> と原点の距離は <InlineMath math="\sqrt{1 + C^2}/\sqrt{1 + C^2} = 1" /> であり、直線解はすべて単位円の接線になっていることが確かめられる。</p>

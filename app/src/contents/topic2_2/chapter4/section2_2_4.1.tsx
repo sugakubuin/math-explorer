@@ -6,7 +6,7 @@ export default function MultivariableLimitContinuity() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                ここまで1変数関数の理論を <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法で厳密に展開してきました。
+                ここまで1変数関数の理論を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で厳密に展開してきました。
                 本章からは舞台を<strong>多変数関数</strong>に移します。
                 多変数の極限は、1変数とは本質的に異なる困難を含んでいます。
                 1変数では <InlineMath math="x \to a" /> のアプローチは左右2方向だけですが、
@@ -19,7 +19,7 @@ export default function MultivariableLimitContinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">多変数関数の極限</h2>
 
             <p>
-                1変数では、点 <InlineMath math="a" /> に左右から近づく道は2通りしかありませんでした。2変数になると、点に近づく道は平面上で無数にあり、どの道に沿って近づいても同じ値に収束することが必要になります。この要請を、<InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法によって次のように定式化します。
+                1変数では、点 <InlineMath math="a" /> に左右から近づく道は2通りしかありませんでした。2変数になると、点に近づく道は平面上で無数にあり、どの道に沿って近づいても同じ値に収束することが必要になります。この要請を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法によって次のように定式化します。
             </p>
 
             <ContentBox type="definition" title={<span>Definition 4.1-1 (2変数関数の極限：<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義)</span>}>
@@ -38,7 +38,7 @@ export default function MultivariableLimitContinuity() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 4.1-1 (極限の <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> による証明)</span>}>
+            <ContentBox type="example" title={<span>Example 4.1-1 (極限の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による証明)</span>}>
                 <p><InlineMath math="\lim_{(x,y) \to (0,0)}\dfrac{x^2y}{x^2 + y^2} = 0" /> を示す。<InlineMath math="x^2 \leq x^2 + y^2" /> より <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2}\right| \leq |y| \leq \sqrt{x^2 + y^2}" /> である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon" /> とおくと、<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2} - 0\right| < \varepsilon" /> となる。</p>
             </ContentBox>
 
@@ -74,7 +74,7 @@ export default function MultivariableLimitContinuity() {
                 </p>
                 <p className="leading-relaxed mt-2">
                     このため、「極限が存在しない」ことを示すには2つの異なる経路で異なる値を得れば十分ですが、
-                    「極限が存在する」ことを示すにはすべての経路で一致することを <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> で直接証明する必要があります。
+                    「極限が存在する」ことを示すにはすべての経路で一致することを <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> で直接証明する必要があります。
                 </p>
             </ContentBox>
 
@@ -155,7 +155,7 @@ export default function MultivariableLimitContinuity() {
                 </p>
                 <BlockMath math="\lim_{(x,y) \to (a,b)} f(x,y) = f(a,b)" />
                 <p className="leading-relaxed">
-                    が成り立つことをいう。すなわち、<InlineMath math="arepsilon" />-<InlineMath math="\delta" /> の言葉で書けば：
+                    が成り立つことをいう。すなわち、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> の言葉で書けば：
                 </p>
                 <BlockMath math="\begin{aligned} \forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \; \sqrt{(x-a)^2 + (y-b)^2} < \delta & \\ \implies |f(x,y) - f(a,b)| &< \varepsilon \end{aligned}" />
                 <p className="leading-relaxed mt-2">

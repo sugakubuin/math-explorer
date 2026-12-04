@@ -40,7 +40,7 @@ export default function TotalDifferentiabilitySufficientCondition() {
                     <strong>第1項の評価：</strong> <InlineMath math="x = a + h" /> を固定して <InlineMath math="\varphi(t) = f(a+h, t)" /> とおくと、
                     同様にある <InlineMath math="\theta_2 \in (0, 1)" /> が存在して、
                 </p>
-                <BlockMath math="f(a+h, b+k) - f(a+h, b) = \frac{\partial f}{\partial y}(a+h, b + \theta_2 k) \cdot k" />
+                <BlockMath math="\begin{aligned} &f(a+h, b+k) - f(a+h, b) \\ &\quad = \frac{\partial f}{\partial y}(a+h, b + \theta_2 k) \cdot k \end{aligned}" />
                 <p className="leading-relaxed mt-2">
                     合わせると、
                 </p>
@@ -97,7 +97,7 @@ export default function TotalDifferentiabilitySufficientCondition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Proposition 4.3-1 より <InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> である。コーシー・シュワルツの不等式より <InlineMath math="|\nabla f \cdot \boldsymbol{u}| \leq \|\nabla f\|\|\boldsymbol{u}\| = \|\nabla f\|" /> であり、等号は <InlineMath math="\boldsymbol{u}" /> が <InlineMath math="\nabla f" /> の（正または負の）スカラー倍のとき、すなわち <InlineMath math="\boldsymbol{u} = \pm\dfrac{\nabla f}{\|\nabla f\|}" /> のときに限り成り立つ。このとき <InlineMath math="D_{\boldsymbol{u}}f = \pm\|\nabla f\|" /> である。<InlineMath math="\boldsymbol{u} \perp \nabla f" /> ならば内積が <InlineMath math="0" /> であるから <InlineMath math="D_{\boldsymbol{u}}f = 0" /> である。</p>
+                <p>Proposition 4.3-1 より <InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> である。コーシー＝シュワルツの不等式より <InlineMath math="|\nabla f \cdot \boldsymbol{u}| \leq \|\nabla f\|\|\boldsymbol{u}\| = \|\nabla f\|" /> であり、等号は <InlineMath math="\boldsymbol{u}" /> が <InlineMath math="\nabla f" /> の（正または負の）スカラー倍のとき、すなわち <InlineMath math="\boldsymbol{u} = \pm\dfrac{\nabla f}{\|\nabla f\|}" /> のときに限り成り立つ。このとき <InlineMath math="D_{\boldsymbol{u}}f = \pm\|\nabla f\|" /> である。<InlineMath math="\boldsymbol{u} \perp \nabla f" /> ならば内積が <InlineMath math="0" /> であるから <InlineMath math="D_{\boldsymbol{u}}f = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

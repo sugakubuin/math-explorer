@@ -74,7 +74,7 @@ export default function PowerSetsAndCartesianProducts() {
 
             <ContentBox type="example" title="Example 1.3-2 (べき集合の個数の確認)">
                 <p><InlineMath math="A = \{1, 2, 3\}" /> のとき、</p>
-                <BlockMath math="\mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}" />
+                <BlockMath math="\begin{aligned} \mathcal{P}(A) = \{&\emptyset, \{1\}, \{2\}, \{3\}, \\ &\{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\} \end{aligned}" />
                 <p className="mt-2">であり、元の個数は <InlineMath math="8 = 2^3" /> である。</p>
                 <p className="mt-2">また <InlineMath math="\mathcal{P}(\emptyset) = \{\emptyset\}" /> であり元の個数は <InlineMath math="1 = 2^0" /> である。さらに</p>
                 <BlockMath math="\mathcal{P}(\{\emptyset\}) = \{\emptyset, \{\emptyset\}\}" />
@@ -101,7 +101,7 @@ export default function PowerSetsAndCartesianProducts() {
 
             <ContentBox type="example" title="Example 1.3-3 (直積集合の計算)">
                 <p><InlineMath math="A = \{1, 2\}" />、<InlineMath math="B = \{a, b, c\}" /> とすると、</p>
-                <BlockMath math="A \times B = \{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\}" />
+                <BlockMath math="\begin{aligned} A \times B = \{&(1, a), (1, b), (1, c), \\ &(2, a), (2, b), (2, c)\} \end{aligned}" />
                 <p className="mt-2">であり、元の個数は <InlineMath math="2 \times 3 = 6" /> である。</p>
                 <p className="mt-2"><InlineMath math="(1, a) \in A \times B" /> であるが、<InlineMath math="1 \notin B" /> であるから <InlineMath math="(1, a) \notin B \times A" /> である。したがって <InlineMath math="A \times B \ne B \times A" /> である。</p>
             </ContentBox>

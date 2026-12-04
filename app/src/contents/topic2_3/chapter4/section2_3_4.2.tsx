@@ -64,7 +64,7 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
 
             <ContentBox type="example" title="Example 4.2-2 (符号の保存の確認)">
                 <p><InlineMath math="f(x) = x^2 - 2" /> は <InlineMath math="f(2) = 2 > 0" /> である。<InlineMath math="|x - 2| < 1/5" /> のとき <InlineMath math="|x + 2| < 21/5" /> であるから</p>
-                <BlockMath math="|f(x) - f(2)| = |x - 2||x + 2| < \dfrac{1}{5}\cdot\dfrac{21}{5} < 1 = f(2)/2" />
+                <BlockMath math="\begin{aligned} |f(x) - f(2)| &= |x - 2||x + 2| \\ &< \dfrac{1}{5}\cdot\dfrac{21}{5} < 1 = f(2)/2 \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="f(x) > f(2)/2 = 1" /> が成り立つ。</p>
             </ContentBox>
 

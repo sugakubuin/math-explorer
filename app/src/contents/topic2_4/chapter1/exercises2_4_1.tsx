@@ -30,7 +30,7 @@ export default function Exercises2_4_Chapter1() {
                     <p>全体集合を <InlineMath math="U = \{1, 2, 3, 4, 5, 6\}" />、<InlineMath math="A = \{1, 2, 3, 4\}" />、<InlineMath math="B = \{3, 4, 5\}" /> とする。<InlineMath math="A \cup B" />、<InlineMath math="A \cap B" />、<InlineMath math="A \setminus B" />、<InlineMath math="A^c" /> を求めよ。また、<InlineMath math="(A \cup B)^c = A^c \cap B^c" /> を確かめよ。</p>
                     <ExerciseSolution>
                         <p>Definition 1.2-1 より</p>
-                        <BlockMath math="A \cup B = \{1, 2, 3, 4, 5\}, \quad A \cap B = \{3, 4\}, \quad A \setminus B = \{1, 2\}, \quad A^c = \{5, 6\}" />
+                        <BlockMath math="\begin{aligned} A \cup B &= \{1, 2, 3, 4, 5\}, \\ A \cap B &= \{3, 4\}, \quad A \setminus B = \{1, 2\}, \\ A^c &= \{5, 6\} \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="(A \cup B)^c = \{6\}" /> である。<InlineMath math="B^c = \{1, 2, 6\}" /> なので <InlineMath math="A^c \cap B^c = \{5, 6\} \cap \{1, 2, 6\} = \{6\}" /> であり、両者は一致する（Theorem 1.2-1）。</p>
                     </ExerciseSolution>
@@ -39,7 +39,7 @@ export default function Exercises2_4_Chapter1() {
                 <ExerciseProblem chapterId="1" number={3}>
                     <p><InlineMath math="X = \{a, b, c\}" /> のべき集合 <InlineMath math="\mathcal{P}(X)" /> の元をすべて書き、その個数を答えよ。また、<InlineMath math="A = \{1, 2\}" />、<InlineMath math="B = \{x, y\}" /> の直積 <InlineMath math="A \times B" /> を書け。</p>
                     <ExerciseSolution>
-                        <BlockMath math="\mathcal{P}(X) = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}" />
+                        <BlockMath math="\begin{aligned} \mathcal{P}(X) = \{&\emptyset, \{a\}, \{b\}, \{c\}, \\ &\{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\} \end{aligned}" />
                         <p className="mt-2">であり、元の個数は <InlineMath math="2^3 = 8" /> である（Proposition 1.3-1）。べき集合は <InlineMath math="P(X)" />、<InlineMath math="\mathfrak{P}(X)" />、<InlineMath math="2^X" /> とも書く（Definition 1.3-1）。</p>
                         <p className="mt-2"><InlineMath math="A \times B = \{(1, x), (1, y), (2, x), (2, y)\}" /> である（Definition 1.3-2）。</p>
                     </ExerciseSolution>

@@ -82,7 +82,7 @@ export default function Exercises2_1_Chapter13() {
                     <p>実対称行列 <InlineMath math="A" /> のスペクトル分解を <InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> とする。正の整数 <InlineMath math="m" /> について <InlineMath math="A^m = \sum_{i=1}^k \lambda_i^mP_i" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="m" /> についての帰納法で示す。<InlineMath math="m = 1" /> はスペクトル分解そのものである。<InlineMath math="m" /> で成り立つとすると</p>
-                        <BlockMath math="A^{m+1} = A^mA = \left(\sum_{i=1}^k \lambda_i^mP_i\right)\left(\sum_{j=1}^k \lambda_jP_j\right) = \sum_{i,j} \lambda_i^m\lambda_jP_iP_j" />
+                        <BlockMath math="\begin{aligned} A^{m+1} &= A^mA \\ &= \left(\sum_{i=1}^k \lambda_i^mP_i\right)\left(\sum_{j=1}^k \lambda_jP_j\right) \\ &= \sum_{i,j} \lambda_i^m\lambda_jP_iP_j \end{aligned}" />
                         <p className="mt-2">である。Theorem 13.1-1 より <InlineMath math="i \neq j" /> のとき <InlineMath math="P_iP_j = O" />、<InlineMath math="P_i^2 = P_i" /> なので、<InlineMath math="i = j" /> の項だけが残り</p>
                         <BlockMath math="A^{m+1} = \sum_{i=1}^k \lambda_i^{m+1}P_i" />
                         <p className="mt-2">である。したがって、<InlineMath math="f(t) = t^m" /> に対する Definition 13.3-1 の <InlineMath math="f(A)" /> は、通常の行列のべきと一致する。</p>

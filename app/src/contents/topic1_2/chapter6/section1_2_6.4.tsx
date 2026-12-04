@@ -43,7 +43,7 @@ export default function PolarAndOtherCoordinates() {
                 </p>
                 <p className="mt-3"><strong>解．</strong></p>
                 <p>巧妙なテクニックとして、<InlineMath math="I" /> の2乗（二重積分）を考える：</p>
-                <BlockMath math="I^2 = \left( \int_{-\infty}^\infty e^{-x^2} dx \right) \left( \int_{-\infty}^\infty e^{-y^2} dy \right) = \iint_{\mathbb{R}^2} e^{-(x^2+y^2)} \, dx dy" />
+                <BlockMath math="\begin{aligned} I^2 &= \left( \int_{-\infty}^\infty e^{-x^2} dx \right) \left( \int_{-\infty}^\infty e^{-y^2} dy \right) \\ &= \iint_{\mathbb{R}^2} e^{-(x^2+y^2)} \, dx dy \end{aligned}" />
                 <p>
                     積分領域は全平面（<InlineMath math="-\infty < x < \infty, -\infty < y < \infty" />）である。<br />
                     極座標 <InlineMath math="x = r\cos\theta, y = r\sin\theta" /> に変換すると、領域は <InlineMath math="0 \le r < \infty, \, 0 \le \theta \le 2\pi" /> に相当し、<InlineMath math="x^2+y^2 = r^2" />、<InlineMath math="dxdy = r \, dr d\theta" /> となる。

@@ -8,30 +8,30 @@ export default function Exercises2_2_Chapter10() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="10" number={1}>
-                    <p>正則曲線の定義を述べよ。また、<InlineMath math="\boldsymbol{r}(t) = (t^2, t^3)" /> と <InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t, t)" /> が正則曲線であるかどうかを判定せよ。</p>
+                    <p>長方形領域上の連続関数に関するフビニの定理を述べよ。また、<InlineMath math="\iint_{[0,1] \times [0,2]} xy^2\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="C^1" /> 級のパラメータ曲線 <InlineMath math="\boldsymbol{r}(t)" /> が、すべての <InlineMath math="t" /> で <InlineMath math="\boldsymbol{r}'(t) \neq \boldsymbol{0}" /> をみたすとき、正則曲線という（Definition 10.1-2）。</p>
-                        <p className="mt-2"><InlineMath math="(t^2, t^3)" /> は <InlineMath math="\boldsymbol{r}'(t) = (2t, 3t^2)" /> が <InlineMath math="t = 0" /> で <InlineMath math="\boldsymbol{0}" /> になるので、正則でない。原点で尖点をもつ（Example 10.1-3）。<InlineMath math="(\cos t, \sin t, t)" /> は <InlineMath math="\|\boldsymbol{r}'(t)\| = \sqrt{\sin^2 t + \cos^2 t + 1} = \sqrt{2} \neq 0" /> なので正則である。</p>
+                        <p><InlineMath math="f" /> が <InlineMath math="D = [a, b] \times [c, d]" /> 上で連続ならば、二重積分はどちらの順序の累次積分とも等しい（Theorem 10.2-1）。</p>
+                        <BlockMath math="\iint_D f\,dx\,dy = \int_a^b\left(\int_c^d f\,dy\right)dx = \int_c^d\left(\int_a^b f\,dx\right)dy" />
+                        <p className="mt-2">被積分関数が <InlineMath math="x" /> の関数と <InlineMath math="y" /> の関数の積なので</p>
+                        <BlockMath math="\int_0^1 x\,dx\int_0^2 y^2\,dy = \frac{1}{2} \cdot \frac{8}{3} = \frac{4}{3}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={2}>
-                    <p><InlineMath math="C^1" /> 級曲線の弧長の積分公式を述べよ。また、曲線 <InlineMath math="\boldsymbol{r}(t) = (e^t\cos t,\ e^t\sin t)" />（<InlineMath math="0 \leq t \leq 1" />）の長さを求めよ。</p>
+                    <p>二重積分の極座標変換の公式と、ガウス積分の値を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}: [a, b] \to \mathbb{R}^n" /> が <InlineMath math="C^1" /> 級ならば、弧長は <InlineMath math="L = \int_a^b \|\boldsymbol{r}'(t)\|\,dt" /> である（Theorem 10.2-1）。</p>
-                        <p className="mt-2"><InlineMath math="\boldsymbol{r}'(t) = e^t(\cos t - \sin t,\ \sin t + \cos t)" /> なので</p>
-                        <BlockMath math="\|\boldsymbol{r}'(t)\|^2 = e^{2t}\bigl((\cos t - \sin t)^2 + (\sin t + \cos t)^2\bigr) = 2e^{2t}" />
-                        <p className="mt-2">である。よって <InlineMath math="L = \int_0^1 \sqrt{2}e^t\,dt = \sqrt{2}(e - 1)" /> である。</p>
+                        <p><InlineMath math="D" /> が極座標で <InlineMath math="E = \{\alpha \leq \theta \leq \beta,\ r_1(\theta) \leq r \leq r_2(\theta)\}" /> と表されるとき</p>
+                        <BlockMath math="\begin{aligned} &\iint_D f(x, y)\,dx\,dy \\ &\quad = \int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta \end{aligned}" />
+                        <p className="mt-2">である（Theorem 10.3-1）。ガウス積分は <InlineMath math="\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}" /> である（Theorem 10.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={3}>
-                    <p>弧長パラメータで表された曲線の曲率の定義と、一般のパラメータでの曲率の公式を述べよ。また、半径 <InlineMath math="a" /> の円の曲率を求めよ。</p>
+                    <p>ガンマ関数とベータ関数の定義、および両者の関係を述べよ。また、<InlineMath math="\Gamma(1)" />、<InlineMath math="\Gamma(2)" />、<InlineMath math="B(1, 1)" /> を求めて関係式を確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\|\boldsymbol{r}'(s)\| = 1" /> のとき、<InlineMath math="\kappa(s) = \|\boldsymbol{r}''(s)\|" /> を曲率、<InlineMath math="\frac{1}{\kappa}" /> を曲率半径という（Definition 10.4-1）。一般のパラメータ <InlineMath math="t" /> では</p>
-                        <BlockMath math="\kappa = \frac{\|\boldsymbol{r}'(t) \times \boldsymbol{r}''(t)\|}{\|\boldsymbol{r}'(t)\|^3}" />
-                        <p className="mt-2">である（Proposition 10.4-1）。</p>
-                        <p className="mt-2"><InlineMath math="\boldsymbol{r}(t) = (a\cos t, a\sin t, 0)" /> とすると、<InlineMath math="\boldsymbol{r}' \times \boldsymbol{r}'' = (0, 0, a^2)" />、<InlineMath math="\|\boldsymbol{r}'\| = a" /> なので、<InlineMath math="\kappa = \frac{a^2}{a^3} = \frac{1}{a}" /> である（Example 10.4-1）。</p>
+                        <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" />、<InlineMath math="p, q > 0" /> について <InlineMath math="B(p, q) = \int_0^1 t^{p-1}(1 - t)^{q-1}\,dt" /> である（Definition 10.5-3）。<InlineMath math="B(p, q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p + q)}" /> が成り立つ（Theorem 10.5-1）。</p>
+                        <p className="mt-2"><InlineMath math="\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="\Gamma(2) = \int_0^\infty te^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1" />、<InlineMath math="B(1, 1) = \int_0^1 dt = 1" /> である。<InlineMath math="\frac{\Gamma(1)\Gamma(1)}{\Gamma(2)} = 1 = B(1, 1)" /> となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -40,38 +40,38 @@ export default function Exercises2_2_Chapter10() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="10" number={4}>
-                    <p>円柱螺旋 <InlineMath math="\boldsymbol{r}(t) = (3\cos t,\ 3\sin t,\ 4t)" /> を弧長パラメータ <InlineMath math="s" /> で表せ（<InlineMath math="t = 0" /> を基点とする）。</p>
+                    <p>積分の順序を交換して、<InlineMath math="\int_0^1\left(\int_{\sqrt{y}}^1 \sqrt{1 + x^3}\,dx\right)dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}'(t) = (-3\sin t, 3\cos t, 4)" /> なので <InlineMath math="\|\boldsymbol{r}'(t)\| = 5" /> である。基点からの弧長は <InlineMath math="s = \int_0^t 5\,d\tau = 5t" /> なので（Definition 10.1-3）、<InlineMath math="t = \frac{s}{5}" /> を代入して</p>
-                        <BlockMath math="\boldsymbol{r}(s) = \left(3\cos\frac{s}{5},\ 3\sin\frac{s}{5},\ \frac{4s}{5}\right)" />
-                        <p className="mt-2">である。実際 <InlineMath math="\left\|\frac{d\boldsymbol{r}}{ds}\right\| = \frac{1}{5}\sqrt{9 + 16} = 1" /> である（Proposition 10.1-1）。</p>
+                        <p>積分領域は <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="\sqrt{y} \leq x \leq 1" /> であり、これは <InlineMath math="0 \leq x \leq 1" />、<InlineMath math="0 \leq y \leq x^2" /> と同じである（Proposition 10.2-1）。よって</p>
+                        <BlockMath math="\begin{aligned} \int_0^1\left(\int_0^{x^2} \sqrt{1 + x^3}\,dy\right)dx &= \int_0^1 x^2\sqrt{1 + x^3}\,dx \\ &= \Bigl[\frac{2}{9}(1 + x^3)^{3/2}\Bigr]_0^1 = \frac{2}{9}(2\sqrt{2} - 1) \end{aligned}" />
+                        <p className="mt-2">である。内側の積分を <InlineMath math="x" /> で行う元の順序では計算できない（§10.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={5}>
-                    <p>放物線 <InlineMath math="y = x^2" /> を <InlineMath math="\boldsymbol{r}(t) = (t, t^2, 0)" /> と表し、点 <InlineMath math="t" /> における曲率を求めよ。また、原点と点 <InlineMath math="(1, 1)" /> での曲率を求めよ。</p>
+                    <p><InlineMath math="D = \{(x, y) \mid 1 \leq x^2 + y^2 \leq 4\}" /> とする。<InlineMath math="\iint_D \frac{1}{x^2 + y^2}\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}' = (1, 2t, 0)" />、<InlineMath math="\boldsymbol{r}'' = (0, 2, 0)" /> なので <InlineMath math="\boldsymbol{r}' \times \boldsymbol{r}'' = (0, 0, 2)" /> である。Proposition 10.4-1 より</p>
-                        <BlockMath math="\kappa(t) = \frac{2}{(1 + 4t^2)^{3/2}}" />
-                        <p className="mt-2">である。原点（<InlineMath math="t = 0" />）では <InlineMath math="\kappa = 2" />、点 <InlineMath math="(1, 1)" />（<InlineMath math="t = 1" />）では <InlineMath math="\kappa = \frac{2}{5\sqrt{5}}" /> である。頂点で最も強く曲がっている。</p>
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
-                <ExerciseProblem chapterId="10" number={6}>
-                    <p>曲面 <InlineMath math="z = x^2 + y^2" /> の、<InlineMath math="x^2 + y^2 \leq 1" /> の上にある部分の面積を求めよ。</p>
-                    <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}(u, v) = (u, v, u^2 + v^2)" /> とすると <InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v = (-2u, -2v, 1)" /> なので、<InlineMath math="dS = \sqrt{1 + 4u^2 + 4v^2}\,du\,dv" /> である（Definition 10.3-3、Example 10.3-3）。極座標に直して</p>
-                        <BlockMath math="S = \int_0^{2\pi}\int_0^1 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = 2\pi\Bigl[\frac{(1 + 4r^2)^{3/2}}{12}\Bigr]_0^1 = \frac{\pi(5\sqrt{5} - 1)}{6}" />
+                        <p><InlineMath math="D" /> は極座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="1 \leq r \leq 2" /> に対応する。Theorem 10.3-1 より</p>
+                        <BlockMath math="\int_0^{2\pi}\int_1^2 \frac{1}{r^2}\,r\,dr\,d\theta = 2\pi\bigl[\ln r\bigr]_1^2 = 2\pi\ln 2" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="10" number={7}>
-                    <p>パラメータ曲面 <InlineMath math="\boldsymbol{r}(u, v) = (u, v, uv)" /> の、<InlineMath math="(u, v) = (1, 2)" /> に対応する点における法線ベクトルと接平面の方程式を求めよ。</p>
+                <ExerciseProblem chapterId="10" number={6}>
+                    <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた立体の体積を、円柱座標を用いて求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}_u = (1, 0, v) = (1, 0, 2)" />、<InlineMath math="\boldsymbol{r}_v = (0, 1, u) = (0, 1, 1)" /> である。法線ベクトルは</p>
-                        <BlockMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v = (0 \cdot 1 - 2 \cdot 1,\ 2 \cdot 0 - 1 \cdot 1,\ 1 \cdot 1 - 0 \cdot 0) = (-2, -1, 1)" />
-                        <p className="mt-2">であり、<InlineMath math="\boldsymbol{0}" /> でないので正則である（Definition 10.3-2、§10.3 備考）。点 <InlineMath math="(1, 2, 2)" /> での接平面は <InlineMath math="-2(x - 1) - (y - 2) + (z - 2) = 0" />、すなわち <InlineMath math="z = 2x + y - 2" /> である。</p>
+                        <p>立体は円柱座標で <InlineMath math="0 \leq \theta \leq 2\pi" />、<InlineMath math="0 \leq r \leq 2" />、<InlineMath math="r^2 \leq z \leq 4" /> と表される。<InlineMath math="dx\,dy\,dz = r\,dr\,d\theta\,dz" />（Proposition 10.4-1）より</p>
+                        <BlockMath math="\begin{aligned} V &= \int_0^{2\pi}\int_0^2 (4 - r^2)\,r\,dr\,d\theta \\ &= 2\pi\Bigl[2r^2 - \frac{r^4}{4}\Bigr]_0^2 = 2\pi(8 - 4) = 8\pi \end{aligned}" />
+                        <p className="mt-2">である（Example 10.4-4）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="10" number={7}>
+                    <p>広義重積分 <InlineMath math="\iint_{\mathbb{R}^2} \frac{1}{(1 + x^2 + y^2)^2}\,dx\,dy" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>原点中心、半径 <InlineMath math="R" /> の円板 <InlineMath math="D_R" /> 上の積分を極座標で計算すると</p>
+                        <BlockMath math="\begin{aligned} \int_0^{2\pi}\int_0^R \frac{r}{(1 + r^2)^2}\,dr\,d\theta &= 2\pi\Bigl[-\frac{1}{2(1 + r^2)}\Bigr]_0^R \\ &= \pi\left(1 - \frac{1}{1 + R^2}\right) \end{aligned}" />
+                        <p className="mt-2">である。被積分関数は正なので、<InlineMath math="R \to \infty" /> の極限が広義重積分の値であり（Definition 10.5-1、Example 10.5-1）、値は <InlineMath math="\pi" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -80,35 +80,36 @@ export default function Exercises2_2_Chapter10() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="10" number={8}>
-                    <p><InlineMath math="\boldsymbol{r}(s)" /> を弧長パラメータで表された <InlineMath math="C^2" /> 級の曲線とする。<InlineMath math="\boldsymbol{r}'(s)" /> と <InlineMath math="\boldsymbol{r}''(s)" /> は直交することを示せ。また、曲率が恒等的に <InlineMath math="0" /> ならば曲線は直線（の一部）であることを示せ。</p>
+                    <p><InlineMath math="s > 0" /> について <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> が成り立つことを示せ。さらに、<InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="\Gamma(n + 1) = n!" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\|\boldsymbol{r}'(s)\|^2 = \boldsymbol{r}'(s) \cdot \boldsymbol{r}'(s) = 1" /> の両辺を <InlineMath math="s" /> で微分すると、内積の積の微分法則より <InlineMath math="2\boldsymbol{r}'(s) \cdot \boldsymbol{r}''(s) = 0" /> である。よって直交する。</p>
-                        <p className="mt-2">曲率が恒等的に <InlineMath math="0" /> ならば、<InlineMath math="\kappa = \|\boldsymbol{r}''(s)\| = 0" />（Definition 10.4-1）より <InlineMath math="\boldsymbol{r}'' = \boldsymbol{0}" /> である。各成分の導関数が <InlineMath math="0" /> なので <InlineMath math="\boldsymbol{r}'(s) = \boldsymbol{c}" />（定ベクトル）であり、さらに積分して <InlineMath math="\boldsymbol{r}(s) = \boldsymbol{r}(0) + s\boldsymbol{c}" /> である。これは直線である。</p>
+                        <p><InlineMath math="0 < \varepsilon < R" /> として部分積分を行うと</p>
+                        <BlockMath math="\begin{aligned} \int_\varepsilon^R t^se^{-t}\,dt &= \bigl[-t^se^{-t}\bigr]_\varepsilon^R \\ &\quad + s\int_\varepsilon^R t^{s-1}e^{-t}\,dt \end{aligned}" />
+                        <p className="mt-2">である。<InlineMath math="s > 0" /> より <InlineMath math="\varepsilon^se^{-\varepsilon} \to 0" />（<InlineMath math="\varepsilon \to 0+" />）であり、<InlineMath math="R^se^{-R} \to 0" />（<InlineMath math="R \to \infty" />）である。後者は、指数関数が任意のべきより速く増大することによる（Proposition 2.4-1 の繰り返し）。極限をとると <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> を得る（Definition 10.5-3）。</p>
+                        <p className="mt-2"><InlineMath math="\Gamma(1) = 1" />（問題 10.3）なので、帰納法により <InlineMath math="\Gamma(n + 1) = n\Gamma(n) = n \cdot (n - 1)! = n!" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={9}>
-                    <p><InlineMath math="f" /> を <InlineMath math="C^2" /> 級関数とし、平面曲線 <InlineMath math="y = f(x)" /> を考える。曲率が</p>
-                    <BlockMath math="\kappa = \frac{|f''(x)|}{(1 + f'(x)^2)^{3/2}}" />
-                    <p className="mt-2">で与えられることを示せ。</p>
+                    <p>ベータ関数の値 <InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right)" /> を置換積分で計算し、ベータ関数とガンマ関数の関係を用いて <InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}(x) = (x, f(x), 0)" /> とおくと、<InlineMath math="\boldsymbol{r}' = (1, f', 0)" />、<InlineMath math="\boldsymbol{r}'' = (0, f'', 0)" /> である。外積は</p>
-                        <BlockMath math="\boldsymbol{r}' \times \boldsymbol{r}'' = (f' \cdot 0 - 0 \cdot f'',\ 0 \cdot 0 - 1 \cdot 0,\ 1 \cdot f'' - f' \cdot 0) = (0, 0, f'')" />
-                        <p className="mt-2">であり、<InlineMath math="\|\boldsymbol{r}'\| = \sqrt{1 + f'^2} \neq 0" /> なので曲線は正則である。Proposition 10.4-1 より</p>
-                        <BlockMath math="\kappa = \frac{|f''|}{(1 + f'^2)^{3/2}}" />
-                        <p className="mt-2">である。問題 10.5 の結果は、<InlineMath math="f(x) = x^2" /> の場合にあたる。</p>
+                        <p><InlineMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^1 \frac{dt}{\sqrt{t(1 - t)}}" /> において <InlineMath math="t = \sin^2\theta" />（<InlineMath math="0 < \theta < \frac{\pi}{2}" />）とおくと、<InlineMath math="dt = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{t(1 - t)} = \sin\theta\cos\theta" /> なので</p>
+                        <BlockMath math="B\left(\frac{1}{2}, \frac{1}{2}\right) = \int_0^{\pi/2} 2\,d\theta = \pi" />
+                        <p className="mt-2">である。</p>
+                        <p className="mt-2">Theorem 10.5-1 と <InlineMath math="\Gamma(1) = 1" /> より、<InlineMath math="\Gamma\left(\frac{1}{2}\right)^2 = \Gamma(1)B\left(\frac{1}{2}, \frac{1}{2}\right) = \pi" /> である。<InlineMath math="\Gamma\left(\frac{1}{2}\right)" /> は正の関数の積分なので正であり、<InlineMath math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}" /> である。これはガウス積分（Theorem 10.3-2）と <InlineMath math="t = x^2" /> の置換から得られる値と一致する（Example 10.5-6）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="10" number={10}>
-                    <p><InlineMath math="\boldsymbol{r}(s)" /> を弧長パラメータで表された <InlineMath math="C^3" /> 級の曲線とし、曲率は常に正、捩率は恒等的に <InlineMath math="0" /> であるとする。このとき曲線は一つの平面に含まれることを示せ。</p>
+                    <p><InlineMath math="\alpha > 0" /> とし、<InlineMath math="D = \{(x, y) \mid 0 < x^2 + y^2 \leq 1\}" /> とする。広義重積分 <InlineMath math="\iint_D \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}}" /> は、<InlineMath math="\alpha < 2" /> のとき収束し、<InlineMath math="\alpha \geq 2" /> のとき発散することを示せ。</p>
                     <ExerciseSolution>
-                        <p>フルネ・セレの公式（Theorem 10.4-1）より <InlineMath math="\boldsymbol{B}'(s) = -\tau(s)\boldsymbol{N}(s) = \boldsymbol{0}" /> なので、従法線ベクトル <InlineMath math="\boldsymbol{B}" /> は定ベクトル <InlineMath math="\boldsymbol{B}_0" /> である（Definition 10.4-2）。</p>
-                        <p className="mt-2"><InlineMath math="\varphi(s) = (\boldsymbol{r}(s) - \boldsymbol{r}(0)) \cdot \boldsymbol{B}_0" /> とおくと</p>
-                        <BlockMath math="\varphi'(s) = \boldsymbol{r}'(s) \cdot \boldsymbol{B}_0 = \boldsymbol{T}(s) \cdot \boldsymbol{B}(s) = 0" />
-                        <p className="mt-2">である。<InlineMath math="\boldsymbol{T}" /> と <InlineMath math="\boldsymbol{B}" /> は直交するからである。よって <InlineMath math="\varphi" /> は定数で、<InlineMath math="\varphi(0) = 0" /> より恒等的に <InlineMath math="0" /> である。したがって曲線は、点 <InlineMath math="\boldsymbol{r}(0)" /> を通り <InlineMath math="\boldsymbol{B}_0" /> を法線とする平面に含まれる（§10.4 備考）。</p>
+                        <p>被積分関数は原点で無限大に発散するので、<InlineMath math="D_\varepsilon = \{\varepsilon^2 \leq x^2 + y^2 \leq 1\}" /> 上の積分の <InlineMath math="\varepsilon \to 0+" /> の極限を考える（Definition 10.5-2）。極座標で</p>
+                        <BlockMath math="\begin{aligned} &\iint_{D_\varepsilon} \frac{dx\,dy}{(x^2 + y^2)^{\alpha/2}} \\ &\quad = 2\pi\int_\varepsilon^1 r^{1 - \alpha}\,dr \end{aligned}" />
+                        <p className="mt-2">である（Theorem 10.3-1）。</p>
+                        <p className="mt-2"><InlineMath math="\alpha < 2" /> のとき：<InlineMath math="2\pi\Bigl[\frac{r^{2 - \alpha}}{2 - \alpha}\Bigr]_\varepsilon^1 = \frac{2\pi}{2 - \alpha}(1 - \varepsilon^{2 - \alpha}) \to \frac{2\pi}{2 - \alpha}" /> なので収束する。</p>
+                        <p className="mt-2"><InlineMath math="\alpha = 2" /> のとき：<InlineMath math="2\pi\int_\varepsilon^1 \frac{dr}{r} = -2\pi\ln\varepsilon \to \infty" /> なので発散する。</p>
+                        <p className="mt-2"><InlineMath math="\alpha > 2" /> のとき：<InlineMath math="\frac{2\pi}{\alpha - 2}(\varepsilon^{2 - \alpha} - 1) \to \infty" /> なので発散する（Example 10.5-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

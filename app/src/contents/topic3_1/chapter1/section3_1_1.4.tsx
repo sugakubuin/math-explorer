@@ -2,259 +2,206 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function VectorIdentities() {
+export default function VectorCalculusIdentities() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                ベクトル解析における複雑な計算（特に発散や回転の組み合わせ）を扱うにあたり、純粋な代数としての「三重積」の公式が非常に重要な役割を果たします。
-                このセクションでは、まず三重積の公式を確認し、それらを踏まえて、勾配（grad）・発散（div）・回転（rot）を組み合わせた重要な微分演算の公式と「ラプラシアン」について学びます。
+            <p>
+                §1.1〜§1.3 で勾配・発散・回転の3つの微分演算子がそろいました。本節では、これらを組み合わせたときに成り立つ公式を整理します。まず三重積の代数公式を確認し、次に2階微分の恒等式、積の微分公式、ラプラシアンへと進みます。これらは Chapter 2 の座標変換の公式や Chapter 6・7 の応用で繰り返し使います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ベクトルの三重積（代数公式）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">三重積の代数公式</h2>
 
-            <p className="leading-relaxed">
-                3つの空間ベクトル <InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C}" /> に対して、内積と外積を組み合わせた積を<strong>三重積</strong>と呼びます。
-                結果がスカラーになる「スカラー三重積」と、ベクトルになる「ベクトル三重積」があります。
+            <p>
+                3つのベクトルから内積と外積でつくる量を三重積といいます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.4-1 (スカラー三重積)">
-                <p>
-                    3次元空間の3つのベクトル <InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3" /> に対し、以下の巡回置換の等式が成り立つ：
-                </p>
+                <p><InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3" /> に対して</p>
+                <BlockMath math="\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) = \det\begin{pmatrix} A_1 & A_2 & A_3 \\ B_1 & B_2 & B_3 \\ C_1 & C_2 & C_3 \end{pmatrix}" />
+                <p className="mt-2">が成り立つ。特に</p>
                 <BlockMath math="\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) = \mathbf{B} \cdot (\mathbf{C} \times \mathbf{A}) = \mathbf{C} \cdot (\mathbf{A} \times \mathbf{B})" />
-            </ContentBox>
+                <p className="mt-2">である。</p>
 
-            <ContentBox type="remark" title="スカラー三重積の幾何学的意味">
-                <p>
-                    スカラー三重積の絶対値 <InlineMath math="|\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C})|" /> は、これら3つのベクトルが張る<strong>平行六面体の体積</strong>に等しくなります。
-                    また、行列式を用いて <InlineMath math="\det(\mathbf{A}, \mathbf{B}, \mathbf{C})" /> と書くこともできます。行の入れ替えの性質（巡回的に2回入れ替えると符号が戻る）から、上記の等式がすぐに従います。
-                </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\mathbf{A} = (A_1, A_2, A_3), \mathbf{B} = (B_1, B_2, B_3), \mathbf{C} = (C_1, C_2, C_3)" /> とおく。<br />
-                    外積の定義より <InlineMath math="\mathbf{B} \times \mathbf{C} = (B_2 C_3 - B_3 C_2,\, B_3 C_1 - B_1 C_3,\, B_1 C_2 - B_2 C_1)" /> であるから、これと <InlineMath math="\mathbf{A}" /> の内積をとると、
-                </p>
+                <p>外積の定義より</p>
                 <BlockMath math="\begin{aligned} \mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) &= A_1(B_2 C_3 - B_3 C_2) + A_2(B_3 C_1 - B_1 C_3) \\ &\quad + A_3(B_1 C_2 - B_2 C_1) \end{aligned}" />
-                <p>
-                    となる。これはちょうど、<InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C}" /> を行とする <InlineMath math="3 \times 3" /> 行列の行列式を第1行で余因子展開した式にほかならない。すなわち、
-                </p>
-                <BlockMath math="\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) = \begin{vmatrix} A_1 & A_2 & A_3 \\ B_1 & B_2 & B_3 \\ C_1 & C_2 & C_3 \end{vmatrix}" />
-                <p>
-                    行列式は「隣り合う行を入れ替えると符号が反転する」という性質を持つ。したがって、行を2回入れ替える（巡回置換する）と元の符号に戻る：
-                </p>
-                <BlockMath math="\begin{vmatrix} \mathbf{A} \\ \mathbf{B} \\ \mathbf{C} \end{vmatrix} = -\begin{vmatrix} \mathbf{B} \\ \mathbf{A} \\ \mathbf{C} \end{vmatrix} = \begin{vmatrix} \mathbf{B} \\ \mathbf{C} \\ \mathbf{A} \end{vmatrix} = \mathbf{B} \cdot (\mathbf{C} \times \mathbf{A})" />
-                <p>
-                    同様にもう一度巡回させれば <InlineMath math="\mathbf{C} \cdot (\mathbf{A} \times \mathbf{B})" /> と等しいことも示される。
-                </p>
+                <p className="mt-2">であり、これは右辺の行列式の第1行に関する余因子展開に一致する。行を <InlineMath math="(\mathbf{A}, \mathbf{B}, \mathbf{C}) \to (\mathbf{B}, \mathbf{C}, \mathbf{A})" /> と巡回させる置換は、2回の行の入れ替えで実現できる偶置換なので、行列式の値は変わらない（1-1 線形代数学I）。よって3つの表示は等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的に数値を代入して、計算結果が一致することを確認してみましょう。
+            <p>
+                行列式の絶対値は3つのベクトルが張る平行六面体の体積なので、スカラー三重積の絶対値もその体積です。
             </p>
 
             <ContentBox type="example" title="Example 1.4-1 (スカラー三重積の計算)">
-                <p>
-                    <InlineMath math="\mathbf{A} = (1, 0, 2), \mathbf{B} = (0, 1, -1), \mathbf{C} = (2, -1, 0)" /> とする。
-                </p>
-                <p>
-                    まず、<InlineMath math="\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C})" /> を計算する。<br />
-                    <BlockMath math="\begin{aligned} &\mathbf{B} \times \mathbf{C} \\ &= (1 \cdot 0 - (-1)(-1),\, (-1) \cdot 2 - 0 \cdot 0,\, 0 \cdot (-1) - 1 \cdot 2) \\ &= (-1, -2, -2) \end{aligned}" />
-                    よって、
-                    <BlockMath math="\begin{aligned} \mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) &= 1(-1) + 0(-2) + 2(-2) \\ &= -1 - 4 = -5 \end{aligned}" />
-                </p>
-                <p>
-                    次に、<InlineMath math="\mathbf{B} \cdot (\mathbf{C} \times \mathbf{A})" /> を計算する。<br />
-                    <BlockMath math="\begin{aligned} &\mathbf{C} \times \mathbf{A} \\ &= (-1 \cdot 2 - 0 \cdot 0,\, 0 \cdot 1 - 2 \cdot 2,\, 2 \cdot 0 - (-1) \cdot 1) \\ &= (-2, -4, 1) \end{aligned}" />
-                    よって、
-                    <BlockMath math="\begin{aligned} \mathbf{B} \cdot (\mathbf{C} \times \mathbf{A}) &= 0(-2) + 1(-4) + (-1)1 \\ &= -4 - 1 = -5 \end{aligned}" />
-                </p>
-                <p>
-                    両者の結果が一致することが確認できた。
-                </p>
+                <p><InlineMath math="\mathbf{A} = (1, 0, 0)" />、<InlineMath math="\mathbf{B} = (1, 2, 0)" />、<InlineMath math="\mathbf{C} = (1, 1, 3)" /> とする。行列式は下三角行列の対角成分の積で <InlineMath math="1 \cdot 2 \cdot 3 = 6" /> である。別の表示で確かめると、<InlineMath math="\mathbf{C} \times \mathbf{A} = (1 \cdot 0 - 3 \cdot 0,\ 3 \cdot 1 - 1 \cdot 0,\ 1 \cdot 0 - 1 \cdot 1) = (0, 3, -1)" /> なので <InlineMath math="\mathbf{B} \cdot (\mathbf{C} \times \mathbf{A}) = 0 + 6 + 0 = 6" /> である。この3本のベクトルが張る平行六面体の体積は <InlineMath math="6" /> である。</p>
+
             </ContentBox>
 
-            <p className="leading-relaxed">
-                次に、外積を2回連続して行う「ベクトル三重積」の公式です。これは「BAC-CAB（バック・キャブ）則」として広く知られており、ベクトル解析で頻出する最も重要な代数公式の1つです。
+            <p>
+                次に、外積を2回とる場合の公式です。右辺の形から BAC-CAB 則と呼ばれます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 1.4-2 (ベクトル三重積：BAC-CAB則)">
-                <p>
-                    3次元空間の3つのベクトル <InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3" /> に対して、以下の等式が成り立つ：
-                </p>
-                <p>
-                    <BlockMath math="\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B})" />
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.4-2 (ベクトル三重積（BAC-CAB 則）)">
+                <p><InlineMath math="\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^3" /> に対して</p>
+                <BlockMath math="\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B})" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ベクトルを成分表示し、<InlineMath math="x" /> 成分（第1成分）について等式が成り立つことを直接計算で示す。
-                    <InlineMath math="\mathbf{v} = \mathbf{B} \times \mathbf{C}" /> とおくと、その成分は <InlineMath math="\mathbf{v} = (B_2 C_3 - B_3 C_2,\, B_3 C_1 - B_1 C_3,\, B_1 C_2 - B_2 C_1)" /> である。
-                </p>
-                <p>
-                    左辺 <InlineMath math="\mathbf{A} \times \mathbf{v}" /> の第1成分は、外積の定義より
-                </p>
-                <BlockMath math="(\mathbf{A} \times \mathbf{v})_1 = A_2 v_3 - A_3 v_2" />
-                <p>
-                    ここに <InlineMath math="v_2, v_3" /> を代入して展開する：
-                </p>
-                <BlockMath math="\begin{aligned} (\mathbf{A} \times \mathbf{v})_1 &= A_2 (B_1 C_2 - B_2 C_1) - A_3 (B_3 C_1 - B_1 C_3) \\ &= A_2 B_1 C_2 - A_2 B_2 C_1 - A_3 B_3 C_1 + A_3 B_1 C_3 \end{aligned}" />
-                <p>
-                    ここで、正の項には <InlineMath math="B_1" /> が、負の項には <InlineMath math="C_1" /> が共通して含まれていることに着目し、式を整理するために人為的に <InlineMath math="A_1 B_1 C_1 - A_1 B_1 C_1 = 0" /> を加える：
-                </p>
-                <BlockMath math="\begin{aligned} (\mathbf{A} \times \mathbf{v})_1 &= (A_1 B_1 C_1 + A_2 B_1 C_2 + A_3 B_1 C_3) \\ &\quad - (A_1 B_1 C_1 + A_2 B_2 C_1 + A_3 B_3 C_1) \\ &= B_1 (A_1 C_1 + A_2 C_2 + A_3 C_3) \\ &\quad - C_1 (A_1 B_1 + A_2 B_2 + A_3 B_3) \\ &= B_1 (\mathbf{A} \cdot \mathbf{C}) - C_1 (\mathbf{A} \cdot \mathbf{B}) \end{aligned}" />
-                <p>
-                    これはまさしく右辺 <InlineMath math="\mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B})" /> の第1成分に一致する。
-                    対称性により、<InlineMath math="y" /> 成分や <InlineMath math="z" /> 成分についても同様の計算が成り立ち、両辺のベクトルは完全に一致する。
-                </p>
+                <p>第1成分を比べる。<InlineMath math="\mathbf{B} \times \mathbf{C} = (B_2 C_3 - B_3 C_2,\ B_3 C_1 - B_1 C_3,\ B_1 C_2 - B_2 C_1)" /> なので、左辺の第1成分は</p>
+                <BlockMath math="\begin{aligned} &A_2(B_1 C_2 - B_2 C_1) - A_3(B_3 C_1 - B_1 C_3) \\ &\quad = B_1(A_2 C_2 + A_3 C_3) - C_1(A_2 B_2 + A_3 B_3) \\ &\quad = B_1(A_2 C_2 + A_3 C_3) + B_1 A_1 C_1 \\ &\qquad - C_1 A_1 B_1 - C_1(A_2 B_2 + A_3 B_3) \\ &\quad = B_1(\mathbf{A} \cdot \mathbf{C}) - C_1(\mathbf{A} \cdot \mathbf{B}) \end{aligned}" />
+                <p className="mt-2">である。2行目では <InlineMath math="B_1 A_1 C_1 - C_1 A_1 B_1 = 0" /> を加えた。これは右辺の第1成分である。第2・第3成分も、添字を <InlineMath math="1 \to 2 \to 3 \to 1" /> と巡回させた同じ計算で示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                ベクトル三重積は一見すると複雑なベクトルになりますが、公式を知っていれば単なる「2つのベクトルの線形結合」として容易に計算できます。
+            <p>
+                具体的な数値でも確かめておきます。
             </p>
 
             <ContentBox type="example" title="Example 1.4-2 (ベクトル三重積の計算)">
-                <p>
-                    <InlineMath math="\mathbf{A} = (1, 1, 0), \mathbf{B} = (0, 1, 1), \mathbf{C} = (1, 0, 1)" /> とする。
-                </p>
-                <p>
-                    まず、公式（BAC-CAB則）を用いて計算する。
-                    <BlockMath math="\mathbf{A} \cdot \mathbf{C} = 1\cdot 1 + 1\cdot 0 + 0\cdot 1 = 1 \\ \mathbf{A} \cdot \mathbf{B} = 1\cdot 0 + 1\cdot 1 + 0\cdot 1 = 1" />
-                    よって公式より、
-                </p>
-                <BlockMath math="\begin{aligned} \mathbf{A} \times (\mathbf{B} \times \mathbf{C}) &= \mathbf{B}(1) - \mathbf{C}(1) = (0, 1, 1) - (1, 0, 1) \\ &= (-1, 1, 0) \end{aligned}" />
-                <p>
-                    次に、定義に従って外積を2回計算して検算してみる。<br />
-                    <BlockMath math="\begin{aligned} \mathbf{B} \times \mathbf{C} &= (1\cdot 1 - 1\cdot 0,\, 1\cdot 1 - 0\cdot 1,\, 0\cdot 0 - 1\cdot 1) \\ &= (1, 1, -1) \end{aligned}" />
-                    これと <InlineMath math="\mathbf{A}" /> の外積をとると、<br />
-                    <BlockMath math="\begin{aligned} &\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) \\ &= (1(-1) - 0\cdot 1,\, 0\cdot 1 - 1(-1),\, 1\cdot 1 - 1\cdot 1) \\ &= (-1, 1, 0) \end{aligned}" />
-                </p>
-                <p>
-                    公式を用いることで、外積を2回計算する手間を省き、内積の計算のみで結果が得られることがわかる。
-                </p>
+                <p><InlineMath math="\mathbf{A} = (1, 2, 3)" />、<InlineMath math="\mathbf{B} = \mathbf{e}_2" />、<InlineMath math="\mathbf{C} = \mathbf{e}_3" /> とする。<InlineMath math="\mathbf{B} \times \mathbf{C} = \mathbf{e}_1" /> なので、左辺は <InlineMath math="\mathbf{A} \times \mathbf{e}_1 = (2 \cdot 0 - 3 \cdot 0,\ 3 \cdot 1 - 1 \cdot 0,\ 1 \cdot 0 - 2 \cdot 1) = (0, 3, -2)" /> である。右辺は <InlineMath math="\mathbf{A} \cdot \mathbf{C} = 3" />、<InlineMath math="\mathbf{A} \cdot \mathbf{B} = 2" /> より <InlineMath math="3\mathbf{e}_2 - 2\mathbf{e}_3 = (0, 3, -2)" /> であり、両辺は一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                外積は、和やスカラー倍については行列の積と同じように扱えますが、結合法則は成り立ちません。
+            </p>
+
+            <ContentBox type="remark" title="外積は結合的でない">
+                <p><InlineMath math="\mathbf{e}_1 \times (\mathbf{e}_1 \times \mathbf{e}_2) = \mathbf{e}_1 \times \mathbf{e}_3 = -\mathbf{e}_2" /> ですが、<InlineMath math="(\mathbf{e}_1 \times \mathbf{e}_1) \times \mathbf{e}_2 = \mathbf{0} \times \mathbf{e}_2 = \mathbf{0}" /> です。したがって <InlineMath math="\mathbf{A} \times \mathbf{B} \times \mathbf{C}" /> のように括弧を省くことはできません。BAC-CAB 則は、括弧の位置ごとに正しい展開を与える公式です。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">基本恒等式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">2階微分の恒等式</h2>
 
             <p>
-                grad, div, rot を2回組み合わせたとき、常にゼロになる2つの極めて重要な恒等式があります。
+                勾配・発散・回転を2回続けて作用させると、必ず <InlineMath math="\mathbf{0}" /> や <InlineMath math="0" /> になる組み合わせがあります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 1.4-1 (基本恒等式)">
-                <p>
-                    2回微分可能な任意の関数に対して、以下の2式が常に成り立つ：
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-4">
-                    <li>
-                        <strong>勾配場の回転は常に零</strong>：
-                        <BlockMath math="\text{rot}(\nabla f) = \mathbf{0}" />
-                    </li>
-                    <li>
-                        <strong>回転場の発散は常に零</strong>：
-                        <BlockMath math="\text{div}(\text{rot}\, \mathbf{F}) = 0" />
-                    </li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 1.4-1 (2階微分の基本恒等式)">
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合とする。</p>
+                <p className="mt-2">(1) <InlineMath math="f" /> が <InlineMath math="U" /> 上の <InlineMath math="C^2" /> 級スカラー場ならば、<InlineMath math="\mathrm{rot}(\nabla f) = \mathbf{0}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbf{F}" /> が <InlineMath math="U" /> 上の <InlineMath math="C^2" /> 級ベクトル場ならば、<InlineMath math="\mathrm{div}(\mathrm{rot}\,\mathbf{F}) = 0" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>(1) 勾配場の回転</strong>：
-                    <InlineMath math="f" /> の勾配 <InlineMath math="\nabla f = (\partial_x f, \partial_y f, \partial_z f)" /> の回転の <InlineMath math="z" /> 成分を計算すると：
-                    <BlockMath math="(\text{rot}(\nabla f))_z = \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right) - \frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right) = \frac{\partial^2 f}{\partial x \partial y} - \frac{\partial^2 f}{\partial y \partial x}" />
-                    関数の連続性（ <InlineMath math="C^2" /> 級）を仮定すれば、偏微分の順序は交換可能であるため、これは 0 になる。他の成分についても同様である。
-                </p>
-                <p>
-                    <strong>(2) 回転場の発散</strong>：
-                    <InlineMath math="\text{div}(\text{rot}\, \mathbf{F})" /> を計算すると：
-                    <BlockMath math="\begin{aligned} \text{div}(\text{rot}\, \mathbf{F}) &= \frac{\partial}{\partial x}\left(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}\right) + \frac{\partial}{\partial y}\left(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}\right) \\ &\quad + \frac{\partial}{\partial z}\left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) \\ &= \left(\frac{\partial^2 F_3}{\partial x \partial y} - \frac{\partial^2 F_3}{\partial y \partial x}\right) + \left(\frac{\partial^2 F_1}{\partial y \partial z} - \frac{\partial^2 F_1}{\partial z \partial y}\right) \\ &\quad + \left(\frac{\partial^2 F_2}{\partial z \partial x} - \frac{\partial^2 F_2}{\partial x \partial z}\right) \end{aligned}" />
-                    成分ごとに偏微分の順序を交換すると、すべての項が相殺し、結果は 0 となる。
-                </p>
+                <p>(1) <InlineMath math="\nabla f = (f_x, f_y, f_z)" /> の回転の第1成分は <InlineMath math="\partial f_z/\partial y - \partial f_y/\partial z = f_{zy} - f_{yz}" /> である。<InlineMath math="f" /> は <InlineMath math="C^2" /> 級なので2階偏導関数は微分の順序によらず（2-3 実解析）、この値は <InlineMath math="0" /> である。第2・第3成分も <InlineMath math="f_{xz} - f_{zx} = 0" />、<InlineMath math="f_{yx} - f_{xy} = 0" /> である。</p>
+                <p className="mt-2">(2) 回転の定義より</p>
+                <BlockMath math="\begin{aligned} \mathrm{div}(\mathrm{rot}\,\mathbf{F}) &= \frac{\partial}{\partial x}\left(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}\right) \\ &\quad + \frac{\partial}{\partial y}\left(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}\right) + \frac{\partial}{\partial z}\left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) \end{aligned}" />
+                <p className="mt-2">である。<InlineMath math="F_3" /> を含む項は <InlineMath math="\partial^2 F_3/\partial x\partial y - \partial^2 F_3/\partial y\partial x = 0" /> であり、<InlineMath math="F_1" />、<InlineMath math="F_2" /> を含む項も同様に打ち消し合う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="物理的な意味">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <strong>保存力と渦</strong>： <InlineMath math="\text{rot}(\nabla f) = \mathbf{0}" /> は、「保存力場（勾配で表される場）には渦が存在しない」ことを意味します。
-                        これは、保存力に沿って一周しても仕事が 0 になるという性質と密接に関連しています。
-                    </li>
-                    <li>
-                        <strong>湧き出しのない循環</strong>： <InlineMath math="\text{div}(\text{rot}\, \mathbf{F}) = 0" /> は、「渦からは湧き出しが生じない」ことを示します。
-                        渦（回転）は同じ場所で回る動きであり、そこから流体がどこかへ純増・純減することはないという直感と一致します。
-                    </li>
-                </ul>
+            <p>
+                数値例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.4-3 (恒等式の確認)">
+                <p>(1) <InlineMath math="f = x^2 y z^3" /> とすると <InlineMath math="\nabla f = (2xyz^3, x^2 z^3, 3x^2 y z^2)" /> である。回転の第1成分は <InlineMath math="\partial(3x^2 y z^2)/\partial y - \partial(x^2 z^3)/\partial z = 3x^2 z^2 - 3x^2 z^2 = 0" /> であり、他の成分も同様に <InlineMath math="0" /> になる。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbf{F} = (xy, yz, zx)" /> とすると</p>
+                <BlockMath math="\mathrm{rot}\,\mathbf{F} = (0 - y,\ 0 - z,\ 0 - x) = (-y, -z, -x)" />
+                <p className="mt-2">であり、<InlineMath math="\mathrm{div}(-y, -z, -x) = 0 + 0 + 0 = 0" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                この恒等式には、物理的な意味と、逆向きの問題があります。
+            </p>
+
+            <ContentBox type="remark" title="恒等式の意味と逆向きの問題">
+                <p><InlineMath math="\mathrm{rot}(\nabla f) = \mathbf{0}" /> は「ポテンシャルから生じる力の場には渦がない」こと、<InlineMath math="\mathrm{div}(\mathrm{rot}\,\mathbf{F}) = 0" /> は「渦から生じる場には湧き出しがない」ことを表します。逆に「回転が <InlineMath math="\mathbf{0}" /> なら勾配場か」「発散が <InlineMath math="0" /> なら回転場か」という問いは、場が定義された領域の形に依存します。前者は §3.4、後者は §7.4 で扱います。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">微分演算の公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">積の微分公式</h2>
 
             <p>
-                複数の場が重なり合っている場合（積の形など）、通常の微分の公式（ライプニッツ則）と同様の展開が可能です。
+                スカラー場やベクトル場の積の微分は、1変数の積の微分法則から導かれます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.4-3 (積の微分公式)">
-                <ul className="list-disc list-inside space-y-4">
-                    <li>
-                        <strong>スカラー積の勾配</strong>：
-                        <BlockMath math="\nabla(fg) = f\nabla g + g\nabla f" />
-                    </li>
-                    <li>
-                        <strong>スカラーとベクトルの積の発散</strong>：
-                        <BlockMath math="\text{div}(f\mathbf{F}) = f\,\text{div}\,\mathbf{F} + (\nabla f)\cdot\mathbf{F}" />
-                    </li>
-                    <li>
-                        <strong>スカラーとベクトルの積の回転</strong>：
-                        <BlockMath math="\text{rot}(f\mathbf{F}) = f\,\text{rot}\,\mathbf{F} + (\nabla f) \times \mathbf{F}" />
-                    </li>
-                </ul>
+                <p><InlineMath math="f, g" /> を <InlineMath math="C^1" /> 級スカラー場、<InlineMath math="\mathbf{F}" /> を <InlineMath math="C^1" /> 級ベクトル場とする。このとき次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="\nabla(fg) = f\nabla g + g\nabla f" /></p>
+                <p className="mt-2">(2) <InlineMath math="\mathrm{div}(f\mathbf{F}) = f\,\mathrm{div}\,\mathbf{F} + \nabla f \cdot \mathbf{F}" /></p>
+                <p className="mt-2">(3) <InlineMath math="\mathrm{rot}(f\mathbf{F}) = f\,\mathrm{rot}\,\mathbf{F} + \nabla f \times \mathbf{F}" /></p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <strong>スカラーとベクトルの積の発散</strong>について証明する。
-                    <BlockMath math="\begin{aligned} \text{div}(f\mathbf{F}) &= \sum_{i=1}^3 \frac{\partial}{\partial x_i}(f F_i) = \sum_{i=1}^3 \left( \frac{\partial f}{\partial x_i}F_i + f\frac{\partial F_i}{\partial x_i} \right) \\ &= \left( \sum_{i=1}^3 \frac{\partial f}{\partial x_i}F_i \right) + f \left( \sum_{i=1}^3 \frac{\partial F_i}{\partial x_i} \right) \\ &= (\nabla f) \cdot \mathbf{F} + f\,\text{div}\,\mathbf{F} \end{aligned}" />
-                    他の公式についても、各成分について通常の積の微分法（ライプニッツ則）を適用することで同様に導かれる。
-                </p>
+                <p>(1) 第1成分は <InlineMath math="\partial(fg)/\partial x = f\,\partial g/\partial x + g\,\partial f/\partial x" /> であり、他の成分も同様である。</p>
+                <p className="mt-2">(2)</p>
+                <BlockMath math="\begin{aligned} \mathrm{div}(f\mathbf{F}) &= \sum_{i=1}^3 \frac{\partial(fF_i)}{\partial x_i} \\ &= f\sum_{i=1}^3 \frac{\partial F_i}{\partial x_i} + \sum_{i=1}^3 \frac{\partial f}{\partial x_i} F_i \\ &= f\,\mathrm{div}\,\mathbf{F} + \nabla f \cdot \mathbf{F} \end{aligned}" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(3) 第1成分は</p>
+                <BlockMath math="\begin{aligned} \frac{\partial(fF_3)}{\partial y} - \frac{\partial(fF_2)}{\partial z} &= f\left(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}\right) \\ &\quad + \left(\frac{\partial f}{\partial y} F_3 - \frac{\partial f}{\partial z} F_2\right) \end{aligned}" />
+                <p className="mt-2">であり、括弧の中はそれぞれ <InlineMath math="\mathrm{rot}\,\mathbf{F}" /> と <InlineMath math="\nabla f \times \mathbf{F}" /> の第1成分である。第2・第3成分も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                ベクトルの外積を含む公式は、符号や順序に注意が必要です。
+                この公式を使うと、Example 1.2-3 の計算が見通しよくなります。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 1.4-4 (外積を含む公式)">
-                <p>
-                    <BlockMath math="\text{div}(\mathbf{F} \times \mathbf{G}) = \mathbf{G} \cdot \text{rot}\,\mathbf{F} - \mathbf{F} \cdot \text{rot}\,\mathbf{G}" />
-                </p>
+            <ContentBox type="example" title={<span>Example 1.4-4 (<InlineMath math="r^n \mathbf{r}" /> の発散)</span>}>
+                <p><InlineMath math="\mathbf{r} \neq \mathbf{0}" /> で <InlineMath math="\partial r/\partial x = x/r" /> などが成り立つので、<InlineMath math="\nabla r = \mathbf{r}/r" /> であり、連鎖律より <InlineMath math="\nabla r^n = n r^{n-1}\nabla r = n r^{n-2}\mathbf{r}" /> である。Proposition 1.4-3 (2) と <InlineMath math="\mathrm{div}\,\mathbf{r} = 3" /> より</p>
+                <BlockMath math="\begin{aligned} \mathrm{div}(r^n \mathbf{r}) &= r^n \cdot 3 + n r^{n-2}\,\mathbf{r} \cdot \mathbf{r} \\ &= 3r^n + n r^n = (n + 3) r^n \end{aligned}" />
+                <p className="mt-2">である。<InlineMath math="n = -3" /> とすると <InlineMath math="\mathrm{div}(\mathbf{r}/r^3) = 0" /> となり、Example 1.2-3 が再現される。</p>
+
+            </ContentBox>
+
+            <p>
+                2つのベクトル場の外積についても、発散と回転の公式があります。回転の公式では、<InlineMath math="\mathbf{G} \cdot \nabla = G_1\partial/\partial x + G_2\partial/\partial y + G_3\partial/\partial z" /> という微分作用素を各成分に作用させた <InlineMath math="(\mathbf{G} \cdot \nabla)\mathbf{F}" /> を用います。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.4-4 (外積の微分公式)">
+                <p><InlineMath math="\mathbf{F}, \mathbf{G}" /> を <InlineMath math="C^1" /> 級ベクトル場とする。このとき次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="\mathrm{div}(\mathbf{F} \times \mathbf{G}) = \mathbf{G} \cdot \mathrm{rot}\,\mathbf{F} - \mathbf{F} \cdot \mathrm{rot}\,\mathbf{G}" /></p>
+                <p className="mt-2">(2) <InlineMath math="\mathrm{rot}(\mathbf{F} \times \mathbf{G}) = \mathbf{F}\,\mathrm{div}\,\mathbf{G} - \mathbf{G}\,\mathrm{div}\,\mathbf{F} + (\mathbf{G} \cdot \nabla)\mathbf{F} - (\mathbf{F} \cdot \nabla)\mathbf{G}" /></p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    外積の成分表示 <InlineMath math="(\mathbf{F} \times \mathbf{G})_1 = F_2 G_3 - F_3 G_2" /> 等を用いて発散の定義に代入する。
-                    <BlockMath math="\begin{aligned} &\text{div}(\mathbf{F} \times \mathbf{G}) \\ &= \frac{\partial}{\partial x}(F_2 G_3 - F_3 G_2) + \frac{\partial}{\partial y}(F_3 G_1 - F_1 G_3) \\ &\quad + \frac{\partial}{\partial z}(F_1 G_2 - F_2 G_1) \\ &= \left( \frac{\partial F_2}{\partial x}G_3 + F_2\frac{\partial G_3}{\partial x} - \frac{\partial F_3}{\partial x}G_2 - F_3\frac{\partial G_2}{\partial x} \right) + \cdots \end{aligned}" />
-                    これらを <InlineMath math="G_i" /> で括る項と <InlineMath math="F_i" /> で括る項に整理すると：
-                    <BlockMath math="\begin{aligned} &\text{div}(\mathbf{F} \times \mathbf{G}) \\ &= G_1 \left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} \right) + G_2 \left( \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} \right) + G_3 \left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \\ &\quad - \left\{ F_1 \left( \frac{\partial G_3}{\partial y} - \frac{\partial G_2}{\partial z} \right) + F_2 \left( \frac{\partial G_1}{\partial z} - \frac{\partial G_3}{\partial x} \right) + F_3 \left( \frac{\partial G_2}{\partial x} - \frac{\partial G_1}{\partial y} \right) \right\} \\ &= \mathbf{G} \cdot \text{rot}\,\mathbf{F} - \mathbf{F} \cdot \text{rot}\,\mathbf{G} \end{aligned}" />
-                </p>
+                <p>(1) <InlineMath math="\mathbf{F} \times \mathbf{G} = (F_2 G_3 - F_3 G_2,\ F_3 G_1 - F_1 G_3,\ F_1 G_2 - F_2 G_1)" /> を微分して積の微分法則を使うと、<InlineMath math="\mathbf{G}" /> の成分が微分されずに残る項は</p>
+                <BlockMath math="\begin{aligned} &G_1\left(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}\right) + G_2\left(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}\right) + G_3\left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) \\ &\quad = \mathbf{G} \cdot \mathrm{rot}\,\mathbf{F} \end{aligned}" />
+                <p className="mt-2">となり、<InlineMath math="\mathbf{F}" /> の成分が微分されずに残る項は</p>
+                <BlockMath math="\begin{aligned} &F_1\left(\frac{\partial G_2}{\partial z} - \frac{\partial G_3}{\partial y}\right) + F_2\left(\frac{\partial G_3}{\partial x} - \frac{\partial G_1}{\partial z}\right) + F_3\left(\frac{\partial G_1}{\partial y} - \frac{\partial G_2}{\partial x}\right) \\ &\quad = -\mathbf{F} \cdot \mathrm{rot}\,\mathbf{G} \end{aligned}" />
+                <p className="mt-2">となる。</p>
+                <p className="mt-2">(2) 第1成分を計算する。<InlineMath math="(\mathbf{F} \times \mathbf{G})_2 = F_3 G_1 - F_1 G_3" />、<InlineMath math="(\mathbf{F} \times \mathbf{G})_3 = F_1 G_2 - F_2 G_1" /> なので</p>
+                <BlockMath math="\begin{aligned} &\frac{\partial}{\partial y}(F_1 G_2 - F_2 G_1) - \frac{\partial}{\partial z}(F_3 G_1 - F_1 G_3) \\ &\quad = F_1\left(\frac{\partial G_2}{\partial y} + \frac{\partial G_3}{\partial z}\right) - G_1\left(\frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}\right) \\ &\qquad + G_2\frac{\partial F_1}{\partial y} + G_3\frac{\partial F_1}{\partial z} - F_2\frac{\partial G_1}{\partial y} - F_3\frac{\partial G_1}{\partial z} \end{aligned}" />
+                <p className="mt-2">である。右辺に <InlineMath math="F_1\,\partial G_1/\partial x - F_1\,\partial G_1/\partial x" /> と <InlineMath math="G_1\,\partial F_1/\partial x - G_1\,\partial F_1/\partial x" /> を加えて整理すると</p>
+                <BlockMath math="F_1\,\mathrm{div}\,\mathbf{G} - G_1\,\mathrm{div}\,\mathbf{F} + (\mathbf{G} \cdot \nabla) F_1 - (\mathbf{F} \cdot \nabla) G_1" />
+                <p className="mt-2">となり、これは右辺の第1成分である。第2・第3成分も添字を巡回させて同様に示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p>
+                (2) の公式は少し複雑ですが、§7.4 でベクトルポテンシャルの存在を示すときに使います。
+            </p>
+
+            <ContentBox type="example" title="Example 1.4-5 (外積の発散の確認)">
+                <p><InlineMath math="\mathbf{F} = (0, 0, x)" />、<InlineMath math="\mathbf{G} = (y, 0, 0)" /> とする。<InlineMath math="\mathbf{F} \times \mathbf{G} = (0 \cdot 0 - x \cdot 0,\ x \cdot y - 0 \cdot 0,\ 0 \cdot 0 - 0 \cdot y) = (0, xy, 0)" /> なので、左辺は <InlineMath math="\mathrm{div}(0, xy, 0) = x" /> である。右辺について、<InlineMath math="\mathrm{rot}\,\mathbf{F} = (0, -1, 0)" />、<InlineMath math="\mathrm{rot}\,\mathbf{G} = (0, 0, -1)" /> なので <InlineMath math="\mathbf{G} \cdot \mathrm{rot}\,\mathbf{F} = 0" />、<InlineMath math="\mathbf{F} \cdot \mathrm{rot}\,\mathbf{G} = -x" /> であり、右辺は <InlineMath math="0 - (-x) = x" /> となって一致する。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -262,64 +209,71 @@ export default function VectorIdentities() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ラプラシアン</h2>
 
             <p>
-                スカラー場の「勾配の発散」をとる演算は、多変数関数の「2階の微分」に相当し、物理学で最も重要な演算子の1つです。
+                勾配の発散は、物理や微分方程式で最も重要な微分作用素を与えます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.4-1 (ラプラシアン)">
-                <p>
-                    スカラー場 <InlineMath math="f" /> に対して、以下の演算を<strong>ラプラシアン (Laplacian)</strong> と呼ぶ：
-                    <BlockMath math="\Delta f = \nabla^2 f = \text{div}(\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}" />
-                </p>
+                <p><InlineMath math="C^2" /> 級スカラー場 <InlineMath math="f" /> に対して</p>
+                <BlockMath math="\Delta f = \nabla^2 f = \mathrm{div}(\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}" />
+                <p className="mt-2">と定め、<InlineMath math="\Delta" /> を<b>ラプラシアン（ラプラス作用素、Laplacian）</b>という。<InlineMath math="\Delta f = 0" /> をみたす <InlineMath math="f" /> を<b>調和関数（harmonic function）</b>という。<InlineMath math="C^2" /> 級ベクトル場 <InlineMath math="\mathbf{F}" /> に対しては、成分ごとに <InlineMath math="\Delta\mathbf{F} = (\Delta F_1, \Delta F_2, \Delta F_3)" /> と定め、これを<b>ベクトルラプラシアン</b>という。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.4-6 (ラプラシアンの計算)">
+                <p>(1) <InlineMath math="f = x^2 - y^2" /> では <InlineMath math="\Delta f = 2 - 2 + 0 = 0" /> であり、<InlineMath math="f" /> は調和関数である。</p>
+                <p className="mt-2">(2) <InlineMath math="r \neq 0" /> で <InlineMath math="\nabla r = \mathbf{r}/r" /> なので、Example 1.4-4（<InlineMath math="n = -1" />）より <InlineMath math="\Delta r = \mathrm{div}(r^{-1}\mathbf{r}) = 2r^{-1} = 2/r" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="\nabla(1/r) = -\mathbf{r}/r^3" /> なので、Example 1.4-4（<InlineMath math="n = -3" />）より <InlineMath math="\Delta(1/r) = -\mathrm{div}(\mathbf{r}/r^3) = 0" />（<InlineMath math="r \neq 0" />）である。<InlineMath math="1/r" /> は原点以外で調和関数である。</p>
+
             </ContentBox>
 
             <p>
-                ラプラシアンは、その点における「場が周囲と比べてどれくらい凹んでいるか（または盛り上がっているか）」、すなわち数値の「平均からの偏差」を表します。
+                回転を2回作用させると、勾配・発散・ラプラシアンで書き直せます。
             </p>
 
-            <ContentBox type="example" title="Example 1.4-3 (逆二乗則の場とラプラシアン)">
-                <p>
-                    距離の逆数に比例するスカラー場 <InlineMath math="1/r" /> （ <InlineMath math="r = \sqrt{x^2+y^2+z^2}" /> ）について考えます。
-                    <InlineMath math="r \neq 0" /> の範囲において計算を行うと：
-                    <BlockMath math="\Delta \left( \frac{1}{r} \right) = 0" />
-                    となることが確認できます。これを<strong>ラプラス方程式</strong>と呼び、重力ポテンシャルや静電ポテンシャルが「何もない空間」で満たすべき基本的な法則です。
-                </p>
-            </ContentBox>
+            <ContentBox type="proposition" title="Proposition 1.4-5 (回転の回転)">
+                <p><InlineMath math="\mathbf{F}" /> を <InlineMath math="C^2" /> 級ベクトル場とすると</p>
+                <BlockMath math="\mathrm{rot}(\mathrm{rot}\,\mathbf{F}) = \nabla(\mathrm{div}\,\mathbf{F}) - \Delta\mathbf{F}" />
+                <p className="mt-2">が成り立つ。</p>
 
-            <p className="leading-relaxed">
-                ベクトル三重積の公式（BAC-CAB則）において、ベクトル <InlineMath math="\mathbf{A}, \mathbf{B}" /> を微分演算子 <InlineMath math="\nabla" /> に置き換えたものに相当する、ベクトル場に対する重要な公式があります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 1.4-5 (ベクトルラプラシアン)">
-                <p>
-                    ベクトル場に対しても、各成分にラプラシアンを作用させたもの（ベクトルラプラシアン）を定義できます。
-                    これは次の公式で結びつきます：
-                    <BlockMath math="\text{rot}(\text{rot}\,\mathbf{F}) = \nabla(\text{div}\,\mathbf{F}) - \Delta\mathbf{F}" />
-                </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    第1成分（ <InlineMath math="x" /> 成分）について確認する。
-                    <BlockMath math="\begin{aligned} (\text{rot}(\text{rot}\,\mathbf{F}))_x &= \frac{\partial}{\partial y}(\text{rot}\,\mathbf{F})_z - \frac{\partial}{\partial z}(\text{rot}\,\mathbf{F})_y \\ &= \frac{\partial}{\partial y}\left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) - \frac{\partial}{\partial z}\left( \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x} \right) \\ &= \frac{\partial^2 F_2}{\partial y \partial x} - \frac{\partial^2 F_1}{\partial y^2} - \frac{\partial^2 F_1}{\partial z^2} + \frac{\partial^2 F_3}{\partial z \partial x} \end{aligned}" />
-                    一方で、 <InlineMath math="\nabla(\text{div}\,\mathbf{F}) - \Delta\mathbf{F}" /> の <InlineMath math="x" /> 成分は：
-                    <BlockMath math="\begin{aligned} \frac{\partial}{\partial x} \left( \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} \right) - \left( \frac{\partial^2 F_1}{\partial x^2} + \frac{\partial^2 F_1}{\partial y^2} + \frac{\partial^2 F_1}{\partial z^2} \right) \\ = \left( \frac{\partial^2 F_1}{\partial x^2} + \frac{\partial^2 F_2}{\partial x \partial y} + \frac{\partial^2 F_3}{\partial x \partial z} \right) - \left( \frac{\partial^2 F_1}{\partial x^2} + \frac{\partial^2 F_1}{\partial y^2} + \frac{\partial^2 F_1}{\partial z^2} \right) \end{aligned}" />
-                    これらを整理すると両者は等しくなる（偏微分の順序の交換性を利用）。他の成分も同様である。
-                </p>
+                <p><InlineMath math="\mathbf{G} = \mathrm{rot}\,\mathbf{F}" /> とおくと、<InlineMath math="G_2 = \partial F_1/\partial z - \partial F_3/\partial x" />、<InlineMath math="G_3 = \partial F_2/\partial x - \partial F_1/\partial y" /> である。<InlineMath math="\mathrm{rot}\,\mathbf{G}" /> の第1成分は</p>
+                <BlockMath math="\frac{\partial G_3}{\partial y} - \frac{\partial G_2}{\partial z} = \frac{\partial^2 F_2}{\partial x\partial y} - \frac{\partial^2 F_1}{\partial y^2} - \frac{\partial^2 F_1}{\partial z^2} + \frac{\partial^2 F_3}{\partial x\partial z}" />
+                <p className="mt-2">である。ここに <InlineMath math="\partial^2 F_1/\partial x^2 - \partial^2 F_1/\partial x^2" /> を加え、2階偏導関数の順序交換を用いると</p>
+                <BlockMath math="\frac{\partial}{\partial x}\left(\frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}\right) - \left(\frac{\partial^2 F_1}{\partial x^2} + \frac{\partial^2 F_1}{\partial y^2} + \frac{\partial^2 F_1}{\partial z^2}\right)" />
+                <p className="mt-2">となる。これは <InlineMath math="\nabla(\mathrm{div}\,\mathbf{F}) - \Delta\mathbf{F}" /> の第1成分である。第2・第3成分も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                この公式は、電磁波の伝搬など、渦と湧き出しが相互に関係し合う現象を解析する際に非常に強力な威力を発揮します。
+                この公式は、BAC-CAB 則で <InlineMath math="\mathbf{A} = \mathbf{B} = \nabla" /> とおいた形に見えるため、覚えやすい形をしています。
             </p>
+
+            <ContentBox type="example" title="Example 1.4-7 (回転の回転の確認)">
+                <p><InlineMath math="\mathbf{F} = (0, 0, x^2 + y^2)" /> とする。<InlineMath math="\mathrm{rot}\,\mathbf{F} = (2y, -2x, 0)" /> であり、もう一度回転をとると</p>
+                <BlockMath math="\begin{aligned} \mathrm{rot}(2y, -2x, 0) &= (0 - 0,\ 0 - 0,\ -2 - 2) \\ &= (0, 0, -4) \end{aligned}" />
+                <p className="mt-2">である。右辺は、<InlineMath math="\mathrm{div}\,\mathbf{F} = 0" /> かつ <InlineMath math="\Delta\mathbf{F} = (0, 0, \Delta(x^2 + y^2)) = (0, 0, 4)" /> なので、<InlineMath math="\mathbf{0} - (0, 0, 4) = (0, 0, -4)" /> となって一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                ラプラシアンは、このあとの多くの分野で中心的な役割を果たします。
+            </p>
+
+            <ContentBox type="remark" title="ラプラシアンと偏微分方程式">
+                <p>静電ポテンシャルは電荷のない所でラプラス方程式 <InlineMath math="\Delta\phi = 0" /> を、電荷密度 <InlineMath math="\rho" /> のある所でポアソン方程式 <InlineMath math="\Delta\phi = -\rho/\varepsilon_0" /> をみたします。熱方程式 <InlineMath math="\partial u/\partial t = \kappa\Delta u" /> や波動方程式 <InlineMath math="\partial^2 u/\partial t^2 = c^2\Delta u" /> にもラプラシアンが現れます。これらの方程式の解法は微分方程式II（3-5）で扱います。Chapter 2 では、ラプラシアンを円柱座標や球座標で表す公式を導きます。</p>
+
+            </ContentBox>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>三重積</strong>：スカラー三重積は平行六面体の体積、ベクトル三重積は「BAC-CAB則」として知られる強力な代数公式です。</li>
-                    <li><strong>基本恒等式</strong>：gradのrotは常に 0 、rotのdivは常に 0 。これらは保存力や非圧縮性の本質を突いています。</li>
-                    <li><strong>微分公式</strong>：多変数関数の積の微分も正規の規則に従って展開できます。</li>
-                    <li><strong>ラプラシアン (Δ)</strong>：2階の微分演算。熱伝導、波の伝播、ポテンシャルの分布など、物理法則の根幹を記述します。</li>
+                    <li>スカラー三重積は行列式に等しく巡回置換で不変であり、ベクトル三重積は BAC-CAB 則 <InlineMath math="\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B})" /> で展開される。</li>
+                    <li><InlineMath math="C^2" /> 級の場について <InlineMath math="\mathrm{rot}(\nabla f) = \mathbf{0}" />、<InlineMath math="\mathrm{div}(\mathrm{rot}\,\mathbf{F}) = 0" /> が成り立つ。</li>
+                    <li>積の微分公式 <InlineMath math="\mathrm{div}(f\mathbf{F}) = f\,\mathrm{div}\,\mathbf{F} + \nabla f \cdot \mathbf{F}" />、<InlineMath math="\mathrm{rot}(f\mathbf{F}) = f\,\mathrm{rot}\,\mathbf{F} + \nabla f \times \mathbf{F}" /> と、外積の発散・回転の公式が成り立つ。</li>
+                    <li>ラプラシアンは <InlineMath math="\Delta f = \mathrm{div}(\nabla f)" /> であり、<InlineMath math="\mathrm{rot}(\mathrm{rot}\,\mathbf{F}) = \nabla(\mathrm{div}\,\mathbf{F}) - \Delta\mathbf{F}" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

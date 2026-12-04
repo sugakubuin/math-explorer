@@ -81,12 +81,12 @@ export default function LinearDiophantineEquations() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="a' = a/d" />、<InlineMath math="b' = b/d" /> とおく。Proposition 2.1-1 より <InlineMath math="d = \gcd(da', db') = d\gcd(a', b')" /> なので <InlineMath math="\gcd(a', b') = 1" /> であり、ベズーの等式より <InlineMath math="a'u + b'v = 1" /> となる整数 <InlineMath math="u, v" /> がある。</p>
                 <p className="mt-2">まず上の形の組が解であることを確かめる。</p>
-                <BlockMath math="a\left(x_0 + b't\right) + b\left(y_0 - a't\right) = ax_0 + by_0 + (ab' - ba')t = c + (da'b' - db'a')t = c" />
+                <BlockMath math="\begin{aligned} a\left(x_0 + b't\right) + b\left(y_0 - a't\right) &= ax_0 + by_0 \\ &\quad + (ab' - ba')t \\ &= c + (da'b' - db'a')t = c \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">逆に <InlineMath math="(x, y)" /> を任意の整数解とする。<InlineMath math="ax + by = c = ax_0 + by_0" /> より <InlineMath math="a(x - x_0) = -b(y - y_0)" /> であり、両辺を <InlineMath math="d" /> で割ると</p>
                 <BlockMath math="a'(x - x_0) = -b'(y - y_0)" />
                 <p className="mt-2">である。<InlineMath math="X = x - x_0" /> とおき、<InlineMath math="a'u + b'v = 1" /> の両辺に <InlineMath math="X" /> を掛けると</p>
-                <BlockMath math="X = a'X u + b'X v = -b'(y - y_0)u + b'Xv = b'\bigl(-(y - y_0)u + Xv\bigr)" />
+                <BlockMath math="\begin{aligned} X &= a'X u + b'X v \\ &= -b'(y - y_0)u + b'Xv \\ &= b'\bigl(-(y - y_0)u + Xv\bigr) \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="t = -(y - y_0)u + Xv" /> とおくと <InlineMath math="t" /> は整数で <InlineMath math="x - x_0 = b't" /> である。これを <InlineMath math="a'(x - x_0) = -b'(y - y_0)" /> に代入すると <InlineMath math="a'b't = -b'(y - y_0)" /> であり、<InlineMath math="b' \neq 0" /> で割って <InlineMath math="y - y_0 = -a't" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

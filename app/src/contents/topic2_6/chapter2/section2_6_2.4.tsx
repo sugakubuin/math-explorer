@@ -19,23 +19,23 @@ export default function SuccessiveApproximation() {
 
             <ContentBox type="definition" title="Definition 2.4-1 (ピカール反復列)">
                 <p>初期値問題 <InlineMath math="y' = f(x, y)" />、<InlineMath math="y(x_0) = y_0" /> に対し、関数列</p>
-                <BlockMath math="\phi_0(x) = y_0, \quad \phi_{k+1}(x) = y_0 + \int_{x_0}^{x} f(t, \phi_k(t))\,dt \quad (k = 0, 1, 2, \ldots)" />
+                <BlockMath math="\begin{aligned} \phi_0(x) &= y_0, \\ \phi_{k+1}(x) &= y_0 + \int_{x_0}^{x} f(t, \phi_k(t))\,dt \\ &\quad (k = 0, 1, 2, \ldots) \end{aligned}" />
                 <p className="mt-2">を<b>ピカール反復列（Picard iteration）</b>または<b>逐次近似列（successive approximations）</b>という。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-1 (指数関数の導出)">
                 <p><InlineMath math="y' = y" />、<InlineMath math="y(0) = 1" /> のピカール反復列を計算する。<InlineMath math="\phi_0 = 1" /> であり</p>
-                <BlockMath math="\phi_1(x) = 1 + \int_0^x 1\,dt = 1 + x, \quad \phi_2(x) = 1 + \int_0^x (1 + t)\,dt = 1 + x + \frac{x^2}{2}" />
+                <BlockMath math="\begin{aligned} \phi_1(x) &= 1 + \int_0^x 1\,dt = 1 + x, \\ \phi_2(x) &= 1 + \int_0^x (1 + t)\,dt \\ &= 1 + x + \frac{x^2}{2} \end{aligned}" />
                 <p className="mt-2">となる。帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^j/j!" /> であることが確かめられる。実際、これを積分方程式の右辺に代入すると</p>
-                <BlockMath math="1 + \int_0^x \sum_{j=0}^{k}\frac{t^j}{j!}\,dt = 1 + \sum_{j=0}^{k}\frac{x^{j+1}}{(j+1)!} = \sum_{j=0}^{k+1}\frac{x^j}{j!}" />
+                <BlockMath math="\begin{aligned} 1 + \int_0^x \sum_{j=0}^{k}\frac{t^j}{j!}\,dt &= 1 + \sum_{j=0}^{k}\frac{x^{j+1}}{(j+1)!} \\ &= \sum_{j=0}^{k+1}\frac{x^j}{j!} \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\phi_k" /> は <InlineMath math="e^x" /> のテイラー多項式であり、<InlineMath math="k \to \infty" /> で真の解 <InlineMath math="e^x" /> に収束する。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-2 (ガウス型関数の導出)">
                 <p><InlineMath math="y' = 2xy" />、<InlineMath math="y(0) = 1" /> のピカール反復列は</p>
-                <BlockMath math="\phi_1(x) = 1 + \int_0^x 2t\,dt = 1 + x^2, \quad \phi_2(x) = 1 + \int_0^x 2t(1 + t^2)\,dt = 1 + x^2 + \frac{x^4}{2}" />
+                <BlockMath math="\begin{aligned} \phi_1(x) &= 1 + \int_0^x 2t\,dt = 1 + x^2, \\ \phi_2(x) &= 1 + \int_0^x 2t(1 + t^2)\,dt \\ &= 1 + x^2 + \frac{x^4}{2} \end{aligned}" />
                 <p className="mt-2">となり、帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^{2j}/j!" /> である。実際 <InlineMath math="\int_0^x 2t \cdot t^{2j}/j!\,dt = x^{2j+2}/(j+1)!" /> である。これは <InlineMath math="e^{x^2}" /> のテイラー展開の部分和であり、Example 2.3-1 の解 <InlineMath math="e^{x^2}" /> に収束する。</p>
 
             </ContentBox>
@@ -63,7 +63,7 @@ export default function SuccessiveApproximation() {
 
             <ContentBox type="example" title="Example 2.4-3 (縮小写像の例)">
                 <p><InlineMath math="I = [0, 1]" />、<InlineMath math="X = C(I)" /> とし、<InlineMath math="T\phi(x) = 1 + \frac{1}{2}\int_0^x \phi(t)\,dt" /> と定める。<InlineMath math="\phi, \psi \in C(I)" /> に対し、<InlineMath math="x \in [0, 1]" /> で</p>
-                <BlockMath math="|T\phi(x) - T\psi(x)| \leq \frac{1}{2}\int_0^x |\phi(t) - \psi(t)|\,dt \leq \frac{1}{2}x\|\phi - \psi\|_\infty \leq \frac{1}{2}\|\phi - \psi\|_\infty" />
+                <BlockMath math="\begin{aligned} |T\phi(x) - T\psi(x)| &\leq \frac{1}{2}\int_0^x |\phi(t) - \psi(t)|\,dt \\ &\leq \frac{1}{2}x\|\phi - \psi\|_\infty \\ &\leq \frac{1}{2}\|\phi - \psi\|_\infty \end{aligned}" />
                 <p className="mt-2">であるから、<InlineMath math="T" /> は縮小率 <InlineMath math="k = 1/2" /> の縮小写像である。<InlineMath math="T\phi = \phi" /> は <InlineMath math="\phi' = \phi/2" />、<InlineMath math="\phi(0) = 1" /> と同値なので（Lemma 2.3-1）、不動点は <InlineMath math="\phi = e^{x/2}" /> である。</p>
 
             </ContentBox>
@@ -81,7 +81,7 @@ export default function SuccessiveApproximation() {
                 <p>各 <InlineMath math="x \in I" /> について <InlineMath math="|\phi_m(x) - \phi_n(x)| \leq \|\phi_m - \phi_n\|_\infty" /> であるから、<InlineMath math="\{\phi_n(x)\}" /> は実数のコーシー列であり、実数の完備性により極限 <InlineMath math="\phi(x)" /> をもつ。</p>
                 <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対し上の <InlineMath math="N" /> をとる。<InlineMath math="m, n \geq N" /> ならばすべての <InlineMath math="x" /> で <InlineMath math="|\phi_n(x) - \phi_m(x)| < \varepsilon" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|\phi_n(x) - \phi(x)| \leq \varepsilon" /> となる。よって <InlineMath math="n \geq N" /> で <InlineMath math="\sup_x|\phi_n(x) - \phi(x)| \leq \varepsilon" /> であり、<InlineMath math="\phi_n" /> は <InlineMath math="\phi" /> に一様収束する。</p>
                 <p className="mt-2"><InlineMath math="\phi" /> の連続性を示す。<InlineMath math="x \in I" /> と <InlineMath math="\varepsilon > 0" /> をとり、<InlineMath math="n" /> を <InlineMath math="\sup|\phi_n - \phi| \leq \varepsilon/3" /> となるように固定する。<InlineMath math="\phi_n" /> は連続なので、<InlineMath math="|z - x| < \delta" /> ならば <InlineMath math="|\phi_n(z) - \phi_n(x)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
-                <BlockMath math="|\phi(z) - \phi(x)| \leq |\phi(z) - \phi_n(z)| + |\phi_n(z) - \phi_n(x)| + |\phi_n(x) - \phi(x)| < \varepsilon" />
+                <BlockMath math="\begin{aligned} |\phi(z) - \phi(x)| &\leq |\phi(z) - \phi_n(z)| \\ &\quad + |\phi_n(z) - \phi_n(x)| + |\phi_n(x) - \phi(x)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">である。よって <InlineMath math="\phi \in C(I)" /> であり、<InlineMath math="\|\phi_n - \phi\|_\infty \to 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -101,7 +101,7 @@ export default function SuccessiveApproximation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>縮小性を繰り返し使うと <InlineMath math="\|\phi_{j+1} - \phi_j\|_\infty \leq k^j\|\phi_1 - \phi_0\|_\infty" /> である。<InlineMath math="m > n" /> のとき、三角不等式と等比数列の和により</p>
-                <BlockMath math="\|\phi_m - \phi_n\|_\infty \leq \sum_{j=n}^{m-1}\|\phi_{j+1} - \phi_j\|_\infty \leq \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty" />
+                <BlockMath math="\begin{aligned} \|\phi_m - \phi_n\|_\infty &\leq \sum_{j=n}^{m-1}\|\phi_{j+1} - \phi_j\|_\infty \\ &\leq \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="k^n \to 0" /> なので <InlineMath math="\{\phi_n\}" /> はコーシー列であり、Lemma 2.4-1 よりある <InlineMath math="\phi^* \in C(I)" /> に一様収束する。<InlineMath math="X" /> は閉部分集合なので <InlineMath math="\phi^* \in X" /> である。</p>
                 <p className="mt-2"><InlineMath math="\|T\phi_n - T\phi^*\|_\infty \leq k\|\phi_n - \phi^*\|_\infty \to 0" /> であるから <InlineMath math="\phi_{n+1} = T\phi_n" /> は <InlineMath math="T\phi^*" /> にも一様収束する。極限は一つなので <InlineMath math="T\phi^* = \phi^*" /> である。上の不等式で <InlineMath math="m \to \infty" /> とすると誤差評価を得る。</p>
                 <p className="mt-2">一意性を示す。<InlineMath math="\psi^*" /> も不動点ならば <InlineMath math="\|\phi^* - \psi^*\|_\infty = \|T\phi^* - T\psi^*\|_\infty \leq k\|\phi^* - \psi^*\|_\infty" /> であり、<InlineMath math="k < 1" /> より <InlineMath math="\|\phi^* - \psi^*\|_\infty = 0" /> となる。</p>
@@ -134,7 +134,7 @@ export default function SuccessiveApproximation() {
                 <p className="mt-2"><InlineMath math="\phi \in X" /> ならば <InlineMath math="(t, \phi(t)) \in R" /> であり、<InlineMath math="T\phi" /> は連続で</p>
                 <BlockMath math="|T\phi(x) - y_0| \leq M|x - x_0| \leq Mh_1 \leq b" />
                 <p className="mt-2">となるので、<InlineMath math="T\phi \in X" /> である。また <InlineMath math="\phi, \psi \in X" /> に対し、リプシッツ条件より</p>
-                <BlockMath math="|T\phi(x) - T\psi(x)| \leq \left|\int_{x_0}^{x} L|\phi(t) - \psi(t)|\,dt\right| \leq Lh_1\|\phi - \psi\|_\infty" />
+                <BlockMath math="\begin{aligned} |T\phi(x) - T\psi(x)| &\leq \left|\int_{x_0}^{x} L|\phi(t) - \psi(t)|\,dt\right| \\ &\leq Lh_1\|\phi - \psi\|_\infty \end{aligned}" />
                 <p className="mt-2">となるので、<InlineMath math="T" /> は縮小率 <InlineMath math="Lh_1 < 1" /> の縮小写像である。Theorem 2.4-1 より <InlineMath math="T" /> はただ一つの不動点 <InlineMath math="\phi^*" /> をもつ。</p>
                 <p className="mt-2"><InlineMath math="f" /> は <InlineMath math="R" /> 上で定義されているので、<InlineMath math="I_1" /> 上の解は <InlineMath math="X" /> に属する。Lemma 2.3-1 より、<InlineMath math="\phi \in X" /> が解であることと <InlineMath math="T\phi = \phi" /> であることは同値である。したがって解はただ一つ存在し、<InlineMath math="\phi^*" /> に一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

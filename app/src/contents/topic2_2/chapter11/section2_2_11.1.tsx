@@ -6,106 +6,136 @@ export default function Section2_2_11_1() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                これまで積分といえば、「区間 <InlineMath math="[a, b]" /> というまっすぐな直線上」あるいは「平面上の領域 <InlineMath math="D" />」での和をとる操作でした。
-                本章ではこれを拡張し、「空間内に曲がりくねって配置された曲線」に沿って関数を積分する<strong>線積分</strong>（Line integral）の概念を導入します。
-            </p>
-            <p>
-                線積分には大きく分けて、スカラー関数を積分する「スカラー場の線積分」と、ベクトル関数を積分する「ベクトル場の線積分」の2種類が存在します。まずは直感的にわかりやすいスカラー場の方から定義しましょう。
+                本章から数章にわたり、空間内（主に <InlineMath math="\mathbb{R}^2" /> や <InlineMath math="\mathbb{R}^3" />）における「曲線」と「曲面」という幾何学的な対象を、微積分学の言葉を用いて厳密に解析する方法を学びます。
+                まずは曲線を数学的に正しく取り扱うための基本概念、「パラメータ表示」と「正則性」について定義します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">スカラー場の線積分の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">パラメータ曲線の定義</h2>
 
             <p>
-                空間内に曲線状の細い針金があり、その各点での「線密度（単位長さあたりの質量）」がスカラー関数 <InlineMath math="f(x, y, z)" /> で与えられているとします。
-                このとき、針金全体の質量はどう求めればよいでしょうか。針金を細かく分割し、それぞれの微小な長さ <InlineMath math="\Delta s" /> にその点での密度 <InlineMath math="f" /> を掛けたものを足し合わせるのが自然です。これがスカラー場の線積分の直感的な意味です。
+                「曲線」とは、直感的には「ペンで紙に描いた跡（軌跡）」や「空間を飛ぶ粒子の軌道」のことです。
+                これを数式で表すには、時間などの1次元のパラメータ <InlineMath math="t" /> に応じて空間内の位置 <InlineMath math="\mathbf{r}(t)" /> が変化する写像として定義するのが最も自然で扱いやすい方法です。
             </p>
 
-            <ContentBox type="definition" title="Definition 11.1-1 (スカラー場の線積分)">
+            <ContentBox type="definition" title="Definition 11.1-1 (パラメータ曲線)">
                 <p>
-                    <InlineMath math="C" /> を空間内の滑らかな曲線とし、<InlineMath math="f" /> を <InlineMath math="C" /> 上で定義された連続なスカラー関数とする。
+                    <InlineMath math="I \subset \mathbb{R}" /> を区間とする。<InlineMath math="I" /> から <InlineMath math="\mathbb{R}^n" /> （通常は <InlineMath math="n=2, 3" />）への連続写像
                 </p>
+                <BlockMath math="\mathbf{r}: I \to \mathbb{R}^n, \quad t \mapsto \mathbf{r}(t) = \begin{pmatrix} x_1(t) \\ \vdots \\ x_n(t) \end{pmatrix}" />
                 <p className="mt-2">
-                    曲線 <InlineMath math="C" /> を <InlineMath math="n" /> 個の微小区間に分割し、第 <InlineMath math="i" /> 区間の長さを <InlineMath math="\Delta s_i" />、その区間内の任意の代表点を <InlineMath math="(x_i^*, y_i^*, z_i^*)" /> とする。
-                    このとき、分割を無限に細かくした極限（分割の最大幅 <InlineMath math="\to 0" />）が存在するならば、その極限値を <InlineMath math="C" /> に沿った <InlineMath math="f" /> の<b>線積分</b>といい、次のように表す：
-                </p>
-                <BlockMath math="\int_C f(x, y, z) \, ds = \lim_{\max \Delta s_i \to 0} \sum_{i=1}^n f(x_i^*, y_i^*, z_i^*) \Delta s_i" />
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    （※ <InlineMath math="ds" /> は微小な「弧長要素」を表す。密度を積分すれば質量、<InlineMath math="f=1" /> を積分すれば前章で定義した曲線の「弧長」そのものになる。）
+                    を<b>パラメータ曲線</b>（parametrized curve）、あるいは単に<b>曲線</b>と呼ぶ。
+                    変数 <InlineMath math="t" /> を<b>パラメータ</b>（媒介変数）と呼び、<InlineMath math="x_1(t), \dots, x_n(t)" /> の成分表示を曲線の<b>パラメータ表示</b>と呼ぶ。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 11.1-1 (針金の質量)">
-                <p>線密度 <InlineMath math="f(x,y) = x" /> をもつ右半円の針金 <InlineMath math="x = \cos t" />、<InlineMath math="y = \sin t" />（<InlineMath math="-\dfrac{\pi}{2} \le t \le \dfrac{\pi}{2}" />）の質量を求める。針金を細かく分割して、各小片の質量を（その小片の線密度）×（長さ）で近似して足し合わせたものが定義のリーマン和である。この曲線では <InlineMath math="\|\boldsymbol{r}'(t)\| = 1" /> であるから、後の Proposition 11.1-1 により <InlineMath math="\displaystyle\int_C f\,ds = \int_{-\pi/2}^{\pi/2}\cos t\,dt = \big[\sin t\big]_{-\pi/2}^{\pi/2} = 2" /> となる。</p>
+            <ContentBox type="example" title="Example 11.1-1 (円・楕円・螺旋のパラメータ表示)">
+                <p><InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t)" /> は単位円、<InlineMath math="\boldsymbol{r}(t) = (a\cos t, b\sin t)" /> は楕円、<InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t, t)" /> は円柱螺旋のパラメータ表示である。速度ベクトルは、それぞれ <InlineMath math="(-\sin t, \cos t)" />、<InlineMath math="(-a\sin t, b\cos t)" />、<InlineMath math="(-\sin t, \cos t, 1)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.1-2 (同じ曲線の異なるパラメータ表示)">
+                <p><InlineMath math="\boldsymbol{r}_1(t) = (\cos t, \sin t)" />（<InlineMath math="0 \le t \le 2\pi" />）と <InlineMath math="\boldsymbol{r}_2(t) = (\cos 2t, \sin 2t)" />（<InlineMath math="0 \le t \le \pi" />）は、どちらも単位円全体を1周するが、速度ベクトルの大きさは <InlineMath math="\|\boldsymbol{r}_1'\| = 1" />、<InlineMath math="\|\boldsymbol{r}_2'\| = 2" /> で異なる。</p>
+            </ContentBox>
+
+            <p>
+                ※ 注意点として、数学上の「曲線」という言葉は、写像そのもの <InlineMath math="\mathbf{r}" /> を指す場合と、その像（値域）としての「図形」 <InlineMath math="C = \{\mathbf{r}(t) \mid t \in I\}" /> を指す場合があります。文脈により判断しますが、厳密には区別するべき概念です。
+            </p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">正則曲線</h2>
+
+            <p>
+                連続なだけの曲線では「尖点（とがった点）」があったり、進行が「停止」したりして、接線を定義できない場合があります。
+                微分幾何学的に滑らかな（至る所で接線が引ける）曲線を扱うために、「正則性」という条件を課します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 11.1-2 (正則曲線)">
+                <p>
+                    パラメータ曲線 <InlineMath math="\mathbf{r}: I \to \mathbb{R}^n" /> が <InlineMath math="C^1" /> 級（各成分 <InlineMath math="x_i(t)" /> が連続的微分可能）であるとする。
+                </p>
+                <p className="mt-2">
+                    <InlineMath math="I" /> 上のすべての点 <InlineMath math="t" /> において、速度ベクトルが零ベクトルにならない、すなわち
+                </p>
+                <BlockMath math="\mathbf{r}'(t) = \frac{d\mathbf{r}}{dt} = \begin{pmatrix} x_1'(t) \\ \vdots \\ x_n'(t) \end{pmatrix} \neq \mathbf{0}" />
+                <p className="mt-2">
+                    を満たすとき、曲線 <InlineMath math="\mathbf{r}" /> は<b>正則</b>（regular）であるという。あるいはこの曲線を<b>正則曲線</b>と呼ぶ。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.1-3 (正則でない曲線)">
+                <p><InlineMath math="\boldsymbol{r}(t) = (t^2, t^3)" /> は <InlineMath math="t = 0" /> で <InlineMath math="\boldsymbol{r}'(0) = (0, 0) = \boldsymbol{0}" /> となり、原点に尖点（cusp）をもつ。また <InlineMath math="\boldsymbol{r}(t) = (t^3, t^3)" /> の像は直線 <InlineMath math="y = x" /> であるが、<InlineMath math="t = 0" /> で <InlineMath math="\boldsymbol{r}'(0) = \boldsymbol{0}" /> となるので、このパラメータ表示としては正則でない。</p>
+            </ContentBox>
+
+            <p>
+                ここまでの例から、正則性の仮定が曲線の形にどう関わるかを整理しておきます。
+            </p>
+
+            <ContentBox type="remark" title="正則性の幾何学的意味">
+                <p>
+                    速度ベクトル <InlineMath math="\mathbf{r}'(t)" /> は、曲線上の点 <InlineMath math="\mathbf{r}(t)" /> における<strong>接ベクトル</strong>（tangent vector）を表します。
+                </p>
+                <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>もし <InlineMath math="\mathbf{r}'(t_0) = \mathbf{0}" /> となる点があると、その点で粒子が「停止」し、その後予期せぬ方向へ動き出す（尖点・カスプを形成する）可能性があります。</li>
+                    <li>正則であることは、<strong>至る所で接線の方向がただ一つに定まり、曲線が滑らかに続いていること</strong>を保証します。</li>
+                </ul>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">計算公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">弧長パラメータ</h2>
 
             <p>
-                定義はリーマン和の極限でしたが、実際に計算する際には曲線 <InlineMath math="C" /> のパラメータ表示を利用して、よく知っている「1変数の定積分」に帰着させます。
+                同じ幾何学的な図形 <InlineMath math="C" /> を表すパラメータ表示は無数に存在します（例えば、車が同じコースを走るにしても、ゆっくり走るか速く走るかで関数形は異なります）。
+                しかし、曲線の形状そのもの（曲がり具合など）を解析する際には、「パラメータの取り方に依存しない」絶対的な基準があると便利です。
+                それが「曲線に沿って測った距離（弧長）」をパラメータとする方法です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 11.1-1 (線積分の計算：パラメータによる書き直し)">
-                <p>
-                    曲線 <InlineMath math="C" /> がパラメータ <InlineMath math="t" /> （<InlineMath math="a \le t \le b" />）を用いて、正則曲線 <InlineMath math="\mathbf{r}(t) = (x(t), y(t), z(t))" /> として与えられているとする。
-                </p>
-                <p className="mt-2">
-                    このとき、スカラー関数 <InlineMath math="f" /> の <InlineMath math="C" /> に沿った線積分は次のように計算できる：
-                </p>
-                <BlockMath math="\int_C f(\mathbf{x}) \, ds = \int_a^b f(\mathbf{r}(t)) \|\mathbf{r}'(t)\| \, dt" />
-                <p className="mt-2">
-                    成分で書き下せば：
-                </p>
-                <BlockMath math="\begin{aligned} &\int_C f(x, y, z) \, ds \\ &= \int_a^b f(x(t), y(t), z(t)) \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2 + \left(\frac{dz}{dt}\right)^2} \, dt \end{aligned}" />
+            <ContentBox type="definition" title="Definition 11.1-3 (弧長パラメータ)">
+                <p>正則曲線 <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \le t \le b" />）に対して、基準点 <InlineMath math="\boldsymbol{r}(a)" /> から曲線に沿って測った長さ（次節で厳密に定義する）は</p>
+                <BlockMath math="s = s(t) = \int_a^t \|\boldsymbol{r}'(\tau)\|\,d\tau" />
+                <p className="mt-2">で与えられる。<InlineMath math="s(t)" /> が逆関数 <InlineMath math="t = t(s)" /> をもつこと（Proposition 11.1-1）を用いて、パラメータを <InlineMath math="t" /> から <InlineMath math="s" /> に取り替えた表示</p>
+                <BlockMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" />
+                <p className="mt-2">を、<b>弧長パラメータ</b>による表示（自然なパラメータ表示）と呼ぶ。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 11.1-4 (円の弧長パラメータ表示)">
+                <p>半径 <InlineMath math="R" /> の円 <InlineMath math="\boldsymbol{r}(t) = (R\cos t, R\sin t)" /> では <InlineMath math="\|\boldsymbol{r}'(t)\| = R" /> であるから、<InlineMath math="s = Rt" /> である。<InlineMath math="t = s/R" /> を代入すると <InlineMath math="\boldsymbol{r}(s) = \left(R\cos\dfrac{s}{R}, R\sin\dfrac{s}{R}\right)" /> であり、<InlineMath math="\boldsymbol{r}'(s) = \left(-\sin\dfrac{s}{R}, \cos\dfrac{s}{R}\right)" /> の大きさは <InlineMath math="1" /> である。</p>
+            </ContentBox>
+
+            <p>
+                弧長パラメータへの取り替えが、一般の正則曲線に対して常に可能であることを示します。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 11.1-1 (正則曲線の弧長パラメータ化)">
+                <p><InlineMath math="\boldsymbol{r}: [a,b] \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級の正則曲線とし、<InlineMath math="s(t) = \int_a^t\|\boldsymbol{r}'(\tau)\|\,d\tau" /> とおく。このとき、<InlineMath math="s" /> は <InlineMath math="[a,b]" /> から <InlineMath math="[0, L]" />（<InlineMath math="L = s(b)" />）への狭義単調増加な <InlineMath math="C^1" /> 級の全単射であり、逆関数 <InlineMath math="t(s)" /> も <InlineMath math="C^1" /> 級である。さらに <InlineMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="\left\|\dfrac{d\tilde{\boldsymbol{r}}}{ds}\right\| = 1" /> をみたす。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\Delta: a = t_0 < t_1 < \cdots < t_n = b" /> を <InlineMath math="[a,b]" /> の分割とし、<InlineMath math="\Delta t_i = t_i - t_{i-1}" /> とおく。曲線の第 <InlineMath math="i" /> 区間 <InlineMath math="\boldsymbol{r}([t_{i-1}, t_i])" /> の長さ <InlineMath math="\Delta s_i" /> は、Theorem 10.2-1 より <InlineMath math="\Delta s_i = \displaystyle\int_{t_{i-1}}^{t_i}\|\boldsymbol{r}'(t)\|\,dt" /> であり、積分の平均値の定理により、ある <InlineMath math="\xi_i \in [t_{i-1}, t_i]" /> が存在して <InlineMath math="\Delta s_i = \|\boldsymbol{r}'(\xi_i)\|\Delta t_i" /> となる。代表点を <InlineMath math="\boldsymbol{r}(\tau_i)" />（<InlineMath math="\tau_i \in [t_{i-1}, t_i]" />）と取ると、定義のリーマン和は</p>
-                <BlockMath math="\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\,\|\boldsymbol{r}'(\xi_i)\|\,\Delta t_i" />
-                <p className="mt-2">である。</p>
-                <p className="mt-2"><InlineMath math="\boldsymbol{r}" /> は正則であるから、<InlineMath math="m = \min\|\boldsymbol{r}'\| > 0" /> および <InlineMath math="M = \max\|\boldsymbol{r}'\|" /> が存在して <InlineMath math="m\Delta t_i \le \Delta s_i \le M\Delta t_i" /> であり、<InlineMath math="\max\Delta s_i \to 0" /> と <InlineMath math="|\Delta| \to 0" /> は同値である。</p>
-                <p className="mt-2"><InlineMath math="\|\boldsymbol{r}'\|" /> は閉区間 <InlineMath math="[a,b]" /> 上で一様連続であり、<InlineMath math="f \circ \boldsymbol{r}" /> は連続なので有界である。<InlineMath math="|f(\boldsymbol{r}(t))| \le K" /> とし、<InlineMath math="\omega(\delta) = \sup_{|t - t'| \le \delta}\big|\,\|\boldsymbol{r}'(t)\| - \|\boldsymbol{r}'(t')\|\,\big|" /> とおくと <InlineMath math="\omega(\delta) \to 0" />（<InlineMath math="\delta \to 0" />）であり、</p>
-                <BlockMath math="\left|\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\big(\|\boldsymbol{r}'(\xi_i)\| - \|\boldsymbol{r}'(\tau_i)\|\big)\Delta t_i\right| \le K\,\omega(|\Delta|)\,(b - a) \to 0" />
-                <p className="mt-2">である。一方、<InlineMath math="\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\|\boldsymbol{r}'(\tau_i)\|\Delta t_i" /> は連続関数 <InlineMath math="f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。したがって、線積分の定義の極限が存在し、その値はこの積分に等しい。</p>
+                <p><InlineMath math="\|\boldsymbol{r}'\|" /> は連続であるから、微分積分学の基本定理より <InlineMath math="s'(t) = \|\boldsymbol{r}'(t)\|" /> であり、これは連続で、正則性より <InlineMath math="s'(t) > 0" /> である。したがって <InlineMath math="s" /> は <InlineMath math="C^1" /> 級の狭義単調増加関数であり、<InlineMath math="[a,b]" /> から <InlineMath math="[0,L]" /> への全単射である。逆関数の微分法則により、逆関数 <InlineMath math="t(s)" /> は微分可能で <InlineMath math="t'(s) = \dfrac{1}{s'(t(s))} = \dfrac{1}{\|\boldsymbol{r}'(t(s))\|}" /> であり、これは連続であるから <InlineMath math="t(s)" /> は <InlineMath math="C^1" /> 級である。連鎖律より</p>
+                <BlockMath math="\frac{d\tilde{\boldsymbol{r}}}{ds} = \boldsymbol{r}'(t(s))\,t'(s) = \frac{\boldsymbol{r}'(t(s))}{\|\boldsymbol{r}'(t(s))\|}" />
+                <p className="mt-2">であり、この大きさは <InlineMath math="1" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                計算公式を具体的な曲線に適用します。
+                弧長によるパラメータ付けの意義を、次の観点からまとめておきます。
             </p>
 
-            <ContentBox type="example" title="Example 11.1-2 (螺旋に沿った線積分)">
-                <p>螺旋 <InlineMath math="\boldsymbol{r}(t) = (\cos t, \sin t, t)" />（<InlineMath math="0 \le t \le 2\pi" />）に沿って <InlineMath math="f = x^2 + y^2 + z^2" /> を積分する。<InlineMath math="f(\boldsymbol{r}(t)) = 1 + t^2" />、<InlineMath math="\|\boldsymbol{r}'(t)\| = \sqrt{2}" /> であるから</p>
-                <BlockMath math="\int_C f\,ds = \sqrt{2}\int_0^{2\pi}(1 + t^2)\,dt = \sqrt{2}\left(2\pi + \frac{8\pi^3}{3}\right)" />
-                <p className="mt-2">である。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 11.1-3 (線分に沿った線積分)">
-                <p>線分 <InlineMath math="\boldsymbol{r}(t) = (t, 2t)" />（<InlineMath math="0 \le t \le 1" />）に沿って <InlineMath math="f = xy" /> を積分する。<InlineMath math="f(\boldsymbol{r}(t)) = 2t^2" />、<InlineMath math="\|\boldsymbol{r}'(t)\| = \sqrt{5}" /> であるから、<InlineMath math="\displaystyle\int_C f\,ds = \sqrt{5}\int_0^1 2t^2\,dt = \dfrac{2\sqrt{5}}{3}" /> である。</p>
-            </ContentBox>
-
-            <p>
-                最後に、積分の値がパラメータの取り方に依存しないことを確認しておきます。
-            </p>
-
-            <ContentBox type="remark" title="パラメータの取り方への非依存性">
-                <p>
-                    同一の幾何学的な曲線 <InlineMath math="C" /> を表すパラメータ表示が複数あったとしても、積分の値は変化しません。なぜなら、置換積分法により <InlineMath math="\|\mathbf{r}'(t)\| dt" /> の部分がうまい具合にパラメータの変更分を吸収し、常に「幾何学的な弧長要素 <InlineMath math="ds" />」として不変に保たれるからです。
-                </p>
+            <ContentBox type="remark" title="弧長パラメータの最大の特徴">
+                <p>弧長パラメータ表示は、曲線上を常に速さ <InlineMath math="1" /> で動く等速運動の表示です。パラメータの取り方による「速さ」の違いが消えるので、曲線の形そのものがもつ性質（曲がり具合を表す曲率など）を、パラメータの取り方に依存せずに調べるための標準的な道具になります。次節以降で扱う弧長の計算や、曲率・フルネ＝セレ標構の定義は、この表示を用いると簡潔に表せます。</p>
             </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>スカラー場の線積分は、曲線上の各点での関数値と微小な弧長の積を足し合わせた極限として定義される（例：針金の質量の計算）。</li>
-                    <li>実際の計算は、曲線のパラメータ表示を用いて <InlineMath math="\int_a^b f(\mathbf{r}(t)) \|\mathbf{r}'(t)\| \, dt" /> という1変数の定積分に帰着させる。</li>
-                    <li>スカラー場の線積分の値は、曲線のパラメータの取り方や向きに依存しない。</li>
-                    <li>計算公式により、スカラー場の線積分は具体的な曲線上で1変数の定積分として計算できる。</li>
+                    <li>パラメータ曲線は、1次元のパラメータ <InlineMath math="t" /> から空間への連続写像として定義される。</li>
+                    <li>正則曲線とは、至る所で速度ベクトルが零にならない（<InlineMath math="\mathbf{r}'(t) \neq \mathbf{0}" />）滑らかな曲線である。</li>
+                    <li>弧長パラメータ <InlineMath math="s" /> を用いた表示は、常に速さ1で移動する自然なパラメータ表示であり、曲線の幾何学的な性質を調べるのに適している。</li>
+                    <li>正則曲線は弧長パラメータで表示でき、そのとき速度ベクトルの大きさは常に <InlineMath math="1" /> になる。</li>
                 </ul>
             </ContentBox>
 

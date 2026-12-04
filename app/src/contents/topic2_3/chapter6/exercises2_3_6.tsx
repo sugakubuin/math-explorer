@@ -28,7 +28,7 @@ export default function Exercises2_3_Chapter6() {
                     <p>ラグランジュ型の剰余項をもつテイラーの定理を述べよ。また、<InlineMath math="f(x) = e^x" /> に <InlineMath math="a = 0" /> で適用した式を書け。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> で <InlineMath math="n" /> 回連続微分可能、<InlineMath math="(a, b)" /> で <InlineMath math="n + 1" /> 回微分可能ならば、ある <InlineMath math="c \in (a, b)" /> について</p>
-                        <BlockMath math="f(b) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(b - a)^k + \frac{f^{(n+1)}(c)}{(n + 1)!}(b - a)^{n+1}" />
+                        <BlockMath math="\begin{aligned} f(b) &= \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(b - a)^k \\ &\quad + \frac{f^{(n+1)}(c)}{(n + 1)!}(b - a)^{n+1} \end{aligned}" />
                         <p className="mt-2">が成り立つ（Theorem 6.3-1）。</p>
                         <p className="mt-2"><InlineMath math="e^x" /> のすべての階数の導関数は <InlineMath math="e^x" /> で、<InlineMath math="0" /> での値は <InlineMath math="1" /> である。<InlineMath math="x > 0" /> について、ある <InlineMath math="c \in (0, x)" /> により</p>
                         <BlockMath math="e^x = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + \frac{e^c}{(n + 1)!}x^{n+1}" />
@@ -93,7 +93,7 @@ export default function Exercises2_3_Chapter6() {
                     <p><InlineMath math="f" /> が <InlineMath math="\mathbb{R}" /> 上で微分可能で、すべての <InlineMath math="x" /> について <InlineMath math="f'(x) = f(x)" />、かつ <InlineMath math="f(0) = 1" /> をみたすとする。<InlineMath math="f(x) = e^x" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g(x) = f(x)e^{-x}" /> とおく。積の微分（Proposition 6.1-1）より</p>
-                        <BlockMath math="g'(x) = f'(x)e^{-x} - f(x)e^{-x} = (f'(x) - f(x))e^{-x} = 0" />
+                        <BlockMath math="\begin{aligned} g'(x) &= f'(x)e^{-x} - f(x)e^{-x} \\ &= (f'(x) - f(x))e^{-x} = 0 \end{aligned}" />
                         <p className="mt-2">である。Corollary 6.2-1 より <InlineMath math="g" /> は定数であり、<InlineMath math="g(x) = g(0) = f(0) = 1" /> である。よって <InlineMath math="f(x) = e^x" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

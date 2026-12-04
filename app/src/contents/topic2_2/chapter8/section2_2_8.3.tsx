@@ -79,12 +79,12 @@ export default function Section2_2_8_3() {
                 <p>
                     の両辺を <InlineMath math="x" /> で偏微分する。<InlineMath math="z_x" /> もまた <InlineMath math="x, y" /> の関数であることに注意して積の微分法を用いる。
                 </p>
-                <BlockMath math="2 + 2(z_x \cdot z_x + z \cdot z_{xx}) - 3y z_x - 3y(1 \cdot z_x + x \cdot z_{xx}) = 0" />
+                <BlockMath math="\begin{aligned} &2 + 2(z_x \cdot z_x + z \cdot z_{xx}) - 3y z_x - 3y(1 \cdot z_x + x \cdot z_{xx}) \\ &\quad = 0 \end{aligned}" />
                 <BlockMath math="2 + 2z_x^2 + 2z z_{xx} - 6y z_x - 3xy z_{xx} = 0" />
                 <p className="mt-2">
                     ここで、点 <InlineMath math="(1,1)" /> における値を求めるため、<InlineMath math="x=1, y=1, z=1, z_x=-1" /> を直接代入する。
                 </p>
-                <BlockMath math="2 + 2(-1)^2 + 2(1) z_{xx} - 6(1)(-1) - 3(1)(1) z_{xx} = 0" />
+                <BlockMath math="\begin{aligned} &2 + 2(-1)^2 + 2(1) z_{xx} - 6(1)(-1) - 3(1)(1) z_{xx} \\ &\quad = 0 \end{aligned}" />
                 <BlockMath math="2 + 2 + 2 z_{xx} + 6 - 3 z_{xx} = 0" />
                 <BlockMath math="10 - z_{xx} = 0 \implies z_{xx} = 10" />
                 <p className="mt-2">
@@ -94,7 +94,7 @@ export default function Section2_2_8_3() {
 
             <ContentBox type="example" title="Example 8.3-2 (球面の2階偏微分)">
                 <p><InlineMath math="F(x,y,z) = x^2 + y^2 + z^2 - 1 = 0" /> から定まる <InlineMath math="z = \sqrt{1 - x^2 - y^2}" />（<InlineMath math="z > 0" />）の <InlineMath math="z_{xx}" /> を、陰関数の公式から求める。<InlineMath math="F_x = 2x" />、<InlineMath math="F_z = 2z" /> より <InlineMath math="z_x = -\dfrac{x}{z}" /> である。これをさらに <InlineMath math="x" /> で偏微分して <InlineMath math="z_x = -x/z" /> を用いると</p>
-                <BlockMath math="z_{xx} = -\frac{z - x z_x}{z^2} = -\frac{z + x^2/z}{z^2} = -\frac{z^2 + x^2}{z^3} = -\frac{1 - y^2}{z^3}" />
+                <BlockMath math="\begin{aligned} z_{xx} &= -\frac{z - x z_x}{z^2} = -\frac{z + x^2/z}{z^2} \\ &= -\frac{z^2 + x^2}{z^3} = -\frac{1 - y^2}{z^3} \end{aligned}" />
                 <p className="mt-2">である。一方、<InlineMath math="z = \sqrt{1 - x^2 - y^2}" /> を直接微分すると、<InlineMath math="z_x = -\dfrac{x}{\sqrt{1 - x^2 - y^2}} = -\dfrac{x}{z}" />、<InlineMath math="z_{xx} = -\dfrac{1}{z} - \dfrac{x^2}{z^3} = -\dfrac{z^2 + x^2}{z^3}" /> となり、同じ結果が得られる。</p>
             </ContentBox>
 

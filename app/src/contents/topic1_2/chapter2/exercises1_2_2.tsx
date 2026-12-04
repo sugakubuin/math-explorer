@@ -44,7 +44,7 @@ export default function Exercises1_2_Chapter2() {
                 <ExerciseProblem chapterId="2" number={4}>
                     <p>次の関数の導関数を求めよ。</p>
                     <p className="mt-2">(1) <InlineMath math="y = x^3e^x" /></p>
-                    <p className="mt-2">(2) <InlineMath math="y = rac{\log x}{x}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="y = \frac{\log x}{x}" /></p>
                     <p className="mt-2">(3) <InlineMath math="y = \cos(x^2 + 1)" /></p>
                     <ExerciseSolution>
                         <p>(1) 積の微分法則（Theorem 2.2-1）より</p>
@@ -95,7 +95,7 @@ export default function Exercises1_2_Chapter2() {
                     <p>関数 <InlineMath math="y = x^3 - 3x^2 + 1" /> の増減と凹凸を調べ、極値と変曲点を求めよ。</p>
                     <ExerciseSolution>
                         <p>導関数は</p>
-                        <BlockMath math="y' = 3x^2 - 6x = 3x(x - 2), \qquad y'' = 6x - 6 = 6(x - 1)" />
+                        <BlockMath math="\begin{aligned} y' &= 3x^2 - 6x = 3x(x - 2), \\ y'' &= 6x - 6 = 6(x - 1) \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">増減：<InlineMath math="x < 0" /> と <InlineMath math="x > 2" /> で <InlineMath math="y' > 0" />、<InlineMath math="0 < x < 2" /> で <InlineMath math="y' < 0" /> なので、Proposition 2.6-1 より <InlineMath math="y" /> は <InlineMath math="x \leq 0" /> で増加、<InlineMath math="0 \leq x \leq 2" /> で減少、<InlineMath math="x \geq 2" /> で増加する。よって <InlineMath math="x = 0" /> で極大値 <InlineMath math="1" />、<InlineMath math="x = 2" /> で極小値 <InlineMath math="8 - 12 + 1 = -3" /> をとる（Definition 2.6-1）。</p>
                         <p className="mt-2">凹凸：<InlineMath math="x < 1" /> で <InlineMath math="y'' < 0" /> なので上に凸、<InlineMath math="x > 1" /> で <InlineMath math="y'' > 0" /> なので下に凸である。<InlineMath math="x = 1" /> の前後で <InlineMath math="y''" /> の符号が変わるので、点 <InlineMath math="(1, -1)" /> は変曲点である（Proposition 2.6-2）。</p>
@@ -114,7 +114,7 @@ export default function Exercises1_2_Chapter2() {
                         <BlockMath math="(\sin x)^{(k+1)} = \cos\left(x + \frac{k\pi}{2}\right) = \sin\left(x + \frac{k\pi}{2} + \frac{\pi}{2}\right)" />
                         <p className="mt-2">であり、<InlineMath math="k + 1" /> でも成り立つ。</p>
                         <p className="mt-2"><InlineMath math="u = \sin x" />、<InlineMath math="v = x" /> としてライプニッツの公式（Theorem 2.4-1）を使う。<InlineMath math="v' = 1" />、<InlineMath math="v^{(k)} = 0" />（<InlineMath math="k \geq 2" />）なので、和の <InlineMath math="k = 0, 1" /> の項だけが残り</p>
-                        <BlockMath math="(x\sin x)^{(n)} = \binom{n}{0}u^{(n)}v + \binom{n}{1}u^{(n-1)}v' = x\sin\left(x + \frac{n\pi}{2}\right) + n\sin\left(x + \frac{(n - 1)\pi}{2}\right)" />
+                        <BlockMath math="\begin{aligned} (x\sin x)^{(n)} &= \binom{n}{0}u^{(n)}v + \binom{n}{1}u^{(n-1)}v' \\ &= x\sin\left(x + \frac{n\pi}{2}\right) + n\sin\left(x + \frac{(n - 1)\pi}{2}\right) \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

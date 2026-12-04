@@ -106,7 +106,7 @@ export default function BernoulliAndRiccatiEquations() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="y = y_1 + 1/v" /> より <InlineMath math="y' = y_1' - v'/v^2" /> である。一方、右辺は</p>
-                <BlockMath math="P + Q\left(y_1 + \frac{1}{v}\right) + R\left(y_1 + \frac{1}{v}\right)^2 = \bigl(P + Qy_1 + Ry_1^2\bigr) + \frac{Q + 2Ry_1}{v} + \frac{R}{v^2}" />
+                <BlockMath math="\begin{aligned} P + Q\left(y_1 + \frac{1}{v}\right) + R\left(y_1 + \frac{1}{v}\right)^2 &= \bigl(P + Qy_1 + Ry_1^2\bigr) \\ &\quad + \frac{Q + 2Ry_1}{v} + \frac{R}{v^2} \end{aligned}" />
                 <p className="mt-2">と展開できる。<InlineMath math="y_1" /> は解なので <InlineMath math="y_1' = P + Qy_1 + Ry_1^2" /> であり、これを両辺から打ち消すと、<InlineMath math="y" /> が解であることは</p>
                 <BlockMath math="-\frac{v'}{v^2} = \frac{Q + 2Ry_1}{v} + \frac{R}{v^2}" />
                 <p className="mt-2">と同値である。両辺に <InlineMath math="-v^2" />（0 でない）を掛ければ <InlineMath math="v' = -(Q + 2Ry_1)v - R" /> を得る。</p>

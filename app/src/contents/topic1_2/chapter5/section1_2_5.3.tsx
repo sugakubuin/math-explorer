@@ -105,7 +105,7 @@ export default function TotalDifferential() {
                 <p className="mt-2">
                     また、点 <InlineMath math="(x,y)" /> が <InlineMath math="(a,b)" /> に十分近いとき、関数 <InlineMath math="f(x,y)" /> はこの接平面（多項式の1次式）で<strong>線形近似 (Linear approximation)</strong> される。
                 </p>
-                <BlockMath math="f(x,y) \approx f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b)" />
+                <BlockMath math="\begin{aligned} f(x,y) &\approx f(a,b) + f_x(a,b)(x-a) \\ &\quad + f_y(a,b)(y-b) \end{aligned}" />
                 <p className="mt-2 text-sm text-slate-500">
                     ※ 1変数関数の <InlineMath math="f(x) \approx f(a) + f'(a)(x-a)" /> と全く同じ形をしています。<InlineMath math="z - f = \dots" /> の形は全微分の式 <InlineMath math="dz = f_x dx + f_y dy" /> にそのまま対応します。
                 </p>
@@ -126,7 +126,7 @@ export default function TotalDifferential() {
                     <InlineMath math="\displaystyle f_y(x,y) = \frac{y}{\sqrt{x^2+y^2}} \implies f_y(3,4) = \frac{4}{5}" />
                 </p>
                 <p>線形近似の式に代入する：</p>
-                <BlockMath math="\begin{aligned} f(3.02, 3.97) &\approx f(3,4) + f_x(3,4)(3.02-3) + f_y(3,4)(3.97-4) \\ &= 5 + \frac{3}{5}(0.02) + \frac{4}{5}(-0.03) \\ &= 5 + 0.6(0.02) + 0.8(-0.03) \\ &= 5 + 0.012 - 0.024 = 4.988 \end{aligned}" />
+                <BlockMath math="\begin{aligned} f(3.02, 3.97) &\approx f(3,4) + f_x(3,4)(3.02-3) \\ &\qquad + f_y(3,4)(3.97-4) \\ &= 5 + \frac{3}{5}(0.02) + \frac{4}{5}(-0.03) \\ &= 5 + 0.6(0.02) + 0.8(-0.03) \\ &= 5 + 0.012 - 0.024 = 4.988 \end{aligned}" />
                 <p>
                     電卓で極めて正確に計算した値（<InlineMath math="\approx 4.98801" />）に非常に近いことがわかる。
                 </p>

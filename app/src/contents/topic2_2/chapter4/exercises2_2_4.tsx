@@ -11,7 +11,7 @@ export default function Exercises2_2_Chapter4() {
                     <p>2 変数関数の極限 <InlineMath math="\lim_{(x, y) \to (a, b)} f(x, y) = L" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義を述べよ。また、<InlineMath math="\lim_{(x, y) \to (0, 0)} (x^2 + y^2) = 0" /> を定義に従って示せ。</p>
                     <ExerciseSolution>
                         <p>次の条件が成り立つことである（Definition 4.1-1）。</p>
-                        <BlockMath math="\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall (x, y)\ \Bigl(0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta \Rightarrow |f(x, y) - L| < \varepsilon\Bigr)" />
+                        <BlockMath math="\begin{aligned} &\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall (x, y) \\ &\quad \Bigl(0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta \\ &\qquad \Rightarrow |f(x, y) - L| < \varepsilon\Bigr) \end{aligned}" />
                         <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \sqrt{\varepsilon}" /> とおく。<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば <InlineMath math="|x^2 + y^2 - 0| < \delta^2 = \varepsilon" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -30,7 +30,7 @@ export default function Exercises2_2_Chapter4() {
                     <p>全微分可能性の定義を述べ、全微分可能性、偏微分可能性、連続性、<InlineMath math="C^1" /> 級の間の関係を述べよ。</p>
                     <ExerciseSolution>
                         <p>定数 <InlineMath math="A, B" /> があって</p>
-                        <BlockMath math="f(a + h, b + k) = f(a, b) + Ah + Bk + \varepsilon(h, k), \qquad \lim_{(h, k) \to (0, 0)} \frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} = 0" />
+                        <BlockMath math="\begin{aligned} f(a + h, b + k) &= f(a, b) + Ah + Bk + \varepsilon(h, k), \\ \lim_{(h, k) \to (0, 0)} \frac{\varepsilon(h, k)}{\sqrt{h^2 + k^2}} &= 0 \end{aligned}" />
                         <p className="mt-2">となるとき、<InlineMath math="f" /> は <InlineMath math="(a, b)" /> で全微分可能であるという（Definition 4.3-1）。</p>
                         <p className="mt-2">全微分可能ならば連続かつ偏微分可能で、<InlineMath math="A = f_x(a, b)" />、<InlineMath math="B = f_y(a, b)" /> である（Proposition 4.3-1）。<InlineMath math="C^1" /> 級（偏導関数が存在して連続）ならば全微分可能である（Theorem 4.4-1）。逆向きはいずれも成り立たず、偏微分可能でも連続とは限らない（Example 4.2-3、§4.3 備考）。</p>
                     </ExerciseSolution>
@@ -63,7 +63,7 @@ export default function Exercises2_2_Chapter4() {
                     <p><InlineMath math="f(x, y) = x^2 + 3xy" /> の点 <InlineMath math="(1, 1)" /> における、単位ベクトル <InlineMath math="\boldsymbol{u} = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)" /> 方向の方向微分を、定義に従って計算せよ。また、勾配との内積と一致することを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="s = \frac{t}{\sqrt{2}}" /> とおくと、<InlineMath math="f(1 + s, 1 + s) = (1 + s)^2 + 3(1 + s)^2 = 4(1 + s)^2" /> である。よって</p>
-                        <BlockMath math="\frac{f(1 + s, 1 + s) - f(1, 1)}{t} = \frac{4(2s + s^2)}{t} = \frac{4}{\sqrt{2}}(2 + s) \to \frac{8}{\sqrt{2}} = 4\sqrt{2}" />
+                        <BlockMath math="\begin{aligned} \frac{f(1 + s, 1 + s) - f(1, 1)}{t} &= \frac{4(2s + s^2)}{t} \\ &= \frac{4}{\sqrt{2}}(2 + s) \to \frac{8}{\sqrt{2}} = 4\sqrt{2} \end{aligned}" />
                         <p className="mt-2">である（Definition 4.2-2）。</p>
                         <p className="mt-2"><InlineMath math="\nabla f = (2x + 3y, 3x)" /> より <InlineMath math="\nabla f(1, 1) = (5, 3)" /> であり、<InlineMath math="\nabla f \cdot \boldsymbol{u} = \frac{5 + 3}{\sqrt{2}} = 4\sqrt{2}" /> となって一致する（Proposition 4.3-1、Example 4.3-3）。</p>
                     </ExerciseSolution>
@@ -86,7 +86,7 @@ export default function Exercises2_2_Chapter4() {
                     <ExerciseSolution>
                         <p><InlineMath math="r = \sqrt{(x - 1)^2 + (y - 2)^2}" /> とおくと、<InlineMath math="|x - 1| \leq r" />、<InlineMath math="|y - 2| \leq r" /> である。</p>
                         <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="\delta = \min\left\{1, \frac{\varepsilon}{4}\right\}" /> とおく。<InlineMath math="0 < r < \delta" /> ならば <InlineMath math="|x - 1| < 1" /> より <InlineMath math="0 < x < 2" /> なので <InlineMath math="|x + 1| < 3" /> である。よって</p>
-                        <BlockMath math="|x^2 + y - 3| = |(x - 1)(x + 1) + (y - 2)| \leq 3|x - 1| + |y - 2| \leq 4r < 4\delta \leq \varepsilon" />
+                        <BlockMath math="\begin{aligned} |x^2 + y - 3| &= |(x - 1)(x + 1) + (y - 2)| \\ &\leq 3|x - 1| + |y - 2| \leq 4r < 4\delta \leq \varepsilon \end{aligned}" />
                         <p className="mt-2">である（Definition 4.1-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -98,7 +98,7 @@ export default function Exercises2_2_Chapter4() {
                         <p>連続性：<InlineMath math="|x^3| \leq |x|(x^2 + y^2)" />、<InlineMath math="|y^3| \leq |y|(x^2 + y^2)" /> なので <InlineMath math="|f(x, y)| \leq |x| + |y| \leq 2\sqrt{x^2 + y^2}" /> であり、<InlineMath math="\delta = \frac{\varepsilon}{2}" /> とすれば定義（Definition 4.1-2）をみたす。</p>
                         <p className="mt-2">偏導関数：<InlineMath math="f(h, 0) = h" />、<InlineMath math="f(0, h) = -h" /> なので、<InlineMath math="f_x(0, 0) = 1" />、<InlineMath math="f_y(0, 0) = -1" /> である（Definition 4.2-1）。</p>
                         <p className="mt-2">全微分可能でないこと：全微分可能なら <InlineMath math="A = 1" />、<InlineMath math="B = -1" /> でなければならない（Proposition 4.3-1）。このとき</p>
-                        <BlockMath math="\varepsilon(h, k) = f(h, k) - h + k = \frac{h^3 - k^3 - (h - k)(h^2 + k^2)}{h^2 + k^2} = \frac{hk(h - k)}{h^2 + k^2}" />
+                        <BlockMath math="\begin{aligned} \varepsilon(h, k) &= f(h, k) - h + k \\ &= \frac{h^3 - k^3 - (h - k)(h^2 + k^2)}{h^2 + k^2} \\ &= \frac{hk(h - k)}{h^2 + k^2} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="k = -h" />（<InlineMath math="h > 0" />）とすると <InlineMath math="\varepsilon(h, -h) = \frac{-2h^3}{2h^2} = -h" />、<InlineMath math="\sqrt{h^2 + k^2} = \sqrt{2}h" /> なので、比は <InlineMath math="-\frac{1}{\sqrt{2}}" /> であり <InlineMath math="0" /> に収束しない。Definition 4.3-1 をみたさないので、全微分可能でない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

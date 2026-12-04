@@ -60,7 +60,7 @@ export default function Exercises2_8_Chapter4() {
                     <p><InlineMath math="S_3" /> において交換子 <InlineMath math="[(1\,2), (1\,3)]" /> を計算し、交換子群 <InlineMath math="[S_3, S_3]" /> を求めよ。ただし <InlineMath math="[a, b] = aba^{-1}b^{-1}" />、積 <InlineMath math="\sigma\tau" /> は <InlineMath math="\tau" /> を先に施す置換とする。</p>
                     <ExerciseSolution>
                         <p>互換は自分自身が逆元なので</p>
-                        <BlockMath math="[(1\,2), (1\,3)] = (1\,2)(1\,3)(1\,2)(1\,3) = \bigl((1\,2)(1\,3)\bigr)^2 = (1\,3\,2)^2 = (1\,2\,3)" />
+                        <BlockMath math="\begin{aligned} [(1\,2), (1\,3)] &= (1\,2)(1\,3)(1\,2)(1\,3) \\ &= \bigl((1\,2)(1\,3)\bigr)^2 = (1\,3\,2)^2 \\ &= (1\,2\,3) \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" />）。よって <InlineMath math="[S_3, S_3]" /> は <InlineMath math="(1\,2\,3)" /> を含み、<InlineMath math="N = \langle (1\,2\,3) \rangle = \{e, (1\,2\,3), (1\,3\,2)\} \subset [S_3, S_3]" /> である（Definition 4.4-1）。</p>
                         <p className="mt-2">一方、<InlineMath math="N" /> は指数 <InlineMath math="2" /> なので正規部分群であり（Proposition 3.4-2）、<InlineMath math="S_3/N" /> は位数 <InlineMath math="2" /> の群なので巡回群、とくにアーベル群である。Proposition 4.4-2 より <InlineMath math="[S_3, S_3] \subset N" /> である。以上より <InlineMath math="[S_3, S_3] = \langle (1\,2\,3) \rangle" /> である。</p>
                     </ExerciseSolution>
@@ -104,7 +104,7 @@ export default function Exercises2_8_Chapter4() {
                     <p><InlineMath math="G" /> を可解群、<InlineMath math="N \trianglelefteq G" /> とする。商群 <InlineMath math="G/N" /> も可解群であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\bar{G} = G/N" /> とおく。商群の演算より、<InlineMath math="a, b \in G" /> について</p>
-                        <BlockMath math="[aN, bN] = (aN)(bN)(aN)^{-1}(bN)^{-1} = aba^{-1}b^{-1}N = [a, b]N" />
+                        <BlockMath math="\begin{aligned} [aN, bN] &= (aN)(bN)(aN)^{-1}(bN)^{-1} \\ &= aba^{-1}b^{-1}N = [a, b]N \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="k" /> についての帰納法で、<InlineMath math="\bar{G}^{(k)} = \{gN \mid g \in G^{(k)}\}" /> を示す（Definition 4.4-2）。<InlineMath math="k = 0" /> では両辺とも <InlineMath math="\bar{G}" /> である。<InlineMath math="k" /> で成り立つとする。<InlineMath math="\bar{G}^{(k+1)}" /> は <InlineMath math="\bar{G}^{(k)}" /> の元どうしの交換子で生成され、上の式と帰納法の仮定より、生成元は <InlineMath math="[a, b]N" />（<InlineMath math="a, b \in G^{(k)}" />）の形の元全体である。Proposition 2.4-3 より、<InlineMath math="\bar{G}^{(k+1)}" /> の元は生成元とその逆元の有限個の積である。商群では <InlineMath math="(g_1N)(g_2N) = g_1g_2N" />、<InlineMath math="(gN)^{-1} = g^{-1}N" /> なので、そのような積は <InlineMath math="gN" />（<InlineMath math="g" /> は <InlineMath math="G^{(k)}" /> の交換子とその逆元の有限個の積）の形の元全体であり、再び Proposition 2.4-3 より、<InlineMath math="g" /> はちょうど <InlineMath math="G^{(k+1)}" /> の元全体を動く。よって <InlineMath math="\bar{G}^{(k+1)} = \{gN \mid g \in G^{(k+1)}\}" /> である。</p>
                         <p className="mt-2"><InlineMath math="G" /> は可解なので <InlineMath math="G^{(r)} = \{e\}" /> となる <InlineMath math="r" /> がある。このとき <InlineMath math="\bar{G}^{(r)} = \{eN\} = \{N\}" /> は単位元だけからなり、<InlineMath math="\bar{G}" /> は可解群である。</p>

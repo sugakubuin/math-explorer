@@ -61,7 +61,7 @@ export default function Exercises2_2_Chapter8() {
                     <p>楕円面 <InlineMath math="\frac{x^2}{4} + y^2 + \frac{z^2}{9} = 3" /> 上の点 <InlineMath math="(2, 1, 3)" /> における接平面の方程式と、法線の方程式を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="1 + 1 + 1 = 3" /> より、点は曲面上にある。<InlineMath math="F = \frac{x^2}{4} + y^2 + \frac{z^2}{9} - 3" /> とすると <InlineMath math="\nabla F = \left(\frac{x}{2}, 2y, \frac{2z}{9}\right)" /> で、点では <InlineMath math="\left(1, 2, \frac{2}{3}\right)" /> である。Proposition 8.4-2 より、接平面は</p>
-                        <BlockMath math="(x - 2) + 2(y - 1) + \frac{2}{3}(z - 3) = 0, \qquad \text{i.e.} \quad 3x + 6y + 2z = 18" />
+                        <BlockMath math="\begin{aligned} (x - 2) + 2(y - 1) + \frac{2}{3}(z - 3) &= 0, \\ \text{i.e.} \quad 3x + 6y + 2z &= 18 \end{aligned}" />
                         <p className="mt-2">である。法線は <InlineMath math="(x, y, z) = (2, 1, 3) + t(3, 6, 2)" />（<InlineMath math="t \in \mathbb{R}" />）である（Example 8.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -71,7 +71,7 @@ export default function Exercises2_2_Chapter8() {
                     <ExerciseSolution>
                         <p>点 <InlineMath math="(1, 1, -2)" /> は <InlineMath math="1 + 1 + 4 = 6" />、<InlineMath math="1 + 1 - 2 = 0" /> より両方の曲面上にある。交線の接線は両方の曲面の接平面に含まれるので、2 つの法線ベクトルの両方と直交する（Proposition 8.4-2、Example 8.4-4）。</p>
                         <p className="mt-2">法線ベクトルは <InlineMath math="\nabla(x^2 + y^2 + z^2) = (2, 2, -4)" /> と <InlineMath math="(1, 1, 1)" /> である。外積をとると</p>
-                        <BlockMath math="(2, 2, -4) \times (1, 1, 1) = (2 \cdot 1 - (-4) \cdot 1,\ (-4) \cdot 1 - 2 \cdot 1,\ 2 \cdot 1 - 2 \cdot 1) = (6, -6, 0)" />
+                        <BlockMath math="\begin{aligned} &(2, 2, -4) \times (1, 1, 1) \\ &\quad = (2 \cdot 1 - (-4) \cdot 1,\ (-4) \cdot 1 - 2 \cdot 1,\ 2 \cdot 1 - 2 \cdot 1) \\ &\quad = (6, -6, 0) \end{aligned}" />
                         <p className="mt-2">なので、方向ベクトルは <InlineMath math="(1, -1, 0)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

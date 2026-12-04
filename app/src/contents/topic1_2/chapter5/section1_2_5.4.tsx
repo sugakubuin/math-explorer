@@ -130,7 +130,7 @@ export default function ChainRuleMultivariable() {
                     方程式 <InlineMath math="F(x, y) = 0" /> の両辺を <InlineMath math="x" /> で微分（全微分）します。
                     <InlineMath math="y" /> も <InlineMath math="x" /> の関数であることに注意して連鎖律を適用すると：
                 </p>
-                <BlockMath math="\frac{d}{dx} F(x, y(x)) = \frac{\partial F}{\partial x} \frac{dx}{dx} + \frac{\partial F}{\partial y} \frac{dy}{dx} = F_x \cdot 1 + F_y \cdot \frac{dy}{dx} = 0" />
+                <BlockMath math="\begin{aligned} \frac{d}{dx} F(x, y(x)) &= \frac{\partial F}{\partial x} \frac{dx}{dx} + \frac{\partial F}{\partial y} \frac{dy}{dx} \\ &= F_x \cdot 1 + F_y \cdot \frac{dy}{dx} = 0 \end{aligned}" />
                 <p>
                     右辺の微分は <InlineMath math="0" /> のままです。<br />
                     この式を <InlineMath math="\displaystyle \frac{dy}{dx}" /> について解く（<InlineMath math="F_x" /> を移項して <InlineMath math="F_y" /> で割る）と、

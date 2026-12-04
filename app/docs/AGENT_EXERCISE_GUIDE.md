@@ -179,11 +179,16 @@ A problem statement MUST be answerable from mathematical knowledge alone. The le
 
 ## 4. Styling & Math
 
-- **Bolding (Strict)**: Never use markdown bolding `**text**`. You MUST use `<b>text</b>` or `<strong>text</strong>` tags exclusively inside JSX.
+- **Bolding (Strict)**: Never use markdown bolding `**text**`. You MUST use `<b>text</b>` or `<strong>text</strong>` tags exclusively inside JSX. No other bold marker, such as `@@text@@` left by a conversion script, may remain in the final file. Bold text that contains a formula is also written with `<b>`, with the `<InlineMath>` inside it. After writing the file, search it for `@@` and `**` and confirm that there is no match.
 - **Labels (No Bolding)**: Do NOT use `<b>` or `<strong>` tags for theorem, definition, or example labels (e.g., use "Theorem 1.1-1" or "Definition 2.1-2", NOT "<b>Theorem 1.1-1</b>"). These should be in regular font to maintain consistency with the section files.
 - **Remark Numbering (Prohibited)**: Never assign numeric labels to Remarks (e.g., do NOT use "Remark 1.1-1"). In exercise files, always refer to them as "§x.x 備考" or "§x.x 備考 (Title)" to match the section files.
 - **Math rendering (Strict)**: Use `<InlineMath>` and `<BlockMath>` exclusively. Never use raw `$...$` or `$$...$$`. Even a single symbol must be wrapped in `<InlineMath>`.
-- **Layout & Aligned formulas**: For multi-step calculations or long proofs, use the `\begin{aligned}...\end{aligned}` environment to align equal signs or logical steps. This improves readability significantly on both desktop and mobile.
+- **Layout & Aligned formulas**: For multi-step calculations or long proofs, use the `\begin{aligned}...\end{aligned}` environment to align equal signs or logical steps. This improves readability significantly on both desktop and mobile. Follow the same concrete rules as `AGENT_CONTENT_GUIDE.md` §2.2 (Mobile-Friendly Formulas):
+  - Break a `<BlockMath>` formula longer than about 40 rendered characters. Keep each row of an `aligned` block within about 40 characters.
+  - Break chains before relation symbols and align on them: `A &= B \\ &= C`.
+  - Put comma-separated parallel formulas (`X = \ldots, \qquad Y = \ldots`) on separate rows when the line is longer than about 35 characters: `X &= \ldots, \\ Y &= \ldots`.
+  - Put a long left-hand side alone on the first row, then `&\quad = \ldots`. Continue a long sum with `&\quad + \ldots`.
+  - Move a long trailing qualifier such as `(k = 0, 1, 2)` to its own row as `&\qquad (k = 0, 1, 2)`.
 - **Problem text tone**: Use the imperative form (常体) for problem statements — "〜を求めよ", "〜を証明せよ", "〜を示せ".
 - **Solution text tone**: Use the standard "da/dearu" tone (常体) — "〜である", "〜が成り立つ", "〜を得る".
 - **Natural Japanese wording**: Prefer the expression most commonly and naturally used in Japanese. Do not use a rare synonym as the running term. Write 長方形, not 矩形, because 矩形 is almost never used.
@@ -270,8 +275,8 @@ After creating exercise content, the agent MUST verify the following.
 - [ ] **Proof end marks**: All proof-type solutions end with `\square` right-aligned.
 - [ ] **Theorem/definition references**: Solutions cite specific definitions or theorems by label (e.g., "Definition 1.1-3 より").
 - [ ] **Remark references**: Solutions refer to remarks using the section number (`§1.1 備考 より`) and do NOT use numeric labels like `Remark 1.1-1`.
-- [ ] **Mobile-friendly math**: Long formulas use `aligned` or are split into multiple blocks.
-- [ ] **Bolding & Math Syntax**: No `**` bolding (use `<b>`); no `$` math (use `<InlineMath>`).
+- [ ] **Mobile-friendly math**: Long formulas use `aligned` or are split into multiple blocks. No `<BlockMath>` line or `aligned` row is longer than about 40 rendered characters. Comma-separated parallel formulas longer than about 35 characters are on separate rows (§4).
+- [ ] **Bolding & Math Syntax**: No `**` bolding (use `<b>`); no `$` math (use `<InlineMath>`). A search for `@@` and `**` finds nothing.
 - [ ] **Tone consistency**: Problem statements use 常体 imperative ("求めよ", "示せ"); solutions use 常体.
 - [ ] **Natural Japanese wording**: The running term is the one most commonly used in Japanese (write 長方形, not 矩形).
 - [ ] **Self-contained statements**: Problem text states the mathematical claim itself. It does not say 「Theorem … によると」. A trailing 「（Theorem …）」 is allowed. 確認問題 prefer definitions and basic properties (§3.5).

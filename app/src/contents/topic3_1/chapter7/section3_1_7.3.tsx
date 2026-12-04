@@ -2,55 +2,72 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function StokesPhysicalApplications() {
+export default function PhysicalApplicationsOfStokes() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                ストークスの定理は、電磁気学を系統的に記述するための最も重要な数学的枠組みです。
-                磁場の発生（アンペールの法則）や起電力の発生（ファラデーの法則）など、物理現象の「積分形式」と「微分形式」を直接結びつける役割を担っています。
+                §6.3 では、発散定理を使って保存則を微分方程式に書き換えました。本節では、ストークスの定理を使って、電流と磁場の関係（アンペールの法則）と、磁場の変化が電場を生む現象（ファラデーの電磁誘導の法則）を、積分形と微分形の間で書き換えます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">アンペールの法則（磁場の発生）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">アンペールの法則</h2>
 
             <p>
-                電流が流れると、その周囲に磁場が生じます。この関係を記述するのがアンペールの法則です。
+                §6.3 の局所化の補題に対応して、面積分についての局所化の補題を示します。点 <InlineMath math="\mathbf{p}" /> を中心とし、単位ベクトル <InlineMath math="\mathbf{m}" /> に垂直な半径 <InlineMath math="\varepsilon" /> の平らな円板を <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> と書き、<InlineMath math="\mathbf{m}" /> で向きづけます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.3-1 (アンペールの法則)">
-                <p>
-                    電流密度を <InlineMath math="\mathbf{J}" />、磁場（磁束密度）を <InlineMath math="\mathbf{B}" /> とすると、閉曲線 <InlineMath math="C" /> を貫く正味の電流 <InlineMath math="I" /> と、その周りの磁場の循環について次の積分形が成り立つ：
-                    <BlockMath math="\oint_C \mathbf{B} \cdot d\mathbf{r} = \mu_0 I = \mu_0 \iint_S \mathbf{J} \cdot d\mathbf{S}" />
-                    微分形では、次の通り記述される：
-                    <BlockMath math="\text{rot}\, \mathbf{B} = \mu_0 \mathbf{J}" />
-                </p>
-                <p className="mt-2 text-slate-600 dark:text-slate-400 text-sm">
-                    ※ 定常電流の場合。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-1 (面積分の局所化の補題)">
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{G}" /> を <InlineMath math="U" /> 上の連続なベクトル場とする。<InlineMath math="U" /> に含まれるすべての円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> について <InlineMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathbf{G} \cdot d\mathbf{S} = 0" /> ならば、<InlineMath math="U" /> 上で <InlineMath math="\mathbf{G} = \mathbf{0}" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    積分形のアンペールの法則の左辺にストークスの定理を適用すると：
-                    <BlockMath math="\oint_C \mathbf{B} \cdot d\mathbf{r} = \iint_S (\text{rot}\, \mathbf{B}) \cdot d\mathbf{S}" />
-                    これと積分形の右辺を比較すると：
-                    <BlockMath math="\iint_S (\text{rot}\, \mathbf{B}) \cdot d\mathbf{S} = \iint_S \mu_0 \mathbf{J} \cdot d\mathbf{S}" />
-                    これが任意の曲面 <InlineMath math="S" /> に対して成り立つためには、被積分関数が等しくなければならない（ <InlineMath math="\text{rot}\, \mathbf{B} = \mu_0 \mathbf{J}" /> ）。
-                </p>
+                <p>ある点 <InlineMath math="\mathbf{p}" /> で <InlineMath math="\mathbf{G}(\mathbf{p}) \neq \mathbf{0}" /> であったとし、<InlineMath math="\mathbf{m} = \mathbf{G}(\mathbf{p})/|\mathbf{G}(\mathbf{p})|" /> とおく。関数 <InlineMath math="\mathbf{G} \cdot \mathbf{m}" /> は連続で、<InlineMath math="\mathbf{p}" /> での値は <InlineMath math="|\mathbf{G}(\mathbf{p})| > 0" /> である。よって十分小さい <InlineMath math="\varepsilon" /> について、<InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m}) \subset U" /> かつその上で <InlineMath math="\mathbf{G} \cdot \mathbf{m} > |\mathbf{G}(\mathbf{p})|/2" /> である。すると</p>
+                <BlockMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathbf{G} \cdot \mathbf{m}\,dS \ge \frac{|\mathbf{G}(\mathbf{p})|}{2} \cdot \pi\varepsilon^2 > 0" />
+                <p className="mt-2">となり、仮定に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.3-1 (直線電流がつくる磁場)">
-                <p>
-                    無限に長い直線電流 <InlineMath math="I" /> がつくる磁場は、電流からの距離を <InlineMath math="r" /> とすると、
-                    <InlineMath math="B = \frac{\mu_0 I}{2\pi r}" />
-                    で与えられます。この磁場の円周に沿った循環を計算すると、
-                    <BlockMath math="\oint_C \mathbf{B} \cdot d\mathbf{r} = \int_0^{2\pi} \frac{\mu_0 I}{2\pi r} \cdot r\, d\theta = \mu_0 I" />
-                    となり、積分形のアンペールの法則が満たされていることが分かります。
-                </p>
+            <p>
+                電流密度 <InlineMath math="\mathbf{J}" /> の定常電流がつくる磁場 <InlineMath math="\mathbf{B}" /> について、次が成り立ちます。<InlineMath math="\mu_0" /> は真空の透磁率です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 7.3-1 (アンペールの法則)">
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{B}" /> を <InlineMath math="U" /> 上の <InlineMath math="C^1" /> 級ベクトル場、<InlineMath math="\mathbf{J}" /> を <InlineMath math="U" /> 上の連続なベクトル場とする。次の2条件は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="U" /> 上で <InlineMath math="\mathrm{rot}\,\mathbf{B} = \mu_0\mathbf{J}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="U" /> に含まれ Theorem 7.1-1 の仮定をみたすすべての向きつき曲面 <InlineMath math="S" /> について</p>
+                <BlockMath math="\oint_{\partial S} \mathbf{B} \cdot d\mathbf{r} = \mu_0\iint_S \mathbf{J} \cdot d\mathbf{S}" />
+                <p className="mt-2">が成り立つ。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) ならば (2)：ストークスの定理より <InlineMath math="\oint_{\partial S} \mathbf{B} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{B} \cdot d\mathbf{S} = \mu_0\iint_S \mathbf{J} \cdot d\mathbf{S}" /> である。</p>
+                <p className="mt-2">(2) ならば (1)：<InlineMath math="\mathbf{a}, \mathbf{b}" /> を <InlineMath math="(\mathbf{a}, \mathbf{b}, \mathbf{m})" /> が右手系の正規直交基底になるようにとると、円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> は単位円板上のパラメータ表示 <InlineMath math="\mathbf{r}(u, v) = \mathbf{p} + \varepsilon(u\mathbf{a} + v\mathbf{b})" /> をもち、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \varepsilon^2\mathbf{m}" /> である。これは Theorem 7.1-1 の仮定をみたすので、ストークスの定理と (2) より <InlineMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} (\mathrm{rot}\,\mathbf{B} - \mu_0\mathbf{J}) \cdot d\mathbf{S} = 0" /> である。Lemma 7.3-1 より (1) が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                (2) の右辺は、曲面 <InlineMath math="S" /> を貫く電流の <InlineMath math="\mu_0" /> 倍です。対称性のある問題では、(2) から磁場を求められます。以下、<InlineMath math="z" /> 軸を導線とし、円柱座標 <InlineMath math="(r, \theta, z)" /> を用います。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-1 (直線電流の磁場)">
+                <p><InlineMath math="z" /> 軸に沿って電流 <InlineMath math="I" /> が流れるとき、導線の外の磁場は <InlineMath math="\mathbf{B} = (\mu_0 I/(2\pi r))\,\hat{\mathbf{e}}_\theta" /> である。<InlineMath math="xy" /> 平面上の半径 <InlineMath math="R" /> の円を反時計回りにたどると、<InlineMath math="\mathbf{B} \cdot \mathbf{T} = \mu_0 I/(2\pi R)" /> で一定なので、循環は <InlineMath math="(\mu_0 I/(2\pi R)) \cdot 2\pi R = \mu_0 I" /> であり、(2) と整合する。一方、Proposition 2.2-4 より</p>
+                <BlockMath math="\mathrm{rot}\,\mathbf{B} = \frac{1}{r}\frac{\partial}{\partial r}\left(r \cdot \frac{\mu_0 I}{2\pi r}\right)\hat{\mathbf{e}}_z = \mathbf{0} \quad (r > 0)" />
+                <p className="mt-2">であり、電流のない導線の外では (1) と整合する。これは Example 3.4-6 の場の定数倍であり、回転が <InlineMath math="\mathbf{0}" /> でも循環が <InlineMath math="0" /> にならない例になっている。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.3-2 (太い導線の内部の磁場)">
+                <p>半径 <InlineMath math="a" /> の円柱形の導線に、電流 <InlineMath math="I" /> が断面全体に一様に流れているとする。電流密度は <InlineMath math="\mathbf{J} = (I/(\pi a^2))\,\mathbf{e}_3" /> である。磁場が <InlineMath math="\mathbf{B} = B(r)\hat{\mathbf{e}}_\theta" /> の形だと仮定し、半径 <InlineMath math="r < a" /> の円板に (2) を適用すると、貫く電流は <InlineMath math="I r^2/a^2" /> なので <InlineMath math="B(r) \cdot 2\pi r = \mu_0 I r^2/a^2" />、すなわち <InlineMath math="B(r) = \mu_0 I r/(2\pi a^2)" /> である。微分形で確かめると、Proposition 2.2-4 より</p>
+                <BlockMath math="\mathrm{rot}\,\mathbf{B} = \frac{1}{r}\frac{\partial}{\partial r}\left(\frac{\mu_0 I r^2}{2\pi a^2}\right)\hat{\mathbf{e}}_z = \frac{\mu_0 I}{\pi a^2}\hat{\mathbf{e}}_z = \mu_0\mathbf{J}" />
+                <p className="mt-2">となり、(1) がみたされている。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -58,43 +75,50 @@ export default function StokesPhysicalApplications() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ファラデーの電磁誘導の法則</h2>
 
             <p>
-                磁場が時間的に変化すると、電場（起電力）が発生します。これが発電機などの基本原理です。
+                時間変化する磁場は、回転をもつ電場を生みます。この法則の微分形から積分形を導きます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.3-2 (ファラデーの電磁誘導の法則)">
-                <p>
-                    閉曲線 <InlineMath math="C" /> で囲まれた曲面 <InlineMath math="S" /> を通る磁束の変化が起電力を生む：
-                    <BlockMath math="\oint_C \mathbf{E} \cdot d\mathbf{r} = - \iint_S \frac{\partial \mathbf{B}}{\partial t} \cdot d\mathbf{S}" />
-                    微分形では、次の通り記述される：
-                    <BlockMath math="\text{rot}\, \mathbf{E} = - \frac{\partial \mathbf{B}}{\partial t}" />
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.3-2 (ファラデーの法則)">
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="I" /> を開区間とし、<InlineMath math="\mathbf{E}" />、<InlineMath math="\mathbf{B}" /> を <InlineMath math="U \times I" /> 上の <InlineMath math="C^1" /> 級ベクトル値関数で</p>
+                <BlockMath math="\mathrm{rot}\,\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}" />
+                <p className="mt-2">をみたすものとする。<InlineMath math="U" /> に含まれ Theorem 7.1-1 の仮定をみたす向きつき曲面 <InlineMath math="S" /> を固定し、起電力を <InlineMath math="\mathcal{E}(t) = \oint_{\partial S} \mathbf{E} \cdot d\mathbf{r}" />、磁束を <InlineMath math="\Phi(t) = \iint_S \mathbf{B} \cdot d\mathbf{S}" /> とすると</p>
+                <BlockMath math="\mathcal{E}(t) = -\frac{d\Phi}{dt}(t)" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    左辺にストークスの定理を適用すると、誘導電場の循環について：
-                    <BlockMath math="\oint_C \mathbf{E} \cdot d\mathbf{r} = \iint_S (\text{rot}\, \mathbf{E}) \cdot d\mathbf{S}" />
-                    これを積分形に代入すると：
-                    <BlockMath math="\iint_S (\text{rot}\, \mathbf{E}) \cdot d\mathbf{S} = \iint_S \left( -\frac{\partial \mathbf{B}}{\partial t} \right) \cdot d\mathbf{S}" />
-                    任意の閉曲線とその囲む面 <InlineMath math="S" /> に対してこれが成り立つことから、微分形の法則が得られる。
-                </p>
+                <p>各時刻でストークスの定理を適用すると <InlineMath math="\mathcal{E}(t) = \iint_S \mathrm{rot}\,\mathbf{E} \cdot d\mathbf{S} = -\iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。<InlineMath math="\Phi(t) = \iint_D \mathbf{B}(\mathbf{r}(u, v), t) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> の被積分関数の <InlineMath math="t" /> による偏導関数は <InlineMath math="D \times I" /> 上で連続なので、積分記号下の微分（2-3 実解析）により <InlineMath math="d\Phi/dt = \iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。よって <InlineMath math="\mathcal{E} = -d\Phi/dt" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="マクスウェル方程式の完成へ">
-                <p>
-                    ガウスの法則（発散）、アンペールの法則（回転）、ファラデーの法則（回転）、そして「磁場には湧き出しがない」という法則（発散）の 4 つを合わせることで、古典電磁気学の集大成である<strong>マクスウェル方程式</strong>が完成します。
-                    ベクトル解析という言語なしには、これらの法則をこれほどまでに簡潔かつ本質的に記述することは不可能です。
-                </p>
+            <p>
+                振動する磁場の中の回路で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-3 (振動する磁場の中の回路)">
+                <p>一様な磁場 <InlineMath math="\mathbf{B} = B_0\sin\omega t\,\mathbf{e}_3" /> の中に、<InlineMath math="xy" /> 平面上の半径 <InlineMath math="a" /> の円形回路を置き、内部の円板を上向きに向きづける。磁束は <InlineMath math="\Phi(t) = \pi a^2 B_0\sin\omega t" /> なので、起電力は</p>
+                <BlockMath math="\mathcal{E}(t) = -\pi a^2 B_0\omega\cos\omega t" />
+                <p className="mt-2">である。実際、<InlineMath math="\mathbf{E} = -(B_0\omega\cos\omega t/2)(-y, x, 0)" /> とすると <InlineMath math="\mathrm{rot}\,\mathbf{E} = -B_0\omega\cos\omega t\,\mathbf{e}_3 = -\partial\mathbf{B}/\partial t" /> であり、Example 3.3-4 より円に沿った循環は <InlineMath math="-(B_0\omega\cos\omega t/2) \cdot 2\pi a^2" /> となって一致する。</p>
+
+            </ContentBox>
+
+            <p>
+                本章と前章の法則をまとめると、電磁気学の基礎方程式が得られます。
+            </p>
+
+            <ContentBox type="remark" title="マクスウェル方程式">
+                <p>電場 <InlineMath math="\mathbf{E}" /> と磁場 <InlineMath math="\mathbf{B}" /> は、次の4つのマクスウェル方程式に従います。ガウスの法則 <InlineMath math="\mathrm{div}\,\mathbf{E} = \rho_e/\varepsilon_0" />（§6.3）、磁場のガウスの法則 <InlineMath math="\mathrm{div}\,\mathbf{B} = 0" />、ファラデーの法則 <InlineMath math="\mathrm{rot}\,\mathbf{E} = -\partial\mathbf{B}/\partial t" />、アンペール＝マクスウェルの法則 <InlineMath math="\mathrm{rot}\,\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial\mathbf{E}/\partial t" /> です。最後の式の第2項は時間変化する電場の寄与で、定常な場合にはアンペールの法則に戻ります。発散定理とストークスの定理によって、これらはすべて積分形に書き換えられます。</p>
+
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>アンペールの法則</strong>：磁場の「渦（回転）」が、その場にある「電流」によって生じることを示す。</li>
-                    <li><strong>ファラデーの法則</strong>：磁場の時間的な「変化（微分）」が、電場の「渦（起電力）」を誘導することを示す。</li>
-                    <li><strong>核心</strong>：ストークスの定理は、マクスウェル方程式の「積分形（実験的法則）」と「微分形（物理法則の根源）」とを数学的に等価なものにする。</li>
+                    <li>連続なベクトル場のすべての小円板を通る流束が <InlineMath math="0" /> ならば、そのベクトル場は <InlineMath math="\mathbf{0}" /> である（局所化の補題）。</li>
+                    <li>アンペールの法則は、積分形（循環 = 貫く電流の <InlineMath math="\mu_0" /> 倍）と微分形 <InlineMath math="\mathrm{rot}\,\mathbf{B} = \mu_0\mathbf{J}" /> が同値である。</li>
+                    <li>ファラデーの法則 <InlineMath math="\mathrm{rot}\,\mathbf{E} = -\partial\mathbf{B}/\partial t" /> から、固定した回路の起電力は磁束の時間変化の <InlineMath math="-1" /> 倍であることが従う。</li>
                 </ul>
             </ContentBox>
         </section>

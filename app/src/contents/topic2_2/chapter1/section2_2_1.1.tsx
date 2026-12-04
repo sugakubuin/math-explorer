@@ -137,7 +137,7 @@ export default function EpsilonDeltaLimitDefinition() {
 
             <ContentBox type="definition" title="Definition 1.1-2 (右側極限・左側極限)">
                 <p>関数 <InlineMath math="f" /> が <InlineMath math="a" /> の右側（<InlineMath math="a < x < a + r" />）で定義されているとき、<InlineMath math="x" /> が <InlineMath math="a" /> に右から近づくときの <b>右側極限（right-hand limit）</b> <InlineMath math="\lim_{x \to a+} f(x) = L" /> を次で定める：</p>
-                <BlockMath math="\forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \; a < x < a + \delta \implies |f(x) - L| < \varepsilon" />
+                <BlockMath math="\begin{aligned} &\forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \\ &\quad a < x < a + \delta \implies |f(x) - L| < \varepsilon \end{aligned}" />
                 <p className="mt-2">同様に、<InlineMath math="a - r < x < a" /> で定義されているとき、<b>左側極限（left-hand limit）</b> <InlineMath math="\lim_{x \to a-} f(x) = L" /> を、<InlineMath math="a - \delta < x < a" /> ならば <InlineMath math="|f(x) - L| < \varepsilon" /> となることとして定める。両者をあわせて<b>片側極限（one-sided limit）</b>という。</p>
             </ContentBox>
 
@@ -206,7 +206,7 @@ export default function EpsilonDeltaLimitDefinition() {
 
             <ContentBox type="remark" title={<span>歴史メモ：<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法の誕生</span>}>
                 <p className="leading-relaxed">
-                    <InlineMath math="arepsilon" />-<InlineMath math="\delta" /> 論法は、19世紀に<strong>カール・ワイエルシュトラス</strong>（Karl Weierstrass）によって確立されました。
+                    <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法は、19世紀に<strong>カール・ワイエルシュトラス</strong>（Karl Weierstrass）によって確立されました。
                     それ以前にもオイラーやコーシーらが極限の概念を用いていましたが、その定義は直感的なものでした。
                     ワイエルシュトラスの定式化により、「無限小」という曖昧な概念が排除され、解析学の基礎が厳密に構築されました。
                     この厳密化は、19世紀の数学における最も重要な達成の一つとされています。

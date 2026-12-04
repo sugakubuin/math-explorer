@@ -101,7 +101,7 @@ export default function NormAndTriangleInequality() {
             <p>
                 「三角形の2辺の長さの和は、残りの1辺の長さよりも必ず長くなる」という有名な幾何学の定理があります。最短距離は直線である、という直感の表れです。<br />
                 関数空間のような抽象的な内積空間においても、この性質が等しく成り立ちます。<br />
-                （※証明の途中で、次節で証明する「コーシー・シュワルツの不等式」を使用します。その証明はこの定理に依存しません。）
+                （※証明の途中で、次節で証明する「コーシー＝シュワルツの不等式」を使用します。その証明はこの定理に依存しません。）
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 （三角不等式 / Triangle Inequality）">
@@ -115,7 +115,7 @@ export default function NormAndTriangleInequality() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                両辺を2乗して展開し、次節で証明するコーシー・シュワルツの不等式を用いて示します。
+                両辺を2乗して展開し、次節で証明するコーシー＝シュワルツの不等式を用いて示します。
             </p>
 
 
@@ -135,7 +135,7 @@ export default function NormAndTriangleInequality() {
                     （※ 複素空間の場合は、<InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle + \langle \boldsymbol{y}, \boldsymbol{x} \rangle = \langle \boldsymbol{x}, \boldsymbol{y} \rangle + \overline{\langle \boldsymbol{x}, \boldsymbol{y} \rangle} = 2 \mathrm{Re}(\langle \boldsymbol{x}, \boldsymbol{y} \rangle)" /> となる。）
                 </p>
                 <p>
-                    実数において、任意の数 <InlineMath math="a" /> はその絶対値以下である（<InlineMath math="a \leq |a|" />）。さらに、次節で証明する Theorem 8.3-1「コーシー・シュワルツの不等式（<InlineMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" />）」を適用すると、
+                    実数において、任意の数 <InlineMath math="a" /> はその絶対値以下である（<InlineMath math="a \leq |a|" />）。さらに、次節で証明する Theorem 8.3-1「コーシー＝シュワルツの不等式（<InlineMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" />）」を適用すると、
                 </p>
                 <BlockMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle \leq |\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" />
                 <p>

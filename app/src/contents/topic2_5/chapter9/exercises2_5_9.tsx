@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
@@ -26,10 +26,10 @@ export default function Exercises2_5_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>距離空間の間の等長写像、および距離空間の全有界性の定義を述べよ。</p>
+                    <p>距離空間の間の等長写像の定義を述べよ。また、距離空間において可分であることと同値になる、可算性に関する条件を2つ述べよ。</p>
                     <ExerciseSolution>
                         <p>Definition 9.3-1 より、写像 <InlineMath math="f: X \to Y" /> が等長写像であるとは、任意の <InlineMath math="x, x' \in X" /> に対して <InlineMath math="d_Y(f(x), f(x')) = d_X(x, x')" /> が成り立つことをいう。</p>
-                        <p className="mt-2">Definition 9.5-1 より、距離空間 <InlineMath math="X" /> が全有界であるとは、任意の <InlineMath math="\varepsilon > 0" /> に対して、半径 <InlineMath math="\varepsilon" /> の有限個の開球で <InlineMath math="X" /> を覆えることをいう。</p>
+                        <p className="mt-2">Theorem 9.4-1 より、距離空間 <InlineMath math="X" /> について、可分であることは、第2可算公理を満たすこと、およびリンデレーフ空間である（任意の開被覆が可算部分被覆をもつ）ことと同値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -65,11 +65,12 @@ export default function Exercises2_5_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={7}>
-                    <p>(1) 閉区間 <InlineMath math="[0, 1]" /> は全有界であることを示せ。</p>
-                    <p>(2) 実数直線 <InlineMath math="\mathbb{R}" /> は全有界でないことを示せ。</p>
+                    <p>次を示せ。</p>
+                    <p>(1) 非可算集合 <InlineMath math="X" /> に離散距離（<InlineMath math="x \neq y" /> のとき <InlineMath math="d(x, y) = 1" />、<InlineMath math="d(x, x) = 0" />）を入れた距離空間は、可分でなく、第2可算公理も満たさない。</p>
+                    <p>(2) <InlineMath math="\mathbb{R}" /> の部分空間 <InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> において、<InlineMath math="D = \{ q + \sqrt{2} \mid q \in \mathbb{Q} \}" /> は可算な稠密部分集合である。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="N > 1/\varepsilon" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="x \in [0, 1]" /> に対し、<InlineMath math="|x - k/N| \leq 1/(2N)" /> となる <InlineMath math="k \in \{0, 1, \dots, N\}" /> がある。<InlineMath math="1/(2N) < \varepsilon" /> であるから、<InlineMath math="[0, 1] \subset \bigcup_{k=0}^{N} B(k/N; \varepsilon)" /> となり、有限個の開球で覆える。よって全有界である（Definition 9.5-1）。</p>
-                        <p className="mt-4">(2) 有限個の開球 <InlineMath math="B(c_1; 1/2), \dots, B(c_m; 1/2)" /> が <InlineMath math="\mathbb{R}" /> を覆うと仮定する。<InlineMath math="x = \max_i c_i + 1" /> とおくと、すべての <InlineMath math="i" /> について <InlineMath math="|x - c_i| \geq 1 > 1/2" /> であるから、<InlineMath math="x" /> はどの球にも含まれない。これは矛盾である。よって <InlineMath math="\mathbb{R}" /> は半径 <InlineMath math="1/2" /> の有限個の開球で覆えず、全有界でない（Definition 9.5-1）。</p>
+                        <p>(1) <InlineMath math="B(x; 1/2) = \{x\}" /> であるから、各1点集合は開集合である。<InlineMath math="D" /> を稠密部分集合とすると、<InlineMath math="D" /> は空でない開集合 <InlineMath math="\{x\}" /> と交わるので（Proposition 2.3-1）、すべての <InlineMath math="x \in X" /> について <InlineMath math="x \in D" /> である。よって <InlineMath math="D = X" /> は非可算であり、<InlineMath math="X" /> は可分でない（Definition 2.3-2）。第2可算公理を満たすと仮定すると、Theorem 2.6-1 より可分となり矛盾するので、第2可算公理も満たさない。</p>
+                        <p className="mt-4">(2) <InlineMath math="D" /> は <InlineMath math="\mathbb{Q}" /> と全単射で対応するから可算である。<InlineMath math="q + \sqrt{2}" /> が有理数 <InlineMath math="r" /> ならば <InlineMath math="\sqrt{2} = r - q" /> が有理数となり矛盾するので、<InlineMath math="D \subset \mathbb{R} \setminus \mathbb{Q}" /> である。無理数 <InlineMath math="x" /> と <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密であるから、<InlineMath math="|q - (x - \sqrt{2})| < \varepsilon" /> をみたす有理数 <InlineMath math="q" /> がある。このとき <InlineMath math="|(q + \sqrt{2}) - x| < \varepsilon" /> であり、<InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> の開球 <InlineMath math="B(x; \varepsilon)" /> は <InlineMath math="D" /> と交わる。よって <InlineMath math="D" /> は稠密である（Example 9.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -97,11 +98,13 @@ export default function Exercises2_5_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p>孤立点（<InlineMath math="\{x\}" /> が開集合となる点 <InlineMath math="x" />）をもたない空でない完備距離空間は、非可算集合であることを証明せよ。（Theorem 9.4-1）</p>
+                    <p>可分な距離空間 <InlineMath math="(X, d)" /> は第2可算公理を満たすことを証明せよ。さらに、可分な距離空間の任意の部分空間は可分であることを示せ。（Theorem 9.4-1、Corollary 9.4-1）</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="X" /> を孤立点をもたない空でない完備距離空間とし、<InlineMath math="X" /> が可算であると仮定して矛盾を導く。<InlineMath math="X" /> は空でなく、孤立点をもたないので有限集合ではない（有限の距離空間は離散位相をもち、すべての点が孤立点となるため）。したがって <InlineMath math="X = \{x_1, x_2, \dots\}" /> と番号づけられる。</p>
-                        <p className="mt-2">距離空間はハウスドルフ空間であるから（Proposition 9.2-2）、1点集合 <InlineMath math="\{x_n\}" /> は閉集合である（Proposition 6.1-1）。したがって <InlineMath math="\overline{\{x_n\}} = \{x_n\}" /> である。<InlineMath math="x_n" /> は孤立点でないので <InlineMath math="\{x_n\}" /> は開集合でなく、その内部は <InlineMath math="\mathrm{Int}(\{x_n\}) = \emptyset" /> である。よって <InlineMath math="\{x_n\}" /> は疎集合である（Definition 9.4-1 (1)）。</p>
-                        <p className="mt-2">このとき <InlineMath math="X = \bigcup_{n} \{x_n\}" /> は可算個の疎集合の和集合であるから、<InlineMath math="X" /> は第一類集合である。これは、空でない完備距離空間が第二類集合であるというベールのカテゴリー定理（Theorem 9.4-1）に矛盾する。したがって <InlineMath math="X" /> は非可算である。</p>
+                        <p><InlineMath math="D" /> を <InlineMath math="X" /> の可算な稠密部分集合とし、<InlineMath math="\mathcal{B} = \{ B(a; 1/n) \mid a \in D,\ n \geq 1 \}" /> とおく。<InlineMath math="\mathcal{B}" /> は可算集合 <InlineMath math="D \times \mathbb{N}" /> で添字づけられるので可算である。</p>
+                        <p className="mt-2"><InlineMath math="\mathcal{B}" /> が開基であることを示す。<InlineMath math="U" /> を開集合、<InlineMath math="x \in U" /> とすると、<InlineMath math="B(x; \varepsilon) \subset U" /> をみたす <InlineMath math="\varepsilon > 0" /> がある（Definition 9.1-2）。<InlineMath math="2/n < \varepsilon" /> となる <InlineMath math="n" /> をとる。<InlineMath math="D" /> は稠密であるから、開集合 <InlineMath math="B(x; 1/n)" /> は <InlineMath math="D" /> の点 <InlineMath math="a" /> を含む（Proposition 2.3-1）。このとき <InlineMath math="d(a, x) < 1/n" /> より <InlineMath math="x \in B(a; 1/n)" /> であり、<InlineMath math="y \in B(a; 1/n)" /> ならば</p>
+                        <BlockMath math="d(x, y) \le d(x, a) + d(a, y) < \frac{2}{n} < \varepsilon" />
+                        <p>であるから <InlineMath math="B(a; 1/n) \subset B(x; \varepsilon) \subset U" /> である。よって <InlineMath math="U" /> の各点 <InlineMath math="x" /> について <InlineMath math="x \in B \subset U" /> をみたす <InlineMath math="B \in \mathcal{B}" /> があり、<InlineMath math="\mathcal{B}" /> は可算開基である。</p>
+                        <p className="mt-2">部分空間 <InlineMath math="A \subset X" /> について、<InlineMath math="\{ B \cap A \mid B \in \mathcal{B} \}" /> は <InlineMath math="A" /> の相対位相の可算開基であるから、<InlineMath math="A" /> は第2可算公理を満たす（Proposition 5.1-5 (3)）。第2可算空間は可分であるから（Theorem 2.6-1）、<InlineMath math="A" /> は可分である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

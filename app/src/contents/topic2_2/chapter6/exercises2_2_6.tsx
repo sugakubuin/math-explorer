@@ -109,7 +109,7 @@ export default function Exercises2_2_Chapter6() {
                     <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}^2" /> 上の <InlineMath math="C^2" /> 級関数とし、すべての点でヘッセ行列が正定値であるとする。このとき <InlineMath math="f" /> の臨界点は高々 1 個であることを示せ。</p>
                     <ExerciseSolution>
                         <p>異なる 2 つの臨界点 <InlineMath math="\boldsymbol{a}" />、<InlineMath math="\boldsymbol{b}" /> があると仮定し、<InlineMath math="\boldsymbol{h} = \boldsymbol{b} - \boldsymbol{a} \neq \boldsymbol{0}" /> とおく。</p>
-                        <BlockMath math="\varphi(t) = \nabla f(\boldsymbol{a} + t\boldsymbol{h}) \cdot \boldsymbol{h} = f_x(\boldsymbol{a} + t\boldsymbol{h})h_1 + f_y(\boldsymbol{a} + t\boldsymbol{h})h_2" />
+                        <BlockMath math="\begin{aligned} \varphi(t) &= \nabla f(\boldsymbol{a} + t\boldsymbol{h}) \cdot \boldsymbol{h} \\ &= f_x(\boldsymbol{a} + t\boldsymbol{h})h_1 + f_y(\boldsymbol{a} + t\boldsymbol{h})h_2 \end{aligned}" />
                         <p className="mt-2">とすると、<InlineMath math="\varphi(0) = \varphi(1) = 0" /> である。<InlineMath math="f_x" />、<InlineMath math="f_y" /> は <InlineMath math="C^1" /> 級なので、連鎖律（Theorem 5.1-1）より</p>
                         <BlockMath math="\varphi'(t) = \boldsymbol{h}^TH(\boldsymbol{a} + t\boldsymbol{h})\boldsymbol{h}" />
                         <p className="mt-2">である。ヘッセ行列は正定値なので <InlineMath math="\varphi'(t) > 0" /> であり、<InlineMath math="\varphi" /> は狭義単調増加である（Corollary 2.2-1）。これは <InlineMath math="\varphi(0) = \varphi(1)" /> に矛盾する。よって臨界点は高々 1 個である。</p>

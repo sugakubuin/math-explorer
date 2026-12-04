@@ -2,25 +2,14 @@ import React, { useMemo, useRef, useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, ScrollText } from 'lucide-react';
-import { roadmapData, getStageByTopicId } from '../data/roadmapData';
+import { roadmapData } from '../data/roadmapData';
 import allContentBoxData from 'virtual:content-box-data';
 import { PROPOSITION_TYPES } from '../types/contentBoxTypes';
 import { getSectionLoader } from '../utils/sectionLoader';
 import AdSense from '../components/ads/AdSense';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
-
-const getStageTheme = (stageId: string | undefined) => {
-    switch (stageId) {
-        case 'stage-1': return { idBox: 'bg-blue-50 border-blue-200 text-blue-700' };
-        case 'stage-2': return { idBox: 'bg-emerald-50 border-emerald-200 text-emerald-700' };
-        case 'stage-3': return { idBox: 'bg-amber-50 border-amber-200 text-amber-700' };
-        case 'stage-4': return { idBox: 'bg-violet-50 border-violet-200 text-violet-700' };
-        case 'stage-5': return { idBox: 'bg-rose-50 border-rose-200 text-rose-700' };
-        case 'stage-applied': return { idBox: 'bg-indigo-50 border-indigo-200 text-indigo-700' };
-        default: return { idBox: 'bg-slate-50 border-slate-200 text-slate-700' };
-    }
-};
+import TopicIdCard from '../components/topic/TopicIdCard';
 
 function SectionBoxExtractor({ topicId, chapterId, sectionId, filterBorderClasses }: {
     topicId: string;
@@ -136,8 +125,6 @@ export default function PropositionListPage() {
         .flatMap(stage => stage.topics)
         .find(t => t.id === topicId);
 
-    const stage = topic ? getStageByTopicId(topic.id) : undefined;
-    const theme = getStageTheme(stage?.id);
 
     const propositions = useMemo(() => {
         return allContentBoxData.filter(
@@ -215,9 +202,7 @@ export default function PropositionListPage() {
                         {/* Header */}
                         <div className="mb-8">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className={`h-8 px-3 rounded-md flex items-center justify-center font-bold text-sm shadow-sm border ${theme.idBox}`}>
-                                    <span>{topic.id}</span>
-                                </div>
+                                <TopicIdCard id={topic.id} size="sm" />
                                 <div className="font-bold text-slate-600 dark:text-slate-400">
                                     <MathText text={topic.title} />
                                 </div>

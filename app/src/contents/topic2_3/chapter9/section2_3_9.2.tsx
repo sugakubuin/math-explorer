@@ -130,7 +130,7 @@ export default function RiemannIntegrability() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    Chapter 5 で学んだ「ハイネ・カントールの定理（Theorem 5.2-1）」を用いる。閉区間上の連続関数は<strong>一様連続</strong>である。<br />
+                    Chapter 5 で学んだ「ハイネ＝カントールの定理（Theorem 5.2-1）」を用いる。閉区間上の連続関数は<strong>一様連続</strong>である。<br />
                     すなわち、任意の <InlineMath math="\varepsilon > 0" /> に対し、ある <InlineMath math="\delta > 0" /> が存在して、区間内の任意の <InlineMath math="x, y" /> について
                 </p>
                 <BlockMath math="|x - y| < \delta \implies |f(x) - f(y)| < \frac{\varepsilon}{b - a}" />
@@ -170,7 +170,7 @@ export default function RiemannIntegrability() {
 
             <ContentBox type="proof" title="Proof">
                 <p>単調増加の場合を示す（単調減少の場合は <InlineMath math="-f" /> に適用すればよい）。<InlineMath math="[a, b]" /> の <InlineMath math="n" /> 等分割 <InlineMath math="\Delta_n" /> では、<InlineMath math="M_i = f(x_i)" />、<InlineMath math="m_i = f(x_{i-1})" />、<InlineMath math="\Delta x_i = (b - a)/n" /> であるから、</p>
-                <BlockMath math="U(f, \Delta_n) - L(f, \Delta_n) = \frac{b - a}{n}\sum_{i=1}^{n}\{f(x_i) - f(x_{i-1})\} = \frac{(f(b) - f(a))(b - a)}{n}" />
+                <BlockMath math="\begin{aligned} U(f, \Delta_n) - L(f, \Delta_n) &= \frac{b - a}{n}\sum_{i=1}^{n}\{f(x_i) - f(x_{i-1})\} \\ &= \frac{(f(b) - f(a))(b - a)}{n} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="n" /> を大きくすれば <InlineMath math="\varepsilon" /> 未満にできるので、Theorem 9.2-1 により <InlineMath math="f" /> は可積分である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

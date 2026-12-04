@@ -19,8 +19,8 @@ export default function LinearEquationsAndSolutionSpace() {
 
             <ContentBox type="definition" title={<span>Definition 3.1-1 (<InlineMath math="n" /> 階線形常微分方程式)</span>}>
                 <p><InlineMath math="I" /> を区間とし、<InlineMath math="p_0(x), \ldots, p_{n-1}(x)" />、<InlineMath math="q(x)" /> を <InlineMath math="I" /> 上の連続関数とする。方程式</p>
-                <BlockMath math="y^{(n)} + p_{n-1}(x)y^{(n-1)} + \cdots + p_1(x)y' + p_0(x)y = q(x)" />
-                <p className="mt-2">を@@<InlineMath math="n" /> 階線形常微分方程式（linear ODE of order <InlineMath math="n" />）@@という。<InlineMath math="I" /> 上の <InlineMath math="n" /> 回微分可能な関数 <InlineMath math="y" /> に対し、左辺を <InlineMath math="L[y]" /> と書き、<InlineMath math="L" /> を<b>線形微分作用素（linear differential operator）</b>という。<InlineMath math="q" /> が恒等的に 0 のとき方程式 <InlineMath math="L[y] = 0" /> を<b>斉次</b>、そうでないとき<b>非斉次</b>という。</p>
+                <BlockMath math="\begin{aligned} &y^{(n)} + p_{n-1}(x)y^{(n-1)} + \cdots + p_1(x)y' + p_0(x)y \\ &\quad = q(x) \end{aligned}" />
+                <p className="mt-2">を<b><InlineMath math="n" /> 階線形常微分方程式（linear ODE of order <InlineMath math="n" />）</b>という。<InlineMath math="I" /> 上の <InlineMath math="n" /> 回微分可能な関数 <InlineMath math="y" /> に対し、左辺を <InlineMath math="L[y]" /> と書き、<InlineMath math="L" /> を<b>線形微分作用素（linear differential operator）</b>という。<InlineMath math="q" /> が恒等的に 0 のとき方程式 <InlineMath math="L[y] = 0" /> を<b>斉次</b>、そうでないとき<b>非斉次</b>という。</p>
 
             </ContentBox>
 

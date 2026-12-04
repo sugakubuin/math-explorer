@@ -65,7 +65,7 @@ export default function WronskianAndFundamentalSystems() {
 
             <ContentBox type="example" title="Example 3.2-2 (逆が成り立たない例)">
                 <p><InlineMath math="\phi_1(x) = x^3" />、<InlineMath math="\phi_2(x) = |x|^3" /> を <InlineMath math="\mathbb{R}" /> 上で考える。<InlineMath math="\phi_2" /> は <InlineMath math="C^2" /> 級で <InlineMath math="\phi_2'(x) = 3x|x|" /> であるから</p>
-                <BlockMath math="W(x) = x^3 \cdot 3x|x| - |x|^3 \cdot 3x^2 = 3x^2|x|\,(x^2 - |x|^2) = 0" />
+                <BlockMath math="\begin{aligned} W(x) &= x^3 \cdot 3x|x| - |x|^3 \cdot 3x^2 \\ &= 3x^2|x|\,(x^2 - |x|^2) = 0 \end{aligned}" />
                 <p className="mt-2">がすべての <InlineMath math="x" /> で成り立つ。一方、<InlineMath math="c_1x^3 + c_2|x|^3 = 0" /> に <InlineMath math="x = 1" /> と <InlineMath math="x = -1" /> を代入すると <InlineMath math="c_1 + c_2 = 0" />、<InlineMath math="-c_1 + c_2 = 0" /> となり、<InlineMath math="c_1 = c_2 = 0" /> である。よって <InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> は一次独立である。</p>
 
             </ContentBox>

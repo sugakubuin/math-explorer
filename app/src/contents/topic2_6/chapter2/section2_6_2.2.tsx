@@ -20,7 +20,7 @@ export default function LipschitzCondition() {
             <ContentBox type="definition" title="Definition 2.2-1 (リプシッツ条件)">
                 <p><InlineMath math="D" /> を平面の部分集合とし、<InlineMath math="f : D \to \mathbb{R}" /> とする。定数 <InlineMath math="L \geq 0" /> が存在して、<InlineMath math="(x, y_1), (x, y_2) \in D" /> ならば</p>
                 <BlockMath math="|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|" />
-                <p className="mt-2">が成り立つとき、<InlineMath math="f" /> は <InlineMath math="D" /> 上で@@<InlineMath math="y" /> に関するリプシッツ条件（Lipschitz condition）@@をみたすといい、<InlineMath math="L" /> を<b>リプシッツ定数（Lipschitz constant）</b>という。</p>
+                <p className="mt-2">が成り立つとき、<InlineMath math="f" /> は <InlineMath math="D" /> 上で<b><InlineMath math="y" /> に関するリプシッツ条件（Lipschitz condition）</b>をみたすといい、<InlineMath math="L" /> を<b>リプシッツ定数（Lipschitz constant）</b>という。</p>
 
             </ContentBox>
 

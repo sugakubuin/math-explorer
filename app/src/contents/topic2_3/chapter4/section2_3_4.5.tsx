@@ -124,7 +124,7 @@ export default function MonotoneAndConvexFunctions() {
 
             <ContentBox type="example" title="Example 4.5-4 (凸性の確認)">
                 <p><InlineMath math="f(x) = x^2" /> について、</p>
-                <BlockMath math="tf(x) + (1 - t)f(y) - f(tx + (1 - t)y) = t(1 - t)(x - y)^2 \ge 0" />
+                <BlockMath math="\begin{aligned} &tf(x) + (1 - t)f(y) - f(tx + (1 - t)y) \\ &\quad = t(1 - t)(x - y)^2 \quad \ge 0 \end{aligned}" />
                 <p className="mt-2">が成り立つ（右辺を展開して確認できる）ので、<InlineMath math="x^2" /> は凸関数である。また <InlineMath math="|x|" /> は、三角不等式から <InlineMath math="|tx + (1 - t)y| \le t|x| + (1 - t)|y|" /> となるので凸関数である。</p>
             </ContentBox>
 
@@ -193,9 +193,9 @@ export default function MonotoneAndConvexFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="t = \dfrac{z - y}{z - x} \in (0, 1)" /> とおくと <InlineMath math="y = tx + (1 - t)z" /> であり、凸性から <InlineMath math="f(y) \le tf(x) + (1 - t)f(z)" /> である。これより</p>
-                <BlockMath math="f(y) - f(x) \le (1 - t)(f(z) - f(x)) = \dfrac{y - x}{z - x}(f(z) - f(x))" />
+                <BlockMath math="\begin{aligned} f(y) - f(x) &\le (1 - t)(f(z) - f(x)) \\ &= \dfrac{y - x}{z - x}(f(z) - f(x)) \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="y - x" /> で割れば左の不等式を得る。また、</p>
-                <BlockMath math="f(z) - f(y) \ge t(f(z) - f(x)) = \dfrac{z - y}{z - x}(f(z) - f(x))" />
+                <BlockMath math="\begin{aligned} f(z) - f(y) &\ge t(f(z) - f(x)) \\ &= \dfrac{z - y}{z - x}(f(z) - f(x)) \end{aligned}" />
                 <p className="mt-2">であるから、<InlineMath math="z - y" /> で割れば右の不等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -238,7 +238,7 @@ export default function MonotoneAndConvexFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> は自明である。<InlineMath math="n - 1" /> のとき成り立つとし、<InlineMath math="\lambda_n = 1" /> の場合は自明なので <InlineMath math="\lambda_n < 1" /> とする。<InlineMath math="\mu = 1 - \lambda_n" /> とおくと <InlineMath math="\sum_{i=1}^{n-1}\lambda_i/\mu = 1" /> であり、<InlineMath math="y = \sum_{i=1}^{n-1}(\lambda_i/\mu)x_i \in I" /> である。凸性より</p>
-                <BlockMath math="f\left(\sum_{i=1}^n \lambda_i x_iight) = f(\mu y + \lambda_n x_n) \le \mu f(y) + \lambda_n f(x_n)" />
+                <BlockMath math="\begin{aligned} f\left(\sum_{i=1}^n \lambda_i x_i\right) &= f(\mu y + \lambda_n x_n) \\ &\le \mu f(y) + \lambda_n f(x_n) \end{aligned}" />
                 <p className="mt-2">であり、帰納法の仮定より <InlineMath math="f(y) \le \sum_{i=1}^{n-1}(\lambda_i/\mu)f(x_i)" /> であるから、結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -90,7 +90,7 @@ export default function Exercises2_2_Chapter2() {
                     <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}" /> 上の微分可能な関数とし、すべての <InlineMath math="x" /> で <InlineMath math="f'(x) = f(x)" />、かつ <InlineMath math="f(0) = 1" /> とする。このとき <InlineMath math="f(x) = e^x" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g(x) = f(x)e^{-x}" /> とおく。積の微分法則と連鎖律（Theorem 1.4-2）より</p>
-                        <BlockMath math="g'(x) = f'(x)e^{-x} - f(x)e^{-x} = (f'(x) - f(x))e^{-x} = 0" />
+                        <BlockMath math="\begin{aligned} g'(x) &= f'(x)e^{-x} - f(x)e^{-x} \\ &= (f'(x) - f(x))e^{-x} = 0 \end{aligned}" />
                         <p className="mt-2">である。導関数が恒等的に <InlineMath math="0" /> なので、Corollary 2.2-1 より <InlineMath math="g" /> は定数であり、<InlineMath math="g(x) = g(0) = f(0) = 1" /> である。よって <InlineMath math="f(x) = e^x" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -100,7 +100,7 @@ export default function Exercises2_2_Chapter2() {
                     <p>すべての <InlineMath math="x > 0" /> について、<InlineMath math="\ln(1 + x) > x - \frac{x^2}{2}" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g(x) = \ln(1 + x) - x + \frac{x^2}{2}" />（<InlineMath math="x \geq 0" />）とおく。<InlineMath math="g(0) = 0" /> であり</p>
-                        <BlockMath math="g'(x) = \frac{1}{1 + x} - 1 + x = \frac{1 - (1 + x) + x(1 + x)}{1 + x} = \frac{x^2}{1 + x}" />
+                        <BlockMath math="\begin{aligned} g'(x) &= \frac{1}{1 + x} - 1 + x \\ &= \frac{1 - (1 + x) + x(1 + x)}{1 + x} = \frac{x^2}{1 + x} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="x > 0" /> で <InlineMath math="g'(x) > 0" /> である。</p>
                         <p className="mt-2"><InlineMath math="x > 0" /> とする。<InlineMath math="g" /> は <InlineMath math="[0, x]" /> で連続、<InlineMath math="(0, x)" /> で微分可能なので、平均値定理（Theorem 2.2-1）より <InlineMath math="g(x) - g(0) = g'(c)x" /> となる <InlineMath math="c \in (0, x)" /> がある。<InlineMath math="g'(c) > 0" />、<InlineMath math="x > 0" /> なので <InlineMath math="g(x) > 0" /> である。</p>
                         <p className="mt-2">Proposition 2.2-1 の <InlineMath math="\ln(1 + x) < x" /> と合わせると、<InlineMath math="x - \frac{x^2}{2} < \ln(1 + x) < x" /> である。</p>

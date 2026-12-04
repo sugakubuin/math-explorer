@@ -2,12 +2,11 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SolidAngleAndSingularity() {
+export default function SolidAngleAndInverseSquare() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                逆二乗則（万有引力や静電力）に従うベクトル場は、中心に「特異点（発散が無限大になる点）」を持ちます。
-                ここでは、発散定理を用いてこの特異点をどのように扱うか、そしてそれに関連する「立体角」の概念について学びます。
+                §1.2 で、逆二乗則の場 <InlineMath math="\mathbf{r}/r^3" /> は原点以外で発散が <InlineMath math="0" /> であることを見ました。それにもかかわらず、原点を囲む閉曲面を通る流束は <InlineMath math="0" /> になりません。本節では、この現象を立体角の概念を使って説明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,63 +14,104 @@ export default function SolidAngleAndSingularity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">立体角</h2>
 
             <p>
-                平面における「角（ラジアン）」を 3 次元に拡張したものが「立体角」です。
+                平面角を空間に一般化したのが立体角です。
             </p>
 
             <ContentBox type="definition" title="Definition 6.4-1 (立体角)">
-                <p>
-                    点 <InlineMath math="O" /> から見た曲面 <InlineMath math="S" /> の<strong>立体角 (solid angle) </strong> <InlineMath math="\Omega" /> は、次の面積分で定義される：
-                    <BlockMath math="\Omega = \iint_S \frac{\mathbf{r} \cdot \mathbf{n}}{r^3} dS = \iint_S \frac{\cos \theta}{r^2} dS" />
-                    ここで <InlineMath math="\mathbf{r}" /> は点 <InlineMath math="O" /> から点 <InlineMath math="(x,y,z)" /> へのベクトル、 <InlineMath math="\theta" /> はそのベクトルと法線 <InlineMath math="\mathbf{n}" /> とのなす角である。
-                    単位は<strong>ステラジアン (sr)</strong> であり、全空間を囲む閉曲面の立体角は <InlineMath math="4\pi" /> となる。
-                </p>
+                <p><InlineMath math="S" /> を原点を通らない向きつき曲面とする。</p>
+                <BlockMath math="\Omega = \iint_S \frac{\mathbf{r} \cdot \mathbf{n}}{r^3}\,dS" />
+                <p className="mt-2">を、原点から見た <InlineMath math="S" /> の<b>立体角（solid angle）</b>という。立体角の単位を<b>ステラジアン（steradian、sr）</b>という。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.4-1 (球面と球冠の立体角)">
+                <p>(1) 原点中心、半径 <InlineMath math="R" /> の球面を外向きに向きづけると、<InlineMath math="\mathbf{n} = \mathbf{r}/R" /> なので <InlineMath math="\mathbf{r} \cdot \mathbf{n}/r^3 = R/R^3 = 1/R^2" /> である。立体角は <InlineMath math="(1/R^2) \cdot 4\pi R^2 = 4\pi" /> であり、半径によらない。</p>
+                <p className="mt-2">(2) 同じ球面のうち天頂角 <InlineMath math="\phi \le \alpha" /> の部分（球冠）の立体角は</p>
+                <BlockMath math="\int_0^{2\pi}\int_0^\alpha \frac{1}{R^2} \cdot R^2\sin\phi\,d\phi\,d\theta = 2\pi(1 - \cos\alpha)" />
+                <p className="mt-2">である。<InlineMath math="\alpha = \pi/2" />（半球面）では <InlineMath math="2\pi" />、<InlineMath math="\alpha = \pi" /> では <InlineMath math="4\pi" /> になる。</p>
+
+            </ContentBox>
+
+            <p>
+                立体角の幾何学的な意味は、平面角との類推で理解できます。
+            </p>
+
+            <ContentBox type="remark" title="単位球面への投影としての立体角">
+                <p>平面角（ラジアン）は、角を単位円で切り取った弧の長さです。同じように、曲面 <InlineMath math="S" /> が原点に対してなす立体角は、原点と <InlineMath math="S" /> の各点を結ぶ半直線が単位球面を切り取る部分の面積に（向きを考慮して）等しくなります。被積分関数の <InlineMath math="\mathbf{r} \cdot \mathbf{n}/r^3" /> は、面積要素 <InlineMath math="dS" /> を原点方向から見た見かけの面積 <InlineMath math="(\mathbf{r} \cdot \mathbf{n}/r)\,dS" /> に縮め、さらに距離の2乗で割って単位球面上の面積に換算したものです。空全体は <InlineMath math="4\pi" /> ステラジアンです。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">特異点を持つ場への対処</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">逆二乗則の場の流束</h2>
 
             <p>
-                ベクトル場 <InlineMath math="\mathbf{F} = \frac{\mathbf{r}}{r^3}" /> （逆二乗則の場）は、原点以外のすべての点で <InlineMath math="\text{div}\, \mathbf{F} = 0" /> となります。
-                しかし、原点を含む領域において単純に発散定理を適用しようとすると、原点での微分が定義されないため問題が生じます。
+                立体角は、逆二乗則の場 <InlineMath math="\mathbf{r}/r^3" /> の流束そのものです。まず発散を確認します。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 6.4-1 (逆二乗則の場の流束)">
-                <p>
-                    原点を含む領域 <InlineMath math="V" /> とその境界 <InlineMath math="S = \partial V" /> に対して：
-                    <BlockMath math="\oiint_S \frac{\mathbf{r}}{r^3} \cdot d\mathbf{S} = 4\pi" />
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.4-1 (逆二乗則の場の発散)">
+                <p><InlineMath math="\mathbf{F} = \mathbf{r}/r^3" /> は <InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> 上の <InlineMath math="C^1" /> 級ベクトル場であり、そこで <InlineMath math="\mathrm{div}\,\mathbf{F} = 0" /> である。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    原点周りに非常に小さな半径 <InlineMath math="\epsilon" /> の球面 <InlineMath math="S_\epsilon" /> を考え、領域 <InlineMath math="V" /> からその内部を除いた中空の領域を <InlineMath math="V'" /> とする。
-                    領域 <InlineMath math="V'" /> では <InlineMath math="\mathbf{F} = \mathbf{r}/r^3" /> は正則であり、 <InlineMath math="\text{div}\, \mathbf{F} = 0" /> が成り立つ。発散定理より：
-                    <BlockMath math="\oiint_{\partial V'} \mathbf{F} \cdot d\mathbf{S} = \iiint_{V'} \text{div}\, \mathbf{F}\, dV = 0" />
-                    境界 <InlineMath math="\partial V'" /> は、元の境界 <InlineMath math="S" /> （外向き）と、小さな球面 <InlineMath math="S_\epsilon" /> （領域 <InlineMath math="V'" /> に対して外向き、つまり原点方向）からなる。
-                    <BlockMath math="\oiint_S \mathbf{F} \cdot d\mathbf{S} + \oiint_{S_\epsilon} \mathbf{F} \cdot (-\hat{\mathbf{r}})\, dS = 0" />
-                    ここで <InlineMath math="\hat{\mathbf{r}}" /> は外向き単位ベクトルである。球面 <InlineMath math="S_\epsilon" /> 上では <InlineMath math="\mathbf{F} = \frac{1}{\epsilon^2}\hat{\mathbf{r}}" /> なので、
-                    <BlockMath math="\oiint_{S_\epsilon} \mathbf{F} \cdot \hat{\mathbf{r}}\, dS = \frac{1}{\epsilon^2} \oiint_{S_\epsilon} dS = \frac{1}{\epsilon^2}(4\pi \epsilon^2) = 4\pi" />
-                    したがって、 <InlineMath math="\oiint_S \mathbf{F} \cdot d\mathbf{S} = 4\pi" /> が得られる。
-                </p>
+                <p><InlineMath math="r = \sqrt{x^2 + y^2 + z^2}" /> は <InlineMath math="\mathbf{r} \neq \mathbf{0}" /> で <InlineMath math="C^\infty" /> 級なので、<InlineMath math="\mathbf{F}" /> の各成分も <InlineMath math="C^\infty" /> 級である。Example 1.4-4 で <InlineMath math="n = -3" /> とすると、<InlineMath math="\mathrm{div}(r^{-3}\mathbf{r}) = (-3 + 3)r^{-3} = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="ディラクのデルタ関数への展望">
-                <p>
-                    この結果を強引に微分形式で書くと、点電荷のように「一点にのみ湧き出しが集中している」状態を表すことになります。
-                    <BlockMath math="\text{div} \left( \frac{\mathbf{r}}{r^3} \right) = 4\pi \delta^3(\mathbf{r})" />
-                    ここで <InlineMath math="\delta^3(\mathbf{r})" /> はディラクのデルタ関数と呼ばれ、後のフーリエ解析や高度な物理学で重要な役割を果たします。ベクトル解析における積分定理は、このような「特異な場」を扱うための数学的枠組みを提供しているのです。
-                </p>
+            <p>
+                発散が <InlineMath math="0" /> でも、原点を囲むかどうかで流束が変わります。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 6.4-1 (逆二乗則の場の流束)">
+                <p><InlineMath math="V" /> を標準領域（または標準領域に分割できる有界閉領域）とし、原点は <InlineMath math="\partial V" /> 上にないとする。<InlineMath math="\mathbf{F} = \mathbf{r}/r^3" /> の <InlineMath math="\partial V" /> を通る外向き流束は</p>
+                <p className="mt-2">(1) 原点が <InlineMath math="V" /> の外部にあれば <InlineMath math="0" /> である。</p>
+                <p className="mt-2">(2) 原点が <InlineMath math="V" /> の内部にあり、十分小さい <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="V" /> から原点中心、半径 <InlineMath math="\varepsilon" /> の開球を除いた立体 <InlineMath math="V_\varepsilon" /> も標準領域に分割できるならば、<InlineMath math="4\pi" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="V" /> は原点を含まない閉集合なので、<InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> は <InlineMath math="V" /> を含む開集合であり、<InlineMath math="\mathbf{F}" /> はその上で <InlineMath math="C^1" /> 級である。Theorem 6.2-1 と Proposition 6.4-1 より、流束は <InlineMath math="\iiint_V 0\,dV = 0" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="V_\varepsilon" /> は原点を含まないので、(1) と同様に <InlineMath math="V_\varepsilon" /> の境界を通る外向き流束は <InlineMath math="0" /> である。<InlineMath math="V_\varepsilon" /> の境界は <InlineMath math="\partial V" /> と球面 <InlineMath math="S_\varepsilon = \{r = \varepsilon\}" /> からなり、<InlineMath math="S_\varepsilon" /> 上での <InlineMath math="V_\varepsilon" /> の外向き法線は原点を向く <InlineMath math="-\hat{\mathbf{e}}_r" /> である。よって</p>
+                <BlockMath math="0 = \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} - \iint_{S_\varepsilon} \mathbf{F} \cdot \hat{\mathbf{e}}_r\,dS" />
+                <p className="mt-2">である。Example 6.4-1 (1) より第2項の積分は <InlineMath math="4\pi" /> なので、<InlineMath math="\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = 4\pi" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                原点を囲む閉曲面の形によらず流束が <InlineMath math="4\pi" /> になるのは、どんな閉曲面も原点から見て空全体を覆っているからです。
+            </p>
+
+            <ContentBox type="example" title="Example 6.4-2 (立方体を通る流束)">
+                <p>立方体 <InlineMath math="V = [-1, 1]^3" /> は原点を内部に含み、<InlineMath math="V_\varepsilon" />（<InlineMath math="\varepsilon < 1" />）も座標平面で8つに切り分ければ標準領域に分割できる。よって Theorem 6.4-1 より <InlineMath math="\mathbf{r}/r^3" /> の外向き流束は <InlineMath math="4\pi" /> である。立方体の6つの面は、座標軸の入れ替えと符号の反転によって互いに移り合い、この変換で <InlineMath math="\mathbf{r}/r^3" /> も対応して移るので、各面を通る流束は等しい。したがって各面が原点に対してなす立体角は <InlineMath math="4\pi/6 = 2\pi/3" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 6.4-3 (点電荷の電束)">
+                <p>原点にある点電荷 <InlineMath math="Q" /> がつくる電場は <InlineMath math="\mathbf{E} = (Q/(4\pi\varepsilon_0))\,\mathbf{r}/r^3" /> である。Theorem 6.4-1 より、点電荷を内部に含む閉曲面を通る電束は、曲面の形によらず</p>
+                <BlockMath math="\frac{Q}{4\pi\varepsilon_0} \cdot 4\pi = \frac{Q}{\varepsilon_0}" />
+                <p className="mt-2">であり、点電荷を含まない閉曲面では <InlineMath math="0" /> である。これは、点電荷に対するガウスの法則（Theorem 6.3-2 の積分形）にほかならない。</p>
+
+            </ContentBox>
+
+            <p>
+                原点での「湧き出し」は、通常の関数では表せない形で集中しています。
+            </p>
+
+            <ContentBox type="remark" title="デルタ関数との関係">
+                <p><InlineMath math="\mathbf{r}/r^3" /> の発散は原点以外で <InlineMath math="0" /> なのに、原点を囲む閉曲面の流束は <InlineMath math="4\pi" /> です。これは、湧き出しのすべてが原点の1点に集中していることを意味します。物理学ではこれを <InlineMath math="\mathrm{div}(\mathbf{r}/r^3) = 4\pi\delta(\mathbf{r})" /> と書き、<InlineMath math="\delta" /> をディラックのデルタ関数と呼びます。デルタ関数は通常の関数ではなく、測度や超関数として扱う必要があります。その厳密な取り扱いは測度論（3-3）やフーリエ解析（3-4）で学びます。</p>
+
             </ContentBox>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>立体角</strong>：空間的な「見開きの広さ」を面積分で数値化したもの。</li>
-                    <li><strong>逆二乗則</strong>：原点以外の発散が 0 であっても、原点を含めば流束は有限（<InlineMath math="4\pi" />）になる。</li>
-                    <li><strong>特異点の処理</strong>：問題のある点（特異点）を小さな閉曲面で囲んで除外する手法は、複素関数論の留数定理などとも通ずる重要な数学的アイデアである。</li>
+                    <li>立体角は <InlineMath math="\Omega = \iint_S \mathbf{r} \cdot \mathbf{n}/r^3\,dS" /> であり、単位球面に投影した部分の面積に等しい。球冠の立体角は <InlineMath math="2\pi(1 - \cos\alpha)" />、全空間は <InlineMath math="4\pi" /> である。</li>
+                    <li><InlineMath math="\mathbf{r}/r^3" /> は原点以外で発散が <InlineMath math="0" /> である。</li>
+                    <li>閉曲面を通る <InlineMath math="\mathbf{r}/r^3" /> の流束は、原点が内部にあれば <InlineMath math="4\pi" />、外部にあれば <InlineMath math="0" /> である。証明では原点のまわりの小球をくり抜いて発散定理を使う。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -150,7 +150,7 @@ export default function LHopitalsRule() {
                 <p>
                     ロピタルの定理を適用：
                 </p>
-                <BlockMath math="\stackrel{\mathrm{L'H}}{=} \lim_{x \to 0+} \frac{\frac{1}{x}}{-\frac{1}{x^2}} = \lim_{x \to 0+} (-\frac{x^2}{x}) = \lim_{x \to 0+} (-x) = 0" />
+                <BlockMath math="\begin{aligned} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0+} \frac{\frac{1}{x}}{-\frac{1}{x^2}} &= \lim_{x \to 0+} (-\frac{x^2}{x}) \\ &= \lim_{x \to 0+} (-x) = 0 \end{aligned}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

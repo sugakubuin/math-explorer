@@ -8,14 +8,14 @@ export default function CauchySchwarzInequality() {
             <p>
                 高校数学で <InlineMath math="\vec{a} \cdot \vec{b} = |\vec{a}| |\vec{b}| \cos\theta" /> という内積の定義式を学びました。<br />
                 この式において、<InlineMath math="|\cos\theta| \leq 1" /> であることを考えれば、内積の絶対値 <InlineMath math="|\vec{a} \cdot \vec{b}|" /> は、それぞれの長さの積 <InlineMath math="|\vec{a}| |\vec{b}|" /> を超えることはできません。<br />
-                この直感を、任意の抽象的な内積空間において厳密に証明したものが、解析学においても極めて重要な<strong>コーシー・シュワルツの不等式</strong>です。前節の三角不等式の証明でも、この定理が本質的な役割を果たしました。
+                この直感を、任意の抽象的な内積空間において厳密に証明したものが、解析学においても極めて重要な<strong>コーシー＝シュワルツの不等式</strong>です。前節の三角不等式の証明でも、この定理が本質的な役割を果たしました。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー・シュワルツの不等式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー＝シュワルツの不等式</h2>
 
-            <ContentBox type="theorem" title="Theorem 8.3-1 （コーシー・シュワルツの不等式 / Cauchy-Schwarz Inequality）">
+            <ContentBox type="theorem" title="Theorem 8.3-1 （コーシー＝シュワルツの不等式 / Cauchy-Schwarz Inequality）">
                 <p>
                     内積空間 <InlineMath math="V" /> の任意のベクトル <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> に対して、必ず以下の不等式が成り立つ。
                 </p>
@@ -26,7 +26,7 @@ export default function CauchySchwarzInequality() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                コーシー・シュワルツの不等式は、<InlineMath math="\boldsymbol{x}" /> から <InlineMath math="\boldsymbol{y}" /> 方向の成分を引いた残りのノルムが非負であることから導かれます。
+                コーシー＝シュワルツの不等式は、<InlineMath math="\boldsymbol{x}" /> から <InlineMath math="\boldsymbol{y}" /> 方向の成分を引いた残りのノルムが非負であることから導かれます。
             </p>
 
 
@@ -63,7 +63,7 @@ export default function CauchySchwarzInequality() {
             <h2 className="text-2xl font-bold mt-8 mb-6">なす角</h2>
 
             <p>
-                コーシー・シュワルツの不等式は、私たちに「抽象的なベクトル空間の中に、角度の概念を持ち込む」ことを許可してくれます。
+                コーシー＝シュワルツの不等式は、私たちに「抽象的なベクトル空間の中に、角度の概念を持ち込む」ことを許可してくれます。
             </p>
 
             <ContentBox type="definition" title="Definition 8.3-1 （ベクトルのなす角 / Angle Between Vectors）">
@@ -71,7 +71,7 @@ export default function CauchySchwarzInequality() {
                     実内積空間 <InlineMath math="V" /> における、2つの非零ベクトル <InlineMath math="\boldsymbol{x}, \boldsymbol{y} \in V" /> （<InlineMath math="\| \boldsymbol{x} \| \neq 0" /> かつ <InlineMath math="\| \boldsymbol{y} \| \neq 0" />）を考える。
                 </p>
                 <p>
-                    コーシー・シュワルツの不等式 <InlineMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" /> を両辺が正であるため <InlineMath math="\| \boldsymbol{x} \| \| \boldsymbol{y} \|" /> で割ると、
+                    コーシー＝シュワルツの不等式 <InlineMath math="|\langle \boldsymbol{x}, \boldsymbol{y} \rangle| \leq \| \boldsymbol{x} \| \| \boldsymbol{y} \|" /> を両辺が正であるため <InlineMath math="\| \boldsymbol{x} \| \| \boldsymbol{y} \|" /> で割ると、
                 </p>
                 <BlockMath math="\left| \frac{\langle \boldsymbol{x}, \boldsymbol{y} \rangle}{\| \boldsymbol{x} \| \| \boldsymbol{y} \|} \right| \leq 1" />
                 <p>すなわち、</p>
@@ -111,7 +111,7 @@ export default function CauchySchwarzInequality() {
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>どんな内積空間でも、「内積の絶対値は、ベクトルの長さの積より大きくならない」という<strong>コーシー・シュワルツの不等式</strong>が成り立つ（Theorem 8.3-1）。</li>
+                    <li>どんな内積空間でも、「内積の絶対値は、ベクトルの長さの積より大きくならない」という<strong>コーシー＝シュワルツの不等式</strong>が成り立つ（Theorem 8.3-1）。</li>
                     <li>不等式の等号が成立するのは、2つのベクトルが線形従属（同じ方向か反対方向）のときだけである。</li>
                     <li>この不等式が保証する <InlineMath math="[-1, 1]" /> の範囲を利用して、内積とノルムの値からベクトル間の<strong>なす角 <InlineMath math="\theta" /></strong> を厳密に定義することができる（Definition 8.3-1）。</li>
                 </ul>

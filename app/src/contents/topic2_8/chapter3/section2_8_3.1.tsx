@@ -26,16 +26,16 @@ export default function Cosets() {
 
             <ContentBox type="example" title={<span>Example 3.1-1 (<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類)</span>}>
                 <p><InlineMath math="G = \mathbb{Z}" />、<InlineMath math="H = 3\mathbb{Z}" /> とする。剰余類は</p>
-                <BlockMath math="0 + 3\mathbb{Z} = \{\ldots, -3, 0, 3, \ldots\}, \quad 1 + 3\mathbb{Z} = \{\ldots, -2, 1, 4, \ldots\}, \quad 2 + 3\mathbb{Z} = \{\ldots, -1, 2, 5, \ldots\}" />
+                <BlockMath math="\begin{aligned} 0 + 3\mathbb{Z} &= \{\ldots, -3, 0, 3, \ldots\}, \\ 1 + 3\mathbb{Z} &= \{\ldots, -2, 1, 4, \ldots\}, \\ 2 + 3\mathbb{Z} &= \{\ldots, -1, 2, 5, \ldots\} \end{aligned}" />
                 <p className="mt-2">の 3 個であり、2-7 整数論I の剰余類 <InlineMath math="\overline{0}, \overline{1}, \overline{2}" /> にほかならない。たとえば <InlineMath math="4 + 3\mathbb{Z} = 1 + 3\mathbb{Z}" /> のように、異なる元が同じ剰余類を与えることがある。<InlineMath math="\mathbb{Z}" /> はアーベル群なので、左剰余類と右剰余類は一致する。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 3.1-2 (<InlineMath math="S_3" /> の左右の剰余類)</span>}>
                 <p><InlineMath math="G = S_3" />、<InlineMath math="H = \langle (1\,2) \rangle = \{e, (1\,2)\}" /> とする。Example 1.2-8 (2) と Example 1.4-2 の計算（<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" />、<InlineMath math="(1\,3\,2)(1\,2) = (2\,3)" />）から、左剰余類は</p>
-                <BlockMath math="H = \{e, (1\,2)\}, \quad (1\,3)H = \{(1\,3), (1\,2\,3)\}, \quad (2\,3)H = \{(2\,3), (1\,3\,2)\}" />
+                <BlockMath math="\begin{aligned} H &= \{e, (1\,2)\}, \\ (1\,3)H &= \{(1\,3), (1\,2\,3)\}, \\ (2\,3)H &= \{(2\,3), (1\,3\,2)\} \end{aligned}" />
                 <p className="mt-2">の 3 個である。一方、<InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" />、<InlineMath math="(1\,2)(2\,3) = (1\,2\,3)" /> から、右剰余類は</p>
-                <BlockMath math="H = \{e, (1\,2)\}, \quad H(1\,3) = \{(1\,3), (1\,3\,2)\}, \quad H(2\,3) = \{(2\,3), (1\,2\,3)\}" />
+                <BlockMath math="\begin{aligned} H &= \{e, (1\,2)\}, \\ H(1\,3) &= \{(1\,3), (1\,3\,2)\}, \\ H(2\,3) &= \{(2\,3), (1\,2\,3)\} \end{aligned}" />
                 <p className="mt-2">の 3 個である。<InlineMath math="(1\,3)H \neq H(1\,3)" /> であり、非可換群では左剰余類と右剰余類が一致するとは限らない。</p>
 
             </ContentBox>

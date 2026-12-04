@@ -72,7 +72,7 @@ export default function Exercises2_6_Chapter2() {
                     <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
                         <p>Lemma 2.3-1 より、解は積分方程式をみたすので</p>
-                        <BlockMath math="\phi(x) - \psi(x) = y_0 - z_0 + \int_{x_0}^{x}\bigl(f(t, \phi(t)) - f(t, \psi(t))\bigr)dt" />
+                        <BlockMath math="\begin{aligned} \phi(x) - \psi(x) &= y_0 - z_0 \\ &\quad + \int_{x_0}^{x}\bigl(f(t, \phi(t)) - f(t, \psi(t))\bigr)dt \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="u(x) = |\phi(x) - \psi(x)|" /> とおくと、<InlineMath math="u" /> は連続で <InlineMath math="u \geq 0" /> であり、リプシッツ条件より</p>
                         <BlockMath math="u(x) \leq |y_0 - z_0| + \int_{x_0}^{x}L\,u(t)\,dt" />
                         <p className="mt-2">となる。Lemma 2.3-2（グロンウォールの不等式）を <InlineMath math="a = |y_0 - z_0|" /> として適用すると、<InlineMath math="u(x) \leq |y_0 - z_0|e^{L(x - x_0)}" /> を得る。特に <InlineMath math="y_0 = z_0" /> なら <InlineMath math="\phi = \psi" /> であり、一意性が再び得られる。</p>
@@ -85,7 +85,7 @@ export default function Exercises2_6_Chapter2() {
                     <p className="mt-2">と定める。<InlineMath math="T" /> は <InlineMath math="C(I)" /> 上の縮小写像であることを示し、縮小率を求めよ。また、<InlineMath math="\phi_0 = 1" /> から始めた反復列 <InlineMath math="\phi_n = T^n\phi_0" /> について、<InlineMath math="\|\phi_n - \phi^*\|_\infty" /> の上界を <InlineMath math="n" /> の式で与えよ（<InlineMath math="\phi^*" /> は <InlineMath math="T" /> の不動点）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\phi, \psi \in C(I)" />、<InlineMath math="x \in I" /> について</p>
-                        <BlockMath math="|T\phi(x) - T\psi(x)| \leq \int_0^x t\,|\phi(t) - \psi(t)|\,dt \leq \|\phi - \psi\|_\infty\int_0^1 t\,dt = \frac{1}{2}\|\phi - \psi\|_\infty" />
+                        <BlockMath math="\begin{aligned} |T\phi(x) - T\psi(x)| &\leq \int_0^x t\,|\phi(t) - \psi(t)|\,dt \\ &\leq \|\phi - \psi\|_\infty\int_0^1 t\,dt \\ &= \frac{1}{2}\|\phi - \psi\|_\infty \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="\|T\phi - T\psi\|_\infty \leq \frac{1}{2}\|\phi - \psi\|_\infty" /> であり、<InlineMath math="T" /> は縮小率 <InlineMath math="k = 1/2" /> の縮小写像である（Definition 2.4-2）。<InlineMath math="X = C(I)" /> は閉部分集合である。</p>
                         <p className="mt-2"><InlineMath math="\phi_1(x) = 1 + \int_0^x t\,dt = 1 + x^2/2" /> なので <InlineMath math="\|\phi_1 - \phi_0\|_\infty = 1/2" /> である。Theorem 2.4-1 の誤差評価より</p>
                         <BlockMath math="\|\phi_n - \phi^*\|_\infty \leq \frac{(1/2)^n}{1 - 1/2}\cdot\frac{1}{2} = \frac{1}{2^n}" />
@@ -105,7 +105,7 @@ export default function Exercises2_6_Chapter2() {
                     <p className="mt-2">が成り立つ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="k" /> に関する帰納法で示す。<InlineMath math="k = 0" /> では <InlineMath math="\phi_0 = y_0" /> なので、<InlineMath math="\phi_0" /> は定数関数として連続で、<InlineMath math="|\phi_0 - y_0| = 0 \leq b" /> である。<InlineMath math="\phi_k" /> が <InlineMath math="I" /> 上で連続で <InlineMath math="|\phi_k - y_0| \leq b" /> をみたすとすると、<InlineMath math="(t, \phi_k(t)) \in R" /> なので <InlineMath math="t \mapsto f(t, \phi_k(t))" /> は連続で <InlineMath math="|f(t, \phi_k(t))| \leq M" /> である。よって <InlineMath math="\phi_{k+1}" /> は定義できて連続であり</p>
-                        <BlockMath math="|\phi_{k+1}(x) - y_0| = \left|\int_{x_0}^{x}f(t, \phi_k(t))\,dt\right| \leq M|x - x_0| \leq Mh \leq b" />
+                        <BlockMath math="\begin{aligned} |\phi_{k+1}(x) - y_0| &= \left|\int_{x_0}^{x}f(t, \phi_k(t))\,dt\right| \\ &\leq M|x - x_0| \leq Mh \leq b \end{aligned}" />
                         <p className="mt-2">となる。</p>
                         <p className="mt-4">(2) <InlineMath math="k" /> に関する帰納法で示す。<InlineMath math="k = 0" /> では、(1) と同じ計算で <InlineMath math="|\phi_1(x) - \phi_0(x)| \leq M|x - x_0|" /> である。<InlineMath math="k" /> で成り立つとすると、(1) より <InlineMath math="(t, \phi_{k+1}(t))" />、<InlineMath math="(t, \phi_k(t))" /> はともに <InlineMath math="R" /> に属するので、リプシッツ条件より</p>
                         <BlockMath math="\begin{aligned} |\phi_{k+2}(x) - \phi_{k+1}(x)| &\leq \left|\int_{x_0}^{x}L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k + 1)!}\,dt\right| = \frac{ML^{k+1}|x - x_0|^{k+2}}{(k + 2)!} \end{aligned}" />
@@ -138,7 +138,7 @@ export default function Exercises2_6_Chapter2() {
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="T\phi = \phi" />、<InlineMath math="T\psi = \psi" /> とすると、<InlineMath math="\|\phi - \psi\|_\infty = \|T\phi - T\psi\|_\infty \leq k\|\phi - \psi\|_\infty" /> である。<InlineMath math="k < 1" /> より <InlineMath math="(1 - k)\|\phi - \psi\|_\infty \leq 0" /> となり、<InlineMath math="\phi = \psi" /> である。</p>
                         <p className="mt-4">(2) 縮小性を繰り返し使うと <InlineMath math="\|\phi_{j+1} - \phi_j\|_\infty \leq k^j\|\phi_1 - \phi_0\|_\infty" /> である。三角不等式より</p>
-                        <BlockMath math="\|\phi_m - \phi_n\|_\infty \leq \sum_{j=n}^{m-1}\|\phi_{j+1} - \phi_j\|_\infty \leq \sum_{j=n}^{\infty}k^j\|\phi_1 - \phi_0\|_\infty = \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty" />
+                        <BlockMath math="\begin{aligned} \|\phi_m - \phi_n\|_\infty &\leq \sum_{j=n}^{m-1}\|\phi_{j+1} - \phi_j\|_\infty \\ &\leq \sum_{j=n}^{\infty}k^j\|\phi_1 - \phi_0\|_\infty \\ &= \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty \end{aligned}" />
                         <p className="mt-2">となる。</p>
                         <p className="mt-4">(3) <InlineMath math="\|T\phi_n - T\phi^*\|_\infty \leq k\|\phi_n - \phi^*\|_\infty \to 0" /> なので、<InlineMath math="\phi_{n+1} = T\phi_n" /> は <InlineMath math="T\phi^*" /> にも一様収束する。極限は一意なので <InlineMath math="T\phi^* = \phi^*" /> である。また、各 <InlineMath math="x \in I" /> について <InlineMath math="|\phi_m(x) - \phi_n(x)| \leq \|\phi_m - \phi_n\|_\infty" /> であり、(2) の右辺は <InlineMath math="m" /> によらないので、<InlineMath math="m \to \infty" /> として <InlineMath math="|\phi^*(x) - \phi_n(x)| \leq \frac{k^n}{1 - k}\|\phi_1 - \phi_0\|_\infty" /> を得る。<InlineMath math="x" /> について最大値をとれば誤差評価が従う（Theorem 2.4-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

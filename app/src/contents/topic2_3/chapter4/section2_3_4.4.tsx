@@ -29,7 +29,7 @@ export default function ExtremeValueTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f" /> が上に有界でないと仮定する。各自然数 <InlineMath math="n" /> に対して <InlineMath math="f(x_n) > n" /> となる <InlineMath math="x_n \in [a, b]" /> がある。<InlineMath math="\{x_n\}" /> は有界であるから、ボルツァーノ・ワイエルシュトラスの定理により収束部分列 <InlineMath math="\{x_{n_k}\}" /> を持ち、その極限を <InlineMath math="x^*" /> とおくと <InlineMath math="x^* \in [a, b]" /> である。<InlineMath math="f" /> は <InlineMath math="x^*" /> で連続であるから <InlineMath math="f(x_{n_k}) \to f(x^*)" /> となるが、<InlineMath math="f(x_{n_k}) > n_k \to \infty" /> であり矛盾する。下に有界でないと仮定した場合も同様である。</p>
+                <p><InlineMath math="f" /> が上に有界でないと仮定する。各自然数 <InlineMath math="n" /> に対して <InlineMath math="f(x_n) > n" /> となる <InlineMath math="x_n \in [a, b]" /> がある。<InlineMath math="\{x_n\}" /> は有界であるから、ボルツァーノ＝ワイエルシュトラスの定理により収束部分列 <InlineMath math="\{x_{n_k}\}" /> を持ち、その極限を <InlineMath math="x^*" /> とおくと <InlineMath math="x^* \in [a, b]" /> である。<InlineMath math="f" /> は <InlineMath math="x^*" /> で連続であるから <InlineMath math="f(x_{n_k}) \to f(x^*)" /> となるが、<InlineMath math="f(x_{n_k}) > n_k \to \infty" /> であり矛盾する。下に有界でないと仮定した場合も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -51,7 +51,7 @@ export default function ExtremeValueTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="M = \sup\{ f(x) \mid x \in [a, b] \}" /> とおく。Lemma 4.4-1 により <InlineMath math="f" /> は上に有界であるから、上限公理により <InlineMath math="M" /> が存在する。<InlineMath math="M" /> は上限であるから、各 <InlineMath math="n" /> について <InlineMath math="f(x_n) > M - 1/n" /> となる <InlineMath math="x_n \in [a, b]" /> がある。ボルツァーノ・ワイエルシュトラスの定理により、<InlineMath math="\{x_n\}" /> は収束部分列 <InlineMath math="\{x_{n_k}\}" /> を持ち、その極限を <InlineMath math="c" /> とすると <InlineMath math="c \in [a, b]" /> である。<InlineMath math="f" /> は連続であるから <InlineMath math="f(x_{n_k}) \to f(c)" /> であり、<InlineMath math="M - 1/n_k < f(x_{n_k}) \le M" /> より <InlineMath math="f(x_{n_k}) \to M" /> となる。したがって <InlineMath math="f(c) = M" /> であり、<InlineMath math="f" /> は <InlineMath math="c" /> で最大値をとる。最小値は <InlineMath math="-f" /> に同じ議論を適用すれば得られる。</p>
+                <p><InlineMath math="M = \sup\{ f(x) \mid x \in [a, b] \}" /> とおく。Lemma 4.4-1 により <InlineMath math="f" /> は上に有界であるから、上限公理により <InlineMath math="M" /> が存在する。<InlineMath math="M" /> は上限であるから、各 <InlineMath math="n" /> について <InlineMath math="f(x_n) > M - 1/n" /> となる <InlineMath math="x_n \in [a, b]" /> がある。ボルツァーノ＝ワイエルシュトラスの定理により、<InlineMath math="\{x_n\}" /> は収束部分列 <InlineMath math="\{x_{n_k}\}" /> を持ち、その極限を <InlineMath math="c" /> とすると <InlineMath math="c \in [a, b]" /> である。<InlineMath math="f" /> は連続であるから <InlineMath math="f(x_{n_k}) \to f(c)" /> であり、<InlineMath math="M - 1/n_k < f(x_{n_k}) \le M" /> より <InlineMath math="f(x_{n_k}) \to M" /> となる。したがって <InlineMath math="f(c) = M" /> であり、<InlineMath math="f" /> は <InlineMath math="c" /> で最大値をとる。最小値は <InlineMath math="-f" /> に同じ議論を適用すれば得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -68,7 +68,7 @@ export default function ExtremeValueTheorem() {
 
 
             <p>
-                ボルツァーノ・ワイエルシュトラスの定理を用いたこのアプローチ以外にも、区間縮小法を用いた証明などがありますが、いずれにせよ実数の完備性（点列の集積点、あるいは上限公理）が核心的な役割を果たしています。
+                ボルツァーノ＝ワイエルシュトラスの定理を用いたこのアプローチ以外にも、区間縮小法を用いた証明などがありますが、いずれにせよ実数の完備性（数列の集積点、あるいは上限公理）が核心的な役割を果たしています。
             </p>
 
 

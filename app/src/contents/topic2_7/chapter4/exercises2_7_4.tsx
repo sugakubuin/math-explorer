@@ -71,7 +71,7 @@ export default function Exercises2_7_Chapter4() {
                     <ExerciseSolution>
                         <p>求める整数は連立合同式 <InlineMath math="x \equiv 2 \pmod 3" />、<InlineMath math="x \equiv 3 \pmod 5" />、<InlineMath math="x \equiv 2 \pmod 7" /> の解である。<InlineMath math="3, 5, 7" /> は2つずつ互いに素なので、中国剰余定理（Theorem 4.4-2）より、解は <InlineMath math="M = 105" /> を法としてただ一つ存在する。</p>
                         <p className="mt-2"><InlineMath math="M_1 = 105/3 = 35" />、<InlineMath math="M_2 = 105/5 = 21" />、<InlineMath math="M_3 = 105/7 = 15" /> とおく。<InlineMath math="35 \equiv 2 \pmod 3" /> の逆元は <InlineMath math="2" />（<InlineMath math="2 \times 2 = 4 \equiv 1" />）、<InlineMath math="21 \equiv 1 \pmod 5" /> の逆元は <InlineMath math="1" />、<InlineMath math="15 \equiv 1 \pmod 7" /> の逆元は <InlineMath math="1" /> である。よって</p>
-                        <BlockMath math="x \equiv 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 + 30 = 233 \equiv 23 \pmod{105}" />
+                        <BlockMath math="\begin{aligned} x &\equiv 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 \\ &= 140 + 63 + 30 = 233 \equiv 23 \pmod{105} \end{aligned}" />
                         <p className="mt-2">である。実際 <InlineMath math="23 = 3 \times 7 + 2 = 5 \times 4 + 3 = 7 \times 3 + 2" /> である。求める整数は <InlineMath math="23 + 105t" />（<InlineMath math="t \in \mathbb{Z}" />）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -94,10 +94,10 @@ export default function Exercises2_7_Chapter4() {
                     <p><InlineMath math="8" /> で割って <InlineMath math="7" /> 余る正の整数は、3つの整数の平方の和として表せないことを証明せよ。</p>
                     <ExerciseSolution>
                         <p>任意の整数 <InlineMath math="x" /> について、<InlineMath math="x^2" /> を <InlineMath math="8" /> で割った余りは <InlineMath math="0, 1, 4" /> のいずれかであることを示す。<InlineMath math="x" /> を <InlineMath math="8" /> で割った余りを <InlineMath math="r" /> とすると、Corollary 4.1-1 より <InlineMath math="x^2 \equiv r^2 \pmod 8" /> である。<InlineMath math="r = 0, 1, \ldots, 7" /> について</p>
-                        <BlockMath math="r^2 = 0, 1, 4, 9, 16, 25, 36, 49 \equiv 0, 1, 4, 1, 0, 1, 4, 1 \pmod 8" />
+                        <BlockMath math="\begin{aligned} r^2 &= 0, 1, 4, 9, 16, 25, 36, 49 \\ &\equiv 0, 1, 4, 1, 0, 1, 4, 1 \pmod 8 \end{aligned}" />
                         <p className="mt-2">であり、主張が成り立つ。</p>
                         <p className="mt-2"><InlineMath math="n = x^2 + y^2 + z^2" /> と表せたとすると、Theorem 4.1-1 より <InlineMath math="n \equiv a + b + c \pmod 8" />（<InlineMath math="a, b, c \in \{0, 1, 4\}" />）である。<InlineMath math="a \leq b \leq c" /> として和をすべて挙げると</p>
-                        <BlockMath math="\begin{aligned} &0 + 0 + 0 = 0, \ 0 + 0 + 1 = 1, \ 0 + 0 + 4 = 4, \ 0 + 1 + 1 = 2, \ 0 + 1 + 4 = 5, \\ &0 + 4 + 4 = 8, \ 1 + 1 + 1 = 3, \ 1 + 1 + 4 = 6, \ 1 + 4 + 4 = 9, \ 4 + 4 + 4 = 12 \end{aligned}" />
+                        <BlockMath math="\begin{aligned} &0 + 0 + 0 = 0, \ 0 + 0 + 1 = 1, \ 0 + 0 + 4 = 4, \\ &0 + 1 + 1 = 2, \ 0 + 1 + 4 = 5, \ 0 + 4 + 4 = 8, \\ &1 + 1 + 1 = 3, \ 1 + 1 + 4 = 6, \ 1 + 4 + 4 = 9, \\ &4 + 4 + 4 = 12 \end{aligned}" />
                         <p className="mt-2">であり、<InlineMath math="8" /> で割った余りは <InlineMath math="0, 1, 4, 2, 5, 0, 3, 6, 1, 4" /> である。<InlineMath math="7" /> は現れないので、<InlineMath math="n \equiv 7 \pmod 8" /> となることはない。よって <InlineMath math="8" /> で割って <InlineMath math="7" /> 余る整数は3つの平方の和で表せない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

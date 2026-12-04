@@ -33,7 +33,7 @@ export default function UniformConvergence() {
             </ContentBox>
 
             <p>
-                Chapter 5 で学んだ「点連続」と「一様連続」の違いを思い出してください。ここでも全く同じ<strong>量化子の順序の逆転</strong>が起きています。
+                Chapter 5 で学んだ「各点連続」と「一様連続」の違いを思い出してください。ここでも全く同じ<strong>量化子の順序の逆転</strong>が起きています。
             </p>
 
             <ContentBox type="remark" title="各点収束との比較（一様性の本質）">
@@ -138,7 +138,7 @@ export default function UniformConvergence() {
 
             <ContentBox type="proof" title="Proof">
                 <p>一様収束するならば、極限関数を <InlineMath math="f" /> とし、<InlineMath math="\varepsilon > 0" /> に対する <InlineMath math="N" /> を <InlineMath math="\varepsilon/2" /> に対してとれば、<InlineMath math="m, n \ge N" /> のとき</p>
-                <BlockMath math="|f_m(x) - f_n(x)| \le |f_m(x) - f(x)| + |f(x) - f_n(x)| < \varepsilon" />
+                <BlockMath math="\begin{aligned} |f_m(x) - f_n(x)| &\le |f_m(x) - f(x)| \\ &\quad + |f(x) - f_n(x)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">がすべての <InlineMath math="x" /> で成り立つ。</p>
                 <p className="mt-2">逆に条件が成り立つとする。各 <InlineMath math="x \in I" /> で <InlineMath math="\{f_n(x)\}" /> はコーシー列であるから、実数の完備性により収束する。その極限を <InlineMath math="f(x)" /> とおく。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> をとり、<InlineMath math="m, n \ge N" /> ならばすべての <InlineMath math="x" /> で <InlineMath math="|f_m(x) - f_n(x)| < \varepsilon" /> とする。<InlineMath math="n \ge N" /> を固定して <InlineMath math="m \to \infty" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="|f(x) - f_n(x)| \le \varepsilon" /> となる。よって <InlineMath math="f_n" /> は <InlineMath math="f" /> に一様収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -149,7 +149,7 @@ export default function UniformConvergence() {
             <ContentBox type="example" title="Example 7.2-5 (一様コーシー列の確認)">
                 <BlockMath math="f_n(x) = \sum_{k=1}^{n}\frac{\sin(kx)}{k^3}" />
                 <p>について、<InlineMath math="m > n" /> のとき</p>
-                <BlockMath math="|f_m(x) - f_n(x)| \le \sum_{k=n+1}^{m}\frac{1}{k^3} \le \sum_{k=n+1}^{\infty}\frac{1}{k^3} \le \int_n^{\infty}\frac{dt}{t^3} = \frac{1}{2n^2}" />
+                <BlockMath math="\begin{aligned} |f_m(x) - f_n(x)| &\le \sum_{k=n+1}^{m}\frac{1}{k^3} \\ &\le \sum_{k=n+1}^{\infty}\frac{1}{k^3} \le \int_n^{\infty}\frac{dt}{t^3} = \frac{1}{2n^2} \end{aligned}" />
                 <p className="mt-2">がすべての <InlineMath math="x \in \mathbb{R}" /> で成り立つ。右辺は <InlineMath math="0" /> に収束するので、<InlineMath math="\{f_n\}" /> は <InlineMath math="\mathbb{R}" /> 上で一様コーシー列であり、一様収束する。</p>
             </ContentBox>
             {/* まとめ */}

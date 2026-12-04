@@ -34,7 +34,7 @@ export default function BasicPropertiesOfCompactSets() {
                 <p className="mt-2">
                     <InlineMath math="f" /> は連続なので、各逆像 <InlineMath math="U_\lambda = f^{-1}(V_\lambda)" /> は <InlineMath math="X" /> の開集合である。
                     また、<InlineMath math="f(K) \subset \bigcup V_\lambda" /> より、
-                    <BlockMath math="K \subset f^{-1}(f(K)) \subset f^{-1}\left(\bigcup_{\lambda \in \Lambda} V_\lambda\right) = \bigcup_{\lambda \in \Lambda} f^{-1}(V_\lambda) = \bigcup_{\lambda \in \Lambda} U_\lambda" />
+                    <BlockMath math="\begin{aligned} K &\subset f^{-1}(f(K)) \subset f^{-1}\left(\bigcup_{\lambda \in \Lambda} V_\lambda\right) \\ &= \bigcup_{\lambda \in \Lambda} f^{-1}(V_\lambda) \\ &= \bigcup_{\lambda \in \Lambda} U_\lambda \end{aligned}" />
                     が成り立つ。したがって、<InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> は <InlineMath math="K" /> の開被覆である。
                 </p>
                 <p className="mt-2">
@@ -158,7 +158,7 @@ export default function BasicPropertiesOfCompactSets() {
                 コンパクト・ハウスドルフ空間の具体例を見ます。
             </p>
             <ContentBox type="example" title="Example 7.2-4 (コンパクト・ハウスドルフ空間の例)">
-                <p>閉区間 <InlineMath math="[0, 1]" /> や、単位円 <InlineMath math="S^1" />、閉円板 <InlineMath math="\{ (x, y) \mid x^2 + y^2 \leq 1 \}" /> は、いずれも <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{R}^2" /> のコンパクトな部分集合（Theorem 7.4-1）であり、ハウスドルフ空間の部分空間としてハウスドルフであるから（Proposition 5.1-5）、Corollary 7.2-1 より正規である。</p>
+                <p>閉区間 <InlineMath math="[0, 1]" /> や、単位円 <InlineMath math="S^1" />、閉円板 <InlineMath math="\{ (x, y) \mid x^2 + y^2 \leq 1 \}" /> は、いずれも <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{R}^2" /> のコンパクトな部分集合（Theorem 7.5-1）であり、ハウスドルフ空間の部分空間としてハウスドルフであるから（Proposition 5.1-5）、Corollary 7.2-1 より正規である。</p>
             </ContentBox>
 
 
@@ -175,6 +175,9 @@ export default function BasicPropertiesOfCompactSets() {
                 </ul>
                 <p className="mt-2">
                     この対応関係は、第4章で学んだ同相写像の判定などにおいて決定的な役割を果たします。
+                </p>
+                <p className="mt-2">
+                    2つ目の主張（Theorem 7.2-2）では、ハウスドルフ性を外すことはできません。無限集合 <InlineMath math="X" /> に余有限位相を入れた空間は T1 ですがハウスドルフでなく（Example 6.1-3）、そこでは任意の部分集合がコンパクトになります。実際、部分集合 <InlineMath math="K" /> の開被覆から、<InlineMath math="K" /> と交わる1つの開集合 <InlineMath math="U_0" /> を選ぶと、<InlineMath math="K \setminus U_0" /> は有限集合ですから、残りの点を覆う有限個の開集合を加えれば有限部分被覆が得られます。一方、余有限位相の閉集合は有限集合か <InlineMath math="X" /> 全体だけですから、無限な真部分集合はコンパクトであっても閉集合ではありません。
                 </p>
             </ContentBox>
 

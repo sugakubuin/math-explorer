@@ -5,7 +5,7 @@
 
 export interface ContentBoxMeta {
     /** ContentBox のタイプ */
-    type: 'definition' | 'theorem' | 'lemma' | 'proposition' | 'corollary';
+    type: 'definition' | 'theorem' | 'lemma' | 'proposition' | 'corollary' | 'example' | 'axiom';
     /** ContentBox のタイトル文字列 */
     title: string;
     /** トピックID (例: "2-1") */

@@ -108,11 +108,11 @@ export default function ProductTopology() {
             <h2 className="text-2xl font-bold mt-8 mb-6">任意個の積空間</h2>
 
             <p>
-                無限個の空間の直積に対しても、射影による初期位相として積位相を定義することができます。
+                無限個の空間の直積に対しても、射影による始位相として積位相を定義することができます。
             </p>
 
             <ContentBox type="definition" title="Definition 5.2-2 (任意個の積位相)">
-                <p>位相空間の族 <InlineMath math="\{(X_\alpha, \mathcal{O}_\alpha)\}_{\alpha \in \Lambda}" /> の直積集合 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> と射影 <InlineMath math="p_\alpha: \prod X_\alpha \to X_\alpha" /> について、射影の族 <InlineMath math="\{p_\alpha\}" /> による初期位相（Definition 3.4-1）を <b>積位相（product topology）</b> という。すなわち、<InlineMath math="p_\alpha^{-1}(U)" />（<InlineMath math="U \in \mathcal{O}_\alpha" />）を準開基とする位相である。その開基は、有限個の <InlineMath math="\alpha" /> を除いて <InlineMath math="U_\alpha = X_\alpha" /> であるような <InlineMath math="\prod U_\alpha" />（<InlineMath math="U_\alpha \in \mathcal{O}_\alpha" />）の全体である。</p>
+                <p>位相空間の族 <InlineMath math="\{(X_\alpha, \mathcal{O}_\alpha)\}_{\alpha \in \Lambda}" /> の直積集合 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> と射影 <InlineMath math="p_\alpha: \prod X_\alpha \to X_\alpha" /> について、射影の族 <InlineMath math="\{p_\alpha\}" /> による始位相（Definition 3.4-1）を <b>積位相（product topology）</b> という。すなわち、<InlineMath math="p_\alpha^{-1}(U)" />（<InlineMath math="U \in \mathcal{O}_\alpha" />）を準開基とする位相である。その開基は、有限個の <InlineMath math="\alpha" /> を除いて <InlineMath math="U_\alpha = X_\alpha" /> であるような <InlineMath math="\prod U_\alpha" />（<InlineMath math="U_\alpha \in \mathcal{O}_\alpha" />）の全体である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.2-4 (積位相と箱位相の違い)">
@@ -128,7 +128,7 @@ export default function ProductTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>積位相は射影の族 <InlineMath math="\{p_\alpha\}" /> による初期位相であるから（Definition 5.2-2）、Theorem 3.4-1 より従う。</p>
+                <p>積位相は射影の族 <InlineMath math="\{p_\alpha\}" /> による始位相であるから（Definition 5.2-2）、Theorem 3.4-1 より従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -157,7 +157,7 @@ export default function ProductTopology() {
                     <li>積空間への写像の連続性は、成分ごとに判定できる（<strong>普遍性</strong>）。</li>
                     <li>開基は成分ごとの開集合の直積（長方形のような形）で与えられる。</li>
                     <li>積位相の開基は開集合の直積 <InlineMath math="U \times V" /> であり、射影は開写像である。</li>
-                    <li>任意個の積位相は射影の族による初期位相であり、普遍性（Corollary 5.2-1）が成り立つ。</li>
+                    <li>任意個の積位相は射影の族による始位相であり、普遍性（Corollary 5.2-1）が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

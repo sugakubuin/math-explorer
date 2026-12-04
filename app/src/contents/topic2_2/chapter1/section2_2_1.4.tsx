@@ -190,12 +190,12 @@ export default function EpsilonDeltaDifferentiability() {
 
             <ContentBox type="proof" title="Proof">
                 <p>積の微分法則。<InlineMath math="h \neq 0" /> に対して</p>
-                <BlockMath math="\dfrac{f(a + h)g(a + h) - f(a)g(a)}{h} = f(a + h)\dfrac{g(a + h) - g(a)}{h} + g(a)\dfrac{f(a + h) - f(a)}{h}" />
+                <BlockMath math="\begin{aligned} &\dfrac{f(a + h)g(a + h) - f(a)g(a)}{h} \\ &\quad = f(a + h)\dfrac{g(a + h) - g(a)}{h} \\ &\qquad + g(a)\dfrac{f(a + h) - f(a)}{h} \end{aligned}" />
                 <p className="mt-2">と変形できる。Theorem 1.4-1 より <InlineMath math="f" /> は <InlineMath math="a" /> で連続であるから <InlineMath math="f(a + h) \to f(a)" /> であり、<InlineMath math="h \to 0" /> で右辺は <InlineMath math="f(a)g'(a) + g(a)f'(a)" /> に収束する。</p>
                 <p className="mt-2">連鎖律。Proposition 1.4-1 より、<InlineMath math="f(a + h) - f(a) = f'(a)h + h\varphi(h)" />、<InlineMath math="g(b + k) - g(b) = g'(b)k + k\psi(k)" /> と書ける。ここで <InlineMath math="\varphi(h) \to 0" />、<InlineMath math="\psi(k) \to 0" /> であり、<InlineMath math="\varphi(0) = \psi(0) = 0" /> と定めておく。<InlineMath math="k = f(a + h) - f(a)" /> とおくと、Theorem 1.4-1 より <InlineMath math="h \to 0" /> のとき <InlineMath math="k \to 0" /> である。このとき</p>
-                <BlockMath math="g(f(a + h)) - g(f(a)) = g'(b)k + k\psi(k) = k\bigl(g'(b) + \psi(k)\bigr)" />
+                <BlockMath math="\begin{aligned} g(f(a + h)) - g(f(a)) &= g'(b)k + k\psi(k) \\ &= k\bigl(g'(b) + \psi(k)\bigr) \end{aligned}" />
                 <p className="mt-2">であり、<InlineMath math="h \neq 0" /> で割ると <InlineMath math="\dfrac{k}{h} = f'(a) + \varphi(h)" /> であるから</p>
-                <BlockMath math="\dfrac{g(f(a + h)) - g(f(a))}{h} = \bigl(f'(a) + \varphi(h)\bigr)\bigl(g'(b) + \psi(k)\bigr)" />
+                <BlockMath math="\begin{aligned} &\dfrac{g(f(a + h)) - g(f(a))}{h} \\ &\quad = \bigl(f'(a) + \varphi(h)\bigr)\bigl(g'(b) + \psi(k)\bigr) \end{aligned}" />
                 <p className="mt-2">を得る。<InlineMath math="h \to 0" /> で <InlineMath math="\varphi(h) \to 0" />、<InlineMath math="k \to 0" /> より <InlineMath math="\psi(k) \to 0" /> であるから、右辺は <InlineMath math="f'(a)g'(b)" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

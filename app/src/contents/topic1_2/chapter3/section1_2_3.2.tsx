@@ -104,7 +104,7 @@ export default function DefiniteIntegral() {
                 <p>
                     リーマン和の極限として直接導かれます。
                 </p>
-                <BlockMath math="\sum_{i=1}^n \{f(\xi_i) + g(\xi_i)\} \Delta x_i = \sum_{i=1}^n f(\xi_i) \Delta x_i + \sum_{i=1}^n g(\xi_i) \Delta x_i" />
+                <BlockMath math="\begin{aligned} \sum_{i=1}^n \{f(\xi_i) + g(\xi_i)\} \Delta x_i &= \sum_{i=1}^n f(\xi_i) \Delta x_i \\ &\quad + \sum_{i=1}^n g(\xi_i) \Delta x_i \end{aligned}" />
                 <p>この両辺の極限 <InlineMath math="|\Delta| \to 0" /> をとることで、積分の和の性質を得ます。定数倍も同様です。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

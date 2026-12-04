@@ -35,7 +35,7 @@ export default function Section2_3_3_3() {
 
             <ContentBox type="example" title="Example 3.3-2 (コーシー列の確認)">
                 <p><InlineMath math="a_n = \sum_{k=1}^n 1/k^2" /> について、<InlineMath math="m > n" /> のとき</p>
-                <BlockMath math="|a_m - a_n| = \sum_{k=n+1}^m \dfrac{1}{k^2} \le \sum_{k=n+1}^m \dfrac{1}{k(k-1)} = \dfrac{1}{n} - \dfrac{1}{m} < \dfrac{1}{n}" />
+                <BlockMath math="\begin{aligned} |a_m - a_n| &= \sum_{k=n+1}^m \dfrac{1}{k^2} \\ &\le \sum_{k=n+1}^m \dfrac{1}{k(k-1)} = \dfrac{1}{n} - \dfrac{1}{m} < \dfrac{1}{n} \end{aligned}" />
                 <p className="mt-2"><InlineMath math="N > 1/\varepsilon" /> をとれば <InlineMath math="m > n \ge N" /> のとき <InlineMath math="|a_m - a_n| < \varepsilon" /> となるので、コーシー列である。</p>
             </ContentBox>
 
@@ -120,7 +120,7 @@ export default function Section2_3_3_3() {
 
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[Step 2: BW定理による部分列の抽出と収束先の決定]</p>
                 <p className="mt-2">
-                    有界な実数列には、ボルツァーノ・ワイエルシュトラスの定理（Theorem 3.2-1）より<strong>収束する部分列 <InlineMath math="\{a_{n_k}\}" /> が存在する</strong>。その極限値を <InlineMath math="\alpha \in \mathbb{R}" /> とする。
+                    有界な実数列には、ボルツァーノ＝ワイエルシュトラスの定理（Theorem 3.2-1）より<strong>収束する部分列 <InlineMath math="\{a_{n_k}\}" /> が存在する</strong>。その極限値を <InlineMath math="\alpha \in \mathbb{R}" /> とする。
                 </p>
 
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[Step 3: 全体が同じ極限に収束することの証明]</p>
@@ -159,7 +159,7 @@ export default function Section2_3_3_3() {
 
             <ContentBox type="proof" title="Proof">
                 <p>帰納法により <InlineMath math="|a_{n+1} - a_n| \le r^{n-1}|a_2 - a_1|" /> が成り立つ。<InlineMath math="m > n" /> のとき、三角不等式と等比級数の和の公式により</p>
-                <BlockMath math="|a_m - a_n| \le \sum_{k=n}^{m-1}|a_{k+1} - a_k| \le |a_2 - a_1|\sum_{k=n}^{m-1}r^{k-1} \le \frac{r^{n-1}}{1 - r}|a_2 - a_1|" />
+                <BlockMath math="\begin{aligned} |a_m - a_n| &\le \sum_{k=n}^{m-1}|a_{k+1} - a_k| \\ &\le |a_2 - a_1|\sum_{k=n}^{m-1}r^{k-1} \\ &\le \frac{r^{n-1}}{1 - r}|a_2 - a_1| \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="r^{n-1} \to 0" />（Example 3.1-6）より <InlineMath math="\{a_n\}" /> はコーシー列であり、Theorem 3.3-1 により収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -168,7 +168,7 @@ export default function Section2_3_3_3() {
 
             <ContentBox type="example" title="Example 3.3-3 (縮小列の適用)">
                 <p><InlineMath math="a_1 = 1" />、<InlineMath math="a_{n+1} = \dfrac{1}{2 + a_n}" /> とおく。<InlineMath math="a_n \ge 0" /> であるから、</p>
-                <BlockMath math="|a_{n+1} - a_n| = \left|\dfrac{a_{n-1} - a_n}{(2 + a_n)(2 + a_{n-1})}\right| \le \dfrac{1}{4}|a_n - a_{n-1}|" />
+                <BlockMath math="\begin{aligned} |a_{n+1} - a_n| &= \left|\dfrac{a_{n-1} - a_n}{(2 + a_n)(2 + a_{n-1})}\right| \\ &\le \dfrac{1}{4}|a_n - a_{n-1}| \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="r = 1/4" /> の縮小列である。したがって収束し、極限 <InlineMath math="L \ge 0" /> は <InlineMath math="L = \dfrac{1}{2 + L}" />、すなわち <InlineMath math="L^2 + 2L - 1 = 0" /> をみたすので、<InlineMath math="L = \sqrt{2} - 1" /> となる。</p>
             </ContentBox>
 

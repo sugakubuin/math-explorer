@@ -90,7 +90,7 @@ export default function Exercises1_1_Chapter2() {
                     <p>任意の正方行列 <InlineMath math="A" /> について、<InlineMath math="A + {}^tA" /> は対称行列、<InlineMath math="A - {}^tA" /> は交代行列（<InlineMath math="{}^tX = -X" /> をみたす行列）であることを証明せよ。さらに、<InlineMath math="A" /> は対称行列と交代行列の和としてただ一通りに表されることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>Theorem 2.3-1 の <InlineMath math="{}^t({}^tA) = A" />、<InlineMath math="{}^t(X + Y) = {}^tX + {}^tY" />、<InlineMath math="{}^t(kX) = k\,{}^tX" /> を使う。</p>
-                        <BlockMath math="{}^t(A + {}^tA) = {}^tA + A = A + {}^tA, \qquad {}^t(A - {}^tA) = {}^tA - A = -(A - {}^tA)" />
+                        <BlockMath math="\begin{aligned} {}^t(A + {}^tA) &= {}^tA + A = A + {}^tA, \\ {}^t(A - {}^tA) &= {}^tA - A = -(A - {}^tA) \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="A + {}^tA" /> は対称行列（Definition 2.3-2）、<InlineMath math="A - {}^tA" /> は交代行列である。</p>
                         <p className="mt-2">存在：<InlineMath math="S = \frac{1}{2}(A + {}^tA)" />、<InlineMath math="K = \frac{1}{2}(A - {}^tA)" /> とおくと、上の結果とスカラー倍の性質から <InlineMath math="S" /> は対称行列、<InlineMath math="K" /> は交代行列であり、<InlineMath math="S + K = A" /> である。</p>
                         <p className="mt-2">一意性：<InlineMath math="A = S' + K'" />（<InlineMath math="S'" /> は対称行列、<InlineMath math="K'" /> は交代行列）と表されたとする。転置をとると <InlineMath math="{}^tA = S' - K'" /> である。2 式を加えて <InlineMath math="2" /> で割ると <InlineMath math="S' = \frac{1}{2}(A + {}^tA) = S" />、引いて <InlineMath math="2" /> で割ると <InlineMath math="K' = K" /> である。よって表し方はただ一通りである。</p>

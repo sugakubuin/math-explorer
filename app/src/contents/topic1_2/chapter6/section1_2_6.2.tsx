@@ -69,7 +69,7 @@ export default function TripleIntegrals() {
                 </p>
                 <BlockMath math="V = \{ (x,y,z) \mid (x,y) \in D, \,\, E_1(x,y) \le z \le E_2(x,y) \}" />
                 <p>このときの三重積分は、以下のようにまず <InlineMath math="z" /> について積分し、その後に <InlineMath math="D" /> 上で二重積分を行う形に帰着できる：</p>
-                <BlockMath math="\iiint_V f(x,y,z) \, dx dy dz = \iint_D \left( \int_{E_1(x,y)}^{E_2(x,y)} f(x,y,z) \, dz \right) dx dy" />
+                <BlockMath math="\begin{aligned} &\iiint_V f(x,y,z) \, dx dy dz \\ &\quad = \iint_D \left( \int_{E_1(x,y)}^{E_2(x,y)} f(x,y,z) \, dz \right) dx dy \end{aligned}" />
                 <p className="mt-2 text-sm text-slate-500">
                     ※ どのような順序（例：<InlineMath math="x \to y \to z" />、<InlineMath math="z \to x \to y" />）で積分を計算しても結果は同じになりますが、領域の表しやすさに応じて最適な順序を選ぶことが計算を楽にするコツです。
                 </p>

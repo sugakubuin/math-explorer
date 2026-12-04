@@ -73,7 +73,7 @@ export default function Section2_3_3_2() {
 
             <ContentBox type="proof" title="Proof">
                 <p>収束するとき、極限値 <InlineMath math="\alpha" /> は集積点であり、Proposition 3.2-1 により任意の部分列は <InlineMath math="\alpha" /> に収束するから、集積点は <InlineMath math="\alpha" /> のみである。</p>
-                <p className="mt-2">逆に、集積点がただ1つの <InlineMath math="\alpha" /> であるとして、<InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束しないと仮定する。このとき、ある <InlineMath math="\varepsilon_0 > 0" /> について、<InlineMath math="|a_n - \alpha| \ge \varepsilon_0" /> となる <InlineMath math="n" /> が無限個ある。これらの項からなる部分列は有界であるから、ボルツァーノ・ワイエルシュトラスの定理（Theorem 2.3-3）により収束する部分列を持ち、その極限 <InlineMath math="\beta" /> は <InlineMath math="|\beta - \alpha| \ge \varepsilon_0" /> をみたす。この <InlineMath math="\beta" /> は元の数列の集積点でもあるので、集積点が <InlineMath math="\alpha" /> のみであることに反する。よって <InlineMath math="a_n \to \alpha" /> である。</p>
+                <p className="mt-2">逆に、集積点がただ1つの <InlineMath math="\alpha" /> であるとして、<InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束しないと仮定する。このとき、ある <InlineMath math="\varepsilon_0 > 0" /> について、<InlineMath math="|a_n - \alpha| \ge \varepsilon_0" /> となる <InlineMath math="n" /> が無限個ある。これらの項からなる部分列は有界であるから、ボルツァーノ＝ワイエルシュトラスの定理（Theorem 2.3-3）により収束する部分列を持ち、その極限 <InlineMath math="\beta" /> は <InlineMath math="|\beta - \alpha| \ge \varepsilon_0" /> をみたす。この <InlineMath math="\beta" /> は元の数列の集積点でもあるので、集積点が <InlineMath math="\alpha" /> のみであることに反する。よって <InlineMath math="a_n \to \alpha" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -81,7 +81,7 @@ export default function Section2_3_3_2() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ボルツァーノ・ワイエルシュトラスの定理の実解析的証明</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ボルツァーノ＝ワイエルシュトラスの定理の実解析的証明</h2>
 
             <p>
                 第2章で「完備性の同値命題」の1つとして紹介したこの定理は、実解析において絶大な威力を発揮します。「有界な数列は、どんなに出鱈目に振動していても、必ず最低1つの集積点を持つ（＝収束する部分列を隠し持っている）」という強力な存在定理です。
@@ -89,7 +89,7 @@ export default function Section2_3_3_2() {
 
 
             <p>
-                第2章では、ボルツァーノ・ワイエルシュトラスの定理を区間縮小法から証明しました。ここでは、「単調な部分列は必ず取り出せる」という補題を経由する別の証明を与えます。
+                第2章では、ボルツァーノ＝ワイエルシュトラスの定理を区間縮小法から証明しました。ここでは、「単調な部分列は必ず取り出せる」という補題を経由する別の証明を与えます。
             </p>
 
             <ContentBox type="lemma" title="Lemma 3.2-1 (単調部分列の存在)">
@@ -104,9 +104,9 @@ export default function Section2_3_3_2() {
             </ContentBox>
 
             <p>
-                この補題を使うと、ボルツァーノ・ワイエルシュトラスの定理は単調収束定理から直ちに従います。
+                この補題を使うと、ボルツァーノ＝ワイエルシュトラスの定理は単調収束定理から直ちに従います。
             </p>
-            <ContentBox type="theorem" title="Theorem 3.2-1 (ボルツァーノ・ワイエルシュトラスの定理)">
+            <ContentBox type="theorem" title="Theorem 3.2-1 (ボルツァーノ＝ワイエルシュトラスの定理)">
                 <p>
                     有界な実数列 <InlineMath math="\{x_n\}" /> は、必ず<strong>収束する部分列</strong>を持つ。
                 </p>
@@ -125,14 +125,14 @@ export default function Section2_3_3_2() {
 
 
             <ContentBox type="remark" title="部分列と収束の関係">
-                <p>数列が収束すれば、すべての部分列が同じ極限に収束します。逆に、収束しない有界な数列でも、収束する部分列は必ず存在します（ボルツァーノ・ワイエルシュトラスの定理）。「収束する部分列を取り出す」手法は、以降の章で最大値の存在や一様連続性などを示すときに繰り返し用いられます。</p>
+                <p>数列が収束すれば、すべての部分列が同じ極限に収束します。逆に、収束しない有界な数列でも、収束する部分列は必ず存在します（ボルツァーノ＝ワイエルシュトラスの定理）。「収束する部分列を取り出す」手法は、以降の章で最大値の存在や一様連続性などを示すときに繰り返し用いられます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>部分列</strong>とは、元の列から無限個の項を順番を保って取り出した新しい数列のことである。</li>
                     <li>部分列の極限値となる点を<strong>集積点</strong>と呼ぶ。</li>
-                    <li><strong>ボルツァーノ・ワイエルシュトラスの定理</strong>：有界な数列は、どんなに振動していても必ず収束する部分列（＝集積点）を持つ。これは実数の完備性を象徴する定理である。</li>
+                    <li><strong>ボルツァーノ＝ワイエルシュトラスの定理</strong>：有界な数列は、どんなに振動していても必ず収束する部分列（＝集積点）を持つ。これは実数の完備性を象徴する定理である。</li>
                 </ul>
             </ContentBox>
         </section>

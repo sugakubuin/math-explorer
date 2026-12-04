@@ -12,7 +12,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">べき級数の定義と収束円</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">べき級数の定義と収束区間</h2>
 
             <ContentBox type="definition" title="Definition 8.2-1 (べき級数)">
                 <p>
@@ -70,13 +70,13 @@ export default function PowerSeriesAndRadiusOfConvergence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">収束半径の計算（コーシー・アダマールの公式）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束半径の計算（コーシー＝アダマールの公式）</h2>
 
             <p>
-                収束半径 <InlineMath math="R" /> は、係数数列 <InlineMath math="a_n" /> の振る舞いから直接計算することができます。これを実解析における「上極限（limsup）」を用いて厳密に表現したものが、コーシー・アダマールの公式です。
+                収束半径 <InlineMath math="R" /> は、係数数列 <InlineMath math="a_n" /> の振る舞いから直接計算することができます。これを実解析における「上極限（limsup）」を用いて厳密に表現したものが、コーシー＝アダマールの公式です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 8.2-2 (コーシー・アダマールの公式)">
+            <ContentBox type="theorem" title="Theorem 8.2-2 (コーシー＝アダマールの公式)">
                 <p>
                     べき級数 <InlineMath math="\sum a_n x^n" /> の係数数列に対して、
                 </p>
@@ -126,7 +126,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">収束円の境界におけるデリケートな挙動</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束区間の端点におけるデリケートな挙動</h2>
 
             <p>
                 Theorem 8.2-1 において、<InlineMath math="|x| < R" /> と <InlineMath math="|x| > R" /> の場合は完全に決着がつきました。しかし、<strong>境界上の点（<InlineMath math="x = R" /> または <InlineMath math="x = -R" />）</strong>においてはどうでしょうか。
@@ -164,7 +164,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
 
 
             <p>
-                収束円の境界上で収束する場合には、和の値が境界に向かって連続に近づくことが知られています。
+                収束区間の端点上で収束する場合には、和の値が境界に向かって連続に近づくことが知られています。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-3 (アーベルの定理（Abel's theorem）)">
@@ -176,7 +176,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 <p><InlineMath math="x = Ry" />、<InlineMath math="a_nR^n" /> を新たに <InlineMath math="a_n" /> とおけば、<InlineMath math="R = 1" /> の場合に帰着される。<InlineMath math="s_n = \sum_{k=0}^{n}a_k" />、<InlineMath math="s = \lim s_n" /> とする。<InlineMath math="0 \le x < 1" /> のとき、アーベルの総和変形により</p>
                 <BlockMath math="\sum_{n=0}^{N}a_nx^n = (1 - x)\sum_{n=0}^{N-1}s_nx^n + s_Nx^N" />
                 <p className="mt-2">であり、<InlineMath math="N \to \infty" /> として <InlineMath math="f(x) = (1 - x)\sum_{n=0}^{\infty}s_nx^n" /> を得る。<InlineMath math="s = (1 - x)\sum_{n=0}^{\infty}sx^n" /> であるから、<InlineMath math="f(x) - s = (1 - x)\sum_{n=0}^{\infty}(s_n - s)x^n" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> を、<InlineMath math="n > N" /> ならば <InlineMath math="|s_n - s| < \varepsilon/2" /> となるようにとると、</p>
-                <BlockMath math="|f(x) - s| \le (1 - x)\sum_{n=0}^{N}|s_n - s| + \frac{\varepsilon}{2}(1 - x)\sum_{n > N}x^n \le (1 - x)\sum_{n=0}^{N}|s_n - s| + \frac{\varepsilon}{2}" />
+                <BlockMath math="\begin{aligned} |f(x) - s| &\le (1 - x)\sum_{n=0}^{N}|s_n - s| \\ &\quad + \frac{\varepsilon}{2}(1 - x)\sum_{n > N}x^n \\ &\le (1 - x)\sum_{n=0}^{N}|s_n - s| + \frac{\varepsilon}{2} \end{aligned}" />
                 <p className="mt-2">となる。右辺の第1項は <InlineMath math="x \to 1-" /> で <InlineMath math="0" /> に収束するので、<InlineMath math="x" /> が <InlineMath math="1" /> に十分近いとき <InlineMath math="|f(x) - s| < \varepsilon" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -193,14 +193,14 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 <BlockMath math="\dfrac{\pi}{4} = 1 - \dfrac{1}{3} + \dfrac{1}{5} - \cdots" />
             </ContentBox>
 
-            <ContentBox type="remark" title="収束円の境界と複素数への拡張">
-                <p>収束円の境界上では、収束することも発散することも起こりえます。べき級数を複素数の変数に拡張すると、収束する領域は収束円板になります（3-2 複素解析I）。</p>
+            <ContentBox type="remark" title="収束区間の端点と複素数への拡張">
+                <p>収束区間の端点上では、収束することも発散することも起こりえます。べき級数を複素数の変数に拡張すると、収束する領域は収束円板になります（3-2 複素解析I）。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>べき級数には、ある半径 <InlineMath math="R" /> が存在して、原点から距離 <InlineMath math="R" /> より内側では絶対収束し、外側では発散する（アーベルの補題）。</li>
-                    <li>収束半径 <InlineMath math="R" /> は、係数列からコーシー・アダマールの公式（上極限）などで決定できる。</li>
+                    <li>収束半径 <InlineMath math="R" /> は、係数列からコーシー＝アダマールの公式（上極限）などで決定できる。</li>
                     <li>境界 <InlineMath math="x = \pm R" /> での収束性は自明ではなく、級数の形によって個別の詳細な検証が必要となる。</li>
                     <li>収束半径は係数から求められ (Theorem 8.2-2、Proposition 8.2-1)、端点で収束する場合は和が端点の値に連続に近づく (Theorem 8.2-3)。</li>
                 </ul>

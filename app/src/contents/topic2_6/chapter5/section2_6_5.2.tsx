@@ -26,7 +26,7 @@ export default function GeneralVariationOfParameters() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Theorem 3.2-1 より <InlineMath math="W" /> は <InlineMath math="I" /> 上で 0 にならないので、<InlineMath math="W_k/W" /> は連続であり、<InlineMath math="v_k" /> は原始関数としてとれる。クラメルの公式より、<InlineMath math="(v_1', \ldots, v_n')" /> は連立1次方程式</p>
-                <BlockMath math="\sum_{k=1}^{n}v_k'\phi_k^{(j)} = 0 \ (0 \leq j \leq n - 2), \quad \sum_{k=1}^{n}v_k'\phi_k^{(n-1)} = q" />
+                <BlockMath math="\begin{aligned} \sum_{k=1}^{n}v_k'\phi_k^{(j)} &= 0 \ (0 \leq j \leq n - 2), \\ \sum_{k=1}^{n}v_k'\phi_k^{(n-1)} &= q \end{aligned}" />
                 <p className="mt-2">の解である。</p>
                 <p className="mt-2"><InlineMath math="j = 0, 1, \ldots, n - 1" /> について <InlineMath math="y_p^{(j)} = \sum_kv_k\phi_k^{(j)}" /> が成り立つことを帰納法で示す。<InlineMath math="j = 0" /> では定義そのものである。<InlineMath math="j - 1" />（<InlineMath math="j \leq n - 1" />）で成り立てば、積の微分法と上の連立方程式（<InlineMath math="j - 1 \leq n - 2" /> の式）により</p>
                 <BlockMath math="y_p^{(j)} = \sum_kv_k\phi_k^{(j)} + \sum_kv_k'\phi_k^{(j-1)} = \sum_kv_k\phi_k^{(j)}" />
@@ -82,7 +82,7 @@ export default function GeneralVariationOfParameters() {
                 <p><InlineMath math="y''' = q(x)" /> を考える。基本解系は <InlineMath math="\{1, x, x^2\}" />、<InlineMath math="W = 2" /> である（Example 3.2-1）。第1列に沿って展開すると</p>
                 <BlockMath math="W_1 = \det\begin{pmatrix} 0 & x & x^2 \\ 0 & 1 & 2x \\ q & 0 & 2 \end{pmatrix} = qx^2, \quad W_2 = \det\begin{pmatrix} 1 & 0 & x^2 \\ 0 & 0 & 2x \\ 0 & q & 2 \end{pmatrix} = -2xq, \quad W_3 = \det\begin{pmatrix} 1 & x & 0 \\ 0 & 1 & 0 \\ 0 & 0 & q \end{pmatrix} = q" />
                 <p className="mt-2">である。<InlineMath math="v_k(x) = \int_{x_0}^{x}W_k(t)/2\,dt" /> ととると</p>
-                <BlockMath math="y_p(x) = \int_{x_0}^{x}\left(\frac{t^2}{2} - xt + \frac{x^2}{2}\right)q(t)\,dt = \frac{1}{2}\int_{x_0}^{x}(x - t)^2q(t)\,dt" />
+                <BlockMath math="\begin{aligned} y_p(x) &= \int_{x_0}^{x}\left(\frac{t^2}{2} - xt + \frac{x^2}{2}\right)q(t)\,dt \\ &= \frac{1}{2}\int_{x_0}^{x}(x - t)^2q(t)\,dt \end{aligned}" />
                 <p className="mt-2">となる。これは <InlineMath math="q" /> を3回積分したものを1回の積分で表す公式（コーシーの反復積分公式）である。たとえば <InlineMath math="q = 1" />、<InlineMath math="x_0 = 0" /> なら <InlineMath math="y_p = \frac{1}{2}\int_0^x (x - t)^2\,dt = x^3/6" /> となり、確かに <InlineMath math="y_p''' = 1" /> である。</p>
 
             </ContentBox>

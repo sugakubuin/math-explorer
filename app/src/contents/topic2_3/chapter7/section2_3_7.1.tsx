@@ -33,7 +33,7 @@ export default function PointwiseConvergence() {
             <p>
                 数列の極限の <InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法の記号を用いてこの条件を書き下すと、次のような量化子の順序になります。
             </p>
-            <BlockMath math="\forall x \in I, \forall \varepsilon > 0, \exists N \in \mathbb{N} \text{ s.t. } \forall n \geq N, \, |f_n(x) - f(x)| < \varepsilon" />
+            <BlockMath math="\begin{aligned} &\forall x \in I, \forall \varepsilon > 0, \exists N \in \mathbb{N} \text{ s.t. } \\ &\quad \forall n \geq N, \, |f_n(x) - f(x)| < \varepsilon \end{aligned}" />
             <p>
                 ここで重要なのは、「十分先（<InlineMath math="N" />）」を決める際、<InlineMath math="\varepsilon" /> だけでなく、<strong>いまどの点 <InlineMath math="x" /> を見ているかによって番号 <InlineMath math="N" /> を変えてよい（<InlineMath math="N = N(\varepsilon, x)" />）</strong>という事実です。点 <InlineMath math="A" /> ではすぐに収束しても、点 <InlineMath math="B" /> ではなかなか収束しなくてもよい、という「各個撃破」のルールです。
             </p>

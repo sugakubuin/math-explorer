@@ -24,7 +24,7 @@ export default function OrderOfElements() {
 
             <ContentBox type="example" title="Example 2.3-1 (位数の計算)">
                 <p>(1) <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> の各元の位数は次のとおりである。</p>
-                <BlockMath math="\mathrm{ord}(\overline{0}) = 1, \ \mathrm{ord}(\overline{1}) = 6, \ \mathrm{ord}(\overline{2}) = 3, \ \mathrm{ord}(\overline{3}) = 2, \ \mathrm{ord}(\overline{4}) = 3, \ \mathrm{ord}(\overline{5}) = 6" />
+                <BlockMath math="\begin{aligned} \mathrm{ord}(\overline{0}) &= 1, \ \mathrm{ord}(\overline{1}) = 6, \ \mathrm{ord}(\overline{2}) \\ &= 3, \ \mathrm{ord}(\overline{3}) = 2, \ \mathrm{ord}(\overline{4}) \\ &= 3, \ \mathrm{ord}(\overline{5}) = 6 \end{aligned}" />
                 <p className="mt-2">たとえば <InlineMath math="\overline{4}" /> の倍数は <InlineMath math="\overline{4}, \overline{2}, \overline{0}" /> と進むので位数は <InlineMath math="3" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="S_3" /> では <InlineMath math="\mathrm{ord}(e) = 1" />、互換 3 個の位数は <InlineMath math="2" />、<InlineMath math="(1\,2\,3)" /> と <InlineMath math="(1\,3\,2)" /> の位数は <InlineMath math="3" /> である（Example 1.4-5 (1)）。</p>
                 <p className="mt-2">(3) <InlineMath math="GL_2(\mathbb{R})" /> で <InlineMath math="90^\circ" /> 回転の行列 <InlineMath math="R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" /> は <InlineMath math="R^2 = -I" />、<InlineMath math="R^4 = I" /> なので位数 <InlineMath math="4" /> である。一方 <InlineMath math="U = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}" /> は、帰納法で <InlineMath math="U^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}" /> となり、<InlineMath math="n \geq 1" /> で <InlineMath math="U^n \neq I" /> なので位数は無限大である。</p>

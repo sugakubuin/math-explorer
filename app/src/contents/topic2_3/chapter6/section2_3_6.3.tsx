@@ -105,7 +105,7 @@ export default function TaylorsTheorem() {
 
             <ContentBox type="theorem" title="Theorem 6.3-2 (テイラーの定理（ペアノ型剰余項, Peano remainder）)">
                 <p>関数 <InlineMath math="f" /> が <InlineMath math="a" /> の近くで <InlineMath math="n - 1" /> 回微分可能で、<InlineMath math="a" /> で <InlineMath math="n" /> 回微分可能であるとする。このとき、</p>
-                <BlockMath math="f(x) = \sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x - a)^k + o((x - a)^n) \quad (x \to a)" />
+                <BlockMath math="\begin{aligned} f(x) &= \sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x - a)^k + o((x - a)^n) \\ &\quad (x \to a) \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 

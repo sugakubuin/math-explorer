@@ -21,7 +21,7 @@ export default function Exercises2_6_Chapter3() {
                     <p><InlineMath math="L[y] = y'' + p(x)y' + q(x)y" /> とする。<InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> が <InlineMath math="L[y] = 0" /> の解ならば、任意の定数 <InlineMath math="c_1" />、<InlineMath math="c_2" /> について <InlineMath math="c_1\phi_1 + c_2\phi_2" /> も解であることを示せ（Theorem 3.1-1）。また、非線形方程式 <InlineMath math="y' = y^2" /> では、解 <InlineMath math="\phi(x) = -1/x" />（<InlineMath math="x > 0" />）の2倍 <InlineMath math="2\phi" /> が解でないことを確かめよ。</p>
                     <ExerciseSolution>
                         <p>導関数の線形性より</p>
-                        <BlockMath math="L[c_1\phi_1 + c_2\phi_2] = c_1\phi_1'' + c_2\phi_2'' + p(c_1\phi_1' + c_2\phi_2') + q(c_1\phi_1 + c_2\phi_2) = c_1L[\phi_1] + c_2L[\phi_2] = 0" />
+                        <BlockMath math="\begin{aligned} L[c_1\phi_1 + c_2\phi_2] &= c_1\phi_1'' + c_2\phi_2'' \\ &\quad + p(c_1\phi_1' + c_2\phi_2') + q(c_1\phi_1 + c_2\phi_2) \\ &= c_1L[\phi_1] + c_2L[\phi_2] = 0 \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="\phi = -1/x" /> については <InlineMath math="\phi' = 1/x^2 = \phi^2" /> なので解である。一方 <InlineMath math="(2\phi)' = 2/x^2" />、<InlineMath math="(2\phi)^2 = 4/x^2" /> であり、両者は一致しないので <InlineMath math="2\phi" /> は解でない。</p>
                     </ExerciseSolution>
@@ -112,7 +112,7 @@ export default function Exercises2_6_Chapter3() {
                     <p className="mt-2">が成り立つことを示せ。さらに、<InlineMath math="W" /> は <InlineMath math="I" /> 上で恒等的に 0 であるか、どの点でも 0 でないかのいずれかであることを示せ。（Theorem 3.2-2）</p>
                     <ExerciseSolution>
                         <p>積の微分法より、<InlineMath math="W' = \phi_1'\phi_2' + \phi_1\phi_2'' - \phi_1''\phi_2 - \phi_1'\phi_2' = \phi_1\phi_2'' - \phi_1''\phi_2" /> である。<InlineMath math="\phi_k'' = -p\phi_k' - q\phi_k" /> を代入すると</p>
-                        <BlockMath math="W' = \phi_1(-p\phi_2' - q\phi_2) - (-p\phi_1' - q\phi_1)\phi_2 = -p(\phi_1\phi_2' - \phi_1'\phi_2) = -pW" />
+                        <BlockMath math="\begin{aligned} W' &= \phi_1(-p\phi_2' - q\phi_2) - (-p\phi_1' - q\phi_1)\phi_2 \\ &= -p(\phi_1\phi_2' - \phi_1'\phi_2) = -pW \end{aligned}" />
                         <p className="mt-2">となる。<InlineMath math="E(x) = \exp\left(\int_{x_0}^{x}p(t)\,dt\right)" /> とおくと <InlineMath math="E' = pE" /> なので</p>
                         <BlockMath math="(EW)' = pEW + E(-pW) = 0" />
                         <p className="mt-2">であり、<InlineMath math="EW" /> は定数である。<InlineMath math="E(x_0) = 1" /> より <InlineMath math="E(x)W(x) = W(x_0)" /> となり、公式を得る。指数関数は正なので、<InlineMath math="W(x_0) = 0" /> なら <InlineMath math="W" /> は恒等的に 0 であり、<InlineMath math="W(x_0) \neq 0" /> ならどの点でも <InlineMath math="W \neq 0" /> である。</p>
@@ -124,7 +124,7 @@ export default function Exercises2_6_Chapter3() {
                     <p><InlineMath math="J" /> を開区間、<InlineMath math="a" />、<InlineMath math="b" /> を <InlineMath math="J" /> 上の連続関数とし、<InlineMath math="x_0 \in J" /> とする。初期値問題 <InlineMath math="y' = a(x)y + b(x)" />、<InlineMath math="y(x_0) = y_0" /> の最大解は <InlineMath math="J" /> 全体で定義されることを、グロンウォールの不等式を用いて示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x, y) = a(x)y + b(x)" /> と <InlineMath math="\partial f/\partial y = a(x)" /> は <InlineMath math="J \times \mathbb{R}" /> 上で連続なので、Theorem 3.4-1 より最大解 <InlineMath math="\phi" /> がただ一つ存在する。その最大存在区間を <InlineMath math="(\alpha, \beta)" /> とし、<InlineMath math="\beta < \sup J" /> と仮定する。<InlineMath math="[x_0, \beta]" /> は <InlineMath math="J" /> に含まれる有界閉区間なので、<InlineMath math="A = \max_{[x_0, \beta]}|a|" />、<InlineMath math="B = \max_{[x_0, \beta]}|b|" /> が存在する。<InlineMath math="x_0 \leq x < \beta" /> で</p>
-                        <BlockMath math="|\phi(x)| = \left|y_0 + \int_{x_0}^{x}\bigl(a(t)\phi(t) + b(t)\bigr)dt\right| \leq |y_0| + B(\beta - x_0) + A\int_{x_0}^{x}|\phi(t)|\,dt" />
+                        <BlockMath math="\begin{aligned} |\phi(x)| &= \left|y_0 + \int_{x_0}^{x}\bigl(a(t)\phi(t) + b(t)\bigr)dt\right| \\ &\leq |y_0| + B(\beta - x_0) + A\int_{x_0}^{x}|\phi(t)|\,dt \end{aligned}" />
                         <p className="mt-2">である。各 <InlineMath math="x_1 \in [x_0, \beta)" /> について <InlineMath math="[x_0, x_1]" /> 上で Lemma 2.3-2 を適用すると</p>
                         <BlockMath math="|\phi(x)| \leq \bigl(|y_0| + B(\beta - x_0)\bigr)e^{A(\beta - x_0)}" />
                         <p className="mt-2">であり、右辺は <InlineMath math="x_1" /> によらない。よって <InlineMath math="\phi" /> は <InlineMath math="[x_0, \beta)" /> 上で有界であり、Corollary 3.4-1 に反する。したがって <InlineMath math="\beta = \sup J" /> であり、左端についても同様に <InlineMath math="\alpha = \inf J" /> である。</p>

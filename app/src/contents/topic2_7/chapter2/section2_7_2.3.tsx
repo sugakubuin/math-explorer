@@ -89,8 +89,8 @@ export default function ExtendedEuclideanAlgorithm() {
 
             <ContentBox type="proof" title="Proof">
                 <p>ベズーの等式（Theorem 2.1-1）より <InlineMath math="as + mt = 1" /> となる整数 <InlineMath math="s, t" /> があり、これは拡張ユークリッド法で求められる（Proposition 2.3-1）。<InlineMath math="s" /> を <InlineMath math="m" /> で割った商を <InlineMath math="q" />、余りを <InlineMath math="x" /> とし、<InlineMath math="s = mq + x" />、<InlineMath math="0 \leq x < m" /> とする。すると</p>
-                <BlockMath math="ax - 1 = a(s - mq) - 1 = (as - 1) - amq = -mt - amq = m(-t - aq)" />
-                <p className="mt-2">なので <InlineMath math="ax = m(-t - aq) + 1" /> であり、<InlineMath math="m \geq 2" /> より <InlineMath math="0 \leq 1 < m" /> だから、除算の原理の一意性（Theorem 1.3-1）により <InlineMath math="ax" /> を <InlineMath math="m" /> で割った余りは <InlineMath math="1" /> である。<InlineMath math="x = 0" /> なら <InlineMath math="ax = 0" /> の余りは <InlineMath math="0" /> になるので、<InlineMath math="x \neq 0" />、すなわち <InlineMath math="1 \leq x \leq m - 1" /> である。</p>
+                <BlockMath math="\begin{aligned} ax - 1 &= a(s - mq) - 1 \\ &= (as - 1) - amq = -mt - amq \\ &= m(-t - aq) \end{aligned}" />
+                <p className="mt-2">なので <InlineMath math="ax = m(-t - aq) + 1" /> であり、<InlineMath math="m \geq 2" /> より <InlineMath math="0 \leq 1 < m" /> だから、除法の原理の一意性（Theorem 1.3-1）により <InlineMath math="ax" /> を <InlineMath math="m" /> で割った余りは <InlineMath math="1" /> である。<InlineMath math="x = 0" /> なら <InlineMath math="ax = 0" /> の余りは <InlineMath math="0" /> になるので、<InlineMath math="x \neq 0" />、すなわち <InlineMath math="1 \leq x \leq m - 1" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -29,7 +29,7 @@ export default function GeneralSolutionOfOrderN() {
                 <p className="mt-2">一次独立性を示す。実数 <InlineMath math="c_{jk}" />、<InlineMath math="a_{lk}" />、<InlineMath math="b_{lk}" /> について</p>
                 <BlockMath math="\sum_{j,k}c_{jk}x^ke^{\lambda_jx} + \sum_{l,k}x^ke^{\alpha_lx}\bigl(a_{lk}\cos\beta_lx + b_{lk}\sin\beta_lx\bigr) = 0" />
                 <p className="mt-2">とする。<InlineMath math="\cos\theta = (e^{i\theta} + e^{-i\theta})/2" />、<InlineMath math="\sin\theta = (e^{i\theta} - e^{-i\theta})/(2i)" /> を使うと</p>
-                <BlockMath math="e^{\alpha x}(a\cos\beta x + b\sin\beta x) = \frac{a - ib}{2}e^{(\alpha + i\beta)x} + \frac{a + ib}{2}e^{(\alpha - i\beta)x}" />
+                <BlockMath math="\begin{aligned} e^{\alpha x}(a\cos\beta x + b\sin\beta x) &= \frac{a - ib}{2}e^{(\alpha + i\beta)x} \\ &\quad + \frac{a + ib}{2}e^{(\alpha - i\beta)x} \end{aligned}" />
                 <p className="mt-2">と書けるので、関係式は、相異なる複素数 <InlineMath math="\lambda_j" />、<InlineMath math="\alpha_l \pm i\beta_l" /> と複素数係数の多項式による <InlineMath math="\sum_\mu P_\mu(x)e^{\mu x} = 0" /> の形になる。Theorem 4.2-2 の証明の主張は、§4.3 で述べたとおり複素数の指数と複素数係数の多項式に対しても成り立つ（<InlineMath math="|e^{\mu x}| = e^{(\operatorname{Re}\mu)x} \neq 0" /> であることにも注意する）。よってすべての <InlineMath math="P_\mu" /> は 0 である。</p>
                 <p className="mt-2"><InlineMath math="e^{\lambda_jx}" /> の係数多項式が 0 であることから <InlineMath math="c_{jk} = 0" /> である。<InlineMath math="e^{(\alpha_l + i\beta_l)x}" /> の係数多項式が 0 であることから <InlineMath math="(a_{lk} - ib_{lk})/2 = 0" />、すなわち <InlineMath math="a_{lk} = b_{lk} = 0" /> である。したがって <InlineMath math="n" /> 個の関数は一次独立であり、解空間の次元は <InlineMath math="n" /> なので基本解系をなす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -43,7 +43,7 @@ export default function GeneralSolutionOfOrderN() {
 
             <ContentBox type="example" title="Example 4.4-1 (実重根と複素根の混在)">
                 <p><InlineMath math="y^{(4)} - 2y''' + 5y'' - 8y' + 4y = 0" /> を考える。特性多項式は</p>
-                <BlockMath math="\lambda^4 - 2\lambda^3 + 5\lambda^2 - 8\lambda + 4 = (\lambda^2 - 2\lambda + 1)(\lambda^2 + 4) = (\lambda - 1)^2(\lambda^2 + 4)" />
+                <BlockMath math="\begin{aligned} \lambda^4 - 2\lambda^3 + 5\lambda^2 - 8\lambda + 4 &= (\lambda^2 - 2\lambda + 1)(\lambda^2 + 4) \\ &= (\lambda - 1)^2(\lambda^2 + 4) \end{aligned}" />
                 <p className="mt-2">と因数分解できる（右辺を展開して確かめられる）。根は <InlineMath math="1" />（2重根）と <InlineMath math="\pm 2i" /> である。Theorem 4.4-1 より基本解系は <InlineMath math="\{e^x, xe^x, \cos 2x, \sin 2x\}" /> であり、一般解は</p>
                 <BlockMath math="y = (c_1 + c_2x)e^x + c_3\cos 2x + c_4\sin 2x" />
                 <p className="mt-2">である。</p>
@@ -55,7 +55,7 @@ export default function GeneralSolutionOfOrderN() {
             </p>
 
             <ContentBox type="remark" title="特性方程式の根を求める難しさ">
-                <p>2次方程式には解の公式があり、3次・4次方程式にもカルダノやフェラーリの公式があります。しかし5次以上の方程式には、係数の四則演算とべき根だけで根を表す一般的な公式が存在しません（アーベル・ルフィニの定理）。そのため実際の応用では、特性方程式の根を数値計算で求めます。また、根がすべて負の実部をもつかどうかだけを知りたい場合には、根を求めずに係数から判定する方法（ラウス・フルビッツの判定法）もあり、§7.2 の安定性の判定と関係しています。</p>
+                <p>2次方程式には解の公式があり、3次・4次方程式にもカルダノやフェラーリの公式があります。しかし5次以上の方程式には、係数の四則演算とべき根だけで根を表す一般的な公式が存在しません（アーベル＝ルフィニの定理）。そのため実際の応用では、特性方程式の根を数値計算で求めます。また、根がすべて負の実部をもつかどうかだけを知りたい場合には、根を求めずに係数から判定する方法（ラウス＝フルビッツの判定法）もあり、§7.2 の安定性の判定と関係しています。</p>
 
             </ContentBox>
 
@@ -71,7 +71,7 @@ export default function GeneralSolutionOfOrderN() {
                 <p><InlineMath math="\omega > 0" /> とし、抵抗のない場合の方程式 <InlineMath math="y'' + \omega^2y = 0" /> を考える。特性根は <InlineMath math="\pm i\omega" /> であり、一般解は</p>
                 <BlockMath math="y = c_1\cos\omega x + c_2\sin\omega x" />
                 <p className="mt-2">である。<InlineMath math="(c_1, c_2) \neq (0, 0)" /> のとき、<InlineMath math="A = \sqrt{c_1^2 + c_2^2}" /> とし、<InlineMath math="\cos\varphi = c_1/A" />、<InlineMath math="\sin\varphi = c_2/A" /> となる角 <InlineMath math="\varphi" /> をとると、加法定理より</p>
-                <BlockMath math="A\cos(\omega x - \varphi) = A(\cos\omega x\cos\varphi + \sin\omega x\sin\varphi) = c_1\cos\omega x + c_2\sin\omega x" />
+                <BlockMath math="\begin{aligned} A\cos(\omega x - \varphi) &= A(\cos\omega x\cos\varphi + \sin\omega x\sin\varphi) \\ &= c_1\cos\omega x + c_2\sin\omega x \end{aligned}" />
                 <p className="mt-2">となる。解は振幅 <InlineMath math="A" />、初期位相 <InlineMath math="\varphi" />、周期 <InlineMath math="2\pi/\omega" /> の単振動である。</p>
 
             </ContentBox>

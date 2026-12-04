@@ -6,8 +6,7 @@ export default function DeMoivreAndRoots() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                複素数の積が「偏角の和」になるという性質は、同じ複素数を何度も掛ける「累乗」の計算において非常に強力な威力を発揮します。
-                ここでは、複素数の <InlineMath math="n" /> 乗に関する重要な定理と、その逆操作である <InlineMath math="n" /> 乗根の幾何学的配置について学びます。
+                極形式による積の公式を繰り返し用いると、累乗が簡単に計算できます。本節ではド・モアブルの定理を示し、それを用いて方程式 <InlineMath math="w^n = z" /> の解をすべて求めます。解は複素平面上で正多角形の頂点に並びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,119 +14,141 @@ export default function DeMoivreAndRoots() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ド・モアブルの定理</h2>
 
             <p>
-                極形式の積の性質を <InlineMath math="n" /> 回繰り返すことで、次の定理が得られます。
+                Proposition 1.2-2 を同じ数について繰り返し用いると、次の公式が得られます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (ド・モアブルの定理)">
-                <p>
-                    任意の整数 <InlineMath math="n" /> に対して、次の等式が成り立つ：
-                    <BlockMath math="(\cos \theta + i \sin \theta)^n = \cos n\theta + i \sin n\theta" />
-                </p>
+                <p>任意の実数 <InlineMath math="\theta" /> と任意の整数 <InlineMath math="n" /> に対して</p>
+                <BlockMath math="(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta" />
+                <p className="mt-2">が成り立つ。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、<InlineMath math="n" /> が正の整数の場合について、数学的帰納法で示す。
-                </p>
-                <ul className="list-inside space-y-2">
-                    <li>
-                        <InlineMath math="n=1" /> のとき：
-                        <InlineMath math="\text{LHS} = (\cos \theta + i \sin \theta)^1 = \cos \theta + i \sin \theta = \text{RHS}" /> となり成立する。
-                    </li>
-                    <li>
-                        <InlineMath math="n=k" /> での成立を仮定すると、<InlineMath math="n=k+1" /> のとき：
-                        <BlockMath math="\begin{aligned} &(\cos \theta + i \sin \theta)^{k+1} \\ &= (\cos \theta + i \sin \theta)^k (\cos \theta + i \sin \theta) \\ &= (\cos k\theta + i \sin k\theta) (\cos \theta + i \sin \theta) \quad (\text{仮定より}) \\ &= (\cos k\theta \cos \theta - \sin k\theta \sin \theta) \\ &\quad + i(\sin k\theta \cos \theta + \cos k\theta \sin \theta) \\ &= \cos(k+1)\theta + i\sin(k+1)\theta \quad (\text{加法定理より}) \end{aligned}" />
-                    </li>
-                </ul>
-                <p className="mt-4">
-                    よって、すべての正の整数 <InlineMath math="n" /> について成り立つ。
-                    <InlineMath math="n=0" /> のときは両辺ともに <InlineMath math="1" /> となり成立し、
-                    負の整数については <InlineMath math="n = -m" /> （<InlineMath math="m > 0" />）とおくことで、同様に加法定理を用いて示すことができる。
-                </p>
+                <p><InlineMath math="n \ge 0" /> のときを <InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 0" /> では両辺とも <InlineMath math="1" /> である。<InlineMath math="n" /> で成り立つとすると、Proposition 1.2-2 より</p>
+                <BlockMath math="\begin{aligned} (\cos\theta + i\sin\theta)^{n+1} &= (\cos n\theta + i\sin n\theta)(\cos\theta + i\sin\theta) \\ &= \cos(n + 1)\theta + i\sin(n + 1)\theta \end{aligned}" />
+                <p className="mt-2">となり、<InlineMath math="n + 1" /> でも成り立つ。</p>
+                <p className="mt-2"><InlineMath math="n = -m" />（<InlineMath math="m > 0" />）のときは、Proposition 1.2-2 の商の公式を <InlineMath math="z = 1 = \cos 0 + i\sin 0" /> に適用して</p>
+                <BlockMath math="\frac{1}{\cos m\theta + i\sin m\theta} = \cos(-m\theta) + i\sin(-m\theta)" />
+                <p className="mt-2">となる。前半より左辺の分母は <InlineMath math="(\cos\theta + i\sin\theta)^m" /> なので、左辺は <InlineMath math="(\cos\theta + i\sin\theta)^{-m}" /> であり、主張が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="オイラーの公式との関係">
-                <p>
-                    後に詳しく学ぶ<strong>オイラーの公式</strong> <InlineMath math="e^{i\theta} = \cos \theta + i \sin \theta" /> を認めれば、この定理は指数法則
-                    <BlockMath math="(e^{i\theta})^n = e^{in\theta}" />
-                    として自明なものになります。以降、複素数の計算を簡潔にするために <InlineMath math="z = re^{i\theta}" /> という表記を積極的に用いていきます。
-                </p>
+            <p>
+                ド・モアブルの定理を使うと、累乗の計算と三角関数の倍角公式の導出が同時にできます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.3-1 (累乗の計算と3倍角の公式)">
+                <p><InlineMath math="1 + i = \sqrt{2}(\cos(\pi/4) + i\sin(\pi/4))" /> なので</p>
+                <BlockMath math="\begin{aligned} (1 + i)^{10} &= (\sqrt{2})^{10}\left(\cos\frac{10\pi}{4} + i\sin\frac{10\pi}{4}\right) \\ &= 32\left(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}\right) = 32i \end{aligned}" />
+                <p className="mt-2">である。次に <InlineMath math="c = \cos\theta" />、<InlineMath math="s = \sin\theta" /> とおくと、<InlineMath math="n = 3" /> の場合の左辺を二項展開して</p>
+                <BlockMath math="\begin{aligned} (c + is)^3 &= c^3 + 3ic^2 s - 3cs^2 - is^3 \\ &= (c^3 - 3cs^2) + i(3c^2 s - s^3) \end{aligned}" />
+                <p className="mt-2">である。これを <InlineMath math="\cos 3\theta + i\sin 3\theta" /> と比べ、<InlineMath math="s^2 = 1 - c^2" />、<InlineMath math="c^2 = 1 - s^2" /> を代入すると</p>
+                <BlockMath math="\cos 3\theta = 4\cos^3\theta - 3\cos\theta, \qquad \sin 3\theta = 3\sin\theta - 4\sin^3\theta" />
+                <p className="mt-2">を得る。</p>
+
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.3-1 (高次累乗の計算)">
-                <p>
-                    <InlineMath math="(\cos 15^\circ + i \sin 15^\circ)^{12}" /> を計算せよ。
-                </p>
-                <p>
-                    ド・モアブルの定理より、
-                    <BlockMath math="\begin{aligned} (\cos 15^\circ + i \sin 15^\circ)^{12} &= \cos(12 \times 15^\circ) + i \sin(12 \times 15^\circ) \\ &= \cos 180^\circ + i \sin 180^\circ \\ &= -1 \end{aligned}" />
-                    となります。
-                </p>
+            <p>
+                ド・モアブルの定理は、累乗の写像の幾何学的な姿を教えてくれます。
+            </p>
+
+            <ContentBox type="remark" title="累乗の写像の幾何学的意味">
+                <p><InlineMath math="z = r(\cos\theta + i\sin\theta)" /> なら <InlineMath math="z^n = r^n(\cos n\theta + i\sin n\theta)" /> です。つまり写像 <InlineMath math="z \mapsto z^n" /> は、絶対値を <InlineMath math="n" /> 乗し、偏角を <InlineMath math="n" /> 倍します。単位円周上の点 <InlineMath math="\cos\theta + i\sin\theta" /> は <InlineMath math="z^n" /> によって単位円周上の点に写り、<InlineMath math="\theta" /> が <InlineMath math="0" /> から <InlineMath math="2\pi" /> まで動いて <InlineMath math="z" /> が円周を1周する間に、<InlineMath math="z^n" /> は円周を <InlineMath math="n" /> 周します。この「<InlineMath math="n" /> 周する」という性質は、Chapter 4 で導入する回転数や、Chapter 7 の偏角の原理で中心的な役割を果たします。</p>
+
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">複素数の n 乗根</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="n" /> 乗根と <InlineMath math="1" /> の <InlineMath math="n" /> 乗根</h2>
 
             <p>
-                実数の範囲では、1 の 3 乗根は 1 だけでしたが、複素数の範囲では、 <InlineMath math="n" /> 次方程式は常に <InlineMath math="n" /> 個の解を持ちます。
+                ド・モアブルの定理を逆向きに使うと、<InlineMath math="n" /> 乗して与えられた数になる複素数をすべて求めることができます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 1.3-2 (n 乗根とその配置)">
-                <p>
-                    <InlineMath math="z = re^{i\theta}" /> （ <InlineMath math="z \neq 0" /> ）の <InlineMath math="n" /> 乗根、すなわち方程式 <InlineMath math="w^n = z" /> の解はちょうど <InlineMath math="n" /> 個存在し、次のように与えられる：
-                    <BlockMath math="w_k = r^{1/n} \exp\left( i \frac{\theta + 2\pi k}{n} \right) \quad (k = 0, 1, \dots, n-1)" />
-                </p>
-                <p className="mt-4">
-                    <strong>幾何学的特徴</strong>：
-                    これらの解 <InlineMath math="w_k" /> は、複素平面上において、半径 <InlineMath math="r^{1/n}" /> の円に内接する<strong>正 n 角形</strong>の頂点に配置される。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 1.3-2 (<InlineMath math="n" /> 乗根)</span>}>
+                <p><InlineMath math="n \ge 1" /> を整数とし、<InlineMath math="z = r(\cos\theta + i\sin\theta) \neq 0" /> とする。方程式 <InlineMath math="w^n = z" /> を満たす <InlineMath math="w" /> は、ちょうど <InlineMath math="n" /> 個あり、</p>
+                <BlockMath math="\begin{aligned} w_k &= r^{1/n}\left(\cos\frac{\theta + 2k\pi}{n} + i\sin\frac{\theta + 2k\pi}{n}\right) \\ &\qquad (k = 0, 1, \ldots, n - 1) \end{aligned}" />
+                <p className="mt-2">で与えられる。ここで <InlineMath math="r^{1/n}" /> は正の実数の <InlineMath math="n" /> 乗根である。これらを <InlineMath math="z" /> の<b><InlineMath math="n" /> 乗根（<InlineMath math="n" />-th root）</b>という。</p>
+
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    方程式を解くために、求める複素数を <InlineMath math="w = R e^{i\phi}" /> （<InlineMath math="R > 0" />）とおく。
-                    ド・モアブルの定理より、
-                    <BlockMath math="w^n = (R e^{i\phi})^n = R^n e^{in\phi}" />
-                    これが <InlineMath math="z = r e^{i\theta}" /> と一致することから、
-                    <BlockMath math="R^n = r, \quad n\phi = \theta + 2\pi k \quad (k \in \mathbb{Z})" />
-                    を得る。これより、
-                    <BlockMath math="R = r^{1/n}, \quad \phi = \frac{\theta + 2\pi k}{n}" />
-                    となる。<InlineMath math="k" /> が <InlineMath math="0" /> から <InlineMath math="n-1" /> までの範囲で異なる <InlineMath math="n" /> 個の複素数が得られ、<InlineMath math="k=n" /> 以降はこれらが繰り返される。
-                </p>
+                <p>ド・モアブルの定理より <InlineMath math="w_k^n = r(\cos(\theta + 2k\pi) + i\sin(\theta + 2k\pi)) = z" /> なので、各 <InlineMath math="w_k" /> は解である。逆に <InlineMath math="w" /> が解なら <InlineMath math="w \neq 0" /> なので <InlineMath math="w = \rho(\cos\varphi + i\sin\varphi)" /> と書け、<InlineMath math="w^n = \rho^n(\cos n\varphi + i\sin n\varphi) = z" /> となる。絶対値を比べて <InlineMath math="\rho^n = r" />、すなわち <InlineMath math="\rho = r^{1/n}" /> である。また <InlineMath math="\cos n\varphi = \cos\theta" /> かつ <InlineMath math="\sin n\varphi = \sin\theta" /> なので、ある整数 <InlineMath math="m" /> により <InlineMath math="n\varphi = \theta + 2m\pi" /> となる。<InlineMath math="m" /> を <InlineMath math="n" /> で割った余りを <InlineMath math="k" /> とすると、<InlineMath math="\varphi" /> と <InlineMath math="(\theta + 2k\pi)/n" /> の差は <InlineMath math="2\pi" /> の整数倍なので <InlineMath math="w = w_k" /> である。最後に、<InlineMath math="0 \le k < l \le n - 1" /> なら2つの偏角の差 <InlineMath math="2(l - k)\pi/n" /> は <InlineMath math="0" /> より大きく <InlineMath math="2\pi" /> より小さいので、<InlineMath math="w_k \neq w_l" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.3-2 (16 の 4 乗根)">
-                <p>
-                    方程式 <InlineMath math="w^4 = -16" /> を解け。
-                </p>
-                <p>
-                    -16 を極形式で表すと <InlineMath math="-16 = 16e^{i\pi}" /> である。したがって <InlineMath math="n=4, \, r=16, \, \theta=\pi" /> として公式を適用すると：
-                    <BlockMath math="w_k = 16^{1/4} \exp\left( i \frac{\pi + 2\pi k}{4} \right) = 2 \exp\left( i \frac{\pi + 2\pi k}{4} \right)" />
-                    <InlineMath math="k = 0, 1, 2, 3" /> を代入すると：
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li><InlineMath math="w_0 = 2e^{i\pi/4} = \sqrt{2} + \sqrt{2}i" /></li>
-                    <li><InlineMath math="w_1 = 2e^{i3\pi/4} = -\sqrt{2} + \sqrt{2}i" /></li>
-                    <li><InlineMath math="w_2 = 2e^{i5\pi/4} = -\sqrt{2} - \sqrt{2}i" /></li>
-                    <li><InlineMath math="w_3 = 2e^{i7\pi/4} = \sqrt{2} - \sqrt{2}i" /></li>
-                </ul>
-                <p className="mt-2">
-                    これらは原点中心、半径 2 の円に内接し、各辺が軸と <InlineMath math="45^\circ" /> 傾いた正方形の頂点になっています。
-                </p>
+            <p>
+                <InlineMath math="n" /> 個の解はすべて半径 <InlineMath math="r^{1/n}" /> の円周上にあり、偏角は <InlineMath math="2\pi/n" /> ずつずれています。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 1.3-2 (<InlineMath math="w^4 = -16" /> の解)</span>}>
+                <p><InlineMath math="-16 = 16(\cos\pi + i\sin\pi)" /> なので、解は <InlineMath math="w_k = 2(\cos((\pi + 2k\pi)/4) + i\sin((\pi + 2k\pi)/4))" />（<InlineMath math="k = 0, 1, 2, 3" />）であり、偏角は <InlineMath math="\pi/4" />、<InlineMath math="3\pi/4" />、<InlineMath math="5\pi/4" />、<InlineMath math="7\pi/4" /> である。具体的には</p>
+                <BlockMath math="\begin{aligned} w_0 &= \sqrt{2}(1 + i), \\ w_1 &= \sqrt{2}(-1 + i), \\ w_2 &= \sqrt{2}(-1 - i), \\ w_3 &= \sqrt{2}(1 - i) \end{aligned}" />
+                <p className="mt-2">である。これらは半径 <InlineMath math="2" /> の円周上に <InlineMath math="\pi/2" /> ずつの間隔で並び、原点を中心とする正方形の頂点をなす。検算として <InlineMath math="w_0^2 = 2(1 + i)^2 = 4i" />、<InlineMath math="w_0^4 = (4i)^2 = -16" /> である。</p>
+
             </ContentBox>
+
+            <p>
+                とくに <InlineMath math="z = 1" /> の場合は、方程式を解くうえで基本的な役割を果たします。
+            </p>
+
+            <ContentBox type="definition" title={<span>Definition 1.3-1 (<InlineMath math="1" /> の <InlineMath math="n" /> 乗根)</span>}>
+                <p><InlineMath math="w^n = 1" /> の <InlineMath math="n" /> 個の解を<b><InlineMath math="1" /> の <InlineMath math="n" /> 乗根（<InlineMath math="n" />-th roots of unity）</b>という。<InlineMath math="\omega = \cos(2\pi/n) + i\sin(2\pi/n)" /> とおくと、Theorem 1.3-2 とド・モアブルの定理より、<InlineMath math="1" /> の <InlineMath math="n" /> 乗根は <InlineMath math="1, \omega, \omega^2, \ldots, \omega^{n-1}" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 1.3-3 (<InlineMath math="1" /> の3乗根)</span>}>
+                <p><InlineMath math="n = 3" /> では <InlineMath math="\omega = \cos(2\pi/3) + i\sin(2\pi/3) = (-1 + \sqrt{3}i)/2" />、<InlineMath math="\omega^2 = \cos(4\pi/3) + i\sin(4\pi/3) = (-1 - \sqrt{3}i)/2" /> である。<InlineMath math="1" />、<InlineMath math="\omega" />、<InlineMath math="\omega^2" /> は単位円周上に <InlineMath math="2\pi/3" /> ずつ並び、単位円に内接する正三角形の頂点をなす。和は <InlineMath math="1 + (-1 + \sqrt{3}i)/2 + (-1 - \sqrt{3}i)/2 = 0" /> である。</p>
+
+            </ContentBox>
+
+            <p>
+                例で見た「和が <InlineMath math="0" /> になる」性質は、一般の <InlineMath math="n" /> でも成り立ちます。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 1.3-1 (<InlineMath math="1" /> の <InlineMath math="n" /> 乗根の性質)</span>}>
+                <p><InlineMath math="n \ge 2" /> とし、<InlineMath math="\omega = \cos(2\pi/n) + i\sin(2\pi/n)" /> とする。</p>
+                <p className="mt-2">(1) <InlineMath math="1 + \omega + \omega^2 + \cdots + \omega^{n-1} = 0" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="z \neq 0" /> とし、<InlineMath math="w_0" /> を <InlineMath math="w^n = z" /> の解の1つとする。このとき <InlineMath math="w^n = z" /> の解全体は <InlineMath math="w_0, w_0\omega, \ldots, w_0\omega^{n-1}" /> である。</p>
+
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="n \ge 2" /> なので <InlineMath math="\omega \neq 1" /> であり、等比数列の和の公式（体の演算だけで示されるので複素数でも成り立つ）より</p>
+                <BlockMath math="1 + \omega + \cdots + \omega^{n-1} = \frac{1 - \omega^n}{1 - \omega} = \frac{1 - 1}{1 - \omega} = 0" />
+                <p className="mt-2">である。</p>
+                <p className="mt-2">(2) <InlineMath math="(w_0\omega^k)^n = w_0^n(\omega^n)^k = z" /> なので、各 <InlineMath math="w_0\omega^k" /> は解である。これらは <InlineMath math="\omega^k" /> が相異なるので相異なる <InlineMath math="n" /> 個の解であり、Theorem 1.3-2 より解はちょうど <InlineMath math="n" /> 個なので、これで全部である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p>
+                和が <InlineMath math="0" /> になる性質の実部を読むと、三角関数の値が求まります。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 1.3-4 (<InlineMath math="\cos(2\pi/5)" /> の値)</span>}>
+                <p><InlineMath math="n = 5" /> とし <InlineMath math="c_k = \cos(2k\pi/5)" /> とおく。Proposition 1.3-1 (1) の実部をとると <InlineMath math="1 + c_1 + c_2 + c_3 + c_4 = 0" /> であり、<InlineMath math="c_4 = \cos(8\pi/5) = \cos(2\pi/5) = c_1" />、<InlineMath math="c_3 = c_2" /> なので <InlineMath math="c_1 + c_2 = -1/2" /> である。倍角の公式 <InlineMath math="c_2 = 2c_1^2 - 1" /> を代入すると <InlineMath math="4c_1^2 + 2c_1 - 1 = 0" /> となり、<InlineMath math="c_1 > 0" /> より</p>
+                <BlockMath math="\cos\frac{2\pi}{5} = \frac{-1 + \sqrt{5}}{4}" />
+                <p className="mt-2">を得る。</p>
+
+            </ContentBox>
+
+            <p>
+                本節の要点をまとめます。
+            </p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>ド・モアブルの定理</strong>：極形式の <InlineMath math="n" /> 乗において、角度が <InlineMath math="n" /> 倍になる。累乗計算の強力な武器。</li>
-                    <li><strong>n 乗根の多価性</strong>：複素数の <InlineMath math="n" /> 乗根は常に <InlineMath math="n" /> 個存在する。</li>
-                    <li><strong>正 n 角形の配置</strong>： <InlineMath math="n" /> 乗根を複素平面上に並べると、美しい対称性を持った正 <InlineMath math="n" /> 角形が現れる。</li>
+                    <li>ド・モアブルの定理 <InlineMath math="(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta" /> は、すべての整数 <InlineMath math="n" /> で成り立つ。</li>
+                    <li><InlineMath math="z^n" /> は絶対値を <InlineMath math="n" /> 乗し偏角を <InlineMath math="n" /> 倍する写像であり、単位円周を <InlineMath math="n" /> 周する。</li>
+                    <li><InlineMath math="0" /> でない複素数の <InlineMath math="n" /> 乗根はちょうど <InlineMath math="n" /> 個あり、原点中心の正 <InlineMath math="n" /> 角形の頂点に並ぶ。</li>
+                    <li><InlineMath math="1" /> の <InlineMath math="n" /> 乗根の和は <InlineMath math="0" /> であり、<InlineMath math="w^n = z" /> の解は1つの解に <InlineMath math="1" /> の <InlineMath math="n" /> 乗根を掛けたもの全体である。</li>
                 </ul>
             </ContentBox>
         </section>

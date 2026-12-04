@@ -18,7 +18,7 @@ export default function FastExponentiation() {
             </p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (反復二乗法)">
-                <p>正の整数 <InlineMath math="n" /> を2進法で <InlineMath math="n = \sum_{i=0}^{L} b_i 2^i" />（<InlineMath math="b_i \in \{0, 1\}" />、<InlineMath math="b_L = 1" />）と表す。<InlineMath math="a^n \bmod m" /> を、次の手順で計算する方法を<b>反復二乗法（repeated squaring）</b>という。<b>反復自乗法</b>、<b>バイナリ法（binary method）</b>、<b>square-and-multiply 法</b>とも呼ぶ。</p>
+                <p>正の整数 <InlineMath math="n" /> を2進法で <InlineMath math="n = \sum_{i=0}^{L} b_i 2^i" />（<InlineMath math="b_i \in \{0, 1\}" />、<InlineMath math="b_L = 1" />）と表す。<InlineMath math="a^n \bmod m" /> を、次の手順で計算する方法を<b>反復二乗法（repeated squaring）</b>という。<b>繰り返し二乗法</b>、<b>バイナリ法（binary method）</b>、<b>square-and-multiply 法</b>とも呼ぶ。</p>
                 <p className="mt-2">(1) <InlineMath math="c_0 = a \bmod m" /> とし、<InlineMath math="i = 1, \ldots, L" /> について <InlineMath math="c_i = c_{i-1}^2 \bmod m" /> を順に求める。すると <InlineMath math="c_i \equiv a^{2^i} \pmod{m}" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="b_i = 1" /> である <InlineMath math="i" /> についての <InlineMath math="c_i" /> をすべて掛け合わせ、<InlineMath math="m" /> で割った余りを求める。</p>
 
@@ -26,7 +26,7 @@ export default function FastExponentiation() {
 
             <ContentBox type="example" title={<span>Example 5.4-1 (<InlineMath math="3^{19} \bmod 7" /> の計算)</span>}>
                 <p><InlineMath math="19 = 16 + 2 + 1 = 10011_{(2)}" /> である。<InlineMath math="7" /> を法として二乗をくり返すと</p>
-                <BlockMath math="c_0 = 3, \quad c_1 = 9 \equiv 2, \quad c_2 = 4, \quad c_3 = 16 \equiv 2, \quad c_4 = 4" />
+                <BlockMath math="\begin{aligned} c_0 &= 3, \quad c_1 = 9 \equiv 2, \quad c_2 = 4, \\ c_3 &= 16 \equiv 2, \quad c_4 = 4 \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="b_4 = b_1 = b_0 = 1" /> なので</p>
                 <BlockMath math="3^{19} = 3^{16} \cdot 3^2 \cdot 3^1 \equiv c_4 \cdot c_1 \cdot c_0 = 4 \times 2 \times 3 = 24 \equiv 3 \pmod{7}" />
                 <p className="mt-2">である。フェルマーの小定理で検算すると、<InlineMath math="19 = 6 \times 3 + 1" /> より <InlineMath math="3^{19} \equiv 3^1 = 3" /> であり、一致する。掛け算は二乗 <InlineMath math="4" /> 回と掛け合わせ <InlineMath math="2" /> 回の計 <InlineMath math="6" /> 回で、単純に掛けた場合の <InlineMath math="18" /> 回より少ない。</p>
@@ -73,7 +73,7 @@ export default function FastExponentiation() {
                 <p><InlineMath math="48^{103} \bmod 143" /> を計算する。<InlineMath math="103 = 64 + 32 + 4 + 2 + 1 = 1100111_{(2)}" /> である。<InlineMath math="143" /> を法として二乗をくり返す。</p>
                 <BlockMath math="\begin{aligned} 48^2 &= 2304 \equiv 16, \\ 48^4 &\equiv 16^2 = 256 \equiv 113, \\ 48^8 &\equiv 113^2 = 12769 \equiv 42, \\ 48^{16} &\equiv 42^2 = 1764 \equiv 48, \\ 48^{32} &\equiv 48^2 \equiv 16, \\ 48^{64} &\equiv 16^2 \equiv 113 \end{aligned}" />
                 <p className="mt-2">よって</p>
-                <BlockMath math="48^{103} = 48^{64} \cdot 48^{32} \cdot 48^4 \cdot 48^2 \cdot 48^1 \equiv 113 \times 16 \times 113 \times 16 \times 48 \pmod{143}" />
+                <BlockMath math="\begin{aligned} 48^{103} &= 48^{64} \cdot 48^{32} \cdot 48^4 \cdot 48^2 \cdot 48^1 \\ &\equiv 113 \times 16 \times 113 \times 16 \times 48 \pmod{143} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="113 \times 16 = 1808 \equiv 92" />、<InlineMath math="92^2 = 8464 \equiv 27" />、<InlineMath math="27 \times 48 = 1296 \equiv 9" /> なので、<InlineMath math="48^{103} \equiv 9 \pmod{143}" /> であり、平文 <InlineMath math="9" /> が復元される。</p>
 
             </ContentBox>
@@ -110,7 +110,7 @@ export default function FastExponentiation() {
             </p>
 
             <ContentBox type="remark" title="フェルマーテストとカーマイケル数">
-                <p>フェルマーテストで <InlineMath math="a^{n-1} \equiv 1" /> となっても、<InlineMath math="n" /> が素数とは限りません。例えば <InlineMath math="n = 341 = 11 \times 31" /> は <InlineMath math="2^{340} \equiv 1 \pmod{341}" /> をみたします。さらに悪いことに、<InlineMath math="561 = 3 \times 11 \times 17" /> は <InlineMath math="561" /> と互いに素なすべての <InlineMath math="a" /> について <InlineMath math="a^{560} \equiv 1 \pmod{561}" /> をみたします。このような合成数をカーマイケル数といい、無限に存在することが1994年に証明されました。この弱点を補うのが、Lemma 5.2-1（<InlineMath math="x^2 \equiv 1" /> の解は <InlineMath math="\pm 1" /> だけ）も同時に確かめるミラー・ラビン判定法で、RSA 暗号の鍵生成で大きな素数を探すときに実際に使われています。</p>
+                <p>フェルマーテストで <InlineMath math="a^{n-1} \equiv 1" /> となっても、<InlineMath math="n" /> が素数とは限りません。例えば <InlineMath math="n = 341 = 11 \times 31" /> は <InlineMath math="2^{340} \equiv 1 \pmod{341}" /> をみたします。さらに悪いことに、<InlineMath math="561 = 3 \times 11 \times 17" /> は <InlineMath math="561" /> と互いに素なすべての <InlineMath math="a" /> について <InlineMath math="a^{560} \equiv 1 \pmod{561}" /> をみたします。このような合成数をカーマイケル数といい、無限に存在することが1994年に証明されました。この弱点を補うのが、Lemma 5.2-1（<InlineMath math="x^2 \equiv 1" /> の解は <InlineMath math="\pm 1" /> だけ）も同時に確かめるミラー＝ラビン判定法で、RSA 暗号の鍵生成で大きな素数を探すときに実際に使われています。</p>
 
             </ContentBox>
 

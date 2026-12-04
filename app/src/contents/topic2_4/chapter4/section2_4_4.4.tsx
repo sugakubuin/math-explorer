@@ -121,7 +121,7 @@ export default function WellOrderedSets() {
 
             <ContentBox type="example" title="Example 4.4-3 (数学的帰納法の適用)">
                 <p>すべての自然数 <InlineMath math="n" /> について <InlineMath math="0 + 1 + \cdots + n = n(n + 1)/2" /> を示す。<InlineMath math="P(n)" /> をこの等式とする。<InlineMath math="P(0)" /> は <InlineMath math="0 = 0" /> で成り立つ。<InlineMath math="P(k)" /> を仮定すると、</p>
-                <BlockMath math="0 + 1 + \cdots + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2" />
+                <BlockMath math="\begin{aligned} 0 + 1 + \cdots + k + (k + 1) &= k(k + 1)/2 + (k + 1) \\ &= (k + 1)(k + 2)/2 \end{aligned}" />
                 <p className="mt-2">であるから <InlineMath math="P(k + 1)" /> が成り立つ。したがって、すべての <InlineMath math="n" /> について <InlineMath math="P(n)" /> が成り立つ。</p>
             </ContentBox>
 
