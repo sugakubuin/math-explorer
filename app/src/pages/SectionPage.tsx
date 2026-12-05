@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, Construction } from 'lucide-react';
 import { getTopicById } from '../data/roadmapData';
@@ -41,6 +41,112 @@ function headingToMathText(header: HTMLElement): string {
 const LABEL_KINDS = 'Definition|Theorem|Proposition|Lemma|Corollary|Example|Axiom';
 const LABEL_PATTERN = `(${LABEL_KINDS})\\s+(\\d+\\.\\d+-\\d+)`;
 const SCROLL_OFFSET = 160;
+const TERM_SKIP = '.katex, script, style, [data-search-ignore]';
+
+type TermHit = {
+    element: HTMLElement;
+    textNode: Text | null;
+    index: number;
+};
+
+type HighlightRegistryLike = {
+    set: (name: string, value: unknown) => void;
+    delete: (name: string) => void;
+};
+
+function highlightRegistry(): { registry: HighlightRegistryLike; HighlightCtor: new (range: Range) => unknown } | null {
+    const registry = (CSS as unknown as { highlights?: HighlightRegistryLike }).highlights;
+    const HighlightCtor = (globalThis as unknown as { Highlight?: new (range: Range) => unknown }).Highlight;
+    if (!registry || !HighlightCtor) return null;
+    return { registry, HighlightCtor };
+}
+
+function clearTermHighlight() {
+    highlightRegistry()?.registry.delete('search-term');
+    document.querySelectorAll('.search-term-hit').forEach((el) => {
+        el.classList.remove('search-term-hit');
+    });
+}
+
+function applyTermHighlight(hit: TermHit, length: number) {
+    clearTermHighlight();
+    const api = highlightRegistry();
+    if (hit.textNode && hit.index >= 0 && api) {
+        try {
+            const end = Math.min(hit.textNode.length, hit.index + Math.max(length, 1));
+            if (end > hit.index) {
+                const range = document.createRange();
+                range.setStart(hit.textNode, hit.index);
+                range.setEnd(hit.textNode, end);
+                api.registry.set('search-term', new api.HighlightCtor(range));
+                return;
+            }
+        } catch {
+            // 未対応の場合は要素への印に落とす
+        }
+    }
+    hit.element.classList.add('search-term-hit');
+}
+
+function visibleText(el: HTMLElement): string {
+    let out = '';
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let current = walker.nextNode();
+    while (current) {
+        const parent = (current as Text).parentElement;
+        if (parent && !parent.closest(TERM_SKIP)) {
+            out += current.textContent ?? '';
+        }
+        current = walker.nextNode();
+    }
+    return out;
+}
+
+/** 本文中で用語が最初に現れる位置。数式（KaTeX）の中は対象にしない。 */
+function findTermHit(root: HTMLElement, term: string): TermHit | null {
+    const q = term.trim().toLowerCase();
+    if (!q) return null;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let current = walker.nextNode();
+    while (current) {
+        const textNode = current as Text;
+        const parent = textNode.parentElement;
+        if (parent && !parent.closest(TERM_SKIP)) {
+            const text = textNode.textContent ?? '';
+            const index = text.toLowerCase().indexOf(q);
+            if (index !== -1) {
+                const element = (parent.closest('b, strong, h1, h2, h3, h4, p, li, td, th') as HTMLElement | null) ?? parent;
+                return { element, textNode, index };
+            }
+        }
+        current = walker.nextNode();
+    }
+
+    const candidates = Array.from(root.querySelectorAll<HTMLElement>('b, strong, h1, h2, h3, h4, p, li'));
+    const matched = candidates.filter((el) => !el.closest(TERM_SKIP) && visibleText(el).toLowerCase().includes(q));
+    const innermost = matched.find((el) => !matched.some((other) => other !== el && el.contains(other)));
+    if (!innermost) return null;
+    return { element: innermost, textNode: null, index: -1 };
+}
+
+function termScrollTop(hit: TermHit, length: number): number | null {
+    if (hit.textNode && hit.index >= 0) {
+        const end = Math.min(hit.textNode.length, hit.index + Math.max(length, 1));
+        if (end > hit.index) {
+            const range = document.createRange();
+            range.setStart(hit.textNode, hit.index);
+            range.setEnd(hit.textNode, end);
+            const rect = range.getBoundingClientRect();
+            if (rect.width > 0 || rect.height > 0) {
+                return rect.top + window.scrollY;
+            }
+        }
+    }
+    const rect = hit.element.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return null;
+    return rect.top + window.scrollY;
+}
 
 type ParsedLabel = { key: string; anchorId: string };
 type LabelTarget = { chapterId: string; sectionId: string; anchorId: string };
@@ -207,6 +313,9 @@ export function useContentLabelLinks(
 export default function SectionPage() {
     const { topicId, chapterId, sectionId } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
+    const findTerm = (location.state as { findTerm?: string } | null)?.findTerm?.trim() ?? '';
+    const findAt = (location.state as { findAt?: number } | null)?.findAt ?? 0;
 
     const topic = getTopicById(topicId || "");
     const chapter = topic?.chapters.find(c => c.id === chapterId);
@@ -317,6 +426,93 @@ export default function SectionPage() {
         }
     }, [topicId, chapterId, sectionId, navigate]); // Re-run when page changes
 
+    React.useEffect(() => {
+        if (!findTerm) return;
+        const root = contentRef.current;
+        if (!root) return;
+
+        let scrolled = false;
+        let userMoved = false;
+        let debounce = 0;
+        const started = Date.now();
+
+        const stop = () => {
+            // 遷移直後のクリック残りで、用語へのスクロールがキャンセルされないようにする
+            if (Date.now() - started < 400) return;
+            userMoved = true;
+        };
+        window.addEventListener('wheel', stop, { passive: true });
+        window.addEventListener('touchstart', stop, { passive: true });
+        window.addEventListener('mousedown', stop);
+
+        const locate = (): TermHit | null => {
+            if (root.querySelector('.animate-spin')) return null;
+            const article = (root.querySelector('section.prose') as HTMLElement | null) ?? root;
+            const description = document.getElementById('section-description');
+            const title = document.getElementById('section-title');
+            const heading = document.getElementById('section-heading');
+            return findTermHit(article, findTerm)
+                ?? (description ? findTermHit(description, findTerm) : null)
+                ?? (title ? findTermHit(title, findTerm) : null)
+                ?? (heading ? findTermHit(heading, findTerm) : null);
+        };
+
+        const run = () => {
+            if (userMoved) return;
+            if (root.querySelector('.animate-spin')) {
+                if (!scrolled) {
+                    const title = document.getElementById('section-title');
+                    if (title && title.getBoundingClientRect().top < 0) {
+                        window.scrollTo(0, 0);
+                    }
+                }
+                return;
+            }
+            const hit = locate();
+            if (!hit) return;
+            applyTermHighlight(hit, findTerm.length);
+            const y = termScrollTop(hit, findTerm.length);
+            if (y === null) return;
+            const target = Math.max(0, y - SCROLL_OFFSET);
+            if (!scrolled || Math.abs(window.scrollY - target) > 80) {
+                window.scrollTo({ top: target, behavior: scrolled ? 'auto' : 'smooth' });
+                scrolled = true;
+            }
+        };
+
+        run();
+
+        const observer = new MutationObserver(() => {
+            window.clearTimeout(debounce);
+            debounce = window.setTimeout(run, 60);
+        });
+        observer.observe(root, { childList: true, subtree: true, characterData: true });
+
+        const retry = window.setTimeout(run, 500);
+        const giveUp = window.setTimeout(() => {
+            observer.disconnect();
+            if (!scrolled && !userMoved) {
+                const title = document.getElementById('section-title');
+                if (title) {
+                    const y = title.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                }
+            }
+        }, 4000);
+
+        return () => {
+            userMoved = true;
+            observer.disconnect();
+            window.clearTimeout(debounce);
+            window.clearTimeout(retry);
+            window.clearTimeout(giveUp);
+            window.removeEventListener('wheel', stop);
+            window.removeEventListener('touchstart', stop);
+            window.removeEventListener('mousedown', stop);
+            clearTermHighlight();
+        };
+    }, [findTerm, findAt, topicId, chapterId, sectionId]);
+
     const scrollToHeader = (id: string) => {
         const element = document.getElementById(id);
         if (element) {
@@ -409,7 +605,7 @@ export default function SectionPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <div className="mb-8">
+                        <div id="section-heading" className="mb-8">
                             <div className="flex items-center gap-3 mb-2">
                                 <TopicIdCard id={topic.id} size="sm" />
                                 <div className="font-bold text-slate-600 dark:text-slate-400">
@@ -426,7 +622,7 @@ export default function SectionPage() {
                             §{section.id} <MathText text={section.title} />
                         </h1>
                         {section.description && (
-                            <p className="text-lg text-slate-600 mb-8 dark:text-slate-400">
+                            <p id="section-description" className="text-lg text-slate-600 mb-8 dark:text-slate-400">
                                 <MathText text={section.description} />
                             </p>
                         )}
@@ -525,7 +721,7 @@ export default function SectionPage() {
                                 }>
                                     <ContentComponent />
 
-                                    <div className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800" data-search-ignore>
                                         <AmazonAffiliate keyword={topic.title} />
                                     </div>
                                 </React.Suspense>

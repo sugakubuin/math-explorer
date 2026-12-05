@@ -2,212 +2,114 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_8_Chapter8() {
-  return (
-    <div>
-      <ExerciseCategory type="confirmation">
-        <ExerciseProblem chapterId="8" number={1}>
-          <p>
-            群 <InlineMath math="G" /> の集合 <InlineMath math="X" /> への左作用（Definition 1.1-1）が満たすべき 2 つの条件を挙げよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              写像 <InlineMath math="G \times X \to X" /> （<InlineMath math="(g, x) \mapsto g \cdot x" />）が以下の 2 条件を満たす必要がある：
-            </p>
-            <ol className="list-decimal list-inside space-y-2 mt-2">
-              <li><b>単位元の作用：</b> すべての <InlineMath math="x \in X" /> に対して <InlineMath math="e \cdot x = x" />。</li>
-              <li><b>結合律との整合性：</b> すべての <InlineMath math="g, h \in G" /> および <InlineMath math="x \in X" /> に対して <InlineMath math="(gh) \cdot x = g \cdot (h \cdot x)" />。</li>
-            </ol>
-          </ExerciseSolution>
-        </ExerciseProblem>
+export default function Exercises3_8_Chapter1() {
+    return (
+        <div>
+            <ExerciseCategory type="confirmation">
 
-        <ExerciseProblem chapterId="8" number={2}>
-          <p>
-            集合 <InlineMath math="X = \{1, 2, 3\}" /> に対し、対称群の部分群 <InlineMath math="G = \langle (1\,2) \rangle = \{e, (1\,2)\}" /> が自然に作用しているとする。
-          </p>
-          <ul className="list-decimal list-inside space-y-1">
-            <li>要素 <InlineMath math="1 \in X" /> の軌道 <InlineMath math="G \cdot 1" /> を求めよ。</li>
-            <li>要素 <InlineMath math="3 \in X" /> の固定部分群 <InlineMath math="G_3" /> を求めよ。</li>
-          </ul>
-          <ExerciseSolution>
-            <ol className="list-decimal list-inside space-y-4">
-              <li>
-                <InlineMath math="e \cdot 1 = 1" /> かつ <InlineMath math="(1\,2) \cdot 1 = 2" /> であるため、軌道は <b><InlineMath math="\{1, 2\}" /></b> である。
-              </li>
-              <li>
-                <InlineMath math="3" /> を動かさない元の集合を探す。<InlineMath math="e \cdot 3 = 3" /> であり、<InlineMath math="(1\,2)" /> も <InlineMath math="3" /> を固定するため、<InlineMath math="G_3 = \{e, (1\,2)\}" /> すなわち <b><InlineMath math="G" /> 自身</b> である。
-              </li>
-            </ol>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="1" number={1}>
+                    <p>群 <InlineMath math="G" /> の集合 <InlineMath math="X" /> への左作用の定義を述べよ。また、<InlineMath math="G" /> を自分自身に <InlineMath math="g \cdot x = xg^{-1}" /> で作用させると左作用になることを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p>写像 <InlineMath math="G \times X \to X" />、<InlineMath math="(g, x) \mapsto g \cdot x" /> で、すべての <InlineMath math="x" /> について <InlineMath math="e \cdot x = x" />、すべての <InlineMath math="g, h, x" /> について <InlineMath math="(gh) \cdot x = g \cdot (h \cdot x)" /> を満たすものを左作用という（Definition 1.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="g \cdot x = xg^{-1}" /> について、<InlineMath math="e \cdot x = xe^{-1} = x" /> である。また <InlineMath math="(gh)^{-1} = h^{-1}g^{-1}" /> より</p>
+                        <BlockMath math="\begin{aligned} (gh) \cdot x &= xh^{-1}g^{-1} = (xh^{-1})g^{-1} \\ &= g \cdot (h \cdot x) \end{aligned}" />
+                        <p>なので、左作用である。これは右乗法の右作用から Proposition 1.1-1 の対応で得られる左作用である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="8" number={3}>
-          <p>
-            軌道・固定群定理（Theorem 1.4-1）の主張を、軌道の大きさ <InlineMath math="|G \cdot x|" /> と固定部分群の指数を用いて述べよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              群 <InlineMath math="G" /> が集合 <InlineMath math="X" /> に作用しているとき、任意の <InlineMath math="x \in X" /> に対して
-            </p>
-            <BlockMath math="|G \cdot x| = [G : G_x]" />
-            <p>
-              が成り立つ。すなわち、軌道の大きさは固定部分群の指数に等しい。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="1" number={2}>
+                    <p><InlineMath math="S_4" /> の部分群 <InlineMath math="V = \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}" /> を <InlineMath math="\{1, 2, 3, 4\}" /> に自然に作用させる。点 1 の軌道と固定部分群を求め、<InlineMath math="|V| = |V \cdot 1|\,|V_1|" /> が成り立つことを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p>4 つの元は 1 をそれぞれ <InlineMath math="1, 2, 3, 4" /> に移すので、軌道は <InlineMath math="V \cdot 1 = \{1, 2, 3, 4\}" /> である（Definition 1.2-1）。1 を固定するのは <InlineMath math="e" /> だけなので、固定部分群は <InlineMath math="V_1 = \{e\}" /> である（Definition 1.3-1）。よって <InlineMath math="|V \cdot 1|\,|V_1| = 4 \times 1 = 4 = |V|" /> であり、Theorem 1.4-1 と一致する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="basic">
-        <ExerciseProblem chapterId="8" number={4}>
-          <p>
-            有限群 <InlineMath math="G" /> が集合 <InlineMath math="X" /> に作用している。ある要素 <InlineMath math="x \in X" /> について、軌道の大きさが 6 であり、固定部分群の位数が 4 であるとき、群 <InlineMath math="G" /> の位数を求めよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              軌道・固定群定理より、<InlineMath math="|G \cdot x| = |G| / |G_x|" /> である。
-            </p>
-            <BlockMath math="6 = \frac{|G|}{4} \implies |G| = 6 \times 4 = 24" />
-            <p>
-              したがって、群の位数は <b>24</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="1" number={3}>
+                    <p>有限群の類等式を述べよ。また四元数群 <InlineMath math="Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}" />（<InlineMath math="i^2 = j^2 = k^2 = -1" />、<InlineMath math="ij = k = -ji" />、<InlineMath math="jk = i = -kj" />、<InlineMath math="ki = j = -ik" />）の類等式を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>中心に含まれない共役類の代表元を <InlineMath math="a_1, \ldots, a_k" /> とすると、<InlineMath math="|G| = |Z(G)| + \sum_{i=1}^k [G : C_G(a_i)]" /> が成り立つ（Theorem 1.4-2）。</p>
+                        <p className="mt-4"><InlineMath math="-1" /> はすべての元と可換である。<InlineMath math="ij = -ji" /> より <InlineMath math="\pm i" /> は <InlineMath math="j" /> と可換でなく、同様に <InlineMath math="\pm j" />、<InlineMath math="\pm k" /> も中心に入らないので、<InlineMath math="Z(Q_8) = \{\pm 1\}" /> である。<InlineMath math="j^{-1} = -j" /> より</p>
+                        <BlockMath math="jij^{-1} = ji(-j) = -jij = -(-k)j = kj = -i" />
+                        <p>なので、<InlineMath math="i" /> の共役類は <InlineMath math="\{i, -i\}" /> を含む。<InlineMath math="C_{Q_8}(i) \supset \{\pm 1, \pm i\}" /> で <InlineMath math="j \notin C_{Q_8}(i)" /> なので、<InlineMath math="C_{Q_8}(i) = \{\pm 1, \pm i\}" /> であり、共役類の大きさは <InlineMath math="8/4 = 2" /> である（Corollary 1.4-1）。<InlineMath math="j" />、<InlineMath math="k" /> も同様なので、類等式は</p>
+                        <BlockMath math="8 = 2 + 2 + 2 + 2" />
+                        <p>である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="8" number={5}>
-          <p>
-            3次対称群 <InlineMath math="S_3" /> が自身の上に共役作用で作用しているとする。要素 <InlineMath math="\sigma = (1\,2)" /> の中心化群 <InlineMath math="C_{S_3}(\sigma)" /> を求めよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              中心化群は共役作用における固定部分群である。<br />
-              <InlineMath math="C_{G}(\sigma) = \{ \rho \in G \mid \rho\sigma\rho^{-1} = \sigma \}" />。
-            </p>
-            <ul className="list-disc list-inside space-y-1 mt-2">
-              <li><InlineMath math="e \in C_{S_3}(\sigma)" /> は明らか。</li>
-              <li><InlineMath math="(1\,2)" /> 自身は自分自身と可換なので <b><InlineMath math="(1\,2) \in C_{S_3}(\sigma)" /></b>。</li>
-              <li>他の元 <InlineMath math="(1\,3), (2\,3), (1\,2\,3), (1\,3\,2)" /> が <InlineMath math="(1\,2)" /> と交換するかを確認する。例えば <InlineMath math="(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \neq (1\,2)" /> なので含まれない。</li>
-            </ul>
-            <p className="mt-2">
-              したがって、中心化群は <b><InlineMath math="\{e, (1\,2)\}" /></b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            </ExerciseCategory>
 
-        <ExerciseProblem chapterId="8" number={6}>
-          <p>
-            3次対称群 <InlineMath math="S_3" /> の類等式（Class Equation）を書き、その各項が何を意味しているか説明せよ（Example 1.1-2 および 1.4-2 参照）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              <InlineMath math="S_3" /> の位数は 6 である。類等式は共役類への軌道分解を意味する。
-            </p>
-            <BlockMath math="6 = 1 + 3 + 2" />
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li><b>1：</b> 中心 <InlineMath math="Z(S_3) = \{e\}" /> の要素数（単位置換の共役類）。</li>
-              <li><b>3：</b> 互換の共役類 <InlineMath math="\{(1\,2), (1\,3), (2\,3)\}" /> の要素数。</li>
-              <li><b>2：</b> 3次巡回置換の共役類 <InlineMath math="\{(1\,2\,3), (1\,3\,2)\}" /> の要素数。</li>
-            </ul>
-            <p className="mt-2">
-              各項は群の位数の約数（1, 3, 2）となっており、その合計が 6 になっている。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+            <ExerciseCategory type="basic">
 
-        <ExerciseProblem chapterId="8" number={7}>
-          <p>
-            群 <InlineMath math="G = \mathbb{Z}/2\mathbb{Z} = \{0, 1\}" /> が集合 <InlineMath math="X = \{a, b\}" /> に対し、<InlineMath math="0 \cdot x = x, \ 1 \cdot a = b, \ 1 \cdot b = a" /> として作用しているとする。この作用が「忠実（Faithful）」であるかどうか、Definition 1.1-2 に基づいて判定せよ。
-          </p>
-          <ExerciseSolution>
-            <p>
-              忠実な作用とは、準同型 <InlineMath math="\phi: G \to S_X" /> が単射であること、つまり <InlineMath math="\ker \phi = \{e\}" /> であることである。
-            </p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li><InlineMath math="\phi(0)" /> は恒等写像 <InlineMath math="\mathrm{id}_X" /> である。</li>
-              <li><InlineMath math="\phi(1)" /> は <InlineMath math="a" /> と <InlineMath math="b" /> を入れ替える互換写像であり、恒等写像ではない。</li>
-            </ul>
-            <p className="mt-2">
-              恒等写像に対応する群の元は単位元 0 のみであるため、核は <InlineMath math="\{0\}" /> である。
-              したがって単射であり、この作用は <b>忠実</b> である。
-            </p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
+                <ExerciseProblem chapterId="1" number={4}>
+                    <p>正四面体をそれ自身に重ねる回転全体のなす群 <InlineMath math="T" /> の位数を、頂点への作用と辺への作用の 2 通りで、軌道・固定部分群定理を用いて求めよ。</p>
+                    <ExerciseSolution>
+                        <p>(1) 頂点への作用：どの頂点も、ある回転で他の任意の頂点に移るので、作用は推移的で軌道の大きさは 4 である。1 つの頂点を保つ回転は、その頂点と向かい合う面の中心を結ぶ軸のまわりの <InlineMath math="0^\circ, 120^\circ, 240^\circ" /> の回転の 3 つである。Theorem 1.4-1 より <InlineMath math="|T| = 4 \times 3 = 12" /> である。</p>
+                        <p className="mt-4">(2) 辺への作用：6 本の辺も回転で互いに移り合うので、軌道の大きさは 6 である。1 本の辺を（向きは問わず）それ自身に移す回転は、恒等変換と、その辺の中点と向かい合う辺の中点を結ぶ軸のまわりの <InlineMath math="180^\circ" /> 回転の 2 つである。よって <InlineMath math="|T| = 6 \times 2 = 12" /> となり、(1) と一致する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-      <ExerciseCategory type="advanced">
-        <ExerciseProblem chapterId="8" number={8}>
-          <p>
-            群の作用において、固定部分群 <InlineMath math="G_x = \{g \in G \mid g \cdot x = x\}" /> が <InlineMath math="G" /> の部分群であることを証明せよ（Proposition 1.3-1）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              部分群の 3 条件を定義に基づいて確認する。
-            </p>
-            <ol className="list-decimal list-inside space-y-4 mt-4">
-              <li>
-                <b>単位元：</b> 作用の公理より <InlineMath math="e \cdot x = x" /> なので、<InlineMath math="e \in G_x" /> である。
-              </li>
-              <li>
-                <b>積での閉性：</b> <InlineMath math="g, h \in G_x" /> とすると、<InlineMath math="g \cdot x = x" /> かつ <InlineMath math="h \cdot x = x" />。<br />
-                このとき <InlineMath math="(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x" />。<br />
-                よって <InlineMath math="gh \in G_x" />。
-              </li>
-              <li>
-                <b>逆元での閉性：</b> <InlineMath math="g \in G_x" /> ならば <InlineMath math="g \cdot x = x" />。<br />
-                両辺に左から <InlineMath math="g^{-1}" /> を作用させると
-                <BlockMath math="\begin{aligned} g^{-1} \cdot (g \cdot x) = g^{-1} \cdot x &\implies (g^{-1}g) \cdot x = g^{-1} \cdot x \\ &\implies x = g^{-1} \cdot x \end{aligned}" />
-                よって <InlineMath math="g^{-1} \in G_x" />。
-              </li>
-            </ol>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="1" number={5}>
+                    <p><InlineMath math="S_4" /> における <InlineMath math="(1\,2\,3)" /> と <InlineMath math="(1\,2)(3\,4)" /> の中心化群をそれぞれ求め、共役類の大きさを計算せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\sigma(1\,2\,3)\sigma^{-1} = (\sigma(1)\,\sigma(2)\,\sigma(3))" /> である（2-8 群論I の Proposition 7.1-4）。これが <InlineMath math="(1\,2\,3)" /> に等しいのは、<InlineMath math="(\sigma(1), \sigma(2), \sigma(3))" /> が <InlineMath math="(1, 2, 3)" />、<InlineMath math="(2, 3, 1)" />、<InlineMath math="(3, 1, 2)" /> のいずれかのときで、このとき <InlineMath math="\sigma(4) = 4" /> である。よって</p>
+                        <BlockMath math="C_{S_4}((1\,2\,3)) = \{e, (1\,2\,3), (1\,3\,2)\}" />
+                        <p>であり、Corollary 1.4-1 より共役類の大きさは <InlineMath math="24/3 = 8" /> である。これは 3-巡回置換の個数 <InlineMath math="4 \times 2 = 8" /> に一致する。</p>
+                        <p className="mt-4">同様に <InlineMath math="\sigma(1\,2)(3\,4)\sigma^{-1} = (\sigma(1)\,\sigma(2))(\sigma(3)\,\sigma(4))" /> が <InlineMath math="(1\,2)(3\,4)" /> に等しいのは、<InlineMath math="\sigma" /> が 2 つの組 <InlineMath math="\{1, 2\}" />、<InlineMath math="\{3, 4\}" /> を組ごとに移す（入れ替えてもよい）ときである。組を入れ替えるかどうかで 2 通り、各組の中の並べ方で <InlineMath math="2 \times 2" /> 通りあるので、中心化群は</p>
+                        <BlockMath math="\begin{aligned} \{&e, (1\,2), (3\,4), (1\,2)(3\,4), (1\,3)(2\,4), \\ &(1\,4)(2\,3), (1\,3\,2\,4), (1\,4\,2\,3)\} \end{aligned}" />
+                        <p>の位数 8 の部分群である。共役類の大きさは <InlineMath math="24/8 = 3" /> で、型 <InlineMath math="(2, 2)" /> の置換の個数 3 に一致する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="8" number={9}>
-          <p>
-            軌道・固定群定理の証明において、写像 <InlineMath math="f: G/G_x \to G \cdot x \ (gG_x \mapsto g \cdot x)" /> が well-defined であること、および単射であることを同値変形を用いて示せ（Theorem 1.4-1 の証明）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              任意の <InlineMath math="g, h \in G" /> について、以下の同値変形を行う。
-            </p>
-            <BlockMath math="\begin{aligned} gG_x = hG_x &\iff h^{-1} g \in G_x \\ &\iff (h^{-1} g) \cdot x = x \\ &\iff h \cdot ((h^{-1} g) \cdot x) = h \cdot x \\ &\iff (h h^{-1} g) \cdot x = h \cdot x \\ &\iff g \cdot x = h \cdot x \end{aligned}" />
-            <ul className="list-disc list-inside space-y-4 mt-4">
-              <li><b>well-definedness：</b> 上記の <InlineMath math="\implies" /> 方向、すなわち「剰余類が同じなら、写像による行き先も同じである」ことが示された。</li>
-              <li><b>単射性：</b> 上記の <InlineMath math="\impliedby" /> 方向、すなわち「写像による行き先が同じなら、元の剰余類も同じである」ことが示された。</li>
-            </ul>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
+                <ExerciseProblem chapterId="1" number={6}>
+                    <p>2 元体 <InlineMath math="\mathbb{F}_2" /> 上の <InlineMath math="GL_2(\mathbb{F}_2)" /> は、<InlineMath math="\mathbb{F}_2^2" /> の零でない 3 つのベクトルの集合に行列の積で作用する。この作用が忠実であることを示し、<InlineMath math="GL_2(\mathbb{F}_2) \cong S_3" /> を導け。ただし <InlineMath math="|GL_2(\mathbb{F}_2)| = 6" /> を用いてよい。</p>
+                    <ExerciseSolution>
+                        <p>零でないベクトルは <InlineMath math="\boldsymbol{e}_1" />、<InlineMath math="\boldsymbol{e}_2" />、<InlineMath math="\boldsymbol{e}_1 + \boldsymbol{e}_2" /> の 3 つである。正則行列 <InlineMath math="A" /> は零でないベクトルを零でないベクトルに移すので、<InlineMath math="A \cdot \boldsymbol{v} = A\boldsymbol{v}" /> はこの 3 元集合 <InlineMath math="Y" /> への作用である。Proposition 1.1-2 より置換表現 <InlineMath math="\rho : GL_2(\mathbb{F}_2) \to S_Y" /> が得られる。</p>
+                        <p className="mt-4"><InlineMath math="A \in \ker\rho" /> なら <InlineMath math="A\boldsymbol{e}_1 = \boldsymbol{e}_1" />、<InlineMath math="A\boldsymbol{e}_2 = \boldsymbol{e}_2" /> であり、<InlineMath math="A" /> の列はそれぞれ <InlineMath math="\boldsymbol{e}_1, \boldsymbol{e}_2" /> なので <InlineMath math="A = I" /> である。よって作用は忠実で（Definition 1.1-3）、<InlineMath math="\rho" /> は単射である。<InlineMath math="|GL_2(\mathbb{F}_2)| = 6 = |S_Y|" /> なので <InlineMath math="\rho" /> は全単射であり、<InlineMath math="GL_2(\mathbb{F}_2) \cong S_Y \cong S_3" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
 
-        <ExerciseProblem chapterId="8" number={10}>
-          <p>
-            類等式を用いて、位数が素数べき <InlineMath math="p^k \ (k \geq 1)" /> である群は、必ず自明でない中心を持つ（中心の位数が 1 ではない）ことを説明せよ（Theorem 1.4-3）。
-          </p>
-          <ExerciseSolution>
-            <p>
-              類等式 <InlineMath math="|G| = |Z(G)| + \sum_{a \notin Z(G)} [G : C_G(a)]" /> を考える。
-            </p>
-            <ol className="list-decimal list-inside space-y-4 mt-4">
-              <li>
-                左辺 <InlineMath math="|G| = p^k" /> は <InlineMath math="p" /> の倍数である（<InlineMath math="k \geq 1" /> より）。
-              </li>
-              <li>
-                和の各項 <InlineMath math="[G : C_G(a)]" /> は軌道の大きさであり、1 ではない（代表元 <InlineMath math="a" /> が中心に含まれないため）。また 1 以外の <InlineMath math="p^k" /> の約数であるため、各項は <b><InlineMath math="p" /> の倍数</b> である。
-              </li>
-              <li>
-                したがって、等式のバランスをとるために <InlineMath math="|Z(G)|" /> もまた <InlineMath math="p" /> の倍数でなければならない。
-              </li>
-              <li>
-                単位元 <InlineMath math="e" /> は常に中心に含まれるため <InlineMath math="|Z(G)| \geq 1" /> である。1 以上の <InlineMath math="p" /> の倍数であるため、<InlineMath math="|Z(G)| \geq p > 1" /> が得られる。
-              </li>
-            </ol>
-            <p className="mt-4">
-              よって、<InlineMath math="Z(G)" /> は単位元以外の元を含み、自明ではない。
-            </p>
-            <p className="text-right"><InlineMath math="\square" /></p>
-          </ExerciseSolution>
-        </ExerciseProblem>
-      </ExerciseCategory>
-    </div>
-  );
+                <ExerciseProblem chapterId="1" number={7}>
+                    <p>位数 125 の群 <InlineMath math="G" /> が 12 個の元からなる集合 <InlineMath math="X" /> に作用している。<InlineMath math="G" /> のすべての元で固定される点が少なくとも 2 個あることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="125 = 5^3" /> なので <InlineMath math="G" /> は 5-群である。Proposition 1.4-1 より <InlineMath math="|X^G| \equiv |X| = 12 \equiv 2 \pmod 5" /> である。<InlineMath math="0 \leq |X^G| \leq 12" /> なので <InlineMath math="|X^G| \in \{2, 7, 12\}" /> であり、とくに <InlineMath math="|X^G| \geq 2" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+
+            <ExerciseCategory type="advanced">
+
+                <ExerciseProblem chapterId="1" number={8}>
+                    <p>有限群 <InlineMath math="G" /> が指数 <InlineMath math="n" />（<InlineMath math="n \geq 2" />）の部分群 <InlineMath math="H" /> をもち、<InlineMath math="|G|" /> が <InlineMath math="n!" /> を割り切らないとする。このとき <InlineMath math="H" /> は <InlineMath math="G" /> の自明でない正規部分群を含み、とくに <InlineMath math="G" /> は単純群でないことを示せ。また、位数 36 の群で位数 9 の部分群をもつものは単純群でないことを導け。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="G" /> を <InlineMath math="G/H" /> に左乗法で作用させる（Example 1.1-5）。その置換表現を <InlineMath math="\rho : G \to S_{G/H}" /> とし、<InlineMath math="K = \ker\rho" /> とおく。Proposition 1.3-3 より <InlineMath math="K" /> は正規部分群であり、Example 1.3-4 より <InlineMath math="K = \bigcap_a aHa^{-1} \subset H" /> である。</p>
+                        <p className="mt-4"><InlineMath math="K = \{e\}" /> と仮定すると、<InlineMath math="\rho" /> は単射なので <InlineMath math="G" /> は <InlineMath math="S_{G/H}" />（位数 <InlineMath math="n!" />）の部分群と同型になり、ラグランジュの定理より <InlineMath math="|G|" /> は <InlineMath math="n!" /> を割り切る。これは仮定に反するので <InlineMath math="K \neq \{e\}" /> である。また <InlineMath math="n \geq 2" /> より <InlineMath math="H \neq G" /> なので <InlineMath math="K \subset H \subsetneq G" /> である。よって <InlineMath math="K" /> は <InlineMath math="H" /> に含まれる自明でない真の正規部分群であり、<InlineMath math="G" /> は単純群でない。</p>
+                        <p className="mt-4">位数 36 の群が位数 9 の部分群 <InlineMath math="H" /> をもつとき、指数は <InlineMath math="n = 4" /> であり、<InlineMath math="36" /> は <InlineMath math="4! = 24" /> を割り切らない。よって前半より、この群は単純群でない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="1" number={9}>
+                    <p>有限群 <InlineMath math="G" /> の位数を割り切る最小の素数を <InlineMath math="p" /> とする。指数 <InlineMath math="p" /> の部分群 <InlineMath math="H" /> は正規部分群であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p>問題 1.8 と同様に、<InlineMath math="G" /> の <InlineMath math="G/H" /> への左乗法作用の核を <InlineMath math="K" /> とすると、<InlineMath math="K" /> は正規部分群で <InlineMath math="K \subset H" /> である。第一同型定理（2-8 群論I の Theorem 6.1-1）より <InlineMath math="G/K" /> は <InlineMath math="S_{G/H}" />（位数 <InlineMath math="p!" />）の部分群と同型なので、<InlineMath math="[G : K]" /> は <InlineMath math="p!" /> を割り切る。また <InlineMath math="[G : K]" /> は <InlineMath math="|G|" /> の約数である。</p>
+                        <p className="mt-4"><InlineMath math="[G : K]" /> の素因数 <InlineMath math="q" /> をとる。<InlineMath math="q" /> は <InlineMath math="|G|" /> を割り切るので <InlineMath math="q \geq p" /> であり、<InlineMath math="p!" /> を割り切るので <InlineMath math="q \leq p" /> である。よって <InlineMath math="[G : K]" /> の素因数は <InlineMath math="p" /> だけである。さらに <InlineMath math="p^2" /> は <InlineMath math="p!" /> を割り切らない（<InlineMath math="p!" /> の因数のうち <InlineMath math="p" /> の倍数は <InlineMath math="p" /> 自身だけ）ので、<InlineMath math="[G : K] \in \{1, p\}" /> である。</p>
+                        <p className="mt-4">一方 <InlineMath math="K \subset H" /> より <InlineMath math="[G : K] = [G : H][H : K] \geq p" /> なので（2-8 群論I の Proposition 3.4-1）、<InlineMath math="[G : K] = p = [G : H]" /> となり、<InlineMath math="[H : K] = 1" />、すなわち <InlineMath math="H = K" /> である。<InlineMath math="K" /> は正規部分群なので、<InlineMath math="H" /> は正規部分群である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+                <ExerciseProblem chapterId="1" number={10}>
+                    <p><InlineMath math="G" /> を <InlineMath math="p" />-群とし、<InlineMath math="N" /> を <InlineMath math="\{e\}" /> でない正規部分群とする。<InlineMath math="N \cap Z(G) \neq \{e\}" /> であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="N" /> は正規部分群なので、<InlineMath math="g \cdot n = gng^{-1}" /> は <InlineMath math="G" /> の <InlineMath math="N" /> への作用である（作用の条件は共役作用と同じ計算で確かめられる）。この作用のすべての元で固定される点の集合は</p>
+                        <BlockMath math="N^G = \{n \in N \mid gng^{-1} = n \ (g \in G)\} = N \cap Z(G)" />
+                        <p>である。Proposition 1.4-1 より <InlineMath math="|N \cap Z(G)| \equiv |N| \pmod p" /> である。<InlineMath math="N" /> は <InlineMath math="p" />-群 <InlineMath math="G" /> の部分群なので、ラグランジュの定理より <InlineMath math="|N|" /> は <InlineMath math="p" /> の冪であり、<InlineMath math="N \neq \{e\}" /> より <InlineMath math="p" /> の倍数である。よって <InlineMath math="|N \cap Z(G)|" /> も <InlineMath math="p" /> の倍数であり、<InlineMath math="e \in N \cap Z(G)" /> より <InlineMath math="|N \cap Z(G)| \geq p > 1" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+            </ExerciseCategory>
+        </div>
+    );
 }

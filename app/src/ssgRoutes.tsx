@@ -19,8 +19,8 @@ import { roadmapData } from './data/roadmapData';
 import { hasTopicContent } from './data/contentAvailability';
 
 /**
- * roadmapData と contentAvailability から、コンテンツが存在する
- * 全ルートの静的パスを自動生成するヘルパー関数群。
+ * roadmapData と contentAvailability から、静的生成するパスを作る。
+ * フロー、定義一覧、命題一覧、クイズはクライアント側で描画し、HTML は生成しない。
  */
 
 function getTopicPaths(): string[] {
@@ -28,41 +28,6 @@ function getTopicPaths(): string[] {
         .flatMap(stage => stage.topics)
         .filter(topic => hasTopicContent(topic.id))
         .map(topic => `roadmap/${topic.id}`);
-}
-
-function getFlowPaths(): string[] {
-    return roadmapData
-        .flatMap(stage => stage.topics)
-        .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}/flow`);
-}
-
-function getDefinitionPaths(): string[] {
-    return roadmapData
-        .flatMap(stage => stage.topics)
-        .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}/definitions`);
-}
-
-function getDefinitionQuizPaths(): string[] {
-    return roadmapData
-        .flatMap(stage => stage.topics)
-        .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}/definitions/quiz`);
-}
-
-function getPropositionPaths(): string[] {
-    return roadmapData
-        .flatMap(stage => stage.topics)
-        .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}/propositions`);
-}
-
-function getPropositionQuizPaths(): string[] {
-    return roadmapData
-        .flatMap(stage => stage.topics)
-        .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}/propositions/quiz`);
 }
 
 function getChapterPaths(): string[] {
@@ -117,27 +82,22 @@ export const routes: RouteRecord[] = [
             {
                 path: 'roadmap/:topicId/flow',
                 element: <PrerequisiteFlowPage />,
-                getStaticPaths: getFlowPaths,
             },
             {
                 path: 'roadmap/:topicId/definitions',
                 element: <DefinitionListPage />,
-                getStaticPaths: getDefinitionPaths,
             },
             {
                 path: 'roadmap/:topicId/definitions/quiz',
                 element: <ContentQuizPage mode="definitions" />,
-                getStaticPaths: getDefinitionQuizPaths,
             },
             {
                 path: 'roadmap/:topicId/propositions',
                 element: <PropositionListPage />,
-                getStaticPaths: getPropositionPaths,
             },
             {
                 path: 'roadmap/:topicId/propositions/quiz',
                 element: <ContentQuizPage mode="propositions" />,
-                getStaticPaths: getPropositionQuizPaths,
             },
             {
                 path: 'roadmap/:topicId/:chapterId',

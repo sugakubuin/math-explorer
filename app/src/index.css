@@ -165,6 +165,17 @@
   }
 }
 
+::highlight(search-term) {
+  background-color: #fde047;
+  color: #0f172a;
+}
+
+.search-term-hit {
+  background-color: rgb(253 224 71 / 0.55);
+  border-radius: 0.2rem;
+  box-shadow: 0 0 0 3px rgb(253 224 71 / 0.35);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

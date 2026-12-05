@@ -1,13 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Logo from './Logo';
 import SearchBar from './SearchBar';
 
+const SEARCH_QUERY_KEY = 'math-explorer-search-query';
+
+function readStoredSearchQuery(): string {
+    try {
+        return sessionStorage.getItem(SEARCH_QUERY_KEY) ?? '';
+    } catch {
+        return '';
+    }
+}
+
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState(readStoredSearchQuery);
     const location = useLocation();
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem(SEARCH_QUERY_KEY, searchQuery);
+        } catch {
+            // ストレージが使えない場合は、開いている間の state だけで保持する
+        }
+    }, [searchQuery]);
 
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -41,7 +60,7 @@ export default function Header() {
                     >
                         サイトについて
                     </Link>
-                    <SearchBar />
+                    <SearchBar query={searchQuery} onQueryChange={setSearchQuery} />
                 </nav>
 
                 {/* Mobile Menu Button */}
@@ -64,7 +83,12 @@ export default function Header() {
                         className="md:hidden border-b bg-white overflow-hidden shadow-lg dark:bg-slate-900"
                     >
                         <div className="container py-6 flex flex-col space-y-4 px-6">
-                            <SearchBar isMobile />
+                            <SearchBar
+                                isMobile
+                                query={searchQuery}
+                                onQueryChange={setSearchQuery}
+                                onResultSelect={() => setIsMenuOpen(false)}
+                            />
                             <Link
                                 to="/roadmap"
                                 className="text-lg font-bold text-slate-700 hover:text-primary py-2 px-4 rounded-lg hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800"

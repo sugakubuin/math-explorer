@@ -2,7 +2,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export default function ScrollManager() {
-    const { pathname } = useLocation();
+    const location = useLocation();
+    const { pathname } = location;
+    // 用語検索からの遷移では、保存位置や先頭ではなく本文中の該当箇所へスクロールする
+    const findAt = (location.state as { findAt?: number } | null)?.findAt ?? 0;
 
     useEffect(() => {
         // Disable default browser scroll restoration
@@ -11,12 +14,13 @@ export default function ScrollManager() {
         }
 
         const hasHash = !!window.location.hash;
+        const skipRestore = hasHash || findAt !== 0;
 
         // 1. Restore scroll position for the current path
         const savedPosition = sessionStorage.getItem(`scroll_position_${pathname}`);
-        const targetScroll = savedPosition && !hasHash ? parseInt(savedPosition, 10) : 0;
+        const targetScroll = savedPosition && !skipRestore ? parseInt(savedPosition, 10) : 0;
 
-        let isRestoring = !hasHash;
+        let isRestoring = !skipRestore;
         // Track when we first reached the target, to allow a grace period for layout shifts
         let reachedTargetAt: number | null = null;
 
@@ -106,7 +110,7 @@ export default function ScrollManager() {
             timeoutIds.forEach(id => clearTimeout(id));
             clearTimeout(scrollTimeoutId);
         };
-    }, [pathname]);
+    }, [pathname, findAt]);
 
     return null;
 }

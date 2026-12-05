@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Search, X, ChevronRight, Filter } from 'lucide-react';
+import { Search, X, ChevronRight, ChevronsRight, Filter } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { roadmapData, getStageByTopicId } from '../../data/roadmapData';
 import { searchIndex } from '../../data/searchIndex';
@@ -58,9 +58,18 @@ function buildIndex(): Omit<SearchResult, 'matchField'>[] {
 
 const MAX_RESULTS = 20;
 
-export default function SearchBar({ isMobile = false }: { isMobile?: boolean }) {
+export default function SearchBar({
+    isMobile = false,
+    query,
+    onQueryChange,
+    onResultSelect,
+}: {
+    isMobile?: boolean;
+    query: string;
+    onQueryChange: (value: string) => void;
+    onResultSelect?: () => void;
+}) {
     const [isOpen, setIsOpen] = useState(false);
-    const [query, setQuery] = useState('');
     const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -124,21 +133,35 @@ export default function SearchBar({ isMobile = false }: { isMobile?: boolean }) 
     const open = useCallback(() => {
         setIsOpen(true);
         // フォーカスを少し遅らせてアニメーション後にフォーカス
-        setTimeout(() => inputRef.current?.focus(), 100);
+        setTimeout(() => {
+            const el = inputRef.current;
+            if (!el) return;
+            el.focus();
+            const end = el.value.length;
+            el.setSelectionRange(end, end);
+        }, 100);
     }, []);
 
     const close = useCallback(() => {
         setIsOpen(false);
-        setQuery('');
         setIsFilterOpen(false);
     }, []);
 
+    const clearQuery = useCallback(() => {
+        onQueryChange('');
+        inputRef.current?.focus();
+    }, [onQueryChange]);
+
     const handleSelect = useCallback(
         (r: SearchResult) => {
+            const term = query.trim();
             close();
-            navigate(`/roadmap/${r.topicId}/${r.chapterId}/${r.sectionId}#section-title`);
+            onResultSelect?.();
+            navigate(`/roadmap/${r.topicId}/${r.chapterId}/${r.sectionId}`, {
+                state: term ? { findTerm: term, findAt: Date.now() } : undefined,
+            });
         },
-        [close, navigate],
+        [close, navigate, onResultSelect, query],
     );
 
     // Escape キーで閉じる
@@ -190,16 +213,29 @@ export default function SearchBar({ isMobile = false }: { isMobile?: boolean }) 
                         ref={inputRef}
                         type="text"
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        onChange={(e) => onQueryChange(e.target.value)}
                         placeholder={placeholder}
-                        className="w-full pl-9 pr-12 py-2.5 rounded-lg
+                        className={`w-full pl-9 py-2.5 rounded-lg
                             bg-slate-100 dark:bg-slate-800
                             text-slate-700 dark:text-slate-200
                             placeholder:text-slate-400
                             focus:outline-none focus:ring-2 focus:ring-primary/40
-                            text-sm transition-colors"
+                            text-sm transition-colors ${query ? 'pr-20' : 'pr-12'}`}
                     />
+                    {query.length > 0 && (
+                        <button
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={clearQuery}
+                            className="absolute right-11 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                            aria-label="入力をクリア"
+                            title="クリア"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    )}
                     <button
+                        type="button"
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
                         className={`absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md transition-all ${isFilterOpen
                                 ? 'bg-primary/10 text-primary'
@@ -336,30 +372,47 @@ export default function SearchBar({ isMobile = false }: { isMobile?: boolean }) 
                                     ref={inputRef}
                                     type="text"
                                     value={query}
-                                    onChange={(e) => setQuery(e.target.value)}
+                                    onChange={(e) => onQueryChange(e.target.value)}
                                     placeholder={placeholder}
-                                    className="w-full pl-9 pr-8 py-1.5 rounded-lg
+                                    className={`w-full pl-9 py-1.5 rounded-lg
                                         bg-slate-100 dark:bg-slate-800
                                         text-slate-700 dark:text-slate-200
                                         placeholder:text-slate-400
                                         focus:outline-none focus:ring-2 focus:ring-primary/40
-                                    text-sm transition-colors"
+                                    text-sm transition-colors ${query ? 'pr-24' : 'pr-16'}`}
                                 />
+                                {query.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onMouseDown={(e) => e.preventDefault()}
+                                        onClick={clearQuery}
+                                        className="absolute right-16 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/80 dark:hover:text-slate-200 dark:hover:bg-slate-700"
+                                        aria-label="入力をクリア"
+                                        title="クリア"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                    </button>
+                                )}
                                 <button
+                                    type="button"
                                     onClick={() => setIsFilterOpen(!isFilterOpen)}
                                     className={`absolute right-8 top-1/2 -translate-y-1/2 p-1 rounded-md transition-all ${selectedTopicId !== 'all' || isFilterOpen
                                             ? 'text-primary'
                                             : 'text-slate-400 hover:text-slate-600'
                                         }`}
                                     title="フィルター"
+                                    aria-label="フィルター"
                                 >
                                     <Filter className="h-4 w-4" />
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={close}
                                     className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                    aria-label="検索を閉じる"
+                                    title="閉じる"
                                 >
-                                    <X className="h-4 w-4" />
+                                    <ChevronsRight className="h-4 w-4" />
                                 </button>
                             </div>
 
