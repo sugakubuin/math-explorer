@@ -6,210 +6,122 @@ export default function Exercises3_5_Chapter1() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
-
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        微分方程式 <b><InlineMath math="y'' + 3xy' + (x^2 + 1)y = 0" /></b> において、点 <b><InlineMath math="x = 0" /></b> が通常点であることを示し、この点まわりのべき級数解の最小収束半径を推定せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="x^2(x - 1)^2y'' + xy' + y = 0" /> の特異点をすべて求め、それぞれ確定特異点か不確定特異点かを判定せよ。確定特異点については指標方程式と指標を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            与えられた方程式の係数関数は <b><InlineMath math="p(x) = 3x" /></b>, <b><InlineMath math="q(x) = x^2 + 1" /></b> である。
-                            これらの関数はすべての実数 <b><InlineMath math="x" /></b> において多項式であり、したがって <b><InlineMath math="x = 0" /></b> を含む全領域で解析的（べき級数展開可能）である。
-                            Definition 1.1-2 より、係数関数が点 <b><InlineMath math="x_0" /></b> で解析的であればその点は通常点であるから、<b><InlineMath math="x = 0" /></b> は通常点である。
-                        </p>
-                        <p className="mt-4">
-                            Theorem 1.1-1 によれば、べき級数解の収束半径は、係数関数の収束半径のうち最小のもの以上となる。
-                            本問では <b><InlineMath math="p(x), q(x)" /></b> は多項式であるため、複素平面全体で解析的であり、有限な特異点を持たない。
-                            したがって、収束半径は <b><InlineMath math="\infty" /></b>（無限大）であると推定される。
-                        </p>
+                        <p><InlineMath math="x^2(x - 1)^2" /> で割ると</p>
+                        <BlockMath math="p = \frac{1}{x(x - 1)^2}, \qquad q = \frac{1}{x^2(x - 1)^2}" />
+                        <p>なので、特異点は <InlineMath math="x = 0, 1" /> である。<InlineMath math="x = 0" /> では <InlineMath math="xp = x^2q = 1/(x - 1)^2" /> が解析的なので確定特異点である（Definition 1.2-2）。<InlineMath math="p_0 = q_0 = 1" /> なので指標方程式は <InlineMath math="\rho(\rho - 1) + \rho + 1 = \rho^2 + 1 = 0" /> で、指標は <InlineMath math="\pm i" />（複素数）である。<InlineMath math="x = 1" /> では <InlineMath math="(x - 1)p = 1/(x(x - 1))" /> が有界でないので、不確定特異点である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        微分方程式 <b><InlineMath math="(x^2 - 1)y'' + xy' - 4y = 0" /></b> について、すべての特異点を求め、それぞれが確定特異点か非確定特異点か判定せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="2x^2y'' + 3xy' - (1 + x)y = 0" /> の <InlineMath math="x = 0" /> での指標を求め、2 つの線形独立なフロベニウス級数解が存在するかどうかを判定せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            方程式を標準形 <b><InlineMath math="y'' + p(x)y' + q(x)y = 0" /></b> に直すと、
-                            <BlockMath math="y'' + \frac{x}{x^2 - 1}y' - \frac{4}{x^2 - 1}y = 0" />
-                            となる。係数が解析的でなくなる点は <b><InlineMath math="x^2 - 1 = 0" /></b>、すなわち <b><InlineMath math="x = 1" /></b> および <b><InlineMath math="x = -1" /></b> である。
-                        </p>
-                        <p className="mt-4">
-                            <b>(1) <InlineMath math="x = 1" /> の場合</b>
-                            <BlockMath math="\lim_{x \to 1} (x-1)p(x) = \lim_{x \to 1} \frac{(x-1)x}{(x-1)(x+1)} = \frac{1}{2}" />
-                            <BlockMath math="\lim_{x \to 1} (x-1)^2q(x) = \lim_{x \to 1} \frac{-4(x-1)^2}{(x-1)(x+1)} = 0" />
-                            いずれも有限確定値を持つため、Definition 1.2-2 より、<b><InlineMath math="x = 1" /></b> は<b>確定特異点</b>である。
-                        </p>
-                        <p className="mt-4">
-                            <b>(2) <InlineMath math="x = -1" /> の場合</b>
-                            <BlockMath math="\lim_{x \to -1} (x+1)p(x) = \lim_{x \to -1} \frac{(x+1)x}{(x-1)(x+1)} = \frac{1}{2}" />
-                            <BlockMath math="\lim_{x \to -1} (x+1)^2q(x) = \lim_{x \to -1} \frac{-4(x+1)^2}{(x-1)(x+1)} = 0" />
-                            同様に、<b><InlineMath math="x = -1" /></b> も<b>確定特異点</b>である。
-                        </p>
+                        <p><InlineMath math="2x^2" /> で割ると <InlineMath math="xp = 3/2" />、<InlineMath math="x^2q = -(1 + x)/2" /> なので <InlineMath math="p_0 = 3/2" />、<InlineMath math="q_0 = -1/2" /> である。指標方程式は</p>
+                        <BlockMath math="\rho(\rho - 1) + \frac{3}{2}\rho - \frac{1}{2} = \frac{(2\rho - 1)(\rho + 1)}{2} = 0" />
+                        <p>で、指標は <InlineMath math="1/2, -1" /> である。差 <InlineMath math="3/2" /> は整数でないので、Theorem 1.3-1 (2) により、<InlineMath math="x^{1/2}\sum a_nx^n" /> と <InlineMath math="x^{-1}\sum b_nx^n" /> の形の線形独立な 2 つの解が存在する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        微分方程式 <b><InlineMath math="x^2 y'' + 4x y' + 2y = 0" /></b> の <b><InlineMath math="x = 0" /></b> における指標方程式を求め、その解を答えよ。
-                    </p>
+                    <p>ロドリゲスの公式 <InlineMath math="P_n = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n" /> を使って <InlineMath math="P_4" /> を求め、<InlineMath math="P_4(1) = 1" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-3 に従い、指標方程式 <b><InlineMath math="\rho(\rho-1) + p_0 \rho + q_0 = 0" /></b> を求める。
-                            標準形での係数は <b><InlineMath math="p(x) = \frac{4}{x}" /></b>, <b><InlineMath math="q(x) = \frac{2}{x^2}" /></b> であるから、
-                            <BlockMath math="p_0 = \lim_{x \to 0} x \cdot \frac{4}{x} = 4, \quad q_0 = \lim_{x \to 0} x^2 \cdot \frac{2}{x^2} = 2" />
-                            となる。指標方程式は、
-                            <BlockMath math="\rho(\rho-1) + 4\rho + 2 = 0 \implies \rho^2 + 3\rho + 2 = 0" />
-                            これを解くと、
-                            <BlockMath math="(\rho + 1)(\rho + 2) = 0 \implies \rho = -1, -2" />
-                            を得る。
-                        </p>
+                        <p><InlineMath math="(x^2 - 1)^4 = x^8 - 4x^6 + 6x^4 - 4x^2 + 1" /> を 4 回微分すると</p>
+                        <BlockMath math="1680x^4 - 1440x^2 + 144" />
+                        <p>である。<InlineMath math="2^4\cdot 4! = 384" /> で割ると</p>
+                        <BlockMath math="P_4(x) = \frac{35x^4 - 30x^2 + 3}{8}" />
+                        <p>を得る（Theorem 1.5-1）。<InlineMath math="P_4(1) = (35 - 30 + 3)/8 = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
-
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        エアリー方程式 <b><InlineMath math="y'' - xy = 0" /></b> に対して、通常点 <b><InlineMath math="x = 0" /></b> まわりのべき級数解 <b><InlineMath math="y = \sum_{n=0}^\infty a_n x^n" /></b> を仮定したときの係数 <b><InlineMath math="a_n" /></b> に関する漸化式を導出せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="y'' - xy' - y = 0" /> の <InlineMath math="x = 0" /> のまわりのべき級数解について、係数の漸化式を求めよ。また <InlineMath math="y(0) = 1" />、<InlineMath math="y'(0) = 0" /> の解を初等関数で表し、方程式を満たすことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            解 <b><InlineMath math="y = \sum_{n=0}^\infty a_n x^n" /></b> を微分して方程式に代入すると、
-                            <BlockMath math="\sum_{n=2}^\infty n(n-1)a_n x^{n-2} - x \sum_{n=0}^\infty a_n x^n = 0" />
-                            第 1 項の添字をずらして <b><InlineMath math="k = n-2" /></b> とし、第 2 項を <b><InlineMath math="k = n+1" /></b> と整理すると、
-                            <BlockMath math="\sum_{k=0}^\infty (k+2)(k+1)a_{k+2} x^k - \sum_{k=1}^\infty a_{k-1} x^k = 0" />
-                            となる。<b><InlineMath math="x^0" /></b> の項を分離し、定数項と <b><InlineMath math="k \geq 1" /></b> の項について係数比較を行う。
-                            <ul className="list-none space-y-2 mt-4">
-                                <li><b><InlineMath math="k = 0" /></b>： <b><InlineMath math="2 \cdot 1 \cdot a_2 = 0 \implies a_2 = 0" /></b></li>
-                                <li><b><InlineMath math="k \geq 1" /></b>： <b><InlineMath math="(k+2)(k+1)a_{k+2} - a_{k-1} = 0" /></b></li>
-                            </ul>
-                            よって、求める漸化式は次のように書ける。
-                            <BlockMath math="a_{n+2} = \frac{a_{n-1}}{(n+2)(n+1)} \quad (n \geq 1)" />
-                            （また <b><InlineMath math="a_2 = 0" /></b> である。）
-                        </p>
+                        <p><InlineMath math="y = \sum a_nx^n" /> を代入すると、<InlineMath math="x^n" /> の係数から <InlineMath math="(n+2)(n+1)a_{n+2} - na_n - a_n = 0" />、すなわち</p>
+                        <BlockMath math="a_{n+2} = \frac{a_n}{n + 2}" />
+                        <p>を得る。<InlineMath math="a_0 = 1" />、<InlineMath math="a_1 = 0" /> とすると <InlineMath math="a_{2k} = \frac{1}{2\cdot 4\cdots(2k)} = \frac{1}{2^kk!}" /> で、奇数番目は 0 なので</p>
+                        <BlockMath math="y = \sum_{k=0}^{\infty}\frac{1}{k!}\Big(\frac{x^2}{2}\Big)^k = e^{x^2/2}" />
+                        <p>である。係数は多項式なので、級数はすべての <InlineMath math="x" /> で収束する（Theorem 1.1-1）。検算：<InlineMath math="y' = xy" />、<InlineMath math="y'' = y + x^2y" /> なので、<InlineMath math="y'' - xy' - y = y + x^2y - x^2y - y = 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        次数 <b><InlineMath math="\nu = 1/2" /></b> のベッセル方程式 <b><InlineMath math="x^2 y'' + xy' + (x^2 - 1/4)y = 0" /></b> の指標方程式の解が <b><InlineMath math="\rho = \pm 1/2" /></b> となることを確認せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="4xy'' + 2y' + y = 0" /> の <InlineMath math="x = 0" /> での指標を求め、それぞれの指標に対するフロベニウス級数解を求めよ。さらに、それらを初等関数で表せ（<InlineMath math="x > 0" />）。</p>
                     <ExerciseSolution>
-                        <p>
-                            与えられた方程式を標準形に直すと、
-                            <BlockMath math="y'' + \frac{1}{x}y' + \frac{x^2 - 1/4}{x^2}y = 0" />
-                            である。係数から <b><InlineMath math="p_0, q_0" /></b> を求めると、
-                            <BlockMath math="p_0 = \lim_{x \to 0} x \cdot \frac{1}{x} = 1, \quad q_0 = \lim_{x \to 0} x^2 \cdot \frac{x^2 - 1/4}{x^2} = -1/4" />
-                            となる。Definition 1.2-3 より指標方程式は、
-                            <BlockMath math="\rho(\rho-1) + 1 \cdot \rho - \frac{1}{4} = 0 \implies \rho^2 - \frac{1}{4} = 0" />
-                            これを解くと、
-                            <BlockMath math="\rho^2 = \frac{1}{4} \implies \rho = \pm \frac{1}{2}" />
-                            となり、題意が示された。
-                        </p>
+                        <p><InlineMath math="4x" /> で割ると <InlineMath math="xp = 1/2" />、<InlineMath math="x^2q = x/4" /> なので、指標方程式は <InlineMath math="\rho(\rho - 1) + \rho/2 = \rho(\rho - 1/2) = 0" />、指標は <InlineMath math="0, 1/2" /> である。<InlineMath math="y = \sum a_nx^{n+\rho}" /> を元の方程式に代入して <InlineMath math="x^{n+\rho-1}" /> の係数を比べると</p>
+                        <BlockMath math="2(n + \rho)(2n + 2\rho - 1)a_n = -a_{n-1}" />
+                        <p>を得る。<InlineMath math="\rho = 0" /> では <InlineMath math="a_n = -a_{n-1}/(2n(2n - 1))" /> なので <InlineMath math="a_n = (-1)^n/(2n)!" /> となり</p>
+                        <BlockMath math="y_1 = \sum_{n=0}^{\infty}\frac{(-1)^nx^n}{(2n)!} = \cos\sqrt{x}" />
+                        <p>である。<InlineMath math="\rho = 1/2" /> では <InlineMath math="a_n = -a_{n-1}/((2n + 1)2n)" /> なので <InlineMath math="a_n = (-1)^n/(2n + 1)!" /> となり</p>
+                        <BlockMath math="y_2 = \sqrt{x}\sum_{n=0}^{\infty}\frac{(-1)^nx^n}{(2n + 1)!} = \sin\sqrt{x}" />
+                        <p>である。指標の差 <InlineMath math="1/2" /> は整数でないので、2 つは線形独立である（Theorem 1.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        次数 2 のルジャンドル多項式 <b><InlineMath math="P_2(x) = \frac{1}{2}(3x^2 - 1)" /></b> が、ルジャンドル方程式 <b><InlineMath math="(1-x^2)y'' - 2xy' + n(n+1)y = 0" /></b> の <b><InlineMath math="n=2" /></b> の場合の解であることを直接代入により確認せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="x^2y'' - 3xy' + 4y = 0" />（<InlineMath math="x > 0" />）の指標を求め、1 つの解 <InlineMath math="y_1" /> を見つけよ。次に、<InlineMath math="y_2 = y_1\int e^{-P}/y_1^2\,dx" />（<InlineMath math="P" /> は <InlineMath math="p" /> の原始関数）を使って第 2 の解を求め、方程式を満たすことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b><InlineMath math="y = \frac{1}{2}(3x^2 - 1)" /></b> を微分する：
-                            <BlockMath math="y' = 3x, \quad y'' = 3" />
-                            これらを <b><InlineMath math="n=2" /></b> のルジャンドル方程式の左辺に代入する：
-                            <BlockMath math="\begin{aligned} L.H.S. &= (1-x^2)(3) - 2x(3x) + 2(3)\left[\frac{1}{2}(3x^2 - 1)\right] \\ &= 3 - 3x^2 - 6x^2 + 3(3x^2 - 1) \\ &= 3 - 9x^2 + 9x^2 - 3 \\ &= 0 \end{aligned}" />
-                            左辺が 0 となり、Definition 1.5-1 を満たすことが確認された。
-                        </p>
+                        <p><InlineMath math="p_0 = -3" />、<InlineMath math="q_0 = 4" /> なので、指標方程式は <InlineMath math="\rho^2 - 4\rho + 4 = (\rho - 2)^2 = 0" /> で、指標は重根 <InlineMath math="2" /> である。<InlineMath math="y_1 = x^2" /> は <InlineMath math="2x^2 - 6x^2 + 4x^2 = 0" /> より解である。<InlineMath math="p = -3/x" /> なので <InlineMath math="e^{-P} = x^3" /> であり、Proposition 1.3-1 から</p>
+                        <BlockMath math="y_2 = x^2\int\frac{x^3}{x^4}\,dx = x^2\ln x" />
+                        <p>を得る。検算：<InlineMath math="y_2' = 2x\ln x + x" />、<InlineMath math="y_2'' = 2\ln x + 3" /> なので</p>
+                        <BlockMath math="\begin{aligned} &x^2(2\ln x + 3) - 3x(2x\ln x + x) + 4x^2\ln x \\ &= (2 - 6 + 4)x^2\ln x + (3 - 3)x^2 = 0 \end{aligned}" />
+                        <p>である。重根なので対数項が現れる（Example 1.3-2 と同じ型）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        ルジャンドル多項式 <b><InlineMath math="P_0(x) = 1" /></b> および <b><InlineMath math="P_1(x) = x" /></b> が区間 <b><InlineMath math="[-1, 1]" /></b> で直交すること、すなわち積分 <b><InlineMath math="\int_{-1}^1 P_0(x)P_1(x) \, dx = 0" /></b> を計算せよ。
-                    </p>
+                    <p>ベッセル関数の漸化式 <InlineMath math="(x^\nu J_\nu)' = x^\nu J_{\nu-1}" />（<InlineMath math="\nu > 0" />）を使って、次を示せ。</p>
+                    <p className="mt-4">(1) <InlineMath math="\int_0^axJ_0(x)\,dx = aJ_1(a)" /></p>
+                    <p className="mt-4">(2) <InlineMath math="\int x^3J_0(x)\,dx = x^3J_1(x) - 2x^2J_2(x) + C" /></p>
                     <ExerciseSolution>
-                        <p>
-                            実際に積分を計算する：
-                            <BlockMath math="\begin{aligned} \int_{-1}^1 P_0(x)P_1(x) \, dx &= \int_{-1}^1 1 \cdot x \, dx \\ &= \left[ \frac{x^2}{2} \right]_{-1}^1 \\ &= \frac{1^2}{2} - \frac{(-1)^2}{2} = 0 \end{aligned}" />
-                            積分値が 0 となるため、Theorem 1.5-2 の主張通り直交することが確認できた。
-                        </p>
+                        <p>(1) <InlineMath math="\nu = 1" /> の漸化式は <InlineMath math="(xJ_1)' = xJ_0" /> である（Proposition 1.4-2）。<InlineMath math="xJ_1(x) \to 0" />（<InlineMath math="x \to 0" />）なので、<InlineMath math="\int_0^axJ_0\,dx = aJ_1(a)" /> である。</p>
+                        <p>(2) <InlineMath math="x^3J_0 = x^2\cdot(xJ_1)'" /> を部分積分すると</p>
+                        <BlockMath math="\int x^3J_0\,dx = x^3J_1 - 2\int x^2J_1\,dx" />
+                        <p>である。<InlineMath math="\nu = 2" /> の漸化式 <InlineMath math="(x^2J_2)' = x^2J_1" /> から <InlineMath math="\int x^2J_1\,dx = x^2J_2 + C" /> なので、主張を得る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
-
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        第一種ベッセル関数 <b><InlineMath math="J_\nu(x)" /></b> の級数表示 <b><InlineMath math="J_\nu(x) = \sum_{m=0}^\infty \frac{(-1)^m}{m! \, \Gamma(m+\nu+1)} \left( \frac{x}{2} \right)^{2m+\nu}" /></b> を用いて、次の関係式（Proposition 1.4-1）を証明せよ。
-                        <BlockMath math="\frac{d}{dx}[x^\nu J_\nu(x)] = x^\nu J_{\nu-1}(x)" />
-                    </p>
+                    <p>第 1 種ベッセル関数を <InlineMath math="J_\nu(x) = \sum_{m\ge 0}\frac{(-1)^m}{m!\,\Gamma(m + \nu + 1)}(x/2)^{2m+\nu}" />（<InlineMath math="1/\Gamma" /> は <InlineMath math="0, -1, -2, \ldots" /> で 0 とする）で定める。正の整数 <InlineMath math="n" /> に対して <InlineMath math="J_{-n} = (-1)^nJ_n" /> が成り立つことを示せ。また、このことから、次数 <InlineMath math="n" /> のベッセル方程式では <InlineMath math="J_n" /> と <InlineMath math="J_{-n}" /> が線形独立な解の組にならないことを結論せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず、<b><InlineMath math="x^\nu J_\nu(x)" /></b> の級数表示を書き下すと、
-                            <BlockMath math="x^\nu J_\nu(x) = \sum_{m=0}^\infty \frac{(-1)^m}{m! \Gamma(m+\nu+1) 2^{2m+\nu}} x^{2m+2\nu}" />
-                            これを <b><InlineMath math="x" /></b> で項別微分する：
-                            <BlockMath math="\begin{aligned} \frac{d}{dx}[x^\nu J_\nu(x)] &= \sum_{m=0}^\infty \frac{(-1)^m (2m+2\nu)}{m! \Gamma(m+\nu+1) 2^{2m+\nu}} x^{2m+2\nu-1} \\ &= \sum_{m=0}^\infty \frac{(-1)^m \cdot 2(m+\nu)}{m! (m+\nu)\Gamma(m+\nu) 2^{2m+\nu}} x^{2m+2\nu-1} \end{aligned}" />
-                            ここで <b><InlineMath math="\Gamma(m+\nu+1) = (m+\nu)\Gamma(m+\nu)" /></b> を用いた。係数の 2 と <b><InlineMath math="2^{2m+\nu}" /></b> を整理すると、
-                            <BlockMath math="\begin{aligned} &= \sum_{m=0}^\infty \frac{(-1)^m}{m! \Gamma(m+\nu)} \frac{1}{2^{2m+\nu-1}} x^{2m+2\nu-1} \\ &= x^\nu \sum_{m=0}^\infty \frac{(-1)^m}{m! \Gamma(m+\nu)} \left( \frac{x}{2} \right)^{2m+\nu-1} \end{aligned}" />
-                            最右辺の級数は <b><InlineMath math="J_{\nu-1}(x)" /></b> の定義そのものである。よって
-                            <BlockMath math="\frac{d}{dx}[x^\nu J_\nu(x)] = x^\nu J_{\nu-1}(x)" />
-                            が示された。
-                        </p>
+                        <p><b>Step 1（消える項）</b> <InlineMath math="\nu = -n" /> のとき、<InlineMath math="m = 0, 1, \ldots, n - 1" /> では <InlineMath math="m - n + 1" /> が 0 以下の整数なので <InlineMath math="1/\Gamma(m - n + 1) = 0" /> であり、これらの項は 0 である。</p>
+                        <p><b>Step 2（添字の付け替え）</b> 残りの項で <InlineMath math="m = k + n" />（<InlineMath math="k \ge 0" />）とおくと <InlineMath math="\Gamma(m - n + 1) = k!" />、<InlineMath math="m! = (k + n)! = \Gamma(k + n + 1)" />、<InlineMath math="2m - n = 2k + n" /> なので</p>
+                        <BlockMath math="\begin{aligned} J_{-n}(x) &= \sum_{k=0}^{\infty}\frac{(-1)^{k+n}}{(k + n)!\,k!}\Big(\frac{x}{2}\Big)^{2k+n} \\ &= (-1)^n\sum_{k=0}^{\infty}\frac{(-1)^k}{k!\,\Gamma(k + n + 1)}\Big(\frac{x}{2}\Big)^{2k+n} \end{aligned}" />
+                        <p>であり、最後の和は <InlineMath math="J_n(x)" /> である。</p>
+                        <p><b>Step 3（結論）</b> <InlineMath math="J_{-n}" /> は <InlineMath math="J_n" /> の定数倍なので、2 つは線形従属である。したがって整数次では第 2 の解を別に求める必要があり、指標の差 <InlineMath math="2n" /> が整数のケース III にあたる（<InlineMath math="n = 1" /> では Example 1.3-4 のように対数項が現れる）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        ロドリゲスの公式 <b><InlineMath math="P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} (x^2 - 1)^n" /></b> を用いて、次数 <b><InlineMath math="n = 2" /></b> のルジャンドル多項式を導出せよ。
-                    </p>
+                    <p>ルジャンドル多項式 <InlineMath math="P_n" />（<InlineMath math="n" /> 次、<InlineMath math="P_n(1) = 1" />、<InlineMath math="n" /> と同じ偶奇を持つ）は <InlineMath math="\int_{-1}^1P_mP_n\,dx = 0" />（<InlineMath math="m \neq n" />）を満たし、最高次の係数は <InlineMath math="(2n)!/(2^n(n!)^2)" /> である。これらを用いて、<InlineMath math="n \ge 1" /> でボネの漸化式</p>
+                    <BlockMath math="(n + 1)P_{n+1} = (2n + 1)xP_n - nP_{n-1}" />
+                    <p>を証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b><InlineMath math="n = 2" /></b> を公式に代入すると、
-                            <BlockMath math="P_2(x) = \frac{1}{2^2 \cdot 2!} \frac{d^2}{dx^2} (x^2 - 1)^2" />
-                            まず <b><InlineMath math="(x^2 - 1)^2" /></b> を展開する：
-                            <BlockMath math="(x^4 - 2x^2 + 1)" />
-                            これを 2 回微分する：
-                            <BlockMath math="\frac{d}{dx}(4x^3 - 4x) = 12x^2 - 4" />
-                            最後に定数係数 <b><InlineMath math="\frac{1}{4 \cdot 2} = \frac{1}{8}" /></b> を掛ける：
-                            <BlockMath math="P_2(x) = \frac{1}{8}(12x^2 - 4) = \frac{3}{2}x^2 - \frac{1}{2} = \frac{1}{2}(3x^2 - 1)" />
-                            これは Definition 1.5-2 で与えられた式と一致する。
-                        </p>
+                        <p><InlineMath math="Q = (n + 1)P_{n+1} - (2n + 1)xP_n + nP_{n-1}" /> とおき、<InlineMath math="Q = 0" /> を示す。</p>
+                        <p><b>Step 1（次数）</b> 最高次の係数を <InlineMath math="c_n = (2n)!/(2^n(n!)^2)" /> とおくと</p>
+                        <BlockMath math="\frac{c_{n+1}}{c_n} = \frac{(2n + 2)(2n + 1)}{2(n + 1)^2} = \frac{2n + 1}{n + 1}" />
+                        <p>なので <InlineMath math="(n + 1)c_{n+1} = (2n + 1)c_n" /> であり、<InlineMath math="Q" /> の <InlineMath math="x^{n+1}" /> の係数は 0 である。また <InlineMath math="P_{n+1}" />、<InlineMath math="xP_n" />、<InlineMath math="P_{n-1}" /> はすべて <InlineMath math="n + 1" /> と同じ偶奇を持つので、<InlineMath math="Q" /> に <InlineMath math="x^n" /> の項はない。よって <InlineMath math="\deg Q \le n - 1" /> である。</p>
+                        <p><b>Step 2（直交性）</b> <InlineMath math="\deg P_k = k" /> なので、次数 <InlineMath math="n - 1" /> 以下の多項式は <InlineMath math="P_0, \ldots, P_{n-1}" /> の線形結合で書け、<InlineMath math="Q = \sum_{k=0}^{n-1}b_kP_k" /> とおける。<InlineMath math="k \le n - 2" /> のとき、<InlineMath math="\int P_{n+1}P_k = 0" />、<InlineMath math="\int P_{n-1}P_k = 0" /> であり、<InlineMath math="xP_k" /> は次数 <InlineMath math="n - 1" /> 以下なので <InlineMath math="\int xP_nP_k = \int P_n(xP_k) = 0" /> である（<InlineMath math="xP_k" /> を <InlineMath math="P_0, \ldots, P_{n-1}" /> で展開して直交性を使う）。よって <InlineMath math="\int QP_k = 0" /> である。一方、直交性から <InlineMath math="\int QP_k = b_k\int P_k^2" />、<InlineMath math="\int P_k^2 > 0" /> なので <InlineMath math="b_k = 0" />（<InlineMath math="k \le n - 2" />）である。したがって <InlineMath math="Q = b_{n-1}P_{n-1}" /> である。</p>
+                        <p><b>Step 3（x = 1 での値）</b> <InlineMath math="P_k(1) = 1" /> から <InlineMath math="Q(1) = (n + 1) - (2n + 1) + n = 0" /> であり、<InlineMath math="P_{n-1}(1) = 1" /> なので <InlineMath math="b_{n-1} = 0" /> である。よって <InlineMath math="Q = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        微分方程式 <b><InlineMath math="xy'' + y = 0" /></b> の <b><InlineMath math="x = 0" /></b> まわりのフロベニウス解を考える。指標方程式の解が <b><InlineMath math="\rho_1 = 1, \rho_2 = 0" /></b> となることを示し、Theorem 1.3-1 に基づき、独立な 2 つの解の形がどのように表現されるか述べよ。
-                    </p>
+                    <p><InlineMath math="n \ge 1" /> とする。ルジャンドル多項式 <InlineMath math="P_n" /> が次数 <InlineMath math="n - 1" /> 以下のすべての多項式 <InlineMath math="R" /> と <InlineMath math="\int_{-1}^1P_nR\,dx = 0" /> の意味で直交することを用いて、<InlineMath math="P_n" /> は開区間 <InlineMath math="(-1, 1)" /> に相異なる <InlineMath math="n" /> 個の零点を持つことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            標準形 <b><InlineMath math="y'' + 0 \cdot y' + \frac{1}{x}y = 0" /></b> より、<b><InlineMath math="p(x) = 0, q(x) = \frac{1}{x}" /></b>。
-                            確定特異点判定： <b><InlineMath math="xp(x) = 0, x^2q(x) = x" /></b>。
-                            <b><InlineMath math="p_0 = 0, q_0 = \lim_{x \to 0} x = 0" /></b>。
-                            指標方程式は <b><InlineMath math="\rho(\rho-1) + 0 \cdot \rho + 0 = 0 \implies \rho(\rho-1) = 0" /></b>。
-                            よって <b><InlineMath math="\rho_1 = 1, \rho_2 = 0" /></b> である。
-                        </p>
-                        <p className="mt-4">
-                            Theorem 1.3-1 (フロベニウスの定理) によれば、指標の差 <b><InlineMath math="\rho_1 - \rho_2 = 1" /></b> は正の整数である（ケース III）。
-                            したがって、1 つ目の解 <b><InlineMath math="y_1(x)" /></b> は <b><InlineMath math="\rho_1 = 1" /></b> に対応し、
-                            <BlockMath math="y_1(x) = x \sum_{n=0}^\infty a_n x^n = a_0 x + a_1 x^2 + \dots" />
-                            の形を持つ。もう 1 つの線形独立な解 <b><InlineMath math="y_2(x)" /></b> は、対数項を含み
-                            <BlockMath math="y_2(x) = c y_1(x) \ln x + \sum_{n=0}^\infty b_n x^n" />
-                            の形となる。具体的に漸化式を解くと、<b><InlineMath math="\rho=0" /></b> で係数が決定できなくなるため、一般に対数項 <b><InlineMath math="c \neq 0" /></b> が必要となる。
-                        </p>
+                        <p><b>Step 1（符号変化の点）</b> <InlineMath math="P_n" /> が <InlineMath math="(-1, 1)" /> で符号を変える点（奇数位の零点）を <InlineMath math="x_1 < \cdots < x_k" /> とする。<InlineMath math="P_n" /> は 0 でない多項式なので零点は有限個である。<InlineMath math="k \ge n" /> を示せばよい。</p>
+                        <p><b>Step 2（背理法）</b> <InlineMath math="k < n" /> と仮定し、<InlineMath math="R(x) = \prod_{i=1}^k(x - x_i)" />（<InlineMath math="k = 0" /> なら <InlineMath math="R = 1" />）とおく。<InlineMath math="R" /> はちょうど <InlineMath math="x_1, \ldots, x_k" /> で符号を変えるので、積 <InlineMath math="P_nR" /> は <InlineMath math="(-1, 1)" /> で符号を変えない。しかも <InlineMath math="P_nR" /> は 0 でない多項式なので、有限個の点を除いて 0 でない。よって <InlineMath math="\int_{-1}^1P_nR\,dx \neq 0" /> である。一方 <InlineMath math="\deg R = k \le n - 1" /> なので、仮定から積分は 0 であり、矛盾する。</p>
+                        <p><b>Step 3（結論）</b> よって <InlineMath math="k \ge n" /> である。<InlineMath math="n" /> 次多項式の零点は重複を込めて <InlineMath math="n" /> 個以下なので <InlineMath math="k = n" /> であり、<InlineMath math="x_1, \ldots, x_n" /> は相異なる単純な零点で、<InlineMath math="P_n" /> の零点はこれですべてである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
         </div>
     );

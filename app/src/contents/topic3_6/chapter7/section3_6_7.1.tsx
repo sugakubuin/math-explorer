@@ -6,9 +6,7 @@ export default function IsoperimetricProblems() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでは、自由な関数の変化に対して汎関数を最適化する問題を扱ってきました。
-                しかし、現実の多くの問題では、「長さが一定である」や「体積が一定である」といった<b>制約条件</b>が課されることが一般的です。
-                本章では、このような制約付き変分問題の代表格である<b>等周問題</b>と、その強力な解決手段である<b>ラグランジュ乗数法</b>について学びます。
+                これまでの変分問題では、許容関数に課される条件は境界条件だけでした。しかし「長さが決まったひもで囲める最大の面積」のように、許容関数が別の汎関数の値についての条件を満たさなければならない問題も多くあります。この章では、こうした制約付きの変分問題を扱います。この節では、積分型の制約をもつ等周問題を定式化し、その代表的な結果である等周不等式をフーリエ級数で証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,70 +14,90 @@ export default function IsoperimetricProblems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">等周問題の定義</h2>
 
             <p className="leading-relaxed">
-                「等周問題」という名称は、古代ギリシャの幾何学問題「周の長さが等しい図形の中で、面積を最大にするものは何か？」に由来します。
+                「等周」という名前は、周の長さを一定にして面積を最大にする古典的な問題に由来します。現在では、積分で表される制約をもつ変分問題を一般に等周問題と呼びます。
             </p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (等周問題)">
-                <p>
-                    汎関数 <InlineMath math="J[u] = \int_a^b F(x, u, u') \, dx" /> を、別の積分形式の制約条件
-                    <BlockMath math="G[u] = \int_a^b g(x, u, u') \, dx = \ell \quad (\text{定数})" />
-                    の下で極値化する問題を、<b>等周問題</b>（Isoperimetric Problem）と呼ぶ。
-                </p>
+                <p><InlineMath math="F(x, u, p)" />、<InlineMath math="g(x, u, p)" /> を <InlineMath math="C^2" /> 級関数とし、</p>
+                <BlockMath math="\begin{aligned} J[u] &= \int_a^bF(x, u, u')\,dx, \\ G[u] &= \int_a^bg(x, u, u')\,dx \end{aligned}" />
+                <p>とする。定数 <InlineMath math="\ell" /> に対し、境界条件 <InlineMath math="u(a) = A" />、<InlineMath math="u(b) = B" /> と制約 <InlineMath math="G[u] = \ell" /> を満たす <InlineMath math="C^2" /> 級関数の中で <InlineMath math="J" /> を極値化する問題を<b>等周問題（isoperimetric problem）</b>という。<InlineMath math="G[u] = \ell" /> を<b>積分制約</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-1 (ディドの問題)">
+                <p><InlineMath math="\ell > 2a" /> とする。長さ <InlineMath math="\ell" /> のひもの両端を <InlineMath math="x" /> 軸上の点 <InlineMath math="(\pm a, 0)" /> に固定し、ひもと線分 <InlineMath math="[-a, a]" /> で囲む面積を最大にしたい。ひもをグラフ <InlineMath math="y = u(x) \ge 0" /> で表すと、これは</p>
+                <BlockMath math="\begin{aligned} J[u] &= \int_{-a}^au\,dx \ \text{を最大化}, \\ G[u] &= \int_{-a}^a\sqrt{1 + u'^2}\,dx = \ell, \\ u(-a) &= u(a) = 0 \end{aligned}" />
+                <p>という等周問題である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-2 (懸垂線の問題)">
+                <p>長さ <InlineMath math="\ell > 2a" />、線密度 <InlineMath math="\rho" /> の鎖の両端を <InlineMath math="(\pm a, 0)" /> につるす。鎖をグラフ <InlineMath math="y = u(x)" /> で表すと、位置エネルギーは <InlineMath math="\rho g\int u\,ds" /> である。定数倍を除いて、鎖の形は</p>
+                <BlockMath math="\begin{aligned} J[u] &= \int_{-a}^au\sqrt{1 + u'^2}\,dx \ \text{を最小化}, \\ G[u] &= \int_{-a}^a\sqrt{1 + u'^2}\,dx = \ell, \\ u(-a) &= u(a) = 0 \end{aligned}" />
+                <p>という等周問題の解として決まる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この問題設定は、幾何学だけでなく物理学の多くの現象を記述する際にも極めて重要です。
+                これらの問題は §7.2 のラグランジュ乗数法で解きます。その前に、ディドの問題の閉曲線版である等周不等式を、変分法とは別の方法で証明します。
             </p>
-
-            <ContentBox type="example" title="Example 7.1-1 (等周問題の古典例：ディド問題)">
-                <p>
-                    「周長 <InlineMath math="\ell" /> が一定の閉曲線が囲む面積を最大化せよ」という問題は、変分法を用いると次のように定式化できる。
-                    <BlockMath math="J[y] = \int_a^b y \, dx \quad (\text{面積}),\\ \quad G[y] = \int_a^b \sqrt{1 + (y')^2} \, dx = \ell \quad (\text{弧長})" />
-                    （実際には境界条件の扱いや座標の取り方に工夫が必要だが、本質はこの形に集約される）。
-                    後に詳しく見るように、この問題の解は<b>円弧</b>（閉曲線の場合は円）となる。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.1-2 (懸垂線問題の再定式化)">
-                <p>
-                    長さ <InlineMath math="\ell" /> の重い鎖を両端固定して垂らしたときの形状（懸垂線）は、重力ポテンシャルエネルギーを最小にすることで決まる。
-                    <BlockMath math="J[y] = \rho g \int_a^b y \sqrt{1 + (y')^2} \, dx \quad (\text{ポテンシャル})" />
-                    ただし、鎖の長さは一定であるため、次の制約が課される：
-                    <BlockMath math="G[y] = \int_a^b \sqrt{1 + (y')^2} \, dx = \ell" />
-                    これは典型的な等周問題の形をしている。
-                </p>
-            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">等周不等式との関係</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">等周不等式</h2>
 
             <p className="leading-relaxed">
-                この問題は、数学の根幹に関わる重要な不等式とも深く結びついています。
+                同じ長さの閉曲線の中で、最も大きな面積を囲むのは円です。これを不等式の形で表したのが等周不等式です。
             </p>
 
-            <ContentBox type="remark" title="等周不等式と言論の深まり">
-                <p>
-                    幾何学において、平面図形の面積 <InlineMath math="A" /> とその境界の長さ <InlineMath math="L" /> の間には
-                    <BlockMath math="4 \pi A \le L^2" />
-                    という関係が成り立ち、等号が成立するのは円の場合に限られます。これを<b>等周不等式</b>と呼びます。
-                    変分法は、この不等式を「第一変分がゼロであることから曲率が一定であることを導く」という手続きを通じて、解析的に証明する道を提供します。
-                    さらに高次元の「体積と表面積の関係」へと拡張することで、現代的な解析学（ソボレフ不等式など）とも密接に関連していきます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.1-1 (等周不等式)">
+                <p>長さ <InlineMath math="L" /> の区分的に <InlineMath math="C^1" /> 級の単純閉曲線が囲む領域の面積を <InlineMath math="A" /> とすると</p>
+                <BlockMath math="4\pi A \le L^2" />
+                <p>が成り立つ。等号が成り立つのは、曲線が円のときに限る。これを<b>等周不等式（isoperimetric inequality）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>Step 1（パラメータの選び方）</b> 曲線を反時計回りに弧長 <InlineMath math="s \in [0, L]" /> でパラメータ表示し、<InlineMath math="t = 2\pi s/L" /> とおく。すると <InlineMath math="(x(t), y(t))" /> は周期 <InlineMath math="2\pi" /> の連続で区分的に <InlineMath math="C^1" /> 級の関数で、有限個の点を除いて</p>
+                <BlockMath math="x'(t)^2 + y'(t)^2 = \Big(\frac{L}{2\pi}\Big)^2" />
+                <p>を満たす。グリーンの定理から、面積は <InlineMath math="A = \int_0^{2\pi}x\,y'\,dt" /> である。</p>
+                <p><b>Step 2（フーリエ展開）</b> <InlineMath math="x" />、<InlineMath math="y" /> のフーリエ係数を</p>
+                <BlockMath math="\begin{aligned} x &\sim \frac{a_0}{2} + \sum_{n \ge 1}(a_n\cos nt + b_n\sin nt), \\ y &\sim \frac{c_0}{2} + \sum_{n \ge 1}(c_n\cos nt + d_n\sin nt) \end{aligned}" />
+                <p>とする。<InlineMath math="x" /> は連続かつ区分的に <InlineMath math="C^1" /> 級なので、部分積分により <InlineMath math="x'" /> の係数は <InlineMath math="\cos nt" /> について <InlineMath math="nb_n" />、<InlineMath math="\sin nt" /> について <InlineMath math="-na_n" /> である。<InlineMath math="y'" /> も同様である。</p>
+                <p><b>Step 3（パーセバルの等式）</b> パーセバルの等式（3-4 フーリエ解析）を <InlineMath math="x'" />、<InlineMath math="y'" /> に使うと</p>
+                <BlockMath math="\begin{aligned} \frac{L^2}{2\pi^2} &= \frac{1}{\pi}\int_0^{2\pi}(x'^2 + y'^2)\,dt \\ &= \sum_{n \ge 1}n^2(a_n^2 + b_n^2 + c_n^2 + d_n^2) \end{aligned}" />
+                <p>である。また、内積についてのパーセバルの等式を <InlineMath math="x" /> と <InlineMath math="y'" /> に使うと（<InlineMath math="y'" /> の定数項は 0）</p>
+                <BlockMath math="A = \int_0^{2\pi}xy'\,dt = \pi\sum_{n \ge 1}n(a_nd_n - b_nc_n)" />
+                <p>である。</p>
+                <p><b>Step 4（平方和）</b> 以上から</p>
+                <BlockMath math="\begin{aligned} L^2 - 4\pi A = 2\pi^2\sum_{n \ge 1}\big[&(na_n - d_n)^2 + (nb_n + c_n)^2 \\ &+ (n^2 - 1)(c_n^2 + d_n^2)\big] \end{aligned}" />
+                <p>である（右辺を展開すると <InlineMath math="n^2(a_n^2 + b_n^2 + c_n^2 + d_n^2) - 2n(a_nd_n - b_nc_n)" /> になる）。右辺の各項は 0 以上なので <InlineMath math="4\pi A \le L^2" /> である。</p>
+                <p><b>Step 5（等号の場合）</b> 等号が成り立つと、各 <InlineMath math="n" /> で括弧内が 0 である。<InlineMath math="n \ge 2" /> では <InlineMath math="c_n = d_n = 0" />、したがって <InlineMath math="a_n = b_n = 0" /> である。<InlineMath math="n = 1" /> では <InlineMath math="d_1 = a_1" />、<InlineMath math="c_1 = -b_1" /> である。よって</p>
+                <BlockMath math="\begin{aligned} x &= \frac{a_0}{2} + a_1\cos t + b_1\sin t, \\ y &= \frac{c_0}{2} - b_1\cos t + a_1\sin t \end{aligned}" />
+                <p>で、<InlineMath math="(x - a_0/2)^2 + (y - c_0/2)^2 = a_1^2 + b_1^2" /> から曲線は円である。逆に円では <InlineMath math="L = 2\pi R" />、<InlineMath math="A = \pi R^2" /> で等号が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                制約がない場合であれば、オイラー＝ラグランジュ方程式を解くだけで済みますが、制約がある場合にはどのように方程式を修正すればよいでしょうか。
-                次節では、有限次元の微積分でおなじみの「ラグランジュ乗数法」を、汎関数の世界へと拡張します。
+                比 <InlineMath math="4\pi A/L^2" /> は 1 以下で、円に近い形ほど 1 に近くなります。簡単な図形で確かめます。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 7.1-3 (正方形と円)">
+                <p>1 辺 1 の正方形では <InlineMath math="L = 4" />、<InlineMath math="A = 1" /> なので</p>
+                <BlockMath math="4\pi A = 4\pi \approx 12.57 < 16 = L^2" />
+                <p>で、比は <InlineMath math="\pi/4 \approx 0.785" /> である。半径 <InlineMath math="R" /> の円では <InlineMath math="4\pi A = 4\pi^2R^2 = (2\pi R)^2 = L^2" /> で、等号が成り立つ。同じ周長 4 の円の面積は <InlineMath math="4/\pi \approx 1.27" /> で、正方形より約 27% 大きい。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                等周問題は、数学の中でも特に古い歴史をもつ問題です。
+            </p>
+
+            <ContentBox type="remark" title="等周問題の歴史と高次元化">
+                <p>古代カルタゴの建国伝説では、女王ディドは「牛 1 頭の皮で覆える土地」を与えられ、皮を細いひもにして海岸線とともに大きな半円の土地を囲んだといわれます。円が最適であることの最初の議論として知られるのは、1838 年のシュタイナーの幾何学的証明です。ただし、シュタイナーの証明は最大値が存在することを前提にしていました。この点を補った厳密な証明の 1 つが、ここで紹介した 1901 年のフルヴィッツの証明です。高次元では、<InlineMath math="n" /> 次元の領域の体積と境界の面積の間の不等式になり、関数の微分の大きさで関数の大きさを評価するソボレフ不等式と深く関係します。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>等周問題は、積分型の制約条件の下で別の汎関数を最適化する問題である。</li>
-                    <li>歴史的には面積最大化（ディド問題）がルーツであり、物理的には長さ固定の懸垂線などが例に挙げられる。</li>
-                    <li>この問題の数学的な一般化は、等周不等式として幾何学の基本法則の一つとなっている。</li>
-                    <li>等周問題の解決には、制約条件の情報を組み込んだ新しい変分方程式が必要となる。</li>
+                    <li>等周問題は、積分制約 <InlineMath math="G[u] = \ell" /> のもとで <InlineMath math="J[u]" /> を極値化する問題である。</li>
+                    <li>ディドの問題と懸垂線の問題は、長さを制約とする等周問題である。</li>
+                    <li>等周不等式 <InlineMath math="4\pi A \le L^2" /> が成り立ち、等号は円に限る。</li>
+                    <li>フルヴィッツの証明では、パーセバルの等式で <InlineMath math="L^2 - 4\pi A" /> を平方和に書く。</li>
                 </ul>
             </ContentBox>
         </section>

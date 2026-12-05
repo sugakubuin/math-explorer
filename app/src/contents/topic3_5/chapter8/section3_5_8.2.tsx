@@ -6,8 +6,7 @@ export default function MeanValueAndMaximumPrinciple() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                調和関数は、単に「ラプラス方程式を満たす」という微分的な定義を超えて、きわめて特徴的な幾何学的性質を持っています。
-                その核心にあるのが<b>平均値定理</b>であり、これが調和関数の滑らかさや一意性を保証するすべての議論の出発点となります。
+                調和関数の最も重要な性質は、各点の値が周りの平均に等しいという平均値の性質です。定常な温度分布では、ある点の温度は周囲の温度の平均になっていると考えれば自然です。この節では平均値定理を証明し、そこから滑らかさ、最大値原理、ディリクレ問題の解の一意性を導きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,45 +14,51 @@ export default function MeanValueAndMaximumPrinciple() {
             <h2 className="text-2xl font-bold mt-8 mb-6">平均値定理</h2>
 
             <p className="leading-relaxed">
-                調和関数の重心における値は、その周囲の平均値に完全に一致するという性質です。
+                <InlineMath math="B_r(x_0)" /> を中心 <InlineMath math="x_0" />、半径 <InlineMath math="r" /> の開球、<InlineMath math="\omega_n" /> を単位球面の面積（<InlineMath math="\omega_2 = 2\pi" />、<InlineMath math="\omega_3 = 4\pi" />）とします。半径 <InlineMath math="r" /> の球面の面積は <InlineMath math="\omega_nr^{n-1}" />、球の体積は <InlineMath math="\omega_nr^n/n" /> です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (平均値定理)">
-                <p>
-                    <InlineMath math="u" /> が領域 <InlineMath math="\Omega" /> で調和であるとする。
-                    このとき、<InlineMath math="\Omega" /> に含まれる任意の球 <InlineMath math="B_r(x_0)" /> に対して次が成立する：
-                </p>
-                <ul className="list-decimal list-inside space-y-2">
-                    <li>
-                        <b>球面平均</b>：<InlineMath math="u(x_0) = \frac{1}{|\partial B_r|} \int_{\partial B_r(x_0)} u \, dS" />
-                    </li>
-                    <li>
-                        <b>球体平均</b>：<InlineMath math="u(x_0) = \frac{1}{|B_r|} \int_{B_r(x_0)} u \, dx" />
-                    </li>
-                </ul>
+                <p><InlineMath math="u" /> を開集合 <InlineMath math="\Omega" /> 上の調和関数とし、閉球 <InlineMath math="\bar{B}_r(x_0) \subset \Omega" /> とする。このとき</p>
+                <BlockMath math="\begin{aligned} u(x_0) &= \frac{1}{\omega_nr^{n-1}}\int_{\partial B_r(x_0)}u\,dS \\ &= \frac{n}{\omega_nr^n}\int_{B_r(x_0)}u\,dx \end{aligned}" />
+                <p>である。すなわち <InlineMath math="u(x_0)" /> は球面上の平均とも球体上の平均とも等しい。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    球面平均を <InlineMath math="\phi(r) = \frac{1}{|\partial B_r|} \int_{\partial B_r(x_0)} u(x) \, dS(x)" /> とおく。
-                    変数変換により <InlineMath math="\phi(r) = \frac{1}{|\partial B_1|} \int_{\partial B_1(0)} u(x_0 + rz) \, dS(z)" /> と書ける。
-                    これを <InlineMath math="r" /> で微分し、ガウスの発散定理（グリーンの第一公式）を用いると、
-                    <BlockMath math="\phi'(r) = \frac{1}{|\partial B_1|} \int_{\partial B_1(0)} \nabla u(x_0 + rz) \cdot z \, dS(z) = \frac{r}{n |B_r|} \int_{B_r(x_0)} \Delta u \, dx" />
-                    <InlineMath math="u" /> は調和関数なので <InlineMath math="\Delta u = 0" /> であり、<InlineMath math="\phi'(r) = 0" /> が得られる。
-                    <InlineMath math="r \to 0" /> で <InlineMath math="\phi(r) \to u(x_0)" /> なので、任意の <InlineMath math="r" /> で <InlineMath math="\phi(r) = u(x_0)" /> である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><b>球面平均。</b> <InlineMath math="0 < s \le r" /> に対し、単位球面上の点 <InlineMath math="\omega" /> を使って</p>
+                <BlockMath math="\phi(s) = \frac{1}{\omega_n}\int_{|\omega|=1}u(x_0 + s\omega)\,dS(\omega)" />
+                <p>とおく。これは半径 <InlineMath math="s" /> の球面上の平均である。積分記号下で微分すると</p>
+                <BlockMath math="\begin{aligned} \phi'(s) &= \frac{1}{\omega_n}\int_{|\omega|=1}\nabla u(x_0 + s\omega)\cdot\omega\,dS(\omega) \\ &= \frac{1}{\omega_ns^{n-1}}\int_{\partial B_s(x_0)}\frac{\partial u}{\partial\nu}\,dS \end{aligned}" />
+                <p>である（<InlineMath math="\nu" /> は外向き単位法線）。発散定理から右辺は <InlineMath math="\frac{1}{\omega_ns^{n-1}}\int_{B_s(x_0)}\Delta u\,dx = 0" /> なので、<InlineMath math="\phi" /> は定数である。<InlineMath math="u" /> の連続性から <InlineMath math="s \to +0" /> で <InlineMath math="\phi(s) \to u(x_0)" /> なので、<InlineMath math="\phi(r) = u(x_0)" /> である。</p>
+                <p><b>球体平均。</b> 球面ごとに積分すると</p>
+                <BlockMath math="\int_{B_r(x_0)}u\,dx = \int_0^r\omega_ns^{n-1}\phi(s)\,ds = \frac{\omega_nr^n}{n}u(x_0)" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 8.2-1 (平均値定理の確認：2 次元の例)">
-                <p>
-                    2 次元の調和関数 <InlineMath math="u(x, y) = x^2 - y^2" /> について、原点中心・半径 <InlineMath math="r" /> の円周上での平均を計算する。
-                    極座標 <InlineMath math="x = r \cos \theta, y = r \sin \theta" /> を用いると、
-                    <BlockMath math="\frac{1}{2\pi} \int_0^{2\pi} (r^2 \cos^2 \theta - r^2 \sin^2 \theta) \, d\theta = \frac{r^2}{2\pi} \int_0^{2\pi} \cos(2\theta) \, d\theta = 0" />
-                    となり、これは中心の値 <InlineMath math="u(0, 0) = 0" /> と一致する。
-                </p>
+            <p className="leading-relaxed">
+                具体的な関数で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-1 (円周平均の計算)">
+                <p>(1) <InlineMath math="u = x^2 - y^2" /> の原点中心、半径 <InlineMath math="r" /> の円周上の平均は</p>
+                <BlockMath math="\frac{1}{2\pi}\int_0^{2\pi}r^2(\cos^2\theta - \sin^2\theta)\,d\theta = \frac{r^2}{2\pi}\int_0^{2\pi}\cos 2\theta\,d\theta = 0" />
+                <p>で、<InlineMath math="u(0) = 0" /> に等しい。</p>
+                <p>(2) <InlineMath math="u = e^x\cos y = \mathrm{Re}\,e^z" /> の単位円周上の平均は、<InlineMath math="z = e^{i\theta}" /> とおくと <InlineMath math="\mathrm{Re}\,\frac{1}{2\pi}\int_0^{2\pi}e^{e^{i\theta}}d\theta" /> である。<InlineMath math="e^{e^{i\theta}} = \sum_ke^{ik\theta}/k!" /> を項別に積分すると <InlineMath math="k = 0" /> の項だけが残り、平均は 1 で <InlineMath math="u(0) = 1" /> に等しい。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                平均値の性質から、調和関数が無限回微分可能であることが一般次元で示せます。<InlineMath math="\eta" /> を <InlineMath math="|x| < 1" /> に台を持つ <InlineMath math="C^\infty" /> 級の球対称な関数で <InlineMath math="\int\eta = 1" /> となるものとし、<InlineMath math="\eta_\varepsilon(x) = \varepsilon^{-n}\eta(x/\varepsilon)" /> とおきます（軟化子）。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 8.2-1 (調和関数の滑らかさ)">
+                <p><InlineMath math="n" /> 次元の開集合上の調和関数は <InlineMath math="C^\infty" /> 級である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \in \Omega" /> で <InlineMath math="\bar{B}_\varepsilon(x) \subset \Omega" /> とする。<InlineMath math="\eta_\varepsilon(y) = \tilde{\eta}(|y|)" /> と書き、球面ごとに積分して Theorem 8.2-1 を使うと</p>
+                <BlockMath math="\begin{aligned} (\eta_\varepsilon * u)(x) &= \int_0^\varepsilon\tilde{\eta}(s)\int_{\partial B_s(x)}u\,dS\,ds \\ &= u(x)\int_0^\varepsilon\tilde{\eta}(s)\,\omega_ns^{n-1}\,ds = u(x) \end{aligned}" />
+                <p>である（最後の積分は <InlineMath math="\int\eta_\varepsilon = 1" />）。<InlineMath math="\eta_\varepsilon * u = \int\eta_\varepsilon(x - y)u(y)\,dy" /> は、<InlineMath math="\eta_\varepsilon" /> が <InlineMath math="C^\infty" /> 級なので積分記号下で何回でも微分でき、<InlineMath math="x" /> の近くで <InlineMath math="C^\infty" /> 級である。よって <InlineMath math="u" /> も <InlineMath math="C^\infty" /> 級である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -61,68 +66,59 @@ export default function MeanValueAndMaximumPrinciple() {
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値原理と一意性</h2>
 
             <p className="leading-relaxed">
-                平均値定理の直接的な帰結として、調和関数は領域の内部で「盛り上がった」点を持つことができないことが示されます。
+                ある点の値が周りの平均に等しいなら、その点が最大になるのは周りがすべて同じ値のときだけです。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-2 (強最大値原理)">
-                <p>
-                    連結な開領域 <InlineMath math="\Omega" /> において <InlineMath math="u" /> が調和であるとする。
-                    もし <InlineMath math="u" /> が領域内部で最大値（または最小値）を取るならば、<InlineMath math="u" /> は領域全体で定数である。
-                </p>
+                <p>(1) <InlineMath math="\Omega" /> を連結な開集合、<InlineMath math="u" /> を <InlineMath math="\Omega" /> 上の調和関数とする。<InlineMath math="u" /> が <InlineMath math="\Omega" /> の点で最大値 <InlineMath math="M = \sup_\Omega u" /> をとるならば、<InlineMath math="u" /> は定数である。</p>
+                <p>(2) <InlineMath math="\Omega" /> が有界で、<InlineMath math="u \in C^2(\Omega) \cap C(\bar{\Omega})" /> が <InlineMath math="\Omega" /> で調和ならば、<InlineMath math="\max_{\bar{\Omega}}u = \max_{\partial\Omega}u" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="M" /> を全体での最大値とし、<InlineMath math="A = \{x \in \Omega \mid u(x) = M\}" /> とする。
-                    <InlineMath math="u" /> の連続性より <InlineMath math="A" /> は閉集合である。
-                    一方、平均値定理より、<InlineMath math="x_0 \in A" /> ならばその近傍の球内の値もすべて <InlineMath math="M" /> でなければならず（そうでなければ平均が <InlineMath math="M" /> にならない）、<InlineMath math="A" /> は開集合でもある。
-                    連結性より <InlineMath math="A = \Omega" /> または <InlineMath math="A = \emptyset" /> であり、内部に最大値があれば <InlineMath math="u \equiv M" /> である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="theorem" title="Theorem 8.2-3 (ディリクレ問題の解の一意性)">
-                <p>
-                    有界領域におけるラプラス方程式のディリクレ問題
-                    <BlockMath math="\begin{cases} \Delta u = 0 & (\Omega) \\ u = g & (\partial \Omega) \end{cases}" />
-                    の解は、存在するならばただ一つに限られる。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    2 つの解 <InlineMath math="u_1, u_2" /> の差 <InlineMath math="w = u_1 - u_2" /> を考える。
-                    <InlineMath math="w" /> は調和であり、境界上で <InlineMath math="w = 0" /> である。
-                    最大値原理より、有界領域での調和関数の最大・最小は境界で達成されるため、
-                    <BlockMath math="\min_{\partial \Omega} w \le w(x) \le \max_{\partial \Omega} w \implies 0 \le w(x) \le 0" />
-                    となり、<InlineMath math="w \equiv 0" /> すなわち <InlineMath math="u_1 = u_2" /> が得られる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="平均値定理の逆（ガウスの定理の逆）">
-                <p>
-                    実は、連続関数であって「すべての球での平均値が中心値に一致する」という性質を持つならば、その関数は必ず調和関数になることが知られている。
-                    つまり、平均値性質はラプラス方程式を満たすことと同値である。
-                </p>
+                <p>(1) <InlineMath math="S = \{x \in \Omega : u(x) = M\}" /> とおく。仮定から <InlineMath math="S" /> は空でなく、<InlineMath math="u" /> の連続性から <InlineMath math="\Omega" /> の閉集合である。<InlineMath math="x_0 \in S" /> とし <InlineMath math="\bar{B}_r(x_0) \subset \Omega" /> とすると、Theorem 8.2-1 から</p>
+                <BlockMath math="0 = u(x_0) - M = \frac{n}{\omega_nr^n}\int_{B_r(x_0)}(u - M)\,dx" />
+                <p>である。被積分関数は連続で 0 以下なので、<InlineMath math="B_r(x_0)" /> で <InlineMath math="u = M" /> であり、<InlineMath math="S" /> は開集合である。<InlineMath math="\Omega" /> は連結なので <InlineMath math="S = \Omega" /> である。</p>
+                <p>(2) <InlineMath math="\bar{\Omega}" /> はコンパクトなので <InlineMath math="u" /> はどこかで最大値をとる。それが境界上なら主張は成り立つ。内部の点 <InlineMath math="x_0" /> でとるなら、<InlineMath math="x_0" /> を含む <InlineMath math="\Omega" /> の連結成分で (1) から <InlineMath math="u" /> は定数であり、連続性からその成分の境界（<InlineMath math="\partial\Omega" /> に含まれる）でも同じ値をとる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次節では、境界条件が温度（ディリクレ条件）ではなく、熱の出入り（ノイマン条件）である場合に、
-                解がどのように振る舞い、どのような制限を受けるかについて学びます。
+                <InlineMath math="-u" /> に適用すれば、最小値についても同じことが成り立ちます。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 8.2-2 (鞍点と境界での最大値)">
+                <p>単位円板で <InlineMath math="u = x^2 - y^2" /> を考える。境界上では <InlineMath math="u = \cos 2\theta" /> なので、最大値 1 は <InlineMath math="(\pm 1, 0)" /> で、最小値 <InlineMath math="-1" /> は <InlineMath math="(0, \pm 1)" /> でとられる。原点では <InlineMath math="\nabla u = 0" /> だが、<InlineMath math="x" /> 方向には極小、<InlineMath math="y" /> 方向には極大の鞍点であり、極値ではない。調和関数の臨界点は、このように鞍点になる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最大値原理から、ディリクレ問題の解の一意性と安定性が従います。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 8.2-3 (ディリクレ問題の解の一意性と安定性)">
+                <p><InlineMath math="\Omega" /> を有界な開集合とし、<InlineMath math="u_1, u_2 \in C^2(\Omega) \cap C(\bar{\Omega})" /> が <InlineMath math="\Omega" /> で同じ方程式 <InlineMath math="\Delta u = f" /> を満たし、境界で <InlineMath math="u_i = g_i" /> とする。このとき</p>
+                <BlockMath math="\sup_{\Omega}|u_1 - u_2| \le \sup_{\partial\Omega}|g_1 - g_2|" />
+                <p>である。特に <InlineMath math="g_1 = g_2" /> なら <InlineMath math="u_1 = u_2" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="w = u_1 - u_2" /> は <InlineMath math="\Omega" /> で調和で、境界で <InlineMath math="g_1 - g_2" /> に等しい。<InlineMath math="m = \sup_{\partial\Omega}|g_1 - g_2|" /> とすると、Theorem 8.2-2 (2) を <InlineMath math="w" /> と <InlineMath math="-w" /> に使って <InlineMath math="w \le m" />、<InlineMath math="-w \le m" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                平均値の性質は、調和関数を特徴づけるほど強い性質です。
+            </p>
+
+            <ContentBox type="remark" title="平均値の性質の逆とリウヴィルの定理">
+                <p>逆に、連続関数がすべての球で平均値の性質を満たせば、その関数は調和です。また平均値定理からリウヴィルの定理「<InlineMath math="\mathbb{R}^n" /> 全体で有界な調和関数は定数である」が導かれます。2 点を中心とする大きな同じ半径の球で球体平均を比べると、2 つの球の重ならない部分の体積の割合が半径とともに 0 に近づくからです。複素解析のリウヴィルの定理（有界な整関数は定数）の実関数版です。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>調和関数の値は、周囲（球面および球体）の平均値と等しい（平均値定理）。</li>
-                    <li>平均値性質により、非定数な調和関数は領域内部で極値を持つことができない（強最大値原理）。</li>
-                    <li>最大値原理により、有界領域におけるディリクレ問題の解の一意性が完全に保証される。</li>
-                    <li>平均値性質は調和性と同値であり、調和関数の解析的滑らかさの根源となっている。</li>
+                    <li>調和関数の値は、球面上の平均とも球体上の平均とも等しい（平均値定理）。</li>
+                    <li>平均値の性質から、調和関数は一般次元で <InlineMath math="C^\infty" /> 級である。</li>
+                    <li>連結な領域で内部に最大値をとる調和関数は定数であり、有界領域では最大値・最小値は境界でとられる。</li>
+                    <li>ディリクレ問題の解は一意で、境界値の差で解の差が抑えられる。</li>
                 </ul>
             </ContentBox>
         </section>

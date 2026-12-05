@@ -5,135 +5,136 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ZTransformPropertiesSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                z 変換を定義に基づいて毎回計算するのは非効率的です。z 変換が持つ時間シフト則や畳み込み定理などの数学的性質を活用することで、複雑なシステムの解析を代数的な操作だけで簡潔に行うことができます。
+            <p className="leading-relaxed">
+                <InlineMath math="z" /> 変換にも、ラプラス変換の微分法則・推移法則・畳み込み定理に対応する性質があります。離散時間では、微分の役割を「1つ先の値に進む」シフトが担います。シフトが <InlineMath math="z" /> 倍に変わることで、差分方程式が代数方程式に変わります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">時間シフト則</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">シフト則と基本性質</h2>
 
-            <p>
-                離散時間システムにおいて、信号を一定時間遅延させる操作は最も基本的な要素の一つです。z 変換では、この遅延が単なる <InlineMath math="z^{-1}" /> の乗算として表現されます。
+            <p className="leading-relaxed">
+                以下、<InlineMath math="x" /> の <InlineMath math="z" /> 変換を <InlineMath math="X" /> とし、その収束域が開円環 <InlineMath math="r_1 < |z| < r_2" /> を含むとします。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.2-1 (時間シフト則)">
-                <p>
-                    信号 <InlineMath math="x_n" /> の z 変換を <InlineMath math="X(z)" /> とするとき、これを <InlineMath math="k" /> ステップ遅延させた信号 <InlineMath math="x_{n-k}" /> の z 変換は次のようになる：
-                </p>
-                <BlockMath math="\mathcal{Z}[x_{n-k}] = z^{-k} X(z)" />
-                <p>
-                    このため、<InlineMath math="z^{-1}" /> は <b>1サンプル遅延演算子 (Unit Delay Operator)</b> と呼ばれる。
-                </p>
+            <ContentBox type="proposition" title={<span>Proposition 7.2-1 (<InlineMath math="z" /> 変換の基本性質)</span>}>
+                <p>(1) 時間シフト：整数 <InlineMath math="k" /> について、<InlineMath math="y_n = x_{n-k}" /> の変換は <InlineMath math="z^{-k}X(z)" /> である（同じ円環で）。</p>
+                <p>(2) スケーリング：<InlineMath math="a \neq 0" /> について、<InlineMath math="y_n = a^nx_n" /> の変換は <InlineMath math="X(z/a)" /> である（<InlineMath math="|a|r_1 < |z| < |a|r_2" /> で）。</p>
+                <p>(3) 微分：<InlineMath math="y_n = nx_n" /> の変換は <InlineMath math="-zX'(z)" /> である（同じ開円環で）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    z 変換の定義に従って計算する。
-                </p>
-                <BlockMath math="\mathcal{Z}[x_{n-k}] = \sum_{n=-\infty}^\infty x_{n-k} z^{-n}" />
-                <p>
-                    ここで変数変換 <InlineMath math="m = n-k" /> （すなわち <InlineMath math="n = m+k" />）を行うと：
-                </p>
-                <BlockMath math="\begin{aligned} \mathcal{Z}[x_{n-k}] &= \sum_{m=-\infty}^\infty x_m z^{-(m+k)} \\ &= z^{-k} \sum_{m=-\infty}^\infty x_m z^{-m} \\ &= z^{-k} X(z) \end{aligned}" />
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) <InlineMath math="m = n - k" /> とおくと <InlineMath math="\sum_nx_{n-k}z^{-n} = z^{-k}\sum_mx_mz^{-m}" /> である。</p>
+                <p>(2) <InlineMath math="\sum_na^nx_nz^{-n} = \sum_nx_n(z/a)^{-n}" /> であり、<InlineMath math="z/a" /> が元の円環に入る条件が <InlineMath math="|a|r_1 < |z| < |a|r_2" /> である。</p>
+                <p>(3) ローラン級数は収束する開円環の中で項別に微分できる（3-2 複素解析I）。<InlineMath math="X'(z) = \sum_n(-n)x_nz^{-n-1}" /> なので <InlineMath math="-zX'(z) = \sum_nnx_nz^{-n}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                具体例でこの性質の有効性を確認しましょう。
+            <p className="leading-relaxed">
+                これらの性質を使うと、基本的な列の変換から新しい変換が次々に得られます。
             </p>
 
-            <ContentBox type="example" title="Example 7.2-1 (単位ステップの遅延と差分)">
-                <ol className="list-decimal list-inside space-y-4">
-                    <li>
-                        <b>遅延信号</b>：前節で求めた単位ステップ信号 <InlineMath math="u[n]" /> を1サンプル遅延させた <InlineMath math="u[n-1]" /> の z 変換は：
-                        <BlockMath math="\mathcal{Z}[u[n-1]] = z^{-1} \cdot \frac{z}{z-1} = \frac{1}{z-1}" />
-                    </li>
-                    <li>
-                        <b>インパルスとの関係</b>：単位ステップとその遅延の差は単位インパルス <InlineMath math="\delta_{n,0} = u[n] - u[n-1]" /> である。z 変換の線形性を用いると：
-                        <BlockMath math="X(z) = \frac{z}{z-1} - \frac{1}{z-1} = \frac{z-1}{z-1} = 1" />
-                        これは単位インパルスの z 変換の結果と完璧に一致する。
-                    </li>
-                </ol>
+            <ContentBox type="example" title="Example 7.2-1 (基本性質の適用)">
+                <p>(1) <InlineMath math="u_{n-1}" />（<InlineMath math="n \ge 1" /> で 1）の変換は <InlineMath math="z^{-1}\cdot\frac{z}{z - 1} = \frac{1}{z - 1}" />（<InlineMath math="|z| > 1" />）である。</p>
+                <p>(2) <InlineMath math="nu_n" /> の変換は、(3) より</p>
+                <BlockMath math="-z\frac{d}{dz}\frac{z}{z - 1} = -z\cdot\frac{-1}{(z - 1)^2} = \frac{z}{(z - 1)^2} \qquad (|z| > 1)" />
+                <p>である。</p>
+                <p>(3) <InlineMath math="na^nu_n" /> の変換は、(2) に (2) のスケーリングを適用して</p>
+                <BlockMath math="\frac{z/a}{(z/a - 1)^2} = \frac{az}{(z - a)^2} \qquad (|z| > |a|)" />
+                <p>である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                初期値問題では、<InlineMath math="n \ge 0" /> の部分だけを扱う片側 <InlineMath math="z" /> 変換を使います。このとき、先に進むシフトでは初期値の項が現れます。ラプラス変換の微分法則 <InlineMath math="\mathcal{L}[f'] = sF - f(0)" /> に対応する公式です。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 7.2-2 (片側 <InlineMath math="z" /> 変換のシフト則)</span>}>
+                <p><InlineMath math="X_+(z) = \sum_{n\ge 0}x_nz^{-n}" /> が <InlineMath math="|z| > r" /> で絶対収束するとする。このとき <InlineMath math="|z| > r" /> で次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \sum_{n=0}^{\infty}x_{n+1}z^{-n} &= zX_+(z) - zx_0 \\ \sum_{n=0}^{\infty}x_{n+2}z^{-n} &= z^2X_+(z) - z^2x_0 - zx_1 \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="m = n + 1" /> とおくと <InlineMath math="\sum_{n\ge 0}x_{n+1}z^{-n} = z\sum_{m\ge 1}x_mz^{-m} = z\big(X_+(z) - x_0\big)" /> である。2つ目の式は、1つ目の式を列 <InlineMath math="(x_{n+1})_{n\ge 0}" /> に適用すると <InlineMath math="z\big(zX_+ - zx_0\big) - zx_1" /> となって得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                簡単な列で、両辺を別々に計算して比べます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.2-2 (シフト則の確認)">
+                <p><InlineMath math="x_n = 2^n" /> とすると <InlineMath math="X_+(z) = \frac{z}{z - 2}" />（<InlineMath math="|z| > 2" />）である。左辺は <InlineMath math="x_{n+1} = 2\cdot 2^n" /> の片側変換なので <InlineMath math="\frac{2z}{z - 2}" /> である。右辺は</p>
+                <BlockMath math="z\cdot\frac{z}{z - 2} - z = \frac{z^2 - z(z - 2)}{z - 2} = \frac{2z}{z - 2}" />
+                <p>であり、一致する。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">畳み込み定理とラプラス変換との類比</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">畳み込み定理と初期値定理</h2>
 
-            <p>
-                線形時不変 (LTI) システムの入出力関係を記述する「畳み込み」は、z 変換によって積の形へと変換されます。これにより、時間領域での複雑な計算を回避できます。
+            <p className="leading-relaxed">
+                離散時間の線形システムの出力は、入力とインパルス応答の離散畳み込み <InlineMath math="(h * x)_n = \sum_mh_mx_{n-m}" /> で表されます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.2-2 (離散畳み込み定理)">
-                <p>
-                    2つの数列 <InlineMath math="x_n" /> と <InlineMath math="h_n" /> の離散畳み込み <InlineMath math="y_n = \sum_{k=-\infty}^\infty h_k x_{n-k}" /> の z 変換は、それぞれの z 変換の積に等しい：
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.2-1 (畳み込み定理)">
+                <p><InlineMath math="h" />、<InlineMath math="x" /> の変換の収束域を <InlineMath math="D_h" />、<InlineMath math="D_x" /> とし、<InlineMath math="z \in D_h \cap D_x" /> とする。このとき各 <InlineMath math="n" /> で <InlineMath math="y_n = \sum_mh_mx_{n-m}" /> は絶対収束し、<InlineMath math="z" /> は <InlineMath math="y" /> の変換の収束域に属して、次が成り立つ。</p>
                 <BlockMath math="Y(z) = H(z)X(z)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定義通りに代入し、和の順序を交換して計算する。
-                </p>
-                <BlockMath math="\begin{aligned} Y(z) &= \sum_{n=-\infty}^\infty \left( \sum_{k=-\infty}^\infty h_k x_{n-k} \right) z^{-n} \\ &= \sum_{k=-\infty}^\infty h_k \left( \sum_{n=-\infty}^\infty x_{n-k} z^{-n} \right) \end{aligned}" />
-                <p>
-                    内側の和に時間シフト則を適用すると：
-                </p>
-                <BlockMath math="\begin{aligned} Y(z) &= \sum_{k=-\infty}^\infty h_k (z^{-k} X(z)) \\ &= X(z) \sum_{k=-\infty}^\infty h_k z^{-k} \\ &= H(z) X(z) \end{aligned}" />
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="\rho = |z|" /> とする。非負項の二重級数なので和の順序を自由に交換でき、<InlineMath math="k = n - m" /> とおくと</p>
+                <BlockMath math="\sum_n\sum_m|h_m||x_{n-m}|\rho^{-n} = \sum_m|h_m|\rho^{-m}\sum_k|x_k|\rho^{-k} < \infty" />
+                <p>である。左辺が有限なので、各 <InlineMath math="n" /> で <InlineMath math="\sum_m|h_m||x_{n-m}| < \infty" /> であり、<InlineMath math="\sum_n|y_n|\rho^{-n} < \infty" /> でもある。二重級数が絶対収束するので、絶対値を外して同じ変形を行うと <InlineMath math="Y(z) = H(z)X(z)" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.2-2 (LTI システムの応答計算)">
-                <p>
-                    インパルス応答が <InlineMath math="h_n = (0.5)^n u[n]" /> である系に、単位ステップ入力 <InlineMath math="x_n = u[n]" /> を加えたときの出力 <InlineMath math="y_n" /> を求める。
-                </p>
-                <p>
-                    それぞれの z 変換は <InlineMath math="H(z) = \frac{z}{z-0.5}" /> と <InlineMath math="X(z) = \frac{z}{z-1}" /> である。出力の z 変換は：
-                </p>
-                <BlockMath math="Y(z) = \frac{z^2}{(z-0.5)(z-1)}" />
-                <p>
-                    部分分数分解を行うと（詳細は次節 §7.3 で学ぶが）：
-                </p>
-                <BlockMath math="Y(z) = \frac{2z}{z-1} - \frac{z}{z-0.5}" />
-                <p>
-                    各項を逆変換することで出力を得る：
-                </p>
-                <BlockMath math="y_n = (2 - 0.5^n) u[n]" />
-                <p>
-                    <InlineMath math="n \to \infty" /> で出力が 2（ステップ応答の最終値）に収束する様子が代数的に導かれた。
-                </p>
+            <p className="leading-relaxed">
+                畳み込みを直接計算する代わりに、変換の積を部分分数分解して求めてみます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.2-3 (畳み込みの計算)">
+                <p><InlineMath math="h_n = (0.5)^nu_n" />、<InlineMath math="x_n = u_n" /> とする。<InlineMath math="|z| > 1" /> で</p>
+                <BlockMath math="Y(z) = \frac{z}{z - 0.5}\cdot\frac{z}{z - 1} = \frac{2z}{z - 1} - \frac{z}{z - 0.5}" />
+                <p>である（<InlineMath math="\frac{z}{(z - 0.5)(z - 1)} = \frac{2}{z - 1} - \frac{1}{z - 0.5}" /> を使った）。よって <InlineMath math="y_n = (2 - 0.5^n)u_n" /> である。直接計算でも <InlineMath math="y_n = \sum_{m=0}^{n}0.5^m = 2 - 0.5^n" />（<InlineMath math="n \ge 0" />）となる。ここで、変換から列を読み取る手順は §7.3 で正当化する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ラプラス変換との幾何学的類比：s 平面から z 平面へ">
-                <p>
-                    z 変換は、サンプリング周期を <InlineMath math="T" /> としたとき、ラプラス変数 <InlineMath math="s" /> と <InlineMath math="z = e^{sT}" /> という関係で結ばれています。この写像により、連続時間系の性質が離散時間系へと次のように転写されます。
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>左半平面 (<InlineMath math="\text{Re}(s) < 0" />) <InlineMath math="\to" /> 単位円内部 (<InlineMath math="|z| < 1" />)</b>：連続系で安定な極の領域は、離散系では単位円の内部に写ります。
-                    </li>
-                    <li>
-                        <b>虚軸 (<InlineMath math="\text{Re}(s) = 0" />) <InlineMath math="\to" /> 単位円周 (<InlineMath math="|z| = 1" />)</b>：周波数応答を司る領域です。虚軸上の無限遠点は、離散系では単位円を一周して元に戻ります（エイリアシングに相当）。
-                    </li>
-                    <li>
-                        <b>右半平面 (<InlineMath math="\text{Re}(s) > 0" />) <InlineMath math="\to" /> 単位円外部 (<InlineMath math="|z| > 1" />)</b>：不安定領域です。
-                    </li>
-                </ul>
-                <p>
-                    この類比を理解しておくことで、連続系で培った制御理論の直感を離散系でもそのまま活かすことができます。
-                </p>
+            <p className="leading-relaxed">
+                因果的な列では、<InlineMath math="|z| \to \infty" /> で <InlineMath math="z^{-n}" />（<InlineMath math="n \ge 1" />）の項が消えるので、最初の項が読み取れます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 7.2-3 (初期値定理)">
+                <p><InlineMath math="x" /> を因果的な列とし、その変換が <InlineMath math="|z| > r" /> で収束するとする。このとき <InlineMath math="|z| \to \infty" /> で <InlineMath math="X(z) \to x_0" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\rho > r" /> を取り、<InlineMath math="C = \sum_{n\ge 1}|x_n|\rho^{-n} < \infty" /> とおく。<InlineMath math="|z| \ge \rho" />、<InlineMath math="n \ge 1" /> のとき <InlineMath math="|z|^{-n} = \rho^{-n}(\rho/|z|)^n \le \rho^{-n}\rho/|z|" /> なので</p>
+                <BlockMath math="|X(z) - x_0| \le \sum_{n\ge 1}|x_n||z|^{-n} \le \frac{C\rho}{|z|} \to 0" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 7.2-3 の変換で、初期値定理を確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.2-4 (初期値の読み取り)">
+                <p><InlineMath math="X(z) = \frac{z^2}{(z - 1)(z - 0.5)}" />（<InlineMath math="|z| > 1" />）は、<InlineMath math="|z| \to \infty" /> で 1 に収束するので <InlineMath math="x_0 = 1" /> である。Example 7.2-3 より <InlineMath math="x_n = 2 - 0.5^n" /> であり、確かに <InlineMath math="x_0 = 2 - 1 = 1" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、<InlineMath math="z" /> 変換とラプラス変換の関係を見ておきます。
+            </p>
+
+            <ContentBox type="remark" title="ラプラス変換との類比">
+                <p>連続時間の信号 <InlineMath math="f(t)" /> を間隔 <InlineMath math="T" /> で標本化した列 <InlineMath math="x_n = f(nT)" /> を考えると、<InlineMath math="z = e^{sT}" /> と置くことで <InlineMath math="z^{-n} = e^{-snT}" /> となり、<InlineMath math="z" /> 変換はラプラス変換の積分を和に置き換えたものになります。たとえば <InlineMath math="f(t) = e^{at}" /> では <InlineMath math="\mathcal{Z}[e^{anT}] = z/(z - e^{aT})" /> であり、ラプラス変換の極 <InlineMath math="a" /> が <InlineMath math="z" /> 平面の極 <InlineMath math="e^{aT}" /> に写ります。写像 <InlineMath math="z = e^{sT}" /> は左半平面 <InlineMath math="\mathrm{Re}\,s < 0" /> を単位円の内部に、虚軸を単位円に写すので、連続時間の安定条件「極が左半平面」は離散時間では「極が単位円の内部」に対応します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>時間シフト則により、<InlineMath math="k" /> ステップの遅延は <InlineMath math="z^{-k}" /> の乗算として扱える。</li>
-                    <li>畳み込み定理により、LTI システムの入出力関係は z 変換の積として代数的に表現される。</li>
-                    <li>z 変換とラプラス変換は <InlineMath math="z = e^{sT}" /> で対応しており、<InlineMath math="s" /> 平面の左半平面は <InlineMath math="z" /> 平面の単位円内部に対応する。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="x_{n-k} \mapsto z^{-k}X(z)" />、<InlineMath math="a^nx_n \mapsto X(z/a)" />、<InlineMath math="nx_n \mapsto -zX'(z)" /> である。</li>
+                    <li>片側変換では <InlineMath math="x_{n+1} \mapsto zX_+ - zx_0" />、<InlineMath math="x_{n+2} \mapsto z^2X_+ - z^2x_0 - zx_1" /> と初期値が現れる。</li>
+                    <li>離散畳み込みの変換は、収束域の共通部分で積 <InlineMath math="H(z)X(z)" /> になる。</li>
+                    <li>因果的な列では <InlineMath math="x_0 = \lim_{z\to\infty}X(z)" /> である。<InlineMath math="z = e^{sT}" /> によりラプラス変換と対応する。</li>
                 </ul>
             </ContentBox>
         </section>

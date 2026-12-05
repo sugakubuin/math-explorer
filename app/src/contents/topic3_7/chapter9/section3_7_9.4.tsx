@@ -6,93 +6,94 @@ export default function BerryEsseenTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                中心極限定理は、「極限として」正規分布に近づくことを教えてくれますが、実用上は「有限の <InlineMath math="n" /> でどれくらい正確なのか」が重要です。
-                本章の締めくくりとして、収束の速度を定量的に評価する「ベリー・エセーンの定理」を紹介します。
+                中心極限定理は極限についての定理なので、それだけでは「<InlineMath math="n = 100" /> のとき近似の誤差はどれくらいか」という実用上の問いに答えられません。この節では、誤差を <InlineMath math="n" /> と分布のモーメントで具体的に抑えるベリー＝エセーンの定理を紹介し、その速さ <InlineMath math="n^{-1/2}" /> が一般には改善できないことを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ベリー・エセーンの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベリー＝エセーンの定理</h2>
 
             <p className="leading-relaxed">
-                この定理は、中心極限定理における「累計分布関数の差」の最大値に、明確な上界を与えます。
+                以下、<InlineMath math="X_1, X_2, \ldots" /> を平均 <InlineMath math="\mu" />、分散 <InlineMath math="\sigma^2 > 0" /> の i.i.d. 列、<InlineMath math="F_n" /> を標準化 <InlineMath math="Z_n = (S_n - n\mu)/(\sigma\sqrt{n})" /> の分布関数とします。Example 9.2-3 で見たように、特性関数の誤差は 3 次の項から生じるので、3 次の絶対モーメントが誤差の大きさを決めます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 9.4-1 (ベリー・エセーンの定理)">
-                <p>
-                    <InlineMath math="\{X_n\}" /> を i.i.d. とし、<InlineMath math="E[X_1] = \mu, \text{Var}(X_1) = \sigma^2" /> とする。
-                    さらに 3 次の絶対モーメント <InlineMath math="\rho = E[|X_1 - \mu|^3]" /> が有限であるとする。
-                    このとき、標準化変数 <InlineMath math="Z_n" /> と標準正規分布の分布関数 <InlineMath math="\Phi" /> の差について次が成り立つ：
-                    <BlockMath math="\sup_{x \in \mathbb{R}} |P(Z_n \leq x) - \Phi(x)| \leq \frac{C \rho}{\sigma^3 \sqrt{n}}" />
-                    ここで <InlineMath math="C" /> は普遍定数であり、現在 <InlineMath math="C \approx 0.4748" /> という上界が知られている。
-                </p>
+            <ContentBox type="theorem" title="Theorem 9.4-1 (ベリー＝エセーンの定理)">
+                <p><InlineMath math="\rho = E|X_1 - \mu|^3 < \infty" /> なら、<InlineMath math="n" /> と分布によらない定数 <InlineMath math="C" /> があって、すべての <InlineMath math="n" /> で</p>
+                <BlockMath math="\sup_{x \in \mathbb{R}}|F_n(x) - \Phi(x)| \le \frac{C\rho}{\sigma^3\sqrt{n}}" />
+                <p>が成り立つ。定数は <InlineMath math="C \le 0.4748" /> にとれる。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (概要)">
-                <p>
-                    詳細な証明には高度な解析的手法が必要なため、ここでは特性関数を用いた証明のスケッチを示す。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>
-                        <b>エセーンの不等式</b>：
-                        累積分布関数の差 <InlineMath math="F(x) - G(x)" /> の最大値は、それらの特性関数の差 <InlineMath math="\varphi_F(t) - \varphi_G(t)" /> の積分によって上から抑えられる。
-                        <BlockMath math="|F(x) - G(x)| \leq \frac{1}{\pi} \int_{-T}^T \left| \frac{\varphi_F(t) - \varphi_G(t)}{t} \right| dt + \frac{C'}{T}" />
-                    </li>
-                    <li>
-                        <b>特性関数の 3 次展開</b>：
-                        §9.2 の証明をさらに進め、<InlineMath math="\rho < \infty" /> の仮定を用いて特性関数を 3 次の項まで精度良く近似する。
-                        <BlockMath math="\log \varphi_{Z_n}(t) = -\frac{t^2}{2} + \frac{O(\rho t^3)}{\sigma^3 \sqrt{n}}" />
-                    </li>
-                    <li>
-                        <b>誤差の評価</b>：
-                        被積分関数 <InlineMath math="(\varphi_{Z_n}(t) - e^{-t^2/2})/t" /> を評価すると、支配的な項が <InlineMath math="\frac{\rho t^2}{\sigma^3 \sqrt{n}} e^{-t^2/2}" /> となる。
-                    </li>
-                    <li>
-                        <b>積分の実行</b>：
-                        積分範囲 <InlineMath math="T" /> を適切に選び（通常 <InlineMath math="T \propto \sqrt{n}" />）、計算を実行することで、全体の誤差が <InlineMath math="1/\sqrt{n}" /> に比例することが示される。
-                    </li>
-                </ol>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+            <ContentBox type="proof" title="Proof">
+                <p>完全な証明は長くなるので、概略を述べる。</p>
+                <p className="mt-4"><b>手順 1（平滑化不等式）</b> エセーンの平滑化不等式により、分布関数 <InlineMath math="F" /> と、導関数が <InlineMath math="m" /> 以下の分布関数 <InlineMath math="G" /> について、任意の <InlineMath math="T > 0" /> で</p>
+                <BlockMath math="\begin{aligned} \sup_x|F(x) - G(x)| &\le \frac{1}{\pi}\int_{-T}^T \frac{|\varphi_F(t) - \varphi_G(t)|}{|t|}\,dt \\ &\quad + \frac{24m}{\pi T} \end{aligned}" />
+                <p>が成り立つ。これは、分布関数の差を、特性関数の差の積分で抑える不等式である（証明は <InlineMath math="F - G" /> を滑らかな密度との畳み込みでならし、反転公式を使う）。</p>
+                <p className="mt-4"><b>手順 2（特性関数の評価）</b> Lemma 7.2-1 で特性関数を 3 次まで展開すると、ある定数 <InlineMath math="c" /> について、<InlineMath math="|t| \le T = c\sigma^3\sqrt{n}/\rho" /> の範囲で</p>
+                <BlockMath math="|\varphi_{Z_n}(t) - e^{-t^2/2}| \le \frac{c'\rho|t|^3}{\sigma^3\sqrt{n}}e^{-t^2/4}" />
+                <p>が示せる（Lemma 9.2-1 で積の差を評価する点は、Theorem 9.2-1 の証明と同じである）。</p>
+                <p className="mt-4"><b>手順 3（まとめ）</b> 手順 2 の評価を手順 1 の積分に代入すると、<InlineMath math="\int t^2e^{-t^2/4}\,dt < \infty" /> より積分は <InlineMath math="\rho/(\sigma^3\sqrt{n})" /> の定数倍で抑えられ、第 2 項も <InlineMath math="T" /> の選び方から同じ大きさになる。定数 0.4748 は、この議論を精密化した数値的な評価による（シェフツォワ、2011 年）。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この定理の最大のポイントは、収束の速さが「<InlineMath math="1/\sqrt{n}" />」のオーダーであると明言している点です。
-                精度を <InlineMath math="10" /> 倍にするには、サンプル数 <InlineMath math="n" /> を <InlineMath math="100" /> 倍にしなければならないという、モンテカルロ法とも共通する限界がここに現れています。
+                具体的な分布で、上界と実際の誤差を比べてみます。
             </p>
+
+            <ContentBox type="example" title="Example 9.4-1 (コイン投げの場合)">
+                <p><InlineMath math="X_i \sim \mathrm{Ber}(1/2)" /> とすると、<InlineMath math="\sigma = 1/2" />、<InlineMath math="|X_1 - 1/2| = 1/2" /> より <InlineMath math="\rho = 1/8" /> である。<InlineMath math="n = 100" /> のとき、Theorem 9.4-1 の上界は</p>
+                <BlockMath math="\frac{0.4748 \times 1/8}{(1/8) \times 10} = 0.0475" />
+                <p>である。一方、<InlineMath math="\mathrm{Bin}(100, 1/2)" /> の分布関数と <InlineMath math="\Phi" /> の差の上限を数値的に計算すると、約 0.0398 であり、上界はかなり正確である。誤差が最大になるのは、分布関数が跳ぶ中央付近の点である。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">何が収束を遅らせるのか？</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束の速さの最適性</h2>
 
             <p className="leading-relaxed">
-                定理の右辺に注目すると、分子の <InlineMath math="\rho" />（3 次モーメント）が重要であることがわかります。
+                Example 9.4-1 で誤差が上界に近かったのは偶然ではありません。整数値の分布では、分布関数の跳びがちょうど <InlineMath math="n^{-1/2}" /> 程度の大きさになるため、それより速い収束は不可能です。
             </p>
 
-            <ContentBox type="remark" title="3 次モーメントと歪度">
-                <p>
-                    3 次モーメントは分布の「歪み（歪度）」に関連しています。
-                    分布が左右非対称で、片側に長い「裾」を持っている場合、<InlineMath math="\rho" /> が大きくなり、正規分布への収束が遅くなります。
-                    逆に、元の分布が左右対称であれば近似は比較的早く良くなります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 9.4-1 (収束の速さは改善できない)">
+                <p><InlineMath math="X_i" /> を <InlineMath math="P(X_i = 1) = P(X_i = -1) = 1/2" /> の i.i.d. 列とし、<InlineMath math="n = 2m" /> を偶数とする。<InlineMath math="Z_n = S_n/\sqrt{n}" /> の分布関数を <InlineMath math="F_n" /> とすると</p>
+                <BlockMath math="\sup_{x \in \mathbb{R}}|F_n(x) - \Phi(x)| \ge \frac{1}{2\sqrt{2n}}" />
+                <p>である。したがって、Theorem 9.4-1 の <InlineMath math="n^{-1/2}" /> の速さは一般には改善できない。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 9.4-1 (ベルヌーイ分布の収束速度)">
-                <p>
-                    <InlineMath math="p=1/2" /> のベルヌーイ分布 <InlineMath math="B(1, 1/2)" /> の場合、
-                    <InlineMath math="\mu=1/2, \sigma=1/2" />、<InlineMath math="\rho = E[|X-1/2|^3] = 1/8" /> である。
-                    これらを定理に代入すると、誤差の上界は約 <InlineMath math="0.47 / \sqrt{n}" /> となる。
-                    <InlineMath math="n=100" /> の場合、最大誤差は約 <InlineMath math="0.047" /> と評価され、正規近似が実用的であることがわかります。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a_m = P(S_{2m} = 0) = \binom{2m}{m}4^{-m}" /> とおく。まず <InlineMath math="a_m \ge 1/(2\sqrt{m})" /> を帰納法で示す。<InlineMath math="a_1 = 1/2" /> で成り立つ。<InlineMath math="a_{m+1}/a_m = (2m+1)/(2m+2)" /> なので、<InlineMath math="m" /> で成り立つとき、<InlineMath math="m + 1" /> で成り立つには</p>
+                <BlockMath math="\Big(\frac{2m+1}{2m+2}\Big)^2 \ge \frac{m}{m+1}" />
+                <p>を示せばよい。分母を払うと <InlineMath math="(2m+1)^2(m+1) \ge 4m(m+1)^2" />、すなわち <InlineMath math="(2m+1)^2 \ge 4m(m+1)" /> であり、左辺は右辺より 1 大きいので成り立つ。</p>
+                <p className="mt-4">次に、<InlineMath math="S_n" /> の分布は 0 について対称なので <InlineMath math="P(S_n < 0) = (1 - a_m)/2" /> であり</p>
+                <BlockMath math="F_n(0) - \Phi(0) = \frac{1 - a_m}{2} + a_m - \frac{1}{2} = \frac{a_m}{2}" />
+                <p>となる。よって上限は <InlineMath math="a_m/2 \ge 1/(4\sqrt{m}) = 1/(2\sqrt{2n})" /> 以上である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            {/* まとめ */}
-            <ContentBox type="note" title="§9.4 および第 9 章のまとめ">
+            <p className="leading-relaxed">
+                <InlineMath math="n = 100" /> では下界は <InlineMath math="1/(2\sqrt{200}) \approx 0.0354" /> です。Example 9.4-1 の和は、<InlineMath math="X_i = 2Y_i - 1" />（<InlineMath math="Y_i \sim \mathrm{Ber}(1/2)" />）と変換すれば同じ標準化を与えるので、実際の誤差 0.0398 はこの下界と上界 0.0475 の間にあります。一方、連続分布では上界がかなり控えめになることがあります。
+            </p>
+
+            <ContentBox type="example" title="Example 9.4-2 (指数分布の和)">
+                <p><InlineMath math="X_i \sim \mathrm{Exp}(1)" /> とすると <InlineMath math="\mu = \sigma = 1" /> である。<InlineMath math="E[(X_1 - 1)^3] = 2" /> と</p>
+                <BlockMath math="\int_1^\infty (x - 1)^3e^{-x}\,dx = \frac{6}{e}" />
+                <p>から、<InlineMath math="(0, 1)" /> 上の積分は <InlineMath math="6/e - 2" /> であり、<InlineMath math="\rho = 12/e - 2 \approx 2.415" /> である。<InlineMath math="n = 100" /> での上界は <InlineMath math="0.4748 \times 2.415/10 \approx 0.115" /> となる。<InlineMath math="S_n" /> はガンマ分布に従うので誤差を正確に計算でき、上限は約 0.0133（<InlineMath math="x = 0" /> 付近）である。この場合、上界は実際の誤差の約 9 倍であり、かなり控えめである。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 9.4-2 の誤差は、分布の歪みから生じています。その主要部分は明示的に求められます。
+            </p>
+
+            <ContentBox type="remark" title="エッジワース展開による補正">
+                <p>3 次のキュムラント <InlineMath math="\kappa_3 = E[(X_1 - \mu)^3]/\sigma^3" />（歪度）を使うと、分布関数はより精密に</p>
+                <BlockMath math="F_n(x) \approx \Phi(x) - \frac{\kappa_3}{6\sqrt{n}}(x^2 - 1)\phi(x)" />
+                <p>と近似されます（<InlineMath math="\phi" /> は標準正規分布の密度）。これを<b>エッジワース展開</b>といい、Example 9.2-3 の誤差項 <InlineMath math="-it^3/(3\sqrt{n})" /> に対応しています。指数分布では <InlineMath math="\kappa_3 = 2" /> なので、<InlineMath math="x = 0" /> での補正は <InlineMath math="\phi(0)/30 \approx 0.0133" /> となり、Example 9.4-2 の実際の誤差とよく一致します。格子分布では、連続性補正にあたる別の補正項も必要です。エッジワース展開やブートストラップによる精度の改善は、数理統計学（4-20）で扱います。</p>
+            </ContentBox>
+
+            <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ベリー・エセーンの定理は、中心極限定理の収束の精度を定量的に保証する。</li>
-                    <li>収束速度は <InlineMath math="O(1/\sqrt{n})" /> であり、分布が歪んでいるほど近似の質は悪くなる。</li>
-                    <li>Chapter 9 を通じて、特性関数という強力な道具が、複雑な独立和の振る舞い（CLT）を鮮やかに描き出すことを見てきた。</li>
+                    <li>ベリー＝エセーンの定理：3 次の絶対モーメントが有限なら、分布関数の誤差は <InlineMath math="C\rho/(\sigma^3\sqrt{n})" /> 以下である（<InlineMath math="C \le 0.4748" />）。</li>
+                    <li>符号 <InlineMath math="\pm 1" /> の和では誤差が <InlineMath math="1/(2\sqrt{2n})" /> 以上であり、<InlineMath math="n^{-1/2}" /> の速さは一般には改善できない。</li>
+                    <li>連続分布では上界が控えめになることが多く、誤差の主要部分は歪度によるエッジワース展開の補正項で表される。</li>
                 </ul>
             </ContentBox>
         </section>

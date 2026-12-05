@@ -6,9 +6,7 @@ export default function SeparationOfVariablesWave() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                有限の長さを持つ弦の振動は、端点での反射（境界条件）によって複雑なパターンを生み出します。
-                この問題を解くための最も強力な道具が<b>分離変数法</b>です。
-                これにより、任意の振動を、単純な幾何学的形状を持つ「固有モード」の重ね合わせとして理解することができます。
+                両端を固定した有限な弦では、分離変数法（§5.1）によって解を固有モード（定在波）の重ね合わせで表せます。この節では、級数解が実際に解であることを、奇関数延長とダランベールの公式を使って証明します。また、各モードのエネルギーと音の倍音との関係を調べます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,36 +14,47 @@ export default function SeparationOfVariablesWave() {
             <h2 className="text-2xl font-bold mt-8 mb-6">定在波と固有モード</h2>
 
             <p className="leading-relaxed">
-                両端が固定された長さ <InlineMath math="L" /> の弦（<InlineMath math="0 \le x \le L" />）における、基本振動の形を求めます。
+                Example 6.1-3 の初期境界値問題に分離変数法を適用します。
             </p>
 
-            <ContentBox type="example" title="Example 6.3-1 (固有モードの計算)">
-                <p>
-                    境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> の下で、解を <InlineMath math="u(x, t) = X(x)T(t)" /> と仮定する。
-                    これを <InlineMath math="u_{tt} = c^2 u_{xx}" /> に代入し、定数 <InlineMath math="-\lambda" /> を用いて分離すると、
-                    <BlockMath math="\frac{T''(t)}{c^2 T(t)} = \frac{X''(x)}{X(x)} = -\lambda" />
-                    を得る。境界条件を満たす非自明な解が存在するのは <InlineMath math="\lambda_n = (n\pi/L)^2 \ (n=1, 2, \dots)" /> のときであり、
-                    対応する空間解は <InlineMath math="X_n(x) = \sin(n\pi x/L)" /> である。
-                </p>
-                <p>
-                    これに対する時間の解は <InlineMath math="T_n(t) = A_n \cos(\omega_n t) + B_n \sin(\omega_n t) \ (\omega_n = cn\pi/L)" /> となり、
-                    各モードの解は次のような<b>定在波</b>（Standing Wave）となる：
-                    <BlockMath math="u_n(x, t) = \sin\left(\frac{n\pi x}{L}\right) \left[ A_n \cos\left(\frac{cn\pi t}{L}\right) + B_n \sin\left(\frac{cn\pi t}{L}\right) \right]" />
-                </p>
+            <ContentBox type="example" title="Example 6.3-1 (固有モードの導出)">
+                <p><InlineMath math="u = X(x)T(t)" /> を <InlineMath math="u_{tt} = c^2u_{xx}" /> に代入すると</p>
+                <BlockMath math="\frac{T''}{c^2T} = \frac{X''}{X} = -\lambda" />
+                <p>である。<InlineMath math="X(0) = X(L) = 0" /> から、Proposition 5.1-1 により <InlineMath math="\lambda = (n\pi/L)^2" />、<InlineMath math="X_n = \sin(n\pi x/L)" /> である。<InlineMath math="T'' + \omega_n^2T = 0" />（<InlineMath math="\omega_n = n\pi c/L" />）から、<b>固有モード</b></p>
+                <BlockMath math="u_n = \sin\frac{n\pi x}{L}\big(A_n\cos\omega_nt + B_n\sin\omega_nt\big)" />
+                <p>を得る。<InlineMath math="\omega_n" /> を固有角振動数という。初期条件は <InlineMath math="\sum A_n\sin(n\pi x/L) = f" />、<InlineMath math="\sum\omega_nB_n\sin(n\pi x/L) = g" /> となり、<InlineMath math="A_n" /> と <InlineMath math="\omega_nB_n" /> はそれぞれ <InlineMath math="f, g" /> の正弦係数である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                一般の初期条件 <InlineMath math="u(x, 0) = f(x), \ u_t(x, 0) = g(x)" /> を満たすには、これらのモードを無限に重ね合わせる必要があります。
+                級数が収束して解になることは、次の定理で保証されます。奇関数延長がなめらかであるという条件は、境界での <InlineMath math="f(0) = f(L) = 0" />、<InlineMath math="f''(0) = f''(L) = 0" />、<InlineMath math="g(0) = g(L) = 0" /> のような整合条件を含んでいます。
             </p>
 
-            <ContentBox type="example" title="Example 6.3-2 (フーリエ展開による初期条件の充足)">
-                <p>
-                    初期変位 <InlineMath math="u(x, 0) = f(x) = x(L-x)" />、初期速度 <InlineMath math="u_t(x, 0) = 0" /> の場合を考える。
-                    このとき一般解は <InlineMath math="u(x, t) = \sum_{n=1}^\infty A_n \sin(n\pi x/L) \cos(cn\pi t/L)" /> と書ける。
-                    係数 <InlineMath math="A_n" /> は初期変位のフーリエ正弦展開により、
-                    <BlockMath math="A_n = \frac{2}{L} \int_0^L x(L-x) \sin\left(\frac{n\pi x}{L}\right) dx = \frac{8L^2}{(n\pi)^3} \quad (n: \text{odd})" />
-                    と求められる（偶数次はゼロ）。このように、初期状態は複数の固有モードの和として完全に記述される。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.3-1 (級数解)">
+                <p><InlineMath math="f, g" /> を <InlineMath math="[0, L]" /> 上の関数とし、それらを奇関数かつ周期 <InlineMath math="2L" /> に延長した <InlineMath math="\tilde{f}, \tilde{g}" /> がそれぞれ <InlineMath math="C^2" /> 級、<InlineMath math="C^1" /> 級であるとする。このとき、<InlineMath math="\tilde{f}, \tilde{g}" /> に対するダランベールの公式の <InlineMath math="u" /> は初期境界値問題の <InlineMath math="C^2" /> 解であり、<InlineMath math="A_n, B_n" /> を Example 6.3-1 のように定めると</p>
+                <BlockMath math="u(x, t) = \sum_{n=1}^{\infty}\sin\frac{n\pi x}{L}\big(A_n\cos\omega_nt + B_n\sin\omega_nt\big)" />
+                <p>が成り立ち、級数は一様収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.2-1 から <InlineMath math="u" /> は全直線で <InlineMath math="C^2" /> 解で、初期条件を満たす。境界条件：<InlineMath math="\tilde{f}" /> は奇関数なので <InlineMath math="\tilde{f}(ct) + \tilde{f}(-ct) = 0" />、<InlineMath math="\tilde{g}" /> の奇性から <InlineMath math="\int_{-ct}^{ct}\tilde{g} = 0" /> で、<InlineMath math="u(0, t) = 0" /> である。奇性と周期性から <InlineMath math="\tilde{f}(L + s) = \tilde{f}(-L + s) = -\tilde{f}(L - s)" /> なので <InlineMath math="\tilde{f}(L + ct) + \tilde{f}(L - ct) = 0" /> であり、<InlineMath math="\tilde{g}" /> についても同様に <InlineMath math="\int_{L-ct}^{L+ct}\tilde{g} = 0" /> となる。よって <InlineMath math="u(L, t) = 0" /> である。</p>
+                <p>級数表示：<InlineMath math="\tilde{f}, \tilde{g}" /> は連続で区分的に <InlineMath math="C^1" /> 級の周期関数なので、フーリエ係数は絶対総和可能であり（3-4 フーリエ解析）、<InlineMath math="\tilde{f} = \sum A_n\sin(n\pi x/L)" />、<InlineMath math="\tilde{g} = \sum\omega_nB_n\sin(n\pi x/L)" /> が一様収束の意味で成り立つ。和積公式 <InlineMath math="\sin(\alpha + \beta) + \sin(\alpha - \beta) = 2\sin\alpha\cos\beta" /> から</p>
+                <BlockMath math="\frac{\tilde{f}(x + ct) + \tilde{f}(x - ct)}{2} = \sum A_n\sin\frac{n\pi x}{L}\cos\omega_nt" />
+                <p>である。また一様収束級数は項別に積分でき、<InlineMath math="\int_{x-ct}^{x+ct}\sin\frac{n\pi s}{L}ds = \frac{2L}{n\pi}\sin\frac{n\pi x}{L}\sin\omega_nt" /> なので</p>
+                <BlockMath math="\frac{1}{2c}\int_{x-ct}^{x+ct}\tilde{g} = \sum B_n\sin\frac{n\pi x}{L}\sin\omega_nt" />
+                <p>である。両者を足すと級数表示を得る。各項は <InlineMath math="|A_n| + |B_n|" /> で抑えられ、<InlineMath math="\sum|B_n| \le \sum|\omega_nB_n|/\omega_1 < \infty" /> なので一様収束である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                中央をつまんで放す弦に近い例として、放物線の初期変位を考えます。
+            </p>
+
+            <ContentBox type="example" title="Example 6.3-2 (放物線の初期変位)">
+                <p><InlineMath math="L = c = 1" />、<InlineMath math="f = x(1 - x)" />、<InlineMath math="g = 0" /> とする。<InlineMath math="B_n = 0" /> で</p>
+                <BlockMath math="A_n = 2\int_0^1x(1 - x)\sin n\pi x\,dx = \frac{4(1 - (-1)^n)}{n^3\pi^3}" />
+                <p>なので、<InlineMath math="n" /> が奇数のとき <InlineMath math="A_n = 8/(n^3\pi^3)" />、偶数のとき 0 である。よって</p>
+                <BlockMath math="u = \frac{8}{\pi^3}\sum_{n:\text{odd}}\frac{\sin n\pi x\cos n\pi t}{n^3}" />
+                <p>である。<InlineMath math="\tilde{f}" /> は <InlineMath math="x = 0, 1" /> で 2 階微分が跳ぶので Theorem 6.3-1 の仮定を厳密には満たさないが、係数は <InlineMath math="n^{-3}" /> で減り、級数は一様収束して弱い意味の解（§9.1）を与える。<InlineMath math="A_3/A_1 = 1/27" /> なので、第 1 モードが支配的である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -53,57 +62,46 @@ export default function SeparationOfVariablesWave() {
             <h2 className="text-2xl font-bold mt-8 mb-6">エネルギー解釈と倍音</h2>
 
             <p className="leading-relaxed">
-                物理的には、各固有モードは異なる音程（周波数）に対応しています。
+                弦の運動エネルギーと、伸びによる位置エネルギーの和を考えます。
             </p>
 
-            <ContentBox type="remark" title="倍音（Overtones）と音楽の関係">
-                <p>
-                    最も低い周波数 <InlineMath math="\omega_1 = c\pi/L" /> を持つ <InlineMath math="n=1" /> のモードを「基本振動」と呼び、
-                    それ以上の <InlineMath math="n=2, 3, \dots" /> のモードを「倍音」と呼ぶ。
-                    実際に弦を弾いたときの「音色」は、これらの倍音がどのような割合（係数 <InlineMath math="A_n, B_n" />）で含まれているかによって決まる。
-                    音楽における豊かな響きは、偏微分方程式の解の重ね合わせという数学的事実に基づいている。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                さて、外界と熱のやり取りがない絶縁された系において「熱の総量」が保存されるのと同様に、
-                振動する弦においても「力学的エネルギー」が保存されます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.3-1 (波動方程式のエネルギー保存則)">
-                <p>
-                    波動方程式 <InlineMath math="u_{tt} = c^2 u_{xx}" /> において、固定境界条件の下での全エネルギー
-                    <BlockMath math="E(t) = \frac{1}{2} \int_0^L \left[ (u_t)^2 + c^2 (u_x)^2 \right] dx" />
-                    は時間によらず不変である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.3-1 (エネルギー保存)">
+                <p><InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="C^2" /> 級の解で、<InlineMath math="u(0, t) = u(L, t) = 0" /> を満たすものとする。このとき</p>
+                <BlockMath math="E(t) = \frac{1}{2}\int_0^L\big(u_t^2 + c^2u_x^2\big)\,dx" />
+                <p>は <InlineMath math="t" /> によらず一定である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    エネルギー <InlineMath math="E(t)" /> を時間 <InlineMath math="t" /> で微分する：
-                    <BlockMath math="\frac{dE}{dt} = \int_0^L (u_t u_{tt} + c^2 u_x u_{xt}) dx" />
-                    方程式 <InlineMath math="u_{tt} = c^2 u_{xx}" /> を代入し、第 2 項に部分積分を適用すると、
-                    <BlockMath math="\begin{aligned} \frac{dE}{dt} &= \int_0^L (u_t \cdot c^2 u_{xx} + c^2 u_x u_{xt}) dx \\ &= c^2 \int_0^L \frac{\partial}{\partial x}(u_t u_x) dx = c^2 [u_t u_x]_0^L \end{aligned}" />
-                    境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> より、端点での速度は常に <InlineMath math="u_t = 0" /> なので、
-                    最右辺の境界項はゼロとなる。よって <InlineMath math="dE/dt = 0" /> であり、エネルギーの保存が示された。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>積分記号下で微分し、方程式を使って第 2 項を部分積分すると</p>
+                <BlockMath math="\begin{aligned} E'(t) &= \int_0^L\big(u_tu_{tt} + c^2u_xu_{xt}\big)\,dx \\ &= \int_0^Lc^2u_tu_{xx}\,dx + \Big[c^2u_xu_t\Big]_0^L - \int_0^Lc^2u_{xx}u_t\,dx \\ &= \Big[c^2u_xu_t\Big]_0^L \end{aligned}" />
+                <p>である。境界条件 <InlineMath math="u(0, t) = 0" /> を <InlineMath math="t" /> で微分すると <InlineMath math="u_t(0, t) = 0" /> で、<InlineMath math="x = L" /> でも同様なので、<InlineMath math="E'(t) = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                このエネルギー保存則は、単に物理的な直感を確認するだけでなく、解の一意性を証明するための非常に強力な数学的基盤となります。
-                次節では、このエネルギー法を用いて解の一意性と適切性を論じます。
+                1 つのモードについてエネルギーを計算すると、運動エネルギーと位置エネルギーが交互に入れ替わることがわかります。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 6.3-3 (モードのエネルギー)">
+                <p><InlineMath math="u = A\sin kx\cos\omega t" />（<InlineMath math="k = n\pi/L" />、<InlineMath math="\omega = ck" />）とすると、<InlineMath math="\int_0^L\sin^2kx\,dx = \int_0^L\cos^2kx\,dx = L/2" /> から</p>
+                <BlockMath math="\begin{aligned} E &= \frac{1}{2}\Big(A^2\omega^2\sin^2\omega t + c^2k^2A^2\cos^2\omega t\Big)\frac{L}{2} \\ &= \frac{A^2\omega^2L}{4} \end{aligned}" />
+                <p>である。運動エネルギー（<InlineMath math="\sin^2\omega t" /> の項）と位置エネルギー（<InlineMath math="\cos^2\omega t" /> の項）は入れ替わるが、和は一定である。同じ振幅なら、高いモードほど <InlineMath math="\omega^2" /> に比例して大きなエネルギーを持つ。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                固有振動数が基本振動数の整数倍になることは、弦楽器の音に関わっています。
+            </p>
+
+            <ContentBox type="remark" title="倍音と音色">
+                <p>第 <InlineMath math="n" /> モードの振動数は <InlineMath math="\omega_n/(2\pi) = nc/(2L)" /> で、基本振動数 <InlineMath math="c/(2L)" /> の整数倍です。これらを倍音といいます。同じ高さの音でも、楽器や弾き方によって各倍音の振幅 <InlineMath math="A_n, B_n" /> の比が異なり、それが音色の違いになります。たとえば弦の中央を弾くと、中央が節になる偶数番目のモードは励起されません（Example 6.3-2 で偶数の <InlineMath math="n" /> の係数が 0）。太鼓の固有振動数はベッセル関数の零点の比（§1.4）で整数倍にならず、そのため音の高さがはっきりしません。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>有限境界の下では、分離変数法によって解を固有モード（定在波）の和として構成できる。</li>
-                    <li>弦の各振動モードは整数のインデックス <InlineMath math="n" /> を持ち、音楽的には基本音と倍音に対応する。</li>
-                    <li>全エネルギー（運動エネルギーとポテンシャルエネルギーの和）は時間不変である。</li>
-                    <li>エネルギー保存の証明過程において、境界条件が重要な役割を果たしている。</li>
+                    <li>両端固定の弦の固有モードは <InlineMath math="\sin(n\pi x/L)(A_n\cos\omega_nt + B_n\sin\omega_nt)" />、<InlineMath math="\omega_n = n\pi c/L" /> である。</li>
+                    <li>初期値の奇関数周期延長がなめらかなら、級数解はダランベールの公式と一致し、厳密な解を与える。</li>
+                    <li>エネルギー <InlineMath math="\frac{1}{2}\int(u_t^2 + c^2u_x^2)" /> は保存される。</li>
+                    <li>固有振動数は基本振動数の整数倍（倍音）で、倍音の振幅の比が音色を決める。</li>
                 </ul>
             </ContentBox>
         </section>

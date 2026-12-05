@@ -6,72 +6,79 @@ export default function BasicConservationLaws() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                ネーターの定理は、抽象的な変換群と保存量を結びつけますが、現代物理学において最も基礎となるのは、私たちが住む時空の対称性から導かれる保存則です。
-                本節では、時間並進、空間並進、および回転という 3 つの基本的な対称性から、エネルギー、運動量、角運動量の保存則がどのように導かれるかを具体的に見ていきます。
+                この節では、ネーターの定理（Theorem 6.2-1）を力学系に適用し、物理学の 3 つの基本保存則を導きます。独立変数は時刻 <InlineMath math="t" />、未知関数は一般化座標 <InlineMath math="q = (q_1, \ldots, q_n)" /> で、ラグランジアンを <InlineMath math="L(t, q, \dot{q})" /> と書きます。時間の平行移動、空間の平行移動、回転という 3 種類の対称性が、それぞれエネルギー、運動量、角運動量の保存に対応します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">3 つの基本保存則</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">時間並進とエネルギー保存</h2>
 
             <p className="leading-relaxed">
-                物理法則が時空のどこで、いつ、どの向きで観測しても変わらないという事実は、そのまま物理量の保存に直結しています。
+                ラグランジアンが時刻を陽に含まなければ、実験をいつ始めても同じ法則に従います。この時間の一様性から、エネルギーの保存が導かれます。
             </p>
 
-            <ContentBox type="example" title="Example 6.3-1 (時間並進対称性とエネルギー保存)">
-                <p>
-                    ラグランジアン <InlineMath math="F" /> が時間 <InlineMath math="t" /> を陽に含まない（<InlineMath math="F_t = 0" />）場合、時間並進変換 <InlineMath math="\tilde{t} = t + s" /> に対して不変である。
-                    生成子は <InlineMath math="\xi = 1, \phi = 0" /> であり、ネーターの定理（Theorem 6.2-1）を適用すると、次の量が保存される：
-                    <BlockMath math="I = F \cdot 1 + F_{u'} (0 - u' \cdot 1) = F - u' F_{u'}" />
-                    通常、物理学では符号を反転させた <InlineMath math="H = u' F_{u'} - F" /> をハミルトニアン（エネルギー）と定義する。
-                    したがって、<b>「時間の一様性」はエネルギー保存則の起源</b>であることがわかる。
-                </p>
+            <ContentBox type="example" title="Example 6.3-1 (時間並進対称性とエネルギー)">
+                <p><InlineMath math="L = L(q, \dot{q})" /> が <InlineMath math="t" /> を含まないとき、Example 6.1-4 と同様に、時間の平行移動 <InlineMath math="(t, q) \mapsto (t + s, q)" /> で作用は不変である。生成子は <InlineMath math="\xi = 1" />、<InlineMath math="\phi = 0" /> なので、ネーターの定理から <InlineMath math="I = L - \sum_k\dot{q}_kL_{\dot{q}_k}" /> が保存される。符号を変えた</p>
+                <BlockMath math="E = \sum_{k=1}^n\dot{q}_kL_{\dot{q}_k} - L" />
+                <p>を<b>エネルギー</b>という。<InlineMath math="L = T - V" />、<InlineMath math="T = \sum_k\frac{m_k}{2}\dot{q}_k^2" />、<InlineMath math="V = V(q)" /> では <InlineMath math="\sum_k\dot{q}_kL_{\dot{q}_k} = \sum_km_k\dot{q}_k^2 = 2T" /> なので</p>
+                <BlockMath math="E = 2T - (T - V) = T + V" />
+                <p>であり、運動エネルギーと位置エネルギーの和が保存される。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 6.3-2 (空間並進対称性と運動量保存)">
-                <p>
-                    多粒子系のラグランジアンが、空間全体の一斉な平行移動 <InlineMath math="\tilde{u}_k = u_k + s" />（生成子 <InlineMath math="\xi = 0, \phi_k = 1" />）に対して不変である場合を考える。
-                    このときネーターの定理より、
-                    <BlockMath math="I = \sum_{k} \left[ F \cdot 0 + F_{u'_k} (1 - u'_k \cdot 0) \right] = \sum_{k} F_{u'_k}" />
-                    となり、一般化運動量の総和 <InlineMath math="\sum p_k" /> が一定値となる。
-                    これは全運動量保存則に他ならず、<b>「空間の一様性」が運動量保存則の起源</b>であることを示している。
-                </p>
+            <ContentBox type="example" title="Example 6.3-2 (時間に依存する系)">
+                <p>ばね定数が時間とともに変わる振動子 <InlineMath math="L = \frac{1}{2}\dot{q}^2 - \frac{1}{2}\omega(t)^2q^2" />（<InlineMath math="\omega" /> は <InlineMath math="C^1" /> 級）では、<InlineMath math="E = \frac{1}{2}\dot{q}^2 + \frac{1}{2}\omega^2q^2" /> である。E-L 方程式 <InlineMath math="\ddot{q} = -\omega^2q" /> を使うと</p>
+                <BlockMath math="\begin{aligned} \frac{dE}{dt} &= \dot{q}\ddot{q} + \omega\omega'q^2 + \omega^2q\dot{q} \\ &= \omega\omega'q^2 \end{aligned}" />
+                <p>であり、<InlineMath math="\omega' \ne 0" /> ならエネルギーは一般に保存されない。時間並進対称性が破れているからである。ブランコをこぐ子どもが振幅を大きくできるのは、この効果（パラメータ励振）による。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 6.3-3 (回転対称性と角運動量保存)">
-                <p>
-                    2 次元平面内での回転変換
-                    <BlockMath math="\begin{pmatrix} \tilde{x} \\ \tilde{u} \end{pmatrix} = \begin{pmatrix} \cos s & -\sin s \\ \sin s & \cos s \end{pmatrix} \begin{pmatrix} x \\ u \end{pmatrix}" />
-                    を考える。生成子は <InlineMath math="\xi = -u, \phi = x" /> となる。
-                    これをラグランジアン <InlineMath math="F = \frac{1}{2} m (x'^2 + u'^2) - V(r)" /> に対して適用すると、
-                    <BlockMath math="I = F (-u) + F_{x'} (\phi - x' \xi) + \dots" />
-                    といった整理計算の末（ここでは座標を <InlineMath math="t" /> とした定式化で）、保存量として
-                    <BlockMath math="L = m (x \dot{u} - u \dot{x})" />
-                    すなわち角運動量が得られる。<b>「空間の等方性（向きによらないこと）」は角運動量保存則の起源</b>である。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">空間並進と運動量保存</h2>
+
+            <p className="leading-relaxed">
+                系全体を空間内で平行移動しても力学法則が変わらないこと（空間の一様性）からは、全運動量の保存が導かれます。ここでは独立変数 <InlineMath math="t" /> は動かさず、未知関数だけを動かします。
+            </p>
+
+            <ContentBox type="example" title="Example 6.3-3 (2 体問題の運動量)">
+                <p>直線上の 2 つの質点が、距離だけに依存する力を及ぼし合うとする。</p>
+                <BlockMath math="L = \frac{m_1}{2}\dot{x}_1^2 + \frac{m_2}{2}\dot{x}_2^2 - V(x_1 - x_2)" />
+                <p>は、両方を同じだけずらす変換 <InlineMath math="(x_1, x_2) \mapsto (x_1 + s, x_2 + s)" /> で不変である（速度も差 <InlineMath math="x_1 - x_2" /> も変わらない）。生成子は <InlineMath math="\xi = 0" />、<InlineMath math="\phi = (1, 1)" /> なので</p>
+                <BlockMath math="I = L_{\dot{x}_1} + L_{\dot{x}_2} = m_1\dot{x}_1 + m_2\dot{x}_2" />
+                <p>が保存される。運動方程式 <InlineMath math="m_1\ddot{x}_1 = -V'(x_1 - x_2)" />、<InlineMath math="m_2\ddot{x}_2 = V'(x_1 - x_2)" /> を足すと <InlineMath math="\frac{d}{dt}(m_1\dot{x}_1 + m_2\dot{x}_2) = 0" /> となり、確かに一致する。これは作用・反作用の法則の帰結でもある。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="物理の対称原理との対応">
-                <p>
-                    時間並進、空間並進、回転の 3 つは「時空間の基本的な性質」から来る対称性です。
-                    現代物理学の標準模型などでは、これらに加えて「ゲージ対称性」という高度な対称性が考えられます。
-                    これによって、電荷、カラー荷、弱アイソスピンなどの非幾何学的な保存則もまた、すべて変分法とネーターの定理という共通の言語で語られることになります。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">回転と角運動量保存</h2>
+
+            <p className="leading-relaxed">
+                空間に特別な方向がないこと（等方性）からは、角運動量の保存が導かれます。中心力場の質点で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 6.3-4 (角運動量とケプラーの第 2 法則)">
+                <p>平面内の質点のラグランジアンを <InlineMath math="L = \frac{m}{2}(\dot{x}^2 + \dot{y}^2) - V(r)" />、<InlineMath math="r = \sqrt{x^2 + y^2}" /> とする。原点のまわりの回転</p>
+                <BlockMath math="\begin{aligned} x &\mapsto x\cos s - y\sin s, \\ y &\mapsto x\sin s + y\cos s \end{aligned}" />
+                <p>では速さも <InlineMath math="r" /> も変わらないので、作用は不変である。生成子は <InlineMath math="\xi = 0" />、<InlineMath math="\phi = (-y, x)" /> なので</p>
+                <BlockMath math="I = L_{\dot{x}}\cdot(-y) + L_{\dot{y}}\cdot x = m(x\dot{y} - y\dot{x})" />
+                <p>が保存される。これが角運動量 <InlineMath math="\ell" /> で、極座標では <InlineMath math="mr^2\dot{\theta}" />（Example 5.3-1）に等しい。原点と質点を結ぶ線分が単位時間に掃く面積は</p>
+                <BlockMath math="\frac{dA}{dt} = \frac{1}{2}(x\dot{y} - y\dot{x}) = \frac{\ell}{2m}" />
+                <p>で一定である。これはケプラーの第 2 法則（面積速度一定の法則）である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                本章を通じて、対称性と保存則がコインの裏表のような関係にあることを学びました。
-                これにて、変分法の基礎から最深部の定理に至る Topic 3-6 の本編は終了です。
-                最後の Chapter 7 では、これらの発展的な話題（多変数への拡張、直接法など）について簡潔に俯瞰します。
+                3 つの例を通じて、保存則は個別の偶然ではなく、時空の対称性の現れであることがわかります。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="時空の対称性と保存則">
+                <p>時間の一様性はエネルギー、空間の一様性は運動量、空間の等方性は角運動量の保存に対応します。相対性理論では、これらにローレンツ変換を加えた対称性が考えられます。場の理論では、場の位相を変える変換（ゲージ対称性）から電荷の保存が導かれます。逆に、ある保存則が破れていれば、対応する対称性が破れていると考えられます（Example 6.3-2）。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>時間並進対称性（いつ行っても結果が同じ）は、エネルギー保存則を導く。</li>
-                    <li>空間並進対称性（どこで行っても結果が同じ）は、運動量保存則を導く。</li>
-                    <li>回転対称性（どの向きで行っても結果が同じ）は、角運動量保存則を導く。</li>
-                    <li>ネーターの定理は、物理学における最も深遠な「対称性の原理」を数学的に保証している。</li>
+                    <li><InlineMath math="L" /> が時刻を含まなければ、エネルギー <InlineMath math="E = \sum\dot{q}_kL_{\dot{q}_k} - L" /> が保存され、<InlineMath math="L = T - V" /> なら <InlineMath math="E = T + V" /> である。</li>
+                    <li>時刻に依存する系では、エネルギーは一般に保存されない。</li>
+                    <li>系全体の平行移動の対称性から、全運動量が保存される。</li>
+                    <li>回転の対称性から角運動量 <InlineMath math="m(x\dot{y} - y\dot{x})" /> が保存され、面積速度が一定になる。</li>
                 </ul>
             </ContentBox>
         </section>

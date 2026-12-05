@@ -5,148 +5,150 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function LegendreEquationsAndPolynomials() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                球座標系におけるラプラス方程式や物理的なポテンシャル論を扱う際、角度方向の依存性に必ず現れるのが「ルジャンドル多項式」です。
-                通常点まわりのべき級数解法が特定の整数パラメータにおいて多項式として閉じるとき、特殊関数の中でも極めて美しい性質を持つ関数列が生まれます。
-                本節では、ルジャンドル方程式の多項式解とその重要性について学びます。
+            <p className="leading-relaxed">
+                球座標でラプラス方程式を変数分離すると、天頂角 <InlineMath math="\theta" /> の方向に、<InlineMath math="x = \cos\theta" /> を変数とするルジャンドル方程式が現れます。<InlineMath math="\theta \in [0, \pi]" /> 全体で有界な解を求めると、解は多項式に限られます。この節では、べき級数解法（§1.1）からルジャンドル多項式を構成し、ロドリゲスの公式と直交性を証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ルジャンドル方程式の解</h2>
 
-            <p>
-                まず、球座標系の議論などから自然に導かれるルジャンドル方程式を定義します。
+            <p className="leading-relaxed">
+                ここでは、パラメータが整数の場合に限って方程式を定義します。
             </p>
 
             <ContentBox type="definition" title="Definition 1.5-1 (ルジャンドル方程式)">
-                <p>
-                    次の微分方程式を次数 <InlineMath math="n" /> の<b>ルジャンドル方程式</b>と呼ぶ（通常 <InlineMath math="n" /> は非負整数である）。
-                    <BlockMath math="(1-x^2) y'' - 2xy' + n(n+1) y = 0" />
-                    点 <InlineMath math="x = 0" /> は通常点であるが、<InlineMath math="x = \pm 1" /> は確定特異点となる。
-                </p>
+                <p><InlineMath math="n" /> を 0 以上の整数とする。方程式</p>
+                <BlockMath math="(1 - x^2)y'' - 2xy' + n(n+1)y = 0" />
+                <p>を<b>ルジャンドル方程式</b>という。<InlineMath math="x = 0" /> は通常点、<InlineMath math="x = \pm 1" /> は確定特異点である。</p>
             </ContentBox>
 
-            <p>
-                次数 <InlineMath math="n" /> が整数のとき、通常のべき級数解法を用いると級数が有限項で途切れます。
+            <ContentBox type="example" title="Example 1.5-1 (漸化式と多項式解)">
+                <p><InlineMath math="y = \sum a_kx^k" /> を代入すると、<InlineMath math="x^k" /> の係数から</p>
+                <BlockMath math="(k+2)(k+1)a_{k+2} - \big(k(k+1) - n(n+1)\big)a_k = 0" />
+                <p>を得る。<InlineMath math="n(n+1) - k(k+1) = (n - k)(n + k + 1)" /> なので</p>
+                <BlockMath math="a_{k+2} = \frac{(k - n)(k + n + 1)}{(k+2)(k+1)}a_k" />
+                <p>である。<InlineMath math="n = 2" />、<InlineMath math="a_0 = 1" />、<InlineMath math="a_1 = 0" /> とすると <InlineMath math="a_2 = (-2)\cdot 3/2 = -3" />、<InlineMath math="a_4 = 0" /> で、多項式解 <InlineMath math="1 - 3x^2" /> を得る。</p>
+                <p>また <InlineMath math="p = -2x/(1 - x^2)" />、<InlineMath math="q = n(n+1)/(1 - x^2)" /> について</p>
+                <BlockMath math="(x - 1)p = \frac{2x}{1 + x}, \qquad (x - 1)^2q = -\frac{n(n+1)(x - 1)}{1 + x}" />
+                <p>は <InlineMath math="x = 1" /> で解析的なので、<InlineMath math="x = 1" /> は確定特異点である。<InlineMath math="x = -1" /> も同様である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                漸化式の分子に因子 <InlineMath math="k - n" /> があるので、<InlineMath math="n" /> と同じ偶奇の級数は <InlineMath math="k = n" /> で途切れます。多項式解はこれだけであり、しかも <InlineMath math="x = 1" /> で 0 になりません。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.5-1 (多項式解の存在と一意性)">
+                <p>ルジャンドル方程式は <InlineMath math="n" /> 次の多項式解を持ち、0 でない多項式解は定数倍を除いてこれに限る。さらに、0 でない多項式解 <InlineMath math="y" /> は <InlineMath math="y(1) \neq 0" /> を満たす。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>存在と一意性：<InlineMath math="x = 0" /> は通常点なので、解は <InlineMath math="|x| < 1" /> でべき級数 <InlineMath math="\sum a_kx^k" /> に展開され、係数は Example 1.5-1 の漸化式を満たす。<InlineMath math="n" /> と同じ偶奇の添字では、<InlineMath math="k < n" /> で分子は 0 でなく、<InlineMath math="k = n" /> で 0 になる。よって偶奇の一方（<InlineMath math="n" /> が偶数なら <InlineMath math="a_0 = 1" />、<InlineMath math="a_1 = 0" />、奇数なら <InlineMath math="a_0 = 0" />、<InlineMath math="a_1 = 1" />）から、<InlineMath math="a_n \neq 0" /> の <InlineMath math="n" /> 次多項式解が得られる。他方の偶奇の添字 <InlineMath math="k" /> では <InlineMath math="k \neq n" />、<InlineMath math="k + n + 1 > 0" /> なので分子は 0 にならず、最初の係数が 0 でなければすべての係数が 0 でない。したがって多項式解では、その偶奇の部分は 0 でなければならず、多項式解は上の解の定数倍に限る。</p>
+                <p><InlineMath math="y(1) \neq 0" />：方程式を <InlineMath math="k" /> 回微分すると、ライプニッツの公式から</p>
+                <BlockMath math="\begin{aligned} &(1 - x^2)y^{(k+2)} - 2(k+1)xy^{(k+1)} \\ &+ \big(n(n+1) - k(k+1)\big)y^{(k)} = 0 \end{aligned}" />
+                <p>を得る。<InlineMath math="x = 1" /> を代入すると</p>
+                <BlockMath math="2(k+1)y^{(k+1)}(1) = \big(n(n+1) - k(k+1)\big)y^{(k)}(1)" />
+                <p>である。もし <InlineMath math="y(1) = 0" /> なら、帰納法によりすべての <InlineMath math="k" /> で <InlineMath math="y^{(k)}(1) = 0" /> となる。多項式は <InlineMath math="x = 1" /> でのテイラー展開に等しいので <InlineMath math="y = 0" /> である。よって 0 でない多項式解では <InlineMath math="y(1) \neq 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="y(1) \neq 0" /> なので、<InlineMath math="x = 1" /> での値で正規化できます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.5-2 (ルジャンドル多項式)">
-                <p>
-                    ルジャンドル方程式の多項式解を <InlineMath math="P_n(x)" /> と書き、<b>ルジャンドル多項式</b>と呼ぶ。
-                    通常、端点における値 <InlineMath math="P_n(1) = 1" /> という正規化条件によって一意に決定される。
-                    最初のいくつかの項は以下の通りである。
-                    <BlockMath math="P_0(x) = 1, \quad P_1(x) = x, \quad P_2(x) = \frac{1}{2}(3x^2 - 1)" />
-                </p>
+                <p>ルジャンドル方程式の <InlineMath math="n" /> 次の多項式解で、<InlineMath math="P_n(1) = 1" /> を満たすものを、<InlineMath math="n" /> 次の<b>ルジャンドル多項式</b> <InlineMath math="P_n" /> という。</p>
             </ContentBox>
 
-            <p>
-                実際に係数を求めて、多項式解がどのように現れるかを確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.5-1 (n=2 の場合の逐次決定)">
-                <p>
-                    次数 <InlineMath math="n=2" /> の場合を考え、通常点 <InlineMath math="x=0" /> まわりの級数解を代入する。得られる漸化式は
-                    <BlockMath math="a_{k+2} = \frac{k(k+1) - n(n+1)}{(k+1)(k+2)} a_k" />
-                    である。<InlineMath math="n=2" /> を代入すると、<InlineMath math="k=2" /> のとき分子が <InlineMath math="2(2+1) - 2(2+1) = 0" /> となり、<InlineMath math="a_4 = 0" /> となる。
-                    これ以降の偶数次の係数はすべて 0 となるため、<InlineMath math="a_1 = 0" /> を選べば偶数次の多項式 <InlineMath math="y = a_0 + a_2 x^2" /> が解となる。
-                    具体的には <InlineMath math="a_2 = -\frac{6}{2}a_0 = -3a_0" /> から <InlineMath math="y = a_0(1 - 3x^2)" /> を得て、<InlineMath math="y(1) = 1" /> から <InlineMath math="a_0 = -1/2" />、すなわち <InlineMath math="P_2(x) = (3x^2-1)/2" /> を得る。
-                </p>
+            <ContentBox type="example" title="Example 1.5-2 (低次のルジャンドル多項式)">
+                <p><InlineMath math="n = 0, 1" /> では <InlineMath math="P_0 = 1" />、<InlineMath math="P_1 = x" /> である。<InlineMath math="n = 2" /> では Example 1.5-1 の <InlineMath math="1 - 3x^2" /> の <InlineMath math="x = 1" /> での値が <InlineMath math="-2" /> なので</p>
+                <BlockMath math="P_2(x) = \frac{3x^2 - 1}{2}" />
+                <p>である。<InlineMath math="n = 3" /> では <InlineMath math="a_1 = 1" /> から <InlineMath math="a_3 = (-2)\cdot 5/6 = -5/3" /> で、多項式解 <InlineMath math="x - 5x^3/3" /> の <InlineMath math="x = 1" /> での値は <InlineMath math="-2/3" /> なので</p>
+                <BlockMath math="P_3(x) = \frac{5x^3 - 3x}{2}" />
+                <p>である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ロドリゲスの公式と直交性</h2>
 
-            <p>
-                ルジャンドル多項式をより直接的に生成するための便利な公式が存在します。
+            <p className="leading-relaxed">
+                ルジャンドル多項式は、1 つの微分公式でまとめて表せます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.5-1 (ロドリゲスの公式)">
-                <p>
-                    ルジャンドル多項式 <InlineMath math="P_n(x)" /> は、次の微分表示で与えられる。
-                    <BlockMath math="P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} (x^2 - 1)^n" />
-                </p>
+                <BlockMath math="P_n(x) = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n" />
             </ContentBox>
-
-            <p>
-                この美しい公式を証明するためには、ライプニッツの公式を活用します。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="w = (x^2-1)^n" /> とおくと、<InlineMath math="(1-x^2)w' + 2nxw = 0" /> が成立する。
-                    この両辺を <InlineMath math="n+1" /> 回微分し、ライプニッツの公式
-                    <BlockMath math="(uv)^{(m)} = \sum_{k=0}^m \binom{m}{k} u^{(k)} v^{(m-k)}" />
-                    を適用して整理すると、<InlineMath math="w^{(n)}" /> がちょうどルジャンドル方程式を満たしていることがわかる。
-                    多項式の次数と最高次の係数、および <InlineMath math="x=1" /> での値を照合することで、定数係数 <InlineMath math="1/(2^n n!)" /> が定まる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="w = (x^2 - 1)^n" /> とおくと <InlineMath math="w' = 2nx(x^2 - 1)^{n-1}" /> なので</p>
+                <BlockMath math="(x^2 - 1)w' = 2nxw" />
+                <p>である。両辺を <InlineMath math="n + 1" /> 回微分し、ライプニッツの公式を使うと</p>
+                <BlockMath math="\begin{aligned} &(x^2 - 1)w^{(n+2)} + 2(n+1)xw^{(n+1)} + n(n+1)w^{(n)} \\ &= 2nxw^{(n+1)} + 2n(n+1)w^{(n)} \end{aligned}" />
+                <p>となる。整理すると</p>
+                <BlockMath math="(1 - x^2)w^{(n+2)} - 2xw^{(n+1)} + n(n+1)w^{(n)} = 0" />
+                <p>であり、<InlineMath math="u = w^{(n)}" /> はルジャンドル方程式を満たす <InlineMath math="n" /> 次多項式である。<InlineMath math="w = (x - 1)^n(x + 1)^n" /> を <InlineMath math="n" /> 回微分して <InlineMath math="x = 1" /> を代入すると、<InlineMath math="(x - 1)^n" /> をちょうど <InlineMath math="n" /> 回微分した項だけが残り、<InlineMath math="u(1) = n!\,2^n" /> である。Proposition 1.5-1 の一意性から <InlineMath math="u/(2^nn!) = P_n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                ロドリゲスの公式を用いると、高次の多項式も機械的に計算できます。
+            <p className="leading-relaxed">
+                公式を使って、Example 1.5-2 の結果を確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 1.5-2 (n=3 の計算)">
-                <p>
-                    <InlineMath math="n=3" /> の場合をロドリゲスの公式で求める。
-                    <BlockMath math="(x^2-1)^3 = x^6 - 3x^4 + 3x^2 - 1" />
-                    これを 3 回微分すると、
-                    <BlockMath math="\begin{aligned} \frac{d^3}{dx^3} (x^6 - 3x^4 + 3x^2 - 1) &= 6 \cdot 5 \cdot 4 x^3 - 3 \cdot 4 \cdot 3 \cdot 2 x \\ &= 120 x^3 - 72 x \end{aligned}" />
-                    これを定数係数 <InlineMath math="1/(2^3 \cdot 3!) = 1/48" /> 倍すると、
-                    <BlockMath math="P_3(x) = \frac{120x^3 - 72x}{48} = \frac{5x^3 - 3x}{2}" />
-                    となり、<InlineMath math="P_3(1) = 1" /> を満たす正しい結果が得られる。
-                </p>
+            <ContentBox type="example" title={<span>Example 1.5-3 (<InlineMath math="n = 3" /> のロドリゲスの公式)</span>}>
+                <p><InlineMath math="(x^2 - 1)^3 = x^6 - 3x^4 + 3x^2 - 1" /> を 3 回微分すると <InlineMath math="120x^3 - 72x" /> である。<InlineMath math="2^3\cdot 3! = 48" /> で割ると</p>
+                <BlockMath math="P_3(x) = \frac{120x^3 - 72x}{48} = \frac{5x^3 - 3x}{2}" />
+                <p>となり、Example 1.5-2 と一致する。</p>
             </ContentBox>
 
-            <p>
-                ルジャンドル多項式の最も重要な特徴は、特定の区間における「直交性」です。
+            <p className="leading-relaxed">
+                ロドリゲスの公式は、部分積分と相性がよい形をしています。これを使って直交性を示します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.5-2 (ルジャンドル多項式の直交性)">
-                <p>
-                    区間 <InlineMath math="[-1, 1]" /> において、異なる次数のルジャンドル多項式は互いに直交する。
-                    <BlockMath math="\int_{-1}^1 P_m(x) P_n(x) \, dx = \frac{2}{2n+1} \delta_{mn}" />
-                </p>
+                <BlockMath math="\int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n + 1}\delta_{mn}" />
             </ContentBox>
-
-            <p>
-                この性質により、<InlineMath math="[-1, 1]" /> 上の関数をルジャンドル多項式で展開することが可能になります（ルジャンドル級数）。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="m \neq n" /> のときを考える。ルジャンドル方程式はシュトゥルム・リウヴィル形式
-                    <BlockMath math="\frac{d}{dx} [ (1-x^2) \phi' ] + n(n+1) \phi = 0" />
-                    となっており、異なる固有値を持つため直交性が従底する。
-                    ノルム（<InlineMath math="m=n" /> の場合の値）の計算は、ロドリゲスの公式を代入し、部分積分を <InlineMath math="n" /> 回繰り返すことで実行される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="m \le n" /> としてよい。<InlineMath math="w = (x^2 - 1)^n" /> は <InlineMath math="x = \pm 1" /> で <InlineMath math="n" /> 位の零点を持つので、<InlineMath math="k < n" /> で <InlineMath math="w^{(k)}(\pm 1) = 0" /> である。よって <InlineMath math="Q" /> を多項式として <InlineMath math="n" /> 回部分積分すると、境界項はすべて消えて</p>
+                <BlockMath math="\int_{-1}^{1}Q\,w^{(n)}\,dx = (-1)^n\int_{-1}^{1}Q^{(n)}w\,dx" />
+                <p>を得る。<InlineMath math="Q = P_m" />、<InlineMath math="m < n" /> なら <InlineMath math="Q^{(n)} = 0" /> なので積分は 0 である。</p>
+                <p><InlineMath math="m = n" /> のとき、<InlineMath math="Q = P_n" /> の最高次の係数は <InlineMath math="(2n)!/(2^n(n!)^2)" /> なので <InlineMath math="P_n^{(n)} = (2n)!/(2^nn!)" /> である。よって</p>
+                <BlockMath math="\int_{-1}^{1}P_n^2\,dx = \frac{(2n)!}{(2^nn!)^2}\int_{-1}^{1}(1 - x^2)^n\,dx" />
+                <p>である。<InlineMath math="I_n = \int_{-1}^1(1 - x^2)^n\,dx" /> とおくと、<InlineMath math="(1 - x^2)^n = (1 - x^2)^{n-1} - x\cdot x(1 - x^2)^{n-1}" /> の第 2 項を部分積分して <InlineMath math="I_n = I_{n-1} - I_n/(2n)" />、すなわち <InlineMath math="I_n = \frac{2n}{2n+1}I_{n-1}" /> を得る。<InlineMath math="I_0 = 2" /> から</p>
+                <BlockMath math="I_n = \frac{2^{2n+1}(n!)^2}{(2n+1)!}" />
+                <p>である。代入すると <InlineMath math="\int P_n^2 = 2/(2n + 1)" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                物理的な観点からは、球対称性の崩れた問題を扱う際に不可欠な道具です。
+            <p className="leading-relaxed">
+                低次の場合に、積分を直接計算して確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.5-4 (直交性の直接計算)">
+                <p><InlineMath math="P_2^2 = (9x^4 - 6x^2 + 1)/4" /> と <InlineMath math="\int_{-1}^1x^{2k}\,dx = 2/(2k + 1)" /> から</p>
+                <BlockMath math="\int_{-1}^{1}P_2^2\,dx = \frac{1}{4}\Big(\frac{18}{5} - 4 + 2\Big) = \frac{2}{5}" />
+                <p>であり、Theorem 1.5-2 の <InlineMath math="2/(2\cdot 2 + 1)" /> と一致する。また <InlineMath math="P_1P_3 = (5x^4 - 3x^2)/2" /> なので</p>
+                <BlockMath math="\int_{-1}^{1}P_1P_3\,dx = \frac{1}{2}(2 - 2) = 0" />
+                <p>である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ルジャンドル多項式は、球対称に近い物理系の解析で中心的な役割を果たします。
             </p>
 
             <ContentBox type="remark" title="ルジャンドル多項式の応用">
-                <p>
-                    球座標系においてラプラス方程式を解く際、変数分離後の「緯度方向（<InlineMath math="\theta" />）」の解は、変数変換 <InlineMath math="x = \cos \theta" /> を通じてルジャンドル多項式となります。
-                    これは静電気学における多重極展開、惑星の重力ポテンシャルの計算、量子力学における水素原子の波動関数（球面調和関数）など、物理・工学の多岐にわたる分野で基盤となっています。
-                </p>
+                <p>軸対称なラプラス方程式の解は、球座標で <InlineMath math="r^nP_n(\cos\theta)" /> と <InlineMath math="r^{-n-1}P_n(\cos\theta)" /> の重ね合わせで表されます。たとえば点 <InlineMath math="z = 1" /> にある単位電荷のポテンシャルは、<InlineMath math="r < 1" /> で</p>
+                <BlockMath math="\frac{1}{\sqrt{1 - 2r\cos\theta + r^2}} = \sum_{n=0}^{\infty}r^nP_n(\cos\theta)" />
+                <p>と展開されます（多重極展開）。<InlineMath math="P_n" /> を一般化した球面調和関数は、量子力学の角運動量や地球の重力場の記述に使われます（特殊関数論（4-4））。</p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>ルジャンドル多項式</b>：ルジャンドル方程式の多項式解で、<InlineMath math="P_n(1)=1" /> と正規化されたもの。</li>
-                    <li><b>通常点まわりのべき級数</b>：次数の <InlineMath math="n" /> が整数のとき、級数が有限和で途切れることで多項式が現れる。</li>
-                    <li><b>ロドリゲスの公式</b>：多項式を微分操作のみで機械的に生成する強力な表示。</li>
-                    <li><b>直交性</b>：<InlineMath math="[-1, 1]" /> において重みなしで直交し、関数展開の基底となる。</li>
+                    <li>ルジャンドル方程式の漸化式は <InlineMath math="k = n" /> で途切れ、<InlineMath math="n" /> 次の多項式解が定数倍を除いて一意に存在する。</li>
+                    <li>多項式解は <InlineMath math="x = 1" /> で 0 にならず、<InlineMath math="P_n(1) = 1" /> で正規化したものがルジャンドル多項式である。</li>
+                    <li>ロドリゲスの公式 <InlineMath math="P_n = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n" /> が成り立つ。</li>
+                    <li><InlineMath math="\int_{-1}^1P_mP_n\,dx = \frac{2}{2n+1}\delta_{mn}" /> であり、部分積分で証明できる。</li>
                 </ul>
             </ContentBox>
         </section>

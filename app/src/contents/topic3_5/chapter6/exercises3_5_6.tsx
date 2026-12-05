@@ -7,204 +7,115 @@ export default function Exercises3_5_Chapter6() {
         <div>
             <ExerciseCategory type="confirmation">
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>
-                        線密度 <InlineMath math="\rho = 0.01 \text{ kg/m}" />、張力 <InlineMath math="T = 100 \text{ N}" /> の弦を伝わる波の速度 <InlineMath math="c" /> を求めよ。
-                    </p>
+                    <p>波動方程式 <InlineMath math="u_{tt} = u_{xx}" />（<InlineMath math="x \in \mathbb{R}" />）の初期値問題 <InlineMath math="u(x, 0) = 0" />、<InlineMath math="u_t(x, 0) = \cos x" /> の解を、ダランベールの公式</p>
+                    <BlockMath math="\begin{aligned} u &= \frac{f(x + ct) + f(x - ct)}{2} \\ &\quad + \frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,ds \end{aligned}" />
+                    <p>で求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1 次元波動方程式において、波の速度 <InlineMath math="c" /> は物理的な定数として以下のように定義される（Example 6.1-1）：
-                            <BlockMath math="c = \sqrt{\frac{T}{\rho}}" />
-                        </p>
-                        <p>
-                            与えられた数値を代入すると：
-                            <BlockMath math="c = \sqrt{\frac{100}{0.01}} = \sqrt{10000} = 100 \text{ m/s}" />
-                        </p>
+                        <p><InlineMath math="c = 1" />、<InlineMath math="f = 0" /> なので（Theorem 6.2-1）</p>
+                        <BlockMath math="u = \frac{1}{2}\int_{x-t}^{x+t}\cos s\,ds = \frac{\sin(x + t) - \sin(x - t)}{2} = \cos x\sin t" />
+                        <p>である。<InlineMath math="u_{tt} = -\cos x\sin t = u_{xx}" /> で、<InlineMath math="u(x, 0) = 0" />、<InlineMath math="u_t(x, 0) = \cos x" /> を満たす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p>
-                        無限に長い弦において、初期変位 <InlineMath math="u(x, 0) = f(x)" />、初期速度 <InlineMath math="u_t(x, 0) = 0" /> が与えられたときのダランベールの公式を記せ。
-                    </p>
+                    <p>波速 <InlineMath math="c = 2" /> の波動方程式について、点 <InlineMath math="(x_0, t_0) = (3, 1)" /> の依存域を求めよ。また、初期値が区間 <InlineMath math="[-1, 0]" /> の外で 0 のとき、時刻 <InlineMath math="t = 2" /> で解が 0 でありうる <InlineMath math="x" /> の範囲を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ダランベールの公式（Theorem 6.2-1）は以下の通りである：
-                            <BlockMath math="u(x, t) = \frac{f(x+ct) + f(x-ct)}{2} + \frac{1}{2c} \int_{x-ct}^{x+ct} g(s) ds" />
-                        </p>
-                        <p>
-                            ここでは初期速度 <InlineMath math="g(s) = 0" /> なので、第 2 項の積分は 0 となる。したがって、
-                            <BlockMath math="u(x, t) = \frac{f(x+ct) + f(x-ct)}{2}" />
-                            を得る。これは初期波形が左右に半分ずつ分かれて速度 <InlineMath math="c" /> で進行していくことを意味する。
-                        </p>
+                        <p>依存域は <InlineMath math="[3 - 2, 3 + 2] = [1, 5]" /> である（Definition 6.2-1）。初期値の台 <InlineMath math="[-1, 0]" /> の各点の影響域の和は <InlineMath math="\{-1 - 2t \le x \le 2t\}" /> なので、<InlineMath math="t = 2" /> で解が 0 でありうるのは <InlineMath math="-5 \le x \le 4" /> である（Proposition 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p>
-                        任意の微分可能な関数 <InlineMath math="\phi(z)" /> に対して、関数 <InlineMath math="u(x, t) = \phi(x-ct)" /> は波動方程式 <InlineMath math="u_{tt} = c^2 u_{xx}" /> を満たすことを示せ。
-                    </p>
+                    <p>長さ <InlineMath math="L = 0.5" /> m の両端を固定した弦の波速が <InlineMath math="c = 200" /> m/s のとき、第 <InlineMath math="n" /> モードの振動数（Hz）を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            合成関数の微分を用いる。
-                            <BlockMath math="\begin{aligned} u_x &= \phi'(x-ct) \cdot 1 \\ u_{xx} &= \phi''(x-ct) \end{aligned}" />
-                            また、時刻についての微分は：
-                            <BlockMath math="\begin{aligned} u_t &= \phi'(x-ct) \cdot (-c) \\ u_{tt} &= \phi''(x-ct) \cdot (-c)^2 = c^2 \phi''(x-ct) \end{aligned}" />
-                        </p>
-                        <p>
-                            以上より、
-                            <BlockMath math="u_{tt} = c^2 \phi''(x-ct) = c^2 u_{xx}" />
-                            が成り立つ。
-                        </p>
+                        <p>固有角振動数は <InlineMath math="\omega_n = n\pi c/L" />（Example 6.3-1）なので、振動数は</p>
+                        <BlockMath math="\frac{\omega_n}{2\pi} = \frac{nc}{2L} = \frac{200n}{1} = 200n\ \text{Hz}" />
+                        <p>である。基本振動数は 200 Hz、倍音は 400 Hz、600 Hz、… である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>
-                        無限領域における初期値問題
-                        <BlockMath math="u_{tt} = 4 u_{xx}, \quad u(x, 0) = e^{-x^2}, \quad u_t(x, 0) = 0" />
-                        の、時刻 <InlineMath math="t=1" /> における原点 <InlineMath math="x=0" /> での変位を求めよ。
-                    </p>
+                    <p>両端を固定した弦 <InlineMath math="u_{tt} = u_{xx}" />（<InlineMath math="0 < x < \pi" />）で、<InlineMath math="u(x, 0) = \sin x + \frac{1}{2}\sin 3x" />、<InlineMath math="u_t(x, 0) = \sin 2x" /> の解を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            波の速度は <InlineMath math="c = \sqrt{4} = 2" /> である。
-                            初期速度が 0 なので、問題 6.2 の結果を用いると：
-                            <BlockMath math="u(x, t) = \frac{e^{-(x+2t)^2} + e^{-(x-2t)^2}}{2}" />
-                        </p>
-                        <p>
-                            <InlineMath math="x=0, t=1" /> を代入すると：
-                            <BlockMath math="u(0, 1) = \frac{e^{-(0+2)^2} + e^{-(0-2)^2}}{2} = \frac{e^{-4} + e^{-4}}{2} = e^{-4}" />
-                        </p>
+                        <p><InlineMath math="L = \pi" />、<InlineMath math="c = 1" /> なので <InlineMath math="\omega_n = n" /> である。固有モード <InlineMath math="\sin nx(A_n\cos nt + B_n\sin nt)" />（Example 6.3-1）の係数は <InlineMath math="A_1 = 1" />、<InlineMath math="A_3 = 1/2" />、<InlineMath math="2B_2 = 1" /> で、他は 0 である。よって</p>
+                        <BlockMath math="u = \sin x\cos t + \frac{1}{2}\sin 3x\cos 3t + \frac{1}{2}\sin 2x\sin 2t" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>
-                        両端固定の弦（<InlineMath math="0 < x < L" />）の初期境界値問題：
-                        <BlockMath math="u_{tt} = c^2 u_{xx}, \quad u(0, t)=u(L, t)=0, \quad u(x, 0) = \sin(2\pi x/L), \quad u_t(x, 0) = 0" />
-                        の解を求めよ。
-                    </p>
+                    <p>問題 6.4 の解のエネルギー <InlineMath math="E = \frac{1}{2}\int_0^\pi(u_t^2 + u_x^2)\,dx" /> を、<InlineMath math="t = 0" /> での値から直接計算せよ。また、それが各モードのエネルギー <InlineMath math="A^2\omega^2L/4" />（振幅 <InlineMath math="A" />、角振動数 <InlineMath math="\omega" />）の和に等しいことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            分離変数法の一般解（Example 6.3-1, 6.3-2）を用いる。
-                            初期条件が単一のモード <InlineMath math="n=2" /> の形をしているため、重ね合わせの係数は <InlineMath math="A_2 = 1" />、それ以外の <InlineMath math="A_n = 0" /> である。また初期速度 0 より <InlineMath math="B_n = 0" /> である。
-                        </p>
-                        <p>
-                            基本振動数 <InlineMath math="\omega_n = \frac{cn\pi}{L}" /> において <InlineMath math="n=2" /> のモード解は：
-                            <BlockMath math="u(x, t) = \sin\left(\frac{2\pi x}{L}\right) \cos\left(\frac{2c\pi t}{L}\right)" />
-                            である。これが境界条件および初期条件をすべて満たす解である。
-                        </p>
+                        <p><InlineMath math="t = 0" /> で <InlineMath math="u_t = \sin 2x" />、<InlineMath math="u_x = \cos x + \frac{3}{2}\cos 3x" /> である。異なる三角関数の積の積分は 0 で、<InlineMath math="\int_0^\pi\sin^2kx = \int_0^\pi\cos^2kx = \pi/2" /> なので</p>
+                        <BlockMath math="E = \frac{1}{2}\Big(\frac{\pi}{2} + \frac{\pi}{2} + \frac{9}{4}\cdot\frac{\pi}{2}\Big) = \frac{17\pi}{16}" />
+                        <p>である。モードごとには、第 1 モード（<InlineMath math="A = 1" />、<InlineMath math="\omega = 1" />）が <InlineMath math="\pi/4" />、第 2 モード（振幅 <InlineMath math="1/2" />、<InlineMath math="\omega = 2" />）が <InlineMath math="\frac{1}{4}\cdot 4\cdot\frac{\pi}{4} = \frac{\pi}{4}" />、第 3 モード（<InlineMath math="A = 1/2" />、<InlineMath math="\omega = 3" />）が <InlineMath math="\frac{1}{4}\cdot 9\cdot\frac{\pi}{4} = \frac{9\pi}{16}" /> で（Example 6.3-3）、和は <InlineMath math="17\pi/16" /> に一致する。直交性のため、異なるモードの間でエネルギーのやりとりはない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>
-                        長さ <InlineMath math="L" /> の弦の全エネルギー
-                        <BlockMath math="E(t) = \frac{1}{2} \int_0^L \left[ (u_t)^2 + c^2 (u_x)^2 \right] dx" />
-                        を考える。解が <InlineMath math="u(x, t) = A \sin\left(\frac{n\pi x}{L}\right) \cos\left(\frac{cn\pi t}{L}\right)" /> で与えられるとき、
-                        このエネルギー <InlineMath math="E(t)" /> が時刻 <InlineMath math="t" /> によらないことを確認せよ。
-                    </p>
+                    <p>半無限の弦 <InlineMath math="x > 0" /> で端が自由（<InlineMath math="u_x(0, t) = 0" />）とし、<InlineMath math="u(x, 0) = f(x)" />、<InlineMath math="u_t(x, 0) = 0" /> とする（<InlineMath math="f" /> は <InlineMath math="C^2" /> で <InlineMath math="f'(0) = 0" />）。<InlineMath math="f" /> を偶関数 <InlineMath math="\tilde{f}" /> に延長してダランベールの公式を使うと、境界条件が満たされることを示せ。また、端での反射で波の符号はどうなるか。</p>
                     <ExerciseSolution>
-                        <p>
-                            偏導関数を計算する：
-                            <BlockMath math="\begin{aligned} u_t &= -A \frac{cn\pi}{L} \sin\left(\frac{n\pi x}{L}\right) \sin\left(\frac{cn\pi t}{L}\right) \\ u_x &= A \frac{n\pi}{L} \cos\left(\frac{n\pi x}{L}\right) \cos\left(\frac{cn\pi t}{L}\right) \end{aligned}" />
-                        </p>
-                        <p>
-                            エネルギーの被積分関数を計算する：
-                            <BlockMath math="\begin{aligned} (u_t)^2 + c^2 (u_x)^2 &= A^2 \frac{c^2 n^2 \pi^2}{L^2} \sin^2 \left(\frac{n\pi x}{L}\right) \sin^2 \left(\frac{cn\pi t}{L}\right) \\ &\quad + c^2 A^2 \frac{n^2 \pi^2}{L^2} \cos^2 \left(\frac{n\pi x}{L}\right) \cos^2 \left(\frac{cn\pi t}{L}\right) \end{aligned}" />
-                            全積分を計算すると：
-                            <BlockMath math="\begin{aligned} E(t) &= \frac{1}{2} A^2 \frac{c^2 n^2 \pi^2}{L^2} \left[ \sin^2 (\omega t) \int_0^L \sin^2 \frac{n\pi x}{L} dx + \cos^2 (\omega t) \int_0^L \cos^2 \frac{n\pi x}{L} dx \right] \\ &= \frac{1}{2} A^2 \frac{c^2 n^2 \pi^2}{L^2} \left[ \sin^2 (\omega t) \cdot \frac{L}{2} + \cos^2 (\omega t) \cdot \frac{L}{2} \right] \\ &= \frac{A^2 c^2 n^2 \pi^2}{4L} (\sin^2 \omega t + \cos^2 \omega t) = \frac{A^2 c^2 n^2 \pi^2}{4L} \end{aligned}" />
-                            となり、時間 <InlineMath math="t" /> に依存しない定数となる。
-                        </p>
+                        <p><InlineMath math="u = (\tilde{f}(x + ct) + \tilde{f}(x - ct))/2" /> とおく。<InlineMath math="f'(0) = 0" /> なので偶関数延長 <InlineMath math="\tilde{f}" /> は <InlineMath math="C^2" /> 級で、<InlineMath math="\tilde{f}'" /> は奇関数である。よって</p>
+                        <BlockMath math="u_x(0, t) = \frac{\tilde{f}'(ct) + \tilde{f}'(-ct)}{2} = 0" />
+                        <p>である。左に進む山が端に達すると、延長部分から来た同じ向きの山 <InlineMath math="\tilde{f}(-x) = f(x)" /> が右に進むので、自由端では符号を変えずに反射する。固定端で符号が反転する（Example 6.2-4）のと対照的である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>
-                        波速 <InlineMath math="c = 3" /> の 1 次元波動方程式において、時空点 <InlineMath math="(x, t) = (10, 2)" /> における依存域（Domain of Dependence）を求めよ。
-                        また、初期時刻に原点 <InlineMath math="x=0" /> で発生した情報の、時刻 <InlineMath math="t=4" /> における影響域（Domain of Influence）の範囲を求めよ。
-                    </p>
+                    <p>3 次元の波動方程式 <InlineMath math="u_{tt} = c^2\Delta u" /> で、<InlineMath math="u(x, 0) = 0" />、<InlineMath math="u_t(x, 0) = e^{-|x|^2}" /> の球対称な解を、<InlineMath math="v = ru" /> が 1 次元波動方程式を満たすことを使って求めよ。また原点での値 <InlineMath math="u(0, t)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 依存域の定義（Definition 6.2-1）より、点 <InlineMath math="(x_0, t_0)" /> が依存する初期データの範囲は <InlineMath math="[x_0 - ct_0, x_0 + ct_0]" /> である。
-                            <BlockMath math="[10 - 3 \cdot 2, 10 + 3 \cdot 2] = [4, 16]" />
-                            よって依存域は <b><InlineMath math="4 \le x \le 16" /></b> である。
-                        </p>
-                        <p>
-                            2. 影響域の定義より、初期位置 <InlineMath math="x_0" /> からの信号が時刻 <InlineMath math="t" /> に到達しうる範囲は <InlineMath math="|x - x_0| \le ct" /> である。
-                            <BlockMath math="|x - 0| \le 3 \cdot 4 \implies |x| \le 12" />
-                            よって影響域は <b><InlineMath math="-12 \le x \le 12" /></b> である。
-                        </p>
+                        <p>Proposition 6.5-1 で <InlineMath math="F = 0" />、<InlineMath math="G(s) = se^{-s^2}" /> とすると</p>
+                        <BlockMath math="\begin{aligned} u(r, t) &= \frac{1}{2cr}\int_{r-ct}^{r+ct}se^{-s^2}\,ds \\ &= \frac{e^{-(r-ct)^2} - e^{-(r+ct)^2}}{4cr} \end{aligned}" />
+                        <p>である。<InlineMath math="r \to 0" /> では分子が 0 に近づくので、分子の <InlineMath math="r = 0" /> での微分係数 <InlineMath math="4cte^{-c^2t^2}" /> を使うと</p>
+                        <BlockMath math="u(0, t) = te^{-c^2t^2}" />
+                        <p>である。原点の値は時刻 <InlineMath math="1/(\sqrt{2}c)" /> で最大になり、その後急速に 0 に近づく。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p>
-                        境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> のもとで、エネルギー保存則 <InlineMath math="E(t) = E(0)" /> を利用して、初期境界値問題の解が一意であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="k > 0" /> とし、減衰のある波動方程式 <InlineMath math="u_{tt} + 2ku_t = c^2u_{xx}" />（<InlineMath math="0 < x < L" />）を、境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> のもとで考える。<InlineMath math="C^2" /> 解に対して <InlineMath math="E(t) = \frac{1}{2}\int_0^L(u_t^2 + c^2u_x^2)\,dx" /> は単調非増加であることを示し、初期境界値問題の解が一意であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 2 つの解 <InlineMath math="u_1, u_2" /> が存在すると仮定し、その差 <InlineMath math="w = u_1 - u_2" /> を考える。
-                        </p>
-                        <p>
-                            2. 方程式の線形性より、<InlineMath math="w" /> は同次の波動方程式 <InlineMath math="w_{tt} = c^2 w_{xx}" /> を満たす。
-                            また、初期条件は一致するため <InlineMath math="w(x, 0) = 0, \ w_t(x, 0) = 0" /> であり、境界条件も <InlineMath math="w(0, t) = w(L, t) = 0" /> である。
-                        </p>
-                        <p>
-                            3. 境界条件より、初期時刻におけるエネルギー <InlineMath math="E(0)" /> を計算すると：
-                            <BlockMath math="E(0) = \frac{1}{2} \int_0^L [w_t(x, 0)^2 + c^2 w_x(x, 0)^2] dx" />
-                            初期条件 <InlineMath math="w_t(x, 0)=0" /> および <InlineMath math="w(x, 0)=0 \implies w_x(x, 0)=0" /> より、<InlineMath math="E(0) = 0" /> である。
-                        </p>
-                        <p>
-                            4. Proposition 6.3-1（エネルギー保存則）より、任意の <InlineMath math="t > 0" /> で <InlineMath math="E(t) = E(0) = 0" /> である。
-                            被積分関数 <InlineMath math="w_t^2 + c^2 w_x^2" /> は常に非負なので、各積分値が 0 であれば <InlineMath math="w_t = 0" /> かつ <InlineMath math="w_x = 0" /> でなければならない。
-                        </p>
-                        <p>
-                            5. これと <InlineMath math="w(x, 0) = 0" /> より、すべての領域で <InlineMath math="w \equiv 0" /> となり、<InlineMath math="u_1 = u_2" /> が示される。
-                        </p>
+                        <p><b>Step 1（エネルギーの微分）</b> Proposition 6.3-1 の証明と同様に、積分記号下で微分して部分積分すると</p>
+                        <BlockMath math="E'(t) = \int_0^Lu_t(u_{tt} - c^2u_{xx})\,dx + \Big[c^2u_xu_t\Big]_0^L" />
+                        <p>である。境界条件から <InlineMath math="u_t(0, t) = u_t(L, t) = 0" /> なので境界項は 0 であり、方程式から <InlineMath math="u_{tt} - c^2u_{xx} = -2ku_t" /> なので</p>
+                        <BlockMath math="E'(t) = -2k\int_0^Lu_t^2\,dx \le 0" />
+                        <p>である。</p>
+                        <p><b>Step 2（一意性）</b> 2 つの解の差 <InlineMath math="w" /> は同じ方程式と斉次の境界条件を満たし、<InlineMath math="w(x, 0) = w_t(x, 0) = 0" /> である。<InlineMath math="E_w(0) = 0" /> で、Step 1 から <InlineMath math="0 \le E_w(t) \le E_w(0) = 0" /> なので <InlineMath math="E_w \equiv 0" /> である。よって <InlineMath math="w_t = w_x = 0" /> で <InlineMath math="w" /> は定数、<InlineMath math="w(x, 0) = 0" /> から <InlineMath math="w = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>
-                        特性曲線座標 <InlineMath math="\xi = x+ct, \ \eta = x-ct" /> を用いて、1 次元波動方程式 <InlineMath math="u_{tt} = c^2 u_{xx}" /> が標準形 <InlineMath math="u_{\xi\eta} = 0" /> に変換されることを示せ。
-                    </p>
+                    <p><InlineMath math="u" /> を <InlineMath math="u_{tt} = c^2u_{xx}" /> の <InlineMath math="\mathbb{R}^2" /> 上の <InlineMath math="C^2" /> 解とする。<InlineMath math="(x, t)" /> 平面で、辺が特性直線 <InlineMath math="x + ct = " /> 一定、<InlineMath math="x - ct = " /> 一定に平行な平行四辺形の頂点を順に <InlineMath math="A, B, C, D" /> とする（<InlineMath math="A, C" /> が向かい合う頂点）。このとき <InlineMath math="u(A) + u(C) = u(B) + u(D)" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            連鎖律（Chain Rule）を適用する。
-                            <BlockMath math="\begin{aligned} \frac{\partial}{\partial x} &= \frac{\partial \xi}{\partial x} \frac{\partial}{\partial \xi} + \frac{\partial \eta}{\partial x} \frac{\partial}{\partial \eta} = \frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta} \\ \frac{\partial}{\partial t} &= \frac{\partial \xi}{\partial t} \frac{\partial}{\partial \xi} + \frac{\partial \eta}{\partial t} \frac{\partial}{\partial \eta} = c\left(\frac{\partial}{\partial \xi} - \frac{\partial}{\partial \eta}\right) \end{aligned}" />
-                            2 階微分を計算する：
-                            <BlockMath math="\begin{aligned} \frac{\partial^2}{\partial x^2} &= \left(\frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta}\right)^2 = \frac{\partial^2}{\partial \xi^2} + 2\frac{\partial^2}{\partial \xi \partial \eta} + \frac{\partial^2}{\partial \eta^2} \\ \frac{\partial^2}{\partial t^2} &= c^2 \left(\frac{\partial}{\partial \xi} - \frac{\partial}{\partial \eta}\right)^2 = c^2 \left(\frac{\partial^2}{\partial \xi^2} - 2\frac{\partial^2}{\partial \xi \partial \eta} + \frac{\partial^2}{\partial \eta^2}\right) \end{aligned}" />
-                        </p>
-                        <p>
-                            これらを <InlineMath math="u_{tt} - c^2 u_{xx} = 0" /> に代入すると：
-                            <BlockMath math="c^2 \left[ (\dots) - (\dots) \right] = c^2 \left[ -4 \frac{\partial^2 u}{\partial \xi \partial \eta} \right] = 0" />
-                            ゆえに、<InlineMath math="u_{\xi\eta} = 0" /> が得られる。
-                        </p>
+                        <p><b>Step 1（一般解）</b> Theorem 6.2-1 の証明（Example 4.4-3）から、<InlineMath math="C^2" /> 解は <InlineMath math="u = F(\xi) + G(\eta)" />、<InlineMath math="\xi = x + ct" />、<InlineMath math="\eta = x - ct" /> と書ける。</p>
+                        <p><b>Step 2（頂点の座標）</b> 平行四辺形の辺は <InlineMath math="\xi" /> 一定または <InlineMath math="\eta" /> 一定の直線なので、<InlineMath math="(\xi, \eta)" /> 座標では辺が座標軸に平行な長方形である。よって頂点は順に <InlineMath math="A = (\xi_1, \eta_1)" />、<InlineMath math="B = (\xi_2, \eta_1)" />、<InlineMath math="C = (\xi_2, \eta_2)" />、<InlineMath math="D = (\xi_1, \eta_2)" /> と表せる。</p>
+                        <p><b>Step 3（等式）</b> したがって</p>
+                        <BlockMath math="\begin{aligned} u(A) + u(C) &= F(\xi_1) + G(\eta_1) + F(\xi_2) + G(\eta_2), \\ u(B) + u(D) &= F(\xi_2) + G(\eta_1) + F(\xi_1) + G(\eta_2) \end{aligned}" />
+                        <p>であり、両者は等しい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>
-                        ホイヘンスの原理（Huygens' Principle）について、3 次元空間と 2 次元空間での波の伝播の違いを数学的な観点から説明せよ。
-                    </p>
+                    <p><InlineMath math="u" /> を <InlineMath math="\mathbb{R} \times [0, T]" /> で <InlineMath math="u_{tt} = c^2u_{xx}" /> を満たす <InlineMath math="C^2" /> 関数とし、<InlineMath math="(x_0, t_0)" />（<InlineMath math="0 < t_0 \le T" />）を固定する。<InlineMath math="0 \le t \le t_0" /> に対して</p>
+                    <BlockMath math="e(t) = \frac{1}{2}\int_{a(t)}^{b(t)}\big(u_t^2 + c^2u_x^2\big)\,dx" />
+                    <p>とおく。ここで <InlineMath math="a(t) = x_0 - c(t_0 - t)" />、<InlineMath math="b(t) = x_0 + c(t_0 - t)" /> である。</p>
+                    <p><InlineMath math="e" /> が単調非増加であることを示し、<InlineMath math="u(x, 0)" /> と <InlineMath math="u_t(x, 0)" /> が区間 <InlineMath math="[x_0 - ct_0, x_0 + ct_0]" /> で 0 ならば <InlineMath math="u(x_0, t_0) = 0" /> であることを、ダランベールの公式を使わずに証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 3 次元空間では、点源からの衝撃波は、波のフロントが通り抜けた直後にその点での変位が 0 に戻る。これをホイヘンスの原理と呼ぶ。
-                            これは数学的には、解が中心から半径 <InlineMath math="ct" /> の<b>球面上の情報のみ</b>に依存すること（キルヒホッフの公式）に由来する。
-                        </p>
-                        <p>
-                            2. 一方、2 次元空間（水面波など）では、波のフロントが通過した後も情報の「尾（Wake）」が残り、変位はすぐには 0 に戻らない。
-                            これは数学的には、2 次元波動方程式の解の依存域が、境界（円周）だけでなく<b>円板の内部全体</b>にわたることに由来する（降下法による導出）。
-                        </p>
-                        <p>
-                            3. 一般に、ホイヘンスの原理は 3 以上の<b>奇数次元</b>（3, 5, 7, ...）においてのみ成立するという性質がある（§6.5 備考）。
-                        </p>
+                        <p><b>Step 1（微分）</b> <InlineMath math="a' = c" />、<InlineMath math="b' = -c" /> である。被積分関数を <InlineMath math="\epsilon = \frac{1}{2}(u_t^2 + c^2u_x^2)" /> とすると、積分範囲が動く場合の微分公式から</p>
+                        <BlockMath math="e'(t) = -c\,\epsilon(b) - c\,\epsilon(a) + \int_a^b(u_tu_{tt} + c^2u_xu_{xt})\,dx" />
+                        <p>である。方程式 <InlineMath math="u_{tt} = c^2u_{xx}" /> から被積分関数は <InlineMath math="c^2(u_xu_t)_x" /> なので、積分は <InlineMath math="c^2[u_xu_t]_a^b" /> に等しい。</p>
+                        <p><b>Step 2（符号）</b> 右端の寄与は</p>
+                        <BlockMath math="-\frac{c}{2}(u_t^2 + c^2u_x^2) + c^2u_xu_t = -\frac{c}{2}(u_t - cu_x)^2 \le 0" />
+                        <p>であり、左端の寄与は</p>
+                        <BlockMath math="-\frac{c}{2}(u_t^2 + c^2u_x^2) - c^2u_xu_t = -\frac{c}{2}(u_t + cu_x)^2 \le 0" />
+                        <p>である（それぞれ <InlineMath math="x = b" />、<InlineMath math="x = a" /> で評価）。よって <InlineMath math="e'(t) \le 0" /> である。</p>
+                        <p><b>Step 3（結論）</b> 仮定から <InlineMath math="t = 0" /> の区間 <InlineMath math="[x_0 - ct_0, x_0 + ct_0]" /> で <InlineMath math="u_t = 0" />、また <InlineMath math="u = 0" /> から <InlineMath math="u_x = 0" /> なので <InlineMath math="e(0) = 0" /> である。<InlineMath math="0 \le e(t) \le e(0) = 0" /> から、錐 <InlineMath math="\{|x - x_0| \le c(t_0 - t)\}" /> の中で <InlineMath math="u_t = u_x = 0" /> である（<InlineMath math="t < t_0" /> では区間の長さが正で被積分関数は連続、<InlineMath math="t = t_0" /> は連続性による）。よって <InlineMath math="u" /> は錐の中で定数で、底辺での値 0 に等しく、<InlineMath math="u(x_0, t_0) = 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>

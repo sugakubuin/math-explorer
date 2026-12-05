@@ -5,127 +5,130 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PlancherelTheoremSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                これまでに学んだ <InlineMath math="L^1" /> （絶対値積分可能）な関数のフーリエ解析には、「変換したスペクトルが再び <InlineMath math="L^1" /> に入るとは限らない」という理論的な副作用がありました。この問題を乗り越えるのが <b><InlineMath math="L^2" /> 理論</b> です。本節では、情報の総量（エネルギー）が変換の前後で完全に保存されることを保証するプランシュレルの定理について学びます。
+            <p className="leading-relaxed">
+                フーリエ級数ではパーセバルの等式（Theorem 1.3-2）が成り立ちました。フーリエ変換でも、関数の2乗積分と変換の2乗積分は定数倍を除いて等しくなります。この節ではまずこの等式を可積分かつ2乗可積分な関数で示し、それを使ってフーリエ変換を <InlineMath math="L^2(\mathbb{R})" /> 全体に拡張します（プランシュレルの定理）。<InlineMath math="L^2" /> 上ではフーリエ変換は全単射になり、§3.2 で扱えなかった関数の反転も可能になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">プランシュレルの定理（等長性）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">等長性と <InlineMath math="L^2" /> への拡張</h2>
 
-            <p>
-                フーリエ変換は、関数空間における「回転」のような操作であり、ベクトルの長さを変えません。
+            <p className="leading-relaxed">
+                この節では <InlineMath math="\|f\|_2 = \left(\int_{\mathbb{R}}|f|^2dx\right)^{1/2}" />、<InlineMath math="\langle f, g \rangle = \int_{\mathbb{R}}f\bar{g}\,dx" /> とします（正規化の定数は付けません）。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 3.4-1 (プランシュレルの定理)">
-                <p>
-                    関数 <InlineMath math="f \in L^2(\mathbb{R})" /> に対し、その <b>二乗ノルム</b> （全エネルギー）はフーリエ変換の前後で保存される。
-                </p>
-                <BlockMath math="\|\hat{f}\|_2^2 = 2\pi \|f\|_2^2 \iff \int_{-\infty}^{\infty} |\hat{f}(\xi)|^2 d\xi = 2\pi \int_{-\infty}^{\infty} |f(x)|^2 dx" />
-                <p>
-                    すなわち、フーリエ変換は <InlineMath math="L^2(\mathbb{R})" /> 上のユニタリ変換（エネルギー保存変換）を定義します。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 3.4-1 (<InlineMath math="L^1 \cap L^2" /> 上の等長性)</span>}>
+                <p><InlineMath math="f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})" /> ならば <InlineMath math="\hat{f} \in L^2(\mathbb{R})" /> であり、次が成り立つ。</p>
+                <BlockMath math="\int_{-\infty}^{\infty}|\hat{f}(\xi)|^2\,d\xi = 2\pi\int_{-\infty}^{\infty}|f(x)|^2\,dx" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、急減少関数（シュワルツ関数） <InlineMath math="f, g" /> に対して反転公式（Theorem 3.2-2）を用いると、
-                </p>
-                <BlockMath math="\int \hat{f}(\xi) \overline{\hat{g}(\xi)} d\xi = \int \left( \int f(x) e^{-i\xi x} dx \right) \overline{\hat{g}(\xi)} d\xi" />
-                <p>
-                    積分順序を交換すると、
-                </p>
-                <BlockMath math="\begin{aligned} \int f(x) \left( \int \overline{\hat{g}(\xi) e^{i\xi x}} d\xi \right) dx &= \int f(x) \overline{\left( \int \hat{g}(\xi) e^{i\xi x} d\xi \right)} dx \\ &= 2\pi \int f(x) \overline{g(x)} dx \end{aligned}" />
-                <p>
-                    が得られます。ここで <InlineMath math="g=f" /> とおけば、等長性 <InlineMath math="\|\hat{f}\|_2^2 = 2\pi \|f\|_2^2" /> が示されます。一般の <InlineMath math="f \in L^2" /> に対しては、シュワルツ空間が <InlineMath math="L^2" /> で稠密であることを利用し、完備性に基づく極限操作によって定義を拡張します。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><b>Step 1（自己相関関数）</b>：<InlineMath math="\tilde{f}(x) = \overline{f(-x)}" /> とおき、<InlineMath math="g = f * \tilde{f}" /> とする。<InlineMath math="t = -y" /> と置換すると</p>
+                <BlockMath math="g(x) = \int f(x - y)\overline{f(-y)}\,dy = \int f(x + t)\overline{f(t)}\,dt" />
+                <p>である。コーシー＝シュワルツの不等式より、この積分はすべての <InlineMath math="x" /> で絶対収束して <InlineMath math="|g(x)| \le \|f\|_2^2" /> であり、<InlineMath math="g(0) = \|f\|_2^2" /> である。また <InlineMath math="|g(x) - g(x')| \le \|f(\cdot + x) - f(\cdot + x')\|_2\|f\|_2" /> なので、平行移動の <InlineMath math="L^2" /> 連続性（3-3 測度論）から <InlineMath math="g" /> は連続である。Proposition 3.3-1 より <InlineMath math="g \in L^1" /> でもある。</p>
+                <p><b>Step 2（変換の計算）</b>：<InlineMath math="\hat{\tilde{f}}(\xi) = \int\overline{f(-x)}e^{-ix\xi}dx = \overline{\int f(t)e^{-it\xi}dt} = \overline{\hat{f}(\xi)}" /> なので、畳み込み定理（Theorem 3.3-1）より <InlineMath math="\hat{g} = \hat{f}\,\overline{\hat{f}} = |\hat{f}|^2 \ge 0" /> である。</p>
+                <p><b>Step 3（正則化と極限）</b>：Theorem 3.2-1 の証明と同じく、乗法公式（Lemma 3.2-1）を <InlineMath math="g" /> と <InlineMath math="\frac{1}{2\pi}e^{-\varepsilon|\xi|}" /> に適用すると、<InlineMath math="P_\varepsilon" /> が偶関数であることから</p>
+                <BlockMath math="\begin{aligned} \frac{1}{2\pi}\int|\hat{f}(\xi)|^2e^{-\varepsilon|\xi|}\,d\xi &= \int g(y)P_\varepsilon(y)\,dy \\ &= (P_\varepsilon * g)(0) \end{aligned}" />
+                <p>となる。<InlineMath math="\varepsilon \to 0" /> とすると、左辺は単調収束定理により <InlineMath math="\frac{1}{2\pi}\int|\hat{f}|^2" /> に収束する。右辺は、<InlineMath math="g" /> が有界で <InlineMath math="0" /> で連続なので、Proposition 3.3-2 (2)（<InlineMath math="K = P_1" />）により <InlineMath math="g(0) = \|f\|_2^2" /> に収束する。よって <InlineMath math="\int|\hat{f}|^2 = 2\pi\|f\|_2^2 < \infty" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                この性質が具体的にどのように成立するか、矩形パルスを例に計算してみましょう。
+            <p className="leading-relaxed">
+                この等式を使うと、直接は計算しにくい積分が求まります。
             </p>
 
-            <ContentBox type="example" title="Example 3.4-1 (矩形パルスのエネルギー確認)">
-                <p>
-                    <InlineMath math="f = \mathbf{1}_{[-1,1]}" /> とすると、時間領域のエネルギーは <InlineMath math="\|f\|_2^2 = \int_{-1}^{1} 1^2 dx = 2" /> です。
-                    そのフーリエ変換 <InlineMath math="\hat{f}(\xi) = 2\sin\xi/\xi" /> の周波数領域の全エネルギーは、
-                </p>
-                <BlockMath math="\frac{1}{2\pi} \int_{-\infty}^{\infty} \left| \frac{2\sin\xi}{\xi} \right|^2 d\xi = \frac{2}{\pi} \int_{-\infty}^{\infty} \frac{\sin^2\xi}{\xi^2} d\xi = \frac{2}{\pi} \cdot \pi = 2" />
-                <p>
-                    となり、複雑な sinc 関数の積分結果が、元の関数の単純なエネルギー量と一致することがわかります。
-                </p>
+            <ContentBox type="example" title="Example 3.4-1 (sinc 関数の2乗積分)">
+                <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\|f\|_2^2 = 2" />、<InlineMath math="\hat{f}(\xi) = 2\sin\xi/\xi" /> である。Theorem 3.4-1 より</p>
+                <BlockMath math="\int_{-\infty}^{\infty}\frac{4\sin^2\xi}{\xi^2}\,d\xi = 2\pi\cdot 2" />
+                <p>なので、<InlineMath math="\int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^2d\xi = \pi" /> である。<InlineMath math="\hat{f}" /> は可積分でない（Example 3.2-5）が、2乗可積分である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="L^2" /> の関数は可積分とは限らないので、そのフーリエ変換は積分で直接は定義できません。Theorem 3.4-1 の等長性を使って、連続性により拡張します。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 3.4-2 (プランシュレルの定理)">
+                <p><InlineMath math="L^1 \cap L^2" /> 上で <InlineMath math="f \mapsto \hat{f}" /> に一致する有界線形写像 <InlineMath math="\mathcal{F} : L^2(\mathbb{R}) \to L^2(\mathbb{R})" /> がただ1つ存在し、次が成り立つ。</p>
+                <p>(1) すべての <InlineMath math="f \in L^2" /> で <InlineMath math="\|\mathcal{F}f\|_2^2 = 2\pi\|f\|_2^2" /> である。</p>
+                <p>(2) <InlineMath math="\mathcal{F}f" /> は打ち切り積分 <InlineMath math="\int_{-R}^{R}f(x)e^{-ix\xi}dx" /> の <InlineMath math="R \to \infty" /> での <InlineMath math="L^2" /> 極限である。</p>
+                <p>(3) <InlineMath math="\mathcal{F}" /> は全単射であり、逆写像は <InlineMath math="(\mathcal{F}^{-1}g)(x) = \frac{1}{2\pi}(\mathcal{F}g)(-x)" /> で与えられる。<InlineMath math="g \in L^1 \cap L^2" /> では <InlineMath math="\mathcal{F}^{-1}g = \check{g}" /> である。</p>
+                <p>(4) <InlineMath math="(\mathcal{F}\mathcal{F}f)(x) = 2\pi f(-x)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>Step 1（拡張）</b>：<InlineMath math="f \in L^2" /> に対して <InlineMath math="f_R = f\mathbf{1}_{[-R,R]}" /> は <InlineMath math="L^1 \cap L^2" /> に属し（コーシー＝シュワルツの不等式）、優収束定理より <InlineMath math="\|f - f_R\|_2 \to 0" /> である。よって <InlineMath math="L^1 \cap L^2" /> は <InlineMath math="L^2" /> で稠密である。Theorem 3.4-1 より <InlineMath math="\|\hat{f}_R - \hat{f}_{R'}\|_2 = \sqrt{2\pi}\|f_R - f_{R'}\|_2" /> なので、<InlineMath math="(\hat{f}_R)" /> は <InlineMath math="L^2" /> のコーシー列であり、<InlineMath math="L^2" /> の完備性（3-3 測度論）から極限を持つ。これを <InlineMath math="\mathcal{F}f" /> と定める。<InlineMath math="f" /> に収束する <InlineMath math="L^1 \cap L^2" /> の別の列を使っても、同じ評価から極限は変わらない。こうして定めた <InlineMath math="\mathcal{F}" /> は線形で (1)、(2) を満たし、有界線形写像は稠密な部分空間上の値で決まるので一意である。</p>
+                <p><b>Step 2（逆変換の拡張）</b>：<InlineMath math="Rf(x) = f(-x)" /> とおく。<InlineMath math="g \in L^1 \cap L^2" /> では <InlineMath math="\check{g} = \frac{1}{2\pi}R\hat{g}" /> なので、<InlineMath math="\mathcal{G} = \frac{1}{2\pi}R\mathcal{F}" /> は <InlineMath math="L^1 \cap L^2" /> 上で逆変換に一致する有界線形写像である。</p>
+                <p><b>Step 3（<InlineMath math="\mathcal{G}\mathcal{F} = I" />）</b>：<InlineMath math="D = \{h \in L^1 \cap L^2 : \hat{h} \in L^1\}" /> とする。<InlineMath math="h \in D" /> なら <InlineMath math="\hat{h}" /> は有界かつ可積分なので <InlineMath math="L^1 \cap L^2" /> に属し、反転公式（Theorem 3.2-1）より <InlineMath math="\mathcal{G}\mathcal{F}h = (\hat{h})^\vee = h" /> である。<InlineMath math="D" /> が稠密であることを示す。<InlineMath math="f \in L^1 \cap L^2" /> に対して <InlineMath math="h_\varepsilon = P_\varepsilon * f" /> とすると、Proposition 3.3-2 (1) より <InlineMath math="h_\varepsilon \in L^1 \cap L^2" /> で <InlineMath math="\|h_\varepsilon - f\|_2 \to 0" /> である。畳み込み定理と <InlineMath math="\widehat{P_\varepsilon} = e^{-\varepsilon|\xi|}" />（Example 3.2-4）から <InlineMath math="\hat{h}_\varepsilon = e^{-\varepsilon|\xi|}\hat{f}" /> であり、これはコーシー＝シュワルツの不等式で可積分なので <InlineMath math="h_\varepsilon \in D" /> である。<InlineMath math="\mathcal{G}\mathcal{F}" /> と <InlineMath math="I" /> は稠密な <InlineMath math="D" /> 上で一致する有界線形写像なので、<InlineMath math="L^2" /> 全体で <InlineMath math="\mathcal{G}\mathcal{F} = I" /> である。</p>
+                <p><b>Step 4（結論）</b>：<InlineMath math="\mathcal{G}\mathcal{F} = I" /> は <InlineMath math="\frac{1}{2\pi}R\mathcal{F}\mathcal{F} = I" />、すなわち <InlineMath math="\mathcal{F}\mathcal{F} = 2\pi R" /> を意味し、(4) が従う。また <InlineMath math="\mathcal{F}R = R\mathcal{F}" />（<InlineMath math="L^1 \cap L^2" /> 上で明らかで、連続性で拡張される）を使うと <InlineMath math="\mathcal{F}\mathcal{G} = \frac{1}{2\pi}R\mathcal{F}\mathcal{F} = \frac{1}{2\pi}R\cdot 2\pi R = I" /> である。よって <InlineMath math="\mathcal{F}" /> は全単射で <InlineMath math="\mathcal{F}^{-1} = \mathcal{G}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                可積分でない関数のフーリエ変換が、(4) を使って求まる例を見ます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-2 (sinc 関数のフーリエ変換)">
+                <p><InlineMath math="s(x) = \sin x/x" /> は <InlineMath math="L^2" /> に属するが <InlineMath math="L^1" /> には属さない（Example 3.4-1、Example 3.2-5）。<InlineMath math="f = \mathbf{1}_{[-1,1]}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\mathcal{F}f = 2s" /> である。Theorem 3.4-2 (4) より</p>
+                <BlockMath math="\begin{aligned} \mathcal{F}(2s)(\xi) &= \mathcal{F}\mathcal{F}f(\xi) \\ &= 2\pi\mathbf{1}_{[-1,1]}(-\xi) = 2\pi\mathbf{1}_{[-1,1]}(\xi) \end{aligned}" />
+                <p>なので、<InlineMath math="\mathcal{F}s = \pi\mathbf{1}_{[-1,1]}" />（ほとんど至るところ）である。Theorem 3.4-2 (2) により、これは打ち切り積分 <InlineMath math="\int_{-R}^{R}\frac{\sin x}{x}e^{-ix\xi}dx" /> の <InlineMath math="L^2" /> 極限である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="L^2" /> 理論の意義をまとめておきます。
+            </p>
+
+            <ContentBox type="remark" title={<span><InlineMath math="L^2" /> 理論の意義</span>}>
+                <p><InlineMath math="L^1" /> 理論では、反転公式に <InlineMath math="\hat{f} \in L^1" /> という余分な仮定が必要でした。<InlineMath math="L^2" /> 理論では、フーリエ変換は <InlineMath math="L^2" /> からそれ自身への全単射であり、逆変換も同じ形で与えられるので、このような仮定は要りません。<InlineMath math="U = (2\pi)^{-1/2}\mathcal{F}" /> とおくと <InlineMath math="\|Uf\|_2 = \|f\|_2" /> となり、<InlineMath math="U" /> は全単射な等長写像、すなわちユニタリ作用素です。ヒルベルト空間 <InlineMath math="L^2(\mathbb{R})" /> の構造（4-1 関数解析）の中で、フーリエ変換は「長さと角度を保つ座標変換」と見なせます。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">プランシュレルの等式（内積の保存）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">内積の保存</h2>
 
-            <p>
-                エネルギーの保存だけでなく、2 つの信号の「相関（内積）」もフーリエ変換の前後で変化しません。
+            <p className="leading-relaxed">
+                ノルムが保たれれば、分極恒等式によって内積も保たれます。
             </p>
 
-            <p>
-                長さだけでなく、2つの関数の「角度（相関）」も保存されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.4-2 (プランシュレルの等式)">
-                <p>
-                    <InlineMath math="f, g \in L^2(\mathbb{R})" /> に対し、その <b>内積</b> が保存される。
-                </p>
-                <BlockMath math="\begin{aligned} \langle f, g \rangle &= \int_{-\infty}^{\infty} f(x) \overline{g(x)} dx \\ &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \hat{f}(\xi) \overline{\hat{g}(\xi)} d\xi \\ &= \frac{1}{2\pi} \langle \hat{f}, \hat{g} \rangle \end{aligned}" />
+            <ContentBox type="corollary" title="Corollary 3.4-1 (プランシュレルの等式（内積版）)">
+                <p><InlineMath math="f, g \in L^2(\mathbb{R})" /> ならば、次が成り立つ。</p>
+                <BlockMath math="\int_{-\infty}^{\infty}\mathcal{F}f(\xi)\,\overline{\mathcal{F}g(\xi)}\,d\xi = 2\pi\int_{-\infty}^{\infty}f(x)\overline{g(x)}\,dx" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ノルムの等式（Theorem 3.4-1）に対し、<b>分極恒等式</b> （Polarization Identity）：
-                </p>
-                <BlockMath math="4 \langle f, g \rangle = \|f+g\|^2 - \|f-g\|^2 + i\|f+ig\|^2 - i\|f-ig\|^2" />
-                <p>
-                    を適用することで、ノルムの保存から直ちに内積の保存が導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>内積は分極恒等式 <InlineMath math="\langle f, g \rangle = \frac{1}{4}\sum_{k=0}^{3}i^k\|f + i^kg\|_2^2" /> によりノルムで表される。<InlineMath math="\mathcal{F}" /> は線形なので <InlineMath math="\mathcal{F}(f + i^kg) = \mathcal{F}f + i^k\mathcal{F}g" /> であり、Theorem 3.4-2 (1) を各項に適用すると <InlineMath math="\langle\mathcal{F}f, \mathcal{F}g\rangle = 2\pi\langle f, g \rangle" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.4-2 (直交性の保存)">
-                <p>
-                    <InlineMath math="f(x) = e^{-x^2}" /> （偶関数）と <InlineMath math="g(x) = x e^{-x^2}" /> （奇関数）は、全直線上で積分すると直交します（内積 0）。
-                    フーリエ変換後の <InlineMath math="\hat{f}" /> もやはり偶関数であり、一方 <InlineMath math="\hat{g}" /> は純虚数の奇関数となるため、周波数領域でも内積は 0 となり、直交関係が厳密に保たれます。
-                </p>
-            </ContentBox>
-
-            <p>
-                このエネルギー保存則を物理的な視点から解釈してみましょう。
+            <p className="leading-relaxed">
+                内積版を使うと、2つの異なる関数を組み合わせた積分も計算できます。
             </p>
 
-            <ContentBox type="example" title="Example 3.4-3 (エネルギー保存の物理的解釈)">
-                <p>
-                    ある回路に電圧信号 <InlineMath math="v(t)" /> が加わったとき、抵抗 <InlineMath math="R=1" /> で消費される全エネルギーは <InlineMath math="\int |v(t)|^2 dt" /> です。プランシュレルの定理は、この全エネルギーを「各周波数成分 <InlineMath math="\xi" /> ごとのパワー密度 <InlineMath math="|\hat{v}(\xi)|^2" /> の総和（積分）」として計算しても全く同じ結果が得られることを示しています。
-                </p>
+            <ContentBox type="example" title="Example 3.4-3 (内積版による積分の計算)">
+                <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" />、<InlineMath math="g(x) = e^{-|x|}" /> とする。<InlineMath math="\langle f, g \rangle = \int_{-1}^{1}e^{-|x|}dx = 2(1 - e^{-1})" /> である。変換は <InlineMath math="2\sin\xi/\xi" /> と <InlineMath math="2/(1 + \xi^2)" />（どちらも実数値）なので、Corollary 3.4-1 より</p>
+                <BlockMath math="4\int_{-\infty}^{\infty}\frac{\sin\xi}{\xi(1 + \xi^2)}\,d\xi = 2\pi\cdot 2(1 - e^{-1})" />
+                <p>となり、<InlineMath math="\int_{-\infty}^\infty\frac{\sin\xi}{\xi(1 + \xi^2)}\,d\xi = \pi(1 - e^{-1})" /> を得る。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="L^2 理論の意義と重要性">
-                <p>
-                    <InlineMath math="L^1" /> の枠組みでは、sinc 関数のように「ゆっくりとしか減衰しない」関数は解析が困難でした。しかし、<InlineMath math="L^2" /> （有限エネルギー関数）を基礎に据えることで、ほぼすべての実実用的な信号を統一的に扱うことが可能になります。これが、現代の工学や物理学でフーリエ解析がこれほどまでに多用される理由の一つです。
-                </p>
+            <ContentBox type="example" title="Example 3.4-4 (sinc 関数の4乗積分)">
+                <p><InlineMath math="T = \mathbf{1}_{[-1,1]} * \mathbf{1}_{[-1,1]}" /> は <InlineMath math="T(x) = \max(2 - |x|, 0)" /> であり（Example 3.3-1 と同様）、畳み込み定理から <InlineMath math="\hat{T}(\xi) = 4\sin^2\xi/\xi^2" /> である。<InlineMath math="\|T\|_2^2 = 2\int_0^2(2 - x)^2dx = \frac{16}{3}" /> なので、Theorem 3.4-1 より</p>
+                <BlockMath math="16\int_{-\infty}^{\infty}\frac{\sin^4\xi}{\xi^4}\,d\xi = 2\pi\cdot\frac{16}{3}" />
+                <p>となり、<InlineMath math="\int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^4d\xi = \frac{2\pi}{3}" /> を得る。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="パーセバルの等式の連続版">
-                <p>
-                    プランシュレルの等式は、物理的には「信号のエネルギーは、時間で観測しても周波数で観測しても同一である」という <b>エネルギー保存則</b> に他なりません。これは、かつて周期関数の文脈で学んだパーセバルの等式の、非周期関数への自然な拡張（連続版）といえます。
-                </p>
+            <p className="leading-relaxed">
+                Theorem 3.4-1 と Corollary 3.4-1 の物理的な意味を述べておきます。
+            </p>
+
+            <ContentBox type="remark" title="エネルギーの保存">
+                <p>信号 <InlineMath math="f(t)" /> の2乗積分 <InlineMath math="\int|f(t)|^2dt" /> は、物理的には信号の総エネルギーを表します。プランシュレルの定理は、このエネルギーが周波数ごとのエネルギー密度 <InlineMath math="|\hat{f}(\xi)|^2/(2\pi)" /> の積分に等しいことを述べています。<InlineMath math="|\hat{f}(\xi)|^2" /> をパワースペクトルと呼び、どの周波数にエネルギーが集中しているかを表します。フーリエ級数のパーセバルの等式（Theorem 1.3-2）の連続版にあたります。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.4 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>プランシュレルの定理は、フーリエ変換がヒルベルト空間 <InlineMath math="L^2" /> におけるユニタリ変換であることを宣言する。</li>
-                    <li>この定理により、エネルギーという物理量を通じて、時間と周波数が「情報の失われない対等な領域」であることが保証される。</li>
-                    <li><InlineMath math="L^2" /> 理論を基軸とすることで、<InlineMath math="L^1" /> では扱いが難しかった不連続関数の反転も理論的に正当化される。</li>
-                    <li>内積の保存は、信号間の相関や直交性がドメインを変えても不変であることを意味している。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="f \in L^1 \cap L^2" /> なら <InlineMath math="\|\hat{f}\|_2^2 = 2\pi\|f\|_2^2" /> である。証明には自己相関 <InlineMath math="f * \tilde{f}" /> の変換が <InlineMath math="|\hat{f}|^2" /> になることを使う。</li>
+                    <li>フーリエ変換は <InlineMath math="L^2" /> 全体に一意に拡張され、<InlineMath math="\mathcal{F}f" /> は打ち切り積分の <InlineMath math="L^2" /> 極限である（プランシュレルの定理）。</li>
+                    <li><InlineMath math="L^2" /> 上で <InlineMath math="\mathcal{F}" /> は全単射であり、<InlineMath math="\mathcal{F}\mathcal{F}f(x) = 2\pi f(-x)" /> が成り立つ。<InlineMath math="(2\pi)^{-1/2}\mathcal{F}" /> はユニタリである。</li>
+                    <li>内積も保存され、<InlineMath math="\int(\sin\xi/\xi)^2 = \pi" /> などの積分が計算できる。</li>
                 </ul>
             </ContentBox>
         </section>

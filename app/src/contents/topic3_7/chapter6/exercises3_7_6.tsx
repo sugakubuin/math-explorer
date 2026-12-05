@@ -6,200 +6,108 @@ export default function Exercises3_7_Chapter6() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>
-                        確率変数列 <b><InlineMath math="\{X_n\}" /></b> の次の 3 つの収束概念について、その定義式を記述せよ。
-                    </p>
-                    <ul className="list-decimal list-inside space-y-1 mt-2">
-                        <li><b>概収束</b> (a.s.)</li>
-                        <li><b>確率収束</b> (in probability)</li>
-                        <li><b>分布収束</b> (in distribution)</li>
-                    </ul>
+                    <p>概収束と確率収束の定義を述べよ。また <InlineMath math="\Omega = [0, 1]" /> 上のルベーグ測度で <InlineMath math="X_n = 1_{[0, 1/n]}" /> とするとき、<InlineMath math="X_n" /> が 0 に概収束し、確率収束することを確かめよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li><b>概収束</b>： <b><InlineMath math="P(\lim_{n \to \infty} X_n = X) = 1" /></b></li>
-                            <li><b>確率収束</b>： 任意の <b><InlineMath math="\varepsilon > 0" /></b> に対して <b><InlineMath math="\lim_{n \to \infty} P(|X_n - X| > \varepsilon) = 0" /></b></li>
-                            <li><b>分布収束</b>： 分布関数 <b><InlineMath math="F_X" /></b> のすべての連続点 <b><InlineMath math="x" /></b> において <b><InlineMath math="\lim_{n \to \infty} F_{X_n}(x) = F_X(x)" /></b></li>
-                        </ul>
+                        <p><InlineMath math="P(\{\omega : X_n(\omega) \to X(\omega)\}) = 1" /> のとき概収束（Definition 6.1-1）、各 <InlineMath math="\varepsilon > 0" /> で <InlineMath math="P(|X_n - X| > \varepsilon) \to 0" /> のとき確率収束（Definition 6.2-1）という。</p>
+                        <p><InlineMath math="\omega > 0" /> なら <InlineMath math="n > 1/\omega" /> で <InlineMath math="X_n(\omega) = 0" /> なので、<InlineMath math="X_n(\omega) \to 0" /> である。収束しない可能性があるのは <InlineMath math="\omega = 0" />（<InlineMath math="X_n(0) = 1" />）だけで、これは確率 0 なので概収束する。また <InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = 1/n \to 0" /> なので、確率収束もする（Theorem 6.2-1 からも従う）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p>
-                        確率収束と概収束の関係について答えよ。<InlineMath math="X_n \xrightarrow{P} X" /> ならば常に <InlineMath math="X_n \to X" /> a.s. といえるか。また、一般には概収束しない場合、部分列に関してどのような性質が成り立つか。
-                    </p>
+                    <p><InlineMath math="X_n \sim \mathcal{N}(0, 1/n)" /> とする。<InlineMath math="X_n" /> が 0 に平均 2 乗収束し、確率収束することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            常に概収束するとは限らない（逆は一般には成立しない）。ただし、確率収束する列からは、必ず概収束する部分列 <InlineMath math="\{X_{n_k}\}" /> を取り出すことができる（Theorem 6.2-2）。
-                        </p>
+                        <p><InlineMath math="E[X_n^2] = \mathrm{Var}(X_n) = 1/n \to 0" /> なので、0 に平均 2 乗収束（<InlineMath math="L^2" /> 収束）する。チェビシェフの不等式（Theorem 3.2-4）より</p>
+                        <BlockMath math="P(|X_n| > \varepsilon) \le \frac{E[X_n^2]}{\varepsilon^2} = \frac{1}{n\varepsilon^2} \to 0" />
+                        <p>なので確率収束する。これは Theorem 6.3-1 (1) の証明そのものである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p>
-                        <b>一様可積分性</b>（Definition 6.3-2）の定義式を記述せよ。
-                    </p>
+                    <p><InlineMath math="X_n \sim U(0, 1 + 1/n)" /> とする。<InlineMath math="X_n" /> が <InlineMath math="U(0, 1)" /> に分布収束することを、分布関数を計算して示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            確率変数族 <b><InlineMath math="\{X_n\}" /></b> が一様可積分であるとは、
-                            <BlockMath math="\lim_{M \to \infty} \sup_n E[|X_n| 1_{\{|X_n| > M\}}] = 0" />
-                            が成り立つことである。
-                        </p>
+                        <p><InlineMath math="a_n = 1 + 1/n" /> とおくと、<InlineMath math="X_n" /> の分布関数は <InlineMath math="x < 0" /> で 0、<InlineMath math="0 \le x \le a_n" /> で <InlineMath math="x/a_n" />、<InlineMath math="x > a_n" /> で 1 である。<InlineMath math="0 \le x \le 1" /> なら <InlineMath math="x/a_n \to x" />、<InlineMath math="x > 1" /> なら十分大きい <InlineMath math="n" /> で <InlineMath math="a_n < x" /> となり値は 1、<InlineMath math="x < 0" /> なら 0 である。よって、すべての <InlineMath math="x" /> で <InlineMath math="U(0, 1)" /> の分布関数に収束し、Definition 6.4-1 より分布収束する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>
-                        確率変数列 <b><InlineMath math="X_n \sim \mathcal{N}(0, 1/n^2)" /></b> を考える。
-                        概収束の判定条件（Theorem 6.1-1）を用いて、 <b><InlineMath math="X_n \to 0" /></b> a.s. であることを示せ。
-                    </p>
+                    <p><InlineMath math="X_n" /> は <InlineMath math="P(X_n = 1) = p_n" />、<InlineMath math="P(X_n = 0) = 1 - p_n" /> を満たすとする。(1) <InlineMath math="p \ge 1" /> について、<InlineMath math="X_n" /> が 0 に <InlineMath math="L^p" /> 収束することと <InlineMath math="p_n \to 0" /> が同値であることを示せ。(2) <InlineMath math="\sum_n p_n < \infty" /> なら <InlineMath math="X_n \to 0" /> a.s. であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <b><InlineMath math="\varepsilon > 0" /></b> に対して、チェビシェフの不等式を用いると：
-                            <BlockMath math="P(|X_n| > \varepsilon) \le \frac{E[X_n^2]}{\varepsilon^2} = \frac{1}{n^2 \varepsilon^2}" />
-                        </p>
-                        <p>
-                            この確率の和を計算すると：
-                            <BlockMath math="\sum_{n=1}^\infty P(|X_n| > \varepsilon) \le \frac{1}{\varepsilon^2} \sum_{n=1}^\infty \frac{1}{n^2}" />
-                        </p>
-                        <p>
-                            右辺の級数は収束するため、 §6.1 の判定条件により <b><InlineMath math="X_n \to 0" /></b> a.s. が成り立つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="|X_n|^p = X_n" /> なので <InlineMath math="E|X_n|^p = p_n" /> である。よって <InlineMath math="E|X_n - 0|^p \to 0" /> と <InlineMath math="p_n \to 0" /> は同値である。</p>
+                        <p className="mt-4">(2) <InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = p_n" />、<InlineMath math="\varepsilon \ge 1" /> なら 0 なので、<InlineMath math="\sum_n P(|X_n| > \varepsilon) \le \sum_n p_n < \infty" /> である。Theorem 6.1-2 より <InlineMath math="X_n \to 0" /> a.s. である。たとえば <InlineMath math="p_n = 1/n" /> なら (1) は成り立つが (2) の仮定は成り立たない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>
-                        概収束するならば確率収束すること（Theorem 6.2-1）を、事象の包含関係 <b><InlineMath math="\{|X_n - X| > \varepsilon\} \subset \bigcup_{k=n}^\infty \{|X_k - X| > \varepsilon\}" /></b> を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="X_n" /> が <InlineMath math="X" /> に平均 2 乗収束するなら、<InlineMath math="E[X_n] \to E[X]" /> かつ <InlineMath math="\mathrm{Var}(X_n) \to \mathrm{Var}(X)" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            概収束の定義より <b><InlineMath math="P\left(\bigcup_{k=n}^\infty \{|X_k - X| > \varepsilon\}\right) \to 0 \quad (n \to \infty)" /></b> が成り立つ。
-                            測度の単調性より、
-                            <BlockMath math="P(|X_n - X| > \varepsilon) \le P\left(\bigcup_{k=n}^\infty \{|X_k - X| > \varepsilon\}\right)" />
-                            である。右辺が 0 に収束するため、はさみうちの原理より
-                            <BlockMath math="\lim_{n \to \infty} P(|X_n - X| > \varepsilon) = 0" />
-                            となり、確率収束の目的の定義を得る。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\|Y\|_2 = (E[Y^2])^{1/2}" /> とおく。リアプノフの不等式（Proposition 3.4-1）より</p>
+                        <BlockMath math="|E[X_n] - E[X]| \le E|X_n - X| \le \|X_n - X\|_2 \to 0" />
+                        <p>である。また <InlineMath math="L^2" /> ノルムの三角不等式（ミンコフスキーの不等式）より <InlineMath math="\big|\|X_n\|_2 - \|X\|_2\big| \le \|X_n - X\|_2 \to 0" /> なので、<InlineMath math="E[X_n^2] \to E[X^2]" /> である。よって</p>
+                        <BlockMath math="\begin{aligned} \mathrm{Var}(X_n) &= E[X_n^2] - (E[X_n])^2 \\ &\to E[X^2] - (E[X])^2 = \mathrm{Var}(X) \end{aligned}" />
+                        <p>となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>
-                        標本空間 <b><InlineMath math="\Omega = [0, 1]" /></b> 上の一様分布において、 <b><InlineMath math="X_n(\omega) = \omega^n" /></b> と定義する。
-                        この列が 0 に <b><InlineMath math="L^p" /></b> 収束（ <b><InlineMath math="p \ge 1" /></b> ）することを示せ。
-                    </p>
+                    <p><InlineMath math="X_1, X_2, \ldots" /> を <InlineMath math="\mathrm{Exp}(1)" /> の i.i.d. 列とし、<InlineMath math="M_n = \max(X_1, \ldots, X_n)" /> とする。<InlineMath math="M_n - \log n" /> が、分布関数 <InlineMath math="G(x) = \exp(-e^{-x})" /> をもつ分布（グンベル分布）に分布収束することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定義に従い期待値を計算する：
-                            <BlockMath math="E[|X_n - 0|^p] = E[\omega^{np}] = \int_0^1 \omega^{np} d\omega" />
-                        </p>
-                        <p>
-                            これを積分すると：
-                            <BlockMath math="E[|X_n|^p] = \left[ \frac{\omega^{np+1}}{np+1} \right]_0^1 = \frac{1}{np+1}" />
-                        </p>
-                        <p>
-                            <b><InlineMath math="n \to \infty" /></b> のとき <b><InlineMath math="1/(np+1) \to 0" /></b> であるから、定義により 0 に <b><InlineMath math="L^p" /></b> 収束する。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>独立性より <InlineMath math="P(M_n \le t) = (1 - e^{-t})^n" />（<InlineMath math="t \ge 0" />）である。<InlineMath math="x \in \mathbb{R}" /> を固定すると、<InlineMath math="n > e^{-x}" /> では <InlineMath math="x + \log n > 0" /> なので</p>
+                        <BlockMath math="P(M_n - \log n \le x) = \Big(1 - \frac{e^{-x}}{n}\Big)^n \to \exp(-e^{-x})" />
+                        <p>である（<InlineMath math="(1 + a/n)^n \to e^a" /> を使った）。<InlineMath math="G" /> は連続で、すべての点で分布関数が収束するので、分布収束する。最大値は <InlineMath math="\log n" /> のように増え、その周りのゆらぎはグンベル分布で記述される。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>
-                        分布収束の極限が定数 <b><InlineMath math="c" /></b> である（ <b><InlineMath math="P(X=c)=1" /></b> ）とき、
-                        分布収束と確率収束は同値である（Theorem 6.4-1 の例外条件）。
-                        このことを用いて、 <b><InlineMath math="X_n \xrightarrow{d} 0 \implies X_n \xrightarrow{P} 0" /></b> を証明せよ。
-                    </p>
+                    <p><InlineMath math="\lambda > 0" /> とし、<InlineMath math="n > \lambda" /> について、<InlineMath math="X_n" /> は成功確率 <InlineMath math="\lambda/n" /> の独立な試行で初めて成功するまでの回数とする（<InlineMath math="P(X_n > k) = (1 - \lambda/n)^k" />、<InlineMath math="k = 0, 1, \ldots" />）。<InlineMath math="X_n / n" /> が <InlineMath math="\mathrm{Exp}(\lambda)" /> に分布収束することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <b><InlineMath math="\varepsilon > 0" /></b> に対して、 <b><InlineMath math="P(|X_n| > \varepsilon) = P(X_n < -\varepsilon) + P(X_n > \varepsilon)" /></b> である。
-                            定数 <b><InlineMath math="0" /></b> の分布関数は <b><InlineMath math="F(x) = 0 \quad (x < 0)" /></b> および <b><InlineMath math="F(x) = 1 \quad (x \ge 0)" /></b> である。
-                            不連続点は 0 のみであるから、 <b><InlineMath math="\pm \varepsilon" /></b> では収束が保証される。
-                        </p>
-                        <p>
-                            <b><InlineMath math="F_{X_n}(-\varepsilon) \to F( - \varepsilon) = 0" /></b>。
-                            また <b><InlineMath math="P(X_n \le \varepsilon) \to F(\varepsilon) = 1" /></b> より、 <b><InlineMath math="P(X_n > \varepsilon) = 1 - P(X_n \le \varepsilon) \to 0" /></b>。
-                            以上より <b><InlineMath math="P(|X_n| > \varepsilon) \to 0" /></b> となり、確率収束が示された。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="x > 0" /> とする。<InlineMath math="X_n" /> は整数値なので <InlineMath math="P(X_n / n > x) = P(X_n > \lfloor nx \rfloor) = (1 - \lambda/n)^{\lfloor nx \rfloor}" /> である。対数をとると</p>
+                        <BlockMath math="\lfloor nx \rfloor \log\Big(1 - \frac{\lambda}{n}\Big) = \frac{\lfloor nx \rfloor}{n} \cdot n\log\Big(1 - \frac{\lambda}{n}\Big) \to x \cdot (-\lambda)" />
+                        <p>である（<InlineMath math="\lfloor nx \rfloor / n \to x" />、<InlineMath math="n\log(1 - \lambda/n) \to -\lambda" />）。よって <InlineMath math="P(X_n / n > x) \to e^{-\lambda x}" /> である。<InlineMath math="x \le 0" /> では <InlineMath math="P(X_n / n \le x) = 0" /> なので、分布関数はすべての点で <InlineMath math="\mathrm{Exp}(\lambda)" /> の分布関数に収束する。離散的な待ち時間を時間 <InlineMath math="1/n" /> の刻みで測ると、連続的な指数分布が現れる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p>
-                        <b>「型渡り関数（Typewriter sequence）」</b> の例を考える。
-                        <b><InlineMath math="\Omega = [0, 1]" /></b> 上の一様分布において、
-                        <b><InlineMath math="n = 2^k + m \quad (0 \le m < 2^k)" /></b> に対して
-                        <b><InlineMath math="X_n = 1_{[m/2^k, (m+1)/2^k]}" /></b> と定義する。
-                        この列が 0 に確率収束するが、どの <b><InlineMath math="\omega \in [0, 1]" /></b> においても 0 に収束しないことを示せ。
-                    </p>
+                    <p><InlineMath math="X_n \xrightarrow{P} X" /> かつ <InlineMath math="X_n \xrightarrow{P} Y" /> なら、<InlineMath math="X = Y" /> a.s. であることを示せ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                <b>確率収束</b>： <b><InlineMath math="P(|X_n| > \varepsilon) = P(X_n = 1) = 1/2^k" /></b> である（ただし <b><InlineMath math="0 < \varepsilon < 1" /></b> ）。
-                                <b><InlineMath math="n \to \infty" /></b> のとき <b><InlineMath math="k \to \infty" /></b> となるため、確率は 0 に収束する。
-                            </li>
-                            <li>
-                                <b>各点非収束</b>： 任意の <b><InlineMath math="\omega \in [0, 1]" /></b> に対し、各 <b><InlineMath math="k" /></b> において <b><InlineMath math="\omega \in [m/2^k, (m+1)/2^k]" /></b> となる <b><InlineMath math="m" /></b> が必ず存在する。
-                                つまり、どのような <b><InlineMath math="\omega" /></b> に対しても、 <b><InlineMath math="X_n(\omega) = 1" /></b> となる <b><InlineMath math="n" /></b> が無限に存在する。
-                                同様に <b><InlineMath math="X_n(\omega) = 0" /></b> となる <b><InlineMath math="n" /></b> も無限に存在するため、 <b><InlineMath math="X_n(\omega)" /></b> は極限を持たず、 0 に概収束することはない。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="|X - Y| > \varepsilon" /> なら、三角不等式より <InlineMath math="|X_n - X| > \varepsilon/2" /> または <InlineMath math="|X_n - Y| > \varepsilon/2" /> である。よってすべての <InlineMath math="n" /> について</p>
+                        <BlockMath math="P(|X - Y| > \varepsilon) \le P\Big(|X_n - X| > \frac{\varepsilon}{2}\Big) + P\Big(|X_n - Y| > \frac{\varepsilon}{2}\Big)" />
+                        <p>であり、右辺は <InlineMath math="n \to \infty" /> で 0 に収束する。左辺は <InlineMath math="n" /> によらないので <InlineMath math="P(|X - Y| > \varepsilon) = 0" /> である。<InlineMath math="\{X \ne Y\} = \bigcup_{k=1}^\infty \{|X - Y| > 1/k\}" /> なので、可算劣加法性より <InlineMath math="P(X \ne Y) = 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>
-                        確率収束するが <b><InlineMath math="L^1" /></b> 収束しない例（Example 6.3-1 参照）として、
-                        <b><InlineMath math="X_n = n 1_{[0, 1/n]}" /></b> （ <b><InlineMath math="\Omega = [0, 1]" /></b> 上の一様分布）を考える。
-                        このとき、 <b><InlineMath math="X_n \xrightarrow{P} 0" /></b> だが <b><InlineMath math="E[|X_n|]" /></b> が 0 に収束しないことを示せ。
-                    </p>
+                    <p><InlineMath math="X_n \xrightarrow{d} X" /> で、<InlineMath math="Y_n" /> は定数 <InlineMath math="c" /> に確率収束するとする（<InlineMath math="X_n" /> と <InlineMath math="Y_n" /> は同じ確率空間上にあるとする）。<InlineMath math="X_n + Y_n \xrightarrow{d} X + c" /> を示せ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>確率収束</b>： 任意の <b><InlineMath math="\varepsilon > 0" /></b> に対し、十分大きな <b><InlineMath math="n" /></b> で <b><InlineMath math="n > \varepsilon" /></b> となる。
-                                このとき <b><InlineMath math="P(|X_n| > \varepsilon) = P(X_n = n) = 1/n" /></b> となる。
-                                <b><InlineMath math="\lim_{n \to \infty} 1/n = 0" /></b> であるから、 <b><InlineMath math="X_n \xrightarrow{P} 0" /></b> である。
-                            </li>
-                            <li>
-                                <b>L1 ノルム</b>： <b><InlineMath math="E[|X_n - 0|] = E[n 1_{[0, 1/n]}] = n \cdot P([0, 1/n]) = n \cdot \frac{1}{n} = 1" /></b>。
-                                したがって期待値は常に 1 であり、 0 に収束しない。
-                            </li>
-                        </ul>
-                        <p>
-                            一様可積分性 (§6.3) が満たされない場合、確率の収束が平均（期待値）の収束を保証しない典型例である。
-                        </p>
+                        <p><InlineMath math="X" /> の分布関数を <InlineMath math="F" /> とすると、<InlineMath math="X + c" /> の分布関数は <InlineMath math="F(x - c)" /> である。<InlineMath math="x - c" /> を <InlineMath math="F" /> の連続点とし、<InlineMath math="\varepsilon > 0" /> を <InlineMath math="x - c \pm \varepsilon" /> が <InlineMath math="F" /> の連続点となるようにとる（不連続点は高々可算個なので、このような <InlineMath math="\varepsilon" /> はいくらでも小さくとれる）。</p>
+                        <p><InlineMath math="X_n + Y_n \le x" /> かつ <InlineMath math="|Y_n - c| \le \varepsilon" /> なら <InlineMath math="X_n \le x - c + \varepsilon" /> であり、<InlineMath math="X_n \le x - c - \varepsilon" /> かつ <InlineMath math="|Y_n - c| \le \varepsilon" /> なら <InlineMath math="X_n + Y_n \le x" /> である。よって <InlineMath math="r_n = P(|Y_n - c| > \varepsilon)" /> とおくと</p>
+                        <BlockMath math="\begin{aligned} P(X_n + Y_n \le x) &\le P(X_n \le x - c + \varepsilon) + r_n, \\ P(X_n + Y_n \le x) &\ge P(X_n \le x - c - \varepsilon) - r_n \end{aligned}" />
+                        <p>である。<InlineMath math="r_n \to 0" /> と分布収束の定義より</p>
+                        <BlockMath math="\begin{aligned} F(x - c - \varepsilon) &\le \liminf_n P(X_n + Y_n \le x) \\ &\le \limsup_n P(X_n + Y_n \le x) \le F(x - c + \varepsilon) \end{aligned}" />
+                        <p>となる。<InlineMath math="\varepsilon \to 0" /> とすると、<InlineMath math="x - c" /> が連続点なので両端は <InlineMath math="F(x - c)" /> に収束する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>
-                        <b>確率収束の連続写像不変性</b>： <b><InlineMath math="X_n \xrightarrow{P} X" /></b> であり、関数 <b><InlineMath math="f" /></b> が連続であるとき、 <b><InlineMath math="f(X_n) \xrightarrow{P} f(X)" /></b> が成り立つことを証明せよ。
-                    </p>
+                    <p><InlineMath math="X_n \xrightarrow{d} X" /> かつ <InlineMath math="\sup_n E[X_n^2] < \infty" /> なら、<InlineMath math="X" /> は可積分で <InlineMath math="E[X_n] \to E[X]" /> であることを示せ。ただし、スコロホッドの表現定理（Theorem 6.4-2）とヴィタリの収束定理（Theorem 6.3-2）を用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意に <b><InlineMath math="\varepsilon, \delta > 0" /></b> を固定する。
-                            <b><InlineMath math="f" /></b> が連続、特に有界閉集合上で一様連続である性質を用いる（ <b><InlineMath math="X" /></b> がタイト (§6.4) であるため、十分大きな <b><InlineMath math="M" /></b> で <b><InlineMath math="P(|X| > M) < \delta" /></b> とできる）。
-                        </p>
-                        <p>
-                            <b><InlineMath math="K = [-M, M]" /></b> 上で <b><InlineMath math="f" /></b> は一様連続なので、ある <b><InlineMath math="\eta > 0" /></b> が存在し、
-                            <b><InlineMath math="|x-y| < \eta" /></b> かつ <b><InlineMath math="x, y \in K" /></b> ならば <b><InlineMath math="|f(x)-f(y)| < \varepsilon" /></b> となる。
-                        </p>
-                        <BlockMath math="P(|f(X_n) - f(X)| > \varepsilon) \le P(|X_n - X| > \eta) + P(|X| > M)" />
-                        <p>
-                            <b><InlineMath math="n \to \infty" /></b> のとき第 1 項は確率収束の定義より 0 に収束し、第 2 項は <b><InlineMath math="\delta" /></b> 未満である。
-                            <b><InlineMath math="\delta" /></b> は任意に小さくできるため、結論を得る。
-                        </p>
+                        <p>スコロホッドの表現定理より、<InlineMath math="(0, 1)" /> 上に <InlineMath math="Y_n \overset{d}{=} X_n" />、<InlineMath math="Y \overset{d}{=} X" />（同じ分布をもつ）で <InlineMath math="Y_n \to Y" /> a.s. となる確率変数がある。期待値は分布だけで決まるので（Theorem 3.1-1）、<InlineMath math="E[Y_n^2] = E[X_n^2]" /> は <InlineMath math="n" /> について有界である。Proposition 6.3-1 (1)（<InlineMath math="p = 2" />）より <InlineMath math="\{Y_n\}" /> は一様可積分である。</p>
+                        <p>また Theorem 6.2-1 より <InlineMath math="Y_n \xrightarrow{P} Y" /> なので、ヴィタリの収束定理より <InlineMath math="Y" /> は可積分で <InlineMath math="E[Y_n] \to E[Y]" /> である。<InlineMath math="E|X| = E|Y| < \infty" />、<InlineMath math="E[X_n] = E[Y_n]" />、<InlineMath math="E[X] = E[Y]" /> なので、主張が従う。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

@@ -6,8 +6,7 @@ export default function GlobalStabilityAndApplications() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに学んだリャプノフの安定性定理は、平衡点の近傍での挙動を保証するものでした。
-                本節では、より広い範囲（あるいは空間全体）で安定性が保たれる「大域的安定性」を議論するためのラサールの不変原理と、その具体的な応用例である SIR モデルを学びます。
+                リャプノフの定理（Theorem 3.3-1）で漸近安定性を示すには、<InlineMath math="\dot{V}" /> が負定値である必要がありました。しかし減衰振動子のエネルギーのように、自然なリャプノフ関数では <InlineMath math="\dot{V}" /> が一部で 0 になることがよくあります。この節では、その場合にも解の行き先を決められるラサールの不変原理を証明し、感染症の数理モデルに応用します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,67 +14,38 @@ export default function GlobalStabilityAndApplications() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ラサールの不変原理</h2>
 
             <p className="leading-relaxed">
-                リャプノフ関数の微分 <InlineMath math="\dot{V}" /> が「負定値」でなく「負準定値」（<InlineMath math="\dot{V} \leq 0" />）であっても、収束先を絞り込める強力な定理です。
+                解が集まる先を特定するために、解の流れで保たれる集合を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.5-1 (不変集合)">
-                <p>
-                    集合 <InlineMath math="M" /> が<b>不変集合</b>（invariant set）であるとは、平衡点からの軌道 <InlineMath math="\phi_t(\mathbf{x}_0)" /> において、
-                    <BlockMath math="\mathbf{x}_0 \in M \implies \phi_t(\mathbf{x}_0) \in M \quad (\forall t \in \mathbb{R})" />
-                    が成り立つことをいう。
-                </p>
+            <ContentBox type="definition" title="Definition 3.5-1 (不変集合・正に不変な集合)">
+                <p>集合 <InlineMath math="M" /> から出発した解が、すべての <InlineMath math="t \in \mathbb{R}" /> で存在して <InlineMath math="M" /> に留まるとき、<InlineMath math="M" /> を<b>不変集合</b>という。<InlineMath math="t \ge 0" /> で留まるとき、<b>正に不変</b>であるという。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                不変集合の最も単純な例は、平衡点そのものや閉軌道です。
-            </p>
 
             <ContentBox type="example" title="Example 3.5-1 (不変集合の例)">
-                <p>
-                    自律系において、平衡点 <InlineMath math="\{ \mathbf{x}^* \}" /> は不変集合である。
-                    一度平衡点に達した（あるいは最初から平衡点にいる）軌道は、そこから動くことはない。
-                    また、Example 3.4-2 で見たリミットサイクルも、その曲線上の点から出発した軌道はずっとその曲線上に留まるため、不変集合となる。
-                </p>
+                <p>平衡点 <InlineMath math="\{x^*\}" /> と周期軌道は不変集合である。また <InlineMath math="V" /> が <InlineMath math="\dot{V} \le 0" /> を満たすとき、部分レベル集合 <InlineMath math="\{x : V(x) \le c\}" /> は正に不変である。そこから出た解に沿って <InlineMath math="V" /> は増えないので、<InlineMath math="V \le c" /> が保たれるからである。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <p className="leading-relaxed">
+                <InlineMath math="\dot{V} = 0" /> となる集合に留まり続けられる解だけが、最終的な行き先の候補になります。
+            </p>
 
             <ContentBox type="theorem" title="Theorem 3.5-1 (ラサールの不変原理)">
-                <p>
-                    <InlineMath math="V" /> をあるコンパクトな正の不変領域 <InlineMath math="\Omega" /> 上で定義されたリャプノフ関数（<InlineMath math="\dot{V} \leq 0" />）とする。
-                    <InlineMath math="E = \{ \mathbf{x} \in \Omega \mid \dot{V}(\mathbf{x}) = 0 \}" /> と置き、<InlineMath math="M" /> を <InlineMath math="E" /> に含まれる<b>最大不変集合</b>とする。
-                    このとき、<InlineMath math="\Omega" /> 内から出発するすべての軌道は、時間とともに <InlineMath math="M" /> に収束する。
-                </p>
+                <p><InlineMath math="K" /> を正に不変なコンパクト集合とし、<InlineMath math="V" /> を <InlineMath math="K" /> を含む開集合上の <InlineMath math="C^1" /> 関数で、<InlineMath math="K" /> 上で <InlineMath math="\dot{V} \le 0" /> を満たすものとする。<InlineMath math="E = \{x \in K : \dot{V}(x) = 0\}" /> とし、<InlineMath math="M" /> を <InlineMath math="E" /> に含まれる最大の不変集合とする。このとき <InlineMath math="K" /> から出た任意の解は、<InlineMath math="t \to \infty" /> で <InlineMath math="M" /> に近づく（<InlineMath math="\mathrm{dist}(x(t), M) \to 0" />）。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                この原理により、リャプノフ関数が単調減少するだけでは特定できない収束先を、不変性の議論を用いて絞り込むことができます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    軌道 <InlineMath math="\mathbf{x}(t)" /> はコンパクト集合 <InlineMath math="\Omega" /> 内に留まるため、その極限集合 <InlineMath math="\omega(\mathbf{x}_0)" /> は空ではなく、<InlineMath math="\Omega" /> 内の不変集合になる。
-                    <InlineMath math="V(\mathbf{x}(t))" /> は単調減少かつ下に有界であるため、極限値 <InlineMath math="c" /> に収束する。
-                    極限集合 <InlineMath math="\omega" /> 上では常に <InlineMath math="V(\mathbf{x}) = c" /> であり、時間微分 <InlineMath math="\dot{V}" /> も 0 となる。
-                    したがって <InlineMath math="\omega \subset E" /> である。
-                    <InlineMath math="\omega" /> は不変集合であるため、<InlineMath math="E" /> 内の最大不変集合 <InlineMath math="M" /> に含まれることになる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="x_0 \in K" /> とする。解は <InlineMath math="K" /> に留まり、<InlineMath math="V(x(t))" /> は単調減少で、連続関数 <InlineMath math="V" /> のコンパクト集合上の最小値で下に有界なので、極限 <InlineMath math="c" /> を持つ。<InlineMath math="y \in \omega(x_0)" /> とし <InlineMath math="x(t_k) \to y" /> とすると、<InlineMath math="V" /> の連続性から <InlineMath math="V(y) = c" /> である。よって <InlineMath math="\omega(x_0)" /> 上で <InlineMath math="V = c" /> である。Proposition 3.4-1 から <InlineMath math="\omega(x_0)" /> は不変なので、<InlineMath math="y" /> から出た解は <InlineMath math="\omega(x_0)" /> に留まり、その上で <InlineMath math="V" /> は一定である。したがって <InlineMath math="\dot{V}(y) = 0" />、すなわち <InlineMath math="\omega(x_0) \subset E" /> である。<InlineMath math="\omega(x_0)" /> は <InlineMath math="E" /> に含まれる不変集合なので <InlineMath math="\omega(x_0) \subset M" /> であり、Proposition 3.4-1 の <InlineMath math="\mathrm{dist}(x(t), \omega(x_0)) \to 0" /> から主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この原理の利点は、<InlineMath math="\dot{V}=0" /> となる点が平衡点以外にあっても、そこが「不変」でなければ通り抜けてしまうことを保証する点にあります。
+                減衰振動子に適用すると、エネルギーだけで大域的な漸近安定性が示せます。
             </p>
 
-            <ContentBox type="example" title="Example 3.5-2 (減衰のある振り子)">
-                <p>
-                    摩擦のある振り子系 <InlineMath math="\dot{x}_1 = x_2, \dot{x}_2 = -\sin x_1 - k x_2 \ (k>0)" /> において、全エネルギー <InlineMath math="V = \frac{1}{2}x_2^2 + (1 - \cos x_1)" /> をリャプノフ関数に取る。
-                    計算すると <InlineMath math="\dot{V} = -k x_2^2 \leq 0" /> となる。
-                    <InlineMath math="\dot{V}=0" /> となる集合 <InlineMath math="E" /> は <InlineMath math="x_2 = 0" />（速度ゼロ）の軸全体だが、この軸上で原点以外の不変集合（静止し続けられる点）は存在しない。
-                    ゆえに、ラサールの不変原理により、軌道は必ず原点（平衡点）へ収束する。
-                </p>
+            <ContentBox type="example" title="Example 3.5-2 (減衰振動子の大域的安定性)">
+                <p><InlineMath math="x' = y" />、<InlineMath math="y' = -x - y" /> と <InlineMath math="V = (x^2 + y^2)/2" /> では</p>
+                <BlockMath math="\dot{V} = xy + y(-x - y) = -y^2 \le 0" />
+                <p>であり、<InlineMath math="x" /> 軸上で 0 になるので負定値ではない。<InlineMath math="E = \{y = 0\}" /> に留まり続ける解では <InlineMath math="y' = -x = 0" /> でなければならないので、<InlineMath math="M = \{0\}" /> である。任意の初期値に対し <InlineMath math="K = \{V \le V(x_0, y_0)\}" /> は正に不変なコンパクト集合（Example 3.5-1）なので、Theorem 3.5-1 からすべての解が原点に収束する。Theorem 3.3-1 と合わせて、原点は大域的に漸近安定である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -83,62 +53,43 @@ export default function GlobalStabilityAndApplications() {
             <h2 className="text-2xl font-bold mt-8 mb-6">感染症モデル（SIR モデル）への応用</h2>
 
             <p className="leading-relaxed">
-                非線形ダイナミクスの実用的な例として、人口集団内での感染拡大を記述する SIR モデルの安定性を解析します。
+                人口を感受性者 <InlineMath math="S" />、感染者 <InlineMath math="I" />、回復者 <InlineMath math="R" /> の割合に分け、出生と死亡（率 <InlineMath math="\mu" />）、感染（率 <InlineMath math="\beta" />）、回復（率 <InlineMath math="\gamma" />）を考えたモデルを調べます。<InlineMath math="R = 1 - S - I" /> なので、<InlineMath math="(S, I)" /> の 2 次元系
             </p>
 
-            <ContentBox type="definition" title="Definition 3.5-2 (SIR モデル)">
-                <p>
-                    感受性保持者 (S)、感染者 (I)、回復者 (R) の比率の変化を以下の微分方程式系で表す：
-                    <BlockMath math="\begin{cases} \dot{S} = -\beta SI \\ \dot{I} = \beta SI - \gamma I \\ \dot{R} = \gamma I \end{cases}" />
-                    ここで <InlineMath math="\beta" /> は感染率、<InlineMath math="\gamma" /> は回復率である。
-                </p>
+            <BlockMath math="\begin{aligned} S' &= \mu - \beta SI - \mu S, \\ I' &= \beta SI - (\gamma + \mu)I \end{aligned}" />
+
+            <p className="leading-relaxed">
+                を <InlineMath math="S > 0" />、<InlineMath math="I \ge 0" /> で考えます。1 人の感染者が全員感受性者の集団で生む 2 次感染者数の期待値 <InlineMath math="R_0 = \beta/(\gamma + \mu)" /> を基本再生産数といいます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.5-3 (感染消失平衡点の大域的安定性)">
+                <p><InlineMath math="R_0 \le 1" /> とし、<InlineMath math="V = S - 1 - \ln S + I" /> とおく。<InlineMath math="S - 1 - \ln S \ge 0" />（等号は <InlineMath math="S = 1" />）なので、<InlineMath math="V" /> は感染消失平衡点 <InlineMath math="(1, 0)" /> で最小値 0 をとる。計算すると</p>
+                <BlockMath math="\begin{aligned} \dot{V} &= \Big(1 - \frac{1}{S}\Big)S' + I' \\ &= -\frac{\mu(1 - S)^2}{S} + (\gamma + \mu)(R_0 - 1)I \le 0 \end{aligned}" />
+                <p>である。<InlineMath math="V" /> は <InlineMath math="S \to +0" />、<InlineMath math="S \to \infty" />、<InlineMath math="I \to \infty" /> で発散し、直線 <InlineMath math="I = 0" /> は不変なので、<InlineMath math="K = \{V \le c,\ S > 0,\ I \ge 0\}" /> は正に不変なコンパクト集合である。<InlineMath math="\dot{V} = 0" /> となるのは <InlineMath math="S = 1" />（<InlineMath math="R_0 < 1" /> ならさらに <InlineMath math="I = 0" />）のときで、直線 <InlineMath math="S = 1" /> に留まる解では <InlineMath math="S' = -\beta I = 0" /> なので <InlineMath math="I = 0" /> である。よって <InlineMath math="M = \{(1, 0)\}" /> であり、Theorem 3.5-1 からすべての解が <InlineMath math="(1, 0)" /> に収束する。感染は必ず消失する。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.5-4 (風土病平衡点)">
+                <p><InlineMath math="\mu = 0.02" />、<InlineMath math="\beta = 0.5" />、<InlineMath math="\gamma = 0.1" /> とすると <InlineMath math="R_0 = 0.5/0.12 \approx 4.17 > 1" /> である。<InlineMath math="(1, 0)" /> でのヤコビ行列は</p>
+                <BlockMath math="\begin{pmatrix}-\mu&-\beta\\0&\beta - \gamma - \mu\end{pmatrix} = \begin{pmatrix}-0.02&-0.5\\0&0.38\end{pmatrix}" />
+                <p>で、固有値 <InlineMath math="0.38 > 0" /> を持つので不安定である（鞍点）。<InlineMath math="I \neq 0" /> の平衡点は <InlineMath math="I' = 0" /> から <InlineMath math="S^* = 1/R_0 = 0.24" />、<InlineMath math="S' = 0" /> から</p>
+                <BlockMath math="I^* = \frac{\mu(1 - S^*)}{\beta S^*} = \frac{0.02 \times 0.76}{0.12} \approx 0.127" />
+                <p>である。感染は消えずに、人口の約 12.7% が感染者である状態が続く。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                このモデルの振る舞いを理解するため、典型的なパラメータ設定での挙動を考えます。
+                このように、基本再生産数 <InlineMath math="R_0" /> が 1 を超えるかどうかで、モデルの長時間の振る舞いが決まります。
             </p>
 
-            <ContentBox type="example" title="Example 3.5-3 (SIR モデルの閾値)">
-                <p>
-                    十分に大きな人口に対して感染が広がるかどうかは、基本再生産数 <InlineMath math="R_0 = \beta / \gamma" /> に依存する。
-                    もし <InlineMath math="R_0 = 0.5 < 1" /> ならば、一人が感染させられる人数が 1 未満であるため、感染者は指数関数的に減少し、流行は発生しない。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この直感を数学的に定理としてまとめます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.5-2 (SIR モデルの漸近安定性)">
-                <p>
-                    <InlineMath math="R_0 = \beta / \gamma \leq 1" /> ならば、感染者数 <InlineMath math="I(t)" /> は常に減少し、感染は拡大しない。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="I" /> に関する方程式 <InlineMath math="\dot{I} = (\beta S - \gamma)I" /> に注目する。
-                    人口全体 <InlineMath math="S+I+R" /> は一定（不変）であり、<InlineMath math="\dot{S} \leq 0" /> より <InlineMath math="S(t) \leq S(0)" /> である。
-                    初期状態で <InlineMath math="S(0) \leq 1" /> とすると、 <InlineMath math="\beta S(0) - \gamma \leq \beta - \gamma" /> である。
-                    <InlineMath math="R_0 \leq 1" /> すなわち <InlineMath math="\beta \leq \gamma" /> ならば、<InlineMath math="\dot{I} \leq 0" /> となり、<InlineMath math="I(t)" /> は増加することなく 0 へ収束する。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="大域的安定性の社会的重要性">
-                <p>
-                    SIR モデルのような応用例において、一部の近傍だけでなく「どのような初期状態から始めても最終的にどこへ行くか」を保証する大域的安定性の議論は、政策決定や予測において極めて重要な役割を果たします。
-                    不変原理を用いることで、複雑な非線形相互作用があっても、長期的にはパラメータによって定まる一定の状態に落ち着くことを数学的に示すことができます。
-                </p>
+            <ContentBox type="remark" title="SIR モデルの意義">
+                <p>人口の割合 <InlineMath math="p" /> にワクチンを接種すると、実効的な再生産数は <InlineMath math="(1 - p)R_0" /> になります。これを 1 以下にする条件 <InlineMath math="p \ge 1 - 1/R_0" /> が、集団免疫に必要な接種率の目安です。上の例では <InlineMath math="1 - 0.24 = 0.76" />、すなわち 76% です。<InlineMath math="R_0 > 1" /> のとき、<InlineMath math="(S^*, I^*)" /> が大域的に漸近安定であることも、<InlineMath math="V = S - S^*\ln S + I - I^*\ln I" /> を使って同様に示せます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>ラサールの不変原理</b>：リャプノフ関数の微分の負準定性を、不変集合の概念を用いて補完し、収束性を証明する。</li>
-                    <li><b>大域的安定性</b>：初期値がどこであっても平衡点（または特定の集合）に収束する性質。</li>
-                    <li><b>SIR モデル</b>：感染症の動態を記述するモデル。パラメータ <InlineMath math="R_0" /> が安定性の分岐点となる。</li>
+                    <li>正に不変なコンパクト集合で <InlineMath math="\dot{V} \le 0" /> なら、解は <InlineMath math="\{\dot{V} = 0\}" /> に含まれる最大の不変集合に近づく（ラサールの不変原理）。</li>
+                    <li><InlineMath math="\dot{V}" /> が負定値でなくても、不変集合が平衡点だけなら漸近安定性が示せる。</li>
+                    <li>SIR モデルでは <InlineMath math="R_0 \le 1" /> なら感染消失平衡点が大域的に安定であり、<InlineMath math="R_0 > 1" /> なら風土病平衡点が現れる。</li>
+                    <li>集団免疫に必要な接種率の目安は <InlineMath math="1 - 1/R_0" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

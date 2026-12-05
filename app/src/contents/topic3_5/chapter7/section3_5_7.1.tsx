@@ -6,9 +6,7 @@ export default function HeatEquationDerivation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                本章では、物理学において拡散現象を記述する最も重要な方程式である<b>熱方程式</b>（Heat Equation）を扱います。
-                前章で学んだ波動方程式が「情報の波としての伝播」を記述したのに対し、熱方程式は「エネルギーの広がりと平滑化」を記述します。
-                この性質の違いが、解の数学的・物理的挙動に決定的な差異をもたらします。
+                この章では、放物型方程式の代表である熱方程式を扱います。波動方程式が形を保って進む波を記述したのに対し、熱方程式は温度の偏りがならされていく様子を記述します。まず熱方程式を導き、その解が時間の向きを区別する（不可逆である）ことを確かめます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,88 +14,87 @@ export default function HeatEquationDerivation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">熱方程式の物理的導出</h2>
 
             <p className="leading-relaxed">
-                熱方程式は、エネルギー保存則と、熱の流れに関する経験則である「フーリエの熱伝導則」を組み合わせることで導かれます。
+                断面積が一定で側面が断熱された細い棒を考え、位置 <InlineMath math="x" />、時刻 <InlineMath math="t" /> での温度を <InlineMath math="u(x, t)" /> とします。棒の密度を <InlineMath math="\rho" />、比熱を <InlineMath math="c_p" />、熱伝導率を <InlineMath math="k" /> とします。熱は温度の高い方から低い方へ流れ、その流れの強さ（熱流束）は温度勾配に比例するというのがフーリエの法則 <InlineMath math="q = -ku_x" /> です。
             </p>
 
-            <ContentBox type="example" title="Example 7.1-1 (熱伝導則からの PDE 導出)">
-                <p>
-                    断面積が一定の細い棒における熱の伝わり方を考える。位置 <InlineMath math="x" />、時刻 <InlineMath math="t" /> での温度を <InlineMath math="u(x, t)" /> とする。
-                </p>
-                <p>
-                    <b>フーリエの熱伝導則</b>によれば、熱流束 <InlineMath math="q" />（単位時間に単位断面積を通過する熱量）は、温度勾配に比例し、その方向は温度が下がる向きである：
-                    <BlockMath math="q = -\kappa \frac{\partial u}{\partial x}" />
-                    ここで <InlineMath math="\kappa" /> は熱伝導率である。微小区間 <InlineMath math="[x, x+\Delta x]" /> におけるエネルギー収支（エネルギー保存）を考えると、
-                    <BlockMath math="\rho c_p \frac{\partial u}{\partial t} \Delta x \approx q(x, t) - q(x+\Delta x, t)" />
-                    （<InlineMath math="\rho" />：密度、<InlineMath math="c_p" />：比熱）となる。
-                    <InlineMath math="\Delta x \to 0" /> の極限を取り、<InlineMath math="k = \kappa / (\rho c_p)" /> とおくと、次の<b>熱方程式</b>が得られる：
-                    <BlockMath math="\frac{\partial u}{\partial t} = k \frac{\partial^2 u}{\partial x^2}" />
-                </p>
+            <ContentBox type="example" title="Example 7.1-1 (棒の熱収支)">
+                <p>断面積を 1 とし、区間 <InlineMath math="[x, x + \Delta x]" /> の熱量 <InlineMath math="\int_x^{x+\Delta x}\rho c_pu\,dy" /> の変化を考える。熱量の増加率は、左端から流れ込む熱流束と右端から流れ出る熱流束の差に等しいので</p>
+                <BlockMath math="\frac{d}{dt}\int_x^{x+\Delta x}\rho c_pu\,dy = q(x, t) - q(x + \Delta x, t)" />
+                <p>である。<InlineMath math="\Delta x" /> で割って <InlineMath math="\Delta x \to 0" /> とすると <InlineMath math="\rho c_pu_t = -q_x" /> となり、フーリエの法則 <InlineMath math="q = -ku_x" /> を代入すると</p>
+                <BlockMath math="u_t = \kappa u_{xx}, \qquad \kappa = \frac{k}{\rho c_p}" />
+                <p>を得る。</p>
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 7.1-1 (熱方程式 / 拡散方程式)">
-                <p>
-                    一般の次元において、温度分布や物質の濃度分布 <InlineMath math="u(\mathbf{x}, t)" /> が満たす方程式
-                    <BlockMath math="\frac{\partial u}{\partial t} = k \Delta u" />
-                    を<b>熱方程式</b>（Heat Equation）または<b>拡散方程式</b>（Diffusion Equation）と呼ぶ。
-                    定数 <InlineMath math="k > 0" /> は熱拡散率（または拡散係数）と呼ばれる。
-                </p>
+            <p className="leading-relaxed">
+                空間の次元を一般にして、方程式を定義として述べます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 7.1-1 (熱方程式)">
+                <p>定数 <InlineMath math="\kappa > 0" /> に対する方程式</p>
+                <BlockMath math="u_t = \kappa\Delta u, \qquad \Delta u = \sum_{i=1}^n\frac{\partial^2u}{\partial x_i^2}" />
+                <p>を<b>熱方程式</b>または<b>拡散方程式</b>といい、<InlineMath math="\kappa" /> を<b>熱拡散率</b>（拡散係数）という。<InlineMath math="n = 1" /> のときは <InlineMath math="u_t = \kappa u_{xx}" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="波動方程式との対比：時間の不可逆性">
-                <p>
-                    波動方程式 <InlineMath math="u_{tt} = c^2 u_{xx}" /> は時間を反転（<InlineMath math="t \to -t" />）させても方程式の形が変わらない可逆な系である。
-                    それに対し、熱方程式は <InlineMath math="t \to -t" /> とすると方程式の符号が変わり、物理的に不自然な挙動を示す。
-                    これは、熱が一方向に拡散して均一化していく挙動が「不可逆」であることを数学的に表現している。
-                </p>
+            <ContentBox type="example" title="Example 7.1-2 (減衰するモードと時間尺度)">
+                <p><InlineMath math="u = e^{-\kappa k^2t}\sin kx" /> とおくと <InlineMath math="u_t = -\kappa k^2u" />、<InlineMath math="\kappa u_{xx} = -\kappa k^2u" /> なので解である。波数 <InlineMath math="k" /> の温度の凹凸は、時間 <InlineMath math="1/(\kappa k^2)" /> 程度で減衰する。</p>
+                <p>長さ <InlineMath math="L" /> の棒では <InlineMath math="k \approx 1/L" /> の凹凸が最も遅く、時間尺度は <InlineMath math="L^2/\kappa" /> である。銅（<InlineMath math="\kappa \approx 1.1 \times 10^{-4}" /> m<sup>2</sup>/s）の長さ 0.1 m の棒では</p>
+                <BlockMath math="\frac{L^2}{\kappa} = \frac{0.01}{1.1 \times 10^{-4}} \approx 91\ \text{s}" />
+                <p>である。長さが 2 倍になると、時間尺度は 4 倍になる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                時間尺度が長さの 2 乗に比例することは、拡散現象の共通の特徴です。
+            </p>
+
+            <ContentBox type="remark" title="拡散方程式の広がり">
+                <p>同じ方程式は、インクが水に広がる物質の拡散（フィックの法則）や、ブラウン運動する粒子の位置の確率密度にも現れます。金融工学のブラック＝ショールズ方程式も、変数変換で熱方程式に帰着します。熱方程式の性質は、これらすべての現象に共通する性質です。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">平滑化効果</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">不可逆性</h2>
 
             <p className="leading-relaxed">
-                熱方程式の最も特徴的な性質の一つは、初期状態がどれほど不連続であっても、わずかでも時間が経てば解が極めて滑らかになるという性質です。
+                波動方程式ではエネルギーが保存されました（Proposition 6.3-1）。熱方程式では、温度の 2 乗の積分が単調に減少します。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.1-1 (即時平滑化効果)">
-                <p>
-                    初期値 <InlineMath math="u(x, 0) = f(x)" /> が有界かつ可積分であれば、
-                    任意の正の時刻 <InlineMath math="t > 0" /> において、解 <InlineMath math="u(x, t)" /> は
-                    空間変数 <InlineMath math="x" /> および時間変数 <InlineMath math="t" /> に関して無限回微分可能（<InlineMath math="C^\infty" /> 級）となる。
-                </p>
+            <ContentBox type="proposition" title="Proposition 7.1-1 (エネルギーの減少)">
+                <p><InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な <InlineMath math="u_t = \kappa u_{xx}" /> の解とし、<InlineMath math="u(0, t) = u(L, t) = 0" /> とする。このとき</p>
+                <BlockMath math="\frac{d}{dt}\int_0^Lu^2\,dx = -2\kappa\int_0^Lu_x^2\,dx \le 0" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    次節で詳しく学ぶが、初期値問題の解は初期値 <InlineMath math="f" /> とガウス関数形式の<b>熱核</b>（Heat Kernel）<InlineMath math="K(x, t)" /> との畳み込みで表される：
-                    <BlockMath math="u(x, t) = \int_{-\infty}^{\infty} K(x-y, t) f(y) dy" />
-                    熱核 <InlineMath math="K(x, t) = \frac{1}{\sqrt{4\pi kt}} e^{-x^2/4kt}" /> は <InlineMath math="t > 0" /> で <InlineMath math="x" /> に関して無限回微分可能であり、
-                    その導関数も急速に減少する。積分記号下での微分が正当化されるため、<InlineMath math="f" /> の滑らかさにかかわらず <InlineMath math="u" /> は滑らかになる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="逆問題の不良設定性（Ill-posedness）">
-                <p>
-                    「未来の温度分布から過去の温度分布を推定する」という逆問題は、この平滑化効果の裏返しとして、極めて不安定になる。
-                    わずかな観測誤差が、過去への推測において爆発的に増幅されるためであり、数学的には「適切ではない（Ill-posed）」問題とされる。
-                    日常的に、溶け合って均一になった後の温度から、最初に熱がどこにあったかを特定するのが困難であることに対応している。
-                </p>
+                <p>積分記号下で微分し、方程式を代入して部分積分すると</p>
+                <BlockMath math="\begin{aligned} \frac{d}{dt}\int_0^Lu^2\,dx &= 2\kappa\int_0^Luu_{xx}\,dx \\ &= 2\kappa\Big[uu_x\Big]_0^L - 2\kappa\int_0^Lu_x^2\,dx \end{aligned}" />
+                <p>である。境界条件から境界項は 0 である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次節では、この「平滑化」という現象を支配する基本解である「熱核」について、その数学的形状と性質を深く掘り下げます。
+                波動方程式とは異なり、熱方程式は時間反転で別の方程式に移ります。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 7.1-3 (後退熱方程式)">
+                <p><InlineMath math="u" /> が熱方程式の解のとき、<InlineMath math="v(x, t) = u(x, -t)" /> は <InlineMath math="v_t = -u_t(x, -t) = -\kappa v_{xx}" /> を満たす。これを<b>後退熱方程式</b>という。<InlineMath math="v_n = e^{\kappa n^2t}\sin(nx)/n" /> は後退熱方程式の解で、初期値の最大値は <InlineMath math="1/n" /> と小さいが、時刻 <InlineMath math="t = 1" /> で</p>
+                <BlockMath math="\max_x|v_n(x, 1)| = \frac{e^{\kappa n^2}}{n}" />
+                <p>となる。<InlineMath math="\kappa = 1" />、<InlineMath math="n = 5" /> でも <InlineMath math="e^{25}/5 \approx 1.4 \times 10^{10}" /> である。初期値のわずかな凹凸が爆発的に増大する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この例は、熱方程式を過去に向かって解くことの難しさを示しています。
+            </p>
+
+            <ContentBox type="remark" title="不可逆性と逆問題">
+                <p>熱方程式は高い周波数の成分を急速に消します。逆に、現在の温度分布から過去の温度分布を復元しようとすると、観測の小さな誤差のうち高い周波数の成分が増幅されます。この問題は解が初期値に連続に依存せず、不適切な問題の典型例です（§9.4）。熱方程式が時間の向きを区別することは、熱力学の第二法則の数学的な表れといえます。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>熱方程式 <InlineMath math="u_t = k u_{xx}" /> は、熱伝導則とエネルギー保存則から導かれる。</li>
-                    <li>拡散プロセスは時間の「不可逆性」を持ち、これは波動方程式との大きな違いである。</li>
-                    <li>熱方程式には、不規則な初期状態を瞬時に滑らかにする「平滑化効果」がある。</li>
-                    <li>平滑化のメカニズムは、解を積分核（熱核）との畳み込みとして表示することによって理解される。</li>
+                    <li>熱収支とフーリエの法則から熱方程式 <InlineMath math="u_t = \kappa u_{xx}" />（<InlineMath math="\kappa = k/(\rho c_p)" />）が導かれる。</li>
+                    <li>波数 <InlineMath math="k" /> の成分は <InlineMath math="e^{-\kappa k^2t}" /> で減衰し、長さ <InlineMath math="L" /> の系の時間尺度は <InlineMath math="L^2/\kappa" /> である。</li>
+                    <li>両端 0 の解では <InlineMath math="\int u^2\,dx" /> が単調に減少する。</li>
+                    <li>時間反転した後退熱方程式では小さなデータが急速に増大し、熱方程式は不可逆である。</li>
                 </ul>
             </ContentBox>
         </section>

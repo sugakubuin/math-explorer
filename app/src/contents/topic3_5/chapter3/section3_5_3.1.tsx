@@ -6,8 +6,7 @@ export default function AutonomousSystemEquilibrium() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                自律系（時間 <InlineMath math="t" /> を陽に含まない微分方程式系）において、その振る舞いを決定づける最も重要な要素は「平衡点」とその周辺での局所的な挙動です。
-                本節では、非線形な系を平衡点周りで線形化する手法と、2 次元の線形系が持つ多様な相平面のパターンを分類する方法を学びます。
+                非線形の微分方程式は、一般には解を式で書けません。それでも、解が長時間後にどうなるか、どこに集まるかといった定性的な性質は調べられます。この章では、その出発点として平衡点とそのまわりの線形化を考え、2 次元の線形系の解の様子（相図）を完全に分類します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,156 +14,97 @@ export default function AutonomousSystemEquilibrium() {
             <h2 className="text-2xl font-bold mt-8 mb-6">平衡点と線形化</h2>
 
             <p className="leading-relaxed">
-                まず、系の「定常状態」を表す平衡点と、その近傍で系を近似する線形化の概念を定義します。
+                右辺が時刻を陽に含まない方程式を考えます。このような系では、解を時間方向に平行移動したものも解になるので、解の通る道筋（軌道）だけを見れば十分です。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.1-1 (自律系と平衡点)">
-                <p>
-                    右辺が時間 <InlineMath math="t" /> を陽に含まない常微分方程式系
-                    <BlockMath math="\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x})" />
-                    を<b>自律系</b>（autonomous system）と呼ぶ。また、
-                    <BlockMath math="\mathbf{f}(\mathbf{x}^*) = \mathbf{0}" />
-                    を満たす点 <InlineMath math="\mathbf{x}^*" /> を<b>平衡点</b>（equilibrium point）または均衡点と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-1 (自律系・平衡点・軌道)">
+                <p><InlineMath math="f: \mathbb{R}^n \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級として、右辺が <InlineMath math="t" /> を陽に含まない方程式 <InlineMath math="x' = f(x)" /> を<b>自律系</b>という。<InlineMath math="f(x^*) = 0" /> となる点 <InlineMath math="x^*" /> を<b>平衡点</b>（equilibrium point、平衡解）という。解 <InlineMath math="x(t)" /> の像 <InlineMath math="\{x(t)\}" /> を<b>軌道</b>といい、<InlineMath math="n = 2" /> のとき軌道を描く平面を<b>相平面</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-1 (単振り子の平衡点)">
+                <p>単振り子 <InlineMath math="\theta'' = -\sin\theta" /> を <InlineMath math="x_1 = \theta" />、<InlineMath math="x_2 = \theta'" /> で書き直すと</p>
+                <BlockMath math="x_1' = x_2, \qquad x_2' = -\sin x_1" />
+                <p>である。平衡点は <InlineMath math="x_2 = 0" /> かつ <InlineMath math="\sin x_1 = 0" />、すなわち <InlineMath math="(k\pi, 0)" />（<InlineMath math="k \in \mathbb{Z}" />）である。<InlineMath math="k" /> が偶数なら振り子が真下で静止した状態、奇数なら真上で静止した状態を表す。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                平衡点の直感的な意味を確認しましょう。
+                平衡点の近くでは <InlineMath math="f(x) \approx Df(x^*)(x - x^*)" /> なので、線形系で近似できます。
             </p>
 
-            <ContentBox type="example" title="Example 3.1-1 (平衡点の例)">
-                <p>
-                    単振り子の振動方程式を連立 1 階形式で書くと、
-                    <BlockMath math="\begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = -\sin x_1 \end{cases}" />
-                    となる。このとき、平衡点は <InlineMath math="x_2 = 0" /> かつ <InlineMath math="\sin x_1 = 0" /> を満たす点、すなわち <InlineMath math="(n\pi, 0) \quad (n \in \mathbb{Z})" /> である。
-                    物理的には、振り子が真下（安定）または真上（不安定）で静止している状態に対応する。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-2 (線形化)">
+                <p>平衡点 <InlineMath math="x^*" /> でのヤコビ行列 <InlineMath math="A = Df(x^*)" /> による線形系</p>
+                <BlockMath math="y' = Ay, \qquad y = x - x^*" />
+                <p>を、<InlineMath math="x^*" /> での<b>線形化</b>という。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                非線形な系であっても、平衡点の極めて近くでは線形な挙動が支配的になります。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.1-2 (非線形系の線形化)">
-                <p>
-                    平衡点 <InlineMath math="\mathbf{x}^*" /> のまわりで、ベクトル値関数 <InlineMath math="\mathbf{f}(\mathbf{x})" /> をテイラー展開し 1 次の項まで取った系
-                    <BlockMath math="\dot{\mathbf{y}} = A \mathbf{y} \quad (\mathbf{y} = \mathbf{x} - \mathbf{x}^*, \ A = D\mathbf{f}(\mathbf{x}^*))" />
-                    を、<InlineMath math="\mathbf{x}^*" /> まわりの<b>線形化系</b>（linearized system）と呼ぶ。
-                    ここで <InlineMath math="A = D\mathbf{f}(\mathbf{x}^*)" /> はヤコビ行列（Jacobian matrix）である。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                実際に、非線形な系を平衡点周りで線形化してみましょう。
-            </p>
 
             <ContentBox type="example" title="Example 3.1-2 (単振り子の線形化)">
-                <p>
-                    Example 3.1-1 の単振り子の系を、平衡点 <InlineMath math="\mathbf{x}^* = (0, 0)" /> （安定な平衡点）のまわりで线形化する。ヤコビ行列を求めると：
-                    <BlockMath math="Df(x_1, x_2) = \begin{pmatrix} \frac{\partial \dot{x}_1}{\partial x_1} & \frac{\partial \dot{x}_1}{\partial x_2} \\ \frac{\partial \dot{x}_2}{\partial x_1} & \frac{\partial \dot{x}_2}{\partial x_2} \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -\cos x_1 & 0 \end{pmatrix}" />
-                    点 <InlineMath math="(0, 0)" /> におけるヤコビ行列は <InlineMath math="A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}" /> となる。
-                    線形化系 <InlineMath math="\dot{\mathbf{y}} = A\mathbf{y}" /> は調和振動子の形式となり、平衡点近傍では微小な単振動が起きることがわかる。
-                </p>
+                <p>Example 3.1-1 の系のヤコビ行列は <InlineMath math="Df(x) = \begin{pmatrix}0&1\\-\cos x_1&0\end{pmatrix}" /> である。よって</p>
+                <BlockMath math="Df(0, 0) = \begin{pmatrix}0&1\\-1&0\end{pmatrix}, \qquad Df(\pi, 0) = \begin{pmatrix}0&1\\1&0\end{pmatrix}" />
+                <p>である。前者は単振動 <InlineMath math="y'' = -y" />、後者は <InlineMath math="y'' = y" /> に対応する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                線形化が有効であるための条件について、重要な注釈があります。
+                線形化が元の系の様子をどこまで正しく表すかは、重要な問題です。
             </p>
 
-            <ContentBox type="remark" title="ハルトマン・グロブマンの定理と線形化の有効性">
-                <p>
-                    ヤコビ行列 <InlineMath math="A" /> のすべての固有値の実部が 0 でない（双曲型平衡点）とき、元の非線形系と線形化系の局所的な挙動は「位相的同値」になります。
-                    しかし、実部が 0 の固有値が存在する場合（例：上記の単振り子の <InlineMath math="\pm i" />）、線形化だけでは摩擦がない場合の厳密な安定性を判断できず、高次の非線形項を考慮する必要があります（§3.2 参照）。
-                </p>
+            <ContentBox type="remark" title="線形化の有効性">
+                <p><InlineMath math="Df(x^*)" /> のすべての固有値の実部が 0 でないとき、<InlineMath math="x^*" /> を双曲型平衡点といいます。双曲型平衡点の近くでは、元の系の軌道と線形化の軌道は連続な座標変換で移り合い、相図が同じ形をしています（ハートマン＝グロブマンの定理、力学系理論（4-8）で扱います）。実部が 0 の固有値があると、線形化だけでは判断できません。単振り子の <InlineMath math="(0, 0)" /> がその例です（Example 3.1-5）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">2x2 線形系の相平面分類</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="2 \times 2" /> 線形系の相平面分類</h2>
 
             <p className="leading-relaxed">
-                2 変数の線形系 <InlineMath math="\dot{\mathbf{x}} = A \mathbf{x}" /> において、平衡点（原点）周りの相平面のパターンは、行列 <InlineMath math="A" /> の固有値によって完全に分類されます。
+                2 次元の線形系 <InlineMath math="x' = Ax" /> の相図は、<InlineMath math="A" /> のトレース <InlineMath math="\tau" /> と行列式 <InlineMath math="\Delta" /> だけで分類できます。固有値は <InlineMath math="\lambda^2 - \tau\lambda + \Delta = 0" /> の根なので、<InlineMath math="\lambda_1 + \lambda_2 = \tau" />、<InlineMath math="\lambda_1\lambda_2 = \Delta" /> です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (2 次元線形系の分類)">
-                <p>
-                    行列 <InlineMath math="A" /> のトレースを <InlineMath math="\tau = \mathrm{tr}A" />、行列式を <InlineMath math="\Delta = \det A" /> としたとき、固有値の性質に応じて以下のように分類される：
-                </p>
-                <ul className="list-disc list-inside mt-4 leading-relaxed space-y-2">
-                    <li><b>ノード (Node)</b>：固有値が同符号の実数。原点へ単純に吸い込まれる（安定）か、遠ざかる（不安定）。</li>
-                    <li><b>鞍点 (Saddle)</b>：固有値が異符号の実数。一方の軸から近づき、他方の軸へ遠ざかる。</li>
-                    <li><b>焦点 (Focus / Spiral)</b>：固有値が複素共役で実部が 0 でない。らせんを描きながら収束、または発散する。</li>
-                    <li><b>中心 (Center)</b>：固有値が純虚数。原点の周りを閉曲線で永遠に周回する。</li>
-                </ul>
+                <p><InlineMath math="A" /> を <InlineMath math="2 \times 2" /> 実行列、<InlineMath math="\tau = \mathrm{tr}A" />、<InlineMath math="\Delta = \det A \neq 0" /> とする。原点は <InlineMath math="x' = Ax" /> のただ一つの平衡点であり、次のように分類される。</p>
+                <p>(1) <InlineMath math="\Delta < 0" />：<b>鞍点</b>。固有値は異符号の実数で、ほとんどの解は原点から遠ざかる。</p>
+                <p>(2) <InlineMath math="\Delta > 0" />、<InlineMath math="\tau^2 \ge 4\Delta" />：<b>ノード</b>（結節点）。固有値は同符号の実数で、<InlineMath math="\tau < 0" /> ならすべての解が原点に近づき（安定）、<InlineMath math="\tau > 0" /> なら遠ざかる（不安定）。</p>
+                <p>(3) <InlineMath math="\Delta > 0" />、<InlineMath math="\tau^2 < 4\Delta" />、<InlineMath math="\tau \neq 0" />：<b>スパイラル</b>（渦状点）。解は回転しながら、<InlineMath math="\tau < 0" /> なら原点に近づき、<InlineMath math="\tau > 0" /> なら遠ざかる。</p>
+                <p>(4) <InlineMath math="\Delta > 0" />、<InlineMath math="\tau = 0" />：<b>中心</b>（渦心点）。原点以外の解はすべて周期解である。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                これらの分類が固有値の性質からどのように導かれるか、理論的根拠を確認しましょう。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    相似変換 <InlineMath math="\mathbf{x} = P\mathbf{y}" /> によって系をジョルダン標準形 <InlineMath math="\dot{\mathbf{y}} = J\mathbf{y}" /> に帰着させる。
-                    Chapter 2 の結果より、一般解は <InlineMath math="\mathbf{y}(t) = e^{tJ}\mathbf{y}(0)" /> である。
-                </p>
-                <ol className="list-decimal list-inside mt-2 space-y-4">
-                    <li>
-                        <b>実固有値 <InlineMath math="\lambda_1, \lambda_2" /> の場合</b>：
-                        ジョルダン標準形が対角行列（<InlineMath math="\lambda_1 \neq \lambda_2" /> または適当な条件）のとき、
-                        <InlineMath math="y_1(t) = c_1 e_{\lambda_1 t}, \ y_2(t) = c_2 e^{\lambda_2 t}" /> である。
-                        定数項を排除すると <InlineMath math="|y_2| = C |y_1|^{\lambda_2/\lambda_1}" /> という曲線族が得られる。
-                        <ul className="list-disc list-inside ml-6 mt-2">
-                            <li><InlineMath math="\lambda_1, \lambda_2" /> が同符号ならば、すべての軌道は原点へ収束（または遠ざかる）<b>ノード</b>となる。</li>
-                            <li><InlineMath math="\lambda_1, \lambda_2" /> が異符号ならば、一方が無限大へ、他方が 0 へ向かう<b>鞍点</b>となる。</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <b>複素固有値 <InlineMath math="\alpha \pm i\beta \ (\beta \neq 0)" /> の場合</b>：
-                        実数範囲での変換により、標準形は <InlineMath math="J = \begin{pmatrix} \alpha & \beta \\ -\beta & \alpha \end{pmatrix}" /> と書ける。
-                        極座標 <InlineMath math="y_1 = r \cos \theta, \ y_2 = r \sin \theta" /> を導入すると、
-                        <InlineMath math="\dot{r} = \alpha r, \ \dot{\theta} = -\beta" /> となり、解は <InlineMath math="r(t) = r_0 e^{\alpha t}, \ \theta(t) = \theta_0 - \beta t" /> である。
-                        <ul className="list-disc list-inside ml-6 mt-2">
-                            <li><InlineMath math="\alpha \neq 0" /> ならば、回転しながら原点へ近づく（または遠ざかる）<b>焦点（スパイラル）</b>となる。</li>
-                            <li><InlineMath math="\alpha = 0" /> ならば、一定の半径を保ち回転し続ける<b>中心</b>となる。</li>
-                        </ul>
-                    </li>
-                </ol>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="\Delta \neq 0" /> なので 0 は固有値でなく、<InlineMath math="Ax = 0" /> の解は原点だけである。判別式は <InlineMath math="\tau^2 - 4\Delta" /> である。</p>
+                <p>(1) <InlineMath math="\lambda_1\lambda_2 = \Delta < 0" /> なので固有値は実数で <InlineMath math="\lambda_1 < 0 < \lambda_2" /> である。固有ベクトル <InlineMath math="v_1, v_2" /> で <InlineMath math="x_0 = c_1v_1 + c_2v_2" /> と展開すると <InlineMath math="x(t) = c_1e^{\lambda_1t}v_1 + c_2e^{\lambda_2t}v_2" /> であり、<InlineMath math="c_2 \neq 0" /> なら <InlineMath math="|x(t)| \to \infty" /> である。</p>
+                <p>(2) 固有値は実数で、積が正なので同符号、和が <InlineMath math="\tau" /> なのでその符号は <InlineMath math="\tau" /> の符号である。§2.2 から <InlineMath math="e^{At}" /> の成分は <InlineMath math="e^{\lambda_it}" /> または <InlineMath math="te^{\lambda t}" />（重根でジョルダン細胞が 2 次の場合）の線形結合であり、<InlineMath math="\tau < 0" /> ならすべて 0 に近づく。<InlineMath math="\tau > 0" /> なら <InlineMath math="x_0 \neq 0" /> の解は <InlineMath math="e^{-At}" /> について同じ議論から <InlineMath math="t \to -\infty" /> で 0 に近づき、<InlineMath math="t \to \infty" /> では <InlineMath math="|x(t)| \to \infty" /> である。</p>
+                <p>(3)(4) 固有値は <InlineMath math="\alpha \pm i\beta" />（<InlineMath math="\alpha = \tau/2" />、<InlineMath math="\beta > 0" />）である。複素固有ベクトル <InlineMath math="u + iw" /> をとり <InlineMath math="P = (u\;w)" /> とおくと、<InlineMath math="P^{-1}AP = \begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}" /> であり、この行列の指数関数は</p>
+                <BlockMath math="e^{\alpha t}\begin{pmatrix}\cos\beta t&\sin\beta t\\-\sin\beta t&\cos\beta t\end{pmatrix}" />
+                <p>である（問題 2.4 と同様の計算）。よって <InlineMath math="z = P^{-1}x" /> の座標では、解は角速度 <InlineMath math="\beta" /> で回転しながら <InlineMath math="|z(t)| = e^{\alpha t}|z_0|" /> となる。<InlineMath math="\alpha \neq 0" /> ならスパイラル、<InlineMath math="\alpha = 0" /> なら <InlineMath math="z" /> 座標で円、元の座標で楕円を周期 <InlineMath math="2\pi/\beta" /> で回る周期解である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                代表的なパターンである「鞍点」の具体的な挙動を計算してみましょう。
+                代表的な場合を、具体的な行列で確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 3.1-3 (鞍点の例)">
-                <p>
-                    次の行列 <InlineMath math="A" /> を持つ系を考える。
-                    <BlockMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}" />
-                    固有値は <InlineMath math="1, -1" />（異符号の実数）である。一般解は
-                    <BlockMath math="\mathbf{x}(t) = \begin{pmatrix} c_1 e^t \\ c_2 e^{-t} \end{pmatrix}" />
-                    である。これより <InlineMath math="x_1 x_2 = c_1 c_2 = \text{const}" /> が得られ、相平面上では座標軸（安定多様体と不安定多様体）を漸近線とする双曲線群が描かれる。
-                </p>
+            <ContentBox type="example" title="Example 3.1-3 (鞍点)">
+                <p><InlineMath math="A = \mathrm{diag}(1, -1)" /> では <InlineMath math="\Delta = -1 < 0" /> で鞍点である。解は <InlineMath math="x_1 = x_{10}e^t" />、<InlineMath math="x_2 = x_{20}e^{-t}" /> で、<InlineMath math="x_1x_2" /> は一定なので、軌道は双曲線 <InlineMath math="x_1x_2 = c" /> である。<InlineMath math="x_2" /> 軸上の解だけが原点に近づき（安定な直線）、<InlineMath math="x_1" /> 軸上の解は原点から遠ざかる（不安定な直線）。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-4 (安定スパイラル)">
+                <p><InlineMath math="A = \begin{pmatrix}-1&2\\-2&-1\end{pmatrix}" /> では <InlineMath math="\tau = -2" />、<InlineMath math="\Delta = 5" />、<InlineMath math="\tau^2 - 4\Delta = -16 < 0" /> で、安定スパイラルである。<InlineMath math="A = -I + 2B" />、<InlineMath math="B = \begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> で <InlineMath math="I" /> と <InlineMath math="B" /> は可換なので</p>
+                <BlockMath math="e^{At} = e^{-t}\begin{pmatrix}\cos 2t&\sin 2t\\-\sin 2t&\cos 2t\end{pmatrix}" />
+                <p>である。回転行列はノルムを保つので <InlineMath math="|x(t)| = e^{-t}|x_0|" /> であり、解は時計回りに回転しながら原点に近づく。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.1-5 (単振り子の線形化の分類)">
+                <p>Example 3.1-2 の <InlineMath math="Df(0, 0)" /> は <InlineMath math="\tau = 0" />、<InlineMath math="\Delta = 1" /> で中心であり、<InlineMath math="Df(\pi, 0)" /> は <InlineMath math="\Delta = -1" /> で鞍点である。<InlineMath math="(\pi, 0)" /> は双曲型なので、元の系でも真上の平衡点の近くの相図は鞍点の形をしている。<InlineMath math="(0, 0)" /> は双曲型ではないので線形化だけでは判断できないが、エネルギー <InlineMath math="x_2^2/2 - \cos x_1" /> が保存されること（§3.3）から、元の系でも原点のまわりの軌道は閉曲線である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                複素固有値の場合の挙動についても確認します。
+                線形系の分類は、非線形系の平衡点の性質を調べるための基本的な道具になります。次節では「安定」という言葉を厳密に定義します。
             </p>
-
-            <ContentBox type="example" title="Example 3.1-4 (安定スパイラルの例)">
-                <p>
-                    行列 <InlineMath math="A = \begin{pmatrix} -1 & 2 \\ -2 & -1 \end{pmatrix}" /> の固有値は <InlineMath math="-1 \pm 2i" /> である。
-                    実部 <InlineMath math="-1" /> が負であるため、軌道は原点に吸い込まれるが、虚部 <InlineMath math="2" /> によって回転が加わる。
-                    具体的に <InlineMath math="e^{tA} = e^{-t} \begin{pmatrix} \cos 2t & \sin 2t \\ -\sin 2t & \cos 2t \end{pmatrix}" /> となり、振幅が減衰しながら回転する様子がわかる。
-                </p>
-            </ContentBox>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>自律系</b>の平衡点は <InlineMath math="\mathbf{f}(\mathbf{x}) = \mathbf{0}" /> を解くことで得られる。</li>
-                    <li>非線形系は平衡点周りで<b>ヤコビ行列</b>を用いて線形近似（線形化）できる。</li>
-                    <li>2 次元の相平面は、固有値の性質（実・複素、正・負）によって<b>ノード・鞍点・スパイラル・中心</b>の 4 つに大別される。</li>
+                    <li>自律系 <InlineMath math="x' = f(x)" /> の平衡点は <InlineMath math="f(x^*) = 0" /> の点であり、その近くはヤコビ行列による線形化で近似される。</li>
+                    <li>2 次元線形系は、<InlineMath math="\tau = \mathrm{tr}A" /> と <InlineMath math="\Delta = \det A" /> によって鞍点、ノード、スパイラル、中心に分類される。</li>
+                    <li><InlineMath math="\Delta > 0" /> のとき、<InlineMath math="\tau < 0" /> なら安定、<InlineMath math="\tau > 0" /> なら不安定である。</li>
+                    <li>双曲型平衡点では線形化が局所的な相図を正しく表すが、中心のように実部 0 の固有値があると線形化では決まらない。</li>
                 </ul>
             </ContentBox>
         </section>

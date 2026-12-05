@@ -5,128 +5,139 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function FFTApplicationsSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                高速フーリエ変換 (FFT) は、単なる周波数解析の道具に留まらず、計算科学のあらゆる場面で応用されています。本節では、数理的な応用としての多項式乗算と、デジタル信号処理の要となるサンプリング定理について学びます。
+            <p className="leading-relaxed">
+                FFT の応用は多岐にわたりますが、この節では2つの話題を取り上げます。1つは循環畳み込み定理を使った多項式や整数の高速な乗算、もう1つは連続な信号を標本化したときに何が失われ、何が保たれるかという問題（エイリアシングとサンプリング定理）です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">多項式の高速乗算</h2>
 
-            <ContentBox type="theorem" title="Theorem 5.4-1 (FFT を用いた多項式乗算)">
-                <p>
-                    次数の和が <InlineMath math="N-1" /> 未満となる 2 つの多項式 <InlineMath math="A(x), B(x)" /> の積 <InlineMath math="C(x)" /> の係数列は、それぞれの係数列を長さ <InlineMath math="N" /> に拡張して FFT し、成分ごとの積をとった後に IFFT を施すことで得られる。
-                </p>
+            <p className="leading-relaxed">
+                多項式 <InlineMath math="a(x) = \sum_{j=0}^pa_jx^j" /> と <InlineMath math="b(x) = \sum_{j=0}^qb_jx^j" /> の積の係数は <InlineMath math="c_n = \sum_ma_mb_{n-m}" /> であり、通常の（線形な）畳み込みです。循環畳み込みとの違いは添字の折り返しですが、十分な長さまで 0 を詰めれば折り返しは起きません。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 5.4-1 (ゼロ詰めによる線形畳み込み)">
+                <p><InlineMath math="N \ge p + q + 1" /> とし、長さ <InlineMath math="N" /> の列 <InlineMath math="\tilde{a} = (a_0, \ldots, a_p, 0, \ldots, 0)" />、<InlineMath math="\tilde{b} = (b_0, \ldots, b_q, 0, \ldots, 0)" /> を作る。このとき、<InlineMath math="0 \le n \le N-1" /> について <InlineMath math="(\tilde{a} \circledast \tilde{b})_n" /> は積 <InlineMath math="a(x)b(x)" /> の <InlineMath math="x^n" /> の係数 <InlineMath math="c_n" /> に等しい。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    多項式の積は、係数列の <b>線形畳み込み</b> に対応する。
-                </p>
-                <p>
-                    長さ <InlineMath math="N" /> の DFT による畳み込み定理（Theorem 5.2-2）は循環畳み込みを与えるが、結果の次数（次数の和）よりも大きな <InlineMath math="N" /> でゼロパディングを行うことで、循環が起きる前に計算を終えることができる。これにより、循環畳み込みの結果が線形畳み込みの結果と一致し、多項式の積が正しく求まる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="(\tilde{a} \circledast \tilde{b})_n = \sum_{m=0}^{p}a_m\tilde{b}_{(n-m) \bmod N}" /> である。<InlineMath math="m \le n" /> の項では添字は <InlineMath math="n - m" /> であり、<InlineMath math="c_n" /> の項 <InlineMath math="a_mb_{n-m}" /> に一致する（<InlineMath math="n - m > q" /> なら両方 0）。<InlineMath math="m > n" /> の項では添字は <InlineMath math="n - m + N" /> であり、</p>
+                <BlockMath math="n - m + N \ge N - p \ge q + 1" />
+                <p>なので <InlineMath math="\tilde{b}_{n-m+N} = 0" /> である。一方 <InlineMath math="c_n" /> にも <InlineMath math="m > n" /> の項はない。よって両者は一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                数千次、数万次の多項式どうしの掛け算を愚直に行うと、計算量は <InlineMath math="O(N^2)" /> となります。しかし、FFT を用いることでこれを劇的に高速化できます。
+            <p className="leading-relaxed">
+                長さが足りないと何が起きるかも含めて、具体例で確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 5.4-1 (多項式乗算の具体例)">
-                <p>
-                    <InlineMath math="A(x) = 1+2x+3x^2" /> と <InlineMath math="B(x) = 4+5x+6x^2" /> の積を求めます。
-                </p>
-                <ol className="list-decimal list-inside space-y-2">
-                    <li>結果の次数は 4 なので、長さ 6 以上の FFT を用います。係数列を <InlineMath math="[1,2,3,0,0,0]" /> と <InlineMath math="[4,5,6,0,0,0]" /> とします。</li>
-                    <li>それぞれを FFT し、成分ごとに掛け合わせ、負の IFFT を施します。</li>
-                    <li>結果として係数列 <InlineMath math="[4, 13, 28, 27, 18, 0]" /> が得られ、これは多項式 <InlineMath math="4+13x+28x^2+27x^3+18x^4" /> に対応します。</li>
-                </ol>
-                <p>
-                    巨大な整数の乗算も、このように各桁を多項式の係数とみなすことで <InlineMath math="O(N \log N)" /> で計算可能となります。
-                </p>
+            <ContentBox type="example" title="Example 5.4-1 (多項式の積と折り返し)">
+                <p><InlineMath math="(1 + 2x + 3x^2)(4 + 5x + 6x^2)" /> の係数は</p>
+                <BlockMath math="\begin{aligned} c &= (4,\ 5 + 8,\ 6 + 10 + 12,\ 12 + 15,\ 18) \\ &= (4, 13, 28, 27, 18) \end{aligned}" />
+                <p>であり、積は <InlineMath math="4 + 13x + 28x^2 + 27x^3 + 18x^4" /> である。<InlineMath math="p = q = 2" /> なので <InlineMath math="N \ge 5" /> が必要であり、たとえば <InlineMath math="N = 8" /> でゼロ詰めすれば循環畳み込みはこの係数列（に 0 を3つ続けたもの）になる。</p>
+                <p><InlineMath math="N = 4" /> で計算すると、<InlineMath math="x^4" /> の係数 18 が添字 <InlineMath math="4 \equiv 0" /> に折り返して定数項に加わり、<InlineMath math="(22, 13, 28, 27)" /> となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                循環畳み込み定理（Theorem 5.2-1）と FFT を組み合わせると、多項式の積が高速に求まります。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 5.4-1 (高速乗算の計算量)">
+                <p>次数が <InlineMath math="n" /> 未満の2つの多項式の積の係数は、<InlineMath math="O(n\log n)" /> 回の複素演算で求まる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="N" /> を <InlineMath math="2n" /> 以上の最小の2の冪とすると <InlineMath math="2n \le N < 4n" /> であり、<InlineMath math="N \ge 2n - 1" /> なので Proposition 5.4-1 が使える。2つの係数列の FFT（2回）、成分ごとの積（<InlineMath math="N" /> 回）、逆 FFT（1回、Proposition 5.3-1）を行えば、Theorem 5.2-1 と Theorem 5.1-1 により積の係数が得られる。Theorem 5.3-2 より演算回数は <InlineMath math="3\cdot\frac{3}{2}N\log_2N + O(N) = O(n\log n)" /> である。直接計算の <InlineMath math="n^2" /> 回と比べて、<InlineMath math="n" /> が大きいとき大幅に少ない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                整数は「<InlineMath math="x = 10" /> を代入した多項式」とみなせるので、同じ方法で掛け算ができます。巨大な整数の乗算や円周率の多桁計算で実際に使われている考え方です。
+            </p>
+
+            <ContentBox type="example" title="Example 5.4-2 (整数の乗算)">
+                <p><InlineMath math="123 = 3 + 2\cdot 10 + 1\cdot 10^2" />、<InlineMath math="456 = 6 + 5\cdot 10 + 4\cdot 10^2" /> とみて、係数列 <InlineMath math="(3, 2, 1)" /> と <InlineMath math="(6, 5, 4)" /> の畳み込みを計算すると</p>
+                <BlockMath math="\begin{aligned} &(18,\ 15 + 12,\ 12 + 10 + 6,\ 8 + 5,\ 4) \\ &\quad= (18, 27, 28, 13, 4) \end{aligned}" />
+                <p>である。下の桁から繰り上がりを処理すると、<InlineMath math="18 \to 8" />（繰り上がり 1）、<InlineMath math="28 \to 8" />（2）、<InlineMath math="30 \to 0" />（3）、<InlineMath math="16 \to 6" />（1）、<InlineMath math="5" /> となり、<InlineMath math="123 \times 456 = 56088" /> を得る。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">サンプリング定理とエイリアシング</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">エイリアシングとサンプリング定理</h2>
 
-            <p>
-                連続信号を離散信号に変換する際、どれだけ細かい間隔でサンプリングすれば「元の情報を失わずに済むか」という問いに対する答えが <b>サンプリング定理</b> です。
+            <p className="leading-relaxed">
+                §5.1 の Remark で、標本列の DFT はフーリエ係数の近似であると述べました。その誤差の正確な形が次の公式です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.4-2 (ナイキスト・シャノンのサンプリング定理)">
-                <p>
-                    信号に含まれる最高周波数成分を <InlineMath math="f_{\text{max}}" /> とするとき、サンプリング周波数 <InlineMath math="f_s" /> が次を満たすならば、
-                </p>
-                <BlockMath math="f_s > 2 f_{\text{max}}" />
-                <p>
-                    離散化されたデータから元の連続信号を <b>完全に</b> 復元することができる。この <InlineMath math="2 f_{\text{max}}" /> をナイキスト周波数と呼ぶ。
-                </p>
+            <ContentBox type="proposition" title="Proposition 5.4-2 (エイリアシング公式)">
+                <p><InlineMath math="f(x) = \sum_{m\in\mathbb{Z}}c_me^{imx}" /> で、<InlineMath math="\sum_m|c_m| < \infty" /> とする。<InlineMath math="x_n = f(2\pi n/N)" />（<InlineMath math="n = 0, \ldots, N-1" />）の DFT を <InlineMath math="X" /> とすると、すべての <InlineMath math="k" /> について次が成り立つ。</p>
+                <BlockMath math="\frac{X_k}{N} = \sum_{j\in\mathbb{Z}}c_{k+jN}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    時間領域でのサンプリング（間隔 <InlineMath math="T = 1/f_s" />）は、インパルス列 <InlineMath math="\sum_{n} \delta(t-nT)" /> との積に対応する。これをフーリエ変換すると、周波数領域では周期 <InlineMath math="f_s" /> ごとに元のスペクトル <InlineMath math="\hat{f}(\xi)" /> が複製されて並ぶ（ボアソンの和公式）。
-                </p>
-                <BlockMath math="\hat{f}_{\text{sample}}(\xi) = \frac{1}{T} \sum_{k=-\infty}^{\infty} \hat{f}(\xi - k f_s)" />
-                <p>
-                    もし <InlineMath math="f_s > 2 f_{\text{max}}" /> ならば、複製された各スペクトルは重なり合わない。したがって、理想的なローパスフィルタ（遮断周波数 <InlineMath math="f_s/2" />）を掛けることで、中心にある元のスペクトルのみを取り出し、元の連続信号を完全に復元できる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="e^{im\cdot 2\pi n/N} = \omega_N^{-mn}" /> なので <InlineMath math="x_n = \sum_mc_m\omega_N^{-mn}" /> である。<InlineMath math="n" /> についての和は有限和なので、和の順序を交換して</p>
+                <BlockMath math="X_k = \sum_mc_m\sum_{n=0}^{N-1}\omega_N^{n(k-m)}" />
+                <p>となる。Lemma 5.1-1 より内側の和は、<InlineMath math="m \equiv k \pmod N" /> のとき <InlineMath math="N" />、それ以外は 0 である。<InlineMath math="m = k + jN" /> と書けばよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="remark" title="エイリアシング現象">
-                <p>
-                    サンプリングが不十分（<InlineMath math="f_s \leq 2 f_{\text{max}}" />）な場合、高周波成分が低周波成分として「化けて」現れてしまいます。これを <b>エイリアシング（折り返し雑音）</b> と呼びます。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 5.4-2 (エイリアシングの数値例)">
-                <p>
-                    <InlineMath math="f(t) = \sin(2\pi \cdot 3t)" /> （3 Hz）の信号を、サンプリング周波数 <InlineMath math="f_s = 4" /> Hz で標本化するとします。
-                </p>
-                <p>
-                    ナイキスト条件 <InlineMath math="f_s > 2 \cdot 3 = 6" /> を満たしておらず、実際に得られる離散データは <InlineMath math="\sin(2\pi \cdot 1t)" /> （1 Hz）の成分として観測されます。高域の 3 Hz が、サンプリング周波数の半分（2 Hz）で「折り返され」、1 Hz に化けてしまったのです。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="スペクトル解析の広範な応用">
-                <p>
-                    FFT による高速な周波数解析は、現代の科学技術のあらゆる場面で利用されています：
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li><b>音声工学</b>：音声のピッチ（基本周波数）検出や、スペクトログラムによる声紋分析。</li>
-                    <li><b>医療画像処理</b>：MRI や CT スキャンにおける、計測データ（k空間データ）からの画像構成。</li>
-                    <li><b>通信工学</b>：OFDM（直交周波数分割多重）による Wi-Fi や 5G 通信の多重化。</li>
-                    <li><b>計測工学</b>：サンプリング前のアンチエリアスフィルタの設計や、振動解析による構造物の異常検知。</li>
-                </ul>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">実用上の注意：窓関数</h2>
-
-            <p>
-                有限個のデータのみを取り出す操作は、実質的に信号に「箱型関数」を掛けていることになります。これが原因で、スペクトルに「漏れ（リーケッジ）」が生じることがあります。
+            <p className="leading-relaxed">
+                この公式は、標本化によって周波数 <InlineMath math="k" /> と <InlineMath math="k + jN" /> の成分が区別できなくなることを示しています。この現象を<b>エイリアシング（aliasing）</b>といいます。
             </p>
 
-            <ContentBox type="remark" title="窓関数の役割">
-                <p>
-                    データの端を滑らかにゼロに近づける <b>ハニング窓</b> や <b>ハミング窓</b> などの窓関数を適用することで、解析精度の向上を図るのが一般的です。これは、§3 で学んだ「畳み込みによる平滑化」の実装上の現れとも言えます。
-                </p>
+            <ContentBox type="example" title="Example 5.4-3 (区別できない2つの余弦波)">
+                <p><InlineMath math="N = 4" /> で <InlineMath math="\cos 3x" /> を標本化すると <InlineMath math="x_n = \cos(3\pi n/2) = (1, 0, -1, 0)" /> であり、<InlineMath math="\cos x" /> の標本 <InlineMath math="\cos(\pi n/2) = (1, 0, -1, 0)" /> と全く同じになる。エイリアシング公式では、<InlineMath math="\cos 3x" /> の係数 <InlineMath math="c_{\pm 3} = 1/2" /> が <InlineMath math="k = 1" />（<InlineMath math="-3 + 4 = 1" />）と <InlineMath math="k = 3" /> に現れ、<InlineMath math="X/4 = (0, 1/2, 0, 1/2)" /> となる。これは Example 5.2-5 の結果と一致する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                逆に、関数の周波数が限られていて標本化が十分に細かければ、標本値から関数全体を完全に復元できます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 5.4-1 (シャノンのサンプリング定理)">
+                <p><InlineMath math="\Omega > 0" /> とし、<InlineMath math="f \in L^2(\mathbb{R})" /> の変換 <InlineMath math="\mathcal{F}f" /> が <InlineMath math="[-\Omega, \Omega]" /> の外でほとんど至るところ 0 であるとする。このとき <InlineMath math="f" /> は連続関数とほとんど至るところ等しく、その連続関数（同じく <InlineMath math="f" /> と書く）について</p>
+                <BlockMath math="f(x) = \sum_{n\in\mathbb{Z}}f\Big(\frac{n\pi}{\Omega}\Big)\frac{\sin(\Omega x - n\pi)}{\Omega x - n\pi}" />
+                <p>が成り立つ（<InlineMath math="\Omega x = n\pi" /> では分数を 1 と読む）。級数の対称部分和 <InlineMath math="\sum_{|n|\le K}" /> は <InlineMath math="\mathbb{R}" /> 上で一様に収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>Step 1（連続性）</b>：<InlineMath math="g = \mathcal{F}f" /> とおく。<InlineMath math="g" /> は <InlineMath math="[-\Omega, \Omega]" /> の外で 0 の <InlineMath math="L^2" /> 関数なので、コーシー＝シュワルツの不等式より可積分でもある。プランシュレルの定理（Theorem 3.4-2 (3)）より <InlineMath math="f = \mathcal{F}^{-1}g = \check{g}" /> なので、ほとんど至るところ</p>
+                <BlockMath math="f(x) = \frac{1}{2\pi}\int_{-\Omega}^{\Omega}g(\xi)e^{ix\xi}\,d\xi" />
+                <p>であり、右辺は <InlineMath math="x" /> の連続関数である。</p>
+                <p><b>Step 2（フーリエ級数展開）</b>：<InlineMath math="g" /> を区間 <InlineMath math="[-\Omega, \Omega]" /> 上で周期 <InlineMath math="2\Omega" /> のフーリエ級数に展開する（§2.1）。関数系 <InlineMath math="e^{-in\pi\xi/\Omega}" />（<InlineMath math="n \in \mathbb{Z}" />）に関する係数は、Step 1 の式から</p>
+                <BlockMath math="a_n = \frac{1}{2\Omega}\int_{-\Omega}^{\Omega}g(\xi)e^{in\pi\xi/\Omega}\,d\xi = \frac{\pi}{\Omega}f\Big(\frac{n\pi}{\Omega}\Big)" />
+                <p>となり、標本値で表される。Theorem 1.3-1（を区間 <InlineMath math="[-\Omega, \Omega]" /> に変換したもの）より、<InlineMath math="g_K = \sum_{|n|\le K}a_ne^{-in\pi\xi/\Omega}" /> は <InlineMath math="L^2([-\Omega, \Omega])" /> で <InlineMath math="g" /> に収束する。</p>
+                <p><b>Step 3（項別積分）</b>：<InlineMath math="f_K(x) = \frac{1}{2\pi}\int_{-\Omega}^{\Omega}g_K(\xi)e^{ix\xi}d\xi" /> とおくと、コーシー＝シュワルツの不等式より</p>
+                <BlockMath math="|f(x) - f_K(x)| \le \frac{1}{2\pi}\|g - g_K\|_{L^2[-\Omega,\Omega]}\sqrt{2\Omega}" />
+                <p>であり、右辺は <InlineMath math="x" /> によらず 0 に収束する。<InlineMath math="f_K" /> の各項は</p>
+                <BlockMath math="\begin{aligned} &\frac{a_n}{2\pi}\int_{-\Omega}^{\Omega}e^{i(x - n\pi/\Omega)\xi}\,d\xi \\ &\quad= \frac{a_n}{2\pi}\cdot\frac{2\sin(\Omega x - n\pi)}{x - n\pi/\Omega} \end{aligned}" />
+                <p>であり、<InlineMath math="a_n" /> を代入すると主張の級数の項 <InlineMath math="f(n\pi/\Omega)\frac{\sin(\Omega x - n\pi)}{\Omega x - n\pi}" /> になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                定理の条件を、時間 <InlineMath math="t" />（秒）と周波数（Hz）の言葉で言い換えます。最高周波数が <InlineMath math="F" /> Hz のとき <InlineMath math="\Omega = 2\pi F" /> であり、標本化の間隔 <InlineMath math="\pi/\Omega = 1/(2F)" /> 秒、すなわち毎秒 <InlineMath math="2F" /> 回（ナイキスト周波数）以上で標本化すれば復元できます。この条件を満たさないと、エイリアシングが起きます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.4-4 (標本化が粗すぎる場合)">
+                <p>周波数 3 Hz の正弦波 <InlineMath math="\sin(2\pi\cdot 3t)" /> を毎秒 4 回（<InlineMath math="t = n/4" />）標本化すると</p>
+                <BlockMath math="\sin\Big(\frac{3\pi n}{2}\Big) = \sin\Big(2\pi n - \frac{\pi n}{2}\Big) = -\sin\Big(2\pi\cdot 1\cdot\frac{n}{4}\Big)" />
+                <p>となり、符号を反転した 1 Hz の正弦波と全く同じ標本列になる。3 Hz の信号を復元するには毎秒 6 回より多い標本化が必要であり、毎秒 4 回では 3 Hz の成分が <InlineMath math="3 - 4 = -1" /> Hz の成分に化けて見える。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                実際の信号処理では、これらの結果を踏まえて標本化の手順が設計されます。
+            </p>
+
+            <ContentBox type="remark" title="実用上の注意と応用">
+                <p>現実の信号は厳密に帯域制限されていないので、標本化の前に<b>アンチエイリアスフィルタ</b>（ローパスフィルタ）で高い周波数の成分を除いてから標本化します。たとえば CD の音声は毎秒 44100 回で標本化されており、人の可聴域（約 20 kHz まで）を復元できるように選ばれています。標本化した信号の FFT によるスペクトル解析は、音声認識、地震波の解析、MRI の画像再構成（2次元・3次元の FFT）など、多くの分野で使われています。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.4 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>FFT は、単なる周波数解析を超えて、多項式乗算などの計算アルゴリズムの高速化に貢献している。</li>
-                    <li>サンプリング定理は、アナログ信号をデジタル化する際の理論的な限界と方法論を規定する。</li>
-                    <li>エイリアシングやリーケッジ等の現実的な問題を回避するために、フィルタや窓関数の理解が不可欠である。</li>
-                    <li>本章で学んだ離散フーリエ解析の知識は、現代のあらゆる工学・科学分野における「データの目」となっている。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>次数 <InlineMath math="p" />、<InlineMath math="q" /> の多項式の係数列を長さ <InlineMath math="N \ge p + q + 1" /> にゼロ詰めすると、循環畳み込みが積の係数に一致し、FFT により <InlineMath math="O(n\log n)" /> で積が求まる。</li>
+                    <li>標本列の DFT を <InlineMath math="N" /> で割ると、<InlineMath math="N" /> ずつ離れたフーリエ係数の和 <InlineMath math="\sum_jc_{k+jN}" /> になる（エイリアシング）。</li>
+                    <li>変換が <InlineMath math="[-\Omega, \Omega]" /> に台を持つ <InlineMath math="L^2" /> 関数は、間隔 <InlineMath math="\pi/\Omega" /> の標本値から sinc 関数の級数で一様に復元される（サンプリング定理）。</li>
                 </ul>
             </ContentBox>
         </section>

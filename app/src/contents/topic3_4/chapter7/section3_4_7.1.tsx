@@ -5,132 +5,95 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ZTransformDefinitionSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前章で学んだラプラス変換は、連続時間信号やシステムの解析において強力なツールでした。しかし、デジタル信号処理や計算機による制御など、現代の技術の多くは<b>離散時間</b>で動作しています。
-            </p>
-            <p>
-                離散時間信号（数列）に対して、ラプラス変換と同様の役割を果たすのが <b>z 変換</b> です。z 変換は、数列を複素平面上のべき級数として表現することで、差分方程式を代数方程式に変換し、システムの安定性や応答特性を視覚的に理解することを可能にします。
+            <p className="leading-relaxed">
+                デジタル信号処理やディジタル制御では、信号は時刻 <InlineMath math="n = \ldots, -1, 0, 1, 2, \ldots" /> での値の列として扱われます。ラプラス変換が連続時間の信号を複素関数に変えるように、<InlineMath math="z" /> 変換は数列を複素関数（ローラン級数）に変えます。数列の性質は、関数が正則になる領域の形と特異点の位置に反映されます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">z 変換の定義と基本例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="z" /> 変換の定義と基本例</h2>
 
-            <p>
-                z 変換は、離散時間信号 <InlineMath math="\{x_n\}" /> を複素変数 <InlineMath math="z" /> のべき級数へと写像する操作です。これは、連続時間信号をサンプリングしてラプラス変換を施した際の、変数変換 <InlineMath math="z = e^{sT}" /> に対応しています。
+            <p className="leading-relaxed">
+                数列の各項を <InlineMath math="z^{-n}" /> の係数とする級数を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.1-1 (z 変換)">
-                <p>
-                    離散時間信号（数列）<InlineMath math="\{x_n\}_{n \in \mathbb{Z}}" /> に対し、その <b>z 変換</b> <InlineMath math="X(z)" /> を次のように定義する：
-                </p>
-                <BlockMath math="X(z) = \mathcal{Z}[x_n] = \sum_{n=-\infty}^\infty x_n z^{-n}" />
-                <p>
-                    ここで <InlineMath math="z" /> は複素数である。特に <InlineMath math="n \geq 0" /> の範囲のみを考える場合を <b>一側 z 変換</b> と呼び、デジタル制御などの因果的システムでは主にこちらが用いられる。
-                </p>
+            <ContentBox type="definition" title={<span>Definition 7.1-1 (<InlineMath math="z" /> 変換)</span>}>
+                <p>複素数列 <InlineMath math="x = (x_n)_{n\in\mathbb{Z}}" /> に対して</p>
+                <BlockMath math="X(z) = \sum_{n=-\infty}^{\infty}x_nz^{-n}" />
+                <p>を <InlineMath math="x" /> の <b><InlineMath math="z" /> 変換（z-transform）</b>といい、<InlineMath math="\mathcal{Z}[x]" /> と書く。級数が収束する <InlineMath math="z \neq 0" /> で定義される。<InlineMath math="n < 0" /> で <InlineMath math="x_n = 0" /> となる列を<b>因果的（causal）</b>という。<InlineMath math="n \ge 0" /> の項だけの和 <InlineMath math="X_+(z) = \sum_{n=0}^{\infty}x_nz^{-n}" /> を<b>片側 <InlineMath math="z" /> 変換</b>という。</p>
             </ContentBox>
 
-            <p>
-                基本的な信号に対して z 変換を計算してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 7.1-1 (単位インパルスの z 変換)">
-                <p>
-                    <b>単位インパルス信号</b> <InlineMath math="x_n = \delta_{n,0}" />（<InlineMath math="n=0" /> のとき 1、それ以外は 0）の z 変換は次のようになる：
-                </p>
-                <BlockMath math="X(z) = \sum_{n=-\infty}^\infty \delta_{n,0} z^{-n} = 1 \cdot z^0 = 1" />
-                <p>
-                    これは全複素平面上で収束し、ラプラス変換における <InlineMath math="\mathcal{L}[\delta(t)] = 1" /> に対応している。インパルス信号は、すべての周波数成分（すべての <InlineMath math="z" />）を等しく含んでいることを意味する。
-                </p>
+            <ContentBox type="example" title="Example 7.1-1 (単位インパルス)">
+                <p><InlineMath math="n = 0" /> で 1、それ以外で 0 となる列 <InlineMath math="\delta_n" /> を単位インパルスという。<InlineMath math="z" /> 変換は <InlineMath math="\mathcal{Z}[\delta] = 1" /> であり、すべての <InlineMath math="z \neq 0" /> で収束する。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.1-2 (単位ステップ関数の z 変換)">
-                <p>
-                    <b>単位ステップ信号</b> <InlineMath math="x_n = u[n]" />（<InlineMath math="n \geq 0" /> で 1、<InlineMath math="n < 0" /> で 0）の一側 z 変換は次のようになる：
-                </p>
-                <BlockMath math="X(z) = \sum_{n=0}^\infty 1 \cdot z^{-n} = 1 + z^{-1} + z^{-2} + \cdots" />
-                <p>
-                    これは初項 1、公比 <InlineMath math="z^{-1}" /> の等比級数である。公比の絶対値が 1 未満、すなわち <InlineMath math="|z| > 1" /> のときに収束し、次のようになる：
-                </p>
-                <BlockMath math="X(z) = \frac{1}{1 - z^{-1}} = \frac{z}{z-1} \quad (|z| > 1)" />
-                <p>
-                    これはラプラス変換における <InlineMath math="\text{Re}(s) > 0" /> での <InlineMath math="\mathcal{L}[H(t)] = 1/s" /> に対応する結果である。
-                </p>
+            <ContentBox type="example" title="Example 7.1-2 (単位ステップ)">
+                <p><InlineMath math="n \ge 0" /> で 1、<InlineMath math="n < 0" /> で 0 となる列 <InlineMath math="u_n" /> を単位ステップという。<InlineMath math="|z| > 1" /> のとき等比級数の和から</p>
+                <BlockMath math="\mathcal{Z}[u](z) = \sum_{n=0}^{\infty}z^{-n} = \frac{1}{1 - z^{-1}} = \frac{z}{z - 1}" />
+                <p>であり、<InlineMath math="|z| \le 1" /> では級数は収束しない。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-3 (有限列)">
+                <p><InlineMath math="x_0 = 1" />、<InlineMath math="x_1 = 2" />、<InlineMath math="x_2 = 3" />、それ以外 0 の列の変換は <InlineMath math="X(z) = 1 + 2z^{-1} + 3z^{-2}" /> であり、すべての <InlineMath math="z \neq 0" /> で収束する。有限列の変換は <InlineMath math="z^{-1}" /> の多項式（両側に有限なら <InlineMath math="z" /> と <InlineMath math="z^{-1}" /> の多項式）である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">収束域と因果的・非因果的信号</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束域</h2>
 
-            <p>
-                ラプラス変換と同様に、z 変換の定義式である無限級数が収束するためには、変数 <InlineMath math="z" /> が特定の範囲にある必要があります。
+            <p className="leading-relaxed">
+                <InlineMath math="z" /> 変換は式だけでは列を決めず、どこで収束するかを合わせて考える必要があります（Example 7.1-4 で見ます）。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.1-2 (収束域：ROC)">
-                <p>
-                    z 変換の級数 <InlineMath math="\sum x_n z^{-n}" /> が絶対収束するような複素平面上の領域を <b>収束域 (Region of Convergence; ROC)</b> と呼ぶ。
-                </p>
-                <p>
-                    一般に、ROC は原点を中心とした円環領域 <InlineMath math="r_{min} < |z| < r_{max}" /> の形をとる。z 変換を扱う際には、代数式 <InlineMath math="X(z)" /> だけでなく、ROC を明示することが不可欠である。
-                </p>
+            <ContentBox type="definition" title="Definition 7.1-2 (収束域)">
+                <p>級数 <InlineMath math="\sum_n|x_n||z|^{-n}" /> が収束する <InlineMath math="z \neq 0" /> の全体を、<InlineMath math="z" /> 変換の<b>収束域（region of convergence, ROC）</b>という。</p>
             </ContentBox>
 
-            <p>
-                なぜ ROC が重要なのか、代数的表現が同じでも ROC が異なる例を見てみましょう。
+            <ContentBox type="example" title="Example 7.1-4 (同じ式で収束域の異なる2つの列)">
+                <p><InlineMath math="a \neq 0" /> とする。</p>
+                <p>(1) 因果的な列 <InlineMath math="x_n = a^nu_n" /> では、<InlineMath math="|z| > |a|" /> で</p>
+                <BlockMath math="X(z) = \sum_{n=0}^{\infty}\Big(\frac{a}{z}\Big)^n = \frac{z}{z - a}" />
+                <p>である。</p>
+                <p>(2) 反因果的な列 <InlineMath math="x_n = -a^nu_{-n-1}" />（<InlineMath math="n \le -1" /> で <InlineMath math="-a^n" />）では、<InlineMath math="m = -n" /> とおくと <InlineMath math="|z| < |a|" /> で</p>
+                <BlockMath math="X(z) = -\sum_{m=1}^{\infty}\Big(\frac{z}{a}\Big)^m = -\frac{z/a}{1 - z/a} = \frac{z}{z - a}" />
+                <p>である。2つの列の変換は同じ式だが、収束域 <InlineMath math="|z| > |a|" /> と <InlineMath math="|z| < |a|" /> が異なる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-5 (両側に広がる列)">
+                <p><InlineMath math="x_n = (1/2)^{|n|}" /> とする。<InlineMath math="n \ge 0" /> の部分は <InlineMath math="|z| > 1/2" /> で <InlineMath math="\frac{z}{z - 1/2}" />、<InlineMath math="n \le -1" /> の部分は <InlineMath math="\sum_{m\ge 1}(z/2)^m = \frac{z}{2 - z}" />（<InlineMath math="|z| < 2" />）である。よって収束域は <InlineMath math="1/2 < |z| < 2" /> であり</p>
+                <BlockMath math="X(z) = \frac{z}{z - 1/2} - \frac{z}{z - 2} = \frac{-\frac{3}{2}z}{(z - 1/2)(z - 2)}" />
+                <p>である。極 <InlineMath math="1/2" /> と <InlineMath math="2" /> が、収束域の内側と外側の境界を与えている。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                これらの例では、収束域はいずれも円環の形をしていました。一般に次が成り立ちます。
             </p>
 
-            <ContentBox type="example" title="Example 7.1-3 (因果的信号と非因果的信号の比較)">
-                <ol className="list-decimal list-inside space-y-4">
-                    <li>
-                        <b>因果的（右側）信号</b>：<InlineMath math="x_n = a^n u[n]" />
-                        <BlockMath math="X(z) = \sum_{n=0}^\infty a^n z^{-n} = \frac{1}{1 - az^{-1}} = \frac{z}{z-a} \quad (|z| > |a|)" />
-                    </li>
-                    <li>
-                        <b>非因果的（左側）信号</b>：<InlineMath math="y_n = -a^n u[-n-1]" />
-                        <BlockMath math="\begin{aligned} Y(z) &= \sum_{n=-\infty}^{-1} -a^n z^{-n} = -\sum_{m=1}^\infty a^{-m} z^{m} = - \frac{a^{-1}z}{1 - a^{-1}z} \\ &= \frac{z}{z-a} \quad (|z| < |a|) \end{aligned}" />
-                    </li>
-                </ol>
-                <p>
-                    このように、<InlineMath math="X(z)" /> と <InlineMath math="Y(z)" /> は同じ代数式を与えるが、ROC が全く異なる。ROC を指定しなければ、元の信号を一意に復元することができない。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.1-1 (収束域の構造)">
+                <p>数列 <InlineMath math="x" /> に対して</p>
+                <BlockMath math="r_1 = \limsup_{n\to\infty}|x_n|^{1/n}, \qquad \frac{1}{r_2} = \limsup_{n\to\infty}|x_{-n}|^{1/n}" />
+                <p>とおく（右辺が 0 なら <InlineMath math="r_2 = \infty" />）。<InlineMath math="r_1 < r_2" /> ならば、収束域は円環 <InlineMath math="r_1 < |z| < r_2" /> を含み、閉円環 <InlineMath math="r_1 \le |z| \le r_2" /> に含まれる。<InlineMath math="X" /> は開円環 <InlineMath math="r_1 < |z| < r_2" /> で正則であり、級数 <InlineMath math="\sum x_nz^{-n}" /> はそこでの <InlineMath math="X" /> のローラン展開である。<InlineMath math="r_1 > r_2" /> ならば収束域は空である。</p>
             </ContentBox>
 
-            <p>
-                ROC の位置は、システムの安定性とも密接に関係しています。
+            <ContentBox type="proof" title="Proof">
+                <p>級数を <InlineMath math="n \ge 0" /> の部分 <InlineMath math="\sum_{n\ge 0}x_nw^n" />（<InlineMath math="w = 1/z" />）と、<InlineMath math="n < 0" /> の部分 <InlineMath math="\sum_{m\ge 1}x_{-m}z^m" /> に分ける。コーシー＝アダマールの公式により、前者は <InlineMath math="|w| < 1/r_1" />（すなわち <InlineMath math="|z| > r_1" />）で絶対収束し、<InlineMath math="|z| < r_1" /> では項が有界でないので発散する。後者は <InlineMath math="|z| < r_2" /> で絶対収束し、<InlineMath math="|z| > r_2" /> で発散する。両方が絶対収束する範囲が収束域なので、主張の包含関係が従う。冪級数は収束円の内部で正則なので、前者は <InlineMath math="|z| > r_1" /> で、後者は <InlineMath math="|z| < r_2" /> で <InlineMath math="z" /> の正則関数であり、<InlineMath math="X" /> は円環で正則である。円環で正則な関数のローラン展開は一意なので（3-2 複素解析I）、この級数は <InlineMath math="X" /> のローラン展開である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                以上の例から、収束域の形と列の性質の関係が読み取れます。
             </p>
 
-            <ContentBox type="example" title="Example 7.1-4 (安定性と ROC)">
-                <p>
-                    信号の安定性は、「ROC が単位円 <InlineMath math="|z| = 1" /> を含んでいるか」によって判定できる。
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>安定な因果信号</b>：<InlineMath math="a = 0.5" /> のとき、因果的信号 <InlineMath math="0.5^n u[n]" /> の ROC は <InlineMath math="|z| > 0.5" /> であり、単位円を含む。
-                    </li>
-                    <li>
-                        <b>不安定な因果信号</b>：<InlineMath math="a = 2" /> のとき、因果的信号 <InlineMath math="2^n u[n]" /> の ROC は <InlineMath math="|z| > 2" /> であり、単位円を含まない。
-                    </li>
-                    <li>
-                        <b>不安定な非因果信号</b>：<InlineMath math="a = 0.5" /> のとき、非因果的信号 <InlineMath math="-0.5^n u[-n-1]" /> の ROC は <InlineMath math="|z| < 0.5" /> であり、単位円を含まない。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox type="remark" title="z 変換とフーリエ変換の幾何学的関係">
-                <p>
-                    z 変換の ROC が単位円 <InlineMath math="|z| = 1" /> を含む場合、<InlineMath math="z = e^{i\omega}" />（単位円上）での z 変換は、そのまま離散時間フーリエ変換 (DTFT) に一致します。
-                </p>
-                <p>
-                    これは、ラプラス変換において ROC が虚軸を含む場合にフーリエ変換と一致することと完璧な類比になっています。複素平面において、ラプラス変換の「虚軸」は z 変換では「単位円」へと丸め込まれていると解釈できます。
-                </p>
+            <ContentBox type="remark" title="収束域の読み方">
+                <p>因果的な列（<InlineMath math="n < 0" /> で 0）では <InlineMath math="r_2 = \infty" /> なので、収束域はある円の外側 <InlineMath math="|z| > r_1" /> です。逆に反因果的な列の収束域は円の内側になります。有理関数の変換では、収束域の境界の円はいずれかの極を通ります。また、単位円 <InlineMath math="|z| = 1" /> が収束域に含まれることは <InlineMath math="\sum|x_n| < \infty" /> と同値であり、§7.4 で見るように、これが離散システムの安定性に対応します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>z 変換は離散時間信号を複素変数のべき級数として表現する。</li>
-                    <li>代数式だけでなく、収束域 (ROC) を特定することが一意性のために不可欠である。</li>
-                    <li>因果的信号の ROC は極の外側、非因果的信号の ROC は極の内側となる。</li>
-                    <li>ROC が単位円を含むことは、信号が安定である（DTFT が存在する）ための条件である。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="z" /> 変換は <InlineMath math="X(z) = \sum_nx_nz^{-n}" /> であり、<InlineMath math="\mathcal{Z}[\delta] = 1" />、<InlineMath math="\mathcal{Z}[u] = z/(z - 1)" />（<InlineMath math="|z| > 1" />）である。</li>
+                    <li>収束域は円環 <InlineMath math="r_1 < |z| < r_2" />（と境界の一部）であり、<InlineMath math="X" /> はそこで正則で、級数はローラン展開である。</li>
+                    <li>同じ式でも収束域が異なれば別の列を表す（<InlineMath math="z/(z - a)" /> は <InlineMath math="a^nu_n" /> または <InlineMath math="-a^nu_{-n-1}" />）。</li>
+                    <li>因果的な列の収束域は円の外側であり、単位円を含むことは絶対総和可能性と同値である。</li>
                 </ul>
             </ContentBox>
         </section>

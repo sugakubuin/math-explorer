@@ -6,194 +6,118 @@ export default function Exercises3_5_Chapter2() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
-
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        対角行列 <b><InlineMath math="A = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}" /></b> に対して、行列指数関数 <b><InlineMath math="e^{tA}" /></b> を定義 <b><InlineMath math="\sum_{k=0}^\infty \frac{(tA)^k}{k!}" /></b> に基づいて計算せよ。
-                    </p>
+                    <p>次の行列 <InlineMath math="A" /> について <InlineMath math="e^{At}" /> を求めよ。</p>
+                    <p className="mt-4">(1) <InlineMath math="A = \begin{pmatrix}2&0\\0&-1\end{pmatrix}" /></p>
+                    <p className="mt-4">(2) <InlineMath math="A = \begin{pmatrix}3&1\\0&3\end{pmatrix}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            対角行列のべき乗は、<b><InlineMath math="A^k = \begin{pmatrix} \lambda_1^k & 0 \\ 0 & \lambda_2^k \end{pmatrix}" /></b> となる。
-                            これを定義の級数に代入すると、
-                            <BlockMath math="\begin{aligned} e^{tA} &= \sum_{k=0}^\infty \frac{1}{k!} \begin{pmatrix} (t\lambda_1)^k & 0 \\ 0 & (t\lambda_2)^k \end{pmatrix} \\ &= \begin{pmatrix} \sum_{k=0}^\infty \frac{(t\lambda_1)^k}{k!} & 0 \\ 0 & \sum_{k=0}^\infty \frac{(t\lambda_2)^k}{k!} \end{pmatrix} \end{aligned}" />
-                            スカラーの指数関数の定義より、各成分は <b><InlineMath math="e^{\lambda_1 t}" /></b> および <b><InlineMath math="e^{\lambda_2 t}" /></b> となる。
-                            よって、Example 2.1-1 の通り、
-                            <BlockMath math="e^{tA} = \begin{pmatrix} e^{\lambda_1 t} & 0 \\ 0 & e^{\lambda_2 t} \end{pmatrix}" />
-                            を得る。
-                        </p>
+                        <p>(1) 対角行列なので <InlineMath math="e^{At} = \mathrm{diag}(e^{2t}, e^{-t})" /> である（Example 2.1-1）。</p>
+                        <p>(2) 2 次のジョルダン細胞なので、Theorem 2.2-1 から</p>
+                        <BlockMath math="e^{At} = e^{3t}\begin{pmatrix}1&t\\0&1\end{pmatrix}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        行列 <b><InlineMath math="A" /></b> と <b><InlineMath math="B" /></b> が可換（<b><InlineMath math="AB = BA" /></b>）でないとき、一般に <b><InlineMath math="e^{A+B} \neq e^A e^B" /></b> であることを、次の行列を用いて確かめよ。
-                        <BlockMath math="A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}" />
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}1&2\\3&4\end{pmatrix}" /> とし、<InlineMath math="X" /> を <InlineMath math="X' = AX" />、<InlineMath math="\det X(0) = 2" /> を満たす行列値関数とする。<InlineMath math="X" /> を求めずに <InlineMath math="\det X(t)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず <b><InlineMath math="A^2 = B^2 = 0" /></b> であるから、
-                            <BlockMath math="e^A = I + A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad e^B = I + B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}" />
-                            積を計算すると：
-                            <BlockMath math="e^A e^B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}" />
-                            一方、<b><InlineMath math="A+B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" /></b> であり、<b><InlineMath math="(A+B)^2 = I" /></b> である。
-                            <BlockMath math="\begin{aligned} e^{A+B} &= I + (A+B) + \frac{1}{2!}I + \frac{1}{3!}(A+B) + \dots \\ &= (\cosh 1) I + (\sinh 1) (A+B) = \begin{pmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{pmatrix} \end{aligned}" />
-                            値が一致しないことがわかる。これは Proposition 2.1-1 の可換性の条件の重要性を示している。
-                        </p>
+                        <p><InlineMath math="\mathrm{tr}A = 5" /> なので、リウヴィルの公式（Proposition 2.3-1）から</p>
+                        <BlockMath math="\det X(t) = 2e^{5t}" />
+                        <p>である。特にすべての <InlineMath math="t" /> で 0 にならず、<InlineMath math="X" /> は基本行列である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        次のべき零行列 <b><InlineMath math="N" /></b> に対して、<b><InlineMath math="e^{tN}" /></b> を求めよ。
-                        <BlockMath math="N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}" />
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}-1&0\\0&-2\end{pmatrix}" />、<InlineMath math="f = (1, 1)^T" /> とする。<InlineMath math="x' = Ax + f" />、<InlineMath math="x(0) = 0" /> の解を、公式 <InlineMath math="x(t) = e^{At}x_0 + \int_0^te^{A(t-s)}f(s)\,ds" /> で求めよ。また <InlineMath math="t \to \infty" /> での極限を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列 <b><InlineMath math="N" /></b> のべき乗を計算する：
-                            <BlockMath math="N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad N^3 = O \, (\text{零行列})" />
-                            定義式 <b><InlineMath math="e^{tN} = I + tN + \frac{t^2}{2}N^2" /></b> に代入すると：
-                            <BlockMath math="\begin{aligned} e^{tN} &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & t & 0 \\ 0 & 0 & t \\ 0 & 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 & t^2/2 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \\ &= \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix} \end{aligned}" />
-                            となる。これは 3 次のジョルダン細胞の指数関数のべき零部分に相当する。
-                        </p>
+                        <p><InlineMath math="e^{A(t-s)} = \mathrm{diag}(e^{-(t-s)}, e^{-2(t-s)})" /> なので（Theorem 2.4-1）</p>
+                        <BlockMath math="\begin{aligned} x_1(t) &= \int_0^te^{-(t-s)}\,ds = 1 - e^{-t}, \\ x_2(t) &= \int_0^te^{-2(t-s)}\,ds = \frac{1 - e^{-2t}}{2} \end{aligned}" />
+                        <p>である。<InlineMath math="t \to \infty" /> で <InlineMath math="x(t) \to (1, 1/2)^T" /> に近づく。これは <InlineMath math="Ax + f = 0" /> の解、すなわち平衡点 <InlineMath math="-A^{-1}f" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
-
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        連立微分方程式 <b><InlineMath math="\dot{\mathbf{x}} = A \mathbf{x}" /></b> において、係数行列が <b><InlineMath math="A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}" /></b> であるとき、行列指数関数 <b><InlineMath math="e^{tA}" /></b> が回転行列になることを示せ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> とする。<InlineMath math="A^2 = -I" /> を使って定義の級数を偶数次と奇数次に分け、<InlineMath math="e^{At}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            行列 <b><InlineMath math="A" /></b> の特徴を調べる：
-                            <BlockMath math="A^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I, \quad A^3 = -A, \quad A^4 = I, \dots" />
-                            これに基づきべき級数 <b><InlineMath math="e^{tA} = \sum_{k=0}^\infty \frac{t^k A^k}{k!}" /></b> を整理すると：
-                            <BlockMath math="\begin{aligned} e^{tA} &= I + tA - \frac{t^2}{2!}I - \frac{t^3}{3!}A + \frac{t^4}{4!}I + \dots \\ &= \left( 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \dots \right) I + \left( t - \frac{t^3}{3!} + \dots \right) A \\ &= (\cos t) I + (\sin t) A \end{aligned}" />
-                            成分で書き下すと、
-                            <BlockMath math="\begin{aligned} e^{tA} &= \begin{pmatrix} \cos t & 0 \\ 0 & \cos t \end{pmatrix} + \begin{pmatrix} 0 & \sin t \\ -\sin t & 0 \end{pmatrix} \\ &= \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix} \end{aligned}" />
-                            となり、回転角 <b><InlineMath math="-t" /></b>（あるいは時計回り <b><InlineMath math="t" /></b>）の回転行列が得られることが示された。
-                        </p>
+                        <p><InlineMath math="A^{2k} = (-1)^kI" />、<InlineMath math="A^{2k+1} = (-1)^kA" /> なので</p>
+                        <BlockMath math="\begin{aligned} e^{At} &= \sum_{k}\frac{(-1)^kt^{2k}}{(2k)!}I \\ &\quad + \sum_{k}\frac{(-1)^kt^{2k+1}}{(2k+1)!}A \\ &= (\cos t)I + (\sin t)A \end{aligned}" />
+                        <p>である。成分で書くと</p>
+                        <BlockMath math="e^{At} = \begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}" />
+                        <p>であり、平面の回転を表す（Definition 2.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        基本行列 <b><InlineMath math="X(t)" /></b> の行列式を <b><InlineMath math="W(t)" /></b> とするとき、「ラブの公式（アベルの公式）」により <b><InlineMath math="W(t) = W(0) e^{(\mathrm{tr} A)t}" /></b> が成り立つことを Example 2.3-1 の行列 <b><InlineMath math="A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}" /></b> について確認せよ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}2&1\\-1&0\end{pmatrix}" /> について <InlineMath math="e^{At}" /> を求め、<InlineMath math="x' = Ax" />、<InlineMath math="x(0) = (1, 0)^T" /> の解を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 2.3-1 より <b><InlineMath math="X(t) = e^{tA} = \begin{pmatrix} \cos t & \sin t \\ -\sin t & \cos t \end{pmatrix}" /></b> である。
-                            行列式を計算すると：
-                            <BlockMath math="W(t) = \det X(t) = \cos^2 t + \sin^2 t = 1" />
-                            一方、<b><InlineMath math="A" /></b> のトレース（対角和）は <b><InlineMath math="\mathrm{tr} A = 0 + 0 = 0" /></b> である。
-                            ラブの公式の右辺を計算すると：
-                            <BlockMath math="W(0) e^{0 \cdot t} = \det X(0) \cdot 1 = \det I \cdot 1 = 1" />
-                            よって <b><InlineMath math="W(t) = 1" /></b> となり、定数 1 として一致することが確認できた。
-                        </p>
+                        <p>固有多項式は <InlineMath math="\lambda^2 - 2\lambda + 1 = (\lambda - 1)^2" /> である。<InlineMath math="N = A - I = \begin{pmatrix}1&1\\-1&-1\end{pmatrix}" /> は <InlineMath math="N^2 = O" /> を満たすので、Example 2.2-2 と同様に</p>
+                        <BlockMath math="e^{At} = e^t(I + tN) = e^t\begin{pmatrix}1 + t&t\\-t&1 - t\end{pmatrix}" />
+                        <p>である。解は第 1 列 <InlineMath math="x(t) = (e^t(1 + t), -te^t)^T" /> である。検算：<InlineMath math="x_1' = e^t(2 + t)" /> と <InlineMath math="2x_1 + x_2 = e^t(2 + 2t - t)" /> が一致し、<InlineMath math="x_2' = -e^t(1 + t) = -x_1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        ジョルダン細胞の性質を用いて、次の初期値問題を解け。
-                        <BlockMath math="\dot{\mathbf{x}} = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix} \mathbf{x}, \quad \mathbf{x}(0) = \begin{pmatrix} 1 \\ 2 \end{pmatrix}" />
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}1&-1\\1&1\end{pmatrix}" /> の固有値を求めよ。また <InlineMath math="A = I + B" />、<InlineMath math="B = \begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> と分けて <InlineMath math="e^{At}" /> を求め、解の軌道がどのような曲線になるか述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            係数行列はすでに <b><InlineMath math="\lambda = 3" /></b> のジョルダン細胞である。
-                            Example 2.2-1 より、行列指数関数は
-                            <BlockMath math="e^{tA} = \begin{pmatrix} e^{3t} & t e^{3t} \\ 0 & e^{3t} \end{pmatrix}" />
-                            である。Theorem 2.1-2 および Theorem 2.3-2 に従い、解は次のように求まる：
-                            <BlockMath math="\begin{aligned} \mathbf{x}(t) &= e^{tA} \begin{pmatrix} 1 \\ 2 \end{pmatrix} \\ &= \begin{pmatrix} e^{3t} + 2t e^{3t} \\ 2e^{3t} \end{pmatrix} = e^{3t} \begin{pmatrix} 1 + 2t \\ 2 \end{pmatrix} \end{aligned}" />
-                            を得る。
-                        </p>
+                        <p>固有多項式は <InlineMath math="(\lambda - 1)^2 + 1" /> なので、固有値は <InlineMath math="1 \pm i" /> である。<InlineMath math="I" /> と <InlineMath math="B" /> は可換なので、Proposition 2.1-1 (2) から <InlineMath math="e^{At} = e^te^{Bt}" /> である。<InlineMath math="B^2 = -I" /> なので、問題 2.4 と同様に <InlineMath math="e^{Bt} = (\cos t)I + (\sin t)B" /> であり</p>
+                        <BlockMath math="e^{At} = e^t\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}" />
+                        <p>を得る。解は角度 <InlineMath math="t" /> だけ反時計回りに回転しながら、原点からの距離が <InlineMath math="e^t|x_0|" /> で増えるので、軌道は外向きの対数らせんである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        非同次系 <b><InlineMath math="\dot{\mathbf{x}} = A \mathbf{x} + \mathbf{f}(t)" /></b> の解の公式（Theorem 2.4-1）
-                        <BlockMath math="\mathbf{x}(t) = e^{tA} \mathbf{x}_0 + \int_0^t e^{(t-s)A} \mathbf{f}(s) \, ds" />
-                        を導き出すために必要な「定数変化法」の考え方を、<b><InlineMath math="\mathbf{x}(t) = e^{tA} \mathbf{c}(t)" /></b> とおいた場合の <b><InlineMath math="\dot{\mathbf{c}}(t)" /></b> を導出することで説明せよ。
-                    </p>
+                    <p><InlineMath math="y'' + 4y = \sin 2t" />、<InlineMath math="y(0) = y'(0) = 0" /> の解を、公式 <InlineMath math="y(t) = \frac{1}{\omega}\int_0^t\sin\omega(t - s)\,g(s)\,ds" />（<InlineMath math="\omega = 2" />）で求め、方程式を満たすことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            同次系の一般解の定数 <b><InlineMath math="\mathbf{c}" /></b> を時間の関数 <b><InlineMath math="\mathbf{c}(t)" /></b> と置き換えた式を、元の方程式に代入する。
-                            積の微分法則と行列指数関数の微分公式（Theorem 2.1-2）を用いると、
-                            <BlockMath math="\begin{aligned} \frac{d}{dx} (e^{tA} \mathbf{c}(t)) &= (A e^{tA}) \mathbf{c}(t) + e^{tA} \dot{\mathbf{c}}(t) \end{aligned}" />
-                            これが <b><InlineMath math="A (e^{tA} \mathbf{c}(t)) + \mathbf{f}(t)" /></b> に等しいことから、
-                            <BlockMath math="A e^{tA} \mathbf{c}(t) + e^{tA} \dot{\mathbf{c}}(t) = A e^{tA} \mathbf{c}(t) + \mathbf{f}(t)" />
-                            共通項を消去すると <b><InlineMath math="e^{tA} \dot{\mathbf{c}}(t) = \mathbf{f}(t)" /></b> を得る。
-                            <b><InlineMath math="e^{tA}" /></b> は常に正則（逆行列は <b><InlineMath math="e^{-tA}" /></b>）であるため、
-                            <BlockMath math="\dot{\mathbf{c}}(t) = e^{-tA} \mathbf{f}(t)" />
-                            が導かれる。これを積分することで公式の積分項が得られる。
-                        </p>
+                        <p>積和公式から <InlineMath math="\sin 2(t - s)\sin 2s = \frac{1}{2}(\cos(2t - 4s) - \cos 2t)" /> であり、<InlineMath math="\int_0^t\cos(2t - 4s)\,ds = \frac{\sin 2t}{2}" /> なので</p>
+                        <BlockMath math="y(t) = \frac{1}{2}\cdot\frac{1}{2}\Big(\frac{\sin 2t}{2} - t\cos 2t\Big) = \frac{\sin 2t}{8} - \frac{t\cos 2t}{4}" />
+                        <p>である。検算：<InlineMath math="y' = \frac{t\sin 2t}{2}" />、<InlineMath math="y'' = \frac{\sin 2t}{2} + t\cos 2t" /> なので <InlineMath math="y'' + 4y = \sin 2t" /> であり、<InlineMath math="y(0) = y'(0) = 0" /> である。外力の振動数が固有振動数 2 に等しいので、振幅 <InlineMath math="t/4" /> が増大する共鳴が起こる（Example 2.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
-
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        行列 <b><InlineMath math="A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}" /></b> の指数関数 <b><InlineMath math="e^{tA}" /></b> を計算し、解の成分に <b><InlineMath math="t^2" /></b> の項が現れる理由を、ジョルダン細胞の一般理論に基づき説明せよ。
-                    </p>
+                    <p>任意の <InlineMath math="n" /> 次実正方行列 <InlineMath math="A" /> に対して <InlineMath math="\det e^A = e^{\mathrm{tr}A}" /> が成り立つことを示せ。また、このことから <InlineMath math="\mathrm{diag}(-1, 1)" /> は実行列 <InlineMath math="A" /> の指数関数 <InlineMath math="e^A" /> として表せないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b><InlineMath math="A = 2I + N" /></b> とおくと、<b><InlineMath math="N" /></b> は Example 2.2-1 を拡張した 3 次のべき零行列である（<b><InlineMath math="N^3 = 0" /></b>）。Theorem 2.2-1 より
-                            <BlockMath math="e^{tA} = e^{2t} (I + tN + \frac{t^2}{2} N^2)" />
-                            確認問題 3 の結果を用いると、
-                            <BlockMath math="e^{tA} = e^{2t} \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} e^{2t} & t e^{2t} & \frac{t^2}{2} e^{2t} \\ 0 & e^{2t} & t e^{2t} \\ 0 & 0 & e^{2t} \end{pmatrix}" />
-                            を得る。
-                        </p>
-                        <p className="mt-4">
-                            <b>理由の説明</b>：行列 <b><InlineMath math="A" /></b> はジョルダン細胞そのものであり、固有値 2 に対して 3 次の多項式オーダーの結合が生じている。一般に次数 <b><InlineMath math="k" /></b> のジョルダン細胞に対する指数関数には、べき級数の性質により <b><InlineMath math="t^{k-1}" /></b> までの項が現れるため、本問（<b><InlineMath math="k=3" /></b>）では <b><InlineMath math="t^2" /></b> の項が出現する。
-                        </p>
+                        <p><b>Step 1（リウヴィルの公式の適用）</b> <InlineMath math="X(t) = e^{At}" /> は <InlineMath math="X' = AX" />、<InlineMath math="X(0) = I" /> を満たす（Theorem 2.1-1）。Proposition 2.3-1 から</p>
+                        <BlockMath math="\det e^{At} = \det I\cdot e^{t\,\mathrm{tr}A} = e^{t\,\mathrm{tr}A}" />
+                        <p>であり、<InlineMath math="t = 1" /> とすると <InlineMath math="\det e^A = e^{\mathrm{tr}A}" /> を得る。</p>
+                        <p><b>Step 2（表せない行列）</b> <InlineMath math="A" /> が実行列なら <InlineMath math="\mathrm{tr}A" /> は実数なので、<InlineMath math="\det e^A = e^{\mathrm{tr}A} > 0" /> である。一方 <InlineMath math="\det\mathrm{diag}(-1, 1) = -1 < 0" /> なので、<InlineMath math="e^A = \mathrm{diag}(-1, 1)" /> となる実行列 <InlineMath math="A" /> は存在しない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        共鳴現象を示す方程式 <b><InlineMath math="\ddot{y} + \omega^2 y = \cos \omega t" /></b> の一般解に <b><InlineMath math="t \sin \omega t" /></b> の項が現れることを、1 階形式の定数変化法（Example 2.4-2）を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="A" /> を実正方行列とする。すべての <InlineMath math="t \in \mathbb{R}" /> で <InlineMath math="e^{At}" /> が直交行列であるための必要十分条件は、<InlineMath math="A^T = -A" />（交代行列）であることを示せ。また、このとき <InlineMath math="x' = Ax" /> の解は <InlineMath math="|x(t)| = |x(0)|" /> を満たすことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b><InlineMath math="x_1 = y, x_2 = \dot{y}" /></b> とおくと、
-                            <BlockMath math="\dot{\mathbf{x}} = \begin{pmatrix} 0 & 1 \\ -\omega^2 & 0 \end{pmatrix} \mathbf{x} + \begin{pmatrix} 0 \\ \cos \omega t \end{pmatrix}" />
-                            同次解の基本行列は <b><InlineMath math="e^{tA} = \begin{pmatrix} \cos \omega t & \frac{1}{\omega}\sin \omega t \\ -\omega \sin \omega t & \cos \omega t \end{pmatrix}" /></b> である。
-                            定数変化法の積分項（<b><InlineMath math="\mathbf{x}_0 = \mathbf{0}" /></b> とする）を計算する：
-                            <BlockMath math="\begin{aligned} \mathbf{x}(t) &= \int_0^t \begin{pmatrix} \dots & \frac{1}{\omega}\sin(\omega(t-s)) \\ \dots & \cos(\omega(t-s)) \end{pmatrix} \begin{pmatrix} 0 \\ \cos \omega s \end{pmatrix} ds \\ x_1(t) &= \frac{1}{\omega} \int_0^t \sin(\omega t - \omega s) \cos \omega s \, ds \end{aligned}" />
-                            積和公式 <b><InlineMath math="\sin A \cos B = \frac{1}{2}(\sin(A+B) + \sin(A-B))" /></b> を用いて、
-                            <BlockMath math="\begin{aligned} x_1(t) &= \frac{1}{2\omega} \int_0^t (\sin \omega t + \sin(\omega t - 2\omega s)) \, ds \\ &= \frac{1}{2\omega} \left[ s \sin \omega t + \frac{1}{2\omega} \cos(\omega t - 2\omega s) \right]_0^t \\ &= \frac{t}{2\omega} \sin \omega t + \dots \end{aligned}" />
-                            定数項を除くと、時間 <b><InlineMath math="t" /></b> に比例して振幅が増大する <b><InlineMath math="\frac{t}{2\omega} \sin \omega t" /></b> が得られる。
-                        </p>
+                        <p><b>Step 1（十分性）</b> <InlineMath math="A^T = -A" /> とする。Proposition 2.1-1 (3)(4) から</p>
+                        <BlockMath math="(e^{At})^T = e^{A^Tt} = e^{-At} = (e^{At})^{-1}" />
+                        <p>なので、<InlineMath math="e^{At}" /> は直交行列である。</p>
+                        <p><b>Step 2（必要性）</b> <InlineMath math="Q(t) = e^{At}" /> がすべての <InlineMath math="t" /> で <InlineMath math="Q(t)^TQ(t) = I" /> を満たすとする。両辺を <InlineMath math="t" /> で微分すると、Theorem 2.1-1 から <InlineMath math="Q'(t) = AQ(t)" /> なので</p>
+                        <BlockMath math="Q(t)^TA^TQ(t) + Q(t)^TAQ(t) = O" />
+                        <p>である。<InlineMath math="t = 0" /> を代入すると <InlineMath math="Q(0) = I" /> から <InlineMath math="A^T + A = O" /> を得る。</p>
+                        <p><b>Step 3（ノルムの保存）</b> 解は <InlineMath math="x(t) = e^{At}x(0)" /> であり、直交行列はノルムを保つので</p>
+                        <BlockMath math="|x(t)|^2 = x(0)^T(e^{At})^Te^{At}x(0) = |x(0)|^2" />
+                        <p>である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        定数行列 <b><InlineMath math="A" /></b> のすべての固有値の実部が負であるとき、任意の実解について <b><InlineMath math="\lim_{t \to \infty} \mathbf{x}(t) = \mathbf{0}" /></b> が成り立つことを、行列指数関数とジョルダン標準形の性質を用いて考察せよ。
-                    </p>
+                    <p><InlineMath math="A" /> のすべての固有値の実部が負であり、<InlineMath math="f" /> は <InlineMath math="[0, \infty)" /> で連続で <InlineMath math="\lim_{t\to\infty}f(t) = 0" /> を満たすとする。このとき <InlineMath math="x' = Ax + f(t)" /> の任意の解が <InlineMath math="\lim_{t\to\infty}x(t) = 0" /> を満たすことを証明せよ。ただし、ある <InlineMath math="K, \alpha > 0" /> で <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" />（<InlineMath math="t \ge 0" />）となることは用いてよい（Proposition 2.4-1）。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の実正方行列 <b><InlineMath math="A" /></b> の解は、複素ジョルダン標準形 <b><InlineMath math="J" /></b> を用いて <b><InlineMath math="\mathbf{x}(t) = P e^{tJ} P^{-1} \mathbf{x}_0" /></b> と書ける。
-                            <b><InlineMath math="e^{tJ}" /></b> の各成分は、固有値 <b><InlineMath math="\lambda" /></b> を用いて <b><InlineMath math="t^m e^{\lambda t}" /></b> の線形結合である。
-                            ここで <b><InlineMath math="\lambda = \alpha + i\beta" /></b> とすると、成分の絶対値は、
-                            <BlockMath math="|t^m e^{\lambda t}| = t^m e^{\alpha t}" />
-                            となる。仮定より <b><InlineMath math="\alpha < 0" /></b> であるから、多項式 <b><InlineMath math="t^m" /></b> の増大よりも指数関数 <b><InlineMath math="e^{\alpha t}" /></b> の減衰の方が速い：
-                            <BlockMath math="\lim_{t \to \infty} t^m e^{\alpha t} = 0 \quad (\alpha < 0)" />
-                            したがって、行列 <b><InlineMath math="e^{tJ}" /></b> のすべての成分が 0 に収束するため、解ベクトル <b><InlineMath math="\mathbf{x}(t)" /></b> も零ベクトルに収束する。
-                        </p>
+                        <p><b>Step 1（準備）</b> <InlineMath math="f" /> は連続で極限を持つので有界であり、<InlineMath math="F = \sup|f|" /> とおく。<InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="s \ge T" /> で <InlineMath math="|f(s)| \le \varepsilon" /> となる <InlineMath math="T" /> をとる。</p>
+                        <p><b>Step 2（解の公式の分割）</b> Theorem 2.4-1 から、<InlineMath math="t \ge T" /> で</p>
+                        <BlockMath math="\begin{aligned} x(t) &= e^{At}x_0 + \int_0^Te^{A(t-s)}f(s)\,ds \\ &\quad + \int_T^te^{A(t-s)}f(s)\,ds \end{aligned}" />
+                        <p>である。各項を評価すると</p>
+                        <BlockMath math="\begin{aligned} |e^{At}x_0| &\le Ke^{-\alpha t}|x_0|, \\ \Big|\int_0^Te^{A(t-s)}f\,ds\Big| &\le KF\int_0^Te^{-\alpha(t-s)}ds \\ &\le \frac{KF}{\alpha}e^{-\alpha(t-T)}, \\ \Big|\int_T^te^{A(t-s)}f\,ds\Big| &\le K\varepsilon\int_T^te^{-\alpha(t-s)}ds \le \frac{K\varepsilon}{\alpha} \end{aligned}" />
+                        <p>である。</p>
+                        <p><b>Step 3（極限）</b> 第 1 項と第 2 項は <InlineMath math="t \to \infty" /> で 0 に近づくので、<InlineMath math="\limsup_{t\to\infty}|x(t)| \le K\varepsilon/\alpha" /> である。<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="x(t) \to 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
         </div>
     );

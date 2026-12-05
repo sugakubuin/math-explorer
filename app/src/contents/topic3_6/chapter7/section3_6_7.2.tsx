@@ -6,9 +6,7 @@ export default function LagrangeMultipliers() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                制約条件なしの変分問題であれば、第一変分を直接計算してオイラー＝ラグランジュ方程式を導くことができました。
-                しかし、等周的な制約がある場合には、すべての変分を自由に取ることはできず、「制約を保つ範囲」でのみ変分を考える必要があります。
-                本節では、この問題を解決する<b>ラグランジュ乗数法</b>について学び、円や懸垂線という具体的な解を導出します。
+                有限次元の最適化では、制約 <InlineMath math="g(x) = c" /> のもとで <InlineMath math="f(x)" /> を極値化するとき、<InlineMath math="\nabla f = \lambda\nabla g" /> を満たす定数 <InlineMath math="\lambda" />（ラグランジュ乗数）が現れました。この節では、同じ考え方を等周問題（Definition 7.1-1）に拡張します。結論は、<InlineMath math="F - \lambda g" /> の E-L 方程式を解けばよいというもので、§7.1 のディドの問題と懸垂線の問題を実際に解きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,44 +14,49 @@ export default function LagrangeMultipliers() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ラグランジュ乗数の導入</h2>
 
             <p className="leading-relaxed">
-                変分問題におけるラグランジュ乗数法は、有限次元の微積分における手法と驚くほど似た構造を持っています。
+                制約 <InlineMath math="G[u] = \ell" /> があると、<InlineMath math="u + \varepsilon\eta" /> は一般に制約を満たしません。そこで 2 つの方向 <InlineMath math="\eta_1, \eta_2" /> を組み合わせ、一方の係数を調節して制約を保つ変分をつくります。以下、<InlineMath math="C^2_0[a, b]" /> は両端で 0 になる <InlineMath math="C^2" /> 級関数の全体です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.2-1 (制約付き変分問題の E-L 方程式)">
-                <p>
-                    制約条件 <InlineMath math="G[u] = \int_a^b g(x, u, u') \, dx = \ell" /> の下で、汎関数 <InlineMath math="J[u] = \int_a^b F(x, u, u') \, dx" /> を極値にする関数 <InlineMath math="u(x)" /> は、ある定数 <InlineMath math="\lambda" /> （ラグランジュ乗数）に対して、
-                    次のように定義される補助汎関数
-                    <BlockMath math="J^\lambda [u] = J[u] - \lambda G[u] = \int_a^b (F - \lambda g) \, dx" />
-                    に関する（無制約の）オイラー＝ラグランジュ方程式
-                    <BlockMath math="\frac{\partial (F - \lambda g)}{\partial u} - \frac{d}{dx} \left( \frac{\partial (F - \lambda g)}{\partial u'} \right) = 0" />
-                    を満たす。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.2-1 (オイラーの乗数法則)">
+                <p>Definition 7.1-1 の等周問題で、<InlineMath math="u" /> が制約 <InlineMath math="G = \ell" /> のもとで <InlineMath math="J" /> の弱極値を与えるとする。さらに <InlineMath math="u" /> は <InlineMath math="G" /> の停留関数でない、すなわち <InlineMath math="\delta G[u; \eta_2] \ne 0" /> となる <InlineMath math="\eta_2 \in C^2_0[a, b]" /> があるとする。このとき、ある定数 <InlineMath math="\lambda" /> があって、<InlineMath math="u" /> は</p>
+                <BlockMath math="\frac{d}{dx}(F - \lambda g)_{u'} = (F - \lambda g)_u" />
+                <p>を満たす。<InlineMath math="\lambda" /> を<b>ラグランジュ乗数（Lagrange multiplier）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (スケッチ)">
-                <p>
-                    極値関数を <InlineMath math="u^*(x)" /> とし、それに 2 つのパラメータ <InlineMath math="\epsilon_1, \epsilon_2" /> を持つ変分 <InlineMath math="\eta_1, \eta_2" /> を加えた <InlineMath math="u = u^* + \epsilon_1 \eta_1 + \epsilon_2 \eta_2" /> を考える。
-                    制約条件 <InlineMath math="G(u) = \ell" /> を維持しながら <InlineMath math="J(u)" /> を極大化する条件から、有限次元の場合と同様に、勾配（第一変分）ベクトル <InlineMath math="\delta J" /> と <InlineMath math="\delta G" /> が平行である、すなわち
-                    <BlockMath math="\delta J = \lambda \delta G" />
-                    が成り立つような定数 <InlineMath math="\lambda" /> の存在が示される。
-                    これを任意変分に対して成立させると、補助汎関数 <InlineMath math="F - \lambda g" /> に対する通常の E-L 方程式が得られる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\eta_1 \in C^2_0[a, b]" /> を任意にとり、</p>
+                <BlockMath math="\begin{aligned} \Phi(\varepsilon_1, \varepsilon_2) &= J[u + \varepsilon_1\eta_1 + \varepsilon_2\eta_2], \\ \Psi(\varepsilon_1, \varepsilon_2) &= G[u + \varepsilon_1\eta_1 + \varepsilon_2\eta_2] \end{aligned}" />
+                <p>とおく。<InlineMath math="F, g" /> は <InlineMath math="C^2" /> 級なので、積分記号下の微分により <InlineMath math="\Phi, \Psi" /> は <InlineMath math="C^1" /> 級で、偏導関数の <InlineMath math="(0, 0)" /> での値は第一変分 <InlineMath math="\Phi_i = \delta J[u; \eta_i]" />、<InlineMath math="\Psi_i = \delta G[u; \eta_i]" /> である。</p>
+                <p><InlineMath math="\Psi(0, 0) = \ell" />、<InlineMath math="\Psi_2 \ne 0" /> なので、陰関数定理から、<InlineMath math="0" /> の近くで定義された <InlineMath math="C^1" /> 級関数 <InlineMath math="\theta" /> で <InlineMath math="\theta(0) = 0" />、<InlineMath math="\Psi(\varepsilon_1, \theta(\varepsilon_1)) = \ell" /> となるものがあり、<InlineMath math="\theta'(0) = -\Psi_1/\Psi_2" /> である。関数 <InlineMath math="u + \varepsilon_1\eta_1 + \theta(\varepsilon_1)\eta_2" /> は境界条件と制約を満たし、<InlineMath math="\varepsilon_1 \to 0" /> で <InlineMath math="C^1" /> ノルムの意味で <InlineMath math="u" /> に近づく。よって <InlineMath math="\varepsilon_1 \mapsto \Phi(\varepsilon_1, \theta(\varepsilon_1))" /> は <InlineMath math="\varepsilon_1 = 0" /> で極値をとり</p>
+                <BlockMath math="0 = \Phi_1 + \Phi_2\theta'(0) = \Phi_1 - \frac{\Phi_2}{\Psi_2}\Psi_1" />
+                <p>である。<InlineMath math="\lambda = \Phi_2/\Psi_2 = \delta J[u; \eta_2]/\delta G[u; \eta_2]" /> とおくと、これは <InlineMath math="\eta_1" /> によらず、すべての <InlineMath math="\eta_1" /> について</p>
+                <BlockMath math="\delta J[u; \eta_1] - \lambda\,\delta G[u; \eta_1] = 0" />
+                <p>が成り立つ。左辺は被積分関数 <InlineMath math="F - \lambda g" /> の汎関数の第一変分なので、Theorem 2.1-1 から結論の E-L 方程式が得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この手法を用いると、前節で挙げた古典的な問題の正体が明らかになります。
+                手順としては、<InlineMath math="F - \lambda g" /> の E-L 方程式を解き、境界条件と制約から積分定数と <InlineMath math="\lambda" /> を決めます。
             </p>
 
-            <ContentBox type="example" title="Example 7.2-1 (等周問題：面積最大化から「円」の導出)">
-                <p>
-                    面積 <InlineMath math="J = \int y \, dx" /> を周長一定 <InlineMath math="G = \int \sqrt{1 + (y')^2} \, dx = \ell" /> の下で最大化しよう。
-                    補助関数は <InlineMath math="F - \lambda g = y - \lambda \sqrt{1 + (y')^2}" /> となる。
-                    これに対する E-L 方程式は、
-                    <BlockMath math="1 - \frac{d}{dx} \left( -\frac{\lambda y'}{\sqrt{1 + (y')^2}} \right) = 0 \implies \frac{\lambda y'}{\sqrt{1 + (y')^2}} = x - c" />
-                    これを <InlineMath math="y'" /> について解き、さらに積分して定数 <InlineMath math="\lambda" /> を半径に対応させれば、
-                    <BlockMath math="(x - x_0)^2 + (y - y_0)^2 = \lambda^2" />
-                    が得られる。これはすなわち、定数曲率を持つ<b>円</b>の方程式である。
-                </p>
+            <ContentBox type="example" title="Example 7.2-1 (積分を指定した最小化)">
+                <p><InlineMath math="J[u] = \int_0^1u'^2\,dx" /> を、<InlineMath math="\int_0^1u\,dx = m" />、<InlineMath math="u(0) = u(1) = 0" /> のもとで最小化する。<InlineMath math="g = u" /> の E-L 方程式は <InlineMath math="0 = 1" /> で解をもたないので、どの <InlineMath math="u" /> も <InlineMath math="G" /> の停留関数でない。<InlineMath math="F - \lambda g = u'^2 - \lambda u" /> の E-L 方程式は <InlineMath math="2u'' = -\lambda" /> で、境界条件から <InlineMath math="u = \frac{\lambda}{4}x(1 - x)" /> である。<InlineMath math="\int_0^1x(1 - x)\,dx = \frac{1}{6}" /> なので、制約から <InlineMath math="\lambda = 24m" /> で</p>
+                <BlockMath math="u = 6mx(1 - x)" />
+                <p>である。<InlineMath math="u' = 6m(1 - 2x)" /> から <InlineMath math="J[u] = 36m^2\int_0^1(1 - 2x)^2\,dx = 12m^2" /> である。これが実際に最小値であることは、次のように確かめられる。他の許容関数を <InlineMath math="u + w" /> とすると <InlineMath math="w(0) = w(1) = 0" />、<InlineMath math="\int_0^1w\,dx = 0" /> で、部分積分から <InlineMath math="\int_0^1u'w'\,dx = -\int_0^1u''w\,dx = 12m\int_0^1w\,dx = 0" /> なので</p>
+                <BlockMath math="J[u + w] = J[u] + \int_0^1w'^2\,dx \ge J[u]" />
+                <p>である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.2-2 (乗数法則が使えない例)">
+                <p>制約を <InlineMath math="G[u] = \int_0^1u'^2\,dx = 0" />、<InlineMath math="u(0) = u(1) = 0" /> とすると、<InlineMath math="u' = 0" /> から許容関数は <InlineMath math="u = 0" /> だけで、たとえば <InlineMath math="J[u] = \int_0^1u\,dx" /> は自明に <InlineMath math="u = 0" /> で最小になる。しかし <InlineMath math="u - \lambda u'^2" /> の E-L 方程式は <InlineMath math="1 + 2\lambda u'' = 0" /> で、<InlineMath math="u = 0" /> を代入すると <InlineMath math="1 = 0" /> となり、どの <InlineMath math="\lambda" /> でも成り立たない。原因は、<InlineMath math="\delta G[0; \eta] = 2\int 0 \cdot \eta'\,dx = 0" /> で、<InlineMath math="u = 0" /> が <InlineMath math="G" /> の停留関数であることにある。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 7.2-2 は、Theorem 7.2-1 の「<InlineMath math="G" /> の停留関数でない」という仮定が省けないことを示しています。乗数 <InlineMath math="\lambda" /> は単なる補助変数ではなく、意味をもつ量です。
+            </p>
+
+            <ContentBox type="remark" title="ラグランジュ乗数の意味">
+                <p>制約の値 <InlineMath math="\ell" /> を変えたときの最適値を <InlineMath math="J^*(\ell)" /> とすると、適当な滑らかさのもとで <InlineMath math="\frac{dJ^*}{d\ell} = \lambda" /> が成り立ちます。つまり <InlineMath math="\lambda" /> は、制約を少し緩めたときに最適値がどれだけ変わるかを表します。Example 7.2-1 では <InlineMath math="J^*(m) = 12m^2" /> で、<InlineMath math="\frac{d}{dm}12m^2 = 24m = \lambda" /> と確かに一致します。経済学では、資源の制約に対する乗数を<b>影の価格（shadow price）</b>と呼び、資源 1 単位の価値と解釈します。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -61,41 +64,37 @@ export default function LagrangeMultipliers() {
             <h2 className="text-2xl font-bold mt-8 mb-6">具体的な等周問題の解</h2>
 
             <p className="leading-relaxed">
-                次に、物理的な懸垂線（カテナリー）を導出してみましょう。
+                §7.1 の 2 つの問題を、乗数法則で解きます。どちらも制約は長さ <InlineMath math="\int\sqrt{1 + u'^2}\,dx" /> です。
             </p>
 
-            <ContentBox type="example" title="Example 7.2-2 (懸垂線の導出)">
-                <p>
-                    ポテンシャル最小化（重心高さ最大）<InlineMath math="J = \int y \sqrt{1+(y')^2} \, dx" /> を長さ一定 <InlineMath math="G = \int \sqrt{1+(y')^2} \, dx = \ell" /> の下で解く。
-                    補助関数は <InlineMath math="J^\lambda = \int (y - \lambda) \sqrt{1 + (y')^2} \, dx" /> となる。
-                    これは <InlineMath math="x" /> を陽に含まない（自律系）ので、ベルトラミの公式を用いると、
-                    <BlockMath math="(y - \lambda) \sqrt{1 + (y')^2} - y' \left( \frac{(y - \lambda) y'}{\sqrt{1 + (y')^2}} \right) = c \ (\text{定数})" />
-                    となる。これを整理すると、
-                    <BlockMath math="\frac{y - \lambda}{\sqrt{1 + (y')^2}} = c \implies y - \lambda = c \cosh \left( \frac{x - x_0}{c} \right)" />
-                    が得られる。これが<b>懸垂曲線（カテナリー）</b>と呼ばれる関数である。
-                </p>
+            <ContentBox type="example" title="Example 7.2-3 (ディドの問題の解)">
+                <p>Example 7.1-1 で、<InlineMath math="F - \lambda g = u - \lambda\sqrt{1 + u'^2}" /> の E-L 方程式は</p>
+                <BlockMath math="-\frac{d}{dx}\Big(\frac{\lambda u'}{\sqrt{1 + u'^2}}\Big) = 1" />
+                <p>である。<InlineMath math="\frac{d}{dx}\frac{u'}{\sqrt{1 + u'^2}} = \frac{u''}{(1 + u'^2)^{3/2}}" /> はグラフの曲率なので、曲率は一定値 <InlineMath math="-1/\lambda" /> である。積分すると <InlineMath math="u'/\sqrt{1 + u'^2} = -(x - x_0)/\lambda" /> で、<InlineMath math="u'" /> について解いて積分すると</p>
+                <BlockMath math="(x - x_0)^2 + (u - c)^2 = \lambda^2" />
+                <p>となる。したがって解は半径 <InlineMath math="|\lambda|" /> の円弧である。境界条件の対称性から <InlineMath math="x_0 = 0" /> で、たとえば <InlineMath math="\ell = \pi a" /> なら半径 <InlineMath math="a" /> の半円になり、面積は <InlineMath math="\pi a^2/2" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ラグランジュ乗数の解釈と感度分析">
-                <p>
-                    定数 <InlineMath math="\lambda" /> には、単なる計算の便宜上の値を超えた意味があります。
-                    数学的には、制約値 <InlineMath math="\ell" /> がわずかに変化したときの極値の変化率、すなわち感度（Sensitivity）を表しています。
-                    物理学や経済学などではこれが「限界費用」や「化学ポテンシャル」、「温度」といった具体的な量として解釈されることがあり、同一の形式が世界を記述する共通の言葉となっていることが分かります。
-                </p>
+            <ContentBox type="example" title="Example 7.2-4 (懸垂線)">
+                <p>Example 7.1-2 で、<InlineMath math="F - \lambda g = (u - \lambda)\sqrt{1 + u'^2}" /> は <InlineMath math="x" /> を含まない。<InlineMath math="w = u - \lambda" /> とおき、ベルトラミの公式（Proposition 2.1-1）を使うと</p>
+                <BlockMath math="w\sqrt{1 + w'^2} - \frac{w\,w'^2}{\sqrt{1 + w'^2}} = \frac{w}{\sqrt{1 + w'^2}} = c" />
+                <p>（<InlineMath math="c" /> は定数）である。これを解くと <InlineMath math="w = c\cosh((x - x_0)/c)" />、すなわち</p>
+                <BlockMath math="u = \lambda + c\cosh\frac{x - x_0}{c}" />
+                <p>である（懸垂線）。境界条件 <InlineMath math="u(\pm a) = 0" /> から <InlineMath math="x_0 = 0" />、<InlineMath math="\lambda = -c\cosh(a/c)" /> で、長さの制約は</p>
+                <BlockMath math="\int_{-a}^a\cosh\frac{x}{c}\,dx = 2c\sinh\frac{a}{c} = \ell" />
+                <p>となる。<InlineMath math="a = 1" />、<InlineMath math="\ell = 3" /> では数値的に解いて <InlineMath math="c \approx 0.616" />、<InlineMath math="\lambda \approx -1.62" /> で、たるみ（端点と最下点の高さの差）は <InlineMath math="c(\cosh(1/c) - 1) \approx 1.01" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                これまでは制約が 1 つの場合を見てきましたが、制約が複数ある場合や、積分形式ではない制約（点制約）がある場合も、同様にラグランジュ乗数を増やすことで対処可能です。
-                次節では、その一般化について簡単に紹介します。
+                懸垂線の式 <InlineMath math="w = c\cosh((x - x_0)/c)" /> を厳密に導くこと、<InlineMath math="2c\sinh(a/c) = \ell" /> の解の一意性は、演習問題で扱います。
             </p>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>等周制約付きの変分問題は、補助汎関数 <InlineMath math="J^\lambda = J - \lambda G" /> の導入により通常の変分問題に還元される。</li>
-                    <li>この手法によって、円の面積最大性や物理的な懸垂曲線の形状を数学的に厳密に導出できる。</li>
-                    <li>ラグランジュ乗数法は、有限次元の最適化における手法を無限次元（関数空間）へと美しく拡張したものである。</li>
-                    <li>ラグランジュ乗数 <InlineMath math="\lambda" /> 自体も、系全体のバランスや感度を記述する重要な意味を持っている。</li>
+                    <li>オイラーの乗数法則: 制約付き極値は、ある定数 <InlineMath math="\lambda" /> について <InlineMath math="F - \lambda g" /> の E-L 方程式を満たす。</li>
+                    <li>証明では、2 パラメータの変分と陰関数定理で制約を保つ変分をつくる。</li>
+                    <li><InlineMath math="u" /> が <InlineMath math="G" /> の停留関数のときは、乗数が存在しないことがある。</li>
+                    <li>乗数は最適値の制約値についての変化率である。ディドの問題の解は円弧、懸垂線は <InlineMath math="\cosh" /> のグラフである。</li>
                 </ul>
             </ContentBox>
         </section>

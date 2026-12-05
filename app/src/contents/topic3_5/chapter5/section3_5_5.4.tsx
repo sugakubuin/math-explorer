@@ -6,79 +6,111 @@ export default function EigenfunctionExpansionCompleteness() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                シュトゥルム・リウヴィル問題の理論的到達点は、その固有関数系が「任意の関数を表現できる」という<b>完全性</b>にあります。
-                これによって、偏微分方程式を級数解として解くことが数学的に正当化されます。
+                分離変数法を一般の初期値や右辺に使うには、関数を SL 問題の固有関数で展開できる必要があります。この節では、展開係数を定義し、部分和が最良近似になることを示します。そして、固有関数系が完全である（任意の関数を展開できる）という定理を述べ、PDE と境界値問題の解の構成に応用します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">固有関数展開の完全性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">固有関数展開の収束</h2>
 
             <p className="leading-relaxed">
-                有限次元の線形空間における基底による展開を、無限次元の関数空間に拡張したものが固有関数展開です。
+                直交性を内積の言葉で表すために、重み付きの内積を導入します。以下、<InlineMath math="\phi_1, \phi_2, \ldots" /> を正則な SL 問題の実数値の固有関数（異なる固有値に対応）とします。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.4-1 (固有関数展開の完全性)">
-                <p>
-                    正則な SL 問題の固有関数系 <InlineMath math="\{ \phi_n \}_{n=1}^\infty" /> は、重み <InlineMath math="w" /> 付きの平方可積分関数空間 <InlineMath math="L^2(a, b)" /> において、
-                    <b>完全正規直交系</b>（または直交系）をなす。
-                    すなわち、任意の関数 <InlineMath math="f \in L^2_w(a, b)" /> は以下のように展開できる：
-                    <BlockMath math="f(x) = \sum_{n=1}^\infty c_n \phi_n(x), \quad c_n = \frac{\langle f, \phi_n \rangle_w}{\| \phi_n \|_w^2}" />
-                    また、この級数は <InlineMath math="L^2" /> の意味で収束する。
-                </p>
+            <ContentBox type="definition" title={<span>Definition 5.4-1 (重み付き <InlineMath math="L^2" /> 空間と展開係数)</span>}>
+                <p><InlineMath math="\int_a^bf^2w\,dx < \infty" /> となる関数 <InlineMath math="f" /> の全体を <InlineMath math="L^2_w(a, b)" /> と書き、内積とノルムを</p>
+                <BlockMath math="\langle f, g\rangle_w = \int_a^bfgw\,dx, \qquad \|f\|_w = \sqrt{\langle f, f\rangle_w}" />
+                <p>で定める。<InlineMath math="f \in L^2_w" /> の固有関数 <InlineMath math="\phi_n" /> についての<b>展開係数</b>を <InlineMath math="c_n = \langle f, \phi_n\rangle_w/\|\phi_n\|_w^2" /> とし、形式的な級数 <InlineMath math="\sum c_n\phi_n" /> を <InlineMath math="f" /> の<b>固有関数展開</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.4-1 (1 次関数の正弦展開)">
+                <p><InlineMath math="w = 1" />、<InlineMath math="\phi_n = \sin n\pi x" />（<InlineMath math="[0, 1]" />）では <InlineMath math="\|\phi_n\|^2 = 1/2" /> である。<InlineMath math="f(x) = x" /> について部分積分すると</p>
+                <BlockMath math="\int_0^1x\sin n\pi x\,dx = \frac{(-1)^{n+1}}{n\pi}" />
+                <p>なので、<InlineMath math="c_n = 2(-1)^{n+1}/(n\pi)" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                展開の部分和は、同じ固有関数の有限個の線形結合の中で、<InlineMath math="f" /> に最も近いものになっています。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 5.4-1 (最良近似とベッセルの不等式)">
+                <p><InlineMath math="f \in L^2_w" /> とし、<InlineMath math="S_N = \sum_{n=1}^Nc_n\phi_n" /> とする。任意の実数 <InlineMath math="d_1, \ldots, d_N" /> に対して</p>
+                <BlockMath math="\Big\|f - \sum_{n=1}^Nd_n\phi_n\Big\|_w \ge \|f - S_N\|_w" />
+                <p>であり、等号は <InlineMath math="d_n = c_n" /> のときに限る。また</p>
+                <BlockMath math="\sum_{n=1}^{\infty}c_n^2\|\phi_n\|_w^2 \le \|f\|_w^2" />
+                <p>が成り立つ（ベッセルの不等式）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    この完全性の証明には、SL 作用素の逆作用素（積分作用素）が自己共役なコンパクト作用素であることを利用する。
-                    無限次元空間における「コンパクト作用素のスペクトル定理」を適用することで、固有関数が空間全体の基底をなすことが保証される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>直交性（Theorem 5.3-2）と <InlineMath math="\langle f, \phi_n\rangle_w = c_n\|\phi_n\|_w^2" /> から</p>
+                <BlockMath math="\begin{aligned} &\Big\|f - \sum d_n\phi_n\Big\|_w^2 \\ &= \|f\|_w^2 - 2\sum d_nc_n\|\phi_n\|_w^2 + \sum d_n^2\|\phi_n\|_w^2 \\ &= \|f\|_w^2 - \sum c_n^2\|\phi_n\|_w^2 \\ &\quad + \sum(d_n - c_n)^2\|\phi_n\|_w^2 \end{aligned}" />
+                <p>である（和は <InlineMath math="n \le N" />）。最後の和は 0 以上で、<InlineMath math="d_n = c_n" /> のときに限り 0 なので、最良近似の主張を得る。<InlineMath math="d_n = c_n" /> とすると <InlineMath math="0 \le \|f - S_N\|_w^2 = \|f\|_w^2 - \sum_{n\le N}c_n^2\|\phi_n\|_w^2" /> であり、<InlineMath math="N \to \infty" /> としてベッセルの不等式を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.4-1 (フーリエ正弦展開)">
-                <p>
-                    <InlineMath math="f(x) = x" />（<InlineMath math="0 < x < L" />）を固有関数 <InlineMath math="\sin(n\pi x/L)" /> で展開することを考える。
-                    展開係数 <InlineMath math="c_n" /> を計算すると、
-                    <BlockMath math="c_n = \frac{2}{L} \int_0^L x \sin\left(\frac{n\pi x}{L}\right) dx = \frac{2L}{n\pi} (-1)^{n+1}" />
-                    となり、<InlineMath math="x = \sum_{n=1}^\infty \frac{2L}{n\pi} (-1)^{n+1} \sin\left(\frac{n\pi x}{L}\right)" /> という展開が得られる。
-                    部分和 <InlineMath math="S_N(x)" /> を計算し、たとえば <InlineMath math="N = 5" /> の場合と元の関数を比較すると、端点（ギブス現象）を除いて、項数が増えるほど急速に元の直線に収束していく様子が確認できる。
-                </p>
+            <p className="leading-relaxed">
+                Example 5.4-1 の展開で、近似の誤差を計算します。
+            </p>
+
+            <ContentBox type="example" title="Example 5.4-2 (近似誤差とパーセヴァルの等式)">
+                <p><InlineMath math="f(x) = x" /> では <InlineMath math="c_n^2\|\phi_n\|^2 = 2/(n^2\pi^2)" /> なので、<InlineMath math="\sum 1/n^2 = \pi^2/6" /> から</p>
+                <BlockMath math="\sum_{n=1}^{\infty}\frac{2}{n^2\pi^2} = \frac{1}{3} = \int_0^1x^2\,dx" />
+                <p>となり、ベッセルの不等式で等号が成り立つ。<InlineMath math="N = 5" /> の部分和の 2 乗誤差は、Proposition 5.4-1 の証明の式から</p>
+                <BlockMath math="\|f - S_5\|^2 = \frac{1}{3} - \frac{2}{\pi^2}\sum_{n=1}^{5}\frac{1}{n^2} \approx 0.037" />
+                <p>である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ベッセルの不等式で常に等号が成り立つこと、すなわち固有関数で任意の関数を近似できることが、次の完全性定理です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 5.4-1 (固有関数系の完全性)">
+                <p>正則な SL 問題の固有値を <InlineMath math="\lambda_1 < \lambda_2 < \cdots" />、対応する固有関数を <InlineMath math="\phi_n" /> とする。任意の <InlineMath math="f \in L^2_w(a, b)" /> に対して <InlineMath math="\|f - S_N\|_w \to 0" />（<InlineMath math="N \to \infty" />）であり、パーセヴァルの等式</p>
+                <BlockMath math="\sum_{n=1}^{\infty}c_n^2\|\phi_n\|_w^2 = \|f\|_w^2" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>概略を述べる。<InlineMath math="\lambda" /> をずらして、0 が固有値でないと仮定してよい。このとき境界値問題 <InlineMath math="-\ell[u] = wf" /> は、グリーン関数 <InlineMath math="G(x, s)" />（連続で <InlineMath math="G(x, s) = G(s, x)" />）を使って <InlineMath math="u = \int_a^bG(x, s)f(s)w(s)\,ds" /> と解ける。この積分作用素 <InlineMath math="T" /> は <InlineMath math="L^2_w" /> 上のコンパクトな自己共役作用素で、<InlineMath math="T\phi = \mu\phi" /> と <InlineMath math="\phi" /> が固有値 <InlineMath math="1/\mu" /> の固有関数であることは同値である。コンパクト自己共役作用素のスペクトル定理から、<InlineMath math="T" /> の固有関数は <InlineMath math="T" /> の値域の閉包の完全直交系をなし、<InlineMath math="T" /> は単射なので値域は稠密である。よって <InlineMath math="\{\phi_n\}" /> は完全であり、パーセヴァルの等式は Proposition 5.4-1 の証明の式で <InlineMath math="N \to \infty" /> とすれば得られる。コンパクト作用素の理論は関数解析（4-1）で扱う。なお <InlineMath math="\phi_n = \sin n\pi x" /> の場合は、3-4 フーリエ解析で示したフーリエ級数の完全性から直接従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">PDE の解への応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">PDE の解の構成への応用</h2>
 
             <p className="leading-relaxed">
-                完全性は初期値問題だけでなく、非同次境界値問題の解析においても不可欠な概念です。
+                固有関数展開を使うと、非斉次の境界値問題は各係数についての代数方程式になります。
             </p>
 
-            <ContentBox type="example" title="Example 5.4-2 (非同次境界値問題の解)">
-                <p>
-                    非同次方程式 <InlineMath math="u_{xx} + \lambda u = f(x)" />（<InlineMath math="u(0)=u(L)=0" />）を考える。
-                    解 <InlineMath math="u" /> およびソース項 <InlineMath math="f" /> を固有関数 <InlineMath math="\phi_n = \sin(n\pi x/L)" /> で展開し、
-                    <BlockMath math="u(x) = \sum U_n \phi_n(x), \quad f(x) = \sum F_n \phi_n(x)" />
-                    と置くと、各項は <InlineMath math="[-(n\pi/L)^2 + \lambda] U_n = F_n" /> という代数方程式に従う。
-                    この式から、<InlineMath math="\lambda" /> が系の固有値に一致する場合、共鳴（解の非存在または非一意性）が起こることが示される。
-                </p>
+            <ContentBox type="example" title="Example 5.4-3 (非斉次境界値問題)">
+                <p><InlineMath math="u'' + \lambda u = f" />、<InlineMath math="u(0) = u(1) = 0" /> を考える。<InlineMath math="u = \sum c_n\sin n\pi x" />、<InlineMath math="f = \sum f_n\sin n\pi x" /> を代入すると <InlineMath math="(\sin n\pi x)'' = -n^2\pi^2\sin n\pi x" /> から</p>
+                <BlockMath math="c_n = \frac{f_n}{\lambda - n^2\pi^2}" />
+                <p>を得る（<InlineMath math="\lambda \neq n^2\pi^2" />）。<InlineMath math="\lambda = 0" />、<InlineMath math="f = 1" /> では <InlineMath math="f_n = 4/(n\pi)" />（<InlineMath math="n" /> 奇数）なので <InlineMath math="c_n = -4/(n^3\pi^3)" /> である。一方、直接解くと <InlineMath math="u = (x^2 - x)/2" /> であり、その正弦係数は</p>
+                <BlockMath math="2\int_0^1\frac{x^2 - x}{2}\sin n\pi x\,dx = -\frac{4}{n^3\pi^3}" />
+                <p>（<InlineMath math="n" /> 奇数、偶数では 0）で一致する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="完全性と一意性">
-                <p>
-                    固有関数展開の完全性は、分離変数法で得られた解が、想定される関数空間において「唯一の」あるいは「可能なすべての」解であることを保証します。
-                    この理論的基盤があるからこそ、物理学や工学における複雑な振動や波動の解析（Chapter 6, 7）を、固有モードの重ね合わせとして安心して進めることができるのです。
-                </p>
+            <ContentBox type="example" title="Example 5.4-4 (共鳴とフレドホルムの択一定理)">
+                <p>Example 5.4-3 で <InlineMath math="\lambda = \pi^2" />（第 1 固有値）とすると、<InlineMath math="n = 1" /> の式は <InlineMath math="0\cdot c_1 = f_1" /> になる。よって解が存在するのは <InlineMath math="f_1 = 2\int_0^1f\sin\pi x\,dx = 0" /> のときに限り、そのとき <InlineMath math="c_1" /> は任意である。たとえば <InlineMath math="f = \sin 2\pi x" /> なら</p>
+                <BlockMath math="u = \frac{\sin 2\pi x}{\pi^2 - 4\pi^2} + C\sin\pi x" />
+                <p>である。「斉次問題が非自明な解を持たなければ一意に解け、持つならば右辺がその解と直交するときに限り解ける」という性質をフレドホルムの択一定理という。</p>
             </ContentBox>
 
-            {/* まとめ */}
+            <p className="leading-relaxed">
+                以上のように、完全性は固有関数展開による解法の正当性を支えています。
+            </p>
+
+            <ContentBox type="remark" title="完全性の意義">
+                <p>完全性定理がなければ、固有関数展開で表せない初期値や右辺が存在するかもしれず、分離変数法で得た解が一般解である保証がありません。完全性は、熱方程式（§7.4）や波動方程式（§6.3）の解がすべて固有関数展開で表せることを保証します。証明に使ったコンパクト作用素のスペクトル理論は、行列の対角化を無限次元に拡張したもので、量子力学の数学的基礎でもあります（関数解析（4-1））。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>SL 問題の固有関数系は、<InlineMath math="L^2" /> 関数空間において完全正規直交系をなす。</li>
-                    <li>これにより、任意の初期条件やソース項を固有関数の級数（一般化フーリエ級数）として表現できる。</li>
-                    <li>固有関数の完全性は、偏微分方程式の解の一意性を理論的に支える基盤となっている。</li>
+                    <li>固有関数展開の係数は <InlineMath math="c_n = \langle f, \phi_n\rangle_w/\|\phi_n\|_w^2" /> で、部分和は <InlineMath math="L^2_w" /> の意味の最良近似である。</li>
+                    <li>ベッセルの不等式 <InlineMath math="\sum c_n^2\|\phi_n\|_w^2 \le \|f\|_w^2" /> が成り立つ。</li>
+                    <li>正則な SL 問題の固有関数系は完全で、パーセヴァルの等式が成り立つ（証明はコンパクト作用素の理論による）。</li>
+                    <li>非斉次の境界値問題は係数ごとに解け、固有値と共鳴する場合はフレドホルムの択一定理に従う。</li>
                 </ul>
             </ContentBox>
         </section>

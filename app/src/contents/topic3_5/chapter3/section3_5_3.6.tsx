@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,7 +6,7 @@ export default function BifurcationAndChaosIntro() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                本章の締めくくりとして、系のパラメータを変化させたときに挙動が劇的に変わる「分岐（bifurcation）」と、3 次元以上の系で現れる複雑な挙動「カオス」の入り口を探ります。
+                方程式がパラメータを含むとき、パラメータを少し変えただけで、平衡点が生まれたり消えたり、安定性が入れ替わったりすることがあります。この節では、そうした定性的な変化（分岐）の代表例を調べ、周期軌道の安定性を調べる道具としてポアンカレ写像を導入します。最後に、決定論的な系に現れる予測不能な振る舞い（カオス）を簡単な写像で観察します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,42 +14,31 @@ export default function BifurcationAndChaosIntro() {
             <h2 className="text-2xl font-bold mt-8 mb-6">分岐理論の基礎</h2>
 
             <p className="leading-relaxed">
-                系のパラメータを連続的に変化させるとき、平衡点の数やその安定性が不連続に変化する現象を「分岐」と呼びます。
+                パラメータ <InlineMath math="\mu" /> を含む自律系 <InlineMath math="x' = f(x, \mu)" /> を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.6-1 (分岐点)">
-                <p>
-                    パラメータ <InlineMath math="\mu" /> を持つ微分方程式系 <InlineMath math="\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \mu)" /> において、<InlineMath math="\mu = \mu_c" /> で系の定性的な振る舞い（平衡点の個数や安定性など）が変化するとき、<InlineMath math="\mu_c" /> を<b>分岐点</b>（bifurcation point）と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 3.6-1 (分岐)">
+                <p>パラメータ <InlineMath math="\mu" /> の変化によって、平衡点の個数や安定性、周期軌道の有無など、相図の定性的な構造が変わることを<b>分岐</b>（bifurcation）という。変化が起こる <InlineMath math="\mu" /> の値を<b>分岐値</b>という。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                代表的な分岐のパターンをいくつか紹介します。
-            </p>
 
             <ContentBox type="example" title="Example 3.6-1 (サドル・ノード分岐)">
-                <p>
-                    1 次元の系 <InlineMath math="\dot{x} = \mu - x^2" /> を考える。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="\mu < 0" />：平衡点は存在しない。</li>
-                    <li><InlineMath math="\mu = 0" />：<InlineMath math="x=0" /> で 1 つの平衡点が現れる。</li>
-                    <li><InlineMath math="\mu > 0" />：2 つの平衡点 <InlineMath math="x = \pm \sqrt{\mu}" />（一方は安定、他方は不安定）が現れる。</li>
-                </ul>
-                <p className="mt-2">
-                    このように、平衡点のペアが生まれる（あるいは衝突して消える）現象をサドル・ノード分岐と呼ぶ。
-                </p>
+                <p><InlineMath math="x' = \mu - x^2" /> の平衡点は <InlineMath math="x^2 = \mu" /> の解である。<InlineMath math="\mu > 0" /> では <InlineMath math="\pm\sqrt{\mu}" /> の 2 個、<InlineMath math="\mu = 0" /> では 1 個、<InlineMath math="\mu < 0" /> では 0 個である。<InlineMath math="f'(x) = -2x" /> なので、<InlineMath math="\sqrt{\mu}" /> では <InlineMath math="f' < 0" /> で安定、<InlineMath math="-\sqrt{\mu}" /> では <InlineMath math="f' > 0" /> で不安定である（1 次元の線形化、Theorem 3.3-2）。<InlineMath math="\mu" /> を減らすと 2 つの平衡点が近づき、<InlineMath math="\mu = 0" /> で衝突して消える。これをサドル・ノード分岐（鞍点-ノード分岐）という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.6-2 (ピッチフォーク分岐)">
+                <p><InlineMath math="x' = \mu x - x^3" /> では <InlineMath math="f'(x) = \mu - 3x^2" /> である。<InlineMath math="\mu < 0" /> では平衡点は 0 だけで、<InlineMath math="f'(0) = \mu < 0" /> なので安定である。<InlineMath math="\mu > 0" /> では <InlineMath math="f'(0) = \mu > 0" /> で原点は不安定になり、新たに平衡点 <InlineMath math="\pm\sqrt{\mu}" /> が生まれる。<InlineMath math="f'(\pm\sqrt{\mu}) = -2\mu < 0" /> なのでこれらは安定である。分岐図が熊手の形をしているので、ピッチフォーク分岐という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.6-3 (ホップ分岐)">
+                <p>極座標で <InlineMath math="r' = r(\mu - r^2)" />、<InlineMath math="\theta' = 1" /> となる系を考える。直交座標では原点での線形化は <InlineMath math="\begin{pmatrix}\mu&-1\\1&\mu\end{pmatrix}" /> で、固有値は <InlineMath math="\mu \pm i" /> である。<InlineMath math="\mu < 0" /> では原点は安定スパイラルで、すべての解が原点に近づく。<InlineMath math="\mu > 0" /> では原点は不安定スパイラルとなり、<InlineMath math="r' = 0" /> から半径 <InlineMath math="\sqrt{\mu}" /> の周期軌道が現れる。<InlineMath math="r < \sqrt{\mu}" /> で <InlineMath math="r' > 0" />、<InlineMath math="r > \sqrt{\mu}" /> で <InlineMath math="r' < 0" /> なので、これは安定なリミットサイクルである。固有値の組が虚軸を横切るときに周期軌道が生まれるこの分岐を、ホップ分岐（アンドロノフ＝ホップ分岐）という。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                安定性が失われ、周期解が生まれる重要な分岐も存在します。
+                3 つの例では、分岐値で線形化の固有値の実部が 0 になっています。これは一般的な事実です。
             </p>
 
-            <ContentBox type="example" title="Example 3.6-2 (ホップ分岐)">
-                <p>
-                    平衡点において、パラメータの変化により固有値の一対の複素共役が実軸上を横切るとき、平衡点の安定性が失われるとともに、その周りに小さな<b>リミットサイクル（周期解）</b>が発生することがある。これを<b>ホップ分岐</b>（Hopf bifurcation）と呼ぶ。
-                    物理的には、静止状態から自励振動が始まる現象に対応する。
-                </p>
+            <ContentBox type="remark" title="分岐の一般論">
+                <p>平衡点が双曲型である限り、パラメータを少し変えても相図の構造は変わりません（§3.1）。したがって分岐が起こるのは、線形化の固有値が虚軸上にくるときです。実の固有値が 0 を通過するとサドル・ノード分岐やピッチフォーク分岐が、複素共役な固有値の組が虚軸を横切るとホップ分岐が起こります。分岐が起こるための一般的な条件（横断性条件など）は、力学系理論（4-8）で扱います。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -57,41 +46,40 @@ export default function BifurcationAndChaosIntro() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレ写像とカオス入門</h2>
 
             <p className="leading-relaxed">
-                連続的な力学系の挙動を、断面を横切る「点」の履歴として捉える手法を学びます。
+                周期軌道の安定性を調べるには、軌道を横切る断面を置き、解がその断面に戻ってくるたびに位置を記録します。こうして連続時間の流れを離散的な写像に置き換えます。
             </p>
 
             <ContentBox type="definition" title="Definition 3.6-2 (ポアンカレ写像)">
-                <p>
-                    連続的な流れの中にある断面 <InlineMath math="\Sigma" /> を設定し、点 <InlineMath math="x \in \Sigma" /> から出発した軌道が再び <InlineMath math="\Sigma" /> を横切る点 <InlineMath math="P(x)" /> を対応させる写像 <InlineMath math="P : \Sigma \to \Sigma" /> を<b>ポアンカレ写像</b>（Poincaré map）と呼ぶ。
-                </p>
+                <p>周期軌道 <InlineMath math="\Gamma" /> と 1 点で横断的に交わる断面（2 次元では線分）<InlineMath math="\Sigma" /> をとる。<InlineMath math="\Sigma" /> 上の点 <InlineMath math="p" /> から出た解が、次に <InlineMath math="\Sigma" /> に戻る点を <InlineMath math="P(p)" /> とする写像 <InlineMath math="P" /> を<b>ポアンカレ写像</b>（第 1 回帰写像）という。<InlineMath math="\Gamma \cap \Sigma" /> の点は <InlineMath math="P" /> の不動点である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.6-4 (リミットサイクルのポアンカレ写像)">
+                <p>Example 3.6-3 で <InlineMath math="\mu = 1" /> とし、断面を正の <InlineMath math="x" /> 軸（<InlineMath math="\theta = 0" />）とする。<InlineMath math="\theta' = 1" /> なので戻る時間は <InlineMath math="2\pi" /> である。<InlineMath math="u = r^{-2}" /> とおくと <InlineMath math="u' = -2r^{-3}r' = -2(u - 1)" /> なので <InlineMath math="u(t) = 1 + (u_0 - 1)e^{-2t}" /> であり</p>
+                <BlockMath math="P(r) = \big(1 + (r^{-2} - 1)e^{-4\pi}\big)^{-1/2}" />
+                <p>を得る。<InlineMath math="P(1) = 1" /> で、微分すると <InlineMath math="P'(r) = u^{-3/2}r^{-3}e^{-4\pi}" /> なので</p>
+                <BlockMath math="P'(1) = e^{-4\pi} \approx 3.5 \times 10^{-6} < 1" />
+                <p>である。不動点の近くでは <InlineMath math="|P(r) - 1| \approx P'(1)|r - 1|" /> なので、近くの解は 1 周ごとにリミットサイクルに急速に近づく。すなわちリミットサイクルは安定である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.6-5 (ロジスティック写像)">
+                <p>写像 <InlineMath math="x_{n+1} = g(x_n) = ax_n(1 - x_n)" />（<InlineMath math="0 < a \le 4" />）は <InlineMath math="[0, 1]" /> を自分自身に写す。<InlineMath math="0" /> でない不動点は <InlineMath math="x^* = 1 - 1/a" /> で、<InlineMath math="g'(x^*) = 2 - a" /> である。<InlineMath math="|g'(x^*)| < 1" />、すなわち <InlineMath math="1 < a < 3" /> のとき、近くの点列は <InlineMath math="x^*" /> に収束する。</p>
+                <p><InlineMath math="a = 3.8" /> で初期値 <InlineMath math="0.4" /> と <InlineMath math="0.4001" /> から反復すると、数値計算では差は 10 回で約 <InlineMath math="0.02" />、25 回で約 <InlineMath math="0.28" /> となり、30 回前後で 2 つの点列は無関係な値をとる。差の平均的な拡大率の対数（リャプノフ指数）<InlineMath math="\lim\frac{1}{N}\sum\ln|g'(x_n)|" /> は数値的に約 <InlineMath math="0.43 > 0" /> であり、初期値の誤差が平均して 1 回あたり約 <InlineMath math="e^{0.43} \approx 1.5" /> 倍に拡大する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                ポアンカレ写像を用いると、系の安定性を離散的な写像の不動点の安定性として解析できます。
+                ロジスティック写像の例は、規則が完全に決まっていても、長期の予測が事実上不可能になることを示しています。
             </p>
 
-            <ContentBox type="example" title="Example 3.6-3 (写像の安定性：ロジスティック写像記法)">
-                <p>
-                    ポアンカレ写像の典型例として、離散的な系 <InlineMath math="x_{n+1} = ax_n(1-x_n)" /> を考える。
-                    パラメータ <InlineMath math="a" /> を大きくしていくと、不動点から 2 周期、4 周期... と周期倍分岐を繰り返し、最終的に決定論的ながら不規則な「カオス」へと至る。
-                    連続系においても、3 次元以上であれば同様の仕組みでカオスが発生する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="カオスの定義と力学系理論">
-                <p>
-                    カオスの中心的な特徴は<b>初期値鋭敏性</b>（バタフライ効果）です。
-                    決定論的な数式で書ける系であっても、初期値の極めて小さな差が、時間の経過とともに指数関数的に拡大し、長期予測を不可能にします。
-                    ポアンカレ・ベンディクソンの定理が示す通り、これは 2 次元以下では起こり得ない現象であり、現代の非線形力学系理論の根幹をなすテーマです。
-                </p>
+            <ContentBox type="remark" title="カオス">
+                <p>決定論的な系に現れる、初期値への鋭敏な依存性（正のリャプノフ指数）を伴う複雑な振る舞いをカオスといいます。連続時間の自律系では、ポアンカレ＝ベンディクソンの定理（Theorem 3.4-1）のために 2 次元ではカオスは起こらず、3 次元以上で初めて現れます。ローレンツ系のポアンカレ写像は、ロジスティック写像に似た 1 次元写像で近似できることが知られています。カオスの厳密な定義や周期倍分岐の理論は、力学系理論（4-8）で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>分岐</b>：パラメータの微小な変化が、系の構造（平衡点の数など）を劇的に変える現象。</li>
-                    <li><b>ホップ分岐</b>：安定な平衡点から周期運動（リミットサイクル）が生まれる重要な分岐。</li>
-                    <li><b>ポアンカレ写像</b>：解の軌道の一部を切り取ることで、系の本質を低次元の写像として捉える。</li>
-                    <li><b>カオス</b>：決定論的でありながら、初期値鋭敏性により長期予測が困難な複雑な挙動。</li>
+                    <li>パラメータの変化で相図の構造が変わることを分岐といい、線形化の固有値が虚軸上にくるときに起こる。</li>
+                    <li>サドル・ノード分岐では平衡点の組が生成・消滅し、ピッチフォーク分岐では安定性の交代とともに平衡点が分かれ、ホップ分岐では周期軌道が生まれる。</li>
+                    <li>ポアンカレ写像は周期軌道を不動点に置き換え、<InlineMath math="|P'| < 1" /> なら周期軌道は安定である。</li>
+                    <li>ロジスティック写像では、正のリャプノフ指数を持つカオス的な振る舞いが現れる。</li>
                 </ul>
             </ContentBox>
         </section>

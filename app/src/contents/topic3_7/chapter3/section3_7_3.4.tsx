@@ -2,48 +2,63 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MomentsAndGeneratingFunctions() {
+export default function MomentsAndMomentGeneratingFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                期待値や分散は、分布の全体像を捉えるための基礎的な指標でしたが、それらを拡張した<b>モーメント</b>を考えることで、より詳細な分布の形状（歪みや尖りなど）を記述できるようになります。
-                また、これらの情報を一括して管理できる<b>モーメント母関数</b>は、分布の和の計算において極めて強力な計算ツールとなります。
+                平均は 1 次、分散は 2 次の量でした。より高い次数のべきの期待値（モーメント）は、分布の非対称さや裾の重さを表します。この節では、各次のモーメントを定義し、低い次数のモーメントが高い次数のモーメントで抑えられることを示します。後半では、すべてのモーメントを一つの関数にまとめたモーメント母関数を導入し、その微分からモーメントが得られることを証明します。モーメント母関数の考え方は、Chapter 7 の特性関数へと発展します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">モーメントの定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">モーメント</h2>
 
             <p className="leading-relaxed">
-                モーメントは、確率変数の冪乗の期待値として定義されます。
+                平均と分散を一般化して、<InlineMath math="X^n" /> や <InlineMath math="(X - E[X])^n" /> の期待値を考えます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.4-1 (n 次モーメント)">
-                <p>
-                    確率変数 <InlineMath math="X" /> に対して、次のように定数 <InlineMath math="n" /> に対する期待値を定義する。
-                </p>
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <b>n 次モーメント</b>：<InlineMath math="E[X^n]" />
-                    </li>
-                    <li>
-                        <b>n 次中心モーメント</b>：<InlineMath math="E[(X - E[X])^n]" />
-                    </li>
-                </ul>
-                <p>
-                    1 次モーメントは平均であり、2 次中心モーメントは分散に一致する。
-                    さらに、正規分布からの歪みの程度を表す「歪度」（3 次）や、分布の裾の重さを表す「尖度」（4 次）なども、これら高次のモーメントによって算出される。
-                </p>
+            <ContentBox type="definition" title="Definition 3.4-1 (モーメント)">
+                <p><InlineMath math="n" /> を正の整数とし、<InlineMath math="E[|X|^n] < \infty" /> とする。</p>
+                <p>(1) <InlineMath math="E[X^n]" /> を <InlineMath math="X" /> の <b><InlineMath math="n" /> 次モーメント（積率、moment）</b>、<InlineMath math="E[|X|^n]" /> を <b><InlineMath math="n" /> 次絶対モーメント</b>という。</p>
+                <p>(2) <InlineMath math="\mu = E[X]" /> として、<InlineMath math="E[(X - \mu)^n]" /> を <b><InlineMath math="n" /> 次中心モーメント</b>という。2 次中心モーメントは分散である。</p>
+                <p>(3) 分散 <InlineMath math="\sigma^2 > 0" /> のとき、<InlineMath math="E[(X - \mu)^3]/\sigma^3" /> を<b>歪度（skewness）</b>、<InlineMath math="E[(X - \mu)^4]/\sigma^4" /> を<b>尖度（kurtosis）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.4-1 (正規分布の高次モーメント)">
-                <p>
-                    標準正規分布 <InlineMath math="X \sim \mathcal{N}(0, 1)" /> の場合、対称性により奇数次のモーメントはすべて 0 となる。
-                    一方で偶数次モーメントについては、積分を用いて次のように明示的な形（二重階乗）で求まる。
-                    <BlockMath math="E[X^{2n}] = (2n - 1)!! = 1 \cdot 3 \cdot 5 \cdots (2n - 1)" />
-                    例えば <InlineMath math="E[X^2] = 1" />, <InlineMath math="E[X^4] = 3" /> となる。
-                    この事実は、ガウス積分の繰り返し部分積分によって導かれる。
-                </p>
+            <ContentBox type="example" title="Example 3.4-1 (標準正規分布のモーメント)">
+                <p><InlineMath math="Z \sim \mathcal{N}(0,1)" /> とする。<InlineMath math="|x|^n\phi(x)" /> は可積分なので、すべての次数のモーメントが有限である。<InlineMath math="\phi" /> は偶関数なので、奇数次のモーメントは 0 である。偶数次については、<InlineMath math="\phi'(x) = -x\phi(x)" /> を使って部分積分すると、<InlineMath math="n \ge 1" /> で</p>
+                <BlockMath math="\begin{aligned} E[Z^{2n}] &= \int x^{2n-1} \cdot x\phi(x)\,dx \\ &= (2n - 1)\int x^{2n-2}\phi(x)\,dx = (2n - 1)E[Z^{2n-2}] \end{aligned}" />
+                <p>である（境界項 <InlineMath math="[-x^{2n-1}\phi(x)]" /> は 0）。<InlineMath math="E[Z^0] = 1" /> から</p>
+                <BlockMath math="E[Z^{2n}] = (2n - 1)!! = 1 \cdot 3 \cdot 5 \cdots (2n - 1)" />
+                <p>を得る。とくに <InlineMath math="E[Z^4] = 3" /> で、正規分布の尖度は 3 である。尖度が 3 より大きい分布は、正規分布より裾が重いとされる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                高い次数のモーメントが有限なら、低い次数のモーメントも有限です。これは、確率空間の全測度が 1 であることによります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.4-1 (リアプノフの不等式)">
+                <p><InlineMath math="0 < q < p" /> とすると</p>
+                <BlockMath math="\big(E[|X|^q]\big)^{1/q} \le \big(E[|X|^p]\big)^{1/p}" />
+                <p>が成り立つ。とくに <InlineMath math="E|X|^p < \infty" /> なら <InlineMath math="E|X|^q < \infty" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="E|X|^p = \infty" /> なら右辺は <InlineMath math="\infty" /> なので自明である。<InlineMath math="E|X|^p < \infty" /> とする。<InlineMath math="|X|^q \le 1 + |X|^p" />（<InlineMath math="|X| \le 1" /> なら左辺は 1 以下、<InlineMath math="|X| > 1" /> なら <InlineMath math="|X|^q < |X|^p" />）なので、<InlineMath math="Y = |X|^q" /> は可積分である。<InlineMath math="r = p/q > 1" /> とし、<InlineMath math="\varphi(x) = x^r" />（<InlineMath math="x \ge 0" />）、<InlineMath math="\varphi(x) = 0" />（<InlineMath math="x < 0" />）とおくと、<InlineMath math="\varphi" /> は凸関数である。<InlineMath math="\varphi(Y) = |X|^p" /> は可積分なので、イェンセンの不等式（Theorem 3.2-5）より</p>
+                <BlockMath math="\big(E[|X|^q]\big)^{p/q} = \varphi(E[Y]) \le E[\varphi(Y)] = E[|X|^p]" />
+                <p>となる。両辺を <InlineMath math="1/p" /> 乗すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="q = 1" />、<InlineMath math="p = 2" /> の場合が Proposition 3.3-1 (1) の <InlineMath math="L^2 \subset L^1" /> です。指数分布で、高次のモーメントを具体的に計算してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-2 (指数分布のモーメントと歪度)">
+                <p><InlineMath math="X \sim \mathrm{Exp}(\lambda)" /> とする。置換 <InlineMath math="u = \lambda x" /> とガンマ関数の値 <InlineMath math="\int_0^\infty u^ne^{-u}\,du = n!" /> から</p>
+                <BlockMath math="E[X^n] = \int_0^\infty x^n\lambda e^{-\lambda x}\,dx = \frac{n!}{\lambda^n}" />
+                <p>である。<InlineMath math="\lambda = 1" /> のとき <InlineMath math="\mu = 1" />、<InlineMath math="\sigma = 1" /> で</p>
+                <BlockMath math="\begin{aligned} E[(X - 1)^3] &= E[X^3] - 3E[X^2] + 3E[X] - 1 \\ &= 6 - 6 + 3 - 1 = 2 \end{aligned}" />
+                <p>なので歪度は 2 である。歪度は尺度を変えても変わらないので、どの <InlineMath math="\lambda" /> でも 2 である。正の歪度は、右に長い裾をもつことを表す。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -51,80 +66,79 @@ export default function MomentsAndGeneratingFunctions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">モーメント母関数</h2>
 
             <p className="leading-relaxed">
-                各モーメントを、特定の指数の肩に乗せて一つの関数にまとめたものを定義します。
+                <InlineMath math="e^{tX} = \sum_n t^nX^n/n!" /> の期待値をとれば、形式的には <InlineMath math="\sum_n t^nE[X^n]/n!" /> となり、すべてのモーメントを係数にもつべき級数が得られます。これを一つの関数として扱います。
             </p>
 
             <ContentBox type="definition" title="Definition 3.4-2 (モーメント母関数)">
-                <p>
-                    確率変数 <InlineMath math="X" /> に対して、次で定義される関数 <InlineMath math="M_X(t)" /> を<b>モーメント母関数</b>（moment generating function, MGF）と呼ぶ。
-                    <BlockMath math="M_X(t) = E[e^{tX}] \quad (t \in \mathbb{R})" />
-                    期待値が有限の値として定義される範囲でのみ有効である。
-                </p>
+                <p>確率変数 <InlineMath math="X" /> に対して</p>
+                <BlockMath math="M_X(t) = E[e^{tX}] \qquad (t \in \mathbb{R})" />
+                <p>を<b>モーメント母関数（積率母関数、moment generating function、MGF）</b>という。<InlineMath math="e^{tX} > 0" /> なので期待値は常に定義されるが、値は <InlineMath math="+\infty" /> になりうる。<InlineMath math="M_X(0) = 1" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.4-3 (代表的な分布のモーメント母関数)">
+                <p>(1) <InlineMath math="B(n, p)" />：二項定理から</p>
+                <BlockMath math="M(t) = \sum_{k=0}^n \binom{n}{k}(pe^t)^k(1-p)^{n-k} = (1 - p + pe^t)^n" />
+                <p>(2) <InlineMath math="\mathrm{Po}(\lambda)" />：指数関数の級数から</p>
+                <BlockMath math="M(t) = \sum_{k \ge 0} e^{-\lambda}\frac{(\lambda e^t)^k}{k!} = e^{\lambda(e^t - 1)}" />
+                <p>(3) <InlineMath math="\mathrm{Exp}(\lambda)" />：<InlineMath math="t < \lambda" /> なら</p>
+                <BlockMath math="M(t) = \int_0^\infty \lambda e^{-(\lambda - t)x}\,dx = \frac{\lambda}{\lambda - t}" />
+                <p>であり、<InlineMath math="t \ge \lambda" /> なら被積分関数が減衰しないので <InlineMath math="M(t) = +\infty" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                名称の通り、この関数を微分することで、任意の次数のモーメントを「生成」できます。
+                モーメント母関数が原点の近くで有限なら、形式的な計算が正当化され、微分してモーメントが求まります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 3.4-1 (MGF とモーメントの関係)">
-                <p>
-                    <InlineMath math="M_X(t)" /> が原点 <InlineMath math="t=0" /> の近傍で有限であるならば、<InlineMath math="M_X(t)" /> は何回でも微分可能であり、
-                    <InlineMath math="n" /> 次モーメントは次のように得られる：
-                    <BlockMath math="E[X^n] = M_X^{(n)}(0)" />
-                    すなわち、モーメント母関数の <InlineMath math="t=0" /> における <InlineMath math="n" /> 次微分の値が、元の確率変数の <InlineMath math="n" /> 次モーメントに一致する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.4-1 (モーメント母関数とモーメント)">
+                <p>ある <InlineMath math="\delta > 0" /> について、<InlineMath math="|t| < \delta" /> で <InlineMath math="M_X(t) < \infty" /> とする。このとき、すべての <InlineMath math="n" /> で <InlineMath math="E|X|^n < \infty" /> であり、<InlineMath math="|t| < \delta" /> で</p>
+                <BlockMath math="M_X(t) = \sum_{n=0}^\infty \frac{t^n}{n!}E[X^n]" />
+                <p>が成り立つ。とくに <InlineMath math="M_X" /> は <InlineMath math="(-\delta, \delta)" /> で何回でも微分可能で、<InlineMath math="E[X^n] = M_X^{(n)}(0)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    指数関数 <InlineMath math="e^{tX}" /> のテイラー展開を考え、項別に期待値をとる：
-                    <BlockMath math="E[e^{tX}] = E\left[ \sum_{n=0}^\infty \frac{t^n X^n}{n!} \right] = \sum_{n=0}^\infty \frac{t^n E[X^n]}{n!}" />
-                    期待値（積分）と無限和の順位交換が、原点近傍での収束性および支配収束定理によって正当化されるとき、左辺を <InlineMath math="t" /> について <InlineMath math="n" /> 回微分して <InlineMath math="t=0" /> を代入すると、右辺の第 <InlineMath math="n" /> 項の係数 <InlineMath math="E[X^n]" /> が抽出される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 3.4-2 (正規分布の MGF)">
-                <p>
-                    <InlineMath math="X \sim \mathcal{N}(\mu, \sigma^2)" /> のモーメント母関数は、次のように指数関数の冪の積として求まる：
-                    <BlockMath math="M_X(t) = \exp\left( \mu t + \frac{\sigma^2 t^2}{2} \right)" />
-                    これを <InlineMath math="t" /> で微分すると、
-                    <BlockMath math="M'_X(t) = (\mu + \sigma^2 t) M_X(t)" />
-                    より <InlineMath math="M'_X(0) = \mu" />（平均）、さらにもう一度微分して <InlineMath math="t=0" /> を代入すると <InlineMath math="\mu^2 + \sigma^2" /> となり、<InlineMath math="E[X^2] - (E[X])^2 = \sigma^2" />（分散）が正しく得られることを確認できる。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 3.4-3 (指数分布の MGF)">
-                <p>
-                    <InlineMath math="X \sim \mathrm{Exp}(\lambda)" /> （<InlineMath math="\lambda > 0" />）のモーメント母関数を求める。
-                    <BlockMath math="M_X(t) = \int_0^\infty e^{tx} \lambda e^{-\lambda x} \, dx = \lambda \int_0^\infty e^{-(\lambda - t)x} \, dx" />
-                    これは <InlineMath math="t < \lambda" /> の範囲で収束し、
-                    <BlockMath math="M_X(t) = \frac{\lambda}{\lambda - t}" />
-                    となる。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="MGF の一意性と限界">
-                <p>
-                    モーメント母関数は分布を一意に決定するという強力な性質がありますが、すべての分布で原点近傍で有限の値を持つとは限りません（例：裾が非常に重い分布）。
-                    そのため、すべての確率変数に対して常に存在が保証される、複素数領域への拡張である「特性関数」（Chapter 7 で詳説）が、後のより高度な理論展開（中心極限定理など）では中心的な役割を果たすことになります。
-                </p>
+                <p><InlineMath math="|t| < \delta" /> を固定する。<InlineMath math="e^{|tX|} \le e^{tX} + e^{-tX}" /> であり、右辺の期待値は <InlineMath math="M_X(t) + M_X(-t) < \infty" /> なので、<InlineMath math="e^{|tX|}" /> は可積分である。<InlineMath math="t \ne 0" /> なら、<InlineMath math="e^{|tX|} \ge |tX|^n/n!" /> より <InlineMath math="E|X|^n \le n!\,E[e^{|tX|}]/|t|^n < \infty" /> である。</p>
+                <p>部分和 <InlineMath math="S_N = \sum_{n=0}^N (tX)^n/n!" /> は各点で <InlineMath math="e^{tX}" /> に収束し、<InlineMath math="|S_N| \le \sum_{n=0}^\infty |tX|^n/n! = e^{|tX|}" /> で可積分な確率変数に支配される。優収束定理（Theorem 3.2-2 (3)）より</p>
+                <BlockMath math="M_X(t) = \lim_{N\to\infty} E[S_N] = \sum_{n=0}^\infty \frac{t^n}{n!}E[X^n]" />
+                <p>となる。この級数は <InlineMath math="|t| < \delta" /> で収束するべき級数なので、収束半径は <InlineMath math="\delta" /> 以上であり、その内部で項別に何回でも微分できる。<InlineMath math="n" /> 回微分して <InlineMath math="t = 0" /> とおくと、残るのは <InlineMath math="t^n" /> の項だけで <InlineMath math="M_X^{(n)}(0) = E[X^n]" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                ここまでで、確率空間、確率変数、そして期待値という、確率論の三大要素についてルベーグ積分の視点から厳密に学びました。
-                次章では、これらの要素が組み合わさった際に現れる、確率論最大の武器とも言える<b>独立性</b>の概念を扱います。
+                正規分布では、モーメント母関数が平方完成で閉じた形に求まります。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 3.4-4 (正規分布のモーメント母関数)">
+                <p><InlineMath math="Z \sim \mathcal{N}(0,1)" /> なら、<InlineMath math="tx - x^2/2 = t^2/2 - (x - t)^2/2" /> と平方完成して</p>
+                <BlockMath math="M_Z(t) = e^{t^2/2}\int \frac{1}{\sqrt{2\pi}}e^{-(x-t)^2/2}\,dx = e^{t^2/2}" />
+                <p>である（積分は平行移動した正規密度の積分で 1）。<InlineMath math="X = \mu + \sigma Z" /> なら <InlineMath math="M_X(t) = e^{\mu t}M_Z(\sigma t)" /> なので</p>
+                <BlockMath math="M_X(t) = e^{\mu t + \sigma^2t^2/2}" />
+                <p>となる。<InlineMath math="M_X'(t) = (\mu + \sigma^2 t)M_X(t)" />、<InlineMath math="M_X''(t) = (\sigma^2 + (\mu + \sigma^2t)^2)M_X(t)" /> より、Theorem 3.4-1 から <InlineMath math="E[X] = \mu" />、<InlineMath math="E[X^2] = \sigma^2 + \mu^2" />、すなわち <InlineMath math="\mathrm{Var}(X) = \sigma^2" /> を得る。また <InlineMath math="e^{t^2/2} = \sum_n t^{2n}/(2^nn!)" /> の係数を比べると、<InlineMath math="E[Z^{2n}] = (2n)!/(2^nn!) = (2n-1)!!" /> となり、Example 3.4-1 と一致する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                一方、モーメント母関数が原点以外で有限にならない分布もあります。
+            </p>
+
+            <ContentBox type="example" title="Example 3.4-5 (コーシー分布のモーメント母関数)">
+                <p><InlineMath math="X" /> がコーシー分布に従うとし、<InlineMath math="t > 0" /> とする。<InlineMath math="x > 0" /> で <InlineMath math="e^{tx} \ge t^2x^2/2" /> なので</p>
+                <BlockMath math="M_X(t) \ge \int_0^\infty \frac{t^2x^2}{2\pi(1 + x^2)}\,dx = +\infty" />
+                <p>である（被積分関数は <InlineMath math="t^2/(2\pi)" /> に収束し、可積分でない）。<InlineMath math="t < 0" /> でも対称性から同様である。よって <InlineMath math="M_X(t)" /> は <InlineMath math="t = 0" /> 以外で無限大であり、Theorem 3.4-1 は使えない。実際、コーシー分布は 1 次モーメントさえもたない（Example 3.1-3）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                モーメント母関数は分布を特徴づける道具としても使われますが、それには注意が必要です。
+            </p>
+
+            <ContentBox type="remark" title="モーメント母関数は分布を決めるか">
+                <p>原点の近くでモーメント母関数が有限なら、それは分布を一意に決めます。ただし、その証明には複素変数への拡張と、Chapter 7 の特性関数の一意性定理が必要です。原点の近くで有限でない場合は、すべてのモーメントが一致しても分布が異なることがあります。<InlineMath math="Z \sim \mathcal{N}(0,1)" /> のとき <InlineMath math="e^Z" /> の分布（対数正規分布）は、<InlineMath math="E[e^{nZ}] = e^{n^2/2}" /> とすべてのモーメントが有限ですが、同じモーメントをもつ別の分布が存在することが知られています。この弱点のない特性関数 <InlineMath math="E[e^{itX}]" /> を Chapter 7 で扱います。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="n" /> 次モーメントは、分布の「歪み」や「尖り」といった微細な形状を記述するための道具である。</li>
-                    <li>モーメント母関数 (MGF) は、各次のモーメントを係数に持つべき級数の期待値として定義される。</li>
-                    <li>MGF を <InlineMath math="t=0" /> で <InlineMath math="n" /> 回微分することで、<InlineMath math="n" /> 次モーメントを容易に算出できる。</li>
-                    <li>MGF は分布の一意決定性などの強力な性質を持つが、常に存在が保証されているわけではない（Chapter 7 の特性関数へと続く）。</li>
+                    <li><InlineMath math="n" /> 次モーメント <InlineMath math="E[X^n]" /> と中心モーメントから、歪度（非対称さ）と尖度（裾の重さ）が定まる。標準正規分布では <InlineMath math="E[Z^{2n}] = (2n-1)!!" /> である。</li>
+                    <li>リアプノフの不等式 <InlineMath math="(E|X|^q)^{1/q} \le (E|X|^p)^{1/p}" />（<InlineMath math="q < p" />）により、高次のモーメントが有限なら低次も有限である。</li>
+                    <li>モーメント母関数 <InlineMath math="M_X(t) = E[e^{tX}]" /> が原点の近くで有限なら、べき級数展開でき <InlineMath math="E[X^n] = M_X^{(n)}(0)" /> である。</li>
+                    <li>コーシー分布のように、モーメント母関数が原点以外で無限大の分布もある。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -6,198 +6,118 @@ export default function Exercises3_5_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
-
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        次の連立微分方程式（非線形系）の平衡点をすべて求めよ。
-                        <BlockMath math="\begin{cases} \dot{x} = y(x - 1) \\ \dot{y} = x(y - 1) \end{cases}" />
-                    </p>
+                    <p>次の行列 <InlineMath math="A" /> について、<InlineMath math="x' = Ax" /> の原点を鞍点・ノード・スパイラル・中心に分類し、安定性を述べよ。</p>
+                    <p className="mt-4">(1) <InlineMath math="A = \begin{pmatrix}1&3\\1&-1\end{pmatrix}" /></p>
+                    <p className="mt-4">(2) <InlineMath math="A = \begin{pmatrix}-2&1\\-1&-2\end{pmatrix}" /></p>
+                    <p className="mt-4">(3) <InlineMath math="A = \begin{pmatrix}-3&1\\1&-3\end{pmatrix}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            平衡点は Definition 3.1-1 より、右辺が 0 となる点 <InlineMath math="(x, y)" /> である。
-                            <BlockMath math="\begin{cases} y(x - 1) = 0 & \dots (1) \\ x(y - 1) = 0 & \dots (2) \end{cases}" />
-                            (1) より、<InlineMath math="y = 0" /> または <InlineMath math="x = 1" /> である。
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-2">
-                            <li><b><InlineMath math="y = 0" /> のとき</b>：(2) に代入して <InlineMath math="x(0 - 1) = 0 \implies -x = 0 \implies x = 0" />。よって点 <InlineMath math="(0, 0)" />。</li>
-                            <li><b><InlineMath math="x = 1" /> のとき</b>：(2) に代入して <InlineMath math="1(y - 1) = 0 \implies y = 1" />。よって点 <InlineMath math="(1, 1)" /> 。</li>
-                        </ul>
-                        <p className="mt-2">
-                            以上より、平衡点は <b><InlineMath math="(0, 0)" /></b> および <b><InlineMath math="(1, 1)" /></b> である。
-                        </p>
+                        <p>トレース <InlineMath math="\tau" /> と行列式 <InlineMath math="\Delta" /> を使う（Theorem 3.1-1）。</p>
+                        <p>(1) <InlineMath math="\Delta = -1 - 3 = -4 < 0" /> なので鞍点で、不安定である。</p>
+                        <p>(2) <InlineMath math="\tau = -4" />、<InlineMath math="\Delta = 5" />、<InlineMath math="\tau^2 - 4\Delta = -4 < 0" /> なので安定スパイラルである。固有値は <InlineMath math="-2 \pm i" /> である。</p>
+                        <p>(3) <InlineMath math="\tau = -6" />、<InlineMath math="\Delta = 8" />、<InlineMath math="\tau^2 - 4\Delta = 4 > 0" /> なので安定ノードである。固有値は <InlineMath math="-2, -4" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        非線形系 <InlineMath math="\dot{x} = x - y^2, \ \dot{y} = y - x^2" /> の、平衡点 <InlineMath math="(0, 0)" /> におけるヤコビ行列を計算し、線形化系を求めよ。
-                    </p>
+                    <p>系 <InlineMath math="x' = x(1 - x - y)" />、<InlineMath math="y' = y(x - 1/2)" /> の平衡点をすべて求め、それぞれの線形化を分類せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ベクトル値関数を <b><InlineMath math="\mathbf{f}(x, y) = \begin{pmatrix} x - y^2 \\ y - x^2 \end{pmatrix}" /></b> とおく。
-                            ヤコビ行列 <b><InlineMath math="Df(x, y)" /></b> は、
-                            <BlockMath math="Df(x, y) = \begin{pmatrix} \frac{\partial (x-y^2)}{\partial x} & \frac{\partial (x-y^2)}{\partial y} \\ \frac{\partial (y-x^2)}{\partial x} & \frac{\partial (y-x^2)}{\partial y} \end{pmatrix} = \begin{pmatrix} 1 & -2y \\ -2x & 1 \end{pmatrix}" />
-                            となる。平衡点 <b><InlineMath math="(0, 0)" /></b> における値 <b><InlineMath math="A" /></b> は、
-                            <BlockMath math="A = Df(0, 0) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}" />
-                            である。よって Definition 3.1-2 より、線形化系は次のように書ける。
-                            <BlockMath math="\dot{\mathbf{y}} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \mathbf{y} \quad \left( \text{すなわち } \begin{cases} \dot{y}_1 = y_1 \\ \dot{y}_2 = y_2 \end{cases} \right)" />
-                        </p>
+                        <p>平衡点は <InlineMath math="(0, 0)" />、<InlineMath math="(1, 0)" />、<InlineMath math="(1/2, 1/2)" /> である。ヤコビ行列は</p>
+                        <BlockMath math="Df = \begin{pmatrix}1 - 2x - y&-x\\y&x - 1/2\end{pmatrix}" />
+                        <p>である。<InlineMath math="(0, 0)" /> では <InlineMath math="\mathrm{diag}(1, -1/2)" /> で鞍点、<InlineMath math="(1, 0)" /> では <InlineMath math="\begin{pmatrix}-1&-1\\0&1/2\end{pmatrix}" /> で <InlineMath math="\Delta = -1/2 < 0" /> の鞍点である。<InlineMath math="(1/2, 1/2)" /> では</p>
+                        <BlockMath math="\begin{pmatrix}-1/2&-1/2\\1/2&0\end{pmatrix}" />
+                        <p>で <InlineMath math="\tau = -1/2" />、<InlineMath math="\Delta = 1/4" />、<InlineMath math="\tau^2 - 4\Delta = -3/4 < 0" /> なので安定スパイラルである（Theorem 3.1-1）。双曲型なので、Theorem 3.3-2 から元の系でも <InlineMath math="(1/2, 1/2)" /> は漸近安定である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        平衡点の安定性と漸近安定性の違いを、Definition 3.2-1 および 3.2-2 に基づいて簡潔に説明せよ。
-                    </p>
+                    <p>系 <InlineMath math="x' = -x^3 + y" />、<InlineMath math="y' = -x - y^3" /> の原点での線形化を分類し、線形化だけでは安定性が決まらないことを確かめよ。次に <InlineMath math="V = x^2 + y^2" /> を使って、原点が漸近安定であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b>安定性（リャプノフ意味での安定性）</b>は、初期値が平衡点に十分近ければ、その後の軌道が平衡点の一定の範囲内に留まり続けることを保証する（遠ざからない性質）。
-                        </p>
-                        <p className="mt-2">
-                            <b>漸近安定性</b>は、安定性の条件を満たした上で、さらに時間が経過すると軌道が平衡点そのものへ収束すること（ <b><InlineMath math="\mathbf{x}(t) \to \mathbf{x}^*" /></b> ）を要求する、より強い性質である。
-                        </p>
-                        <p className="mt-2">
-                            例えば、摩擦のない振り子の原点（中心）は、近づいた軌道が一定の振幅で回転し続け遠ざからないため「安定」だが、原点には収束しないため「漸近安定」ではない。
-                        </p>
+                        <p>線形化は <InlineMath math="\begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> で、<InlineMath math="\tau = 0" />、<InlineMath math="\Delta = 1" /> の中心である。固有値 <InlineMath math="\pm i" /> の実部が 0 なので、線形化では決まらない（§3.2 備考）。一方</p>
+                        <BlockMath math="\dot{V} = 2x(-x^3 + y) + 2y(-x - y^3) = -2x^4 - 2y^4" />
+                        <p>は負定値なので、<InlineMath math="V" /> は強いリャプノフ関数であり、Theorem 3.3-1 から原点は漸近安定である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
-
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        次の線形系の平衡点（原点）を、Theorem 3.1-1 の分類（ノード、鞍点、焦点、中心）に従って分類せよ。
-                        <BlockMath math="\dot{\mathbf{x}} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \mathbf{x}" />
-                    </p>
+                    <p>系 <InlineMath math="x' = -x + y^2" />、<InlineMath math="y' = -2y + x^2" /> は平面に周期軌道を持たないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            係数行列 <b><InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" /></b> の固有値を求める。
-                            <BlockMath math="\det(A - \lambda I) = \begin{vmatrix} 1-\lambda & 2 \\ 2 & 1-\lambda \end{vmatrix} = (1-\lambda)^2 - 4 = 0" />
-                            <BlockMath math="\lambda^2 - 2\lambda - 3 = 0 \implies (\lambda - 3)(\lambda + 1) = 0" />
-                            固有値は <b><InlineMath math="\lambda = 3, -1" /></b> である。
-                        </p>
-                        <p className="mt-2">
-                            固有値が異符号の実数（一方が正、一方が負）であるため、Theorem 3.1-1 より、平衡点は <b>鞍点 (Saddle)</b> である。
-                        </p>
+                        <p>右辺を <InlineMath math="f = (f_1, f_2)" /> とすると</p>
+                        <BlockMath math="\mathrm{div}f = \frac{\partial f_1}{\partial x} + \frac{\partial f_2}{\partial y} = -1 - 2 = -3 < 0" />
+                        <p>である。平面は単連結なので、ベンディクソンの判定法（Theorem 3.4-2 で <InlineMath math="g = 1" />）から、周期軌道は存在しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        系 <b><InlineMath math="\dot{x} = -x - y^3, \ \dot{y} = x^3 - y" /></b> に対して、関数 <b><InlineMath math="V(x, y) = x^2 + y^2" /></b> がリャプノフ関数（Definition 3.3-2）であることを示せ。
-                    </p>
+                    <p><InlineMath math="A = \begin{pmatrix}-1&1\\0&-2\end{pmatrix}" /> について、リャプノフ方程式 <InlineMath math="A^TP + PA = -I" /> を満たす対称行列 <InlineMath math="P" /> を求め、<InlineMath math="P" /> が正定値であることを確かめよ。また <InlineMath math="V = x^TPx" /> について <InlineMath math="\dot{V}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず <b><InlineMath math="V(x, y) = x^2 + y^2" /></b> は <b><InlineMath math="(0, 0)" /></b> で 0 を取り、それ以外で正であるため <b>正定値関数</b> である。
-                            次に、軌道に沿った <b><InlineMath math="V" /></b> の時間微分 <b><InlineMath math="\dot{V}" /></b> を計算する。
-                            <BlockMath math="\begin{aligned} \dot{V} &= \frac{\partial V}{\partial x} \dot{x} + \frac{\partial V}{\partial y} \dot{y} \\ &= 2x(-x - y^3) + 2y(x^3 - y) \\ &= -2x^2 - 2xy^3 + 2yx^3 - 2y^2 \\ &= -2(x^2 + y^2) + 2xy(x^2 - y^2) \end{aligned}" />
-                            ここで、原点付近（ <b><InlineMath math="x^2, y^2" /></b> が十分小さい領域）では 2 次の項 <b><InlineMath math="-2(x^2+y^2)" /></b> が支配的であり、 <b><InlineMath math="\dot{V} < 0" /></b> となる。
-                            (より厳密には、全平面で <b><InlineMath math="\dot{V} \leq 0" /></b> であることを示す必要があるが、局所的には強いリャプノフ関数としての条件を満たす。)
-                        </p>
+                        <p><InlineMath math="P = \begin{pmatrix}p&q\\q&r\end{pmatrix}" /> とおくと</p>
+                        <BlockMath math="A^TP + PA = \begin{pmatrix}-2p&p - 3q\\p - 3q&2q - 4r\end{pmatrix}" />
+                        <p>である。これを <InlineMath math="-I" /> と等しくおくと <InlineMath math="p = 1/2" />、<InlineMath math="q = 1/6" />、<InlineMath math="r = 1/3" /> となり</p>
+                        <BlockMath math="P = \begin{pmatrix}1/2&1/6\\1/6&1/3\end{pmatrix}" />
+                        <p>を得る。<InlineMath math="p > 0" />、<InlineMath math="\det P = 1/6 - 1/36 = 5/36 > 0" /> なので正定値である。<InlineMath math="\dot{V} = x^T(A^TP + PA)x = -|x|^2" /> は負定値であり、<InlineMath math="V" /> は強いリャプノフ関数である（Theorem 3.3-2 の証明）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        ベンディクソン・デュラックの判定法（Theorem 3.4-2）を用いて、次の系が全平面 <b><InlineMath math="\mathbb{R}^2" /></b> において閉軌道を持たないことを証明せよ。
-                        <BlockMath math="\begin{cases} \dot{x} = x + y^2 \\ \dot{y} = y + x^2 \end{cases}" />
-                    </p>
+                    <p>系 <InlineMath math="x' = x^3 + y^2" />、<InlineMath math="y' = -y + x^2" /> の原点の線形化が双曲型でないことを確かめ、<InlineMath math="V = x" /> を使って原点が不安定であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b><InlineMath math="\rho(x, y) = 1" /></b> として <b><InlineMath math="f" /></b> の発散（ダイバージェンス）を計算する。
-                            <BlockMath math="\begin{aligned} \mathrm{div} \mathbf{f} &= \frac{\partial}{\partial x}(x + y^2) + \frac{\partial}{\partial y}(y + x^2) \\ &= 1 + 1 = 2 \end{aligned}" />
-                            計算の結果、<b><InlineMath math="\mathrm{div} \mathbf{f} = 2 > 0" /></b> となり、全平面で常に正の定数である。
-                            Theorem 3.4-2 によれば、単連結領域においてダイバージェンスが符号を変えない場合、その領域内に閉軌道は存在しない。
-                            よって、本系は全平面において閉軌道を持たない。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>線形化は <InlineMath math="\mathrm{diag}(0, -1)" /> で、固有値 0 を持つので双曲型ではない。<InlineMath math="V = x" /> は <InlineMath math="V(0) = 0" /> で、原点の任意の近傍に <InlineMath math="V > 0" />（<InlineMath math="x > 0" />）の点がある。<InlineMath math="V > 0" /> の点では</p>
+                        <BlockMath math="\dot{V} = x' = x^3 + y^2 > 0" />
+                        <p>である。チェタエフの不安定性定理（Theorem 3.3-3）から、原点は不安定である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        SIR モデル（Definition 3.5-2）において、初期感受性保持者数を <b><InlineMath math="S_0" /></b> とするとき、感染が拡大し始めるための条件（流行の条件）を <b><InlineMath math="\dot{I}(0) > 0" /></b> から導出せよ。
-                    </p>
+                    <p>系 <InlineMath math="x' = x - y - x(x^2 + 2y^2)" />、<InlineMath math="y' = x + y - y(x^2 + 2y^2)" /> を極座標で書き、円環 <InlineMath math="K = \{1/2 \le r \le 2\}" /> に周期軌道が存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            感染者数に関する方程式 <b><InlineMath math="\dot{I} = \beta SI - \gamma I" /></b> に注目する。
-                            初期時刻 <b><InlineMath math="t=0" /></b> において、
-                            <BlockMath math="\dot{I}(0) = (\beta S_0 - \gamma) I_0" />
-                            である。感染が拡大するためには <b><InlineMath math="\dot{I}(0) > 0" /></b> である必要があり、 <b><InlineMath math="I_0 > 0" /></b> とすると、
-                            <BlockMath math="\beta S_0 - \gamma > 0 \implies \frac{\beta S_0}{\gamma} > 1" />
-                            が条件となる。この左辺 <b><InlineMath math="R_0 = \beta S_0 / \gamma" /></b> を基本再生産数と呼び、これが 1 を超えることが流行の数学的閾値となる。
-                        </p>
+                        <p><InlineMath math="xx' + yy' = r^2 - r^2(x^2 + 2y^2)" />、<InlineMath math="xy' - yx' = x^2 + y^2" /> なので</p>
+                        <BlockMath math="r' = r\big(1 - r^2(1 + \sin^2\theta)\big), \qquad \theta' = 1" />
+                        <p>である。<InlineMath math="r = 1/2" /> では <InlineMath math="1 - (1 + \sin^2\theta)/4 \ge 1/2 > 0" /> なので <InlineMath math="r' > 0" />、<InlineMath math="r = 2" /> では <InlineMath math="1 - 4(1 + \sin^2\theta) < 0" /> なので <InlineMath math="r' < 0" /> である。よって解は <InlineMath math="K" /> の境界で内向きに進み、<InlineMath math="K" /> は正に不変なコンパクト集合である。<InlineMath math="\theta' = 1" /> なので <InlineMath math="K" /> に平衡点はない。ポアンカレ＝ベンディクソンの定理（Theorem 3.4-1）から、<InlineMath math="K" /> に周期軌道が存在する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
-
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        非線形な復元力を持つ振動系 <b><InlineMath math="\ddot{x} + \dot{x} + x + x^3 = 0" /></b> について、全エネルギー <b><InlineMath math="V(x, \dot{x}) = \frac{1}{2}\dot{x}^2 + \frac{1}{2}x^2 + \frac{1}{4}x^4" /></b> を用いて、原点 <b><InlineMath math="(x, \dot{x}) = (0, 0)" /></b> が漸近安定であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="F: \mathbb{R}^n \to \mathbb{R}" /> を <InlineMath math="C^2" /> 級とし、勾配系 <InlineMath math="x' = -\nabla F(x)" /> を考える。次を証明せよ。</p>
+                    <p className="mt-4">(1) この系は周期軌道を持たない。</p>
+                    <p className="mt-4">(2) <InlineMath math="x^*" /> が <InlineMath math="F" /> の狭義の極小点で、ある近傍で <InlineMath math="\nabla F" /> の零点が <InlineMath math="x^*" /> だけならば、<InlineMath math="x^*" /> は漸近安定である。</p>
                     <ExerciseSolution>
-                        <p>
-                            系を 1 階連立形式で書くと、 <b><InlineMath math="\dot{x} = y, \ \dot{y} = -y - x - x^3" /></b> である。
-                            <b><InlineMath math="V(x, y) = \frac{1}{2}y^2 + \frac{1}{2}x^2 + \frac{1}{4}x^4" /></b> は、 <b><InlineMath math="(0, 0)" /></b> 以外で正となる正定値関数である。
-                            時間微分 <b><InlineMath math="\dot{V}" /></b> は、
-                            <BlockMath math="\begin{aligned} \dot{V} &= \frac{\partial V}{\partial x} \dot{x} + \frac{\partial V}{\partial y} \dot{y} \\ &= (x + x^3) y + y (-y - x - x^3) \\ &= xy + x^3 y - y^2 - xy - x^3 y \\ &= -y^2 \end{aligned}" />
-                            となる。 <b><InlineMath math="\dot{V} = -y^2 \leq 0" /></b> であるため、 Theorem 3.3-1 より原点は安定である。
-                        </p>
-                        <p className="mt-2">
-                            さらに漸近安定性を確認するため、 ラサールの不変原理（Theorem 3.5-1）を用いる。
-                            <b><InlineMath math="\dot{V} = 0" /></b> となる集合は <b><InlineMath math="y = 0" /></b> （ <b><InlineMath math="x" /></b> 軸上）である。
-                            この集合内の不変部分集合を考えると、 <b><InlineMath math="y \equiv 0" /></b> ならば <b><InlineMath math="\dot{y} \equiv 0" /></b> である必要がある。
-                            方程式の第 2 式より <b><InlineMath math="0 = -0 - x - x^3 \implies x(1 + x^2) = 0 \implies x = 0" /></b>。
-                            したがって、唯一の不変集合は原点 <b><InlineMath math="(0, 0)" /></b> のみである。
-                            ラサールの原理により、すべての軌道は原点へ収束するため、原点は漸近安定である。
-                        </p>
+                        <p><b>Step 1（F の変化率）</b> 解に沿って</p>
+                        <BlockMath math="\frac{d}{dt}F(x(t)) = \nabla F\cdot x' = -|\nabla F(x(t))|^2 \le 0" />
+                        <p>である。</p>
+                        <p><b>Step 2（(1) の証明）</b> 周期 <InlineMath math="T" /> の周期解があるとすると、<InlineMath math="F(x(T)) = F(x(0))" /> から <InlineMath math="\int_0^T|\nabla F(x(t))|^2\,dt = 0" /> である。被積分関数は連続で 0 以上なので恒等的に 0 であり、<InlineMath math="x' = -\nabla F(x) = 0" /> となる。すると <InlineMath math="x" /> は定数で平衡点であり、周期軌道の定義に反する。</p>
+                        <p><b>Step 3（(2) の証明）</b> 近傍 <InlineMath math="U" /> を、<InlineMath math="U" /> 上で <InlineMath math="F(x) > F(x^*)" />（<InlineMath math="x \neq x^*" />）かつ <InlineMath math="\nabla F(x) \neq 0" />（<InlineMath math="x \neq x^*" />）となるようにとる。<InlineMath math="V = F - F(x^*)" /> は <InlineMath math="U" /> で正定値で、<InlineMath math="\dot{V} = -|\nabla F|^2" /> は負定値である。Theorem 3.3-1 から <InlineMath math="x^*" /> は漸近安定である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        ポアンカレ・ベンディクソンの定理（Theorem 3.4-1）において、「有界な半軌道が平衡点を含まないコンパクト集合内にある」という条件が不可欠であることを示すため、安定焦点へ収束する軌道の例を挙げて説明せよ。
-                    </p>
+                    <p><InlineMath math="k > 0" /> とし、<InlineMath math="g" /> を <InlineMath math="C^1" /> 級で <InlineMath math="x \neq 0" /> のとき <InlineMath math="xg(x) > 0" />、かつ <InlineMath math="G(x) = \int_0^xg(s)\,ds" /> が <InlineMath math="|x| \to \infty" /> で <InlineMath math="\infty" /> に発散するものとする。系 <InlineMath math="x' = y" />、<InlineMath math="y' = -g(x) - ky" /> の原点が大域的に漸近安定である（安定であり、すべての解が原点に収束する）ことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            安定焦点（例えば <b><InlineMath math="\dot{x} = -x+y, \dot{y} = -x-y" /></b>）を持つ系において、軌道は螺旋を描きながら原点へ向かう。
-                            この軌道は有界であり、全平面という集合内に留まるが、収束先（極限集合）は閉軌道ではなく平衡点（原点）である。
-                        </p>
-                        <p className="mt-2">
-                            ポアンカレ・ベンディクソンの定理の結論が「閉軌道である」となるためには、対象の領域内に <b>平衡点が含まれていてはならない</b> 。
-                            焦点のケースでは、極限集合の探索範囲に平衡点が含まれてしまっているため、軌道は閉軌道にならずに平衡点に吸収されることが可能となるのである。
-                        </p>
+                        <p><b>Step 1（リャプノフ関数）</b> <InlineMath math="V = G(x) + y^2/2" /> とおく。<InlineMath math="xg(x) > 0" /> から <InlineMath math="x \neq 0" /> で <InlineMath math="G(x) > 0" /> なので、<InlineMath math="V" /> は正定値である。</p>
+                        <BlockMath math="\dot{V} = g(x)y + y(-g(x) - ky) = -ky^2 \le 0" />
+                        <p>なので、Theorem 3.3-1 から原点は安定である。</p>
+                        <p><b>Step 2（コンパクトな不変集合）</b> 任意の初期値 <InlineMath math="(x_0, y_0)" /> に対し <InlineMath math="c = V(x_0, y_0)" />、<InlineMath math="K = \{V \le c\}" /> とおく。<InlineMath math="K" /> は閉集合で、<InlineMath math="G \to \infty" />、<InlineMath math="G \ge 0" /> から有界なので、コンパクトである。<InlineMath math="\dot{V} \le 0" /> から <InlineMath math="K" /> は正に不変である。</p>
+                        <p><b>Step 3（ラサールの不変原理）</b> <InlineMath math="E = \{\dot{V} = 0\} \cap K = \{y = 0\} \cap K" /> である。<InlineMath math="E" /> に留まる解では <InlineMath math="y \equiv 0" /> なので <InlineMath math="y' = -g(x) = 0" />、すなわち <InlineMath math="x = 0" /> である。よって <InlineMath math="E" /> に含まれる最大の不変集合は <InlineMath math="\{0\}" /> であり、Theorem 3.5-1 から解は原点に収束する。初期値は任意なので、原点は大域的に漸近安定である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        1 次元の自律系 <b><InlineMath math="\dot{x} = \mu - x^2" /></b> におけるサドル・ノード分岐（Example 3.6-1）について、パラメータ <b><InlineMath math="\mu" /></b> を負から正へ変化させたときの平衡点の数と安定性の変化を詳しく記述せよ。
-                    </p>
+                    <p><InlineMath math="a, b, c, d > 0" /> とし、捕食者-被食者系（ロトカ＝ヴォルテラ方程式）<InlineMath math="x' = x(a - by)" />、<InlineMath math="y' = y(-c + dx)" /> を <InlineMath math="x, y > 0" /> で考える。<InlineMath math="H(x, y) = dx - c\ln x + by - a\ln y" /> は解に沿って一定であることを示し、平衡点 <InlineMath math="(c/d, a/b)" /> は安定だが漸近安定でないことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            右辺を <b><InlineMath math="f(x) = \mu - x^2" /></b> とおく。平衡点は <b><InlineMath math="\mu - x^2 = 0" /></b> の解である。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li><b><InlineMath math="\mu < 0" /> のとき</b>： <b><InlineMath math="x^2 = \mu" /></b> に実数解はない。よって平衡点は存在せず、常に <b><InlineMath math="\dot{x} < 0" /></b> （負の方向へ流れ続ける）。</li>
-                            <li><b><InlineMath math="\mu = 0" /> のとき</b>： <b><InlineMath math="x = 0" /></b> で唯一の平衡点が現れる。これは <b><InlineMath math="x > 0" /></b> で <b><InlineMath math="\dot{x} < 0" /></b>、 <b><InlineMath math="x < 0" /></b> でも <b><InlineMath math="\dot{x} < 0" /></b> となる半安定な点である。</li>
-                            <li><b><InlineMath math="\mu > 0" /> のとき</b>： <b><InlineMath math="x = \pm \sqrt{\mu}" /></b> の 2 つの平衡点が現れる。
-                                <ul className="list-disc list-inside ml-6 mt-1">
-                                    <li><b><InlineMath math="x = \sqrt{\mu}" /></b>： <b><InlineMath math="f'(\sqrt{\mu}) = -2\sqrt{\mu} < 0" /></b> より <b>安定</b> 。</li>
-                                    <li><b><InlineMath math="x = -\sqrt{\mu}" /></b>： <b><InlineMath math="f'(-\sqrt{\mu}) = 2\sqrt{\mu} > 0" /></b> より <b>不安定</b> 。</li>
-                                </ul>
-                            </li>
-                        </ol>
-                        <p className="mt-2 text-right"><InlineMath math="\square" /></p>
+                        <p><b>Step 1（保存量）</b> 解に沿って</p>
+                        <BlockMath math="\begin{aligned} \dot{H} &= \Big(d - \frac{c}{x}\Big)x(a - by) + \Big(b - \frac{a}{y}\Big)y(-c + dx) \\ &= (dx - c)(a - by) + (by - a)(dx - c) = 0 \end{aligned}" />
+                        <p>である。</p>
+                        <p><b>Step 2（狭義の最小）</b> <InlineMath math="h_1(x) = dx - c\ln x" /> は <InlineMath math="h_1'' = c/x^2 > 0" /> で狭義凸、<InlineMath math="h_1'(c/d) = 0" /> なので <InlineMath math="x = c/d" /> で狭義の最小をとる。<InlineMath math="h_2(y) = by - a\ln y" /> も同様に <InlineMath math="y = a/b" /> で狭義の最小をとる。よって <InlineMath math="V = H - H(c/d, a/b)" /> は平衡点 <InlineMath math="p^*" /> で正定値であり、<InlineMath math="\dot{V} = 0" /> である。Theorem 3.3-1 から <InlineMath math="p^*" /> は安定である。</p>
+                        <p><b>Step 3（漸近安定でない）</b> <InlineMath math="p^*" /> にいくら近くても <InlineMath math="p_0 \neq p^*" /> なら <InlineMath math="V(p_0) > 0" /> である。<InlineMath math="V" /> は解に沿って一定なので、<InlineMath math="V(p(t)) = V(p_0) > 0" /> である。もし <InlineMath math="p(t) \to p^*" /> なら、<InlineMath math="V" /> の連続性から <InlineMath math="V(p(t)) \to 0" /> となり矛盾する。よって <InlineMath math="p^*" /> の近くの解は <InlineMath math="p^*" /> に収束せず、<InlineMath math="p^*" /> は漸近安定でない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
-
             </ExerciseCategory>
         </div>
     );

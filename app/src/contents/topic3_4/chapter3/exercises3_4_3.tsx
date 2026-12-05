@@ -6,163 +6,157 @@ export default function Exercises3_4_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        関数 <InlineMath math="f \in L^1(\mathbb{R})" /> に対し、その<b>フーリエ変換</b> <InlineMath math="\hat{f}(\xi)" /> および<b>逆フーリエ変換</b> <InlineMath math="\check{g}(x)" /> の定義式を記せ。
-                    </p>
+                    <p><InlineMath math="f = \mathbf{1}_{[0,1]}" /> とする。フーリエ変換 <InlineMath math="\hat{f}(\xi) = \int_{-\infty}^{\infty}f(x)e^{-ix\xi}\,dx" /> を定義に従って計算し、<InlineMath math="\mathbf{1}_{[-1/2,1/2]}" /> の変換が <InlineMath math="2\sin(\xi/2)/\xi" /> であることと推移の規則から得られる結果と一致することを確かめよ。また <InlineMath math="|\hat{f}(\xi)| \le 1" /> と <InlineMath math="|\xi| \to \infty" /> で <InlineMath math="\hat{f}(\xi) \to 0" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-1 および Definition 3.2-1 に基づき、
-                        </p>
-                        <BlockMath math="\hat{f}(\xi) = \int_{-\infty}^{\infty} f(x) e^{-i\xi x} dx" />
-                        <BlockMath math="\check{g}(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} g(\xi) e^{i\xi x} d\xi" />
+                        <p><InlineMath math="\xi \neq 0" /> のとき</p>
+                        <BlockMath math="\hat{f}(\xi) = \int_0^1 e^{-ix\xi}\,dx = \frac{1 - e^{-i\xi}}{i\xi}" />
+                        <p>であり、<InlineMath math="\hat{f}(0) = 1" /> である。<InlineMath math="1 - e^{-i\xi} = e^{-i\xi/2}(e^{i\xi/2} - e^{-i\xi/2}) = 2ie^{-i\xi/2}\sin(\xi/2)" /> なので</p>
+                        <BlockMath math="\hat{f}(\xi) = e^{-i\xi/2}\,\frac{2\sin(\xi/2)}{\xi}" />
+                        <p>となる。一方 <InlineMath math="f(x) = \mathbf{1}_{[-1/2,1/2]}(x - 1/2)" /> なので、推移の規則（Proposition 3.1-1 (1)、<InlineMath math="a = 1/2" />）から同じ式が得られる。</p>
+                        <p className="mt-4"><InlineMath math="|\sin t| \le |t|" /> より <InlineMath math="|\hat{f}(\xi)| = |2\sin(\xi/2)/\xi| \le 1 = \|f\|_1" /> であり（Theorem 3.1-1 (1)）、<InlineMath math="|\hat{f}(\xi)| \le 2/|\xi| \to 0" /> である（Theorem 3.1-1 (3)）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        <b>リーマン・ルベーグの補題 (Riemann-Lebesgue Lemma)</b> の主張を、フーリエ変換の極限の形で記せ。
-                    </p>
+                    <p><InlineMath math="\mathcal{F}[e^{-|x|}](\xi) = 2/(1 + \xi^2)" /> を用いて、次の関数のフーリエ変換を求めよ。</p>
+                    <p>(1) <InlineMath math="e^{-|x - 2|}" /></p>
+                    <p>(2) <InlineMath math="e^{-3|x|}" /></p>
+                    <p>(3) <InlineMath math="e^{ix}e^{-|x|}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.1-2 に基づき、 <InlineMath math="f \in L^1(\mathbb{R})" /> ならば次が成り立つ。
-                        </p>
-                        <BlockMath math="\lim_{|\xi| \to \infty} \hat{f}(\xi) = 0" />
-                        <p>
-                            これは、高周波成分が積分の相殺効果によりゼロに近づくことを意味する。
-                        </p>
+                        <p>(1) 推移（Proposition 3.1-1 (1)、<InlineMath math="a = 2" />）より <InlineMath math="2e^{-2i\xi}/(1 + \xi^2)" /> である。</p>
+                        <p className="mt-4">(2) スケール変換（Proposition 3.1-1 (3)、<InlineMath math="\lambda = 3" />）より</p>
+                        <BlockMath math="\frac{1}{3}\cdot\frac{2}{1 + (\xi/3)^2} = \frac{6}{9 + \xi^2}" />
+                        <p>である。</p>
+                        <p className="mt-4">(3) 変調（Proposition 3.1-1 (2)、<InlineMath math="b = 1" />）より <InlineMath math="2/(1 + (\xi - 1)^2)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        2 つの関数 <InlineMath math="f, g" /> の<b>畳み込み (convolution)</b> の定義式、およびそのフーリエ変換について成り立つ<b>畳み込み定理</b>の主張を記せ。
-                    </p>
+                    <p><InlineMath math="a > 0" /> について <InlineMath math="\mathcal{F}[e^{-ax^2}](\xi) = \sqrt{\pi/a}\,e^{-\xi^2/(4a)}" /> であることを用いて、次を求めよ。</p>
+                    <p>(1) <InlineMath math="e^{-x^2}" /> と <InlineMath math="e^{-4x^2}" /> のフーリエ変換</p>
+                    <p>(2) <InlineMath math="xe^{-x^2}" /> のフーリエ変換</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.3-1 および Theorem 3.3-3 に基づき、
-                        </p>
-                        <BlockMath math="(f * g)(x) = \int_{-\infty}^{\infty} f(x-t) g(t) dt" />
-                        <BlockMath math="\mathcal{F}[f * g](\xi) = \hat{f}(\xi) \cdot \hat{g}(\xi)" />
+                        <p>(1) <InlineMath math="a = 1" /> で <InlineMath math="\sqrt{\pi}\,e^{-\xi^2/4}" />、<InlineMath math="a = 4" /> で <InlineMath math="\frac{\sqrt{\pi}}{2}e^{-\xi^2/16}" /> である（Proposition 3.5-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="f(x) = e^{-x^2}" /> とすると <InlineMath math="f, xf \in L^1" /> なので、Proposition 3.1-2 (2) より <InlineMath math="(\hat{f})' = \mathcal{F}[-ixf] = -i\mathcal{F}[xf]" />、すなわち <InlineMath math="\mathcal{F}[xf] = i(\hat{f})'" /> である。よって</p>
+                        <BlockMath math="\begin{aligned} \mathcal{F}[xe^{-x^2}](\xi) &= i\sqrt{\pi}\left(-\frac{\xi}{2}\right)e^{-\xi^2/4} \\ &= -\frac{i\sqrt{\pi}}{2}\,\xi e^{-\xi^2/4} \end{aligned}" />
+                        <p>である。奇関数の変換が純虚数値の奇関数になっていることも確認できる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        指数減衰関数 <InlineMath math="f(x) = e^{-|x|}" /> のフーリエ変換を計算せよ（Example 3.1-1）。
-                    </p>
+                    <p><InlineMath math="b = \mathbf{1}_{[-1,1]}" /> とし、<InlineMath math="h = b * b" /> とする。<InlineMath math="\hat{b}(\xi) = 2\sin\xi/\xi" /> である。</p>
+                    <p>(1) <InlineMath math="h(x) = \max(2 - |x|, 0)" /> を示せ。</p>
+                    <p>(2) <InlineMath math="\hat{h}" /> を求め、<InlineMath math="\hat{h}(0) = \int h" /> を確かめよ。</p>
+                    <p>(3) 次の積分の値を求めよ。</p>
+                    <BlockMath math="\int_{-\infty}^{\infty}\frac{\sin^4\xi}{\xi^4}\,d\xi" />
                     <ExerciseSolution>
-                        <p>
-                            積分範囲を正負に分けて計算する。
-                        </p>
-                        <BlockMath math="\begin{aligned} \hat{f}(\xi) &= \int_{-\infty}^{0} e^{x} e^{-i\xi x} dx + \int_{0}^{\infty} e^{-x} e^{-i\xi x} dx \\ &= \left[ \frac{e^{(1-i\xi)x}}{1-i\xi} \right]_{-\infty}^{0} + \left[ \frac{e^{-(1+i\xi)x}}{-(1+i\xi)} \right]_{0}^{\infty} \\ &= \frac{1}{1-i\xi} + \frac{1}{1+i\xi} = \frac{2}{1+\xi^2} \end{aligned}" />
+                        <p>(1) <InlineMath math="h(x) = \int b(y)b(x - y)\,dy" /> は、<InlineMath math="[-1, 1]" /> と <InlineMath math="[x - 1, x + 1]" /> の共通部分の長さである。<InlineMath math="|x| \le 2" /> のとき共通部分は長さ <InlineMath math="2 - |x|" /> の区間であり、<InlineMath math="|x| > 2" /> では空である。</p>
+                        <p className="mt-4">(2) 畳み込み定理（Theorem 3.3-1）より</p>
+                        <BlockMath math="\hat{h}(\xi) = \hat{b}(\xi)^2 = \frac{4\sin^2\xi}{\xi^2}" />
+                        <p>である。<InlineMath math="\xi \to 0" /> で <InlineMath math="\hat{h}(\xi) \to 4" /> であり、<InlineMath math="\int h = 4" />（底辺 4、高さ 2 の三角形の面積）と一致する。</p>
+                        <p className="mt-4">(3) <InlineMath math="h \in L^1 \cap L^2" /> なので Theorem 3.4-1 が使える。</p>
+                        <BlockMath math="\int h^2\,dx = 2\int_0^2(2 - x)^2\,dx = \frac{16}{3}" />
+                        <p>であり、</p>
+                        <BlockMath math="16\int\frac{\sin^4\xi}{\xi^4}\,d\xi = \int|\hat{h}|^2\,d\xi = 2\pi\cdot\frac{16}{3}" />
+                        <p>となる。よって求める値は <InlineMath math="2\pi/3" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        スケール変換則（Proposition 3.1-4）を用いて、 <InlineMath math="f(x) = e^{-|x|}" /> のフーリエ変換が <InlineMath math="\hat{f}(\xi) = 2/(1+\xi^2)" /> であることを利用し、 <InlineMath math="g(x) = e^{-|2x|}" /> のフーリエ変換を求めよ。
-                    </p>
+                    <p><InlineMath math="f \in L^1(\mathbb{R}) \cap L^2(\mathbb{R})" /> ならば <InlineMath math="\int|\hat{f}|^2 = 2\pi\int|f|^2" /> が成り立つこと（Theorem 3.4-1）と <InlineMath math="\mathcal{F}[e^{-|x|}] = 2/(1 + \xi^2)" /> を用いて、次の積分の値を求めよ。</p>
+                    <BlockMath math="\int_{-\infty}^{\infty}\frac{d\xi}{(1 + \xi^2)^2}" />
                     <ExerciseSolution>
-                        <p>
-                             <InlineMath math="a=2" /> とすると、スケール変換則 <InlineMath math="\mathcal{F}[f(ax)](\xi) = \frac{1}{|a|} \hat{f}(\frac{\xi}{a})" /> より、
-                        </p>
-                        <BlockMath math="\hat{g}(\xi) = \frac{1}{2} \hat{f}\left(\frac{\xi}{2}\right) = \frac{1}{2} \cdot \frac{2}{1 + (\xi/2)^2} = \frac{1}{1 + \xi^2/4} = \frac{4}{4 + \xi^2}" />
+                        <p><InlineMath math="f(x) = e^{-|x|}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\int|f|^2 = \int e^{-2|x|}dx = 2\cdot\frac{1}{2} = 1" /> である。したがって</p>
+                        <BlockMath math="4\int\frac{d\xi}{(1 + \xi^2)^2} = \int|\hat{f}|^2\,d\xi = 2\pi" />
+                        <p>であり、求める値は <InlineMath math="\pi/2" /> である。</p>
+                        <p className="mt-4">検算：<InlineMath math="\xi = \tan\theta" /> と置換すると <InlineMath math="\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta = \pi/2" /> となり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        矩形関数 <InlineMath math="f = \mathbf{1}_{[-1,1]}" /> に対して<b>プランシュレルの定理</b>を適用し、 sinc 関数の二乗積分 <InlineMath math="\int_{-\infty}^{\infty} \frac{\sin^2\xi}{\xi^2} d\xi" /> の値を求めよ（Example 3.4-1）。
-                    </p>
+                    <p>反転公式を用いて、すべての <InlineMath math="x \in \mathbb{R}" /> で次が成り立つことを示せ。</p>
+                    <BlockMath math="\int_{-\infty}^{\infty}\frac{\cos(x\xi)}{1 + \xi^2}\,d\xi = \pi e^{-|x|}" />
+                    <p>ただし <InlineMath math="\mathcal{F}[e^{-|x|}] = 2/(1 + \xi^2)" /> は既知としてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            プランシュレルの定理 <InlineMath math="\int_{-\infty}^{\infty} |\hat{f}(\xi)|^2 d\xi = 2\pi \int_{-\infty}^{\infty} |f(x)|^2 dx" /> を用いる。
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li>右辺: <InlineMath math="2\pi \int_{-1}^{1} 1^2 dx = 4\pi" /></li>
-                            <li>左辺: 矩形関数の変換は <InlineMath math="\hat{f}(\xi) = 2\sin\xi/\xi" /> であるから、 <InlineMath math="\int_{-\infty}^{\infty} \frac{4\sin^2\xi}{\xi^2} d\xi" /></li>
-                        </ul>
-                        <p className="mt-2">
-                            これらを等置して、
-                            <BlockMath math="4 \int_{-\infty}^{\infty} \frac{\sin^2\xi}{\xi^2} d\xi = 4\pi \implies \int_{-\infty}^{\infty} \frac{\sin^2\xi}{\xi^2} d\xi = \pi" />
-                        </p>
+                        <p><InlineMath math="f(x) = e^{-|x|}" /> は連続かつ可積分であり、<InlineMath math="\hat{f}(\xi) = 2/(1 + \xi^2)" /> も可積分である。反転公式（Theorem 3.2-1）は <InlineMath math="f" /> が連続なのですべての点で成り立ち、</p>
+                        <BlockMath math="e^{-|x|} = \frac{1}{2\pi}\int\frac{2}{1 + \xi^2}e^{ix\xi}\,d\xi" />
+                        <p>となる。<InlineMath math="e^{ix\xi} = \cos(x\xi) + i\sin(x\xi)" /> と分けると、<InlineMath math="\sin(x\xi)/(1 + \xi^2)" /> は <InlineMath math="\xi" /> の奇関数で可積分なので、その積分は 0 である。よって</p>
+                        <BlockMath math="\int\frac{\cos(x\xi)}{1 + \xi^2}\,d\xi = \pi e^{-|x|}" />
+                        <p>である。<InlineMath math="x = 0" /> では <InlineMath math="\int d\xi/(1 + \xi^2) = \pi" /> となり、よく知られた値に一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        ポアソン核 <InlineMath math="f(x) = \frac{1}{\pi(x^2+1)}" /> のフーリエ変換を、逆変換の双対性を利用して求めよ（Example 3.5-4 参照）。
-                    </p>
+                    <p>畳み込み定理と <InlineMath math="\mathcal{F}[e^{-ax^2}](\xi) = \sqrt{\pi/a}\,e^{-\xi^2/(4a)}" />（<InlineMath math="a > 0" />）を用いて、<InlineMath math="h = e^{-x^2} * e^{-x^2}" /> を求めよ。また、得られた結果を直接計算で確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                             <InlineMath math="g(x) = e^{-|x|}" /> のフーリエ変換が <InlineMath math="\hat{g}(\xi) = \frac{2}{1+\xi^2}" /> である。反転公式（双対性）より、
-                        </p>
-                        <BlockMath math="\mathcal{F}[\frac{2}{1+x^2}](\xi) = 2\pi g(-\xi) = 2\pi e^{-|\xi|}" />
-                        <p className="mt-2">
-                            両辺を <InlineMath math="2\pi" /> で割ると、
-                        </p>
-                        <BlockMath math="\mathcal{F}[\frac{1}{\pi(x^2+1)}](\xi) = e^{-|\xi|}" />
+                        <p><InlineMath math="f(x) = e^{-x^2}" /> とすると <InlineMath math="\hat{f}(\xi) = \sqrt{\pi}e^{-\xi^2/4}" /> なので、Theorem 3.3-1 より</p>
+                        <BlockMath math="\hat{h}(\xi) = \pi e^{-\xi^2/2}" />
+                        <p>である。<InlineMath math="a = 1/2" /> の場合 <InlineMath math="\mathcal{F}[e^{-x^2/2}] = \sqrt{2\pi}\,e^{-\xi^2/2}" /> なので、<InlineMath math="g(x) = \frac{\pi}{\sqrt{2\pi}}e^{-x^2/2} = \sqrt{\pi/2}\,e^{-x^2/2}" /> は <InlineMath math="\hat{g} = \hat{h}" /> を満たす。一意性（Corollary 3.2-1）からほとんど至るところ <InlineMath math="h = g" /> であり、<InlineMath math="h" />、<InlineMath math="g" /> はともに連続なので（被積分関数が有界な可積分関数で押さえられるため）、すべての点で</p>
+                        <BlockMath math="h(x) = \sqrt{\frac{\pi}{2}}\,e^{-x^2/2}" />
+                        <p>である。</p>
+                        <p className="mt-4">直接計算：<InlineMath math="y^2 + (x - y)^2 = 2(y - x/2)^2 + x^2/2" /> なので</p>
+                        <BlockMath math="h(x) = e^{-x^2/2}\int e^{-2(y - x/2)^2}\,dy = \sqrt{\frac{\pi}{2}}\,e^{-x^2/2}" />
+                        <p>となり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        ガウス関数 <InlineMath math="f(x) = e^{-x^2}" /> のフーリエ変換 <InlineMath math="\hat{f}(\xi)" /> が、微分方程式 <InlineMath math="\frac{d\hat{f}}{d\xi} = -\frac{\xi}{2} \hat{f}" /> を満たすことを導き、それを用いて変換結果を決定せよ（Example 3.5-1 証）。
-                    </p>
+                    <p>畳み込み <InlineMath math="(f * g)(x) = \int f(x - y)g(y)\,dy" /> について、次を証明せよ。</p>
+                    <p>(1) すべての <InlineMath math="f \in L^1(\mathbb{R})" /> に対して <InlineMath math="e * f = f" />（ほとんど至るところ）となる <InlineMath math="e \in L^1(\mathbb{R})" /> は存在しない。</p>
+                    <p>(2) <InlineMath math="f \in L^1(\mathbb{R})" /> がほとんど至るところ <InlineMath math="f * f = f" /> を満たすならば、ほとんど至るところ <InlineMath math="f = 0" /> である。</p>
                     <ExerciseSolution>
-                        <p>
-                             <InlineMath math="f'(x) = -2x f(x)" /> の両辺をフーリエ変換する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li>左辺: <InlineMath math="\mathcal{F}[f'] = i\xi \hat{f}(\xi)" /></li>
-                            <li>右辺: <InlineMath math="\mathcal{F}[-2xf] = -2i \frac{d\hat{f}}{d\xi}" />（定義式を微分する性質）</li>
-                        </ul>
-                        <p className="mt-2">
-                             <InlineMath math="i\xi \hat{f} = -2i \hat{f}' \implies \hat{f}' = -\frac{\xi}{2} \hat{f}" /> となる。
-                            これを解くと <InlineMath math="\hat{f}(\xi) = C e^{-\xi^2/4}" />。
-                            積分値 <InlineMath math="\hat{f}(0) = \int e^{-x^2} dx = \sqrt{\pi}" /> より <InlineMath math="C = \sqrt{\pi}" />、
-                            したがって <InlineMath math="\hat{f}(\xi) = \sqrt{\pi} e^{-\xi^2/4}" />。
-                        </p>
+                        <p><b>Step 1（(1) の証明）</b>：そのような <InlineMath math="e" /> が存在したとする。<InlineMath math="f(x) = e^{-|x|}" /> とすると、<InlineMath math="\hat{f}(\xi) = 2/(1 + \xi^2)" /> はどこでも 0 でない。畳み込み定理（Theorem 3.3-1）より <InlineMath math="\hat{e}(\xi)\hat{f}(\xi) = \hat{f}(\xi)" /> なので、すべての <InlineMath math="\xi" /> で <InlineMath math="\hat{e}(\xi) = 1" /> である。これは <InlineMath math="|\xi| \to \infty" /> で <InlineMath math="\hat{e}(\xi) \to 0" /> となること（リーマン＝ルベーグの補題、Theorem 3.1-1 (3)）に反する。</p>
+                        <p className="mt-4"><b>Step 2（(2) で変換の値が 0 か 1 であること）</b>：<InlineMath math="f * f \in L^1" /> であり（Proposition 3.3-1）、ほとんど至るところ等しい関数の変換は等しいので、畳み込み定理から <InlineMath math="\hat{f}(\xi)^2 = \hat{f}(\xi)" /> がすべての <InlineMath math="\xi" /> で成り立つ。よって各 <InlineMath math="\xi" /> で <InlineMath math="\hat{f}(\xi) \in \{0, 1\}" /> である。</p>
+                        <p className="mt-4"><b>Step 3（連結性）</b>：<InlineMath math="A = \{\xi : \hat{f}(\xi) = 1\}" /> とおく。<InlineMath math="\hat{f}" /> は連続（Theorem 3.1-1 (2)）なので、<InlineMath math="A = \hat{f}^{-1}(\{1\})" /> は閉集合である。また Step 2 より <InlineMath math="A = \{\xi : |\hat{f}(\xi)| > 1/2\}" /> でもあるので開集合である。<InlineMath math="\mathbb{R}" /> は連結なので <InlineMath math="A = \emptyset" /> または <InlineMath math="A = \mathbb{R}" /> である。</p>
+                        <p className="mt-4"><b>Step 4（結論）</b>：<InlineMath math="A = \mathbb{R}" /> とすると <InlineMath math="\hat{f} \equiv 1" /> となり、Step 1 と同じくリーマン＝ルベーグの補題に反する。よって <InlineMath math="A = \emptyset" />、すなわち <InlineMath math="\hat{f} \equiv 0" /> であり、一意性（Corollary 3.2-1）からほとんど至るところ <InlineMath math="f = 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        信号処理の観点から、ある信号 <InlineMath math="f" /> とポアソン核 <InlineMath math="P_t" /> （フーリエ変換 <InlineMath math="e^{-t|\xi|}" />）との畳み込み <InlineMath math="f * P_t" /> が、なぜ「低域通過フィルタ（ローパスフィルタ）」として機能するのか説明せよ（Example 3.5-5 参照）。
-                    </p>
+                    <p><InlineMath math="f" /> を <InlineMath math="C^2" /> 級関数とし、<InlineMath math="f, f', f'' \in L^1(\mathbb{R})" /> とする。次を証明せよ。</p>
+                    <p>(1) すべての <InlineMath math="\xi" /> で <InlineMath math="|\xi|^2|\hat{f}(\xi)| \le \|f''\|_1" /> である。</p>
+                    <p>(2) <InlineMath math="\hat{f} \in L^1(\mathbb{R})" /> であり、すべての <InlineMath math="x" /> で <InlineMath math="f(x) = \frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,d\xi" /> が成り立つ。さらに次が成り立つ。</p>
+                    <BlockMath math="\sup_{x}|f(x)| \le \frac{1}{\pi}\big(\|f\|_1 + \|f''\|_1\big)" />
                     <ExerciseSolution>
-                        <p>
-                            畳み込み定理により、生成された信号のスペクトルは
-                        </p>
-                        <BlockMath math="\mathcal{F}[f * P_t](\xi) = \hat{f}(\xi) \cdot e^{-t|\xi|}" />
-                        <p>
-                            となる。指数関数 <InlineMath math="e^{-t|\xi|}" /> は、周波数 <InlineMath math="|\xi|" /> が大きくなるにつれて急激に（指数的に）減少する。
-                            したがって、元の信号の高周波成分（ノイズや急峻な変化）が強力に抑制され、低周波成分のみが抽出・保持される。
-                            これが、時間領域において関数が「滑らかに」なる平滑化処理の数学的本質である。
-                        </p>
+                        <p><b>Step 1（微分の規則を2回使う）</b>：<InlineMath math="f" /> は <InlineMath math="C^1" /> 級で <InlineMath math="f, f' \in L^1" /> なので、Proposition 3.1-2 (1) より <InlineMath math="\widehat{f'}(\xi) = i\xi\hat{f}(\xi)" /> である。<InlineMath math="f'" /> も <InlineMath math="C^1" /> 級で <InlineMath math="f', f'' \in L^1" /> なので、同様に <InlineMath math="\widehat{f''}(\xi) = i\xi\widehat{f'}(\xi) = -\xi^2\hat{f}(\xi)" /> である。Theorem 3.1-1 (1) を <InlineMath math="f''" /> に使うと <InlineMath math="\xi^2|\hat{f}(\xi)| = |\widehat{f''}(\xi)| \le \|f''\|_1" /> となり、(1) が示された。</p>
+                        <p className="mt-4"><b>Step 2（可積分性）</b>：<InlineMath math="\hat{f}" /> は連続なので可測である。<InlineMath math="|\xi| \le 1" /> では <InlineMath math="|\hat{f}| \le \|f\|_1" />、<InlineMath math="|\xi| > 1" /> では (1) より <InlineMath math="|\hat{f}(\xi)| \le \|f''\|_1/\xi^2" /> なので</p>
+                        <BlockMath math="\begin{aligned} \int|\hat{f}|\,d\xi &\le 2\|f\|_1 + \|f''\|_1\int_{|\xi|>1}\frac{d\xi}{\xi^2} \\ &= 2\|f\|_1 + 2\|f''\|_1 < \infty \end{aligned}" />
+                        <p>である。</p>
+                        <p className="mt-4"><b>Step 3（反転と評価）</b>：<InlineMath math="f, \hat{f} \in L^1" /> で <InlineMath math="f" /> は連続なので、反転公式（Theorem 3.2-1）がすべての <InlineMath math="x" /> で成り立つ。したがって</p>
+                        <BlockMath math="|f(x)| \le \frac{1}{2\pi}\int|\hat{f}|\,d\xi \le \frac{1}{\pi}\big(\|f\|_1 + \|f''\|_1\big)" />
+                        <p>である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        フーリエ反転公式の証明（Theorem 3.2-2 証）において、なぜガウス核 <InlineMath math="e^{-\epsilon \xi^2}" /> を挿入する必要があるのか、積分可能性の観点から述べよ。
-                    </p>
+                    <p><InlineMath math="f \in L^1(\mathbb{R})" /> が <InlineMath math="\int_{-\infty}^{\infty}|\xi|\,|\hat{f}(\xi)|\,d\xi < \infty" /> を満たすとする。<InlineMath math="f" /> はある <InlineMath math="C^1" /> 級関数 <InlineMath math="g" /> とほとんど至るところ等しく、</p>
+                    <BlockMath math="g'(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty}i\xi\hat{f}(\xi)e^{ix\xi}\,d\xi" />
+                    <p>となることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            逆変換の定義式に変換式を代入すると、形式的に
-                        </p>
-                        <BlockMath math="\int_{-\infty}^{\infty} e^{i\xi(x-t)} d\xi" />
-                        <p>
-                            という積分が現れる。この積分は通常の意味（リーマンまたはルベーグ積分）では収束せず、直接計算することができない。
-                            ガウス核を挿入することで、広義積分が絶対収束するよう「正則化」を行い、その後に極限 <InlineMath math="\epsilon \to 0" /> を取ることで、デルタ関数の性質を抽出しつつ数学的に厳密な反転を導くことができるためである。
-                        </p>
+                        <p><b>Step 1（変換の可積分性）</b>：<InlineMath math="|\xi| \le 1" /> では <InlineMath math="|\hat{f}| \le \|f\|_1" />（Theorem 3.1-1 (1)）、<InlineMath math="|\xi| > 1" /> では <InlineMath math="|\hat{f}(\xi)| \le |\xi||\hat{f}(\xi)|" /> なので</p>
+                        <BlockMath math="\int|\hat{f}|\,d\xi \le 2\|f\|_1 + \int|\xi||\hat{f}(\xi)|\,d\xi < \infty" />
+                        <p>である。よって反転公式（Theorem 3.2-1）より、<InlineMath math="g(x) = \frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,d\xi" /> とおくと、ほとんど至るところ <InlineMath math="f = g" /> である。</p>
+                        <p className="mt-4"><b>Step 2（差分商の極限）</b>：<InlineMath math="x" /> を固定し、<InlineMath math="h_n \to 0" />（<InlineMath math="h_n \neq 0" />）を任意の数列とする。</p>
+                        <BlockMath math="\begin{aligned} &\frac{g(x + h_n) - g(x)}{h_n} \\ &\quad= \frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,\frac{e^{ih_n\xi} - 1}{h_n}\,d\xi \end{aligned}" />
+                        <p>である。<InlineMath math="|e^{it} - 1| = |\int_0^t ie^{is}ds| \le |t|" /> より、被積分関数の絶対値は <InlineMath math="|\xi||\hat{f}(\xi)|" /> 以下であり、これは可積分である。また各 <InlineMath math="\xi" /> で被積分関数は <InlineMath math="i\xi\hat{f}(\xi)e^{ix\xi}" /> に収束する。優収束定理より、差分商は <InlineMath math="\frac{1}{2\pi}\int i\xi\hat{f}(\xi)e^{ix\xi}\,d\xi" /> に収束する。数列は任意なので、<InlineMath math="g" /> は微分可能で、導関数は主張の式で与えられる。</p>
+                        <p className="mt-4"><b>Step 3（導関数の連続性）</b>：<InlineMath math="x_n \to x" /> とすると、<InlineMath math="i\xi\hat{f}(\xi)e^{ix_n\xi} \to i\xi\hat{f}(\xi)e^{ix\xi}" /> であり、絶対値は可積分関数 <InlineMath math="|\xi||\hat{f}(\xi)|" /> で押さえられる。優収束定理より <InlineMath math="g'(x_n) \to g'(x)" /> である。よって <InlineMath math="g" /> は <InlineMath math="C^1" /> 級である。</p>
+                        <p className="mt-4">（注）<InlineMath math="f(x) = e^{-|x|}" /> では <InlineMath math="|\xi||\hat{f}(\xi)| = 2|\xi|/(1 + \xi^2)" /> は可積分でなく、実際 <InlineMath math="f" /> は原点で微分可能でない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

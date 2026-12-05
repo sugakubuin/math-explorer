@@ -7,226 +7,106 @@ export default function Exercises3_5_Chapter5() {
         <div>
             <ExerciseCategory type="confirmation">
                 <ExerciseProblem chapterId="5" number={1}>
-                    <p>
-                        次の 2 階線形常微分方程式のうち、シュトゥルム・リウヴィル（SL）形式
-                        <InlineMath math="\frac{d}{dx} [p(x) y'] + [q(x) + \lambda w(x)] y = 0" />
-                        で書かれているものをすべて選べ。
-                    </p>
-                    <div className="mt-4 space-y-2">
-                        <p>(a) <InlineMath math="(x y')' + (\lambda x - \frac{n^2}{x}) y = 0" /></p>
-                        <p>(b) <InlineMath math="y'' + 2y' + \lambda y = 0" /></p>
-                        <p>(c) <InlineMath math="\frac{d}{dx} [(1-x^2) y'] + \lambda y = 0" /></p>
-                    </div>
+                    <p>固有値問題 <InlineMath math="X'' + \lambda X = 0" />、<InlineMath math="X'(0) = X'(L) = 0" />（ノイマン条件）の固有値と固有関数をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            SL 形式の定義（Definition 5.2-1）は、微分項が <InlineMath math="(p(x) y')'" /> の形であることである。
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-1">
-                            <li>(a) は <InlineMath math="p(x) = x, q(x) = -n^2/x, w(x) = x" /> と置くことで SL 形式となっている（ベッセル方程式の変形版）。</li>
-                            <li>(b) は第 1 項が <InlineMath math="y''" /> であり、第 2 項に <InlineMath math="2y'" /> が含まれているため、そのままでは SL 形式ではない。</li>
-                            <li>(c) は <InlineMath math="p(x) = 1-x^2, q(x) = 0, w(x) = 1" /> と置くことで SL 形式となっている（ルジャンドル方程式）。</li>
-                        </ul>
-                        <p className="mt-2">したがって、正解は <b>(a) と (c)</b> である。</p>
+                        <p><InlineMath math="\lambda = -\kappa^2 < 0" /> では <InlineMath math="X = A\cosh\kappa x + B\sinh\kappa x" /> で、<InlineMath math="X'(0) = \kappa B = 0" />、<InlineMath math="X'(L) = \kappa A\sinh\kappa L = 0" /> から <InlineMath math="A = B = 0" /> である。<InlineMath math="\lambda = 0" /> では <InlineMath math="X = A + Bx" /> で <InlineMath math="B = 0" />、定数 <InlineMath math="X = 1" /> が固有関数である。<InlineMath math="\lambda = \mu^2 > 0" /> では <InlineMath math="X = A\cos\mu x + B\sin\mu x" /> で、<InlineMath math="X'(0) = 0" /> から <InlineMath math="B = 0" />、<InlineMath math="X'(L) = -A\mu\sin\mu L = 0" /> から <InlineMath math="\mu = n\pi/L" /> である。よって固有値は <InlineMath math="(n\pi/L)^2" />（<InlineMath math="n = 0, 1, 2, \ldots" />）、固有関数は <InlineMath math="\cos(n\pi x/L)" /> である（Proposition 5.1-1 と同様の場合分け）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>
-                        方程式 <InlineMath math="y'' + a y' + (\lambda + b) y = 0" />（<InlineMath math="a, b" /> は定数）をシュトゥルム・リウヴィル形式に変形せよ。
-                    </p>
+                    <p>方程式 <InlineMath math="y'' + 2y' + \lambda y = 0" /> をシュトゥルム＝リウヴィル形 <InlineMath math="(py')' + qy + \lambda wy = 0" /> に直し、<InlineMath math="p, q, w" /> を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            一般に、方程式 <InlineMath math="y'' + P(x) y' + Q(x) y = 0" /> を SL 形式に変形するには、積分因子 <InlineMath math="\mu(x) = \exp(\int P(x) dx)" /> を両辺に掛ければよい。
-                        </p>
-                        <p>
-                            ここでは <InlineMath math="P(x) = a" /> なので、<InlineMath math="\mu(x) = e^{ax}" /> を掛けると：
-                            <BlockMath math="e^{ax} y'' + a e^{ax} y' + e^{ax}(\lambda + b) y = 0" />
-                            左辺の最初の 2 項は <InlineMath math="(e^{ax} y')'" /> とまとめられる。
-                        </p>
-                        <p>
-                            よって、SL 形式は以下のようになる：
-                            <BlockMath math="\frac{d}{dx} [e^{ax} y'] + (b e^{ax} + \lambda e^{ax}) y = 0" />
-                            ここで、<InlineMath math="p(x) = e^{ax}, q(x) = b e^{ax}, w(x) = e^{ax}" /> である。
-                        </p>
+                        <p><InlineMath math="a_2 = 1" />、<InlineMath math="a_1 = 2" /> なので、Proposition 5.2-1 の積分因子は <InlineMath math="\mu = e^{\int 2\,dx} = e^{2x}" /> である。掛けると</p>
+                        <BlockMath math="(e^{2x}y')' + \lambda e^{2x}y = 0" />
+                        <p>となる。実際 <InlineMath math="(e^{2x}y')' = e^{2x}(y'' + 2y')" /> である。よって <InlineMath math="p = e^{2x}" />、<InlineMath math="q = 0" />、<InlineMath math="w = e^{2x}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={3}>
-                    <p>
-                        正則なシュトゥルム・リウヴィル問題の固有値 <InlineMath math="\lambda_n" /> に関する次の記述のうち、<b>誤っているもの</b>はどれか。
-                    </p>
-                    <div className="mt-4 space-y-2">
-                        <p>(a) すべての固有値は実数である。</p>
-                        <p>(b) 固有値は離散的であり、<InlineMath math="\lambda_1 < \lambda_2 < \dots" /> と並べると <InlineMath math="\lambda_n \to \infty" /> となる。</p>
-                        <p>(c) 異なる固有値に対応する固有関数は、重みなしの内積 <InlineMath math="\int_a^b \phi_m(x) \phi_n(x) dx = 0" /> に関して直交する。</p>
-                    </div>
+                    <p>熱方程式 <InlineMath math="u_t = u_{xx}" />（<InlineMath math="0 < x < \pi" />）、<InlineMath math="u(0, t) = u(\pi, t) = 0" />、<InlineMath math="u(x, 0) = 3\sin x - \sin 4x" /> の解を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            (a) および (b) は Theorem 5.3-1 および Theorem 5.3-3 に示されている通りの正しい性質である。
-                        </p>
-                        <p>
-                            (c) について：Theorem 5.3-2 によれば、固有関数は<b>重み <InlineMath math="w(x)" /> 付きの</b>内積に関して直交する。すなわち、
-                            <BlockMath math="\int_a^b \phi_m(x) \phi_n(x) w(x) dx = 0 \quad (m \neq n)" />
-                            が正しい。一般に <InlineMath math="w(x) = 1" /> とは限らないため、記述 (c) は誤りである。
-                        </p>
-                        <p className="mt-2">したがって、正解は <b>(c)</b> である。</p>
+                        <p>積の解 <InlineMath math="e^{-n^2t}\sin nx" />（Example 5.1-1）の重ね合わせで、初期値がすでに有限個の固有関数の和なので</p>
+                        <BlockMath math="u(x, t) = 3e^{-t}\sin x - e^{-16t}\sin 4x" />
+                        <p>である。方程式・境界条件・初期条件を満たすことは直接確かめられる。第 2 項は第 1 項よりはるかに速く減衰する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>
-                        次の境界値問題の固有値 <InlineMath math="\lambda" /> と固有関数 <InlineMath math="y(x)" /> を求めよ。
-                        <BlockMath math="y'' + \lambda y = 0 \quad (0 < x < L), \quad y(0) = 0, \ y'(L) = 0" />
-                    </p>
+                    <p>固有値問題 <InlineMath math="X'' + \lambda X = 0" />、<InlineMath math="X(0) = 0" />、<InlineMath math="X'(L) = 0" /> の固有値と固有関数をすべて求めよ。また固有関数の直交性を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <InlineMath math="\lambda < 0" /> のとき、一般解は <InlineMath math="y = A e^{\sqrt{-\lambda}x} + B e^{-\sqrt{-\lambda}x}" /> であるが、境界条件を満たすのは <InlineMath math="A=B=0" /> の自明な解のみである。
-                        </p>
-                        <p>
-                            2. <InlineMath math="\lambda = 0" /> のとき、一般解は <InlineMath math="y = Ax + B" /> である。<InlineMath math="y(0)=0 \implies B=0" />、<InlineMath math="y'(L)=A \implies A=0" /> となり、自明な解のみとなる。
-                        </p>
-                        <p>
-                            3. <InlineMath math="\lambda > 0" /> のとき、<InlineMath math="\lambda = k^2" /> とおくと一般解は <InlineMath math="y = A \cos kx + B \sin kx" /> である。
-                            <BlockMath math="\begin{aligned} y(0) = A = 0 &\implies y = B \sin kx \\ y'(L) = Bk \cos kL = 0 \end{aligned}" />
-                            非自明な解を得るためには <InlineMath math="\cos kL = 0" /> である必要がある。よって、
-                            <BlockMath math="kL = (n - \frac{1}{2})\pi \quad (n = 1, 2, \dots)" />
-                            ゆえに、固有値および固有関数は以下の通りとなる：
-                            <BlockMath math="\lambda_n = \left[ \frac{(2n-1)\pi}{2L} \right]^2, \quad y_n(x) = \sin \left[ \frac{(2n-1)\pi x}{2L} \right] \quad (n = 1, 2, \dots)" />
-                        </p>
+                        <p><InlineMath math="\lambda < 0" /> では <InlineMath math="X = B\sinh\kappa x" />、<InlineMath math="X'(L) = B\kappa\cosh\kappa L = 0" /> から <InlineMath math="B = 0" /> である。<InlineMath math="\lambda = 0" /> では <InlineMath math="X = Bx" />、<InlineMath math="X'(L) = B = 0" /> である。<InlineMath math="\lambda = \mu^2 > 0" /> では <InlineMath math="X = B\sin\mu x" /> で、<InlineMath math="X'(L) = B\mu\cos\mu L = 0" /> から <InlineMath math="\mu L = (2n - 1)\pi/2" /> である。よって</p>
+                        <BlockMath math="\lambda_n = \Big(\frac{(2n - 1)\pi}{2L}\Big)^2, \qquad X_n = \sin\frac{(2n - 1)\pi x}{2L}" />
+                        <p>（<InlineMath math="n = 1, 2, \ldots" />）である。積和公式から、<InlineMath math="m \neq n" /> のとき</p>
+                        <BlockMath math="\begin{aligned} &\int_0^LX_mX_n\,dx \\ &= \frac{1}{2}\int_0^L\Big(\cos\frac{(m - n)\pi x}{L} - \cos\frac{(m + n - 1)\pi x}{L}\Big)dx \\ &= 0 \end{aligned}" />
+                        <p>であり、Theorem 5.3-2 と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>
-                        重み <InlineMath math="w(x) = e^x" /> に対する内積を <InlineMath math="\langle f, g \rangle_w = \int_0^1 f(x)g(x)e^x dx" /> と定義する。
-                        関数 <InlineMath math="f(x) = 1" /> と <InlineMath math="g(x) = x + c" /> がこの内積に関して直交するように、定数 <InlineMath math="c" /> を決定せよ。
-                    </p>
+                    <p>区間 <InlineMath math="[1, e]" /> での SL 問題 <InlineMath math="(x^2y')' + \lambda y = 0" />、<InlineMath math="y(1) = y(e) = 0" /> の固有値と固有関数をすべて求めよ。また、固有関数の直交性を置換 <InlineMath math="s = \ln x" /> で確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            直交条件 <InlineMath math="\langle 1, x+c \rangle_w = 0" /> を計算する。
-                            <BlockMath math="\begin{aligned} \int_0^1 1 \cdot (x+c) e^x dx &= \int_0^1 x e^x dx + c \int_0^1 e^x dx \\ &= [xe^x - e^x]_0^1 + c [e^x]_0^1 \\ &= (e - e) - (0 - 1) + c(e - 1) \\ &= 1 + c(e - 1) \end{aligned}" />
-                            これが 0 となるためには、
-                            <BlockMath math="c(e - 1) = -1 \implies c = -\frac{1}{e - 1}" />
-                            であればよい。
-                        </p>
+                        <p>方程式は <InlineMath math="x^2y'' + 2xy' + \lambda y = 0" />（オイラー方程式）なので、<InlineMath math="y = x^r" /> とおくと <InlineMath math="r^2 + r + \lambda = 0" /> である。<InlineMath math="\lambda < 1/4" /> では相異なる実根 <InlineMath math="r_1, r_2" /> で <InlineMath math="y = Ax^{r_1} + Bx^{r_2}" />、境界条件から <InlineMath math="A + B = 0" />、<InlineMath math="A(e^{r_1} - e^{r_2}) = 0" /> なので <InlineMath math="A = B = 0" /> である。<InlineMath math="\lambda = 1/4" /> では <InlineMath math="y = x^{-1/2}(A + B\ln x)" /> で同様に 0 である。<InlineMath math="\lambda > 1/4" /> では <InlineMath math="\mu = \sqrt{\lambda - 1/4}" /> として <InlineMath math="y = x^{-1/2}(A\cos(\mu\ln x) + B\sin(\mu\ln x))" /> で、<InlineMath math="y(1) = 0" /> から <InlineMath math="A = 0" />、<InlineMath math="y(e) = 0" /> から <InlineMath math="\mu = n\pi" /> である。よって</p>
+                        <BlockMath math="\lambda_n = \frac{1}{4} + n^2\pi^2, \qquad y_n = \frac{\sin(n\pi\ln x)}{\sqrt{x}}" />
+                        <p>である。重みは <InlineMath math="w = 1" /> で、<InlineMath math="s = \ln x" />、<InlineMath math="dx/x = ds" /> とおくと</p>
+                        <BlockMath math="\int_1^ey_my_n\,dx = \int_0^1\sin m\pi s\sin n\pi s\,ds = 0 \quad (m \neq n)" />
+                        <p>である。<InlineMath math="q = 0" /> なので固有値が正であることも Theorem 5.3-3 と整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>
-                        関数 <InlineMath math="f(x) = L-x \ (0 < x < L)" /> を固有関数系 <InlineMath math="\phi_n(x) = \sin(n\pi x/L)" /> で展開せよ。
-                    </p>
+                    <p><InlineMath math="f = 1" /> を <InlineMath math="(0, 1)" /> で <InlineMath math="\sin n\pi x" /> により展開し、パーセヴァルの等式を使って <InlineMath math="\sum_{k=0}^\infty\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            展開を <InlineMath math="f(x) = \sum_{n=1}^\infty c_n \sin(n\pi x/L)" /> とすると、係数 <InlineMath math="c_n" /> は Theorem 5.4-1 より：
-                            <BlockMath math="c_n = \frac{2}{L} \int_0^L (L-x) \sin\left(\frac{n\pi x}{L}\right) dx" />
-                            部分積分を用いると、
-                            <BlockMath math="\begin{aligned} c_n &= \frac{2}{L} \left[ (L-x) \left(-\frac{L}{n\pi} \cos\frac{n\pi x}{L}\right) \right]_0^L - \frac{2}{L} \int_0^L (-1) \left(-\frac{L}{n\pi} \cos\frac{n\pi x}{L}\right) dx \\ &= \frac{2}{L} \left[ 0 - L \left(-\frac{L}{n\pi}\right) \right] - \frac{2}{n\pi} \left[ \frac{L}{n\pi} \sin\frac{n\pi x}{L} \right]_0^L \\ &= \frac{2L}{n\pi} - 0 = \frac{2L}{n\pi} \end{aligned}" />
-                            よって、展開式は以下の通りとなる：
-                            <BlockMath math="L-x = \sum_{n=1}^\infty \frac{2L}{n\pi} \sin\left(\frac{n\pi x}{L}\right)" />
-                        </p>
+                        <p><InlineMath math="\|\sin n\pi x\|^2 = 1/2" /> で、<InlineMath math="\int_0^1\sin n\pi x\,dx = (1 - (-1)^n)/(n\pi)" /> なので、係数は <InlineMath math="c_n = 4/(n\pi)" />（<InlineMath math="n" /> 奇数）、0（<InlineMath math="n" /> 偶数）である。パーセヴァルの等式（Theorem 5.4-1）から</p>
+                        <BlockMath math="\sum_{n:\text{odd}}\frac{16}{n^2\pi^2}\cdot\frac{1}{2} = \int_0^11^2\,dx = 1" />
+                        <p>なので、<InlineMath math="\sum_{n:\text{odd}}1/n^2 = \pi^2/8" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p>
-                        シュトゥルム・リウヴィル作用素 <InlineMath math="L = -(p(x)y')' - q(x)y" /> が、境界条件 <InlineMath math="y'(a) = y'(b) = 0" />（ノイマン条件）のもとで自己共役であることを示せ。
-                    </p>
+                    <p>熱方程式 <InlineMath math="u_t = u_{xx}" />（<InlineMath math="0 < x < 1" />）、<InlineMath math="u(0, t) = u(1, t) = 0" />、<InlineMath math="u(x, 0) = x" /> の級数解を求めよ。また、長時間後の解の主要項を求め、<InlineMath math="u(1/2, 0.1)" /> の近似値を第 1 項から求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\langle Lu, v \rangle = \langle u, Lv \rangle" />、すなわち <InlineMath math="\int_a^b (Lu)v dx = \int_a^b u(Lv) dx" /> を示す。
-                            <BlockMath math="\begin{aligned} \int_a^b [-(p u')' - qu] v dx &= -\int_a^b (p u')' v dx - \int_a^b q u v dx \\ &= -[p u' v]_a^b + \int_a^b p u' v' dx - \int_a^b q u v dx \end{aligned}" />
-                            ここで、境界条件 <InlineMath math="u'(a) = u'(b) = 0" /> により、境界項 <InlineMath math="[p u' v]_a^b = p(b)u'(b)v(b) - p(a)u'(a)v(a)" /> は 0 である。
-                        </p>
-                        <p>
-                            同様に <InlineMath math="\int_a^b u(Lv) dx" /> を計算すると：
-                            <BlockMath math="\begin{aligned} \int_a^b u [-(p v')' - qv] dx &= -\int_a^b u (p v')' dx - \int_a^b q u v dx \\ &= -[p v' u]_a^b + \int_a^b p v' u' dx - \int_a^b q u v dx \end{aligned}" />
-                            再び境界条件 <InlineMath math="v'(a) = v'(b) = 0" /> により境界項は 0 となる。
-                        </p>
-                        <p>
-                            残りの積分項 <InlineMath math="\int p u' v' dx" /> と <InlineMath math="\int q u v dx" /> は両者で共通であるため、自己共役性が成立する。
-                        </p>
+                        <p>Example 5.4-1 の係数 <InlineMath math="c_n = 2(-1)^{n+1}/(n\pi)" /> を使うと</p>
+                        <BlockMath math="u(x, t) = \sum_{n=1}^{\infty}\frac{2(-1)^{n+1}}{n\pi}e^{-n^2\pi^2t}\sin n\pi x" />
+                        <p>である。<InlineMath math="n \ge 2" /> の項は <InlineMath math="e^{-4\pi^2t}" /> 以下の速さで減衰するので、長時間後は第 1 項 <InlineMath math="\frac{2}{\pi}e^{-\pi^2t}\sin\pi x" /> が支配的である。<InlineMath math="u(1/2, 0.1)" /> の第 1 項は <InlineMath math="\frac{2}{\pi}e^{-0.1\pi^2} \approx 0.6366 \times 0.3727 \approx 0.2373" /> である。<InlineMath math="n = 2" /> の項は <InlineMath math="\sin\pi = 0" /> で消え、<InlineMath math="n = 3" /> の項は約 <InlineMath math="-3 \times 10^{-5}" /> なので、この近似は 4 桁程度正しい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="5" number={8}>
-                    <p>
-                        ベッセル方程式 <InlineMath math="x^2 y'' + xy' + (x^2 - \nu^2)y = 0" /> をシュトゥルム・リウヴィル形式
-                        <InlineMath math="\frac{d}{dx} [p(x) y'] + [q(x) + \lambda w(x)] y = 0" />
-                        に変形し、<InlineMath math="p(x), q(x), w(x)" /> および固有値 <InlineMath math="\lambda" /> を特定せよ。
-                    </p>
+                    <p><InlineMath math="h > 0" /> とする。固有値問題 <InlineMath math="y'' + \lambda y = 0" />、<InlineMath math="y(0) = 0" />、<InlineMath math="y'(1) + hy(1) = 0" /> の固有値はすべて正であることを証明せよ。また、固有値 <InlineMath math="\mu^2" />（<InlineMath math="\mu > 0" />）は方程式 <InlineMath math="\tan\mu = -\mu/h" /> の正の根で与えられることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            両辺を <InlineMath math="x" /> で割ると：
-                            <BlockMath math="x y'' + y' + (x - \frac{\nu^2}{x})y = 0" />
-                            最初の 2 項をまとめると <InlineMath math="(x y')'" /> となる。よって、
-                            <BlockMath math="\frac{d}{dx} [x y'] - \frac{\nu^2}{x} y + x y = 0" />
-                            これを SL 形式の標準形と比較すると、<InlineMath math="\lambda = 1" /> とみなすことで：
-                            <BlockMath math="p(x) = x, \quad q(x) = -\frac{\nu^2}{x}, \quad w(x) = x, \quad \lambda = 1" />
-                            が得られる。
-                        </p>
-                        <p className="mt-2">
-                            なお、方程式そのものを固有値問題として扱う場合は、<InlineMath math="x" /> の代わりに <InlineMath math="\lambda x" /> を含む形にして <InlineMath math="\lambda" /> を抽出する。
-                        </p>
+                        <p><b>Step 1（エネルギー等式）</b> 固有値は実数で、実数値の固有関数 <InlineMath math="y \not\equiv 0" /> がとれる（Theorem 5.3-1）。方程式に <InlineMath math="y" /> を掛けて <InlineMath math="[0, 1]" /> で積分し、部分積分すると</p>
+                        <BlockMath math="\lambda\int_0^1y^2\,dx = -\Big[yy'\Big]_0^1 + \int_0^1y'^2\,dx" />
+                        <p>である。<InlineMath math="y(0) = 0" />、<InlineMath math="y'(1) = -hy(1)" /> から <InlineMath math="-[yy']_0^1 = hy(1)^2" /> なので</p>
+                        <BlockMath math="\lambda\int_0^1y^2\,dx = hy(1)^2 + \int_0^1y'^2\,dx" />
+                        <p>である。</p>
+                        <p><b>Step 2（正値性）</b> 右辺の 2 項は 0 以上である。もし両方 0 なら <InlineMath math="y' \equiv 0" /> で、<InlineMath math="y(0) = 0" /> から <InlineMath math="y \equiv 0" /> となり矛盾する。よって右辺は正であり、<InlineMath math="\int y^2 > 0" /> から <InlineMath math="\lambda > 0" /> である。</p>
+                        <p><b>Step 3（固有値の方程式）</b> <InlineMath math="\lambda = \mu^2" />（<InlineMath math="\mu > 0" />）とすると、<InlineMath math="y(0) = 0" /> から <InlineMath math="y = B\sin\mu x" />（<InlineMath math="B \neq 0" />）である。右端の条件は <InlineMath math="\mu\cos\mu + h\sin\mu = 0" /> である。<InlineMath math="\cos\mu = 0" /> なら <InlineMath math="\sin\mu = \pm 1" /> で条件を満たさないので <InlineMath math="\cos\mu \neq 0" /> であり、条件は <InlineMath math="\tan\mu = -\mu/h" /> と同値である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>
-                        シュトゥルム・リウヴィル問題において、異なる固有値 <InlineMath math="\lambda_m \neq \lambda_n" /> に対応する固有関数 <InlineMath math="\phi_m, \phi_n" /> が重み <InlineMath math="w" /> に関して直交すること
-                        <BlockMath math="\int_a^b \phi_m(x) \phi_n(x) w(x) dx = 0" />
-                        を証明せよ。
-                    </p>
+                    <p><InlineMath math="n" /> を正の整数、<InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続関数とする。境界値問題 <InlineMath math="u'' + n^2\pi^2u = f" />、<InlineMath math="u(0) = u(1) = 0" /> が <InlineMath math="C^2" /> 解を持つならば <InlineMath math="\int_0^1f(x)\sin n\pi x\,dx = 0" /> であることを証明せよ。また、そのとき解は一意でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            固有値の定義より、以下の 2 つの等式が成り立つ（ただし <InlineMath math="L" /> は自己共役な SL 作用素）：
-                            <BlockMath math="(1) \ L\phi_m = \lambda_m w \phi_m, \quad (2) \ L\phi_n = \lambda_n w \phi_n" />
-                        </p>
-                        <p>
-                            自己共役性の定義 <InlineMath math="\langle L\phi_m, \phi_n \rangle = \langle \phi_m, L\phi_n \rangle" /> より、
-                            <BlockMath math="\int_a^b (L\phi_m)\phi_n dx = \int_a^b \phi_m(L\phi_n) dx" />
-                            これに (1), (2) を代入すると：
-                            <BlockMath math="\int_a^b (\lambda_m w \phi_m) \phi_n dx = \int_a^b \phi_m (\lambda_n w \phi_n) dx" />
-                            固有値を積分の外に括り出すと：
-                            <BlockMath math="\lambda_m \int_a^b \phi_m \phi_n w dx = \lambda_n \int_a^b \phi_m \phi_n w dx" />
-                            左辺にまとめると：
-                            <BlockMath math="(\lambda_m - \lambda_n) \int_a^b \phi_m \phi_n w dx = 0" />
-                            仮定より <InlineMath math="\lambda_m - \lambda_n \neq 0" /> であるため、
-                            <BlockMath math="\int_a^b \phi_m \phi_n w dx = 0" />
-                            が導かれる。
-                        </p>
+                        <p><b>Step 1（グリーンの公式）</b> <InlineMath math="\phi = \sin n\pi x" /> とおくと <InlineMath math="\phi'' + n^2\pi^2\phi = 0" />、<InlineMath math="\phi(0) = \phi(1) = 0" /> である。<InlineMath math="\ell[y] = y'' + n^2\pi^2y" /> について Theorem 5.2-1（<InlineMath math="p = 1" />、<InlineMath math="q = n^2\pi^2" />）を使うと</p>
+                        <BlockMath math="\int_0^1(\ell[u]\phi - u\ell[\phi])\,dx = \Big[u'\phi - u\phi'\Big]_0^1" />
+                        <p>である。</p>
+                        <p><b>Step 2（必要条件）</b> <InlineMath math="u, \phi" /> はともに両端で 0 なので右辺は 0 である。左辺は <InlineMath math="\ell[u] = f" />、<InlineMath math="\ell[\phi] = 0" /> から <InlineMath math="\int_0^1f\phi\,dx" /> に等しい。よって <InlineMath math="\int_0^1f(x)\sin n\pi x\,dx = 0" /> である。</p>
+                        <p><b>Step 3（非一意性）</b> <InlineMath math="u" /> が解なら、任意の定数 <InlineMath math="C" /> について <InlineMath math="u + C\sin n\pi x" /> も方程式と境界条件を満たす（<InlineMath math="\ell" /> の線形性）。よって解は一意でない（Example 5.4-4）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p>
-                        SL 方程式 <InlineMath math="-(p y')' + q y = \lambda w y \ (a < x < b)" /> において、
-                        境界条件が <InlineMath math="y(a) = y(b) = 0" /> であり、かつすべての <InlineMath math="x" /> で <InlineMath math="q(x) \ge 0" /> であるとき、
-                        すべての固有値が非負（<InlineMath math="\lambda \ge 0" />）であることを示せ。
-                    </p>
+                    <p>正則な SL 問題 <InlineMath math="(py')' + qy + \lambda wy = 0" />（<InlineMath math="p \in C^1" />、<InlineMath math="p > 0" />、<InlineMath math="q, w" /> 連続）で、ディリクレ条件 <InlineMath math="y(a) = y(b) = 0" /> を考える。任意の固有関数 <InlineMath math="\phi" /> について、(1) <InlineMath math="\phi'(a) \neq 0" /> かつ <InlineMath math="\phi'(b) \neq 0" /> であること、(2) <InlineMath math="\phi" /> の <InlineMath math="[a, b]" /> 内の零点は有限個であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            方程式の両辺に <InlineMath math="y" /> を掛けて区間 <InlineMath math="[a, b]" /> で積分する：
-                            <BlockMath math="-\int_a^b (p y')' y dx + \int_a^b q y^2 dx = \lambda \int_a^b w y^2 dx" />
-                            左辺第 1 項に部分積分を適用すると：
-                            <BlockMath math="-[p y' y]_a^b + \int_a^b p (y')^2 dx + \int_a^b q y^2 dx = \lambda \int_a^b w y^2 dx" />
-                            境界条件 <InlineMath math="y(a)=y(b)=0" /> により境界項 <InlineMath math="[p y' y]_a^b" /> は 0 となる。よって、
-                            <BlockMath math="\lambda = \frac{\int_a^b [p (y')^2 + q y^2] dx}{\int_a^b w y^2 dx}" />
-                            を得る（これをレイリー商と呼ぶ）。
-                        </p>
-                        <p>
-                            仮定より <InlineMath math="p > 0, w > 0, q \ge 0" /> であり、<InlineMath math="(y')^2 \ge 0, y^2 \ge 0" /> なので、
-                            分子および分母の積分値はいずれも非負である。
-                            特に <InlineMath math="y \neq 0" /> より分母は正である。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="\lambda \ge 0" /> が成り立つ。
-                        </p>
+                        <p><b>Step 1（解の一意性）</b> 方程式は <InlineMath math="y'' = -(p'y' + qy + \lambda wy)/p" /> と書ける 2 階線形 ODE で、係数は連続である。よって、ある点 <InlineMath math="x_0" /> で <InlineMath math="y(x_0) = y'(x_0) = 0" /> を満たす解は恒等的に 0 である。</p>
+                        <p><b>Step 2（(1) の証明）</b> <InlineMath math="\phi(a) = 0" /> なので、もし <InlineMath math="\phi'(a) = 0" /> なら Step 1 から <InlineMath math="\phi \equiv 0" /> となり、固有関数であることに反する。<InlineMath math="x = b" /> でも同様である。</p>
+                        <p><b>Step 3（(2) の証明）</b> 零点が無限個あると仮定する。<InlineMath math="[a, b]" /> はコンパクトなので、相異なる零点の列 <InlineMath math="x_k" /> が点 <InlineMath math="x^*" /> に収束する。<InlineMath math="\phi" /> の連続性から <InlineMath math="\phi(x^*) = 0" /> である。また <InlineMath math="(\phi(x_k) - \phi(x^*))/(x_k - x^*) = 0" /> なので、<InlineMath math="k \to \infty" /> として <InlineMath math="\phi'(x^*) = 0" /> である。Step 1 から <InlineMath math="\phi \equiv 0" /> となり矛盾する。よって零点は有限個である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

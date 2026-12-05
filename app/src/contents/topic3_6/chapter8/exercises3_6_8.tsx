@@ -6,154 +6,136 @@ export default function Exercises3_6_Chapter8() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>
-                        2 変数関数 <InlineMath math="u(x, y)" /> に関する多重積分汎関数（Definition 8.1-1）の一般的な形式を述べよ。
-                    </p>
+                    <p>多重積分汎関数 <InlineMath math="J[u] = \int_\Omega F(x, u, \nabla u)\,dx" /> のオイラー＝ラグランジュ方程式を書け。また、<InlineMath math="F = \frac{1}{2}|p|^2 + \frac{1}{2}u^2" /> のとき、それを具体的に求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            領域 <InlineMath math="\Omega \subset \mathbb{R}^2" /> において、
-                            <BlockMath math="J[u] = \iint_\Omega F(x, y, u, u_x, u_y) \, dA" />
-                            として定義される。ここで <InlineMath math="u_x, u_y" /> はそれぞれの偏導関数である。
-                        </p>
+                        <p>E-L 方程式は <InlineMath math="F_u - \sum_{i=1}^n\partial_{x_i}F_{p_i}(x, u, \nabla u) = 0" /> である（Theorem 8.2-1）。</p>
+                        <p className="mt-4">与えられた <InlineMath math="F" /> では <InlineMath math="F_u = u" />、<InlineMath math="F_{p_i} = p_i" /> なので、<InlineMath math="u - \sum_iu_{x_ix_i} = 0" />、すなわち</p>
+                        <BlockMath math="-\Delta u + u = 0" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>
-                        多変数オイラー＝ラグランジュ方程式（Theorem 8.2-1）の微分方程式形式を書き下せ。
-                    </p>
+                    <p>ディリクレ原理を述べよ。また、単位正方形 <InlineMath math="(0, 1)^2" /> 上の <InlineMath math="u = x" /> のディリクレ積分 <InlineMath math="D[u] = \frac{1}{2}\int|\nabla u|^2" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <BlockMath math="F_u - \frac{\partial}{\partial x} F_{u_x} - \frac{\partial}{\partial y} F_{u_y} = 0" />
-                            または、発散（div）を用いて <b><InlineMath math="F_u - \text{div}(F_{u_x}, F_{u_y}) = 0" /></b> と記述される。
-                        </p>
+                        <p>境界値 <InlineMath math="g" /> をとる許容関数の中で、調和関数 <InlineMath math="u" />（<InlineMath math="\Delta u = 0" />）はディリクレ積分を最小にし、最小点は <InlineMath math="u" /> だけである（Proposition 8.2-1）。</p>
+                        <p className="mt-4"><InlineMath math="\nabla u = (1, 0)" /> なので <InlineMath math="|\nabla u|^2 = 1" /> で、<InlineMath math="D[u] = \frac{1}{2} \cdot 1 = \frac{1}{2}" /> である。<InlineMath math="u = x" /> は調和なので、境界で <InlineMath math="x" /> に等しい関数の中でこの値が最小である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>
-                        変分法における「弱定式化（Weak Formulation）」の定義（Definition 8.3-1）とその目的を簡潔に述べよ。
-                    </p>
+                    <p>境界値問題 <InlineMath math="-\Delta u = f" />、<InlineMath math="u|_{\partial\Omega} = 0" /> の弱解の定義を述べよ。また、弱解の定義に <InlineMath math="u" /> の何階までの導関数が現れるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            滑らかな関数クラス（<InlineMath math="C^2" />）では解が存在しない場合に対応するため、変分原理をテスト関数 <InlineMath math="\eta" /> を用いた積分方程式
-                            <BlockMath math="\iint_\Omega \nabla u \cdot \nabla \eta \, dA = \iint_\Omega f \eta \, dA" />
-                            の形で定義し直すことである。これにより、より広い関数空間（ソボレフ空間）で解を探索できる。
-                        </p>
+                        <p><InlineMath math="u \in H^1_0(\Omega)" /> で、すべての <InlineMath math="\eta \in H^1_0(\Omega)" /> について</p>
+                        <BlockMath math="\int_\Omega\nabla u \cdot \nabla\eta\,dx = \int_\Omega f\eta\,dx" />
+                        <p>を満たすものを弱解という（Definition 8.3-1）。現れるのは <InlineMath math="u" /> の 1 階導関数だけである。方程式 <InlineMath math="-\Delta u = f" /> 自体は 2 階導関数を含むが、部分積分で 1 階分を <InlineMath math="\eta" /> に移している。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>
-                        ディリクレ積分 <InlineMath math="J[u] = \frac{1}{2} \iint (u_x^2 + u_y^2) dA" /> からラプラス方程式 <InlineMath math="\Delta u = 0" /> が導かれる過程において、各偏導関数 <InlineMath math="F_u, F_{u_x}, F_{u_y}" /> はどのようになるか求めよ。
-                    </p>
+                    <p>次の被積分関数の E-L 方程式を求めよ。</p>
+                    <p>(1) <InlineMath math="F = \frac{1}{2}a(x)|p|^2 - f(x)u" />（<InlineMath math="a" /> は正の <InlineMath math="C^1" /> 級関数、<InlineMath math="f" /> は連続関数）</p>
+                    <p>(2) <InlineMath math="F = \frac{1}{r}|p|^r" />（<InlineMath math="r \ge 2" />）</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 8.2-1 より：
-                            <BlockMath math="F_u = 0, \quad F_{u_x} = u_x, \quad F_{u_y} = u_y" />
-                        </p>
-                        <p>
-                            これを E-L 方程式に代入すると、<InlineMath math="-(u_{xx} + u_{yy}) = 0" /> すなわち <InlineMath math="\Delta u = 0" /> を得る。
-                        </p>
+                        <p>(1) <InlineMath math="F_u = -f" />、<InlineMath math="F_{p_i} = a(x)p_i" /> なので、E-L 方程式は</p>
+                        <BlockMath math="-\mathrm{div}\big(a(x)\nabla u\big) = f" />
+                        <p>である。熱伝導率 <InlineMath math="a" /> が場所によって異なる物体の定常温度分布の方程式である。</p>
+                        <p className="mt-4">(2) <InlineMath math="r \ge 2" /> なので <InlineMath math="F" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="\partial_{p_i}|p|^r = r|p|^{r-2}p_i" /> から <InlineMath math="F_{p_i} = |p|^{r-2}p_i" /> である。<InlineMath math="F_u = 0" /> なので、E-L 方程式は</p>
+                        <BlockMath math="\mathrm{div}\big(|\nabla u|^{r-2}\nabla u\big) = 0" />
+                        <p>である。これを <InlineMath math="r" />-ラプラス方程式といい、<InlineMath math="r = 2" /> ではラプラス方程式になる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p>
-                        ポアソン方程式 <InlineMath math="-\Delta u = f" /> に対応する汎関数の被積分関数 <InlineMath math="F" /> を構成せよ。
-                    </p>
+                    <p>単位円板で境界値 <InlineMath math="g = x^2 - y^2" /> を考える。調和関数 <InlineMath math="u = x^2 - y^2" /> と、許容関数 <InlineMath math="v = x^2 - y^2 + (1 - x^2 - y^2)" /> のディリクレ積分を求め、ディリクレ原理と整合することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ディリクレ積分にソース項 <InlineMath math="f u" /> を組み合わせることで構成できる（Definition 8.3-1 参照）：
-                            <BlockMath math="F = \frac{1}{2} (u_x^2 + u_y^2) - f u" />
-                            この汎関数の変分をゼロと置くことで、ポアソン方程式が導出される。
-                        </p>
+                        <p><InlineMath math="u" /> は <InlineMath math="\Delta u = 2 - 2 = 0" /> で調和であり、Example 8.1-1 から <InlineMath math="D[u] = \pi" /> である。<InlineMath math="w = 1 - x^2 - y^2" /> とおくと <InlineMath math="v = u + w" /> で、</p>
+                        <BlockMath math="\nabla u \cdot \nabla w = (2x)(-2x) + (-2y)(-2y) = 4(y^2 - x^2)" />
+                        <p>である。円板は <InlineMath math="x" /> と <InlineMath math="y" /> の入れ替えで不変なので、<InlineMath math="\int(y^2 - x^2) = 0" /> である。また <InlineMath math="|\nabla w|^2 = 4r^2" /> から <InlineMath math="D[w] = \pi" /> である。よって</p>
+                        <BlockMath math="D[v] = D[u] + \int\nabla u \cdot \nabla w + D[w] = 2\pi" />
+                        <p>で、<InlineMath math="D[v] = 2\pi > \pi = D[u]" /> である。調和関数のほうが小さく、ディリクレ原理と整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>
-                        多変数の変分問題において、変分方向 <InlineMath math="\eta(x, y)" /> が境界 <InlineMath math="\partial \Omega" /> 上で 0 である必要がある理由を、ガウスの発散定理の観点から説明せよ。
-                    </p>
+                    <p>右半平面 <InlineMath math="x > 0" /> で <InlineMath math="u = \arctan(y/x)" />（つるまき面の一部）とする。<InlineMath math="u" /> が極小曲面方程式 <InlineMath math="(1 + u_y^2)u_{xx} - 2u_xu_yu_{xy} + (1 + u_x^2)u_{yy} = 0" /> を満たすことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定理 8.2-1 の証明において、部分積分の際に出現する境界積分項（全発散の項）
-                            <BlockMath math="\iint_\Omega \text{div}(\eta \vec{V}) dA = \int_{\partial \Omega} \eta (\vec{V} \cdot \vec{n}) ds" />
-                            を消滅させる必要があるためである。
-                            境界で関数値が固定されている（ディリクレ条件）場合、変分 <InlineMath math="\eta" /> は 0 であるべきという要請と合致する。
-                        </p>
+                        <p><InlineMath math="\rho = x^2 + y^2" /> とおくと</p>
+                        <BlockMath math="u_x = -\frac{y}{\rho}, \qquad u_y = \frac{x}{\rho}" />
+                        <p>である。さらに微分すると</p>
+                        <BlockMath math="\begin{aligned} u_{xx} &= \frac{2xy}{\rho^2}, \qquad u_{yy} = -\frac{2xy}{\rho^2}, \\ u_{xy} &= \frac{y^2 - x^2}{\rho^2} \end{aligned}" />
+                        <p>である。左辺に代入して <InlineMath math="2xy/\rho^2" /> でくくると、括弧内は</p>
+                        <BlockMath math="\begin{aligned} &\Big(1 + \frac{x^2}{\rho^2}\Big) + \frac{y^2 - x^2}{\rho^2} - \Big(1 + \frac{y^2}{\rho^2}\Big) \\ &= \frac{x^2 + y^2 - x^2 - y^2}{\rho^2} = 0 \end{aligned}" />
+                        <p>となる（第 2 項は <InlineMath math="-2u_xu_yu_{xy} = 2\frac{xy}{\rho^2}\cdot\frac{y^2 - x^2}{\rho^2}" /> から来る）。よって極小曲面方程式を満たす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>
-                        極小曲面方程式（Example 8.2-2）
-                        <BlockMath math="\frac{\partial}{\partial x} \left( \frac{u_x}{W} \right) + \frac{\partial}{\partial y} \left( \frac{u_y}{W} \right) = 0 \quad (W = \sqrt{1+u_x^2+u_y^2})" />
-                        の幾何学的な意味を、曲率の観点から述べよ。
-                    </p>
+                    <p><InlineMath math="f = 1" />（<InlineMath math="0 < x < 1/2" />）、<InlineMath math="f = 0" />（<InlineMath math="1/2 < x < 1" />）とする。<InlineMath math="-u'' = f" /> を各区間で満たし、<InlineMath math="u(0) = u(1) = 0" /> を満たす <InlineMath math="C^1[0, 1]" /> の関数 <InlineMath math="u" /> を求め、<InlineMath math="\eta(0) = \eta(1) = 0" /> を満たす任意の <InlineMath math="C^1" /> 級関数 <InlineMath math="\eta" /> について <InlineMath math="\int_0^1u'\eta'\,dx = \int_0^1f\eta\,dx" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            この方程式は、曲面上の各点における <b>平均曲率 (Mean Curvature)</b> が 0 であることを意味している。
-                            これは、石鹸膜のように、表面張力によって面積を最小にしようとする物理的平衡状態を幾何学的に表現している。
-                        </p>
+                        <p>左の区間では <InlineMath math="u = -\frac{x^2}{2} + Ax" />、右の区間では <InlineMath math="u(1) = 0" /> から <InlineMath math="u = B(1 - x)" /> である。<InlineMath math="x = 1/2" /> で値と導関数が一致する条件は</p>
+                        <BlockMath math="\begin{aligned} -\frac{1}{8} + \frac{A}{2} &= \frac{B}{2}, \\ -\frac{1}{2} + A &= -B \end{aligned}" />
+                        <p>で、<InlineMath math="A = 3/8" />、<InlineMath math="B = 1/8" /> である。よって</p>
+                        <BlockMath math="u = \begin{cases} \frac{3x}{8} - \frac{x^2}{2} & (0 \le x \le \frac{1}{2}) \\ \frac{1 - x}{8} & (\frac{1}{2} \le x \le 1) \end{cases}" />
+                        <p>である。各区間で部分積分すると</p>
+                        <BlockMath math="\begin{aligned} \int_0^1u'\eta' &= \big[u'\eta\big]_0^{1/2} + \big[u'\eta\big]_{1/2}^1 \\ &\quad - \int_0^1u''\eta \end{aligned}" />
+                        <p>で、<InlineMath math="\eta(0) = \eta(1) = 0" /> と <InlineMath math="u'" /> の <InlineMath math="1/2" /> での連続性から境界項は打ち消し合う。<InlineMath math="-u'' = f" />（各区間）なので <InlineMath math="\int_0^1u'\eta' = \int_0^1f\eta" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>
-                        L 字型領域などの非凸な領域において、古典的な <InlineMath math="C^2" /> 解が存在しないことがある理由を述べよ（Example 8.3-1 参照）。
-                    </p>
+                    <p><InlineMath math="\Omega" /> を、区分的に滑らかな境界をもつ有界領域とする。<InlineMath math="f \in C(\bar{\Omega})" />、<InlineMath math="g \in C(\partial\Omega)" /> とし、<InlineMath math="u_1, u_2 \in C^2(\bar{\Omega})" /> がともに <InlineMath math="-\Delta u = f" />（<InlineMath math="\Omega" /> 内）、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" /> 上）を満たすならば、<InlineMath math="u_1 = u_2" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 領域に「内角が 180 度を超える角」がある場合、その近傍で解の導関数が無限に発散してしまう（特異性）。
-                        </p>
-                        <p>
-                            2. 物理的なエネルギー（積分値）は有限であっても、点ごとの 2 階微分を指定するオイラー＝ラグランジュ方程式を古典的な意味で満たすことができなくなる。
-                        </p>
-                        <p>
-                            3. このような状況に対処するために、滑らかさの要請を緩めた「弱解」の概念が必要となる。
-                        </p>
+                        <p><InlineMath math="w = u_1 - u_2 \in C^2(\bar{\Omega})" /> とおくと、<InlineMath math="\Omega" /> で <InlineMath math="\Delta w = 0" />、<InlineMath math="\partial\Omega" /> 上で <InlineMath math="w = 0" /> である。<InlineMath math="\mathrm{div}(w\nabla w) = |\nabla w|^2 + w\Delta w" /> に発散定理を使うと</p>
+                        <BlockMath math="\int_\Omega|\nabla w|^2\,dx = \int_{\partial\Omega}w\,\partial_\nu w\,dS - \int_\Omega w\Delta w\,dx = 0" />
+                        <p>である。<InlineMath math="|\nabla w|^2" /> は連続で 0 以上なので、<InlineMath math="\Omega" /> 上で <InlineMath math="\nabla w = 0" /> である。<InlineMath math="\Omega" /> は連結なので <InlineMath math="w" /> は定数 <InlineMath math="c" /> で、<InlineMath math="w" /> は <InlineMath math="\bar{\Omega}" /> で連続、<InlineMath math="\partial\Omega" /> 上で 0 なので <InlineMath math="c = 0" /> である。よって <InlineMath math="u_1 = u_2" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>
-                        弱定式化において用いられる「ソボレフ空間 <InlineMath math="H^1(\Omega)" />」とはどのような関数空間か、その基本的な特徴を述べよ（§8.1 備考および §8.3 参照）。
-                    </p>
+                    <p><InlineMath math="\Omega \subset \mathbb{R}^2" /> を、区分的に滑らかな境界をもつ有界領域とし、<InlineMath math="A[v] = \int_\Omega\sqrt{1 + |\nabla v|^2}\,dx" /> とする。<InlineMath math="u_0 = ax + by + c" /> とし、<InlineMath math="v \in C^1(\bar{\Omega})" /> が <InlineMath math="\partial\Omega" /> 上で <InlineMath math="v = u_0" /> を満たすならば <InlineMath math="A[v] \ge A[u_0]" /> であり、等号は <InlineMath math="v = u_0" /> のときに限ることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 関数自体だけでなく、その導関数（弱導関数）までもが 2 乗可積分であるような関数の集合である。
-                        </p>
-                        <p>
-                            2. 従来の <InlineMath math="C^k" /> 空間よりも広く、不連続に近い挙動（折れ曲がりなど）を許容しながらも、エネルギーが定義できる数学的な枠組みを提供する。
-                        </p>
-                        <p>
-                            3. この空間上で変分問題を考えることで、解の存在証明をヒルベルト空間論の範疇で行うことが可能になる。
-                        </p>
+                        <p><b>Step 1（狭義凸性）</b> <InlineMath math="\phi(p) = \sqrt{1 + |p|^2}" />（<InlineMath math="p \in \mathbb{R}^2" />）のヘッセ行列は</p>
+                        <BlockMath math="\nabla^2\phi(p) = \frac{(1 + |p|^2)I - pp^{\mathsf{T}}}{(1 + |p|^2)^{3/2}}" />
+                        <p>で、<InlineMath math="\xi \ne 0" /> について <InlineMath math="\xi^{\mathsf{T}}\nabla^2\phi\,\xi \propto (1 + |p|^2)|\xi|^2 - (p \cdot \xi)^2 \ge |\xi|^2 > 0" />（コーシー＝シュワルツ）なので正定値である。<InlineMath math="p_0, q \in \mathbb{R}^2" /> に対し、<InlineMath math="h(t) = \phi(p_0 + t(q - p_0))" /> に積分形の剰余つきテイラーの公式を使うと</p>
+                        <BlockMath math="\begin{aligned} R(q) &:= \phi(q) - \phi(p_0) - \nabla\phi(p_0)\cdot(q - p_0) \\ &= \int_0^1(1 - t)h''(t)\,dt \end{aligned}" />
+                        <p>で、<InlineMath math="q \ne p_0" /> なら <InlineMath math="h'' > 0" /> から <InlineMath math="R(q) > 0" />、<InlineMath math="q = p_0" /> なら <InlineMath math="R = 0" /> である。</p>
+                        <p className="mt-4"><b>Step 2（比較）</b> <InlineMath math="p_0 = (a, b) = \nabla u_0" />、<InlineMath math="w = v - u_0" /> とおく。<InlineMath math="w \in C^1(\bar{\Omega})" />、<InlineMath math="\partial\Omega" /> 上で <InlineMath math="w = 0" /> なので、発散定理から <InlineMath math="\int_\Omega w_x\,dx = \int_{\partial\Omega}w\nu_1\,dS = 0" />、同様に <InlineMath math="\int_\Omega w_y = 0" /> である。<InlineMath math="q = \nabla v" /> として Step 1 の式を積分すると、<InlineMath math="\nabla v - p_0 = \nabla w" /> なので</p>
+                        <BlockMath math="\begin{aligned} A[v] - A[u_0] &= \nabla\phi(p_0)\cdot\int_\Omega\nabla w\,dx \\ &\quad + \int_\Omega R(\nabla v)\,dx \\ &= \int_\Omega R(\nabla v)\,dx \ge 0 \end{aligned}" />
+                        <p>である（<InlineMath math="\nabla\phi(p_0)" /> は定数ベクトル）。</p>
+                        <p className="mt-4"><b>Step 3（等号）</b> 等号なら、連続で 0 以上の関数 <InlineMath math="R(\nabla v)" /> の積分が 0 なので <InlineMath math="R(\nabla v) \equiv 0" />、Step 1 から <InlineMath math="\nabla v \equiv p_0" />、すなわち <InlineMath math="\nabla w \equiv 0" /> である。<InlineMath math="\Omega" /> は連結で <InlineMath math="w" /> は境界で 0 なので <InlineMath math="w = 0" />、<InlineMath math="v = u_0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>
-                        弱定式化された問題において、解の一意的な存在を保証する「Lax-Milgram の定理」の役割を、変分法の視点から考察せよ（§8.3 備考）。
-                    </p>
+                    <p><InlineMath math="L > 0" />、<InlineMath math="f \in C[0, L]" /> とし、<InlineMath math="u \in C^2[0, L]" /> は <InlineMath math="-u'' = f" />、<InlineMath math="u(0) = u(L) = 0" /> を満たすとする。次を証明せよ。</p>
+                    <p>(1) <InlineMath math="u(0) = 0" /> を満たす任意の <InlineMath math="v \in C^1[0, L]" /> について <InlineMath math="\int_0^Lv^2\,dx \le \frac{L^2}{2}\int_0^Lv'^2\,dx" /> である。</p>
+                    <p>(2) <InlineMath math="\int_0^Lu'^2\,dx \le \frac{L^2}{2}\int_0^Lf^2\,dx" /> である。</p>
+                    <p>(3) このような <InlineMath math="u" /> はただ 1 つである。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 極値が存在するためには、汎関数が下に有界であるだけでなく、適切な「曲率（強圧性/コエルシビティ）」を持っている必要がある。
-                        </p>
-                        <p>
-                            2. Lax-Milgram の定理は、物理的な意味での「エネルギーの凸性」を数学的に保証し、それが解の一意性と安定性に直結していることを示している。
-                        </p>
-                        <p>
-                            3. これにより、変分法は単なる近似的手法ではなく、偏微分方程式の数学的基盤としての地位を確立している。
-                        </p>
+                        <p>(1) <InlineMath math="v(x) = \int_0^xv'(t)\,dt" /> にコーシー＝シュワルツの不等式を使うと <InlineMath math="v(x)^2 \le x\int_0^Lv'^2\,dt" /> である。<InlineMath math="0" /> から <InlineMath math="L" /> まで積分すると <InlineMath math="\int_0^Lx\,dx = L^2/2" /> から結論を得る（Proposition 8.3-2 の 1 変数版）。</p>
+                        <p className="mt-4">(2) <InlineMath math="-u'' = f" /> に <InlineMath math="u" /> を掛けて積分し、<InlineMath math="u(0) = u(L) = 0" /> を使って部分積分すると</p>
+                        <BlockMath math="\int_0^Lu'^2\,dx = \int_0^Lfu\,dx" />
+                        <p>である。コーシー＝シュワルツの不等式と (1) から</p>
+                        <BlockMath math="\begin{aligned} \int_0^Lu'^2 &\le \Big(\int_0^Lf^2\Big)^{1/2}\Big(\int_0^Lu^2\Big)^{1/2} \\ &\le \Big(\int_0^Lf^2\Big)^{1/2}\frac{L}{\sqrt{2}}\Big(\int_0^Lu'^2\Big)^{1/2} \end{aligned}" />
+                        <p>である。<InlineMath math="\int u'^2 = 0" /> なら結論は明らかで、そうでなければ両辺を <InlineMath math="(\int u'^2)^{1/2}" /> で割って 2 乗すれば結論を得る。</p>
+                        <p className="mt-4">(3) <InlineMath math="u_1, u_2" /> がともに条件を満たすとすると、<InlineMath math="w = u_1 - u_2" /> は <InlineMath math="-w'' = 0" />、<InlineMath math="w(0) = w(L) = 0" /> を満たす。(2) を <InlineMath math="f = 0" /> として <InlineMath math="w" /> に適用すると <InlineMath math="\int w'^2 = 0" />、(1) から <InlineMath math="\int w^2 = 0" /> で、<InlineMath math="w" /> は連続なので <InlineMath math="w = 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

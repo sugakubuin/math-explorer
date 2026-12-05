@@ -5,117 +5,118 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function WaveEquationSection() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で学んだ熱方程式が「拡散」を記述するのに対し、<b>波動方程式</b>は「伝播」を記述します。弦の振動や音波、電磁波など、エネルギーが波形を保ったまま空間を伝わっていく現象を数学的に捉えることができます。
-            </p>
-            <p>
-                フーリエ空間では、熱方程式の「減衰」とは対照的に、波動方程式は「振動」として現れます。
+            <p className="leading-relaxed">
+                弦の振動や音波は、波動方程式 <InlineMath math="u_{tt} = c^2u_{xx}" />（<InlineMath math="c > 0" /> は波の速さ）で記述されます。熱方程式と同じようにフーリエ変換で解の形を導くと、熱方程式とは対照的な性質が現れます。波は形を保ったまま有限の速さで伝わり、エネルギーは失われません。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ダランベール解の導出</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ダランベールの公式</h2>
 
-            <p>
-                無限に長い弦の振動を考えます。位置 <InlineMath math="x" />、時刻 <InlineMath math="t" /> における変位を <InlineMath math="u(x,t)" /> とすると、次の波動方程式が成立します。
+            <p className="leading-relaxed">
+                初期変位 <InlineMath math="f" /> と初期速度 <InlineMath math="g" /> を与えた初期値問題を、空間方向のフーリエ変換で形式的に解きます。
             </p>
 
-            <ContentBox type="example" title="Example 8.2-1 (波動方程式のフーリエ変換による解法)">
-                <p>
-                    次の初期値問題を考える：
-                </p>
-                <BlockMath math="\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}, \quad u(x,0) = f(x), \quad \frac{\partial u}{\partial t}(x,0) = g(x)" />
-                <p>
-                    空間変数 <InlineMath math="x" /> についてフーリエ変換を施すと：
-                </p>
-                <BlockMath math="\frac{d^2 \hat{u}(\xi,t)}{dt^2} = -c^2 \xi^2 \hat{u}(\xi,t)" />
-                <p>
-                    これは、角振動数 <InlineMath math="\omega = c|\xi|" /> の単振動の ODE である。初期条件 <InlineMath math="\hat{u}(\xi,0) = \hat{f}(\xi)" />, <InlineMath math="\hat{u}_t(\xi,0) = \hat{g}(\xi)" /> を用いて解くと：
-                </p>
-                <BlockMath math="\hat{u}(\xi,t) = \hat{f}(\xi) \cos(c\xi t) + \hat{g}(\xi) \frac{\sin(c\xi t)}{c\xi}" />
-                <p>
-                    この逆変換を施すことで、有名な <b>ダランベールの公式</b> が得られる。
-                </p>
+            <ContentBox type="example" title="Example 8.2-1 (ダランベールの公式の形式的な導出)">
+                <p><InlineMath math="u_{tt} = c^2u_{xx}" />、<InlineMath math="u(x, 0) = f(x)" />、<InlineMath math="u_t(x, 0) = g(x)" /> を <InlineMath math="x" /> についてフーリエ変換すると、各 <InlineMath math="\xi" /> で単振動の方程式</p>
+                <BlockMath math="\hat{u}_{tt} = -c^2\xi^2\hat{u}" />
+                <p>となり、初期条件を満たす解は</p>
+                <BlockMath math="\hat{u}(\xi, t) = \cos(c\xi t)\hat{f}(\xi) + \frac{\sin(c\xi t)}{c\xi}\hat{g}(\xi)" />
+                <p>である。<InlineMath math="\cos(c\xi t) = \frac{1}{2}(e^{ic\xi t} + e^{-ic\xi t})" /> であり、<InlineMath math="e^{ia\xi}\hat{f}" /> は <InlineMath math="f(x + a)" /> の変換なので、第1項は <InlineMath math="\frac{1}{2}(f(x + ct) + f(x - ct))" /> の変換である。また</p>
+                <BlockMath math="\int_{-ct}^{ct}\frac{e^{-ix\xi}}{2c}\,dx = \frac{\sin(c\xi t)}{c\xi}" />
+                <p>なので、第2項は <InlineMath math="\frac{1}{2c}\mathbf{1}_{[-ct, ct]}" /> と <InlineMath math="g" /> の畳み込み <InlineMath math="\frac{1}{2c}\int_{x-ct}^{x+ct}g(y)\,dy" /> の変換である。</p>
             </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 8.2-1 (ダランベールの公式)">
-                <p>
-                    波動方程式の解は、初期変位 <InlineMath math="f" /> と初期速度 <InlineMath math="g" /> を用いて次のように表される：
-                </p>
-                <BlockMath math="u(x,t) = \frac{1}{2}\{f(x+ct) + f(x-ct)\} + \frac{1}{2c} \int_{x-ct}^{x+ct} g(s) ds" />
-                <p>
-                    ここで <InlineMath math="c" /> は波の伝播速度である。
-                </p>
+            <p className="leading-relaxed">
+                こうして得られた公式が、実際に解であり、しかも唯一の解であることを示します。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 8.2-1 (ダランベールの公式)">
+                <p><InlineMath math="f \in C^2(\mathbb{R})" />、<InlineMath math="g \in C^1(\mathbb{R})" /> とする。</p>
+                <BlockMath math="\begin{aligned} u(x, t) &= \frac{1}{2}\big(f(x + ct) + f(x - ct)\big) \\ &\quad + \frac{1}{2c}\int_{x-ct}^{x+ct}g(y)\,dy \end{aligned}" />
+                <p>は <InlineMath math="\mathbb{R} \times [0, \infty)" /> で <InlineMath math="C^2" /> 級であり、<InlineMath math="u_{tt} = c^2u_{xx}" />、<InlineMath math="u(x, 0) = f(x)" />、<InlineMath math="u_t(x, 0) = g(x)" /> を満たす。この初期値問題の <InlineMath math="C^2" /> 級の解はこれに限る。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    フーリエ変換後の解の第1項 <InlineMath math="\hat{f}(\xi) \cos(c\xi t)" /> の逆変換を考える：
-                </p>
-                <BlockMath math="\begin{aligned} \mathcal{F}^{-1}[\hat{f}(\xi) \cos(c\xi t)] &= \mathcal{F}^{-1} \left[ \hat{f}(\xi) \frac{e^{ic\xi t} + e^{-ic\xi t}}{2} \right] \\ &= \frac{1}{2} \{ f(x+ct) + f(x-ct) \} \end{aligned}" />
-                <p>
-                    ここで推移則（§3.1）を用いた。第2項についても同様に、<InlineMath math="\frac{\sin(c\xi t)}{c\xi} = \int_{-ct}^{ct} \frac{1}{2c} e^{-i\xi s} ds" /> の関係を利用して逆変換を計算すると積分項が得られる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><b>解であること</b>：微分すると</p>
+                <BlockMath math="\begin{aligned} u_{tt} &= \tfrac{c^2}{2}\big(f''(x + ct) + f''(x - ct)\big) \\ &\quad + \tfrac{c}{2}\big(g'(x + ct) - g'(x - ct)\big) \\ u_{xx} &= \tfrac{1}{2}\big(f''(x + ct) + f''(x - ct)\big) \\ &\quad + \tfrac{1}{2c}\big(g'(x + ct) - g'(x - ct)\big) \end{aligned}" />
+                <p>なので <InlineMath math="u_{tt} = c^2u_{xx}" /> である。<InlineMath math="u(x, 0) = f(x)" /> であり、<InlineMath math="u_t(x, 0) = \frac{c}{2}(f'(x) - f'(x)) + \frac{1}{2c}\cdot 2cg(x) = g(x)" /> である。</p>
+                <p><b>一意性</b>：2つの解の差 <InlineMath math="w" /> は、初期値 0 の解である。特性座標 <InlineMath math="\alpha = x + ct" />、<InlineMath math="\beta = x - ct" /> で <InlineMath math="w(x, t) = v(\alpha, \beta)" /> とおくと、<InlineMath math="w_x = v_\alpha + v_\beta" />、<InlineMath math="w_t = c(v_\alpha - v_\beta)" /> から</p>
+                <BlockMath math="w_{tt} - c^2w_{xx} = -4c^2v_{\alpha\beta}" />
+                <p>なので、領域 <InlineMath math="\alpha \ge \beta" /> で <InlineMath math="v_{\alpha\beta} = 0" /> である。<InlineMath math="\alpha" /> を固定すると <InlineMath math="v_\alpha" /> は区間 <InlineMath math="\beta \le \alpha" /> で定数なので <InlineMath math="v_\alpha(\alpha, \beta) = \varphi(\alpha)" /> と書け、<InlineMath math="\Phi' = \varphi" /> とすると <InlineMath math="v - \Phi(\alpha)" /> は <InlineMath math="\beta" /> だけの関数 <InlineMath math="\Psi(\beta)" /> になる。よって <InlineMath math="w = \Phi(x + ct) + \Psi(x - ct)" /> である。初期条件から <InlineMath math="\Phi + \Psi = 0" />、<InlineMath math="c(\Phi' - \Psi') = 0" /> なので <InlineMath math="\Phi' = \Psi' = 0" /> であり、<InlineMath math="\Phi = a" />、<InlineMath math="\Psi = -a" /> となって <InlineMath math="w = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="remark" title="三つの方程式の統一的な理解">
-                <p>
-                    フーリエ変換後の空間で見ると、三つの代表的な PDE の違いが極めて明確になります：
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li><b>熱方程式</b>：<InlineMath math="e^{-\kappa \xi^2 t}" />（<b>実数減衰</b>）。高周波ほど速く消える。</li>
-                    <li><b>波動方程式</b>：<InlineMath math="\cos(c\xi t)" />（<b>純虚数振動</b>）。高周波ほど速く揺れるが、振幅は減衰しない。</li>
-                    <li><b>ラプラス方程式</b>：<InlineMath math="e^{-|\xi|y}" />（<b>空間的な指数減衰</b>）。次節 §8.3 で詳述。</li>
-                </ul>
-                <p>
-                    このように、フーリエ変換は PDE の物理的性質の本質を「周波数ごとの挙動」として浮き彫りにします。
-                </p>
+            <p className="leading-relaxed">
+                初速度が 0 のとき、解は初期変位を半分の高さにして左右に平行移動したものの和になります。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-2 (左右に分かれる山)">
+                <p><InlineMath math="f(x) = e^{-x^2}" />、<InlineMath math="g = 0" /> とすると</p>
+                <BlockMath math="u(x, t) = \frac{1}{2}\Big(e^{-(x - ct)^2} + e^{-(x + ct)^2}\Big)" />
+                <p>である。<InlineMath math="t = 0" /> では高さ 1 の1つの山だが、時間がたつと高さ約 <InlineMath math="1/2" /> の2つの山が速さ <InlineMath math="c" /> で左右に進む。例えば <InlineMath math="ct = 3" /> では <InlineMath math="u(\pm 3, t) = \frac{1}{2}(1 + e^{-36}) \approx 0.5" />、中央の値は <InlineMath math="u(0, t) = e^{-9} \approx 1.2 \times 10^{-4}" /> である。熱方程式（Example 8.1-2）と異なり、山の形は崩れない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                熱方程式、波動方程式、そして次の節のラプラス方程式を、変換後の常微分方程式の形で比べておきます。
+            </p>
+
+            <ContentBox type="remark" title="3つの型の比較">
+                <p>空間方向にフーリエ変換すると、熱方程式は <InlineMath math="\hat{u}_t = -\kappa\xi^2\hat{u}" />、波動方程式は <InlineMath math="\hat{u}_{tt} = -c^2\xi^2\hat{u}" />、ラプラス方程式 <InlineMath math="u_{xx} + u_{yy} = 0" /> は <InlineMath math="\hat{u}_{yy} = \xi^2\hat{u}" /> になります。解はそれぞれ、<InlineMath math="e^{-\kappa\xi^2t}" /> による減衰、<InlineMath math="e^{\pm ic\xi t}" /> による振動、<InlineMath math="e^{\pm|\xi|y}" /> による指数的な減衰と増大です。この違いが、平滑化（放物型）、形を保った伝播（双曲型）、有界性による解の選択（楕円型）という各方程式の性格に対応しています。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">具体的な初期条件と熱方程式との比較</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">有限伝播速度とエネルギー保存</h2>
 
-            <p>
-                波動方程式における波の移動を、熱方程式の拡散と比較してみましょう。
+            <p className="leading-relaxed">
+                ダランベールの公式を見ると、点 <InlineMath math="(x, t)" /> での解は、初期値のうち限られた範囲の値しか使っていません。
             </p>
 
-            <ContentBox type="example" title="Example 8.2-2 (ガウス形初期値の分裂と伝播)">
-                <p>
-                    初期変位が原点の中心にあるガウス関数 <InlineMath math="f(x) = e^{-x^2}" />、初期速度 <InlineMath math="g(x) = 0" /> の場合を考える。
-                </p>
-                <p>
-                    ダランベールの公式より、解は次のようになる：
-                </p>
-                <BlockMath math="u(x,t) = \frac{1}{2} e^{-(x+ct)^2} + \frac{1}{2} e^{-(x-ct)^2}" />
-                <p>
-                    これは、初期波形が半分ずつの高さに分裂し、速度 <InlineMath math="c" /> で左右にそれぞれ移動していく様子を表している。熱方程式と異なり、波形自体の形（広がり）は時間が経っても変化しない（分散がない場合）。
-                </p>
+            <ContentBox type="proposition" title="Proposition 8.2-1 (依存領域とエネルギー保存)">
+                <p><InlineMath math="f \in C^2" />、<InlineMath math="g \in C^1" /> とし、<InlineMath math="u" /> を Theorem 8.2-1 の解とする。</p>
+                <p>(1) <InlineMath math="u(x, t)" /> は、区間 <InlineMath math="[x - ct, x + ct]" /> 上の <InlineMath math="f" />、<InlineMath math="g" /> の値だけで決まる。</p>
+                <p>(2) <InlineMath math="f" />、<InlineMath math="g" /> がコンパクトな台を持つならば、エネルギー</p>
+                <BlockMath math="E(t) = \frac{1}{2}\int_{\mathbb{R}}\big(u_t^2 + c^2u_x^2\big)\,dx" />
+                <p>は <InlineMath math="t" /> によらない。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 8.2-3 (熱方程式との決定的な違い：情報伝達速度)">
-                <ul className="list-decimal list-inside space-y-4">
-                    <li>
-                        <b>熱方程式（無限速度）</b>：熱核は全空間で正であるため、原点の温度変化がどんなに遠くの点にも「瞬時に」伝わる（微小ながら影響が出る）。
-                    </li>
-                    <li>
-                        <b>波動方程式（有限速度）</b>：点 <InlineMath math="x" /> における変位は、時刻 <InlineMath math="t = |x|/c" /> になるまで変化しない。つまり、物理的な影響（情報）が伝わるスピードには有限の限界 <InlineMath math="c" /> がある。
-                    </li>
-                </ul>
-                <p>
-                    この「伝搬速度が有限である」という性質こそが、特に対等性や信号処理において決定的な意味を持ちます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 公式に現れるのは <InlineMath math="f(x \pm ct)" /> と区間 <InlineMath math="[x - ct, x + ct]" /> 上の <InlineMath math="g" /> だけである。</p>
+                <p>(2) <InlineMath math="f" />、<InlineMath math="g" /> が <InlineMath math="[-R, R]" /> の外で 0 とすると、(1) より <InlineMath math="|x| > R + ct" /> で <InlineMath math="u = 0" /> である。<InlineMath math="0 \le t \le T" /> では積分範囲を有界区間 <InlineMath math="I = [-R - cT, R + cT]" /> にとれ、被積分関数の <InlineMath math="t" /> 微分は連続なので、積分記号下で微分できる。部分積分（境界項は 0）と方程式から</p>
+                <BlockMath math="\begin{aligned} E'(t) &= \int_I\big(u_tu_{tt} + c^2u_xu_{xt}\big)\,dx \\ &= \int_Iu_t\big(u_{tt} - c^2u_{xx}\big)\,dx = 0 \end{aligned}" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                有限伝播速度を、局所的な初速度を与えた例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-3 (局所的な初速度)">
+                <p><InlineMath math="f = 0" />、<InlineMath math="g = \mathbf{1}_{[-1,1]}" /> とする（<InlineMath math="g" /> は <InlineMath math="C^1" /> 級でないが、公式はそのまま意味を持つ）。</p>
+                <BlockMath math="u(x, t) = \frac{1}{2c}\Big|[x - ct, x + ct] \cap [-1, 1]\Big|" />
+                <p>であり（<InlineMath math="|\cdot|" /> は区間の長さ）、<InlineMath math="|x| > 1 + ct" /> では共通部分が空なので <InlineMath math="u = 0" /> である。乱れは速さ <InlineMath math="c" /> で広がり、その外側には届かない。中央では <InlineMath math="u(0, t) = \min(t, 1/c)" /> であり、<InlineMath math="t \ge 1/c" /> で一定値 <InlineMath math="1/c" /> になる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.2-4 (エネルギー保存の確認)">
+                <p><InlineMath math="|x| \le 1" /> で <InlineMath math="f(x) = (1 - x^2)^3" />、<InlineMath math="|x| > 1" /> で <InlineMath math="f = 0" /> とし、<InlineMath math="g = 0" /> とする。<InlineMath math="f'(x) = -6x(1 - x^2)^2" />、<InlineMath math="f''(x) = -6(1 - x^2)^2 + 24x^2(1 - x^2)" /> は <InlineMath math="x = \pm 1" /> で 0 なので、<InlineMath math="f \in C^2" /> である。<InlineMath math="t = 0" /> のエネルギーは、ベータ関数 <InlineMath math="\int_0^1x^2(1 - x^2)^4dx = \frac{1}{2}B(\frac{3}{2}, 5) = \frac{128}{3465}" /> を使って</p>
+                <BlockMath math="\begin{aligned} E(0) &= \frac{c^2}{2}\int_{-1}^{1}36x^2(1 - x^2)^4\,dx \\ &= 36c^2\cdot\frac{128}{3465} = \frac{512c^2}{385} \end{aligned}" />
+                <p>である。<InlineMath math="t > 0" /> では <InlineMath math="u = \frac{1}{2}(f(x - ct) + f(x + ct))" /> なので、<InlineMath math="u_t" /> と <InlineMath math="u_x" /> を計算すると交差項 <InlineMath math="f'(x - ct)f'(x + ct)" /> が打ち消し合い</p>
+                <BlockMath math="u_t^2 + c^2u_x^2 = \frac{c^2}{2}\Big(f'(x - ct)^2 + f'(x + ct)^2\Big)" />
+                <p>となる。積分すると <InlineMath math="E(t) = \frac{c^2}{2}\int f'^2 = E(0)" /> であり、確かに保存されている。さらに <InlineMath math="t > 1/c" /> では2つの山の台 <InlineMath math="[ct - 1, ct + 1]" /> と <InlineMath math="[-ct - 1, -ct + 1]" /> が交わらないので、<InlineMath math="\frac{1}{2}\int u_t^2 = \frac{c^2}{4}\int f'^2" /> となり、運動エネルギーと位置エネルギーが半分ずつになる（<InlineMath math="t = 0" /> では全部が位置エネルギーである）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>空間フーリエ変換により、波動方程式は各周波数ごとの単振動問題に分解される。</li>
-                    <li>ダランベールの公式は、初期波形が速度 $\pm c$ で移動する波の重ね合わせであることを示している。</li>
-                    <li>熱方程式と異なり、波動方程式は「波形を保った伝播」と「有限の伝達速度」を特徴とする。</li>
-                    <li>フーリエ空間での「振動」成分が、時間・空間領域での「波」の動きを記述している。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>波動方程式をフーリエ変換すると各周波数で単振動になり、ダランベールの公式が得られる。</li>
+                    <li><InlineMath math="f \in C^2" />、<InlineMath math="g \in C^1" /> のとき、ダランベールの公式は唯一の <InlineMath math="C^2" /> 級の解を与える（一意性は特性座標で示す）。</li>
+                    <li>解は区間 <InlineMath math="[x - ct, x + ct]" /> 上の初期値だけで決まり、乱れは速さ <InlineMath math="c" /> でしか広がらない。</li>
+                    <li>エネルギー <InlineMath math="\frac{1}{2}\int(u_t^2 + c^2u_x^2)dx" /> は保存される。</li>
                 </ul>
             </ContentBox>
         </section>

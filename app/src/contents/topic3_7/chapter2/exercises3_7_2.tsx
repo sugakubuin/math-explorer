@@ -6,203 +6,124 @@ export default function Exercises3_7_Chapter2() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        確率空間 <b><InlineMath math="(\Omega, \mathcal{F}, P)" /></b> 上の関数 <b><InlineMath math="X : \Omega \to \mathbb{R}" /></b> が<b>確率変数</b>であるための定義を述べよ。
-                    </p>
+                    <p>確率変数の定義を述べよ。また、事象 <InlineMath math="A \subset \Omega" /> の指示関数 <InlineMath math="1_A" /> が確率変数であるための必要十分条件は <InlineMath math="A \in \mathcal{F}" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.1-1 より、任意のボレル集合 <b><InlineMath math="B \in \mathcal{B}(\mathbb{R})" /></b> に対して、その逆像が事象族に属することである。
-                        </p>
-                        <BlockMath math="X^{-1}(B) = \{ \omega \in \Omega \mid X(\omega) \in B \} \in \mathcal{F}" />
-                        <p>
-                            これは、<b><InlineMath math="X" /></b> が可測空間 <b><InlineMath math="(\Omega, \mathcal{F})" /></b> から <b><InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}))" /></b> への可測関数であることを意味する。
-                        </p>
+                        <p>関数 <InlineMath math="X : \Omega \to \mathbb{R}" /> がすべてのボレル集合 <InlineMath math="B" /> について <InlineMath math="X^{-1}(B) \in \mathcal{F}" /> を満たすとき、確率変数という（Definition 2.1-1）。すべての <InlineMath math="x" /> で <InlineMath math="\{X \le x\} \in \mathcal{F}" /> であることと同値である（Proposition 2.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="1_A" /> について <InlineMath math="\{1_A \le x\}" /> は、<InlineMath math="x < 0" /> で <InlineMath math="\emptyset" />、<InlineMath math="0 \le x < 1" /> で <InlineMath math="A^c" />、<InlineMath math="x \ge 1" /> で <InlineMath math="\Omega" /> である。<InlineMath math="A \in \mathcal{F}" /> ならこれらはすべて事象なので、<InlineMath math="1_A" /> は確率変数である。逆に <InlineMath math="1_A" /> が確率変数なら <InlineMath math="A = 1_A^{-1}(\{1\}) \in \mathcal{F}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        累積分布関数 (CDF) <b><InlineMath math="F_X(x)" /></b> が満たすべき 3 つの性質（漸近、単調性、連続性）を述べよ。
-                    </p>
+                    <p>確率変数 <InlineMath math="X" /> の分布関数が</p>
+                    <BlockMath math="F(x) = \begin{cases} 0 & (x < 0) \\ (x + 1)/4 & (0 \le x < 1) \\ 1 & (x \ge 1) \end{cases}" />
+                    <p>で与えられている。<InlineMath math="F" /> が分布関数の 3 つの性質を満たすことを確かめ、<InlineMath math="P(X = 0)" />、<InlineMath math="P(X = 1)" />、<InlineMath math="P(0 < X < 1)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.2-1 より、以下の性質を満たす。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li><b>漸近的な値</b>： <b><InlineMath math="\lim_{x \to -\infty} F(x) = 0" /></b> かつ <b><InlineMath math="\lim_{x \to +\infty} F(x) = 1" /></b> である。</li>
-                            <li><b>単調非減少性</b>： <b><InlineMath math="x < y \implies F(x) \leq F(y)" /></b> である。</li>
-                            <li><b>右連続性</b>： 任意の <b><InlineMath math="x \in \mathbb{R}" /></b> に対して、 <b><InlineMath math="\lim_{y \searrow x} F(y) = F(x)" /></b> である。</li>
-                        </ol>
+                        <p><InlineMath math="F" /> は各区間で非減少で、境界では <InlineMath math="0 \le 1/4" />、<InlineMath math="F(1-) = 1/2 \le 1" /> なので単調非減少である。各区間で連続、境界 <InlineMath math="0, 1" /> では右側の値をとるので右連続である。<InlineMath math="-\infty" /> で 0、<InlineMath math="+\infty" /> で 1 である（Theorem 2.2-1）。</p>
+                        <p className="mt-4">跳びの公式（Theorem 2.2-1 (4)）より</p>
+                        <BlockMath math="\begin{aligned} P(X = 0) &= F(0) - F(0-) = 1/4, \\ P(X = 1) &= F(1) - F(1-) = 1 - 1/2 = 1/2 \end{aligned}" />
+                        <p>である。また <InlineMath math="P(0 < X < 1) = F(1-) - F(0) = 1/2 - 1/4 = 1/4" /> である。総和 <InlineMath math="1/4 + 1/2 + 1/4 = 1" /> となっており、<InlineMath math="X" /> は離散型でも連続型でもない混合分布をもつ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        連続型確率変数における確率密度関数 (PDF) <b><InlineMath math="f(x)" /></b> が満たすべき正規化条件を式で示せ。
-                    </p>
+                    <p>ポアソン分布 <InlineMath math="\mathrm{Po}(\lambda)" /> の確率質量関数を書け。また <InlineMath math="X \sim \mathrm{Po}(3)" /> のとき <InlineMath math="P(X \ge 2)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.4-1 より、全区間での積分値が 1 になることである。
-                        </p>
-                        <BlockMath math="\int_{-\infty}^\infty f(x) \, dx = 1" />
+                        <p>確率質量関数は <InlineMath math="p(k) = e^{-\lambda}\lambda^k/k!" />（<InlineMath math="k = 0, 1, 2, \ldots" />）である（Definition 2.3-4）。余事象を使うと</p>
+                        <BlockMath math="\begin{aligned} P(X \ge 2) &= 1 - p(0) - p(1) = 1 - e^{-3}(1 + 3) \\ &= 1 - 4e^{-3} \approx 0.801 \end{aligned}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        成功確率 <b><InlineMath math="p = 0.4" /></b> の独立なベルヌーイ試行を <b><InlineMath math="n = 5" /></b> 回繰り返す。
-                        このとき、成功回数 <b><InlineMath math="X" /></b> が 2 回となる確率 <b><InlineMath math="P(X=2)" /></b> を求めよ。
-                    </p>
+                    <p><InlineMath math="f(x) = cx(1 - x)" />（<InlineMath math="0 \le x \le 1" />）、それ以外で 0 が確率密度関数となるように定数 <InlineMath math="c" /> を定めよ。さらに分布関数を求め、<InlineMath math="P(1/4 < X < 3/4)" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 2.3-2 より、<b>二項分布</b> <b><InlineMath math="B(5, 0.4)" /></b> の確率質量関数を用いる。
-                        </p>
-                        <BlockMath math="\begin{aligned} P(X = 2) &= \binom{5}{2} (0.4)^2 (1 - 0.4)^{5 - 2} \\ &= 10 \times 0.16 \times 0.6^3 \\ &= 10 \times 0.16 \times 0.216 = 0.3456 \end{aligned}" />
-                        <p>
-                            答え： <b>0.3456</b>
-                        </p>
+                        <p><InlineMath math="\int_0^1 x(1 - x)\,dx = 1/2 - 1/3 = 1/6" /> なので <InlineMath math="c = 6" /> である。<InlineMath math="0 \le x \le 1" /> で</p>
+                        <BlockMath math="F(x) = \int_0^x 6t(1 - t)\,dt = 3x^2 - 2x^3" />
+                        <p>であり、<InlineMath math="x < 0" /> で 0、<InlineMath math="x > 1" /> で 1 である（Proposition 2.4-1）。<InlineMath math="F" /> は連続なので端点の確率は 0 で</p>
+                        <BlockMath math="\begin{aligned} P(1/4 < X < 3/4) &= F(3/4) - F(1/4) \\ &= \frac{27}{32} - \frac{5}{32} = \frac{11}{16} \end{aligned}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        平均発生回数が <b><InlineMath math="\lambda = 3" /></b> であるポアソン分布に従う事象について、
-                        「一度も発生しない」確率 <b><InlineMath math="P(X=0)" /></b> を求めよ（<b><InlineMath math="e \approx 2.718" /></b> とする）。
-                    </p>
+                    <p><InlineMath math="U \sim U(0, 1)" /> とする。(1) <InlineMath math="Y = -\log U" /> の密度を求めよ。(2) <InlineMath math="W = U^2" /> の密度を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 2.3-3 より、<b>ポアソン分布</b> <b><InlineMath math="Po(3)" /></b> の確率質量関数を用いる。
-                        </p>
-                        <BlockMath math="P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}" />
-                        <p>
-                            <b><InlineMath math="k=0, \lambda=3" /></b> を代入すると：
-                            <BlockMath math="P(X = 0) = \frac{e^{-3} 3^0}{0!} = e^{-3} = \frac{1}{e^3} \approx \frac{1}{2.718^3} \approx 0.0498" />
-                        </p>
-                        <p>
-                            答え： <b>約 0.0498</b>
-                        </p>
+                        <p>(1) <InlineMath math="I = (0, 1)" />、<InlineMath math="g(u) = -\log u" /> は <InlineMath math="J = (0, \infty)" /> への <InlineMath math="C^1" /> 級全単射で <InlineMath math="g'(u) = -1/u \ne 0" /> である。<InlineMath math="h(y) = e^{-y}" />、<InlineMath math="|h'(y)| = e^{-y}" /> なので、変数変換公式（Proposition 2.4-2）より <InlineMath math="f_Y(y) = 1 \cdot e^{-y}" />（<InlineMath math="y > 0" />）である。すなわち <InlineMath math="Y \sim \mathrm{Exp}(1)" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="g(u) = u^2" /> は <InlineMath math="(0,1)" /> から <InlineMath math="(0,1)" /> への <InlineMath math="C^1" /> 級全単射で <InlineMath math="g'(u) = 2u > 0" /> である。<InlineMath math="h(w) = \sqrt{w}" />、<InlineMath math="h'(w) = 1/(2\sqrt{w})" /> なので</p>
+                        <BlockMath math="f_W(w) = \frac{1}{2\sqrt{w}} \qquad (0 < w < 1)" />
+                        <p>である。<InlineMath math="w \to 0" /> で非有界だが、<InlineMath math="\int_0^1 dw/(2\sqrt{w}) = 1" /> で密度になっている。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        パラメータ <b><InlineMath math="\lambda" /></b> の指数分布に従う確率変数 <b><InlineMath math="X" /></b> に対して、
-                        累積分布関数 <b><InlineMath math="F(x)" /></b> を <b><InlineMath math="x \geq 0" /></b> の範囲で求めよ。
-                    </p>
+                    <p><InlineMath math="(X, Y)" /> の結合密度を <InlineMath math="f(x, y) = 2" />（<InlineMath math="0 < y < x < 1" />）、それ以外で 0 とする。周辺密度 <InlineMath math="f_X" />、<InlineMath math="f_Y" /> と <InlineMath math="P(X + Y \le 1)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 2.4-3 の確率密度関数 <b><InlineMath math="f(t) = \lambda e^{-\lambda t}" /></b> を <b><InlineMath math="0" /></b> から <b><InlineMath math="x" /></b> まで積分する。
-                        </p>
-                        <BlockMath math="\begin{aligned} F(x) = \int_0^x \lambda e^{-\lambda t} \, dt &= \left[ -e^{-\lambda t} \right]_0^x \\ &= -e^{-\lambda x} - (-e^0) = 1 - e^{-\lambda x} \end{aligned}" />
-                        <p>
-                            答え： <b><InlineMath math="F(x) = 1 - e^{-\lambda x}" /></b>
-                        </p>
+                        <p>三角形の面積は <InlineMath math="1/2" /> なので <InlineMath math="\iint f = 1" /> である。Proposition 2.5-2 より、<InlineMath math="0 < x < 1" /> で <InlineMath math="f_X(x) = \int_0^x 2\,dy = 2x" />、<InlineMath math="0 < y < 1" /> で <InlineMath math="f_Y(y) = \int_y^1 2\,dx = 2(1 - y)" /> である。</p>
+                        <p className="mt-4">事象 <InlineMath math="\{X + Y \le 1\}" /> は、三角形の中で <InlineMath math="y < x \le 1 - y" /> の部分であり、<InlineMath math="0 < y < 1/2" /> で <InlineMath math="x" /> の範囲の長さは <InlineMath math="1 - 2y" /> である。よって</p>
+                        <BlockMath math="P(X + Y \le 1) = \int_0^{1/2} 2(1 - 2y)\,dy = 2 \cdot \frac{1}{4} = \frac{1}{2}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        2 つの確率変数 <b><InlineMath math="X, Y" /></b> の結合密度関数が
-                        <b><InlineMath math="f(x, y) = 1" /></b> （<b><InlineMath math="0 \leq x, y \leq 1" /></b>）、および 0 （その他）
-                        で与えられているとき、<b><InlineMath math="X" /></b> の周辺密度関数 <b><InlineMath math="f_X(x)" /></b> を計算せよ。
-                    </p>
+                    <p><InlineMath math="X \sim \mathrm{Geo}(p)" />（<InlineMath math="0 < p < 1" />）とする。<InlineMath math="X" /> が偶数である確率を求めよ。また <InlineMath math="p = 1/2" /> のときの値を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.5-2 より、<b><InlineMath math="y" /></b> について全区間で積分する。
-                        </p>
-                        <BlockMath math="f_X(x) = \int_0^1 1 \, dy = [y]_0^1 = 1 \quad (0 \leq x \leq 1)" />
-                        <p>
-                            答え： <b><InlineMath math="f_X(x) = 1" /></b> （<b><InlineMath math="0 \leq x \leq 1" /></b>）、および 0 （その他）。
-                        </p>
+                        <p><InlineMath math="q = 1 - p" /> とおく。Proposition 2.3-1 より、偶数 <InlineMath math="k = 2j" /> にわたる和をとって</p>
+                        <BlockMath math="P(X \text{ が偶数}) = \sum_{j=1}^\infty q^{2j-1}p = \frac{qp}{1 - q^2} = \frac{q}{1 + q}" />
+                        <p>である（<InlineMath math="1 - q^2 = p(1 + q)" />）。すなわち <InlineMath math="(1 - p)/(2 - p)" /> である。<InlineMath math="p = 1/2" /> なら <InlineMath math="1/3" /> である。最初の試行で成功する確率が大きいため、奇数のほうが起こりやすい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        指数分布の<b>無記憶性</b> <b><InlineMath math="P(X > s + t \mid X > s) = P(X > t)" /></b> を、
-                        問題 6 で求めた累積分布関数（または生存関数 <b><InlineMath math="P(X > x) = e^{-\lambda x}" /></b> ）を用いて証明せよ。
-                    </p>
+                    <p>確率変数 <InlineMath math="X" /> の分布関数 <InlineMath math="F" /> が連続ならば、<InlineMath math="F(X)" /> は <InlineMath math="U(0,1)" /> に従う（すなわち <InlineMath math="0 < u < 1" /> で <InlineMath math="P(F(X) \le u) = u" />）ことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            条件付き確率の定義に従い、計算を行う。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                左辺を計算する：
-                                <BlockMath math="P(X > s + t \mid X > s) = \frac{P(X > s + t \cap X > s)}{P(X > s)}" />
-                            </li>
-                            <li>
-                                <b><InlineMath math="s, t > 0" /></b> より、<b><InlineMath math="X > s + t" /></b> ならば必ず <b><InlineMath math="X > s" /></b> であるから：
-                                <BlockMath math="P(X > s + t \cap X > s) = P(X > s + t)" />
-                            </li>
-                            <li>
-                                指数分布の生存関数 <b><InlineMath math="P(X > x) = e^{-\lambda x}" /></b> を代入すると：
-                                <BlockMath math="\frac{P(X > s + t)}{P(X > s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = \frac{e^{-\lambda s} e^{-\lambda t}}{e^{-\lambda s}} = e^{-\lambda t}" />
-                            </li>
-                            <li>
-                                これは <b><InlineMath math="P(X > t)" /></b> そのものである。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="F" /> は連続なので <InlineMath math="F(X)" /> は確率変数である（Proposition 2.1-2）。<InlineMath math="0 < u < 1" /> を固定し、<InlineMath math="L = \{x : F(x) = u\}" /> とおく。<InlineMath math="F" /> は連続で <InlineMath math="-\infty" /> で 0、<InlineMath math="+\infty" /> で 1 に近づくので、中間値の定理より <InlineMath math="L" /> は空でない。<InlineMath math="F(x) \to 1 > u" />（<InlineMath math="x \to \infty" />）より <InlineMath math="L" /> は上に有界で、連続性から閉集合である。よって最大元 <InlineMath math="x_u = \max L" /> が存在する。</p>
+                        <p className="mt-4"><InlineMath math="\{F(X) \le u\} = \{X \le x_u\}" /> を示す。<InlineMath math="X \le x_u" /> なら単調性から <InlineMath math="F(X) \le F(x_u) = u" /> である。<InlineMath math="X > x_u" /> なら <InlineMath math="F(X) \ge u" /> であり、<InlineMath math="x_u" /> が <InlineMath math="L" /> の最大元なので <InlineMath math="F(X) \ne u" />、したがって <InlineMath math="F(X) > u" /> である。</p>
+                        <p className="mt-4">よって <InlineMath math="P(F(X) \le u) = P(X \le x_u) = F(x_u) = u" /> である。<InlineMath math="F(X)" /> は <InlineMath math="[0,1]" /> に値をとるので、<InlineMath math="u \le 0" /> と <InlineMath math="u \ge 1" /> での値も <InlineMath math="U(0,1)" /> の分布関数と一致し、Theorem 2.2-2 より <InlineMath math="F(X) \sim U(0,1)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        正規分布 <b><InlineMath math="N(\mu, \sigma^2)" /></b> の密度関数が全実数上で積分して 1 になることを、
-                        標準正規分布 <b><InlineMath math="N(0, 1)" /></b> の場合のガウス積分 <b><InlineMath math="\int_{-\infty}^\infty e^{-z^2/2} dz = \sqrt{2\pi}" /></b> を用いて示せ。
-                    </p>
+                    <p>正の整数値をとる確率変数 <InlineMath math="X" /> が、<InlineMath math="P(X > 1) > 0" /> と、すべての整数 <InlineMath math="m, n \ge 0" /> について</p>
+                    <BlockMath math="P(X > m + n) = P(X > m)\,P(X > n)" />
+                    <p>を満たすとする。このとき <InlineMath math="X" /> はある <InlineMath math="p \in (0, 1)" /> について幾何分布 <InlineMath math="\mathrm{Geo}(p)" /> に従うことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            正規分布の密度関数の積分に対して、変数変換（標準化）を行う。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                積分を書き下す：
-                                <BlockMath math="I = \int_{-\infty}^\infty \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right) dx" />
-                            </li>
-                            <li>
-                                <b><InlineMath math="z = (x - \mu) / \sigma" /></b> と変数変換すると、 <b><InlineMath math="dx = \sigma dz" /></b> であり：
-                                <BlockMath math="I = \int_{-\infty}^\infty \frac{1}{\sqrt{2\pi}\sigma} e^{-z^2/2} \cdot \sigma dz = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{-z^2/2} dz" />
-                            </li>
-                            <li>
-                                ガウス積分の結果 <b><InlineMath math="\sqrt{2\pi}" /></b> を代入すると：
-                                <BlockMath math="I = \frac{1}{\sqrt{2\pi}} \cdot \sqrt{2\pi} = 1" />
-                            </li>
-                        </ol>
+                        <p><InlineMath math="q = P(X > 1)" /> とおく。仮定で <InlineMath math="m = 1" /> とすると <InlineMath math="P(X > n + 1) = qP(X > n)" /> であり、<InlineMath math="P(X > 0) = 1" /> から帰納法で <InlineMath math="P(X > n) = q^n" />（<InlineMath math="n \ge 0" />）を得る。</p>
+                        <p className="mt-4"><InlineMath math="q > 0" /> は仮定である。<InlineMath math="q = 1" /> とすると、すべての <InlineMath math="n" /> で <InlineMath math="P(X > n) = 1" /> となる。事象 <InlineMath math="\{X > n\}" /> は減少列で共通部分は空集合（<InlineMath math="X" /> は整数値で有限）なので、確率測度の連続性（Theorem 1.3-1）より <InlineMath math="P(X > n) \to 0" /> でなければならず、矛盾する。よって <InlineMath math="0 < q < 1" /> である。</p>
+                        <p className="mt-4"><InlineMath math="p = 1 - q" /> とおくと、<InlineMath math="k \ge 1" /> で</p>
+                        <BlockMath math="P(X = k) = P(X > k - 1) - P(X > k) = q^{k-1}(1 - q)" />
+                        <p>となり、これは <InlineMath math="\mathrm{Geo}(p)" /> の確率質量関数（Definition 2.3-3）である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        2 つの確率変数が「無相関」であっても「独立」とは限らないことを、
-                        <b><InlineMath math="\theta" /></b> が <b><InlineMath math="[0, 2\pi]" /></b> 上の一様分布に従うときの <b><InlineMath math="X = \cos \theta" /></b>, <b><InlineMath math="Y = \sin \theta" /></b> の例（Example 2.5-2）を用いて説明せよ。
-                    </p>
+                    <p>確率ベクトル <InlineMath math="(X, Y)" /> の結合分布関数を <InlineMath math="F(x, y) = P(X \le x, Y \le y)" /> とする。次を証明せよ。</p>
+                    <p>(1) <InlineMath math="a_1 < b_1" />、<InlineMath math="a_2 < b_2" /> のとき</p>
+                    <BlockMath math="\begin{aligned} &F(b_1, b_2) - F(a_1, b_2) - F(b_1, a_2) + F(a_1, a_2) \\ &\quad = P(a_1 < X \le b_1,\ a_2 < Y \le b_2) \ge 0 \end{aligned}" />
+                    <p>(2) 各 <InlineMath math="x" /> について <InlineMath math="\lim_{y \to \infty} F(x, y) = F_X(x)" />。</p>
                     <ExerciseSolution>
-                        <p>
-                            統計的な指標（共分散）と、分布の自立性（独立性）の違いに注目する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                <b>従属性：</b> <b><InlineMath math="X^2 + Y^2 = 1" /></b> という明確な関数関係があるため、<b><InlineMath math="X" /></b> の値が決まれば <b><InlineMath math="Y" /></b> は 2 点に絞られる。したがって、これらは決して独立ではない。
-                            </li>
-                            <li>
-                                <b>無相関性：</b> 共分散を計算すると、一周期での <b><InlineMath math="\sin \theta \cos \theta" /></b> の積分は 0 になる。
-                                <BlockMath math="E[XY] = \frac{1}{2\pi} \int_0^{2\pi} \cos \theta \sin \theta \, d\theta = \frac{1}{4\pi} \int_0^{2\pi} \sin 2\theta \, d\theta = 0" />
-                                また <b><InlineMath math="E[X]=0, E[Y]=0" /></b> であるから <b><InlineMath math="\mathrm{Cov}(X, Y) = 0" /></b> となる。
-                            </li>
-                            <li>
-                                <b>結論：</b> この例は、共分散や相関係数が 0 （線形な連動がない）であっても、変数間に強い非線形な従属性が存在しうることを示している。
-                            </li>
-                        </ol>
+                        <p>(1) <InlineMath math="A = \{a_1 < X \le b_1\}" /> とおく。<InlineMath math="\{X \le b_1\}" /> は <InlineMath math="\{X \le a_1\}" /> と <InlineMath math="A" /> の互いに素な和なので、任意の <InlineMath math="y" /> について</p>
+                        <BlockMath math="P(A,\ Y \le y) = F(b_1, y) - F(a_1, y)" />
+                        <p>である（Proposition 1.3-1 (4)）。同様に <InlineMath math="\{Y \le b_2\}" /> を <InlineMath math="\{Y \le a_2\}" /> と <InlineMath math="\{a_2 < Y \le b_2\}" /> に分けると</p>
+                        <BlockMath math="\begin{aligned} &P(A,\ a_2 < Y \le b_2) \\ &\quad = P(A,\ Y \le b_2) - P(A,\ Y \le a_2) \end{aligned}" />
+                        <p>となり、前の式を代入すれば左辺の 4 項の式を得る。確率なので 0 以上である。</p>
+                        <p className="mt-4">(2) <InlineMath math="y_n \uparrow \infty" /> とすると、事象 <InlineMath math="\{X \le x, Y \le y_n\}" /> は増加列で、その和は <InlineMath math="\{X \le x\}" /> である（各 <InlineMath math="\omega" /> で <InlineMath math="Y(\omega)" /> は有限なので、いずれ <InlineMath math="Y(\omega) \le y_n" /> となる）。確率測度の連続性（Theorem 1.3-1）より <InlineMath math="F(x, y_n) \to P(X \le x) = F_X(x)" /> である。<InlineMath math="F(x, y)" /> は <InlineMath math="y" /> について単調なので、列のとり方によらず <InlineMath math="\lim_{y \to \infty} F(x, y) = F_X(x)" /> となる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

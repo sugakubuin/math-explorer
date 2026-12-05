@@ -5,141 +5,118 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MatrixExponentialDefinitionsAndProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                単独の 1 階常微分方程式 <InlineMath math="\dot{x} = ax" /> の解が指数関数 <InlineMath math="e^{at}" /> で書けるのと同様に、連立 1 階常微分方程式（行列形式）の一般解も「行列の指数関数」を用いることで極めて簡潔に表現できます。
-                本節では、行列指数関数の定義とその基本的な性質、そして微分方程式への応用について学びます。
+            <p className="leading-relaxed">
+                スカラーの方程式 <InlineMath math="x' = ax" /> の解は <InlineMath math="x = e^{at}x_0" /> です。連立方程式 <InlineMath math="x' = Ax" />（<InlineMath math="A" /> は <InlineMath math="n" /> 次正方行列、<InlineMath math="x" /> は <InlineMath math="n" /> 次元ベクトル）でも同じ形の公式を成り立たせるために、行列の指数関数を定義します。この節では、その定義と基本性質を証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">行列指数関数の定義</h2>
 
-            <p>
-                スカラーの指数関数のマクローリン展開を、正方行列に対して形式的に適用することで行列指数関数を定義します。
+            <p className="leading-relaxed">
+                指数関数のテイラー級数 <InlineMath math="e^a = \sum a^n/n!" /> で、<InlineMath math="a" /> を行列に置き換えます。級数の収束を論じるために、行列のノルムとして作用素ノルム <InlineMath math="\|A\| = \sup_{|x|=1}|Ax|" /> を使います。これは <InlineMath math="\|AB\| \le \|A\|\|B\|" /> を満たすので、<InlineMath math="\|A^n\| \le \|A\|^n" /> です。
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-1 (行列指数関数)">
-                <p>
-                    <InlineMath math="n \times n" /> 正方行列 <InlineMath math="A" /> に対して、行列の無限級数
-                    <BlockMath math="e^A = \exp(A) = \sum_{k=0}^\infty \frac{A^k}{k!} = I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \dots" />
-                    を<b>行列指数関数</b>（matrix exponential）と呼ぶ。ここで <InlineMath math="I" /> は単位行列、<InlineMath math="A^0 = I" /> とする。
-                </p>
-                <p>
-                    この級数は、任意の行列ノルムに関して絶対収束することが保証されている。
-                </p>
+                <p><InlineMath math="n" /> 次正方行列 <InlineMath math="A" /> に対して</p>
+                <BlockMath math="e^A = \exp A = \sum_{k=0}^{\infty}\frac{A^k}{k!} = I + A + \frac{A^2}{2!} + \cdots" />
+                <p>と定め、<InlineMath math="A" /> の<b>行列指数関数</b>という。<InlineMath math="\sum\|A^k\|/k! \le \sum\|A\|^k/k! = e^{\|A\|}" /> なので、この級数は絶対収束する。</p>
             </ContentBox>
 
-            <p>
-                行列指数関数は、スカラーの指数関数とよく似た性質を持ちますが、行列特有の非可換性に起因する注意点もあります。
+            <ContentBox type="example" title="Example 2.1-1 (対角行列とべき零行列)">
+                <p>対角行列 <InlineMath math="D = \mathrm{diag}(\lambda_1, \ldots, \lambda_n)" /> では <InlineMath math="D^k = \mathrm{diag}(\lambda_1^k, \ldots, \lambda_n^k)" /> なので</p>
+                <BlockMath math="e^{Dt} = \mathrm{diag}(e^{\lambda_1t}, \ldots, e^{\lambda_nt})" />
+                <p>である。<InlineMath math="N = \begin{pmatrix}0&1\\0&0\end{pmatrix}" /> では <InlineMath math="N^2 = O" /> なので、級数は 2 項で終わり</p>
+                <BlockMath math="e^{Nt} = I + Nt = \begin{pmatrix}1&t\\0&1\end{pmatrix}" />
+                <p>である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                スカラーの指数法則 <InlineMath math="e^{a+b} = e^ae^b" /> は、行列では可換性の仮定のもとでだけ成り立ちます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.1-1 (基本性質)">
-                <p>
-                    正方行列 <InlineMath math="A, B" /> に対して、次の性質が成り立つ。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-4">
-                    <li>(i) <InlineMath math="e^0 = I" />（<InlineMath math="0" /> は零行列）</li>
-                    <li>(ii) <InlineMath math="e^A" /> は常に正則であり、<InlineMath math="(e^A)^{-1} = e^{-A}" /></li>
-                    <li>(iii) <InlineMath math="AB = BA" />（可換）ならば、<InlineMath math="e^{A+B} = e^A e^B" /></li>
-                    <li>(iv) <InlineMath math="(e^A)^T = e^{A^T}" /> および <InlineMath math="(e^A)^* = e^{A^*}" /></li>
-                </ul>
+            <ContentBox type="proposition" title="Proposition 2.1-1 (行列指数関数の基本性質)">
+                <p><InlineMath math="A, B" /> を <InlineMath math="n" /> 次正方行列、<InlineMath math="P" /> を正則行列とする。</p>
+                <p>(1) <InlineMath math="e^O = I" /></p>
+                <p>(2) <InlineMath math="AB = BA" /> ならば <InlineMath math="e^{A+B} = e^Ae^B" /></p>
+                <p>(3) <InlineMath math="e^A" /> は正則で <InlineMath math="(e^A)^{-1} = e^{-A}" /></p>
+                <p>(4) <InlineMath math="(e^A)^T = e^{A^T}" /></p>
+                <p>(5) <InlineMath math="Pe^AP^{-1} = e^{PAP^{-1}}" /></p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (i) 定義式に <InlineMath math="A=0" /> を代入すると、<InlineMath math="k \geq 1" /> の項がすべて消え、第 0 項の <InlineMath math="I" /> のみが残る。
-                </p>
-                <p>
-                    (iii) 指数関数の積を計算し、コーシー積（二項定理の行列版）を用いることで証明できる。
-                    <BlockMath math="\begin{aligned} e^A e^B &= \left( \sum_{i=0}^\infty \frac{A^i}{i!} \right) \left( \sum_{j=0}^\infty \frac{B^j}{j!} \right) \\ &= \sum_{k=0}^\infty \sum_{i=0}^k \frac{A^i B^{k-i}}{i! (k-i)!} = \sum_{k=0}^\infty \frac{1}{k!} \sum_{i=0}^k \binom{k}{i} A^i B^{k-i} \end{aligned}" />
-                    <InlineMath math="AB = BA" /> ならば <InlineMath math="\sum \binom{k}{i} A^i B^{k-i} = (A+B)^k" /> が成立するため、等号が得られる。
-                </p>
-                <p>
-                    (ii) (iii) において <InlineMath math="A" /> と <InlineMath math="-A" /> は常に可換（<InlineMath math="A(-A) = -A^2 = (-A)A" />）であるため、
-                    <BlockMath math="e^A e^{-A} = e^{A-A} = e^0 = I" />
-                    となり、逆行列の存在が示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) <InlineMath math="O^k = O" />（<InlineMath math="k \ge 1" />）による。</p>
+                <p>(2) 2 つの級数は絶対収束するので、積はコーシー積として項を並べ替えて計算できる。<InlineMath math="AB = BA" /> なので二項定理 <InlineMath math="(A + B)^m = \sum_{k}\binom{m}{k}A^kB^{m-k}" /> が成り立ち</p>
+                <BlockMath math="\begin{aligned} e^Ae^B &= \sum_{m=0}^{\infty}\sum_{k=0}^{m}\frac{A^k}{k!}\frac{B^{m-k}}{(m-k)!} \\ &= \sum_{m=0}^{\infty}\frac{(A + B)^m}{m!} = e^{A+B} \end{aligned}" />
+                <p>である。</p>
+                <p>(3) <InlineMath math="A" /> と <InlineMath math="-A" /> は可換なので、(1)(2) から <InlineMath math="e^Ae^{-A} = e^{-A}e^A = e^O = I" /> である。</p>
+                <p>(4) <InlineMath math="(A^k)^T = (A^T)^k" /> を項ごとに使い、転置が収束級数と交換することによる。</p>
+                <p>(5) <InlineMath math="(PAP^{-1})^k = PA^kP^{-1}" /> を項ごとに使う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="remark" title="非可換な場合の注意">
-                <p>
-                    一般に <InlineMath math="AB \neq BA" /> のとき、<InlineMath math="e^{A+B} \neq e^A e^B" /> です。反例として、
-                    <BlockMath math="A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}" />
-                    を考えると、<InlineMath math="e^A = I+A, e^B = I+B" /> となり、<InlineMath math="e^A e^B \neq e^{A+B}" /> であることを直接計算で確認できます。
-                </p>
-            </ContentBox>
-
-            <p>
-                最も単純な計算例として、対角行列の場合を見ます。
+            <p className="leading-relaxed">
+                可換性の仮定を外すと、(2) は実際に成り立たなくなります。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-1 (対角行列の指数関数)">
-                <p>
-                    <InlineMath math="A = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_n)" /> のとき、<InlineMath math="A^k = \mathrm{diag}(\lambda_1^k, \lambda_2^k, \dots, \lambda_n^k)" /> となるため、定義より
-                    <BlockMath math="e^A = \mathrm{diag}(e^{\lambda_1}, e^{\lambda_2}, \dots, e^{\lambda_n})" />
-                    となる。これにパラメータ <InlineMath math="t" /> を導入すると、<InlineMath math="e^{tA} = \mathrm{diag}(e^{\lambda_1 t}, \dots, e^{\lambda_n t})" /> となる。
-                </p>
+            <ContentBox type="example" title="Example 2.1-2 (可換でない場合)">
+                <p><InlineMath math="A = \begin{pmatrix}0&1\\0&0\end{pmatrix}" />、<InlineMath math="B = \begin{pmatrix}0&0\\1&0\end{pmatrix}" /> とする。<InlineMath math="AB = \mathrm{diag}(1, 0) \neq BA = \mathrm{diag}(0, 1)" /> である。<InlineMath math="A^2 = B^2 = O" /> なので</p>
+                <BlockMath math="e^Ae^B = \begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix} = \begin{pmatrix}2&1\\1&1\end{pmatrix}" />
+                <p>である。一方 <InlineMath math="C = A + B" /> は <InlineMath math="C^2 = I" /> を満たすので、偶数次と奇数次の項に分けて</p>
+                <BlockMath math="e^{A+B} = (\cosh 1)I + (\sinh 1)C = \begin{pmatrix}\cosh 1&\sinh 1\\\sinh 1&\cosh 1\end{pmatrix}" />
+                <p>である。<InlineMath math="\cosh 1 \approx 1.543" /> なので、<InlineMath math="e^{A+B} \neq e^Ae^B" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分公式と初期値問題との接続</h2>
 
-            <p>
-                行列指数関数を時間 <InlineMath math="t" /> の関数 <InlineMath math={'e^{tA}'} /> として見ることが、微分方程式の解法において核心となります。
+            <p className="leading-relaxed">
+                <InlineMath math="At" /> と <InlineMath math="As" /> は可換なので、Proposition 2.1-1 から <InlineMath math="e^{A(t+s)} = e^{At}e^{As}" /> です。これを使うと、<InlineMath math="t" /> についての微分がスカラーの場合と同じ形になります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.1-2 (行列指数関数の微分)">
-                <p>
-                    定数行列 <InlineMath math="A" /> に対して、次の微分公式が成り立つ。
-                    <BlockMath math="\frac{d}{dt} e^{tA} = A e^{tA} = e^{tA} A" />
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.1-1 (行列指数関数の微分)">
+                <p>任意の正方行列 <InlineMath math="A" /> に対して</p>
+                <BlockMath math="\frac{d}{dt}e^{At} = Ae^{At} = e^{At}A" />
+                <p>が成り立つ。したがって、初期値問題 <InlineMath math="x' = Ax" />、<InlineMath math="x(0) = x_0" /> の解は <InlineMath math="x(t) = e^{At}x_0" /> であり、解はこれに限る。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定義のべき級数を <InlineMath math="t" /> で項別微分する（収束が一様であるため可能である）。
-                    <BlockMath math="\begin{aligned} \frac{d}{dt} \sum_{k=0}^\infty \frac{t^k A^k}{k!} &= \sum_{k=1}^\infty \frac{k t^{k-1} A^k}{k!} \\ &= A \sum_{k=1}^\infty \frac{t^{k-1} A^{k-1}}{(k-1)!} = A \sum_{m=0}^\infty \frac{t^m A^m}{m!} = A e^{tA} \end{aligned}" />
-                    同様に、<InlineMath math="A^k = A^k A" /> を利用すれば <InlineMath math="e^{tA} A" /> も導ける。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="e^{A(t+h)} = e^{At}e^{Ah}" /> なので</p>
+                <BlockMath math="\frac{e^{A(t+h)} - e^{At}}{h} - e^{At}A = e^{At}\Big(\frac{e^{Ah} - I}{h} - A\Big)" />
+                <p>である。括弧内は <InlineMath math="\sum_{k\ge 2}A^kh^{k-1}/k!" /> なので</p>
+                <BlockMath math="\Big\|\frac{e^{Ah} - I}{h} - A\Big\| \le \frac{e^{\|A\||h|} - 1 - \|A\||h|}{|h|}" />
+                <p>であり、右辺は <InlineMath math="h \to 0" /> で 0 に近づく。よって <InlineMath math="\frac{d}{dt}e^{At} = e^{At}A" /> であり、<InlineMath math="A" /> と <InlineMath math="e^{At}" /> は可換（級数の各項が可換）なので <InlineMath math="Ae^{At}" /> とも等しい。</p>
+                <p>これより <InlineMath math="x = e^{At}x_0" /> は <InlineMath math="x' = Ax" />、<InlineMath math="x(0) = x_0" /> を満たす。逆に <InlineMath math="x" /> を任意の解とすると</p>
+                <BlockMath math="\frac{d}{dt}\big(e^{-At}x(t)\big) = -Ae^{-At}x + e^{-At}Ax = 0" />
+                <p>なので <InlineMath math="e^{-At}x(t) = x(0) = x_0" />、すなわち <InlineMath math="x(t) = e^{At}x_0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                この微分公式を用いると、連立 1 階常微分方程式の初期値問題が「一瞬で」解けます。
+            <p className="leading-relaxed">
+                べき零行列の例で、解の意味を確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-2 (初期値問題の解)">
-                <p>
-                    次の連立 1 階常微分方程式（初期値問題）を考える。
-                    <BlockMath math="\dot{\mathbf{x}}(t) = A \mathbf{x}(t), \quad \mathbf{x}(0) = \mathbf{x}_0" />
-                    スカラーの場合の解が <InlineMath math="x(t) = e^{at}x_0" /> であることを類推すると、この行列方程式の解は
-                    <BlockMath math="\mathbf{x}(t) = e^{tA} \mathbf{x}_0" />
-                    となる。実際に微分すると、
-                    <BlockMath math="\dot{\mathbf{x}}(t) = \frac{d}{dt}(e^{tA} \mathbf{x}_0) = (A e^{tA}) \mathbf{x}_0 = A (e^{tA} \mathbf{x}_0) = A \mathbf{x}(t)" />
-                    となり、さらに <InlineMath math="t=0" /> で <InlineMath math="\mathbf{x}(0) = e^0 \mathbf{x}_0 = I \mathbf{x}_0 = \mathbf{x}_0" /> を満たすことが確認できる。
-                </p>
+            <ContentBox type="example" title="Example 2.1-3 (等速運動)">
+                <p>質点の運動 <InlineMath math="y'' = 0" /> を <InlineMath math="x = (y, y')^T" /> で書き直すと <InlineMath math="x' = Nx" />、<InlineMath math="N = \begin{pmatrix}0&1\\0&0\end{pmatrix}" /> である。Example 2.1-1 から</p>
+                <BlockMath math="e^{Nt}x_0 = \begin{pmatrix}1&t\\0&1\end{pmatrix}\begin{pmatrix}y_0\\v_0\end{pmatrix} = \begin{pmatrix}y_0 + v_0t\\v_0\end{pmatrix}" />
+                <p>であり、位置が時間に比例して変わり、速度が一定の等速運動を表す。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="行列指数関数と ODE の完全な対応">
-                <p>
-                    この結果は、どんなに複雑な連立方程式であっても、行列 <InlineMath math="A" /> さえ特定できればその解は形式的に <InlineMath math={'e^{tA}'} /> という一つの「関数」で代表できることを示しています。
-                    行列のべき級数を直接計算するのは困難ですが、次節以降で学ぶ「ジョルダン標準形」などの線形代数の手法を用いることで、具体的かつ実用的な計算が可能になります。
-                </p>
+            <p className="leading-relaxed">
+                このように、連立系の解はスカラーの場合と同じ記号で書けます。
+            </p>
+
+            <ContentBox type="remark" title="スカラーとの類比">
+                <p><InlineMath math="x' = \lambda x" /> の解 <InlineMath math="e^{\lambda t}x_0" /> と <InlineMath math="x' = Ax" /> の解 <InlineMath math="e^{At}x_0" /> は同じ形をしています。違いは、行列の積が可換でないことだけです。そのため指数法則は可換な行列の組でしか使えず、<InlineMath math="A(t)" /> が時間に依存する方程式 <InlineMath math="x' = A(t)x" /> の解は、一般には <InlineMath math="\exp\int_0^tA(s)\,ds" /> になりません。<InlineMath math="e^{At}" /> を具体的に計算する方法は、§2.2 で扱います。</p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>行列指数関数の定義</b>：指数関数のマクローリン展開を行列に拡張した <InlineMath math="\sum A^n/n!" />。</li>
-                    <li><b>基本性質</b>：可換な行列間では指数公式が成立するが、一般には順序に注意が必要。</li>
-                    <li><b>微分公式</b>：<InlineMath math={'e^{tA}'} /> を微分すると行列 <InlineMath math="A" /> が「前に出る」。</li>
-                    <li><b>初期値問題の解</b>：<InlineMath math="\dot{\mathbf{x}} = A \mathbf{x}" /> の解は <InlineMath math="\mathbf{x}(t) = e^{tA} \mathbf{x}_0" /> と極めて簡潔に書ける。</li>
+                    <li>行列指数関数 <InlineMath math="e^A = \sum A^k/k!" /> はすべての正方行列で絶対収束する。</li>
+                    <li><InlineMath math="AB = BA" /> なら <InlineMath math="e^{A+B} = e^Ae^B" /> だが、可換でなければ一般に成り立たない。</li>
+                    <li><InlineMath math="e^A" /> は常に正則で、逆行列は <InlineMath math="e^{-A}" /> である。</li>
+                    <li><InlineMath math="\frac{d}{dt}e^{At} = Ae^{At}" /> であり、<InlineMath math="x' = Ax" />、<InlineMath math="x(0) = x_0" /> の唯一の解は <InlineMath math="e^{At}x_0" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

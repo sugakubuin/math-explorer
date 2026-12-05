@@ -6,66 +6,50 @@ export default function LyapunovStabilityDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                平衡点周りの挙動を分類した後は、その平衡点が「安定」であるかどうかを数学的に厳密に定義する必要があります。
-                本節では、リャプノフによる安定性の定義と、線形系における固有値を用いた具体的な判定基準を学びます。
+                平衡点から少しずれた状態から出発したとき、解が平衡点の近くに留まるかどうかが安定性の問題です。この節では、リャプノフによる安定性・漸近安定性・不安定性の定義を述べ、線形系についてそれを固有値で判定します。以下、自律系 <InlineMath math="x' = f(x)" /> の平衡点を <InlineMath math="x^*" /> とし、<InlineMath math="x(t)" /> は <InlineMath math="x(0) = x_0" /> の解を表します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフ意味での安定性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフの意味での安定性</h2>
 
             <p className="leading-relaxed">
-                平衡点が「安定」であるとは、直感的には「近くから出発した軌道が遠くへ行かない」ことを意味します。これを <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法を用いて定式化します。
+                安定性は、「初期値の小さなずれが、将来にわたって小さいままである」という要請として定式化されます。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.2-1 (安定性：リャプノフ意味)">
-                <p>
-                    平衡点 <InlineMath math="\mathbf{x}^*" /> が<b>安定</b>（stable）であるとは、任意の <InlineMath math="\varepsilon > 0" /> に対し、ある <InlineMath math="\delta > 0" /> が存在して、
-                    <BlockMath math="|\mathbf{x}(0) - \mathbf{x}^*| < \delta \implies |\mathbf{x}(t) - \mathbf{x}^*| < \varepsilon \quad (\forall t \geq 0)" />
-                    が成立することをいう。
-                </p>
+            <ContentBox type="definition" title="Definition 3.2-1 (安定)">
+                <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|x_0 - x^*| < \delta" /> ならば解がすべての <InlineMath math="t \ge 0" /> で存在して <InlineMath math="|x(t) - x^*| < \varepsilon" /> を満たすとき、<InlineMath math="x^*" /> は（リャプノフの意味で）<b>安定</b>であるという。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.2-1 (中心は安定)">
+                <p><InlineMath math="x_1' = -x_2" />、<InlineMath math="x_2' = x_1" /> の解は原点のまわりの等速回転なので <InlineMath math="|x(t)| = |x_0|" /> である。よって <InlineMath math="\delta = \varepsilon" /> とすれば定義の条件が満たされ、原点は安定である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                安定性よりも強い性質として、平衡点に収束する場合を定義します。
+                中心では解は原点に近づきません。近づくことまで要請したものが漸近安定です。
             </p>
 
-            <ContentBox type="definition" title="Definition 3.2-2 (漸近安定性)">
-                <p>
-                    平衡点 <InlineMath math="\mathbf{x}^*" /> が<b>漸近安定</b>（asymptotically stable）であるとは、安定であり、かつある <InlineMath math="\delta > 0" /> が存在して、
-                    <BlockMath math="|\mathbf{x}(0) - \mathbf{x}^*) < \delta \implies \lim_{t \to \infty} \mathbf{x}(t) = \mathbf{x}^* " />
-                    が成立することをいう。
-                </p>
+            <ContentBox type="definition" title="Definition 3.2-2 (漸近安定)">
+                <p><InlineMath math="x^*" /> が安定であり、さらにある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="|x_0 - x^*| < \delta_0" /> ならば <InlineMath math="\lim_{t\to\infty}x(t) = x^*" /> となるとき、<InlineMath math="x^*" /> は<b>漸近安定</b>であるという。</p>
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 3.2-3 (不安定性)">
-                <p>
-                    安定でない平衡点を<b>不安定</b>（unstable）であるという。
-                </p>
+            <ContentBox type="example" title="Example 3.2-2 (漸近安定な平衡点)">
+                <p><InlineMath math="x' = -x" /> の解は <InlineMath math="x_0e^{-t}" /> である。<InlineMath math="|x(t)| \le |x_0|" /> なので安定であり、さらに任意の <InlineMath math="x_0" /> で <InlineMath math="x(t) \to 0" /> なので、原点は漸近安定である。Example 3.2-1 の中心は、安定だが漸近安定ではない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                安定だが漸近安定でない例として、「中心」のケースを見てみましょう。
+                安定でない場合にも名前を付けておきます。
             </p>
 
-            <ContentBox type="example" title="Example 3.2-1 (安定だが漸近安定でない例)">
-                <p>
-                    調和振動子の系 <InlineMath math="\dot{x}_1 = -x_2, \dot{x}_2 = x_1" /> を考えます。平衡点は原点で、固有値は純虚数 <InlineMath math="\pm i" /> です。
-                    軌道は円 <InlineMath math="x_1^2 + x_2^2 = \text{const}" /> となり、原点への距離は常に一定です。
-                    したがって、初期条件を近くに取れば軌道は一定の範囲（<InlineMath math="\varepsilon" /> 内）に留まりますが、原点に収束することはありません。
-                </p>
+            <ContentBox type="definition" title="Definition 3.2-3 (不安定)">
+                <p>安定でない平衡点を<b>不安定</b>であるという。すなわち、ある <InlineMath math="\varepsilon > 0" /> について、<InlineMath math="x^*" /> にいくらでも近い初期値から出て、いつか <InlineMath math="|x(t) - x^*| \ge \varepsilon" /> となる解が存在する。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                不安定な場合の典型例も確認します。
-            </p>
-
-            <ContentBox type="example" title="Example 3.2-2 (不安定の例)">
-                <p>
-                    単一次元の系 <InlineMath math="\dot{x} = x" /> を考えます。平衡点 <InlineMath math="x^* = 0" /> において、
-                    初期値 <InlineMath math="x(0) = \delta/2" /> をいくら小さく取っても、解 <InlineMath math="x(t) = \frac{\delta}{2}e^t" /> は時間とともに指数関数的に増大し、任意の <InlineMath math="\varepsilon" /> を超えてしまいます。
-                    ゆえに原点は不安定です。
-                </p>
+            <ContentBox type="example" title="Example 3.2-3 (不安定な平衡点)">
+                <p><InlineMath math="x' = x" /> の解 <InlineMath math="x_0e^t" /> は、<InlineMath math="x_0 \neq 0" /> がどれほど小さくても限りなく大きくなるので、原点は不安定である。</p>
+                <p><InlineMath math="x' = x^2" /> の解は</p>
+                <BlockMath math="x(t) = \frac{x_0}{1 - x_0t}" />
+                <p>である。<InlineMath math="x_0 < 0" /> では <InlineMath math="x(t) \to 0" /> だが、<InlineMath math="x_0 > 0" /> では <InlineMath math="t \to 1/x_0" /> で発散する。<InlineMath math="x_0 > 0" /> はいくらでも小さくとれるので、原点は不安定である。片側から近づく解があっても、安定とはいえない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -73,66 +57,46 @@ export default function LyapunovStabilityDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">線形系の安定性判定</h2>
 
             <p className="leading-relaxed">
-                線形系 <InlineMath math="\dot{\mathbf{x}} = A \mathbf{x}" /> において、平衡点（原点）の安定性は行列 <InlineMath math="A" /> の固有値の実部のみによって決定されます。
+                線形系 <InlineMath math="x' = Ax" /> の原点の安定性は、<InlineMath math="A" /> の固有値の実部と、実部 0 の固有値のジョルダン細胞の大きさで完全に決まります。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 3.2-1 (線形系の安定性判定)">
-                <p>
-                    行列 <InlineMath math="A" /> の固有値を <InlineMath math="\lambda_j" /> としたとき、以下の判定が成り立つ：
-                </p>
-                <ul className="list-decimal list-inside mt-4 leading-relaxed space-y-2">
-                    <li><b>漸近安定</b> <InlineMath math="\iff \forall j, \mathrm{Re}\lambda_j < 0" /></li>
-                    <li><b>不安定</b> <InlineMath math="\iff \exists j, \mathrm{Re}\lambda_j > 0" /></li>
-                    <li><b>安定</b>（漸近安定とは限らない） <InlineMath math="\iff \forall j, \mathrm{Re}\lambda_j \leq 0" /> かつ、実部が 0 の固有値についてはその幾何学的重複度と代数的重複度が一致する（ジョルダン細胞が 1 次）。</li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 3.2-1 (線形系の安定性)">
+                <p><InlineMath math="x' = Ax" /> の原点について、次が成り立つ。</p>
+                <p>(1) 原点が漸近安定であるための必要十分条件は、<InlineMath math="A" /> のすべての固有値の実部が負であることである。</p>
+                <p>(2) 実部が正の固有値があれば、原点は不安定である。</p>
+                <p>(3) すべての固有値の実部が 0 以下で、実部 0 の固有値についてジョルダン細胞がすべて 1 次（代数的重複度と幾何的重複度が等しい）ならば、原点は安定である。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                この判定基準は、行列指数関数 <InlineMath math="e^{tA}" /> の各成分の振る舞いから導かれます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定数係数線形系の一般解は、ジョルダン標準形の各ブロックから得られる項 <InlineMath math="t^k e^{\lambda_j t}" /> の線形結合で表される。
-                </p>
-                <ol className="list-decimal list-inside space-y-3 mt-4">
-                    <li>
-                        <b>漸近安定性</b>：すべての固有値の実部が負（<InlineMath math="\mathrm{Re}\lambda_j < 0" />）ならば、任意の非負整数 <InlineMath math="k" /> に対して <InlineMath math="\lim_{t \to \infty} t^k e^{\mathrm{Re}\lambda_j t} = 0" /> となる。
-                        したがって、すべての初期値に対して解は指数関数的に 0 へ収束し、原点は漸近安定となる。
-                    </li>
-                    <li>
-                        <b>不安定性</b>：少なくとも一つの固有値の実部が正（<InlineMath math="\exists j, \mathrm{Re}\lambda_j > 0" />）ならば、対応する固有ベクトル方向の解成分は <InlineMath math="e^{\mathrm{Re}\lambda_j t}" /> に比例して無制限に増大する。
-                        これにより、平衡点は不安定となる。
-                    </li>
-                    <li>
-                        <b>安定性の臨界ケース</b>：実部が 0 の固有値が存在し、かつ実部が正の固有値が存在しない場合を考える。
-                        もしジョルダン細胞が 2 次以上（代数的重複度 &gt; 幾何学的重複度）であれば、<InlineMath math="t^k \ (k \geq 1)" /> の項が現れ、多項式的に増大するため不安定である。
-                        ジョルダン細胞がすべて 1 次であれば、対応する項は定数または純粋な振動となり、有界に保たれるため安定（ただし漸近安定ではない）となる。
-                    </li>
-                </ol>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>§2.2 から、<InlineMath math="e^{At}" /> の成分は <InlineMath math="t^me^{\lambda t}" /> の線形結合で、<InlineMath math="m" /> は <InlineMath math="\lambda" /> のジョルダン細胞の次数未満である。</p>
+                <p>(3) 仮定のもとでは、<InlineMath math="\mathrm{Re}\,\lambda < 0" /> の項 <InlineMath math="t^me^{\lambda t}" /> は <InlineMath math="t \ge 0" /> で有界であり、<InlineMath math="\mathrm{Re}\,\lambda = 0" /> の項は <InlineMath math="m = 0" /> なので <InlineMath math="|e^{\lambda t}| = 1" /> である。よって <InlineMath math="\|e^{At}\| \le K" />（<InlineMath math="t \ge 0" />）となる <InlineMath math="K \ge 1" /> があり、<InlineMath math="|x(t)| \le K|x_0|" /> である。<InlineMath math="\delta = \varepsilon/K" /> とすればよい。</p>
+                <p>(1) すべての実部が負なら、(3) から安定であり、Proposition 2.4-1 から <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t} \to 0" /> なので、すべての解が 0 に近づく。逆に実部が 0 以上の固有値 <InlineMath math="\lambda = a + ib" />（<InlineMath math="a \ge 0" />）と固有ベクトル <InlineMath math="v" /> があるとする。必要なら <InlineMath math="v" /> を <InlineMath math="iv" /> に取り替えて <InlineMath math="u = \mathrm{Re}\,v \neq 0" /> としてよい。<InlineMath math="c > 0" /> に対し <InlineMath math="x(t) = c\,\mathrm{Re}(e^{\lambda t}v)" /> は実数値の解で、<InlineMath math="x(0) = cu" /> である。<InlineMath math="b = 0" /> なら <InlineMath math="x(t) = ce^{at}u" />、<InlineMath math="b \neq 0" /> なら <InlineMath math="t_k = 2\pi k/|b|" /> で <InlineMath math="x(t_k) = ce^{at_k}u" /> なので、<InlineMath math="|x(t)|" /> は 0 に近づかない。<InlineMath math="c" /> はいくらでも小さくとれるので、漸近安定ではない。</p>
+                <p>(2) (1) の後半の構成で <InlineMath math="a > 0" /> とすると、<InlineMath math="|x(t_k)| = ce^{at_k}|u| \to \infty" /> である。<InlineMath math="c" /> はいくらでも小さくとれるので、原点は不安定である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                線形化と非線形系の関係について、重要な注意を付け加えます。
+                (3) の条件のうち、ジョルダン細胞についての仮定は外せません。
             </p>
 
-            <ContentBox type="remark" title="線形化による安定性判定の限界">
-                <p>
-                    非線形系において、線形化系の固有値の実部がすべて負ならば元の系も局所的に漸近安定です。
-                    しかし、線形化系の固有値の実部が最大で 0 の場合、線形化だけでは安定性を判断できません。
-                    例えば、<InlineMath math="\dot{x} = -x^3" />（安定）と <InlineMath math="\dot{x} = x^3" />（不安定）は、いずれも線形化すると <InlineMath math="\dot{y} = 0" />（安定だが漸近安定でない）となり、区別がつかなくなります。
-                </p>
+            <ContentBox type="example" title="Example 3.2-4 (固有値 0 の 2 つの行列)">
+                <p><InlineMath math="A = \begin{pmatrix}0&1\\0&0\end{pmatrix}" /> の固有値は 0（重根）だけだが、ジョルダン細胞は 2 次である。解は <InlineMath math="(x_{10} + x_{20}t, x_{20})" /> であり、<InlineMath math="x_{20} \neq 0" /> ならいくら小さくても <InlineMath math="|x(t)| \to \infty" /> なので、原点は不安定である。一方 <InlineMath math="A = O" /> も固有値は 0 だけだが、ジョルダン細胞は 1 次で、解は定数なので原点は安定である（漸近安定ではない）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                非線形系では、線形化に Theorem 3.2-1 を適用できるかどうかが問題になります。
+            </p>
+
+            <ContentBox type="remark" title="非線形系への適用">
+                <p>線形化 <InlineMath math="Df(x^*)" /> のすべての固有値の実部が負なら、非線形系でも <InlineMath math="x^*" /> は漸近安定です（Theorem 3.3-2）。実部が正の固有値があれば非線形系でも不安定であることが知られています。しかし実部 0 の固有値があると、線形化では決まりません。たとえば <InlineMath math="x' = -x^3" /> と <InlineMath math="x' = x^3" /> の線形化はどちらも <InlineMath math="y' = 0" /> ですが、前者の原点は漸近安定（<InlineMath math="x^2" /> が減少する）、後者は不安定です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>安定性</b>とは、初期値の小さなズレが時間の経過とともに有界に保たれることである。</li>
-                    <li><b>漸近安定性</b>は、安定であり、かつ平衡点に収束することを要求する。</li>
-                    <li><b>線形系</b>においては、<b>固有値の実部</b>がすべて負であれば漸近安定である。</li>
-                    <li>実部が 0 の固有値が含まれる場合、非線形項の寄与やジョルダン構造が安定性を左右する。</li>
+                    <li>安定とは、初期値が平衡点に十分近ければ、解が将来にわたって平衡点の近くに留まることである。</li>
+                    <li>漸近安定とは、安定であり、さらに近くの解が平衡点に収束することである。</li>
+                    <li>線形系の原点は、すべての固有値の実部が負のとき、かつそのときに限り漸近安定である。</li>
+                    <li>実部 0 の固有値があるときは、ジョルダン細胞の大きさや非線形項によって結論が変わる。</li>
                 </ul>
             </ContentBox>
         </section>

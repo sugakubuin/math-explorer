@@ -7,210 +7,104 @@ export default function Exercises3_5_Chapter8() {
         <div>
             <ExerciseCategory type="confirmation">
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>
-                        2 次元の関数 <InlineMath math="u(x, y) = x^2 - y^2" /> が調和関数であることを示せ。
-                    </p>
+                    <p><InlineMath math="u = x^3 + axy^2" /> が <InlineMath math="\mathbb{R}^2" /> で調和になるように定数 <InlineMath math="a" /> を定めよ。また、そのとき <InlineMath math="u" /> を実部とする正則関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            調和関数の定義 <InlineMath math="\Delta u = 0" />（Definition 8.1-1）を確認する。
-                            各変数について 2 階微分を計算すると：
-                            <BlockMath math="\begin{aligned} \frac{\partial u}{\partial x} = 2x, \quad &\frac{\partial^2 u}{\partial x^2} = 2 \\ \frac{\partial u}{\partial y} = -2y, \quad &\frac{\partial^2 u}{\partial y^2} = -2 \end{aligned}" />
-                        </p>
-                        <p>
-                            これらを足し合わせると：
-                            <BlockMath math="\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 2 + (-2) = 0" />
-                            となり、全平面で調和関数であることが示された。
-                        </p>
+                        <p><InlineMath math="u_{xx} = 6x" />、<InlineMath math="u_{yy} = 2ax" /> なので <InlineMath math="\Delta u = (6 + 2a)x = 0" /> から <InlineMath math="a = -3" /> である。このとき <InlineMath math="u = x^3 - 3xy^2 = \mathrm{Re}\,z^3" />（Example 8.1-3）なので、正則関数は <InlineMath math="z^3" />（に純虚数の定数を加えたもの）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>
-                        平均値定理（Theorem 8.2-1）によれば、3 次元の調和関数 <InlineMath math="u" /> の点 <InlineMath math="\mathbf{x}_0" /> における値は、
-                        <InlineMath math="\mathbf{x}_0" /> を中心とする半径 <InlineMath math="R" /> の球面上の平均値に等しい。
-                        このとき、球面平均の重み係数（表面積の逆数）はいくらか。
-                    </p>
+                    <p><InlineMath math="u = x^2 - y^2 + 3x + 2" /> の、中心 <InlineMath math="(1, 1)" />、半径 1 の円周上の平均を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            3 次元空間における半径 <InlineMath math="R" /> の球の表面積は <InlineMath math="4\pi R^2" /> である。
-                            よって球面平均は次のように表される：
-                            <BlockMath math="u(\mathbf{x}_0) = \frac{1}{4\pi R^2} \int_{|\mathbf{x}-\mathbf{x}_0|=R} u(\mathbf{x}) dS" />
-                            したがって、求める重み係数は <b><InlineMath math="1/(4\pi R^2)" /></b> である。
-                        </p>
+                        <p><InlineMath math="u" /> は調和なので、平均値定理（Theorem 8.2-1）から円周上の平均は中心での値</p>
+                        <BlockMath math="u(1, 1) = 1 - 1 + 3 + 2 = 5" />
+                        <p>に等しい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>
-                        有界な領域 <InlineMath math="\Omega" /> において、非定数な調和関数が境界ではなく内部の点 <InlineMath math="\mathbf{x} \in \Omega" /> で最大値を取ることはあるか。
-                        強最大値原理（Theorem 8.2-2）に基づいて答えよ。
-                    </p>
+                    <p>単位円板で <InlineMath math="\Delta u = 1" />、境界で <InlineMath math="\partial u/\partial r = c" />（定数）とする。解が存在するための <InlineMath math="c" /> の値を求め、そのときの解をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            強最大値原理によれば、連結な領域において調和関数が内部で最大値を取るならば、その関数は領域全体で定数でなければならない。
-                        </p>
-                        <p>
-                            問題文には「非定数な」調和関数とあるため、この関数が内部で最大値を取ることは<b>あり得ない</b>。
-                            非定数な調和関数の最大値（および最小値）は、必ず境界 <InlineMath math="\partial \Omega" /> 上のどこかで達成される。
-                        </p>
+                        <p>適合条件（Theorem 8.3-1）は <InlineMath math="\int_\Omega 1\,dx = \pi" /> と <InlineMath math="\int_{\partial\Omega}c\,dS = 2\pi c" /> が等しいことなので、<InlineMath math="c = 1/2" /> である。<InlineMath math="u = r^2/4" /> は <InlineMath math="\Delta u = u_{rr} + u_r/r = 1/2 + 1/2 = 1" />、<InlineMath math="u_r = r/2 = 1/2" />（<InlineMath math="r = 1" />）を満たすので、解は <InlineMath math="u = (x^2 + y^2)/4 + C" />（<InlineMath math="C" /> は任意定数）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>
-                        3 次元の基本解 <InlineMath math="\Phi(x) = -\frac{1}{4\pi |x|}" /> が、原点以外の点 <InlineMath math="x \neq 0" /> でラプラス方程式 <InlineMath math="\Delta \Phi = 0" /> を満たすことを示せ。
-                    </p>
+                    <p>平面の円環 <InlineMath math="1 < r < e" /> で、<InlineMath math="r = 1" /> で <InlineMath math="u = 0" />、<InlineMath math="r = e" /> で <InlineMath math="u = 1" /> となる調和関数を求め、<InlineMath math="r = 2" /> での値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            放射対称な関数のラプラシアンの公式 <InlineMath math="\Delta f(r) = f''(r) + \frac{2}{r}f'(r)" /> を用いる（<InlineMath math="r = |x|" />）。
-                            <InlineMath math="f(r) = -1/(4\pi r)" /> とおくと：
-                            <BlockMath math="\begin{aligned} f'(r) &= \frac{1}{4\pi r^2} \\ f''(r) &= -\frac{2}{4\pi r^3} \end{aligned}" />
-                        </p>
-                        <p>
-                            これらを代入すると：
-                            <BlockMath math="\Delta f = -\frac{2}{4\pi r^3} + \frac{2}{r} \left( \frac{1}{4\pi r^2} \right) = -\frac{2}{4\pi r^3} + \frac{2}{4\pi r^3} = 0" />
-                            となり、<InlineMath math="r > 0" /> においてラプラス方程式を満たすことが示された。
-                        </p>
+                        <p>境界値が球対称なので、解も球対称である（回転した関数も解で、解は一意なので）。Proposition 8.1-1 から <InlineMath math="u = a + b\log r" /> とおくと、<InlineMath math="a = 0" />、<InlineMath math="a + b = 1" /> で <InlineMath math="u = \log r" /> である。<InlineMath math="r = 2" /> で <InlineMath math="u = \log 2 \approx 0.693" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p>
-                        領域 <InlineMath math="\Omega" /> におけるノイマン問題
-                        <BlockMath math="\Delta u = f \ (\Omega), \quad \frac{\partial u}{\partial n} = g \ (\partial \Omega)" />
-                        において、ソース項 <InlineMath math="f \equiv 1" />、境界条件 <InlineMath math="g \equiv 0" /> の場合、解が存在するか判定せよ。
-                    </p>
+                    <p>単位円板で境界値 <InlineMath math="g = \sin^3\theta" /> のディリクレ問題 <InlineMath math="\Delta u = 0" /> の解を、<InlineMath math="x, y" /> の多項式で求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ノイマン問題の適合条件（Theorem 8.3-1）を確認する：
-                            <BlockMath math="\int_{\Omega} f dx = \int_{\partial \Omega} g dS" />
-                        </p>
-                        <p>
-                            左辺は <InlineMath math="\int_{\Omega} 1 dx = \text{Vol}(\Omega) > 0" /> である。
-                            一方、右辺は <InlineMath math="\int_{\partial \Omega} 0 dS = 0" /> である。
-                        </p>
-                        <p>
-                            両者が一致しないため、この問題設定では<b>解は存在しない</b>。
-                            物理的には、内部で熱が発生し続けている（<InlineMath math="f=1" />）のに、境界が断熱されている（<InlineMath math="g=0" />）ため、
-                            平衡状態（ラプラス方程式の状態）に達することができないことを意味している。
-                        </p>
+                        <p><InlineMath math="\sin 3\theta = 3\sin\theta - 4\sin^3\theta" /> から <InlineMath math="\sin^3\theta = \frac{3\sin\theta - \sin 3\theta}{4}" /> である。各項に <InlineMath math="r^n" /> を掛けて（Example 8.3-2）</p>
+                        <BlockMath math="u = \frac{3r\sin\theta - r^3\sin 3\theta}{4}" />
+                        <p>である。<InlineMath math="r\sin\theta = y" />、<InlineMath math="r^3\sin 3\theta = \mathrm{Im}\,z^3 = 3x^2y - y^3" /> なので</p>
+                        <BlockMath math="u = \frac{3y - 3x^2y + y^3}{4}" />
+                        <p>である。原点の値 0 は、境界値 <InlineMath math="\sin^3\theta" /> の平均 0 に等しい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>
-                        上半空間 <InlineMath math="\Omega = \{(x, y) \in \mathbb{R}^2 \mid y > 0\}" /> における（ディリクレ条件の）グリーン関数を、鏡像法を用いて構成せよ。
-                    </p>
+                    <p>3 次元の単位球で <InlineMath math="\Delta u = -1" />、境界で <InlineMath math="u = 0" /> の解を求めよ。また、<InlineMath math="\Delta u = -1" /> で境界値が 0 以上の関数 <InlineMath math="v" /> について <InlineMath math="v \ge u" /> であることを、最大値原理を使って示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            2 次元の基本解は <InlineMath math="\Phi(x, y) = \frac{1}{2\pi} \ln \sqrt{x^2+y^2}" /> である。
-                            点 <InlineMath math="P(x_0, y_0)" /> の、境界 <InlineMath math="y=0" /> に関する鏡像点は <InlineMath math="P^*(x_0, -y_0)" /> である。
-                        </p>
-                        <p>
-                            グリーン関数 <InlineMath math="G" /> は、基本解から鏡像点によるポテンシャルを引いた形で作る（Example 8.5-1）：
-                            <BlockMath math="G((x, y), (x_0, y_0)) = \frac{1}{2\pi} \ln \sqrt{(x-x_0)^2 + (y-y_0)^2} - \frac{1}{2\pi} \ln \sqrt{(x-x_0)^2 + (y+y_0)^2}" />
-                        </p>
-                        <p>
-                            境界 <InlineMath math="y=0" /> 上では、第 1 項と第 2 項が同じ値になり、<InlineMath math="G = 0" /> が満たされる。
-                        </p>
+                        <p>球対称な解 <InlineMath math="u = A - r^2/6" /> をとると、<InlineMath math="\Delta(r^2) = 6" />（Proposition 8.1-1 (1) で <InlineMath math="n = 3" />）から <InlineMath math="\Delta u = -1" /> である。<InlineMath math="r = 1" /> で 0 になるように <InlineMath math="A = 1/6" /> とすると <InlineMath math="u = (1 - r^2)/6" /> である。</p>
+                        <p><InlineMath math="w = u - v" /> は調和で、境界で <InlineMath math="-v \le 0" /> なので、最大値原理（Theorem 8.2-2 (2)）から <InlineMath math="w \le 0" />、すなわち <InlineMath math="v \ge u" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>
-                        ポアソン積分公式によれば、単位円板内の調和関数は、境界（円周）上の値 <InlineMath math="g(\theta)" /> を用いて次のように表される：
-                        <BlockMath math="u(r, \phi) = \frac{1 - r^2}{2\pi} \int_0^{2\pi} \frac{g(\theta)}{1 - 2r\cos(\theta - \phi) + r^2} d\theta" />
-                        この公式を用いて、円の中心 <InlineMath math="r=0" /> における値 <InlineMath math="u(0, \phi)" /> を計算し、平均値定理と一致することを確かめよ。
-                    </p>
+                    <p>単位円板のポアソン核 <InlineMath math="P(x, y) = \frac{1 - |x|^2}{2\pi|x - y|^2}" />（<InlineMath math="|x| < 1" />、<InlineMath math="|y| = 1" />）について、<InlineMath math="\int_{|y|=1}P(x, y)\,dS_y = 1" /> であることを、ディリクレ問題の解の一意性を使って示せ。また <InlineMath math="x = (1/2, 0)" /> のとき、<InlineMath math="y = (1, 0)" /> と <InlineMath math="y = (-1, 0)" /> での <InlineMath math="P" /> の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            公式に <InlineMath math="r = 0" /> を代入する：
-                            <BlockMath math="u(0, \phi) = \frac{1 - 0^2}{2\pi} \int_0^{2\pi} \frac{g(\theta)}{1 - 0 + 0} d\theta = \frac{1}{2\pi} \int_0^{2\pi} g(\theta) d\theta" />
-                        </p>
-                        <p>
-                            これは、境界の値の 1 周分（<InlineMath math="2\pi" />）の平均をとったものであり、
-                            2 次元の平均値定理において球面平均に対応している。よって結果は一致する。
-                        </p>
+                        <p>境界値 <InlineMath math="g = 1" /> のディリクレ問題の解は <InlineMath math="u \equiv 1" /> で、Theorem 8.5-1 と Example 8.5-4 から <InlineMath math="u(x) = \int P(x, y)\cdot 1\,dS_y" /> なので、積分は 1 である。</p>
+                        <p><InlineMath math="1 - |x|^2 = 3/4" /> で、<InlineMath math="|x - y|^2" /> は <InlineMath math="y = (1, 0)" /> で <InlineMath math="1/4" />、<InlineMath math="y = (-1, 0)" /> で <InlineMath math="9/4" /> なので</p>
+                        <BlockMath math="\begin{aligned} y = (1, 0) &: \ P = \frac{3/4}{2\pi\cdot 1/4} = \frac{3}{2\pi} \approx 0.477, \\ y = (-1, 0) &: \ P = \frac{3/4}{2\pi\cdot 9/4} = \frac{1}{6\pi} \approx 0.053 \end{aligned}" />
+                        <p>である。近い境界点の値ほど大きな重みで寄与する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>
-                        全空間 <InlineMath math="\mathbb{R}^n" /> で定義された有界な調和関数は定数に限られること（調和関数に対するリウヴィルの定理）を、平均値定理を用いて証明の概略を述べよ。
-                    </p>
+                    <p><InlineMath math="u" /> が <InlineMath math="\mathbb{R}^n" /> 全体で調和かつ有界ならば、<InlineMath math="u" /> は定数であることを証明せよ（リウヴィルの定理）。調和関数の値は、閉包が定義域に含まれる任意の球での球体平均に等しいことを用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 任意の 2 点 <InlineMath math="x, y" /> をとる。平均値定理（球体平均）より：
-                            <BlockMath math="u(x) = \frac{1}{|B_R(x)|} \int_{B_R(x)} u(z) dz, \quad u(y) = \frac{1}{|B_R(y)|} \int_{B_R(y)} u(z) dz" />
-                        </p>
-                        <p>
-                            2. 差の絶対値を評価する：
-                            <BlockMath math="|u(x) - u(y)| = \frac{1}{|B_R|} \left| \int_{B_R(x)} u dz - \int_{B_R(y)} u dz \right|" />
-                            共通部分以外の領域を <InlineMath math="\Delta B" /> とすると：
-                            <BlockMath math="|u(x) - u(y)| \le \frac{1}{|B_R|} \int_{\Delta B} |u(z)| dz" />
-                        </p>
-                        <p>
-                            3. <InlineMath math="u" /> が有界（<InlineMath math="|u| \le M" />）であるとすると、
-                            <BlockMath math="|u(x) - u(y)| \le \frac{M \cdot \text{Vol}(\Delta B)}{\text{Vol}(B_R)}" />
-                        </p>
-                        <p>
-                            4. 半径 <InlineMath math="R" /> を大きくすると、体積の比 <InlineMath math="\text{Vol}(\Delta B) / \text{Vol}(B_R)" /> は 0 に収束する。
-                            したがって <InlineMath math="u(x) = u(y)" /> となり、関数は定数である。
-                        </p>
+                        <p><b>Step 1（平均の差）</b> <InlineMath math="|u| \le M" /> とし、点 <InlineMath math="x" /> を固定する。<InlineMath math="R > |x|" /> とし、<InlineMath math="V_R = \omega_nR^n/n" /> を半径 <InlineMath math="R" /> の球の体積とする。球体平均の性質（Theorem 8.2-1）から</p>
+                        <BlockMath math="u(x) - u(0) = \frac{1}{V_R}\Big(\int_{B_R(x)}u\,dy - \int_{B_R(0)}u\,dy\Big)" />
+                        <p>である。共通部分の積分は打ち消し合うので、右辺の絶対値は <InlineMath math="M|B_R(x) \triangle B_R(0)|/V_R" /> 以下である（<InlineMath math="\triangle" /> は対称差、<InlineMath math="|\cdot|" /> は体積）。</p>
+                        <p><b>Step 2（対称差の評価）</b> 三角不等式から <InlineMath math="B_{R-|x|}(0) \subset B_R(x) \cap B_R(0)" />、<InlineMath math="B_R(x) \cup B_R(0) \subset B_{R+|x|}(0)" /> なので、対称差は円環 <InlineMath math="R - |x| \le |y| \le R + |x|" /> に含まれる。よって</p>
+                        <BlockMath math="|u(x) - u(0)| \le M\frac{(R + |x|)^n - (R - |x|)^n}{R^n}" />
+                        <p>である。</p>
+                        <p><b>Step 3（極限）</b> 右辺は <InlineMath math="M\big((1 + |x|/R)^n - (1 - |x|/R)^n\big)" /> で、<InlineMath math="R \to \infty" /> のとき 0 に収束する。よって <InlineMath math="u(x) = u(0)" /> であり、<InlineMath math="x" /> は任意なので <InlineMath math="u" /> は定数である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>
-                        グリーンの第一恒等式 <InlineMath math="\int_{\Omega} (u \Delta u + |\nabla u|^2) dx = \int_{\partial \Omega} u \frac{\partial u}{\partial n} dS" /> 
-                        を用いて、ディリクレ境界条件の下でラプラス方程式の解が一意であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="\Omega" /> を滑らかな境界を持つ有界な開集合とし、<InlineMath math="u_1, u_2 \in C^2(\bar{\Omega})" /> がどちらも <InlineMath math="\Delta u = f" />（<InlineMath math="\Omega" />）、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" />）を満たすとする。最大値原理を使わずに、発散定理を用いて <InlineMath math="u_1 = u_2" /> を証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 2つの解 <InlineMath math="u_1, u_2" /> の差 <InlineMath math="w = u_1 - u_2" /> を考える。
-                            <InlineMath math="w" /> は調和（<InlineMath math="\Delta w = 0" />）であり、境界上で <InlineMath math="w = 0" /> である。
-                        </p>
-                        <p>
-                            2. 恒等式において <InlineMath math="u = w" /> とおくと：
-                            <BlockMath math="\int_{\Omega} (w \Delta w + |\nabla w|^2) dx = \int_{\partial \Omega} w \frac{\partial w}{\partial n} dS" />
-                        </p>
-                        <p>
-                            3. <InlineMath math="\Delta w = 0" /> および境界上での <InlineMath math="w = 0" /> を代入すると：
-                            <BlockMath math="\int_{\Omega} |\nabla w|^2 dx = 0" />
-                        </p>
-                        <p>
-                            4. 被積分関数が常に非負であるため、積分値が 0 ならば領域全体で <InlineMath math="\nabla w = 0" /> でなければならない。
-                            よって <InlineMath math="w" /> は定数であり、境界で 0 であることから <InlineMath math="w \equiv 0" /> を得る。
-                        </p>
+                        <p><b>Step 1（差の問題）</b> <InlineMath math="w = u_1 - u_2" /> は <InlineMath math="\Omega" /> で <InlineMath math="\Delta w = 0" />、<InlineMath math="\partial\Omega" /> で <InlineMath math="w = 0" /> を満たす。</p>
+                        <p><b>Step 2（エネルギー）</b> <InlineMath math="\mathrm{div}(w\nabla w) = |\nabla w|^2 + w\Delta w" /> に発散定理を使うと</p>
+                        <BlockMath math="\int_\Omega|\nabla w|^2\,dx = \int_{\partial\Omega}w\frac{\partial w}{\partial\nu}\,dS - \int_\Omega w\Delta w\,dx = 0" />
+                        <p>である（境界で <InlineMath math="w = 0" />、内部で <InlineMath math="\Delta w = 0" />）。</p>
+                        <p><b>Step 3（結論）</b> <InlineMath math="|\nabla w|^2" /> は連続で 0 以上なので <InlineMath math="\nabla w = 0" /> であり、<InlineMath math="w" /> は <InlineMath math="\Omega" /> の各連結成分で定数である。各連結成分の境界は <InlineMath math="\partial\Omega" /> に含まれ、<InlineMath math="w" /> は <InlineMath math="\bar{\Omega}" /> で連続なので、その定数は 0 である。よって <InlineMath math="u_1 = u_2" /> である（ノイマン問題では境界で <InlineMath math="w = 0" /> が使えず、定数の不定性が残る（Theorem 8.3-1））。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>
-                        球のグリーン関数（Example 8.5-2）の構成手法である「反転法」において、
-                        単位球内の点 <InlineMath math="x" /> と境界上の点 <InlineMath math="y \in \partial B_1" />、および反転点 <InlineMath math="x^* = x / |x|^2" /> の間に成立する幾何学的関係
-                        <InlineMath math="|y - x| = |x| |y - x^*|" />
-                        を証明せよ。
-                    </p>
+                    <p><InlineMath math="\Omega" /> を滑らかな境界を持つ有界な開集合、<InlineMath math="g" /> を <InlineMath math="\partial\Omega" /> 上の関数とし、<InlineMath math="u \in C^2(\bar{\Omega})" /> を <InlineMath math="\Delta u = 0" />、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" />）の解とする。<InlineMath math="E[w] = \int_\Omega|\nabla w|^2\,dx" /> とおくとき、<InlineMath math="w = g" />（<InlineMath math="\partial\Omega" />）を満たす任意の <InlineMath math="w \in C^2(\bar{\Omega})" /> について <InlineMath math="E[w] \ge E[u]" /> であり、等号は <InlineMath math="w = u" /> のときに限ることを証明せよ（ディリクレの原理）。</p>
                     <ExerciseSolution>
-                        <p>
-                            両辺を 2 乗して、<InlineMath math="|y|=1" /> を用いて展開する。
-                            <BlockMath math="\text{LHS}^2 = |y-x|^2 = |y|^2 - 2x\cdot y + |x|^2 = 1 - 2x\cdot y + |x|^2" />
-                        </p>
-                        <p>
-                            右辺については：
-                            <BlockMath math="\begin{aligned} \text{RHS}^2 = |x|^2 |y - x/|x|^2|^2 &= |x|^2 ( |y|^2 - 2y\cdot \frac{x}{|x|^2} + \frac{|x|^2}{|x|^4} ) \\ &= |x|^2 ( 1 - \frac{2x\cdot y}{|x|^2} + \frac{1}{|x|^2} ) \\ &= |x|^2 - 2x\cdot y + 1 \end{aligned}" />
-                        </p>
-                        <p>
-                            展開結果が一致するため、等号が成立する。
-                            この性質により、グリーン関数の定義式 <InlineMath math="G = \Phi(y-x) - \Phi(|x|(y-x^*))" /> の 2 つの成分が球面上（<InlineMath math="|y|=1" />）で相殺され、<InlineMath math="G=0" /> を満たすことが保証される。
-                        </p>
+                        <p><b>Step 1（分解）</b> <InlineMath math="v = w - u" /> とおくと <InlineMath math="v \in C^2(\bar{\Omega})" /> で、境界で <InlineMath math="v = 0" /> である。<InlineMath math="|\nabla w|^2 = |\nabla u|^2 + 2\nabla u\cdot\nabla v + |\nabla v|^2" /> から</p>
+                        <BlockMath math="E[w] = E[u] + 2\int_\Omega\nabla u\cdot\nabla v\,dx + E[v]" />
+                        <p>である。</p>
+                        <p><b>Step 2（交差項）</b> <InlineMath math="\mathrm{div}(v\nabla u) = \nabla v\cdot\nabla u + v\Delta u" /> に発散定理を使うと</p>
+                        <BlockMath math="\int_\Omega\nabla u\cdot\nabla v\,dx = \int_{\partial\Omega}v\frac{\partial u}{\partial\nu}\,dS - \int_\Omega v\Delta u\,dx = 0" />
+                        <p>である（境界で <InlineMath math="v = 0" />、内部で <InlineMath math="\Delta u = 0" />）。</p>
+                        <p><b>Step 3（結論）</b> よって <InlineMath math="E[w] = E[u] + E[v] \ge E[u]" /> である。等号が成り立てば <InlineMath math="E[v] = 0" /> で、問題 8.9 の Step 3 と同様に <InlineMath math="v = 0" />、すなわち <InlineMath math="w = u" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

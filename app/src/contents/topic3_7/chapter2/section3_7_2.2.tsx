@@ -6,135 +6,183 @@ export default function DistributionFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                確率変数が定義されたら、次に必要になるのは「その変数がどのような値をどのような確率で取るか」を記述する方法です。
-                これを最も一般的に、かつ簡潔に表現するのが<b>分布関数</b>です。
-                分布関数は、確率変数のあらゆる統計的性質を保持しており、確率論における中心的な役割を果たします。
+                §2.1 で確率変数の分布 <InlineMath math="P_X" /> を <InlineMath math="\mathbb{R}" /> 上の確率測度として定めました。しかし、すべてのボレル集合での値を扱うのは大変です。この節では、半直線 <InlineMath math="(-\infty, x]" /> での値だけを並べた関数、すなわち分布関数を導入し、それが分布を完全に決めることを示します。さらに、分布関数であるための条件を特徴づけ、その証明に使う分位点関数が乱数生成や §6.4 の収束理論にも役立つことを見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">分布関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">分布関数の定義と性質</h2>
 
             <p className="leading-relaxed">
-                分布関数は、確率変数が「ある値以下」になる確率を、その値を引数とする関数として定義したものです。
+                Theorem 1.2-1 によれば、半直線全体が <InlineMath math="\mathcal{B}(\mathbb{R})" /> を生成します。そこで、半直線の確率だけを記録した 1 変数関数を考えます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-1 (分布関数)">
-                <p>
-                    確率変数 <InlineMath math="X" /> に対して、次のように定義される関数 <InlineMath math="F_X : \mathbb{R} \to [0, 1]" /> を、
-                    <InlineMath math="X" /> の<b>累積分布関数</b>（cumulative distribution function, CDF）または単に<b>分布関数</b>と呼ぶ。
-                    <BlockMath math="F_X(x) = P(X \leq x) = P(\{\omega \in \Omega \mid X(\omega) \leq x \})" />
-                </p>
+                <p>確率変数 <InlineMath math="X" /> に対して</p>
+                <BlockMath math="F_X(x) = P(X \le x) \qquad (x \in \mathbb{R})" />
+                <p>で定まる関数 <InlineMath math="F_X : \mathbb{R} \to [0,1]" /> を <InlineMath math="X" /> の<b>分布関数（累積分布関数、cumulative distribution function、CDF）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-1 (2 値の確率変数と一様な確率変数)">
+                <p>(1) <InlineMath math="P(X = 1) = p" />、<InlineMath math="P(X = 0) = 1 - p" /> とすると</p>
+                <BlockMath math="F_X(x) = \begin{cases} 0 & (x < 0) \\ 1 - p & (0 \le x < 1) \\ 1 & (x \ge 1) \end{cases}" />
+                <p>であり、0 と 1 で跳ぶ階段関数である。<InlineMath math="x = 0" /> では値 <InlineMath math="1 - p" /> をとり、右から近づいた値と一致する。</p>
+                <p>(2) <InlineMath math="X" /> を Example 1.3-3 の <InlineMath math="[0,1]" /> 上の一様な点 <InlineMath math="X(\omega) = \omega" /> とすると、<InlineMath math="0 \le x \le 1" /> で <InlineMath math="F_X(x) = P([0, x]) = x" /> であり、<InlineMath math="x < 0" /> で 0、<InlineMath math="x > 1" /> で 1 である。これは連続関数である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この関数を用いることで、任意の半開区間の確率を <InlineMath math="P(a < X \leq b) = F_X(b) - F_X(a)" /> と計算できるようになります。
-                分布関数は、常に次のような数学的性質を備えています。
+                どちらの例でも、分布関数は単調に増加して 0 から 1 まで動き、跳びの点では右側の値をとっています。これは一般に成り立つ性質です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (分布関数の性質)">
-                <p>
-                    任意の分布関数 <InlineMath math="F(x)" /> は、次の 3 つの性質を満たす。
-                </p>
-                <ol className="list-decimal list-inside space-y-2">
-                    <li><b>単調非減少性</b>：<InlineMath math="x < y \Longrightarrow F(x) \leq F(y)" /></li>
-                    <li>
-                        <b>右連続性</b>：任意の <InlineMath math="x \in \mathbb{R}" /> に対して、
-                        <InlineMath math="\lim_{y \searrow x} F(y) = F(x)" />
-                    </li>
-                    <li>
-                        <b>漸近的な値</b>：
-                        <InlineMath math="\lim_{x \to -\infty} F(x) = 0" /> かつ <InlineMath math="\lim_{x \to +\infty} F(x) = 1" />
-                    </li>
-                </ol>
-                <p>
-                    逆に、これら 3 条件を満たす関数は、ある確率変数の分布関数として実現できることが知られている。
-                </p>
+                <p><InlineMath math="F = F_X" /> を確率変数 <InlineMath math="X" /> の分布関数とする。</p>
+                <p>(1) 単調非減少：<InlineMath math="x \le y" /> なら <InlineMath math="F(x) \le F(y)" />。</p>
+                <p>(2) 右連続：各 <InlineMath math="x" /> で <InlineMath math="\lim_{y \downarrow x} F(y) = F(x)" />。</p>
+                <p>(3) <InlineMath math="\lim_{x \to -\infty} F(x) = 0" />、<InlineMath math="\lim_{x \to \infty} F(x) = 1" />。</p>
+                <p>(4) 左極限 <InlineMath math="F(x-) = \lim_{y \uparrow x} F(y)" /> が存在して <InlineMath math="F(x-) = P(X < x)" /> であり、<InlineMath math="P(X = x) = F(x) - F(x-)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. 集合の包含関係 <InlineMath math="\{X \leq x\} \subset \{X \leq y\}" /> と確率の単調性から直ちに従う。
-                </p>
-                <p>
-                    2. <InlineMath math="y_n \searrow x" /> となる減少列 <InlineMath math="\{y_n\}" /> をとる。
-                    事象の列 <InlineMath math="A_n = \{X \leq y_n\}" /> は減少列であり、その共通部分は <InlineMath math="\bigcap A_n = \{X \leq x\}" /> となる。
-                    確率測度の連続性（Theorem 1.3-1）より、
-                    <BlockMath math="\begin{aligned} \lim_{n \to \infty} F(y_n) &= \lim_{n \to \infty} P(A_n) = P(\bigcap A_n) \\ &= P(X \leq x) = F(x) \end{aligned}" />
-                    となり、右連続性が示される。
-                </p>
-                <p>
-                    3. 同様に、<InlineMath math="x_n \to \infty" /> に対して <InlineMath math="A_n = \{X \leq x_n\}" /> の和事象が標本空間 <InlineMath math="\Omega" /> に、
-                    <InlineMath math="-x_n \to -\infty" /> に対して <InlineMath math="B_n = \{X \leq -x_n\}" /> の積事象が空集合 <InlineMath math="\emptyset" /> になることを利用する。
-                    <InlineMath math="P(\Omega) = 1" /> および <InlineMath math="P(\emptyset) = 0" /> より、題意が示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) <InlineMath math="x \le y" /> なら <InlineMath math="\{X \le x\} \subset \{X \le y\}" /> なので、単調性（Proposition 1.3-1 (4)）から従う。</p>
+                <p>(2) <InlineMath math="F" /> は単調なので、<InlineMath math="y_n \downarrow x" /> となる列で極限を調べれば十分である。<InlineMath math="\{X \le y_n\}" /> は減少列で、その共通部分は <InlineMath math="\{X \le x\}" /> である（<InlineMath math="X(\omega) \le y_n" /> がすべての <InlineMath math="n" /> で成り立つことと <InlineMath math="X(\omega) \le x" /> は同値）。確率測度の連続性（Theorem 1.3-1 (2)）より <InlineMath math="F(y_n) \to F(x)" /> である。</p>
+                <p>(3) <InlineMath math="x_n \downarrow -\infty" /> なら <InlineMath math="\{X \le x_n\}" /> は減少列で共通部分は <InlineMath math="\emptyset" /> なので <InlineMath math="F(x_n) \to 0" /> である。<InlineMath math="x_n \uparrow \infty" /> なら <InlineMath math="\{X \le x_n\}" /> は増加列で和は <InlineMath math="\Omega" /> なので <InlineMath math="F(x_n) \to 1" /> である。単調性から、列のとり方によらず極限が定まる。</p>
+                <p>(4) <InlineMath math="y_n \uparrow x" />、<InlineMath math="y_n < x" /> とすると、<InlineMath math="\{X \le y_n\}" /> は増加列で和は <InlineMath math="\{X < x\}" /> なので、Theorem 1.3-1 (1) より <InlineMath math="F(y_n) \to P(X < x)" /> である。単調性から左極限が存在して <InlineMath math="P(X < x)" /> に等しい。<InlineMath math="\{X = x\} = \{X \le x\} \setminus \{X < x\}" /> から後半が従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                離散的な値を取る確率変数の場合、分布関数は「階段上」の形になります。
+                (4) により、分布関数の跳びの大きさはその点の確率に等しくなります。無限個の跳びをもつ例で確かめます。
             </p>
 
-            <ContentBox type="example" title="Example 2.2-1 (離散分布の分布関数)">
-                <p>
-                    確率 <InlineMath math="P(X=k) = (1/2)^k" /> （<InlineMath math="k=1, 2, \ldots" />）を取る幾何分布の一種を考える。
-                    このとき分布関数は、各整数点でジャンプする関数となる：
-                    <BlockMath math="F(x) = \sum_{k=1}^{\lfloor x \rfloor} \left(\frac{1}{2}\right)^k = 1 - \left(\frac{1}{2}\right)^{\lfloor x \rfloor} \quad (x \geq 1)" />
-                    ここで <InlineMath math="\lfloor x \rfloor" /> は最大整数関数である。
-                    不連続点において、関数が「左側」ではなく「右側」とつながっている（右連続性）ことを確認できる。
-                </p>
+            <ContentBox type="example" title="Example 2.2-2 (無限個の跳びをもつ分布関数)">
+                <p><InlineMath math="P(X = k) = 2^{-k}" />（<InlineMath math="k = 1, 2, \ldots" />）とする（Example 1.3-2）。<InlineMath math="x < 1" /> なら <InlineMath math="F(x) = 0" /> であり、<InlineMath math="x \ge 1" /> なら、<InlineMath math="\lfloor x \rfloor" /> を <InlineMath math="x" /> 以下の最大の整数として</p>
+                <BlockMath math="F(x) = \sum_{k=1}^{\lfloor x \rfloor} 2^{-k} = 1 - 2^{-\lfloor x \rfloor}" />
+                <p>である。整数 <InlineMath math="k \ge 1" /> での跳びは <InlineMath math="F(k) - F(k-) = (1 - 2^{-k}) - (1 - 2^{-(k-1)}) = 2^{-k}" /> で、<InlineMath math="P(X = k)" /> に一致する。<InlineMath math="F(k)" /> は右側の区間 <InlineMath math="[k, k+1)" /> での値に等しく、右連続になっている。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                跳びは無限個ありえますが、可算個を超えることはありません。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-1 (不連続点の個数)">
+                <p>分布関数 <InlineMath math="F" /> の不連続点の集合は高々可算である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="F" /> は右連続なので、<InlineMath math="x" /> が不連続点であることは跳び <InlineMath math="F(x) - F(x-)" /> が正であることと同値である。<InlineMath math="m \ge 1" /> に対し、跳びが <InlineMath math="1/m" /> より大きい点の集合を <InlineMath math="D_m" /> とする。<InlineMath math="D_m" /> から相異なる点 <InlineMath math="x_1 < \cdots < x_r" /> をとると、Theorem 2.2-1 (4) より跳びの和は互いに素な事象 <InlineMath math="\{X = x_i\}" /> の確率の和なので</p>
+                <BlockMath math="\frac{r}{m} < \sum_{i=1}^r P(X = x_i) \le 1" />
+                <p>となる。よって <InlineMath math="D_m" /> は <InlineMath math="m" /> 個未満の点からなる有限集合である。不連続点の集合は <InlineMath math="\bigcup_m D_m" /> なので、高々可算である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">分布の一意性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">分布関数による分布の決定</h2>
 
             <p className="leading-relaxed">
-                分布関数が重要視される最大の理由は、それが「確率分布のすべて」を決定するからです。
+                分布関数は半直線の確率しか記録していませんが、それだけで分布全体が決まります。証明には 3-3 測度論の測度の一意性定理を使います。これは「共通部分で閉じた生成系の上で一致する 2 つの確率測度は、生成された <InlineMath math="\sigma" />-加法族の上で一致する」という主張です。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.2-2 (分布の一意決定)">
-                <p>
-                    2 つの確率変数 <InlineMath math="X, Y" /> の分布関数がすべての <InlineMath math="x \in \mathbb{R}" /> で一致するならば、
-                    それらは同じ分布を持つ。すなわち、任意のボレル集合 <InlineMath math="B \in \mathcal{B}(\mathbb{R})" /> に対して
-                    <BlockMath math="P(X \in B) = P(Y \in B)" />
-                    が成り立つ。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.2-2 (分布関数は分布を決める)">
+                <p>確率変数 <InlineMath math="X, Y" /> について <InlineMath math="F_X = F_Y" /> ならば、すべてのボレル集合 <InlineMath math="B" /> で <InlineMath math="P(X \in B) = P(Y \in B)" />、すなわち <InlineMath math="P_X = P_Y" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    半直線 <InlineMath math="(-\infty, x]" /> の集合族は <InlineMath math="\pi" />-システム（共通部分で閉じている族）を形成し、
-                    これらが生成する <InlineMath math="\sigma" />-加法族はボレル集合族 <InlineMath math="\mathcal{B}(\mathbb{R})" /> に一致する。
-                    測度の一意性定理（3-3 ルベーグ積分 参照）によれば、生成系の上で測度が一致していれば、生成された <InlineMath math="\sigma" />-加法族全体でも一致する。
-                    したがって、分布関数の一致は全ボレル集合上での確率の一致を保証する。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="左連続性と右連続性">
-                <p>
-                    教科書によっては分布関数を <InlineMath math="P(X < x)" /> と定義し、左連続としているものもありますが、
-                    現代の確率論（および本コース）では <InlineMath math="P(X \leq x)" /> による右連続な定義が標準的です。
-                    定義の違いによって特定の値でのジャンプの扱いが変わるため注意が必要ですが、理論の本質は変わりません。
-                </p>
+                <p>半直線の族 <InlineMath math="\mathcal{P} = \{(-\infty, x] : x \in \mathbb{R}\}" /> は共通部分で閉じている。実際 <InlineMath math="(-\infty, x] \cap (-\infty, y] = (-\infty, \min(x, y)]" /> である。仮定より、2 つの確率測度 <InlineMath math="P_X" /> と <InlineMath math="P_Y" />（Proposition 2.1-4）は <InlineMath math="\mathcal{P}" /> の上で一致する。測度の一意性定理（3-3 測度論 Theorem 1.2-2）により、両者は <InlineMath math="\sigma(\mathcal{P})" /> の上で一致する。Theorem 1.2-1 より <InlineMath math="\sigma(\mathcal{P}) = \mathcal{B}(\mathbb{R})" /> なので、<InlineMath math="P_X = P_Y" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次節以降では、分布関数が「階段状」になる<b>離散型</b>と、滑らかな「密度」を持つ<b>連続型</b>の 2 つの主要なタイプについて詳しく見ていきます。
+                実際の計算では、区間や 1 点の確率を分布関数の値と左極限で表すと便利です。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="example" title="Example 2.2-3 (分布関数から確率を計算する)">
+                <p>分布関数が <InlineMath math="F(x) = 1 - e^{-x}" />（<InlineMath math="x \ge 0" />）、<InlineMath math="F(x) = 0" />（<InlineMath math="x < 0" />）の確率変数 <InlineMath math="X" />（§2.4 の指数分布）を考える。<InlineMath math="a < b" /> に対して <InlineMath math="P(a < X \le b) = F(b) - F(a)" /> なので</p>
+                <BlockMath math="P(1 < X \le 2) = e^{-1} - e^{-2} \approx 0.233" />
+                <p>である。<InlineMath math="F" /> は連続なので Theorem 2.2-1 (4) より各点で <InlineMath math="P(X = x) = 0" /> であり、<InlineMath math="P(1 \le X \le 2)" /> も同じ値になる。また <InlineMath math="P(X > 3) = 1 - F(3) = e^{-3} \approx 0.050" /> である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">分布関数の特徴づけ</h2>
+
+            <p className="leading-relaxed">
+                Theorem 2.2-1 の (1)(2)(3) を満たす関数は、必ずある確率変数の分布関数になります。その証明では、<InlineMath math="F" /> の「逆関数」を一様な乱数に代入します。<InlineMath math="F" /> は狭義単調とも連続とも限らないので、逆関数を次のように一般化します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 2.2-2 (分位点関数)">
+                <p><InlineMath math="F" /> を (1)(2)(3) を満たす関数とする。<InlineMath math="0 < u < 1" /> に対して</p>
+                <BlockMath math="F^{-1}(u) = \inf\{x \in \mathbb{R} : F(x) \ge u\}" />
+                <p>と定め、<InlineMath math="F^{-1}" /> を <InlineMath math="F" /> の<b>分位点関数（一般化逆関数、quantile function）</b>という。(3) より集合 <InlineMath math="\{x : F(x) \ge u\}" /> は空でなく下に有界なので、<InlineMath math="F^{-1}(u)" /> は実数である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-4 (分位点関数の計算)">
+                <p>(1) <InlineMath math="F(x) = 1 - e^{-\lambda x}" />（<InlineMath math="x \ge 0" />）は <InlineMath math="[0, \infty)" /> 上で連続かつ狭義増加なので、<InlineMath math="F(x) = u" /> を解いて</p>
+                <BlockMath math="F^{-1}(u) = -\frac{\log(1 - u)}{\lambda}" />
+                <p>となり、通常の逆関数に一致する。</p>
+                <p>(2) Example 2.2-1 (1) の階段関数では、<InlineMath math="F(x) \ge u" /> となる <InlineMath math="x" /> の範囲は <InlineMath math="u \le 1 - p" /> なら <InlineMath math="[0, \infty)" />、<InlineMath math="u > 1 - p" /> なら <InlineMath math="[1, \infty)" /> である。よって</p>
+                <BlockMath math="F^{-1}(u) = \begin{cases} 0 & (0 < u \le 1 - p) \\ 1 & (1 - p < u < 1) \end{cases}" />
+                <p>であり、<InlineMath math="F^{-1}" /> は値 0 と 1 だけをとる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                分位点関数の要となる性質は、次の同値関係です。ここで <InlineMath math="F" /> の右連続性が本質的に使われます。
+            </p>
+
+            <ContentBox type="lemma" title="Lemma 2.2-1 (分位点関数の基本性質)">
+                <p><InlineMath math="F" /> を (1)(2)(3) を満たす関数とする。<InlineMath math="0 < u < 1" /> と <InlineMath math="x \in \mathbb{R}" /> に対して</p>
+                <BlockMath math="F^{-1}(u) \le x \iff u \le F(x)" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="S_u = \{y : F(y) \ge u\}" /> とおく。<InlineMath math="F" /> は単調非減少なので、<InlineMath math="y \in S_u" /> かつ <InlineMath math="y' \ge y" /> なら <InlineMath math="y' \in S_u" /> である。さらに <InlineMath math="F^{-1}(u) = \inf S_u" /> 自身が <InlineMath math="S_u" /> に属する。実際、<InlineMath math="y_n \in S_u" />、<InlineMath math="y_n \downarrow F^{-1}(u)" /> となる列をとれば、右連続性から <InlineMath math="F(F^{-1}(u)) = \lim_n F(y_n) \ge u" /> である。</p>
+                <p>(<InlineMath math="\Leftarrow" />) <InlineMath math="u \le F(x)" /> なら <InlineMath math="x \in S_u" /> なので、下限の定義から <InlineMath math="F^{-1}(u) \le x" /> である。</p>
+                <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="F^{-1}(u) \le x" /> なら、<InlineMath math="F^{-1}(u) \in S_u" /> と上で述べた性質から <InlineMath math="x \in S_u" />、すなわち <InlineMath math="F(x) \ge u" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この補題を使えば、分布関数の特徴づけが証明できます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 2.2-3 (分布関数の特徴づけ)">
+                <p>関数 <InlineMath math="F : \mathbb{R} \to [0,1]" /> が Theorem 2.2-1 の (1) 単調非減少、(2) 右連続、(3) <InlineMath math="F(-\infty) = 0" />、<InlineMath math="F(\infty) = 1" /> を満たすならば、<InlineMath math="F" /> を分布関数とする確率変数が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>確率空間として <InlineMath math="\Omega = (0, 1)" />、<InlineMath math="\mathcal{F} = \mathcal{B}((0,1))" />、<InlineMath math="P" /> = ルベーグ測度をとる（Example 1.3-3 と同様）。<InlineMath math="X(u) = F^{-1}(u)" /> とおく。Lemma 2.2-1 より、各 <InlineMath math="x" /> について</p>
+                <BlockMath math="\{u \in (0,1) : X(u) \le x\} = \{u \in (0,1) : u \le F(x)\}" />
+                <p>である。右辺は区間 <InlineMath math="(0, F(x)] \cap (0, 1)" /> なので事象であり、Proposition 2.1-1 より <InlineMath math="X" /> は確率変数である。その確率は区間の長さ <InlineMath math="F(x)" /> に等しい（<InlineMath math="F(x) = 1" /> のときも <InlineMath math="(0,1)" /> の長さは 1）。よって <InlineMath math="P(X \le x) = F(x)" /> であり、<InlineMath math="F_X = F" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この証明は、そのまま乱数を作る手順になっています。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-5 (指数型の乱数の生成)">
+                <p><InlineMath math="U" /> を <InlineMath math="(0,1)" /> 上の一様な確率変数とする。Example 2.2-4 (1) と Theorem 2.2-3 の証明より</p>
+                <BlockMath math="X = -\frac{\log(1 - U)}{\lambda}" />
+                <p>は分布関数 <InlineMath math="1 - e^{-\lambda x}" />（<InlineMath math="x \ge 0" />）をもつ。直接確かめると、<InlineMath math="x \ge 0" /> に対して</p>
+                <BlockMath math="P(X \le x) = P(U \le 1 - e^{-\lambda x}) = 1 - e^{-\lambda x}" />
+                <p>である。同様に Example 2.2-4 (2) の <InlineMath math="F^{-1}(U)" /> は、<InlineMath math="U > 1 - p" /> のとき 1 をとるので、確率 <InlineMath math="p" /> で 1 となる 2 値の確率変数である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この構成法は、計算機での乱数生成と、理論の両方で使われます。
+            </p>
+
+            <ContentBox type="remark" title="逆関数法とその応用">
+                <p>計算機は <InlineMath math="(0,1)" /> 上の一様乱数を高速に作れるので、分位点関数が計算できる分布なら、<InlineMath math="F^{-1}(U)" /> によって乱数が作れます。これを<b>逆関数法（inverse transform sampling）</b>といい、§8.4 のモンテカルロ法の基礎になります。理論面では、同じ一様乱数 <InlineMath math="U" /> に異なる分布関数の分位点関数を代入すると、異なる分布の確率変数を一つの確率空間上に「そろえて」作れます。§6.4 では、この考え方を使って、分布収束を概収束に置き換えるスコロホッドの表現定理を証明します。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>分布関数は <InlineMath math="P(X \leq x)" /> で定義され、確率変数の全ての情報を保持する。</li>
-                    <li>分布関数は単調非減少であり、<b>右連続性</b>を持ち、範囲 <InlineMath math="[0, 1]" /> をとる。</li>
-                    <li>分布関数が全実数上で一致することは、確率変数の分布が同一であることを意味する。</li>
-                    <li>測度論的な「確率の連続性」を用いることで、分布関数の性質を厳密に証明できる。</li>
+                    <li>分布関数 <InlineMath math="F_X(x) = P(X \le x)" /> は単調非減少で右連続、<InlineMath math="-\infty" /> で 0、<InlineMath math="\infty" /> で 1 となり、跳びの大きさが 1 点の確率に等しい。</li>
+                    <li>不連続点は高々可算個である。</li>
+                    <li>分布関数が等しければ分布は等しい（測度の一意性定理）。</li>
+                    <li>上の 3 条件を満たす関数は必ず分布関数であり、分位点関数 <InlineMath math="F^{-1}(U)" /> がその確率変数を与える。</li>
                 </ul>
             </ContentBox>
         </section>

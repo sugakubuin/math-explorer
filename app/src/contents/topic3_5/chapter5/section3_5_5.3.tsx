@@ -6,61 +6,53 @@ export default function EigenvalueEigenfunctionProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                シュトゥルム・リウヴィル作用素が自己共役であるという事実は、一連の非常に強力かつ体系的な性質を固有値と固有関数にもたらします。
-                これらの性質は、複雑な偏微分方程式を級数展開によって解く際の論理的根拠となります。
+                §5.2 の自己共役性から、SL 問題の固有値と固有関数の基本性質が導かれます。この節では、固有値が実数であること、固有関数が重み <InlineMath math="w" /> について直交すること、各固有値の固有関数が定数倍を除いて一つしかないことを証明します。以下、正則な SL 問題（Definition 5.2-1）を考えます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">固有値の実数性と固有関数の直交性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">固有値の実数性と直交性</h2>
 
             <p className="leading-relaxed">
-                SL 作用素 <InlineMath math="L" /> の自己共役性から直接導かれる最も基本的な性質です。
+                ラグランジュの恒等式（Theorem 5.2-1）は、計算を見ればわかるように複素数値の関数でもそのまま成り立ちます。これを固有関数とその複素共役に使います。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.3-1 (固有値の実数性)">
-                <p>
-                    正則なシュトゥルム・リウヴィル問題のすべての固有値は実数である。
-                </p>
+                <p>正則な SL 問題の固有値はすべて実数である。また、各固有値に対して実数値の固有関数がとれる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    固有値 <InlineMath math="\lambda" /> と対応する固有関数 <InlineMath math="\phi" /> に対して、自己共役作用素の性質 <InlineMath math="\langle L\phi, \phi \rangle_w = \langle \phi, L\phi \rangle_w" /> を用いる。
-                    定義より <InlineMath math="L\phi = \lambda w \phi" /> なので、
-                    <BlockMath math="\langle \lambda w \phi, \phi \rangle_w = \langle \phi, \lambda w \phi \rangle_w \implies \lambda \langle \phi, \phi \rangle_w = \bar{\lambda} \langle \phi, \phi \rangle_w" />
-                    <InlineMath math="\phi \neq 0" /> より <InlineMath math="\lambda = \bar{\lambda}" /> となり、固有値の実数性が示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="\lambda" /> を固有値、<InlineMath math="\phi" /> を（複素数値でもよい）固有関数とし、<InlineMath math="\ell[y] = (py')' + qy" /> とおくと <InlineMath math="\ell[\phi] = -\lambda w\phi" /> である。<InlineMath math="p, q, w" /> と境界条件の係数は実数なので、複素共役をとると <InlineMath math="\ell[\bar{\phi}] = -\bar{\lambda}w\bar{\phi}" /> であり、<InlineMath math="\bar{\phi}" /> も同じ境界条件を満たす。Theorem 5.2-1 で <InlineMath math="u = \phi" />、<InlineMath math="v = \bar{\phi}" /> とすると</p>
+                <BlockMath math="0 = \int_a^b(\ell[\phi]\bar{\phi} - \phi\ell[\bar{\phi}])\,dx = (\bar{\lambda} - \lambda)\int_a^bw|\phi|^2\,dx" />
+                <p>である。<InlineMath math="w > 0" />、<InlineMath math="\phi \not\equiv 0" /> なので積分は正であり、<InlineMath math="\lambda = \bar{\lambda}" /> である。<InlineMath math="\lambda" /> が実数なら <InlineMath math="\mathrm{Re}\,\phi" /> と <InlineMath math="\mathrm{Im}\,\phi" /> はどちらも方程式と境界条件を満たし、少なくとも一方は 0 でないので、実数値の固有関数がとれる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                同じ計算を、異なる固有値の固有関数の組に使います。
+            </p>
 
             <ContentBox type="theorem" title="Theorem 5.3-2 (固有関数の直交性)">
-                <p>
-                    異なる固有値 <InlineMath math="\lambda_m \neq \lambda_n" /> に対応する固有関数 <InlineMath math="\phi_m, \phi_n" /> は、重み <InlineMath math="w" /> 付きの内積に関して直交する：
-                    <BlockMath math="\int_a^b \phi_m(x)\phi_n(x)w(x) dx = 0" />
-                </p>
+                <p><InlineMath math="\phi_m, \phi_n" /> をそれぞれ異なる固有値 <InlineMath math="\lambda_m \neq \lambda_n" /> の実数値の固有関数とすると</p>
+                <BlockMath math="\int_a^b\phi_m(x)\phi_n(x)w(x)\,dx = 0" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="L\phi_m = \lambda_m w \phi_m, \ L\phi_n = \lambda_n w \phi_n" /> である。
-                    自己共役性より <InlineMath math="\langle L\phi_m, \phi_n \rangle_w = \langle \phi_m, L\phi_n \rangle_w" /> なので、
-                    <BlockMath math="\begin{aligned} \lambda_m \langle \phi_m, \phi_n \rangle_w &= \lambda_n \langle \phi_m, \phi_n \rangle_w \\ &\implies (\lambda_m - \lambda_n) \langle \phi_m, \phi_n \rangle_w = 0 \end{aligned}" />
-                    <InlineMath math="\lambda_m \neq \lambda_n" /> より、<InlineMath math="\langle \phi_m, \phi_n \rangle_w = 0" /> が導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>Theorem 5.2-1 で <InlineMath math="u = \phi_m" />、<InlineMath math="v = \phi_n" /> とすると、<InlineMath math="\ell[\phi_m] = -\lambda_mw\phi_m" />、<InlineMath math="\ell[\phi_n] = -\lambda_nw\phi_n" /> なので</p>
+                <BlockMath math="0 = (\lambda_n - \lambda_m)\int_a^b\phi_m\phi_nw\,dx" />
+                <p>である。<InlineMath math="\lambda_m \neq \lambda_n" /> なので積分は 0 である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.3-1 (三角関数の直交性の直接確認)">
-                <p>
-                    <InlineMath math="w(x)=1" /> の場合の固有関数 <InlineMath math="\phi_n(x) = \sin(n\pi x/L)" /> の直交性を計算で確認する。
-                    <BlockMath math="\begin{aligned} &\int_0^L \sin\left(\frac{m\pi x}{L}\right) \sin\left(\frac{n\pi x}{L}\right) dx \\ &= \frac{1}{2} \int_0^L \left[ \cos\frac{(m-n)\pi x}{L} - \cos\frac{(m+n)\pi x}{L} \right] dx \\ &= 0 \quad (m \neq n) \end{aligned}" />
-                    となり、一般理論（Theorem 5.3-2）の通りの結果が得られる。
-                </p>
+            <p className="leading-relaxed">
+                三角関数の直交性は積和公式からも確かめられますが、定理は固有関数が初等関数で書けない場合にも直交性を保証します。
+            </p>
+
+            <ContentBox type="example" title="Example 5.3-1 (直交性の確認)">
+                <p>ディリクレ条件の固有関数 <InlineMath math="\sin m\pi x" />、<InlineMath math="\sin n\pi x" />（<InlineMath math="m \neq n" />）について、積和公式から</p>
+                <BlockMath math="\begin{aligned} &\int_0^1\sin m\pi x\sin n\pi x\,dx \\ &= \frac{1}{2}\int_0^1\big(\cos(m - n)\pi x - \cos(m + n)\pi x\big)\,dx \\ &= 0 \end{aligned}" />
+                <p>である。Example 5.2-1 のロバン条件の固有値 <InlineMath math="\mu_n^2" /> は <InlineMath math="\tan\mu = -\mu" /> の正の根で、数値的に <InlineMath math="\mu_1 \approx 2.029" />、<InlineMath math="\mu_2 \approx 4.913" /> である。固有関数 <InlineMath math="\sin\mu_1x" /> と <InlineMath math="\sin\mu_2x" /> の積の <InlineMath math="[0, 1]" /> での数値積分は、丸め誤差の範囲で 0 になり、Theorem 5.3-2 と一致する。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -68,41 +60,45 @@ export default function EigenvalueEigenfunctionProperties() {
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値の定性的性質</h2>
 
             <p className="leading-relaxed">
-                固有値は離散的であり、かつ固有関数の振動の激しさと密接に関係しています。
+                分離型境界条件は端点で 1 つの条件しか課さないので、各固有値の固有関数は本質的に一つに限られます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 5.3-3 (固有値の単調増加性と無限性)">
-                <p>
-                    正則な SL 問題の固有値を <InlineMath math="\lambda_1 < \lambda_2 < \lambda_3 < \dots" /> と並べることができ、
-                    その極限は <InlineMath math="\lambda_n \to \infty \ (n \to \infty)" /> となる。また、すべての固有値は単純（重複度が 1）である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 5.3-3 (固有値の単純性と下界)">
+                <p>(1) 正則な SL 問題の各固有値について、固有関数は定数倍を除いて一意である（固有空間は 1 次元）。</p>
+                <p>(2) ディリクレ条件 <InlineMath math="y(a) = y(b) = 0" /> のもとでは、すべての固有値 <InlineMath math="\lambda" /> は <InlineMath math="\lambda > \min_{[a,b]}(-q/w)" /> を満たす。特に <InlineMath math="q \le 0" /> なら固有値は正である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    固有値の単調増加性と無限性は、微分作用素のコンパクト性や変分学的なレイリー商の評価から導かれる。
-                    特に、固有関数の零点（節）がインデックス <InlineMath math="n" /> とともに増えていく「節点定理」を用いることで、
-                    より高いモードほど曲率が大きくなり、対応する固有値も増大することが示される。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) <InlineMath math="\phi_1, \phi_2" /> を同じ固有値 <InlineMath math="\lambda" /> の固有関数とする。Theorem 5.2-1 の証明と同様に、境界条件からベクトル <InlineMath math="(\phi_1(a), \phi_1'(a))" /> と <InlineMath math="(\phi_2(a), \phi_2'(a))" /> はどちらも <InlineMath math="(\alpha_1, \alpha_2) \neq 0" /> に直交するので平行である。<InlineMath math="\phi_1 \not\equiv 0" /> なので、ODE の解の一意性から <InlineMath math="(\phi_1(a), \phi_1'(a)) \neq 0" /> であり、<InlineMath math="(\phi_2(a), \phi_2'(a)) = c(\phi_1(a), \phi_1'(a))" /> となる定数 <InlineMath math="c" /> がある。<InlineMath math="\phi_2 - c\phi_1" /> は同じ方程式を満たし、<InlineMath math="x = a" /> での値と微分係数が 0 なので、解の一意性から恒等的に 0 である。</p>
+                <p>(2) 実数値の固有関数 <InlineMath math="y" /> に対して、方程式に <InlineMath math="y" /> を掛けて積分し、<InlineMath math="(py')'y" /> の項を部分積分すると、<InlineMath math="y(a) = y(b) = 0" /> から境界項は消えて</p>
+                <BlockMath math="\lambda\int_a^bwy^2\,dx = \int_a^bpy'^2\,dx + \int_a^b(-q)y^2\,dx" />
+                <p>を得る。<InlineMath math="y" /> は両端で 0 だが恒等的に 0 ではないので <InlineMath math="y' \not\equiv 0" /> であり、第 1 項は正である。第 2 項は <InlineMath math="\min(-q/w)\int wy^2" /> 以上なので、<InlineMath math="\lambda > \min(-q/w)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="remark" title="固有関数の節（Node）の数">
-                <p>
-                    固有関数 <InlineMath math="\phi_n(x)" /> は、区間 <InlineMath math="(a, b)" /> の内部でちょうど <InlineMath math="n-1" /> 個の零点（<b>節</b>）を持つ。
-                    これは物理的には、より高いエネルギー（高い固有値）の状態ほど、より複雑な定在波のパターンを生み出すことに対応している。
-                    たとえば、<InlineMath math="\sin(n\pi x/L)" /> は <InlineMath math="n" /> が増えるほど「波」の数が増え、内部の零点の数も増えていくことからも理解できる。
-                </p>
+            <p className="leading-relaxed">
+                分離型でない境界条件では、単純性が成り立たないことがあります。
+            </p>
+
+            <ContentBox type="example" title="Example 5.3-2 (単純性の成立と破綻)">
+                <p><InlineMath math="y'' + \lambda y = 0" />、<InlineMath math="y(0) = y(\pi) = 0" /> の固有値 <InlineMath math="n^2" /> は <InlineMath math="q = 0" /> なので正であり（Theorem 5.3-3 (2)）、固有関数は <InlineMath math="\sin nx" /> の定数倍だけである。</p>
+                <p>一方、周期境界条件 <InlineMath math="y(-\pi) = y(\pi)" />、<InlineMath math="y'(-\pi) = y'(\pi)" /> は 2 つの端点の値を結びつけるので分離型ではない。このとき固有値 <InlineMath math="n^2" />（<InlineMath math="n \ge 1" />）には <InlineMath math="\cos nx" /> と <InlineMath math="\sin nx" /> の 2 つの独立な固有関数が対応し、固有空間は 2 次元である。これはフーリエ級数で余弦と正弦の両方が必要なことに対応する。</p>
             </ContentBox>
 
-            {/* まとめ */}
+            <p className="leading-relaxed">
+                固有値と固有関数には、さらに次のような定性的性質があります。
+            </p>
+
+            <ContentBox type="remark" title="振動定理">
+                <p>正則な SL 問題の固有値は可算無限個あり、<InlineMath math="\lambda_1 < \lambda_2 < \cdots" />、<InlineMath math="\lambda_n \to \infty" /> と並べられます。さらに <InlineMath math="n" /> 番目の固有関数は開区間 <InlineMath math="(a, b)" /> にちょうど <InlineMath math="n - 1" /> 個の零点を持ちます（シュトゥルムの振動定理）。<InlineMath math="\sin n\pi x" /> がその典型例です。これらの証明には、シュトゥルムの比較定理やプリュファー変換などの道具が必要であり、特殊関数論（4-4）や関数解析（4-1）で扱われます。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>SL 問題の固有値はすべて実数であり、単調に増加して無限大に発散する。</li>
-                    <li>異なる固有値に対応する固有関数は、重み付き内積において互いに直交する。</li>
-                    <li><InlineMath math="n" /> 番目の固有関数 <InlineMath math="\phi_n" /> は、領域内部にちょうど <InlineMath math="n-1" /> 個の節（零点）を持つ。</li>
+                    <li>正則な SL 問題の固有値はすべて実数で、固有関数は実数値にとれる。</li>
+                    <li>異なる固有値の固有関数は、重み <InlineMath math="w" /> について直交する。</li>
+                    <li>分離型境界条件のもとで、各固有値の固有空間は 1 次元である。</li>
+                    <li>ディリクレ条件では固有値は <InlineMath math="\min(-q/w)" /> より大きく、固有値は無限個あって <InlineMath math="\lambda_n \to \infty" /> となる。</li>
                 </ul>
             </ContentBox>
         </section>

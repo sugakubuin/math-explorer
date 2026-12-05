@@ -6,209 +6,128 @@ export default function Exercises3_6_Chapter2() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        変分の基本補題（Lemma 2.1-1）において、「任意のテスト関数 <InlineMath math="\eta(x)" /> に対して積分が 0 ならば <InlineMath math="g(x) = 0" />」という結論を得るために、
-                        関数 <InlineMath math="g" /> に課されている重要な数学的性質は何か。
-                    </p>
+                    <p>変分法の基本補題の主張を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            それは<b>連続性</b>（Continuity）である。
-                            <InlineMath math="g" /> が連続であることにより、ある点で正（または負）の値を取るならば、その点の十分小さな近傍においても同じ符号を持ち続けることが保証される。
-                            これにより、その近傍内でのみ正の値をとるテスト関数を構成することで、積分値を正にすることが可能になり、背理法による証明が完結する。
-                        </p>
+                        <p>Lemma 2.1-1 による。<InlineMath math="k \ge 0" /> を整数、<InlineMath math="g \in C[a, b]" /> とする。<InlineMath math="a < x_1 < x_2 < b" /> を満たす任意の区間 <InlineMath math="[x_1, x_2]" /> の外で 0 となる任意の <InlineMath math="C^k" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\int_a^b g\eta\,dx = 0" /> が成り立つならば、<InlineMath math="[a, b]" /> 上で <InlineMath math="g \equiv 0" /> である。特に、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> について積分が 0 なら <InlineMath math="g \equiv 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        ラグランジアン <InlineMath math="F(x, u, u')" /> に対するオイラー＝ラグランジュ方程式（E-L 方程式）の一般形を書き下せ。
-                    </p>
+                    <p>ラグランジアン <InlineMath math="F(x, u, u') = u'^2 - u^2 + 2xu" /> の E-L 方程式を書け。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.1-2 より：
-                            <BlockMath math="\frac{\partial F}{\partial u} - \frac{d}{dx} \left( \frac{\partial F}{\partial u'} \right) = 0" />
-                        </p>
+                        <p><InlineMath math="F_u = -2u + 2x" />、<InlineMath math="F_{u'} = 2u'" /> なので、E-L 方程式 <InlineMath math="F_u - \frac{d}{dx}F_{u'} = 0" />（Theorem 2.1-1）は</p>
+                        <BlockMath math="-2u + 2x - 2u'' = 0" />
+                        <p>であり、整理すると <InlineMath math="u'' + u = x" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        弧長汎関数 <InlineMath math="F = \sqrt{1 + u'^2}" /> の E-L 方程式が <InlineMath math="u'' = 0" /> に帰着することを、具体的な計算過程（微分の実行）を含めて示せ。
-                    </p>
+                    <p>ラグランジアン <InlineMath math="F(x, u, u')" /> が <InlineMath math="x" /> を含まないとき、極値曲線に沿って一定となる量（ベルトラミの公式）を述べよ。また、<InlineMath math="F = u\sqrt{1 + u'^2}" /> についてその量を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 偏導関数を計算する：
-                            <BlockMath math="\frac{\partial F}{\partial u} = 0, \quad \frac{\partial F}{\partial u'} = \frac{u'}{\sqrt{1 + u'^2}}" />
-                        </p>
-                        <p>
-                            2. E-L 方程式に代入する：
-                            <BlockMath math="0 - \frac{d}{dx} \left( \frac{u'}{\sqrt{1 + u'^2}} \right) = 0 \implies \frac{d}{dx} \left( \frac{u'}{\sqrt{1 + u'^2}} \right) = 0" />
-                        </p>
-                        <p>
-                            3. 微分を実行する（または積分して定数とおく）：
-                            <BlockMath math="\frac{u'' (1+u'^2)^{1/2} - u' \cdot \frac{1}{2}(1+u'^2)^{-1/2} \cdot 2u' u''}{1 + u'^2} = 0" />
-                            分子を整理すると：
-                            <BlockMath math="u'' (1+u'^2) - u'^2 u'' = u'' = 0" />
-                        </p>
+                        <p>Proposition 2.1-1 (2) から、<InlineMath math="F - u'F_{u'}" /> が一定である。<InlineMath math="F = u\sqrt{1 + u'^2}" /> では <InlineMath math="F_{u'} = uu'/\sqrt{1 + u'^2}" /> なので</p>
+                        <BlockMath math="\begin{aligned} F - u'F_{u'} &= \frac{u(1 + u'^2) - uu'^2}{\sqrt{1 + u'^2}} \\ &= \frac{u}{\sqrt{1 + u'^2}} \end{aligned}" />
+                        <p>である。これが一定であることから懸垂線が得られる（Example 2.2-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        ラグランジアン <InlineMath math="F = u'^2 + u^2" /> を持つ汎関数の停留関数を求めよ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + 12xu)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> の停留関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 偏導関数を求める：
-                            <BlockMath math="\frac{\partial F}{\partial u} = 2u, \quad \frac{\partial F}{\partial u'} = 2u'" />
-                        </p>
-                        <p>
-                            2. E-L 方程式を立てる：
-                            <BlockMath math="2u - \frac{d}{dx} (2u') = 0 \implies 2u - 2u'' = 0 \implies u'' - u = 0" />
-                        </p>
-                        <p>
-                            3. 一般解を求める：
-                            特性方程式は <InlineMath math="r^2 - 1 = 0 \implies r = \pm 1" /> なので、
-                            <BlockMath math="u(x) = C_1 e^x + C_2 e^{-x}" />
-                            （または <InlineMath math="u = A \cosh x + B \sinh x" />）である。
-                        </p>
+                        <p><InlineMath math="F_u = 12x" />、<InlineMath math="F_{u'} = 2u'" /> なので、E-L 方程式（Theorem 2.1-1）は <InlineMath math="12x - 2u'' = 0" />、すなわち <InlineMath math="u'' = 6x" /> である。2 回積分して <InlineMath math="u = x^3 + Bx + C" /> である。<InlineMath math="u(0) = 0" /> から <InlineMath math="C = 0" />、<InlineMath math="u(1) = 1 + B = 1" /> から <InlineMath math="B = 0" /> である。よって停留関数は</p>
+                        <BlockMath math="u = x^3" />
+                        <p>であり、Theorem 2.1-1 からこれが唯一の停留関数である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        最速降下線問題のラグランジアン <InlineMath math="F = \sqrt{\frac{1+y'^2}{y}}" /> において、
-                        独立変数 <InlineMath math="x" /> を陽に含まない（<InlineMath math="F_x = 0" />）場合に成立する
-                        <b>第一積分</b>（エネルギー積分） <InlineMath math="F - y' F_{y'} = C" /> の左辺を計算せよ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^{\pi/2}(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(\pi/2) = 1" /> の停留関数を求め、そのときの <InlineMath math="J" /> の値を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <InlineMath math="F_{y'}" /> を計算する：
-                            <BlockMath math="F_{y'} = \frac{1}{\sqrt{y}} \frac{y'}{\sqrt{1 + y'^2}}" />
-                        </p>
-                        <p>
-                            2. 式に代入する：
-                            <BlockMath math="\begin{aligned} F - y' F_{y'} &= \frac{\sqrt{1+y'^2}}{\sqrt{y}} - y' \left( \frac{1}{\sqrt{y}} \frac{y'}{\sqrt{1+y'^2}} \right) \\ &= \frac{(1+y'^2) - y'^2}{\sqrt{y} \sqrt{1+y'^2}} \\ &= \frac{1}{\sqrt{y(1+y'^2)}} \end{aligned}" />
-                        </p>
-                        <p>
-                            これが定数である（<InlineMath math="y(1+y'^2) = \text{const}" />）という条件が、サイクロイド解を導く。
-                        </p>
+                        <p><InlineMath math="F_u = -2u" />、<InlineMath math="F_{u'} = 2u'" /> なので、E-L 方程式は <InlineMath math="-2u - 2u'' = 0" />、すなわち <InlineMath math="u'' + u = 0" /> である。一般解 <InlineMath math="u = A\cos x + B\sin x" /> に <InlineMath math="u(0) = 0" /> を課すと <InlineMath math="A = 0" />、<InlineMath math="u(\pi/2) = 1" /> から <InlineMath math="B = 1" /> である。停留関数は <InlineMath math="u = \sin x" /> で、</p>
+                        <BlockMath math="J[\sin x] = \int_0^{\pi/2}(\cos^2x - \sin^2x)\,dx = \int_0^{\pi/2}\cos 2x\,dx = 0" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        3 次元の E-L 方程式を用いて、空間内の 2 点 <InlineMath math="\mathbf{a}, \mathbf{b}" /> を結ぶ
-                        最短経路が直線であることを示せ。
-                    </p>
+                    <p>上半平面 <InlineMath math="y > 0" /> で、汎関数 <InlineMath math="J[y] = \int\frac{\sqrt{1 + y'^2}}{y}\,dx" /> の極値曲線は、中心が <InlineMath math="x" /> 軸上にある円の弧であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. パラメータ <InlineMath math="t" /> による曲線 <InlineMath math="(x(t), y(t), z(t))" /> に対するラグランジアンは
-                            <InlineMath math="F = \sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}" /> である。
-                        </p>
-                        <p>
-                            2. <InlineMath math="x" /> 成分についての E-L 方程式は：
-                            <BlockMath math="\frac{\partial F}{\partial x} - \frac{d}{dt} \left( \frac{\partial F}{\partial \dot{x}} \right) = 0 - \frac{d}{dt} \left( \frac{\dot{x}}{\sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}} \right) = 0" />
-                        </p>
-                        <p>
-                            3. ラグランジアン <InlineMath math="F" /> は弧長そのものであるから、パラメータとして弧長 <InlineMath math="s" /> を採用すると
-                            <InlineMath math="\dot{x}^2 + \dot{y}^2 + \dot{z}^2 = (ds/ds)^2 = 1" /> となる。
-                        </p>
-                        <p>
-                            4. このとき方程式は <InlineMath math="\frac{d}{ds} (\dot{x}) = \ddot{x} = 0" /> となり、全成分で <InlineMath math="\ddot{x} = \ddot{y} = \ddot{z} = 0" /> が得られる。
-                            これを 2 回積分すると直線の方程式が得られる。
-                        </p>
+                        <p><InlineMath math="F = \sqrt{1 + y'^2}/y" /> は <InlineMath math="x" /> を含まないので、ベルトラミの公式（Proposition 2.1-1 (2)）が使える。<InlineMath math="F_{y'} = y'/(y\sqrt{1 + y'^2})" /> なので</p>
+                        <BlockMath math="F - y'F_{y'} = \frac{1 + y'^2 - y'^2}{y\sqrt{1 + y'^2}} = \frac{1}{y\sqrt{1 + y'^2}} = c" />
+                        <p>で、<InlineMath math="c > 0" /> である。<InlineMath math="R = 1/c" /> とおくと <InlineMath math="y^2(1 + y'^2) = R^2" /> である。</p>
+                        <p className="mt-4">一方、<InlineMath math="(x - x_0)^2 + y^2 = R^2" /> の上半分 <InlineMath math="y = \sqrt{R^2 - (x - x_0)^2}" /> では <InlineMath math="y' = -(x - x_0)/y" /> なので</p>
+                        <BlockMath math="y^2(1 + y'^2) = y^2 + (x - x_0)^2 = R^2" />
+                        <p>を満たす。逆に <InlineMath math="y^2(1 + y'^2) = R^2" /> から <InlineMath math="(yy')^2 = R^2 - y^2" /> で、<InlineMath math="w = y^2" /> とおくと <InlineMath math="w'^2 = 4(R^2 - w)" /> である。<InlineMath math="w' \ne 0" /> の区間でこれを解くと <InlineMath math="\sqrt{R^2 - w} = \mp(x - x_0)" />、すなわち <InlineMath math="y^2 = R^2 - (x - x_0)^2" /> である。よって極値曲線は、中心 <InlineMath math="(x_0, 0)" />、半径 <InlineMath math="R" /> の円の弧である。</p>
+                        <p className="mt-4">この汎関数は、屈折率が <InlineMath math="1/y" /> の媒質での光路長であり、極値曲線は双曲幾何（ポアンカレの上半平面）の測地線になっている。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        オイラー＝ポアソン方程式（Theorem 2.3-1）
-                        <BlockMath math="\frac{\partial F}{\partial u} - \frac{d}{dx} \left( \frac{\partial F}{\partial u'} \right) + \frac{d^2}{dx^2} \left( \frac{\partial F}{\partial u''} \right) = 0" />
-                        を用いて、ラグランジアン <InlineMath math="F = (u'')^2" /> に対する停留関数が 3 次関数であることを示せ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^1(u''^2 - 24u)\,dx" /> を、<InlineMath math="u(0) = u'(0) = 0" />、<InlineMath math="u(1) = u'(1) = 0" /> のもとで考える。停留関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 偏導関数を求める：
-                            <InlineMath math="F_u = 0, \ F_{u'} = 0, \ F_{u''} = 2u''" />
-                        </p>
-                        <p>
-                            2. 方程式に代入する：
-                            <BlockMath math="0 - 0 + \frac{d^2}{dx^2} (2u'') = 0 \implies 2 u'''' = 0 \implies u'''' = 0" />
-                        </p>
-                        <p>
-                            3. 解を求める：
-                            4 階微分が 0 なので、解は高々 3 次の多項式
-                            <BlockMath math="u(x) = C_3 x^3 + C_2 x^2 + C_1 x + C_0" />
-                            となる。
-                        </p>
+                        <p><InlineMath math="F_u = -24" />、<InlineMath math="F_{u'} = 0" />、<InlineMath math="F_{u''} = 2u''" /> なので、オイラー＝ポアソン方程式（Theorem 2.3-1）は <InlineMath math="-24 + 2u'''' = 0" />、すなわち <InlineMath math="u'''' = 12" /> である。一般解は</p>
+                        <BlockMath math="u = \frac{x^4}{2} + Ax^3 + Bx^2 + Cx + D" />
+                        <p>である。<InlineMath math="u(0) = u'(0) = 0" /> から <InlineMath math="C = D = 0" /> である。<InlineMath math="x = 1" /> での条件は</p>
+                        <BlockMath math="\begin{aligned} u(1) &= \frac{1}{2} + A + B = 0, \\ u'(1) &= 2 + 3A + 2B = 0 \end{aligned}" />
+                        <p>で、これを解いて <InlineMath math="A = -1" />、<InlineMath math="B = 1/2" /> を得る。よって</p>
+                        <BlockMath math="u = \frac{x^4}{2} - x^3 + \frac{x^2}{2} = \frac{x^2(1 - x)^2}{2}" />
+                        <p>である。これは両端固定の梁に一様な荷重をかけたときのたわみ（Example 2.3-1）と同じ形である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        変分の基本補題（Lemma 2.1-1）を証明する際、関数 <InlineMath math="g(x)" /> がある開区間で正であるとき、
-                        その区間内でのみ正となるテスト関数の一例として
-                        <BlockMath math="\eta(x) = \begin{cases} (x-c)^2 (d-x)^2 & (c < x < d) \\ 0 & (\text{その他}) \end{cases}" />
-                        （ただし <InlineMath math="[c, d]" /> は <InlineMath math="g" /> が正の区間内の閉小範囲）
-                        が適切であることを確認せよ。特に、端点での連続微分可能性について検証せよ。
-                    </p>
+                    <p><InlineMath math="F" /> を 1 変数の <InlineMath math="C^2" /> 級関数で、すべての <InlineMath math="p" /> で <InlineMath math="F''(p) > 0" /> を満たすとする。<InlineMath math="J[u] = \int_a^b F(u')\,dx" /> を、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす <InlineMath math="C^1" /> 級関数のクラスで考えると、端点を結ぶ 1 次関数が唯一の最小点であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <InlineMath math="x \to c" /> および <InlineMath math="x \to d" /> において、<InlineMath math="\eta(x) \to 0" /> であることは明らか。
-                        </p>
-                        <p>
-                            2. 導関数 <InlineMath math="\eta'(x) = 2(x-c)(d-x)^2 - 2(x-c)^2(d-x)" /> も <InlineMath math="x \to c, d" /> において 0 となる。
-                        </p>
-                        <p>
-                            3. よって、この関数は区間の境界で微分も含めて滑らかに 0 に接続されており、<InlineMath math="C^1" /> クラスのテスト関数として機能する。
-                            （さらに高次の連絡を求める場合は指数を上げればよい）。
-                            このような「台（Support）がコンパクトな関数」が存在することが、積分条件から局所的な情報を抽出できる物理的・数学的な根拠となっている。
-                        </p>
+                        <p><b>Step 1（接線の不等式）</b> <InlineMath math="m = (\beta - \alpha)/(b - a)" /> とする。テイラーの定理から、任意の <InlineMath math="p" /> に対してある <InlineMath math="\xi" /> があって</p>
+                        <BlockMath math="F(p) = F(m) + F'(m)(p - m) + \frac{F''(\xi)}{2}(p - m)^2" />
+                        <p>である。<InlineMath math="F'' > 0" /> なので <InlineMath math="F(p) \ge F(m) + F'(m)(p - m)" /> で、等号は <InlineMath math="p = m" /> のときに限る。</p>
+                        <p><b>Step 2（積分）</b> <InlineMath math="p = u'(x)" /> として積分すると</p>
+                        <BlockMath math="\begin{aligned} J[u] &\ge (b - a)F(m) + F'(m)\int_a^b(u' - m)\,dx \\ &= (b - a)F(m) + F'(m)\big(\beta - \alpha - m(b - a)\big) \end{aligned}" />
+                        <p>で、括弧内は 0 である。1 次関数 <InlineMath math="u_0 = \alpha + m(x - a)" /> では <InlineMath math="J[u_0] = (b - a)F(m)" /> なので、<InlineMath math="J[u] \ge J[u_0]" /> である。</p>
+                        <p><b>Step 3（一意性）</b> <InlineMath math="J[u] = J[u_0]" /> なら、連続な非負関数 <InlineMath math="F(u') - F(m) - F'(m)(u' - m)" /> の積分が 0 なので、各点で 0 である。Step 1 の等号条件から <InlineMath math="u' = m" /> であり、<InlineMath math="u(a) = \alpha" /> と合わせて <InlineMath math="u = u_0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        ラグランジアンが <InlineMath math="F = F(u')" />（<InlineMath math="x" /> も <InlineMath math="u" /> も陽に含まない）のとき、E-L 方程式はどのような極めて簡潔な形になるか述べよ。
-                    </p>
+                    <p><InlineMath math="g \in C[a, b]" /> が、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\int_a^b g\eta'\,dx = 0" /> を満たすならば、<InlineMath math="g" /> は定数であることを証明せよ（デュ・ボア＝レーモンの補題の滑らかな版）。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <InlineMath math="F_u = 0" /> より、E-L 方程式は
-                            <BlockMath math="0 - \frac{d}{dx} F_{u'} = 0 \implies \frac{d}{dx} F_{u'} = 0" />
-                        </p>
-                        <p>
-                            2. これにより <InlineMath math="F_{u'} = \text{const}" /> が保存量（第一積分）となる。
-                        </p>
-                        <p>
-                            3. 一般に <InlineMath math="F_{u'}" /> が <InlineMath math="u'" /> の単調関数の場合、この式から <InlineMath math="u' = \text{const}" /> が導かれる。
-                            これは最短経路（弧長汎関数）などがこれに該当し、解が必ず直線となることを意味する。
-                        </p>
+                        <p><b>Step 1（平均 0 の関数への言い換え）</b> <InlineMath math="\varphi \in C^1[a, b]" /> が <InlineMath math="\int_a^b\varphi\,dx = 0" /> を満たすとし、<InlineMath math="\eta(x) = \int_a^x\varphi(t)\,dt" /> とおく。<InlineMath math="\eta' = \varphi" /> は <InlineMath math="C^1" /> 級なので <InlineMath math="\eta" /> は <InlineMath math="C^2" /> 級で、<InlineMath math="\eta(a) = 0" />、<InlineMath math="\eta(b) = \int_a^b\varphi = 0" /> である。仮定から <InlineMath math="\int_a^b g\varphi\,dx = 0" /> である。</p>
+                        <p><b>Step 2（一般の関数へ）</b> <InlineMath math="\bar{g} = \frac{1}{b - a}\int_a^b g\,dx" /> とする。任意の <InlineMath math="h \in C^1[a, b]" /> に対し、<InlineMath math="\bar{h}" /> を同様の平均として <InlineMath math="\varphi = h - \bar{h}" /> は平均 0 の <InlineMath math="C^1" /> 級関数なので、Step 1 から</p>
+                        <BlockMath math="\begin{aligned} 0 &= \int_a^b g(h - \bar{h})\,dx = \int_a^b gh\,dx - \bar{h}(b - a)\bar{g} \\ &= \int_a^b gh\,dx - \bar{g}\int_a^b h\,dx = \int_a^b(g - \bar{g})h\,dx \end{aligned}" />
+                        <p>である。</p>
+                        <p><b>Step 3（基本補題）</b> 特に、内部の小区間の外で 0 となる任意の <InlineMath math="C^1" /> 級関数 <InlineMath math="h" /> について <InlineMath math="\int(g - \bar{g})h = 0" /> である。<InlineMath math="g - \bar{g}" /> は連続なので、Lemma 2.1-1（<InlineMath math="k = 1" />）から <InlineMath math="g - \bar{g} \equiv 0" />、すなわち <InlineMath math="g" /> は定数 <InlineMath math="\bar{g}" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        <b>等周問題</b>（長さ <InlineMath math="L" /> の紐で囲める最大面積を求める）のラグランジアンは、拘束条件付きの変分問題（ラグランジュの未定乗数法）の形式
-                        <BlockMath math="J[y] = \int_a^b (y + \lambda \sqrt{1+y'^2}) dx" />
-                        で記述される。この汎関数に対する E-L 方程式を計算し、その正体が「円の弧」であることを示せ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> を満たす <InlineMath math="C^2" /> 級関数のクラスで考える。<InlineMath math="u^* = \sinh x/\sinh 1" /> が唯一の最小点であり、最小値が <InlineMath math="\coth 1" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. ラグランジアンは <InlineMath math="F = y + \lambda \sqrt{1+y'^2}" /> である。偏導関数を計算：
-                            <BlockMath math="F_y = 1, \quad F_{y'} = \frac{\lambda y'}{\sqrt{1+y'^2}}" />
-                        </p>
-                        <p>
-                            2. E-L 方程式に代入：
-                            <BlockMath math="1 - \frac{d}{dx} \left( \frac{\lambda y'}{\sqrt{1+y'^2}} \right) = 0 \implies \frac{d}{dx} \left( \frac{\lambda y'}{\sqrt{1+y'^2}} \right) = 1" />
-                        </p>
+                        <p><b>Step 1（展開）</b> 任意の許容関数は <InlineMath math="u^* + \eta" />（<InlineMath math="\eta \in C^2_0[0, 1]" />）と書ける（Proposition 1.2-1）。展開すると</p>
+                        <BlockMath math="\begin{aligned} J[u^* + \eta] &= J[u^*] + 2\int_0^1(u^*\eta + u^{*\prime}\eta')\,dx \\ &\quad + \int_0^1(\eta^2 + \eta'^2)\,dx \end{aligned}" />
+                        <p>である。</p>
+                        <p><b>Step 2（1 次の項）</b> 中央の積分は <InlineMath math="\frac{1}{2}\delta J[u^*; \eta]" /> である。<InlineMath math="u^*" /> は E-L 方程式 <InlineMath math="u'' = u" /> を満たすので（Example 2.1-3）、Theorem 2.1-1 から停留関数であり、この項は 0 である。よって</p>
+                        <BlockMath math="J[u^* + \eta] = J[u^*] + \int_0^1(\eta^2 + \eta'^2)\,dx \ge J[u^*]" />
+                        <p>である。等号は連続な非負関数 <InlineMath math="\eta^2 + \eta'^2" /> の積分が 0、すなわち <InlineMath math="\eta \equiv 0" /> のときに限るので、<InlineMath math="u^*" /> は唯一の最小点である。</p>
+                        <p><b>Step 3（最小値）</b> 部分積分と <InlineMath math="u^{*\prime\prime} = u^*" /> から</p>
+                        <BlockMath math="\int_0^1 u^{*\prime 2}\,dx = \big[u^*u^{*\prime}\big]_0^1 - \int_0^1 u^{*2}\,dx" />
+                        <p>なので、<InlineMath math="u^*(0) = 0" />、<InlineMath math="u^*(1) = 1" /> を使って</p>
+                        <BlockMath math="\begin{aligned} J[u^*] &= u^*(1)u^{*\prime}(1) - u^*(0)u^{*\prime}(0) \\ &= \frac{\cosh 1}{\sinh 1} = \coth 1 \approx 1.313 \end{aligned}" />
+                        <p>である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

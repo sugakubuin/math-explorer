@@ -6,53 +6,43 @@ export default function ElementaryConditionalExpectation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでに学んだ期待値は、確率変数が持つ平均的な情報を表すものでした。
-                しかし、現実の現象では「ある事象が起こった」あるいは「別の確率変数の値がわかった」という情報が得られた際に、予測を更新したい場面が多くあります。
-                本節では、まず離散型および連続型確率変数に対して、初等的な方法で条件付き期待値を導入します。
+                条件付き期待値は、「ある情報を知ったときの平均」です。§1.4 の条件付き確率と同じように、まず正の確率をもつ事象で条件付けます。次に、離散型の確率変数 <InlineMath math="Y" /> の値で条件付け、それを <InlineMath math="Y" /> の関数、すなわち確率変数 <InlineMath math="E[X \mid Y]" /> とみなします。この確率変数の平均がもとの平均に戻るという全期待値の法則は、複雑な期待値を場合分けで計算する強力な道具です。最後に密度をもつ場合を扱い、確率 0 の事象での条件付けに潜む問題を指摘します。これが §5.2 の一般的な定義の動機になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">離散・連続での定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">事象と離散確率変数による条件付け</h2>
 
             <p className="leading-relaxed">
-                確率変数 <InlineMath math="Y" /> の値が特定の値 <InlineMath math="y" /> であることがわかったときの、<InlineMath math="X" /> の期待値を定義します。
+                事象 <InlineMath math="B" /> が起こったと知ったときの確率は <InlineMath math="P(\cdot \mid B)" /> でした。この確率測度による期待値が、<InlineMath math="B" /> のもとでの条件付き期待値です。
             </p>
 
-            <ContentBox type="definition" title="Definition 5.1-1 (離散の場合の条件付き期待値)">
-                <p>
-                    離散型確率変数 <InlineMath math="X, Y" /> に対し、<InlineMath math="P(Y = y) > 0" /> であるとき、
-                    <InlineMath math="Y = y" /> という条件の下での <InlineMath math="X" /> の<b>条件付き期待値</b>（conditional expectation）を次で定義する：
-                    <BlockMath math="E[X \mid Y = y] = \sum_x x P(X = x \mid Y = y)" />
-                    これは <InlineMath math="y" /> の関数であり、新たに確率変数 <InlineMath math="E[X \mid Y]" /> を定義する。
-                </p>
+            <ContentBox type="definition" title="Definition 5.1-1 (事象のもとでの条件付き期待値)">
+                <p><InlineMath math="X" /> を可積分な確率変数、<InlineMath math="B" /> を <InlineMath math="P(B) > 0" /> の事象とする。</p>
+                <BlockMath math="E[X \mid B] = \frac{E[X 1_B]}{P(B)}" />
+                <p>を、<InlineMath math="B" /> のもとでの <InlineMath math="X" /> の<b>条件付き期待値（conditional expectation）</b>という。これは確率測度 <InlineMath math="P(\cdot \mid B)" /> に関する <InlineMath math="X" /> の期待値に等しい。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-1 (偶数が出たときのサイコロの目)">
+                <p>公正なサイコロの目を <InlineMath math="X" />、<InlineMath math="B = \{2, 4, 6\}" /> とする。<InlineMath math="E[X 1_B] = (2 + 4 + 6)/6 = 2" />、<InlineMath math="P(B) = 1/2" /> なので</p>
+                <BlockMath math="E[X \mid B] = \frac{2}{1/2} = 4" />
+                <p>である。偶数が出たと分かれば、目の平均は <InlineMath math="7/2" /> から 4 に上がる。同様に奇数のもとでは <InlineMath math="E[X \mid B^c] = 3" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                連続型の場合も、条件付き密度関数を用いることで同様に定義できます。
+                <InlineMath math="Y" /> が離散型なら、<InlineMath math="Y" /> のとりうる各値 <InlineMath math="y" /> について事象 <InlineMath math="\{Y = y\}" /> で条件付けられます。値 <InlineMath math="y" /> に条件付き期待値を対応させる関数に <InlineMath math="Y" /> を代入すると、「<InlineMath math="Y" /> の値を知ったときの <InlineMath math="X" /> の平均」という確率変数が得られます。
             </p>
 
-            <ContentBox type="definition" title="Definition 5.1-2 (連続の場合の条件付き期待値)">
-                <p>
-                    連続型確率変数 <InlineMath math="X, Y" /> が結合密度 <InlineMath math="f(x, y)" /> を持つとし、
-                    条件付き密度関数を <InlineMath math="f_{X \mid Y}(x \mid y) = f(x, y) / f_Y(y)" /> とするとき、
-                    <InlineMath math="Y = y" /> 条件下での <InlineMath math="X" /> の期待値を次で定義する：
-                    <BlockMath math="E[X \mid Y = y] = \int_{-\infty}^\infty x f_{X \mid Y}(x \mid y) dx" />
-                </p>
+            <ContentBox type="definition" title="Definition 5.1-2 (離散型確率変数による条件付き期待値)">
+                <p><InlineMath math="X" /> を可積分、<InlineMath math="Y" /> を離散型とし、<InlineMath math="S_Y = \{y : P(Y = y) > 0\}" /> とする。<InlineMath math="y \in S_Y" /> について</p>
+                <BlockMath math="h(y) = E[X \mid Y = y] = \frac{E[X 1_{\{Y = y\}}]}{P(Y = y)}" />
+                <p>とおき、<InlineMath math="y \notin S_Y" /> では <InlineMath math="h(y) = 0" /> とする。確率変数 <InlineMath math="h(Y)" /> を <InlineMath math="E[X \mid Y]" /> と書き、<InlineMath math="Y" /> による <InlineMath math="X" /> の条件付き期待値という。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的な計算例として、 2 次元の領域上での期待値を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 5.1-1 (2 次元一様分布での条件付き期待値)">
-                <p>
-                    <InlineMath math="(X, Y)" /> が単位正方形 <InlineMath math="[0, 1] \times [0, 1]" /> 上の一様分布に従うとする。
-                    このとき、結合密度は <InlineMath math="f(x, y) = 1" /> であり、周辺密度は共に <InlineMath math="f_X(x) = 1, f_Y(y) = 1" /> である。
-                    条件付き期待値は、
-                    <BlockMath math="E[X \mid Y = y] = \int_0^1 x \cdot \frac{1}{1} dx = \left[ \frac{1}{2}x^2 \right]_0^1 = \frac{1}{2}" />
-                    となり、<InlineMath math="E[X \mid Y]" /> は定数 <InlineMath math="1/2" /> となる。これは <InlineMath math="X" /> と <InlineMath math="Y" /> が独立であることに対応している。
-                </p>
+            <ContentBox type="example" title="Example 5.1-2 (目の和による条件付け)">
+                <p>公正なサイコロを独立に 2 回投げ、目を <InlineMath math="X_1, X_2" />、和を <InlineMath math="S = X_1 + X_2" /> とする。<InlineMath math="(X_1, X_2)" /> と <InlineMath math="(X_2, X_1)" /> は同じ結合分布をもち、<InlineMath math="S" /> は入れ替えで変わらないので、<InlineMath math="E[X_1 1_{\{S = s\}}] = E[X_2 1_{\{S = s\}}]" /> である。2 つを足すと <InlineMath math="E[S 1_{\{S = s\}}] = s\,P(S = s)" /> なので</p>
+                <BlockMath math="E[X_1 \mid S = s] = \frac{s}{2}, \qquad E[X_1 \mid S] = \frac{S}{2}" />
+                <p>である。たとえば和が 10 なら、1 個目の目の条件付き平均は 5 である（実際、<InlineMath math="(4,6), (5,5), (6,4)" /> の平均は 5 である）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -60,57 +50,113 @@ export default function ElementaryConditionalExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">全期待値の法則</h2>
 
             <p className="leading-relaxed">
-                条件付き期待値を用いると、全体の期待値を段階的に計算することが可能です。この強力な道具を「全期待値の法則」と呼びます。
+                <InlineMath math="Y" /> の各値ごとの条件付き平均を、<InlineMath math="Y" /> の分布で平均し直すと、もとの平均に戻ります。これは全確率の公式（Theorem 1.4-1）の期待値版です。次の定理では、<InlineMath math="Y" /> についての任意の事象の上で積分が一致する、というより強い形で述べます。この形が §5.2 の一般的定義の出発点になります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.1-1 (全期待値の法則)">
-                <p>
-                    確率変数 <InlineMath math="X" /> が可積分であるとき、次が成り立つ：
-                    <BlockMath math="E[X] = E[E[X \mid Y]]" />
-                    これは「タワー性」の最も初等的な形である。
-                </p>
+                <p>Definition 5.1-2 の記号のもとで、<InlineMath math="h(Y)" /> は可積分であり、すべてのボレル集合 <InlineMath math="B" /> について</p>
+                <BlockMath math="E[X 1_{\{Y \in B\}}] = E[h(Y) 1_{\{Y \in B\}}]" />
+                <p>が成り立つ。とくに <InlineMath math="E[X] = E\big[E[X \mid Y]\big]" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    離散型の場合について、右辺の期待値の定義に沿って計算する。
-                    <BlockMath math="\begin{aligned} E[E[X \mid Y]] &= \sum_y E[X \mid Y = y] P(Y = y) \\ &= \sum_y \left( \sum_x x P(X = x \mid Y = y) \right) P(Y = y) \\ &= \sum_y \sum_x x \frac{P(X = x, Y = y)}{P(Y = y)} P(Y = y) \\ &= \sum_x x \sum_y P(X = x, Y = y) \\ &= \sum_x x P(X = x) = E[X] \end{aligned}" />
-                    となり、全確率の公式と同様の計算手順で導かれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="S_Y" /> は可算集合で <InlineMath math="P(Y \in S_Y) = 1" /> なので、事象 <InlineMath math="\{Y \in B\}" /> は、零集合を除いて互いに素な事象 <InlineMath math="\{Y = y\}" />（<InlineMath math="y \in B \cap S_Y" />）の和である。まず可積分性を示す。<InlineMath math="|h(y)|P(Y = y) \le E[|X| 1_{\{Y = y\}}]" /> なので</p>
+                <BlockMath math="\begin{aligned} E|h(Y)| &= \sum_{y \in S_Y} |h(y)|P(Y = y) \\ &\le \sum_{y \in S_Y} E[|X| 1_{\{Y = y\}}] = E|X| \end{aligned}" />
+                <p>である（最後の等号は単調収束定理による項別積分）。次に、<InlineMath math="X" /> が可積分なので、優収束定理（Theorem 3.2-2）により期待値は互いに素な事象について項別に分けられ</p>
+                <BlockMath math="\begin{aligned} E[X 1_{\{Y \in B\}}] &= \sum_{y \in B \cap S_Y} E[X 1_{\{Y = y\}}] \\ &= \sum_{y \in B \cap S_Y} h(y)P(Y = y) \\ &= E[h(Y) 1_{\{Y \in B\}}] \end{aligned}" />
+                <p>となる。<InlineMath math="B = \mathbb{R}" /> とすれば最後の主張が得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この法則は、パラメータが確率的に変動するような二段構えのモデルにおいて非常に有効です。
+                全期待値の法則の典型的な使い方は、「まず何かの値を固定して平均を求め、次にそれを平均する」という 2 段階の計算です。
             </p>
 
-            <ContentBox type="example" title="Example 5.1-2 (全期待値の法則の応用)">
-                <p>
-                    あるコインの表が出る確率 <InlineMath math="p" /> が、まず <InlineMath math="[0, 1]" /> 上の一様乱数によって選ばれるとする。
-                    その後、そのコインを <InlineMath math="n" /> 回投げたときの表の回数を <InlineMath math="X" /> とするとき、期待値 <InlineMath math="E[X]" /> を求めたい。
-                </p>
-                <p>
-                    <InlineMath math="p" /> が固定されているとき、<InlineMath math="X" /> は二項分布に従うため、<InlineMath math="E[X \mid p] = np" /> である。
-                    全期待値の法則より、
-                    <BlockMath math="E[X] = E[E[X \mid p]] = E[np] = n E[p] = n \cdot \frac{1}{2} = \frac{n}{2}" />
-                    となり、直接計算するよりもはるかに簡潔に求めることができる。
-                </p>
+            <ContentBox type="example" title="Example 5.1-3 (ランダムな個数の和)">
+                <p>ある店に 1 日に来る客の数を <InlineMath math="N \sim \mathrm{Po}(\lambda)" />、<InlineMath math="i" /> 番目の客の購入額を <InlineMath math="X_i" /> とし、<InlineMath math="N, X_1, X_2, \ldots" /> は独立で、<InlineMath math="X_i" /> は平均 <InlineMath math="m" /> の同じ分布に従うとする。売上は <InlineMath math="S_N = \sum_{i=1}^N X_i" /> である。</p>
+                <p><InlineMath math="n \ge 0" /> について、<InlineMath math="X_i" /> と <InlineMath math="1_{\{N = n\}}" /> は独立なので、Theorem 4.3-1 と期待値の線形性より</p>
+                <BlockMath math="E[S_N 1_{\{N = n\}}] = \sum_{i=1}^n E[X_i 1_{\{N = n\}}] = nm\,P(N = n)" />
+                <p>である。よって <InlineMath math="E[S_N \mid N] = Nm" /> となる。同様にして <InlineMath math="E|S_N| \le \lambda E|X_1| < \infty" /> もわかるので、Theorem 5.1-1 より</p>
+                <BlockMath math="E[S_N] = E[Nm] = \lambda m" />
+                <p>である。これはワルドの等式とよばれる結果の特別な場合である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-4 (第 1 回の試行による場合分け)">
+                <p>成功確率 <InlineMath math="p" />（<InlineMath math="0 < p < 1" />、<InlineMath math="q = 1 - p" />）の独立な試行を、初めて成功するまでくり返す。その回数 <InlineMath math="T" /> は <InlineMath math="P(T = k) = q^{k-1}p" /> に従い、<InlineMath math="E[T] < \infty" /> である。第 1 回が成功なら 1、失敗なら 0 となる確率変数を <InlineMath math="Y" /> とする。</p>
+                <p><InlineMath math="\{Y = 1\} = \{T = 1\}" /> なので <InlineMath math="E[T \mid Y = 1] = 1" /> である。一方 <InlineMath math="k \ge 2" /> について <InlineMath math="P(T = k, Y = 0) = q \cdot q^{k-2}p = q\,P(T = k - 1)" /> なので</p>
+                <BlockMath math="E[T 1_{\{Y = 0\}}] = q\sum_{j \ge 1} (j + 1)P(T = j) = q(E[T] + 1)" />
+                <p>であり、<InlineMath math="E[T \mid Y = 0] = 1 + E[T]" /> となる。失敗すれば 1 回を費やして振り出しに戻る、という直感どおりである。全期待値の法則より</p>
+                <BlockMath math="E[T] = p \cdot 1 + q(1 + E[T])" />
+                <p>となり、これを解くと <InlineMath math="E[T] = 1/p" /> である。級数を直接計算せずに平均が求まる。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">密度による条件付け</h2>
+
+            <p className="leading-relaxed">
+                <InlineMath math="Y" /> が密度をもつ場合、各 <InlineMath math="y" /> について <InlineMath math="P(Y = y) = 0" /> なので、Definition 5.1-2 はそのままでは使えません。そこで、確率の比の代わりに密度の比を使います。
+            </p>
+
+            <ContentBox type="definition" title="Definition 5.1-3 (条件付き密度)">
+                <p><InlineMath math="(X, Y)" /> が結合密度 <InlineMath math="f(x, y)" /> をもち、<InlineMath math="Y" /> の周辺密度を <InlineMath math="f_Y" /> とする。<InlineMath math="f_Y(y) > 0" /> となる <InlineMath math="y" /> について</p>
+                <BlockMath math="f_{X \mid Y}(x \mid y) = \frac{f(x, y)}{f_Y(y)}" />
+                <p>を、<InlineMath math="Y = y" /> が与えられたときの <InlineMath math="X" /> の<b>条件付き密度（conditional density）</b>という。<InlineMath math="X" /> が可積分なら</p>
+                <BlockMath math="h(y) = E[X \mid Y = y] = \int_{-\infty}^{\infty} x\,f_{X \mid Y}(x \mid y)\,dx" />
+                <p>とおき（積分が絶対収束しない <InlineMath math="y" /> や <InlineMath math="f_Y(y) = 0" /> の <InlineMath math="y" /> では <InlineMath math="h(y) = 0" /> とする）、<InlineMath math="E[X \mid Y] = h(Y)" /> と書く。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 5.1-5 (結合密度 <InlineMath math="x + y" /> の場合)</span>}>
+                <p><InlineMath math="f(x, y) = x + y" />（<InlineMath math="[0,1]^2" /> 上）では <InlineMath math="f_Y(y) = y + 1/2" /> なので、<InlineMath math="0 \le y \le 1" /> について <InlineMath math="f_{X \mid Y}(x \mid y) = (x + y)/(y + 1/2)" />（<InlineMath math="0 \le x \le 1" />）である。よって</p>
+                <BlockMath math="\begin{aligned} E[X \mid Y = y] &= \frac{\int_0^1 x(x + y)\,dx}{y + 1/2} \\ &= \frac{1/3 + y/2}{y + 1/2} = \frac{2 + 3y}{3 + 6y} \end{aligned}" />
+                <p>である。<InlineMath math="y = 0" /> では <InlineMath math="2/3" />、<InlineMath math="y = 1" /> では <InlineMath math="5/9" /> で、<InlineMath math="y" /> が大きいほど <InlineMath math="X" /> の条件付き平均は小さくなる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                このように、条件付き期待値は「部分的な情報に基づいた予測」として非常に直感的です。
-                しかし、より複雑な情報（σ-加法族）に対する条件付けを扱うには、測度論に基づく一般化が必要となります。
-                次節では、ラドン・ニコディム定理を用いた高度な定義へと進みます。
+                密度の場合にも、全期待値の法則が同じ形で成り立ちます。証明では、フビニの定理で積分の順序を入れ替えます。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="proposition" title="Proposition 5.1-1 (密度の場合の全期待値の法則)">
+                <p>Definition 5.1-3 の記号のもとで、<InlineMath math="h(Y)" /> は可積分であり、すべてのボレル集合 <InlineMath math="B" /> について</p>
+                <BlockMath math="E[X 1_{\{Y \in B\}}] = E[h(Y) 1_{\{Y \in B\}}]" />
+                <p>が成り立つ。とくに <InlineMath math="E[X] = E[h(Y)]" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>トネリの定理（3-3 Theorem 5.3-1）より <InlineMath math="\int\!\!\int |x| f(x, y)\,dx\,dy = E|X| < \infty" /> なので、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = \int x f(x, y)\,dx" /> は絶対収束する。<InlineMath math="f_Y(y) = 0" /> なら、ほとんどすべての <InlineMath math="x" /> で <InlineMath math="f(x, y) = 0" /> なので <InlineMath math="g(y) = 0" /> である。よって、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = h(y)f_Y(y)" /> となる。</p>
+                <p>フビニの定理（3-3 Theorem 5.4-1）で <InlineMath math="x" /> から積分すると</p>
+                <BlockMath math="\begin{aligned} E[X 1_{\{Y \in B\}}] &= \int_B \Big(\int_{-\infty}^{\infty} x f(x, y)\,dx\Big) dy \\ &= \int_B h(y) f_Y(y)\,dy = E[h(Y) 1_{\{Y \in B\}}] \end{aligned}" />
+                <p>となる（最後の等号は Corollary 3.1-1）。可積分性も、<InlineMath math="|h(y)|f_Y(y) \le \int |x| f(x, y)\,dx" /> を積分すれば <InlineMath math="E|h(Y)| \le E|X|" /> として得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                条件付き密度を求めてから平均すると、周辺密度を経由せずに期待値が求まることがあります。
+            </p>
+
+            <ContentBox type="example" title="Example 5.1-6 (三角形上の一様分布)">
+                <p><InlineMath math="(X, Y)" /> が三角形 <InlineMath math="\{0 < x < y < 1\}" /> 上の一様分布（密度 2）に従うとする。<InlineMath math="f_Y(y) = \int_0^y 2\,dx = 2y" />（<InlineMath math="0 < y < 1" />）なので</p>
+                <BlockMath math="f_{X \mid Y}(x \mid y) = \frac{2}{2y} = \frac{1}{y} \quad (0 < x < y)" />
+                <p>である。つまり <InlineMath math="Y = y" /> のもとで <InlineMath math="X" /> は <InlineMath math="U(0, y)" /> に従い、<InlineMath math="E[X \mid Y] = Y/2" /> である。Proposition 5.1-1 より</p>
+                <BlockMath math="E[X] = E\Big[\frac{Y}{2}\Big] = \frac{1}{2}\int_0^1 y \cdot 2y\,dy = \frac{1}{3}" />
+                <p>である。周辺密度 <InlineMath math="f_X(x) = 2(1 - x)" /> から直接計算しても <InlineMath math="\int_0^1 2x(1 - x)\,dx = 1/3" /> となり、一致する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                密度による条件付けは便利ですが、確率 0 の事象 <InlineMath math="\{Y = y\}" /> で条件付けていることには注意が必要です。
+            </p>
+
+            <ContentBox type="remark" title="確率 0 の事象による条件付け（ボレルの逆説）">
+                <p>球面上の一様な点を考え、緯度を <InlineMath math="\Theta" />、経度を <InlineMath math="\Phi" /> とします。赤道（<InlineMath math="\Theta = 0" />）で条件付けると、経度の条件付き分布は一様です。一方、子午線（<InlineMath math="\Phi = 0" /> または <InlineMath math="\Phi = \pi" /> となる大円）で条件付けると、緯度の条件付き密度は <InlineMath math="\cos\theta" /> に比例し、一様になりません。どちらも同じ「大円」の上での条件付けなのに、答えが異なります。</p>
+                <p>原因は、確率 0 の事象そのものに条件付き分布を割り当てることができず、どの確率変数の値として近似するかによって結果が変わることにあります。意味をもつのは、個々の値 <InlineMath math="y" /> での値ではなく、関数 <InlineMath math="h" /> を確率変数 <InlineMath math="h(Y)" /> とみたときの全体としての振る舞い、つまり Proposition 5.1-1 の積分の等式です。§5.2 では、この等式そのものを条件付き期待値の定義に採用します。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>初等的な条件付き期待値は、離散型は総和、連続型は積分を用いて定義される。</li>
-                    <li>条件付き期待値 <InlineMath math="E[X \mid Y]" /> は、それ自体が情報量 <InlineMath math="Y" /> に依存する新しい確率変数である。</li>
-                    <li>全期待値の法則 <InlineMath math="E[X] = E[E[X \mid Y]]" /> は、全体の平均を条件付きの平均の平均として計算できることを保証する。</li>
+                    <li>正の確率の事象 <InlineMath math="B" /> のもとでの条件付き期待値は <InlineMath math="E[X 1_B]/P(B)" /> である。</li>
+                    <li>離散型の <InlineMath math="Y" /> については各値で条件付け、<InlineMath math="E[X \mid Y] = h(Y)" /> を確率変数とみなす。</li>
+                    <li>全期待値の法則 <InlineMath math="E[X 1_{\{Y \in B\}}] = E[h(Y) 1_{\{Y \in B\}}]" />、とくに <InlineMath math="E[X] = E[E[X \mid Y]]" /> が成り立ち、場合分けによる計算に使える。</li>
+                    <li>密度をもつ場合は条件付き密度 <InlineMath math="f(x, y)/f_Y(y)" /> を使う。確率 0 の事象での条件付けは曖昧なので、積分の等式に基づく一般的定義が必要になる。</li>
                 </ul>
             </ContentBox>
         </section>

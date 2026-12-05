@@ -5,101 +5,110 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function FourierSeriesGeneralPeriod() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前章では周期 <InlineMath math="2\pi" /> の関数について詳しく学びましたが、現実の世界で扱う信号や物理現象の周期は必ずしも <InlineMath math="2\pi" /> とは限りません。本節では、周期が一般の <InlineMath math="2L" /> （<InlineMath math="L > 0" />）である場合にフーリエ級数をどのように拡張するかを学びます。これは、変数変換というシンプルな数学的操作によって、これまでの議論がそのまま適用できることを示しています。
+            <p className="leading-relaxed">
+                Chapter 1 では周期 <InlineMath math="2\pi" /> の関数を扱いました。応用では、長さ <InlineMath math="L" /> の弦や棒のように、周期が <InlineMath math="2\pi" /> でない状況が普通です。この節では、変数の拡大縮小によって一般の周期 <InlineMath math="2L" /> の場合を周期 <InlineMath math="2\pi" /> の場合に帰着させ、Chapter 1 の結果がそのまま使えることを確かめます。また、区間上で与えられた関数を周期関数に延長する方法を扱います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">周期 2L のフーリエ係数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">周期 <InlineMath math="2L" /> のフーリエ係数</h2>
 
-            <p>
-                周期 <InlineMath math="2L" /> の関数 <InlineMath math="f(x)" /> を考える際、変数変換 <InlineMath math="x = \frac{L}{\pi}t" /> を行うと、<InlineMath math="t" /> については周期 <InlineMath math="2\pi" /> の関数とみなせます。この関係を利用して、一般周期のフーリエ係数を導きます。
+            <p className="leading-relaxed">
+                周期 <InlineMath math="2L" /> の関数を展開するには、基底として同じ周期を持つ指数関数 <InlineMath math="e^{in\pi x/L}" /> を使います。これらは <InlineMath math="[-L, L]" /> 上で直交し、<InlineMath math="\int_{-L}^{L}|e^{in\pi x/L}|^2\,dx = 2L" /> です。
             </p>
 
-            <ContentBox type="definition" title="Definition 2.1-1 (周期 2L のフーリエ級数)">
-                <p>
-                    周期 <InlineMath math="2L" /> の関数 <InlineMath math="f(x)" /> のフーリエ級数と係数は、次のように定義される。
-                </p>
-                <BlockMath math="\begin{aligned} f(x) &\sim \sum_{n=-\infty}^{\infty} c_n e^{i \frac{n\pi x}{L}} \\ &= \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos \frac{n\pi x}{L} + b_n \sin \frac{n\pi x}{L} \right) \end{aligned}" />
-                <p>
-                    ここで、各係数は以下の積分によって求められる。
-                </p>
-                <BlockMath math="\begin{aligned} c_n &= \frac{1}{2L} \int_{-L}^{L} f(x) e^{-i \frac{n\pi x}{L}} dx \\ a_n &= \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{n\pi x}{L} dx \\ b_n &= \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{n\pi x}{L} dx \end{aligned}" />
+            <ContentBox type="definition" title={<span>Definition 2.1-1 (周期 <InlineMath math="2L" /> のフーリエ係数)</span>}>
+                <p><InlineMath math="L > 0" /> とし、<InlineMath math="f" /> を周期 <InlineMath math="2L" /> の関数で <InlineMath math="[-L, L]" /> 上可積分なものとする。</p>
+                <BlockMath math="c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}\,dx \quad (n \in \mathbb{Z})" />
+                <p>を <InlineMath math="f" /> の複素フーリエ係数といい、</p>
+                <BlockMath math="\begin{aligned} a_n &= \frac{1}{L}\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,dx, \\ b_n &= \frac{1}{L}\int_{-L}^{L}f(x)\sin\frac{n\pi x}{L}\,dx \end{aligned}" />
+                <p>を実フーリエ係数という。フーリエ級数は次の形である。</p>
+                <BlockMath math="\begin{aligned} f(x) &\sim \sum_{n\in\mathbb{Z}}c_n e^{in\pi x/L} \\ &= \frac{a_0}{2} + \sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right) \end{aligned}" />
             </ContentBox>
 
-            <p>
-                具体的な関数を使って、周期 <InlineMath math="2L" /> での展開を計算してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-1 (f(x) = x² の展開)">
-                <p>
-                    区間 <InlineMath math="[-L, L]" /> で定義された <InlineMath math="f(x) = x^2" /> を周期 <InlineMath math="2L" /> で拡張した関数のフーリエ級数を求めます。これは偶関数なので、<InlineMath math="b_n = 0" /> です。
-                </p>
-                <p>
-                    まず、定数項（平均値）は：
-                </p>
-                <BlockMath math="a_0 = \frac{1}{L} \int_{-L}^{L} x^2 dx = \frac{2}{L} \left[ \frac{x^3}{3} \right]_0^L = \frac{2L^2}{3}" />
-                <p>
-                    次に、余弦係数 <InlineMath math="a_n" /> を部分積分を 2 回繰り返して求めます：
-                </p>
-                <BlockMath math="\begin{aligned} a_n &= \frac{1}{L} \int_{-L}^{L} x^2 \cos \frac{n\pi x}{L} dx = \frac{2}{L} \int_0^L x^2 \cos \frac{n\pi x}{L} dx \\ &= \frac{2}{L} \left( \left[ x^2 \frac{L}{n\pi} \sin \frac{n\pi x}{L} \right]_0^L - \int_0^L 2x \frac{L}{n\pi} \sin \frac{n\pi x}{L} dx \right) \\ &= -\frac{4}{n\pi} \left( \left[ x \left( -\frac{L}{n\pi} \right) \cos \frac{n\pi x}{L} \right]_0^L + \int_0^L \frac{L}{n\pi} \cos \frac{n\pi x}{L} dx \right) \\ &= \frac{4L^2}{n^2\pi^2} \cos n\pi = \frac{4L^2 (-1)^n}{n^2\pi^2} \end{aligned}" />
-                <p>
-                    したがって、展開式は次のようになります。
-                </p>
-                <BlockMath math="x^2 \sim \frac{L^2}{3} + \frac{4L^2}{\pi^2} \sum_{n=1}^{\infty} \frac{(-1)^n}{n^2} \cos \frac{n\pi x}{L}" />
+            <ContentBox type="example" title={<span>Example 2.1-1 (周期 2 の <InlineMath math="x^2" /> の展開)</span>}>
+                <p><InlineMath math="f(x) = x^2" />（<InlineMath math="-1 \le x \le 1" />）を周期 2 で延長する（<InlineMath math="L = 1" />）。偶関数なので <InlineMath math="b_n = 0" /> であり、<InlineMath math="a_0 = \int_{-1}^{1}x^2\,dx = \frac{2}{3}" /> である。<InlineMath math="n \ge 1" /> では <InlineMath math="t = \pi x" /> と置換し、Example 1.2-6 の計算 <InlineMath math="\int_0^\pi t^2\cos nt\,dt = 2\pi(-1)^n/n^2" /> を使うと</p>
+                <BlockMath math="\begin{aligned} a_n &= 2\int_0^1 x^2\cos n\pi x\,dx \\ &= \frac{2}{\pi^3}\int_0^{\pi}t^2\cos nt\,dt = \frac{4(-1)^n}{\pi^2n^2} \end{aligned}" />
+                <p>となる。よって次の対応が得られる。</p>
+                <BlockMath math="x^2 \sim \frac{1}{3} + \frac{4}{\pi^2}\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos n\pi x" />
             </ContentBox>
 
-            <p>
-                この結果に特定の値を代入することで、再び興味深い級数公式を得ることができます。
+            <p className="leading-relaxed">
+                Example 2.1-1 の計算で見たように、変数変換 <InlineMath math="t = \pi x/L" /> によって周期 <InlineMath math="2\pi" /> の場合の計算に帰着できます。これを一般的に述べます。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-2 (f(x) = |x| とバーゼル問題（別証）)">
-                <p>
-                    区間 <InlineMath math="[-L, L]" /> の <InlineMath math="f(x) = |x|" /> を展開し、端点 <InlineMath math="x=L" /> を代入すると、前節でも触れたバーゼル問題の別の証明が得られます。
-                </p>
-                <p>
-                    <InlineMath math="f(x) = |x|" /> の展開において、<InlineMath math="a_0 = L" />、<InlineMath math="a_n = \frac{2L( (-1)^n - 1 )}{n^2 \pi^2}" />（<InlineMath math="n" /> が奇数のときのみ残る）となります。
-                </p>
-                <BlockMath math="\begin{aligned} L &= \frac{L}{2} + \sum_{n: \text{odd}} \frac{-4L}{n^2\pi^2} \cos n\pi = \frac{L}{2} + \frac{4L}{\pi^2} \sum_{k=1}^{\infty} \frac{1}{(2k-1)^2} \\ &\implies \sum_{k=1}^{\infty} \frac{1}{(2k-1)^2} = \frac{\pi^2}{8} \end{aligned}" />
-                <p>
-                    この奇数項の和から、全体の和 <InlineMath math="\sum 1/n^2 = \pi^2/6" /> を導くことができます。
-                </p>
+            <ContentBox type="proposition" title={<span>Proposition 2.1-1 (周期 <InlineMath math="2\pi" /> への帰着)</span>}>
+                <p><InlineMath math="f" /> を周期 <InlineMath math="2L" /> の関数とし、<InlineMath math="g(t) = f(Lt/\pi)" /> とおく。</p>
+                <p>(1) <InlineMath math="g" /> は周期 <InlineMath math="2\pi" /> を持ち、<InlineMath math="g" /> の係数（Definition 1.1-1）は <InlineMath math="f" /> の係数（Definition 2.1-1）と一致する。部分和について <InlineMath math="S_N f(x) = S_N g(\pi x/L)" /> である。</p>
+                <p>(2) <InlineMath math="f" /> が区分的 <InlineMath math="C^1" /> 級ならば、すべての <InlineMath math="x" /> で <InlineMath math="S_N f(x) \to (f(x+0) + f(x-0))/2" /> である。</p>
+                <p>(3) <InlineMath math="\int_{-L}^{L}|f|^2 < \infty" /> ならば、次のパーセバルの等式が成り立ち、<InlineMath math="\int_{-L}^{L}|f - S_N f|^2 \to 0" /> である。</p>
+                <BlockMath math="\frac{1}{2L}\int_{-L}^{L}|f(x)|^2\,dx = \sum_{n\in\mathbb{Z}}|c_n|^2" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="g(t + 2\pi) = f(Lt/\pi + 2L) = g(t)" /> である。<InlineMath math="x = Lt/\pi" /> と置換すると <InlineMath math="dx = (L/\pi)\,dt" /> なので</p>
+                <BlockMath math="\begin{aligned} &\frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}\,dx \\ &= \frac{1}{2L}\cdot\frac{L}{\pi}\int_{-\pi}^{\pi}g(t)e^{-int}\,dt \\ &= \frac{1}{2\pi}\int_{-\pi}^{\pi}g(t)e^{-int}\,dt \end{aligned}" />
+                <p>となり、係数が一致する。部分和は係数と <InlineMath math="e^{in\pi x/L} = e^{int}" />（<InlineMath math="t = \pi x/L" />）で作られるので、<InlineMath math="S_N f(x) = S_N g(\pi x/L)" /> である。</p>
+                <p>(2) <InlineMath math="f" /> が区分的 <InlineMath math="C^1" /> 級なら <InlineMath math="g" /> もそうであり、<InlineMath math="g(t \pm 0) = f(x \pm 0)" /> である。(1) とディリクレの定理（Theorem 1.2-1）から従う。</p>
+                <p>(3) 同じ置換で <InlineMath math="\frac{1}{2L}\int_{-L}^{L}|f|^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}|g|^2" />、<InlineMath math="\int_{-L}^{L}|f - S_N f|^2 = \frac{L}{\pi}\int_{-\pi}^{\pi}|g - S_N g|^2" /> である。Theorem 1.3-1 と Theorem 1.3-2 を <InlineMath math="g" /> に適用すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                周期を変えても、代入によって級数の和を求める手法はそのまま使えます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 2.1-2 (<InlineMath math="|x|" /> の展開とバーゼル問題)</span>}>
+                <p><InlineMath math="f(x) = |x|" />（<InlineMath math="-L \le x \le L" />）を周期 <InlineMath math="2L" /> で延長する。偶関数なので <InlineMath math="b_n = 0" />、<InlineMath math="a_0 = \frac{1}{L}\int_{-L}^{L}|x|\,dx = L" /> である。<InlineMath math="n \ge 1" /> では部分積分により</p>
+                <BlockMath math="a_n = \frac{2}{L}\int_0^{L}x\cos\frac{n\pi x}{L}\,dx = \frac{2L}{\pi^2n^2}\big((-1)^n - 1\big)" />
+                <p>であり、奇数 <InlineMath math="n" /> で <InlineMath math="-4L/(\pi^2n^2)" />、偶数で 0 である。<InlineMath math="f" /> は連続で区分的 <InlineMath math="C^1" /> 級なので、Proposition 2.1-1 (2) より <InlineMath math="x = 0" /> で</p>
+                <BlockMath math="0 = \frac{L}{2} - \frac{4L}{\pi^2}\sum_{n\ \text{odd}}\frac{1}{n^2}" />
+                <p>となり、<InlineMath math="\sum_{n\ \text{odd}}1/n^2 = \pi^2/8" /> を得る（<InlineMath math="L" /> によらない）。<InlineMath math="S = \sum_{n=1}^\infty 1/n^2" /> とおくと、偶数項の和は <InlineMath math="S/4" /> なので <InlineMath math="S = \pi^2/8 + S/4" /> であり、<InlineMath math="S = \pi^2/6" /> が再び得られる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有界区間の周期延長と応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">区間上の関数と周期延長</h2>
 
-            <p>
-                周期関数の解析であるフーリエ級数が、なぜ周期を持たない（一般の有界区間上の）物理学的な境界値問題でこれほどまでに重宝されるのでしょうか。
+            <p className="leading-relaxed">
+                応用では、関数は有限区間の上でしか与えられないことが多くあります。そのような関数にフーリエ級数を使うには、まず周期関数に延ばします。
             </p>
 
-            <ContentBox type="remark" title="周期延長の意義：固有関数としての視点">
-                <p>
-                    ある有界区間 <InlineMath math="[0, L]" /> で定義された関数を、ダミーとして <InlineMath math="[-L, 0]" /> に拡張し、それを周期全体に繰り返す「周期延長」を考えます。すると、この拡張された関数のフーリエ級数は、元の区間 <InlineMath math="[0, L]" /> において微分方程式の解（固有関数）を構成するための強力な基底となります。
-                </p>
+            <ContentBox type="definition" title="Definition 2.1-2 (周期延長)">
+                <p><InlineMath math="f" /> を区間 <InlineMath math="[-L, L)" /> 上の関数とする。各 <InlineMath math="x \in \mathbb{R}" /> に対して <InlineMath math="x - 2kL \in [-L, L)" /> となる整数 <InlineMath math="k" /> がただ1つあるので、</p>
+                <BlockMath math="\tilde{f}(x) = f(x - 2kL)" />
+                <p>と定める。<InlineMath math="\tilde{f}" /> を <InlineMath math="f" /> の<b>周期延長（periodic extension）</b>という。<InlineMath math="\tilde{f}" /> は周期 <InlineMath math="2L" /> を持ち、<InlineMath math="[-L, L)" /> 上で <InlineMath math="f" /> に一致する。以下、<InlineMath math="f" /> のフーリエ級数といえば <InlineMath math="\tilde{f}" /> のフーリエ級数を指す。</p>
             </ContentBox>
 
-            <p>
-                特に偏微分方程式の初期値・境界値問題において、この手法は本質的な役割を果たします。
+            <ContentBox type="example" title="Example 2.1-3 (のこぎり波)">
+                <p><InlineMath math="f(x) = x" />（<InlineMath math="-L \le x < L" />）の周期延長は、傾き 1 で上昇し <InlineMath math="x = L, 3L, \ldots" /> で <InlineMath math="L" /> から <InlineMath math="-L" /> へ跳ぶ「のこぎり波」である。<InlineMath math="g(t) = f(Lt/\pi) = (L/\pi)t" /> なので、Proposition 2.1-1 (1) と Example 1.1-6 から</p>
+                <BlockMath math="b_n = \frac{L}{\pi}\cdot\frac{2(-1)^{n+1}}{n}, \qquad a_n = 0" />
+                <p>である。跳びの点 <InlineMath math="x = L" /> では、部分和は左右極限の平均 <InlineMath math="(L + (-L))/2 = 0" /> に収束する（実際、すべての項 <InlineMath math="\sin n\pi" /> が 0 である）。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 2.1-4 (<InlineMath math="e^x" /> の展開と係数の減衰)</span>}>
+                <p><InlineMath math="f(x) = e^x" />（<InlineMath math="-\pi \le x < \pi" />）を周期 <InlineMath math="2\pi" /> で延長する。<InlineMath math="e^{\pm in\pi} = (-1)^n" /> より</p>
+                <BlockMath math="\begin{aligned} c_n &= \frac{1}{2\pi}\int_{-\pi}^{\pi}e^{(1-in)x}\,dx \\ &= \frac{1}{2\pi}\cdot\frac{(-1)^n(e^{\pi} - e^{-\pi})}{1 - in} \\ &= \frac{(-1)^n\sinh\pi}{\pi(1 - in)} \end{aligned}" />
+                <p>である。<InlineMath math="|c_n| = \frac{\sinh\pi}{\pi\sqrt{1 + n^2}}" /> は <InlineMath math="1/|n|" /> 程度でしか減衰しない。<InlineMath math="e^x" /> 自体は滑らかでも、周期延長が <InlineMath math="x = \pi" /> で跳ぶからである。</p>
+                <p><InlineMath math="x = \pi" /> では、ディリクレの定理より部分和は <InlineMath math="(e^{\pi} + e^{-\pi})/2 = \cosh\pi" /> に収束する。<InlineMath math="c_ne^{in\pi} = \frac{\sinh\pi}{\pi}\cdot\frac{1 + in}{1 + n^2}" /> であり、対称な部分和では虚部が打ち消し合うので</p>
+                <BlockMath math="\cosh\pi = \frac{\sinh\pi}{\pi}\sum_{n\in\mathbb{Z}}\frac{1}{1 + n^2}" />
+                <p>となる。よって <InlineMath math="\sum_{n\in\mathbb{Z}}\frac{1}{1 + n^2} = \pi\coth\pi \approx 3.153" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Example 2.1-4 が示すように、周期延長の仕方は係数の性質に大きく影響します。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-3 (熱方程式への適用予告)">
-                <p>
-                    長さ <InlineMath math="L" /> の棒の熱伝導を記述する熱方程式 <InlineMath math="u_t = \kappa u_{xx}" /> を考えます。両端の温度が 0 に保たれているという条件（ディリクレ境界条件）の下では、解は次のような正弦級数の形をとります。
-                </p>
-                <BlockMath math="u(x, t) = \sum_{n=1}^{\infty} b_n e^{-\kappa \left( \frac{n\pi}{L} \right)^2 t} \sin \frac{n\pi x}{L}" />
-                <p>
-                    ここで、係数 <InlineMath math="b_n" /> は初期温度分布をフーリエ展開することによって決定されます。高次の成分ほど、時間の経過とともに指数関数的に速く消散していくという物理的な平滑化現象が、この数式から明確に読み取れます。
-                </p>
+            <ContentBox type="remark" title="周期延長の連続性と係数の減衰">
+                <p>区間上の関数 <InlineMath math="f" /> がどれほど滑らかでも、<InlineMath math="f(-L) \neq \lim_{x\to L-0}f(x)" /> なら周期延長には跳びが生じ、係数は <InlineMath math="1/|n|" /> 程度でしか減衰せず、ギブス現象（§1.4）も現れます。端点の値がそろっていれば延長は連続になり、係数の減衰が速くなります（§2.3）。区間 <InlineMath math="[0, L]" /> 上の境界値問題では、延長の仕方を問題の境界条件に合わせて選ぶことができ、それが次節の正弦展開と余弦展開です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>周期 <InlineMath math="2L" /> の関数は、変数変換によって周期 <InlineMath math="2\pi" /> の形式と同様のフーリエ級数を構成できる。</li>
-                    <li>基底関数は <InlineMath math="e^{i n\pi x / L}" /> （複素形式）または <InlineMath math="\cos(n\pi x / L), \sin(n\pi x / L)" /> （実形式）となる。</li>
-                    <li>有界区間上の問題を解くために、人工的に周期関数として扱う「周期延長」の手法が物理学や工学で極めて重要である。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>周期 <InlineMath math="2L" /> の関数は基底 <InlineMath math="e^{in\pi x/L}" /> で展開し、係数は <InlineMath math="c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx" /> で与えられる。</li>
+                    <li>変数変換 <InlineMath math="t = \pi x/L" /> により周期 <InlineMath math="2\pi" /> の場合に帰着し、ディリクレの定理やパーセバルの等式がそのまま成り立つ。</li>
+                    <li>区間上の関数は周期延長してから展開する。延長に跳びがあると係数の減衰は遅い。</li>
+                    <li>代入によって <InlineMath math="\sum 1/n^2 = \pi^2/6" /> や <InlineMath math="\sum 1/(1+n^2) = \pi\coth\pi" /> などの和が求まる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -6,211 +6,122 @@ export default function Exercises3_6_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        変分問題における「自然境界条件（Natural Boundary Condition）」とは何か、簡潔に説明せよ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> を、<InlineMath math="u(a) = \alpha" /> だけを指定し右端を自由にしたクラスで考える。停留関数が E-L 方程式のほかに満たす条件を述べよ。また、その条件を何と呼ぶか答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            端点での関数の値が固定されていない（自由端）場合、汎関数の第一変分が消えるための要請から、境界項をゼロにするために「自然に」導き出される境界条件のことである（Theorem 3.1-1）。
-                            設計者が外部から与える強制境界条件とは対照的に、変分原理そのものから決定される。
-                        </p>
+                        <p>右端で <InlineMath math="F_{u'}(b, u(b), u'(b)) = 0" /> が成り立つ。これを自然境界条件という（Theorem 3.1-1）。部分積分で残る境界項 <InlineMath math="F_{u'}(b)\eta(b)" /> が、<InlineMath math="\eta(b)" /> を任意にとれることから 0 にならなければならないことによる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        汎関数 <InlineMath math="J[u] = \int_a^b (u'^2 + u^2) dx" /> において、右端 <InlineMath math="x=b" /> が自由端であるとき、
-                        その点における自然境界条件を求めよ。
-                    </p>
+                    <p>右端点が曲線 <InlineMath math="y = \phi(x)" /> 上を動く変分問題で、極値を与える関数が終点 <InlineMath math="x = b" /> で満たす横断性条件を書け。また、弧長汎関数 <InlineMath math="F = \sqrt{1 + u'^2}" /> の場合にそれが何を意味するか答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ラグランジアンは <InlineMath math="F = u'^2 + u^2" /> である。
-                            自然境界条件は <InlineMath math="\frac{\partial F}{\partial u'} \bigg|_{x=b} = 0" /> で与えられる（Theorem 3.1-1）。
-                        </p>
-                        <p>
-                            偏微分を計算すると <InlineMath math="\frac{\partial F}{\partial u'} = 2u'" /> である。
-                            したがって、自然境界条件は <b><InlineMath math="u'(b) = 0" /></b> となる。
-                        </p>
+                        <p>横断性条件は（Theorem 3.2-1）</p>
+                        <BlockMath math="\big[F + (\phi' - u')F_{u'}\big]_{x = b} = 0" />
+                        <p>である。弧長の場合は左辺が <InlineMath math="(1 + u'\phi')/\sqrt{1 + u'^2}" /> となるので、条件は <InlineMath math="1 + u'\phi' = 0" />、すなわち極値曲線と曲線 <InlineMath math="y = \phi(x)" /> が終点で直交することを意味する（Example 3.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        終点が曲線 <InlineMath math="y = \phi(x)" /> 上にあるときのトランザーバリティ条件の公式（Theorem 3.2-1）を書き下せ。
-                    </p>
+                    <p>区分的 <InlineMath math="C^1" /> 級関数のクラスにおける強極小が、折れ点 <InlineMath math="c" /> で満たすワイエルシュトラス＝エルドマンの角条件を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            端点 <InlineMath math="x = b" /> において：
-                            <BlockMath math="F + (\phi' - u') \frac{\partial F}{\partial u'} \bigg|_{x=b} = 0" />
-                        </p>
+                        <p>Theorem 3.4-1 から、折れ点 <InlineMath math="c" /> の左右で</p>
+                        <BlockMath math="\begin{aligned} F_{u'}\big|_{c-} &= F_{u'}\big|_{c+}, \\ \big(F - u'F_{u'}\big)\big|_{c-} &= \big(F - u'F_{u'}\big)\big|_{c+} \end{aligned}" />
+                        <p>が成り立つ。ここで <InlineMath math="c\pm" /> は、<InlineMath math="(c, u(c), u'(c\pm))" /> で評価することを表す。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        左端が固定（<InlineMath math="u(0) = 0" />）、右端が自由（自然境界条件）である汎関数 <InlineMath math="J[u] = \int_0^L \frac{1}{2} (u')^2 dx" /> の停留関数を求めよ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 1" /> で右端自由のクラスで考える。停留関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. E-L 方程式は <InlineMath math="u'' = 0" /> である。一般解は <InlineMath math="u(x) = C_1 x + C_2" />。
-                        </p>
-                        <p>
-                            2. 左端の条件 <InlineMath math="u(0) = 0" /> より、<InlineMath math="C_2 = 0" />、よって <InlineMath math="u(x) = C_1 x" />。
-                        </p>
-                        <p>
-                            3. 右端 <InlineMath math="x=L" /> の自然境界条件は <InlineMath math="F_{u'}(L) = u'(L) = 0" /> である。
-                        </p>
-                        <p>
-                            4. <InlineMath math="u'(x) = C_1" /> なので、<InlineMath math="C_1 = 0" />。
-                        </p>
-                        <p>
-                            5. したがって、停留関数は <b><InlineMath math="u(x) \equiv 0" /></b> となる。
-                        </p>
+                        <p>E-L 方程式は <InlineMath math="2u - 2u'' = 0" />、すなわち <InlineMath math="u'' = u" /> である。自然境界条件（Theorem 3.1-1）は <InlineMath math="F_{u'} = 2u'(1) = 0" /> である。一般解を <InlineMath math="u = A\cosh(x - 1) + B\sinh(x - 1)" /> と書くと、<InlineMath math="u'(1) = B = 0" /> である。<InlineMath math="u(0) = A\cosh 1 = 1" /> から <InlineMath math="A = 1/\cosh 1" /> で</p>
+                        <BlockMath math="u = \frac{\cosh(x - 1)}{\cosh 1}" />
+                        <p>である。<InlineMath math="u'(1) = \sinh 0/\cosh 1 = 0" /> を満たし、<InlineMath math="u(1) = 1/\cosh 1 \approx 0.648" /> は条件で指定されていない値である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        弧長汎関数 <InlineMath math="F = \sqrt{1 + u'^2}" /> において、右端が固定された鉛直な直線 <InlineMath math="x = a" /> 上を自由に動ける場合のトランザーバリティ条件を求め、その幾何学的意味を述べよ。
-                    </p>
+                    <p>点 <InlineMath math="(0, 2)" /> から放物線 <InlineMath math="y = x^2" /> 上の点 <InlineMath math="(b, b^2)" />（<InlineMath math="b > 0" />）へのグラフ曲線のうち、長さが極値をとるものを横断性条件を用いて求め、その長さを計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. ターゲットの曲線は <InlineMath math="x = a" /> であるが、これは関数 <InlineMath math="\phi(x)" /> の形では <InlineMath math="\phi' \to \infty" /> に相当する。
-                        </p>
-                        <p>
-                            2. トランザーバリティ条件 <InlineMath math="F + (\phi' - u') F_{u'} = 0" /> を <InlineMath math="\phi'" /> で割ると：
-                            <BlockMath math="\frac{F}{\phi'} + (1 - \frac{u'}{\phi'}) F_{u'} = 0" />
-                        </p>
-                        <p>
-                            3. <InlineMath math="\phi' \to \infty" /> の極限をとると、<InlineMath math="F_{u'} = 0" /> が残る。
-                        </p>
-                        <p>
-                            4. 弧長汎関数で <InlineMath math="F_{u'} = \frac{u'}{\sqrt{1+u'^2}} = 0" /> となるのは <b><InlineMath math="u' = 0" /></b> のときである。
-                        </p>
-                        <p>
-                            5. これは、最短経路が鉛直な直線（ターゲット）に対して「水平」に、すなわち <b>直交</b> して交わることを意味する（Example 3.2-1）。
-                        </p>
+                        <p>極値曲線は直線 <InlineMath math="u = 2 + mx" /> である（Example 2.1-2）。横断性条件（Example 3.2-2）は <InlineMath math="1 + m\phi'(b) = 1 + 2mb = 0" /> で、終点の条件は <InlineMath math="2 + mb = b^2" /> である。第 1 式から <InlineMath math="mb = -1/2" /> なので、第 2 式は <InlineMath math="b^2 = 3/2" /> となり、<InlineMath math="b = \sqrt{3/2}" />、<InlineMath math="m = -1/\sqrt{6}" /> である。長さは</p>
+                        <BlockMath math="\sqrt{b^2 + (b^2 - 2)^2} = \sqrt{\frac{3}{2} + \frac{1}{4}} = \frac{\sqrt{7}}{2} \approx 1.32" />
+                        <p>である。放物線の頂点 <InlineMath math="(0, 0)" /> までの距離 2 より短い。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        片持ち梁（左端固定端、右端自由端）の変位汎関数 <InlineMath math="J = \int_0^L (\frac{EI}{2}(u'')^2 - qu) dx" /> から導かれる右端での境界条件
-                        <BlockMath math="u''(L) = 0, \quad u'''(L) = 0" />
-                        について、これらがそれぞれ物理的に何を意味しているか述べよ。
-                    </p>
+                    <p>梁のエネルギー <InlineMath math="J[u] = \int_0^L\big(\frac{EI}{2}u''^2 - qu\big)\,dx" />（<InlineMath math="q" /> は定数）を、<InlineMath math="u(0) = u(L) = 0" /> だけを指定し <InlineMath math="u'" /> の端点値を自由にしたクラスで考える（両端単純支持）。両端で成り立つ自然境界条件を導き、停留関数と中央のたわみを求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 3.1-1 および Example 3.1-2 に基づき：
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><b><InlineMath math="u''(L) = 0" /></b>: 片持ち梁の自由な先端において <b>曲げモーメント</b> が 0 であることを意味する。</li>
-                            <li><b><InlineMath math="u'''(L) = 0" /></b>: 同じく先端において <b>せん断力</b> が 0 であることを意味する。</li>
-                        </ul>
-                        <p>
-                            外部からの支持がない端部では内部応力が伝達されないという物理的一貫性が、変分原理により自動的に要請されている。
-                        </p>
+                        <p>変分方向は <InlineMath math="\eta(0) = \eta(L) = 0" /> を満たし、<InlineMath math="\eta'" /> の端点値は自由である。Proposition 3.1-1 の証明と同じ部分積分から、両端で <InlineMath math="\eta = 0" /> なので</p>
+                        <BlockMath math="\delta J = \int_0^L(EIu'''' - q)\eta\,dx + \big[EIu''\eta'\big]_0^L" />
+                        <p>である。両端で <InlineMath math="\eta = \eta' = 0" /> の変分方向から <InlineMath math="EIu'''' = q" /> を得る（Theorem 2.3-1）。次に <InlineMath math="\eta = x(L - x)^2" /> では <InlineMath math="\eta'(0) = L^2" />、<InlineMath math="\eta'(L) = 0" /> なので <InlineMath math="u''(0) = 0" /> を得る。同様に <InlineMath math="\eta = x^2(L - x)" /> から <InlineMath math="u''(L) = 0" /> を得る。これが自然境界条件で、端で曲げモーメントが 0 であることを表す。</p>
+                        <p className="mt-4"><InlineMath math="u = \frac{q}{24EI}(x^4 - 2Lx^3 + L^3x)" /> とおくと、<InlineMath math="u'''' = q/(EI)" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(L) = \frac{q}{24EI}(L^4 - 2L^4 + L^4) = 0" /> で、<InlineMath math="u'' = \frac{q}{2EI}x(x - L)" /> は両端で 0 である。2 つの解の差 <InlineMath math="w" /> は <InlineMath math="w'''' = 0" /> を満たす 3 次式で、両端で <InlineMath math="w = w'' = 0" /> となる。<InlineMath math="w''" /> は 1 次式で両端で 0 なので恒等的に 0、すると <InlineMath math="w" /> は 1 次式で両端で 0 なので <InlineMath math="w = 0" /> である。よってこれが唯一の停留関数である。中央のたわみは</p>
+                        <BlockMath math="u\Big(\frac{L}{2}\Big) = \frac{qL^4}{24EI}\Big(\frac{1}{16} - \frac{1}{4} + \frac{1}{2}\Big) = \frac{5qL^4}{384EI}" />
+                        <p>で、両端固定の場合（Example 2.3-1）の 5 倍である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        ターゲット曲線が関数 <InlineMath math="\phi(x)" /> で表されるとき、最短経路問題においてトランザーバリティ条件が <InlineMath math="1 + \phi' u' = 0" /> となることを導出せよ。
-                    </p>
+                    <p><InlineMath math="J[u] = \int_0^3(u'^2 - 1)^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(3) = 1" /> とする。<InlineMath math="[0, 2]" /> で <InlineMath math="u = x" />、<InlineMath math="[2, 3]" /> で <InlineMath math="u = 4 - x" /> とした折れ線が最小点であること、および折れ点 <InlineMath math="x = 2" /> で角条件を満たすことを確かめよ。また、直線 <InlineMath math="u = x/3" /> の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. ラグランジアンは <InlineMath math="F = \sqrt{1 + u'^2}" />、偏導関数は <InlineMath math="F_{u'} = \frac{u'}{\sqrt{1+u'^2}}" />。
-                        </p>
-                        <p>
-                            2. 公式（Theorem 3.2-1）に代入：
-                            <BlockMath math="\sqrt{1+u'^2} + (\phi' - u') \frac{u'}{\sqrt{1+u'^2}} = 0" />
-                        </p>
-                        <p>
-                            3. 全体に <InlineMath math="\sqrt{1+u'^2}" /> をかける：
-                            <BlockMath math="(1+u'^2) + (\phi' - u') u' = 1 + u'^2 + \phi' u' - u'^2 = 1 + \phi' u' = 0" />
-                        </p>
-                        <p>
-                            4. これにより、両者の傾きの積が -1、つまり直交することが示された。
-                        </p>
+                        <p><b>最小点であること。</b> 折れ線は連続で <InlineMath math="u(0) = 0" />、<InlineMath math="u(3) = 4 - 3 = 1" /> を満たし、傾きは <InlineMath math="\pm 1" /> なので被積分関数は 0 である。<InlineMath math="J \ge 0" /> なので最小点である。</p>
+                        <p className="mt-4"><b>角条件。</b> <InlineMath math="F = (p^2 - 1)^2" /> について</p>
+                        <BlockMath math="\begin{aligned} F_{u'} &= 4p(p^2 - 1), \\ F - pF_{u'} &= -(p^2 - 1)(3p^2 + 1) \end{aligned}" />
+                        <p>で、<InlineMath math="p = 1" /> と <InlineMath math="p = -1" /> ではどちらも 0 である。よって <InlineMath math="x = 2" /> の両側で値が一致し、Theorem 3.4-1 の角条件を満たす。</p>
+                        <p className="mt-4"><b>直線の値。</b> <InlineMath math="u' = 1/3" /> なので</p>
+                        <BlockMath math="J\Big[\frac{x}{3}\Big] = 3\Big(\frac{1}{9} - 1\Big)^2 = \frac{64}{27} \approx 2.37" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        光の屈折における「スネルの法則」はフェルマーの原理（光路時間の最小化）から導かれる。
-                        媒質境界を曲線 <InlineMath math="y = \phi(x)" /> とし、一方の媒質の速さを <InlineMath math="v_1" />、他方を <InlineMath math="v_2" /> とするとき、
-                        横断条件がどのようにスネルの法則として結実するか、その方針を述べよ。
-                    </p>
+                    <p><InlineMath math="F" /> を <InlineMath math="C^2" /> 級、<InlineMath math="g" /> を <InlineMath math="C^1" /> 級の 1 変数関数とし、</p>
+                    <BlockMath math="J[u] = \int_a^b F(x, u, u')\,dx + g(u(b))" />
+                    <p>を、<InlineMath math="u(a) = \alpha" /> で右端自由の <InlineMath math="C^2" /> 級関数のクラスで考える。停留関数は E-L 方程式と、右端での条件 <InlineMath math="F_{u'}(b, u(b), u'(b)) + g'(u(b)) = 0" /> を満たすことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 全所要時間の汎関数は <InlineMath math="T = \int \frac{\sqrt{1+u'^2}}{v(x, y)} dx" /> である。
-                        </p>
-                        <p>
-                            2. 境界点において、媒質 1 側からの変分と媒質 2 側からの変分の合計が 0 となる条件を考える。
-                        </p>
-                        <p>
-                            3. 各媒質でのトランザーバリティ条件を境界線（共通端点）上で適用すると、それぞれの入射角・屈折角と境界線の傾きに関する関係式が得られる。
-                        </p>
-                        <p>
-                            4. この計算の結果、境界の法線ベクトル成分に対して <InlineMath math="\frac{\sin \theta_1}{v_1} = \frac{\sin \theta_2}{v_2}" /> という不変量が得られ、これがスネルの法則（Example 3.2-1 備考参照）に他ならない。
-                        </p>
+                        <p><b>Step 1（第一変分）</b> 変分方向 <InlineMath math="\eta" />（<InlineMath math="C^2" /> 級、<InlineMath math="\eta(a) = 0" />）に対し、積分の部分は Proposition 1.3-1 と同様に微分でき、<InlineMath math="g(u(b) + \varepsilon\eta(b))" /> の微分は連鎖律から <InlineMath math="g'(u(b))\eta(b)" /> である。部分積分を行うと</p>
+                        <BlockMath math="\begin{aligned} \delta J[u; \eta] &= \int_a^b\Big(F_u - \frac{d}{dx}F_{u'}\Big)\eta\,dx \\ &\quad + \big(F_{u'}(b) + g'(u(b))\big)\eta(b) \end{aligned}" />
+                        <p>である。</p>
+                        <p><b>Step 2（E-L 方程式）</b> 両端で 0 の変分方向では第 2 項が消えるので、Lemma 2.1-1 から E-L 方程式が成り立つ。</p>
+                        <p><b>Step 3（境界条件）</b> すると第 1 項はすべての <InlineMath math="\eta" /> で 0 なので、<InlineMath math="(F_{u'}(b) + g'(u(b)))\eta(b) = 0" /> である。<InlineMath math="\eta = x - a" /> をとると <InlineMath math="\eta(b) = b - a \ne 0" /> なので、<InlineMath math="F_{u'}(b) + g'(u(b)) = 0" /> である。</p>
+                        <p className="mt-4">たとえば <InlineMath math="F = u'^2/2" />、<InlineMath math="g(s) = ks^2/2" /> は、右端をばね定数 <InlineMath math="k" /> のばねでつないだ弦を表し、条件 <InlineMath math="u'(b) + ku(b) = 0" /> はロバン型の境界条件である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        汎関数 <InlineMath math="J[u] = \int_a^b (u'^2 + u^2) dx" /> において、両端 <InlineMath math="a, b" /> が共に自由端であるとき、
-                        非自明な停留関数（<InlineMath math="u \not\equiv 0" />）が存在するか判定せよ。
-                    </p>
+                    <p><InlineMath math="F(u, u')" /> は <InlineMath math="x" /> を含まない <InlineMath math="C^2" /> 級関数とし、右端点が水平線 <InlineMath math="y = c" /> 上を動く問題で、<InlineMath math="u" /> が E-L 方程式と横断性条件を満たすとする。このとき、曲線全体で <InlineMath math="F - u'F_{u'} = 0" /> であることを証明せよ。さらに、<InlineMath math="F = \sqrt{1 + y'^2}/\sqrt{y}" />（最速降下線、<InlineMath math="y > 0" />）ではこの条件を満たす極値曲線が存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. E-L 方程式は <InlineMath math="u'' - u = 0" />、一般解は <InlineMath math="u(x) = C_1 e^x + C_2 e^{-x}" />。
-                        </p>
-                        <p>
-                            2. 両端での自然境界条件は（Exercise 2 より） <InlineMath math="u'(a) = 0, \ u'(b) = 0" />。
-                        </p>
-                        <p>
-                            3. 条件を書き出す：
-                            <BlockMath math="\begin{cases} C_1 e^a - C_2 e^{-a} = 0 \\ C_1 e^b - C_2 e^{-b} = 0 \end{cases}" />
-                        </p>
-                        <p>
-                            4. この連立方程式の行列式を計算すると <InlineMath math="e^a (-e^{-b}) - (-e^{-a}) e^b = e^{b-a} - e^{-(b-a)} = 2 \sinh(b-a)" />。
-                        </p>
-                        <p>
-                            5. <InlineMath math="b > a" /> であれば行列式は 0 にならないため、解は <InlineMath math="C_1 = C_2 = 0" /> に限られる。
-                        </p>
-                        <p>
-                            6. したがって、停留関数は <b><InlineMath math="u \equiv 0" /></b> のみであり、非自明な停留関数は存在しない。
-                        </p>
+                        <p><b>Step 1（横断性条件）</b> <InlineMath math="\phi = c" /> なので <InlineMath math="\phi' = 0" /> で、横断性条件（Theorem 3.2-1）は <InlineMath math="[F - u'F_{u'}]_{x = b} = 0" /> である（Example 3.2-3 (2)）。</p>
+                        <p><b>Step 2（第一積分）</b> <InlineMath math="F" /> は <InlineMath math="x" /> を含まないので、ベルトラミの公式（Proposition 2.1-1 (2)）から <InlineMath math="F - u'F_{u'}" /> は極値曲線に沿って一定である。終点で 0 なので、曲線全体で 0 である。</p>
+                        <p><b>Step 3（最速降下線）</b> Example 2.2-1 の計算から</p>
+                        <BlockMath math="F - y'F_{y'} = \frac{1}{\sqrt{y(1 + y'^2)}} > 0" />
+                        <p>であり、決して 0 にならない。よって Step 2 の条件を満たす極値曲線は存在しない。物理的には、水平線に最も早く到達するには鉛直に落下すればよく、それは <InlineMath math="y = y(x)" /> の形のグラフで表せない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        数値計算手法（有限要素法など）において、自然境界条件が「弱形式」において自動的に処理される理由を、
-                        第一変分の積分形式 <InlineMath math="\int (E-L)\eta dx + [F_{u'}\eta] = 0" /> に着目して論じよ。
-                    </p>
+                    <p><InlineMath math="F" /> を <InlineMath math="p = u'" /> だけの <InlineMath math="C^2" /> 級関数とする。2 つの傾き <InlineMath math="p_- \ne p_+" /> がワイエルシュトラス＝エルドマンの角条件を満たすことは、<InlineMath math="y = F(p)" /> のグラフの <InlineMath math="p_-" /> と <InlineMath math="p_+" /> における接線が一致することと同値であることを証明せよ。さらに、<InlineMath math="F(p) = p^2(1 - p)^2" /> では、角条件を満たす組は <InlineMath math="\{p_-, p_+\} = \{0, 1\}" /> に限ることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. 数値計算（弱形式）では、元の方程式を直接解くのではなく、任意のテスト関数 <InlineMath math="\eta" /> に対して第一変分が 0 となる状態を探す。
-                        </p>
-                        <p>
-                            2. 固定端条件の場合、<InlineMath math="\eta" /> は境界で 0 と制限されるため、境界項 <InlineMath math="[F_{u'}\eta]" /> は最初から現れない。
-                        </p>
-                        <p>
-                            3. 一方、自然境界条件の場合、<InlineMath math="\eta" /> は境界で自由なままとされる。
-                            もし計算過程でこの境界項を明示的に指定しなければ（あるいはポテンシャルとして追加しなければ）、第一変分全体が 0 になるためには、数学的に必然として <b><InlineMath math="F_{u'} = 0" /></b> が満たされる方向へ数値解が収束する。
-                        </p>
-                        <p>
-                            4. つまり、何も制約を加えないことが「力が釣り合っている（自然境界条件が満たされている）」状態を表現することになり、これが FEM における自然境界条件の自動処理（§3.1 備考（自然境界条件の名前の意味））の根拠となっている。
-                        </p>
+                        <p><b>Step 1（接線との対応）</b> 点 <InlineMath math="p_0" /> での接線は <InlineMath math="y = F'(p_0)p + (F(p_0) - p_0F'(p_0))" /> で、傾きは <InlineMath math="F_{u'} = F'(p_0)" />、切片は <InlineMath math="F - pF_{u'}" /> である。2 本の直線が一致することは傾きと切片がともに等しいことと同値なので、角条件（Theorem 3.4-1）の 2 つの等式と同値である。</p>
+                        <p><b>Step 2（二重接線の決定）</b> <InlineMath math="F(p) = p^4 - 2p^3 + p^2" /> のグラフに、異なる 2 点 <InlineMath math="p_1, p_2" /> で接する直線 <InlineMath math="y = sp + e" /> があるとする。4 次式 <InlineMath math="F(p) - sp - e" /> は <InlineMath math="p_1, p_2" /> を重根に持ち、最高次の係数が 1 なので、<InlineMath math="S = p_1 + p_2" />、<InlineMath math="P = p_1p_2" /> として</p>
+                        <BlockMath math="\begin{aligned} F(p) - sp - e &= (p^2 - Sp + P)^2 \\ &= p^4 - 2Sp^3 + (S^2 + 2P)p^2 \\ &\quad - 2SPp + P^2 \end{aligned}" />
+                        <p>である。<InlineMath math="p^3" /> の係数から <InlineMath math="S = 1" />、<InlineMath math="p^2" /> の係数から <InlineMath math="S^2 + 2P = 1" />、すなわち <InlineMath math="P = 0" /> である。よって <InlineMath math="p_1, p_2" /> は <InlineMath math="t^2 - t = 0" /> の 2 根 <InlineMath math="0, 1" /> である。逆に <InlineMath math="s = 2SP = 0" />、<InlineMath math="e = -P^2 = 0" /> の直線 <InlineMath math="y = 0" /> は <InlineMath math="p = 0, 1" /> で接する。</p>
+                        <p><b>Step 3（結論）</b> Step 1、2 から、角条件を満たす組は <InlineMath math="\{0, 1\}" /> に限る。これは Example 3.4-2 で確かめた折れ線の傾きと一致する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

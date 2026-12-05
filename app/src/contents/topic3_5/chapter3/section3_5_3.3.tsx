@@ -6,159 +6,136 @@ export default function LyapunovFunctionMethod() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節で学んだ線形化による安定性判別は、固有値の実部が 0 の場合には適用できませんでした。
-                本節では、エネルギー関数を一般化した「リャプノフ関数」を用いることで、非線形系に対しても直接的に安定性を判別できる「リャプノフの直接法（第二法）」を学びます。
+                非線形系の安定性を、解を求めずに判定する方法がリャプノフ関数法です。物理系では、エネルギーが減少し続ければ系は最低エネルギーの状態に落ち着きます。この考え方を一般化し、「解に沿って減少する、平衡点で最小になる関数」を見つけることで安定性を示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">正定値関数とリャプノフ関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフ関数の定義</h2>
 
             <p className="leading-relaxed">
-                まず、系の「エネルギー」に相当するスカラー関数の性質を定義します。
+                以下、<InlineMath math="x^*" /> を自律系 <InlineMath math="x' = f(x)" /> の平衡点とし、<InlineMath math="U" /> をその開近傍とします。まず、平衡点で最小になる関数を定義します。
             </p>
 
             <ContentBox type="definition" title="Definition 3.3-1 (正定値関数)">
-                <p>
-                    平衡点 <InlineMath math="\mathbf{x}^*" /> を含む領域 <InlineMath math="U" /> で定義された連続なスカラー関数 <InlineMath math="V(\mathbf{x})" /> が以下の条件を満たすとき、これを<b>正定値関数</b>（positive definite function）と呼びます：
-                </p>
-                <ul className="list-decimal list-inside mt-4 leading-relaxed space-y-2">
-                    <li><InlineMath math="V(\mathbf{x}^*) = 0" /></li>
-                    <li><InlineMath math="\mathbf{x} \neq \mathbf{x}^* \implies V(\mathbf{x}) > 0 \quad (\forall \mathbf{x} \in U)" /></li>
-                </ul>
+                <p><InlineMath math="U" /> 上の連続関数 <InlineMath math="V" /> が <InlineMath math="V(x^*) = 0" /> を満たし、<InlineMath math="x \neq x^*" /> で <InlineMath math="V(x) > 0" /> となるとき、<InlineMath math="V" /> は<b>正定値</b>であるという。<InlineMath math="-V" /> が正定値のとき、<InlineMath math="V" /> は<b>負定値</b>であるという。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.3-1 (正定値関数の例)">
+                <p><InlineMath math="x^* = 0" /> とする。<InlineMath math="x_1^2 + x_2^2" /> と <InlineMath math="x_1^2 + x_2^4" /> は正定値である。<InlineMath math="1 - \cos x_1 + x_2^2/2" /> は <InlineMath math="U = \{|x_1| < 2\pi\}" /> で正定値である。<InlineMath math="1 - \cos x_1 = 0" /> となるのはこの範囲で <InlineMath math="x_1 = 0" /> だけだからである。一方 <InlineMath math="x_1^2" /> は <InlineMath math="x_2" /> 軸上で 0 になるので、正定値ではない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                正定値関数の典型的な例は、平衡点からの距離の 2 乗に関連するものです。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-1 (2 次形式のリャプノフ関数)">
-                <p>
-                    原点を平衡点とする系において、2 次形式 <InlineMath math="V(\mathbf{x}) = x_1^2 + x_2^2" /> は明らかに正定値関数である。
-                    より一般には、正定値対称行列 <InlineMath math="P" /> を用いた <InlineMath math="V(\mathbf{x}) = \mathbf{x}^T P \mathbf{x}" /> が正定値関数となる。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                これらの関数が系の軌道に沿ってどのように変化するかが、安定性の鍵となります。
+                関数 <InlineMath math="V" /> の解に沿った時間変化は、連鎖律から <InlineMath math="\frac{d}{dt}V(x(t)) = \nabla V(x(t))\cdot f(x(t))" /> です。右辺は解を知らなくても計算できます。
             </p>
 
             <ContentBox type="definition" title="Definition 3.3-2 (リャプノフ関数)">
-                <p>
-                    自律系 <InlineMath math="\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x})" /> に対して、正定値関数 <InlineMath math="V" /> が
-                    <BlockMath math="\dot{V}(\mathbf{x}) = \nabla V(\mathbf{x}) \cdot \mathbf{f}(\mathbf{x}) \leq 0 \quad (\forall \mathbf{x} \in U)" />
-                    を満たすとき、これを<b>リャプノフ関数</b>（Lyapunov function）と呼ぶ。
-                    特に、<InlineMath math="\dot{V} < 0" />（<InlineMath math="\mathbf{x} \neq \mathbf{x}^*" /> で負定値）のとき、<b>強いリャプノフ関数</b>と呼ぶことがある。
-                </p>
+                <p><InlineMath math="U" /> 上の正定値な <InlineMath math="C^1" /> 関数 <InlineMath math="V" /> が、<InlineMath math="U" /> 上で</p>
+                <BlockMath math="\dot{V}(x) = \nabla V(x)\cdot f(x) \le 0" />
+                <p>を満たすとき、<InlineMath math="V" /> を<b>リャプノフ関数</b>という。さらに <InlineMath math="\dot{V}" /> が負定値のとき、<b>強いリャプノフ関数</b>という。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                具体的な計算例で、関数の時間変化を確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-2 (リャプノフ関数の微分)">
-                <p>
-                    2 次元の線形系 <InlineMath math="\dot{\mathbf{x}} = A\mathbf{x}, \ A = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}" /> に対して、
-                    <InlineMath math="V(\mathbf{x}) = x_1^2 + x_2^2" /> を考える。このとき
-                    <BlockMath math="\begin{aligned} \dot{V} &= 2x_1 \dot{x}_1 + 2x_2 \dot{x}_2 \\ &= 2x_1(-x_1) + 2x_2(-2x_2) \\ &= -2x_1^2 - 4x_2^2 \end{aligned}" />
-                    となり、<InlineMath math="\dot{V}" /> は負定値である。したがって <InlineMath math="V" /> は強いリャプノフ関数であり、原点が漸近安定であることが期待される。
-                </p>
+            <ContentBox type="example" title="Example 3.3-2 (リャプノフ関数の計算)">
+                <p><InlineMath math="x_1' = -x_1" />、<InlineMath math="x_2' = -2x_2" /> と <InlineMath math="V = x_1^2 + x_2^2" /> では</p>
+                <BlockMath math="\dot{V} = 2x_1(-x_1) + 2x_2(-2x_2) = -2x_1^2 - 4x_2^2" />
+                <p>は負定値なので、<InlineMath math="V" /> は強いリャプノフ関数である。</p>
+                <p>単振り子 <InlineMath math="x_1' = x_2" />、<InlineMath math="x_2' = -\sin x_1" /> とエネルギー <InlineMath math="V = 1 - \cos x_1 + x_2^2/2" /> では</p>
+                <BlockMath math="\dot{V} = \sin x_1\cdot x_2 + x_2\cdot(-\sin x_1) = 0" />
+                <p>なので、<InlineMath math="V" /> はリャプノフ関数だが、強いリャプノフ関数ではない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフ安定性定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフの安定性定理</h2>
 
             <p className="leading-relaxed">
-                リャプノフ関数が存在することは、系が安定であることを保証する十分条件となります。
+                リャプノフ関数があれば、解は <InlineMath math="V" /> の等高線を内側にしか横切れないので、平衡点の近くに閉じ込められます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.3-1 (リャプノフの安定性定理)">
-                <p>
-                    平衡点 <InlineMath math="\mathbf{x}^*" /> に対して、
-                </p>
-                <ul className="list-decimal list-inside mt-4 leading-relaxed space-y-2">
-                    <li>リャプノフ関数 <InlineMath math="V" /> (<InlineMath math="\dot{V} \leq 0" />) が存在すれば、<InlineMath math="\mathbf{x}^*" /> は<b>安定</b>である。</li>
-                    <li>強いリャプノフ関数 <InlineMath math="V" /> (<InlineMath math="\dot{V} < 0" />) が存在すれば、<InlineMath math="\mathbf{x}^*" /> は<b>漸近安定</b>である。</li>
-                </ul>
+                <p><InlineMath math="x^*" /> の近傍 <InlineMath math="U" /> にリャプノフ関数 <InlineMath math="V" /> が存在すれば、<InlineMath math="x^*" /> は安定である。強いリャプノフ関数が存在すれば、<InlineMath math="x^*" /> は漸近安定である。</p>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                この定理を、領域外へ軌道が出られないことを示す幾何的な議論によって証明します。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. <b>安定性</b>：任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="V" /> は連続で <InlineMath math="V(\mathbf{x}^*) = 0" /> なので、十分に小さな球 <InlineMath math="B_\delta(\mathbf{x}^*)" /> 内で <InlineMath math="V(\mathbf{x}) < c" /> となる <InlineMath math="\delta" /> を取れる。
-                    ここで <InlineMath math="c = \inf_{\partial B_\varepsilon} V > 0" /> である。<InlineMath math="\dot{V} \leq 0" /> より軌道に沿って <InlineMath math="V" /> は減少し、<InlineMath math="V(\mathbf{x}(t)) \leq V(\mathbf{x}(0)) < c" /> となる。
-                    したがって軌道が球面 <InlineMath math="\partial B_\varepsilon" /> に到達することはなく、<InlineMath math="\varepsilon" /> 圏内に留まる。
-                </p>
-                <p>
-                    2. <b>漸近安定性</b>：<InlineMath math="\dot{V} < 0" /> より <InlineMath math="V" /> は単調減少で下に有界なので、極限 <InlineMath math="L = \lim_{t \to \infty} V(\mathbf{x}(t))" /> が存在する。
-                    もし <InlineMath math="L > 0" /> ならば、収束先が原点でないことになり、その領域で <InlineMath math="\dot{V}" /> が負の定数以下となるため、<InlineMath math="V" /> が有限時間で 0 を下回り矛盾する。
-                    よって <InlineMath math="V \to 0" /> すなわち <InlineMath math="\mathbf{x} \to \mathbf{x}^*" /> となる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>安定性：<InlineMath math="\varepsilon > 0" /> を、閉球 <InlineMath math="\bar{B}_\varepsilon(x^*)" /> が <InlineMath math="U" /> に含まれるようにとる（小さい <InlineMath math="\varepsilon" /> について示せば十分である）。球面 <InlineMath math="|x - x^*| = \varepsilon" /> はコンパクトで <InlineMath math="V > 0" /> なので、最小値 <InlineMath math="m > 0" /> を持つ。<InlineMath math="V" /> は連続で <InlineMath math="V(x^*) = 0" /> なので、<InlineMath math="|x - x^*| < \delta" /> で <InlineMath math="V(x) < m" /> となる <InlineMath math="\delta \in (0, \varepsilon)" /> がある。<InlineMath math="|x_0 - x^*| < \delta" /> の解が球の内部にある間は <InlineMath math="\dot{V} \le 0" /> なので <InlineMath math="V(x(t)) \le V(x_0) < m" /> であり、解は球面に達しない。解はコンパクトな閉球に留まるので、すべての <InlineMath math="t \ge 0" /> で存在し、<InlineMath math="|x(t) - x^*| < \varepsilon" /> である。</p>
+                <p>漸近安定性：上の <InlineMath math="\delta" /> を <InlineMath math="\delta_0" /> とし、<InlineMath math="|x_0 - x^*| < \delta_0" /> とする。<InlineMath math="V(x(t))" /> は単調減少で下に有界なので、極限 <InlineMath math="c \ge 0" /> を持つ。<InlineMath math="c > 0" /> と仮定すると、<InlineMath math="V < c" /> となる球 <InlineMath math="B_\eta(x^*)" /> があり、解は常に <InlineMath math="V \ge c" /> なのでコンパクト集合 <InlineMath math="K = \{\eta \le |x - x^*| \le \varepsilon\}" /> に留まる。<InlineMath math="\dot{V}" /> は <InlineMath math="K" /> 上で負の最大値 <InlineMath math="-\gamma" /> を持つので、<InlineMath math="V(x(t)) \le V(x_0) - \gamma t \to -\infty" /> となり矛盾する。よって <InlineMath math="V(x(t)) \to 0" /> である。もし <InlineMath math="x(t) \not\to x^*" /> なら、ある <InlineMath math="\eta > 0" /> と <InlineMath math="t_k \to \infty" /> で <InlineMath math="\eta \le |x(t_k) - x^*| \le \varepsilon" /> となり、<InlineMath math="V(x(t_k))" /> はこの集合上の <InlineMath math="V" /> の正の最小値以上で、<InlineMath math="V(x(t)) \to 0" /> に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                非線形系に対して具体的にリャプノフ関数を構成する例を確認します。
+                線形化では判断しにくい項を含む系にも、適当な範囲でこの定理を使えます。
             </p>
 
-            <ContentBox type="example" title="Example 3.3-3 (非線形系への適用)">
-                <p>
-                    系 <InlineMath math="\dot{x}_1 = -x_1 + x_1 x_2^2, \dot{x}_2 = -x_2" /> に対して、<InlineMath math="V = \frac{1}{2}(x_1^2 + x_2^2)" /> というリャプノフ候補関数を考える。
-                    時間微分を計算すると：
-                    <BlockMath math="\begin{aligned} \dot{V} &= x_1(-x_1 + x_1 x_2^2) + x_2(-x_2) \\ &= -x_1^2 - x_2^2 + x_1^2 x_2^2 \\ &= -(x_1^2 + x_2^2) + x_1^2 x_2^2 \end{aligned}" />
-                    原点の近傍（例えば <InlineMath math="x_2^2 < \frac{1}{2}" /> の範囲など）では <InlineMath math="\dot{V} < 0" /> となり、局所的漸近安定が証明される。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">チェタエフの不安定性定理</h2>
-
-            <p className="leading-relaxed">
-                逆に、不安定であることを示すための定理も存在します。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.3-2 (チェタエフの不安定性定理)">
-                <p>
-                    ある関数 <InlineMath math="V" /> が存在し、平衡点 <InlineMath math="\mathbf{x}^*" /> の任意の近傍に <InlineMath math="V > 0" /> となる点があり、その領域で常に <InlineMath math="\dot{V} > 0" /> かつ <InlineMath math="V" /> が有界ならば、<InlineMath math="\mathbf{x}^*" /> は<b>不安定</b>である。
-                </p>
+            <ContentBox type="example" title="Example 3.3-3 (非線形項を含む系)">
+                <p><InlineMath math="x_1' = -x_1 + x_1x_2^2" />、<InlineMath math="x_2' = -x_2" /> に <InlineMath math="V = x_1^2 + x_2^2" /> を使うと</p>
+                <BlockMath math="\dot{V} = -2x_1^2(1 - x_2^2) - 2x_2^2" />
+                <p>である。<InlineMath math="U = \{|x| < 1\}" /> では <InlineMath math="1 - x_2^2 > 0" /> なので、<InlineMath math="x \neq 0" /> で <InlineMath math="\dot{V} < 0" /> である。よって Theorem 3.3-1 から、原点は漸近安定である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                チェタエフの定理を用いると、リャプノフ関数の減少ではなく「増大」を利用して不安定性を証明できます。
+                線形化のすべての固有値の実部が負なら、線形化から作った 2 次形式が、元の系の強いリャプノフ関数になります。
             </p>
+
+            <ContentBox type="theorem" title="Theorem 3.3-2 (線形化による安定性)">
+                <p><InlineMath math="f" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="A = Df(x^*)" /> のすべての固有値の実部が負であるとする。このとき <InlineMath math="x^*" /> は漸近安定である。</p>
+            </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    領域 <InlineMath math="V > 0" /> 内の点から出発した軌道を考える。<InlineMath math="\dot{V} > 0" /> より、<InlineMath math="V" /> は時間とともに増加し続ける。
-                    もし軌道が平衡点近傍に留まり続けるならば、ある正数 <InlineMath math="\alpha" /> に対して <InlineMath math="\dot{V} \geq \alpha > 0" /> となることが示せる。
-                    積分すると <InlineMath math="V(t) \geq V(0) + \alpha t" /> となり、これは時間に比例して <InlineMath math="V" /> が増大し続けることを意味する。
-                    これは <InlineMath math="V" /> の有界性、あるいは軌道が近傍内に留まるという仮定と矛盾するため、平衡点は不安定である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>Proposition 2.4-1 から <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" /> なので、積分</p>
+                <BlockMath math="P = \int_0^\infty e^{A^Tt}e^{At}\,dt" />
+                <p>は収束する。<InlineMath math="P" /> は対称で、<InlineMath math="y \neq 0" /> に対し <InlineMath math="y^TPy = \int_0^\infty|e^{At}y|^2\,dt > 0" /> なので正定値である。また</p>
+                <BlockMath math="\begin{aligned} A^TP + PA &= \int_0^\infty\frac{d}{dt}\big(e^{A^Tt}e^{At}\big)\,dt \\ &= \Big[e^{A^Tt}e^{At}\Big]_0^\infty = -I \end{aligned}" />
+                <p>である。<InlineMath math="y = x - x^*" />、<InlineMath math="V(x) = y^TPy" /> とおく。<InlineMath math="f" /> は <InlineMath math="x^*" /> で微分可能なので、<InlineMath math="f(x) = Ay + g(y)" /> と書くと <InlineMath math="|g(y)|/|y| \to 0" /> である。よって</p>
+                <BlockMath math="\begin{aligned} \dot{V} &= y^T(A^TP + PA)y + 2y^TPg(y) \\ &\le -|y|^2 + 2\|P\||y||g(y)| \end{aligned}" />
+                <p>である。<InlineMath math="|y| < \rho" /> で <InlineMath math="|g(y)| \le |y|/(4\|P\|)" /> となる <InlineMath math="\rho" /> をとると、そこで <InlineMath math="\dot{V} \le -|y|^2/2" /> となり、<InlineMath math="\dot{V}" /> は負定値である。Theorem 3.3-1 から <InlineMath math="x^*" /> は漸近安定である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="remark" title="リャプノフ関数を見つける難しさ">
-                <p>
-                    リャプノフ関数法は系を解かずに安定性を判別できる強力な手法ですが、「適切なリャプノフ関数をどう見つけるか」という一般的かつ系統的な手順は存在しません。
-                    物理的なエネルギーを参考にしたり、可変勾配法などの特殊な手法を試みる必要があります。
-                </p>
+            <p className="leading-relaxed">
+                減衰のある振り子では、エネルギーは強いリャプノフ関数になりませんが、線形化から漸近安定性がわかります。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-4 (減衰のある振り子)">
+                <p><InlineMath math="x_1' = x_2" />、<InlineMath math="x_2' = -\sin x_1 - x_2" /> の原点での線形化は <InlineMath math="A = \begin{pmatrix}0&1\\-1&-1\end{pmatrix}" /> で、固有値は <InlineMath math="\lambda^2 + \lambda + 1 = 0" /> の根 <InlineMath math="(-1 \pm i\sqrt{3})/2" /> である。実部が負なので、Theorem 3.3-2 から原点は漸近安定である。エネルギー <InlineMath math="V = 1 - \cos x_1 + x_2^2/2" /> では <InlineMath math="\dot{V} = -x_2^2" /> で、<InlineMath math="x_1" /> 軸上で 0 になるため負定値ではない（§3.5 で別の方法を扱う）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                不安定性も、関数の増加を使って示せます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 3.3-3 (チェタエフの不安定性定理)">
+                <p><InlineMath math="V" /> を <InlineMath math="U" /> 上の <InlineMath math="C^1" /> 関数とし、<InlineMath math="V(x^*) = 0" /> で、<InlineMath math="x^*" /> の任意の近傍に <InlineMath math="V > 0" /> となる点があるとする。さらに <InlineMath math="U \cap \{V > 0\}" /> で <InlineMath math="\dot{V} > 0" /> ならば、<InlineMath math="x^*" /> は不安定である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\bar{B}_r(x^*) \subset U" /> となる <InlineMath math="r > 0" /> をとり、<InlineMath math="x^*" /> が安定であると仮定する。<InlineMath math="\varepsilon = r" /> に対する <InlineMath math="\delta" /> をとり、<InlineMath math="|x_0 - x^*| < \delta" /> かつ <InlineMath math="V(x_0) = a > 0" /> となる <InlineMath math="x_0" /> を選ぶ。解は常に <InlineMath math="B_r(x^*)" /> にある。<InlineMath math="V > 0" /> である間は <InlineMath math="V(x(t))" /> は増加するので、<InlineMath math="V(x(t)) \ge a" /> がすべての <InlineMath math="t \ge 0" /> で成り立つ。集合 <InlineMath math="K = \{x \in \bar{B}_r(x^*) : V(x) \ge a\}" /> はコンパクトで、<InlineMath math="K \subset U \cap \{V > 0\}" /> なので、<InlineMath math="K" /> 上で <InlineMath math="\dot{V}" /> は正の最小値 <InlineMath math="\gamma" /> を持つ。よって <InlineMath math="V(x(t)) \ge a + \gamma t \to \infty" /> となるが、<InlineMath math="V" /> は <InlineMath math="\bar{B}_r(x^*)" /> 上で有界なので矛盾する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                鞍点型の平衡点に非線形項を加えた例に適用します。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-5 (チェタエフの定理の適用)">
+                <p><InlineMath math="x_1' = x_1 + x_2^2" />、<InlineMath math="x_2' = -x_2 + x_1^2" /> と <InlineMath math="V = x_1^2 - x_2^2" /> を考える。<InlineMath math="V(0) = 0" /> で、<InlineMath math="x_1" /> 軸上の点では <InlineMath math="V > 0" /> である。</p>
+                <BlockMath math="\begin{aligned} \dot{V} &= 2x_1(x_1 + x_2^2) - 2x_2(-x_2 + x_1^2) \\ &= 2|x|^2 + 2x_1x_2(x_2 - x_1) \end{aligned}" />
+                <p>であり、<InlineMath math="|x_1x_2| \le |x|^2/2" />、<InlineMath math="|x_2 - x_1| \le \sqrt{2}|x|" /> から <InlineMath math="\dot{V} \ge 2|x|^2 - \sqrt{2}|x|^3" /> である。よって <InlineMath math="U = \{|x| < \sqrt{2}\}" /> の原点以外で <InlineMath math="\dot{V} > 0" /> であり、Theorem 3.3-3 から原点は不安定である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                リャプノフ関数法の難しさは、関数をどう見つけるかにあります。
+            </p>
+
+            <ContentBox type="remark" title="リャプノフ関数の構成">
+                <p>力学系ではエネルギーが、化学反応や生態系では相対エントロピーに似た関数がリャプノフ関数の候補になります。一般的な構成法はありませんが、線形系では Theorem 3.3-2 の証明のように、リャプノフ方程式 <InlineMath math="A^TP + PA = -Q" />（<InlineMath math="Q" /> は正定値）を解けば系統的に得られます。この方程式は制御系の設計で基本的な役割を果たします（制御理論（A-12）で扱います）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>正定値関数</b>：平衡点以外で常に正の値を取るスカラー関数。</li>
-                    <li><b>リャプノフ関数</b>：軌道に沿って値が減少（または不変）する正定値関数。</li>
-                    <li><b>安定性定理</b>：適切なリャプノフ関数を見つければ、安定性や漸近安定性が保証される。</li>
-                    <li><b>チェタエフの定理</b>：関数の局所的な増大を利用して、系の不安定性を証明する。</li>
+                    <li>平衡点で最小となり、解に沿って増えない関数（リャプノフ関数）があれば、平衡点は安定である。</li>
+                    <li>解に沿った変化率 <InlineMath math="\dot{V} = \nabla V\cdot f" /> が負定値なら、平衡点は漸近安定である。</li>
+                    <li>線形化のすべての固有値の実部が負なら、2 次形式 <InlineMath math="y^TPy" /> が強いリャプノフ関数になり、非線形系でも漸近安定である。</li>
+                    <li>チェタエフの定理は、<InlineMath math="V > 0" /> の領域で <InlineMath math="V" /> が増加することから不安定性を示す。</li>
                 </ul>
             </ContentBox>
         </section>

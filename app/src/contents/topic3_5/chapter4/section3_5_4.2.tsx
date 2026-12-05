@@ -6,105 +6,88 @@ export default function MethodOfCharacteristics() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                1 階の偏微分方程式を解くための最も基本的かつ強力な手法が「特性曲線法」です。
-                これは、PDE を「ある特定の曲線に沿った常微分方程式 (ODE)」として捉え直すことで、多変数の問題を単変数の問題へと帰着させる手法です。
+                1 階の線形 PDE は、平面上の特別な曲線（特性曲線）に沿って見ると ODE になります。この節では、その曲線を定義し、初期値問題が特性曲線に沿った ODE の初期値問題に帰着することを示します。境界条件がある場合の処理も扱います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">特性曲線の概念</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">特性曲線の定義と方程式</h2>
 
             <p className="leading-relaxed">
-                まずは、方程式の解の情報が伝播していく「道筋」となる特性曲線を定義しましょう。
+                方程式 <InlineMath math="u_t + a(x, t)u_x" /> の左辺は、<InlineMath math="(x, t)" /> 平面のベクトル <InlineMath math="(a, 1)" /> 方向の方向微分です。そこで、この方向に沿って進む曲線を考えます。以下、<InlineMath math="a" /> は <InlineMath math="C^1" /> 級、<InlineMath math="c, d" /> は連続とします。
             </p>
 
             <ContentBox type="definition" title="Definition 4.2-1 (特性曲線)">
-                <p>
-                    1 階 PDE <InlineMath math="a(x, t) u_x + b(x, t) u_t = c(x, t, u)" /> に対して、
-                    独立変数の空間における常微分方程式
-                    <BlockMath math="\frac{dx}{dt} = \frac{a(x, t)}{b(x, t)}" />
-                    の解として得られる曲線 <InlineMath math="x = x(t)" /> を<b>特性曲線</b>（characteristic curve）と呼ぶ。
-                </p>
+                <p>1 階線形 PDE</p>
+                <BlockMath math="u_t + a(x, t)u_x = c(x, t)u + d(x, t)" />
+                <p>に対して、ODE <InlineMath math="dx/dt = a(x, t)" /> の解曲線 <InlineMath math="x = X(t)" /> を<b>特性曲線</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 (特性曲線の計算)">
+                <p><InlineMath math="a = c" />（定数）のとき、<InlineMath math="dx/dt = c" /> から特性曲線は直線 <InlineMath math="x = x_0 + ct" />、すなわち <InlineMath math="x - ct = x_0" />（一定）である。<InlineMath math="a = x" /> のとき、<InlineMath math="dx/dt = x" /> から <InlineMath math="x = x_0e^t" /> であり、特性曲線は <InlineMath math="xe^{-t} = x_0" />（一定）である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この曲線に沿って移動する観測者にとって、PDE はどのように見えるでしょうか。
+                特性曲線に沿って <InlineMath math="u" /> の値を追うと、PDE は ODE になります。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-1 (輸送方程式の特性曲線)">
-                <p>
-                    定数速度 <InlineMath math="c" /> で情報が伝わる輸送方程式 <InlineMath math="u_t + c u_x = 0" /> を考える。
-                    この場合の特性方程式は <InlineMath math="\frac{dx}{dt} = c" /> であり、解は直線 <InlineMath math="x - ct = x_0" />（定数）となる。
-                    この直線は、初期状態の波形が速度 <InlineMath math="c" /> で平行移動していく軌跡を表している。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">特性曲線法による解の構成</h2>
-
-            <p className="leading-relaxed">
-                特性曲線の上で解がどのような振る舞いをするかを示す、中心的な定理を学びましょう。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 4.2-1 (解の一定性と一般解)">
-                <p>
-                    輸送方程式 <InlineMath math="B[u] = u_t + c u_x = 0" /> の初期値問題
-                    <BlockMath math="u(x, 0) = f(x) \quad (-\infty < x < \infty)" />
-                    の解は、
-                    <BlockMath math="u(x, t) = f(x - ct)" />
-                    で与えられる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (特性曲線に沿った還元)">
+                <p><InlineMath math="u" /> を Definition 4.2-1 の方程式の <InlineMath math="C^1" /> 解、<InlineMath math="X(t)" /> を特性曲線とする。<InlineMath math="U(t) = u(X(t), t)" /> は</p>
+                <BlockMath math="U'(t) = c(X(t), t)\,U(t) + d(X(t), t)" />
+                <p>を満たす。したがって、領域の各点を通る特性曲線をさかのぼると <InlineMath math="t = 0" /> に達するならば、初期条件 <InlineMath math="u(x, 0) = \phi(x)" /> を満たす <InlineMath math="C^1" /> 解は高々一つである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    特性曲線 <InlineMath math="x(t) = x_0 + ct" /> 上での <InlineMath math="u" /> の時間変化を全微分（連鎖律）を用いて計算する。
-                    <BlockMath math="\frac{d}{dt} u(x(t), t) = \frac{\partial u}{\partial x} \frac{dx}{dt} + \frac{\partial u}{\partial t}" />
-                    ここで特性方程式 <InlineMath math="\frac{dx}{dt} = c" /> を代入すると：
-                    <BlockMath math="\frac{d}{dt} u(x(t), t) = c u_x + u_t" />
-                    元の PDE より <InlineMath math="u_t + c u_x = 0" /> であるから、
-                    <BlockMath math="\frac{d}{dt} u(x(t), t) = 0" />
-                    すなわち、<InlineMath math="u" /> は特性曲線 <InlineMath math="x - ct = \text{const}" /> 上で一定の値をとる。
-                    したがって、任意の点 <InlineMath math="(x, t)" /> での解は、その点を通る特性曲線が <InlineMath math="t=0" /> で交わる点 <InlineMath math="x - ct" /> における初期値と一致する：
-                    <BlockMath math="u(x, t) = u(x - ct, 0) = f(x - ct)" />
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>合成関数の微分と <InlineMath math="X' = a(X, t)" /> から</p>
+                <BlockMath math="\begin{aligned} U'(t) &= u_x(X, t)X'(t) + u_t(X, t) \\ &= (u_t + au_x)(X, t) = cU + d \end{aligned}" />
+                <p>である。2 つの解 <InlineMath math="u, v" /> の差 <InlineMath math="w" /> は <InlineMath math="d = 0" /> の方程式を満たし <InlineMath math="w(x, 0) = 0" /> である。点 <InlineMath math="(x_1, t_1)" /> を通る特性曲線を <InlineMath math="t = 0" /> まで延ばし、その上で <InlineMath math="W(t) = w(X(t), t)" /> とおくと、<InlineMath math="W' = cW" />、<InlineMath math="W(0) = 0" /> である。線形 ODE の解の一意性から <InlineMath math="W \equiv 0" /> であり、<InlineMath math="w(x_1, t_1) = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                消滅項やソース項がある場合、特性曲線に沿った値は保存されず、変化します。
+                定理は解の構成法も与えます。特性曲線をさかのぼって出発点 <InlineMath math="x_0" /> を求め、そこでの初期値から ODE を解けばよいのです。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-2 (減衰のある輸送方程式)">
-                <p>
-                    方程式 <InlineMath math="u_t + c u_x = -a u \ (a > 0)" /> を初期条件 <InlineMath math="u(x, 0) = f(x)" /> のもとで解く。
-                    特性曲線 <InlineMath math="x = x_0 + ct" /> 上では、ODE は以下のようになる：
-                    <BlockMath math="\frac{du}{dt} = -a u" />
-                    これを解くと <InlineMath math="u(t) = u(0) e^{-at}" /> であるため、
-                    <BlockMath math="u(x, t) = f(x - ct) e^{-at}" />
-                    となる。波形が形を保ったまま指数関数的に減衰していく様子がわかる。
-                </p>
+            <ContentBox type="example" title="Example 4.2-2 (輸送方程式)">
+                <p><InlineMath math="u_t + cu_x = 0" />、<InlineMath math="u(x, 0) = \phi(x)" /> では、特性曲線 <InlineMath math="x - ct = x_0" /> に沿って <InlineMath math="U' = 0" /> なので <InlineMath math="u" /> は一定であり</p>
+                <BlockMath math="u(x, t) = \phi(x - ct)" />
+                <p>である。初期の波形が形を保って速さ <InlineMath math="c" /> で右に進む。減衰項がある <InlineMath math="u_t + cu_x = -\alpha u" /> では、特性曲線に沿って <InlineMath math="U' = -\alpha U" /> なので <InlineMath math="u = \phi(x - ct)e^{-\alpha t}" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-3 (係数が変数に依存する場合)">
+                <p><InlineMath math="u_t + xu_x = 0" />、<InlineMath math="u(x, 0) = \phi(x)" /> では、特性曲線は <InlineMath math="xe^{-t} = x_0" />（Example 4.2-1）で、その上で <InlineMath math="u" /> は一定なので</p>
+                <BlockMath math="u(x, t) = \phi(xe^{-t})" />
+                <p>である。検算：<InlineMath math="u_t = -xe^{-t}\phi'(xe^{-t})" />、<InlineMath math="u_x = e^{-t}\phi'(xe^{-t})" /> なので <InlineMath math="u_t + xu_x = 0" /> である。初期の波形は時間とともに <InlineMath math="e^t" /> 倍に横へ引き伸ばされる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="物理的解釈：移流 (Advection)">
-                <p>
-                    特性曲線法は、物理的には「移流」の現象を極めて直感的に表しています。
-                    流れの中にある断面における物理量が、流速 <InlineMath math="c" /> に乗って下流へと運ばれていく様子を数学的に記述しているのです。
-                    多次元の場合、輸送方程式は <InlineMath math="u_t + \mathbf{v} \cdot \nabla u = 0" /> となり、特性曲線は流線に対応します。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">境界条件の処理</h2>
+
+            <p className="leading-relaxed">
+                領域が <InlineMath math="x > 0" /> のように境界を持つときは、特性曲線をさかのぼると <InlineMath math="t = 0" /> ではなく境界 <InlineMath math="x = 0" /> に達する点があります。そのような点では、境界での値を使います。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-4 (境界から流入する波)">
+                <p><InlineMath math="u_t + u_x = 0" />（<InlineMath math="x > 0" />、<InlineMath math="t > 0" />）、<InlineMath math="u(x, 0) = e^{-x}" />、<InlineMath math="u(0, t) = \cos t" /> を考える。特性曲線は <InlineMath math="x - t = " /> 一定の直線である。<InlineMath math="x > t" /> の点からさかのぼると <InlineMath math="t = 0" /> の点 <InlineMath math="x - t" /> に達し、<InlineMath math="x < t" /> の点からさかのぼると境界の時刻 <InlineMath math="t - x" /> に達する。よって</p>
+                <BlockMath math="u(x, t) = \begin{cases} e^{-(x-t)} & (x > t) \\ \cos(t - x) & (x < t) \end{cases}" />
+                <p>である。<InlineMath math="x = t" /> では両方とも 1 で連続だが、<InlineMath math="u_x" /> は <InlineMath math="x > t" /> 側で <InlineMath math="-1" />、<InlineMath math="x < t" /> 側で 0 に近づき不連続である。初期値と境界値の「つなぎ目」の折れ目が、特性曲線 <InlineMath math="x = t" /> に沿って運ばれる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この例は、境界のどこに条件を課せるかが特性曲線の向きで決まることを示しています。
+            </p>
+
+            <ContentBox type="remark" title="特性曲線と情報の伝播">
+                <p>1 階の方程式では、データは特性曲線に沿って領域内に運ばれます。特性曲線が領域に入ってくる側の境界（上の例では <InlineMath math="x = 0" />）には条件を課す必要があり、出ていく側の境界には条件を課せません。出ていく側に条件を課すと、内部から運ばれてきた値と矛盾して、一般に解が存在しなくなります。また、データの不連続や折れ目は消えずに特性曲線に沿って伝わり、拡散によってなめらかになることはありません。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>特性曲線</b>とは、PDE を ODE に変換できる特別な動線である。</li>
-                    <li>輸送方程式 <InlineMath math="u_t + c u_x = 0" /> では、解は特性曲線 <InlineMath math="x - ct = \text{const}" /> 上で保存される。</li>
-                    <li>初期値 <InlineMath math="f(x)" /> は速度 <InlineMath math="c" /> でそのまま移動し、解は <InlineMath math="u(x, t) = f(x - ct)" /> となる。</li>
-                    <li>一般の 1 階線形 PDE も、特性曲線に沿った積分（ODE の解法）によって解くことができる。</li>
+                    <li>1 階線形 PDE の特性曲線は <InlineMath math="dx/dt = a(x, t)" /> の解曲線である。</li>
+                    <li>特性曲線に沿うと PDE は ODE <InlineMath math="U' = cU + d" /> になり、初期値問題の解はこれから構成でき、一意である。</li>
+                    <li>輸送方程式の解 <InlineMath math="\phi(x - ct)" /> は、形を保って速さ <InlineMath math="c" /> で進む波である。</li>
+                    <li>境界がある場合、特性曲線が流入する境界に条件を課し、データの折れ目は特性曲線に沿って運ばれる。</li>
                 </ul>
             </ContentBox>
         </section>

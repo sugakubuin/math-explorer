@@ -5,115 +5,95 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MatrixExponentialViaJordanNormalForm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                行列指数関数 <InlineMath math={'e^{tA}'} /> を定義に基づいて計算するのは、一部の特殊な行列（対角行列など）を除いて非常に困難です。
-                しかし、線形代数学における「ジョルダン標準形」を利用することで、任意の正方行列に対して <InlineMath math={'e^{tA}'} /> を一般的に計算する道が開けます。
-                本節では、ジョルダン細胞の指数関数とその一般化について学びます。
+            <p className="leading-relaxed">
+                定義の級数を直接足し合わせて <InlineMath math="e^{At}" /> を求めるのは、対角行列やべき零行列以外では困難です。線形代数で学んだジョルダン標準形を使うと、任意の行列を「対角部分 + べき零部分」に分解でき、<InlineMath math="e^{At}" /> を有限の計算で求められます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ジョルダン細胞の指数関数</h2>
 
-            <p>
-                行列は常にジョルダン標準形に変換可能です。まずは、ジョルダン標準形の基本単位である「ジョルダン細胞」に対する指数関数を求めます。
+            <p className="leading-relaxed">
+                固有値 <InlineMath math="\lambda" /> の <InlineMath math="k" /> 次のジョルダン細胞は <InlineMath math="J = \lambda I + N" /> と書けます。ここで <InlineMath math="N" /> は対角線のすぐ上に 1 が並び、他は 0 の行列で、<InlineMath math="N^k = O" /> を満たします。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (ジョルダン細胞の指数関数)">
-                <p>
-                    次数 <InlineMath math="k" /> のジョルダン細胞 <InlineMath math="J = \lambda I + N" /> （ここで <InlineMath math="N" /> は上三角に 1 が並ぶべき零行列）に対して、次の式が成り立つ。
-                    <BlockMath math="e^{tJ} = e^{\lambda t} e^{tN} = e^{\lambda t} \sum_{m=0}^{k-1} \frac{t^m}{m!} N^m" />
-                    これを成分で書き下すと、対角成分に <InlineMath math="e^{\lambda t}" /> が並び、その右上に <InlineMath math="t e^{\lambda t}" />, <InlineMath math="\frac{t^2}{2!} e^{\lambda t}" /> と続く上三角行列になる。
-                </p>
+                <p><InlineMath math="k" /> 次のジョルダン細胞 <InlineMath math="J = \lambda I + N" /> に対して</p>
+                <BlockMath math="e^{Jt} = e^{\lambda t}\sum_{m=0}^{k-1}\frac{t^m}{m!}N^m" />
+                <p>が成り立つ。すなわち <InlineMath math="e^{Jt}" /> の <InlineMath math="(i, i + m)" /> 成分は <InlineMath math="e^{\lambda t}t^m/m!" /> で、対角線より下の成分は 0 である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    行列 <InlineMath math="\lambda I" /> と <InlineMath math="N" /> は明らかに可換（<InlineMath math="(\lambda I)N = \lambda N = N(\lambda I)" />）である。
-                    したがって、指数法則（Proposition 2.1-1(iii)）により
-                    <BlockMath math="e^{tJ} = e^{t(\lambda I + N)} = e^{t\lambda I} e^{tN} = (e^{\lambda t} I) e^{tN} = e^{\lambda t} e^{tN}" />
-                    <InlineMath math="N^k = 0" /> であることから、<InlineMath math="e^{tN}" /> の無限級数は第 <InlineMath math="k" /> 項以降がすべて零行列となり、有限和として計算できる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="\lambda I" /> は任意の行列と可換なので、Proposition 2.1-1 (2) から <InlineMath math="e^{Jt} = e^{\lambda It}e^{Nt} = e^{\lambda t}e^{Nt}" /> である。<InlineMath math="N^m = O" />（<InlineMath math="m \ge k" />）なので <InlineMath math="e^{Nt}" /> の級数は <InlineMath math="m \le k - 1" /> の有限和になる。<InlineMath math="N^m" /> は <InlineMath math="(i, i + m)" /> 成分だけが 1 の行列なので、成分の記述も従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                最も頻出する <InlineMath math="2 \times 2" /> の例を確認しておきましょう。
+            <p className="leading-relaxed">
+                小さいサイズの細胞で、公式を具体的に書き下します。
             </p>
 
-            <ContentBox type="example" title="Example 2.2-1 (2 × 2 ジョルダン細胞の例)">
-                <p>
-                    <InlineMath math="J = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}" /> のとき、<InlineMath math="N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> であり、<InlineMath math="N^2 = 0" /> である。
-                    よって、
-                    <BlockMath math="\begin{aligned} e^{tJ} &= e^{\lambda t} (I + tN) \\ &= e^{\lambda t} \left( \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \begin{pmatrix} 0 & t \\ 0 & 0 \end{pmatrix} \right) \\ &= \begin{pmatrix} e^{\lambda t} & t e^{\lambda t} \\ 0 & e^{\lambda t} \end{pmatrix} \end{aligned}" />
-                    となる。
-                </p>
+            <ContentBox type="example" title="Example 2.2-1 (2 次と 3 次のジョルダン細胞)">
+                <p>Theorem 2.2-1 から</p>
+                <BlockMath math="\exp\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}t = e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}" />
+                <BlockMath math="\exp\begin{pmatrix}\lambda&1&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}t = e^{\lambda t}\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}" />
+                <p>である。2 次の場合に微分すると</p>
+                <BlockMath math="\frac{d}{dt}e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix} = e^{\lambda t}\begin{pmatrix}\lambda&\lambda t + 1\\0&\lambda\end{pmatrix}" />
+                <p>であり、これは <InlineMath math="Je^{Jt}" /> に等しい（Theorem 2.1-1）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般行列への拡張と計算手順</h2>
 
-            <p>
-                ジョルダン細胞の結果を、行列の相似変換を用いて一般の正方行列へと拡張します。
+            <p className="leading-relaxed">
+                任意の複素正方行列 <InlineMath math="A" /> は、正則行列 <InlineMath math="P" /> によって <InlineMath math="A = PJP^{-1}" /> とジョルダン標準形 <InlineMath math="J" />（ジョルダン細胞をブロック対角に並べた行列）に変換できます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-2 (ジョルダン分解による計算)">
-                <p>
-                    任意の正方行列 <InlineMath math="A" /> が、正則行列 <InlineMath math="P" /> を用いてジョルダン標準形 <InlineMath math="J" /> に相似変換される、すなわち <InlineMath math="A = P J P^{-1}" /> と書けるとすると。
-                    このとき、行列指数関数は次のようになる。
-                    <BlockMath math="e^{tA} = P e^{tJ} P^{-1}" />
-                    ここで <InlineMath math="e^{tJ}" /> は、各ジョルダン細胞の指数関数を対角線上に並べたブロック対角行列である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.2-1 (ジョルダン分解による計算)">
+                <p><InlineMath math="A = PJP^{-1}" />、<InlineMath math="J = \mathrm{diag}(J_1, \ldots, J_r)" />（<InlineMath math="J_i" /> はジョルダン細胞）とすると</p>
+                <BlockMath math="e^{At} = P\,\mathrm{diag}(e^{J_1t}, \ldots, e^{J_rt})\,P^{-1}" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    行列のべき乗について、<InlineMath math="A^k = (P J P^{-1})^k = P J^k P^{-1}" /> が成立する。
-                    これを定義の級数に代入すると、
-                    <BlockMath math="\begin{aligned} e^{tA} &= \sum_{k=0}^\infty \frac{t^k (P J P^{-1})^k}{k!} \\ &= P \left( \sum_{k=0}^\infty \frac{t^k J^k}{k!} \right) P^{-1} = P e^{tJ} P^{-1} \end{aligned}" />
-                    が得られる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>Proposition 2.1-1 (5) から <InlineMath math="e^{At} = Pe^{Jt}P^{-1}" /> である。ブロック対角行列のべきは各ブロックのべきを並べたもの <InlineMath math="J^m = \mathrm{diag}(J_1^m, \ldots, J_r^m)" /> なので、級数を項ごとに比べて <InlineMath math="e^{Jt} = \mathrm{diag}(e^{J_1t}, \ldots, e^{J_rt})" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                具体的に、固有値が重複しているケースを計算してみます。
+            <p className="leading-relaxed">
+                固有値が重複して対角化できない場合は、<InlineMath math="P" /> を求めなくても、<InlineMath math="A - \lambda I" /> がべき零であることを直接使えます。
             </p>
 
-            <ContentBox type="example" title="Example 2.2-2 (具体的な計算例)">
-                <p>
-                    行列 <InlineMath math="A = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}" /> の指数関数を求める。
-                    この行列自体がすでにジョルダン細胞 <InlineMath math="J" /> そのものの形を配している（<InlineMath math="\lambda = 3" />）。
-                    よって、Example 2.2-1 の結果から直ちに
-                    <BlockMath math="e^{tA} = e^{3t} \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} e^{3t} & t e^{3t} \\ 0 & e^{3t} \end{pmatrix}" />
-                    が得られる。
-                </p>
+            <ContentBox type="example" title="Example 2.2-2 (重根の場合)">
+                <p><InlineMath math="A = \begin{pmatrix}1&1\\-1&3\end{pmatrix}" /> の固有多項式は <InlineMath math="\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2" /> である。<InlineMath math="N = A - 2I = \begin{pmatrix}-1&1\\-1&1\end{pmatrix}" /> は <InlineMath math="N^2 = O" /> を満たす（ケーリー＝ハミルトンの定理）。<InlineMath math="2I" /> と <InlineMath math="N" /> は可換なので</p>
+                <BlockMath math="e^{At} = e^{2t}(I + tN) = e^{2t}\begin{pmatrix}1 - t&t\\-t&1 + t\end{pmatrix}" />
+                <p>である。<InlineMath math="N \neq O" /> なので <InlineMath math="A" /> は対角化できず、解に <InlineMath math="te^{2t}" /> が現れる。</p>
             </ContentBox>
 
-            <p>
-                この結果に含まれる <InlineMath math="t" /> の項は、物理的な安定性解析において非常に重要な意味を持ちます。
+            <ContentBox type="example" title="Example 2.2-3 (対角化可能な場合)">
+                <p><InlineMath math="A = \begin{pmatrix}4&1\\-2&1\end{pmatrix}" /> の固有多項式は <InlineMath math="\lambda^2 - 5\lambda + 6" /> で、固有値は <InlineMath math="2, 3" /> である。固有ベクトルは <InlineMath math="(1, -2)^T" />、<InlineMath math="(1, -1)^T" /> なので</p>
+                <BlockMath math="P = \begin{pmatrix}1&1\\-2&-1\end{pmatrix}, \qquad P^{-1} = \begin{pmatrix}-1&-1\\2&1\end{pmatrix}" />
+                <p>である。<InlineMath math="e^{At} = P\,\mathrm{diag}(e^{2t}, e^{3t})P^{-1}" /> を計算すると</p>
+                <BlockMath math="e^{At} = \begin{pmatrix}-e^{2t} + 2e^{3t}&-e^{2t} + e^{3t}\\2e^{2t} - 2e^{3t}&2e^{2t} - e^{3t}\end{pmatrix}" />
+                <p>を得る。<InlineMath math="t = 0" /> では <InlineMath math="I" /> であり、<InlineMath math="t = 0" /> での微分係数は</p>
+                <BlockMath math="\begin{pmatrix}-2 + 6&-2 + 3\\4 - 6&4 - 3\end{pmatrix} = \begin{pmatrix}4&1\\-2&1\end{pmatrix} = A" />
+                <p>となり、Theorem 2.1-1 と整合する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                以上から、<InlineMath math="e^{At}" /> の成分は常に <InlineMath math="t^me^{\lambda t}" /> の線形結合であることがわかります。
             </p>
 
-            <ContentBox type="remark" title="重複固有値と多項式増大">
-                <p>
-                    行列が対角化可能でない（ジョルダン細胞が現れる）場合、解の成分に単なる指数関数 <InlineMath math="e^{\lambda t}" /> だけでなく、<InlineMath math="t e^{\lambda t}" /> や <InlineMath math="t^2 e^{\lambda t}" /> といった多項式を掛けた項が現れます。
-                    これは「代数的重複度が幾何的重複度よりも大きい」ときに起こる現象です。
-                    長時間挙動としては、<InlineMath math="\mathrm{Re}(\lambda) = 0" /> の場合でも、多項式の増大により解が発散する可能性があるという点で注意を要します。
-                </p>
+            <ContentBox type="remark" title="重複固有値と多項式の増大">
+                <p><InlineMath math="e^{At}" /> の成分は、固有値 <InlineMath math="\lambda" /> と、それに対応するジョルダン細胞の次数 <InlineMath math="k" /> について <InlineMath math="t^me^{\lambda t}" />（<InlineMath math="m < k" />）の線形結合です。重複固有値があってもジョルダン細胞が 1 次なら多項式因子は現れず、細胞が大きいときだけ <InlineMath math="t^m" /> が現れます。複素固有値 <InlineMath math="\alpha \pm i\beta" /> からは <InlineMath math="e^{\alpha t}\cos\beta t" />、<InlineMath math="e^{\alpha t}\sin\beta t" /> が生じます。また <InlineMath math="e^{At}" /> のラプラス変換は <InlineMath math="(sI - A)^{-1}" /> なので、レゾルベントを部分分数分解して逆変換しても <InlineMath math="e^{At}" /> が求められます（3-4 フーリエ解析）。</p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>ジョルダン細胞の指数</b>：<InlineMath math="e^{\lambda t}" /> に多項式成分が加わる。</li>
-                    <li><b>相似変換の利用</b>：<InlineMath math="e^{tA} = P e^{tJ} P^{-1}" /> により、代数的計算が対角ブロックの計算に帰着する。</li>
-                    <li><b>計算手順</b>：固有値を求め、ジョルダン標準形に変換し、各細胞ごとに指数を計算して元に戻す。</li>
-                    <li><b>多項式項の出現</b>：非対角化可能な行列では、解に <InlineMath math="t" /> のべき乗が含まれ、挙動に影響を与える。</li>
+                    <li>ジョルダン細胞 <InlineMath math="\lambda I + N" /> の指数関数は <InlineMath math="e^{\lambda t}\sum_{m<k}t^mN^m/m!" /> で、有限和になる。</li>
+                    <li><InlineMath math="A = PJP^{-1}" /> なら <InlineMath math="e^{At} = Pe^{Jt}P^{-1}" /> であり、<InlineMath math="e^{Jt}" /> は細胞ごとに計算できる。</li>
+                    <li>2 次の重根では <InlineMath math="(A - \lambda I)^2 = O" /> を使い、<InlineMath math="e^{At} = e^{\lambda t}(I + t(A - \lambda I))" /> と計算できる。</li>
+                    <li><InlineMath math="e^{At}" /> の成分は <InlineMath math="t^me^{\lambda t}" /> の線形結合である。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -6,196 +6,131 @@ export default function Exercises3_7_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        ルベーグ積分に基づく期待値の定義において、一般の確率変数 <b><InlineMath math="X" /></b> の期待値 <b><InlineMath math="E[X]" /></b> が定義されるための条件を、正の部分 <b><InlineMath math="X^+" /></b> と負の部分 <b><InlineMath math="X^-" /></b> を用いて述べよ。
-                    </p>
+                    <p>確率変数 <InlineMath math="X" /> が可積分であることの定義と、そのときの期待値 <InlineMath math="E[X]" /> の定義を述べよ。また、<InlineMath math="\{1, 2, \ldots, n\}" /> 上の一様分布に従う <InlineMath math="X" /> の期待値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-3 より、<b><InlineMath math="E[X^+]" /></b> または <b><InlineMath math="E[X^-]" /></b> の少なくとも一方が有限（<b><InlineMath math="< \infty" /></b>）であることが必要である。
-                        </p>
-                        <p>
-                            特に、両方が有限であるとき、 <b><InlineMath math="X" /></b> は<b>可積分</b>であるといい、期待値は <b><InlineMath math="E[X] = E[X^+] - E[X^-]" /></b> で定義される。
-                        </p>
+                        <p><InlineMath math="X^+ = \max(X, 0)" />、<InlineMath math="X^- = \max(-X, 0)" /> の期待値（非負確率変数の期待値は、下から近似する単純確率変数の期待値の上限）がともに有限のとき <InlineMath math="X" /> は可積分であるといい、<InlineMath math="E[X] = E[X^+] - E[X^-]" /> と定める（Definition 3.1-2、3.1-3）。これは <InlineMath math="E|X| < \infty" /> と同値である（Proposition 3.1-1）。</p>
+                        <p className="mt-4">一様分布では <InlineMath math="p(k) = 1/n" /> なので、Corollary 3.1-1 より</p>
+                        <BlockMath math="E[X] = \sum_{k=1}^n \frac{k}{n} = \frac{n + 1}{2}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        期待値の基本性質である<b>線形性</b>と<b>単調性</b>を、数式を用いて記述せよ。
-                    </p>
+                    <p>マルコフの不等式とチェビシェフの不等式を述べよ。また、平均 10、分散 4 の確率変数 <InlineMath math="X" /> について、<InlineMath math="P(|X - 10| \ge 5)" /> の上界をチェビシェフの不等式で求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-1 より、以下の性質が成り立つ。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><b>線形性</b>： <b><InlineMath math="E[aX + bY] = aE[X] + bE[Y]" /></b> （ここで <b><InlineMath math="a, b" /></b> は定数）</li>
-                            <li><b>単調性</b>： <b><InlineMath math="X \le Y \text{ a.s.}" /></b> ならば <b><InlineMath math="E[X] \le E[Y]" /></b></li>
-                        </ul>
+                        <p>マルコフの不等式：<InlineMath math="X \ge 0" />、<InlineMath math="a > 0" /> なら <InlineMath math="P(X \ge a) \le E[X]/a" />（Theorem 3.2-3）。チェビシェフの不等式：<InlineMath math="P(|X - a| \ge \varepsilon) \le E[(X - a)^2]/\varepsilon^2" /> で、とくに <InlineMath math="a = E[X]" /> なら右辺は <InlineMath math="\mathrm{Var}(X)/\varepsilon^2" />（Theorem 3.2-4）。</p>
+                        <p className="mt-4">与えられた数値では</p>
+                        <BlockMath math="P(|X - 10| \ge 5) \le \frac{4}{25} = 0.16" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        確率変数 <b><InlineMath math="X" /></b> の分散 <b><InlineMath math="\mathrm{Var}(X)" /></b> の定義、および期待値を用いた計算用公式を述べよ。
-                    </p>
+                    <p>分散の定義を述べよ。また <InlineMath math="P(X = -1) = 1/4" />、<InlineMath math="P(X = 0) = 1/2" />、<InlineMath math="P(X = 2) = 1/4" /> のとき、<InlineMath math="E[X]" /> と <InlineMath math="\mathrm{Var}(X)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.3-1 および Proposition 3.3-1 より：
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><b>定義</b>： <b><InlineMath math="\mathrm{Var}(X) = E[(X - E[X])^2]" /></b></li>
-                            <li><b>公式</b>： <b><InlineMath math="\mathrm{Var}(X) = E[X^2] - (E[X])^2" /></b></li>
-                        </ul>
+                        <p><InlineMath math="E[X^2] < \infty" /> のとき <InlineMath math="\mathrm{Var}(X) = E[(X - E[X])^2]" /> である（Definition 3.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="E[X] = -1/4 + 0 + 2/4 = 1/4" />、<InlineMath math="E[X^2] = 1/4 + 0 + 4/4 = 5/4" /> なので、Proposition 3.3-1 (2) より</p>
+                        <BlockMath math="\mathrm{Var}(X) = \frac{5}{4} - \frac{1}{16} = \frac{19}{16}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        標準正規分布 <b><InlineMath math="X \sim \mathcal{N}(0, 1)" /></b> に対して、 <b><InlineMath math="E[X^2] = 1" /></b> となることを、部分積分を用いて示せ。
-                    </p>
+                    <p><InlineMath math="X \sim \mathrm{Exp}(\lambda)" />、<InlineMath math="c > 0" /> とする。(1) <InlineMath math="E[e^{-X}]" /> を求めよ。(2) 裾の公式を用いて <InlineMath math="E[\min(X, c)]" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 3.1-2 に従い計算する。
-                        </p>
-                        <BlockMath math="E[X^2] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty x^2 e^{-x^2/2} dx" />
-                        <p>
-                            ここで <b><InlineMath math="x^2 e^{-x^2/2} = (-x) \cdot (+ e^{-x^2/2})'" /></b> （実際には <b><InlineMath math="(e^{-x^2/2})' = -x e^{-x^2/2}" /></b> より <b><InlineMath math="x^2 e^{-x^2/2} = x \cdot (-e^{-x^2/2})'" /></b>） と考えて部分積分を行う。
-                        </p>
-                        <BlockMath math="\begin{aligned} E[X^2] &= \frac{1}{\sqrt{2\pi}} \left( [x(-e^{-x^2/2})]_{-\infty}^\infty + \int_{-\infty}^\infty e^{-x^2/2} dx \right) \\ &= \frac{1}{\sqrt{2\pi}} (0 + \sqrt{2\pi}) = 1 \end{aligned}" />
+                        <p>(1) Corollary 3.1-1 より</p>
+                        <BlockMath math="E[e^{-X}] = \int_0^\infty e^{-x}\lambda e^{-\lambda x}\,dx = \frac{\lambda}{\lambda + 1}" />
+                        <p>である。これは Example 3.4-3 (3) のモーメント母関数の <InlineMath math="t = -1" /> での値である。</p>
+                        <p className="mt-4">(2) <InlineMath math="Y = \min(X, c) \ge 0" /> について、<InlineMath math="t < c" /> なら <InlineMath math="P(Y > t) = P(X > t) = e^{-\lambda t}" />、<InlineMath math="t \ge c" /> なら <InlineMath math="P(Y > t) = 0" /> である。Theorem 3.1-2 より</p>
+                        <BlockMath math="E[Y] = \int_0^c e^{-\lambda t}\,dt = \frac{1 - e^{-\lambda c}}{\lambda}" />
+                        <p>である。<InlineMath math="c \to \infty" /> で <InlineMath math="E[X] = 1/\lambda" /> に近づく（単調収束定理と整合する）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        ある非負の確率変数 <b><InlineMath math="X" /></b> の期待値が 10 であるとき、 <b><InlineMath math="X" /></b> が 50 以上になる確率は最大でいくらか。<b>マルコフの不等式</b>を用いて求めよ。
-                    </p>
+                    <p><InlineMath math="X \sim \mathrm{Geo}(p)" />（<InlineMath math="0 < p < 1" />）のモーメント母関数を求め、それを用いて <InlineMath math="E[X]" /> と <InlineMath math="\mathrm{Var}(X)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-4 （マルコフの不等式） <b><InlineMath math="P(X \ge a) \le E[X]/a" /></b> を用いる。
-                        </p>
-                        <p>
-                            <b><InlineMath math="E[X] = 10, a = 50" /></b> を代入すると：
-                            <BlockMath math="P(X \ge 50) \le \frac{10}{50} = 0.2" />
-                        </p>
-                        <p>
-                            答え： <b>0.2 (20%)</b>
-                        </p>
+                        <p><InlineMath math="q = 1 - p" /> とおく。<InlineMath math="qe^t < 1" />、すなわち <InlineMath math="t < -\log q" /> なら等比級数の和により</p>
+                        <BlockMath math="M(t) = \sum_{k=1}^\infty e^{tk}q^{k-1}p = \frac{pe^t}{1 - qe^t}" />
+                        <p>である。<InlineMath math="-\log q > 0" /> なので原点の近くで有限であり、Theorem 3.4-1 が使える。<InlineMath math="M(t) = p\,(e^{-t} - q)^{-1}" /> と書いて微分すると</p>
+                        <BlockMath math="\begin{aligned} M'(t) &= pe^{-t}(e^{-t} - q)^{-2}, \\ M''(t) &= p\big(-e^{-t}(e^{-t} - q)^{-2} + 2e^{-2t}(e^{-t} - q)^{-3}\big) \end{aligned}" />
+                        <p>である。<InlineMath math="t = 0" /> で <InlineMath math="e^{-t} - q = p" /> なので、<InlineMath math="E[X] = M'(0) = 1/p" />、<InlineMath math="E[X^2] = M''(0) = -1/p + 2/p^2" /> である。よって</p>
+                        <BlockMath math="\mathrm{Var}(X) = \frac{2}{p^2} - \frac{1}{p} - \frac{1}{p^2} = \frac{1 - p}{p^2}" />
+                        <p>である。平均は Example 3.1-5 と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        期待値 100、分散 25 の分布に従うデータにおいて、 85 以上 115 以下の範囲にデータが含まれる確率は少なくともいくらか。<b>チェビシェフの不等式</b>を用いて見積もれ。
-                    </p>
+                    <p>赤玉 <InlineMath math="K" /> 個を含む <InlineMath math="N" /> 個の玉から、戻さずに <InlineMath math="k" /> 個（<InlineMath math="k \le N" />）を順に取り出す。取り出した赤玉の数 <InlineMath math="X" /> の期待値が <InlineMath math="kK/N" /> であることを、指示関数の和を用いて示せ。ただし、<InlineMath math="i" /> 回目に取り出す玉は <InlineMath math="N" /> 個のどれも等確率であるとしてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-5 （チェビシェフの不等式） <b><InlineMath math="P(|X - E[X]| \ge a) \le \mathrm{Var}(X)/a^2" /></b> を用いる。
-                        </p>
-                        <p>
-                            「85 以上 115 以下」の外側は <b><InlineMath math="|X - 100| > 15" /></b> である。
-                            <b><InlineMath math="a = 15, \mathrm{Var}(X) = 25" /></b> を代入すると：
-                            <BlockMath math="P(|X - 100| \ge 15) \le \frac{25}{15^2} = \frac{25}{225} = \frac{1}{9}" />
-                        </p>
-                        <p>
-                            求める確率はその余事象であるから：
-                            <BlockMath math="P(85 \le X \le 115) \ge 1 - \frac{1}{9} = \frac{8}{9}" />
-                        </p>
-                        <p>
-                            答え： <b>8/9（約 88.9%）以上</b>
-                        </p>
+                        <p><InlineMath math="A_i" /> を「<InlineMath math="i" /> 回目に赤玉を取り出す」事象とすると <InlineMath math="X = \sum_{i=1}^k 1_{A_i}" /> である。<InlineMath math="i" /> 回目の玉は <InlineMath math="N" /> 個のどれも等確率なので <InlineMath math="P(A_i) = K/N" /> である。事象 <InlineMath math="A_i" /> どうしは無関係ではないが、期待値の線形性（Theorem 3.2-1）はそれによらず成り立つので</p>
+                        <BlockMath math="E[X] = \sum_{i=1}^k P(A_i) = \frac{kK}{N}" />
+                        <p>である。これは超幾何分布の平均で、復元抽出の二項分布 <InlineMath math="B(k, K/N)" /> の平均と同じである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        2 つの独立な確率変数 <b><InlineMath math="X, Y" /></b> に対して、 <b><InlineMath math="\mathrm{Var}(X) = 4" /></b>, <b><InlineMath math="\mathrm{Var}(Y) = 9" /></b> である。
-                        このとき、 <b><InlineMath math="\mathrm{Var}(2X - 3Y)" /></b> の値を求めよ。
-                    </p>
+                    <p>(1) <InlineMath math="X \in L^2" /> なら <InlineMath math="E|X| \le \sqrt{E[X^2]}" /> であることを示せ。(2) <InlineMath math="X \ge 0" />、<InlineMath math="0 < E[X^2] < \infty" /> なら</p>
+                    <BlockMath math="P(X > 0) \ge \frac{(E[X])^2}{E[X^2]}" />
+                    <p>であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 3.3-1 の分散の性質を用いる。独立性より和の分散は個別の分散の和になる。
-                        </p>
-                        <BlockMath math="\begin{aligned} \mathrm{Var}(2X - 3Y) &= \mathrm{Var}(2X) + \mathrm{Var}(-3Y) \\ &= 2^2 \mathrm{Var}(X) + (-3)^2 \mathrm{Var}(Y) \\ &= 4 \times 4 + 9 \times 9 = 16 + 81 = 97 \end{aligned}" />
-                        <p>
-                            答え： <b>97</b>
-                        </p>
+                        <p>(1) コーシー＝シュワルツの不等式（Theorem 3.3-1）を <InlineMath math="X" /> と <InlineMath math="1" /> に適用すると <InlineMath math="(E|X|)^2 \le E[X^2]E[1] = E[X^2]" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="X \ge 0" /> なので <InlineMath math="X = X1_{\{X > 0\}}" /> である。コーシー＝シュワルツの不等式を <InlineMath math="X" /> と <InlineMath math="1_{\{X > 0\}}" /> に適用すると</p>
+                        <BlockMath math="(E[X])^2 = \big(E[X1_{\{X > 0\}}]\big)^2 \le E[X^2]\,P(X > 0)" />
+                        <p>である（<InlineMath math="1_{\{X>0\}}^2 = 1_{\{X > 0\}}" />）。<InlineMath math="E[X^2] > 0" /> で割ればよい。この不等式は、確率変数が正になる確率を下から評価する「2 次モーメント法」の基本である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        2 乗可積分な確率変数に対して成り立つ<b>コーシー・シュワルツの不等式</b>（Theorem 3.3-1）の数式を記述し、その幾何学的な意味（ヒルベルト空間の言葉を用いたもの）を述べよ。
-                    </p>
+                    <p>確率変数 <InlineMath math="X" /> について、次の不等式を証明せよ。</p>
+                    <BlockMath math="\sum_{n=1}^\infty P(|X| \ge n) \le E|X| \le 1 + \sum_{n=1}^\infty P(|X| \ge n)" />
+                    <p>とくに、<InlineMath math="X" /> が可積分であることと <InlineMath math="\sum_n P(|X| \ge n) < \infty" /> は同値であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            数式： <b><InlineMath math="E[|XY|] \le \sqrt{E[X^2]} \sqrt{E[Y^2]}" /></b>
-                        </p>
-                        <p>
-                            幾何学的意味： §3.3 備考にあるように、 <b><InlineMath math="L^2" /></b> 空間に内積 <b><InlineMath math="\langle X, Y \rangle = E[XY]" /></b> を導入すると、この不等式は「2 つのベクトルの内積の絶対値は、それぞれのノルムの積以下である」というヒルベルト空間における標準的な性質を表している。
-                        </p>
+                        <p>裾の公式（Theorem 3.1-2）より <InlineMath math="E|X| = \int_0^\infty P(|X| > t)\,dt = \sum_{n=1}^\infty \int_{n-1}^n P(|X| > t)\,dt" /> である（非負項の和なので区間ごとに分けてよい）。<InlineMath math="t \mapsto P(|X| > t)" /> は非増加なので、<InlineMath math="n - 1 \le t < n" /> で</p>
+                        <BlockMath math="P(|X| \ge n) \le P(|X| > t) \le P(|X| \ge n - 1)" />
+                        <p>である（左は <InlineMath math="\{|X| \ge n\} \subset \{|X| > t\}" />、右は <InlineMath math="\{|X| > t\} \subset \{|X| \ge n - 1\}" /> による）。区間 <InlineMath math="[n-1, n)" /> で積分して <InlineMath math="n" /> について足すと</p>
+                        <BlockMath math="\sum_{n=1}^\infty P(|X| \ge n) \le E|X| \le \sum_{n=1}^\infty P(|X| \ge n - 1)" />
+                        <p>となる。右辺は <InlineMath math="P(|X| \ge 0) + \sum_{n \ge 1}P(|X| \ge n) = 1 + \sum_{n \ge 1} P(|X| \ge n)" /> である。</p>
+                        <p className="mt-4">この不等式から、<InlineMath math="E|X| < \infty" /> と <InlineMath math="\sum_n P(|X| \ge n) < \infty" /> は同値である。Proposition 3.1-1 より前者は可積分性と同値である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        標本空間 <b><InlineMath math="\Omega = [0, 1]" /></b> 上のルベーグ測度を <b><InlineMath math="P" /></b> とし、確率変数列 <b><InlineMath math="X_n(\omega) = n \sin(\omega/n)" /></b> を考える。
-                        極限 <b><InlineMath math="\lim_{n \to \infty} E[X_n]" /></b> を求めよ。また、期待値と極限の順序交換を正当化する根拠となる定理名を述べよ。
-                    </p>
+                    <p><InlineMath math="X \in L^2" />、<InlineMath math="\mu = E[X]" />、<InlineMath math="\sigma^2 = \mathrm{Var}(X)" /> とする。<InlineMath math="a > 0" /> に対して、片側チェビシェフの不等式（カンテリの不等式）</p>
+                    <BlockMath math="P(X - \mu \ge a) \le \frac{\sigma^2}{\sigma^2 + a^2}" />
+                    <p>を証明せよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                <b>各点収束</b>： <b><InlineMath math="\lim_{n \to \infty} n \sin(\omega/n) = \omega" /></b> である（<b><InlineMath math="\sin x \approx x" /></b> の極限より）。
-                            </li>
-                            <li>
-                                <b>可積分な支配関数</b>： すべての <b><InlineMath math="x \ge 0" /></b> に対して <b><InlineMath math="|\sin x| \le x" /></b> であるから、 <b><InlineMath math="|X_n(\omega)| = n |\sin(\omega/n)| \le n (\omega/n) = \omega" /></b>。
-                                <b><InlineMath math="Y(\omega) = \omega" /></b> は <b><InlineMath math="[0, 1]" /></b> 上で可積分（<b><InlineMath math="E[Y] = 1/2" /></b>）である。
-                            </li>
-                            <li>
-                                <b>定理の適用</b>： Theorem 3.2-3 （<b>支配収束定理</b>）により、極限と期待値の順序交換が許される。
-                                <BlockMath math="\lim_{n \to \infty} E[X_n] = E[\lim_{n \to \infty} X_n] = E[\omega] = \int_0^1 \omega \, d\omega = \frac{1}{2}" />
-                            </li>
-                        </ol>
-                        <p>
-                            答え： <b>1/2</b>、定理名：<b>支配収束定理</b>
-                        </p>
+                        <p><InlineMath math="Y = X - \mu" /> とおくと <InlineMath math="E[Y] = 0" />、<InlineMath math="E[Y^2] = \sigma^2" /> である。<InlineMath math="u \ge 0" /> を任意にとる。<InlineMath math="Y \ge a" /> なら <InlineMath math="Y + u \ge a + u > 0" /> なので <InlineMath math="(Y + u)^2 \ge (a + u)^2" /> である。マルコフの不等式（Theorem 3.2-3）を非負確率変数 <InlineMath math="(Y + u)^2" /> に適用すると</p>
+                        <BlockMath math="\begin{aligned} P(Y \ge a) &\le P\big((Y + u)^2 \ge (a + u)^2\big) \\ &\le \frac{E[(Y + u)^2]}{(a + u)^2} = \frac{\sigma^2 + u^2}{(a + u)^2} \end{aligned}" />
+                        <p>となる（<InlineMath math="E[Y] = 0" /> を使った）。右辺を最小にする <InlineMath math="u = \sigma^2/a" /> を代入すると</p>
+                        <BlockMath math="\begin{aligned} &\frac{\sigma^2 + \sigma^4/a^2}{(a + \sigma^2/a)^2} \\ &= \frac{\sigma^2(a^2 + \sigma^2)/a^2}{(a^2 + \sigma^2)^2/a^2} \\ &= \frac{\sigma^2}{\sigma^2 + a^2} \end{aligned}" />
+                        <p>を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        平均発生回数 <b><InlineMath math="\lambda" /></b> のポアソン分布 <b><InlineMath math="Po(\lambda)" /></b> のモーメント母関数 <b><InlineMath math="M_X(t) = \exp(\lambda(e^t - 1))" /></b> を用いて、 2 次モーメント <b><InlineMath math="E[X^2]" /></b> および分散 <b><InlineMath math="\mathrm{Var}(X)" /></b> を導出せよ。
-                    </p>
+                    <p>(1) 任意の <InlineMath math="t > 0" /> と <InlineMath math="x \in \mathbb{R}" /> について <InlineMath math="P(X \ge x) \le e^{-tx}M_X(t)" /> であることを示せ（チェルノフの不等式）。(2) <InlineMath math="Z \sim \mathcal{N}(0,1)" /> について、<InlineMath math="x > 0" /> で <InlineMath math="P(Z \ge x) \le e^{-x^2/2}" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.4-1 （MGF とモーメントの関係）より、 2 回微分を利用する。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li>
-                                <b>1 回微分</b>： <b><InlineMath math="M_X'(t) = \lambda e^t \exp(\lambda(e^t - 1))" /></b>
-                            </li>
-                            <li>
-                                <b>2 回微分</b>： 積の微分公式を用いて、
-                                <BlockMath math="M_X''(t) = \lambda e^t \exp(\lambda(e^t - 1)) + (\lambda e^t)^2 \exp(\lambda(e^t - 1))" />
-                            </li>
-                            <li>
-                                <b>2 次モーメント</b>： <b><InlineMath math="t=0" /></b> を代入して、
-                                <BlockMath math="E[X^2] = M_X''(0) = \lambda \cdot 1 \cdot e^0 + \lambda^2 \cdot 1^2 \cdot e^0 = \lambda + \lambda^2" />
-                            </li>
-                            <li>
-                                <b>分散</b>： 公式 <b><InlineMath math="\mathrm{Var}(X) = E[X^2] - (E[X])^2" /></b> および <b><InlineMath math="E[X] = \lambda" /></b> より、
-                                <BlockMath math="\mathrm{Var}(X) = (\lambda + \lambda^2) - \lambda^2 = \lambda" />
-                            </li>
-                        </ol>
-                        <p>
-                            ポアソン分布では期待値と分散が一致するという重要な性質 (§3.3 参照) が確認できる。
-                        </p>
+                        <p>(1) <InlineMath math="t > 0" /> なので <InlineMath math="s \mapsto e^{ts}" /> は狭義増加であり、<InlineMath math="\{X \ge x\} = \{e^{tX} \ge e^{tx}\}" /> である。非負確率変数 <InlineMath math="e^{tX}" /> にマルコフの不等式（Theorem 3.2-3）を適用すると</p>
+                        <BlockMath math="P(X \ge x) \le \frac{E[e^{tX}]}{e^{tx}} = e^{-tx}M_X(t)" />
+                        <p>である（<InlineMath math="M_X(t) = \infty" /> のときは自明）。</p>
+                        <p className="mt-4">(2) Example 3.4-4 より <InlineMath math="M_Z(t) = e^{t^2/2}" /> なので、(1) から <InlineMath math="P(Z \ge x) \le e^{t^2/2 - tx}" /> がすべての <InlineMath math="t > 0" /> で成り立つ。指数 <InlineMath math="t^2/2 - tx" /> は <InlineMath math="t = x" /> で最小値 <InlineMath math="-x^2/2" /> をとるので、<InlineMath math="P(Z \ge x) \le e^{-x^2/2}" /> を得る。チェビシェフの不等式による評価 <InlineMath math="1/x^2" /> と比べて、<InlineMath math="x" /> が大きいときはるかに鋭い。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

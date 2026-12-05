@@ -6,9 +6,7 @@ export default function GreensFunction() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                全空間におけるポアソン方程式は基本解（§8.4）を用いて解くことができましたが、有限の境界が存在する場合、境界条件を同時に満たす必要があります。
-                この役割を担うのが<b>グリーン関数</b>です。
-                グリーン関数は、点源に対する応答でありながら、境界でゼロ（ディリクレ条件）になるように「補正」された関数です。
+                基本解 <InlineMath math="\Phi" /> は全空間でのポアソン方程式を解きますが、有界な領域で境界条件を満たすとは限りません。基本解に調和関数を加えて境界で 0 になるように修正したものがグリーン関数です。この節では、グリーン関数でディリクレ問題の解を表示し、半平面と円板で具体的に構成します。以下 <InlineMath math="\Omega" /> は滑らかな境界を持つ有界な開集合（半平面の場合を除く）、<InlineMath math="\nu" /> は外向き単位法線です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,87 +14,92 @@ export default function GreensFunction() {
             <h2 className="text-2xl font-bold mt-8 mb-6">グリーン関数の定義</h2>
 
             <p className="leading-relaxed">
-                基本解に、境界条件を調整するための補正項を加えます。
+                各点 <InlineMath math="x \in \Omega" /> に対して、境界値 <InlineMath math="\Phi(y - x)" /> のディリクレ問題の解を引きます。
             </p>
 
             <ContentBox type="definition" title="Definition 8.5-1 (グリーン関数)">
-                <p>
-                    領域 <InlineMath math="\Omega" /> における（ディリクレ問題の）<b>グリーン関数</b> <InlineMath math="G(x, y)" /> とは、次の性質を満たす関数である：
-                    <BlockMath math="G(x, y) = \Phi(y - x) - H^x(y)" />
-                    ここで <InlineMath math="\Phi" /> は基本解であり、<InlineMath math="H^x" /> は次の境界値問題を解く「補正項」である：
-                    <BlockMath math="\begin{cases} \Delta_y H^x(y) = 0 & (y \in \Omega) \\ H^x(y) = \Phi(y - x) & (y \in \partial \Omega) \end{cases}" />
-                    これにより、<InlineMath math="G(x, y)" /> は <InlineMath math="y \in \partial \Omega" /> で常に 0 となる。
-                </p>
+                <p>各 <InlineMath math="x \in \Omega" /> に対し、<InlineMath math="h^x \in C^2(\bar{\Omega})" /> が <InlineMath math="\Omega" /> で調和で、<InlineMath math="y \in \partial\Omega" /> で <InlineMath math="h^x(y) = \Phi(y - x)" /> を満たすとする。このとき</p>
+                <BlockMath math="G(x, y) = \Phi(y - x) - h^x(y) \quad (x \in \Omega,\ y \in \bar{\Omega},\ y \ne x)" />
+                <p>を <InlineMath math="\Omega" /> の<b>グリーン関数</b>という。<InlineMath math="G" /> は <InlineMath math="y" /> について <InlineMath math="\Delta_yG = \delta_x" /> の意味で点 <InlineMath math="x" /> に単位の点源を持ち、<InlineMath math="y \in \partial\Omega" /> で <InlineMath math="G(x, y) = 0" /> である。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 8.5-1 (1 次元の類比)">
+                <p>1 次元では <InlineMath math="\Phi(x) = |x|/2" /> が <InlineMath math="\Phi'' = \delta" /> を満たす（<InlineMath math="\Phi'" /> が原点で <InlineMath math="1" /> だけ跳ぶ）。区間 <InlineMath math="[0, 1]" /> で、<InlineMath math="h^x(y)" /> を <InlineMath math="y = 0" /> で <InlineMath math="x/2" />、<InlineMath math="y = 1" /> で <InlineMath math="(1 - x)/2" /> となる 1 次関数 <InlineMath math="h^x(y) = x/2 + (1 - 2x)y/2" /> とすると</p>
+                <BlockMath math="G(x, y) = \begin{cases} y(x - 1) & (y \le x) \\ x(y - 1) & (y \ge x) \end{cases}" />
+                <p>である。<InlineMath math="G" /> は <InlineMath math="y = 0, 1" /> で 0 で、<InlineMath math="x" /> と <InlineMath math="y" /> について対称である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                グリーン関数が求まれば、ディリクレ問題の解は積分で表せます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 8.5-1 (グリーン関数による解の表示)">
-                <p>
-                    領域 <InlineMath math="\Omega" /> におけるディリクレ問題 <InlineMath math="\Delta u = f, \ u = g \ (\partial \Omega)" /> の解は、
-                    グリーン関数 <InlineMath math="G" /> を用いて次のように表される：
-                    <BlockMath math="u(x) = \int_{\Omega} G(x, y) f(y) \, dy - \int_{\partial \Omega} g(y) \frac{\partial G}{\partial n_y}(x, y) \, dS_y" />
-                </p>
+                <p><InlineMath math="\Omega" /> のグリーン関数 <InlineMath math="G" /> が存在するとし、<InlineMath math="u \in C^2(\bar{\Omega})" /> が <InlineMath math="\Delta u = f" />（<InlineMath math="\Omega" />）、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" />）を満たすとする。このとき <InlineMath math="x \in \Omega" /> で</p>
+                <BlockMath math="\begin{aligned} u(x) &= \int_\Omega G(x, y)f(y)\,dy \\ &\quad + \int_{\partial\Omega}g(y)\frac{\partial G}{\partial\nu_y}(x, y)\,dS_y \end{aligned}" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    グリーンの第二恒等式 
-                    <InlineMath math="\int_{\Omega} (u \Delta v - v \Delta u) \, dy = \int_{\partial \Omega} (u \frac{\partial v}{\partial n} - v \frac{\partial u}{\partial n}) \, dS" /> 
-                    において、<InlineMath math="v(y) = G(x, y)" /> とおく。
-                    <InlineMath math="x" /> の特異点を微小球で除外して極限をとることで、左辺は <InlineMath math="u(x) - \int G f \, dy" /> となり、
-                    右辺の境界積分から第 2 項が得られる（境界では <InlineMath math="G=0" /> なので <InlineMath math="\partial u/\partial n" /> の項は消える）。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><b>基本解の表示。</b> <InlineMath math="\Omega_\varepsilon = \Omega \setminus \bar{B}_\varepsilon(x)" /> でグリーンの第 2 公式を <InlineMath math="u" /> と <InlineMath math="\Phi(y - x)" /> に使う。Proposition 8.4-1 の証明と同じく <InlineMath math="\varepsilon \to 0" /> とすると、小球面上の項から <InlineMath math="u(x)" /> が現れ、</p>
+                <BlockMath math="\begin{aligned} u(x) &= \int_\Omega\Phi(y - x)\Delta u\,dy \\ &\quad + \int_{\partial\Omega}\Big(u\frac{\partial\Phi}{\partial\nu} - \Phi\frac{\partial u}{\partial\nu}\Big)dS \end{aligned}" />
+                <p>を得る（<InlineMath math="\Phi = \Phi(y - x)" />）。</p>
+                <p><b>補正項。</b> <InlineMath math="h^x" /> は <InlineMath math="\Omega" /> 全体で調和なので、グリーンの第 2 公式をそのまま使って</p>
+                <BlockMath math="0 = \int_\Omega h^x\Delta u\,dy + \int_{\partial\Omega}\Big(u\frac{\partial h^x}{\partial\nu} - h^x\frac{\partial u}{\partial\nu}\Big)dS" />
+                <p>である。</p>
+                <p><b>差をとる。</b> 上の式から下の式を引くと、<InlineMath math="G = \Phi - h^x" /> について</p>
+                <BlockMath math="\begin{aligned} u(x) &= \int_\Omega G\Delta u\,dy \\ &\quad + \int_{\partial\Omega}\Big(u\frac{\partial G}{\partial\nu} - G\frac{\partial u}{\partial\nu}\Big)dS \end{aligned}" />
+                <p>である。境界上で <InlineMath math="G = 0" /> なので、未知の <InlineMath math="\partial u/\partial\nu" /> を含む項が消え、<InlineMath math="\Delta u = f" />、<InlineMath math="u = g" /> を代入すると主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                1 次元の例で、公式の 2 つの項の役割を確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.5-2 (1 次元での解の表示)">
+                <p><InlineMath math="u'' = 1" />、<InlineMath math="u(0) = u(1) = 0" /> とする。Example 8.5-1 の <InlineMath math="G" /> で</p>
+                <BlockMath math="\begin{aligned} u(x) &= \int_0^xy(x - 1)\,dy + \int_x^1x(y - 1)\,dy \\ &= \frac{x^2(x - 1)}{2} - \frac{x(x - 1)^2}{2} = \frac{x(x - 1)}{2} \end{aligned}" />
+                <p>であり、確かに <InlineMath math="u'' = 1" /> で両端 0 である。境界項は、外向き法線微分が <InlineMath math="y = 1" /> で <InlineMath math="\partial_yG = x" />、<InlineMath math="y = 0" /> で <InlineMath math="-\partial_yG = 1 - x" /> なので、境界値 <InlineMath math="u(0) = a" />、<InlineMath math="u(1) = b" /> に対して <InlineMath math="a(1 - x) + bx" /> を与える。これは <InlineMath math="u'' = 0" /> の解で境界値をとる 1 次関数である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">特別な領域でのグリーン関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">半空間と球でのグリーン関数の構成</h2>
 
             <p className="leading-relaxed">
-                幾何学的な対称性を利用すると、鏡像や反転を用いて具体的なグリーン関数を構成できます。
+                対称性の高い領域では、境界に関して点 <InlineMath math="x" /> と対称な位置に符号が逆の点源を置くことで、境界上の値を打ち消せます。これを鏡像法といいます。
             </p>
 
-            <ContentBox type="example" title="Example 8.5-1 (上半空間のグリーン関数：鏡像法)">
-                <p>
-                    領域 <InlineMath math="\Omega = \{y_n > 0\}" /> において、<InlineMath math="x = (x_1, \dots, x_n)" /> の鏡像を <InlineMath math="x^* = (x_1, \dots, -x_n)" /> とすると、
-                    グリーン関数は次のように構成できる：
-                    <BlockMath math="G(x, y) = \Phi(y - x) - \Phi(y - x^*)" />
-                    境界 <InlineMath math="y_n = 0" /> 上では <InlineMath math="|y - x| = |y - x^*|" /> となるため、<InlineMath math="G = 0" /> が満たされる。
-                </p>
+            <ContentBox type="example" title="Example 8.5-3 (上半平面の鏡像法)">
+                <p>上半平面 <InlineMath math="\{y_2 > 0\}" /> で、<InlineMath math="x = (x_1, x_2)" /> の鏡像を <InlineMath math="x^* = (x_1, -x_2)" /> とし</p>
+                <BlockMath math="G(x, y) = \frac{1}{2\pi}\big(\log|y - x| - \log|y - x^*|\big)" />
+                <p>とおく。<InlineMath math="x^*" /> は領域の外にあるので第 2 項は調和で、<InlineMath math="y_2 = 0" /> では <InlineMath math="|y - x| = |y - x^*|" /> なので <InlineMath math="G = 0" /> である。外向き法線は <InlineMath math="-y_2" /> 方向で、<InlineMath math="y_2 = 0" /> において</p>
+                <BlockMath math="\begin{aligned} -\frac{\partial G}{\partial y_2} &= -\frac{1}{2\pi}\Big(\frac{-x_2}{|y - x|^2} - \frac{x_2}{|y - x|^2}\Big) \\ &= \frac{x_2}{\pi|y - x|^2} \end{aligned}" />
+                <p>である。これは上半平面のポアソン核で、フーリエ解析（3-4）でフーリエ変換から求めたものと一致する。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 8.5-2 (球のグリーン関数：反転法)">
-                <p>
-                    単位球 <InlineMath math="B_1(0)" /> において、点 <InlineMath math="x" /> の反転点 <InlineMath math="x^* = x / |x|^2" /> を用いると、
-                    グリーン関数は次のように与えられる：
-                    <BlockMath math="G(x, y) = \Phi(y - x) - \Phi(|x|(y - x^*))" />
-                    球面上の任意の点 <InlineMath math="y" /> に対して <InlineMath math="|y - x| = |x| |y - x^*|" /> が成り立つという幾何学的性質により、境界条件が満たされる。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="グリーン関数の普遍的重要性">
-                <p>
-                    グリーン関数は「ある一点に置かれた単位ソースに対する応答」であり、線形システムのインパルス応答に相当する。
-                    この概念はポテンシャル論にとどまらず、量子力学における伝播関数（プロパゲータ）や、構造解析における影響線など、
-                    複雑な系を一箇所ごとの寄与の積み重ねとして理解する手法の基礎となっている。
-                </p>
+            <ContentBox type="example" title="Example 8.5-4 (単位円板のグリーン関数)">
+                <p>単位円板で、<InlineMath math="x \ne 0" /> の反転点を <InlineMath math="x^* = x/|x|^2" /> とし</p>
+                <BlockMath math="G(x, y) = \frac{1}{2\pi}\big(\log|y - x| - \log(|x||y - x^*|)\big)" />
+                <p>とおく。<InlineMath math="|y| = 1" /> では <InlineMath math="|x|^2|y - x^*|^2 = |x|^2 - 2x\cdot y + 1 = |y - x|^2" /> なので <InlineMath math="G = 0" /> である。外向き法線は <InlineMath math="y" /> 自身で、<InlineMath math="\nabla_y\log|y - x|\cdot y = (1 - x\cdot y)/|y - x|^2" /> と、同様の計算 <InlineMath math="\nabla_y\log|y - x^*|\cdot y = (|x|^2 - x\cdot y)/|y - x|^2" /> から</p>
+                <BlockMath math="\frac{\partial G}{\partial\nu_y} = \frac{1 - |x|^2}{2\pi|x - y|^2}" />
+                <p>を得る。これが円板のポアソン核で、Theorem 8.5-1 から <InlineMath math="u(x) = \int_{|y|=1}g(y)\frac{1 - |x|^2}{2\pi|x - y|^2}dS_y" /> である。<InlineMath math="x = 0" /> では境界値の平均になり、平均値定理と一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                本章では、調和関数が持つ平均値性質から、基本解、そして境界条件を織り込んだグリーン関数に至るまで、
-                ラプラス方程式の解析的な美しさと実用性を学びました。
-                次章では、これまでの議論をより一般的な視点から統合し、解の正則性（滑らかさ）や適切な問題設定の概念について深く掘り下げます。
+                グリーン関数の考え方は、ラプラス方程式に限らず広く使われます。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="グリーン関数の普遍性">
+                <p>グリーン関数は、境界条件を満たす系に点 <InlineMath math="x" /> で単位の入力を与えたときの応答です。線形な系なら、一般の入力に対する応答は点入力の応答の重ね合わせになります。同じ考え方は常微分方程式の境界値問題のグリーン関数（§5.4）や、量子力学の伝播関数、電磁気学の遅延ポテンシャルにも現れます。これらは数理物理学（A-17）で扱います。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>グリーン関数は、基本解に境界条件を補正する項を加えたものである。</li>
-                    <li>グリーン関数を用いれば、ソース項 <InlineMath math="f" /> と境界データ <InlineMath math="g" /> を持つ問題の解を直接的に表示できる。</li>
-                    <li>鏡像法やケルビン変換（反転）を用いることで、平坦または球面境界を持つ領域のグリーン関数を具体的に求められる。</li>
-                    <li>グリーン関数は、領域の幾何学的形状とその系の「物理的なつながり方」を完全に記述する道具である。</li>
+                    <li>グリーン関数 <InlineMath math="G = \Phi(y - x) - h^x(y)" /> は、点 <InlineMath math="x" /> に点源を持ち境界で 0 になる関数である。</li>
+                    <li>ディリクレ問題の解は、<InlineMath math="G" /> と <InlineMath math="f" /> の積分と、境界値と法線微分 <InlineMath math="\partial G/\partial\nu" /> の積分の和で表される。</li>
+                    <li>半平面と円板では、鏡像法でグリーン関数が構成できる。</li>
+                    <li>グリーン関数の法線微分はポアソン核であり、境界値から解を直接与える。</li>
                 </ul>
             </ContentBox>
         </section>

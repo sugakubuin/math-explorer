@@ -6,8 +6,7 @@ export default function SeparationOfVariablesProcedures() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                偏微分方程式（PDE）を解くための最も基本的かつ強力な手法の一つが<b>分離変数法</b>です。
-                これは、多変数の未知関数を「それぞれの変数のみに依存する関数の積」として仮定することで、PDE をいくつかの常微分方程式（ODE）に分解する技法です。
+                線形 PDE を有界な領域で解く最も基本的な方法が分離変数法です。解を各変数の関数の積の形で探すと、PDE は複数の ODE に分かれます。そのうち空間変数の ODE は境界条件とともに固有値問題になり、その固有関数を重ね合わせて初期条件を満たします。この節では、その手順を熱方程式とラプラス方程式で確認します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -15,70 +14,80 @@ export default function SeparationOfVariablesProcedures() {
             <h2 className="text-2xl font-bold mt-8 mb-6">分離変数法の基本手順</h2>
 
             <p className="leading-relaxed">
-                積の形の解を代入することで、独立な変数ごとの方程式を導きます。
+                まず方法そのものを定義し、熱方程式に適用します。
             </p>
 
             <ContentBox type="definition" title="Definition 5.1-1 (分離変数法)">
-                <p>
-                    未知関数 <InlineMath math="u(x, t)" /> に対して、
-                    <BlockMath math="u(x, t) = X(x)T(t)" />
-                    という<b>積の形</b>の解が存在すると仮定する。これを偏微分方程式に代入し、各辺がそれぞれ単一の変数のみを含むように等式を変形する。
-                    両辺が異なる独立変数に依存しているため、それらは共通の定数（<b>分離定数</b>）に等しくなければならないという性質を利用して、PDE を ODE に帰着させる。
-                </p>
+                <p>線形斉次の PDE と線形斉次の境界条件に対して、解を <InlineMath math="u(x, t) = X(x)T(t)" /> の積の形に仮定し、方程式を「<InlineMath math="x" /> だけの式 = <InlineMath math="t" /> だけの式」の形に変形して、両辺が共通の定数（<b>分離定数</b>）に等しいとおく方法を<b>分離変数法</b>という。これにより、<InlineMath math="X" /> と <InlineMath math="T" /> についての ODE が得られる。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.1-1 (熱方程式の変数分離)">
-                <p>
-                    1 次元の熱方程式 <InlineMath math="u_t = \kappa u_{xx}" />（<InlineMath math="0 < x < L" />）を考える。
-                    <InlineMath math="u = X(x)T(t)" /> を代入すると：
-                    <BlockMath math="X(x)T'(t) = \kappa X''(x)T(t) \implies \frac{T'(t)}{\kappa T(t)} = \frac{X''(x)}{X(x)}" />
-                    左辺は <InlineMath math="t" /> のみ、右辺は <InlineMath math="x" /> のみの関数であるため、これらはある定数 <InlineMath math="-\lambda" /> に等しい。
-                    <BlockMath math="\frac{T'}{\kappa T} = -\lambda, \quad \frac{X''}{X} = -\lambda" />
-                    境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> は <InlineMath math="X(0) = X(L) = 0" /> に対応し、これにより固有値 <InlineMath math="\lambda_n = (n\pi/L)^2" /> と固有関数 <InlineMath math="X_n(x) = \sin(n\pi x/L)" /> が得られる。
-                </p>
+            <ContentBox type="example" title="Example 5.1-1 (熱方程式の分離)">
+                <p><InlineMath math="u_t = \kappa u_{xx}" />（<InlineMath math="0 < x < L" />）、<InlineMath math="u(0, t) = u(L, t) = 0" /> に <InlineMath math="u = X(x)T(t)" /> を代入すると <InlineMath math="XT' = \kappa X''T" /> なので</p>
+                <BlockMath math="\frac{T'}{\kappa T} = \frac{X''}{X} = -\lambda" />
+                <p>である。左辺は <InlineMath math="t" /> だけ、中央は <InlineMath math="x" /> だけの関数なので、両者は定数である。境界条件から <InlineMath math="X(0) = X(L) = 0" /> となり、Proposition 5.1-1 から <InlineMath math="\lambda = (n\pi/L)^2" />、<InlineMath math="X_n = \sin(n\pi x/L)" /> である。<InlineMath math="T' = -\kappa\lambda T" /> から <InlineMath math="T_n = e^{-\kappa(n\pi/L)^2t}" /> を得て、解</p>
+                <BlockMath math="u_n(x, t) = e^{-\kappa(n\pi/L)^2t}\sin\frac{n\pi x}{L}" />
+                <p>が得られる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                手順の中心は、空間変数についての固有値問題です。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 5.1-1 (ディリクレ条件の固有値問題)">
+                <p>境界値問題 <InlineMath math="X'' + \lambda X = 0" />、<InlineMath math="X(0) = X(L) = 0" /> が <InlineMath math="X \not\equiv 0" /> の解を持つのは、<InlineMath math="\lambda = (n\pi/L)^2" />（<InlineMath math="n = 1, 2, \ldots" />）のときに限る。そのとき解は <InlineMath math="X = C\sin(n\pi x/L)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\lambda = -\kappa^2 < 0" /> のとき、一般解は <InlineMath math="X = A\cosh\kappa x + B\sinh\kappa x" /> である。<InlineMath math="X(0) = 0" /> から <InlineMath math="A = 0" />、<InlineMath math="X(L) = B\sinh\kappa L = 0" /> と <InlineMath math="\sinh\kappa L \neq 0" /> から <InlineMath math="B = 0" /> となる。</p>
+                <p><InlineMath math="\lambda = 0" /> のとき <InlineMath math="X = A + Bx" /> で、境界条件から <InlineMath math="A = B = 0" /> である。</p>
+                <p><InlineMath math="\lambda = \mu^2 > 0" /> のとき <InlineMath math="X = A\cos\mu x + B\sin\mu x" /> で、<InlineMath math="X(0) = 0" /> から <InlineMath math="A = 0" /> である。<InlineMath math="B \neq 0" /> となるのは <InlineMath math="\sin\mu L = 0" />、すなわち <InlineMath math="\mu = n\pi/L" /> のときに限る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                分離変数法がいつでも使えるわけではありません。
+            </p>
 
             <ContentBox type="remark" title="分離変数法の適用条件">
-                <p>
-                    この手法が適用できるためには、以下の条件が整っている必要がある：
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>方程式が<b>線形</b>かつ<b>同次</b>であること（非同次項があると単純な積に分けられない）。</li>
-                    <li>係数が変数分離形であること。</li>
-                    <li>境界条件もまた積の形、あるいは変数に対して分離されていること。</li>
-                </ul>
+                <p>分離変数法が使えるのは、方程式と境界条件が線形斉次で、領域が座標の直積（区間、長方形、円板を極座標で見たもの、球など）になっている場合です。境界条件が非斉次なら、まず境界条件を満たす簡単な関数を引いて斉次に直します（§7.4）。方程式が非斉次なら、固有関数で展開して各係数の ODE を解きます（§5.4）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">初期条件の処理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">初期条件の処理とフーリエ係数</h2>
 
             <p className="leading-relaxed">
-                分離変数法で得られた個々の解（モード）を重ね合わせることで、任意の初期条件を満たす一般解を構成します。
+                個々の積の解は特別な初期値しか満たしません。一般の初期値 <InlineMath math="f" /> には、重ね合わせ <InlineMath math="u = \sum b_nu_n" /> で対応し、<InlineMath math="b_n" /> を <InlineMath math="f" /> の正弦展開の係数に選びます。
             </p>
 
-            <ContentBox type="example" title="Example 5.1-2 (初期条件とフーリエ係数)">
-                <p>
-                    熱方程式の解を <InlineMath math="u(x, t) = \sum_{n=1}^\infty a_n \sin(n\pi x/L) e^{-\kappa (n\pi/L)^2 t}" /> とし、初期条件 <InlineMath math="u(x, 0) = f(x)" /> が与えられたとする。
-                    <BlockMath math="f(x) = \sum_{n=1}^\infty a_n \sin\left(\frac{n\pi x}{L}\right)" />
-                    これは <InlineMath math="f(x)" /> のフーリエ正弦級数展開に他ならない。係数 <InlineMath math="a_n" /> は直交性を利用して以下のように決定される：
-                    <BlockMath math="a_n = \frac{2}{L} \int_0^L f(x) \sin\left(\frac{n\pi x}{L}\right) dx" />
-                </p>
+            <ContentBox type="example" title="Example 5.1-2 (放物線の初期温度)">
+                <p><InlineMath math="L = \pi" />、<InlineMath math="\kappa = 1" />、<InlineMath math="u(x, 0) = f(x) = x(\pi - x)" /> とする。部分積分を 2 回行うと</p>
+                <BlockMath math="b_n = \frac{2}{\pi}\int_0^\pi x(\pi - x)\sin nx\,dx = \frac{4(1 - (-1)^n)}{\pi n^3}" />
+                <p>なので、<InlineMath math="n" /> が奇数のとき <InlineMath math="b_n = 8/(\pi n^3)" />、偶数のとき 0 である。よって</p>
+                <BlockMath math="\begin{aligned} &u(x, t) \\ &= \frac{8}{\pi}\sum_{k=0}^{\infty}\frac{e^{-(2k+1)^2t}\sin(2k+1)x}{(2k+1)^3} \end{aligned}" />
+                <p>である。係数は <InlineMath math="n^{-3}" /> で減るので級数は一様収束し、<InlineMath math="t = 0" /> で <InlineMath math="f" /> に一致する。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-3 (長方形でのラプラス方程式)">
+                <p>長方形 <InlineMath math="(0, \pi) \times (0, 1)" /> で <InlineMath math="u_{xx} + u_{yy} = 0" />、<InlineMath math="u(0, y) = u(\pi, y) = u(x, 0) = 0" />、<InlineMath math="u(x, 1) = \sin x" /> を考える。<InlineMath math="u = X(x)Y(y)" /> とおくと <InlineMath math="X''/X = -Y''/Y = -\lambda" /> である。<InlineMath math="X(0) = X(\pi) = 0" /> から <InlineMath math="X = \sin nx" />、<InlineMath math="\lambda = n^2" /> で、<InlineMath math="Y'' = n^2Y" />、<InlineMath math="Y(0) = 0" /> から <InlineMath math="Y = \sinh ny" /> である。<InlineMath math="y = 1" /> での条件を満たすには <InlineMath math="n = 1" /> だけを使えばよく</p>
+                <BlockMath math="u(x, y) = \frac{\sin x\,\sinh y}{\sinh 1}" />
+                <p>を得る。<InlineMath math="u_{xx} = -u" />、<InlineMath math="u_{yy} = u" /> なので調和であり、4 辺の条件も満たす。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                係数の計算と級数の収束は、すでに学んだフーリエ級数の理論そのものです。
+            </p>
 
             <ContentBox type="remark" title="フーリエ解析との接続">
-                <p>
-                    分離変数法は、本質的に「物理的な境界条件に適した関数空間の基底（固有関数）」を見つけ出し、その基底で初期条件を展開する操作であるといえます。
-                    したがって、Chapter 3-4 で学んだフーリエ解析は、分離変数法という PDE 解法を支える数学的インフラとしての側面を持っています。
-                </p>
+                <p>区間 <InlineMath math="(0, L)" /> の正弦展開は、<InlineMath math="f" /> を奇関数として周期 <InlineMath math="2L" /> に延長したもののフーリエ級数です（3-4 フーリエ解析）。そこで示したように、<InlineMath math="f" /> が連続で区分的に <InlineMath math="C^1" /> 級で <InlineMath math="f(0) = f(L) = 0" /> なら係数は絶対総和可能で、級数解は厳密な解を与えます。分離変数法で現れる固有関数が三角関数以外になる場合の一般論が、次節以降のシュトゥルム＝リウヴィル理論です。</p>
             </ContentBox>
 
-            {/* まとめ */}
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>分離変数法は、未知数を変数の積 <InlineMath math="u=XT" /> と仮定して、PDE を複数の ODE に分解する手法である。</li>
-                    <li>境界条件を満たす解を求めることで、特定の固有値と固有関数のセットが得られる。</li>
-                    <li>任意の初期条件は、これらの固有関数を用いた級数（フーリエ級数など）として表現される。</li>
+                    <li>分離変数法では解を積の形に仮定し、分離定数を介して PDE を ODE に分ける。</li>
+                    <li>空間変数の ODE は境界条件とともに固有値問題になり、ディリクレ条件では固有値 <InlineMath math="(n\pi/L)^2" />、固有関数 <InlineMath math="\sin(n\pi x/L)" /> である。</li>
+                    <li>一般の初期値は、固有関数展開の係数で積の解を重ね合わせて満たす。</li>
+                    <li>方程式と境界条件が線形斉次で、領域が座標の直積であることが適用の条件である。</li>
                 </ul>
             </ContentBox>
         </section>

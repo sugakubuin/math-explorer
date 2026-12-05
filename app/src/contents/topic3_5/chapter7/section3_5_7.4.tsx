@@ -6,9 +6,7 @@ export default function HeatBoundaryValueProblem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                有限の長さを持つ棒の熱伝導を考える際には、両端の状態を指定する「境界条件」が解の振る舞いを決定づけます。
-                本節では、第 5 章で学んだ<b>分離変数法</b>を熱方程式に適用し、
-                熱が時間とともにどのように平滑化され、最終的にどのような平衡状態に達するかを考察します。
+                長さ <InlineMath math="L" /> の棒では、端での条件を課す必要があります。端の温度を指定するのがディリクレ条件、端を断熱して熱の出入りをなくすのがノイマン条件です。この節では、分離変数法（§5.1）で級数解を構成し、その性質と長時間の振る舞いを調べます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -16,25 +14,51 @@ export default function HeatBoundaryValueProblem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ディリクレ境界条件での解</h2>
 
             <p className="leading-relaxed">
-                両端を氷水（0度）に浸しているような、端点の温度を固定する条件を考えます。
+                両端の温度を 0 に保つ問題 <InlineMath math="u(0, t) = u(L, t) = 0" />、<InlineMath math="u(x, 0) = f(x)" /> を考えます。固有関数 <InlineMath math="\sin(n\pi x/L)" /> で展開すると、解は
             </p>
 
-            <ContentBox type="example" title="Example 7.4-1 (ディリクレ境界値問題の解構成)">
-                <p>
-                    領域 <InlineMath math="0 < x < L" /> において、境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> の下で <InlineMath math="u_t = k u_{xx}" /> を解く。
-                    解を <InlineMath math="u(x, t) = X(x)T(t)" /> とおき変数分離を行うと、
-                    <BlockMath math="X_n(x) = \sin\left(\frac{n\pi x}{L}\right), \quad T_n(t) = e^{-k\left(\frac{n\pi}{L}\right)^2 t} \quad (n=1, 2, \dots)" />
-                    が得られる。初期温度分布を <InlineMath math="f(x)" /> とすると、一般解は
-                    <BlockMath math="u(x, t) = \sum_{n=1}^\infty a_n \sin\left(\frac{n\pi x}{L}\right) e^{-k\left(\frac{n\pi}{L}\right)^2 t}" />
-                    となる。ここで <InlineMath math="a_n" /> は <InlineMath math="f(x)" /> のフーリエ正弦展開係数である。
-                </p>
+            <BlockMath math="\begin{aligned} u(x, t) &= \sum_{n=1}^\infty b_ne^{-\kappa(n\pi/L)^2t}\sin\frac{n\pi x}{L}, \\ b_n &= \frac{2}{L}\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx \end{aligned}" />
+
+            <p className="leading-relaxed">
+                となります。具体的な例で計算します。
+            </p>
+
+            <ContentBox type="example" title="Example 7.4-1 (一様な初期温度の冷却)">
+                <p><InlineMath math="\kappa = L = 1" />、初期温度 <InlineMath math="f = 100" /> とし、両端を 0 に保つ。係数は</p>
+                <BlockMath math="b_n = 200\int_0^1\sin n\pi x\,dx = \frac{200(1 - (-1)^n)}{n\pi}" />
+                <p>で、<InlineMath math="n" /> が奇数のとき <InlineMath math="400/(n\pi)" />、偶数のとき 0 である。中央 <InlineMath math="x = 1/2" />、時刻 <InlineMath math="t = 0.1" /> では</p>
+                <BlockMath math="\begin{aligned} u\Big(\frac{1}{2}, 0.1\Big) &= \frac{400}{\pi}e^{-0.1\pi^2} - \frac{400}{3\pi}e^{-0.9\pi^2} + \cdots \\ &\approx 47.45 - 0.006 \approx 47.4 \end{aligned}" />
+                <p>である。第 2 項以降はきわめて小さく、第 1 項だけでよい近似になっている。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="熱の「平滑化と均一化」">
-                <p>
-                    解の表示における指数部分 <InlineMath math="e^{-k(n\pi/L)^2 t}" /> に注目すると、高周波な成分（<InlineMath math="n" /> が大きいもの）ほど、急速に減衰することがわかる。
-                    これにより、不規則な初期温度分布も時間が経つにつれて滑らかになり、最終的にはすべての点で <InlineMath math="u \to 0" />（端点と同じ温度）へと均一化される。
-                </p>
+            <p className="leading-relaxed">
+                この例のように、<InlineMath math="t > 0" /> では高次の項が指数的に小さくなります。これを一般的に述べます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 7.4-1 (級数解の性質)">
+                <p><InlineMath math="f" /> を <InlineMath math="[0, L]" /> 上の可積分関数とし、<InlineMath math="u" /> を上の正弦級数で定める。このとき次が成り立つ。</p>
+                <p>(1) <InlineMath math="u" /> は <InlineMath math="[0, L] \times (0, \infty)" /> で <InlineMath math="C^\infty" /> 級であり、熱方程式と境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> を満たす。</p>
+                <p>(2) 任意の <InlineMath math="t_0 > 0" /> に対し、定数 <InlineMath math="C" /> があって、<InlineMath math="t \ge t_0" /> で</p>
+                <BlockMath math="\sup_{0\le x\le L}|u(x, t)| \le Ce^{-\kappa\pi^2t/L^2}" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="|b_n| \le \frac{2}{L}\int_0^L|f|\,dx =: M" /> である。<InlineMath math="\lambda_n = \kappa(n\pi/L)^2" /> とおく。第 <InlineMath math="n" /> 項を <InlineMath math="t" /> で <InlineMath math="j" /> 回、<InlineMath math="x" /> で <InlineMath math="k" /> 回微分したものは、<InlineMath math="t \ge t_0" /> で</p>
+                <BlockMath math="M\lambda_n^j\Big(\frac{n\pi}{L}\Big)^ke^{-\lambda_nt_0}" />
+                <p>以下である。指数因子が <InlineMath math="n" /> の多項式より速く減少するので、これは <InlineMath math="n" /> について和が収束する。ワイエルシュトラスの M 判定法から、項別に微分した級数は <InlineMath math="t \ge t_0" /> で一様収束し、項別微分が許される。各項は熱方程式と境界条件を満たすので、和も満たす。<InlineMath math="t_0 > 0" /> は任意である。</p>
+                <p>(2) <InlineMath math="t \ge t_0" /> で <InlineMath math="e^{-\lambda_nt} = e^{-\lambda_1t}e^{-(\lambda_n - \lambda_1)t} \le e^{-\lambda_1t}e^{-(\lambda_n - \lambda_1)t_0}" /> なので</p>
+                <BlockMath math="|u(x, t)| \le e^{-\lambda_1t}\sum_{n=1}^\infty Me^{-(\lambda_n - \lambda_1)t_0}" />
+                <p>である。右辺の和は収束するので、これを <InlineMath math="C" /> とすればよい。<InlineMath math="\lambda_1 = \kappa\pi^2/L^2" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="f" /> が不連続でも、<InlineMath math="t > 0" /> の解は無限回微分可能です。これは熱方程式の平滑化作用の表れです。
+            </p>
+
+            <ContentBox type="remark" title="長時間挙動">
+                <p>第 <InlineMath math="n" /> モードは <InlineMath math="e^{-\kappa n^2\pi^2t/L^2}" /> で減衰し、周波数が高いほど速く消えます。第 2 モードは第 1 モードより <InlineMath math="e^{-3\kappa\pi^2t/L^2}" /> 倍速く減衰するので、時間がたつと解は <InlineMath math="b_1e^{-\kappa\pi^2t/L^2}\sin(\pi x/L)" /> でよく近似されます（<InlineMath math="b_1 \ne 0" /> の場合）。温度分布は初期の形によらず、やがて正弦波の形になって 0 に近づきます。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -42,41 +66,54 @@ export default function HeatBoundaryValueProblem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ノイマン境界条件での解</h2>
 
             <p className="leading-relaxed">
-                次に、棒の両端が断熱材で覆われており、熱が外部に逃げない場合（熱流束がゼロ）を考えます。
+                両端を断熱すると、境界条件は熱流束が 0、つまり <InlineMath math="u_x(0, t) = u_x(L, t) = 0" /> になります。このときの固有関数は余弦関数です。
             </p>
 
-            <ContentBox type="example" title="Example 7.4-2 (ノイマン境界値問題と平均温度)">
-                <p>
-                    境界条件 <InlineMath math="u_x(0, t) = u_x(L, t) = 0" /> の下では、固有関数は
-                    <BlockMath math="X_n(x) = \cos\left(\frac{n\pi x}{L}\right) \quad (n=0, 1, 2, \dots)" />
-                    となる。特に <InlineMath math="n=0" /> のとき、指数項を含む時間解は定数となる。
-                    初期温度の平均値を <InlineMath math="a_0" /> とすると、解は次のように振る舞う：
-                    <BlockMath math="u(x, t) = a_0 + \sum_{n=1}^\infty a_n \cos\left(\frac{n\pi x}{L}\right) e^{-k\left(\frac{n\pi}{L}\right)^2 t}" />
-                    十分な時間が経過すると（<InlineMath math="t \to \infty" />）、和の項はすべて消滅し、棒全体の温度は一様に「初期温度の平均値」 <InlineMath math="a_0" /> に収束する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="remark" title="ディリクレ条件とノイマン条件の物理的な違い">
-                <p>
-                    ディリクレ条件は「外界（熱浴）と接触して温度が規定される」開いた系を表現しており、
-                    最終的なエネルギーは外界との温度差に応じて失われたり得られたりする。
-                    対してノイマン条件は「断熱された」閉じた系を表現しており、系内部の総エネルギー（総熱量）は保存される。
-                    最終的に平均値に落ちつくのは、エネルギーが系内に留まったまま均一化した結果である。
-                </p>
+            <ContentBox type="example" title="Example 7.4-2 (断熱された棒)">
+                <p><InlineMath math="X'' = -\lambda X" />、<InlineMath math="X'(0) = X'(L) = 0" /> の固有関数は <InlineMath math="\cos(n\pi x/L)" />（<InlineMath math="n = 0, 1, 2, \ldots" />）なので、解は</p>
+                <BlockMath math="u = a_0 + \sum_{n=1}^\infty a_ne^{-\kappa(n\pi/L)^2t}\cos\frac{n\pi x}{L}" />
+                <p>で、<InlineMath math="a_0 = \frac{1}{L}\int_0^Lf\,dx" />、<InlineMath math="a_n = \frac{2}{L}\int_0^Lf\cos\frac{n\pi x}{L}\,dx" /> である。<InlineMath math="L = 1" />、<InlineMath math="f = x" /> では、部分積分により</p>
+                <BlockMath math="a_0 = \frac{1}{2}, \qquad a_n = \frac{2((-1)^n - 1)}{(n\pi)^2}" />
+                <p>であり、<InlineMath math="n" /> が奇数のとき <InlineMath math="a_n = -4/(n\pi)^2" />、偶数のとき 0 である。<InlineMath math="t \to \infty" /> で <InlineMath math="u \to 1/2" />、つまり初期温度の平均値に近づく。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次節では、熱方程式の解が空間全体において持つ非常に強力な制約条件である「最大値原理」と、
-                それを用いた解の一意性の厳密な証明について学びます。
+                極限が平均値になるのは、断熱された棒では熱量が保存されるからです。
             </p>
 
-            {/* まとめ */}
+            <ContentBox type="proposition" title="Proposition 7.4-1 (熱量の保存)">
+                <p><InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な熱方程式の解とし、<InlineMath math="u_x(0, t) = u_x(L, t) = 0" /> とする。このとき <InlineMath math="\int_0^Lu(x, t)\,dx" /> は <InlineMath math="t" /> によらず一定である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>積分記号下で微分して方程式を使うと</p>
+                <BlockMath math="\frac{d}{dt}\int_0^Lu\,dx = \kappa\int_0^Lu_{xx}\,dx = \kappa\Big[u_x\Big]_0^L = 0" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                端の温度が 0 でない一定値の場合は、定常解を引いて斉次の問題に帰着させます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.4-3 (非斉次ディリクレ条件)">
+                <p><InlineMath math="u(0, t) = T_0" />、<InlineMath math="u(L, t) = T_1" />、<InlineMath math="u(x, 0) = f(x)" /> とする。定常解 <InlineMath math="U(x) = T_0 + (T_1 - T_0)x/L" /> は <InlineMath math="U'' = 0" /> で境界条件を満たす。<InlineMath math="w = u - U" /> とおくと、<InlineMath math="w" /> は熱方程式と <InlineMath math="w(0, t) = w(L, t) = 0" />、<InlineMath math="w(x, 0) = f - U" /> を満たすので、正弦級数で解ける。Theorem 7.4-1 (2) から <InlineMath math="w \to 0" /> で、<InlineMath math="u" /> は直線的な温度分布 <InlineMath math="U" /> に近づく。たとえば <InlineMath math="T_0 = 0" />、<InlineMath math="T_1 = 100" />、<InlineMath math="f = 0" /> なら、<InlineMath math="w(x, 0) = -100x/L" /> の正弦級数の係数は <InlineMath math="200(-1)^n/(n\pi)" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                2 つの境界条件では、長時間後の状態が異なります。
+            </p>
+
+            <ContentBox type="remark" title="ディリクレとノイマンの違い">
+                <p>ディリクレ条件では端の温度が固定され、熱は端を通って出入りします。解は端の値で決まる定常解に近づき、初期の熱量は保存されません。ノイマン条件では熱が逃げないので、熱量が保存され、解は初期温度の平均値に近づきます。数学的には、ノイマン条件では固有値 0（定数の固有関数）があることが違いの源です。</p>
+            </ContentBox>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>有限領域における熱方程式の解は、分離変数法によって固有関数の級数として構成できる。</li>
-                    <li>ディリクレ条件（端点温度固定）では、解は最終的に境界の温度へ収束する。</li>
-                    <li>ノイマン条件（断熱）では、解は最終的に初期状態の平均温度へ収束する。</li>
-                    <li>どちらの条件においても、高周波な成分ほど速く減衰し、情報の平滑化（エントロピーの増大）が進行する。</li>
+                    <li>ディリクレ条件の解は正弦級数で表され、第 <InlineMath math="n" /> モードは <InlineMath math="e^{-\kappa(n\pi/L)^2t}" /> で減衰する。</li>
+                    <li>可積分な初期値でも、<InlineMath math="t > 0" /> の級数解は無限回微分可能で、指数的に 0 に近づく。</li>
+                    <li>ノイマン条件の解は余弦級数で表され、熱量が保存されて初期温度の平均値に近づく。</li>
+                    <li>非斉次の境界条件は、定常解を引いて斉次の問題に帰着させる。</li>
                 </ul>
             </ContentBox>
         </section>
