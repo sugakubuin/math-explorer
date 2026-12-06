@@ -18,7 +18,7 @@ export default function ContinuousRandomVariables() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-1 (確率密度関数)">
-                <p>非負のボレル可測関数 <InlineMath math="f" /> で <InlineMath math="\int_{-\infty}^\infty f(x)\,dx = 1" /> となるものが存在して、すべてのボレル集合 <InlineMath math="B" /> について</p>
+                <p>非負のボレル可測関数 <InlineMath math="f" /> で <InlineMath math="\displaystyle \int_{-\infty}^\infty f(x)\,dx = 1" /> となるものが存在して、すべてのボレル集合 <InlineMath math="B" /> について</p>
                 <BlockMath math="P(X \in B) = \int_B f(x)\,dx" />
                 <p>が成り立つとき、<InlineMath math="X" /> は<b>確率密度関数（probability density function、密度）</b><InlineMath math="f" /> をもつといい、<InlineMath math="f_X" /> と書く。このような確率変数を<b>連続型（絶対連続型）</b>という。</p>
             </ContentBox>
@@ -35,12 +35,12 @@ export default function ContinuousRandomVariables() {
 
             <ContentBox type="proposition" title="Proposition 2.4-1 (密度と分布関数)">
                 <p><InlineMath math="X" /> が密度 <InlineMath math="f" /> をもつとする。</p>
-                <p>(1) <InlineMath math="F_X(x) = \int_{-\infty}^x f(t)\,dt" /> であり、<InlineMath math="F_X" /> は連続である。とくに各点で <InlineMath math="P(X = x) = 0" /> である。</p>
+                <p>(1) <InlineMath math="\displaystyle F_X(x) = \int_{-\infty}^x f(t)\,dt" /> であり、<InlineMath math="F_X" /> は連続である。とくに各点で <InlineMath math="P(X = x) = 0" /> である。</p>
                 <p>(2) <InlineMath math="f" /> が点 <InlineMath math="x_0" /> で連続なら、<InlineMath math="F_X" /> は <InlineMath math="x_0" /> で微分可能で <InlineMath math="F_X'(x_0) = f(x_0)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 前半は定義で <InlineMath math="B = (-\infty, x]" /> とおいたものである。1 点集合はルベーグ測度 0 なので <InlineMath math="P(X = x) = \int_{\{x\}} f = 0" /> であり、Theorem 2.2-1 (4) より <InlineMath math="F_X(x) = F_X(x-)" />、すなわち <InlineMath math="F_X" /> は左連続でもある。右連続性とあわせて連続である。</p>
+                <p>(1) 前半は定義で <InlineMath math="B = (-\infty, x]" /> とおいたものである。1 点集合はルベーグ測度 0 なので <InlineMath math="\displaystyle P(X = x) = \int_{\{x\}} f = 0" /> であり、Theorem 2.2-1 (4) より <InlineMath math="F_X(x) = F_X(x-)" />、すなわち <InlineMath math="F_X" /> は左連続でもある。右連続性とあわせて連続である。</p>
                 <p>(2) <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="|t - x_0| < \delta" /> なら <InlineMath math="|f(t) - f(x_0)| < \varepsilon" /> となる <InlineMath math="\delta > 0" /> をとる。<InlineMath math="0 < |h| < \delta" /> なら</p>
                 <BlockMath math="\begin{aligned} &\left|\frac{F_X(x_0 + h) - F_X(x_0)}{h} - f(x_0)\right| \\ &\quad = \left|\frac{1}{h}\int_{x_0}^{x_0 + h}(f(t) - f(x_0))\,dt\right| \le \varepsilon \end{aligned}" />
                 <p>である（<InlineMath math="h < 0" /> のときは積分の向きを逆にした意味）。よって <InlineMath math="F_X'(x_0) = f(x_0)" /> である。</p>
@@ -52,7 +52,7 @@ export default function ContinuousRandomVariables() {
             </p>
 
             <ContentBox type="example" title={<span>Example 2.4-2 (密度 <InlineMath math="2x" />)</span>}>
-                <p><InlineMath math="f(x) = 2x" />（<InlineMath math="0 \le x \le 1" />）、それ以外で 0 とする。<InlineMath math="\int_0^1 2x\,dx = 1" /> なので密度である。分布関数は <InlineMath math="0 \le x \le 1" /> で <InlineMath math="F(x) = \int_0^x 2t\,dt = x^2" /> であり</p>
+                <p><InlineMath math="f(x) = 2x" />（<InlineMath math="0 \le x \le 1" />）、それ以外で 0 とする。<InlineMath math="\displaystyle \int_0^1 2x\,dx = 1" /> なので密度である。分布関数は <InlineMath math="0 \le x \le 1" /> で <InlineMath math="\displaystyle F(x) = \int_0^x 2t\,dt = x^2" /> であり</p>
                 <BlockMath math="P(1/4 < X \le 1/2) = \frac{1}{4} - \frac{1}{16} = \frac{3}{16}" />
                 <p>である。<InlineMath math="(0,1)" /> の各点で <InlineMath math="f" /> は連続で、<InlineMath math="F'(x) = 2x = f(x)" /> となり Proposition 2.4-1 (2) と一致する。</p>
             </ContentBox>
@@ -92,11 +92,11 @@ export default function ContinuousRandomVariables() {
             <ContentBox type="definition" title="Definition 2.4-3 (正規分布)">
                 <p><InlineMath math="\mu \in \mathbb{R}" />、<InlineMath math="\sigma > 0" /> とする。密度</p>
                 <BlockMath math="f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\exp\Big(-\frac{(x - \mu)^2}{2\sigma^2}\Big)" />
-                <p>をもつ分布を<b>正規分布（ガウス分布、normal distribution、Gaussian distribution）</b>といい、<InlineMath math="\mathcal{N}(\mu, \sigma^2)" />（または <InlineMath math="N(\mu, \sigma^2)" />）と書く。<InlineMath math="\mathcal{N}(0, 1)" /> を<b>標準正規分布</b>といい、その密度を <InlineMath math="\phi(x) = e^{-x^2/2}/\sqrt{2\pi}" />、分布関数を <InlineMath math="\Phi(x) = \int_{-\infty}^x \phi(t)\,dt" /> と書く。</p>
+                <p>をもつ分布を<b>正規分布（ガウス分布、normal distribution、Gaussian distribution）</b>といい、<InlineMath math="\mathcal{N}(\mu, \sigma^2)" />（または <InlineMath math="N(\mu, \sigma^2)" />）と書く。<InlineMath math="\mathcal{N}(0, 1)" /> を<b>標準正規分布</b>といい、その密度を <InlineMath math="\phi(x) = e^{-x^2/2}/\sqrt{2\pi}" />、分布関数を <InlineMath math="\displaystyle \Phi(x) = \int_{-\infty}^x \phi(t)\,dt" /> と書く。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-4 (正規化と標準正規分布の値)">
-                <p>ガウス積分 <InlineMath math="\int_{-\infty}^\infty e^{-t^2/2}\,dt = \sqrt{2\pi}" />（3-3 測度論 Example 5.4-1 で、極座標とフビニの定理を用いて計算した）に、置換 <InlineMath math="t = (x - \mu)/\sigma" /> を施すと</p>
+                <p>ガウス積分 <InlineMath math="\displaystyle \int_{-\infty}^\infty e^{-t^2/2}\,dt = \sqrt{2\pi}" />（3-3 測度論 Example 5.4-1 で、極座標とフビニの定理を用いて計算した）に、置換 <InlineMath math="t = (x - \mu)/\sigma" /> を施すと</p>
                 <BlockMath math="\begin{aligned} &\int_{-\infty}^\infty \frac{1}{\sqrt{2\pi}\,\sigma}e^{-(x-\mu)^2/(2\sigma^2)}\,dx \\ &\quad = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-t^2/2}\,dt = 1 \end{aligned}" />
                 <p>となり、<InlineMath math="f" /> は密度である。<InlineMath math="\Phi" /> は初等関数で表せないので数値表で与えられ、<InlineMath math="\Phi(1) \approx 0.841" />、<InlineMath math="\Phi(1.96) \approx 0.975" /> である。<InlineMath math="\phi" /> は偶関数なので <InlineMath math="\Phi(-x) = 1 - \Phi(x)" /> であり、たとえば</p>
                 <BlockMath math="P(-1.96 \le Z \le 1.96) = 2\Phi(1.96) - 1 \approx 0.95" />
@@ -125,7 +125,7 @@ export default function ContinuousRandomVariables() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="g'" /> は連続で 0 にならないので、<InlineMath math="g" /> は狭義単調であり、<InlineMath math="h" /> も <InlineMath math="C^1" /> 級で <InlineMath math="h'(y) = 1/g'(h(y))" /> である。<InlineMath math="X \notin I" /> となる零集合を除いて <InlineMath math="Y" /> は定義され、<InlineMath math="g" /> が連続なので <InlineMath math="Y" /> は確率変数である。</p>
-                <p>右辺の関数を <InlineMath math="q" /> とおき、確率測度 <InlineMath math="\nu(B) = \int_B q(y)\,dy" /> を考える。1 次元の変数変換公式（3-3 測度論 Theorem 5.5-2）を <InlineMath math="h : J \to I" /> に適用すると、ボレル集合 <InlineMath math="C \subset J" /> について</p>
+                <p>右辺の関数を <InlineMath math="q" /> とおき、確率測度 <InlineMath math="\displaystyle \nu(B) = \int_B q(y)\,dy" /> を考える。1 次元の変数変換公式（3-3 測度論 Theorem 5.5-2）を <InlineMath math="h : J \to I" /> に適用すると、ボレル集合 <InlineMath math="C \subset J" /> について</p>
                 <BlockMath math="\int_{h(C)} f_X(x)\,dx = \int_C f_X(h(y))\,|h'(y)|\,dy" />
                 <p>が成り立つ。<InlineMath math="C = J" /> とすると <InlineMath math="\nu(\mathbb{R}) = P(X \in I) = 1" /> なので <InlineMath math="\nu" /> は確率測度である。<InlineMath math="C = J \cap (-\infty, y]" /> とすると、<InlineMath math="\{Y \le y\} = \{X \in h(C)\}" />（零集合を除く）なので</p>
                 <BlockMath math="P(Y \le y) = \int_{h(C)} f_X(x)\,dx = \nu((-\infty, y])" />
@@ -148,7 +148,7 @@ export default function ContinuousRandomVariables() {
                 <BlockMath math="F_Y(y) = P(-\sqrt{y} \le Z \le \sqrt{y}) = 2\Phi(\sqrt{y}) - 1" />
                 <p>であり、<InlineMath math="y \le 0" /> なら <InlineMath math="F_Y(y) = 0" /> である。<InlineMath math="y > 0" /> で微分すると</p>
                 <BlockMath math="F_Y'(y) = 2\phi(\sqrt{y}) \cdot \frac{1}{2\sqrt{y}} = \frac{e^{-y/2}}{\sqrt{2\pi y}}" />
-                <p>となる。この関数 <InlineMath math="q" /> は <InlineMath math="(0, \infty)" /> で可積分で、<InlineMath math="0 < a < y" /> について <InlineMath math="F_Y(y) - F_Y(a) = \int_a^y q" />（微分積分学の基本定理）が成り立つ。<InlineMath math="a \downarrow 0" /> として <InlineMath math="F_Y(y) = \int_0^y q" /> を得るので、Proposition 2.4-2 の証明と同様に <InlineMath math="q" /> は <InlineMath math="Y" /> の密度である。この分布を自由度 1 の <b><InlineMath math="\chi^2" /> 分布（カイ二乗分布）</b>という。</p>
+                <p>となる。この関数 <InlineMath math="q" /> は <InlineMath math="(0, \infty)" /> で可積分で、<InlineMath math="0 < a < y" /> について <InlineMath math="\displaystyle F_Y(y) - F_Y(a) = \int_a^y q" />（微分積分学の基本定理）が成り立つ。<InlineMath math="a \downarrow 0" /> として <InlineMath math="\displaystyle F_Y(y) = \int_0^y q" /> を得るので、Proposition 2.4-2 の証明と同様に <InlineMath math="q" /> は <InlineMath math="Y" /> の密度である。この分布を自由度 1 の <b><InlineMath math="\chi^2" /> 分布（カイ二乗分布）</b>という。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -161,7 +161,7 @@ export default function ContinuousRandomVariables() {
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>密度 <InlineMath math="f" /> をもつ確率変数では <InlineMath math="P(X \in B) = \int_B f" /> で、分布関数は連続、密度の連続点では <InlineMath math="F' = f" /> である。</li>
+                    <li>密度 <InlineMath math="f" /> をもつ確率変数では <InlineMath math="\displaystyle P(X \in B) = \int_B f" /> で、分布関数は連続、密度の連続点では <InlineMath math="F' = f" /> である。</li>
                     <li>代表的な連続分布として一様分布、指数分布（無記憶性）、正規分布、コーシー分布がある。</li>
                     <li>単調で滑らかな変換 <InlineMath math="Y = g(X)" /> の密度は <InlineMath math="f_X(g^{-1}(y))|(g^{-1})'(y)|" /> で、正規分布は標準化で <InlineMath math="\mathcal{N}(0,1)" /> に帰着する。</li>
                     <li>離散型でも連続型でもない特異分布や混合分布も存在する。</li>

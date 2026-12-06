@@ -10,7 +10,7 @@ export default function Exercises2_5_Chapter7() {
                 <ExerciseProblem chapterId="7" number={1}>
                     <p>位相空間 <InlineMath math="X" /> の開被覆、有限部分被覆、および <InlineMath math="X" /> がコンパクトであることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.1-1 より、<InlineMath math="X" /> の開集合族 <InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> が <InlineMath math="K \subset X" /> の開被覆であるとは、<InlineMath math="K \subset \bigcup_{\lambda} U_\lambda" /> が成り立つことをいう。開被覆の部分族で再び <InlineMath math="K" /> の開被覆となるものを部分被覆といい、有限個の集合からなるものを有限部分被覆という。</p>
+                        <p>Definition 7.1-1 より、<InlineMath math="X" /> の開集合族 <InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> が <InlineMath math="K \subset X" /> の開被覆であるとは、<InlineMath math="\displaystyle K \subset \bigcup_{\lambda} U_\lambda" /> が成り立つことをいう。開被覆の部分族で再び <InlineMath math="K" /> の開被覆となるものを部分被覆といい、有限個の集合からなるものを有限部分被覆という。</p>
                         <p className="mt-2">Definition 7.1-2 より、<InlineMath math="X" /> がコンパクトであるとは、<InlineMath math="X" /> の任意の開被覆が有限部分被覆をもつことをいう。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -40,7 +40,7 @@ export default function Exercises2_5_Chapter7() {
                     <p>(1) 開区間 <InlineMath math="(0, 1)" /> は、通常の位相に関してコンパクトでない。</p>
                     <p>(2) 位相空間の有限部分集合はコンパクトである。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="U_n = (1/n, 1)" />（<InlineMath math="n \geq 2" />）とおくと、<InlineMath math="\bigcup_{n} U_n = (0, 1)" /> であり、<InlineMath math="\{U_n\}" /> は <InlineMath math="(0, 1)" /> の開被覆である。有限個 <InlineMath math="U_{n_1}, \dots, U_{n_k}" /> をとると、<InlineMath math="N = \max n_i" /> として <InlineMath math="\bigcup_i U_{n_i} = U_N = (1/N, 1)" /> であり、<InlineMath math="1/(N+1) \in (0, 1)" /> を含まない。よって有限部分被覆は存在せず、<InlineMath math="(0, 1)" /> はコンパクトでない（Definition 7.1-2）。</p>
+                        <p>(1) <InlineMath math="U_n = (1/n, 1)" />（<InlineMath math="n \geq 2" />）とおくと、<InlineMath math="\displaystyle \bigcup_{n} U_n = (0, 1)" /> であり、<InlineMath math="\{U_n\}" /> は <InlineMath math="(0, 1)" /> の開被覆である。有限個 <InlineMath math="U_{n_1}, \dots, U_{n_k}" /> をとると、<InlineMath math="N = \max n_i" /> として <InlineMath math="\displaystyle \bigcup_i U_{n_i} = U_N = (1/N, 1)" /> であり、<InlineMath math="1/(N+1) \in (0, 1)" /> を含まない。よって有限部分被覆は存在せず、<InlineMath math="(0, 1)" /> はコンパクトでない（Definition 7.1-2）。</p>
                         <p className="mt-4">(2) <InlineMath math="K = \{x_1, \dots, x_n\}" /> と <InlineMath math="K" /> の開被覆 <InlineMath math="\{U_\lambda\}" /> をとる。各 <InlineMath math="x_i" /> に対し <InlineMath math="x_i \in U_{\lambda_i}" /> となる <InlineMath math="\lambda_i" /> を選ぶと、<InlineMath math="\{U_{\lambda_1}, \dots, U_{\lambda_n}\}" /> は有限部分被覆である（Proposition 7.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -93,8 +93,8 @@ export default function Exercises2_5_Chapter7() {
                     <p>連続写像 <InlineMath math="f: X \to Y" /> と、<InlineMath math="X" /> のコンパクト部分集合 <InlineMath math="K" /> について、像 <InlineMath math="f(K)" /> は <InlineMath math="Y" /> のコンパクト集合であることを証明せよ。（Theorem 7.2-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\{V_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="f(K)" /> の開被覆（<InlineMath math="Y" /> の開集合族で <InlineMath math="f(K) \subset \bigcup V_\lambda" />）とする（Proposition 7.1-2）。</p>
-                        <p className="mt-2"><InlineMath math="f" /> は連続なので、各 <InlineMath math="f^{-1}(V_\lambda)" /> は <InlineMath math="X" /> の開集合である。また、<InlineMath math="x \in K" /> ならば <InlineMath math="f(x) \in V_\lambda" /> となる <InlineMath math="\lambda" /> があり、<InlineMath math="x \in f^{-1}(V_\lambda)" /> である。よって <InlineMath math="K \subset \bigcup_\lambda f^{-1}(V_\lambda)" /> であり、<InlineMath math="\{f^{-1}(V_\lambda)\}" /> は <InlineMath math="K" /> の開被覆である。</p>
-                        <p className="mt-2"><InlineMath math="K" /> はコンパクトなので、有限個 <InlineMath math="\lambda_1, \dots, \lambda_n" /> が存在して <InlineMath math="K \subset \bigcup_{i=1}^n f^{-1}(V_{\lambda_i})" /> となる。このとき <InlineMath math="f(K) \subset \bigcup_{i=1}^n V_{\lambda_i}" /> である。したがって、<InlineMath math="\{V_\lambda\}" /> の有限部分被覆が得られ、<InlineMath math="f(K)" /> はコンパクトである。</p>
+                        <p className="mt-2"><InlineMath math="f" /> は連続なので、各 <InlineMath math="f^{-1}(V_\lambda)" /> は <InlineMath math="X" /> の開集合である。また、<InlineMath math="x \in K" /> ならば <InlineMath math="f(x) \in V_\lambda" /> となる <InlineMath math="\lambda" /> があり、<InlineMath math="x \in f^{-1}(V_\lambda)" /> である。よって <InlineMath math="\displaystyle K \subset \bigcup_\lambda f^{-1}(V_\lambda)" /> であり、<InlineMath math="\{f^{-1}(V_\lambda)\}" /> は <InlineMath math="K" /> の開被覆である。</p>
+                        <p className="mt-2"><InlineMath math="K" /> はコンパクトなので、有限個 <InlineMath math="\lambda_1, \dots, \lambda_n" /> が存在して <InlineMath math="\displaystyle K \subset \bigcup_{i=1}^n f^{-1}(V_{\lambda_i})" /> となる。このとき <InlineMath math="\displaystyle f(K) \subset \bigcup_{i=1}^n V_{\lambda_i}" /> である。したがって、<InlineMath math="\{V_\lambda\}" /> の有限部分被覆が得られ、<InlineMath math="f(K)" /> はコンパクトである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

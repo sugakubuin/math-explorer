@@ -57,7 +57,7 @@ export default function BasicPDEConcepts() {
             </p>
 
             <ContentBox type="example" title="Example 4.1-3 (重ね合わせの成立と破綻)">
-                <p><InlineMath math="e^{-n^2t}\sin nx" /> は熱方程式の解なので、有限和 <InlineMath math="\sum_{n=1}^Nb_ne^{-n^2t}\sin nx" /> も解である。一方 <InlineMath math="u = x/(1 + t)" /> はバーガーズ方程式の解である。実際</p>
+                <p><InlineMath math="e^{-n^2t}\sin nx" /> は熱方程式の解なので、有限和 <InlineMath math="\displaystyle \sum_{n=1}^Nb_ne^{-n^2t}\sin nx" /> も解である。一方 <InlineMath math="u = x/(1 + t)" /> はバーガーズ方程式の解である。実際</p>
                 <BlockMath math="u_t + uu_x = -\frac{x}{(1 + t)^2} + \frac{x}{1 + t}\cdot\frac{1}{1 + t} = 0" />
                 <p>である。しかし <InlineMath math="2u" /> では <InlineMath math="-\frac{2x}{(1 + t)^2} + \frac{4x}{(1 + t)^2} \neq 0" /> となり、解ではない。</p>
             </ContentBox>

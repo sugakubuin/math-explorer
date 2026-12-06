@@ -45,8 +45,8 @@ export default function Exercises1_2_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={4}>
                     <p>次の極限が存在するかどうかを調べ、存在する場合はその値を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^2 - y^2}{x^2 + y^2}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} \frac{x^2 - y^2}{x^2 + y^2}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="x" /> 軸に沿って（<InlineMath math="y = 0" />、<InlineMath math="x \neq 0" />）近づくと値は <InlineMath math="\frac{x^2}{x^2} = 1" />、<InlineMath math="y" /> 軸に沿って（<InlineMath math="x = 0" />、<InlineMath math="y \neq 0" />）近づくと値は <InlineMath math="\frac{-y^2}{y^2} = -1" /> である。近づき方で異なる値に近づくので、極限は存在しない（Definition 5.1-3、Example 5.1-2）。</p>
                         <p className="mt-4">(2) 極座標 <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r > 0" />）を用いると</p>
@@ -124,7 +124,7 @@ export default function Exercises1_2_Chapter5() {
                         <p>偏導関数：<InlineMath math="h \neq 0" /> のとき <InlineMath math="f(h, 0) = \frac{0}{h^2} = 0" /> なので</p>
                         <BlockMath math="f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = \lim_{h \to 0} \frac{0}{h} = 0" />
                         <p className="mt-2">である（Definition 5.2-1）。同様に <InlineMath math="f(0, h) = 0" /> より <InlineMath math="f_y(0, 0) = 0" /> である。</p>
-                        <p className="mt-2">不連続性：直線 <InlineMath math="y = x" /> 上で <InlineMath math="x \neq 0" /> とすると <InlineMath math="f(x, x) = \frac{x^2}{2x^2} = \frac{1}{2}" /> である。一方、<InlineMath math="x" /> 軸上では <InlineMath math="f(x, 0) = 0" /> である。近づき方で異なる値に近づくので、<InlineMath math="\lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しない（Example 5.1-2）。よって Definition 5.1-4 の条件をみたさず、<InlineMath math="f" /> は原点で連続でない。</p>
+                        <p className="mt-2">不連続性：直線 <InlineMath math="y = x" /> 上で <InlineMath math="x \neq 0" /> とすると <InlineMath math="f(x, x) = \frac{x^2}{2x^2} = \frac{1}{2}" /> である。一方、<InlineMath math="x" /> 軸上では <InlineMath math="f(x, 0) = 0" /> である。近づき方で異なる値に近づくので、<InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しない（Example 5.1-2）。よって Definition 5.1-4 の条件をみたさず、<InlineMath math="f" /> は原点で連続でない。</p>
                         <p className="mt-2">この例は、偏導関数が存在するだけでは連続性すら保証されないことを示している。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

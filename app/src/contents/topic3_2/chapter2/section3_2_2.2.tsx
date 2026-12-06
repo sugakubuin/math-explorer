@@ -18,7 +18,7 @@ export default function LimitsAndContinuity() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-1 (複素数列の収束とコーシー列)">
-                <p>複素数列 <InlineMath math="z_n" /> が <InlineMath math="\alpha \in \mathbb{C}" /> に<b>収束する（converge）</b>とは、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならば <InlineMath math="|z_n - \alpha| < \varepsilon" /> となることをいう。このとき <InlineMath math="\lim_{n \to \infty} z_n = \alpha" /> または <InlineMath math="z_n \to \alpha" /> と書く。任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|z_m - z_n| < \varepsilon" /> となる数列を<b>コーシー列（Cauchy sequence）</b>という。</p>
+                <p>複素数列 <InlineMath math="z_n" /> が <InlineMath math="\alpha \in \mathbb{C}" /> に<b>収束する（converge）</b>とは、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならば <InlineMath math="|z_n - \alpha| < \varepsilon" /> となることをいう。このとき <InlineMath math="\displaystyle \lim_{n \to \infty} z_n = \alpha" /> または <InlineMath math="z_n \to \alpha" /> と書く。任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|z_m - z_n| < \varepsilon" /> となる数列を<b>コーシー列（Cauchy sequence）</b>という。</p>
 
             </ContentBox>
 
@@ -52,7 +52,7 @@ export default function LimitsAndContinuity() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-2 (級数の収束と絶対収束)">
-                <p>複素数列 <InlineMath math="z_n" /> に対し、部分和 <InlineMath math="S_N = \sum_{n=0}^{N} z_n" /> が収束するとき、級数 <InlineMath math="\sum_{n=0}^{\infty} z_n" /> は<b>収束する</b>といい、極限をその和とする。実数の級数 <InlineMath math="\sum |z_n|" /> が収束するとき、<InlineMath math="\sum z_n" /> は<b>絶対収束する（converge absolutely）</b>という。</p>
+                <p>複素数列 <InlineMath math="z_n" /> に対し、部分和 <InlineMath math="\displaystyle S_N = \sum_{n=0}^{N} z_n" /> が収束するとき、級数 <InlineMath math="\displaystyle \sum_{n=0}^{\infty} z_n" /> は<b>収束する</b>といい、極限をその和とする。実数の級数 <InlineMath math="\sum |z_n|" /> が収束するとき、<InlineMath math="\sum z_n" /> は<b>絶対収束する（converge absolutely）</b>という。</p>
 
             </ContentBox>
 
@@ -73,7 +73,7 @@ export default function LimitsAndContinuity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\sum |z_n|" /> が収束するとし、<InlineMath math="T_N = \sum_{n=0}^{N} |z_n|" /> とおくと <InlineMath math="T_N" /> はコーシー列である。<InlineMath math="M > N" /> のとき三角不等式より</p>
+                <p><InlineMath math="\sum |z_n|" /> が収束するとし、<InlineMath math="\displaystyle T_N = \sum_{n=0}^{N} |z_n|" /> とおくと <InlineMath math="T_N" /> はコーシー列である。<InlineMath math="M > N" /> のとき三角不等式より</p>
                 <BlockMath math="|S_M - S_N| = \left|\sum_{n=N+1}^{M} z_n\right| \le \sum_{n=N+1}^{M} |z_n| = T_M - T_N" />
                 <p className="mt-2">なので、<InlineMath math="S_N" /> もコーシー列である。Proposition 2.2-1 (2) より <InlineMath math="S_N" /> は収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -90,12 +90,12 @@ export default function LimitsAndContinuity() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-3 (関数の極限と連続性)">
-                <p><InlineMath math="f : S \to \mathbb{C}" /> とし、<InlineMath math="a" /> を <InlineMath math="S" /> の集積点とする。任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="z \in S" />、<InlineMath math="0 < |z - a| < \delta" /> ならば <InlineMath math="|f(z) - \alpha| < \varepsilon" /> となるとき、<InlineMath math="z \to a" /> のとき <InlineMath math="f(z)" /> は <InlineMath math="\alpha" /> に<b>収束する</b>といい、<InlineMath math="\lim_{z \to a} f(z) = \alpha" /> と書く。<InlineMath math="a \in S" /> とし、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="z \in S" />、<InlineMath math="|z - a| < \delta" /> ならば <InlineMath math="|f(z) - f(a)| < \varepsilon" /> となるとき、<InlineMath math="f" /> は <InlineMath math="a" /> で<b>連続（continuous）</b>であるという。<InlineMath math="S" /> の各点で連続な関数を <InlineMath math="S" /> 上の連続関数という。</p>
+                <p><InlineMath math="f : S \to \mathbb{C}" /> とし、<InlineMath math="a" /> を <InlineMath math="S" /> の集積点とする。任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="z \in S" />、<InlineMath math="0 < |z - a| < \delta" /> ならば <InlineMath math="|f(z) - \alpha| < \varepsilon" /> となるとき、<InlineMath math="z \to a" /> のとき <InlineMath math="f(z)" /> は <InlineMath math="\alpha" /> に<b>収束する</b>といい、<InlineMath math="\displaystyle \lim_{z \to a} f(z) = \alpha" /> と書く。<InlineMath math="a \in S" /> とし、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="z \in S" />、<InlineMath math="|z - a| < \delta" /> ならば <InlineMath math="|f(z) - f(a)| < \varepsilon" /> となるとき、<InlineMath math="f" /> は <InlineMath math="a" /> で<b>連続（continuous）</b>であるという。<InlineMath math="S" /> の各点で連続な関数を <InlineMath math="S" /> 上の連続関数という。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.2-3 (極限の存在と非存在)">
-                <p><InlineMath math="f(z) = \overline{z}^2/z" />（<InlineMath math="z \neq 0" />）は <InlineMath math="|f(z)| = |z|^2/|z| = |z|" /> なので、<InlineMath math="\delta = \varepsilon" /> とおけば <InlineMath math="0 < |z| < \delta" /> で <InlineMath math="|f(z)| < \varepsilon" /> となり、<InlineMath math="\lim_{z \to 0} f(z) = 0" /> である。一方 <InlineMath math="g(z) = \overline{z}/z" /> は、実軸上の <InlineMath math="z = x \neq 0" /> では <InlineMath math="g(x) = 1" />、虚軸上の <InlineMath math="z = iy \neq 0" /> では <InlineMath math="g(iy) = -iy/(iy) = -1" /> である。<InlineMath math="0" /> のどんな近傍にもこの両方の点があるので、<InlineMath math="\lim_{z \to 0} g(z)" /> は存在しない。<InlineMath math="z \to a" /> は平面上のあらゆる方向からの近づき方を含むので、方向によって異なる値に近づけば極限は存在しない。</p>
+                <p><InlineMath math="f(z) = \overline{z}^2/z" />（<InlineMath math="z \neq 0" />）は <InlineMath math="|f(z)| = |z|^2/|z| = |z|" /> なので、<InlineMath math="\delta = \varepsilon" /> とおけば <InlineMath math="0 < |z| < \delta" /> で <InlineMath math="|f(z)| < \varepsilon" /> となり、<InlineMath math="\displaystyle \lim_{z \to 0} f(z) = 0" /> である。一方 <InlineMath math="g(z) = \overline{z}/z" /> は、実軸上の <InlineMath math="z = x \neq 0" /> では <InlineMath math="g(x) = 1" />、虚軸上の <InlineMath math="z = iy \neq 0" /> では <InlineMath math="g(iy) = -iy/(iy) = -1" /> である。<InlineMath math="0" /> のどんな近傍にもこの両方の点があるので、<InlineMath math="\displaystyle \lim_{z \to 0} g(z)" /> は存在しない。<InlineMath math="z \to a" /> は平面上のあらゆる方向からの近づき方を含むので、方向によって異なる値に近づけば極限は存在しない。</p>
 
             </ContentBox>
 
@@ -184,7 +184,7 @@ export default function LimitsAndContinuity() {
             </p>
 
             <ContentBox type="example" title="Example 2.2-5 (級数で定義された連続関数)">
-                <p><InlineMath math="\overline{D}(0, 1)" /> 上で <InlineMath math="|z^n/n^2| \le 1/n^2" /> であり、<InlineMath math="\sum 1/n^2" /> は収束する。M 判定法より <InlineMath math="\sum_{n \ge 1} z^n/n^2" /> は <InlineMath math="\overline{D}(0, 1)" /> 上で一様収束する。部分和は多項式なので連続であり、Theorem 2.2-1 より和は <InlineMath math="\overline{D}(0, 1)" /> 上の連続関数である。</p>
+                <p><InlineMath math="\overline{D}(0, 1)" /> 上で <InlineMath math="|z^n/n^2| \le 1/n^2" /> であり、<InlineMath math="\sum 1/n^2" /> は収束する。M 判定法より <InlineMath math="\displaystyle \sum_{n \ge 1} z^n/n^2" /> は <InlineMath math="\overline{D}(0, 1)" /> 上で一様収束する。部分和は多項式なので連続であり、Theorem 2.2-1 より和は <InlineMath math="\overline{D}(0, 1)" /> 上の連続関数である。</p>
 
             </ContentBox>
 

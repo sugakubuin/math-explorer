@@ -95,7 +95,7 @@ export default function HolomorphicFunctions() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.3-3 (冪級数と収束半径)">
-                <p>複素数列 <InlineMath math="a_n" /> と点 <InlineMath math="c" /> に対し、<InlineMath math="\sum_{n=0}^{\infty} a_n (z - c)^n" /> の形の級数を、<InlineMath math="c" /> を中心とする<b>冪級数（power series）</b>という。数列 <InlineMath math="|a_n| r^n" /> が有界となるような <InlineMath math="r \ge 0" /> の上限 <InlineMath math="R" />（<InlineMath math="0 \le R \le \infty" />）を、この冪級数の<b>収束半径（radius of convergence）</b>という。<InlineMath math="D(c, R)" /> を<b>収束円</b>という。</p>
+                <p>複素数列 <InlineMath math="a_n" /> と点 <InlineMath math="c" /> に対し、<InlineMath math="\displaystyle \sum_{n=0}^{\infty} a_n (z - c)^n" /> の形の級数を、<InlineMath math="c" /> を中心とする<b>冪級数（power series）</b>という。数列 <InlineMath math="|a_n| r^n" /> が有界となるような <InlineMath math="r \ge 0" /> の上限 <InlineMath math="R" />（<InlineMath math="0 \le R \le \infty" />）を、この冪級数の<b>収束半径（radius of convergence）</b>という。<InlineMath math="D(c, R)" /> を<b>収束円</b>という。</p>
 
             </ContentBox>
 
@@ -131,7 +131,7 @@ export default function HolomorphicFunctions() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.3-1 (冪級数の項別微分)">
-                <p>冪級数 <InlineMath math="f(z) = \sum_{n=0}^{\infty} a_n (z - c)^n" /> の収束半径を <InlineMath math="R > 0" /> とする。このとき項別に微分した冪級数 <InlineMath math="\sum_{n=1}^{\infty} n a_n (z - c)^{n-1}" /> の収束半径も <InlineMath math="R" /> であり、<InlineMath math="f" /> は <InlineMath math="D(c, R)" /> 上で正則で</p>
+                <p>冪級数 <InlineMath math="\displaystyle f(z) = \sum_{n=0}^{\infty} a_n (z - c)^n" /> の収束半径を <InlineMath math="R > 0" /> とする。このとき項別に微分した冪級数 <InlineMath math="\displaystyle \sum_{n=1}^{\infty} n a_n (z - c)^{n-1}" /> の収束半径も <InlineMath math="R" /> であり、<InlineMath math="f" /> は <InlineMath math="D(c, R)" /> 上で正則で</p>
                 <BlockMath math="f'(z) = \sum_{n=1}^{\infty} n a_n (z - c)^{n-1}" />
                 <p className="mt-2">が成り立つ。したがって <InlineMath math="f" /> は <InlineMath math="D(c, R)" /> 上で何回でも複素微分可能であり、<InlineMath math="a_n = f^{(n)}(c)/n!" /> である。</p>
 
@@ -141,12 +141,12 @@ export default function HolomorphicFunctions() {
                 <p><InlineMath math="c = 0" /> としてよい。まず <InlineMath math="0 < r < R" /> に対し <InlineMath math="\sum n^2 |a_n| r^n < \infty" /> を示す。<InlineMath math="r < \rho < R" />、<InlineMath math="|a_n| \rho^n \le M" /> となる <InlineMath math="\rho" /> をとると <InlineMath math="n^2 |a_n| r^n \le M n^2 (r/\rho)^n" /> であり、比判定によりこの右辺の和は収束する。これより <InlineMath math="\sum n|a_n| r^{n-1}" /> も収束するので、項別微分した級数の収束半径は <InlineMath math="R" /> 以上である。逆に <InlineMath math="n \ge 1" /> で <InlineMath math="|a_n| r^n \le r \cdot n|a_n| r^{n-1}" /> なので、項別微分した級数の収束半径は <InlineMath math="R" /> 以下である。</p>
                 <p className="mt-2"><InlineMath math="g(z) = \sum n a_n z^{n-1}" /> とおき、<InlineMath math="|z| < r < R" /> を固定する。<InlineMath math="0 < |h| < r - |z|" /> のとき</p>
                 <BlockMath math="\begin{aligned} &\frac{f(z + h) - f(z)}{h} - g(z) \\ &\quad = \sum_{n=2}^{\infty} a_n \left(\frac{(z + h)^n - z^n}{h} - nz^{n-1}\right) \end{aligned}" />
-                <p className="mt-2">である。二項展開より括弧の中は <InlineMath math="\sum_{k=2}^{n} \binom{n}{k} z^{n-k} h^{k-1}" /> であり、<InlineMath math="k \ge 2" /> に対して <InlineMath math="\binom{n}{k} = \frac{n(n-1)}{k(k-1)}\binom{n-2}{k-2} \le \frac{n(n-1)}{2}\binom{n-2}{k-2}" /> なので、</p>
+                <p className="mt-2">である。二項展開より括弧の中は <InlineMath math="\displaystyle \sum_{k=2}^{n} \binom{n}{k} z^{n-k} h^{k-1}" /> であり、<InlineMath math="k \ge 2" /> に対して <InlineMath math="\binom{n}{k} = \frac{n(n-1)}{k(k-1)}\binom{n-2}{k-2} \le \frac{n(n-1)}{2}\binom{n-2}{k-2}" /> なので、</p>
                 <BlockMath math="\begin{aligned} &\left|\sum_{k=2}^{n} \binom{n}{k} z^{n-k} h^{k-1}\right| \\ &\quad \le |h|\frac{n(n-1)}{2}\sum_{k=2}^{n}\binom{n-2}{k-2}|z|^{n-k}|h|^{k-2} \\ &\quad = |h|\frac{n(n-1)}{2}(|z| + |h|)^{n-2} \\ &\quad \le |h|\,n^2 r^{n-2} \end{aligned}" />
                 <p className="mt-2">である。したがって</p>
                 <BlockMath math="\left|\frac{f(z + h) - f(z)}{h} - g(z)\right| \le |h|\sum_{n=2}^{\infty} n^2 |a_n| r^{n-2}" />
                 <p className="mt-2">であり、右辺の和は有限なので <InlineMath math="h \to 0" /> で <InlineMath math="0" /> に近づく。よって <InlineMath math="f'(z) = g(z)" /> である。</p>
-                <p className="mt-2"><InlineMath math="f'" /> もまた収束半径 <InlineMath math="R" /> の冪級数なので、同じ議論を繰り返して <InlineMath math="f" /> は何回でも微分でき、<InlineMath math="f^{(k)}(z) = \sum_{n \ge k} n(n-1)\cdots(n-k+1) a_n z^{n-k}" /> である。<InlineMath math="z = 0" /> を代入すると <InlineMath math="f^{(k)}(0) = k!\,a_k" /> である。</p>
+                <p className="mt-2"><InlineMath math="f'" /> もまた収束半径 <InlineMath math="R" /> の冪級数なので、同じ議論を繰り返して <InlineMath math="f" /> は何回でも微分でき、<InlineMath math="\displaystyle f^{(k)}(z) = \sum_{n \ge k} n(n-1)\cdots(n-k+1) a_n z^{n-k}" /> である。<InlineMath math="z = 0" /> を代入すると <InlineMath math="f^{(k)}(0) = k!\,a_k" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -157,7 +157,7 @@ export default function HolomorphicFunctions() {
             </p>
 
             <ContentBox type="example" title="Example 2.3-4 (等比級数の項別微分)">
-                <p>Example 2.2-2 より <InlineMath math="|z| < 1" /> で <InlineMath math="1/(1 - z) = \sum_{n=0}^{\infty} z^n" /> であり、この冪級数の収束半径は <InlineMath math="1" /> である。Theorem 2.3-1 より両辺を微分でき、左辺の導関数は商の微分公式より <InlineMath math="1/(1 - z)^2" /> なので</p>
+                <p>Example 2.2-2 より <InlineMath math="|z| < 1" /> で <InlineMath math="\displaystyle 1/(1 - z) = \sum_{n=0}^{\infty} z^n" /> であり、この冪級数の収束半径は <InlineMath math="1" /> である。Theorem 2.3-1 より両辺を微分でき、左辺の導関数は商の微分公式より <InlineMath math="1/(1 - z)^2" /> なので</p>
                 <BlockMath math="\begin{aligned} \frac{1}{(1 - z)^2} &= \sum_{n=1}^{\infty} nz^{n-1} \\ &= \sum_{n=0}^{\infty} (n + 1)z^n \qquad (|z| < 1) \end{aligned}" />
                 <p className="mt-2">を得る。</p>
 

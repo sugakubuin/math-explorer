@@ -28,7 +28,7 @@ export default function MeanValueAndMaximumPrinciple() {
                 <BlockMath math="\phi(s) = \frac{1}{\omega_n}\int_{|\omega|=1}u(x_0 + s\omega)\,dS(\omega)" />
                 <p>とおく。これは半径 <InlineMath math="s" /> の球面上の平均である。積分記号下で微分すると</p>
                 <BlockMath math="\begin{aligned} \phi'(s) &= \frac{1}{\omega_n}\int_{|\omega|=1}\nabla u(x_0 + s\omega)\cdot\omega\,dS(\omega) \\ &= \frac{1}{\omega_ns^{n-1}}\int_{\partial B_s(x_0)}\frac{\partial u}{\partial\nu}\,dS \end{aligned}" />
-                <p>である（<InlineMath math="\nu" /> は外向き単位法線）。発散定理から右辺は <InlineMath math="\frac{1}{\omega_ns^{n-1}}\int_{B_s(x_0)}\Delta u\,dx = 0" /> なので、<InlineMath math="\phi" /> は定数である。<InlineMath math="u" /> の連続性から <InlineMath math="s \to +0" /> で <InlineMath math="\phi(s) \to u(x_0)" /> なので、<InlineMath math="\phi(r) = u(x_0)" /> である。</p>
+                <p>である（<InlineMath math="\nu" /> は外向き単位法線）。発散定理から右辺は <InlineMath math="\displaystyle \frac{1}{\omega_ns^{n-1}}\int_{B_s(x_0)}\Delta u\,dx = 0" /> なので、<InlineMath math="\phi" /> は定数である。<InlineMath math="u" /> の連続性から <InlineMath math="s \to +0" /> で <InlineMath math="\phi(s) \to u(x_0)" /> なので、<InlineMath math="\phi(r) = u(x_0)" /> である。</p>
                 <p><b>球体平均。</b> 球面ごとに積分すると</p>
                 <BlockMath math="\int_{B_r(x_0)}u\,dx = \int_0^r\omega_ns^{n-1}\phi(s)\,ds = \frac{\omega_nr^n}{n}u(x_0)" />
                 <p>である。</p>
@@ -43,7 +43,7 @@ export default function MeanValueAndMaximumPrinciple() {
                 <p>(1) <InlineMath math="u = x^2 - y^2" /> の原点中心、半径 <InlineMath math="r" /> の円周上の平均は</p>
                 <BlockMath math="\frac{1}{2\pi}\int_0^{2\pi}r^2(\cos^2\theta - \sin^2\theta)\,d\theta = \frac{r^2}{2\pi}\int_0^{2\pi}\cos 2\theta\,d\theta = 0" />
                 <p>で、<InlineMath math="u(0) = 0" /> に等しい。</p>
-                <p>(2) <InlineMath math="u = e^x\cos y = \mathrm{Re}\,e^z" /> の単位円周上の平均は、<InlineMath math="z = e^{i\theta}" /> とおくと <InlineMath math="\mathrm{Re}\,\frac{1}{2\pi}\int_0^{2\pi}e^{e^{i\theta}}d\theta" /> である。<InlineMath math="e^{e^{i\theta}} = \sum_ke^{ik\theta}/k!" /> を項別に積分すると <InlineMath math="k = 0" /> の項だけが残り、平均は 1 で <InlineMath math="u(0) = 1" /> に等しい。</p>
+                <p>(2) <InlineMath math="u = e^x\cos y = \mathrm{Re}\,e^z" /> の単位円周上の平均は、<InlineMath math="z = e^{i\theta}" /> とおくと <InlineMath math="\displaystyle \mathrm{Re}\,\frac{1}{2\pi}\int_0^{2\pi}e^{e^{i\theta}}d\theta" /> である。<InlineMath math="\displaystyle e^{e^{i\theta}} = \sum_ke^{ik\theta}/k!" /> を項別に積分すると <InlineMath math="k = 0" /> の項だけが残り、平均は 1 で <InlineMath math="u(0) = 1" /> に等しい。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

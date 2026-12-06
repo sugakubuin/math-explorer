@@ -35,7 +35,7 @@ export default function InterchangeOfIntegralAndLimit() {
                 <p className="mt-2">となる分割 <InlineMath math="\Delta" /> をとる。各小区間で <InlineMath math="\sup f \le \sup f_n + \sup|f - f_n|" />、<InlineMath math="\inf f \ge \inf f_n - \sup|f - f_n|" /> であるから、</p>
                 <BlockMath math="\begin{aligned} U(f, \Delta) - L(f, \Delta) &\le U(f_n, \Delta) - L(f_n, \Delta) \\ &\quad + 2(b - a)\sup|f - f_n| < \varepsilon \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="f" /> は可積分である。したがって</p>
-                <p className="mt-2">(1) により、<InlineMath math="n \to \infty" /> で <InlineMath math="\int_a^bf_n \to \int_a^bf" /> である。</p>
+                <p className="mt-2">(1) により、<InlineMath math="n \to \infty" /> で <InlineMath math="\displaystyle \int_a^bf_n \to \int_a^bf" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -92,16 +92,16 @@ export default function InterchangeOfIntegralAndLimit() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 11.1-1 (広義積分での極限の交換定理)">
-                <p><InlineMath math="f_n, f" /> が各 <InlineMath math="[a, R]" /> でリーマン可積分で、<InlineMath math="f_n" /> が各 <InlineMath math="[a, R]" /> 上で <InlineMath math="f" /> に一様収束し、さらに <InlineMath math="|f_n(x)| \le g(x)" />（<InlineMath math="n = 1, 2, \dots" />、<InlineMath math="x \ge a" />）をみたす可積分な優関数 <InlineMath math="g \ge 0" />（<InlineMath math="\int_a^{\infty}g < \infty" />）が存在するとする。このとき、広義積分 <InlineMath math="\int_a^{\infty}f_n" />、<InlineMath math="\int_a^{\infty}f" /> は収束し、</p>
+                <p><InlineMath math="f_n, f" /> が各 <InlineMath math="[a, R]" /> でリーマン可積分で、<InlineMath math="f_n" /> が各 <InlineMath math="[a, R]" /> 上で <InlineMath math="f" /> に一様収束し、さらに <InlineMath math="|f_n(x)| \le g(x)" />（<InlineMath math="n = 1, 2, \dots" />、<InlineMath math="x \ge a" />）をみたす可積分な優関数 <InlineMath math="g \ge 0" />（<InlineMath math="\displaystyle \int_a^{\infty}g < \infty" />）が存在するとする。このとき、広義積分 <InlineMath math="\displaystyle \int_a^{\infty}f_n" />、<InlineMath math="\displaystyle \int_a^{\infty}f" /> は収束し、</p>
                 <BlockMath math="\lim_{n \to \infty}\int_a^{\infty}f_n(x)\,dx = \int_a^{\infty}f(x)\,dx" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|f_n| \le g" /> の極限により <InlineMath math="|f| \le g" /> であるから、比較判定法により <InlineMath math="\int_a^{\infty}f_n" />、<InlineMath math="\int_a^{\infty}f" /> は（絶対）収束する。<InlineMath math="\varepsilon > 0" /> に対して、</p>
+                <p><InlineMath math="|f_n| \le g" /> の極限により <InlineMath math="|f| \le g" /> であるから、比較判定法により <InlineMath math="\displaystyle \int_a^{\infty}f_n" />、<InlineMath math="\displaystyle \int_a^{\infty}f" /> は（絶対）収束する。<InlineMath math="\varepsilon > 0" /> に対して、</p>
                 <BlockMath math="\int_R^{\infty}g < \dfrac{\varepsilon}{4}" />
                 <p className="mt-2"><InlineMath math="R > a" /> をとる。このとき</p>
                 <BlockMath math="\begin{aligned} \left|\int_a^{\infty}f_n - \int_a^{\infty}f\right| &\le \int_a^R|f_n - f| + \int_R^{\infty}(|f_n| + |f|) \\ &\le (R - a)\sup_{[a, R]}|f_n - f| + 2\int_R^{\infty}g \end{aligned}" />
-                <p className="mt-2">である。右辺の第2項は <InlineMath math="\varepsilon/2" /> 未満であり、第1項は <InlineMath math="[a, R]" /> 上の一様収束により十分大きい <InlineMath math="n" /> で <InlineMath math="\varepsilon/2" /> 未満となる。よって <InlineMath math="\int_a^{\infty}f_n \to \int_a^{\infty}f" /> である。</p>
+                <p className="mt-2">である。右辺の第2項は <InlineMath math="\varepsilon/2" /> 未満であり、第1項は <InlineMath math="[a, R]" /> 上の一様収束により十分大きい <InlineMath math="n" /> で <InlineMath math="\varepsilon/2" /> 未満となる。よって <InlineMath math="\displaystyle \int_a^{\infty}f_n \to \int_a^{\infty}f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -115,12 +115,12 @@ export default function InterchangeOfIntegralAndLimit() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.1-4 (優関数が存在しない反例)">
-                <p><InlineMath math="f_n = \dfrac{1}{n}\mathbf{1}_{[0, n]}" />（<InlineMath math="[0, n]" /> で <InlineMath math="1/n" />、その外で <InlineMath math="0" />）は、各点で <InlineMath math="0" /> に収束し、<InlineMath math="\sup|f_n| = 1/n \to 0" /> であるから <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束する。しかし <InlineMath math="\int_0^{\infty}f_n = 1" /> であり、極限の積分 <InlineMath math="0" /> と一致しない。実際、<InlineMath math="|f_n| \le g" /> となる <InlineMath math="g" /> は <InlineMath math="g(x) \ge 1/\lceil x \rceil" /> をみたす必要があり、これは <InlineMath math="[0, \infty)" /> で可積分でない。一様収束だけでは、広義積分の極限と積分の交換は保証されない。</p>
+                <p><InlineMath math="f_n = \dfrac{1}{n}\mathbf{1}_{[0, n]}" />（<InlineMath math="[0, n]" /> で <InlineMath math="1/n" />、その外で <InlineMath math="0" />）は、各点で <InlineMath math="0" /> に収束し、<InlineMath math="\sup|f_n| = 1/n \to 0" /> であるから <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束する。しかし <InlineMath math="\displaystyle \int_0^{\infty}f_n = 1" /> であり、極限の積分 <InlineMath math="0" /> と一致しない。実際、<InlineMath math="|f_n| \le g" /> となる <InlineMath math="g" /> は <InlineMath math="g(x) \ge 1/\lceil x \rceil" /> をみたす必要があり、これは <InlineMath math="[0, \infty)" /> で可積分でない。一様収束だけでは、広義積分の極限と積分の交換は保証されない。</p>
             </ContentBox>
 
             <ContentBox type="remark" title="広義積分での積分順序交換（実解析の限界）">
                 <p>
-                    広義積分 <InlineMath math="\int_a^\infty f_n(x) dx" /> において、極限と積分を交換するためには、「各点収束（または各閉区間上での一様収束）」に加えて、<strong>全体を上から抑え込む強力な「フタ（優関数）」が存在する</strong>ことが要求されます。
+                    広義積分 <InlineMath math="\displaystyle \int_a^\infty f_n(x) dx" /> において、極限と積分を交換するためには、「各点収束（または各閉区間上での一様収束）」に加えて、<strong>全体を上から抑え込む強力な「フタ（優関数）」が存在する</strong>ことが要求されます。
                 </p>
                 <BlockMath math="|f_n(x)| \leq g(x) \quad \left( ただし \int_a^\infty g(x) dx < \infty \right)" />
                 <p className="mt-4">

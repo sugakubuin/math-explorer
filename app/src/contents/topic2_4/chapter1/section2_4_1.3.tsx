@@ -189,7 +189,7 @@ export default function PowerSetsAndCartesianProducts() {
             <ContentBox type="example" title="Example 1.3-5 (集合族の例)">
                 <p><InlineMath math="\Gamma = \mathbb{R}" /> とし、各 <InlineMath math="r \in \mathbb{R}" /> に対して <InlineMath math="A_r = \{r\} \times \mathbb{R}" />（<InlineMath math="x = r" /> の縦線）とおく。これは <InlineMath math="\mathbb{R}" /> を添字集合とする集合族である。</p>
                 <BlockMath math="\bigcup_{r \in \mathbb{R}} A_r = \mathbb{R} \times \mathbb{R}" />
-                <p className="mt-2">であり、<InlineMath math="r \ne s" /> ならば <InlineMath math="A_r \cap A_s = \emptyset" /> であるから <InlineMath math="\bigcap_{r \in \mathbb{R}} A_r = \emptyset" /> である。</p>
+                <p className="mt-2">であり、<InlineMath math="r \ne s" /> ならば <InlineMath math="A_r \cap A_s = \emptyset" /> であるから <InlineMath math="\displaystyle \bigcap_{r \in \mathbb{R}} A_r = \emptyset" /> である。</p>
             </ContentBox>
 
             {/* まとめ */}

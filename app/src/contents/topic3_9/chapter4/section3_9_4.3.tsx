@@ -6,7 +6,7 @@ export default function FieldOfFractions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                整数環 <InlineMath math="\mathbb{Z}" /> から有理数体 <InlineMath math="\mathbb{Q}" /> を構成したように、一般の「整域」に対して分数を導入することで「体」を構成することができます。このようにして作られる体を「商体」または「分数体」と呼びます。本節では、整域に分数を導入して体に拡張する一般論を学びます。
+                有理数は整数の分数 <InlineMath math="a/b" /> として作られます。この構成は、整数環に限らず任意の整域に対して行うことができ、整域を含む最小の体が得られます。この節では商体を構成し、その普遍性を証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,72 +14,41 @@ export default function FieldOfFractions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">商体の構成</h2>
 
             <p className="leading-relaxed">
-                分数の正体は、「分子」と「分母（<InlineMath math="0" /> でない）」のペアの同値類です。たとえば <InlineMath math="1/2" /> と <InlineMath math="2/4" /> は同じ有理数ですが、これは <InlineMath math="1 \cdot 4 = 2 \cdot 2" /> という関係で結ばれているからです。この直感を一般の整域で定式化します。
+                分数 <InlineMath math="a/b" /> を組 <InlineMath math="(a, b)" /> で表し、<InlineMath math="a/b = c/d" /> となる条件 <InlineMath math="ad = bc" /> で組を同一視します。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.3-1 (商体)">
-                <p>
-                    整域 <InlineMath math="D" /> に対して、直積集合 <InlineMath math="D \times (D \setminus \{0\})" /> 上に同値関係 <InlineMath math="\sim" /> を以下のように定める。
-                </p>
-                <BlockMath math="(a, b) \sim (c, d) \iff ad = bc" />
-                <p>
-                    この同値関係による同値類 <InlineMath math="[(a, b)]" /> の全体を <InlineMath math="\mathrm{Frac}(D)" /> と書き、通常 <InlineMath math="a/b" /> や <InlineMath math="\frac{a}{b}" /> と表記する。
-                </p>
-                <p>
-                    <InlineMath math="\mathrm{Frac}(D)" /> 上の加法と乗法を以下のように定義する。
-                </p>
-                <BlockMath math="\begin{aligned} \frac{a}{b} + \frac{c}{d} &= \frac{ad + bc}{bd} \\ \frac{a}{b} \cdot \frac{c}{d} &= \frac{ac}{bd} \end{aligned}" />
-                <p>
-                    これにより環となった <InlineMath math="\mathrm{Frac}(D)" /> を、<InlineMath math="D" /> の<b>商体（field of fractions）</b>という。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                定義した演算がうまく機能し、実際に体になることを確認します。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 4.3-1 (商体は体になる)">
-                <p>
-                    整域 <InlineMath math="D" /> の商体 <InlineMath math="\mathrm{Frac}(D)" /> は、上記で定義された加法と乗法により体をなす。
-                </p>
-                <p>
-                    さらに、<InlineMath math="D" /> から <InlineMath math="\mathrm{Frac}(D)" /> への単射環準同型 <InlineMath math="\iota : a \mapsto a/1" /> が存在し、<InlineMath math="D" /> を <InlineMath math="\mathrm{Frac}(D)" /> の部分環とみなすことができる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.3-1 (商体の構成)">
+                <p><InlineMath math="D" /> を整域とし、<InlineMath math="X = \{(a, b) \mid a, b \in D,\ b \neq 0\}" /> とおく。</p>
+                <p className="mt-2">(1) <InlineMath math="(a, b) \sim (c, d) \iff ad = bc" /> は <InlineMath math="X" /> 上の同値関係である。<InlineMath math="(a, b)" /> の同値類を <InlineMath math="a/b" /> と書く。</p>
+                <p className="mt-2">(2) 商集合 <InlineMath math="X/\!\sim" /> に</p>
+                <BlockMath math="\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}, \quad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}" />
+                <p>と演算を定めると well-defined であり、体になる。</p>
+                <p className="mt-2">(3) <InlineMath math="\iota : D \to X/\!\sim" />、<InlineMath math="a \mapsto a/1" /> は単射な環準同型である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <b>well-definedness：</b> 分母 <InlineMath math="b, d \neq 0" /> のとき、<InlineMath math="D" /> は整域なので <InlineMath math="bd \neq 0" /> であり、分母が <InlineMath math="0" /> になることはない。同値類の代表元の選び方に依存しないことも確認できる。<InlineMath math="(a,b) \sim (a',b')" /> つまり <InlineMath math="ab' = a'b" /> のとき、加法について
-                </p>
-                <BlockMath math="\begin{aligned} (ad+bc)b'd &= adb'd + bcb'd \\ &= a'bdd + bb'cd \\ &= (a'd+b'c)bd \end{aligned}" />
-                <p>
-                    より <InlineMath math="(ad+bc, bd) \sim (a'd+b'c, b'd)" /> となり和は well-defined。積も同様。
-                </p>
-                <p>
-                    <b>体の公理：</b> 加法の単位元は <InlineMath math="0/1" />、乗法の単位元は <InlineMath math="1/1" /> である。<InlineMath math="a/b \neq 0/1" /> のとき <InlineMath math="a \neq 0" /> であるから、<InlineMath math="b/a \in \mathrm{Frac}(D)" /> が定義でき、これが乗法の逆元となるため体である。
-                </p>
-                <p>
-                    <b>単射準同型：</b> <InlineMath math="\iota(a) = a/1" /> とすると、<InlineMath math="\iota(a) = \iota(b) \iff a/1 = b/1 \iff a = b" /> より単射。和と積も自然に保たれる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) 反射律と対称律は明らかである。<InlineMath math="(a, b) \sim (c, d)" />、<InlineMath math="(c, d) \sim (e, f)" /> とすると <InlineMath math="ad = bc" />、<InlineMath math="cf = de" /> である。</p>
+                <BlockMath math="d(af) = (ad)f = bcf = b(de) = d(be)" />
+                <p>で <InlineMath math="d \neq 0" />、<InlineMath math="D" /> は整域なので消去法則より <InlineMath math="af = be" />、すなわち <InlineMath math="(a, b) \sim (e, f)" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="b, d \neq 0" /> なら <InlineMath math="bd \neq 0" /> なので、右辺は <InlineMath math="X" /> の元を与える。<InlineMath math="(a, b) \sim (a', b')" /> とすると <InlineMath math="ab' = a'b" /> であり、</p>
+                <BlockMath math="\begin{aligned} (ad + bc)b'd &= ab'd^2 + bb'cd \\ &= a'bd^2 + bb'cd \\ &= (a'd + b'c)bd \end{aligned}" />
+                <p>より和は代表元によらない。積も <InlineMath math="ac \cdot b'd = a'c \cdot bd" /> から同様である（<InlineMath math="c/d" /> 側の取り替えも対称である）。環の公理は通常の分数の計算と同じ手順で確かめられ、零元は <InlineMath math="0/1" />、単位元は <InlineMath math="1/1" /> である。<InlineMath math="a/b \neq 0/1" /> なら <InlineMath math="a \neq 0" /> なので <InlineMath math="b/a" /> が定義でき、<InlineMath math="(a/b)(b/a) = ab/(ab) = 1/1" /> である。<InlineMath math="1 \cdot 1 \neq 0 \cdot 1" /> より <InlineMath math="1/1 \neq 0/1" /> であり、体である。</p>
+                <p className="mt-2">(3) <InlineMath math="\iota" /> が環準同型であることは演算の定義から分かる。<InlineMath math="a/1 = 0/1" /> なら <InlineMath math="a = 0" /> なので単射である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                商体の構成は、なじみ深い有理数や有理関数の構成そのものです。
+                この構成で得られた体に名前を付けます。
             </p>
 
-            <ContentBox type="example" title="Example 4.3-1 (代表的な商体)">
-                <p>
-                    <b>整数環の商体：</b><br />
-                    整数環 <InlineMath math="\mathbb{Z}" /> の商体は有理数体 <InlineMath math="\mathbb{Q}" /> である。<InlineMath math="\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}" />。分数の計算規則が定義通りに再現される。
-                </p>
-                <p>
-                    <b>多項式環の商体：</b><br />
-                    体 <InlineMath math="k" /> 上の多項式環 <InlineMath math="k[x]" /> も整域である。その商体は、多項式を分母・分子に持つ分数（有理関数）の全体であり、<b>有理関数体（field of rational functions）</b>と呼ばれ <InlineMath math="k(x)" /> と表記される。
-                </p>
-                <BlockMath math="k(x) = \left\{ \frac{f(x)}{g(x)} \;\middle|\; f, g \in k[x], g \neq 0 \right\}" />
+            <ContentBox type="definition" title="Definition 4.3-1 (商体)">
+                <p>Theorem 4.3-1 で構成した体を整域 <InlineMath math="D" /> の<b>商体</b>（field of fractions、分数体）といい、<InlineMath math="\mathrm{Frac}(D)" /> または <InlineMath math="Q(D)" /> と書く。<InlineMath math="\iota" /> によって <InlineMath math="D" /> を <InlineMath math="\mathrm{Frac}(D)" /> の部分環とみなす。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-1 (商体の例)">
+                <p>(1) <InlineMath math="\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}" /> である。これは有理数の構成そのものである。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathrm{Frac}(\mathbb{Z}[i]) = \mathbb{Q}(i) = \{a + bi \mid a, b \in \mathbb{Q}\}" /> である。実際 <InlineMath math="\mathbb{Q}(i)" /> の元は分母を払って <InlineMath math="(m + ni)/k" />（<InlineMath math="k \in \mathbb{Z}" />）と書け、逆に <InlineMath math="\alpha/\beta = \alpha\bar{\beta}/|\beta|^2" /> は <InlineMath math="\mathbb{Q}(i)" /> に属する。</p>
+                <p className="mt-2">(3) 体 <InlineMath math="F" /> 上の多項式環の商体 <InlineMath math="\mathrm{Frac}(F[x]) = F(x)" /> を<b>有理関数体</b>という。その元は <InlineMath math="f/g" />（<InlineMath math="g \neq 0" />）である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -87,60 +56,69 @@ export default function FieldOfFractions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">商体の普遍性</h2>
 
             <p className="leading-relaxed">
-                商体は、与えられた整域を含む「最小の体」としての普遍性を持ちます。整域をある体に埋め込むことができるなら、商体全体もその体の中に自然に埋め込まれます。
+                商体は「<InlineMath math="D" /> を含む最小の体」です。このことを、体への埋め込みが商体を経由するという形で述べます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 4.3-2 (商体の普遍性)">
-                <p>
-                    整域 <InlineMath math="D" /> から体 <InlineMath math="F" /> への単射環準同型 <InlineMath math="\phi : D \to F" /> が存在するとする。
-                </p>
-                <p>
-                    このとき、<InlineMath math="\phi" /> は商体 <InlineMath math="\mathrm{Frac}(D)" /> を介して一意に拡張（分解）できる。すなわち、単射環準同型 <InlineMath math="\tilde{\phi} : \mathrm{Frac}(D) \to F" /> が唯一つ存在して、<InlineMath math="\tilde{\phi}(a/1) = \phi(a)" /> を満たす。具体的には以下で与えられる。
-                </p>
-                <BlockMath math="\tilde{\phi}\left(\frac{a}{b}\right) = \phi(a)\phi(b)^{-1}" />
+                <p>整域 <InlineMath math="D" /> から体 <InlineMath math="K" /> への単射な環準同型 <InlineMath math="f : D \to K" /> について、<InlineMath math="\tilde{f} \circ \iota = f" /> を満たす環準同型 <InlineMath math="\tilde{f} : \mathrm{Frac}(D) \to K" /> がただ 1 つ存在する。それは <InlineMath math="\tilde{f}(a/b) = f(a)f(b)^{-1}" /> で与えられ、単射である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <b>well-definedness：</b> <InlineMath math="a/b = c/d" /> とすると <InlineMath math="ad = bc" />。<InlineMath math="\phi" /> は環準同型だから <InlineMath math="\phi(a)\phi(d) = \phi(b)\phi(c)" /> となる。<InlineMath math="\phi" /> は単射で <InlineMath math="b, d \neq 0" /> だから <InlineMath math="\phi(b), \phi(d) \neq 0" />。<InlineMath math="F" /> は体なので逆元を掛けて移項すれば <InlineMath math="\phi(a)\phi(b)^{-1} = \phi(c)\phi(d)^{-1}" />。よって <InlineMath math="\tilde{\phi}" /> は well-defined。
-                </p>
-                <p>
-                    <b>準同型性：</b> <InlineMath math="\tilde{\phi}" /> が和と積を保つことは、体 <InlineMath math="F" /> の中での分数の計算と同様に直接確認できる。
-                </p>
-                <p>
-                    <b>一意性：</b> もし別の拡張 <InlineMath math="\psi" /> があったとすると、<InlineMath math="b/b = 1" /> なので <InlineMath math="\psi(b) \psi(1/b) = \psi(1) = 1" /> となり、<InlineMath math="\psi(1/b) = \psi(b)^{-1} = \phi(b)^{-1}" />。したがって <InlineMath math="\psi(a/b) = \psi(a)\psi(1/b) = \phi(a)\phi(b)^{-1} = \tilde{\phi}(a/b)" /> となり一意である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="b \neq 0" /> なら <InlineMath math="f" /> の単射性より <InlineMath math="f(b) \neq 0" /> なので、<InlineMath math="f(b)^{-1}" /> が存在する。<InlineMath math="a/b = a'/b'" /> なら <InlineMath math="ab' = a'b" /> なので <InlineMath math="f(a)f(b') = f(a')f(b)" /> であり、<InlineMath math="f(a)f(b)^{-1} = f(a')f(b')^{-1}" /> である。よって <InlineMath math="\tilde{f}" /> は well-defined である。和と積を保つことは</p>
+                <BlockMath math="\begin{aligned} \tilde{f}\Bigl(\frac{ad + bc}{bd}\Bigr) &= \frac{f(a)f(d) + f(b)f(c)}{f(b)f(d)} \\ &= \frac{f(a)}{f(b)} + \frac{f(c)}{f(d)} \end{aligned}" />
+                <p>などの体 <InlineMath math="K" /> での計算から従う。<InlineMath math="\tilde{f}(a/1) = f(a)" /> である。一意性は、準同型 <InlineMath math="g" /> が <InlineMath math="g(a/1) = f(a)" /> を満たせば <InlineMath math="g(a/b)g(b/1) = g(a/1)" /> より <InlineMath math="g(a/b) = f(a)f(b)^{-1}" /> となることから従う。<InlineMath math="\tilde{f}" /> は体からの準同型で、核は <InlineMath math="1" /> を含まないイデアルなので <InlineMath math="(0)" /> であり、単射である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この普遍性を用いると、部分環の商体がどのような体になるかを即座に判定できます。
+                普遍性を使うと、商体を具体的な体の中に実現できます。
             </p>
 
-            <ContentBox type="example" title="Example 4.3-2 (ガウス整数の商体)">
-                <p>
-                    ガウス整数環 <InlineMath math="\mathbb{Z}[i]" /> は複素数体 <InlineMath math="\mathbb{C}" /> の部分環である。したがって単射環準同型 <InlineMath math="\phi : \mathbb{Z}[i] \hookrightarrow \mathbb{C}" /> が存在する。普遍性により、その商体 <InlineMath math="\mathrm{Frac}(\mathbb{Z}[i])" /> も <InlineMath math="\mathbb{C}" /> に埋め込まれる。
-                </p>
-                <p>
-                    具体的にどのような元からなるかを考えると、
-                </p>
-                <BlockMath math="\mathrm{Frac}(\mathbb{Z}[i]) = \left\{ \frac{a+bi}{c+di} \;\middle|\; a,b,c,d \in \mathbb{Z}, c+di \neq 0 \right\}" />
-                <p>
-                    となるが、分母を有理化することで
-                </p>
-                <BlockMath math="\frac{a+bi}{c+di} = \frac{(a+bi)(c-di)}{c^2+d^2} \in \mathbb{Q}(i)" />
-                <p>
-                    となることがわかる。よってガウス整数の商体は <InlineMath math="\mathbb{Q}(i) = \{ p + qi \mid p, q \in \mathbb{Q} \}" /> に一致する。
-                </p>
+            <ContentBox type="example" title={<span>Example 4.3-2 (<InlineMath math="\mathrm{Frac}(\mathbb{Z}[\sqrt{2}])" />)</span>}>
+                <p>包含 <InlineMath math="\mathbb{Z}[\sqrt{2}] \to \mathbb{R}" /> に普遍性を適用すると、単射 <InlineMath math="\mathrm{Frac}(\mathbb{Z}[\sqrt{2}]) \to \mathbb{R}" /> が得られる。その像は分数 <InlineMath math="\alpha/\beta" /> 全体である。<InlineMath math="\beta = c + d\sqrt{2} \neq 0" /> なら <InlineMath math="c^2 - 2d^2 \neq 0" />（<InlineMath math="\sqrt{2}" /> は無理数）なので、</p>
+                <BlockMath math="\frac{a + b\sqrt{2}}{c + d\sqrt{2}} = \frac{(a + b\sqrt{2})(c - d\sqrt{2})}{c^2 - 2d^2}" />
+                <p>は <InlineMath math="p + q\sqrt{2}" />（<InlineMath math="p, q \in \mathbb{Q}" />）の形である。逆にこの形の数は分母を払えば分数で書ける。よって <InlineMath math="\mathrm{Frac}(\mathbb{Z}[\sqrt{2}]) \cong \mathbb{Q}(\sqrt{2}) = \{p + q\sqrt{2} \mid p, q \in \mathbb{Q}\}" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                普遍性から、商体は整域を含む体の中で最小であることが分かります。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 4.3-1 (商体の最小性)">
+                <p>体 <InlineMath math="K" /> が整域 <InlineMath math="D" /> を部分環として含めば、<InlineMath math="K" /> は <InlineMath math="\mathrm{Frac}(D)" /> と同型な部分体 <InlineMath math="\{ab^{-1} \mid a, b \in D,\ b \neq 0\}" /> を含む。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>包含写像 <InlineMath math="D \to K" /> に Theorem 4.3-2 を適用すると、単射準同型 <InlineMath math="\tilde{f} : \mathrm{Frac}(D) \to K" /> が得られる。その像は <InlineMath math="\{ab^{-1}\}" /> であり、<InlineMath math="\tilde{f}" /> によって <InlineMath math="\mathrm{Frac}(D)" /> と同型である。体と同型な部分環は部分体である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                もともと体である環に、この構成を適用してみます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.3-3 (体の商体)">
+                <p>体 <InlineMath math="F" /> について、恒等写像 <InlineMath math="F \to F" /> に Theorem 4.3-2 を適用すると、<InlineMath math="\tilde{f}(a/b) = ab^{-1}" /> は単射であり、<InlineMath math="a/1 \mapsto a" /> より全射でもある。よって <InlineMath math="\mathrm{Frac}(F) \cong F" /> である。たとえば <InlineMath math="\mathrm{Frac}(\mathbb{Q}) = \mathbb{Q}" /> であり、分数の分数は再び分数である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                商体の構成には整域であることが必要です。
+            </p>
+
+            <ContentBox type="remark" title="零因子をもつ環は体に埋め込めない">
+                <p>環 <InlineMath math="R" /> が体 <InlineMath math="K" /> の部分環なら、<InlineMath math="K" /> は整域なので <InlineMath math="R" /> も整域です。したがって零因子をもつ環を体に埋め込むことはできません。Theorem 4.3-1 の証明でも、推移律で消去法則を使いました。零因子をもつ環で「一部の元だけを分母に許す」構成が、次節の局所化です。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>整域 <InlineMath math="D" /> に対して、分数の同値類を用いて構成された体 <InlineMath math="\mathrm{Frac}(D)" /> を商体と呼ぶ。</li>
-                    <li><InlineMath math="\mathbb{Z}" /> の商体は <InlineMath math="\mathbb{Q}" />、多項式環 <InlineMath math="k[x]" /> の商体は有理関数体 <InlineMath math="k(x)" /> である。</li>
-                    <li>商体は、<InlineMath math="D" /> を埋め込むことができる任意の体 <InlineMath math="F" /> に自然に埋め込まれるという普遍性を持つ。</li>
+                    <li>整域 <InlineMath math="D" /> の元の組 <InlineMath math="(a, b)" />（<InlineMath math="b \neq 0" />）を <InlineMath math="ad = bc" /> で同一視すると、分数の演算で体 <InlineMath math="\mathrm{Frac}(D)" /> が得られる。</li>
+                    <li>推移律の証明に整域性（消去法則）が使われる。</li>
+                    <li>普遍性：整域から体への単射準同型は、商体からの準同型にただ 1 通りに延長される。</li>
+                    <li><InlineMath math="\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}" />、<InlineMath math="\mathrm{Frac}(\mathbb{Z}[i]) = \mathbb{Q}(i)" />、<InlineMath math="\mathrm{Frac}(F[x]) = F(x)" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

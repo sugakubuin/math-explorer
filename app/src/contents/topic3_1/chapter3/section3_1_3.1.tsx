@@ -154,7 +154,7 @@ export default function ParametricCurves() {
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>パラメータ曲線は区間からの連続写像であり、<InlineMath math="\mathbf{r}' \neq \mathbf{0}" /> をみたす <InlineMath math="C^1" /> 級曲線が正則曲線、それを有限個つないだものが区分的に滑らかな曲線である。</li>
-                    <li>弧長は <InlineMath math="L = \int_a^b |\mathbf{r}'(t)|\,dt" /> であり、導関数が <InlineMath math="0" /> にならない変数変換で不変である。</li>
+                    <li>弧長は <InlineMath math="\displaystyle L = \int_a^b |\mathbf{r}'(t)|\,dt" /> であり、導関数が <InlineMath math="0" /> にならない変数変換で不変である。</li>
                     <li>正則曲線は弧長で再パラメータ化でき、そのとき速さは <InlineMath math="1" /> になる。</li>
                 </ul>
             </ContentBox>

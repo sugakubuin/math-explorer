@@ -20,12 +20,12 @@ export default function LaurentExpansion() {
             <ContentBox type="definition" title="Definition 6.1-1 (円環領域と両側級数)">
                 <p><InlineMath math="c \in \mathbb{C}" />、<InlineMath math="0 \le r < R \le \infty" /> に対し</p>
                 <BlockMath math="A(c; r, R) = \{z \mid r < |z - c| < R\}" />
-                <p className="mt-2">を<b>円環領域（annulus）</b>という。<InlineMath math="r = 0" /> のときは中心を除いた円板（穴あき円板）である。両側に無限に続く級数 <InlineMath math="\sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> が点 <InlineMath math="z" /> で収束するとは、2つの級数 <InlineMath math="\sum_{n=0}^{\infty} c_n (z - c)^n" /> と <InlineMath math="\sum_{n=1}^{\infty} c_{-n}(z - c)^{-n}" /> がともに収束することをいい、その和を2つの和の合計と定める。</p>
+                <p className="mt-2">を<b>円環領域（annulus）</b>という。<InlineMath math="r = 0" /> のときは中心を除いた円板（穴あき円板）である。両側に無限に続く級数 <InlineMath math="\displaystyle \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> が点 <InlineMath math="z" /> で収束するとは、2つの級数 <InlineMath math="\displaystyle \sum_{n=0}^{\infty} c_n (z - c)^n" /> と <InlineMath math="\displaystyle \sum_{n=1}^{\infty} c_{-n}(z - c)^{-n}" /> がともに収束することをいい、その和を2つの和の合計と定める。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-1 (両側級数の収束域)">
-                <p><InlineMath math="\sum_{n=0}^{\infty} z^n/2^n" /> は等比級数なので <InlineMath math="|z| < 2" /> で収束し、<InlineMath math="\sum_{n=1}^{\infty} z^{-n} = \sum (1/z)^n" /> は <InlineMath math="|1/z| < 1" />、すなわち <InlineMath math="|z| > 1" /> で収束する。したがって両側級数 <InlineMath math="\sum_{n \ge 0} z^n/2^n + \sum_{n \ge 1} z^{-n}" /> は円環 <InlineMath math="A(0; 1, 2)" /> で収束し、和は</p>
+                <p><InlineMath math="\displaystyle \sum_{n=0}^{\infty} z^n/2^n" /> は等比級数なので <InlineMath math="|z| < 2" /> で収束し、<InlineMath math="\displaystyle \sum_{n=1}^{\infty} z^{-n} = \sum (1/z)^n" /> は <InlineMath math="|1/z| < 1" />、すなわち <InlineMath math="|z| > 1" /> で収束する。したがって両側級数 <InlineMath math="\displaystyle \sum_{n \ge 0} z^n/2^n + \sum_{n \ge 1} z^{-n}" /> は円環 <InlineMath math="A(0; 1, 2)" /> で収束し、和は</p>
                 <BlockMath math="\frac{1}{1 - z/2} + \frac{1/z}{1 - 1/z} = \frac{2}{2 - z} + \frac{1}{z - 1}" />
                 <p className="mt-2">である。この和は <InlineMath math="z = 1" /> と <InlineMath math="z = 2" /> で正則でなく、円環の内側と外側の境界に特異点がある。</p>
 
@@ -44,9 +44,9 @@ export default function LaurentExpansion() {
 
             <ContentBox type="proof" title="Proof">
                 <p>まず <InlineMath math="c_n" /> が <InlineMath math="\rho" /> によらないことを示す。<InlineMath math="r < \rho_1 < \rho_2 < R" /> なら、<InlineMath math="H(t, s) = c + ((1 - s)\rho_1 + s\rho_2)e^{2\pi it}" /> は2つの円周を結ぶ <InlineMath math="A" /> 内の閉曲線のホモトピーであり、<InlineMath math="f(\zeta)/(\zeta - c)^{n+1}" /> は <InlineMath math="A" /> 上で正則なので、Theorem 4.4-1 より2つの円周上の積分は等しい。</p>
-                <p className="mt-2"><InlineMath math="z \in A" /> を固定し、<InlineMath math="r < r_1 < |z - c| < r_2 < R" /> をとって、<InlineMath math="C_1" />、<InlineMath math="C_2" /> をそれぞれ半径 <InlineMath math="r_1" />、<InlineMath math="r_2" /> の正の向きの円周とする。<InlineMath math="g(\zeta) = (f(\zeta) - f(z))/(\zeta - z)" />（<InlineMath math="\zeta \neq z" />）、<InlineMath math="g(z) = f'(z)" /> とおくと、Corollary 5.1-2 の証明と同様に <InlineMath math="g" /> は <InlineMath math="A" /> 上で正則である。上と同じホモトピーにより <InlineMath math="\oint_{C_2} g\,d\zeta = \oint_{C_1} g\,d\zeta" /> である。Proposition 4.4-2 より <InlineMath math="n(C_2, z) = 1" />、<InlineMath math="n(C_1, z) = 0" /> なので、この等式を書き直すと</p>
+                <p className="mt-2"><InlineMath math="z \in A" /> を固定し、<InlineMath math="r < r_1 < |z - c| < r_2 < R" /> をとって、<InlineMath math="C_1" />、<InlineMath math="C_2" /> をそれぞれ半径 <InlineMath math="r_1" />、<InlineMath math="r_2" /> の正の向きの円周とする。<InlineMath math="g(\zeta) = (f(\zeta) - f(z))/(\zeta - z)" />（<InlineMath math="\zeta \neq z" />）、<InlineMath math="g(z) = f'(z)" /> とおくと、Corollary 5.1-2 の証明と同様に <InlineMath math="g" /> は <InlineMath math="A" /> 上で正則である。上と同じホモトピーにより <InlineMath math="\displaystyle \oint_{C_2} g\,d\zeta = \oint_{C_1} g\,d\zeta" /> である。Proposition 4.4-2 より <InlineMath math="n(C_2, z) = 1" />、<InlineMath math="n(C_1, z) = 0" /> なので、この等式を書き直すと</p>
                 <BlockMath math="f(z) = \frac{1}{2\pi i}\oint_{C_2} \frac{f(\zeta)}{\zeta - z}\,d\zeta - \frac{1}{2\pi i}\oint_{C_1} \frac{f(\zeta)}{\zeta - z}\,d\zeta" />
-                <p className="mt-2">を得る。右辺第1項は、Lemma 5.1-1 より <InlineMath math="\sum_{n \ge 0} c_n (z - c)^n" /> に等しい。第2項については、<InlineMath math="\zeta \in C_1" /> に対し <InlineMath math="|(\zeta - c)/(z - c)| = r_1/|z - c| < 1" /> なので</p>
+                <p className="mt-2">を得る。右辺第1項は、Lemma 5.1-1 より <InlineMath math="\displaystyle \sum_{n \ge 0} c_n (z - c)^n" /> に等しい。第2項については、<InlineMath math="\zeta \in C_1" /> に対し <InlineMath math="|(\zeta - c)/(z - c)| = r_1/|z - c| < 1" /> なので</p>
                 <BlockMath math="-\frac{1}{\zeta - z} = \frac{1}{(z - c) - (\zeta - c)} = \sum_{k=0}^{\infty} \frac{(\zeta - c)^k}{(z - c)^{k+1}}" />
                 <p className="mt-2">であり、この級数に <InlineMath math="f(\zeta)" /> を掛けたものは M 判定法により <InlineMath math="C_1" /> 上で一様収束する。Proposition 4.1-3 より項別に積分すると、<InlineMath math="k = n - 1" /> として</p>
                 <BlockMath math="\begin{aligned} &-\frac{1}{2\pi i}\oint_{C_1} \frac{f(\zeta)}{\zeta - z}\,d\zeta \\ &\quad = \sum_{n=1}^{\infty}\left(\frac{1}{2\pi i}\oint_{C_1} f(\zeta)(\zeta - c)^{n-1}\,d\zeta\right)(z - c)^{-n} \\ &\quad = \sum_{n=1}^{\infty} c_{-n}(z - c)^{-n} \end{aligned}" />
@@ -62,21 +62,21 @@ export default function LaurentExpansion() {
             </p>
 
             <ContentBox type="definition" title="Definition 6.1-2 (主要部と正則部)">
-                <p>ローラン展開 <InlineMath math="f(z) = \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> において、<InlineMath math="\sum_{n=1}^{\infty} c_{-n}(z - c)^{-n}" /> を<b>主要部（principal part）</b>、<InlineMath math="\sum_{n=0}^{\infty} c_n (z - c)^n" /> を<b>正則部（regular part）</b>という。正則部は <InlineMath math="D(c, R)" /> 上で正則な関数を表し、主要部は <InlineMath math="|z - c| > r" /> で正則な関数を表す。</p>
+                <p>ローラン展開 <InlineMath math="\displaystyle f(z) = \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> において、<InlineMath math="\displaystyle \sum_{n=1}^{\infty} c_{-n}(z - c)^{-n}" /> を<b>主要部（principal part）</b>、<InlineMath math="\displaystyle \sum_{n=0}^{\infty} c_n (z - c)^n" /> を<b>正則部（regular part）</b>という。正則部は <InlineMath math="D(c, R)" /> 上で正則な関数を表し、主要部は <InlineMath math="|z - c| > r" /> で正則な関数を表す。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-2 (主要部の例)">
                 <p><InlineMath math="e^z = \sum z^n/n!" /> を <InlineMath math="z^2" /> で割ると、<InlineMath math="0 < |z| < \infty" /> で</p>
                 <BlockMath math="\frac{e^z}{z^2} = \frac{1}{z^2} + \frac{1}{z} + \frac{1}{2} + \frac{z}{6} + \frac{z^2}{24} + \cdots" />
-                <p className="mt-2">であり、一意性によりこれがローラン展開である。主要部は <InlineMath math="1/z^2 + 1/z" /> の2項である。一方 <InlineMath math="e^{1/z} = \sum_{n=0}^{\infty} z^{-n}/n! = 1 + 1/z + 1/(2z^2) + \cdots" /> は <InlineMath math="0 < |z| < \infty" /> でのローラン展開であり、主要部は無限に多くの項をもつ。</p>
+                <p className="mt-2">であり、一意性によりこれがローラン展開である。主要部は <InlineMath math="1/z^2 + 1/z" /> の2項である。一方 <InlineMath math="\displaystyle e^{1/z} = \sum_{n=0}^{\infty} z^{-n}/n! = 1 + 1/z + 1/(2z^2) + \cdots" /> は <InlineMath math="0 < |z| < \infty" /> でのローラン展開であり、主要部は無限に多くの項をもつ。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-3 (円環によって異なる展開)">
-                <p><InlineMath math="f(z) = 1/(z(z - 1))" /> は <InlineMath math="z = 0, 1" /> を除いて正則である。円環 <InlineMath math="0 < |z| < 1" /> では、<InlineMath math="1/(z - 1) = -\sum_{n \ge 0} z^n" /> より</p>
+                <p><InlineMath math="f(z) = 1/(z(z - 1))" /> は <InlineMath math="z = 0, 1" /> を除いて正則である。円環 <InlineMath math="0 < |z| < 1" /> では、<InlineMath math="\displaystyle 1/(z - 1) = -\sum_{n \ge 0} z^n" /> より</p>
                 <BlockMath math="f(z) = -\frac{1}{z}\sum_{n=0}^{\infty} z^n = -\frac{1}{z} - 1 - z - z^2 - \cdots" />
-                <p className="mt-2">である。円環 <InlineMath math="|z| > 1" /> では、<InlineMath math="1/(z - 1) = (1/z)/(1 - 1/z) = \sum_{n \ge 1} z^{-n}" /> より</p>
+                <p className="mt-2">である。円環 <InlineMath math="|z| > 1" /> では、<InlineMath math="\displaystyle 1/(z - 1) = (1/z)/(1 - 1/z) = \sum_{n \ge 1} z^{-n}" /> より</p>
                 <BlockMath math="f(z) = \sum_{n=2}^{\infty} z^{-n} = \frac{1}{z^2} + \frac{1}{z^3} + \cdots" />
                 <p className="mt-2">である。同じ関数でも、円環が異なればローラン展開は異なる。</p>
 
@@ -97,8 +97,8 @@ export default function LaurentExpansion() {
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>円環 <InlineMath math="A(c; r, R)" /> 上の正則関数は、負の冪を含む両側級数 <InlineMath math="\sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> に一意的に展開される。</li>
-                    <li>係数は <InlineMath math="c_n = \frac{1}{2\pi i}\oint_{|\zeta - c| = \rho} f(\zeta)(\zeta - c)^{-n-1}\,d\zeta" /> で与えられ、半径 <InlineMath math="\rho" /> によらない。</li>
+                    <li>円環 <InlineMath math="A(c; r, R)" /> 上の正則関数は、負の冪を含む両側級数 <InlineMath math="\displaystyle \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> に一意的に展開される。</li>
+                    <li>係数は <InlineMath math="\displaystyle c_n = \frac{1}{2\pi i}\oint_{|\zeta - c| = \rho} f(\zeta)(\zeta - c)^{-n-1}\,d\zeta" /> で与えられ、半径 <InlineMath math="\rho" /> によらない。</li>
                     <li>負冪の部分を主要部、非負冪の部分を正則部という。</li>
                     <li>実際の係数は、等比級数や既知のテイラー展開を組み合わせて求める。同じ関数でも円環ごとに展開は異なる。</li>
                 </ul>

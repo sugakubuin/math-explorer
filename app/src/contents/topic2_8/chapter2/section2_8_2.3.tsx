@@ -221,7 +221,7 @@ export default function OrderOfElements() {
             </p>
 
             <ContentBox type="remark" title={<span>位数で数える <InlineMath math="\phi" /> の合計公式</span>}>
-                <p><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の <InlineMath math="n" /> 個の元を位数で分類してみます。位数 <InlineMath math="d" /> の元は <InlineMath math="d \mid n" /> をみたし（Theorem 2.3-2）、それが生成する位数 <InlineMath math="d" /> の部分群はただ一つです。したがって位数 <InlineMath math="d" /> の元は、その唯一の部分群（位数 <InlineMath math="d" /> の巡回群）の生成元であり、Theorem 2.3-1 よりちょうど <InlineMath math="\phi(d)" /> 個あります。これを <InlineMath math="n" /> の約数 <InlineMath math="d" /> すべてについて足すと <InlineMath math="\sum_{d \mid n} \phi(d) = n" /> が得られます。2-7 整数論I で示した公式が、元の位数による数え上げとして理解できるわけです。</p>
+                <p><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の <InlineMath math="n" /> 個の元を位数で分類してみます。位数 <InlineMath math="d" /> の元は <InlineMath math="d \mid n" /> をみたし（Theorem 2.3-2）、それが生成する位数 <InlineMath math="d" /> の部分群はただ一つです。したがって位数 <InlineMath math="d" /> の元は、その唯一の部分群（位数 <InlineMath math="d" /> の巡回群）の生成元であり、Theorem 2.3-1 よりちょうど <InlineMath math="\phi(d)" /> 個あります。これを <InlineMath math="n" /> の約数 <InlineMath math="d" /> すべてについて足すと <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が得られます。2-7 整数論I で示した公式が、元の位数による数え上げとして理解できるわけです。</p>
 
             </ContentBox>
 

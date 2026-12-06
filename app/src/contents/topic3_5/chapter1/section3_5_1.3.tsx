@@ -19,8 +19,8 @@ export default function FrobeniusMethodProcedures() {
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (フロベニウスの定理)">
                 <p><InlineMath math="x = 0" /> を確定特異点とし、<InlineMath math="xp(x)" /> と <InlineMath math="x^2q(x)" /> の展開が <InlineMath math="|x| < R" /> で収束するとする。指標が実数 <InlineMath math="\rho_1 \ge \rho_2" /> のとき、次が成り立つ。</p>
-                <p>(1) <InlineMath math="0 < x < R" /> で、<InlineMath math="y_1 = x^{\rho_1}\sum_{n\ge 0}a_nx^n" />（<InlineMath math="a_0 = 1" />、級数は <InlineMath math="|x| < R" /> で収束）の形の解が存在する。</p>
-                <p>(2) <InlineMath math="\rho_1 - \rho_2" /> が整数でなければ、<InlineMath math="y_2 = x^{\rho_2}\sum_{n\ge 0}b_nx^n" />（<InlineMath math="b_0 = 1" />）の形の解も存在し、<InlineMath math="y_1, y_2" /> は線形独立である。</p>
+                <p>(1) <InlineMath math="0 < x < R" /> で、<InlineMath math="\displaystyle y_1 = x^{\rho_1}\sum_{n\ge 0}a_nx^n" />（<InlineMath math="a_0 = 1" />、級数は <InlineMath math="|x| < R" /> で収束）の形の解が存在する。</p>
+                <p>(2) <InlineMath math="\rho_1 - \rho_2" /> が整数でなければ、<InlineMath math="\displaystyle y_2 = x^{\rho_2}\sum_{n\ge 0}b_nx^n" />（<InlineMath math="b_0 = 1" />）の形の解も存在し、<InlineMath math="y_1, y_2" /> は線形独立である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -29,7 +29,7 @@ export default function FrobeniusMethodProcedures() {
                 <p>である。前者は <InlineMath math="n \ge 1" /> で <InlineMath math="n^2" /> 以上である。<InlineMath math="d" /> が整数でなければ後者も 0 にならず、<InlineMath math="|n - d|/n \to 1" /> なので、ある <InlineMath math="c \in (0, 1]" /> で <InlineMath math="|F(\rho + n)| \ge cn^2" />（<InlineMath math="n \ge 1" />）となる。よって Proposition 1.2-1 の漸化式から <InlineMath math="a_0 = 1" /> に対して係数 <InlineMath math="a_n" /> がすべて決まる。</p>
                 <p>収束を示す。<InlineMath math="0 < r < R" /> をとると、ある <InlineMath math="M" /> で <InlineMath math="|p_k|, |q_k| \le Mr^{-k}" /> となる。<InlineMath math="b_n = |a_n|r^n" /> とおくと、漸化式から <InlineMath math="n \ge 1" /> で</p>
                 <BlockMath math="b_n \le \frac{M}{cn^2}\sum_{k=0}^{n-1}(|\rho| + k + 1)b_k \le \frac{C}{n}\sum_{k=0}^{n-1}b_k" />
-                <p>である。ここで <InlineMath math="k + 1 \le n" /> と <InlineMath math="|\rho| + n \le (|\rho| + 1)n" /> を使い、<InlineMath math="C = M(|\rho| + 1)/c" /> とおいた。<InlineMath math="B_n = \sum_{k\le n}b_k" /> とおくと <InlineMath math="B_n \le (1 + C/n)B_{n-1}" /> なので、<InlineMath math="1 + t \le e^t" /> と <InlineMath math="\sum_{k\le n}1/k \le 1 + \ln n" /> から</p>
+                <p>である。ここで <InlineMath math="k + 1 \le n" /> と <InlineMath math="|\rho| + n \le (|\rho| + 1)n" /> を使い、<InlineMath math="C = M(|\rho| + 1)/c" /> とおいた。<InlineMath math="\displaystyle B_n = \sum_{k\le n}b_k" /> とおくと <InlineMath math="B_n \le (1 + C/n)B_{n-1}" /> なので、<InlineMath math="1 + t \le e^t" /> と <InlineMath math="\displaystyle \sum_{k\le n}1/k \le 1 + \ln n" /> から</p>
                 <BlockMath math="B_n \le B_0\prod_{k=1}^{n}\Big(1 + \frac{C}{k}\Big) \le B_0e^{C}n^{C}" />
                 <p>を得る。よって <InlineMath math="|a_n| \le b_n r^{-n} \le B_0e^Cn^Cr^{-n}" /> であり、<InlineMath math="\sum a_nx^n" /> は <InlineMath math="|x| < r" /> で収束する。収束円の内部では項別微分でき、係数が漸化式を満たすので、Proposition 1.2-1 から <InlineMath math="x^\rho\sum a_nx^n" /> は <InlineMath math="0 < x < r" /> で解である。<InlineMath math="r < R" /> は任意である。</p>
                 <p>(2) の独立性：<InlineMath math="y_1/y_2 = x^{d}\cdot\frac{1 + a_1x + \cdots}{1 + b_1x + \cdots}" /> は、<InlineMath math="d > 0" /> なので <InlineMath math="x \to +0" /> で 0 に近づき、定数ではない。よって <InlineMath math="y_1, y_2" /> は線形独立である。</p>

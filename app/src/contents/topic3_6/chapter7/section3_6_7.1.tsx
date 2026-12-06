@@ -56,7 +56,7 @@ export default function IsoperimetricProblems() {
             <ContentBox type="proof" title="Proof">
                 <p><b>Step 1（パラメータの選び方）</b> 曲線を反時計回りに弧長 <InlineMath math="s \in [0, L]" /> でパラメータ表示し、<InlineMath math="t = 2\pi s/L" /> とおく。すると <InlineMath math="(x(t), y(t))" /> は周期 <InlineMath math="2\pi" /> の連続で区分的に <InlineMath math="C^1" /> 級の関数で、有限個の点を除いて</p>
                 <BlockMath math="x'(t)^2 + y'(t)^2 = \Big(\frac{L}{2\pi}\Big)^2" />
-                <p>を満たす。グリーンの定理から、面積は <InlineMath math="A = \int_0^{2\pi}x\,y'\,dt" /> である。</p>
+                <p>を満たす。グリーンの定理から、面積は <InlineMath math="\displaystyle A = \int_0^{2\pi}x\,y'\,dt" /> である。</p>
                 <p><b>Step 2（フーリエ展開）</b> <InlineMath math="x" />、<InlineMath math="y" /> のフーリエ係数を</p>
                 <BlockMath math="\begin{aligned} x &\sim \frac{a_0}{2} + \sum_{n \ge 1}(a_n\cos nt + b_n\sin nt), \\ y &\sim \frac{c_0}{2} + \sum_{n \ge 1}(c_n\cos nt + d_n\sin nt) \end{aligned}" />
                 <p>とする。<InlineMath math="x" /> は連続かつ区分的に <InlineMath math="C^1" /> 級なので、部分積分により <InlineMath math="x'" /> の係数は <InlineMath math="\cos nt" /> について <InlineMath math="nb_n" />、<InlineMath math="\sin nt" /> について <InlineMath math="-na_n" /> である。<InlineMath math="y'" /> も同様である。</p>

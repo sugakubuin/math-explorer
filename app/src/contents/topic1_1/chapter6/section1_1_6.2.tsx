@@ -133,10 +133,10 @@ export default function CharacteristicEquation() {
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2">
                     <li>
-                        <strong>和</strong>: <InlineMath math="\sum_{i=1}^n \lambda_i = \text{tr}(A)" /> （固有値の総和はトレースに等しい）
+                        <strong>和</strong>: <InlineMath math="\displaystyle \sum_{i=1}^n \lambda_i = \text{tr}(A)" /> （固有値の総和はトレースに等しい）
                     </li>
                     <li>
-                        <strong>積</strong>: <InlineMath math="\prod_{i=1}^n \lambda_i = \det(A)" /> （固有値の総積は行列式に等しい）
+                        <strong>積</strong>: <InlineMath math="\displaystyle \prod_{i=1}^n \lambda_i = \det(A)" /> （固有値の総積は行列式に等しい）
                     </li>
                 </ol>
             </ContentBox>

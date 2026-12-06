@@ -16,19 +16,19 @@ export default function LHopitalsRule() {
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (ロピタルの定理)">
                 <p>関数 <InlineMath math="f, g" /> が点 <InlineMath math="a" /> を含むある開区間（ただし <InlineMath math="a" /> 自身は除いてもよい）で微分可能であり、<InlineMath math="a" /> の近くのすべての <InlineMath math="x \neq a" /> で <InlineMath math="g'(x) \neq 0" /> であるとする。さらに、次のいずれかが成り立つとする。</p>
-                <p className="mt-2">(1) <InlineMath math="\lim_{x \to a}f(x) = 0" /> かつ <InlineMath math="\lim_{x \to a}g(x) = 0" />（<InlineMath math="0/0" /> 型）。</p>
-                <p className="mt-2">(2) <InlineMath math="\lim_{x \to a}|f(x)| = \infty" /> かつ <InlineMath math="\lim_{x \to a}|g(x)| = \infty" />（<InlineMath math="\infty/\infty" /> 型）。</p>
-                <p className="mt-2">このとき、<InlineMath math="\lim_{x \to a}\frac{f'(x)}{g'(x)}" /> が存在する（<InlineMath math="\pm\infty" /> でもよい）ならば、<InlineMath math="\lim_{x \to a}\frac{f(x)}{g(x)}" /> も存在し、</p>
+                <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to a}f(x) = 0" /> かつ <InlineMath math="\displaystyle \lim_{x \to a}g(x) = 0" />（<InlineMath math="0/0" /> 型）。</p>
+                <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to a}|f(x)| = \infty" /> かつ <InlineMath math="\displaystyle \lim_{x \to a}|g(x)| = \infty" />（<InlineMath math="\infty/\infty" /> 型）。</p>
+                <p className="mt-2">このとき、<InlineMath math="\displaystyle \lim_{x \to a}\frac{f'(x)}{g'(x)}" /> が存在する（<InlineMath math="\pm\infty" /> でもよい）ならば、<InlineMath math="\displaystyle \lim_{x \to a}\frac{f(x)}{g(x)}" /> も存在し、</p>
                 <BlockMath math="\lim_{x \to a}\frac{f(x)}{g(x)} = \lim_{x \to a}\frac{f'(x)}{g'(x)}" />
                 <p className="mt-2"><InlineMath math="x \to a \pm 0" /> や <InlineMath math="x \to \pm\infty" /> の場合も同様である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>右側極限 <InlineMath math="x \to a + 0" /> について示す。左側極限も同様に示され、両者が一致すれば両側極限となる。<InlineMath math="x \to \pm\infty" /> の場合は <InlineMath math="t = 1/x" /> により <InlineMath math="t \to \pm 0" /> の場合に帰着される。<InlineMath math="L = \lim_{x \to a+0}\frac{f'(x)}{g'(x)}" /> とおき、有限の値の場合を示す。</p>
-                <p className="mt-2">&lt;b&gt;(1) <InlineMath math="0/0" /> 型の場合&lt;/b&gt;：<InlineMath math="f(a) = g(a) = 0" /> と定めると <InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> で連続になる。コーシーの平均値定理（Theorem 6.2-3）により、</p>
+                <p>右側極限 <InlineMath math="x \to a + 0" /> について示す。左側極限も同様に示され、両者が一致すれば両側極限となる。<InlineMath math="x \to \pm\infty" /> の場合は <InlineMath math="t = 1/x" /> により <InlineMath math="t \to \pm 0" /> の場合に帰着される。<InlineMath math="\displaystyle L = \lim_{x \to a+0}\frac{f'(x)}{g'(x)}" /> とおき、有限の値の場合を示す。</p>
+                <p className="mt-2"><b>(1) <InlineMath math="0/0" /> 型の場合</b>：<InlineMath math="f(a) = g(a) = 0" /> と定めると <InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> で連続になる。コーシーの平均値定理（Theorem 6.2-3）により、</p>
                 <BlockMath math="\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c)}{g'(c)}" />
                 <p className="mt-2"><InlineMath math="c \in (a, x)" /> が存在する。<InlineMath math="x \to a + 0" /> のとき <InlineMath math="c \to a + 0" /> であるから、右辺は <InlineMath math="L" /> に収束する。</p>
-                <p className="mt-2">&lt;b&gt;(2) <InlineMath math="\infty/\infty" /> 型の場合&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="a < t < a + \delta" /> ならば</p>
+                <p className="mt-2"><b>(2) <InlineMath math="\infty/\infty" /> 型の場合</b>：<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="a < t < a + \delta" /> ならば</p>
                 <BlockMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" />
                 <p className="mt-2"><InlineMath math="\delta > 0" /> をとる。<InlineMath math="y \in (a, a + \delta)" /> を固定し、<InlineMath math="a < x < y" /> とする。<InlineMath math="g'" /> が零にならないので <InlineMath math="g(x) \neq g(y)" /> であり、コーシーの平均値定理により</p>
                 <BlockMath math="\dfrac{f(x) - f(y)}{g(x) - g(y)} = \dfrac{f'(c)}{g'(c)}" />
@@ -60,7 +60,7 @@ export default function LHopitalsRule() {
 
             <ContentBox type="example" title="Example 6.4-1 (ロピタルの定理の2回適用)">
                 <p>
-                    極限 <InlineMath math="\lim_{x \to 0} \frac{1 - \cos x}{x^2}" /> を考える。
+                    極限 <InlineMath math="\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}" /> を考える。
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4">
                     <li>
@@ -68,7 +68,7 @@ export default function LHopitalsRule() {
                     </li>
                     <li>
                         分子と分母を1回微分する。分子は <InlineMath math="\sin x" />、分母は <InlineMath math="2x" />。<br />
-                        よって考える極限は <InlineMath math="\lim_{x \to 0} \frac{\sin x}{2x}" /> となる。<br />
+                        よって考える極限は <InlineMath math="\displaystyle \lim_{x \to 0} \frac{\sin x}{2x}" /> となる。<br />
                         しかし、再び <InlineMath math="x \to 0" /> を代入すると分母子とも <InlineMath math="0" /> となり、まだ <InlineMath math="\frac{0}{0}" /> 不定形のままである。
                     </li>
                     <li>

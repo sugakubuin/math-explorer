@@ -67,7 +67,9 @@ export default function ConformalMappingDefinition() {
             <ContentBox type="proposition" title="Proposition 8.1-1 (臨界点での角)">
                 <p><InlineMath math="f" /> が <InlineMath math="a" /> で正則で <InlineMath math="f'(a) = 0" /> とし、<InlineMath math="a" /> が <InlineMath math="f - f(a)" /> の <InlineMath math="m" /> 位の零点（<InlineMath math="m \ge 2" />）であるとする。<InlineMath math="f'(a) = 0" /> となる点を <InlineMath math="f" /> の<b>臨界点（critical point）</b>という。<InlineMath math="a" /> を通る滑らかな曲線 <InlineMath math="\gamma" />（<InlineMath math="\gamma(0) = a" />、<InlineMath math="\gamma'(0) \neq 0" />）に対し、極限</p>
                 <BlockMath math="v_\gamma = \lim_{t \to 0}\frac{f(\gamma(t)) - f(a)}{t^m}" />
-                <p className="mt-2">が存在して <InlineMath math="0" /> でなく、<InlineMath math="\gamma_1" />、<InlineMath math="\gamma_2" /> について <InlineMath math="\arg(v_{\gamma_2}/v_{\gamma_1}) = m\arg(\gamma_2'(0)/\gamma_1'(0))" /> が成り立つ。すなわち、像の曲線が <InlineMath math="f(a)" /> から出ていく方向のなす角は、もとの角の <InlineMath math="m" /> 倍である。</p>
+                <p className="mt-2">が存在して <InlineMath math="0" /> でなく、<InlineMath math="\gamma_1" />、<InlineMath math="\gamma_2" /> について</p>
+                <BlockMath math="\arg(v_{\gamma_2}/v_{\gamma_1}) = m\arg(\gamma_2'(0)/\gamma_1'(0))" />
+                <p>が成り立つ。すなわち、像の曲線が <InlineMath math="f(a)" /> から出ていく方向のなす角は、もとの角の <InlineMath math="m" /> 倍である。</p>
 
             </ContentBox>
 

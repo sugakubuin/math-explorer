@@ -37,7 +37,9 @@ export default function ExponentialFunction() {
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (指数関数の基本性質)">
                 <p>(1) <InlineMath math="e^z" /> は整関数であり、<InlineMath math="(e^z)' = e^z" /> である。</p>
-                <p className="mt-2">(2) 任意の <InlineMath math="z, w \in \mathbb{C}" /> に対して <InlineMath math="e^{z + w} = e^z e^w" /> が成り立つ（指数法則）。</p>
+                <p className="mt-2">(2) 任意の <InlineMath math="z, w \in \mathbb{C}" /> に対して</p>
+                <BlockMath math="e^{z + w} = e^z e^w" />
+                <p>が成り立つ（指数法則）。</p>
                 <p className="mt-2">(3) <InlineMath math="|e^z| = e^{\mathrm{Re}\, z}" /> であり、とくに <InlineMath math="e^z \neq 0" /> である。また <InlineMath math="\overline{e^z} = e^{\overline{z}}" />、<InlineMath math="1/e^z = e^{-z}" /> である。</p>
 
             </ContentBox>

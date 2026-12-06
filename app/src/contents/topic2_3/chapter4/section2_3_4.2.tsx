@@ -52,7 +52,9 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.2-2 (局所有界性と符号の保存)">
-                <p><InlineMath math="f" /> が <InlineMath math="a" /> で連続ならば、<InlineMath math="a" /> の近くで <InlineMath math="f" /> は有界であり、<InlineMath math="f(a) > 0" /> ならば <InlineMath math="a" /> の近くで <InlineMath math="f(x) > f(a)/2" /> が成り立つ。</p>
+                <p><InlineMath math="f" /> が <InlineMath math="a" /> で連続ならば、<InlineMath math="a" /> の近くで <InlineMath math="f" /> は有界であり、<InlineMath math="f(a) > 0" /> ならば <InlineMath math="a" /> の近くで</p>
+                <BlockMath math="f(x) > f(a)/2" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

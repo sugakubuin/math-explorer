@@ -25,7 +25,7 @@ export default function WeierstrassMTest() {
                 <BlockMath math="\sum_{n=1}^{\infty} u_n(x) = u_1(x) + u_2(x) + u_3(x) + \cdots" />
                 <p>
                     を<strong>関数項級数</strong>（series of functions）と呼ぶ。
-                    また、第 <InlineMath math="n" /> 項までの有限和関数（部分和列）を <InlineMath math="S_n(x) = \sum_{k=1}^n u_k(x)" /> と置く。
+                    また、第 <InlineMath math="n" /> 項までの有限和関数（部分和列）を <InlineMath math="\displaystyle S_n(x) = \sum_{k=1}^n u_k(x)" /> と置く。
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4">
                     <li>
@@ -38,7 +38,7 @@ export default function WeierstrassMTest() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-1 (等比級数の収束)">
-                <p><InlineMath math="\sum_{k=0}^{\infty}x^k" /> の部分和は <InlineMath math="S_n(x) = \dfrac{1 - x^{n+1}}{1 - x}" /> であるから、<InlineMath math="|x| < 1" /> で <InlineMath math="\dfrac{1}{1 - x}" /> に各点収束する。誤差は</p>
+                <p><InlineMath math="\displaystyle \sum_{k=0}^{\infty}x^k" /> の部分和は <InlineMath math="S_n(x) = \dfrac{1 - x^{n+1}}{1 - x}" /> であるから、<InlineMath math="|x| < 1" /> で <InlineMath math="\dfrac{1}{1 - x}" /> に各点収束する。誤差は</p>
                 <BlockMath math="\left|\dfrac{1}{1 - x} - S_n(x)\right| = \dfrac{|x|^{n+1}}{1 - x}" />
                 <p className="mt-2">であり、<InlineMath math="(-1, 1)" /> 上では <InlineMath math="x \to 1" /> で有界でないので一様収束しない。一方、<InlineMath math="0 < a < 1" /> のとき <InlineMath math="[-a, a]" /> 上では誤差は <InlineMath math="\dfrac{a^{n+1}}{1 - a} \to 0" /> で抑えられるので一様収束する。</p>
             </ContentBox>
@@ -58,18 +58,18 @@ export default function WeierstrassMTest() {
 
             <ContentBox type="theorem" title="Theorem 8.1-1 (ワイエルシュトラスのM判定法)">
                 <p>
-                    区間 <InlineMath math="I" /> 上の関数項級数 <InlineMath math="\sum_{n=1}^\infty u_n(x)" /> について、ある定数の数列 <InlineMath math="\{M_n\}_{n=1}^{\infty}" /> が存在して、次の2つの条件を満たすとする。
+                    区間 <InlineMath math="I" /> 上の関数項級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty u_n(x)" /> について、ある定数の数列 <InlineMath math="\{M_n\}_{n=1}^{\infty}" /> が存在して、次の2つの条件を満たすとする。
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        すべての <InlineMath math="n \in \mathbb{N}" /> とすべての <InlineMath math="x \in I" /> に対して、<InlineMath math="|u_n(x)| \leq M_n" /> が成り立つ。（一様有界性）
+                        すべての <InlineMath math="n \in \mathbb{N}" /> とすべての <InlineMath math="x \in I" /> に対して、<BlockMath math="|u_n(x)| \leq M_n" />が成り立つ。（一様有界性）
                     </li>
                     <li>
-                        正項級数 <InlineMath math="\sum_{n=1}^\infty M_n" /> が収束する。（優級数の収束）
+                        正項級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty M_n" /> が収束する。（優級数の収束）
                     </li>
                 </ol>
                 <p className="mt-4">
-                    このとき、関数項級数 <InlineMath math="\sum_{n=1}^\infty u_n(x)" /> は区間 <InlineMath math="I" /> 上で<strong>一様収束</strong>し、かつ（各点において）<strong>絶対収束</strong>する。
+                    このとき、関数項級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty u_n(x)" /> は区間 <InlineMath math="I" /> 上で<strong>一様収束</strong>し、かつ（各点において）<strong>絶対収束</strong>する。
                 </p>
             </ContentBox>
 
@@ -83,7 +83,7 @@ export default function WeierstrassMTest() {
                     となることを示せばよい。
                 </p>
                 <p className="mt-4">
-                    仮定 2 より、実数級数 <InlineMath math="\sum_{k=1}^\infty M_k" /> は収束する。したがってその部分和はコーシー列をなすため、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在して、<InlineMath math="m > n \geq N" /> のとき
+                    仮定 2 より、実数級数 <InlineMath math="\displaystyle \sum_{k=1}^\infty M_k" /> は収束する。したがってその部分和はコーシー列をなすため、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在して、<InlineMath math="m > n \geq N" /> のとき
                 </p>
                 <BlockMath math="\sum_{k=n+1}^m M_k < \varepsilon" />
                 <p>
@@ -110,7 +110,7 @@ export default function WeierstrassMTest() {
 
             <ContentBox type="example" title="Example 8.1-2 (M判定法の適用)">
                 <p>
-                    関数項級数 <InlineMath math="\sum_{n=1}^\infty \frac{\sin(nx)}{n^2}" /> は実数全体 <InlineMath math="\mathbb{R}" /> 上で連続関数に一様収束することを示せ。
+                    関数項級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{\sin(nx)}{n^2}" /> は実数全体 <InlineMath math="\mathbb{R}" /> 上で連続関数に一様収束することを示せ。
                 </p>
                 <div className="mt-4 font-semibold">解答:</div>
                 <p className="mt-2">
@@ -121,7 +121,7 @@ export default function WeierstrassMTest() {
                     が成り立つ。ここで定数列 <InlineMath math="M_n = \frac{1}{n^2}" /> と置く。
                 </p>
                 <p className="mt-4">
-                    級数 <InlineMath math="\sum_{n=1}^\infty \frac{1}{n^2}" /> は、いわゆる <InlineMath math="p" />-級数（<InlineMath math="p=2 > 1" />）であり収束することが知られている（バーゼル問題。その和は <InlineMath math="\pi^2/6" /> だが収束することだけわかればよい）。
+                    級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n^2}" /> は、いわゆる <InlineMath math="p" />-級数（<InlineMath math="p=2 > 1" />）であり収束することが知られている（バーゼル問題。その和は <InlineMath math="\pi^2/6" /> だが収束することだけわかればよい）。
                 </p>
                 <p className="mt-4">
                     よって、ワイエルシュトラスのM判定法の2条件がすべて満たされるため、元の関数項級数は <InlineMath math="\mathbb{R}" /> 上で一様収束する。
@@ -133,7 +133,7 @@ export default function WeierstrassMTest() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-3 (指数関数の級数の一様収束)">
-                <p><InlineMath math="\sum_{k=0}^{\infty}\frac{x^k}{k!}" /> は、<InlineMath math="R > 0" /> に対して <InlineMath math="[-R, R]" /> 上で</p>
+                <p><InlineMath math="\displaystyle \sum_{k=0}^{\infty}\frac{x^k}{k!}" /> は、<InlineMath math="R > 0" /> に対して <InlineMath math="[-R, R]" /> 上で</p>
                 <BlockMath math="\left|\dfrac{x^k}{k!}\right| \le \dfrac{R^k}{k!} =: M_k" />
                 <p className="mt-2">であり、<InlineMath math="\sum M_k" /> は比判定法により収束する。したがって <InlineMath math="M" /> 判定法により、<InlineMath math="[-R, R]" /> 上で一様収束する。</p>
             </ContentBox>
@@ -147,7 +147,7 @@ export default function WeierstrassMTest() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>部分和 <InlineMath math="S_n = \sum_{k=1}^{n}u_k" /> に、Theorem 7.3-1、Theorem 7.3-2、Theorem 7.4-1 をそれぞれ適用すればよい。たとえば (3) では、<InlineMath math="S_n' = \sum_{k=1}^{n}u_k'" /> が一様収束し、<InlineMath math="S_n(x_0)" /> が収束するので、Theorem 7.4-1 により <InlineMath math="S_n" /> が一様収束し、極限 <InlineMath math="S" /> は微分可能で <InlineMath math="S' = \lim S_n' = \sum u_k'" /> となる。</p>
+                <p>部分和 <InlineMath math="\displaystyle S_n = \sum_{k=1}^{n}u_k" /> に、Theorem 7.3-1、Theorem 7.3-2、Theorem 7.4-1 をそれぞれ適用すればよい。たとえば (3) では、<InlineMath math="\displaystyle S_n' = \sum_{k=1}^{n}u_k'" /> が一様収束し、<InlineMath math="S_n(x_0)" /> が収束するので、Theorem 7.4-1 により <InlineMath math="S_n" /> が一様収束し、極限 <InlineMath math="S" /> は微分可能で <InlineMath math="S' = \lim S_n' = \sum u_k'" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -176,7 +176,7 @@ export default function WeierstrassMTest() {
             </ContentBox>
 
             <ContentBox type="remark" title="ワイエルシュトラス関数">
-                <p>ワイエルシュトラス関数 <InlineMath math="\sum_{n=0}^{\infty}a^n\cos(b^n\pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数、<InlineMath math="ab > 1 + 3\pi/2" />）も同様の構成で、<InlineMath math="M" /> 判定法により連続性が示されます。連続だが至る所微分不可能な関数が、<InlineMath math="M" /> 判定法という簡単な道具で構成できる点は、直感に反する事実として知られています。</p>
+                <p>ワイエルシュトラス関数 <InlineMath math="\displaystyle \sum_{n=0}^{\infty}a^n\cos(b^n\pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数、<InlineMath math="ab > 1 + 3\pi/2" />）も同様の構成で、<InlineMath math="M" /> 判定法により連続性が示されます。連続だが至る所微分不可能な関数が、<InlineMath math="M" /> 判定法という簡単な道具で構成できる点は、直感に反する事実として知られています。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">

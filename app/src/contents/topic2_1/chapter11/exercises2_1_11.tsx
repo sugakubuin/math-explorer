@@ -80,13 +80,13 @@ export default function Exercises2_1_Chapter11() {
 
                 <ExerciseProblem chapterId="11" number={8}>
                     <p><InlineMath math="A = (a_{ij})" /> を <InlineMath math="n" /> 次実対称行列とし、固有値を重複度を込めて <InlineMath math="\lambda_1, \ldots, \lambda_n" /> とする。次を示せ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\sum_{i,j} a_{ij}^2 = \sum_{i=1}^n \lambda_i^2" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{i,j} a_{ij}^2 = \sum_{i=1}^n \lambda_i^2" /></p>
                     <p className="mt-2">(2) <InlineMath math="A^2 = O" /> ならば <InlineMath math="A = O" /> である。</p>
                     <ExerciseSolution>
                         <p>(1) スペクトル定理（Theorem 11.3-1）より <InlineMath math="A = QDQ^T" />、<InlineMath math="D = \mathrm{diag}(\lambda_1, \ldots, \lambda_n)" /> と書ける。<InlineMath math="A^2 = QD^2Q^T" /> であり（Proposition 11.3-1）、トレースの性質 <InlineMath math="\mathrm{tr}(XY) = \mathrm{tr}(YX)" /> と <InlineMath math="Q^TQ = I" /> より</p>
                         <BlockMath math="\mathrm{tr}(A^2) = \mathrm{tr}(QD^2Q^T) = \mathrm{tr}(D^2Q^TQ) = \sum_{i=1}^n \lambda_i^2" />
-                        <p className="mt-2">である。一方、<InlineMath math="A^T = A" /> より <InlineMath math="\mathrm{tr}(A^2) = \mathrm{tr}(A^TA) = \sum_{i,j} a_{ij}^2" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="A^2 = O" /> ならば <InlineMath math="\mathrm{tr}(A^2) = 0" /> なので、(1) より <InlineMath math="\sum_{i,j} a_{ij}^2 = 0" /> である。各項は <InlineMath math="0" /> 以上なので、すべての <InlineMath math="a_{ij}" /> は <InlineMath math="0" /> である。</p>
+                        <p className="mt-2">である。一方、<InlineMath math="A^T = A" /> より <InlineMath math="\displaystyle \mathrm{tr}(A^2) = \mathrm{tr}(A^TA) = \sum_{i,j} a_{ij}^2" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="A^2 = O" /> ならば <InlineMath math="\mathrm{tr}(A^2) = 0" /> なので、(1) より <InlineMath math="\displaystyle \sum_{i,j} a_{ij}^2 = 0" /> である。各項は <InlineMath math="0" /> 以上なので、すべての <InlineMath math="a_{ij}" /> は <InlineMath math="0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

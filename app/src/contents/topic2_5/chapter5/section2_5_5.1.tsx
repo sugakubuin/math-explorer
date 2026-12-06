@@ -39,7 +39,7 @@ export default function SubspaceTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\emptyset = \emptyset \cap A" />、<InlineMath math="A = X \cap A" /> であり、<InlineMath math="\emptyset, X \in \mathcal{O}" /> であるから <InlineMath math="\emptyset, A \in \mathcal{O}_A" /> である。<InlineMath math="U_\lambda \in \mathcal{O}" /> について <InlineMath math="\bigcup_\lambda (U_\lambda \cap A) = (\bigcup_\lambda U_\lambda) \cap A \in \mathcal{O}_A" /> であり、<InlineMath math="(U_1 \cap A) \cap (U_2 \cap A) = (U_1 \cap U_2) \cap A \in \mathcal{O}_A" /> である。よって <InlineMath math="\mathcal{O}_A" /> は位相の公理を満たす。</p>
+                <p><InlineMath math="\emptyset = \emptyset \cap A" />、<InlineMath math="A = X \cap A" /> であり、<InlineMath math="\emptyset, X \in \mathcal{O}" /> であるから <InlineMath math="\emptyset, A \in \mathcal{O}_A" /> である。<InlineMath math="U_\lambda \in \mathcal{O}" /> について <InlineMath math="\displaystyle \bigcup_\lambda (U_\lambda \cap A) = (\bigcup_\lambda U_\lambda) \cap A \in \mathcal{O}_A" /> であり、<InlineMath math="(U_1 \cap A) \cap (U_2 \cap A) = (U_1 \cap U_2) \cap A \in \mathcal{O}_A" /> である。よって <InlineMath math="\mathcal{O}_A" /> は位相の公理を満たす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -56,12 +56,14 @@ export default function SubspaceTopology() {
             <ContentBox type="proposition" title="Proposition 5.1-2 (部分空間の閉集合・閉包)">
                 <p>位相空間 <InlineMath math="X" /> の部分空間 <InlineMath math="A" /> において、次が成り立つ。</p>
                 <p className="mt-2">(1) <InlineMath math="F \subset A" /> が <InlineMath math="A" /> の閉集合であることは、<InlineMath math="X" /> のある閉集合 <InlineMath math="E" /> を用いて <InlineMath math="F = E \cap A" /> と書けることと同値である。</p>
-                <p className="mt-2">(2) <InlineMath math="S \subset A" /> に対し、<InlineMath math="A" /> における <InlineMath math="S" /> の閉包を <InlineMath math="\overline{S}^A" /> とすると、<InlineMath math="\overline{S}^A = \overline{S} \cap A" /> が成り立つ（ここで <InlineMath math="\overline{S}" /> は <InlineMath math="X" /> での閉包）。</p>
+                <p className="mt-2">(2) <InlineMath math="S \subset A" /> に対し、<InlineMath math="A" /> における <InlineMath math="S" /> の閉包を <InlineMath math="\overline{S}^A" /> とすると、</p>
+                <BlockMath math="\overline{S}^A = \overline{S} \cap A" />
+                <p>が成り立つ（ここで <InlineMath math="\overline{S}" /> は <InlineMath math="X" /> での閉包）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="F" /> が <InlineMath math="A" /> の閉集合であることは、<InlineMath math="A \setminus F" /> が <InlineMath math="A" /> の開集合であることと同値である。相対位相の定義より、これはある <InlineMath math="U \in \mathcal{O}" /> を用いて <InlineMath math="A \setminus F = U \cap A" /> と書けることを意味する。このとき <InlineMath math="F = A \setminus (U \cap A) = (X \setminus U) \cap A" /> であり、<InlineMath math="E = X \setminus U" /> は <InlineMath math="X" /> の閉集合である。逆に <InlineMath math="F = E \cap A" />（<InlineMath math="E" /> は <InlineMath math="X" /> の閉集合）ならば、<InlineMath math="A \setminus F = (X \setminus E) \cap A" /> は <InlineMath math="A" /> の開集合であるから、<InlineMath math="F" /> は <InlineMath math="A" /> の閉集合である。</p>
-                <p className="mt-2">(2) <InlineMath math="\overline{S}^A" /> は <InlineMath math="S" /> を含む <InlineMath math="A" /> の閉集合すべての共通部分である。(1) より、<InlineMath math="S" /> を含む <InlineMath math="A" /> の閉集合は、<InlineMath math="S" /> を含む <InlineMath math="X" /> の閉集合 <InlineMath math="E" /> によって <InlineMath math="E \cap A" /> と表される。したがって <InlineMath math="\overline{S}^A = \bigcap_{E} (E \cap A) = \left( \bigcap_{E} E \right) \cap A = \overline{S} \cap A" /> である。ここで <InlineMath math="E" /> は <InlineMath math="S" /> を含む <InlineMath math="X" /> の閉集合全体を動く。</p>
+                <p className="mt-2">(2) <InlineMath math="\overline{S}^A" /> は <InlineMath math="S" /> を含む <InlineMath math="A" /> の閉集合すべての共通部分である。(1) より、<InlineMath math="S" /> を含む <InlineMath math="A" /> の閉集合は、<InlineMath math="S" /> を含む <InlineMath math="X" /> の閉集合 <InlineMath math="E" /> によって <InlineMath math="E \cap A" /> と表される。したがって <InlineMath math="\displaystyle \overline{S}^A = \bigcap_{E} (E \cap A) = \left( \bigcap_{E} E \right) \cap A = \overline{S} \cap A" /> である。ここで <InlineMath math="E" /> は <InlineMath math="S" /> を含む <InlineMath math="X" /> の閉集合全体を動く。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

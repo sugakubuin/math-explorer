@@ -64,7 +64,7 @@ export default function BorelAndLebesgueMeasurableSets() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="V" /> を Theorem 1.5-1 のヴィタリ集合とする。<InlineMath math="\mathbb{R}" /> 上の関係 <InlineMath math="x - y \in \mathbb{Q}" /> の同値類はすべて <InlineMath math="[0, 1]" /> と交わるので、<InlineMath math="V" /> は <InlineMath math="\mathbb{R}" /> 全体での各同値類の代表系でもある。Theorem 1.5-1 の (a)、(b) と同じ議論により、<InlineMath math="\mathbb{R}" /> は互いに素な可算個の集合の和に分かれる。</p>
                 <BlockMath math="\mathbb{R} = \bigcup_{q \in \mathbb{Q}} (V + q)" />
-                <p>よって <InlineMath math="A = \bigcup_q (A \cap (V + q))" /> である。すべての <InlineMath math="A \cap (V + q)" /> が可測であると仮定する。<InlineMath math="E_q = (A \cap (V + q)) - q" /> は Proposition 1.4-2 より <InlineMath math="V" /> の可測な部分集合なので、Example 1.5-1 (2) より <InlineMath math="\lambda(E_q) = 0" /> であり、<InlineMath math="\lambda(A \cap (V + q)) = 0" /> である。可算加法性から <InlineMath math="\lambda(A) = 0" /> となり、仮定に反する。よって、ある <InlineMath math="q" /> について <InlineMath math="A \cap (V + q)" /> は可測でない。</p>
+                <p>よって <InlineMath math="\displaystyle A = \bigcup_q (A \cap (V + q))" /> である。すべての <InlineMath math="A \cap (V + q)" /> が可測であると仮定する。<InlineMath math="E_q = (A \cap (V + q)) - q" /> は Proposition 1.4-2 より <InlineMath math="V" /> の可測な部分集合なので、Example 1.5-1 (2) より <InlineMath math="\lambda(E_q) = 0" /> であり、<InlineMath math="\lambda(A \cap (V + q)) = 0" /> である。可算加法性から <InlineMath math="\lambda(A) = 0" /> となり、仮定に反する。よって、ある <InlineMath math="q" /> について <InlineMath math="A \cap (V + q)" /> は可測でない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -89,7 +89,7 @@ export default function BorelAndLebesgueMeasurableSets() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.5-1 (カントール関数)">
-                <p><InlineMath math="C" /> をカントール集合とする。<InlineMath math="x \in C" /> を、桁が <InlineMath math="0" /> と <InlineMath math="2" /> だけの3進展開 <InlineMath math="x = \sum_k d_k 3^{-k}" /> で表し、</p>
+                <p><InlineMath math="C" /> をカントール集合とする。<InlineMath math="x \in C" /> を、桁が <InlineMath math="0" /> と <InlineMath math="2" /> だけの3進展開 <InlineMath math="\displaystyle x = \sum_k d_k 3^{-k}" /> で表し、</p>
                 <BlockMath math="c(x) = \sum_{k=1}^\infty \frac{d_k}{2} \, 2^{-k}" />
                 <p>とおく（桁 <InlineMath math="2" /> を <InlineMath math="1" /> に置き換えて2進展開と読む）。<InlineMath math="x \notin C" /> ならば、<InlineMath math="x" /> は取り除かれた開区間 <InlineMath math="(a, b)" />（<InlineMath math="a, b \in C" />）のどれか1つに属するので、<InlineMath math="c(x) = c(a)" /> とおく。こうして得られる <InlineMath math="c: [0, 1] \to [0, 1]" /> を<b>カントール関数（カントール＝ルベーグ関数、悪魔の階段、Cantor function）</b>という。</p>
                 <p>取り除かれた区間の端点は <InlineMath math="a = 0.d_1 \dots d_{n-1} 0222\dots_{(3)}" />、<InlineMath math="b = 0.d_1 \dots d_{n-1} 2000\dots_{(3)}" /> の形であり、</p>
@@ -99,7 +99,7 @@ export default function BorelAndLebesgueMeasurableSets() {
 
             <ContentBox type="example" title="Example 1.5-3 (カントール関数の値の計算)">
                 <p>(1) <InlineMath math="1/3 = 0.0222\dots_{(3)}" /> より <InlineMath math="c(1/3) = 0.0111\dots_{(2)} = 1/2" /> である。<InlineMath math="2/3 = 0.2_{(3)}" /> より <InlineMath math="c(2/3) = 0.1_{(2)} = 1/2" /> であり、区間 <InlineMath math="(1/3, 2/3)" /> 上で <InlineMath math="c = 1/2" /> である。</p>
-                <p>(2) <InlineMath math="1/4 = 0.020202\dots_{(3)}" />（<InlineMath math="\sum_{m \ge 1} 2 \cdot 9^{-m} = 2/8" /> で確かめられる）は <InlineMath math="C" /> に属し、<InlineMath math="c(1/4) = 0.010101\dots_{(2)} = \sum_{m \ge 1} 4^{-m} = 1/3" /> である。</p>
+                <p>(2) <InlineMath math="1/4 = 0.020202\dots_{(3)}" />（<InlineMath math="\displaystyle \sum_{m \ge 1} 2 \cdot 9^{-m} = 2/8" /> で確かめられる）は <InlineMath math="C" /> に属し、<InlineMath math="\displaystyle c(1/4) = 0.010101\dots_{(2)} = \sum_{m \ge 1} 4^{-m} = 1/3" /> である。</p>
                 <p>(3) <InlineMath math="2/9 = 0.02_{(3)}" /> より <InlineMath math="c(2/9) = 0.01_{(2)} = 1/4" /> であり、区間 <InlineMath math="(1/9, 2/9)" /> 上で <InlineMath math="c = 1/4" /> である。</p>
             </ContentBox>
 

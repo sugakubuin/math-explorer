@@ -25,7 +25,7 @@ export default function VectorFormsOfGreen() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial D} F_1\,dx + F_2\,dy" /> なので、グリーンの定理で <InlineMath math="P = F_1" />、<InlineMath math="Q = F_2" /> とおけばよい。回転の <InlineMath math="z" /> 成分であることは、Definition 1.3-1 で <InlineMath math="F_3 = 0" /> とし、<InlineMath math="F_1, F_2" /> が <InlineMath math="z" /> によらないとすれば得られる。</p>
+                <p><InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial D} F_1\,dx + F_2\,dy" /> なので、グリーンの定理で <InlineMath math="P = F_1" />、<InlineMath math="Q = F_2" /> とおけばよい。回転の <InlineMath math="z" /> 成分であることは、Definition 1.3-1 で <InlineMath math="F_3 = 0" /> とし、<InlineMath math="F_1, F_2" /> が <InlineMath math="z" /> によらないとすれば得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -55,7 +55,7 @@ export default function VectorFormsOfGreen() {
                 <BlockMath math="\mathbf{n} = (T_2, -T_1)" />
                 <p className="mt-2">を<b>外向き単位法線ベクトル（outward unit normal）</b>という。これは <InlineMath math="\mathbf{T}" /> を右に <InlineMath math="90^\circ" /> 回転させたもので、Definition 4.1-1 の内向きのベクトル <InlineMath math="(-T_2, T_1)" /> の <InlineMath math="-1" /> 倍である。連続なベクトル場 <InlineMath math="\mathbf{F}" /> に対して、スカラー場の線積分</p>
                 <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds" />
-                <p className="mt-2">を、<InlineMath math="\partial D" /> を通って <InlineMath math="D" /> から外へ出る <InlineMath math="\mathbf{F}" /> の<b>流出量（flux）</b>という。境界のパラメータ表示を <InlineMath math="(x(t), y(t))" /> とすると <InlineMath math="\mathbf{n}\,ds = (y'(t), -x'(t))\,dt" /> なので、流出量は <InlineMath math="\oint_{\partial D} F_1\,dy - F_2\,dx" /> に等しい。</p>
+                <p className="mt-2">を、<InlineMath math="\partial D" /> を通って <InlineMath math="D" /> から外へ出る <InlineMath math="\mathbf{F}" /> の<b>流出量（flux）</b>という。境界のパラメータ表示を <InlineMath math="(x(t), y(t))" /> とすると <InlineMath math="\mathbf{n}\,ds = (y'(t), -x'(t))\,dt" /> なので、流出量は <InlineMath math="\displaystyle \oint_{\partial D} F_1\,dy - F_2\,dx" /> に等しい。</p>
 
             </ContentBox>
 
@@ -76,7 +76,7 @@ export default function VectorFormsOfGreen() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Definition 4.4-1 より、左辺は <InlineMath math="\oint_{\partial D} (-F_2)\,dx + F_1\,dy" /> である。グリーンの定理で <InlineMath math="P = -F_2" />、<InlineMath math="Q = F_1" /> とおくと、<InlineMath math="\partial Q/\partial x - \partial P/\partial y = \partial F_1/\partial x + \partial F_2/\partial y" /> となり、主張を得る。</p>
+                <p>Definition 4.4-1 より、左辺は <InlineMath math="\displaystyle \oint_{\partial D} (-F_2)\,dx + F_1\,dy" /> である。グリーンの定理で <InlineMath math="P = -F_2" />、<InlineMath math="Q = F_1" /> とおくと、<InlineMath math="\partial Q/\partial x - \partial P/\partial y = \partial F_1/\partial x + \partial F_2/\partial y" /> となり、主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -96,15 +96,15 @@ export default function VectorFormsOfGreen() {
             </p>
 
             <ContentBox type="remark" title="積分定理の統一的な見方">
-                <p>回転形式 <InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\mathrm{rot}\,\mathbf{F})_3\,dx\,dy" /> は、空間内の曲面に対する Chapter 7 のストークスの定理の平面版です。発散形式 <InlineMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" /> は、空間の立体に対する Chapter 6 のガウスの発散定理の平面版です。どちらも「領域の内部での微分の積分が、境界での値の積分に等しい」という形をしており、1変数の微分積分学の基本定理 <InlineMath math="\int_a^b f'(x)\,dx = f(b) - f(a)" /> の一般化です。これらは、微分形式を用いて多様体論（4-6）で1つのストークスの定理に統一されます。</p>
+                <p>回転形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\mathrm{rot}\,\mathbf{F})_3\,dx\,dy" /> は、空間内の曲面に対する Chapter 7 のストークスの定理の平面版です。発散形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" /> は、空間の立体に対する Chapter 6 のガウスの発散定理の平面版です。どちらも「領域の内部での微分の積分が、境界での値の積分に等しい」という形をしており、1変数の微分積分学の基本定理 <InlineMath math="\displaystyle \int_a^b f'(x)\,dx = f(b) - f(a)" /> の一般化です。これらは、微分形式を用いて多様体論（4-6）で1つのストークスの定理に統一されます。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>回転形式：<InlineMath math="\oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\partial F_2/\partial x - \partial F_1/\partial y)\,dx\,dy" />（2次元のストークスの定理）。</li>
+                    <li>回転形式：<InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\partial F_2/\partial x - \partial F_1/\partial y)\,dx\,dy" />（2次元のストークスの定理）。</li>
                     <li>外向き単位法線は <InlineMath math="\mathbf{n} = (T_2, -T_1)" /> であり、<InlineMath math="\mathbf{n}\,ds = (dy, -dx)" /> である。</li>
-                    <li>発散形式：<InlineMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" />（2次元の発散定理）。</li>
+                    <li>発散形式：<InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" />（2次元の発散定理）。</li>
                     <li>どちらもグリーンの定理の書き換えであり、Chapter 6・7 の積分定理の平面版である。</li>
                 </ul>
             </ContentBox>

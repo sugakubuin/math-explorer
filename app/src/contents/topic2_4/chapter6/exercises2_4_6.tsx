@@ -57,7 +57,7 @@ export default function Exercises2_4_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>集合族 <InlineMath math="A_1 = \{a, b\}" />、<InlineMath math="A_2 = \{1, 2, 3\}" />、<InlineMath math="A_3 = \{x, y, z, w\}" /> の直積 <InlineMath math="\prod_{i=1}^3 A_i" /> の元の個数を求めよ。また、<InlineMath math="A_2" /> を空集合に置き換えると直積はどうなるかを答えよ。</p>
+                    <p>集合族 <InlineMath math="A_1 = \{a, b\}" />、<InlineMath math="A_2 = \{1, 2, 3\}" />、<InlineMath math="A_3 = \{x, y, z, w\}" /> の直積 <InlineMath math="\displaystyle \prod_{i=1}^3 A_i" /> の元の個数を求めよ。また、<InlineMath math="A_2" /> を空集合に置き換えると直積はどうなるかを答えよ。</p>
                     <ExerciseSolution>
                         <p>直積の元は、各 <InlineMath math="i" /> について <InlineMath math="c(i) \in A_i" /> となる写像 <InlineMath math="c" />、すなわち選択関数である（Proposition 6.1-1）。各成分を独立に選ぶので、元の個数は <InlineMath math="2 \cdot 3 \cdot 4 = 24" /> である（Example 6.1-2）。</p>
                         <p className="mt-2"><InlineMath math="A_2 = \emptyset" /> ならば <InlineMath math="c(2) \in A_2" /> となる値がないので、直積は空集合である。</p>

@@ -140,7 +140,7 @@ export default function SieveOfEratosthenesAndPrimeDistribution() {
             </p>
 
             <ContentBox type="remark" title="ガウスの予想とリーマン予想">
-                <p>少年時代のガウスは素数表を眺めて、<InlineMath math="x" /> 付近での素数の密度がおよそ <InlineMath math="1 / \log x" /> であることに気づき、<InlineMath math="\pi(x)" /> が対数積分 <InlineMath math="\int_2^x dt / \log t" /> でよく近似されると予想しました。実際、<InlineMath math="x = 10^6" /> でこの積分は約 <InlineMath math="78627" /> となり、<InlineMath math="x / \log x" /> よりはるかに正確です。この近似の誤差がどれほど小さいかという問題は、ゼータ関数の零点の位置についてのリーマン予想と同値であることが知られています。リーマン予想は1859年に提出されて以来、現在も未解決の、数学で最も有名な問題の一つです。</p>
+                <p>少年時代のガウスは素数表を眺めて、<InlineMath math="x" /> 付近での素数の密度がおよそ <InlineMath math="1 / \log x" /> であることに気づき、<InlineMath math="\pi(x)" /> が対数積分 <InlineMath math="\displaystyle \int_2^x dt / \log t" /> でよく近似されると予想しました。実際、<InlineMath math="x = 10^6" /> でこの積分は約 <InlineMath math="78627" /> となり、<InlineMath math="x / \log x" /> よりはるかに正確です。この近似の誤差がどれほど小さいかという問題は、ゼータ関数の零点の位置についてのリーマン予想と同値であることが知られています。リーマン予想は1859年に提出されて以来、現在も未解決の、数学で最も有名な問題の一つです。</p>
 
             </ContentBox>
 

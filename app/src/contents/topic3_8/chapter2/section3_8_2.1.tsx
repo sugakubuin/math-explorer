@@ -20,7 +20,7 @@ export default function FixedPointSet() {
             <ContentBox type="definition" title="Definition 2.1-1 (不動点集合)">
                 <p>群 <InlineMath math="G" /> が集合 <InlineMath math="X" /> に作用しているとする。<InlineMath math="g \in G" /> について</p>
                 <BlockMath math="X^g = \{x \in X \mid g \cdot x = x\}" />
-                <p>を <InlineMath math="g" /> の<b>不動点集合（fixed-point set）</b>という。<InlineMath math="\mathrm{Fix}(g)" /> とも書く。§1.4 の <InlineMath math="X^G" />（すべての元で固定される点の集合）は <InlineMath math="X^G = \bigcap_{g \in G} X^g" /> である。</p>
+                <p>を <InlineMath math="g" /> の<b>不動点集合（fixed-point set）</b>という。<InlineMath math="\mathrm{Fix}(g)" /> とも書く。§1.4 の <InlineMath math="X^G" />（すべての元で固定される点の集合）は <InlineMath math="\displaystyle X^G = \bigcap_{g \in G} X^g" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 2.1-1 (<InlineMath math="S_3" /> の各元の不動点集合)</span>}>
@@ -72,7 +72,7 @@ export default function FixedPointSet() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>集合 <InlineMath math="F = \{(g, x) \in G \times X \mid g \cdot x = x\}" /> の元の個数を 2 通りに数える。<InlineMath math="g" /> を固定すると、<InlineMath math="(g, x) \in F" /> となる <InlineMath math="x" /> の全体は <InlineMath math="X^g" /> なので、<InlineMath math="|F| = \sum_g |X^g|" /> である。<InlineMath math="x" /> を固定すると、<InlineMath math="(g, x) \in F" /> となる <InlineMath math="g" /> の全体は <InlineMath math="G_x" /> なので、<InlineMath math="|F| = \sum_x |G_x|" /> である。</p>
+                <p>集合 <InlineMath math="F = \{(g, x) \in G \times X \mid g \cdot x = x\}" /> の元の個数を 2 通りに数える。<InlineMath math="g" /> を固定すると、<InlineMath math="(g, x) \in F" /> となる <InlineMath math="x" /> の全体は <InlineMath math="X^g" /> なので、<InlineMath math="\displaystyle |F| = \sum_g |X^g|" /> である。<InlineMath math="x" /> を固定すると、<InlineMath math="(g, x) \in F" /> となる <InlineMath math="g" /> の全体は <InlineMath math="G_x" /> なので、<InlineMath math="\displaystyle |F| = \sum_x |G_x|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -84,7 +84,7 @@ export default function FixedPointSet() {
                 <p><InlineMath math="D_4" /> を正方形の頂点 <InlineMath math="X = \{0, 1, 2, 3\}" /> に作用させる（<InlineMath math="r(x) = x + 1" />、<InlineMath math="s(x) = -x" />、<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> の計算）。8 個の元の不動点の個数は次のとおりである。</p>
                 <p>(1) 回転 <InlineMath math="e, r, r^2, r^3" />：<InlineMath math="r^k(x) = x + k" /> は <InlineMath math="k \neq 0" /> なら点を固定しないので、<InlineMath math="|X^e| = 4" />、<InlineMath math="|X^r| = |X^{r^2}| = |X^{r^3}| = 0" />。</p>
                 <p>(2) 鏡映 <InlineMath math="r^ks(x) = -x + k" />：<InlineMath math="2x = k" /> の解が不動点である。<InlineMath math="k = 0" /> なら <InlineMath math="x = 0, 2" />、<InlineMath math="k = 2" /> なら <InlineMath math="x = 1, 3" /> の 2 点ずつ（対角線に関する鏡映）、<InlineMath math="k = 1, 3" /> なら解なし（辺の中点を通る直線に関する鏡映）である。</p>
-                <p>よって <InlineMath math="\sum_g |X^g| = 4 + 0 + 0 + 0 + 2 + 0 + 2 + 0 = 8" /> である。一方、Example 1.3-2 (2) より各頂点の固定部分群の位数は 2 なので、<InlineMath math="\sum_x |G_x| = 4 \times 2 = 8" /> となり、Proposition 2.1-2 が確かめられる。</p>
+                <p>よって <InlineMath math="\displaystyle \sum_g |X^g| = 4 + 0 + 0 + 0 + 2 + 0 + 2 + 0 = 8" /> である。一方、Example 1.3-2 (2) より各頂点の固定部分群の位数は 2 なので、<InlineMath math="\displaystyle \sum_x |G_x| = 4 \times 2 = 8" /> となり、Proposition 2.1-2 が確かめられる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -99,7 +99,7 @@ export default function FixedPointSet() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>元 <InlineMath math="g" /> が固定する点全体 <InlineMath math="X^g" /> を不動点集合という。</li>
                     <li>共役な元の不動点集合は <InlineMath math="X^{hgh^{-1}} = h \cdot X^g" /> の関係にあり、大きさが等しい。</li>
-                    <li>組 <InlineMath math="(g, x)" /> を 2 通りに数えると <InlineMath math="\sum_g |X^g| = \sum_x |G_x|" /> が成り立つ。</li>
+                    <li>組 <InlineMath math="(g, x)" /> を 2 通りに数えると <InlineMath math="\displaystyle \sum_g |X^g| = \sum_x |G_x|" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

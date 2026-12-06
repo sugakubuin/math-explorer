@@ -131,13 +131,13 @@ export default function SumsAndDirectSums() {
                     </li>
                     <li>
                         <strong><InlineMath math="B" /> が線形独立であること：</strong><br />
-                        <InlineMath math="B" /> の線形結合を <InlineMath math="\boldsymbol{0}" /> とおく。すなわち <InlineMath math="\sum_{i=1}^k a_i \boldsymbol{u}_i + \sum_{j=1}^m b_j \boldsymbol{v}_j + \sum_{l=1}^n c_l \boldsymbol{w}_l = \boldsymbol{0}" />。<br />
-                        移項すると、<InlineMath math="\sum_{l=1}^n c_l \boldsymbol{w}_l = -\sum_{i=1}^k a_i \boldsymbol{u}_i - \sum_{j=1}^m b_j \boldsymbol{v}_j" /> となる。<br />
+                        <InlineMath math="B" /> の線形結合を <InlineMath math="\boldsymbol{0}" /> とおく。すなわち <InlineMath math="\displaystyle \sum_{i=1}^k a_i \boldsymbol{u}_i + \sum_{j=1}^m b_j \boldsymbol{v}_j + \sum_{l=1}^n c_l \boldsymbol{w}_l = \boldsymbol{0}" />。<br />
+                        移項すると、<InlineMath math="\displaystyle \sum_{l=1}^n c_l \boldsymbol{w}_l = -\sum_{i=1}^k a_i \boldsymbol{u}_i - \sum_{j=1}^m b_j \boldsymbol{v}_j" /> となる。<br />
                         左辺は <InlineMath math="W_2" /> の元、右辺は <InlineMath math="W_1" /> の元である。両者が等しいということは、このベクトルは <InlineMath math="W_1 \cap W_2" /> に属することを意味する。
                         ゆえに、左辺は <InlineMath math="W_1 \cap W_2" /> の基底 <InlineMath math="\{\boldsymbol{u}_1, \dots, \boldsymbol{u}_k\}" /> の線形結合で表せるはずである。<br />
-                        <InlineMath math="\sum_{l=1}^n c_l \boldsymbol{w}_l = \sum_{i=1}^k d_i \boldsymbol{u}_i \implies \sum_{i=1}^k d_i \boldsymbol{u}_i - \sum_{l=1}^n c_l \boldsymbol{w}_l = \boldsymbol{0}" /><br />
+                        <InlineMath math="\displaystyle \sum_{l=1}^n c_l \boldsymbol{w}_l = \sum_{i=1}^k d_i \boldsymbol{u}_i \implies \sum_{i=1}^k d_i \boldsymbol{u}_i - \sum_{l=1}^n c_l \boldsymbol{w}_l = \boldsymbol{0}" /><br />
                         <InlineMath math="W_2" /> の基底 <InlineMath math="\{\boldsymbol{u}_i\} \cup \{\boldsymbol{w}_l\}" /> は線形独立なので、係数はすべて0であり、特に <InlineMath math="c_1 = \dots = c_n = 0" />。
-                        これを最初の式に代入すると、<InlineMath math="\sum_{i=1}^k a_i \boldsymbol{u}_i + \sum_{j=1}^m b_j \boldsymbol{v}_j = \boldsymbol{0}" />。
+                        これを最初の式に代入すると、<InlineMath math="\displaystyle \sum_{i=1}^k a_i \boldsymbol{u}_i + \sum_{j=1}^m b_j \boldsymbol{v}_j = \boldsymbol{0}" />。
                         <InlineMath math="W_1" /> の基底 <InlineMath math="\{\boldsymbol{u}_i\} \cup \{\boldsymbol{v}_j\}" /> は線形独立なので、<InlineMath math="a_i = 0, b_j = 0" /> となる。
                         すべての係数が0となるため、<InlineMath math="B" /> は線形独立である。
                     </li>

@@ -34,7 +34,7 @@ export default function Section2_3_2_3() {
                 </p>
                 <p className="mt-2">
                     上限公理により、<InlineMath math="A" /> には必ず上限（最小の上界）が存在する。これを <InlineMath math="s = \sup A" /> とおく。
-                    このとき、数列の極限がまさにこの上限 <InlineMath math="s" /> に一致すること（<InlineMath math="\lim_{n\to\infty} a_n = s" />）を示す。
+                    このとき、数列の極限がまさにこの上限 <InlineMath math="s" /> に一致すること（<InlineMath math="\displaystyle \lim_{n\to\infty} a_n = s" />）を示す。
                 </p>
                 <p className="mt-2">
                     任意の <InlineMath math="\varepsilon > 0" /> をとる。上限の特徴づけの「(ii)」より、<InlineMath math="s - \varepsilon" /> はもはや <InlineMath math="A" /> の上界ではないため、<InlineMath math="s - \varepsilon < a_N" /> となるようなある自然数 <InlineMath math="N" />（すなわち数列の項 <InlineMath math="a_N" />）が存在する。
@@ -82,10 +82,10 @@ export default function Section2_3_2_3() {
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-2">
                     <li><InlineMath math="I_1 \supseteq I_2 \supseteq I_3 \supseteq \dots" /> （区間の縮小）</li>
-                    <li><InlineMath math="\lim_{n\to\infty} (b_n - a_n) = 0" /> （区間の幅が <InlineMath math="0" /> に収束）</li>
+                    <li><InlineMath math="\displaystyle \lim_{n\to\infty} (b_n - a_n) = 0" /> （区間の幅が <InlineMath math="0" /> に収束）</li>
                 </ul>
                 <p className="mt-2">
-                    このとき、すべての区間に<strong>共通して含まれるただ1つの実数 <InlineMath math="c" /></strong> が存在する。すなわち、<InlineMath math="\bigcap_{n=1}^\infty I_n = \{c\}" />。
+                    このとき、すべての区間に<strong>共通して含まれるただ1つの実数 <InlineMath math="c" /></strong> が存在する。すなわち、<InlineMath math="\displaystyle \bigcap_{n=1}^\infty I_n = \{c\}" />。
                 </p>
             </ContentBox>
 
@@ -96,7 +96,7 @@ export default function Section2_3_2_3() {
                 <BlockMath math="a_n \le a_{n+1} \le b_{n+1} \le b_n" />
                 <p className="mt-2">
                     よって、左端点の数列 <InlineMath math="\{a_n\}" /> は単調増加であり、かつ <InlineMath math="b_1" />（最初の区間の右端点）によって上に有界である。
-                    前節の<strong>単調収束定理（Theorem 2.3-1）</strong>により、数列 <InlineMath math="\{a_n\}" /> はある実数 <InlineMath math="c" /> に収束する（<InlineMath math="\lim_{n\to\infty} a_n = c" />）。
+                    前節の<strong>単調収束定理（Theorem 2.3-1）</strong>により、数列 <InlineMath math="\{a_n\}" /> はある実数 <InlineMath math="c" /> に収束する（<InlineMath math="\displaystyle \lim_{n\to\infty} a_n = c" />）。
                 </p>
                 <p className="mt-2">
                     同様に、右端点の数列 <InlineMath math="\{b_n\}" /> は単調減少（マイナスを掛ければ上に有界な単調増加）であるため、ある実数 <InlineMath math="c'" /> に収束する。
@@ -169,7 +169,7 @@ export default function Section2_3_2_3() {
                     同様に、<InlineMath math="I_k" /> から <InlineMath math="n_k > n_{k-1}" /> となる項 <InlineMath math="x_{n_k}" /> を選んでいく。
                 </p>
                 <p className="mt-2">
-                    この部分列 <InlineMath math="\{x_{n_k}\}" /> は構成より <InlineMath math="x_{n_k} \in I_k" /> を満たし、区間 <InlineMath math="I_k" /> の幅は <InlineMath math="0" /> に収束して <InlineMath math="c" /> に潰れていくため、はさみうちの原理により部分列も <InlineMath math="\lim_{k\to\infty} x_{n_k} = c" /> と収束する。
+                    この部分列 <InlineMath math="\{x_{n_k}\}" /> は構成より <InlineMath math="x_{n_k} \in I_k" /> を満たし、区間 <InlineMath math="I_k" /> の幅は <InlineMath math="0" /> に収束して <InlineMath math="c" /> に潰れていくため、はさみうちの原理により部分列も <InlineMath math="\displaystyle \lim_{k\to\infty} x_{n_k} = c" /> と収束する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -10,7 +10,7 @@ export default function Exercises3_6_Chapter2() {
                 <ExerciseProblem chapterId="2" number={1}>
                     <p>変分法の基本補題の主張を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Lemma 2.1-1 による。<InlineMath math="k \ge 0" /> を整数、<InlineMath math="g \in C[a, b]" /> とする。<InlineMath math="a < x_1 < x_2 < b" /> を満たす任意の区間 <InlineMath math="[x_1, x_2]" /> の外で 0 となる任意の <InlineMath math="C^k" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\int_a^b g\eta\,dx = 0" /> が成り立つならば、<InlineMath math="[a, b]" /> 上で <InlineMath math="g \equiv 0" /> である。特に、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> について積分が 0 なら <InlineMath math="g \equiv 0" /> である。</p>
+                        <p>Lemma 2.1-1 による。<InlineMath math="k \ge 0" /> を整数、<InlineMath math="g \in C[a, b]" /> とする。<InlineMath math="a < x_1 < x_2 < b" /> を満たす任意の区間 <InlineMath math="[x_1, x_2]" /> の外で 0 となる任意の <InlineMath math="C^k" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\displaystyle \int_a^b g\eta\,dx = 0" /> が成り立つならば、<InlineMath math="[a, b]" /> 上で <InlineMath math="g \equiv 0" /> である。特に、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> について積分が 0 なら <InlineMath math="g \equiv 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -37,7 +37,7 @@ export default function Exercises3_6_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + 12xu)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> の停留関数を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + 12xu)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> の停留関数を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F_u = 12x" />、<InlineMath math="F_{u'} = 2u'" /> なので、E-L 方程式（Theorem 2.1-1）は <InlineMath math="12x - 2u'' = 0" />、すなわち <InlineMath math="u'' = 6x" /> である。2 回積分して <InlineMath math="u = x^3 + Bx + C" /> である。<InlineMath math="u(0) = 0" /> から <InlineMath math="C = 0" />、<InlineMath math="u(1) = 1 + B = 1" /> から <InlineMath math="B = 0" /> である。よって停留関数は</p>
                         <BlockMath math="u = x^3" />
@@ -46,7 +46,7 @@ export default function Exercises3_6_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p><InlineMath math="J[u] = \int_0^{\pi/2}(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(\pi/2) = 1" /> の停留関数を求め、そのときの <InlineMath math="J" /> の値を計算せよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^{\pi/2}(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(\pi/2) = 1" /> の停留関数を求め、そのときの <InlineMath math="J" /> の値を計算せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F_u = -2u" />、<InlineMath math="F_{u'} = 2u'" /> なので、E-L 方程式は <InlineMath math="-2u - 2u'' = 0" />、すなわち <InlineMath math="u'' + u = 0" /> である。一般解 <InlineMath math="u = A\cos x + B\sin x" /> に <InlineMath math="u(0) = 0" /> を課すと <InlineMath math="A = 0" />、<InlineMath math="u(\pi/2) = 1" /> から <InlineMath math="B = 1" /> である。停留関数は <InlineMath math="u = \sin x" /> で、</p>
                         <BlockMath math="J[\sin x] = \int_0^{\pi/2}(\cos^2x - \sin^2x)\,dx = \int_0^{\pi/2}\cos 2x\,dx = 0" />
@@ -68,7 +68,7 @@ export default function Exercises3_6_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p><InlineMath math="J[u] = \int_0^1(u''^2 - 24u)\,dx" /> を、<InlineMath math="u(0) = u'(0) = 0" />、<InlineMath math="u(1) = u'(1) = 0" /> のもとで考える。停留関数を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u''^2 - 24u)\,dx" /> を、<InlineMath math="u(0) = u'(0) = 0" />、<InlineMath math="u(1) = u'(1) = 0" /> のもとで考える。停留関数を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F_u = -24" />、<InlineMath math="F_{u'} = 0" />、<InlineMath math="F_{u''} = 2u''" /> なので、オイラー＝ポアソン方程式（Theorem 2.3-1）は <InlineMath math="-24 + 2u'''' = 0" />、すなわち <InlineMath math="u'''' = 12" /> である。一般解は</p>
                         <BlockMath math="u = \frac{x^4}{2} + Ax^3 + Bx^2 + Cx + D" />
@@ -85,7 +85,7 @@ export default function Exercises3_6_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p><InlineMath math="F" /> を 1 変数の <InlineMath math="C^2" /> 級関数で、すべての <InlineMath math="p" /> で <InlineMath math="F''(p) > 0" /> を満たすとする。<InlineMath math="J[u] = \int_a^b F(u')\,dx" /> を、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす <InlineMath math="C^1" /> 級関数のクラスで考えると、端点を結ぶ 1 次関数が唯一の最小点であることを証明せよ。</p>
+                    <p><InlineMath math="F" /> を 1 変数の <InlineMath math="C^2" /> 級関数で、すべての <InlineMath math="p" /> で <InlineMath math="F''(p) > 0" /> を満たすとする。<InlineMath math="\displaystyle J[u] = \int_a^b F(u')\,dx" /> を、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす <InlineMath math="C^1" /> 級関数のクラスで考えると、端点を結ぶ 1 次関数が唯一の最小点であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（接線の不等式）</b> <InlineMath math="m = (\beta - \alpha)/(b - a)" /> とする。テイラーの定理から、任意の <InlineMath math="p" /> に対してある <InlineMath math="\xi" /> があって</p>
                         <BlockMath math="F(p) = F(m) + F'(m)(p - m) + \frac{F''(\xi)}{2}(p - m)^2" />
@@ -99,10 +99,10 @@ export default function Exercises3_6_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p><InlineMath math="g \in C[a, b]" /> が、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\int_a^b g\eta'\,dx = 0" /> を満たすならば、<InlineMath math="g" /> は定数であることを証明せよ（デュ・ボア＝レーモンの補題の滑らかな版）。</p>
+                    <p><InlineMath math="g \in C[a, b]" /> が、両端で 0 となるすべての <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> に対して <InlineMath math="\displaystyle \int_a^b g\eta'\,dx = 0" /> を満たすならば、<InlineMath math="g" /> は定数であることを証明せよ（デュ・ボア＝レーモンの補題の滑らかな版）。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（平均 0 の関数への言い換え）</b> <InlineMath math="\varphi \in C^1[a, b]" /> が <InlineMath math="\int_a^b\varphi\,dx = 0" /> を満たすとし、<InlineMath math="\eta(x) = \int_a^x\varphi(t)\,dt" /> とおく。<InlineMath math="\eta' = \varphi" /> は <InlineMath math="C^1" /> 級なので <InlineMath math="\eta" /> は <InlineMath math="C^2" /> 級で、<InlineMath math="\eta(a) = 0" />、<InlineMath math="\eta(b) = \int_a^b\varphi = 0" /> である。仮定から <InlineMath math="\int_a^b g\varphi\,dx = 0" /> である。</p>
-                        <p><b>Step 2（一般の関数へ）</b> <InlineMath math="\bar{g} = \frac{1}{b - a}\int_a^b g\,dx" /> とする。任意の <InlineMath math="h \in C^1[a, b]" /> に対し、<InlineMath math="\bar{h}" /> を同様の平均として <InlineMath math="\varphi = h - \bar{h}" /> は平均 0 の <InlineMath math="C^1" /> 級関数なので、Step 1 から</p>
+                        <p><b>Step 1（平均 0 の関数への言い換え）</b> <InlineMath math="\varphi \in C^1[a, b]" /> が <InlineMath math="\displaystyle \int_a^b\varphi\,dx = 0" /> を満たすとし、<InlineMath math="\displaystyle \eta(x) = \int_a^x\varphi(t)\,dt" /> とおく。<InlineMath math="\eta' = \varphi" /> は <InlineMath math="C^1" /> 級なので <InlineMath math="\eta" /> は <InlineMath math="C^2" /> 級で、<InlineMath math="\eta(a) = 0" />、<InlineMath math="\displaystyle \eta(b) = \int_a^b\varphi = 0" /> である。仮定から <InlineMath math="\displaystyle \int_a^b g\varphi\,dx = 0" /> である。</p>
+                        <p><b>Step 2（一般の関数へ）</b> <InlineMath math="\displaystyle \bar{g} = \frac{1}{b - a}\int_a^b g\,dx" /> とする。任意の <InlineMath math="h \in C^1[a, b]" /> に対し、<InlineMath math="\bar{h}" /> を同様の平均として <InlineMath math="\varphi = h - \bar{h}" /> は平均 0 の <InlineMath math="C^1" /> 級関数なので、Step 1 から</p>
                         <BlockMath math="\begin{aligned} 0 &= \int_a^b g(h - \bar{h})\,dx = \int_a^b gh\,dx - \bar{h}(b - a)\bar{g} \\ &= \int_a^b gh\,dx - \bar{g}\int_a^b h\,dx = \int_a^b(g - \bar{g})h\,dx \end{aligned}" />
                         <p>である。</p>
                         <p><b>Step 3（基本補題）</b> 特に、内部の小区間の外で 0 となる任意の <InlineMath math="C^1" /> 級関数 <InlineMath math="h" /> について <InlineMath math="\int(g - \bar{g})h = 0" /> である。<InlineMath math="g - \bar{g}" /> は連続なので、Lemma 2.1-1（<InlineMath math="k = 1" />）から <InlineMath math="g - \bar{g} \equiv 0" />、すなわち <InlineMath math="g" /> は定数 <InlineMath math="\bar{g}" /> である。</p>
@@ -111,7 +111,7 @@ export default function Exercises3_6_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> を満たす <InlineMath math="C^2" /> 級関数のクラスで考える。<InlineMath math="u^* = \sinh x/\sinh 1" /> が唯一の最小点であり、最小値が <InlineMath math="\coth 1" /> であることを証明せよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> を満たす <InlineMath math="C^2" /> 級関数のクラスで考える。<InlineMath math="u^* = \sinh x/\sinh 1" /> が唯一の最小点であり、最小値が <InlineMath math="\coth 1" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（展開）</b> 任意の許容関数は <InlineMath math="u^* + \eta" />（<InlineMath math="\eta \in C^2_0[0, 1]" />）と書ける（Proposition 1.2-1）。展開すると</p>
                         <BlockMath math="\begin{aligned} J[u^* + \eta] &= J[u^*] + 2\int_0^1(u^*\eta + u^{*\prime}\eta')\,dx \\ &\quad + \int_0^1(\eta^2 + \eta'^2)\,dx \end{aligned}" />

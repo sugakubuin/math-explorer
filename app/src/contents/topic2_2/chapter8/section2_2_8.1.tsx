@@ -46,7 +46,7 @@ export default function Section2_2_8_1() {
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><InlineMath math="b = f(a)" /></li>
-                    <li>すべての <InlineMath math="x \in I" /> に対して <InlineMath math="F(x, f(x)) = 0" /> が成り立つ。</li>
+                    <li>すべての <InlineMath math="x \in I" /> に対して<BlockMath math="F(x, f(x)) = 0" />が成り立つ。</li>
                 </ul>
                 <p className="mt-2">
                     すなわち、方程式 <InlineMath math="F(x, y) = 0" /> は点 <InlineMath math="(a,b)" /> の近傍で、<InlineMath math="y = f(x)" /> の形に一意に「解ける」。

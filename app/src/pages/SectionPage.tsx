@@ -9,6 +9,7 @@ import AdSense from '../components/ads/AdSense';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
+import { clearFindTarget, peekFindTarget } from '../components/layout/searchTarget';
 import allContentBoxData from 'virtual:content-box-data';
 // Dynamic Import Loading Strategy will handle routing components based on IDs.
 
@@ -314,8 +315,10 @@ export default function SectionPage() {
     const { topicId, chapterId, sectionId } = useParams();
     const navigate = useNavigate();
     const location = useLocation();
-    const findTerm = (location.state as { findTerm?: string } | null)?.findTerm?.trim() ?? '';
-    const findAt = (location.state as { findAt?: number } | null)?.findAt ?? 0;
+    const findRequest = location.state as { findTerm?: string; findAt?: number } | null;
+    const storedFind = findRequest?.findTerm ? null : peekFindTarget(location.pathname);
+    const findTerm = findRequest?.findTerm?.trim() || storedFind?.term || '';
+    const findAt = findRequest?.findAt || storedFind?.at || 0;
 
     const topic = getTopicById(topicId || "");
     const chapter = topic?.chapters.find(c => c.id === chapterId);
@@ -431,14 +434,16 @@ export default function SectionPage() {
         const root = contentRef.current;
         if (!root) return;
 
-        let scrolled = false;
         let userMoved = false;
         let debounce = 0;
         const started = Date.now();
+        const mobileLayout = window.matchMedia('(max-width: 767px)').matches;
+        // メニューを閉じるアニメーションと、ソフトウェアキーボードがしまうのを待つ
+        const readyAt = started + (mobileLayout ? 450 : 0);
+        const behavior: ScrollBehavior = mobileLayout ? 'auto' : 'smooth';
 
         const stop = () => {
-            // 遷移直後のクリック残りで、用語へのスクロールがキャンセルされないようにする
-            if (Date.now() - started < 400) return;
+            if (Date.now() - started < (mobileLayout ? 900 : 400)) return;
             userMoved = true;
         };
         window.addEventListener('wheel', stop, { passive: true });
@@ -458,44 +463,48 @@ export default function SectionPage() {
         };
 
         const run = () => {
-            if (userMoved) return;
-            if (root.querySelector('.animate-spin')) {
-                if (!scrolled) {
-                    const title = document.getElementById('section-title');
-                    if (title && title.getBoundingClientRect().top < 0) {
-                        window.scrollTo(0, 0);
-                    }
-                }
-                return;
-            }
+            if (userMoved || Date.now() < readyAt) return;
+            if (root.querySelector('.animate-spin')) return;
             const hit = locate();
             if (!hit) return;
             applyTermHighlight(hit, findTerm.length);
             const y = termScrollTop(hit, findTerm.length);
             if (y === null) return;
             const target = Math.max(0, y - SCROLL_OFFSET);
-            if (!scrolled || Math.abs(window.scrollY - target) > 80) {
-                window.scrollTo({ top: target, behavior: scrolled ? 'auto' : 'smooth' });
-                scrolled = true;
+            if (Math.abs(window.scrollY - target) > 24) {
+                window.scrollTo({ top: target, behavior });
             }
+            clearFindTarget();
         };
 
-        run();
-
-        const observer = new MutationObserver(() => {
+        const schedule = () => {
             window.clearTimeout(debounce);
             debounce = window.setTimeout(run, 60);
-        });
+        };
+
+        schedule();
+
+        const observer = new MutationObserver(schedule);
         observer.observe(root, { childList: true, subtree: true, characterData: true });
 
-        const retry = window.setTimeout(run, 500);
+        const retryDelays = mobileLayout ? [500, 900, 1400] : [400];
+        const retries = retryDelays.map((delay) => window.setTimeout(run, delay));
+        const viewport = mobileLayout ? window.visualViewport : null;
+        const onViewport = () => {
+            if (Date.now() - started < 2000) schedule();
+        };
+        viewport?.addEventListener('resize', onViewport);
+        viewport?.addEventListener('scroll', onViewport);
+
         const giveUp = window.setTimeout(() => {
             observer.disconnect();
-            if (!scrolled && !userMoved) {
+            viewport?.removeEventListener('resize', onViewport);
+            viewport?.removeEventListener('scroll', onViewport);
+            if (!userMoved && Date.now() >= readyAt && !locate()) {
                 const title = document.getElementById('section-title');
                 if (title) {
                     const y = title.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                    window.scrollTo({ top: Math.max(0, y), behavior });
                 }
             }
         }, 4000);
@@ -504,8 +513,10 @@ export default function SectionPage() {
             userMoved = true;
             observer.disconnect();
             window.clearTimeout(debounce);
-            window.clearTimeout(retry);
+            retries.forEach((id) => window.clearTimeout(id));
             window.clearTimeout(giveUp);
+            viewport?.removeEventListener('resize', onViewport);
+            viewport?.removeEventListener('scroll', onViewport);
             window.removeEventListener('wheel', stop);
             window.removeEventListener('touchstart', stop);
             window.removeEventListener('mousedown', stop);

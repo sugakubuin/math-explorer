@@ -73,13 +73,13 @@ export default function Exercises3_4_Chapter8() {
 
                 <ExerciseProblem chapterId="8" number={7}>
                     <p>区間 <InlineMath math="0 < x < 1" /> で <InlineMath math="u_t = u_{xx}" />、<InlineMath math="u(0, t) = u(1, t) = 0" /> とし、初期値を <InlineMath math="0 \le x \le 1/2" /> で <InlineMath math="f(x) = x" />、<InlineMath math="1/2 \le x \le 1" /> で <InlineMath math="f(x) = 1 - x" /> とする。</p>
-                    <p className="mt-4">(1) <InlineMath math="b_n = 2\int_0^1f(x)\sin n\pi x\,dx" /> を求めよ。</p>
+                    <p className="mt-4">(1) <InlineMath math="\displaystyle b_n = 2\int_0^1f(x)\sin n\pi x\,dx" /> を求めよ。</p>
                     <p className="mt-4">(2) 中央の温度 <InlineMath math="u(1/2, t)" /> が初期値 <InlineMath math="1/2" /> の 10 分の 1 になる時刻を、級数の第1項で近似して求めよ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f" /> は <InlineMath math="x = 1/2" /> について対称なので、<InlineMath math="n" /> が偶数のとき <InlineMath math="b_n = 0" /> である。部分積分すると</p>
                         <BlockMath math="b_n = \frac{4}{n^2\pi^2}\sin\frac{n\pi}{2}" />
-                        <p>である。検算として <InlineMath math="\sum_n b_n\sin\frac{n\pi}{2} = \frac{4}{\pi^2}\sum_{n:\,\text{奇数}}\frac{1}{n^2} = \frac{4}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{1}{2} = f(\tfrac{1}{2})" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="f" /> は Theorem 8.4-1 の仮定を満たし、<InlineMath math="u(\frac{1}{2}, t) = \sum_{n:\,\text{奇数}}\frac{4}{n^2\pi^2}e^{-n^2\pi^2t}" /> である。第1項で <InlineMath math="\frac{4}{\pi^2}e^{-\pi^2t} = 0.05" /> を解くと</p>
+                        <p>である。検算として <InlineMath math="\displaystyle \sum_n b_n\sin\frac{n\pi}{2} = \frac{4}{\pi^2}\sum_{n:\,\text{奇数}}\frac{1}{n^2} = \frac{4}{\pi^2}\cdot\frac{\pi^2}{8} = \frac{1}{2} = f(\tfrac{1}{2})" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="f" /> は Theorem 8.4-1 の仮定を満たし、<InlineMath math="\displaystyle u(\frac{1}{2}, t) = \sum_{n:\,\text{奇数}}\frac{4}{n^2\pi^2}e^{-n^2\pi^2t}" /> である。第1項で <InlineMath math="\frac{4}{\pi^2}e^{-\pi^2t} = 0.05" /> を解くと</p>
                         <BlockMath math="t = \frac{1}{\pi^2}\log\frac{80}{\pi^2} \approx 0.212" />
                         <p>である。このとき第2項は <InlineMath math="\frac{4}{9\pi^2}e^{-9\pi^2t} \approx 3 \times 10^{-10}" /> であり、近似の誤差は無視できる。</p>
                     </ExerciseSolution>
@@ -90,7 +90,7 @@ export default function Exercises3_4_Chapter8() {
                 <ExerciseProblem chapterId="8" number={8}>
                     <p><InlineMath math="T > 0" /> とし、<InlineMath math="u" /> は閉長方形 <InlineMath math="[0, 1] \times [0, T]" /> で <InlineMath math="u" />、<InlineMath math="u_x" />、<InlineMath math="u_{xx}" />、<InlineMath math="u_t" /> が連続な関数とする。<InlineMath math="u_t = u_{xx}" />、<InlineMath math="u(0, t) = u(1, t) = 0" />、<InlineMath math="u(x, 0) = 0" /> ならば、<InlineMath math="u" /> は恒等的に 0 であることを証明せよ。これにより、有界区間の熱方程式の初期値境界値問題の解は一意である。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（エネルギーの定義）</b>：<InlineMath math="E(t) = \int_0^1u(x, t)^2dx" /> とおく。<InlineMath math="u" /> と <InlineMath math="u_t" /> は閉長方形で連続なので、積分記号下で微分でき、<InlineMath math="E" /> は <InlineMath math="C^1" /> 級で <InlineMath math="E'(t) = 2\int_0^1uu_t\,dx" /> である。</p>
+                        <p><b>Step 1（エネルギーの定義）</b>：<InlineMath math="\displaystyle E(t) = \int_0^1u(x, t)^2dx" /> とおく。<InlineMath math="u" /> と <InlineMath math="u_t" /> は閉長方形で連続なので、積分記号下で微分でき、<InlineMath math="E" /> は <InlineMath math="C^1" /> 級で <InlineMath math="\displaystyle E'(t) = 2\int_0^1uu_t\,dx" /> である。</p>
                         <p className="mt-4"><b>Step 2（部分積分）</b>：方程式と境界条件 <InlineMath math="u(0, t) = u(1, t) = 0" /> から</p>
                         <BlockMath math="\begin{aligned} E'(t) &= 2\int_0^1uu_{xx}\,dx \\ &= 2\big[uu_x\big]_0^1 - 2\int_0^1u_x^2\,dx \\ &= -2\int_0^1u_x^2\,dx \le 0 \end{aligned}" />
                         <p>である。</p>
@@ -118,7 +118,7 @@ export default function Exercises3_4_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p><InlineMath math="\mathrm{erfc}(z) = \frac{2}{\sqrt{\pi}}\int_z^\infty e^{-v^2}dv" /> とし、<InlineMath math="x > 0" />、<InlineMath math="t > 0" /> で <InlineMath math="u(x, t) = \mathrm{erfc}\frac{x}{2\sqrt{t}}" /> とおく。次を証明せよ。</p>
+                    <p><InlineMath math="\displaystyle \mathrm{erfc}(z) = \frac{2}{\sqrt{\pi}}\int_z^\infty e^{-v^2}dv" /> とし、<InlineMath math="x > 0" />、<InlineMath math="t > 0" /> で <InlineMath math="u(x, t) = \mathrm{erfc}\frac{x}{2\sqrt{t}}" /> とおく。次を証明せよ。</p>
                     <p className="mt-4">(1) <InlineMath math="u_t = u_{xx}" /> である。</p>
                     <p className="mt-4">(2) <InlineMath math="0 < u < 1" /> であり、<InlineMath math="u" /> は <InlineMath math="x" /> について狭義減少、<InlineMath math="t" /> について狭義増加である。</p>
                     <p className="mt-4">(3) <InlineMath math="x \to +0" /> で <InlineMath math="u \to 1" />、<InlineMath math="t \to +0" /> で <InlineMath math="u \to 0" />（<InlineMath math="x > 0" /> を固定）である。</p>

@@ -19,7 +19,7 @@ export default function NormalApproximationApplications() {
 
             <ContentBox type="example" title={<span>Example 9.3-1 (二項分布 <InlineMath math="\mathrm{Bin}(50, 0.3)" /> の近似)</span>}>
                 <p><InlineMath math="X \sim \mathrm{Bin}(50, 0.3)" /> とすると、平均は 15、分散は 10.5、標準偏差は約 3.240 である。<InlineMath math="P(12 \le X \le 18)" /> を 3 通りで計算する。</p>
-                <p>(1) 正確な値：<InlineMath math="\sum_{k=12}^{18}\binom{50}{k}0.3^k0.7^{50-k} \approx 0.7204" />。</p>
+                <p>(1) 正確な値：<InlineMath math="\displaystyle \sum_{k=12}^{18}\binom{50}{k}0.3^k0.7^{50-k} \approx 0.7204" />。</p>
                 <p>(2) 連続性補正つきの正規近似：</p>
                 <BlockMath math="\begin{aligned} &\Phi\Big(\frac{18.5 - 15}{3.240}\Big) - \Phi\Big(\frac{11.5 - 15}{3.240}\Big) \\ &= 2\Phi(1.080) - 1 \approx 0.7199 \end{aligned}" />
                 <p>(3) 補正なしの正規近似：<InlineMath math="2\Phi(3/3.240) - 1 \approx 0.6455" />。</p>
@@ -54,7 +54,7 @@ export default function NormalApproximationApplications() {
                 <p>である。<InlineMath math="P(A_n) \to 0" /> なので、<InlineMath math="n \to \infty" /> として</p>
                 <BlockMath math="\begin{aligned} F(x - c - \varepsilon) &\le \liminf_{n \to \infty} P(X_n + Y_n \le x) \\ &\le \limsup_{n \to \infty} P(X_n + Y_n \le x) \le F(x - c + \varepsilon) \end{aligned}" />
                 <p>を得る。<InlineMath math="\varepsilon \to 0" /> とすると、<InlineMath math="F" /> の <InlineMath math="x - c" /> での連続性より、両端は <InlineMath math="F(x - c)" /> に収束する。</p>
-                <p className="mt-4">(2) <InlineMath math="Y_nX_n = cX_n + (Y_n - c)X_n" /> と分ける。<InlineMath math="g" /> が有界連続なら <InlineMath math="x \mapsto g(cx)" /> も有界連続なので、Theorem 6.4-3 より <InlineMath math="cX_n \xrightarrow{d} cX" /> である。次に <InlineMath math="(Y_n - c)X_n \xrightarrow{P} 0" /> を示す。<InlineMath math="\eta > 0" /> に対し、<InlineMath math="\pm M" /> が <InlineMath math="F" /> の連続点で <InlineMath math="P(|X| \ge M) < \eta" /> となる <InlineMath math="M" /> をとると、<InlineMath math="\limsup_n P(|X_n| > M) \le P(|X| \ge M) < \eta" /> である。<InlineMath math="\delta > 0" /> について</p>
+                <p className="mt-4">(2) <InlineMath math="Y_nX_n = cX_n + (Y_n - c)X_n" /> と分ける。<InlineMath math="g" /> が有界連続なら <InlineMath math="x \mapsto g(cx)" /> も有界連続なので、Theorem 6.4-3 より <InlineMath math="cX_n \xrightarrow{d} cX" /> である。次に <InlineMath math="(Y_n - c)X_n \xrightarrow{P} 0" /> を示す。<InlineMath math="\eta > 0" /> に対し、<InlineMath math="\pm M" /> が <InlineMath math="F" /> の連続点で <InlineMath math="P(|X| \ge M) < \eta" /> となる <InlineMath math="M" /> をとると、<InlineMath math="\displaystyle \limsup_n P(|X_n| > M) \le P(|X| \ge M) < \eta" /> である。<InlineMath math="\delta > 0" /> について</p>
                 <BlockMath math="\begin{aligned} &P(|(Y_n - c)X_n| > \delta) \\ &\le P(|X_n| > M) + P(|Y_n - c| > \delta/M) \end{aligned}" />
                 <p>なので、上極限は <InlineMath math="\eta" /> 以下である。<InlineMath math="\eta" /> は任意なので <InlineMath math="(Y_n - c)X_n \xrightarrow{P} 0" /> となる。(1) を <InlineMath math="cX_n" /> と <InlineMath math="(Y_n - c)X_n" />（<InlineMath math="c = 0" /> の場合）に適用すれば、<InlineMath math="Y_nX_n \xrightarrow{d} cX" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -68,7 +68,7 @@ export default function NormalApproximationApplications() {
                 <p><InlineMath math="X_1, X_2, \ldots" /> を平均 <InlineMath math="\mu" />、分散 <InlineMath math="\sigma^2 > 0" /> の i.i.d. 列とし、標本分散を</p>
                 <BlockMath math="S_n^2 = \frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X}_n)^2" />
                 <p>とする。<InlineMath math="T_n = \sqrt{n}(\bar{X}_n - \mu)/S_n" /> が標準正規分布に分布収束することを示す。</p>
-                <p className="mt-4"><InlineMath math="S_n^2 = \frac{n}{n-1}\big(\frac{1}{n}\sum_i X_i^2 - \bar{X}_n^2\big)" /> である。<InlineMath math="E[X_1^2] < \infty" /> なので、強大数の法則（Theorem 8.3-2）を <InlineMath math="(X_i)" /> と <InlineMath math="(X_i^2)" /> に適用すると、<InlineMath math="S_n^2 \to E[X_1^2] - \mu^2 = \sigma^2" /> a.s. である。概収束は確率収束を導き（Theorem 6.2-1）、連続写像定理（Proposition 6.2-1）より <InlineMath math="\sigma/S_n \xrightarrow{P} 1" /> である（<InlineMath math="S_n = 0" /> となる確率は 0 に収束するので、そこでの値は任意に定めてよい）。中心極限定理（Theorem 9.1-1）より <InlineMath math="Z_n = \sqrt{n}(\bar{X}_n - \mu)/\sigma \xrightarrow{d} \mathcal{N}(0, 1)" /> なので、スラツキーの定理 (2) より</p>
+                <p className="mt-4"><InlineMath math="\displaystyle S_n^2 = \frac{n}{n-1}\big(\frac{1}{n}\sum_i X_i^2 - \bar{X}_n^2\big)" /> である。<InlineMath math="E[X_1^2] < \infty" /> なので、強大数の法則（Theorem 8.3-2）を <InlineMath math="(X_i)" /> と <InlineMath math="(X_i^2)" /> に適用すると、<InlineMath math="S_n^2 \to E[X_1^2] - \mu^2 = \sigma^2" /> a.s. である。概収束は確率収束を導き（Theorem 6.2-1）、連続写像定理（Proposition 6.2-1）より <InlineMath math="\sigma/S_n \xrightarrow{P} 1" /> である（<InlineMath math="S_n = 0" /> となる確率は 0 に収束するので、そこでの値は任意に定めてよい）。中心極限定理（Theorem 9.1-1）より <InlineMath math="Z_n = \sqrt{n}(\bar{X}_n - \mu)/\sigma \xrightarrow{d} \mathcal{N}(0, 1)" /> なので、スラツキーの定理 (2) より</p>
                 <BlockMath math="T_n = \frac{\sigma}{S_n} \cdot Z_n \xrightarrow{d} \mathcal{N}(0, 1)" />
                 <p>である。</p>
             </ContentBox>

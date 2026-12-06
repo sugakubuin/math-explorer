@@ -28,7 +28,7 @@ export default function DFTPropertiesSection() {
                 <p>(1) <InlineMath math="n" /> が <InlineMath math="0, \ldots, N-1" /> を動くとき、<InlineMath math="j = n - m" /> は <InlineMath math="N" /> を法とする剰余類を一巡する。<InlineMath math="x_j\omega_N^{(j+m)k}" /> は <InlineMath math="j" /> について周期 <InlineMath math="N" /> なので</p>
                 <BlockMath math="\begin{aligned} Y_k &= \sum_{n=0}^{N-1}x_{n-m}\omega_N^{nk} \\ &= \sum_{j=0}^{N-1}x_j\omega_N^{(j+m)k} = \omega_N^{mk}X_k \end{aligned}" />
                 <p>である。</p>
-                <p>(2) <InlineMath math="Y_k = \sum_nx_n\omega_N^{n(k-l)} = X_{k-l}" /> である。</p>
+                <p>(2) <InlineMath math="\displaystyle Y_k = \sum_nx_n\omega_N^{n(k-l)} = X_{k-l}" /> である。</p>
                 <p>(3) <InlineMath math="\omega_N^{nN} = 1" />、<InlineMath math="\omega_N^{-1} = \overline{\omega_N}" /> と <InlineMath math="x_n = \overline{x_n}" /> から</p>
                 <BlockMath math="X_{N-k} = \sum_nx_n\omega_N^{-nk} = \overline{\sum_nx_n\omega_N^{nk}} = \overline{X_k}" />
                 <p>である。</p>
@@ -73,7 +73,7 @@ export default function DFTPropertiesSection() {
             <ContentBox type="proof" title="Proof">
                 <p>定義を代入して和の順序を交換し、<InlineMath math="\omega_N^{nk} = \omega_N^{mk}\omega_N^{(n-m)k}" /> と分けると</p>
                 <BlockMath math="\sum_{n}(x \circledast h)_n\omega_N^{nk} = \sum_mx_m\omega_N^{mk}\sum_nh_{n-m}\omega_N^{(n-m)k}" />
-                <p>である。内側の和で <InlineMath math="j = n - m" /> とおくと、Proposition 5.2-1 (1) の証明と同じく <InlineMath math="j" /> は <InlineMath math="N" /> を法とする剰余類を一巡するので、内側の和は <InlineMath math="\sum_jh_j\omega_N^{jk} = H_k" /> に等しい。よって全体は <InlineMath math="X_kH_k" /> である。</p>
+                <p>である。内側の和で <InlineMath math="j = n - m" /> とおくと、Proposition 5.2-1 (1) の証明と同じく <InlineMath math="j" /> は <InlineMath math="N" /> を法とする剰余類を一巡するので、内側の和は <InlineMath math="\displaystyle \sum_jh_j\omega_N^{jk} = H_k" /> に等しい。よって全体は <InlineMath math="X_kH_k" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -98,11 +98,11 @@ export default function DFTPropertiesSection() {
             <ContentBox type="theorem" title="Theorem 5.2-2 (DFT のパーセバルの等式)">
                 <p>長さ <InlineMath math="N" /> の列 <InlineMath math="x" />、<InlineMath math="y" /> の DFT を <InlineMath math="X" />、<InlineMath math="Y" /> とすると</p>
                 <BlockMath math="\sum_{n=0}^{N-1}x_n\overline{y_n} = \frac{1}{N}\sum_{k=0}^{N-1}X_k\overline{Y_k}" />
-                <p>である。特に <InlineMath math="\sum_n|x_n|^2 = \frac{1}{N}\sum_k|X_k|^2" /> である。</p>
+                <p>である。特に <InlineMath math="\displaystyle \sum_n|x_n|^2 = \frac{1}{N}\sum_k|X_k|^2" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathbb{C}^N" /> の標準内積を <InlineMath math="\langle u, v\rangle = \sum_nu_n\overline{v_n} = v^*u" /> と書く。<InlineMath math="X = W_Nx" />、<InlineMath math="Y = W_Ny" /> と Theorem 5.1-1 から</p>
+                <p><InlineMath math="\mathbb{C}^N" /> の標準内積を <InlineMath math="\displaystyle \langle u, v\rangle = \sum_nu_n\overline{v_n} = v^*u" /> と書く。<InlineMath math="X = W_Nx" />、<InlineMath math="Y = W_Ny" /> と Theorem 5.1-1 から</p>
                 <BlockMath math="\langle X, Y\rangle = y^*W_N^*W_Nx = N\,y^*x = N\langle x, y\rangle" />
                 <p>である。<InlineMath math="y = x" /> とすれば後半を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -131,7 +131,7 @@ export default function DFTPropertiesSection() {
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>循環シフトは DFT に位相因子 <InlineMath math="\omega_N^{mk}" /> を掛け、変調は添字をずらす。実数列では <InlineMath math="X_{N-k} = \overline{X_k}" /> である。</li>
-                    <li>循環畳み込み <InlineMath math="(x \circledast h)_n = \sum_mx_mh_{n-m}" /> の DFT は成分ごとの積 <InlineMath math="X_kH_k" /> である。</li>
+                    <li>循環畳み込み <InlineMath math="\displaystyle (x \circledast h)_n = \sum_mx_mh_{n-m}" /> の DFT は成分ごとの積 <InlineMath math="X_kH_k" /> である。</li>
                     <li>パーセバルの等式 <InlineMath math="\sum|x_n|^2 = \frac{1}{N}\sum|X_k|^2" /> が成り立つ。</li>
                     <li>パワースペクトル <InlineMath math="|X_k|^2" /> は周波数ごとのエネルギーを表す。</li>
                 </ul>

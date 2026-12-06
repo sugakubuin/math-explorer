@@ -24,7 +24,7 @@ export default function WaveEquationSection() {
                 <BlockMath math="\hat{u}(\xi, t) = \cos(c\xi t)\hat{f}(\xi) + \frac{\sin(c\xi t)}{c\xi}\hat{g}(\xi)" />
                 <p>である。<InlineMath math="\cos(c\xi t) = \frac{1}{2}(e^{ic\xi t} + e^{-ic\xi t})" /> であり、<InlineMath math="e^{ia\xi}\hat{f}" /> は <InlineMath math="f(x + a)" /> の変換なので、第1項は <InlineMath math="\frac{1}{2}(f(x + ct) + f(x - ct))" /> の変換である。また</p>
                 <BlockMath math="\int_{-ct}^{ct}\frac{e^{-ix\xi}}{2c}\,dx = \frac{\sin(c\xi t)}{c\xi}" />
-                <p>なので、第2項は <InlineMath math="\frac{1}{2c}\mathbf{1}_{[-ct, ct]}" /> と <InlineMath math="g" /> の畳み込み <InlineMath math="\frac{1}{2c}\int_{x-ct}^{x+ct}g(y)\,dy" /> の変換である。</p>
+                <p>なので、第2項は <InlineMath math="\frac{1}{2c}\mathbf{1}_{[-ct, ct]}" /> と <InlineMath math="g" /> の畳み込み <InlineMath math="\displaystyle \frac{1}{2c}\int_{x-ct}^{x+ct}g(y)\,dy" /> の変換である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -100,7 +100,7 @@ export default function WaveEquationSection() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.2-4 (エネルギー保存の確認)">
-                <p><InlineMath math="|x| \le 1" /> で <InlineMath math="f(x) = (1 - x^2)^3" />、<InlineMath math="|x| > 1" /> で <InlineMath math="f = 0" /> とし、<InlineMath math="g = 0" /> とする。<InlineMath math="f'(x) = -6x(1 - x^2)^2" />、<InlineMath math="f''(x) = -6(1 - x^2)^2 + 24x^2(1 - x^2)" /> は <InlineMath math="x = \pm 1" /> で 0 なので、<InlineMath math="f \in C^2" /> である。<InlineMath math="t = 0" /> のエネルギーは、ベータ関数 <InlineMath math="\int_0^1x^2(1 - x^2)^4dx = \frac{1}{2}B(\frac{3}{2}, 5) = \frac{128}{3465}" /> を使って</p>
+                <p><InlineMath math="|x| \le 1" /> で <InlineMath math="f(x) = (1 - x^2)^3" />、<InlineMath math="|x| > 1" /> で <InlineMath math="f = 0" /> とし、<InlineMath math="g = 0" /> とする。<InlineMath math="f'(x) = -6x(1 - x^2)^2" />、<InlineMath math="f''(x) = -6(1 - x^2)^2 + 24x^2(1 - x^2)" /> は <InlineMath math="x = \pm 1" /> で 0 なので、<InlineMath math="f \in C^2" /> である。<InlineMath math="t = 0" /> のエネルギーは、ベータ関数 <InlineMath math="\displaystyle \int_0^1x^2(1 - x^2)^4dx = \frac{1}{2}B(\frac{3}{2}, 5) = \frac{128}{3465}" /> を使って</p>
                 <BlockMath math="\begin{aligned} E(0) &= \frac{c^2}{2}\int_{-1}^{1}36x^2(1 - x^2)^4\,dx \\ &= 36c^2\cdot\frac{128}{3465} = \frac{512c^2}{385} \end{aligned}" />
                 <p>である。<InlineMath math="t > 0" /> では <InlineMath math="u = \frac{1}{2}(f(x - ct) + f(x + ct))" /> なので、<InlineMath math="u_t" /> と <InlineMath math="u_x" /> を計算すると交差項 <InlineMath math="f'(x - ct)f'(x + ct)" /> が打ち消し合い</p>
                 <BlockMath math="u_t^2 + c^2u_x^2 = \frac{c^2}{2}\Big(f'(x - ct)^2 + f'(x + ct)^2\Big)" />

@@ -33,7 +33,7 @@ export default function CantorFunction() {
             <ContentBox type="example" title="Example 6.5-1 (基本定理が成り立たない例)">
                 <p>Proposition 6.5-1 より</p>
                 <BlockMath math="\int_0^1 c' \, d\lambda = 0 < 1 = c(1) - c(0)" />
-                <p>である。<InlineMath math="c" /> は単調増加なので、ルベーグの定理（Theorem 6.3-3）の不等式 <InlineMath math="\int_0^1 c' \le c(1) - c(0)" /> は成り立っているが、等号にはならない。Example 6.3-6 では跳びが原因であったが、<InlineMath math="c" /> は連続なので、増加はすべて零集合 <InlineMath math="C" /> の上で起きていることになる。</p>
+                <p>である。<InlineMath math="c" /> は単調増加なので、ルベーグの定理（Theorem 6.3-3）の不等式 <InlineMath math="\displaystyle \int_0^1 c' \le c(1) - c(0)" /> は成り立っているが、等号にはならない。Example 6.3-6 では跳びが原因であったが、<InlineMath math="c" /> は連続なので、増加はすべて零集合 <InlineMath math="C" /> の上で起きていることになる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -45,7 +45,7 @@ export default function CantorFunction() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>連続性と単調性は Proposition 1.5-1 であり、単調関数は有界変動である（Example 6.1-1）。<InlineMath math="c" /> が絶対連続ならば、Theorem 6.4-2 と Proposition 6.5-1 より <InlineMath math="c(1) - c(0) = \int_0^1 c' = 0" /> となり、<InlineMath math="c(1) - c(0) = 1" /> に矛盾する。</p>
+                <p>連続性と単調性は Proposition 1.5-1 であり、単調関数は有界変動である（Example 6.1-1）。<InlineMath math="c" /> が絶対連続ならば、Theorem 6.4-2 と Proposition 6.5-1 より <InlineMath math="\displaystyle c(1) - c(0) = \int_0^1 c' = 0" /> となり、<InlineMath math="c(1) - c(0) = 1" /> に矛盾する。</p>
                 <p>直接に示すこともできる。<InlineMath math="C_n" /> を構成する閉区間を <InlineMath math="[\alpha_j, \beta_j]" />（<InlineMath math="j = 1, \dots, 2^n" />）とすると、それらの長さの和は <InlineMath math="(2/3)^n" /> である。<InlineMath math="[0, 1]" /> からこれらを除いた部分は、それまでに取り除いた開区間の和であり、その上で <InlineMath math="c" /> は一定である。よって <InlineMath math="c" /> の増加はすべて <InlineMath math="C_n" /> の区間で起こり</p>
                 <BlockMath math="\sum_{j=1}^{2^n} (c(\beta_j) - c(\alpha_j)) = c(1) - c(0) = 1" />
                 <p>である。<InlineMath math="\delta > 0" /> に対して <InlineMath math="(2/3)^n < \delta" /> となる <InlineMath math="n" /> をとると、開区間 <InlineMath math="(\alpha_j, \beta_j)" /> は互いに素で長さの和が <InlineMath math="\delta" /> 未満であるのに、変化の和は <InlineMath math="1" /> である。よって <InlineMath math="\varepsilon = 1" /> に対して Definition 6.2-1 の <InlineMath math="\delta" /> は存在しない。</p>
@@ -77,7 +77,7 @@ export default function CantorFunction() {
 
             <ContentBox type="example" title="Example 6.5-3 (特異関数の例と非例)">
                 <p>(1) カントール関数 <InlineMath math="c" /> は、定数でない連続な単調増加関数で、Proposition 6.5-1 より a.e. で <InlineMath math="c' = 0" /> なので、特異関数である。</p>
-                <p>(2) <InlineMath math="f(x) = x + c(x)" /> は連続な単調増加関数であるが、<InlineMath math="c" /> が微分可能で <InlineMath math="c' = 0" /> となる点では <InlineMath math="f' = 1" /> なので、a.e. で <InlineMath math="f' = 1" /> である。よって <InlineMath math="f" /> は特異関数ではない。一方、<InlineMath math="\int_0^1 f' = 1 < 2 = f(1) - f(0)" /> なので、<InlineMath math="f" /> も絶対連続ではない。</p>
+                <p>(2) <InlineMath math="f(x) = x + c(x)" /> は連続な単調増加関数であるが、<InlineMath math="c" /> が微分可能で <InlineMath math="c' = 0" /> となる点では <InlineMath math="f' = 1" /> なので、a.e. で <InlineMath math="f' = 1" /> である。よって <InlineMath math="f" /> は特異関数ではない。一方、<InlineMath math="\displaystyle \int_0^1 f' = 1 < 2 = f(1) - f(0)" /> なので、<InlineMath math="f" /> も絶対連続ではない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -91,7 +91,7 @@ export default function CantorFunction() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>ルベーグの定理（Theorem 6.3-3）より <InlineMath math="f'" /> は a.e. で存在し、非負かつ可積分なので <InlineMath math="f_{ac}" /> が定まる。Theorem 6.4-1 より <InlineMath math="f_{ac}" /> は絶対連続で、a.e. で <InlineMath math="f_{ac}' = f'" /> である。<InlineMath math="f' \ge 0" /> より <InlineMath math="f_{ac}" /> は単調増加である。<InlineMath math="f_s" /> は連続関数の差なので連続であり、a.e. で <InlineMath math="f_s' = f' - f' = 0" /> である。単調性を示す。<InlineMath math="a \le x < y \le b" /> について、Theorem 6.3-3 を区間 <InlineMath math="[x, y]" /> に適用すると <InlineMath math="\int_x^y f' \le f(y) - f(x)" /> なので</p>
+                <p>ルベーグの定理（Theorem 6.3-3）より <InlineMath math="f'" /> は a.e. で存在し、非負かつ可積分なので <InlineMath math="f_{ac}" /> が定まる。Theorem 6.4-1 より <InlineMath math="f_{ac}" /> は絶対連続で、a.e. で <InlineMath math="f_{ac}' = f'" /> である。<InlineMath math="f' \ge 0" /> より <InlineMath math="f_{ac}" /> は単調増加である。<InlineMath math="f_s" /> は連続関数の差なので連続であり、a.e. で <InlineMath math="f_s' = f' - f' = 0" /> である。単調性を示す。<InlineMath math="a \le x < y \le b" /> について、Theorem 6.3-3 を区間 <InlineMath math="[x, y]" /> に適用すると <InlineMath math="\displaystyle \int_x^y f' \le f(y) - f(x)" /> なので</p>
                 <BlockMath math="f_s(y) - f_s(x) = f(y) - f(x) - \int_x^y f' \, d\lambda \ge 0" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -117,7 +117,7 @@ export default function CantorFunction() {
 
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>カントール関数は連続な単調増加関数で、a.e. で導関数が <InlineMath math="0" /> なので <InlineMath math="\int_0^1 c' = 0 < 1 = c(1) - c(0)" /> となる。</li>
+                    <li>カントール関数は連続な単調増加関数で、a.e. で導関数が <InlineMath math="0" /> なので <InlineMath math="\displaystyle \int_0^1 c' = 0 < 1 = c(1) - c(0)" /> となる。</li>
                     <li>カントール関数は有界変動だが絶対連続ではなく、長さの和が <InlineMath math="(2/3)^n" /> の区間の上で全体の増加 <InlineMath math="1" /> が起こる。</li>
                     <li>定数でない連続な単調関数で導関数が a.e. で <InlineMath math="0" /> のものを特異関数といい、連続な単調増加関数は絶対連続関数と（定数または）特異関数の和に分解される。</li>
                 </ul>

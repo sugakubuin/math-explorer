@@ -22,14 +22,14 @@ export default function LaplaceODESection() {
                 <BlockMath math="\begin{aligned} &y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = g(t), \\ &y^{(j)}(0) = y_j\ (0 \le j \le n-1) \end{aligned}" />
                 <p>の解 <InlineMath math="y" />（<InlineMath math="y^{(n-1)}" /> まで連続で、<InlineMath math="y^{(n)}" /> は区分的に連続）について、<InlineMath math="y, y', \ldots, y^{(n)}" /> はすべて指数位数であり、その変換は</p>
                 <BlockMath math="Y(s) = \frac{G(s) + q(s)}{p(s)}" />
-                <p>で与えられる。ここで <InlineMath math="a_n = 1" /> として <InlineMath math="q(s) = \sum_{k=1}^{n}a_k\sum_{j=0}^{k-1}s^{k-1-j}y_j" /> は初期値で決まる多項式である。</p>
+                <p>で与えられる。ここで <InlineMath math="a_n = 1" /> として <InlineMath math="\displaystyle q(s) = \sum_{k=1}^{n}a_k\sum_{j=0}^{k-1}s^{k-1-j}y_j" /> は初期値で決まる多項式である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><b>Step 1（指数位数）</b>：<InlineMath math="\mathbf{z} = (y, y', \ldots, y^{(n-1)})" /> とおくと、ある定数行列 <InlineMath math="A" /> について <InlineMath math="\mathbf{z}' = A\mathbf{z} + g\mathbf{e}_n" /> である。<InlineMath math="|g(t)| \le Me^{\alpha t}" />（<InlineMath math="\alpha > 0" /> としてよい）とし、<InlineMath math="k = \|A\|" /> とおく。積分形に直すと</p>
                 <BlockMath math="|\mathbf{z}(t)| \le |\mathbf{z}(0)| + \frac{M}{\alpha}e^{\alpha t} + \int_0^tk|\mathbf{z}(\tau)|\,d\tau" />
-                <p>であり、右辺の最初の2項は <InlineMath math="t" /> について単調増加なので、グロンウォールの不等式（2-6 微分方程式I）より <InlineMath math="|\mathbf{z}(t)| \le \big(|\mathbf{z}(0)| + M/\alpha\big)e^{(\alpha + k)t}" /> である。<InlineMath math="y^{(n)} = g - \sum_{j<n}a_jy^{(j)}" /> も指数位数である。</p>
-                <p><b>Step 2（変換）</b>：微分法則（Proposition 6.2-1）より <InlineMath math="\mathcal{L}[y^{(k)}] = s^kY - \sum_{j=0}^{k-1}s^{k-1-j}y_j" /> である。方程式の両辺を変換して <InlineMath math="a_k" /> を掛けて足すと <InlineMath math="p(s)Y(s) - q(s) = G(s)" /> となり、主張を得る。</p>
+                <p>であり、右辺の最初の2項は <InlineMath math="t" /> について単調増加なので、グロンウォールの不等式（2-6 微分方程式I）より <InlineMath math="|\mathbf{z}(t)| \le \big(|\mathbf{z}(0)| + M/\alpha\big)e^{(\alpha + k)t}" /> である。<InlineMath math="\displaystyle y^{(n)} = g - \sum_{j<n}a_jy^{(j)}" /> も指数位数である。</p>
+                <p><b>Step 2（変換）</b>：微分法則（Proposition 6.2-1）より <InlineMath math="\displaystyle \mathcal{L}[y^{(k)}] = s^kY - \sum_{j=0}^{k-1}s^{k-1-j}y_j" /> である。方程式の両辺を変換して <InlineMath math="a_k" /> を掛けて足すと <InlineMath math="p(s)Y(s) - q(s) = G(s)" /> となり、主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

@@ -6,147 +6,111 @@ export default function FundamentalTheoremOfCoveringSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                被覆空間の理論の集大成とも言えるのが「被覆空間の分類定理」です。これは、空間の幾何学的な被覆構造と、基本群という代数的な群の部分群構造が完全に一対一に対応することを示す、極めて美しい定理です。
+                この節では、被覆空間の理論の主定理を証明します。弧状連結な被覆空間は、底空間の基本群の部分群と、一対一に対応します。体論のガロア理論で、中間体と、ガロア群の部分群が対応するのと、よく似た構造です。以下、底空間 <InlineMath math="X" /> は、弧状連結、局所弧状連結、半局所単連結とし、基点 <InlineMath math="x_0 \in X" /> を固定して、<InlineMath math="G = \pi_1(X, x_0)" /> と書きます。被覆空間は、弧状連結なものを考えます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">被覆空間の基本定理の主張</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">被覆空間と部分群の対応</h2>
 
             <p className="leading-relaxed">
-                底空間が「よい」空間であれば、その基本群の部分群を調べるだけで、どのような被覆空間が存在するかを完全に分類することができます。
+                部分群 <InlineMath math="H \subset G" /> に対応する被覆空間は、普遍被覆空間を <InlineMath math="H" /> で割って構成します。まず、普遍被覆空間への <InlineMath math="G" /> の作用を整理します。
             </p>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 7.3-1 (被覆空間の分類定理 / ガロア対応)"
-            >
-                <p>
-                    <InlineMath math="X" /> を弧状連結、局所弧状連結、かつ半局所単連結な位相空間とする。このとき、基点付きの被覆空間 <InlineMath math="(\tilde{X}, \tilde{x}_0)" /> の同型類と、基本群 <InlineMath math="\pi_1(X, x_0)" /> の部分群 <InlineMath math="H" /> との間に、次のような<strong>1対1の対応（全単射）</strong>が存在する。
-                </p>
-                <BlockMath math="(\tilde{X}, \tilde{x}_0) \longleftrightarrow H := p_*(\pi_1(\tilde{X}, \tilde{x}_0))" />
-                <p>
-                    さらに、この対応は包含関係を逆転させる反順序同型である。すなわち、被覆空間 <InlineMath math="\tilde{X}_1" /> が <InlineMath math="\tilde{X}_2" /> を被覆する（<InlineMath math="\tilde{X}_1" /> がより「大きい」被覆である）ための必要十分条件は、対応する部分群が <InlineMath math="H_1 \subset H_2" /> を満たすことである。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-1 (普遍被覆空間への基本群の作用)">
+                <p><InlineMath math="q : \tilde{X} \to X" /> を普遍被覆、<InlineMath math="\tilde{x}_0 \in q^{-1}(x_0)" /> とする。各 <InlineMath math="g \in G" /> に対し、<InlineMath math="\varphi_g(\tilde{x}_0) = \tilde{x}_0 \cdot g" /> を満たす被覆変換 <InlineMath math="\varphi_g" /> がただ 1 つ存在し、<InlineMath math="g \mapsto \varphi_g" /> は群の同型 <InlineMath math="G \cong \mathrm{Deck}(q)" /> である。さらに、<InlineMath math="\mathrm{Deck}(q)" /> は各ファイバーに、単純推移的に作用する。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    <strong>全射性：</strong><br />
-                    任意の部分群 <InlineMath math="H \leq \pi_1(X, x_0)" /> が与えられたとき、それに対応する被覆空間を構成する。<InlineMath math="X" /> の普遍被覆空間 <InlineMath math="\tilde{X}_{\mathrm{univ}}" />（これは道のホモトピー類の空間として構成できる）を考える。<InlineMath math="\tilde{X}_{\mathrm{univ}}" /> 上で、<InlineMath math="H" /> による同値関係 <InlineMath math="\sim_H" /> を次のように定める：2つの道 <InlineMath math="\gamma, \delta" /> に対して、<InlineMath math="[\gamma] \sim_H [\delta]" /> <InlineMath math="\iff" /> <InlineMath math="[\gamma * \bar{\delta}] \in H" />。
-                    この同値関係による商空間 <InlineMath math="\tilde{X}_H = \tilde{X}_{\mathrm{univ}} / \sim_H" /> を考えると、これが被覆空間となり、その基本群の像がちょうど <InlineMath math="H" /> に一致する。
-                </p>
-                <p>
-                    <strong>単射性：</strong><br />
-                    基本群の像として同じ部分群 <InlineMath math="H" /> を持つ2つの被覆空間 <InlineMath math="\tilde{X}_1, \tilde{X}_2" /> があったとする。このとき、持ち上げ定理（Theorem 6.3-1）により、互いに相手の中への持ち上げ（被覆写像）が存在し、それらが互いに逆となる同型写像を与える。したがって、同じ部分群に対応する被覆空間は同型である。
-                </p>
-                <p>
-                    <strong>反順序：</strong><br />
-                    <InlineMath math="\tilde{X}_1" /> から <InlineMath math="\tilde{X}_2" /> への被覆写像が存在すれば、基本群の像の包含関係 <InlineMath math="H_1 \subset H_2" /> が成り立つ。逆も持ち上げ定理により直ちに従う。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\tilde{X}" /> が単連結であるから、<InlineMath math="H = q_*\pi_1(\tilde{X}, \tilde{x}_0) = 1" /> は正規部分群である。Theorem 7.1-2 により、<InlineMath math="q" /> は正規被覆で、<InlineMath math="\mathrm{Deck}(q) \cong N(1)/1 = G" /> で、この同型は <InlineMath math="g \mapsto \varphi_g" /> で与えられる（Theorem 7.1-2 の証明）。正規被覆であるから、推移的で、Proposition 7.1-1 により、不動点をもたないから自由に作用する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 7.3-1 (<InlineMath math="S^1" /> の被覆空間の分類)</span>}
-            >
-                <p>
-                    円周 <InlineMath math="S^1" /> の基本群は <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> である。群 <InlineMath math="\mathbb{Z}" /> の部分群は、<InlineMath math="\{0\}" /> と <InlineMath math="n\mathbb{Z}" />（<InlineMath math="n \geq 1" />）の形のものに完全に分類される。
-                </p>
-                <p>
-                    分類定理によれば、<InlineMath math="S^1" /> の連結な被覆空間はこれらの部分群と1対1に対応する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>部分群 <InlineMath math="\{0\}" /> に対応する被覆空間：<InlineMath math="\pi_1" /> の像が自明なので、これは<strong>普遍被覆空間</strong>の実数直線 <InlineMath math="\mathbb{R}" /> である。</li>
-                    <li>部分群 <InlineMath math="n\mathbb{Z}" /> に対応する被覆空間：これは <InlineMath math="n" /> 乗写像 <InlineMath math="z \mapsto z^n" /> による <InlineMath math="S^1" /> 自身の <strong><InlineMath math="n" />-重被覆</strong> である。</li>
-                </ul>
-                <p>
-                    これ以外に <InlineMath math="S^1" /> の（連結な）被覆空間は存在しないことが、代数的な部分群の分類から結論づけられる。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ガロア対応と正規被覆の対応</h2>
-
             <p className="leading-relaxed">
-                被覆空間が正規被覆であるという条件は、部分群が正規部分群であるという条件と完全に対応します。
+                直前の結果を、具体例で確かめます。
             </p>
 
-            <ContentBox
-                type="corollary"
-                title="Corollary 7.3-1 (正規被覆と正規部分群の対応)"
-            >
-                <p>
-                    上の分類定理（ガロア対応）において、被覆空間 <InlineMath math="\tilde{X}" /> が<strong>正規被覆</strong>であるための必要十分条件は、対応する部分群 <InlineMath math="H = p_*(\pi_1(\tilde{X}))" /> が <InlineMath math="\pi_1(X)" /> の<strong>正規部分群</strong>であることである。
-                </p>
-                <p>
-                    さらにこのとき、被覆変換群 <InlineMath math="\mathrm{Deck}(\tilde{X}/X)" /> は剰余群と同型になる。
-                    <BlockMath math="\mathrm{Deck}(\tilde{X}/X) \cong \pi_1(X) / H" />
-                </p>
+            <ContentBox type="example" title="Example 7.3-1 (円周の場合)">
+                <p><InlineMath math="X = S^1" />、<InlineMath math="\tilde{X} = \mathbb{R}" /> では、<InlineMath math="G = \mathbb{Z}" /> で、<InlineMath math="n \in \mathbb{Z}" /> に対応する <InlineMath math="\varphi_n" /> は、平行移動 <InlineMath math="t \mapsto t + n" /> である（Example 7.1-1）。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    正規被覆の定義（Definition 7.1-2）そのものが、「<InlineMath math="p_*(\pi_1(\tilde{X}))" /> が正規部分群である」という条件であった。
-                </p>
-                <p>
-                    被覆変換群が剰余群と同型になることについて：<InlineMath math="X" /> のループ <InlineMath math="\gamma" /> を持ち上げると、その終点の移動が被覆変換を引き起こす。この対応 <InlineMath math="\pi_1(X) \to \mathrm{Deck}(\tilde{X}/X)" /> は全射準同型となる。
-                    この準同型の核（すなわち持ち上げが閉じたループになるような <InlineMath math="X" /> のループ全体）は、まさに <InlineMath math="p_*(\pi_1(\tilde{X})) = H" /> に他ならない。準同型定理より <InlineMath math="\pi_1(X) / H \cong \mathrm{Deck}(\tilde{X}/X)" /> を得る。
-                </p>
+            <p className="leading-relaxed">
+                この作用を用いて、部分群に対応する被覆空間を構成します。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 7.3-1 (被覆空間の基本定理)">
+                <p>弧状連結、局所弧状連結、半局所単連結な空間 <InlineMath math="X" /> について、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="G = \pi_1(X, x_0)" /> の任意の部分群 <InlineMath math="H" /> に対し、弧状連結な被覆写像 <InlineMath math="p_H : E_H \to X" /> と <InlineMath math="e_H \in p_H^{-1}(x_0)" /> で、次を満たすものが存在する。</p>
+                <BlockMath math="(p_H)_*\,\pi_1(E_H, e_H) = H" />
+                <p className="mt-2">(2) 2 つの弧状連結な被覆写像 <InlineMath math="p : E \to X" />、<InlineMath math="p' : E' \to X" /> と、<InlineMath math="e_0 \in p^{-1}(x_0)" />、<InlineMath math="e'_0 \in p'^{-1}(x_0)" /> について、<InlineMath math="p_*\pi_1(E, e_0) = p'_*\pi_1(E', e'_0)" /> ならば、<InlineMath math="p' \circ h = p" />、<InlineMath math="h(e_0) = e'_0" /> を満たす同相写像 <InlineMath math="h : E \to E'" /> が、ただ 1 つ存在する。</p>
+                <p className="mt-2">したがって、基点つきの弧状連結な被覆空間の同型類は、<InlineMath math="G" /> の部分群と、一対一に対応する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>(2) の証明。</b> <InlineMath math="E, E'" /> は弧状連結で、局所弧状連結（<InlineMath math="p, p'" /> が局所同相で、<InlineMath math="X" /> が局所弧状連結）である。<InlineMath math="p_*\pi_1(E, e_0) \subset p'_*\pi_1(E', e'_0)" /> であるから、Theorem 6.3-1 により、<InlineMath math="p" /> の持ち上げ <InlineMath math="h : E \to E'" />（<InlineMath math="p' \circ h = p" />、<InlineMath math="h(e_0) = e'_0" />）が存在する。逆向きにも、<InlineMath math="h' : E' \to E" />（<InlineMath math="p \circ h' = p'" />、<InlineMath math="h'(e'_0) = e_0" />）が存在する。<InlineMath math="h' \circ h" /> は <InlineMath math="p" /> の持ち上げで <InlineMath math="e_0" /> を固定するから、恒等写像（Lemma 6.2-1）である。同様に <InlineMath math="h \circ h' = \mathrm{id}" /> で、<InlineMath math="h" /> は同相写像である。一意性は Lemma 6.2-1 による。</p>
+                <p className="mt-4"><b>(1) の証明。</b> Theorem 7.2-2 により、普遍被覆 <InlineMath math="q : \tilde{X} \to X" /> が存在する。Lemma 7.3-1 により、<InlineMath math="G" /> は <InlineMath math="\tilde{X}" /> に、被覆変換として作用する。<InlineMath math="H \subset G" /> に対し、軌道空間 <InlineMath math="E_H = \tilde{X}/H" />（<InlineMath math="\tilde{x} \sim \varphi_h(\tilde{x})" />、<InlineMath math="h \in H" />）をとり、<InlineMath math="\pi : \tilde{X} \to E_H" /> を商写像とする。<InlineMath math="q \circ \varphi_h = q" /> であるから、<InlineMath math="q" /> は <InlineMath math="p_H : E_H \to X" /> を導く。</p>
+                <p className="mt-4"><InlineMath math="p_H" /> が被覆写像であることを示す。<InlineMath math="x \in X" /> に対し、弧状連結で、<InlineMath math="q" /> に関して均等に被覆される開近傍 <InlineMath math="U" /> をとる（<InlineMath math="X" /> が局所弧状連結であるから可能）。<InlineMath math="q^{-1}(U)" /> の葉 <InlineMath math="\tilde{V}_\alpha" /> は、<InlineMath math="U" /> と同相で弧状連結であるから、<InlineMath math="q^{-1}(U)" /> の弧状連結成分である。被覆変換は弧状連結成分を弧状連結成分に移すから、<InlineMath math="G" /> は葉の集合に作用し、ファイバー上の単純推移性（Lemma 7.3-1）により、この作用も単純推移的である。</p>
+                <p className="mt-4">商写像 <InlineMath math="\pi" /> は開写像である（開集合 <InlineMath math="W" /> に対し、<InlineMath math="\displaystyle \pi^{-1}(\pi(W)) = \bigcup_{h \in H} \varphi_h(W)" /> が開集合）。各葉 <InlineMath math="\tilde{V}_\alpha" /> について、<InlineMath math="\pi|_{\tilde{V}_\alpha}" /> は単射である（<InlineMath math="\tilde{V}_\alpha" /> の 2 点が同じ <InlineMath math="H" />-軌道に属せば、<InlineMath math="h \in H" /> について <InlineMath math="\varphi_h(\tilde{V}_\alpha) \cap \tilde{V}_\alpha \ne \emptyset" /> で、葉への作用が自由であるから <InlineMath math="h = 1" />）。したがって、<InlineMath math="\pi(\tilde{V}_\alpha)" /> は <InlineMath math="E_H" /> の開集合で、<InlineMath math="p_H" /> により <InlineMath math="U" /> に同相に写される。2 つの葉 <InlineMath math="\tilde{V}_\alpha, \tilde{V}_\beta" /> の像は、<InlineMath math="H" /> の作用で移り合うとき一致し、そうでないとき互いに素である。よって <InlineMath math="p_H^{-1}(U)" /> は、<InlineMath math="U" /> と同相な互いに素な開集合の和で、<InlineMath math="p_H" /> は被覆写像である。<InlineMath math="E_H" /> は、弧状連結な <InlineMath math="\tilde{X}" /> の像であるから、弧状連結である。</p>
+                <p className="mt-4">最後に、<InlineMath math="e_H = \pi(\tilde{x}_0)" /> として、<InlineMath math="(p_H)_*\pi_1(E_H, e_H) = H" /> を示す。<InlineMath math="g = [\gamma] \in G" /> に対し、<InlineMath math="\gamma" /> の <InlineMath math="e_H" /> を始点とする持ち上げが閉じるのは、<InlineMath math="\gamma" /> の <InlineMath math="\tilde{x}_0" /> を始点とする持ち上げ <InlineMath math="\tilde{\gamma}" /> の終点 <InlineMath math="\tilde{x}_0 \cdot g = \varphi_g(\tilde{x}_0)" /> が、<InlineMath math="\tilde{x}_0" /> と同じ <InlineMath math="H" />-軌道に属するとき、すなわち <InlineMath math="\varphi_g(\tilde{x}_0) = \varphi_h(\tilde{x}_0)" />（<InlineMath math="h \in H" />）となるときで、自由性により <InlineMath math="g = h \in H" /> と同値である。<InlineMath math="(p_H)_*\pi_1(E_H, e_H)" /> は、持ち上げが閉じるループの類全体（Theorem 6.2-3 の証明）であるから、<InlineMath math="H" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 7.3-2 (<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" /> から正規被覆)</span>}
-            >
-                <p>
-                    <InlineMath math="S^1" /> の <InlineMath math="n" />-重被覆 <InlineMath math="z \mapsto z^n" /> に対応する部分群は <InlineMath math="n\mathbb{Z}" /> である。
-                    <InlineMath math="\mathbb{Z}" /> は可換群なので、その任意の部分群 <InlineMath math="n\mathbb{Z}" /> は正規部分群（<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" />）である。
-                </p>
-                <p>
-                    したがって、この被覆は正規被覆であり、被覆変換群は <InlineMath math="\mathbb{Z} / n\mathbb{Z}" /> に同型となる。
-                    実際、この被覆の被覆変換は <InlineMath math="z \mapsto e^{2\pi i k / n} z" /> （<InlineMath math="k = 0, \ldots, n-1" />）という <InlineMath math="n" /> 個の回転であり、巡回群 <InlineMath math="\mathbb{Z} / n\mathbb{Z}" /> をなしていることが確認できる。
-                </p>
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-2 (円周の被覆空間の分類)">
+                <p><InlineMath math="\pi_1(S^1) = \mathbb{Z}" /> の部分群は、<InlineMath math="n\mathbb{Z}" />（<InlineMath math="n \geqq 0" />）である。Theorem 7.3-1 により、<InlineMath math="S^1" /> の弧状連結な被覆空間は、<InlineMath math="n = 0" /> のとき <InlineMath math="\mathbb{R}" />、<InlineMath math="n \geqq 1" /> のとき <InlineMath math="p_n : S^1 \to S^1" />、<InlineMath math="z \mapsto z^n" /> に限る。実際、<InlineMath math="p_{n*}\pi_1(S^1) = n\mathbb{Z}" /> である。Theorem 6.2-3 により葉の数は指数 <InlineMath math="[\mathbb{Z} : n\mathbb{Z}] = n" /> で、<InlineMath math="n = 0" /> のとき無限である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">部分群の性質と被覆空間の性質</h2>
+
+            <p className="leading-relaxed">
+                部分群の包含関係と、正規性も、被覆空間の言葉に翻訳されます。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 7.3-1 (部分群の性質と被覆空間の性質)">
+                <p>Theorem 7.3-1 の対応 <InlineMath math="H \leftrightarrow (E_H, p_H)" /> について、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="p_H" /> の葉の数は、指数 <InlineMath math="[G : H]" /> に等しい。</p>
+                <p className="mt-2">(2) <InlineMath math="p_H" /> が正規被覆であるための必要十分条件は、<InlineMath math="H" /> が <InlineMath math="G" /> の正規部分群であることで、このとき <InlineMath math="\mathrm{Deck}(p_H) \cong G/H" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="H \subset H'" /> のとき、<InlineMath math="p_H = p_{H'} \circ r" /> を満たす連続写像 <InlineMath math="r : E_H \to E_{H'}" />（<InlineMath math="r(e_H) = e_{H'}" />）が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) は Theorem 6.2-3 による。(2) は Theorem 7.1-2 による。</p>
+                <p className="mt-4">(3) <InlineMath math="E_H" /> は弧状連結かつ局所弧状連結で、<InlineMath math="(p_H)_*\pi_1(E_H, e_H) = H \subset H' = (p_{H'})_*\pi_1(E_{H'}, e_{H'})" /> であるから、Theorem 6.3-1 により、<InlineMath math="p_H" /> の <InlineMath math="p_{H'}" /> に関する持ち上げ <InlineMath math="r" /> が存在する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                最後に、この理論が代数学のガロア理論とどのように結びついているかについて触れておきましょう。
+                直前の結果を、具体例で確かめます。
             </p>
 
-            <ContentBox
-                type="remark"
-                title="体論のガロア理論との類比"
-            >
-                <p>
-                    定理の名称にもなっている通り、被覆空間の分類定理は「方程式のガロア理論」と驚くほど類似しています。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>空間の被覆 <InlineMath math="\tilde{X} \to X" /> は、体の拡大 <InlineMath math="L / K" /> に対応します。</li>
-                    <li>被覆変換群 <InlineMath math="\mathrm{Deck}(\tilde{X}/X)" /> は、ガロア群 <InlineMath math="\mathrm{Gal}(L/K)" /> に対応します。</li>
-                    <li>普遍被覆空間 <InlineMath math="\tilde{X}_{\mathrm{univ}}" /> は、代数的閉包 <InlineMath math="\bar{K}" /> あるいは分離閉包に対応します。</li>
-                    <li>正規被覆は、正規拡大（ガロア拡大）に対応します。</li>
-                </ul>
-                <p>
-                    この類似性は単なる偶然ではなく、圏論的な枠組み（グロタンディークのガロア理論）において、位相空間の被覆も体の拡大も全く同じ抽象的な構造（ガロア圏）として統一的に理解できることが知られています。
-                </p>
+            <ContentBox type="example" title="Example 7.3-3 (射影平面とトーラスの被覆)">
+                <p><InlineMath math="\mathbb{R}P^2" /> では <InlineMath math="G = \mathbb{Z}/2\mathbb{Z}" /> の部分群は <InlineMath math="1" /> と <InlineMath math="G" /> だけで、弧状連結な被覆空間は、<InlineMath math="S^2 \to \mathbb{R}P^2" /> と、恒等写像 <InlineMath math="\mathbb{R}P^2 \to \mathbb{R}P^2" /> に限る。トーラス <InlineMath math="T^2" /> では <InlineMath math="G = \mathbb{Z}^2" /> で、指数 <InlineMath math="n" /> の部分群は <InlineMath math="\mathbb{Z}^2" /> の部分格子で、それぞれが <InlineMath math="T^2" /> の <InlineMath math="n" /> 重被覆（トーラス）に対応する。ランク 1 の部分群 <InlineMath math="\mathbb{Z}" /> は、円柱 <InlineMath math="S^1 \times \mathbb{R}" /> に、自明な部分群は <InlineMath math="\mathbb{R}^2" /> に対応する。<InlineMath math="\mathbb{Z}^2" /> は可換であるから、これらはすべて正規被覆である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="体論のガロア理論との類比">
+                <p>Theorem 7.3-1 と Corollary 7.3-1 は、体論のガロア理論の基本定理とよく似ています。底空間 <InlineMath math="X" /> が基礎体、普遍被覆空間が体の分離閉包、被覆変換群 <InlineMath math="\pi_1(X)" /> が絶対ガロア群、被覆空間が中間体、被覆の葉の数が拡大次数、正規被覆がガロア拡大に対応します。この類似は、代数幾何学の étale 基本群で、厳密な形になります。また、基本群が非可換でも、この対応は成り立ち、被覆空間の理論は、群論の部分群の構造を、位相的に実現する道具となります。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>被覆空間の分類定理（ガロア対応）により、被覆空間の同型類と基本群の部分群が1対1に対応する。</li>
-                    <li>包含関係は逆転し、部分群が小さいほど被覆空間は「大きく」なる。自明な部分群に対応するのが最大の被覆である普遍被覆である。</li>
-                    <li>被覆が正規被覆であることと、対応する部分群が正規部分群であることは同値であり、このとき被覆変換群は剰余群 <InlineMath math="\pi_1(X) / H" /> と同型になる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="G = \pi_1(X, x_0)" /> は、普遍被覆空間に、単純推移的に作用する（Lemma 7.3-1）。</li>
+                    <li>基点つきの弧状連結な被覆空間の同型類は、<InlineMath math="G" /> の部分群と一対一に対応する。部分群 <InlineMath math="H" /> に対応する被覆空間は、普遍被覆空間の商 <InlineMath math="\tilde{X}/H" /> である（Theorem 7.3-1）。</li>
+                    <li>葉の数は指数、正規被覆は正規部分群に対応し、被覆変換群は <InlineMath math="G/H" /> である（Corollary 7.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

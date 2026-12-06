@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -26,11 +26,11 @@ export default function OrderProperties() {
                 <ol className="list-decimal list-inside space-y-6 mt-4 ml-2">
                     <li>
                         <strong>最大元（Greatest Element）:</strong><br />
-                        すべての <InlineMath math="x \in A" /> に対して <InlineMath math="x \leq a" /> が成り立つとき、<InlineMath math="a" /> を <InlineMath math="A" /> の<strong>最大元</strong>という。
+                        すべての <InlineMath math="x \in A" /> に対して<BlockMath math="x \leq a" />が成り立つとき、<InlineMath math="a" /> を <InlineMath math="A" /> の<strong>最大元</strong>という。
                     </li>
                     <li>
                         <strong>最小元（Least Element）:</strong><br />
-                        すべての <InlineMath math="x \in A" /> に対して <InlineMath math="a \leq x" /> が成り立つとき、<InlineMath math="a" /> を <InlineMath math="A" /> の<strong>最小元</strong>という。
+                        すべての <InlineMath math="x \in A" /> に対して<BlockMath math="a \leq x" />が成り立つとき、<InlineMath math="a" /> を <InlineMath math="A" /> の<strong>最小元</strong>という。
                     </li>
                     <li>
                         <strong>極大元（Maximal Element）:</strong><br />
@@ -122,7 +122,7 @@ export default function OrderProperties() {
                 <ol className="list-decimal list-inside space-y-6 mt-4 ml-2">
                     <li>
                         <strong>上界（Upper Bound）:</strong><br />
-                        元 <InlineMath math="u \in P" /> が、すべての <InlineMath math="x \in A" /> に対して <InlineMath math="x \leq u" /> を満たすとき、<InlineMath math="u" /> を <InlineMath math="A" /> の<strong>上界</strong>という。
+                        元 <InlineMath math="u \in P" /> が、すべての <InlineMath math="x \in A" /> に対して<BlockMath math="x \leq u" />を満たすとき、<InlineMath math="u" /> を <InlineMath math="A" /> の<strong>上界</strong>という。
                     </li>
                     <li>
                         <strong>上限（Supremum / Least Upper Bound）:</strong><br />
@@ -130,7 +130,7 @@ export default function OrderProperties() {
                     </li>
                     <li>
                         <strong>下界（Lower Bound）:</strong><br />
-                        元 <InlineMath math="l \in P" /> が、すべての <InlineMath math="x \in A" /> に対して <InlineMath math="l \leq x" /> を満たすとき、<InlineMath math="l" /> を <InlineMath math="A" /> の<strong>下界</strong>という。
+                        元 <InlineMath math="l \in P" /> が、すべての <InlineMath math="x \in A" /> に対して<BlockMath math="l \leq x" />を満たすとき、<InlineMath math="l" /> を <InlineMath math="A" /> の<strong>下界</strong>という。
                     </li>
                     <li>
                         <strong>下限（Infimum / Greatest Lower Bound）:</strong><br />

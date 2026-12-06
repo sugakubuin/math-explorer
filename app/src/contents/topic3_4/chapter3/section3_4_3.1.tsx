@@ -14,7 +14,7 @@ export default function FourierTransformDefinitionAndProperties() {
             <h2 className="text-2xl font-bold mt-8 mb-6">定義とリーマン＝ルベーグの補題</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="L^1(\mathbb{R})" /> は <InlineMath math="\mathbb{R}" /> 上のルベーグ可積分関数の全体（ほとんど至るところ等しい関数は同一視）で、ノルムは <InlineMath math="\|f\|_1 = \int_{\mathbb{R}}|f|\,dx" /> です。<InlineMath math="|e^{-ix\xi}| = 1" /> なので、次の積分は絶対収束します。
+                <InlineMath math="L^1(\mathbb{R})" /> は <InlineMath math="\mathbb{R}" /> 上のルベーグ可積分関数の全体（ほとんど至るところ等しい関数は同一視）で、ノルムは <InlineMath math="\displaystyle \|f\|_1 = \int_{\mathbb{R}}|f|\,dx" /> です。<InlineMath math="|e^{-ix\xi}| = 1" /> なので、次の積分は絶対収束します。
             </p>
 
             <ContentBox type="definition" title="Definition 3.1-1 (フーリエ変換)">
@@ -53,7 +53,7 @@ export default function FourierTransformDefinitionAndProperties() {
                 <p>であり、右辺は <InlineMath math="\xi" /> によらない。被積分関数は <InlineMath math="2|f|" /> で抑えられ、<InlineMath math="h \to 0" /> で各点で 0 に収束するので、優収束定理（3-3 測度論）より右辺は 0 に収束する。</p>
                 <p>(3) まず <InlineMath math="f = \mathbf{1}_{[\alpha,\beta]}" /> のとき、<InlineMath math="\xi \neq 0" /> で</p>
                 <BlockMath math="|\hat{f}(\xi)| = \left|\frac{e^{-i\alpha\xi} - e^{-i\beta\xi}}{i\xi}\right| \le \frac{2}{|\xi|}" />
-                <p>なので主張が成り立つ。線形性から、階段関数（区間の定義関数の有限一次結合）でも成り立つ。階段関数は <InlineMath math="L^1(\mathbb{R})" /> で稠密である（3-3 測度論）。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\|f - s\|_1 < \varepsilon" /> となる階段関数 <InlineMath math="s" /> を取ると、(1) より <InlineMath math="|\hat{f}(\xi)| \le \varepsilon + |\hat{s}(\xi)|" /> なので、<InlineMath math="\limsup_{|\xi|\to\infty}|\hat{f}(\xi)| \le \varepsilon" /> である。</p>
+                <p>なので主張が成り立つ。線形性から、階段関数（区間の定義関数の有限一次結合）でも成り立つ。階段関数は <InlineMath math="L^1(\mathbb{R})" /> で稠密である（3-3 測度論）。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\|f - s\|_1 < \varepsilon" /> となる階段関数 <InlineMath math="s" /> を取ると、(1) より <InlineMath math="|\hat{f}(\xi)| \le \varepsilon + |\hat{s}(\xi)|" /> なので、<InlineMath math="\displaystyle \limsup_{|\xi|\to\infty}|\hat{f}(\xi)| \le \varepsilon" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -70,7 +70,7 @@ export default function FourierTransformDefinitionAndProperties() {
             </p>
 
             <ContentBox type="remark" title="フーリエ級数からの移行">
-                <p><InlineMath math="f" /> が <InlineMath math="[-L, L]" /> の外で 0 であるとし、周期 <InlineMath math="2L" /> に延長して展開すると、係数は <InlineMath math="c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx = \frac{1}{2L}\hat{f}(\xi_n)" />（<InlineMath math="\xi_n = n\pi/L" />）です。よって <InlineMath math="\Delta\xi = \pi/L" /> とすると</p>
+                <p><InlineMath math="f" /> が <InlineMath math="[-L, L]" /> の外で 0 であるとし、周期 <InlineMath math="2L" /> に延長して展開すると、係数は <InlineMath math="\displaystyle c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx = \frac{1}{2L}\hat{f}(\xi_n)" />（<InlineMath math="\xi_n = n\pi/L" />）です。よって <InlineMath math="\Delta\xi = \pi/L" /> とすると</p>
                 <BlockMath math="f(x) \sim \sum_{n\in\mathbb{Z}}\frac{1}{2\pi}\hat{f}(\xi_n)e^{i\xi_nx}\,\Delta\xi" />
                 <p>となり、<InlineMath math="L \to \infty" /> では右辺が積分 <InlineMath math="\frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,d\xi" /> に近づくと予想されます。周波数の間隔 <InlineMath math="\pi/L" /> が 0 に近づき、離散的なスペクトルが連続的なスペクトルに変わるわけです。この予想が正しいことは §3.2 の反転公式で示します。</p>
             </ContentBox>
@@ -121,7 +121,7 @@ export default function FourierTransformDefinitionAndProperties() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="f(x) = f(0) + \int_0^x f'(t)\,dt" /> であり、<InlineMath math="f' \in L^1" /> なので <InlineMath math="x \to \infty" /> で <InlineMath math="f(x)" /> は極限 <InlineMath math="\ell" /> を持つ。<InlineMath math="\ell \neq 0" /> なら十分大きい <InlineMath math="x" /> で <InlineMath math="|f(x)| \ge |\ell|/2" /> となり <InlineMath math="f \in L^1" /> に反するので、<InlineMath math="\ell = 0" /> である。<InlineMath math="x \to -\infty" /> でも同様である。<InlineMath math="[-R, R]" /> 上で部分積分すると</p>
+                <p>(1) <InlineMath math="\displaystyle f(x) = f(0) + \int_0^x f'(t)\,dt" /> であり、<InlineMath math="f' \in L^1" /> なので <InlineMath math="x \to \infty" /> で <InlineMath math="f(x)" /> は極限 <InlineMath math="\ell" /> を持つ。<InlineMath math="\ell \neq 0" /> なら十分大きい <InlineMath math="x" /> で <InlineMath math="|f(x)| \ge |\ell|/2" /> となり <InlineMath math="f \in L^1" /> に反するので、<InlineMath math="\ell = 0" /> である。<InlineMath math="x \to -\infty" /> でも同様である。<InlineMath math="[-R, R]" /> 上で部分積分すると</p>
                 <BlockMath math="\begin{aligned} \int_{-R}^{R}f'(x)e^{-ix\xi}\,dx &= \Big[f(x)e^{-ix\xi}\Big]_{-R}^{R} \\ &\quad + i\xi\int_{-R}^{R}f(x)e^{-ix\xi}\,dx \end{aligned}" />
                 <p>であり、<InlineMath math="R \to \infty" /> とすると境界項は 0 に、積分はそれぞれ <InlineMath math="\widehat{f'}(\xi)" /> と <InlineMath math="\hat{f}(\xi)" /> に収束する（優収束定理）。</p>
                 <p>(2) <InlineMath math="h \neq 0" /> に対して</p>

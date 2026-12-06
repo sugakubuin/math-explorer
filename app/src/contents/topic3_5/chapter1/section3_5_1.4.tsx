@@ -31,7 +31,7 @@ export default function BesselEquationsAndFunctions() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                一般の次数では、指標 <InlineMath math="\nu" /> に対するフロベニウス級数を、ガンマ関数を使って正規化したものを考えます。ガンマ関数 <InlineMath math="\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" /> は <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> を満たし、正の整数では <InlineMath math="\Gamma(n + 1) = n!" /> です。<InlineMath math="1/\Gamma" /> は <InlineMath math="0, -1, -2, \ldots" /> で 0 と約束します。
+                一般の次数では、指標 <InlineMath math="\nu" /> に対するフロベニウス級数を、ガンマ関数を使って正規化したものを考えます。ガンマ関数 <InlineMath math="\displaystyle \Gamma(s) = \int_0^\infty t^{s-1}e^{-t}\,dt" /> は <InlineMath math="\Gamma(s + 1) = s\Gamma(s)" /> を満たし、正の整数では <InlineMath math="\Gamma(n + 1) = n!" /> です。<InlineMath math="1/\Gamma" /> は <InlineMath math="0, -1, -2, \ldots" /> で 0 と約束します。
             </p>
 
             <ContentBox type="definition" title="Definition 1.4-2 (第 1 種ベッセル関数)">
@@ -135,12 +135,12 @@ export default function BesselEquationsAndFunctions() {
                 <BlockMath math="(xu')' + \Big(\alpha^2x - \frac{\nu^2}{x}\Big)u = 0" />
                 <p>である。<InlineMath math="v(x) = J_\nu(\beta x)" /> も <InlineMath math="\beta" /> について同じ式を満たす。よって</p>
                 <BlockMath math="\begin{aligned} \big(x(u'v - uv')\big)' &= (xu')'v - u(xv')' \\ &= (\beta^2 - \alpha^2)xuv \end{aligned}" />
-                <p>である。<InlineMath math="[0, 1]" /> で積分する。<InlineMath math="x = 1" /> では <InlineMath math="u(1) = v(1) = 0" /> である。<InlineMath math="x \to +0" /> では <InlineMath math="u, v = O(x^\nu)" />、<InlineMath math="u', v' = O(x^{\nu-1})" />（<InlineMath math="\nu = 0" /> なら <InlineMath math="O(x)" />）なので <InlineMath math="x(u'v - uv') \to 0" /> である。よって <InlineMath math="(\beta^2 - \alpha^2)\int_0^1xuv\,dx = 0" /> となり、<InlineMath math="\alpha \neq \beta" /> から第 1 の主張を得る。</p>
+                <p>である。<InlineMath math="[0, 1]" /> で積分する。<InlineMath math="x = 1" /> では <InlineMath math="u(1) = v(1) = 0" /> である。<InlineMath math="x \to +0" /> では <InlineMath math="u, v = O(x^\nu)" />、<InlineMath math="u', v' = O(x^{\nu-1})" />（<InlineMath math="\nu = 0" /> なら <InlineMath math="O(x)" />）なので <InlineMath math="x(u'v - uv') \to 0" /> である。よって <InlineMath math="\displaystyle (\beta^2 - \alpha^2)\int_0^1xuv\,dx = 0" /> となり、<InlineMath math="\alpha \neq \beta" /> から第 1 の主張を得る。</p>
                 <p>ノルムを求める。上の式に <InlineMath math="2xu'" /> を掛けると</p>
                 <BlockMath math="\big((xu')^2\big)' + (\alpha^2x^2 - \nu^2)(u^2)' = 0" />
                 <p>である。第 2 項を部分積分して <InlineMath math="[0, 1]" /> で積分すると</p>
                 <BlockMath math="\Big[(xu')^2 + (\alpha^2x^2 - \nu^2)u^2\Big]_0^1 = 2\alpha^2\int_0^1xu^2\,dx" />
-                <p>となる。<InlineMath math="x = 1" /> では <InlineMath math="u(1) = 0" />、<InlineMath math="u'(1) = \alpha J_\nu'(\alpha)" /> である。<InlineMath math="x = 0" /> では <InlineMath math="xu' \to 0" />、かつ <InlineMath math="\nu^2u(0)^2 = 0" />（<InlineMath math="\nu > 0" /> なら <InlineMath math="u(0) = 0" />）である。よって <InlineMath math="\int_0^1xu^2\,dx = J_\nu'(\alpha)^2/2" /> である。最後に、Proposition 1.4-2 の証明中の式 <InlineMath math="J_\nu' - (\nu/x)J_\nu = -J_{\nu+1}" /> に <InlineMath math="x = \alpha" /> を代入すると <InlineMath math="J_\nu'(\alpha) = -J_{\nu+1}(\alpha)" /> なので、主張を得る。</p>
+                <p>となる。<InlineMath math="x = 1" /> では <InlineMath math="u(1) = 0" />、<InlineMath math="u'(1) = \alpha J_\nu'(\alpha)" /> である。<InlineMath math="x = 0" /> では <InlineMath math="xu' \to 0" />、かつ <InlineMath math="\nu^2u(0)^2 = 0" />（<InlineMath math="\nu > 0" /> なら <InlineMath math="u(0) = 0" />）である。よって <InlineMath math="\displaystyle \int_0^1xu^2\,dx = J_\nu'(\alpha)^2/2" /> である。最後に、Proposition 1.4-2 の証明中の式 <InlineMath math="J_\nu' - (\nu/x)J_\nu = -J_{\nu+1}" /> に <InlineMath math="x = \alpha" /> を代入すると <InlineMath math="J_\nu'(\alpha) = -J_{\nu+1}(\alpha)" /> なので、主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -153,7 +153,7 @@ export default function BesselEquationsAndFunctions() {
                 <BlockMath math="j_{0,1} \approx 2.405, \qquad j_{0,2} \approx 5.520" />
                 <p>である。<InlineMath math="J_1(j_{0,1}) \approx 0.5191" /> なので、Theorem 1.4-1 から</p>
                 <BlockMath math="\int_0^1xJ_0(j_{0,1}x)^2\,dx = \frac{1}{2}J_1(j_{0,1})^2 \approx 0.1348" />
-                <p>である。左辺を数値積分しても同じ値になり、<InlineMath math="\int_0^1xJ_0(j_{0,1}x)J_0(j_{0,2}x)\,dx" /> は数値的に 0 になる。</p>
+                <p>である。左辺を数値積分しても同じ値になり、<InlineMath math="\displaystyle \int_0^1xJ_0(j_{0,1}x)J_0(j_{0,2}x)\,dx" /> は数値的に 0 になる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

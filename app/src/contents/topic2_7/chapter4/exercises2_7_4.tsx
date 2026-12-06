@@ -77,9 +77,9 @@ export default function Exercises2_7_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>正の整数 <InlineMath math="n" /> を十進法で <InlineMath math="n = \sum_{k=0}^{L} c_k 10^k" />（<InlineMath math="0 \leq c_k \leq 9" />）と表す。<InlineMath math="n" /> は各桁の和 <InlineMath math="\sum_{k=0}^{L} c_k" /> と <InlineMath math="9" /> を法として合同であることを示せ。また、これを用いて <InlineMath math="123456789" /> が <InlineMath math="9" /> で割り切れるかどうかを判定せよ。</p>
+                    <p>正の整数 <InlineMath math="n" /> を十進法で <InlineMath math="\displaystyle n = \sum_{k=0}^{L} c_k 10^k" />（<InlineMath math="0 \leq c_k \leq 9" />）と表す。<InlineMath math="n" /> は各桁の和 <InlineMath math="\displaystyle \sum_{k=0}^{L} c_k" /> と <InlineMath math="9" /> を法として合同であることを示せ。また、これを用いて <InlineMath math="123456789" /> が <InlineMath math="9" /> で割り切れるかどうかを判定せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="10 \equiv 1 \pmod 9" /> なので、Corollary 4.1-1 より、すべての <InlineMath math="k \geq 0" /> で <InlineMath math="10^k \equiv 1^k = 1 \pmod 9" /> である。多項式 <InlineMath math="f(x) = \sum_{k=0}^{L} c_k x^k" /> に Corollary 4.1-1 を適用すると</p>
+                        <p><InlineMath math="10 \equiv 1 \pmod 9" /> なので、Corollary 4.1-1 より、すべての <InlineMath math="k \geq 0" /> で <InlineMath math="10^k \equiv 1^k = 1 \pmod 9" /> である。多項式 <InlineMath math="\displaystyle f(x) = \sum_{k=0}^{L} c_k x^k" /> に Corollary 4.1-1 を適用すると</p>
                         <BlockMath math="n = f(10) \equiv f(1) = \sum_{k=0}^{L} c_k \pmod 9" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="123456789" /> の各桁の和は <InlineMath math="1 + 2 + \cdots + 9 = 45 = 9 \times 5" /> なので、<InlineMath math="123456789 \equiv 45 \equiv 0 \pmod 9" /> であり、<InlineMath math="9" /> で割り切れる。</p>

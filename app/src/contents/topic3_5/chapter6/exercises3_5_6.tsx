@@ -45,9 +45,9 @@ export default function Exercises3_5_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>問題 6.4 の解のエネルギー <InlineMath math="E = \frac{1}{2}\int_0^\pi(u_t^2 + u_x^2)\,dx" /> を、<InlineMath math="t = 0" /> での値から直接計算せよ。また、それが各モードのエネルギー <InlineMath math="A^2\omega^2L/4" />（振幅 <InlineMath math="A" />、角振動数 <InlineMath math="\omega" />）の和に等しいことを確かめよ。</p>
+                    <p>問題 6.4 の解のエネルギー <InlineMath math="\displaystyle E = \frac{1}{2}\int_0^\pi(u_t^2 + u_x^2)\,dx" /> を、<InlineMath math="t = 0" /> での値から直接計算せよ。また、それが各モードのエネルギー <InlineMath math="A^2\omega^2L/4" />（振幅 <InlineMath math="A" />、角振動数 <InlineMath math="\omega" />）の和に等しいことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="t = 0" /> で <InlineMath math="u_t = \sin 2x" />、<InlineMath math="u_x = \cos x + \frac{3}{2}\cos 3x" /> である。異なる三角関数の積の積分は 0 で、<InlineMath math="\int_0^\pi\sin^2kx = \int_0^\pi\cos^2kx = \pi/2" /> なので</p>
+                        <p><InlineMath math="t = 0" /> で <InlineMath math="u_t = \sin 2x" />、<InlineMath math="u_x = \cos x + \frac{3}{2}\cos 3x" /> である。異なる三角関数の積の積分は 0 で、<InlineMath math="\displaystyle \int_0^\pi\sin^2kx = \int_0^\pi\cos^2kx = \pi/2" /> なので</p>
                         <BlockMath math="E = \frac{1}{2}\Big(\frac{\pi}{2} + \frac{\pi}{2} + \frac{9}{4}\cdot\frac{\pi}{2}\Big) = \frac{17\pi}{16}" />
                         <p>である。モードごとには、第 1 モード（<InlineMath math="A = 1" />、<InlineMath math="\omega = 1" />）が <InlineMath math="\pi/4" />、第 2 モード（振幅 <InlineMath math="1/2" />、<InlineMath math="\omega = 2" />）が <InlineMath math="\frac{1}{4}\cdot 4\cdot\frac{\pi}{4} = \frac{\pi}{4}" />、第 3 モード（<InlineMath math="A = 1/2" />、<InlineMath math="\omega = 3" />）が <InlineMath math="\frac{1}{4}\cdot 9\cdot\frac{\pi}{4} = \frac{9\pi}{16}" /> で（Example 6.3-3）、和は <InlineMath math="17\pi/16" /> に一致する。直交性のため、異なるモードの間でエネルギーのやりとりはない。</p>
                     </ExerciseSolution>
@@ -76,7 +76,7 @@ export default function Exercises3_5_Chapter6() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p><InlineMath math="k > 0" /> とし、減衰のある波動方程式 <InlineMath math="u_{tt} + 2ku_t = c^2u_{xx}" />（<InlineMath math="0 < x < L" />）を、境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> のもとで考える。<InlineMath math="C^2" /> 解に対して <InlineMath math="E(t) = \frac{1}{2}\int_0^L(u_t^2 + c^2u_x^2)\,dx" /> は単調非増加であることを示し、初期境界値問題の解が一意であることを証明せよ。</p>
+                    <p><InlineMath math="k > 0" /> とし、減衰のある波動方程式 <InlineMath math="u_{tt} + 2ku_t = c^2u_{xx}" />（<InlineMath math="0 < x < L" />）を、境界条件 <InlineMath math="u(0, t) = u(L, t) = 0" /> のもとで考える。<InlineMath math="C^2" /> 解に対して <InlineMath math="\displaystyle E(t) = \frac{1}{2}\int_0^L(u_t^2 + c^2u_x^2)\,dx" /> は単調非増加であることを示し、初期境界値問題の解が一意であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（エネルギーの微分）</b> Proposition 6.3-1 の証明と同様に、積分記号下で微分して部分積分すると</p>
                         <BlockMath math="E'(t) = \int_0^Lu_t(u_{tt} - c^2u_{xx})\,dx + \Big[c^2u_xu_t\Big]_0^L" />

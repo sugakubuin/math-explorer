@@ -60,7 +60,9 @@ export default function DirichletAndNeumannProblems() {
 
             <ContentBox type="theorem" title="Theorem 8.3-1 (ノイマン問題の適合条件と一意性)">
                 <p><InlineMath math="u \in C^2(\bar{\Omega})" /> をノイマン問題の解とする。</p>
-                <p>(1) 適合条件 <InlineMath math="\int_\Omega f\,dx = \int_{\partial\Omega}g\,dS" /> が成り立つ。</p>
+                <p>(1) 適合条件</p>
+                <BlockMath math="\int_\Omega f\,dx = \int_{\partial\Omega}g\,dS" />
+                <p>が成り立つ。</p>
                 <p>(2) <InlineMath math="\Omega" /> が連結なら、<InlineMath math="C^2(\bar{\Omega})" /> の解は定数の差を除いて一意である。</p>
             </ContentBox>
 
@@ -79,7 +81,7 @@ export default function DirichletAndNeumannProblems() {
             </p>
 
             <ContentBox type="example" title="Example 8.3-4 (適合条件の確認)">
-                <p><InlineMath math="\Omega = (0, 1)" /> で <InlineMath math="u'' = 1" />、<InlineMath math="u'(0) = 0" /> とする。外向き法線微分は <InlineMath math="x = 1" /> で <InlineMath math="u'(1)" />、<InlineMath math="x = 0" /> で <InlineMath math="-u'(0)" /> なので、適合条件は <InlineMath math="\int_0^11\,dx = u'(1) - u'(0)" />、すなわち <InlineMath math="u'(1) = 1" /> である。</p>
+                <p><InlineMath math="\Omega = (0, 1)" /> で <InlineMath math="u'' = 1" />、<InlineMath math="u'(0) = 0" /> とする。外向き法線微分は <InlineMath math="x = 1" /> で <InlineMath math="u'(1)" />、<InlineMath math="x = 0" /> で <InlineMath math="-u'(0)" /> なので、適合条件は <InlineMath math="\displaystyle \int_0^11\,dx = u'(1) - u'(0)" />、すなわち <InlineMath math="u'(1) = 1" /> である。</p>
                 <p>(1) <InlineMath math="u'(1) = 1" /> なら、<InlineMath math="u = x^2/2 + C" /> が解である。</p>
                 <p>(2) <InlineMath math="u'(1) = 2" /> とすると、<InlineMath math="u'' = 1" />、<InlineMath math="u'(0) = 0" /> から <InlineMath math="u' = x" /> で <InlineMath math="u'(1) = 1 \ne 2" /> となり、解は存在しない。</p>
             </ContentBox>
@@ -96,7 +98,7 @@ export default function DirichletAndNeumannProblems() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>ディリクレ問題は境界で値を、ノイマン問題は境界で法線微分を指定する。</li>
                     <li>円板のディリクレ問題は、分離変数で <InlineMath math="r^n\cos n\theta" />、<InlineMath math="r^n\sin n\theta" /> の級数として解ける。</li>
-                    <li>ノイマン問題が解を持つには、適合条件 <InlineMath math="\int_\Omega f = \int_{\partial\Omega}g" /> が必要である。</li>
+                    <li>ノイマン問題が解を持つには、適合条件 <InlineMath math="\displaystyle \int_\Omega f = \int_{\partial\Omega}g" /> が必要である。</li>
                     <li>ノイマン問題の解は、連結な領域では定数の差を除いて一意である。</li>
                 </ul>
             </ContentBox>

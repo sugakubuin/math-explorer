@@ -61,7 +61,7 @@ export default function Exercises3_7_Chapter9() {
                     <ExerciseSolution>
                         <p><InlineMath math="E[X_k] = 0" />、<InlineMath math="E[X_k^2] = k^2/3" /> であり</p>
                         <BlockMath math="E|X_k|^3 = \frac{1}{2k}\int_{-k}^k |x|^3\,dx = \frac{k^3}{4}" />
-                        <p>である。<InlineMath math="s_n^2 = \frac{1}{3}\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{18} \ge \frac{n^3}{9}" /> であり、<InlineMath math="\sum_{k=1}^n k^3 = (n(n+1)/2)^2 \le n^4" /> なので</p>
+                        <p>である。<InlineMath math="\displaystyle s_n^2 = \frac{1}{3}\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{18} \ge \frac{n^3}{9}" /> であり、<InlineMath math="\displaystyle \sum_{k=1}^n k^3 = (n(n+1)/2)^2 \le n^4" /> なので</p>
                         <BlockMath math="\frac{1}{s_n^3}\sum_{k=1}^n E|X_k|^3 \le \frac{n^4/4}{(n^3/9)^{3/2}} = \frac{27}{4\sqrt{n}} \to 0" />
                         <p>となり、リアプノフ条件が成り立つ。Corollary 9.2-1 より、<InlineMath math="S_n/s_n" /> は標準正規分布に分布収束する。</p>
                     </ExerciseSolution>

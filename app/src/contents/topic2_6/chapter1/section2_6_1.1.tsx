@@ -89,7 +89,9 @@ export default function SeparableEquations() {
             <ContentBox type="theorem" title="Theorem 1.1-1 (変数分離形の解法)">
                 <p>変数分離形 <InlineMath math="y' = f(x)g(y)" /> において、<InlineMath math="J" /> 上で <InlineMath math="g(y) \neq 0" /> とする。<InlineMath math="F" /> を <InlineMath math="f" /> の原始関数、<InlineMath math="G" /> を <InlineMath math="1/g" /> の原始関数とする。区間 <InlineMath math="I_0 \subset I" /> 上の微分可能な関数 <InlineMath math="y(x)" />（値は <InlineMath math="J" /> に含まれる）について、次は同値である。</p>
                 <p className="mt-2">(1) <InlineMath math="y" /> は <InlineMath math="I_0" /> 上の解である。</p>
-                <p className="mt-2">(2) ある定数 <InlineMath math="C" /> が存在して、すべての <InlineMath math="x \in I_0" /> で <InlineMath math="G(y(x)) = F(x) + C" /> が成り立つ。</p>
+                <p className="mt-2">(2) ある定数 <InlineMath math="C" /> が存在して、すべての <InlineMath math="x \in I_0" /> で</p>
+                <BlockMath math="G(y(x)) = F(x) + C" />
+                <p>が成り立つ。</p>
                 <p className="mt-2">さらに <InlineMath math="G" /> は狭義単調であり、(2) の関係式は <InlineMath math="y(x) = G^{-1}(F(x) + C)" /> と <InlineMath math="y" /> について解ける。</p>
 
             </ContentBox>

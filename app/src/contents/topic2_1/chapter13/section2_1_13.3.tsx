@@ -28,7 +28,7 @@ export default function MatrixFunctions() {
 
             <ContentBox type="definition" title="Definition 13.3-1 （スペクトル分解による行列関数）">
                 <p>
-                    実対称行列（または正規行列） <InlineMath math="A" /> がスペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> を持つとする。<br />
+                    実対称行列（または正規行列） <InlineMath math="A" /> がスペクトル分解 <InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_i P_i" /> を持つとする。<br />
                     この行列のすべての固有値 <InlineMath math="\lambda_1, \dots, \lambda_k" /> の上で定義された任意のスカラー関数 <InlineMath math="f(x)" /> に対して、<b>行列関数 <InlineMath math="f(A)" /></b> を次のように定義する。
                 </p>
                 <BlockMath math="f(A) = \sum_{i=1}^k f(\lambda_i) P_i" />
@@ -43,7 +43,7 @@ export default function MatrixFunctions() {
             <ContentBox type="example" title="Example 13.3-1 （行列の指数関数）">
                 <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> のスペクトル分解は <InlineMath math="A=3P_1+1\cdot P_2" />（<InlineMath math="P_1=\frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix}" />、<InlineMath math="P_2=\frac{1}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}" />）であるから</p>
                 <BlockMath math="e^A=e^3P_1+e^1P_2=\frac{1}{2}\begin{pmatrix}e^3+e&e^3-e\\e^3-e&e^3+e\end{pmatrix}" />
-                <p className="mt-2">となる。無限級数 <InlineMath math="\sum_m A^m/m!" /> を直接計算することなく、有限個の行列の和として成分が求まる。</p>
+                <p className="mt-2">となる。無限級数 <InlineMath math="\displaystyle \sum_m A^m/m!" /> を直接計算することなく、有限個の行列の和として成分が求まる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 13.3-2 （行列の平方根）">
@@ -58,7 +58,9 @@ export default function MatrixFunctions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行列関数の性質</h2>
 
             <ContentBox type="proposition" title="Proposition 13.3-1 （行列関数の代数的性質）">
-                <p><InlineMath math="A=\sum_{i=1}^k\lambda_iP_i" /> を実対称行列（または正規行列）のスペクトル分解とし、<InlineMath math="f,g" /> を固有値の上で定義された関数とする。このとき、<InlineMath math="(f+g)(A)=f(A)+g(A)" />、<InlineMath math="(fg)(A)=f(A)g(A)" /> が成り立ち、<InlineMath math="f(A)" /> の固有値は <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> に対する <InlineMath math="f(\lambda)" />（重複度も同じ）である。特に <InlineMath math="\det e^A=e^{\mathrm{tr}A}" /> が成り立つ。</p>
+                <p><InlineMath math="\displaystyle A=\sum_{i=1}^k\lambda_iP_i" /> を実対称行列（または正規行列）のスペクトル分解とし、<InlineMath math="f,g" /> を固有値の上で定義された関数とする。このとき、<InlineMath math="(f+g)(A)=f(A)+g(A)" />、<InlineMath math="(fg)(A)=f(A)g(A)" /> が成り立ち、<InlineMath math="f(A)" /> の固有値は <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> に対する <InlineMath math="f(\lambda)" />（重複度も同じ）である。特に</p>
+                <BlockMath math="\det e^A=e^{\mathrm{tr}A}" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -69,7 +71,7 @@ export default function MatrixFunctions() {
             <ContentBox type="proof" title="Proof">
                 <p>和については定義から直ちに従う。積については、<InlineMath math="P_iP_j=\delta_{ij}P_i" /> より</p>
                 <BlockMath math="\begin{aligned} f(A)g(A) &= \sum_{i,j}f(\lambda_i)g(\lambda_j)P_iP_j \\ &= \sum_if(\lambda_i)g(\lambda_i)P_i = (fg)(A) \end{aligned}" />
-                <p className="mt-2">である。固有値については、<InlineMath math="A" /> の正規直交な固有ベクトル <InlineMath math="\boldsymbol{q}_1,\dots,\boldsymbol{q}_n" />（対応する固有値を <InlineMath math="\lambda_{(1)},\dots,\lambda_{(n)}" />、重複を込める）をとると、<InlineMath math="\boldsymbol{q}_m" /> は <InlineMath math="\lambda_{(m)}" /> に等しい固有値の射影 <InlineMath math="P_i" /> では不変、それ以外では <InlineMath math="P_i\boldsymbol{q}_m=\boldsymbol{0}" /> であるから <InlineMath math="f(A)\boldsymbol{q}_m=f(\lambda_{(m)})\boldsymbol{q}_m" /> となる。よって <InlineMath math="f(A)" /> の固有値は <InlineMath math="f(\lambda_{(1)}),\dots,f(\lambda_{(n)})" /> である。<InlineMath math="f=\exp" /> のとき、行列式は固有値の積であるから <InlineMath math="\det e^A=\prod_me^{\lambda_{(m)}}=e^{\sum_m\lambda_{(m)}}=e^{\mathrm{tr}A}" /> である。</p>
+                <p className="mt-2">である。固有値については、<InlineMath math="A" /> の正規直交な固有ベクトル <InlineMath math="\boldsymbol{q}_1,\dots,\boldsymbol{q}_n" />（対応する固有値を <InlineMath math="\lambda_{(1)},\dots,\lambda_{(n)}" />、重複を込める）をとると、<InlineMath math="\boldsymbol{q}_m" /> は <InlineMath math="\lambda_{(m)}" /> に等しい固有値の射影 <InlineMath math="P_i" /> では不変、それ以外では <InlineMath math="P_i\boldsymbol{q}_m=\boldsymbol{0}" /> であるから <InlineMath math="f(A)\boldsymbol{q}_m=f(\lambda_{(m)})\boldsymbol{q}_m" /> となる。よって <InlineMath math="f(A)" /> の固有値は <InlineMath math="f(\lambda_{(1)}),\dots,f(\lambda_{(n)})" /> である。<InlineMath math="f=\exp" /> のとき、行列式は固有値の積であるから <InlineMath math="\displaystyle \det e^A=\prod_me^{\lambda_{(m)}}=e^{\sum_m\lambda_{(m)}}=e^{\mathrm{tr}A}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -90,7 +92,7 @@ export default function MatrixFunctions() {
 
 
             <ContentBox type="remark" title="行列関数と線形微分方程式">
-                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\sum_iP_i=I" /> により <InlineMath math="\sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式I（2-6）で扱う。</p>
+                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\displaystyle \sum_iP_i=I" /> により <InlineMath math="\displaystyle \sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式I（2-6）で扱う。</p>
             </ContentBox>
 
 

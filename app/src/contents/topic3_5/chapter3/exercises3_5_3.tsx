@@ -89,14 +89,14 @@ export default function Exercises3_5_Chapter3() {
                         <p><b>Step 1（F の変化率）</b> 解に沿って</p>
                         <BlockMath math="\frac{d}{dt}F(x(t)) = \nabla F\cdot x' = -|\nabla F(x(t))|^2 \le 0" />
                         <p>である。</p>
-                        <p><b>Step 2（(1) の証明）</b> 周期 <InlineMath math="T" /> の周期解があるとすると、<InlineMath math="F(x(T)) = F(x(0))" /> から <InlineMath math="\int_0^T|\nabla F(x(t))|^2\,dt = 0" /> である。被積分関数は連続で 0 以上なので恒等的に 0 であり、<InlineMath math="x' = -\nabla F(x) = 0" /> となる。すると <InlineMath math="x" /> は定数で平衡点であり、周期軌道の定義に反する。</p>
+                        <p><b>Step 2（(1) の証明）</b> 周期 <InlineMath math="T" /> の周期解があるとすると、<InlineMath math="F(x(T)) = F(x(0))" /> から <InlineMath math="\displaystyle \int_0^T|\nabla F(x(t))|^2\,dt = 0" /> である。被積分関数は連続で 0 以上なので恒等的に 0 であり、<InlineMath math="x' = -\nabla F(x) = 0" /> となる。すると <InlineMath math="x" /> は定数で平衡点であり、周期軌道の定義に反する。</p>
                         <p><b>Step 3（(2) の証明）</b> 近傍 <InlineMath math="U" /> を、<InlineMath math="U" /> 上で <InlineMath math="F(x) > F(x^*)" />（<InlineMath math="x \neq x^*" />）かつ <InlineMath math="\nabla F(x) \neq 0" />（<InlineMath math="x \neq x^*" />）となるようにとる。<InlineMath math="V = F - F(x^*)" /> は <InlineMath math="U" /> で正定値で、<InlineMath math="\dot{V} = -|\nabla F|^2" /> は負定値である。Theorem 3.3-1 から <InlineMath math="x^*" /> は漸近安定である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p><InlineMath math="k > 0" /> とし、<InlineMath math="g" /> を <InlineMath math="C^1" /> 級で <InlineMath math="x \neq 0" /> のとき <InlineMath math="xg(x) > 0" />、かつ <InlineMath math="G(x) = \int_0^xg(s)\,ds" /> が <InlineMath math="|x| \to \infty" /> で <InlineMath math="\infty" /> に発散するものとする。系 <InlineMath math="x' = y" />、<InlineMath math="y' = -g(x) - ky" /> の原点が大域的に漸近安定である（安定であり、すべての解が原点に収束する）ことを証明せよ。</p>
+                    <p><InlineMath math="k > 0" /> とし、<InlineMath math="g" /> を <InlineMath math="C^1" /> 級で <InlineMath math="x \neq 0" /> のとき <InlineMath math="xg(x) > 0" />、かつ <InlineMath math="\displaystyle G(x) = \int_0^xg(s)\,ds" /> が <InlineMath math="|x| \to \infty" /> で <InlineMath math="\infty" /> に発散するものとする。系 <InlineMath math="x' = y" />、<InlineMath math="y' = -g(x) - ky" /> の原点が大域的に漸近安定である（安定であり、すべての解が原点に収束する）ことを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（リャプノフ関数）</b> <InlineMath math="V = G(x) + y^2/2" /> とおく。<InlineMath math="xg(x) > 0" /> から <InlineMath math="x \neq 0" /> で <InlineMath math="G(x) > 0" /> なので、<InlineMath math="V" /> は正定値である。</p>
                         <BlockMath math="\dot{V} = g(x)y + y(-g(x) - ky) = -ky^2 \le 0" />

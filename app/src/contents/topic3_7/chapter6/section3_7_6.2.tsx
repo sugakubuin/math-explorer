@@ -24,7 +24,7 @@ export default function ConvergenceInProbability() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-1 (ずれる確率が 1/n の列)">
-                <p><InlineMath math="P(X_n = 1) = 1/n" />、<InlineMath math="P(X_n = 0) = 1 - 1/n" /> とする。<InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = 1/n \to 0" />、<InlineMath math="\varepsilon \ge 1" /> なら確率は 0 なので、<InlineMath math="X_n \xrightarrow{P} 0" /> である。Example 6.1-3 と違って <InlineMath math="\sum_n 1/n = \infty" /> なので、Theorem 6.1-2 は使えない。実際、<InlineMath math="X_n" /> が独立なら概収束しないことを §8.1 で示す。</p>
+                <p><InlineMath math="P(X_n = 1) = 1/n" />、<InlineMath math="P(X_n = 0) = 1 - 1/n" /> とする。<InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = 1/n \to 0" />、<InlineMath math="\varepsilon \ge 1" /> なら確率は 0 なので、<InlineMath math="X_n \xrightarrow{P} 0" /> である。Example 6.1-3 と違って <InlineMath math="\displaystyle \sum_n 1/n = \infty" /> なので、Theorem 6.1-2 は使えない。実際、<InlineMath math="X_n" /> が独立なら概収束しないことを §8.1 で示す。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -68,7 +68,7 @@ export default function ConvergenceInProbability() {
                 <p>確率収束の定義で <InlineMath math="\varepsilon = 2^{-k}" /> とすると、各 <InlineMath math="k" /> について <InlineMath math="P(|X_n - X| > 2^{-k}) < 2^{-k}" /> が十分大きい <InlineMath math="n" /> で成り立つ。そこで <InlineMath math="n_1 < n_2 < \cdots" /> を順に選び、<InlineMath math="P(|X_{n_k} - X| > 2^{-k}) < 2^{-k}" /> となるようにする。</p>
                 <p><InlineMath math="\varepsilon > 0" /> を固定すると、<InlineMath math="2^{-k} < \varepsilon" /> となる <InlineMath math="k" /> では <InlineMath math="P(|X_{n_k} - X| > \varepsilon) \le P(|X_{n_k} - X| > 2^{-k}) < 2^{-k}" /> なので</p>
                 <BlockMath math="\sum_{k=1}^\infty P(|X_{n_k} - X| > \varepsilon) < \infty" />
-                <p>である（有限個の項を除いて <InlineMath math="\sum_k 2^{-k}" /> で抑えられる）。Theorem 6.1-2 より <InlineMath math="X_{n_k} \to X" /> a.s. である。</p>
+                <p>である（有限個の項を除いて <InlineMath math="\displaystyle \sum_k 2^{-k}" /> で抑えられる）。Theorem 6.1-2 より <InlineMath math="X_{n_k} \to X" /> a.s. である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

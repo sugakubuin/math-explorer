@@ -51,7 +51,7 @@ export default function Exercises3_1_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p><InlineMath math="\mathbf{F} = (z - y^3,\ x^3,\ e^{xyz})" /> とし、<InlineMath math="S" /> を外向き（上向き）に向きづけた単位上半球面とする。曲面を取り替えることにより、<InlineMath math="\iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" /> を求めよ。</p>
+                    <p><InlineMath math="\mathbf{F} = (z - y^3,\ x^3,\ e^{xyz})" /> とし、<InlineMath math="S" /> を外向き（上向き）に向きづけた単位上半球面とする。曲面を取り替えることにより、<InlineMath math="\displaystyle \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbf{F}" /> は <InlineMath math="\mathbb{R}^3" /> 上の <InlineMath math="C^1" /> 級ベクトル場である。<InlineMath math="S" /> の正の向きの境界は、赤道を上から見て反時計回りにたどる曲線である（Example 7.1-1）。<InlineMath math="xy" /> 平面上の単位円板 <InlineMath math="S'" /> を上向きに向きづけたものも、同じ向きの同じ境界をもつ。よって Proposition 7.1-1 より、<InlineMath math="S" /> と <InlineMath math="S'" /> を通る回転の流束は等しい。</p>
                         <p className="mt-2"><InlineMath math="S'" /> 上では <InlineMath math="\mathbf{n} = \mathbf{e}_3" /> なので、回転の第3成分だけが必要である。</p>
@@ -74,11 +74,11 @@ export default function Exercises3_1_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p><InlineMath math="\mathbf{G} = (y, z, x)" /> のベクトルポテンシャルを、公式 <InlineMath math="\mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{G}(t\mathbf{x}) \times \mathbf{x}\,dt" /> を用いて求め、<InlineMath math="\mathrm{rot}\,\mathbf{A} = \mathbf{G}" /> を確かめよ。</p>
+                    <p><InlineMath math="\mathbf{G} = (y, z, x)" /> のベクトルポテンシャルを、公式 <InlineMath math="\displaystyle \mathbf{A}(\mathbf{x}) = \int_0^1 t\,\mathbf{G}(t\mathbf{x}) \times \mathbf{x}\,dt" /> を用いて求め、<InlineMath math="\mathrm{rot}\,\mathbf{A} = \mathbf{G}" /> を確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathrm{div}\,\mathbf{G} = 0" /> であり、<InlineMath math="\mathbb{R}^3" /> は原点に関して星形なので、Theorem 7.4-1 が適用できる。<InlineMath math="\mathbf{G}(t\mathbf{x}) = t(y, z, x)" /> であり</p>
                         <BlockMath math="\begin{aligned} &(y, z, x) \times (x, y, z) \\ &\quad = (z \cdot z - x \cdot y,\ x \cdot x - y \cdot z,\ y \cdot y - z \cdot x) \\ &\quad = (z^2 - xy,\ x^2 - yz,\ y^2 - zx) \end{aligned}" />
-                        <p className="mt-2">である。<InlineMath math="\int_0^1 t \cdot t\,dt = 1/3" /> なので</p>
+                        <p className="mt-2">である。<InlineMath math="\displaystyle \int_0^1 t \cdot t\,dt = 1/3" /> なので</p>
                         <BlockMath math="\mathbf{A} = \frac{1}{3}(z^2 - xy,\ x^2 - yz,\ y^2 - zx)" />
                         <p className="mt-2">である。回転を計算すると</p>
                         <BlockMath math="\begin{aligned} \mathrm{rot}\,\mathbf{A} &= \frac{1}{3}\big(2y - (-y),\ 2z - (-z),\ 2x - (-x)\big) \\ &= (y, z, x) \end{aligned}" />
@@ -91,7 +91,7 @@ export default function Exercises3_1_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>(1) <InlineMath math="V" /> を標準領域、<InlineMath math="\mathbf{F}" /> を <InlineMath math="V" /> を含む開集合上の <InlineMath math="C^2" /> 級ベクトル場とするとき、<InlineMath math="\iint_{\partial V} \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S} = 0" /> を示せ。</p>
+                    <p>(1) <InlineMath math="V" /> を標準領域、<InlineMath math="\mathbf{F}" /> を <InlineMath math="V" /> を含む開集合上の <InlineMath math="C^2" /> 級ベクトル場とするとき、<InlineMath math="\displaystyle \iint_{\partial V} \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S} = 0" /> を示せ。</p>
                     <p className="mt-2">(2) <InlineMath math="\mathbf{F}" /> が単位球面を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場であるとき、単位球面を外向きに通る <InlineMath math="\mathrm{rot}\,\mathbf{F}" /> の流束は <InlineMath math="0" /> であることを、ストークスの定理を用いて示せ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\mathrm{rot}\,\mathbf{F}" /> は <InlineMath math="C^1" /> 級なので発散定理（Theorem 6.1-1）が適用でき、Theorem 1.4-1 (2) より</p>
@@ -107,7 +107,7 @@ export default function Exercises3_1_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{F}" /> を <InlineMath math="U" /> 上の <InlineMath math="C^1" /> 級ベクトル場とし、<InlineMath math="U" /> に含まれるすべての円板の周 <InlineMath math="C" /> について <InlineMath math="\oint_C \mathbf{F} \cdot d\mathbf{r} = 0" /> であるとする。<InlineMath math="U" /> 上で <InlineMath math="\mathrm{rot}\,\mathbf{F} = \mathbf{0}" /> であることを示せ。さらに <InlineMath math="U = \mathbb{R}^3" /> ならば <InlineMath math="\mathbf{F}" /> は保存場であることを示せ。</p>
+                    <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{F}" /> を <InlineMath math="U" /> 上の <InlineMath math="C^1" /> 級ベクトル場とし、<InlineMath math="U" /> に含まれるすべての円板の周 <InlineMath math="C" /> について <InlineMath math="\displaystyle \oint_C \mathbf{F} \cdot d\mathbf{r} = 0" /> であるとする。<InlineMath math="U" /> 上で <InlineMath math="\mathrm{rot}\,\mathbf{F} = \mathbf{0}" /> であることを示せ。さらに <InlineMath math="U = \mathbb{R}^3" /> ならば <InlineMath math="\mathbf{F}" /> は保存場であることを示せ。</p>
                     <ExerciseSolution>
                         <p>点 <InlineMath math="\mathbf{p} \in U" />、単位ベクトル <InlineMath math="\mathbf{m}" />、<InlineMath math="\varepsilon > 0" /> について、円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> が <InlineMath math="U" /> に含まれるとする。<InlineMath math="(\mathbf{a}, \mathbf{b}, \mathbf{m})" /> が右手系の正規直交基底になるように <InlineMath math="\mathbf{a}, \mathbf{b}" /> をとると、この円板は単位円板 <InlineMath math="D" /> 上のパラメータ表示 <InlineMath math="\mathbf{r}(u, v) = \mathbf{p} + \varepsilon(u\mathbf{a} + v\mathbf{b})" /> をもち、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \varepsilon^2\,\mathbf{a} \times \mathbf{b} = \varepsilon^2\mathbf{m}" /> である。<InlineMath math="\mathbf{r}" /> は <InlineMath math="C^\infty" /> 級の正則曲面であり、単位円板にはグリーンの定理が成り立つので、Theorem 7.1-1 より</p>
                         <BlockMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S} = \oint_{\partial D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathbf{F} \cdot d\mathbf{r} = 0" />

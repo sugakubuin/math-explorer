@@ -94,14 +94,14 @@ export default function Exercises3_1_Chapter6() {
                     <p className="mt-2">(1) グリーンの第2恒等式</p>
                     <BlockMath math="\iiint_V (f\Delta g - g\Delta f)\,dV = \iint_{\partial V} (f\nabla g - g\nabla f) \cdot d\mathbf{S}" />
                     <p className="mt-2">を示せ。</p>
-                    <p className="mt-2">(2) <InlineMath math="f" /> が調和関数ならば <InlineMath math="\iint_{\partial V} \nabla f \cdot d\mathbf{S} = 0" /> であることを示せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="f" /> が調和関数ならば <InlineMath math="\displaystyle \iint_{\partial V} \nabla f \cdot d\mathbf{S} = 0" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\mathbf{G} = f\nabla g - g\nabla f" /> とおくと、<InlineMath math="f, g" /> は <InlineMath math="C^2" /> 級なので <InlineMath math="\mathbf{G}" /> は <InlineMath math="C^1" /> 級である。Proposition 1.4-3 (2) より</p>
                         <BlockMath math="\begin{aligned} \mathrm{div}(f\nabla g) &= f\Delta g + \nabla f \cdot \nabla g, \\ \mathrm{div}(g\nabla f) &= g\Delta f + \nabla g \cdot \nabla f \end{aligned}" />
                         <p className="mt-2">なので、<InlineMath math="\mathrm{div}\,\mathbf{G} = f\Delta g - g\Delta f" /> である。発散定理（Theorem 6.1-1）を <InlineMath math="\mathbf{G}" /> に適用すれば (1) を得る。</p>
                         <p className="mt-4">(2) (1) で <InlineMath math="g = 1" /> とおく。<InlineMath math="\nabla g = \mathbf{0}" />、<InlineMath math="\Delta g = 0" /> なので</p>
                         <BlockMath math="\iiint_V (-\Delta f)\,dV = \iint_{\partial V} (-\nabla f) \cdot d\mathbf{S}" />
-                        <p className="mt-2">である。<InlineMath math="f" /> は調和関数なので左辺は <InlineMath math="0" /> であり、<InlineMath math="\iint_{\partial V} \nabla f \cdot d\mathbf{S} = 0" /> を得る。調和関数の勾配場は湧き出しをもたないので、閉曲面を通る正味の流出は <InlineMath math="0" /> になる。</p>
+                        <p className="mt-2">である。<InlineMath math="f" /> は調和関数なので左辺は <InlineMath math="0" /> であり、<InlineMath math="\displaystyle \iint_{\partial V} \nabla f \cdot d\mathbf{S} = 0" /> を得る。調和関数の勾配場は湧き出しをもたないので、閉曲面を通る正味の流出は <InlineMath math="0" /> になる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -124,7 +124,7 @@ export default function Exercises3_1_Chapter6() {
                     <BlockMath math="\mathbf{B} = -\iint_{\partial V} p\,\mathbf{n}\,dS" />
                     <p className="mt-2">（成分ごとの面積分）は <InlineMath math="(0, 0, \rho g|V|)" /> に等しいことを示せ（アルキメデスの原理）。ここで <InlineMath math="|V|" /> は <InlineMath math="V" /> の体積である。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\mathbf{B}" /> の第 <InlineMath math="i" /> 成分は <InlineMath math="-\iint_{\partial V} p\,n_i\,dS = -\iint_{\partial V} (p\,\mathbf{e}_i) \cdot \mathbf{n}\,dS" /> である。ベクトル場 <InlineMath math="p\,\mathbf{e}_i" /> は <InlineMath math="\mathbb{R}^3" /> 上で <InlineMath math="C^1" /> 級であり、<InlineMath math="\mathrm{div}(p\,\mathbf{e}_i) = \partial p/\partial x_i" /> である。発散定理（Theorem 6.1-1）より</p>
+                        <p><InlineMath math="\mathbf{B}" /> の第 <InlineMath math="i" /> 成分は <InlineMath math="\displaystyle -\iint_{\partial V} p\,n_i\,dS = -\iint_{\partial V} (p\,\mathbf{e}_i) \cdot \mathbf{n}\,dS" /> である。ベクトル場 <InlineMath math="p\,\mathbf{e}_i" /> は <InlineMath math="\mathbb{R}^3" /> 上で <InlineMath math="C^1" /> 級であり、<InlineMath math="\mathrm{div}(p\,\mathbf{e}_i) = \partial p/\partial x_i" /> である。発散定理（Theorem 6.1-1）より</p>
                         <BlockMath math="B_i = -\iiint_V \frac{\partial p}{\partial x_i}\,dV" />
                         <p className="mt-2">である。<InlineMath math="\partial p/\partial x = \partial p/\partial y = 0" /> なので <InlineMath math="B_1 = B_2 = 0" /> であり、<InlineMath math="\partial p/\partial z = -\rho g" /> なので</p>
                         <BlockMath math="B_3 = -\iiint_V (-\rho g)\,dV = \rho g|V|" />

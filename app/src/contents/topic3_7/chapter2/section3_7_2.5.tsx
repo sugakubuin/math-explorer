@@ -104,7 +104,7 @@ export default function MultivariateRandomVariables() {
                 <BlockMath math="P(X = x) = \frac{x}{36} + \frac{6 - x}{36} = \frac{1}{6}" />
                 <p>となり、1 個目の目は一様分布である。<InlineMath math="x" /> について足すと、<InlineMath math="x < m" /> となる <InlineMath math="m - 1" /> 個の項と <InlineMath math="x = m" /> の項から</p>
                 <BlockMath math="P(M = m) = \frac{m - 1}{36} + \frac{m}{36} = \frac{2m - 1}{36}" />
-                <p>である。<InlineMath math="\sum_{m=1}^6 (2m - 1) = 36" /> なので総和は 1 になっている。大きい方の目は大きな値ほど出やすい。</p>
+                <p>である。<InlineMath math="\displaystyle \sum_{m=1}^6 (2m - 1) = 36" /> なので総和は 1 になっている。大きい方の目は大きな値ほど出やすい。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -208,7 +208,7 @@ export default function TaylorTheoremProof() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="n" /> 次テイラー多項式 <InlineMath math="P_n(x)" /> は、<InlineMath math="f" /> と <InlineMath math="n" /> 階微分まで一致するように設計された多項式である。</li>
                     <li>ラグランジュ剰余項 <InlineMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}" /> はコーシーの平均値定理の繰り返し適用で証明される（Theorem 3.1-1）。</li>
-                    <li>積分剰余項 <InlineMath math="R_n(x) = \frac{1}{n!}\int_a^x(x-t)^n f^{(n+1)}(t)dt" /> は帰納法と部分積分で証明される（Theorem 3.1-2）。</li>
+                    <li>積分剰余項 <InlineMath math="\displaystyle R_n(x) = \frac{1}{n!}\int_a^x(x-t)^n f^{(n+1)}(t)dt" /> は帰納法と部分積分で証明される（Theorem 3.1-2）。</li>
                     <li><InlineMath math="n = 0" /> のときテイラーの定理はラグランジュの平均値定理に帰着する。</li>
                     <li>剰余項の具体的な形は、指数関数や対数関数などで計算でき、<InlineMath math="n = 0" /> では平均値定理に一致する。</li>
                 </ul>

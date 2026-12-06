@@ -20,7 +20,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 </p>
                 <BlockMath math="\begin{aligned} &\sum_{n=0}^{\infty} a_n (x - c)^n \\ &= a_0 + a_1(x - c) + a_2(x - c)^2 + a_3(x - c)^3 + \cdots \end{aligned}" />
                 <p>
-                    ※ 一般性を失わず、ここからは中心 <InlineMath math="c = 0" /> のべき級数 <InlineMath math="\sum_{n=0}^\infty a_n x^n" /> を軸に議論を進める。
+                    ※ 一般性を失わず、ここからは中心 <InlineMath math="c = 0" /> のべき級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty a_n x^n" /> を軸に議論を進める。
                 </p>
             </ContentBox>
 
@@ -34,7 +34,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (収束半径の存在)">
                 <p>
-                    任意のべき級数 <InlineMath math="\sum_{n=0}^\infty a_n x^n" /> に対して、以下を満たす非負の実数または無限大 <InlineMath math="R \in [0, \infty] \cup \{\infty\}" /> がただ一つ存在する。
+                    任意のべき級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty a_n x^n" /> に対して、以下を満たす非負の実数または無限大 <InlineMath math="R \in [0, \infty] \cup \{\infty\}" /> がただ一つ存在する。
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li><InlineMath math="|x| < R" /> となるすべての <InlineMath math="x" /> に対して、<InlineMath math="\sum a_n x^n" /> は<strong>絶対収束</strong>する。</li>
@@ -139,19 +139,19 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 </p>
                 <ul className="list-disc list-inside space-y-4 mt-4">
                     <li>
-                        <strong><InlineMath math="\sum_{n=1}^\infty x^n" /> （幾何級数）</strong><br />
+                        <strong><InlineMath math="\displaystyle \sum_{n=1}^\infty x^n" /> （幾何級数）</strong><br />
                         <InlineMath math="x = 1" /> のとき <InlineMath math="\sum 1" /> となり発散。<br />
                         <InlineMath math="x = -1" /> のとき <InlineMath math="\sum (-1)^n" /> となり発散。<br />
                         （境界はどちらも含まない。収束域：<InlineMath math="(-1, 1)" />）
                     </li>
                     <li>
-                        <strong><InlineMath math="\sum_{n=1}^\infty \frac{x^n}{n}" /> （対数関数のテイラー展開由来）</strong><br />
+                        <strong><InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{x^n}{n}" /> （対数関数のテイラー展開由来）</strong><br />
                         <InlineMath math="x = 1" /> のとき <InlineMath math="\sum \frac{1}{n}" /> （調和級数）となり無限大に発散。<br />
                         <InlineMath math="x = -1" /> のとき <InlineMath math="\sum \frac{(-1)^n}{n}" /> （交代調和級数）となり、ライプニッツの定理により収束する。<br />
                         （片側の境界のみを含む。収束域：<InlineMath math="[-1, 1)" />）
                     </li>
                     <li>
-                        <strong><InlineMath math="\sum_{n=1}^\infty \frac{x^n}{n^2}" /></strong><br />
+                        <strong><InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{x^n}{n^2}" /></strong><br />
                         <InlineMath math="x = \pm 1" /> のとき、絶対値をとればどちらも <InlineMath math="\sum \frac{1}{n^2}" /> となり収束（絶対収束）する。<br />
                         （両側の境界をともに含む。収束域：<InlineMath math="[-1, 1]" />）
                     </li>
@@ -168,14 +168,14 @@ export default function PowerSeriesAndRadiusOfConvergence() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-3 (アーベルの定理（Abel's theorem）)">
-                <p>べき級数 <InlineMath math="f(x) = \sum_{n=0}^{\infty}a_nx^n" /> の収束半径が <InlineMath math="R" />（<InlineMath math="0 < R < \infty" />）で、<InlineMath math="x = R" /> で収束するならば、</p>
+                <p>べき級数 <InlineMath math="\displaystyle f(x) = \sum_{n=0}^{\infty}a_nx^n" /> の収束半径が <InlineMath math="R" />（<InlineMath math="0 < R < \infty" />）で、<InlineMath math="x = R" /> で収束するならば、</p>
                 <BlockMath math="\lim_{x \to R-}f(x) = \sum_{n=0}^{\infty}a_nR^n" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="x = Ry" />、<InlineMath math="a_nR^n" /> を新たに <InlineMath math="a_n" /> とおけば、<InlineMath math="R = 1" /> の場合に帰着される。<InlineMath math="s_n = \sum_{k=0}^{n}a_k" />、<InlineMath math="s = \lim s_n" /> とする。<InlineMath math="0 \le x < 1" /> のとき、アーベルの総和変形により</p>
+                <p><InlineMath math="x = Ry" />、<InlineMath math="a_nR^n" /> を新たに <InlineMath math="a_n" /> とおけば、<InlineMath math="R = 1" /> の場合に帰着される。<InlineMath math="\displaystyle s_n = \sum_{k=0}^{n}a_k" />、<InlineMath math="s = \lim s_n" /> とする。<InlineMath math="0 \le x < 1" /> のとき、アーベルの総和変形により</p>
                 <BlockMath math="\sum_{n=0}^{N}a_nx^n = (1 - x)\sum_{n=0}^{N-1}s_nx^n + s_Nx^N" />
-                <p className="mt-2">であり、<InlineMath math="N \to \infty" /> として <InlineMath math="f(x) = (1 - x)\sum_{n=0}^{\infty}s_nx^n" /> を得る。<InlineMath math="s = (1 - x)\sum_{n=0}^{\infty}sx^n" /> であるから、<InlineMath math="f(x) - s = (1 - x)\sum_{n=0}^{\infty}(s_n - s)x^n" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> を、<InlineMath math="n > N" /> ならば <InlineMath math="|s_n - s| < \varepsilon/2" /> となるようにとると、</p>
+                <p className="mt-2">であり、<InlineMath math="N \to \infty" /> として <InlineMath math="\displaystyle f(x) = (1 - x)\sum_{n=0}^{\infty}s_nx^n" /> を得る。<InlineMath math="\displaystyle s = (1 - x)\sum_{n=0}^{\infty}sx^n" /> であるから、<InlineMath math="\displaystyle f(x) - s = (1 - x)\sum_{n=0}^{\infty}(s_n - s)x^n" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> を、<InlineMath math="n > N" /> ならば <InlineMath math="|s_n - s| < \varepsilon/2" /> となるようにとると、</p>
                 <BlockMath math="\begin{aligned} |f(x) - s| &\le (1 - x)\sum_{n=0}^{N}|s_n - s| \\ &\quad + \frac{\varepsilon}{2}(1 - x)\sum_{n > N}x^n \\ &\le (1 - x)\sum_{n=0}^{N}|s_n - s| + \frac{\varepsilon}{2} \end{aligned}" />
                 <p className="mt-2">となる。右辺の第1項は <InlineMath math="x \to 1-" /> で <InlineMath math="0" /> に収束するので、<InlineMath math="x" /> が <InlineMath math="1" /> に十分近いとき <InlineMath math="|f(x) - s| < \varepsilon" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

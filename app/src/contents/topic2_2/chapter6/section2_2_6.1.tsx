@@ -125,7 +125,7 @@ export default function HessianMatrixDefinition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varphi(t) = f(\boldsymbol{a} + t\boldsymbol{h})" /> とおく。<InlineMath math="f" /> は <InlineMath math="C^1" /> 級であるから Theorem 4.4-1 より全微分可能であり、連鎖律（Theorem 5.1-1）より <InlineMath math="\varphi'(t) = \sum_i f_{x_i}(\boldsymbol{a} + t\boldsymbol{h})h_i = \nabla f(\boldsymbol{a} + t\boldsymbol{h}) \cdot \boldsymbol{h}" /> である。<InlineMath math="f_{x_i}" /> も <InlineMath math="C^1" /> 級であるから、もう一度連鎖律を適用して</p>
+                <p><InlineMath math="\varphi(t) = f(\boldsymbol{a} + t\boldsymbol{h})" /> とおく。<InlineMath math="f" /> は <InlineMath math="C^1" /> 級であるから Theorem 4.4-1 より全微分可能であり、連鎖律（Theorem 5.1-1）より <InlineMath math="\displaystyle \varphi'(t) = \sum_i f_{x_i}(\boldsymbol{a} + t\boldsymbol{h})h_i = \nabla f(\boldsymbol{a} + t\boldsymbol{h}) \cdot \boldsymbol{h}" /> である。<InlineMath math="f_{x_i}" /> も <InlineMath math="C^1" /> 級であるから、もう一度連鎖律を適用して</p>
                 <BlockMath math="\varphi''(t) = \sum_{i,j} f_{x_ix_j}(\boldsymbol{a} + t\boldsymbol{h})h_ih_j = \boldsymbol{h}^T H_f(\boldsymbol{a} + t\boldsymbol{h})\boldsymbol{h}" />
                 <p className="mt-2">を得る。<InlineMath math="\varphi" /> は <InlineMath math="[0, 1]" /> で <InlineMath math="C^2" /> 級であるから、Theorem 3.1-1（<InlineMath math="n = 1" />）より、ある <InlineMath math="\theta \in (0, 1)" /> が存在して <InlineMath math="\varphi(1) = \varphi(0) + \varphi'(0) + \dfrac{1}{2}\varphi''(\theta)" /> となる。これを書き直せば主張の式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

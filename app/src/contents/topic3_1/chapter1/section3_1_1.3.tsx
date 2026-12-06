@@ -76,7 +76,7 @@ export default function RotationAndCurl() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathbf{x} = (x_1, x_2, x_3)" /> とすると <InlineMath math="F_i = \sum_j a_{ij} x_j" /> なので、<InlineMath math="\partial F_i/\partial x_j = a_{ij}" /> である。回転の定義より第1成分は <InlineMath math="\partial F_3/\partial x_2 - \partial F_2/\partial x_3 = a_{32} - a_{23}" />、第2成分は <InlineMath math="\partial F_1/\partial x_3 - \partial F_3/\partial x_1 = a_{13} - a_{31}" />、第3成分は <InlineMath math="\partial F_2/\partial x_1 - \partial F_1/\partial x_2 = a_{21} - a_{12}" /> である。</p>
+                <p><InlineMath math="\mathbf{x} = (x_1, x_2, x_3)" /> とすると <InlineMath math="\displaystyle F_i = \sum_j a_{ij} x_j" /> なので、<InlineMath math="\partial F_i/\partial x_j = a_{ij}" /> である。回転の定義より第1成分は <InlineMath math="\partial F_3/\partial x_2 - \partial F_2/\partial x_3 = a_{32} - a_{23}" />、第2成分は <InlineMath math="\partial F_1/\partial x_3 - \partial F_3/\partial x_1 = a_{13} - a_{31}" />、第3成分は <InlineMath math="\partial F_2/\partial x_1 - \partial F_1/\partial x_2 = a_{21} - a_{12}" /> である。</p>
                 <p className="mt-2">これらがすべて <InlineMath math="0" /> であることは <InlineMath math="a_{23} = a_{32}" />、<InlineMath math="a_{13} = a_{31}" />、<InlineMath math="a_{12} = a_{21}" /> と同値であり、これは <InlineMath math="A" /> が対称であることにほかならない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

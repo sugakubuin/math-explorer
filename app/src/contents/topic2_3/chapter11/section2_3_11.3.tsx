@@ -59,9 +59,9 @@ export default function IntegrationByParts() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.3-1 (部分積分の計算)">
-                <p><InlineMath math="\int_0^1xe^x\,dx" /> は、<InlineMath math="f = x" />、<InlineMath math="g' = e^x" /> として</p>
+                <p><InlineMath math="\displaystyle \int_0^1xe^x\,dx" /> は、<InlineMath math="f = x" />、<InlineMath math="g' = e^x" /> として</p>
                 <BlockMath math="[xe^x]_0^1 - \int_0^1e^x\,dx = e - (e - 1) = 1" />
-                <p className="mt-2"><InlineMath math="\int_1^e\ln x\,dx" /> は、<InlineMath math="f = \ln x" />、<InlineMath math="g' = 1" /> として</p>
+                <p className="mt-2"><InlineMath math="\displaystyle \int_1^e\ln x\,dx" /> は、<InlineMath math="f = \ln x" />、<InlineMath math="g' = 1" /> として</p>
                 <BlockMath math="[x\ln x]_1^e - \int_1^e1\,dx = e - (e - 1) = 1" />
             </ContentBox>
 
@@ -74,7 +74,9 @@ export default function IntegrationByParts() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 11.3-1 (ウォリス積分の漸化式（Wallis integrals）)">
-                <p><InlineMath math="W_n = \int_0^{\pi/2}\sin^nx\,dx" /> (<InlineMath math="n = 0, 1, 2, \dots" />) とおくと、<InlineMath math="n \ge 2" /> のとき <InlineMath math="W_n = \dfrac{n - 1}{n}W_{n-2}" /> が成り立つ。</p>
+                <p><InlineMath math="\displaystyle W_n = \int_0^{\pi/2}\sin^nx\,dx" /> (<InlineMath math="n = 0, 1, 2, \dots" />) とおくと、<InlineMath math="n \ge 2" /> のとき</p>
+                <BlockMath math="W_n = \dfrac{n - 1}{n}W_{n-2}" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -108,7 +110,7 @@ export default function IntegrationByParts() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="n = 1" /> のときは第2基本定理により <InlineMath math="f(x) = f(a) + \int_a^xf'(t)\,dt" /> である。<InlineMath math="k < n" /> のとき、<InlineMath math="f" /> は <InlineMath math="C^{k+1}" /> 級であり、</p>
+                <p><InlineMath math="n = 1" /> のときは第2基本定理により <InlineMath math="\displaystyle f(x) = f(a) + \int_a^xf'(t)\,dt" /> である。<InlineMath math="k < n" /> のとき、<InlineMath math="f" /> は <InlineMath math="C^{k+1}" /> 級であり、</p>
                 <BlockMath math="R_k(x) = \dfrac{1}{(k - 1)!}\int_a^x(x - t)^{k-1}f^{(k)}(t)\,dt" />
                 <p className="mt-2">に部分積分（<InlineMath math="u = f^{(k)}" />、<InlineMath math="v' = (x - t)^{k-1}" />、<InlineMath math="v = -(x - t)^k/k" />）を適用すると、</p>
                 <BlockMath math="\begin{aligned} R_k(x) &= \frac{1}{(k - 1)!}\biggl\{\left[-\frac{(x - t)^k}{k}f^{(k)}(t)\right]_a^x \\ &\qquad + \frac{1}{k}\int_a^x(x - t)^kf^{(k+1)}(t)\,dt\biggr\} \\ &= \frac{f^{(k)}(a)}{k!}(x - a)^k + R_{k+1}(x) \end{aligned}" />
@@ -134,11 +136,13 @@ export default function IntegrationByParts() {
             <h2 className="text-2xl font-bold mt-8 mb-6">応用例（2）：ガンマ関数の関数等式</h2>
 
             <p>
-                前章（§10.4）の最後で導いた広義積分 <InlineMath math="\int_0^\infty x^n e^{-x} dx" /> についても、実はライプニッツ則（パラメータ微分）を持ち出さずとも、部分積分だけで帰納的に解くことができます。
+                前章（§10.4）の最後で導いた広義積分 <InlineMath math="\displaystyle \int_0^\infty x^n e^{-x} dx" /> についても、実はライプニッツ則（パラメータ微分）を持ち出さずとも、部分積分だけで帰納的に解くことができます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 11.3-2 (ガンマ関数の関数等式)">
-                <p><InlineMath math="s > 0" /> に対して <InlineMath math="\Gamma(s + 1) = s\,\Gamma(s)" /> が成り立つ。特に、自然数 <InlineMath math="n" /> について <InlineMath math="\Gamma(n + 1) = n!" /> である。</p>
+                <p><InlineMath math="s > 0" /> に対して</p>
+                <BlockMath math="\Gamma(s + 1) = s\,\Gamma(s)" />
+                <p>が成り立つ。特に、自然数 <InlineMath math="n" /> について <InlineMath math="\Gamma(n + 1) = n!" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

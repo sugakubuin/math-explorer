@@ -28,9 +28,9 @@ export default function Exercises3_6_Chapter6() {
                 <ExerciseProblem chapterId="6" number={3}>
                     <p>汎関数 <InlineMath math="J[u] = \int(u'^2 + u^2)\,dx" /> は、<InlineMath math="x" /> の平行移動 <InlineMath math="(x + s, u)" /> と <InlineMath math="u" /> の平行移動 <InlineMath math="(x, u + s)" /> のそれぞれについて不変か。理由とともに答えよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 6.1-2 の式 <InlineMath math="\int_a^bF(X, U, U'/X')X'\,dx" /> で調べる。</p>
+                        <p>Definition 6.1-2 の式 <InlineMath math="\displaystyle \int_a^bF(X, U, U'/X')X'\,dx" /> で調べる。</p>
                         <p className="mt-4"><InlineMath math="(x + s, u)" /> では <InlineMath math="X' = 1" />、<InlineMath math="U = u" /> で、<InlineMath math="F" /> は <InlineMath math="x" /> を含まないので積分は変わらず、不変である。</p>
-                        <p className="mt-4"><InlineMath math="(x, u + s)" /> では <InlineMath math="U' = u'" /> だが <InlineMath math="U^2 = (u + s)^2" /> なので、積分は <InlineMath math="\int_a^b(2su + s^2)\,dx" /> だけ変わる。たとえば <InlineMath math="u = 0" /> では <InlineMath math="s^2(b - a) \ne 0" /> なので、不変でない。</p>
+                        <p className="mt-4"><InlineMath math="(x, u + s)" /> では <InlineMath math="U' = u'" /> だが <InlineMath math="U^2 = (u + s)^2" /> なので、積分は <InlineMath math="\displaystyle \int_a^b(2su + s^2)\,dx" /> だけ変わる。たとえば <InlineMath math="u = 0" /> では <InlineMath math="s^2(b - a) \ne 0" /> なので、不変でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -94,9 +94,9 @@ export default function Exercises3_6_Chapter6() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p><InlineMath math="L(t, q, \dot{q})" />（<InlineMath math="q \in \mathbb{R}^n" />）を <InlineMath math="C^2" /> 級とし、<InlineMath math="E = \sum_k\dot{q}_kL_{\dot{q}_k} - L" /> とおく。次を証明せよ。</p>
+                    <p><InlineMath math="L(t, q, \dot{q})" />（<InlineMath math="q \in \mathbb{R}^n" />）を <InlineMath math="C^2" /> 級とし、<InlineMath math="\displaystyle E = \sum_k\dot{q}_kL_{\dot{q}_k} - L" /> とおく。次を証明せよ。</p>
                     <p>(1) E-L 方程式の任意の <InlineMath math="C^2" /> 級の解に沿って <InlineMath math="\frac{dE}{dt} = -L_t" /> が成り立つ。</p>
-                    <p>(2) <InlineMath math="L = T - V(q)" />、<InlineMath math="T = \frac{1}{2}\sum_{j,k}a_{jk}(q)\dot{q}_j\dot{q}_k" />（<InlineMath math="a_{jk} = a_{kj}" /> は <InlineMath math="C^1" /> 級）のとき、<InlineMath math="E = T + V" /> であり、これは解に沿って一定である。</p>
+                    <p>(2) <InlineMath math="L = T - V(q)" />、<InlineMath math="\displaystyle T = \frac{1}{2}\sum_{j,k}a_{jk}(q)\dot{q}_j\dot{q}_k" />（<InlineMath math="a_{jk} = a_{kj}" /> は <InlineMath math="C^1" /> 級）のとき、<InlineMath math="E = T + V" /> であり、これは解に沿って一定である。</p>
                     <ExerciseSolution>
                         <p>(1) 連鎖律から</p>
                         <BlockMath math="\frac{dL}{dt} = L_t + \sum_kL_{q_k}\dot{q}_k + \sum_kL_{\dot{q}_k}\ddot{q}_k" />
@@ -105,7 +105,7 @@ export default function Exercises3_6_Chapter6() {
                         <p>で、E-L 方程式 <InlineMath math="\frac{d}{dt}L_{\dot{q}_k} = L_{q_k}" /> を代入して差をとると</p>
                         <BlockMath math="\frac{dE}{dt} = \sum_k\dot{q}_kL_{q_k} - L_t - \sum_kL_{q_k}\dot{q}_k = -L_t" />
                         <p>である。</p>
-                        <p className="mt-4">(2) <InlineMath math="a_{jk} = a_{kj}" /> から <InlineMath math="T_{\dot{q}_k} = \sum_ja_{kj}\dot{q}_j" /> なので</p>
+                        <p className="mt-4">(2) <InlineMath math="a_{jk} = a_{kj}" /> から <InlineMath math="\displaystyle T_{\dot{q}_k} = \sum_ja_{kj}\dot{q}_j" /> なので</p>
                         <BlockMath math="\sum_k\dot{q}_kT_{\dot{q}_k} = \sum_{j,k}a_{kj}\dot{q}_j\dot{q}_k = 2T" />
                         <p>である。<InlineMath math="V" /> は <InlineMath math="\dot{q}" /> を含まないので <InlineMath math="L_{\dot{q}_k} = T_{\dot{q}_k}" /> で、<InlineMath math="E = 2T - (T - V) = T + V" /> である。<InlineMath math="L" /> は <InlineMath math="t" /> を含まないので、(1) から <InlineMath math="dE/dt = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

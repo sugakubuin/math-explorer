@@ -179,7 +179,9 @@ export default function LatticesAndBooleanAlgebras() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.3-5 (ブール代数のド・モルガンの法則)">
-                <p>ブール代数 <InlineMath math="B" /> の任意の元 <InlineMath math="a, b" /> に対して、<InlineMath math="(a \vee b)' = a' \wedge b'" />、<InlineMath math="(a \wedge b)' = a' \vee b'" /> が成り立つ。</p>
+                <p>ブール代数 <InlineMath math="B" /> の任意の元 <InlineMath math="a, b" /> に対して、<InlineMath math="(a \vee b)' = a' \wedge b'" />、</p>
+                <BlockMath math="(a \wedge b)' = a' \vee b'" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

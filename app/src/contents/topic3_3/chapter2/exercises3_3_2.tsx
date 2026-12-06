@@ -143,7 +143,7 @@ export default function Exercises3_3_Chapter2() {
                         <p><InlineMath math="\lambda([0, 1]) = 1 < \infty" /> なので、Corollary 2.6-1 を <InlineMath math="\delta = 2^{-n}" /> に適用すると、<InlineMath math="\mathbb{R}" /> 上の連続関数 <InlineMath math="g_n" /> で</p>
                         <BlockMath math="A_n = \{x \in [0, 1] \mid f(x) \neq g_n(x)\}, \qquad \lambda(A_n) < 2^{-n}" />
                         <p>を満たすものがとれる。<InlineMath math="f - g_n" /> は <InlineMath math="[0, 1]" /> 上の可測関数なので（Proposition 2.2-1）、<InlineMath math="A_n = \{|f - g_n| > 0\}" /> は可測である。</p>
-                        <p className="mt-4"><InlineMath math="N = \bigcap_{m \ge 1} \bigcup_{n \ge m} A_n" /> とおく。すべての <InlineMath math="m" /> について、劣加法性より</p>
+                        <p className="mt-4"><InlineMath math="\displaystyle N = \bigcap_{m \ge 1} \bigcup_{n \ge m} A_n" /> とおく。すべての <InlineMath math="m" /> について、劣加法性より</p>
                         <BlockMath math="\lambda(N) \le \sum_{n \ge m} \lambda(A_n) \le \sum_{n \ge m} 2^{-n} = 2^{-m+1}" />
                         <p>なので、<InlineMath math="\lambda(N) = 0" /> である。</p>
                         <p className="mt-4"><InlineMath math="x \in [0, 1] \setminus N" /> ならば、ある <InlineMath math="m" /> があって、<InlineMath math="n \ge m" /> のすべてで <InlineMath math="x \notin A_n" />、すなわち <InlineMath math="g_n(x) = f(x)" /> である。よって <InlineMath math="g_n(x) \to f(x)" /> であり、<InlineMath math="[0, 1]" /> 上で <InlineMath math="g_n \to f" /> a.e. である（Definition 2.4-1）。</p>

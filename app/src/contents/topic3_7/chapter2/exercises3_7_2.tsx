@@ -43,7 +43,7 @@ export default function Exercises3_7_Chapter2() {
                 <ExerciseProblem chapterId="2" number={4}>
                     <p><InlineMath math="f(x) = cx(1 - x)" />（<InlineMath math="0 \le x \le 1" />）、それ以外で 0 が確率密度関数となるように定数 <InlineMath math="c" /> を定めよ。さらに分布関数を求め、<InlineMath math="P(1/4 < X < 3/4)" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\int_0^1 x(1 - x)\,dx = 1/2 - 1/3 = 1/6" /> なので <InlineMath math="c = 6" /> である。<InlineMath math="0 \le x \le 1" /> で</p>
+                        <p><InlineMath math="\displaystyle \int_0^1 x(1 - x)\,dx = 1/2 - 1/3 = 1/6" /> なので <InlineMath math="c = 6" /> である。<InlineMath math="0 \le x \le 1" /> で</p>
                         <BlockMath math="F(x) = \int_0^x 6t(1 - t)\,dt = 3x^2 - 2x^3" />
                         <p>であり、<InlineMath math="x < 0" /> で 0、<InlineMath math="x > 1" /> で 1 である（Proposition 2.4-1）。<InlineMath math="F" /> は連続なので端点の確率は 0 で</p>
                         <BlockMath math="\begin{aligned} P(1/4 < X < 3/4) &= F(3/4) - F(1/4) \\ &= \frac{27}{32} - \frac{5}{32} = \frac{11}{16} \end{aligned}" />
@@ -57,14 +57,14 @@ export default function Exercises3_7_Chapter2() {
                         <p>(1) <InlineMath math="I = (0, 1)" />、<InlineMath math="g(u) = -\log u" /> は <InlineMath math="J = (0, \infty)" /> への <InlineMath math="C^1" /> 級全単射で <InlineMath math="g'(u) = -1/u \ne 0" /> である。<InlineMath math="h(y) = e^{-y}" />、<InlineMath math="|h'(y)| = e^{-y}" /> なので、変数変換公式（Proposition 2.4-2）より <InlineMath math="f_Y(y) = 1 \cdot e^{-y}" />（<InlineMath math="y > 0" />）である。すなわち <InlineMath math="Y \sim \mathrm{Exp}(1)" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="g(u) = u^2" /> は <InlineMath math="(0,1)" /> から <InlineMath math="(0,1)" /> への <InlineMath math="C^1" /> 級全単射で <InlineMath math="g'(u) = 2u > 0" /> である。<InlineMath math="h(w) = \sqrt{w}" />、<InlineMath math="h'(w) = 1/(2\sqrt{w})" /> なので</p>
                         <BlockMath math="f_W(w) = \frac{1}{2\sqrt{w}} \qquad (0 < w < 1)" />
-                        <p>である。<InlineMath math="w \to 0" /> で非有界だが、<InlineMath math="\int_0^1 dw/(2\sqrt{w}) = 1" /> で密度になっている。</p>
+                        <p>である。<InlineMath math="w \to 0" /> で非有界だが、<InlineMath math="\displaystyle \int_0^1 dw/(2\sqrt{w}) = 1" /> で密度になっている。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
                     <p><InlineMath math="(X, Y)" /> の結合密度を <InlineMath math="f(x, y) = 2" />（<InlineMath math="0 < y < x < 1" />）、それ以外で 0 とする。周辺密度 <InlineMath math="f_X" />、<InlineMath math="f_Y" /> と <InlineMath math="P(X + Y \le 1)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>三角形の面積は <InlineMath math="1/2" /> なので <InlineMath math="\iint f = 1" /> である。Proposition 2.5-2 より、<InlineMath math="0 < x < 1" /> で <InlineMath math="f_X(x) = \int_0^x 2\,dy = 2x" />、<InlineMath math="0 < y < 1" /> で <InlineMath math="f_Y(y) = \int_y^1 2\,dx = 2(1 - y)" /> である。</p>
+                        <p>三角形の面積は <InlineMath math="1/2" /> なので <InlineMath math="\iint f = 1" /> である。Proposition 2.5-2 より、<InlineMath math="0 < x < 1" /> で <InlineMath math="\displaystyle f_X(x) = \int_0^x 2\,dy = 2x" />、<InlineMath math="0 < y < 1" /> で <InlineMath math="\displaystyle f_Y(y) = \int_y^1 2\,dx = 2(1 - y)" /> である。</p>
                         <p className="mt-4">事象 <InlineMath math="\{X + Y \le 1\}" /> は、三角形の中で <InlineMath math="y < x \le 1 - y" /> の部分であり、<InlineMath math="0 < y < 1/2" /> で <InlineMath math="x" /> の範囲の長さは <InlineMath math="1 - 2y" /> である。よって</p>
                         <BlockMath math="P(X + Y \le 1) = \int_0^{1/2} 2(1 - 2y)\,dy = 2 \cdot \frac{1}{4} = \frac{1}{2}" />
                         <p>である。</p>
@@ -112,14 +112,14 @@ export default function Exercises3_7_Chapter2() {
                     <p>確率ベクトル <InlineMath math="(X, Y)" /> の結合分布関数を <InlineMath math="F(x, y) = P(X \le x, Y \le y)" /> とする。次を証明せよ。</p>
                     <p>(1) <InlineMath math="a_1 < b_1" />、<InlineMath math="a_2 < b_2" /> のとき</p>
                     <BlockMath math="\begin{aligned} &F(b_1, b_2) - F(a_1, b_2) - F(b_1, a_2) + F(a_1, a_2) \\ &\quad = P(a_1 < X \le b_1,\ a_2 < Y \le b_2) \ge 0 \end{aligned}" />
-                    <p>(2) 各 <InlineMath math="x" /> について <InlineMath math="\lim_{y \to \infty} F(x, y) = F_X(x)" />。</p>
+                    <p>(2) 各 <InlineMath math="x" /> について <InlineMath math="\displaystyle \lim_{y \to \infty} F(x, y) = F_X(x)" />。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="A = \{a_1 < X \le b_1\}" /> とおく。<InlineMath math="\{X \le b_1\}" /> は <InlineMath math="\{X \le a_1\}" /> と <InlineMath math="A" /> の互いに素な和なので、任意の <InlineMath math="y" /> について</p>
                         <BlockMath math="P(A,\ Y \le y) = F(b_1, y) - F(a_1, y)" />
                         <p>である（Proposition 1.3-1 (4)）。同様に <InlineMath math="\{Y \le b_2\}" /> を <InlineMath math="\{Y \le a_2\}" /> と <InlineMath math="\{a_2 < Y \le b_2\}" /> に分けると</p>
                         <BlockMath math="\begin{aligned} &P(A,\ a_2 < Y \le b_2) \\ &\quad = P(A,\ Y \le b_2) - P(A,\ Y \le a_2) \end{aligned}" />
                         <p>となり、前の式を代入すれば左辺の 4 項の式を得る。確率なので 0 以上である。</p>
-                        <p className="mt-4">(2) <InlineMath math="y_n \uparrow \infty" /> とすると、事象 <InlineMath math="\{X \le x, Y \le y_n\}" /> は増加列で、その和は <InlineMath math="\{X \le x\}" /> である（各 <InlineMath math="\omega" /> で <InlineMath math="Y(\omega)" /> は有限なので、いずれ <InlineMath math="Y(\omega) \le y_n" /> となる）。確率測度の連続性（Theorem 1.3-1）より <InlineMath math="F(x, y_n) \to P(X \le x) = F_X(x)" /> である。<InlineMath math="F(x, y)" /> は <InlineMath math="y" /> について単調なので、列のとり方によらず <InlineMath math="\lim_{y \to \infty} F(x, y) = F_X(x)" /> となる。</p>
+                        <p className="mt-4">(2) <InlineMath math="y_n \uparrow \infty" /> とすると、事象 <InlineMath math="\{X \le x, Y \le y_n\}" /> は増加列で、その和は <InlineMath math="\{X \le x\}" /> である（各 <InlineMath math="\omega" /> で <InlineMath math="Y(\omega)" /> は有限なので、いずれ <InlineMath math="Y(\omega) \le y_n" /> となる）。確率測度の連続性（Theorem 1.3-1）より <InlineMath math="F(x, y_n) \to P(X \le x) = F_X(x)" /> である。<InlineMath math="F(x, y)" /> は <InlineMath math="y" /> について単調なので、列のとり方によらず <InlineMath math="\displaystyle \lim_{y \to \infty} F(x, y) = F_X(x)" /> となる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -19,7 +19,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
 
             <ContentBox type="theorem" title="Theorem 8.3-1 (べき級数の一様収束)">
                 <p>
-                    べき級数 <InlineMath math="\sum_{n=0}^\infty a_n x^n" /> の収束半径を <InlineMath math="R > 0" /> とする。<br />
+                    べき級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty a_n x^n" /> の収束半径を <InlineMath math="R > 0" /> とする。<br />
                     任意の <InlineMath math="0 < r < R" /> を選ぶとき、閉区間 <InlineMath math="[-r, r]" /> 上において、このべき級数は<strong>一様収束</strong>する。
                 </p>
             </ContentBox>
@@ -65,7 +65,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
 
             <ContentBox type="theorem" title="Theorem 8.3-2 (項別微分・項別積分の正当性)">
                 <p>
-                    べき級数 <InlineMath math="f(x) = \sum_{n=0}^\infty a_n x^n" /> の収束半径を <InlineMath math="R > 0" /> とする。<br />
+                    べき級数 <InlineMath math="\displaystyle f(x) = \sum_{n=0}^\infty a_n x^n" /> の収束半径を <InlineMath math="R > 0" /> とする。<br />
                     このとき、収束区間の内部 <InlineMath math="(-R, R)" /> 上で関数 <InlineMath math="f(x)" /> は微分ならびに積分可能であり、項別に微分・積分を行った次のべき級数も<strong>等しい収束半径 <InlineMath math="R" /></strong> を持ち、その和はそれぞれ <InlineMath math="f'(x)" /> および広義積分 <InlineMath math="\int f(x) dx" /> に等しい。
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4">
@@ -84,7 +84,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 <p>まず、項別微分した級数 <InlineMath math="\sum n a_nx^{n-1}" /> と、項別積分した級数 <InlineMath math="\sum \dfrac{a_n}{n + 1}x^{n+1}" /> の収束半径が、元の級数と同じ <InlineMath math="R" /> であることを示す。<InlineMath math="n^{1/n} \to 1" />、<InlineMath math="(1/(n + 1))^{1/n} \to 1" /> であるから、<InlineMath math="\limsup\sqrt[n]{n|a_n|} = \limsup\sqrt[n]{|a_n|}" /> であり、</p>
                 <BlockMath math="\limsup\sqrt[n]{|a_n|/(n + 1)} = \limsup\sqrt[n]{|a_n|}" />
                 <p className="mt-2">である。コーシー＝アダマールの公式（Theorem 8.2-2）により、3つの級数の収束半径は等しい。</p>
-                <p className="mt-2">次に、<InlineMath math="(-R, R)" /> 内の任意の点 <InlineMath math="x" /> に対して <InlineMath math="|x| < r < R" /> となる <InlineMath math="r" /> をとる。Theorem 8.3-1 により、<InlineMath math="[-r, r]" /> 上で元の級数、項別微分した級数、項別積分した級数はいずれも一様収束する。したがって Proposition 8.1-1 (3) により、<InlineMath math="[-r, r]" /> 上で <InlineMath math="f" /> は微分可能で <InlineMath math="f'(x) = \sum_{n=1}^{\infty}na_nx^{n-1}" /> となる。また (2) により、</p>
+                <p className="mt-2">次に、<InlineMath math="(-R, R)" /> 内の任意の点 <InlineMath math="x" /> に対して <InlineMath math="|x| < r < R" /> となる <InlineMath math="r" /> をとる。Theorem 8.3-1 により、<InlineMath math="[-r, r]" /> 上で元の級数、項別微分した級数、項別積分した級数はいずれも一様収束する。したがって Proposition 8.1-1 (3) により、<InlineMath math="[-r, r]" /> 上で <InlineMath math="f" /> は微分可能で <InlineMath math="\displaystyle f'(x) = \sum_{n=1}^{\infty}na_nx^{n-1}" /> となる。また (2) により、</p>
                 <BlockMath math="\int_0^xf(t)\,dt = \sum_{n=0}^{\infty}\frac{a_n}{n + 1}x^{n+1}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -140,7 +140,7 @@ export default function PowerSeriesIntegrationDifferentiation() {
             </p>
 
             <ContentBox type="definition" title="Definition 8.3-1 (実解析的関数（Real analytic function）)">
-                <p>開区間 <InlineMath math="I" /> 上の関数 <InlineMath math="f" /> が&lt;b&gt;実解析的&lt;/b&gt;であるとは、各点 <InlineMath math="a \in I" /> に対して <InlineMath math="r > 0" /> と数列 <InlineMath math="\{c_n\}" /> が存在して、<InlineMath math="|x - a| < r" /> で <InlineMath math="f(x) = \sum_{n=0}^{\infty}c_n(x - a)^n" /> が成り立つことである。</p>
+                <p>開区間 <InlineMath math="I" /> 上の関数 <InlineMath math="f" /> が<b>実解析的</b>であるとは、各点 <InlineMath math="a \in I" /> に対して <InlineMath math="r > 0" /> と数列 <InlineMath math="\{c_n\}" /> が存在して、<InlineMath math="|x - a| < r" /> で <InlineMath math="\displaystyle f(x) = \sum_{n=0}^{\infty}c_n(x - a)^n" /> が成り立つことである。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.3-4 (解析的な関数と解析的でない関数)">

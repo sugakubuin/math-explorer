@@ -6,252 +6,108 @@ export default function Exercises3_9_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        整数環 <InlineMath math="\mathbb{Z}" /> において、イデアル <InlineMath math="I = (6)" /> が素イデアルでないことを定義（Definition 3.1-1）に基づいて示せ。また、<InlineMath math="P = (5)" /> が素イデアルであることを述べよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}[x]" /> の次のイデアルが素イデアルか、極大イデアルかを判定せよ。ただし、<InlineMath math="f \mapsto f(1)" />、<InlineMath math="f \mapsto f(0)" /> による同型 <InlineMath math="\mathbb{Z}[x]/(x - 1) \cong \mathbb{Z}" />、<InlineMath math="\mathbb{Z}[x]/(n, x) \cong \mathbb{Z}/n\mathbb{Z}" /> と、<InlineMath math="\mathbb{Z}[x]/(3) \cong (\mathbb{Z}/3\mathbb{Z})[x]" />（係数を法 3 で還元する）は使ってよい。</p>
+                    <p className="mt-2">(1) <InlineMath math="(x - 1)" />　(2) <InlineMath math="(3)" />　(3) <InlineMath math="(3, x)" />　(4) <InlineMath math="(4, x)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            <b>イデアル (6) の場合：</b><br />
-                            <InlineMath math="2, 3 \in \mathbb{Z}" /> を考えると、その積は <InlineMath math="2 \cdot 3 = 6 \in (6)" /> である。
-                            しかし、<InlineMath math="2 \notin (6)" /> かつ <InlineMath math="3 \notin (6)" /> である。
-                            したがって、素イデアルの定義 <InlineMath math="ab \in P \implies a \in P \lor b \in P" /> を満たさない。
-                        </p>
-                        <p className="mt-4">
-                            <b>イデアル (5) の場合：</b><br />
-                            素数 <InlineMath math="p = 5" /> の性質より、<InlineMath math="ab" /> が <InlineMath math="5" /> の倍数であれば、<InlineMath math="a" /> または <InlineMath math="b" /> の少なくとも一方は <InlineMath math="5" /> の倍数である。
-                            これは <InlineMath math="ab \in (5) \implies a \in (5) \lor b \in (5)" /> と同値であり、素イデアルの定義を満たす。
-                        </p>
+                        <p>Theorem 3.1-1 と Theorem 3.2-1 を使う。</p>
+                        <p className="mt-4">(1) 剰余環 <InlineMath math="\mathbb{Z}" /> は整域だが体でないので、素イデアルだが極大でない。</p>
+                        <p className="mt-4">(2) 剰余環 <InlineMath math="(\mathbb{Z}/3\mathbb{Z})[x]" /> は体 <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> 上の多項式環なので整域である（最高次係数の積が <InlineMath math="0" /> でない）。しかし <InlineMath math="x" /> は単元でない（<InlineMath math="xg" /> の次数は 1 以上）ので体でない。よって素イデアルだが極大でない。</p>
+                        <p className="mt-4">(3) 剰余環 <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> は体なので極大イデアル（したがって素イデアル）である。</p>
+                        <p className="mt-4">(4) 剰余環 <InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> は <InlineMath math="\bar{2}^2 = \bar{0}" /> より整域でないので、素イデアルでも極大イデアルでもない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        多項式環上のイデアル <InlineMath math="P = (x^2 + 1)" /> について考える。
-                        <br />(1) <InlineMath math="R = \mathbb{R}[x]" /> （実数係数）の場合、<InlineMath math="P" /> は素イデアルか？
-                        <br />(2) <InlineMath math="R = \mathbb{C}[x]" /> （複素数係数）の場合、<InlineMath math="P" /> は素イデアルか？
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}/30\mathbb{Z}" /> と <InlineMath math="\mathbb{Z}/36\mathbb{Z}" /> の素イデアルと極大イデアルをすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            剰余環が整域であるか、あるいは定義を直接確認する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-4 mt-2">
-                            <li>
-                                (1) <b>実数係数 <InlineMath math="\mathbb{R}[x]" /></b>：<br />
-                                Example 2.4-1 より、<InlineMath math="\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}" /> である。
-                                複素数体 <InlineMath math="\mathbb{C}" /> は体であり、したがって整域である。
-                                Proposition 3.1-1 より、剰余環が整域なので <InlineMath math="P" /> は<b>素イデアル</b>である。（実は極大イデアルでもある）。
-                            </li>
-                            <li>
-                                (2) <b>複素数係数 <InlineMath math="\mathbb{C}[x]" /></b>：<br />
-                                <InlineMath math="x^2 + 1 = (x+i)(x-i)" /> と因数分解できる。
-                                <InlineMath math="(x+i)(x-i) = x^2 + 1 \in P" /> であるが、<InlineMath math="x+i \notin P" />（1次式なので2次式で生成されるイデアルの倍数ではない）かつ <InlineMath math="x-i \notin P" /> である。
-                                よって <InlineMath math="P" /> は<b>素イデアルではない</b>。
-                            </li>
-                        </ul>
+                        <p>Proposition 3.1-2 より、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の素イデアルは <InlineMath math="n\mathbb{Z}" /> を含む <InlineMath math="\mathbb{Z}" /> の素イデアル、すなわち <InlineMath math="n" /> の素因数 <InlineMath math="p" /> についての <InlineMath math="p\mathbb{Z}" /> に対応する（<InlineMath math="(0)" /> は <InlineMath math="n\mathbb{Z}" /> を含まない）。また有限環なので素イデアルと極大イデアルは一致する（Proposition 3.2-1）。</p>
+                        <p className="mt-4"><InlineMath math="30 = 2 \cdot 3 \cdot 5" /> より、<InlineMath math="\mathbb{Z}/30\mathbb{Z}" /> の素イデアル（＝極大イデアル）は <InlineMath math="(\bar{2})" />、<InlineMath math="(\bar{3})" />、<InlineMath math="(\bar{5})" /> の 3 個である。<InlineMath math="36 = 2^2 \cdot 3^2" /> より、<InlineMath math="\mathbb{Z}/36\mathbb{Z}" /> の素イデアル（＝極大イデアル）は <InlineMath math="(\bar{2})" />、<InlineMath math="(\bar{3})" /> の 2 個である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        対応定理（Theorem 2.6-1）を用いて、剰余環 <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> における極大イデアルをすべて列挙せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}/9\mathbb{Z}" /> が局所環であることを、単元でない元全体がイデアルであることを確かめて示せ。また、その剰余体を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            対応定理より、<InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の極大イデアルは、<InlineMath math="\mathbb{Z}" /> のイデアルのうち、<InlineMath math="(12)" /> を含む極大イデアルと 1 対 1 に対応する。
-                        </p>
-                        <p>
-                            整数環 <InlineMath math="\mathbb{Z}" /> の極大イデアルは、素数 <InlineMath math="p" /> を用いた <InlineMath math="(p)" /> の形である。
-                            <InlineMath math="(12) \subset (p)" /> であるためには、<InlineMath math="12" /> が <InlineMath math="p" /> の倍数である必要がある。
-                            <InlineMath math="12 = 2^2 \cdot 3" /> より、これに該当する素数は <InlineMath math="p = 2" /> と <InlineMath math="p = 3" /> のみである。
-                        </p>
-                        <p>
-                            したがって、求める極大イデアルは以下の 2 つである：
-                        </p>
-                        <BlockMath math="(2)/(12) = \{ \bar{0}, \bar{2}, \bar{4}, \bar{6}, \bar{8}, \bar{10} \}" />
-                        <BlockMath math="(3)/(12) = \{ \bar{0}, \bar{3}, \bar{6}, \bar{9} \}" />
+                        <p><InlineMath math="(\mathbb{Z}/9\mathbb{Z})^\times" /> は <InlineMath math="9" /> と互いに素な剰余類 <InlineMath math="\bar{1}, \bar{2}, \bar{4}, \bar{5}, \bar{7}, \bar{8}" /> なので、単元でない元は <InlineMath math="\bar{0}, \bar{3}, \bar{6}" /> である。これは主イデアル <InlineMath math="(\bar{3})" /> に等しい。Proposition 3.3-1 より <InlineMath math="\mathbb{Z}/9\mathbb{Z}" /> は局所環で、極大イデアルは <InlineMath math="(\bar{3})" /> である。剰余体は第三同型定理より <InlineMath math="(\mathbb{Z}/9\mathbb{Z})/(\bar{3}) \cong \mathbb{Z}/3\mathbb{Z}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        可換環 <InlineMath math="R" /> において、零イデアル <InlineMath math="(0) = \{0\}" /> が素イデアルであるための必要十分条件は、<InlineMath math="R" /> が整域であることを証明せよ。
-                    </p>
+                    <p>体 <InlineMath math="\mathbb{F}_2 = \mathbb{Z}/2\mathbb{Z}" /> 上の多項式環で、<InlineMath math="(x^2 + x + 1)" /> は極大イデアルであることを、剰余環 <InlineMath math="K = \mathbb{F}_2[x]/(x^2 + x + 1)" /> が体であることを確かめて示せ。ただし、<InlineMath math="K" /> の元が <InlineMath math="\bar{0}, \bar{1}, \bar{x}, \overline{x + 1}" /> の 4 個であることは使ってよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-1 の素イデアルの定義と、整域の定義（No zero divisors, <InlineMath math="1 \neq 0" />）を比較する。
-                        </p>
-                        <p className="mt-4">
-                            <b>(⟹) の証明：</b><br />
-                            <InlineMath math="(0)" /> が素イデアルであるとする。<InlineMath math="ab = 0" /> ならば <InlineMath math="ab \in (0)" /> である。
-                            素イデアルの定義より <InlineMath math="a \in (0)" /> または <InlineMath math="b \in (0)" /> となり、<InlineMath math="a = 0" /> または <InlineMath math="b = 0" /> が得られる。
-                            また真のイデアルなので <InlineMath math="(0) \subsetneq R" /> すなわち <InlineMath math="1 \neq 0" /> である。
-                            よって <InlineMath math="R" /> は整域である。
-                        </p>
-                        <p className="mt-4">
-                            <b>(⟸) の証明：</b><br />
-                            <InlineMath math="R" /> が整域であるとする。<InlineMath math="ab \in (0)" /> ならば <InlineMath math="ab = 0" /> である。
-                            整域の定義より <InlineMath math="a = 0" /> または <InlineMath math="b = 0" />、すなわち <InlineMath math="a \in (0)" /> または <InlineMath math="b \in (0)" />。
-                            また整域は <InlineMath math="1 \neq 0" /> を満たすため <InlineMath math="(0) \subsetneq R" /> である。
-                            よって <InlineMath math="(0)" /> は素イデアルである。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="K" /> では <InlineMath math="\bar{x}^2 = \overline{-x - 1} = \overline{x + 1}" /> である（係数は法 2）。よって</p>
+                        <BlockMath math="\bar{x} \cdot \overline{x + 1} = \bar{x}^2 + \bar{x} = \overline{2x + 1} = \bar{1}" />
+                        <p>であり、<InlineMath math="\bar{x}" /> と <InlineMath math="\overline{x + 1}" /> は互いに逆元である。<InlineMath math="\bar{1}" /> も単元なので、<InlineMath math="0" /> でない 3 個の元はすべて単元であり、<InlineMath math="\bar{1} \neq \bar{0}" /> である。よって <InlineMath math="K" /> は 4 個の元からなる体であり、Theorem 3.2-1 より <InlineMath math="(x^2 + x + 1)" /> は極大イデアルである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        可換環 <InlineMath math="R" /> において、任意の極大イデアル <InlineMath math="M" /> は素イデアルであることを、剰余環の性質（Theorem 3.2-1 および Proposition 3.1-1）を用いて証明せよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> の各元 <InlineMath math="a" /> について、<InlineMath math="a^n = a" /> となる整数 <InlineMath math="n \geq 2" />（<InlineMath math="a" /> に依存してよい）が存在するとする。<InlineMath math="R" /> の素イデアルはすべて極大イデアルであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-1 より、<InlineMath math="M" /> が極大イデアルならば、剰余環 <InlineMath math="R/M" /> は<b>体</b>である。
-                        </p>
-                        <p>
-                            一般的な事実として、体は零因子を持たないため<b>整域</b>である（第1章 §1.4 参照）。
-                        </p>
-                        <p>
-                            Proposition 3.1-1 より、剰余環 <InlineMath math="R/M" /> が整域であれば、<InlineMath math="M" /> は<b>素イデアル</b>である。
-                        </p>
-                        <p>
-                            以上より、極大イデアルは常に素イデアルである。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="P" /> を素イデアルとすると、<InlineMath math="D = R/P" /> は整域である（Theorem 3.1-1）。<InlineMath math="\bar{a} \in D" />、<InlineMath math="\bar{a} \neq \bar{0}" /> とし、<InlineMath math="a^n = a" /> とすると</p>
+                        <BlockMath math="\bar{a}(\bar{a}^{n-1} - \bar{1}) = \bar{0}" />
+                        <p>である。<InlineMath math="D" /> は整域で <InlineMath math="\bar{a} \neq \bar{0}" /> なので <InlineMath math="\bar{a}^{n-1} = \bar{1}" />、すなわち <InlineMath math="\bar{a} \cdot \bar{a}^{n-2} = \bar{1}" /> となり、<InlineMath math="\bar{a}" /> は単元である。よって <InlineMath math="D" /> は体であり、Theorem 3.2-1 より <InlineMath math="P" /> は極大イデアルである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        有限な要素からなる可換環 <InlineMath math="R" /> において、任意の素イデアル <InlineMath math="P" /> は極大イデアルであることを証明せよ。（ヒント：有限整域は体である）
-                    </p>
+                    <p>(1) 可換環の全射準同型 <InlineMath math="f : R \to S" /> と <InlineMath math="S" /> の極大イデアル <InlineMath math="M" /> について、<InlineMath math="f^{-1}(M)" /> は <InlineMath math="R" /> の極大イデアルであることを示せ。</p>
+                    <p className="mt-2">(2) 全射でない準同型では (1) が成り立たない例を挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="P" /> が素イデアルであれば、剰余環 <InlineMath math="R/P" /> は整域である（Proposition 3.1-1）。
-                        </p>
-                        <p>
-                            元の環 <InlineMath math="R" /> が有限集合であるため、その商集合である剰余環 <InlineMath math="R/P" /> も有限集合である。
-                        </p>
-                        <p>
-                            「有限な整域は体である」という性質（第1章 §1.3 備考、および第1章 演習 1.8）より、剰余環 <InlineMath math="R/P" /> は体である。
-                        </p>
-                        <p>
-                            剰余環が体であれば、イデアル <InlineMath math="P" /> は極大イデアルである（Theorem 3.2-1）。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) 合成 <InlineMath math="R \xrightarrow{f} S \to S/M" /> は全射準同型で、その核は <InlineMath math="f^{-1}(M)" /> である。第一同型定理より <InlineMath math="R/f^{-1}(M) \cong S/M" /> であり、右辺は体である（Theorem 3.2-1）。よって <InlineMath math="f^{-1}(M)" /> は極大イデアルである。</p>
+                        <p className="mt-4">(2) 包含 <InlineMath math="\iota : \mathbb{Z} \to \mathbb{Q}" /> と <InlineMath math="\mathbb{Q}" /> の極大イデアル <InlineMath math="(0)" /> を考えると、<InlineMath math="\iota^{-1}((0)) = (0)" /> は <InlineMath math="\mathbb{Z}" /> の極大イデアルでない（素イデアルではある。Proposition 3.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        剰余環 <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> におけるすべての素イデアルを求めよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R, S" /> について、直積環 <InlineMath math="R \times S" /> のイデアルはすべて <InlineMath math="I \times J" />（<InlineMath math="I" /> は <InlineMath math="R" /> の、<InlineMath math="J" /> は <InlineMath math="S" /> のイデアル）の形であることを示せ。さらに <InlineMath math="R \times S" /> の極大イデアルは <InlineMath math="M \times S" />（<InlineMath math="M" /> は <InlineMath math="R" /> の極大イデアル）または <InlineMath math="R \times N" />（<InlineMath math="N" /> は <InlineMath math="S" /> の極大イデアル）の形であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            対応定理より、<InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> の素イデアルは、<InlineMath math="\mathbb{Z}" /> において <InlineMath math="(6)" /> を含む素イデアルと対応する。
-                        </p>
-                        <p>
-                            整数環の素イデアルは <InlineMath math="(p)" /> （<InlineMath math="p" /> は素数）か、または零イデアル <InlineMath math="(0)" /> である。
-                            <InlineMath math="(6) \subset (p)" /> を満たすには <InlineMath math="p" /> は <InlineMath math="2" /> または <InlineMath math="3" /> である。
-                            （※零イデアルは <InlineMath math="(6) \subset (0)" /> を満たさない）。
-                        </p>
-                        <p>
-                            したがって、求める素イデアルは以下の 2 つである：
-                        </p>
-                        <BlockMath math="(\bar{2}) = \{ \bar{0}, \bar{2}, \bar{4} \}" />
-                        <BlockMath math="(\bar{3}) = \{ \bar{0}, \bar{3} \}" />
-                        <p>
-                            （補足：有限環なので、これらは同時に極大イデアルでもある）。
-                        </p>
+                        <p><InlineMath math="K" /> を <InlineMath math="R \times S" /> のイデアルとし、<InlineMath math="I = \{a \mid (a, 0) \in K\}" />、<InlineMath math="J = \{b \mid (0, b) \in K\}" /> とおく。これらはイデアルである。<InlineMath math="(a, b) \in K" /> なら <InlineMath math="(a, 0) = (a, b)(1, 0) \in K" />、<InlineMath math="(0, b) = (a, b)(0, 1) \in K" /> なので <InlineMath math="a \in I" />、<InlineMath math="b \in J" /> である。逆に <InlineMath math="a \in I" />、<InlineMath math="b \in J" /> なら <InlineMath math="(a, b) = (a, 0) + (0, b) \in K" /> である。よって <InlineMath math="K = I \times J" /> である。</p>
+                        <p className="mt-4">成分ごとの射影を考えると、<InlineMath math="(R \times S)/(I \times J) \cong R/I \times S/J" /> である（第一同型定理）。2 つの零環でない環の直積は <InlineMath math="(1, 0)(0, 1) = (0, 0)" /> より整域でないので、これが体となるのは一方の成分が零環で他方が体のとき、すなわち <InlineMath math="I = R" /> かつ <InlineMath math="J" /> が極大、または <InlineMath math="J = S" /> かつ <InlineMath math="I" /> が極大のときに限る（Theorem 3.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        閉区間 <InlineMath math="[0, 1]" /> 上の連続な実数値関数全体の環 <InlineMath math="R = \mathcal{C}([0, 1])" /> を考える。
-                        ある点 <InlineMath math="c \in [0, 1]" /> を固定したとき、
-                        <BlockMath math="M_c = \{ f \in \mathcal{C}([0, 1]) \mid f(c) = 0 \}" />
-                        は <InlineMath math="R" /> の極大イデアルであることを証明せよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> の冪零元全体の集合は、<InlineMath math="R" /> のすべての素イデアルの共通部分に等しいことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            点 <InlineMath math="c" /> における値の評価写像 <InlineMath math="\phi_c: \mathcal{C}([0, 1]) \to \mathbb{R}" /> （<InlineMath math="\phi_c(f) = f(c)" />）を考える。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-4">
-                            <li>
-                                <b>環準同型性：</b> 関数の加法・乗法の定義より明らかに <InlineMath math="\phi_c(f+g) = (f+g)(c) = f(c)+g(c) = \phi_c(f)+\phi_c(g)" />、
-                                <InlineMath math="\phi_c(fg) = (fg)(c) = f(c)g(c) = \phi_c(f)\phi_c(g)" /> である。
-                                また単位元（恒等的に1の関数）は1に移る。
-                            </li>
-                            <li>
-                                <b>全射性：</b> 任意の実数 <InlineMath math="r \in \mathbb{R}" /> に対して、定数関数 <InlineMath math="f(x) = r" /> を考えれば <InlineMath math="\phi_c(f) = r" /> となり、全射である。
-                            </li>
-                            <li>
-                                <b>核：</b> 定義より <InlineMath math="\ker \phi_c = \{ f \in R \mid f(c) = 0 \} = M_c" /> である。
-                            </li>
-                        </ul>
-                        <p className="mt-4">
-                            第一同型定理より、剰余環は像と同型である。
-                            <BlockMath math="\mathcal{C}([0, 1]) / M_c \cong \mathbb{R}" />
-                            実数の集合 <InlineMath math="\mathbb{R}" /> は体であるから、Theorem 3.2-1 より、<InlineMath math="M_c" /> は極大イデアルである。
-                        </p>
+                        <p>冪零元全体を <InlineMath math="N" /> とする。<InlineMath math="f^n = 0" /> なら、任意の素イデアル <InlineMath math="P" /> について <InlineMath math="f^n = 0 \in P" /> であり、素イデアルの定義を繰り返し使うと <InlineMath math="f \in P" /> である。よって <InlineMath math="N" /> はすべての素イデアルに含まれる。</p>
+                        <p className="mt-4">逆に <InlineMath math="f" /> が冪零でないとし、<InlineMath math="f" /> を含まない素イデアルを構成する。<InlineMath math="S = \{1, f, f^2, \ldots\}" /> は <InlineMath math="0" /> を含まない。<InlineMath math="S" /> と交わらないイデアル全体を <InlineMath math="\Sigma" /> とし、包含で順序づける。<InlineMath math="(0) \in \Sigma" /> であり、鎖の和集合はイデアルで <InlineMath math="S" /> と交わらないので（Theorem 3.3-2 の証明と同様）、<InlineMath math="\Sigma" /> は帰納的である。ツォルンの補題より極大元 <InlineMath math="P" /> がある。<InlineMath math="1 \in S" /> なので <InlineMath math="P \neq R" /> である。</p>
+                        <p className="mt-4"><InlineMath math="P" /> が素イデアルであることを示す。<InlineMath math="a, b \notin P" /> とする。<InlineMath math="P + (a)" />、<InlineMath math="P + (b)" /> は <InlineMath math="P" /> を真に含むので、極大性より <InlineMath math="S" /> と交わる。すなわち <InlineMath math="f^m = p_1 + ra" />、<InlineMath math="f^n = p_2 + sb" />（<InlineMath math="p_1, p_2 \in P" />）と書ける。</p>
+                        <BlockMath math="f^{m+n} = p_1 p_2 + p_1 sb + p_2 ra + rs\,ab" />
+                        <p>であり、<InlineMath math="ab \in P" /> なら右辺は <InlineMath math="P" /> に属して <InlineMath math="P \cap S \neq \emptyset" /> となり矛盾する。よって <InlineMath math="ab \notin P" /> であり、<InlineMath math="P" /> は <InlineMath math="f" /> を含まない素イデアルである。以上より、<InlineMath math="N" /> はすべての素イデアルの共通部分に等しい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        <InlineMath math="P" /> を素イデアルとし、<InlineMath math="I, J" /> をイデアルとする。<InlineMath math="I \cap J \subset P" /> が成り立つならば、<InlineMath math="I \subset P" /> または <InlineMath math="J \subset P" /> が成り立つことを証明せよ。
-                    </p>
+                    <p>零環でない可換環 <InlineMath math="R" /> が局所環であるための必要十分条件は、任意の <InlineMath math="a \in R" /> について <InlineMath math="a" /> と <InlineMath math="1 - a" /> の少なくとも一方が単元であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            イデアルの積と共通部分の包含関係（Proposition 2.2-2）を利用する。
-                        </p>
-                        <p>
-                            常に <InlineMath math="IJ \subset I \cap J" /> が成り立つ。
-                        </p>
-                        <p>
-                            仮定より <InlineMath math="I \cap J \subset P" /> なので、<InlineMath math="IJ \subset P" /> となる。
-                        </p>
-                        <p>
-                            素イデアルの性質（Proposition 3.1-2）より、<InlineMath math="IJ \subset P" /> ならば <InlineMath math="I \subset P" /> または <InlineMath math="J \subset P" /> が成り立つ。
-                        </p>
-                        <p>
-                            したがって、結論を得る。
-                        </p>
+                        <p><InlineMath math="R" /> が局所環で極大イデアルを <InlineMath math="\mathfrak{m}" /> とする。<InlineMath math="a" /> と <InlineMath math="1 - a" /> がともに単元でなければ、Proposition 3.3-1 よりともに <InlineMath math="\mathfrak{m}" /> に属し、<InlineMath math="1 = a + (1 - a) \in \mathfrak{m}" /> となって矛盾する。</p>
+                        <p className="mt-4">逆を示す。<InlineMath math="N = R \setminus R^\times" /> がイデアルであることを示せば、Proposition 3.3-1 より <InlineMath math="R" /> は局所環である。<InlineMath math="0 \in N" /> である。<InlineMath math="a \in N" />、<InlineMath math="r \in R" /> とする。<InlineMath math="ra" /> が単元なら <InlineMath math="a \cdot r(ra)^{-1} = 1" /> となり <InlineMath math="a" /> が単元になるので、<InlineMath math="ra \in N" /> である。特に <InlineMath math="-a \in N" /> である。</p>
+                        <p className="mt-4"><InlineMath math="a, b \in N" /> とし、<InlineMath math="a + b = u" /> が単元であると仮定する。<InlineMath math="au^{-1} + bu^{-1} = 1" /> であり、上で示したことから <InlineMath math="au^{-1} \in N" /> なので、仮定より <InlineMath math="1 - au^{-1} = bu^{-1}" /> は単元である。すると <InlineMath math="b = (bu^{-1})u" /> は単元となり矛盾する。よって <InlineMath math="a + b \in N" /> であり、<InlineMath math="N" /> はイデアルである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        Theorem 3.3-1（極大イデアルの存在）において、鎖の上界 <InlineMath math="U = \bigcup J_\lambda" /> が環全体 <InlineMath math="R" /> と一致しない（真のイデアルである）ことを示すために、環のどのような性質、およびイデアルの定義が本質的に使われているか述べよ。
-                    </p>
+                    <p>零環でない可換環 <InlineMath math="R" /> の真のイデアルがすべて素イデアルであるとする。<InlineMath math="R" /> は体であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            本証明では以下の 2 つが本質的である。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li>
-                                <b>単位元 <InlineMath math="1" /> の存在：</b>
-                                本コースの環は単位元を持つ。Proposition 2.1-1 より、単位元を含まないイデアルは環全体にならない（真のイデアルである）。
-                            </li>
-                            <li>
-                                <b>真のイデアルの性質：</b>
-                                鎖の各要素 <InlineMath math="J_\lambda" /> は、<InlineMath math="\mathcal{F}" /> の定義により真のイデアル（<InlineMath math="J_\lambda \subsetneq R" />）である。
-                                すなわち、どの <InlineMath math="J_\lambda" /> も単位元 <InlineMath math="1" /> を含まない。
-                                このとき、それらの和集合 <InlineMath math="U" /> も <InlineMath math="1" /> を含むことはない。
-                                もし <InlineMath math="1 \in U" /> であると仮定すると、ある <InlineMath math="\lambda" /> が存在して <InlineMath math="1 \in J_\lambda" /> となってしまい、矛盾が生じるからである。
-                            </li>
-                        </ul>
-                        <p>
-                            単位元が存在しない体型や、真のイデアルであることを「1 を含まない」ことで捉え直すという視点が、ツォルンの補題を適用するための鍵となる。
-                        </p>
+                        <p><InlineMath math="(0)" /> は真のイデアルなので素イデアルであり、<InlineMath math="R" /> は整域である（Theorem 3.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="a \neq 0" /> が単元でないと仮定する。<InlineMath math="a^2" /> も単元でない（<InlineMath math="a^2 b = 1" /> なら <InlineMath math="a(ab) = 1" />）ので、<InlineMath math="(a^2)" /> は真のイデアルであり、仮定より素イデアルである。<InlineMath math="a \cdot a \in (a^2)" /> なので <InlineMath math="a \in (a^2)" />、すなわち <InlineMath math="a = a^2 b" /> となる <InlineMath math="b" /> がある。<InlineMath math="a(1 - ab) = 0" /> で <InlineMath math="R" /> は整域、<InlineMath math="a \neq 0" /> なので <InlineMath math="ab = 1" /> となり、<InlineMath math="a" /> が単元であることに矛盾する。よって <InlineMath math="0" /> でない元はすべて単元であり、<InlineMath math="R" /> は体である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

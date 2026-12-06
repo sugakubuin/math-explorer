@@ -60,7 +60,7 @@ export default function Exercises3_7_Chapter7() {
                 <ExerciseProblem chapterId="7" number={6}>
                     <p>密度 <InlineMath math="f(z) = \lambda^2 z e^{-\lambda z}" />（<InlineMath math="z > 0" />）の特性関数を直接計算し、それが <InlineMath math="\mathrm{Exp}(\lambda)" /> の特性関数の 2 乗に等しいことを確かめよ。この結果から何がわかるか。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="c = \lambda - it" />（<InlineMath math="\mathrm{Re}\,c = \lambda > 0" />）とおく。部分積分で <InlineMath math="\int_0^\infty ze^{-cz}\,dz = \frac{1}{c}\int_0^\infty e^{-cz}\,dz = \frac{1}{c^2}" /> となるので</p>
+                        <p><InlineMath math="c = \lambda - it" />（<InlineMath math="\mathrm{Re}\,c = \lambda > 0" />）とおく。部分積分で <InlineMath math="\displaystyle \int_0^\infty ze^{-cz}\,dz = \frac{1}{c}\int_0^\infty e^{-cz}\,dz = \frac{1}{c^2}" /> となるので</p>
                         <BlockMath math="\int_0^\infty e^{itz}\lambda^2 z e^{-\lambda z}\,dz = \frac{\lambda^2}{(\lambda - it)^2} = \Big(\frac{\lambda}{\lambda - it}\Big)^2" />
                         <p>である。独立な 2 つの <InlineMath math="\mathrm{Exp}(\lambda)" /> の和の特性関数は Theorem 7.3-4 より右辺に等しいので、一意性定理により、和の密度は <InlineMath math="\lambda^2 z e^{-\lambda z}" /> である。これは Example 4.3-5 の畳み込みの計算と一致する。</p>
                     </ExerciseSolution>
@@ -69,7 +69,7 @@ export default function Exercises3_7_Chapter7() {
                 <ExerciseProblem chapterId="7" number={7}>
                     <p><InlineMath math="X_n" /> を <InlineMath math="\{1/n, 2/n, \ldots, n/n\}" /> 上の一様分布に従う確率変数とする。特性関数を用いて、<InlineMath math="X_n \xrightarrow{d} U(0, 1)" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\varphi_n(t) = \frac{1}{n}\sum_{k=1}^n e^{itk/n}" /> は、連続関数 <InlineMath math="x \mapsto e^{itx}" /> の <InlineMath math="[0, 1]" /> 上のリーマン和なので、<InlineMath math="n \to \infty" /> で</p>
+                        <p><InlineMath math="\displaystyle \varphi_n(t) = \frac{1}{n}\sum_{k=1}^n e^{itk/n}" /> は、連続関数 <InlineMath math="x \mapsto e^{itx}" /> の <InlineMath math="[0, 1]" /> 上のリーマン和なので、<InlineMath math="n \to \infty" /> で</p>
                         <BlockMath math="\varphi_n(t) \to \int_0^1 e^{itx}\,dx = \frac{e^{it} - 1}{it} \quad (t \ne 0)" />
                         <p>に収束し、<InlineMath math="t = 0" /> では 1 に収束する。右辺は <InlineMath math="U(0, 1)" /> の特性関数で、原点で連続である（Proposition 7.1-1 (3)）。レヴィの連続性定理（Theorem 7.4-1 (2)）より <InlineMath math="X_n \xrightarrow{d} U(0, 1)" /> である。</p>
                     </ExerciseSolution>

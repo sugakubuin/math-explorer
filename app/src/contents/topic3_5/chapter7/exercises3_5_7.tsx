@@ -27,7 +27,7 @@ export default function Exercises3_5_Chapter7() {
                     <ExerciseSolution>
                         <p>初期値がすでに余弦級数の形なので、各項に減衰因子を付けて（Example 7.4-2）</p>
                         <BlockMath math="u = 1 + e^{-\kappa\pi^2t}\cos\pi x" />
-                        <p>である。<InlineMath math="t \to \infty" /> で <InlineMath math="u \to 1" /> で、<InlineMath math="\int_0^1(1 + \cos\pi x)\,dx = 1" /> に一致する（Proposition 7.4-1）。</p>
+                        <p>である。<InlineMath math="t \to \infty" /> で <InlineMath math="u \to 1" /> で、<InlineMath math="\displaystyle \int_0^1(1 + \cos\pi x)\,dx = 1" /> に一致する（Proposition 7.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
@@ -43,7 +43,7 @@ export default function Exercises3_5_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>全直線上の熱方程式 <InlineMath math="u_t = \kappa u_{xx}" /> で、初期値 <InlineMath math="f" /> を <InlineMath math="|x| < 1" /> で 1、<InlineMath math="|x| > 1" /> で 0 とする。誤差関数 <InlineMath math="\mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> を用いて解を表し、<InlineMath math="\kappa = t = 1" /> での <InlineMath math="u(0, 1)" /> を求めよ（<InlineMath math="\mathrm{erf}(0.5) \approx 0.5205" />）。</p>
+                    <p>全直線上の熱方程式 <InlineMath math="u_t = \kappa u_{xx}" /> で、初期値 <InlineMath math="f" /> を <InlineMath math="|x| < 1" /> で 1、<InlineMath math="|x| > 1" /> で 0 とする。誤差関数 <InlineMath math="\displaystyle \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> を用いて解を表し、<InlineMath math="\kappa = t = 1" /> での <InlineMath math="u(0, 1)" /> を求めよ（<InlineMath math="\mathrm{erf}(0.5) \approx 0.5205" />）。</p>
                     <ExerciseSolution>
                         <p>Example 7.3-2 と同様に <InlineMath math="z = x - y" /> と置換すると、<InlineMath math="s = 2\sqrt{\kappa t}" /> として</p>
                         <BlockMath math="\begin{aligned} u &= \int_{-1}^1K(x - y, t)\,dy = \int_{x-1}^{x+1}K(z, t)\,dz \\ &= \frac{1}{2}\Big(\mathrm{erf}\frac{x + 1}{s} - \mathrm{erf}\frac{x - 1}{s}\Big) \end{aligned}" />
@@ -72,10 +72,10 @@ export default function Exercises3_5_Chapter7() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p><InlineMath math="u_1, u_2" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な関数とし、どちらも <InlineMath math="u_t = \kappa u_{xx} + h(x, t)" />、<InlineMath math="u(x, 0) = f(x)" />、<InlineMath math="u(0, t) = a(t)" />、<InlineMath math="u(L, t) = b(t)" /> を満たすとする。<InlineMath math="\int_0^L(u_1 - u_2)^2\,dx" /> を考えることで、<InlineMath math="u_1 = u_2" /> であることを証明せよ（最大値原理は使わないこと）。</p>
+                    <p><InlineMath math="u_1, u_2" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な関数とし、どちらも <InlineMath math="u_t = \kappa u_{xx} + h(x, t)" />、<InlineMath math="u(x, 0) = f(x)" />、<InlineMath math="u(0, t) = a(t)" />、<InlineMath math="u(L, t) = b(t)" /> を満たすとする。<InlineMath math="\displaystyle \int_0^L(u_1 - u_2)^2\,dx" /> を考えることで、<InlineMath math="u_1 = u_2" /> であることを証明せよ（最大値原理は使わないこと）。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（差の問題）</b> <InlineMath math="w = u_1 - u_2" /> は <InlineMath math="w_t = \kappa w_{xx}" />、<InlineMath math="w(x, 0) = 0" />、<InlineMath math="w(0, t) = w(L, t) = 0" /> を満たす。</p>
-                        <p><b>Step 2（減少性）</b> <InlineMath math="I(t) = \int_0^Lw^2\,dx" /> とおく。積分記号下で微分して部分積分すると、境界項 <InlineMath math="2\kappa[ww_x]_0^L" /> は 0 なので</p>
+                        <p><b>Step 2（減少性）</b> <InlineMath math="\displaystyle I(t) = \int_0^Lw^2\,dx" /> とおく。積分記号下で微分して部分積分すると、境界項 <InlineMath math="2\kappa[ww_x]_0^L" /> は 0 なので</p>
                         <BlockMath math="I'(t) = 2\kappa\int_0^Lww_{xx}\,dx = -2\kappa\int_0^Lw_x^2\,dx \le 0" />
                         <p>である（Proposition 7.1-1）。</p>
                         <p><b>Step 3（結論）</b> <InlineMath math="I(0) = 0" /> で <InlineMath math="I" /> は非増加かつ 0 以上なので <InlineMath math="I \equiv 0" /> である。<InlineMath math="w" /> は連続なので、各 <InlineMath math="t" /> で <InlineMath math="w(\cdot, t) = 0" /> である。よって <InlineMath math="u_1 = u_2" /> である。</p>
@@ -103,12 +103,12 @@ export default function Exercises3_5_Chapter7() {
                     <p>を用いて、次を証明せよ。</p>
                     <BlockMath math="\int_0^Lu(x, t)^2\,dx \le e^{-2\kappa\pi^2t/L^2}\int_0^Lf^2\,dx" />
                     <ExerciseSolution>
-                        <p><b>Step 1（微分不等式）</b> <InlineMath math="I(t) = \int_0^Lu^2\,dx" />、<InlineMath math="\lambda = \kappa\pi^2/L^2" /> とおく。Proposition 7.1-1 と与えられた不等式（<InlineMath math="w = u(\cdot, t)" /> に適用）から</p>
+                        <p><b>Step 1（微分不等式）</b> <InlineMath math="\displaystyle I(t) = \int_0^Lu^2\,dx" />、<InlineMath math="\lambda = \kappa\pi^2/L^2" /> とおく。Proposition 7.1-1 と与えられた不等式（<InlineMath math="w = u(\cdot, t)" /> に適用）から</p>
                         <BlockMath math="I'(t) = -2\kappa\int_0^Lu_x^2\,dx \le -2\lambda I(t)" />
                         <p>である。</p>
                         <p><b>Step 2（積分因子）</b> <InlineMath math="J(t) = e^{2\lambda t}I(t)" /> とおくと</p>
                         <BlockMath math="J'(t) = e^{2\lambda t}\big(I'(t) + 2\lambda I(t)\big) \le 0" />
-                        <p>なので <InlineMath math="J" /> は非増加で、<InlineMath math="J(t) \le J(0) = \int_0^Lf^2\,dx" /> である。</p>
+                        <p>なので <InlineMath math="J" /> は非増加で、<InlineMath math="\displaystyle J(t) \le J(0) = \int_0^Lf^2\,dx" /> である。</p>
                         <p><b>Step 3（結論）</b> 両辺に <InlineMath math="e^{-2\lambda t}" /> を掛けると主張を得る。等号は <InlineMath math="f = \sin(\pi x/L)" /> のとき成り立つので、減衰率 <InlineMath math="2\kappa\pi^2/L^2" /> は改善できない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

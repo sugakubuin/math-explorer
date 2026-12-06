@@ -47,10 +47,10 @@ export default function DiagonalizableSystems() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="a = \max_{i,j}|a_{ij}|" /> とおく。<InlineMath math="k \geq 1" /> について <InlineMath math="|(A^k)_{ij}| \leq n^{k-1}a^k" /> であることを帰納法で示す。<InlineMath math="k = 1" /> では明らかであり、<InlineMath math="k" /> で成り立てば</p>
                 <BlockMath math="\begin{aligned} |(A^{k+1})_{ij}| &= \left|\sum_{l=1}^{n}(A^k)_{il}a_{lj}\right| \\ &\leq n \cdot n^{k-1}a^k \cdot a = n^ka^{k+1} \end{aligned}" />
-                <p className="mt-2">となる。よって <InlineMath math="e^{Ax}" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="x" /> のべき級数 <InlineMath math="\sum_k(A^k)_{ij}x^k/k!" /> であり、係数は <InlineMath math="n^{k-1}a^k/k!" /> で抑えられる。<InlineMath math="\sum_kn^{k-1}a^k|x|^k/k!" /> は収束するので（指数関数の級数と同様）、各成分の級数は任意の <InlineMath math="x" /> で絶対収束する。</p>
+                <p className="mt-2">となる。よって <InlineMath math="e^{Ax}" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="x" /> のべき級数 <InlineMath math="\displaystyle \sum_k(A^k)_{ij}x^k/k!" /> であり、係数は <InlineMath math="n^{k-1}a^k/k!" /> で抑えられる。<InlineMath math="\displaystyle \sum_kn^{k-1}a^k|x|^k/k!" /> は収束するので（指数関数の級数と同様）、各成分の級数は任意の <InlineMath math="x" /> で絶対収束する。</p>
                 <p className="mt-2">(2) (1) より各成分は収束半径が無限大のべき級数なので、項別に微分できる（2-3 実解析 §8.3）。</p>
                 <BlockMath math="\begin{aligned} \frac{d}{dx}\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} &= \sum_{k=1}^{\infty}\frac{A^kx^{k-1}}{(k-1)!} \\ &= A\sum_{k=0}^{\infty}\frac{A^kx^k}{k!} = Ae^{Ax} \end{aligned}" />
-                <p className="mt-2">(3) <InlineMath math="(P^{-1}AP)^k = P^{-1}A^kP" /> であるから、部分和について <InlineMath math="\sum_{k=0}^{m}(P^{-1}AP)^kx^k/k! = P^{-1}\left(\sum_{k=0}^{m}A^kx^k/k!\right)P" /> が成り立つ。右辺の各成分は部分和の成分の有限個の線形結合なので、<InlineMath math="m \to \infty" /> の極限をとれば (3) を得る。</p>
+                <p className="mt-2">(3) <InlineMath math="(P^{-1}AP)^k = P^{-1}A^kP" /> であるから、部分和について <InlineMath math="\displaystyle \sum_{k=0}^{m}(P^{-1}AP)^kx^k/k! = P^{-1}\left(\sum_{k=0}^{m}A^kx^k/k!\right)P" /> が成り立つ。右辺の各成分は部分和の成分の有限個の線形結合なので、<InlineMath math="m \to \infty" /> の極限をとれば (3) を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -61,7 +61,9 @@ export default function DiagonalizableSystems() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 (行列指数関数による解)">
-                <p><InlineMath math="e^{Ax}" /> は <InlineMath math="\boldsymbol{y}' = A\boldsymbol{y}" /> の基本解行列で、<InlineMath math="x = 0" /> で単位行列になるものである。初期値問題 <InlineMath math="\boldsymbol{y}' = A\boldsymbol{y}" />、<InlineMath math="\boldsymbol{y}(0) = \boldsymbol{c}" /> の解は <InlineMath math="\boldsymbol{y} = e^{Ax}\boldsymbol{c}" /> であり、<InlineMath math="\det e^{Ax} = e^{x\operatorname{tr}A}" /> が成り立つ。</p>
+                <p><InlineMath math="e^{Ax}" /> は <InlineMath math="\boldsymbol{y}' = A\boldsymbol{y}" /> の基本解行列で、<InlineMath math="x = 0" /> で単位行列になるものである。初期値問題 <InlineMath math="\boldsymbol{y}' = A\boldsymbol{y}" />、<InlineMath math="\boldsymbol{y}(0) = \boldsymbol{c}" /> の解は <InlineMath math="\boldsymbol{y} = e^{Ax}\boldsymbol{c}" /> であり、</p>
+                <BlockMath math="\det e^{Ax} = e^{x\operatorname{tr}A}" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 
@@ -142,7 +144,7 @@ export default function DiagonalizableSystems() {
             <ContentBox type="example" title="Example 6.2-5 (対角化できない場合)">
                 <p><InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> の固有値は <InlineMath math="2" />（2重）であるが、<InlineMath math="\ker(A - 2I)" /> は <InlineMath math="\boldsymbol{e}_1" /> の定数倍だけなので、一次独立な固有ベクトルは一つしかなく、対角化できない。帰納法により</p>
                 <BlockMath math="A^k = \begin{pmatrix} 2^k & k2^{k-1} \\ 0 & 2^k \end{pmatrix}" />
-                <p className="mt-2">である（<InlineMath math="A^{k+1} = A^kA" /> の <InlineMath math="(1, 2)" /> 成分は <InlineMath math="2^k + k2^k = (k + 1)2^k" />）。<InlineMath math="(1, 2)" /> 成分の級数は <InlineMath math="\sum_{k \geq 1}k2^{k-1}x^k/k! = x\sum_{k \geq 1}(2x)^{k-1}/(k-1)! = xe^{2x}" /> であるから</p>
+                <p className="mt-2">である（<InlineMath math="A^{k+1} = A^kA" /> の <InlineMath math="(1, 2)" /> 成分は <InlineMath math="2^k + k2^k = (k + 1)2^k" />）。<InlineMath math="(1, 2)" /> 成分の級数は <InlineMath math="\displaystyle \sum_{k \geq 1}k2^{k-1}x^k/k! = x\sum_{k \geq 1}(2x)^{k-1}/(k-1)! = xe^{2x}" /> であるから</p>
                 <BlockMath math="e^{Ax} = e^{2x}\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}" />
                 <p className="mt-2">となる。第2列の解 <InlineMath math="e^{2x}(x, 1)^\top" /> には、<InlineMath math="xe^{2x}" /> という形の関数が現れている。</p>
 

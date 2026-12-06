@@ -26,7 +26,7 @@ export default function PolarDecomposition() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="A" /> の特異値分解を <InlineMath math="A=U\Sigma V^T" /> とする（<InlineMath math="A" /> は正方行列であるから <InlineMath math="U,\Sigma,V" /> はすべて <InlineMath math="n\times n" />）。<InlineMath math="V^TV=I" /> を挿入して <InlineMath math="A=(UV^T)(V\Sigma V^T)" /> と書き、<InlineMath math="Q=UV^T" />、<InlineMath math="S=V\Sigma V^T" /> とおく。</p>
-                <p className="mt-2"><InlineMath math="Q^TQ=VU^TUV^T=VV^T=I" /> であるから <InlineMath math="Q" /> は直交行列である。<InlineMath math="S^T=V\Sigma^TV^T=V\Sigma V^T=S" /> より <InlineMath math="S" /> は対称であり、<InlineMath math="\boldsymbol{x}^TS\boldsymbol{x}=(V^T\boldsymbol{x})^T\Sigma(V^T\boldsymbol{x})=\sum_i\sigma_iy_i^2\geq 0" />（<InlineMath math="\boldsymbol{y}=V^T\boldsymbol{x}" />）より半正定値である。さらに <InlineMath math="S^2=V\Sigma^2V^T=A^TA" /> であるから、半正定値平方根の一意性（Theorem 13.4-1）により <InlineMath math="S=\sqrt{A^TA}" /> である。</p>
+                <p className="mt-2"><InlineMath math="Q^TQ=VU^TUV^T=VV^T=I" /> であるから <InlineMath math="Q" /> は直交行列である。<InlineMath math="S^T=V\Sigma^TV^T=V\Sigma V^T=S" /> より <InlineMath math="S" /> は対称であり、<InlineMath math="\displaystyle \boldsymbol{x}^TS\boldsymbol{x}=(V^T\boldsymbol{x})^T\Sigma(V^T\boldsymbol{x})=\sum_i\sigma_iy_i^2\geq 0" />（<InlineMath math="\boldsymbol{y}=V^T\boldsymbol{x}" />）より半正定値である。さらに <InlineMath math="S^2=V\Sigma^2V^T=A^TA" /> であるから、半正定値平方根の一意性（Theorem 13.4-1）により <InlineMath math="S=\sqrt{A^TA}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

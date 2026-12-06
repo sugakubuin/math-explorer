@@ -41,7 +41,7 @@ export default function OrthonormalSystems() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.1-2 （関数空間の正規直交系）">
-                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\int_{-\pi}^{\pi}fg\,dx" /> について、<InlineMath math="\|\sin x\|^2=\int_{-\pi}^{\pi}\sin^2x\,dx=\pi" />、<InlineMath math="\|\cos x\|^2=\pi" />、<InlineMath math="\langle\sin x,\cos x\rangle=\int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> である。したがって <InlineMath math="\{\sin x/\sqrt{\pi},\,\cos x/\sqrt{\pi}\}" /> は正規直交系である。</p>
+                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\displaystyle \int_{-\pi}^{\pi}fg\,dx" /> について、<InlineMath math="\displaystyle \|\sin x\|^2=\int_{-\pi}^{\pi}\sin^2x\,dx=\pi" />、<InlineMath math="\|\cos x\|^2=\pi" />、<InlineMath math="\displaystyle \langle\sin x,\cos x\rangle=\int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> である。したがって <InlineMath math="\{\sin x/\sqrt{\pi},\,\cos x/\sqrt{\pi}\}" /> は正規直交系である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.1-3 （直交だが正規でない例）">
@@ -153,7 +153,9 @@ export default function OrthonormalSystems() {
 
 
             <ContentBox type="proposition" title="Proposition 9.1-3 （パーセヴァルの等式）">
-                <p>正規直交基底 <InlineMath math="\{\boldsymbol{u}_i\}" /> に対し、<InlineMath math="\|\boldsymbol{v}\|^2=\sum_i|\langle\boldsymbol{v},\boldsymbol{u}_i\rangle|^2" /> が成り立つ。</p>
+                <p>正規直交基底 <InlineMath math="\{\boldsymbol{u}_i\}" /> に対し、</p>
+                <BlockMath math="\|\boldsymbol{v}\|^2=\sum_i|\langle\boldsymbol{v},\boldsymbol{u}_i\rangle|^2" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -162,7 +164,7 @@ export default function OrthonormalSystems() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>Proposition 9.1-2 より <InlineMath math="\boldsymbol{v}=\sum c_i\boldsymbol{u}_i" />（<InlineMath math="c_i=\langle\boldsymbol{v},\boldsymbol{u}_i\rangle" />）である。<InlineMath math="\|\boldsymbol{v}\|^2=\langle\boldsymbol{v},\boldsymbol{v}\rangle=\sum_{i,j}c_i\overline{c_j}\langle\boldsymbol{u}_i,\boldsymbol{u}_j\rangle" /> であり、直交性から <InlineMath math="i\neq j" /> の項は零、<InlineMath math="i=j" /> の項は <InlineMath math="|c_i|^2" /> となるので、<InlineMath math="\|\boldsymbol{v}\|^2=\sum|c_i|^2" /> を得る。</p>
+                <p>Proposition 9.1-2 より <InlineMath math="\boldsymbol{v}=\sum c_i\boldsymbol{u}_i" />（<InlineMath math="c_i=\langle\boldsymbol{v},\boldsymbol{u}_i\rangle" />）である。<InlineMath math="\displaystyle \|\boldsymbol{v}\|^2=\langle\boldsymbol{v},\boldsymbol{v}\rangle=\sum_{i,j}c_i\overline{c_j}\langle\boldsymbol{u}_i,\boldsymbol{u}_j\rangle" /> であり、直交性から <InlineMath math="i\neq j" /> の項は零、<InlineMath math="i=j" /> の項は <InlineMath math="|c_i|^2" /> となるので、<InlineMath math="\|\boldsymbol{v}\|^2=\sum|c_i|^2" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -5,370 +5,483 @@
 ---
 
 ## Chapter 1: 環の基本概念
-**テーマ:** 環構造の定義と基本例
+**テーマ:** 環、部分環、整域、単元群と体
 
 ### §1.1 環の定義
 **内容:** 加法群かつ乗法半群としての環構造と分配法則
 
-- **1. 環の公理と基本用語**
-  - Definition 1.1-1 (環：集合 $R$ に加法 $+$ と乗法 $\cdot$ が定義され、(i) $(R, +)$ はアーベル群；(ii) $(R, \cdot)$ は半群（乗法の結合律）；(iii) 分配法則 $a(b+c) = ab+ac$ かつ $(b+c)a = ba+ca$；を満たすとき $(R, +, \cdot)$ を環という)
-  - Example 1.1-1 ($(\mathbb{Z}, +, \cdot)$ が環であることの確認：整数の加法はアーベル群、乗法は結合律を満たし、分配法則が成立する；$(\mathbb{Z}/n\mathbb{Z}, +, \cdot)$ も環)
-  - Definition 1.1-2 (単位元付き環（unital ring）：乗法の単位元 $1_R$（$1_R \cdot a = a \cdot 1_R = a$）が存在する環；本コースでは断りのない限り単位元付きを仮定する)
-  - Remark (乗法の可換性は仮定しない：$ab \neq ba$ となりうる；可換環では $ab = ba$ がすべての $a, b$ で成立)
+- **1. 環の公理**
+  - Definition 1.1-1 (環（ring）：加法についてアーベル群、乗法について結合律と単位元 $1$ をもち、分配法則を満たす集合；本コースでは環は乗法の単位元をもつものとする)
+  - Example 1.1-1 ($\mathbb{Z}$ と $\mathbb{Z}/n\mathbb{Z}$ が環の公理を満たすことの確認)
+  - Definition 1.1-2 (可換環（commutative ring）：乗法が可換な環)
+  - Example 1.1-2 ($2 \times 2$ 実行列の環で $AB \neq BA$ となる行列の組を計算し、非可換環であることを確認)
+  - Remark (単位元を仮定しない流儀（rng、擬環）と、本コースの約束)
 
-- **2. 加法・乗法の基本性質**
-  - Proposition 1.1-1 (零元の性質：任意の $a \in R$ に対して $0 \cdot a = a \cdot 0 = 0$；$(-1)a = -a$)
-  - Proof (分配法則 $0 \cdot a = (0+0) \cdot a = 0 \cdot a + 0 \cdot a$ を用いて両辺から $0 \cdot a$ を引く；$(-1)a$ については $a + (-1)a = (1+(-1))a = 0$ を確認する)
-  - Example 1.1-2 (零環：$R = \{0\}$ で $0+0=0$、$0 \cdot 0=0$ と定めると環の公理をすべて満たす；単位元付き環としては $1 = 0$ であるただ一つの例)
-  - Proposition 1.1-2 (単位元の一意性：単位元付き環で乗法の単位元は唯一つ存在する)
-  - Proof (群論で示した単位元の一意性と同様に、$1$ と $1'$ が両方単位元なら $1 = 1 \cdot 1' = 1'$)
+- **2. 環の基本性質と部分環**
+  - Proposition 1.1-1 (零元と符号の規則：$0a = a0 = 0$、$(-a)b = -(ab)$、$(-a)(-b) = ab$)
+  - Proof (分配法則から $0a = 0a + 0a$ を導き、加法群の消去を使う)
+  - Example 1.1-3 ($\mathbb{Z}/6\mathbb{Z}$ で $(-2)(-3) = 6 = 0$ を確かめる計算)
+  - Proposition 1.1-2 ($1 = 0$ となる環は零環 $\{0\}$ に限る)
+  - Proof ($a = a \cdot 1 = a \cdot 0 = 0$)
+  - Example 1.1-4 (零環が環の公理を満たし、$1 = 0$ であることの確認)
+  - Definition 1.1-3 (部分環（subring）：加法と乗法で閉じ、$1$ を含む部分集合)
+  - Example 1.1-5 ($\mathbb{Z} \subset \mathbb{Q}$、ガウス整数 $\mathbb{Z}[i] \subset \mathbb{C}$ は部分環；$2\mathbb{Z}$ は $1$ を含まないので部分環でないことの確認)
 
 ### §1.2 様々な環の例
 **内容:** 整数環・多項式環・行列環の紹介と相互比較
 
-- **1. 整数環・有理数体・剰余環**
-  - Example 1.2-1 (整数環 $\mathbb{Z}$ の諸性質：可換環；単位元 $1$；可逆元は $\pm 1$ のみ；零因子なし；後の章で UFD の代表例となる)
-  - Example 1.2-2 (有理数・実数・複素数の環構造：$\mathbb{Q}$、$\mathbb{R}$、$\mathbb{C}$ はそれぞれ $0$ 以外の全元が可逆な可換環（体）である；$2 \in \mathbb{Q}$ の逆元は $1/2$)
-  - Example 1.2-3 (剰余環 $\mathbb{Z}/n\mathbb{Z}$：$n = 6$ のとき $\overline{2} \cdot \overline{3} = \overline{0}$ となり零因子が存在する；$n = 5$（素数）のときは零因子なし)
+- **1. 数の環と剰余類環**
+  - Proposition 1.2-1 ($\mathbb{Z}/n\mathbb{Z}$ の加法と乗法は代表元の取り方によらずに定まり、環をなす)
+  - Proof ($a \equiv a'$、$b \equiv b'$ なら $ab - a'b' = a(b - b') + (a - a')b'$ が $n$ の倍数)
+  - Example 1.2-1 ($\mathbb{Z}/4\mathbb{Z}$ の乗法表の計算)
+  - Definition 1.2-1 (二次整数環 $\mathbb{Z}[\sqrt{d}] = \{a + b\sqrt{d}\}$（$d$ は平方数でない整数）)
+  - Example 1.2-2 ($\mathbb{Z}[\sqrt{2}]$ と $\mathbb{Z}[\sqrt{-5}]$ が積で閉じることの計算)
 
-- **2. 多項式環・行列環・直積環**
-  - Example 1.2-4 (多項式環 $\mathbb{Z}[x]$：係数が整数の一変数多項式全体；加法と乗法は多項式としての加法・乗法；可換環；$\deg(fg) = \deg f + \deg g$ の確認)
-  - Example 1.2-5 (行列環 $M_n(\mathbb{R})$：$n \times n$ 実行列全体；加法と行列積で環をなす；$n \geq 2$ では一般に非可換；$AB \neq BA$ を $2 \times 2$ 行列の具体例で確認)
-  - Definition 1.2-1 (直積環：環 $R, S$ の直積 $R \times S$ は成分ごとの加法・乗法 $(r_1,s_1) + (r_2,s_2) = (r_1+r_2, s_1+s_2)$、$(r_1,s_1)(r_2,s_2) = (r_1 r_2, s_1 s_2)$ で環をなす)
-  - Example 1.2-6 ($\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ の零因子：$(\overline{1}, \overline{0}) \cdot (\overline{0}, \overline{1}) = (\overline{0}, \overline{0})$ となり零因子が存在することを確認)
+- **2. 多項式環・行列環・直積環・関数環**
+  - Example 1.2-3 (多項式環 $\mathbb{Z}[x]$ での積と次数の計算（厳密な構成は §4.1）)
+  - Example 1.2-4 (環 $R$ 上の行列環 $M_n(R)$；$M_2(\mathbb{Z}/2\mathbb{Z})$ が 16 個の元をもつ非可換環であることの確認)
+  - Definition 1.2-2 (直積環 $R \times S$：成分ごとの演算)
+  - Example 1.2-5 ($\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ の演算と、$(1, 0)(0, 1) = (0, 0)$ の計算)
+  - Example 1.2-6 (区間上の連続関数全体 $C([0, 1])$ が各点ごとの演算で可換環になることの確認)
+  - Remark (可換環論（4-12 可換環論）と非可換環（行列環、第 12 章）の 2 つの流れ)
 
 ### §1.3 零因子と整域
 **内容:** 零因子の定義と整域の特徴
 
-- **1. 零因子の定義と例**
-  - Definition 1.3-1 (零因子：環 $R$ の元 $a \neq 0$ が零因子であるとは、$ab = 0$ または $ba = 0$ を満たす $b \neq 0$ が存在すること；$ab = 0$ のとき $a$ を左零因子、$b$ を右零因子という)
-  - Example 1.3-1 ($\mathbb{Z}/6\mathbb{Z}$ の零因子：$\overline{2} \cdot \overline{3} = \overline{0}$ より $\overline{2}$ と $\overline{3}$ はともに零因子；$\overline{2}, \overline{3}, \overline{4}$ が零因子で $\overline{1}, \overline{5}$ は零因子でないことを列挙して確認)
-  - Example 1.3-2 ($M_2(\mathbb{R})$ の零因子：$\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix} = \begin{pmatrix}0&0\\0&0\end{pmatrix}$ を計算して確認)
+- **1. 零因子と冪零元**
+  - Definition 1.3-1 (零因子（zero divisor）：$a \neq 0$ で、$ab = 0$ または $ba = 0$ となる $b \neq 0$ があるもの)
+  - Example 1.3-1 ($\mathbb{Z}/6\mathbb{Z}$ の零因子 $2, 3, 4$ と、$M_2(\mathbb{R})$ の零因子の計算)
+  - Proposition 1.3-1 ($\mathbb{Z}/n\mathbb{Z}$ の $0$ でない元 $\bar{a}$ が零因子であることと $\gcd(a, n) > 1$ は同値)
+  - Proof ($d = \gcd(a, n) > 1$ なら $a \cdot (n/d) \equiv 0$；$\gcd = 1$ なら $n \mid ab$ から $n \mid b$)
+  - Example 1.3-2 ($\mathbb{Z}/12\mathbb{Z}$ の零因子の列挙)
+  - Definition 1.3-2 (冪零元（nilpotent element）：$a^n = 0$ となる $n$ があるもの)
+  - Example 1.3-3 ($\mathbb{Z}/8\mathbb{Z}$ の冪零元 $2, 4, 6$ と、$\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ の確認)
 
-- **2. 整域の定義と性質**
-  - Definition 1.3-2 (整域：零因子をもたない可換環（単位元付き、$1 \neq 0$）；すなわち $ab = 0 \Rightarrow a = 0$ または $b = 0$ が成立する可換環)
-  - Proposition 1.3-1 (消去法則：整域 $D$ では $a \neq 0$ かつ $ab = ac$ ならば $b = c$)
-  - Proof ($ab - ac = a(b-c) = 0$ と $a \neq 0$ から整域の定義により $b - c = 0$)
-  - Example 1.3-3 ($\mathbb{Z}$ の整域性と消去法則の確認：$2 \cdot 3 = 2 \cdot 3$ から $3 = 3$ を導く；$\mathbb{Z}/6\mathbb{Z}$ では $2 \cdot 2 = 2 \cdot 5 = 4$ だが $2 \neq 5$ となり消去法則が失敗する)
-  - Remark (有限整域は体：有限個の元しかもたない整域は必ず体（すべての非零元が可逆）になる；これは後の第4章の商体の構成と対応する)
+- **2. 整域**
+  - Definition 1.3-3 (整域（integral domain）：$1 \neq 0$ で零因子をもたない可換環)
+  - Example 1.3-4 ($\mathbb{Z}$、$\mathbb{Z}[i]$、$\mathbb{Z}/5\mathbb{Z}$ は整域；$\mathbb{Z}/6\mathbb{Z}$ と $\mathbb{Z} \times \mathbb{Z}$ は整域でないことの確認)
+  - Proposition 1.3-2 (消去法則：可換環 $R$ が $1 \neq 0$ を満たすとき、$R$ が整域であることと、$a \neq 0$、$ab = ac$ から $b = c$ が従うことは同値)
+  - Proof ($ab - ac = a(b - c)$ を使う)
+  - Example 1.3-5 ($\mathbb{Z}/6\mathbb{Z}$ で $2 \cdot 1 = 2 \cdot 4$ だが $1 \neq 4$ となり、消去法則が成り立たないことの確認)
+  - Remark (体の部分環は整域；$\mathbb{Z}/n\mathbb{Z}$ が整域であるのは $n$ が素数のときに限る)
 
 ### §1.4 可逆元と単元群
 **内容:** 可逆元と単元群の概念、体の定義
 
-- **1. 可逆元の定義と単元群**
-  - Definition 1.4-1 (可逆元（単元）：環 $R$ の元 $a$ が可逆であるとは $ab = ba = 1$ を満たす $b \in R$ が存在すること；このとき $b = a^{-1}$ と書く；$R$ の可逆元全体を $R^\times$ と書く)
-  - Proposition 1.4-1 ($R^\times$ は乗法について群をなす（単元群）：積の閉性、結合律（環より）、単位元 $1$、逆元の存在（定義より）が成立)
-  - Proof (積の閉性：$a, b \in R^\times$ ならば $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = 1$ を確認する)
-  - Example 1.4-1 (各環の単元群：$\mathbb{Z}^\times = \{1, -1\}$；$\mathbb{Q}^\times = \mathbb{Q} \setminus \{0\}$；$(M_2(\mathbb{R}))^\times = GL_2(\mathbb{R})$；$(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \mid \gcd(a,n) = 1\}$；$(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar{1}, \bar{3}, \bar{5}, \bar{7}\}$ を確認)
+- **1. 単元群**
+  - Definition 1.4-1 (可逆元（単元、unit）と単元群（乗法群）$R^\times$)
+  - Example 1.4-1 ($\mathbb{Z}^\times = \{\pm 1\}$、$\mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$、$M_2(\mathbb{R})^\times = GL_2(\mathbb{R})$ の確認)
+  - Proposition 1.4-1 ($R^\times$ は乗法について群をなす)
+  - Proof (積 $ab$ の逆元は $b^{-1}a^{-1}$)
+  - Example 1.4-2 ($(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \mid \gcd(a, n) = 1\}$；$(\mathbb{Z}/8\mathbb{Z})^\times$ と $(\mathbb{Z}/12\mathbb{Z})^\times$ の計算)
+  - Proposition 1.4-2 (単元は零因子でない)
+  - Proof ($ab = 0$ に $a^{-1}$ をかける)
+  - Example 1.4-3 ($\mathbb{Z}/n\mathbb{Z}$ の $0$ でない元は単元か零因子のいずれかであり、$\mathbb{Z}$ の $2$ はどちらでもないことの確認)
 
-- **2. 体の定義**
-  - Definition 1.4-2 (体：$1 \neq 0$ を満たす可換環 $F$ で $F^\times = F \setminus \{0\}$ となるもの；すなわち $0$ 以外のすべての元が可逆)
-  - Example 1.4-2 ($\mathbb{Q}$、$\mathbb{R}$、$\mathbb{C}$ は体；$\mathbb{Z}/p\mathbb{Z}$（$p$ 素数）は体；$\mathbb{Z}/4\mathbb{Z}$ は体でない（$\bar{2}$ が可逆でない）；$\mathbb{Z}$ は体でない（$2$ が可逆でない）)
-  - Proposition 1.4-2 (体は整域：体 $F$ では $ab = 0$ かつ $a \neq 0$ ならば $a^{-1}$ が存在するので $b = a^{-1}(ab) = 0$)
-  - Proof ($a \neq 0$ のとき $a \in F^\times$ だから $a^{-1} \in F$ が存在し、$b = 1 \cdot b = (a^{-1}a)b = a^{-1}(ab) = 0$)
-  - Remark (体論は 3-10 で詳しく扱う；本コースでは係数環や商体の構成で体が登場する)
+- **2. 体と斜体**
+  - Definition 1.4-2 (体（field）：$1 \neq 0$ で $0$ 以外の元がすべて可逆な可換環；斜体（division ring、可除環、skew field）：可換性を仮定しないもの)
+  - Example 1.4-4 ($\mathbb{Q}$、$\mathbb{R}$、$\mathbb{C}$、$\mathbb{Z}/p\mathbb{Z}$ は体；ハミルトンの四元数 $\mathbb{H}$ が斜体であることの計算)
+  - Proposition 1.4-3 (体は整域である)
+  - Proof (Proposition 1.4-2 による)
+  - Theorem 1.4-1 (有限整域は体である)
+  - Proof ($a \neq 0$ 倍写像は単射なので、有限集合上で全射)
+  - Example 1.4-5 ($\mathbb{Z}/7\mathbb{Z}$ の各元の逆元の計算)
+  - Remark (有限斜体は可換であるというウェダーバーンの小定理（§12.4）)
 
 ---
 
 ## Chapter 2: イデアルと剰余環・同型定理
-**テーマ:** 環の構造定理
+**テーマ:** イデアルによる剰余環の構成と環準同型の基本定理
 
 ### §2.1 イデアルの定義
 **内容:** 左・右および両側イデアルの定義
 
-- **1. イデアルの定義と基本例**
-  - Definition 2.1-1 (左イデアル：環 $R$ の部分集合 $I$ が左イデアルであるとは、(i) $(I, +)$ が $(R, +)$ の部分群；(ii) $r \in R$、$a \in I$ ならば $ra \in I$（左乗法閉）を満たすこと)
-  - Definition 2.1-2 (右イデアル：左乗法閉の代わりに $ar \in I$ が成立するもの；左かつ右イデアルを両側イデアル（イデアル）という；可換環では三者は一致する)
-  - Example 2.1-1 ($\mathbb{Z}$ の偶数全体 $2\mathbb{Z}$ がイデアルであることの確認：偶数の差は偶数；任意の整数と偶数の積は偶数；$2\mathbb{Z} = \{\ldots, -4, -2, 0, 2, 4, \ldots\}$)
-  - Remark (部分群との違い：イデアルは乗法に対して「外部からの吸収」条件をもつ；群論の正規部分群と同様の役割を環で果たす)
+- **1. 左イデアル・右イデアル・両側イデアル**
+  - Definition 2.1-1 (左イデアル・右イデアル・両側イデアル（ideal）)
+  - Example 2.1-1 ($\mathbb{Z}$ の $n\mathbb{Z}$；$M_2(\mathbb{R})$ で第 2 列が $0$ の行列全体が左イデアルだが右イデアルでないことの計算)
+  - Proposition 2.1-1 (イデアルの判定：空でなく、差と $R$ の元の積で閉じる部分集合)
+  - Proof (加法部分群の判定法（2-8 群論I）を使う)
+  - Example 2.1-2 ($\{f \in \mathbb{R}[x] \mid f(1) = 0\}$ がイデアルであることの確認)
 
-- **2. 自明なイデアルと和・共通部分**
-  - Example 2.1-2 (自明なイデアル：任意の環 $R$ に対して $\{0\}$（零イデアル）と $R$（全体イデアル）はイデアル；この 2 つのみをもつ環を単純環という)
-  - Proposition 2.1-1 (イデアルの共通部分：イデアルの族 $\{I_\lambda\}$ の共通部分 $\bigcap_\lambda I_\lambda$ はイデアル)
-  - Proof (共通部分が加法部分群であることと、乗法閉を各 $I_\lambda$ の条件から確認する)
-  - Proposition 2.1-2 (イデアルの和：$I + J = \{a + b \mid a \in I, b \in J\}$ はイデアル)
-  - Proof ($(a_1+b_1)-(a_2+b_2) = (a_1-a_2)+(b_1-b_2) \in I+J$；$r(a+b) = ra+rb \in I+J$ を確認する)
-  - Example 2.1-3 ($\mathbb{Z}$ での和と共通部分：$2\mathbb{Z} + 3\mathbb{Z} = \mathbb{Z}$；$2\mathbb{Z} \cap 3\mathbb{Z} = 6\mathbb{Z}$；$2\mathbb{Z} + 4\mathbb{Z} = 2\mathbb{Z}$ を計算で確認)
+- **2. イデアルの基本性質**
+  - Proposition 2.1-2 (単元を含むイデアルは環全体である)
+  - Proof ($u \in I$ なら $1 = u^{-1}u \in I$)
+  - Example 2.1-3 (体のイデアルは $\{0\}$ と体全体だけであることの確認)
+  - Proposition 2.1-3 ($\mathbb{Z}$ のイデアルはすべて $n\mathbb{Z}$（$n \geq 0$）の形である)
+  - Proof (最小の正の元による割り算)
+  - Example 2.1-4 ($12$ と $18$ を含む $\mathbb{Z}$ のイデアルは $6$ を含むことの計算)
+  - Remark (イデアルの語源（クンマーの理想数とデデキント）と、$M_n(F)$ が自明でない両側イデアルをもたないこと)
 
 ### §2.2 生成されたイデアル
 **内容:** 主イデアルの概念やイデアルの各種演算
 
-- **1. 主イデアルと有限生成イデアル**
-  - Definition 2.2-1 (生成されたイデアル：集合 $S \subset R$ を含む最小のイデアル $(S)$；可換環では $(S) = \{r_1 s_1 + \cdots + r_n s_n \mid r_i \in R, s_i \in S\}$)
-  - Definition 2.2-2 (主イデアル：一元 $a \in R$ から生成されたイデアル $(a) = \{ra \mid r \in R\}$（可換環）)
-  - Example 2.2-1 ($\mathbb{Z}$ の主イデアル：$(6) = 6\mathbb{Z} = \{\ldots,-12,-6,0,6,12,\ldots\}$；$(2) = 2\mathbb{Z}$ かつ $(3) = 3\mathbb{Z}$；$(2) \cap (3) = (6)$ であり $(2) + (3) = (1) = \mathbb{Z}$)
+- **1. 生成されたイデアルと主イデアル**
+  - Definition 2.2-1 (可換環で部分集合 $S$ が生成するイデアル $(S)$、主イデアル $(a) = aR$)
+  - Example 2.2-1 ($\mathbb{Z}$ で $(4, 6) = (2)$ となることの計算)
+  - Proposition 2.2-1 ($(S)$ は $S$ を含む最小のイデアルである)
+  - Proof (線形結合全体がイデアルであり、$S$ を含むイデアルに含まれる)
+  - Example 2.2-2 ($\mathbb{Z}[x]$ のイデアル $(2, x)$ が主イデアルでないことの証明)
 
-- **2. イデアルの積**
-  - Definition 2.2-3 (イデアルの積：$IJ = \{a_1 b_1 + \cdots + a_n b_n \mid a_i \in I, b_i \in J\}$ と定義される；$IJ \subset I \cap J$)
-  - Proposition 2.2-1 ($IJ$ はイデアル：積の定義から加法閉・乗法閉を確認できる)
-  - Proof (加法閉性は積の元の和を積の形に書き直す；$r(a_1b_1 + \cdots) = (ra_1)b_1 + \cdots$ で $ra_1 \in I$ から乗法閉)
-  - Example 2.2-2 ($\mathbb{Z}$ でのイデアルの積：$(2)(3) = (6)$；$(2)^2 = (4)$；一般に $(m)(n) = (mn)$ を計算で確認)
+- **2. イデアルの演算**
+  - Definition 2.2-2 (イデアルの和 $I + J$、積 $IJ$、共通部分 $I \cap J$)
+  - Example 2.2-3 ($\mathbb{Z}$ で $(4) + (6) = (2)$、$(4) \cap (6) = (12)$、$(4)(6) = (24)$ の計算)
+  - Proposition 2.2-2 ($I + J$、$IJ$、$I \cap J$ はイデアルで、$IJ \subset I \cap J$)
+  - Proof (定義に従って閉性を確かめる)
+  - Example 2.2-4 ($IJ \neq I \cap J$ となる例 $(4)(6) \subsetneq (4) \cap (6)$ と、$(2)(3) = (2) \cap (3)$ の比較)
+  - Remark (以後、第 11 章までは断りのない限り環は可換とする)
 
 ### §2.3 剰余環（Quotient Ring）
 **内容:** イデアルを法とした剰余環の構成と正当性
 
 - **1. 剰余環の構成**
-  - Definition 2.3-1 (剰余環：環 $R$ のイデアル $I$ に対して、剰余類 $a + I = \{a + x \mid x \in I\}$ の全体 $R/I$ に $(a+I) + (b+I) = (a+b)+I$、$(a+I)(b+I) = ab+I$ と定めると環をなす；これを $R$ の $I$ による剰余環という)
-  - Proposition 2.3-1 (剰余環の加法・乗法の well-definedness：代表元の選び方によらず積・和が一定)
-  - Proof (加法：$a' = a+x$、$b' = b+y$（$x,y \in I$）とすると $(a'+b')-(a+b) = x+y \in I$；乗法：$a'b' - ab = (a+x)(b+y) - ab = xb + ay + xy \in I$)
-  - Example 2.3-1 ($\mathbb{Z}/(6)$ の構成：剰余類 $\bar{0}, \bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}$；$\bar{2} \cdot \bar{4} = \overline{8} = \bar{2}$；$\bar{2} \cdot \bar{3} = \overline{6} = \bar{0}$ を確認)
+  - Proposition 2.3-1 (両側イデアル $I$ について、剰余類 $a + I$ の和と積 $(a + I)(b + I) = ab + I$ は代表元によらずに定まる)
+  - Proof ($a' = a + i$、$b' = b + j$ として $a'b' - ab = aj + ib + ij \in I$)
+  - Definition 2.3-1 (剰余環（quotient ring、商環、factor ring）$R/I$ と自然な射影 $\pi$)
+  - Example 2.3-1 ($\mathbb{R}[x]/(x^2 + 1)$ の元が $a + bx$ と表され、積が複素数の積と同じ形になることの計算)
+  - Example 2.3-2 ($\mathbb{Z}[i]/(2)$ が 4 個の元からなり、$(1 + i)^2 = 0$ となることの計算)
 
-- **2. 標準的全射準同型**
-  - Definition 2.3-2 (準同型写像：環 $R$, $S$ の間の写像 $\phi : R \to S$ が、$\phi(a+b) = \phi(a)+\phi(b)$、$\phi(ab) = \phi(a)\phi(b)$、$\phi(1_R) = 1_S$ を満たすとき環準同型という)
-  - Proposition 2.3-2 (標準射影：$\pi : R \to R/I$、$\pi(a) = a + I$ は全射環準同型であり $\ker \pi = I$)
-  - Proof ($\pi(a+b) = (a+b)+I = (a+I)+(b+I) = \pi(a)+\pi(b)$；乗法も同様；$\ker \pi = \{a \mid a+I = 0+I\} = \{a \mid a \in I\} = I$)
-  - Example 2.3-2 ($\mathbb{Z}[x]/(x^2+1)$ の構成：剰余類を $a + bx$（$a, b \in \mathbb{Z}$）の形で表すと $\bar{x}^2 = -\bar{1}$；この環は $\mathbb{Z}[i]$ と同型)
+- **2. 剰余環での計算**
+  - Proposition 2.3-2 ($R/I$ は $R$ が可換なら可換；$R/I$ が零環であることと $I = R$ は同値)
+  - Proof (代表元の計算と、$1 + I = 0 + I \Leftrightarrow 1 \in I$)
+  - Example 2.3-3 ($\mathbb{Q}[x]/(x^2 - 2)$ で $1 + x$ の逆元が $x - 1$ であることの計算)
+  - Example 2.3-4 ($\mathbb{R}[x]/(x^2)$ で $x$ が冪零元になることの確認)
+  - Remark (剰余環は「$I$ の元を $0$ とみなす」操作；群の剰余群（2-8 群論I）との対応)
 
 ### §2.4 第一同型定理
 **内容:** 環における第一同型定理の証明
 
-- **1. 核とイデアル**
-  - Proposition 2.4-1 (核はイデアル：環準同型 $\phi : R \to S$ の核 $\ker \phi = \{a \in R \mid \phi(a) = 0\}$ は $R$ のイデアル)
-  - Proof (加法部分群であることは群論より；$r \in R$、$a \in \ker \phi$ のとき $\phi(ra) = \phi(r)\phi(a) = \phi(r) \cdot 0 = 0$ より $ra \in \ker \phi$)
-  - Proposition 2.4-2 (像はイデアルとは限らない：$\phi : \mathbb{Z} \hookrightarrow \mathbb{Q}$ の像 $\mathbb{Z}$ は $\mathbb{Q}$ のイデアルでない（$\frac{1}{2} \cdot 1 = \frac{1}{2} \notin \mathbb{Z}$）；像は部分環をなす)
-  - Proof ($\phi(a) + \phi(b) = \phi(a+b)$、$\phi(a)\phi(b) = \phi(ab)$ より像は加法・乗法で閉じた部分環)
+- **1. 環準同型**
+  - Definition 2.4-1 (環準同型（ring homomorphism）：和・積を保ち $1$ を $1$ に送る写像；核と像)
+  - Example 2.4-1 ($\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$、代入 $\mathbb{R}[x] \to \mathbb{C}$、$x \mapsto i$、複素共役は環準同型；$x \mapsto 2x$ は環準同型でないことの確認)
+  - Proposition 2.4-1 (核は両側イデアル、像は部分環；単元は単元に写る)
+  - Proof (定義に従って確かめる)
+  - Definition 2.4-2 (環同型と同型な環)
+  - Example 2.4-2 ($\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ が同型であることの計算)
 
-- **2. 第一同型定理**
-  - Theorem 2.4-1 (第一同型定理：環準同型 $\phi : R \to S$ に対して $R / \ker \phi \cong \mathrm{Im}\,\phi$；同型 $\tilde{\phi} : R/\ker\phi \to \mathrm{Im}\,\phi$ は $\tilde{\phi}(a + \ker\phi) = \phi(a)$ で与えられる)
-  - Proof (well-definedness：$a - b \in \ker\phi$ ならば $\phi(a) = \phi(b)$；単射：$\tilde{\phi}(a+I) = 0$ ならば $\phi(a) = 0$ より $a \in I$；全射：$\mathrm{Im}\,\phi$ の任意の元は $\phi(a) = \tilde{\phi}(a+I)$ の形；準同型性：計算で確認)
-  - Example 2.4-1 ($\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ への適用：自然な準同型 $\phi(k) = \bar{k}$ の核は $(n)$；第一同型定理により $\mathbb{Z}/(n) \cong \mathbb{Z}/n\mathbb{Z}$)
-  - Example 2.4-2 ($\mathbb{Z}[x] \to \mathbb{C}$ への適用：$\phi(f) = f(i)$ は準同型；$\ker \phi = (x^2+1)$；$\mathbb{Z}[x]/(x^2+1) \cong \mathbb{Z}[i]$ が導かれる)
+- **2. 第一同型定理と標数**
+  - Theorem 2.4-1 (第一同型定理：$R/\ker f \cong \mathrm{Im}\, f$)
+  - Proof (群の第一同型定理（2-8 群論I）の写像が積も保つことを確かめる)
+  - Example 2.4-3 ($\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$ を代入写像の核の計算から示す)
+  - Example 2.4-4 ($\mathbb{Z}[x]/(x) \cong \mathbb{Z}$ の確認)
+  - Definition 2.4-3 (標数（characteristic）：$\mathbb{Z} \to R$ の核の非負生成元)
+  - Example 2.4-5 ($\mathbb{Z}/n\mathbb{Z}$ の標数 $n$、$\mathbb{Q}$ の標数 $0$ の確認)
+  - Proposition 2.4-2 (整域の標数は $0$ か素数である)
+  - Proof ($n = ab$ なら $(a \cdot 1)(b \cdot 1) = 0$)
+  - Remark (標数 $p$ の体での $(a + b)^p = a^p + b^p$ と体論（3-10 体論I）への接続)
 
 ### §2.5 第二・第三同型定理
 **内容:** イデアル間における同型定理の拡張
 
 - **1. 第二同型定理**
-  - Theorem 2.5-1 (第二同型定理：$I$ が $R$ のイデアル、$J$ が $R$ の部分環のとき $I + J$ は部分環、$I \cap J$ は $J$ のイデアルであり $J/(I \cap J) \cong (I+J)/I$)
-  - Proof ($j \mapsto j + I$ という $J \to (I+J)/I$ の準同型の核が $I \cap J$ であることを確認し、第一同型定理を適用する)
-  - Example 2.5-1 ($\mathbb{Z}$ での確認：$I = (6)$、$J = (4)$ とすると $I + J = (2)$、$I \cap J = (12)$；$J/(I \cap J) = (4)/(12) \cong \mathbb{Z}/3\mathbb{Z}$ と $(I+J)/I = (2)/(6) \cong \mathbb{Z}/3\mathbb{Z}$ が一致)
+  - Theorem 2.5-1 (第二同型定理：部分環 $S$ とイデアル $I$ について $(S + I)/I \cong S/(S \cap I)$)
+  - Proof ($S \to (S + I)/I$ に第一同型定理を適用する)
+  - Example 2.5-1 ($S = \mathbb{Z}$、$I = 2\mathbb{Z}[i]$ のとき両辺が $\mathbb{Z}/2\mathbb{Z}$ となることの計算)
 
 - **2. 第三同型定理**
-  - Theorem 2.5-2 (第三同型定理：$I \subset J$ が $R$ のイデアルのとき $J/I$ は $R/I$ のイデアルであり $(R/I)/(J/I) \cong R/J$)
-  - Proof ($R/I \to R/J$、$a + I \mapsto a + J$ という全射準同型の核が $J/I$ であることを確認し、第一同型定理を適用する)
-  - Example 2.5-2 ($\mathbb{Z}$ での確認：$I = (6)$、$J = (2)$ とすると $J/I \cong \{0, 3\}$ は $\mathbb{Z}/6\mathbb{Z}$ のイデアル；$(\mathbb{Z}/6\mathbb{Z})/(\{0,3\}) \cong \mathbb{Z}/2\mathbb{Z}$ を剰余環の構成で直接確認)
+  - Theorem 2.5-2 (第三同型定理：$I \subset J$ なら $(R/I)/(J/I) \cong R/J$)
+  - Proof ($R/I \to R/J$ に第一同型定理を適用する)
+  - Example 2.5-2 ($(\mathbb{Z}/12\mathbb{Z})/(2\mathbb{Z}/12\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$ の元の個数による確認)
+  - Example 2.5-3 ($\mathbb{Z}[x]/(2, x) \cong \mathbb{Z}/2\mathbb{Z}$ を 2 段階の剰余で示す計算)
+  - Remark (群の同型定理（2-8 群論I）との対応)
 
 ### §2.6 対応定理と中国剰余定理
 **内容:** イデアルの全単射な対応と、互いに素なイデアルに対する直積分解
 
-- **1. 対応定理（第四同型定理）**
-  - Theorem 2.6-1 (対応定理：イデアル $I \subset R$ に対して、$R$ の $I$ を含むイデアル全体と剰余環 $R/I$ のイデアル全体との間には、$J \mapsto J/I$ による包含関係を保つ全単射が存在する)
-  - Proof (全射準同型 $\pi : R \to R/I$ による逆像 $\pi^{-1}(\bar{J})$ が $I$ を含むイデアルになることを確認する)
-  - Remark (群論の対応定理と同様に、素イデアルや極大イデアルの構造を剰余環に移して考えるための非常に重要な道具となる)
+- **1. 対応定理**
+  - Theorem 2.6-1 (対応定理：$R/I$ のイデアルと $I$ を含む $R$ のイデアルの包含を保つ全単射)
+  - Proof (自然な射影による像と逆像)
+  - Example 2.6-1 ($\mathbb{Z}/12\mathbb{Z}$ のイデアルが 12 の約数 6 個に対応することの確認)
 
-- **2. 中国剰余定理（環論版）**
-  - Definition 2.6-1 (互いに素なイデアル：可換環 $R$ の 2 つのイデアル $A$, $B$ が互いに素であるとは $A + B = R$ が成立すること)
-  - Lemma 2.6-1 (互いに素なイデアルの積と共通部分：$A + B = R$ ならば $A \cap B = AB$)
-  - Theorem 2.6-2 (中国剰余定理：$I_1 + I_j = R$（$i \neq j$）を満たす $R$ のイデアル $I_1, \ldots, I_n$ に対して $R/(I_1 \cap \cdots \cap I_n) \cong R/I_1 \times \cdots \times R/I_n$ が成立する)
-  - Example 2.6-1 ($\mathbb{Z}$ での中国剰余定理：$\mathbb{Z}/(6) \cong \mathbb{Z}/(2) \times \mathbb{Z}/(3)$ の構成と連立合同式への応用)
+- **2. 中国剰余定理**
+  - Definition 2.6-1 (互いに素なイデアル（comaximal ideals）：$I + J = R$)
+  - Example 2.6-2 ($(m) + (n) = \mathbb{Z}$ と $\gcd(m, n) = 1$ の同値性の確認；$\mathbb{Q}[x]$ の $(x)$ と $(x - 1)$)
+  - Proposition 2.6-1 ($I + J = R$ なら $IJ = I \cap J$)
+  - Proof ($1 = a + b$ を使って $c = ca + cb$)
+  - Theorem 2.6-2 (中国剰余定理：互いに素なイデアル $I_1, \ldots, I_n$ について $R/(I_1 \cap \cdots \cap I_n) \cong R/I_1 \times \cdots \times R/I_n$)
+  - Proof (全射性を $1 = a + b$ から作る元で示し、第一同型定理を使う；$n$ についての帰納法)
+  - Example 2.6-3 ($x \equiv 2 \pmod 3$、$x \equiv 3 \pmod 5$ の解 $x \equiv 8 \pmod{15}$ の計算)
+  - Example 2.6-4 ($\mathbb{Q}[x]/(x^2 - x) \cong \mathbb{Q} \times \mathbb{Q}$ を $f \mapsto (f(0), f(1))$ で確かめる計算)
+  - Remark (ラグランジュ補間と、オイラー関数の乗法性（2-7 整数論I）)
 
 ---
 
 ## Chapter 3: 素イデアルと極大イデアル
-**テーマ:** 重要なイデアルのクラス
+**テーマ:** 整域と体を剰余環として与えるイデアル
 
 ### §3.1 素イデアル
 **内容:** 素因数に相当するイデアルと整域との関係
 
-- **1. 素イデアルの定義と特徴づけ**
-  - Definition 3.1-1 (素イデアル：可換環 $R$ のイデアル $P \subsetneq R$ が素イデアルであるとは、$ab \in P \Rightarrow a \in P$ または $b \in P$ が成立すること；同値に $R/P$ が整域であること)
-  - Proposition 3.1-1 ($P$ が素イデアル $\Leftrightarrow$ $R/P$ が整域：$ab + P = (a+P)(b+P) = 0$ と $a+P \neq 0$ または $b+P \neq 0$ の対応を確認する)
-  - Proof ($P$ が素イデアル $\Rightarrow$ $R/P$ が整域：$\overline{ab} = \bar{0}$ つまり $ab \in P$ ならば $a \in P$ または $b \in P$；逆も同様)
-  - Example 3.1-1 ($\mathbb{Z}$ の素イデアル：$(0)$ と $(p)$（$p$ 素数）が素イデアル；$(4)$ は素イデアルでない（$2 \cdot 2 \in (4)$ だが $2 \notin (4)$）；$\mathbb{Z}/(p) \cong \mathbb{Z}/p\mathbb{Z}$ は整域（体）であることを確認)
+- **1. 素イデアルの定義**
+  - Definition 3.1-1 (素イデアル（prime ideal）：$P \neq R$ で、$ab \in P$ なら $a \in P$ または $b \in P$)
+  - Example 3.1-1 ($p\mathbb{Z}$ と $(0)$ は $\mathbb{Z}$ の素イデアル、$6\mathbb{Z}$ は素イデアルでないことの確認)
+  - Theorem 3.1-1 ($P$ が素イデアルであることと $R/P$ が整域であることは同値)
+  - Proof (剰余環での積が $0$ になる条件を書き換える)
+  - Example 3.1-2 ($\mathbb{Z}[x]$ で $(x)$ は素イデアル、$(x^2)$ は素イデアルでないことの確認)
 
-- **2. イデアルの積と素イデアルの関係**
-  - Proposition 3.1-2 (素イデアルとイデアル積：素イデアル $P$ に対して $IJ \subset P$ ならば $I \subset P$ または $J \subset P$)
-  - Proof ($I \not\subset P$ と仮定すると $a \in I \setminus P$ が存在；任意の $b \in J$ に対して $ab \in IJ \subset P$ と $P$ の素性から $b \in P$；よって $J \subset P$)
-  - Example 3.1-2 ($\mathbb{Z}$ での確認：$P = (3)$、$I = (6)$、$J = (15)$ とすると $IJ = (90) = (2 \cdot 3^2 \cdot 5) \subset (3)$；$I = (6) \subset (3)$ を確認)
+- **2. 素イデアルと準同型**
+  - Proposition 3.1-1 (環準同型による素イデアルの逆像は素イデアル)
+  - Proof (逆像の定義と $f(ab) = f(a)f(b)$)
+  - Example 3.1-3 ($\mathbb{Z} \subset \mathbb{Z}[i]$ で $(1 + i)$ の逆像が $(2)$ になることの計算)
+  - Proposition 3.1-2 ($R/I$ の素イデアルと $I$ を含む $R$ の素イデアルが対応する)
+  - Proof (対応定理と第三同型定理)
+  - Example 3.1-4 ($\mathbb{Z}/12\mathbb{Z}$ の素イデアルが $(\bar{2})$、$(\bar{3})$ の 2 つであることの確認)
+  - Remark (素イデアル全体の集合（スペクトル）と代数幾何学（4-13 代数幾何I）)
 
 ### §3.2 極大イデアル
 **内容:** 極大なイデアルと体との関係
 
-- **1. 極大イデアルの定義と特徴づけ**
-  - Definition 3.2-1 (極大イデアル：可換環 $R$ の真のイデアル $M \subsetneq R$ が極大イデアルであるとは、$M \subset J \subset R$（$J$ はイデアル）ならば $J = M$ または $J = R$ が成立すること；同値に $R/M$ が体であること)
-  - Theorem 3.2-1 ($M$ が極大イデアル $\Leftrightarrow$ $R/M$ が体：$R/M$ が体 $\Leftrightarrow$ $R/M$ の零でない元がすべて可逆 $\Leftrightarrow$ $R$ の $M$ 以外のイデアルが $R$ 全体のみ)
-  - Proof ($\Rightarrow$：$\bar{a} \neq \bar{0}$（つまり $a \notin M$）のとき $M + (a) \supsetneq M$；$M$ の極大性より $M + (a) = R$；$1 = m + ra$ となる $r$ が存在し $\bar{r}\bar{a} = \bar{1}$；$\Leftarrow$：第三同型定理の逆を使う)
-  - Example 3.2-1 ($\mathbb{Z}$ の極大イデアル：$(p)$（$p$ 素数）が極大イデアル；$\mathbb{Z}/(p) \cong \mathbb{F}_p$（位数 $p$ の体）；$(6)$ は極大でない（$(2) \supsetneq (6)$ が真に含む）)
+- **1. 極大イデアルの定義**
+  - Definition 3.2-1 (極大イデアル（maximal ideal）)
+  - Example 3.2-1 ($p\mathbb{Z}$ は極大；$\mathbb{Z}[x]$ の $(x)$ は $(2, x)$ に含まれるので極大でないことの確認)
+  - Theorem 3.2-1 ($M$ が極大イデアルであることと $R/M$ が体であることは同値)
+  - Proof ($a \notin M$ なら $M + (a) = R$ から逆元を作る)
+  - Example 3.2-2 ($\mathbb{Z}[x]$ の $(2, x)$ と $\mathbb{R}[x]$ の $(x^2 + 1)$ が極大イデアルであることの確認)
 
-- **2. 素イデアルと極大イデアルの関係**
-  - Proposition 3.2-1 (極大イデアルは素イデアル：$R/M$ が体ならば $R/M$ は整域でもある；体は整域だから $M$ は素イデアル)
-  - Proof ($M$ が極大 $\Rightarrow$ $R/M$ は体 $\Rightarrow$ $R/M$ は整域 $\Rightarrow$ $M$ は素)
-  - Example 3.2-2 (素イデアルが極大でない例：$\mathbb{Z}[x]$ において $(0)$ は素イデアル（$\mathbb{Z}[x]/(0) \cong \mathbb{Z}[x]$ は整域）だが $(x) \supsetneq (0)$ が素イデアルであるから $(0)$ は極大でない)
-  - Remark (体論における対応：極大イデアルに関する 3-10 体論での議論では、分離拡大・代数閉包などの概念が極大イデアルを介して精緻化される)
+- **2. 極大イデアルと素イデアル**
+  - Corollary 3.2-1 (極大イデアルは素イデアルである)
+  - Proof (体は整域；Theorem 3.1-1)
+  - Example 3.2-3 ($\mathbb{Z}[x]$ の $(x)$ は素イデアルだが極大でないことの確認)
+  - Proposition 3.2-1 (有限可換環では素イデアルと極大イデアルは一致する)
+  - Proof (有限整域は体（Theorem 1.4-1）)
+  - Example 3.2-4 ($C([0, 1])$ で $\{f \mid f(a) = 0\}$ が極大イデアルであることを代入写像で確かめる)
+  - Remark (ヒルベルトの零点定理による $\mathbb{C}[x_1, \ldots, x_n]$ の極大イデアルの記述（4-12 可換環論）)
 
 ### §3.3 ツォルンの補題と極大イデアルの存在
 **内容:** 選択公理を用いた極大イデアル存在定理
 
-- **1. ツォルンの補題の準備**
-  - Definition 3.3-1 (帰納的順序集合：半順序集合 $(S, \leq)$ で、すべての全順序部分集合（鎖）が $S$ 内に上界をもつとき帰納的であるという)
-  - Axiom 3.3-1 (ツォルンの補題：帰納的順序集合は極大元をもつ；これは選択公理と同値)
-  - Remark (選択公理との同値性：ツォルンの補題は選択公理・整列定理と同値であり、集合論の標準的な公理として採用される；2-4（素朴集合論）で扱われた内容)
+- **1. ツォルンの補題**
+  - Definition 3.3-1 (半順序集合の鎖（全順序部分集合）、上界、極大元、帰納的順序集合)
+  - Example 3.3-1 ($\{1, 2, 3\}$ の部分集合の包含順序での鎖と極大元；$\mathbb{N}$ は帰納的でないことの確認)
+  - Theorem 3.3-1 (ツォルンの補題：帰納的順序集合は極大元をもつ（2-4 素朴集合論で選択公理から証明済み）)
+  - Proof (2-4 素朴集合論の証明を参照し、選択公理との関係を述べる)
+  - Example 3.3-2 (ツォルンの補題を使わずに極大元が得られる有限の場合との比較)
 
-- **2. 極大イデアルの存在定理**
-  - Theorem 3.3-1 (極大イデアルの存在：$1 \neq 0$ を満たす可換環 $R$ の任意の真のイデアル $I \subsetneq R$ に対して、$I$ を含む極大イデアルが存在する)
-  - Proof ($\mathcal{F} = \{J \mid J \text{ はイデアル}, I \subset J \subsetneq R\}$ を包含順序で考える；鎖 $\{J_\lambda\}$ に対して $\bigcup J_\lambda \in \mathcal{F}$ を確認（$1 \notin \bigcup J_\lambda$ を使う）；ツォルンの補題より極大元が存在)
-  - Example 3.3-1 ($\mathbb{Z}$ の任意のイデアル $(n)$（$n \geq 2$）は極大イデアルに含まれる：$(n) \subset (p)$ となる素数 $p$ が $n$ の素因数として存在する；$(p)$ が極大であることを確認)
-  - Remark (非可換環への注意：可換環を仮定しないと左極大イデアルと右極大イデアルが異なる場合がある；本コースでは可換環に限定して議論する)
+- **2. 極大イデアルの存在**
+  - Theorem 3.3-2 (クルルの定理：真のイデアルは極大イデアルに含まれる)
+  - Proof (真のイデアルの集合の鎖の和集合は $1$ を含まない真のイデアル)
+  - Corollary 3.3-1 (零環でない環は極大イデアルをもち、単元でない元は極大イデアルに含まれる)
+  - Proof (Theorem 3.3-2 を $(0)$ と $(a)$ に適用する)
+  - Example 3.3-3 ($\mathbb{Z}$ で $(6) \subset (2)$、$\mathbb{Z}[x]$ で $(x) \subset (2, x)$ となることの確認)
+  - Definition 3.3-2 (局所環（local ring）：極大イデアルがただ 1 つの環)
+  - Example 3.3-4 ($\mathbb{Z}/8\mathbb{Z}$ が局所環で、極大イデアルが $(\bar{2})$ であることの確認)
+  - Proposition 3.3-1 ($R$ が局所環であることと、単元でない元全体がイデアルをなすことは同値)
+  - Proof (Corollary 3.3-1 を使う)
+  - Remark (ネーター環（第 9 章）ではツォルンの補題なしで極大イデアルが得られること)
 
 ---
 
 ## Chapter 4: 多項式環と商体
-**テーマ:** 整域の拡張と分数の構成
+**テーマ:** 多項式環・商体・局所化による環の拡張
 
 ### §4.1 多項式環 $R[x]$
 **内容:** 多項式環の構成と整域性の引き継ぎ
 
-- **1. 多項式環の構成と基本性質**
-  - Definition 4.1-1 (多項式環：可換環 $R$ 上の一変数多項式環 $R[x] = \{a_n x^n + \cdots + a_1 x + a_0 \mid a_i \in R, n \geq 0\}$；加法は係数ごと、乗法は積の展開で定義)
-  - Proposition 4.1-1 ($R$ が整域ならば $R[x]$ も整域：$f, g \in R[x] \setminus \{0\}$ の最高次項の積は非零なので $\deg(fg) = \deg f + \deg g > 0$)
-  - Proof ($f = a_m x^m + \cdots$、$g = b_n x^n + \cdots$（$a_m, b_n \neq 0$）のとき $fg$ の最高次係数は $a_m b_n \neq 0$（整域の条件）だから $fg \neq 0$)
-  - Example 4.1-1 ($\mathbb{Z}[x]$ は整域：$(2x+1)(x-3) = 2x^2 - 5x - 3 \neq 0$；$(\mathbb{Z}/4\mathbb{Z})[x]$ では $2x \cdot 2x = 4x^2 = 0$ となり整域でない)
+- **1. 多項式環の構成**
+  - Definition 4.1-1 (多項式環 $R[x]$：有限個を除いて $0$ である係数列に畳み込みの積を入れたもの)
+  - Example 4.1-1 ($\mathbb{Z}[x]$ での積 $(1 + 2x)(3 - x + x^2)$ の係数を畳み込みで計算)
+  - Proposition 4.1-1 ($R[x]$ は環であり、$R$ は定数多項式として部分環になる)
+  - Proof (畳み込みの結合律を添字の和で確かめる)
+  - Definition 4.1-2 (次数 $\deg f$、最高次係数、モニック多項式)
+  - Example 4.1-2 ($\deg$ と最高次係数の確認；零多項式の次数の約束)
 
-- **2. $R[x]$ の単元とイデアル**
-  - Proposition 4.1-2 ($R$ が整域のとき $R[x]^\times = R^\times$：次数が 0 の可逆元のみが $R[x]$ で可逆)
-  - Proof ($f \in R[x]^\times$ とすると $fg = 1$；$\deg f + \deg g = 0$ より $\deg f = \deg g = 0$ だから $f \in R$；$R$ での逆元が存在)
-  - Example 4.1-2 ($\mathbb{Z}[x]^\times = \{1, -1\}$；$\mathbb{Q}[x]^\times = \mathbb{Q} \setminus \{0\}$；$(x-1)(x^2+x+1) = x^3-1$ を計算で確認して因数分解の正しさを検証)
+- **2. 次数と整域性・割り算**
+  - Theorem 4.1-1 ($R$ が整域なら $R[x]$ も整域で、$\deg(fg) = \deg f + \deg g$、$R[x]^\times = R^\times$)
+  - Proof (最高次係数の積が $0$ でない)
+  - Example 4.1-3 ($\mathbb{Z}/4\mathbb{Z}[x]$ で $(1 + 2x)^2 = 1$ となり、$1 + 2x$ が単元になることの計算)
+  - Theorem 4.1-2 (除法の原理：最高次係数が単元の $g$ について $f = qg + r$、$\deg r < \deg g$ を満たす $q, r$ がただ 1 組存在する)
+  - Proof ($\deg f$ についての帰納法)
+  - Example 4.1-4 ($x^3 + 2x + 1$ を $x^2 + 1$ で割る計算)
+  - Remark (形式的冪級数環 $R[[x]]$ との違い)
 
 ### §4.2 多項式環の普遍性
 **内容:** 代入準同型に基づく普遍性の整理
 
-- **1. 代入準同型**
-  - Theorem 4.2-1 (代入準同型：可換環 $R \subset S$ と $s \in S$ に対して、$\mathrm{ev}_s : R[x] \to S$、$\mathrm{ev}_s(f) = f(s)$ は環準同型（代入準同型）；$R$ 上の代入準同型は $s$ の選択で一意に定まる)
-  - Proof (加法・乗法の準同型性を多項式の定義から直接確認する)
-  - Example 4.2-1 ($\mathrm{ev}_i : \mathbb{Z}[x] \to \mathbb{C}$、$f(x) \mapsto f(i)$：$\ker(\mathrm{ev}_i) = (x^2+1)$；$f(i) = 0$ ならば $f(x) = (x^2+1)q(x)$ と書けることを確認)
+- **1. 代入準同型と普遍性**
+  - Theorem 4.2-1 (多項式環の普遍性：環準同型 $\varphi : R \to S$（$S$ は可換）と $s \in S$ について、$\varphi$ を延長し $x \mapsto s$ となる環準同型 $R[x] \to S$ がただ 1 つ存在する)
+  - Proof ($\sum a_i x^i \mapsto \sum \varphi(a_i)s^i$ が積を保つことを確かめる)
+  - Definition 4.2-1 (代入準同型（評価写像）と多項式の根)
+  - Example 4.2-1 ($\mathbb{Z}[x] \to \mathbb{Z}/5\mathbb{Z}$、$x \mapsto 2$ での $x^2 + 1$ の値と、根の確認)
 
-- **2. 普遍性の定式化**
-  - Theorem 4.2-2 (多項式環の普遍性：可換環 $R$ と $R$ を含む任意の可換環 $S$、任意の $s \in S$ に対して、$R$ 上の恒等写像と $x \mapsto s$ を満たす唯一の環準同型 $\phi : R[x] \to S$ が存在する)
-  - Proof (代入準同型 $\mathrm{ev}_s$ がこの条件を満たすことと、$\phi(x) = s$ および準同型性から $\phi$ が一意に定まることを確認する)
-  - Example 4.2-2 (多変数への拡張の予告：$R[x_1, \ldots, x_n]$ は $R[x_1, \ldots, x_{n-1}]$ に対して $x_n$ を加えた一変数多項式環として帰納的に構成できる；次章以降で詳述)
-  - Remark (圏論的解釈：多項式環の普遍性は「$R$-代数の圏における自由対象」として圏論（3-15）的に定式化される)
+- **2. 因数定理と根の個数**
+  - Theorem 4.2-2 (因数定理：$f(a) = 0$ と $(x - a) \mid f$ は同値)
+  - Proof (モニックな $x - a$ による除法の原理)
+  - Example 4.2-2 ($x^3 - 6x^2 + 11x - 6$ が $x - 1$ で割り切れることの計算)
+  - Corollary 4.2-1 (整域上の $0$ でない多項式の根は高々 $\deg f$ 個)
+  - Proof (因数定理と次数の加法性による帰納法)
+  - Example 4.2-3 ($\mathbb{Z}/8\mathbb{Z}$ 上で $x^2 - 1$ が 4 個の根をもち、整域の仮定が必要なことの確認)
+  - Example 4.2-4 ($\mathbb{Z}/p\mathbb{Z}$ 上で $x^p - x$ が $p$ 個の根をもつこと（フェルマーの小定理）の確認)
+  - Remark (多項式と多項式関数の違い：$\mathbb{Z}/p\mathbb{Z}$ 上で $x^p$ と $x$ は同じ関数)
 
 ### §4.3 商体（Field of Fractions）
 **内容:** 整域に基づく分数体の一般構成と普遍性
 
 - **1. 商体の構成**
-  - Definition 4.3-1 (商体：整域 $D$ の商体 $\mathrm{Frac}(D)$ は $D \times (D \setminus \{0\})$ 上の同値関係 $(a,b) \sim (c,d) \Leftrightarrow ad = bc$ による同値類の全体；$a/b$ で同値類 $[(a,b)]$ を表し、加法 $a/b + c/d = (ad+bc)/(bd)$、乗法 $(a/b)(c/d) = (ac)/(bd)$ を定める)
-  - Theorem 4.3-1 ($\mathrm{Frac}(D)$ は体：加法・乗法が well-defined かつ体の公理を満たし、$D$ から $\mathrm{Frac}(D)$ への単射環準同型 $\iota : a \mapsto a/1$ が存在する)
-  - Proof (well-definedness：$(a,b) \sim (a',b')$ かつ $(c,d) \sim (c',d')$ のとき $a/b + c/d \sim a'/b' + c'/d'$ を $ad=a'b$ 等から確認；体の公理は各条件を分数の計算で順に確認する)
-  - Example 4.3-1 ($\mathbb{Z}$ の商体は $\mathbb{Q}$：$\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}$；$3/4 + 1/2 = 5/4$ などの分数計算が定義に従って再現される；$\mathbb{Z}[x]$ の商体は有理関数体 $\mathbb{Q}(x) = \{f(x)/g(x) \mid f,g \in \mathbb{Z}[x], g \neq 0\}$)
+  - Theorem 4.3-1 (整域 $D$ について、組 $(a, b)$（$b \neq 0$）に同値関係 $ad = bc$ を入れた商集合は分数の演算で体になり、$a \mapsto a/1$ は単射な環準同型である)
+  - Proof (推移律に整域性を使い、演算の well-definedness を確かめる)
+  - Definition 4.3-1 (商体（field of fractions、分数体）$\mathrm{Frac}(D)$、$Q(D)$)
+  - Example 4.3-1 ($\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}$、$\mathrm{Frac}(\mathbb{Z}[i]) = \{a + bi \mid a, b \in \mathbb{Q}\}$、$\mathrm{Frac}(F[x]) = F(x)$ の確認)
 
 - **2. 商体の普遍性**
-  - Theorem 4.3-2 (商体の普遍性：体 $F$ への単射環準同型 $\phi : D \to F$ があれば $\tilde{\phi} : \mathrm{Frac}(D) \to F$、$\tilde{\phi}(a/b) = \phi(a)\phi(b)^{-1}$ を介して一意に分解する；$\tilde{\phi}$ は単射環準同型)
-  - Proof (well-definedness：$(a,b) \sim (c,d)$ ならば $ad=bc$ より $\phi(a)\phi(d)=\phi(b)\phi(c)$；$\phi(b), \phi(d) \neq 0$ だから $\phi(a)\phi(b)^{-1} = \phi(c)\phi(d)^{-1}$；準同型性・単射性は直接計算)
-  - Example 4.3-2 ($\mathbb{Z}[i]$ のガウス整数の商体：$\mathrm{Frac}(\mathbb{Z}[i]) = \mathbb{Q}(i) = \{a+bi \mid a,b \in \mathbb{Q}\}$；$(1+i)/(2-i) = (1+i)(2+i)/((2-i)(2+i)) = (1+3i)/5 \in \mathbb{Q}(i)$ を計算で確認)
+  - Theorem 4.3-2 (整域から体への単射な環準同型は、商体からの環準同型にただ 1 通りに延長される)
+  - Proof ($a/b \mapsto f(a)f(b)^{-1}$ の well-definedness)
+  - Example 4.3-2 ($\mathbb{Z}[\sqrt{2}] \subset \mathbb{R}$ から $\mathrm{Frac}(\mathbb{Z}[\sqrt{2}]) \cong \mathbb{Q}(\sqrt{2})$ を得る計算)
+  - Corollary 4.3-1 (整域 $D$ を含む体は $\mathrm{Frac}(D)$ と同型な部分体を含む)
+  - Proof (体の準同型は単射；Theorem 4.3-2)
+  - Example 4.3-3 (体 $F$ の商体は $F$ 自身であることの確認)
+  - Remark (零因子をもつ環は体に埋め込めないこと)
 
 ### §4.4 局所化
 **内容:** 積閉集合を用いた環の局所化の概要
 
-- **1. 積閉集合と局所化の構成**
-  - Definition 4.4-1 (積閉集合：環 $R$ の部分集合 $S$ が積閉（multiplicative）であるとは $1 \in S$ かつ $s, t \in S \Rightarrow st \in S$ であること)
-  - Definition 4.4-2 (局所化：可換環 $R$ の積閉集合 $S$（$0 \notin S$）に対して $R \times S$ 上の同値関係 $(a,s) \sim (b,t) \Leftrightarrow u(at-bs) = 0$ となる $u \in S$ が存在することによる商環 $S^{-1}R$；$a/s$ で $[(a,s)]$ を表す)
-  - Example 4.4-1 ($S = R \setminus \{0\}$ の場合は商体に一致；$S = \{1, 2, 4, 8, \ldots\} \subset \mathbb{Z}$（$2$ の冪全体）の局所化 $S^{-1}\mathbb{Z}$ は $2$ を分母に許した $\mathbb{Z}[1/2] = \{a/2^n \mid a \in \mathbb{Z}, n \geq 0\}$)
+- **1. 積閉集合と局所化**
+  - Definition 4.4-1 (積閉集合（multiplicative set）：$1$ を含み積で閉じる部分集合)
+  - Example 4.4-1 ($D \setminus \{0\}$、$\{1, f, f^2, \ldots\}$、素イデアルの補集合 $R \setminus P$ の確認)
+  - Proposition 4.4-1 ($(a, s) \sim (b, t) \Leftrightarrow u(at - bs) = 0$（ある $u \in S$）は同値関係で、商集合は分数の演算で環になる)
+  - Proof (推移律で $u$ が必要になる理由を示す)
+  - Definition 4.4-2 (局所化（localization）$S^{-1}R$、$R_f$、$R_P$)
+  - Example 4.4-2 ($\mathbb{Z}_{(2)} = \{a/b \mid b \text{ は奇数}\}$ と $\mathbb{Z}[1/2]$ の確認)
 
-- **2. 素イデアルによる局所化**
-  - Definition 4.4-3 (素イデアルでの局所化：素イデアル $P$ に対して $S = R \setminus P$ は積閉；$R_P = S^{-1}R$ を $P$ での局所化という)
-  - Proposition 4.4-1 ($R_P$ の極大イデアルは $P \cdot R_P$：局所化により $P$ に対応するイデアルが唯一の極大イデアルとなり、$R_P$ は局所環になる)
-  - Proof ($R_P$ のイデアル $\mathfrak{m} = \{a/s \mid a \in P, s \in S\}$ が極大であることと、$R_P \setminus \mathfrak{m} = (R_P)^\times$ を確認する)
-  - Example 4.4-2 ($\mathbb{Z}_{(p)} = \{a/b \mid a,b \in \mathbb{Z}, p \nmid b\}$：$\mathbb{Z}$ の素イデアル $(p)$ での局所化；極大イデアルは $p\mathbb{Z}_{(p)}$；$3 \in \mathbb{Z}_{(5)}$ だが $5^{-1} \notin \mathbb{Z}_{(5)}$)
-  - Remark (局所化の応用：可換環論（4-11）や代数幾何学（4-12）では、局所化が点の近傍の代数的性質を記述する基本道具となる)
+- **2. 局所化の性質**
+  - Proposition 4.4-2 (局所化の普遍性：$S$ の元を単元に送る準同型は $S^{-1}R$ を経由する)
+  - Proof ($a/s \mapsto f(a)f(s)^{-1}$)
+  - Example 4.4-3 (包含 $\mathbb{Z} \to \mathbb{Q}$ から単射 $\mathbb{Z}_{(2)} \to \mathbb{Q}$ が得られることの確認)
+  - Proposition 4.4-3 ($R_P$ は局所環で、極大イデアルは $PR_P$)
+  - Proof (分子が $P$ に属さない分数は単元)
+  - Example 4.4-4 ($\mathbb{Z}_{(2)}$ の極大イデアル $2\mathbb{Z}_{(2)}$ と剰余体 $\mathbb{Z}/2\mathbb{Z}$ の計算)
+  - Example 4.4-5 ($\mathbb{Z}/6\mathbb{Z}$ の $\{1, 2, 4\}$ による局所化が $\mathbb{Z}/3\mathbb{Z}$ になることの計算)
+  - Remark (「局所化」の名前の幾何学的由来（4-12 可換環論）)
 
 ---
 
 ## Chapter 5: ユークリッド整域（ED）
-**テーマ:** 整数の一般化 I
+**テーマ:** 割り算ができる整域
 
 ### §5.1 ユークリッド整域の定義
 **内容:** 除法の原理を利用可能な整域の概念
 
-- **1. ユークリッド整域の定義と例**
-  - Definition 5.1-1 (ユークリッド整域（ED）：整域 $D$ にノルム関数 $N : D \setminus \{0\} \to \mathbb{Z}_{\geq 0}$ が存在して、任意の $a \in D$、$b \in D \setminus \{0\}$ に対して $a = qb + r$（$r = 0$ または $N(r) < N(b)$）となる $q, r \in D$ が存在するとき $D$ を ED という)
-  - Example 5.1-1 ($\mathbb{Z}$ は ED：$N(a) = |a|$；$7 = 2 \cdot 3 + 1$（$N(1) = 1 < 3 = N(3)$）；$-7 = (-3) \cdot 3 + 2$（$N(2) = 2 < 3$）を確認)
-  - Example 5.1-2 (体 $F$ 上の多項式環 $F[x]$ は ED：$N(f) = \deg f$；多項式の除法アルゴリズムが成立；$x^3 - 1 = (x^2+x+1)(x-1) + 0$ を確認)
+- **1. 定義と基本例**
+  - Definition 5.1-1 (ユークリッド整域（Euclidean domain、ED）とユークリッド関数 $\delta$)
+  - Example 5.1-1 ($\mathbb{Z}$ で $\delta = |\cdot|$ による割り算；商と余りが一意でないことの計算)
+  - Proposition 5.1-1 (体 $F$ 上の多項式環 $F[x]$ は $\delta = \deg$ で ED である)
+  - Proof (Theorem 4.1-2)
+  - Example 5.1-2 ($\mathbb{Q}[x]$ で $x^3 + 1$ を $2x + 1$ で割る計算)
 
-- **2. ED の具体的な性質**
-  - Proposition 5.1-1 (ED では最大公約数が存在する：ユークリッドの互除法が適用できて gcd が計算できる；詳細は §5.3 で扱う)
-  - Remark (ノルム関数の非一意性：ED のノルム関数は一意でない；$\mathbb{Z}$ では $N(a) = |a|$ のほか $N(a) = |a|^2$ なども使えるが、互除法が動く構造があることが本質)
+- **2. ユークリッド関数と単元**
+  - Proposition 5.1-2 ($\delta(a) \leq \delta(ab)$ を満たす ED では、$u$ が単元であることと $\delta(u) = \delta(1)$ は同値)
+  - Proof ($1$ を $u$ で割った余りを考える)
+  - Example 5.1-3 ($\mathbb{Z}$ と $F[x]$ での単元の確認)
+  - Remark ($\mathbb{Z}[x]$ は ED でない（§6.1）；$\mathbb{Z}[(1 + \sqrt{-19})/2]$ は PID だが ED でない)
 
 ### §5.2 ガウス整数環 $\mathbb{Z}[i]$
 **内容:** ガウス整数環がユークリッド整域であることの解説
 
-- **1. ガウス整数環の定義と基本性質**
-  - Definition 5.2-1 (ガウス整数環：$\mathbb{Z}[i] = \{a + bi \mid a, b \in \mathbb{Z}\} \subset \mathbb{C}$；複素数の加法・乗法を環演算とする)
-  - Proposition 5.2-1 ($\mathbb{Z}[i]$ は整域：$\mathbb{Z}[i] \subset \mathbb{C}$ で $\mathbb{C}$ は体だから零因子なし；あるいは $|z|^2 \cdot |w|^2 = |zw|^2$ からも確認)
-  - Example 5.2-1 ($\mathbb{Z}[i]$ の単元：$N(a+bi) = a^2+b^2$ とすると $N(u) = 1 \Leftrightarrow u \in \{1, -1, i, -i\}$；積公式 $N(zw) = N(z)N(w)$ から可逆元のノルムが 1 であることを確認)
+- **1. ガウス整数とノルム**
+  - Definition 5.2-1 (ガウス整数環 $\mathbb{Z}[i]$ とノルム $N(a + bi) = a^2 + b^2$)
+  - Example 5.2-1 ($N(3 + 4i) = 25$、$N(1 + i) = 2$ の計算)
+  - Proposition 5.2-1 ($N(\alpha\beta) = N(\alpha)N(\beta)$；単元は $N = 1$ の元 $\pm 1, \pm i$)
+  - Proof ($N(\alpha) = \alpha\bar{\alpha}$)
+  - Example 5.2-2 ($5 = (2 + i)(2 - i)$、$2 = -i(1 + i)^2$ の計算)
 
-- **2. $\mathbb{Z}[i]$ の ED 性**
-  - Theorem 5.2-1 ($\mathbb{Z}[i]$ はノルム $N(a+bi) = a^2+b^2$ を用いた ED：任意の $z, w \in \mathbb{Z}[i]$（$w \neq 0$）に対して $z/w \in \mathbb{C}$ に最も近いガウス整数 $q$ を取ると $z = qw + r$、$N(r) < N(w)$ が成立する)
-  - Proof ($z/w = \alpha + \beta i$（$\alpha, \beta \in \mathbb{R}$）に対して最近整数 $q = m+ni$（$m = \mathrm{round}(\alpha)$、$n = \mathrm{round}(\beta)$）を選ぶ；$|(\alpha-m)| \leq 1/2$、$|(\beta-n)| \leq 1/2$ より $N(r) = N(z-qw) \leq (1/4+1/4)N(w) < N(w)$)
-  - Example 5.2-2 ($\mathbb{Z}[i]$ での除法：$z = 7+2i$、$w = 2+i$ のとき $z/w = (7+2i)(2-i)/5 = (16-3i)/5 = 3.2 - 0.6i$；$q = 3$ を取ると $r = z - qw = (7+2i) - 3(2+i) = 1-i$；$N(1-i) = 2 < 5 = N(2+i)$)
+- **2. $\mathbb{Z}[i]$ はユークリッド整域**
+  - Theorem 5.2-1 ($\mathbb{Z}[i]$ はノルムをユークリッド関数とする ED である)
+  - Proof ($\alpha/\beta \in \mathbb{Q}(i)$ に最も近いガウス整数を商にとる)
+  - Example 5.2-3 ($7 + 2i$ を $2 - i$ で割って商 $2 + 2i$、余り $1$ を得る計算)
+  - Example 5.2-4 ($\mathbb{Z}[\sqrt{-2}]$ も同じ方法で ED になることの評価 $1/4 + 2/4 < 1$)
+  - Remark (フェルマーの二平方定理と、2-7 整数論I・4-16 整数論II への接続)
 
 ### §5.3 ユークリッドの互除法
 **内容:** 最大公約数の一般的な計算方法
 
-- **1. 最大公約数の一般定義**
-  - Definition 5.3-1 (最大公約数：整域 $D$ の元 $a$, $b$ の最大公約数 $\gcd(a, b)$ とは $(d)$ が $a$ と $b$ の両方を割り、$a$ と $b$ を割る任意の元が $d$ を割るような元 $d$；$\gcd$ は単元倍の自由度がある)
-  - Theorem 5.3-1 (ユークリッドの互除法：ED では $\gcd(a, b)$ が求まる；$a = q_1 b + r_1$, $b = q_2 r_1 + r_2$, $\ldots$ とノルムが真に小さくなる列は有限で停止し、最後の 0 でない余りが $\gcd$)
-  - Proof (列がノルムの減少列であることから有限性；$\gcd$ であることは「共通因子の集合が互除法の各ステップで不変」を帰納的に確認する)
+- **1. 約数と最大公約数**
+  - Definition 5.3-1 (整除 $a \mid b$、同伴（associate）、最大公約数（gcd）)
+  - Example 5.3-1 ($\mathbb{Z}$ で $\gcd(12, 18) = \pm 6$；$\mathbb{Z}[i]$ で $1 + i$ の同伴元の確認)
+  - Proposition 5.3-1 (整域で $a \sim b$、$(a) = (b)$、$a = ub$（$u$ 単元）は同値；最大公約数は同伴を除いて一意)
+  - Proof (消去法則)
+  - Example 5.3-2 ($2 + i$ と $-1 + 2i$ が同伴であることの確認)
 
-- **2. ユークリッドの互除法の計算例**
-  - Example 5.3-1 ($\mathbb{Z}$ での互除法：$\gcd(56, 36)$；$56 = 1 \cdot 36 + 20$；$36 = 1 \cdot 20 + 16$；$20 = 1 \cdot 16 + 4$；$16 = 4 \cdot 4 + 0$；よって $\gcd(56, 36) = 4$)
-  - Example 5.3-2 ($\mathbb{Z}[i]$ での互除法：$\gcd(11, 3+2i)$ の計算；$11/(3+2i) = 11(3-2i)/13 \approx 2.54 - 1.69i$；$q = 3-2i$ と取ると $r = 11 - (3-2i)(3+2i) = 11 - 13 = -2$；$\gcd(3+2i, -2)$ を続けて計算)
-  - Remark (ED における互除法の普遍性：$\mathbb{Z}$ の場合のアルゴリズムが整数をノルムに置き換えるだけで一般化される；この抽象化が ED の定義の動機)
+- **2. 互除法**
+  - Theorem 5.3-1 (ユークリッドの互除法：ED で余りの列は有限回で $0$ になり、最後の $0$ でない余りが最大公約数で、$ax + by$ の形に書ける)
+  - Proof ($\gcd(a, b) = \gcd(b, r)$ と $\delta$ の減少)
+  - Example 5.3-3 ($\gcd(252, 198) = 18 = 4 \cdot 252 - 5 \cdot 198$ の計算)
+  - Example 5.3-4 ($\mathbb{Q}[x]$ で $\gcd(x^3 - 1, x^2 - 1) = x - 1$ の計算)
+  - Example 5.3-5 ($\mathbb{Z}[i]$ で $\gcd(11 + 3i, 1 + 8i) \sim 2 + i$ の計算)
+  - Remark (互除法の計算量（ラメの定理）と暗号（A-7 暗号理論）での逆元計算)
 
 ---
 
 ## Chapter 6: 単項イデアル整域（PID）
-**テーマ:** 整数の一般化 II
+**テーマ:** すべてのイデアルが単項な整域
 
 ### §6.1 PID の定義
-**内容:** すべてのイデアルが1つの元で生成される整域
+**内容:** すべてのイデアルが 1 つの元で生成される整域
 
-- **1. PID の定義と例**
-  - Definition 6.1-1 (単項イデアル整域（PID）：整域 $D$ で、すべてのイデアルが主イデアル（一元生成）であるもの；$D$ のすべてのイデアル $I$ に対して $I = (a)$ となる $a \in D$ が存在する)
-  - Example 6.1-1 ($\mathbb{Z}$ は PID：$\mathbb{Z}$ の任意のイデアルは $(n) = n\mathbb{Z}$（$n \geq 0$）の形；これは整数論I（2-7）の結果を参照)
-  - Example 6.1-2 (体 $F$ 上の多項式環 $F[x]$ は PID：任意のイデアル $I = (f)$ で次数最小の多項式 $f$ で生成される；$I = (x^2-1, x-1) = (x-1)$ を確認)
+- **1. 単項イデアル整域**
+  - Definition 6.1-1 (単項イデアル整域（principal ideal domain、PID）)
+  - Example 6.1-1 ($\mathbb{Z}$ と体は PID であることの確認)
+  - Proposition 6.1-1 ($\mathbb{Z}[x]$ は PID でない)
+  - Proof ($(2, x)$ が単項でない（Example 2.2-2）)
+  - Example 6.1-2 ($\mathbb{Z}[\sqrt{-5}]$ のイデアル $(2, 1 + \sqrt{-5})$ が単項でないことのノルムによる証明)
 
-- **2. PID の非例**
-  - Example 6.1-3 ($\mathbb{Z}[x]$ は PID でない：$(2, x) = \{2f + xg \mid f, g \in \mathbb{Z}[x]\}$ が主イデアルでないことを確認；$d \in \mathbb{Z}[x]$ で $(d) = (2, x)$ とすると $d \mid 2$ かつ $d \mid x$ より $d = \pm 1$ だが $(1) = \mathbb{Z}[x] \neq (2, x)$)
-  - Remark (次元の問題：$\mathbb{Z}[x]$ は「2 次元的」な構造をもつため PID の性質が失われる；可換環論（4-11）では Krull 次元の概念でこれが精密化される)
+- **2. PID の基本性質**
+  - Proposition 6.1-2 (PID では $(a) + (b) = (d)$ となる $d$ が最大公約数である)
+  - Proof (イデアルの包含と整除の言い換え)
+  - Example 6.1-3 ($\mathbb{Z}$ で $(12) + (18) = (6)$ の確認)
+  - Proposition 6.1-3 (PID の剰余環のイデアルはすべて単項である)
+  - Proof (対応定理)
+  - Example 6.1-4 ($\mathbb{Z}/12\mathbb{Z}$ のイデアルが $(\bar{d})$ と書けることの確認)
+  - Remark (デデキント整域とイデアル類群（5-18 代数数論）)
 
-### §6.2 ED $\Rightarrow$ PID
+### §6.2 $\mathrm{ED} \Rightarrow \mathrm{PID}$
 **内容:** ユークリッド整域は PID であることの証明
 
-- **1. ED から PID への包含**
-  - Theorem 6.2-1 (ED ならば PID：ED $D$ の任意のイデアル $I \neq \{0\}$ に対して、$N$ 最小のイデアルの元 $d \in I$ を取ると $I = (d)$)
-  - Proof ($I \ni d$ を $N(d)$ 最小とする；任意の $a \in I$ に対して $a = qd + r$ と ED の除法を適用；$r = a - qd \in I$ かつ $N(d)$ の最小性から $r = 0$；よって $a = qd \in (d)$)
-  - Example 6.2-1 ($\mathbb{Z}$ での確認：イデアル $I = \{a \in \mathbb{Z} \mid 6 \mid a \text{ または } a = 0\} \cup \{a \mid 9 \mid a\}$ ではなく、$I = \{$ 6 と 9 を含む最小イデアル $\} = (3) = 3\mathbb{Z}$ であることを確認)
+- **1. 定理と証明**
+  - Theorem 6.2-1 (ED は PID である)
+  - Proof (イデアルの中で $\delta$ が最小の元が生成する)
+  - Example 6.2-1 ($\mathbb{Z}[i]$ のイデアル $(3 + i, 2)$ が $(1 + i)$ であることを互除法で求める計算)
+  - Example 6.2-2 ($\mathbb{Q}[x]$ のイデアル $(x^2 - 1, x^2 + x - 2) = (x - 1)$ の計算)
 
-- **2. 逆が成立しない例**
-  - Example 6.2-2 (PID だが ED でない例：$\mathbb{Z}[(1+\sqrt{-19})/2]$ は PID だが ED でないことが知られている；本コースでは証明を省略し、ED $\subsetneq$ PID の真包含関係を指摘する)
-  - Remark (ED、PID、UFD の階層：次の Chapter 7 と合わせて ED $\subset$ PID $\subset$ UFD の真の包含関係が成立する)
+- **2. 系と逆が成り立たないこと**
+  - Corollary 6.2-1 ($F[x]$、$\mathbb{Z}[i]$ は PID である)
+  - Proof (Proposition 5.1-1 と Theorem 5.2-1)
+  - Example 6.2-3 ($\mathbb{Z}[x]$ は PID でないので、どのような関数をとっても ED にならないことの確認)
+  - Remark (PID だが ED でない整域の例とモツキンの判定法)
 
 ### §6.3 PID における素イデアル
 **内容:** 非零素イデアルが極大イデアルとなる性質
 
-- **1. PID での素イデアルと極大イデアルの一致**
-  - Theorem 6.3-1 (PID における非零素イデアルは極大：PID $D$ の素イデアル $P \neq (0)$ は極大イデアル)
-  - Proof ($P = (p)$ と書く；$P \subset I = (a)$ とすると $p \in (a)$ より $p = ab$；$P$ が素イデアルだから $a \in P$ または $b \in P$；$a \in P$ なら $(a) \subset P$ より $I = P$；$b \in P$ なら $b = pc$ で $p = apc$ より $ap = 1$ となり $I = D$)
-  - Example 6.3-1 ($\mathbb{Z}$ での確認：$(3)$ は素イデアルかつ極大イデアル；$(0)$ は素イデアルだが極大でない（$(3) \supsetneq (0)$）；PID において $(0)$ の扱いが特別であることを確認)
+- **1. 非零素イデアルは極大**
+  - Theorem 6.3-1 (PID の $0$ でない素イデアルは極大イデアルである)
+  - Proof ($(p) \subset (a)$ なら $p = ab$ から $a$ か $b$ が単元)
+  - Example 6.3-1 ($\mathbb{Q}[x]$ で $(x^2 - 2)$ が極大で、$\mathbb{Q}[x]/(x^2 - 2)$ が体になることの確認)
+  - Example 6.3-2 ($\mathbb{Z}[x]$ では $(x)$ が素だが極大でなく、PID の仮定が必要なことの確認)
 
-- **2. PID の素元と既約元**
-  - Definition 6.3-1 (既約元：整域 $D$ の元 $p$（$0$ でなく単元でない）が既約であるとは $p = ab \Rightarrow a$ または $b$ が単元であること)
-  - Proposition 6.3-1 (PID では素元と既約元が一致する：$p$ が素元（$p \mid ab \Rightarrow p \mid a$ または $p \mid b$）$\Leftrightarrow$ $p$ が既約元（PID に限定）)
-  - Proof ($\Rightarrow$：$p = ab$ とすると $p \mid ab$ より $p \mid a$；$a = pc$ で $p = pcb$ より $cb = 1$（$b$ は単元）；$\Leftarrow$：$(p)$ が素イデアルであることを PID の性質から示す）
-  - Example 6.3-2 ($\mathbb{Z}[x]$ では同値が成立しない：$2$ は $\mathbb{Z}[x]$ で既約だが素元でない（$(2)$ は素イデアルでない；$2 \mid (x^2+1)(x^2+1)$ は成立しないが、$2 \mid 2 \cdot x = 2x$ を満たさない方向で確認）)
+- **2. 剰余体の例**
+  - Corollary 6.3-1 (PID $R$ と $0$ でない素イデアル $(p)$ について $R/(p)$ は体)
+  - Proof (Theorem 6.3-1 と Theorem 3.2-1)
+  - Example 6.3-3 ($\mathbb{Z}[i]/(2 + i) \cong \mathbb{Z}/5\mathbb{Z}$ の計算)
+  - Example 6.3-4 ($\mathbb{Z}[i]/(3)$ が 9 個の元からなる体であることの確認)
+  - Remark (PID の素イデアルの鎖は長さ 1 以下（クルル次元 1）)
 
 ### §6.4 ベズーの等式
 **内容:** 最大公約数の線形結合の保証
 
-- **1. ベズーの等式とその証明**
-  - Theorem 6.4-1 (ベズーの等式：PID $D$ の元 $a, b$ に対して $d = \gcd(a,b)$ は $d = sa + tb$（$s, t \in D$）と線形結合で表せる；$da + b$ のイデアルは $(d)$ に一致する)
-  - Proof ($(a, b) = (a) + (b)$ は PID だから主イデアル $(d)$ に等しい；$d \in (a) + (b)$ より $d = sa + tb$ の形で書ける；$a, b \in (d)$ より $d \mid a$ かつ $d \mid b$ なので $d$ は公約数；任意の公約数が $d$ を割ることは $(d) = (a,b)$ の最小性から確認)
-  - Example 6.4-1 ($\mathbb{Z}$ でのベズーの等式：$\gcd(56, 36) = 4$；互除法の各ステップを逆向きに代入：$4 = 20 - 16 = 20 - (36-20) = 2 \cdot 20 - 36 = 2(56-36) - 36 = 2 \cdot 56 - 3 \cdot 36$；$4 = 2 \cdot 56 - 3 \cdot 36$ を確認)
+- **1. ベズーの等式**
+  - Theorem 6.4-1 (ベズーの等式：PID で $a, b$ の最大公約数 $d$ は $d = ax + by$ と書ける)
+  - Proof (Proposition 6.1-2)
+  - Example 6.4-1 ($1 = 3 \cdot 12 - 35$ の確認)
+  - Corollary 6.4-1 ($a, b$ が互いに素であることと $ax + by = 1$ となる $x, y$ の存在は同値)
+  - Proof (ベズーの等式と、公約数が $1$ を割ること)
+  - Example 6.4-2 ($\mathbb{Z}/35\mathbb{Z}$ での $12$ の逆元 $3$ の計算)
 
-- **2. ベズーの等式の応用**
-  - Proposition 6.4-1 ($a$ と $b$ が互いに素 $\Leftrightarrow$ $sa + tb = 1$ となる $s, t$ が存在：$\gcd(a,b) = 1$ とベズーの等式の直接の言い換え)
-  - Proof (ベズーの等式 $d = sa+tb$；$d=1$ のとき $1 = sa+tb$；逆に $1 = sa+tb$ ならば $d \mid 1$ より $d$ は単元)
-  - Example 6.4-2 ($\mathbb{Z}[i]$ でのベズーの等式：$\gcd(3+i, 1+3i)$ の計算；$(3+i)(1-3i) = 6-8i$；$\gcd = 1+i$（$N = 2$）であり $s(3+i)+t(1+3i) = 1+i$ となる $s, t \in \mathbb{Z}[i]$ を具体的に求める)
+- **2. 応用**
+  - Proposition 6.4-1 (ユークリッドの補題：$a \mid bc$ かつ $\gcd(a, b) = 1$ なら $a \mid c$)
+  - Proof ($c = c(ax + by)$)
+  - Example 6.4-3 ($\mathbb{Q}[x]$ で $x - 1 \mid (x + 1)f$ から $x - 1 \mid f$ を導く確認)
+  - Proposition 6.4-2 (一次方程式 $ax + by = c$ が解をもつことと $\gcd(a, b) \mid c$ は同値)
+  - Proof (ベズーの等式)
+  - Example 6.4-4 ($6x + 10y = 8$ の整数解の計算)
+  - Example 6.4-5 ($\mathbb{Z}[x]$ で $\gcd(2, x) = 1$ だが $1 \notin (2, x)$ となり、ベズーの等式が成り立たないことの確認)
+  - Remark (ベズーの等式と中国剰余定理の構成的証明)
 
 ---
 
@@ -376,68 +489,88 @@
 **テーマ:** 素因数分解の一意性
 
 ### §7.1 既約元と素元
-**内容:** 既約元と素元の定義、PIDで両者が一致すること
+**内容:** 既約元と素元の定義、PID で両者が一致すること
 
-- **1. 素元と既約元の定義の比較**
-  - Definition 7.1-1 (素元：整域 $D$ の元 $p$（$0$ でなく単元でない）が素元であるとは $(p)$ が素イデアル、すなわち $p \mid ab \Rightarrow p \mid a$ または $p \mid b$)
-  - Proposition 7.1-1 (素元は既約元：整域において素元ならば必ず既約元；逆は一般に成立しない)
-  - Proof ($p = ab$ とすると $p \mid ab$；素性から $p \mid a$ または $p \mid b$；$p \mid a$ なら $a = pc$ で $p = pcb$ より $cb = 1$（$b$ は単元）；同様に $p \mid b$ なら $a$ が単元)
-  - Example 7.1-1 ($\mathbb{Z}[\sqrt{-5}]$ での反例：$p = 2+\sqrt{-5}$ は既約だが素元でない；$9 = 3 \cdot 3 = (2+\sqrt{-5})(2-\sqrt{-5})$ の二通りの分解と、$p \mid 9$ だが $p \nmid 3$ であることをノルムで確認)
+- **1. 既約元と素元の定義**
+  - Definition 7.1-1 (既約元（irreducible element）)
+  - Example 7.1-1 ($\mathbb{Z}$ の $\pm p$、$\mathbb{R}[x]$ の $x^2 + 1$；$\mathbb{Z}[i]$ の $2$ は既約でないことの確認)
+  - Definition 7.1-2 (素元（prime element）：$(p)$ が $0$ でない素イデアル)
+  - Example 7.1-2 ($\mathbb{Z}$ の素数が素元であることの確認)
+  - Proposition 7.1-1 (整域で素元は既約元である)
+  - Proof ($p = ab$ なら $p \mid a$ として $b$ が単元)
+  - Example 7.1-3 ($\mathbb{Z}[\sqrt{-5}]$ の $2$ は既約だが素元でないことのノルムによる証明)
 
-- **2. UFD における既約元の素元性**
-  - Remark (UFD では既約元が素元になる：UFD の定義（§7.2）のもとでは逆も成立する；$\mathbb{Z}[\sqrt{-5}]$ が UFD でないことも同じ例が示す；整数論II（4-16）への接続)
+- **2. PID で既約元と素元が一致すること**
+  - Theorem 7.1-1 (PID では既約元と素元は一致し、$(p)$ は極大イデアル)
+  - Proof (既約元 $p$ の生成するイデアルは極大)
+  - Example 7.1-4 ($\mathbb{Z}[i]$ で $1 + i$ と $3$ が素元であることの確認)
+  - Remark (既約元が素元でない環では素因数分解が一意にならないこと（§7.2）)
 
 ### §7.2 UFD の定義
 **内容:** 分解の存在と（単元を除いた）一意性が保たれる整域
 
-- **1. UFD の公理**
-  - Definition 7.2-1 (一意分解整域（UFD）：整域 $D$ が UFD であるとは、(i) $D$ の任意の非零非単元元が既約元の有限積 $p_1 \cdots p_n$ に分解できる；(ii) 分解は単元倍と順序の違いを除いて一意：$p_1 \cdots p_n = u \cdot q_1 \cdots q_m$ ならば $n = m$ かつ（並べ替えて）$p_i = u_i q_i$（$u_i$ は単元）)
-  - Example 7.2-1 ($\mathbb{Z}$ は UFD：$60 = 2^2 \cdot 3 \cdot 5$ の分解は単元 $\pm 1$ の自由度を除いて一意；$-60 = (-1) \cdot 2^2 \cdot 3 \cdot 5$ は同じ分解と見なす)
-  - Example 7.2-2 ($\mathbb{Z}[\sqrt{-5}]$ は UFD でない：$6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ の 2 通りの分解；$2$, $3$, $1 \pm \sqrt{-5}$ は互いに連結でない既約元であることをノルムで確認)
+- **1. 一意分解整域**
+  - Definition 7.2-1 (一意分解整域（unique factorization domain、UFD）)
+  - Example 7.2-1 ($\mathbb{Z}$ で $12 = 2 \cdot 2 \cdot 3 = (-2) \cdot 2 \cdot (-3)$ が同伴と並べ替えを除いて一致することの確認)
+  - Example 7.2-2 ($\mathbb{Z}[\sqrt{-5}]$ で $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ が異なる既約分解であることの確認)
 
-- **2. UFD での素元・既約元の同値性**
-  - Theorem 7.2-1 (UFD では素元と既約元が一致：$D$ が UFD $\Rightarrow$ $p$ が既約元 $\Leftrightarrow$ $p$ が素元)
-  - Proof (素元 $\Rightarrow$ 既約元は §7.1 で証明済；既約元 $\Rightarrow$ 素元：$p \mid ab$ とし $ab = pc$；UFD で分解の一意性から $p$ は $a$ か $b$ の分解に現れる)
-  - Example 7.2-3 ($\mathbb{Z}$ での確認：$5 \mid 15 = 3 \cdot 5$；$5$ の素性：$5 \mid 15 \Rightarrow 5 \mid 5$；$5 \mid 10 = 2 \cdot 5 \Rightarrow 5 \mid 5$（すべて既約元かつ素元）)
+- **2. 素元による特徴づけ**
+  - Theorem 7.2-1 (既約分解が存在する整域が UFD であることと、既約元がすべて素元であることは同値)
+  - Proof (一意性は素元の性質で分解の長さの帰納法；逆は分解の比較)
+  - Example 7.2-3 ($\mathbb{Z}[\sqrt{-5}]$ が UFD でないことを Theorem 7.2-1 と Example 7.1-3 から確認)
+  - Remark (クンマーの理想数とフェルマーの最終定理の歴史)
 
-### §7.3 PID $\Rightarrow$ UFD
+### §7.3 $\mathrm{PID} \Rightarrow \mathrm{UFD}$
 **内容:** PID が必ず一意分解の性質を持つことの証明
 
-- **1. 分解の存在（PID で既約分解が常に存在すること）**
-  - Lemma 7.3-1 (PID では昇鎖条件が成立（ACC）：$(a_1) \subset (a_2) \subset \cdots$ の昇鎖は有限で停止する；これは §9 のネーター性の先触れ)
-  - Proof ($\bigcup (a_n)$ は PID のイデアルなので $(a)$ の形；$a \in (a_N)$ となる $N$ が存在し、$(a_n) = (a)$（$n \geq N$）)
-  - Proposition 7.3-1 (PID では既約分解の存在：ACC のもとで、任意の非零非単元元は既約元の積に分解できる（無限分解は停止条件で否定）)
-  - Proof (仮定の下で既約元でない $a$ が存在すれば $a = bc$（$b$, $c$ 非単元）と分解でき、$(a) \subsetneq (b)$；繰り返すと昇鎖ができ ACC に矛盾)
+- **1. 分解の存在**
+  - Lemma 7.3-1 (PID の単項イデアルの昇鎖は停止する)
+  - Proof (和集合がイデアルで単項)
+  - Proposition 7.3-1 (PID では $0$ でも単元でもない元は既約元の積に分解される)
+  - Proof (分解できない元が存在すると無限昇鎖ができる)
+  - Example 7.3-1 ($\mathbb{Z}[i]$ で $10 = -i(1 + i)^2(2 + i)(2 - i)$ の計算)
 
-- **2. 分解の一意性**
-  - Theorem 7.3-1 (PID $\Rightarrow$ UFD：PID の非零非単元元の既約分解は単元倍と順序を除いて一意)
-  - Proof (§6.3 より PID では既約元は素元；$p_1 \cdots p_n = q_1 \cdots q_m$ とすると $p_1 \mid q_1 \cdots q_m$ で素性から $p_1$ はある $q_k$ を割る；$p_1$ と $q_k$ は共に既約だから $p_1 = u q_k$（単元倍）；両辺を割って帰納法)
-  - Example 7.3-1 ($\mathbb{Z}[i]$ は UFD：$\mathbb{Z}[i]$ は ED $\Rightarrow$ PID $\Rightarrow$ UFD；$5 = (2+i)(2-i)$ が $\mathbb{Z}[i]$ での UFD 分解；$2+i$ と $2-i$ は $\mathbb{Z}[i]$ では既約元かつ素元であることをノルムで確認)
+- **2. 一意性**
+  - Theorem 7.3-1 (PID は UFD である)
+  - Proof (Theorem 7.1-1 と Theorem 7.2-1)
+  - Corollary 7.3-1 ($\mathbb{Z}$、$F[x]$、$\mathbb{Z}[i]$ は UFD である)
+  - Proof (Corollary 6.2-1)
+  - Example 7.3-2 ($x^4 - 1$ の $\mathbb{Q}[x]$、$\mathbb{C}[x]$ での既約分解の比較)
+  - Example 7.3-3 ($\mathbb{Z}[i]$ で $1 + 3i = (1 + i)(2 + i)$ の分解をノルムから求める計算)
+  - Remark (UFD だが PID でない例 $\mathbb{Z}[x]$（第 8 章）)
 
 ### §7.4 最大公約数の存在
 **内容:** UFD 内で定義される最大公約数の概念
 
-- **1. UFD での gcd の定義と構成**
-  - Proposition 7.4-1 (UFD での最大公約数の存在：UFD $D$ の元 $a, b$ に対して $\gcd(a, b)$ が常に存在する；$a = u \prod p_i^{e_i}$、$b = v \prod p_i^{f_i}$ と素因数分解すれば $\gcd(a,b) = \prod p_i^{\min(e_i, f_i)}$)
-  - Proof (素因数分解の一意性（UFD の定義）から、gcd の定義が well-defined であることを確認；$\gcd$ が $a$ と $b$ を割り、$a$ と $b$ の任意の公約数が $\gcd$ を割ることを指数の比較から示す)
-  - Example 7.4-1 ($\mathbb{Z}[i]$ での gcd：$\gcd(6, 4+2i) = ?$；$6 = -i(1+i)^2 \cdot 3$、$4+2i = 2(2+i) = -i(1+i)^2(2+i)$；$\gcd = (1+i)^2 = 2i$（単元倍を除いて $2$）を計算)
+- **1. UFD の最大公約数と最小公倍数**
+  - Theorem 7.4-1 (UFD では任意の 2 元の最大公約数が存在し、素因数の指数の最小値で与えられる)
+  - Proof (素元分解の指数の比較)
+  - Example 7.4-1 ($\mathbb{Z}[x]$ で $\gcd(2x + 2, x^2 - 1) = x + 1$ の計算)
+  - Definition 7.4-1 (最小公倍数（lcm）)
+  - Example 7.4-2 ($\mathrm{lcm}(12, 18) = 36$ と $\gcd \cdot \mathrm{lcm} = 216$ の確認)
+  - Proposition 7.4-1 (UFD で $\gcd(a, b)\,\mathrm{lcm}(a, b) \sim ab$)
+  - Proof ($\min + \max = $ 和)
 
-- **2. PID と UFD での gcd の比較**
-  - Remark (PID では gcd はベズーの等式で表せる：PID では $(a, b) = (\gcd(a,b))$ なのでベズーの等式が成立；一般の UFD では gcd は存在するが線形結合表示は保証されない)
-  - Example 7.4-2 ($\mathbb{Z}[x]$ での gcd：$\gcd(2x, x^2) = x$；$\mathbb{Z}[x]$ は UFD だが PID でないので $x = s \cdot 2x + t \cdot x^2$ となる $s, t \in \mathbb{Z}[x]$ は存在しない（$x$ の係数を評価すると矛盾）)
+- **2. ベズーの等式との比較**
+  - Proposition 7.4-2 (UFD で $\gcd(a, b) = 1$ かつ $a \mid bc$ なら $a \mid c$)
+  - Proof (素因数の指数の比較)
+  - Example 7.4-3 ($\mathbb{Z}[x]$ で $\gcd(2, x) = 1$ だが $2u + xv = 1$ とは書けないことの確認)
+  - Remark (gcd 整域とベズー整域)
 
 ### §7.5 整域のクラスの包含関係
 **内容:** 体、ED、PID、UFD、整域の包含関係の総括
 
-- **1. 包含関係のまとめ**
-  - Theorem 7.5-1 (整域の階層構造：体 $\subsetneq$ ED $\subsetneq$ PID $\subsetneq$ UFD $\subsetneq$ 整域 が成立する)
-  - Proof (体 $\Rightarrow$ ED：ノルムをすべて 0 とする；ED $\Rightarrow$ PID：§6.2 で証明済；PID $\Rightarrow$ UFD：§7.3 で証明済；UFD $\Rightarrow$ 整域：定義より)
+- **1. 包含関係**
+  - Theorem 7.5-1 (体 $\subset$ ED $\subset$ PID $\subset$ UFD $\subset$ 整域)
+  - Proof (Theorem 6.2-1、Theorem 7.3-1 と、体が ED であることの確認)
+  - Example 7.5-1 (体で $\delta \equiv 0$ がユークリッド関数になることの確認)
 
-- **2. 逆が成り立たない例（反例）**
-  - Example 7.5-1 (ED だが体でない：$\mathbb{Z}$ は ED だが体でない)
-  - Example 7.5-2 (PID だが ED でない：$\mathbb{Z}[(1+\sqrt{-19})/2]$ （証明は省略し事実として紹介）)
-  - Example 7.5-3 (UFD だが PID でない：$\mathbb{Z}[x]$ や $\mathbb{Q}[x, y]$ など。イデアル $(2, x)$ や $(x, y)$ が単項生成でないため)
-  - Example 7.5-4 (整域だが UFD でない：$\mathbb{Z}[\sqrt{-5}]$。$6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ のように一意分解が破綻するため)
+- **2. 包含が真であることを示す例**
+  - Example 7.5-2 ($\mathbb{Z}$ は ED だが体でない)
+  - Example 7.5-3 ($\mathbb{Z}[x]$ は UFD（Theorem 8.3-1）だが PID でない)
+  - Example 7.5-4 ($\mathbb{Z}[\sqrt{-5}]$ は整域だが UFD でない)
+  - Example 7.5-5 ($\mathbb{Z}[(1 + \sqrt{-19})/2]$ は PID だが ED でない（主張の紹介）)
+  - Remark (各クラスの性質の比較表と代数的整数論への接続)
 
 ---
 
@@ -448,54 +581,74 @@
 **内容:** 多変数化への拡張と多項式環の構造
 
 - **1. 多変数多項式環の構成**
-  - Definition 8.1-1 (多変数多項式環：$R[x_1, \ldots, x_n] = R[x_1, \ldots, x_{n-1}][x_n]$；帰納的な構成；単項式 $x_1^{e_1} \cdots x_n^{e_n}$（$e_i \geq 0$）の有限線形結合からなる)
-  - Example 8.1-1 ($\mathbb{Z}[x, y]$：$2x^2y - 3xy + 5$ は $\mathbb{Z}[x,y]$ の元；$(x+y)(x-y) = x^2-y^2$ を乗法として計算)
-  - Proposition 8.1-1 ($R$ が整域ならば $R[x_1,\ldots,x_n]$ も整域：$R[x_1]$ が整域（§4.3）で、帰納的に $R[x_1,\ldots,x_k]$ が整域ならば $R[x_1,\ldots,x_{k+1}]$ も整域)
-  - Proof (帰納法；$R[x_1,\ldots,x_{k+1}] = R[x_1,\ldots,x_k][x_{k+1}]$ と §4.3 の命題を繰り返す)
+  - Definition 8.1-1 (多変数多項式環 $R[x_1, \ldots, x_n] = R[x_1, \ldots, x_{n-1}][x_n]$、単項式、全次数)
+  - Example 8.1-1 ($\mathbb{Z}[x, y]$ での積と全次数の計算)
+  - Proposition 8.1-1 ($R[x_1, \ldots, x_n]$ の元は単項式の $R$ 係数の有限和としてただ 1 通りに書ける)
+  - Proof ($n$ についての帰納法)
+  - Example 8.1-2 ($R[x][y]$ と $R[y][x]$ が同じ環であることの確認)
 
-- **2. 多変数の既約性**
-  - Example 8.1-2 ($x^2 + y^2 - 1$ の既約性：$\mathbb{R}[x,y]$ では $x^2+y^2-1 = (x+iy-1)(x-iy-1)$ のように $\mathbb{C}[x,y]$ では分解するが $\mathbb{R}[x,y]$ では既約；係数環の選択が因数分解の結果に影響する)
-  - Remark (多変数多項式環は PID でない：$\mathbb{Z}[x,y]$ では $(x,y)$ が非主イデアルである（§6.1 の $\mathbb{Z}[x]$ の議論と同様）；UFD であるかは §8.3 で確認する)
+- **2. 整域性と普遍性**
+  - Theorem 8.1-1 ($R$ が整域なら $R[x_1, \ldots, x_n]$ も整域で、単元群は $R^\times$)
+  - Proof (Theorem 4.1-1 と帰納法)
+  - Theorem 8.1-2 (多変数の普遍性：$x_i \mapsto s_i$ となる準同型がただ 1 つ存在する)
+  - Proof (Theorem 4.2-1 を繰り返す)
+  - Example 8.1-3 ($F[x, y]$ のイデアル $(x, y)$ は単項でなく、$F[x, y]$ が PID でないことの確認)
+  - Remark (多項式の零点集合と代数幾何学（4-13 代数幾何I）)
 
 ### §8.2 ガウスの補題
 **内容:** 原始多項式の積が原始的であること、商体上の既約性との関係
 
-- **1. 原始多項式とガウスの補題**
-  - Definition 8.2-1 (原始多項式：UFD $D$ 上の多項式 $f \in D[x]$ が原始的（primitive）であるとは、$f$ の全係数の gcd が単元であること；$\gcd(a_0, a_1, \ldots, a_n) \sim 1$)
-  - Theorem 8.2-1 (ガウスの補題：UFD $D$ 上の原始多項式の積も原始多項式；$f$, $g$ が原始的ならば $fg$ も原始的)
-  - Proof (素元 $p \in D$ に対して $D/(p)$ は整域；$D/(p)[x]$ での $\bar{f}\bar{g} = \overline{fg}$；$\bar{f} \neq 0$ かつ $\bar{g} \neq 0$ ならば $\overline{fg} \neq 0$；よって $p \nmid fg$ のすべての係数の gcd)
-  - Example 8.2-1 (ガウスの補題の応用：$f = 2x^2 + 3x + 4$、$g = 5x - 7$ は両方 $\mathbb{Z}[x]$ で原始的；$fg = 10x^3 - x^2 - x - 28$ の係数の gcd は 1 で原始的であることを確認)
+- **1. 内容と原始多項式**
+  - Definition 8.2-1 (UFD 上の多項式の内容（content）$c(f)$ と原始多項式（primitive polynomial）)
+  - Example 8.2-1 ($6x^2 + 4x + 2$ の内容 $2$；$3x^2 + 2x + 1$ が原始的であることの確認)
+  - Lemma 8.2-1 ($K = \mathrm{Frac}(R)$ 上の $0$ でない多項式は $f = c f_0$（$c \in K$、$f_0$ 原始的）と単元倍を除いて一意に書ける)
+  - Proof (分母を払って内容で割る)
+  - Example 8.2-2 ($\frac{2}{3}x^2 + \frac{1}{2}x = \frac{1}{6}(4x^2 + 3x)$ の計算)
 
-- **2. $\mathbb{Q}[x]$ での因数分解との関係**
-  - Theorem 8.2-2 (ガウスの補題の系：原始多項式 $f \in \mathbb{Z}[x]$ が $\mathbb{Q}[x]$ で因数分解できるならば $\mathbb{Z}[x]$ でも因数分解できる；$f = gh$（$g, h \in \mathbb{Q}[x]$）ならば適切な有理数倍で $f = \tilde{g}\tilde{h}$（$\tilde{g}, \tilde{h} \in \mathbb{Z}[x]$）)
-  - Proof (内容（content）の概念を用いて $c(fg) = c(f)c(g)$（ガウスの補題の言い換え）から導く；$f \in \mathbb{Z}[x]$ が原始的なら $c(f) = 1$ であり、$\mathbb{Q}[x]$ での分解を整数係数に持ち込める)
-  - Example 8.2-2 ($x^4 + 1$ の既約性：$\mathbb{Q}[x]$ での因数分解がないことを示すには $\mathbb{Z}[x]$ での次数 1、2 への分解がないことを係数比較で確認すれば十分)
+- **2. ガウスの補題とその帰結**
+  - Theorem 8.2-1 (ガウスの補題：原始多項式の積は原始的；$c(fg) \sim c(f)c(g)$)
+  - Proof (素元 $p$ で割った剰余環 $R/(p)$ が整域であることを使う)
+  - Example 8.2-3 ($(2x + 1)(3x + 2)$ が原始的であることの確認)
+  - Corollary 8.2-1 (次数正の原始多項式が $R[x]$ で既約であることと $K[x]$ で既約であることは同値)
+  - Proof (Lemma 8.2-1 と Theorem 8.2-1)
+  - Proposition 8.2-1 (有理根定理：$f \in \mathbb{Z}[x]$ の有理根 $p/q$（既約分数）は $p \mid a_0$、$q \mid a_n$ を満たす)
+  - Proof ($q^n f(p/q) = 0$ を整理する)
+  - Example 8.2-4 ($x^3 + x + 1$ が $\mathbb{Q}[x]$ で既約であることの確認)
+  - Remark (ガウスの補題の名前の由来と整数係数の因数分解)
 
-### §8.3 $R$ が UFD $\Rightarrow$ $R[x]$ も UFD
+### §8.3 $R$ が $\mathrm{UFD} \Rightarrow R[x]$ も UFD
 **内容:** 多項式環の一意分解性の継承
 
-- **1. $R[x]$ の UFD 性の証明**
-  - Theorem 8.3-1 ($R$ が UFD ならば $R[x]$ も UFD：既約分解の存在と一意性の両方が成立)
-  - Proof (存在：$f \in R[x]$ を $f = c \cdot f_0$（$c = c(f) \in R$、$f_0$ 原始的）と内容分解；$c$ は $R$ の UFD 性で分解；$f_0$ は $\mathrm{Frac}(R)[x]$（体上多項式環、PID）で分解し、ガウスの補題で $R[x]$ に引き戻す；一意性もガウスの補題から)
-  - Example 8.3-1 ($\mathbb{Z}[x]$ は UFD：$\mathbb{Z}$ が UFD なので $\mathbb{Z}[x]$ も UFD；$6x^2 - 6 = 2 \cdot 3 \cdot (x+1)(x-1)$ が UFD 分解；$2$, $3$, $x+1$, $x-1$ がそれぞれ $\mathbb{Z}[x]$ の既約元)
+- **1. $R[x]$ の既約元**
+  - Proposition 8.3-1 ($R[x]$ の既約元は $R$ の既約元と、$K[x]$ で既約な次数正の原始多項式である)
+  - Proof (内容による分解と Corollary 8.2-1)
+  - Example 8.3-1 ($\mathbb{Z}[x]$ で $2$、$x$、$2x + 1$ は既約、$2x + 2$ は既約でないことの確認)
 
-- **2. 多変数への帰納的拡張**
-  - Proposition 8.3-1 (帰納的拡張：$R$ が UFD ならば $R[x_1, \ldots, x_n]$ も UFD；定理 8.3-1 を $n$ 回繰り返す)
-  - Proof ($R[x_1, \ldots, x_n] = R[x_1, \ldots, x_{n-1}][x_n]$ に定理を帰納的に適用する)
-  - Example 8.3-2 ($\mathbb{Z}[x, y]$ は UFD：$\mathbb{Z}$ が UFD なので $\mathbb{Z}[x]$ が UFD（Theorem 8.3-1）、さらに $\mathbb{Z}[x, y] = \mathbb{Z}[x][y]$ に再度適用；$xy + 2$ は $\mathbb{Z}[x, y]$ で既約であることを係数比較で確認)
-  - Remark (UFD だが PID でない多変数多項式環：$\mathbb{Z}[x, y]$ は UFD だが $(x, y)$ は非主イデアルなので PID でない；UFD $\subsetneq$ PID の逆包含が成立しない別例)
+- **2. 一意分解性の継承**
+  - Theorem 8.3-1 ($R$ が UFD なら $R[x]$ も UFD である)
+  - Proof (既約元が素元であることを Theorem 7.2-1 で示す)
+  - Corollary 8.3-1 ($\mathbb{Z}[x_1, \ldots, x_n]$、$F[x_1, \ldots, x_n]$ は UFD)
+  - Proof (帰納法)
+  - Example 8.3-2 ($6x^2 + 6x - 12 = 2 \cdot 3 \cdot (x + 2)(x - 1)$ の $\mathbb{Z}[x]$ での既約分解)
+  - Remark (UFD だが PID でない例としての $\mathbb{Z}[x]$ と $F[x, y]$)
 
 ### §8.4 アイゼンシュタインの判定法
 **内容:** 強力な既約性判定条件と応用的な使用例
 
 - **1. アイゼンシュタインの判定法**
-  - Theorem 8.4-1 (アイゼンシュタインの判定法：UFD $D$ の素元 $p$ について、原始多項式 $f = a_n x^n + \cdots + a_0 \in D[x]$ が $p \mid a_i$（$i < n$）、$p \nmid a_n$、$p^2 \nmid a_0$ を満たすならば $f$ は $D[x]$ で既約)
-  - Proof ($\mathrm{Frac}(D)[x]$ での既約性を示す；$f = gh$（次数 $< n$）と仮定；$p \mid a_0$ の条件から $D/(p)[x]$ での $\bar{f} = \bar{a}_n x^n$ より $\bar{g} = \bar{u}x^s$、$\bar{h} = \bar{v}x^t$（$s+t=n$）；$p \mid g$ の定数項と $p \mid h$ の定数項、$p^2 \nmid a_0$ で矛盾)
+  - Theorem 8.4-1 (アイゼンシュタインの判定法)
+  - Proof ($R/(p)$ での還元と積の最低次係数の比較)
+  - Example 8.4-1 ($x^5 - 6x + 3$ が $p = 3$ で既約であることの確認)
+  - Example 8.4-2 ($x^n - p$ の既約性と $\sqrt[n]{p}$ の無理性の確認)
 
-- **2. アイゼンシュタイン判定法の応用**
-  - Example 8.4-1 (円分多項式の既約性：$\Phi_p(x) = x^{p-1} + x^{p-2} + \cdots + 1$（$p$ 素数）；$\Phi_p(x+1) = \sum_{k=0}^{p-1} \binom{p}{k+1} x^k$ の定数項は $p$、最高次係数は $1$、$\Phi_p(x+1)$ の $k < p-1$ 次係数は $\binom{p}{k+1}$ で $p$ の倍数；アイゼンシュタイン適用で $\Phi_p(x+1)$ が $\mathbb{Q}[x]$ で既約)
-  - Example 8.4-2 ($x^4 - 2$ の既約性：$p = 2$ に対してアイゼンシュタインを適用；$2 \mid 0$（$x^3, x^2, x$ の係数）、$2 \nmid 1$（最高次）、$4 \nmid 2$（定数項）；よって $x^4 - 2$ は $\mathbb{Q}[x]$ で既約)
-  - Remark (体論（3-10）への接続：$\mathbb{Q}[x]/(x^4-2)$ は $\mathbb{Q}(\sqrt[4]{2})$ と同型な体拡大であり、アイゼンシュタイン判定法は体拡大の既約性の研究で中心的な役割を果たす)
+- **2. 変数変換と法 $p$ での還元**
+  - Proposition 8.4-1 ($f(x)$ が既約であることと $f(x + a)$ が既約であることは同値)
+  - Proof ($x \mapsto x + a$ は $R[x]$ の自己同型)
+  - Example 8.4-3 (円分多項式 $\Phi_p(x) = x^{p-1} + \cdots + 1$ の既約性を $x + 1$ の代入で示す計算)
+  - Proposition 8.4-2 (モニックな $f \in \mathbb{Z}[x]$ を素数 $p$ で還元した多項式が $\mathbb{Z}/p\mathbb{Z}$ 上既約なら、$f$ は $\mathbb{Q}$ 上既約)
+  - Proof (分解を還元すると次数が保たれる)
+  - Example 8.4-4 ($x^3 + 3x^2 + 4x + 7$ を法 $2$ で還元して既約性を確かめる計算)
+  - Remark (既約性判定のアルゴリズムと計算代数（A-8 計算代数）)
 
 ---
 
@@ -505,39 +658,344 @@
 ### §9.1 昇鎖条件（ACC）
 **内容:** イデアルの昇順列が停止する条件の定式化
 
-- **1. 昇鎖条件の定義と同値条件**
-  - Definition 9.1-1 (昇鎖条件（ACC）：環 $R$ がイデアルに関する昇鎖条件を満たすとは、イデアルの増大列 $I_1 \subset I_2 \subset \cdots$ が常に有限で停止する（ある $N$ で $n \geq N$ ならば $I_n = I_N$）こと)
-  - Proposition 9.1-1 (ACC と有限生成の同値：可換環 $R$ について「すべてのイデアルが有限生成」$\Leftrightarrow$ ACC が成立)
-  - Proof ($\Rightarrow$：ACC の列 $I_1 \subset I_2 \subset \cdots$ の和 $I = \bigcup I_n$ は有限生成だから $I = (a_1, \ldots, a_k)$；各 $a_i \in I_{N_i}$ なので $N = \max N_i$ で $I = I_N$；$\Leftarrow$：$I$ が有限生成でないとすると ACC に反する増大列が作れる)
-  - Example 9.1-1 ($\mathbb{Z}$ は ACC を満たす：$(n_1) \subset (n_2) \subset \cdots$ は $n_1 \mid n_2 \mid \cdots$ と同値；正整数の降下列は有限；例 $(12) \subset (6) \subset (3) \subset (1) = \mathbb{Z}$（これ以上は拡大しない）)
+- **1. 昇鎖条件**
+  - Definition 9.1-1 (昇鎖条件（ascending chain condition、ACC）)
+  - Example 9.1-1 ($\mathbb{Z}$ の鎖 $(12) \subset (6) \subset (3)$ が停止すること；無限変数多項式環で $(x_1) \subset (x_1, x_2) \subset \cdots$ が停止しないことの確認)
+  - Proposition 9.1-1 (ACC と極大条件（空でないイデアルの集合が極大元をもつ）は同値)
+  - Proof (極大元のない集合から真に増大する列を作る)
+  - Example 9.1-2 ($\mathbb{Z}$ の $(0)$ でない真のイデアルの集合の極大元が素数の生成するイデアルであることの確認)
 
-- **2. ACC の非例**
-  - Example 9.1-2 ($\mathbb{Z}[x_1, x_2, \ldots]$（無限変数多項式環）は ACC を満たさない：$(x_1) \subsetneq (x_1, x_2) \subsetneq (x_1, x_2, x_3) \subsetneq \cdots$ が止まらない昇鎖を与える)
-  - Remark (ACC の重要性：環論や代数幾何の多くの定理は「有限生成」の条件を前提とする；ヒルベルトの基底定理（§9.3）はその代表例)
+- **2. 昇鎖条件を満たす環と満たさない環**
+  - Proposition 9.1-2 (PID は ACC を満たす)
+  - Proof (Lemma 7.3-1)
+  - Example 9.1-3 ($C([0, 1])$ のイデアル $I_n = \{f \mid [0, 1/n] \text{ で } f = 0\}$ の鎖が停止しないことの確認)
+  - Remark (降鎖条件とアルティン環；$\mathbb{Z}$ は降鎖条件を満たさない)
 
 ### §9.2 ネーター環の定義
 **内容:** すべてのイデアルの有限生成性と昇鎖条件との同値性
 
-- **1. ネーター環の定義と例**
-  - Definition 9.2-1 (ネーター環：ACC を満たす（同値に、すべてのイデアルが有限生成である）可換環をネーター環という；Emmy Noether に由来する)
-  - Example 9.2-1 ($\mathbb{Z}$ はネーター環：PID はすべてイデアルが主イデアル（1元生成）だからネーター環；$\mathbb{Z}/n\mathbb{Z}$ もネーター環（有限環なので自動的に ACC が成立）)
-  - Example 9.2-2 (体はネーター環：イデアルは $\{0\}$ と $F$ のみなので ACC は自明に成立；$\mathbb{Q}[x, y]$ はネーター環（ヒルベルトの基底定理より）)
+- **1. ネーター環**
+  - Definition 9.2-1 (ネーター環（Noetherian ring）：すべてのイデアルが有限生成な環)
+  - Example 9.2-1 (体、PID、$\mathbb{Z}/n\mathbb{Z}$ がネーター環であることの確認)
+  - Theorem 9.2-1 (ネーター環であること、ACC、極大条件は同値)
+  - Proof (鎖の和集合の有限個の生成元)
+  - Example 9.2-2 (無限変数多項式環がネーター環でないことの確認)
 
-- **2. ネーター環の基本性質**
-  - Proposition 9.2-1 (ネーター環の剰余環・局所化はネーター：$R$ がネーター、$I$ がイデアルのとき $R/I$ もネーター；$S^{-1}R$ もネーター)
-  - Proof ($R/I$ のイデアルは $R$ の $I$ を含むイデアルに対応；$R$ の ACC が $R/I$ の ACC を誘導；$S^{-1}R$ のイデアルは $S^{-1}I$（$I \subset R$ のイデアル）の形だから ACC は $R$ の ACC から従う)
-  - Example 9.2-3 ($\mathbb{Z}[x]/(x^2-5) \cong \mathbb{Z}[\sqrt{5}]$ はネーター環：$\mathbb{Z}[x]$ がネーター環（次節のヒルベルトの基底定理）であり、その商環もネーター)
+- **2. 剰余環と局所化**
+  - Proposition 9.2-1 (ネーター環の剰余環はネーター環)
+  - Proof (対応定理)
+  - Example 9.2-3 ($\mathbb{Z}[x]/(x^2 + 1) \cong \mathbb{Z}[i]$ の確認)
+  - Proposition 9.2-2 (ネーター環の局所化はネーター環)
+  - Proof ($S^{-1}R$ のイデアル $J$ は $R$ のイデアル $J \cap R$ の局所化)
+  - Example 9.2-4 ($\mathbb{Z}_{(p)}$ のイデアルが $(p^k)$ と $(0)$ であることの確認)
+  - Remark (ネーター環の部分環はネーター環とは限らないこと)
 
 ### §9.3 ヒルベルトの基底定理
 **内容:** ネーター環上の多項式環もネーター環であること
 
-- **1. ヒルベルトの基底定理**
-  - Theorem 9.3-1 (ヒルベルトの基底定理：$R$ がネーター環ならば $R[x]$ もネーター環)
-  - Proof ($R[x]$ のイデアル $I$ が有限生成であることを示す；$I$ の元の最高次係数全体 $L$ は $R$ のイデアルだからネーター性より $L = (a_1, \ldots, a_k)$；各 $a_i$ の最高次係数を実現する多項式 $f_i \in I$ を選ぶ；$\deg f_i \leq n$ として $I \cap R_{<n}[x]$ の有限生成性を補って $I = (f_1, \ldots, f_k, g_1, \ldots, g_m)$ と示す)
-  - Example 9.3-1 ($\mathbb{Z}[x]$ はネーター環：$\mathbb{Z}$ がネーター（PID）なのでヒルベルトの定理より $\mathbb{Z}[x]$ もネーター；$\mathbb{Z}[x_1,\ldots,x_n]$ も帰納的にネーター；$(x_1, x_2, x_1 x_2 - 1)$ のような複雑なイデアルも有限生成)
+- **1. 基底定理**
+  - Theorem 9.3-1 (ヒルベルトの基底定理：$R$ がネーター環なら $R[x]$ もネーター環)
+  - Proof (最高次係数のイデアルの昇鎖を使う)
+  - Example 9.3-1 ($\mathbb{Z}[x]$ のイデアル $(2x, x^2)$ の次数ごとの最高次係数のイデアルの計算)
 
-- **2. ヒルベルトの基底定理の応用と意義**
-  - Example 9.3-2 (代数多様体の有限性：$\mathbb{k}^n$（$\mathbb{k}$ は体）の代数的集合を定義する多項式系はイデアルに対応し、ネーター性から有限個の多項式方程式で記述できる；代数幾何（4-12）への接続)
-  - Proposition 9.3-1 (ネーター環の有限生成代数拡大はネーター：体 $\mathbb{k}$ 上の有限生成可換環 $\mathbb{k}[a_1, \ldots, a_n]$ はネーター環)
-  - Proof ($\mathbb{k}$ は体なのでネーター；ヒルベルトの基底定理を $n$ 回繰り返すと $\mathbb{k}[x_1,\ldots,x_n]$ がネーター；$\mathbb{k}[a_1,\ldots,a_n]$ はその商環だから命題 9.2-1 より)
-  - Remark (可換環論（4-11）への展望：ネーター環はアティヤ＝マクドナルドの可換環論の中心的対象であり、素イデアルのスペクトル・局所化・完備化などの深い理論が展開される)
+- **2. 系と応用**
+  - Corollary 9.3-1 ($R[x_1, \ldots, x_n]$ とその剰余環はネーター環)
+  - Proof (帰納法と Proposition 9.2-1)
+  - Example 9.3-2 ($\mathbb{Z}[x, y]/(xy - 1)$ がネーター環であることの確認)
+  - Example 9.3-3 (無限個の多項式 $x^n(y - 1)$（$n \geq 1$）が生成するイデアルが $x(y - 1)$ で生成されることの確認)
+  - Remark (ヒルベルトの不変式論とグレブナー基底（A-8 計算代数）)
+
+---
+
+## Chapter 10: 加群の基礎
+**テーマ:** 環上の加群と、その基本的な構成
+
+### §10.1 加群の定義と例
+**内容:** 左加群の定義、ベクトル空間・アーベル群・イデアルの例
+
+- **1. 加群の定義**
+  - Definition 10.1-1 (左 $R$-加群（left $R$-module）)
+  - Example 10.1-1 (体上のベクトル空間、アーベル群（$\mathbb{Z}$-加群）、イデアル、$R^n$ の確認)
+  - Proposition 10.1-1 ($0m = 0$、$r0 = 0$、$(-r)m = -(rm)$)
+  - Proof (分配法則と加法群の消去)
+  - Example 10.1-2 ($\mathbb{Z}$-加群 $\mathbb{Z}/6\mathbb{Z}$ で $4 \cdot \bar{2} = \bar{2}$、$3 \cdot \bar{2} = \bar{0}$ の計算)
+
+- **2. 線形変換と多項式環上の加群**
+  - Proposition 10.1-2 ($k[x]$-加群と、$k$-ベクトル空間と線形変換の組が対応する)
+  - Proof ($x \cdot v = T(v)$ と多項式環の普遍性)
+  - Example 10.1-3 ($\mathbb{R}^2$ と回転行列から定まる $\mathbb{R}[x]$-加群で $(x^2 + 1) \cdot v = 0$ の計算)
+  - Example 10.1-4 (剰余環 $R/I$ が $R$-加群になることの確認)
+  - Remark (加群がベクトル空間とアーベル群を統一すること；右加群)
+
+### §10.2 部分加群と商加群
+**内容:** 部分加群、商加群、加群の準同型と準同型定理
+
+- **1. 部分加群と準同型**
+  - Definition 10.2-1 (部分加群（submodule）、生成された部分加群、巡回加群、有限生成加群)
+  - Example 10.2-1 ($R$ の部分加群がイデアルであること；$T$-不変部分空間が $k[x]$-部分加群であることの確認)
+  - Definition 10.2-2 ($R$-加群の準同型、核、像)
+  - Example 10.2-2 ($\mathbb{Z}/6\mathbb{Z}$ から $\mathbb{Z}/4\mathbb{Z}$ への $\mathbb{Z}$-加群の準同型が 2 個であることの計算)
+  - Proposition 10.2-1 (核と像は部分加群である)
+  - Proof (定義から確かめる)
+
+- **2. 商加群と準同型定理**
+  - Proposition 10.2-2 (部分加群 $N$ による商加群 $M/N$ が定まる)
+  - Proof (加法群の剰余群にスカラー倍が well-defined に入る)
+  - Theorem 10.2-1 (準同型定理：$M/\ker f \cong \mathrm{Im}\, f$)
+  - Proof (アーベル群の第一同型定理の写像がスカラー倍を保つ)
+  - Example 10.2-3 ($\mathbb{Z}^2/\langle (2, 0), (0, 3) \rangle \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ の計算)
+  - Proposition 10.2-3 (巡回加群 $Rm$ は $R/\mathrm{Ann}(m)$ と同型)
+  - Proof ($r \mapsto rm$ に準同型定理を適用する)
+  - Example 10.2-4 ($\mathbb{Z}/6\mathbb{Z}$ の元 $\bar{2}$ の零化イデアルが $3\mathbb{Z}$ であることの確認)
+  - Remark (第二・第三同型定理と対応定理も加群で成り立つこと)
+
+### §10.3 直和と自由加群
+**内容:** 直和分解、自由加群と基底、ベクトル空間との違い
+
+- **1. 直和**
+  - Definition 10.3-1 (外部直和 $M \oplus N$ と内部直和)
+  - Example 10.3-1 ($\mathbb{Z}/6\mathbb{Z} = \langle \bar{3} \rangle \oplus \langle \bar{2} \rangle$ の確認)
+  - Proposition 10.3-1 ($N + L = M$、$N \cap L = 0$ なら $M \cong N \oplus L$)
+  - Proof ($(n, l) \mapsto n + l$)
+  - Example 10.3-2 ($\mathbb{Z} = 2\mathbb{Z} + 3\mathbb{Z}$ だが $2\mathbb{Z} \cap 3\mathbb{Z} \neq 0$ で直和でないことの確認)
+
+- **2. 自由加群**
+  - Definition 10.3-2 (一次独立、基底、自由加群（free module））
+  - Example 10.3-3 ($R^n$ の標準基底；$\mathbb{Z}/2\mathbb{Z}$ と $\mathbb{Q}$ が自由 $\mathbb{Z}$-加群でないことの確認)
+  - Proposition 10.3-2 (自由加群の普遍性と、任意の加群が自由加群の商であること)
+  - Proof (基底の行き先で準同型を定める)
+  - Theorem 10.3-1 (零環でない可換環 $R$ について $R^m \cong R^n$ なら $m = n$)
+  - Proof (極大イデアル $M$ で割ってベクトル空間の次元を比べる)
+  - Example 10.3-4 ($\mathbb{Z}^2$ の基底 $\{(2, 1), (1, 1)\}$ と、一次独立だが基底に延長できない $\{(2, 0)\}$ の比較)
+  - Remark (自由加群の部分加群が自由とは限らないこと：$\mathbb{Z}[x]$ のイデアル $(2, x)$)
+
+### §10.4 ネーター加群
+**内容:** 昇鎖条件、ネーター環上の有限生成加群のネーター性
+
+- **1. ネーター加群**
+  - Definition 10.4-1 (ネーター加群：部分加群の昇鎖条件)
+  - Example 10.4-1 ($\mathbb{Z}$ はネーター $\mathbb{Z}$-加群；$\mathbb{Q}$ は $\frac{1}{2}\mathbb{Z} \subset \frac{1}{4}\mathbb{Z} \subset \cdots$ によりネーターでないことの確認)
+  - Proposition 10.4-1 (ネーター加群であることと、すべての部分加群が有限生成であることは同値)
+  - Proof (Theorem 9.2-1 と同じ議論)
+  - Example 10.4-2 ($\mathbb{Z}^2$ の部分加群 $\{(a, b) \mid a + b \text{ は偶数}\}$ が $(2, 0)$、$(1, 1)$ で生成されることの確認)
+
+- **2. ネーター環上の有限生成加群**
+  - Proposition 10.4-2 (部分加群 $N$ について、$M$ がネーターであることと $N$、$M/N$ がネーターであることは同値)
+  - Proof (鎖を $N$ との共通部分と $M/N$ への像に分ける)
+  - Theorem 10.4-1 (ネーター環上の有限生成加群はネーター加群であり、その部分加群は有限生成)
+  - Proof ($R^n$ について帰納法、商加群は Proposition 10.4-2)
+  - Example 10.4-3 (無限変数多項式環 $R$ では、有限生成加群 $R$ が有限生成でない部分加群をもつことの確認)
+  - Remark (アルティン加群と組成列（3-8 群論II 第 6 章との類似）)
+
+### §10.5 完全系列
+**内容:** 短完全系列、分裂する条件
+
+- **1. 完全系列**
+  - Definition 10.5-1 (完全系列（exact sequence）と短完全系列)
+  - Example 10.5-1 ($0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0$ の確認)
+  - Proposition 10.5-1 ($0 \to A \to B$ の完全性は単射、$B \to C \to 0$ は全射；短完全系列では $C \cong B/A$)
+  - Proof (定義と準同型定理)
+  - Example 10.5-2 ($0 \to \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$ の確認)
+
+- **2. 分裂**
+  - Theorem 10.5-1 (分裂補題：レトラクション、切断、両立する直和分解の存在は同値)
+  - Proof (切断の像と核で直和分解する)
+  - Example 10.5-3 (Example 10.5-2 の系列が分裂しないことの確認)
+  - Proposition 10.5-2 ($C$ が自由加群なら $0 \to A \to B \to C \to 0$ は分裂する)
+  - Proof (基底の持ち上げで切断を作る)
+  - Example 10.5-4 ($\mathbb{Z}^2 \to \mathbb{Z}$、$(a, b) \mapsto a + b$ の切断の構成)
+  - Remark (群の拡大（3-8 群論II §4.4）との比較と、ホモロジー代数（5-13 ホモロジー代数）)
+
+---
+
+## Chapter 11: 単項イデアル整域上の有限生成加群
+**テーマ:** スミス標準形、構造定理、アーベル群と線形変換への応用
+
+### §11.1 有限生成加群と表示行列
+**内容:** 生成元と関係による記述、表示行列
+
+- **1. 生成元と関係**
+  - Proposition 11.1-1 (有限生成加群は $R^n/K$ と同型であり、$R$ がネーター環なら $K$ も有限生成)
+  - Proof (生成元の行き先で全射 $R^n \to M$ を作る；Theorem 10.4-1)
+  - Definition 11.1-1 (表示行列（presentation matrix）：$M \cong R^n / AR^m$ となる $n \times m$ 行列 $A$)
+  - Example 11.1-1 (生成元 $e_1, e_2$、関係 $2e_1 + 6e_2 = 0$、$4e_1 + 8e_2 = 0$ の $\mathbb{Z}$-加群の表示行列)
+
+- **2. 表示行列の変形**
+  - Proposition 11.1-2 (可逆行列 $P, Q$ について $R^n/AR^m \cong R^n/PAQR^m$)
+  - Proof ($P$ 倍写像による同型)
+  - Definition 11.1-2 (基本変形：行・列の入れ替え、単元倍、他の行・列の倍の加算)
+  - Example 11.1-2 (Example 11.1-1 の表示行列の基本変形による簡約の計算)
+  - Remark (表示行列はベクトル空間の場合の線形写像の行列表示の一般化であること)
+
+### §11.2 スミス標準形
+**内容:** PID 上の行列の基本変形とスミス標準形の存在
+
+- **1. 存在**
+  - Theorem 11.2-1 (スミス標準形：PID 上の行列 $A$ に対し可逆行列 $P, Q$ で $PAQ = \mathrm{diag}(d_1, \ldots, d_r, 0, \ldots)$、$d_1 \mid d_2 \mid \cdots \mid d_r$ となるものがある)
+  - Proof (左上成分の $\delta$ または素因数の個数を減らす変形の繰り返し)
+  - Example 11.2-1 ($\begin{pmatrix} 2 & 4 \\ 6 & 8 \end{pmatrix}$ のスミス標準形 $\mathrm{diag}(2, 4)$ の計算)
+
+- **2. 一意性と計算**
+  - Definition 11.2-1 (行列式因子 $D_k(A)$：$k$ 次小行列式全体の最大公約数)
+  - Example 11.2-2 ($\begin{pmatrix} 2 & 4 \\ 6 & 8 \end{pmatrix}$ で $D_1 = 2$、$D_2 = 8$ の計算)
+  - Proposition 11.2-1 ($D_k(PAQ) \sim D_k(A)$；したがって $d_k \sim D_k/D_{k-1}$ でスミス標準形は単元倍を除き一意)
+  - Proof ($PA$ の小行列式は $A$ の小行列式の一次結合)
+  - Example 11.2-3 ($\mathbb{Q}[x]$ 上の行列 $xI - A$ のスミス標準形の計算)
+  - Remark (単因子（invariant factor）という名前と、計算機での計算)
+
+### §11.3 構造定理
+**内容:** PID 上の有限生成加群の構造定理、単因子版と素因子版
+
+- **1. 単因子版**
+  - Definition 11.3-1 (ねじれ元、ねじれ部分加群 $T(M)$、ねじれのない加群)
+  - Example 11.3-1 ($\mathbb{Z} \oplus \mathbb{Z}/6\mathbb{Z}$ のねじれ部分加群の確認)
+  - Theorem 11.3-1 (構造定理（単因子版）：$M \cong R^r \oplus R/(d_1) \oplus \cdots \oplus R/(d_k)$、$d_1 \mid \cdots \mid d_k$ は単元でなく、$r$ と $(d_i)$ は一意)
+  - Proof (スミス標準形から存在；一意性は素因子版から)
+  - Example 11.3-2 (Example 11.1-1 の加群が $\mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/4\mathbb{Z}$ であることの確認)
+  - Corollary 11.3-1 (有限生成でねじれのない加群は自由；$M \cong T(M) \oplus R^r$)
+  - Proof (Theorem 11.3-1)
+
+- **2. 素因子版**
+  - Theorem 11.3-2 (構造定理（素因子版）：$M \cong R^r \oplus \bigoplus R/(p_i^{e_i})$ で、$r$ と $(p_i^{e_i})$ は並べ替えと同伴を除いて一意)
+  - Proof (中国剰余定理で分解し、$p^j M/p^{j+1} M$ の次元で一意性を示す)
+  - Example 11.3-3 ($\mathbb{Z}/12\mathbb{Z} \oplus \mathbb{Z}/18\mathbb{Z}$ の素因子 $4, 3, 2, 9$ と単因子 $6, 36$ の計算)
+  - Remark (単因子と素因子の相互変換)
+
+### §11.4 有限生成アーベル群の基本定理
+**内容:** 構造定理の $\mathbb{Z}$ への応用
+
+- **1. 基本定理**
+  - Theorem 11.4-1 (有限生成アーベル群の基本定理)
+  - Proof (Theorem 11.3-1、Theorem 11.3-2 を $R = \mathbb{Z}$ に適用する)
+  - Example 11.4-1 (位数 72 のアーベル群が 6 種類であることの数え上げ)
+  - Example 11.4-2 (関係 $2x + 4y = 0$、$6x + 8y = 0$ をもつアーベル群の決定)
+
+- **2. 応用**
+  - Corollary 11.4-1 (有限アーベル群は位数の任意の約数を位数とする部分群をもつ)
+  - Proof (巡回群の直和の部分群を作る)
+  - Corollary 11.4-2 (体の乗法群の有限部分群は巡回群である)
+  - Proof ($x^m = 1$ の根の個数（Corollary 4.2-1）と基本定理)
+  - Example 11.4-3 ($(\mathbb{Z}/7\mathbb{Z})^\times$ が $3$ で生成され、$(\mathbb{Z}/8\mathbb{Z})^\times$ が巡回群でないことの確認)
+  - Remark (3-8 群論II §4.1 との関係と、有限生成でないアーベル群 $\mathbb{Q}$)
+
+### §11.5 線形変換の標準形
+**内容:** $k[x]$ 加群としての線形変換、ジョルダン標準形と有理標準形の導出
+
+- **1. $k[x]$-加群としての線形変換**
+  - Proposition 11.5-1 (行列 $A$ の定める $k[x]$-加群 $V_A$ は $xI - A$ を表示行列にもつ)
+  - Proof (列が核に入ることと、商の次元の評価)
+  - Example 11.5-1 ($A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ で $V_A \cong \mathbb{R}[x]/(x^2 + 1)$ の計算)
+  - Definition 11.5-1 (不変因子とコンパニオン行列 $C(f)$)
+  - Example 11.5-2 ($x^3 - 2x + 1$ のコンパニオン行列とその特性多項式の計算)
+
+- **2. 有理標準形とジョルダン標準形**
+  - Theorem 11.5-1 (有理標準形：$A$ は不変因子のコンパニオン行列の直和に相似で、相似であることと不変因子が一致することは同値)
+  - Proof ($k[x]/(f)$ の基底 $1, x, \ldots$ と構造定理)
+  - Theorem 11.5-2 (ジョルダン標準形：$k$ が代数閉体なら $A$ はジョルダン細胞の直和に相似)
+  - Proof (素因子 $(x - \lambda)^e$ と基底 $(x - \lambda)^{e-1}, \ldots, 1$)
+  - Example 11.5-3 ($A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$ の $xI - A$ のスミス標準形 $\mathrm{diag}(1, (x - 2)^2)$ とジョルダン標準形の計算)
+  - Corollary 11.5-1 (ケーリー＝ハミルトンの定理：特性多項式は不変因子の積で、最小多項式は最後の不変因子)
+  - Proof (コンパニオン行列の特性多項式)
+  - Remark (2-1 線形代数学II のジョルダン標準形との比較)
+
+---
+
+## Chapter 12: 半単純環と中心的単純環
+**テーマ:** 半単純性、ウェダーバーンの構造定理、ブラウアー群
+
+### §12.1 単純加群と半単純加群
+**内容:** 単純加群、半単純加群の特徴づけ、シューアの補題
+
+- **1. 単純加群とシューアの補題**
+  - Definition 12.1-1 (単純加群（simple module）)
+  - Example 12.1-1 ($\mathbb{Z}/p\mathbb{Z}$ は単純 $\mathbb{Z}$-加群；$k^n$ は単純 $M_n(k)$-加群であることの確認)
+  - Lemma 12.1-1 (シューアの補題：単純加群の間の準同型は $0$ か同型；単純加群の自己準同型環は斜体)
+  - Proof (核と像が部分加群)
+  - Example 12.1-2 ($k^n$ の $M_n(k)$-加群としての自己準同型がスカラー倍に限ることの計算)
+
+- **2. 半単純加群**
+  - Definition 12.1-2 (半単純加群（semisimple module）：単純加群の直和)
+  - Example 12.1-3 ($\mathbb{Z}/6\mathbb{Z}$ は半単純、$\mathbb{Z}/4\mathbb{Z}$ は半単純でないことの確認)
+  - Theorem 12.1-1 (単純加群の和であること、単純加群の直和であること、すべての部分加群が直和因子であることは同値)
+  - Proof (ツォルンの補題で極大な直和をとる)
+  - Corollary 12.1-1 (半単純加群の部分加群と商加群は半単純)
+  - Proof (直和因子は商と同型)
+  - Example 12.1-4 ($\mathbb{Z}$ は $2\mathbb{Z}$ が直和因子でないので半単純でないことの確認)
+  - Remark (マシュケの定理（§12.5）との関係)
+
+### §12.2 半単純環とウェダーバーンの構造定理
+**内容:** アルティン＝ウェダーバーンの定理、行列環と可除環
+
+- **1. 半単純環**
+  - Definition 12.2-1 (半単純環（semisimple ring）：左正則加群 $R$ が半単純な環)
+  - Example 12.2-1 (斜体 $D$ 上の行列環 $M_n(D)$ が列ベクトルの左イデアルの直和として半単純であることの確認)
+  - Proposition 12.2-1 (半単純環上の左加群はすべて半単純)
+  - Proof (自由加群の商は $R$ の写しの和)
+  - Example 12.2-2 ($\mathbb{Z}/6\mathbb{Z}$-加群が半単純であることの確認)
+
+- **2. アルティン＝ウェダーバーンの定理**
+  - Lemma 12.2-1 ($\mathrm{End}_R(R) \cong R^{\mathrm{op}}$、$\mathrm{End}_R(L^n) \cong M_n(\mathrm{End}_R(L))$)
+  - Proof (右からの積と、成分ごとの準同型の行列表示)
+  - Theorem 12.2-1 (アルティン＝ウェダーバーンの定理：半単純環は斜体上の行列環の有限直積と同型)
+  - Proof (単純加群の同型類ごとにまとめ、自己準同型環を計算する)
+  - Example 12.2-3 ($\mathbb{Q}[x]/(x^3 - 1) \cong \mathbb{Q} \times \mathbb{Q}(\omega)$ の中国剰余定理による確認)
+  - Example 12.2-4 (群環 $\mathbb{C}[S_3]$ が $\mathbb{C} \times \mathbb{C} \times M_2(\mathbb{C})$ と同型であることの次元の確認（§12.5）)
+  - Remark (ウェダーバーン（1907 年）とアルティン（1927 年）の仕事)
+
+### §12.3 中心的単純環
+**内容:** 定義、四元数環などの例、スコレム＝ネーターの定理の主張
+
+- **1. 定義と例**
+  - Definition 12.3-1 (体 $k$ 上の多元環（$k$-代数）、単純環、中心的単純環（central simple algebra）)
+  - Example 12.3-1 ($M_n(k)$ が中心的単純環であることを行列単位で確かめる計算)
+  - Definition 12.3-2 (四元数環 $(a, b)_k$：$i^2 = a$、$j^2 = b$、$ij = -ji$)
+  - Example 12.3-2 ($(-1, -1)_{\mathbb{R}} = \mathbb{H}$ と $(1, 1)_k \cong M_2(k)$ の計算)
+  - Proposition 12.3-1 (標数 $2$ でない体上の四元数環は 4 次元の中心的単純環)
+  - Proof (中心と両側イデアルを基底の元との交換子で調べる)
+
+- **2. 構造とスコレム＝ネーターの定理**
+  - Proposition 12.3-2 (中心的単純環は中心的斜体 $D$ 上の行列環 $M_n(D)$ と同型)
+  - Proof (極小左イデアルの和が両側イデアルになることから半単純；Theorem 12.2-1)
+  - Example 12.3-3 ($\mathbb{H}$ と $M_2(\mathbb{R})$ の比較)
+  - Theorem 12.3-1 (スコレム＝ネーターの定理：中心的単純環の単純部分環の間の同型は内部自己同型で実現される（主張と概略）)
+  - Proof (概略：テンソル積上の加群の一意性)
+  - Example 12.3-4 ($M_n(k)$ の自己同型が共役で与えられること、$\mathbb{H}$ で $i$ を $j$ に送る共役の計算)
+  - Remark (フロベニウスの定理：$\mathbb{R}$ 上の有限次元斜体は $\mathbb{R}$、$\mathbb{C}$、$\mathbb{H}$)
+
+### §12.4 ブラウアー群
+**内容:** 同値関係と群構造、$\mathbb{R}$ や有限体のブラウアー群
+
+- **1. 同値関係と群構造**
+  - Definition 12.4-1 (多元環のテンソル積 $A \otimes_k B$：基底の積で定める多元環)
+  - Example 12.4-1 ($M_m(k) \otimes M_n(k) \cong M_{mn}(k)$ と $\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C} \cong \mathbb{C} \times \mathbb{C}$ の確認)
+  - Definition 12.4-2 (ブラウアー同値と、ブラウアー群 $\mathrm{Br}(k)$)
+  - Example 12.4-2 ($M_n(k)$ が単位元のクラスに属すること；$M_2(\mathbb{H}) \sim \mathbb{H}$ の確認)
+  - Theorem 12.4-1 ($\mathrm{Br}(k)$ はテンソル積で群になり、$[A]$ の逆元は $[A^{\mathrm{op}}]$)
+  - Proof ($A \otimes A^{\mathrm{op}} \cong \mathrm{End}_k(A)$ の証明；中心的単純環のテンソル積が中心的単純であることは概略)
+
+- **2. 計算例**
+  - Proposition 12.4-1 (代数閉体 $k$ では $\mathrm{Br}(k) = 0$)
+  - Proof (有限次元斜体の元 $d$ の生成する部分体は $k$)
+  - Theorem 12.4-2 (ウェダーバーンの小定理：有限斜体は可換である；したがって有限体のブラウアー群は自明)
+  - Proof (類等式と円分多項式による証明)
+  - Example 12.4-3 ($\mathrm{Br}(\mathbb{R}) \cong \mathbb{Z}/2\mathbb{Z}$（フロベニウスの定理）と $\mathbb{H} \otimes \mathbb{H} \cong M_4(\mathbb{R})$ の次元の確認)
+  - Remark (局所体のブラウアー群と類体論)
+
+### §12.5 マシュケの定理
+**内容:** 群環の半単純性、表現論I（4-15）への接続
+
+- **1. 群環と表現**
+  - Definition 12.5-1 (群環 $k[G]$)
+  - Example 12.5-1 ($\mathrm{char}\, k \neq 2$ で $k[\mathbb{Z}/2\mathbb{Z}] \cong k \times k$ となることを冪等元 $(1 \pm g)/2$ で確かめる計算)
+  - Proposition 12.5-1 ($k[G]$-加群と $G$ の $k$ 上の表現が対応する)
+  - Proof (群環の普遍性)
+  - Example 12.5-2 ($S_3$ の $k^3$ への置換表現と、不変部分空間 $\langle (1, 1, 1) \rangle$、和が $0$ の部分空間の確認)
+
+- **2. マシュケの定理**
+  - Theorem 12.5-1 (マシュケの定理：$\mathrm{char}\, k \nmid |G|$ なら $k[G]$ は半単純環)
+  - Proof (射影の平均化で $G$-不変な補空間を作る)
+  - Example 12.5-3 ($\mathbb{F}_2[\mathbb{Z}/2\mathbb{Z}]$ で $1 + g$ の生成する部分加群が直和因子でないことの確認)
+  - Corollary 12.5-1 ($\mathbb{C}[G] \cong \prod M_{n_i}(\mathbb{C})$、$\sum n_i^2 = |G|$)
+  - Proof (Theorem 12.2-1 と Proposition 12.4-1)
+  - Example 12.5-4 ($S_3$ で $6 = 1 + 1 + 4$ となることの確認)
+  - Remark (4-15 表現論I への接続)

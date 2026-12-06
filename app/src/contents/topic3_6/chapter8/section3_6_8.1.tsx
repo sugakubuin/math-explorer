@@ -32,7 +32,7 @@ export default function VariationalProblemsOfMultipleVariables() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-2 (面積汎関数)">
-                <p>曲面 <InlineMath math="z = u(x, y)" /> の面積は <InlineMath math="A[u] = \int_\Omega\sqrt{1 + |\nabla u|^2}\,dx\,dy" /> で与えられる。単位正方形上の平面 <InlineMath math="u = ax + by" /> では <InlineMath math="|\nabla u|^2 = a^2 + b^2" /> は定数なので</p>
+                <p>曲面 <InlineMath math="z = u(x, y)" /> の面積は <InlineMath math="\displaystyle A[u] = \int_\Omega\sqrt{1 + |\nabla u|^2}\,dx\,dy" /> で与えられる。単位正方形上の平面 <InlineMath math="u = ax + by" /> では <InlineMath math="|\nabla u|^2 = a^2 + b^2" /> は定数なので</p>
                 <BlockMath math="A[u] = \sqrt{1 + a^2 + b^2}" />
                 <p>である。<InlineMath math="a = b = 0" /> のときに限り、面積は底面積 1 に等しい。</p>
             </ContentBox>
@@ -73,7 +73,7 @@ export default function VariationalProblemsOfMultipleVariables() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ディリクレ積分では <InlineMath math="F = |p|^2/2" /> なので <InlineMath math="\delta D[u; \eta] = \int_\Omega\nabla u \cdot \nabla\eta\,dx" /> です。この最小化の問題には、数学史上の有名な論争があります。
+                ディリクレ積分では <InlineMath math="F = |p|^2/2" /> なので <InlineMath math="\displaystyle \delta D[u; \eta] = \int_\Omega\nabla u \cdot \nabla\eta\,dx" /> です。この最小化の問題には、数学史上の有名な論争があります。
             </p>
 
             <ContentBox type="remark" title="ディリクレ原理の歴史">
@@ -82,7 +82,7 @@ export default function VariationalProblemsOfMultipleVariables() {
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>多重積分汎関数は <InlineMath math="J[u] = \int_\Omega F(x, u, \nabla u)\,dx" /> の形で、ディリクレ積分や面積汎関数を含む。</li>
+                    <li>多重積分汎関数は <InlineMath math="\displaystyle J[u] = \int_\Omega F(x, u, \nabla u)\,dx" /> の形で、ディリクレ積分や面積汎関数を含む。</li>
                     <li>許容関数は境界で値 <InlineMath math="g" /> をとる関数で、変分の方向にはテスト関数 <InlineMath math="\eta \in C_c^\infty(\Omega)" /> を使う。</li>
                     <li>第一変分は <InlineMath math="\int(F_u\eta + \sum F_{p_i}\eta_{x_i})\,dx" /> である。</li>
                     <li>ディリクレ原理は、最小点の存在をめぐってリーマン、ワイエルシュトラス、ヒルベルトの間で議論された。</li>

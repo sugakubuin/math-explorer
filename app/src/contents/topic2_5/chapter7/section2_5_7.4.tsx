@@ -93,7 +93,7 @@ export default function CompactnessOfProductsAndTychonoff() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathcal{A}" /> を含み有限交叉性をもつ族の全体を <InlineMath math="\mathcal{P}" /> とし、包含関係で順序を入れる。<InlineMath math="\mathcal{A} \in \mathcal{P}" /> であるから <InlineMath math="\mathcal{P}" /> は空でない。<InlineMath math="\mathcal{P}" /> の全順序部分集合（鎖）<InlineMath math="\{\mathcal{C}_i\}" /> について、和集合 <InlineMath math="\bigcup_i \mathcal{C}_i" /> の有限個の元 <InlineMath math="C_1, \dots, C_k" /> は、鎖の性質からある1つの <InlineMath math="\mathcal{C}_i" /> にすべて属するので、<InlineMath math="C_1 \cap \dots \cap C_k \neq \emptyset" /> である。よって <InlineMath math="\bigcup_i \mathcal{C}_i \in \mathcal{P}" /> は鎖の上界である。ツォルンの補題より、<InlineMath math="\mathcal{P}" /> は極大元 <InlineMath math="\mathcal{M}" /> をもつ。</p>
+                <p><InlineMath math="\mathcal{A}" /> を含み有限交叉性をもつ族の全体を <InlineMath math="\mathcal{P}" /> とし、包含関係で順序を入れる。<InlineMath math="\mathcal{A} \in \mathcal{P}" /> であるから <InlineMath math="\mathcal{P}" /> は空でない。<InlineMath math="\mathcal{P}" /> の全順序部分集合（鎖）<InlineMath math="\{\mathcal{C}_i\}" /> について、和集合 <InlineMath math="\displaystyle \bigcup_i \mathcal{C}_i" /> の有限個の元 <InlineMath math="C_1, \dots, C_k" /> は、鎖の性質からある1つの <InlineMath math="\mathcal{C}_i" /> にすべて属するので、<InlineMath math="C_1 \cap \dots \cap C_k \neq \emptyset" /> である。よって <InlineMath math="\displaystyle \bigcup_i \mathcal{C}_i \in \mathcal{P}" /> は鎖の上界である。ツォルンの補題より、<InlineMath math="\mathcal{P}" /> は極大元 <InlineMath math="\mathcal{M}" /> をもつ。</p>
                 <p className="mt-2">(1) <InlineMath math="M_1, \dots, M_k \in \mathcal{M}" /> とし、<InlineMath math="M' = M_1 \cap \dots \cap M_k" /> とおく。<InlineMath math="\mathcal{M} \cup \{M'\}" /> の有限個の元の共通部分は、<InlineMath math="\mathcal{M}" /> の有限個の元の共通部分であるから空でない。よって <InlineMath math="\mathcal{M} \cup \{M'\} \in \mathcal{P}" /> であり、極大性より <InlineMath math="M' \in \mathcal{M}" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="\mathcal{M} \cup \{B\}" /> の有限個の元の共通部分は、<InlineMath math="\mathcal{M}" /> の有限個の元の共通部分であるか、<InlineMath math="B \cap M_1 \cap \dots \cap M_k" /> の形である。後者は (1) より <InlineMath math="B \cap M'" />（<InlineMath math="M' \in \mathcal{M}" />）と書けるので、仮定より空でない。よって <InlineMath math="\mathcal{M} \cup \{B\} \in \mathcal{P}" /> であり、極大性より <InlineMath math="B \in \mathcal{M}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -106,18 +106,18 @@ export default function CompactnessOfProductsAndTychonoff() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-1 (チコノフの定理)">
-                <p>コンパクト空間の族 <InlineMath math="\{X_\alpha\}_{\alpha \in \Lambda}" />（<InlineMath math="\Lambda" /> は無限集合でもよい）の積空間 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> は、積位相（Definition 5.2-2）に関してコンパクトである。</p>
+                <p>コンパクト空間の族 <InlineMath math="\{X_\alpha\}_{\alpha \in \Lambda}" />（<InlineMath math="\Lambda" /> は無限集合でもよい）の積空間 <InlineMath math="\displaystyle \prod_{\alpha \in \Lambda} X_\alpha" /> は、積位相（Definition 5.2-2）に関してコンパクトである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="X = \prod_{\alpha \in \Lambda} X_\alpha" /> とし、<InlineMath math="p_\alpha: X \to X_\alpha" /> を射影とする。Proposition 7.1-3 より、有限交叉性をもつ <InlineMath math="X" /> の閉集合の族 <InlineMath math="\mathcal{F}" /> について <InlineMath math="\bigcap_{F \in \mathcal{F}} F \neq \emptyset" /> を示せばよい。Lemma 7.4-2 より、<InlineMath math="\mathcal{F}" /> を含む極大な有限交叉族 <InlineMath math="\mathcal{M}" /> をとる。</p>
+                <p><InlineMath math="\displaystyle X = \prod_{\alpha \in \Lambda} X_\alpha" /> とし、<InlineMath math="p_\alpha: X \to X_\alpha" /> を射影とする。Proposition 7.1-3 より、有限交叉性をもつ <InlineMath math="X" /> の閉集合の族 <InlineMath math="\mathcal{F}" /> について <InlineMath math="\displaystyle \bigcap_{F \in \mathcal{F}} F \neq \emptyset" /> を示せばよい。Lemma 7.4-2 より、<InlineMath math="\mathcal{F}" /> を含む極大な有限交叉族 <InlineMath math="\mathcal{M}" /> をとる。</p>
                 <p className="mt-2">(i) 点 <InlineMath math="x" /> の構成：各 <InlineMath math="\alpha" /> について、<InlineMath math="M_1, \dots, M_k \in \mathcal{M}" /> ならば</p>
                 <BlockMath math="p_\alpha(M_1) \cap \dots \cap p_\alpha(M_k) \supset p_\alpha(M_1 \cap \dots \cap M_k) \neq \emptyset" />
                 <p className="mt-2">であるから、閉集合の族 <InlineMath math="\{ \overline{p_\alpha(M)} \}_{M \in \mathcal{M}}" /> は <InlineMath math="X_\alpha" /> で有限交叉性をもつ。<InlineMath math="X_\alpha" /> はコンパクトであるから、Proposition 7.1-3 より、すべての <InlineMath math="\overline{p_\alpha(M)}" /> に属する点 <InlineMath math="x_\alpha" /> がある。各 <InlineMath math="\alpha" /> についてこのような <InlineMath math="x_\alpha" /> を1つずつ選び（選択公理）、<InlineMath math="x = (x_\alpha)_{\alpha \in \Lambda} \in X" /> とおく。</p>
                 <p className="mt-2">(ii) <InlineMath math="x" /> の基本近傍は <InlineMath math="\mathcal{M}" /> に属する：<InlineMath math="\alpha \in \Lambda" /> と、<InlineMath math="x_\alpha" /> を含む開集合 <InlineMath math="U \subset X_\alpha" /> をとる。任意の <InlineMath math="M \in \mathcal{M}" /> について、<InlineMath math="x_\alpha \in \overline{p_\alpha(M)}" /> より <InlineMath math="U \cap p_\alpha(M) \neq \emptyset" /> であり、<InlineMath math="p_\alpha(m) \in U" /> となる <InlineMath math="m \in M" /> がある。すなわち <InlineMath math="p_\alpha^{-1}(U)" /> は <InlineMath math="\mathcal{M}" /> のすべての元と交わるので、Lemma 7.4-2 (2) より <InlineMath math="p_\alpha^{-1}(U) \in \mathcal{M}" /> である。Lemma 7.4-2 (1) より、このような集合の有限個の共通部分</p>
                 <BlockMath math="W = p_{\alpha_1}^{-1}(U_1) \cap \dots \cap p_{\alpha_k}^{-1}(U_k)" />
                 <p className="mt-2">も <InlineMath math="\mathcal{M}" /> に属する。</p>
-                <p className="mt-2">(iii) 結論：積位相の定義（Definition 5.2-2）より、<InlineMath math="x" /> の任意の近傍は (ii) の形の <InlineMath math="W" /> を含む。<InlineMath math="W \in \mathcal{M}" /> と <InlineMath math="F \in \mathcal{F} \subset \mathcal{M}" /> は、<InlineMath math="\mathcal{M}" /> の有限交叉性より交わる。よって <InlineMath math="x" /> の任意の近傍は <InlineMath math="F" /> と交わり、<InlineMath math="x \in \overline{F} = F" /> である。これがすべての <InlineMath math="F \in \mathcal{F}" /> について成り立つから、<InlineMath math="x \in \bigcap_{F \in \mathcal{F}} F" /> である。</p>
+                <p className="mt-2">(iii) 結論：積位相の定義（Definition 5.2-2）より、<InlineMath math="x" /> の任意の近傍は (ii) の形の <InlineMath math="W" /> を含む。<InlineMath math="W \in \mathcal{M}" /> と <InlineMath math="F \in \mathcal{F} \subset \mathcal{M}" /> は、<InlineMath math="\mathcal{M}" /> の有限交叉性より交わる。よって <InlineMath math="x" /> の任意の近傍は <InlineMath math="F" /> と交わり、<InlineMath math="x \in \overline{F} = F" /> である。これがすべての <InlineMath math="F \in \mathcal{F}" /> について成り立つから、<InlineMath math="\displaystyle x \in \bigcap_{F \in \mathcal{F}} F" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -131,7 +131,7 @@ export default function CompactnessOfProductsAndTychonoff() {
                 <p>2点集合 <InlineMath math="\{0, 1\}" /> に離散位相を入れると、有限集合であるからコンパクトである（Proposition 7.1-1）。チコノフの定理より、0 と 1 からなる数列全体</p>
                 <BlockMath math="\{0, 1\}^{\mathbb{N}} = \prod_{n \geq 1} \{0, 1\}" />
                 <p className="mt-2">は積位相に関してコンパクトである。</p>
-                <p className="mt-2">一方、箱位相では、各点 <InlineMath math="a = (a_n)" /> について <InlineMath math="\{a\} = \prod_{n \geq 1} \{a_n\}" /> が開集合になる。したがって箱位相は離散位相であり、無限集合 <InlineMath math="\{0, 1\}^{\mathbb{N}}" /> の1点集合からなる開被覆は有限部分被覆をもたない。箱位相に関しては、コンパクトでないことが確認できる。</p>
+                <p className="mt-2">一方、箱位相では、各点 <InlineMath math="a = (a_n)" /> について <InlineMath math="\displaystyle \{a\} = \prod_{n \geq 1} \{a_n\}" /> が開集合になる。したがって箱位相は離散位相であり、無限集合 <InlineMath math="\{0, 1\}^{\mathbb{N}}" /> の1点集合からなる開被覆は有限部分被覆をもたない。箱位相に関しては、コンパクトでないことが確認できる。</p>
             </ContentBox>
 
             <p>

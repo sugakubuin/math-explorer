@@ -24,7 +24,7 @@ export default function CentralLimitTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> では等号が成り立つ。<InlineMath math="n - 1" /> で成り立つとし、<InlineMath math="A = \prod_{k=1}^{n-1} a_k" />、<InlineMath math="B = \prod_{k=1}^{n-1} b_k" /> とおくと、<InlineMath math="|A|, |B| \le 1" /> なので</p>
+                <p><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> では等号が成り立つ。<InlineMath math="n - 1" /> で成り立つとし、<InlineMath math="\displaystyle A = \prod_{k=1}^{n-1} a_k" />、<InlineMath math="\displaystyle B = \prod_{k=1}^{n-1} b_k" /> とおくと、<InlineMath math="|A|, |B| \le 1" /> なので</p>
                 <BlockMath math="\begin{aligned} |Aa_n - Bb_n| &\le |A||a_n - b_n| + |b_n||A - B| \\ &\le |a_n - b_n| + \sum_{k=1}^{n-1}|a_k - b_k| \end{aligned}" />
                 <p>となり、<InlineMath math="n" /> でも成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -43,7 +43,7 @@ export default function CentralLimitTheoremProof() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="(c_n)" /> は有界なので、<InlineMath math="|c_n| \le M" /> とする。<InlineMath math="n \ge M" /> なら <InlineMath math="|1 + c_n/n| \le 1 + M/n" />、<InlineMath math="|e^{c_n/n}| \le e^{M/n}" /> である。両者を <InlineMath math="e^{M/n}" /> で割ったものは絶対値 1 以下なので、Lemma 9.2-1（すべての因子が等しい場合）を適用すると</p>
                 <BlockMath math="\begin{aligned} &\Big|\Big(1 + \frac{c_n}{n}\Big)^n - e^{c_n}\Big| \\ &\le e^{M} \cdot n\Big|1 + \frac{c_n}{n} - e^{c_n/n}\Big| \end{aligned}" />
-                <p>となる。<InlineMath math="|z| \le 1" /> のとき <InlineMath math="|e^z - 1 - z| \le \sum_{k \ge 2}|z|^k/k! \le |z|^2" /> なので、右辺は <InlineMath math="e^M n \cdot M^2/n^2 = e^M M^2/n" /> 以下で 0 に収束する。<InlineMath math="e^{c_n} \to e^c" /> と合わせて主張が従う。</p>
+                <p>となる。<InlineMath math="|z| \le 1" /> のとき <InlineMath math="\displaystyle |e^z - 1 - z| \le \sum_{k \ge 2}|z|^k/k! \le |z|^2" /> なので、右辺は <InlineMath math="e^M n \cdot M^2/n^2 = e^M M^2/n" /> 以下で 0 に収束する。<InlineMath math="e^{c_n} \to e^c" /> と合わせて主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -72,7 +72,7 @@ export default function CentralLimitTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="t" /> を固定する。<InlineMath math="\varphi_k" /> を <InlineMath math="X_k" /> の特性関数とすると、Theorem 7.3-4 と Proposition 7.1-1 (4) より <InlineMath math="\varphi_{S_n/s_n}(t) = \prod_{k=1}^n \varphi_k(t/s_n)" /> である。</p>
+                <p><InlineMath math="t" /> を固定する。<InlineMath math="\varphi_k" /> を <InlineMath math="X_k" /> の特性関数とすると、Theorem 7.3-4 と Proposition 7.1-1 (4) より <InlineMath math="\displaystyle \varphi_{S_n/s_n}(t) = \prod_{k=1}^n \varphi_k(t/s_n)" /> である。</p>
                 <p className="mt-4"><b>手順 1（各項の最大分散が小さい）</b> 任意の <InlineMath math="\varepsilon > 0" /> について</p>
                 <BlockMath math="\frac{\sigma_k^2}{s_n^2} \le \varepsilon^2 + \frac{E[X_k^2 ; |X_k| > \varepsilon s_n]}{s_n^2}" />
                 <p>なので、リンデベルグ条件より <InlineMath math="\max_{k \le n}\sigma_k^2/s_n^2 \to 0" /> である。</p>
@@ -86,7 +86,7 @@ export default function CentralLimitTheoremProof() {
                 <p>である。リンデベルグ条件より第 2 項は 0 に収束し、<InlineMath math="\varepsilon" /> は任意なので、左辺は 0 に収束する。</p>
                 <p className="mt-4"><b>手順 4（<InlineMath math="\prod b_k" /> の極限）</b> 再び Lemma 9.2-1 と、<InlineMath math="|e^{-x} - 1 + x| \le x^2/2" />（<InlineMath math="x \ge 0" />）を使うと</p>
                 <BlockMath math="\begin{aligned} &\Big|\prod_{k=1}^n b_k - e^{-t^2/2}\Big| \le \sum_{k=1}^n \frac{t^4\sigma_k^4}{8s_n^4} \\ &\le \frac{t^4}{8}\max_{k \le n}\frac{\sigma_k^2}{s_n^2} \to 0 \end{aligned}" />
-                <p>となる（<InlineMath math="e^{-t^2/2} = \prod_k e^{-\sigma_k^2t^2/(2s_n^2)}" /> と書き、<InlineMath math="\sum_k \sigma_k^2/s_n^2 = 1" /> を使った）。</p>
+                <p>となる（<InlineMath math="\displaystyle e^{-t^2/2} = \prod_k e^{-\sigma_k^2t^2/(2s_n^2)}" /> と書き、<InlineMath math="\displaystyle \sum_k \sigma_k^2/s_n^2 = 1" /> を使った）。</p>
                 <p className="mt-4">手順 3 と手順 4 より、すべての <InlineMath math="t" /> で <InlineMath math="\varphi_{S_n/s_n}(t) \to e^{-t^2/2}" /> であり、レヴィの連続性定理（Theorem 7.4-1）より主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -117,7 +117,7 @@ export default function CentralLimitTheoremProof() {
                 <BlockMath math="s_n^2 = \sum_{k=1}^n \frac{1}{k} - \sum_{k=1}^n \frac{1}{k^2} \sim \log n" />
                 <p>である。<InlineMath math="|X_k| \le 1" /> より <InlineMath math="E|X_k|^3 \le E[X_k^2] = \sigma_k^2" /> なので</p>
                 <BlockMath math="\frac{1}{s_n^3}\sum_{k=1}^n E|X_k|^3 \le \frac{s_n^2}{s_n^3} = \frac{1}{s_n} \to 0" />
-                <p>となり、リアプノフ条件が成り立つ。よって <InlineMath math="(\sum_{k \le n}Y_k - \sum_{k \le n}1/k)/s_n" /> は標準正規分布に分布収束する。<InlineMath math="\sum_k Y_k" /> は、ランダムな順列の巡回の個数や、i.i.d. 列の記録更新の回数と同じ分布をもつことが知られており、それらが平均 <InlineMath math="\log n" />、標準偏差 <InlineMath math="\sqrt{\log n}" /> 程度でほぼ正規分布に従うことがわかる。</p>
+                <p>となり、リアプノフ条件が成り立つ。よって <InlineMath math="\displaystyle (\sum_{k \le n}Y_k - \sum_{k \le n}1/k)/s_n" /> は標準正規分布に分布収束する。<InlineMath math="\displaystyle \sum_k Y_k" /> は、ランダムな順列の巡回の個数や、i.i.d. 列の記録更新の回数と同じ分布をもつことが知られており、それらが平均 <InlineMath math="\log n" />、標準偏差 <InlineMath math="\sqrt{\log n}" /> 程度でほぼ正規分布に従うことがわかる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -20,7 +20,7 @@ export default function ConservativeFields() {
             <ContentBox type="definition" title="Definition 3.4-1 (保存場とポテンシャル)">
                 <p>開集合 <InlineMath math="U \subset \mathbb{R}^n" /> の任意の2点が <InlineMath math="U" /> 内の区分的に滑らかな曲線で結べるとき、<InlineMath math="U" /> を<b>領域（domain）</b>という。<InlineMath math="U" /> 上の連続なベクトル場 <InlineMath math="\mathbf{F}" /> に対して</p>
                 <p className="mt-2">(1) <InlineMath math="C^1" /> 級関数 <InlineMath math="\phi : U \to \mathbb{R}" /> で <InlineMath math="\nabla\phi = \mathbf{F}" /> をみたすものを <InlineMath math="\mathbf{F}" /> の<b>ポテンシャル（スカラーポテンシャル、potential）</b>という。ポテンシャルをもつベクトル場を<b>保存場（保存力場、conservative field）</b>という。</p>
-                <p className="mt-2">(2) <InlineMath math="U" /> 内の曲線に沿った線積分 <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r}" /> が、<InlineMath math="C" /> の始点と終点だけで決まるとき、<InlineMath math="\mathbf{F}" /> の線積分は<b>経路独立（path independent）</b>であるという。</p>
+                <p className="mt-2">(2) <InlineMath math="U" /> 内の曲線に沿った線積分 <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r}" /> が、<InlineMath math="C" /> の始点と終点だけで決まるとき、<InlineMath math="\mathbf{F}" /> の線積分は<b>経路独立（path independent）</b>であるという。</p>
 
             </ContentBox>
 
@@ -67,16 +67,16 @@ export default function ConservativeFields() {
             <ContentBox type="theorem" title="Theorem 3.4-2 (経路独立性の同値条件)">
                 <p><InlineMath math="U" /> を領域、<InlineMath math="\mathbf{F}" /> を <InlineMath math="U" /> 上の連続なベクトル場とする。次の3条件は同値である。</p>
                 <p className="mt-2">(a) <InlineMath math="\mathbf{F}" /> の線積分は経路独立である。</p>
-                <p className="mt-2">(b) <InlineMath math="U" /> 内の任意の区分的に滑らかな閉曲線 <InlineMath math="C" /> について <InlineMath math="\oint_C \mathbf{F} \cdot d\mathbf{r} = 0" /> である。</p>
+                <p className="mt-2">(b) <InlineMath math="U" /> 内の任意の区分的に滑らかな閉曲線 <InlineMath math="C" /> について <InlineMath math="\displaystyle \oint_C \mathbf{F} \cdot d\mathbf{r} = 0" /> である。</p>
                 <p className="mt-2">(c) <InlineMath math="\mathbf{F}" /> は保存場である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(c) ならば (a)：Theorem 3.4-1 より従う。</p>
-                <p className="mt-2">(a) ならば (b)：閉曲線 <InlineMath math="\mathbf{r} : [a, b] \to U" /> を中点 <InlineMath math="m" /> で分け、<InlineMath math="[a, m]" /> の部分を <InlineMath math="C_1" />、<InlineMath math="[m, b]" /> の部分を <InlineMath math="C_2" /> とする。<InlineMath math="C_1" /> と <InlineMath math="-C_2" /> はどちらも <InlineMath math="\mathbf{r}(a)" /> から <InlineMath math="\mathbf{r}(m)" /> への曲線なので、(a) より線積分が等しい。よって <InlineMath math="\oint_C = \int_{C_1} + \int_{C_2} = \int_{C_1} - \int_{-C_2} = 0" /> である。</p>
-                <p className="mt-2">(b) ならば (a)：<InlineMath math="C_1" />、<InlineMath math="C_2" /> を同じ始点と終点をもつ曲線とする。<InlineMath math="C_1" /> に続けて <InlineMath math="-C_2" /> をたどる閉曲線に (b) を適用すると、<InlineMath math="\int_{C_1} - \int_{C_2} = 0" /> である。</p>
-                <p className="mt-2">(a) ならば (c)：点 <InlineMath math="\mathbf{x}_0 \in U" /> を固定する。<InlineMath math="\mathbf{x} \in U" /> に対して、<InlineMath math="\mathbf{x}_0" /> から <InlineMath math="\mathbf{x}" /> への <InlineMath math="U" /> 内の曲線 <InlineMath math="C_{\mathbf{x}}" /> をとり、<InlineMath math="\phi(\mathbf{x}) = \int_{C_{\mathbf{x}}} \mathbf{F} \cdot d\mathbf{r}" /> と定める。<InlineMath math="U" /> は領域なので <InlineMath math="C_{\mathbf{x}}" /> は存在し、(a) より <InlineMath math="\phi(\mathbf{x})" /> は <InlineMath math="C_{\mathbf{x}}" /> の選び方によらない。<InlineMath math="U" /> は開集合なので、ある <InlineMath math="\delta > 0" /> について <InlineMath math="\mathbf{x}" /> の <InlineMath math="\delta" /> 近傍は <InlineMath math="U" /> に含まれる。<InlineMath math="0 < |h| < \delta" /> のとき、<InlineMath math="C_{\mathbf{x}}" /> に線分 <InlineMath math="\tau \mapsto \mathbf{x} + \tau h\mathbf{e}_1" />（<InlineMath math="0 \le \tau \le 1" />）をつないだ曲線を使うと</p>
+                <p className="mt-2">(a) ならば (b)：閉曲線 <InlineMath math="\mathbf{r} : [a, b] \to U" /> を中点 <InlineMath math="m" /> で分け、<InlineMath math="[a, m]" /> の部分を <InlineMath math="C_1" />、<InlineMath math="[m, b]" /> の部分を <InlineMath math="C_2" /> とする。<InlineMath math="C_1" /> と <InlineMath math="-C_2" /> はどちらも <InlineMath math="\mathbf{r}(a)" /> から <InlineMath math="\mathbf{r}(m)" /> への曲線なので、(a) より線積分が等しい。よって <InlineMath math="\displaystyle \oint_C = \int_{C_1} + \int_{C_2} = \int_{C_1} - \int_{-C_2} = 0" /> である。</p>
+                <p className="mt-2">(b) ならば (a)：<InlineMath math="C_1" />、<InlineMath math="C_2" /> を同じ始点と終点をもつ曲線とする。<InlineMath math="C_1" /> に続けて <InlineMath math="-C_2" /> をたどる閉曲線に (b) を適用すると、<InlineMath math="\displaystyle \int_{C_1} - \int_{C_2} = 0" /> である。</p>
+                <p className="mt-2">(a) ならば (c)：点 <InlineMath math="\mathbf{x}_0 \in U" /> を固定する。<InlineMath math="\mathbf{x} \in U" /> に対して、<InlineMath math="\mathbf{x}_0" /> から <InlineMath math="\mathbf{x}" /> への <InlineMath math="U" /> 内の曲線 <InlineMath math="C_{\mathbf{x}}" /> をとり、<InlineMath math="\displaystyle \phi(\mathbf{x}) = \int_{C_{\mathbf{x}}} \mathbf{F} \cdot d\mathbf{r}" /> と定める。<InlineMath math="U" /> は領域なので <InlineMath math="C_{\mathbf{x}}" /> は存在し、(a) より <InlineMath math="\phi(\mathbf{x})" /> は <InlineMath math="C_{\mathbf{x}}" /> の選び方によらない。<InlineMath math="U" /> は開集合なので、ある <InlineMath math="\delta > 0" /> について <InlineMath math="\mathbf{x}" /> の <InlineMath math="\delta" /> 近傍は <InlineMath math="U" /> に含まれる。<InlineMath math="0 < |h| < \delta" /> のとき、<InlineMath math="C_{\mathbf{x}}" /> に線分 <InlineMath math="\tau \mapsto \mathbf{x} + \tau h\mathbf{e}_1" />（<InlineMath math="0 \le \tau \le 1" />）をつないだ曲線を使うと</p>
                 <BlockMath math="\begin{aligned} \phi(\mathbf{x} + h\mathbf{e}_1) - \phi(\mathbf{x}) &= \int_0^1 F_1(\mathbf{x} + \tau h\mathbf{e}_1)\,h\,d\tau \\ &= \int_0^h F_1(\mathbf{x} + \sigma\mathbf{e}_1)\,d\sigma \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="F_1" /> は連続なので、<InlineMath math="h" /> で割って <InlineMath math="h \to 0" /> とすると <InlineMath math="\partial\phi/\partial x_1(\mathbf{x}) = F_1(\mathbf{x})" /> を得る。他の成分も同様であり、偏導関数 <InlineMath math="F_i" /> は連続なので <InlineMath math="\phi" /> は <InlineMath math="C^1" /> 級で <InlineMath math="\nabla\phi = \mathbf{F}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -136,7 +136,7 @@ export default function ConservativeFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>被積分関数 <InlineMath math="g(t, \mathbf{x}) = \sum_j F_j(t\mathbf{x})\,x_j" /> と、その <InlineMath math="x_i" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続である。よって積分記号下の微分（2-3 実解析）ができ、連鎖律より</p>
+                <p>被積分関数 <InlineMath math="\displaystyle g(t, \mathbf{x}) = \sum_j F_j(t\mathbf{x})\,x_j" /> と、その <InlineMath math="x_i" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続である。よって積分記号下の微分（2-3 実解析）ができ、連鎖律より</p>
                 <BlockMath math="\frac{\partial\phi}{\partial x_i} = \int_0^1 \left(F_i(t\mathbf{x}) + \sum_{j=1}^3 t\,\frac{\partial F_j}{\partial x_i}(t\mathbf{x})\,x_j\right)dt" />
                 <p className="mt-2">である。<InlineMath math="\mathrm{rot}\,\mathbf{F} = \mathbf{0}" /> は、すべての <InlineMath math="i, j" /> について <InlineMath math="\partial F_j/\partial x_i = \partial F_i/\partial x_j" /> であることと同値である。これを代入すると、被積分関数は</p>
                 <BlockMath math="F_i(t\mathbf{x}) + t\sum_{j=1}^3 x_j\,\frac{\partial F_i}{\partial x_j}(t\mathbf{x}) = \frac{d}{dt}\Big(t\,F_i(t\mathbf{x})\Big)" />
@@ -147,7 +147,7 @@ export default function ConservativeFields() {
             </ContentBox>
 
             <p>
-                点 <InlineMath math="\mathbf{p}" /> に関して星形な領域では、<InlineMath math="\mathbf{x}" /> を <InlineMath math="\mathbf{x} - \mathbf{p}" /> に置き換えた <InlineMath math="\phi(\mathbf{x}) = \int_0^1 \mathbf{F}(\mathbf{p} + t(\mathbf{x} - \mathbf{p})) \cdot (\mathbf{x} - \mathbf{p})\,dt" /> が同じ役割を果たします。この公式は、原点から <InlineMath math="\mathbf{x}" /> への線分に沿った線積分そのものです。
+                点 <InlineMath math="\mathbf{p}" /> に関して星形な領域では、<InlineMath math="\mathbf{x}" /> を <InlineMath math="\mathbf{x} - \mathbf{p}" /> に置き換えた <InlineMath math="\displaystyle \phi(\mathbf{x}) = \int_0^1 \mathbf{F}(\mathbf{p} + t(\mathbf{x} - \mathbf{p})) \cdot (\mathbf{x} - \mathbf{p})\,dt" /> が同じ役割を果たします。この公式は、原点から <InlineMath math="\mathbf{x}" /> への線分に沿った線積分そのものです。
             </p>
 
             <ContentBox type="example" title="Example 3.4-5 (公式によるポテンシャルの計算)">

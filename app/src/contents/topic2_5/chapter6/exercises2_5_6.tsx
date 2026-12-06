@@ -64,7 +64,7 @@ export default function Exercises2_5_Chapter6() {
                 <ExerciseProblem chapterId="6" number={7}>
                     <p>位相空間 <InlineMath math="X" /> が <InlineMath math="T_1" /> 空間であることと、任意の1点集合 <InlineMath math="\{x\}" /> が閉集合であることは同値であることを示せ。（Proposition 6.1-1）</p>
                     <ExerciseSolution>
-                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="X" /> を <InlineMath math="T_1" /> とし、<InlineMath math="x \in X" /> を固定する。各 <InlineMath math="y \neq x" /> に対し、<InlineMath math="y \in V_y,\ x \notin V_y" /> をみたす開集合 <InlineMath math="V_y" /> がある（Definition 6.1-2）。このとき <InlineMath math="X \setminus \{x\} = \bigcup_{y \neq x} V_y" /> であるから、<InlineMath math="X \setminus \{x\}" /> は開集合であり、<InlineMath math="\{x\}" /> は閉集合である。</p>
+                        <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="X" /> を <InlineMath math="T_1" /> とし、<InlineMath math="x \in X" /> を固定する。各 <InlineMath math="y \neq x" /> に対し、<InlineMath math="y \in V_y,\ x \notin V_y" /> をみたす開集合 <InlineMath math="V_y" /> がある（Definition 6.1-2）。このとき <InlineMath math="\displaystyle X \setminus \{x\} = \bigcup_{y \neq x} V_y" /> であるから、<InlineMath math="X \setminus \{x\}" /> は開集合であり、<InlineMath math="\{x\}" /> は閉集合である。</p>
                         <p className="mt-2">(<InlineMath math="\Leftarrow" />) すべての1点集合が閉集合であるとする。相異なる <InlineMath math="x, y" /> に対し、<InlineMath math="U = X \setminus \{y\}" /> は開集合で <InlineMath math="x \in U,\ y \notin U" /> をみたし、<InlineMath math="V = X \setminus \{x\}" /> は開集合で <InlineMath math="y \in V,\ x \notin V" /> をみたす。よって <InlineMath math="X" /> は <InlineMath math="T_1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -26,7 +26,7 @@ export default function PreservationUnderUniformConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>任意の点 <InlineMath math="a \in I" /> と任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="f" /> が <InlineMath math="a" /> で連続であること（<InlineMath math="\lim_{x \to a} f(x) = f(a)" />）、すなわち「ある <InlineMath math="\delta > 0" /> が存在して、</p>
+                <p>任意の点 <InlineMath math="a \in I" /> と任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="f" /> が <InlineMath math="a" /> で連続であること（<InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" />）、すなわち「ある <InlineMath math="\delta > 0" /> が存在して、</p>
                 <BlockMath math="|x - a| < \delta \implies |f(x) - f(a)| < \varepsilon" />
                 <p className="mt-2">」を示せばよい。</p>
                 <p className="mt-4">
@@ -96,14 +96,14 @@ export default function PreservationUnderUniformConvergence() {
                 <p className="mt-4">したがって、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、</p>
                 <BlockMath math="n \geq N \implies \left| \int_a^b f_n(x) dx - \int_a^b f(x) dx \right| < \varepsilon" />
                 <p className="mt-4">が示された。<br />
-                    これはまさに数列 <InlineMath math="\left\{ \int_a^b f_n(x) dx \right\}" /> が <InlineMath math="\int_a^b f(x) dx" /> に収束することを意味しており、定理が証明された。</p>
+                    これはまさに数列 <InlineMath math="\displaystyle \left\{ \int_a^b f_n(x) dx \right\}" /> が <InlineMath math="\displaystyle \int_a^b f(x) dx" /> に収束することを意味しており、定理が証明された。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                証明からも分かる通り、もし各点収束しかしていない場合、区間内に「幅は狭いが極端に背が高いピークの山（例えば高さが <InlineMath math="n" />、幅が <InlineMath math="1/n" />）」が残っていると、その部分の積分の面積が消えず <InlineMath math="\int_a^b \varepsilon dx" /> のように一様にフタをすることができなくなります。
+                証明からも分かる通り、もし各点収束しかしていない場合、区間内に「幅は狭いが極端に背が高いピークの山（例えば高さが <InlineMath math="n" />、幅が <InlineMath math="1/n" />）」が残っていると、その部分の積分の面積が消えず <InlineMath math="\displaystyle \int_a^b \varepsilon dx" /> のように一様にフタをすることができなくなります。
             </p>
 
             <ContentBox type="example" title="Example 7.3-2 (各点収束のみでは積分が交換できない反例)">
@@ -119,13 +119,13 @@ export default function PreservationUnderUniformConvergence() {
                 <p className="mt-4">
                     <strong>極限の積分（右辺）：</strong><br />
                     任意の <InlineMath math="x > 0" /> を固定すると、<InlineMath math="n" /> を大きくすれば山は左に通り過ぎるので <InlineMath math="f_n(x) \to 0" /> になる。<InlineMath math="x=0" /> でも常に <InlineMath math="0" />。よって極限関数は <InlineMath math="f(x) = 0" />（各点収束）。<br />
-                    したがって極限関数を積分すると <InlineMath math="\int_0^1 f(x) dx = 0" />。
+                    したがって極限関数を積分すると <InlineMath math="\displaystyle \int_0^1 f(x) dx = 0" />。
                 </p>
                 <p className="mt-4">
                     <strong>積分の極限（左辺）：</strong><br />
-                    一方、各 <InlineMath math="n" /> における <InlineMath math="\int_0^1 f_n(x) dx" /> は、底辺が <InlineMath math="1/n" />、高さが <InlineMath math="2n" /> の三角形の面積であるから、
+                    一方、各 <InlineMath math="n" /> における <InlineMath math="\displaystyle \int_0^1 f_n(x) dx" /> は、底辺が <InlineMath math="1/n" />、高さが <InlineMath math="2n" /> の三角形の面積であるから、
                     <BlockMath math="\frac{1}{2} \times \frac{1}{n} \times 2n = 1" />
-                    となる。よってその極限も <InlineMath math="\lim_{n \to \infty} 1 = 1" /> である。
+                    となる。よってその極限も <InlineMath math="\displaystyle \lim_{n \to \infty} 1 = 1" /> である。
                 </p>
                 <p className="mt-2 text-red-500 font-semibold">
                     <InlineMath math="1 \neq 0" /> となり、極限と積分が交換できないことがわかる。

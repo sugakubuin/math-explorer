@@ -25,7 +25,7 @@ export default function WeierstrassApproximationTheorem() {
             <ContentBox type="definition" title="Definition 8.4-1 (ベルンシュタイン多項式（Bernstein polynomial）)">
                 <p><InlineMath math="[0, 1]" /> 上の関数 <InlineMath math="f" /> に対して、</p>
                 <BlockMath math="B_n(f; x) = \sum_{k=0}^{n}f\left(\frac{k}{n}\right)\binom{n}{k}x^k(1 - x)^{n-k}" />
-                <p className="mt-2">を <InlineMath math="f" /> の <InlineMath math="n" /> 次の&lt;b&gt;ベルンシュタイン多項式&lt;/b&gt;という。</p>
+                <p className="mt-2">を <InlineMath math="f" /> の <InlineMath math="n" /> 次の<b>ベルンシュタイン多項式</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.4-1 (ベルンシュタイン多項式の計算)">
@@ -40,9 +40,9 @@ export default function WeierstrassApproximationTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>二項定理により <InlineMath math="(x + y)^n = \sum_{k}\binom{n}{k}x^ky^{n-k}" /> である。<InlineMath math="y = 1 - x" /> とおけば第1式を得る。<InlineMath math="x" /> について微分して <InlineMath math="x" /> をかけると <InlineMath math="nx(x + y)^{n-1} = \sum_kk\binom{n}{k}x^ky^{n-k}" /> であり、<InlineMath math="y = 1 - x" /> として <InlineMath math="\sum_kkq_k = nx" /> を得る（第2式）。もう一度微分すると</p>
+                <p>二項定理により <InlineMath math="\displaystyle (x + y)^n = \sum_{k}\binom{n}{k}x^ky^{n-k}" /> である。<InlineMath math="y = 1 - x" /> とおけば第1式を得る。<InlineMath math="x" /> について微分して <InlineMath math="x" /> をかけると <InlineMath math="\displaystyle nx(x + y)^{n-1} = \sum_kk\binom{n}{k}x^ky^{n-k}" /> であり、<InlineMath math="y = 1 - x" /> として <InlineMath math="\displaystyle \sum_kkq_k = nx" /> を得る（第2式）。もう一度微分すると</p>
                 <BlockMath math="n(n - 1)x^2(x + y)^{n-2} = \sum_kk(k - 1)\binom{n}{k}x^ky^{n-k}" />
-                <p className="mt-2">であるから、<InlineMath math="y = 1 - x" /> として <InlineMath math="\sum_kk(k - 1)q_k = n(n - 1)x^2" /> となる。よって <InlineMath math="\sum_kk^2q_k = n(n - 1)x^2 + nx" /> であり、</p>
+                <p className="mt-2">であるから、<InlineMath math="y = 1 - x" /> として <InlineMath math="\displaystyle \sum_kk(k - 1)q_k = n(n - 1)x^2" /> となる。よって <InlineMath math="\displaystyle \sum_kk^2q_k = n(n - 1)x^2 + nx" /> であり、</p>
                 <BlockMath math="\begin{aligned} \sum_k(k - nx)^2q_k &= n(n - 1)x^2 + nx - 2nx\cdot nx + n^2x^2 \\ &= nx(1 - x) \end{aligned}" />
                 <p className="mt-2">である。両辺を <InlineMath math="n^2" /> で割ると第3式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -70,7 +70,7 @@ export default function WeierstrassApproximationTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>一般の区間 <InlineMath math="[a, b]" /> は、一次変換 <InlineMath math="t = (x - a)/(b - a)" /> により <InlineMath math="[0, 1]" /> に帰着されるので、<InlineMath math="[a, b] = [0, 1]" /> とする。<InlineMath math="f" /> は連続であるから、有界で一様連続である。<InlineMath math="|f| \le M" /> とおき、<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="|s - t| < \delta" /> ならば <InlineMath math="|f(s) - f(t)| < \varepsilon/2" /> となる <InlineMath math="\delta > 0" /> をとる。Lemma 8.4-1 の第1式により <InlineMath math="\sum_kq_k(x) = 1" /> であるから、</p>
+                <p>一般の区間 <InlineMath math="[a, b]" /> は、一次変換 <InlineMath math="t = (x - a)/(b - a)" /> により <InlineMath math="[0, 1]" /> に帰着されるので、<InlineMath math="[a, b] = [0, 1]" /> とする。<InlineMath math="f" /> は連続であるから、有界で一様連続である。<InlineMath math="|f| \le M" /> とおき、<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="|s - t| < \delta" /> ならば <InlineMath math="|f(s) - f(t)| < \varepsilon/2" /> となる <InlineMath math="\delta > 0" /> をとる。Lemma 8.4-1 の第1式により <InlineMath math="\displaystyle \sum_kq_k(x) = 1" /> であるから、</p>
                 <BlockMath math="f(x) - B_n(f; x) = \sum_{k=0}^{n}\left(f(x) - f\left(\frac{k}{n}\right)\right)q_k(x)" />
                 <p className="mt-2">である。この和を <InlineMath math="|k/n - x| < \delta" /> をみたす項（集合 <InlineMath math="A" />）とそうでない項（集合 <InlineMath math="B" />）に分ける。<InlineMath math="A" /> の項については <InlineMath math="|f(x) - f(k/n)| < \varepsilon/2" /> であるから、</p>
                 <BlockMath math="\sum_{k \in A}|\cdots|q_k \le \frac{\varepsilon}{2}\sum_kq_k = \frac{\varepsilon}{2}" />
@@ -89,13 +89,13 @@ export default function WeierstrassApproximationTheorem() {
             </ContentBox>
 
             <ContentBox type="corollary" title="Corollary 8.4-1 (モーメントが零ならば関数は零)">
-                <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上の連続関数で、すべての <InlineMath math="n = 0, 1, 2, \dots" /> について <InlineMath math="\int_a^bf(x)x^n\,dx = 0" /> ならば、<InlineMath math="f \equiv 0" /> である。</p>
+                <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上の連続関数で、すべての <InlineMath math="n = 0, 1, 2, \dots" /> について <InlineMath math="\displaystyle \int_a^bf(x)x^n\,dx = 0" /> ならば、<InlineMath math="f \equiv 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>積分の線形性により、任意の多項式 <InlineMath math="p" /> について <InlineMath math="\int_a^bf(x)p(x)\,dx = 0" /> である。Theorem 8.4-1 により、多項式の列 <InlineMath math="p_k" /> で <InlineMath math="f" /> に一様収束するものがある。このとき</p>
+                <p>積分の線形性により、任意の多項式 <InlineMath math="p" /> について <InlineMath math="\displaystyle \int_a^bf(x)p(x)\,dx = 0" /> である。Theorem 8.4-1 により、多項式の列 <InlineMath math="p_k" /> で <InlineMath math="f" /> に一様収束するものがある。このとき</p>
                 <BlockMath math="\left|\int_a^bf^2 - \int_a^bfp_k\right| \le (b - a)\sup|f|\cdot\sup|f - p_k| \to 0" />
-                <p className="mt-2">であるから、<InlineMath math="\int_a^bf^2 = \lim\int_a^bfp_k = 0" /> となる。<InlineMath math="f^2" /> は連続で非負であるから、<InlineMath math="f \equiv 0" /> である。</p>
+                <p className="mt-2">であるから、<InlineMath math="\displaystyle \int_a^bf^2 = \lim\int_a^bfp_k = 0" /> となる。<InlineMath math="f^2" /> は連続で非負であるから、<InlineMath math="f \equiv 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

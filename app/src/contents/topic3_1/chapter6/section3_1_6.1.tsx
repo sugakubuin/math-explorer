@@ -31,7 +31,7 @@ export default function DivergenceTheoremStatement() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathbf{n} = (n_1, n_2, n_3)" /> を外向き単位法線とする。§6.2 で示す Lemma 6.2-1 を <InlineMath math="z" /> 方向に単純な <InlineMath math="V" /> に適用すると <InlineMath math="\iiint_V \partial F_3/\partial z\,dV = \iint_{\partial V} F_3 n_3\,dS" /> である。座標の役割を入れ替えた同じ議論により、<InlineMath math="x" /> 方向、<InlineMath math="y" /> 方向の単純性から <InlineMath math="\iiint_V \partial F_1/\partial x\,dV = \iint_{\partial V} F_1 n_1\,dS" />、<InlineMath math="\iiint_V \partial F_2/\partial y\,dV = \iint_{\partial V} F_2 n_2\,dS" /> を得る。3つを加えると、左辺は <InlineMath math="\iiint_V \mathrm{div}\,\mathbf{F}\,dV" />、右辺は <InlineMath math="\iint_{\partial V} \mathbf{F} \cdot \mathbf{n}\,dS" /> となる。</p>
+                <p><InlineMath math="\mathbf{n} = (n_1, n_2, n_3)" /> を外向き単位法線とする。§6.2 で示す Lemma 6.2-1 を <InlineMath math="z" /> 方向に単純な <InlineMath math="V" /> に適用すると <InlineMath math="\displaystyle \iiint_V \partial F_3/\partial z\,dV = \iint_{\partial V} F_3 n_3\,dS" /> である。座標の役割を入れ替えた同じ議論により、<InlineMath math="x" /> 方向、<InlineMath math="y" /> 方向の単純性から <InlineMath math="\displaystyle \iiint_V \partial F_1/\partial x\,dV = \iint_{\partial V} F_1 n_1\,dS" />、<InlineMath math="\displaystyle \iiint_V \partial F_2/\partial y\,dV = \iint_{\partial V} F_2 n_2\,dS" /> を得る。3つを加えると、左辺は <InlineMath math="\displaystyle \iiint_V \mathrm{div}\,\mathbf{F}\,dV" />、右辺は <InlineMath math="\displaystyle \iint_{\partial V} \mathbf{F} \cdot \mathbf{n}\,dS" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -89,7 +89,7 @@ export default function DivergenceTheoremStatement() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathrm{div}\,\mathbf{r} = 3" /> なので、発散定理より <InlineMath math="\iint_{\partial V} \mathbf{r} \cdot d\mathbf{S} = \iiint_V 3\,dV = 3|V|" /> である。</p>
+                <p><InlineMath math="\mathrm{div}\,\mathbf{r} = 3" /> なので、発散定理より <InlineMath math="\displaystyle \iint_{\partial V} \mathbf{r} \cdot d\mathbf{S} = \iiint_V 3\,dV = 3|V|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -110,9 +110,9 @@ export default function DivergenceTheoremStatement() {
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="x, y, z" /> のどの方向にも単純な立体 <InlineMath math="V" /> と <InlineMath math="C^1" /> 級ベクトル場について、<InlineMath math="\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = \iiint_V \mathrm{div}\,\mathbf{F}\,dV" /> が成り立つ（ガウスの発散定理）。</li>
+                    <li><InlineMath math="x, y, z" /> のどの方向にも単純な立体 <InlineMath math="V" /> と <InlineMath math="C^1" /> 級ベクトル場について、<InlineMath math="\displaystyle \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = \iiint_V \mathrm{div}\,\mathbf{F}\,dV" /> が成り立つ（ガウスの発散定理）。</li>
                     <li>発散定理は、内部の湧き出しの総量が境界からの正味の流出量に等しいことを表す。</li>
-                    <li>面積分と体積積分を相互に置き換えて計算でき、体積は <InlineMath math="(1/3)\iint_{\partial V} \mathbf{r} \cdot d\mathbf{S}" /> で表される。</li>
+                    <li>面積分と体積積分を相互に置き換えて計算でき、体積は <InlineMath math="\displaystyle (1/3)\iint_{\partial V} \mathbf{r} \cdot d\mathbf{S}" /> で表される。</li>
                 </ul>
             </ContentBox>
         </section>

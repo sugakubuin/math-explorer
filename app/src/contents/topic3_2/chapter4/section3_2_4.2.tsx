@@ -6,7 +6,7 @@ export default function PrimitiveFunctionsAndIntegration() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                実数の積分では、原始関数を用いれば <InlineMath math="\int_a^b f\,dx = F(b) - F(a)" /> と計算できました。複素積分でも同じことが成り立ちますが、複素関数がいつ原始関数をもつかは自明ではありません。本節では、原始関数をもつことと、積分が経路によらないこととが同値であることを示します。
+                実数の積分では、原始関数を用いれば <InlineMath math="\displaystyle \int_a^b f\,dx = F(b) - F(a)" /> と計算できました。複素積分でも同じことが成り立ちますが、複素関数がいつ原始関数をもつかは自明ではありません。本節では、原始関数をもつことと、積分が経路によらないこととが同値であることを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -34,7 +34,7 @@ export default function PrimitiveFunctionsAndIntegration() {
             <ContentBox type="theorem" title="Theorem 4.2-1 (原始関数による積分)">
                 <p><InlineMath math="f" /> が開集合 <InlineMath math="U" /> 上で原始関数 <InlineMath math="F" /> をもつとき、<InlineMath math="U" /> 内の曲線 <InlineMath math="\gamma" /> の始点を <InlineMath math="z_0" />、終点を <InlineMath math="z_1" /> とすると</p>
                 <BlockMath math="\int_\gamma f(z)\,dz = F(z_1) - F(z_0)" />
-                <p className="mt-2">が成り立つ。とくに、<InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
+                <p className="mt-2">が成り立つ。とくに、<InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\displaystyle \oint_\gamma f\,dz = 0" /> である。</p>
 
             </ContentBox>
 
@@ -54,7 +54,7 @@ export default function PrimitiveFunctionsAndIntegration() {
             </p>
 
             <ContentBox type="example" title="Example 4.2-2 (原始関数による計算)">
-                <p><InlineMath math="0" /> から <InlineMath math="\pi i" /> への任意の曲線 <InlineMath math="\gamma" /> について <InlineMath math="\int_\gamma ze^z\,dz" /> を求める。<InlineMath math="F(z) = (z - 1)e^z" /> とおくと積の微分公式より <InlineMath math="F'(z) = e^z + (z - 1)e^z = ze^z" /> なので、<InlineMath math="F" /> は <InlineMath math="\mathbb{C}" /> 上の原始関数である。<InlineMath math="e^{\pi i} = -1" /> より</p>
+                <p><InlineMath math="0" /> から <InlineMath math="\pi i" /> への任意の曲線 <InlineMath math="\gamma" /> について <InlineMath math="\displaystyle \int_\gamma ze^z\,dz" /> を求める。<InlineMath math="F(z) = (z - 1)e^z" /> とおくと積の微分公式より <InlineMath math="F'(z) = e^z + (z - 1)e^z = ze^z" /> なので、<InlineMath math="F" /> は <InlineMath math="\mathbb{C}" /> 上の原始関数である。<InlineMath math="e^{\pi i} = -1" /> より</p>
                 <BlockMath math="\begin{aligned} \int_\gamma ze^z\,dz &= F(\pi i) - F(0) \\ &= (\pi i - 1)(-1) - (-1) \\ &= 2 - \pi i \end{aligned}" />
                 <p className="mt-2">である。</p>
 
@@ -81,15 +81,15 @@ export default function PrimitiveFunctionsAndIntegration() {
                 <p><InlineMath math="U" /> を領域とし、<InlineMath math="f" /> を <InlineMath math="U" /> 上の連続関数とする。次の3条件は同値である。</p>
                 <p className="mt-2">(1) <InlineMath math="f" /> は <InlineMath math="U" /> 上で原始関数をもつ。</p>
                 <p className="mt-2">(2) <InlineMath math="U" /> 内の曲線に沿った <InlineMath math="f" /> の積分は、始点と終点だけで決まる。</p>
-                <p className="mt-2">(3) <InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="U" /> 内の任意の閉曲線 <InlineMath math="\gamma" /> に対して <InlineMath math="\displaystyle \oint_\gamma f\,dz = 0" /> である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\Rightarrow" /> (2) は Theorem 4.2-1 による。</p>
-                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (3)：閉曲線 <InlineMath math="\gamma" /> の始点を <InlineMath math="z_0" /> とすると、<InlineMath math="\gamma" /> と定数曲線 <InlineMath math="z_0" /> は始点と終点が同じであり、定数曲線の積分は <InlineMath math="\gamma' = 0" /> より <InlineMath math="0" /> なので、<InlineMath math="\oint_\gamma f\,dz = 0" /> である。</p>
-                <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="\gamma_1" />、<InlineMath math="\gamma_2" /> の始点と終点が同じなら、<InlineMath math="\gamma_1 + (-\gamma_2)" /> は閉曲線なので、Proposition 4.1-1 より <InlineMath math="\int_{\gamma_1} f\,dz - \int_{\gamma_2} f\,dz = 0" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="z_0 \in U" /> を固定する。<InlineMath math="z \in U" /> に対し、<InlineMath math="z_0" /> から <InlineMath math="z" /> への <InlineMath math="U" /> 内の折れ線 <InlineMath math="\sigma_z" /> をとり（<InlineMath math="U" /> は領域なので存在する）、<InlineMath math="F(z) = \int_{\sigma_z} f\,d\zeta" /> とおく。(2) よりこれは折れ線の選び方によらない。<InlineMath math="z \in U" /> と <InlineMath math="D(z, r) \subset U" /> をとり、<InlineMath math="|h| < r" /> とすると、<InlineMath math="\sigma_z + [z, z + h]" /> は <InlineMath math="z_0" /> から <InlineMath math="z + h" /> への <InlineMath math="U" /> 内の折れ線なので</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (3)：閉曲線 <InlineMath math="\gamma" /> の始点を <InlineMath math="z_0" /> とすると、<InlineMath math="\gamma" /> と定数曲線 <InlineMath math="z_0" /> は始点と終点が同じであり、定数曲線の積分は <InlineMath math="\gamma' = 0" /> より <InlineMath math="0" /> なので、<InlineMath math="\displaystyle \oint_\gamma f\,dz = 0" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="\gamma_1" />、<InlineMath math="\gamma_2" /> の始点と終点が同じなら、<InlineMath math="\gamma_1 + (-\gamma_2)" /> は閉曲線なので、Proposition 4.1-1 より <InlineMath math="\displaystyle \int_{\gamma_1} f\,dz - \int_{\gamma_2} f\,dz = 0" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="z_0 \in U" /> を固定する。<InlineMath math="z \in U" /> に対し、<InlineMath math="z_0" /> から <InlineMath math="z" /> への <InlineMath math="U" /> 内の折れ線 <InlineMath math="\sigma_z" /> をとり（<InlineMath math="U" /> は領域なので存在する）、<InlineMath math="\displaystyle F(z) = \int_{\sigma_z} f\,d\zeta" /> とおく。(2) よりこれは折れ線の選び方によらない。<InlineMath math="z \in U" /> と <InlineMath math="D(z, r) \subset U" /> をとり、<InlineMath math="|h| < r" /> とすると、<InlineMath math="\sigma_z + [z, z + h]" /> は <InlineMath math="z_0" /> から <InlineMath math="z + h" /> への <InlineMath math="U" /> 内の折れ線なので</p>
                 <BlockMath math="\begin{aligned} F(z + h) - F(z) &= \int_{[z, z + h]} f(\zeta)\,d\zeta \\ &= \int_0^1 f(z + th)h\,dt \end{aligned}" />
                 <p className="mt-2">である。したがって</p>
                 <BlockMath math="\begin{aligned} &\left|\frac{F(z + h) - F(z)}{h} - f(z)\right| \\ &\quad = \left|\int_0^1 \bigl(f(z + th) - f(z)\bigr)\,dt\right| \\ &\quad \le \max_{|\zeta - z| \le |h|} |f(\zeta) - f(z)| \end{aligned}" />
@@ -116,7 +116,7 @@ export default function PrimitiveFunctionsAndIntegration() {
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>原始関数 <InlineMath math="F" /> があれば、始点 <InlineMath math="z_0" />、終点 <InlineMath math="z_1" /> の曲線について <InlineMath math="\int_\gamma f\,dz = F(z_1) - F(z_0)" /> であり、閉曲線上の積分は <InlineMath math="0" /> である。</li>
+                    <li>原始関数 <InlineMath math="F" /> があれば、始点 <InlineMath math="z_0" />、終点 <InlineMath math="z_1" /> の曲線について <InlineMath math="\displaystyle \int_\gamma f\,dz = F(z_1) - F(z_0)" /> であり、閉曲線上の積分は <InlineMath math="0" /> である。</li>
                     <li>領域上の連続関数について、原始関数の存在、積分の経路独立性、すべての閉曲線上の積分が <InlineMath math="0" /> であることは同値である。</li>
                     <li><InlineMath math="1/z" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上で正則だが原始関数をもたない。<InlineMath math="\overline{z}" /> はどの開集合上でも原始関数をもたない。</li>
                 </ul>

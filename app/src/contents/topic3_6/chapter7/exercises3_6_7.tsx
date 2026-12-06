@@ -8,7 +8,7 @@ export default function Exercises3_6_Chapter7() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>積分制約 <InlineMath math="\int_a^bg(x, u, u')\,dx = \ell" /> のもとで <InlineMath math="\int_a^bF(x, u, u')\,dx" /> を極値化する問題について、オイラーの乗数法則の結論を述べよ。また、<InlineMath math="\int_0^\pi u'^2\,dx" /> を <InlineMath math="\int_0^\pi u^2\,dx = 1" /> のもとで考えるとき、乗数法則が与える方程式を書け。</p>
+                    <p>積分制約 <InlineMath math="\displaystyle \int_a^bg(x, u, u')\,dx = \ell" /> のもとで <InlineMath math="\displaystyle \int_a^bF(x, u, u')\,dx" /> を極値化する問題について、オイラーの乗数法則の結論を述べよ。また、<InlineMath math="\displaystyle \int_0^\pi u'^2\,dx" /> を <InlineMath math="\displaystyle \int_0^\pi u^2\,dx = 1" /> のもとで考えるとき、乗数法則が与える方程式を書け。</p>
                     <ExerciseSolution>
                         <p>極値を与える <InlineMath math="u" /> が制約の汎関数の停留関数でなければ、ある定数 <InlineMath math="\lambda" /> があって、<InlineMath math="u" /> は <InlineMath math="F - \lambda g" /> の E-L 方程式を満たす（Theorem 7.2-1）。</p>
                         <p className="mt-4"><InlineMath math="F - \lambda g = u'^2 - \lambda u^2" /> の E-L 方程式は <InlineMath math="\frac{d}{dx}(2u') = -2\lambda u" />、すなわち</p>
@@ -38,9 +38,9 @@ export default function Exercises3_6_Chapter7() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p><InlineMath math="J[u] = \int_0^\pi u'^2\,dx" /> を、<InlineMath math="\int_0^\pi u^2\,dx = 1" />、<InlineMath math="u(0) = u(\pi) = 0" /> のもとで考える。乗数法則が与える方程式の解で、境界条件と制約を満たすものをすべて求め、それぞれの <InlineMath math="J" /> の値を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^\pi u'^2\,dx" /> を、<InlineMath math="\displaystyle \int_0^\pi u^2\,dx = 1" />、<InlineMath math="u(0) = u(\pi) = 0" /> のもとで考える。乗数法則が与える方程式の解で、境界条件と制約を満たすものをすべて求め、それぞれの <InlineMath math="J" /> の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>問題 1 から <InlineMath math="u'' + \lambda u = 0" /> である。<InlineMath math="u(0) = u(\pi) = 0" /> を満たす <InlineMath math="0" /> でない解は、<InlineMath math="\lambda = n^2" />（<InlineMath math="n = 1, 2, \ldots" />）のときの <InlineMath math="u = C\sin nx" /> に限る（<InlineMath math="\lambda \le 0" /> では <InlineMath math="u = 0" /> だけである）。制約 <InlineMath math="C^2\int_0^\pi\sin^2nx\,dx = C^2\pi/2 = 1" /> から</p>
+                        <p>問題 1 から <InlineMath math="u'' + \lambda u = 0" /> である。<InlineMath math="u(0) = u(\pi) = 0" /> を満たす <InlineMath math="0" /> でない解は、<InlineMath math="\lambda = n^2" />（<InlineMath math="n = 1, 2, \ldots" />）のときの <InlineMath math="u = C\sin nx" /> に限る（<InlineMath math="\lambda \le 0" /> では <InlineMath math="u = 0" /> だけである）。制約 <InlineMath math="\displaystyle C^2\int_0^\pi\sin^2nx\,dx = C^2\pi/2 = 1" /> から</p>
                         <BlockMath math="u = \pm\sqrt{\frac{2}{\pi}}\sin nx" />
                         <p>である。部分積分と <InlineMath math="u'' = -n^2u" /> から</p>
                         <BlockMath math="J[u] = -\int_0^\pi uu''\,dx = n^2\int_0^\pi u^2\,dx = n^2" />
@@ -49,7 +49,7 @@ export default function Exercises3_6_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p><InlineMath math="J[u] = \int_0^1u'^2\,dx" /> を、<InlineMath math="\int_0^1u\,dx = m" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> のもとで考える。乗数法則で極値曲線と乗数 <InlineMath math="\lambda" /> を求め、極値曲線での <InlineMath math="J" /> の値 <InlineMath math="J^*(m)" /> について <InlineMath math="\frac{dJ^*}{dm} = \lambda" /> が成り立つことを確かめよ（§7.2 備考）。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1u'^2\,dx" /> を、<InlineMath math="\displaystyle \int_0^1u\,dx = m" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> のもとで考える。乗数法則で極値曲線と乗数 <InlineMath math="\lambda" /> を求め、極値曲線での <InlineMath math="J" /> の値 <InlineMath math="J^*(m)" /> について <InlineMath math="\frac{dJ^*}{dm} = \lambda" /> が成り立つことを確かめよ（§7.2 備考）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="u'^2 - \lambda u" /> の E-L 方程式は <InlineMath math="2u'' = -\lambda" /> である。<InlineMath math="u(0) = 0" /> から <InlineMath math="u = \alpha x^2 + \beta x" />、<InlineMath math="u(1) = 1" /> から <InlineMath math="\alpha + \beta = 1" /> である。制約から</p>
                         <BlockMath math="\frac{\alpha}{3} + \frac{1 - \alpha}{2} = m" />
@@ -90,21 +90,21 @@ export default function Exercises3_6_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p><InlineMath math="u_0 = 60x(1 - x)(2x - 1)" /> とする。<InlineMath math="v \in C^2[0, 1]" /> が <InlineMath math="v(0) = v(1) = 0" />、<InlineMath math="\int_0^1v\,dx = 0" />、<InlineMath math="\int_0^1xv\,dx = 1" /> を満たすならば</p>
+                    <p><InlineMath math="u_0 = 60x(1 - x)(2x - 1)" /> とする。<InlineMath math="v \in C^2[0, 1]" /> が <InlineMath math="v(0) = v(1) = 0" />、<InlineMath math="\displaystyle \int_0^1v\,dx = 0" />、<InlineMath math="\displaystyle \int_0^1xv\,dx = 1" /> を満たすならば</p>
                     <BlockMath math="\int_0^1v'^2\,dx \ge \int_0^1u_0'^2\,dx = 720" />
                     <p>であり、等号は <InlineMath math="v = u_0" /> のときに限ることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（<InlineMath math="u_0" /> の性質）</b> <InlineMath math="u_0 = 60(-2x^3 + 3x^2 - x)" /> なので <InlineMath math="u_0'' = 360 - 720x" /> である。<InlineMath math="u_0(0) = u_0(1) = 0" /> で、<InlineMath math="u_0" /> は <InlineMath math="x = 1/2" /> について反対称なので <InlineMath math="\int_0^1u_0 = 0" />、また</p>
+                        <p><b>Step 1（<InlineMath math="u_0" /> の性質）</b> <InlineMath math="u_0 = 60(-2x^3 + 3x^2 - x)" /> なので <InlineMath math="u_0'' = 360 - 720x" /> である。<InlineMath math="u_0(0) = u_0(1) = 0" /> で、<InlineMath math="u_0" /> は <InlineMath math="x = 1/2" /> について反対称なので <InlineMath math="\displaystyle \int_0^1u_0 = 0" />、また</p>
                         <BlockMath math="\int_0^1x^2(1 - x)(2x - 1)\,dx = \frac{3}{4} - \frac{1}{3} - \frac{2}{5} = \frac{1}{60}" />
-                        <p>から <InlineMath math="\int_0^1xu_0 = 1" /> である。部分積分から</p>
+                        <p>から <InlineMath math="\displaystyle \int_0^1xu_0 = 1" /> である。部分積分から</p>
                         <BlockMath math="\begin{aligned} \int_0^1u_0'^2\,dx &= -\int_0^1u_0''u_0\,dx \\ &= -360\int_0^1u_0 + 720\int_0^1xu_0 = 720 \end{aligned}" />
                         <p>である。</p>
-                        <p className="mt-4"><b>Step 2（差の評価）</b> <InlineMath math="w = v - u_0" /> とおくと <InlineMath math="w(0) = w(1) = 0" />、<InlineMath math="\int_0^1w = \int_0^1xw = 0" /> である。部分積分から</p>
+                        <p className="mt-4"><b>Step 2（差の評価）</b> <InlineMath math="w = v - u_0" /> とおくと <InlineMath math="w(0) = w(1) = 0" />、<InlineMath math="\displaystyle \int_0^1w = \int_0^1xw = 0" /> である。部分積分から</p>
                         <BlockMath math="\begin{aligned} \int_0^1u_0'w'\,dx &= -\int_0^1u_0''w\,dx \\ &= -360\int_0^1w + 720\int_0^1xw = 0 \end{aligned}" />
                         <p>なので</p>
                         <BlockMath math="\int_0^1v'^2\,dx = \int_0^1u_0'^2\,dx + \int_0^1w'^2\,dx \ge 720" />
                         <p>である。</p>
-                        <p className="mt-4"><b>Step 3（等号）</b> 等号なら <InlineMath math="\int_0^1w'^2 = 0" /> で、<InlineMath math="w'" /> は連続なので <InlineMath math="w' = 0" />、<InlineMath math="w(0) = 0" /> から <InlineMath math="w = 0" />、すなわち <InlineMath math="v = u_0" /> である。</p>
+                        <p className="mt-4"><b>Step 3（等号）</b> 等号なら <InlineMath math="\displaystyle \int_0^1w'^2 = 0" /> で、<InlineMath math="w'" /> は連続なので <InlineMath math="w' = 0" />、<InlineMath math="w(0) = 0" /> から <InlineMath math="w = 0" />、すなわち <InlineMath math="v = u_0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -2,41 +2,31 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_12_Chapter3() {
+export default function Exercises3_13_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        円周 <InlineMath math="S^1" /> 上のループを普遍被覆空間 <InlineMath math="\mathbb{R}" /> 上の道へと連続的に移し替えたものを、何と呼ぶか（Lemma 3.1-1 参照）。
-                    </p>
+                    <p>円周上の閉じた道 <InlineMath math="\gamma_1(t) = e^{6\pi i t}" />、<InlineMath math="\gamma_2(t) = e^{-4\pi i t}" /> の、<InlineMath math="p(s) = e^{2\pi i s}" /> による持ち上げ（<InlineMath math="0" /> を始点とする）と、巻き数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Lemma 3.1-1 より、ループの <b>持ち上げ（lift）</b> と呼ぶ。
-                        </p>
+                        <p><InlineMath math="\tilde{\gamma}_1(t) = 3t" /> は <InlineMath math="p(\tilde{\gamma}_1(t)) = e^{6\pi i t} = \gamma_1(t)" /> を満たし、<InlineMath math="\tilde{\gamma}_1(0) = 0" /> であるから、持ち上げである（一意性は Lemma 3.1-1）。巻き数は <InlineMath math="\tilde{\gamma}_1(1) - \tilde{\gamma}_1(0) = 3" /> である。</p>
+                        <p className="mt-4">同様に <InlineMath math="\tilde{\gamma}_2(t) = -2t" /> で、巻き数は <InlineMath math="-2" /> である（Definition 3.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        代数学の基本定理（Theorem 3.2-1）は、次数 <InlineMath math="n \geq 1" /> の複素係数多項式が <InlineMath math="\mathbb{C}" /> 内に何を持つと主張しているか。
-                    </p>
+                    <p>閉じた道 <InlineMath math="f(t) = 2 + e^{2\pi i t}" />（<InlineMath math="\mathbb{C} \setminus \{0\}" /> の中の道）の原点のまわりの巻き数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-1 より、<b>少なくとも1つの根（解）を持つ</b>（<InlineMath math="p(z_0) = 0" /> となる <InlineMath math="z_0 \in \mathbb{C}" /> が存在する）と主張している。
-                        </p>
+                        <p><InlineMath math="\operatorname{Re} f(t) = 2 + \cos 2\pi t \geqq 1 > 0" /> であるから、<InlineMath math="f(t)/|f(t)|" /> は右半円 <InlineMath math="\{\operatorname{Re} z > 0\}" /> の中にある。この集合では、偏角の主値 <InlineMath math="\operatorname{Arg}" /> が連続で、<InlineMath math="s(t) = \operatorname{Arg} f(t)/(2\pi)" /> が <InlineMath math="f/|f|" /> の持ち上げを与える。<InlineMath math="f(0) = f(1)" /> より <InlineMath math="s(1) = s(0)" /> であるから、巻き数は <InlineMath math="0" /> である（Definition 3.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        <b>ブラウワーの不動点定理</b>（Theorem 3.3-1）は、2次元円板 <InlineMath math="D^2" /> から自身への連続写像 <InlineMath math="f : D^2 \to D^2" /> が必ずどのような点を持つことを保証しているか。
-                    </p>
+                    <p>連続写像 <InlineMath math="f : D^2 \to D^2" />、<InlineMath math="f(x, y) = (y/2,\ x/2)" /> が不動点をもつことを、ブラウワーの不動点定理から述べ、実際に不動点を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.3-1 より、<InlineMath math="f(x) = x" /> を満たす <b>不動点（fixed point）</b> を少なくとも1つ持つことを保証している。
-                        </p>
+                        <p><InlineMath math="|f(x, y)| = \tfrac{1}{2}\sqrt{x^2 + y^2} \leqq \tfrac{1}{2}" /> で、<InlineMath math="f" /> は円板から円板への連続写像であるから、Theorem 3.3-1 により不動点をもつ。</p>
+                        <p className="mt-4"><InlineMath math="f(x, y) = (x, y)" /> とすると、<InlineMath math="x = y/2" />、<InlineMath math="y = x/2" /> で、<InlineMath math="x = x/4" /> より <InlineMath math="x = 0" />、<InlineMath math="y = 0" /> である。したがって不動点は原点のみである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -45,48 +35,32 @@ export default function Exercises3_12_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        <InlineMath math="S^1" /> のループの持ち上げ <InlineMath math="\tilde{\gamma}" /> の終点 <InlineMath math="\tilde{\gamma}(1)" /> がどのような数値になるか、またそれを何と呼ぶか述べよ（Lemma 3.1-1）。
-                    </p>
+                    <p><InlineMath math="n \in \mathbb{Z}" /> に対し、<InlineMath math="f_n : S^1 \to S^1" />、<InlineMath math="f_n(z) = z^n" /> が誘導する準同型 <InlineMath math="(f_n)_* : \pi_1(S^1, 1) \to \pi_1(S^1, 1)" /> は、<InlineMath math="\mathbb{Z}" /> と同一視して <InlineMath math="m \mapsto nm" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Lemma 3.1-1 より、始点を <InlineMath math="0" /> としたとき、終点 <InlineMath math="\tilde{\gamma}(1)" /> は必ず <b>整数</b> になり、これを <b>巻き数（winding number）</b> と呼ぶ。
-                        </p>
+                        <p><InlineMath math="\pi_1(S^1, 1) \cong \mathbb{Z}" /> の元 <InlineMath math="m" /> は、巻き数が <InlineMath math="m" /> のループの類である（Theorem 3.1-1）。<InlineMath math="m" /> を代表するループ <InlineMath math="\gamma(t) = e^{2\pi i m t}" /> に対し、<InlineMath math="f_n \circ \gamma(t) = e^{2\pi i nm t}" /> で、この巻き数は <InlineMath math="nm" /> である。したがって <InlineMath math="(f_n)_*(m) = nm" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        定理（Theorem 3.1-1）において、円周 <InlineMath math="S^1" /> の基本群 <InlineMath math="\pi_1(S^1, 1)" /> はどのような群と同型になるか。
-                    </p>
+                    <p>円環 <InlineMath math="A = \{z \in \mathbb{C} : 1 \leqq |z| \leqq 2\}" /> と、角 <InlineMath math="\theta \not\in 2\pi\mathbb{Z}" /> の回転 <InlineMath math="f(z) = e^{i\theta} z" /> を考える。<InlineMath math="f" /> が <InlineMath math="A" /> から <InlineMath math="A" /> への連続写像で、不動点をもたないことを示せ。これは、ブラウワーの不動点定理が円板に対する定理であることと矛盾しないか、理由とともに答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.1-1 より、基本群は <b>整数群 <InlineMath math="\mathbb{Z}" /></b> と同型になる（<InlineMath math="\pi_1(S^1, 1) \cong \mathbb{Z}" />）。
-                        </p>
+                        <p><InlineMath math="|f(z)| = |z|" /> であるから、<InlineMath math="f(A) \subset A" /> で、連続である。<InlineMath math="f(z) = z" /> ならば <InlineMath math="(e^{i\theta} - 1)z = 0" /> で、<InlineMath math="z \ne 0" /> であるから <InlineMath math="e^{i\theta} = 1" /> となり、<InlineMath math="\theta \in 2\pi\mathbb{Z}" /> に反する。したがって不動点はない。</p>
+                        <p className="mt-4"><InlineMath math="A" /> は円板と同相でない（<InlineMath math="A \simeq S^1" /> で単連結でない）から、Theorem 3.3-1 の仮定を満たさない。したがって矛盾しない（Example 3.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        2 次元における <b>ボルスク・ウラムの定理</b>（Theorem 3.4-1）について、球面 <InlineMath math="S^2" /> から平面 <InlineMath math="\mathbb{R}^2" /> への連続関数 <InlineMath math="f" /> が必ず満たす性質を式で記せ。
-                    </p>
+                    <p>円周 <InlineMath math="S^1" /> 上の連続関数 <InlineMath math="f : S^1 \to \mathbb{R}" /> に対し、<InlineMath math="f(x) = f(-x)" /> を満たす <InlineMath math="x \in S^1" /> が存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.4-1 より、互いに対蹠的な点 <InlineMath math="x, -x \in S^2" /> が存在して、
-                            <BlockMath math="f(x) = f(-x)" />
-                            を満たすことである。
-                        </p>
+                        <p><InlineMath math="g(x) = f(x) - f(-x)" /> とおく。<InlineMath math="g(-x) = -g(x)" /> である。ある <InlineMath math="x_0" /> で <InlineMath math="g(x_0) = 0" /> ならば、そこで終わる。そうでなければ、<InlineMath math="g(x_0)" /> と <InlineMath math="g(-x_0)" /> は異符号である。<InlineMath math="S^1" /> は弧状連結であるから、<InlineMath math="x_0" /> から <InlineMath math="-x_0" /> への道 <InlineMath math="\sigma" /> をとると、<InlineMath math="g \circ \sigma : [0, 1] \to \mathbb{R}" /> は連続で、端点で異符号である。中間値の定理により、<InlineMath math="g(\sigma(t)) = 0" /> となる <InlineMath math="t" /> が存在する。この <InlineMath math="x = \sigma(t)" /> が求めるものである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        ボルスク・ウラムの定理の応用である <b>ハム・サンドイッチ定理</b>（Theorem 3.4-2）は、3次元空間内の任意の3つの物体に対してどのような平面が存在すると主張しているか。
-                    </p>
+                    <p><InlineMath math="k \in \mathbb{Z}" /> に対し、<InlineMath math="g_k(z) = z^k" /> は、連続写像 <InlineMath math="S^1 \to S^1" /> である。<InlineMath math="g_k" /> が、連続写像 <InlineMath math="D^2 \to S^1" /> に拡張できるための必要十分条件は、<InlineMath math="k = 0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.4-2 より、これら 3 つの物体の体積を <b>同時にちょうど半分に分割（二等分）する</b> ような1つの平面が必ず存在すると主張している。
-                        </p>
+                        <p><InlineMath math="k = 0" /> のとき、<InlineMath math="g_0" /> は定値写像で、<InlineMath math="D^2" /> 全体で定値写像に拡張できる。</p>
+                        <p className="mt-4">逆に、拡張 <InlineMath math="G : D^2 \to S^1" /> があるとする。ループ <InlineMath math="e(t) = e^{2\pi i t}" /> について、<InlineMath math="g_k \circ e = G \circ e" /> で、<InlineMath math="e" /> は <InlineMath math="D^2" /> の中で（凸であるから）定値ループと道ホモトピックである。したがって <InlineMath math="G \circ e \simeq_p" /> 定値ループで、<InlineMath math="g_k \circ e(t) = e^{2\pi i k t}" /> の巻き数 <InlineMath math="k" /> は <InlineMath math="0" /> である（Lemma 3.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -95,64 +69,31 @@ export default function Exercises3_12_Chapter3() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        写像 <InlineMath math="\Phi : \pi_1(S^1, 1) \to \mathbb{Z}" />（巻き数への対応）が、<b>群の準同型</b>であること（<InlineMath math="\Phi([\alpha * \beta]) = \Phi([\alpha]) + \Phi([\beta])" />）を証明せよ（Theorem 3.1-1 の証明参照）。
-                    </p>
+                    <p>連続写像 <InlineMath math="f : S^1 \to S^1" /> が不動点をもたないならば、<InlineMath math="f" /> の巻き数（<InlineMath math="f \circ e" /> の巻き数、<InlineMath math="e(t) = e^{2\pi i t}" />）は <InlineMath math="1" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ループ <InlineMath math="\alpha, \beta" /> の持ち上げをそれぞれ <InlineMath math="\tilde{\alpha}, \tilde{\beta}" /> とし、それぞれ始点は <InlineMath math="0" /> とする。
-                            このとき、<InlineMath math="\Phi([\alpha]) = \tilde{\alpha}(1)" />、<InlineMath math="\Phi([\beta]) = \tilde{\beta}(1)" /> である。
-                        </p>
-                        <p>
-                            結合された道 <InlineMath math="\alpha * \beta" /> の持ち上げを構築する。前半の区間 <InlineMath math="[0, 1/2]" /> では <InlineMath math="\tilde{\alpha}" /> の軌跡をたどり、その終点は <InlineMath math="\tilde{\alpha}(1)" /> である。
-                        </p>
-                        <p>
-                            後半の区間 <InlineMath math="[1/2, 1]" /> では元のループ <InlineMath math="\beta" /> の軌道を回るが、持ち上げの始点は <InlineMath math="\tilde{\alpha}(1)" /> となる。指数写像 <InlineMath math="p(t) = e^{2\pi i t}" /> は整数の平行移動で不変であるため、<InlineMath math="\tilde{\beta}" /> の全体を <InlineMath math="\tilde{\alpha}(1)" /> だけ全体的に平行移動させた道が正しい持ち上げとなる。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="\alpha * \beta" /> の持ち上げの最終的な終点は、
-                            <BlockMath math="\tilde{\alpha}(1) + \tilde{\beta}(1)" />
-                            となり、<InlineMath math="\Phi([\alpha * \beta]) = \Phi([\alpha]) + \Phi([\beta])" /> が示された。
-                        </p>
+                        <p><InlineMath math="f(z) \ne z" /> がすべての <InlineMath math="z \in S^1" /> で成り立つとする。<InlineMath math="0 \leqq t \leqq 1" /> に対し、<InlineMath math="(1 - t)f(z) - tz = 0" /> とすると、<InlineMath math="|f(z)| = |z| = 1" /> より <InlineMath math="1 - t = t" />、すなわち <InlineMath math="t = 1/2" /> で、<InlineMath math="f(z) = z" /> となり、仮定に反する。したがって、</p>
+                        <BlockMath math="H(z, t) = \frac{(1 - t)f(z) - tz}{|(1 - t)f(z) - tz|}" />
+                        <p>は <InlineMath math="S^1 \times [0, 1] \to S^1" /> の連続写像で、<InlineMath math="H(\cdot, 0) = f" />、<InlineMath math="H(\cdot, 1) = -\mathrm{id}" /> である。ホモトピックな写像の巻き数は等しい（Proposition 2.3-1 と Theorem 3.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="z \mapsto -z" /> は、<InlineMath math="z \mapsto z" /> と回転でホモトピックであるから（Example 1.1-2）、巻き数は恒等写像と同じ <InlineMath math="1" /> である。したがって <InlineMath math="f" /> の巻き数は <InlineMath math="1" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        <b>ブラウワーの不動点定理</b> の証明において、<InlineMath math="f(x) \neq x" /> と仮定したときに作られる図形的な写像 <InlineMath math="r : D^2 \to S^1" /> がなぜ構成でき、それが何の定理（Lemma）に矛盾するか説明せよ（Theorem 3.3-1 の証明参照）。
-                    </p>
+                    <p>連続写像 <InlineMath math="f : D^2 \to \mathbb{C}" /> が、境界 <InlineMath math="S^1" /> 上で <InlineMath math="f(z) = z" /> を満たすならば、任意の <InlineMath math="w \in D^2" />（<InlineMath math="|w| < 1" />）に対し、<InlineMath math="f(z) = w" /> となる <InlineMath math="z \in D^2" /> が存在することを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            すべての <InlineMath math="x" /> で不動点を持たない（<InlineMath math="f(x) \neq x" />）と仮定する。このとき、<InlineMath math="D^2" /> 内の 2点 <InlineMath math="f(x)" /> と <InlineMath math="x" /> は必ず異なる点となる。
-                        </p>
-                        <p>
-                            したがって、点 <InlineMath math="f(x)" /> を始点として点 <InlineMath math="x" /> を通る半直線を引くことができる。この半直線と円盤の境界 <InlineMath math="S^1" /> との交点を <InlineMath math="r(x)" /> と定義する。
-                        </p>
-                        <p>
-                            この操作は連続であり、かつ <InlineMath math="x" /> がはじめから境界 <InlineMath math="S^1" /> 上にあれば半直線はそのまま <InlineMath math="x" /> で交わるので <InlineMath math="r(x) = x" /> を満たす。すなわち、<InlineMath math="r" /> は <InlineMath math="D^2" /> から <InlineMath math="S^1" /> へのレトラクションとなる。
-                        </p>
-                        <p>
-                            しかし、Lemma 3.3-1 において、基本群の性質（<InlineMath math="\mathbb{Z}" /> と <InlineMath math="\{e\}" /> の準同型写像に関する矛盾）から、そのようなレトラクションが存在しないことが示されている。これに矛盾するため、仮定が誤りであったことがわかる。
-                        </p>
+                        <p>ある <InlineMath math="w" />（<InlineMath math="|w| < 1" />）が <InlineMath math="f(D^2)" /> に属さないとする。<InlineMath math="g(z) = (f(z) - w)/|f(z) - w|" /> は、<InlineMath math="D^2 \to S^1" /> の連続写像である。</p>
+                        <p className="mt-4"><InlineMath math="z \in S^1" />、<InlineMath math="t \in [0, 1]" /> に対し、<InlineMath math="|z - tw| \geqq 1 - |w| > 0" /> であるから、<InlineMath math="K(z, t) = (z - tw)/|z - tw|" /> は <InlineMath math="S^1" /> の中の連続なホモトピーで、<InlineMath math="K(\cdot, 0) = \mathrm{id}_{S^1}" />、<InlineMath math="K(\cdot, 1) = g|_{S^1}" /> である。したがって <InlineMath math="g|_{S^1} \simeq \mathrm{id}_{S^1}" /> である。</p>
+                        <p className="mt-4">一方、<InlineMath math="L(z, t) = g(tz)" /> は <InlineMath math="g|_{S^1}" /> から定値写像 <InlineMath math="g(0)" /> へのホモトピー（<InlineMath math="t = 1" /> が <InlineMath math="g|_{S^1}" />）を与えるから、<InlineMath math="g|_{S^1}" /> は零ホモトピックである。よって <InlineMath math="\mathrm{id}_{S^1}" /> が零ホモトピックとなるが、これは Corollary 3.1-1 に反する。したがって、すべての <InlineMath math="w" /> は <InlineMath math="f(D^2)" /> に属する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        <b>代数学の基本定理</b> の位相的証明において、多項式が複素数平面上に根を持たないと仮定したとき、半径 <InlineMath math="R" />（十分大）の円周をうつしたループの巻き数はいくつになるか、またそれがなぜ矛盾を生むのか簡潔に説明せよ（Theorem 3.2-1 の証明参照）。
-                    </p>
+                    <p>連続関数 <InlineMath math="f, g : S^2 \to \mathbb{R}" /> に対し、<InlineMath math="f(x) = f(-x)" /> かつ <InlineMath math="g(x) = g(-x)" /> を満たす <InlineMath math="x \in S^2" /> が存在することを証明せよ。また、連続な単射 <InlineMath math="S^2 \to \mathbb{R}^2" /> が存在しないことを導け。</p>
                     <ExerciseSolution>
-                        <p>
-                            半径 <InlineMath math="r=0" /> のとき、円は一点（原点）であるため多項式による像は定点となり、対応するループの巻き数は <b>0</b> である。
-                        </p>
-                        <p>
-                            一方、半径 <InlineMath math="R \to \infty" /> のとき、<InlineMath math="n" /> 次多項式の挙動は最高次項 <InlineMath math="z^n" /> によって支配される。そのため、大きな円周上のループの像は、原点の周りを <b><InlineMath math="n" /> 回</b> まわるループに連続的に変形でき、その巻き数は <b><InlineMath math="n" /></b> となる。
-                        </p>
-                        <p>
-                            もし根が存在しないならば、分母が <InlineMath math="0" /> になることはなく、半径 <InlineMath math="R" /> を <InlineMath math="0" /> から十分大きな値まで動かす操作は連続的なホモトピーを与えるはずである。しかし、基本群の元である「巻き数」が連続的な変形を通して離散的に <InlineMath math="0" /> から <InlineMath math="n" /> （<InlineMath math="n \geq 1" />）へとジャンプすることは不可能であるため、矛盾が生じる。
-                        </p>
+                        <p><InlineMath math="F = (f, g) : S^2 \to \mathbb{R}^2" /> は連続写像である。Theorem 3.4-1 により、<InlineMath math="F(x) = F(-x)" /> となる <InlineMath math="x \in S^2" /> が存在する。これは <InlineMath math="f(x) = f(-x)" /> かつ <InlineMath math="g(x) = g(-x)" /> を意味する。</p>
+                        <p className="mt-4">連続な単射 <InlineMath math="F : S^2 \to \mathbb{R}^2" /> があったとすると、上の議論により、ある <InlineMath math="x" /> で <InlineMath math="F(x) = F(-x)" /> である。<InlineMath math="x \ne -x" /> であるから、これは <InlineMath math="F" /> の単射性に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

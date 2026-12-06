@@ -98,7 +98,9 @@ export default function EigenvalueCalculationExamples() {
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値の和と積、三角行列</h2>
 
             <ContentBox type="proposition" title="Proposition 5.3-1 （固有値とトレース・行列式）">
-                <p>複素数の範囲で重複度を込めた <InlineMath math="A" /> の固有値を <InlineMath math="\lambda_1,\dots,\lambda_n" /> とすると、<InlineMath math="\sum_{i=1}^n\lambda_i=\mathrm{tr}\,A" />、<InlineMath math="\prod_{i=1}^n\lambda_i=\det A" /> が成り立つ。</p>
+                <p>複素数の範囲で重複度を込めた <InlineMath math="A" /> の固有値を <InlineMath math="\lambda_1,\dots,\lambda_n" /> とすると、<InlineMath math="\displaystyle \sum_{i=1}^n\lambda_i=\mathrm{tr}\,A" />、</p>
+                <BlockMath math="\prod_{i=1}^n\lambda_i=\det A" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -107,7 +109,7 @@ export default function EigenvalueCalculationExamples() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>特性多項式は固有値を根にもつ <InlineMath math="n" /> 次のモニック多項式であるから、<InlineMath math="\Phi_A(t)=\prod_{i=1}^n(t-\lambda_i)=t^n-\left(\sum\lambda_i\right)t^{n-1}+\cdots+(-1)^n\prod\lambda_i" /> と因数分解される。これを Proposition 5.2-1 の <InlineMath math="\Phi_A(t)=t^n-(\mathrm{tr}\,A)t^{n-1}+\cdots+(-1)^n\det A" /> と比較すると、<InlineMath math="t^{n-1}" /> の係数から <InlineMath math="\sum\lambda_i=\mathrm{tr}\,A" />、定数項から <InlineMath math="\prod\lambda_i=\det A" /> を得る。</p>
+                <p>特性多項式は固有値を根にもつ <InlineMath math="n" /> 次のモニック多項式であるから、<InlineMath math="\displaystyle \Phi_A(t)=\prod_{i=1}^n(t-\lambda_i)=t^n-\left(\sum\lambda_i\right)t^{n-1}+\cdots+(-1)^n\prod\lambda_i" /> と因数分解される。これを Proposition 5.2-1 の <InlineMath math="\Phi_A(t)=t^n-(\mathrm{tr}\,A)t^{n-1}+\cdots+(-1)^n\det A" /> と比較すると、<InlineMath math="t^{n-1}" /> の係数から <InlineMath math="\sum\lambda_i=\mathrm{tr}\,A" />、定数項から <InlineMath math="\prod\lambda_i=\det A" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -137,7 +139,7 @@ export default function EigenvalueCalculationExamples() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>上三角行列 <InlineMath math="A" /> に対し <InlineMath math="tI-A" /> も上三角行列であり、三角行列の行列式は対角成分の積であるから <InlineMath math="\Phi_A(t)=\prod_{i=1}^n(t-a_{ii})" /> となる。したがって根は <InlineMath math="a_{11},\dots,a_{nn}" /> である。下三角行列も同様である。</p>
+                <p>上三角行列 <InlineMath math="A" /> に対し <InlineMath math="tI-A" /> も上三角行列であり、三角行列の行列式は対角成分の積であるから <InlineMath math="\displaystyle \Phi_A(t)=\prod_{i=1}^n(t-a_{ii})" /> となる。したがって根は <InlineMath math="a_{11},\dots,a_{nn}" /> である。下三角行列も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

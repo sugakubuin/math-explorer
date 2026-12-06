@@ -27,10 +27,10 @@ export default function MonotoneConvergence() {
                 <p><InlineMath math="f = \sup_n f_n" /> は可測である（Theorem 2.2-1）。<InlineMath math="f_n \le f_{n+1} \le f" /> と Proposition 3.2-1 (1) より、<InlineMath math="\int f_n" /> は増加し、極限 <InlineMath math="L = \lim \int f_n" /> は <InlineMath math="L \le \int f" /> を満たす。</p>
                 <p>逆向きの不等式を示す。単関数 <InlineMath math="s" /> を <InlineMath math="0 \le s \le f" /> を満たすものとし、<InlineMath math="0 < c < 1" /> を固定して</p>
                 <BlockMath math="E_n = \{f_n \ge cs\}" />
-                <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="f_n" /> が増加するので <InlineMath math="E_1 \subset E_2 \subset \cdots" /> である。<InlineMath math="\bigcup_n E_n = X" /> を示す。<InlineMath math="s(x) = 0" /> ならば <InlineMath math="x \in E_1" /> である。<InlineMath math="s(x) > 0" /> ならば <InlineMath math="cs(x) < s(x) \le f(x)" /> なので、十分大きい <InlineMath math="n" /> で <InlineMath math="f_n(x) > cs(x)" />、すなわち <InlineMath math="x \in E_n" /> である。</p>
+                <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="f_n" /> が増加するので <InlineMath math="E_1 \subset E_2 \subset \cdots" /> である。<InlineMath math="\displaystyle \bigcup_n E_n = X" /> を示す。<InlineMath math="s(x) = 0" /> ならば <InlineMath math="x \in E_1" /> である。<InlineMath math="s(x) > 0" /> ならば <InlineMath math="cs(x) < s(x) \le f(x)" /> なので、十分大きい <InlineMath math="n" /> で <InlineMath math="f_n(x) > cs(x)" />、すなわち <InlineMath math="x \in E_n" /> である。</p>
                 <p><InlineMath math="f_n \ge f_n \mathbf{1}_{E_n} \ge cs \mathbf{1}_{E_n}" /> と Proposition 3.2-1、Proposition 3.1-1 より</p>
                 <BlockMath math="\int f_n \, d\mu \ge c \int_{E_n} s \, d\mu = c \, \nu(E_n)" />
-                <p>である。ここで <InlineMath math="\nu(E) = \int_E s \, d\mu" /> は測度である（Proposition 3.1-2）。測度の下からの連続性（Theorem 1.2-1 (1)）より <InlineMath math="\nu(E_n) \to \nu(X) = \int s" /> なので、<InlineMath math="L \ge c \int s" /> である。<InlineMath math="c \to 1" /> として <InlineMath math="L \ge \int s" /> を得る。<InlineMath math="s" /> について上限をとれば、Definition 3.2-1 より <InlineMath math="L \ge \int f" /> である。</p>
+                <p>である。ここで <InlineMath math="\displaystyle \nu(E) = \int_E s \, d\mu" /> は測度である（Proposition 3.1-2）。測度の下からの連続性（Theorem 1.2-1 (1)）より <InlineMath math="\nu(E_n) \to \nu(X) = \int s" /> なので、<InlineMath math="L \ge c \int s" /> である。<InlineMath math="c \to 1" /> として <InlineMath math="L \ge \int s" /> を得る。<InlineMath math="s" /> について上限をとれば、Definition 3.2-1 より <InlineMath math="L \ge \int f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -81,10 +81,10 @@ export default function MonotoneConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-3 (加法性による計算)">
-                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="I = \int_{[0, 1]} x \, d\lambda" />、<InlineMath math="J = \int_{[0, 1]} (1 - x) \, d\lambda" /> とおく。</p>
-                <p>(1) 加法性（Corollary 3.3-1）より <InlineMath math="I + J = \int_{[0, 1]} 1 \, d\lambda = 1" /> である。</p>
+                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="\displaystyle I = \int_{[0, 1]} x \, d\lambda" />、<InlineMath math="\displaystyle J = \int_{[0, 1]} (1 - x) \, d\lambda" /> とおく。</p>
+                <p>(1) 加法性（Corollary 3.3-1）より <InlineMath math="\displaystyle I + J = \int_{[0, 1]} 1 \, d\lambda = 1" /> である。</p>
                 <p>(2) 鏡映 <InlineMath math="r(x) = 1 - x" /> について、<InlineMath math="A \subset [0, 1]" /> ならば <InlineMath math="r(A) = -A + 1" /> であり、Proposition 1.4-2 より <InlineMath math="\lambda(r(A)) = \lambda(A)" /> である。非負値単関数 <InlineMath math="s = \sum a_i \mathbf{1}_{A_i}" /> について <InlineMath math="s \circ r = \sum a_i \mathbf{1}_{r(A_i)}" /> なので <InlineMath math="\int s \circ r = \int s" /> である。<InlineMath math="s_n \uparrow x" /> を単関数近似とすると <InlineMath math="s_n \circ r \uparrow 1 - x" /> なので、単調収束定理より <InlineMath math="J = I" /> である。</p>
-                <p>よって <InlineMath math="2I = 1" />、すなわち <InlineMath math="\int_{[0, 1]} x \, d\lambda = 1/2" /> である。</p>
+                <p>よって <InlineMath math="2I = 1" />、すなわち <InlineMath math="\displaystyle \int_{[0, 1]} x \, d\lambda = 1/2" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -97,7 +97,7 @@ export default function MonotoneConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>部分和 <InlineMath math="S_N = \sum_{n=1}^N g_n" /> は非負値可測関数の増大列で、<InlineMath math="\sum_{n=1}^\infty g_n" /> に各点で収束する。Corollary 3.3-1 より <InlineMath math="\int S_N = \sum_{n=1}^N \int g_n" /> であり、単調収束定理で <InlineMath math="N \to \infty" /> とすればよい。</p>
+                <p>部分和 <InlineMath math="\displaystyle S_N = \sum_{n=1}^N g_n" /> は非負値可測関数の増大列で、<InlineMath math="\displaystyle \sum_{n=1}^\infty g_n" /> に各点で収束する。Corollary 3.3-1 より <InlineMath math="\displaystyle \int S_N = \sum_{n=1}^N \int g_n" /> であり、単調収束定理で <InlineMath math="N \to \infty" /> とすればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -108,7 +108,7 @@ export default function MonotoneConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-4 (級数の項別積分)">
-                <p><InlineMath math="0 < x < 1" /> では <InlineMath math="\frac{1}{1 - x} = \sum_{n \ge 0} x^n" /> なので、</p>
+                <p><InlineMath math="0 < x < 1" /> では <InlineMath math="\displaystyle \frac{1}{1 - x} = \sum_{n \ge 0} x^n" /> なので、</p>
                 <BlockMath math="\frac{-\log x}{1 - x} = \sum_{n=0}^\infty x^n (-\log x)" />
                 <p>であり、各項は <InlineMath math="(0, 1)" /> 上で非負である。各項の積分は、単調収束定理で <InlineMath math="[1/k, 1]" /> 上の積分の極限として求められる。部分積分により</p>
                 <BlockMath math="\begin{aligned} &\int_{1/k}^1 x^n (-\log x) \, dx \\ &\quad = \Bigl[-\frac{x^{n+1} \log x}{n + 1}\Bigr]_{1/k}^1 + \int_{1/k}^1 \frac{x^n}{n + 1} \, dx \end{aligned}" />
@@ -122,12 +122,12 @@ export default function MonotoneConvergence() {
             </p>
 
             <ContentBox type="corollary" title="Corollary 3.3-3 (密度をもつ測度)">
-                <p><InlineMath math="f: X \to [0, \infty]" /> を可測関数とし、<InlineMath math="\nu(E) = \int_E f \, d\mu" />（<InlineMath math="E \in \mathcal{A}" />）とおく。このとき <InlineMath math="\nu" /> は測度であり、任意の可測関数 <InlineMath math="g: X \to [0, \infty]" /> について次が成り立つ。</p>
+                <p><InlineMath math="f: X \to [0, \infty]" /> を可測関数とし、<InlineMath math="\displaystyle \nu(E) = \int_E f \, d\mu" />（<InlineMath math="E \in \mathcal{A}" />）とおく。このとき <InlineMath math="\nu" /> は測度であり、任意の可測関数 <InlineMath math="g: X \to [0, \infty]" /> について次が成り立つ。</p>
                 <BlockMath math="\int g \, d\nu = \int g f \, d\mu" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>測度であること</b>：<InlineMath math="\nu(\emptyset) = 0" /> である。<InlineMath math="E = \bigcup_n E_n" />（互いに素）ならば <InlineMath math="f \mathbf{1}_E = \sum_n f \mathbf{1}_{E_n}" /> なので、Corollary 3.3-2 より <InlineMath math="\nu(E) = \sum_n \nu(E_n)" /> である。</p>
+                <p><b>測度であること</b>：<InlineMath math="\nu(\emptyset) = 0" /> である。<InlineMath math="\displaystyle E = \bigcup_n E_n" />（互いに素）ならば <InlineMath math="\displaystyle f \mathbf{1}_E = \sum_n f \mathbf{1}_{E_n}" /> なので、Corollary 3.3-2 より <InlineMath math="\displaystyle \nu(E) = \sum_n \nu(E_n)" /> である。</p>
                 <p><b>積分の等式</b>：<InlineMath math="g = \mathbf{1}_E" /> のときは <InlineMath math="\nu" /> の定義そのものである。<InlineMath math="g" /> が非負値単関数のときは、両辺がともに <InlineMath math="g" /> について線形なので成り立つ（左辺は Proposition 3.1-1、右辺は Corollary 3.3-1）。一般の <InlineMath math="g" /> については、単関数 <InlineMath math="s_n \uparrow g" /> をとると <InlineMath math="s_n f \uparrow gf" /> なので、両辺に単調収束定理を適用すればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -139,7 +139,7 @@ export default function MonotoneConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-5 (指数分布)">
-                <p><InlineMath math="f(x) = e^{-x} \mathbf{1}_{[0, \infty)}(x)" /> を密度とする測度 <InlineMath math="\nu(E) = \int_E f \, d\lambda" /> を考える。Example 3.3-1 より <InlineMath math="\nu(\mathbb{R}) = 1" /> なので、<InlineMath math="\nu" /> は確率測度である。</p>
+                <p><InlineMath math="f(x) = e^{-x} \mathbf{1}_{[0, \infty)}(x)" /> を密度とする測度 <InlineMath math="\displaystyle \nu(E) = \int_E f \, d\lambda" /> を考える。Example 3.3-1 より <InlineMath math="\nu(\mathbb{R}) = 1" /> なので、<InlineMath math="\nu" /> は確率測度である。</p>
                 <BlockMath math="\nu([0, 1]) = \int_0^1 e^{-x} \, dx = 1 - e^{-1}" />
                 <p>である。また Corollary 3.3-3 で <InlineMath math="g(x) = x \mathbf{1}_{[0, \infty)}" /> とすると、単調収束定理と部分積分により</p>
                 <BlockMath math="\int x \, d\nu = \lim_{n \to \infty} \int_0^n x e^{-x} \, dx = \lim_{n \to \infty} \bigl(1 - (n + 1)e^{-n}\bigr) = 1" />
@@ -159,7 +159,7 @@ export default function MonotoneConvergence() {
                     <li>非負値可測関数の増大列では、極限と積分を交換できる（単調収束定理）。</li>
                     <li>単調収束定理と単関数近似から、非負値関数の積分の加法性が従う。</li>
                     <li>非負値関数の級数は、無条件に項別積分できる。</li>
-                    <li>非負値可測関数 <InlineMath math="f" /> を密度とする測度 <InlineMath math="\nu(E) = \int_E f \, d\mu" /> について、<InlineMath math="\int g \, d\nu = \int gf \, d\mu" /> が成り立つ。</li>
+                    <li>非負値可測関数 <InlineMath math="f" /> を密度とする測度 <InlineMath math="\displaystyle \nu(E) = \int_E f \, d\mu" /> について、<InlineMath math="\int g \, d\nu = \int gf \, d\mu" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

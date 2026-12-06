@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
 
@@ -20,7 +20,9 @@ export default function JordanNormalFormCalculation() {
 
             <ContentBox type="definition" title="Definition 7.3-1 （最小多項式 / Minimal Polynomial）">
                 <p>
-                    <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> に対して、多項式 <InlineMath math="m(t)" /> に <InlineMath math="A" /> を代入した結果が「零行列（すべての成分が <InlineMath math="0" /> の行列）」になるとき、すなわち <InlineMath math="m(A) = O" /> を満たすとき、<InlineMath math="m(t)" /> を「<InlineMath math="A" /> の零化多項式」と呼ぶ。
+                    <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> に対して、多項式 <InlineMath math="m(t)" /> に <InlineMath math="A" /> を代入した結果が「零行列（すべての成分が <InlineMath math="0" /> の行列）」になるとき、すなわち</p>
+                <BlockMath math="m(A) = O" />
+                <p>を満たすとき、<InlineMath math="m(t)" /> を「<InlineMath math="A" /> の零化多項式」と呼ぶ。
                 </p>
                 <p>
                     そのような零化多項式の中で、<b>次数が最も低く、かつモニック（最高次の係数が <InlineMath math="1" />）</b>である一意の多項式 <InlineMath math="\mu_A(t)" /> を、行列 <InlineMath math="A" /> の<b>最小多項式</b>と呼ぶ。
@@ -59,7 +61,9 @@ export default function JordanNormalFormCalculation() {
 
 
             <ContentBox type="theorem" title="Theorem 7.3-1 （ケーリー＝ハミルトンの定理 / Cayley-Hamilton Theorem）">
-                <p>任意の正方行列 <InlineMath math="A" /> は自分自身の特性多項式の零点である。すなわち <InlineMath math="\Phi_A(A)=O" /> が成り立つ。したがって最小多項式 <InlineMath math="\mu_A(t)" /> は <InlineMath math="\Phi_A(t)" /> を割り切る。</p>
+                <p>任意の正方行列 <InlineMath math="A" /> は自分自身の特性多項式の零点である。すなわち</p>
+                <BlockMath math="\Phi_A(A)=O" />
+                <p>が成り立つ。したがって最小多項式 <InlineMath math="\mu_A(t)" /> は <InlineMath math="\Phi_A(t)" /> を割り切る。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -68,7 +72,7 @@ export default function JordanNormalFormCalculation() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\Phi_A(t)=\prod_{i=1}^k(t-\lambda_i)^{m_i}" /> とする。Theorem 7.1-1 により <InlineMath math="\mathbb{C}^n=\bigoplus\widetilde{W}(\lambda_i)" /> であり、<InlineMath math="\dim\widetilde{W}(\lambda_i)=m_i" /> である。<InlineMath math="\widetilde{W}(\lambda_i)" /> 上で <InlineMath math="N_i=A-\lambda_iI" /> は冪零で、<InlineMath math="m_i" /> 次元空間上の冪零変換は <InlineMath math="N_i^{m_i}=O" /> を満たす（核の列 <InlineMath math="\ker N_i\subset\ker N_i^2\subset\cdots" /> は真に増える間は毎回次元が増えるので、<InlineMath math="m_i" /> 回以内に全体に達する）。<InlineMath math="\Phi_A(A)=\prod_j(A-\lambda_jI)^{m_j}" /> の因子は互いに可換であるから、<InlineMath math="\boldsymbol{v}\in\widetilde{W}(\lambda_i)" /> に対し <InlineMath math="(A-\lambda_iI)^{m_i}" /> を先に作用させて <InlineMath math="\Phi_A(A)\boldsymbol{v}=\boldsymbol{0}" /> を得る。直和分解により任意のベクトルはこのような成分の和であるから <InlineMath math="\Phi_A(A)=O" /> である。さらに Proposition 7.3-1 により <InlineMath math="\mu_A(t)" /> は <InlineMath math="\Phi_A(t)" /> を割り切る。</p>
+                <p><InlineMath math="\displaystyle \Phi_A(t)=\prod_{i=1}^k(t-\lambda_i)^{m_i}" /> とする。Theorem 7.1-1 により <InlineMath math="\mathbb{C}^n=\bigoplus\widetilde{W}(\lambda_i)" /> であり、<InlineMath math="\dim\widetilde{W}(\lambda_i)=m_i" /> である。<InlineMath math="\widetilde{W}(\lambda_i)" /> 上で <InlineMath math="N_i=A-\lambda_iI" /> は冪零で、<InlineMath math="m_i" /> 次元空間上の冪零変換は <InlineMath math="N_i^{m_i}=O" /> を満たす（核の列 <InlineMath math="\ker N_i\subset\ker N_i^2\subset\cdots" /> は真に増える間は毎回次元が増えるので、<InlineMath math="m_i" /> 回以内に全体に達する）。<InlineMath math="\displaystyle \Phi_A(A)=\prod_j(A-\lambda_jI)^{m_j}" /> の因子は互いに可換であるから、<InlineMath math="\boldsymbol{v}\in\widetilde{W}(\lambda_i)" /> に対し <InlineMath math="(A-\lambda_iI)^{m_i}" /> を先に作用させて <InlineMath math="\Phi_A(A)\boldsymbol{v}=\boldsymbol{0}" /> を得る。直和分解により任意のベクトルはこのような成分の和であるから <InlineMath math="\Phi_A(A)=O" /> である。さらに Proposition 7.3-1 により <InlineMath math="\mu_A(t)" /> は <InlineMath math="\Phi_A(t)" /> を割り切る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

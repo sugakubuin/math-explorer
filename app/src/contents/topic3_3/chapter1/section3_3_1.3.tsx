@@ -44,9 +44,9 @@ export default function OuterMeasureAndCaratheodory() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="E_n = \emptyset" /> とおくと <InlineMath math="\emptyset" /> の被覆になるので <InlineMath math="\mu^*(\emptyset) \le 0" /> であり、<InlineMath math="\mu^*(\emptyset) = 0" /> である。</p>
                 <p>(2) <InlineMath math="A \subset B" /> ならば、<InlineMath math="B" /> の被覆はすべて <InlineMath math="A" /> の被覆である。下限をとる範囲が広いほど下限は小さいので <InlineMath math="\mu^*(A) \le \mu^*(B)" /> である。</p>
-                <p>(3) ある <InlineMath math="n" /> で <InlineMath math="\mu^*(A_n) = \infty" /> ならば右辺は <InlineMath math="\infty" /> なので、すべて有限とする。<InlineMath math="\varepsilon > 0" /> を任意にとる。下限の定義から、各 <InlineMath math="n" /> について <InlineMath math="A_n \subset \bigcup_k E_{n,k}" /> となる <InlineMath math="E_{n,k} \in \mathcal{E}" /> で</p>
+                <p>(3) ある <InlineMath math="n" /> で <InlineMath math="\mu^*(A_n) = \infty" /> ならば右辺は <InlineMath math="\infty" /> なので、すべて有限とする。<InlineMath math="\varepsilon > 0" /> を任意にとる。下限の定義から、各 <InlineMath math="n" /> について <InlineMath math="\displaystyle A_n \subset \bigcup_k E_{n,k}" /> となる <InlineMath math="E_{n,k} \in \mathcal{E}" /> で</p>
                 <BlockMath math="\sum_{k=1}^\infty \rho(E_{n,k}) \le \mu^*(A_n) + \frac{\varepsilon}{2^n}" />
-                <p>を満たすものがある。可算個の可算族 <InlineMath math="\{E_{n,k}\}_{n,k}" /> を1列に並べると <InlineMath math="\bigcup_n A_n" /> の被覆になるので</p>
+                <p>を満たすものがある。可算個の可算族 <InlineMath math="\{E_{n,k}\}_{n,k}" /> を1列に並べると <InlineMath math="\displaystyle \bigcup_n A_n" /> の被覆になるので</p>
                 <BlockMath math="\begin{aligned} \mu^*\Bigl(\bigcup_n A_n\Bigr) &\le \sum_{n,k} \rho(E_{n,k}) \\ &\le \sum_n \mu^*(A_n) + \varepsilon \end{aligned}" />
                 <p>である。非負項の二重級数は和の順序によらないことを使った。<InlineMath math="\varepsilon" /> は任意なので主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

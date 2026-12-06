@@ -18,9 +18,9 @@ export default function BasicConservationLaws() {
             </p>
 
             <ContentBox type="example" title="Example 6.3-1 (時間並進対称性とエネルギー)">
-                <p><InlineMath math="L = L(q, \dot{q})" /> が <InlineMath math="t" /> を含まないとき、Example 6.1-4 と同様に、時間の平行移動 <InlineMath math="(t, q) \mapsto (t + s, q)" /> で作用は不変である。生成子は <InlineMath math="\xi = 1" />、<InlineMath math="\phi = 0" /> なので、ネーターの定理から <InlineMath math="I = L - \sum_k\dot{q}_kL_{\dot{q}_k}" /> が保存される。符号を変えた</p>
+                <p><InlineMath math="L = L(q, \dot{q})" /> が <InlineMath math="t" /> を含まないとき、Example 6.1-4 と同様に、時間の平行移動 <InlineMath math="(t, q) \mapsto (t + s, q)" /> で作用は不変である。生成子は <InlineMath math="\xi = 1" />、<InlineMath math="\phi = 0" /> なので、ネーターの定理から <InlineMath math="\displaystyle I = L - \sum_k\dot{q}_kL_{\dot{q}_k}" /> が保存される。符号を変えた</p>
                 <BlockMath math="E = \sum_{k=1}^n\dot{q}_kL_{\dot{q}_k} - L" />
-                <p>を<b>エネルギー</b>という。<InlineMath math="L = T - V" />、<InlineMath math="T = \sum_k\frac{m_k}{2}\dot{q}_k^2" />、<InlineMath math="V = V(q)" /> では <InlineMath math="\sum_k\dot{q}_kL_{\dot{q}_k} = \sum_km_k\dot{q}_k^2 = 2T" /> なので</p>
+                <p>を<b>エネルギー</b>という。<InlineMath math="L = T - V" />、<InlineMath math="\displaystyle T = \sum_k\frac{m_k}{2}\dot{q}_k^2" />、<InlineMath math="V = V(q)" /> では <InlineMath math="\displaystyle \sum_k\dot{q}_kL_{\dot{q}_k} = \sum_km_k\dot{q}_k^2 = 2T" /> なので</p>
                 <BlockMath math="E = 2T - (T - V) = T + V" />
                 <p>であり、運動エネルギーと位置エネルギーの和が保存される。</p>
             </ContentBox>

@@ -36,12 +36,12 @@ export default function Exercises2_5_Chapter10() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="10" number={4}>
-                    <p><InlineMath math="\mathbb{R}" /> の点列 <InlineMath math="x_n = \sum_{k=1}^{n} \frac{1}{k^2}" /> はコーシー列であること、および <InlineMath math="y_n = \sum_{k=1}^{n} \frac{1}{k}" /> はコーシー列でないことを示せ。</p>
+                    <p><InlineMath math="\mathbb{R}" /> の点列 <InlineMath math="\displaystyle x_n = \sum_{k=1}^{n} \frac{1}{k^2}" /> はコーシー列であること、および <InlineMath math="\displaystyle y_n = \sum_{k=1}^{n} \frac{1}{k}" /> はコーシー列でないことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="x_n" /> について：<InlineMath math="m > n" /> のとき、<InlineMath math="k \geq 2" /> で <InlineMath math="1/k^2 \leq 1/(k(k - 1)) = 1/(k - 1) - 1/k" /> であるから、</p>
-                        <p className="mt-2 ml-4"><InlineMath math="|x_m - x_n| = \sum_{k=n+1}^{m} \frac{1}{k^2} \leq \sum_{k=n+1}^{m} \left( \frac{1}{k - 1} - \frac{1}{k} \right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n}" /></p>
+                        <p className="mt-2 ml-4"><InlineMath math="\displaystyle |x_m - x_n| = \sum_{k=n+1}^{m} \frac{1}{k^2} \leq \sum_{k=n+1}^{m} \left( \frac{1}{k - 1} - \frac{1}{k} \right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n}" /></p>
                         <p>である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="N > 1/\varepsilon" /> をとれば、<InlineMath math="m, n > N" /> のとき <InlineMath math="|x_m - x_n| < \varepsilon" /> となる。よって <InlineMath math="\{x_n\}" /> はコーシー列である（Definition 10.1-1）。<InlineMath math="\mathbb{R}" /> は完備なので、<InlineMath math="\{x_n\}" /> は収束する。</p>
-                        <p className="mt-2"><InlineMath math="y_n" /> について：<InlineMath math="y_{2n} - y_n = \sum_{k=n+1}^{2n} \frac{1}{k} \geq n \cdot \frac{1}{2n} = \frac{1}{2}" /> である。したがって <InlineMath math="\varepsilon = 1/2" /> に対して、どの <InlineMath math="N" /> についても <InlineMath math="n > N" /> かつ <InlineMath math="2n > N" /> となる <InlineMath math="m = 2n, n" /> で <InlineMath math="|y_m - y_n| \geq \varepsilon" /> となり、<InlineMath math="\{y_n\}" /> はコーシー列でない。</p>
+                        <p className="mt-2"><InlineMath math="y_n" /> について：<InlineMath math="\displaystyle y_{2n} - y_n = \sum_{k=n+1}^{2n} \frac{1}{k} \geq n \cdot \frac{1}{2n} = \frac{1}{2}" /> である。したがって <InlineMath math="\varepsilon = 1/2" /> に対して、どの <InlineMath math="N" /> についても <InlineMath math="n > N" /> かつ <InlineMath math="2n > N" /> となる <InlineMath math="m = 2n, n" /> で <InlineMath math="|y_m - y_n| \geq \varepsilon" /> となり、<InlineMath math="\{y_n\}" /> はコーシー列でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -80,7 +80,7 @@ export default function Exercises2_5_Chapter10() {
                     <p>(1) 閉区間 <InlineMath math="[0, 1]" /> は全有界であることを示せ。</p>
                     <p>(2) 実数直線 <InlineMath math="\mathbb{R}" /> は全有界でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="N > 1/\varepsilon" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="x \in [0, 1]" /> に対し、<InlineMath math="|x - k/N| \leq 1/(2N)" /> となる <InlineMath math="k \in \{0, 1, \dots, N\}" /> がある。<InlineMath math="1/(2N) < \varepsilon" /> であるから、<InlineMath math="[0, 1] \subset \bigcup_{k=0}^{N} B(k/N; \varepsilon)" /> となり、有限個の開球で覆える。よって全有界である（Definition 10.5-1）。</p>
+                        <p>(1) <InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="N > 1/\varepsilon" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="x \in [0, 1]" /> に対し、<InlineMath math="|x - k/N| \leq 1/(2N)" /> となる <InlineMath math="k \in \{0, 1, \dots, N\}" /> がある。<InlineMath math="1/(2N) < \varepsilon" /> であるから、<InlineMath math="\displaystyle [0, 1] \subset \bigcup_{k=0}^{N} B(k/N; \varepsilon)" /> となり、有限個の開球で覆える。よって全有界である（Definition 10.5-1）。</p>
                         <p className="mt-4">(2) 有限個の開球 <InlineMath math="B(c_1; 1/2), \dots, B(c_m; 1/2)" /> が <InlineMath math="\mathbb{R}" /> を覆うと仮定する。<InlineMath math="x = \max_i c_i + 1" /> とおくと、すべての <InlineMath math="i" /> について <InlineMath math="|x - c_i| \geq 1 > 1/2" /> であるから、<InlineMath math="x" /> はどの球にも含まれない。これは矛盾である。よって <InlineMath math="\mathbb{R}" /> は半径 <InlineMath math="1/2" /> の有限個の開球で覆えず、全有界でない（Definition 10.5-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -103,7 +103,7 @@ export default function Exercises2_5_Chapter10() {
                     <ExerciseSolution>
                         <p><InlineMath math="k \in [0, 1)" /> を縮小の定数とする。</p>
                         <p className="mt-2">存在：<InlineMath math="x_0 \in X" /> を任意にとり、<InlineMath math="x_{n+1} = f(x_n)" /> と定める。<InlineMath math="d(x_{n+1}, x_n) = d(f(x_n), f(x_{n-1})) \leq k\, d(x_n, x_{n-1})" /> であるから、繰り返し適用して <InlineMath math="d(x_{n+1}, x_n) \leq k^n d(x_1, x_0)" /> を得る。<InlineMath math="m > n" /> のとき、三角不等式より</p>
-                        <p className="mt-2 ml-4"><InlineMath math="d(x_m, x_n) \leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \leq \sum_{i=n}^{m-1} k^i d(x_1, x_0) \leq \frac{k^n}{1 - k}\, d(x_1, x_0)" /></p>
+                        <p className="mt-2 ml-4"><InlineMath math="\displaystyle d(x_m, x_n) \leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \leq \sum_{i=n}^{m-1} k^i d(x_1, x_0) \leq \frac{k^n}{1 - k}\, d(x_1, x_0)" /></p>
                         <p>である。<InlineMath math="k < 1" /> なので右辺は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束し、<InlineMath math="\{x_n\}" /> はコーシー列である。<InlineMath math="X" /> は完備なので <InlineMath math="x = \lim x_n" /> が存在する。縮小写像は連続であるから（Proposition 10.4-1）、<InlineMath math="f(x) = \lim f(x_n) = \lim x_{n+1} = x" /> となり、<InlineMath math="x" /> は不動点である。</p>
                         <p className="mt-2">一意性：<InlineMath math="x, y" /> がともに不動点とすると、<InlineMath math="d(x, y) = d(f(x), f(y)) \leq k\, d(x, y)" /> より <InlineMath math="(1 - k)\, d(x, y) \leq 0" /> である。<InlineMath math="1 - k > 0" /> なので <InlineMath math="d(x, y) = 0" />、すなわち <InlineMath math="x = y" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -128,7 +128,7 @@ export default function Exercises2_5_Chapter10() {
                     <ExerciseSolution>
                         <p><InlineMath math="X" /> を孤立点をもたない空でない完備距離空間とし、<InlineMath math="X" /> が可算であると仮定して矛盾を導く。<InlineMath math="X" /> は空でなく、孤立点をもたないので有限集合ではない（有限の距離空間は離散位相をもち、すべての点が孤立点となるため）。したがって <InlineMath math="X = \{x_1, x_2, \dots\}" /> と番号づけられる。</p>
                         <p className="mt-2">距離空間はハウスドルフ空間であるから（Proposition 9.2-2）、1点集合 <InlineMath math="\{x_n\}" /> は閉集合である（Proposition 6.1-1）。したがって <InlineMath math="\overline{\{x_n\}} = \{x_n\}" /> である。<InlineMath math="x_n" /> は孤立点でないので <InlineMath math="\{x_n\}" /> は開集合でなく、その内部は <InlineMath math="\mathrm{Int}(\{x_n\}) = \emptyset" /> である。よって <InlineMath math="\{x_n\}" /> は疎集合である（Definition 10.6-1 (1)）。</p>
-                        <p className="mt-2">このとき <InlineMath math="X = \bigcup_{n} \{x_n\}" /> は可算個の疎集合の和集合であるから、<InlineMath math="X" /> は第一類集合である。これは、空でない完備距離空間が第二類集合であるというベールのカテゴリー定理（Theorem 10.6-1）に矛盾する。したがって <InlineMath math="X" /> は非可算である。</p>
+                        <p className="mt-2">このとき <InlineMath math="\displaystyle X = \bigcup_{n} \{x_n\}" /> は可算個の疎集合の和集合であるから、<InlineMath math="X" /> は第一類集合である。これは、空でない完備距離空間が第二類集合であるというベールのカテゴリー定理（Theorem 10.6-1）に矛盾する。したがって <InlineMath math="X" /> は非可算である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

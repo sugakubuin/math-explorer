@@ -127,7 +127,10 @@ export default function VectorDefinition() {
                     <p>
                         <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、
                         <strong>全ての</strong> <InlineMath math="i = 1, 2, \ldots, n" /> について
-                        <InlineMath math="a_i = b_i" /> が成り立つとき、<InlineMath math="\mathbf{a} = \mathbf{b}" /> と書き、
+                    </p>
+                    <BlockMath math="a_i = b_i" />
+                    <p>
+                        が成り立つとき、<InlineMath math="\mathbf{a} = \mathbf{b}" /> と書き、
                         <InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{b}" /> は<strong>等しい</strong>という。
                     </p>
                 </ContentBox>

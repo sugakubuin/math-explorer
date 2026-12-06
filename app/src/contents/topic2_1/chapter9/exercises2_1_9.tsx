@@ -18,7 +18,7 @@ export default function Exercises2_1_Chapter9() {
                 <ExerciseProblem chapterId="9" number={2}>
                     <p>正規直交基底 <InlineMath math="\{\boldsymbol{u}_1, \ldots, \boldsymbol{u}_n\}" /> に関するフーリエ係数による座標表示とパーセヴァルの等式を述べよ。また、問題 9.1 の基底で <InlineMath math="\boldsymbol{v} = (3, 1)" /> について両方を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>任意の <InlineMath math="\boldsymbol{v}" /> は <InlineMath math="\boldsymbol{v} = \sum_{i=1}^n \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle\boldsymbol{u}_i" /> と表され（Proposition 9.1-2）、<InlineMath math="\|\boldsymbol{v}\|^2 = \sum_{i=1}^n |\langle \boldsymbol{v}, \boldsymbol{u}_i \rangle|^2" /> が成り立つ（Proposition 9.1-3）。</p>
+                        <p>任意の <InlineMath math="\boldsymbol{v}" /> は <InlineMath math="\displaystyle \boldsymbol{v} = \sum_{i=1}^n \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle\boldsymbol{u}_i" /> と表され（Proposition 9.1-2）、<InlineMath math="\displaystyle \|\boldsymbol{v}\|^2 = \sum_{i=1}^n |\langle \boldsymbol{v}, \boldsymbol{u}_i \rangle|^2" /> が成り立つ（Proposition 9.1-3）。</p>
                         <p className="mt-2"><InlineMath math="\langle \boldsymbol{v}, \boldsymbol{u}_1 \rangle = \frac{4}{\sqrt{2}} = 2\sqrt{2}" />、<InlineMath math="\langle \boldsymbol{v}, \boldsymbol{u}_2 \rangle = \frac{2}{\sqrt{2}} = \sqrt{2}" /> である。<InlineMath math="2\sqrt{2}\boldsymbol{u}_1 + \sqrt{2}\boldsymbol{u}_2 = (2, 2) + (1, -1) = (3, 1)" /> であり、<InlineMath math="8 + 2 = 10 = \|\boldsymbol{v}\|^2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -48,9 +48,9 @@ export default function Exercises2_1_Chapter9() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> に内積 <InlineMath math="\langle p, q \rangle = \int_{-1}^1 p(x)q(x)\,dx" /> を入れる。基底 <InlineMath math="1, x, x^2" /> にグラム＝シュミットの方法を適用し、直交基底（正規化はしない）を求めよ。</p>
+                    <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> に内積 <InlineMath math="\displaystyle \langle p, q \rangle = \int_{-1}^1 p(x)q(x)\,dx" /> を入れる。基底 <InlineMath math="1, x, x^2" /> にグラム＝シュミットの方法を適用し、直交基底（正規化はしない）を求めよ。</p>
                     <ExerciseSolution>
-                        <p>正規化しない形で、<InlineMath math="p_k = v_k - \sum_{i<k} \frac{\langle v_k, p_i \rangle}{\langle p_i, p_i \rangle}p_i" /> と順に定める（Theorem 9.2-1）。</p>
+                        <p>正規化しない形で、<InlineMath math="\displaystyle p_k = v_k - \sum_{i<k} \frac{\langle v_k, p_i \rangle}{\langle p_i, p_i \rangle}p_i" /> と順に定める（Theorem 9.2-1）。</p>
                         <p className="mt-2"><InlineMath math="p_0 = 1" /> である。<InlineMath math="\langle x, 1 \rangle = 0" /> なので <InlineMath math="p_1 = x" /> である。<InlineMath math="\langle x^2, 1 \rangle = \frac{2}{3}" />、<InlineMath math="\langle 1, 1 \rangle = 2" />、<InlineMath math="\langle x^2, x \rangle = 0" /> なので</p>
                         <BlockMath math="p_2 = x^2 - \frac{2/3}{2} \cdot 1 = x^2 - \frac{1}{3}" />
                         <p className="mt-2">である（Example 9.3-2）。よって直交基底は <InlineMath math="\left\{1,\ x,\ x^2 - \frac{1}{3}\right\}" /> である。</p>
@@ -85,11 +85,11 @@ export default function Exercises2_1_Chapter9() {
                     <BlockMath math="\sum_{i=1}^k \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle^2 \leq \|\boldsymbol{v}\|^2" />
                     <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" />、<InlineMath math="\boldsymbol{p} = \sum_{i=1}^k c_i\boldsymbol{u}_i" />、<InlineMath math="\boldsymbol{w} = \boldsymbol{v} - \boldsymbol{p}" /> とおく。各 <InlineMath math="j" /> について、正規直交性（Definition 9.1-1）より</p>
+                        <p><InlineMath math="c_i = \langle \boldsymbol{v}, \boldsymbol{u}_i \rangle" />、<InlineMath math="\displaystyle \boldsymbol{p} = \sum_{i=1}^k c_i\boldsymbol{u}_i" />、<InlineMath math="\boldsymbol{w} = \boldsymbol{v} - \boldsymbol{p}" /> とおく。各 <InlineMath math="j" /> について、正規直交性（Definition 9.1-1）より</p>
                         <BlockMath math="\langle \boldsymbol{w}, \boldsymbol{u}_j \rangle = c_j - \sum_{i=1}^k c_i\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = c_j - c_j = 0" />
                         <p className="mt-2">なので、<InlineMath math="\boldsymbol{w}" /> は <InlineMath math="\boldsymbol{p}" /> と直交する。ピタゴラスの定理（Proposition 8.4-1）より</p>
                         <BlockMath math="\|\boldsymbol{v}\|^2 = \|\boldsymbol{p}\|^2 + \|\boldsymbol{w}\|^2 \geq \|\boldsymbol{p}\|^2" />
-                        <p className="mt-2">である。<InlineMath math="\|\boldsymbol{p}\|^2 = \sum_{i,j} c_ic_j\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = \sum_{i=1}^k c_i^2" /> なので、主張を得る。<InlineMath math="k = \dim V" /> で基底になる場合が、パーセヴァルの等式（Proposition 9.1-3）である。</p>
+                        <p className="mt-2">である。<InlineMath math="\displaystyle \|\boldsymbol{p}\|^2 = \sum_{i,j} c_ic_j\langle \boldsymbol{u}_i, \boldsymbol{u}_j \rangle = \sum_{i=1}^k c_i^2" /> なので、主張を得る。<InlineMath math="k = \dim V" /> で基底になる場合が、パーセヴァルの等式（Proposition 9.1-3）である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -109,7 +109,7 @@ export default function Exercises2_1_Chapter9() {
                 <ExerciseProblem chapterId="9" number={10}>
                     <p><InlineMath math="\{\boldsymbol{u}_1, \ldots, \boldsymbol{u}_n\}" /> を実内積空間 <InlineMath math="V" /> の正規直交基底とし、線形変換 <InlineMath math="T: V \to V" /> のこの基底に関する表現行列を <InlineMath math="A = (a_{ij})" /> とする。このとき <InlineMath math="a_{ij} = \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>表現行列の定義（Definition 3.4-1）より、<InlineMath math="T\boldsymbol{u}_j = \sum_{k=1}^n a_{kj}\boldsymbol{u}_k" /> である。一方、フーリエ係数による座標表示（Proposition 9.1-2）より</p>
+                        <p>表現行列の定義（Definition 3.4-1）より、<InlineMath math="\displaystyle T\boldsymbol{u}_j = \sum_{k=1}^n a_{kj}\boldsymbol{u}_k" /> である。一方、フーリエ係数による座標表示（Proposition 9.1-2）より</p>
                         <BlockMath math="T\boldsymbol{u}_j = \sum_{i=1}^n \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle\boldsymbol{u}_i" />
                         <p className="mt-2">である。基底による表示は一意なので（Proposition 2.3-1）、係数を比較して <InlineMath math="a_{ij} = \langle T\boldsymbol{u}_j, \boldsymbol{u}_i \rangle" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

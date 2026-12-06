@@ -25,7 +25,7 @@ export default function Exercises3_5_Chapter8() {
                 <ExerciseProblem chapterId="8" number={3}>
                     <p>単位円板で <InlineMath math="\Delta u = 1" />、境界で <InlineMath math="\partial u/\partial r = c" />（定数）とする。解が存在するための <InlineMath math="c" /> の値を求め、そのときの解をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>適合条件（Theorem 8.3-1）は <InlineMath math="\int_\Omega 1\,dx = \pi" /> と <InlineMath math="\int_{\partial\Omega}c\,dS = 2\pi c" /> が等しいことなので、<InlineMath math="c = 1/2" /> である。<InlineMath math="u = r^2/4" /> は <InlineMath math="\Delta u = u_{rr} + u_r/r = 1/2 + 1/2 = 1" />、<InlineMath math="u_r = r/2 = 1/2" />（<InlineMath math="r = 1" />）を満たすので、解は <InlineMath math="u = (x^2 + y^2)/4 + C" />（<InlineMath math="C" /> は任意定数）である。</p>
+                        <p>適合条件（Theorem 8.3-1）は <InlineMath math="\displaystyle \int_\Omega 1\,dx = \pi" /> と <InlineMath math="\displaystyle \int_{\partial\Omega}c\,dS = 2\pi c" /> が等しいことなので、<InlineMath math="c = 1/2" /> である。<InlineMath math="u = r^2/4" /> は <InlineMath math="\Delta u = u_{rr} + u_r/r = 1/2 + 1/2 = 1" />、<InlineMath math="u_r = r/2 = 1/2" />（<InlineMath math="r = 1" />）を満たすので、解は <InlineMath math="u = (x^2 + y^2)/4 + C" />（<InlineMath math="C" /> は任意定数）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
@@ -58,7 +58,7 @@ export default function Exercises3_5_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>単位円板のポアソン核 <InlineMath math="P(x, y) = \frac{1 - |x|^2}{2\pi|x - y|^2}" />（<InlineMath math="|x| < 1" />、<InlineMath math="|y| = 1" />）について、<InlineMath math="\int_{|y|=1}P(x, y)\,dS_y = 1" /> であることを、ディリクレ問題の解の一意性を使って示せ。また <InlineMath math="x = (1/2, 0)" /> のとき、<InlineMath math="y = (1, 0)" /> と <InlineMath math="y = (-1, 0)" /> での <InlineMath math="P" /> の値を求めよ。</p>
+                    <p>単位円板のポアソン核 <InlineMath math="P(x, y) = \frac{1 - |x|^2}{2\pi|x - y|^2}" />（<InlineMath math="|x| < 1" />、<InlineMath math="|y| = 1" />）について、<InlineMath math="\displaystyle \int_{|y|=1}P(x, y)\,dS_y = 1" /> であることを、ディリクレ問題の解の一意性を使って示せ。また <InlineMath math="x = (1/2, 0)" /> のとき、<InlineMath math="y = (1, 0)" /> と <InlineMath math="y = (-1, 0)" /> での <InlineMath math="P" /> の値を求めよ。</p>
                     <ExerciseSolution>
                         <p>境界値 <InlineMath math="g = 1" /> のディリクレ問題の解は <InlineMath math="u \equiv 1" /> で、Theorem 8.5-1 と Example 8.5-4 から <InlineMath math="u(x) = \int P(x, y)\cdot 1\,dS_y" /> なので、積分は 1 である。</p>
                         <p><InlineMath math="1 - |x|^2 = 3/4" /> で、<InlineMath math="|x - y|^2" /> は <InlineMath math="y = (1, 0)" /> で <InlineMath math="1/4" />、<InlineMath math="y = (-1, 0)" /> で <InlineMath math="9/4" /> なので</p>
@@ -96,7 +96,7 @@ export default function Exercises3_5_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p><InlineMath math="\Omega" /> を滑らかな境界を持つ有界な開集合、<InlineMath math="g" /> を <InlineMath math="\partial\Omega" /> 上の関数とし、<InlineMath math="u \in C^2(\bar{\Omega})" /> を <InlineMath math="\Delta u = 0" />、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" />）の解とする。<InlineMath math="E[w] = \int_\Omega|\nabla w|^2\,dx" /> とおくとき、<InlineMath math="w = g" />（<InlineMath math="\partial\Omega" />）を満たす任意の <InlineMath math="w \in C^2(\bar{\Omega})" /> について <InlineMath math="E[w] \ge E[u]" /> であり、等号は <InlineMath math="w = u" /> のときに限ることを証明せよ（ディリクレの原理）。</p>
+                    <p><InlineMath math="\Omega" /> を滑らかな境界を持つ有界な開集合、<InlineMath math="g" /> を <InlineMath math="\partial\Omega" /> 上の関数とし、<InlineMath math="u \in C^2(\bar{\Omega})" /> を <InlineMath math="\Delta u = 0" />、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" />）の解とする。<InlineMath math="\displaystyle E[w] = \int_\Omega|\nabla w|^2\,dx" /> とおくとき、<InlineMath math="w = g" />（<InlineMath math="\partial\Omega" />）を満たす任意の <InlineMath math="w \in C^2(\bar{\Omega})" /> について <InlineMath math="E[w] \ge E[u]" /> であり、等号は <InlineMath math="w = u" /> のときに限ることを証明せよ（ディリクレの原理）。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（分解）</b> <InlineMath math="v = w - u" /> とおくと <InlineMath math="v \in C^2(\bar{\Omega})" /> で、境界で <InlineMath math="v = 0" /> である。<InlineMath math="|\nabla w|^2 = |\nabla u|^2 + 2\nabla u\cdot\nabla v + |\nabla v|^2" /> から</p>
                         <BlockMath math="E[w] = E[u] + 2\int_\Omega\nabla u\cdot\nabla v\,dx + E[v]" />

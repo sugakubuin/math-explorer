@@ -73,10 +73,10 @@ export default function SolidAngleAndInverseSquare() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="V" /> は原点を含まない閉集合なので、<InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> は <InlineMath math="V" /> を含む開集合であり、<InlineMath math="\mathbf{F}" /> はその上で <InlineMath math="C^1" /> 級である。Theorem 6.2-1 と Proposition 6.4-1 より、流束は <InlineMath math="\iiint_V 0\,dV = 0" /> である。</p>
+                <p>(1) <InlineMath math="V" /> は原点を含まない閉集合なので、<InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> は <InlineMath math="V" /> を含む開集合であり、<InlineMath math="\mathbf{F}" /> はその上で <InlineMath math="C^1" /> 級である。Theorem 6.2-1 と Proposition 6.4-1 より、流束は <InlineMath math="\displaystyle \iiint_V 0\,dV = 0" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="V_\varepsilon" /> は原点を含まないので、(1) と同様に <InlineMath math="V_\varepsilon" /> の境界を通る外向き流束は <InlineMath math="0" /> である。<InlineMath math="V_\varepsilon" /> の境界は <InlineMath math="\partial V" /> と球面 <InlineMath math="S_\varepsilon = \{r = \varepsilon\}" /> からなり、<InlineMath math="S_\varepsilon" /> 上での <InlineMath math="V_\varepsilon" /> の外向き法線は原点を向く <InlineMath math="-\hat{\mathbf{e}}_r" /> である。よって</p>
                 <BlockMath math="0 = \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} - \iint_{S_\varepsilon} \mathbf{F} \cdot \hat{\mathbf{e}}_r\,dS" />
-                <p className="mt-2">である。Example 6.4-1 (1) より第2項の積分は <InlineMath math="4\pi" /> なので、<InlineMath math="\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = 4\pi" /> である。</p>
+                <p className="mt-2">である。Example 6.4-1 (1) より第2項の積分は <InlineMath math="4\pi" /> なので、<InlineMath math="\displaystyle \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = 4\pi" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -109,7 +109,7 @@ export default function SolidAngleAndInverseSquare() {
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>立体角は <InlineMath math="\Omega = \iint_S \mathbf{r} \cdot \mathbf{n}/r^3\,dS" /> であり、単位球面に投影した部分の面積に等しい。球冠の立体角は <InlineMath math="2\pi(1 - \cos\alpha)" />、全空間は <InlineMath math="4\pi" /> である。</li>
+                    <li>立体角は <InlineMath math="\displaystyle \Omega = \iint_S \mathbf{r} \cdot \mathbf{n}/r^3\,dS" /> であり、単位球面に投影した部分の面積に等しい。球冠の立体角は <InlineMath math="2\pi(1 - \cos\alpha)" />、全空間は <InlineMath math="4\pi" /> である。</li>
                     <li><InlineMath math="\mathbf{r}/r^3" /> は原点以外で発散が <InlineMath math="0" /> である。</li>
                     <li>閉曲面を通る <InlineMath math="\mathbf{r}/r^3" /> の流束は、原点が内部にあれば <InlineMath math="4\pi" />、外部にあれば <InlineMath math="0" /> である。証明では原点のまわりの小球をくり抜いて発散定理を使う。</li>
                 </ul>

@@ -31,7 +31,7 @@ export default function CauchySequencesAndCompletion() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-2 (コーシー列でない例)">
-                <p><InlineMath math="a_n = (-1)^n" /> は、<InlineMath math="\varepsilon = 1" /> に対して、どんな <InlineMath math="N" /> をとっても <InlineMath math="m = N" />、<InlineMath math="n = N + 1" /> で <InlineMath math="|a_m - a_n| = 2 \ge \varepsilon" /> となるので、コーシー列でない。また調和級数の部分和 <InlineMath math="S_n = \sum_{k=1}^n 1/k" /> は、</p>
+                <p><InlineMath math="a_n = (-1)^n" /> は、<InlineMath math="\varepsilon = 1" /> に対して、どんな <InlineMath math="N" /> をとっても <InlineMath math="m = N" />、<InlineMath math="n = N + 1" /> で <InlineMath math="|a_m - a_n| = 2 \ge \varepsilon" /> となるので、コーシー列でない。また調和級数の部分和 <InlineMath math="\displaystyle S_n = \sum_{k=1}^n 1/k" /> は、</p>
                 <BlockMath math="|S_{2n} - S_n| = \sum_{k=n+1}^{2n} 1/k \ge n \cdot \dfrac{1}{2n} = \dfrac{1}{2}" />
                 <p className="mt-2">であるから、<InlineMath math="\varepsilon = 1/2" /> に対して条件を満たす <InlineMath math="N" /> がなく、コーシー列でない。</p>
             </ContentBox>

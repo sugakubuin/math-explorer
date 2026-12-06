@@ -6,262 +6,116 @@ export default function Exercises3_9_Chapter2() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        整数係数多項式環 <InlineMath math="R = \mathbb{Z}[x]" /> において、以下の部分集合 <InlineMath math="I" /> が <InlineMath math="R" /> のイデアルであることを定義に従って示せ。
-                    </p>
-                    <BlockMath math="I = \{ f(x) \in \mathbb{Z}[x] \mid f(0) \text{ は偶数} \}" />
+                    <p>次の部分集合が、指定された環のイデアルかどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\mathbb{Z}[x]" /> の部分集合 <InlineMath math="\{f \in \mathbb{Z}[x] \mid f(0) \text{ は偶数}\}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\mathbb{Q}" /> の部分集合 <InlineMath math="\mathbb{Z}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\mathbb{R}[x]" /> の部分集合 <InlineMath math="\{f \mid \deg f \leq 1\} \cup \{0\}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            イデアルの2つの条件（Definition 2.1-1）を確認する。
-                        </p>
-                        <p className="mt-4">
-                            <b>1. 加法部分群であること：</b><br />
-                            <InlineMath math="f, g \in I" /> とすると、<InlineMath math="f(0), g(0)" /> はともに偶数である。
-                            このとき <InlineMath math="(f-g)(0) = f(0) - g(0)" /> も偶数同士の差なので偶数である。よって <InlineMath math="f-g \in I" />。
-                        </p>
-                        <p className="mt-4">
-                            <b>2. 吸収律を満たすこと：</b><br />
-                            任意の <InlineMath math="r(x) \in \mathbb{Z}[x]" /> と <InlineMath math="f(x) \in I" /> をとる。
-                            積の定義より <InlineMath math="(rf)(0) = r(0)f(0)" /> である。
-                            <InlineMath math="f(0)" /> は偶数なので、整数 <InlineMath math="r(0)" /> を掛けても <InlineMath math="r(0)f(0)" /> は偶数である。
-                            よって <InlineMath math="rf \in I" /> が成り立つ。
-                        </p>
-                        <p>
-                            以上より、<InlineMath math="I" /> は <InlineMath math="\mathbb{Z}[x]" /> のイデアルである。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) イデアルである。<InlineMath math="0" /> を含み、<InlineMath math="f(0), g(0)" /> が偶数なら <InlineMath math="(f - g)(0)" /> も偶数であり、任意の <InlineMath math="h" /> について <InlineMath math="(hf)(0) = h(0)f(0)" /> も偶数である（Proposition 2.1-1）。これは <InlineMath math="(2, x)" /> に等しい（Example 2.2-2）。</p>
+                        <p className="mt-4">(2) イデアルでない。<InlineMath math="1 \in \mathbb{Z}" /> は <InlineMath math="\mathbb{Q}" /> の単元なので、イデアルなら <InlineMath math="\mathbb{Q}" /> 全体になるはずである（Proposition 2.1-2）。具体的には <InlineMath math="\tfrac{1}{2} \cdot 1 \notin \mathbb{Z}" /> である。</p>
+                        <p className="mt-4">(3) イデアルでない。加法部分群ではあるが、<InlineMath math="x \cdot x = x^2" /> は次数 2 なので、環の元との積で閉じない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        整数環 <InlineMath math="\mathbb{Z}" /> において、イデアル <InlineMath math="I = (4)" /> と <InlineMath math="J = (10)" /> を考える。イデアルの演算（Definition 2.2-2）に基づき、以下のイデアルを主イデアルの形で求めよ。
-                        <br />(1) <InlineMath math="I + J" />
-                        <br />(2) <InlineMath math="I \cap J" />
-                        <br />(3) <InlineMath math="IJ" />
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}" /> のイデアル <InlineMath math="I = (6)" />、<InlineMath math="J = (15)" /> について、<InlineMath math="I + J" />、<InlineMath math="IJ" />、<InlineMath math="I \cap J" /> を求め、<InlineMath math="IJ \subset I \cap J" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 2.2-2 での性質を利用する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li>(1) <b>和 <InlineMath math="I + J" /></b>：<InlineMath math="(4) + (10) = (\gcd(4, 10)) = (2)" />。</li>
-                            <li>(2) <b>共通部分 <InlineMath math="I \cap J" /></b>：<InlineMath math="(4) \cap (10) = (\mathrm{lcm}(4, 10)) = (20)" />。</li>
-                            <li>(3) <b>積 <InlineMath math="IJ" /></b>：<InlineMath math="(4)(10) = (4 \cdot 10) = (40)" />。</li>
-                        </ul>
+                        <p><InlineMath math="\gcd(6, 15) = 3" />、<InlineMath math="\mathrm{lcm}(6, 15) = 30" /> なので、<InlineMath math="I + J = (3)" />、<InlineMath math="IJ = (90)" />、<InlineMath math="I \cap J = (30)" /> である（Example 2.2-3）。実際 <InlineMath math="3 = 6 \cdot 3 + 15 \cdot (-1) \in I + J" /> である。<InlineMath math="90" /> は <InlineMath math="30" /> の倍数なので <InlineMath math="(90) \subset (30)" /> であり、<InlineMath math="30 \notin (90)" /> なので真の包含である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        環 <InlineMath math="R" /> とそのイデアル <InlineMath math="I" /> に対して、剰余環 <InlineMath math="R/I" /> の演算が well-defined であることを Proposition 2.3-1 の証明を参考に、加法の場合について示せ。
-                        すなわち、<InlineMath math="a_1 + I = a_2 + I" /> かつ <InlineMath math="b_1 + I = b_2 + I" /> ならば <InlineMath math="(a_1 + b_1) + I = (a_2 + b_2) + I" /> であることを示せ。
-                    </p>
+                    <p>次の環の標数を求めよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/6\mathbb{Z}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="(\mathbb{Z}/3\mathbb{Z})[x]" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            仮定より <InlineMath math="a_1 - a_2 \in I" /> かつ <InlineMath math="b_1 - b_2 \in I" /> である。
-                            加法の結果の差を計算すると、
-                        </p>
-                        <BlockMath math="(a_1 + b_1) - (a_2 + b_2) = (a_1 - a_2) + (b_1 - b_2)" />
-                        <p>
-                            となる。<InlineMath math="I" /> は加法について部分群であるため、<InlineMath math="I" /> の元同士の和も <InlineMath math="I" /> に属する。
-                            したがって <InlineMath math="(a_1 + b_1) - (a_2 + b_2) \in I" />。
-                        </p>
-                        <p>
-                            剰余類の定義（Definition 2.3-1）より、これは <InlineMath math="(a_1 + b_1) + I = (a_2 + b_2) + I" /> であることを意味する。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="n \cdot (1, 1) = (\bar{n}, \bar{n}) = 0" /> となるのは <InlineMath math="4 \mid n" /> かつ <InlineMath math="6 \mid n" /> のときなので、最小の <InlineMath math="n" /> は <InlineMath math="\mathrm{lcm}(4, 6) = 12" /> であり、標数は <InlineMath math="12" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="n \cdot 1" /> は定数多項式 <InlineMath math="\bar{n}" /> なので、標数は <InlineMath math="3" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="n \cdot (1, 1) = (n, \bar{n})" /> の第 1 成分は <InlineMath math="n \neq 0" /> なら <InlineMath math="0" /> でないので、標数は <InlineMath math="0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        環 <InlineMath math="R" /> の 2 つのイデアル <InlineMath math="I, J" /> に対して、その共通部分 <InlineMath math="I \cap J" /> も <InlineMath math="R" /> のイデアルであることを証明せよ。
-                    </p>
+                    <p>第一同型定理を用いて <InlineMath math="\mathbb{Z}[x]/(x^2 + 1) \cong \mathbb{Z}[i]" /> を示せ。ただし、モニック多項式による割り算（<InlineMath math="f = q(x^2 + 1) + a + bx" />、<InlineMath math="a, b \in \mathbb{Z}" />）ができることは使ってよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.1-1 の条件を確認する。
-                        </p>
-                        <p className="mt-4">
-                            <b>1. 加法部分群であること：</b><br />
-                            <InlineMath math="x, y \in I \cap J" /> とすると、<InlineMath math="x, y \in I" /> かつ <InlineMath math="x, y \in J" /> である。
-                            <InlineMath math="I, J" /> はイデアルなので加法について閉じているため、<InlineMath math="x-y \in I" /> かつ <InlineMath math="x-y \in J" />。
-                            よって <InlineMath math="x-y \in I \cap J" /> となり、加法部分群となる。
-                        </p>
-                        <p className="mt-4">
-                            <b>2. 吸収律を満たすこと：</b><br />
-                            任意の <InlineMath math="r \in R" /> と <InlineMath math="x \in I \cap J" /> をとる。
-                            <InlineMath math="x \in I" /> かつ <InlineMath math="x \in J" /> である。<InlineMath math="I, J" /> はイデアルなので吸収律より、
-                            <InlineMath math="rx \in I" /> かつ <InlineMath math="rx \in J" />。
-                            よって <InlineMath math="rx \in I \cap J" />。
-                        </p>
-                        <p>
-                            以上より、共通部分 <InlineMath math="I \cap J" /> はイデアルである。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\varphi : \mathbb{Z}[x] \to \mathbb{Z}[i]" />、<InlineMath math="f \mapsto f(i)" /> は環準同型であり、<InlineMath math="\varphi(a + bx) = a + bi" /> より全射である。<InlineMath math="x^2 + 1 \in \ker\varphi" /> なので <InlineMath math="(x^2 + 1) \subset \ker\varphi" /> である。逆に <InlineMath math="f \in \ker\varphi" /> を <InlineMath math="f = q(x^2 + 1) + a + bx" /> と割ると、<InlineMath math="0 = f(i) = a + bi" /> より <InlineMath math="a = b = 0" /> なので <InlineMath math="f \in (x^2 + 1)" /> である。よって <InlineMath math="\ker\varphi = (x^2 + 1)" /> であり、Theorem 2.4-1 より <InlineMath math="\mathbb{Z}[x]/(x^2 + 1) \cong \mathbb{Z}[i]" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        可換環 <InlineMath math="R" /> のイデアル <InlineMath math="I, J" /> について、常に <InlineMath math="IJ \subset I \cap J" /> が成り立つことを示せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}[i]/(1 + i) \cong \mathbb{Z}/2\mathbb{Z}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            イデアル積 <InlineMath math="IJ" /> は、有限和 <InlineMath math="\sum a_k b_k" />（<InlineMath math="a_k \in I, b_k \in J" />）の元からなる。
-                        </p>
-                        <p>
-                            任意の元 <InlineMath math="a \in I, b \in J" /> について、イデアルの吸収律（Definition 2.1-1）を考えると：
-                        </p>
-                        <ul className="list-disc list-inside ml-4">
-                            <li><InlineMath math="a \in I, b \in R" /> なので <InlineMath math="ab \in I" /></li>
-                            <li><InlineMath math="a \in R, b \in J" /> なので <InlineMath math="ab \in J" /></li>
-                        </ul>
-                        <p>
-                            したがって <InlineMath math="ab \in I \cap J" /> である。
-                            イデアル <InlineMath math="I \cap J" /> は加法について閉じているため、これらの有限和 <InlineMath math="\sum a_k b_k" /> も <InlineMath math="I \cap J" /> に属する。
-                        </p>
-                        <p>
-                            よって <InlineMath math="IJ \subset I \cap J" /> が成り立つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="I = (1 + i)" /> とし、<InlineMath math="\psi : \mathbb{Z} \to \mathbb{Z}[i]/I" />、<InlineMath math="n \mapsto n + I" /> を考える。<InlineMath math="i - (-1) = 1 + i \in I" /> より <InlineMath math="i \equiv -1 \pmod I" /> なので、<InlineMath math="a + bi \equiv a - b \pmod I" /> となり、<InlineMath math="\psi" /> は全射である。</p>
+                        <p className="mt-4">核は <InlineMath math="\mathbb{Z} \cap I" /> である。<InlineMath math="2 = (1 + i)(1 - i) \in I" /> なので <InlineMath math="2\mathbb{Z} \subset \mathbb{Z} \cap I" /> である。逆に整数 <InlineMath math="n" /> が <InlineMath math="n = (1 + i)(a + bi)" /> と書けたとすると、絶対値の 2 乗をとって <InlineMath math="n^2 = 2(a^2 + b^2)" /> となるので <InlineMath math="n^2" /> は偶数、よって <InlineMath math="n" /> は偶数である。したがって <InlineMath math="\ker\psi = 2\mathbb{Z}" /> であり、第一同型定理より <InlineMath math="\mathbb{Z}[i]/(1 + i) \cong \mathbb{Z}/2\mathbb{Z}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        有理数係数多項式環 <InlineMath math="\mathbb{Q}[x]" /> から <InlineMath math="\mathbb{Q}" /> への準同型写像（代入準同型）<InlineMath math="\phi: \mathbb{Q}[x] \to \mathbb{Q}" /> を <InlineMath math="\phi(f(x)) = f(1)" /> で定める。
-                        第一同型定理（Theorem 2.4-1）を用いて、同型 <InlineMath math="\mathbb{Q}[x]/(x-1) \cong \mathbb{Q}" /> を示せ。
-                    </p>
+                    <p>中国剰余定理の証明の方法で、連立合同式 <InlineMath math="x \equiv 1 \pmod 4" />、<InlineMath math="x \equiv 2 \pmod 5" />、<InlineMath math="x \equiv 3 \pmod 7" /> を解け。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>像（Image）：</b> 任意の <InlineMath math="q \in \mathbb{Q}" /> に対して、定数多項式 <InlineMath math="f(x) = q" /> を選べば <InlineMath math="\phi(f) = q" /> となる。よって <InlineMath math="\mathrm{Im}(\phi) = \mathbb{Q}" /> である。
-                            </li>
-                            <li>
-                                <b>核（Kernel）：</b> <InlineMath math="\ker \phi = \{ f(x) \in \mathbb{Q}[x] \mid f(1) = 0 \}" /> である。
-                                イン数定理より、有理係数多項式 <InlineMath math="f(x)" /> が <InlineMath math="f(1) = 0" /> を満たすことと、<InlineMath math="f(x)" /> が <InlineMath math="x-1" /> で割り切れることは同値である。
-                                したがって <InlineMath math="\ker \phi = (x-1)" /> である。
-                            </li>
-                        </ul>
-                        <p className="mt-2">
-                            第一同型定理 <InlineMath math="R/\ker \phi \cong \mathrm{Im}(\phi)" /> を適用すると、
-                            <BlockMath math="\mathbb{Q}[x]/(x-1) \cong \mathbb{Q}" />
-                            が得られる。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>法の積は <InlineMath math="140" /> である。第 <InlineMath math="i" /> の法で <InlineMath math="1" />、他の法で <InlineMath math="0" /> となる元 <InlineMath math="e_i" /> を求める。</p>
+                        <p className="mt-4"><InlineMath math="e_1" /> は <InlineMath math="35" /> の倍数で <InlineMath math="4" /> を法として <InlineMath math="1" />：<InlineMath math="35 \equiv 3" />、<InlineMath math="3 \cdot 3 = 9 \equiv 1" /> より <InlineMath math="e_1 = 105" />。<InlineMath math="e_2" /> は <InlineMath math="28" /> の倍数で <InlineMath math="5" /> を法として <InlineMath math="1" />：<InlineMath math="28 \equiv 3" />、<InlineMath math="3 \cdot 2 = 6 \equiv 1" /> より <InlineMath math="e_2 = 56" />。<InlineMath math="e_3" /> は <InlineMath math="20" /> の倍数で <InlineMath math="7" /> を法として <InlineMath math="1" />：<InlineMath math="20 \equiv 6" />、<InlineMath math="6 \cdot 6 = 36 \equiv 1" /> より <InlineMath math="e_3 = 120" />。</p>
+                        <BlockMath math="\begin{aligned} x &= 1 \cdot 105 + 2 \cdot 56 + 3 \cdot 120 \\ &= 577 \equiv 17 \pmod{140} \end{aligned}" />
+                        <p>確かめると <InlineMath math="17 = 4 \cdot 4 + 1 = 3 \cdot 5 + 2 = 2 \cdot 7 + 3" /> である。解は <InlineMath math="x \equiv 17 \pmod{140}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        第三同型定理（Theorem 2.5-2）を用いて、剰余環 <InlineMath math="(\mathbb{Z}/12\mathbb{Z}) / (\bar{4})" /> がどのような既知の環と同型か答えよ（ただし <InlineMath math="(\bar{4})" /> は <InlineMath math="\bar{4}" /> で生成される <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> のイデアル）。
-                    </p>
+                    <p>(1) 体 <InlineMath math="F" /> から零環でない環 <InlineMath math="S" /> への環準同型は単射であることを示せ。</p>
+                    <p className="mt-2">(2) 環準同型 <InlineMath math="\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="R = \mathbb{Z}" />、<InlineMath math="I = (12)" />、<InlineMath math="J = (4)" /> とおくと、明らかに <InlineMath math="I \subset J" /> である。
-                        </p>
-                        <p>
-                            第三同型定理 <InlineMath math="(R/I) / (J/I) \cong R/J" /> を適用すると、
-                        </p>
-                        <BlockMath math="(\mathbb{Z}/(12)) / ((4)/(12)) \cong \mathbb{Z}/(4)" />
-                        <p>
-                            ここで、左辺の分母 <InlineMath math="(4)/(12)" /> は、<InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> において <InlineMath math="4" /> によって生成されるイデアル <InlineMath math="(\bar{4})" /> に相当する。
-                        </p>
-                        <p>
-                            よって、求める環は <InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> と同型である。
-                        </p>
+                        <p>(1) <InlineMath math="f : F \to S" /> の核は <InlineMath math="F" /> のイデアルなので、<InlineMath math="(0)" /> または <InlineMath math="F" /> である（Example 2.1-3）。<InlineMath math="\ker f = F" /> なら <InlineMath math="1 = f(1) = 0" /> となり、<InlineMath math="S" /> は零環になって仮定に反する。よって <InlineMath math="\ker f = (0)" /> で、<InlineMath math="f" /> は単射である（Proposition 2.4-1）。</p>
+                        <p className="mt-4">(2) 環準同型 <InlineMath math="f" /> があったとすると <InlineMath math="f(\bar{1}) = 1" /> なので</p>
+                        <BlockMath math="0 = f(\bar{0}) = f(6 \cdot \bar{1}) = 6 \cdot f(\bar{1}) = 6" />
+                        <p>となり矛盾する。一般に、環準同型 <InlineMath math="R \to S" /> があれば <InlineMath math="S" /> の標数は <InlineMath math="R" /> の標数を割る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        <InlineMath math="\phi: R \to S" /> を環の全射準同型とする。<InlineMath math="I" /> が <InlineMath math="R" /> のイデアルであれば、その像 <InlineMath math="\phi(I)" /> は <InlineMath math="S" /> のイデアルであることを証明せよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> のイデアル <InlineMath math="I, J" /> が <InlineMath math="I + J = R" /> を満たすとき、すべての正の整数 <InlineMath math="m, n" /> について <InlineMath math="I^m + J^n = R" /> であることを証明せよ。ここで <InlineMath math="I^m" /> は <InlineMath math="I" /> の <InlineMath math="m" /> 個の積である。</p>
                     <ExerciseSolution>
-                        <p>
-                            比較：部分環の像が部分環になることは明らかだが、イデアルの像がイデアルになるには写像の「全射性」が重要になる。
-                        </p>
-                        <p className="mt-4">
-                            <b>1. 加法部分群であること：</b><br />
-                            <InlineMath math="y_1, y_2 \in \phi(I)" /> とすると、ある <InlineMath math="x_1, x_2 \in I" /> が存在して <InlineMath math="y_1 = \phi(x_1), y_2 = \phi(x_2)" />。
-                            <InlineMath math="y_1 - y_2 = \phi(x_1) - \phi(x_2) = \phi(x_1 - x_2)" />。
-                            <InlineMath math="I" /> はイデアルなので <InlineMath math="x_1 - x_2 \in I" />。よって <InlineMath math="y_1 - y_2 \in \phi(I)" />。
-                        </p>
-                        <p className="mt-4">
-                            <b>2. 吸収律を満たすこと：</b><br />
-                            任意の <InlineMath math="s \in S" /> と <InlineMath math="y \in \phi(I)" /> をとる。
-                            <InlineMath math="\phi" /> は<b>全射</b>なので、<InlineMath math="\phi(r) = s" /> となる <InlineMath math="r \in R" /> が存在する。
-                            また <InlineMath math="y = \phi(x)" />（<InlineMath math="x \in I" />）とする。
-                            このとき <InlineMath math="sy = \phi(r)\phi(x) = \phi(rx)" />。
-                            イデアルの吸収律（<InlineMath math="I" /> における性質）より <InlineMath math="rx \in I" /> なので、<InlineMath math="sy \in \phi(I)" /> である。
-                        </p>
-                        <p>
-                            よって <InlineMath math="\phi(I)" /> は <InlineMath math="S" /> のイデアルである。
-                        </p>
+                        <p><InlineMath math="a + b = 1" />（<InlineMath math="a \in I" />、<InlineMath math="b \in J" />）とし、<InlineMath math="k = m + n - 1" /> とおく。二項定理より</p>
+                        <BlockMath math="1 = (a + b)^k = \sum_{i=0}^{k} \binom{k}{i} a^i b^{k-i}" />
+                        <p>である。<InlineMath math="i \geq m" /> の項は <InlineMath math="a^i = a^m a^{i-m}" /> を含み <InlineMath math="I^m" /> に属する。<InlineMath math="i \leq m - 1" /> の項は <InlineMath math="k - i \geq n" /> なので <InlineMath math="b^{k-i}" /> を含み <InlineMath math="J^n" /> に属する。よって <InlineMath math="1 \in I^m + J^n" /> であり、Proposition 2.1-2 より <InlineMath math="I^m + J^n = R" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        中国剰余定理（Theorem 2.6-2）の系として、「<InlineMath math="3" /> で割って <InlineMath math="2" /> 余り、<InlineMath math="5" /> で割って <InlineMath math="3" /> 余る」ような整数 <InlineMath math="n" /> は <InlineMath math="15" /> を法として一意であることを示し、具体的にその値を求めよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> の冪零元全体を <InlineMath math="N" /> とする。<InlineMath math="N" /> は <InlineMath math="R" /> のイデアルであり、剰余環 <InlineMath math="R/N" /> は <InlineMath math="0" /> でない冪零元をもたないことを証明せよ。ただし、冪零元の和と、冪零元と任意の元の積が冪零であること（問題 1.9）は使ってよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            整数環 <InlineMath math="\mathbb{Z}" /> とその互いに素なイデアル <InlineMath math="I = (3), J = (5)" /> を考える（<InlineMath math="(3) + (5) = (1)" />）。
-                            中国剰余定理より、
-                            <BlockMath math="\mathbb{Z}/(15) \cong \mathbb{Z}/(3) \times \mathbb{Z}/(5)" />
-                            であり、写像 <InlineMath math="\phi(x) = (x \pmod 3, x \pmod 5)" /> は全単射である。
-                            条件 <InlineMath math="(x \pmod 3, x \pmod 5) = (2, 3)" /> を満たす <InlineMath math="x \in \{0, \dots, 14\}" /> を探す。
-                        </p>
-                        <p>
-                            (1) <InlineMath math="x \equiv 3 \pmod 5" /> より、<InlineMath math="x \in \{3, 8, 13\}" />。
-                            <br />(2) この中で <InlineMath math="x \equiv 8 = 3 \cdot 2 + 2" /> より、<InlineMath math="8 \equiv 2 \pmod 3" /> を満たすのは <InlineMath math="x = 8" /> である。
-                        </p>
-                        <p>
-                            よって、<InlineMath math="x \equiv 8 \pmod{15}" /> である。
-                        </p>
+                        <p><InlineMath math="0 \in N" /> であり、問題 1.9 より <InlineMath math="N" /> は差と <InlineMath math="R" /> の元との積で閉じるので、Proposition 2.1-1 より <InlineMath math="N" /> はイデアルである。</p>
+                        <p className="mt-4"><InlineMath math="\bar{x} \in R/N" /> が冪零、すなわち <InlineMath math="\bar{x}^n = \bar{0}" /> とする。これは <InlineMath math="x^n \in N" /> を意味するので、ある <InlineMath math="m" /> について <InlineMath math="(x^n)^m = x^{nm} = 0" /> である。よって <InlineMath math="x" /> は冪零で <InlineMath math="x \in N" />、すなわち <InlineMath math="\bar{x} = \bar{0}" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        可換環 <InlineMath math="R" /> のイデアル <InlineMath math="I, J" /> が互いに素（<InlineMath math="I + J = R" />）であるとき、それらの自乗イデアルも互いに素（<InlineMath math="I^2 + J^2 = R" />）であることを示せ。（ヒント：二項定理のような展開を考えよ）
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> の元 <InlineMath math="e" /> が <InlineMath math="e^2 = e" /> を満たすとする（冪等元という）。</p>
+                    <BlockMath math="R \cong R/(e) \times R/(1 - e)" />
+                    <p>であることを証明せよ。また <InlineMath math="R = \mathbb{Z}/6\mathbb{Z}" />、<InlineMath math="e = \bar{3}" /> のとき、この同型がどうなるかを述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="I + J = R" /> より、単位元 <InlineMath math="1" /> が <InlineMath math="1 = a + b" /> （<InlineMath math="a \in I, b \in J" />）と書ける。
-                        </p>
-                        <p>
-                            この両辺を 3 乗すると、
-                        </p>
-                        <BlockMath math="1^3 = (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3" />
-                        <p>
-                            項を整理すると：
-                        </p>
-                        <BlockMath math="1 = a^2(a + 3b) + b^2(3a + b)" />
-                        <p>
-                            イデアルの性質より：
-                        </p>
-                        <ul className="list-disc list-inside ml-4">
-                            <li><InlineMath math="a^2 \in I^2" /> であり <InlineMath math="a+3b \in R" /> なので、<InlineMath math="a^2(a+3b) \in I^2" /> である。</li>
-                            <li><InlineMath math="b^2 \in J^2" /> であり <InlineMath math="3a+b \in R" /> なので、<InlineMath math="b^2(3a+b) \in J^2" /> である。</li>
-                        </ul>
-                        <p>
-                            よって <InlineMath math="1" /> はイデアルの和 <InlineMath math="I^2 + J^2" /> の元である。
-                            単位元を含むイデアルは環全体に一致するため（Proposition 2.1-1）、
-                            <InlineMath math="I^2 + J^2 = R" />
-                            が成り立つ。
-                        </p>
+                        <p><InlineMath math="e + (1 - e) = 1" /> なので <InlineMath math="(e) + (1 - e) = R" /> である。Proposition 2.6-1 と積の計算より</p>
+                        <BlockMath math="\begin{aligned} (e) \cap (1 - e) &= (e)(1 - e) = (e - e^2) \\ &= (0) \end{aligned}" />
+                        <p>である（主イデアルの積 <InlineMath math="(a)(b)" /> は <InlineMath math="(ab)" /> に等しい）。中国剰余定理（Theorem 2.6-2）より</p>
+                        <BlockMath math="R \cong R/(0) \cong R/(e) \times R/(1 - e)" />
+                        <p>である。</p>
+                        <p className="mt-4"><InlineMath math="R = \mathbb{Z}/6\mathbb{Z}" />、<InlineMath math="e = \bar{3}" /> では <InlineMath math="\bar{3}^2 = \bar{9} = \bar{3}" /> である。<InlineMath math="(\bar{3}) = \{\bar{0}, \bar{3}\}" />、<InlineMath math="(1 - e) = (\overline{-2}) = (\bar{2}) = \{\bar{0}, \bar{2}, \bar{4}\}" /> なので、<InlineMath math="R/(\bar{3}) \cong \mathbb{Z}/3\mathbb{Z}" />、<InlineMath math="R/(\bar{2}) \cong \mathbb{Z}/2\mathbb{Z}" /> であり、同型は <InlineMath math="\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/3\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" />（Example 2.4-2 と同じ分解）になる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

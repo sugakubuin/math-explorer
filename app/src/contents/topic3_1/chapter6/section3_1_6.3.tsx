@@ -18,7 +18,7 @@ export default function PhysicalApplicationsOfDivergence() {
             </p>
 
             <ContentBox type="lemma" title="Lemma 6.3-1 (局所化の補題)">
-                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="g" /> を <InlineMath math="U" /> 上の連続関数とする。<InlineMath math="U" /> に含まれるすべての閉球 <InlineMath math="B" /> について <InlineMath math="\iiint_B g\,dV = 0" /> ならば、<InlineMath math="U" /> 上で <InlineMath math="g = 0" /> である。</p>
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="g" /> を <InlineMath math="U" /> 上の連続関数とする。<InlineMath math="U" /> に含まれるすべての閉球 <InlineMath math="B" /> について <InlineMath math="\displaystyle \iiint_B g\,dV = 0" /> ならば、<InlineMath math="U" /> 上で <InlineMath math="g = 0" /> である。</p>
 
             </ContentBox>
 
@@ -32,7 +32,7 @@ export default function PhysicalApplicationsOfDivergence() {
             </ContentBox>
 
             <p>
-                流体の密度を <InlineMath math="\rho(\mathbf{x}, t)" />、速度場を <InlineMath math="\mathbf{v}(\mathbf{x}, t)" /> とします。領域 <InlineMath math="B" /> 内の質量は <InlineMath math="\iiint_B \rho\,dV" /> であり、境界を通って単位時間に流れ出る質量は <InlineMath math="\iint_{\partial B} \rho\mathbf{v} \cdot d\mathbf{S}" /> です（§5.4）。湧き出しも吸い込みもなければ、質量の減少率は流出量に等しくなります。
+                流体の密度を <InlineMath math="\rho(\mathbf{x}, t)" />、速度場を <InlineMath math="\mathbf{v}(\mathbf{x}, t)" /> とします。領域 <InlineMath math="B" /> 内の質量は <InlineMath math="\displaystyle \iiint_B \rho\,dV" /> であり、境界を通って単位時間に流れ出る質量は <InlineMath math="\displaystyle \iint_{\partial B} \rho\mathbf{v} \cdot d\mathbf{S}" /> です（§5.4）。湧き出しも吸い込みもなければ、質量の減少率は流出量に等しくなります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 (連続の方程式)">
@@ -47,7 +47,7 @@ export default function PhysicalApplicationsOfDivergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\partial\rho/\partial t" /> は連続で <InlineMath math="B" /> はコンパクトなので、積分記号下の微分（2-3 実解析）により左辺は <InlineMath math="\iiint_B \partial\rho/\partial t\,dV" /> に等しい。球 <InlineMath math="B" /> は標準領域であり（Example 6.2-1）、<InlineMath math="\rho\mathbf{v}" /> は各時刻で <InlineMath math="C^1" /> 級なので、発散定理より右辺は <InlineMath math="-\iiint_B \mathrm{div}(\rho\mathbf{v})\,dV" /> に等しい。よって (1) は、すべての閉球 <InlineMath math="B" /> と <InlineMath math="t" /> について</p>
+                <p><InlineMath math="\partial\rho/\partial t" /> は連続で <InlineMath math="B" /> はコンパクトなので、積分記号下の微分（2-3 実解析）により左辺は <InlineMath math="\displaystyle \iiint_B \partial\rho/\partial t\,dV" /> に等しい。球 <InlineMath math="B" /> は標準領域であり（Example 6.2-1）、<InlineMath math="\rho\mathbf{v}" /> は各時刻で <InlineMath math="C^1" /> 級なので、発散定理より右辺は <InlineMath math="\displaystyle -\iiint_B \mathrm{div}(\rho\mathbf{v})\,dV" /> に等しい。よって (1) は、すべての閉球 <InlineMath math="B" /> と <InlineMath math="t" /> について</p>
                 <BlockMath math="\iiint_B \left(\frac{\partial\rho}{\partial t} + \mathrm{div}(\rho\mathbf{v})\right)dV = 0" />
                 <p className="mt-2">であることと同値である。(2) ならば被積分関数が <InlineMath math="0" /> なのでこれが成り立ち、逆にこれが成り立てば、各 <InlineMath math="t" /> で被積分関数は <InlineMath math="\mathbf{x}" /> の連続関数なので、Lemma 6.3-1 より (2) が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -91,8 +91,8 @@ export default function PhysicalApplicationsOfDivergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) ならば (2)：発散定理より <InlineMath math="\iint_{\partial V} \mathbf{E} \cdot d\mathbf{S} = \iiint_V \mathrm{div}\,\mathbf{E}\,dV = (1/\varepsilon_0)\iiint_V \rho_e\,dV" /> である。</p>
-                <p className="mt-2">(2) ならば (1)：閉球は標準領域なので、発散定理と (2) より、<InlineMath math="U" /> に含まれるすべての閉球 <InlineMath math="B" /> について <InlineMath math="\iiint_B (\mathrm{div}\,\mathbf{E} - \rho_e/\varepsilon_0)\,dV = 0" /> である。被積分関数は連続なので、Lemma 6.3-1 より (1) が成り立つ。</p>
+                <p>(1) ならば (2)：発散定理より <InlineMath math="\displaystyle \iint_{\partial V} \mathbf{E} \cdot d\mathbf{S} = \iiint_V \mathrm{div}\,\mathbf{E}\,dV = (1/\varepsilon_0)\iiint_V \rho_e\,dV" /> である。</p>
+                <p className="mt-2">(2) ならば (1)：閉球は標準領域なので、発散定理と (2) より、<InlineMath math="U" /> に含まれるすべての閉球 <InlineMath math="B" /> について <InlineMath math="\displaystyle \iiint_B (\mathrm{div}\,\mathbf{E} - \rho_e/\varepsilon_0)\,dV = 0" /> である。被積分関数は連続なので、Lemma 6.3-1 より (1) が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

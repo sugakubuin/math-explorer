@@ -50,7 +50,7 @@ export default function DefinitionOfLinearMap() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-3 （積分作用素）">
-                <p><InlineMath math="I:C[0,1]\to\mathbb{R}" />、<InlineMath math="I(f)=\int_0^1 f(x)\,dx" /> は、積分の線形性により線形写像である。たとえば <InlineMath math="I(x^2)=1/3" />、<InlineMath math="I(x)=1/2" /> であるから、<InlineMath math="I(2x+3x^2)=2\cdot\frac{1}{2}+3\cdot\frac{1}{3}=2" /> である。</p>
+                <p><InlineMath math="I:C[0,1]\to\mathbb{R}" />、<InlineMath math="\displaystyle I(f)=\int_0^1 f(x)\,dx" /> は、積分の線形性により線形写像である。たとえば <InlineMath math="I(x^2)=1/3" />、<InlineMath math="I(x)=1/2" /> であるから、<InlineMath math="I(2x+3x^2)=2\cdot\frac{1}{2}+3\cdot\frac{1}{3}=2" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

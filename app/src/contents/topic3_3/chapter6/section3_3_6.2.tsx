@@ -20,7 +20,7 @@ export default function AbsoluteContinuity() {
             <ContentBox type="definition" title="Definition 6.2-1 (絶対連続関数)">
                 <p><InlineMath math="f : [a, b] \to \mathbb{R}" /> が<b>絶対連続（absolutely continuous）</b>であるとは、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="[a, b]" /> に含まれる互いに素な有限個の開区間 <InlineMath math="(a_1, b_1), \dots, (a_n, b_n)" /> が</p>
                 <BlockMath math="\sum_{i=1}^n (b_i - a_i) < \delta" />
-                <p>をみたすならば、<InlineMath math="\sum_{i=1}^n |f(b_i) - f(a_i)| < \varepsilon" /> となることをいう。<InlineMath math="[a, b]" /> 上の絶対連続関数全体を <InlineMath math="AC([a, b])" /> と書く。</p>
+                <p>をみたすならば、<InlineMath math="\displaystyle \sum_{i=1}^n |f(b_i) - f(a_i)| < \varepsilon" /> となることをいう。<InlineMath math="[a, b]" /> 上の絶対連続関数全体を <InlineMath math="AC([a, b])" /> と書く。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-1 (リプシッツ関数の絶対連続性)">
@@ -60,7 +60,7 @@ export default function AbsoluteContinuity() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.2-2 (積分の絶対連続性)">
-                <p><InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間、<InlineMath math="f \in L^1(\mu)" /> とする。任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="\mu(E) < \delta" /> ならば <InlineMath math="\int_E |f| \, d\mu < \varepsilon" /> となる。</p>
+                <p><InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間、<InlineMath math="f \in L^1(\mu)" /> とする。任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="\mu(E) < \delta" /> ならば <InlineMath math="\displaystyle \int_E |f| \, d\mu < \varepsilon" /> となる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -81,7 +81,7 @@ export default function AbsoluteContinuity() {
                 <BlockMath math="\begin{aligned} &\int_E f - \int_{(0, m]} f \\ &\le f(m)\bigl(\lambda(E \setminus (0, m]) - \lambda((0, m] \setminus E)\bigr) \\ &= 0 \end{aligned}" />
                 <p>である。よって <InlineMath math="\lambda(E) = m < \delta" /> ならば</p>
                 <BlockMath math="\int_E f \, d\lambda \le \int_0^m \frac{dx}{\sqrt{x}} = 2\sqrt{m} < 2\sqrt{\delta}" />
-                <p>であり、<InlineMath math="\delta = \varepsilon^2/4" /> とすれば <InlineMath math="\int_E f < \varepsilon" /> となる。</p>
+                <p>であり、<InlineMath math="\delta = \varepsilon^2/4" /> とすれば <InlineMath math="\displaystyle \int_E f < \varepsilon" /> となる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -89,11 +89,11 @@ export default function AbsoluteContinuity() {
             </p>
 
             <ContentBox type="corollary" title="Corollary 6.2-1 (不定積分の絶対連続性)">
-                <p><InlineMath math="f \in L^1([a, b])" /> ならば、<InlineMath math="F(x) = \int_a^x f \, d\lambda" /> は <InlineMath math="[a, b]" /> 上で絶対連続である。</p>
+                <p><InlineMath math="f \in L^1([a, b])" /> ならば、<InlineMath math="\displaystyle F(x) = \int_a^x f \, d\lambda" /> は <InlineMath math="[a, b]" /> 上で絶対連続である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varepsilon > 0" /> に対して Proposition 6.2-2 の <InlineMath math="\delta" /> をとる。互いに素な開区間 <InlineMath math="(a_i, b_i)" /> の長さの和が <InlineMath math="\delta" /> 未満ならば、<InlineMath math="E = \bigcup_i (a_i, b_i)" /> について <InlineMath math="\lambda(E) < \delta" /> であり</p>
+                <p><InlineMath math="\varepsilon > 0" /> に対して Proposition 6.2-2 の <InlineMath math="\delta" /> をとる。互いに素な開区間 <InlineMath math="(a_i, b_i)" /> の長さの和が <InlineMath math="\delta" /> 未満ならば、<InlineMath math="\displaystyle E = \bigcup_i (a_i, b_i)" /> について <InlineMath math="\lambda(E) < \delta" /> であり</p>
                 <BlockMath math="\sum_i |F(b_i) - F(a_i)| = \sum_i \Bigl|\int_{a_i}^{b_i} f\Bigr| \le \int_E |f| < \varepsilon" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

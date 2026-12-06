@@ -46,12 +46,12 @@ export default function LaplacePropertiesSection() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.2-2 (積分法則)">
-                <p><InlineMath math="f" /> を区分的に連続で指数位数 <InlineMath math="\alpha > 0" /> の関数とし、<InlineMath math="g(t) = \int_0^tf(\tau)\,d\tau" /> とおく。このとき <InlineMath math="\mathrm{Re}\,s > \alpha" /> で次が成り立つ。</p>
+                <p><InlineMath math="f" /> を区分的に連続で指数位数 <InlineMath math="\alpha > 0" /> の関数とし、<InlineMath math="\displaystyle g(t) = \int_0^tf(\tau)\,d\tau" /> とおく。このとき <InlineMath math="\mathrm{Re}\,s > \alpha" /> で次が成り立つ。</p>
                 <BlockMath math="\mathcal{L}[g](s) = \frac{F(s)}{s}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|f| \le Me^{\alpha t}" /> より <InlineMath math="|g(t)| \le \int_0^tMe^{\alpha\tau}d\tau \le \frac{M}{\alpha}e^{\alpha t}" /> なので、<InlineMath math="g" /> も指数位数 <InlineMath math="\alpha" /> である。<InlineMath math="g" /> は連続で区分的 <InlineMath math="C^1" /> 級、<InlineMath math="g' = f" />（<InlineMath math="f" /> の連続点で）、<InlineMath math="g(0) = 0" /> なので、微分法則より <InlineMath math="F(s) = sG(s) - 0" /> である。</p>
+                <p><InlineMath math="|f| \le Me^{\alpha t}" /> より <InlineMath math="\displaystyle |g(t)| \le \int_0^tMe^{\alpha\tau}d\tau \le \frac{M}{\alpha}e^{\alpha t}" /> なので、<InlineMath math="g" /> も指数位数 <InlineMath math="\alpha" /> である。<InlineMath math="g" /> は連続で区分的 <InlineMath math="C^1" /> 級、<InlineMath math="g' = f" />（<InlineMath math="f" /> の連続点で）、<InlineMath math="g(0) = 0" /> なので、微分法則より <InlineMath math="F(s) = sG(s) - 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -60,7 +60,7 @@ export default function LaplacePropertiesSection() {
             </p>
 
             <ContentBox type="example" title="Example 6.2-2 (積分法則の反復)">
-                <p><InlineMath math="\mathcal{L}[1] = 1/s" /> から出発し、<InlineMath math="\int_0^t\frac{\tau^{n-1}}{(n-1)!}d\tau = \frac{t^n}{n!}" /> に積分法則を使うと、帰納的に</p>
+                <p><InlineMath math="\mathcal{L}[1] = 1/s" /> から出発し、<InlineMath math="\displaystyle \int_0^t\frac{\tau^{n-1}}{(n-1)!}d\tau = \frac{t^n}{n!}" /> に積分法則を使うと、帰納的に</p>
                 <BlockMath math="\mathcal{L}\Big[\frac{t^n}{n!}\Big] = \frac{1}{s}\cdot\frac{1}{s^n} = \frac{1}{s^{n+1}}" />
                 <p>を得る（<InlineMath math="\mathrm{Re}\,s > 0" />、指数位数は任意の <InlineMath math="\alpha > 0" /> で取れる）。</p>
             </ContentBox>
@@ -85,7 +85,7 @@ export default function LaplacePropertiesSection() {
                 <p>(2) <InlineMath math="t < a" /> では被積分関数は 0 なので、<InlineMath math="t = \tau + a" /> と置換して</p>
                 <BlockMath math="\int_a^\infty f(t - a)e^{-st}\,dt = e^{-as}\int_0^\infty f(\tau)e^{-s\tau}\,d\tau" />
                 <p>である。</p>
-                <p>(3) <InlineMath math="\tau = ct" /> と置換すると <InlineMath math="\int_0^\infty f(ct)e^{-st}dt = \frac{1}{c}\int_0^\infty f(\tau)e^{-(s/c)\tau}d\tau" /> である。</p>
+                <p>(3) <InlineMath math="\tau = ct" /> と置換すると <InlineMath math="\displaystyle \int_0^\infty f(ct)e^{-st}dt = \frac{1}{c}\int_0^\infty f(\tau)e^{-(s/c)\tau}d\tau" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -132,12 +132,12 @@ export default function LaplacePropertiesSection() {
             <ContentBox type="proposition" title="Proposition 6.2-4 (初期値定理と最終値定理)">
                 <p><InlineMath math="f" /> を Proposition 6.2-1 の仮定を満たす関数とする。</p>
                 <p>(1) 実数 <InlineMath math="s \to +\infty" /> のとき <InlineMath math="sF(s) \to f(0)" /> である（初期値定理）。</p>
-                <p>(2) さらに <InlineMath math="f' \in L^1(0, \infty)" /> ならば、<InlineMath math="\lim_{t\to\infty}f(t)" /> が存在し、実数 <InlineMath math="s \to +0" /> のとき <InlineMath math="sF(s) \to \lim_{t\to\infty}f(t)" /> である（最終値定理）。</p>
+                <p>(2) さらに <InlineMath math="f' \in L^1(0, \infty)" /> ならば、<InlineMath math="\displaystyle \lim_{t\to\infty}f(t)" /> が存在し、実数 <InlineMath math="s \to +0" /> のとき <InlineMath math="\displaystyle sF(s) \to \lim_{t\to\infty}f(t)" /> である（最終値定理）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 微分法則より <InlineMath math="sF(s) - f(0) = \mathcal{L}[f'](s)" /> であり、Theorem 6.1-1 (2) より右辺は <InlineMath math="s \to +\infty" /> で 0 に収束する。</p>
-                <p>(2) <InlineMath math="f(t) = f(0) + \int_0^tf'" /> なので、<InlineMath math="f' \in L^1" /> から <InlineMath math="L = \lim_{t\to\infty}f(t) = f(0) + \int_0^\infty f'" /> が存在し、<InlineMath math="f" /> は有界である。したがって <InlineMath math="s > 0" /> で <InlineMath math="F(s)" /> は絶対収束し、Proposition 6.2-1 の証明の部分積分で境界項 <InlineMath math="f(T)e^{-sT}" /> は 0 に収束するので、<InlineMath math="s > 0" /> で <InlineMath math="sF(s) - f(0) = \int_0^\infty f'(t)e^{-st}dt" /> が成り立つ。<InlineMath math="|f'(t)e^{-st}| \le |f'(t)|" /> なので、優収束定理より <InlineMath math="s \to +0" /> で右辺は <InlineMath math="\int_0^\infty f' = L - f(0)" /> に収束する。</p>
+                <p>(2) <InlineMath math="\displaystyle f(t) = f(0) + \int_0^tf'" /> なので、<InlineMath math="f' \in L^1" /> から <InlineMath math="\displaystyle L = \lim_{t\to\infty}f(t) = f(0) + \int_0^\infty f'" /> が存在し、<InlineMath math="f" /> は有界である。したがって <InlineMath math="s > 0" /> で <InlineMath math="F(s)" /> は絶対収束し、Proposition 6.2-1 の証明の部分積分で境界項 <InlineMath math="f(T)e^{-sT}" /> は 0 に収束するので、<InlineMath math="s > 0" /> で <InlineMath math="\displaystyle sF(s) - f(0) = \int_0^\infty f'(t)e^{-st}dt" /> が成り立つ。<InlineMath math="|f'(t)e^{-st}| \le |f'(t)|" /> なので、優収束定理より <InlineMath math="s \to +0" /> で右辺は <InlineMath math="\displaystyle \int_0^\infty f' = L - f(0)" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -160,10 +160,10 @@ export default function LaplacePropertiesSection() {
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>微分法則 <InlineMath math="\mathcal{L}[f'] = sF - f(0)" /> と積分法則 <InlineMath math="\mathcal{L}[\int_0^tf] = F/s" /> により、微分と積分が代数的な操作に変わる。</li>
+                    <li>微分法則 <InlineMath math="\mathcal{L}[f'] = sF - f(0)" /> と積分法則 <InlineMath math="\displaystyle \mathcal{L}[\int_0^tf] = F/s" /> により、微分と積分が代数的な操作に変わる。</li>
                     <li><InlineMath math="e^{at}f(t) \mapsto F(s - a)" />、<InlineMath math="f(t - a)H(t - a) \mapsto e^{-as}F(s)" />、<InlineMath math="f(ct) \mapsto F(s/c)/c" /> である。</li>
-                    <li>片側畳み込み <InlineMath math="\int_0^tf(\tau)g(t - \tau)d\tau" /> の変換は <InlineMath math="F(s)G(s)" /> である。</li>
-                    <li><InlineMath math="sF(s)" /> の <InlineMath math="s \to \infty" /> での極限は <InlineMath math="f(0)" />、<InlineMath math="f'" /> が可積分なら <InlineMath math="s \to +0" /> での極限は <InlineMath math="\lim_{t\to\infty}f(t)" /> である。</li>
+                    <li>片側畳み込み <InlineMath math="\displaystyle \int_0^tf(\tau)g(t - \tau)d\tau" /> の変換は <InlineMath math="F(s)G(s)" /> である。</li>
+                    <li><InlineMath math="sF(s)" /> の <InlineMath math="s \to \infty" /> での極限は <InlineMath math="f(0)" />、<InlineMath math="f'" /> が可積分なら <InlineMath math="s \to +0" /> での極限は <InlineMath math="\displaystyle \lim_{t\to\infty}f(t)" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

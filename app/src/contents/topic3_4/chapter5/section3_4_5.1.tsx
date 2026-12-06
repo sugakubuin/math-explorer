@@ -111,14 +111,14 @@ export default function DFTDefinitionSection() {
             <ContentBox type="remark" title="DFT とフーリエ係数の関係">
                 <p>周期 <InlineMath math="2\pi" /> の関数 <InlineMath math="f" /> を <InlineMath math="x_n = f(2\pi n/N)" /> と標本化すると、<InlineMath math="\omega_N^{nk} = e^{-ik(2\pi n/N)}" /> なので</p>
                 <BlockMath math="\frac{X_k}{N} = \frac{1}{2\pi}\sum_{n=0}^{N-1}f\Big(\frac{2\pi n}{N}\Big)e^{-ik\cdot 2\pi n/N}\cdot\frac{2\pi}{N}" />
-                <p>となります。これはフーリエ係数 <InlineMath math="c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx" /> を、刻み <InlineMath math="2\pi/N" /> の台形公式（周期関数なので両端の扱いは不要）で近似したものです。ただし <InlineMath math="X_k" /> は <InlineMath math="k" /> について周期 <InlineMath math="N" /> なので、近似が意味を持つのは <InlineMath math="|k|" /> が <InlineMath math="N/2" /> より十分小さいときです。正確な関係は §5.4 のエイリアシング公式で与えます。</p>
+                <p>となります。これはフーリエ係数 <InlineMath math="\displaystyle c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx" /> を、刻み <InlineMath math="2\pi/N" /> の台形公式（周期関数なので両端の扱いは不要）で近似したものです。ただし <InlineMath math="X_k" /> は <InlineMath math="k" /> について周期 <InlineMath math="N" /> なので、近似が意味を持つのは <InlineMath math="|k|" /> が <InlineMath math="N/2" /> より十分小さいときです。正確な関係は §5.4 のエイリアシング公式で与えます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>DFT は <InlineMath math="X_k = \sum_n x_n\omega_N^{nk}" />（<InlineMath math="\omega_N = e^{-2\pi i/N}" />）で定義され、<InlineMath math="k" /> について周期 <InlineMath math="N" /> を持つ。</li>
-                    <li>1の冪根の和 <InlineMath math="\sum_n\omega_N^{nk}" /> は、<InlineMath math="k" /> が <InlineMath math="N" /> の倍数なら <InlineMath math="N" />、それ以外は 0 である。</li>
-                    <li>フーリエ行列は <InlineMath math="W_N^*W_N = NI" /> を満たし、逆 DFT は <InlineMath math="x_n = \frac{1}{N}\sum_kX_k\omega_N^{-nk}" /> である。</li>
+                    <li>DFT は <InlineMath math="\displaystyle X_k = \sum_n x_n\omega_N^{nk}" />（<InlineMath math="\omega_N = e^{-2\pi i/N}" />）で定義され、<InlineMath math="k" /> について周期 <InlineMath math="N" /> を持つ。</li>
+                    <li>1の冪根の和 <InlineMath math="\displaystyle \sum_n\omega_N^{nk}" /> は、<InlineMath math="k" /> が <InlineMath math="N" /> の倍数なら <InlineMath math="N" />、それ以外は 0 である。</li>
+                    <li>フーリエ行列は <InlineMath math="W_N^*W_N = NI" /> を満たし、逆 DFT は <InlineMath math="\displaystyle x_n = \frac{1}{N}\sum_kX_k\omega_N^{-nk}" /> である。</li>
                     <li>標本列の DFT を <InlineMath math="N" /> で割ると、フーリエ係数の台形公式近似になる。</li>
                 </ul>
             </ContentBox>

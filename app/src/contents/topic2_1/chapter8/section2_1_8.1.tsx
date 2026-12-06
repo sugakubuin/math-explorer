@@ -57,11 +57,11 @@ export default function InnerProductAxioms() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-3 （関数空間の内積）">
-                <p>連続関数の空間 <InlineMath math="C[0,1]" /> で <InlineMath math="\langle f,g\rangle=\int_0^1f(x)g(x)\,dx" /> と定める。たとえば <InlineMath math="\langle x,x^2\rangle=\int_0^1x^3\,dx=\frac{1}{4}" /> である。正値性については、<InlineMath math="\langle f,f\rangle=\int_0^1f(x)^2\,dx\geq 0" /> であり、連続関数 <InlineMath math="f" /> について積分が <InlineMath math="0" /> になるのは <InlineMath math="f" /> が恒等的に <InlineMath math="0" /> のときに限る。</p>
+                <p>連続関数の空間 <InlineMath math="C[0,1]" /> で <InlineMath math="\displaystyle \langle f,g\rangle=\int_0^1f(x)g(x)\,dx" /> と定める。たとえば <InlineMath math="\displaystyle \langle x,x^2\rangle=\int_0^1x^3\,dx=\frac{1}{4}" /> である。正値性については、<InlineMath math="\displaystyle \langle f,f\rangle=\int_0^1f(x)^2\,dx\geq 0" /> であり、連続関数 <InlineMath math="f" /> について積分が <InlineMath math="0" /> になるのは <InlineMath math="f" /> が恒等的に <InlineMath math="0" /> のときに限る。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-4 （行列空間の内積）">
-                <p><InlineMath math="M_2(\mathbb{R})" /> 上の <InlineMath math="\langle A,B\rangle=\mathrm{tr}(A^TB)" />（フロベニウス内積）は、<InlineMath math="\mathrm{tr}(A^TB)=\sum_{i,j}a_{ij}b_{ij}" /> と成分ごとの積の和に一致する。<InlineMath math="A=\begin{pmatrix}1&2\\3&4\end{pmatrix}" />、<InlineMath math="B=\begin{pmatrix}0&1\\1&0\end{pmatrix}" /> では <InlineMath math="A^TB=\begin{pmatrix}3&1\\4&2\end{pmatrix}" /> の対角和が <InlineMath math="5" /> で、成分ごとの積の和 <InlineMath math="2+3=5" /> と一致する。成分を並べたベクトルの標準内積であるから、内積の公理を満たす。</p>
+                <p><InlineMath math="M_2(\mathbb{R})" /> 上の <InlineMath math="\langle A,B\rangle=\mathrm{tr}(A^TB)" />（フロベニウス内積）は、<InlineMath math="\displaystyle \mathrm{tr}(A^TB)=\sum_{i,j}a_{ij}b_{ij}" /> と成分ごとの積の和に一致する。<InlineMath math="A=\begin{pmatrix}1&2\\3&4\end{pmatrix}" />、<InlineMath math="B=\begin{pmatrix}0&1\\1&0\end{pmatrix}" /> では <InlineMath math="A^TB=\begin{pmatrix}3&1\\4&2\end{pmatrix}" /> の対角和が <InlineMath math="5" /> で、成分ごとの積の和 <InlineMath math="2+3=5" /> と一致する。成分を並べたベクトルの標準内積であるから、内積の公理を満たす。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.1-5 （内積でない例）">

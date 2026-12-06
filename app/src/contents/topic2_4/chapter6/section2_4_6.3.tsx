@@ -29,7 +29,7 @@ export default function WellOrderingTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p>選択関数</p>
                 <BlockMath math="\Phi \colon \mathcal{P}(A) \setminus \{\emptyset\} \to A" />
-                <p className="mt-2">をとる（選択公理）。<InlineMath math="A" /> の部分集合 <InlineMath math="W" /> とその上の整列順序 <InlineMath math="\prec" /> の組が&lt;b&gt;<InlineMath math="\Phi" />-列&lt;/b&gt;であるとは、すべての <InlineMath math="x \in W" /> について</p>
+                <p className="mt-2">をとる（選択公理）。<InlineMath math="A" /> の部分集合 <InlineMath math="W" /> とその上の整列順序 <InlineMath math="\prec" /> の組が<b><InlineMath math="\Phi" />-列</b>であるとは、すべての <InlineMath math="x \in W" /> について</p>
                 <BlockMath math="x = \Phi\bigl(A \setminus \{ y \in W \mid y \prec x \}\bigr)" />
                 <p className="mt-2">が成り立つことをいう。各元は、それより前の元の全体によって一意に定まる。</p>
                 <p className="mt-2">2つの <InlineMath math="\Phi" />-列を最小元から順に比べると、最初に食い違う位置があるとすれば、それより前は一致しているので、その位置の元はどちらも同じ式で定まり等しい。したがって、2つの <InlineMath math="\Phi" />-列では一方が他方の始切片になる。そこで、すべての <InlineMath math="\Phi" />-列の和集合 <InlineMath math="U" /> に、順序を合わせて整列順序を入れると、<InlineMath math="U" /> 自身が <InlineMath math="\Phi" />-列になる。</p>

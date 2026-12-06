@@ -36,7 +36,7 @@ export default function PoincareBendixsonTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>積分形 <InlineMath math="x(t) = x(0) + \int_0^tf(x(s))\,ds" /> から、<InlineMath math="u(t) = |x(t) - y(t)|" />、<InlineMath math="u_0 = u(0)" /> とおくと <InlineMath math="u(t) \le u_0 + L\int_0^tu(s)\,ds" /> である。<InlineMath math="\phi(t) = \int_0^tu(s)\,ds" /> とおくと <InlineMath math="\phi' = u \le u_0 + L\phi" /> なので</p>
+                <p>積分形 <InlineMath math="\displaystyle x(t) = x(0) + \int_0^tf(x(s))\,ds" /> から、<InlineMath math="u(t) = |x(t) - y(t)|" />、<InlineMath math="u_0 = u(0)" /> とおくと <InlineMath math="\displaystyle u(t) \le u_0 + L\int_0^tu(s)\,ds" /> である。<InlineMath math="\displaystyle \phi(t) = \int_0^tu(s)\,ds" /> とおくと <InlineMath math="\phi' = u \le u_0 + L\phi" /> なので</p>
                 <BlockMath math="(e^{-Lt}\phi)' = e^{-Lt}(\phi' - L\phi) \le u_0e^{-Lt}" />
                 <p>である。<InlineMath math="0" /> から <InlineMath math="t" /> まで積分すると <InlineMath math="e^{-Lt}\phi(t) \le u_0(1 - e^{-Lt})/L" />、すなわち <InlineMath math="L\phi(t) \le u_0(e^{Lt} - 1)" /> である。よって <InlineMath math="u(t) \le u_0 + L\phi(t) \le u_0e^{Lt}" /> である（グロンウォールの不等式）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -52,7 +52,7 @@ export default function PoincareBendixsonTheorem() {
 
             <ContentBox type="proof" title="Proof">
                 <p>空でない：点列 <InlineMath math="x(k)" />（<InlineMath math="k = 1, 2, \ldots" />）は <InlineMath math="K" /> にあるので、ボルツァーノ＝ワイエルシュトラスの定理から収束部分列を持ち、その極限は <InlineMath math="\omega(x_0)" /> の点である。</p>
-                <p>コンパクト：<InlineMath math="\omega(x_0) = \bigcap_{T\ge 0}\overline{\{x(t) : t \ge T\}}" /> は閉集合の共通部分なので閉集合であり、<InlineMath math="K" /> に含まれるので有界である。</p>
+                <p>コンパクト：<InlineMath math="\displaystyle \omega(x_0) = \bigcap_{T\ge 0}\overline{\{x(t) : t \ge T\}}" /> は閉集合の共通部分なので閉集合であり、<InlineMath math="K" /> に含まれるので有界である。</p>
                 <p>不変：<InlineMath math="y \in \omega(x_0)" />、<InlineMath math="x(t_k) \to y" /> とし、<InlineMath math="y" /> から出た解 <InlineMath math="\varphi(s)" /> が存在する <InlineMath math="s" /> を固定する。Lemma 3.4-1 から <InlineMath math="x(t_k + s) \to \varphi(s)" /> であり、<InlineMath math="t_k + s \to \infty" /> なので <InlineMath math="\varphi(s) \in \omega(x_0)" /> である。<InlineMath math="\varphi" /> はコンパクト集合 <InlineMath math="\omega(x_0)" /> に留まるので有限時間で発散せず、すべての <InlineMath math="s \in \mathbb{R}" /> で存在する。</p>
                 <p>収束：もし <InlineMath math="\mathrm{dist}(x(t), \omega(x_0)) \not\to 0" /> なら、<InlineMath math="\eta > 0" /> と <InlineMath math="t_k \to \infty" /> で距離が <InlineMath math="\eta" /> 以上となるものがある。その部分列の極限は <InlineMath math="\omega(x_0)" /> の点なので矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -102,7 +102,7 @@ export default function PoincareBendixsonTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="D" /> 内に周期 <InlineMath math="T" /> の周期軌道 <InlineMath math="\Gamma" /> があるとする。<InlineMath math="\Gamma" /> は単純閉曲線であり、<InlineMath math="D" /> は単連結なので、<InlineMath math="\Gamma" /> の囲む領域 <InlineMath math="\Omega" /> は <InlineMath math="D" /> に含まれる。グリーンの定理から</p>
                 <BlockMath math="\iint_\Omega\mathrm{div}(gf)\,dx_1dx_2 = \oint_\Gamma g(f_1\,dx_2 - f_2\,dx_1)" />
-                <p>である。<InlineMath math="\Gamma" /> 上では <InlineMath math="dx_1 = f_1\,dt" />、<InlineMath math="dx_2 = f_2\,dt" /> なので、右辺は <InlineMath math="\int_0^Tg(f_1f_2 - f_2f_1)\,dt = 0" /> である。一方、左辺は仮定から 0 でない。これは矛盾である。</p>
+                <p>である。<InlineMath math="\Gamma" /> 上では <InlineMath math="dx_1 = f_1\,dt" />、<InlineMath math="dx_2 = f_2\,dt" /> なので、右辺は <InlineMath math="\displaystyle \int_0^Tg(f_1f_2 - f_2f_1)\,dt = 0" /> である。一方、左辺は仮定から 0 でない。これは矛盾である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

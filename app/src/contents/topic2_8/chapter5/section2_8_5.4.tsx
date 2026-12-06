@@ -149,7 +149,9 @@ export default function AutomorphismGroups() {
             </p>
 
             <ContentBox type="definition" title="Definition 5.4-3 (特性部分群)">
-                <p>群 <InlineMath math="G" /> の部分群 <InlineMath math="H" /> が、すべての <InlineMath math="f \in \mathrm{Aut}(G)" /> について <InlineMath math="f(H) = H" /> をみたすとき、<InlineMath math="H" /> を <InlineMath math="G" /> の<b>特性部分群（characteristic subgroup）</b>という。</p>
+                <p>群 <InlineMath math="G" /> の部分群 <InlineMath math="H" /> が、すべての <InlineMath math="f \in \mathrm{Aut}(G)" /> について</p>
+                <BlockMath math="f(H) = H" />
+                <p>をみたすとき、<InlineMath math="H" /> を <InlineMath math="G" /> の<b>特性部分群（characteristic subgroup）</b>という。</p>
 
             </ContentBox>
 

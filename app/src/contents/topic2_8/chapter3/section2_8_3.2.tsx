@@ -107,7 +107,7 @@ export default function LagrangeTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="HK = \bigcup_{h \in H} hK" /> であり、各 <InlineMath math="hK" /> は <InlineMath math="K" /> の左剰余類なので、Corollary 3.1-1 より相異なるものどうしは交わらず、Proposition 3.1-2 より各々 <InlineMath math="|K|" /> 個の元をもつ。よって、<InlineMath math="h \in H" /> にわたって相異なる <InlineMath math="hK" /> の個数を <InlineMath math="m" /> とすると <InlineMath math="|HK| = m|K|" /> である。</p>
+                <p><InlineMath math="\displaystyle HK = \bigcup_{h \in H} hK" /> であり、各 <InlineMath math="hK" /> は <InlineMath math="K" /> の左剰余類なので、Corollary 3.1-1 より相異なるものどうしは交わらず、Proposition 3.1-2 より各々 <InlineMath math="|K|" /> 個の元をもつ。よって、<InlineMath math="h \in H" /> にわたって相異なる <InlineMath math="hK" /> の個数を <InlineMath math="m" /> とすると <InlineMath math="|HK| = m|K|" /> である。</p>
                 <p className="mt-2"><InlineMath math="h, h' \in H" /> について、Corollary 3.1-1 より <InlineMath math="hK = h'K \Leftrightarrow h^{-1}h' \in K" /> である。<InlineMath math="h^{-1}h'" /> は <InlineMath math="H" /> に属するので、これは <InlineMath math="h^{-1}h' \in H \cap K" />、すなわち <InlineMath math="H" /> の部分群 <InlineMath math="H \cap K" /> による左剰余類として <InlineMath math="h(H \cap K) = h'(H \cap K)" /> であることと同値である。したがって <InlineMath math="m = [H : H \cap K]" /> であり、ラグランジュの定理より <InlineMath math="m = |H|/|H \cap K|" /> である。以上より <InlineMath math="|HK| = |H||K|/|H \cap K|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -64,8 +64,8 @@ export default function DefinitionOfDifferentiability() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="f" /> が点 <InlineMath math="a" /> で微分可能であるから、極限 <InlineMath math="\lim_{x \to a} \frac{f(x) - f(a)}{x - a} = f'(a)" /> が存在する。
-                    連続性、すなわち <InlineMath math="\lim_{x \to a} f(x) = f(a)" /> （あるいは <InlineMath math="\lim_{x \to a} \{f(x) - f(a)\} = 0" />）を示せばよい。
+                    <InlineMath math="f" /> が点 <InlineMath math="a" /> で微分可能であるから、極限 <InlineMath math="\displaystyle \lim_{x \to a} \frac{f(x) - f(a)}{x - a} = f'(a)" /> が存在する。
+                    連続性、すなわち <InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> （あるいは <InlineMath math="\displaystyle \lim_{x \to a} \{f(x) - f(a)\} = 0" />）を示せばよい。
                 </p>
                 <p className="mt-4">
                     <InlineMath math="x \neq a" /> のとき、恒等式
@@ -76,7 +76,7 @@ export default function DefinitionOfDifferentiability() {
                 </p>
                 <BlockMath math="\begin{aligned} \lim_{x \to a} \{ f(x) - f(a) \} &= \left( \lim_{x \to a} \frac{f(x) - f(a)}{x - a} \right) \cdot \left( \lim_{x \to a} (x - a) \right) \\ &= f'(a) \cdot 0 \\ &= 0 \end{aligned}" />
                 <p>
-                    となり、<InlineMath math="\lim_{x \to a} f(x) = f(a)" /> が導かれた。よって <InlineMath math="f" /> は <InlineMath math="a" /> で連続である。
+                    となり、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> が導かれた。よって <InlineMath math="f" /> は <InlineMath math="a" /> で連続である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

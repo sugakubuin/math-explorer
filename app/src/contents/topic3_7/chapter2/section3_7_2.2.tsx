@@ -37,9 +37,9 @@ export default function DistributionFunctions() {
             <ContentBox type="theorem" title="Theorem 2.2-1 (分布関数の性質)">
                 <p><InlineMath math="F = F_X" /> を確率変数 <InlineMath math="X" /> の分布関数とする。</p>
                 <p>(1) 単調非減少：<InlineMath math="x \le y" /> なら <InlineMath math="F(x) \le F(y)" />。</p>
-                <p>(2) 右連続：各 <InlineMath math="x" /> で <InlineMath math="\lim_{y \downarrow x} F(y) = F(x)" />。</p>
-                <p>(3) <InlineMath math="\lim_{x \to -\infty} F(x) = 0" />、<InlineMath math="\lim_{x \to \infty} F(x) = 1" />。</p>
-                <p>(4) 左極限 <InlineMath math="F(x-) = \lim_{y \uparrow x} F(y)" /> が存在して <InlineMath math="F(x-) = P(X < x)" /> であり、<InlineMath math="P(X = x) = F(x) - F(x-)" /> である。</p>
+                <p>(2) 右連続：各 <InlineMath math="x" /> で <InlineMath math="\displaystyle \lim_{y \downarrow x} F(y) = F(x)" />。</p>
+                <p>(3) <InlineMath math="\displaystyle \lim_{x \to -\infty} F(x) = 0" />、<InlineMath math="\displaystyle \lim_{x \to \infty} F(x) = 1" />。</p>
+                <p>(4) 左極限 <InlineMath math="\displaystyle F(x-) = \lim_{y \uparrow x} F(y)" /> が存在して <InlineMath math="F(x-) = P(X < x)" /> であり、<InlineMath math="P(X = x) = F(x) - F(x-)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -71,7 +71,7 @@ export default function DistributionFunctions() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="F" /> は右連続なので、<InlineMath math="x" /> が不連続点であることは跳び <InlineMath math="F(x) - F(x-)" /> が正であることと同値である。<InlineMath math="m \ge 1" /> に対し、跳びが <InlineMath math="1/m" /> より大きい点の集合を <InlineMath math="D_m" /> とする。<InlineMath math="D_m" /> から相異なる点 <InlineMath math="x_1 < \cdots < x_r" /> をとると、Theorem 2.2-1 (4) より跳びの和は互いに素な事象 <InlineMath math="\{X = x_i\}" /> の確率の和なので</p>
                 <BlockMath math="\frac{r}{m} < \sum_{i=1}^r P(X = x_i) \le 1" />
-                <p>となる。よって <InlineMath math="D_m" /> は <InlineMath math="m" /> 個未満の点からなる有限集合である。不連続点の集合は <InlineMath math="\bigcup_m D_m" /> なので、高々可算である。</p>
+                <p>となる。よって <InlineMath math="D_m" /> は <InlineMath math="m" /> 個未満の点からなる有限集合である。不連続点の集合は <InlineMath math="\displaystyle \bigcup_m D_m" /> なので、高々可算である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -136,7 +136,7 @@ export default function DistributionFunctions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="S_u = \{y : F(y) \ge u\}" /> とおく。<InlineMath math="F" /> は単調非減少なので、<InlineMath math="y \in S_u" /> かつ <InlineMath math="y' \ge y" /> なら <InlineMath math="y' \in S_u" /> である。さらに <InlineMath math="F^{-1}(u) = \inf S_u" /> 自身が <InlineMath math="S_u" /> に属する。実際、<InlineMath math="y_n \in S_u" />、<InlineMath math="y_n \downarrow F^{-1}(u)" /> となる列をとれば、右連続性から <InlineMath math="F(F^{-1}(u)) = \lim_n F(y_n) \ge u" /> である。</p>
+                <p><InlineMath math="S_u = \{y : F(y) \ge u\}" /> とおく。<InlineMath math="F" /> は単調非減少なので、<InlineMath math="y \in S_u" /> かつ <InlineMath math="y' \ge y" /> なら <InlineMath math="y' \in S_u" /> である。さらに <InlineMath math="F^{-1}(u) = \inf S_u" /> 自身が <InlineMath math="S_u" /> に属する。実際、<InlineMath math="y_n \in S_u" />、<InlineMath math="y_n \downarrow F^{-1}(u)" /> となる列をとれば、右連続性から <InlineMath math="\displaystyle F(F^{-1}(u)) = \lim_n F(y_n) \ge u" /> である。</p>
                 <p>(<InlineMath math="\Leftarrow" />) <InlineMath math="u \le F(x)" /> なら <InlineMath math="x \in S_u" /> なので、下限の定義から <InlineMath math="F^{-1}(u) \le x" /> である。</p>
                 <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="F^{-1}(u) \le x" /> なら、<InlineMath math="F^{-1}(u) \in S_u" /> と上で述べた性質から <InlineMath math="x \in S_u" />、すなわち <InlineMath math="F(x) \ge u" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

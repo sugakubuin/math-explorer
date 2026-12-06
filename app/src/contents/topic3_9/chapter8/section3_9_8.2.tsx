@@ -6,174 +6,131 @@ export default function GaussLemma() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                有理数係数多項式を因数分解する際、まずは分母を払って整数係数に直し、そこから議論を出発させることがよくあります。このような「分数係数（分数体）」と「元の環（UFD）」の間の因数分解の関係をつなぐ極めて重要な定理が<b>ガウスの補題（Gauss's Lemma）</b>です。
+                整数係数の多項式が有理数係数の範囲で因数分解できるなら、実は整数係数の範囲でも因数分解できます。この事実の背後にあるのが、原始多項式の積は原始的であるというガウスの補題です。この節では、UFD <InlineMath math="D" /> とその商体 <InlineMath math="K = \mathrm{Frac}(D)" /> について、多項式の内容と原始多項式を定義し、ガウスの補題とその帰結を証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">原始多項式とガウスの補題</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">内容と原始多項式</h2>
 
             <p className="leading-relaxed">
-                準備として、多項式の係数全体が共通の素因数を持たない状態を表す「原始多項式」を定義します。
+                UFD では最大公約数が存在するので（Theorem 7.4-1）、多項式の係数全体の最大公約数を考えることができます。
             </p>
 
-            <ContentBox type="definition" title="Definition 8.2-1 (原始多項式)">
-                <p>
-                    <InlineMath math="D" /> を UFD とし、<InlineMath math="f(x) \in D[x]" /> を
-                </p>
-                <BlockMath math="f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0" />
-                <p>
-                    とする。<InlineMath math="f(x)" /> が<b>原始多項式（primitive polynomial）</b>であるとは、そのすべての係数の最大公約数が単元であること、すなわち
-                </p>
-                <BlockMath math="\gcd(a_n, a_{n-1}, \dots, a_0) \sim 1" />
-                <p>
-                    となることである（<InlineMath math="\sim" /> は単元倍を除いて等しいことを意味する）。<br />
-                    別の言い方をすれば、<InlineMath math="D" /> の任意の素元 <InlineMath math="p" /> が、すべての係数 <InlineMath math="a_i" /> を同時には割り切らないことである。
-                </p>
+            <ContentBox type="definition" title="Definition 8.2-1 (内容と原始多項式)">
+                <p><InlineMath math="D" /> を UFD とする。<InlineMath math="0" /> でない <InlineMath math="f = a_0 + a_1 x + \cdots + a_n x^n \in D[x]" /> の係数の最大公約数 <InlineMath math="\gcd(a_0, \ldots, a_n)" /> を <InlineMath math="f" /> の<b>内容</b>（content）といい、<InlineMath math="c(f)" /> と書く（単元倍を除いて定まる）。<InlineMath math="c(f) \sim 1" />、すなわち係数の公約数が単元だけであるとき、<InlineMath math="f" /> を<b>原始多項式</b>（primitive polynomial）という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.2-1 (内容の計算)">
+                <p><InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="f = 6x^2 + 4x + 2" /> は <InlineMath math="c(f) = \gcd(6, 4, 2) = 2" /> で、<InlineMath math="f = 2(3x^2 + 2x + 1)" /> である。<InlineMath math="3x^2 + 2x + 1" /> は <InlineMath math="\gcd(3, 2, 1) = 1" /> なので原始多項式である。モニック多項式は最高次係数が <InlineMath math="1" /> なので常に原始的である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この原始多項式に関して、次の非常に強力な事実が成り立ちます。
+                <InlineMath math="K[x]" /> の多項式は、分母を払って内容で割ることで、定数と原始多項式の積に書けます。以下で、<InlineMath math="a \in D" /> と <InlineMath math="g \in D[x]" /> について <InlineMath math="c(ag) \sim a\,c(g)" /> となることを使います（各既約元の指数の最小値をとる操作が、<InlineMath math="a" /> の指数を加えることと可換であるため）。
+            </p>
+
+            <ContentBox type="lemma" title="Lemma 8.2-1 (原始多項式への分解)">
+                <p><InlineMath math="K[x]" /> の <InlineMath math="0" /> でない多項式 <InlineMath math="f" /> は、<InlineMath math="c \in K^\times" /> と原始多項式 <InlineMath math="f_0 \in D[x]" /> を用いて <InlineMath math="f = c f_0" /> と書ける。この表示は <InlineMath math="D" /> の単元倍を除いて一意である。すなわち <InlineMath math="cf_0 = c'f_0'" /> なら <InlineMath math="c' = uc" />、<InlineMath math="f_0 = uf_0'" /> となる <InlineMath math="u \in D^\times" /> がある。さらに <InlineMath math="f \in D[x]" /> なら <InlineMath math="c \in D" /> で、<InlineMath math="c \sim c(f)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>存在。</b><InlineMath math="f" /> の係数の分母の積を <InlineMath math="d \in D \setminus \{0\}" /> とすると <InlineMath math="df \in D[x]" /> である。<InlineMath math="df = c(df) f_0" />（<InlineMath math="f_0" /> は原始的）と書けるので、<InlineMath math="f = (c(df)/d) f_0" /> である。</p>
+                <p className="mt-2"><b>一意性。</b><InlineMath math="cf_0 = c'f_0'" /> とし、<InlineMath math="c, c'" /> の分母を払って <InlineMath math="af_0 = a'f_0'" />（<InlineMath math="a, a' \in D \setminus \{0\}" />、<InlineMath math="c'/c = a/a'" />）とする。両辺の内容をとると <InlineMath math="a \sim a\,c(f_0) \sim c(af_0) = c(a'f_0') \sim a'" /> なので、<InlineMath math="a = ua'" />（<InlineMath math="u \in D^\times" />）である。消去法則より <InlineMath math="uf_0 = f_0'" /> であり、<InlineMath math="c' = uc" /> を得る（<InlineMath math="c'/c = a/a' = u" />）。<InlineMath math="f \in D[x]" /> なら <InlineMath math="f = c(f) \cdot (f/c(f))" /> も表示の 1 つなので、一意性から <InlineMath math="c \sim c(f)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                有理数係数の多項式で、この分解を求めてみます。
+            </p>
+
+            <ContentBox type="example" title="Example 8.2-2 (有理数係数の多項式の分解)">
+                <p><InlineMath math="f = \frac{2}{3}x^2 + \frac{1}{2}x \in \mathbb{Q}[x]" /> とする。分母の最小公倍数 <InlineMath math="6" /> を掛けると <InlineMath math="6f = 4x^2 + 3x" /> で、これは原始多項式である（<InlineMath math="\gcd(4, 3) = 1" />）。よって</p>
+                <BlockMath math="\frac{2}{3}x^2 + \frac{1}{2}x = \frac{1}{6}(4x^2 + 3x)" />
+                <p>であり、<InlineMath math="c = 1/6" />、<InlineMath math="f_0 = 4x^2 + 3x" /> である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの補題とその帰結</h2>
+
+            <p className="leading-relaxed">
+                原始多項式の積が原始的であることを、素元で割った剰余環に移して証明します。素元 <InlineMath math="p" /> による剰余環 <InlineMath math="D/(p)" /> は整域なので、その上の多項式環も整域であることが鍵です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (ガウスの補題)">
-                <p>
-                    UFD <InlineMath math="D" /> 上の原始多項式の積は、再び原始多項式になる。<br />
-                    すなわち、<InlineMath math="f, g \in D[x]" /> がともに原始的ならば、<InlineMath math="fg \in D[x]" /> も原始的である。
-                </p>
+                <p><InlineMath math="D" /> を UFD とする。<InlineMath math="f, g \in D[x]" /> が原始多項式ならば、<InlineMath math="fg" /> も原始多項式である。より一般に、<InlineMath math="0" /> でない <InlineMath math="f, g \in D[x]" /> について <InlineMath math="c(fg) \sim c(f)c(g)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    背理法で証明する。<InlineMath math="f, g" /> が原始的であるにもかかわらず、その積 <InlineMath math="fg" /> が原始的でないと仮定する。
-                </p>
-                <p>
-                    <InlineMath math="fg" /> が原始的でないということは、<InlineMath math="D" /> のある素元 <InlineMath math="p" /> が存在して、<InlineMath math="fg" /> のすべての係数を割り切るということである。
-                </p>
-                <p>
-                    ここで、係数を <InlineMath math="p" /> を法として（イデアル <InlineMath math="(p)" /> で割った剰余環で）考える。剰余環を <InlineMath math="\bar{D} = D/(p)" /> とし、多項式を <InlineMath math="\bar{D}[x]" /> で考える。
-                </p>
-                <p>
-                    <InlineMath math="p" /> は素元であり <InlineMath math="D" /> は UFD なので、<InlineMath math="(p)" /> は素イデアルである。したがって <InlineMath math="\bar{D} = D/(p)" /> は整域となる（Proposition 3.1-1）。<br />
-                    <InlineMath math="\bar{D}" /> が整域ならば、その多項式環 <InlineMath math="\bar{D}[x]" /> も整域である（Proposition 4.3-1）。
-                </p>
-                <p>
-                    <InlineMath math="f" /> と <InlineMath math="g" /> は原始的なので、すべての係数が <InlineMath math="p" /> の倍数になることはない。よって <InlineMath math="\bar{D}[x]" /> において <InlineMath math="\bar{f} \neq 0" /> かつ <InlineMath math="\bar{g} \neq 0" /> である。
-                </p>
-                <p>
-                    ところが、仮定より <InlineMath math="fg" /> の全係数は <InlineMath math="p" /> の倍数なので、<InlineMath math="\bar{D}[x]" /> においては
-                </p>
-                <BlockMath math="\overline{fg} = \bar{f}\bar{g} = 0" />
-                <p>
-                    となる。<InlineMath math="\bar{D}[x]" /> は整域であるにもかかわらず、非零元同士の積が <InlineMath math="0" /> になってしまった。これは矛盾である。
-                </p>
-                <p>
-                    したがって、<InlineMath math="fg" /> も原始的でなければならない。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="f, g" /> を原始多項式とし、<InlineMath math="fg" /> が原始的でないと仮定する。<InlineMath math="c(fg)" /> は単元でないので、それを割る既約元 <InlineMath math="p" /> がある。<InlineMath math="p" /> は素元なので（Theorem 7.2-1）、<InlineMath math="\bar{D} = D/(p)" /> は整域であり、Theorem 4.1-1 より <InlineMath math="\bar{D}[x]" /> も整域である。係数を <InlineMath math="\bar{D}" /> に還元する準同型 <InlineMath math="D[x] \to \bar{D}[x]" /> を考えると、<InlineMath math="p" /> は <InlineMath math="fg" /> のすべての係数を割るので <InlineMath math="\bar{f}\bar{g} = \overline{fg} = 0" /> である。よって <InlineMath math="\bar{f} = 0" /> または <InlineMath math="\bar{g} = 0" />、すなわち <InlineMath math="p" /> が <InlineMath math="f" /> または <InlineMath math="g" /> のすべての係数を割ることになり、原始性に反する。</p>
+                <p className="mt-2">一般の場合は <InlineMath math="f = c(f)f_0" />、<InlineMath math="g = c(g)g_0" /> と書くと <InlineMath math="fg = c(f)c(g) f_0 g_0" /> で、<InlineMath math="f_0 g_0" /> は原始的なので、Lemma 8.2-1 の最後の主張より <InlineMath math="c(fg) \sim c(f)c(g)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
-
-            <ContentBox type="example" title={<span>Example 8.2-1 (ガウスの補題の応用)</span>}>
-                <p>
-                    <InlineMath math="\mathbb{Z}[x]" /> において、<InlineMath math="f(x) = 2x^2 + 3x + 4" /> と <InlineMath math="g(x) = 5x - 7" /> を考える。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\gcd(2, 3, 4) = 1" /> なので <InlineMath math="f" /> は原始的。</li>
-                    <li><InlineMath math="\gcd(5, -7) = 1" /> なので <InlineMath math="g" /> は原始的。</li>
-                </ul>
-                <p>
-                    ガウスの補題によれば、これらの積も原始的になるはずである。計算してみると、
-                </p>
-                <BlockMath math="\begin{aligned} f(x)g(x) &= (2x^2 + 3x + 4)(5x - 7) \\ &= 10x^3 + x^2 - x - 28 \end{aligned}" />
-                <p>
-                    となり、<InlineMath math="\gcd(10, 1, -1, -28) = 1" /> であるため、確かに原始多項式となっている。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">ℚ[x]での因数分解との関係</h2>
 
             <p className="leading-relaxed">
-                ガウスの補題の最も重要な帰結は、「有理数体上で因数分解できるなら、整数環上でも因数分解できる」という事実です。これは任意の UFD とその分数体に対して一般化されます。
+                具体例で確かめます。
             </p>
 
-            <ContentBox type="theorem" title={<span>Theorem 8.2-2 (ガウスの補題の系：<InlineMath math="\mathbb{Q}[x]" /> と <InlineMath math="\mathbb{Z}[x]" /> の分解)</span>}>
-                <p>
-                    <InlineMath math="f(x) \in \mathbb{Z}[x]" /> を原始多項式とする。<br />
-                    もし <InlineMath math="f(x)" /> が有理数係数多項式環 <InlineMath math="\mathbb{Q}[x]" /> において 2 つの非定数多項式の積に分解できるならば、<InlineMath math="\mathbb{Z}[x]" /> においても同じ次数の多項式の積に分解できる。
-                </p>
-                <p>
-                    すなわち、<InlineMath math="f = gh" />（<InlineMath math="g, h \in \mathbb{Q}[x]" />）と分解できるなら、適切な有理数 <InlineMath math="r \in \mathbb{Q}" /> を用いて <InlineMath math="\tilde{g} = r g, \tilde{h} = r^{-1} h" /> とし、<InlineMath math="f = \tilde{g}\tilde{h}" /> かつ <InlineMath math="\tilde{g}, \tilde{h} \in \mathbb{Z}[x]" /> となるようにできる。
-                </p>
+            <ContentBox type="example" title="Example 8.2-3 (原始多項式の積)">
+                <p><InlineMath math="(2x + 1)(3x + 2) = 6x^2 + 7x + 2" /> であり、<InlineMath math="\gcd(6, 7, 2) = 1" /> なので確かに原始的である。また <InlineMath math="(2x + 2)(3x + 3) = 6x^2 + 12x + 6" /> の内容は <InlineMath math="6 = 2 \cdot 3 = c(2x + 2)\,c(3x + 3)" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ガウスの補題の最も重要な帰結は、<InlineMath math="D[x]" /> と <InlineMath math="K[x]" /> での既約性の比較です。
+            </p>
+
+            <ContentBox type="corollary" title={<span>Corollary 8.2-1 (<InlineMath math="D[x]" /> と <InlineMath math="K[x]" /> での既約性)</span>}>
+                <p><InlineMath math="D" /> を UFD、<InlineMath math="K" /> をその商体とする。次数が正の原始多項式 <InlineMath math="f \in D[x]" /> について、<InlineMath math="f" /> が <InlineMath math="D[x]" /> で既約であることと、<InlineMath math="K[x]" /> で既約であることは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f = gh" />（<InlineMath math="g, h \in \mathbb{Q}[x]" />）とする。
-                </p>
-                <p>
-                    <InlineMath math="g" /> の各係数の分母の公倍数を掛けて、<InlineMath math="g" /> を整数係数にする。さらにその整数係数の gcd をくくり出すことで、
-                </p>
-                <BlockMath math="g = \frac{a}{b} g_0 \quad (a, b \in \mathbb{Z}, g_0 \in \mathbb{Z}[x] \text{ は原始的})" />
-                <p>
-                    と書ける。同様に <InlineMath math="h = \frac{c}{d} h_0" />（<InlineMath math="h_0 \in \mathbb{Z}[x]" /> は原始的）と書ける。
-                </p>
-                <p>
-                    これを <InlineMath math="f" /> に代入すると
-                </p>
-                <BlockMath math="f = \frac{a}{b} \cdot \frac{c}{d} g_0 h_0 \implies bd f = ac g_0 h_0" />
-                <p>
-                    となる。<InlineMath math="g_0" /> と <InlineMath math="h_0" /> は原始的なので、Theorem 8.2-1（ガウスの補題）よりその積 <InlineMath math="g_0 h_0" /> も原始的である。
-                </p>
-                <p>
-                    左辺の多項式 <InlineMath math="bd f" /> の係数の gcd は、<InlineMath math="f" /> が原始的であるから <InlineMath math="|bd|" /> である。右辺の多項式 <InlineMath math="ac g_0 h_0" /> の係数の gcd は、<InlineMath math="g_0 h_0" /> が原始的であるから <InlineMath math="|ac|" /> である。
-                </p>
-                <p>
-                    これらは等しいので <InlineMath math="|bd| = |ac|" /> であり、<InlineMath math="\frac{ac}{bd} = \pm 1" /> となる。
-                </p>
-                <p>
-                    したがって、<InlineMath math="f = \pm g_0 h_0" /> となり、<InlineMath math="\pm g_0" /> と <InlineMath math="h_0" /> はいずれも整数係数（<InlineMath math="\in \mathbb{Z}[x]" />）の多項式であるため、<InlineMath math="\mathbb{Z}[x]" /> での分解が得られた。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="K[x]" /> で既約とし、<InlineMath math="f = gh" />（<InlineMath math="g, h \in D[x]" />）とする。<InlineMath math="K[x]" /> での既約性より、<InlineMath math="g" /> または <InlineMath math="h" /> は <InlineMath math="K[x]" /> の単元、すなわち次数 <InlineMath math="0" /> である。たとえば <InlineMath math="g = d \in D" /> なら <InlineMath math="d" /> は <InlineMath math="f" /> のすべての係数を割るので、原始性より <InlineMath math="d \in D^\times = D[x]^\times" /> である。<InlineMath math="f" /> は次数が正なので <InlineMath math="0" /> でも単元でもなく、<InlineMath math="D[x]" /> で既約である。</p>
+                <p className="mt-2">逆に <InlineMath math="K[x]" /> で <InlineMath math="f = GH" />（<InlineMath math="\deg G, \deg H \geq 1" />）と分解したとする。Lemma 8.2-1 より <InlineMath math="G = aG_0" />、<InlineMath math="H = bH_0" />（<InlineMath math="G_0, H_0" /> は原始的）と書ける。<InlineMath math="f = (ab) G_0 H_0" /> で <InlineMath math="G_0 H_0" /> はガウスの補題より原始的なので、Lemma 8.2-1 の一意性を <InlineMath math="f = 1 \cdot f" /> と比べて <InlineMath math="ab \in D^\times" /> である。よって <InlineMath math="f = (abG_0) H_0" /> は <InlineMath math="D[x]" /> での次数正の 2 つの多項式の積であり、<InlineMath math="D[x]" /> で既約でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この定理は、既約性を判定する際に非常に役に立ちます。有理数という「分数」の上での既約性を、整数の世界だけで判定できるようになるからです。
+                <InlineMath math="\mathbb{Z}" /> の場合には、有理数の根の候補を有限個に絞り込むことができます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 8.2-2 (<InlineMath math="x^4 + 1" /> の既約性)</span>}>
-                <p>
-                    多項式 <InlineMath math="f(x) = x^4 + 1" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約であることを示したい。
-                </p>
-                <p>
-                    Theorem 8.2-2 の対偶をとれば「<InlineMath math="\mathbb{Z}[x]" /> で既約ならば <InlineMath math="\mathbb{Q}[x]" /> でも既約」である。したがって <InlineMath math="\mathbb{Z}[x]" /> の範囲だけで分解の可能性を探れば十分である。
-                </p>
-                <p>
-                    実数根を持たないため、1次式を含む分解（<InlineMath math="(x-a)(\dots)" />）はあり得ない。もし分解するなら2次式の積である。
-                </p>
-                <BlockMath math="x^4 + 1 = (x^2 + ax + b)(x^2 + cx + d) \quad (a, b, c, d \in \mathbb{Z})" />
-                <p>
-                    展開して係数を比較する。定数項より <InlineMath math="bd = 1" /> なので <InlineMath math="(b, d) = (1, 1)" /> または <InlineMath math="(-1, -1)" />。<br />
-                    3次の項より <InlineMath math="a + c = 0 \implies c = -a" />。<br />
-                    2次の項より <InlineMath math="b + d + ac = 0" />。<br />
-                    <InlineMath math="b=d=1" /> のとき <InlineMath math="2 - a^2 = 0 \implies a^2 = 2" />（整数解なし）。<br />
-                    <InlineMath math="b=d=-1" /> のとき <InlineMath math="-2 - a^2 = 0 \implies a^2 = -2" />（整数解なし）。
-                </p>
-                <p>
-                    したがって <InlineMath math="\mathbb{Z}[x]" /> で分解しない。ゆえにガウスの補題より <InlineMath math="\mathbb{Q}[x]" /> でも既約である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 8.2-1 (有理根定理)">
+                <p><InlineMath math="f = a_n x^n + \cdots + a_1 x + a_0 \in \mathbb{Z}[x]" />（<InlineMath math="a_n \neq 0" />）が有理数の根 <InlineMath math="p/q" />（<InlineMath math="\gcd(p, q) = 1" />、<InlineMath math="q > 0" />）をもつならば、<InlineMath math="p \mid a_0" /> かつ <InlineMath math="q \mid a_n" /> である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f(p/q) = 0" /> の両辺に <InlineMath math="q^n" /> を掛けると</p>
+                <BlockMath math="a_n p^n + a_{n-1}p^{n-1}q + \cdots + a_0 q^n = 0" />
+                <p>である。<InlineMath math="a_0 q^n" /> 以外の項は <InlineMath math="p" /> で割り切れるので <InlineMath math="p \mid a_0 q^n" /> であり、<InlineMath math="\gcd(p, q^n) = 1" /> なのでユークリッドの補題より <InlineMath math="p \mid a_0" /> である。同様に <InlineMath math="a_n p^n" /> 以外の項は <InlineMath math="q" /> で割り切れるので <InlineMath math="q \mid a_n p^n" />、したがって <InlineMath math="q \mid a_n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                3 次以下の多項式では、根がなければ既約なので、有理根定理で既約性が判定できます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 8.2-4 (<InlineMath math="x^3 + x + 1" /> の既約性)</span>}>
+                <p><InlineMath math="f = x^3 + x + 1" /> の有理根の候補は、Proposition 8.2-1 より <InlineMath math="\pm 1" /> だけである。<InlineMath math="f(1) = 3" />、<InlineMath math="f(-1) = -1" /> なので有理根はない。<InlineMath math="f" /> が <InlineMath math="\mathbb{Q}[x]" /> で分解するなら 1 次の因子をもち、因数定理より有理根をもつので、<InlineMath math="f" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約である。<InlineMath math="f" /> は原始的なので、Corollary 8.2-1 より <InlineMath math="\mathbb{Z}[x]" /> でも既約である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ガウスの補題の歴史について補足します。
+            </p>
+
+            <ContentBox type="remark" title="ガウスの補題の由来">
+                <p>ガウスは『整数論研究』（1801 年）で、整数係数のモニック多項式が有理数係数のモニック多項式の積に分解すれば、それらの因子は実は整数係数であることを示しました。これが現在ガウスの補題と呼ばれるものの原型です。Corollary 8.2-1 により、整数係数の多項式の因数分解の問題は、有理数係数の問題に帰着されます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>係数の最大公約数が 1（単元）である多項式を<b>原始多項式</b>と呼ぶ。</li>
-                    <li><b>ガウスの補題：</b> 原始多項式同士の積は、必ず原始多項式になる。</li>
-                    <li>ガウスの補題により、原始多項式が分数体 <InlineMath math="\mathbb{Q}[x]" /> で因数分解できることと、元の環 <InlineMath math="\mathbb{Z}[x]" /> で因数分解できることは同値になる。</li>
+                    <li>UFD 上の多項式の係数の最大公約数を内容といい、内容が単元の多項式を原始多項式という。</li>
+                    <li><InlineMath math="K[x]" /> の多項式は定数と原始多項式の積に単元倍を除いて一意に書ける。</li>
+                    <li>ガウスの補題：原始多項式の積は原始的であり、<InlineMath math="c(fg) \sim c(f)c(g)" />。</li>
+                    <li>次数正の原始多項式の既約性は <InlineMath math="D[x]" /> と <InlineMath math="K[x]" /> で一致する。</li>
+                    <li>有理根定理により、整数係数多項式の有理根の候補は有限個に絞られる。</li>
                 </ul>
             </ContentBox>
         </section>

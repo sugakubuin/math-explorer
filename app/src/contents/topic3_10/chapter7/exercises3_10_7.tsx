@@ -8,65 +8,30 @@ export default function Exercises3_10_Chapter7() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>
-                        二面体群 <InlineMath math="D_4" /> （位数 8）が可解群であることを、具体的な正規列を提示して説明せよ。
-                    </p>
+                    <p>群 <InlineMath math="G" /> が可解群であることの定義を述べよ。また <InlineMath math="S_3" /> が可解群であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 7.1-1 に基づき、正規列を構成する。
-                        </p>
-                        <BlockMath math="D_4 \trianglerighteq \langle \sigma \rangle \trianglerighteq \langle \sigma^2 \rangle \trianglerighteq \{e\}" />
-                        <p>
-                            各剰余群を確認する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><InlineMath math="D_4 / \langle \sigma \rangle \cong \mathbb{Z}/2\mathbb{Z}" /> （アーベル群）</li>
-                            <li><InlineMath math="\langle \sigma \rangle / \langle \sigma^2 \rangle \cong \mathbb{Z}/2\mathbb{Z}" /> （アーベル群）</li>
-                            <li><InlineMath math="\langle \sigma^2 \rangle / \{e\} \cong \mathbb{Z}/2\mathbb{Z}" /> （アーベル群）</li>
-                        </ul>
-                        <p>
-                            すべての剰余群がアーベル群であるため、<InlineMath math="D_4" /> は可解群である。
-                        </p>
+                        <p>部分群の列 <InlineMath math="G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}" /> で、各 <InlineMath math="i" /> について <InlineMath math="G_{i+1} \trianglelefteq G_i" /> かつ <InlineMath math="G_i/G_{i+1}" /> がアーベル群であるものが存在するとき、<InlineMath math="G" /> を可解群という（Definition 7.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="A_3" /> は指数 2 の部分群なので <InlineMath math="S_3" /> の正規部分群であり、<InlineMath math="S_3/A_3 \cong \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="A_3 \cong \mathbb{Z}/3\mathbb{Z}" /> はアーベル群である。よって <InlineMath math="S_3 \supset A_3 \supset \{e\}" /> は可解列であり、<InlineMath math="S_3" /> は可解群である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p>
-                        3 次方程式 <InlineMath math="f(x) = x^3 + 3x + 1 = 0" /> の判別式 <InlineMath math="\Delta" /> を計算し、ガロア群が <InlineMath math="S_3" /> か <InlineMath math="A_3" /> かを判定せよ。（<InlineMath math="\Delta = -4p^3 - 27q^2" /> を用いよ）
-                    </p>
+                    <p>モニック多項式 <InlineMath math="f" /> の判別式の定義を述べよ。また <InlineMath math="x^3 + px + q" /> の判別式が <InlineMath math="-4p^3 - 27q^2" /> であることを用いて、<InlineMath math="x^3 - x - 1" /> の判別式を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            多項式において <InlineMath math="p = 3, q = 1" /> である。
-                        </p>
-                        <BlockMath math="\Delta = -4(3^3) - 27(1^2) = -108 - 27 = -135" />
-                        <p>
-                            Example 7.2-2 より、ガロア群が偶置換のみからなる（<InlineMath math="A_3" /> となる）条件は、判別式が平方数であることである。
-                        </p>
-                        <p>
-                            <InlineMath math="-135" /> は平方数ではない（負の数であるし、絶対値も平方数ではない）ため、ガロア群は <strong><InlineMath math="S_3" /></strong> である。
-                        </p>
+                        <p><InlineMath math="f" /> の根を <InlineMath math="\alpha_1, \ldots, \alpha_n" /> とするとき、<InlineMath math="\displaystyle \Delta = \prod_{i < j}(\alpha_i - \alpha_j)^2" /> を <InlineMath math="f" /> の判別式という（Definition 7.2-2）。</p>
+                        <p className="mt-4"><InlineMath math="p = -1" />、<InlineMath math="q = -1" /> なので</p>
+                        <BlockMath math="\Delta = -4(-1)^3 - 27(-1)^2 = 4 - 27 = -23" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>
-                        拡大 <InlineMath math="\mathbb{Q}(\sqrt{2}, \sqrt[3]{5})/\mathbb{Q}" /> が根号拡大であることを、Definition 7.3-1 の体の塔を明示して説明せよ。
-                    </p>
+                    <p>多項式 <InlineMath math="f \in F[x]" /> が冪根で解けることの定義を述べよ。また <InlineMath math="x^4 - 2 \in \mathbb{Q}[x]" /> が冪根で解けることを、冪根拡大の塔を具体的に挙げて示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定義に基づき、次のような体の塔を構成する。
-                        </p>
-                        <BlockMath math="\mathbb{Q} = F_0 \subset F_1 = \mathbb{Q}(\sqrt[2]{2}) \subset F_2 = F_1(\sqrt[3]{5}) = \mathbb{Q}(\sqrt{2}, \sqrt[3]{5})" />
-                        <p>
-                            各ステップを確認する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li>ステップ 1： <InlineMath math="\alpha_0 = \sqrt{2}" /> を添加しており、<InlineMath math="\alpha_0^2 = 2 \in F_0" /> である。</li>
-                            <li>ステップ 2： <InlineMath math="\alpha_1 = \sqrt[3]{5}" /> を添加しており、<InlineMath math="\alpha_1^3 = 5 \in F_1" /> である。</li>
-                        </ul>
-                        <p>
-                            すべて「下の体の元の冪根を添加する」操作のみで構成されているため、これは理論通りの根号拡大である。
-                        </p>
+                        <p><InlineMath math="F = K_0 \subset K_1 \subset \cdots \subset K_m" /> で、各 <InlineMath math="K_i = K_{i-1}(a_i)" />、<InlineMath math="a_i^{n_i} \in K_{i-1}" /> となるものを冪根拡大の塔という。<InlineMath math="f" /> の分解体が、このような <InlineMath math="K_m" /> に含まれるとき、<InlineMath math="f" /> は冪根で解けるという（Definition 7.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="x^4 - 2" /> の分解体は <InlineMath math="\mathbb{Q}(\sqrt[4]{2}, i)" /> である（根は <InlineMath math="\pm\sqrt[4]{2}, \pm i\sqrt[4]{2}" />）。</p>
+                        <BlockMath math="\mathbb{Q} \subset \mathbb{Q}(i) \subset \mathbb{Q}(i, \sqrt[4]{2})" />
+                        <p>は、<InlineMath math="i^2 = -1 \in \mathbb{Q}" />、<InlineMath math="(\sqrt[4]{2})^4 = 2 \in \mathbb{Q}(i)" /> なので冪根拡大の塔である。よって <InlineMath math="x^4 - 2" /> は冪根で解ける。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -75,90 +40,43 @@ export default function Exercises3_10_Chapter7() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p>
-                        可解群 <InlineMath math="G" /> の任意の部分群 <InlineMath math="H \leq G" /> は常に可解であることを、<InlineMath math="G" /> の正規系列 <InlineMath math="G_i" /> との共通部分 <InlineMath math="H_i = H \cap G_i" /> を用いて説明せよ。
-                    </p>
+                    <p><InlineMath math="f = x^3 - 7x + 7" /> と <InlineMath math="g = x^3 + 3x + 1" /> のそれぞれについて、<InlineMath math="\mathbb{Q}" /> 上のガロア群を求めよ。<InlineMath math="x^3 + px + q" /> の判別式が <InlineMath math="-4p^3 - 27q^2" /> であることは用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="G" /> が可解群であるため、剰余群がアーベル群となる正規系列 <InlineMath math="G = G_0 \trianglerighteq G_1 \trianglerighteq \dots \trianglerighteq \{e\}" /> が存在する。
-                        </p>
-                        <p>
-                            <InlineMath math="H_i = H \cap G_i" /> とおくと、<InlineMath math="H = H_0 \supset H_1 \supset \dots \supset \{e\}" /> という列が得られる。
-                        </p>
-                        <p>
-                            第 2 同型定理によれば、
-                        </p>
-                        <BlockMath math="H_i / H_{i+1} = (H \cap G_i) / (H \cap G_{i+1}) \cong (H \cap G_i) \cdot G_{i+1} / G_{i+1}" />
-                        <p>
-                            この右辺の群は、<InlineMath math="G_i / G_{i+1}" /> の部分群とみなせる。
-                        </p>
-                        <p>
-                            アーベル群の部分群は常にアーベル群であるため、<InlineMath math="H_i / H_{i+1}" /> もアーベル群。よって <InlineMath math="H" /> は可解群である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>既約な 3 次式のガロア群は根に推移的に作用するので（Proposition 5.5-1）、位数が 3 で割り切れる <InlineMath math="S_3" /> の部分群、すなわち <InlineMath math="A_3" /> または <InlineMath math="S_3" /> である。Proposition 7.2-1 より、判別式が有理数の 2 乗なら <InlineMath math="A_3" />、そうでなければ <InlineMath math="S_3" /> である（Example 7.2-3 と同じ議論）。</p>
+                        <p className="mt-4"><InlineMath math="f" /> は素数 <InlineMath math="7" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）より既約である。判別式は</p>
+                        <BlockMath math="-4(-7)^3 - 27 \cdot 7^2 = 1372 - 1323 = 49 = 7^2" />
+                        <p>なので、<InlineMath math="\mathrm{Gal}(f) \cong A_3 \cong \mathbb{Z}/3\mathbb{Z}" /> である。</p>
+                        <p className="mt-4"><InlineMath math="g" /> の有理根の候補は <InlineMath math="\pm 1" /> で、<InlineMath math="g(1) = 5" />、<InlineMath math="g(-1) = -3" /> なので根をもたず、3 次なので既約である。判別式は</p>
+                        <BlockMath math="-4 \cdot 3^3 - 27 \cdot 1^2 = -108 - 27 = -135" />
+                        <p>で、負なので有理数の 2 乗でない。よって <InlineMath math="\mathrm{Gal}(g) \cong S_3" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>
-                        既約多項式 <InlineMath math="f(x) \in F[x]" /> のガロア群が、<InlineMath math="f" /> の根の集合に対して推移的に作用することを、分解体の自己同型の性質に基づき説明せよ。
-                    </p>
+                    <p><InlineMath math="K = \mathbb{Q}(i, \sqrt[4]{2})" /> とする。<InlineMath math="\mathrm{Gal}(K/\mathbb{Q}(i))" /> が位数 4 の巡回群であることを示せ。<InlineMath math="[K : \mathbb{Q}] = 8" /> は用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f" /> は既約であるため、任意の根 <InlineMath math="\alpha, \beta" /> の最小多項式は <InlineMath math="f" /> で一致する。
-                        </p>
-                        <p>
-                            代数拡大の単拡大に関する同型定理（Proposition 1.3-1）より、<InlineMath math="\phi: F(\alpha) \xrightarrow{\sim} F(\beta)" /> なる <InlineMath math="F" />-自己同型（<InlineMath math="\phi(\alpha) = \beta" />）が存在する。
-                        </p>
-                        <p>
-                            分解体の自己同型の拡張定理（Theorem 3.1-1 または Proposition 7.2-1 の証明参照）より、分解体 <InlineMath math="K" /> 上の自己同型 <InlineMath math="\sigma \in \mathrm{Gal}(K/F)" /> で、<InlineMath math="\sigma" /> の <InlineMath math="F(\alpha)" /> への制限が <InlineMath math="\phi" /> となるものが存在する。
-                        </p>
-                        <p>
-                            この <InlineMath math="\sigma" /> は <InlineMath math="\sigma(\alpha) = \beta" /> を満たすため、作用は推移的である。
-                        </p>
+                        <p><InlineMath math="F = \mathbb{Q}(i)" /> は 1 の原始 4 乗根 <InlineMath math="i" /> を含み、<InlineMath math="K = F(\sqrt[4]{2})" /> で <InlineMath math="\sqrt[4]{2}" /> は <InlineMath math="x^4 - 2" />（<InlineMath math="2 \in F^\times" />）の根である。Lemma 7.3-2 (1) より、<InlineMath math="K/F" /> はガロア拡大で、ガロア群は位数が 4 の約数の巡回群である。</p>
+                        <p className="mt-4">連鎖律より <InlineMath math="[K : F] = [K : \mathbb{Q}]/[F : \mathbb{Q}] = 8/2 = 4" /> なので、ガロア群の位数は 4 である。よって <InlineMath math="\mathrm{Gal}(K/F) \cong \mathbb{Z}/4\mathbb{Z}" /> であり、生成元は <InlineMath math="\sqrt[4]{2} \mapsto i\sqrt[4]{2}" />（<InlineMath math="i \mapsto i" />）で与えられる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p>
-                        ガロア理論において、4 次方程式が根号によって解けることを、4 次対称群 <InlineMath math="S_4" /> の「可解性」という群論的な言葉で説明せよ。
-                    </p>
+                    <p><InlineMath math="f = x^5 - 6x + 3 \in \mathbb{Q}[x]" /> のガロア群は <InlineMath math="S_5" /> であり、<InlineMath math="f" /> は冪根で解けないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ガロアの可解性定理（Theorem 7.3-1）により、「方程式が根号で解けること」と「ガロア群が可解群であること」は同値である。
-                        </p>
-                        <p>
-                            4 次方程式のガロア群は <InlineMath math="S_4" /> の部分群（あるいは全体）である。
-                        </p>
-                        <p>
-                            Example 7.1-2 で示した通り、<InlineMath math="S_4" /> は可解群である（剰余群が巡回群になる正規列を持つ）。
-                        </p>
-                        <p>
-                            可解群の部分群もまた可解であるため、すべての 4 次方程式のガロア群は可解であり、したがって 4 次方程式は常に根号（解の公式）によって解くことができる。
-                        </p>
+                        <p><InlineMath math="f" /> は素数 <InlineMath math="3" /> についてのアイゼンシュタインの判定法より既約である。実根の個数を数える。<InlineMath math="f'(x) = 5x^4 - 6" /> の実根は <InlineMath math="\pm c" />（<InlineMath math="c^4 = 6/5" />）で、<InlineMath math="c^4 > 1" /> より <InlineMath math="c > 1" /> である。<InlineMath math="f" /> は <InlineMath math="(-\infty, -c]" /> で増加、<InlineMath math="[-c, c]" /> で減少、<InlineMath math="[c, \infty)" /> で増加する。<InlineMath math="c^5 = (6/5)c" /> より</p>
+                        <BlockMath math="f(\pm c) = \pm\Bigl(\frac{6}{5} - 6\Bigr)c + 3 = 3 \mp \frac{24}{5}c" />
+                        <p>であり、<InlineMath math="(24/5)c > 24/5 > 3" /> なので <InlineMath math="f(c) < 0 < f(-c)" /> である。<InlineMath math="x \to \pm\infty" /> で <InlineMath math="f \to \pm\infty" /> なので、3 つの単調な区間にちょうど 1 個ずつ実根があり、実根は 3 個、実数でない根は 2 個である。</p>
+                        <p className="mt-4">Proposition 7.4-1 より <InlineMath math="\mathrm{Gal}(f) \cong S_5" /> である。<InlineMath math="S_5" /> は可解でない（Theorem 7.1-1）ので、ガロアの可解性定理（Theorem 7.3-1）より <InlineMath math="f" /> は冪根で解けない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p>
-                        3 次方程式 <InlineMath math="x^3 - 2 = 0" /> の分解体のガロア群が <InlineMath math="S_3" /> であることを示し、それが可解であることを用いて解の構造を述べよ。
-                    </p>
+                    <p><InlineMath math="S_4" /> において、<InlineMath math="(1\,2\,3\,4)" /> と <InlineMath math="(1\,2)" /> が <InlineMath math="S_4" /> を生成することを示せ。また <InlineMath math="(1\,2\,3\,4)" /> と <InlineMath math="(1\,3)" /> は <InlineMath math="S_4" /> を生成しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            根は <InlineMath math="\sqrt[3]{2}, \omega\sqrt[3]{2}, \omega^2\sqrt[3]{2}" /> である。拡大次数は <InlineMath math="[\mathbb{Q}(\sqrt[3]{2}, \omega) : \mathbb{Q}] = 6" />。
-                        </p>
-                        <p>
-                            交代群 <InlineMath math="A_3 \cong \mathbb{Z}/3\mathbb{Z}" /> に対応する中間体は <InlineMath math="\mathbb{Q}(\omega)" /> である。
-                        </p>
-                        <p>
-                            正規系列 <InlineMath math="S_3 \trianglerighteq A_3 \trianglerighteq \{e\}" /> に対応して、中間体の塔 <InlineMath math="\mathbb{Q} \subset \mathbb{Q}(\omega) \subset \mathbb{Q}(\sqrt[3]{2}, \omega)" /> が存在する。
-                        </p>
-                        <p>
-                            最初のステップ <InlineMath math="\mathbb{Q}(\omega)/\mathbb{Q}" /> は、多項式 <InlineMath math="x^2+x+1" /> の分解体として根号で記述でき、次のステップ <InlineMath math="\mathbb{Q}(\sqrt[3]{2}, \omega)/\mathbb{Q}(\omega)" /> も、下の体の中の元 <InlineMath math="2" /> の立方根を添加することで構成される。
-                        </p>
-                        <p>
-                            これが「2段階の冪根添加」による可解性の正体であり、カルダノの公式を構成する代数的プロセスそのものである。
-                        </p>
+                        <p><InlineMath math="\sigma = (1\,2\,3\,4)" />、<InlineMath math="H = \langle \sigma, (1\,2) \rangle" /> とする。共役の公式 <InlineMath math="\sigma(a\,b)\sigma^{-1} = (\sigma(a)\,\sigma(b))" /> より</p>
+                        <BlockMath math="\sigma(1\,2)\sigma^{-1} = (2\,3), \quad \sigma^2(1\,2)\sigma^{-2} = (3\,4)" />
+                        <p>なので、<InlineMath math="H" /> は隣接互換 <InlineMath math="(1\,2), (2\,3), (3\,4)" /> を含む。<InlineMath math="(i\,j) = (j{-}1\ j)(i\ j{-}1)(j{-}1\ j)" /> を繰り返し使うとすべての互換が得られ（Lemma 7.4-1 の証明と同じ）、すべての置換は互換の積なので <InlineMath math="H = S_4" /> である。</p>
+                        <p className="mt-4">一方、正方形の頂点に反時計回りに 1, 2, 3, 4 と番号を付けると、<InlineMath math="\sigma" /> は 90 度回転、<InlineMath math="(1\,3)" /> は頂点 2, 4 を通る対角線に関する鏡映である。正方形の対称性の群は位数 8 の部分群（二面体群）なので、<InlineMath math="\langle \sigma, (1\,3)\rangle" /> の位数は 8 以下であり、位数 24 の <InlineMath math="S_4" /> にはならない。この違いは、4 が素数でないため <InlineMath math="\sigma^2 = (1\,3)(2\,4)" /> が 4-巡回置換でないことによる（Example 7.4-2 (2)）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -167,71 +85,35 @@ export default function Exercises3_10_Chapter7() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>
-                        5 次方程式 <InlineMath math="f(x) = x^5 - 6x + 3 = 0" /> が有理数体上で根号によって解けないことを、アイゼンシュタインの判定法と微分を用いた解析により証明せよ。
-                    </p>
+                    <p><InlineMath math="n \geq 5" /> とし、<InlineMath math="N" /> を <InlineMath math="A_n" /> の正規部分群で、<InlineMath math="A_n/N" /> がアーベル群であるものとする。このとき <InlineMath math="N = A_n" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <strong>既約性：</strong> <InlineMath math="p=3" /> でアイゼンシュタインの判定法を用いると、<InlineMath math="f(x)" /> は <InlineMath math="\mathbb{Q}" /> 上既約である。よってガロア群 <InlineMath math="G" /> は 5 つの根に対し推移的であり、位数 5 の元（5-サイクル）を含む。
-                        </p>
-                        <p>
-                            2. <strong>実根の個数：</strong> 微分 <InlineMath math="f'(x) = 5x^4 - 6 = 0" /> の根は <InlineMath math="x = \pm \sqrt[4]{6/5}" />。
-                            <InlineMath math="f(-\infty) = -\infty, f(-\sqrt[4]{1.2}) > 0, f(\sqrt[4]{1.2}) < 0, f(\infty) = \infty" /> と極大・極小値が 0 を跨ぐため、実根は 3 つ。
-                        </p>
-                        <p>
-                            3. <strong>複素共役の作用：</strong> 根は 3 つの実根と 2 つの虚数根（共役ペア）からなる。複素共役写像は 2 つの虚数根を入れ替える「互換」として作用する。
-                        </p>
-                        <p>
-                            4. <strong>決着：</strong> <InlineMath math="S_5" /> の部分群で、5-サイクルと互換を両方含むものは、群論の補題より <InlineMath math="S_5" /> 全体に一致する。<InlineMath math="S_5" /> は可解群ではない（Theorem 7.1-1, 7.4-1）。
-                        </p>
-                        <p>
-                            したがって、ガロアの可解性定理により、この方程式は根号では解けない。
-                        </p>
+                        <p><InlineMath math="A_n" /> はすべての 3-巡回置換を含む。Lemma 7.1-1 を <InlineMath math="H = A_n" /> に適用すると、<InlineMath math="N" /> もすべての 3-巡回置換を含む。よって、<InlineMath math="A_n" /> が 3-巡回置換で生成されることを示せばよい。</p>
+                        <p className="mt-4">偶置換は偶数個の互換の積なので、2 つの互換の積が 3-巡回置換の積で書けることを示せばよい。相異なる文字 <InlineMath math="a, b, c, d" /> について、置換を右から合成すると</p>
+                        <BlockMath math="\begin{aligned} (a\,b)(a\,c) &= (a\,c\,b), \\ (a\,b)(c\,d) &= (a\,b\,c)(b\,c\,d) \end{aligned}" />
+                        <p>である。実際、第 2 式の右辺は <InlineMath math="a \mapsto a \mapsto b" />、<InlineMath math="b \mapsto c \mapsto a" />、<InlineMath math="c \mapsto d \mapsto d" />、<InlineMath math="d \mapsto b \mapsto c" /> であり、左辺と一致する。第 1 式も同様に <InlineMath math="a \mapsto c" />、<InlineMath math="c \mapsto b" />、<InlineMath math="b \mapsto a" /> と確かめられる。また <InlineMath math="(a\,b)(a\,b) = e" /> である。よって偶置換はすべて 3-巡回置換の積であり、<InlineMath math="A_n \subset N" />、すなわち <InlineMath math="N = A_n" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p>
-                        <InlineMath math="n \geq 5" /> のとき、交代群 <InlineMath math="A_n" /> が非可換な単純群であることを認め、対称群 <InlineMath math="S_n" /> が可解群ではないことを説明せよ。
-                    </p>
+                    <p><InlineMath math="f \in \mathbb{Q}[x]" /> を既約な 3 次式とし、<InlineMath math="f" /> の実根がちょうど 1 個であるとする。このとき <InlineMath math="\mathrm{Gal}(f) \cong S_3" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="S_n" /> の正規列 <InlineMath math="S_n = G_0 \trianglerighteq G_1 \trianglerighteq \dots \trianglerighteq \{e\}" /> を考える。
-                        </p>
-                        <p>
-                            <InlineMath math="S_n" /> の極大正規部分群は <InlineMath math="A_n" /> である。よって <InlineMath math="G_1 = A_n" />。剰余群 <InlineMath math="S_n / A_n \cong \mathbb{Z}/2\mathbb{Z}" /> はアーベル群であり、一段階目は可解条件を満たす。
-                        </p>
-                        <p>
-                            次に <InlineMath math="A_n" /> の正規列を考える。仮定より <InlineMath math="A_n" /> は単純群であるため、部分正規群 <InlineMath math="G_2" /> は <InlineMath math="\{e\}" /> でなければならない。
-                        </p>
-                        <p>
-                            すると剰余群 <InlineMath math="A_n / \{e\} \cong A_n" /> が現れるが、<InlineMath math="n \geq 5" /> において <InlineMath math="A_n" /> は非可換群である。
-                        </p>
-                        <p>
-                            「すべての剰余群がアーベル群である」という可解群の定義を満たせないため、<InlineMath math="S_n" /> は非可換である。
-                        </p>
+                        <p><InlineMath math="f" /> は既約で標数 <InlineMath math="0" /> なので重根をもたない（Corollary 2.1-1）。<InlineMath math="K \subset \mathbb{C}" /> を分解体、<InlineMath math="G = \mathrm{Gal}(f) \subset S_3" /> とする。根 <InlineMath math="\alpha" /> について <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = 3" /> は <InlineMath math="[K : \mathbb{Q}] = |G|" /> を割り切るので、<InlineMath math="3 \mid |G|" /> である。</p>
+                        <p className="mt-4">複素共役 <InlineMath math="c" /> は <InlineMath math="f" /> の根を根に移す（係数が実数）ので、<InlineMath math="K = \mathbb{Q}(\text{根})" /> を <InlineMath math="K" /> に移し、その制限は <InlineMath math="G" /> の元である。実根は 1 個なので、残りの 2 根は実数でなく、<InlineMath math="c" /> はそれらを入れ替え、実根を固定する。よって <InlineMath math="c|_K" /> は互換で、位数 2 の元である。</p>
+                        <p className="mt-4">したがって <InlineMath math="|G|" /> は 2 と 3 で割り切れ、<InlineMath math="|G| \leq |S_3| = 6" /> なので <InlineMath math="|G| = 6" /> である。よって <InlineMath math="G = S_3" /> である。これは Proposition 7.4-1 の <InlineMath math="p = 3" /> の場合である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p>
-                        一般の 5 次方程式に対して、解の公式（根号のみの式）を作ることが不可能であることを、本章の定理を総動員して論理的に要約せよ。
-                    </p>
+                    <p><InlineMath math="F" /> を標数 <InlineMath math="0" /> の体、<InlineMath math="a \in F^\times" />、<InlineMath math="n \geq 1" /> とし、<InlineMath math="K" /> を <InlineMath math="x^n - a" /> の <InlineMath math="F" /> 上の分解体とする。<InlineMath math="\mathrm{Gal}(K/F)" /> が可解群であることを、ガロアの可解性定理を使わずに証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <strong>群への翻訳：</strong> 未知数係数をもつ一般 5 次方程式のガロア群は、全置換群である 5 次対称群 <InlineMath math="S_5" /> に一致する（Proposition 7.4-1）。
-                        </p>
-                        <p>
-                            2. <strong>群の非可解性：</strong> <InlineMath math="S_5" /> は、非可換単純群 <InlineMath math="A_5" /> を含むため、剰余群をすべてアーベル群にする分解が不可能である（非可解群）。
-                        </p>
-                        <p>
-                            3. <strong>可解性定理：</strong> ガロアの可解性定理（Theorem 7.3-1）によれば、方程式が根号で解けることとガロア群が可解群であることは同値である。
-                        </p>
-                        <p>
-                            4. <strong>結論：</strong> ガロア群 <InlineMath math="S_5" /> が非可解であるため、一般 5 次方程式を根号によって解くことは不可能である。これがアーベル-ルフィニの定理の核心である。
-                        </p>
+                        <p><InlineMath math="x^n - a" /> の根 <InlineMath math="\alpha" /> を 1 つとる。<InlineMath math="a \neq 0" /> なので <InlineMath math="\alpha \neq 0" /> である。<InlineMath math="(x^n - a)' = nx^{n-1}" /> と <InlineMath math="x^n - a" /> は共通根をもたないので、<InlineMath math="x^n - a" /> は <InlineMath math="n" /> 個の相異なる根をもつ（Theorem 2.1-1）。根の比 <InlineMath math="\beta/\alpha" /> は 1 の <InlineMath math="n" /> 乗根であり、相異なる <InlineMath math="n" /> 個の 1 の <InlineMath math="n" /> 乗根が得られるので、<InlineMath math="K" /> は 1 の <InlineMath math="n" /> 乗根全体を含み、特に 1 の原始 <InlineMath math="n" /> 乗根 <InlineMath math="\zeta" /> を含む（Proposition 6.1-1）。根は <InlineMath math="\zeta^k\alpha" /> なので <InlineMath math="K = F(\zeta, \alpha)" /> である。</p>
+                        <p className="mt-4"><InlineMath math="E = F(\zeta)" /> とおく。Lemma 7.3-1 より <InlineMath math="E/F" /> はガロア拡大で、<InlineMath math="\mathrm{Gal}(E/F)" /> はアーベル群である。<InlineMath math="K = E(\alpha)" /> で、<InlineMath math="E" /> は 1 の原始 <InlineMath math="n" /> 乗根を含むので、Lemma 7.3-2 (1) より <InlineMath math="\mathrm{Gal}(K/E)" /> は巡回群である。</p>
+                        <p className="mt-4"><InlineMath math="G = \mathrm{Gal}(K/F)" />、<InlineMath math="N = \mathrm{Gal}(K/E)" /> とする。<InlineMath math="K/F" /> は分離多項式の分解体なのでガロア拡大であり、<InlineMath math="E/F" /> は正規拡大なので、Theorem 5.4-1 より <InlineMath math="N \trianglelefteq G" />、<InlineMath math="G/N \cong \mathrm{Gal}(E/F)" /> である。よって</p>
+                        <BlockMath math="G \supset N \supset \{\mathrm{id}\}" />
+                        <p>は、因子 <InlineMath math="G/N" />（アーベル群）と <InlineMath math="N" />（巡回群）をもつ可解列であり、<InlineMath math="G" /> は可解群である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

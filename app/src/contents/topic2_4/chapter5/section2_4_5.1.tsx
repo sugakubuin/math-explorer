@@ -81,7 +81,7 @@ export default function CardinalityDefinitions() {
             </p>
 
             <ContentBox type="definition" title="Definition 5.1-3 (有限集合・無限集合)">
-                <p>空集合、または、ある自然数 <InlineMath math="n \ge 1" /> について <InlineMath math="\{1, 2, \dots, n\}" /> と対等な集合を&lt;b&gt;有限集合&lt;/b&gt;（Finite set）といい、このとき <InlineMath math="|A| = n" />（空集合では <InlineMath math="|\emptyset| = 0" />）と定める。有限でない集合を&lt;b&gt;無限集合&lt;/b&gt;（Infinite set）という。</p>
+                <p>空集合、または、ある自然数 <InlineMath math="n \ge 1" /> について <InlineMath math="\{1, 2, \dots, n\}" /> と対等な集合を<b>有限集合</b>（Finite set）といい、このとき <InlineMath math="|A| = n" />（空集合では <InlineMath math="|\emptyset| = 0" />）と定める。有限でない集合を<b>無限集合</b>（Infinite set）という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.1-3 (有限集合の確認)">

@@ -35,15 +35,15 @@ export default function DiscreteRandomVariables() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.3-1 (確率質量関数の性質)">
-                <p>(1) <InlineMath math="X" /> を離散型とし、<InlineMath math="S" /> を Definition 2.3-1 の集合とする。<InlineMath math="p_X \ge 0" />、<InlineMath math="\sum_{x \in S} p_X(x) = 1" /> であり、すべてのボレル集合 <InlineMath math="B" /> について</p>
+                <p>(1) <InlineMath math="X" /> を離散型とし、<InlineMath math="S" /> を Definition 2.3-1 の集合とする。<InlineMath math="p_X \ge 0" />、<InlineMath math="\displaystyle \sum_{x \in S} p_X(x) = 1" /> であり、すべてのボレル集合 <InlineMath math="B" /> について</p>
                 <BlockMath math="P(X \in B) = \sum_{x \in B \cap S} p_X(x)" />
                 <p>が成り立つ。</p>
-                <p>(2) 逆に、高々可算な集合 <InlineMath math="S" /> 上の関数 <InlineMath math="p \ge 0" /> が <InlineMath math="\sum_{x \in S} p(x) = 1" /> を満たせば、<InlineMath math="p" /> を確率質量関数とする離散型確率変数が存在する。</p>
+                <p>(2) 逆に、高々可算な集合 <InlineMath math="S" /> 上の関数 <InlineMath math="p \ge 0" /> が <InlineMath math="\displaystyle \sum_{x \in S} p(x) = 1" /> を満たせば、<InlineMath math="p" /> を確率質量関数とする離散型確率変数が存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="P(X \in S) = 1" /> なので <InlineMath math="P(X \in B) = P(X \in B \cap S)" /> である（差は確率 0 の事象 <InlineMath math="\{X \in B \setminus S\}" /> に含まれる）。<InlineMath math="B \cap S" /> は高々可算なので、<InlineMath math="\{X \in B \cap S\}" /> は互いに素な事象 <InlineMath math="\{X = x\}" />（<InlineMath math="x \in B \cap S" />）の可算和であり、<InlineMath math="\sigma" />-加法性から主張の式を得る。<InlineMath math="B = \mathbb{R}" /> とすれば総和が 1 であることがわかる。</p>
-                <p>(2) <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> 上に <InlineMath math="\mu(B) = \sum_{x \in B \cap S} p(x)" /> と定める。Example 1.3-2 と同じく、非負項の和は並べ方によらないので <InlineMath math="\mu" /> は <InlineMath math="\sigma" />-加法的で、<InlineMath math="\mu(\mathbb{R}) = 1" /> である。確率空間 <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}), \mu)" /> 上で恒等写像 <InlineMath math="X(x) = x" /> を考えれば、<InlineMath math="P(X = x) = \mu(\{x\}) = p(x)" /> である。</p>
+                <p>(2) <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> 上に <InlineMath math="\displaystyle \mu(B) = \sum_{x \in B \cap S} p(x)" /> と定める。Example 1.3-2 と同じく、非負項の和は並べ方によらないので <InlineMath math="\mu" /> は <InlineMath math="\sigma" />-加法的で、<InlineMath math="\mu(\mathbb{R}) = 1" /> である。確率空間 <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}), \mu)" /> 上で恒等写像 <InlineMath math="X(x) = x" /> を考えれば、<InlineMath math="P(X = x) = \mu(\{x\}) = p(x)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -52,7 +52,7 @@ export default function DiscreteRandomVariables() {
             </p>
 
             <ContentBox type="example" title="Example 2.3-2 (確率質量関数から分布関数へ)">
-                <p>Example 2.3-1 (2) の和 <InlineMath math="S" /> について、Proposition 2.3-1 で <InlineMath math="B = (-\infty, x]" /> とすると <InlineMath math="F_S(x) = \sum_{s \le x} p_S(s)" /> である。たとえば</p>
+                <p>Example 2.3-1 (2) の和 <InlineMath math="S" /> について、Proposition 2.3-1 で <InlineMath math="B = (-\infty, x]" /> とすると <InlineMath math="\displaystyle F_S(x) = \sum_{s \le x} p_S(s)" /> である。たとえば</p>
                 <BlockMath math="F_S(4) = \frac{1 + 2 + 3}{36} = \frac{1}{6}" />
                 <p>であり、<InlineMath math="3 \le x < 4" /> では <InlineMath math="F_S(x) = 3/36" /> なので、<InlineMath math="x = 4" /> での跳びは <InlineMath math="F_S(4) - F_S(4-) = 3/36 = p_S(4)" /> となる。Theorem 2.2-1 (4) どおりである。</p>
             </ContentBox>
@@ -86,7 +86,7 @@ export default function DiscreteRandomVariables() {
             <ContentBox type="definition" title="Definition 2.3-3 (幾何分布)">
                 <p><InlineMath math="0 < p \le 1" /> とする。確率質量関数</p>
                 <BlockMath math="p(k) = (1 - p)^{k-1}p \qquad (k = 1, 2, \ldots)" />
-                <p>をもつ分布を<b>幾何分布（geometric distribution）</b>といい、<InlineMath math="\mathrm{Geo}(p)" /> と書く。総和は等比級数 <InlineMath math="p\sum_{k \ge 1}(1-p)^{k-1} = 1" /> である。失敗の回数 <InlineMath math="k - 1" /> を数える流儀もあるので、文献を読むときは注意を要する。</p>
+                <p>をもつ分布を<b>幾何分布（geometric distribution）</b>といい、<InlineMath math="\mathrm{Geo}(p)" /> と書く。総和は等比級数 <InlineMath math="\displaystyle p\sum_{k \ge 1}(1-p)^{k-1} = 1" /> である。失敗の回数 <InlineMath math="k - 1" /> を数える流儀もあるので、文献を読むときは注意を要する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-4 (幾何分布の無記憶性)">
@@ -108,7 +108,7 @@ export default function DiscreteRandomVariables() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-5 (ポアソン分布の計算)">
-                <p>指数関数の級数 <InlineMath math="e^\lambda = \sum_{k \ge 0}\lambda^k/k!" /> から <InlineMath math="\sum_k p(k) = e^{-\lambda}e^{\lambda} = 1" /> である。<InlineMath math="\lambda = 2" /> のとき</p>
+                <p>指数関数の級数 <InlineMath math="\displaystyle e^\lambda = \sum_{k \ge 0}\lambda^k/k!" /> から <InlineMath math="\displaystyle \sum_k p(k) = e^{-\lambda}e^{\lambda} = 1" /> である。<InlineMath math="\lambda = 2" /> のとき</p>
                 <BlockMath math="P(X \le 2) = e^{-2}\Big(1 + 2 + \frac{4}{2}\Big) = 5e^{-2} \approx 0.677" />
                 <p>である。たとえば 1 時間に平均 2 件の問い合わせがある窓口で、ある 1 時間の問い合わせが 2 件以下である確率がこの値で見積もられる。</p>
             </ContentBox>
@@ -130,9 +130,9 @@ export default function DiscreteRandomVariables() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\lambda_n = np_n" /> とおくと、<InlineMath math="n \ge k" /> で</p>
                 <BlockMath math="\begin{aligned} &\binom{n}{k}p_n^k(1-p_n)^{n-k} \\ &\quad = \frac{\lambda_n^k}{k!} \cdot \frac{n(n-1)\cdots(n-k+1)}{n^k} \\ &\qquad \times \frac{(1 - p_n)^n}{(1 - p_n)^k} \end{aligned}" />
-                <p>と書ける。<InlineMath math="k" /> を固定すると、第 2 因子は <InlineMath math="\prod_{j=0}^{k-1}(1 - j/n) \to 1" />、<InlineMath math="p_n = \lambda_n/n \to 0" /> より <InlineMath math="(1 - p_n)^k \to 1" />、<InlineMath math="\lambda_n^k \to \lambda^k" /> である。残る <InlineMath math="(1 - p_n)^n" /> について、<InlineMath math="p_n \to 0" /> なので十分大きな <InlineMath math="n" /> で <InlineMath math="p_n < 1/2" /> であり</p>
+                <p>と書ける。<InlineMath math="k" /> を固定すると、第 2 因子は <InlineMath math="\displaystyle \prod_{j=0}^{k-1}(1 - j/n) \to 1" />、<InlineMath math="p_n = \lambda_n/n \to 0" /> より <InlineMath math="(1 - p_n)^k \to 1" />、<InlineMath math="\lambda_n^k \to \lambda^k" /> である。残る <InlineMath math="(1 - p_n)^n" /> について、<InlineMath math="p_n \to 0" /> なので十分大きな <InlineMath math="n" /> で <InlineMath math="p_n < 1/2" /> であり</p>
                 <BlockMath math="\log(1 - p_n)^n = n\log(1 - p_n) = -\lambda_n \cdot \frac{\log(1 - p_n)}{-p_n}" />
-                <p>となる。<InlineMath math="\lim_{t \to 0}\log(1 - t)/(-t) = 1" /> なので右辺は <InlineMath math="-\lambda" /> に収束し、<InlineMath math="(1 - p_n)^n \to e^{-\lambda}" /> である（<InlineMath math="p_n = 0" /> となる <InlineMath math="n" /> は、<InlineMath math="np_n \to \lambda > 0" /> より有限個しかない）。以上をあわせて主張を得る。</p>
+                <p>となる。<InlineMath math="\displaystyle \lim_{t \to 0}\log(1 - t)/(-t) = 1" /> なので右辺は <InlineMath math="-\lambda" /> に収束し、<InlineMath math="(1 - p_n)^n \to e^{-\lambda}" /> である（<InlineMath math="p_n = 0" /> となる <InlineMath math="n" /> は、<InlineMath math="np_n \to \lambda > 0" /> より有限個しかない）。以上をあわせて主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -156,7 +156,7 @@ export default function DiscreteRandomVariables() {
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>離散型確率変数の分布は確率質量関数 <InlineMath math="p_X(x) = P(X = x)" /> で決まり、確率は和 <InlineMath math="\sum_{x \in B} p_X(x)" /> で計算される。</li>
+                    <li>離散型確率変数の分布は確率質量関数 <InlineMath math="p_X(x) = P(X = x)" /> で決まり、確率は和 <InlineMath math="\displaystyle \sum_{x \in B} p_X(x)" /> で計算される。</li>
                     <li>代表的な離散分布として、ベルヌーイ分布、二項分布 <InlineMath math="B(n,p)" />、幾何分布 <InlineMath math="\mathrm{Geo}(p)" />（無記憶性をもつ）、ポアソン分布 <InlineMath math="\mathrm{Po}(\lambda)" /> がある。</li>
                     <li><InlineMath math="np_n \to \lambda" /> のとき <InlineMath math="B(n, p_n)" /> の確率は <InlineMath math="\mathrm{Po}(\lambda)" /> の確率に収束する（少数の法則）。</li>
                 </ul>

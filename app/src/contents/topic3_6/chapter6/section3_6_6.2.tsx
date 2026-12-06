@@ -36,7 +36,7 @@ export default function NoethersTheorem() {
                 <p>を得る。これを (*) とする。</p>
                 <p><b>Step 3（<InlineMath math="I" /> の導関数）</b> E-L 方程式から <InlineMath math="(F_{u_k'})' = F_{u_k}" /> である。また連鎖律と E-L 方程式から</p>
                 <BlockMath math="\begin{aligned} \frac{d}{dx}F &= F_x + \sum_kF_{u_k}u_k' + \sum_kF_{u_k'}u_k'', \\ \frac{d}{dx}\sum_ku_k'F_{u_k'} &= \sum_ku_k''F_{u_k'} + \sum_ku_k'F_{u_k} \end{aligned}" />
-                <p>なので、<InlineMath math="\frac{d}{dx}\big(F - \sum_ku_k'F_{u_k'}\big) = F_x" /> である。これらを使って <InlineMath math="I" /> を微分すると</p>
+                <p>なので、<InlineMath math="\displaystyle \frac{d}{dx}\big(F - \sum_ku_k'F_{u_k'}\big) = F_x" /> である。これらを使って <InlineMath math="I" /> を微分すると</p>
                 <BlockMath math="\begin{aligned} \frac{dI}{dx} &= \sum_kF_{u_k}\bar{\phi}_k + \sum_kF_{u_k'}\bar{\phi}_k' \\ &\quad + F_x\bar{\xi} + \Big(F - \sum_ku_k'F_{u_k'}\Big)\bar{\xi}' \end{aligned}" />
                 <p>である。右辺は (*) の右辺を並べ替えたものなので 0 である。よって <InlineMath math="I" /> は一定である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

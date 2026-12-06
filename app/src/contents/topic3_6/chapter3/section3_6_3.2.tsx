@@ -46,7 +46,7 @@ export default function TransversalityCondition() {
                 <BlockMath math="b'(0) = -\frac{\partial_\varepsilon\Psi}{\partial_x\Psi} = \frac{\eta(b^*)}{\phi'(b^*) - u^{*\prime}(b^*)}" />
                 <p>である。言い換えると <InlineMath math="\eta(b^*) = (\phi' - u^{*\prime})b'(0)" /> である。</p>
                 <p><b>Step 2（E-L 方程式）</b> <InlineMath math="\eta" /> が <InlineMath math="(a, b^*)" /> 内の小区間の外で 0 なら、<InlineMath math="\Psi(\varepsilon, b^*) = 0" /> なので一意性から <InlineMath math="b(\varepsilon) = b^*" /> であり、区間を固定した問題になる。仮定から <InlineMath math="\varepsilon \mapsto J[b^*, u_\varepsilon]" /> は 0 で極小なので <InlineMath math="\delta J[u^*; \eta] = 0" /> であり、Theorem 2.1-1 の証明と Lemma 2.1-1 から <InlineMath math="[a, b^*]" /> で E-L 方程式が成り立つ。</p>
-                <p><b>Step 3（区間の変化を含む微分）</b> 一般の <InlineMath math="\eta" /> について <InlineMath math="\Phi(\varepsilon) = \int_a^{b(\varepsilon)}F(x, u_\varepsilon, u_\varepsilon')\,dx" /> とおく。被積分関数は <InlineMath math="(x, \varepsilon)" /> について <InlineMath math="C^1" /> 級なので、上端の変化の項を加えて微分でき、</p>
+                <p><b>Step 3（区間の変化を含む微分）</b> 一般の <InlineMath math="\eta" /> について <InlineMath math="\displaystyle \Phi(\varepsilon) = \int_a^{b(\varepsilon)}F(x, u_\varepsilon, u_\varepsilon')\,dx" /> とおく。被積分関数は <InlineMath math="(x, \varepsilon)" /> について <InlineMath math="C^1" /> 級なので、上端の変化の項を加えて微分でき、</p>
                 <BlockMath math="\Phi'(0) = F\big|_{b^*}\,b'(0) + \int_a^{b^*}(F_u\eta + F_{u'}\eta')\,dx" />
                 <p>である。積分を部分積分し、Step 2 の E-L 方程式と <InlineMath math="\eta(a) = 0" /> を使うと、積分は <InlineMath math="F_{u'}|_{b^*}\eta(b^*)" /> に等しい。Step 1 の関係を代入して</p>
                 <BlockMath math="\Phi'(0) = b'(0)\Big[F + (\phi' - u^{*\prime})F_{u'}\Big]_{x = b^*}" />

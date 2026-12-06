@@ -66,7 +66,7 @@ export default function CauchyKovalevskayaTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 9.3-3 (コワレフスカヤの例)">
-                <p>熱方程式 <InlineMath math="u_t = u_{xx}" />、<InlineMath math="u(x, 0) = 1/(1 + x^2)" /> の解を <InlineMath math="t" /> のべき級数 <InlineMath math="\sum_ka_k(x)t^k" /> で求めると、方程式から <InlineMath math="\partial_t^ku = \partial_x^{2k}u" /> なので <InlineMath math="a_k = \partial_x^{2k}f/k!" /> である。<InlineMath math="f = \sum_j(-1)^jx^{2j}" />（<InlineMath math="|x| < 1" />）から <InlineMath math="f^{(2k)}(0) = (-1)^k(2k)!" /> なので、<InlineMath math="x = 0" /> では</p>
+                <p>熱方程式 <InlineMath math="u_t = u_{xx}" />、<InlineMath math="u(x, 0) = 1/(1 + x^2)" /> の解を <InlineMath math="t" /> のべき級数 <InlineMath math="\displaystyle \sum_ka_k(x)t^k" /> で求めると、方程式から <InlineMath math="\partial_t^ku = \partial_x^{2k}u" /> なので <InlineMath math="a_k = \partial_x^{2k}f/k!" /> である。<InlineMath math="\displaystyle f = \sum_j(-1)^jx^{2j}" />（<InlineMath math="|x| < 1" />）から <InlineMath math="f^{(2k)}(0) = (-1)^k(2k)!" /> なので、<InlineMath math="x = 0" /> では</p>
                 <BlockMath math="a_k(0) = \frac{(-1)^k(2k)!}{k!}" />
                 <p>である。比 <InlineMath math="|a_{k+1}(0)/a_k(0)| = (2k + 2)(2k + 1)/(k + 1) = 2(2k + 1)" /> は <InlineMath math="k \to \infty" /> で発散するので、級数はどの <InlineMath math="t \ne 0" /> でも収束しない。熱核による解（§7.3）は存在するが、<InlineMath math="t" /> について実解析的ではない。</p>
             </ContentBox>

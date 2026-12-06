@@ -14,7 +14,7 @@ export default function CharacteristicFunctionMoments() {
             <h2 className="text-2xl font-bold mt-8 mb-6">微分とモーメント</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="E[e^{itX}]" /> を <InlineMath math="t" /> で形式的に微分すると <InlineMath math="E[iXe^{itX}]" /> になります。この微分と期待値の交換を、優収束定理で正当化します。支配関数を作るのに、実数 <InlineMath math="y" /> についての評価 <InlineMath math="|e^{iy} - 1| = |\int_0^y ie^{is}\,ds| \le |y|" /> を使います。
+                <InlineMath math="E[e^{itX}]" /> を <InlineMath math="t" /> で形式的に微分すると <InlineMath math="E[iXe^{itX}]" /> になります。この微分と期待値の交換を、優収束定理で正当化します。支配関数を作るのに、実数 <InlineMath math="y" /> についての評価 <InlineMath math="\displaystyle |e^{iy} - 1| = |\int_0^y ie^{is}\,ds| \le |y|" /> を使います。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (特性関数の微分とモーメント)">
@@ -65,10 +65,10 @@ export default function CharacteristicFunctionMoments() {
             <ContentBox type="proof" title="Proof">
                 <p>左辺の絶対値の中身を <InlineMath math="R_n(x)" /> とおく。まず</p>
                 <BlockMath math="R_n(x) = \frac{i^{n+1}}{n!}\int_0^x (x - s)^n e^{is}\,ds" />
-                <p>を帰納法で示す。<InlineMath math="n = 0" /> では <InlineMath math="e^{ix} - 1 = i\int_0^x e^{is}\,ds" /> である。部分積分により</p>
+                <p>を帰納法で示す。<InlineMath math="n = 0" /> では <InlineMath math="\displaystyle e^{ix} - 1 = i\int_0^x e^{is}\,ds" /> である。部分積分により</p>
                 <BlockMath math="\begin{aligned} &\int_0^x (x - s)^n e^{is}\,ds \\ &= \frac{x^{n+1}}{n+1} + \frac{i}{n+1}\int_0^x (x - s)^{n+1}e^{is}\,ds \end{aligned}" />
                 <p>なので、両辺に <InlineMath math="i^{n+1}/n!" /> を掛けると、<InlineMath math="n" /> での表示から <InlineMath math="R_n(x) - (ix)^{n+1}/(n+1)!" /> が <InlineMath math="n + 1" /> での表示に等しいことがわかる。これは <InlineMath math="R_{n+1}(x)" /> の定義そのものである。</p>
-                <p>第 1 の評価は <InlineMath math="|e^{is}| = 1" /> より <InlineMath math="|R_n(x)| \le \frac{1}{n!}\big|\int_0^x |x - s|^n\,ds\big| = \frac{|x|^{n+1}}{(n+1)!}" /> となる。第 2 の評価は、<InlineMath math="n = 0" /> では <InlineMath math="|e^{ix} - 1| \le 2" /> である。<InlineMath math="n \ge 1" /> では <InlineMath math="\frac{(ix)^n}{n!} = \frac{i^n}{(n-1)!}\int_0^x (x - s)^{n-1}\,ds" /> なので</p>
+                <p>第 1 の評価は <InlineMath math="|e^{is}| = 1" /> より <InlineMath math="\displaystyle |R_n(x)| \le \frac{1}{n!}\big|\int_0^x |x - s|^n\,ds\big| = \frac{|x|^{n+1}}{(n+1)!}" /> となる。第 2 の評価は、<InlineMath math="n = 0" /> では <InlineMath math="|e^{ix} - 1| \le 2" /> である。<InlineMath math="n \ge 1" /> では <InlineMath math="\displaystyle \frac{(ix)^n}{n!} = \frac{i^n}{(n-1)!}\int_0^x (x - s)^{n-1}\,ds" /> なので</p>
                 <BlockMath math="\begin{aligned} R_n(x) &= R_{n-1}(x) - \frac{(ix)^n}{n!} \\ &= \frac{i^n}{(n-1)!}\int_0^x (x - s)^{n-1}(e^{is} - 1)\,ds \end{aligned}" />
                 <p>であり、<InlineMath math="|e^{is} - 1| \le 2" /> より <InlineMath math="|R_n(x)| \le \frac{2}{(n-1)!} \cdot \frac{|x|^n}{n} = \frac{2|x|^n}{n!}" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -142,7 +142,7 @@ export default function CharacteristicFunctionMoments() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="E|X|^n < \infty" /> なら特性関数は <InlineMath math="C^n" /> 級で、<InlineMath math="\varphi^{(k)}(0) = i^k E[X^k]" /> である。</li>
                     <li><InlineMath math="e^{ix}" /> の剰余は <InlineMath math="|x|^{n+1}/(n+1)!" /> と <InlineMath math="2|x|^n/n!" /> の小さい方で抑えられる。</li>
-                    <li><InlineMath math="E|X|^n < \infty" /> なら <InlineMath math="\varphi(t) = \sum_{k \le n}(it)^kE[X^k]/k! + o(|t|^n)" /> であり、平均 0・分散 <InlineMath math="\sigma^2" /> では <InlineMath math="1 - \sigma^2t^2/2 + o(t^2)" /> となる。</li>
+                    <li><InlineMath math="E|X|^n < \infty" /> なら <InlineMath math="\displaystyle \varphi(t) = \sum_{k \le n}(it)^kE[X^k]/k! + o(|t|^n)" /> であり、平均 0・分散 <InlineMath math="\sigma^2" /> では <InlineMath math="1 - \sigma^2t^2/2 + o(t^2)" /> となる。</li>
                     <li><InlineMath math="\varphi''(0)" /> が存在すれば <InlineMath math="E[X^2] = -\varphi''(0) < \infty" /> であり、<InlineMath math="e^{-t^4}" /> は特性関数でない。</li>
                 </ul>
             </ContentBox>

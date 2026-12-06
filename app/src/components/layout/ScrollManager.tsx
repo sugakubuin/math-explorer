@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { peekFindTarget } from './searchTarget';
 
 export default function ScrollManager() {
     const location = useLocation();
     const { pathname } = location;
     // 用語検索からの遷移では、保存位置や先頭ではなく本文中の該当箇所へスクロールする
-    const findAt = (location.state as { findAt?: number } | null)?.findAt ?? 0;
+    const findAtFromState = (location.state as { findAt?: number } | null)?.findAt ?? 0;
+    const findAt = findAtFromState || peekFindTarget(location.pathname)?.at || 0;
 
     useEffect(() => {
         // Disable default browser scroll restoration

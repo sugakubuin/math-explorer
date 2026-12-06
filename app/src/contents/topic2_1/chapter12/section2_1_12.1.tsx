@@ -117,7 +117,9 @@ export default function QuadraticFormsDefinition() {
 
 
             <ContentBox type="proposition" title="Proposition 12.1-2 （対称行列表現の一意性）">
-                <p><InlineMath math="n\times n" /> 実対称行列 <InlineMath math="A,B" /> が、すべての <InlineMath math="\boldsymbol{x}\in\mathbb{R}^n" /> に対して <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x}=\boldsymbol{x}^TB\boldsymbol{x}" /> を満たすならば <InlineMath math="A=B" /> である。したがって、二次形式を表す対称行列はただ一つに定まる。また、対称とは限らない任意の実正方行列 <InlineMath math="A" /> に対して、<InlineMath math="\boldsymbol{x}^TA\boldsymbol{x}=\boldsymbol{x}^T\dfrac{A+A^T}{2}\boldsymbol{x}" /> が成り立つ。</p>
+                <p><InlineMath math="n\times n" /> 実対称行列 <InlineMath math="A,B" /> が、すべての <InlineMath math="\boldsymbol{x}\in\mathbb{R}^n" /> に対して <InlineMath math="\boldsymbol{x}^TA\boldsymbol{x}=\boldsymbol{x}^TB\boldsymbol{x}" /> を満たすならば <InlineMath math="A=B" /> である。したがって、二次形式を表す対称行列はただ一つに定まる。また、対称とは限らない任意の実正方行列 <InlineMath math="A" /> に対して、</p>
+                <BlockMath math="\boldsymbol{x}^TA\boldsymbol{x}=\boldsymbol{x}^T\dfrac{A+A^T}{2}\boldsymbol{x}" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

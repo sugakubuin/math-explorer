@@ -44,7 +44,7 @@ export default function PositiveDefiniteSquareRoot() {
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
                     <li>
                         <strong>存在証明：</strong><br />
-                        <InlineMath math="A" /> が半正定値の対称行列であるため、相異なる非負の固有値 <InlineMath math="\lambda_1, \dots, \lambda_k \geq 0" /> を持ち、スペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> が可能である。<br />
+                        <InlineMath math="A" /> が半正定値の対称行列であるため、相異なる非負の固有値 <InlineMath math="\lambda_1, \dots, \lambda_k \geq 0" /> を持ち、スペクトル分解 <InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_i P_i" /> が可能である。<br />
                         ここで、前節の行列関数の定義に基づき、新しく行列 <InlineMath math="R" /> を次のように構成する。
                         <BlockMath math="R = \sum_{i=1}^k \sqrt{\lambda_i} P_i" />
                     </li>
@@ -57,7 +57,7 @@ export default function PositiveDefiniteSquareRoot() {
                     <li>
                         <strong>一意性の証明：</strong><br />
                         他に <InlineMath math="A" /> の半正定値平方根 <InlineMath math="S" /> が存在したとする（<InlineMath math="S^2 = A" /> かつ <InlineMath math="S" /> は半正定値）。<br />
-                        <InlineMath math="S" /> も対称行列なので自身のスペクトル分解を持ち、<InlineMath math="S = \sum_{j=1}^m \mu_j Q_j" /> と書ける（ただし半正定値ゆえ全 <InlineMath math="\mu_j \geq 0" />）。<br />
+                        <InlineMath math="S" /> も対称行列なので自身のスペクトル分解を持ち、<InlineMath math="\displaystyle S = \sum_{j=1}^m \mu_j Q_j" /> と書ける（ただし半正定値ゆえ全 <InlineMath math="\mu_j \geq 0" />）。<br />
                         両辺を2乗すると <InlineMath math="S^2 = \sum \mu_j^2 Q_j" /> となるが、これが <InlineMath math="A" /> に等しい。<br />
                         すなわち <InlineMath math="A = \sum \mu_j^2 Q_j" />。しかしスペクトル分解は<strong>一意的</strong>（Proposition 13.1-1）であるため、この分解は <InlineMath math="A = \sum \lambda_i P_i" /> と完全に一致しなければならない。
                     </li>
@@ -68,7 +68,7 @@ export default function PositiveDefiniteSquareRoot() {
                     </li>
                 </ol>
                 
-                <p><InlineMath math="Q_j" /> は零でない対称行列で <InlineMath math="Q_jQ_l=O" />（<InlineMath math="j\neq l" />）、<InlineMath math="Q_j^2=Q_j" />、<InlineMath math="\sum_jQ_j=I" /> を満たし、<InlineMath math="\mu_j" /> は相異なる非負の数であるから <InlineMath math="\mu_j^2" /> も相異なる。したがって <InlineMath math="A=\sum_j\mu_j^2Q_j" /> は Proposition 13.1-1 の仮定を満たしており、その結論が適用できる。</p>
+                <p><InlineMath math="Q_j" /> は零でない対称行列で <InlineMath math="Q_jQ_l=O" />（<InlineMath math="j\neq l" />）、<InlineMath math="Q_j^2=Q_j" />、<InlineMath math="\displaystyle \sum_jQ_j=I" /> を満たし、<InlineMath math="\mu_j" /> は相異なる非負の数であるから <InlineMath math="\mu_j^2" /> も相異なる。したがって <InlineMath math="\displaystyle A=\sum_j\mu_j^2Q_j" /> は Proposition 13.1-1 の仮定を満たしており、その結論が適用できる。</p>
                 
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

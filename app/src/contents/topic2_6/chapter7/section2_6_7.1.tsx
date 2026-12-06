@@ -131,7 +131,9 @@ export default function EquilibriaAndPhasePlane() {
 
             <ContentBox type="definition" title="Definition 7.1-4 (安定性)">
                 <p><InlineMath math="\boldsymbol{y}^*" /> を自律系 <InlineMath math="\boldsymbol{y}' = \boldsymbol{f}(\boldsymbol{y})" /> の平衡点とし、<InlineMath math="\boldsymbol{\phi}(t; \boldsymbol{y}_0)" /> を <InlineMath math="\boldsymbol{\phi}(0) = \boldsymbol{y}_0" /> をみたす最大解とする。</p>
-                <p className="mt-2">(1) 任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|\boldsymbol{y}_0 - \boldsymbol{y}^*| < \delta" /> ならば <InlineMath math="\boldsymbol{\phi}(t; \boldsymbol{y}_0)" /> はすべての <InlineMath math="t \geq 0" /> で定義され、<InlineMath math="|\boldsymbol{\phi}(t; \boldsymbol{y}_0) - \boldsymbol{y}^*| < \varepsilon" /> をみたすとき、<InlineMath math="\boldsymbol{y}^*" /> は<b>安定（stable、リャプノフの意味で安定）</b>であるという。</p>
+                <p className="mt-2">(1) 任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="|\boldsymbol{y}_0 - \boldsymbol{y}^*| < \delta" /> ならば <InlineMath math="\boldsymbol{\phi}(t; \boldsymbol{y}_0)" /> はすべての <InlineMath math="t \geq 0" /> で定義され、</p>
+                <BlockMath math="|\boldsymbol{\phi}(t; \boldsymbol{y}_0) - \boldsymbol{y}^*| < \varepsilon" />
+                <p>をみたすとき、<InlineMath math="\boldsymbol{y}^*" /> は<b>安定（stable、リャプノフの意味で安定）</b>であるという。</p>
                 <p className="mt-2">(2) <InlineMath math="\boldsymbol{y}^*" /> が安定であり、さらにある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="|\boldsymbol{y}_0 - \boldsymbol{y}^*| < \delta_0" /> ならば <InlineMath math="t \to \infty" /> で <InlineMath math="\boldsymbol{\phi}(t; \boldsymbol{y}_0) \to \boldsymbol{y}^*" /> となるとき、<InlineMath math="\boldsymbol{y}^*" /> は<b>漸近安定（asymptotically stable）</b>であるという。</p>
                 <p className="mt-2">(3) 安定でない平衡点を<b>不安定（unstable）</b>であるという。</p>
 

@@ -18,7 +18,7 @@ export default function EigenfunctionExpansionCompleteness() {
             </p>
 
             <ContentBox type="definition" title={<span>Definition 5.4-1 (重み付き <InlineMath math="L^2" /> 空間と展開係数)</span>}>
-                <p><InlineMath math="\int_a^bf^2w\,dx < \infty" /> となる関数 <InlineMath math="f" /> の全体を <InlineMath math="L^2_w(a, b)" /> と書き、内積とノルムを</p>
+                <p><InlineMath math="\displaystyle \int_a^bf^2w\,dx < \infty" /> となる関数 <InlineMath math="f" /> の全体を <InlineMath math="L^2_w(a, b)" /> と書き、内積とノルムを</p>
                 <BlockMath math="\langle f, g\rangle_w = \int_a^bfgw\,dx, \qquad \|f\|_w = \sqrt{\langle f, f\rangle_w}" />
                 <p>で定める。<InlineMath math="f \in L^2_w" /> の固有関数 <InlineMath math="\phi_n" /> についての<b>展開係数</b>を <InlineMath math="c_n = \langle f, \phi_n\rangle_w/\|\phi_n\|_w^2" /> とし、形式的な級数 <InlineMath math="\sum c_n\phi_n" /> を <InlineMath math="f" /> の<b>固有関数展開</b>という。</p>
             </ContentBox>
@@ -34,7 +34,7 @@ export default function EigenfunctionExpansionCompleteness() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.4-1 (最良近似とベッセルの不等式)">
-                <p><InlineMath math="f \in L^2_w" /> とし、<InlineMath math="S_N = \sum_{n=1}^Nc_n\phi_n" /> とする。任意の実数 <InlineMath math="d_1, \ldots, d_N" /> に対して</p>
+                <p><InlineMath math="f \in L^2_w" /> とし、<InlineMath math="\displaystyle S_N = \sum_{n=1}^Nc_n\phi_n" /> とする。任意の実数 <InlineMath math="d_1, \ldots, d_N" /> に対して</p>
                 <BlockMath math="\Big\|f - \sum_{n=1}^Nd_n\phi_n\Big\|_w \ge \|f - S_N\|_w" />
                 <p>であり、等号は <InlineMath math="d_n = c_n" /> のときに限る。また</p>
                 <BlockMath math="\sum_{n=1}^{\infty}c_n^2\|\phi_n\|_w^2 \le \|f\|_w^2" />
@@ -44,7 +44,7 @@ export default function EigenfunctionExpansionCompleteness() {
             <ContentBox type="proof" title="Proof">
                 <p>直交性（Theorem 5.3-2）と <InlineMath math="\langle f, \phi_n\rangle_w = c_n\|\phi_n\|_w^2" /> から</p>
                 <BlockMath math="\begin{aligned} &\Big\|f - \sum d_n\phi_n\Big\|_w^2 \\ &= \|f\|_w^2 - 2\sum d_nc_n\|\phi_n\|_w^2 + \sum d_n^2\|\phi_n\|_w^2 \\ &= \|f\|_w^2 - \sum c_n^2\|\phi_n\|_w^2 \\ &\quad + \sum(d_n - c_n)^2\|\phi_n\|_w^2 \end{aligned}" />
-                <p>である（和は <InlineMath math="n \le N" />）。最後の和は 0 以上で、<InlineMath math="d_n = c_n" /> のときに限り 0 なので、最良近似の主張を得る。<InlineMath math="d_n = c_n" /> とすると <InlineMath math="0 \le \|f - S_N\|_w^2 = \|f\|_w^2 - \sum_{n\le N}c_n^2\|\phi_n\|_w^2" /> であり、<InlineMath math="N \to \infty" /> としてベッセルの不等式を得る。</p>
+                <p>である（和は <InlineMath math="n \le N" />）。最後の和は 0 以上で、<InlineMath math="d_n = c_n" /> のときに限り 0 なので、最良近似の主張を得る。<InlineMath math="d_n = c_n" /> とすると <InlineMath math="\displaystyle 0 \le \|f - S_N\|_w^2 = \|f\|_w^2 - \sum_{n\le N}c_n^2\|\phi_n\|_w^2" /> であり、<InlineMath math="N \to \infty" /> としてベッセルの不等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -71,7 +71,7 @@ export default function EigenfunctionExpansionCompleteness() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>概略を述べる。<InlineMath math="\lambda" /> をずらして、0 が固有値でないと仮定してよい。このとき境界値問題 <InlineMath math="-\ell[u] = wf" /> は、グリーン関数 <InlineMath math="G(x, s)" />（連続で <InlineMath math="G(x, s) = G(s, x)" />）を使って <InlineMath math="u = \int_a^bG(x, s)f(s)w(s)\,ds" /> と解ける。この積分作用素 <InlineMath math="T" /> は <InlineMath math="L^2_w" /> 上のコンパクトな自己共役作用素で、<InlineMath math="T\phi = \mu\phi" /> と <InlineMath math="\phi" /> が固有値 <InlineMath math="1/\mu" /> の固有関数であることは同値である。コンパクト自己共役作用素のスペクトル定理から、<InlineMath math="T" /> の固有関数は <InlineMath math="T" /> の値域の閉包の完全直交系をなし、<InlineMath math="T" /> は単射なので値域は稠密である。よって <InlineMath math="\{\phi_n\}" /> は完全であり、パーセヴァルの等式は Proposition 5.4-1 の証明の式で <InlineMath math="N \to \infty" /> とすれば得られる。コンパクト作用素の理論は関数解析（4-1）で扱う。なお <InlineMath math="\phi_n = \sin n\pi x" /> の場合は、3-4 フーリエ解析で示したフーリエ級数の完全性から直接従う。</p>
+                <p>概略を述べる。<InlineMath math="\lambda" /> をずらして、0 が固有値でないと仮定してよい。このとき境界値問題 <InlineMath math="-\ell[u] = wf" /> は、グリーン関数 <InlineMath math="G(x, s)" />（連続で <InlineMath math="G(x, s) = G(s, x)" />）を使って <InlineMath math="\displaystyle u = \int_a^bG(x, s)f(s)w(s)\,ds" /> と解ける。この積分作用素 <InlineMath math="T" /> は <InlineMath math="L^2_w" /> 上のコンパクトな自己共役作用素で、<InlineMath math="T\phi = \mu\phi" /> と <InlineMath math="\phi" /> が固有値 <InlineMath math="1/\mu" /> の固有関数であることは同値である。コンパクト自己共役作用素のスペクトル定理から、<InlineMath math="T" /> の固有関数は <InlineMath math="T" /> の値域の閉包の完全直交系をなし、<InlineMath math="T" /> は単射なので値域は稠密である。よって <InlineMath math="\{\phi_n\}" /> は完全であり、パーセヴァルの等式は Proposition 5.4-1 の証明の式で <InlineMath math="N \to \infty" /> とすれば得られる。コンパクト作用素の理論は関数解析（4-1）で扱う。なお <InlineMath math="\phi_n = \sin n\pi x" /> の場合は、3-4 フーリエ解析で示したフーリエ級数の完全性から直接従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -92,7 +92,7 @@ export default function EigenfunctionExpansionCompleteness() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.4-4 (共鳴とフレドホルムの択一定理)">
-                <p>Example 5.4-3 で <InlineMath math="\lambda = \pi^2" />（第 1 固有値）とすると、<InlineMath math="n = 1" /> の式は <InlineMath math="0\cdot c_1 = f_1" /> になる。よって解が存在するのは <InlineMath math="f_1 = 2\int_0^1f\sin\pi x\,dx = 0" /> のときに限り、そのとき <InlineMath math="c_1" /> は任意である。たとえば <InlineMath math="f = \sin 2\pi x" /> なら</p>
+                <p>Example 5.4-3 で <InlineMath math="\lambda = \pi^2" />（第 1 固有値）とすると、<InlineMath math="n = 1" /> の式は <InlineMath math="0\cdot c_1 = f_1" /> になる。よって解が存在するのは <InlineMath math="\displaystyle f_1 = 2\int_0^1f\sin\pi x\,dx = 0" /> のときに限り、そのとき <InlineMath math="c_1" /> は任意である。たとえば <InlineMath math="f = \sin 2\pi x" /> なら</p>
                 <BlockMath math="u = \frac{\sin 2\pi x}{\pi^2 - 4\pi^2} + C\sin\pi x" />
                 <p>である。「斉次問題が非自明な解を持たなければ一意に解け、持つならば右辺がその解と直交するときに限り解ける」という性質をフレドホルムの択一定理という。</p>
             </ContentBox>

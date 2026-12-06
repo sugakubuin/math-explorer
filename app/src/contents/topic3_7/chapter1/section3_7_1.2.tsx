@@ -21,7 +21,7 @@ export default function SigmaAlgebrasAndExamples() {
                 <p><InlineMath math="\Omega" /> の部分集合の族 <InlineMath math="\mathcal{F}" /> が次の 3 条件を満たすとき、<InlineMath math="\mathcal{F}" /> を <InlineMath math="\Omega" /> 上の <b><InlineMath math="\sigma" />-加法族（<InlineMath math="\sigma" />-algebra、完全加法族）</b>という。</p>
                 <p>(1) <InlineMath math="\Omega \in \mathcal{F}" />。</p>
                 <p>(2) <InlineMath math="A \in \mathcal{F}" /> ならば <InlineMath math="A^c \in \mathcal{F}" />。</p>
-                <p>(3) <InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> ならば <InlineMath math="\bigcup_{n=1}^\infty A_n \in \mathcal{F}" />。</p>
+                <p>(3) <InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> ならば <InlineMath math="\displaystyle \bigcup_{n=1}^\infty A_n \in \mathcal{F}" />。</p>
                 <p>組 <InlineMath math="(\Omega, \mathcal{F})" /> を<b>可測空間</b>といい、<InlineMath math="\mathcal{F}" /> の元を<b>事象</b>（または可測集合）という。</p>
             </ContentBox>
 
@@ -38,14 +38,14 @@ export default function SigmaAlgebrasAndExamples() {
             <ContentBox type="proposition" title={<span>Proposition 1.2-1 (<InlineMath math="\sigma" />-加法族の閉包性)</span>}>
                 <p><InlineMath math="\mathcal{F}" /> を <InlineMath math="\sigma" />-加法族とし、<InlineMath math="A, B, A_1, A_2, \ldots \in \mathcal{F}" /> とする。</p>
                 <p>(1) <InlineMath math="\emptyset \in \mathcal{F}" /> で、<InlineMath math="\mathcal{F}" /> は有限加法族である。</p>
-                <p>(2) <InlineMath math="\bigcap_{n=1}^\infty A_n \in \mathcal{F}" />、<InlineMath math="A \setminus B \in \mathcal{F}" />。</p>
-                <p>(3) <InlineMath math="\limsup_n A_n \in \mathcal{F}" />、<InlineMath math="\liminf_n A_n \in \mathcal{F}" />。</p>
+                <p>(2) <InlineMath math="\displaystyle \bigcap_{n=1}^\infty A_n \in \mathcal{F}" />、<InlineMath math="A \setminus B \in \mathcal{F}" />。</p>
+                <p>(3) <InlineMath math="\displaystyle \limsup_n A_n \in \mathcal{F}" />、<InlineMath math="\displaystyle \liminf_n A_n \in \mathcal{F}" />。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="\emptyset = \Omega^c \in \mathcal{F}" /> である。<InlineMath math="A, B \in \mathcal{F}" /> に対し、<InlineMath math="A_1 = A" />、<InlineMath math="A_2 = B" />、<InlineMath math="A_n = \emptyset" />（<InlineMath math="n \ge 3" />）とおけば、条件 (3) より <InlineMath math="A \cup B = \bigcup_n A_n \in \mathcal{F}" /> となる。よって <InlineMath math="\mathcal{F}" /> は有限加法族の条件を満たす。</p>
-                <p>(2) ド・モルガンの法則より <InlineMath math="\bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c" /> である。各 <InlineMath math="A_n^c" /> は <InlineMath math="\mathcal{F}" /> に属するので、右辺も <InlineMath math="\mathcal{F}" /> に属する。差については Proposition 1.1-1 (2) を使えばよい。</p>
-                <p>(3) 各 <InlineMath math="n" /> について <InlineMath math="B_n = \bigcup_{k \ge n} A_k \in \mathcal{F}" /> であり、(2) より <InlineMath math="\limsup A_n = \bigcap_n B_n \in \mathcal{F}" /> である。同様に <InlineMath math="C_n = \bigcap_{k \ge n} A_k \in \mathcal{F}" /> なので、<InlineMath math="\liminf A_n = \bigcup_n C_n \in \mathcal{F}" /> である。</p>
+                <p>(1) <InlineMath math="\emptyset = \Omega^c \in \mathcal{F}" /> である。<InlineMath math="A, B \in \mathcal{F}" /> に対し、<InlineMath math="A_1 = A" />、<InlineMath math="A_2 = B" />、<InlineMath math="A_n = \emptyset" />（<InlineMath math="n \ge 3" />）とおけば、条件 (3) より <InlineMath math="\displaystyle A \cup B = \bigcup_n A_n \in \mathcal{F}" /> となる。よって <InlineMath math="\mathcal{F}" /> は有限加法族の条件を満たす。</p>
+                <p>(2) ド・モルガンの法則より <InlineMath math="\displaystyle \bigcap_n A_n = \big(\bigcup_n A_n^c\big)^c" /> である。各 <InlineMath math="A_n^c" /> は <InlineMath math="\mathcal{F}" /> に属するので、右辺も <InlineMath math="\mathcal{F}" /> に属する。差については Proposition 1.1-1 (2) を使えばよい。</p>
+                <p>(3) 各 <InlineMath math="n" /> について <InlineMath math="\displaystyle B_n = \bigcup_{k \ge n} A_k \in \mathcal{F}" /> であり、(2) より <InlineMath math="\displaystyle \limsup A_n = \bigcap_n B_n \in \mathcal{F}" /> である。同様に <InlineMath math="\displaystyle C_n = \bigcap_{k \ge n} A_k \in \mathcal{F}" /> なので、<InlineMath math="\displaystyle \liminf A_n = \bigcup_n C_n \in \mathcal{F}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -75,11 +75,11 @@ export default function SigmaAlgebrasAndExamples() {
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 1.2-2 (<InlineMath math="\sigma" />-加法族の共通部分)</span>}>
-                <p><InlineMath math="\{\mathcal{F}_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="\Omega" /> 上の <InlineMath math="\sigma" />-加法族の族（添字集合 <InlineMath math="\Lambda" /> は任意で、空でないとする）とする。このとき <InlineMath math="\bigcap_{\lambda} \mathcal{F}_\lambda" /> は <InlineMath math="\sigma" />-加法族である。</p>
+                <p><InlineMath math="\{\mathcal{F}_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="\Omega" /> 上の <InlineMath math="\sigma" />-加法族の族（添字集合 <InlineMath math="\Lambda" /> は任意で、空でないとする）とする。このとき <InlineMath math="\displaystyle \bigcap_{\lambda} \mathcal{F}_\lambda" /> は <InlineMath math="\sigma" />-加法族である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathcal{F} = \bigcap_\lambda \mathcal{F}_\lambda" /> とおく。すべての <InlineMath math="\lambda" /> で <InlineMath math="\Omega \in \mathcal{F}_\lambda" /> なので <InlineMath math="\Omega \in \mathcal{F}" /> である。<InlineMath math="A \in \mathcal{F}" /> なら、各 <InlineMath math="\lambda" /> で <InlineMath math="A \in \mathcal{F}_\lambda" />、したがって <InlineMath math="A^c \in \mathcal{F}_\lambda" /> なので <InlineMath math="A^c \in \mathcal{F}" /> である。<InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> なら、各 <InlineMath math="\lambda" /> で <InlineMath math="\bigcup_n A_n \in \mathcal{F}_\lambda" /> なので <InlineMath math="\bigcup_n A_n \in \mathcal{F}" /> である。</p>
+                <p><InlineMath math="\displaystyle \mathcal{F} = \bigcap_\lambda \mathcal{F}_\lambda" /> とおく。すべての <InlineMath math="\lambda" /> で <InlineMath math="\Omega \in \mathcal{F}_\lambda" /> なので <InlineMath math="\Omega \in \mathcal{F}" /> である。<InlineMath math="A \in \mathcal{F}" /> なら、各 <InlineMath math="\lambda" /> で <InlineMath math="A \in \mathcal{F}_\lambda" />、したがって <InlineMath math="A^c \in \mathcal{F}_\lambda" /> なので <InlineMath math="A^c \in \mathcal{F}" /> である。<InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> なら、各 <InlineMath math="\lambda" /> で <InlineMath math="\displaystyle \bigcup_n A_n \in \mathcal{F}_\lambda" /> なので <InlineMath math="\displaystyle \bigcup_n A_n \in \mathcal{F}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -92,8 +92,8 @@ export default function SigmaAlgebrasAndExamples() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 1.2-3 (有限分割が生成する <InlineMath math="\sigma" />-加法族)</span>}>
-                <p><InlineMath math="\Omega" /> が互いに素な空でない集合 <InlineMath math="B_1, \ldots, B_k" /> の和に分割されているとする。<InlineMath math="I \subset \{1, \ldots, k\}" /> に対して <InlineMath math="B_I = \bigcup_{i \in I} B_i" />（<InlineMath math="B_\emptyset = \emptyset" />）とおき、<InlineMath math="\mathcal{H} = \{B_I : I \subset \{1, \ldots, k\}\}" /> とする。</p>
-                <p><InlineMath math="\mathcal{H}" /> は <InlineMath math="\sigma" />-加法族である。実際、<InlineMath math="\Omega = B_{\{1, \ldots, k\}}" />、<InlineMath math="B_I^c = B_{I^c}" /> であり、和は <InlineMath math="\bigcup_n B_{I_n} = B_{\bigcup_n I_n}" /> となる。<InlineMath math="\mathcal{H}" /> は各 <InlineMath math="B_i" /> を含む。逆に <InlineMath math="B_1, \ldots, B_k" /> を含む <InlineMath math="\sigma" />-加法族は、それらの有限和 <InlineMath math="B_I" /> をすべて含む。よって</p>
+                <p><InlineMath math="\Omega" /> が互いに素な空でない集合 <InlineMath math="B_1, \ldots, B_k" /> の和に分割されているとする。<InlineMath math="I \subset \{1, \ldots, k\}" /> に対して <InlineMath math="\displaystyle B_I = \bigcup_{i \in I} B_i" />（<InlineMath math="B_\emptyset = \emptyset" />）とおき、<InlineMath math="\mathcal{H} = \{B_I : I \subset \{1, \ldots, k\}\}" /> とする。</p>
+                <p><InlineMath math="\mathcal{H}" /> は <InlineMath math="\sigma" />-加法族である。実際、<InlineMath math="\Omega = B_{\{1, \ldots, k\}}" />、<InlineMath math="B_I^c = B_{I^c}" /> であり、和は <InlineMath math="\displaystyle \bigcup_n B_{I_n} = B_{\bigcup_n I_n}" /> となる。<InlineMath math="\mathcal{H}" /> は各 <InlineMath math="B_i" /> を含む。逆に <InlineMath math="B_1, \ldots, B_k" /> を含む <InlineMath math="\sigma" />-加法族は、それらの有限和 <InlineMath math="B_I" /> をすべて含む。よって</p>
                 <BlockMath math="\sigma(\{B_1, \ldots, B_k\}) = \mathcal{H}" />
                 <p>であり、その元の個数は <InlineMath math="2^k" /> である。<InlineMath math="k = 2" />、<InlineMath math="B_1 = A" />、<InlineMath math="B_2 = A^c" /> の場合が Example 1.2-1 (3) である。</p>
             </ContentBox>
@@ -112,8 +112,8 @@ export default function SigmaAlgebrasAndExamples() {
 
             <ContentBox type="example" title="Example 1.2-4 (ボレル集合の例)">
                 <p>(1) 閉集合は開集合の補集合なのでボレル集合である。とくに 1 点集合 <InlineMath math="\{a\}" /> と閉区間 <InlineMath math="[a, b]" /> はボレル集合である。</p>
-                <p>(2) 有理数全体 <InlineMath math="\mathbb{Q}" /> は可算集合なので、1 点集合の可算和 <InlineMath math="\bigcup_{q \in \mathbb{Q}}\{q\}" /> として書け、ボレル集合である。その補集合である無理数全体もボレル集合である。</p>
-                <p>(3) 半開区間は <InlineMath math="[a, b) = \bigcap_{n=1}^\infty (a - 1/n, b)" /> と開区間の可算個の共通部分で書けるので、ボレル集合である。</p>
+                <p>(2) 有理数全体 <InlineMath math="\mathbb{Q}" /> は可算集合なので、1 点集合の可算和 <InlineMath math="\displaystyle \bigcup_{q \in \mathbb{Q}}\{q\}" /> として書け、ボレル集合である。その補集合である無理数全体もボレル集合である。</p>
+                <p>(3) 半開区間は <InlineMath math="\displaystyle [a, b) = \bigcap_{n=1}^\infty (a - 1/n, b)" /> と開区間の可算個の共通部分で書けるので、ボレル集合である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -33,9 +33,9 @@ export default function AdmissibleFunctionsAndBoundaryConditions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-2 (ワイエルシュトラスの例)">
-                <p><InlineMath math="J[u] = \int_{-1}^1 x^2u'^2\,dx" /> を、<InlineMath math="u(-1) = -1" />、<InlineMath math="u(1) = 1" /> の <InlineMath math="C^1" /> 級関数の中で考える。<InlineMath math="J \ge 0" /> である。<InlineMath math="u_n = \arctan(nx)/\arctan n" /> は条件を満たし、<InlineMath math="t = nx" /> と置換すると</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_{-1}^1 x^2u'^2\,dx" /> を、<InlineMath math="u(-1) = -1" />、<InlineMath math="u(1) = 1" /> の <InlineMath math="C^1" /> 級関数の中で考える。<InlineMath math="J \ge 0" /> である。<InlineMath math="u_n = \arctan(nx)/\arctan n" /> は条件を満たし、<InlineMath math="t = nx" /> と置換すると</p>
                 <BlockMath math="\begin{aligned} J[u_n] &= \frac{1}{\arctan^2 n}\int_{-1}^1\frac{n^2x^2}{(1 + n^2x^2)^2}\,dx \\ &= \frac{1}{n\arctan^2 n}\int_{-n}^n\frac{t^2}{(1 + t^2)^2}\,dt \\ &\le \frac{\pi}{2n\arctan^2 n} \to 0 \end{aligned}" />
-                <p>である（<InlineMath math="\int_{-\infty}^\infty t^2/(1 + t^2)^2\,dt = \pi/2" />）。よって下限は 0 である。しかし <InlineMath math="J[u] = 0" /> なら連続関数 <InlineMath math="x^2u'^2" /> が恒等的に 0 なので、<InlineMath math="x \ne 0" /> で <InlineMath math="u' = 0" />、連続性から <InlineMath math="u'" /> は恒等的に 0 となり、<InlineMath math="u" /> は定数である。これは <InlineMath math="u(-1) \ne u(1)" /> に反する。下限を達成する関数は存在しない。</p>
+                <p>である（<InlineMath math="\displaystyle \int_{-\infty}^\infty t^2/(1 + t^2)^2\,dt = \pi/2" />）。よって下限は 0 である。しかし <InlineMath math="J[u] = 0" /> なら連続関数 <InlineMath math="x^2u'^2" /> が恒等的に 0 なので、<InlineMath math="x \ne 0" /> で <InlineMath math="u' = 0" />、連続性から <InlineMath math="u'" /> は恒等的に 0 となり、<InlineMath math="u" /> は定数である。これは <InlineMath math="u(-1) \ne u(1)" /> に反する。下限を達成する関数は存在しない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -12,8 +12,8 @@ export default function Exercises1_2_Chapter1() {
                     <ExerciseSolution>
                         <p>次の 3 条件がすべて成り立つとき、<InlineMath math="f" /> は <InlineMath math="x = a" /> で連続であるという（Definition 1.4-1）。</p>
                         <p className="mt-4">(1) <InlineMath math="f(a)" /> が定義されている。</p>
-                        <p className="mt-4">(2) 極限 <InlineMath math="\lim_{x \to a} f(x)" /> が存在する。</p>
-                        <p className="mt-4">(3) <InlineMath math="\lim_{x \to a} f(x) = f(a)" /> である。</p>
+                        <p className="mt-4">(2) 極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在する。</p>
+                        <p className="mt-4">(3) <InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> である。</p>
                         <p className="mt-4">(2) だけでは不十分で、極限値が関数値に一致すること (3) まで必要である（§1.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -45,8 +45,8 @@ export default function Exercises1_2_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={4}>
                     <p>次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{n \to \infty} \frac{5n^2 - 3n + 2}{2n^2 + n - 4}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{n \to \infty} \frac{4^n - 3^n}{4^n + 2^n}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{n \to \infty} \frac{5n^2 - 3n + 2}{2n^2 + n - 4}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{n \to \infty} \frac{4^n - 3^n}{4^n + 2^n}" /></p>
                     <ExerciseSolution>
                         <p>(1) 分母と分子を <InlineMath math="n^2" /> で割ると</p>
                         <BlockMath math="\frac{5n^2 - 3n + 2}{2n^2 + n - 4} = \frac{5 - 3/n + 2/n^2}{2 + 1/n - 4/n^2}" />
@@ -59,9 +59,9 @@ export default function Exercises1_2_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={5}>
                     <p>次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} \frac{\sin 3x}{\sin 5x}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} \frac{1 - \cos 2x}{x^2}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{\sin 3x}{\sin 5x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{1 - \cos 2x}{x^2}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="x \neq 3" /> では <InlineMath math="\frac{x^2 - x - 6}{x - 3} = \frac{(x - 3)(x + 2)}{x - 3} = x + 2" /> である。極限は <InlineMath math="x \neq 3" /> での値だけで決まるので（Definition 1.3-1）、極限は <InlineMath math="3 + 2 = 5" /> である。</p>
                         <p className="mt-4">(2) 次のように変形する。</p>
@@ -76,19 +76,19 @@ export default function Exercises1_2_Chapter1() {
                 <ExerciseProblem chapterId="1" number={6}>
                     <p>次の問いに答えよ。</p>
                     <p className="mt-2">(1) 関数 <InlineMath math="f(x) = \frac{x^2 - 4}{x - 2}" />（<InlineMath math="x \neq 2" />）、<InlineMath math="f(2) = a" /> が <InlineMath math="x = 2" /> で連続となるように、定数 <InlineMath math="a" /> を定めよ。</p>
-                    <p className="mt-2">(2) 関数 <InlineMath math="g(x) = \frac{|x - 1|}{x - 1}" /> について、極限 <InlineMath math="\lim_{x \to 1} g(x)" /> が存在しないことを示せ。</p>
+                    <p className="mt-2">(2) 関数 <InlineMath math="g(x) = \frac{|x - 1|}{x - 1}" /> について、極限 <InlineMath math="\displaystyle \lim_{x \to 1} g(x)" /> が存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="x \neq 2" /> では <InlineMath math="f(x) = x + 2" /> なので、<InlineMath math="\lim_{x \to 2} f(x) = 4" /> である。Definition 1.4-1 の (3) より <InlineMath math="a = f(2) = 4" /> であればよい。</p>
+                        <p>(1) <InlineMath math="x \neq 2" /> では <InlineMath math="f(x) = x + 2" /> なので、<InlineMath math="\displaystyle \lim_{x \to 2} f(x) = 4" /> である。Definition 1.4-1 の (3) より <InlineMath math="a = f(2) = 4" /> であればよい。</p>
                         <p className="mt-4">(2) <InlineMath math="x > 1" /> では <InlineMath math="|x - 1| = x - 1" /> なので <InlineMath math="g(x) = 1" />、<InlineMath math="x < 1" /> では <InlineMath math="|x - 1| = -(x - 1)" /> なので <InlineMath math="g(x) = -1" /> である。よって</p>
                         <BlockMath math="\lim_{x \to 1+} g(x) = 1, \qquad \lim_{x \to 1-} g(x) = -1" />
-                        <p className="mt-2">であり、片側極限が一致しない（Definition 1.3-2）。Theorem 1.3-1 より <InlineMath math="\lim_{x \to 1} g(x)" /> は存在しない。</p>
+                        <p className="mt-2">であり、片側極限が一致しない（Definition 1.3-2）。Theorem 1.3-1 より <InlineMath math="\displaystyle \lim_{x \to 1} g(x)" /> は存在しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
                     <p>はさみうちの原理を用いて、次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{n \to \infty} \frac{\cos(n\pi)}{n^2 + 1}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} x\sin\frac{1}{x}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{n \to \infty} \frac{\cos(n\pi)}{n^2 + 1}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to 0} x\sin\frac{1}{x}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="-1 \leq \cos(n\pi) \leq 1" /> なので</p>
                         <BlockMath math="-\frac{1}{n^2 + 1} \leq \frac{\cos(n\pi)}{n^2 + 1} \leq \frac{1}{n^2 + 1}" />

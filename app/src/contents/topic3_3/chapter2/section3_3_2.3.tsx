@@ -20,7 +20,7 @@ export default function SimpleFunctionApproximation() {
             <ContentBox type="definition" title="Definition 2.3-1 (単関数)">
                 <p>有限個の実数値しかとらない可測関数 <InlineMath math="s: X \to \mathbb{R}" /> を<b>単関数（simple function）</b>という。<InlineMath math="s" /> のとる相異なる値を <InlineMath math="a_1, \dots, a_m" /> とし、<InlineMath math="A_i = \{s = a_i\}" /> とおくと、<InlineMath math="A_i" /> は互いに素な可測集合で <InlineMath math="X = A_1 \cup \dots \cup A_m" /> であり、</p>
                 <BlockMath math="s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />
-                <p>と書ける。これを <InlineMath math="s" /> の<b>標準形（canonical form）</b>という。逆に、可測集合 <InlineMath math="B_j" /> と実数 <InlineMath math="b_j" /> による有限和 <InlineMath math="\sum_j b_j \mathbf{1}_{B_j}" /> は、Proposition 2.2-1 より単関数である。</p>
+                <p>と書ける。これを <InlineMath math="s" /> の<b>標準形（canonical form）</b>という。逆に、可測集合 <InlineMath math="B_j" /> と実数 <InlineMath math="b_j" /> による有限和 <InlineMath math="\displaystyle \sum_j b_j \mathbf{1}_{B_j}" /> は、Proposition 2.2-1 より単関数である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-1 (単関数の標準形)">
@@ -38,7 +38,7 @@ export default function SimpleFunctionApproximation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />、<InlineMath math="t = \sum_{j=1}^l b_j \mathbf{1}_{B_j}" /> を標準形とする。<InlineMath math="C_{ij} = A_i \cap B_j" /> は互いに素な可測集合で、<InlineMath math="X" /> を有限個に分割する。<InlineMath math="C_{ij}" /> の上では <InlineMath math="s = a_i" />、<InlineMath math="t = b_j" /> なので、たとえば <InlineMath math="s + t = a_i + b_j" /> である。よって <InlineMath math="s + t" /> などがとる値は、有限個の組 <InlineMath math="(a_i, b_j)" /> から決まる高々 <InlineMath math="ml" /> 個の値である。可測性は Proposition 2.2-1 による。</p>
+                <p><InlineMath math="\displaystyle s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />、<InlineMath math="\displaystyle t = \sum_{j=1}^l b_j \mathbf{1}_{B_j}" /> を標準形とする。<InlineMath math="C_{ij} = A_i \cap B_j" /> は互いに素な可測集合で、<InlineMath math="X" /> を有限個に分割する。<InlineMath math="C_{ij}" /> の上では <InlineMath math="s = a_i" />、<InlineMath math="t = b_j" /> なので、たとえば <InlineMath math="s + t = a_i + b_j" /> である。よって <InlineMath math="s + t" /> などがとる値は、有限個の組 <InlineMath math="(a_i, b_j)" /> から決まる高々 <InlineMath math="ml" /> 個の値である。可測性は Proposition 2.2-1 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

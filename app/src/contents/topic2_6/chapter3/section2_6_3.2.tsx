@@ -104,9 +104,9 @@ export default function WronskianAndFundamentalSystems() {
             <ContentBox type="proof" title="Proof">
                 <p>ロンスキー行列の第 <InlineMath math="i" /> 行を <InlineMath math="\boldsymbol{r}_i = (\phi_1^{(i-1)}, \ldots, \phi_n^{(i-1)})" /> とする。行列式は各行から一つずつ成分をとった積の和なので、積の微分法により、<InlineMath math="W'" /> は「一つの行だけを微分した行列式」の <InlineMath math="n" /> 個の和になる。</p>
                 <BlockMath math="W' = \sum_{i=1}^{n}\det(\boldsymbol{r}_1, \ldots, \boldsymbol{r}_i', \ldots, \boldsymbol{r}_n)" />
-                <p className="mt-2"><InlineMath math="i < n" /> のとき <InlineMath math="\boldsymbol{r}_i' = \boldsymbol{r}_{i+1}" /> であるから、その行列式は同じ行を二つ含み 0 である。残るのは <InlineMath math="i = n" /> の項である。各 <InlineMath math="\phi_k" /> は解なので <InlineMath math="\phi_k^{(n)} = -\sum_{j=0}^{n-1}p_j\phi_k^{(j)}" />、すなわち <InlineMath math="\boldsymbol{r}_n' = -\sum_{j=0}^{n-1}p_j\boldsymbol{r}_{j+1}" /> である。行列式の多重線形性より</p>
+                <p className="mt-2"><InlineMath math="i < n" /> のとき <InlineMath math="\boldsymbol{r}_i' = \boldsymbol{r}_{i+1}" /> であるから、その行列式は同じ行を二つ含み 0 である。残るのは <InlineMath math="i = n" /> の項である。各 <InlineMath math="\phi_k" /> は解なので <InlineMath math="\displaystyle \phi_k^{(n)} = -\sum_{j=0}^{n-1}p_j\phi_k^{(j)}" />、すなわち <InlineMath math="\displaystyle \boldsymbol{r}_n' = -\sum_{j=0}^{n-1}p_j\boldsymbol{r}_{j+1}" /> である。行列式の多重線形性より</p>
                 <BlockMath math="W' = -\sum_{j=0}^{n-1}p_j\det(\boldsymbol{r}_1, \ldots, \boldsymbol{r}_{n-1}, \boldsymbol{r}_{j+1}) = -p_{n-1}W" />
-                <p className="mt-2">となる（<InlineMath math="j < n - 1" /> の項は同じ行を二つ含むので 0）。これは <InlineMath math="W" /> についての1階斉次線形方程式なので、Proposition 1.2-1 より <InlineMath math="W(x) = W(x_0)\exp\left(-\int_{x_0}^x p_{n-1}\right)" /> である。</p>
+                <p className="mt-2">となる（<InlineMath math="j < n - 1" /> の項は同じ行を二つ含むので 0）。これは <InlineMath math="W" /> についての1階斉次線形方程式なので、Proposition 1.2-1 より <InlineMath math="\displaystyle W(x) = W(x_0)\exp\left(-\int_{x_0}^x p_{n-1}\right)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -189,7 +189,7 @@ export default function WronskianAndFundamentalSystems() {
                     <li>ロンスキアン <InlineMath math="W[\phi_1, \ldots, \phi_n]" /> は、関数とその <InlineMath math="n - 1" /> 階までの導関数を並べた行列の行列式である。</li>
                     <li>ある点で <InlineMath math="W \neq 0" /> ならば一次独立である（Proposition 3.2-1）が、一般の関数では逆は成り立たない。</li>
                     <li>同じ斉次方程式の解については、一次独立であることと <InlineMath math="W" /> がある点（どの点でも）で 0 でないことが同値である（Theorem 3.2-1）。</li>
-                    <li>アーベルの公式 <InlineMath math="W(x) = W(x_0)\exp(-\int_{x_0}^x p_{n-1})" /> が成り立つ（Theorem 3.2-2）。</li>
+                    <li>アーベルの公式 <InlineMath math="\displaystyle W(x) = W(x_0)\exp(-\int_{x_0}^x p_{n-1})" /> が成り立つ（Theorem 3.2-2）。</li>
                     <li>基本解系は解空間の基底であり、任意の解はその線形結合でただ一通りに書ける（Theorem 3.2-3）。</li>
                 </ul>
             </ContentBox>

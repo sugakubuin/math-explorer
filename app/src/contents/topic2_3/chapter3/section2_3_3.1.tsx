@@ -20,7 +20,7 @@ export default function Section2_3_3_1() {
 
             <ContentBox type="definition" title="Definition 3.1-1 (数列の収束・極限値)">
                 <p>
-                    実数列 <InlineMath math="\{a_n\}_{n=1}^\infty" /> と実数 <InlineMath math="\alpha" /> について、以下の条件が成り立つとき、<strong>数列 <InlineMath math="\{a_n\}" /> は <InlineMath math="\alpha" /> に収束する（converge）</strong>といい、<InlineMath math="\lim_{n\to\infty} a_n = \alpha" /> と表す。
+                    実数列 <InlineMath math="\{a_n\}_{n=1}^\infty" /> と実数 <InlineMath math="\alpha" /> について、以下の条件が成り立つとき、<strong>数列 <InlineMath math="\{a_n\}" /> は <InlineMath math="\alpha" /> に収束する（converge）</strong>といい、<InlineMath math="\displaystyle \lim_{n\to\infty} a_n = \alpha" /> と表す。
                 </p>
                 <BlockMath math="\forall \varepsilon > 0, \exists N \in \mathbb{N} \text{ s.t. } \forall n \ge N, |a_n - \alpha| < \varepsilon" />
                 <p className="mt-2">
@@ -115,7 +115,7 @@ export default function Section2_3_3_1() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="\lim_{n\to\infty} a_n = \alpha" /> とする。収束の定義で、特別な <InlineMath math="\varepsilon = 1" /> に対応する <InlineMath math="N" /> をとる。
+                    <InlineMath math="\displaystyle \lim_{n\to\infty} a_n = \alpha" /> とする。収束の定義で、特別な <InlineMath math="\varepsilon = 1" /> に対応する <InlineMath math="N" /> をとる。
                     すると、<InlineMath math="n \ge N" /> となるすべての <InlineMath math="n" /> について <InlineMath math="|a_n - \alpha| < 1" /> である。
                 </p>
                 <p className="mt-2">
@@ -154,13 +154,13 @@ export default function Section2_3_3_1() {
 
             <ContentBox type="theorem" title="Theorem 3.1-2 (収束列の四則演算と極限)">
                 <p>
-                    <InlineMath math="\lim_{n\to\infty} a_n = \alpha" /> および <InlineMath math="\lim_{n\to\infty} b_n = \beta" /> であるとき、次が成り立つ。
+                    <InlineMath math="\displaystyle \lim_{n\to\infty} a_n = \alpha" /> および <InlineMath math="\displaystyle \lim_{n\to\infty} b_n = \beta" /> であるとき、次が成り立つ。
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-2">
-                    <li>(1) <strong>和・差</strong>：<InlineMath math="\lim_{n\to\infty} (a_n \pm b_n) = \alpha \pm \beta" /></li>
-                    <li>(2) <strong>スカラー倍</strong>：<InlineMath math="\lim_{n\to\infty} c a_n = c \alpha \quad (c \in \mathbb{R})" /></li>
-                    <li>(3) <strong>積</strong>：<InlineMath math="\lim_{n\to\infty} (a_n b_n) = \alpha \beta" /></li>
-                    <li>(4) <strong>商</strong>：<InlineMath math="\beta \neq 0" /> かつすべての <InlineMath math="n" /> で <InlineMath math="b_n \neq 0" /> ならば、<InlineMath math="\lim_{n\to\infty} \left(\frac{a_n}{b_n}\right) = \frac{\alpha}{\beta}" /></li>
+                    <li>(1) <strong>和・差</strong>：<InlineMath math="\displaystyle \lim_{n\to\infty} (a_n \pm b_n) = \alpha \pm \beta" /></li>
+                    <li>(2) <strong>スカラー倍</strong>：<InlineMath math="\displaystyle \lim_{n\to\infty} c a_n = c \alpha \quad (c \in \mathbb{R})" /></li>
+                    <li>(3) <strong>積</strong>：<InlineMath math="\displaystyle \lim_{n\to\infty} (a_n b_n) = \alpha \beta" /></li>
+                    <li>(4) <strong>商</strong>：<InlineMath math="\beta \neq 0" /> かつすべての <InlineMath math="n" /> で <InlineMath math="b_n \neq 0" /> ならば、<InlineMath math="\displaystyle \lim_{n\to\infty} \left(\frac{a_n}{b_n}\right) = \frac{\alpha}{\beta}" /></li>
                 </ul>
             </ContentBox>
 

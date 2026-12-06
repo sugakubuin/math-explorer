@@ -8,7 +8,7 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>2 変数関数の極限 <InlineMath math="\lim_{(x, y) \to (a, b)} f(x, y) = L" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義を述べよ。また、<InlineMath math="\lim_{(x, y) \to (0, 0)} (x^2 + y^2) = 0" /> を定義に従って示せ。</p>
+                    <p>2 変数関数の極限 <InlineMath math="\displaystyle \lim_{(x, y) \to (a, b)} f(x, y) = L" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による定義を述べよ。また、<InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} (x^2 + y^2) = 0" /> を定義に従って示せ。</p>
                     <ExerciseSolution>
                         <p>次の条件が成り立つことである（Definition 4.1-1）。</p>
                         <BlockMath math="\begin{aligned} &\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall (x, y) \\ &\quad \Bigl(0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta \\ &\qquad \Rightarrow |f(x, y) - L| < \varepsilon\Bigr) \end{aligned}" />
@@ -19,7 +19,7 @@ export default function Exercises2_2_Chapter4() {
                 <ExerciseProblem chapterId="4" number={2}>
                     <p>偏導関数、方向微分、勾配の定義を述べよ。また、<InlineMath math="f(x, y) = x^2y + y^3" /> の点 <InlineMath math="(1, 2)" /> における勾配と、単位ベクトル <InlineMath math="\boldsymbol{u} = \left(\frac{3}{5}, \frac{4}{5}\right)" /> 方向の方向微分を求めよ。</p>
                     <ExerciseSolution>
-                        <p>偏導関数は <InlineMath math="f_x(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h}" />（<InlineMath math="f_y" /> も同様）（Definition 4.2-1）、方向微分は <InlineMath math="D_{\boldsymbol{u}}f(a, b) = \lim_{t \to 0} \frac{f(a + tu_1, b + tu_2) - f(a, b)}{t}" />（Definition 4.2-2）、勾配は <InlineMath math="\nabla f = (f_x, f_y)" /> である（Definition 4.2-3）。</p>
+                        <p>偏導関数は <InlineMath math="\displaystyle f_x(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h}" />（<InlineMath math="f_y" /> も同様）（Definition 4.2-1）、方向微分は <InlineMath math="\displaystyle D_{\boldsymbol{u}}f(a, b) = \lim_{t \to 0} \frac{f(a + tu_1, b + tu_2) - f(a, b)}{t}" />（Definition 4.2-2）、勾配は <InlineMath math="\nabla f = (f_x, f_y)" /> である（Definition 4.2-3）。</p>
                         <p className="mt-2"><InlineMath math="f_x = 2xy" />、<InlineMath math="f_y = x^2 + 3y^2" /> なので、<InlineMath math="\nabla f(1, 2) = (4, 13)" /> である。<InlineMath math="f" /> は多項式で全微分可能なので、<InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> で計算でき（Proposition 4.3-1）</p>
                         <BlockMath math="D_{\boldsymbol{u}}f(1, 2) = 4 \cdot \frac{3}{5} + 13 \cdot \frac{4}{5} = \frac{64}{5}" />
                         <p className="mt-2">である。</p>
@@ -41,7 +41,7 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p><InlineMath math="f(x, y) = \frac{xy^2}{x^2 + y^4}" />（<InlineMath math="(x, y) \neq (0, 0)" />）について、原点を通るすべての直線に沿った極限は <InlineMath math="0" /> であるが、<InlineMath math="\lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しないことを示せ。</p>
+                    <p><InlineMath math="f(x, y) = \frac{xy^2}{x^2 + y^4}" />（<InlineMath math="(x, y) \neq (0, 0)" />）について、原点を通るすべての直線に沿った極限は <InlineMath math="0" /> であるが、<InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} f(x, y)" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
                         <p>直線 <InlineMath math="y = mx" /> に沿うと、<InlineMath math="x \neq 0" /> で</p>
                         <BlockMath math="f(x, mx) = \frac{m^2x^3}{x^2 + m^4x^4} = \frac{m^2x}{1 + m^4x^2} \to 0" />
@@ -51,7 +51,7 @@ export default function Exercises2_2_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p><InlineMath math="\lim_{(x, y) \to (0, 0)} \frac{x^2y^2}{x^2 + y^2} = 0" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
+                    <p><InlineMath math="\displaystyle \lim_{(x, y) \to (0, 0)} \frac{x^2y^2}{x^2 + y^2} = 0" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="(x, y) \neq (0, 0)" /> のとき、<InlineMath math="\frac{x^2}{x^2 + y^2} \leq 1" /> なので</p>
                         <BlockMath math="\left|\frac{x^2y^2}{x^2 + y^2}\right| \leq y^2 \leq x^2 + y^2" />
@@ -82,7 +82,7 @@ export default function Exercises2_2_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p><InlineMath math="\lim_{(x, y) \to (1, 2)} (x^2 + y) = 3" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
+                    <p><InlineMath math="\displaystyle \lim_{(x, y) \to (1, 2)} (x^2 + y) = 3" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法で示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="r = \sqrt{(x - 1)^2 + (y - 2)^2}" /> とおくと、<InlineMath math="|x - 1| \leq r" />、<InlineMath math="|y - 2| \leq r" /> である。</p>
                         <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="\delta = \min\left\{1, \frac{\varepsilon}{4}\right\}" /> とおく。<InlineMath math="0 < r < \delta" /> ならば <InlineMath math="|x - 1| < 1" /> より <InlineMath math="0 < x < 2" /> なので <InlineMath math="|x + 1| < 3" /> である。よって</p>

@@ -58,7 +58,7 @@ export default function TransposeMatrix() {
             <ContentBox type="proof" title="Proof （積の転置について）">
                 <p>
                     <InlineMath math="A" /> を <InlineMath math="l \times m" />、<InlineMath math="B" /> を <InlineMath math="m \times n" /> 行列とする。
-                    <InlineMath math="C = AB" /> とおくと、<InlineMath math="C" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="\sum_{k=1}^m a_{ik}b_{kj}" /> である。
+                    <InlineMath math="C = AB" /> とおくと、<InlineMath math="C" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="\displaystyle \sum_{k=1}^m a_{ik}b_{kj}" /> である。
                 </p>
                 <p>
                     一方、<InlineMath math="{}^t C = {}^t(AB)" /> の <InlineMath math="(i, j)" /> 成分は、<InlineMath math="C" /> の <InlineMath math="(j, i)" /> 成分なので、

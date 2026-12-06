@@ -51,7 +51,7 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
                 <p>(1) <InlineMath math="t \notin 2\pi\mathbb{Z}" /> に対して</p>
                 <BlockMath math="D_N(t) = \frac{\sin\left((N + \tfrac{1}{2})t\right)}{\sin(t/2)}" />
                 <p>である。</p>
-                <p>(2) <InlineMath math="D_N" /> は偶関数で、<InlineMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}D_N(t)\,dt = 1" /> である。</p>
+                <p>(2) <InlineMath math="D_N" /> は偶関数で、<InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^{\pi}D_N(t)\,dt = 1" /> である。</p>
                 <p>(3) <InlineMath math="f \in L^1(\mathbb{T})" /> に対して次が成り立つ。</p>
                 <BlockMath math="S_N f(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x - t)D_N(t)\,dt" />
             </ContentBox>
@@ -82,7 +82,7 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
             </p>
 
             <ContentBox type="remark" title="ディリクレ核の難点">
-                <p><InlineMath math="D_N" /> は原点で高さ <InlineMath math="2N+1" /> の山を持ちますが、その外側でも振幅がほぼ <InlineMath math="1/|\sin(t/2)|" /> の振動を続け、符号を激しく変えます。実際、<InlineMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}|D_N(t)|\,dt" />（ルベーグ定数）は <InlineMath math="\frac{4}{\pi^2}\log N" /> 程度の速さで発散することが知られています。このため、連続関数であってもフーリエ級数がある点で発散する例が存在します（デュ・ボア＝レーモンの例）。各点収束を保証するには、連続性より強い条件が必要です。</p>
+                <p><InlineMath math="D_N" /> は原点で高さ <InlineMath math="2N+1" /> の山を持ちますが、その外側でも振幅がほぼ <InlineMath math="1/|\sin(t/2)|" /> の振動を続け、符号を激しく変えます。実際、<InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^{\pi}|D_N(t)|\,dt" />（ルベーグ定数）は <InlineMath math="\frac{4}{\pi^2}\log N" /> 程度の速さで発散することが知られています。このため、連続関数であってもフーリエ級数がある点で発散する例が存在します（デュ・ボア＝レーモンの例）。各点収束を保証するには、連続性より強い条件が必要です。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -116,7 +116,7 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="x" /> を固定する。<InlineMath math="D_N" /> は偶関数なので、Proposition 1.2-1 (3) の積分を <InlineMath math="[0, \pi]" /> と <InlineMath math="[-\pi, 0]" /> に分けて後者で <InlineMath math="t \mapsto -t" /> とすると</p>
                 <BlockMath math="S_N f(x) = \frac{1}{2\pi}\int_0^{\pi}\big(f(x+t) + f(x-t)\big)D_N(t)\,dt" />
-                <p>となる。また Proposition 1.2-1 (2) と偶関数性から <InlineMath math="\frac{1}{2\pi}\int_0^\pi D_N = \frac{1}{2}" /> である。よって</p>
+                <p>となる。また Proposition 1.2-1 (2) と偶関数性から <InlineMath math="\displaystyle \frac{1}{2\pi}\int_0^\pi D_N = \frac{1}{2}" /> である。よって</p>
                 <BlockMath math="\begin{aligned} &S_N f(x) - \frac{f(x+0) + f(x-0)}{2} \\ &= \frac{1}{2\pi}\int_0^{\pi}\big(g_+(t) + g_-(t)\big)\sin\big((N + \tfrac{1}{2})t\big)\,dt \end{aligned}" />
                 <p>と書ける。ここで <InlineMath math="0 < t \le \pi" /> に対して</p>
                 <BlockMath math="g_{\pm}(t) = \frac{f(x \pm t) - f(x \pm 0)}{\sin(t/2)}" />
@@ -139,9 +139,9 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-6 (バーゼル問題)">
-                <p><InlineMath math="f(x) = x^2" />（<InlineMath math="-\pi \le x \le \pi" />）を周期延長すると、連続で区分的 <InlineMath math="C^1" /> 級の偶関数になる。<InlineMath math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^2}{3}" /> であり、<InlineMath math="n \ge 1" /> では部分積分を2回行って</p>
+                <p><InlineMath math="f(x) = x^2" />（<InlineMath math="-\pi \le x \le \pi" />）を周期延長すると、連続で区分的 <InlineMath math="C^1" /> 級の偶関数になる。<InlineMath math="\displaystyle a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^2}{3}" /> であり、<InlineMath math="n \ge 1" /> では部分積分を2回行って</p>
                 <BlockMath math="\begin{aligned} a_n &= \frac{2}{\pi}\int_0^{\pi}x^2\cos nx\,dx = -\frac{4}{\pi n}\int_0^{\pi}x\sin nx\,dx \\ &= -\frac{4}{\pi n}\cdot\frac{\pi(-1)^{n+1}}{n} = \frac{4(-1)^n}{n^2} \end{aligned}" />
-                <p>となる（<InlineMath math="\int_0^\pi x\sin nx\,dx" /> は Example 1.1-6 で計算した）。Theorem 1.2-1 より、すべての <InlineMath math="x \in [-\pi, \pi]" /> で</p>
+                <p>となる（<InlineMath math="\displaystyle \int_0^\pi x\sin nx\,dx" /> は Example 1.1-6 で計算した）。Theorem 1.2-1 より、すべての <InlineMath math="x \in [-\pi, \pi]" /> で</p>
                 <BlockMath math="x^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos nx" />
                 <p>である。<InlineMath math="x = \pi" /> を代入すると <InlineMath math="(-1)^n\cos n\pi = 1" /> なので <InlineMath math="\pi^2 = \frac{\pi^2}{3} + 4\sum\frac{1}{n^2}" /> となり、</p>
                 <BlockMath math="\sum_{n=1}^\infty\frac{1}{n^2} = \frac{\pi^2}{6}" />

@@ -56,7 +56,7 @@ export default function ArgumentPrincipleAndRouche() {
             </p>
 
             <ContentBox type="example" title="Example 7.4-1 (偏角の原理の確認)">
-                <p><InlineMath math="f(z) = (z^2 + 1)/(z - 2)^2" /> は単純零点 <InlineMath math="\pm i" /> と2位の極 <InlineMath math="2" /> をもつ。<InlineMath math="f'/f = 2z/(z^2 + 1) - 2/(z - 2) = 1/(z - i) + 1/(z + i) - 2/(z - 2)" /> なので、<InlineMath math="f'/f" /> の留数は <InlineMath math="\pm i" /> で <InlineMath math="1" />、<InlineMath math="2" /> で <InlineMath math="-2" /> である。円周 <InlineMath math="|z| = 3" /> の内部にはすべてが含まれ、<InlineMath math="\frac{1}{2\pi i}\oint_{|z| = 3} f'/f\,dz = 1 + 1 - 2 = 0 = Z - P" />（<InlineMath math="Z = 2" />、<InlineMath math="P = 2" />）である。円周 <InlineMath math="|z| = 3/2" /> の内部には <InlineMath math="\pm i" /> だけが含まれ、値は <InlineMath math="2 = Z - P" />（<InlineMath math="Z = 2" />、<InlineMath math="P = 0" />）である。</p>
+                <p><InlineMath math="f(z) = (z^2 + 1)/(z - 2)^2" /> は単純零点 <InlineMath math="\pm i" /> と2位の極 <InlineMath math="2" /> をもつ。<InlineMath math="f'/f = 2z/(z^2 + 1) - 2/(z - 2) = 1/(z - i) + 1/(z + i) - 2/(z - 2)" /> なので、<InlineMath math="f'/f" /> の留数は <InlineMath math="\pm i" /> で <InlineMath math="1" />、<InlineMath math="2" /> で <InlineMath math="-2" /> である。円周 <InlineMath math="|z| = 3" /> の内部にはすべてが含まれ、<InlineMath math="\displaystyle \frac{1}{2\pi i}\oint_{|z| = 3} f'/f\,dz = 1 + 1 - 2 = 0 = Z - P" />（<InlineMath math="Z = 2" />、<InlineMath math="P = 2" />）である。円周 <InlineMath math="|z| = 3/2" /> の内部には <InlineMath math="\pm i" /> だけが含まれ、値は <InlineMath math="2 = Z - P" />（<InlineMath math="Z = 2" />、<InlineMath math="P = 0" />）である。</p>
 
             </ContentBox>
 
@@ -127,7 +127,7 @@ export default function ArgumentPrincipleAndRouche() {
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="f'/f" /> の留数は、<InlineMath math="m" /> 位の零点で <InlineMath math="m" />、<InlineMath math="m" /> 位の極で <InlineMath math="-m" /> である。</li>
-                    <li>偏角の原理：<InlineMath math="\frac{1}{2\pi i}\oint_C f'/f\,dz = Z - P" /> であり、これは <InlineMath math="f \circ C" /> の原点のまわりの回転数に等しい。</li>
+                    <li>偏角の原理：<InlineMath math="\displaystyle \frac{1}{2\pi i}\oint_C f'/f\,dz = Z - P" /> であり、これは <InlineMath math="f \circ C" /> の原点のまわりの回転数に等しい。</li>
                     <li>ルーシェの定理：円周上で <InlineMath math="|g| < |f|" /> なら、<InlineMath math="f" /> と <InlineMath math="f + g" /> の円板内の零点の個数は等しい。</li>
                     <li>円周上で支配的な項を見つけることで、多項式や超越方程式の解の個数が評価できる。</li>
                 </ul>

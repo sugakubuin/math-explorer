@@ -135,7 +135,7 @@ export default function CharacteristicEquation() {
             </p>
 
             <ContentBox type="remark" title="根が近いときの注意">
-                <p>ヴァンデルモンドの行列式 <InlineMath math="\prod_{i < j}(\lambda_j - \lambda_i)" /> は、根どうしが近いと 0 に近くなります。このとき基本解系は一次独立ではあるものの「ほとんど従属」になり、初期条件から係数を求める連立方程式は数値的に不安定になります。根が完全に一致する極限では <InlineMath math="e^{\lambda x}" /> が一つ足りなくなり、別の解が必要になります。それが次の §4.2 で扱う重根の場合です。</p>
+                <p>ヴァンデルモンドの行列式 <InlineMath math="\displaystyle \prod_{i < j}(\lambda_j - \lambda_i)" /> は、根どうしが近いと 0 に近くなります。このとき基本解系は一次独立ではあるものの「ほとんど従属」になり、初期条件から係数を求める連立方程式は数値的に不安定になります。根が完全に一致する極限では <InlineMath math="e^{\lambda x}" /> が一つ足りなくなり、別の解が必要になります。それが次の §4.2 で扱う重根の場合です。</p>
 
             </ContentBox>
 

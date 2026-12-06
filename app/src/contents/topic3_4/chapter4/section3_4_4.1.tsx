@@ -112,7 +112,9 @@ export default function SchwartzSpaceSection() {
                 <p><InlineMath math="f, g \in \mathcal{S}" /> とする。</p>
                 <p>(1) <InlineMath math="f * g \in \mathcal{S}" /> であり、<InlineMath math="\widehat{f * g} = \hat{f}\hat{g}" /> である。</p>
                 <p>(2) 積の変換について <InlineMath math="\widehat{fg} = \frac{1}{2\pi}\hat{f} * \hat{g}" /> である。</p>
-                <p>(3) プランシュレルの等式 <InlineMath math="\int\hat{f}\,\overline{\hat{g}}\,d\xi = 2\pi\int f\bar{g}\,dx" /> が成り立つ。</p>
+                <p>(3) プランシュレルの等式</p>
+                <BlockMath math="\int\hat{f}\,\overline{\hat{g}}\,d\xi = 2\pi\int f\bar{g}\,dx" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

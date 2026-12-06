@@ -10,13 +10,13 @@ export default function Exercises3_8_Chapter2() {
                 <ExerciseProblem chapterId="2" number={1}>
                     <p>バーンサイドの補題を述べよ。また、巡回群 <InlineMath math="\langle (1\,2\,3) \rangle \subset S_4" /> を <InlineMath math="\{1, 2, 3, 4\}" /> に自然に作用させたときの軌道の個数を、この補題で求めよ。</p>
                     <ExerciseSolution>
-                        <p>有限群 <InlineMath math="G" /> が有限集合 <InlineMath math="X" /> に作用するとき、軌道の個数は <InlineMath math="\frac{1}{|G|}\sum_{g \in G}|X^g|" /> に等しい（Theorem 2.2-1）。</p>
+                        <p>有限群 <InlineMath math="G" /> が有限集合 <InlineMath math="X" /> に作用するとき、軌道の個数は <InlineMath math="\displaystyle \frac{1}{|G|}\sum_{g \in G}|X^g|" /> に等しい（Theorem 2.2-1）。</p>
                         <p className="mt-4">群の元は <InlineMath math="e" />、<InlineMath math="(1\,2\,3)" />、<InlineMath math="(1\,3\,2)" /> で、不動点の個数はそれぞれ 4、1、1（点 4 のみ）である。よって軌道の個数は <InlineMath math="(4 + 1 + 1)/3 = 2" /> であり、実際に軌道は <InlineMath math="\{1, 2, 3\}" /> と <InlineMath math="\{4\}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p><InlineMath math="S_4" /> を <InlineMath math="\{1, 2, 3, 4\}" /> に自然に作用させる。各巡回型の置換について不動点の個数を求め、<InlineMath math="\frac{1}{24}\sum_{\sigma \in S_4}|X^\sigma| = 1" /> を確かめよ。</p>
+                    <p><InlineMath math="S_4" /> を <InlineMath math="\{1, 2, 3, 4\}" /> に自然に作用させる。各巡回型の置換について不動点の個数を求め、<InlineMath math="\displaystyle \frac{1}{24}\sum_{\sigma \in S_4}|X^\sigma| = 1" /> を確かめよ。</p>
                     <ExerciseSolution>
                         <p>不動点の個数は長さ 1 の巡回置換の個数である（Example 2.1-2）。巡回型ごとの個数と不動点の個数は次のとおりである。</p>
                         <p>恒等置換 1 個：4。互換 6 個：2。3-巡回置換 8 個：1。型 <InlineMath math="(2, 2)" /> の置換 3 個：0。4-巡回置換 6 個：0。</p>
@@ -103,12 +103,12 @@ export default function Exercises3_8_Chapter2() {
                 <ExerciseProblem chapterId="2" number={9}>
                     <p>有限群 <InlineMath math="G" /> が有限集合 <InlineMath math="X" /> に作用しているとき、<InlineMath math="G" /> を <InlineMath math="X \times X" /> に <InlineMath math="g \cdot (x, y) = (g \cdot x, g \cdot y)" /> で作用させる。この作用の軌道の個数を <InlineMath math="m" /> とすると</p>
                     <BlockMath math="\sum_{g \in G}|X^g|^2 = m\,|G|" />
-                    <p>が成り立つことを示せ。さらに、<InlineMath math="|X| \geq 2" /> で、<InlineMath math="x \neq y" />、<InlineMath math="x' \neq y'" /> となる任意の組について <InlineMath math="g \cdot x = x'" />、<InlineMath math="g \cdot y = y'" /> となる <InlineMath math="g" /> が存在するとき（2 重可移な作用）、<InlineMath math="\sum_g |X^g|^2 = 2|G|" /> であることを示せ。</p>
+                    <p>が成り立つことを示せ。さらに、<InlineMath math="|X| \geq 2" /> で、<InlineMath math="x \neq y" />、<InlineMath math="x' \neq y'" /> となる任意の組について <InlineMath math="g \cdot x = x'" />、<InlineMath math="g \cdot y = y'" /> となる <InlineMath math="g" /> が存在するとき（2 重可移な作用）、<InlineMath math="\displaystyle \sum_g |X^g|^2 = 2|G|" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>まず <InlineMath math="g \cdot (x, y) = (g \cdot x, g \cdot y)" /> が作用であることは、成分ごとに作用の条件が成り立つことから従う。<InlineMath math="(x, y)" /> が <InlineMath math="g" /> で固定されることは、<InlineMath math="g \cdot x = x" /> かつ <InlineMath math="g \cdot y = y" /> と同値なので、<InlineMath math="(X \times X)^g = X^g \times X^g" /> であり、<InlineMath math="|(X \times X)^g| = |X^g|^2" /> である。<InlineMath math="X \times X" /> への作用にバーンサイドの補題（Theorem 2.2-1）を適用すると</p>
                         <BlockMath math="m = \frac{1}{|G|}\sum_{g \in G}|X^g|^2" />
                         <p>となり、前半を得る。</p>
-                        <p className="mt-4">後半を示す。対角集合 <InlineMath math="\Delta = \{(x, x) \mid x \in X\}" /> とその補集合 <InlineMath math="\Delta^c = \{(x, y) \mid x \neq y\}" /> は、どちらも作用で保たれる（<InlineMath math="g \cdot x = g \cdot y" /> と <InlineMath math="x = y" /> は同値なので）。2 重可移性の仮定より <InlineMath math="\Delta^c" /> の任意の 2 点は移り合うので、<InlineMath math="\Delta^c" /> は 1 つの軌道である（<InlineMath math="|X| \geq 2" /> より空でない）。また、<InlineMath math="x \neq x'" /> について、<InlineMath math="|X| \geq 2" /> から <InlineMath math="y \neq x" />、<InlineMath math="y' \neq x'" /> となる <InlineMath math="y, y'" /> をとり仮定を使えば <InlineMath math="g \cdot x = x'" /> となる <InlineMath math="g" /> があるので、<InlineMath math="G" /> は <InlineMath math="X" /> に推移的に作用し、<InlineMath math="\Delta" /> も 1 つの軌道である。よって <InlineMath math="m = 2" /> であり、前半より <InlineMath math="\sum_g |X^g|^2 = 2|G|" /> である。</p>
+                        <p className="mt-4">後半を示す。対角集合 <InlineMath math="\Delta = \{(x, x) \mid x \in X\}" /> とその補集合 <InlineMath math="\Delta^c = \{(x, y) \mid x \neq y\}" /> は、どちらも作用で保たれる（<InlineMath math="g \cdot x = g \cdot y" /> と <InlineMath math="x = y" /> は同値なので）。2 重可移性の仮定より <InlineMath math="\Delta^c" /> の任意の 2 点は移り合うので、<InlineMath math="\Delta^c" /> は 1 つの軌道である（<InlineMath math="|X| \geq 2" /> より空でない）。また、<InlineMath math="x \neq x'" /> について、<InlineMath math="|X| \geq 2" /> から <InlineMath math="y \neq x" />、<InlineMath math="y' \neq x'" /> となる <InlineMath math="y, y'" /> をとり仮定を使えば <InlineMath math="g \cdot x = x'" /> となる <InlineMath math="g" /> があるので、<InlineMath math="G" /> は <InlineMath math="X" /> に推移的に作用し、<InlineMath math="\Delta" /> も 1 つの軌道である。よって <InlineMath math="m = 2" /> であり、前半より <InlineMath math="\displaystyle \sum_g |X^g|^2 = 2|G|" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

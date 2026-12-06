@@ -54,7 +54,7 @@ export default function ScalarLineIntegrals() {
             </p>
 
             <ContentBox type="example" title="Example 3.2-2 (両向きのパラメータでの計算)">
-                <p><InlineMath math="(0, 0)" /> から <InlineMath math="(1, 1)" /> への線分 <InlineMath math="\mathbf{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）上で <InlineMath math="f = x + y" /> を積分すると、<InlineMath math="|\mathbf{r}'| = \sqrt{2}" /> より <InlineMath math="\int_0^1 2t\sqrt{2}\,dt = \sqrt{2}" /> である。逆向きの <InlineMath math="\tilde{\mathbf{r}}(t) = (1 - t, 1 - t)" /> では <InlineMath math="f = 2 - 2t" />、<InlineMath math="|\tilde{\mathbf{r}}'| = \sqrt{2}" /> なので <InlineMath math="\int_0^1 (2 - 2t)\sqrt{2}\,dt = \sqrt{2}" /> となり、値は一致する。</p>
+                <p><InlineMath math="(0, 0)" /> から <InlineMath math="(1, 1)" /> への線分 <InlineMath math="\mathbf{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）上で <InlineMath math="f = x + y" /> を積分すると、<InlineMath math="|\mathbf{r}'| = \sqrt{2}" /> より <InlineMath math="\displaystyle \int_0^1 2t\sqrt{2}\,dt = \sqrt{2}" /> である。逆向きの <InlineMath math="\tilde{\mathbf{r}}(t) = (1 - t, 1 - t)" /> では <InlineMath math="f = 2 - 2t" />、<InlineMath math="|\tilde{\mathbf{r}}'| = \sqrt{2}" /> なので <InlineMath math="\displaystyle \int_0^1 (2 - 2t)\sqrt{2}\,dt = \sqrt{2}" /> となり、値は一致する。</p>
 
             </ContentBox>
 
@@ -92,15 +92,15 @@ export default function ScalarLineIntegrals() {
             </p>
 
             <ContentBox type="remark" title="区分的な曲線と慣性モーメント">
-                <p>正方形の枠のような区分的に滑らかな曲線では、各辺の線積分を足し合わせます。Proposition 3.2-1 より、各辺をどの向きにパラメータ表示しても構いません。また、軸からの距離を <InlineMath math="d(\mathbf{r})" /> とすると、針金のその軸のまわりの慣性モーメントは <InlineMath math="\int_C \rho\,d(\mathbf{r})^2\,ds" /> という線積分で表されます。§5.3 では、同じ考え方を曲面に広げます。</p>
+                <p>正方形の枠のような区分的に滑らかな曲線では、各辺の線積分を足し合わせます。Proposition 3.2-1 より、各辺をどの向きにパラメータ表示しても構いません。また、軸からの距離を <InlineMath math="d(\mathbf{r})" /> とすると、針金のその軸のまわりの慣性モーメントは <InlineMath math="\displaystyle \int_C \rho\,d(\mathbf{r})^2\,ds" /> という線積分で表されます。§5.3 では、同じ考え方を曲面に広げます。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>スカラー場の線積分は <InlineMath math="\int_C f\,ds = \int_a^b f(\mathbf{r}(t))|\mathbf{r}'(t)|\,dt" /> であり、<InlineMath math="ds" /> は弧長要素である。</li>
+                    <li>スカラー場の線積分は <InlineMath math="\displaystyle \int_C f\,ds = \int_a^b f(\mathbf{r}(t))|\mathbf{r}'(t)|\,dt" /> であり、<InlineMath math="ds" /> は弧長要素である。</li>
                     <li>スカラー場の線積分はパラメータの取り方にも曲線の向きにもよらない。</li>
-                    <li>針金の質量は <InlineMath math="\int_C \rho\,ds" />、重心は <InlineMath math="(1/M)\int_C \rho\,\mathbf{r}\,ds" /> で計算される。</li>
+                    <li>針金の質量は <InlineMath math="\displaystyle \int_C \rho\,ds" />、重心は <InlineMath math="\displaystyle (1/M)\int_C \rho\,\mathbf{r}\,ds" /> で計算される。</li>
                 </ul>
             </ContentBox>
         </section>

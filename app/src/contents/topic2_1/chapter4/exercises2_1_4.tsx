@@ -10,7 +10,7 @@ export default function Exercises2_1_Chapter4() {
                 <ExerciseProblem chapterId="4" number={1}>
                     <p>ベクトル空間 <InlineMath math="V" /> 上の線形汎関数と双対空間 <InlineMath math="V^*" /> の定義を述べよ。また、<InlineMath math="\mathbb{R}[x]_{\leq 2}" /> 上の次の写像が線形汎関数であるかどうかを判定せよ。</p>
                     <p className="mt-2">(1) <InlineMath math="\varphi(p) = p(2)" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\psi(p) = \int_0^1 p(x)\,dx" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \psi(p) = \int_0^1 p(x)\,dx" /></p>
                     <p className="mt-2">(3) <InlineMath math="\chi(p) = p(0)^2" /></p>
                     <ExerciseSolution>
                         <p><InlineMath math="V" /> からスカラー体への線形写像を線形汎関数といい（Definition 4.1-1）、<InlineMath math="V" /> 上の線形汎関数全体を双対空間 <InlineMath math="V^*" /> という（Definition 4.1-2）。</p>
@@ -99,7 +99,7 @@ export default function Exercises2_1_Chapter4() {
                         <p>部分空間であること：零汎関数は <InlineMath math="W^0" /> に属する。<InlineMath math="\varphi, \psi \in W^0" /> ならば、<InlineMath math="\boldsymbol{w} \in W" /> について <InlineMath math="(\varphi + \psi)(\boldsymbol{w}) = 0" />、<InlineMath math="(c\varphi)(\boldsymbol{w}) = 0" /> である（Theorem 1.3-1）。</p>
                         <p className="mt-2">次元：<InlineMath math="W" /> の基底 <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_k" /> を <InlineMath math="V" /> の基底 <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_n" /> に拡張し（Theorem 2.4-1）、双対基底を <InlineMath math="\boldsymbol{e}_1^*, \ldots, \boldsymbol{e}_n^*" /> とする（Theorem 4.2-1）。<InlineMath math="W^0 = \mathrm{Span}\{\boldsymbol{e}_{k+1}^*, \ldots, \boldsymbol{e}_n^*\}" /> を示す。</p>
                         <p className="mt-2"><InlineMath math="j > k" /> のとき、<InlineMath math="\boldsymbol{e}_j^*" /> は <InlineMath math="\boldsymbol{e}_1, \ldots, \boldsymbol{e}_k" /> で <InlineMath math="0" /> なので、その線形結合である <InlineMath math="W" /> の元でも <InlineMath math="0" /> である。よって <InlineMath math="\boldsymbol{e}_j^* \in W^0" /> である。</p>
-                        <p className="mt-2">逆に <InlineMath math="\varphi \in W^0" /> とする。<InlineMath math="\psi = \sum_{i=1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> は各 <InlineMath math="\boldsymbol{e}_j" /> で <InlineMath math="\varphi(\boldsymbol{e}_j)" /> をとるので、線形写像は基底での値で決まることから <InlineMath math="\varphi = \psi" /> である（Example 3.1-6）。<InlineMath math="i \leq k" /> では <InlineMath math="\varphi(\boldsymbol{e}_i) = 0" /> なので、<InlineMath math="\varphi = \sum_{i=k+1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> である。</p>
+                        <p className="mt-2">逆に <InlineMath math="\varphi \in W^0" /> とする。<InlineMath math="\displaystyle \psi = \sum_{i=1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> は各 <InlineMath math="\boldsymbol{e}_j" /> で <InlineMath math="\varphi(\boldsymbol{e}_j)" /> をとるので、線形写像は基底での値で決まることから <InlineMath math="\varphi = \psi" /> である（Example 3.1-6）。<InlineMath math="i \leq k" /> では <InlineMath math="\varphi(\boldsymbol{e}_i) = 0" /> なので、<InlineMath math="\displaystyle \varphi = \sum_{i=k+1}^n \varphi(\boldsymbol{e}_i)\boldsymbol{e}_i^*" /> である。</p>
                         <p className="mt-2"><InlineMath math="\boldsymbol{e}_{k+1}^*, \ldots, \boldsymbol{e}_n^*" /> は基底の一部なので線形独立である。よって <InlineMath math="\dim W^0 = n - k" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

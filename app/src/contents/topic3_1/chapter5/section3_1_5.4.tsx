@@ -53,7 +53,7 @@ export default function FluxIntegrals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.4-2 (一様な流れの流束)">
-                <p>一様な流れ <InlineMath math="\mathbf{F} = (0, 0, 1)" /> が、<InlineMath math="xy" /> 平面上の単位円板 <InlineMath math="S" /> を上向き（<InlineMath math="\mathbf{n} = \mathbf{e}_3" />）に通る流束は、<InlineMath math="\mathbf{F} \cdot \mathbf{n} = 1" /> より <InlineMath math="\iint_S 1\,dS = \pi" /> である。</p>
+                <p>一様な流れ <InlineMath math="\mathbf{F} = (0, 0, 1)" /> が、<InlineMath math="xy" /> 平面上の単位円板 <InlineMath math="S" /> を上向き（<InlineMath math="\mathbf{n} = \mathbf{e}_3" />）に通る流束は、<InlineMath math="\mathbf{F} \cdot \mathbf{n} = 1" /> より <InlineMath math="\displaystyle \iint_S 1\,dS = \pi" /> である。</p>
 
             </ContentBox>
 
@@ -105,15 +105,15 @@ export default function FluxIntegrals() {
             </p>
 
             <ContentBox type="remark" title="流束の物理的な意味">
-                <p><InlineMath math="\mathbf{v}" /> を流体の速度場とすると、<InlineMath math="\mathbf{v} \cdot \mathbf{n}\,dS" /> は単位時間に面積要素 <InlineMath math="dS" /> を表側へ通り抜ける流体の体積です。したがって流束 <InlineMath math="\iint_S \mathbf{v} \cdot d\mathbf{S}" /> は、単位時間に曲面を通過する流体の体積を表します。密度 <InlineMath math="\rho" /> を掛けた <InlineMath math="\rho\mathbf{v}" /> の流束は、通過する質量です。電磁気学では、電場 <InlineMath math="\mathbf{E}" /> の流束を電束、磁場 <InlineMath math="\mathbf{B}" /> の流束を磁束と呼びます。</p>
+                <p><InlineMath math="\mathbf{v}" /> を流体の速度場とすると、<InlineMath math="\mathbf{v} \cdot \mathbf{n}\,dS" /> は単位時間に面積要素 <InlineMath math="dS" /> を表側へ通り抜ける流体の体積です。したがって流束 <InlineMath math="\displaystyle \iint_S \mathbf{v} \cdot d\mathbf{S}" /> は、単位時間に曲面を通過する流体の体積を表します。密度 <InlineMath math="\rho" /> を掛けた <InlineMath math="\rho\mathbf{v}" /> の流束は、通過する質量です。電磁気学では、電場 <InlineMath math="\mathbf{E}" /> の流束を電束、磁場 <InlineMath math="\mathbf{B}" /> の流束を磁束と呼びます。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>向きつき曲面とは連続な単位法線ベクトル場を選んだ曲面であり、閉曲面では外向きを正とする。メビウスの帯のように向きづけ不可能な曲面もある。</li>
-                    <li>流束は <InlineMath math="\iint_S \mathbf{F} \cdot d\mathbf{S} = \iint_S \mathbf{F} \cdot \mathbf{n}\,dS = \iint_D \mathbf{F}(\mathbf{r}) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> で計算でき、向きを逆にすると符号が反転する。</li>
-                    <li>グラフを上向きに通る流束は <InlineMath math="\iint_D (-F_1 f_x - F_2 f_y + F_3)\,dx\,dy" /> である。</li>
+                    <li>流束は <InlineMath math="\displaystyle \iint_S \mathbf{F} \cdot d\mathbf{S} = \iint_S \mathbf{F} \cdot \mathbf{n}\,dS = \iint_D \mathbf{F}(\mathbf{r}) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> で計算でき、向きを逆にすると符号が反転する。</li>
+                    <li>グラフを上向きに通る流束は <InlineMath math="\displaystyle \iint_D (-F_1 f_x - F_2 f_y + F_3)\,dx\,dy" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

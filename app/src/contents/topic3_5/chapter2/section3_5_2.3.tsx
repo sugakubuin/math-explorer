@@ -40,7 +40,7 @@ export default function FundamentalMatricesAndGeneralSolutions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>行列式は各行について線形なので、積の微分法則から、<InlineMath math="(\det X)'" /> は「第 <InlineMath math="i" /> 行だけを <InlineMath math="X'" /> の第 <InlineMath math="i" /> 行に置き換えた行列式」の <InlineMath math="i = 1, \ldots, n" /> にわたる和である。<InlineMath math="X' = AX" /> から、<InlineMath math="X'" /> の第 <InlineMath math="i" /> 行は <InlineMath math="\sum_ja_{ij}" />（<InlineMath math="X" /> の第 <InlineMath math="j" /> 行）である。これを第 <InlineMath math="i" /> 行に入れた行列式は、<InlineMath math="j \neq i" /> の項は同じ行を 2 つ持つので 0 となり、<InlineMath math="a_{ii}\det X" /> だけが残る。よって</p>
+                <p>行列式は各行について線形なので、積の微分法則から、<InlineMath math="(\det X)'" /> は「第 <InlineMath math="i" /> 行だけを <InlineMath math="X'" /> の第 <InlineMath math="i" /> 行に置き換えた行列式」の <InlineMath math="i = 1, \ldots, n" /> にわたる和である。<InlineMath math="X' = AX" /> から、<InlineMath math="X'" /> の第 <InlineMath math="i" /> 行は <InlineMath math="\displaystyle \sum_ja_{ij}" />（<InlineMath math="X" /> の第 <InlineMath math="j" /> 行）である。これを第 <InlineMath math="i" /> 行に入れた行列式は、<InlineMath math="j \neq i" /> の項は同じ行を 2 つ持つので 0 となり、<InlineMath math="a_{ii}\det X" /> だけが残る。よって</p>
                 <BlockMath math="(\det X)' = \Big(\sum_ia_{ii}\Big)\det X = (\mathrm{tr}A)\det X" />
                 <p>であり、この 1 階線形方程式を解くと主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

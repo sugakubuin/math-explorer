@@ -9,8 +9,8 @@ export default function Exercises3_2_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={1}>
                     <p><InlineMath math="C" /> を正の向きの円周 <InlineMath math="|z| = 2" /> とするとき、次の積分を求めよ。（Theorem 5.1-1、Theorem 5.1-2）</p>
-                    <p className="mt-2">(1) <InlineMath math="\oint_C \frac{e^z}{z - 1}\,dz" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\oint_C \frac{\cos z}{(z - 1)^3}\,dz" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \oint_C \frac{e^z}{z - 1}\,dz" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \oint_C \frac{\cos z}{(z - 1)^3}\,dz" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f(z) = e^z" /> は整関数で、<InlineMath math="|1| < 2" /> である。コーシーの積分公式（Theorem 5.1-1）より</p>
                         <BlockMath math="\oint_C \frac{e^z}{z - 1}\,dz = 2\pi i\, f(1) = 2\pi ei" />
@@ -46,7 +46,7 @@ export default function Exercises3_2_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p><InlineMath math="C" /> を正の向きの円周 <InlineMath math="|z| = 3" /> とするとき、<InlineMath math="\oint_C \frac{e^z}{z(z - 1)}\,dz" /> を求めよ。（Theorem 5.1-1）</p>
+                    <p><InlineMath math="C" /> を正の向きの円周 <InlineMath math="|z| = 3" /> とするとき、<InlineMath math="\displaystyle \oint_C \frac{e^z}{z(z - 1)}\,dz" /> を求めよ。（Theorem 5.1-1）</p>
                     <ExerciseSolution>
                         <p>部分分数分解 <InlineMath math="\frac{1}{z(z - 1)} = \frac{1}{z - 1} - \frac{1}{z}" /> より</p>
                         <BlockMath math="\oint_C \frac{e^z}{z(z - 1)}\,dz = \oint_C \frac{e^z}{z - 1}\,dz - \oint_C \frac{e^z}{z}\,dz" />
@@ -57,7 +57,7 @@ export default function Exercises3_2_Chapter5() {
                 <ExerciseProblem chapterId="5" number={5}>
                     <p>整関数 <InlineMath math="f" /> が、すべての <InlineMath math="z" /> について <InlineMath math="|f(z)| \le 1 + |z|^{3/2}" /> を満たすとする。<InlineMath math="f" /> は1次以下の多項式であることを示せ。（Corollary 5.1-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 5.4-1（<InlineMath math="R = \infty" />）より、<InlineMath math="f(z) = \sum_{n=0}^{\infty} a_n z^n" />、<InlineMath math="a_n = f^{(n)}(0)/n!" /> がすべての <InlineMath math="z" /> で成り立つ。<InlineMath math="r > 0" /> とすると、円周 <InlineMath math="|z| = r" /> 上で <InlineMath math="|f| \le 1 + r^{3/2}" /> なので、コーシーの評価式（Corollary 5.1-1）より</p>
+                        <p>Theorem 5.4-1（<InlineMath math="R = \infty" />）より、<InlineMath math="\displaystyle f(z) = \sum_{n=0}^{\infty} a_n z^n" />、<InlineMath math="a_n = f^{(n)}(0)/n!" /> がすべての <InlineMath math="z" /> で成り立つ。<InlineMath math="r > 0" /> とすると、円周 <InlineMath math="|z| = r" /> 上で <InlineMath math="|f| \le 1 + r^{3/2}" /> なので、コーシーの評価式（Corollary 5.1-1）より</p>
                         <BlockMath math="|a_n| = \frac{|f^{(n)}(0)|}{n!} \le \frac{1 + r^{3/2}}{r^n}" />
                         <p className="mt-2">である。<InlineMath math="n \ge 2" /> なら右辺は <InlineMath math="r^{-n} + r^{3/2 - n}" /> であり、<InlineMath math="r \to \infty" /> で <InlineMath math="0" /> に近づく。よって <InlineMath math="n \ge 2" /> で <InlineMath math="a_n = 0" /> であり、<InlineMath math="f(z) = a_0 + a_1 z" /> である。</p>
                     </ExerciseSolution>
@@ -71,7 +71,7 @@ export default function Exercises3_2_Chapter5() {
                         <BlockMath math="1 = e^0 = \frac{1}{2\pi}\int_0^{2\pi} e^{e^{i\theta}}\,d\theta" />
                         <p className="mt-2">である。Definition 3.1-1 より、<InlineMath math="e^{i\theta} = \cos\theta + i\sin\theta" /> に対し</p>
                         <BlockMath math="e^{e^{i\theta}} = e^{\cos\theta}\bigl(\cos(\sin\theta) + i\sin(\sin\theta)\bigr)" />
-                        <p className="mt-2">である。両辺の実部を比べると、<InlineMath math="\frac{1}{2\pi}\int_0^{2\pi} e^{\cos\theta}\cos(\sin\theta)\,d\theta = 1" /> となり、主張を得る。また虚部から <InlineMath math="\int_0^{2\pi} e^{\cos\theta}\sin(\sin\theta)\,d\theta = 0" /> もわかる。</p>
+                        <p className="mt-2">である。両辺の実部を比べると、<InlineMath math="\displaystyle \frac{1}{2\pi}\int_0^{2\pi} e^{\cos\theta}\cos(\sin\theta)\,d\theta = 1" /> となり、主張を得る。また虚部から <InlineMath math="\displaystyle \int_0^{2\pi} e^{\cos\theta}\sin(\sin\theta)\,d\theta = 0" /> もわかる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

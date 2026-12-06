@@ -18,7 +18,7 @@ export default function ResidueDefinitionAndCalculation() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (留数)">
-                <p><InlineMath math="c" /> を <InlineMath math="f" /> の孤立特異点とし、<InlineMath math="c" /> のまわりのローラン展開を <InlineMath math="f(z) = \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> とする。係数 <InlineMath math="c_{-1}" /> を <InlineMath math="f" /> の <InlineMath math="c" /> における<b>留数（residue）</b>といい、<InlineMath math="\mathrm{Res}(f; c)" /> または <InlineMath math="\mathrm{Res}_{z = c} f(z)" /> で表す。</p>
+                <p><InlineMath math="c" /> を <InlineMath math="f" /> の孤立特異点とし、<InlineMath math="c" /> のまわりのローラン展開を <InlineMath math="\displaystyle f(z) = \sum_{n=-\infty}^{\infty} c_n (z - c)^n" /> とする。係数 <InlineMath math="c_{-1}" /> を <InlineMath math="f" /> の <InlineMath math="c" /> における<b>留数（residue）</b>といい、<InlineMath math="\mathrm{Res}(f; c)" /> または <InlineMath math="\mathrm{Res}_{z = c} f(z)" /> で表す。</p>
 
             </ContentBox>
 
@@ -47,14 +47,14 @@ export default function ResidueDefinitionAndCalculation() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.1-1 (単純極における留数)">
-                <p>(1) <InlineMath math="c" /> が <InlineMath math="f" /> の単純極なら <InlineMath math="\mathrm{Res}(f; c) = \lim_{z \to c} (z - c)f(z)" /> である。</p>
+                <p>(1) <InlineMath math="c" /> が <InlineMath math="f" /> の単純極なら <InlineMath math="\displaystyle \mathrm{Res}(f; c) = \lim_{z \to c} (z - c)f(z)" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="g" />、<InlineMath math="h" /> が <InlineMath math="c" /> の近傍で正則で、<InlineMath math="g(c) \neq 0" />、<InlineMath math="h(c) = 0" />、<InlineMath math="h'(c) \neq 0" /> ならば、<InlineMath math="c" /> は <InlineMath math="f = g/h" /> の単純極であり、<InlineMath math="\mathrm{Res}(g/h; c) = g(c)/h'(c)" /> である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="c" /> の穴あき円板で <InlineMath math="f(z) = c_{-1}/(z - c) + \sum_{n \ge 0} c_n (z - c)^n" /> なので、<InlineMath math="(z - c)f(z) = c_{-1} + \sum_{n \ge 0} c_n (z - c)^{n+1}" /> である。右辺は冪級数なので連続であり、<InlineMath math="z \to c" /> で <InlineMath math="c_{-1}" /> に近づく。</p>
-                <p className="mt-2">(2) <InlineMath math="c" /> は <InlineMath math="h" /> の単純零点なので、Proposition 5.4-1 より <InlineMath math="h(z) = (z - c)h_1(z)" />、<InlineMath math="h_1" /> は正則で <InlineMath math="h_1(c) = h'(c) \neq 0" /> と書ける。<InlineMath math="c" /> の近くで <InlineMath math="f = (g/h_1)/(z - c)" /> であり、<InlineMath math="g/h_1" /> は <InlineMath math="c" /> の近くで正則で <InlineMath math="c" /> での値は <InlineMath math="g(c)/h'(c) \neq 0" /> なので、Theorem 6.2-2 より <InlineMath math="c" /> は単純極である。(1) より <InlineMath math="\mathrm{Res}(f; c) = \lim_{z \to c} g(z)/h_1(z) = g(c)/h'(c)" /> である。</p>
+                <p>(1) <InlineMath math="c" /> の穴あき円板で <InlineMath math="\displaystyle f(z) = c_{-1}/(z - c) + \sum_{n \ge 0} c_n (z - c)^n" /> なので、<InlineMath math="\displaystyle (z - c)f(z) = c_{-1} + \sum_{n \ge 0} c_n (z - c)^{n+1}" /> である。右辺は冪級数なので連続であり、<InlineMath math="z \to c" /> で <InlineMath math="c_{-1}" /> に近づく。</p>
+                <p className="mt-2">(2) <InlineMath math="c" /> は <InlineMath math="h" /> の単純零点なので、Proposition 5.4-1 より <InlineMath math="h(z) = (z - c)h_1(z)" />、<InlineMath math="h_1" /> は正則で <InlineMath math="h_1(c) = h'(c) \neq 0" /> と書ける。<InlineMath math="c" /> の近くで <InlineMath math="f = (g/h_1)/(z - c)" /> であり、<InlineMath math="g/h_1" /> は <InlineMath math="c" /> の近くで正則で <InlineMath math="c" /> での値は <InlineMath math="g(c)/h'(c) \neq 0" /> なので、Theorem 6.2-2 より <InlineMath math="c" /> は単純極である。(1) より <InlineMath math="\displaystyle \mathrm{Res}(f; c) = \lim_{z \to c} g(z)/h_1(z) = g(c)/h'(c)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -65,7 +65,7 @@ export default function ResidueDefinitionAndCalculation() {
             </p>
 
             <ContentBox type="example" title="Example 7.1-2 (単純極の留数の計算)">
-                <p><InlineMath math="1/(z^2 + 1)" /> の <InlineMath math="i" /> での留数は、(1) より <InlineMath math="\lim_{z \to i} (z - i)/((z - i)(z + i)) = 1/(2i)" /> である。(2) で <InlineMath math="g = 1" />、<InlineMath math="h = z^2 + 1" /> としても <InlineMath math="1/h'(i) = 1/(2i)" /> となる。<InlineMath math="\cot z = \cos z/\sin z" /> は、<InlineMath math="\sin z" /> が <InlineMath math="k\pi" /> に単純零点（導関数 <InlineMath math="\cos k\pi = \pm 1 \neq 0" />）をもつので、<InlineMath math="\mathrm{Res}(\cot z; k\pi) = \cos k\pi/\cos k\pi = 1" /> である。<InlineMath math="z/(z^4 - 1)" /> の <InlineMath math="i" /> での留数は、<InlineMath math="g = z" />、<InlineMath math="h = z^4 - 1" /> として <InlineMath math="i/(4i^3) = i/(-4i) = -1/4" /> である。</p>
+                <p><InlineMath math="1/(z^2 + 1)" /> の <InlineMath math="i" /> での留数は、(1) より <InlineMath math="\displaystyle \lim_{z \to i} (z - i)/((z - i)(z + i)) = 1/(2i)" /> である。(2) で <InlineMath math="g = 1" />、<InlineMath math="h = z^2 + 1" /> としても <InlineMath math="1/h'(i) = 1/(2i)" /> となる。<InlineMath math="\cot z = \cos z/\sin z" /> は、<InlineMath math="\sin z" /> が <InlineMath math="k\pi" /> に単純零点（導関数 <InlineMath math="\cos k\pi = \pm 1 \neq 0" />）をもつので、<InlineMath math="\mathrm{Res}(\cot z; k\pi) = \cos k\pi/\cos k\pi = 1" /> である。<InlineMath math="z/(z^4 - 1)" /> の <InlineMath math="i" /> での留数は、<InlineMath math="g = z" />、<InlineMath math="h = z^4 - 1" /> として <InlineMath math="i/(4i^3) = i/(-4i) = -1/4" /> である。</p>
 
             </ContentBox>
 
@@ -81,7 +81,7 @@ export default function ResidueDefinitionAndCalculation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>仮定より、<InlineMath math="c" /> の穴あき円板で <InlineMath math="f(z) = \sum_{n \ge -m} c_n (z - c)^n" /> なので、<InlineMath math="\varphi(z) = (z - c)^m f(z) = \sum_{n \ge -m} c_n (z - c)^{n+m}" /> は冪級数で表され、<InlineMath math="\varphi(c) = c_{-m}" /> と定めると <InlineMath math="c" /> の近くで正則である。<InlineMath math="c_{-1}" /> はこの冪級数の <InlineMath math="(z - c)^{m-1}" /> の係数なので、Theorem 2.3-1 より <InlineMath math="c_{-1} = \varphi^{(m-1)}(c)/(m - 1)!" /> である。<InlineMath math="\varphi^{(m-1)}" /> は連続なので、<InlineMath math="\varphi^{(m-1)}(c) = \lim_{z \to c} \varphi^{(m-1)}(z)" /> であり、<InlineMath math="z \neq c" /> では <InlineMath math="\varphi(z) = (z - c)^m f(z)" /> である。</p>
+                <p>仮定より、<InlineMath math="c" /> の穴あき円板で <InlineMath math="\displaystyle f(z) = \sum_{n \ge -m} c_n (z - c)^n" /> なので、<InlineMath math="\displaystyle \varphi(z) = (z - c)^m f(z) = \sum_{n \ge -m} c_n (z - c)^{n+m}" /> は冪級数で表され、<InlineMath math="\varphi(c) = c_{-m}" /> と定めると <InlineMath math="c" /> の近くで正則である。<InlineMath math="c_{-1}" /> はこの冪級数の <InlineMath math="(z - c)^{m-1}" /> の係数なので、Theorem 2.3-1 より <InlineMath math="c_{-1} = \varphi^{(m-1)}(c)/(m - 1)!" /> である。<InlineMath math="\varphi^{(m-1)}" /> は連続なので、<InlineMath math="\displaystyle \varphi^{(m-1)}(c) = \lim_{z \to c} \varphi^{(m-1)}(z)" /> であり、<InlineMath math="z \neq c" /> では <InlineMath math="\varphi(z) = (z - c)^m f(z)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

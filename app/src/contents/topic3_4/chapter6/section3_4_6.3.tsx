@@ -53,11 +53,11 @@ export default function LaplaceInverseSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>Step 1（部分分数分解）</b>：<InlineMath math="s_k" /> の位数を <InlineMath math="m_k" /> とすると、<InlineMath math="F(s) = \sum_k\sum_{j=1}^{m_k}A_{kj}(s - s_k)^{-j}" /> と分解できる。</p>
-                <p><b>Step 2（各項の留数と変換）</b>：<InlineMath math="e^{st} = e^{s_kt}\sum_{l\ge 0}t^l(s - s_k)^l/l!" /> なので</p>
+                <p><b>Step 1（部分分数分解）</b>：<InlineMath math="s_k" /> の位数を <InlineMath math="m_k" /> とすると、<InlineMath math="\displaystyle F(s) = \sum_k\sum_{j=1}^{m_k}A_{kj}(s - s_k)^{-j}" /> と分解できる。</p>
+                <p><b>Step 2（各項の留数と変換）</b>：<InlineMath math="\displaystyle e^{st} = e^{s_kt}\sum_{l\ge 0}t^l(s - s_k)^l/l!" /> なので</p>
                 <BlockMath math="\mathrm{Res}\Big[\frac{e^{st}}{(s - s_k)^j};\ s_k\Big] = \frac{t^{j-1}e^{s_kt}}{(j - 1)!}" />
                 <p>である。一方、Example 6.1-3 と推移法則（Proposition 6.2-3 (1)）から <InlineMath math="\mathcal{L}\big[t^{j-1}e^{s_kt}/(j - 1)!\big] = (s - s_k)^{-j}" /> である。</p>
-                <p><b>Step 3（まとめ）</b>：<InlineMath math="(s - s_l)^{-j}e^{st}" />（<InlineMath math="l \neq k" />）は <InlineMath math="s_k" /> で正則なので留数は 0 である。よって留数の線形性から <InlineMath math="f(t) = \sum_{k,j}A_{kj}t^{j-1}e^{s_kt}/(j - 1)!" /> であり、Step 2 より <InlineMath math="\mathcal{L}[f] = F" /> である。<InlineMath math="f" /> は明らかに連続である。一意性は、レルヒの定理（Proposition 6.1-1）と、ほとんど至るところ等しい連続関数は等しいことによる。</p>
+                <p><b>Step 3（まとめ）</b>：<InlineMath math="(s - s_l)^{-j}e^{st}" />（<InlineMath math="l \neq k" />）は <InlineMath math="s_k" /> で正則なので留数は 0 である。よって留数の線形性から <InlineMath math="\displaystyle f(t) = \sum_{k,j}A_{kj}t^{j-1}e^{s_kt}/(j - 1)!" /> であり、Step 2 より <InlineMath math="\mathcal{L}[f] = F" /> である。<InlineMath math="f" /> は明らかに連続である。一意性は、レルヒの定理（Proposition 6.1-1）と、ほとんど至るところ等しい連続関数は等しいことによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -98,7 +98,7 @@ export default function LaplaceInverseSection() {
             <ContentBox type="example" title="Example 6.3-3 (実の単純極)">
                 <p><InlineMath math="F(s) = \frac{s + 3}{(s + 1)(s + 2)}" /> とする。<InlineMath math="Q(s) = s^2 + 3s + 2" />、<InlineMath math="Q'(s) = 2s + 3" /> なので</p>
                 <BlockMath math="f(t) = \frac{2}{1}e^{-t} + \frac{1}{-1}e^{-2t} = 2e^{-t} - e^{-2t}" />
-                <p>である。<InlineMath math="f(0) = 1" /> は、初期値定理による <InlineMath math="\lim_{s\to\infty}sF(s) = 1" />（Example 6.2-5）と整合する。</p>
+                <p>である。<InlineMath math="f(0) = 1" /> は、初期値定理による <InlineMath math="\displaystyle \lim_{s\to\infty}sF(s) = 1" />（Example 6.2-5）と整合する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-4 (複素共役な極)">
@@ -123,7 +123,7 @@ export default function LaplaceInverseSection() {
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>垂直線上で可積分な変換は、ブロムウィッチ積分 <InlineMath math="\frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}F(s)e^{st}ds" /> で逆変換できる（フーリエ変換の反転公式による）。</li>
+                    <li>垂直線上で可積分な変換は、ブロムウィッチ積分 <InlineMath math="\displaystyle \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}F(s)e^{st}ds" /> で逆変換できる（フーリエ変換の反転公式による）。</li>
                     <li>分母の次数が大きい有理関数の逆変換は、<InlineMath math="Fe^{st}" /> の留数の和である。</li>
                     <li>単純極だけなら <InlineMath math="f(t) = \sum P(s_k)e^{s_kt}/Q'(s_k)" />（ヘヴィサイドの展開定理）である。</li>
                     <li>極の実部は減衰・増大率を、虚部は振動数を、極の位数は多項式因子 <InlineMath math="t^{j-1}" /> を与える。</li>

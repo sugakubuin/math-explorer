@@ -56,7 +56,9 @@ export default function Diagonalization() {
                 <BlockMath math="P = [\mathbf{p}_1, \dots, \mathbf{p}_n]" />
                 <BlockMath math="D = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}" />
                 <p>
-                    このとき、<InlineMath math="P^{-1}AP = D" /> が成り立つ。
+                    このとき、</p>
+                <BlockMath math="P^{-1}AP = D" />
+                <p>が成り立つ。
                 </p>
             </ContentBox>
 

@@ -108,7 +108,7 @@ export default function VariationOfParameters() {
                 <BlockMath math="\begin{aligned} y_p' &= v_1\phi_1' + v_2\phi_2', \\ y_p'' &= v_1\phi_1'' + v_2\phi_2'' + v_1'\phi_1' + v_2'\phi_2' \end{aligned}" />
                 <p className="mt-2">である。ここで <InlineMath math="v_1'\phi_1' + v_2'\phi_2' = (\phi_1\phi_2' - \phi_2\phi_1')r/W = r" /> である。したがって</p>
                 <BlockMath math="\begin{aligned} y_p'' + py_p' + qy_p &= v_1(\phi_1'' + p\phi_1' + q\phi_1) \\ &\quad + v_2(\phi_2'' + p\phi_2' + q\phi_2) + r = r \end{aligned}" />
-                <p className="mt-2">となる。積分による表示は、<InlineMath math="v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> と選んで <InlineMath math="v_1\phi_1 + v_2\phi_2" /> を一つの積分にまとめたものである。</p>
+                <p className="mt-2">となる。積分による表示は、<InlineMath math="\displaystyle v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="\displaystyle v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> と選んで <InlineMath math="v_1\phi_1 + v_2\phi_2" /> を一つの積分にまとめたものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

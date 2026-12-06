@@ -125,7 +125,7 @@ export default function BoundedVariation() {
             <ContentBox type="example" title="Example 6.1-5 (可算個の跳び)">
                 <p><InlineMath math="[0, 1]" /> 上で</p>
                 <BlockMath math="f = \sum_{n=1}^\infty 2^{-n} \mathbf{1}_{[1/n, 1]}" />
-                <p>とする。各項は単調増加なので <InlineMath math="f" /> も単調増加で、<InlineMath math="0 \le f \le 1" /> である。点 <InlineMath math="1/n" /> の左右で値が変わるのは第 <InlineMath math="n" /> 項だけなので、<InlineMath math="f" /> は <InlineMath math="x = 1/n" /> で跳び <InlineMath math="2^{-n}" /> をもち、それ以外の点 <InlineMath math="x > 0" /> では連続である。また <InlineMath math="0 < x < 1/N" /> ならば <InlineMath math="f(x) \le \sum_{n > N} 2^{-n} = 2^{-N}" /> なので、<InlineMath math="f" /> は <InlineMath math="0" /> で連続である。不連続点 <InlineMath math="\{1/n\}" /> は可算無限個で、<InlineMath math="0" /> に集積する。</p>
+                <p>とする。各項は単調増加なので <InlineMath math="f" /> も単調増加で、<InlineMath math="0 \le f \le 1" /> である。点 <InlineMath math="1/n" /> の左右で値が変わるのは第 <InlineMath math="n" /> 項だけなので、<InlineMath math="f" /> は <InlineMath math="x = 1/n" /> で跳び <InlineMath math="2^{-n}" /> をもち、それ以外の点 <InlineMath math="x > 0" /> では連続である。また <InlineMath math="0 < x < 1/N" /> ならば <InlineMath math="\displaystyle f(x) \le \sum_{n > N} 2^{-n} = 2^{-N}" /> なので、<InlineMath math="f" /> は <InlineMath math="0" /> で連続である。不連続点 <InlineMath math="\{1/n\}" /> は可算無限個で、<InlineMath math="0" /> に集積する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

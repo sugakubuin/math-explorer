@@ -43,7 +43,7 @@ export default function LpDensity() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.5-2 (測度有限の条件が必要な理由)">
-                <p><InlineMath math="\mathbb{R}" /> 上の定数関数 <InlineMath math="1 = \mathbf{1}_{\mathbb{R}}" /> は単関数だが、<InlineMath math="\int_{\mathbb{R}} 1^p \, d\lambda = \infty" /> なので <InlineMath math="L^p(\mathbb{R})" />（<InlineMath math="p < \infty" />）に属さない。<InlineMath math="L^p" /> に属する単関数は、<InlineMath math="0" /> でない値をとる集合の測度が有限なものに限られる。Theorem 4.5-1 (1) の条件はこのことを反映している。</p>
+                <p><InlineMath math="\mathbb{R}" /> 上の定数関数 <InlineMath math="1 = \mathbf{1}_{\mathbb{R}}" /> は単関数だが、<InlineMath math="\displaystyle \int_{\mathbb{R}} 1^p \, d\lambda = \infty" /> なので <InlineMath math="L^p(\mathbb{R})" />（<InlineMath math="p < \infty" />）に属さない。<InlineMath math="L^p" /> に属する単関数は、<InlineMath math="0" /> でない値をとる集合の測度が有限なものに限られる。Theorem 4.5-1 (1) の条件はこのことを反映している。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

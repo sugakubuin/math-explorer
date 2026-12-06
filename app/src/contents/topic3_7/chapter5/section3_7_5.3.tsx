@@ -94,7 +94,7 @@ export default function PropertiesOfConditionalExpectation() {
             </p>
 
             <ContentBox type="example" title="Example 5.3-2 (ランダムな個数の和の再考)">
-                <p><InlineMath math="N" /> を非負整数値で <InlineMath math="E[N] < \infty" /> とし、<InlineMath math="N, X_1, X_2, \ldots" /> は独立で、<InlineMath math="X_i" /> は平均 <InlineMath math="m" /> の同じ分布に従うとする。<InlineMath math="S_N = \sum_{i=1}^N X_i" /> について、<InlineMath math="Nm" /> は <InlineMath math="\sigma(N)" />-可測である。<InlineMath math="\sigma(N)" /> の事象 <InlineMath math="\{N \in B\}" /> について、Example 5.1-3 と同じ計算で</p>
+                <p><InlineMath math="N" /> を非負整数値で <InlineMath math="E[N] < \infty" /> とし、<InlineMath math="N, X_1, X_2, \ldots" /> は独立で、<InlineMath math="X_i" /> は平均 <InlineMath math="m" /> の同じ分布に従うとする。<InlineMath math="\displaystyle S_N = \sum_{i=1}^N X_i" /> について、<InlineMath math="Nm" /> は <InlineMath math="\sigma(N)" />-可測である。<InlineMath math="\sigma(N)" /> の事象 <InlineMath math="\{N \in B\}" /> について、Example 5.1-3 と同じ計算で</p>
                 <BlockMath math="\begin{aligned} E[S_N 1_{\{N \in B\}}] &= \sum_{n \in B} E[S_n 1_{\{N = n\}}] \\ &= \sum_{n \in B} nm\,P(N = n) = E[Nm\,1_{\{N \in B\}}] \end{aligned}" />
                 <p>となる（項別積分は <InlineMath math="E|S_N| \le E[N]E|X_1| < \infty" /> と優収束定理による）。よって <InlineMath math="E[S_N \mid N] = Nm" /> であり、Theorem 5.3-1 (4) より <InlineMath math="E[S_N] = m\,E[N]" /> である。</p>
             </ContentBox>

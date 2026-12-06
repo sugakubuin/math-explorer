@@ -24,9 +24,9 @@ export default function SecondVariation() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-1 (展開による計算)">
-                <p><InlineMath math="J[u] = \int_0^1 u'^2\,dx" /> では</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'^2\,dx" /> では</p>
                 <BlockMath math="\begin{aligned} J[u + \varepsilon\eta] &= J[u] + 2\varepsilon\int_0^1 u'\eta'\,dx \\ &\quad + \varepsilon^2\int_0^1\eta'^2\,dx \end{aligned}" />
-                <p>なので、<InlineMath math="\delta^2J[u; \eta] = 2\int_0^1\eta'^2\,dx" /> である。この値は <InlineMath math="u" /> によらず、<InlineMath math="\eta \ne 0" /> なら正である（<InlineMath math="\eta' \equiv 0" /> と <InlineMath math="\eta(0) = 0" /> から <InlineMath math="\eta \equiv 0" /> となるため）。</p>
+                <p>なので、<InlineMath math="\displaystyle \delta^2J[u; \eta] = 2\int_0^1\eta'^2\,dx" /> である。この値は <InlineMath math="u" /> によらず、<InlineMath math="\eta \ne 0" /> なら正である（<InlineMath math="\eta' \equiv 0" /> と <InlineMath math="\eta(0) = 0" /> から <InlineMath math="\eta \equiv 0" /> となるため）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -34,7 +34,7 @@ export default function SecondVariation() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (第二変分の公式)">
-                <p><InlineMath math="F" /> が <InlineMath math="C^2" /> 級なら、<InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> について</p>
+                <p><InlineMath math="F" /> が <InlineMath math="C^2" /> 級なら、<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" /> について</p>
                 <BlockMath math="\delta^2J[u; \eta] = \int_a^b\big(F_{uu}\eta^2 + 2F_{uu'}\eta\eta' + F_{u'u'}\eta'^2\big)\,dx" />
                 <p>が成り立つ。ここで 2 階偏導関数は <InlineMath math="(x, u, u')" /> で評価する。</p>
             </ContentBox>
@@ -101,7 +101,7 @@ export default function SecondVariation() {
             </p>
 
             <ContentBox type="example" title="Example 4.1-3 (区間が長いと極小でない)">
-                <p><InlineMath math="J[u] = \int_0^T(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" /> とする。E-L 方程式 <InlineMath math="u'' + u = 0" /> の解 <InlineMath math="u = 0" /> は停留関数である。<InlineMath math="\eta = \sin(\pi x/T)" /> とすると、Example 4.1-2 と <InlineMath math="\int_0^T\sin^2(\pi x/T)\,dx = \int_0^T\cos^2(\pi x/T)\,dx = T/2" /> から</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^T(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" /> とする。E-L 方程式 <InlineMath math="u'' + u = 0" /> の解 <InlineMath math="u = 0" /> は停留関数である。<InlineMath math="\eta = \sin(\pi x/T)" /> とすると、Example 4.1-2 と <InlineMath math="\displaystyle \int_0^T\sin^2(\pi x/T)\,dx = \int_0^T\cos^2(\pi x/T)\,dx = T/2" /> から</p>
                 <BlockMath math="\delta^2J[0; \eta] = 2\Big(\frac{\pi^2}{T^2} - 1\Big)\frac{T}{2} = T\Big(\frac{\pi^2}{T^2} - 1\Big)" />
                 <p>である。<InlineMath math="T > \pi" /> なら負なので、Theorem 4.1-1 から <InlineMath math="u = 0" /> は弱極小でない。実際、<InlineMath math="J[\varepsilon\eta] = \varepsilon^2\delta^2J[0; \eta]/2 < 0 = J[0]" /> である。<InlineMath math="T < \pi" /> の場合は §4.3 で扱う。</p>
             </ContentBox>

@@ -115,7 +115,7 @@ export default function ConnectednessDefinition() {
 
             <ContentBox type="proposition" title="Proposition 8.1-2 (連結集合の和集合と閉包)">
                 <p>位相空間 <InlineMath math="X" /> について、次が成り立つ。</p>
-                <p className="mt-2">(1) 連結部分集合の族 <InlineMath math="\{A_\lambda\}" /> が共通の点 <InlineMath math="p" /> を含むならば、<InlineMath math="\bigcup_\lambda A_\lambda" /> は連結である。</p>
+                <p className="mt-2">(1) 連結部分集合の族 <InlineMath math="\{A_\lambda\}" /> が共通の点 <InlineMath math="p" /> を含むならば、<InlineMath math="\displaystyle \bigcup_\lambda A_\lambda" /> は連結である。</p>
                 <p className="mt-2">(2) <InlineMath math="A" /> を連結部分集合とし、<InlineMath math="A \subset B \subset \overline{A}" /> ならば、<InlineMath math="B" /> は連結である。特に <InlineMath math="\overline{A}" /> は連結である。</p>
             </ContentBox>
 

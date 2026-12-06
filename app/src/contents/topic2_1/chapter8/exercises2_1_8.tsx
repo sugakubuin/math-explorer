@@ -48,12 +48,12 @@ export default function Exercises2_1_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p><InlineMath math="C[-1, 1]" /> に内積 <InlineMath math="\langle f, g \rangle = \int_{-1}^1 f(x)g(x)\,dx" /> を入れる。次の問いに答えよ。</p>
+                    <p><InlineMath math="C[-1, 1]" /> に内積 <InlineMath math="\displaystyle \langle f, g \rangle = \int_{-1}^1 f(x)g(x)\,dx" /> を入れる。次の問いに答えよ。</p>
                     <p className="mt-2">(1) <InlineMath math="1" /> と <InlineMath math="x" /> が直交することを確かめ、<InlineMath math="\|1\|" /> と <InlineMath math="\|x\|" /> を求めよ。</p>
                     <p className="mt-2">(2) <InlineMath math="x^2 + a" /> が <InlineMath math="1" /> と直交するように、定数 <InlineMath math="a" /> を定めよ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\langle 1, x \rangle = \int_{-1}^1 x\,dx = 0" /> なので直交する（Definition 8.4-1）。<InlineMath math="\|1\|^2 = \int_{-1}^1 dx = 2" />、<InlineMath math="\|x\|^2 = \int_{-1}^1 x^2\,dx = \frac{2}{3}" /> なので、<InlineMath math="\|1\| = \sqrt{2}" />、<InlineMath math="\|x\| = \sqrt{2/3}" /> である（Definition 8.2-1、Example 8.1-3）。</p>
-                        <p className="mt-4">(2) <InlineMath math="\langle x^2 + a, 1 \rangle = \int_{-1}^1 (x^2 + a)\,dx = \frac{2}{3} + 2a" /> なので、<InlineMath math="a = -\frac{1}{3}" /> である。</p>
+                        <p>(1) <InlineMath math="\displaystyle \langle 1, x \rangle = \int_{-1}^1 x\,dx = 0" /> なので直交する（Definition 8.4-1）。<InlineMath math="\displaystyle \|1\|^2 = \int_{-1}^1 dx = 2" />、<InlineMath math="\displaystyle \|x\|^2 = \int_{-1}^1 x^2\,dx = \frac{2}{3}" /> なので、<InlineMath math="\|1\| = \sqrt{2}" />、<InlineMath math="\|x\| = \sqrt{2/3}" /> である（Definition 8.2-1、Example 8.1-3）。</p>
+                        <p className="mt-4">(2) <InlineMath math="\displaystyle \langle x^2 + a, 1 \rangle = \int_{-1}^1 (x^2 + a)\,dx = \frac{2}{3} + 2a" /> なので、<InlineMath math="a = -\frac{1}{3}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -120,7 +120,7 @@ export default function DefinitionOfBasis() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="\boldsymbol{b}_j" /> は生成系の線形結合として <InlineMath math="\boldsymbol{b}_j=\sum_{i=1}^mp_{ij}\boldsymbol{a}_i" /> と書ける。<InlineMath math="x_1,\dots,x_n" /> に関する斉次連立一次方程式 <InlineMath math="\sum_{j=1}^np_{ij}x_j=0" />（<InlineMath math="i=1,\dots,m" />）は、方程式の数 <InlineMath math="m" /> が未知数の数 <InlineMath math="n" /> より少ないので、自由変数が存在し、自明でない解 <InlineMath math="(x_1,\dots,x_n)\neq\boldsymbol{0}" /> をもつ（Proposition 2.2-2 の証明と同じ議論）。この解に対して</p>
+                <p>各 <InlineMath math="\boldsymbol{b}_j" /> は生成系の線形結合として <InlineMath math="\displaystyle \boldsymbol{b}_j=\sum_{i=1}^mp_{ij}\boldsymbol{a}_i" /> と書ける。<InlineMath math="x_1,\dots,x_n" /> に関する斉次連立一次方程式 <InlineMath math="\displaystyle \sum_{j=1}^np_{ij}x_j=0" />（<InlineMath math="i=1,\dots,m" />）は、方程式の数 <InlineMath math="m" /> が未知数の数 <InlineMath math="n" /> より少ないので、自由変数が存在し、自明でない解 <InlineMath math="(x_1,\dots,x_n)\neq\boldsymbol{0}" /> をもつ（Proposition 2.2-2 の証明と同じ議論）。この解に対して</p>
                 <BlockMath math="\sum_{j=1}^nx_j\boldsymbol{b}_j=\sum_{i=1}^m\left(\sum_{j=1}^np_{ij}x_j\right)\boldsymbol{a}_i=\boldsymbol{0}" />
                 <p className="mt-2">となるので、<InlineMath math="\boldsymbol{b}_1,\dots,\boldsymbol{b}_n" /> は線形従属である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

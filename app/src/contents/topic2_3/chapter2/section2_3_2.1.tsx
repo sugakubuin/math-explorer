@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -26,12 +26,20 @@ export default function Section2_3_2_1() {
                 <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-md mt-2 space-y-2">
                     <p>
                         <strong>(1) 上界（Upper Bound）と上に有界：</strong><br />
-                        ある実数 <InlineMath math="M \in \mathbb{R}" /> が存在して、任意の <InlineMath math="x \in A" /> に対して <InlineMath math="x \le M" /> が成り立つとき、<InlineMath math="M" /> を <InlineMath math="A" /> の<strong>上界</strong>と呼ぶ。<br />
+                        ある実数 <InlineMath math="M \in \mathbb{R}" /> が存在して、任意の <InlineMath math="x \in A" /> に対して
+                    </p>
+                    <BlockMath math="x \le M" />
+                    <p>
+                        が成り立つとき、<InlineMath math="M" /> を <InlineMath math="A" /> の<strong>上界</strong>と呼ぶ。<br />
                         上界が存在するような集合 <InlineMath math="A" /> は、<strong>上に有界（Bounded above）</strong>であるという。
                     </p>
                     <p>
                         <strong>(2) 下界（Lower Bound）と下に有界：</strong><br />
-                        ある実数 <InlineMath math="L \in \mathbb{R}" /> が存在して、任意の <InlineMath math="x \in A" /> に対して <InlineMath math="L \le x" /> が成り立つとき、<InlineMath math="L" /> を <InlineMath math="A" /> の<strong>下界</strong>と呼ぶ。<br />
+                        ある実数 <InlineMath math="L \in \mathbb{R}" /> が存在して、任意の <InlineMath math="x \in A" /> に対して
+                    </p>
+                    <BlockMath math="L \le x" />
+                    <p>
+                        が成り立つとき、<InlineMath math="L" /> を <InlineMath math="A" /> の<strong>下界</strong>と呼ぶ。<br />
                         下界が存在するような集合 <InlineMath math="A" /> は、<strong>下に有界（Bounded below）</strong>であるという。
                     </p>
                     <p>

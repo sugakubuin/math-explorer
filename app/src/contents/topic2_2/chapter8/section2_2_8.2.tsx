@@ -40,7 +40,7 @@ export default function Section2_2_8_2() {
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><InlineMath math="\mathbf{b} = \mathbf{f}(\mathbf{a})" /></li>
-                    <li>すべての <InlineMath math="\mathbf{x} \in U" /> に対して <InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{f}(\mathbf{x})) = \mathbf{0}" /> が成り立つ。</li>
+                    <li>すべての <InlineMath math="\mathbf{x} \in U" /> に対して<BlockMath math="\mathbf{F}(\mathbf{x}, \mathbf{f}(\mathbf{x})) = \mathbf{0}" />が成り立つ。</li>
                 </ul>
                 <p className="mt-2">
                     また、この陰関数 <InlineMath math="\mathbf{f}" /> の <InlineMath math="\mathbf{x}" /> に関するヤコビ行列は次で与えられる：

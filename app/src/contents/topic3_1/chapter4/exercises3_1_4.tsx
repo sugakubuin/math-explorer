@@ -35,7 +35,7 @@ export default function Exercises3_1_Chapter4() {
                         <p className="mt-2">である（Definition 4.4-1）。</p>
                         <p className="mt-2"><InlineMath math="D" /> にグリーンの定理が成り立ち、<InlineMath math="\mathbf{F} = (F_1, F_2)" /> が <InlineMath math="D" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場ならば</p>
                         <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" />
-                        <p className="mt-2">が成り立つ（Proposition 4.4-2）。左辺が境界を通って外へ出る流出量であり、<InlineMath math="\mathbf{n}\,ds = (dy, -dx)" /> を用いると <InlineMath math="\oint_{\partial D} F_1\,dy - F_2\,dx" /> と書ける。</p>
+                        <p className="mt-2">が成り立つ（Proposition 4.4-2）。左辺が境界を通って外へ出る流出量であり、<InlineMath math="\mathbf{n}\,ds = (dy, -dx)" /> を用いると <InlineMath math="\displaystyle \oint_{\partial D} F_1\,dy - F_2\,dx" /> と書ける。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -46,11 +46,11 @@ export default function Exercises3_1_Chapter4() {
                 <ExerciseProblem chapterId="4" number={4}>
                     <p>単位正方形 <InlineMath math="D = [0, 1] \times [0, 1]" /> と <InlineMath math="P = xy^2" />、<InlineMath math="Q = x^2 y + x" /> について、グリーンの定理の両辺をそれぞれ計算し、一致することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>右辺：<InlineMath math="\partial Q/\partial x - \partial P/\partial y = (2xy + 1) - 2xy = 1" /> なので、<InlineMath math="\iint_D 1\,dx\,dy = 1" /> である。</p>
+                        <p>右辺：<InlineMath math="\partial Q/\partial x - \partial P/\partial y = (2xy + 1) - 2xy = 1" /> なので、<InlineMath math="\displaystyle \iint_D 1\,dx\,dy = 1" /> である。</p>
                         <p className="mt-2">左辺：境界を反時計回りに4辺に分ける。</p>
                         <p className="mt-4">(1) 下の辺 <InlineMath math="y = 0" />（<InlineMath math="x" /> は <InlineMath math="0" /> から <InlineMath math="1" />）：<InlineMath math="P = 0" />、<InlineMath math="dy = 0" /> なので <InlineMath math="0" /> である。</p>
-                        <p className="mt-4">(2) 右の辺 <InlineMath math="x = 1" />（<InlineMath math="y" /> は <InlineMath math="0" /> から <InlineMath math="1" />）：<InlineMath math="dx = 0" />、<InlineMath math="Q = y + 1" /> なので <InlineMath math="\int_0^1 (y + 1)\,dy = 3/2" /> である。</p>
-                        <p className="mt-4">(3) 上の辺 <InlineMath math="y = 1" />（<InlineMath math="x" /> は <InlineMath math="1" /> から <InlineMath math="0" />）：<InlineMath math="dy = 0" />、<InlineMath math="P = x" /> なので <InlineMath math="\int_1^0 x\,dx = -1/2" /> である。</p>
+                        <p className="mt-4">(2) 右の辺 <InlineMath math="x = 1" />（<InlineMath math="y" /> は <InlineMath math="0" /> から <InlineMath math="1" />）：<InlineMath math="dx = 0" />、<InlineMath math="Q = y + 1" /> なので <InlineMath math="\displaystyle \int_0^1 (y + 1)\,dy = 3/2" /> である。</p>
+                        <p className="mt-4">(3) 上の辺 <InlineMath math="y = 1" />（<InlineMath math="x" /> は <InlineMath math="1" /> から <InlineMath math="0" />）：<InlineMath math="dy = 0" />、<InlineMath math="P = x" /> なので <InlineMath math="\displaystyle \int_1^0 x\,dx = -1/2" /> である。</p>
                         <p className="mt-4">(4) 左の辺 <InlineMath math="x = 0" />（<InlineMath math="y" /> は <InlineMath math="1" /> から <InlineMath math="0" />）：<InlineMath math="dx = 0" />、<InlineMath math="Q = 0" /> なので <InlineMath math="0" /> である。</p>
                         <p className="mt-2">合計は <InlineMath math="3/2 - 1/2 = 1" /> であり、右辺と一致する（Theorem 4.1-1）。</p>
                     </ExerciseSolution>
@@ -71,7 +71,7 @@ export default function Exercises3_1_Chapter4() {
                     <p>サイクロイドの1つのアーチ <InlineMath math="(t - \sin t,\ 1 - \cos t)" />（<InlineMath math="0 \le t \le 2\pi" />）と <InlineMath math="x" /> 軸で囲まれた領域の面積を、線積分による面積公式を用いて求めよ。</p>
                     <ExerciseSolution>
                         <p>領域 <InlineMath math="D" /> の境界は、<InlineMath math="x" /> 軸上の線分と、アーチからなる。<InlineMath math="D" /> はアーチの下側にあるので、正の向きでは <InlineMath math="x" /> 軸上を <InlineMath math="(0, 0)" /> から <InlineMath math="(2\pi, 0)" /> へ進み、アーチを <InlineMath math="t" /> が <InlineMath math="2\pi" /> から <InlineMath math="0" /> へ減る向きにたどる（Definition 4.1-1）。</p>
-                        <p className="mt-2">Proposition 4.3-1 の <InlineMath math="|D| = -\oint_{\partial D} y\,dx" /> を用いる。<InlineMath math="x" /> 軸上では <InlineMath math="y = 0" /> なので寄与は <InlineMath math="0" /> である。アーチ上では <InlineMath math="y = 1 - \cos t" />、<InlineMath math="dx = (1 - \cos t)\,dt" /> なので</p>
+                        <p className="mt-2">Proposition 4.3-1 の <InlineMath math="\displaystyle |D| = -\oint_{\partial D} y\,dx" /> を用いる。<InlineMath math="x" /> 軸上では <InlineMath math="y = 0" /> なので寄与は <InlineMath math="0" /> である。アーチ上では <InlineMath math="y = 1 - \cos t" />、<InlineMath math="dx = (1 - \cos t)\,dt" /> なので</p>
                         <BlockMath math="\begin{aligned} |D| &= -\int_{2\pi}^0 (1 - \cos t)^2\,dt \\ &= \int_0^{2\pi} (1 - 2\cos t + \cos^2 t)\,dt \\ &= 2\pi - 0 + \pi = 3\pi \end{aligned}" />
                         <p className="mt-2">である。サイクロイドの1つのアーチの下の面積は、転がる円の面積 <InlineMath math="\pi" /> の3倍である。</p>
                     </ExerciseSolution>
@@ -82,7 +82,7 @@ export default function Exercises3_1_Chapter4() {
                     <ExerciseSolution>
                         <p>境界上の計算：単位円上では外向き単位法線は <InlineMath math="\mathbf{n} = (\cos t, \sin t)" /> であり（Example 4.4-2）、<InlineMath math="ds = dt" /> なので</p>
                         <BlockMath math="\oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \int_0^{2\pi} (\cos^4 t + \sin^4 t)\,dt" />
-                        <p className="mt-2">である。<InlineMath math="\int_0^{2\pi} \cos^4 t\,dt = \int_0^{2\pi} \sin^4 t\,dt = 3\pi/4" /> なので、流出量は <InlineMath math="3\pi/2" /> である。ここで <InlineMath math="\cos^4 t = (3 + 4\cos 2t + \cos 4t)/8" /> を用いた。</p>
+                        <p className="mt-2">である。<InlineMath math="\displaystyle \int_0^{2\pi} \cos^4 t\,dt = \int_0^{2\pi} \sin^4 t\,dt = 3\pi/4" /> なので、流出量は <InlineMath math="3\pi/2" /> である。ここで <InlineMath math="\cos^4 t = (3 + 4\cos 2t + \cos 4t)/8" /> を用いた。</p>
                         <p className="mt-2">発散による計算：<InlineMath math="\mathrm{div}\,\mathbf{F} = 3x^2 + 3y^2" /> なので、Proposition 4.4-2 と極座標より</p>
                         <BlockMath math="\begin{aligned} \iint_D 3(x^2 + y^2)\,dx\,dy &= 3\int_0^{2\pi}\int_0^1 \rho^3\,d\rho\,d\theta \\ &= 3 \cdot \frac{1}{4} \cdot 2\pi = \frac{3\pi}{2} \end{aligned}" />
                         <p className="mt-2">である。両者は一致する。</p>
@@ -94,13 +94,13 @@ export default function Exercises3_1_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p><InlineMath math="\mathbf{F} = \left(-y/(x^2 + y^2),\ x/(x^2 + y^2)\right)" /> とし、<InlineMath math="C" /> を正方形 <InlineMath math="[-1, 1] \times [-1, 1]" /> の周を反時計回りにたどる曲線とする。<InlineMath math="\oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> を示せ。</p>
+                    <p><InlineMath math="\mathbf{F} = \left(-y/(x^2 + y^2),\ x/(x^2 + y^2)\right)" /> とし、<InlineMath math="C" /> を正方形 <InlineMath math="[-1, 1] \times [-1, 1]" /> の周を反時計回りにたどる曲線とする。<InlineMath math="\displaystyle \oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbf{F}" /> は原点で定義されないので、正方形全体にグリーンの定理を適用することはできない。そこで、正方形から原点中心、半径 <InlineMath math="1/2" /> の開円板を除いた領域 <InlineMath math="D" /> を考える。</p>
                         <p className="mt-2"><InlineMath math="D" /> を座標軸で4つの部分に分けると、各部分は単純領域である。例えば第1象限の部分は、<InlineMath math="0 \le x < 1/2" /> では <InlineMath math="\sqrt{1/4 - x^2} \le y \le 1" />、<InlineMath math="1/2 \le x \le 1" /> では <InlineMath math="0 \le y \le 1" /> と表されて縦線型であり、<InlineMath math="x" /> と <InlineMath math="y" /> を入れ替えた表示で横線型でもある（Definition 4.2-1）。他の象限も対称性から同様である。<InlineMath math="\mathbf{F}" /> は <InlineMath math="D" /> を含む開集合（原点を除いた平面）上で <InlineMath math="C^1" /> 級なので、Theorem 4.2-1 が適用できる。</p>
                         <p className="mt-2"><InlineMath math="P = -y/(x^2 + y^2)" />、<InlineMath math="Q = x/(x^2 + y^2)" /> について、Example 3.4-6 の計算より <InlineMath math="\partial Q/\partial x - \partial P/\partial y = 0" /> である。<InlineMath math="D" /> の境界の正の向きは、外側の正方形 <InlineMath math="C" /> が反時計回り、内側の円 <InlineMath math="C'" /> が時計回りである（Definition 4.1-1）。よって、<InlineMath math="C'" /> を反時計回りにたどったものを <InlineMath math="C'_+" /> とすると</p>
                         <BlockMath math="0 = \iint_D 0\,dx\,dy = \oint_C \mathbf{F} \cdot d\mathbf{r} - \oint_{C'_+} \mathbf{F} \cdot d\mathbf{r}" />
-                        <p className="mt-2">である（Proposition 3.3-1 (2)）。<InlineMath math="C'_+" />：<InlineMath math="(\cos t, \sin t)/2" /> に沿っては <InlineMath math="\mathbf{F} = 2(-\sin t, \cos t)" />、<InlineMath math="\mathbf{r}' = (-\sin t, \cos t)/2" /> なので、被積分関数は <InlineMath math="1" /> であり <InlineMath math="\oint_{C'_+} \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> である。したがって <InlineMath math="\oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> である。</p>
+                        <p className="mt-2">である（Proposition 3.3-1 (2)）。<InlineMath math="C'_+" />：<InlineMath math="(\cos t, \sin t)/2" /> に沿っては <InlineMath math="\mathbf{F} = 2(-\sin t, \cos t)" />、<InlineMath math="\mathbf{r}' = (-\sin t, \cos t)/2" /> なので、被積分関数は <InlineMath math="1" /> であり <InlineMath math="\displaystyle \oint_{C'_+} \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> である。したがって <InlineMath math="\displaystyle \oint_C \mathbf{F} \cdot d\mathbf{r} = 2\pi" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

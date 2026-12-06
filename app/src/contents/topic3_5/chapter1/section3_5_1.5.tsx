@@ -115,7 +115,7 @@ export default function LegendreEquationsAndPolynomials() {
                 <p>を得る。<InlineMath math="Q = P_m" />、<InlineMath math="m < n" /> なら <InlineMath math="Q^{(n)} = 0" /> なので積分は 0 である。</p>
                 <p><InlineMath math="m = n" /> のとき、<InlineMath math="Q = P_n" /> の最高次の係数は <InlineMath math="(2n)!/(2^n(n!)^2)" /> なので <InlineMath math="P_n^{(n)} = (2n)!/(2^nn!)" /> である。よって</p>
                 <BlockMath math="\int_{-1}^{1}P_n^2\,dx = \frac{(2n)!}{(2^nn!)^2}\int_{-1}^{1}(1 - x^2)^n\,dx" />
-                <p>である。<InlineMath math="I_n = \int_{-1}^1(1 - x^2)^n\,dx" /> とおくと、<InlineMath math="(1 - x^2)^n = (1 - x^2)^{n-1} - x\cdot x(1 - x^2)^{n-1}" /> の第 2 項を部分積分して <InlineMath math="I_n = I_{n-1} - I_n/(2n)" />、すなわち <InlineMath math="I_n = \frac{2n}{2n+1}I_{n-1}" /> を得る。<InlineMath math="I_0 = 2" /> から</p>
+                <p>である。<InlineMath math="\displaystyle I_n = \int_{-1}^1(1 - x^2)^n\,dx" /> とおくと、<InlineMath math="(1 - x^2)^n = (1 - x^2)^{n-1} - x\cdot x(1 - x^2)^{n-1}" /> の第 2 項を部分積分して <InlineMath math="I_n = I_{n-1} - I_n/(2n)" />、すなわち <InlineMath math="I_n = \frac{2n}{2n+1}I_{n-1}" /> を得る。<InlineMath math="I_0 = 2" /> から</p>
                 <BlockMath math="I_n = \frac{2^{2n+1}(n!)^2}{(2n+1)!}" />
                 <p>である。代入すると <InlineMath math="\int P_n^2 = 2/(2n + 1)" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -126,7 +126,7 @@ export default function LegendreEquationsAndPolynomials() {
             </p>
 
             <ContentBox type="example" title="Example 1.5-4 (直交性の直接計算)">
-                <p><InlineMath math="P_2^2 = (9x^4 - 6x^2 + 1)/4" /> と <InlineMath math="\int_{-1}^1x^{2k}\,dx = 2/(2k + 1)" /> から</p>
+                <p><InlineMath math="P_2^2 = (9x^4 - 6x^2 + 1)/4" /> と <InlineMath math="\displaystyle \int_{-1}^1x^{2k}\,dx = 2/(2k + 1)" /> から</p>
                 <BlockMath math="\int_{-1}^{1}P_2^2\,dx = \frac{1}{4}\Big(\frac{18}{5} - 4 + 2\Big) = \frac{2}{5}" />
                 <p>であり、Theorem 1.5-2 の <InlineMath math="2/(2\cdot 2 + 1)" /> と一致する。また <InlineMath math="P_1P_3 = (5x^4 - 3x^2)/2" /> なので</p>
                 <BlockMath math="\int_{-1}^{1}P_1P_3\,dx = \frac{1}{2}(2 - 2) = 0" />
@@ -148,7 +148,7 @@ export default function LegendreEquationsAndPolynomials() {
                     <li>ルジャンドル方程式の漸化式は <InlineMath math="k = n" /> で途切れ、<InlineMath math="n" /> 次の多項式解が定数倍を除いて一意に存在する。</li>
                     <li>多項式解は <InlineMath math="x = 1" /> で 0 にならず、<InlineMath math="P_n(1) = 1" /> で正規化したものがルジャンドル多項式である。</li>
                     <li>ロドリゲスの公式 <InlineMath math="P_n = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n" /> が成り立つ。</li>
-                    <li><InlineMath math="\int_{-1}^1P_mP_n\,dx = \frac{2}{2n+1}\delta_{mn}" /> であり、部分積分で証明できる。</li>
+                    <li><InlineMath math="\displaystyle \int_{-1}^1P_mP_n\,dx = \frac{2}{2n+1}\delta_{mn}" /> であり、部分積分で証明できる。</li>
                 </ul>
             </ContentBox>
         </section>

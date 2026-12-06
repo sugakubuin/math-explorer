@@ -8,7 +8,7 @@ export default function Exercises3_6_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p><InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> を、<InlineMath math="u(a) = \alpha" /> だけを指定し右端を自由にしたクラスで考える。停留関数が E-L 方程式のほかに満たす条件を述べよ。また、その条件を何と呼ぶか答えよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" /> を、<InlineMath math="u(a) = \alpha" /> だけを指定し右端を自由にしたクラスで考える。停留関数が E-L 方程式のほかに満たす条件を述べよ。また、その条件を何と呼ぶか答えよ。</p>
                     <ExerciseSolution>
                         <p>右端で <InlineMath math="F_{u'}(b, u(b), u'(b)) = 0" /> が成り立つ。これを自然境界条件という（Theorem 3.1-1）。部分積分で残る境界項 <InlineMath math="F_{u'}(b)\eta(b)" /> が、<InlineMath math="\eta(b)" /> を任意にとれることから 0 にならなければならないことによる。</p>
                     </ExerciseSolution>
@@ -37,7 +37,7 @@ export default function Exercises3_6_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 1" /> で右端自由のクラスで考える。停留関数を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を、<InlineMath math="u(0) = 1" /> で右端自由のクラスで考える。停留関数を求めよ。</p>
                     <ExerciseSolution>
                         <p>E-L 方程式は <InlineMath math="2u - 2u'' = 0" />、すなわち <InlineMath math="u'' = u" /> である。自然境界条件（Theorem 3.1-1）は <InlineMath math="F_{u'} = 2u'(1) = 0" /> である。一般解を <InlineMath math="u = A\cosh(x - 1) + B\sinh(x - 1)" /> と書くと、<InlineMath math="u'(1) = B = 0" /> である。<InlineMath math="u(0) = A\cosh 1 = 1" /> から <InlineMath math="A = 1/\cosh 1" /> で</p>
                         <BlockMath math="u = \frac{\cosh(x - 1)}{\cosh 1}" />
@@ -55,7 +55,7 @@ export default function Exercises3_6_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>梁のエネルギー <InlineMath math="J[u] = \int_0^L\big(\frac{EI}{2}u''^2 - qu\big)\,dx" />（<InlineMath math="q" /> は定数）を、<InlineMath math="u(0) = u(L) = 0" /> だけを指定し <InlineMath math="u'" /> の端点値を自由にしたクラスで考える（両端単純支持）。両端で成り立つ自然境界条件を導き、停留関数と中央のたわみを求めよ。</p>
+                    <p>梁のエネルギー <InlineMath math="\displaystyle J[u] = \int_0^L\big(\frac{EI}{2}u''^2 - qu\big)\,dx" />（<InlineMath math="q" /> は定数）を、<InlineMath math="u(0) = u(L) = 0" /> だけを指定し <InlineMath math="u'" /> の端点値を自由にしたクラスで考える（両端単純支持）。両端で成り立つ自然境界条件を導き、停留関数と中央のたわみを求めよ。</p>
                     <ExerciseSolution>
                         <p>変分方向は <InlineMath math="\eta(0) = \eta(L) = 0" /> を満たし、<InlineMath math="\eta'" /> の端点値は自由である。Proposition 3.1-1 の証明と同じ部分積分から、両端で <InlineMath math="\eta = 0" /> なので</p>
                         <BlockMath math="\delta J = \int_0^L(EIu'''' - q)\eta\,dx + \big[EIu''\eta'\big]_0^L" />
@@ -67,7 +67,7 @@ export default function Exercises3_6_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p><InlineMath math="J[u] = \int_0^3(u'^2 - 1)^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(3) = 1" /> とする。<InlineMath math="[0, 2]" /> で <InlineMath math="u = x" />、<InlineMath math="[2, 3]" /> で <InlineMath math="u = 4 - x" /> とした折れ線が最小点であること、および折れ点 <InlineMath math="x = 2" /> で角条件を満たすことを確かめよ。また、直線 <InlineMath math="u = x/3" /> の値を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^3(u'^2 - 1)^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(3) = 1" /> とする。<InlineMath math="[0, 2]" /> で <InlineMath math="u = x" />、<InlineMath math="[2, 3]" /> で <InlineMath math="u = 4 - x" /> とした折れ線が最小点であること、および折れ点 <InlineMath math="x = 2" /> で角条件を満たすことを確かめよ。また、直線 <InlineMath math="u = x/3" /> の値を求めよ。</p>
                     <ExerciseSolution>
                         <p><b>最小点であること。</b> 折れ線は連続で <InlineMath math="u(0) = 0" />、<InlineMath math="u(3) = 4 - 3 = 1" /> を満たし、傾きは <InlineMath math="\pm 1" /> なので被積分関数は 0 である。<InlineMath math="J \ge 0" /> なので最小点である。</p>
                         <p className="mt-4"><b>角条件。</b> <InlineMath math="F = (p^2 - 1)^2" /> について</p>

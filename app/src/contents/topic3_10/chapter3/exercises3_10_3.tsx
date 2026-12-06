@@ -8,50 +8,28 @@ export default function Exercises3_10_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        有理数体 <InlineMath math="\mathbb{Q}" /> 上の多項式 <InlineMath math="f(x) = x^2 + 1" /> の分解体を求めよ。
-                    </p>
+                    <p>多項式 <InlineMath math="f \in F[x]" /> の <InlineMath math="F" /> 上の分解体の定義を述べよ。また <InlineMath math="x^2 + 1" /> の <InlineMath math="\mathbb{R}" /> 上の分解体を答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            多項式 <InlineMath math="f(x) = x^2 + 1" /> の複素根は <InlineMath math="i" /> と <InlineMath math="-i" /> である。
-                        </p>
-                        <p>
-                            これらすべての根を <InlineMath math="\mathbb{Q}" /> に添加した体は <InlineMath math="\mathbb{Q}(i, -i) = \mathbb{Q}(i)" /> である。
-                        </p>
-                        <p>
-                            Definition 3.1-1 より、この体が分解体となる。
-                        </p>
+                        <p>拡大体 <InlineMath math="K" /> が、(1) <InlineMath math="f" /> は <InlineMath math="K[x]" /> で 1 次式の積 <InlineMath math="c(x - \alpha_1)\cdots(x - \alpha_n)" /> に分解する、(2) <InlineMath math="K = F(\alpha_1, \ldots, \alpha_n)" /> である、の 2 条件を満たすとき、<InlineMath math="K" /> を <InlineMath math="f" /> の <InlineMath math="F" /> 上の分解体という（Definition 3.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="x^2 + 1 = (x - i)(x + i)" /> であり、<InlineMath math="\mathbb{R}(i, -i) = \mathbb{C}" /> なので、分解体は <InlineMath math="\mathbb{C}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        正規拡大の定義（Definition 3.2-1）を述べよ。また、拡大 <InlineMath math="\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> は正規拡大であるか答えよ。
-                    </p>
+                    <p>正規拡大の定義を述べよ。また <InlineMath math="\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}" /> が正規拡大でない理由を説明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定義：代数拡大 <InlineMath math="K/F" /> が<strong>正規拡大</strong>であるとは、<InlineMath math="F" /> 上の任意の既約多項式が <InlineMath math="K" /> 内に根を持てば、<InlineMath math="K" /> 内で完全分解することをいう。
-                        </p>
-                        <p className="mt-2">
-                            判定：<InlineMath math="\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> は<strong>正規拡大ではない</strong>。
-                        </p>
-                        <p>
-                            理由：<InlineMath math="x^4 - 2" /> は <InlineMath math="\mathbb{Q}" /> 上既約であり、体内に根 <InlineMath math="\sqrt[4]{2}" /> を持つが、虚数根 <InlineMath math="\pm i\sqrt[4]{2}" /> は実数の部分体である <InlineMath math="\mathbb{Q}(\sqrt[4]{2})" /> には含まれないため、完全分解しない（Example 3.2-1 参照）。
-                        </p>
+                        <p>代数拡大 <InlineMath math="K/F" /> で、<InlineMath math="F[x]" /> の既約多項式のうち <InlineMath math="K" /> に根を 1 つでももつものが、すべて <InlineMath math="K[x]" /> で 1 次式の積に分解するものを正規拡大という（Definition 3.2-1）。</p>
+                        <p className="mt-4"><InlineMath math="x^3 - 2" /> は <InlineMath math="\mathbb{Q}" /> 上既約で、<InlineMath math="\mathbb{Q}(\sqrt[3]{2})" /> に根 <InlineMath math="\sqrt[3]{2}" /> をもつ。しかし他の根 <InlineMath math="\omega\sqrt[3]{2}" />、<InlineMath math="\omega^2\sqrt[3]{2}" /> は実数でなく、<InlineMath math="\mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}" /> に属さない。よって正規拡大でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        代数閉体の定義に従い、実数体 <InlineMath math="\mathbb{R}" /> が代数閉体ではないことを理由と共に説明せよ。
-                    </p>
+                    <p>代数閉体の定義を述べよ。また、有限体は代数閉体でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.3-1 より、ある体が<strong>代数閉体</strong>であるとは、その体上の任意の多項式が体内に少なくとも一つの根を持つことをいう。
-                        </p>
-                        <p>
-                            実数体 <InlineMath math="\mathbb{R}" /> 上の多項式 <InlineMath math="f(x) = x^2 + 1" /> は、実数の範囲にいかなる根も持たない。したがって、<InlineMath math="\mathbb{R}" /> は代数閉体ではない。
-                        </p>
+                        <p><InlineMath math="F[x]" /> の定数でない多項式がすべて <InlineMath math="F" /> に根をもつとき、<InlineMath math="F" /> を代数閉体という（Definition 3.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="F" /> を有限体とし、</p>
+                        <BlockMath math="g(x) = 1 + \prod_{a \in F}(x - a)" />
+                        <p>とおく。<InlineMath math="g" /> は次数 <InlineMath math="|F| \geq 2" /> の多項式で、すべての <InlineMath math="b \in F" /> について <InlineMath math="g(b) = 1 \neq 0" /> である。よって <InlineMath math="g" /> は <InlineMath math="F" /> に根をもたず、<InlineMath math="F" /> は代数閉体でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -60,86 +38,42 @@ export default function Exercises3_10_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        <InlineMath math="x^4 - 5x^2 + 6 \in \mathbb{Q}[x]" /> の分解体を求め、その拡大次数を計算せよ。
-                    </p>
+                    <p><InlineMath math="x^4 - 2" /> の <InlineMath math="\mathbb{Q}" /> 上の分解体 <InlineMath math="K" /> を求め、<InlineMath math="[K : \mathbb{Q}] = 8" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            多項式を因数分解すると、
-                        </p>
-                        <BlockMath math="x^4 - 5x^2 + 6 = (x^2 - 2)(x^2 - 3)" />
-                        <p>
-                            となる。複素根は <InlineMath math="\pm\sqrt{2}, \pm\sqrt{3}" /> の 4 つである。
-                        </p>
-                        <p>
-                            これらを添加した体は <InlineMath math="K = \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> である。第 1 章の問題 4 で示したように、この体の拡大次数は、
-                        </p>
-                        <BlockMath math="[K : \mathbb{Q}] = [\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}(\sqrt{2})][\mathbb{Q}(\sqrt{2}) : \mathbb{Q}] = 2 \times 2 = 4" />
-                        <p>
-                            である。
-                        </p>
+                        <p><InlineMath math="\theta = \sqrt[4]{2}" />（正の実数）とすると、<InlineMath math="x^4 - 2" /> の根は <InlineMath math="\pm\theta, \pm i\theta" /> である。よって分解体は</p>
+                        <BlockMath math="K = \mathbb{Q}(\theta, -\theta, i\theta, -i\theta) = \mathbb{Q}(\theta, i)" />
+                        <p>である（<InlineMath math="i = (i\theta)/\theta" />）。</p>
+                        <p className="mt-4"><InlineMath math="x^4 - 2" /> はアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）で既約なので <InlineMath math="[\mathbb{Q}(\theta) : \mathbb{Q}] = 4" /> である。<InlineMath math="\mathbb{Q}(\theta) \subset \mathbb{R}" /> は <InlineMath math="i" /> を含まないので、<InlineMath math="x^2 + 1" /> は <InlineMath math="\mathbb{Q}(\theta)" /> 上既約で <InlineMath math="[K : \mathbb{Q}(\theta)] = 2" /> である。連鎖律（Theorem 1.1-1）より <InlineMath math="[K : \mathbb{Q}] = 8" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        <InlineMath math="x^3 - 1 \in \mathbb{Q}[x]" /> の分解体の拡大次数を求めよ。
-                    </p>
+                    <p><InlineMath math="x^3 - 2" /> は <InlineMath math="\mathbb{F}_7" /> 上既約であることを示し、その <InlineMath math="\mathbb{F}_7" /> 上の分解体の次数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="x^3 - 1 = (x - 1)(x^2 + x + 1)" /> と分解される。根は <InlineMath math="1" /> と、<InlineMath math="x^2 + x + 1 = 0" /> の根である <InlineMath math="\omega, \omega^2" /> である。
-                        </p>
-                        <p>
-                            これらを添加した分解体は <InlineMath math="K = \mathbb{Q}(\omega)" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="\omega" /> の最小多項式は 2 次の <InlineMath math="x^2 + x + 1" /> であるため（第 1 章 問題 6 参照）、拡大次数は
-                        </p>
-                        <BlockMath math="[K : \mathbb{Q}] = 2" />
-                        <p>
-                            となる。
-                        </p>
+                        <p><InlineMath math="\mathbb{F}_7" /> の元の 3 乗を計算すると</p>
+                        <BlockMath math="\begin{aligned} &0^3 = 0, \ 1^3 = 2^3 = 4^3 = 1, \\ &3^3 = 5^3 = 6^3 = 6 \end{aligned}" />
+                        <p>であり、<InlineMath math="2" /> は現れない。よって <InlineMath math="x^3 - 2" /> は <InlineMath math="\mathbb{F}_7" /> に根をもたず、3 次なので既約である。</p>
+                        <p className="mt-4">根 <InlineMath math="\alpha" /> を 1 つとると <InlineMath math="[\mathbb{F}_7(\alpha) : \mathbb{F}_7] = 3" /> である。<InlineMath math="2^3 = 1" /> より <InlineMath math="2 \in \mathbb{F}_7" /> は 1 の原始 3 乗根であり、<InlineMath math="(2\alpha)^3 = (4\alpha)^3 = \alpha^3 = 2" /> なので、<InlineMath math="\alpha, 2\alpha, 4\alpha" /> が 3 つの相異なる根である。これらはすべて <InlineMath math="\mathbb{F}_7(\alpha)" /> に属するので、分解体は <InlineMath math="\mathbb{F}_7(\alpha)" /> で、次数は <InlineMath math="3" /> である。<InlineMath math="\mathbb{Q}" /> 上の分解体の次数 <InlineMath math="6" /> と異なるのは、1 の原始 3 乗根がはじめから基礎体にあるためである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        任意の 2 次拡大 <InlineMath math="K/F" /> は必ず正規拡大であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="\alpha = \sqrt{2 + \sqrt{2}}" /> とする。<InlineMath math="\alpha" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求め、<InlineMath math="\mathbb{Q}(\alpha)/\mathbb{Q}" /> が正規拡大であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            拡大次数が 2 なので、<InlineMath math="\alpha \in K \setminus F" /> をとると <InlineMath math="K = F(\alpha)" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="\alpha" /> の <InlineMath math="F" /> 上の最小多項式 <InlineMath math="m(x)" /> は 2 次多項式であり、<InlineMath math="m(x) = (x - \alpha)(x - \beta)" /> と根の和と積の関係（または割り算）から書ける。
-                        </p>
-                        <p>
-                            <InlineMath math="\alpha + \beta = -a \in F" /> （<InlineMath math="a" /> は係数）であるため、<InlineMath math="\beta = -a - \alpha" /> も当然 <InlineMath math="K = F(\alpha)" /> に含まれる。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="K" /> は <InlineMath math="m(x)" /> の分解体である。Theorem 3.2-1 より、分解体は正規拡大である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\alpha^2 = 2 + \sqrt{2}" /> より <InlineMath math="(\alpha^2 - 2)^2 = 2" />、すなわち <InlineMath math="\alpha^4 - 4\alpha^2 + 2 = 0" /> である。<InlineMath math="x^4 - 4x^2 + 2" /> は素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法で既約なので、これが最小多項式である。</p>
+                        <p className="mt-4">その根は <InlineMath math="\pm\sqrt{2 \pm \sqrt{2}}" /> の 4 つである。<InlineMath math="\sqrt{2} = \alpha^2 - 2 \in \mathbb{Q}(\alpha)" /> であり、</p>
+                        <BlockMath math="\sqrt{2 + \sqrt{2}}\,\sqrt{2 - \sqrt{2}} = \sqrt{4 - 2} = \sqrt{2}" />
+                        <p>より <InlineMath math="\sqrt{2 - \sqrt{2}} = \sqrt{2}/\alpha \in \mathbb{Q}(\alpha)" /> である。よって 4 つの根はすべて <InlineMath math="\mathbb{Q}(\alpha)" /> に属し、<InlineMath math="\mathbb{Q}(\alpha)" /> は <InlineMath math="x^4 - 4x^2 + 2" /> の <InlineMath math="\mathbb{Q}" /> 上の分解体である。Theorem 3.2-1 より <InlineMath math="\mathbb{Q}(\alpha)/\mathbb{Q}" /> は正規拡大である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        <InlineMath math="\mathbb{Q}(\sqrt[3]{2})" /> の <InlineMath math="\mathbb{Q}" /> 上の正規閉包（normal closure）を求めよ。
-                    </p>
+                    <p>体の準同型 <InlineMath math="\mathbb{Q}(\sqrt[3]{2}) \to \mathbb{C}" /> をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            正規閉包とは、元の体を含み、かつ基礎体上正規となる最小の体である（Remark 参照）。
-                        </p>
-                        <p>
-                            <InlineMath math="\mathbb{Q}(\sqrt[3]{2})" /> に含まれる元 <InlineMath math="\sqrt[3]{2}" /> の最小多項式 <InlineMath math="x^3 - 2" /> のすべての共役な根を添加する必要がある。
-                        </p>
-                        <p>
-                            根は <InlineMath math="\sqrt[3]{2}, \omega\sqrt[3]{2}, \omega^2\sqrt[3]{2}" /> である。これらをすべて含む最小の体は、Example 3.1-1 で見たように <InlineMath math="\mathbb{Q}(\sqrt[3]{2}, \omega)" /> である。
-                        </p>
-                        <p>
-                            よって、正規閉包は <InlineMath math="\mathbb{Q}(\sqrt[3]{2}, \omega)" /> である。
-                        </p>
+                        <p>体の準同型 <InlineMath math="\tau" /> は <InlineMath math="1" /> を <InlineMath math="1" /> に移すので、<InlineMath math="\mathbb{Q}" /> の元を固定する。<InlineMath math="\theta = \sqrt[3]{2}" /> とすると <InlineMath math="\tau(\theta)^3 = \tau(2) = 2" /> なので、<InlineMath math="\tau(\theta)" /> は <InlineMath math="x^3 - 2" /> の複素根 <InlineMath math="\theta, \omega\theta, \omega^2\theta" /> のいずれかである（<InlineMath math="\omega = e^{2\pi i/3}" />）。<InlineMath math="\tau" /> は <InlineMath math="\tau(\theta)" /> で決まる。</p>
+                        <p className="mt-4">逆に、<InlineMath math="x^3 - 2" /> は既約なので、Lemma 3.1-1（<InlineMath math="\sigma = \mathrm{id}_\mathbb{Q}" />）より、各根 <InlineMath math="\beta" /> について <InlineMath math="\theta \mapsto \beta" /> となる同型 <InlineMath math="\mathbb{Q}(\theta) \to \mathbb{Q}(\beta) \subset \mathbb{C}" /> がある。よって求める準同型は</p>
+                        <BlockMath math="\tau_k : a + b\theta + c\theta^2 \mapsto a + b\omega^k\theta + c\omega^{2k}\theta^2" />
+                        <p>（<InlineMath math="k = 0, 1, 2" />）のちょうど 3 個である。像が <InlineMath math="\mathbb{Q}(\theta)" /> に入るのは <InlineMath math="\tau_0" /> だけである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -148,73 +82,35 @@ export default function Exercises3_10_Chapter3() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        任意の多項式 <InlineMath math="f(x)" /> の分解体 <InlineMath math="K/F" /> は、常に有限次拡大であることを、多項式の次数 <InlineMath math="n = \deg f" /> に関する数学的帰納法を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="K/F" /> を有限次の正規拡大、<InlineMath math="E" /> をその中間体とし、<InlineMath math="\sigma : E \to K" /> を <InlineMath math="F" /> の元を固定する体の準同型とする。このとき <InlineMath math="\sigma" /> は <InlineMath math="K" /> の自己同型に延長できることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            帰納法で示す。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li><InlineMath math="n = 1" /> のとき、<InlineMath math="f" /> はすでに <InlineMath math="F" /> 内で分解しており <InlineMath math="K=F" />。拡大次数は 1 で有限。</li>
-                            <li><InlineMath math="n > 1" /> とし、<InlineMath math="n-1" /> 次以下の多項式の分解体が有限次であると仮定する。</li>
-                            <li>
-                                <InlineMath math="f(x)" /> が <InlineMath math="F" /> 上既約ならば、一つの根 <InlineMath math="\alpha" /> を添加した拡大 <InlineMath math="F(\alpha)/F" /> の次数は <InlineMath math="n" /> で有限（Proposition 1.3-1）。<br />
-                                <InlineMath math="F(\alpha)[x]" /> 内で <InlineMath math="f(x) = (x-\alpha)h(x)" /> と書け、<InlineMath math="h(x)" /> は <InlineMath math="n-1" /> 次である。帰納法の仮定より、<InlineMath math="F(\alpha)" /> 上の <InlineMath math="h" /> の分解体 <InlineMath math="K" /> は <InlineMath math="K/F(\alpha)" /> が有限次拡大となる。
-                            </li>
-                            <li>
-                                拡大次数の連鎖律（Theorem 1.1-1）より、<InlineMath math="[K:F] = [K:F(\alpha)][F(\alpha):F]" />。有限値同士の積は有限である。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            以上より、分解体は常に有限次拡大である。
-                        </p>
+                        <p>Theorem 3.2-1 より、<InlineMath math="K" /> はある <InlineMath math="f \in F[x]" /> の <InlineMath math="F" /> 上の分解体であり、<InlineMath math="f" /> の根を <InlineMath math="\alpha_1, \ldots, \alpha_n" /> とすると <InlineMath math="K = F(\alpha_1, \ldots, \alpha_n)" /> である。</p>
+                        <p className="mt-4"><InlineMath math="F \subset E \subset K" /> と <InlineMath math="F \subset \sigma(E) \subset K" /> より、</p>
+                        <BlockMath math="K = E(\alpha_1, \ldots, \alpha_n) = \sigma(E)(\alpha_1, \ldots, \alpha_n)" />
+                        <p>なので、<InlineMath math="K" /> は <InlineMath math="f" /> の <InlineMath math="E" /> 上の分解体でもあり、<InlineMath math="\sigma(E)" /> 上の分解体でもある。<InlineMath math="\sigma : E \to \sigma(E)" /> は体の同型で、<InlineMath math="f" /> の係数は <InlineMath math="F" /> に属するので <InlineMath math="\sigma f = f" /> である。</p>
+                        <p className="mt-4">Theorem 3.1-2 (1) を、同型 <InlineMath math="\sigma : E \to \sigma(E)" />、多項式 <InlineMath math="f" />、分解体 <InlineMath math="K" /> と <InlineMath math="K" /> に適用すると、<InlineMath math="\sigma" /> は同型 <InlineMath math="K \to K" />、すなわち <InlineMath math="K" /> の自己同型に延長される。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        正規拡大の性質は推移的ではない。すなわち、<InlineMath math="K/E" /> と <InlineMath math="E/F" /> が正規であっても、<InlineMath math="K/F" /> が正規とは限らない。これを示す具体的な体の塔 <InlineMath math="F \subset E \subset K" /> を一つ構成せよ。
-                    </p>
+                    <p>体 <InlineMath math="M" /> の部分体 <InlineMath math="K_1, K_2" /> がともに <InlineMath math="F" /> を含み、<InlineMath math="K_1/F" /> と <InlineMath math="K_2/F" /> がともに有限次の正規拡大であるとする。次を証明せよ。</p>
+                    <p className="mt-2">(1) 合成体 <InlineMath math="K_1K_2" />（<InlineMath math="K_1 \cup K_2" /> で生成される <InlineMath math="M" /> の部分体）について、<InlineMath math="K_1K_2/F" /> は正規拡大である。</p>
+                    <p className="mt-2">(2) <InlineMath math="(K_1 \cap K_2)/F" /> は正規拡大である。</p>
                     <ExerciseSolution>
-                        <p>
-                            以下の体の塔を考える。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><InlineMath math="F = \mathbb{Q}" /></li>
-                            <li><InlineMath math="E = \mathbb{Q}(\sqrt{2})" /></li>
-                            <li><InlineMath math="K = \mathbb{Q}(\sqrt[4]{2})" /></li>
-                        </ul>
-                        <p>
-                            1. <InlineMath math="E/F" /> は 2 次拡大なので正規である（問題 6）。<br />
-                            2. <InlineMath math="K/E" /> において、<InlineMath math="K = E(\sqrt[4]{2})" /> であり、<InlineMath math="\sqrt[4]{2}" /> の <InlineMath math="E" /> 上の最小多項式は <InlineMath math="x^2 - \sqrt{2}" /> である。根は <InlineMath math="\pm\sqrt[4]{2}" /> であり、両方とも <InlineMath math="K" /> に含まれるため正規である。<br />
-                            3. しかし <InlineMath math="K/F = \mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> は、問題 2 で見たように正規拡大ではない。
-                        </p>
-                        <p className="mt-2">
-                            よって、正規性は一般に推移しない。
-                        </p>
+                        <p>(1) Theorem 3.2-1 より、<InlineMath math="K_i" /> は <InlineMath math="f_i \in F[x]" /> の <InlineMath math="F" /> 上の分解体である（<InlineMath math="i = 1, 2" />）。<InlineMath math="f_1f_2" /> は <InlineMath math="K_1K_2[x]" /> で 1 次式の積に分解し、その根全体は <InlineMath math="f_1" /> の根と <InlineMath math="f_2" /> の根を合わせたものである。<InlineMath math="F" /> にこれらを添加した体は <InlineMath math="K_1" /> と <InlineMath math="K_2" /> を含む最小の体、すなわち <InlineMath math="K_1K_2" /> である。よって <InlineMath math="K_1K_2" /> は <InlineMath math="f_1f_2" /> の <InlineMath math="F" /> 上の分解体であり、Theorem 3.2-1 より正規拡大である。</p>
+                        <p className="mt-4">(2) <InlineMath math="p \in F[x]" /> を既約多項式とし、<InlineMath math="K_1 \cap K_2" /> に根 <InlineMath math="\alpha" /> をもつとする。<InlineMath math="K_1/F" /> は正規なので <InlineMath math="p" /> は <InlineMath math="K_1[x]" /> で 1 次式の積に分解し、<InlineMath math="p" /> の <InlineMath math="M" /> における根はすべて <InlineMath math="K_1" /> に属する（<InlineMath math="M[x]" /> での分解の一意性）。同様にすべて <InlineMath math="K_2" /> にも属する。よって <InlineMath math="p" /> の根はすべて <InlineMath math="K_1 \cap K_2" /> に属し、<InlineMath math="p" /> は <InlineMath math="(K_1 \cap K_2)[x]" /> で 1 次式の積に分解する。<InlineMath math="K_1 \cap K_2" /> は <InlineMath math="K_1" /> の中間体なので代数拡大であり、Definition 3.2-1 より <InlineMath math="(K_1 \cap K_2)/F" /> は正規拡大である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        有理数体 <InlineMath math="\mathbb{Q}" /> において、「代数閉体としての複素数体 <InlineMath math="\mathbb{C}" />」と「<InlineMath math="\mathbb{Q}" /> の代数閉包 <InlineMath math="\bar{\mathbb{Q}}" />」の決定的な違いを、拡大次数の観点から説明せよ。
-                    </p>
+                    <p><InlineMath math="\Omega" /> を代数閉体、<InlineMath math="F" /> をその部分体とし、<InlineMath math="A = \{\alpha \in \Omega \mid \alpha \text{ は } F \text{ 上代数的}\}" /> とおく。<InlineMath math="A" /> は <InlineMath math="F" /> の代数閉包であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <b>1. 代数拡大の条件：</b><br />
-                            <InlineMath math="\bar{\mathbb{Q}}" /> は定義により <InlineMath math="\mathbb{Q}" /> の集合論的な代数拡大である（Theorem 3.3-1）。一方、<InlineMath math="\mathbb{C}" /> は <InlineMath math="\pi" /> や <InlineMath math="e" /> といった超越数を含んでいる。
-                        </p>
-                        <p className="mt-2">
-                            <b>2. 拡大次数の次元：</b><br />
-                            <InlineMath math="\bar{\mathbb{Q}}" /> は <InlineMath math="\mathbb{Q}" /> 上、可算無限次元のベクトル空間である。一方、<InlineMath math="\mathbb{C}" /> は実数体 <InlineMath math="\mathbb{R}" /> （非可算な濃度を持つ）を含んでいるため、<InlineMath math="\mathbb{Q}" /> 上、非可算無限次元となる。
-                        </p>
-                        <p className="mt-2">
-                            <b>3. 結論：</b><br />
-                            <InlineMath math="\bar{\mathbb{Q}}" /> は「<InlineMath math="\mathbb{Q}" /> 上代数的なものだけ」を極限まで集めた最小の代数閉体であるのに対し、<InlineMath math="\mathbb{C}" /> はそれを包含する、超越元をも許容した巨大な代数閉体である（Example 3.3-2 参照）。
-                        </p>
+                        <p>Corollary 1.3-1 (2) より <InlineMath math="A" /> は <InlineMath math="\Omega" /> の部分体であり、定義から <InlineMath math="A/F" /> は代数拡大である。Definition 3.3-2 より、<InlineMath math="A" /> が代数閉体であることを示せばよい。</p>
+                        <p className="mt-4"><InlineMath math="g = c_kx^k + \cdots + c_0 \in A[x]" />（<InlineMath math="k \geq 1" />、<InlineMath math="c_k \neq 0" />）をとる。<InlineMath math="\Omega" /> は代数閉体なので、<InlineMath math="g" /> は根 <InlineMath math="\beta \in \Omega" /> をもつ。<InlineMath math="E = F(c_0, \ldots, c_k)" /> とおくと、各 <InlineMath math="c_i" /> は <InlineMath math="F" /> 上代数的なので、Corollary 1.3-1 (1) より <InlineMath math="[E : F]" /> は有限である。<InlineMath math="\beta" /> は <InlineMath math="g \in E[x]" /> の根なので <InlineMath math="E" /> 上代数的で、<InlineMath math="[E(\beta) : E]" /> は有限である（Theorem 1.3-2）。連鎖律より <InlineMath math="[E(\beta) : F]" /> は有限であり、Theorem 1.2-1 より <InlineMath math="\beta" /> は <InlineMath math="F" /> 上代数的である。</p>
+                        <p className="mt-4">よって <InlineMath math="\beta \in A" /> であり、<InlineMath math="A[x]" /> の定数でない多項式はすべて <InlineMath math="A" /> に根をもつ。したがって <InlineMath math="A" /> は代数閉体であり、<InlineMath math="F" /> の代数閉包である。たとえば <InlineMath math="\Omega = \mathbb{C}" />、<InlineMath math="F = \mathbb{Q}" /> とすると、代数的数全体 <InlineMath math="\overline{\mathbb{Q}}" /> は <InlineMath math="\mathbb{Q}" /> の代数閉包である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

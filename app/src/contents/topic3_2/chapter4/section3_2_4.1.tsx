@@ -18,7 +18,7 @@ export default function ComplexIntegralDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-1 (曲線)">
-                <p>連続写像 <InlineMath math="\gamma : [a, b] \to \mathbb{C}" /> が<b>滑らかな曲線（smooth curve）</b>であるとは、<InlineMath math="\gamma" /> が <InlineMath math="C^1" /> 級である（端点では片側微分を考える）ことをいう。分点 <InlineMath math="a = t_0 < t_1 < \cdots < t_m = b" /> があって各 <InlineMath math="[t_{k-1}, t_k]" /> 上で <InlineMath math="\gamma" /> が滑らかなとき、<InlineMath math="\gamma" /> を<b>区分的に滑らかな曲線（piecewise smooth curve）</b>という。本トピックでは、区分的に滑らかな曲線を単に<b>曲線</b>と呼ぶ。<InlineMath math="\gamma(a)" /> を<b>始点</b>、<InlineMath math="\gamma(b)" /> を<b>終点</b>といい、<InlineMath math="\gamma(a) = \gamma(b)" /> のとき<b>閉曲線（closed curve）</b>という。<InlineMath math="\gamma" /> の像を <InlineMath math="\gamma^*" /> で表す。<InlineMath math="-\gamma(t) = \gamma(a + b - t)" /> で定まる曲線を<b>逆向きの曲線</b> <InlineMath math="-\gamma" /> といい、<InlineMath math="\gamma_1" /> の終点が <InlineMath math="\gamma_2" /> の始点に等しいとき、<InlineMath math="\gamma_1" /> に続けて <InlineMath math="\gamma_2" /> をたどる曲線を<b>つなぎ合わせ</b> <InlineMath math="\gamma_1 + \gamma_2" /> という。<InlineMath math="L(\gamma) = \int_a^b |\gamma'(t)|\,dt" /> を <InlineMath math="\gamma" /> の<b>長さ（length）</b>という。</p>
+                <p>連続写像 <InlineMath math="\gamma : [a, b] \to \mathbb{C}" /> が<b>滑らかな曲線（smooth curve）</b>であるとは、<InlineMath math="\gamma" /> が <InlineMath math="C^1" /> 級である（端点では片側微分を考える）ことをいう。分点 <InlineMath math="a = t_0 < t_1 < \cdots < t_m = b" /> があって各 <InlineMath math="[t_{k-1}, t_k]" /> 上で <InlineMath math="\gamma" /> が滑らかなとき、<InlineMath math="\gamma" /> を<b>区分的に滑らかな曲線（piecewise smooth curve）</b>という。本トピックでは、区分的に滑らかな曲線を単に<b>曲線</b>と呼ぶ。<InlineMath math="\gamma(a)" /> を<b>始点</b>、<InlineMath math="\gamma(b)" /> を<b>終点</b>といい、<InlineMath math="\gamma(a) = \gamma(b)" /> のとき<b>閉曲線（closed curve）</b>という。<InlineMath math="\gamma" /> の像を <InlineMath math="\gamma^*" /> で表す。<InlineMath math="-\gamma(t) = \gamma(a + b - t)" /> で定まる曲線を<b>逆向きの曲線</b> <InlineMath math="-\gamma" /> といい、<InlineMath math="\gamma_1" /> の終点が <InlineMath math="\gamma_2" /> の始点に等しいとき、<InlineMath math="\gamma_1" /> に続けて <InlineMath math="\gamma_2" /> をたどる曲線を<b>つなぎ合わせ</b> <InlineMath math="\gamma_1 + \gamma_2" /> という。<InlineMath math="\displaystyle L(\gamma) = \int_a^b |\gamma'(t)|\,dt" /> を <InlineMath math="\gamma" /> の<b>長さ（length）</b>という。</p>
 
             </ContentBox>
 
@@ -34,21 +34,21 @@ export default function ComplexIntegralDefinition() {
             <ContentBox type="definition" title="Definition 4.1-2 (複素積分)">
                 <p><InlineMath math="\gamma : [a, b] \to \mathbb{C}" /> を滑らかな曲線とし、<InlineMath math="f" /> を <InlineMath math="\gamma^*" /> 上の連続関数とする。</p>
                 <BlockMath math="\int_\gamma f(z)\,dz = \int_a^b f(\gamma(t))\gamma'(t)\,dt" />
-                <p className="mt-2">を <InlineMath math="f" /> の <InlineMath math="\gamma" /> に沿った<b>複素積分（complex line integral）</b>という。区分的に滑らかな曲線については、滑らかな各部分の積分の和と定める。<InlineMath math="\gamma" /> が閉曲線のときは <InlineMath math="\oint_\gamma f(z)\,dz" /> とも書く。</p>
+                <p className="mt-2">を <InlineMath math="f" /> の <InlineMath math="\gamma" /> に沿った<b>複素積分（complex line integral）</b>という。区分的に滑らかな曲線については、滑らかな各部分の積分の和と定める。<InlineMath math="\gamma" /> が閉曲線のときは <InlineMath math="\displaystyle \oint_\gamma f(z)\,dz" /> とも書く。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-2 (基本の積分)">
                 <p><InlineMath math="n" /> を整数とし、<InlineMath math="\gamma(t) = a + re^{it}" />（<InlineMath math="0 \le t \le 2\pi" />）とすると</p>
                 <BlockMath math="\begin{aligned} \oint_{|z - a| = r} (z - a)^n\,dz &= \int_0^{2\pi} r^n e^{int} \cdot ire^{it}\,dt \\ &= ir^{n+1}\int_0^{2\pi} e^{i(n+1)t}\,dt \end{aligned}" />
-                <p className="mt-2">である。<InlineMath math="n = -1" /> なら被積分関数は <InlineMath math="1" /> なので値は <InlineMath math="2\pi i" /> である。<InlineMath math="n \neq -1" /> なら <InlineMath math="m = n + 1 \neq 0" /> について <InlineMath math="\int_0^{2\pi} e^{imt}\,dt = \int_0^{2\pi} \cos mt\,dt + i\int_0^{2\pi} \sin mt\,dt = 0" /> なので値は <InlineMath math="0" /> である。この結果は、半径 <InlineMath math="r" /> によらないことに注意する。本トピックの多くの計算は、最終的にこの積分に帰着する。</p>
+                <p className="mt-2">である。<InlineMath math="n = -1" /> なら被積分関数は <InlineMath math="1" /> なので値は <InlineMath math="2\pi i" /> である。<InlineMath math="n \neq -1" /> なら <InlineMath math="m = n + 1 \neq 0" /> について <InlineMath math="\displaystyle \int_0^{2\pi} e^{imt}\,dt = \int_0^{2\pi} \cos mt\,dt + i\int_0^{2\pi} \sin mt\,dt = 0" /> なので値は <InlineMath math="0" /> である。この結果は、半径 <InlineMath math="r" /> によらないことに注意する。本トピックの多くの計算は、最終的にこの積分に帰着する。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 (経路による積分値の違い)">
                 <p><InlineMath math="f(z) = \overline{z}" /> を <InlineMath math="0" /> から <InlineMath math="1 + i" /> まで積分する。線分 <InlineMath math="\gamma(t) = (1 + i)t" />（<InlineMath math="0 \le t \le 1" />）に沿っては</p>
                 <BlockMath math="\begin{aligned} \int_\gamma \overline{z}\,dz &= \int_0^1 (1 - i)t \cdot (1 + i)\,dt \\ &= \int_0^1 2t\,dt = 1 \end{aligned}" />
-                <p className="mt-2">である。折れ線 <InlineMath math="0 \to 1 \to 1 + i" /> に沿っては、前半が <InlineMath math="\int_0^1 t\,dt = 1/2" />、後半が <InlineMath math="\gamma(t) = 1 + it" /> として <InlineMath math="\int_0^1 (1 - it)i\,dt = i + 1/2" /> なので、合計は <InlineMath math="1 + i" /> である。このように、複素積分の値は一般に始点と終点だけでは決まらない。</p>
+                <p className="mt-2">である。折れ線 <InlineMath math="0 \to 1 \to 1 + i" /> に沿っては、前半が <InlineMath math="\displaystyle \int_0^1 t\,dt = 1/2" />、後半が <InlineMath math="\gamma(t) = 1 + it" /> として <InlineMath math="\displaystyle \int_0^1 (1 - it)i\,dt = i + 1/2" /> なので、合計は <InlineMath math="1 + i" /> である。このように、複素積分の値は一般に始点と終点だけでは決まらない。</p>
 
             </ContentBox>
 
@@ -62,10 +62,10 @@ export default function ComplexIntegralDefinition() {
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (複素積分の基本性質)">
                 <p><InlineMath math="\gamma" /> を曲線とし、<InlineMath math="f" />、<InlineMath math="g" /> を <InlineMath math="\gamma^*" /> 上の連続関数とする。</p>
-                <p className="mt-2">(1) <InlineMath math="\varphi : [c, d] \to [a, b]" /> が <InlineMath math="C^1" /> 級の全単射で <InlineMath math="\varphi' > 0" /> ならば、<InlineMath math="\int_{\gamma \circ \varphi} f\,dz = \int_\gamma f\,dz" />（パラメータの取り替えで不変）。</p>
-                <p className="mt-2">(2) <InlineMath math="\alpha, \beta \in \mathbb{C}" /> に対し <InlineMath math="\int_\gamma (\alpha f + \beta g)\,dz = \alpha\int_\gamma f\,dz + \beta\int_\gamma g\,dz" />。</p>
-                <p className="mt-2">(3) <InlineMath math="\int_{-\gamma} f\,dz = -\int_\gamma f\,dz" />。</p>
-                <p className="mt-2">(4) <InlineMath math="\int_{\gamma_1 + \gamma_2} f\,dz = \int_{\gamma_1} f\,dz + \int_{\gamma_2} f\,dz" />。</p>
+                <p className="mt-2">(1) <InlineMath math="\varphi : [c, d] \to [a, b]" /> が <InlineMath math="C^1" /> 級の全単射で <InlineMath math="\varphi' > 0" /> ならば、<InlineMath math="\displaystyle \int_{\gamma \circ \varphi} f\,dz = \int_\gamma f\,dz" />（パラメータの取り替えで不変）。</p>
+                <p className="mt-2">(2) <InlineMath math="\alpha, \beta \in \mathbb{C}" /> に対し <InlineMath math="\displaystyle \int_\gamma (\alpha f + \beta g)\,dz = \alpha\int_\gamma f\,dz + \beta\int_\gamma g\,dz" />。</p>
+                <p className="mt-2">(3) <InlineMath math="\displaystyle \int_{-\gamma} f\,dz = -\int_\gamma f\,dz" />。</p>
+                <p className="mt-2">(4) <InlineMath math="\displaystyle \int_{\gamma_1 + \gamma_2} f\,dz = \int_{\gamma_1} f\,dz + \int_{\gamma_2} f\,dz" />。</p>
 
             </ContentBox>
 
@@ -90,7 +90,7 @@ export default function ComplexIntegralDefinition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>まず、区間 <InlineMath math="[a, b]" /> 上の連続な複素数値関数 <InlineMath math="g" /> について <InlineMath math="|\int_a^b g\,dt| \le \int_a^b |g|\,dt" /> を示す。<InlineMath math="I = \int_a^b g\,dt \neq 0" /> として <InlineMath math="I = |I|e^{i\alpha}" /> と書くと</p>
+                <p>まず、区間 <InlineMath math="[a, b]" /> 上の連続な複素数値関数 <InlineMath math="g" /> について <InlineMath math="\displaystyle |\int_a^b g\,dt| \le \int_a^b |g|\,dt" /> を示す。<InlineMath math="\displaystyle I = \int_a^b g\,dt \neq 0" /> として <InlineMath math="I = |I|e^{i\alpha}" /> と書くと</p>
                 <BlockMath math="\begin{aligned} |I| &= e^{-i\alpha}I = \int_a^b e^{-i\alpha}g(t)\,dt \\ &= \int_a^b \mathrm{Re}\bigl(e^{-i\alpha}g(t)\bigr)\,dt \\ &\le \int_a^b |g(t)|\,dt \end{aligned}" />
                 <p className="mt-2">である。ここで2つ目の等号は、左辺が実数なので右辺の虚部の積分が <InlineMath math="0" /> であることによる。これを <InlineMath math="g(t) = f(\gamma(t))\gamma'(t)" /> に適用すると</p>
                 <BlockMath math="\begin{aligned} \left|\int_\gamma f\,dz\right| &\le \int_a^b |f(\gamma(t))||\gamma'(t)|\,dt \\ &\le \max_{\gamma^*} |f| \int_a^b |\gamma'(t)|\,dt \\ &= \max_{\gamma^*} |f| \cdot L(\gamma) \end{aligned}" />
@@ -116,7 +116,7 @@ export default function ComplexIntegralDefinition() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-3 (一様収束と項別積分)">
-                <p><InlineMath math="f_n" /> を曲線 <InlineMath math="\gamma" /> 上の連続関数の列とする。<InlineMath math="\gamma^*" /> 上で <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="\int_\gamma f_n\,dz \to \int_\gamma f\,dz" /> である。とくに、<InlineMath math="\gamma^*" /> 上で一様収束する連続関数の級数 <InlineMath math="\sum f_n" /> は項別に積分でき、<InlineMath math="\int_\gamma \sum f_n\,dz = \sum \int_\gamma f_n\,dz" /> である。</p>
+                <p><InlineMath math="f_n" /> を曲線 <InlineMath math="\gamma" /> 上の連続関数の列とする。<InlineMath math="\gamma^*" /> 上で <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="\displaystyle \int_\gamma f_n\,dz \to \int_\gamma f\,dz" /> である。とくに、<InlineMath math="\gamma^*" /> 上で一様収束する連続関数の級数 <InlineMath math="\sum f_n" /> は項別に積分でき、<InlineMath math="\displaystyle \int_\gamma \sum f_n\,dz = \sum \int_\gamma f_n\,dz" /> である。</p>
 
             </ContentBox>
 
@@ -146,9 +146,9 @@ export default function ComplexIntegralDefinition() {
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>曲線は区分的に滑らかな写像 <InlineMath math="\gamma : [a, b] \to \mathbb{C}" /> であり、複素積分は <InlineMath math="\int_\gamma f\,dz = \int_a^b f(\gamma(t))\gamma'(t)\,dt" /> で定義される。</li>
-                    <li><InlineMath math="\oint_{|z - a| = r} (z - a)^n\,dz" /> は <InlineMath math="n = -1" /> のとき <InlineMath math="2\pi i" />、それ以外の整数 <InlineMath math="n" /> では <InlineMath math="0" /> である。</li>
-                    <li>積分はパラメータの取り替えで不変で、向きの反転で符号が変わり、ML 不等式 <InlineMath math="|\int_\gamma f\,dz| \le \max|f| \cdot L(\gamma)" /> が成り立つ。</li>
+                    <li>曲線は区分的に滑らかな写像 <InlineMath math="\gamma : [a, b] \to \mathbb{C}" /> であり、複素積分は <InlineMath math="\displaystyle \int_\gamma f\,dz = \int_a^b f(\gamma(t))\gamma'(t)\,dt" /> で定義される。</li>
+                    <li><InlineMath math="\displaystyle \oint_{|z - a| = r} (z - a)^n\,dz" /> は <InlineMath math="n = -1" /> のとき <InlineMath math="2\pi i" />、それ以外の整数 <InlineMath math="n" /> では <InlineMath math="0" /> である。</li>
+                    <li>積分はパラメータの取り替えで不変で、向きの反転で符号が変わり、ML 不等式 <InlineMath math="\displaystyle |\int_\gamma f\,dz| \le \max|f| \cdot L(\gamma)" /> が成り立つ。</li>
                     <li>一様収束する関数列・級数は、項別に積分できる。</li>
                 </ul>
             </ContentBox>

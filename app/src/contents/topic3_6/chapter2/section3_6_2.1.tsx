@@ -26,7 +26,7 @@ export default function EulerLagrangeDerivation() {
             <ContentBox type="proof" title="Proof">
                 <p>ある <InlineMath math="x_0 \in (a, b)" /> で <InlineMath math="g(x_0) > 0" /> と仮定する。<InlineMath math="g" /> は連続なので、<InlineMath math="a < x_1 < x_0 < x_2 < b" /> を満たす区間 <InlineMath math="[x_1, x_2]" /> で <InlineMath math="g > 0" /> となる。</p>
                 <BlockMath math="\eta(x) = \begin{cases} (x - x_1)^{k+1}(x_2 - x)^{k+1} & (x_1 \le x \le x_2) \\ 0 & (\text{それ以外}) \end{cases}" />
-                <p>とおく。<InlineMath math="x = x_1" /> で多項式部分は <InlineMath math="k" /> 階まで導関数が 0 なので（<InlineMath math="x_2" /> でも同様）、<InlineMath math="\eta" /> は <InlineMath math="C^k" /> 級で、<InlineMath math="[x_1, x_2]" /> の外で 0 である。<InlineMath math="(x_1, x_2)" /> で <InlineMath math="g\eta > 0" /> なので、連続な正の関数の積分として <InlineMath math="\int_a^b g\eta\,dx > 0" /> となり、仮定に反する。<InlineMath math="g(x_0) < 0" /> の場合も同様である。よって <InlineMath math="(a, b)" /> で <InlineMath math="g = 0" /> であり、連続性から端点でも 0 である。</p>
+                <p>とおく。<InlineMath math="x = x_1" /> で多項式部分は <InlineMath math="k" /> 階まで導関数が 0 なので（<InlineMath math="x_2" /> でも同様）、<InlineMath math="\eta" /> は <InlineMath math="C^k" /> 級で、<InlineMath math="[x_1, x_2]" /> の外で 0 である。<InlineMath math="(x_1, x_2)" /> で <InlineMath math="g\eta > 0" /> なので、連続な正の関数の積分として <InlineMath math="\displaystyle \int_a^b g\eta\,dx > 0" /> となり、仮定に反する。<InlineMath math="g(x_0) < 0" /> の場合も同様である。よって <InlineMath math="(a, b)" /> で <InlineMath math="g = 0" /> であり、連続性から端点でも 0 である。</p>
                 <p>後半は、<InlineMath math="k = 2" /> の上の <InlineMath math="\eta" /> が両端で 0 なので <InlineMath math="C^2_0[a, b]" /> に属することから従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -40,7 +40,7 @@ export default function EulerLagrangeDerivation() {
                 <BlockMath math="\int_0^1\Big(x - \frac{1}{2}\Big)x(1 - x)\,dx = 0" />
                 <p>である。そこで証明のように <InlineMath math="g > 0" /> となる <InlineMath math="[1/2, 1]" /> に台を持つ <InlineMath math="\eta = (x - 1/2)^3(1 - x)^3" /> をとると、<InlineMath math="t = x - 1/2" /> として</p>
                 <BlockMath math="\begin{aligned} \int_{1/2}^1 g\eta\,dx &= \int_0^{1/2}t^4\Big(\frac{1}{2} - t\Big)^3dt \\ &= \frac{1}{2^8}\cdot\frac{4!\,3!}{8!} = \frac{1}{71680} > 0 \end{aligned}" />
-                <p>となり、<InlineMath math="g \not\equiv 0" /> が検出される（2 行目は <InlineMath math="t = s/2" /> と置換し、ベータ関数 <InlineMath math="\int_0^1 s^4(1 - s)^3ds = 4!\,3!/8!" /> を使った）。</p>
+                <p>となり、<InlineMath math="g \not\equiv 0" /> が検出される（2 行目は <InlineMath math="t = s/2" /> と置換し、ベータ関数 <InlineMath math="\displaystyle \int_0^1 s^4(1 - s)^3ds = 4!\,3!/8!" /> を使った）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -52,7 +52,7 @@ export default function EulerLagrangeDerivation() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.1-1 (オイラー＝ラグランジュ方程式)">
-                <p><InlineMath math="F" /> を <InlineMath math="C^2" /> 級、<InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> とし、<InlineMath math="u \in \mathcal{A}" /> とする。<InlineMath math="u" /> が停留関数であるための必要十分条件は、<InlineMath math="[a, b]" /> 上で</p>
+                <p><InlineMath math="F" /> を <InlineMath math="C^2" /> 級、<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" /> とし、<InlineMath math="u \in \mathcal{A}" /> とする。<InlineMath math="u" /> が停留関数であるための必要十分条件は、<InlineMath math="[a, b]" /> 上で</p>
                 <BlockMath math="F_u(x, u, u') - \frac{d}{dx}F_{u'}(x, u, u') = 0" />
                 <p>が成り立つことである。この方程式を<b>オイラー＝ラグランジュ方程式（Euler–Lagrange equation）</b>、略して <b>E-L 方程式</b>という。特に、弱極小・弱極大は E-L 方程式を満たす。</p>
             </ContentBox>

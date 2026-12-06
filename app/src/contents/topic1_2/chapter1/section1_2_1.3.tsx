@@ -71,7 +71,7 @@ export default function FunctionLimits() {
 
             <ContentBox type="remark" title="極限は関数値とは別物">
                 <p className="leading-relaxed">
-                    極限 <InlineMath math="\lim_{x \to a} f(x)" /> は、<InlineMath math="x = a" /> での関数値 <InlineMath math="f(a)" /> とは無関係に定まります。
+                    極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> は、<InlineMath math="x = a" /> での関数値 <InlineMath math="f(a)" /> とは無関係に定まります。
                     <InlineMath math="f(a)" /> が定義されていなくても、あるいは <InlineMath math="f(a) \neq L" /> でも、極限値 <InlineMath math="L" /> は存在しえます。
                     「極限の計算が代入で済む」のは、次節で定義する連続関数に限った話です。
                 </p>
@@ -85,7 +85,7 @@ export default function FunctionLimits() {
             <h2 className="text-2xl font-bold mt-8 mb-6">片側極限</h2>
 
             <p>
-                極限 <InlineMath math="\lim_{x \to a} f(x) = L" /> が存在するためには、
+                極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> が存在するためには、
                 <strong>左から近づいても右から近づいても</strong>同じ値 <InlineMath math="L" /> に近づく必要があります。
                 左右で異なる方向から接近するときの極限を<strong>片側極限</strong>と呼びます。
             </p>
@@ -130,7 +130,7 @@ export default function FunctionLimits() {
                 <p className="mt-2">
                     （<InlineMath math="\Leftarrow" />）左右の片側極限がともに <InlineMath math="L" /> であるとする。
                     <InlineMath math="x" /> が <InlineMath math="a" /> に近づく任意の仕方は、最終的には右側・左側のいずれか（または両方）に属する。
-                    どちらでも値は <InlineMath math="L" /> に近づくので、<InlineMath math="\lim_{x \to a} f(x) = L" />。
+                    どちらでも値は <InlineMath math="L" /> に近づくので、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" />。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -146,7 +146,7 @@ export default function FunctionLimits() {
                 />
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic">
                     Figure 1.3-1 &nbsp; 左側極限 <InlineMath math="L_1" /> と右側極限 <InlineMath math="L_2" /> が異なる場合。<br />
-                    <InlineMath math="L_1 \neq L_2" /> のとき、<InlineMath math="\lim_{x \to a}f(x)" /> は存在しない。
+                    <InlineMath math="L_1 \neq L_2" /> のとき、<InlineMath math="\displaystyle \lim_{x \to a}f(x)" /> は存在しない。
                 </p>
             </div>
 
@@ -241,14 +241,14 @@ export default function FunctionLimits() {
 
             <ContentBox type="proposition" title="Proposition 1.3-1 （極限の算術）">
                 <p>
-                    <InlineMath math="\lim_{x \to a} f(x) = L,\quad \lim_{x \to a} g(x) = M" /> とする
+                    <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L,\quad \lim_{x \to a} g(x) = M" /> とする
                     （<InlineMath math="a" /> は実数または <InlineMath math="\pm\infty" />）。このとき：
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
-                    <li><strong>和・差の法則：</strong> <InlineMath math="\lim_{x \to a} [f(x) \pm g(x)] = L \pm M" /></li>
-                    <li><strong>積の法則：</strong> <InlineMath math="\lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M" /></li>
-                    <li><strong>商の法則：</strong> <InlineMath math="\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}" />&nbsp;&nbsp;（<InlineMath math="M \neq 0" /> のとき）</li>
-                    <li><strong>定数倍の法則：</strong> <InlineMath math="\lim_{x \to a} c\,f(x) = cL" />&nbsp;&nbsp;（<InlineMath math="c" /> は定数）</li>
+                    <li><strong>和・差の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} [f(x) \pm g(x)] = L \pm M" /></li>
+                    <li><strong>積の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M" /></li>
+                    <li><strong>商の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}" />&nbsp;&nbsp;（<InlineMath math="M \neq 0" /> のとき）</li>
+                    <li><strong>定数倍の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} c\,f(x) = cL" />&nbsp;&nbsp;（<InlineMath math="c" /> は定数）</li>
                 </ol>
             </ContentBox>
 

@@ -89,7 +89,7 @@ export default function VectorFieldAndDivergence() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="x" /> 方向の2面について、微分積分学の基本定理より</p>
                 <BlockMath math="\begin{aligned} &F_1\left(p_1 + \frac{h}{2}, y, z\right) - F_1\left(p_1 - \frac{h}{2}, y, z\right) \\ &\quad = \int_{p_1 - h/2}^{p_1 + h/2} \frac{\partial F_1}{\partial x}(x, y, z)\,dx \end{aligned}" />
-                <p className="mt-2">である。これを <InlineMath math="(y, z)" /> について積分すると、フビニの定理（2-2 微分積分学II）より <InlineMath math="x" /> 方向の寄与は <InlineMath math="\iiint_{Q_h} \partial F_1/\partial x\,dV" /> に等しい。<InlineMath math="y, z" /> 方向も同様なので</p>
+                <p className="mt-2">である。これを <InlineMath math="(y, z)" /> について積分すると、フビニの定理（2-2 微分積分学II）より <InlineMath math="x" /> 方向の寄与は <InlineMath math="\displaystyle \iiint_{Q_h} \partial F_1/\partial x\,dV" /> に等しい。<InlineMath math="y, z" /> 方向も同様なので</p>
                 <BlockMath math="\Phi(h) = \iiint_{Q_h} \mathrm{div}\,\mathbf{F}\,dV" />
                 <p className="mt-2">である。<InlineMath math="\mathrm{div}\,\mathbf{F}" /> は連続なので、任意の <InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="h" /> が十分小さければ <InlineMath math="Q_h" /> 上で <InlineMath math="|\mathrm{div}\,\mathbf{F}(\mathbf{x}) - \mathrm{div}\,\mathbf{F}(\mathbf{p})| < \varepsilon" /> である。<InlineMath math="Q_h" /> の体積は <InlineMath math="h^3" /> なので</p>
                 <BlockMath math="\begin{aligned} &\left|\frac{\Phi(h)}{h^3} - \mathrm{div}\,\mathbf{F}(\mathbf{p})\right| \\ &\quad = \frac{1}{h^3}\left|\iiint_{Q_h} (\mathrm{div}\,\mathbf{F}(\mathbf{x}) - \mathrm{div}\,\mathbf{F}(\mathbf{p}))\,dV\right| \quad \le \varepsilon \end{aligned}" />
@@ -100,7 +100,7 @@ export default function VectorFieldAndDivergence() {
             </ContentBox>
 
             <p>
-                証明の途中で得た等式 <InlineMath math="\Phi(h) = \iiint_{Q_h} \mathrm{div}\,\mathbf{F}\,dV" /> は、立方体に対するガウスの発散定理そのものです。Chapter 6 では、これを一般の領域へ広げます。
+                証明の途中で得た等式 <InlineMath math="\displaystyle \Phi(h) = \iiint_{Q_h} \mathrm{div}\,\mathbf{F}\,dV" /> は、立方体に対するガウスの発散定理そのものです。Chapter 6 では、これを一般の領域へ広げます。
             </p>
 
             <ContentBox type="example" title="Example 1.2-4 (流出量の直接計算)">

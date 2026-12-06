@@ -37,7 +37,7 @@ export default function BurnsidesLemma() {
             </p>
 
             <ContentBox type="example" title="Example 2.2-1 (正方形の頂点の軌道の個数)">
-                <p><InlineMath math="D_4" /> の正方形の頂点への作用では、Example 2.1-3 より <InlineMath math="\sum_g |X^g| = 8" /> なので、軌道の個数は <InlineMath math="8/8 = 1" /> である。これは作用が推移的である（Example 1.2-1 (2)）ことと一致する。</p>
+                <p><InlineMath math="D_4" /> の正方形の頂点への作用では、Example 2.1-3 より <InlineMath math="\displaystyle \sum_g |X^g| = 8" /> なので、軌道の個数は <InlineMath math="8/8 = 1" /> である。これは作用が推移的である（Example 1.2-1 (2)）ことと一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -49,7 +49,7 @@ export default function BurnsidesLemma() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>推移的なので軌道は 1 つであり、Theorem 2.2-1 より <InlineMath math="\sum_g |X^g| = |G|" /> である。すべての <InlineMath math="g" /> で <InlineMath math="|X^g| \geq 1" /> と仮定すると、<InlineMath math="|X^e| = |X| \geq 2" /> と合わせて</p>
+                <p>推移的なので軌道は 1 つであり、Theorem 2.2-1 より <InlineMath math="\displaystyle \sum_g |X^g| = |G|" /> である。すべての <InlineMath math="g" /> で <InlineMath math="|X^g| \geq 1" /> と仮定すると、<InlineMath math="|X^e| = |X| \geq 2" /> と合わせて</p>
                 <BlockMath math="\sum_{g \in G}|X^g| \geq 2 + (|G| - 1) = |G| + 1" />
                 <p>となり矛盾する。よって <InlineMath math="|X^g| = 0" /> となる <InlineMath math="g" /> が存在する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -114,7 +114,7 @@ export default function BurnsidesLemma() {
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>バーンサイドの補題：軌道の個数は不動点の個数の平均 <InlineMath math="\frac{1}{|G|}\sum_g |X^g|" /> に等しい。</li>
+                    <li>バーンサイドの補題：軌道の個数は不動点の個数の平均 <InlineMath math="\displaystyle \frac{1}{|G|}\sum_g |X^g|" /> に等しい。</li>
                     <li>推移的な作用では不動点の個数の平均は 1 であり、<InlineMath math="|X| \geq 2" /> なら不動点のない元が存在する。</li>
                     <li><InlineMath math="k" /> 色の彩色への作用では <InlineMath math="|X^g| = k^{c(g)}" />（<InlineMath math="c(g)" /> は巡回置換の個数）である。</li>
                     <li>正方形の頂点の 2 色塗りは、回転のみでも裏返しを許しても 6 通りである。</li>

@@ -19,12 +19,12 @@ export default function FourierSineAndCosineExpansions() {
 
             <ContentBox type="proposition" title="Proposition 2.2-1 (偶関数・奇関数の係数)">
                 <p><InlineMath math="f" /> を周期 <InlineMath math="2L" /> の関数で <InlineMath math="[-L, L]" /> 上可積分なものとする。</p>
-                <p>(1) <InlineMath math="f" /> が偶関数ならば、すべての <InlineMath math="b_n" /> は 0 で、<InlineMath math="a_n = \frac{2}{L}\int_0^L f(x)\cos\frac{n\pi x}{L}\,dx" /> である。</p>
-                <p>(2) <InlineMath math="f" /> が奇関数ならば、すべての <InlineMath math="a_n" /> は 0 で、<InlineMath math="b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx" /> である。</p>
+                <p>(1) <InlineMath math="f" /> が偶関数ならば、すべての <InlineMath math="b_n" /> は 0 で、<InlineMath math="\displaystyle a_n = \frac{2}{L}\int_0^L f(x)\cos\frac{n\pi x}{L}\,dx" /> である。</p>
+                <p>(2) <InlineMath math="f" /> が奇関数ならば、すべての <InlineMath math="a_n" /> は 0 で、<InlineMath math="\displaystyle b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>可積分関数 <InlineMath math="h" /> について、<InlineMath math="[-L, 0]" /> 上の積分で <InlineMath math="x \mapsto -x" /> と置換すると <InlineMath math="\int_{-L}^0 h(x)\,dx = \int_0^L h(-x)\,dx" /> である。よって <InlineMath math="h" /> が偶関数なら <InlineMath math="\int_{-L}^L h = 2\int_0^L h" />、奇関数なら <InlineMath math="\int_{-L}^L h = 0" /> である。</p>
+                <p>可積分関数 <InlineMath math="h" /> について、<InlineMath math="[-L, 0]" /> 上の積分で <InlineMath math="x \mapsto -x" /> と置換すると <InlineMath math="\displaystyle \int_{-L}^0 h(x)\,dx = \int_0^L h(-x)\,dx" /> である。よって <InlineMath math="h" /> が偶関数なら <InlineMath math="\displaystyle \int_{-L}^L h = 2\int_0^L h" />、奇関数なら <InlineMath math="\displaystyle \int_{-L}^L h = 0" /> である。</p>
                 <p>(1) <InlineMath math="f" /> が偶関数なら、<InlineMath math="f(x)\cos(n\pi x/L)" /> は偶関数、<InlineMath math="f(x)\sin(n\pi x/L)" /> は奇関数なので、主張が従う。(2) も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -34,7 +34,7 @@ export default function FourierSineAndCosineExpansions() {
             </p>
 
             <ContentBox type="example" title={<span>Example 2.2-1 (<InlineMath math="x^3" /> の展開)</span>}>
-                <p><InlineMath math="f(x) = x^3" />（<InlineMath math="-\pi < x < \pi" />）は奇関数なので <InlineMath math="a_n = 0" /> である。部分積分と Example 1.2-6 の計算 <InlineMath math="\int_0^\pi x^2\cos nx\,dx = 2\pi(-1)^n/n^2" /> から</p>
+                <p><InlineMath math="f(x) = x^3" />（<InlineMath math="-\pi < x < \pi" />）は奇関数なので <InlineMath math="a_n = 0" /> である。部分積分と Example 1.2-6 の計算 <InlineMath math="\displaystyle \int_0^\pi x^2\cos nx\,dx = 2\pi(-1)^n/n^2" /> から</p>
                 <BlockMath math="\begin{aligned} \int_0^{\pi}x^3\sin nx\,dx &= -\frac{\pi^3(-1)^n}{n} + \frac{3}{n}\int_0^{\pi}x^2\cos nx\,dx \\ &= (-1)^n\left(\frac{6\pi}{n^3} - \frac{\pi^3}{n}\right) \end{aligned}" />
                 <p>なので、Proposition 2.2-1 (2) より</p>
                 <BlockMath math="b_n = \frac{2}{\pi}\int_0^{\pi}x^3\sin nx\,dx = (-1)^{n+1}\left(\frac{2\pi^2}{n} - \frac{12}{n^3}\right)" />
@@ -80,7 +80,7 @@ export default function FourierSineAndCosineExpansions() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 2.2-4 (<InlineMath math="x" /> の余弦展開)</span>}>
-                <p><InlineMath math="f(x) = x" />（<InlineMath math="0 < x < \pi" />）の偶関数延長は <InlineMath math="|x|" /> の周期延長である。<InlineMath math="a_0 = \frac{2}{\pi}\int_0^\pi x\,dx = \pi" /> であり、<InlineMath math="n \ge 1" /> では</p>
+                <p><InlineMath math="f(x) = x" />（<InlineMath math="0 < x < \pi" />）の偶関数延長は <InlineMath math="|x|" /> の周期延長である。<InlineMath math="\displaystyle a_0 = \frac{2}{\pi}\int_0^\pi x\,dx = \pi" /> であり、<InlineMath math="n \ge 1" /> では</p>
                 <BlockMath math="a_n = \frac{2}{\pi}\int_0^{\pi}x\cos nx\,dx = \frac{2((-1)^n - 1)}{\pi n^2}" />
                 <p>なので、奇数 <InlineMath math="n" /> で <InlineMath math="-4/(\pi n^2)" />、偶数で 0 である。</p>
                 <BlockMath math="x \sim \frac{\pi}{2} - \frac{4}{\pi}\left(\cos x + \frac{\cos 3x}{3^2} + \frac{\cos 5x}{5^2} + \cdots\right)" />

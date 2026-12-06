@@ -65,7 +65,7 @@ export default function ContinuityAndDiscontinuity() {
             <h2 className="text-2xl font-bold mt-8 mb-6">不連続点の分類</h2>
 
             <p>
-                関数 <InlineMath math="f(x)" /> が点 <InlineMath math="a" /> において不連続である場合、その原因はいくつか考えられます。（1）極限値 <InlineMath math="\lim_{x \to a} f(x)" /> が存在しない場合、（2）極限値は存在するが値 <InlineMath math="f(a)" /> と一致しない場合などです。これらに基づき、不連続点を分類します。
+                関数 <InlineMath math="f(x)" /> が点 <InlineMath math="a" /> において不連続である場合、その原因はいくつか考えられます。（1）極限値 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在しない場合、（2）極限値は存在するが値 <InlineMath math="f(a)" /> と一致しない場合などです。これらに基づき、不連続点を分類します。
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-2 (不連続点の分類)">
@@ -75,12 +75,12 @@ export default function ContinuityAndDiscontinuity() {
                 <ol className="list-decimal list-inside space-y-2 mt-2">
                     <li>
                         <strong>除去可能不連続点</strong> (Removable discontinuity): <br />
-                        極限 <InlineMath math="\lim_{x \to a} f(x)" /> は存在するが、関数値 <InlineMath math="f(a)" /> と一致しない、あるいは <InlineMath math="f(a)" /> が定義されていない。
+                        極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> は存在するが、関数値 <InlineMath math="f(a)" /> と一致しない、あるいは <InlineMath math="f(a)" /> が定義されていない。
                         関数値を再定義する（または追加する）ことで連続にすることができる。
                     </li>
                     <li>
                         <strong>跳躍不連続点</strong> (Jump discontinuity): <br />
-                        右側極限 <InlineMath math="\lim_{x \to a+0} f(x)" /> と左側極限 <InlineMath math="\lim_{x \to a-0} f(x)" /> は共に存在するが、それらが互いに異なる。
+                        右側極限 <InlineMath math="\displaystyle \lim_{x \to a+0} f(x)" /> と左側極限 <InlineMath math="\displaystyle \lim_{x \to a-0} f(x)" /> は共に存在するが、それらが互いに異なる。
                     </li>
                     <li>
                         <strong>本質的不連続点</strong> (Essential discontinuity): <br />
@@ -90,7 +90,7 @@ export default function ContinuityAndDiscontinuity() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 (不連続点の分類の確認)">
-                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> (<InlineMath math="x \neq 1" />)、<InlineMath math="f(1) = 0" /> は、<InlineMath math="x \neq 1" /> で <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\lim_{x \to 1} f(x) = 2 \neq f(1)" /> となり、<InlineMath math="x = 1" /> は除去可能不連続点である。符号関数 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で右側極限 <InlineMath math="1" />、左側極限 <InlineMath math="-1" /> をもつので跳躍不連続点である。<InlineMath math="\sin(1/x)" /> は <InlineMath math="x \to 0" /> で、<InlineMath math="x_n = 1/(2n\pi)" /> では <InlineMath math="0" />、<InlineMath math="x_n' = 1/(2n\pi + \pi/2)" /> では <InlineMath math="1" /> に近づくので極限が存在せず、本質的不連続点である。</p>
+                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> (<InlineMath math="x \neq 1" />)、<InlineMath math="f(1) = 0" /> は、<InlineMath math="x \neq 1" /> で <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\displaystyle \lim_{x \to 1} f(x) = 2 \neq f(1)" /> となり、<InlineMath math="x = 1" /> は除去可能不連続点である。符号関数 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で右側極限 <InlineMath math="1" />、左側極限 <InlineMath math="-1" /> をもつので跳躍不連続点である。<InlineMath math="\sin(1/x)" /> は <InlineMath math="x \to 0" /> で、<InlineMath math="x_n = 1/(2n\pi)" /> では <InlineMath math="0" />、<InlineMath math="x_n' = 1/(2n\pi + \pi/2)" /> では <InlineMath math="1" /> に近づくので極限が存在せず、本質的不連続点である。</p>
             </ContentBox>
 
             <p>
@@ -98,10 +98,10 @@ export default function ContinuityAndDiscontinuity() {
             </p>
 
             <ContentBox type="remark" title="右側極限・左側極限について">
-                <p>右側極限 <InlineMath math="\lim_{x \to a+0} f(x) = L" /> とは、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、</p>
+                <p>右側極限 <InlineMath math="\displaystyle \lim_{x \to a+0} f(x) = L" /> とは、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、</p>
                 <BlockMath math="a < x < a + \delta \implies |f(x) - L| < \varepsilon" />
                 <p className="mt-2">が成り立つことです。左側極限も同様に定義されます。
-                    両極限が存在し、一致する場合にのみ、通常の極限 <InlineMath math="\lim_{x \to a} f(x)" /> が存在します。</p>
+                    両極限が存在し、一致する場合にのみ、通常の極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在します。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

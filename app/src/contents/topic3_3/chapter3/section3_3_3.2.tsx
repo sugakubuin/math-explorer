@@ -20,7 +20,7 @@ export default function NonNegativeIntegral() {
             <ContentBox type="definition" title="Definition 3.2-1 (非負値可測関数の積分)">
                 <p><InlineMath math="f: X \to [0, \infty]" /> を可測関数とする。</p>
                 <BlockMath math="\int_X f \, d\mu = \sup \Bigl\{\int_X s \, d\mu \Bigm| s \text{ は単関数}, \ 0 \le s \le f\Bigr\}" />
-                <p>を <InlineMath math="f" /> の<b>ルベーグ積分（Lebesgue integral）</b>という。値は <InlineMath math="[0, \infty]" /> に属する。可測集合 <InlineMath math="E" /> 上の積分を <InlineMath math="\int_E f \, d\mu = \int_X f \mathbf{1}_E \, d\mu" /> で定める。<InlineMath math="\mu = \lambda" /> のときは <InlineMath math="\int f(x) \, dx" /> とも書く。</p>
+                <p>を <InlineMath math="f" /> の<b>ルベーグ積分（Lebesgue integral）</b>という。値は <InlineMath math="[0, \infty]" /> に属する。可測集合 <InlineMath math="E" /> 上の積分を <InlineMath math="\displaystyle \int_E f \, d\mu = \int_X f \mathbf{1}_E \, d\mu" /> で定める。<InlineMath math="\mu = \lambda" /> のときは <InlineMath math="\int f(x) \, dx" /> とも書く。</p>
                 <p><InlineMath math="f" /> 自身が単関数のときは、<InlineMath math="0 \le s \le f" /> となる単関数 <InlineMath math="s" /> について <InlineMath math="\int s \le \int f" />（Proposition 3.1-1 (3)）であり、<InlineMath math="s = f" /> もとれるので、この定義は Definition 3.1-1 と一致する。</p>
             </ContentBox>
 
@@ -32,9 +32,9 @@ export default function NonNegativeIntegral() {
 
             <ContentBox type="example" title="Example 3.2-2 (数え上げ測度での積分)">
                 <p><InlineMath math="\mathbb{N}" /> 上の数え上げ測度 <InlineMath math="\#" /> と非負数列 <InlineMath math="f(n) = a_n" /> を考える。</p>
-                <p>(下からの評価) <InlineMath math="s_N = \sum_{n \le N} a_n \mathbf{1}_{\{n\}}" /> は <InlineMath math="0 \le s_N \le f" /> を満たす単関数で、<InlineMath math="\int s_N = \sum_{n \le N} a_n" /> なので、<InlineMath math="\int f \, d\# \ge \sum_{n=1}^\infty a_n" /> である。</p>
-                <p>(上からの評価) <InlineMath math="0 \le s \le f" /> を満たす単関数 <InlineMath math="s = \sum_i b_i \mathbf{1}_{B_i}" />（標準形）について、<InlineMath math="b_i \#(B_i) = \sum_{n \in B_i} s(n)" /> なので、非負項の和の順序を入れ替えて <InlineMath math="\int s = \sum_n s(n) \le \sum_n a_n" /> である。</p>
-                <p>よって <InlineMath math="\int f \, d\# = \sum_{n=1}^\infty a_n" /> であり、級数は数え上げ測度に関する積分にほかならない。</p>
+                <p>(下からの評価) <InlineMath math="\displaystyle s_N = \sum_{n \le N} a_n \mathbf{1}_{\{n\}}" /> は <InlineMath math="0 \le s_N \le f" /> を満たす単関数で、<InlineMath math="\displaystyle \int s_N = \sum_{n \le N} a_n" /> なので、<InlineMath math="\displaystyle \int f \, d\# \ge \sum_{n=1}^\infty a_n" /> である。</p>
+                <p>(上からの評価) <InlineMath math="0 \le s \le f" /> を満たす単関数 <InlineMath math="\displaystyle s = \sum_i b_i \mathbf{1}_{B_i}" />（標準形）について、<InlineMath math="\displaystyle b_i \#(B_i) = \sum_{n \in B_i} s(n)" /> なので、非負項の和の順序を入れ替えて <InlineMath math="\displaystyle \int s = \sum_n s(n) \le \sum_n a_n" /> である。</p>
+                <p>よって <InlineMath math="\displaystyle \int f \, d\# = \sum_{n=1}^\infty a_n" /> であり、級数は数え上げ測度に関する積分にほかならない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -48,14 +48,14 @@ export default function NonNegativeIntegral() {
             <ContentBox type="proposition" title="Proposition 3.2-1 (単調性と零集合)">
                 <p><InlineMath math="f, g: X \to [0, \infty]" /> を可測関数、<InlineMath math="E, F \in \mathcal{A}" /> とする。</p>
                 <p>(1) <InlineMath math="f \le g" /> ならば <InlineMath math="\int f \, d\mu \le \int g \, d\mu" /> である。</p>
-                <p>(2) <InlineMath math="E \subset F" /> ならば <InlineMath math="\int_E f \, d\mu \le \int_F f \, d\mu" /> である。</p>
-                <p>(3) <InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="\int_E f \, d\mu = 0" /> である。</p>
+                <p>(2) <InlineMath math="E \subset F" /> ならば <InlineMath math="\displaystyle \int_E f \, d\mu \le \int_F f \, d\mu" /> である。</p>
+                <p>(3) <InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="\displaystyle \int_E f \, d\mu = 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="0 \le s \le f" /> を満たす単関数は <InlineMath math="0 \le s \le g" /> も満たすので、<InlineMath math="g" /> の上限をとる範囲の方が広い。</p>
                 <p>(2) <InlineMath math="f \mathbf{1}_E \le f \mathbf{1}_F" /> に (1) を適用する。</p>
-                <p>(3) <InlineMath math="0 \le s \le f \mathbf{1}_E" /> を満たす単関数 <InlineMath math="s" /> は <InlineMath math="E" /> の外で <InlineMath math="0" /> である。<InlineMath math="s" /> の最大値を <InlineMath math="M < \infty" /> とすると <InlineMath math="s \le M \mathbf{1}_E" /> なので、Proposition 3.1-1 より <InlineMath math="\int s \le M\mu(E) = 0" /> である。上限をとって <InlineMath math="\int_E f = 0" /> である。</p>
+                <p>(3) <InlineMath math="0 \le s \le f \mathbf{1}_E" /> を満たす単関数 <InlineMath math="s" /> は <InlineMath math="E" /> の外で <InlineMath math="0" /> である。<InlineMath math="s" /> の最大値を <InlineMath math="M < \infty" /> とすると <InlineMath math="s \le M \mathbf{1}_E" /> なので、Proposition 3.1-1 より <InlineMath math="\int s \le M\mu(E) = 0" /> である。上限をとって <InlineMath math="\displaystyle \int_E f = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -111,7 +111,7 @@ export default function NonNegativeIntegral() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\int f = 0" /> とする。マルコフの不等式より <InlineMath math="\mu(\{f \ge 1/n\}) \le n \int f = 0" /> であり、</p>
                 <BlockMath math="\mu(\{f > 0\}) = \mu\Bigl(\bigcup_{n=1}^\infty \{f \ge 1/n\}\Bigr) \le \sum_{n=1}^\infty 0 = 0" />
-                <p>なので <InlineMath math="f = 0" /> a.e. である。逆に <InlineMath math="E = \{f > 0\}" /> が零集合ならば、<InlineMath math="f = f \mathbf{1}_E" /> と Proposition 3.2-1 (3) より <InlineMath math="\int f = \int_E f = 0" /> である。</p>
+                <p>なので <InlineMath math="f = 0" /> a.e. である。逆に <InlineMath math="E = \{f > 0\}" /> が零集合ならば、<InlineMath math="f = f \mathbf{1}_E" /> と Proposition 3.2-1 (3) より <InlineMath math="\displaystyle \int f = \int_E f = 0" /> である。</p>
                 <p>(2) すべての <InlineMath math="n" /> について <InlineMath math="\mu(\{f = \infty\}) \le \mu(\{f \ge n\}) \le \frac{1}{n}\int f" /> であり、右辺は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -148,7 +148,7 @@ export default function NonNegativeIntegral() {
                 <p><b>可測性</b>：<InlineMath math="\varphi = \lim \varphi_n" />、<InlineMath math="\psi = \lim \psi_n" /> はボレル可測で（Theorem 2.2-1）、<InlineMath math="\varphi \le f \le \psi" /> である。すべての <InlineMath math="n" /> で <InlineMath math="0 \le \psi - \varphi \le \psi_n - \varphi_n" /> なので、Proposition 3.2-1 (1) と Proposition 3.1-1 より</p>
                 <BlockMath math="\int (\psi - \varphi) \, d\lambda \le \int (\psi_n - \varphi_n) \, d\lambda = U_n - L_n \to 0" />
                 <p>である。Corollary 3.2-1 (1) より <InlineMath math="\psi = \varphi" /> a.e. であり、<InlineMath math="\varphi \le f \le \psi" /> から <InlineMath math="f = \varphi" /> a.e. である。<InlineMath math="(\mathbb{R}, \mathcal{L}, \lambda)" /> は完備なので、Proposition 2.2-3 より <InlineMath math="f" /> はルベーグ可測である。</p>
-                <p><b>積分の一致</b>：<InlineMath math="\varphi_n \le f \le \psi_n" /> と Proposition 3.2-1 (1) より <InlineMath math="L_n \le \int_{[a, b]} f \, d\lambda \le U_n" /> であり、<InlineMath math="n \to \infty" /> として <InlineMath math="\int_{[a, b]} f \, d\lambda = R" /> を得る。</p>
+                <p><b>積分の一致</b>：<InlineMath math="\varphi_n \le f \le \psi_n" /> と Proposition 3.2-1 (1) より <InlineMath math="\displaystyle L_n \le \int_{[a, b]} f \, d\lambda \le U_n" /> であり、<InlineMath math="n \to \infty" /> として <InlineMath math="\displaystyle \int_{[a, b]} f \, d\lambda = R" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

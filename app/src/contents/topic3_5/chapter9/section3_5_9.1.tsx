@@ -27,7 +27,7 @@ export default function WeakSolutionsIntro() {
             </p>
 
             <ContentBox type="definition" title="Definition 9.1-1 (テスト関数と弱解)">
-                <p><InlineMath math="\Omega" /> 内にコンパクトな台を持つ <InlineMath math="C^\infty" /> 関数全体を <InlineMath math="C_c^\infty(\Omega)" /> と書き、その元を<b>テスト関数</b>という。定数係数の線形微分作用素 <InlineMath math="L = \sum_{|\alpha|\le k}a_\alpha\partial^\alpha" /> に対し、</p>
+                <p><InlineMath math="\Omega" /> 内にコンパクトな台を持つ <InlineMath math="C^\infty" /> 関数全体を <InlineMath math="C_c^\infty(\Omega)" /> と書き、その元を<b>テスト関数</b>という。定数係数の線形微分作用素 <InlineMath math="\displaystyle L = \sum_{|\alpha|\le k}a_\alpha\partial^\alpha" /> に対し、</p>
                 <BlockMath math="L^* = \sum_{|\alpha|\le k}(-1)^{|\alpha|}a_\alpha\partial^\alpha" />
                 <p>を<b>形式的共役</b>という。局所可積分な関数 <InlineMath math="u, f" /> が、すべてのテスト関数 <InlineMath math="\varphi" /> に対して</p>
                 <BlockMath math="\int_\Omega u\,L^*\varphi\,dx = \int_\Omega f\varphi\,dx" />

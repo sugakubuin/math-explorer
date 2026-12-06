@@ -332,7 +332,7 @@ export default function LimitOfSequence() {
             <ContentBox type="example" title="Example 1.1-4">
                 <div className="space-y-4">
                     <div>
-                        <p><strong>(1)</strong> <InlineMath math="\lim_{n\to\infty}(2/3)^n" /></p>
+                        <p><strong>(1)</strong> <InlineMath math="\displaystyle \lim_{n\to\infty}(2/3)^n" /></p>
                         <p className="mt-1">
                             <InlineMath math="|2/3| < 1" /> なので <InlineMath math="0" /> に収束します。
                         </p>

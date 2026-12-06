@@ -42,7 +42,7 @@ export default function Exercises3_5_Chapter9() {
                     <ExerciseSolution>
                         <p>部分積分すると</p>
                         <BlockMath math="\int_0^\infty x\varphi''\,dx = \Big[x\varphi'\Big]_0^\infty - \int_0^\infty\varphi'\,dx = \varphi(0)" />
-                        <p>である。<InlineMath math="\varphi(0) \ne 0" /> のテスト関数で 0 でないので、<InlineMath math="u'' = 0" /> の弱解ではない（<InlineMath math="u'' = \delta" /> に対応する）。また <InlineMath math="-\int u\varphi'\,dx = -[x\varphi]_0^\infty + \int_0^\infty\varphi\,dx = \int H\varphi\,dx" /> なので、<InlineMath math="u' = H" /> の弱解である。<InlineMath math="u" /> は <InlineMath math="x \ne 0" /> では 1 次関数だが、1 次元のワイルの補題（問題 9.8）から、<InlineMath math="\mathbb{R}" /> 全体で弱い意味の解になるのは 1 次関数だけである。</p>
+                        <p>である。<InlineMath math="\varphi(0) \ne 0" /> のテスト関数で 0 でないので、<InlineMath math="u'' = 0" /> の弱解ではない（<InlineMath math="u'' = \delta" /> に対応する）。また <InlineMath math="\displaystyle -\int u\varphi'\,dx = -[x\varphi]_0^\infty + \int_0^\infty\varphi\,dx = \int H\varphi\,dx" /> なので、<InlineMath math="u' = H" /> の弱解である。<InlineMath math="u" /> は <InlineMath math="x \ne 0" /> では 1 次関数だが、1 次元のワイルの補題（問題 9.8）から、<InlineMath math="\mathbb{R}" /> 全体で弱い意味の解になるのは 1 次関数だけである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -24,12 +24,12 @@ export default function LusinsTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>Step 1（単関数の場合）</b>：<InlineMath math="s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" /> を <InlineMath math="E" /> 上の単関数の標準形とする（<InlineMath math="A_i" /> は <InlineMath math="E" /> の互いに素な可測集合への分割）。正則性（Theorem 1.4-2）より、閉集合 <InlineMath math="F_i \subset A_i" /> で <InlineMath math="\lambda(A_i \setminus F_i) < \delta / m" /> となるものがある。<InlineMath math="F = F_1 \cup \dots \cup F_m" /> は閉集合で、</p>
+                <p><b>Step 1（単関数の場合）</b>：<InlineMath math="\displaystyle s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" /> を <InlineMath math="E" /> 上の単関数の標準形とする（<InlineMath math="A_i" /> は <InlineMath math="E" /> の互いに素な可測集合への分割）。正則性（Theorem 1.4-2）より、閉集合 <InlineMath math="F_i \subset A_i" /> で <InlineMath math="\lambda(A_i \setminus F_i) < \delta / m" /> となるものがある。<InlineMath math="F = F_1 \cup \dots \cup F_m" /> は閉集合で、</p>
                 <BlockMath math="\lambda(E \setminus F) = \sum_{i=1}^m \lambda(A_i \setminus F_i) < \delta" />
-                <p>である。<InlineMath math="F_i" /> は互いに素な閉集合なので、<InlineMath math="F \setminus F_i = \bigcup_{j \ne i} F_j" /> は閉集合であり、<InlineMath math="F_i" /> は <InlineMath math="F" /> の中で開集合でもある。<InlineMath math="s" /> は各 <InlineMath math="F_i" /> 上で定数なので、<InlineMath math="s|_F" /> は各点の近傍で定数であり、連続である。</p>
+                <p>である。<InlineMath math="F_i" /> は互いに素な閉集合なので、<InlineMath math="\displaystyle F \setminus F_i = \bigcup_{j \ne i} F_j" /> は閉集合であり、<InlineMath math="F_i" /> は <InlineMath math="F" /> の中で開集合でもある。<InlineMath math="s" /> は各 <InlineMath math="F_i" /> 上で定数なので、<InlineMath math="s|_F" /> は各点の近傍で定数であり、連続である。</p>
                 <p><b>Step 2（一般の場合）</b>：Corollary 2.3-1 より、<InlineMath math="E" /> 上の単関数の列 <InlineMath math="s_n" /> で各点で <InlineMath math="s_n \to f" /> となるものがある。Step 1 より、閉集合 <InlineMath math="F_n \subset E" /> で <InlineMath math="\lambda(E \setminus F_n) < \delta / 2^{n+1}" />、<InlineMath math="s_n|_{F_n}" /> が連続となるものがとれる。</p>
                 <p><InlineMath math="\lambda(E) < \infty" /> なので、エゴロフの定理（Theorem 2.5-1）より、可測集合 <InlineMath math="E_0 \subset E" /> で <InlineMath math="\lambda(E_0) < \delta/4" />、<InlineMath math="E \setminus E_0" /> 上で <InlineMath math="s_n \to f" /> が一様収束するものがある。さらに正則性より、閉集合 <InlineMath math="F_0 \subset E \setminus E_0" /> で <InlineMath math="\lambda((E \setminus E_0) \setminus F_0) < \delta/4" /> となるものがある。</p>
-                <p><InlineMath math="F = F_0 \cap \bigcap_{n \ge 1} F_n" /> とおくと、<InlineMath math="F" /> は閉集合で <InlineMath math="F \subset E" /> であり、</p>
+                <p><InlineMath math="\displaystyle F = F_0 \cap \bigcap_{n \ge 1} F_n" /> とおくと、<InlineMath math="F" /> は閉集合で <InlineMath math="F \subset E" /> であり、</p>
                 <BlockMath math="\begin{aligned} \lambda(E \setminus F) &\le \lambda(E \setminus F_0) + \sum_{n \ge 1} \lambda(E \setminus F_n) \\ &< \Bigl(\frac{\delta}{4} + \frac{\delta}{4}\Bigr) + \frac{\delta}{2} = \delta \end{aligned}" />
                 <p>である。ここで <InlineMath math="E \setminus F_0 = E_0 \cup ((E \setminus E_0) \setminus F_0)" /> を使った。<InlineMath math="F \subset F_n" /> なので各 <InlineMath math="s_n|_F" /> は連続であり、<InlineMath math="F \subset E \setminus E_0" /> なので <InlineMath math="F" /> 上で <InlineMath math="s_n \to f" /> は一様収束である。連続関数の一様極限は連続なので、<InlineMath math="f|_F" /> は連続である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -44,7 +44,7 @@ export default function LusinsTheorem() {
             <ContentBox type="example" title="Example 2.6-1 (ディリクレ関数の連続化)">
                 <p><InlineMath math="E = [0, 1]" /> 上で <InlineMath math="f = \mathbf{1}_{\mathbb{Q}}" /> を考える。<InlineMath math="\mathbb{Q} \cap [0, 1] = \{q_1, q_2, \dots\}" /> と並べ、</p>
                 <BlockMath math="U = \bigcup_{k=1}^\infty \Bigl(q_k - \frac{\delta}{2^{k+2}},\ q_k + \frac{\delta}{2^{k+2}}\Bigr)" />
-                <p>とおくと、<InlineMath math="U" /> は開集合で <InlineMath math="\lambda(U) \le \sum_k \delta / 2^{k+1} = \delta/2 < \delta" /> である。<InlineMath math="F = [0, 1] \setminus U" /> は閉集合で、<InlineMath math="\lambda([0, 1] \setminus F) \le \lambda(U) < \delta" /> である。<InlineMath math="F" /> は有理数を含まないので <InlineMath math="F" /> 上で <InlineMath math="f = 0" /> であり、<InlineMath math="f|_F" /> は連続である。</p>
+                <p>とおくと、<InlineMath math="U" /> は開集合で <InlineMath math="\displaystyle \lambda(U) \le \sum_k \delta / 2^{k+1} = \delta/2 < \delta" /> である。<InlineMath math="F = [0, 1] \setminus U" /> は閉集合で、<InlineMath math="\lambda([0, 1] \setminus F) \le \lambda(U) < \delta" /> である。<InlineMath math="F" /> は有理数を含まないので <InlineMath math="F" /> 上で <InlineMath math="f = 0" /> であり、<InlineMath math="f|_F" /> は連続である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.6-2 (制限の連続性と連続性の違い)">

@@ -96,7 +96,7 @@ export default function CurvilinearCoordinates() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) 連鎖律より</p>
                 <BlockMath math="\frac{d\mathbf{r}}{dt} = \sum_{i=1}^3 \frac{\partial\mathbf{r}}{\partial u_i}\frac{du_i}{dt} = \sum_{i=1}^3 h_i\frac{du_i}{dt}\,\hat{\mathbf{e}}_i" />
-                <p className="mt-2">である。<InlineMath math="\hat{\mathbf{e}}_i" /> は正規直交なので、大きさの2乗は各成分の2乗の和 <InlineMath math="\sum_i h_i^2 (du_i/dt)^2" /> になる。</p>
+                <p className="mt-2">である。<InlineMath math="\hat{\mathbf{e}}_i" /> は正規直交なので、大きさの2乗は各成分の2乗の和 <InlineMath math="\displaystyle \sum_i h_i^2 (du_i/dt)^2" /> になる。</p>
                 <p className="mt-2">(2) 行列式は各列について線形なので</p>
                 <BlockMath math="\det\left(\frac{\partial\mathbf{r}}{\partial u_1}, \frac{\partial\mathbf{r}}{\partial u_2}, \frac{\partial\mathbf{r}}{\partial u_3}\right) = h_1 h_2 h_3 \det(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3)" />
                 <p className="mt-2">である。Proposition 1.4-1 より <InlineMath math="\det(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3) = \hat{\mathbf{e}}_1 \cdot (\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3)" /> であり、右手系の正規直交基底では <InlineMath math="\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3 = \hat{\mathbf{e}}_1" /> なのでこれは <InlineMath math="1" /> である。後半は、重積分の変数変換公式（2-2 微分積分学II）にこのヤコビ行列式を代入したものである。</p>
@@ -110,7 +110,7 @@ export default function CurvilinearCoordinates() {
             </p>
 
             <ContentBox type="example" title="Example 2.1-4 (平面極座標の線素)">
-                <p>平面極座標では <InlineMath math="h_r = 1" />、<InlineMath math="h_\theta = r" /> なので <InlineMath math="ds^2 = dr^2 + r^2\,d\theta^2" /> である。半径 <InlineMath math="R" /> の円周 <InlineMath math="r = R" />、<InlineMath math="\theta = t" />（<InlineMath math="0 \le t \le 2\pi" />）では <InlineMath math="dr/dt = 0" />、<InlineMath math="d\theta/dt = 1" /> なので速さは <InlineMath math="R" /> であり、長さは <InlineMath math="\int_0^{2\pi} R\,dt = 2\pi R" /> となる。また面積要素は <InlineMath math="h_r h_\theta\,dr\,d\theta = r\,dr\,d\theta" /> であり、半径 <InlineMath math="R" /> の円板の面積は <InlineMath math="\int_0^{2\pi}\int_0^R r\,dr\,d\theta = \pi R^2" /> である。</p>
+                <p>平面極座標では <InlineMath math="h_r = 1" />、<InlineMath math="h_\theta = r" /> なので <InlineMath math="ds^2 = dr^2 + r^2\,d\theta^2" /> である。半径 <InlineMath math="R" /> の円周 <InlineMath math="r = R" />、<InlineMath math="\theta = t" />（<InlineMath math="0 \le t \le 2\pi" />）では <InlineMath math="dr/dt = 0" />、<InlineMath math="d\theta/dt = 1" /> なので速さは <InlineMath math="R" /> であり、長さは <InlineMath math="\displaystyle \int_0^{2\pi} R\,dt = 2\pi R" /> となる。また面積要素は <InlineMath math="h_r h_\theta\,dr\,d\theta = r\,dr\,d\theta" /> であり、半径 <InlineMath math="R" /> の円板の面積は <InlineMath math="\displaystyle \int_0^{2\pi}\int_0^R r\,dr\,d\theta = \pi R^2" /> である。</p>
 
             </ContentBox>
 
@@ -119,7 +119,7 @@ export default function CurvilinearCoordinates() {
             </p>
 
             <ContentBox type="remark" title="非直交座標と計量テンソル">
-                <p>自然基底が直交しない座標系では、線素は <InlineMath math="ds^2 = \sum_{i,j} g_{ij}\,du_i\,du_j" />（<InlineMath math="g_{ij} = (\partial\mathbf{r}/\partial u_i) \cdot (\partial\mathbf{r}/\partial u_j)" />）となり、交差項 <InlineMath math="du_i\,du_j" /> が現れます。この <InlineMath math="g_{ij}" /> を計量テンソルといいます。直交系は <InlineMath math="g_{ij}" /> が対角行列 <InlineMath math="\mathrm{diag}(h_1^2, h_2^2, h_3^2)" /> になる特別な場合です。曲面上の幾何では一般に直交座標がとれないため、計量テンソルを使った理論が必要になります。これは微分幾何I（3-14）で扱います。</p>
+                <p>自然基底が直交しない座標系では、線素は <InlineMath math="\displaystyle ds^2 = \sum_{i,j} g_{ij}\,du_i\,du_j" />（<InlineMath math="g_{ij} = (\partial\mathbf{r}/\partial u_i) \cdot (\partial\mathbf{r}/\partial u_j)" />）となり、交差項 <InlineMath math="du_i\,du_j" /> が現れます。この <InlineMath math="g_{ij}" /> を計量テンソルといいます。直交系は <InlineMath math="g_{ij}" /> が対角行列 <InlineMath math="\mathrm{diag}(h_1^2, h_2^2, h_3^2)" /> になる特別な場合です。曲面上の幾何では一般に直交座標がとれないため、計量テンソルを使った理論が必要になります。これは微分幾何I（3-14）で扱います。</p>
 
             </ContentBox>
 
@@ -127,7 +127,7 @@ export default function CurvilinearCoordinates() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲線座標系は、ヤコビ行列式が <InlineMath math="0" /> にならない <InlineMath math="C^1" /> 級の単射 <InlineMath math="\mathbf{r}(u_1, u_2, u_3)" /> で与えられ、ヤコビ行列式が <InlineMath math="0" /> になる点は特異点である。</li>
                     <li>自然基底 <InlineMath math="\partial\mathbf{r}/\partial u_i" /> の大きさがラメ係数 <InlineMath math="h_i" /> であり、自然基底が直交する座標系が直交曲線座標系である。</li>
-                    <li>直交曲線座標系では <InlineMath math="ds^2 = \sum_i h_i^2\,du_i^2" />、<InlineMath math="dV = h_1 h_2 h_3\,du_1\,du_2\,du_3" /> が成り立つ。</li>
+                    <li>直交曲線座標系では <InlineMath math="\displaystyle ds^2 = \sum_i h_i^2\,du_i^2" />、<InlineMath math="dV = h_1 h_2 h_3\,du_1\,du_2\,du_3" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

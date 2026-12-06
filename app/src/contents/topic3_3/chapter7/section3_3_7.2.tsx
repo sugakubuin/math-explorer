@@ -51,7 +51,7 @@ export default function JordanDecomposition() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-2 (ジョルダン分解の計算)">
-                <p><InlineMath math="\nu(E) = \int_E f \, d\mu" />（<InlineMath math="f \in L^1(\mu)" />）のハーン分解 <InlineMath math="P = \{f \ge 0\}" />、<InlineMath math="N = \{f < 0\}" />（Example 7.1-4）を使うと</p>
+                <p><InlineMath math="\displaystyle \nu(E) = \int_E f \, d\mu" />（<InlineMath math="f \in L^1(\mu)" />）のハーン分解 <InlineMath math="P = \{f \ge 0\}" />、<InlineMath math="N = \{f < 0\}" />（Example 7.1-4）を使うと</p>
                 <BlockMath math="\begin{aligned} \nu^+(E) &= \int_{E \cap P} f \, d\mu = \int_E f^+ \, d\mu, \\ \nu^-(E) &= -\int_{E \cap N} f \, d\mu = \int_E f^- \, d\mu \end{aligned}" />
                 <p>である。Example 7.1-1 の <InlineMath math="f(x) = x" />（<InlineMath math="[-1, 2]" /> 上）では</p>
                 <BlockMath math="\begin{aligned} \nu^+([-1, 2]) &= \int_0^2 x \, dx = 2, \\ \nu^-([-1, 2]) &= \int_{-1}^0 (-x) \, dx = \frac{1}{2} \end{aligned}" />
@@ -91,7 +91,7 @@ export default function JordanDecomposition() {
             <ContentBox type="proof" title="Proof">
                 <p>任意の分割について</p>
                 <BlockMath math="\begin{aligned} |\nu(E_i)| &= |\nu^+(E_i) - \nu^-(E_i)| \\ &\le \nu^+(E_i) + \nu^-(E_i) = |\nu|(E_i) \end{aligned}" />
-                <p>なので、和をとって <InlineMath math="\sum_i |\nu(E_i)| \le |\nu|(E)" /> である。逆に、ハーン分解 <InlineMath math="(P, N)" /> による分割 <InlineMath math="E = (E \cap P) \cup (E \cap N)" /> では</p>
+                <p>なので、和をとって <InlineMath math="\displaystyle \sum_i |\nu(E_i)| \le |\nu|(E)" /> である。逆に、ハーン分解 <InlineMath math="(P, N)" /> による分割 <InlineMath math="E = (E \cap P) \cup (E \cap N)" /> では</p>
                 <BlockMath math="|\nu(E \cap P)| + |\nu(E \cap N)| = \nu^+(E) + \nu^-(E) = |\nu|(E)" />
                 <p>となり、上限が達成される。分割 <InlineMath math="E = E" /> を考えれば <InlineMath math="|\nu(E)| \le |\nu|(E)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -102,7 +102,7 @@ export default function JordanDecomposition() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-4 (上限の達成)">
-                <p><InlineMath math="\nu(E) = \int_E x \, dx" />（<InlineMath math="[-1, 2]" /> 上）を考える。分割 <InlineMath math="[-1, 0)" />、<InlineMath math="[0, 2]" /> による和は</p>
+                <p><InlineMath math="\displaystyle \nu(E) = \int_E x \, dx" />（<InlineMath math="[-1, 2]" /> 上）を考える。分割 <InlineMath math="[-1, 0)" />、<InlineMath math="[0, 2]" /> による和は</p>
                 <BlockMath math="|\nu([-1, 0))| + |\nu([0, 2])| = \frac{1}{2} + 2 = \frac{5}{2}" />
                 <p>であり、Example 7.2-2 より <InlineMath math="|\nu|([-1, 2]) = 2 + 1/2 = 5/2" /> に等しい。一方、分割 <InlineMath math="[-1, 1]" />、<InlineMath math="(1, 2]" /> では和は <InlineMath math="0 + 3/2 = 3/2" /> であり、負の部分と正の部分が打ち消し合う分だけ小さくなる。</p>
             </ContentBox>

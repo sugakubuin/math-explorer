@@ -36,10 +36,10 @@ export default function Exercises3_7_Chapter6() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p><InlineMath math="X_n" /> は <InlineMath math="P(X_n = 1) = p_n" />、<InlineMath math="P(X_n = 0) = 1 - p_n" /> を満たすとする。(1) <InlineMath math="p \ge 1" /> について、<InlineMath math="X_n" /> が 0 に <InlineMath math="L^p" /> 収束することと <InlineMath math="p_n \to 0" /> が同値であることを示せ。(2) <InlineMath math="\sum_n p_n < \infty" /> なら <InlineMath math="X_n \to 0" /> a.s. であることを示せ。</p>
+                    <p><InlineMath math="X_n" /> は <InlineMath math="P(X_n = 1) = p_n" />、<InlineMath math="P(X_n = 0) = 1 - p_n" /> を満たすとする。(1) <InlineMath math="p \ge 1" /> について、<InlineMath math="X_n" /> が 0 に <InlineMath math="L^p" /> 収束することと <InlineMath math="p_n \to 0" /> が同値であることを示せ。(2) <InlineMath math="\displaystyle \sum_n p_n < \infty" /> なら <InlineMath math="X_n \to 0" /> a.s. であることを示せ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="|X_n|^p = X_n" /> なので <InlineMath math="E|X_n|^p = p_n" /> である。よって <InlineMath math="E|X_n - 0|^p \to 0" /> と <InlineMath math="p_n \to 0" /> は同値である。</p>
-                        <p className="mt-4">(2) <InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = p_n" />、<InlineMath math="\varepsilon \ge 1" /> なら 0 なので、<InlineMath math="\sum_n P(|X_n| > \varepsilon) \le \sum_n p_n < \infty" /> である。Theorem 6.1-2 より <InlineMath math="X_n \to 0" /> a.s. である。たとえば <InlineMath math="p_n = 1/n" /> なら (1) は成り立つが (2) の仮定は成り立たない。</p>
+                        <p className="mt-4">(2) <InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = p_n" />、<InlineMath math="\varepsilon \ge 1" /> なら 0 なので、<InlineMath math="\displaystyle \sum_n P(|X_n| > \varepsilon) \le \sum_n p_n < \infty" /> である。Theorem 6.1-2 より <InlineMath math="X_n \to 0" /> a.s. である。たとえば <InlineMath math="p_n = 1/n" /> なら (1) は成り立つが (2) の仮定は成り立たない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -81,7 +81,7 @@ export default function Exercises3_7_Chapter6() {
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="|X - Y| > \varepsilon" /> なら、三角不等式より <InlineMath math="|X_n - X| > \varepsilon/2" /> または <InlineMath math="|X_n - Y| > \varepsilon/2" /> である。よってすべての <InlineMath math="n" /> について</p>
                         <BlockMath math="P(|X - Y| > \varepsilon) \le P\Big(|X_n - X| > \frac{\varepsilon}{2}\Big) + P\Big(|X_n - Y| > \frac{\varepsilon}{2}\Big)" />
-                        <p>であり、右辺は <InlineMath math="n \to \infty" /> で 0 に収束する。左辺は <InlineMath math="n" /> によらないので <InlineMath math="P(|X - Y| > \varepsilon) = 0" /> である。<InlineMath math="\{X \ne Y\} = \bigcup_{k=1}^\infty \{|X - Y| > 1/k\}" /> なので、可算劣加法性より <InlineMath math="P(X \ne Y) = 0" /> である。</p>
+                        <p>であり、右辺は <InlineMath math="n \to \infty" /> で 0 に収束する。左辺は <InlineMath math="n" /> によらないので <InlineMath math="P(|X - Y| > \varepsilon) = 0" /> である。<InlineMath math="\displaystyle \{X \ne Y\} = \bigcup_{k=1}^\infty \{|X - Y| > 1/k\}" /> なので、可算劣加法性より <InlineMath math="P(X \ne Y) = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

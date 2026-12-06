@@ -59,7 +59,7 @@ export default function Exercises2_7_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p><InlineMath math="n = 12" /> について、ガウスの公式 <InlineMath math="\sum_{d \mid n} \phi(d) = n" /> が成り立つことを確かめよ。さらに、<InlineMath math="1 \leq k \leq 12" /> の整数を <InlineMath math="\gcd(k, 12)" /> の値で分類し、各組の個数と <InlineMath math="\phi" /> の値との対応を説明せよ。</p>
+                    <p><InlineMath math="n = 12" /> について、ガウスの公式 <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が成り立つことを確かめよ。さらに、<InlineMath math="1 \leq k \leq 12" /> の整数を <InlineMath math="\gcd(k, 12)" /> の値で分類し、各組の個数と <InlineMath math="\phi" /> の値との対応を説明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="12" /> の正の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> であり</p>
                         <BlockMath math="\begin{aligned} &\phi(1) + \phi(2) + \phi(3) + \phi(4) + \phi(6) + \phi(12) \\ &\quad = 1 + 1 + 2 + 2 + 2 + 4 \\ &\quad = 12 \end{aligned}" />
@@ -78,7 +78,7 @@ export default function Exercises2_7_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>メビウス関数 <InlineMath math="\mu(n)" /> の値を <InlineMath math="n = 1, 2, \ldots, 12" /> について求めよ。また、<InlineMath math="\sum_{d \mid 12} \mu(d) = 0" /> を確かめ、<InlineMath math="\phi(12) = \sum_{d \mid 12} \mu(d) \cdot \frac{12}{d}" /> を計算せよ。</p>
+                    <p>メビウス関数 <InlineMath math="\mu(n)" /> の値を <InlineMath math="n = 1, 2, \ldots, 12" /> について求めよ。また、<InlineMath math="\displaystyle \sum_{d \mid 12} \mu(d) = 0" /> を確かめ、<InlineMath math="\displaystyle \phi(12) = \sum_{d \mid 12} \mu(d) \cdot \frac{12}{d}" /> を計算せよ。</p>
                     <ExerciseSolution>
                         <p>Definition 6.4-1 より、<InlineMath math="\mu(1) = 1" />、相異なる <InlineMath math="k" /> 個の素数の積なら <InlineMath math="(-1)^k" />、ある素数の2乗で割り切れれば <InlineMath math="0" /> である。よって</p>
                         <BlockMath math="\begin{array}{c|cccccccccccc} n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline \mu(n) & 1 & -1 & -1 & 0 & -1 & 1 & -1 & 0 & 0 & 1 & -1 & 0 \end{array}" />

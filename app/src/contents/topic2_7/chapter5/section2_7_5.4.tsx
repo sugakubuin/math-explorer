@@ -18,7 +18,7 @@ export default function FastExponentiation() {
             </p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (反復二乗法)">
-                <p>正の整数 <InlineMath math="n" /> を2進法で <InlineMath math="n = \sum_{i=0}^{L} b_i 2^i" />（<InlineMath math="b_i \in \{0, 1\}" />、<InlineMath math="b_L = 1" />）と表す。<InlineMath math="a^n \bmod m" /> を、次の手順で計算する方法を<b>反復二乗法（repeated squaring）</b>という。<b>繰り返し二乗法</b>、<b>バイナリ法（binary method）</b>、<b>square-and-multiply 法</b>とも呼ぶ。</p>
+                <p>正の整数 <InlineMath math="n" /> を2進法で <InlineMath math="\displaystyle n = \sum_{i=0}^{L} b_i 2^i" />（<InlineMath math="b_i \in \{0, 1\}" />、<InlineMath math="b_L = 1" />）と表す。<InlineMath math="a^n \bmod m" /> を、次の手順で計算する方法を<b>反復二乗法（repeated squaring）</b>という。<b>繰り返し二乗法</b>、<b>バイナリ法（binary method）</b>、<b>square-and-multiply 法</b>とも呼ぶ。</p>
                 <p className="mt-2">(1) <InlineMath math="c_0 = a \bmod m" /> とし、<InlineMath math="i = 1, \ldots, L" /> について <InlineMath math="c_i = c_{i-1}^2 \bmod m" /> を順に求める。すると <InlineMath math="c_i \equiv a^{2^i} \pmod{m}" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="b_i = 1" /> である <InlineMath math="i" /> についての <InlineMath math="c_i" /> をすべて掛け合わせ、<InlineMath math="m" /> で割った余りを求める。</p>
 

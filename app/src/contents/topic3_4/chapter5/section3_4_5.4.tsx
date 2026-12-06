@@ -14,7 +14,7 @@ export default function FFTApplicationsSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">多項式の高速乗算</h2>
 
             <p className="leading-relaxed">
-                多項式 <InlineMath math="a(x) = \sum_{j=0}^pa_jx^j" /> と <InlineMath math="b(x) = \sum_{j=0}^qb_jx^j" /> の積の係数は <InlineMath math="c_n = \sum_ma_mb_{n-m}" /> であり、通常の（線形な）畳み込みです。循環畳み込みとの違いは添字の折り返しですが、十分な長さまで 0 を詰めれば折り返しは起きません。
+                多項式 <InlineMath math="\displaystyle a(x) = \sum_{j=0}^pa_jx^j" /> と <InlineMath math="\displaystyle b(x) = \sum_{j=0}^qb_jx^j" /> の積の係数は <InlineMath math="\displaystyle c_n = \sum_ma_mb_{n-m}" /> であり、通常の（線形な）畳み込みです。循環畳み込みとの違いは添字の折り返しですが、十分な長さまで 0 を詰めれば折り返しは起きません。
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.4-1 (ゼロ詰めによる線形畳み込み)">
@@ -22,7 +22,7 @@ export default function FFTApplicationsSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="(\tilde{a} \circledast \tilde{b})_n = \sum_{m=0}^{p}a_m\tilde{b}_{(n-m) \bmod N}" /> である。<InlineMath math="m \le n" /> の項では添字は <InlineMath math="n - m" /> であり、<InlineMath math="c_n" /> の項 <InlineMath math="a_mb_{n-m}" /> に一致する（<InlineMath math="n - m > q" /> なら両方 0）。<InlineMath math="m > n" /> の項では添字は <InlineMath math="n - m + N" /> であり、</p>
+                <p><InlineMath math="\displaystyle (\tilde{a} \circledast \tilde{b})_n = \sum_{m=0}^{p}a_m\tilde{b}_{(n-m) \bmod N}" /> である。<InlineMath math="m \le n" /> の項では添字は <InlineMath math="n - m" /> であり、<InlineMath math="c_n" /> の項 <InlineMath math="a_mb_{n-m}" /> に一致する（<InlineMath math="n - m > q" /> なら両方 0）。<InlineMath math="m > n" /> の項では添字は <InlineMath math="n - m + N" /> であり、</p>
                 <BlockMath math="n - m + N \ge N - p \ge q + 1" />
                 <p>なので <InlineMath math="\tilde{b}_{n-m+N} = 0" /> である。一方 <InlineMath math="c_n" /> にも <InlineMath math="m > n" /> の項はない。よって両者は一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -71,12 +71,12 @@ export default function FFTApplicationsSection() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.4-2 (エイリアシング公式)">
-                <p><InlineMath math="f(x) = \sum_{m\in\mathbb{Z}}c_me^{imx}" /> で、<InlineMath math="\sum_m|c_m| < \infty" /> とする。<InlineMath math="x_n = f(2\pi n/N)" />（<InlineMath math="n = 0, \ldots, N-1" />）の DFT を <InlineMath math="X" /> とすると、すべての <InlineMath math="k" /> について次が成り立つ。</p>
+                <p><InlineMath math="\displaystyle f(x) = \sum_{m\in\mathbb{Z}}c_me^{imx}" /> で、<InlineMath math="\displaystyle \sum_m|c_m| < \infty" /> とする。<InlineMath math="x_n = f(2\pi n/N)" />（<InlineMath math="n = 0, \ldots, N-1" />）の DFT を <InlineMath math="X" /> とすると、すべての <InlineMath math="k" /> について次が成り立つ。</p>
                 <BlockMath math="\frac{X_k}{N} = \sum_{j\in\mathbb{Z}}c_{k+jN}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="e^{im\cdot 2\pi n/N} = \omega_N^{-mn}" /> なので <InlineMath math="x_n = \sum_mc_m\omega_N^{-mn}" /> である。<InlineMath math="n" /> についての和は有限和なので、和の順序を交換して</p>
+                <p><InlineMath math="e^{im\cdot 2\pi n/N} = \omega_N^{-mn}" /> なので <InlineMath math="\displaystyle x_n = \sum_mc_m\omega_N^{-mn}" /> である。<InlineMath math="n" /> についての和は有限和なので、和の順序を交換して</p>
                 <BlockMath math="X_k = \sum_mc_m\sum_{n=0}^{N-1}\omega_N^{n(k-m)}" />
                 <p>となる。Lemma 5.1-1 より内側の和は、<InlineMath math="m \equiv k \pmod N" /> のとき <InlineMath math="N" />、それ以外は 0 である。<InlineMath math="m = k + jN" /> と書けばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -97,7 +97,7 @@ export default function FFTApplicationsSection() {
             <ContentBox type="theorem" title="Theorem 5.4-1 (シャノンのサンプリング定理)">
                 <p><InlineMath math="\Omega > 0" /> とし、<InlineMath math="f \in L^2(\mathbb{R})" /> の変換 <InlineMath math="\mathcal{F}f" /> が <InlineMath math="[-\Omega, \Omega]" /> の外でほとんど至るところ 0 であるとする。このとき <InlineMath math="f" /> は連続関数とほとんど至るところ等しく、その連続関数（同じく <InlineMath math="f" /> と書く）について</p>
                 <BlockMath math="f(x) = \sum_{n\in\mathbb{Z}}f\Big(\frac{n\pi}{\Omega}\Big)\frac{\sin(\Omega x - n\pi)}{\Omega x - n\pi}" />
-                <p>が成り立つ（<InlineMath math="\Omega x = n\pi" /> では分数を 1 と読む）。級数の対称部分和 <InlineMath math="\sum_{|n|\le K}" /> は <InlineMath math="\mathbb{R}" /> 上で一様に収束する。</p>
+                <p>が成り立つ（<InlineMath math="\Omega x = n\pi" /> では分数を 1 と読む）。級数の対称部分和 <InlineMath math="\displaystyle \sum_{|n|\le K}" /> は <InlineMath math="\mathbb{R}" /> 上で一様に収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -106,8 +106,8 @@ export default function FFTApplicationsSection() {
                 <p>であり、右辺は <InlineMath math="x" /> の連続関数である。</p>
                 <p><b>Step 2（フーリエ級数展開）</b>：<InlineMath math="g" /> を区間 <InlineMath math="[-\Omega, \Omega]" /> 上で周期 <InlineMath math="2\Omega" /> のフーリエ級数に展開する（§2.1）。関数系 <InlineMath math="e^{-in\pi\xi/\Omega}" />（<InlineMath math="n \in \mathbb{Z}" />）に関する係数は、Step 1 の式から</p>
                 <BlockMath math="a_n = \frac{1}{2\Omega}\int_{-\Omega}^{\Omega}g(\xi)e^{in\pi\xi/\Omega}\,d\xi = \frac{\pi}{\Omega}f\Big(\frac{n\pi}{\Omega}\Big)" />
-                <p>となり、標本値で表される。Theorem 1.3-1（を区間 <InlineMath math="[-\Omega, \Omega]" /> に変換したもの）より、<InlineMath math="g_K = \sum_{|n|\le K}a_ne^{-in\pi\xi/\Omega}" /> は <InlineMath math="L^2([-\Omega, \Omega])" /> で <InlineMath math="g" /> に収束する。</p>
-                <p><b>Step 3（項別積分）</b>：<InlineMath math="f_K(x) = \frac{1}{2\pi}\int_{-\Omega}^{\Omega}g_K(\xi)e^{ix\xi}d\xi" /> とおくと、コーシー＝シュワルツの不等式より</p>
+                <p>となり、標本値で表される。Theorem 1.3-1（を区間 <InlineMath math="[-\Omega, \Omega]" /> に変換したもの）より、<InlineMath math="\displaystyle g_K = \sum_{|n|\le K}a_ne^{-in\pi\xi/\Omega}" /> は <InlineMath math="L^2([-\Omega, \Omega])" /> で <InlineMath math="g" /> に収束する。</p>
+                <p><b>Step 3（項別積分）</b>：<InlineMath math="\displaystyle f_K(x) = \frac{1}{2\pi}\int_{-\Omega}^{\Omega}g_K(\xi)e^{ix\xi}d\xi" /> とおくと、コーシー＝シュワルツの不等式より</p>
                 <BlockMath math="|f(x) - f_K(x)| \le \frac{1}{2\pi}\|g - g_K\|_{L^2[-\Omega,\Omega]}\sqrt{2\Omega}" />
                 <p>であり、右辺は <InlineMath math="x" /> によらず 0 に収束する。<InlineMath math="f_K" /> の各項は</p>
                 <BlockMath math="\begin{aligned} &\frac{a_n}{2\pi}\int_{-\Omega}^{\Omega}e^{i(x - n\pi/\Omega)\xi}\,d\xi \\ &\quad= \frac{a_n}{2\pi}\cdot\frac{2\sin(\Omega x - n\pi)}{x - n\pi/\Omega} \end{aligned}" />
@@ -136,7 +136,7 @@ export default function FFTApplicationsSection() {
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>次数 <InlineMath math="p" />、<InlineMath math="q" /> の多項式の係数列を長さ <InlineMath math="N \ge p + q + 1" /> にゼロ詰めすると、循環畳み込みが積の係数に一致し、FFT により <InlineMath math="O(n\log n)" /> で積が求まる。</li>
-                    <li>標本列の DFT を <InlineMath math="N" /> で割ると、<InlineMath math="N" /> ずつ離れたフーリエ係数の和 <InlineMath math="\sum_jc_{k+jN}" /> になる（エイリアシング）。</li>
+                    <li>標本列の DFT を <InlineMath math="N" /> で割ると、<InlineMath math="N" /> ずつ離れたフーリエ係数の和 <InlineMath math="\displaystyle \sum_jc_{k+jN}" /> になる（エイリアシング）。</li>
                     <li>変換が <InlineMath math="[-\Omega, \Omega]" /> に台を持つ <InlineMath math="L^2" /> 関数は、間隔 <InlineMath math="\pi/\Omega" /> の標本値から sinc 関数の級数で一様に復元される（サンプリング定理）。</li>
                 </ul>
             </ContentBox>

@@ -77,12 +77,12 @@ export default function JacobiEquationAndConjugatePoints() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="K[\eta] = \int_a^b(P\eta'^2 + Q\eta^2)\,dx" /> とおく。</p>
+                <p><InlineMath math="\displaystyle K[\eta] = \int_a^b(P\eta'^2 + Q\eta^2)\,dx" /> とおく。</p>
                 <p><b>Step 1（<InlineMath math="K \ge 0" /> の拡張）</b> Theorem 4.1-1 と Proposition 4.1-2 から、<InlineMath math="\eta \in C^2_0" /> なら <InlineMath math="K[\eta] \ge 0" /> である。<InlineMath math="\eta" /> が両端で 0 で、有限個の点を除いて <InlineMath math="C^2" /> 級（各小区間で <InlineMath math="C^2" /> 級）な連続関数の場合にも <InlineMath math="K[\eta] \ge 0" /> である。実際、各折れ点 <InlineMath math="c" /> の近くの区間 <InlineMath math="[c - \delta, c + \delta]" /> で、<InlineMath math="\eta" /> を両端での値と 1 階・2 階導関数が一致する 5 次多項式に置き換えると <InlineMath math="\eta_\delta \in C^2_0" /> が得られる。<InlineMath math="\eta_\delta'" /> は <InlineMath math="\delta" /> によらず有界で、<InlineMath math="\eta_\delta" /> と <InlineMath math="\eta" /> は長さ <InlineMath math="2\delta" /> の区間でしか異ならないので、<InlineMath math="0 \le K[\eta_\delta] \to K[\eta]" />（<InlineMath math="\delta \to 0" />）である。</p>
                 <p><b>Step 2（打ち切った解）</b> <InlineMath math="c \in (a, b)" /> が共役点だとし、<InlineMath math="h = h_a" /> とする。<InlineMath math="[a, c]" /> で <InlineMath math="\hat{\eta} = h" />、<InlineMath math="[c, b]" /> で <InlineMath math="\hat{\eta} = 0" /> とおく。部分積分とヤコビ方程式から</p>
                 <BlockMath math="\begin{aligned} K[\hat{\eta}] &= \big[Phh'\big]_a^c - \int_a^c h\big((Ph')' - Qh\big)\,dx \\ &= 0 \end{aligned}" />
                 <p>である（<InlineMath math="h(a) = h(c) = 0" />）。Step 1 から、<InlineMath math="\hat{\eta}" /> は Step 1 の関数の中で <InlineMath math="K" /> の最小点である。</p>
-                <p><b>Step 3（矛盾）</b> <InlineMath math="\zeta = (x - a)(b - x)" /> とおき、<InlineMath math="B(\eta, \zeta) = \int_a^b(P\eta'\zeta' + Q\eta\zeta)\,dx" /> とすると</p>
+                <p><b>Step 3（矛盾）</b> <InlineMath math="\zeta = (x - a)(b - x)" /> とおき、<InlineMath math="\displaystyle B(\eta, \zeta) = \int_a^b(P\eta'\zeta' + Q\eta\zeta)\,dx" /> とすると</p>
                 <BlockMath math="K[\hat{\eta} + \varepsilon\zeta] = 2\varepsilon B(\hat{\eta}, \zeta) + \varepsilon^2K[\zeta]" />
                 <p>は Step 1、2 からすべての <InlineMath math="\varepsilon" /> で 0 以上なので、<InlineMath math="B(\hat{\eta}, \zeta) = 0" /> である。一方、部分積分とヤコビ方程式から</p>
                 <BlockMath math="\begin{aligned} B(\hat{\eta}, \zeta) &= \big[Ph'\zeta\big]_a^c - \int_a^c\big((Ph')' - Qh\big)\zeta\,dx \\ &= P(c)h'(c)\zeta(c) \end{aligned}" />
@@ -104,7 +104,7 @@ export default function JacobiEquationAndConjugatePoints() {
                 <p><b>Step 1（正の解の構成）</b> <InlineMath math="h_0 = h_a" /> とし、<InlineMath math="h_1" /> を <InlineMath math="h(a) = 1" />、<InlineMath math="h'(a) = 0" /> を満たす解とする。<InlineMath math="h_0'(a) = 1" /> で、<InlineMath math="(a, b]" /> に零点がないので、<InlineMath math="h_0 > 0" />（<InlineMath math="a < x \le b" />）である。連続性から、<InlineMath math="[a, a + \delta]" /> で <InlineMath math="h_0' \ge 1/2" /> かつ <InlineMath math="h_1 \ge 1/2" /> となる <InlineMath math="\delta > 0" /> がある。<InlineMath math="m = \min_{[a + \delta, b]}h_0 > 0" />、<InlineMath math="M_1 = \max|h_1|" /> とし、<InlineMath math="0 < \varepsilon < m/M_1" /> とする。線形性から <InlineMath math="h = h_0 + \varepsilon h_1" /> もヤコビ方程式の解で、<InlineMath math="[a, a + \delta]" /> では <InlineMath math="h \ge 0 + \varepsilon/2 > 0" />、<InlineMath math="[a + \delta, b]" /> では <InlineMath math="h \ge m - \varepsilon M_1 > 0" /> である。よって <InlineMath math="[a, b]" /> 全体で <InlineMath math="h > 0" /> である。</p>
                 <p><b>Step 2（平方完成）</b> <InlineMath math="w = Ph'/h" /> は <InlineMath math="C^1" /> 級で、ヤコビ方程式 <InlineMath math="(Ph')' = Qh" /> から</p>
                 <BlockMath math="w' = \frac{(Ph')'}{h} - \frac{Ph'^2}{h^2} = Q - \frac{w^2}{P}" />
-                <p>を満たす（リッカチ型の方程式）。<InlineMath math="\eta \in C^2_0" /> について <InlineMath math="\int_a^b(w\eta^2)'\,dx = 0" /> なので、Proposition 4.1-2 から</p>
+                <p>を満たす（リッカチ型の方程式）。<InlineMath math="\eta \in C^2_0" /> について <InlineMath math="\displaystyle \int_a^b(w\eta^2)'\,dx = 0" /> なので、Proposition 4.1-2 から</p>
                 <BlockMath math="\begin{aligned} \delta^2J &= \int_a^b\big(P\eta'^2 + Q\eta^2 - (w\eta^2)'\big)\,dx \\ &= \int_a^b\Big(P\eta'^2 - 2w\eta\eta' + \frac{w^2}{P}\eta^2\Big)\,dx \\ &= \int_a^b P\Big(\eta' - \frac{h'}{h}\eta\Big)^2\,dx \end{aligned}" />
                 <p>である（2 行目で <InlineMath math="Q - w' = w^2/P" /> を使った）。</p>
                 <p><b>Step 3（正値性）</b> 右辺は 0 以上である。0 なら <InlineMath math="P > 0" /> から <InlineMath math="\eta' = (h'/h)\eta" />、すなわち <InlineMath math="(\eta/h)' = (\eta'h - \eta h')/h^2 = 0" /> なので <InlineMath math="\eta = kh" />（<InlineMath math="k" /> は定数）である。<InlineMath math="\eta(a) = 0" />、<InlineMath math="h(a) = \varepsilon \ne 0" /> から <InlineMath math="k = 0" />、すなわち <InlineMath math="\eta \equiv 0" /> である。</p>
@@ -116,9 +116,9 @@ export default function JacobiEquationAndConjugatePoints() {
             </p>
 
             <ContentBox type="example" title="Example 4.3-4 (区間の長さによる違い)">
-                <p><InlineMath math="J[u] = \int_0^T(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" />、停留関数 <InlineMath math="u = 0" /> とする。<InlineMath math="P = 2 > 0" /> で、<InlineMath math="0" /> の共役点は <InlineMath math="\pi" />（Example 4.3-3）である。<InlineMath math="J" /> は 2 次式なので <InlineMath math="J[\eta] = \frac{1}{2}\delta^2J[0; \eta]" /> である。</p>
-                <p>(1) <InlineMath math="T < \pi" />：<InlineMath math="(0, T]" /> に共役点がないので、Theorem 4.3-2 から <InlineMath math="\eta \ne 0" /> で <InlineMath math="J[\eta] > 0" /> であり、<InlineMath math="u = 0" /> は唯一の最小点である。言い換えると <InlineMath math="\int_0^T\eta'^2\,dx > \int_0^T\eta^2\,dx" /> が成り立つ。</p>
-                <p>(2) <InlineMath math="T = \pi" />：<InlineMath math="\eta = \sin x" /> で <InlineMath math="J[\eta] = \int_0^\pi(\cos^2x - \sin^2x)\,dx = 0" /> となり、最小点は一意でない。</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^T(u'^2 - u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" />、停留関数 <InlineMath math="u = 0" /> とする。<InlineMath math="P = 2 > 0" /> で、<InlineMath math="0" /> の共役点は <InlineMath math="\pi" />（Example 4.3-3）である。<InlineMath math="J" /> は 2 次式なので <InlineMath math="J[\eta] = \frac{1}{2}\delta^2J[0; \eta]" /> である。</p>
+                <p>(1) <InlineMath math="T < \pi" />：<InlineMath math="(0, T]" /> に共役点がないので、Theorem 4.3-2 から <InlineMath math="\eta \ne 0" /> で <InlineMath math="J[\eta] > 0" /> であり、<InlineMath math="u = 0" /> は唯一の最小点である。言い換えると <InlineMath math="\displaystyle \int_0^T\eta'^2\,dx > \int_0^T\eta^2\,dx" /> が成り立つ。</p>
+                <p>(2) <InlineMath math="T = \pi" />：<InlineMath math="\eta = \sin x" /> で <InlineMath math="\displaystyle J[\eta] = \int_0^\pi(\cos^2x - \sin^2x)\,dx = 0" /> となり、最小点は一意でない。</p>
                 <p>(3) <InlineMath math="T > \pi" />：共役点 <InlineMath math="\pi" /> が <InlineMath math="(0, T)" /> にあるので、Theorem 4.3-1 から弱極小でない（Example 4.1-3 と一致）。</p>
             </ContentBox>
 

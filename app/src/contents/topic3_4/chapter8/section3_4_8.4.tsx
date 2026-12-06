@@ -18,9 +18,9 @@ export default function LaplacePDESection() {
             </p>
 
             <ContentBox type="example" title="Example 8.4-1 (固有関数展開の形式的な導出)">
-                <p>問題 <InlineMath math="u_t = u_{xx}" />（<InlineMath math="0 < x < 1" />、<InlineMath math="t > 0" />）、<InlineMath math="u(0, t) = u(1, t) = 0" />、<InlineMath math="u(x, 0) = f(x)" /> を考える。<InlineMath math="U(x, s) = \int_0^\infty u(x, t)e^{-st}dt" /> とおくと、微分法則（Proposition 6.2-1）から</p>
+                <p>問題 <InlineMath math="u_t = u_{xx}" />（<InlineMath math="0 < x < 1" />、<InlineMath math="t > 0" />）、<InlineMath math="u(0, t) = u(1, t) = 0" />、<InlineMath math="u(x, 0) = f(x)" /> を考える。<InlineMath math="\displaystyle U(x, s) = \int_0^\infty u(x, t)e^{-st}dt" /> とおくと、微分法則（Proposition 6.2-1）から</p>
                 <BlockMath math="U_{xx} - sU = -f, \qquad U(0, s) = U(1, s) = 0" />
-                <p>となる。<InlineMath math="f" /> を正弦展開 <InlineMath math="f = \sum b_n\sin n\pi x" />（<InlineMath math="b_n = 2\int_0^1f(x)\sin n\pi x\,dx" />）し、<InlineMath math="U = \sum c_n(s)\sin n\pi x" /> とおくと、<InlineMath math="(\sin n\pi x)'' = -n^2\pi^2\sin n\pi x" /> から</p>
+                <p>となる。<InlineMath math="f" /> を正弦展開 <InlineMath math="f = \sum b_n\sin n\pi x" />（<InlineMath math="\displaystyle b_n = 2\int_0^1f(x)\sin n\pi x\,dx" />）し、<InlineMath math="U = \sum c_n(s)\sin n\pi x" /> とおくと、<InlineMath math="(\sin n\pi x)'' = -n^2\pi^2\sin n\pi x" /> から</p>
                 <BlockMath math="c_n(s) = \frac{b_n}{s + n^2\pi^2}" />
                 <p>である。<InlineMath math="\mathcal{L}[e^{-at}] = 1/(s + a)" /> なので、逆変換すると</p>
                 <BlockMath math="u(x, t) = \sum_{n=1}^{\infty}b_ne^{-n^2\pi^2t}\sin n\pi x" />
@@ -32,7 +32,7 @@ export default function LaplacePDESection() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.4-1 (固有関数展開による解)">
-                <p><InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続で区分的 <InlineMath math="C^1" /> 級の関数とし、<InlineMath math="f(0) = f(1) = 0" /> とする。<InlineMath math="b_n = 2\int_0^1f(x)\sin n\pi x\,dx" /> とおくと、次が成り立つ。</p>
+                <p><InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続で区分的 <InlineMath math="C^1" /> 級の関数とし、<InlineMath math="f(0) = f(1) = 0" /> とする。<InlineMath math="\displaystyle b_n = 2\int_0^1f(x)\sin n\pi x\,dx" /> とおくと、次が成り立つ。</p>
                 <p>(1) <InlineMath math="\sum|b_n| < \infty" /> であり、級数 <InlineMath math="u(x, t) = \sum b_ne^{-n^2\pi^2t}\sin n\pi x" /> は <InlineMath math="[0, 1] \times [0, \infty)" /> で一様収束し、<InlineMath math="u" /> はそこで連続で <InlineMath math="u(x, 0) = f(x)" /> である。特に <InlineMath math="t \to +0" /> で <InlineMath math="u(\cdot, t) \to f" /> は一様である。</p>
                 <p>(2) <InlineMath math="u" /> は <InlineMath math="t > 0" /> で <InlineMath math="C^\infty" /> 級であり、<InlineMath math="u_t = u_{xx}" /> と <InlineMath math="u(0, t) = u(1, t) = 0" /> を満たす。</p>
             </ContentBox>
@@ -62,7 +62,7 @@ export default function LaplacePDESection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">半無限区間の熱方程式</h2>
 
             <p className="leading-relaxed">
-                半無限の棒 <InlineMath math="x > 0" /> で、端 <InlineMath math="x = 0" /> の温度を時間とともに与える問題では、<InlineMath math="e^{-x\sqrt{s}}" /> の逆変換が必要になります。補誤差関数を <InlineMath math="\mathrm{erfc}(z) = 1 - \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_z^\infty e^{-v^2}dv" /> とします。
+                半無限の棒 <InlineMath math="x > 0" /> で、端 <InlineMath math="x = 0" /> の温度を時間とともに与える問題では、<InlineMath math="e^{-x\sqrt{s}}" /> の逆変換が必要になります。補誤差関数を <InlineMath math="\displaystyle \mathrm{erfc}(z) = 1 - \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_z^\infty e^{-v^2}dv" /> とします。
             </p>
 
             <ContentBox type="proposition" title="Proposition 8.4-1 (半無限熱核と誤差関数の変換)">
@@ -72,13 +72,13 @@ export default function LaplacePDESection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>積分 <InlineMath math="I(a)" /> の計算</b>：<InlineMath math="a \ge 0" /> で <InlineMath math="I(a) = \int_0^\infty e^{-u^2 - a^2/u^2}du" /> とおく。<InlineMath math="I(0) = \sqrt{\pi}/2" /> であり、優収束定理（優関数 <InlineMath math="e^{-u^2}" />）から <InlineMath math="I" /> は <InlineMath math="a = 0" /> で連続である。<InlineMath math="a > 0" /> では積分記号下で微分でき、<InlineMath math="v = a/u" /> と置換すると</p>
+                <p><b>積分 <InlineMath math="I(a)" /> の計算</b>：<InlineMath math="a \ge 0" /> で <InlineMath math="\displaystyle I(a) = \int_0^\infty e^{-u^2 - a^2/u^2}du" /> とおく。<InlineMath math="I(0) = \sqrt{\pi}/2" /> であり、優収束定理（優関数 <InlineMath math="e^{-u^2}" />）から <InlineMath math="I" /> は <InlineMath math="a = 0" /> で連続である。<InlineMath math="a > 0" /> では積分記号下で微分でき、<InlineMath math="v = a/u" /> と置換すると</p>
                 <BlockMath math="I'(a) = -\int_0^\infty\frac{2a}{u^2}e^{-u^2 - a^2/u^2}du = -2I(a)" />
                 <p>となる。よって <InlineMath math="I(a) = Ce^{-2a}" /> であり、<InlineMath math="a \to +0" /> として <InlineMath math="I(a) = \frac{\sqrt{\pi}}{2}e^{-2a}" /> を得る。</p>
                 <p><b>前半</b>：<InlineMath math="t = x^2/(4u^2)" /> と置換すると <InlineMath math="|dt| = \frac{x^2}{2u^3}du" />、<InlineMath math="t^{-3/2} = \frac{8u^3}{x^3}" /> なので、<InlineMath math="a = x\sqrt{s}/2" /> として</p>
                 <BlockMath math="\int_0^\infty k(x, t)e^{-st}dt = \frac{2}{\sqrt{\pi}}I(a) = e^{-x\sqrt{s}}" />
                 <p>である。</p>
-                <p><b>後半</b>：<InlineMath math="\frac{d}{dt}\mathrm{erfc}\frac{x}{2\sqrt{t}} = -\frac{2}{\sqrt{\pi}}e^{-x^2/(4t)}\cdot\frac{d}{dt}\frac{x}{2\sqrt{t}} = k(x, t)" /> であり、<InlineMath math="t \to +0" /> で <InlineMath math="\mathrm{erfc}(x/(2\sqrt{t})) \to 0" /> なので、<InlineMath math="\mathrm{erfc}(x/(2\sqrt{t})) = \int_0^tk(x, \tau)\,d\tau" /> である。<InlineMath math="k(x, \cdot)" /> は有界連続なので、積分法則（Proposition 6.2-2）から主張が従う。</p>
+                <p><b>後半</b>：<InlineMath math="\frac{d}{dt}\mathrm{erfc}\frac{x}{2\sqrt{t}} = -\frac{2}{\sqrt{\pi}}e^{-x^2/(4t)}\cdot\frac{d}{dt}\frac{x}{2\sqrt{t}} = k(x, t)" /> であり、<InlineMath math="t \to +0" /> で <InlineMath math="\mathrm{erfc}(x/(2\sqrt{t})) \to 0" /> なので、<InlineMath math="\displaystyle \mathrm{erfc}(x/(2\sqrt{t})) = \int_0^tk(x, \tau)\,d\tau" /> である。<InlineMath math="k(x, \cdot)" /> は有界連続なので、積分法則（Proposition 6.2-2）から主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

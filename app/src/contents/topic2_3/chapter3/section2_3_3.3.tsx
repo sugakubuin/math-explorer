@@ -28,13 +28,13 @@ export default function Section2_3_3_3() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.3-1 (コーシー列でない例)">
-                <p>調和級数の部分和 <InlineMath math="S_n = \sum_{k=1}^n 1/k" /> は、</p>
+                <p>調和級数の部分和 <InlineMath math="\displaystyle S_n = \sum_{k=1}^n 1/k" /> は、</p>
                 <BlockMath math="|S_{2n} - S_n| = \sum_{k=n+1}^{2n} \dfrac{1}{k} \ge n \cdot \dfrac{1}{2n} = \dfrac{1}{2}" />
                 <p className="mt-2"><InlineMath math="\varepsilon = 1/2" /> に対して、どんな <InlineMath math="N" /> をとっても <InlineMath math="m = 2N" />、<InlineMath math="n = N" /> で <InlineMath math="|S_m - S_n| \ge \varepsilon" /> となるので、<InlineMath math="\{S_n\}" /> はコーシー列でない。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.3-2 (コーシー列の確認)">
-                <p><InlineMath math="a_n = \sum_{k=1}^n 1/k^2" /> について、<InlineMath math="m > n" /> のとき</p>
+                <p><InlineMath math="\displaystyle a_n = \sum_{k=1}^n 1/k^2" /> について、<InlineMath math="m > n" /> のとき</p>
                 <BlockMath math="\begin{aligned} |a_m - a_n| &= \sum_{k=n+1}^m \dfrac{1}{k^2} \\ &\le \sum_{k=n+1}^m \dfrac{1}{k(k-1)} = \dfrac{1}{n} - \dfrac{1}{m} < \dfrac{1}{n} \end{aligned}" />
                 <p className="mt-2"><InlineMath math="N > 1/\varepsilon" /> をとれば <InlineMath math="m > n \ge N" /> のとき <InlineMath math="|a_m - a_n| < \varepsilon" /> となるので、コーシー列である。</p>
             </ContentBox>

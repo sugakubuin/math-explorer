@@ -26,7 +26,7 @@ export default function LebesgueDecomposition() {
             <ContentBox type="proof" title="Proof">
                 <p>存在を示す。<InlineMath math="\rho = \mu + \nu" /> は <InlineMath math="\sigma" />-有限で、<InlineMath math="\mu \ll \rho" />、<InlineMath math="\nu \ll \rho" /> である。ラドン＝ニコディムの定理（Theorem 7.3-1）より <InlineMath math="f = d\mu/d\rho" /> をとり、<InlineMath math="A = \{f > 0\}" />、<InlineMath math="B = \{f = 0\}" /> として</p>
                 <BlockMath math="\nu_{ac}(E) = \nu(E \cap A), \quad \nu_s(E) = \nu(E \cap B)" />
-                <p>とおく。<InlineMath math="\nu = \nu_{ac} + \nu_s" /> は明らかである。<InlineMath math="\mu(B) = \int_B f \, d\rho = 0" /> かつ <InlineMath math="\nu_s(A) = 0" /> なので、<InlineMath math="\nu_s \perp \mu" /> である。<InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="\int_E f \, d\rho = 0" /> なので、<InlineMath math="E" /> 上 <InlineMath math="\rho" />-a.e. で <InlineMath math="f = 0" />（Corollary 3.2-1）、すなわち <InlineMath math="\rho(E \cap A) = 0" /> である。<InlineMath math="\nu \le \rho" /> より <InlineMath math="\nu_{ac}(E) = \nu(E \cap A) = 0" /> となり、<InlineMath math="\nu_{ac} \ll \mu" /> である。</p>
+                <p>とおく。<InlineMath math="\nu = \nu_{ac} + \nu_s" /> は明らかである。<InlineMath math="\displaystyle \mu(B) = \int_B f \, d\rho = 0" /> かつ <InlineMath math="\nu_s(A) = 0" /> なので、<InlineMath math="\nu_s \perp \mu" /> である。<InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="\displaystyle \int_E f \, d\rho = 0" /> なので、<InlineMath math="E" /> 上 <InlineMath math="\rho" />-a.e. で <InlineMath math="f = 0" />（Corollary 3.2-1）、すなわち <InlineMath math="\rho(E \cap A) = 0" /> である。<InlineMath math="\nu \le \rho" /> より <InlineMath math="\nu_{ac}(E) = \nu(E \cap A) = 0" /> となり、<InlineMath math="\nu_{ac} \ll \mu" /> である。</p>
                 <p>一意性を示す。<InlineMath math="\nu = \nu_{ac}' + \nu_s'" /> を別の分解とし、<InlineMath math="\nu_s" />、<InlineMath math="\nu_s'" /> がそれぞれ <InlineMath math="\mu" />-零集合 <InlineMath math="B" />、<InlineMath math="B'" /> に集中しているとする。<InlineMath math="Z = B \cup B'" /> は <InlineMath math="\mu(Z) = 0" /> をみたすので、<InlineMath math="\nu_{ac}(E \cap Z) = \nu_{ac}'(E \cap Z) = 0" /> であり、<InlineMath math="\nu_s(E \setminus Z) = \nu_s'(E \setminus Z) = 0" /> である。よって</p>
                 <BlockMath math="\nu_s(E) = \nu_s(E \cap Z) = \nu(E \cap Z) = \nu_s'(E \cap Z) = \nu_s'(E)" />
                 <p>であり、同様に <InlineMath math="\nu_{ac}(E) = \nu(E \setminus Z) = \nu_{ac}'(E)" /> である。</p>
@@ -44,7 +44,7 @@ export default function LebesgueDecomposition() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.4-2 (可算個の原子をもつ測度の分解)">
-                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="\nu = \sum_{n \ge 1} 2^{-n} \delta_{1/n} + \lambda" /> とする。第1項は可算集合 <InlineMath math="D = \{1/n \mid n \ge 1\}" /> に集中し、<InlineMath math="\lambda(D) = 0" /> なので <InlineMath math="\lambda" /> と相互特異である。第2項は <InlineMath math="\lambda" /> 自身なので絶対連続である。よって</p>
+                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="\displaystyle \nu = \sum_{n \ge 1} 2^{-n} \delta_{1/n} + \lambda" /> とする。第1項は可算集合 <InlineMath math="D = \{1/n \mid n \ge 1\}" /> に集中し、<InlineMath math="\lambda(D) = 0" /> なので <InlineMath math="\lambda" /> と相互特異である。第2項は <InlineMath math="\lambda" /> 自身なので絶対連続である。よって</p>
                 <BlockMath math="\nu_s = \sum_{n \ge 1} 2^{-n} \delta_{1/n}, \quad \nu_{ac} = \lambda" />
                 <p>であり、<InlineMath math="\nu_s([0, 1]) = 1" />、<InlineMath math="\nu_{ac}([0, 1]) = 1" /> である。証明の構成でも、<InlineMath math="B = \{f = 0\}" /> は（<InlineMath math="\rho" />-零集合を除いて）<InlineMath math="D" /> になる。</p>
             </ContentBox>
@@ -108,7 +108,7 @@ export default function LebesgueDecomposition() {
             </p>
 
             <ContentBox type="remark" title="測度の3分解とスペクトル理論">
-                <p><InlineMath math="\mathbb{R}" /> 上の <InlineMath math="\sigma" />-有限なボレル測度 <InlineMath math="\nu" /> は、ルベーグ測度に関して <InlineMath math="\nu = \nu_{ac} + \nu_s" /> と分解され、さらに特異部分は原子の集まりである部分 <InlineMath math="\nu_{pp} = \sum_x \nu(\{x\}) \delta_x" /> と、原子をもたない部分 <InlineMath math="\nu_{sc}" /> に分かれます（原子は高々可算個です）。こうして <InlineMath math="\nu = \nu_{pp} + \nu_{ac} + \nu_{sc}" />（原子部分、絶対連続部分、連続特異部分）が得られます。カントール測度は <InlineMath math="\nu_{sc}" /> の典型例です。この3分解は、量子力学の作用素のスペクトルを、束縛状態（固有値）に対応する点スペクトル、散乱状態に対応する絶対連続スペクトル、特異連続スペクトルに分類するときに使われます。</p>
+                <p><InlineMath math="\mathbb{R}" /> 上の <InlineMath math="\sigma" />-有限なボレル測度 <InlineMath math="\nu" /> は、ルベーグ測度に関して <InlineMath math="\nu = \nu_{ac} + \nu_s" /> と分解され、さらに特異部分は原子の集まりである部分 <InlineMath math="\displaystyle \nu_{pp} = \sum_x \nu(\{x\}) \delta_x" /> と、原子をもたない部分 <InlineMath math="\nu_{sc}" /> に分かれます（原子は高々可算個です）。こうして <InlineMath math="\nu = \nu_{pp} + \nu_{ac} + \nu_{sc}" />（原子部分、絶対連続部分、連続特異部分）が得られます。カントール測度は <InlineMath math="\nu_{sc}" /> の典型例です。この3分解は、量子力学の作用素のスペクトルを、束縛状態（固有値）に対応する点スペクトル、散乱状態に対応する絶対連続スペクトル、特異連続スペクトルに分類するときに使われます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.4 のまとめ">

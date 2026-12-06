@@ -24,7 +24,7 @@ export default function MovingEndpointExamples() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>E-L 方程式と右端の条件は、左端の近くで 0 となる変分方向に Theorem 3.2-1 の証明を適用すれば得られる。左端については、右端の近くで 0 となる変分方向 <InlineMath math="\eta" /> をとり、左の交点 <InlineMath math="a(\varepsilon)" /> を陰関数定理で定める。Theorem 3.2-1 の Step 1 と同様に <InlineMath math="\eta(a) = (\psi' - u')a'(0)" /> である。<InlineMath math="\Phi(\varepsilon) = \int_{a(\varepsilon)}^b F(x, u_\varepsilon, u_\varepsilon')\,dx" /> の微分では下端の変化が負の符号で現れ、部分積分の境界項も <InlineMath math="-F_{u'}\eta|_{x = a}" /> になるので</p>
+                <p>E-L 方程式と右端の条件は、左端の近くで 0 となる変分方向に Theorem 3.2-1 の証明を適用すれば得られる。左端については、右端の近くで 0 となる変分方向 <InlineMath math="\eta" /> をとり、左の交点 <InlineMath math="a(\varepsilon)" /> を陰関数定理で定める。Theorem 3.2-1 の Step 1 と同様に <InlineMath math="\eta(a) = (\psi' - u')a'(0)" /> である。<InlineMath math="\displaystyle \Phi(\varepsilon) = \int_{a(\varepsilon)}^b F(x, u_\varepsilon, u_\varepsilon')\,dx" /> の微分では下端の変化が負の符号で現れ、部分積分の境界項も <InlineMath math="-F_{u'}\eta|_{x = a}" /> になるので</p>
                 <BlockMath math="\begin{aligned} \Phi'(0) &= -F\big|_a\,a'(0) - F_{u'}\big|_a\,\eta(a) \\ &= -a'(0)\big[F + (\psi' - u')F_{u'}\big]_{x = a} \end{aligned}" />
                 <p>である。<InlineMath math="\eta(a) \ne 0" /> の変分方向では <InlineMath math="a'(0) \ne 0" /> なので、<InlineMath math="\Phi'(0) = 0" /> から左端の条件を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

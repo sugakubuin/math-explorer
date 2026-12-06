@@ -14,11 +14,11 @@ export default function LeibnizIntegralRule() {
             <h2 className="text-2xl font-bold mt-8 mb-6">パラメータ依存積分の連続性</h2>
 
             <p>
-                パラメータを含む積分 <InlineMath math="F(t) = \int_a^bf(x, t)\,dx" /> の性質を調べます。まず、連続性を確認します。
+                パラメータを含む積分 <InlineMath math="\displaystyle F(t) = \int_a^bf(x, t)\,dx" /> の性質を調べます。まず、連続性を確認します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 10.4-1 (パラメータ依存積分の連続性)">
-                <p><InlineMath math="f(x, t)" /> が <InlineMath math="[a, b] \times [\alpha, \beta]" /> 上で連続ならば、<InlineMath math="F(t) = \int_a^bf(x, t)\,dx" /> は <InlineMath math="[\alpha, \beta]" /> 上で連続である。</p>
+                <p><InlineMath math="f(x, t)" /> が <InlineMath math="[a, b] \times [\alpha, \beta]" /> 上で連続ならば、<InlineMath math="\displaystyle F(t) = \int_a^bf(x, t)\,dx" /> は <InlineMath math="[\alpha, \beta]" /> 上で連続である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -43,7 +43,7 @@ export default function LeibnizIntegralRule() {
                 <BlockMath math="D = \{ (x, t) \mid a \leq x \leq b, \alpha \leq t \leq \beta \}" />
                 <p className="mt-2">上で定義された2変数関数 <InlineMath math="f(x, t)" /> とそれに関するパラメータ <InlineMath math="t" /> の偏導関数 <InlineMath math="\frac{\partial f}{\partial t}(x, t)" /> が、<InlineMath math="D" /> 上でともに<strong>連続</strong>であるとする。</p>
                 <p className="mt-4">
-                    このとき、積分関数 <InlineMath math="F(t) = \int_a^b f(x, t) dx" /> は区間 <InlineMath math="[\alpha, \beta]" /> 上で <InlineMath math="t" /> について微分可能であり、その導関数は次のように積分の中に微分記号を入れた形で与えられる。
+                    このとき、積分関数 <InlineMath math="\displaystyle F(t) = \int_a^b f(x, t) dx" /> は区間 <InlineMath math="[\alpha, \beta]" /> 上で <InlineMath math="t" /> について微分可能であり、その導関数は次のように積分の中に微分記号を入れた形で与えられる。
                 </p>
                 <BlockMath math="\frac{d}{dt} F(t) = \frac{d}{dt} \left( \int_a^b f(x, t) dx \right) = \int_a^b \frac{\partial f}{\partial t}(x, t) dx" />
             </ContentBox>
@@ -90,7 +90,7 @@ export default function LeibnizIntegralRule() {
             <ContentBox type="example" title="Example 10.4-2 (ガウス積分の計算)">
                 <BlockMath math="F(t) = \left(\int_0^te^{-x^2}\,dx\right)^2" />
                 <BlockMath math="G(t) = \int_0^1\frac{e^{-t^2(1 + x^2)}}{1 + x^2}\,dx" />
-                <p>とおく。<InlineMath math="F'(t) = 2e^{-t^2}\int_0^te^{-x^2}\,dx" /> である。ライプニッツ則により</p>
+                <p>とおく。<InlineMath math="\displaystyle F'(t) = 2e^{-t^2}\int_0^te^{-x^2}\,dx" /> である。ライプニッツ則により</p>
                 <BlockMath math="G'(t) = -2te^{-t^2}\int_0^1e^{-t^2x^2}\,dx = -2e^{-t^2}\int_0^te^{-u^2}\,du" />
                 <p className="mt-2">（<InlineMath math="u = tx" />）であるから、<InlineMath math="F' + G' = 0" /> であり、<InlineMath math="F + G" /> は定数である。</p>
                 <BlockMath math="F(0) + G(0) = 0 + \int_0^1\frac{dx}{1 + x^2} = \frac{\pi}{4}" />
@@ -113,24 +113,24 @@ export default function LeibnizIntegralRule() {
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        ある <InlineMath math="t_0 \in [\alpha, \beta]" /> に対して、広義積分 <InlineMath math="\int_a^\infty f(x, t_0) dx" /> が収束する。
+                        ある <InlineMath math="t_0 \in [\alpha, \beta]" /> に対して、広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x, t_0) dx" /> が収束する。
                     </li>
                     <li>
-                        偏導関数の広義積分 <InlineMath math="\int_a^\infty \frac{\partial f}{\partial t}(x, t) dx" /> が、<InlineMath math="t \in [\alpha, \beta]" /> に対して<strong>一様絶対に収束</strong>する。（パラメータが動いても、共通の積分のしっぽの評価 <InlineMath math="\varepsilon" /> で抑え込める優関数 <InlineMath math="M(x)" /> が存在すること）
+                        偏導関数の広義積分 <InlineMath math="\displaystyle \int_a^\infty \frac{\partial f}{\partial t}(x, t) dx" /> が、<InlineMath math="t \in [\alpha, \beta]" /> に対して<strong>一様絶対に収束</strong>する。（パラメータが動いても、共通の積分のしっぽの評価 <InlineMath math="\varepsilon" /> で抑え込める優関数 <InlineMath math="M(x)" /> が存在すること）
                     </li>
                 </ol>
                 <p className="mt-4">
-                    このとき、元の広義積分 <InlineMath math="F(t) = \int_a^\infty f(x, t) dx" /> も一様に収束して連続関数となり、かつ微分記号を積分の内側に入れてよい。
+                    このとき、元の広義積分 <InlineMath math="\displaystyle F(t) = \int_a^\infty f(x, t) dx" /> も一様に収束して連続関数となり、かつ微分記号を積分の内側に入れてよい。
                 </p>
                 <BlockMath math="\frac{d}{dt} \int_a^\infty f(x, t) dx = \int_a^\infty \frac{\partial f}{\partial t}(x, t) dx" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="F_n(t) = \int_a^{a + n}f(x, t)\,dx" /> とおく。有限区間のライプニッツ則（Theorem 10.4-2）により、<InlineMath math="F_n" /> は微分可能で</p>
+                <p><InlineMath math="\displaystyle F_n(t) = \int_a^{a + n}f(x, t)\,dx" /> とおく。有限区間のライプニッツ則（Theorem 10.4-2）により、<InlineMath math="F_n" /> は微分可能で</p>
                 <BlockMath math="F_n'(t) = \int_a^{a+n}\frac{\partial f}{\partial t}(x, t)\,dx" />
                 <p className="mt-2">である。仮定 2 により、<InlineMath math="F_n'" /> は <InlineMath math="[\alpha, \beta]" /> 上で</p>
                 <BlockMath math="G(t) = \int_a^{\infty}\frac{\partial f}{\partial t}(x, t)\,dx" />
-                <p className="mt-2">に一様収束する。また、仮定 1 により <InlineMath math="F_n(t_0)" /> は収束する。したがって、Theorem 7.4-1 により <InlineMath math="F_n" /> は一様収束し、その極限 <InlineMath math="F(t) = \int_a^{\infty}f(x, t)\,dx" /> は微分可能で <InlineMath math="F' = \lim F_n' = G" /> となる。</p>
+                <p className="mt-2">に一様収束する。また、仮定 1 により <InlineMath math="F_n(t_0)" /> は収束する。したがって、Theorem 7.4-1 により <InlineMath math="F_n" /> は一様収束し、その極限 <InlineMath math="\displaystyle F(t) = \int_a^{\infty}f(x, t)\,dx" /> は微分可能で <InlineMath math="F' = \lim F_n' = G" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -149,7 +149,7 @@ export default function LeibnizIntegralRule() {
 
             <ContentBox type="example" title="Example 10.4-3 (パラメータ微分を用いた計算)">
                 <p>
-                    パラメータ <InlineMath math="t > 0" /> を持つ積分関数 <InlineMath math="I(t) = \int_0^\infty e^{-tx} dx" /> を考える。
+                    パラメータ <InlineMath math="t > 0" /> を持つ積分関数 <InlineMath math="\displaystyle I(t) = \int_0^\infty e^{-tx} dx" /> を考える。
                 </p>
                 <p className="mt-4">普通に積分すると、</p>
                 <BlockMath math="I(t) = \left[ -\frac{1}{t} e^{-tx} \right]_0^\infty = \frac{1}{t}" />
@@ -160,7 +160,7 @@ export default function LeibnizIntegralRule() {
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
                         左辺はライプニッツ則により積分記号内で偏微分：<br />
-                        <InlineMath math="\frac{d}{dt} \int_0^\infty e^{-tx} dx = \int_0^\infty \frac{\partial}{\partial t} (e^{-tx}) dx = \int_0^\infty (-x)e^{-tx} dx" />
+                        <InlineMath math="\displaystyle \frac{d}{dt} \int_0^\infty e^{-tx} dx = \int_0^\infty \frac{\partial}{\partial t} (e^{-tx}) dx = \int_0^\infty (-x)e^{-tx} dx" />
                     </li>
                     <li>
                         右辺は単なる関数の微分：<br />
@@ -172,7 +172,7 @@ export default function LeibnizIntegralRule() {
                 </p>
                 <BlockMath math="\int_0^\infty x e^{-tx} dx = \frac{1}{t^2}" />
                 <p className="mt-4">
-                    これをさらに <InlineMath math="t" /> で微分し続けると、<InlineMath math="\int_0^\infty x^2 e^{-tx} dx = \frac{2}{t^3}" />、そして一般に
+                    これをさらに <InlineMath math="t" /> で微分し続けると、<InlineMath math="\displaystyle \int_0^\infty x^2 e^{-tx} dx = \frac{2}{t^3}" />、そして一般に
                 </p>
                 <BlockMath math="\int_0^\infty x^n e^{-tx} dx = \frac{n!}{t^{n+1}}" />
                 <p>
@@ -182,7 +182,7 @@ export default function LeibnizIntegralRule() {
 
             <ContentBox type="example" title="Example 10.4-4 (ガウス積分のパラメータ微分)">
                 <BlockMath math="I(t) = \int_0^{\infty}e^{-tx^2}\,dx = \frac{1}{2}\sqrt{\frac{\pi}{t}}" />
-                <p>(<InlineMath math="t > 0" />) である（<InlineMath math="u = \sqrt{t}\,x" /> と置換して Example 10.4-2 の結果を用いる）。<InlineMath math="t \ge t_0 > 0" /> では <InlineMath math="|x^2e^{-tx^2}| \le x^2e^{-t_0x^2}" /> であり、<InlineMath math="\int_R^{\infty}x^2e^{-t_0x^2}\,dx \to 0" /> (<InlineMath math="R \to \infty" />) であるから、</p>
+                <p>(<InlineMath math="t > 0" />) である（<InlineMath math="u = \sqrt{t}\,x" /> と置換して Example 10.4-2 の結果を用いる）。<InlineMath math="t \ge t_0 > 0" /> では <InlineMath math="|x^2e^{-tx^2}| \le x^2e^{-t_0x^2}" /> であり、<InlineMath math="\displaystyle \int_R^{\infty}x^2e^{-t_0x^2}\,dx \to 0" /> (<InlineMath math="R \to \infty" />) であるから、</p>
                 <BlockMath math="\int_0^{\infty}\frac{\partial}{\partial t}e^{-tx^2}\,dx" />
                 <p className="mt-2">は <InlineMath math="t" /> について一様に収束する。したがって定理により</p>
                 <BlockMath math="I'(t) = -\int_0^{\infty}x^2e^{-tx^2}\,dx" />

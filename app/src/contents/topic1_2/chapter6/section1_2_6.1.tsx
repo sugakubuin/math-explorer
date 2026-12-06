@@ -38,7 +38,7 @@ export default function DoubleIntegrals() {
             <ContentBox type="remark" title="幾何学的な意味">
                 <p>
                     <InlineMath math="f(x,y) \ge 0" /> のとき、<InlineMath math="f(x_i, y_i) \Delta A_i" /> は「底面積が <InlineMath math="\Delta A_i" />、高さが <InlineMath math="f(x_i, y_i)" /> の細長い直方体の体積」を表します。<br />
-                    これを極限まで足し合わせた二重積分 <InlineMath math="\iint_D f(x, y) \, dx dy" /> は、領域 <InlineMath math="D" /> の上と曲面 <InlineMath math="z = f(x,y)" /> の下で囲まれた<strong>立体の体積</strong>になります。
+                    これを極限まで足し合わせた二重積分 <InlineMath math="\displaystyle \iint_D f(x, y) \, dx dy" /> は、領域 <InlineMath math="D" /> の上と曲面 <InlineMath math="z = f(x,y)" /> の下で囲まれた<strong>立体の体積</strong>になります。
                 </p>
             </ContentBox>
 
@@ -84,8 +84,8 @@ export default function DoubleIntegrals() {
             <ContentBox type="proof" title="Proof （フビニの定理の直感的な説明）">
                 <p>
                     立体の体積を求める操作を考えます。<br />
-                    <InlineMath math="A(x) = \int_c^d f(x,y) \, dy" /> という積分は、<InlineMath math="x" /> をある値で固定して <InlineMath math="yz" /> 平面に平行に立体を切ったときの「切り口の面積」を表します。<br />
-                    したがって、この切り口の面積 <InlineMath math="A(x)" /> を <InlineMath math="x" /> について積分した <InlineMath math="\int_a^b A(x) \, dx" /> が全体の体積になる、というのは高校数学で学ぶ体積の求め方（カヴァリエリの原理）そのものです。
+                    <InlineMath math="\displaystyle A(x) = \int_c^d f(x,y) \, dy" /> という積分は、<InlineMath math="x" /> をある値で固定して <InlineMath math="yz" /> 平面に平行に立体を切ったときの「切り口の面積」を表します。<br />
+                    したがって、この切り口の面積 <InlineMath math="A(x)" /> を <InlineMath math="x" /> について積分した <InlineMath math="\displaystyle \int_a^b A(x) \, dx" /> が全体の体積になる、というのは高校数学で学ぶ体積の求め方（カヴァリエリの原理）そのものです。
                     切る方向を <InlineMath math="y" /> 軸に垂直にしても同じ結果になるため、積分順序が交換できます。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

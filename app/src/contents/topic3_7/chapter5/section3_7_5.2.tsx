@@ -24,7 +24,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="h" /> はボレル可測である。離散型では <InlineMath math="h = \sum_{y \in S_Y} h(y) 1_{\{y\}}" /> がボレル可測関数の各点収束極限であることから、密度の場合はトネリの定理により <InlineMath math="y \mapsto \int x f(x, y)\,dx" /> と <InlineMath math="f_Y" /> が可測であることから従う。よってボレル集合 <InlineMath math="C" /> について <InlineMath math="Z^{-1}(C) = Y^{-1}(h^{-1}(C)) \in \sigma(Y)" /> である。可積分性は Theorem 5.1-1 と Proposition 5.1-1 で示した。</p>
+                <p>(1) <InlineMath math="h" /> はボレル可測である。離散型では <InlineMath math="\displaystyle h = \sum_{y \in S_Y} h(y) 1_{\{y\}}" /> がボレル可測関数の各点収束極限であることから、密度の場合はトネリの定理により <InlineMath math="y \mapsto \int x f(x, y)\,dx" /> と <InlineMath math="f_Y" /> が可測であることから従う。よってボレル集合 <InlineMath math="C" /> について <InlineMath math="Z^{-1}(C) = Y^{-1}(h^{-1}(C)) \in \sigma(Y)" /> である。可積分性は Theorem 5.1-1 と Proposition 5.1-1 で示した。</p>
                 <p>(2) <InlineMath math="\sigma(Y)" /> の元は <InlineMath math="G = \{Y \in B\}" />（<InlineMath math="B" /> はボレル集合）の形なので、Theorem 5.1-1 と Proposition 5.1-1 そのものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -59,7 +59,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
                 <p>(2) <InlineMath math="\mathcal{G} = \mathcal{F}" />（すべてを知っている）なら、<InlineMath math="Z = X" /> が 2 条件を満たすので <InlineMath math="E[X \mid \mathcal{F}] = X" /> である。</p>
                 <p>(3) <InlineMath math="\Omega" /> が正の確率をもつ事象 <InlineMath math="B_1, \ldots, B_k" /> に分割され、<InlineMath math="\mathcal{G}" /> がそれらの和集合全体のとき</p>
                 <BlockMath math="E[X \mid \mathcal{G}] = \sum_{i=1}^k E[X \mid B_i]\,1_{B_i}" />
-                <p>である。実際、右辺 <InlineMath math="Z" /> は各 <InlineMath math="B_i" /> の上で定数なので <InlineMath math="\mathcal{G}" />-可測であり、<InlineMath math="G = \bigcup_{i \in J} B_i" /> について</p>
+                <p>である。実際、右辺 <InlineMath math="Z" /> は各 <InlineMath math="B_i" /> の上で定数なので <InlineMath math="\mathcal{G}" />-可測であり、<InlineMath math="\displaystyle G = \bigcup_{i \in J} B_i" /> について</p>
                 <BlockMath math="\begin{aligned} E[Z 1_G] &= \sum_{i \in J} E[X \mid B_i]P(B_i) \\ &= \sum_{i \in J} E[X 1_{B_i}] = E[X 1_G] \end{aligned}" />
                 <p>となる。</p>
             </ContentBox>
@@ -83,7 +83,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">存在と一意性</h2>
 
             <p className="leading-relaxed">
-                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、3-3 測度論のラドン＝ニコディムの定理（3-3 Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
+                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、3-3 測度論のラドン＝ニコディムの定理（3-3 Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\displaystyle \nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (条件付き期待値の存在と一意性)">
@@ -109,8 +109,8 @@ export default function GeneralDefinitionOfConditionalExpectation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(i) <InlineMath math="Z = 1_G" />（<InlineMath math="G \in \sigma(Y)" />）の場合。<InlineMath math="G = \{Y \in B\}" /> となるボレル集合 <InlineMath math="B" /> があるので、<InlineMath math="h = 1_B" /> とすれば <InlineMath math="Z = h(Y)" /> である。</p>
-                <p>(ii) <InlineMath math="Z" /> が値を有限個しかとらない場合。<InlineMath math="Z = \sum_i a_i 1_{G_i}" />（<InlineMath math="G_i \in \sigma(Y)" />）と書けるので、(i) の関数の 1 次結合をとればよい。</p>
-                <p>(iii) 一般の場合。3-3 Theorem 2.3-1 の近似により、<InlineMath math="\sigma(Y)" />-可測で有限個の値をとる <InlineMath math="Z_n" /> を、<InlineMath math="Z_n \to Z" /> が各点で成り立つようにとれる（<InlineMath math="Z^+" /> と <InlineMath math="Z^-" /> をそれぞれ近似する）。(ii) より <InlineMath math="Z_n = h_n(Y)" /> となるボレル関数 <InlineMath math="h_n" /> がある。<InlineMath math="L = \{y : \lim_n h_n(y) \text{ が存在する}\}" /> はボレル集合であり、</p>
+                <p>(ii) <InlineMath math="Z" /> が値を有限個しかとらない場合。<InlineMath math="\displaystyle Z = \sum_i a_i 1_{G_i}" />（<InlineMath math="G_i \in \sigma(Y)" />）と書けるので、(i) の関数の 1 次結合をとればよい。</p>
+                <p>(iii) 一般の場合。3-3 Theorem 2.3-1 の近似により、<InlineMath math="\sigma(Y)" />-可測で有限個の値をとる <InlineMath math="Z_n" /> を、<InlineMath math="Z_n \to Z" /> が各点で成り立つようにとれる（<InlineMath math="Z^+" /> と <InlineMath math="Z^-" /> をそれぞれ近似する）。(ii) より <InlineMath math="Z_n = h_n(Y)" /> となるボレル関数 <InlineMath math="h_n" /> がある。<InlineMath math="\displaystyle L = \{y : \lim_n h_n(y) \text{ が存在する}\}" /> はボレル集合であり、</p>
                 <BlockMath math="h(y) = \begin{cases} \lim_n h_n(y) & (y \in L) \\ 0 & (y \notin L) \end{cases}" />
                 <p>はボレル可測である。各 <InlineMath math="\omega" /> について <InlineMath math="h_n(Y(\omega)) = Z_n(\omega) \to Z(\omega)" /> なので <InlineMath math="Y(\omega) \in L" /> であり、<InlineMath math="h(Y(\omega)) = Z(\omega)" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

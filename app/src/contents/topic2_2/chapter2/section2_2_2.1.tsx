@@ -20,7 +20,11 @@ export default function RolleTheorem() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-1 (極大値・極小値)">
-                <p>関数 <InlineMath math="f" /> が <InlineMath math="c" /> を含む区間で定義されているとする。<InlineMath math="c" /> のある近傍（<InlineMath math="\delta > 0" /> に対する <InlineMath math="|x - c| < \delta" />）で常に <InlineMath math="f(x) \leq f(c)" /> が成り立つとき、<InlineMath math="f(c)" /> を <InlineMath math="f" /> の<b>極大値（local maximum）</b>といい、<InlineMath math="f(x) \geq f(c)" /> が成り立つとき<b>極小値（local minimum）</b>という。両者をあわせて<b>極値（extremum）</b>という。</p>
+                <p>関数 <InlineMath math="f" /> が <InlineMath math="c" /> を含む区間で定義されているとする。<InlineMath math="c" /> のある近傍（<InlineMath math="\delta > 0" /> に対する <InlineMath math="|x - c| < \delta" />）で常に</p>
+                <BlockMath math="f(x) \leq f(c)" />
+                <p>が成り立つとき、<InlineMath math="f(c)" /> を <InlineMath math="f" /> の<b>極大値（local maximum）</b>といい、</p>
+                <BlockMath math="f(x) \geq f(c)" />
+                <p>が成り立つとき<b>極小値（local minimum）</b>という。両者をあわせて<b>極値（extremum）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.1-1 (三次関数の極値)">
@@ -56,14 +60,14 @@ export default function RolleTheorem() {
                 </p>
                 <BlockMath math="\frac{f(c + h) - f(c)}{h} \leq 0 \quad (\text{分子} \leq 0, \text{分母} > 0)" />
                 <p className="leading-relaxed">
-                    よって <InlineMath math="\lim_{h \to 0+} \frac{f(c+h) - f(c)}{h} \leq 0" /> である。
+                    よって <InlineMath math="\displaystyle \lim_{h \to 0+} \frac{f(c+h) - f(c)}{h} \leq 0" /> である。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <strong>左側（<InlineMath math="h < 0" />）：</strong>
                 </p>
                 <BlockMath math="\frac{f(c + h) - f(c)}{h} \geq 0 \quad (\text{分子} \leq 0, \text{分母} < 0)" />
                 <p className="leading-relaxed">
-                    よって <InlineMath math="\lim_{h \to 0-} \frac{f(c+h) - f(c)}{h} \geq 0" /> である。
+                    よって <InlineMath math="\displaystyle \lim_{h \to 0-} \frac{f(c+h) - f(c)}{h} \geq 0" /> である。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <InlineMath math="f" /> が <InlineMath math="c" /> で微分可能であるから、左側極限と右側極限は等しく <InlineMath math="f'(c)" /> に一致する。
@@ -104,7 +108,9 @@ export default function RolleTheorem() {
                     <li><InlineMath math="f(a) = f(b)" /></li>
                 </ol>
                 <p className="leading-relaxed mt-2">
-                    このとき、ある <InlineMath math="c \in (a, b)" /> が存在して <InlineMath math="f'(c) = 0" /> が成り立つ。
+                    このとき、ある <InlineMath math="c \in (a, b)" /> が存在して</p>
+                <BlockMath math="f'(c) = 0" />
+                <p>が成り立つ。
                 </p>
             </ContentBox>
 

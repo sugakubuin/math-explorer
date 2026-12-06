@@ -28,7 +28,7 @@ export default function EpsilonDeltaContinuity() {
                     これは極限の定義（Definition 1.1-1）と似ているが、次の2点が異なる。
                 </p>
                 <ul className="list-disc pl-6 space-y-1 mt-2">
-                    <li>極限値 <InlineMath math="L" /> が <InlineMath math="f(a)" /> そのものである（つまり <InlineMath math="\lim_{x \to a} f(x) = f(a)" />）。</li>
+                    <li>極限値 <InlineMath math="L" /> が <InlineMath math="f(a)" /> そのものである（つまり <InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" />）。</li>
                     <li><InlineMath math="0 < |x - a|" /> ではなく <InlineMath math="|x - a| < \delta" />（<InlineMath math="x = a" /> を含む）。ただし <InlineMath math="x = a" /> のときは <InlineMath math="|f(a) - f(a)| = 0 < \varepsilon" /> は自動的に成り立つため、実質的には <InlineMath math="x \neq a" /> の場合が重要である。</li>
                 </ul>
             </ContentBox>
@@ -48,7 +48,7 @@ export default function EpsilonDeltaContinuity() {
             </p>
 
             <ContentBox type="remark" title="連続であるための3つの条件">
-                <p><InlineMath math="f" /> が <InlineMath math="a" /> で連続であるとは、(i) <InlineMath math="f(a)" /> が定義されている、(ii) <InlineMath math="\lim_{x \to a} f(x)" /> が存在する、(iii) その値が <InlineMath math="f(a)" /> に等しい、という3つが同時に成り立つことです。どれか1つでも欠けると連続ではありません。たとえば <InlineMath math="\dfrac{x^2 - 1}{x - 1}" /> は <InlineMath math="x = 1" /> で (i) が、上の階段関数は <InlineMath math="x = 0" /> で (ii) が、後で見る除去可能不連続点では (iii) が破れています。</p>
+                <p><InlineMath math="f" /> が <InlineMath math="a" /> で連続であるとは、(i) <InlineMath math="f(a)" /> が定義されている、(ii) <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在する、(iii) その値が <InlineMath math="f(a)" /> に等しい、という3つが同時に成り立つことです。どれか1つでも欠けると連続ではありません。たとえば <InlineMath math="\dfrac{x^2 - 1}{x - 1}" /> は <InlineMath math="x = 1" /> で (i) が、上の階段関数は <InlineMath math="x = 0" /> で (ii) が、後で見る除去可能不連続点では (iii) が破れています。</p>
             </ContentBox>
 
             <p>
@@ -61,7 +61,7 @@ export default function EpsilonDeltaContinuity() {
                 </p>
                 <p className="leading-relaxed mt-2">
                     ただし、端点（例えば閉区間 <InlineMath math="[a, b]" /> における <InlineMath math="a" /> や <InlineMath math="b" />）では、片側連続であることを要求する。
-                    すなわち、<InlineMath math="a" /> では右側連続 <InlineMath math="\lim_{x \to a+} f(x) = f(a)" />、<InlineMath math="b" /> では左側連続 <InlineMath math="\lim_{x \to b-} f(x) = f(b)" /> であることとする。
+                    すなわち、<InlineMath math="a" /> では右側連続 <InlineMath math="\displaystyle \lim_{x \to a+} f(x) = f(a)" />、<InlineMath math="b" /> では左側連続 <InlineMath math="\displaystyle \lim_{x \to b-} f(x) = f(b)" /> であることとする。
                 </p>
             </ContentBox>
 
@@ -93,7 +93,7 @@ export default function EpsilonDeltaContinuity() {
 
             <ContentBox type="proof" title="Proof">
                 <p className="leading-relaxed">
-                    (1)〜(3) は <InlineMath math="a" /> での連続性の定義が <InlineMath math="\lim_{x \to a} f(x) = f(a)" /> および <InlineMath math="\lim_{x \to a} g(x) = g(a)" /> を意味するため、
+                    (1)〜(3) は <InlineMath math="a" /> での連続性の定義が <InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> および <InlineMath math="\displaystyle \lim_{x \to a} g(x) = g(a)" /> を意味するため、
                     Theorem 1.2-2 の極限の四則演算の結果をそのまま適用すれば直ちに従う。
                 </p>
                 <p className="leading-relaxed mt-2">
@@ -145,7 +145,7 @@ export default function EpsilonDeltaContinuity() {
             <ContentBox type="definition" title="Definition 1.3-3 (不連続点の分類)">
                 <p>関数 <InlineMath math="f" /> が <InlineMath math="a" /> で連続でないとき、<InlineMath math="a" /> を <InlineMath math="f" /> の<b>不連続点（discontinuity）</b>という。不連続点は次のように分類される：</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li><b>除去可能不連続点（removable discontinuity）</b>：<InlineMath math="\lim_{x \to a} f(x)" /> が存在するが、<InlineMath math="f(a)" /> と一致しない（または <InlineMath math="f(a)" /> が定義されない）。</li>
+                    <li><b>除去可能不連続点（removable discontinuity）</b>：<InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在するが、<InlineMath math="f(a)" /> と一致しない（または <InlineMath math="f(a)" /> が定義されない）。</li>
                     <li><b>跳躍不連続点（jump discontinuity, 第一種不連続点）</b>：右側極限と左側極限がともに存在するが一致しない。</li>
                     <li><b>本質的不連続点（essential discontinuity, 第二種不連続点）</b>：片側極限の少なくとも一方が存在しない。</li>
                 </ul>
@@ -157,21 +157,21 @@ export default function EpsilonDeltaContinuity() {
 
                 <h3 className="text-lg font-semibold mt-4 mb-2">1. 除去可能不連続点</h3>
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to a} f(x)" /> が存在するが、<InlineMath math="f(a)" /> と一致しない（または <InlineMath math="f(a)" /> が未定義）場合である。
+                    <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> が存在するが、<InlineMath math="f(a)" /> と一致しない（または <InlineMath math="f(a)" /> が未定義）場合である。
                 </p>
                 <BlockMath math="f(x) = \begin{cases} \dfrac{x^2 - 1}{x - 1} & (x \neq 1) \\ 0 & (x = 1) \end{cases}" />
                 <p className="leading-relaxed">
-                    この場合、<InlineMath math="\lim_{x \to 1} f(x) = \lim_{x \to 1} (x + 1) = 2" /> であるが <InlineMath math="f(1) = 0 \neq 2" /> であるため、
+                    この場合、<InlineMath math="\displaystyle \lim_{x \to 1} f(x) = \lim_{x \to 1} (x + 1) = 2" /> であるが <InlineMath math="f(1) = 0 \neq 2" /> であるため、
                     <InlineMath math="x = 1" /> は除去可能不連続点である。<InlineMath math="f(1) = 2" /> と再定義すれば連続になる。
                 </p>
 
                 <h3 className="text-lg font-semibold mt-4 mb-2">2. 跳躍不連続点（第一種不連続点）</h3>
                 <p className="leading-relaxed">
-                    左側極限 <InlineMath math="\lim_{x \to a-} f(x)" /> と右側極限 <InlineMath math="\lim_{x \to a+} f(x)" /> はともに存在するが、一致しない場合である。
+                    左側極限 <InlineMath math="\displaystyle \lim_{x \to a-} f(x)" /> と右側極限 <InlineMath math="\displaystyle \lim_{x \to a+} f(x)" /> はともに存在するが、一致しない場合である。
                 </p>
                 <BlockMath math="f(x) = \begin{cases} 1 & (x \geq 0) \\ -1 & (x < 0) \end{cases}" />
                 <p className="leading-relaxed">
-                    この関数（符号関数の変形）は <InlineMath math="x = 0" /> で跳躍不連続である。<InlineMath math="\lim_{x \to 0-} f(x) = -1" />、<InlineMath math="\lim_{x \to 0+} f(x) = 1" /> であり、左右の極限が一致しない。
+                    この関数（符号関数の変形）は <InlineMath math="x = 0" /> で跳躍不連続である。<InlineMath math="\displaystyle \lim_{x \to 0-} f(x) = -1" />、<InlineMath math="\displaystyle \lim_{x \to 0+} f(x) = 1" /> であり、左右の極限が一致しない。
                 </p>
 
                 <h3 className="text-lg font-semibold mt-4 mb-2">3. 本質的不連続点（第二種不連続点）</h3>
@@ -196,7 +196,7 @@ export default function EpsilonDeltaContinuity() {
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> で連続であるとは、<InlineMath math="\lim_{x \to a} f(x) = f(a)" /> が成り立つことである。</li>
+                    <li>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> で連続であるとは、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> が成り立つことである。</li>
                     <li>連続関数の和・積・商（分母が0でない場合）・合成はすべて連続である。</li>
                     <li>不連続点は「除去可能」「跳躍（第一種）」「本質的（第二種）」に分類される。</li>
                     <li>連続性は、極限の存在、関数値の存在、両者の一致の3条件で定まる。端点では片側連続性を用いる。</li>

@@ -10,7 +10,7 @@ export default function Exercises2_3_Chapter6() {
                 <ExerciseProblem chapterId="6" number={1}>
                     <p>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> で微分可能であることの定義を述べよ。また、微分可能性と連続性の関係を述べ、逆が成り立たない例を挙げよ。</p>
                     <ExerciseSolution>
-                        <p>極限 <InlineMath math="\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}" /> が有限値として存在するとき、<InlineMath math="f" /> は <InlineMath math="a" /> で微分可能であるといい、その値を <InlineMath math="f'(a)" /> と書く（Definition 6.1-1）。</p>
+                        <p>極限 <InlineMath math="\displaystyle \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}" /> が有限値として存在するとき、<InlineMath math="f" /> は <InlineMath math="a" /> で微分可能であるといい、その値を <InlineMath math="f'(a)" /> と書く（Definition 6.1-1）。</p>
                         <p className="mt-2"><InlineMath math="a" /> で微分可能ならば <InlineMath math="a" /> で連続である（Theorem 6.1-1）。逆は成り立たない。<InlineMath math="f(x) = |x|" /> は <InlineMath math="0" /> で連続だが、<InlineMath math="h \to 0+" /> での差分商は <InlineMath math="1" />、<InlineMath math="h \to 0-" /> では <InlineMath math="-1" /> なので、微分可能でない（Example 6.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -46,7 +46,7 @@ export default function Exercises2_3_Chapter6() {
                         <p><InlineMath math="\left|\frac{f(h) - f(0)}{h}\right| = \left|h\sin\frac{1}{h}\right| \leq |h| \to 0" /> なので、<InlineMath math="f'(0) = 0" /> である（Definition 6.1-1）。</p>
                         <p className="mt-2"><InlineMath math="x \neq 0" /> では積と合成の微分（Proposition 6.1-1）により</p>
                         <BlockMath math="f'(x) = 2x\sin\frac{1}{x} - \cos\frac{1}{x}" />
-                        <p className="mt-2">である。<InlineMath math="x_n = \frac{1}{2n\pi} \to 0" /> のとき <InlineMath math="f'(x_n) = -1" />、<InlineMath math="y_n = \frac{1}{(2n + 1)\pi} \to 0" /> のとき <InlineMath math="f'(y_n) = 1" /> である。よって <InlineMath math="\lim_{x \to 0} f'(x)" /> は存在せず、<InlineMath math="f'" /> は <InlineMath math="0" /> で連続でない（Example 6.1-2）。</p>
+                        <p className="mt-2">である。<InlineMath math="x_n = \frac{1}{2n\pi} \to 0" /> のとき <InlineMath math="f'(x_n) = -1" />、<InlineMath math="y_n = \frac{1}{(2n + 1)\pi} \to 0" /> のとき <InlineMath math="f'(y_n) = 1" /> である。よって <InlineMath math="\displaystyle \lim_{x \to 0} f'(x)" /> は存在せず、<InlineMath math="f'" /> は <InlineMath math="0" /> で連続でない（Example 6.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -63,12 +63,12 @@ export default function Exercises2_3_Chapter6() {
 
                 <ExerciseProblem chapterId="6" number={6}>
                     <p>次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0+} x\ln x" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{x - \sin x}{x^3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to 0+} x\ln x" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\frac{0}{0}" /> 型なので、ロピタルの定理（Theorem 6.4-1）を繰り返し適用する。</p>
                         <BlockMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3} = \lim_{x \to 0} \frac{1 - \cos x}{3x^2} = \lim_{x \to 0} \frac{\sin x}{6x} = \frac{1}{6}" />
-                        <p className="mt-2">最後は <InlineMath math="\lim_{x \to 0} \frac{\sin x}{x} = 1" /> を用いた。各段階で分母の導関数は <InlineMath math="0" /> の近くの <InlineMath math="x \neq 0" /> で <InlineMath math="0" /> でない。</p>
+                        <p className="mt-2">最後は <InlineMath math="\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1" /> を用いた。各段階で分母の導関数は <InlineMath math="0" /> の近くの <InlineMath math="x \neq 0" /> で <InlineMath math="0" /> でない。</p>
                         <p className="mt-4">(2) <InlineMath math="x\ln x = \frac{\ln x}{1/x}" /> は <InlineMath math="x \to 0+" /> で <InlineMath math="\frac{-\infty}{\infty}" /> 型である。ロピタルの定理より</p>
                         <BlockMath math="\lim_{x \to 0+} \frac{\ln x}{1/x} = \lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
                         <p className="mt-2">である（Example 6.4-2）。</p>

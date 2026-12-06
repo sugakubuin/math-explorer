@@ -18,13 +18,13 @@ export default function FundamentalTheoremOfCalculus() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (微分積分学の第1基本定理（ルベーグ版）)">
-                <p><InlineMath math="f \in L^1([a, b])" /> について、<InlineMath math="F(x) = \int_a^x f \, d\lambda" /> は <InlineMath math="[a, b]" /> 上で絶対連続であり、a.e. の <InlineMath math="x" /> で <InlineMath math="F'(x) = f(x)" /> である。</p>
+                <p><InlineMath math="f \in L^1([a, b])" /> について、<InlineMath math="\displaystyle F(x) = \int_a^x f \, d\lambda" /> は <InlineMath math="[a, b]" /> 上で絶対連続であり、a.e. の <InlineMath math="x" /> で <InlineMath math="F'(x) = f(x)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>絶対連続性は Corollary 6.2-1 である。<InlineMath math="f" /> を <InlineMath math="[a, b]" /> の外で <InlineMath math="0" /> として <InlineMath math="L^1(\mathbb{R})" /> の元とみる。ルベーグの微分定理（Theorem 6.3-2）より、a.e. の <InlineMath math="x \in (a, b)" /> は <InlineMath math="f" /> のルベーグ点である。そのような <InlineMath math="x" /> と、<InlineMath math="x + h \in [a, b]" /> となる <InlineMath math="h \neq 0" /> について</p>
                 <BlockMath math="\begin{aligned} &\Bigl|\frac{F(x + h) - F(x)}{h} - f(x)\Bigr| \\ &= \Bigl|\frac{1}{h} \int_x^{x + h} (f(y) - f(x)) \, dy\Bigr| \\ &\le \frac{1}{|h|} \int_{x - |h|}^{x + |h|} |f(y) - f(x)| \, dy \end{aligned}" />
-                <p>であり、右辺は平均 <InlineMath math="\frac{1}{2|h|}\int_{x-|h|}^{x+|h|} |f(y) - f(x)| \, dy" /> の <InlineMath math="2" /> 倍なので、<InlineMath math="h \to 0" /> で <InlineMath math="0" /> に収束する。よって <InlineMath math="F'(x) = f(x)" /> である。</p>
+                <p>であり、右辺は平均 <InlineMath math="\displaystyle \frac{1}{2|h|}\int_{x-|h|}^{x+|h|} |f(y) - f(x)| \, dy" /> の <InlineMath math="2" /> 倍なので、<InlineMath math="h \to 0" /> で <InlineMath math="0" /> に収束する。よって <InlineMath math="F'(x) = f(x)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -52,7 +52,7 @@ export default function FundamentalTheoremOfCalculus() {
                 <p><InlineMath math="c \in (a, b]" /> として <InlineMath math="f(c) = f(a)" /> を示す。<InlineMath math="E = \{x \in (a, c) \mid f'(x) = 0\}" /> とおくと <InlineMath math="\lambda(E) = c - a" /> である。<InlineMath math="\varepsilon > 0" /> に対し、絶対連続性の定義の <InlineMath math="\delta" /> をとり、<InlineMath math="\eta > 0" /> とする。各 <InlineMath math="x \in E" /> では <InlineMath math="f'(x) = 0" /> なので、いくらでも小さい <InlineMath math="h > 0" /> で <InlineMath math="[x, x + h] \subset (a, c)" />、<InlineMath math="|f(x + h) - f(x)| < \eta h" /> となる。これらの区間は <InlineMath math="E" /> のヴィタリ被覆なので、Lemma 6.3-1 (2) より互いに素な <InlineMath math="[x_k, x_k + h_k]" />（<InlineMath math="k = 1, \dots, N" />、<InlineMath math="x_1 < x_2 < \dots < x_N" />）で、覆い残しの測度が <InlineMath math="\delta" /> 未満のものがとれる。</p>
                 <p><InlineMath math="E" /> は <InlineMath math="(a, c)" /> の測度をすべて占めるので、<InlineMath math="[a, c]" /> から選んだ区間を除いた残りの区間</p>
                 <BlockMath math="[a, x_1], \ [x_1 + h_1, x_2], \ \dots, \ [x_N + h_N, c]" />
-                <p>の長さの和は <InlineMath math="\delta" /> 未満である。よって絶対連続性より、これらの区間での <InlineMath math="f" /> の変化の絶対値の和は <InlineMath math="\varepsilon" /> 未満である。選んだ区間での変化の和は <InlineMath math="\eta \sum_k h_k \le \eta(c - a)" /> 未満である。<InlineMath math="f(c) - f(a)" /> はこれらすべての区間での変化の和なので</p>
+                <p>の長さの和は <InlineMath math="\delta" /> 未満である。よって絶対連続性より、これらの区間での <InlineMath math="f" /> の変化の絶対値の和は <InlineMath math="\varepsilon" /> 未満である。選んだ区間での変化の和は <InlineMath math="\displaystyle \eta \sum_k h_k \le \eta(c - a)" /> 未満である。<InlineMath math="f(c) - f(a)" /> はこれらすべての区間での変化の和なので</p>
                 <BlockMath math="|f(c) - f(a)| < \varepsilon + \eta(c - a)" />
                 <p>である。<InlineMath math="\varepsilon, \eta" /> は任意なので <InlineMath math="f(c) = f(a)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -73,8 +73,8 @@ export default function FundamentalTheoremOfCalculus() {
             <ContentBox type="theorem" title="Theorem 6.4-2 (微分積分学の第2基本定理（ルベーグ版）)">
                 <p><InlineMath math="F : [a, b] \to \mathbb{R}" /> について、次の2条件は同値である。</p>
                 <p>(1) <InlineMath math="F" /> は絶対連続である。</p>
-                <p>(2) ある <InlineMath math="f \in L^1([a, b])" /> によって、すべての <InlineMath math="x \in [a, b]" /> で <InlineMath math="F(x) = F(a) + \int_a^x f \, d\lambda" /> と書ける。</p>
-                <p>このとき <InlineMath math="F" /> は a.e. で微分可能で、<InlineMath math="f = F'" /> a.e. である。特に <InlineMath math="F(b) - F(a) = \int_a^b F' \, d\lambda" /> である。</p>
+                <p>(2) ある <InlineMath math="f \in L^1([a, b])" /> によって、すべての <InlineMath math="x \in [a, b]" /> で <InlineMath math="\displaystyle F(x) = F(a) + \int_a^x f \, d\lambda" /> と書ける。</p>
+                <p>このとき <InlineMath math="F" /> は a.e. で微分可能で、<InlineMath math="f = F'" /> a.e. である。特に <InlineMath math="\displaystyle F(b) - F(a) = \int_a^b F' \, d\lambda" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -94,7 +94,7 @@ export default function FundamentalTheoremOfCalculus() {
                 <BlockMath math="\begin{aligned} &|F(b_i)G(b_i) - F(a_i)G(a_i)| \\ &\le K|G(b_i) - G(a_i)| + K|F(b_i) - F(a_i)| \end{aligned}" />
                 <p>より、積 <InlineMath math="FG" /> も絶対連続である。a.e. で <InlineMath math="(FG)' = F'G + FG'" /> であり、<InlineMath math="F'G" /> と <InlineMath math="FG'" /> は可積分なので、Theorem 6.4-2 より</p>
                 <BlockMath math="\int_a^b F G' \, d\lambda = \Bigl[FG\Bigr]_a^b - \int_a^b F' G \, d\lambda" />
-                <p>が成り立つ。たとえば <InlineMath math="[0, 1]" /> 上の <InlineMath math="F(x) = \sqrt{x}" />（不定積分なので絶対連続、Example 6.2-4）と <InlineMath math="G(x) = x" /> では、左辺は <InlineMath math="\int_0^1 \sqrt{x} \, dx = 2/3" /> であり、右辺は</p>
+                <p>が成り立つ。たとえば <InlineMath math="[0, 1]" /> 上の <InlineMath math="F(x) = \sqrt{x}" />（不定積分なので絶対連続、Example 6.2-4）と <InlineMath math="G(x) = x" /> では、左辺は <InlineMath math="\displaystyle \int_0^1 \sqrt{x} \, dx = 2/3" /> であり、右辺は</p>
                 <BlockMath math="1 - \int_0^1 \frac{1}{2\sqrt{x}} \cdot x \, dx = 1 - \frac{1}{3} = \frac{2}{3}" />
                 <p>となって一致する。<InlineMath math="F'" /> が <InlineMath math="x = 0" /> の近くで有界でなくても、公式は成り立つ。</p>
             </ContentBox>
@@ -111,7 +111,7 @@ export default function FundamentalTheoremOfCalculus() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>可積分関数の不定積分は絶対連続で、a.e. でその導関数は元の関数に等しい（第1基本定理）。</li>
                     <li>絶対連続で導関数が a.e. で <InlineMath math="0" /> の関数は定数である。</li>
-                    <li>関数が絶対連続であることと、可積分関数の不定積分（と定数の和）であることは同値であり、そのとき <InlineMath math="F(b) - F(a) = \int_a^b F'" /> が成り立つ（第2基本定理）。</li>
+                    <li>関数が絶対連続であることと、可積分関数の不定積分（と定数の和）であることは同値であり、そのとき <InlineMath math="\displaystyle F(b) - F(a) = \int_a^b F'" /> が成り立つ（第2基本定理）。</li>
                 </ul>
             </ContentBox>
         </section>

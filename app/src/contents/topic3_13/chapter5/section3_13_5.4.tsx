@@ -6,106 +6,108 @@ export default function SectionKnotGroup() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                基本群の応用として、空間そのものだけでなく「空間の中に埋め込まれた図形」の絡まり具合を調べるというアプローチがあります。その代表例が「結び目理論（Knot theory）」です。
+                空間に置かれた輪ゴムのような閉じた曲線を、結び目といいます。2 つの結び目が、「切らずに」変形し合えるかどうかを判定するのは、位相幾何学の古典的な問題です。基本群は、この問題への最初の強力な道具を与えます。結び目の補空間の基本群（結び目群）を考え、これが結び目の変形で不変であることを示し、三つ葉結び目が自明な結び目と異なることを証明します。この節では、概念の紹介を目的とし、結び目群の具体的な計算の一部は、概略の説明にとどめます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">結び目と結び目群の定義</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">結び目と結び目群</h2>
 
             <p className="leading-relaxed">
-                日常的な意味での「結び目」は、ひもの両端を引っ張って作るものですが、数学的には両端を繋いで輪（ループ）にしたものを考えます。
+                結び目は、ユークリッド空間 <InlineMath math="\mathbb{R}^3" /> に 1 点を加えた 3 次元球面 <InlineMath math="S^3" /> の中で考えるのが便利です。ここでは、折れ線で表される、素直な（tame な）ものだけを扱います。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 5.4-1 (結び目)"
-            >
-                <p>
-                    <strong>結び目（knot）</strong>とは、3次元空間 <InlineMath math="\mathbb{R}^3" />（あるいはそれに無限遠点を付け加えた 3次元球面 <InlineMath math="S^3" />）の中への、円周 <InlineMath math="S^1" /> の滑らかな（または区分的に線形な）埋め込み <InlineMath math="K : S^1 \hookrightarrow S^3" /> のことである。
-                </p>
-                <p>
-                    直感的には、空間内で自己交差を持たずに閉じた 1 本の曲線のことである。全く結ばれていない単純な円周を<strong>自明な結び目（unknot）</strong>という。結び目理論の基本的な問題は、「与えられた結び目 <InlineMath math="K" /> が自明な結び目に（自己交差することなく）連続変形できるか（解けるか）？」を判定することである。
-                </p>
+            <ContentBox type="definition" title="Definition 5.4-1 (結び目)">
+                <p><InlineMath math="S^3" /> の部分集合 <InlineMath math="K" /> で、円周 <InlineMath math="S^1" /> と同相で、かつ折れ線（有限個の線分の和）で近似できる素直なものを、<b>結び目（knot）</b>という。2 つの結び目 <InlineMath math="K, K'" /> が<b>同値</b>であるとは、<InlineMath math="S^3" /> の同相写像 <InlineMath math="h : S^3 \to S^3" /> で <InlineMath math="h(K) = K'" /> を満たすものが存在することをいう。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 5.4-1 (自明な結び目と三つ葉結び目)">
+                <p><InlineMath math="S^3 \subset \mathbb{R}^4" /> の大円 <InlineMath math="\{(x, y, 0, 0) : x^2 + y^2 = 1\}" /> は<b>自明な結び目（unknot）</b> <InlineMath math="U" /> である。トーラス上の曲線で、経度方向に 2 回、緯度方向に 3 回まわるものは、<b>三つ葉結び目（trefoil knot）</b>と呼ばれる結び目である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                結び目自体はどれも単なる <InlineMath math="S^1" /> と同相であるため、結び目そのものを位相的に調べても違いはわかりません。そこで、結び目の「外側」の空間の形を調べます。
+                結び目の「結ばれ具合」を測るために、結び目を除いた空間の基本群を考えます。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 5.4-2 (結び目群)"
-            >
-                <p>
-                    結び目 <InlineMath math="K" /> に対して、空間全体から <InlineMath math="K" /> を取り除いた空間（<strong>結び目補空間</strong>）の基本群を、<InlineMath math="K" /> の<strong>結び目群（knot group）</strong>と呼び、<InlineMath math="\pi_1(S^3 \setminus K)" /> で表す。
-                </p>
-                <p>
-                    2つの結び目が連続変形可能であれば、それらの補空間はホモトピー同値になり、結び目群も同型になる。したがって、結び目群は結び目の「絡まり方」を測る強力な位相不変量である。
-                </p>
+            <ContentBox type="definition" title="Definition 5.4-2 (結び目群)">
+                <p>結び目 <InlineMath math="K \subset S^3" /> に対し、補空間 <InlineMath math="S^3 \setminus K" /> の基本群</p>
+                <BlockMath math="\pi_1(S^3 \setminus K)" />
+                <p>を、<InlineMath math="K" /> の<b>結び目群（knot group）</b>という。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">結び目群の計算例</h2>
+            <ContentBox type="example" title="Example 5.4-2 (自明な結び目の結び目群)">
+                <p><InlineMath math="U" /> 上の点 <InlineMath math="p" /> から立体射影をすると、<InlineMath math="S^3 \setminus \{p\} \cong \mathbb{R}^3" /> で、<InlineMath math="U \setminus \{p\}" /> は直線 <InlineMath math="L" /> に移る。したがって、<InlineMath math="S^3 \setminus U \cong \mathbb{R}^3 \setminus L" /> である。<InlineMath math="L" /> を <InlineMath math="z" /> 軸とすると、<InlineMath math="\mathbb{R}^3 \setminus L = (\mathbb{R}^2 \setminus \{0\}) \times \mathbb{R}" /> で、Theorem 5.2-1、Example 5.1-1 により、</p>
+                <BlockMath math="\pi_1(S^3 \setminus U) \cong \pi_1(\mathbb{R}^2 \setminus \{0\}) \times \pi_1(\mathbb{R}) \cong \mathbb{Z} \times 1 = \mathbb{Z}" />
+                <p>である。自明な結び目の結び目群は <InlineMath math="\mathbb{Z}" /> である。</p>
+            </ContentBox>
 
             <p className="leading-relaxed">
-                実際に結び目群を計算することで、特定の結び目が「絶対に解けない」ことを数学的に証明できます。
+                結び目群が結び目の同値で変わらないことを確認します。これにより、結び目群が、結び目を区別するための道具になります。
             </p>
 
-            <ContentBox
-                type="example"
-                title="Example 5.4-1 (自明な結び目の結び目群)"
-            >
-                <p>
-                    自明な結び目（単なる円周）を <InlineMath math="K_0" /> とする。<InlineMath math="S^3" /> から円周を 1 つ取り除いた空間は、<InlineMath math="\mathbb{R}^3" /> から直線を 1 本取り除いた空間（あるいは <InlineMath math="\mathbb{R}^2 \setminus \{0\} \times \mathbb{R}" />）とホモトピー同値になる。
-                </p>
-                <p>
-                    したがって、これは円周 <InlineMath math="S^1" /> に変形収縮するため、その結び目群は
-                    <BlockMath math="\pi_1(S^3 \setminus K_0) \cong \pi_1(S^1) \cong \mathbb{Z}" />
-                    となる。この <InlineMath math="\mathbb{Z}" /> は、ループが「結び目の周りを何周回るか（絡み目数）」に対応している。
-                </p>
+            <ContentBox type="proposition" title="Proposition 5.4-1 (結び目群の不変性)">
+                <p>結び目 <InlineMath math="K, K'" /> が同値ならば、結び目群は同型である。</p>
+                <BlockMath math="\pi_1(S^3 \setminus K) \cong \pi_1(S^3 \setminus K')" />
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 5.4-2 (トレフォイル結び目の結び目群)"
-            >
-                <p>
-                    最も単純な非自明な結び目である「三葉結び目（trefoil knot）」を考える。
-                </p>
-                <p>
-                    この結び目補空間は、ファン・カンペンの定理の応用（ヴィルティンガーの表示などと呼ばれる手法）によって計算することができ、その結果は
-                    <BlockMath math="\pi_1(S^3 \setminus \mathrm{trefoil}) = \langle a, b \mid a^2 = b^3 \rangle" />
-                    となる。これは §4.1 で紹介した <InlineMath math="\mathbb{Z} *_{\mathbb{Z}} \mathbb{Z}" /> という融合積に他ならない。
-                </p>
-                <p>
-                    この群は非可換群であり、自明な結び目群 <InlineMath math="\mathbb{Z}" /> とは明らかに同型ではない。このことから、「三葉結び目は決して自明な結び目に変形できない（結び目は解けない）」ことが数学的に厳密に証明されたことになる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="h : S^3 \to S^3" /> を、<InlineMath math="h(K) = K'" /> を満たす同相写像とする。<InlineMath math="h" /> は全単射であるから、制限 <InlineMath math="h|_{S^3 \setminus K} : S^3 \setminus K \to S^3 \setminus K'" /> は同相写像である。同相写像はホモトピー同値であるから、Corollary 2.3-1 により、基本群の同型を導く。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">限界と展望</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">三つ葉結び目は自明でない</h2>
 
             <p className="leading-relaxed">
-                結び目群は非常に強力な不変量ですが、万能ではありません。
+                三つ葉結び目の結び目群を計算し、それが <InlineMath math="\mathbb{Z}" /> と異なることを示します。三つ葉結び目群の表示は、ファン・カンペンの定理から次のように得られます。
             </p>
 
-            <ContentBox
-                type="remark"
-                title="結び目群の限界と新たな不変量"
-            >
-                <p>
-                    結び目群だけで結び目を完全に分類することはできません。例えば、三葉結び目（右手系）と、それを鏡に映した三葉結び目（左手系）は、互いに連続変形できない（キラルである）にもかかわらず、その補空間は同相であり、結び目群は完全に同型になってしまいます。基本群は「向き」の情報を捉えきれないのです。
-                </p>
-                <p>
-                    これらを区別するためには、ジョーンズ多項式（Jones polynomial）などの結び目多項式や、より高度なホモロジー的位相不変量（結び目ホモロジー）が必要になります。こうした研究は「低次元位相幾何学（トピック 5-18）」という現代数学の非常に活発な分野へと繋がっていきます。
-                </p>
+            <ContentBox type="example" title="Example 5.4-3 (三つ葉結び目の結び目群)">
+                <p>概略を述べる。<InlineMath math="S^3" /> を、共通の境界トーラス <InlineMath math="T" /> をもつ 2 つの中身の詰まったトーラス <InlineMath math="V_1, V_2" /> の和とみなす。三つ葉結び目 <InlineMath math="K" /> を <InlineMath math="T" /> 上の曲線として、<InlineMath math="V_1" /> の芯のまわりを 2 回、<InlineMath math="V_2" /> の芯のまわりを 3 回まわるようにとる。補空間 <InlineMath math="S^3 \setminus K" /> は、<InlineMath math="T \setminus K" />（開いた円環）で貼り合わされた <InlineMath math="V_1" /> と <InlineMath math="V_2" /> の和とホモトピー同値である。<InlineMath math="\pi_1(V_1) = \langle a \rangle \cong \mathbb{Z}" />、<InlineMath math="\pi_1(V_2) = \langle b \rangle \cong \mathbb{Z}" /> で、円環の基本群 <InlineMath math="\mathbb{Z}" /> の生成元は、<InlineMath math="a^2" /> と <InlineMath math="b^3" /> に写る。Theorem 4.2-1 により、</p>
+                <BlockMath math="\pi_1(S^3 \setminus K) \cong \langle a, b \mid a^2 = b^3 \rangle" />
+                <p>を得る。これは Example 4.1-3 の融合積 <InlineMath math="\mathbb{Z} *_{\mathbb{Z}} \mathbb{Z}" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この表示を用いると、三つ葉結び目が自明な結び目でないことを、群の準同型を 1 つ構成するだけで示せます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 5.4-2 (三つ葉結び目は自明でない)">
+                <p>群 <InlineMath math="G = \langle a, b \mid a^2 = b^3 \rangle" /> は非可換で、<InlineMath math="\mathbb{Z}" /> と同型でない。したがって、Example 5.4-3 の表示を認めれば、三つ葉結び目は自明な結び目と同値でない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>3 次対称群 <InlineMath math="S_3" /> の元 <InlineMath math="\alpha = (1\ 2)" />、<InlineMath math="\beta = (1\ 2\ 3)" /> は、<InlineMath math="\alpha^2 = e = \beta^3" /> を満たす。<InlineMath math="G" /> の表示により、<InlineMath math="a \mapsto \alpha" />、<InlineMath math="b \mapsto \beta" /> は準同型 <InlineMath math="\theta : G \to S_3" /> を定める（Definition 4.1-2 の融合積の普遍性）。<InlineMath math="\alpha, \beta" /> は <InlineMath math="S_3" /> を生成するから、<InlineMath math="\theta" /> は全射である。<InlineMath math="S_3" /> は非可換であるから、<InlineMath math="G" /> は非可換である。実際、<InlineMath math="\theta(ab) \ne \theta(ba)" /> であるから、<InlineMath math="ab \ne ba" /> である。</p>
+                <p className="mt-4">可換群 <InlineMath math="\mathbb{Z}" /> は、<InlineMath math="G" /> と同型でない。Example 5.4-2 により、自明な結び目の結び目群は <InlineMath math="\mathbb{Z}" /> であるから、Proposition 5.4-1 の対偶により、三つ葉結び目は自明な結び目と同値でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.4-4 (アーベル化は区別しない)">
+                <p>三つ葉結び目群のアーベル化は、Proposition 5.3-1 により、関係式 <InlineMath math="a^2 b^{-3}" /> から <InlineMath math="\rho = (2, -3)" /> で、<InlineMath math="\mathbb{Z}^2 / \langle (2, -3) \rangle \cong \mathbb{Z}" /> である（<InlineMath math="(m, n) \mapsto 3m + 2n" /> が同型を与える）。これは自明な結び目群と同じ <InlineMath math="\mathbb{Z}" /> で、アーベル化では、2 つの結び目を区別できない。基本群の非可換性が、区別の決め手であった。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="結び目群の限界と新たな不変量">
+                <p>結び目群は強力な不変量ですが、完全ではありません。例えば、右手系と左手系の三つ葉結び目は、鏡像の関係にあり、同値でない（向きの保存を要求する場合）にもかかわらず、結び目群は同型です。また、結び目群の計算には、結び目の図式から読み取るウィルティンガー表示を用います。結び目群から、アレクサンダー多項式などのさらに精密な不変量が得られ、またジョーンズ多項式のように、基本群とは別の発想の不変量も知られています。これらは、結び目理論として独立した分野をなします。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.4 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>結び目群とは、結び目の補空間 <InlineMath math="S^3 \setminus K" /> の基本群のことである。</li>
-                    <li>自明な結び目の結び目群は <InlineMath math="\mathbb{Z}" /> である。三葉結び目の結び目群は <InlineMath math="\langle a, b \mid a^2 = b^3 \rangle" /> となり、結び目が解けないことが基本群から証明される。</li>
-                    <li>結び目群は鏡像を区別できないなどの限界があり、より高度な不変量の探求へと発展していく。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>結び目 <InlineMath math="K \subset S^3" /> の補空間の基本群を結び目群という（Definition 5.4-2）。</li>
+                    <li>同値な結び目の結び目群は同型で、自明な結び目の結び目群は <InlineMath math="\mathbb{Z}" /> である（Proposition 5.4-1、Example 5.4-2）。</li>
+                    <li>三つ葉結び目の結び目群は <InlineMath math="\langle a, b \mid a^2 = b^3 \rangle" /> で、非可換であるから、自明な結び目と同値でない（Proposition 5.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

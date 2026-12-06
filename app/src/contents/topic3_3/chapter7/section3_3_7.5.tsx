@@ -18,7 +18,7 @@ export default function RieszRepresentationTheorem() {
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 7.5-1 (<InlineMath math="L^q" /> が定める汎関数)</span>}>
-                <p><InlineMath math="1 \le p \le \infty" />、<InlineMath math="g \in L^q(\mu)" /> とする。<InlineMath math="\Phi_g(f) = \int_X fg \, d\mu" /> は <InlineMath math="L^p(\mu)" /> 上の有界線形汎関数で、<InlineMath math="\|\Phi_g\| \le \|g\|_q" /> である。さらに <InlineMath math="1 < p \le \infty" /> ならば、また <InlineMath math="p = 1" /> で <InlineMath math="\mu" /> が <InlineMath math="\sigma" />-有限ならば、<InlineMath math="\|\Phi_g\| = \|g\|_q" /> である。</p>
+                <p><InlineMath math="1 \le p \le \infty" />、<InlineMath math="g \in L^q(\mu)" /> とする。<InlineMath math="\displaystyle \Phi_g(f) = \int_X fg \, d\mu" /> は <InlineMath math="L^p(\mu)" /> 上の有界線形汎関数で、<InlineMath math="\|\Phi_g\| \le \|g\|_q" /> である。さらに <InlineMath math="1 < p \le \infty" /> ならば、また <InlineMath math="p = 1" /> で <InlineMath math="\mu" /> が <InlineMath math="\sigma" />-有限ならば、<InlineMath math="\|\Phi_g\| = \|g\|_q" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -38,9 +38,9 @@ export default function RieszRepresentationTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 7.5-1 (ノルムの計算)">
-                <p><InlineMath math="L^2([0, 1])" /> 上の <InlineMath math="\Phi(f) = \int_0^1 x f(x) \, dx" /> は、<InlineMath math="g(x) = x" /> による <InlineMath math="\Phi_g" /> である。Proposition 7.5-1 より</p>
+                <p><InlineMath math="L^2([0, 1])" /> 上の <InlineMath math="\displaystyle \Phi(f) = \int_0^1 x f(x) \, dx" /> は、<InlineMath math="g(x) = x" /> による <InlineMath math="\Phi_g" /> である。Proposition 7.5-1 より</p>
                 <BlockMath math="\|\Phi\| = \|g\|_2 = \Bigl(\int_0^1 x^2 \, dx\Bigr)^{1/2} = \frac{1}{\sqrt{3}}" />
-                <p>である。証明の (1) の関数を正規化した <InlineMath math="f = \sqrt{3} x" /> は <InlineMath math="\|f\|_2 = 1" /> をみたし、<InlineMath math="\Phi(f) = \sqrt{3} \int_0^1 x^2 \, dx = 1/\sqrt{3}" /> なので、ノルムが達成される。</p>
+                <p>である。証明の (1) の関数を正規化した <InlineMath math="f = \sqrt{3} x" /> は <InlineMath math="\|f\|_2 = 1" /> をみたし、<InlineMath math="\displaystyle \Phi(f) = \sqrt{3} \int_0^1 x^2 \, dx = 1/\sqrt{3}" /> なので、ノルムが達成される。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -61,9 +61,9 @@ export default function RieszRepresentationTheorem() {
                 <p>一意性とノルムの等式は、Proposition 7.5-1 から従う（<InlineMath math="\Phi_g = \Phi_{g'}" /> ならば <InlineMath math="\|g - g'\|_q = \|\Phi_{g - g'}\| = 0" />）。存在を示す。</p>
                 <p><b>Step 1（符号付き測度）</b>：まず <InlineMath math="\mu(X) < \infty" /> とする。このとき <InlineMath math="\mathbf{1}_E \in L^p" /> なので <InlineMath math="\nu(E) = \Phi(\mathbf{1}_E)" /> が定まり、線形性から有限加法的である。互いに素な <InlineMath math="E_n" /> の和 <InlineMath math="E" /> と <InlineMath math="F_k = E_1 \cup \dots \cup E_k" /> について、<InlineMath math="p < \infty" /> より</p>
                 <BlockMath math="\|\mathbf{1}_E - \mathbf{1}_{F_k}\|_p = \mu(E \setminus F_k)^{1/p} \to 0" />
-                <p>なので、<InlineMath math="\sum_{n \le k} \nu(E_n) = \Phi(\mathbf{1}_{F_k}) \to \Phi(\mathbf{1}_E) = \nu(E)" /> である。よって <InlineMath math="\nu" /> は有限な符号付き測度である。<InlineMath math="|\nu(E)| \le \|\Phi\| \mu(E)^{1/p}" /> より、<InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="E" /> は <InlineMath math="\nu" />-零集合であり、<InlineMath math="\nu \ll \mu" /> である。</p>
+                <p>なので、<InlineMath math="\displaystyle \sum_{n \le k} \nu(E_n) = \Phi(\mathbf{1}_{F_k}) \to \Phi(\mathbf{1}_E) = \nu(E)" /> である。よって <InlineMath math="\nu" /> は有限な符号付き測度である。<InlineMath math="|\nu(E)| \le \|\Phi\| \mu(E)^{1/p}" /> より、<InlineMath math="\mu(E) = 0" /> ならば <InlineMath math="E" /> は <InlineMath math="\nu" />-零集合であり、<InlineMath math="\nu \ll \mu" /> である。</p>
                 <p><b>Step 2（密度）</b>：ジョルダン分解（Theorem 7.2-1）<InlineMath math="\nu = \nu^+ - \nu^-" /> の各項は、ハーン分解 <InlineMath math="(P, N)" /> により <InlineMath math="\nu^+(E) = \nu(E \cap P)" /> などと書けるので、<InlineMath math="\mu" /> に関して絶対連続な有限測度である。ラドン＝ニコディムの定理（Theorem 7.3-1）より <InlineMath math="\nu^\pm = \int g^\pm \, d\mu" /> となる可積分な <InlineMath math="g^\pm \ge 0" /> があり、<InlineMath math="g = g^+ - g^-" /> とおくと <InlineMath math="\Phi(\mathbf{1}_E) = \int \mathbf{1}_E g \, d\mu" /> である。線形性より、単関数 <InlineMath math="s" /> について <InlineMath math="\Phi(s) = \int sg \, d\mu" /> である。有界可測関数 <InlineMath math="h" /> には一様収束する単関数列 <InlineMath math="s_k" />（Theorem 2.3-1）をとると、<InlineMath math="\|s_k - h\|_p \le \sup|s_k - h| \cdot \mu(X)^{1/p} \to 0" /> と優収束定理から <InlineMath math="\Phi(h) = \int hg \, d\mu" /> を得る。</p>
-                <p><b>Step 3（<InlineMath math="g \in L^q" />）</b>：<InlineMath math="1 < p < \infty" /> のとき、<InlineMath math="E_n = \{|g| \le n\}" /> と有界関数 <InlineMath math="h_n = |g|^{q-1} \operatorname{sgn} g \cdot \mathbf{1}_{E_n}" /> を考える。<InlineMath math="|h_n|^p = |g|^q \mathbf{1}_{E_n}" /> なので、<InlineMath math="I_n = \int_{E_n} |g|^q < \infty" /> とおくと</p>
+                <p><b>Step 3（<InlineMath math="g \in L^q" />）</b>：<InlineMath math="1 < p < \infty" /> のとき、<InlineMath math="E_n = \{|g| \le n\}" /> と有界関数 <InlineMath math="h_n = |g|^{q-1} \operatorname{sgn} g \cdot \mathbf{1}_{E_n}" /> を考える。<InlineMath math="|h_n|^p = |g|^q \mathbf{1}_{E_n}" /> なので、<InlineMath math="\displaystyle I_n = \int_{E_n} |g|^q < \infty" /> とおくと</p>
                 <BlockMath math="I_n = \int h_n g \, d\mu = \Phi(h_n) \le \|\Phi\| I_n^{1/p}" />
                 <p>であり、<InlineMath math="I_n^{1/q} \le \|\Phi\|" /> を得る。単調収束定理で <InlineMath math="n \to \infty" /> として <InlineMath math="\|g\|_q \le \|\Phi\|" /> である。<InlineMath math="p = 1" /> のとき、<InlineMath math="t > \|\Phi\|" /> について <InlineMath math="A = \{|g| > t\}" /> とすると</p>
                 <BlockMath math="t\mu(A) \le \int_A |g| = \Phi(\mathbf{1}_A \operatorname{sgn} g) \le \|\Phi\| \mu(A)" />
@@ -80,7 +80,7 @@ export default function RieszRepresentationTheorem() {
             </p>
 
             <ContentBox type="example" title={<span>Example 7.5-2 (<InlineMath math="p = 2" /> の場合)</span>}>
-                <p><InlineMath math="p = q = 2" /> では、Theorem 7.5-1 の <InlineMath math="\int fg \, d\mu" /> は実数値の内積 <InlineMath math="\langle f, g \rangle" /> であり、ヒルベルト空間のリースの表現定理（Theorem 4.6-3）と一致する。<InlineMath math="\ell^2" />（<InlineMath math="\mathbb{N}" /> 上の数え上げ測度に関する <InlineMath math="L^2" />）上の <InlineMath math="\Phi(x) = \sum_n x_n / n" /> は、<InlineMath math="g = (1/n)_n" /> とすると <InlineMath math="\Phi(x) = \sum_n x_n g_n" /> と表され、</p>
+                <p><InlineMath math="p = q = 2" /> では、Theorem 7.5-1 の <InlineMath math="\int fg \, d\mu" /> は実数値の内積 <InlineMath math="\langle f, g \rangle" /> であり、ヒルベルト空間のリースの表現定理（Theorem 4.6-3）と一致する。<InlineMath math="\ell^2" />（<InlineMath math="\mathbb{N}" /> 上の数え上げ測度に関する <InlineMath math="L^2" />）上の <InlineMath math="\displaystyle \Phi(x) = \sum_n x_n / n" /> は、<InlineMath math="g = (1/n)_n" /> とすると <InlineMath math="\displaystyle \Phi(x) = \sum_n x_n g_n" /> と表され、</p>
                 <BlockMath math="\|\Phi\| = \|g\|_2 = \Bigl(\sum_{n=1}^\infty \frac{1}{n^2}\Bigr)^{1/2} = \frac{\pi}{\sqrt{6}}" />
                 <p>である。</p>
             </ContentBox>
@@ -88,7 +88,7 @@ export default function RieszRepresentationTheorem() {
             <ContentBox type="example" title={<span>Example 7.5-3 (<InlineMath math="\ell^1" /> の双対)</span>}>
                 <p><InlineMath math="\ell^1" /> は <InlineMath math="\mathbb{N}" /> 上の数え上げ測度（<InlineMath math="\sigma" />-有限）に関する <InlineMath math="L^1" /> である。<InlineMath math="\Phi \in (\ell^1)^*" /> と単位ベクトル <InlineMath math="e_n" />（第 <InlineMath math="n" /> 成分だけ <InlineMath math="1" />）について <InlineMath math="g_n = \Phi(e_n)" /> とおくと、<InlineMath math="|g_n| \le \|\Phi\| \|e_n\|_1 = \|\Phi\|" /> なので <InlineMath math="g = (g_n)" /> は有界数列である。Theorem 7.5-1 より</p>
                 <BlockMath math="\Phi(x) = \sum_{n=1}^\infty x_n g_n, \quad \|\Phi\| = \sup_n |g_n|" />
-                <p>である。たとえば <InlineMath math="\Phi(x) = \sum_n (-1)^n x_n" /> では <InlineMath math="g_n = (-1)^n" />、<InlineMath math="\|\Phi\| = 1" /> である。こうして <InlineMath math="(\ell^1)^* \cong \ell^\infty" /> となる。</p>
+                <p>である。たとえば <InlineMath math="\displaystyle \Phi(x) = \sum_n (-1)^n x_n" /> では <InlineMath math="g_n = (-1)^n" />、<InlineMath math="\|\Phi\| = 1" /> である。こうして <InlineMath math="(\ell^1)^* \cong \ell^\infty" /> となる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

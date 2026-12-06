@@ -18,13 +18,13 @@ export default function LimitUniquenessAndRules() {
             <ContentBox type="theorem" title="Theorem 1.2-1 (極限値の一意性)">
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f" /> の <InlineMath math="x \to a" /> における極限が存在するならば、その極限値はただ一つである。
-                    すなわち、<InlineMath math="\lim_{x \to a} f(x) = L_1" /> かつ <InlineMath math="\lim_{x \to a} f(x) = L_2" /> ならば <InlineMath math="L_1 = L_2" /> である。
+                    すなわち、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L_1" /> かつ <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L_2" /> ならば <InlineMath math="L_1 = L_2" /> である。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to a} f(x) = L_1" /> かつ <InlineMath math="\lim_{x \to a} f(x) = L_2" /> と仮定する。
+                    <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L_1" /> かつ <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L_2" /> と仮定する。
                     <InlineMath math="L_1 \neq L_2" /> と仮定して矛盾を導く。
                 </p>
                 <p className="leading-relaxed mt-2">
@@ -53,7 +53,7 @@ export default function LimitUniquenessAndRules() {
             </p>
 
             <ContentBox type="example" title="Example 1.2-1 (一意性の使い方)">
-                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> <InlineMath math="(x \neq 1)" /> について、<InlineMath math="x \neq 1" /> では <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\lim_{x \to 1} f(x) = 2" /> である。Theorem 1.2-1 より、極限値は <InlineMath math="2" /> ただ一つであり、たとえば <InlineMath math="3" /> に収束することはない。実際、<InlineMath math="\varepsilon = \tfrac{1}{2}" /> に対してどんな <InlineMath math="\delta > 0" /> をとっても、<InlineMath math="1" /> に近い <InlineMath math="x" /> では <InlineMath math="|f(x) - 3| \geq 1 > \tfrac{1}{2}" /> となる。</p>
+                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> <InlineMath math="(x \neq 1)" /> について、<InlineMath math="x \neq 1" /> では <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\displaystyle \lim_{x \to 1} f(x) = 2" /> である。Theorem 1.2-1 より、極限値は <InlineMath math="2" /> ただ一つであり、たとえば <InlineMath math="3" /> に収束することはない。実際、<InlineMath math="\varepsilon = \tfrac{1}{2}" /> に対してどんな <InlineMath math="\delta > 0" /> をとっても、<InlineMath math="1" /> に近い <InlineMath math="x" /> では <InlineMath math="|f(x) - 3| \geq 1 > \tfrac{1}{2}" /> となる。</p>
             </ContentBox>
 
             <p>
@@ -68,13 +68,13 @@ export default function LimitUniquenessAndRules() {
 
             <ContentBox type="theorem" title={<span>Theorem 1.2-2 (極限の四則演算：<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> を用いた証明)</span>}>
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to a} f(x) = L" />、<InlineMath math="\lim_{x \to a} g(x) = M" /> が成り立つとき、次が成り立つ。
+                    <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" />、<InlineMath math="\displaystyle \lim_{x \to a} g(x) = M" /> が成り立つとき、次が成り立つ。
                 </p>
                 <ol className="list-decimal pl-6 space-y-1 mt-2">
-                    <li><InlineMath math="\lim_{x \to a} \bigl(f(x) + g(x)\bigr) = L + M" />（和の極限）</li>
-                    <li><InlineMath math="\lim_{x \to a} \bigl(c \cdot f(x)\bigr) = cL" />（<InlineMath math="c" /> は定数。スカラー倍の極限）</li>
-                    <li><InlineMath math="\lim_{x \to a} \bigl(f(x) \cdot g(x)\bigr) = LM" />（積の極限）</li>
-                    <li><InlineMath math="M \neq 0" /> のとき、<InlineMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}" />（商の極限）</li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} \bigl(f(x) + g(x)\bigr) = L + M" />（和の極限）</li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} \bigl(c \cdot f(x)\bigr) = cL" />（<InlineMath math="c" /> は定数。スカラー倍の極限）</li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} \bigl(f(x) \cdot g(x)\bigr) = LM" />（積の極限）</li>
+                    <li><InlineMath math="M \neq 0" /> のとき、<InlineMath math="\displaystyle \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}" />（商の極限）</li>
                 </ol>
             </ContentBox>
 
@@ -102,11 +102,11 @@ export default function LimitUniquenessAndRules() {
             </p>
 
             <ContentBox type="example" title="Example 1.2-2 (多項式・有理関数の極限)">
-                <p><InlineMath math="\lim_{x \to 2} \dfrac{x^3 - 2x}{x + 1}" /> を求める。<InlineMath math="\lim_{x \to 2} x = 2" /> と積の極限から <InlineMath math="\lim_{x \to 2}(x^3 - 2x) = 8 - 4 = 4" />、<InlineMath math="\lim_{x \to 2}(x + 1) = 3 \neq 0" /> であるから、商の極限より <InlineMath math="\dfrac{4}{3}" /> を得る。一般に、多項式 <InlineMath math="p" /> と <InlineMath math="q" /> について <InlineMath math="q(a) \neq 0" /> ならば <InlineMath math="\lim_{x \to a} \dfrac{p(x)}{q(x)} = \dfrac{p(a)}{q(a)}" /> が成り立つ。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 2} \dfrac{x^3 - 2x}{x + 1}" /> を求める。<InlineMath math="\displaystyle \lim_{x \to 2} x = 2" /> と積の極限から <InlineMath math="\displaystyle \lim_{x \to 2}(x^3 - 2x) = 8 - 4 = 4" />、<InlineMath math="\displaystyle \lim_{x \to 2}(x + 1) = 3 \neq 0" /> であるから、商の極限より <InlineMath math="\dfrac{4}{3}" /> を得る。一般に、多項式 <InlineMath math="p" /> と <InlineMath math="q" /> について <InlineMath math="q(a) \neq 0" /> ならば <InlineMath math="\displaystyle \lim_{x \to a} \dfrac{p(x)}{q(x)} = \dfrac{p(a)}{q(a)}" /> が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-3 (商の規則が使えない場合)">
-                <p><InlineMath math="\lim_{x \to 0} \dfrac{x^2}{x}" /> では、分母の極限が <InlineMath math="0" /> であるため商の極限の規則は適用できない。しかし <InlineMath math="x \neq 0" /> では <InlineMath math="\dfrac{x^2}{x} = x" /> と約分できるので、極限は <InlineMath math="0" /> である。商の規則の仮定 <InlineMath math="M \neq 0" /> が満たされない場合は、式を変形してから極限をとる必要がある。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{x^2}{x}" /> では、分母の極限が <InlineMath math="0" /> であるため商の極限の規則は適用できない。しかし <InlineMath math="x \neq 0" /> では <InlineMath math="\dfrac{x^2}{x} = x" /> と約分できるので、極限は <InlineMath math="0" /> である。商の規則の仮定 <InlineMath math="M \neq 0" /> が満たされない場合は、式を変形してから極限をとる必要がある。</p>
             </ContentBox>
 
             <p>
@@ -127,8 +127,10 @@ export default function LimitUniquenessAndRules() {
                 </p>
                 <BlockMath math="g(x) \leq f(x) \leq h(x)" />
                 <p className="leading-relaxed">
-                    が成り立ち、かつ <InlineMath math="\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L" /> であるとする。
-                    このとき、<InlineMath math="\lim_{x \to a} f(x) = L" /> が成り立つ。
+                    が成り立ち、かつ <InlineMath math="\displaystyle \lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L" /> であるとする。
+                    このとき、</p>
+                <BlockMath math="\lim_{x \to a} f(x) = L" />
+                <p>が成り立つ。
                 </p>
             </ContentBox>
 
@@ -137,11 +139,11 @@ export default function LimitUniquenessAndRules() {
                     任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。
                 </p>
                 <p className="leading-relaxed mt-2">
-                    <InlineMath math="\lim_{x \to a} g(x) = L" /> より、ある <InlineMath math="\delta_1 > 0" /> が存在して、
+                    <InlineMath math="\displaystyle \lim_{x \to a} g(x) = L" /> より、ある <InlineMath math="\delta_1 > 0" /> が存在して、
                 </p>
                 <BlockMath math="\begin{aligned} 0 < |x - a| < \delta_1 &\implies |g(x) - L| < \varepsilon \\ &\iff L - \varepsilon < g(x) < L + \varepsilon \end{aligned}" />
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to a} h(x) = L" /> より、ある <InlineMath math="\delta_2 > 0" /> が存在して、
+                    <InlineMath math="\displaystyle \lim_{x \to a} h(x) = L" /> より、ある <InlineMath math="\delta_2 > 0" /> が存在して、
                 </p>
                 <BlockMath math="\begin{aligned} 0 < |x - a| < \delta_2 &\implies |h(x) - L| < \varepsilon \\ &\iff L - \varepsilon < h(x) < L + \varepsilon \end{aligned}" />
                 <p className="leading-relaxed">
@@ -150,7 +152,7 @@ export default function LimitUniquenessAndRules() {
                 <BlockMath math="L - \varepsilon < g(x) \leq f(x) \leq h(x) < L + \varepsilon" />
                 <p className="leading-relaxed">
                     すなわち <InlineMath math="|f(x) - L| < \varepsilon" /> が成り立つ。
-                    よって <InlineMath math="\lim_{x \to a} f(x) = L" /> が示された。
+                    よって <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> が示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -163,22 +165,22 @@ export default function LimitUniquenessAndRules() {
 
             <ContentBox type="example" title="Example 1.2-4 (はさみうちの原理の応用)">
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to 0} x^2 \sin\frac{1}{x} = 0" /> を示す。
+                    <InlineMath math="\displaystyle \lim_{x \to 0} x^2 \sin\frac{1}{x} = 0" /> を示す。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <InlineMath math="x \neq 0" /> のとき、<InlineMath math="\left|\sin\frac{1}{x}\right| \leq 1" /> であるから、
                 </p>
                 <BlockMath math="-x^2 \leq x^2 \sin\frac{1}{x} \leq x^2" />
                 <p className="leading-relaxed">
-                    ここで <InlineMath math="\lim_{x \to 0} (-x^2) = 0" /> かつ <InlineMath math="\lim_{x \to 0} x^2 = 0" /> であるから、はさみうちの原理より
-                    <InlineMath math="\lim_{x \to 0} x^2 \sin\frac{1}{x} = 0" /> が成り立つ。
+                    ここで <InlineMath math="\displaystyle \lim_{x \to 0} (-x^2) = 0" /> かつ <InlineMath math="\displaystyle \lim_{x \to 0} x^2 = 0" /> であるから、はさみうちの原理より
+                    <InlineMath math="\displaystyle \lim_{x \to 0} x^2 \sin\frac{1}{x} = 0" /> が成り立つ。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-5 (基本的な三角関数の極限)">
-                <p><InlineMath math="\lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> を示す。<InlineMath math="0 < |x| < \dfrac{\pi}{2}" /> とする。単位円上で、扇形の面積が三角形 <InlineMath math="\mathrm{OAB}" /> の面積より大きく、接線で作る三角形の面積より小さいことから、<InlineMath math="x > 0" /> のとき</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> を示す。<InlineMath math="0 < |x| < \dfrac{\pi}{2}" /> とする。単位円上で、扇形の面積が三角形 <InlineMath math="\mathrm{OAB}" /> の面積より大きく、接線で作る三角形の面積より小さいことから、<InlineMath math="x > 0" /> のとき</p>
                 <BlockMath math="\dfrac{1}{2}\sin x < \dfrac{1}{2}x < \dfrac{1}{2}\tan x" />
-                <p className="mt-2">が成り立つ。これより <InlineMath math="\cos x < \dfrac{\sin x}{x} < 1" /> を得る。この不等式の各辺は <InlineMath math="x" /> の偶関数であるから、<InlineMath math="x < 0" /> でも成り立つ。<InlineMath math="\lim_{x \to 0} \cos x = 1" /> であるから、はさみうちの原理により <InlineMath math="\lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> である。</p>
+                <p className="mt-2">が成り立つ。これより <InlineMath math="\cos x < \dfrac{\sin x}{x} < 1" /> を得る。この不等式の各辺は <InlineMath math="x" /> の偶関数であるから、<InlineMath math="x < 0" /> でも成り立つ。<InlineMath math="\displaystyle \lim_{x \to 0} \cos x = 1" /> であるから、はさみうちの原理により <InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> である。</p>
             </ContentBox>
 
             <p>
@@ -196,7 +198,7 @@ export default function LimitUniquenessAndRules() {
                     <li>極限値は存在すればただ一つである（一意性、Theorem 1.2-1）。</li>
                     <li>極限の和・スカラー倍・積・商は、それぞれ計算可能である（Theorem 1.2-2）。証明はすべて <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> に基づく。</li>
                     <li>はさみうちの原理は、上下から挟まれた関数の極限を確定させる重要なツールである（Theorem 1.2-3）。</li>
-                    <li>商の極限の規則には <InlineMath math="M \neq 0" /> の仮定が必要であり、分母の極限が <InlineMath math="0" /> のときは式の変形が必要である。<InlineMath math="\lim_{x \to 0} \frac{\sin x}{x} = 1" /> は、はさみうちの原理で証明される。</li>
+                    <li>商の極限の規則には <InlineMath math="M \neq 0" /> の仮定が必要であり、分母の極限が <InlineMath math="0" /> のときは式の変形が必要である。<InlineMath math="\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1" /> は、はさみうちの原理で証明される。</li>
                 </ul>
             </ContentBox>
         </section>

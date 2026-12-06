@@ -113,7 +113,7 @@ export default function Exercises2_6_Chapter3() {
                     <ExerciseSolution>
                         <p>積の微分法より、<InlineMath math="W' = \phi_1'\phi_2' + \phi_1\phi_2'' - \phi_1''\phi_2 - \phi_1'\phi_2' = \phi_1\phi_2'' - \phi_1''\phi_2" /> である。<InlineMath math="\phi_k'' = -p\phi_k' - q\phi_k" /> を代入すると</p>
                         <BlockMath math="\begin{aligned} W' &= \phi_1(-p\phi_2' - q\phi_2) - (-p\phi_1' - q\phi_1)\phi_2 \\ &= -p(\phi_1\phi_2' - \phi_1'\phi_2) = -pW \end{aligned}" />
-                        <p className="mt-2">となる。<InlineMath math="E(x) = \exp\left(\int_{x_0}^{x}p(t)\,dt\right)" /> とおくと <InlineMath math="E' = pE" /> なので</p>
+                        <p className="mt-2">となる。<InlineMath math="\displaystyle E(x) = \exp\left(\int_{x_0}^{x}p(t)\,dt\right)" /> とおくと <InlineMath math="E' = pE" /> なので</p>
                         <BlockMath math="(EW)' = pEW + E(-pW) = 0" />
                         <p className="mt-2">であり、<InlineMath math="EW" /> は定数である。<InlineMath math="E(x_0) = 1" /> より <InlineMath math="E(x)W(x) = W(x_0)" /> となり、公式を得る。指数関数は正なので、<InlineMath math="W(x_0) = 0" /> なら <InlineMath math="W" /> は恒等的に 0 であり、<InlineMath math="W(x_0) \neq 0" /> ならどの点でも <InlineMath math="W \neq 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

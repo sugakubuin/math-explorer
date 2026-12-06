@@ -22,7 +22,7 @@ export default function LpCompleteness() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>必要性</b>：<InlineMath math="\sum \|g_k\| < \infty" /> ならば、部分和 <InlineMath math="S_n = \sum_{k \le n} g_k" /> は <InlineMath math="m > n" /> のとき <InlineMath math="\|S_m - S_n\| \le \sum_{k = n+1}^m \|g_k\|" /> を満たすのでコーシー列であり、完備性より収束する。</p>
+                <p><b>必要性</b>：<InlineMath math="\sum \|g_k\| < \infty" /> ならば、部分和 <InlineMath math="\displaystyle S_n = \sum_{k \le n} g_k" /> は <InlineMath math="m > n" /> のとき <InlineMath math="\displaystyle \|S_m - S_n\| \le \sum_{k = n+1}^m \|g_k\|" /> を満たすのでコーシー列であり、完備性より収束する。</p>
                 <p><b>十分性</b>：<InlineMath math="(f_n)" /> をコーシー列とする。<InlineMath math="n_1 < n_2 < \cdots" /> を、<InlineMath math="m, n \ge n_k" /> ならば <InlineMath math="\|f_m - f_n\| < 2^{-k}" /> となるように選ぶ。級数</p>
                 <BlockMath math="f_{n_1} + \sum_{k=1}^\infty (f_{n_{k+1}} - f_{n_k})" />
                 <p>は <InlineMath math="\sum \|f_{n_{k+1}} - f_{n_k}\| < \sum 2^{-k} < \infty" /> より絶対収束するので、仮定よりある <InlineMath math="f" /> に収束する。その部分和は <InlineMath math="f_{n_{k+1}}" /> なので <InlineMath math="f_{n_k} \to f" /> である。コーシー列が収束する部分列をもてば列全体も同じ極限に収束する（2-5 位相空間論）ので、<InlineMath math="f_n \to f" /> である。</p>
@@ -36,7 +36,7 @@ export default function LpCompleteness() {
             </p>
 
             <ContentBox type="example" title="Example 4.4-1 (完備でないノルム空間の例)">
-                <p><InlineMath math="[0, 1]" /> 上の連続関数全体 <InlineMath math="C([0, 1])" /> に、ノルム <InlineMath math="\|f\|_1 = \int_0^1 |f| \, dx" /> を入れる。<InlineMath math="n \ge 2" /> について、<InlineMath math="h_n" /> を <InlineMath math="[0, 1/2]" /> で <InlineMath math="0" />、<InlineMath math="[1/2 + 1/n, 1]" /> で <InlineMath math="1" />、その間で一次関数とする連続関数とする。<InlineMath math="g_k = h_{2^{k+1}} - h_{2^k}" />（<InlineMath math="k \ge 1" />）とおくと、<InlineMath math="0 \le g_k" /> は幅 <InlineMath math="2^{-k}" /> の区間でしか <InlineMath math="0" /> でなく、</p>
+                <p><InlineMath math="[0, 1]" /> 上の連続関数全体 <InlineMath math="C([0, 1])" /> に、ノルム <InlineMath math="\displaystyle \|f\|_1 = \int_0^1 |f| \, dx" /> を入れる。<InlineMath math="n \ge 2" /> について、<InlineMath math="h_n" /> を <InlineMath math="[0, 1/2]" /> で <InlineMath math="0" />、<InlineMath math="[1/2 + 1/n, 1]" /> で <InlineMath math="1" />、その間で一次関数とする連続関数とする。<InlineMath math="g_k = h_{2^{k+1}} - h_{2^k}" />（<InlineMath math="k \ge 1" />）とおくと、<InlineMath math="0 \le g_k" /> は幅 <InlineMath math="2^{-k}" /> の区間でしか <InlineMath math="0" /> でなく、</p>
                 <BlockMath math="\|g_k\|_1 = \frac{1}{2}\Bigl(\frac{1}{2^k} - \frac{1}{2^{k+1}}\Bigr) = 2^{-k-2}" />
                 <p>である。よって <InlineMath math="h_2 + \sum g_k" /> は絶対収束する。その部分和 <InlineMath math="h_{2^{k+1}}" /> は <InlineMath math="L^1" /> で <InlineMath math="\mathbf{1}_{(1/2, 1]}" /> に収束するが、<InlineMath math="\mathbf{1}_{(1/2, 1]}" /> と a.e. で等しい連続関数は存在しない（<InlineMath math="1/2" /> の左右で値が <InlineMath math="0" /> と <InlineMath math="1" /> になる）。極限は一意なので、この級数は <InlineMath math="C([0, 1])" /> の中では収束しない。</p>
             </ContentBox>
@@ -51,7 +51,7 @@ export default function LpCompleteness() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Lemma 4.4-1 により、絶対収束級数 <InlineMath math="\sum g_k" />（<InlineMath math="B = \sum \|g_k\|_p < \infty" />）が <InlineMath math="L^p" /> で収束することを示せばよい。</p>
-                <p><b><InlineMath math="1 \le p < \infty" /> の場合</b>：<InlineMath math="G_N = \sum_{k \le N} |g_k|" />、<InlineMath math="G = \sum_{k=1}^\infty |g_k|" /> とおく。ミンコフスキーの不等式（Theorem 4.3-2）より <InlineMath math="\|G_N\|_p \le B" /> であり、<InlineMath math="G_N^p \uparrow G^p" /> なので、単調収束定理より</p>
+                <p><b><InlineMath math="1 \le p < \infty" /> の場合</b>：<InlineMath math="\displaystyle G_N = \sum_{k \le N} |g_k|" />、<InlineMath math="\displaystyle G = \sum_{k=1}^\infty |g_k|" /> とおく。ミンコフスキーの不等式（Theorem 4.3-2）より <InlineMath math="\|G_N\|_p \le B" /> であり、<InlineMath math="G_N^p \uparrow G^p" /> なので、単調収束定理より</p>
                 <BlockMath math="\int G^p \, d\mu = \lim_{N \to \infty} \int G_N^p \, d\mu \le B^p" />
                 <p>である。Corollary 3.2-1 (2) より <InlineMath math="G < \infty" /> a.e. なので、級数 <InlineMath math="\sum g_k(x)" /> はほとんどすべての <InlineMath math="x" /> で絶対収束する。その和を <InlineMath math="S(x)" />（収束しない零集合上では <InlineMath math="0" />）とおくと、<InlineMath math="S" /> は可測で <InlineMath math="|S| \le G" /> なので <InlineMath math="S \in L^p" /> である。部分和 <InlineMath math="S_N" /> について、a.e. で</p>
                 <BlockMath math="|S - S_N|^p \le \Bigl(\sum_{k > N} |g_k|\Bigr)^p \le G^p" />
@@ -70,7 +70,7 @@ export default function LpCompleteness() {
 
             <ContentBox type="example" title={<span>Example 4.4-2 (<InlineMath math="\ell^2" /> の完備性の確認)</span>}>
                 <p><InlineMath math="a^{(n)} = (a^{(n)}_j)_j" /> を <InlineMath math="\ell^2" /> のコーシー列とする。各 <InlineMath math="j" /> について <InlineMath math="|a^{(m)}_j - a^{(n)}_j| \le \|a^{(m)} - a^{(n)}\|_2" /> なので、成分の数列 <InlineMath math="(a^{(n)}_j)_n" /> はコーシー列であり、極限 <InlineMath math="a_j" /> をもつ。</p>
-                <p><InlineMath math="\varepsilon > 0" /> について、<InlineMath math="m, n \ge n_0" /> で <InlineMath math="\|a^{(m)} - a^{(n)}\|_2 < \varepsilon" /> とする。任意の <InlineMath math="J" /> について <InlineMath math="\sum_{j \le J} |a^{(m)}_j - a^{(n)}_j|^2 < \varepsilon^2" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="\sum_{j \le J} |a_j - a^{(n)}_j|^2 \le \varepsilon^2" />、さらに <InlineMath math="J \to \infty" /> として <InlineMath math="\|a - a^{(n)}\|_2 \le \varepsilon" />（<InlineMath math="n \ge n_0" />）を得る。よって <InlineMath math="a = (a - a^{(n_0)}) + a^{(n_0)} \in \ell^2" /> であり、<InlineMath math="a^{(n)} \to a" /> である。</p>
+                <p><InlineMath math="\varepsilon > 0" /> について、<InlineMath math="m, n \ge n_0" /> で <InlineMath math="\|a^{(m)} - a^{(n)}\|_2 < \varepsilon" /> とする。任意の <InlineMath math="J" /> について <InlineMath math="\displaystyle \sum_{j \le J} |a^{(m)}_j - a^{(n)}_j|^2 < \varepsilon^2" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="\displaystyle \sum_{j \le J} |a_j - a^{(n)}_j|^2 \le \varepsilon^2" />、さらに <InlineMath math="J \to \infty" /> として <InlineMath math="\|a - a^{(n)}\|_2 \le \varepsilon" />（<InlineMath math="n \ge n_0" />）を得る。よって <InlineMath math="a = (a - a^{(n_0)}) + a^{(n_0)} \in \ell^2" /> であり、<InlineMath math="a^{(n)} \to a" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

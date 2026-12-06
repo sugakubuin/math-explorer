@@ -28,7 +28,7 @@ export default function Exercises3_5_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p><InlineMath math="A = \begin{pmatrix}-1&0\\0&-2\end{pmatrix}" />、<InlineMath math="f = (1, 1)^T" /> とする。<InlineMath math="x' = Ax + f" />、<InlineMath math="x(0) = 0" /> の解を、公式 <InlineMath math="x(t) = e^{At}x_0 + \int_0^te^{A(t-s)}f(s)\,ds" /> で求めよ。また <InlineMath math="t \to \infty" /> での極限を求めよ。</p>
+                    <p><InlineMath math="A = \begin{pmatrix}-1&0\\0&-2\end{pmatrix}" />、<InlineMath math="f = (1, 1)^T" /> とする。<InlineMath math="x' = Ax + f" />、<InlineMath math="x(0) = 0" /> の解を、公式 <InlineMath math="\displaystyle x(t) = e^{At}x_0 + \int_0^te^{A(t-s)}f(s)\,ds" /> で求めよ。また <InlineMath math="t \to \infty" /> での極限を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="e^{A(t-s)} = \mathrm{diag}(e^{-(t-s)}, e^{-2(t-s)})" /> なので（Theorem 2.4-1）</p>
                         <BlockMath math="\begin{aligned} x_1(t) &= \int_0^te^{-(t-s)}\,ds = 1 - e^{-t}, \\ x_2(t) &= \int_0^te^{-2(t-s)}\,ds = \frac{1 - e^{-2t}}{2} \end{aligned}" />
@@ -68,9 +68,9 @@ export default function Exercises3_5_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p><InlineMath math="y'' + 4y = \sin 2t" />、<InlineMath math="y(0) = y'(0) = 0" /> の解を、公式 <InlineMath math="y(t) = \frac{1}{\omega}\int_0^t\sin\omega(t - s)\,g(s)\,ds" />（<InlineMath math="\omega = 2" />）で求め、方程式を満たすことを確かめよ。</p>
+                    <p><InlineMath math="y'' + 4y = \sin 2t" />、<InlineMath math="y(0) = y'(0) = 0" /> の解を、公式 <InlineMath math="\displaystyle y(t) = \frac{1}{\omega}\int_0^t\sin\omega(t - s)\,g(s)\,ds" />（<InlineMath math="\omega = 2" />）で求め、方程式を満たすことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>積和公式から <InlineMath math="\sin 2(t - s)\sin 2s = \frac{1}{2}(\cos(2t - 4s) - \cos 2t)" /> であり、<InlineMath math="\int_0^t\cos(2t - 4s)\,ds = \frac{\sin 2t}{2}" /> なので</p>
+                        <p>積和公式から <InlineMath math="\sin 2(t - s)\sin 2s = \frac{1}{2}(\cos(2t - 4s) - \cos 2t)" /> であり、<InlineMath math="\displaystyle \int_0^t\cos(2t - 4s)\,ds = \frac{\sin 2t}{2}" /> なので</p>
                         <BlockMath math="y(t) = \frac{1}{2}\cdot\frac{1}{2}\Big(\frac{\sin 2t}{2} - t\cos 2t\Big) = \frac{\sin 2t}{8} - \frac{t\cos 2t}{4}" />
                         <p>である。検算：<InlineMath math="y' = \frac{t\sin 2t}{2}" />、<InlineMath math="y'' = \frac{\sin 2t}{2} + t\cos 2t" /> なので <InlineMath math="y'' + 4y = \sin 2t" /> であり、<InlineMath math="y(0) = y'(0) = 0" /> である。外力の振動数が固有振動数 2 に等しいので、振幅 <InlineMath math="t/4" /> が増大する共鳴が起こる（Example 2.4-2）。</p>
                     </ExerciseSolution>
@@ -106,7 +106,7 @@ export default function Exercises3_5_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p><InlineMath math="A" /> のすべての固有値の実部が負であり、<InlineMath math="f" /> は <InlineMath math="[0, \infty)" /> で連続で <InlineMath math="\lim_{t\to\infty}f(t) = 0" /> を満たすとする。このとき <InlineMath math="x' = Ax + f(t)" /> の任意の解が <InlineMath math="\lim_{t\to\infty}x(t) = 0" /> を満たすことを証明せよ。ただし、ある <InlineMath math="K, \alpha > 0" /> で <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" />（<InlineMath math="t \ge 0" />）となることは用いてよい（Proposition 2.4-1）。</p>
+                    <p><InlineMath math="A" /> のすべての固有値の実部が負であり、<InlineMath math="f" /> は <InlineMath math="[0, \infty)" /> で連続で <InlineMath math="\displaystyle \lim_{t\to\infty}f(t) = 0" /> を満たすとする。このとき <InlineMath math="x' = Ax + f(t)" /> の任意の解が <InlineMath math="\displaystyle \lim_{t\to\infty}x(t) = 0" /> を満たすことを証明せよ。ただし、ある <InlineMath math="K, \alpha > 0" /> で <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" />（<InlineMath math="t \ge 0" />）となることは用いてよい（Proposition 2.4-1）。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（準備）</b> <InlineMath math="f" /> は連続で極限を持つので有界であり、<InlineMath math="F = \sup|f|" /> とおく。<InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="s \ge T" /> で <InlineMath math="|f(s)| \le \varepsilon" /> となる <InlineMath math="T" /> をとる。</p>
                         <p><b>Step 2（解の公式の分割）</b> Theorem 2.4-1 から、<InlineMath math="t \ge T" /> で</p>
@@ -114,7 +114,7 @@ export default function Exercises3_5_Chapter2() {
                         <p>である。各項を評価すると</p>
                         <BlockMath math="\begin{aligned} |e^{At}x_0| &\le Ke^{-\alpha t}|x_0|, \\ \Big|\int_0^Te^{A(t-s)}f\,ds\Big| &\le KF\int_0^Te^{-\alpha(t-s)}ds \\ &\le \frac{KF}{\alpha}e^{-\alpha(t-T)}, \\ \Big|\int_T^te^{A(t-s)}f\,ds\Big| &\le K\varepsilon\int_T^te^{-\alpha(t-s)}ds \le \frac{K\varepsilon}{\alpha} \end{aligned}" />
                         <p>である。</p>
-                        <p><b>Step 3（極限）</b> 第 1 項と第 2 項は <InlineMath math="t \to \infty" /> で 0 に近づくので、<InlineMath math="\limsup_{t\to\infty}|x(t)| \le K\varepsilon/\alpha" /> である。<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="x(t) \to 0" /> である。</p>
+                        <p><b>Step 3（極限）</b> 第 1 項と第 2 項は <InlineMath math="t \to \infty" /> で 0 に近づくので、<InlineMath math="\displaystyle \limsup_{t\to\infty}|x(t)| \le K\varepsilon/\alpha" /> である。<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="x(t) \to 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

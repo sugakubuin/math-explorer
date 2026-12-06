@@ -18,12 +18,12 @@ export default function HolomorphicTheorems() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (モレラの定理)">
-                <p><InlineMath math="f" /> を開集合 <InlineMath math="U" /> 上の連続関数とする。<InlineMath math="U" /> に含まれる任意の閉三角形 <InlineMath math="T" /> について <InlineMath math="\oint_{\partial T} f\,dz = 0" /> が成り立つならば、<InlineMath math="f" /> は <InlineMath math="U" /> 上で正則である。これを<b>モレラの定理（Morera's theorem）</b>という。</p>
+                <p><InlineMath math="f" /> を開集合 <InlineMath math="U" /> 上の連続関数とする。<InlineMath math="U" /> に含まれる任意の閉三角形 <InlineMath math="T" /> について <InlineMath math="\displaystyle \oint_{\partial T} f\,dz = 0" /> が成り立つならば、<InlineMath math="f" /> は <InlineMath math="U" /> 上で正則である。これを<b>モレラの定理（Morera's theorem）</b>という。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>正則性は局所的な性質なので、<InlineMath math="U" /> に含まれる任意の開円板 <InlineMath math="D = D(a, r)" /> の上で <InlineMath math="f" /> が正則であることを示せばよい。<InlineMath math="z \in D" /> に対し <InlineMath math="F(z) = \int_{[a, z]} f(\zeta)\,d\zeta" /> とおく。<InlineMath math="z, z + h \in D" /> なら、<InlineMath math="D" /> は凸なので閉三角形 <InlineMath math="(a, z, z + h)" /> は <InlineMath math="D" /> に含まれ、仮定より <InlineMath math="F(z + h) - F(z) = \int_{[z, z + h]} f\,d\zeta" /> である。Theorem 4.2-2 の証明と同じ評価により <InlineMath math="F' = f" /> が <InlineMath math="D" /> 上で成り立つ。したがって <InlineMath math="F" /> は <InlineMath math="D" /> 上で正則であり、Theorem 5.1-2 よりその導関数 <InlineMath math="f" /> も <InlineMath math="D" /> 上で正則である。</p>
+                <p>正則性は局所的な性質なので、<InlineMath math="U" /> に含まれる任意の開円板 <InlineMath math="D = D(a, r)" /> の上で <InlineMath math="f" /> が正則であることを示せばよい。<InlineMath math="z \in D" /> に対し <InlineMath math="\displaystyle F(z) = \int_{[a, z]} f(\zeta)\,d\zeta" /> とおく。<InlineMath math="z, z + h \in D" /> なら、<InlineMath math="D" /> は凸なので閉三角形 <InlineMath math="(a, z, z + h)" /> は <InlineMath math="D" /> に含まれ、仮定より <InlineMath math="\displaystyle F(z + h) - F(z) = \int_{[z, z + h]} f\,d\zeta" /> である。Theorem 4.2-2 の証明と同じ評価により <InlineMath math="F' = f" /> が <InlineMath math="D" /> 上で成り立つ。したがって <InlineMath math="F" /> は <InlineMath math="D" /> 上で正則であり、Theorem 5.1-2 よりその導関数 <InlineMath math="f" /> も <InlineMath math="D" /> 上で正則である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -52,7 +52,7 @@ export default function HolomorphicTheorems() {
             </p>
 
             <ContentBox type="example" title="Example 5.2-1 (ゼータ関数の正則性)">
-                <p><InlineMath math="n^{-z} = e^{-z\log n}" /> は整関数であり、<InlineMath math="|n^{-z}| = e^{-\mathrm{Re}\, z\log n} = n^{-\mathrm{Re}\, z}" /> である。<InlineMath math="K" /> を半平面 <InlineMath math="\{\mathrm{Re}\, z > 1\}" /> に含まれるコンパクト集合とすると、<InlineMath math="\mathrm{Re}\, z" /> は <InlineMath math="K" /> 上で最小値 <InlineMath math="\sigma > 1" /> をとる（Theorem 1.4-1）ので、<InlineMath math="K" /> 上で <InlineMath math="|n^{-z}| \le n^{-\sigma}" /> である。<InlineMath math="\sum n^{-\sigma} < \infty" /> なので、M 判定法より <InlineMath math="\zeta(z) = \sum_{n=1}^{\infty} n^{-z}" /> は <InlineMath math="K" /> 上で一様収束する。部分和は整関数なので、Corollary 5.2-1 より <InlineMath math="\zeta(z)" /> は <InlineMath math="\mathrm{Re}\, z > 1" /> で正則である。これを<b>リーマンのゼータ関数（Riemann zeta function）</b>という。</p>
+                <p><InlineMath math="n^{-z} = e^{-z\log n}" /> は整関数であり、<InlineMath math="|n^{-z}| = e^{-\mathrm{Re}\, z\log n} = n^{-\mathrm{Re}\, z}" /> である。<InlineMath math="K" /> を半平面 <InlineMath math="\{\mathrm{Re}\, z > 1\}" /> に含まれるコンパクト集合とすると、<InlineMath math="\mathrm{Re}\, z" /> は <InlineMath math="K" /> 上で最小値 <InlineMath math="\sigma > 1" /> をとる（Theorem 1.4-1）ので、<InlineMath math="K" /> 上で <InlineMath math="|n^{-z}| \le n^{-\sigma}" /> である。<InlineMath math="\sum n^{-\sigma} < \infty" /> なので、M 判定法より <InlineMath math="\displaystyle \zeta(z) = \sum_{n=1}^{\infty} n^{-z}" /> は <InlineMath math="K" /> 上で一様収束する。部分和は整関数なので、Corollary 5.2-1 より <InlineMath math="\zeta(z)" /> は <InlineMath math="\mathrm{Re}\, z > 1" /> で正則である。これを<b>リーマンのゼータ関数（Riemann zeta function）</b>という。</p>
 
             </ContentBox>
 

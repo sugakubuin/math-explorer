@@ -34,7 +34,7 @@ export default function GibbsPhenomenonAndFejerSummation() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="t_j = (2j-1)\pi/(2m)" />（<InlineMath math="j = 1, \ldots, m" />）とおき、<InlineMath math="\Delta = \pi/m" /> とする。<InlineMath math="t_j" /> は <InlineMath math="[0, \pi]" /> を <InlineMath math="m" /> 等分した各小区間の中点である。<InlineMath math="2j - 1 = 2m t_j/\pi" /> なので</p>
                 <BlockMath math="\begin{aligned} S_{2m-1}f(x_m) &= \frac{4}{\pi}\sum_{j=1}^{m}\frac{\sin t_j}{2m t_j/\pi} \\ &= \frac{2}{\pi}\sum_{j=1}^{m}\frac{\sin t_j}{t_j}\,\Delta \end{aligned}" />
-                <p>となる。<InlineMath math="\varphi(t) = \sin t/t" />（<InlineMath math="\varphi(0) = 1" />）は <InlineMath math="[0, \pi]" /> 上で連続なので、右辺の和は <InlineMath math="\varphi" /> の中点リーマン和であり、<InlineMath math="m \to \infty" /> で <InlineMath math="\int_0^\pi\varphi(t)\,dt" /> に収束する。</p>
+                <p>となる。<InlineMath math="\varphi(t) = \sin t/t" />（<InlineMath math="\varphi(0) = 1" />）は <InlineMath math="[0, \pi]" /> 上で連続なので、右辺の和は <InlineMath math="\varphi" /> の中点リーマン和であり、<InlineMath math="m \to \infty" /> で <InlineMath math="\displaystyle \int_0^\pi\varphi(t)\,dt" /> に収束する。</p>
                 <p>後半について、<InlineMath math="N = 2m - 1" /> または <InlineMath math="2m" /> のとき <InlineMath math="x_m \in (0, \pi)" /> なので</p>
                 <BlockMath math="\sup_{0 < x < \pi}\big(S_N f(x) - 1\big) \ge S_{2m-1}f(x_m) - 1" />
                 <p>であり、右辺は <InlineMath math="1.1790 - 1 > 0.179" /> に収束する。一様収束するなら左辺は 0 に収束するはずなので、一様収束しない。</p>
@@ -50,7 +50,7 @@ export default function GibbsPhenomenonAndFejerSummation() {
                 <p>(1) <InlineMath math="m = 1" />：<InlineMath math="\frac{4}{\pi}\sin\frac{\pi}{2} \approx 1.2732" /></p>
                 <p>(2) <InlineMath math="m = 2" />：<InlineMath math="\frac{4}{\pi}\left(\sin\frac{\pi}{4} + \frac{1}{3}\sin\frac{3\pi}{4}\right) = \frac{4}{\pi}\cdot\frac{4}{3}\cdot\frac{\sqrt{2}}{2} \approx 1.2004" /></p>
                 <p>(3) <InlineMath math="m = 5" />：約 <InlineMath math="1.1823" />、<InlineMath math="m = 10" />：約 <InlineMath math="1.1798" /></p>
-                <p>極限は <InlineMath math="\frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}\,dt = \frac{2}{\pi}\cdot 1.85194 \approx 1.1790" /> である。跳びの大きさは <InlineMath math="1 - (-1) = 2" /> なので、超過量 <InlineMath math="0.179" /> は跳びの約 <InlineMath math="8.95\%" /> にあたる。超過が起きる点 <InlineMath math="x_m = \pi/(2m)" /> は不連続点に近づいていくが、超過の高さは減らない。</p>
+                <p>極限は <InlineMath math="\displaystyle \frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}\,dt = \frac{2}{\pi}\cdot 1.85194 \approx 1.1790" /> である。跳びの大きさは <InlineMath math="1 - (-1) = 2" /> なので、超過量 <InlineMath math="0.179" /> は跳びの約 <InlineMath math="8.95\%" /> にあたる。超過が起きる点 <InlineMath math="x_m = \pi/(2m)" /> は不連続点に近づいていくが、超過の高さは減らない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -74,7 +74,7 @@ export default function GibbsPhenomenonAndFejerSummation() {
                 <BlockMath math="\sigma_N f(x) = \frac{1}{N}\sum_{k=0}^{N-1}S_k f(x)" />
                 <p>を <InlineMath math="f" /> のフーリエ級数の<b>チェザロ平均（Cesàro mean）</b>という。また</p>
                 <BlockMath math="F_N(t) = \frac{1}{N}\sum_{k=0}^{N-1}D_k(t)" />
-                <p>を<b>フェイェール核（Fejér kernel）</b>という。Proposition 1.2-1 (3) より <InlineMath math="\sigma_N f(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x - t)F_N(t)\,dt" /> である。</p>
+                <p>を<b>フェイェール核（Fejér kernel）</b>という。Proposition 1.2-1 (3) より <InlineMath math="\displaystyle \sigma_N f(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x - t)F_N(t)\,dt" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 1.4-2 (<InlineMath math="N = 2" /> のフェイェール核)</span>}>
@@ -90,18 +90,18 @@ export default function GibbsPhenomenonAndFejerSummation() {
             <ContentBox type="proposition" title="Proposition 1.4-1 (フェイェール核の性質)">
                 <p>(1) <InlineMath math="t \notin 2\pi\mathbb{Z}" /> に対して次が成り立つ。また <InlineMath math="F_N(0) = N" /> である。</p>
                 <BlockMath math="F_N(t) = \frac{1}{N}\left(\frac{\sin(Nt/2)}{\sin(t/2)}\right)^2" />
-                <p>(2) <InlineMath math="F_N \ge 0" /> であり、<InlineMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N(t)\,dt = 1" /> である。</p>
+                <p>(2) <InlineMath math="F_N \ge 0" /> であり、<InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^{\pi}F_N(t)\,dt = 1" /> である。</p>
                 <p>(3) <InlineMath math="0 < \delta \le |t| \le \pi" /> ならば <InlineMath math="F_N(t) \le 1/(N\sin^2(\delta/2))" /> である。</p>
-                <p>(4) <InlineMath math="\sigma_N f(x) = \sum_{|k| < N}\left(1 - \frac{|k|}{N}\right)c_k e^{ikx}" /> である。</p>
+                <p>(4) <InlineMath math="\displaystyle \sigma_N f(x) = \sum_{|k| < N}\left(1 - \frac{|k|}{N}\right)c_k e^{ikx}" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) Proposition 1.2-1 (1) と積和公式 <InlineMath math="\sin\alpha\sin\beta = \frac{1}{2}(\cos(\alpha - \beta) - \cos(\alpha + \beta))" /> から</p>
                 <BlockMath math="\begin{aligned} N\sin^2\tfrac{t}{2}\,F_N(t) &= \sum_{k=0}^{N-1}\sin\big((k + \tfrac{1}{2})t\big)\sin\tfrac{t}{2} \\ &= \frac{1}{2}\sum_{k=0}^{N-1}\big(\cos kt - \cos(k+1)t\big) \\ &= \frac{1 - \cos Nt}{2} = \sin^2\frac{Nt}{2} \end{aligned}" />
-                <p>となる（望遠鏡和）。<InlineMath math="F_N(0) = \frac{1}{N}\sum_{k=0}^{N-1}(2k+1) = N" /> である。</p>
+                <p>となる（望遠鏡和）。<InlineMath math="\displaystyle F_N(0) = \frac{1}{N}\sum_{k=0}^{N-1}(2k+1) = N" /> である。</p>
                 <p>(2) 非負性は (1) から明らかである（<InlineMath math="t \in 2\pi\mathbb{Z}" /> では <InlineMath math="N" />）。平均値は各 <InlineMath math="D_k" /> の平均値 1（Proposition 1.2-1 (2)）の平均なので 1 である。</p>
                 <p>(3) <InlineMath math="\delta \le |t| \le \pi" /> では <InlineMath math="\sin^2(t/2) \ge \sin^2(\delta/2)" /> であり、分子は 1 以下である。</p>
-                <p>(4) <InlineMath math="S_k f" /> は <InlineMath math="|j| \le k" /> の項 <InlineMath math="c_j e^{ijx}" /> の和なので、<InlineMath math="\sum_{k=0}^{N-1}S_k f" /> における <InlineMath math="c_j e^{ijx}" /> の個数は <InlineMath math="|j| \le k \le N-1" /> を満たす <InlineMath math="k" /> の個数 <InlineMath math="N - |j|" />（<InlineMath math="|j| < N" />）である。<InlineMath math="N" /> で割ればよい。</p>
+                <p>(4) <InlineMath math="S_k f" /> は <InlineMath math="|j| \le k" /> の項 <InlineMath math="c_j e^{ijx}" /> の和なので、<InlineMath math="\displaystyle \sum_{k=0}^{N-1}S_k f" /> における <InlineMath math="c_j e^{ijx}" /> の個数は <InlineMath math="|j| \le k \le N-1" /> を満たす <InlineMath math="k" /> の個数 <InlineMath math="N - |j|" />（<InlineMath math="|j| < N" />）である。<InlineMath math="N" /> で割ればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -167,7 +167,7 @@ export default function GibbsPhenomenonAndFejerSummation() {
             <ContentBox type="example" title="Example 1.4-5 (奇数の逆数の2乗和)">
                 <p><InlineMath math="f(x) = |x|" />（<InlineMath math="-\pi \le x \le \pi" />）の周期延長は連続な偶関数である。<InlineMath math="a_0 = \pi" /> であり、<InlineMath math="n \ge 1" /> では部分積分により</p>
                 <BlockMath math="a_n = \frac{2}{\pi}\int_0^{\pi}x\cos nx\,dx = \frac{2}{\pi}\cdot\frac{(-1)^n - 1}{n^2}" />
-                <p>となる。奇数 <InlineMath math="n" /> で <InlineMath math="a_n = -4/(\pi n^2)" />、偶数で 0 である。<InlineMath math="\sum|a_n| < \infty" /> なので、<InlineMath math="x = 0" /> での部分和 <InlineMath math="\frac{\pi}{2} - \frac{4}{\pi}\sum_{n \le N,\ n\ \text{odd}}\frac{1}{n^2}" /> は収束する。Corollary 1.4-1 (2) よりその極限は <InlineMath math="f(0) = 0" /> なので</p>
+                <p>となる。奇数 <InlineMath math="n" /> で <InlineMath math="a_n = -4/(\pi n^2)" />、偶数で 0 である。<InlineMath math="\sum|a_n| < \infty" /> なので、<InlineMath math="x = 0" /> での部分和 <InlineMath math="\displaystyle \frac{\pi}{2} - \frac{4}{\pi}\sum_{n \le N,\ n\ \text{odd}}\frac{1}{n^2}" /> は収束する。Corollary 1.4-1 (2) よりその極限は <InlineMath math="f(0) = 0" /> なので</p>
                 <BlockMath math="1 + \frac{1}{3^2} + \frac{1}{5^2} + \cdots = \frac{\pi^2}{8}" />
                 <p>である。これは <InlineMath math="\sum 1/n^2 = \pi^2/6" /> から偶数項 <InlineMath math="\frac{1}{4}\cdot\frac{\pi^2}{6}" /> を引いた値と一致する。</p>
             </ContentBox>
@@ -182,7 +182,7 @@ export default function GibbsPhenomenonAndFejerSummation() {
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>矩形波の部分和は不連続点の近くで極限 <InlineMath math="\frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}dt \approx 1.179" /> まで超過し、跳びの約 9% の超過が消えない（ギブス現象）。</li>
+                    <li>矩形波の部分和は不連続点の近くで極限 <InlineMath math="\displaystyle \frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}dt \approx 1.179" /> まで超過し、跳びの約 9% の超過が消えない（ギブス現象）。</li>
                     <li>チェザロ平均 <InlineMath math="\sigma_N f" /> はフェイェール核 <InlineMath math="F_N(t) = \frac{1}{N}(\sin(Nt/2)/\sin(t/2))^2 \ge 0" /> との積分で表される。</li>
                     <li>周期的な連続関数では <InlineMath math="\sigma_N f" /> が <InlineMath math="f" /> に一様収束する（フェイェールの定理）。</li>
                     <li>連続関数はフーリエ係数で一意に決まり、部分和が収束すればその極限は関数の値に等しい。</li>

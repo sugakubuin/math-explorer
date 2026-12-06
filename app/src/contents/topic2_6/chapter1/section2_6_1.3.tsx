@@ -78,9 +78,9 @@ export default function ExactEquations() {
                 <p className="mt-2">（十分性）点 <InlineMath math="(x_0, y_0) \in D" /> を一つ固定し、</p>
                 <BlockMath math="F(x, y) = \int_{x_0}^{x} M(s, y_0)\,ds + \int_{y_0}^{y} N(x, t)\,dt" />
                 <p className="mt-2">と定める。<InlineMath math="D" /> は長方形なので、積分路の線分はすべて <InlineMath math="D" /> に含まれる。第1項は <InlineMath math="y" /> によらず、第2項は微分積分学の基本定理により <InlineMath math="y" /> で偏微分すると <InlineMath math="N(x, y)" /> になるので、<InlineMath math="F_y = N" /> である。</p>
-                <p className="mt-2">次に <InlineMath math="x" /> で偏微分する。第1項の偏導関数は <InlineMath math="M(x, y_0)" /> である。第2項を <InlineMath math="\Phi(x) = \int_{y_0}^{y} N(x, t)\,dt" />（<InlineMath math="y" /> は固定）とおく。<InlineMath math="N_x" /> は連続なので、長方形上の重積分の累次積分の順序を交換でき（2-2 微分積分学II 第10章）、</p>
+                <p className="mt-2">次に <InlineMath math="x" /> で偏微分する。第1項の偏導関数は <InlineMath math="M(x, y_0)" /> である。第2項を <InlineMath math="\displaystyle \Phi(x) = \int_{y_0}^{y} N(x, t)\,dt" />（<InlineMath math="y" /> は固定）とおく。<InlineMath math="N_x" /> は連続なので、長方形上の重積分の累次積分の順序を交換でき（2-2 微分積分学II 第10章）、</p>
                 <BlockMath math="\begin{aligned} \int_{x_0}^{x}\left(\int_{y_0}^{y} N_x(s, t)\,dt\right)ds &= \int_{y_0}^{y}\bigl(N(x, t) - N(x_0, t)\bigr)\,dt \\ &= \Phi(x) - \Phi(x_0) \end{aligned}" />
-                <p className="mt-2">が成り立つ。左辺の内側の積分は <InlineMath math="s" /> の連続関数なので、微分積分学の基本定理により <InlineMath math="\Phi'(x) = \int_{y_0}^{y} N_x(x, t)\,dt" /> である。仮定 <InlineMath math="N_x = M_y" /> を使うと</p>
+                <p className="mt-2">が成り立つ。左辺の内側の積分は <InlineMath math="s" /> の連続関数なので、微分積分学の基本定理により <InlineMath math="\displaystyle \Phi'(x) = \int_{y_0}^{y} N_x(x, t)\,dt" /> である。仮定 <InlineMath math="N_x = M_y" /> を使うと</p>
                 <BlockMath math="\Phi'(x) = \int_{y_0}^{y} M_y(x, t)\,dt = M(x, y) - M(x, y_0)" />
                 <p className="mt-2">となる。したがって <InlineMath math="F_x = M(x, y_0) + M(x, y) - M(x, y_0) = M(x, y)" /> である。<InlineMath math="F_x = M" />、<InlineMath math="F_y = N" /> は連続なので <InlineMath math="F" /> は <InlineMath math="C^1" /> 級であり、<InlineMath math="F" /> はポテンシャル関数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

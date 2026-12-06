@@ -45,9 +45,9 @@ export default function HelmholtzDecomposition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>被積分関数とその <InlineMath math="\mathbf{x}" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続なので、積分記号下の微分により <InlineMath math="\mathbf{A}" /> は <InlineMath math="C^1" /> 級であり、<InlineMath math="\mathrm{rot}\,\mathbf{A} = \int_0^1 \mathrm{rot}_{\mathbf{x}}(t\,\mathbf{F}(t\mathbf{x}) \times \mathbf{x})\,dt" /> である。<InlineMath math="t" /> を固定し、<InlineMath math="\mathbf{G}(\mathbf{x}) = t\,\mathbf{F}(t\mathbf{x})" />、<InlineMath math="\mathbf{H}(\mathbf{x}) = \mathbf{x}" /> として Proposition 1.4-4 (2) を適用すると</p>
+                <p>被積分関数とその <InlineMath math="\mathbf{x}" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続なので、積分記号下の微分により <InlineMath math="\mathbf{A}" /> は <InlineMath math="C^1" /> 級であり、<InlineMath math="\displaystyle \mathrm{rot}\,\mathbf{A} = \int_0^1 \mathrm{rot}_{\mathbf{x}}(t\,\mathbf{F}(t\mathbf{x}) \times \mathbf{x})\,dt" /> である。<InlineMath math="t" /> を固定し、<InlineMath math="\mathbf{G}(\mathbf{x}) = t\,\mathbf{F}(t\mathbf{x})" />、<InlineMath math="\mathbf{H}(\mathbf{x}) = \mathbf{x}" /> として Proposition 1.4-4 (2) を適用すると</p>
                 <BlockMath math="\begin{aligned} \mathrm{rot}(\mathbf{G} \times \mathbf{H}) &= \mathbf{G}\,\mathrm{div}\,\mathbf{H} - \mathbf{H}\,\mathrm{div}\,\mathbf{G} + (\mathbf{H} \cdot \nabla)\mathbf{G} \\ &\quad - (\mathbf{G} \cdot \nabla)\mathbf{H} \end{aligned}" />
-                <p className="mt-2">である。各項を計算する。<InlineMath math="\mathrm{div}\,\mathbf{H} = 3" /> である。連鎖律より <InlineMath math="\mathrm{div}\,\mathbf{G} = t^2(\mathrm{div}\,\mathbf{F})(t\mathbf{x}) = 0" /> である。<InlineMath math="(\mathbf{H} \cdot \nabla)\mathbf{G} = t^2\sum_j x_j\,(\partial\mathbf{F}/\partial x_j)(t\mathbf{x})" /> である。<InlineMath math="(\mathbf{G} \cdot \nabla)\mathbf{x} = \mathbf{G}" /> である。よって</p>
+                <p className="mt-2">である。各項を計算する。<InlineMath math="\mathrm{div}\,\mathbf{H} = 3" /> である。連鎖律より <InlineMath math="\mathrm{div}\,\mathbf{G} = t^2(\mathrm{div}\,\mathbf{F})(t\mathbf{x}) = 0" /> である。<InlineMath math="\displaystyle (\mathbf{H} \cdot \nabla)\mathbf{G} = t^2\sum_j x_j\,(\partial\mathbf{F}/\partial x_j)(t\mathbf{x})" /> である。<InlineMath math="(\mathbf{G} \cdot \nabla)\mathbf{x} = \mathbf{G}" /> である。よって</p>
                 <BlockMath math="\begin{aligned} \mathrm{rot}(\mathbf{G} \times \mathbf{H}) &= 2t\,\mathbf{F}(t\mathbf{x}) + t^2\sum_{j=1}^3 x_j\,\frac{\partial\mathbf{F}}{\partial x_j}(t\mathbf{x}) \\ &= \frac{d}{dt}\Big(t^2\,\mathbf{F}(t\mathbf{x})\Big) \end{aligned}" />
                 <p className="mt-2">である。右辺の等号は積の微分と連鎖律による。<InlineMath math="t" /> について <InlineMath math="0" /> から <InlineMath math="1" /> まで積分すると <InlineMath math="\mathrm{rot}\,\mathbf{A} = \mathbf{F}(\mathbf{x})" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -60,7 +60,7 @@ export default function HelmholtzDecomposition() {
             </p>
 
             <ContentBox type="example" title="Example 7.4-2 (一様な場のベクトルポテンシャル)">
-                <p><InlineMath math="\mathbf{F} = (0, 0, 1)" /> は <InlineMath math="\mathbb{R}^3" /> 上で発散が <InlineMath math="0" /> である。<InlineMath math="\mathbf{F}(t\mathbf{x}) \times \mathbf{x} = (0, 0, 1) \times (x, y, z) = (-y, x, 0)" /> であり、<InlineMath math="\int_0^1 t\,dt = 1/2" /> なので</p>
+                <p><InlineMath math="\mathbf{F} = (0, 0, 1)" /> は <InlineMath math="\mathbb{R}^3" /> 上で発散が <InlineMath math="0" /> である。<InlineMath math="\mathbf{F}(t\mathbf{x}) \times \mathbf{x} = (0, 0, 1) \times (x, y, z) = (-y, x, 0)" /> であり、<InlineMath math="\displaystyle \int_0^1 t\,dt = 1/2" /> なので</p>
                 <BlockMath math="\mathbf{A} = \frac{1}{2}(-y, x, 0)" />
                 <p className="mt-2">である。Example 1.3-1 (2) より <InlineMath math="\mathrm{rot}\,\mathbf{A} = (1/2)(0, 0, 2) = (0, 0, 1)" /> となり、確かに <InlineMath math="\mathbf{F}" /> に一致する。</p>
 
@@ -113,7 +113,7 @@ export default function HelmholtzDecomposition() {
             <ContentBox type="example" title="Example 7.4-4 (分解が一意でない例)">
                 <p><InlineMath math="\mathbf{F} = (2x, -2y, 0) = \nabla(x^2 - y^2)" /> は、回転が <InlineMath math="\mathbf{0}" /> で、<InlineMath math="\mathrm{div}\,\mathbf{F} = 2 - 2 = 0" /> でもある。したがって <InlineMath math="\mathrm{div}\,\mathbf{F} = 0" /> に対するポアソン方程式の解として <InlineMath math="\phi = 0" /> も <InlineMath math="\phi = x^2 - y^2" /> もとれ、</p>
                 <BlockMath math="\mathbf{F} = \nabla(x^2 - y^2) + \mathbf{0}, \qquad \mathbf{F} = \nabla 0 + \mathrm{rot}\,\mathbf{A}" />
-                <p className="mt-2">の2通りの分解がある。後者の <InlineMath math="\mathbf{A}" /> は Theorem 7.4-1 の公式から <InlineMath math="\mathbf{A} = \int_0^1 t^2\,dt\,(2x, -2y, 0) \times (x, y, z) = (1/3)(-2yz, -2xz, 4xy)" /> と求まり、実際に <InlineMath math="\mathrm{rot}\,\mathbf{A} = (2x, -2y, 0)" /> である。調和関数の勾配は渦なしかつ湧き出しなしなので、どちらの成分にも含めることができる。</p>
+                <p className="mt-2">の2通りの分解がある。後者の <InlineMath math="\mathbf{A}" /> は Theorem 7.4-1 の公式から <InlineMath math="\displaystyle \mathbf{A} = \int_0^1 t^2\,dt\,(2x, -2y, 0) \times (x, y, z) = (1/3)(-2yz, -2xz, 4xy)" /> と求まり、実際に <InlineMath math="\mathrm{rot}\,\mathbf{A} = (2x, -2y, 0)" /> である。調和関数の勾配は渦なしかつ湧き出しなしなので、どちらの成分にも含めることができる。</p>
 
             </ContentBox>
 
@@ -136,7 +136,7 @@ export default function HelmholtzDecomposition() {
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>回転が <InlineMath math="\mathbf{0}" /> の場を渦なし場、発散が <InlineMath math="0" /> の場を湧き出しなし場といい、<InlineMath math="\mathrm{rot}\,\mathbf{A} = \mathbf{F}" /> となる <InlineMath math="\mathbf{A}" /> をベクトルポテンシャルという。</li>
-                    <li>星形領域上の湧き出しなし場は、<InlineMath math="\mathbf{A} = \int_0^1 t\,\mathbf{F}(t\mathbf{x}) \times \mathbf{x}\,dt" /> をベクトルポテンシャルにもつ。ベクトルポテンシャルには勾配場を加える自由度がある。</li>
+                    <li>星形領域上の湧き出しなし場は、<InlineMath math="\displaystyle \mathbf{A} = \int_0^1 t\,\mathbf{F}(t\mathbf{x}) \times \mathbf{x}\,dt" /> をベクトルポテンシャルにもつ。ベクトルポテンシャルには勾配場を加える自由度がある。</li>
                     <li>ポアソン方程式 <InlineMath math="\Delta\phi = \mathrm{div}\,\mathbf{F}" /> が解ければ、<InlineMath math="\mathbf{F} = \nabla\phi + \mathrm{rot}\,\mathbf{A}" /> と渦なし成分と湧き出しなし成分に分解できる（ヘルムホルツの分解定理）。</li>
                 </ul>
             </ContentBox>

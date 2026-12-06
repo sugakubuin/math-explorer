@@ -1,112 +1,106 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
 export default function GaloisTheoryExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                これまで学んできたガロアの基本定理の威力を実感するために、本節では少し複雑な四次拡大と有限体の拡大という2つの具体例を通して、ガロア対応（群の格子と体の格子の反順序対応）を完全に記述してみましょう。
+            <p className="leading-relaxed">
+                この節では、ガロアの基本定理を具体的な拡大に当てはめて、中間体をすべて求める計算を行います。まず、ガロア群が根の上に推移的に作用することと既約性の関係を示します。次に、ガロア群が位数 8 の二面体群になる <InlineMath math="x^4 - 2" /> の分解体を詳しく調べ、最後に有限体と円分体の例を見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">四次拡大のガロア対応</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ガロア群の根への作用</h2>
 
-            <p>
-                <InlineMath math="x^4 - 2" /> という多項式から作られるガロア拡大を考えます。このガロア群は、正方形の対称性を表す「二面体群」になります。
+            <p className="leading-relaxed">
+                ガロア群は多項式の根を置換します（Proposition 5.1-1）。この作用の軌道は、多項式の既約因子と対応しています。
             </p>
 
-            <ContentBox type="example" title="Example 5.5-1 (x^4 - 2 の分解体のガロア対応)">
-                <p>
-                    多項式 <InlineMath math="x^4 - 2 \in \mathbb{Q}[x]" /> の根は <InlineMath math="\pm\sqrt[4]{2}, \pm i\sqrt[4]{2}" /> である。したがって、その分解体は <InlineMath math="K = \mathbb{Q}(\sqrt[4]{2}, i)" /> となる。
-                </p>
-                <p>
-                    拡大次数は <InlineMath math="[K : \mathbb{Q}] = [K : \mathbb{Q}(\sqrt[4]{2})][\mathbb{Q}(\sqrt[4]{2}) : \mathbb{Q}] = 2 \times 4 = 8" /> である。
-                </p>
-                <p>
-                    ガロア群 <InlineMath math="G = \mathrm{Gal}(K/\mathbb{Q})" /> は位数 8 であり、以下の2つの自己同型で生成される。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="\sigma" /> : <InlineMath math="\sqrt[4]{2} \mapsto i\sqrt[4]{2}" /> , <InlineMath math="i \mapsto i" /> （位数は4。<InlineMath math="\sqrt[4]{2}" /> を <InlineMath math="90^\circ" /> 回転させる）</li>
-                    <li><InlineMath math="\tau" /> : <InlineMath math="\sqrt[4]{2} \mapsto \sqrt[4]{2}" /> , <InlineMath math="i \mapsto -i" /> （位数は2。複素共役）</li>
-                </ul>
-                <p>
-                    これらは <InlineMath math="\tau\sigma = \sigma^3\tau" /> を満たすため、<InlineMath math="G" /> は正方形の対称群である<strong>二面体群 <InlineMath math="D_4" /></strong> と同型である。<InlineMath math="G = \{e, \sigma, \sigma^2, \sigma^3, \tau, \sigma\tau, \sigma^2\tau, \sigma^3\tau\}" />。
-                </p>
-                <p>
-                    ガロアの基本定理により、<InlineMath math="D_4" /> の部分群と <InlineMath math="K/\mathbb{Q}" /> の中間体が1対1に対応する。代表的な対応は以下の通りである。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><strong>位数 4 の部分群と 2 次中間体（<InlineMath math="[E:\mathbb{Q}]=2" />）：</strong>
-                        <ul className="list-circle list-inside ml-4">
-                            <li><InlineMath math="H_1 = \langle \sigma \rangle = \{e, \sigma, \sigma^2, \sigma^3\}" /> <InlineMath math="\iff" /> <InlineMath math="E_1 = \mathbb{Q}(i)" /> （<InlineMath math="\sigma" /> は <InlineMath math="i" /> を動かさない）</li>
-                            <li><InlineMath math="H_2 = \{e, \sigma^2, \tau, \sigma^2\tau\}" /> <InlineMath math="\iff" /> <InlineMath math="E_2 = \mathbb{Q}(\sqrt{2})" /></li>
-                            <li><InlineMath math="H_3 = \{e, \sigma^2, \sigma\tau, \sigma^3\tau\}" /> <InlineMath math="\iff" /> <InlineMath math="E_3 = \mathbb{Q}(\sqrt{-2})" /></li>
-                        </ul>
-                    </li>
-                    <li><strong>位数 2 の部分群と 4 次中間体（<InlineMath math="[E:\mathbb{Q}]=4" />）：</strong>
-                        <ul className="list-circle list-inside ml-4">
-                            <li><InlineMath math="\langle \tau \rangle = \{e, \tau\}" /> <InlineMath math="\iff" /> <InlineMath math="\mathbb{Q}(\sqrt[4]{2})" /> （実部だけが残る）</li>
-                            <li><InlineMath math="\langle \sigma^2\tau \rangle = \{e, \sigma^2\tau\}" /> <InlineMath math="\iff" /> <InlineMath math="\mathbb{Q}(i\sqrt[4]{2})" /></li>
-                            <li><InlineMath math="\langle \sigma^2 \rangle = \{e, \sigma^2\}" /> <InlineMath math="\iff" /> <InlineMath math="\mathbb{Q}(\sqrt{2}, i)" /></li>
-                        </ul>
-                    </li>
-                </ul>
-                <p>
-                    <InlineMath math="H_1, H_2, H_3" /> は指数 2 なので正規部分群であり、対応する <InlineMath math="E_1, E_2, E_3" /> も <InlineMath math="\mathbb{Q}" /> 上の正規拡大になっている。一方、<InlineMath math="\langle \tau \rangle" /> は正規部分群ではないため、<InlineMath math="\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> は正規拡大ではない（共役な根 <InlineMath math="i\sqrt[4]{2}" /> が含まれていない）。
-                </p>
+            <ContentBox type="proposition" title="Proposition 5.5-1 (推移的作用と既約性)">
+                <p><InlineMath math="f \in F[x]" /> を重根をもたない多項式、<InlineMath math="K" /> をその分解体とし、<InlineMath math="G = \mathrm{Gal}(K/F)" /> とする。<InlineMath math="G" /> が <InlineMath math="f" /> の根の集合に推移的に作用すること（任意の 2 根 <InlineMath math="\alpha, \beta" /> について <InlineMath math="\sigma(\alpha) = \beta" /> となる <InlineMath math="\sigma \in G" /> があること）と、<InlineMath math="f" /> が <InlineMath math="F" /> 上既約であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> は分離的なので、<InlineMath math="K/F" /> はガロア拡大である（Proposition 5.1-2）。</p>
+                <p className="mt-2">（<InlineMath math="\Leftarrow" />）<InlineMath math="f" /> が既約で、<InlineMath math="\alpha, \beta" /> がその根とする。Lemma 3.1-1 より、<InlineMath math="\alpha \mapsto \beta" /> となる <InlineMath math="F" /> 上の同型 <InlineMath math="F(\alpha) \to F(\beta)" /> がある。<InlineMath math="K" /> は <InlineMath math="f" /> の <InlineMath math="F(\alpha)" /> 上の分解体でもあり <InlineMath math="F(\beta)" /> 上の分解体でもあるので、Theorem 3.1-2 (1) よりこの同型は <InlineMath math="K \to K" /> の同型 <InlineMath math="\sigma" /> に延長される。<InlineMath math="\sigma \in G" /> で <InlineMath math="\sigma(\alpha) = \beta" /> である。</p>
+                <p className="mt-2">（<InlineMath math="\Rightarrow" />）<InlineMath math="f = gh" />（<InlineMath math="g, h" /> は次数 1 以上）と分解したとする。<InlineMath math="g" /> の根 <InlineMath math="\alpha" /> と <InlineMath math="h" /> の根 <InlineMath math="\beta" /> をとる。<InlineMath math="f" /> は重根をもたないので <InlineMath math="\beta" /> は <InlineMath math="g" /> の根ではない。一方、Proposition 5.1-1 (1) より <InlineMath math="\sigma(\alpha)" /> は常に <InlineMath math="g" /> の根なので、<InlineMath math="\sigma(\alpha) = \beta" /> となる <InlineMath math="\sigma" /> はなく、作用は推移的でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                可約な多項式では、根の集合は既約因子ごとの軌道に分かれます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.5-1 (軌道への分解)">
+                <p><InlineMath math="f = (x^2 - 2)(x^2 - 3)" /> の分解体は <InlineMath math="K = \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> で、ガロア群 <InlineMath math="\{\mathrm{id}, \sigma, \tau, \sigma\tau\}" />（Example 5.1-2）は 4 つの根を</p>
+                <BlockMath math="\{\sqrt{2}, -\sqrt{2}\}, \quad \{\sqrt{3}, -\sqrt{3}\}" />
+                <p>の 2 つの軌道に分ける。<InlineMath math="\sqrt{2}" /> を <InlineMath math="\sqrt{3}" /> に移す元はないので、作用は推移的でなく、実際 <InlineMath math="f" /> は可約である。一方、既約な <InlineMath math="x^4 - 10x^2 + 1" />（根 <InlineMath math="\pm\sqrt{2} \pm \sqrt{3}" />）の分解体も <InlineMath math="K" /> であり、この 4 根の上では同じ群が推移的に作用する。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限体拡大のガロア対応</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="x^4 - 2" /> のガロア対応</h2>
 
-            <p>
-                有限体の構造は、第4章で学んだ通り巡回群によって支配されています。ここでもガロア理論が完璧に機能します。
+            <p className="leading-relaxed">
+                ガロア群が位数 8 の二面体群になる、典型的な例を詳しく調べます。
             </p>
 
-            <ContentBox type="example" title="Example 5.5-2 (F_16 / F_2 のガロア対応)">
-                <p>
-                    有限体 <InlineMath math="\mathbb{F}_{16} = \mathbb{F}_{2^4}" /> の <InlineMath math="\mathbb{F}_2" /> 上の拡大を考える。
-                </p>
-                <p>
-                    ガロア群 <InlineMath math="G = \mathrm{Gal}(\mathbb{F}_{16}/\mathbb{F}_2)" /> は、フロベニウス写像 <InlineMath math="\phi(a) = a^2" /> を生成元とする位数 4 の巡回群である。すなわち <InlineMath math="G \cong \mathbb{Z}/4\mathbb{Z}" />。
-                </p>
-                <p>
-                    巡回群 <InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> の部分群は、位数（ラグランジュの定理の約数）に対応してただ一つずつ存在する。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li>位数 4 の部分群：<InlineMath math="G = \langle \phi \rangle" /> （全体）</li>
-                    <li>位数 2 の部分群：<InlineMath math="H = \langle \phi^2 \rangle = \{\mathrm{id}, \phi^2\}" /></li>
-                    <li>位数 1 の部分群：<InlineMath math="\{e\} = \{\mathrm{id}\}" /> （自明）</li>
-                </ul>
-                <p>
-                    ガロアの基本定理により、これらに対応する中間体が存在する。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="G" /> の固定体：<InlineMath math="\mathbb{F}_2" /> （基礎体）</li>
-                    <li><InlineMath math="H" /> の固定体：<InlineMath math="\phi^2(a) = a^4 = a" /> を満たす元。これは方程式 <InlineMath math="x^4 - x = 0" /> の根全体であり、<InlineMath math="\mathbb{F}_4" /> に一致する。</li>
-                    <li><InlineMath math="\{e\}" /> の固定体：<InlineMath math="\mathbb{F}_{16}" /> （全体）</li>
-                </ul>
-                <p>
-                    この結果は、第4章で示した「<InlineMath math="\mathbb{F}_{p^n}" /> の部分体は <span className="font-serif">d|n</span> となる <InlineMath math="\mathbb{F}_{p^d}" /> と一対一に対応する」という定理と完全に符合する。<InlineMath math="n=4" /> の約数は <InlineMath math="1, 2, 4" /> であり、それぞれ <InlineMath math="\mathbb{F}_2, \mathbb{F}_4, \mathbb{F}_{16}" /> に対応している。
-                </p>
+            <ContentBox type="example" title={<span>Example 5.5-2 (<InlineMath math="x^4 - 2" /> のガロア群)</span>}>
+                <p><InlineMath math="\theta = \sqrt[4]{2} > 0" /> とすると、<InlineMath math="x^4 - 2" /> の根は <InlineMath math="\theta, i\theta, -\theta, -i\theta" /> で、分解体は <InlineMath math="K = \mathbb{Q}(\theta, i)" /> である。<InlineMath math="x^4 - 2" /> はアイゼンシュタインの判定法で既約なので <InlineMath math="[\mathbb{Q}(\theta) : \mathbb{Q}] = 4" /> であり、<InlineMath math="i \notin \mathbb{Q}(\theta) \subset \mathbb{R}" /> より <InlineMath math="[K : \mathbb{Q}(\theta)] = 2" />、よって <InlineMath math="[K : \mathbb{Q}] = 8" /> である。</p>
+                <p className="mt-2"><InlineMath math="G = \mathrm{Gal}(K/\mathbb{Q})" /> の元は <InlineMath math="\theta \mapsto i^k\theta" />（4 通り）と <InlineMath math="i \mapsto \pm i" />（2 通り）で決まり、<InlineMath math="|G| = 8" /> なので 8 通りすべてが実現される。</p>
+                <BlockMath math="\begin{aligned} r &: \theta \mapsto i\theta, \ i \mapsto i, \\ s &: \theta \mapsto \theta, \ i \mapsto -i \end{aligned}" />
+                <p>とおくと、<InlineMath math="r" /> は位数 4、<InlineMath math="s" />（複素共役）は位数 2 で、<InlineMath math="srs(\theta) = sr(\theta) = s(i\theta) = -i\theta = r^{-1}(\theta)" />、<InlineMath math="srs(i) = i" /> より <InlineMath math="srs = r^{-1}" /> である。よって <InlineMath math="G = \langle r, s \rangle" /> は位数 8 の二面体群 <InlineMath math="D_4" /> である。根を <InlineMath math="1 : \theta, 2 : i\theta, 3 : -\theta, 4 : -i\theta" /> と番号付けると、<InlineMath math="r = (1\,2\,3\,4)" />、<InlineMath math="s = (2\,4)" /> であり、正方形の頂点の回転と鏡映にあたる。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark (ガロア理論の射程)">
-                <p>
-                    方程式の根の間の対称性（自己同型）を「群」という代数構造で捉え、その部分群を調べることで方程式がどのように分解していくかを解析する。これがエヴァリスト・ガロア（Evariste Galois）が10代にして到達した深遠なアイデアです。
-                </p>
-                <p>
-                    次章以降では、この強力な辞書を用いて、「定規とコンパスによる作図問題」の完全な解決や、「5次以上の方程式にはなぜ解の公式が存在しないのか」という歴史的な難問（アーベル-ルフィニの定理）に決着をつけます。
-                </p>
+            <ContentBox type="example" title={<span>Example 5.5-3 (<InlineMath math="D_4" /> の部分群と中間体)</span>}>
+                <p><InlineMath math="D_4" /> の部分群は 10 個ある。それぞれの固定体を、生成元で動かない元を探して求める（次数は Theorem 5.3-1 (3) で確かめる）。</p>
+                <p className="mt-2">（位数 2）<InlineMath math="\langle r^2 \rangle \leftrightarrow \mathbb{Q}(\sqrt{2}, i)" />（<InlineMath math="r^2" /> は <InlineMath math="\theta^2 = \sqrt{2}" /> と <InlineMath math="i" /> を固定する）、<InlineMath math="\langle s \rangle \leftrightarrow \mathbb{Q}(\theta)" />、<InlineMath math="\langle r^2 s \rangle \leftrightarrow \mathbb{Q}(i\theta)" />、<InlineMath math="\langle rs \rangle \leftrightarrow \mathbb{Q}((1 + i)\theta)" />、<InlineMath math="\langle r^3 s \rangle \leftrightarrow \mathbb{Q}((1 - i)\theta)" />。たとえば</p>
+                <BlockMath math="rs\bigl((1 + i)\theta\bigr) = (1 - i) \cdot i\theta = (1 + i)\theta" />
+                <p>である。</p>
+                <p className="mt-2">（位数 4）<InlineMath math="\langle r \rangle \leftrightarrow \mathbb{Q}(i)" />、<InlineMath math="\langle r^2, s \rangle \leftrightarrow \mathbb{Q}(\sqrt{2})" />、<InlineMath math="\langle r^2, rs \rangle \leftrightarrow \mathbb{Q}(\sqrt{-2})" />（<InlineMath math="rs(i\sqrt{2}) = (-i)(-\sqrt{2})" /> による）。</p>
+                <p className="mt-2">（位数 1 と 8）<InlineMath math="\{\mathrm{id}\} \leftrightarrow K" />、<InlineMath math="G \leftrightarrow \mathbb{Q}" />。</p>
+                <p className="mt-2"><InlineMath math="D_4" /> の正規部分群は <InlineMath math="\{\mathrm{id}\}" />、<InlineMath math="\langle r^2 \rangle" />（中心）、位数 4 の 3 つ、<InlineMath math="G" /> である。Theorem 5.4-1 より、<InlineMath math="\mathbb{Q}" /> 上正規な中間体は <InlineMath math="\mathbb{Q}(\sqrt{2}, i)" />、<InlineMath math="\mathbb{Q}(i)" />、<InlineMath math="\mathbb{Q}(\sqrt{2})" />、<InlineMath math="\mathbb{Q}(\sqrt{-2})" /> と <InlineMath math="\mathbb{Q}" />、<InlineMath math="K" /> であり、4 つの 4 次体 <InlineMath math="\mathbb{Q}(\theta)" /> などは正規でない。</p>
             </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">有限体と円分体の例</h2>
+
+            <p className="leading-relaxed">
+                ガロア群が巡回群になる 2 つの例を見ます。巡回群では部分群が位数ごとにただ 1 つなので、中間体の構造は特に単純です。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 5.5-4 (<InlineMath math="\mathbb{F}_{16}/\mathbb{F}_2" />)</span>}>
+                <p><InlineMath math="\mathrm{Gal}(\mathbb{F}_{16}/\mathbb{F}_2)" /> は <InlineMath math="\varphi(a) = a^2" /> で生成される位数 4 の巡回群である（Theorem 4.3-2）。部分群は <InlineMath math="\{\mathrm{id}\} \subset \langle \varphi^2 \rangle \subset \langle \varphi \rangle" /> の 3 つで、固定体は</p>
+                <BlockMath math="\mathbb{F}_{16} \supset \{a \mid a^4 = a\} = \mathbb{F}_4 \supset \mathbb{F}_2" />
+                <p>である。これは Theorem 4.3-1 の部分体の分類と一致する。ガロア群はアーベル群なので、すべての中間体が <InlineMath math="\mathbb{F}_2" /> 上ガロア拡大である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 5.5-5 (<InlineMath math="\mathbb{Q}(\zeta_5)/\mathbb{Q}" />)</span>}>
+                <p><InlineMath math="\zeta = e^{2\pi i/5}" /> は <InlineMath math="\Phi(x) = x^4 + x^3 + x^2 + x + 1" /> の根であり、他の根は <InlineMath math="\zeta^2, \zeta^3, \zeta^4" /> なので、<InlineMath math="K = \mathbb{Q}(\zeta)" /> は <InlineMath math="\Phi" /> の分解体である。<InlineMath math="\Phi(x + 1)" /> はアイゼンシュタインの判定法（素数 5）で既約なので（3-9 環論 Proposition 8.4-1）、<InlineMath math="[K : \mathbb{Q}] = 4" /> である。ガロア群の元は <InlineMath math="\sigma_a : \zeta \mapsto \zeta^a" />（<InlineMath math="a = 1, 2, 3, 4" />）で、<InlineMath math="\sigma_2" /> を繰り返すと <InlineMath math="\zeta \mapsto \zeta^2 \mapsto \zeta^4 \mapsto \zeta^8 = \zeta^3 \mapsto \zeta^6 = \zeta" /> なので、ガロア群は <InlineMath math="\sigma_2" /> で生成される位数 4 の巡回群である。</p>
+                <p className="mt-2">ただ 1 つの位数 2 の部分群 <InlineMath math="\langle \sigma_4 \rangle" /> は複素共役 <InlineMath math="\zeta \mapsto \zeta^{-1}" /> で生成され、その固定体は <InlineMath math="\mathbb{Q}(\zeta + \zeta^{-1})" /> である。<InlineMath math="\zeta + \zeta^{-1} = 2\cos(2\pi/5) = (\sqrt{5} - 1)/2" />（Example 1.4-2）なので、</p>
+                <BlockMath math="\mathbb{Q} \subset \mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)" />
+                <p>が中間体のすべてである。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、ガロア群としてどんな群が現れるかという問題に触れておきます。
+            </p>
+
+            <ContentBox type="remark" title="逆ガロア問題">
+                <p>与えられた有限群 <InlineMath math="G" /> に対して、<InlineMath math="\mathrm{Gal}(K/\mathbb{Q}) \cong G" /> となるガロア拡大 <InlineMath math="K/\mathbb{Q}" /> が存在するか、という問題を逆ガロア問題といいます。対称群 <InlineMath math="S_n" /> や可解群（シャファレヴィッチの定理）では存在が知られていますが、一般の有限群については未解決です。有理関数体 <InlineMath math="\mathbb{C}(t)" /> 上ではすべての有限群がガロア群として現れることが知られており、その証明にはリーマン面の理論が使われます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="x^4 - 2" /> のガロア群は位数8の二面体群 <InlineMath math="D_4" /> であり、その豊富な部分群構造が複雑な中間体の格子と完全に一致する。</li>
-                    <li>有限体 <InlineMath math="\mathbb{F}_{p^n}" /> のガロア対応は、巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の部分群構造（<InlineMath math="n" /> の約数）へと見事に帰着する。</li>
+                    <li>重根のない多項式について、ガロア群が根に推移的に作用することと既約性は同値である。</li>
+                    <li><InlineMath math="x^4 - 2" /> の分解体 <InlineMath math="\mathbb{Q}(\sqrt[4]{2}, i)" /> のガロア群は二面体群 <InlineMath math="D_4" /> で、10 個の部分群に 10 個の中間体が対応し、そのうち正規なものは 6 個である。</li>
+                    <li><InlineMath math="\mathbb{F}_{16}/\mathbb{F}_2" /> と <InlineMath math="\mathbb{Q}(\zeta_5)/\mathbb{Q}" /> のガロア群は位数 4 の巡回群で、中間体はそれぞれ <InlineMath math="\mathbb{F}_4" /> と <InlineMath math="\mathbb{Q}(\sqrt{5})" /> のみである。</li>
                 </ul>
             </ContentBox>
         </section>

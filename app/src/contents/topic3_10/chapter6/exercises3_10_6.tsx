@@ -8,66 +8,31 @@ export default function Exercises3_10_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>
-                        1 の 12 乗根のうち、原始 12 乗根となるものをすべて挙げよ。
-                    </p>
+                    <p>1 の原始 <InlineMath math="n" /> 乗根の定義を述べよ。また <InlineMath math="\mathbb{C}" /> における 1 の原始 6 乗根をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 6.1-1 より、1 の原始 <InlineMath math="n" /> 乗根は <InlineMath math="\zeta_n^k" /> （<InlineMath math="\gcd(k, n) = 1" />）の形をしている。
-                        </p>
-                        <p>
-                            <InlineMath math="n = 12" /> と互いに素な <InlineMath math="k" /> （<InlineMath math="1 \leq k < 12" />）を求めると、
-                        </p>
-                        <BlockMath math="k = 1, 5, 7, 11" />
-                        <p>
-                            である。（オイラー関数の値 <InlineMath math="\varphi(12) = 12(1-1/2)(1-1/3) = 4" /> 個）
-                        </p>
-                        <p>
-                            よって、原始 12 乗根は <strong><InlineMath math="\zeta_{12}^1, \zeta_{12}^5, \zeta_{12}^7, \zeta_{12}^{11}" /></strong> である。
-                        </p>
+                        <p><InlineMath math="\zeta^n = 1" /> を満たす <InlineMath math="\zeta" /> のうち、乗法群の元としての位数がちょうど <InlineMath math="n" /> であるものを、1 の原始 <InlineMath math="n" /> 乗根という（Definition 6.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{C}" /> の 1 の 6 乗根は <InlineMath math="\zeta_6^k = e^{2\pi ik/6}" />（<InlineMath math="k = 0, \ldots, 5" />）であり、その位数は <InlineMath math="6/\gcd(k, 6)" /> である。位数が 6 になるのは <InlineMath math="k = 1, 5" /> のときなので、原始 6 乗根は</p>
+                        <BlockMath math="e^{\pm \pi i/3} = \frac{1 \pm \sqrt{3}\,i}{2}" />
+                        <p>の 2 つである（<InlineMath math="\varphi(6) = 2" /> 個）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p>
-                        公式 <InlineMath math="x^n - 1 = \prod_{d \mid n} \Phi_d(x)" /> を用いて、6 次円分多項式 <InlineMath math="\Phi_6(x)" /> を具体的に求めよ。
-                    </p>
+                    <p>円分多項式 <InlineMath math="\Phi_n(x)" /> の定義を述べよ。また <InlineMath math="\Phi_6(x)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            6 の約数は 1, 2, 3, 6 である。
-                        </p>
-                        <BlockMath math="x^6 - 1 = \Phi_1(x) \Phi_2(x) \Phi_3(x) \Phi_6(x)" />
-                        <p>
-                            Example 6.1-1 より、<InlineMath math="\Phi_1(x) = x-1" />、<InlineMath math="\Phi_2(x) = x+1" />、<InlineMath math="\Phi_3(x) = x^2+x+1" /> である。
-                        </p>
-                        <p>
-                            積を計算すると <InlineMath math="\Phi_1 \Phi_2 \Phi_3 = (x^2-1)(x^2+x+1) = x^4 + x^3 + x^2 - x^2 - x - 1 = x^4 + x^3 - x - 1" />。
-                        </p>
-                        <p>
-                            割り算 <InlineMath math="(x^6-1) / (x^4+x^3-x-1)" /> を行う：
-                        </p>
-                        <BlockMath math="(x^6-1) = (x^2-x+1)(x^4+x^3-x-1)" />
-                        <p>
-                            よって、<strong><InlineMath math="\Phi_6(x) = x^2 - x + 1" /></strong> である。
-                        </p>
+                        <p><InlineMath math="\Phi_n(x) = \prod (x - \zeta_n^k)" />（<InlineMath math="1 \leq k \leq n" />、<InlineMath math="\gcd(k, n) = 1" /> にわたる積）であり、根は 1 の原始 <InlineMath math="n" /> 乗根全体である（Definition 6.1-2）。</p>
+                        <p className="mt-4">問題 6.1 より、</p>
+                        <BlockMath math="\begin{aligned} \Phi_6(x) &= \Bigl(x - \tfrac{1 + \sqrt{3}i}{2}\Bigr)\Bigl(x - \tfrac{1 - \sqrt{3}i}{2}\Bigr) \\ &= x^2 - x + 1 \end{aligned}" />
+                        <p>である。<InlineMath math="x^6 - 1 = \Phi_1\Phi_2\Phi_3\Phi_6" />（Proposition 6.1-2 (1)）と <InlineMath math="\Phi_1\Phi_2\Phi_3 = (x^2 - 1)(x^2 + x + 1)" /> からも確かめられる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p>
-                        20 次円分体 <InlineMath math="\mathbb{Q}(\zeta_{20})" /> の有理数体上の拡大次数を求めよ。
-                    </p>
+                    <p>正 <InlineMath math="n" /> 角形が定規とコンパスで作図できるための、オイラー関数 <InlineMath math="\varphi" /> を用いた必要十分条件を述べよ。また、正 15 角形、正 17 角形、正 18 角形、正 20 角形のそれぞれが作図可能かどうかを判定せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 6.1-1 より、円分体の拡大次数は <InlineMath math="\varphi(n)" /> に等しい。
-                        </p>
-                        <p>
-                            <InlineMath math="n = 20 = 2^2 \cdot 5" /> であるから、
-                        </p>
-                        <BlockMath math="\varphi(20) = 20 \left(1 - \frac{1}{2}\right) \left(1 - \frac{1}{5}\right) = 20 \cdot \frac{1}{2} \cdot \frac{4}{5} = 8" />
-                        <p>
-                            したがって、拡大次数は <strong>8</strong> である。
-                        </p>
+                        <p><InlineMath math="n \geq 3" /> について、正 <InlineMath math="n" /> 角形が作図可能であることと、<InlineMath math="\varphi(n)" /> が 2 の冪であることは同値である（Theorem 6.3-2）。</p>
+                        <BlockMath math="\begin{aligned} \varphi(15) &= 2 \cdot 4 = 8, \quad \varphi(17) = 16, \\ \varphi(18) &= 1 \cdot 6 = 6, \quad \varphi(20) = 4 \cdot 2 = 8 \end{aligned}" />
+                        <p>より、正 15 角形、正 17 角形、正 20 角形は作図可能で、正 18 角形は作図可能でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -76,89 +41,44 @@ export default function Exercises3_10_Chapter6() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>
-                        素数 <InlineMath math="p" /> に対して <InlineMath math="\Phi_p(x) = x^{p-1} + x^{p-2} + \dots + 1" /> が <InlineMath math="\mathbb{Q}" /> 上既約であることを証明せよ。
-                    </p>
+                    <p>関係式 <InlineMath math="\displaystyle x^n - 1 = \prod_{d \mid n}\Phi_d(x)" /> を用いて、<InlineMath math="\Phi_{12}(x)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 6.1-2 の方針で、<InlineMath math="x \mapsto x+1" /> の平行移動を行う。
-                        </p>
-                        <BlockMath math="\Phi_p(x+1) = \frac{(x+1)^p - 1}{(x+1) - 1} = \frac{\sum_{k=1}^p \binom{p}{k} x^k}{x} = \sum_{k=1}^p \binom{p}{k} x^{k-1}" />
-                        <p>
-                            この多項式の展開式は <InlineMath math="x^{p-1} + p x^{p-2} + \dots + \binom{p}{2}x + p" /> となる。
-                        </p>
-                        <p>
-                            1. 最高次係数は 1 であり、素数 <InlineMath math="p" /> で割り切れない。
-                        </p>
-                        <p>
-                            2. 中間の係数 <InlineMath math="\binom{p}{k}" /> （<InlineMath math="1 \leq k \leq p-1" />）はすべて <InlineMath math="p" /> で割り切れる。
-                        </p>
-                        <p>
-                            3. 定数項は <InlineMath math="p" /> であり、<InlineMath math="p" /> で割り切れるが、<InlineMath math="p^2" /> では割り切れない。
-                        </p>
-                        <p>
-                            アイゼンシュタインの判定法により、<InlineMath math="\Phi_p(x+1)" /> は既約であり、したがって <InlineMath math="\Phi_p(x)" /> も既約である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="12" /> の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> で、そのうち <InlineMath math="6" /> の約数は <InlineMath math="1, 2, 3, 6" /> である。Proposition 6.1-2 (1) を <InlineMath math="n = 12" /> と <InlineMath math="n = 6" /> に適用すると</p>
+                        <BlockMath math="\frac{x^{12} - 1}{x^6 - 1} = \Phi_4(x)\,\Phi_{12}(x)" />
+                        <p>である。左辺は <InlineMath math="x^6 + 1" /> であり、<InlineMath math="\Phi_4(x) = x^2 + 1" />（根は <InlineMath math="\pm i" />）なので</p>
+                        <BlockMath math="\Phi_{12}(x) = \frac{x^6 + 1}{x^2 + 1} = x^4 - x^2 + 1" />
+                        <p>である。次数は <InlineMath math="\varphi(12) = 4" /> と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>
-                        <InlineMath math="n = 8" /> 次円分体のガロア群 <InlineMath math="\mathrm{Gal}(\mathbb{Q}(\zeta_8)/\mathbb{Q})" /> の構造を決定せよ。
-                    </p>
+                    <p><InlineMath math="\mathrm{Gal}(\mathbb{Q}(\zeta_{12})/\mathbb{Q})" /> の構造を求め、<InlineMath math="\mathbb{Q}(\zeta_{12})" /> の 2 次部分体をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 6.2-1 より、ガロア群は <InlineMath math="(\mathbb{Z}/8\mathbb{Z})^\times = \{1, 3, 5, 7\}" /> に同型である。
-                        </p>
-                        <p>
-                            各元の位数を計算する。
-                        </p>
-                        <ul className="list-disc list-inside mt-2">
-                            <li><InlineMath math="3^2 = 9 \equiv 1 \pmod{8}" /></li>
-                            <li><InlineMath math="5^2 = 25 \equiv 1 \pmod{8}" /></li>
-                            <li><InlineMath math="7^2 = 49 \equiv 1 \pmod{8}" /></li>
-                        </ul>
-                        <p>
-                            すべての非単位元の位数が 2 である。位数 4 の群で、すべての元の平方が単位元になるのは<strong>クラインの 4 群</strong> <InlineMath math="(\mathbb{Z}/2\mathbb{Z})^2" /> である。
-                        </p>
+                        <p>Theorem 6.2-1 より <InlineMath math="G = \mathrm{Gal}(\mathbb{Q}(\zeta_{12})/\mathbb{Q}) \cong (\mathbb{Z}/12\mathbb{Z})^\times = \{1, 5, 7, 11\}" /> である。<InlineMath math="5^2 = 25" />、<InlineMath math="7^2 = 49" />、<InlineMath math="11^2 = 121" /> はいずれも <InlineMath math="12" /> で割って <InlineMath math="1" /> 余るので、単位元以外の元の位数はすべて 2 であり、<InlineMath math="G \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> である。</p>
+                        <p className="mt-4">位数 2 の部分群は 3 個なので、ガロアの基本定理（Theorem 5.3-1）より 2 次部分体はちょうど 3 個ある。<InlineMath math="\zeta_{12} = e^{\pi i/6} = (\sqrt{3} + i)/2" /> であり、<InlineMath math="\zeta_{12}^3 = i" />、<InlineMath math="\zeta_{12}^2 = (1 + \sqrt{3}i)/2" /> より <InlineMath math="i" />、<InlineMath math="\sqrt{-3} = \sqrt{3}i" />、<InlineMath math="\sqrt{3} = 2\zeta_{12} - i" /> はすべて <InlineMath math="\mathbb{Q}(\zeta_{12})" /> に属する。よって</p>
+                        <BlockMath math="\mathbb{Q}(i), \quad \mathbb{Q}(\sqrt{3}), \quad \mathbb{Q}(\sqrt{-3})" />
+                        <p>は 2 次部分体であり、互いに異なるので、これらがすべてである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>
-                        5 次円分拡大 <InlineMath math="\mathbb{Q}(\zeta_5)/\mathbb{Q}" /> に対応するガロア群の部分群を <InlineMath math="H = \{1, 4\} \subset (\mathbb{Z}/5\mathbb{Z})^\times" /> とする。この部分群による固定体 $E$ は 2 次体であることを示し、その生成元をひとつ挙げよ。
-                    </p>
+                    <p><InlineMath math="\zeta = \zeta_5" /> とし、<InlineMath math="g = \zeta - \zeta^2 - \zeta^3 + \zeta^4" /> とおく。<InlineMath math="g^2 = 5" /> を直接計算で示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ガロアの基本定理（Theorem 5.3-1）より、拡大次数は部分群の指数に等しい。
-                        </p>
-                        <BlockMath math="[E : \mathbb{Q}] = [(\mathbb{Z}/5\mathbb{Z})^\times : H] = 4/2 = 2" />
-                        <p>
-                            固定体の元は、自己同型 <InlineMath math="\sigma_4" /> （<InlineMath math="\zeta_5 \mapsto \zeta_5^4" />）で不変である。
-                        </p>
-                        <p>
-                            <InlineMath math="\alpha = \zeta_5 + \zeta_5^4 = \zeta_5 + \zeta_5^{-1} = 2\cos(2\pi/5)" /> とおくと、
-                        </p>
-                        <BlockMath math="\sigma_4(\alpha) = \zeta_5^4 + \zeta_5^{16} = \zeta_5^4 + \zeta_5 = \alpha" />
-                        <p>
-                            となり不変である。よって固定体は <strong><InlineMath math="\mathbb{Q}(\zeta_5 + \zeta_5^4)" /></strong> である。（※この値は黄金比に関係し、具体的には <InlineMath math="\frac{-1+\sqrt{5}}{2}" /> となり、<InlineMath math="\mathbb{Q}(\sqrt{5})" /> に一致する）
-                        </p>
+                        <p><InlineMath math="A = \zeta + \zeta^4" />、<InlineMath math="B = \zeta^2 + \zeta^3" /> とおくと <InlineMath math="g = A - B" /> である。<InlineMath math="1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0" /> より <InlineMath math="A + B = -1" /> であり、<InlineMath math="\zeta^5 = 1" /> を使うと</p>
+                        <BlockMath math="\begin{aligned} AB &= \zeta^3 + \zeta^4 + \zeta^6 + \zeta^7 \\ &= \zeta^3 + \zeta^4 + \zeta + \zeta^2 = -1 \end{aligned}" />
+                        <p>である。よって</p>
+                        <BlockMath math="g^2 = (A + B)^2 - 4AB = 1 + 4 = 5" />
+                        <p>である。<InlineMath math="1, 4" /> は法 <InlineMath math="5" /> の平方剰余、<InlineMath math="2, 3" /> は非剰余なので、<InlineMath math="g" /> は <InlineMath math="p = 5" /> のガウス和であり、これは <InlineMath math="g^2 = p^* = 5" />（Proposition 6.2-1）の確認になっている。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>
-                        オイラー関数 <InlineMath math="\varphi(n)" /> の値を用いて、正 9 角形および正 17 角形が定規とコンパスで作図可能か判定せよ。
-                    </p>
+                    <p><InlineMath math="c = 2\cos(2\pi/7)" /> について <InlineMath math="[\mathbb{Q}(c) : \mathbb{Q}] = 3" /> を示し、正 7 角形が作図可能でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            作図条件は 「<InlineMath math="\varphi(n)" /> が 2 のべき乗であること」である（Theorem 6.3-1）。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li><strong>正 9 角形：</strong> <InlineMath math="\varphi(9) = 9(1-1/3) = 6" />。 6 は 2 のべき乗ではないため、作図<strong>不可能</strong>である。</li>
-                            <li><strong>正 17 角形：</strong> <InlineMath math="\varphi(17) = 17(1-1/17) = 16 = 2^4" />。 16 は 2 のべき乗であるため、作図<strong>可能</strong>である。</li>
-                        </ol>
+                        <p><InlineMath math="\zeta = \zeta_7" /> とすると <InlineMath math="c = \zeta + \zeta^{-1}" /> である。<InlineMath math="\zeta" /> は <InlineMath math="\mathbb{Q}(c)[x]" /> の多項式</p>
+                        <BlockMath math="x^2 - cx + 1 = (x - \zeta)(x - \zeta^{-1})" />
+                        <p>の根なので <InlineMath math="[\mathbb{Q}(\zeta) : \mathbb{Q}(c)] \leq 2" /> である。<InlineMath math="\mathbb{Q}(c) \subset \mathbb{R}" /> で <InlineMath math="\zeta \notin \mathbb{R}" /> なので、この次数は <InlineMath math="2" /> である。Theorem 6.2-1 より <InlineMath math="[\mathbb{Q}(\zeta) : \mathbb{Q}] = \varphi(7) = 6" /> なので、連鎖律より <InlineMath math="[\mathbb{Q}(c) : \mathbb{Q}] = 3" /> である。</p>
+                        <p className="mt-4">正 7 角形が作図できれば、頂点 <InlineMath math="\zeta" /> が作図可能となり、作図可能数は体をなすので <InlineMath math="c = \zeta + \bar{\zeta}" /> も作図可能である（Proposition 1.4-1 (2)）。しかし <InlineMath math="[\mathbb{Q}(c) : \mathbb{Q}] = 3" /> は 2 の冪でないので、Theorem 1.4-1 に反する。よって正 7 角形は作図可能でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -167,75 +87,38 @@ export default function Exercises3_10_Chapter6() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p>
-                        <InlineMath math="n = 12" /> の場合に、公式 <InlineMath math="\prod_{d \mid 12} \Phi_d(x) = x^{12} - 1" /> が成り立つことを直接計算せずに論理的に示せ。
-                    </p>
+                    <p><InlineMath math="n \geq 3" /> について、<InlineMath math="\mathbb{Q}(\zeta_n + \zeta_n^{-1}) = \mathbb{Q}(\cos(2\pi/n))" /> は <InlineMath math="\mathbb{Q}" /> 上の次数 <InlineMath math="\varphi(n)/2" /> のガロア拡大であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            多項式 <InlineMath math="x^{12} - 1" /> の根は 1 の 12 乗根全体、すなわち <InlineMath math="\{\zeta_{12}^k \mid 1 \leq k \leq 12\}" /> である。
-                        </p>
-                        <p>
-                            各複素数 <InlineMath math="\zeta_{12}^k" /> に対して、それが「初めて 1 になる指数」を <InlineMath math="d" /> とする。このとき <InlineMath math="d" /> は 12 の約数であり、その元は定義 6.1-1 より原始 <InlineMath math="d" /> 乗根である。
-                        </p>
-                        <p>
-                            逆に、どの原始 <InlineMath math="d" /> 乗根（<InlineMath math="d \mid 12" />）も 12 乗すれば 1 になるので、<InlineMath math="x^{12}-1" /> の根の集合に含まれる。
-                        </p>
-                        <p>
-                            原始 <InlineMath math="d" /> 乗根をすべて集めた多項式が <InlineMath math="\Phi_d(x)" /> であるから、すべての約数 <InlineMath math="d" /> についてこれらを掛け合わせれば、重根を持たない <InlineMath math="x^{12}-1" /> の根すべてを網羅し、高次係数も 1 なので一致する。
-                        </p>
+                        <p><InlineMath math="\zeta = \zeta_n" />、<InlineMath math="c = \zeta + \zeta^{-1} = 2\cos(2\pi/n)" /> とする。<InlineMath math="\mathbb{Q}(c) = \mathbb{Q}(\cos(2\pi/n))" /> は明らかである。</p>
+                        <p className="mt-4">次数：<InlineMath math="\zeta" /> は <InlineMath math="x^2 - cx + 1 \in \mathbb{Q}(c)[x]" /> の根なので <InlineMath math="[\mathbb{Q}(\zeta) : \mathbb{Q}(c)] \leq 2" /> である。<InlineMath math="n \geq 3" /> なので <InlineMath math="\zeta \notin \mathbb{R}" /> であり、<InlineMath math="\mathbb{Q}(c) \subset \mathbb{R}" /> より次数は <InlineMath math="2" /> である。Theorem 6.2-1 と連鎖律より</p>
+                        <BlockMath math="[\mathbb{Q}(c) : \mathbb{Q}] = \frac{\varphi(n)}{2}" />
+                        <p>である。</p>
+                        <p className="mt-4">ガロア性：<InlineMath math="\mathbb{Q}(\zeta)/\mathbb{Q}" /> はガロア拡大で、そのガロア群は <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" /> と同型なのでアーベル群である（Theorem 6.2-1）。アーベル群の部分群はすべて正規部分群なので、<InlineMath math="H = \mathrm{Gal}(\mathbb{Q}(\zeta)/\mathbb{Q}(c))" /> は正規部分群である。Theorem 5.4-1 より <InlineMath math="\mathbb{Q}(c)/\mathbb{Q}" /> はガロア拡大である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>
-                        <InlineMath math="n \geq 3" /> のとき、円分体 <InlineMath math="K = \mathbb{Q}(\zeta_n)" /> と実数体 <InlineMath math="\mathbb{R}" /> の共通部分 <InlineMath math="E = K \cap \mathbb{R}" /> （最大実部分体）の拡大次数を求めよ。
-                    </p>
+                    <p><InlineMath math="n \geq 3" /> を奇数とする。<InlineMath math="\Phi_{2n}(x) = \Phi_n(-x)" /> が成り立つことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\mathbb{Q}(\zeta_n)/\mathbb{Q}" /> の自己同型の中で、複素共役 <InlineMath math="\tau(\zeta_n) = \zeta_n^{-1} = \zeta_n^{n-1}" /> を考える。
-                        </p>
-                        <p>
-                            中間体 <InlineMath math="E = K \cap \mathbb{R}" /> は、この複素共役によって固定される元全体の集合、すなわち部分群 <InlineMath math="H = \{1, n-1\}" /> による固定体に相当する。
-                        </p>
-                        <p>
-                            <InlineMath math="n \geq 3" /> のとき、<InlineMath math="\zeta_n \neq \zeta_n^{-1}" /> なので、この部分群の位数は 2 である。
-                        </p>
-                        <p>
-                            ガロアの基本定理より、
-                        </p>
-                        <BlockMath math="[E : \mathbb{Q}] = \frac{[\mathbb{Q}(\zeta_n) : \mathbb{Q}]}{|H|} = \frac{\varphi(n)}{2}" />
-                        <p>
-                            となる。これにより、円分体は常にその実部分体上の 2 次拡大であることがわかる。
-                        </p>
+                        <p><InlineMath math="\zeta" /> を 1 の原始 <InlineMath math="n" /> 乗根とし、<InlineMath math="-\zeta" /> の位数を <InlineMath math="m" /> とする。<InlineMath math="(-\zeta)^{2n} = 1" /> より <InlineMath math="m \mid 2n" /> である。<InlineMath math="n" /> は奇数なので <InlineMath math="(-\zeta)^n = -1 \neq 1" /> である。<InlineMath math="(-\zeta)^m = 1" /> より <InlineMath math="\zeta^{2m} = 1" />、よって <InlineMath math="n \mid 2m" /> であり、<InlineMath math="n" /> は奇数なので <InlineMath math="n \mid m" /> である。<InlineMath math="m \mid 2n" />、<InlineMath math="n \mid m" />、<InlineMath math="m \neq n" /> より <InlineMath math="m = 2n" /> である。すなわち <InlineMath math="-\zeta" /> は 1 の原始 <InlineMath math="2n" /> 乗根である。</p>
+                        <p className="mt-4"><InlineMath math="\zeta \mapsto -\zeta" /> は単射であり、原始 <InlineMath math="n" /> 乗根と原始 <InlineMath math="2n" /> 乗根の個数はそれぞれ <InlineMath math="\varphi(n)" /> と <InlineMath math="\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)" /> で等しい。よってこの写像は原始 <InlineMath math="n" /> 乗根全体から原始 <InlineMath math="2n" /> 乗根全体への全単射であり、Definition 6.1-2 より</p>
+                        <BlockMath math="\begin{aligned} \Phi_{2n}(x) &= \prod_{\zeta}(x + \zeta) \\ &= (-1)^{\varphi(n)}\prod_{\zeta}(-x - \zeta) = (-1)^{\varphi(n)}\Phi_n(-x) \end{aligned}" />
+                        <p>である（積は原始 <InlineMath math="n" /> 乗根 <InlineMath math="\zeta" /> 全体にわたる）。</p>
+                        <p className="mt-4">最後に <InlineMath math="\varphi(n)" /> が偶数であることを示す。<InlineMath math="n \geq 3" /> なら、<InlineMath math="k \mapsto n - k" /> は <InlineMath math="n" /> と互いに素な <InlineMath math="1 \leq k \leq n" /> の集合の置換で、<InlineMath math="k = n - k" /> となるのは <InlineMath math="n = 2k" /> のときだけだが、<InlineMath math="n" /> は奇数なので起こらない。よってこの集合は 2 元ずつ組になり、<InlineMath math="\varphi(n)" /> は偶数である。したがって <InlineMath math="\Phi_{2n}(x) = \Phi_n(-x)" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>
-                        正 17 角形の作図可能性に関して、有理数体から出発して 2 次拡大を 4 回繰り返すことで円分体 <InlineMath math="\mathbb{Q}(\zeta_{17})" /> に到達できることを、ガロア群の構造から示せ。
-                    </p>
+                    <p><InlineMath math="k \geq 1" /> について <InlineMath math="2^k + 1" /> が素数なら、<InlineMath math="k" /> は 2 の冪であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ガロア群 <InlineMath math="G = \mathrm{Gal}(\mathbb{Q}(\zeta_{17})/\mathbb{Q})" /> は <InlineMath math="(\mathbb{Z}/17\mathbb{Z})^\times \cong \mathbb{Z}/16\mathbb{Z}" /> （位数 16 の巡回群）である。
-                        </p>
-                        <p>
-                            巡回群は、各約数の位数を持つ部分群をただひとつ持ち、かつそれらは入れ子（正規列）になる。
-                        </p>
-                        <BlockMath math="G = G_0 \supset G_1 \supset G_2 \supset G_3 \supset G_4 = \{e\}" />
-                        <p>
-                            ここで <InlineMath math="|G_i| = 2^{4-i}" /> ととると、各ステップの指数 <InlineMath math="[G_i : G_{i+1}]" /> は 2 である。
-                        </p>
-                        <p>
-                            ガロア対応により、中間体の塔
-                        </p>
-                        <BlockMath math="\mathbb{Q} = E_0 \subset E_1 \subset E_2 \subset E_3 \subset E_4 = \mathbb{Q}(\zeta_{17})" />
-                        <p>
-                            が存在し、拡大次数は <InlineMath math="[E_{i+1} : E_i] = [G_i : G_{i+1}] = 2" /> となる。
-                        </p>
-                        <p>
-                            2 次拡大の連鎖によって到達可能な数は作図可能であるため、正 17 角形は作図可能である。
-                        </p>
+                        <p><InlineMath math="k = 2^j m" />（<InlineMath math="j \geq 0" />、<InlineMath math="m" /> は奇数）と書き、<InlineMath math="m \geq 3" /> と仮定して矛盾を導く。<InlineMath math="a = 2^{2^j}" /> とおくと <InlineMath math="2^k + 1 = a^m + 1" /> である。<InlineMath math="m" /> は奇数なので</p>
+                        <BlockMath math="a^m + 1 = (a + 1)(a^{m-1} - a^{m-2} + \cdots + 1)" />
+                        <p>と因数分解でき、<InlineMath math="a + 1" /> は <InlineMath math="2^k + 1" /> を割り切る。<InlineMath math="a \geq 2" /> と <InlineMath math="m \geq 3" /> より</p>
+                        <BlockMath math="1 < a + 1 < a^m + 1 = 2^k + 1" />
+                        <p>なので、<InlineMath math="2^k + 1" /> は素数でない。これは矛盾である。よって <InlineMath math="m = 1" />、すなわち <InlineMath math="k = 2^j" /> である。</p>
+                        <p className="mt-4">したがって、<InlineMath math="2^k + 1" /> の形の素数はフェルマー素数 <InlineMath math="2^{2^j} + 1" /> に限られ、Theorem 6.3-2 (3) の条件はこの形の素数で述べれば十分である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

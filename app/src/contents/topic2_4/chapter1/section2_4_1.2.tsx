@@ -186,8 +186,8 @@ export default function SetOperations() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-5 (区間の族の和と共通部分)">
-                <p>自然数 <InlineMath math="n \ge 1" /> に対して <InlineMath math="A_n = [0, 1/n]" /> とする。<InlineMath math="\bigcup_{n \ge 1} A_n = [0, 1]" /> であり、<InlineMath math="\bigcap_{n \ge 1} A_n = \{0\}" /> である。実際、<InlineMath math="0" /> はすべての <InlineMath math="A_n" /> に属し、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n < x" /> となる <InlineMath math="n" /> があるので <InlineMath math="x \notin A_n" /> である。</p>
-                <p className="mt-2"><InlineMath math="B_n = (0, 1/n)" /> とすると、<InlineMath math="\bigcup_{n \ge 1} B_n = (0, 1)" /> であり、<InlineMath math="\bigcap_{n \ge 1} B_n = \emptyset" /> である。実際、<InlineMath math="x \le 0" /> ならば <InlineMath math="x \notin B_1" /> であり、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n \le x" /> となる <InlineMath math="n" /> に対して <InlineMath math="x \notin B_n" /> である。</p>
+                <p>自然数 <InlineMath math="n \ge 1" /> に対して <InlineMath math="A_n = [0, 1/n]" /> とする。<InlineMath math="\displaystyle \bigcup_{n \ge 1} A_n = [0, 1]" /> であり、<InlineMath math="\displaystyle \bigcap_{n \ge 1} A_n = \{0\}" /> である。実際、<InlineMath math="0" /> はすべての <InlineMath math="A_n" /> に属し、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n < x" /> となる <InlineMath math="n" /> があるので <InlineMath math="x \notin A_n" /> である。</p>
+                <p className="mt-2"><InlineMath math="B_n = (0, 1/n)" /> とすると、<InlineMath math="\displaystyle \bigcup_{n \ge 1} B_n = (0, 1)" /> であり、<InlineMath math="\displaystyle \bigcap_{n \ge 1} B_n = \emptyset" /> である。実際、<InlineMath math="x \le 0" /> ならば <InlineMath math="x \notin B_1" /> であり、<InlineMath math="x > 0" /> ならば <InlineMath math="1/n \le x" /> となる <InlineMath math="n" /> に対して <InlineMath math="x \notin B_n" /> である。</p>
             </ContentBox>
 
             <p>
@@ -207,10 +207,10 @@ export default function SetOperations() {
                 <BlockMath math="\left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c = \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" />
                 <p className="mt-2">について証明する。</p>
                 <BlockMath math="x \in \left( \bigcup_{\gamma \in \Gamma} A_\gamma \right)^c" />
-                <p className="mt-4">とすると、定義より <InlineMath math="x \notin \bigcup_{\gamma \in \Gamma} A_\gamma" /> である。<br />
+                <p className="mt-4">とすると、定義より <InlineMath math="\displaystyle x \notin \bigcup_{\gamma \in \Gamma} A_\gamma" /> である。<br />
                     和集合に属さないということは、「<InlineMath math="\exists \gamma \in \Gamma, x \in A_\gamma" />」という命題の否定であるから、「論理記号の否定規則」により「<InlineMath math="\forall \gamma \in \Gamma, x \notin A_\gamma" />」となる。<br />
                     これは、すべての <InlineMath math="\gamma \in \Gamma" /> に対して <InlineMath math="x \in (A_\gamma)^c" /> であることを意味する。<br />
-                    したがって、共通部分の定義により <InlineMath math="x \in \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" /> が導かれる。</p>
+                    したがって、共通部分の定義により <InlineMath math="\displaystyle x \in \bigcap_{\gamma \in \Gamma} (A_\gamma)^c" /> が導かれる。</p>
                 <p className="mt-4">
                     以上の各ステップは逆方向にも完全に辿れる（同値変形である）ため、両辺の集合は等しい。もう1つの等式も同様の手順で示される。無限や非可算の族であっても完全に成立する強力な法則である。
                 </p>

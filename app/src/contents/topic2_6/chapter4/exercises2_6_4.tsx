@@ -102,7 +102,7 @@ export default function Exercises2_6_Chapter4() {
                         <p><InlineMath math="n = 1" /> のとき、<InlineMath math="c_1e^{\lambda_1x} = 0" /> なら <InlineMath math="e^{\lambda_1x} > 0" /> より <InlineMath math="c_1 = 0" /> である。</p>
                         <p className="mt-2"><InlineMath math="n - 1" /> 個の場合に成り立つとし、すべての <InlineMath math="x" /> で</p>
                         <BlockMath math="c_1e^{\lambda_1x} + \cdots + c_ne^{\lambda_nx} = 0" />
-                        <p className="mt-2">とする。両辺に <InlineMath math="e^{-\lambda_nx}" /> を掛けると <InlineMath math="\sum_{k=1}^{n-1}c_ke^{(\lambda_k - \lambda_n)x} + c_n = 0" /> であり、これを微分すると</p>
+                        <p className="mt-2">とする。両辺に <InlineMath math="e^{-\lambda_nx}" /> を掛けると <InlineMath math="\displaystyle \sum_{k=1}^{n-1}c_ke^{(\lambda_k - \lambda_n)x} + c_n = 0" /> であり、これを微分すると</p>
                         <BlockMath math="\sum_{k=1}^{n-1}c_k(\lambda_k - \lambda_n)e^{(\lambda_k - \lambda_n)x} = 0" />
                         <p className="mt-2">となる。<InlineMath math="\lambda_k - \lambda_n" />（<InlineMath math="k = 1, \ldots, n - 1" />）は相異なるので、帰納法の仮定より <InlineMath math="c_k(\lambda_k - \lambda_n) = 0" /> である。<InlineMath math="\lambda_k \neq \lambda_n" /> より <InlineMath math="c_1 = \cdots = c_{n-1} = 0" /> であり、最初の式から <InlineMath math="c_ne^{\lambda_nx} = 0" />、すなわち <InlineMath math="c_n = 0" /> である。よって一次独立である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

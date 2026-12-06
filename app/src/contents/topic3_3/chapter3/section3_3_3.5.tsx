@@ -67,7 +67,7 @@ export default function LebesgueIntegrable() {
             <ContentBox type="example" title="Example 3.5-2 (符号を変える関数の積分)">
                 <p><InlineMath math="[0, 2\pi]" /> 上の <InlineMath math="f(x) = \sin x" /> の正部分と負部分（Example 2.2-4）は、いずれもリーマン積分可能な非負値関数であり、Theorem 3.2-1 より</p>
                 <BlockMath math="\begin{aligned} \int f^+ \, d\lambda &= \int_0^\pi \sin x \, dx = 2, \\ \int f^- \, d\lambda &= \int_\pi^{2\pi} (-\sin x) \, dx = 2 \end{aligned}" />
-                <p>である。よって <InlineMath math="f" /> は可積分で、<InlineMath math="\int_{[0, 2\pi]} \sin x \, d\lambda = 2 - 2 = 0" /> であり、<InlineMath math="\int |f| = 4" /> である。</p>
+                <p>である。よって <InlineMath math="f" /> は可積分で、<InlineMath math="\displaystyle \int_{[0, 2\pi]} \sin x \, d\lambda = 2 - 2 = 0" /> であり、<InlineMath math="\int |f| = 4" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -79,13 +79,13 @@ export default function LebesgueIntegrable() {
             </p>
 
             <ContentBox type="corollary" title="Corollary 3.5-1 (リーマン積分との一致（一般の場合）)">
-                <p><InlineMath math="f: [a, b] \to \mathbb{R}" /> を有界閉区間上でリーマン積分可能な関数とする。このとき <InlineMath math="f" /> は <InlineMath math="[a, b]" /> 上でルベーグ可積分であり、ルベーグ積分 <InlineMath math="\int_{[a, b]} f \, d\lambda" /> はリーマン積分 <InlineMath math="\int_a^b f(x) \, dx" /> に等しい。</p>
+                <p><InlineMath math="f: [a, b] \to \mathbb{R}" /> を有界閉区間上でリーマン積分可能な関数とする。このとき <InlineMath math="f" /> は <InlineMath math="[a, b]" /> 上でルベーグ可積分であり、ルベーグ積分 <InlineMath math="\displaystyle \int_{[a, b]} f \, d\lambda" /> はリーマン積分 <InlineMath math="\displaystyle \int_a^b f(x) \, dx" /> に等しい。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>リーマン積分可能な関数は有界なので、<InlineMath math="|f| \le M" /> となる <InlineMath math="M" /> がある。<InlineMath math="f + M" /> は非負値でリーマン積分可能なので、Theorem 3.2-1 よりルベーグ可測で</p>
                 <BlockMath math="\int_{[a, b]} (f + M) \, d\lambda = \int_a^b f(x) \, dx + M(b - a)" />
-                <p>である。<InlineMath math="f = (f + M) - M" /> はルベーグ可測で、<InlineMath math="\int_{[a, b]} |f| \le M(b - a) < \infty" /> なので可積分である。線形性（Proposition 3.5-1）より <InlineMath math="\int_{[a, b]} f = \int_{[a, b]} (f + M) - M(b - a) = \int_a^b f(x) \, dx" /> である。</p>
+                <p>である。<InlineMath math="f = (f + M) - M" /> はルベーグ可測で、<InlineMath math="\displaystyle \int_{[a, b]} |f| \le M(b - a) < \infty" /> なので可積分である。線形性（Proposition 3.5-1）より <InlineMath math="\displaystyle \int_{[a, b]} f = \int_{[a, b]} (f + M) - M(b - a) = \int_a^b f(x) \, dx" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -98,13 +98,13 @@ export default function LebesgueIntegrable() {
             <ContentBox type="example" title="Example 3.5-3 (符号を変える関数)">
                 <p><InlineMath math="f(x) = x^3" /> は <InlineMath math="[-1, 2]" /> 上で連続なので、Corollary 3.5-1 より</p>
                 <BlockMath math="\int_{[-1, 2]} x^3 \, d\lambda = \Bigl[\frac{x^4}{4}\Bigr]_{-1}^2 = 4 - \frac{1}{4} = \frac{15}{4}" />
-                <p>である。正部分と負部分に分けると、<InlineMath math="\int f^+ = \int_0^2 x^3 \, dx = 4" />、<InlineMath math="\int f^- = \int_{-1}^0 (-x^3) \, dx = 1/4" /> であり、差は <InlineMath math="15/4" /> で一致する。</p>
+                <p>である。正部分と負部分に分けると、<InlineMath math="\displaystyle \int f^+ = \int_0^2 x^3 \, dx = 4" />、<InlineMath math="\displaystyle \int f^- = \int_{-1}^0 (-x^3) \, dx = 1/4" /> であり、差は <InlineMath math="15/4" /> で一致する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.5-4 (広義積分との違い)">
                 <p><InlineMath math="\frac{\sin x}{x}" /> の <InlineMath math="[1, \infty)" /> 上の広義リーマン積分は、部分積分によって収束することが知られている。しかし <InlineMath math="k \ge 1" /> について、<InlineMath math="[k\pi, (k + 1)\pi]" /> 上で <InlineMath math="x \le (k + 1)\pi" /> なので</p>
                 <BlockMath math="\begin{aligned} &\int_{k\pi}^{(k + 1)\pi} \frac{|\sin x|}{x} \, dx \\ &\quad \ge \frac{1}{(k + 1)\pi} \int_{k\pi}^{(k + 1)\pi} |\sin x| \, dx = \frac{2}{(k + 1)\pi} \end{aligned}" />
-                <p>であり、<InlineMath math="\sum_k \frac{2}{(k + 1)\pi} = \infty" /> である。項別積分（Corollary 3.3-2）より <InlineMath math="\int_{[1, \infty)} \frac{|\sin x|}{x} \, d\lambda = \infty" /> なので、<InlineMath math="\frac{\sin x}{x}" /> は <InlineMath math="[1, \infty)" /> 上でルベーグ可積分でない。ルベーグ積分は「絶対収束する積分」であり、正負の打ち消し合いで収束する広義積分は扱わない。</p>
+                <p>であり、<InlineMath math="\displaystyle \sum_k \frac{2}{(k + 1)\pi} = \infty" /> である。項別積分（Corollary 3.3-2）より <InlineMath math="\displaystyle \int_{[1, \infty)} \frac{|\sin x|}{x} \, d\lambda = \infty" /> なので、<InlineMath math="\frac{\sin x}{x}" /> は <InlineMath math="[1, \infty)" /> 上でルベーグ可積分でない。ルベーグ積分は「絶対収束する積分」であり、正負の打ち消し合いで収束する広義積分は扱わない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -70,7 +70,7 @@ export default function Exercises3_3_Chapter5() {
                     <p>を用いて、次を示せ（フルラーニの積分）。</p>
                     <BlockMath math="\int_0^\infty \frac{e^{-ax} - e^{-bx}}{x} \, dx = \log \frac{b}{a}" />
                     <ExerciseSolution>
-                        <p>等式は <InlineMath math="\int_a^b e^{-xt} \, dt = [-e^{-xt}/x]_{t=a}^{t=b}" /> から従う。<InlineMath math="g(x, t) = e^{-xt}" /> は <InlineMath math="(0, \infty) \times [a, b]" /> 上で正の連続関数なので、トネリの定理（Theorem 5.3-1）より</p>
+                        <p>等式は <InlineMath math="\displaystyle \int_a^b e^{-xt} \, dt = [-e^{-xt}/x]_{t=a}^{t=b}" /> から従う。<InlineMath math="g(x, t) = e^{-xt}" /> は <InlineMath math="(0, \infty) \times [a, b]" /> 上で正の連続関数なので、トネリの定理（Theorem 5.3-1）より</p>
                         <BlockMath math="\begin{aligned} \int_0^\infty \frac{e^{-ax} - e^{-bx}}{x} \, dx &= \int_a^b \Bigl(\int_0^\infty e^{-xt} \, dx\Bigr) dt \\ &= \int_a^b \frac{dt}{t} = \log \frac{b}{a} \end{aligned}" />
                         <p>である。左辺の被積分関数は <InlineMath math="x \to +0" /> で <InlineMath math="b - a" /> に近づき、広義積分を考えなくても非負値関数のルベーグ積分として値が定まる。</p>
                     </ExerciseSolution>
@@ -109,7 +109,7 @@ export default function Exercises3_3_Chapter5() {
                 <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="f, g" /> を <InlineMath math="\mathbb{R}" /> 上の可積分なボレル可測関数とする。次を証明せよ。</p>
                     <p>(1) <InlineMath math="(x, y) \mapsto f(x - y) g(y)" /> は <InlineMath math="\mathcal{B}(\mathbb{R}^2)" /> 可測で、<InlineMath math="\lambda \otimes \lambda" /> について可積分である。</p>
-                    <p>(2) a.e. の <InlineMath math="x" /> について <InlineMath math="(f * g)(x) = \int_{\mathbb{R}} f(x - y) g(y) \, dy" /> が定まり、<InlineMath math="f * g" /> は可積分で <InlineMath math="\|f * g\|_1 \le \|f\|_1 \|g\|_1" /> をみたす。</p>
+                    <p>(2) a.e. の <InlineMath math="x" /> について <InlineMath math="\displaystyle (f * g)(x) = \int_{\mathbb{R}} f(x - y) g(y) \, dy" /> が定まり、<InlineMath math="f * g" /> は可積分で <InlineMath math="\|f * g\|_1 \le \|f\|_1 \|g\|_1" /> をみたす。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（可測性）</b>：<InlineMath math="s(x, y) = x - y" /> と射影 <InlineMath math="p_2(x, y) = y" /> は連続なので、ボレル集合の逆像はボレル集合である。よって <InlineMath math="f \circ s" /> と <InlineMath math="g \circ p_2" /> は <InlineMath math="\mathcal{B}(\mathbb{R}^2)" /> 可測であり、その積 <InlineMath math="F(x, y) = f(x - y) g(y)" /> も可測である。<InlineMath math="\mathcal{B}(\mathbb{R}^2) = \mathcal{B}(\mathbb{R}) \otimes \mathcal{B}(\mathbb{R})" />（Proposition 5.1-3）なので、<InlineMath math="F" /> は直積可測である。</p>
                         <p className="mt-4"><b>Step 2（平行移動不変性）</b>：ボレル集合 <InlineMath math="A" /> について <InlineMath math="\int \mathbf{1}_A(x - y) \, dx = \lambda(A + y) = \lambda(A)" />（Proposition 1.4-2）である。線形性で非負値単関数に、単調収束定理で非負値可測関数に広げると、<InlineMath math="\int |f(x - y)| \, dx = \|f\|_1" /> がすべての <InlineMath math="y" /> で成り立つ。</p>
@@ -124,13 +124,13 @@ export default function Exercises3_3_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={10}>
-                    <p><InlineMath math="A > 0" /> について <InlineMath math="S(A) = \int_0^A \frac{\sin x}{x} \, dx" /> とする。<InlineMath math="(0, A) \times (0, \infty)" /> 上の関数 <InlineMath math="e^{-xy} \sin x" /> を用いて、次を証明せよ。</p>
+                    <p><InlineMath math="A > 0" /> について <InlineMath math="\displaystyle S(A) = \int_0^A \frac{\sin x}{x} \, dx" /> とする。<InlineMath math="(0, A) \times (0, \infty)" /> 上の関数 <InlineMath math="e^{-xy} \sin x" /> を用いて、次を証明せよ。</p>
                     <BlockMath math="\lim_{A \to \infty} S(A) = \frac{\pi}{2}" />
                     <ExerciseSolution>
                         <p><b>Step 1（可積分性）</b>：<InlineMath math="F(x, y) = e^{-xy} \sin x" /> は連続である。<InlineMath math="x \in (0, A)" /> を固定すると</p>
                         <BlockMath math="\int_0^\infty |F(x, y)| \, dy = \frac{|\sin x|}{x} \le 1" />
                         <p>なので、トネリの定理（Theorem 5.3-1）より <InlineMath math="\int |F| \le A < \infty" /> であり、<InlineMath math="F" /> は <InlineMath math="(0, A) \times (0, \infty)" /> 上で可積分である。</p>
-                        <p className="mt-4"><b>Step 2（順序交換）</b>：<InlineMath math="\int_0^\infty e^{-xy} \, dy = 1/x" /> より、<InlineMath math="y" /> で先に積分すると <InlineMath math="S(A)" /> になる。<InlineMath math="x" /> で先に積分するため、<InlineMath math="\frac{d}{dx}\bigl[-e^{-xy}(y \sin x + \cos x)\bigr] = (1 + y^2) e^{-xy} \sin x" /> を用いると</p>
+                        <p className="mt-4"><b>Step 2（順序交換）</b>：<InlineMath math="\displaystyle \int_0^\infty e^{-xy} \, dy = 1/x" /> より、<InlineMath math="y" /> で先に積分すると <InlineMath math="S(A)" /> になる。<InlineMath math="x" /> で先に積分するため、<InlineMath math="\frac{d}{dx}\bigl[-e^{-xy}(y \sin x + \cos x)\bigr] = (1 + y^2) e^{-xy} \sin x" /> を用いると</p>
                         <BlockMath math="\int_0^A e^{-xy} \sin x \, dx = \frac{1 - e^{-Ay}(y \sin A + \cos A)}{1 + y^2}" />
                         <p>である。フビニの定理（Theorem 5.4-1）より2つの反復積分は等しいので</p>
                         <BlockMath math="\begin{aligned} S(A) &= \int_0^\infty \frac{dy}{1 + y^2} - R(A) = \frac{\pi}{2} - R(A), \\ R(A) &= \int_0^\infty \frac{e^{-Ay}(y \sin A + \cos A)}{1 + y^2} \, dy \end{aligned}" />

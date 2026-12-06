@@ -22,7 +22,7 @@ export default function FourierCoefficientsAndComplexSeries() {
                 <BlockMath math="\int_{-\pi}^{\pi} e^{imx}\,\overline{e^{inx}}\,dx = \begin{cases} 2\pi & (m = n) \\ 0 & (m \neq n) \end{cases}" />
                 <p>(2) 正の整数 <InlineMath math="m, n" /> に対して、次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} \int_{-\pi}^{\pi} \cos mx \cos nx\,dx &= \pi\,\delta_{mn}, \\ \int_{-\pi}^{\pi} \sin mx \sin nx\,dx &= \pi\,\delta_{mn}, \\ \int_{-\pi}^{\pi} \cos mx \sin nx\,dx &= 0. \end{aligned}" />
-                <p>ここで <InlineMath math="\delta_{mn}" /> はクロネッカーのデルタ（<InlineMath math="m = n" /> のとき 1、それ以外は 0）である。また、<InlineMath math="\int_{-\pi}^{\pi}\cos nx\,dx = \int_{-\pi}^{\pi}\sin nx\,dx = 0" />（<InlineMath math="n \ge 1" />）である。</p>
+                <p>ここで <InlineMath math="\delta_{mn}" /> はクロネッカーのデルタ（<InlineMath math="m = n" /> のとき 1、それ以外は 0）である。また、<InlineMath math="\displaystyle \int_{-\pi}^{\pi}\cos nx\,dx = \int_{-\pi}^{\pi}\sin nx\,dx = 0" />（<InlineMath math="n \ge 1" />）である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -44,7 +44,7 @@ export default function FourierCoefficientsAndComplexSeries() {
                 <BlockMath math="\begin{aligned} \int_{-\pi}^{\pi} e^{ix}\,\overline{e^{2ix}}\,dx &= \int_{-\pi}^{\pi} e^{-ix}\,dx \\ &= \left[\frac{e^{-ix}}{-i}\right]_{-\pi}^{\pi} = \frac{(-1) - (-1)}{-i} = 0 \end{aligned}" />
                 <p>である。実形式では、積和公式 <InlineMath math="\cos x\cos 2x = \frac{1}{2}(\cos 3x + \cos x)" /> から</p>
                 <BlockMath math="\int_{-\pi}^{\pi}\cos x\cos 2x\,dx = \frac{1}{2}\left[\frac{\sin 3x}{3} + \sin x\right]_{-\pi}^{\pi} = 0" />
-                <p>となる。一方 <InlineMath math="\int_{-\pi}^{\pi}\cos^2 x\,dx = \int_{-\pi}^{\pi}\frac{1 + \cos 2x}{2}\,dx = \pi" /> である。</p>
+                <p>となる。一方 <InlineMath math="\displaystyle \int_{-\pi}^{\pi}\cos^2 x\,dx = \int_{-\pi}^{\pi}\frac{1 + \cos 2x}{2}\,dx = \pi" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -52,7 +52,7 @@ export default function FourierCoefficientsAndComplexSeries() {
             </p>
 
             <ContentBox type="remark" title="直交性の幾何学的な意味">
-                <p>周期関数 <InlineMath math="f, g" /> に対して <InlineMath math="\langle f, g \rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\overline{g(x)}\,dx" /> と定めると、これは内積の性質を持ち、Proposition 1.1-1 (1) は <InlineMath math="\{e^{inx}\}_{n\in\mathbb{Z}}" /> が正規直交系であることを意味します。ベクトルを正規直交基底で展開するとき、各成分は基底ベクトルとの内積で求まります。次に定義するフーリエ係数は、まさに <InlineMath math="f" /> の <InlineMath math="e^{inx}" /> 方向への成分です。この見方は §1.3 で <InlineMath math="L^2" /> 空間の理論として正確になります。</p>
+                <p>周期関数 <InlineMath math="f, g" /> に対して <InlineMath math="\displaystyle \langle f, g \rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\overline{g(x)}\,dx" /> と定めると、これは内積の性質を持ち、Proposition 1.1-1 (1) は <InlineMath math="\{e^{inx}\}_{n\in\mathbb{Z}}" /> が正規直交系であることを意味します。ベクトルを正規直交基底で展開するとき、各成分は基底ベクトルとの内積で求まります。次に定義するフーリエ係数は、まさに <InlineMath math="f" /> の <InlineMath math="e^{inx}" /> 方向への成分です。この見方は §1.3 で <InlineMath math="L^2" /> 空間の理論として正確になります。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -64,7 +64,7 @@ export default function FourierCoefficientsAndComplexSeries() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (周期関数の空間と複素フーリエ係数)">
-                <p>周期 <InlineMath math="2\pi" /> の可測関数 <InlineMath math="f : \mathbb{R} \to \mathbb{C}" /> で <InlineMath math="\int_{-\pi}^{\pi}|f(x)|\,dx < \infty" /> となるものの全体を <InlineMath math="L^1(\mathbb{T})" /> と書く（<InlineMath math="\mathbb{T}" /> は円周 <InlineMath math="\mathbb{R}/2\pi\mathbb{Z}" /> を表す）。ほとんど至るところ等しい関数は同一視する。<InlineMath math="f \in L^1(\mathbb{T})" /> と <InlineMath math="n \in \mathbb{Z}" /> に対して</p>
+                <p>周期 <InlineMath math="2\pi" /> の可測関数 <InlineMath math="f : \mathbb{R} \to \mathbb{C}" /> で <InlineMath math="\displaystyle \int_{-\pi}^{\pi}|f(x)|\,dx < \infty" /> となるものの全体を <InlineMath math="L^1(\mathbb{T})" /> と書く（<InlineMath math="\mathbb{T}" /> は円周 <InlineMath math="\mathbb{R}/2\pi\mathbb{Z}" /> を表す）。ほとんど至るところ等しい関数は同一視する。<InlineMath math="f \in L^1(\mathbb{T})" /> と <InlineMath math="n \in \mathbb{Z}" /> に対して</p>
                 <BlockMath math="c_n = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)e^{-inx}\,dx" />
                 <p>を <InlineMath math="f" /> の <InlineMath math="n" /> 番目の<b>複素フーリエ係数（complex Fourier coefficient）</b>といい、<InlineMath math="\hat{f}(n)" /> とも書く。周期性から、積分区間は長さ <InlineMath math="2\pi" /> の任意の区間に取り替えてよい。</p>
             </ContentBox>
@@ -82,12 +82,12 @@ export default function FourierCoefficientsAndComplexSeries() {
             <ContentBox type="definition" title="Definition 1.1-2 (実フーリエ係数)">
                 <p><InlineMath math="f \in L^1(\mathbb{T})" /> に対して</p>
                 <BlockMath math="\begin{aligned} a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx \quad (n \ge 0), \\ b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx \quad (n \ge 1) \end{aligned}" />
-                <p>を <InlineMath math="f" /> の<b>実フーリエ係数（real Fourier coefficients）</b>という。実形式のフーリエ級数は <InlineMath math="\frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos nx + b_n\sin nx)" /> である。定数項 <InlineMath math="a_0/2" /> は <InlineMath math="f" /> の1周期の平均値に等しい。</p>
+                <p>を <InlineMath math="f" /> の<b>実フーリエ係数（real Fourier coefficients）</b>という。実形式のフーリエ級数は <InlineMath math="\displaystyle \frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos nx + b_n\sin nx)" /> である。定数項 <InlineMath math="a_0/2" /> は <InlineMath math="f" /> の1周期の平均値に等しい。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-3 (実フーリエ係数の計算)">
                 <p>(1) <InlineMath math="f(x) = \sin 2x" /> のとき、Proposition 1.1-1 (2) より <InlineMath math="b_2 = \frac{1}{\pi}\cdot\pi = 1" /> で、他の係数はすべて 0 である。</p>
-                <p>(2) <InlineMath math="f(x) = \cos^2 x = \frac{1}{2} + \frac{1}{2}\cos 2x" /> のとき、<InlineMath math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}\cos^2 x\,dx = 1" />、<InlineMath math="a_2 = 1/2" /> で、他はすべて 0 である。定数項 <InlineMath math="a_0/2 = 1/2" /> は <InlineMath math="\cos^2 x" /> の平均値に一致する。</p>
+                <p>(2) <InlineMath math="f(x) = \cos^2 x = \frac{1}{2} + \frac{1}{2}\cos 2x" /> のとき、<InlineMath math="\displaystyle a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}\cos^2 x\,dx = 1" />、<InlineMath math="a_2 = 1/2" /> で、他はすべて 0 である。定数項 <InlineMath math="a_0/2 = 1/2" /> は <InlineMath math="\cos^2 x" /> の平均値に一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -108,7 +108,7 @@ export default function FourierCoefficientsAndComplexSeries() {
                 <BlockMath math="\begin{aligned} c_n &= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx - \frac{i}{2\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx \\ &= \frac{a_n - ib_n}{2} \end{aligned}" />
                 <p>となる。<InlineMath math="c_{-n}" /> は <InlineMath math="e^{inx} = \cos nx + i\sin nx" /> を代入して同様に得られ、<InlineMath math="n = 0" /> では <InlineMath math="c_0 = a_0/2" /> となる。逆の式は2つの式の和と差から得られる。</p>
                 <p>(2) <InlineMath math="f" /> が実数値なら <InlineMath math="a_n, b_n" /> は実数なので、(1) より <InlineMath math="c_{-n} = \overline{c_n}" /> である。</p>
-                <p>(3) <InlineMath math="g" /> が奇関数なら <InlineMath math="\int_{-\pi}^{\pi} g = 0" /> である（<InlineMath math="x \mapsto -x" /> と置換すると積分の符号が反転する）。<InlineMath math="f" /> が偶関数なら <InlineMath math="f(x)\sin nx" /> は奇関数なので <InlineMath math="b_n = 0" />、<InlineMath math="f" /> が奇関数なら <InlineMath math="f(x)\cos nx" /> は奇関数なので <InlineMath math="a_n = 0" /> である。</p>
+                <p>(3) <InlineMath math="g" /> が奇関数なら <InlineMath math="\displaystyle \int_{-\pi}^{\pi} g = 0" /> である（<InlineMath math="x \mapsto -x" /> と置換すると積分の符号が反転する）。<InlineMath math="f" /> が偶関数なら <InlineMath math="f(x)\sin nx" /> は奇関数なので <InlineMath math="b_n = 0" />、<InlineMath math="f" /> が奇関数なら <InlineMath math="f(x)\cos nx" /> は奇関数なので <InlineMath math="a_n = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -165,7 +165,7 @@ export default function FourierCoefficientsAndComplexSeries() {
 
             <ContentBox type="proposition" title="Proposition 1.1-3 (フーリエ係数の基本性質)">
                 <p><InlineMath math="f \in L^1(\mathbb{T})" /> とし、その係数を <InlineMath math="c_n(f)" /> と書く。</p>
-                <p>(1) すべての <InlineMath math="n" /> について <InlineMath math="|c_n(f)| \le \frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|\,dx" /> である。</p>
+                <p>(1) すべての <InlineMath math="n" /> について <InlineMath math="\displaystyle |c_n(f)| \le \frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|\,dx" /> である。</p>
                 <p>(2) <InlineMath math="a \in \mathbb{R}" /> に対して <InlineMath math="g(x) = f(x - a)" /> とすると、<InlineMath math="c_n(g) = e^{-ina}c_n(f)" /> である。</p>
                 <p>(3) <InlineMath math="f" /> が連続な周期関数で、区分的に滑らかならば、<InlineMath math="c_n(f') = in\,c_n(f)" /> である。</p>
             </ContentBox>
@@ -203,7 +203,7 @@ export default function FourierCoefficientsAndComplexSeries() {
                 <p>まず <InlineMath math="f" /> が区間 <InlineMath math="[\alpha, \beta] \subset [-\pi, \pi]" /> の定義関数 <InlineMath math="\mathbf{1}_{[\alpha, \beta]}" /> の場合を考える。<InlineMath math="n \neq 0" /> のとき</p>
                 <BlockMath math="|c_n| = \frac{1}{2\pi}\left|\frac{e^{-in\alpha} - e^{-in\beta}}{in}\right| \le \frac{1}{\pi|n|}" />
                 <p>なので <InlineMath math="c_n \to 0" /> である。係数は <InlineMath math="f" /> について線形なので、区間の定義関数の有限一次結合（階段関数）でも <InlineMath math="c_n \to 0" /> である。</p>
-                <p>一般の <InlineMath math="f \in L^1(\mathbb{T})" /> を考える。<InlineMath math="[-\pi, \pi]" /> 上の階段関数は <InlineMath math="L^1([-\pi, \pi])" /> で稠密である（3-3 測度論）。よって任意の <InlineMath math="\varepsilon > 0" /> に対して階段関数 <InlineMath math="s" /> で <InlineMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}|f - s| < \varepsilon" /> となるものがある。Proposition 1.1-3 (1) を <InlineMath math="f - s" /> に適用すると</p>
+                <p>一般の <InlineMath math="f \in L^1(\mathbb{T})" /> を考える。<InlineMath math="[-\pi, \pi]" /> 上の階段関数は <InlineMath math="L^1([-\pi, \pi])" /> で稠密である（3-3 測度論）。よって任意の <InlineMath math="\varepsilon > 0" /> に対して階段関数 <InlineMath math="s" /> で <InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^{\pi}|f - s| < \varepsilon" /> となるものがある。Proposition 1.1-3 (1) を <InlineMath math="f - s" /> に適用すると</p>
                 <BlockMath math="|c_n(f)| \le |c_n(f - s)| + |c_n(s)| < \varepsilon + |c_n(s)|" />
                 <p>である。<InlineMath math="|n| \to \infty" /> とすると <InlineMath math="c_n(s) \to 0" /> なので <InlineMath math="\limsup|c_n(f)| \le \varepsilon" /> となり、<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="c_n(f) \to 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

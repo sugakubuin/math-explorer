@@ -83,7 +83,7 @@ export default function GreensFunction() {
                 <BlockMath math="G(x, y) = \frac{1}{2\pi}\big(\log|y - x| - \log(|x||y - x^*|)\big)" />
                 <p>とおく。<InlineMath math="|y| = 1" /> では <InlineMath math="|x|^2|y - x^*|^2 = |x|^2 - 2x\cdot y + 1 = |y - x|^2" /> なので <InlineMath math="G = 0" /> である。外向き法線は <InlineMath math="y" /> 自身で、<InlineMath math="\nabla_y\log|y - x|\cdot y = (1 - x\cdot y)/|y - x|^2" /> と、同様の計算 <InlineMath math="\nabla_y\log|y - x^*|\cdot y = (|x|^2 - x\cdot y)/|y - x|^2" /> から</p>
                 <BlockMath math="\frac{\partial G}{\partial\nu_y} = \frac{1 - |x|^2}{2\pi|x - y|^2}" />
-                <p>を得る。これが円板のポアソン核で、Theorem 8.5-1 から <InlineMath math="u(x) = \int_{|y|=1}g(y)\frac{1 - |x|^2}{2\pi|x - y|^2}dS_y" /> である。<InlineMath math="x = 0" /> では境界値の平均になり、平均値定理と一致する。</p>
+                <p>を得る。これが円板のポアソン核で、Theorem 8.5-1 から <InlineMath math="\displaystyle u(x) = \int_{|y|=1}g(y)\frac{1 - |x|^2}{2\pi|x - y|^2}dS_y" /> である。<InlineMath math="x = 0" /> では境界値の平均になり、平均値定理と一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -90,7 +90,7 @@ export default function ScalarFieldAndGradient() {
             </p>
 
             <ContentBox type="remark" title="偏微分との関係">
-                <p><InlineMath math="\mathbf{u} = \mathbf{e}_1 = (1, 0, 0)" /> のとき、方向微分は <InlineMath math="\lim_{h \to 0} (f(x + h, y, z) - f(x, y, z))/h" /> となり、偏微分 <InlineMath math="\partial f/\partial x" /> に一致します。つまり偏微分は座標軸の方向の方向微分です。逆に、すべての方向微分を知るには偏微分だけで十分であることを、次の Theorem 1.1-1 で示します。</p>
+                <p><InlineMath math="\mathbf{u} = \mathbf{e}_1 = (1, 0, 0)" /> のとき、方向微分は <InlineMath math="\displaystyle \lim_{h \to 0} (f(x + h, y, z) - f(x, y, z))/h" /> となり、偏微分 <InlineMath math="\partial f/\partial x" /> に一致します。つまり偏微分は座標軸の方向の方向微分です。逆に、すべての方向微分を知るには偏微分だけで十分であることを、次の Theorem 1.1-1 で示します。</p>
 
             </ContentBox>
 

@@ -146,14 +146,14 @@ export default function Exercises2_6_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p><InlineMath math="P" />、<InlineMath math="Q" /> を区間 <InlineMath math="I" /> 上の連続関数とし、<InlineMath math="x_0 \in I" />、<InlineMath math="\mu(x) = \exp\left(\int_{x_0}^{x}P(t)\,dt\right)" /> とおく。微分可能な関数 <InlineMath math="y" /> が <InlineMath math="I" /> 上で <InlineMath math="y' + P(x)y = Q(x)" /> の解であることと、<InlineMath math="(\mu y)' = \mu Q" /> が成り立つことは同値であることを示せ。さらに、これを用いて、初期条件 <InlineMath math="y(x_0) = y_0" /> をみたす解は <InlineMath math="I" /> 上にただ一つ存在し</p>
+                    <p><InlineMath math="P" />、<InlineMath math="Q" /> を区間 <InlineMath math="I" /> 上の連続関数とし、<InlineMath math="x_0 \in I" />、<InlineMath math="\displaystyle \mu(x) = \exp\left(\int_{x_0}^{x}P(t)\,dt\right)" /> とおく。微分可能な関数 <InlineMath math="y" /> が <InlineMath math="I" /> 上で <InlineMath math="y' + P(x)y = Q(x)" /> の解であることと、<InlineMath math="(\mu y)' = \mu Q" /> が成り立つことは同値であることを示せ。さらに、これを用いて、初期条件 <InlineMath math="y(x_0) = y_0" /> をみたす解は <InlineMath math="I" /> 上にただ一つ存在し</p>
                     <BlockMath math="y(x) = \frac{1}{\mu(x)}\left(y_0 + \int_{x_0}^{x}\mu(t)Q(t)\,dt\right)" />
                     <p className="mt-2">で与えられることを示せ。（Theorem 1.2-1）</p>
                     <ExerciseSolution>
                         <p>微分積分学の基本定理より <InlineMath math="\mu' = P\mu" /> であり、<InlineMath math="\mu > 0" /> である。積の微分法より</p>
                         <BlockMath math="(\mu y)' = \mu y' + \mu'y = \mu(y' + Py)" />
                         <p className="mt-2">となる。<InlineMath math="\mu \neq 0" /> なので、<InlineMath math="y' + Py = Q" /> と <InlineMath math="(\mu y)' = \mu Q" /> は同値である。</p>
-                        <p className="mt-2">（存在）上の式で定めた <InlineMath math="y" /> について、<InlineMath math="\mu y = y_0 + \int_{x_0}^{x}\mu Q\,dt" /> であり、<InlineMath math="\mu Q" /> は連続なので微分積分学の基本定理より <InlineMath math="(\mu y)' = \mu Q" /> である。よって <InlineMath math="y" /> は解であり、<InlineMath math="\mu(x_0) = 1" /> より <InlineMath math="y(x_0) = y_0" /> をみたす。</p>
+                        <p className="mt-2">（存在）上の式で定めた <InlineMath math="y" /> について、<InlineMath math="\displaystyle \mu y = y_0 + \int_{x_0}^{x}\mu Q\,dt" /> であり、<InlineMath math="\mu Q" /> は連続なので微分積分学の基本定理より <InlineMath math="(\mu y)' = \mu Q" /> である。よって <InlineMath math="y" /> は解であり、<InlineMath math="\mu(x_0) = 1" /> より <InlineMath math="y(x_0) = y_0" /> をみたす。</p>
                         <p className="mt-2">（一意性）<InlineMath math="y" /> を初期条件をみたす任意の解とすると <InlineMath math="(\mu y)' = \mu Q" /> である。両辺を <InlineMath math="x_0" /> から <InlineMath math="x" /> まで積分すると</p>
                         <BlockMath math="\mu(x)y(x) - \mu(x_0)y(x_0) = \int_{x_0}^{x}\mu(t)Q(t)\,dt" />
                         <p className="mt-2">であり、<InlineMath math="\mu(x_0)y(x_0) = y_0" /> より <InlineMath math="y" /> は上の式に一致する。</p>

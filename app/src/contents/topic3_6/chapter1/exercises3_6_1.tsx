@@ -8,11 +8,11 @@ export default function Exercises3_6_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>汎関数 <InlineMath math="J" /> の <InlineMath math="u" /> における <InlineMath math="\eta" /> 方向の第一変分の定義を述べよ。また、<InlineMath math="J[u] = \int_0^1 u^2\,dx" /> について <InlineMath math="u = x" />、<InlineMath math="\eta = x(1 - x)" /> のときの第一変分を求めよ。</p>
+                    <p>汎関数 <InlineMath math="J" /> の <InlineMath math="u" /> における <InlineMath math="\eta" /> 方向の第一変分の定義を述べよ。また、<InlineMath math="\displaystyle J[u] = \int_0^1 u^2\,dx" /> について <InlineMath math="u = x" />、<InlineMath math="\eta = x(1 - x)" /> のときの第一変分を求めよ。</p>
                     <ExerciseSolution>
                         <p>第一変分は、<InlineMath math="\varepsilon \mapsto J[u + \varepsilon\eta]" /> の <InlineMath math="\varepsilon = 0" /> での微分係数</p>
                         <BlockMath math="\delta J[u; \eta] = \frac{d}{d\varepsilon}J[u + \varepsilon\eta]\Big|_{\varepsilon = 0}" />
-                        <p>である（Definition 1.3-1）。<InlineMath math="J[u + \varepsilon\eta] = J[u] + 2\varepsilon\int u\eta + \varepsilon^2\int\eta^2" /> なので <InlineMath math="\delta J[u; \eta] = 2\int_0^1 u\eta\,dx" /> であり（Example 1.3-1）、</p>
+                        <p>である（Definition 1.3-1）。<InlineMath math="J[u + \varepsilon\eta] = J[u] + 2\varepsilon\int u\eta + \varepsilon^2\int\eta^2" /> なので <InlineMath math="\displaystyle \delta J[u; \eta] = 2\int_0^1 u\eta\,dx" /> であり（Example 1.3-1）、</p>
                         <BlockMath math="\begin{aligned} \delta J[x; x(1 - x)] &= 2\int_0^1(x^2 - x^3)\,dx \\ &= 2\Big(\frac{1}{3} - \frac{1}{4}\Big) = \frac{1}{6} \end{aligned}" />
                         <p>である。</p>
                     </ExerciseSolution>
@@ -46,22 +46,22 @@ export default function Exercises3_6_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> について、<InlineMath math="u = x" />、<InlineMath math="\eta = \sin(\pi x)" /> のときの第一変分 <InlineMath math="\delta J[u; \eta]" /> を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + u^2)\,dx" /> について、<InlineMath math="u = x" />、<InlineMath math="\eta = \sin(\pi x)" /> のときの第一変分 <InlineMath math="\delta J[u; \eta]" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F = p^2 + u^2" /> なので <InlineMath math="F_u = 2u" />、<InlineMath math="F_{u'} = 2u'" /> である。Proposition 1.3-1 から</p>
                         <BlockMath math="\delta J[u; \eta] = \int_0^1(2u\eta + 2u'\eta')\,dx" />
                         <p>である。<InlineMath math="u = x" />、<InlineMath math="u' = 1" />、<InlineMath math="\eta' = \pi\cos(\pi x)" /> を代入する。部分積分から</p>
                         <BlockMath math="\begin{aligned} \int_0^1 x\sin(\pi x)\,dx &= \Big[-\frac{x\cos(\pi x)}{\pi}\Big]_0^1 + \int_0^1\frac{\cos(\pi x)}{\pi}\,dx \\ &= \frac{1}{\pi} + 0 = \frac{1}{\pi} \end{aligned}" />
-                        <p>であり、<InlineMath math="\int_0^1\pi\cos(\pi x)\,dx = \sin\pi - \sin 0 = 0" /> である。よって</p>
+                        <p>であり、<InlineMath math="\displaystyle \int_0^1\pi\cos(\pi x)\,dx = \sin\pi - \sin 0 = 0" /> である。よって</p>
                         <BlockMath math="\delta J[x; \sin(\pi x)] = \frac{2}{\pi} + 0 = \frac{2}{\pi}" />
                         <p>である。0 でないので、<InlineMath math="u = x" /> は停留関数でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p><InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を <InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> のクラスで考える。<InlineMath math="u = \sinh x/\sinh 1" /> が停留関数であることを、部分積分を用いて示せ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + u^2)\,dx" /> を <InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> のクラスで考える。<InlineMath math="u = \sinh x/\sinh 1" /> が停留関数であることを、部分積分を用いて示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = \sinh 1/\sinh 1 = 1" /> なので <InlineMath math="u" /> は許容関数である。Proposition 1.3-1 から、任意の <InlineMath math="\eta \in C^2_0[0, 1]" /> に対して <InlineMath math="\delta J[u; \eta] = 2\int_0^1(u\eta + u'\eta')\,dx" /> である。第 2 項を部分積分すると</p>
+                        <p><InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = \sinh 1/\sinh 1 = 1" /> なので <InlineMath math="u" /> は許容関数である。Proposition 1.3-1 から、任意の <InlineMath math="\eta \in C^2_0[0, 1]" /> に対して <InlineMath math="\displaystyle \delta J[u; \eta] = 2\int_0^1(u\eta + u'\eta')\,dx" /> である。第 2 項を部分積分すると</p>
                         <BlockMath math="\int_0^1 u'\eta'\,dx = \big[u'\eta\big]_0^1 - \int_0^1 u''\eta\,dx" />
                         <p>で、<InlineMath math="\eta(0) = \eta(1) = 0" /> から境界項は 0 である。よって</p>
                         <BlockMath math="\delta J[u; \eta] = 2\int_0^1(u - u'')\eta\,dx" />
@@ -70,7 +70,7 @@ export default function Exercises3_6_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p><InlineMath math="J[u] = \int_0^1 u^2\,dx" /> を、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> を満たす <InlineMath math="C^1" /> 級関数のクラスで考える。<InlineMath math="J" /> の下限は 0 であるが、下限を達成する関数は存在しないことを示せ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1 u^2\,dx" /> を、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> を満たす <InlineMath math="C^1" /> 級関数のクラスで考える。<InlineMath math="J" /> の下限は 0 であるが、下限を達成する関数は存在しないことを示せ。</p>
                     <ExerciseSolution>
                         <p><b>下限が 0 であること。</b> すべての許容関数で <InlineMath math="J[u] \ge 0" /> である。<InlineMath math="u_n = x^n" />（<InlineMath math="n \ge 1" />）は <InlineMath math="C^1" /> 級で <InlineMath math="u_n(0) = 0" />、<InlineMath math="u_n(1) = 1" /> を満たし、</p>
                         <BlockMath math="J[u_n] = \int_0^1 x^{2n}\,dx = \frac{1}{2n + 1} \to 0" />
@@ -80,11 +80,11 @@ export default function Exercises3_6_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p><InlineMath math="J[u] = \int_0^1 u'^3\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。<InlineMath math="u = x" /> と変分方向 <InlineMath math="\eta" /> に対して <InlineMath math="J[x + \varepsilon\eta]" /> を <InlineMath math="\varepsilon" /> の多項式として表し、<InlineMath math="u = x" /> が停留関数であることを示せ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'^3\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。<InlineMath math="u = x" /> と変分方向 <InlineMath math="\eta" /> に対して <InlineMath math="J[x + \varepsilon\eta]" /> を <InlineMath math="\varepsilon" /> の多項式として表し、<InlineMath math="u = x" /> が停留関数であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="(x + \varepsilon\eta)' = 1 + \varepsilon\eta'" /> なので、二項展開から</p>
                         <BlockMath math="\begin{aligned} J[x + \varepsilon\eta] &= \int_0^1(1 + \varepsilon\eta')^3\,dx \\ &= 1 + 3\varepsilon\int_0^1\eta'\,dx + 3\varepsilon^2\int_0^1\eta'^2\,dx \\ &\quad + \varepsilon^3\int_0^1\eta'^3\,dx \end{aligned}" />
-                        <p>である。<InlineMath math="\int_0^1\eta'\,dx = \eta(1) - \eta(0) = 0" /> なので、1 次の項は消えて</p>
+                        <p>である。<InlineMath math="\displaystyle \int_0^1\eta'\,dx = \eta(1) - \eta(0) = 0" /> なので、1 次の項は消えて</p>
                         <BlockMath math="J[x + \varepsilon\eta] = 1 + 3\varepsilon^2\int_0^1\eta'^2\,dx + \varepsilon^3\int_0^1\eta'^3\,dx" />
                         <p>である。<InlineMath math="\varepsilon" /> の 1 次の係数が第一変分なので（Definition 1.3-1）、すべての <InlineMath math="\eta" /> で <InlineMath math="\delta J[x; \eta] = 0" /> であり、<InlineMath math="u = x" /> は停留関数である。</p>
                     </ExerciseSolution>
@@ -95,21 +95,21 @@ export default function Exercises3_6_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p><InlineMath math="J[u] = \int_a^b u'^2\,dx" /> を、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす <InlineMath math="C^2" /> 級関数のクラス <InlineMath math="\mathcal{A}" /> で考える。端点を結ぶ 1 次関数 <InlineMath math="u_0" /> が <InlineMath math="J" /> の唯一の最小点であることを証明せよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_a^b u'^2\,dx" /> を、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす <InlineMath math="C^2" /> 級関数のクラス <InlineMath math="\mathcal{A}" /> で考える。端点を結ぶ 1 次関数 <InlineMath math="u_0" /> が <InlineMath math="J" /> の唯一の最小点であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（分解）</b> Proposition 1.2-1 から、任意の <InlineMath math="v \in \mathcal{A}" /> は <InlineMath math="v = u_0 + \eta" />（<InlineMath math="\eta \in C^2_0[a, b]" />）と書ける。<InlineMath math="u_0' = m = (\beta - \alpha)/(b - a)" /> は定数である。</p>
                         <p><b>Step 2（展開）</b></p>
                         <BlockMath math="\begin{aligned} J[v] &= \int_a^b(m + \eta')^2\,dx \\ &= J[u_0] + 2m\int_a^b\eta'\,dx + \int_a^b\eta'^2\,dx \end{aligned}" />
-                        <p>で、<InlineMath math="\int_a^b\eta'\,dx = \eta(b) - \eta(a) = 0" /> なので</p>
+                        <p>で、<InlineMath math="\displaystyle \int_a^b\eta'\,dx = \eta(b) - \eta(a) = 0" /> なので</p>
                         <BlockMath math="J[v] = J[u_0] + \int_a^b\eta'^2\,dx \ge J[u_0]" />
                         <p>である。よって <InlineMath math="u_0" /> は最小点である。</p>
-                        <p><b>Step 3（一意性）</b> <InlineMath math="J[v] = J[u_0]" /> なら <InlineMath math="\int_a^b\eta'^2\,dx = 0" /> である。<InlineMath math="\eta'^2" /> は連続で非負なので <InlineMath math="\eta' = 0" />、すなわち <InlineMath math="\eta" /> は定数であり、<InlineMath math="\eta(a) = 0" /> から <InlineMath math="\eta = 0" /> である。よって <InlineMath math="v = u_0" /> であり、最小点は唯一である。</p>
+                        <p><b>Step 3（一意性）</b> <InlineMath math="J[v] = J[u_0]" /> なら <InlineMath math="\displaystyle \int_a^b\eta'^2\,dx = 0" /> である。<InlineMath math="\eta'^2" /> は連続で非負なので <InlineMath math="\eta' = 0" />、すなわち <InlineMath math="\eta" /> は定数であり、<InlineMath math="\eta(a) = 0" /> から <InlineMath math="\eta = 0" /> である。よって <InlineMath math="v = u_0" /> であり、最小点は唯一である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p><InlineMath math="F(x, u, p)" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" />、<InlineMath math="u \in C^1[a, b]" /> を固定する。<InlineMath math="\delta J[u; \eta] = \int_a^b(F_u\eta + F_{u'}\eta')\,dx" /> とし、剰余を <InlineMath math="R(\eta) = J[u + \eta] - J[u] - \delta J[u; \eta]" /> とおくと</p>
+                    <p><InlineMath math="F(x, u, p)" /> を <InlineMath math="C^1" /> 級とし、<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" />、<InlineMath math="u \in C^1[a, b]" /> を固定する。<InlineMath math="\displaystyle \delta J[u; \eta] = \int_a^b(F_u\eta + F_{u'}\eta')\,dx" /> とし、剰余を <InlineMath math="R(\eta) = J[u + \eta] - J[u] - \delta J[u; \eta]" /> とおくと</p>
                     <BlockMath math="\lim_{\|\eta\|_{C^1} \to 0}\frac{|R(\eta)|}{\|\eta\|_{C^1}} = 0" />
                     <p>が成り立つことを証明せよ。ただし <InlineMath math="\eta" /> は <InlineMath math="\eta \ne 0" /> の <InlineMath math="C^1" /> 級関数を動く。</p>
                     <ExerciseSolution>
@@ -129,7 +129,7 @@ export default function Exercises3_6_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p><InlineMath math="a < b" /> とし、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす任意の <InlineMath math="C^1" /> 級関数 <InlineMath math="u" /> について、弧長 <InlineMath math="J[u] = \int_a^b\sqrt{1 + u'^2}\,dx" /> は端点を結ぶ線分の長さ以上であり、等号が成り立つのは <InlineMath math="u" /> が 1 次関数のときに限ることを証明せよ。</p>
+                    <p><InlineMath math="a < b" /> とし、<InlineMath math="u(a) = \alpha" />、<InlineMath math="u(b) = \beta" /> を満たす任意の <InlineMath math="C^1" /> 級関数 <InlineMath math="u" /> について、弧長 <InlineMath math="\displaystyle J[u] = \int_a^b\sqrt{1 + u'^2}\,dx" /> は端点を結ぶ線分の長さ以上であり、等号が成り立つのは <InlineMath math="u" /> が 1 次関数のときに限ることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（各点の不等式）</b> <InlineMath math="m = (\beta - \alpha)/(b - a)" /> とする。ベクトル <InlineMath math="(1, p)" /> と <InlineMath math="(1, m)" /> にコーシー＝シュワルツの不等式を使うと、任意の実数 <InlineMath math="p" /> で</p>
                         <BlockMath math="1 + mp \le \sqrt{1 + p^2}\,\sqrt{1 + m^2}" />

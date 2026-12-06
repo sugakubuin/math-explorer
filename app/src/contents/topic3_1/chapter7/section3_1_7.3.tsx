@@ -18,7 +18,7 @@ export default function PhysicalApplicationsOfStokes() {
             </p>
 
             <ContentBox type="lemma" title="Lemma 7.3-1 (面積分の局所化の補題)">
-                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{G}" /> を <InlineMath math="U" /> 上の連続なベクトル場とする。<InlineMath math="U" /> に含まれるすべての円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> について <InlineMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathbf{G} \cdot d\mathbf{S} = 0" /> ならば、<InlineMath math="U" /> 上で <InlineMath math="\mathbf{G} = \mathbf{0}" /> である。</p>
+                <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="\mathbf{G}" /> を <InlineMath math="U" /> 上の連続なベクトル場とする。<InlineMath math="U" /> に含まれるすべての円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> について <InlineMath math="\displaystyle \iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} \mathbf{G} \cdot d\mathbf{S} = 0" /> ならば、<InlineMath math="U" /> 上で <InlineMath math="\mathbf{G} = \mathbf{0}" /> である。</p>
 
             </ContentBox>
 
@@ -45,8 +45,8 @@ export default function PhysicalApplicationsOfStokes() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) ならば (2)：ストークスの定理より <InlineMath math="\oint_{\partial S} \mathbf{B} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{B} \cdot d\mathbf{S} = \mu_0\iint_S \mathbf{J} \cdot d\mathbf{S}" /> である。</p>
-                <p className="mt-2">(2) ならば (1)：<InlineMath math="\mathbf{a}, \mathbf{b}" /> を <InlineMath math="(\mathbf{a}, \mathbf{b}, \mathbf{m})" /> が右手系の正規直交基底になるようにとると、円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> は単位円板上のパラメータ表示 <InlineMath math="\mathbf{r}(u, v) = \mathbf{p} + \varepsilon(u\mathbf{a} + v\mathbf{b})" /> をもち、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \varepsilon^2\mathbf{m}" /> である。これは Theorem 7.1-1 の仮定をみたすので、ストークスの定理と (2) より <InlineMath math="\iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} (\mathrm{rot}\,\mathbf{B} - \mu_0\mathbf{J}) \cdot d\mathbf{S} = 0" /> である。Lemma 7.3-1 より (1) が成り立つ。</p>
+                <p>(1) ならば (2)：ストークスの定理より <InlineMath math="\displaystyle \oint_{\partial S} \mathbf{B} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{B} \cdot d\mathbf{S} = \mu_0\iint_S \mathbf{J} \cdot d\mathbf{S}" /> である。</p>
+                <p className="mt-2">(2) ならば (1)：<InlineMath math="\mathbf{a}, \mathbf{b}" /> を <InlineMath math="(\mathbf{a}, \mathbf{b}, \mathbf{m})" /> が右手系の正規直交基底になるようにとると、円板 <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> は単位円板上のパラメータ表示 <InlineMath math="\mathbf{r}(u, v) = \mathbf{p} + \varepsilon(u\mathbf{a} + v\mathbf{b})" /> をもち、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \varepsilon^2\mathbf{m}" /> である。これは Theorem 7.1-1 の仮定をみたすので、ストークスの定理と (2) より <InlineMath math="\displaystyle \iint_{D_\varepsilon(\mathbf{p}, \mathbf{m})} (\mathrm{rot}\,\mathbf{B} - \mu_0\mathbf{J}) \cdot d\mathbf{S} = 0" /> である。Lemma 7.3-1 より (1) が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -81,14 +81,14 @@ export default function PhysicalApplicationsOfStokes() {
             <ContentBox type="theorem" title="Theorem 7.3-2 (ファラデーの法則)">
                 <p><InlineMath math="U \subset \mathbb{R}^3" /> を開集合、<InlineMath math="I" /> を開区間とし、<InlineMath math="\mathbf{E}" />、<InlineMath math="\mathbf{B}" /> を <InlineMath math="U \times I" /> 上の <InlineMath math="C^1" /> 級ベクトル値関数で</p>
                 <BlockMath math="\mathrm{rot}\,\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}" />
-                <p className="mt-2">をみたすものとする。<InlineMath math="U" /> に含まれ Theorem 7.1-1 の仮定をみたす向きつき曲面 <InlineMath math="S" /> を固定し、起電力を <InlineMath math="\mathcal{E}(t) = \oint_{\partial S} \mathbf{E} \cdot d\mathbf{r}" />、磁束を <InlineMath math="\Phi(t) = \iint_S \mathbf{B} \cdot d\mathbf{S}" /> とすると</p>
+                <p className="mt-2">をみたすものとする。<InlineMath math="U" /> に含まれ Theorem 7.1-1 の仮定をみたす向きつき曲面 <InlineMath math="S" /> を固定し、起電力を <InlineMath math="\displaystyle \mathcal{E}(t) = \oint_{\partial S} \mathbf{E} \cdot d\mathbf{r}" />、磁束を <InlineMath math="\displaystyle \Phi(t) = \iint_S \mathbf{B} \cdot d\mathbf{S}" /> とすると</p>
                 <BlockMath math="\mathcal{E}(t) = -\frac{d\Phi}{dt}(t)" />
                 <p className="mt-2">が成り立つ。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各時刻でストークスの定理を適用すると <InlineMath math="\mathcal{E}(t) = \iint_S \mathrm{rot}\,\mathbf{E} \cdot d\mathbf{S} = -\iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。<InlineMath math="\Phi(t) = \iint_D \mathbf{B}(\mathbf{r}(u, v), t) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> の被積分関数の <InlineMath math="t" /> による偏導関数は <InlineMath math="D \times I" /> 上で連続なので、積分記号下の微分（2-3 実解析）により <InlineMath math="d\Phi/dt = \iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。よって <InlineMath math="\mathcal{E} = -d\Phi/dt" /> である。</p>
+                <p>各時刻でストークスの定理を適用すると <InlineMath math="\displaystyle \mathcal{E}(t) = \iint_S \mathrm{rot}\,\mathbf{E} \cdot d\mathbf{S} = -\iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。<InlineMath math="\displaystyle \Phi(t) = \iint_D \mathbf{B}(\mathbf{r}(u, v), t) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> の被積分関数の <InlineMath math="t" /> による偏導関数は <InlineMath math="D \times I" /> 上で連続なので、積分記号下の微分（2-3 実解析）により <InlineMath math="\displaystyle d\Phi/dt = \iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。よって <InlineMath math="\mathcal{E} = -d\Phi/dt" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

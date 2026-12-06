@@ -38,7 +38,7 @@ export default function ConditionalProbabilityAndBayes() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="0 \le P(A \cap B) \le P(B)" /> なので、値は <InlineMath math="[0,1]" /> にある。<InlineMath math="P(\Omega \mid B) = P(B)/P(B) = 1" /> であり、同様に <InlineMath math="P(B \mid B) = 1" /> である。<InlineMath math="A_1, A_2, \ldots" /> が互いに素なら、<InlineMath math="A_n \cap B" /> も互いに素で <InlineMath math="(\bigcup_n A_n) \cap B = \bigcup_n (A_n \cap B)" /> なので</p>
+                <p><InlineMath math="0 \le P(A \cap B) \le P(B)" /> なので、値は <InlineMath math="[0,1]" /> にある。<InlineMath math="P(\Omega \mid B) = P(B)/P(B) = 1" /> であり、同様に <InlineMath math="P(B \mid B) = 1" /> である。<InlineMath math="A_1, A_2, \ldots" /> が互いに素なら、<InlineMath math="A_n \cap B" /> も互いに素で <InlineMath math="\displaystyle (\bigcup_n A_n) \cap B = \bigcup_n (A_n \cap B)" /> なので</p>
                 <BlockMath math="P\Big(\bigcup_n A_n \,\Big|\, B\Big) = \sum_n \frac{P(A_n \cap B)}{P(B)} = \sum_n P(A_n \mid B)" />
                 <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -78,13 +78,13 @@ export default function ConditionalProbabilityAndBayes() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (全確率の公式)">
-                <p><InlineMath math="B_1, B_2, \ldots" />（有限個または可算個）を <InlineMath math="\Omega" /> の分割、すなわち互いに素で <InlineMath math="\bigcup_i B_i = \Omega" /> となる事象とし、各 <InlineMath math="P(B_i) > 0" /> とする。任意の事象 <InlineMath math="A" /> に対して</p>
+                <p><InlineMath math="B_1, B_2, \ldots" />（有限個または可算個）を <InlineMath math="\Omega" /> の分割、すなわち互いに素で <InlineMath math="\displaystyle \bigcup_i B_i = \Omega" /> となる事象とし、各 <InlineMath math="P(B_i) > 0" /> とする。任意の事象 <InlineMath math="A" /> に対して</p>
                 <BlockMath math="P(A) = \sum_i P(A \mid B_i)P(B_i)" />
                 <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="A = A \cap \Omega = \bigcup_i (A \cap B_i)" /> であり、<InlineMath math="A \cap B_i" /> は互いに素である。<InlineMath math="\sigma" />-加法性と乗法定理（Proposition 1.4-2）から</p>
+                <p><InlineMath math="\displaystyle A = A \cap \Omega = \bigcup_i (A \cap B_i)" /> であり、<InlineMath math="A \cap B_i" /> は互いに素である。<InlineMath math="\sigma" />-加法性と乗法定理（Proposition 1.4-2）から</p>
                 <BlockMath math="P(A) = \sum_i P(A \cap B_i) = \sum_i P(A \mid B_i)P(B_i)" />
                 <p>を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

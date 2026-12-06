@@ -20,10 +20,10 @@ export default function RiemannIntegrability() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
-                        <strong>下積分 (Lower integral):</strong> <InlineMath math="\underline{\int_a^b} f(x) dx = \sup_{\Delta} L(f, \Delta)" />
+                        <strong>下積分 (Lower integral):</strong> <InlineMath math="\displaystyle \underline{\int_a^b} f(x) dx = \sup_{\Delta} L(f, \Delta)" />
                     </li>
                     <li>
-                        <strong>上積分 (Upper integral):</strong> <InlineMath math="\overline{\int_a^b} f(x) dx = \inf_{\Delta} U(f, \Delta)" />
+                        <strong>上積分 (Upper integral):</strong> <InlineMath math="\displaystyle \overline{\int_a^b} f(x) dx = \inf_{\Delta} U(f, \Delta)" />
                     </li>
                 </ul>
             </ContentBox>
@@ -45,14 +45,14 @@ export default function RiemannIntegrability() {
                     が成り立つとき、関数 <InlineMath math="f(x)" /> は区間 <InlineMath math="[a, b]" /> 上で<strong>リーマン可積分</strong>（Riemann integrable）である（あるいは単に「積分可能」である）という。
                 </p>
                 <p className="mt-4">
-                    この共通の値を <InlineMath math="f" /> の（リーマン）定積分と呼び、<InlineMath math="\int_a^b f(x) dx" /> と表す。
+                    この共通の値を <InlineMath math="f" /> の（リーマン）定積分と呼び、<InlineMath math="\displaystyle \int_a^b f(x) dx" /> と表す。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.2-2 (定義による積分の計算)">
                 <p><InlineMath math="f(x) = x" /> について、Example 9.1-2 より</p>
                 <BlockMath math="L(f, \Delta_n) = \dfrac{n - 1}{2n} \le \underline{\int_0^1}f \le \overline{\int_0^1}f \le U(f, \Delta_n) = \dfrac{n + 1}{2n}" />
-                <p className="mt-2">であり、両端は <InlineMath math="n \to \infty" /> で <InlineMath math="1/2" /> に収束するので、上積分と下積分はともに <InlineMath math="1/2" /> である。よって <InlineMath math="\int_0^1x\,dx = \dfrac{1}{2}" /> である。同様に <InlineMath math="f(x) = x^2" /> では、Example 9.1-4 より <InlineMath math="U - L = \dfrac{1}{n} \to 0" /> であり、両端は <InlineMath math="1/3" /> に収束するので、<InlineMath math="\int_0^1x^2\,dx = \dfrac{1}{3}" /> である。</p>
+                <p className="mt-2">であり、両端は <InlineMath math="n \to \infty" /> で <InlineMath math="1/2" /> に収束するので、上積分と下積分はともに <InlineMath math="1/2" /> である。よって <InlineMath math="\displaystyle \int_0^1x\,dx = \dfrac{1}{2}" /> である。同様に <InlineMath math="f(x) = x^2" /> では、Example 9.1-4 より <InlineMath math="U - L = \dfrac{1}{n} \to 0" /> であり、両端は <InlineMath math="1/3" /> に収束するので、<InlineMath math="\displaystyle \int_0^1x^2\,dx = \dfrac{1}{3}" /> である。</p>
             </ContentBox>
 
             <p>
@@ -184,7 +184,7 @@ export default function RiemannIntegrability() {
             <ContentBox type="theorem" title="Theorem 9.2-4 (リーマン和による特徴づけ)">
                 <p>有界関数 <InlineMath math="f" /> について、次は同値である。</p>
                 <p className="mt-2">(1) <InlineMath math="f" /> は <InlineMath math="[a, b]" /> 上でリーマン可積分で、積分値は <InlineMath math="I" /> である。</p>
-                <p className="mt-2">(2) 任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|\Delta| < \delta" /> をみたす任意の分割 <InlineMath math="\Delta" /> と、各小区間 <InlineMath math="I_i" /> の任意の点 <InlineMath math="\xi_i" /> について、リーマン和 <InlineMath math="S = \sum_{i=1}^{n}f(\xi_i)\Delta x_i" /> が <InlineMath math="|S - I| < \varepsilon" /> をみたす。</p>
+                <p className="mt-2">(2) 任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|\Delta| < \delta" /> をみたす任意の分割 <InlineMath math="\Delta" /> と、各小区間 <InlineMath math="I_i" /> の任意の点 <InlineMath math="\xi_i" /> について、リーマン和 <InlineMath math="\displaystyle S = \sum_{i=1}^{n}f(\xi_i)\Delta x_i" /> が <InlineMath math="|S - I| < \varepsilon" /> をみたす。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -205,7 +205,7 @@ export default function RiemannIntegrability() {
 
             <ContentBox type="example" title="Example 9.2-5 (リーマン和の極限)">
                 <BlockMath math="\sum_{k=1}^{n}\frac{1}{n + k} = \sum_{k=1}^{n}\frac{1}{1 + k/n}\cdot\frac{1}{n}" />
-                <p>は、連続関数 <InlineMath math="f(x) = \dfrac{1}{1 + x}" /> の <InlineMath math="[0, 1]" /> 上での <InlineMath math="n" /> 等分割のリーマン和（<InlineMath math="\xi_k = k/n" />）である。したがって、<InlineMath math="n \to \infty" /> で <InlineMath math="\int_0^1\frac{dx}{1 + x} = \ln 2" /> に収束する（Theorem 9.4-2）。</p>
+                <p>は、連続関数 <InlineMath math="f(x) = \dfrac{1}{1 + x}" /> の <InlineMath math="[0, 1]" /> 上での <InlineMath math="n" /> 等分割のリーマン和（<InlineMath math="\xi_k = k/n" />）である。したがって、<InlineMath math="n \to \infty" /> で <InlineMath math="\displaystyle \int_0^1\frac{dx}{1 + x} = \ln 2" /> に収束する（Theorem 9.4-2）。</p>
             </ContentBox>
 
             <ContentBox type="remark" title="ルベーグの可積分条件">

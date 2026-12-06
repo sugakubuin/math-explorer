@@ -54,7 +54,7 @@ export default function MomentsAndMomentGeneratingFunctions() {
             </p>
 
             <ContentBox type="example" title="Example 3.4-2 (指数分布のモーメントと歪度)">
-                <p><InlineMath math="X \sim \mathrm{Exp}(\lambda)" /> とする。置換 <InlineMath math="u = \lambda x" /> とガンマ関数の値 <InlineMath math="\int_0^\infty u^ne^{-u}\,du = n!" /> から</p>
+                <p><InlineMath math="X \sim \mathrm{Exp}(\lambda)" /> とする。置換 <InlineMath math="u = \lambda x" /> とガンマ関数の値 <InlineMath math="\displaystyle \int_0^\infty u^ne^{-u}\,du = n!" /> から</p>
                 <BlockMath math="E[X^n] = \int_0^\infty x^n\lambda e^{-\lambda x}\,dx = \frac{n!}{\lambda^n}" />
                 <p>である。<InlineMath math="\lambda = 1" /> のとき <InlineMath math="\mu = 1" />、<InlineMath math="\sigma = 1" /> で</p>
                 <BlockMath math="\begin{aligned} E[(X - 1)^3] &= E[X^3] - 3E[X^2] + 3E[X] - 1 \\ &= 6 - 6 + 3 - 1 = 2 \end{aligned}" />
@@ -66,7 +66,7 @@ export default function MomentsAndMomentGeneratingFunctions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">モーメント母関数</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="e^{tX} = \sum_n t^nX^n/n!" /> の期待値をとれば、形式的には <InlineMath math="\sum_n t^nE[X^n]/n!" /> となり、すべてのモーメントを係数にもつべき級数が得られます。これを一つの関数として扱います。
+                <InlineMath math="\displaystyle e^{tX} = \sum_n t^nX^n/n!" /> の期待値をとれば、形式的には <InlineMath math="\displaystyle \sum_n t^nE[X^n]/n!" /> となり、すべてのモーメントを係数にもつべき級数が得られます。これを一つの関数として扱います。
             </p>
 
             <ContentBox type="definition" title="Definition 3.4-2 (モーメント母関数)">
@@ -97,7 +97,7 @@ export default function MomentsAndMomentGeneratingFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="|t| < \delta" /> を固定する。<InlineMath math="e^{|tX|} \le e^{tX} + e^{-tX}" /> であり、右辺の期待値は <InlineMath math="M_X(t) + M_X(-t) < \infty" /> なので、<InlineMath math="e^{|tX|}" /> は可積分である。<InlineMath math="t \ne 0" /> なら、<InlineMath math="e^{|tX|} \ge |tX|^n/n!" /> より <InlineMath math="E|X|^n \le n!\,E[e^{|tX|}]/|t|^n < \infty" /> である。</p>
-                <p>部分和 <InlineMath math="S_N = \sum_{n=0}^N (tX)^n/n!" /> は各点で <InlineMath math="e^{tX}" /> に収束し、<InlineMath math="|S_N| \le \sum_{n=0}^\infty |tX|^n/n! = e^{|tX|}" /> で可積分な確率変数に支配される。優収束定理（Theorem 3.2-2 (3)）より</p>
+                <p>部分和 <InlineMath math="\displaystyle S_N = \sum_{n=0}^N (tX)^n/n!" /> は各点で <InlineMath math="e^{tX}" /> に収束し、<InlineMath math="\displaystyle |S_N| \le \sum_{n=0}^\infty |tX|^n/n! = e^{|tX|}" /> で可積分な確率変数に支配される。優収束定理（Theorem 3.2-2 (3)）より</p>
                 <BlockMath math="M_X(t) = \lim_{N\to\infty} E[S_N] = \sum_{n=0}^\infty \frac{t^n}{n!}E[X^n]" />
                 <p>となる。この級数は <InlineMath math="|t| < \delta" /> で収束するべき級数なので、収束半径は <InlineMath math="\delta" /> 以上であり、その内部で項別に何回でも微分できる。<InlineMath math="n" /> 回微分して <InlineMath math="t = 0" /> とおくと、残るのは <InlineMath math="t^n" /> の項だけで <InlineMath math="M_X^{(n)}(0) = E[X^n]" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -112,7 +112,7 @@ export default function MomentsAndMomentGeneratingFunctions() {
                 <BlockMath math="M_Z(t) = e^{t^2/2}\int \frac{1}{\sqrt{2\pi}}e^{-(x-t)^2/2}\,dx = e^{t^2/2}" />
                 <p>である（積分は平行移動した正規密度の積分で 1）。<InlineMath math="X = \mu + \sigma Z" /> なら <InlineMath math="M_X(t) = e^{\mu t}M_Z(\sigma t)" /> なので</p>
                 <BlockMath math="M_X(t) = e^{\mu t + \sigma^2t^2/2}" />
-                <p>となる。<InlineMath math="M_X'(t) = (\mu + \sigma^2 t)M_X(t)" />、<InlineMath math="M_X''(t) = (\sigma^2 + (\mu + \sigma^2t)^2)M_X(t)" /> より、Theorem 3.4-1 から <InlineMath math="E[X] = \mu" />、<InlineMath math="E[X^2] = \sigma^2 + \mu^2" />、すなわち <InlineMath math="\mathrm{Var}(X) = \sigma^2" /> を得る。また <InlineMath math="e^{t^2/2} = \sum_n t^{2n}/(2^nn!)" /> の係数を比べると、<InlineMath math="E[Z^{2n}] = (2n)!/(2^nn!) = (2n-1)!!" /> となり、Example 3.4-1 と一致する。</p>
+                <p>となる。<InlineMath math="M_X'(t) = (\mu + \sigma^2 t)M_X(t)" />、<InlineMath math="M_X''(t) = (\sigma^2 + (\mu + \sigma^2t)^2)M_X(t)" /> より、Theorem 3.4-1 から <InlineMath math="E[X] = \mu" />、<InlineMath math="E[X^2] = \sigma^2 + \mu^2" />、すなわち <InlineMath math="\mathrm{Var}(X) = \sigma^2" /> を得る。また <InlineMath math="\displaystyle e^{t^2/2} = \sum_n t^{2n}/(2^nn!)" /> の係数を比べると、<InlineMath math="E[Z^{2n}] = (2n)!/(2^nn!) = (2n-1)!!" /> となり、Example 3.4-1 と一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

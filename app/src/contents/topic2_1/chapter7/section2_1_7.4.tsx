@@ -51,7 +51,7 @@ export default function JordanBasisConstruction() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="N=A-\lambda I" /> とし、<InlineMath math="\sum_{j=0}^{k-1}c_jN^j\boldsymbol{v}=\boldsymbol{0}" /> とする。両辺に <InlineMath math="N^{k-1}" /> を作用させると、<InlineMath math="N^k\boldsymbol{v}=\boldsymbol{0}" /> より <InlineMath math="c_0N^{k-1}\boldsymbol{v}=\boldsymbol{0}" /> となり、<InlineMath math="N^{k-1}\boldsymbol{v}\neq\boldsymbol{0}" /> から <InlineMath math="c_0=0" /> を得る。次に <InlineMath math="N^{k-2}" /> を作用させると <InlineMath math="c_1N^{k-1}\boldsymbol{v}=\boldsymbol{0}" /> から <InlineMath math="c_1=0" /> となる。以下同様に <InlineMath math="c_2,\dots,c_{k-1}" /> が順に <InlineMath math="0" /> となる。</p>
+                <p><InlineMath math="N=A-\lambda I" /> とし、<InlineMath math="\displaystyle \sum_{j=0}^{k-1}c_jN^j\boldsymbol{v}=\boldsymbol{0}" /> とする。両辺に <InlineMath math="N^{k-1}" /> を作用させると、<InlineMath math="N^k\boldsymbol{v}=\boldsymbol{0}" /> より <InlineMath math="c_0N^{k-1}\boldsymbol{v}=\boldsymbol{0}" /> となり、<InlineMath math="N^{k-1}\boldsymbol{v}\neq\boldsymbol{0}" /> から <InlineMath math="c_0=0" /> を得る。次に <InlineMath math="N^{k-2}" /> を作用させると <InlineMath math="c_1N^{k-1}\boldsymbol{v}=\boldsymbol{0}" /> から <InlineMath math="c_1=0" /> となる。以下同様に <InlineMath math="c_2,\dots,c_{k-1}" /> が順に <InlineMath math="0" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -72,8 +72,8 @@ export default function Exercises2_5_Chapter4() {
                     <p>第2可算公理は位相的不変量であること、すなわち、同相な空間 <InlineMath math="X \cong Y" /> について、<InlineMath math="X" /> が第2可算公理を満たすならば <InlineMath math="Y" /> も満たすことを示せ。（Proposition 4.3-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f: X \to Y" /> を同相写像とし、<InlineMath math="\{B_n\}_{n \in \mathbb{N}}" /> を <InlineMath math="X" /> の可算開基とする。Proposition 4.1-2 より、<InlineMath math="f" /> は開写像であるから、各 <InlineMath math="f(B_n)" /> は <InlineMath math="Y" /> の開集合である。</p>
-                        <p className="mt-2"><InlineMath math="\{f(B_n)\}" /> が開基であることを示す。<InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とすると、<InlineMath math="f^{-1}(V)" /> は <InlineMath math="X" /> の開集合であるから、<InlineMath math="f^{-1}(V) = \bigcup_{n \in I} B_n" />（<InlineMath math="I \subset \mathbb{N}" />）と表される。<InlineMath math="f" /> は全射であるから、</p>
-                        <p className="mt-2 ml-4"><InlineMath math="V = f(f^{-1}(V)) = \bigcup_{n \in I} f(B_n)" /></p>
+                        <p className="mt-2"><InlineMath math="\{f(B_n)\}" /> が開基であることを示す。<InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とすると、<InlineMath math="f^{-1}(V)" /> は <InlineMath math="X" /> の開集合であるから、<InlineMath math="\displaystyle f^{-1}(V) = \bigcup_{n \in I} B_n" />（<InlineMath math="I \subset \mathbb{N}" />）と表される。<InlineMath math="f" /> は全射であるから、</p>
+                        <p className="mt-2 ml-4"><InlineMath math="\displaystyle V = f(f^{-1}(V)) = \bigcup_{n \in I} f(B_n)" /></p>
                         <p>が成り立つ。よって <InlineMath math="\{f(B_n)\}" /> は <InlineMath math="Y" /> の可算開基であり、<InlineMath math="Y" /> は第2可算公理を満たす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

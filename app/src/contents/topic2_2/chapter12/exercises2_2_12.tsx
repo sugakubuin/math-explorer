@@ -8,24 +8,24 @@ export default function Exercises2_2_Chapter12() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="12" number={1}>
-                    <p>スカラー場の線積分を、曲線のパラメータ表示を用いて計算する公式を述べよ。また、原点から点 <InlineMath math="(1, 1)" /> への線分 <InlineMath math="C" /> について <InlineMath math="\int_C (x + y)\,ds" /> を求めよ。</p>
+                    <p>スカラー場の線積分を、曲線のパラメータ表示を用いて計算する公式を述べよ。また、原点から点 <InlineMath math="(1, 1)" /> への線分 <InlineMath math="C" /> について <InlineMath math="\displaystyle \int_C (x + y)\,ds" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="C" /> が正則曲線 <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）で表されるとき</p>
                         <BlockMath math="\int_C f\,ds = \int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" />
                         <p className="mt-2">である（Proposition 12.1-1）。</p>
-                        <p className="mt-2"><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \leq t \leq 1" />）とすると <InlineMath math="\|\boldsymbol{r}'\| = \sqrt{2}" /> なので、<InlineMath math="\int_0^1 2t\sqrt{2}\,dt = \sqrt{2}" /> である（Example 12.1-3）。</p>
+                        <p className="mt-2"><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \leq t \leq 1" />）とすると <InlineMath math="\|\boldsymbol{r}'\| = \sqrt{2}" /> なので、<InlineMath math="\displaystyle \int_0^1 2t\sqrt{2}\,dt = \sqrt{2}" /> である（Example 12.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={2}>
                     <p>ベクトル場の線積分の定義を述べよ。また、線積分の基本定理（経路独立性）を述べよ。</p>
                     <ExerciseSolution>
-                        <p>向き付けられた曲線 <InlineMath math="C" /> が <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）で表されるとき、<InlineMath math="\int_C \boldsymbol{F} \cdot d\boldsymbol{r} = \int_a^b \boldsymbol{F}(\boldsymbol{r}(t)) \cdot \boldsymbol{r}'(t)\,dt" /> である（Definition 12.2-1）。</p>
+                        <p>向き付けられた曲線 <InlineMath math="C" /> が <InlineMath math="\boldsymbol{r}(t)" />（<InlineMath math="a \leq t \leq b" />）で表されるとき、<InlineMath math="\displaystyle \int_C \boldsymbol{F} \cdot d\boldsymbol{r} = \int_a^b \boldsymbol{F}(\boldsymbol{r}(t)) \cdot \boldsymbol{r}'(t)\,dt" /> である（Definition 12.2-1）。</p>
                         <p className="mt-2">開領域 <InlineMath math="D" /> 上の連続なベクトル場 <InlineMath math="\boldsymbol{F}" /> について、次の 3 条件は同値である（Theorem 12.2-1）。</p>
                         <p className="mt-4">(1) <InlineMath math="\boldsymbol{F} = \nabla f" /> となるポテンシャル <InlineMath math="f" /> が存在する。</p>
                         <p className="mt-4">(2) 線積分は始点と終点だけで決まり、経路によらない。</p>
                         <p className="mt-4">(3) <InlineMath math="D" /> 内の任意の閉曲線に沿う線積分は <InlineMath math="0" /> である。</p>
-                        <p className="mt-4">(1) のとき、始点 <InlineMath math="\boldsymbol{p}" /> から終点 <InlineMath math="\boldsymbol{q}" /> への曲線 <InlineMath math="C" /> について <InlineMath math="\int_C \boldsymbol{F} \cdot d\boldsymbol{r} = f(\boldsymbol{q}) - f(\boldsymbol{p})" /> である。</p>
+                        <p className="mt-4">(1) のとき、始点 <InlineMath math="\boldsymbol{p}" /> から終点 <InlineMath math="\boldsymbol{q}" /> への曲線 <InlineMath math="C" /> について <InlineMath math="\displaystyle \int_C \boldsymbol{F} \cdot d\boldsymbol{r} = f(\boldsymbol{q}) - f(\boldsymbol{p})" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -35,7 +35,7 @@ export default function Exercises2_2_Chapter12() {
                         <p><InlineMath math="D" /> を区分的に滑らかな境界をもつ有界閉領域とし、境界 <InlineMath math="\partial D" /> に正の向き（領域を左手に見る向き）をつける。<InlineMath math="P, Q" /> が <InlineMath math="D" /> を含む開集合上で <InlineMath math="C^1" /> 級ならば</p>
                         <BlockMath math="\oint_{\partial D} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy" />
                         <p className="mt-2">である（Theorem 12.4-1）。</p>
-                        <p className="mt-2"><InlineMath math="Q = x" />、<InlineMath math="P = 0" /> とすると右辺は面積になり、面積は <InlineMath math="\oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> と表される（Corollary 12.4-1）。</p>
+                        <p className="mt-2"><InlineMath math="Q = x" />、<InlineMath math="P = 0" /> とすると右辺は面積になり、面積は <InlineMath math="\displaystyle \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> と表される（Corollary 12.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -64,7 +64,7 @@ export default function Exercises2_2_Chapter12() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="12" number={6}>
-                    <p>グリーンの定理を用いて、<InlineMath math="\oint_C (x^2 - y)\,dx + (x + y^2)\,dy" /> を求めよ。ここで <InlineMath math="C" /> は正方形 <InlineMath math="[0, 1] \times [0, 1]" /> の境界を反時計回りに 1 周する曲線である。</p>
+                    <p>グリーンの定理を用いて、<InlineMath math="\displaystyle \oint_C (x^2 - y)\,dx + (x + y^2)\,dy" /> を求めよ。ここで <InlineMath math="C" /> は正方形 <InlineMath math="[0, 1] \times [0, 1]" /> の境界を反時計回りに 1 周する曲線である。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P = x^2 - y" />、<InlineMath math="Q = x + y^2" /> なので、<InlineMath math="\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1 - (-1) = 2" /> である。Theorem 12.4-1 より</p>
                         <BlockMath math="\oint_C P\,dx + Q\,dy = \iint_{[0,1]^2} 2\,dx\,dy = 2" />
@@ -77,7 +77,7 @@ export default function Exercises2_2_Chapter12() {
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{r}(u, v) = (u, v, u^2 + v^2)" /> とすると <InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v = (-2u, -2v, 1)" /> で、第 3 成分が正なので上向きである。Proposition 12.3-1 より、流束は</p>
                         <BlockMath math="\begin{aligned} \iint_D \boldsymbol{F} \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv &= \iint_D (-2u^2 - 2v^2 + u^2 + v^2)\,du\,dv \\ &= -\iint_D (u^2 + v^2)\,du\,dv \end{aligned}" />
-                        <p className="mt-2">である。極座標で <InlineMath math="-\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = -\frac{\pi}{2}" /> である（Example 12.3-3）。</p>
+                        <p className="mt-2">である。極座標で <InlineMath math="\displaystyle -\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = -\frac{\pi}{2}" /> である（Example 12.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -115,7 +115,7 @@ export default function Exercises2_2_Chapter12() {
                 <ExerciseProblem chapterId="12" number={10}>
                     <p>原点 <InlineMath math="O" />、点 <InlineMath math="A(x_1, y_1)" />、点 <InlineMath math="B(x_2, y_2)" /> が反時計回りに並ぶ三角形の面積が <InlineMath math="\frac{1}{2}(x_1y_2 - x_2y_1)" /> であることを、線積分による面積の公式を用いて示せ。</p>
                     <ExerciseSolution>
-                        <p>Corollary 12.4-1 より、面積は <InlineMath math="S = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> である。点 <InlineMath math="\boldsymbol{p}" /> から点 <InlineMath math="\boldsymbol{q}" /> への線分 <InlineMath math="\boldsymbol{r}(t) = \boldsymbol{p} + t(\boldsymbol{q} - \boldsymbol{p})" />（<InlineMath math="0 \leq t \leq 1" />）に沿う積分を計算する。<InlineMath math="\boldsymbol{d} = \boldsymbol{q} - \boldsymbol{p}" /> とおくと</p>
+                        <p>Corollary 12.4-1 より、面積は <InlineMath math="\displaystyle S = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx)" /> である。点 <InlineMath math="\boldsymbol{p}" /> から点 <InlineMath math="\boldsymbol{q}" /> への線分 <InlineMath math="\boldsymbol{r}(t) = \boldsymbol{p} + t(\boldsymbol{q} - \boldsymbol{p})" />（<InlineMath math="0 \leq t \leq 1" />）に沿う積分を計算する。<InlineMath math="\boldsymbol{d} = \boldsymbol{q} - \boldsymbol{p}" /> とおくと</p>
                         <BlockMath math="\begin{aligned} \int_0^1 \bigl((p_1 + td_1)d_2 - (p_2 + td_2)d_1\bigr)\,dt &= p_1d_2 - p_2d_1 \\ &= p_1q_2 - p_2q_1 \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="t" /> を含む項は打ち消し合う）。</p>
                         <p className="mt-2">境界は <InlineMath math="O \to A \to B \to O" /> である。<InlineMath math="O" /> を端点とする線分 <InlineMath math="O \to A" />、<InlineMath math="B \to O" /> では、上の式で <InlineMath math="\boldsymbol{p}" /> または <InlineMath math="\boldsymbol{q}" /> が原点なので値は <InlineMath math="0" /> である。<InlineMath math="A \to B" /> では値は <InlineMath math="x_1y_2 - x_2y_1" /> である。よって <InlineMath math="S = \frac{1}{2}(x_1y_2 - x_2y_1)" /> である。</p>

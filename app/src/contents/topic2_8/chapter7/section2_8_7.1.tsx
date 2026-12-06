@@ -37,7 +37,9 @@ export default function SymmetricGroups() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.1-1 (互いに素な巡回置換の可換性)">
-                <p>互いに素な巡回置換 <InlineMath math="\sigma, \tau" /> について <InlineMath math="\sigma\tau = \tau\sigma" /> が成り立つ。</p>
+                <p>互いに素な巡回置換 <InlineMath math="\sigma, \tau" /> について</p>
+                <BlockMath math="\sigma\tau = \tau\sigma" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 

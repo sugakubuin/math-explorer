@@ -27,7 +27,7 @@ export default function SuccessiveApproximation() {
             <ContentBox type="example" title="Example 2.4-1 (指数関数の導出)">
                 <p><InlineMath math="y' = y" />、<InlineMath math="y(0) = 1" /> のピカール反復列を計算する。<InlineMath math="\phi_0 = 1" /> であり</p>
                 <BlockMath math="\begin{aligned} \phi_1(x) &= 1 + \int_0^x 1\,dt = 1 + x, \\ \phi_2(x) &= 1 + \int_0^x (1 + t)\,dt \\ &= 1 + x + \frac{x^2}{2} \end{aligned}" />
-                <p className="mt-2">となる。帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^j/j!" /> であることが確かめられる。実際、これを積分方程式の右辺に代入すると</p>
+                <p className="mt-2">となる。帰納的に <InlineMath math="\displaystyle \phi_k(x) = \sum_{j=0}^{k} x^j/j!" /> であることが確かめられる。実際、これを積分方程式の右辺に代入すると</p>
                 <BlockMath math="\begin{aligned} 1 + \int_0^x \sum_{j=0}^{k}\frac{t^j}{j!}\,dt &= 1 + \sum_{j=0}^{k}\frac{x^{j+1}}{(j+1)!} \\ &= \sum_{j=0}^{k+1}\frac{x^j}{j!} \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\phi_k" /> は <InlineMath math="e^x" /> のテイラー多項式であり、<InlineMath math="k \to \infty" /> で真の解 <InlineMath math="e^x" /> に収束する。</p>
 
@@ -36,7 +36,7 @@ export default function SuccessiveApproximation() {
             <ContentBox type="example" title="Example 2.4-2 (ガウス型関数の導出)">
                 <p><InlineMath math="y' = 2xy" />、<InlineMath math="y(0) = 1" /> のピカール反復列は</p>
                 <BlockMath math="\begin{aligned} \phi_1(x) &= 1 + \int_0^x 2t\,dt = 1 + x^2, \\ \phi_2(x) &= 1 + \int_0^x 2t(1 + t^2)\,dt \\ &= 1 + x^2 + \frac{x^4}{2} \end{aligned}" />
-                <p className="mt-2">となり、帰納的に <InlineMath math="\phi_k(x) = \sum_{j=0}^{k} x^{2j}/j!" /> である。実際 <InlineMath math="\int_0^x 2t \cdot t^{2j}/j!\,dt = x^{2j+2}/(j+1)!" /> である。これは <InlineMath math="e^{x^2}" /> のテイラー展開の部分和であり、Example 2.3-1 の解 <InlineMath math="e^{x^2}" /> に収束する。</p>
+                <p className="mt-2">となり、帰納的に <InlineMath math="\displaystyle \phi_k(x) = \sum_{j=0}^{k} x^{2j}/j!" /> である。実際 <InlineMath math="\displaystyle \int_0^x 2t \cdot t^{2j}/j!\,dt = x^{2j+2}/(j+1)!" /> である。これは <InlineMath math="e^{x^2}" /> のテイラー展開の部分和であり、Example 2.3-1 の解 <InlineMath math="e^{x^2}" /> に収束する。</p>
 
             </ContentBox>
 
@@ -49,7 +49,7 @@ export default function SuccessiveApproximation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">縮小写像の原理</h2>
 
             <p>
-                ピカール反復列は、関数 <InlineMath math="\phi" /> を関数 <InlineMath math="T\phi(x) = y_0 + \int_{x_0}^x f(t, \phi(t))\,dt" /> に写す写像 <InlineMath math="T" /> を繰り返し適用したものです。初期値問題の解は <InlineMath math="T\phi = \phi" /> をみたす関数、つまり <InlineMath math="T" /> の不動点です。そこで、関数どうしの「距離」を定めて、<InlineMath math="T" /> が距離を縮める写像であることを利用します。
+                ピカール反復列は、関数 <InlineMath math="\phi" /> を関数 <InlineMath math="\displaystyle T\phi(x) = y_0 + \int_{x_0}^x f(t, \phi(t))\,dt" /> に写す写像 <InlineMath math="T" /> を繰り返し適用したものです。初期値問題の解は <InlineMath math="T\phi = \phi" /> をみたす関数、つまり <InlineMath math="T" /> の不動点です。そこで、関数どうしの「距離」を定めて、<InlineMath math="T" /> が距離を縮める写像であることを利用します。
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-2 (一様ノルムと縮小写像)">
@@ -62,7 +62,7 @@ export default function SuccessiveApproximation() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-3 (縮小写像の例)">
-                <p><InlineMath math="I = [0, 1]" />、<InlineMath math="X = C(I)" /> とし、<InlineMath math="T\phi(x) = 1 + \frac{1}{2}\int_0^x \phi(t)\,dt" /> と定める。<InlineMath math="\phi, \psi \in C(I)" /> に対し、<InlineMath math="x \in [0, 1]" /> で</p>
+                <p><InlineMath math="I = [0, 1]" />、<InlineMath math="X = C(I)" /> とし、<InlineMath math="\displaystyle T\phi(x) = 1 + \frac{1}{2}\int_0^x \phi(t)\,dt" /> と定める。<InlineMath math="\phi, \psi \in C(I)" /> に対し、<InlineMath math="x \in [0, 1]" /> で</p>
                 <BlockMath math="\begin{aligned} |T\phi(x) - T\psi(x)| &\leq \frac{1}{2}\int_0^x |\phi(t) - \psi(t)|\,dt \\ &\leq \frac{1}{2}x\|\phi - \psi\|_\infty \\ &\leq \frac{1}{2}\|\phi - \psi\|_\infty \end{aligned}" />
                 <p className="mt-2">であるから、<InlineMath math="T" /> は縮小率 <InlineMath math="k = 1/2" /> の縮小写像である。<InlineMath math="T\phi = \phi" /> は <InlineMath math="\phi' = \phi/2" />、<InlineMath math="\phi(0) = 1" /> と同値なので（Lemma 2.3-1）、不動点は <InlineMath math="\phi = e^{x/2}" /> である。</p>
 
@@ -125,7 +125,7 @@ export default function SuccessiveApproximation() {
             <ContentBox type="theorem" title="Theorem 2.4-2 (縮小写像による存在と一意性)">
                 <p>Theorem 2.3-2 の仮定のもとで、<InlineMath math="h_1 > 0" /> を <InlineMath math="h_1 \leq \min(a, b/M)" /> かつ <InlineMath math="Lh_1 < 1" /> をみたすようにとり、<InlineMath math="I_1 = [x_0 - h_1, x_0 + h_1]" /> とする。</p>
                 <BlockMath math="X = \{\phi \in C(I_1) : |\phi(x) - y_0| \leq b \ (x \in I_1)\}" />
-                <p className="mt-2">とし、<InlineMath math="\phi \in X" /> に対し <InlineMath math="T\phi(x) = y_0 + \int_{x_0}^{x} f(t, \phi(t))\,dt" /> と定める。このとき、<InlineMath math="T" /> は <InlineMath math="X" /> 上の縮小率 <InlineMath math="Lh_1" /> の縮小写像であり、初期値問題の <InlineMath math="I_1" /> 上の解はただ一つ存在して <InlineMath math="T" /> の不動点に一致する。</p>
+                <p className="mt-2">とし、<InlineMath math="\phi \in X" /> に対し <InlineMath math="\displaystyle T\phi(x) = y_0 + \int_{x_0}^{x} f(t, \phi(t))\,dt" /> と定める。このとき、<InlineMath math="T" /> は <InlineMath math="X" /> 上の縮小率 <InlineMath math="Lh_1" /> の縮小写像であり、初期値問題の <InlineMath math="I_1" /> 上の解はただ一つ存在して <InlineMath math="T" /> の不動点に一致する。</p>
 
             </ContentBox>
 
@@ -164,7 +164,7 @@ export default function SuccessiveApproximation() {
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ピカール反復列 <InlineMath math="\phi_{k+1} = y_0 + \int_{x_0}^x f(t, \phi_k)\,dt" /> は、<InlineMath math="y' = y" /> では <InlineMath math="e^x" /> のテイラー多項式になる。</li>
+                    <li>ピカール反復列 <InlineMath math="\displaystyle \phi_{k+1} = y_0 + \int_{x_0}^x f(t, \phi_k)\,dt" /> は、<InlineMath math="y' = y" /> では <InlineMath math="e^x" /> のテイラー多項式になる。</li>
                     <li>一様ノルムに関して <InlineMath math="C(I)" /> は完備である（Lemma 2.4-1）。</li>
                     <li>閉部分集合上の縮小写像はただ一つの不動点をもち、反復列の誤差は <InlineMath math="k^n\|\phi_1 - \phi_0\|_\infty/(1 - k)" /> 以下である（Theorem 2.4-1）。</li>
                     <li><InlineMath math="Lh_1 < 1" /> となる区間ではピカール作用素が縮小写像になり、解の存在と一意性が従う（Theorem 2.4-2）。</li>

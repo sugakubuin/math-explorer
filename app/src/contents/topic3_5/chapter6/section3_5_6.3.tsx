@@ -36,10 +36,10 @@ export default function SeparationOfVariablesWave() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 6.2-1 から <InlineMath math="u" /> は全直線で <InlineMath math="C^2" /> 解で、初期条件を満たす。境界条件：<InlineMath math="\tilde{f}" /> は奇関数なので <InlineMath math="\tilde{f}(ct) + \tilde{f}(-ct) = 0" />、<InlineMath math="\tilde{g}" /> の奇性から <InlineMath math="\int_{-ct}^{ct}\tilde{g} = 0" /> で、<InlineMath math="u(0, t) = 0" /> である。奇性と周期性から <InlineMath math="\tilde{f}(L + s) = \tilde{f}(-L + s) = -\tilde{f}(L - s)" /> なので <InlineMath math="\tilde{f}(L + ct) + \tilde{f}(L - ct) = 0" /> であり、<InlineMath math="\tilde{g}" /> についても同様に <InlineMath math="\int_{L-ct}^{L+ct}\tilde{g} = 0" /> となる。よって <InlineMath math="u(L, t) = 0" /> である。</p>
+                <p>Theorem 6.2-1 から <InlineMath math="u" /> は全直線で <InlineMath math="C^2" /> 解で、初期条件を満たす。境界条件：<InlineMath math="\tilde{f}" /> は奇関数なので <InlineMath math="\tilde{f}(ct) + \tilde{f}(-ct) = 0" />、<InlineMath math="\tilde{g}" /> の奇性から <InlineMath math="\displaystyle \int_{-ct}^{ct}\tilde{g} = 0" /> で、<InlineMath math="u(0, t) = 0" /> である。奇性と周期性から <InlineMath math="\tilde{f}(L + s) = \tilde{f}(-L + s) = -\tilde{f}(L - s)" /> なので <InlineMath math="\tilde{f}(L + ct) + \tilde{f}(L - ct) = 0" /> であり、<InlineMath math="\tilde{g}" /> についても同様に <InlineMath math="\displaystyle \int_{L-ct}^{L+ct}\tilde{g} = 0" /> となる。よって <InlineMath math="u(L, t) = 0" /> である。</p>
                 <p>級数表示：<InlineMath math="\tilde{f}, \tilde{g}" /> は連続で区分的に <InlineMath math="C^1" /> 級の周期関数なので、フーリエ係数は絶対総和可能であり（3-4 フーリエ解析）、<InlineMath math="\tilde{f} = \sum A_n\sin(n\pi x/L)" />、<InlineMath math="\tilde{g} = \sum\omega_nB_n\sin(n\pi x/L)" /> が一様収束の意味で成り立つ。和積公式 <InlineMath math="\sin(\alpha + \beta) + \sin(\alpha - \beta) = 2\sin\alpha\cos\beta" /> から</p>
                 <BlockMath math="\frac{\tilde{f}(x + ct) + \tilde{f}(x - ct)}{2} = \sum A_n\sin\frac{n\pi x}{L}\cos\omega_nt" />
-                <p>である。また一様収束級数は項別に積分でき、<InlineMath math="\int_{x-ct}^{x+ct}\sin\frac{n\pi s}{L}ds = \frac{2L}{n\pi}\sin\frac{n\pi x}{L}\sin\omega_nt" /> なので</p>
+                <p>である。また一様収束級数は項別に積分でき、<InlineMath math="\displaystyle \int_{x-ct}^{x+ct}\sin\frac{n\pi s}{L}ds = \frac{2L}{n\pi}\sin\frac{n\pi x}{L}\sin\omega_nt" /> なので</p>
                 <BlockMath math="\frac{1}{2c}\int_{x-ct}^{x+ct}\tilde{g} = \sum B_n\sin\frac{n\pi x}{L}\sin\omega_nt" />
                 <p>である。両者を足すと級数表示を得る。各項は <InlineMath math="|A_n| + |B_n|" /> で抑えられ、<InlineMath math="\sum|B_n| \le \sum|\omega_nB_n|/\omega_1 < \infty" /> なので一様収束である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -83,7 +83,7 @@ export default function SeparationOfVariablesWave() {
             </p>
 
             <ContentBox type="example" title="Example 6.3-3 (モードのエネルギー)">
-                <p><InlineMath math="u = A\sin kx\cos\omega t" />（<InlineMath math="k = n\pi/L" />、<InlineMath math="\omega = ck" />）とすると、<InlineMath math="\int_0^L\sin^2kx\,dx = \int_0^L\cos^2kx\,dx = L/2" /> から</p>
+                <p><InlineMath math="u = A\sin kx\cos\omega t" />（<InlineMath math="k = n\pi/L" />、<InlineMath math="\omega = ck" />）とすると、<InlineMath math="\displaystyle \int_0^L\sin^2kx\,dx = \int_0^L\cos^2kx\,dx = L/2" /> から</p>
                 <BlockMath math="\begin{aligned} E &= \frac{1}{2}\Big(A^2\omega^2\sin^2\omega t + c^2k^2A^2\cos^2\omega t\Big)\frac{L}{2} \\ &= \frac{A^2\omega^2L}{4} \end{aligned}" />
                 <p>である。運動エネルギー（<InlineMath math="\sin^2\omega t" /> の項）と位置エネルギー（<InlineMath math="\cos^2\omega t" /> の項）は入れ替わるが、和は一定である。同じ振幅なら、高いモードほど <InlineMath math="\omega^2" /> に比例して大きなエネルギーを持つ。</p>
             </ContentBox>

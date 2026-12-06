@@ -8,63 +8,29 @@ export default function Exercises3_10_Chapter2() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>
-                        標数 <InlineMath math="5" /> の有限体 <InlineMath math="\mathbb{F}_5" /> 上の多項式 <InlineMath math="f(x) = x^5 + 2x^3 + 4x + 1 \in \mathbb{F}_5[x]" /> の形式的微分 <InlineMath math="f'(x)" /> を求めよ。
-                    </p>
+                    <p>多項式 <InlineMath math="\displaystyle f = \sum_{k=0}^{n} a_k x^k \in F[x]" /> の形式的微分の定義を述べよ。また <InlineMath math="\mathbb{F}_3[x]" /> において <InlineMath math="f = x^6 + x^3 + 2x" /> の形式的微分を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.1-1 に基づき、各項を微分する。
-                        </p>
-                        <BlockMath math="f'(x) = 5x^4 + (3 \cdot 2)x^2 + 4" />
-                        <p>
-                            標数 <InlineMath math="5" /> において、係数は <InlineMath math="\pmod 5" /> で計算されるため、
-                        </p>
-                        <BlockMath math="\begin{aligned} 5 &\equiv 0 \pmod 5 \\ 6 &\equiv 1 \pmod 5 \end{aligned}" />
-                        <p>
-                            これを用いると、
-                        </p>
-                        <BlockMath math="f'(x) = 0 \cdot x^4 + 1 \cdot x^2 + 4 = x^2 + 4" />
-                        <p>
-                            を得る。
-                        </p>
+                        <p><InlineMath math="\displaystyle f' = \sum_{k=1}^{n} k\,a_k x^{k-1}" /> を形式的微分という。ここで <InlineMath math="k a_k" /> は <InlineMath math="a_k" /> を <InlineMath math="k" /> 回足したものである（Definition 2.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{F}_3" /> では <InlineMath math="6 = 3 = 0" /> なので</p>
+                        <BlockMath math="f' = 6x^5 + 3x^2 + 2 = 2" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>
-                        有理数体上の多項式 <InlineMath math="f(x) = x^3 - 4x^2 + 4x" /> について、<InlineMath math="x = 2" /> が重根であるかどうかを、形式的微分を用いて判定せよ。
-                    </p>
+                    <p>多項式が分離的であることの定義を述べよ。また <InlineMath math="x^3 - 1 \in \mathbb{F}_3[x]" /> が分離的かどうかを判定せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.1-1 より、<InlineMath math="\alpha" /> が重根であるための必要十分条件は <InlineMath math="f(\alpha) = 0" /> かつ <InlineMath math="f'(\alpha) = 0" /> である。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <InlineMath math="x=2" /> を <InlineMath math="f(x)" /> に代入すると、<br />
-                                <InlineMath math="f(2) = 2^3 - 4(2^2) + 4(2) = 8 - 16 + 8 = 0" />。
-                            </li>
-                            <li>
-                                形式的微分を求めると <InlineMath math="f'(x) = 3x^2 - 8x + 4" />。これに <InlineMath math="x=2" /> を代入すると、<br />
-                                <InlineMath math="f'(2) = 3(2^2) - 8(2) + 4 = 12 - 16 + 4 = 0" />。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            双方とも <InlineMath math="0" /> になるため、<InlineMath math="x = 2" /> は重根である（実際、<InlineMath math="f(x) = x(x-2)^2" /> と因数分解できる）。
-                        </p>
+                        <p><InlineMath math="0" /> でない多項式 <InlineMath math="f \in F[x]" /> が、どの拡大体においても重根をもたないとき、<InlineMath math="f" /> は分離的であるという（Definition 2.2-1）。これは <InlineMath math="\gcd(f, f') = 1" /> と同値である（Theorem 2.1-1 (2)）。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{F}_3" /> では <InlineMath math="(x^3 - 1)' = 3x^2 = 0" /> なので <InlineMath math="\gcd(f, f') = f \neq 1" /> であり、分離的でない。実際、標数 <InlineMath math="3" /> の二項定理（Proposition 2.3-1）より <InlineMath math="x^3 - 1 = (x - 1)^3" /> で、<InlineMath math="1" /> は重複度 <InlineMath math="3" /> の根である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>
-                        分離多項式の定義を述べ、多項式 <InlineMath math="f(x) = x^2 - 1 \in \mathbb{Q}[x]" /> が分離的であるかどうかを答えよ。
-                    </p>
+                    <p>完全体の定義を述べよ。また、完全体の例と、完全体でない体の例を 1 つずつ挙げよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 2.2-1 より、多項式が<strong>分離多項式</strong>であるとは、代数閉包における根がすべて単根である（重根を持たない）ことをいう。
-                        </p>
-                        <p>
-                            <InlineMath math="f(x) = x^2 - 1 = (x-1)(x+1)" /> であり、根は <InlineMath math="1" /> と <InlineMath math="-1" /> である。これらは相異なるため、重根を持たない。したがって、<InlineMath math="f(x)" /> は分離多項式である。
-                        </p>
+                        <p>体 <InlineMath math="F" /> 上の既約多項式がすべて分離的であるとき、<InlineMath math="F" /> を完全体という（Definition 2.3-2）。</p>
+                        <p className="mt-4">標数 <InlineMath math="0" /> の体、たとえば <InlineMath math="\mathbb{Q}" /> は完全体である（Theorem 2.3-1 (1)）。有限体 <InlineMath math="\mathbb{F}_p" /> も完全体である（Corollary 2.3-1）。</p>
+                        <p className="mt-4">有理関数体 <InlineMath math="F = \mathbb{F}_p(t)" /> は完全体でない。実際、<InlineMath math="t = (g/h)^p" />（<InlineMath math="g, h \in \mathbb{F}_p[t]" />、<InlineMath math="h \neq 0" />）とすると <InlineMath math="t\,h^p = g^p" /> であり、次数を比べると <InlineMath math="1 + p\deg h = p\deg g" /> となって、両辺を <InlineMath math="p" /> で割った余りが一致しない。よって <InlineMath math="t \notin F^p" /> で、フロベニウス写像は全射でないから、Theorem 2.3-1 (2) より <InlineMath math="F" /> は完全体でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -73,88 +39,45 @@ export default function Exercises3_10_Chapter2() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>
-                        標数 <InlineMath math="p > 0" /> の体上の多項式 <InlineMath math="f(x)" /> について、形式的微分 <InlineMath math="f'(x)" /> がゼロ多項式になることと、<InlineMath math="f(x)" /> が <InlineMath math="x^p" /> の多項式として書ける（すなわち、ある <InlineMath math="g(x)" /> を用いて <InlineMath math="f(x) = g(x^p)" /> となる）ことが同値であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="f = x^4 + 2x^3 - 2x - 1 \in \mathbb{Q}[x]" /> について、<InlineMath math="\gcd(f, f')" /> を求め、<InlineMath math="f" /> の重根とその重複度を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f(x) = \sum a_n x^n" /> とすると、<InlineMath math="f'(x) = \sum n a_n x^{n-1}" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="f'(x) = 0" /> となることは、すべての <InlineMath math="n" /> について <InlineMath math="n a_n = 0" /> となることと同値である。
-                        </p>
-                        <p>
-                            体において <InlineMath math="n a_n = 0" /> となるためには、<InlineMath math="a_n = 0" /> であるか、または標数 <InlineMath math="p" /> が <InlineMath math="n" /> を割り切る（<InlineMath math="n \equiv 0 \pmod p" />）ことが必要である。
-                        </p>
-                        <p>
-                            したがって、係数 <InlineMath math="a_n" /> が非零であるような項の次数 <InlineMath math="n" /> はすべて <InlineMath math="p" /> の倍数でなければならない。これは <InlineMath math="f(x)" /> が <InlineMath math="x^p, x^{2p}, \dots" /> の線形結合、つまり <InlineMath math="x^p" /> の多項式として書けることを意味する。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="f(-1) = 1 - 2 + 2 - 1 = 0" /> なので <InlineMath math="x + 1" /> で割ると、</p>
+                        <BlockMath math="\begin{aligned} f &= (x + 1)(x^3 + x^2 - x - 1) \\ &= (x + 1)^2(x^2 - 1) = (x + 1)^3(x - 1) \end{aligned}" />
+                        <p>である。ライプニッツ則（Proposition 2.1-1）より</p>
+                        <BlockMath math="\begin{aligned} f' &= 3(x + 1)^2(x - 1) + (x + 1)^3 \\ &= (x + 1)^2(4x - 2) \end{aligned}" />
+                        <p>である。<InlineMath math="x - 1" /> と <InlineMath math="4x - 2" /> は共通の根をもたないので、<InlineMath math="\gcd(f, f') = (x + 1)^2" /> である。</p>
+                        <p className="mt-4">Theorem 2.1-1 (1) より、重根は <InlineMath math="f" /> と <InlineMath math="f'" /> の共通根 <InlineMath math="-1" /> だけであり、因数分解からその重複度は <InlineMath math="3" /> である。<InlineMath math="1" /> は単根である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>
-                        有限体 <InlineMath math="\mathbb{F}_q" /> が完全体であることを、定理 2.3-1 の条件を用いて説明せよ。
-                    </p>
+                    <p><InlineMath math="F = \mathbb{F}_2(t)" /> とする。次の多項式が <InlineMath math="F" /> 上分離的かどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="x^2 + tx + t" /></p>
+                    <p className="mt-2">(2) <InlineMath math="x^4 + t" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 2.3-1 より、正標数 <InlineMath math="p" /> の体が完全体であるための必要十分条件は、フロベニウス写像 <InlineMath math="\phi : a \mapsto a^p" /> が全射であることである。
-                        </p>
-                        <p>
-                            有限体上の体準同型は（体全体の構造から）常に単射である。また、有限集合から自分自身への単射は、鳩の巣原理により必ず全射となる。
-                        </p>
-                        <p>
-                            これより有限体のフロベニウス写像は全射となり、したがって有限体はすべて完全体である（Example 2.3-1 参照）。
-                        </p>
+                        <p>(1) <InlineMath math="f = x^2 + tx + t" /> とすると <InlineMath math="f' = 2x + t = t" /> であり、これは <InlineMath math="F" /> の <InlineMath math="0" /> でない定数なので <InlineMath math="\gcd(f, f') = 1" /> である。Theorem 2.1-1 (2) より <InlineMath math="f" /> は分離的である。</p>
+                        <p className="mt-4">(2) <InlineMath math="f = x^4 + t" /> とすると <InlineMath math="f' = 4x^3 = 0" /> なので <InlineMath math="\gcd(f, f') = f \neq 1" /> であり、<InlineMath math="f" /> は分離的でない。実際、<InlineMath math="f = g(x^2)" />（<InlineMath math="g = x^2 + t" />）の形をしている（Proposition 2.2-1 (2) を参照）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>
-                        拡大 <InlineMath math="\mathbb{Q}(\sqrt{3}, i)/\mathbb{Q}" /> の原始元を一つ構成し、実際にそれが原始元であることを（各添加元が生成された体に含まれることを示すことで）証明せよ。
-                    </p>
+                    <p><InlineMath math="\gamma = \sqrt{2} + i" /> とする。<InlineMath math="\mathbb{Q}(\gamma) = \mathbb{Q}(\sqrt{2}, i)" /> を示し、<InlineMath math="\gamma" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\gamma = \sqrt{3} + i" /> とおき、<InlineMath math="\mathbb{Q}(\gamma) = \mathbb{Q}(\sqrt{3}, i)" /> を示す。
-                        </p>
-                        <p>
-                            <InlineMath math="\gamma^2 = (\sqrt{3} + i)^2 = 3 - 1 + 2\sqrt{3}i = 2 + 2\sqrt{3}i" />。
-                        </p>
-                        <p>
-                            これより、<InlineMath math="\sqrt{3}i = \frac{\gamma^2 - 2}{2} \in \mathbb{Q}(\gamma)" />。
-                        </p>
-                        <p>
-                            この元に再び <InlineMath math="\gamma" /> を掛けると、
-                        </p>
-                        <BlockMath math="\sqrt{3}i(\sqrt{3} + i) = 3i + \sqrt{3}i^2 = 3i - \sqrt{3} \in \mathbb{Q}(\gamma)" />
-                        <p>
-                            ここで <InlineMath math="\sqrt{3} + i = \gamma" /> との和をとると、
-                        </p>
-                        <BlockMath math="(\sqrt{3} + i) + (3i - \sqrt{3}) = 4i \in \mathbb{Q}(\gamma)" />
-                        <p>
-                            よって <InlineMath math="i \in \mathbb{Q}(\gamma)" />。さらに <InlineMath math="\sqrt{3} = \gamma - i \in \mathbb{Q}(\gamma)" />。
-                        </p>
-                        <p>
-                            したがって <InlineMath math="\mathbb{Q}(\sqrt{3}, i) \subset \mathbb{Q}(\gamma)" /> であり、逆の包含は明らかなので一致する。ゆえに <InlineMath math="\sqrt{3} + i" /> は原始元である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\gamma - i = \sqrt{2}" /> を 2 乗すると <InlineMath math="\gamma^2 - 2i\gamma - 1 = 2" />、すなわち</p>
+                        <BlockMath math="\gamma^2 - 3 = 2i\gamma" />
+                        <p>である。<InlineMath math="\gamma \neq 0" /> なので <InlineMath math="i = (\gamma^2 - 3)/(2\gamma) \in \mathbb{Q}(\gamma)" />、<InlineMath math="\sqrt{2} = \gamma - i \in \mathbb{Q}(\gamma)" /> である。逆の包含は明らかなので <InlineMath math="\mathbb{Q}(\gamma) = \mathbb{Q}(\sqrt{2}, i)" /> であり、<InlineMath math="\gamma" /> は原始元である（Definition 2.4-1）。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{Q}(\sqrt{2}) \subset \mathbb{R}" /> は <InlineMath math="i" /> を含まないので <InlineMath math="[\mathbb{Q}(\sqrt{2}, i) : \mathbb{Q}(\sqrt{2})] = 2" /> であり、連鎖律より <InlineMath math="[\mathbb{Q}(\gamma) : \mathbb{Q}] = 4" /> である。一方、<InlineMath math="\gamma^2 - 3 = 2i\gamma" /> を 2 乗すると <InlineMath math="(\gamma^2 - 3)^2 = -4\gamma^2" />、すなわち</p>
+                        <BlockMath math="\gamma^4 - 2\gamma^2 + 9 = 0" />
+                        <p>である。最小多項式はこの 4 次のモニック多項式を割り切り、次数が <InlineMath math="4" /> なので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\gamma) = x^4 - 2x^2 + 9" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>
-                        原始元定理（Theorem 2.4-1）に基づき、<InlineMath math="\mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})/\mathbb{Q}" /> という拡大に原始元が存在することを保証する理論的根拠を述べよ。また、経験的にどのような元が候補になるか答えよ。
-                    </p>
+                    <p><InlineMath math="p" /> を素数とする。任意の <InlineMath math="f \in \mathbb{F}_p[x]" /> について、<InlineMath math="f(x)^p = f(x^p)" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            理論的根拠：<br />
-                            有理数体 <InlineMath math="\mathbb{Q}" /> は標数 0 であるため、あらゆる有限次拡大は分離拡大である（Proposition 2.2-1）。また <InlineMath math="\mathbb{Q}" /> は無限体であるため、原始元定理の仮定をすべて満たす。したがって、この拡大には必ず原始元が存在する。
-                        </p>
-                        <p>
-                            原始元の候補：<br />
-                            典型的には、生成元の線形結合（例：<InlineMath math="\sqrt{2} + \sqrt{3} + \sqrt{5}" />）が原始元になることが多い。Example 2.4-1 と同様の手順により、これ一元で各根を記述できることが示される。
-                        </p>
+                        <p><InlineMath math="\displaystyle f = \sum_k a_k x^k" />（<InlineMath math="a_k \in \mathbb{F}_p" />）とする。<InlineMath math="\mathbb{F}_p[x]" /> は標数 <InlineMath math="p" /> の可換環なので、標数 <InlineMath math="p" /> の二項定理（Proposition 2.3-1）より</p>
+                        <BlockMath math="f(x)^p = \sum_k a_k^p\, x^{kp}" />
+                        <p>である。フェルマーの小定理より <InlineMath math="a^p = a" />（<InlineMath math="a \in \mathbb{F}_p" />）なので、右辺は <InlineMath math="\displaystyle \sum_k a_k (x^p)^k = f(x^p)" /> に等しい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -163,59 +86,38 @@ export default function Exercises3_10_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>
-                        標数 <InlineMath math="p" /> の有理関数体 <InlineMath math="F = \mathbb{F}_p(t)" /> 上の多項式 <InlineMath math="f(x) = x^p - t" /> が、<InlineMath math="F[x]" /> において既約であるが分離的ではないことを証明せよ。
-                    </p>
+                    <p><InlineMath math="F" /> を標数 <InlineMath math="p" /> の体とし、<InlineMath math="a \in F" /> は <InlineMath math="F" /> のどの元の <InlineMath math="p" /> 乗でもないとする。このとき <InlineMath math="x^p - a" /> は <InlineMath math="F" /> 上既約であり、分離的でないことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>既約性：</strong><br />
-                            一変数多項式環 <InlineMath math="\mathbb{F}_p[t]" /> において、<InlineMath math="t" /> は素元である。多項式 <InlineMath math="x^p - t" /> に対してアイゼンシュタインの判定法を適用すると、<InlineMath math="t" /> は定数項を割り切り、<InlineMath math="t^2" /> は割り切らないため、商体 <InlineMath math="F" /> 上で既約である。
-                        </p>
-                        <p className="mt-4">
-                            <strong>非分離性：</strong><br />
-                            形式的微分を計算すると、<InlineMath math="f'(x) = p x^{p-1} - 0" />。標数 <InlineMath math="p" /> において <InlineMath math="p = 0" /> であるため、<InlineMath math="f'(x) = 0" /> （ゼロ多項式）となる。
-                        </p>
-                        <p>
-                            Theorem 2.1-1 より、多項式が重根を持たないためには <InlineMath math="\gcd(f, f') = 1" /> が必要であるが、この場合は <InlineMath math="\gcd(f, 0) = f" /> （次数 1 以上）となり、共通因数を持つ。実際、代数閉包における根 <InlineMath math="\alpha" /> に対して <InlineMath math="f(x) = (x - \alpha)^p" /> となり、全根が <InlineMath math="p" /> 重根となる（Example 2.2-1 参照）。
-                        </p>
+                        <p><InlineMath math="x^p - a" /> の根 <InlineMath math="\alpha" /> を、ある拡大体の中にとる。<InlineMath math="\alpha^p = a" /> と標数 <InlineMath math="p" /> の二項定理（Proposition 2.3-1）より</p>
+                        <BlockMath math="x^p - a = x^p - \alpha^p = (x - \alpha)^p" />
+                        <p>である。</p>
+                        <p className="mt-4">既約でないとし、<InlineMath math="x^p - a" /> がモニックな <InlineMath math="g \in F[x]" />（<InlineMath math="1 \leq \deg g = d \leq p - 1" />）で割り切れるとする。拡大体での分解の一意性より <InlineMath math="g = (x - \alpha)^d" /> であり、その <InlineMath math="x^{d-1}" /> の係数 <InlineMath math="-d\alpha" /> は <InlineMath math="F" /> に属する。<InlineMath math="0 < d < p" /> なので <InlineMath math="d" /> は <InlineMath math="F" /> の中で <InlineMath math="0" /> でなく、<InlineMath math="\alpha \in F" /> となる。すると <InlineMath math="a = \alpha^p" /> は <InlineMath math="F" /> の元の <InlineMath math="p" /> 乗となり、仮定に反する。よって <InlineMath math="x^p - a" /> は既約である。</p>
+                        <p className="mt-4">また <InlineMath math="(x^p - a)' = p x^{p-1} = 0" /> なので、Corollary 2.1-1 より <InlineMath math="x^p - a" /> は重根をもち、分離的でない（実際 <InlineMath math="\alpha" /> は重複度 <InlineMath math="p" /> の根である）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>
-                        体 <InlineMath math="F" /> 上の既約多項式 <InlineMath math="f(x)" /> が非分離（重根を持つ）であるための必要十分条件は、その形式的微分が <InlineMath math="f'(x) = 0" /> となることであることを証明せよ。
-                    </p>
+                    <p><InlineMath math="F" /> を標数 <InlineMath math="p" /> の体、<InlineMath math="K/F" /> を拡大、<InlineMath math="\alpha \in K" /> を <InlineMath math="F" /> 上分離的な元とする。このとき <InlineMath math="F(\alpha) = F(\alpha^p)" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            （<InlineMath math="\Leftarrow" />） <InlineMath math="f'(x) = 0" /> であれば、明らかに <InlineMath math="\gcd(f, f') = \gcd(f, 0) = f" /> である。<InlineMath math="\deg f \geq 1" /> なので <InlineMath math="\gcd \neq 1" /> であり、重根を持つ（非分離）。
-                        </p>
-                        <p className="mt-4">
-                            （<InlineMath math="\Rightarrow" />） <InlineMath math="f(x)" /> が非分離であるとすると、<InlineMath math="\gcd(f(x), f'(x)) = d(x)" /> は次数 1 以上の多項式である。<InlineMath math="d(x)" /> は既約多項式 <InlineMath math="f(x)" /> を割り切るため、既約性の定義より <InlineMath math="d(x)" /> は <InlineMath math="f(x)" /> の定数倍でなければならない。
-                        </p>
-                        <p>
-                            すなわち <InlineMath math="\deg d = \deg f" /> である。ところが、<InlineMath math="d(x)" /> は同時に <InlineMath math="f'(x)" /> をも割り切らなければならない。多項式の微分の性質より、<InlineMath math="f'(x)" /> の次数は <InlineMath math="f(x)" /> よりも小さい（<InlineMath math="\deg f' < \deg f" />）。
-                        </p>
-                        <p>
-                            次数の小さい多項式が次数の大きい多項式で割り切れるのは、小さい方がゼロ多項式のときのみである。したがって、<InlineMath math="f'(x) = 0" /> でなければならない。
-                        </p>
+                        <p><InlineMath math="E = F(\alpha^p)" /> とおく。<InlineMath math="E \subset F(\alpha)" /> は明らかなので、<InlineMath math="\alpha \in E" /> を示せばよい。</p>
+                        <p className="mt-4"><InlineMath math="m = \mathrm{min}_E(\alpha)" /> とする。<InlineMath math="\mathrm{min}_F(\alpha) \in E[x]" /> は <InlineMath math="\alpha" /> を根にもつので、Theorem 1.3-1 (2) より <InlineMath math="m \mid \mathrm{min}_F(\alpha)" /> である。<InlineMath math="\mathrm{min}_F(\alpha)" /> は重根をもたないので、その約数 <InlineMath math="m" /> も重根をもたない。</p>
+                        <p className="mt-4">一方、<InlineMath math="\alpha" /> は <InlineMath math="E[x]" /> の多項式</p>
+                        <BlockMath math="x^p - \alpha^p = (x - \alpha)^p" />
+                        <p>の根なので、<InlineMath math="m \mid (x - \alpha)^p" /> であり、<InlineMath math="m = (x - \alpha)^k" />（<InlineMath math="k \geq 1" />）の形である。<InlineMath math="m" /> は重根をもたないので <InlineMath math="k = 1" />、すなわち <InlineMath math="m = x - \alpha \in E[x]" /> である。よって <InlineMath math="\alpha \in E" /> であり、<InlineMath math="F(\alpha) = F(\alpha^p)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>
-                        原始元定理（Theorem 2.4-1）において、「分離拡大」という条件が不可欠であることを示すため、原始元を持たない有限次代数拡大の例（具体的に体とその拡大次数、およびなぜ原始元がないか）を簡潔に述べよ。
-                    </p>
+                    <p><InlineMath math="F" /> を標数 <InlineMath math="p" /> の完全体、<InlineMath math="K/F" /> を代数拡大とする。このとき <InlineMath math="K" /> も完全体であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            例：標数 <InlineMath math="p" /> の有理関数体上の拡大 <InlineMath math="L = \mathbb{F}_p(u, v)" /> と <InlineMath math="F = \mathbb{F}_p(u^p, v^p)" />。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-2">
-                            <li><strong>拡大次数：</strong> <InlineMath math="[L : F] = p^2" /> である。</li>
-                            <li><strong>原始元の不在：</strong> 任意の元 <InlineMath math="\alpha \in L" /> の <InlineMath math="p" /> 乗を考えると、標数 <InlineMath math="p" /> の性質により <InlineMath math="\alpha^p \in F" /> となる。これは <InlineMath math="\alpha" /> の <InlineMath math="F" /> 上の最小多項式の次数が最大でも <InlineMath math="p" /> であることを意味する。</li>
-                            <li><strong>結論：</strong> もし <InlineMath math="L = F(\alpha)" /> となる原始元が存在すれば、拡大次数は最小多項式の次数と一致し <InlineMath math="p" /> 以下になるはずだが、実際には <InlineMath math="p^2" /> であるため矛盾する。したがって原始元は存在しない。一般にこれは非分離拡大の典型例である（Remark 参照）。</li>
-                        </ul>
+                        <p>Theorem 2.3-1 (2) より、<InlineMath math="K^p = K" /> を示せばよい。<InlineMath math="\alpha \in K" /> をとり、<InlineMath math="E = F(\alpha)" /> とおく。<InlineMath math="\alpha" /> は <InlineMath math="F" /> 上代数的なので <InlineMath math="n = [E : F]" /> は有限であり、<InlineMath math="e_1, \ldots, e_n" /> をその基底とする。</p>
+                        <p className="mt-4">フロベニウス写像 <InlineMath math="E \to E" />、<InlineMath math="x \mapsto x^p" /> は単射な環準同型で（Definition 2.3-1）、その像 <InlineMath math="E^p" /> は <InlineMath math="E" /> の部分体である。<InlineMath math="F" /> は完全体なので <InlineMath math="F^p = F \subset E^p" /> である。<InlineMath math="E" /> の元 <InlineMath math="\displaystyle \sum_i c_i e_i" />（<InlineMath math="c_i \in F" />）の像は</p>
+                        <BlockMath math="\Bigl(\sum_i c_i e_i\Bigr)^p = \sum_i c_i^p\, e_i^p" />
+                        <p>であり、<InlineMath math="c \mapsto c^p" /> は <InlineMath math="F" /> の全単射なので、<InlineMath math="e_1^p, \ldots, e_n^p" /> は <InlineMath math="E^p" /> を <InlineMath math="F" /> 上張る。さらに <InlineMath math="\displaystyle \sum_i d_i e_i^p = 0" />（<InlineMath math="d_i \in F" />）なら、<InlineMath math="d_i = c_i^p" /> と書くと <InlineMath math="\displaystyle (\sum_i c_i e_i)^p = 0" /> より <InlineMath math="\displaystyle \sum_i c_i e_i = 0" /> で、<InlineMath math="c_i = 0" />、よって <InlineMath math="d_i = 0" /> である。したがって <InlineMath math="[E^p : F] = n = [E : F]" /> である。</p>
+                        <p className="mt-4"><InlineMath math="E^p \subset E" /> で <InlineMath math="F" /> 上の次元が等しいので <InlineMath math="E^p = E" /> であり（Corollary 1.1-1 (2)）、<InlineMath math="\alpha \in E^p \subset K^p" /> である。<InlineMath math="\alpha" /> は任意なので <InlineMath math="K^p = K" /> であり、<InlineMath math="K" /> は完全体である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

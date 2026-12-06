@@ -138,7 +138,7 @@ export default function ConnectednessProperties() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="X" /> または <InlineMath math="Y" /> が空ならば <InlineMath math="X \times Y = \emptyset" /> は連結であるから、どちらも空でないとし、点 <InlineMath math="(x_0, y_0) \in X \times Y" /> を固定する。<InlineMath math="x \in X" /> について、写像 <InlineMath math="Y \to X \times Y" />、<InlineMath math="y \mapsto (x, y)" /> は、各成分が連続であるから Theorem 5.2-1 より連続である。その像 <InlineMath math="\{x\} \times Y" /> は、Theorem 8.2-1 より連結である。同様に <InlineMath math="X \times \{y_0\}" /> も連結である。</p>
-                <p className="mt-2">集合 <InlineMath math="C_x = (X \times \{y_0\}) \cup (\{x\} \times Y)" /> は、2つの連結集合が共通点 <InlineMath math="(x, y_0)" /> をもつので、Proposition 8.1-2 (1) より連結である。すべての <InlineMath math="C_x" /> は共通点 <InlineMath math="(x_0, y_0)" /> を含み、<InlineMath math="X \times Y = \bigcup_{x \in X} C_x" /> であるから、再び Proposition 8.1-2 (1) より <InlineMath math="X \times Y" /> は連結である。</p>
+                <p className="mt-2">集合 <InlineMath math="C_x = (X \times \{y_0\}) \cup (\{x\} \times Y)" /> は、2つの連結集合が共通点 <InlineMath math="(x, y_0)" /> をもつので、Proposition 8.1-2 (1) より連結である。すべての <InlineMath math="C_x" /> は共通点 <InlineMath math="(x_0, y_0)" /> を含み、<InlineMath math="\displaystyle X \times Y = \bigcup_{x \in X} C_x" /> であるから、再び Proposition 8.1-2 (1) より <InlineMath math="X \times Y" /> は連結である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

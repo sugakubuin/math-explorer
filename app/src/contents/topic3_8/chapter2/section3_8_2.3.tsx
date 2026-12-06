@@ -119,7 +119,7 @@ export default function EnumerationApplications() {
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>回転で同一視した <InlineMath math="n" /> 個のビーズの <InlineMath math="k" /> 色ネックレスは <InlineMath math="\frac{1}{n}\sum_{d \mid n}\varphi(d)k^{n/d}" /> 通りであり、裏返しも同一視するときは二面体群の鏡映の寄与を加える。</li>
+                    <li>回転で同一視した <InlineMath math="n" /> 個のビーズの <InlineMath math="k" /> 色ネックレスは <InlineMath math="\displaystyle \frac{1}{n}\sum_{d \mid n}\varphi(d)k^{n/d}" /> 通りであり、裏返しも同一視するときは二面体群の鏡映の寄与を加える。</li>
                     <li>円順列 <InlineMath math="(n-1)!" /> と数珠順列 <InlineMath math="(n-1)!/2" /> は、恒等変換以外が不動点をもたない場合のバーンサイドの補題である。</li>
                     <li>正四面体の回転群は <InlineMath math="A_4" /> と同型であり、面の 3 色塗りは 15 通りである。</li>
                     <li>立方体の回転群（位数 24）の元を 5 種類に分けると、面の 2 色塗りは 10 通りである。</li>

@@ -77,7 +77,7 @@ export default function Neighborhoods() {
                     定義より、各 <InlineMath math="x \in U" /> に対して <InlineMath math="x \in V_x \subset U" /> を満たす開集合 <InlineMath math="V_x" /> が存在する。
                     このとき、
                     <BlockMath math="U = \bigcup_{x \in U} \{x\} \subset \bigcup_{x \in U} V_x \subset U" />
-                    より、<InlineMath math="U = \bigcup_{x \in U} V_x" /> となる。
+                    より、<InlineMath math="\displaystyle U = \bigcup_{x \in U} V_x" /> となる。
                     位相の公理より、開集合の任意の和集合は開集合であるから、 <InlineMath math="U" /> は開集合である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

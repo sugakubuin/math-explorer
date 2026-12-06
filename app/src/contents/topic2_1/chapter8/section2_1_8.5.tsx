@@ -42,7 +42,7 @@ export default function ProjectionOperators() {
 
 
             <ContentBox type="proposition" title="Proposition 8.5-1 （正規直交基底による射影の公式）">
-                <p><InlineMath math="W" /> の正規直交基底を <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k" /> とすると、<InlineMath math="P_W\boldsymbol{v}=\sum_{i=1}^k\langle\boldsymbol{v},\boldsymbol{u}_i\rangle\boldsymbol{u}_i" /> である。</p>
+                <p><InlineMath math="W" /> の正規直交基底を <InlineMath math="\boldsymbol{u}_1,\dots,\boldsymbol{u}_k" /> とすると、<InlineMath math="\displaystyle P_W\boldsymbol{v}=\sum_{i=1}^k\langle\boldsymbol{v},\boldsymbol{u}_i\rangle\boldsymbol{u}_i" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

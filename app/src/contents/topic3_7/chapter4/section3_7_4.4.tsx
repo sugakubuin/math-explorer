@@ -18,7 +18,9 @@ export default function DifferenceBetweenUncorrelationAndIndependence() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.4-1 (無相関)">
-                <p>2 乗可積分な確率変数 <InlineMath math="X, Y" /> が <InlineMath math="\mathrm{Cov}(X, Y) = 0" /> を満たすとき、<b>無相関（uncorrelated）</b>であるという。分散が正なら、相関係数が <InlineMath math="\rho(X, Y) = 0" /> であることと同じである。</p>
+                <p>2 乗可積分な確率変数 <InlineMath math="X, Y" /> が</p>
+                <BlockMath math="\mathrm{Cov}(X, Y) = 0" />
+                <p>を満たすとき、<b>無相関（uncorrelated）</b>であるという。分散が正なら、相関係数が <InlineMath math="\rho(X, Y) = 0" /> であることと同じである。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.4-1 (1 回目の目と目の和)">

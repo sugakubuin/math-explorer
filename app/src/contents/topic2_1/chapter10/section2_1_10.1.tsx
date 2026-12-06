@@ -105,7 +105,9 @@ export default function AdjointOperatorDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">随伴作用素の代数的性質</h2>
 
             <ContentBox type="proposition" title="Proposition 10.1-2 （随伴の演算規則）">
-                <p><InlineMath math="(S+T)^*=S^*+T^*" />、<InlineMath math="(cT)^*=\overline{c}\,T^*" />、<InlineMath math="(ST)^*=T^*S^*" />、<InlineMath math="(T^*)^*=T" /> が成り立つ。</p>
+                <p><InlineMath math="(S+T)^*=S^*+T^*" />、<InlineMath math="(cT)^*=\overline{c}\,T^*" />、<InlineMath math="(ST)^*=T^*S^*" />、</p>
+                <BlockMath math="(T^*)^*=T" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

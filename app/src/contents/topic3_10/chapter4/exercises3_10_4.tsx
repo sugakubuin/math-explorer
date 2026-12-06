@@ -8,60 +8,29 @@ export default function Exercises3_10_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>
-                        以下の位数を持ち得る有限体が存在するか、理由と共に答えよ。
-                    </p>
-                    <ol className="list-decimal list-inside space-y-2 mt-2">
-                        <li>12</li>
-                        <li>25</li>
-                    </ol>
+                    <p>有限体の位数についての基本的な性質を述べよ。また、位数 <InlineMath math="6" /> の体が存在しないことを確認せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 4.1-1 より、有限体の位数は必ず素数 <InlineMath math="p" /> のべき乗 <InlineMath math="p^n" /> の形をしていなければならない。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2 mt-2">
-                            <li><InlineMath math="12 = 2^2 \cdot 3" /> であり、単一の素数のべき乗ではないため、位数が 12 の有限体は<strong>存在しない</strong>。</li>
-                            <li><InlineMath math="25 = 5^2" /> であり、素数 5 のべき乗であるため、位数が 25 の有限体は<strong>存在する</strong>。</li>
-                        </ol>
+                        <p>有限体 <InlineMath math="F" /> の標数は素数 <InlineMath math="p" /> であり、<InlineMath math="n = [F : \mathbb{F}_p]" /> とすると <InlineMath math="|F| = p^n" /> である（Proposition 4.1-1 (2)）。すなわち、有限体の位数は素数冪である。</p>
+                        <p className="mt-4"><InlineMath math="6 = 2 \cdot 3" /> は素数冪でないので、位数 <InlineMath math="6" /> の体は存在しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>
-                        有限体 <InlineMath math="\mathbb{F}_{2^{12}}" /> に含まれる部分体の位数をすべて列挙せよ。
-                    </p>
+                    <p>有限体 <InlineMath math="\mathbb{F}_q" /> の乗法群 <InlineMath math="\mathbb{F}_q^\times" /> はどのような群か述べよ。また <InlineMath math="\mathbb{F}_7^\times" /> の生成元を 1 つ求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 4.3-1 より、<InlineMath math="\mathbb{F}_{p^n}" /> の部分体は、指数の約数 <InlineMath math="d \mid n" /> に対応する <InlineMath math="\mathbb{F}_{p^d}" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="12" /> の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> である。
-                        </p>
-                        <p>
-                            よって、部分体の位数は <InlineMath math="2^1, 2^2, 2^3, 2^4, 2^6, 2^{12}" />、すなわち <strong>2, 4, 8, 16, 64, 4096</strong> である。
-                        </p>
+                        <p><InlineMath math="\mathbb{F}_q^\times" /> は位数 <InlineMath math="q - 1" /> の巡回群である（Proposition 4.1-2 (1)）。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{F}_7" /> で <InlineMath math="3" /> の冪を計算すると</p>
+                        <BlockMath math="3^1 = 3, \ 3^2 = 2, \ 3^3 = 6, \ 3^6 = 1" />
+                        <p>である。<InlineMath math="3" /> の位数は <InlineMath math="6" /> の約数で、<InlineMath math="1, 2, 3" /> ではないので <InlineMath math="6" /> である。よって <InlineMath math="3" /> は <InlineMath math="\mathbb{F}_7^\times" /> の生成元である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={3}>
-                    <p>
-                        有限体 <InlineMath math="\mathbb{F}_9" /> を、剰余環 <InlineMath math="\mathbb{F}_3[x]/(x^2+1)" /> として構成する。このとき、元 <InlineMath math="\alpha = x + 1 \pmod{x^2+1}" /> のフロベニウス写像による像 <InlineMath math="\phi(\alpha)" /> を求めよ。（ただし <InlineMath math="\phi(a) = a^3" />）
-                    </p>
+                    <p><InlineMath math="\mathbb{F}_{2^{12}}" /> の部分体の位数をすべて答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            標数 3 のため、フロベニウス写像は <InlineMath math="\phi(\alpha) = (x+1)^3 = x^3 + 1" /> を満たす。
-                        </p>
-                        <p>
-                            構成式 <InlineMath math="x^2 + 1 = 0" /> より、環において <InlineMath math="x^2 = -1 \equiv 2" /> である。
-                        </p>
-                        <BlockMath math="x^3 = x^2 \cdot x = 2x" />
-                        <p>
-                            したがって、
-                        </p>
-                        <BlockMath math="\phi(\alpha) = 2x + 1" />
-                        <p>
-                            （または <InlineMath math="-x+1" />）を得る。
-                        </p>
+                        <p><InlineMath math="\mathbb{F}_{p^n}" /> の部分体は、<InlineMath math="n" /> の各約数 <InlineMath math="d" /> について位数 <InlineMath math="p^d" /> のものがちょうど 1 つずつある（Theorem 4.3-1）。<InlineMath math="12" /> の約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> なので、部分体の位数は</p>
+                        <BlockMath math="2, \ 4, \ 8, \ 16, \ 64, \ 4096" />
+                        <p>の 6 通りである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -70,83 +39,46 @@ export default function Exercises3_10_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p>
-                        標数 <InlineMath math="p" /> の体において、任意の元 <InlineMath math="a, b" /> に対して次が成り立つことを証明せよ。
-                    </p>
-                    <BlockMath math="(a+b)^p = a^p + b^p" />
+                    <p><InlineMath math="x^3 + x + 1" /> は <InlineMath math="\mathbb{F}_2" /> 上既約であることを示せ。その根 <InlineMath math="\alpha" /> について、<InlineMath math="\mathbb{F}_2(\alpha)" /> は位数 <InlineMath math="8" /> の体であり、<InlineMath math="\alpha" /> は乗法群 <InlineMath math="\mathbb{F}_2(\alpha)^\times" /> の生成元であることを示し、<InlineMath math="\alpha^{-1}" /> を <InlineMath math="1, \alpha, \alpha^2" /> の一次結合で表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            二項定理を用いる。
-                        </p>
-                        <BlockMath math="(a+b)^p = a^p + \sum_{k=1}^{p-1} \binom{p}{k} a^k b^{p-k} + b^p" />
-                        <p>
-                            二項係数 <InlineMath math="\binom{p}{k} = \frac{p!}{k!(p-k)!}" /> について、<InlineMath math="1 \leq k \leq p-1" /> のとき、分母の階乗はいずれも素数 <InlineMath math="p" /> を因数に持たないが、分子の <InlineMath math="p!" /> は <InlineMath math="p" /> を含む。
-                        </p>
-                        <p>
-                            よって <InlineMath math="\binom{p}{k}" /> は <InlineMath math="p" /> の倍数であり、標数 <InlineMath math="p" /> の体上ではすべて <InlineMath math="0" /> になる。
-                        </p>
-                        <p>
-                            これより両端の項だけが残り、<InlineMath math="(a+b)^p = a^p + b^p" /> が成り立つ。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="f = x^3 + x + 1" /> とすると <InlineMath math="f(0) = f(1) = 1" /> なので、<InlineMath math="f" /> は <InlineMath math="\mathbb{F}_2" /> に根をもたず、3 次なので既約である。Theorem 1.3-2 より <InlineMath math="1, \alpha, \alpha^2" /> は <InlineMath math="\mathbb{F}_2(\alpha)" /> の基底なので、<InlineMath math="|\mathbb{F}_2(\alpha)| = 2^3 = 8" /> である。</p>
+                        <p className="mt-4">乗法群の位数は <InlineMath math="7" /> なので、<InlineMath math="\alpha" /> の位数は <InlineMath math="7" /> の約数である。<InlineMath math="\alpha \neq 1" /> より位数は <InlineMath math="7" /> であり、<InlineMath math="\alpha" /> は生成元である。</p>
+                        <p className="mt-4"><InlineMath math="\alpha^3 = \alpha + 1" />（標数 <InlineMath math="2" /> では <InlineMath math="-1 = 1" />）より</p>
+                        <BlockMath math="\alpha(\alpha^2 + 1) = \alpha^3 + \alpha = 2\alpha + 1 = 1" />
+                        <p>なので、<InlineMath math="\alpha^{-1} = \alpha^2 + 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{F}_2" /> 上の既約多項式 <InlineMath math="f(x) = x^3+x+1" /> を用いて構成される有限体 <InlineMath math="\mathbb{F}_8 = \mathbb{F}_2[x]/(f(x))" /> において、<InlineMath math="\alpha = x \pmod{f(x)}" /> とする。<InlineMath math="\alpha^4" /> を <InlineMath math="a\alpha^2 + b\alpha + c" /> （<InlineMath math="a, b, c \in \mathbb{F}_2" />）の形で表せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{F}_2" /> 上の 4 次のモニック既約多項式の個数を求めよ。また <InlineMath math="x^4 + x + 1" /> がその 1 つであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            関係式 <InlineMath math="\alpha^3 + \alpha + 1 = 0" /> より、<InlineMath math="\alpha^3 = -\alpha - 1 = \alpha + 1" /> （標数2）。
-                        </p>
-                        <p>
-                            これに <InlineMath math="\alpha" /> を掛けると：
-                        </p>
-                        <BlockMath math="\alpha^4 = \alpha(\alpha^3) = \alpha(\alpha + 1) = \alpha^2 + \alpha" />
-                        <p>
-                            よって、<InlineMath math="\alpha^4 = \alpha^2 + \alpha" /> である。
-                        </p>
+                        <p><InlineMath math="\mathbb{F}_2" /> 上の <InlineMath math="d" /> 次モニック既約多項式の個数を <InlineMath math="N_d" /> とすると、Corollary 4.3-1 より</p>
+                        <BlockMath math="\begin{aligned} N_1 &= 2, \\ N_1 + 2N_2 &= 4, \\ N_1 + 2N_2 + 4N_4 &= 16 \end{aligned}" />
+                        <p>である。よって <InlineMath math="N_2 = 1" />（<InlineMath math="x^2 + x + 1" />）、<InlineMath math="N_4 = 3" /> である。</p>
+                        <p className="mt-4"><InlineMath math="g = x^4 + x + 1" /> は <InlineMath math="g(0) = g(1) = 1" /> より 1 次の因子をもたない。可約なら 2 つの 2 次既約多項式の積であり、2 次既約多項式は <InlineMath math="x^2 + x + 1" /> だけなので</p>
+                        <BlockMath math="g = (x^2 + x + 1)^2 = x^4 + x^2 + 1" />
+                        <p>となるが、これは <InlineMath math="g" /> と異なる。よって <InlineMath math="g" /> は既約である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={6}>
-                    <p>
-                        有限体 <InlineMath math="\mathbb{F}_q" /> の 0 でない元の集合 <InlineMath math="\mathbb{F}_q^\times" /> のすべての積を求めよ。
-                    </p>
+                    <p><InlineMath math="K = \mathbb{F}_{81}" /> とする。<InlineMath math="\mathbb{F}_3(\alpha) = K" /> となる <InlineMath math="\alpha \in K" /> の個数を求め、それを用いて <InlineMath math="\mathbb{F}_3" /> 上の 4 次のモニック既約多項式の個数を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            乗法群 <InlineMath math="\mathbb{F}_q^\times" /> において、各元の逆元を考える。
-                        </p>
-                        <p>
-                            元 <InlineMath math="x" /> とその逆元 <InlineMath math="x^{-1}" /> を掛け合わせると 1 になる。自分自身が逆元である（<InlineMath math="x = x^{-1} \iff x^2 = 1" />）のは、方程式 <InlineMath math="x^2 - 1 = (x-1)(x+1) = 0" /> の根、すなわち <InlineMath math="1" /> と <InlineMath math="-1" /> （標数2なら <InlineMath math="1" /> のみ）に限られる。
-                        </p>
-                        <p>
-                            積の中で、それら以外の元はすべて逆元とペアになって打ち消し合い 1 となる。したがって、積全体は <InlineMath math="1 \cdot (-1) = -1" /> となる。
-                        </p>
-                        <p>
-                            よって、元全体の積は <strong>-1</strong> である。
-                        </p>
+                        <p><InlineMath math="81 = 3^4" /> なので、Theorem 4.3-1 より <InlineMath math="K" /> の部分体は位数 <InlineMath math="3, 9, 81" /> のものが 1 つずつで、<InlineMath math="\mathbb{F}_3 \subset \mathbb{F}_9 \subset K" /> である。<InlineMath math="\mathbb{F}_3(\alpha)" /> は <InlineMath math="\alpha" /> を含む最小の部分体なので、<InlineMath math="\mathbb{F}_3(\alpha) \neq K" /> となるのは <InlineMath math="\alpha \in \mathbb{F}_9" /> のときに限る。よって求める個数は <InlineMath math="81 - 9 = 72" /> である。</p>
+                        <p className="mt-4">このような <InlineMath math="\alpha" /> の最小多項式は 4 次のモニック既約多項式である。逆に、4 次のモニック既約多項式 <InlineMath math="g" /> は <InlineMath math="x^{81} - x" /> を割り切り（Proposition 4.3-1）、<InlineMath math="\displaystyle x^{81} - x = \prod_{a \in K}(x - a)" />（Proposition 4.1-2 (3)）なので、<InlineMath math="K" /> に相異なる 4 つの根をもつ。その根 <InlineMath math="\alpha" /> は <InlineMath math="[\mathbb{F}_3(\alpha) : \mathbb{F}_3] = 4" /> を満たす。異なる既約多項式は共通の根をもたない（Theorem 1.3-1 (3)）ので、72 個の元は 4 個ずつ最小多項式ごとに分かれ、4 次のモニック既約多項式は <InlineMath math="72/4 = 18" /> 個である。</p>
+                        <p className="mt-4">検算：Corollary 4.3-1 より <InlineMath math="N_1 = 3" />、<InlineMath math="N_1 + 2N_2 = 9" /> から <InlineMath math="N_2 = 3" />、<InlineMath math="N_1 + 2N_2 + 4N_4 = 81" /> から <InlineMath math="N_4 = 18" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>
-                        <InlineMath math="d \mid n" /> のとき、<InlineMath math="\mathbb{F}_{p^n}" /> は <InlineMath math="\mathbb{F}_{p^d}" /> と同型な部分体をただ一つ含むことを、多項式の性質の観点から説明せよ。
-                    </p>
+                    <p><InlineMath math="K = \mathbb{F}_{2^6}" /> の <InlineMath math="\mathbb{F}_2" /> 上の自己同型をすべて求めよ。また、<InlineMath math="K" /> の部分体 <InlineMath math="\mathbb{F}_4" /> と <InlineMath math="\mathbb{F}_8" /> を、自己同型で固定される元の集合として表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            定理 4.2-2 の証明に基づけば、位数 <InlineMath math="p^k" /> の体は多項式 <InlineMath math="x^{p^k} - x" /> の根全体の集合として特徴づけられる。
-                        </p>
-                        <p>
-                            <InlineMath math="d \mid n" /> のとき、多項式 <InlineMath math="x^{p^d} - x" /> は <InlineMath math="x^{p^n} - x" /> を割り切る（第 4 章 Proof 4.3-1 参照）。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="x^{p^n} - x" /> の根全体の集合（すなわち <InlineMath math="\mathbb{F}_{p^n}" />）の中に、多項式 <InlineMath math="x^{p^d} - x" /> の根が過不足なく含まれている。
-                        </p>
-                        <p>
-                            この根の集合こそが <InlineMath math="\mathbb{F}_{p^d}" /> に相当し、方程式の根の集合として確定するため一意に定まる。
-                        </p>
+                        <p>Theorem 4.3-2 より、<InlineMath math="K" /> の <InlineMath math="\mathbb{F}_2" /> 上の自己同型全体は、<InlineMath math="\varphi(a) = a^2" /> で生成される位数 <InlineMath math="6" /> の巡回群である。すなわち</p>
+                        <BlockMath math="\varphi^k(a) = a^{2^k} \quad (k = 0, 1, \ldots, 5)" />
+                        <p>の 6 個である。</p>
+                        <p className="mt-4">Theorem 4.3-1 (2) より、位数 <InlineMath math="2^d" /> の部分体は <InlineMath math="\{a \in K \mid a^{2^d} = a\}" /> である。よって</p>
+                        <BlockMath math="\begin{aligned} \mathbb{F}_4 &= \{a \in K \mid \varphi^2(a) = a\}, \\ \mathbb{F}_8 &= \{a \in K \mid \varphi^3(a) = a\} \end{aligned}" />
+                        <p>であり、それぞれ部分群 <InlineMath math="\langle \varphi^2 \rangle" />（位数 3）と <InlineMath math="\langle \varphi^3 \rangle" />（位数 2）で固定される元の集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -155,69 +87,37 @@ export default function Exercises3_10_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p>
-                        拡大 <InlineMath math="\mathbb{F}_{p^n}/\mathbb{F}_{p^d}" /> （<InlineMath math="d \mid n" />）のガロア群が、<InlineMath math="\Phi(a) = a^{p^d}" /> を生成元とする巡回群であることを示せ。
-                    </p>
+                    <p>有限体 <InlineMath math="\mathbb{F}_q" /> の 0 でない元すべての積は <InlineMath math="-1" /> に等しいことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            1. <strong>自己同型性：</strong> <InlineMath math="\Phi" /> はフロベニウス写像 <InlineMath math="\phi(a) = a^p" /> の <InlineMath math="d" /> 回の合成であり、体の自己同型である。また、<InlineMath math="\mathbb{F}_{p^d}" /> の元 <InlineMath math="a" /> に対しては <InlineMath math="a^{p^d} = a" /> なので、基礎体を固定する。したがってガロア群の元である。
-                        </p>
-                        <p>
-                            2. <strong>位数：</strong> <InlineMath math="\Phi" /> を <InlineMath math="k" /> 回掛けると <InlineMath math="\Phi^k(a) = a^{(p^d)^k} = a^{p^{dk}}" /> となる。これが恒等写像になるためには、すべての元に対して <InlineMath math="a^{p^{dk}} = a" /> が成り立つ必要があり、それは <InlineMath math="dk \geq n" /> である。よって最小の正整数は <InlineMath math="k = n/d" /> である。
-                        </p>
-                        <p>
-                            3. <strong>群の構成：</strong> ガロア拡大の次数は <InlineMath math="[\mathbb{F}_{p^n} : \mathbb{F}_{p^d}] = n/d" /> である。
-                        </p>
-                        <p>
-                            拡大次数とガロア群の位数は一致し、位数 <InlineMath math="n/d" /> の群が位数 <InlineMath math="n/d" /> の元 <InlineMath math="\Phi" /> を持っているため、巡回群となる。
-                        </p>
+                        <p>Proposition 4.1-2 (3) より <InlineMath math="\displaystyle x^q - x = \prod_{a \in \mathbb{F}_q}(x - a)" /> である。両辺を <InlineMath math="x" />（<InlineMath math="a = 0" /> の因子）で割ると</p>
+                        <BlockMath math="x^{q-1} - 1 = \prod_{a \in \mathbb{F}_q^\times}(x - a)" />
+                        <p>を得る。両辺の定数項を比べると</p>
+                        <BlockMath math="-1 = (-1)^{q-1}\prod_{a \in \mathbb{F}_q^\times} a" />
+                        <p>である。<InlineMath math="q" /> が奇数なら <InlineMath math="(-1)^{q-1} = 1" /> である。<InlineMath math="q" /> が偶数なら標数は <InlineMath math="2" /> で <InlineMath math="-1 = 1" /> なので、やはり <InlineMath math="(-1)^{q-1} = 1" /> である。よって <InlineMath math="\displaystyle \prod_{a \in \mathbb{F}_q^\times} a = -1" /> である。<InlineMath math="q = p" /> の場合はウィルソンの定理 <InlineMath math="(p - 1)! \equiv -1 \pmod p" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={9}>
-                    <p>
-                        多項式 <InlineMath math="x^{p^n} - x \in \mathbb{F}_p[x]" /> が重根を持たない（分離的である）ことを形式的微分を用いて証明せよ。
-                    </p>
+                    <p><InlineMath math="q" /> を奇数の素数冪とする。<InlineMath math="a \in \mathbb{F}_q^\times" /> がある元の 2 乗であるための必要十分条件は <InlineMath math="a^{(q-1)/2} = 1" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            形式的微分を計算する。
-                        </p>
-                        <BlockMath math="f'(x) = p^n x^{p^n - 1} - 1" />
-                        <p>
-                            標数 <InlineMath math="p" /> において、<InlineMath math="p^n = 0" /> であるため、
-                        </p>
-                        <BlockMath math="f'(x) = 0 \cdot x^{p^n - 1} - 1 = -1" />
-                        <p>
-                            定数多項式 <InlineMath math="-1" /> は根を持たない。
-                        </p>
-                        <p>
-                            Theorem 2.1-1 より、多項式が重根を持つためには <InlineMath math="f" /> と <InlineMath math="f'" /> が共通根を持つ必要があるが、<InlineMath math="f'" /> が根を持たないため、共通根も存在しない。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="f(x)" /> は重根を持たず、分離多項式である。
-                        </p>
+                        <p>Proposition 4.1-2 (1) より <InlineMath math="\mathbb{F}_q^\times" /> は位数 <InlineMath math="q - 1" /> の巡回群なので、生成元 <InlineMath math="g" /> をとり <InlineMath math="a = g^k" />（<InlineMath math="0 \leq k < q - 1" />）と書く。<InlineMath math="q - 1" /> は偶数である。</p>
+                        <p className="mt-4"><InlineMath math="a" /> が 2 乗であることと <InlineMath math="k" /> が偶数であることは同値である。実際、<InlineMath math="k = 2j" /> なら <InlineMath math="a = (g^j)^2" /> である。逆に <InlineMath math="a = b^2" />、<InlineMath math="b = g^j" /> なら <InlineMath math="g^k = g^{2j}" /> より <InlineMath math="k \equiv 2j \pmod{q - 1}" /> で、<InlineMath math="q - 1" /> は偶数なので <InlineMath math="k" /> は偶数である。</p>
+                        <p className="mt-4">一方、<InlineMath math="g" /> の位数は <InlineMath math="q - 1" /> なので</p>
+                        <BlockMath math="\begin{aligned} a^{(q-1)/2} = 1 &\iff (q - 1) \mid \tfrac{k(q-1)}{2} \\ &\iff k \text{ は偶数} \end{aligned}" />
+                        <p>である。以上より主張が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={10}>
-                    <p>
-                        有限体 <InlineMath math="\mathbb{F}_q" /> の元 <InlineMath math="\alpha" /> が条件 <InlineMath math="\mathbb{F}_q = \mathbb{F}_p(\alpha)" /> を満たすとき、<InlineMath math="\alpha" /> の <InlineMath math="\mathbb{F}_p" /> 上の最小多項式の次数を求めよ。（ここで <InlineMath math="q = p^n" /> とする）
-                    </p>
+                    <p>有限体 <InlineMath math="\mathbb{F}_q" /> のすべての元は、2 つの元の 2 乗の和として書けることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 1.3-1（最小多項式と次数の関係）を適用する。
-                        </p>
-                        <p>
-                            拡大体 <InlineMath math="\mathbb{F}_q" /> が一元 <InlineMath math="\alpha" /> で生成されているとき、その拡大次数 <InlineMath math="[\mathbb{F}_q : \mathbb{F}_p]" /> は <InlineMath math="\alpha" /> の最小多項式の次数と一致する。
-                        </p>
-                        <p>
-                            Proposition 4.1-1 で述べたように、位数 <InlineMath math="p^n" /> の有限体の素体上の拡大次数は <strong>n</strong> である。
-                        </p>
-                        <p>
-                            したがって、最小多項式の次数は <strong>n</strong> である。これは「有限体上には任意の次数の既約多項式が存在する」ことの裏返しでもある。
-                        </p>
+                        <p><InlineMath math="q" /> が偶数のとき、フロベニウス写像 <InlineMath math="a \mapsto a^2" /> は <InlineMath math="\mathbb{F}_q" /> の自己同型である（Proposition 4.1-3）。よってすべての元 <InlineMath math="c" /> は <InlineMath math="c = a^2 = a^2 + 0^2" /> と書ける。</p>
+                        <p className="mt-4"><InlineMath math="q" /> が奇数のとき、準同型 <InlineMath math="\mathbb{F}_q^\times \to \mathbb{F}_q^\times" />、<InlineMath math="b \mapsto b^2" /> の核は <InlineMath math="x^2 = 1" /> の解 <InlineMath math="\{\pm 1\}" /> であり、<InlineMath math="1 \neq -1" /> なので位数 <InlineMath math="2" /> である。よって 0 でない 2 乗の元は <InlineMath math="(q - 1)/2" /> 個あり、<InlineMath math="0" /> を合わせた 2 乗の元全体 <InlineMath math="S" /> は</p>
+                        <BlockMath math="|S| = \frac{q - 1}{2} + 1 = \frac{q + 1}{2}" />
+                        <p>個の元からなる。<InlineMath math="c \in \mathbb{F}_q" /> を任意にとり、<InlineMath math="c - S = \{c - s \mid s \in S\}" /> とすると <InlineMath math="|c - S| = |S|" /> である。<InlineMath math="|S| + |c - S| = q + 1 > q" /> なので、<InlineMath math="S" /> と <InlineMath math="c - S" /> は共通の元をもつ。すなわち <InlineMath math="a^2 = c - b^2" /> となる <InlineMath math="a, b" /> があり、<InlineMath math="c = a^2 + b^2" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

@@ -14,11 +14,11 @@ export default function DistributionDetermination() {
             <h2 className="text-2xl font-bold mt-8 mb-6">反転公式</h2>
 
             <p className="leading-relaxed">
-                反転公式の証明には、ディリクレ積分 <InlineMath math="\int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}" />（2-3 Example 10.4-6）を使います。この積分は絶対収束しないので、有限区間での積分の振る舞いを補題としてまとめておきます。
+                反転公式の証明には、ディリクレ積分 <InlineMath math="\displaystyle \int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}" />（2-3 Example 10.4-6）を使います。この積分は絶対収束しないので、有限区間での積分の振る舞いを補題としてまとめておきます。
             </p>
 
             <ContentBox type="lemma" title="Lemma 7.3-1 (ディリクレ積分)">
-                <p><InlineMath math="T \ge 0" /> について <InlineMath math="S(T) = \int_0^T \frac{\sin x}{x}\,dx" /> とおく。</p>
+                <p><InlineMath math="T \ge 0" /> について <InlineMath math="\displaystyle S(T) = \int_0^T \frac{\sin x}{x}\,dx" /> とおく。</p>
                 <p>(1) <InlineMath math="S" /> は <InlineMath math="[0, \infty)" /> 上で有界で、<InlineMath math="T \to \infty" /> のとき <InlineMath math="S(T) \to \pi/2" /> である。</p>
                 <p>(2) 実数 <InlineMath math="\theta" /> と <InlineMath math="T \ge 0" /> について</p>
                 <BlockMath math="\int_0^T \frac{\sin \theta x}{x}\,dx = \mathrm{sgn}(\theta)\,S(|\theta| T)" />
@@ -27,7 +27,7 @@ export default function DistributionDetermination() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 収束は 2-3 Example 10.4-6 である。<InlineMath math="S" /> は連続で（被積分関数は <InlineMath math="x = 0" /> で 1 として連続に延長される）、<InlineMath math="T \to \infty" /> で有限の極限をもつので、<InlineMath math="[0, \infty)" /> 上で有界である。</p>
-                <p>(2) <InlineMath math="\theta = 0" /> なら両辺 0 である。<InlineMath math="\theta > 0" /> なら <InlineMath math="y = \theta x" /> と置換すると <InlineMath math="\int_0^{\theta T}\frac{\sin y}{y}\,dy = S(\theta T)" /> である。<InlineMath math="\theta < 0" /> なら <InlineMath math="\sin\theta x = -\sin|\theta|x" /> を使えばよい。</p>
+                <p>(2) <InlineMath math="\theta = 0" /> なら両辺 0 である。<InlineMath math="\theta > 0" /> なら <InlineMath math="y = \theta x" /> と置換すると <InlineMath math="\displaystyle \int_0^{\theta T}\frac{\sin y}{y}\,dy = S(\theta T)" /> である。<InlineMath math="\theta < 0" /> なら <InlineMath math="\sin\theta x = -\sin|\theta|x" /> を使えばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -42,7 +42,7 @@ export default function DistributionDetermination() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>左辺の極限をとる前の量を <InlineMath math="I_T" /> とおく。<InlineMath math="\frac{e^{-ita} - e^{-itb}}{it} = \int_a^b e^{-itu}\,du" /> なので、この絶対値は <InlineMath math="b - a" /> 以下である。よって <InlineMath math="[-T, T] \times \Omega" /> 上の被積分関数は有界で、フビニの定理により積分と期待値を交換できて</p>
+                <p>左辺の極限をとる前の量を <InlineMath math="I_T" /> とおく。<InlineMath math="\displaystyle \frac{e^{-ita} - e^{-itb}}{it} = \int_a^b e^{-itu}\,du" /> なので、この絶対値は <InlineMath math="b - a" /> 以下である。よって <InlineMath math="[-T, T] \times \Omega" /> 上の被積分関数は有界で、フビニの定理により積分と期待値を交換できて</p>
                 <BlockMath math="I_T = E\Big[\frac{1}{2\pi}\int_{-T}^T \frac{e^{it(X - a)} - e^{it(X - b)}}{it}\,dt\Big]" />
                 <p>となる。<InlineMath math="e^{itc} = \cos tc + i\sin tc" /> と分けると、<InlineMath math="(\cos t(X - a) - \cos t(X - b))/t" /> は <InlineMath math="t" /> の有界な奇関数なので、<InlineMath math="[-T, T]" /> での積分は 0 である。残る <InlineMath math="\sin" /> の部分は偶関数なので、Lemma 7.3-1 (2) より内側の積分は</p>
                 <BlockMath math="\begin{aligned} J_T(X) &= \frac{1}{\pi}\int_0^T \frac{\sin t(X - a) - \sin t(X - b)}{t}\,dt \\ &= \frac{1}{\pi}\Big(\mathrm{sgn}(X - a)S(|X - a|T) \\ &\qquad - \mathrm{sgn}(X - b)S(|X - b|T)\Big) \end{aligned}" />
@@ -84,7 +84,7 @@ export default function DistributionDetermination() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.3-3 (密度の反転公式)">
-                <p><InlineMath math="\int_{-\infty}^\infty |\varphi(t)|\,dt < \infty" /> なら、<InlineMath math="X" /> は有界連続な密度</p>
+                <p><InlineMath math="\displaystyle \int_{-\infty}^\infty |\varphi(t)|\,dt < \infty" /> なら、<InlineMath math="X" /> は有界連続な密度</p>
                 <BlockMath math="f(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{-itx}\varphi(t)\,dt" />
                 <p>をもつ。</p>
             </ContentBox>
@@ -93,7 +93,7 @@ export default function DistributionDetermination() {
                 <p><InlineMath math="|e^{-itx}\varphi(t)| = |\varphi(t)|" /> は可積分なので <InlineMath math="f" /> は定義され、<InlineMath math="|f| \le \frac{1}{2\pi}\int|\varphi|" /> で有界であり、優収束定理より連続である。</p>
                 <p>Theorem 7.3-1 の被積分関数は <InlineMath math="(b - a)|\varphi(t)|" /> で抑えられるので、優収束定理より左辺の極限は <InlineMath math="\mathbb{R}" /> 全体での積分になり、その絶対値は <InlineMath math="\frac{b - a}{2\pi}\int|\varphi|" /> 以下である。右辺は <InlineMath math="P(X = a)/2" /> 以上なので、<InlineMath math="b \downarrow a" /> として <InlineMath math="P(X = a) = 0" /> がすべての <InlineMath math="a" /> で成り立つ。よって</p>
                 <BlockMath math="P(a < X \le b) = \frac{1}{2\pi}\int_{-\infty}^\infty \Big(\int_a^b e^{-itx}\,dx\Big)\varphi(t)\,dt" />
-                <p>である。被積分関数は <InlineMath math="[a, b] \times \mathbb{R}" /> 上で可積分なので、フビニの定理で順序を入れ替えると右辺は <InlineMath math="\int_a^b f(x)\,dx" /> となる。左辺は実数で非負なので、連続関数 <InlineMath math="f" /> の虚部はすべての区間での積分が 0 となり恒等的に 0、実部も負の値をとれない。よって <InlineMath math="f \ge 0" /> であり、<InlineMath math="a \to -\infty" /> とすれば <InlineMath math="f" /> が密度であることがわかる。</p>
+                <p>である。被積分関数は <InlineMath math="[a, b] \times \mathbb{R}" /> 上で可積分なので、フビニの定理で順序を入れ替えると右辺は <InlineMath math="\displaystyle \int_a^b f(x)\,dx" /> となる。左辺は実数で非負なので、連続関数 <InlineMath math="f" /> の虚部はすべての区間での積分が 0 となり恒等的に 0、実部も負の値をとれない。よって <InlineMath math="f \ge 0" /> であり、<InlineMath math="a \to -\infty" /> とすれば <InlineMath math="f" /> が密度であることがわかる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

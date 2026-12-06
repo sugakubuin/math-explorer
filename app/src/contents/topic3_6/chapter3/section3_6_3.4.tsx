@@ -22,7 +22,7 @@ export default function BrokenExtremals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.4-1 (折れ線でしか達成されない最小値)">
-                <p><InlineMath math="J[u] = \int_0^2 u'^2(1 - u')^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(2) = 1" /> とする。<InlineMath math="J \ge 0" /> である。折れ線</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^2 u'^2(1 - u')^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(2) = 1" /> とする。<InlineMath math="J \ge 0" /> である。折れ線</p>
                 <BlockMath math="u = \begin{cases} 0 & (0 \le x \le 1) \\ x - 1 & (1 \le x \le 2) \end{cases}" />
                 <p>は傾きが 0 と 1 だけなので被積分関数が 0 となり、<InlineMath math="J[u] = 0" /> で最小点である。一方、<InlineMath math="C^1" /> 級の許容関数で <InlineMath math="J = 0" /> なら、連続関数 <InlineMath math="u'" /> が 0 か 1 の値しかとらないので、中間値の定理から <InlineMath math="u'" /> は定数であり、<InlineMath math="u(2)" /> は 0 か 2 になって条件に反する。よって <InlineMath math="C^1" /> 級の最小点は存在しない。たとえば直線 <InlineMath math="u = x/2" /> では <InlineMath math="J = 2 \cdot (1/2)^2(1/2)^2 = 1/8" /> である。</p>
             </ContentBox>
@@ -38,7 +38,7 @@ export default function BrokenExtremals() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="C = \frac{1}{b - a}\int_a^b g\,dx" /> とし、<InlineMath math="\eta(x) = \int_a^x(g(t) - C)\,dt" /> とおく。<InlineMath math="\eta" /> は連続で、<InlineMath math="g" /> の不連続点を分点とする区分的 <InlineMath math="C^1" /> 級関数であり、<InlineMath math="\eta(a) = 0" />、<InlineMath math="\eta(b) = \int_a^b g\,dx - C(b - a) = 0" /> である。仮定と <InlineMath math="\int_a^b(g - C)\,dx = 0" /> から</p>
+                <p><InlineMath math="\displaystyle C = \frac{1}{b - a}\int_a^b g\,dx" /> とし、<InlineMath math="\displaystyle \eta(x) = \int_a^x(g(t) - C)\,dt" /> とおく。<InlineMath math="\eta" /> は連続で、<InlineMath math="g" /> の不連続点を分点とする区分的 <InlineMath math="C^1" /> 級関数であり、<InlineMath math="\eta(a) = 0" />、<InlineMath math="\displaystyle \eta(b) = \int_a^b g\,dx - C(b - a) = 0" /> である。仮定と <InlineMath math="\displaystyle \int_a^b(g - C)\,dx = 0" /> から</p>
                 <BlockMath math="\begin{aligned} 0 &= \int_a^b g(g - C)\,dx \\ &= \int_a^b(g - C)^2\,dx + C\int_a^b(g - C)\,dx \\ &= \int_a^b(g - C)^2\,dx \end{aligned}" />
                 <p>である。<InlineMath math="(g - C)^2" /> は非負で区分的に連続なので、連続な各点で 0 である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -63,7 +63,7 @@ export default function BrokenExtremals() {
             <ContentBox type="proof" title="Proof">
                 <p><b>Step 1（第 1 の条件）</b> <InlineMath math="\eta" /> を両端で 0 の区分的 <InlineMath math="C^1" /> 級関数とする。<InlineMath math="u + \varepsilon\eta \in \mathcal{A}_{\mathrm{pw}}" /> で <InlineMath math="\max|\varepsilon\eta| \to 0" /> なので、<InlineMath math="\varepsilon \mapsto J[u + \varepsilon\eta]" /> は 0 で極小である。<InlineMath math="u" /> と <InlineMath math="\eta" /> の分点を合わせた各小区間で積分記号下で微分すると</p>
                 <BlockMath math="0 = \int_a^b(F_u\eta + F_{u'}\eta')\,dx" />
-                <p>である。<InlineMath math="G(x) = \int_a^x F_u\,dt" /> は連続で区分的 <InlineMath math="C^1" /> 級なので、部分積分と <InlineMath math="\eta(a) = \eta(b) = 0" /> から <InlineMath math="\int F_u\eta\,dx = -\int G\eta'\,dx" /> である。よって <InlineMath math="\int(F_{u'} - G)\eta'\,dx = 0" /> で、Lemma 3.4-1 から <InlineMath math="F_{u'} - G" /> は有限個の点を除いて定数 <InlineMath math="C_1" /> である。<InlineMath math="F_{u'} - G" /> は各小区間で連続なので、折れ点以外のすべての点で <InlineMath math="C_1" /> に等しい。</p>
+                <p>である。<InlineMath math="\displaystyle G(x) = \int_a^x F_u\,dt" /> は連続で区分的 <InlineMath math="C^1" /> 級なので、部分積分と <InlineMath math="\eta(a) = \eta(b) = 0" /> から <InlineMath math="\int F_u\eta\,dx = -\int G\eta'\,dx" /> である。よって <InlineMath math="\int(F_{u'} - G)\eta'\,dx = 0" /> で、Lemma 3.4-1 から <InlineMath math="F_{u'} - G" /> は有限個の点を除いて定数 <InlineMath math="C_1" /> である。<InlineMath math="F_{u'} - G" /> は各小区間で連続なので、折れ点以外のすべての点で <InlineMath math="C_1" /> に等しい。</p>
                 <p><b>Step 2（独立変数の変分）</b> <InlineMath math="\xi" /> を両端で 0 の区分的 <InlineMath math="C^1" /> 級関数とし、<InlineMath math="\tau_\varepsilon(t) = t + \varepsilon\xi(t)" /> とおく。<InlineMath math="|\varepsilon|\sup|\xi'| < 1" /> なら <InlineMath math="\tau_\varepsilon" /> は <InlineMath math="[a, b]" /> からそれ自身への狭義単調増加な全単射である。<InlineMath math="u_\varepsilon = u \circ \tau_\varepsilon^{-1}" /> は <InlineMath math="\mathcal{A}_{\mathrm{pw}}" /> に属し、<InlineMath math="M = \sup|u'|" /> とすると <InlineMath math="x = \tau_\varepsilon(t)" /> で</p>
                 <BlockMath math="|u_\varepsilon(x) - u(x)| = |u(t) - u(\tau_\varepsilon(t))| \le M|\varepsilon|\max|\xi|" />
                 <p>なので、<InlineMath math="\max|u_\varepsilon - u| \to 0" /> である。強極小の仮定から <InlineMath math="\varepsilon \mapsto J[u_\varepsilon]" /> は 0 で極小である。</p>
@@ -71,7 +71,7 @@ export default function BrokenExtremals() {
                 <BlockMath math="J[u_\varepsilon] = \int_a^b F\Big(t + \varepsilon\xi,\ u,\ \frac{u'}{1 + \varepsilon\xi'}\Big)(1 + \varepsilon\xi')\,dt" />
                 <p>である。各小区間で <InlineMath math="\varepsilon = 0" /> で微分すると、<InlineMath math="\frac{d}{d\varepsilon}\frac{u'}{1 + \varepsilon\xi'}\big|_0 = -u'\xi'" /> から</p>
                 <BlockMath math="0 = \int_a^b\big(F_x\xi + (F - u'F_{u'})\xi'\big)\,dt" />
-                <p>を得る。Step 1 と同様に <InlineMath math="H(x) = \int_a^x F_x\,dt" /> を使って <InlineMath math="\int F_x\xi = -\int H\xi'" /> と書き直し、Lemma 3.4-1 を適用すると、<InlineMath math="F - u'F_{u'} - H" /> は折れ点以外で定数 <InlineMath math="C_2" /> である。</p>
+                <p>を得る。Step 1 と同様に <InlineMath math="\displaystyle H(x) = \int_a^x F_x\,dt" /> を使って <InlineMath math="\int F_x\xi = -\int H\xi'" /> と書き直し、Lemma 3.4-1 を適用すると、<InlineMath math="F - u'F_{u'} - H" /> は折れ点以外で定数 <InlineMath math="C_2" /> である。</p>
                 <p><b>Step 4（角条件と E-L 方程式）</b> <InlineMath math="G" />、<InlineMath math="H" /> は連続なので、Step 1、3 の等式で折れ点の左右から極限をとれば、<InlineMath math="F_{u'}" /> と <InlineMath math="F - u'F_{u'}" /> の片側極限が一致する。<InlineMath math="u" /> が <InlineMath math="C^2" /> 級の小区間では <InlineMath math="F_{u'} = G + C_1" /> が微分可能で、<InlineMath math="\frac{d}{dx}F_{u'} = G' = F_u" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>

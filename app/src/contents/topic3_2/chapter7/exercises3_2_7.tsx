@@ -17,12 +17,12 @@ export default function Exercises3_2_Chapter7() {
                         <p className="mt-4">(2) <InlineMath math="2" /> は2位の極なので、Proposition 7.1-2 で <InlineMath math="m = 2" /> とすると</p>
                         <BlockMath math="\begin{aligned} \mathrm{Res} &= \lim_{z \to 2}\frac{d}{dz}\left((z - 2)^2 \cdot \frac{1}{z(z - 2)^2}\right) \\ &= \lim_{z \to 2}\left(-\frac{1}{z^2}\right) = -\frac{1}{4} \end{aligned}" />
                         <p className="mt-2">である。</p>
-                        <p className="mt-4">(3) <InlineMath math="e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\,z^n}" /> は <InlineMath math="z \neq 0" /> で成り立つローラン展開であり、<InlineMath math="z^{-1}" /> の係数は <InlineMath math="1/1! = 1" /> である。Definition 7.1-1 より留数は <InlineMath math="1" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="\displaystyle e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\,z^n}" /> は <InlineMath math="z \neq 0" /> で成り立つローラン展開であり、<InlineMath math="z^{-1}" /> の係数は <InlineMath math="1/1! = 1" /> である。Definition 7.1-1 より留数は <InlineMath math="1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p><InlineMath math="C" /> を正の向きの円周 <InlineMath math="|z| = 3" /> とするとき、<InlineMath math="\oint_C \frac{z}{(z - 1)(z - 2)}\,dz" /> を留数定理を用いて求めよ。（Corollary 7.2-1）</p>
+                    <p><InlineMath math="C" /> を正の向きの円周 <InlineMath math="|z| = 3" /> とするとき、<InlineMath math="\displaystyle \oint_C \frac{z}{(z - 1)(z - 2)}\,dz" /> を留数定理を用いて求めよ。（Corollary 7.2-1）</p>
                     <ExerciseSolution>
                         <p>被積分関数は <InlineMath math="z = 1" />、<InlineMath math="2" /> に単純極をもち、ともに <InlineMath math="|z| < 3" /> にある。Proposition 7.1-1 (1) より</p>
                         <BlockMath math="\begin{aligned} \mathrm{Res}(f; 1) &= \lim_{z \to 1}\frac{z}{z - 2} = -1, \\ \mathrm{Res}(f; 2) &= \lim_{z \to 2}\frac{z}{z - 1} = 2 \end{aligned}" />
@@ -31,7 +31,7 @@ export default function Exercises3_2_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p><InlineMath math="C" /> を正の向きの単位円周とするとき、<InlineMath math="\oint_C \cot z\,dz" /> を求めよ。ここで <InlineMath math="\cot z = \cos z/\sin z" /> である。（Theorem 7.2-1）</p>
+                    <p><InlineMath math="C" /> を正の向きの単位円周とするとき、<InlineMath math="\displaystyle \oint_C \cot z\,dz" /> を求めよ。ここで <InlineMath math="\cot z = \cos z/\sin z" /> である。（Theorem 7.2-1）</p>
                     <ExerciseSolution>
                         <p>Proposition 3.2-1 (5) より <InlineMath math="\sin z" /> の零点は <InlineMath math="k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）であり、そのうち <InlineMath math="\overline{D}(0, 1)" /> に属するのは <InlineMath math="0" /> だけである。よって <InlineMath math="\cot z" /> は <InlineMath math="\overline{D}(0, 1)" /> を含む開集合 <InlineMath math="D(0, 3)" /> 上で、<InlineMath math="0" /> を除いて正則である。<InlineMath math="g = \cos z" />、<InlineMath math="h = \sin z" /> とすると <InlineMath math="g(0) = 1 \neq 0" />、<InlineMath math="h(0) = 0" />、<InlineMath math="h'(0) = \cos 0 = 1 \neq 0" /> なので、Proposition 7.1-1 (2) より <InlineMath math="\mathrm{Res}(\cot z; 0) = 1/1 = 1" /> である。Corollary 7.2-1 より、積分は <InlineMath math="2\pi i" /> である。</p>
                     </ExerciseSolution>
@@ -42,7 +42,7 @@ export default function Exercises3_2_Chapter7() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p><InlineMath math="\int_0^{2\pi} \frac{d\theta}{5 + 4\cos\theta}" /> を求めよ。（Proposition 7.3-1）</p>
+                    <p><InlineMath math="\displaystyle \int_0^{2\pi} \frac{d\theta}{5 + 4\cos\theta}" /> を求めよ。（Proposition 7.3-1）</p>
                     <ExerciseSolution>
                         <p>Proposition 7.3-1 を用いる。<InlineMath math="\cos\theta = (z + z^{-1})/2" /> とすると <InlineMath math="5 + 4\cos\theta = 5 + 2(z + z^{-1}) = (2z^2 + 5z + 2)/z" /> なので</p>
                         <BlockMath math="F(z) = \frac{1}{iz} \cdot \frac{z}{2z^2 + 5z + 2} = \frac{1}{i(2z + 1)(z + 2)}" />
@@ -53,7 +53,7 @@ export default function Exercises3_2_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p><InlineMath math="\int_{-\infty}^{\infty} \frac{dx}{(x^2 + 1)^2}" /> を求めよ。（Theorem 7.3-1）</p>
+                    <p><InlineMath math="\displaystyle \int_{-\infty}^{\infty} \frac{dx}{(x^2 + 1)^2}" /> を求めよ。（Theorem 7.3-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P = 1" />、<InlineMath math="Q = (x^2 + 1)^2" /> は <InlineMath math="\deg Q = 4 \ge \deg P + 2" /> を満たし、<InlineMath math="Q" /> は実数の根をもたないので、Theorem 7.3-1 が適用できる。上半平面にある <InlineMath math="Q" /> の根は <InlineMath math="i" /> だけであり、<InlineMath math="\frac{1}{(z^2 + 1)^2} = \frac{1}{(z - i)^2(z + i)^2}" /> より <InlineMath math="i" /> は2位の極である。Proposition 7.1-2 で <InlineMath math="m = 2" /> とすると</p>
                         <BlockMath math="\begin{aligned} \mathrm{Res}(f; i) &= \lim_{z \to i}\frac{d}{dz}(z + i)^{-2} \\ &= \lim_{z \to i}\left(-2(z + i)^{-3}\right) = \frac{-2}{(2i)^3} \\ &= \frac{-2}{-8i} = \frac{1}{4i} \end{aligned}" />
@@ -62,14 +62,14 @@ export default function Exercises3_2_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p><InlineMath math="\int_{-\infty}^{\infty} \frac{\cos x}{x^2 + 4}\,dx" /> を求めよ。（Theorem 7.3-2）</p>
+                    <p><InlineMath math="\displaystyle \int_{-\infty}^{\infty} \frac{\cos x}{x^2 + 4}\,dx" /> を求めよ。（Theorem 7.3-2）</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="|\cos x/(x^2 + 4)| \le 1/(x^2 + 4)" /> であり、右辺は広義積分可能なので、左辺の広義積分は絶対収束し、<InlineMath math="\lim_{R \to \infty}\int_{-R}^{R}" /> に等しい。</p>
+                        <p><InlineMath math="|\cos x/(x^2 + 4)| \le 1/(x^2 + 4)" /> であり、右辺は広義積分可能なので、左辺の広義積分は絶対収束し、<InlineMath math="\displaystyle \lim_{R \to \infty}\int_{-R}^{R}" /> に等しい。</p>
                         <p className="mt-2">Theorem 7.3-2 を <InlineMath math="P = 1" />、<InlineMath math="Q = z^2 + 4" />、<InlineMath math="a = 1" /> に適用する（<InlineMath math="\deg Q \ge \deg P + 1" /> で、<InlineMath math="Q" /> は実数の根をもたない）。上半平面の根は <InlineMath math="2i" /> であり、Proposition 7.1-1 (2) より</p>
                         <BlockMath math="\mathrm{Res}\left(\frac{e^{iz}}{z^2 + 4}; 2i\right) = \frac{e^{i \cdot 2i}}{2 \cdot 2i} = \frac{e^{-2}}{4i}" />
                         <p className="mt-2">なので</p>
                         <BlockMath math="\lim_{R \to \infty}\int_{-R}^{R}\frac{e^{ix}}{x^2 + 4}\,dx = 2\pi i \cdot \frac{e^{-2}}{4i} = \frac{\pi}{2e^2}" />
-                        <p className="mt-2">である。<InlineMath math="e^{ix} = \cos x + i\sin x" /> であり、<InlineMath math="\sin x/(x^2 + 4)" /> は奇関数なので <InlineMath math="\int_{-R}^{R}" /> は <InlineMath math="0" /> である。よって実部をとって、求める積分は <InlineMath math="\pi/(2e^2)" /> である。</p>
+                        <p className="mt-2">である。<InlineMath math="e^{ix} = \cos x + i\sin x" /> であり、<InlineMath math="\sin x/(x^2 + 4)" /> は奇関数なので <InlineMath math="\displaystyle \int_{-R}^{R}" /> は <InlineMath math="0" /> である。よって実部をとって、求める積分は <InlineMath math="\pi/(2e^2)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -91,7 +91,7 @@ export default function Exercises3_2_Chapter7() {
                     <BlockMath math="\frac{1}{2\pi i}\oint_C \frac{zf'(z)}{f(z)}\,dz = \alpha_1 + \cdots + \alpha_N" />
                     <p className="mt-2">が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>偏角の原理（Theorem 7.4-1）より、<InlineMath math="D(a, r)" /> 内の零点は有限個である。相異なる零点を <InlineMath math="c_1, \ldots, c_k" />、その位数を <InlineMath math="m_1, \ldots, m_k" /> とすると、<InlineMath math="\alpha_1 + \cdots + \alpha_N = \sum_j m_j c_j" /> である。</p>
+                        <p>偏角の原理（Theorem 7.4-1）より、<InlineMath math="D(a, r)" /> 内の零点は有限個である。相異なる零点を <InlineMath math="c_1, \ldots, c_k" />、その位数を <InlineMath math="m_1, \ldots, m_k" /> とすると、<InlineMath math="\displaystyle \alpha_1 + \cdots + \alpha_N = \sum_j m_j c_j" /> である。</p>
                         <p className="mt-2"><InlineMath math="f" /> が定義された開集合を <InlineMath math="W" /> とし、<InlineMath math="W" /> における <InlineMath math="f" /> の零点の集合を <InlineMath math="Z" /> とする。<InlineMath math="f" /> は連続なので、<InlineMath math="Z" /> と <InlineMath math="Z \setminus D(a, r) = Z \cap (W \setminus D(a, r))" /> は <InlineMath math="W" /> の中で閉じている。よって <InlineMath math="V = W \setminus (Z \setminus D(a, r))" /> は開集合であり、<InlineMath math="C" /> 上に零点がないので <InlineMath math="\overline{D}(a, r) \subset V" /> である。<InlineMath math="V" /> における <InlineMath math="f" /> の零点は <InlineMath math="c_1, \ldots, c_k" /> だけなので、<InlineMath math="zf'(z)/f(z)" /> は <InlineMath math="V" /> 上で <InlineMath math="c_1, \ldots, c_k" /> を除いて正則である。</p>
                         <p className="mt-2"><InlineMath math="c = c_j" />、<InlineMath math="m = m_j" /> とする。Proposition 5.4-1 (1) より <InlineMath math="f(z) = (z - c)^m g(z)" />、<InlineMath math="g" /> は <InlineMath math="c" /> の近傍で正則で <InlineMath math="g(c) \neq 0" /> と書ける。<InlineMath math="c" /> の近くで</p>
                         <BlockMath math="\begin{aligned} \frac{f'(z)}{f(z)} &= \frac{m}{z - c} + \frac{g'(z)}{g(z)}, \\ \frac{zf'(z)}{f(z)} &= \frac{mc}{z - c} + m + \frac{zg'(z)}{g(z)} \end{aligned}" />
@@ -121,7 +121,7 @@ export default function Exercises3_2_Chapter7() {
                         <p className="mt-2">が成り立つ（<InlineMath math="|z| \ge R_0 \ge 1" /> とする）。</p>
                         <p className="mt-2"><InlineMath math="R \ge R_0" /> に対し、Corollary 7.2-1 より</p>
                         <BlockMath math="\oint_{|z| = R} f(z)\,dz = 2\pi i\sum_{j=1}^{k}\mathrm{Res}(f; c_j)" />
-                        <p className="mt-2">であり、右辺は <InlineMath math="R" /> によらない。一方 ML 不等式（Proposition 4.1-2）より、左辺の絶対値は <InlineMath math="2\pi R \cdot K/R^2 = 2\pi K/R" /> 以下であり、<InlineMath math="R \to \infty" /> で <InlineMath math="0" /> に近づく。よって <InlineMath math="\sum_j \mathrm{Res}(f; c_j) = 0" /> である。</p>
+                        <p className="mt-2">であり、右辺は <InlineMath math="R" /> によらない。一方 ML 不等式（Proposition 4.1-2）より、左辺の絶対値は <InlineMath math="2\pi R \cdot K/R^2 = 2\pi K/R" /> 以下であり、<InlineMath math="R \to \infty" /> で <InlineMath math="0" /> に近づく。よって <InlineMath math="\displaystyle \sum_j \mathrm{Res}(f; c_j) = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

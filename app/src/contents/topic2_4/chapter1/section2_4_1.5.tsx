@@ -22,27 +22,21 @@ export default function AxiomaticSetTheory() {
                 <p>
                     「2つの集合が全く同じ要素（元）を持っているならば、それらは同一の集合である。」
                 </p>
-                <BlockMath math="\forall A \forall B (\forall x (x \in A \iff x \in B) \implies A = B)" />
-                <p>
-                    ※ 集合にとって重要なのは「中身が何か」だけであり、「どのような条件で集められたか」という順序や文脈は関係ないことを保証する公理です。
-                </p>
+                <BlockMath math="\begin{aligned} &\forall A \forall B \bigl( \forall x (x \in A \iff x \in B) \\ &\qquad \implies A = B \bigr) \end{aligned}" />
             </ContentBox>
 
             <p>
-                外延の公理は、集合が元によって決まることを保証します。次に、そもそも集合が1つも存在しなければ議論が始まらないので、最初の集合として空集合の存在を要請します。
+                外延の公理は、集合が元によって決まることを保証します。集合にとって重要なのは「中身が何か」だけであり、どのような条件で集められたかや、元を並べる順序は関係ありません。次に、そもそも集合が1つも存在しなければ議論が始まらないので、最初の集合として空集合の存在を要請します。
             </p>
 
             <ContentBox type="axiom" title="Axiom 1.5-2 (空集合の公理：Axiom of Empty Set)">
                 <p>
                     「元を持たない集合が存在する。」
                 </p>
-                <p>
-                    ※ これが、すべての集合構成論の「最初の無（ゼロ）」、すなわち <InlineMath math="\emptyset" /> の存在を保証する出発点です。
-                </p>
             </ContentBox>
 
             <p>
-                空集合だけでは新しい集合を作る手段がありません。そこで、すでにある集合から新しい集合を作る公理を順に導入します。まず、2つの集合を元とする集合を作る対の公理です。
+                この公理が、すべての集合の構成の出発点となる「最初の無（ゼロ）」、すなわち空集合 <InlineMath math="\emptyset" /> の存在を保証します。しかし、空集合だけでは新しい集合を作る手段がありません。そこで、すでにある集合から新しい集合を作る公理を順に導入します。まず、2つの集合を元とする集合を作る対の公理です。
             </p>
 
             <ContentBox type="axiom" title="Axiom 1.5-3 (対の公理：Axiom of Pairing)">
@@ -61,16 +55,15 @@ export default function AxiomaticSetTheory() {
 
             <ContentBox type="axiom" title="Axiom 1.5-4 (和集合の公理：Axiom of Union)">
                 <p>
-                    「任意の集合の族に対して、そのすべての中身の中身を集めあわせた大きな和集合が1つ存在する。」
+                    「任意の集合の族 <InlineMath math="\mathcal{F}" /> に対して、<InlineMath math="\mathcal{F}" /> のいずれかの元に属するもの全体を集めた集合が存在する。」
                 </p>
+                <p>この集合を</p>
                 <BlockMath math="\bigcup_{X \in \mathcal{F}} X" />
-                <p>
-                    が存在することを保証します。
-                </p>
+                <p>と書き、<InlineMath math="\mathcal{F}" /> の和集合という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.5-2 (和集合の公理の適用)">
-                <p><InlineMath math="\mathcal{F} = \{\{1, 2\}, \{2, 3\}\}" /> に和集合の公理を適用すると、<InlineMath math="\bigcup_{X \in \mathcal{F}} X = \{1, 2, 3\}" /> が存在する。</p>
+                <p><InlineMath math="\mathcal{F} = \{\{1, 2\}, \{2, 3\}\}" /> に和集合の公理を適用すると、<InlineMath math="\displaystyle \bigcup_{X \in \mathcal{F}} X = \{1, 2, 3\}" /> が存在する。</p>
             </ContentBox>
 
             <p>
@@ -81,10 +74,11 @@ export default function AxiomaticSetTheory() {
                 <p>
                     「どのような集合 <InlineMath math="A" /> に対しても、その<span className="font-bold">すべての部分集合</span>を集めた集合 <InlineMath math="\mathcal{P}(A)" /> が存在する。」
                 </p>
-                <p>
-                    ※ （例：<InlineMath math="A = \mathbb{N}" /> からは実数と同じ巨大な濃度を持つはずの <InlineMath math="\mathcal{P}(\mathbb{N})" /> が安全に作れるようになります。）
-                </p>
             </ContentBox>
+
+            <p>
+                たとえば <InlineMath math="A = \mathbb{N}" /> にべき集合の公理を適用すると、実数全体と同じ濃度をもつ <InlineMath math="\mathcal{P}(\mathbb{N})" /> が、集合として安全に作れるようになります。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -99,14 +93,15 @@ export default function AxiomaticSetTheory() {
                     「任意の集合 <InlineMath math="A" /> と、任意の条件（論理式） <InlineMath math="P(x)" /> が与えられたとき、<strong><InlineMath math="A" /> の元であって、かつ <InlineMath math="P(x)" /> を満たすもの全体の集合</strong>が存在する。」
                 </p>
                 <BlockMath math="\{ x \in A \mid P(x) \}" />
-                <p>
-                    ※ これこそが「無制限の内包公理」を制限したものです。<InlineMath math="A" /> という<strong>すでに安全性が確認されている限界領域（親集合）</strong>の中でのみ、性質による切り出しを許可することで、ラッセルの集合 <InlineMath math="R" /> や「すべての集合の集合 <InlineMath math="V" />」などの形成をブロックします。<InlineMath math="R" /> はどの親集合からも切り出せないからです。
-                </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.5-3 (分出公理の適用)">
                 <p><InlineMath math="A = \mathbb{N}" /> に対して、条件 <InlineMath math="P(x)" /> を「<InlineMath math="x" /> は偶数」とすると、分出公理により <InlineMath math="\{x \in \mathbb{N} \mid x \text{ は偶数}\}" /> は集合である。一方、ラッセルの集合 <InlineMath math="\{x \mid x \notin x\}" /> は、切り出す元となる集合 <InlineMath math="A" /> を指定していないので、分出公理では集合として存在が保証されない。</p>
             </ContentBox>
+
+            <p>
+                分出公理は「無制限の内包公理」を制限したものです。<InlineMath math="A" /> という<strong>すでに存在が保証された集合（親集合）</strong>の中でのみ、性質による切り出しを許すことで、ラッセルの集合 <InlineMath math="R" /> や「すべての集合の集合 <InlineMath math="V" />」の形成を防ぎます。<InlineMath math="R" /> はどの親集合からも切り出せないからです。
+            </p>
 
             <p>
                 分出公理によって、「すべての集合の集合」のような巨大すぎる集まりは排除されました。さらに、自分自身を元とするような奇妙な集合も、次の公理で排除します。
@@ -116,13 +111,10 @@ export default function AxiomaticSetTheory() {
                 <p>
                     「すべての空でない集合 <InlineMath math="A" /> は、自分自身と互いに素な要素を少なくとも1つ持つ。」
                 </p>
-                <p>
-                    ※ この公理の最たる効用は、「<InlineMath math="x \in x" />（自分が自分の要素になる）」や「<InlineMath math="x_1 \in x_2 \in x_3 \dots" /> （無限に所属関係が後退する）」といった<strong>異常な状態を禁止する</strong>ことです。数学の宇宙にある集合はすべて、「空集合」を出発点とする有限ステップの階層的（木構造）な袋の入れ子として作られていることを保証します。
-                </p>
             </ContentBox>
 
             <p>
-                正則性公理の最も基本的な帰結を、命題として示しておきます。
+                この公理の最大の効用は、「<InlineMath math="x \in x" />（自分が自分の要素になる）」や「<InlineMath math="\cdots \in x_3 \in x_2 \in x_1" />（所属関係が無限に下降する）」といった<strong>異常な状態を禁止する</strong>ことです。これにより、集合はすべて空集合を出発点とする階層的な入れ子として作られていることになります。その最も基本的な帰結を、命題として示しておきます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.5-1 (自分自身を元とする集合の非存在)">
@@ -156,9 +148,6 @@ export default function AxiomaticSetTheory() {
                 <p>
                     「空集合を要素として含み、さらに <InlineMath math="x" /> が要素なら必ず <InlineMath math="x \cup \{x\}" /> も要素であるような、無限に続く集合が存在する。」
                 </p>
-                <p>
-                    ※ これはのちに自然数全体の集合 <InlineMath math="\mathbb{N}" /> を定義する強力な宣言となります。
-                </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.5-5 (無限公理の帰結)">
@@ -176,10 +165,11 @@ export default function AxiomaticSetTheory() {
                 <p>
                     「集合を関数（一意な対応）で写した先の『元であること』の集まりも、また集合となる。」
                 </p>
-                <p>
-                    ※ 分出公理が「引き算」であるなら、置換公理は「要素の張り替え」です。巨大な無限（カントールの超限順序数など）を再帰的な写像によって構築していく際に必要となった、フレンケルによる強力な追加公理です。
-                </p>
             </ContentBox>
+
+            <p>
+                分出公理が集合から元を「取り除く」操作であるのに対し、置換公理は元を「張り替える」操作です。超限順序数のような巨大な無限を、再帰的な写像によって構築する際に必要となる、フレンケルによる追加の公理です。
+            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

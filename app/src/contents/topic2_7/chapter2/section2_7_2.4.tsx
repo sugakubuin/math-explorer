@@ -18,7 +18,9 @@ export default function PropertiesOfCoprimeIntegers() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.4-1 (互いに素)">
-                <p>整数 <InlineMath math="a, b" /> が <InlineMath math="\gcd(a, b) = 1" /> をみたすとき、<InlineMath math="a" /> と <InlineMath math="b" /> は<b>互いに素（coprime、relatively prime）</b>であるという。</p>
+                <p>整数 <InlineMath math="a, b" /> が</p>
+                <BlockMath math="\gcd(a, b) = 1" />
+                <p>をみたすとき、<InlineMath math="a" /> と <InlineMath math="b" /> は<b>互いに素（coprime、relatively prime）</b>であるという。</p>
 
             </ContentBox>
 

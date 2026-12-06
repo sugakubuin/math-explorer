@@ -28,13 +28,13 @@ export default function Section2_3_3_5() {
                 </p>
                 <BlockMath math="S_N = \sum_{n=1}^N a_n = a_1 + a_2 + \dots + a_N" />
                 <p className="mt-2">
-                    この部分和からなる新しい数列 <InlineMath math="\{S_N\}_{N=1}^\infty" /> が極限 <InlineMath math="S" /> に収束するとき（すなわち <InlineMath math="\lim_{N\to\infty} S_N = S" /> のとき）、元の<strong>無限級数は和 <InlineMath math="S" /> に収束する（converge）</strong>といい、<InlineMath math="S = \sum_{n=1}^\infty a_n" /> と書く。<br />
+                    この部分和からなる新しい数列 <InlineMath math="\{S_N\}_{N=1}^\infty" /> が極限 <InlineMath math="S" /> に収束するとき（すなわち <InlineMath math="\displaystyle \lim_{N\to\infty} S_N = S" /> のとき）、元の<strong>無限級数は和 <InlineMath math="S" /> に収束する（converge）</strong>といい、<InlineMath math="\displaystyle S = \sum_{n=1}^\infty a_n" /> と書く。<br />
                     極限値が存在しない場合は、無限級数は<strong>発散する（diverge）</strong>と言う。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.5-1 (等比級数)">
-                <p><InlineMath math="\sum_{k=0}^\infty r^k" /> の部分和は</p>
+                <p><InlineMath math="\displaystyle \sum_{k=0}^\infty r^k" /> の部分和は</p>
                 <BlockMath math="S_n = \sum_{k=0}^n r^k = \dfrac{1 - r^{n+1}}{1 - r}" />
                 <p className="mt-2">（<InlineMath math="r \neq 1" />）である。<InlineMath math="|r| < 1" /> のとき <InlineMath math="r^{n+1} \to 0" />（Example 3.1-6）であるから <InlineMath math="S_n \to \dfrac{1}{1 - r}" /> となる。<InlineMath math="|r| \ge 1" /> のときは項 <InlineMath math="r^k" /> が <InlineMath math="0" /> に収束しないので、級数は発散する（Proposition 3.5-1）。</p>
             </ContentBox>
@@ -42,7 +42,7 @@ export default function Section2_3_3_5() {
             <ContentBox type="example" title="Example 3.5-2 (テレスコープ和と調和級数)">
                 <p><InlineMath math="\dfrac{1}{k(k+1)} = \dfrac{1}{k} - \dfrac{1}{k+1}" /> であるから、</p>
                 <BlockMath math="S_n = \sum_{k=1}^n \dfrac{1}{k(k+1)} = 1 - \dfrac{1}{n+1} \to 1" />
-                <p className="mt-2">となり、<InlineMath math="\sum_{k=1}^\infty \dfrac{1}{k(k+1)} = 1" /> である。一方、調和級数 <InlineMath math="\sum 1/k" /> の部分和はコーシー列でない（Example 3.3-1）ので、発散する。</p>
+                <p className="mt-2">となり、<InlineMath math="\displaystyle \sum_{k=1}^\infty \dfrac{1}{k(k+1)} = 1" /> である。一方、調和級数 <InlineMath math="\sum 1/k" /> の部分和はコーシー列でない（Example 3.3-1）ので、発散する。</p>
             </ContentBox>
 
             <p>
@@ -51,12 +51,12 @@ export default function Section2_3_3_5() {
 
             <ContentBox type="proposition" title="Proposition 3.5-1 (級数の収束の必要条件とコーシーの判定条件)">
                 <p>(1) 級数 <InlineMath math="\sum a_k" /> が収束するならば <InlineMath math="a_k \to 0" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\sum a_k" /> が収束することは、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="N" /> が存在して、<InlineMath math="m > n \ge N" /> ならば <InlineMath math="\left|\sum_{k=n+1}^m a_k\right| < \varepsilon" /> となることと同値である。</p>
+                <p className="mt-2">(2) <InlineMath math="\sum a_k" /> が収束することは、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="N" /> が存在して、<InlineMath math="m > n \ge N" /> ならば <InlineMath math="\displaystyle \left|\sum_{k=n+1}^m a_k\right| < \varepsilon" /> となることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="S_n = \sum_{k=1}^n a_k" /> とおく。</p>
-                <p className="mt-2">(2) は、<InlineMath math="S_m - S_n = \sum_{k=n+1}^m a_k" /> であるから、<InlineMath math="\{S_n\}" /> がコーシー列であることの言い換えであり、Theorem 2.3-4（コーシーの収束判定法）から従う。</p>
+                <p><InlineMath math="\displaystyle S_n = \sum_{k=1}^n a_k" /> とおく。</p>
+                <p className="mt-2">(2) は、<InlineMath math="\displaystyle S_m - S_n = \sum_{k=n+1}^m a_k" /> であるから、<InlineMath math="\{S_n\}" /> がコーシー列であることの言い換えであり、Theorem 2.3-4（コーシーの収束判定法）から従う。</p>
                 <p className="mt-2">(1) は、<InlineMath math="S_n \to S" /> のとき <InlineMath math="a_n = S_n - S_{n-1} \to S - S = 0" /> から従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -73,9 +73,9 @@ export default function Section2_3_3_5() {
 
             <ContentBox type="definition" title="Definition 3.5-2 (絶対収束・条件収束)">
                 <p>
-                    無限級数 <InlineMath math="\sum_{n=1}^\infty a_n" /> において、各項の絶対値をとって作った正項級数
+                    無限級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty a_n" /> において、各項の絶対値をとって作った正項級数
                     <BlockMath math="\sum_{n=1}^\infty |a_n| = |a_1| + |a_2| + |a_3| + \dots" />
-                    が収束するとき、元の級数 <InlineMath math="\sum_{n=1}^\infty a_n" /> は<strong>絶対収束（absolutely convergent）</strong>するという。
+                    が収束するとき、元の級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty a_n" /> は<strong>絶対収束（absolutely convergent）</strong>するという。
                 </p>
                 <p className="mt-2">
                     一方、元の級数は収束するが、絶対値をとった級数が発散する場合、元の級数を<strong>条件収束（conditionally convergent）</strong>するという。
@@ -94,7 +94,7 @@ export default function Section2_3_3_5() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="S_N = \sum_{n=1}^N a_n" />、<InlineMath math="T_N = \sum_{n=1}^N |a_n|" /> とおく。<br />
+                    <InlineMath math="\displaystyle S_N = \sum_{n=1}^N a_n" />、<InlineMath math="\displaystyle T_N = \sum_{n=1}^N |a_n|" /> とおく。<br />
                     仮定より数列 <InlineMath math="\{T_N\}" /> は収束するため、コーシー列（Proposition 3.3-1）である。すなわち、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="K" /> が存在し、<InlineMath math="m > n \ge K" /> ならば
                 </p>
                 <BlockMath math="|T_m - T_n| = \left| \sum_{k=n+1}^m |a_k| \right| = \sum_{k=n+1}^m |a_k| < \varepsilon" />
@@ -137,13 +137,13 @@ export default function Section2_3_3_5() {
                 </p>
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[2. ダランベールの比判定法（Ratio Test）]</p>
                 <p>
-                    正項級数 <InlineMath math="\sum a_n" /> において、比の極限 <InlineMath math="\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = L" /> が存在するとき：<br />
+                    正項級数 <InlineMath math="\sum a_n" /> において、比の極限 <InlineMath math="\displaystyle \lim_{n\to\infty} \frac{a_{n+1}}{a_n} = L" /> が存在するとき：<br />
                     <InlineMath math="L < 1 \implies" /> 収束する<br />
                     <InlineMath math="L > 1 \implies" /> 発散する（<InlineMath math="L = 1" /> のときは判定保留）
                 </p>
                 <p className="mt-4 text-slate-700 dark:text-slate-300 font-bold">[3. コーシーの根判定法（Root Test）]</p>
                 <p>
-                    正項級数 <InlineMath math="\sum a_n" /> において、極限 <InlineMath math="\limsup_{n\to\infty} \sqrt[n]{a_n} = R" /> または <InlineMath math="\lim_{n\to\infty} \sqrt[n]{a_n} = R" /> について：<br />
+                    正項級数 <InlineMath math="\sum a_n" /> において、極限 <InlineMath math="\displaystyle \limsup_{n\to\infty} \sqrt[n]{a_n} = R" /> または <InlineMath math="\displaystyle \lim_{n\to\infty} \sqrt[n]{a_n} = R" /> について：<br />
                     <InlineMath math="R < 1 \implies" /> 収束する<br />
                     <InlineMath math="R > 1 \implies" /> 発散する（<InlineMath math="R = 1" /> のときは判定保留）
                 </p>
@@ -178,11 +178,11 @@ export default function Section2_3_3_5() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.5-3 (コーシーの凝集判定法（Cauchy condensation test）)">
-                <p><InlineMath math="a_n \ge 0" /> が単調減少であるとき、<InlineMath math="\sum_{n=1}^\infty a_n" /> が収束することと <InlineMath math="\sum_{k=0}^\infty 2^k a_{2^k}" /> が収束することは同値である。</p>
+                <p><InlineMath math="a_n \ge 0" /> が単調減少であるとき、<InlineMath math="\displaystyle \sum_{n=1}^\infty a_n" /> が収束することと <InlineMath math="\displaystyle \sum_{k=0}^\infty 2^k a_{2^k}" /> が収束することは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>部分和 <InlineMath math="S_n = \sum_{j=1}^n a_j" /> と <InlineMath math="T_m = \sum_{k=0}^m 2^k a_{2^k}" /> を考える。<InlineMath math="a_n" /> が単調減少であるから、<InlineMath math="2^k \le n < 2^{k+1}" /> の <InlineMath math="2^k" /> 個の項は <InlineMath math="a_{2^k}" /> 以下であり、</p>
+                <p>部分和 <InlineMath math="\displaystyle S_n = \sum_{j=1}^n a_j" /> と <InlineMath math="\displaystyle T_m = \sum_{k=0}^m 2^k a_{2^k}" /> を考える。<InlineMath math="a_n" /> が単調減少であるから、<InlineMath math="2^k \le n < 2^{k+1}" /> の <InlineMath math="2^k" /> 個の項は <InlineMath math="a_{2^k}" /> 以下であり、</p>
                 <BlockMath math="S_{2^{m+1}-1} = \sum_{k=0}^m \sum_{n=2^k}^{2^{k+1}-1} a_n \le \sum_{k=0}^m 2^k a_{2^k} = T_m" />
                 <p className="mt-2">が成り立つ。また、<InlineMath math="2^{k-1} < n \le 2^k" /> の <InlineMath math="2^{k-1}" /> 個の項は <InlineMath math="a_{2^k}" /> 以上であるから、</p>
                 <BlockMath math="S_{2^m} \ge a_1 + \sum_{k=1}^m 2^{k-1}a_{2^k} \ge \dfrac{1}{2}T_m" />
@@ -204,7 +204,7 @@ export default function Section2_3_3_5() {
                 <p>
                     符号が交互に入れ替わる級数（交代級数）
                     <BlockMath math="\begin{aligned} \sum_{n=1}^\infty (-1)^{n-1} a_n &= a_1 - a_2 + a_3 - a_4 + \dots \\ &\quad (a_n > 0) \end{aligned}" />
-                    について、数列 <InlineMath math="a_n" /> が<strong>単調減少（<InlineMath math="a_{n+1} \le a_n" />）</strong>かつ<strong><InlineMath math="\lim_{n\to\infty} a_n = 0" /></strong>を満たすならば、この級数は収束する。
+                    について、数列 <InlineMath math="a_n" /> が<strong>単調減少（<InlineMath math="a_{n+1} \le a_n" />）</strong>かつ<strong><InlineMath math="\displaystyle \lim_{n\to\infty} a_n = 0" /></strong>を満たすならば、この級数は収束する。
                 </p>
                 <p className="mt-2">（例：調和級数 <InlineMath math="\sum \frac{1}{n}" /> は発散するが、交代調和級数</p>
                 <BlockMath math="\sum \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} \dots" />
@@ -221,11 +221,11 @@ export default function Section2_3_3_5() {
                     一方、偶数部分和を別の括りでまとめる。
                     <BlockMath math="\begin{aligned} S_{2m} &= a_1 - (a_2 - a_3) - (a_4 - a_5) - \\ 
                     &\quad \dots - (a_{2m-2} - a_{2m-1}) - a_{2m} \end{aligned}" />
-                    括弧の中身はすべて正であるから、全体として <InlineMath math="S_{2m} < a_1" />。上に有界な単調増加列であるため、単調収束定理より極限 <InlineMath math="S" /> を持つ（<InlineMath math="\lim_{m\to\infty} S_{2m} = S" />）。
+                    括弧の中身はすべて正であるから、全体として <InlineMath math="S_{2m} < a_1" />。上に有界な単調増加列であるため、単調収束定理より極限 <InlineMath math="S" /> を持つ（<InlineMath math="\displaystyle \lim_{m\to\infty} S_{2m} = S" />）。
                 </p>
                 <p className="mt-2">
                     奇数部分和について調べる。<InlineMath math="S_{2m+1} = S_{2m} + a_{2m+1}" /> である。<br />
-                    <InlineMath math="m \to \infty" /> とすると、<InlineMath math="S_{2m} \to S" /> であり、仮定から <InlineMath math="a_{2m+1} \to 0" /> なので、<InlineMath math="\lim_{m\to\infty} S_{2m+1} = S + 0 = S" />。<br />
+                    <InlineMath math="m \to \infty" /> とすると、<InlineMath math="S_{2m} \to S" /> であり、仮定から <InlineMath math="a_{2m+1} \to 0" /> なので、<InlineMath math="\displaystyle \lim_{m\to\infty} S_{2m+1} = S + 0 = S" />。<br />
                     偶数も奇数も同じ値 <InlineMath math="S" /> に収束するため、数列全体 <InlineMath math="S_n" /> は <InlineMath math="S" /> に収束する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -255,9 +255,9 @@ export default function Section2_3_3_5() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="S = \sum a_k" /> とし、<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="\sum_{k > N}|a_k| < \varepsilon" /> となる <InlineMath math="N" /> をとり、<InlineMath math="M" /> を</p>
+                <p><InlineMath math="S = \sum a_k" /> とし、<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="\displaystyle \sum_{k > N}|a_k| < \varepsilon" /> となる <InlineMath math="N" /> をとり、<InlineMath math="M" /> を</p>
                 <BlockMath math="\{\sigma(1), \dots, \sigma(M)\} \supseteq \{1, \dots, N\}" />
-                <p className="mt-2">となるようにとる。<InlineMath math="n \ge M" /> のとき、再配列の部分和 <InlineMath math="T_n = \sum_{j=1}^n a_{\sigma(j)}" /> と <InlineMath math="S_n = \sum_{k=1}^n a_k" /> はどちらも <InlineMath math="a_1, \dots, a_N" /> を含むので、その差には <InlineMath math="k > N" /> の項しか残らず、<InlineMath math="|T_n - S_n| \le 2\sum_{k > N}|a_k| < 2\varepsilon" /> となる。<InlineMath math="S_n \to S" /> であるから <InlineMath math="T_n \to S" /> である。</p>
+                <p className="mt-2">となるようにとる。<InlineMath math="n \ge M" /> のとき、再配列の部分和 <InlineMath math="\displaystyle T_n = \sum_{j=1}^n a_{\sigma(j)}" /> と <InlineMath math="\displaystyle S_n = \sum_{k=1}^n a_k" /> はどちらも <InlineMath math="a_1, \dots, a_N" /> を含むので、その差には <InlineMath math="k > N" /> の項しか残らず、<InlineMath math="\displaystyle |T_n - S_n| \le 2\sum_{k > N}|a_k| < 2\varepsilon" /> となる。<InlineMath math="S_n \to S" /> であるから <InlineMath math="T_n \to S" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

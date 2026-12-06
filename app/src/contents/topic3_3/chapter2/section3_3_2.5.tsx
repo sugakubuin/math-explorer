@@ -24,9 +24,9 @@ export default function EgorovsTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。正の整数 <InlineMath math="n, k" /> について</p>
                 <BlockMath math="E_{n,k} = \bigcup_{m \ge n} \Bigl\{|f_m - f| \ge \frac{1}{k}\Bigr\}" />
-                <p>とおく。<InlineMath math="k" /> を固定すると、<InlineMath math="E_{n,k}" /> は <InlineMath math="n" /> について減少し、Theorem 2.4-1 の証明と同じ理由で <InlineMath math="\bigcap_n E_{n,k} \subset N" /> である。<InlineMath math="\mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より <InlineMath math="\lim_n \mu(E_{n,k}) = 0" /> である。そこで各 <InlineMath math="k" /> について</p>
+                <p>とおく。<InlineMath math="k" /> を固定すると、<InlineMath math="E_{n,k}" /> は <InlineMath math="n" /> について減少し、Theorem 2.4-1 の証明と同じ理由で <InlineMath math="\displaystyle \bigcap_n E_{n,k} \subset N" /> である。<InlineMath math="\mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より <InlineMath math="\displaystyle \lim_n \mu(E_{n,k}) = 0" /> である。そこで各 <InlineMath math="k" /> について</p>
                 <BlockMath math="\mu(E_{n_k, k}) < \frac{\delta}{2^k}" />
-                <p>となる <InlineMath math="n_k" /> を選び、<InlineMath math="E = \bigcup_k E_{n_k, k}" /> とおく。劣加法性より <InlineMath math="\mu(E) < \sum_k \delta / 2^k = \delta" /> である。</p>
+                <p>となる <InlineMath math="n_k" /> を選び、<InlineMath math="\displaystyle E = \bigcup_k E_{n_k, k}" /> とおく。劣加法性より <InlineMath math="\displaystyle \mu(E) < \sum_k \delta / 2^k = \delta" /> である。</p>
                 <p><InlineMath math="x \in X \setminus E" /> ならば、すべての <InlineMath math="k" /> について <InlineMath math="x \notin E_{n_k, k}" /> なので、</p>
                 <BlockMath math="m \ge n_k \implies |f_m(x) - f(x)| < \frac{1}{k}" />
                 <p>である。<InlineMath math="n_k" /> は <InlineMath math="x" /> によらないので、<InlineMath math="\sup_{x \in X \setminus E} |f_m(x) - f(x)| \le 1/k" />（<InlineMath math="m \ge n_k" />）であり、<InlineMath math="X \setminus E" /> 上で一様収束する。</p>

@@ -48,7 +48,7 @@ export default function GreensTheoremProof() {
                 <p className="mt-2">である。一方、正の向きの境界 <InlineMath math="\partial D" /> は次の4つの部分からなる：下の境界 <InlineMath math="C_1" />（グラフ <InlineMath math="y = g_1(x)" /> を左から右へ）、右の線分 <InlineMath math="C_2" />（<InlineMath math="x = b" /> を下から上へ）、上の境界 <InlineMath math="C_3" />（グラフ <InlineMath math="y = g_2(x)" /> を右から左へ）、左の線分 <InlineMath math="C_4" />（<InlineMath math="x = a" /> を上から下へ）。<InlineMath math="C_2" />、<InlineMath math="C_4" /> は点に退化していてもよい。</p>
                 <p className="mt-2"><InlineMath math="C_2" />、<InlineMath math="C_4" /> 上では <InlineMath math="x" /> が一定なので <InlineMath math="x'(t) = 0" /> であり、<InlineMath math="P\,dx" /> の積分は <InlineMath math="0" /> である。<InlineMath math="C_1" /> を区分的に滑らかなパラメータ表示 <InlineMath math="(x(t), g_1(x(t)))" />（<InlineMath math="\alpha \le t \le \beta" />、<InlineMath math="x(\alpha) = a" />、<InlineMath math="x(\beta) = b" />）で表すと、<InlineMath math="x \mapsto P(x, g_1(x))" /> は連続なので、置換積分より</p>
                 <BlockMath math="\begin{aligned} \int_{C_1} P\,dx &= \int_\alpha^\beta P(x(t), g_1(x(t)))\,x'(t)\,dt \\ &= \int_a^b P(x, g_1(x))\,dx \end{aligned}" />
-                <p className="mt-2">である。同様に、<InlineMath math="C_3" /> は <InlineMath math="x" /> が <InlineMath math="b" /> から <InlineMath math="a" /> へ動くので <InlineMath math="\int_{C_3} P\,dx = -\int_a^b P(x, g_2(x))\,dx" /> である。よって</p>
+                <p className="mt-2">である。同様に、<InlineMath math="C_3" /> は <InlineMath math="x" /> が <InlineMath math="b" /> から <InlineMath math="a" /> へ動くので <InlineMath math="\displaystyle \int_{C_3} P\,dx = -\int_a^b P(x, g_2(x))\,dx" /> である。よって</p>
                 <BlockMath math="\begin{aligned} \oint_{\partial D} P\,dx &= \int_a^b \Big(P(x, g_1(x)) - P(x, g_2(x))\Big)\,dx \\ &= -\iint_D \frac{\partial P}{\partial y}\,dx\,dy \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -85,7 +85,7 @@ export default function GreensTheoremProof() {
             <ContentBox type="example" title="Example 4.2-2 (三角形での確認)">
                 <p>三角形 <InlineMath math="D = \{0 \le y \le x \le 1\}" /> で <InlineMath math="P = y^2" /> とする。左辺は</p>
                 <BlockMath math="\iint_D 2y\,dx\,dy = \int_0^1 \int_0^x 2y\,dy\,dx = \int_0^1 x^2\,dx = \frac{1}{3}" />
-                <p className="mt-2">である。境界は <InlineMath math="(0, 0) \to (1, 0) \to (1, 1) \to (0, 0)" /> とたどる。下の辺では <InlineMath math="P = 0" />、右の辺では <InlineMath math="dx = 0" /> である。斜辺 <InlineMath math="(1 - t, 1 - t)" />（<InlineMath math="0 \le t \le 1" />）では <InlineMath math="P\,dx = (1 - t)^2 \cdot (-1)\,dt" /> なので、<InlineMath math="\oint_{\partial D} P\,dx = -\int_0^1 (1 - t)^2\,dt = -1/3" /> である。よって <InlineMath math="-\oint_{\partial D} P\,dx = 1/3" /> となり、左辺と一致する。</p>
+                <p className="mt-2">である。境界は <InlineMath math="(0, 0) \to (1, 0) \to (1, 1) \to (0, 0)" /> とたどる。下の辺では <InlineMath math="P = 0" />、右の辺では <InlineMath math="dx = 0" /> である。斜辺 <InlineMath math="(1 - t, 1 - t)" />（<InlineMath math="0 \le t \le 1" />）では <InlineMath math="P\,dx = (1 - t)^2 \cdot (-1)\,dt" /> なので、<InlineMath math="\displaystyle \oint_{\partial D} P\,dx = -\int_0^1 (1 - t)^2\,dt = -1/3" /> である。よって <InlineMath math="\displaystyle -\oint_{\partial D} P\,dx = 1/3" /> となり、左辺と一致する。</p>
 
             </ContentBox>
 
@@ -105,7 +105,7 @@ export default function GreensTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="D_k" /> に Theorem 4.1-1 を適用して <InlineMath math="k = 1, \ldots, m" /> について加える。右辺の和は、<InlineMath math="D_i \cap D_j" /> が面積 <InlineMath math="0" /> の集合なので <InlineMath math="\iint_D" /> に等しい。左辺の和に現れる各 <InlineMath math="\partial D_k" /> は、<InlineMath math="\partial D" /> の一部と、他の小領域との共通の境界（切れ目）からなる。切れ目の曲線は隣り合う2つの小領域の境界に属し、それぞれの小領域を左手に見る向きでたどられるので、2回の線積分は互いに逆向きである。Proposition 3.3-1 (2) よりこれらは打ち消し合う。残るのは <InlineMath math="\partial D" /> の部分であり、そこでは各 <InlineMath math="D_k" /> の正の向きと <InlineMath math="D" /> の正の向きが一致するので、左辺の和は <InlineMath math="\oint_{\partial D}" /> に等しい。</p>
+                <p>各 <InlineMath math="D_k" /> に Theorem 4.1-1 を適用して <InlineMath math="k = 1, \ldots, m" /> について加える。右辺の和は、<InlineMath math="D_i \cap D_j" /> が面積 <InlineMath math="0" /> の集合なので <InlineMath math="\displaystyle \iint_D" /> に等しい。左辺の和に現れる各 <InlineMath math="\partial D_k" /> は、<InlineMath math="\partial D" /> の一部と、他の小領域との共通の境界（切れ目）からなる。切れ目の曲線は隣り合う2つの小領域の境界に属し、それぞれの小領域を左手に見る向きでたどられるので、2回の線積分は互いに逆向きである。Proposition 3.3-1 (2) よりこれらは打ち消し合う。残るのは <InlineMath math="\partial D" /> の部分であり、そこでは各 <InlineMath math="D_k" /> の正の向きと <InlineMath math="D" /> の正の向きが一致するので、左辺の和は <InlineMath math="\displaystyle \oint_{\partial D}" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -131,7 +131,7 @@ export default function GreensTheoremProof() {
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>縦線型領域では <InlineMath math="\iint_D P_y\,dx\,dy = -\oint_{\partial D} P\,dx" />、横線型領域では <InlineMath math="\iint_D Q_x\,dx\,dy = \oint_{\partial D} Q\,dy" /> が成り立ち、これらを組み合わせるとグリーンの定理が得られる。</li>
+                    <li>縦線型領域では <InlineMath math="\displaystyle \iint_D P_y\,dx\,dy = -\oint_{\partial D} P\,dx" />、横線型領域では <InlineMath math="\displaystyle \iint_D Q_x\,dx\,dy = \oint_{\partial D} Q\,dy" /> が成り立ち、これらを組み合わせるとグリーンの定理が得られる。</li>
                     <li>証明はフビニの定理と微分積分学の基本定理に帰着する。縦・横の線分上では <InlineMath math="dx = 0" /> や <InlineMath math="dy = 0" /> となって寄与しない。</li>
                     <li>単純領域に分割できる領域では、内部の切れ目上の線積分が打ち消し合うので、グリーンの定理が成り立つ。</li>
                 </ul>

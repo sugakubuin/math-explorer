@@ -2,47 +2,33 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_12_Chapter1() {
+export default function Exercises3_13_Chapter1() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        位相空間 <InlineMath math="X, Y" /> の間の 2 つの連続写像 <InlineMath math="f, g : X \to Y" /> が <b>ホモトピック（homotopic）</b> である（Definition 1.1-1）とは、どのような連続写像 <InlineMath math="H" /> が存在することか。
-                    </p>
+                    <p>連続写像 <InlineMath math="f, g : X \to Y" /> がホモトピックであることの定義を述べよ。また、<InlineMath math="f, g : \mathbb{R} \to \mathbb{R}^2" />、<InlineMath math="f(x) = (x, x^2)" />、<InlineMath math="g(x) = (x, 0)" /> がホモトピックであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.1-1 より、連続写像 <InlineMath math="H : X \times [0, 1] \to Y" /> が存在して、すべての <InlineMath math="x \in X" /> に対して
-                            <BlockMath math="H(x, 0) = f(x), \quad H(x, 1) = g(x)" />
-                            を満たすことをいう。
-                        </p>
+                        <p>連続写像 <InlineMath math="H : X \times [0, 1] \to Y" /> で <InlineMath math="H(x, 0) = f(x)" />、<InlineMath math="H(x, 1) = g(x)" /> を満たすものが存在するとき、<InlineMath math="f" /> と <InlineMath math="g" /> はホモトピックであるという（Definition 1.1-1）。</p>
+                        <p className="mt-4"><InlineMath math="H(x, t) = (x,\ (1 - t)x^2)" /> とおくと、<InlineMath math="H" /> は連続で、</p>
+                        <BlockMath math="H(x, 0) = (x, x^2) = f(x), \qquad H(x, 1) = (x, 0) = g(x)" />
+                        <p>を満たす。したがって <InlineMath math="f \simeq g" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        位相空間 <InlineMath math="X" /> が <b>可縮（contractible）</b> である（Definition 1.2-1）ことの定義を、ホモトピー同値の記号を用いて表せ。
-                    </p>
+                    <p>円周 <InlineMath math="S^1 \subset \mathbb{C}" /> の回転 <InlineMath math="R(z) = e^{i\pi/2} z = iz" /> が、恒等写像 <InlineMath math="\mathrm{id}_{S^1}" /> とホモトピックであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-1 より、<InlineMath math="X" /> がある一点空間 <InlineMath math="\{\mathrm{pt}\}" /> とホモトピー同値であること、すなわち
-                            <BlockMath math="X \simeq \{\mathrm{pt}\}" />
-                            を満たすことをいう。
-                        </p>
+                        <p><InlineMath math="H(z, t) = e^{i\pi t/2} z" /> とおく。<InlineMath math="|H(z, t)| = |z| = 1" /> であるから <InlineMath math="H" /> は <InlineMath math="S^1 \times [0, 1] \to S^1" /> の連続写像である。<InlineMath math="H(z, 0) = z" />、<InlineMath math="H(z, 1) = iz = R(z)" /> であるから、<InlineMath math="R \simeq \mathrm{id}_{S^1}" /> である（Example 1.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        位相空間 <InlineMath math="X" /> からその部分空間 <InlineMath math="A" /> への連続写像 <InlineMath math="r : X \to A" /> が <b>レトラクション</b> である（Definition 1.3-1）ための条件を述べよ。
-                    </p>
+                    <p>可縮空間の定義を述べよ。また、<InlineMath math="\mathbb{R}^2" /> の部分集合 <InlineMath math="X = (\mathbb{R} \times \{0\}) \cup (\{0\} \times \mathbb{R})" />（座標軸の和）が可縮であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-1 より、部分空間 <InlineMath math="A" /> 上のすべての点において恒等写像として振る舞うこと。すなわち
-                            <BlockMath math="\forall a \in A, \quad r(a) = a" />
-                            （または <InlineMath math="r|_A = \mathrm{id}_A" />）を満たすことである。
-                        </p>
+                        <p>恒等写像 <InlineMath math="\mathrm{id}_X" /> が定値写像とホモトピックであるとき、<InlineMath math="X" /> は可縮であるという（Definition 1.2-1、Proposition 1.2-1）。</p>
+                        <p className="mt-4"><InlineMath math="H(p, t) = (1 - t)p" /> とおく。<InlineMath math="p" /> が座標軸上にあれば <InlineMath math="(1 - t)p" /> も同じ軸上にあるから、<InlineMath math="H : X \times [0, 1] \to X" /> は連続写像である。<InlineMath math="H(p, 0) = p" />、<InlineMath math="H(p, 1) = (0, 0)" /> であるから、<InlineMath math="\mathrm{id}_X" /> は原点への定値写像とホモトピックで、<InlineMath math="X" /> は可縮である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,58 +37,34 @@ export default function Exercises3_12_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> 上で、2 つの連続写像 <InlineMath math="f, g : X \to \mathbb{R}^n" /> を結ぶ <b>直線ホモトピー</b> <InlineMath math="H(x, t)" />（Example 1.1-1）の定義式を記し、それが <InlineMath math="t=0" /> と <InlineMath math="t=1" /> で条件を満たすことを確認せよ。
-                    </p>
+                    <p>円柱 <InlineMath math="C = S^1 \times [0, 1]" /> が <InlineMath math="S^1" /> とホモトピー同値であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            直線ホモトピーの定義式は
-                            <BlockMath math="H(x, t) = (1-t)f(x) + tg(x)" />
-                            である。
-                        </p>
-                        <p>
-                            この式において <InlineMath math="t=0" /> を代入すると <InlineMath math="H(x, 0) = 1 \cdot f(x) + 0 \cdot g(x) = f(x)" /> となる。
-                            また、<InlineMath math="t=1" /> を代入すると <InlineMath math="H(x, 1) = 0 \cdot f(x) + 1 \cdot g(x) = g(x)" /> となり、確かにホモトピーの条件を満たす。
-                        </p>
+                        <p><InlineMath math="i : S^1 \to C" />、<InlineMath math="i(z) = (z, 0)" /> と <InlineMath math="r : C \to S^1" />、<InlineMath math="r(z, s) = z" /> を考える。<InlineMath math="r \circ i = \mathrm{id}_{S^1}" /> である。</p>
+                        <p className="mt-4"><InlineMath math="H((z, s), t) = (z,\ (1 - t)s)" /> は連続で、<InlineMath math="H(\cdot, 0) = \mathrm{id}_C" />、<InlineMath math="H((z, s), 1) = (z, 0) = (i \circ r)(z, s)" /> である。したがって <InlineMath math="i \circ r \simeq \mathrm{id}_C" /> で、<InlineMath math="i, r" /> はホモトピー同値を与える（Definition 1.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        可縮空間 <InlineMath math="X" /> 上の任意のループ（閉曲線）について、Proposition 1.2-1 はどのような性質が成り立つと主張しているか。
-                    </p>
+                    <p>連続写像 <InlineMath math="f_0 \simeq f_1 : X \to Y" /> と <InlineMath math="g_0 \simeq g_1 : Y \to Z" /> に対し、<InlineMath math="g_0 \circ f_0 \simeq g_1 \circ f_1" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 1.2-1 より、可縮空間上の任意のループは、<b>連続的に一点に縮めることができる</b>と主張している。
-                        </p>
+                        <p><InlineMath math="F : X \times [0, 1] \to Y" /> を <InlineMath math="f_0" /> から <InlineMath math="f_1" /> へのホモトピー、<InlineMath math="G : Y \times [0, 1] \to Z" /> を <InlineMath math="g_0" /> から <InlineMath math="g_1" /> へのホモトピーとする。<InlineMath math="K(x, t) = G(F(x, t), t)" /> は連続で、</p>
+                        <BlockMath math="K(x, 0) = g_0(f_0(x)), \qquad K(x, 1) = g_1(f_1(x))" />
+                        <p>を満たす。したがって <InlineMath math="g_0 \circ f_0 \simeq g_1 \circ f_1" /> である（Proposition 1.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        部分空間 <InlineMath math="A" /> が <InlineMath math="X" /> の <b>変形レトラクト</b> である（Definition 1.3-2）とは、レトラクション <InlineMath math="r : X \to A" /> と包含写像 <InlineMath math="\iota : A \hookrightarrow X" /> を用いてどのように定義されるか。
-                    </p>
+                    <p><InlineMath math="X" /> が可縮ならば、任意の空間 <InlineMath math="Y" /> に対し、連続写像 <InlineMath math="f, g : Y \to X" /> は、常にホモトピックであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-2 より、合成写像 <InlineMath math="\iota \circ r : X \to X" /> が、<InlineMath math="X" /> 上の恒等写像 <InlineMath math="\mathrm{id}_X" /> にホモトピックであること。
-                            すなわち、
-                            <BlockMath math="\iota \circ r \simeq \mathrm{id}_X" />
-                            が成り立つこととして定義される。
-                        </p>
+                        <p><InlineMath math="X" /> の恒等写像から点 <InlineMath math="c \in X" /> への定値写像 <InlineMath math="\kappa_c" /> へのホモトピーを <InlineMath math="H" /> とする（Proposition 1.2-1）。<InlineMath math="f = \mathrm{id}_X \circ f" /> は、<InlineMath math="K(y, t) = H(f(y), t)" /> により、定値写像 <InlineMath math="y \mapsto c" /> とホモトピックである。同様に <InlineMath math="g" /> も定値写像 <InlineMath math="y \mapsto c" /> とホモトピックである。ホモトピー関係は同値関係であるから（Proposition 1.1-1）、<InlineMath math="f \simeq g" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        円周 <InlineMath math="S^1" /> と一点空間 <InlineMath math="\{ \mathrm{pt} \}" /> はホモトピー同値か。結論と理由を簡潔に記せ（Example 1.2-2 参照）。
-                    </p>
+                    <p>単位円板 <InlineMath math="D^2" /> から、境界の円周 <InlineMath math="S^1" /> を除いた原点中心の穴あき円板 <InlineMath math="A = D^2 \setminus \{0\}" /> を考える。<InlineMath math="S^1" /> が <InlineMath math="A" /> の変形レトラクトであることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 1.2-2 より、<b>ホモトピー同値ではない</b>（可縮ではない）。
-                        </p>
-                        <p>
-                            理由は、<InlineMath math="S^1" /> を 1 周するループはどうやっても（<InlineMath math="S^1" /> の上を通る限り）一点に縮めることができないため、可縮空間の性質（Proposition 1.2-1）に矛盾するからである。
-                        </p>
+                        <p><InlineMath math="H(z, t) = (1 - t)z + t\,z/|z|" /> とおく。<InlineMath math="H(z, t) = (1 - t + t/|z|)\,z" /> で、括弧内は正であるから <InlineMath math="H(z, t) \ne 0" />、また <InlineMath math="|H(z, t)| = (1 - t)|z| + t \leqq 1" /> であるから、<InlineMath math="H : A \times [0, 1] \to A" /> は連続写像である。</p>
+                        <p className="mt-4"><InlineMath math="H(z, 0) = z" />、<InlineMath math="H(z, 1) = z/|z| \in S^1" />、<InlineMath math="z \in S^1" /> のとき <InlineMath math="H(z, t) = z" /> であるから、<InlineMath math="H" /> は <InlineMath math="A" /> から <InlineMath math="S^1" /> への変形レトラクションである（Definition 1.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -111,75 +73,27 @@ export default function Exercises3_12_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        連続写像の間のホモトピー関係 <InlineMath math="\simeq" /> が <b>対称律</b> を満たす（<InlineMath math="f \simeq g \implies g \simeq f" />）ことを、ホモトピー <InlineMath math="H(x, t)" /> を用いて証明せよ（Proposition 1.1-1）。
-                    </p>
+                    <p><InlineMath math="X" /> が可縮ならば、<InlineMath math="X" /> は弧状連結であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f \simeq g" /> であるため、連続写像 <InlineMath math="H : X \times [0, 1] \to Y" /> が存在して、
-                            <BlockMath math="H(x, 0) = f(x), \quad H(x, 1) = g(x)" />
-                            を満たす。
-                        </p>
-                        <p>
-                            ここで、新しい連続写像 <InlineMath math="\bar{H} : X \times [0, 1] \to Y" /> を
-                            <BlockMath math="\bar{H}(x, t) = H(x, 1-t)" />
-                            と定義する。
-                        </p>
-                        <p>
-                            このとき、
-                            <BlockMath math="\bar{H}(x, 0) = H(x, 1) = g(x)" />
-                            <BlockMath math="\bar{H}(x, 1) = H(x, 0) = f(x)" />
-                            となる。これにより、<InlineMath math="\bar{H}" /> は <InlineMath math="g" /> から <InlineMath math="f" /> へのホモトピーとなり、<InlineMath math="g \simeq f" /> が示された。
-                        </p>
+                        <p><InlineMath math="H : X \times [0, 1] \to X" /> を、<InlineMath math="H(x, 0) = x" />、<InlineMath math="H(x, 1) = c" /> を満たす連続写像とする（<InlineMath math="c \in X" />）。<InlineMath math="x \in X" /> に対し、<InlineMath math="t \mapsto H(x, t)" /> は <InlineMath math="x" /> から <InlineMath math="c" /> への連続な道である。したがって任意の 2 点 <InlineMath math="x, y" /> は、この道と、<InlineMath math="y" /> から <InlineMath math="c" /> への道の逆をたどることで結べる。よって <InlineMath math="X" /> は弧状連結である（Proposition 1.2-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        凸集合 <InlineMath math="C \subset \mathbb{R}^n" /> が <b>可縮空間</b> であることを、定値写像 <InlineMath math="c_{x_0}" /> と直線ホモトピーを用いて証明せよ（Example 1.2-1）。
-                    </p>
+                    <p>ホモトピー同値 <InlineMath math="f : X \to Y" /> と、<InlineMath math="Y" /> が弧状連結であるとする。<InlineMath math="X" /> が弧状連結であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="C" /> は空でない凸集合とする。ある点 <InlineMath math="x_0 \in C" /> を選ぶ。
-                        </p>
-                        <p>
-                            <InlineMath math="C" /> 上の恒等写像 <InlineMath math="\mathrm{id}_C(x) = x" /> と、定値写像 <InlineMath math="c_{x_0}(x) = x_0" /> を考える。
-                            ホモトピー <InlineMath math="H : C \times [0, 1] \to C" /> を直線ホモトピーとして、
-                            <BlockMath math="H(x, t) = (1-t)x + t x_0" />
-                            で定義する。
-                        </p>
-                        <p>
-                            <InlineMath math="C" /> は凸集合であるため、任意の <InlineMath math="x \in C" /> と <InlineMath math="t \in [0, 1]" /> に対し、この線分上の点はすべて <InlineMath math="C" /> に属する。したがって <InlineMath math="H" /> は well-defined な連続写像である。
-                        </p>
-                        <p>
-                            また、
-                            <BlockMath math="H(x, 0) = x = \mathrm{id}_C(x)" />
-                            <BlockMath math="H(x, 1) = x_0 = c_{x_0}(x)" />
-                            であるから、<InlineMath math="\mathrm{id}_C \simeq c_{x_0}" /> が成り立つ。Definition 1.2-1 より、<InlineMath math="C" /> は可縮である。
-                        </p>
+                        <p><InlineMath math="g : Y \to X" /> を、<InlineMath math="g \circ f \simeq \mathrm{id}_X" />、<InlineMath math="f \circ g \simeq \mathrm{id}_Y" /> を満たす連続写像とし、<InlineMath math="K : X \times [0, 1] \to X" /> を <InlineMath math="g \circ f" /> から <InlineMath math="\mathrm{id}_X" /> へのホモトピーとする。<InlineMath math="x, x' \in X" /> とする。<InlineMath math="Y" /> は弧状連結であるから、<InlineMath math="f(x)" /> から <InlineMath math="f(x')" /> への道 <InlineMath math="\sigma" /> がある。</p>
+                        <p className="mt-4">道 <InlineMath math="\alpha(t) = K(x, t)" /> は <InlineMath math="g(f(x))" /> から <InlineMath math="x" /> への道、<InlineMath math="\alpha'(t) = K(x', t)" /> は <InlineMath math="g(f(x'))" /> から <InlineMath math="x'" /> への道である。<InlineMath math="g \circ \sigma" /> は <InlineMath math="g(f(x))" /> から <InlineMath math="g(f(x'))" /> への道であるから、<InlineMath math="\bar{\alpha} * (g \circ \sigma) * \alpha'" /> は <InlineMath math="x" /> から <InlineMath math="x'" /> への道である。よって <InlineMath math="X" /> は弧状連結である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        部分空間 <InlineMath math="A" /> が <InlineMath math="X" /> の変形レトラクトであるとき、<InlineMath math="X" /> と <InlineMath math="A" /> は <b>ホモトピー同値</b>（<InlineMath math="X \simeq A" />）となることを証明せよ（Proposition 1.3-1）。
-                    </p>
+                    <p><InlineMath math="A \subset X" /> が <InlineMath math="X" /> のレトラクトで、<InlineMath math="X" /> がハウスドルフ空間であるとき、<InlineMath math="A" /> は <InlineMath math="X" /> の閉集合であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            変形レトラクトの定義より、レトラクション <InlineMath math="r : X \to A" /> と包含写像 <InlineMath math="\iota : A \hookrightarrow X" /> が存在して、
-                            <BlockMath math="\iota \circ r \simeq \mathrm{id}_X" />
-                            が成り立つ。
-                        </p>
-                        <p>
-                            一方で、レトラクションの性質より、部分空間 <InlineMath math="A" /> 上の任意の点 <InlineMath math="a \in A" /> に対して <InlineMath math="r(\iota(a)) = r(a) = a" /> である。
-                            すなわち、写像としての合成 <InlineMath math="r \circ \iota : A \to A" /> は <InlineMath math="A" /> 上の恒等写像そのものである。
-                            <BlockMath math="r \circ \iota = \mathrm{id}_A \implies r \circ \iota \simeq \mathrm{id}_A" />
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="r" /> と <InlineMath math="\iota" /> は互いにホモトピー逆写像となり、Definition 1.1-2 により <InlineMath math="X" /> と <InlineMath math="A" /> はホモトピー同値である。
-                        </p>
+                        <p><InlineMath math="r : X \to A" /> をレトラクション（<InlineMath math="r|_A = \mathrm{id}_A" />）とし、<InlineMath math="i : A \to X" /> を包含写像とする。<InlineMath math="i \circ r : X \to X" /> と <InlineMath math="\mathrm{id}_X" /> は、ともに <InlineMath math="X" /> から <InlineMath math="X" /> への連続写像である。</p>
+                        <p className="mt-4"><InlineMath math="A = \{x \in X : (i \circ r)(x) = x\}" /> である。実際、<InlineMath math="x \in A" /> ならば <InlineMath math="r(x) = x" />、逆に <InlineMath math="r(x) = x" /> ならば <InlineMath math="x = r(x) \in A" /> である。<InlineMath math="X" /> がハウスドルフであるとき、2 つの連続写像が一致する点の集合は、閉集合であるから（対角集合 <InlineMath math="\Delta \subset X \times X" /> が閉で、<InlineMath math="x \mapsto ((i \circ r)(x), x)" /> による <InlineMath math="\Delta" /> の逆像である）、<InlineMath math="A" /> は閉集合である（Proposition 1.3-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

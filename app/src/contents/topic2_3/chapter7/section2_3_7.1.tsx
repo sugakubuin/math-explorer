@@ -49,7 +49,7 @@ export default function PointwiseConvergence() {
             <ContentBox type="example" title={<span>Example 7.1-1 (<InlineMath math="x^n" /> の各点収束と連続性の喪失)</span>}>
                 <p>
                     閉区間 <InlineMath math="[0, 1]" /> 上で定義された連続関数の列 <InlineMath math="f_n(x) = x^n" /> （<InlineMath math="n = 1, 2, 3, \ldots" />）を考える。
-                    この関数列の各点極限 <InlineMath math="f(x) = \lim_{n \to \infty} x^n" /> を求めよ。
+                    この関数列の各点極限 <InlineMath math="\displaystyle f(x) = \lim_{n \to \infty} x^n" /> を求めよ。
                 </p>
                 <div className="mt-4 font-semibold">解答:</div>
                 <p className="mt-2">
@@ -58,11 +58,11 @@ export default function PointwiseConvergence() {
                 <ul className="list-disc list-inside space-y-2 mt-2">
                     <li>
                         <InlineMath math="0 \leq x < 1" /> の場合：<br />
-                        底の絶対値が1未満の等比数列の極限であるから、<InlineMath math="\lim_{n \to \infty} x^n = 0" />。
+                        底の絶対値が1未満の等比数列の極限であるから、<InlineMath math="\displaystyle \lim_{n \to \infty} x^n = 0" />。
                     </li>
                     <li>
                         <InlineMath math="x = 1" /> の場合：<br />
-                        常に <InlineMath math="1^n = 1" /> であるから、<InlineMath math="\lim_{n \to \infty} 1^n = 1" />。
+                        常に <InlineMath math="1^n = 1" /> であるから、<InlineMath math="\displaystyle \lim_{n \to \infty} 1^n = 1" />。
                     </li>
                 </ul>
                 <p className="mt-4">
@@ -80,7 +80,7 @@ export default function PointwiseConvergence() {
             </p>
             <p>
                 すなわち、各点収束する関数列において、「連続性」という良い性質は一般には保存されない（遺伝しない）ことが示されました。<br />
-                これは関数の極限と、点の極限（<InlineMath math="\lim_{x \to 1}" /> と <InlineMath math="\lim_{n \to \infty}" />）の<strong>交換法則が成り立たなかった</strong>ことを意味します。
+                これは関数の極限と、点の極限（<InlineMath math="\displaystyle \lim_{x \to 1}" /> と <InlineMath math="\displaystyle \lim_{n \to \infty}" />）の<strong>交換法則が成り立たなかった</strong>ことを意味します。
             </p>
             <BlockMath math="\lim_{x \to 1} \left( \lim_{n \to \infty} f_n(x) \right) = \lim_{x \to 1} f(x) = 0" />
             <BlockMath math="\lim_{n \to \infty} \left( \lim_{x \to 1} f_n(x) \right) = \lim_{n \to \infty} f_n(1) = 1" />
@@ -102,7 +102,7 @@ export default function PointwiseConvergence() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-3 (極限の繰り返しとディリクレ関数)">
-                <p><InlineMath math="g_{m,n}(x) = (\cos(m!\,\pi x))^{2n}" /> は連続関数である。<InlineMath math="f_m(x) = \lim_{n \to \infty}g_{m,n}(x)" /> とすると、<InlineMath math="m!\,x" /> が整数のとき <InlineMath math="|\cos(m!\,\pi x)| = 1" /> であるから <InlineMath math="f_m(x) = 1" />、そうでないとき <InlineMath math="|\cos(m!\,\pi x)| < 1" /> であるから <InlineMath math="f_m(x) = 0" /> である。ここで <InlineMath math="\lim_{m \to \infty}f_m(x)" /> を調べる。<InlineMath math="x = p/q" /> が有理数ならば、<InlineMath math="m \ge q" /> のとき <InlineMath math="m!\,x" /> は整数であるから <InlineMath math="f_m(x) = 1" /> となり、極限は <InlineMath math="1" /> である。<InlineMath math="x" /> が無理数ならば、どの <InlineMath math="m" /> についても <InlineMath math="m!\,x" /> は整数でないので <InlineMath math="f_m(x) = 0" /> であり、極限は <InlineMath math="0" /> である。したがって、連続関数 <InlineMath math="g_{m,n}" /> の極限を2回繰り返すことで、有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" /> となるディリクレ関数が得られる。</p>
+                <p><InlineMath math="g_{m,n}(x) = (\cos(m!\,\pi x))^{2n}" /> は連続関数である。<InlineMath math="\displaystyle f_m(x) = \lim_{n \to \infty}g_{m,n}(x)" /> とすると、<InlineMath math="m!\,x" /> が整数のとき <InlineMath math="|\cos(m!\,\pi x)| = 1" /> であるから <InlineMath math="f_m(x) = 1" />、そうでないとき <InlineMath math="|\cos(m!\,\pi x)| < 1" /> であるから <InlineMath math="f_m(x) = 0" /> である。ここで <InlineMath math="\displaystyle \lim_{m \to \infty}f_m(x)" /> を調べる。<InlineMath math="x = p/q" /> が有理数ならば、<InlineMath math="m \ge q" /> のとき <InlineMath math="m!\,x" /> は整数であるから <InlineMath math="f_m(x) = 1" /> となり、極限は <InlineMath math="1" /> である。<InlineMath math="x" /> が無理数ならば、どの <InlineMath math="m" /> についても <InlineMath math="m!\,x" /> は整数でないので <InlineMath math="f_m(x) = 0" /> であり、極限は <InlineMath math="0" /> である。したがって、連続関数 <InlineMath math="g_{m,n}" /> の極限を2回繰り返すことで、有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" /> となるディリクレ関数が得られる。</p>
             </ContentBox>
 
             <ContentBox type="remark" title="各点収束と極限の交換">

@@ -86,15 +86,15 @@ export default function MeasurableFunctionOperations() {
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (極限操作の可測性)">
                 <p><InlineMath math="f_n: X \to \overline{\mathbb{R}}" />（<InlineMath math="n = 1, 2, \dots" />）を拡張実数値可測関数とする。</p>
-                <p>(1) <InlineMath math="\sup_n f_n" />、<InlineMath math="\inf_n f_n" />、<InlineMath math="\limsup_n f_n" />、<InlineMath math="\liminf_n f_n" /> は可測である。</p>
-                <p>(2) すべての点で <InlineMath math="f_n(x)" /> が収束するならば、極限関数 <InlineMath math="\lim_n f_n" /> は可測である。</p>
+                <p>(1) <InlineMath math="\sup_n f_n" />、<InlineMath math="\inf_n f_n" />、<InlineMath math="\displaystyle \limsup_n f_n" />、<InlineMath math="\displaystyle \liminf_n f_n" /> は可測である。</p>
+                <p>(2) すべての点で <InlineMath math="f_n(x)" /> が収束するならば、極限関数 <InlineMath math="\displaystyle \lim_n f_n" /> は可測である。</p>
                 <p>(3) <InlineMath math="f_n(x)" /> が実数に収束する点 <InlineMath math="x" /> の集合は可測である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\sup_n f_n(x) > a" /> となるのは、ある <InlineMath math="n" /> で <InlineMath math="f_n(x) > a" /> となるときなので</p>
                 <BlockMath math="\Bigl\{\sup_n f_n > a\Bigr\} = \bigcup_{n=1}^\infty \{f_n > a\}" />
-                <p>は可測である。同様に <InlineMath math="\{\inf_n f_n < a\} = \bigcup_n \{f_n < a\}" /> であり、不等号を変えた同値条件（Definition 2.1-2）から <InlineMath math="\inf_n f_n" /> も可測である。上極限と下極限は</p>
+                <p>は可測である。同様に <InlineMath math="\displaystyle \{\inf_n f_n < a\} = \bigcup_n \{f_n < a\}" /> であり、不等号を変えた同値条件（Definition 2.1-2）から <InlineMath math="\inf_n f_n" /> も可測である。上極限と下極限は</p>
                 <BlockMath math="\begin{aligned} \limsup_{n \to \infty} f_n &= \inf_{n \ge 1} \sup_{k \ge n} f_k, \\ \liminf_{n \to \infty} f_n &= \sup_{n \ge 1} \inf_{k \ge n} f_k \end{aligned}" />
                 <p>と書けるので、上の結果を2回使えば可測である。</p>
                 <p>(2) 収束する点では <InlineMath math="\lim f_n = \limsup f_n" /> なので、(1) から従う。</p>

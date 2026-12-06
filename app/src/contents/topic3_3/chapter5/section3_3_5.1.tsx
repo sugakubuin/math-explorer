@@ -43,7 +43,7 @@ export default function ProductSigmaAlgebra() {
                 <p>であり、これは可測長方形である。また、点 <InlineMath math="(x, y)" /> が <InlineMath math="A \times B" /> に属さないのは、<InlineMath math="x \notin A" /> であるか、<InlineMath math="x \in A" /> かつ <InlineMath math="y \notin B" /> であるときなので</p>
                 <BlockMath math="(A \times B)^c = (A^c \times Y) \cup (A \times B^c)" />
                 <p>であり、右辺は互いに素な2つの可測長方形の和である。</p>
-                <p><InlineMath math="E = \bigcup_{i=1}^k R_i" />、<InlineMath math="F = \bigcup_{j=1}^l S_j" />（それぞれ互いに素な可測長方形の和）とすると、<InlineMath math="E \cap F = \bigcup_{i, j} (R_i \cap S_j)" /> は互いに素な可測長方形の有限和なので、<InlineMath math="\mathcal{R}" /> は有限個の共通部分で閉じている。よって <InlineMath math="E^c = \bigcap_{i} R_i^c" /> も <InlineMath math="\mathcal{R}" /> に属する。和集合は <InlineMath math="E \cup F = (E^c \cap F^c)^c" /> より <InlineMath math="\mathcal{R}" /> に属し、<InlineMath math="X \times Y \in \mathcal{R}" /> である。したがって <InlineMath math="\mathcal{R}" /> は有限加法族である。</p>
+                <p><InlineMath math="\displaystyle E = \bigcup_{i=1}^k R_i" />、<InlineMath math="\displaystyle F = \bigcup_{j=1}^l S_j" />（それぞれ互いに素な可測長方形の和）とすると、<InlineMath math="\displaystyle E \cap F = \bigcup_{i, j} (R_i \cap S_j)" /> は互いに素な可測長方形の有限和なので、<InlineMath math="\mathcal{R}" /> は有限個の共通部分で閉じている。よって <InlineMath math="\displaystyle E^c = \bigcap_{i} R_i^c" /> も <InlineMath math="\mathcal{R}" /> に属する。和集合は <InlineMath math="E \cup F = (E^c \cap F^c)^c" /> より <InlineMath math="\mathcal{R}" /> に属し、<InlineMath math="X \times Y \in \mathcal{R}" /> である。したがって <InlineMath math="\mathcal{R}" /> は有限加法族である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

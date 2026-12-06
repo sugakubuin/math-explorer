@@ -120,7 +120,7 @@ export default function CountableSets() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.2-2 (可算個の可算集合の和集合)">
-                <p>各 <InlineMath math="n \in \mathbb{N}" /> に対して <InlineMath math="A_n" /> が可算集合ならば、<InlineMath math="\bigcup_{n \in \mathbb{N}} A_n" /> も可算集合である。</p>
+                <p>各 <InlineMath math="n \in \mathbb{N}" /> に対して <InlineMath math="A_n" /> が可算集合ならば、<InlineMath math="\displaystyle \bigcup_{n \in \mathbb{N}} A_n" /> も可算集合である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -137,7 +137,7 @@ export default function CountableSets() {
             </p>
 
             <ContentBox type="example" title="Example 5.2-5 (有理数の別の表示)">
-                <p><InlineMath math="n \ge 1" /> に対して <InlineMath math="A_n = \{k/n \mid k \in \mathbb{Z}\}" /> は <InlineMath math="\mathbb{Z}" /> と対等であるから可算である。和集合 <InlineMath math="\bigcup_{n \ge 1} A_n" /> は、分母が <InlineMath math="n" /> の分数全体を集めたものであり <InlineMath math="\mathbb{Q}" /> に等しい。したがって命題からも <InlineMath math="\mathbb{Q}" /> が可算であることが従う。</p>
+                <p><InlineMath math="n \ge 1" /> に対して <InlineMath math="A_n = \{k/n \mid k \in \mathbb{Z}\}" /> は <InlineMath math="\mathbb{Z}" /> と対等であるから可算である。和集合 <InlineMath math="\displaystyle \bigcup_{n \ge 1} A_n" /> は、分母が <InlineMath math="n" /> の分数全体を集めたものであり <InlineMath math="\mathbb{Q}" /> に等しい。したがって命題からも <InlineMath math="\mathbb{Q}" /> が可算であることが従う。</p>
             </ContentBox>
 
             <p>

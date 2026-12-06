@@ -27,7 +27,7 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
                 <p>エルミート方程式 <InlineMath math="y'' - 2xy' + 2ny = 0" /> では <InlineMath math="p = -2x" />、<InlineMath math="q = 2n" /> は多項式なので、すべての点が通常点である。</p>
                 <p>ルジャンドル方程式 <InlineMath math="(1 - x^2)y'' - 2xy' + n(n+1)y = 0" /> を <InlineMath math="y''" /> について解くと</p>
                 <BlockMath math="p(x) = \frac{-2x}{1 - x^2}, \qquad q(x) = \frac{n(n+1)}{1 - x^2}" />
-                <p>である。これらは <InlineMath math="x = \pm 1" /> で定義されず、そこでは解析的でない。<InlineMath math="x = 0" /> では等比級数 <InlineMath math="\frac{1}{1 - x^2} = \sum_k x^{2k}" /> により展開でき、通常点である。この展開の収束半径は 1 である。</p>
+                <p>である。これらは <InlineMath math="x = \pm 1" /> で定義されず、そこでは解析的でない。<InlineMath math="x = 0" /> では等比級数 <InlineMath math="\displaystyle \frac{1}{1 - x^2} = \sum_k x^{2k}" /> により展開でき、通常点である。この展開の収束半径は 1 である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -41,7 +41,7 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 1.1-2 (<InlineMath math="y'' + y = 0" /> のべき級数解)</span>}>
-                <p><InlineMath math="y = \sum a_nx^n" /> とおくと、項別微分により <InlineMath math="y'' = \sum_{n\ge 0}(n+2)(n+1)a_{n+2}x^n" /> である。<InlineMath math="y'' + y = 0" /> の <InlineMath math="x^n" /> の係数を比較すると</p>
+                <p><InlineMath math="y = \sum a_nx^n" /> とおくと、項別微分により <InlineMath math="\displaystyle y'' = \sum_{n\ge 0}(n+2)(n+1)a_{n+2}x^n" /> である。<InlineMath math="y'' + y = 0" /> の <InlineMath math="x^n" /> の係数を比較すると</p>
                 <BlockMath math="a_{n+2} = -\frac{a_n}{(n+2)(n+1)}" />
                 <p>を得る。<InlineMath math="a_0 = 1" />、<InlineMath math="a_1 = 0" /> とすると <InlineMath math="a_{2k} = (-1)^k/(2k)!" />、奇数番目は 0 となり、<InlineMath math="y = \cos x" /> の級数である。<InlineMath math="a_0 = 0" />、<InlineMath math="a_1 = 1" /> とすると <InlineMath math="a_{2k+1} = (-1)^k/(2k+1)!" /> となり、<InlineMath math="y = \sin x" /> の級数である。</p>
             </ContentBox>

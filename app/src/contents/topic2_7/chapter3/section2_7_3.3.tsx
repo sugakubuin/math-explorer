@@ -96,7 +96,7 @@ export default function InfinitudeOfPrimes() {
 
             <ContentBox type="proof" title="Proof">
                 <p>この定理の完全な証明には、複素関数論と指標の理論を用いた解析的な手法が必要であり、本講義の範囲を大きく超える。ここでは証明の骨格だけを述べる。</p>
-                <p className="mt-2">ディリクレは、オイラーによる「素数の逆数の和 <InlineMath math="\sum 1/p" /> は発散する」という結果を精密化した。<InlineMath math="d" /> を法とする指標（ディリクレ指標）<InlineMath math="\chi" /> ごとに <InlineMath math="L" /> 関数 <InlineMath math="L(s, \chi) = \sum_{n=1}^{\infty} \chi(n) n^{-s}" /> を導入し、指標の直交性を使って、<InlineMath math="a + nd" /> の形の素数 <InlineMath math="p" /> についての和 <InlineMath math="\sum 1/p" /> を <InlineMath math="\log L(s, \chi)" /> の和として取り出す。核心は、自明でないすべての指標について <InlineMath math="L(1, \chi) \neq 0" /> を示すことであり、これによって <InlineMath math="s \to 1" /> のとき <InlineMath math="a + nd" /> の形の素数の逆数の和が発散することがわかる。和が発散するので、そのような素数は無限に存在する。詳細は 5-9 解析的数論で扱う。</p>
+                <p className="mt-2">ディリクレは、オイラーによる「素数の逆数の和 <InlineMath math="\sum 1/p" /> は発散する」という結果を精密化した。<InlineMath math="d" /> を法とする指標（ディリクレ指標）<InlineMath math="\chi" /> ごとに <InlineMath math="L" /> 関数 <InlineMath math="\displaystyle L(s, \chi) = \sum_{n=1}^{\infty} \chi(n) n^{-s}" /> を導入し、指標の直交性を使って、<InlineMath math="a + nd" /> の形の素数 <InlineMath math="p" /> についての和 <InlineMath math="\sum 1/p" /> を <InlineMath math="\log L(s, \chi)" /> の和として取り出す。核心は、自明でないすべての指標について <InlineMath math="L(1, \chi) \neq 0" /> を示すことであり、これによって <InlineMath math="s \to 1" /> のとき <InlineMath math="a + nd" /> の形の素数の逆数の和が発散することがわかる。和が発散するので、そのような素数は無限に存在する。詳細は 5-9 解析的数論で扱う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

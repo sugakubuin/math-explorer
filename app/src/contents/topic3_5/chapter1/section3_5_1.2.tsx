@@ -60,7 +60,7 @@ export default function RegularSingularPointsAndIndicialEquations() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.2-3 (指標方程式)">
-                <p><InlineMath math="x = 0" /> を確定特異点とし、<InlineMath math="p_0 = \lim_{x\to 0}xp(x)" />、<InlineMath math="q_0 = \lim_{x\to 0}x^2q(x)" /> とする。<InlineMath math="\rho" /> の 2 次方程式</p>
+                <p><InlineMath math="x = 0" /> を確定特異点とし、<InlineMath math="\displaystyle p_0 = \lim_{x\to 0}xp(x)" />、<InlineMath math="\displaystyle q_0 = \lim_{x\to 0}x^2q(x)" /> とする。<InlineMath math="\rho" /> の 2 次方程式</p>
                 <BlockMath math="F(\rho) = \rho(\rho - 1) + p_0\rho + q_0 = 0" />
                 <p>を<b>指標方程式</b>（決定方程式、indicial equation）といい、その根を<b>指標</b>（indicial root）という。</p>
             </ContentBox>
@@ -77,7 +77,7 @@ export default function RegularSingularPointsAndIndicialEquations() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.2-1 (フロベニウス級数の漸化式)">
-                <p><InlineMath math="x = 0" /> を確定特異点とし、<InlineMath math="y = x^\rho\sum_{n\ge 0}a_nx^n" />（<InlineMath math="x > 0" />）を形式的に代入する。<InlineMath math="F" /> を指標方程式の左辺とすると、方程式が満たされることは、すべての <InlineMath math="n \ge 0" /> で</p>
+                <p><InlineMath math="x = 0" /> を確定特異点とし、<InlineMath math="\displaystyle y = x^\rho\sum_{n\ge 0}a_nx^n" />（<InlineMath math="x > 0" />）を形式的に代入する。<InlineMath math="F" /> を指標方程式の左辺とすると、方程式が満たされることは、すべての <InlineMath math="n \ge 0" /> で</p>
                 <BlockMath math="\begin{aligned} &F(\rho + n)a_n \\ &= -\sum_{k=0}^{n-1}\big((\rho + k)p_{n-k} + q_{n-k}\big)a_k \end{aligned}" />
                 <p>が成り立つことと同値である。特に <InlineMath math="a_0 \neq 0" /> ならば <InlineMath math="F(\rho) = 0" />、すなわち <InlineMath math="\rho" /> は指標である。</p>
             </ContentBox>
@@ -85,7 +85,7 @@ export default function RegularSingularPointsAndIndicialEquations() {
             <ContentBox type="proof" title="Proof">
                 <p>方程式に <InlineMath math="x^2" /> を掛けると</p>
                 <BlockMath math="x^2y'' + (xp)\,xy' + (x^2q)\,y = 0" />
-                <p>となる。<InlineMath math="y = \sum a_nx^{\rho+n}" /> に対して <InlineMath math="xy' = \sum(\rho + n)a_nx^{\rho+n}" />、<InlineMath math="x^2y'' = \sum(\rho + n)(\rho + n - 1)a_nx^{\rho+n}" /> である。<InlineMath math="xp = \sum p_kx^k" /> との積の <InlineMath math="x^{\rho+n}" /> の係数は <InlineMath math="\sum_{k=0}^{n}(\rho + k)a_kp_{n-k}" />、<InlineMath math="x^2q" /> との積の係数は <InlineMath math="\sum_{k=0}^{n}a_kq_{n-k}" /> である。よって <InlineMath math="x^{\rho+n}" /> の係数は</p>
+                <p>となる。<InlineMath math="y = \sum a_nx^{\rho+n}" /> に対して <InlineMath math="xy' = \sum(\rho + n)a_nx^{\rho+n}" />、<InlineMath math="x^2y'' = \sum(\rho + n)(\rho + n - 1)a_nx^{\rho+n}" /> である。<InlineMath math="xp = \sum p_kx^k" /> との積の <InlineMath math="x^{\rho+n}" /> の係数は <InlineMath math="\displaystyle \sum_{k=0}^{n}(\rho + k)a_kp_{n-k}" />、<InlineMath math="x^2q" /> との積の係数は <InlineMath math="\displaystyle \sum_{k=0}^{n}a_kq_{n-k}" /> である。よって <InlineMath math="x^{\rho+n}" /> の係数は</p>
                 <BlockMath math="\begin{aligned} &(\rho + n)(\rho + n - 1)a_n \\ &+ \sum_{k=0}^{n}\big((\rho + k)p_{n-k} + q_{n-k}\big)a_k \end{aligned}" />
                 <p>である。和の <InlineMath math="k = n" /> の項 <InlineMath math="((\rho + n)p_0 + q_0)a_n" /> を第 1 項とまとめると <InlineMath math="F(\rho + n)a_n" /> になる。これが 0 であることが主張の等式である。<InlineMath math="n = 0" /> では右辺は空の和なので <InlineMath math="F(\rho)a_0 = 0" /> となり、<InlineMath math="a_0 \neq 0" /> なら <InlineMath math="F(\rho) = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

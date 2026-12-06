@@ -90,7 +90,7 @@ export default function Exercises2_5_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>位相空間 <InlineMath math="X" /> の連結部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が共通の点 <InlineMath math="p" /> を含むならば、和集合 <InlineMath math="A = \bigcup_\lambda A_\lambda" /> は連結であることを証明せよ。（Proposition 8.1-2 (1)）</p>
+                    <p>位相空間 <InlineMath math="X" /> の連結部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が共通の点 <InlineMath math="p" /> を含むならば、和集合 <InlineMath math="\displaystyle A = \bigcup_\lambda A_\lambda" /> は連結であることを証明せよ。（Proposition 8.1-2 (1)）</p>
                     <ExerciseSolution>
                         <p>Proposition 8.1-1 (3) より、<InlineMath math="A" /> から2点離散空間 <InlineMath math="\{0, 1\}" /> への任意の連続写像 <InlineMath math="g" /> が定数写像であることを示せばよい。</p>
                         <p className="mt-2">各 <InlineMath math="\lambda" /> について、制限 <InlineMath math="g|_{A_\lambda}: A_\lambda \to \{0, 1\}" /> は連続である（Proposition 3.3-2）。<InlineMath math="A_\lambda" /> は連結なので、Proposition 8.1-1 (3) より <InlineMath math="g|_{A_\lambda}" /> は定数であり、<InlineMath math="p \in A_\lambda" /> より、その値は <InlineMath math="g(p)" /> である。したがって、任意の <InlineMath math="x \in A" /> について、<InlineMath math="x \in A_\lambda" /> となる <InlineMath math="\lambda" /> をとれば <InlineMath math="g(x) = g(p)" /> である。よって <InlineMath math="g" /> は定数写像であり、<InlineMath math="A" /> は連結である。</p>

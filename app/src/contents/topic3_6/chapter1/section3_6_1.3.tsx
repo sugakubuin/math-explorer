@@ -24,9 +24,9 @@ export default function FirstVariation() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-1 (展開による計算)">
-                <p><InlineMath math="J[u] = \int_0^1 u^2\,dx" /> とする。展開すると</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u^2\,dx" /> とする。展開すると</p>
                 <BlockMath math="\begin{aligned} J[u + \varepsilon\eta] &= J[u] + 2\varepsilon\int_0^1 u\eta\,dx \\ &\quad + \varepsilon^2\int_0^1\eta^2\,dx \end{aligned}" />
-                <p>は <InlineMath math="\varepsilon" /> の 2 次式なので、<InlineMath math="\delta J[u; \eta] = 2\int_0^1 u\eta\,dx" /> である。たとえば <InlineMath math="u = 1" />、<InlineMath math="\eta = x(1 - x)" /> なら <InlineMath math="\delta J = 2 \cdot \frac{1}{6} = \frac{1}{3}" /> である。</p>
+                <p>は <InlineMath math="\varepsilon" /> の 2 次式なので、<InlineMath math="\displaystyle \delta J[u; \eta] = 2\int_0^1 u\eta\,dx" /> である。たとえば <InlineMath math="u = 1" />、<InlineMath math="\eta = x(1 - x)" /> なら <InlineMath math="\delta J = 2 \cdot \frac{1}{6} = \frac{1}{3}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -34,7 +34,7 @@ export default function FirstVariation() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.3-1 (積分汎関数の第一変分)">
-                <p><InlineMath math="F" /> が <InlineMath math="C^1" /> 級で、<InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> とする。<InlineMath math="u \in \mathcal{A}" />、<InlineMath math="\eta \in C^2_0[a, b]" /> に対して</p>
+                <p><InlineMath math="F" /> が <InlineMath math="C^1" /> 級で、<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" /> とする。<InlineMath math="u \in \mathcal{A}" />、<InlineMath math="\eta \in C^2_0[a, b]" /> に対して</p>
                 <BlockMath math="\delta J[u; \eta] = \int_a^b\big(F_u\eta + F_{u'}\eta'\big)\,dx" />
                 <p>が成り立つ。ここで <InlineMath math="F_u" />、<InlineMath math="F_{u'}" /> は <InlineMath math="(x, u(x), u'(x))" /> で評価する。</p>
             </ContentBox>
@@ -42,7 +42,7 @@ export default function FirstVariation() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\phi(\varepsilon) = J[u + \varepsilon\eta]" />、<InlineMath math="G(x, \varepsilon) = F(x, u + \varepsilon\eta, u' + \varepsilon\eta')" /> とおく。連鎖律から</p>
                 <BlockMath math="\begin{aligned} \frac{\partial G}{\partial\varepsilon} &= F_u(x, u + \varepsilon\eta, u' + \varepsilon\eta')\,\eta \\ &\quad + F_{u'}(x, u + \varepsilon\eta, u' + \varepsilon\eta')\,\eta' \end{aligned}" />
-                <p>である。<InlineMath math="F" /> が <InlineMath math="C^1" /> 級で <InlineMath math="u, u', \eta, \eta'" /> が連続なので、<InlineMath math="G" /> と <InlineMath math="\partial G/\partial\varepsilon" /> は <InlineMath math="[a, b] \times [-1, 1]" /> 上で連続である。有界閉区間上の積分では、このとき微分と積分の順序を交換できるので、<InlineMath math="\phi'(\varepsilon) = \int_a^b\partial G/\partial\varepsilon\,dx" /> である。<InlineMath math="\varepsilon = 0" /> とおけば主張を得る。</p>
+                <p>である。<InlineMath math="F" /> が <InlineMath math="C^1" /> 級で <InlineMath math="u, u', \eta, \eta'" /> が連続なので、<InlineMath math="G" /> と <InlineMath math="\partial G/\partial\varepsilon" /> は <InlineMath math="[a, b] \times [-1, 1]" /> 上で連続である。有界閉区間上の積分では、このとき微分と積分の順序を交換できるので、<InlineMath math="\displaystyle \phi'(\varepsilon) = \int_a^b\partial G/\partial\varepsilon\,dx" /> である。<InlineMath math="\varepsilon = 0" /> とおけば主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -74,7 +74,7 @@ export default function FirstVariation() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-3 (最小点は強極小)">
-                <p><InlineMath math="J[u] = \int_0^1 u'^2\,dx" />、<InlineMath math="u(0) = u(1) = 0" /> とする。すべての許容関数で <InlineMath math="J[v] \ge 0 = J[0]" /> なので、<InlineMath math="u = 0" /> は最小点である。最小点は、どんな <InlineMath math="\delta" /> に対しても近くの関数より値が小さいので、強極小であり、したがって弱極小でもある。</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'^2\,dx" />、<InlineMath math="u(0) = u(1) = 0" /> とする。すべての許容関数で <InlineMath math="J[v] \ge 0 = J[0]" /> なので、<InlineMath math="u = 0" /> は最小点である。最小点は、どんな <InlineMath math="\delta" /> に対しても近くの関数より値が小さいので、強極小であり、したがって弱極小でもある。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -103,11 +103,11 @@ export default function FirstVariation() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-4 (停留関数かどうかの判定)">
-                <p><InlineMath math="J[u] = \int_0^1 u'^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。Proposition 1.3-1 から <InlineMath math="\delta J[u; \eta] = 2\int_0^1 u'\eta'\,dx" /> である。</p>
-                <p>(1) <InlineMath math="u = x" /> では <InlineMath math="\delta J = 2\int_0^1\eta'\,dx = 2(\eta(1) - \eta(0)) = 0" /> なので停留関数である。</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'^2\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。Proposition 1.3-1 から <InlineMath math="\displaystyle \delta J[u; \eta] = 2\int_0^1 u'\eta'\,dx" /> である。</p>
+                <p>(1) <InlineMath math="u = x" /> では <InlineMath math="\displaystyle \delta J = 2\int_0^1\eta'\,dx = 2(\eta(1) - \eta(0)) = 0" /> なので停留関数である。</p>
                 <p>(2) <InlineMath math="u = x^2" />、<InlineMath math="\eta = \sin(\pi x)" /> では</p>
                 <BlockMath math="\begin{aligned} \delta J &= 2\int_0^1 2x \cdot \pi\cos(\pi x)\,dx \\ &= 4\pi \cdot \Big(-\frac{2}{\pi^2}\Big) = -\frac{8}{\pi} \end{aligned}" />
-                <p>である（<InlineMath math="\int_0^1 x\cos(\pi x)\,dx = -2/\pi^2" /> は部分積分で求まる）。0 でないので <InlineMath math="x^2" /> は停留関数でなく、Theorem 1.3-1 から極小でも極大でもない。実際、<InlineMath math="\varepsilon > 0" /> が小さければ <InlineMath math="J[x^2 + \varepsilon\eta] < J[x^2]" /> である。</p>
+                <p>である（<InlineMath math="\displaystyle \int_0^1 x\cos(\pi x)\,dx = -2/\pi^2" /> は部分積分で求まる）。0 でないので <InlineMath math="x^2" /> は停留関数でなく、Theorem 1.3-1 から極小でも極大でもない。実際、<InlineMath math="\varepsilon > 0" /> が小さければ <InlineMath math="J[x^2 + \varepsilon\eta] < J[x^2]" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

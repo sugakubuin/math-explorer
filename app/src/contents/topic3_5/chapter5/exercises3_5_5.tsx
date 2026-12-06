@@ -56,11 +56,11 @@ export default function Exercises3_5_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p><InlineMath math="f = 1" /> を <InlineMath math="(0, 1)" /> で <InlineMath math="\sin n\pi x" /> により展開し、パーセヴァルの等式を使って <InlineMath math="\sum_{k=0}^\infty\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}" /> を示せ。</p>
+                    <p><InlineMath math="f = 1" /> を <InlineMath math="(0, 1)" /> で <InlineMath math="\sin n\pi x" /> により展開し、パーセヴァルの等式を使って <InlineMath math="\displaystyle \sum_{k=0}^\infty\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\|\sin n\pi x\|^2 = 1/2" /> で、<InlineMath math="\int_0^1\sin n\pi x\,dx = (1 - (-1)^n)/(n\pi)" /> なので、係数は <InlineMath math="c_n = 4/(n\pi)" />（<InlineMath math="n" /> 奇数）、0（<InlineMath math="n" /> 偶数）である。パーセヴァルの等式（Theorem 5.4-1）から</p>
+                        <p><InlineMath math="\|\sin n\pi x\|^2 = 1/2" /> で、<InlineMath math="\displaystyle \int_0^1\sin n\pi x\,dx = (1 - (-1)^n)/(n\pi)" /> なので、係数は <InlineMath math="c_n = 4/(n\pi)" />（<InlineMath math="n" /> 奇数）、0（<InlineMath math="n" /> 偶数）である。パーセヴァルの等式（Theorem 5.4-1）から</p>
                         <BlockMath math="\sum_{n:\text{odd}}\frac{16}{n^2\pi^2}\cdot\frac{1}{2} = \int_0^11^2\,dx = 1" />
-                        <p>なので、<InlineMath math="\sum_{n:\text{odd}}1/n^2 = \pi^2/8" /> である。</p>
+                        <p>なので、<InlineMath math="\displaystyle \sum_{n:\text{odd}}1/n^2 = \pi^2/8" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -90,12 +90,12 @@ export default function Exercises3_5_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p><InlineMath math="n" /> を正の整数、<InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続関数とする。境界値問題 <InlineMath math="u'' + n^2\pi^2u = f" />、<InlineMath math="u(0) = u(1) = 0" /> が <InlineMath math="C^2" /> 解を持つならば <InlineMath math="\int_0^1f(x)\sin n\pi x\,dx = 0" /> であることを証明せよ。また、そのとき解は一意でないことを示せ。</p>
+                    <p><InlineMath math="n" /> を正の整数、<InlineMath math="f" /> を <InlineMath math="[0, 1]" /> 上の連続関数とする。境界値問題 <InlineMath math="u'' + n^2\pi^2u = f" />、<InlineMath math="u(0) = u(1) = 0" /> が <InlineMath math="C^2" /> 解を持つならば <InlineMath math="\displaystyle \int_0^1f(x)\sin n\pi x\,dx = 0" /> であることを証明せよ。また、そのとき解は一意でないことを示せ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（グリーンの公式）</b> <InlineMath math="\phi = \sin n\pi x" /> とおくと <InlineMath math="\phi'' + n^2\pi^2\phi = 0" />、<InlineMath math="\phi(0) = \phi(1) = 0" /> である。<InlineMath math="\ell[y] = y'' + n^2\pi^2y" /> について Theorem 5.2-1（<InlineMath math="p = 1" />、<InlineMath math="q = n^2\pi^2" />）を使うと</p>
                         <BlockMath math="\int_0^1(\ell[u]\phi - u\ell[\phi])\,dx = \Big[u'\phi - u\phi'\Big]_0^1" />
                         <p>である。</p>
-                        <p><b>Step 2（必要条件）</b> <InlineMath math="u, \phi" /> はともに両端で 0 なので右辺は 0 である。左辺は <InlineMath math="\ell[u] = f" />、<InlineMath math="\ell[\phi] = 0" /> から <InlineMath math="\int_0^1f\phi\,dx" /> に等しい。よって <InlineMath math="\int_0^1f(x)\sin n\pi x\,dx = 0" /> である。</p>
+                        <p><b>Step 2（必要条件）</b> <InlineMath math="u, \phi" /> はともに両端で 0 なので右辺は 0 である。左辺は <InlineMath math="\ell[u] = f" />、<InlineMath math="\ell[\phi] = 0" /> から <InlineMath math="\displaystyle \int_0^1f\phi\,dx" /> に等しい。よって <InlineMath math="\displaystyle \int_0^1f(x)\sin n\pi x\,dx = 0" /> である。</p>
                         <p><b>Step 3（非一意性）</b> <InlineMath math="u" /> が解なら、任意の定数 <InlineMath math="C" /> について <InlineMath math="u + C\sin n\pi x" /> も方程式と境界条件を満たす（<InlineMath math="\ell" /> の線形性）。よって解は一意でない（Example 5.4-4）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

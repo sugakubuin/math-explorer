@@ -110,7 +110,7 @@ export default function Exercises3_5_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={10}>
-                    <p><InlineMath math="c > 0" />、<InlineMath math="L > 0" /> とし、<InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="C^1" /> 級の関数で、<InlineMath math="u_t + cu_x = 0" />、<InlineMath math="u(0, t) = 0" />、<InlineMath math="u(x, 0) = 0" /> を満たすものとする。<InlineMath math="E(t) = \int_0^Lu(x, t)^2\,dx" /> を考えて、<InlineMath math="u \equiv 0" /> であることを証明せよ。また、この証明で右端 <InlineMath math="x = L" /> の境界条件が不要である理由を述べよ。</p>
+                    <p><InlineMath math="c > 0" />、<InlineMath math="L > 0" /> とし、<InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="C^1" /> 級の関数で、<InlineMath math="u_t + cu_x = 0" />、<InlineMath math="u(0, t) = 0" />、<InlineMath math="u(x, 0) = 0" /> を満たすものとする。<InlineMath math="\displaystyle E(t) = \int_0^Lu(x, t)^2\,dx" /> を考えて、<InlineMath math="u \equiv 0" /> であることを証明せよ。また、この証明で右端 <InlineMath math="x = L" /> の境界条件が不要である理由を述べよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（E の微分）</b> <InlineMath math="u" /> は <InlineMath math="C^1" /> 級なので積分記号下で微分でき、方程式を使うと</p>
                         <BlockMath math="\begin{aligned} E'(t) &= 2\int_0^Luu_t\,dx = -2c\int_0^Luu_x\,dx \\ &= -c\Big[u^2\Big]_{x=0}^{x=L} = -c\,u(L, t)^2 + c\,u(0, t)^2 \end{aligned}" />

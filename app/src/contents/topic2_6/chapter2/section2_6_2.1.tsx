@@ -21,7 +21,9 @@ export default function InitialValueProblems() {
                 <p><InlineMath math="D" /> を平面の部分集合、<InlineMath math="f : D \to \mathbb{R}" /> を連続関数とし、<InlineMath math="(x_0, y_0) \in D" /> とする。方程式と条件の組</p>
                 <BlockMath math="y' = f(x, y), \quad y(x_0) = y_0" />
                 <p className="mt-2">を<b>初期値問題（initial value problem, IVP）</b>または<b>コーシー問題（Cauchy problem）</b>といい、<InlineMath math="y(x_0) = y_0" /> を<b>初期条件（initial condition）</b>という。</p>
-                <p className="mt-2"><InlineMath math="x_0" /> を含む区間 <InlineMath math="I" /> 上の微分可能な関数 <InlineMath math="\phi" /> が、すべての <InlineMath math="x \in I" /> で <InlineMath math="(x, \phi(x)) \in D" /> かつ <InlineMath math="\phi'(x) = f(x, \phi(x))" /> をみたし、さらに <InlineMath math="\phi(x_0) = y_0" /> をみたすとき、<InlineMath math="\phi" /> をこの初期値問題の <InlineMath math="I" /> 上の<b>解</b>という。</p>
+                <p className="mt-2"><InlineMath math="x_0" /> を含む区間 <InlineMath math="I" /> 上の微分可能な関数 <InlineMath math="\phi" /> が、すべての <InlineMath math="x \in I" /> で <InlineMath math="(x, \phi(x)) \in D" /> かつ <InlineMath math="\phi'(x) = f(x, \phi(x))" /> をみたし、さらに</p>
+                <BlockMath math="\phi(x_0) = y_0" />
+                <p>をみたすとき、<InlineMath math="\phi" /> をこの初期値問題の <InlineMath math="I" /> 上の<b>解</b>という。</p>
 
             </ContentBox>
 

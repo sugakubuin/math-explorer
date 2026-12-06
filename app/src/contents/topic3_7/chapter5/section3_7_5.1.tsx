@@ -73,7 +73,7 @@ export default function ElementaryConditionalExpectation() {
             </p>
 
             <ContentBox type="example" title="Example 5.1-3 (ランダムな個数の和)">
-                <p>ある店に 1 日に来る客の数を <InlineMath math="N \sim \mathrm{Po}(\lambda)" />、<InlineMath math="i" /> 番目の客の購入額を <InlineMath math="X_i" /> とし、<InlineMath math="N, X_1, X_2, \ldots" /> は独立で、<InlineMath math="X_i" /> は平均 <InlineMath math="m" /> の同じ分布に従うとする。売上は <InlineMath math="S_N = \sum_{i=1}^N X_i" /> である。</p>
+                <p>ある店に 1 日に来る客の数を <InlineMath math="N \sim \mathrm{Po}(\lambda)" />、<InlineMath math="i" /> 番目の客の購入額を <InlineMath math="X_i" /> とし、<InlineMath math="N, X_1, X_2, \ldots" /> は独立で、<InlineMath math="X_i" /> は平均 <InlineMath math="m" /> の同じ分布に従うとする。売上は <InlineMath math="\displaystyle S_N = \sum_{i=1}^N X_i" /> である。</p>
                 <p><InlineMath math="n \ge 0" /> について、<InlineMath math="X_i" /> と <InlineMath math="1_{\{N = n\}}" /> は独立なので、Theorem 4.3-1 と期待値の線形性より</p>
                 <BlockMath math="E[S_N 1_{\{N = n\}}] = \sum_{i=1}^n E[X_i 1_{\{N = n\}}] = nm\,P(N = n)" />
                 <p>である。よって <InlineMath math="E[S_N \mid N] = Nm" /> となる。同様にして <InlineMath math="E|S_N| \le \lambda E|X_1| < \infty" /> もわかるので、Theorem 5.1-1 より</p>
@@ -135,11 +135,11 @@ export default function ElementaryConditionalExpectation() {
             </p>
 
             <ContentBox type="example" title="Example 5.1-6 (三角形上の一様分布)">
-                <p><InlineMath math="(X, Y)" /> が三角形 <InlineMath math="\{0 < x < y < 1\}" /> 上の一様分布（密度 2）に従うとする。<InlineMath math="f_Y(y) = \int_0^y 2\,dx = 2y" />（<InlineMath math="0 < y < 1" />）なので</p>
+                <p><InlineMath math="(X, Y)" /> が三角形 <InlineMath math="\{0 < x < y < 1\}" /> 上の一様分布（密度 2）に従うとする。<InlineMath math="\displaystyle f_Y(y) = \int_0^y 2\,dx = 2y" />（<InlineMath math="0 < y < 1" />）なので</p>
                 <BlockMath math="f_{X \mid Y}(x \mid y) = \frac{2}{2y} = \frac{1}{y} \quad (0 < x < y)" />
                 <p>である。つまり <InlineMath math="Y = y" /> のもとで <InlineMath math="X" /> は <InlineMath math="U(0, y)" /> に従い、<InlineMath math="E[X \mid Y] = Y/2" /> である。Proposition 5.1-1 より</p>
                 <BlockMath math="E[X] = E\Big[\frac{Y}{2}\Big] = \frac{1}{2}\int_0^1 y \cdot 2y\,dy = \frac{1}{3}" />
-                <p>である。周辺密度 <InlineMath math="f_X(x) = 2(1 - x)" /> から直接計算しても <InlineMath math="\int_0^1 2x(1 - x)\,dx = 1/3" /> となり、一致する。</p>
+                <p>である。周辺密度 <InlineMath math="f_X(x) = 2(1 - x)" /> から直接計算しても <InlineMath math="\displaystyle \int_0^1 2x(1 - x)\,dx = 1/3" /> となり、一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

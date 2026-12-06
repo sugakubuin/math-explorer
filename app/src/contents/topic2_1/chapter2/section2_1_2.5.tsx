@@ -121,8 +121,8 @@ export default function CoordinatesAndChangeOfBasis() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    ベクトル <InlineMath math="\boldsymbol{x}" /> を新しい基底 <InlineMath math="B'" /> で <InlineMath math="\boldsymbol{x} = \sum_{j=1}^n c_j' \boldsymbol{u}_j" /> と表す。<br />
-                    ここで、<InlineMath math="\boldsymbol{u}_j" /> を古い基底 <InlineMath math="B" /> の展開式 <InlineMath math="\boldsymbol{u}_j = \sum_{i=1}^n p_{ij} \boldsymbol{v}_i" /> で置き換える。
+                    ベクトル <InlineMath math="\boldsymbol{x}" /> を新しい基底 <InlineMath math="B'" /> で <InlineMath math="\displaystyle \boldsymbol{x} = \sum_{j=1}^n c_j' \boldsymbol{u}_j" /> と表す。<br />
+                    ここで、<InlineMath math="\boldsymbol{u}_j" /> を古い基底 <InlineMath math="B" /> の展開式 <InlineMath math="\displaystyle \boldsymbol{u}_j = \sum_{i=1}^n p_{ij} \boldsymbol{v}_i" /> で置き換える。
                 </p>
                 <BlockMath math="\boldsymbol{x} = \sum_{j=1}^n c_j' \left( \sum_{i=1}^n p_{ij} \boldsymbol{v}_i \right) = \sum_{i=1}^n \left( \sum_{j=1}^n p_{ij} c_j' \right) \boldsymbol{v}_i" />
                 <p>

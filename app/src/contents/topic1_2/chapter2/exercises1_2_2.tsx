@@ -77,14 +77,14 @@ export default function Exercises1_2_Chapter2() {
 
                 <ExerciseProblem chapterId="2" number={6}>
                     <p>次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to \infty} \frac{\log x}{x}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0+} x^x" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to \infty} \frac{\log x}{x}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \lim_{x \to 0+} x^x" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="0/0" /> 型なので、ロピタルの定理（Theorem 2.5-1）より</p>
                         <BlockMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} = \lim_{x \to 0} \frac{e^x - 1}{2x}" />
-                        <p className="mt-2">である。右辺も <InlineMath math="0/0" /> 型なので、もう一度適用して <InlineMath math="\lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="\infty/\infty" /> 型なので、ロピタルの定理より <InlineMath math="\lim_{x \to \infty} \frac{1/x}{1} = 0" /> である。</p>
+                        <p className="mt-2">である。右辺も <InlineMath math="0/0" /> 型なので、もう一度適用して <InlineMath math="\displaystyle \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\infty/\infty" /> 型なので、ロピタルの定理より <InlineMath math="\displaystyle \lim_{x \to \infty} \frac{1/x}{1} = 0" /> である。</p>
                         <p className="mt-4">(3) <InlineMath math="x^x = e^{x\log x}" /> である。<InlineMath math="x\log x" /> は <InlineMath math="0 \cdot \infty" /> 型で、<InlineMath math="x\log x = \frac{\log x}{1/x}" /> と変形してロピタルの定理を使うと</p>
                         <BlockMath math="\lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
                         <p className="mt-2">である（Example 2.5-3）。指数関数は連続なので（Proposition 1.4-1）、<InlineMath math="x^x \to e^0 = 1" /> である。</p>

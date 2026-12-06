@@ -8,7 +8,7 @@ export default function Exercises1_2_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>長方形領域上の二重積分に関するフビニの定理を述べよ。また、<InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq 2\}" /> として <InlineMath math="\iint_D (x + y)\,dx\,dy" /> を求めよ。</p>
+                    <p>長方形領域上の二重積分に関するフビニの定理を述べよ。また、<InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq 2\}" /> として <InlineMath math="\displaystyle \iint_D (x + y)\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x, y)" /> が長方形領域 <InlineMath math="D = \{(x, y) \mid a \leq x \leq b,\ c \leq y \leq d\}" /> 上で連続ならば、二重積分は累次積分で計算でき、積分の順序によらない（Theorem 6.1-1）。</p>
                         <BlockMath math="\begin{aligned} \iint_D f(x, y)\,dx\,dy &= \int_a^b \left(\int_c^d f(x, y)\,dy\right)dx \\ &= \int_c^d \left(\int_a^b f(x, y)\,dx\right)dy \end{aligned}" />
@@ -43,7 +43,7 @@ export default function Exercises1_2_Chapter6() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p><InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ x^2 \leq y \leq x\}" /> とする。<InlineMath math="\iint_D xy\,dx\,dy" /> を求めよ。</p>
+                    <p><InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ x^2 \leq y \leq x\}" /> とする。<InlineMath math="\displaystyle \iint_D xy\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="D" /> は縦線領域なので、<InlineMath math="y" /> から先に積分する（§6.1 備考）。</p>
                         <BlockMath math="\begin{aligned} \iint_D xy\,dx\,dy &= \int_0^1 x\Bigl[\frac{y^2}{2}\Bigr]_{x^2}^{x}dx \\ &= \frac{1}{2}\int_0^1 (x^3 - x^5)\,dx = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{24} \end{aligned}" />
@@ -62,7 +62,7 @@ export default function Exercises1_2_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p><InlineMath math="D = \{(x, y) \mid x^2 + y^2 \leq 4,\ x \geq 0,\ y \geq 0\}" /> とする。極座標を用いて <InlineMath math="\iint_D \sqrt{x^2 + y^2}\,dx\,dy" /> を求めよ。</p>
+                    <p><InlineMath math="D = \{(x, y) \mid x^2 + y^2 \leq 4,\ x \geq 0,\ y \geq 0\}" /> とする。極座標を用いて <InlineMath math="\displaystyle \iint_D \sqrt{x^2 + y^2}\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="D" /> は <InlineMath math="0 \leq r \leq 2" />、<InlineMath math="0 \leq \theta \leq \frac{\pi}{2}" /> に対応し、<InlineMath math="\sqrt{x^2 + y^2} = r" /> である。Proposition 6.4-1 より</p>
                         <BlockMath math="\iint_D \sqrt{x^2 + y^2}\,dx\,dy = \int_0^{\pi/2}\int_0^2 r \cdot r\,dr\,d\theta = \frac{\pi}{2} \cdot \frac{8}{3} = \frac{4\pi}{3}" />
@@ -71,7 +71,7 @@ export default function Exercises1_2_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p><InlineMath math="D" /> を 4 直線 <InlineMath math="x + y = 0" />、<InlineMath math="x + y = 2" />、<InlineMath math="x - y = -1" />、<InlineMath math="x - y = 1" /> で囲まれた領域とする。変数変換 <InlineMath math="u = x + y" />、<InlineMath math="v = x - y" /> を用いて <InlineMath math="\iint_D (x - y)^2e^{x+y}\,dx\,dy" /> を求めよ。</p>
+                    <p><InlineMath math="D" /> を 4 直線 <InlineMath math="x + y = 0" />、<InlineMath math="x + y = 2" />、<InlineMath math="x - y = -1" />、<InlineMath math="x - y = 1" /> で囲まれた領域とする。変数変換 <InlineMath math="u = x + y" />、<InlineMath math="v = x - y" /> を用いて <InlineMath math="\displaystyle \iint_D (x - y)^2e^{x+y}\,dx\,dy" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="D" /> は <InlineMath math="0 \leq u \leq 2" />、<InlineMath math="-1 \leq v \leq 1" /> に対応する。<InlineMath math="x = \frac{u + v}{2}" />、<InlineMath math="y = \frac{u - v}{2}" /> なので、ヤコビアン（Definition 6.3-1）は</p>
                         <BlockMath math="J = \det\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{pmatrix} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2}" />
@@ -89,7 +89,7 @@ export default function Exercises1_2_Chapter6() {
                     <p><InlineMath math="f" /> を区間 <InlineMath math="[0, 1]" /> 上の連続関数とするとき、次の等式が成り立つことを示せ。</p>
                     <BlockMath math="\int_0^1 \left(\int_0^x f(y)\,dy\right)dx = \int_0^1 (1 - y)f(y)\,dy" />
                     <ExerciseSolution>
-                        <p>左辺は、縦線領域 <InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq x\}" /> 上の二重積分 <InlineMath math="\iint_D f(y)\,dx\,dy" /> の累次積分である。同じ <InlineMath math="D" /> は横線領域 <InlineMath math="\{(x, y) \mid 0 \leq y \leq 1,\ y \leq x \leq 1\}" /> とも表せる。被積分関数は <InlineMath math="D" /> 上で連続なので、<InlineMath math="x" /> から先に積分してもよい（§6.1 備考）。よって</p>
+                        <p>左辺は、縦線領域 <InlineMath math="D = \{(x, y) \mid 0 \leq x \leq 1,\ 0 \leq y \leq x\}" /> 上の二重積分 <InlineMath math="\displaystyle \iint_D f(y)\,dx\,dy" /> の累次積分である。同じ <InlineMath math="D" /> は横線領域 <InlineMath math="\{(x, y) \mid 0 \leq y \leq 1,\ y \leq x \leq 1\}" /> とも表せる。被積分関数は <InlineMath math="D" /> 上で連続なので、<InlineMath math="x" /> から先に積分してもよい（§6.1 備考）。よって</p>
                         <BlockMath math="\begin{aligned} \iint_D f(y)\,dx\,dy &= \int_0^1 \left(\int_y^1 f(y)\,dx\right)dy \\ &= \int_0^1 (1 - y)f(y)\,dy \end{aligned}" />
                         <p className="mt-2">であり、等式が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

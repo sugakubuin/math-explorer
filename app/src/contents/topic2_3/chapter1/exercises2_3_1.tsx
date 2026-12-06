@@ -41,7 +41,7 @@ export default function Exercises2_3_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>有理数列 <InlineMath math="a_n = \sum_{k=1}^n \frac{1}{k^2}" /> がコーシー列であることを示せ。</p>
+                    <p>有理数列 <InlineMath math="\displaystyle a_n = \sum_{k=1}^n \frac{1}{k^2}" /> がコーシー列であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="m > n \geq 1" /> とする。<InlineMath math="k \geq 2" /> について <InlineMath math="\frac{1}{k^2} < \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}" /> なので</p>
                         <BlockMath math="\begin{aligned} |a_m - a_n| &= \sum_{k=n+1}^m \frac{1}{k^2} \\ &< \sum_{k=n+1}^m \left(\frac{1}{k - 1} - \frac{1}{k}\right) = \frac{1}{n} - \frac{1}{m} < \frac{1}{n} \end{aligned}" />

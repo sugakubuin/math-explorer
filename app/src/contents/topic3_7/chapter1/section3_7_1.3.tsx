@@ -35,7 +35,7 @@ export default function ProbabilityMeasures() {
             <ContentBox type="example" title="Example 1.3-2 (可算標本空間上の確率)">
                 <p><InlineMath math="\Omega = \{1, 2, \ldots\}" />、<InlineMath math="\mathcal{F} = 2^\Omega" /> とし、<InlineMath math="A \subset \Omega" /> に対して</p>
                 <BlockMath math="P(A) = \sum_{k \in A} 2^{-k}" />
-                <p>とおく。<InlineMath math="P(\Omega) = \sum_{k=1}^\infty 2^{-k} = 1" /> である。<InlineMath math="A_1, A_2, \ldots" /> が互いに素なら、<InlineMath math="\bigcup_n A_n" /> の元についての和は、各 <InlineMath math="A_n" /> の元の和を先に計算してから足しても同じである。非負の項の級数は、項の順序や括弧のつけ方によらず同じ値に収束するからである。よって <InlineMath math="\sigma" />-加法性が成り立ち、<InlineMath math="P" /> は確率測度である。この確率は、コインを投げて初めて表が出るまでの回数の分布（§2.3 の幾何分布）である。</p>
+                <p>とおく。<InlineMath math="\displaystyle P(\Omega) = \sum_{k=1}^\infty 2^{-k} = 1" /> である。<InlineMath math="A_1, A_2, \ldots" /> が互いに素なら、<InlineMath math="\displaystyle \bigcup_n A_n" /> の元についての和は、各 <InlineMath math="A_n" /> の元の和を先に計算してから足しても同じである。非負の項の級数は、項の順序や括弧のつけ方によらず同じ値に収束するからである。よって <InlineMath math="\sigma" />-加法性が成り立ち、<InlineMath math="P" /> は確率測度である。この確率は、コインを投げて初めて表が出るまでの回数の分布（§2.3 の幾何分布）である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-3 (区間上の一様な確率)">
@@ -62,7 +62,7 @@ export default function ProbabilityMeasures() {
 
             <ContentBox type="proposition" title="Proposition 1.3-1 (確率測度の基本性質)">
                 <p>(1) <InlineMath math="P(\emptyset) = 0" />。</p>
-                <p>(2) 有限加法性：<InlineMath math="A_1, \ldots, A_n" /> が互いに素なら <InlineMath math="P(\bigcup_{k=1}^n A_k) = \sum_{k=1}^n P(A_k)" />。</p>
+                <p>(2) 有限加法性：<InlineMath math="A_1, \ldots, A_n" /> が互いに素なら <InlineMath math="\displaystyle P(\bigcup_{k=1}^n A_k) = \sum_{k=1}^n P(A_k)" />。</p>
                 <p>(3) <InlineMath math="P(A^c) = 1 - P(A)" />。</p>
                 <p>(4) <InlineMath math="A \subset B" /> なら <InlineMath math="P(B \setminus A) = P(B) - P(A)" />、とくに <InlineMath math="P(A) \le P(B)" />（単調性）。</p>
                 <p>(5) 二事象の包除原理：<InlineMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />。</p>
@@ -71,14 +71,14 @@ export default function ProbabilityMeasures() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="A_n = \emptyset" />（すべての <InlineMath math="n" />）は互いに素なので、<InlineMath math="\sigma" />-加法性から <InlineMath math="P(\emptyset) = \sum_n P(\emptyset)" /> である。<InlineMath math="P(\emptyset)" /> は有限な非負の数なので、これは <InlineMath math="P(\emptyset) = 0" /> のときに限る。</p>
+                <p>(1) <InlineMath math="A_n = \emptyset" />（すべての <InlineMath math="n" />）は互いに素なので、<InlineMath math="\sigma" />-加法性から <InlineMath math="\displaystyle P(\emptyset) = \sum_n P(\emptyset)" /> である。<InlineMath math="P(\emptyset)" /> は有限な非負の数なので、これは <InlineMath math="P(\emptyset) = 0" /> のときに限る。</p>
                 <p>(2) <InlineMath math="k > n" /> で <InlineMath math="A_k = \emptyset" /> とおいて <InlineMath math="\sigma" />-加法性を使い、(1) を代入する。</p>
                 <p>(3) <InlineMath math="A" /> と <InlineMath math="A^c" /> は互いに素で和が <InlineMath math="\Omega" /> なので、(2) より <InlineMath math="P(A) + P(A^c) = P(\Omega) = 1" /> である。</p>
                 <p>(4) <InlineMath math="B = A \cup (B \setminus A)" /> は互いに素な和なので、<InlineMath math="P(B) = P(A) + P(B \setminus A)" /> である。<InlineMath math="P(B \setminus A) \ge 0" /> から単調性が従う。</p>
                 <p>(5) <InlineMath math="A \cup B = A \cup (B \setminus (A \cap B))" /> は互いに素な和であり、<InlineMath math="A \cap B \subset B" /> なので、(2) と (4) から</p>
                 <BlockMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />
                 <p>を得る。</p>
-                <p>(6) <InlineMath math="C_1 = A_1" />、<InlineMath math="C_n = A_n \setminus (A_1 \cup \cdots \cup A_{n-1})" />（<InlineMath math="n \ge 2" />）とおくと、<InlineMath math="C_n" /> は互いに素で、<InlineMath math="\bigcup_n C_n = \bigcup_n A_n" />、<InlineMath math="C_n \subset A_n" /> である。<InlineMath math="\sigma" />-加法性と単調性から</p>
+                <p>(6) <InlineMath math="C_1 = A_1" />、<InlineMath math="C_n = A_n \setminus (A_1 \cup \cdots \cup A_{n-1})" />（<InlineMath math="n \ge 2" />）とおくと、<InlineMath math="C_n" /> は互いに素で、<InlineMath math="\displaystyle \bigcup_n C_n = \bigcup_n A_n" />、<InlineMath math="C_n \subset A_n" /> である。<InlineMath math="\sigma" />-加法性と単調性から</p>
                 <BlockMath math="P\Big(\bigcup_n A_n\Big) = \sum_n P(C_n) \le \sum_n P(A_n)" />
                 <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -106,7 +106,7 @@ export default function ProbabilityMeasures() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 1" /> は自明で、<InlineMath math="n = 2" /> は Proposition 1.3-1 (5) である。<InlineMath math="n - 1" /> 個で成り立つとする。<InlineMath math="B = A_1 \cup \cdots \cup A_{n-1}" /> とおくと、二事象の場合より</p>
                 <BlockMath math="P(B \cup A_n) = P(B) + P(A_n) - P(B \cap A_n)" />
-                <p>である。ここで <InlineMath math="B \cap A_n = \bigcup_{k=1}^{n-1} (A_k \cap A_n)" /> なので、<InlineMath math="P(B)" /> と <InlineMath math="P(B \cap A_n)" /> の両方に帰納法の仮定を適用できる。<InlineMath math="P(B)" /> からは <InlineMath math="A_n" /> を含まない積の項が、<InlineMath math="-P(B \cap A_n)" /> からは <InlineMath math="A_n" /> を含む 2 個以上の積の項が符号 <InlineMath math="(-1)^{j-1}" /> つきで現れ、<InlineMath math="P(A_n)" /> は <InlineMath math="A_n" /> だけの項である。実際、<InlineMath math="P(B \cap A_n)" /> の展開で <InlineMath math="A_n" /> を除いて <InlineMath math="j - 1" /> 個の積になる項には符号 <InlineMath math="(-1)^{j-2}" /> がつくので、<InlineMath math="-1" /> 倍すると <InlineMath math="(-1)^{j-1}" /> になる。これらをあわせると、<InlineMath math="\{1, \ldots, n\}" /> の空でない部分集合すべてにわたる和となり、主張の式を得る。</p>
+                <p>である。ここで <InlineMath math="\displaystyle B \cap A_n = \bigcup_{k=1}^{n-1} (A_k \cap A_n)" /> なので、<InlineMath math="P(B)" /> と <InlineMath math="P(B \cap A_n)" /> の両方に帰納法の仮定を適用できる。<InlineMath math="P(B)" /> からは <InlineMath math="A_n" /> を含まない積の項が、<InlineMath math="-P(B \cap A_n)" /> からは <InlineMath math="A_n" /> を含む 2 個以上の積の項が符号 <InlineMath math="(-1)^{j-1}" /> つきで現れ、<InlineMath math="P(A_n)" /> は <InlineMath math="A_n" /> だけの項である。実際、<InlineMath math="P(B \cap A_n)" /> の展開で <InlineMath math="A_n" /> を除いて <InlineMath math="j - 1" /> 個の積になる項には符号 <InlineMath math="(-1)^{j-2}" /> がつくので、<InlineMath math="-1" /> 倍すると <InlineMath math="(-1)^{j-1}" /> になる。これらをあわせると、<InlineMath math="\{1, \ldots, n\}" /> の空でない部分集合すべてにわたる和となり、主張の式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -119,7 +119,7 @@ export default function ProbabilityMeasures() {
                 <BlockMath math="S_j = \binom{n}{j}\frac{(n-j)!}{n!} = \frac{1}{j!}" />
                 <p>である。包除原理より、少なくとも 1 通が正しく入る確率は</p>
                 <BlockMath math="P\Big(\bigcup_{i=1}^n A_i\Big) = \sum_{j=1}^n \frac{(-1)^{j-1}}{j!}" />
-                <p>となる。<InlineMath math="n \to \infty" /> のとき、指数関数の級数 <InlineMath math="e^{-1} = \sum_{j \ge 0} (-1)^j/j!" /> より、この値は <InlineMath math="1 - e^{-1} \approx 0.632" /> に収束する。<InlineMath math="n = 4" /> でもすでに <InlineMath math="1 - 1/2 + 1/6 - 1/24 = 0.625" /> である。</p>
+                <p>となる。<InlineMath math="n \to \infty" /> のとき、指数関数の級数 <InlineMath math="\displaystyle e^{-1} = \sum_{j \ge 0} (-1)^j/j!" /> より、この値は <InlineMath math="1 - e^{-1} \approx 0.632" /> に収束する。<InlineMath math="n = 4" /> でもすでに <InlineMath math="1 - 1/2 + 1/6 - 1/24 = 0.625" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -131,15 +131,15 @@ export default function ProbabilityMeasures() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (確率測度の連続性)">
-                <p>(1) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> ならば <InlineMath math="P\big(\bigcup_{n=1}^\infty A_n\big) = \lim_{n\to\infty} P(A_n)" />。</p>
-                <p>(2) <InlineMath math="B_1 \supset B_2 \supset \cdots" /> ならば <InlineMath math="P\big(\bigcap_{n=1}^\infty B_n\big) = \lim_{n\to\infty} P(B_n)" />。</p>
+                <p>(1) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> ならば <InlineMath math="\displaystyle P\big(\bigcup_{n=1}^\infty A_n\big) = \lim_{n\to\infty} P(A_n)" />。</p>
+                <p>(2) <InlineMath math="B_1 \supset B_2 \supset \cdots" /> ならば <InlineMath math="\displaystyle P\big(\bigcap_{n=1}^\infty B_n\big) = \lim_{n\to\infty} P(B_n)" />。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="A_0 = \emptyset" />、<InlineMath math="D_n = A_n \setminus A_{n-1}" /> とおく。<InlineMath math="D_n" /> は互いに素で、<InlineMath math="\bigcup_{k=1}^n D_k = A_n" />、<InlineMath math="\bigcup_{k=1}^\infty D_k = \bigcup_n A_n" /> である。<InlineMath math="\sigma" />-加法性と有限加法性から</p>
+                <p>(1) <InlineMath math="A_0 = \emptyset" />、<InlineMath math="D_n = A_n \setminus A_{n-1}" /> とおく。<InlineMath math="D_n" /> は互いに素で、<InlineMath math="\displaystyle \bigcup_{k=1}^n D_k = A_n" />、<InlineMath math="\displaystyle \bigcup_{k=1}^\infty D_k = \bigcup_n A_n" /> である。<InlineMath math="\sigma" />-加法性と有限加法性から</p>
                 <BlockMath math="\begin{aligned} P\Big(\bigcup_n A_n\Big) &= \sum_{k=1}^\infty P(D_k) = \lim_{n\to\infty} \sum_{k=1}^n P(D_k) \\ &= \lim_{n\to\infty} P(A_n) \end{aligned}" />
                 <p>を得る。</p>
-                <p>(2) <InlineMath math="A_n = B_n^c" /> は増加列で、ド・モルガンの法則より <InlineMath math="\bigcup_n A_n = (\bigcap_n B_n)^c" /> である。(1) と Proposition 1.3-1 (3) から</p>
+                <p>(2) <InlineMath math="A_n = B_n^c" /> は増加列で、ド・モルガンの法則より <InlineMath math="\displaystyle \bigcup_n A_n = (\bigcap_n B_n)^c" /> である。(1) と Proposition 1.3-1 (3) から</p>
                 <BlockMath math="1 - P\Big(\bigcap_n B_n\Big) = \lim_{n\to\infty} (1 - P(B_n))" />
                 <p>となり、主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -152,11 +152,11 @@ export default function ProbabilityMeasures() {
             <ContentBox type="example" title="Example 1.3-6 (1 点と可算集合の確率)">
                 <p>Example 1.3-3 の一様な確率 <InlineMath math="P" /> で、<InlineMath math="x \in [0,1]" /> を固定する。<InlineMath math="B_n = [x - 1/n, x + 1/n] \cap [0,1]" /> は減少列で、共通部分は <InlineMath math="\{x\}" /> である。<InlineMath math="P(B_n) \le 2/n" /> なので、Theorem 1.3-1 (2) より</p>
                 <BlockMath math="P(\{x\}) = \lim_{n\to\infty} P(B_n) = 0" />
-                <p>である。さらに可算集合 <InlineMath math="C = \{x_1, x_2, \ldots\}" /> については、<InlineMath math="\sigma" />-加法性から <InlineMath math="P(C) = \sum_k P(\{x_k\}) = 0" /> となる。たとえば <InlineMath math="[0,1]" /> から一様に選んだ数が有理数である確率は 0 である。</p>
+                <p>である。さらに可算集合 <InlineMath math="C = \{x_1, x_2, \ldots\}" /> については、<InlineMath math="\sigma" />-加法性から <InlineMath math="\displaystyle P(C) = \sum_k P(\{x_k\}) = 0" /> となる。たとえば <InlineMath math="[0,1]" /> から一様に選んだ数が有理数である確率は 0 である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-7 (永遠に表が出ない確率)">
-                <p>Example 1.1-3 のコインの無限回投げは、<InlineMath math="[0,1)" /> 上の一様な確率で実現できる。<InlineMath math="\omega \in [0,1)" /> の 2 進展開を <InlineMath math="\omega = 0.\omega_1\omega_2\cdots" />（有限で終わる展開を選ぶ）とし、<InlineMath math="\omega_k = 1" /> を「<InlineMath math="k" /> 回目に表」と読む。「最初の <InlineMath math="n" /> 回がすべて裏」は <InlineMath math="\omega_1 = \cdots = \omega_n = 0" />、すなわち <InlineMath math="B_n = [0, 2^{-n})" /> であり、<InlineMath math="P(B_n) = 2^{-n}" /> である。「永遠に表が出ない」事象は減少列の共通部分 <InlineMath math="\bigcap_n B_n = \{0\}" /> なので</p>
+                <p>Example 1.1-3 のコインの無限回投げは、<InlineMath math="[0,1)" /> 上の一様な確率で実現できる。<InlineMath math="\omega \in [0,1)" /> の 2 進展開を <InlineMath math="\omega = 0.\omega_1\omega_2\cdots" />（有限で終わる展開を選ぶ）とし、<InlineMath math="\omega_k = 1" /> を「<InlineMath math="k" /> 回目に表」と読む。「最初の <InlineMath math="n" /> 回がすべて裏」は <InlineMath math="\omega_1 = \cdots = \omega_n = 0" />、すなわち <InlineMath math="B_n = [0, 2^{-n})" /> であり、<InlineMath math="P(B_n) = 2^{-n}" /> である。「永遠に表が出ない」事象は減少列の共通部分 <InlineMath math="\displaystyle \bigcap_n B_n = \{0\}" /> なので</p>
                 <BlockMath math="P\Big(\bigcap_n B_n\Big) = \lim_{n\to\infty} 2^{-n} = 0" />
                 <p>である。したがって「いつかは表が出る」確率は 1 である。各桁が独立で表の確率 <InlineMath math="1/2" /> の試行の列になっていることは Example 4.2-4 で確かめる。</p>
             </ContentBox>
@@ -166,7 +166,7 @@ export default function ProbabilityMeasures() {
             </p>
 
             <ContentBox type="remark" title={<span>連続性と <InlineMath math="\sigma" />-加法性</span>}>
-                <p>Theorem 1.3-1 (1) の証明は、<InlineMath math="\sigma" />-加法性を有限加法性と極限に分けたものです。逆に、有限加法的な <InlineMath math="P" /> が (1) の連続性をもてば、互いに素な列 <InlineMath math="A_n" /> に対して <InlineMath math="\bigcup_{k \le n} A_k" /> が増加列なので、<InlineMath math="\sigma" />-加法性が導かれます。つまり、<InlineMath math="\sigma" />-加法性は「有限加法性 + 連続性」と同値です。確率論の極限定理は、ほとんどすべてこの連続性を出発点にしています。</p>
+                <p>Theorem 1.3-1 (1) の証明は、<InlineMath math="\sigma" />-加法性を有限加法性と極限に分けたものです。逆に、有限加法的な <InlineMath math="P" /> が (1) の連続性をもてば、互いに素な列 <InlineMath math="A_n" /> に対して <InlineMath math="\displaystyle \bigcup_{k \le n} A_k" /> が増加列なので、<InlineMath math="\sigma" />-加法性が導かれます。つまり、<InlineMath math="\sigma" />-加法性は「有限加法性 + 連続性」と同値です。確率論の極限定理は、ほとんどすべてこの連続性を出発点にしています。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.3 のまとめ">

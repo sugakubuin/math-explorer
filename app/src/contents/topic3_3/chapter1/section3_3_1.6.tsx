@@ -117,7 +117,7 @@ export default function MeasureCompletion() {
             <ContentBox type="example" title={<span>Example 1.6-3 (<InlineMath math="G_\delta" /> 集合による近似)</span>}>
                 <p><InlineMath math="A = \mathbb{Q}" /> とし、<InlineMath math="\mathbb{Q} = \{q_1, q_2, \dots\}" /> と並べる。各 <InlineMath math="n" /> について</p>
                 <BlockMath math="U_n = \bigcup_{k=1}^\infty \Bigl(q_k - \frac{1}{2^{k+2} n},\ q_k + \frac{1}{2^{k+2} n}\Bigr)" />
-                <p>とおくと、<InlineMath math="U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む開集合で、<InlineMath math="\lambda(U_n) \le \sum_k 2^{-k-1} / n = 1/(2n) < 1/n" /> である。<InlineMath math="G = \bigcap_n U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む <InlineMath math="G_\delta" /> 集合で、すべての <InlineMath math="n" /> について <InlineMath math="\lambda(G) \le \lambda(U_n) < 1/n" /> なので <InlineMath math="\lambda(G) = 0" />、したがって <InlineMath math="\lambda(G \setminus \mathbb{Q}) = 0" /> である。</p>
+                <p>とおくと、<InlineMath math="U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む開集合で、<InlineMath math="\displaystyle \lambda(U_n) \le \sum_k 2^{-k-1} / n = 1/(2n) < 1/n" /> である。<InlineMath math="\displaystyle G = \bigcap_n U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む <InlineMath math="G_\delta" /> 集合で、すべての <InlineMath math="n" /> について <InlineMath math="\lambda(G) \le \lambda(U_n) < 1/n" /> なので <InlineMath math="\lambda(G) = 0" />、したがって <InlineMath math="\lambda(G \setminus \mathbb{Q}) = 0" /> である。</p>
                 <p>なお <InlineMath math="G" /> は稠密な開集合の可算共通部分なので、ベールの範疇定理により非可算であることが知られている。したがって <InlineMath math="G \neq \mathbb{Q}" /> であり、差 <InlineMath math="G \setminus \mathbb{Q}" /> は空でないが測度は <InlineMath math="0" /> である。</p>
             </ContentBox>
 

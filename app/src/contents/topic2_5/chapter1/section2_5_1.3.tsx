@@ -47,7 +47,7 @@ export default function BaseOfTopology() {
                     集合 <InlineMath math="X" /> の部分集合族 <InlineMath math="\mathcal{B}" /> が、ある位相の開基となるための必要十分条件は以下の 2 つである：
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
-                    <li><InlineMath math="X = \bigcup_{B \in \mathcal{B}} B" /> （全体を覆える）</li>
+                    <li><InlineMath math="\displaystyle X = \bigcup_{B \in \mathcal{B}} B" /> （全体を覆える）</li>
                     <li><InlineMath math="B_1, B_2 \in \mathcal{B}" /> かつ <InlineMath math="x \in B_1 \cap B_2" /> ならば、<InlineMath math="x \in B_3 \subset B_1 \cap B_2" /> を満たす <InlineMath math="B_3 \in \mathcal{B}" /> が存在する。</li>
                 </ol>
             </ContentBox>
@@ -60,8 +60,8 @@ export default function BaseOfTopology() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        <InlineMath math="X \in \mathcal{O}" /> であるから、開基の定義より <InlineMath math="X = \bigcup_{B \in \mathcal{B}'} B" /> となる <InlineMath math="\mathcal{B}' \subset \mathcal{B}" /> が存在する。
-                        したがって、<InlineMath math="X = \bigcup_{B \in \mathcal{B}} B" /> が成り立つ（条件 1）。
+                        <InlineMath math="X \in \mathcal{O}" /> であるから、開基の定義より <InlineMath math="\displaystyle X = \bigcup_{B \in \mathcal{B}'} B" /> となる <InlineMath math="\mathcal{B}' \subset \mathcal{B}" /> が存在する。
+                        したがって、<InlineMath math="\displaystyle X = \bigcup_{B \in \mathcal{B}} B" /> が成り立つ（条件 1）。
                     </li>
                     <li>
                         <InlineMath math="B_1, B_2 \in \mathcal{B}" /> とすると、<InlineMath math="\mathcal{B} \subset \mathcal{O}" /> より <InlineMath math="B_1, B_2 \in \mathcal{O}" /> である。
@@ -87,7 +87,7 @@ export default function BaseOfTopology() {
                         <InlineMath math="U, V \in \mathcal{O}" /> とし、<InlineMath math="x \in U \cap V" /> とする。
                         定義より <InlineMath math="x \in B_U \subset U" /> および <InlineMath math="x \in B_V \subset V" /> となる <InlineMath math="B_U, B_V \in \mathcal{B}" /> が存在する。
                         条件 2 より、<InlineMath math="x \in B_x \subset B_U \cap B_V \subset U \cap V" /> を満たす <InlineMath math="B_x \in \mathcal{B}" /> が取れる。
-                        ゆえに <InlineMath math="U \cap V = \bigcup_{x \in U \cap V} B_x" /> となり、<InlineMath math="U \cap V \in \mathcal{O}" /> が示された。
+                        ゆえに <InlineMath math="\displaystyle U \cap V = \bigcup_{x \in U \cap V} B_x" /> となり、<InlineMath math="U \cap V \in \mathcal{O}" /> が示された。
                     </li>
                 </ul>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -122,9 +122,9 @@ export default function BaseOfTopology() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\mathcal{B}" /> が Theorem 1.3-1 の条件 1、2 を満たすとする。<InlineMath math="\mathcal{O}" /> が位相の公理を満たすことを確かめる。</p>
-                <p className="mt-2">(1) <InlineMath math="\emptyset" /> は空個の元の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。条件 1 より <InlineMath math="X = \bigcup_{B \in \mathcal{B}} B \in \mathcal{O}" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\mathcal{O}" /> の元の族 <InlineMath math="\{U_\alpha\}" /> について、各 <InlineMath math="U_\alpha" /> は <InlineMath math="\mathcal{B}" /> の部分族 <InlineMath math="\mathcal{B}_\alpha" /> の和集合である。このとき <InlineMath math="\bigcup_\alpha U_\alpha = \bigcup_\alpha \bigcup \mathcal{B}_\alpha" /> は、部分族 <InlineMath math="\bigcup_\alpha \mathcal{B}_\alpha" /> の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。</p>
-                <p className="mt-2">(3) <InlineMath math="U, V \in \mathcal{O}" /> とし、<InlineMath math="x \in U \cap V" /> をとる。<InlineMath math="x \in B_U \subset U" />、<InlineMath math="x \in B_V \subset V" /> をみたす <InlineMath math="B_U, B_V \in \mathcal{B}" /> がある。条件 2 より、<InlineMath math="x \in B_x \subset B_U \cap B_V \subset U \cap V" /> をみたす <InlineMath math="B_x \in \mathcal{B}" /> がある。したがって <InlineMath math="U \cap V = \bigcup_{x \in U \cap V} B_x \in \mathcal{O}" /> である。帰納法により、有限個の共通部分についても成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="\emptyset" /> は空個の元の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。条件 1 より <InlineMath math="\displaystyle X = \bigcup_{B \in \mathcal{B}} B \in \mathcal{O}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathcal{O}" /> の元の族 <InlineMath math="\{U_\alpha\}" /> について、各 <InlineMath math="U_\alpha" /> は <InlineMath math="\mathcal{B}" /> の部分族 <InlineMath math="\mathcal{B}_\alpha" /> の和集合である。このとき <InlineMath math="\displaystyle \bigcup_\alpha U_\alpha = \bigcup_\alpha \bigcup \mathcal{B}_\alpha" /> は、部分族 <InlineMath math="\displaystyle \bigcup_\alpha \mathcal{B}_\alpha" /> の和集合であるから <InlineMath math="\mathcal{O}" /> に属する。</p>
+                <p className="mt-2">(3) <InlineMath math="U, V \in \mathcal{O}" /> とし、<InlineMath math="x \in U \cap V" /> をとる。<InlineMath math="x \in B_U \subset U" />、<InlineMath math="x \in B_V \subset V" /> をみたす <InlineMath math="B_U, B_V \in \mathcal{B}" /> がある。条件 2 より、<InlineMath math="x \in B_x \subset B_U \cap B_V \subset U \cap V" /> をみたす <InlineMath math="B_x \in \mathcal{B}" /> がある。したがって <InlineMath math="\displaystyle U \cap V = \bigcup_{x \in U \cap V} B_x \in \mathcal{O}" /> である。帰納法により、有限個の共通部分についても成り立つ。</p>
                 <p className="mt-2">以上より <InlineMath math="\mathcal{O}" /> は位相であり、構成から <InlineMath math="\mathcal{B}" /> は <InlineMath math="\mathcal{O}" /> の開基である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -5,144 +5,128 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PropertiesOfFiniteFields() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                有限体（ガロア体とも呼ばれます）は、要素の個数が有限であるような体のことです。整数を素数 <InlineMath math="p" /> で割った余りの集合 <InlineMath math="\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}" /> が最も基本的な例ですが、体拡大の理論を用いることで、より大きく豊かな構造を持つ有限体を構成することができます。
+            <p className="leading-relaxed">
+                有限個の元からなる体（有限体）は、これまでに <InlineMath math="\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}" /> や 4 元体 <InlineMath math="\mathbb{F}_4" /> として現れました。この章では有限体を体論の道具で調べ、その構造を完全に決定します。この節ではまず、有限体の元の個数が素数の冪であること、乗法群が巡回群であること、そしてフロベニウス写像が自己同型になることを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限体の位数と標数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">素体と位数</h2>
 
-            <p>
-                有限体の要素数（位数）は任意の値をとれるわけではなく、非常に強い制約を受けます。
+            <p className="leading-relaxed">
+                どんな体も、<InlineMath math="1" /> から生成される最小の部分体を含みます。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 4.1-1 (有限体の位数は素数のべき)">
-                <p>
-                    有限体 <InlineMath math="\mathbb{F}_q" /> の位数 <InlineMath math="q" /> （要素の個数）は、必ずある素数 <InlineMath math="p" /> と正の整数 <InlineMath math="n \geq 1" /> を用いて
-                </p>
-                <BlockMath math="q = p^n" />
-                <p>
-                    の形で表される。このとき、体 <InlineMath math="\mathbb{F}_q" /> の標数は <InlineMath math="p" /> である。
-                </p>
+            <ContentBox type="definition" title="Definition 4.1-1 (素体)">
+                <p>体 <InlineMath math="F" /> のすべての部分体の共通部分は <InlineMath math="F" /> の部分体であり、<InlineMath math="F" /> の最小の部分体である。これを <InlineMath math="F" /> の<b>素体（prime field）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.1-1 (素体の例)">
+                <p>(1) <InlineMath math="\mathbb{Q}" /> の部分体は <InlineMath math="1" /> を含むので、<InlineMath math="1" /> から四則演算で得られる <InlineMath math="\mathbb{Q}" /> 全体を含む。よって <InlineMath math="\mathbb{Q}" /> の素体は <InlineMath math="\mathbb{Q}" /> 自身であり、<InlineMath math="\mathbb{R}" />、<InlineMath math="\mathbb{C}" />、<InlineMath math="\mathbb{Q}(\sqrt{2})" /> の素体も <InlineMath math="\mathbb{Q}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbb{F}_p(t)" /> の部分体は <InlineMath math="0, 1, 1 + 1, \ldots" /> を含むので <InlineMath math="\mathbb{F}_p" /> を含み、素体は <InlineMath math="\mathbb{F}_p" /> である。<InlineMath math="\mathbb{F}_4" /> の素体は <InlineMath math="\mathbb{F}_2 = \{0, 1\}" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                例で見たように、素体は標数によって <InlineMath math="\mathbb{Q}" /> か <InlineMath math="\mathbb{F}_p" /> のどちらかになります。このことから、有限体の元の個数が決まります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-1 (素体と有限体の位数)">
+                <p>(1) 体 <InlineMath math="F" /> の素体は、標数が 0 なら <InlineMath math="\mathbb{Q}" /> と、標数が素数 <InlineMath math="p" /> なら <InlineMath math="\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}" /> と同型である。</p>
+                <p className="mt-2">(2) 有限体 <InlineMath math="F" /> の標数は素数 <InlineMath math="p" /> であり、<InlineMath math="n = [F : \mathbb{F}_p]" /> とすると <InlineMath math="|F| = p^n" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    体は零因子を持たない整域であるため、その標数は必ず素数となる（もし合成数 <InlineMath math="m = ab" /> なら <InlineMath math="(a \cdot 1)(b \cdot 1) = 0" /> となり零因子ができてしまう）。この標数を <InlineMath math="p" /> とする。
-                </p>
-                <p>
-                    標数が <InlineMath math="p" /> であることから、<InlineMath math="\mathbb{F}_q" /> は素体として <InlineMath math="\mathbb{F}_p \cong \mathbb{Z}/p\mathbb{Z}" /> を部分体として含む。したがって、<InlineMath math="\mathbb{F}_q" /> は <InlineMath math="\mathbb{F}_p" /> 上のベクトル空間とみなせる。
-                </p>
-                <p>
-                    <InlineMath math="\mathbb{F}_q" /> は有限集合なので、このベクトル空間の次元は有限である。その次元を <InlineMath math="n = [\mathbb{F}_q : \mathbb{F}_p]" /> とおき、基底を <InlineMath math="\{e_1, \dots, e_n\}" /> とする。
-                </p>
-                <p>
-                    <InlineMath math="\mathbb{F}_q" /> の任意の元は <InlineMath math="c_1 e_1 + \cdots + c_n e_n" /> （各 <InlineMath math="c_i \in \mathbb{F}_p" />）と一意に表される。係数 <InlineMath math="c_i" /> の選び方はそれぞれ <InlineMath math="p" /> 通りあるため、全体の元の個数は <InlineMath math="\underbrace{p \times p \times \cdots \times p}_{n\text{回}} = p^n" /> となる。よって <InlineMath math="q = p^n" /> である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) 環準同型 <InlineMath math="\iota : \mathbb{Z} \to F" />、<InlineMath math="k \mapsto k \cdot 1" /> を考える。<InlineMath math="F" /> は整域なので、標数は 0 か素数 <InlineMath math="p" /> である（3-9 環論 Proposition 2.4-2）。標数 <InlineMath math="p" /> なら <InlineMath math="\ker \iota = p\mathbb{Z}" /> で、像は <InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> と同型な体である。標数 0 なら <InlineMath math="\iota" /> は単射で、商体の普遍性（3-9 環論 Theorem 4.3-2）により単射 <InlineMath math="\mathbb{Q} \to F" /> に延長される。どちらの場合も、像は <InlineMath math="1" /> を含むすべての部分体に含まれ、それ自身が部分体なので、素体に等しい。</p>
+                <p className="mt-2">(2) 標数 0 なら (1) より <InlineMath math="F" /> は <InlineMath math="\mathbb{Q}" /> と同型な無限部分体を含むので、有限体の標数は素数 <InlineMath math="p" /> である。<InlineMath math="F" /> は素体 <InlineMath math="\mathbb{F}_p" /> 上の有限次元ベクトル空間なので、基底 <InlineMath math="e_1, \ldots, e_n" /> をとると、元は <InlineMath math="\sum c_i e_i" />（<InlineMath math="c_i \in \mathbb{F}_p" />）と一意に書ける。よって <InlineMath math="|F| = p^n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.1-1 (F_4 の構成と乗法表)">
-                <p>
-                    位数 4 の有限体 <InlineMath math="\mathbb{F}_4" /> を構成してみよう。<InlineMath math="4 = 2^2" /> なので、<InlineMath math="\mathbb{F}_2" /> の2次拡大として構成する。
-                </p>
-                <p>
-                    <InlineMath math="\mathbb{F}_2[x]" /> において、2次多項式 <InlineMath math="x^2+x+1" /> は根を持たない（<InlineMath math="0^2+0+1=1" />、<InlineMath math="1^2+1+1=1" />）ため既約である。よって、剰余環
-                </p>
-                <BlockMath math="\mathbb{F}_4 = \mathbb{F}_2[x]/(x^2+x+1)" />
-                <p>
-                    は体をなす。<InlineMath math="\alpha = x \pmod{x^2+x+1}" /> とおくと、<InlineMath math="\alpha^2 = \alpha + 1" />（標数2なので <InlineMath math="-1 = 1" />）を満たす。
-                </p>
-                <p>
-                    <InlineMath math="\mathbb{F}_4" /> の元は <InlineMath math="\{0, 1, \alpha, \alpha+1\}" /> の4つである。乗法表の一部を計算すると：
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="\alpha \cdot \alpha = \alpha^2 = \alpha + 1" /></li>
-                    <li><InlineMath math="\alpha \cdot (\alpha+1) = \alpha^2 + \alpha = (\alpha+1) + \alpha = 2\alpha + 1 = 1" /></li>
-                </ul>
-                <p>
-                    となり、<InlineMath math="\alpha" /> と <InlineMath math="\alpha+1" /> が互いに逆元であることがわかる。
-                </p>
+            <p className="leading-relaxed">
+                4 元体の演算表を書き、位数の制約を確かめます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.1-2 (<InlineMath math="\mathbb{F}_4" /> の演算と位数 6 の体)</span>}>
+                <p>(1) <InlineMath math="\mathbb{F}_4 = \mathbb{F}_2[x]/(x^2 + x + 1) = \{0, 1, \omega, \omega + 1\}" />（<InlineMath math="\omega^2 = \omega + 1" />）では、加法は係数ごとに法 2 で計算し、<InlineMath math="x + x = 0" /> である。乗法は</p>
+                <BlockMath math="\omega \cdot \omega = \omega + 1, \quad \omega(\omega + 1) = 1, \quad (\omega + 1)^2 = \omega" />
+                <p>で決まる。<InlineMath math="[\mathbb{F}_4 : \mathbb{F}_2] = 2" /> で、<InlineMath math="|\mathbb{F}_4| = 2^2" /> は Proposition 4.1-1 と一致する。</p>
+                <p className="mt-2">(2) <InlineMath math="6" /> は素数の冪でないので、6 個の元からなる体は存在しない。同様に 10、12、15 個の元からなる体も存在しない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">フロベニウス写像</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">乗法群とフロベニウス自己同型</h2>
 
-            <p>
-                正標数の体においてのみ存在する、非常に特別な自己同型写像があります。これが有限体の構造を決定づける鍵となります。
+            <p className="leading-relaxed">
+                有限体の <InlineMath math="0" /> でない元は、乗法について有限群をなします。3-9 環論で示した「体の乗法群の有限部分群は巡回群」という定理から、その構造がわかります。
             </p>
 
-            <ContentBox type="definition" title="Definition 4.1-1 (フロベニウス写像)">
-                <p>
-                    標数が <InlineMath math="p > 0" /> の体 <InlineMath math="F" /> 上の写像 <InlineMath math="\phi : F \to F" /> を次のように定義する。
-                </p>
-                <BlockMath math="\phi(a) = a^p" />
-                <p>
-                    これを<strong>フロベニウス写像（Frobenius map）</strong>という。<InlineMath math="F" /> が有限体のとき、これは全単射な体の自己同型（フロベニウス自己同型）となる。
-                </p>
-            </ContentBox>
-
-            <p>
-                単なる <InlineMath math="p" /> 乗の操作が、なぜ足し算を保つ「準同型写像」になるのでしょうか。そこには二項定理の魔法があります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.1-2 (フロベニウスは体同型)">
-                <p>
-                    フロベニウス写像 <InlineMath math="\phi(a) = a^p" /> は環準同型である。すなわち、任意の <InlineMath math="a, b \in F" /> に対して次が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside mt-2">
-                    <li><InlineMath math="\phi(a+b) = \phi(a) + \phi(b)" /> 、つまり <InlineMath math="(a+b)^p = a^p + b^p" />（標数 <InlineMath math="p" /> の「一年生の夢（Freshman's dream）」）</li>
-                    <li><InlineMath math="\phi(ab) = \phi(a)\phi(b)" /> 、つまり <InlineMath math="(ab)^p = a^p b^p" /></li>
-                </ol>
+            <ContentBox type="proposition" title="Proposition 4.1-2 (有限体の乗法群)">
+                <p><InlineMath math="F" /> を <InlineMath math="q" /> 個の元からなる有限体とする。</p>
+                <p className="mt-2">(1) <InlineMath math="F^\times = F \setminus \{0\}" /> は位数 <InlineMath math="q - 1" /> の巡回群である。</p>
+                <p className="mt-2">(2) すべての <InlineMath math="a \in F" /> について <InlineMath math="a^q = a" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="F[x]" /> において次が成り立つ。</p>
+                <BlockMath math="x^q - x = \prod_{a \in F} (x - a)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (2) は可換環の性質から明らかである。<InlineMath math="(ab)^p = abab\cdots ab = (a\cdots a)(b\cdots b) = a^p b^p" />。
-                </p>
-                <p>
-                    (1) を示す。二項定理により、
-                </p>
-                <BlockMath math="(a+b)^p = \sum_{k=0}^p \binom{p}{k} a^k b^{p-k}" />
-                <p>
-                    となる。ここで二項係数 <InlineMath math="\binom{p}{k} = \frac{p!}{k!(p-k)!}" /> について、<InlineMath math="0 < k < p" /> の範囲では分子に素数 <InlineMath math="p" /> が含まれるが分母には <InlineMath math="p" /> が含まれないため、この値は必ず <InlineMath math="p" /> の倍数になる。
-                </p>
-                <p>
-                    体 <InlineMath math="F" /> の標数は <InlineMath math="p" /> なので、<InlineMath math="p" /> の倍数である係数はすべて <InlineMath math="F" /> において <InlineMath math="0" /> になる。したがって、両端の項（<InlineMath math="k=0, p" />）だけが生き残り、
-                </p>
-                <BlockMath math="(a+b)^p = a^p + b^p" />
-                <p>
-                    が得られる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) は 3-9 環論 Corollary 11.4-2（体の乗法群の有限部分群は巡回群）による。</p>
+                <p className="mt-2">(2) <InlineMath math="a \neq 0" /> なら、ラグランジュの定理より <InlineMath math="a" /> の位数は <InlineMath math="q - 1" /> を割り切るので <InlineMath math="a^{q-1} = 1" />、両辺に <InlineMath math="a" /> を掛けて <InlineMath math="a^q = a" /> である。<InlineMath math="a = 0" /> でも成り立つ。</p>
+                <p className="mt-2">(3) (2) より <InlineMath math="F" /> の <InlineMath math="q" /> 個の元はすべて <InlineMath math="x^q - x" /> の根である。因数定理を繰り返し使うと、<InlineMath math="\displaystyle \prod_{a \in F}(x - a)" /> は <InlineMath math="x^q - x" /> を割り切る。両辺はともに次数 <InlineMath math="q" /> のモニック多項式なので、等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.1-2 (F_4 でのフロベニウス)">
-                <p>
-                    先ほどの <InlineMath math="\mathbb{F}_4 = \{0, 1, \alpha, \alpha+1\}" />（標数 2）において、フロベニウス写像 <InlineMath math="\phi(a) = a^2" /> の振る舞いを確認する。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="\phi(0) = 0^2 = 0" /></li>
-                    <li><InlineMath math="\phi(1) = 1^2 = 1" /></li>
-                    <li><InlineMath math="\phi(\alpha) = \alpha^2 = \alpha+1" /></li>
-                    <li><InlineMath math="\phi(\alpha+1) = (\alpha+1)^2 = \alpha^2 + 1 = (\alpha+1) + 1 = \alpha + 2 = \alpha" /></li>
-                </ul>
-                <p>
-                    このように、フロベニウス写像は基礎体 <InlineMath math="\mathbb{F}_2 = \{0, 1\}" /> の元を固定し、拡大で追加された元 <InlineMath math="\alpha" /> と <InlineMath math="\alpha+1" /> を入れ替える操作になっていることがわかる。また、<InlineMath math="\phi^2(x) = \phi(\phi(x)) = x" />（恒等写像）になることも確認できる。
-                </p>
+            <p className="leading-relaxed">
+                乗法群の生成元を具体的に見つけてみます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-3 (乗法群の生成元)">
+                <p>(1) <InlineMath math="\mathbb{F}_7" /> で <InlineMath math="3" /> の冪を計算すると</p>
+                <BlockMath math="3, \ 3^2 = 2, \ 3^3 = 6, \ 3^4 = 4, \ 3^5 = 5, \ 3^6 = 1" />
+                <p>であり、<InlineMath math="3" /> は位数 6 の巡回群 <InlineMath math="\mathbb{F}_7^\times" /> の生成元である。一方 <InlineMath math="2^3 = 8 = 1" /> なので、<InlineMath math="2" /> は位数 3 で生成元でない。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbb{F}_4^\times = \{1, \omega, \omega^2\}" /> は位数 3 の巡回群で、<InlineMath math="\omega" /> と <InlineMath math="\omega^2 = \omega + 1" /> が生成元である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                §2.3 で、有限体のフロベニウス写像は全単射であることを見ました。これは体の自己同型であり、その位数も決まります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-3 (フロベニウス自己同型)">
+                <p><InlineMath math="|F| = p^n" /> とする。フロベニウス写像 <InlineMath math="\mathrm{Frob}(a) = a^p" /> は <InlineMath math="F" /> の自己同型であり、自己同型群の元としての位数は <InlineMath math="n" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\mathrm{Frob}" /> は環準同型で、Corollary 2.3-1 の証明より全単射なので、自己同型である。<InlineMath math="\mathrm{Frob}^k(a) = a^{p^k}" /> であり、Proposition 4.1-2 (2) より <InlineMath math="\mathrm{Frob}^n = \mathrm{id}" /> である。<InlineMath math="1 \leq k < n" /> で <InlineMath math="\mathrm{Frob}^k = \mathrm{id}" /> と仮定すると、<InlineMath math="F" /> の <InlineMath math="p^n" /> 個の元がすべて <InlineMath math="x^{p^k} - x" /> の根になるが、この多項式の根は高々 <InlineMath math="p^k < p^n" /> 個なので矛盾する。よって位数は <InlineMath math="n" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                8 元体でフロベニウス写像の軌道を追ってみます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.1-4 (<InlineMath math="\mathbb{F}_8" /> のフロベニウス自己同型)</span>}>
+                <p><InlineMath math="x^3 + x + 1" /> は <InlineMath math="\mathbb{F}_2" /> に根をもたない（<InlineMath math="0 \mapsto 1" />、<InlineMath math="1 \mapsto 1" />）3 次式なので既約であり、<InlineMath math="\mathbb{F}_8 = \mathbb{F}_2(\alpha)" />（<InlineMath math="\alpha^3 = \alpha + 1" />）は 8 元体である。<InlineMath math="\alpha" /> の像を追うと</p>
+                <BlockMath math="\begin{aligned} \alpha &\mapsto \alpha^2 \mapsto \alpha^4 = \alpha^2 + \alpha \\ &\mapsto \alpha^8 = \alpha \end{aligned}" />
+                <p>となる（<InlineMath math="\alpha^4 = \alpha \cdot \alpha^3 = \alpha^2 + \alpha" />、<InlineMath math="\alpha^7 = 1" />）。<InlineMath math="\mathrm{Frob}" /> は位数 3 で、<InlineMath math="\alpha, \alpha^2, \alpha^2 + \alpha" /> を巡回させる。これらは <InlineMath math="x^3 + x + 1" /> の 3 つの根である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                有限体の記号と応用について述べておきます。
+            </p>
+
+            <ContentBox type="remark" title="有限体の記号と応用">
+                <p>次節で示すように、位数 <InlineMath math="q" /> の有限体は同型を除いてただ 1 つなので、<InlineMath math="\mathbb{F}_q" /> または <InlineMath math="\mathrm{GF}(q)" /> と書きます。GF はガロア体（Galois field）の略で、有限体を最初に体系的に調べたガロアにちなみます。有限体は、QR コードや CD に使われる誤り訂正符号（リード＝ソロモン符号）、楕円曲線暗号などの基礎となっています。これらの応用は 4-11 体論II で扱います。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>有限体の位数は必ず素数のべき乗 <InlineMath math="q = p^n" /> となる。このとき標数は <InlineMath math="p" /> である。</li>
-                    <li>標数 <InlineMath math="p" /> の体では、「一年生の夢」と呼ばれる公式 <InlineMath math="(a+b)^p = a^p + b^p" /> が成り立つ。</li>
-                    <li>写像 <InlineMath math="a \mapsto a^p" /> は<strong>フロベニウス写像</strong>と呼ばれ、有限体においては全単射な自己同型となる。</li>
+                    <li>体の最小の部分体を素体といい、標数 0 なら <InlineMath math="\mathbb{Q}" />、標数 <InlineMath math="p" /> なら <InlineMath math="\mathbb{F}_p" /> と同型である。</li>
+                    <li>有限体の標数は素数 <InlineMath math="p" /> で、元の個数は <InlineMath math="p^n" />（<InlineMath math="n = [F : \mathbb{F}_p]" />）である。</li>
+                    <li>位数 <InlineMath math="q" /> の有限体の乗法群は位数 <InlineMath math="q - 1" /> の巡回群で、<InlineMath math="\displaystyle x^q - x = \prod_{a \in F}(x - a)" /> である。</li>
+                    <li>フロベニウス写像 <InlineMath math="a \mapsto a^p" /> は <InlineMath math="\mathbb{F}_{p^n}" /> の位数 <InlineMath math="n" /> の自己同型である。</li>
                 </ul>
             </ContentBox>
         </section>

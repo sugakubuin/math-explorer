@@ -74,7 +74,7 @@ export default function LpConvergence() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-4 (一様可積分である族とそうでない族)">
-                <p>(1) 可積分な <InlineMath math="Y" /> があって、すべての <InlineMath math="i" /> で <InlineMath math="|X_i| \le Y" /> なら一様可積分である。実際 <InlineMath math="E[|X_i| 1_{\{|X_i| > M\}}] \le E[Y 1_{\{Y > M\}}]" /> であり、右辺は優収束定理により <InlineMath math="M \to \infty" /> で 0 に収束する。とくに、有限個の可積分な確率変数からなる族は（<InlineMath math="Y = \sum_i |X_i|" /> として）一様可積分である。</p>
+                <p>(1) 可積分な <InlineMath math="Y" /> があって、すべての <InlineMath math="i" /> で <InlineMath math="|X_i| \le Y" /> なら一様可積分である。実際 <InlineMath math="E[|X_i| 1_{\{|X_i| > M\}}] \le E[Y 1_{\{Y > M\}}]" /> であり、右辺は優収束定理により <InlineMath math="M \to \infty" /> で 0 に収束する。とくに、有限個の可積分な確率変数からなる族は（<InlineMath math="\displaystyle Y = \sum_i |X_i|" /> として）一様可積分である。</p>
                 <p>(2) <InlineMath math="X_n = n 1_{[0, 1/n]}" /> では、<InlineMath math="n > M" /> なら <InlineMath math="E[X_n 1_{\{X_n > M\}}] = E[X_n] = 1" /> である。よって <InlineMath math="\sup_n E[X_n 1_{\{X_n > M\}}] = 1" /> がすべての <InlineMath math="M" /> で成り立ち、一様可積分でない。</p>
             </ContentBox>
 
@@ -113,7 +113,7 @@ export default function LpConvergence() {
                 <BlockMath math="E|X| \le \liminf_{k \to \infty} E|X_{n_k}| \le \sup_n E|X_n| < \infty" />
                 <p>なので、<InlineMath math="X" /> は可積分である。次に <InlineMath math="\varepsilon > 0" /> を固定し、<InlineMath math="A_n = \{|X_n - X| > \varepsilon\}" /> とおくと</p>
                 <BlockMath math="E|X_n - X| \le \varepsilon + E\big[|X_n| 1_{A_n}\big] + E\big[|X| 1_{A_n}\big]" />
-                <p>である。Proposition 6.3-1 (2) を <InlineMath math="\{X_n\}" /> と（一様可積分な）<InlineMath math="\{X\}" /> に適用して <InlineMath math="\delta" /> を選ぶと、<InlineMath math="P(A_n) \to 0" /> なので、十分大きい <InlineMath math="n" /> では <InlineMath math="P(A_n) < \delta" /> となり、右辺の第 2 項と第 3 項はそれぞれ <InlineMath math="\varepsilon" /> 未満になる。よって <InlineMath math="\limsup_n E|X_n - X| \le 3\varepsilon" /> であり、<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="L^1" /> 収束する。</p>
+                <p>である。Proposition 6.3-1 (2) を <InlineMath math="\{X_n\}" /> と（一様可積分な）<InlineMath math="\{X\}" /> に適用して <InlineMath math="\delta" /> を選ぶと、<InlineMath math="P(A_n) \to 0" /> なので、十分大きい <InlineMath math="n" /> では <InlineMath math="P(A_n) < \delta" /> となり、右辺の第 2 項と第 3 項はそれぞれ <InlineMath math="\varepsilon" /> 未満になる。よって <InlineMath math="\displaystyle \limsup_n E|X_n - X| \le 3\varepsilon" /> であり、<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="L^1" /> 収束する。</p>
                 <p>(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="n > N" /> で <InlineMath math="E|X_n - X| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="L^1" /> 収束する列は <InlineMath math="L^1" /> 有界なので <InlineMath math="C = \sup_n E|X_n| < \infty" /> であり、マルコフの不等式より <InlineMath math="P(|X_n| > M) \le C/M" /> である。<InlineMath math="\{X\}" /> に Proposition 6.3-1 (2) を適用して <InlineMath math="\delta" /> を選び、<InlineMath math="C/M < \delta" /> となる <InlineMath math="M" /> をとると、<InlineMath math="n > N" /> について</p>
                 <BlockMath math="\begin{aligned} E\big[|X_n| 1_{\{|X_n| > M\}}\big] &\le E|X_n - X| + E\big[|X| 1_{\{|X_n| > M\}}\big] \\ &< 2\varepsilon \end{aligned}" />
                 <p>となる。残りの有限個 <InlineMath math="X_1, \ldots, X_N" /> は一様可積分なので（Example 6.3-4 (1)）、<InlineMath math="M" /> をさらに大きくとれば、すべての <InlineMath math="n" /> で左辺は <InlineMath math="2\varepsilon" /> 未満になる。よって一様可積分である。</p>

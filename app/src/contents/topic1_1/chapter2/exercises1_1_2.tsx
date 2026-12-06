@@ -64,7 +64,7 @@ export default function Exercises1_1_Chapter2() {
                 <ExerciseProblem chapterId="2" number={6}>
                     <p><InlineMath math="D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 3 \end{pmatrix}" />、<InlineMath math="A = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 3 & 4 \\ 0 & 5 & 1 \end{pmatrix}" /> について、<InlineMath math="DA" /> と <InlineMath math="AD" /> を求めよ。また、対角行列を左から掛けることと右から掛けることが、それぞれ <InlineMath math="A" /> にどのような操作をすることにあたるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="D" /> の <InlineMath math="(i, i)" /> 成分を <InlineMath math="d_i" /> とすると、<InlineMath math="DA" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="\sum_k d_{ik}a_{kj} = d_ia_{ij}" />、<InlineMath math="AD" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="a_{ij}d_j" /> である（Definition 2.2-2、Definition 2.4-3）。よって</p>
+                        <p><InlineMath math="D" /> の <InlineMath math="(i, i)" /> 成分を <InlineMath math="d_i" /> とすると、<InlineMath math="DA" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="\displaystyle \sum_k d_{ik}a_{kj} = d_ia_{ij}" />、<InlineMath math="AD" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="a_{ij}d_j" /> である（Definition 2.2-2、Definition 2.4-3）。よって</p>
                         <BlockMath math="DA = \begin{pmatrix} 2 & 0 & -2 \\ -2 & -3 & -4 \\ 0 & 15 & 3 \end{pmatrix}, \qquad AD = \begin{pmatrix} 2 & 0 & -3 \\ 4 & -3 & 12 \\ 0 & -5 & 3 \end{pmatrix}" />
                         <p className="mt-2">である。対角行列を左から掛けると <InlineMath math="A" /> の第 <InlineMath math="i" /> 行が <InlineMath math="d_i" /> 倍され、右から掛けると <InlineMath math="A" /> の第 <InlineMath math="j" /> 列が <InlineMath math="d_j" /> 倍される。</p>
                     </ExerciseSolution>

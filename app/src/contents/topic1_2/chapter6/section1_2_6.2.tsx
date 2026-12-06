@@ -77,7 +77,7 @@ export default function TripleIntegrals() {
 
             <ContentBox type="example" title="Example 6.2-1 （三重積分の計算）">
                 <p>
-                    領域 <InlineMath math="V = \{ (x,y,z) \mid 0 \le x \le 1, \, 0 \le y \le 1, \, 0 \le z \le y \}" /> における関数 <InlineMath math="f(x,y,z) = 2x+y+z" /> の三重積分 <InlineMath math="\iiint_V (2x+y+z) \, dV" /> を求めよ。
+                    領域 <InlineMath math="V = \{ (x,y,z) \mid 0 \le x \le 1, \, 0 \le y \le 1, \, 0 \le z \le y \}" /> における関数 <InlineMath math="f(x,y,z) = 2x+y+z" /> の三重積分 <InlineMath math="\displaystyle \iiint_V (2x+y+z) \, dV" /> を求めよ。
                 </p>
                 <p className="mt-3"><strong>解．</strong></p>
                 <p>

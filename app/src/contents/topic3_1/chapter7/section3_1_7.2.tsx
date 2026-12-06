@@ -42,7 +42,7 @@ export default function StokesTheoremProof() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-1 (円板での確認)">
-                <p><InlineMath math="\mathbf{r}(u, v) = (u, v, 0)" />、<InlineMath math="D" /> を単位円板とし、<InlineMath math="P = -y" /> とする。左辺は単位円に沿った <InlineMath math="\oint -y\,dx" /> であり、Proposition 4.3-1 よりこれは単位円板の面積 <InlineMath math="\pi" /> である。右辺は、<InlineMath math="\mathrm{rot}(-y, 0, 0) = (0, 0, 1)" />、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \mathbf{e}_3" /> なので <InlineMath math="\iint_D 1\,du\,dv = \pi" /> である。両辺は一致する。</p>
+                <p><InlineMath math="\mathbf{r}(u, v) = (u, v, 0)" />、<InlineMath math="D" /> を単位円板とし、<InlineMath math="P = -y" /> とする。左辺は単位円に沿った <InlineMath math="\oint -y\,dx" /> であり、Proposition 4.3-1 よりこれは単位円板の面積 <InlineMath math="\pi" /> である。右辺は、<InlineMath math="\mathrm{rot}(-y, 0, 0) = (0, 0, 1)" />、<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v = \mathbf{e}_3" /> なので <InlineMath math="\displaystyle \iint_D 1\,du\,dv = \pi" /> である。両辺は一致する。</p>
 
             </ContentBox>
 
@@ -62,7 +62,7 @@ export default function StokesTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="S_k" /> に Theorem 7.1-1 を適用して加える。右辺の和は <InlineMath math="\iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" /> である。左辺の和では、共有される辺は向きの両立条件より逆向きに2回現れるので、Proposition 3.3-1 (2) より線積分が打ち消し合う。残るのは共有されない辺、すなわち <InlineMath math="\partial S" /> に沿った線積分である。</p>
+                <p>各 <InlineMath math="S_k" /> に Theorem 7.1-1 を適用して加える。右辺の和は <InlineMath math="\displaystyle \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" /> である。左辺の和では、共有される辺は向きの両立条件より逆向きに2回現れるので、Proposition 3.3-1 (2) より線積分が打ち消し合う。残るのは共有されない辺、すなわち <InlineMath math="\partial S" /> に沿った線積分である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

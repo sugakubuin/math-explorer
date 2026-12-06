@@ -32,7 +32,7 @@ export default function SigmaAlgebras() {
                 <p>2つの半開区間の共通部分は空集合か半開区間である。たとえば <InlineMath math="(a, b] \cap (c, d] = (\max\{a, c\}, \min\{b, d\}]" />（空でなければ）である。したがって <InlineMath math="\mathcal{A}_0" /> の2つの元の共通部分は、半開区間どうしの共通部分を並べたものであり、再び <InlineMath math="\mathcal{A}_0" /> に属する。また、1つの半開区間の補集合は、たとえば</p>
                 <BlockMath math="(a, b]^c = (-\infty, a] \cup (b, \infty)" />
                 <p>のように高々2つの互いに素な半開区間の和である。<InlineMath math="I_1 \cup \dots \cup I_k" /> の補集合は <InlineMath math="I_1^c \cap \dots \cap I_k^c" /> であり、共通部分で閉じていることから <InlineMath math="\mathcal{A}_0" /> に属する。<InlineMath math="\mathbb{R} \in \mathcal{A}_0" /> であり、和集合は <InlineMath math="A \cup B = (A^c \cap B^c)^c" /> と書けるので、<InlineMath math="\mathcal{A}_0" /> は有限加法族である。</p>
-                <p>一方、<InlineMath math="(0, 1) = \bigcup_{n \ge 2} (0, 1 - 1/n]" /> は可算個の半開区間の和であるが、<InlineMath math="\mathcal{A}_0" /> に属さない。実際、<InlineMath math="(0, 1)" /> が有限個の互いに素な半開区間の和ならば、それらは有界であるから <InlineMath math="(a_i, b_i]" /> の形であり、<InlineMath math="(0, 1)" /> の上限 <InlineMath math="1" /> は右端点の最大値 <InlineMath math="b_i" /> に等しい。すると <InlineMath math="1 = b_i \in (a_i, b_i] \subset (0, 1)" /> となり矛盾する。よって <InlineMath math="\mathcal{A}_0" /> は可算個の和集合について閉じていない。</p>
+                <p>一方、<InlineMath math="\displaystyle (0, 1) = \bigcup_{n \ge 2} (0, 1 - 1/n]" /> は可算個の半開区間の和であるが、<InlineMath math="\mathcal{A}_0" /> に属さない。実際、<InlineMath math="(0, 1)" /> が有限個の互いに素な半開区間の和ならば、それらは有界であるから <InlineMath math="(a_i, b_i]" /> の形であり、<InlineMath math="(0, 1)" /> の上限 <InlineMath math="1" /> は右端点の最大値 <InlineMath math="b_i" /> に等しい。すると <InlineMath math="1 = b_i \in (a_i, b_i] \subset (0, 1)" /> となり矛盾する。よって <InlineMath math="\mathcal{A}_0" /> は可算個の和集合について閉じていない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -43,7 +43,7 @@ export default function SigmaAlgebras() {
                 <p>集合族 <InlineMath math="\mathcal{A} \subset 2^X" /> が次の3条件を満たすとき、<InlineMath math="\mathcal{A}" /> を <InlineMath math="X" /> 上の<b><InlineMath math="\sigma" />-加法族（完全加法族、<InlineMath math="\sigma" />-代数、<InlineMath math="\sigma" />-algebra、<InlineMath math="\sigma" />-field）</b>という。</p>
                 <p>(1) <InlineMath math="X \in \mathcal{A}" /> である。</p>
                 <p>(2) <InlineMath math="A \in \mathcal{A}" /> ならば <InlineMath math="A^c \in \mathcal{A}" /> である。</p>
-                <p>(3) <InlineMath math="A_1, A_2, \dots \in \mathcal{A}" /> ならば <InlineMath math="\bigcup_{n=1}^\infty A_n \in \mathcal{A}" /> である。</p>
+                <p>(3) <InlineMath math="A_1, A_2, \dots \in \mathcal{A}" /> ならば <InlineMath math="\displaystyle \bigcup_{n=1}^\infty A_n \in \mathcal{A}" /> である。</p>
                 <p>集合 <InlineMath math="X" /> と <InlineMath math="X" /> 上の <InlineMath math="\sigma" />-加法族 <InlineMath math="\mathcal{A}" /> の組 <InlineMath math="(X, \mathcal{A})" /> を<b>可測空間（measurable space）</b>といい、<InlineMath math="\mathcal{A}" /> の元を<b>可測集合（measurable set）</b>という。</p>
             </ContentBox>
 
@@ -62,7 +62,7 @@ export default function SigmaAlgebras() {
             <ContentBox type="proposition" title={<span>Proposition 1.1-1 (<InlineMath math="\sigma" />-加法族の基本性質)</span>}>
                 <p><InlineMath math="\mathcal{A}" /> を <InlineMath math="X" /> 上の <InlineMath math="\sigma" />-加法族とし、<InlineMath math="A, B, A_1, A_2, \dots \in \mathcal{A}" /> とする。このとき次が成り立つ。</p>
                 <p>(1) <InlineMath math="\emptyset \in \mathcal{A}" /> であり、<InlineMath math="\mathcal{A}" /> は有限加法族である。</p>
-                <p>(2) <InlineMath math="\bigcap_{n=1}^\infty A_n \in \mathcal{A}" /> であり、<InlineMath math="A \setminus B \in \mathcal{A}" /> である。</p>
+                <p>(2) <InlineMath math="\displaystyle \bigcap_{n=1}^\infty A_n \in \mathcal{A}" /> であり、<InlineMath math="A \setminus B \in \mathcal{A}" /> である。</p>
                 <p>(3) 次の上極限集合と下極限集合は <InlineMath math="\mathcal{A}" /> に属する。</p>
                 <BlockMath math="\begin{aligned} \limsup_{n \to \infty} A_n &= \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k, \\ \liminf_{n \to \infty} A_n &= \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k \end{aligned}" />
             </ContentBox>
@@ -72,7 +72,7 @@ export default function SigmaAlgebras() {
                 <p>(2) ド・モルガンの法則より</p>
                 <BlockMath math="\bigcap_{n=1}^\infty A_n = \Bigl(\bigcup_{n=1}^\infty A_n^c\Bigr)^c" />
                 <p>であり、右辺は補集合と可算和だけで作られているので <InlineMath math="\mathcal{A}" /> に属する。また <InlineMath math="A \setminus B = A \cap B^c" /> は (1) より <InlineMath math="\mathcal{A}" /> に属する。</p>
-                <p>(3) 各 <InlineMath math="n" /> について <InlineMath math="\bigcup_{k \ge n} A_k \in \mathcal{A}" /> であり、その可算個の共通部分は (2) より <InlineMath math="\mathcal{A}" /> に属する。下極限集合も同様である。</p>
+                <p>(3) 各 <InlineMath math="n" /> について <InlineMath math="\displaystyle \bigcup_{k \ge n} A_k \in \mathcal{A}" /> であり、その可算個の共通部分は (2) より <InlineMath math="\mathcal{A}" /> に属する。下極限集合も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -83,7 +83,7 @@ export default function SigmaAlgebras() {
             </p>
 
             <ContentBox type="example" title="Example 1.1-3 (極限集合の計算)">
-                <p><InlineMath math="n" /> が偶数のとき <InlineMath math="A_n = [0, 1]" />、奇数のとき <InlineMath math="A_n = [1, 2]" /> とする。各 <InlineMath math="n" /> について <InlineMath math="\bigcup_{k \ge n} A_k = [0, 2]" />、<InlineMath math="\bigcap_{k \ge n} A_k = [0, 1] \cap [1, 2] = \{1\}" /> であるから、</p>
+                <p><InlineMath math="n" /> が偶数のとき <InlineMath math="A_n = [0, 1]" />、奇数のとき <InlineMath math="A_n = [1, 2]" /> とする。各 <InlineMath math="n" /> について <InlineMath math="\displaystyle \bigcup_{k \ge n} A_k = [0, 2]" />、<InlineMath math="\displaystyle \bigcap_{k \ge n} A_k = [0, 1] \cap [1, 2] = \{1\}" /> であるから、</p>
                 <BlockMath math="\limsup_{n \to \infty} A_n = [0, 2], \quad \liminf_{n \to \infty} A_n = \{1\}" />
                 <p>となる。点 <InlineMath math="1/2" /> は偶数番目のすべての <InlineMath math="A_n" /> に属するので上極限集合に属するが、奇数番目の <InlineMath math="A_n" /> には属さないので下極限集合には属さない。</p>
             </ContentBox>
@@ -97,11 +97,11 @@ export default function SigmaAlgebras() {
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 1.1-2 (<InlineMath math="\sigma" />-加法族の共通部分)</span>}>
-                <p><InlineMath math="\{\mathcal{A}_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="X" /> 上の <InlineMath math="\sigma" />-加法族の空でない族とする（<InlineMath math="\Lambda" /> は非可算でもよい）。このとき <InlineMath math="\bigcap_{\lambda} \mathcal{A}_\lambda" /> は <InlineMath math="\sigma" />-加法族である。</p>
+                <p><InlineMath math="\{\mathcal{A}_\lambda\}_{\lambda \in \Lambda}" /> を <InlineMath math="X" /> 上の <InlineMath math="\sigma" />-加法族の空でない族とする（<InlineMath math="\Lambda" /> は非可算でもよい）。このとき <InlineMath math="\displaystyle \bigcap_{\lambda} \mathcal{A}_\lambda" /> は <InlineMath math="\sigma" />-加法族である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathcal{A} = \bigcap_\lambda \mathcal{A}_\lambda" /> とおく。各 <InlineMath math="\lambda" /> について <InlineMath math="X \in \mathcal{A}_\lambda" /> であるから <InlineMath math="X \in \mathcal{A}" /> である。<InlineMath math="A \in \mathcal{A}" /> ならば、各 <InlineMath math="\lambda" /> について <InlineMath math="A \in \mathcal{A}_\lambda" /> であり、<InlineMath math="\mathcal{A}_\lambda" /> は <InlineMath math="\sigma" />-加法族なので <InlineMath math="A^c \in \mathcal{A}_\lambda" /> である。よって <InlineMath math="A^c \in \mathcal{A}" /> である。<InlineMath math="A_n \in \mathcal{A}" /> の可算和についても、各 <InlineMath math="\mathcal{A}_\lambda" /> で <InlineMath math="\bigcup A_n \in \mathcal{A}_\lambda" /> であるから <InlineMath math="\bigcup A_n \in \mathcal{A}" /> である。</p>
+                <p><InlineMath math="\displaystyle \mathcal{A} = \bigcap_\lambda \mathcal{A}_\lambda" /> とおく。各 <InlineMath math="\lambda" /> について <InlineMath math="X \in \mathcal{A}_\lambda" /> であるから <InlineMath math="X \in \mathcal{A}" /> である。<InlineMath math="A \in \mathcal{A}" /> ならば、各 <InlineMath math="\lambda" /> について <InlineMath math="A \in \mathcal{A}_\lambda" /> であり、<InlineMath math="\mathcal{A}_\lambda" /> は <InlineMath math="\sigma" />-加法族なので <InlineMath math="A^c \in \mathcal{A}_\lambda" /> である。よって <InlineMath math="A^c \in \mathcal{A}" /> である。<InlineMath math="A_n \in \mathcal{A}" /> の可算和についても、各 <InlineMath math="\mathcal{A}_\lambda" /> で <InlineMath math="\bigcup A_n \in \mathcal{A}_\lambda" /> であるから <InlineMath math="\bigcup A_n \in \mathcal{A}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -189,11 +189,13 @@ export default function SigmaAlgebras() {
             </p>
 
             <ContentBox type="definition" title={<span>Definition 1.1-5 (<InlineMath math="\pi" /> 系と <InlineMath math="\lambda" /> 系)</span>}>
-                <p>(1) 集合族 <InlineMath math="\mathcal{P} \subset 2^X" /> が、<InlineMath math="A, B \in \mathcal{P}" /> ならば <InlineMath math="A \cap B \in \mathcal{P}" /> を満たすとき、<InlineMath math="\mathcal{P}" /> を<b><InlineMath math="\pi" /> 系（<InlineMath math="\pi" />-system）</b>という。</p>
+                <p>(1) 集合族 <InlineMath math="\mathcal{P} \subset 2^X" /> が、<InlineMath math="A, B \in \mathcal{P}" /> ならば</p>
+                <BlockMath math="A \cap B \in \mathcal{P}" />
+                <p>を満たすとき、<InlineMath math="\mathcal{P}" /> を<b><InlineMath math="\pi" /> 系（<InlineMath math="\pi" />-system）</b>という。</p>
                 <p>(2) 集合族 <InlineMath math="\mathcal{D} \subset 2^X" /> が次の3条件を満たすとき、<InlineMath math="\mathcal{D}" /> を<b><InlineMath math="\lambda" /> 系（<InlineMath math="\lambda" />-system、ディンキン系、Dynkin system）</b>という。</p>
                 <p>(i) <InlineMath math="X \in \mathcal{D}" /> である。</p>
                 <p>(ii) <InlineMath math="A, B \in \mathcal{D}" />、<InlineMath math="A \subset B" /> ならば <InlineMath math="B \setminus A \in \mathcal{D}" /> である。</p>
-                <p>(iii) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> が <InlineMath math="\mathcal{D}" /> の元の増大列ならば <InlineMath math="\bigcup_n A_n \in \mathcal{D}" /> である。</p>
+                <p>(iii) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> が <InlineMath math="\mathcal{D}" /> の元の増大列ならば <InlineMath math="\displaystyle \bigcup_n A_n \in \mathcal{D}" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 1.1-8 (<InlineMath math="\pi" /> 系と <InlineMath math="\lambda" /> 系の例)</span>}>
@@ -227,7 +229,7 @@ export default function SigmaAlgebras() {
             </p>
 
             <ContentBox type="example" title={<span>Example 1.1-9 (<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理の使い方)</span>}>
-                <p><InlineMath math="X = \{1, 2, 3\}" /> 上の非負の重み <InlineMath math="p_x, q_x" />（<InlineMath math="x \in X" />）について、<InlineMath math="P(A) = \sum_{x \in A} p_x" />、<InlineMath math="Q(A) = \sum_{x \in A} q_x" /> とおく。<InlineMath math="P" /> と <InlineMath math="Q" /> が <InlineMath math="\mathcal{P} = \{\{1\}, \{1, 2\}, X\}" /> 上で一致すると仮定する。<InlineMath math="\{1\} \cap \{1, 2\} = \{1\}" /> などから <InlineMath math="\mathcal{P}" /> は <InlineMath math="\pi" /> 系である。</p>
+                <p><InlineMath math="X = \{1, 2, 3\}" /> 上の非負の重み <InlineMath math="p_x, q_x" />（<InlineMath math="x \in X" />）について、<InlineMath math="\displaystyle P(A) = \sum_{x \in A} p_x" />、<InlineMath math="\displaystyle Q(A) = \sum_{x \in A} q_x" /> とおく。<InlineMath math="P" /> と <InlineMath math="Q" /> が <InlineMath math="\mathcal{P} = \{\{1\}, \{1, 2\}, X\}" /> 上で一致すると仮定する。<InlineMath math="\{1\} \cap \{1, 2\} = \{1\}" /> などから <InlineMath math="\mathcal{P}" /> は <InlineMath math="\pi" /> 系である。</p>
                 <p><InlineMath math="\mathcal{D} = \{A \subset X \mid P(A) = Q(A)\}" /> は <InlineMath math="\lambda" /> 系である。実際 <InlineMath math="X \in \mathcal{D}" /> であり、<InlineMath math="A \subset B" />、<InlineMath math="A, B \in \mathcal{D}" /> ならば</p>
                 <BlockMath math="P(B \setminus A) = P(B) - P(A) = Q(B) - Q(A) = Q(B \setminus A)" />
                 <p>である。<InlineMath math="X" /> は有限なので増大列の条件は自動的に満たされる。<InlineMath math="\mathcal{P} \subset \mathcal{D}" /> であるから、Theorem 1.1-1 より <InlineMath math="\sigma(\mathcal{P}) \subset \mathcal{D}" /> である。Example 1.1-4 と同様に <InlineMath math="\sigma(\mathcal{P})" /> は分割 <InlineMath math="\{1\}, \{2\}, \{3\}" /> から作られるので <InlineMath math="\sigma(\mathcal{P}) = 2^X" /> であり、<InlineMath math="P = Q" /> がすべての部分集合で成り立つ。直接計算でも、<InlineMath math="p_1 = q_1" />、<InlineMath math="p_1 + p_2 = q_1 + q_2" />、<InlineMath math="p_1 + p_2 + p_3 = q_1 + q_2 + q_3" /> から <InlineMath math="p_x = q_x" /> が得られる。</p>

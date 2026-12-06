@@ -6,264 +6,122 @@ export default function Exercises3_9_Chapter1() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        偶数全体の集合 <InlineMath math="2\mathbb{Z} = \{2n \mid n \in \mathbb{Z}\}" /> は、通常の加法と乗法によって加法群、乗法半群、分配法則の条件を満たす。しかし、本コースの定義（§1.1 備考）において、<InlineMath math="2\mathbb{Z}" /> は環とはみなされない。その理由を述べよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}/10\mathbb{Z}" /> の単元、零因子、冪零元をすべて求めよ。また、各単元の逆元を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            本コースでは、断りのない限り「環」といえば「単位元付き環」を指すこととしている（§1.1 備考）。
-                        </p>
-                        <p>
-                            集合 <InlineMath math="2\mathbb{Z}" /> において、乗法の単位元は通常の数としての <InlineMath math="1" /> であるが、<InlineMath math="1" /> は偶数ではないため <InlineMath math="1 \notin 2\mathbb{Z}" /> である。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="2\mathbb{Z}" /> には乗法の単位元が存在しないため、本コースの定義における「環」にはあたらない。
-                        </p>
+                        <p>バーを省略する。<InlineMath math="\gcd(a, 10) = 1" /> となる <InlineMath math="1 \leq a \leq 9" /> は <InlineMath math="1, 3, 7, 9" /> なので、単元はこの 4 個である（Example 1.4-2）。<InlineMath math="3 \cdot 7 = 21 \equiv 1" />、<InlineMath math="9 \cdot 9 = 81 \equiv 1" /> より、逆元は <InlineMath math="1^{-1} = 1" />、<InlineMath math="3^{-1} = 7" />、<InlineMath math="7^{-1} = 3" />、<InlineMath math="9^{-1} = 9" /> である。</p>
+                        <p className="mt-4">零因子は <InlineMath math="\gcd(a, 10) > 1" /> となる <InlineMath math="2, 4, 5, 6, 8" /> である（Proposition 1.3-1）。たとえば <InlineMath math="5 \cdot 2 = 10 \equiv 0" /> である。</p>
+                        <p className="mt-4"><InlineMath math="a^k \equiv 0 \pmod{10}" /> なら <InlineMath math="2 \mid a^k" />、<InlineMath math="5 \mid a^k" /> なので、素数の性質から <InlineMath math="2 \mid a" />、<InlineMath math="5 \mid a" />、すなわち <InlineMath math="10 \mid a" /> である。よって冪零元は <InlineMath math="0" /> だけである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        剰余環 <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> における零因子をすべて列挙せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Q}" /> の次の部分集合が部分環かどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="A = \{m/2^k \mid m \in \mathbb{Z},\ k \geq 0\}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="B = \{m/3 \mid m \in \mathbb{Z}\}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="C = \{a/b \mid a, b \in \mathbb{Z},\ b \text{ は奇数}\}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-1 より、<InlineMath math="\bar{a} \in \mathbb{Z}/12\mathbb{Z}" /> が零因子であるとは、<InlineMath math="\bar{a} \neq \bar{0}" /> かつ、ある <InlineMath math="\bar{b} \neq \bar{0}" /> が存在して <InlineMath math="\bar{a}\bar{b} = \bar{0}" /> となることである。
-                        </p>
-                        <p>
-                            これは、<InlineMath math="ab" /> が <InlineMath math="12" /> の倍数となるような <InlineMath math="b \in \{1, 2, \ldots, 11\}" /> が存在することと同値であり、整数論の性質から <InlineMath math="\gcd(a, 12) > 1" /> かつ <InlineMath math="\bar{a} \neq \bar{0}" /> である元を抽出することに相当する。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="12" /> と共通の素因数（2 または 3）を持つ <InlineMath math="\bar{0}" /> 以外の元を列挙すると、
-                        </p>
-                        <BlockMath math="\bar{2}, \bar{3}, \bar{4}, \bar{6}, \bar{8}, \bar{9}, \bar{10}" />
-                        <p>
-                            が零因子である。
-                        </p>
+                        <p>(1) 部分環である。<InlineMath math="1 = 1/2^0 \in A" /> であり、</p>
+                        <BlockMath math="\begin{aligned} \frac{m}{2^k} - \frac{n}{2^l} &= \frac{2^l m - 2^k n}{2^{k+l}} \\ \frac{m}{2^k} \cdot \frac{n}{2^l} &= \frac{mn}{2^{k+l}} \end{aligned}" />
+                        <p>はともに <InlineMath math="A" /> に属する。</p>
+                        <p className="mt-4">(2) 部分環でない。<InlineMath math="B" /> は加法部分群で <InlineMath math="1 = 3/3 \in B" /> だが、<InlineMath math="(1/3)(1/3) = 1/9" /> である。<InlineMath math="1/9 = m/3" /> とすると <InlineMath math="3m = 1" /> となり整数 <InlineMath math="m" /> は存在しないので、<InlineMath math="1/9 \notin B" /> であり、積で閉じない。</p>
+                        <p className="mt-4">(3) 部分環である。<InlineMath math="1 = 1/1 \in C" /> であり、<InlineMath math="b, d" /> が奇数なら <InlineMath math="bd" /> も奇数なので、<InlineMath math="a/b - c/d = (ad - bc)/(bd)" /> と <InlineMath math="(a/b)(c/d) = ac/(bd)" /> は <InlineMath math="C" /> に属する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        剰余環 <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> における可逆元（単元）をすべて列挙せよ。
-                    </p>
+                    <p>(1) <InlineMath math="\mathbb{Z}[\sqrt{2}]" /> で <InlineMath math="1 + \sqrt{2}" /> と <InlineMath math="3 + 2\sqrt{2}" /> が単元であることを示し、それぞれの逆元を求めよ。</p>
+                    <p className="mt-2">(2) 体 <InlineMath math="\mathbb{Z}/13\mathbb{Z}" /> で <InlineMath math="\bar{5}" /> の逆元を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 1.4-1 より、剰余環 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> において <InlineMath math="\bar{a}" /> が可逆であるための必要十分条件は <InlineMath math="\gcd(a, n) = 1" /> であることである。
-                        </p>
-                        <p>
-                            <InlineMath math="n = 12" /> の場合、<InlineMath math="12" /> と互いに素な <InlineMath math="1" /> 以上 <InlineMath math="11" /> 以下の整数 <InlineMath math="a" /> を探すと、
-                        </p>
-                        <BlockMath math="1, 5, 7, 11" />
-                        <p>
-                            が得られる。よって、可逆元の集合（単数群）は以下の通りである：
-                        </p>
-                        <BlockMath math="(\mathbb{Z}/12\mathbb{Z})^\times = \{\bar{1}, \bar{5}, \bar{7}, \bar{11}\}" />
+                        <p>(1) <InlineMath math="(1 + \sqrt{2})(-1 + \sqrt{2}) = 2 - 1 = 1" /> なので、<InlineMath math="1 + \sqrt{2}" /> は単元で逆元は <InlineMath math="-1 + \sqrt{2}" /> である。また <InlineMath math="(3 + 2\sqrt{2})(3 - 2\sqrt{2}) = 9 - 8 = 1" /> なので、<InlineMath math="3 + 2\sqrt{2}" /> は単元で逆元は <InlineMath math="3 - 2\sqrt{2}" /> である。なお <InlineMath math="3 + 2\sqrt{2} = (1 + \sqrt{2})^2" /> であり、単元の積が単元であること（Proposition 1.4-1）とも整合する。</p>
+                        <p className="mt-4">(2) <InlineMath math="5 \cdot 8 = 40 = 3 \cdot 13 + 1" /> なので <InlineMath math="\bar{5}^{-1} = \bar{8}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        環 <InlineMath math="R" /> の任意の元 <InlineMath math="a, b" /> に対して、以下が成り立つことを環の公理（Definition 1.1-1）および零元の性質（Proposition 1.1-1）を用いて証明せよ。
-                    </p>
-                    <BlockMath math="-(ab) = a(-b)" />
+                    <p>可換環 <InlineMath math="R" /> の元 <InlineMath math="a" /> が冪零元ならば、<InlineMath math="1 + a" /> は単元であることを示せ。また <InlineMath math="\mathbb{Z}/8\mathbb{Z}" /> でこのことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="a(-b)" /> が <InlineMath math="ab" /> の加法逆元であることを示せばよい。環の分配法則（Definition 1.1-1）を用いると、
-                        </p>
-                        <BlockMath math="ab + a(-b) = a(b + (-b))" />
-                        <p>
-                            加法逆元の定義より <InlineMath math="b + (-b) = 0" /> なので、
-                        </p>
-                        <BlockMath math="a(b + (-b)) = a \cdot 0" />
-                        <p>
-                            Proposition 1.1-1 (1) より、零元を掛けると必ず零元になる（<InlineMath math="a \cdot 0 = 0" />）ことが示されているので、
-                        </p>
-                        <BlockMath math="ab + a(-b) = 0" />
-                        <p>
-                            が得られる。加法群における逆元の一意性より、<InlineMath math="a(-b)" /> は <InlineMath math="ab" /> の加法逆元 <InlineMath math="-(ab)" /> に等しい。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="a^n = 0" /> とし、<InlineMath math="b = 1 - a + a^2 - \cdots + (-1)^{n-1}a^{n-1}" /> とおく。展開すると隣り合う項が打ち消し合い、</p>
+                        <BlockMath math="(1 + a)b = 1 + (-1)^{n-1}a^n = 1" />
+                        <p>である。<InlineMath math="R" /> は可換なので <InlineMath math="b(1 + a) = 1" /> でもあり、<InlineMath math="1 + a" /> は単元である。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{Z}/8\mathbb{Z}" /> の冪零元は <InlineMath math="0, 2, 4, 6" />（Example 1.3-3）であり、<InlineMath math="1 + a" /> は <InlineMath math="1, 3, 5, 7" /> となる。これらは 8 と互いに素なので確かに単元である。たとえば <InlineMath math="a = 2" /> では <InlineMath math="b = 1 - 2 + 4 = 3" /> で、<InlineMath math="3 \cdot 3 = 9 \equiv 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        2つの環 <InlineMath math="R, S" /> の直積環 <InlineMath math="R \times S" />（Definition 1.2-1）を考える。このとき、元 <InlineMath math="(r, s) \in R \times S" /> が可逆であるための必要十分条件は、<InlineMath math="r \in R^\times" /> かつ <InlineMath math="s \in S^\times" /> であることを示せ。
-                    </p>
+                    <p>環 <InlineMath math="R" /> のすべての元 <InlineMath math="a" /> が <InlineMath math="a^2 = a" /> を満たすとする（このような環をブール環という）。すべての <InlineMath math="a \in R" /> について <InlineMath math="a + a = 0" /> であり、<InlineMath math="R" /> は可換環であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            直積環の乗法の定義および単位元が <InlineMath math="1 = (1_R, 1_S)" /> であることに基づいて証明する。
-                        </p>
-                        <p className="mt-4">
-                            <b>(⟹) の証明：</b><br />
-                            <InlineMath math="(r, s)" /> が可逆であるとすると、ある <InlineMath math="(r', s') \in R \times S" /> が存在して、
-                            <InlineMath math="(r, s)(r', s') = (1_R, 1_S)" /> かつ <InlineMath math="(r', s')(r, s) = (1_R, 1_S)" />
-                            を満たす。直積環の演算定義より、これは
-                            <InlineMath math="(rr', ss') = (1_R, 1_S)" /> かつ <InlineMath math="(r'r, s's) = (1_R, 1_S)" />
-                            と同値である。成分ごとに見れば、<InlineMath math="rr' = r'r = 1_R" /> かつ <InlineMath math="ss' = s's = 1_S" /> であるから、<InlineMath math="r \in R^\times" /> かつ <InlineMath math="s \in S^\times" /> である。
-                        </p>
-                        <p className="mt-4">
-                            <b>(⟸) の証明：</b><br />
-                            <InlineMath math="r \in R^\times" /> かつ <InlineMath math="s \in S^\times" /> であるとすると、それぞれの環に逆元 <InlineMath math="r^{-1}, s^{-1}" /> が存在する。
-                            ここで、<InlineMath math="(r^{-1}, s^{-1}) \in R \times S" /> を考えると、
-                            <BlockMath math="(r, s)(r^{-1}, s^{-1}) = (rr^{-1}, ss^{-1}) = (1_R, 1_S)" />
-                            逆の順序も同様に <InlineMath math="(1_R, 1_S)" /> となる。よって <InlineMath math="(r, s)" /> は可逆である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="a + a" /> に仮定を使うと</p>
+                        <BlockMath math="a + a = (a + a)^2 = a^2 + a^2 + a^2 + a^2 = a + a + a + a" />
+                        <p>であり、両辺から <InlineMath math="a + a" /> を引くと <InlineMath math="a + a = 0" /> を得る。すなわち <InlineMath math="-a = a" /> である。</p>
+                        <p className="mt-4">次に <InlineMath math="a + b" /> に仮定を使うと</p>
+                        <BlockMath math="a + b = (a + b)^2 = a + ab + ba + b" />
+                        <p>なので <InlineMath math="ab + ba = 0" /> である。よって <InlineMath math="ab = -ba = ba" /> となり、<InlineMath math="R" /> は可換である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        <InlineMath math="D" /> を整域とする。ある正の整数 <InlineMath math="n" /> に対して <InlineMath math="a^n = 0" /> が成り立つならば、<InlineMath math="a = 0" /> であることを示せ。
-                    </p>
+                    <p>直積環 <InlineMath math="\mathbb{Z} \times \mathbb{Z}" /> の単元と零因子をすべて求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            整域の定義（Definition 1.3-2）および数学的帰納法を用いて証明する。
-                        </p>
-                        <p>
-                            <InlineMath math="n=1" /> のときは明らかである。
-                        </p>
-                        <p>
-                            ある <InlineMath math="k \geq 1" /> に対して「<InlineMath math="a^k = 0 \implies a = 0" />」が成り立つと仮定し、<InlineMath math="a^{k+1} = 0" /> の場合を考える。
-                        </p>
-                        <BlockMath math="a^{k+1} = a \cdot a^k = 0" />
-                        <p>
-                            <InlineMath math="D" /> は整域であり零因子を持たないため、<InlineMath math="a \cdot a^k = 0" /> ならば <InlineMath math="a = 0" /> または <InlineMath math="a^k = 0" /> である。
-                        </p>
-                        <ul className="list-disc list-inside ml-4 mt-2">
-                            <li><InlineMath math="a = 0" /> の場合は主張が成り立つ。</li>
-                            <li><InlineMath math="a^k = 0" /> の場合は、帰納法の仮定より <InlineMath math="a = 0" /> である。</li>
-                        </ul>
-                        <p>
-                            したがって、いずれの場合も <InlineMath math="a = 0" /> が得られる。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>単元：<InlineMath math="(a, b)(c, d) = (ac, bd) = (1, 1)" /> となる <InlineMath math="(c, d)" /> が存在するのは <InlineMath math="a, b \in \mathbb{Z}^\times = \{\pm 1\}" /> のときに限る。よって単元は <InlineMath math="(\pm 1, \pm 1)" /> の 4 個である。</p>
+                        <p className="mt-4">零因子：<InlineMath math="(a, b) \neq (0, 0)" /> とする。<InlineMath math="a = 0" /> なら <InlineMath math="b \neq 0" /> で、<InlineMath math="(0, b)(1, 0) = (0, 0)" /> なので零因子である。<InlineMath math="b = 0" /> の場合も同様である。<InlineMath math="a \neq 0" /> かつ <InlineMath math="b \neq 0" /> なら、<InlineMath math="(ac, bd) = (0, 0)" /> から <InlineMath math="\mathbb{Z}" /> が整域であることにより <InlineMath math="c = d = 0" /> なので、零因子でない。よって零因子は <InlineMath math="(a, 0)" />、<InlineMath math="(0, b)" />（<InlineMath math="a, b \neq 0" />）の形の元全体である。たとえば <InlineMath math="(2, 3)" /> は単元でも零因子でもない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        多項式環 <InlineMath math="R[x]" /> において、任意の 0 でない多項式 <InlineMath math="f, g" /> に対して次数の公式
-                        <BlockMath math="\deg(fg) = \deg f + \deg g" />
-                        が成り立つとする。このとき、環 <InlineMath math="R[x]" /> は零因子を持たないことを証明せよ。
-                    </p>
+                    <p><InlineMath math="\alpha = a + b\sqrt{2} \in \mathbb{Z}[\sqrt{2}]" /> に対し <InlineMath math="N(\alpha) = a^2 - 2b^2" /> とおく。<InlineMath math="N(\alpha\beta) = N(\alpha)N(\beta)" /> を示し、<InlineMath math="\alpha" /> が単元であることと <InlineMath math="N(\alpha) = \pm 1" /> が同値であることを示せ。さらに <InlineMath math="\mathbb{Z}[\sqrt{2}]^\times" /> が無限群であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            「零因子を持たない」ことの対偶である「<InlineMath math="f \neq 0" /> かつ <InlineMath math="g \neq 0 \implies fg \neq 0" />」を示す。
-                        </p>
-                        <p>
-                            <InlineMath math="f, g" /> を <InlineMath math="R[x]" /> の 0 でない任意の多項式とする。0 でない多項式の次数は非負の整数（<InlineMath math="\deg f \geq 0, \deg g \geq 0" />）である。
-                        </p>
-                        <p>
-                            条件として与えられた公式を用いると、
-                        </p>
-                        <BlockMath math="\deg(fg) = \deg f + \deg g \geq 0" />
-                        <p>
-                            多項式において、次数が非負の整数として定義されるのは、その多項式が 0 でないとき（または 0 でない係数を持つとき）である。もし <InlineMath math="fg = 0" /> であれば、その次数は通常 <InlineMath math="-\infty" />（あるいは定義されない）とされる。
-                        </p>
-                        <p>
-                            よって <InlineMath math="\deg(fg)" /> が有限の非負整数値を持つことから、<InlineMath math="fg" /> は 0 多項式ではない（<InlineMath math="fg \neq 0" />）。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p><InlineMath math="\bar{\alpha} = a - b\sqrt{2}" /> とおくと <InlineMath math="N(\alpha) = \alpha\bar{\alpha}" /> である。<InlineMath math="\beta = c + d\sqrt{2}" /> とすると、Example 1.2-2 の積の公式で <InlineMath math="\sqrt{2}" /> の係数の符号を変えたものが <InlineMath math="\bar{\alpha}\bar{\beta}" /> なので <InlineMath math="\overline{\alpha\beta} = \bar{\alpha}\bar{\beta}" /> である。よって</p>
+                        <BlockMath math="N(\alpha\beta) = \alpha\beta\bar{\alpha}\bar{\beta} = N(\alpha)N(\beta)" />
+                        <p>である。</p>
+                        <p className="mt-4"><InlineMath math="\alpha" /> が単元なら <InlineMath math="N(\alpha)N(\alpha^{-1}) = N(1) = 1" /> で、両者は整数なので <InlineMath math="N(\alpha) = \pm 1" /> である。逆に <InlineMath math="N(\alpha) = \pm 1" /> なら <InlineMath math="\alpha \cdot (\pm\bar{\alpha}) = 1" /> で、<InlineMath math="\pm\bar{\alpha} \in \mathbb{Z}[\sqrt{2}]" /> なので <InlineMath math="\alpha" /> は単元である。</p>
+                        <p className="mt-4"><InlineMath math="\varepsilon = 1 + \sqrt{2}" /> は <InlineMath math="N(\varepsilon) = -1" /> より単元であり、<InlineMath math="\varepsilon^n" />（<InlineMath math="n \geq 1" />）も単元である。実数として <InlineMath math="\varepsilon > 1" /> なので <InlineMath math="\varepsilon < \varepsilon^2 < \varepsilon^3 < \cdots" /> はすべて異なる。よって <InlineMath math="\mathbb{Z}[\sqrt{2}]^\times" /> は無限群である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        要素の個数が有限個であるような整域 <InlineMath math="D" /> は体であることを証明せよ。
-                    </p>
+                    <p>環 <InlineMath math="R" /> の元 <InlineMath math="a, b" /> について、<InlineMath math="1 - ab" /> が単元ならば <InlineMath math="1 - ba" /> も単元であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            体であることを示すには、<InlineMath math="0" /> でない任意の元 <InlineMath math="a \in D" /> が乗法逆元を持つことを示せばよい。
-                        </p>
-                        <p>
-                            <InlineMath math="a \neq 0" /> を固定し、写像 <InlineMath math="f: D \to D" /> を <InlineMath math="f(x) = ax" /> と定める。
-                        </p>
-                        <p className="mt-4">
-                            <b>1. <InlineMath math="f" /> が単射であることの確認：</b><br />
-                            <InlineMath math="f(x_1) = f(x_2)" /> とすると <InlineMath math="ax_1 = ax_2" /> である。<InlineMath math="D" /> は整域であり <InlineMath math="a \neq 0" /> であるから、消去法則（Proposition 1.3-1）により <InlineMath math="x_1 = x_2" /> が成り立つ。よって <InlineMath math="f" /> は単射である。
-                        </p>
-                        <p className="mt-4">
-                            <b>2. <InlineMath math="f" /> が全射であることの確認：</b><br />
-                            <InlineMath math="D" /> は有限集合であり、有限集合から自身への単射は必ず全射になる（鳩の巣原理）。よって <InlineMath math="f" /> は全射である。
-                        </p>
-                        <p className="mt-4">
-                            <b>3. 逆元の存在：</b><br />
-                            <InlineMath math="f" /> は全射なので、ある <InlineMath math="b \in D" /> が存在して <InlineMath math="f(b) = 1" /> となる。すなわち <InlineMath math="ab = 1" /> である。<InlineMath math="D" /> は可換環なので <InlineMath math="ba = 1" /> も成り立ち、<InlineMath math="b" /> は <InlineMath math="a" /> の逆元である。
-                        </p>
-                        <p>
-                            以上より、<InlineMath math="D" /> の 0 でない任意の元は可逆であり、<InlineMath math="D" /> は体である。
-                        </p>
+                        <p><InlineMath math="u = (1 - ab)^{-1}" /> とし、<InlineMath math="v = 1 + bua" /> とおく。<InlineMath math="(1 - ab)u = 1" /> より <InlineMath math="u - abu = 1" /> なので</p>
+                        <BlockMath math="\begin{aligned} (1 - ba)v &= 1 - ba + bua - babua \\ &= 1 - ba + b(u - abu)a \\ &= 1 - ba + ba = 1 \end{aligned}" />
+                        <p>である。同様に <InlineMath math="u(1 - ab) = 1" /> より <InlineMath math="u - uab = 1" /> なので</p>
+                        <BlockMath math="\begin{aligned} v(1 - ba) &= 1 - ba + bua - buaba \\ &= 1 - ba + b(u - uab)a \\ &= 1 - ba + ba = 1 \end{aligned}" />
+                        <p>である。よって <InlineMath math="1 - ba" /> は単元で、その逆元は <InlineMath math="1 + b(1 - ab)^{-1}a" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        空でない環 <InlineMath math="R" /> において、すべての元 <InlineMath math="a \in R" /> が <InlineMath math="a^2 = a" /> を満たすとする（このような環をブール環という）。このとき、以下の性質を証明せよ。
-                        <br />(1) すべての <InlineMath math="a \in R" /> に対して <InlineMath math="a + a = 0" />（標数は 2 である）。
-                        <br />(2) <InlineMath math="R" /> は可換環である。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> の冪零元全体の集合を <InlineMath math="N" /> とする。<InlineMath math="a, b \in N" />、<InlineMath math="r \in R" /> ならば <InlineMath math="a + b \in N" />、<InlineMath math="-a \in N" />、<InlineMath math="ra \in N" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            (1) の証明：<br />
-                            元 <InlineMath math="a + a" /> に対して条件 <InlineMath math="x^2 = x" /> を適用すると、
-                            <BlockMath math="(a + a)^2 = a + a" />
-                            左辺を展開すると、環の分配法則より
-                            <BlockMath math="(a + a)(a + a) = a^2 + a^2 + a^2 + a^2 = a + a + a + a" />
-                            よって <InlineMath math="a + a + a + a = a + a" /> である。両辺に <InlineMath math="a + a" /> の加法逆元を加える（キャンセルする）ことで、
-                            <BlockMath math="a + a = 0" />
-                            を得る。これは任意の <InlineMath math="a" /> に対して <InlineMath math="-a = a" /> であることも意味する。
-                        </p>
-                        <p className="mt-4">
-                            (2) の証明：<br />
-                            任意の <InlineMath math="a, b \in R" /> に対して、和 <InlineMath math="a + b" /> に条件を適用すると、
-                            <BlockMath math="(a + b)^2 = a + b" />
-                            左辺は <InlineMath math="(a + b)(a + b) = a^2 + ab + ba + b^2 = a + ab + ba + b" /> となるので、
-                            <BlockMath math="a + ab + ba + b = a + b" />
-                            両辺から <InlineMath math="a + b" /> を引くことで、
-                            <BlockMath math="ab + ba = 0" />
-                            を得る。(1) より <InlineMath math="ba + ba = 0" /> であるから、<InlineMath math="ab + ba = ba + ba" /> となり、<InlineMath math="ab = ba" /> が成り立つ。
-                        </p>
+                        <p><InlineMath math="a^m = 0" />、<InlineMath math="b^n = 0" /> とする。<InlineMath math="R" /> は可換なので二項定理が成り立ち、<InlineMath math="k = m + n - 1" /> とおくと</p>
+                        <BlockMath math="(a + b)^k = \sum_{i=0}^{k} \binom{k}{i} a^i b^{k-i}" />
+                        <p>である。各項で <InlineMath math="i \geq m" /> なら <InlineMath math="a^i = 0" />、<InlineMath math="i \leq m - 1" /> なら <InlineMath math="k - i \geq n" /> で <InlineMath math="b^{k-i} = 0" /> である。よってすべての項が <InlineMath math="0" /> になり、<InlineMath math="(a + b)^k = 0" />、すなわち <InlineMath math="a + b \in N" /> である。</p>
+                        <p className="mt-4">また可換性より <InlineMath math="(ra)^m = r^m a^m = 0" /> なので <InlineMath math="ra \in N" /> であり、<InlineMath math="r = -1" /> として <InlineMath math="-a \in N" /> を得る。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        単位元付き環 <InlineMath math="R" /> の元 <InlineMath math="a \in R" /> がある正の整数 <InlineMath math="n" /> に対して <InlineMath math="a^n = 0" /> を満たすとする（このような元を冪零元という）。このとき、元 <InlineMath math="1 - a" /> は可逆であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="R" /> を零環でない有限環とし、<InlineMath math="R" /> の元 <InlineMath math="a, b" /> について <InlineMath math="ab = 0" /> ならば <InlineMath math="a = 0" /> または <InlineMath math="b = 0" /> であるとする（可換性は仮定しない）。<InlineMath math="R" /> は斜体であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            有限等比級数の公式 <InlineMath math="(1 - x)(1 + x + x^2 + \cdots + x^{n-1}) = 1 - x^n" /> を環の演算に適用する。
-                        </p>
-                        <p>
-                            <InlineMath math="b = 1 + a + a^2 + \cdots + a^{n-1}" /> とおき、これを右から掛けると、
-                        </p>
-                        <BlockMath math="\begin{aligned} (1 - a)b &= (1 - a)(1 + a + a^2 + \cdots + a^{n-1}) \\ &= (1 + a + a^2 + \cdots + a^{n-1}) - (a + a^2 + a^3 + \cdots + a^n) \\ &= 1 - a^n \end{aligned}" />
-                        <p>
-                            仮定より <InlineMath math="a^n = 0" /> であるから、<InlineMath math="(1 - a)b = 1 - 0 = 1" /> となる。
-                        </p>
-                        <p>
-                            左から掛ける場合も、
-                        </p>
-                        <BlockMath math="\begin{aligned} b(1 - a) &= (1 + a + a^2 + \cdots + a^{n-1})(1 - a) \\ &= (1 + a + a^2 + \cdots + a^{n-1}) - (a + a^2 + a^3 + \cdots + a^n) \\ &= 1 - a^n = 1 \end{aligned}" />
-                        <p>
-                            となり、等式が成り立つ。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="1 - a" /> は可逆元であり、その逆元は <InlineMath math="(1 - a)^{-1} = 1 + a + a^2 + \cdots + a^{n-1}" /> である。
-                        </p>
+                        <p><InlineMath math="R" /> は零環でないので、Proposition 1.1-2 より <InlineMath math="1 \neq 0" /> である。<InlineMath math="a \in R" />、<InlineMath math="a \neq 0" /> とし、写像 <InlineMath math="L_a : R \to R" />、<InlineMath math="x \mapsto ax" /> を考える。<InlineMath math="ax = ay" /> なら <InlineMath math="a(x - y) = 0" /> で <InlineMath math="a \neq 0" /> なので <InlineMath math="x = y" /> であり、<InlineMath math="L_a" /> は単射である。<InlineMath math="R" /> は有限集合なので <InlineMath math="L_a" /> は全射でもあり、<InlineMath math="ab = 1" /> となる <InlineMath math="b \in R" /> が存在する。</p>
+                        <p className="mt-4">このとき</p>
+                        <BlockMath math="a(ba - 1) = (ab)a - a = a - a = 0" />
+                        <p>で <InlineMath math="a \neq 0" /> なので <InlineMath math="ba - 1 = 0" />、すなわち <InlineMath math="ba = 1" /> である。よって <InlineMath math="a" /> は単元である。<InlineMath math="0" /> でない元がすべて単元なので、<InlineMath math="R" /> は斜体である（Definition 1.4-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

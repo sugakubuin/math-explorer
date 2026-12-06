@@ -38,7 +38,9 @@ export default function TrigAndHyperbolic() {
             <ContentBox type="proposition" title="Proposition 3.2-1 (三角関数の公式)">
                 <p>(1) <InlineMath math="\sin z" />、<InlineMath math="\cos z" /> は整関数であり、<InlineMath math="(\sin z)' = \cos z" />、<InlineMath math="(\cos z)' = -\sin z" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="\cos z + i\sin z = e^{iz}" />、<InlineMath math="\sin^2 z + \cos^2 z = 1" /> である。</p>
-                <p className="mt-2">(3) 加法定理 <InlineMath math="\sin(z + w) = \sin z\cos w + \cos z\sin w" />、<InlineMath math="\cos(z + w) = \cos z\cos w - \sin z\sin w" /> が成り立つ。</p>
+                <p className="mt-2">(3) 加法定理 <InlineMath math="\sin(z + w) = \sin z\cos w + \cos z\sin w" />、</p>
+                <BlockMath math="\cos(z + w) = \cos z\cos w - \sin z\sin w" />
+                <p>が成り立つ。</p>
                 <p className="mt-2">(4) <InlineMath math="\sin(z + 2\pi) = \sin z" />、<InlineMath math="\cos(z + 2\pi) = \cos z" /> である。</p>
                 <p className="mt-2">(5) <InlineMath math="\sin z = 0" /> であるための必要十分条件は <InlineMath math="z = k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）であり、<InlineMath math="\cos z = 0" /> であるための必要十分条件は <InlineMath math="z = \pi/2 + k\pi" />（<InlineMath math="k \in \mathbb{Z}" />）である。</p>
 

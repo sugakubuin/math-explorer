@@ -82,7 +82,7 @@ export default function Header() {
                         exit={{ opacity: 0, height: 0 }}
                         className="md:hidden border-b bg-white overflow-hidden shadow-lg dark:bg-slate-900"
                     >
-                        <div className="container py-6 flex flex-col space-y-4 px-6">
+                        <div className="container py-6 flex flex-col space-y-4 px-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
                             <SearchBar
                                 isMobile
                                 query={searchQuery}

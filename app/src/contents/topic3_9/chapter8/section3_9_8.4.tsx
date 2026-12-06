@@ -6,7 +6,7 @@ export default function EisensteinCriterion() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                有理数体 <InlineMath math="\mathbb{Q}" /> や一般の分数体において、与えられた多項式が因数分解できるか（既約かどうか）を判定するのは一般に難しい問題です。しかし、特定の形をした多項式に対して、素数の性質を使って一発で既約性を見抜く非常に強力な判定法が存在します。それが<b>アイゼンシュタインの判定法（Eisenstein's Criterion）</b>です。
+                多項式が既約かどうかを判定するのは一般に難しい問題です。3 次以下なら根の有無で判定できますが、高次の多項式には別の方法が必要です。この節では、係数の素因数についての簡単な条件から既約性を結論するアイゼンシュタインの判定法と、変数変換や法 <InlineMath math="p" /> での還元を用いた判定の工夫を学びます。以下、<InlineMath math="D" /> は UFD、<InlineMath math="K" /> はその商体とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,131 +14,101 @@ export default function EisensteinCriterion() {
             <h2 className="text-2xl font-bold mt-8 mb-6">アイゼンシュタインの判定法</h2>
 
             <p className="leading-relaxed">
-                この判定法は、多項式の係数が特定の素元 <InlineMath math="p" /> でどれくらい割り切れるかをチェックするだけで機能します。
+                最高次以外の係数がすべて素元 <InlineMath math="p" /> で割り切れ、定数項が <InlineMath math="p^2" /> で割り切れないなら、既約であるというのが判定法の内容です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.4-1 (アイゼンシュタインの判定法)">
-                <p>
-                    <InlineMath math="D" /> を UFD とし、<InlineMath math="K" /> をその分数体とする。多項式
-                </p>
-                <BlockMath math="\begin{aligned} f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots &+ a_1 x + a_0 \\ &(a_i \in D, a_n \neq 0, n \geq 1) \end{aligned}" />
-                <p>
-                    について、<InlineMath math="D" /> のある素元 <InlineMath math="p" /> が存在して、以下の 3 つの条件をすべて満たすとする。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2 font-bold">
-                    <li><InlineMath math="p \nmid a_n" />（最高次の係数は <InlineMath math="p" /> で割り切れない）</li>
-                    <li><InlineMath math="p \mid a_i" /> for all <InlineMath math="0 \leq i \leq n-1" />（それ以外のすべての係数は <InlineMath math="p" /> で割り切れる）</li>
-                    <li><InlineMath math="p^2 \nmid a_0" />（定数項は <InlineMath math="p^2" /> では割り切れない）</li>
-                </ol>
-                <p className="mt-2">
-                    このとき、<InlineMath math="f(x)" /> は <InlineMath math="K[x]" /> において既約である。<br />
-                    （もし <InlineMath math="f(x)" /> がさらに原始多項式であれば、<InlineMath math="D[x]" /> においても既約である）
-                </p>
+                <p><InlineMath math="f = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_0 \in D[x]" />（<InlineMath math="n \geq 1" />）と素元 <InlineMath math="p" /> が次を満たすとする。</p>
+                <p className="mt-2">(1) <InlineMath math="p \nmid a_n" /></p>
+                <p className="mt-2">(2) <InlineMath math="p \mid a_i" />（<InlineMath math="0 \leq i \leq n - 1" />）</p>
+                <p className="mt-2">(3) <InlineMath math="p^2 \nmid a_0" /></p>
+                <p className="mt-2">このとき <InlineMath math="f" /> は <InlineMath math="K[x]" /> で既約である。さらに <InlineMath math="f" /> が原始的なら、<InlineMath math="D[x]" /> でも既約である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    もし <InlineMath math="f(x)" /> が <InlineMath math="K[x]" /> で既約でないとすると、ガウスの補題（Theorem 8.2-2）により、<InlineMath math="D[x]" /> において真の因数分解 <InlineMath math="f(x) = g(x)h(x)" /> を持つ。
-                </p>
-                <BlockMath math="g(x) = b_r x^r + \dots + b_0, \quad h(x) = c_s x^s + \dots + c_0" />
-                <p>
-                    （<InlineMath math="r \geq 1, s \geq 1, r+s = n" />）とする。
-                </p>
-                <p>
-                    この式を、剰余環 <InlineMath math="D/(p)" /> 上の多項式環 <InlineMath math="(D/(p))[x]" /> に射影して考える（係数を <InlineMath math="p" /> を法として考える）。<br />
-                    条件 (1) と (2) より、<InlineMath math="\bmod p" /> において <InlineMath math="f(x)" /> は最高次以外の係数がすべて <InlineMath math="0" /> になるため、
-                </p>
-                <BlockMath math="\bar{f}(x) = \bar{a}_n x^n \quad (\bar{a}_n \neq 0)" />
-                <p>
-                    となる。一方、<InlineMath math="\bar{f}(x) = \bar{g}(x)\bar{h}(x)" /> である。<InlineMath math="(D/(p))[x]" /> は整域なので、右辺が単項式 <InlineMath math="x^n" /> の定数倍になるためには、<InlineMath math="\bar{g}(x)" /> と <InlineMath math="\bar{h}(x)" /> も最高次以外の項を持たないはずである。<br />
-                    すなわち、ある定数 <InlineMath math="\bar{u}, \bar{v}" /> があって
-                </p>
-                <BlockMath math="\bar{g}(x) = \bar{u} x^r, \quad \bar{h}(x) = \bar{v} x^s" />
-                <p>
-                    となる（定数項が <InlineMath math="0" /> になるということ）。
-                </p>
-                <p>
-                    これが意味するのは、元の多項式 <InlineMath math="g(x)" /> の定数項 <InlineMath math="b_0" /> は <InlineMath math="p" /> で割り切れ（<InlineMath math="p \mid b_0" />）、<InlineMath math="h(x)" /> の定数項 <InlineMath math="c_0" /> も <InlineMath math="p" /> で割り切れる（<InlineMath math="p \mid c_0" />）ということである。
-                </p>
-                <p>
-                    しかし、<InlineMath math="f(x) = g(x)h(x)" /> の定数項を展開すると <InlineMath math="a_0 = b_0 c_0" /> である。<br />
-                    <InlineMath math="b_0" /> と <InlineMath math="c_0" /> が両方とも <InlineMath math="p" /> を素因数に持つならば、<InlineMath math="a_0" /> は <InlineMath math="p \cdot p = p^2" /> で割り切れるはずである（<InlineMath math="p^2 \mid a_0" />）。
-                </p>
-                <p>
-                    これは条件 (3)「<InlineMath math="p^2 \nmid a_0" />」に完全に矛盾する。したがって、<InlineMath math="f(x)" /> は <InlineMath math="K[x]" /> で既約でなければならない。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="f = c(f)f_0" /> と書くと、<InlineMath math="c(f)" /> は <InlineMath math="a_n" /> を割るので <InlineMath math="p \nmid c(f)" /> であり、<InlineMath math="f_0" /> も条件 (1)〜(3) を満たす（<InlineMath math="p" /> は素元なので <InlineMath math="p \mid c(f) b" /> から <InlineMath math="p \mid b" /> が従う）。<InlineMath math="K[x]" /> での既約性は <InlineMath math="f" /> と <InlineMath math="f_0" /> で同じなので、<InlineMath math="f" /> は原始的としてよい。Corollary 8.2-1 より、<InlineMath math="D[x]" /> で <InlineMath math="f = gh" />（<InlineMath math="\deg g = k \geq 1" />、<InlineMath math="\deg h = n - k \geq 1" />）と分解できないことを示せばよい。</p>
+                <p className="mt-2">そのような分解があったと仮定し、係数を <InlineMath math="\bar{D} = D/(p)" /> に還元する。(2) より <InlineMath math="\bar{f} = \bar{a}_n x^n" /> であり、(1) より <InlineMath math="\bar{a}_n \neq 0" /> である。<InlineMath math="g, h" /> の最高次係数の積が <InlineMath math="a_n" /> なので、それらも <InlineMath math="p" /> で割り切れず、<InlineMath math="\deg \bar{g} = k" />、<InlineMath math="\deg \bar{h} = n - k" /> である。<InlineMath math="\bar{D}" /> は整域なので、その商体 <InlineMath math="L" /> 上の多項式環 <InlineMath math="L[x]" />（UFD）で <InlineMath math="\bar{g}\bar{h} = \bar{a}_n x^n" /> を考えると、<InlineMath math="x" /> は既約元なので、分解の一意性より <InlineMath math="\bar{g} = b x^k" />、<InlineMath math="\bar{h} = c x^{n-k}" /> となる。<InlineMath math="k, n - k \geq 1" /> なので、<InlineMath math="\bar{g}, \bar{h}" /> の定数項は <InlineMath math="0" />、すなわち <InlineMath math="g, h" /> の定数項 <InlineMath math="g_0, h_0" /> は <InlineMath math="p" /> で割り切れる。すると <InlineMath math="a_0 = g_0 h_0" /> は <InlineMath math="p^2" /> で割り切れ、(3) に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                条件を確かめるだけで、高次の多項式の既約性が分かります。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 8.4-1 (<InlineMath math="x^5 - 6x + 3" />)</span>}>
+                <p><InlineMath math="f = x^5 - 6x + 3 \in \mathbb{Z}[x]" /> と <InlineMath math="p = 3" /> を考える。最高次係数 <InlineMath math="1" /> は <InlineMath math="3" /> で割り切れず、他の係数 <InlineMath math="0, 0, 0, -6, 3" /> はすべて <InlineMath math="3" /> で割り切れ、定数項 <InlineMath math="3" /> は <InlineMath math="9" /> で割り切れない。よって <InlineMath math="f" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約であり、モニックなので <InlineMath math="\mathbb{Z}[x]" /> でも既約である。5 次式なので、根の有無だけでは既約性を判定できない例である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 8.4-2 (<InlineMath math="x^n - p" /> と累乗根の無理性)</span>}>
+                <p>素数 <InlineMath math="p" /> と <InlineMath math="n \geq 1" /> について、<InlineMath math="x^n - p" /> は <InlineMath math="p" /> についてアイゼンシュタインの条件を満たすので、<InlineMath math="\mathbb{Q}[x]" /> で既約である。したがって <InlineMath math="\mathbb{Q}[x]" /> には任意の次数の既約多項式が存在する。<InlineMath math="n \geq 2" /> で <InlineMath math="\sqrt[n]{p}" /> が有理数なら、因数定理より <InlineMath math="x - \sqrt[n]{p}" /> が <InlineMath math="\mathbb{Q}[x]" /> での因子になり既約性に反するので、<InlineMath math="\sqrt[n]{p}" /> は無理数である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">アイゼンシュタイン判定法の応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">変数変換と法 <InlineMath math="p" /> での還元</h2>
 
             <p className="leading-relaxed">
-                判定法自体はシンプルですが、変数変換などの工夫を組み合わせることで、非常に多くの多項式の既約性を示すことができます。
+                アイゼンシュタインの条件をそのままでは満たさない多項式でも、変数を平行移動すると満たすことがあります。
             </p>
 
-            <ContentBox type="example" title={<span>Example 8.4-1 (<InlineMath math="x^4 - 2" /> の既約性)</span>}>
-                <p>
-                    有理数体 <InlineMath math="\mathbb{Q}" /> 上で <InlineMath math="f(x) = x^4 - 2" /> の既約性を判定する。<br />
-                    素数 <InlineMath math="p = 2" /> を選ぶ。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li>最高次 <InlineMath math="x^4" /> の係数は 1。<InlineMath math="2 \nmid 1" /> なので条件 (1) を満たす。</li>
-                    <li>他の項の係数（<InlineMath math="x^3, x^2, x" /> は 0、定数項は -2）はすべて 2 の倍数。<InlineMath math="2 \mid 0, 2 \mid -2" /> なので条件 (2) を満たす。</li>
-                    <li>定数項は -2 であり、<InlineMath math="p^2 = 4" /> の倍数ではない。<InlineMath math="4 \nmid -2" /> なので条件 (3) を満たす。</li>
-                </ul>
-                <p className="mt-2">
-                    したがって、アイゼンシュタインの判定法により <InlineMath math="x^4 - 2" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 8.4-1 (平行移動と既約性)">
+                <p><InlineMath math="a \in D" /> とする。<InlineMath math="f(x) \in D[x]" /> が既約であることと、<InlineMath math="f(x + a)" /> が既約であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>多項式環の普遍性（Theorem 4.2-1）より、<InlineMath math="x \mapsto x + a" /> と <InlineMath math="x \mapsto x - a" /> で定まる環準同型 <InlineMath math="\sigma, \tau : D[x] \to D[x]" />（<InlineMath math="D" /> 上で恒等写像）がある。<InlineMath math="\tau\sigma" /> と <InlineMath math="\sigma\tau" /> は <InlineMath math="x \mapsto x" /> となるので、普遍性の一意性から恒等写像であり、<InlineMath math="\sigma" /> は環同型である。環同型は単元を単元に、積への分解を積への分解に写すので、既約性を保つ。<InlineMath math="\sigma(f) = f(x + a)" /> なので主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                次の例は、一見するとアイゼンシュタインの判定法が使えないように見えて、変数変換によって適用可能になる古典的かつ有名な応用例です。
+                この方法の代表的な応用が、円分多項式の既約性です。
             </p>
 
-            <ContentBox type="example" title="Example 8.4-2 (円分多項式の既約性)">
-                <p>
-                    <InlineMath math="p" /> を素数とする。<InlineMath math="x^p - 1" /> を因数分解すると <InlineMath math="(x-1)(x^{p-1} + x^{p-2} + \dots + x + 1)" /> となる。この2つ目の因数
-                </p>
-                <BlockMath math="\Phi_p(x) = x^{p-1} + x^{p-2} + \dots + x + 1" />
-                <p>
-                    を<b>円分多項式</b>と呼ぶ。この <InlineMath math="\Phi_p(x)" /> が <InlineMath math="\mathbb{Q}[x]" /> 上で既約であることを示す。
-                </p>
-                <p>
-                    このままでは係数がすべて 1 なので判定法は使えないが、<InlineMath math="y = x - 1" /> という変換（すなわち <InlineMath math="x = y + 1" /> を代入）を考える。<InlineMath math="f(x)" /> が既約であることと <InlineMath math="f(y+1)" /> が既約であることは同値である。
-                </p>
-                <BlockMath math="\begin{aligned} Phi_p(y+1) &= \frac{(y+1)^p - 1}{(y+1) - 1} \\ &= \frac{1}{y} \left( y^p + \binom{p}{1}y^{p-1} + \dots + \binom{p}{p-1}y \right) \\ &= y^{p-1} + \binom{p}{1}y^{p-2} + \dots + \binom{p}{p-1} \end{aligned}" />
-                <p>
-                    ここで、二項係数 <InlineMath math="\binom{p}{k} = \frac{p!}{k!(p-k)!}" />（<InlineMath math="1 \leq k \leq p-1" />）は、分子に素数 <InlineMath math="p" /> を含み分母は <InlineMath math="p" /> 未満の数しか持たないため、必ず <InlineMath math="p" /> の倍数になる。
-                </p>
-                <p>
-                    したがって、<InlineMath math="\Phi_p(y+1)" /> に素数 <InlineMath math="p" /> でアイゼンシュタインの判定法を適用すると、
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li>最高次 <InlineMath math="y^{p-1}" /> の係数は 1 で <InlineMath math="p \nmid 1" />。</li>
-                    <li>それ以外の係数 <InlineMath math="\binom{p}{k}" /> はすべて <InlineMath math="p" /> の倍数。</li>
-                    <li>定数項は <InlineMath math="\binom{p}{p-1} = p" /> であり、<InlineMath math="p^2" /> の倍数ではない。</li>
-                </ul>
-                <p className="mt-2">
-                    見事にすべての条件を満たすため、<InlineMath math="\Phi_p(y+1)" /> は既約。よって <InlineMath math="\Phi_p(x)" /> も既約である。
-                </p>
+            <ContentBox type="example" title={<span>Example 8.4-3 (円分多項式 <InlineMath math="\Phi_p" />)</span>}>
+                <p>素数 <InlineMath math="p" /> について <InlineMath math="\Phi_p(x) = x^{p-1} + x^{p-2} + \cdots + x + 1 = \frac{x^p - 1}{x - 1}" /> とおく。<InlineMath math="x" /> を <InlineMath math="x + 1" /> に置き換えると、二項定理より</p>
+                <BlockMath math="\begin{aligned} \Phi_p(x + 1) &= \frac{(x + 1)^p - 1}{x} = \sum_{k=1}^{p} \binom{p}{k} x^{k-1} \\ &= x^{p-1} + p\,x^{p-2} + \cdots + p \end{aligned}" />
+                <p>である。<InlineMath math="1 \leq k \leq p - 1" /> で <InlineMath math="\binom{p}{k}" /> は <InlineMath math="p" /> で割り切れ、定数項 <InlineMath math="\binom{p}{1} = p" /> は <InlineMath math="p^2" /> で割り切れないので、アイゼンシュタインの条件を満たす。よって <InlineMath math="\Phi_p(x + 1)" /> は既約であり、Proposition 8.4-1 より <InlineMath math="\Phi_p(x)" /> も <InlineMath math="\mathbb{Z}[x]" /> および <InlineMath math="\mathbb{Q}[x]" /> で既約である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark (体論への接続)">
-                <p>
-                    アイゼンシュタインの判定法によって多項式が既約であることが証明されると、例えば <InlineMath math="\mathbb{Q}[x]/(x^4-2)" /> は体になることがわかります（既約多項式が生成するイデアルは極大イデアルになるため）。<br />
-                    これは <InlineMath math="\mathbb{Q}(\sqrt[4]{2})" /> という体の拡大を構成することと同じであり、トピック 3-10 の「体論」や「ガロア理論」において、代数拡大や最小多項式の性質を調べるための基礎的な道具として無数に登場します。
-                </p>
+            <p className="leading-relaxed">
+                もう 1 つの方法は、係数を法 <InlineMath math="p" /> で還元して有限体上で調べることです。有限体上では可能な因子が有限個しかないので、既約性を直接確かめられます。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 8.4-2 (法 <InlineMath math="p" /> での還元)</span>}>
+                <p><InlineMath math="f \in \mathbb{Z}[x]" /> をモニックな次数正の多項式、<InlineMath math="p" /> を素数とする。係数を法 <InlineMath math="p" /> で還元した <InlineMath math="\bar{f} \in \mathbb{F}_p[x]" /> が既約ならば、<InlineMath math="f" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約でないとすると、<InlineMath math="f" /> はモニックで原始的なので、Corollary 8.2-1 より <InlineMath math="f = gh" />（<InlineMath math="g, h \in \mathbb{Z}[x]" />、<InlineMath math="\deg g, \deg h \geq 1" />）と書ける。最高次係数の積は <InlineMath math="1" /> なので、符号を調整して <InlineMath math="g, h" /> はモニックとしてよい。還元すると <InlineMath math="\bar{f} = \bar{g}\bar{h}" /> で、<InlineMath math="\bar{g}, \bar{h}" /> はモニックなので次数は <InlineMath math="g, h" /> と等しく、ともに 1 以上である。これは <InlineMath math="\bar{f}" /> の既約性に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                法 2 での還元を使った例を見ます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 8.4-4 (<InlineMath math="x^3 + 3x^2 + 4x + 7" /> の既約性)</span>}>
+                <p><InlineMath math="f = x^3 + 3x^2 + 4x + 7" /> を法 2 で還元すると <InlineMath math="\bar{f} = x^3 + x^2 + 1 \in \mathbb{F}_2[x]" /> である。<InlineMath math="\bar{f}(0) = 1" />、<InlineMath math="\bar{f}(1) = 1 + 1 + 1 = 1" /> なので <InlineMath math="\bar{f}" /> は <InlineMath math="\mathbb{F}_2" /> に根をもたず、3 次式なので既約である。Proposition 8.4-2 より <InlineMath math="f" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約である。なお、法 3 で還元すると <InlineMath math="x^3 + x + 1" /> となり <InlineMath math="x = 1" /> を根にもつ（<InlineMath math="1 + 1 + 1 = 3 \equiv 0" />）が、これは既約性の判定に使えないだけで矛盾ではない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                既約性の判定は、計算機による代数計算の基本的な課題でもあります。
+            </p>
+
+            <ContentBox type="remark" title="既約性判定のアルゴリズム">
+                <p>有限体上の多項式の因数分解には、ベルレカンプのアルゴリズムなどの効率的な方法があります。整数係数の多項式は、法 <InlineMath math="p" /> での分解をヘンゼルの補題で <InlineMath math="p" /> の冪を法とする分解に持ち上げ、それを整数係数の分解と照合することで因数分解できます（ザッセンハウスのアルゴリズム）。これらは数式処理システムで実際に使われており、A-8 計算代数で扱います。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>多項式 <InlineMath math="a_n x^n + \dots + a_0" /> に対して、「最高次が <InlineMath math="p" /> の倍数でない」「残りが <InlineMath math="p" /> の倍数」「定数項が <InlineMath math="p^2" /> の倍数でない」を満たす素元 <InlineMath math="p" /> があれば、その多項式は既約である（<b>アイゼンシュタインの判定法</b>）。</li>
-                    <li>この定理はガウスの補題と <InlineMath math="\bmod p" /> の還元を用いて証明される。</li>
-                    <li><InlineMath math="x=y+1" /> のような変数変換を行うことで、円分多項式などの重要な多項式の既約性も証明できる。</li>
+                    <li>アイゼンシュタインの判定法：<InlineMath math="p \nmid a_n" />、<InlineMath math="p \mid a_i" />（<InlineMath math="i < n" />）、<InlineMath math="p^2 \nmid a_0" /> なら <InlineMath math="K[x]" /> で既約である。</li>
+                    <li><InlineMath math="x^n - p" /> は任意の <InlineMath math="n" /> で既約であり、<InlineMath math="\mathbb{Q}[x]" /> には任意の次数の既約多項式がある。</li>
+                    <li>平行移動 <InlineMath math="x \mapsto x + a" /> は既約性を保ち、円分多項式 <InlineMath math="\Phi_p" /> の既約性が示せる。</li>
+                    <li>モニックな整数係数多項式は、法 <InlineMath math="p" /> での還元が既約なら <InlineMath math="\mathbb{Q}[x]" /> で既約である。</li>
                 </ul>
             </ContentBox>
         </section>

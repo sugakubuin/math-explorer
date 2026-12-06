@@ -48,7 +48,7 @@ export default function Exercises2_3_Chapter4() {
                     <ExerciseSolution>
                         <p>Definition 4.1-2 により分類する。</p>
                         <p className="mt-4">(1) 右側極限は <InlineMath math="1" />、左側極限は <InlineMath math="0" /> で、ともに存在するが異なるので、跳躍不連続点である。</p>
-                        <p className="mt-4">(2) <InlineMath math="|x\sin\frac{1}{x}| \leq |x|" /> より <InlineMath math="\lim_{x \to 0} g(x) = 0" /> である。極限は存在するが <InlineMath math="g(0) = 1" /> と異なるので、除去可能不連続点である。</p>
+                        <p className="mt-4">(2) <InlineMath math="|x\sin\frac{1}{x}| \leq |x|" /> より <InlineMath math="\displaystyle \lim_{x \to 0} g(x) = 0" /> である。極限は存在するが <InlineMath math="g(0) = 1" /> と異なるので、除去可能不連続点である。</p>
                         <p className="mt-4">(3) <InlineMath math="x \to 0-" /> では <InlineMath math="e^{1/x} \to 0" /> だが、<InlineMath math="x \to 0+" /> では <InlineMath math="e^{1/x} \to \infty" /> で右側極限が（有限値として）存在しないので、本質的不連続点である（Example 4.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

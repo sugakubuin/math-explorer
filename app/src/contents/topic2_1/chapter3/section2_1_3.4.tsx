@@ -94,9 +94,9 @@ export default function RepresentationMatrix() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>各基底を <InlineMath math="E_U=\{\boldsymbol{u}_1,\dots\}" />、<InlineMath math="E_V=\{\boldsymbol{v}_1,\dots\}" />、<InlineMath math="E_W=\{\boldsymbol{w}_1,\dots\}" /> とする。表現行列の定義から <InlineMath math="f(\boldsymbol{u}_j)=\sum_ia_{ij}\boldsymbol{v}_i" />、<InlineMath math="g(\boldsymbol{v}_i)=\sum_kb_{ki}\boldsymbol{w}_k" /> である。<InlineMath math="g" /> の線形性より</p>
+                <p>各基底を <InlineMath math="E_U=\{\boldsymbol{u}_1,\dots\}" />、<InlineMath math="E_V=\{\boldsymbol{v}_1,\dots\}" />、<InlineMath math="E_W=\{\boldsymbol{w}_1,\dots\}" /> とする。表現行列の定義から <InlineMath math="\displaystyle f(\boldsymbol{u}_j)=\sum_ia_{ij}\boldsymbol{v}_i" />、<InlineMath math="\displaystyle g(\boldsymbol{v}_i)=\sum_kb_{ki}\boldsymbol{w}_k" /> である。<InlineMath math="g" /> の線形性より</p>
                 <BlockMath math="\begin{aligned}(g\circ f)(\boldsymbol{u}_j)&=g\left(\sum_ia_{ij}\boldsymbol{v}_i\right)=\sum_ia_{ij}g(\boldsymbol{v}_i)\\&=\sum_ia_{ij}\sum_kb_{ki}\boldsymbol{w}_k=\sum_k\left(\sum_ib_{ki}a_{ij}\right)\boldsymbol{w}_k\end{aligned}" />
-                <p className="mt-2">となる。<InlineMath math="\boldsymbol{w}_k" /> の係数 <InlineMath math="\sum_ib_{ki}a_{ij}" /> は <InlineMath math="BA" /> の <InlineMath math="(k,j)" /> 成分であるから、<InlineMath math="g\circ f" /> の表現行列は <InlineMath math="BA" /> である。</p>
+                <p className="mt-2">となる。<InlineMath math="\boldsymbol{w}_k" /> の係数 <InlineMath math="\displaystyle \sum_ib_{ki}a_{ij}" /> は <InlineMath math="BA" /> の <InlineMath math="(k,j)" /> 成分であるから、<InlineMath math="g\circ f" /> の表現行列は <InlineMath math="BA" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

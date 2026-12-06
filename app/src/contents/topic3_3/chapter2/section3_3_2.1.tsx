@@ -44,9 +44,9 @@ export default function MeasurableFunctionBasics() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) から (2)：<InlineMath math="\{f \ge a\} = \bigcap_{n=1}^\infty \{f > a - 1/n\}" /> であり、<InlineMath math="\sigma" />-加法族は可算個の共通部分で閉じている（Proposition 1.1-1）。</p>
+                <p>(1) から (2)：<InlineMath math="\displaystyle \{f \ge a\} = \bigcap_{n=1}^\infty \{f > a - 1/n\}" /> であり、<InlineMath math="\sigma" />-加法族は可算個の共通部分で閉じている（Proposition 1.1-1）。</p>
                 <p>(2) から (3)：<InlineMath math="\{f < a\} = \{f \ge a\}^c" /> である。</p>
-                <p>(3) から (4)：<InlineMath math="\{f \le a\} = \bigcap_{n=1}^\infty \{f < a + 1/n\}" /> である。</p>
+                <p>(3) から (4)：<InlineMath math="\displaystyle \{f \le a\} = \bigcap_{n=1}^\infty \{f < a + 1/n\}" /> である。</p>
                 <p>(4) から (1)：<InlineMath math="\{f > a\} = \{f \le a\}^c" /> である。</p>
                 <p>(5) から (1)：<InlineMath math="(a, \infty)" /> はボレル集合である。</p>
                 <p>(1) から (5)：<InlineMath math="\mathcal{S} = \{B \subset \mathbb{R} \mid f^{-1}(B) \in \mathcal{A}\}" /> とおく。逆像は補集合と和集合を保つので</p>
@@ -75,7 +75,9 @@ export default function MeasurableFunctionBasics() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-2 (拡張実数値可測関数)">
-                <p><InlineMath math="\overline{\mathbb{R}} = [-\infty, \infty] = \mathbb{R} \cup \{-\infty, \infty\}" /> を<b>拡張実数（補完数直線、extended real line）</b>という。可測空間 <InlineMath math="(X, \mathcal{A})" /> 上の関数 <InlineMath math="f: X \to \overline{\mathbb{R}}" /> が、すべての <InlineMath math="a \in \mathbb{R}" /> について <InlineMath math="\{f > a\} \in \mathcal{A}" /> を満たすとき、<InlineMath math="f" /> を<b>拡張実数値可測関数</b>という。このとき Proposition 2.1-1 の (1)〜(4) の同値性は同じ証明で成り立ち、</p>
+                <p><InlineMath math="\overline{\mathbb{R}} = [-\infty, \infty] = \mathbb{R} \cup \{-\infty, \infty\}" /> を<b>拡張実数（補完数直線、extended real line）</b>という。可測空間 <InlineMath math="(X, \mathcal{A})" /> 上の関数 <InlineMath math="f: X \to \overline{\mathbb{R}}" /> が、すべての <InlineMath math="a \in \mathbb{R}" /> について</p>
+                <BlockMath math="\{f > a\} \in \mathcal{A}" />
+                <p>を満たすとき、<InlineMath math="f" /> を<b>拡張実数値可測関数</b>という。このとき Proposition 2.1-1 の (1)〜(4) の同値性は同じ証明で成り立ち、</p>
                 <BlockMath math="\begin{aligned} \{f = \infty\} &= \bigcap_{n=1}^\infty \{f > n\}, \\ \{f = -\infty\} &= \bigcap_{n=1}^\infty \{f < -n\} \end{aligned}" />
                 <p>も可測である。</p>
             </ContentBox>
@@ -91,7 +93,9 @@ export default function MeasurableFunctionBasics() {
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-3 (可測写像と像測度)">
-                <p><InlineMath math="(X, \mathcal{A})" />、<InlineMath math="(Y, \mathcal{B})" /> を可測空間とする。写像 <InlineMath math="T: X \to Y" /> が、すべての <InlineMath math="B \in \mathcal{B}" /> について <InlineMath math="T^{-1}(B) \in \mathcal{A}" /> を満たすとき、<InlineMath math="T" /> を<b>可測写像（measurable map）</b>という。Proposition 2.1-1 より、実数値関数 <InlineMath math="f" /> が可測関数であることは、<InlineMath math="f: (X, \mathcal{A}) \to (\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> が可測写像であることと同値である。</p>
+                <p><InlineMath math="(X, \mathcal{A})" />、<InlineMath math="(Y, \mathcal{B})" /> を可測空間とする。写像 <InlineMath math="T: X \to Y" /> が、すべての <InlineMath math="B \in \mathcal{B}" /> について</p>
+                <BlockMath math="T^{-1}(B) \in \mathcal{A}" />
+                <p>を満たすとき、<InlineMath math="T" /> を<b>可測写像（measurable map）</b>という。Proposition 2.1-1 より、実数値関数 <InlineMath math="f" /> が可測関数であることは、<InlineMath math="f: (X, \mathcal{A}) \to (\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> が可測写像であることと同値である。</p>
                 <p><InlineMath math="\mu" /> を <InlineMath math="(X, \mathcal{A})" /> 上の測度とするとき、</p>
                 <BlockMath math="T_*\mu(B) = \mu(T^{-1}(B)) \quad (B \in \mathcal{B})" />
                 <p>で定まる <InlineMath math="(Y, \mathcal{B})" /> 上の測度 <InlineMath math="T_*\mu = \mu \circ T^{-1}" /> を、<InlineMath math="T" /> による <InlineMath math="\mu" /> の<b>像測度（押し出し、pushforward measure）</b>という。<InlineMath math="T^{-1}" /> は互いに素な集合を互いに素な集合に移し、可算和を保つので、<InlineMath math="T_*\mu" /> は可算加法的であり、<InlineMath math="T_*\mu(\emptyset) = \mu(\emptyset) = 0" /> である。</p>

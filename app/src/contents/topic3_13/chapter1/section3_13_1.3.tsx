@@ -2,143 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SectionRetraction() {
+export default function RetractionsAndDeformationRetracts() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                空間のホモトピー同値性を調べる強力な手法として、空間全体をその部分空間へ連続的に「押し潰す」という操作を考えます。これをレトラクションと呼びます。
+                ホモトピー同値であることを示すには、2 つの写像とそのホモトピーを見つける必要があります。しかし、複雑な空間を、その一部分に「連続的につぶす」ことができれば、1 つのホモトピーでホモトピー同値が示せます。この節では、そのような変形のうち、空間 <InlineMath math="X" /> を部分空間 <InlineMath math="A" /> へつぶす写像（レトラクション）と、それを連続変形で実現する変形レトラクトを調べます。これは、§4.3 以降で基本群を計算するときの主要な道具になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">レトラクションと変形レトラクト</h2>
 
             <p className="leading-relaxed">
-                まず、部分空間の形を変えずに、外側の空間を部分空間に射影する連続写像を定義します。
+                まず、ホモトピーを伴わない、写像だけの概念から導入します。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 1.3-1 (レトラクション)"
-            >
-                <p>
-                    位相空間 <InlineMath math="X" /> とその部分空間 <InlineMath math="A \subset X" /> を考える。連続写像 <InlineMath math="r : X \to A" /> が
-                    <BlockMath math="\forall a \in A, \quad r(a) = a" />
-                    を満たすとき（すなわち <InlineMath math="r|_A = \mathrm{id}_A" />）、<InlineMath math="r" /> を <InlineMath math="A" /> への<strong>レトラクション（retraction）</strong>という。
-                </p>
-                <p>
-                    このとき、部分空間 <InlineMath math="A" /> は <InlineMath math="X" /> の<strong>レトラクト（retract）</strong>であるという。
-                </p>
+            <ContentBox type="definition" title="Definition 1.3-1 (レトラクション)">
+                <p>位相空間 <InlineMath math="X" /> の部分空間 <InlineMath math="A" /> への連続写像 <InlineMath math="r : X \to A" /> が、</p>
+                <BlockMath math="r(a) = a \quad (a \in A)" />
+                <p>を満たすとき、<InlineMath math="r" /> を<b>レトラクション（retraction）</b>という。レトラクションが存在するとき、<InlineMath math="A" /> は <InlineMath math="X" /> の<b>レトラクト（retract）</b>であるという。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 1.3-1 (<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の中の円周)</span>}>
+                <p>単位円周 <InlineMath math="S^1" /> は <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> のレトラクトである。実際、</p>
+                <BlockMath math="r(x) = \frac{x}{|x|}" />
+                <p>は <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> から <InlineMath math="S^1" /> への連続写像で、<InlineMath math="|x| = 1" /> のとき <InlineMath math="r(x) = x" /> を満たす。また、空でない任意の空間 <InlineMath math="X" /> の 1 点 <InlineMath math="\{x_0\}" /> は、定値写像 <InlineMath math="c_{x_0}" /> をレトラクションとして、<InlineMath math="X" /> のレトラクトである。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                レトラクションだけでは、単なる射影に過ぎない（例えば空間を引きちぎって一点に集めるような操作も含まれる）ため、ホモトピー的な性質を保つとは限りません。そこで、空間全体を「連続的に変形させながら」部分空間に押し潰すという条件を追加します。
+                レトラクトであることからは、写像の拡張可能性が従います。これは、「あるものがレトラクトでない」ことを示すときに、重要な役割を果たします（§3.3 で、<InlineMath math="S^1" /> が <InlineMath math="D^2" /> のレトラクトでないことを示します）。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 1.3-2 (変形レトラクト)"
-            >
-                <p>
-                    部分空間 <InlineMath math="A \subset X" /> へのレトラクション <InlineMath math="r : X \to A" /> が与えられているとする。包含写像を <InlineMath math="\iota : A \hookrightarrow X" /> とおく。
-                </p>
-                <p>
-                    合成写像 <InlineMath math="\iota \circ r : X \to X" />（<InlineMath math="X" /> の点を <InlineMath math="A" /> 上へ移す写像）が、<InlineMath math="X" /> 上の恒等写像 <InlineMath math="\mathrm{id}_X" /> にホモトピックであるとき（<InlineMath math="\iota \circ r \simeq \mathrm{id}_X" />）、<InlineMath math="A" /> を <InlineMath math="X" /> の<strong>変形レトラクト（deformation retract）</strong>という。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.3-1 (レトラクトの性質)">
+                <p><InlineMath math="A" /> が <InlineMath math="X" /> のレトラクトであるとき、次が成り立つ。</p>
+                <p>(1) 任意の連続写像 <InlineMath math="g : A \to Y" /> は、連続写像 <InlineMath math="\hat{g} : X \to Y" /> に拡張できる（<InlineMath math="\hat{g}|_A = g" />）。</p>
+                <p>(2) <InlineMath math="X" /> がハウスドルフ空間ならば、<InlineMath math="A" /> は <InlineMath math="X" /> の閉集合である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="r : X \to A" /> をレトラクションとし、<InlineMath math="\hat{g} = g \circ r" /> とおく。<InlineMath math="\hat{g}" /> は連続で、<InlineMath math="a \in A" /> に対し <InlineMath math="\hat{g}(a) = g(r(a)) = g(a)" /> である。</p>
+                <p className="mt-4">(2) <InlineMath math="r" /> を <InlineMath math="X" /> への写像とみなし、<InlineMath math="r" /> と <InlineMath math="\mathrm{id}_X" /> を 2 つの連続写像 <InlineMath math="X \to X" /> と考える。<InlineMath math="A = \{x \in X : r(x) = x\}" /> である（<InlineMath math="\subset" />：<InlineMath math="r(x) \in A" /> なので、<InlineMath math="r(x) = x" /> ならば <InlineMath math="x \in A" />。<InlineMath math="\supset" />：<InlineMath math="r|_A = \mathrm{id}_A" /> による）。<InlineMath math="X" /> がハウスドルフ空間ならば、2 つの連続写像が一致する点の集合は閉集合であるから、<InlineMath math="A" /> は閉集合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                変形レトラクトの存在は、2つの空間がホモトピー同値であることを保証する十分条件となります。
+                Example 1.3-1 の写像 <InlineMath math="r(x) = x/|x|" /> は、<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> を連続的に <InlineMath math="S^1" /> へ縮めることで得られます。この「連続的に縮める」過程を定義に取り込んだものが、変形レトラクトです。
             </p>
 
-            <ContentBox
-                type="proposition"
-                title={<span>Proposition 1.3-1 (<InlineMath math="X \simeq A" />)</span>}
-            >
-                <p>
-                    部分空間 <InlineMath math="A" /> が <InlineMath math="X" /> の変形レトラクトであるならば、<InlineMath math="A" /> と <InlineMath math="X" /> はホモトピー同値である。
-                </p>
+            <ContentBox type="definition" title="Definition 1.3-2 (変形レトラクト)">
+                <p>位相空間 <InlineMath math="X" /> の部分空間 <InlineMath math="A" /> に対し、連続写像 <InlineMath math="H : X \times I \to X" /> で次を満たすものが存在するとき、<InlineMath math="A" /> を <InlineMath math="X" /> の<b>変形レトラクト（deformation retract）</b>といい、<InlineMath math="H" /> を<b>変形レトラクション</b>という。</p>
+                <BlockMath math="\begin{aligned} H(x, 0) &= x \quad (x \in X), \\ H(x, 1) &\in A \quad (x \in X), \\ H(a, t) &= a \quad (a \in A,\ t \in I) \end{aligned}" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    レトラクション <InlineMath math="r : X \to A" /> と、包含写像 <InlineMath math="\iota : A \to X" /> を考える。
-                </p>
-                <p>
-                    レトラクションの定義（<InlineMath math="r|_A = \mathrm{id}_A" />）より、<InlineMath math="r \circ \iota : A \to A" /> は <InlineMath math="A" /> 上の恒等写像 <InlineMath math="\mathrm{id}_A" /> そのものである。すなわち <InlineMath math="r \circ \iota = \mathrm{id}_A \simeq \mathrm{id}_A" /> である。
-                </p>
-                <p>
-                    また、変形レトラクトの定義より、<InlineMath math="\iota \circ r \simeq \mathrm{id}_X" /> である。
-                </p>
-                <p>
-                    したがって、<InlineMath math="r" /> と <InlineMath math="\iota" /> は互いにホモトピー逆写像となり、Definition 1.1-2 により <InlineMath math="X \simeq A" /> が成り立つ。
-                </p>
+            <ContentBox type="example" title={<span>Example 1.3-2 (<InlineMath math="S^{n-1}" /> は <InlineMath math="\mathbb{R}^n \setminus \{0\}" /> の変形レトラクト)</span>}>
+                <p><InlineMath math="n \geqq 1" /> とし、<InlineMath math="X = \mathbb{R}^n \setminus \{0\}" />、<InlineMath math="A = S^{n-1}" /> とする。</p>
+                <BlockMath math="H(x, t) = (1 - t)x + t\,\frac{x}{|x|} = \Bigl(1 - t + \frac{t}{|x|}\Bigr)x" />
+                <p>は、係数 <InlineMath math="1 - t + t/|x|" /> が常に正であるから <InlineMath math="H(x, t) \neq 0" /> で、<InlineMath math="X" /> の中にある。さらに <InlineMath math="H(x, 0) = x" />、<InlineMath math="H(x, 1) = x/|x| \in S^{n-1}" /> で、<InlineMath math="|a| = 1" /> のとき <InlineMath math="H(a, t) = a" /> である。したがって <InlineMath math="H" /> は変形レトラクションである。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                変形レトラクションが存在すれば、<InlineMath math="X" /> と <InlineMath math="A" /> は同じホモトピー型をもちます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-2 (変形レトラクトはホモトピー同値)">
+                <p><InlineMath math="A" /> が <InlineMath math="X" /> の変形レトラクトならば、包含写像 <InlineMath math="i : A \to X" /> はホモトピー同値写像であり、<InlineMath math="A \simeq X" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="H" /> を変形レトラクションとし、<InlineMath math="r(x) = H(x, 1)" /> とおく。<InlineMath math="r" /> は <InlineMath math="X" /> から <InlineMath math="A" /> への連続写像で、<InlineMath math="H(a, 1) = a" /> より <InlineMath math="r|_A = \mathrm{id}_A" />、すなわち <InlineMath math="r \circ i = \mathrm{id}_A" /> である。また、<InlineMath math="H" /> は <InlineMath math="\mathrm{id}_X" /> から <InlineMath math="i \circ r" /> へのホモトピーであるから、<InlineMath math="i \circ r \simeq \mathrm{id}_X" /> である。したがって <InlineMath math="r" /> は <InlineMath math="i" /> のホモトピー逆写像である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">変形レトラクトの応用</h2>
 
             <p className="leading-relaxed">
-                変形レトラクトの概念を用いると、一見複雑な空間を単純な空間に還元して調べることができます。
+                Proposition 1.3-2 を使うと、見かけの複雑な空間を単純な空間に置き換えて考えることができます。Example 1.3-2 と合わせて、次のホモトピー同値が得られます。
             </p>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 1.3-1 (<InlineMath math="S^1" /> は <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の変形レトラクト)</span>}
-            >
-                <p>
-                    原点を除いた平面 <InlineMath math="X = \mathbb{R}^2 \setminus \{0\}" /> と、その部分空間である単位円周 <InlineMath math="A = S^1" /> を考える。
-                </p>
-                <p>
-                    写像 <InlineMath math="r : \mathbb{R}^2 \setminus \{0\} \to S^1" /> を
-                    <BlockMath math="r(x) = \frac{x}{\|x\|}" />
-                    で定める。もし <InlineMath math="x \in S^1" /> ならば <InlineMath math="\|x\| = 1" /> なので <InlineMath math="r(x) = x" /> となり、<InlineMath math="r" /> はレトラクションである。
-                </p>
-                <p>
-                    次に、ホモトピー <InlineMath math="H : X \times [0,1] \to X" /> を
-                    <BlockMath math="H(x, t) = (1-t)x + t \frac{x}{\|x\|}" />
-                    で定める。この式はベクトル <InlineMath math="x" /> と <InlineMath math="x/\|x\|" />（同じ向きの単位ベクトル）を結ぶ線分上の点を与え、<InlineMath math="x \neq 0" /> であれば線分上に原点は含まれないため、常に <InlineMath math="H(x,t) \in X" /> となり連続である。
-                    <InlineMath math="H(x, 0) = x = \mathrm{id}_X(x)" />、<InlineMath math="H(x, 1) = r(x) = (\iota \circ r)(x)" /> であるから、<InlineMath math="\iota \circ r \simeq \mathrm{id}_X" /> が示された。
-                </p>
-                <p>
-                    したがって、<InlineMath math="S^1" /> は <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の変形レトラクトであり、<InlineMath math="\mathbb{R}^2 \setminus \{0\} \simeq S^1" /> となる。
-                </p>
+            <ContentBox type="example" title="Example 1.3-3 (穴あき平面と円周)">
+                <p>Example 1.3-2 の <InlineMath math="n = 2" /> の場合、<InlineMath math="S^1" /> は <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の変形レトラクトで、Proposition 1.3-2 により</p>
+                <BlockMath math="\mathbb{R}^2 \setminus \{0\} \simeq S^1" />
+                <p>である。同様に、穴あき円板 <InlineMath math="D^2 \setminus \{0\}" /> も、同じ式の <InlineMath math="H" /> で <InlineMath math="S^1" /> へ変形レトラクトされる（<InlineMath math="|H(x, t)| = (1 - t)|x| + t \leqq 1" />）。また、中実トーラス <InlineMath math="D^2 \times S^1" /> は、<InlineMath math="H((x, z), t) = ((1 - t)x, z)" /> によって、中心線 <InlineMath math="\{0\} \times S^1" /> に変形レトラクトされるから、<InlineMath math="D^2 \times S^1 \simeq S^1" /> である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 1.3-2 (<InlineMath math="\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}" />)</span>}
-            >
-                <p>
-                    上の例は任意の次元に自然に拡張できる。原点を除いた <InlineMath math="n" /> 次元空間 <InlineMath math="\mathbb{R}^n \setminus \{0\}" /> は、<InlineMath math="(n-1)" /> 次元球面 <InlineMath math="S^{n-1}" /> を変形レトラクトとして持つ。
-                </p>
-                <p>
-                    レトラクションとホモトピーは Example 1.3-1 と全く同じ数式で与えられる。
-                    <BlockMath math="\begin{aligned} r(x) &= \frac{x}{\|x\|}, \\ H(x, t) &= (1-t)x + t \frac{x}{\|x\|} = \frac{x}{\|x\|^t} \cdot \|x\|^{1-t} \end{aligned}" />
-                    これにより、<InlineMath math="\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}" /> であることがわかる。
-                </p>
+            <ContentBox type="example" title="Example 1.3-4 (レトラクトだが変形レトラクトでない例)">
+                <p><InlineMath math="X = [0, 1] \cup [2, 3]" />、<InlineMath math="A = \{0\}" /> とする。定値写像 <InlineMath math="X \to A" /> はレトラクションであるから、<InlineMath math="A" /> は <InlineMath math="X" /> のレトラクトである。しかし、<InlineMath math="A" /> が変形レトラクトであるとすると、Proposition 1.3-2 により <InlineMath math="X" /> は 1 点とホモトピー同値、すなわち可縮になり、Proposition 1.2-2 により弧状連結になる。<InlineMath math="X" /> は 2 つの成分をもち弧状連結でないから矛盾で、<InlineMath math="A" /> は変形レトラクトではない。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="変形レトラクトの有用性"
-            >
-                <p>
-                    複雑な空間の基本群やホモロジー群を計算する際、直接計算するのは困難な場合が多いですが、空間をその変形レトラクト（より低次元でシンプルな骨格）に置き換えることで、計算が大幅に簡単になります。この手法は、後で学ぶ CW 複体の理論（§4.3）などで系統的に用いられるトポロジーの常套手段です。
-                </p>
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="変形レトラクトの有用性">
+                <p>変形レトラクトに帰着すると、空間を小さく単純にでき、基本群の計算は大幅に楽になります。たとえば Example 1.3-3 の <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の基本群は、§3.1 で求める <InlineMath math="S^1" /> の基本群と同じになります（Corollary 2.3-1）。また、§4.3 以降の胞体複体の理論でも、辺や面を「つぶす」操作として系統的に使われます。ただし、Example 1.3-4 のように、レトラクトであるだけではホモトピー同値は従わない点に注意が必要です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>空間 <InlineMath math="X" /> から部分空間 <InlineMath math="A" /> への連続な射影で、<InlineMath math="A" /> 上では恒等写像となるものを<strong>レトラクション</strong>という。</li>
-                    <li><InlineMath math="X" /> の恒等写像がレトラクションにホモトピックであるとき、<InlineMath math="A" /> は <InlineMath math="X" /> の<strong>変形レトラクト</strong>である。</li>
-                    <li>変形レトラクトの存在は、元の空間とその部分空間がホモトピー同値であることを保証する（<InlineMath math="X \simeq A" />）。</li>
-                    <li>原点を除いたユークリッド空間は、同じ次元の球面とホモトピー同値である。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>レトラクションは <InlineMath math="A \subset X" /> への連続写像で <InlineMath math="A" /> 上では恒等的なものである（Definition 1.3-1）。レトラクトからは写像の拡張が従う（Proposition 1.3-1）。</li>
+                    <li>変形レトラクションは、<InlineMath math="\mathrm{id}_X" /> から <InlineMath math="A" /> への、<InlineMath math="A" /> を固定する連続変形である（Definition 1.3-2）。</li>
+                    <li>変形レトラクトは、元の空間とホモトピー同値である（Proposition 1.3-2）。</li>
+                    <li><InlineMath math="\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}" />、<InlineMath math="D^2 \times S^1 \simeq S^1" /> などが得られる。</li>
                 </ul>
             </ContentBox>
         </section>

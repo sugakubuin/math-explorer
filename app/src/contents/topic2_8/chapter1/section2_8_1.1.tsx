@@ -37,7 +37,9 @@ export default function BinaryOperationsAndGroupAxioms() {
             <ContentBox type="definition" title="Definition 1.1-2 (結合律と交換律)">
                 <p><InlineMath math="G" /> 上の二項演算について、すべての <InlineMath math="a, b, c \in G" /> で</p>
                 <BlockMath math="(ab)c = a(bc)" />
-                <p className="mt-2">が成り立つとき、演算は<b>結合律（associative law）</b>をみたす、または結合的であるという。すべての <InlineMath math="a, b \in G" /> で <InlineMath math="ab = ba" /> が成り立つとき、演算は<b>交換律（commutative law）</b>をみたす、または可換であるという。</p>
+                <p className="mt-2">が成り立つとき、演算は<b>結合律（associative law）</b>をみたす、または結合的であるという。すべての <InlineMath math="a, b \in G" /> で</p>
+                <BlockMath math="ab = ba" />
+                <p className="mt-2">が成り立つとき、演算は<b>交換律（commutative law）</b>をみたす、または可換であるという。</p>
 
             </ContentBox>
 

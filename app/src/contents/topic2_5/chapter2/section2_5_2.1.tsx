@@ -32,12 +32,12 @@ export default function ClosedSets() {
                     <li>
                         有限個の閉集合の和集合は閉集合である：
                         <br />
-                        <InlineMath math="F_1, F_2, \dots, F_n \in \mathcal{F} \implies \bigcup_{i=1}^n F_i \in \mathcal{F}" />
+                        <InlineMath math="\displaystyle F_1, F_2, \dots, F_n \in \mathcal{F} \implies \bigcup_{i=1}^n F_i \in \mathcal{F}" />
                     </li>
                     <li>
                         任意個（無限個でもよい）の閉集合の共通部分は閉集合である：
                         <br />
-                        <InlineMath math="\{F_\alpha\}_{\alpha \in \Lambda} \subset \mathcal{F} \implies \bigcap_{\alpha \in \Lambda} F_\alpha \in \mathcal{F}" />
+                        <InlineMath math="\displaystyle \{F_\alpha\}_{\alpha \in \Lambda} \subset \mathcal{F} \implies \bigcap_{\alpha \in \Lambda} F_\alpha \in \mathcal{F}" />
                     </li>
                 </ol>
             </ContentBox>
@@ -57,14 +57,14 @@ export default function ClosedSets() {
                         ド・モルガンの法則より、
                         <BlockMath math="X \setminus (\bigcup_{i=1}^n F_i) = \bigcap_{i=1}^n (X \setminus F_i)" />
                         である。位相の公理より、有限個の開集合の共通部分は開集合であるから、
-                        その補集合である <InlineMath math="\bigcup_{i=1}^n F_i" /> は閉集合である。
+                        その補集合である <InlineMath math="\displaystyle \bigcup_{i=1}^n F_i" /> は閉集合である。
                     </li>
                     <li>
                         (3) <InlineMath math="F_\alpha \in \mathcal{F}" /> より <InlineMath math="X \setminus F_\alpha" /> は開集合である。
                         ド・モルガンの法則より、
                         <BlockMath math="X \setminus (\bigcap_{\alpha \in \Lambda} F_\alpha) = \bigcup_{\alpha \in \Lambda} (X \setminus F_\alpha)" />
                         である。位相の公理より、任意個の開集合の和集合は開集合であるから、
-                        その補集合である <InlineMath math="\bigcap_{\alpha \in \Lambda} F_\alpha" /> は閉集合である。
+                        その補集合である <InlineMath math="\displaystyle \bigcap_{\alpha \in \Lambda} F_\alpha" /> は閉集合である。
                     </li>
                 </ul>
                 <div className="text-right text-slate-500 dark:text-slate-400">

@@ -20,7 +20,11 @@ export default function ProofOfMeanValueTheorem() {
             </p>
 
             <ContentBox type="definition" title="Definition 6.2-1 (極値（Local extremum）)">
-                <p>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> の近くで定義されているとする。ある <InlineMath math="\delta > 0" /> があって、<InlineMath math="|x - a| < \delta" /> をみたすすべての <InlineMath math="x" /> について <InlineMath math="f(x) \le f(a)" /> が成り立つとき、<InlineMath math="f" /> は <InlineMath math="a" /> で&lt;b&gt;極大&lt;/b&gt;であるといい、<InlineMath math="f(x) \ge f(a)" /> が成り立つとき&lt;b&gt;極小&lt;/b&gt;であるという。極大と極小を合わせて&lt;b&gt;極値&lt;/b&gt;という。</p>
+                <p>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> の近くで定義されているとする。ある <InlineMath math="\delta > 0" /> があって、<InlineMath math="|x - a| < \delta" /> をみたすすべての <InlineMath math="x" /> について</p>
+                <BlockMath math="f(x) \le f(a)" />
+                <p>が成り立つとき、<InlineMath math="f" /> は <InlineMath math="a" /> で<b>極大</b>であるといい、</p>
+                <BlockMath math="f(x) \ge f(a)" />
+                <p>が成り立つとき<b>極小</b>であるという。極大と極小を合わせて<b>極値</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-1 (極値の例)">
@@ -77,8 +81,8 @@ export default function ProofOfMeanValueTheorem() {
                     仮定より <InlineMath math="f" /> は <InlineMath math="c" /> で微分可能である。<InlineMath math="c" /> は最大値をとる点なので、任意の十分小さな <InlineMath math="h" /> に対して <InlineMath math="f(c+h) \leq f(c)" /> すなわち <InlineMath math="f(c+h) - f(c) \leq 0" /> となる。
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="h > 0" /> （右側から近づく）のとき： <InlineMath math="\frac{f(c+h) - f(c)}{h} \leq 0" /> であるから、極限をとると <InlineMath math="\lim_{h \to +0}\frac{f(c+h) - f(c)}{h} \leq 0" />。</li>
-                    <li><InlineMath math="h < 0" /> （左側から近づく）のとき： <InlineMath math="\frac{f(c+h) - f(c)}{h} \geq 0" /> であるから、極限をとると <InlineMath math="\lim_{h \to -0}\frac{f(c+h) - f(c)}{h} \geq 0" />。</li>
+                    <li><InlineMath math="h > 0" /> （右側から近づく）のとき： <InlineMath math="\frac{f(c+h) - f(c)}{h} \leq 0" /> であるから、極限をとると <InlineMath math="\displaystyle \lim_{h \to +0}\frac{f(c+h) - f(c)}{h} \leq 0" />。</li>
+                    <li><InlineMath math="h < 0" /> （左側から近づく）のとき： <InlineMath math="\frac{f(c+h) - f(c)}{h} \geq 0" /> であるから、極限をとると <InlineMath math="\displaystyle \lim_{h \to -0}\frac{f(c+h) - f(c)}{h} \geq 0" />。</li>
                 </ul>
                 <p className="mt-4">
                     関数は <InlineMath math="c" /> で微分可能であるため、左右の極限は一致して微分係数 <InlineMath math="f'(c)" /> とならなければならない。

@@ -6,126 +6,115 @@ export default function ExistenceOfGCD() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                第5章で「ED ならばユークリッドの互除法により最大公約数（gcd）が存在する」ことを見ました。実は、互除法が使えない UFD であっても、一意な素因数分解（既約分解）を利用することで、gcd の存在を保証することができます。
+                PID では最大公約数がイデアルの和として得られました（Proposition 6.1-2）。PID でない UFD でも、素因数分解を使えば最大公約数を構成できます。整数で <InlineMath math="\gcd(12, 18)" /> を素因数の指数の最小値として求める方法と同じです。この節では UFD における最大公約数と最小公倍数の存在を示し、ベズーの等式との違いを確認します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">UFD での gcd の定義と構成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">UFD の最大公約数と最小公倍数</h2>
 
             <p className="leading-relaxed">
-                高校数学で整数の最大公約数を求めるとき、互除法だけでなく「素因数分解して共通する素数を拾い出す」という方法も使いました。UFD においてはこの方法が一般化できます。
+                UFD <InlineMath math="D" /> の既約元を同伴類ごとに 1 つずつ選んだ代表系を <InlineMath math="\mathcal{P}" /> とします。<InlineMath math="0" /> でない元 <InlineMath math="a" /> は、単元 <InlineMath math="u" /> と、有限個を除いて <InlineMath math="0" /> の非負整数 <InlineMath math="e_p(a)" /> を用いて</p>
+            <BlockMath math="a = u \prod_{p \in \mathcal{P}} p^{e_p(a)}" />
+            <p className="leading-relaxed">
+                とただ 1 通りに書けます。<InlineMath math="e_p(a)" /> を <InlineMath math="a" /> の <InlineMath math="p" /> 進指数と呼ぶことにします。一意性から、<InlineMath math="a \mid b" /> であることは、すべての <InlineMath math="p" /> について <InlineMath math="e_p(a) \leq e_p(b)" /> となることと同値です（<InlineMath math="b = ac" /> なら <InlineMath math="e_p(b) = e_p(a) + e_p(c)" /> だからです）。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 7.4-1 (UFD での最大公約数の存在)">
-                <p>
-                    一意分解整域（UFD）<InlineMath math="D" /> において、任意の2つの元 <InlineMath math="a, b" /> に対して最大公約数 <InlineMath math="\gcd(a, b)" /> が常に存在する。
-                </p>
-                <p>
-                    具体的には、<InlineMath math="a, b" /> に現れるすべての既約元 <InlineMath math="p_i" /> を用いて
-                </p>
-                <BlockMath math="a = u \prod p_i^{e_i}, \quad b = v \prod p_i^{f_i}" />
-                <p>
-                    （<InlineMath math="u, v" /> は単元、<InlineMath math="e_i, f_i \geq 0" />）と分解したとき、
-                </p>
-                <BlockMath math="\gcd(a,b) = \prod p_i^{\min(e_i, f_i)}" />
-                <p>
-                    が最大公約数を与える。（単元倍の自由度を除く）
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.4-1 (UFD の最大公約数)">
+                <p>UFD <InlineMath math="D" /> の <InlineMath math="0" /> でない元 <InlineMath math="a, b" /> について、</p>
+                <BlockMath math="d = \prod_{p \in \mathcal{P}} p^{\min(e_p(a),\, e_p(b))}" />
+                <p>は <InlineMath math="a, b" /> の最大公約数である。特に UFD では任意の 2 元の最大公約数が存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="D" /> は UFD なので、<InlineMath math="a, b" /> の既約分解は（単元倍と順序を除いて）一意に存在する。したがって、上記のような指数 <InlineMath math="e_i, f_i" /> を用いた表現は well-defined である。
-                </p>
-                <p>
-                    <InlineMath math="d = \prod p_i^{\min(e_i, f_i)}" /> とおく。この <InlineMath math="d" /> が Definition 5.3-1 で定めた gcd の条件を満たすことを確認する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <b>公約数であること：</b> 任意の <InlineMath math="i" /> について <InlineMath math="\min(e_i, f_i) \leq e_i" /> だから、<InlineMath math="a" /> は <InlineMath math="d" /> にある元を掛けた形で書け、<InlineMath math="d \mid a" /> となる。同様に <InlineMath math="d \mid b" /> も成り立つ。
-                    </li>
-                    <li>
-                        <b>最大の公約数であること：</b> 任意の公約数を <InlineMath math="c" /> とし、<InlineMath math="c = w \prod p_i^{c_i}" /> と分解する。<br />
-                        <InlineMath math="c \mid a" /> より <InlineMath math="c_i \leq e_i" /> であり、<InlineMath math="c \mid b" /> より <InlineMath math="c_i \leq f_i" /> である。<br />
-                        したがって <InlineMath math="c_i \leq \min(e_i, f_i)" /> となり、<InlineMath math="c" /> は <InlineMath math="d" /> を割り切る（<InlineMath math="c \mid d" />）。
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    よって、この方法で構成された <InlineMath math="d" /> は間違いなく <InlineMath math="\gcd(a, b)" /> である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>すべての <InlineMath math="p" /> について <InlineMath math="e_p(d) \leq e_p(a)" />、<InlineMath math="e_p(d) \leq e_p(b)" /> なので、<InlineMath math="d \mid a" />、<InlineMath math="d \mid b" /> である。<InlineMath math="c" /> を公約数とすると、<InlineMath math="e_p(c) \leq e_p(a)" /> かつ <InlineMath math="e_p(c) \leq e_p(b)" /> なので <InlineMath math="e_p(c) \leq \min(e_p(a), e_p(b)) = e_p(d)" /> であり、<InlineMath math="c \mid d" /> である。<InlineMath math="a" /> または <InlineMath math="b" /> が <InlineMath math="0" /> の場合は、もう一方が最大公約数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                ガウス整数環における最大公約数を、この既約分解アプローチで計算してみましょう。
+                <InlineMath math="\mathbb{Z}[x]" /> は第 8 章で UFD であることを示します（Theorem 8.3-1）。ここではそれを先取りして、最大公約数を計算してみます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.4-1 (<InlineMath math="\mathbb{Z}[i]" /> での gcd)</span>}>
-                <p>
-                    <InlineMath math="\mathbb{Z}[i]" /> は UFD である。<InlineMath math="a = 6" /> と <InlineMath math="b = 4+2i" /> の最大公約数を、既約分解を用いて求める。
-                </p>
-                <p>
-                    まず、<InlineMath math="1+i" /> と <InlineMath math="3" /> が既約元であることに注意して分解を行う。
-                </p>
-                <BlockMath math="6 = 2 \cdot 3 = (-i(1+i)^2) \cdot 3 = -i(1+i)^2 \cdot 3" />
-                <BlockMath math="4+2i = 2(2+i) = (-i(1+i)^2) \cdot (2+i)" />
-                <p>
-                    （※ <InlineMath math="(1+i)^2 = 1 + 2i - 1 = 2i" /> なので <InlineMath math="2 = -i(1+i)^2" /> となる。<InlineMath math="-i" /> は単元である）
-                </p>
-                <p>
-                    両者の分解を比較すると、共通する既約元は <InlineMath math="(1+i)^2" /> のみである（<InlineMath math="3" /> と <InlineMath math="2+i" /> に共通部分はない）。
-                </p>
-                <p>
-                    したがって最大公約数は <InlineMath math="\gcd(6, 4+2i) = (1+i)^2 = 2i" /> となる。<br />
-                    （単元倍を除けば、<InlineMath math="2" /> と答えても等価である）
-                </p>
+            <ContentBox type="example" title={<span>Example 7.4-1 (<InlineMath math="\mathbb{Z}[x]" /> での最大公約数)</span>}>
+                <p><InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="a = 2x + 2 = 2(x + 1)" />、<InlineMath math="b = x^2 - 1 = (x - 1)(x + 1)" /> とする。<InlineMath math="2" />、<InlineMath math="x + 1" />、<InlineMath math="x - 1" /> は既約元なので、共通の既約因子は <InlineMath math="x + 1" /> だけであり</p>
+                <BlockMath math="\gcd(2x + 2, x^2 - 1) = x + 1" />
+                <p>である。<InlineMath math="\mathbb{Q}[x]" /> で考えると <InlineMath math="2" /> は単元なので、やはり <InlineMath math="\gcd = x + 1" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最大公約数と対になる概念が最小公倍数です。
+            </p>
+
+            <ContentBox type="definition" title="Definition 7.4-1 (最小公倍数)">
+                <p>整域 <InlineMath math="D" /> の元 <InlineMath math="a, b" /> について、<InlineMath math="m \in D" /> が <InlineMath math="a \mid m" />、<InlineMath math="b \mid m" /> を満たし、<InlineMath math="a, b" /> の任意の公倍数 <InlineMath math="n" /> について <InlineMath math="m \mid n" /> となるとき、<InlineMath math="m" /> を <InlineMath math="a, b" /> の<b>最小公倍数</b>（least common multiple）といい、<InlineMath math="\mathrm{lcm}(a, b)" /> と書く。最小公倍数も同伴を除いて一意である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.4-2 (整数の最小公倍数)">
+                <p><InlineMath math="12 = 2^2 \cdot 3" />、<InlineMath math="18 = 2 \cdot 3^2" /> なので、指数の最大値をとって <InlineMath math="\mathrm{lcm}(12, 18) = 2^2 \cdot 3^2 = 36" /> である。また <InlineMath math="\gcd(12, 18) = 2 \cdot 3 = 6" /> であり、</p>
+                <BlockMath math="\gcd(12, 18) \cdot \mathrm{lcm}(12, 18) = 6 \cdot 36 = 216 = 12 \cdot 18" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後の等式は、UFD で一般に成り立ちます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 7.4-1 (最大公約数と最小公倍数の積)">
+                <p>UFD <InlineMath math="D" /> の <InlineMath math="0" /> でない元 <InlineMath math="a, b" /> について、<InlineMath math="\displaystyle m = \prod_p p^{\max(e_p(a), e_p(b))}" /> は最小公倍数であり、</p>
+                <BlockMath math="\gcd(a, b)\, \mathrm{lcm}(a, b) \sim ab" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="m" /> が最小公倍数であることは、Theorem 7.4-1 の証明で <InlineMath math="\min" /> と <InlineMath math="\max" />、不等号の向きを入れ替えれば示せる。<InlineMath math="\min(s, t) + \max(s, t) = s + t" /> なので、各 <InlineMath math="p" /> について <InlineMath math="\gcd(a, b)\,\mathrm{lcm}(a, b)" /> と <InlineMath math="ab" /> の <InlineMath math="p" /> 進指数は等しい。分解の一意性より、両者は単元倍を除いて等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">PID と UFD での gcd の比較</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベズーの等式との比較</h2>
 
             <p className="leading-relaxed">
-                このように、UFD でも gcd は存在しますが、PID のときの gcd とは決定的な違いがあります。「ベズーの等式」が成り立つかどうかです。
+                PID では、ユークリッドの補題をベズーの等式から導きました（Proposition 6.4-1）。UFD ではベズーの等式は使えませんが、素因数分解から同じ結論が得られます。
             </p>
 
-            <ContentBox type="remark" title="Remark (UFD ではベズーの等式が保証されない)">
-                <p>
-                    第6章で見たように、PID においては <InlineMath math="\gcd(a, b) = d" /> はイデアルの言葉で <InlineMath math="(a) + (b) = (d)" /> と表され、<InlineMath math="sa + tb = d" /> という<b>線形結合（ベズーの等式）</b>で書くことができました。
-                </p>
-                <p>
-                    しかし、一般の UFD では gcd は存在しても、それを <InlineMath math="sa + tb" /> の形で表せるとは限りません。なぜなら <InlineMath math="(a) + (b)" /> というイデアルが主イデアルになるとは限らないからです。
-                </p>
+            <ContentBox type="proposition" title="Proposition 7.4-2 (UFD のユークリッドの補題)">
+                <p>UFD <InlineMath math="D" /> の元 <InlineMath math="a, b, c" /> について、<InlineMath math="a, b" /> が互いに素で <InlineMath math="a \mid bc" /> ならば <InlineMath math="a \mid c" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 7.4-2 (<InlineMath math="\mathbb{Z}[x]" /> での gcd とベズーの等式の破綻)</span>}>
-                <p>
-                    <InlineMath math="\mathbb{Z}[x]" /> は UFD であるが PID ではない環の代表例である。この環で <InlineMath math="a = 2x" /> と <InlineMath math="b = x^2" /> の gcd を考える。
-                </p>
-                <p>
-                    既約分解を比較すれば、明らかに <InlineMath math="\gcd(2x, x^2) = x" /> である。
-                </p>
-                <p>
-                    しかし、これをベズーの等式の形 <InlineMath math="s \cdot 2x + t \cdot x^2 = x" />（<InlineMath math="s, t \in \mathbb{Z}[x]" />）で表すことはできない。
-                </p>
-                <p>
-                    もし表せたとして、両辺の一次の項（<InlineMath math="x" /> の係数）を比較してみる。<br />
-                    左辺の一次の項は、<InlineMath math="s" /> の定数項を <InlineMath math="s_0" /> としたとき <InlineMath math="s_0 \cdot 2x" /> となり、係数は必ず偶数になる。<br />
-                    右辺の一次の項は <InlineMath math="x" /> なので係数は 1（奇数）である。
-                </p>
-                <p>
-                    偶数＝奇数となり矛盾するため、このような多項式 <InlineMath math="s, t" /> は存在しない。すなわち UFD においては、gcd は求まるがベズーの等式は破綻することがある。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a = 0" /> なら <InlineMath math="bc = 0" /> で、<InlineMath math="\gcd(0, b) = b" /> が単元なので <InlineMath math="c = 0" /> となり成り立つ。<InlineMath math="b = 0" /> なら <InlineMath math="a" /> は単元で明らかである。<InlineMath math="c = 0" /> も明らかなので、すべて <InlineMath math="0" /> でないとする。互いに素なので、各 <InlineMath math="p" /> について <InlineMath math="\min(e_p(a), e_p(b)) = 0" /> である。<InlineMath math="e_p(a) > 0" /> となる <InlineMath math="p" /> では <InlineMath math="e_p(b) = 0" /> なので、<InlineMath math="a \mid bc" /> より</p>
+                <BlockMath math="e_p(a) \leq e_p(bc) = e_p(b) + e_p(c) = e_p(c)" />
+                <p>である。<InlineMath math="e_p(a) = 0" /> の <InlineMath math="p" /> では明らかに <InlineMath math="e_p(a) \leq e_p(c)" /> なので、<InlineMath math="a \mid c" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                一方、ベズーの等式そのものは UFD では成り立ちません。
+            </p>
+
+            <ContentBox type="example" title="Example 7.4-3 (ベズーの等式が成り立たない UFD)">
+                <p><InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="2" /> と <InlineMath math="x" /> は異なる既約元なので、<InlineMath math="\gcd(2, x) = 1" /> である。しかし Example 6.4-5 で見たように、<InlineMath math="2u + xv = 1" /> となる <InlineMath math="u, v \in \mathbb{Z}[x]" /> は存在しない。最大公約数の存在とベズーの等式は別の性質であり、後者は PID 特有の性質である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最大公約数に関する性質で整域を分類する考え方もあります。
+            </p>
+
+            <ContentBox type="remark" title="gcd 整域とベズー整域">
+                <p>任意の 2 元の最大公約数が存在する整域を gcd 整域、任意の有限生成イデアルが主イデアルである整域（ベズーの等式が成り立つ整域）をベズー整域といいます。UFD は gcd 整域であり、PID はベズー整域です。ベズー整域で主イデアルの昇鎖が止まれば PID になることが知られています。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>UFD においては、各元を素因数分解して共通部分をとることで、常に最大公約数（gcd）が求められる。</li>
-                    <li>しかし PID と異なり、一般の UFD では求めた gcd を <InlineMath math="sa + tb" /> という線形結合（ベズーの等式）で表すことはできない。</li>
-                    <li><InlineMath math="\mathbb{Z}[x]" /> は gcd が存在するがベズーの等式が作れない典型的な例である。</li>
+                    <li>UFD では、<InlineMath math="a \mid b" /> はすべての既約元 <InlineMath math="p" /> について指数 <InlineMath math="e_p(a) \leq e_p(b)" /> となることと同値である。</li>
+                    <li>最大公約数は指数の最小値、最小公倍数は指数の最大値で与えられ、<InlineMath math="\gcd \cdot \mathrm{lcm} \sim ab" /> である。</li>
+                    <li>UFD でもユークリッドの補題は成り立つ。</li>
+                    <li>ベズーの等式は UFD では一般に成り立たない（<InlineMath math="\mathbb{Z}[x]" /> の <InlineMath math="2, x" />）。</li>
                 </ul>
             </ContentBox>
         </section>

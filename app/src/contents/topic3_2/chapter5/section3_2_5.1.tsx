@@ -27,7 +27,7 @@ export default function CauchyIntegralFormula() {
             <ContentBox type="proof" title="Proof">
                 <p>§1.4 で述べたように、<InlineMath math="r' > r" /> で <InlineMath math="D(c, r') \subset U" /> となるものがある。<InlineMath math="z" /> を固定し</p>
                 <BlockMath math="\begin{aligned} g(\zeta) &= \frac{f(\zeta) - f(z)}{\zeta - z} \quad (\zeta \neq z), \\ g(z) &= f'(z) \end{aligned}" />
-                <p className="mt-2">とおく。<InlineMath math="g" /> は <InlineMath math="D(c, r') \setminus \{z\}" /> 上で正則であり、<InlineMath math="f" /> が <InlineMath math="z" /> で複素微分可能なので <InlineMath math="g" /> は <InlineMath math="z" /> で連続である。<InlineMath math="D(c, r')" /> は凸なので、Theorem 4.3-1 より <InlineMath math="\oint_C g\,d\zeta = 0" /> である。したがって</p>
+                <p className="mt-2">とおく。<InlineMath math="g" /> は <InlineMath math="D(c, r') \setminus \{z\}" /> 上で正則であり、<InlineMath math="f" /> が <InlineMath math="z" /> で複素微分可能なので <InlineMath math="g" /> は <InlineMath math="z" /> で連続である。<InlineMath math="D(c, r')" /> は凸なので、Theorem 4.3-1 より <InlineMath math="\displaystyle \oint_C g\,d\zeta = 0" /> である。したがって</p>
                 <BlockMath math="\oint_C \frac{f(\zeta)}{\zeta - z}\,d\zeta = f(z)\oint_C \frac{d\zeta}{\zeta - z} = 2\pi i\,n(C, z)f(z)" />
                 <p className="mt-2">であり、Proposition 4.4-2 より <InlineMath math="n(C, z) = 1" /> なので主張が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -42,7 +42,7 @@ export default function CauchyIntegralFormula() {
             <ContentBox type="example" title="Example 5.1-1 (積分公式による計算)">
                 <p><InlineMath math="e^z" /> は整関数で、<InlineMath math="1" /> は円周 <InlineMath math="|z| = 2" /> の内部にあるので</p>
                 <BlockMath math="\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz = 2\pi i\,e^1 = 2\pi ie" />
-                <p className="mt-2">である。次に <InlineMath math="\oint_{|z| = 2} \cos z/(z(z - 3))\,dz" /> を考える。<InlineMath math="f(z) = \cos z/(z - 3)" /> とおくと、<InlineMath math="f" /> は <InlineMath math="D(0, 3)" /> 上で正則で、<InlineMath math="\overline{D}(0, 2) \subset D(0, 3)" /> である。被積分関数は <InlineMath math="f(z)/z" /> なので、Theorem 5.1-1 を <InlineMath math="z = 0" /> に用いて</p>
+                <p className="mt-2">である。次に <InlineMath math="\displaystyle \oint_{|z| = 2} \cos z/(z(z - 3))\,dz" /> を考える。<InlineMath math="f(z) = \cos z/(z - 3)" /> とおくと、<InlineMath math="f" /> は <InlineMath math="D(0, 3)" /> 上で正則で、<InlineMath math="\overline{D}(0, 2) \subset D(0, 3)" /> である。被積分関数は <InlineMath math="f(z)/z" /> なので、Theorem 5.1-1 を <InlineMath math="z = 0" /> に用いて</p>
                 <BlockMath math="\begin{aligned} \oint_{|z| = 2} \frac{\cos z}{z(z - 3)}\,dz &= 2\pi i\,f(0) \\ &= 2\pi i \cdot \frac{1}{-3} = -\frac{2\pi i}{3} \end{aligned}" />
                 <p className="mt-2">である。</p>
 
@@ -111,7 +111,7 @@ export default function CauchyIntegralFormula() {
             <ContentBox type="example" title="Example 5.1-2 (グルサの公式による計算)">
                 <p><InlineMath math="f(z) = e^{2z}" /> とすると <InlineMath math="f'''(z) = 8e^{2z}" /> なので、<InlineMath math="n = 3" /> の公式より</p>
                 <BlockMath math="\oint_{|z| = 1} \frac{e^{2z}}{z^4}\,dz = \frac{2\pi i}{3!}f'''(0) = \frac{2\pi i \cdot 8}{6} = \frac{8\pi i}{3}" />
-                <p className="mt-2">である。また <InlineMath math="g(z) = z^3" /> とすると <InlineMath math="g'(1) = 3" /> なので、<InlineMath math="n = 1" /> の公式より <InlineMath math="\oint_{|z| = 2} z^3/(z - 1)^2\,dz = 2\pi i\,g'(1) = 6\pi i" /> である。</p>
+                <p className="mt-2">である。また <InlineMath math="g(z) = z^3" /> とすると <InlineMath math="g'(1) = 3" /> なので、<InlineMath math="n = 1" /> の公式より <InlineMath math="\displaystyle \oint_{|z| = 2} z^3/(z - 1)^2\,dz = 2\pi i\,g'(1) = 6\pi i" /> である。</p>
 
             </ContentBox>
 
@@ -147,7 +147,7 @@ export default function CauchyIntegralFormula() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="g(\zeta) = (f(\zeta) - f(z))/(\zeta - z)" />（<InlineMath math="\zeta \neq z" />）、<InlineMath math="g(z) = f'(z)" /> とおく。<InlineMath math="g" /> は <InlineMath math="U \setminus \{z\}" /> 上で正則である。また Theorem 5.1-2 の証明より、ある <InlineMath math="\rho > 0" /> について <InlineMath math="D(z, \rho)" /> 上で <InlineMath math="f(\zeta) = \sum_{n \ge 0} b_n (\zeta - z)^n" />、<InlineMath math="b_1 = f'(z)" /> と表されるので、<InlineMath math="D(z, \rho)" /> 上で <InlineMath math="g(\zeta) = \sum_{n \ge 1} b_n (\zeta - z)^{n-1}" /> であり（<InlineMath math="\zeta = z" /> でも成り立つ）、Theorem 2.3-1 より <InlineMath math="g" /> は <InlineMath math="z" /> でも正則である。Corollary 4.4-1 より <InlineMath math="\oint_\gamma g\,d\zeta = 0" /> なので、<InlineMath math="\oint_\gamma f(\zeta)/(\zeta - z)\,d\zeta = f(z)\oint_\gamma d\zeta/(\zeta - z) = 2\pi i\,n(\gamma, z)f(z)" /> である。</p>
+                <p><InlineMath math="g(\zeta) = (f(\zeta) - f(z))/(\zeta - z)" />（<InlineMath math="\zeta \neq z" />）、<InlineMath math="g(z) = f'(z)" /> とおく。<InlineMath math="g" /> は <InlineMath math="U \setminus \{z\}" /> 上で正則である。また Theorem 5.1-2 の証明より、ある <InlineMath math="\rho > 0" /> について <InlineMath math="D(z, \rho)" /> 上で <InlineMath math="\displaystyle f(\zeta) = \sum_{n \ge 0} b_n (\zeta - z)^n" />、<InlineMath math="b_1 = f'(z)" /> と表されるので、<InlineMath math="D(z, \rho)" /> 上で <InlineMath math="\displaystyle g(\zeta) = \sum_{n \ge 1} b_n (\zeta - z)^{n-1}" /> であり（<InlineMath math="\zeta = z" /> でも成り立つ）、Theorem 2.3-1 より <InlineMath math="g" /> は <InlineMath math="z" /> でも正則である。Corollary 4.4-1 より <InlineMath math="\displaystyle \oint_\gamma g\,d\zeta = 0" /> なので、<InlineMath math="\displaystyle \oint_\gamma f(\zeta)/(\zeta - z)\,d\zeta = f(z)\oint_\gamma d\zeta/(\zeta - z) = 2\pi i\,n(\gamma, z)f(z)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -168,10 +168,10 @@ export default function CauchyIntegralFormula() {
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>コーシーの積分公式 <InlineMath math="f(z) = \frac{1}{2\pi i}\oint_C f(\zeta)/(\zeta - z)\,d\zeta" /> により、円板内部の値は円周上の値で決まる。</li>
-                    <li>正則関数は何回でも微分でき、グルサの公式 <InlineMath math="f^{(n)}(z) = \frac{n!}{2\pi i}\oint_C f(\zeta)/(\zeta - z)^{n+1}\,d\zeta" /> が成り立つ。</li>
+                    <li>コーシーの積分公式 <InlineMath math="\displaystyle f(z) = \frac{1}{2\pi i}\oint_C f(\zeta)/(\zeta - z)\,d\zeta" /> により、円板内部の値は円周上の値で決まる。</li>
+                    <li>正則関数は何回でも微分でき、グルサの公式 <InlineMath math="\displaystyle f^{(n)}(z) = \frac{n!}{2\pi i}\oint_C f(\zeta)/(\zeta - z)^{n+1}\,d\zeta" /> が成り立つ。</li>
                     <li>コーシーの評価式 <InlineMath math="|f^{(n)}(c)| \le n!M/r^n" /> が成り立つ。</li>
-                    <li>単連結領域では、一般の閉曲線について <InlineMath math="n(\gamma, z)f(z) = \frac{1}{2\pi i}\oint_\gamma f(\zeta)/(\zeta - z)\,d\zeta" /> が成り立つ。</li>
+                    <li>単連結領域では、一般の閉曲線について <InlineMath math="\displaystyle n(\gamma, z)f(z) = \frac{1}{2\pi i}\oint_\gamma f(\zeta)/(\zeta - z)\,d\zeta" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

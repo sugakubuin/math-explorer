@@ -14,7 +14,7 @@ export default function EulerPhiSumFormula() {
             <h2 className="text-2xl font-bold mt-8 mb-6">約数和の公式</h2>
 
             <p>
-                <InlineMath math="n = 12" /> の約数 <InlineMath math="1, 2, 3, 4, 6, 12" /> について <InlineMath math="\phi" /> の値を足してみると、<InlineMath math="1 + 1 + 2 + 2 + 2 + 4 = 12" /> となります。これは一般に成り立つ事実です。以下、<InlineMath math="\sum_{d \mid n}" /> は <InlineMath math="n" /> の正の約数 <InlineMath math="d" /> すべてにわたる和を表します。
+                <InlineMath math="n = 12" /> の約数 <InlineMath math="1, 2, 3, 4, 6, 12" /> について <InlineMath math="\phi" /> の値を足してみると、<InlineMath math="1 + 1 + 2 + 2 + 2 + 4 = 12" /> となります。これは一般に成り立つ事実です。以下、<InlineMath math="\displaystyle \sum_{d \mid n}" /> は <InlineMath math="n" /> の正の約数 <InlineMath math="d" /> すべてにわたる和を表します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (ガウスの公式)">
@@ -27,7 +27,7 @@ export default function EulerPhiSumFormula() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="1" /> から <InlineMath math="n" /> までの整数を、<InlineMath math="n" /> との最大公約数の値で分類する。<InlineMath math="k" /> について <InlineMath math="\gcd(k, n)" /> は <InlineMath math="n" /> の正の約数なので、各 <InlineMath math="k" /> はちょうど一つの約数 <InlineMath math="g" /> に分類される。<InlineMath math="n" /> の正の約数 <InlineMath math="g" /> について</p>
                 <BlockMath math="S_g = \{k \mid 1 \leq k \leq n,\ \gcd(k, n) = g\}" />
-                <p className="mt-2">とおくと、<InlineMath math="n = \sum_{g \mid n} |S_g|" /> である。</p>
+                <p className="mt-2">とおくと、<InlineMath math="\displaystyle n = \sum_{g \mid n} |S_g|" /> である。</p>
                 <p className="mt-2"><InlineMath math="|S_g| = \phi(n/g)" /> を示す。<InlineMath math="k \in S_g" /> なら <InlineMath math="g \mid k" /> なので <InlineMath math="k = gj" /> と書け、<InlineMath math="1 \leq k \leq n" /> より <InlineMath math="1 \leq j \leq n/g" /> である。Proposition 2.1-1 より <InlineMath math="\gcd(gj, n) = g \gcd(j, n/g)" /> なので、<InlineMath math="\gcd(k, n) = g" /> は <InlineMath math="\gcd(j, n/g) = 1" /> と同値である。よって <InlineMath math="k \mapsto j = k/g" /> は、<InlineMath math="S_g" /> から「<InlineMath math="1 \leq j \leq n/g" /> で <InlineMath math="n/g" /> と互いに素な <InlineMath math="j" />」の集合への一対一対応であり、<InlineMath math="|S_g| = \phi(n/g)" /> である。</p>
                 <p className="mt-2"><InlineMath math="g" /> が <InlineMath math="n" /> の正の約数全体を動くとき、<InlineMath math="d = n/g" /> も <InlineMath math="n" /> の正の約数全体を動くので</p>
                 <BlockMath math="n = \sum_{g \mid n} \phi(n/g) = \sum_{d \mid n} \phi(d)" />
@@ -134,7 +134,7 @@ export default function EulerPhiSumFormula() {
                 <BlockMath math="\sum_{d \mid n} \mu\!\left(\frac{n}{d}\right) f(d) = \sum_{d \mid n} \mu\!\left(\frac{n}{d}\right) \sum_{e \mid d} g(e)" />
                 <p className="mt-2">である。この二重和は、<InlineMath math="e \mid d" /> かつ <InlineMath math="d \mid n" /> をみたす組 <InlineMath math="(e, d)" /> すべてにわたる和なので、和の順序を入れ替えて <InlineMath math="e" /> を先に固定すると</p>
                 <BlockMath math="\sum_{e \mid n} g(e) \sum_{d:\, e \mid d \mid n} \mu\!\left(\frac{n}{d}\right)" />
-                <p className="mt-2">となる。内側の和で <InlineMath math="d = es" /> とおくと、<InlineMath math="d" /> が <InlineMath math="e \mid d \mid n" /> をみたして動くとき <InlineMath math="s" /> は <InlineMath math="n/e" /> の正の約数全体を動き、<InlineMath math="n/d = (n/e)/s" /> である。<InlineMath math="t = (n/e)/s" /> も <InlineMath math="n/e" /> の約数全体を動くので、内側の和は <InlineMath math="\sum_{t \mid n/e} \mu(t)" /> に等しい。Lemma 6.4-1 よりこれは <InlineMath math="n/e = 1" />、すなわち <InlineMath math="e = n" /> のとき <InlineMath math="1" />、それ以外のとき <InlineMath math="0" /> である。よって全体は <InlineMath math="g(n)" /> に等しい。</p>
+                <p className="mt-2">となる。内側の和で <InlineMath math="d = es" /> とおくと、<InlineMath math="d" /> が <InlineMath math="e \mid d \mid n" /> をみたして動くとき <InlineMath math="s" /> は <InlineMath math="n/e" /> の正の約数全体を動き、<InlineMath math="n/d = (n/e)/s" /> である。<InlineMath math="t = (n/e)/s" /> も <InlineMath math="n/e" /> の約数全体を動くので、内側の和は <InlineMath math="\displaystyle \sum_{t \mid n/e} \mu(t)" /> に等しい。Lemma 6.4-1 よりこれは <InlineMath math="n/e = 1" />、すなわち <InlineMath math="e = n" /> のとき <InlineMath math="1" />、それ以外のとき <InlineMath math="0" /> である。よって全体は <InlineMath math="g(n)" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -154,7 +154,7 @@ export default function EulerPhiSumFormula() {
             <ContentBox type="proof" title="Proof">
                 <p>Theorem 6.4-1 より、<InlineMath math="f(n) = n" />、<InlineMath math="g = \phi" /> について Theorem 6.4-2 の仮定がみたされる。よって</p>
                 <BlockMath math="\phi(n) = \sum_{d \mid n} \mu\!\left(\frac{n}{d}\right) d" />
-                <p className="mt-2">である。<InlineMath math="d" /> が <InlineMath math="n" /> の約数全体を動くとき <InlineMath math="d' = n/d" /> も約数全体を動くので、右辺は <InlineMath math="\sum_{d' \mid n} \mu(d') \, n/d'" /> に等しい。</p>
+                <p className="mt-2">である。<InlineMath math="d" /> が <InlineMath math="n" /> の約数全体を動くとき <InlineMath math="d' = n/d" /> も約数全体を動くので、右辺は <InlineMath math="\displaystyle \sum_{d' \mid n} \mu(d') \, n/d'" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -178,7 +178,7 @@ export default function EulerPhiSumFormula() {
             </p>
 
             <ContentBox type="remark" title="メビウス関数とゼータ関数">
-                <p>§3.4 のリーマンのゼータ関数 <InlineMath math="\zeta(s) = \sum_{n=1}^{\infty} n^{-s}" /> について、その逆数は</p>
+                <p>§3.4 のリーマンのゼータ関数 <InlineMath math="\displaystyle \zeta(s) = \sum_{n=1}^{\infty} n^{-s}" /> について、その逆数は</p>
                 <BlockMath math="\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s} \quad (s > 1)" />
                 <p className="mt-2">と表されます。これは Lemma 6.4-1 を級数の掛け算の言葉で言い換えたものです。素数定理（Theorem 3.4-1）は「<InlineMath math="\mu(1) + \mu(2) + \cdots + \mu(N)" /> が <InlineMath math="N" /> に比べて十分小さい（<InlineMath math="N \to \infty" /> で <InlineMath math="N" /> で割ると <InlineMath math="0" /> に収束する）」ことと同値であり、この和の大きさの精密な評価はリーマン予想と同値であることが知られています。こうした関係は 5-9 解析的数論で学びます。</p>
 
@@ -186,10 +186,10 @@ export default function EulerPhiSumFormula() {
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="n" /> の正の約数 <InlineMath math="d" /> にわたる和について <InlineMath math="\sum_{d \mid n} \phi(d) = n" /> が成り立つ（ガウスの公式、Theorem 6.4-1）。</li>
+                    <li><InlineMath math="n" /> の正の約数 <InlineMath math="d" /> にわたる和について <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が成り立つ（ガウスの公式、Theorem 6.4-1）。</li>
                     <li>メビウス関数 <InlineMath math="\mu(n)" /> は、平方因子をもてば <InlineMath math="0" />、相異なる <InlineMath math="k" /> 個の素数の積なら <InlineMath math="(-1)^k" /> である。その約数和は <InlineMath math="n = 1" /> のとき <InlineMath math="1" />、それ以外は <InlineMath math="0" /> である（Lemma 6.4-1）。</li>
-                    <li><InlineMath math="f(n) = \sum_{d \mid n} g(d)" /> ならば <InlineMath math="g(n) = \sum_{d \mid n} \mu(n/d) f(d)" /> である（メビウスの反転公式、Theorem 6.4-2）。</li>
-                    <li>特に <InlineMath math="\phi(n) = \sum_{d \mid n} \mu(d) \, n/d" /> である（Corollary 6.4-1）。</li>
+                    <li><InlineMath math="\displaystyle f(n) = \sum_{d \mid n} g(d)" /> ならば <InlineMath math="\displaystyle g(n) = \sum_{d \mid n} \mu(n/d) f(d)" /> である（メビウスの反転公式、Theorem 6.4-2）。</li>
+                    <li>特に <InlineMath math="\displaystyle \phi(n) = \sum_{d \mid n} \mu(d) \, n/d" /> である（Corollary 6.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

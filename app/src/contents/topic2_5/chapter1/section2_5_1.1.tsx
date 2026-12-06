@@ -34,12 +34,12 @@ export default function TopologyDefinition() {
                     <li>
                         有限個の要素の共通部分は <InlineMath math="\mathcal{O}" /> に属する：
                         <br />
-                        <InlineMath math="U_1, U_2, \dots, U_n \in \mathcal{O} \implies \bigcap_{i=1}^n U_i \in \mathcal{O}" />
+                        <InlineMath math="\displaystyle U_1, U_2, \dots, U_n \in \mathcal{O} \implies \bigcap_{i=1}^n U_i \in \mathcal{O}" />
                     </li>
                     <li>
                         任意個（無限個でもよい）の要素の和集合は <InlineMath math="\mathcal{O}" /> に属する：
                         <br />
-                        <InlineMath math="\{U_\alpha\}_{\alpha \in \Lambda} \subset \mathcal{O} \implies \bigcup_{\alpha \in \Lambda} U_\alpha \in \mathcal{O}" />
+                        <InlineMath math="\displaystyle \{U_\alpha\}_{\alpha \in \Lambda} \subset \mathcal{O} \implies \bigcup_{\alpha \in \Lambda} U_\alpha \in \mathcal{O}" />
                     </li>
                 </ol>
             </ContentBox>
@@ -132,7 +132,7 @@ export default function TopologyDefinition() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>開集合をいくら集めて合わせても、境界は含まれない。</li>
-                    <li>しかし、開区間を無限に重ねていくと（共通部分をとると）、<InlineMath math="\bigcap_{n=1}^\infty (-1/n, 1/n) = \{0\}" /> のように、一点集合（閉集合）になってしまうことがある。</li>
+                    <li>しかし、開区間を無限に重ねていくと（共通部分をとると）、<InlineMath math="\displaystyle \bigcap_{n=1}^\infty (-1/n, 1/n) = \{0\}" /> のように、一点集合（閉集合）になってしまうことがある。</li>
                 </ul>
                 <p className="mt-4">
                     この「和集合については自由に閉じており、共通部分については有限回までなら開いたままでいられる」というユークリッド空間の性質を抽出したものが、位相の公理なのです。

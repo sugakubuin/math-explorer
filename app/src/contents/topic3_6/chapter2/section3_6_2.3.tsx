@@ -14,7 +14,7 @@ export default function HigherDerivativesAndSystems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラー＝ポアソン方程式</h2>
 
             <p className="leading-relaxed">
-                曲げに対する弾性エネルギーは曲がり具合、すなわち 2 階導関数で決まります。そこで <InlineMath math="J[u] = \int_a^b F(x, u, u', u'')\,dx" /> の形の汎関数を考えます。2 階導関数を含むので、端点では <InlineMath math="u" /> と <InlineMath math="u'" /> の両方を指定し、許容関数を <InlineMath math="C^4" /> 級、変分方向 <InlineMath math="\eta" /> を両端で <InlineMath math="\eta = \eta' = 0" /> を満たす <InlineMath math="C^4" /> 級関数とします。
+                曲げに対する弾性エネルギーは曲がり具合、すなわち 2 階導関数で決まります。そこで <InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u', u'')\,dx" /> の形の汎関数を考えます。2 階導関数を含むので、端点では <InlineMath math="u" /> と <InlineMath math="u'" /> の両方を指定し、許容関数を <InlineMath math="C^4" /> 級、変分方向 <InlineMath math="\eta" /> を両端で <InlineMath math="\eta = \eta' = 0" /> を満たす <InlineMath math="C^4" /> 級関数とします。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.3-1 (オイラー＝ポアソン方程式)">
@@ -47,9 +47,9 @@ export default function HigherDerivativesAndSystems() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-2 (4 つの境界条件)">
-                <p><InlineMath math="J[u] = \int_0^1 u''^2\,dx" />、<InlineMath math="u(0) = u'(0) = 0" />、<InlineMath math="u(1) = 1" />、<InlineMath math="u'(1) = 0" /> とする。オイラー＝ポアソン方程式は <InlineMath math="2u'''' = 0" /> なので <InlineMath math="u" /> は 3 次式である。<InlineMath math="u(0) = u'(0) = 0" /> から <InlineMath math="u = Ax^2 + Bx^3" /> で、残りの条件から <InlineMath math="A + B = 1" />、<InlineMath math="2A + 3B = 0" />、よって <InlineMath math="A = 3" />、<InlineMath math="B = -2" /> で</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u''^2\,dx" />、<InlineMath math="u(0) = u'(0) = 0" />、<InlineMath math="u(1) = 1" />、<InlineMath math="u'(1) = 0" /> とする。オイラー＝ポアソン方程式は <InlineMath math="2u'''' = 0" /> なので <InlineMath math="u" /> は 3 次式である。<InlineMath math="u(0) = u'(0) = 0" /> から <InlineMath math="u = Ax^2 + Bx^3" /> で、残りの条件から <InlineMath math="A + B = 1" />、<InlineMath math="2A + 3B = 0" />、よって <InlineMath math="A = 3" />、<InlineMath math="B = -2" /> で</p>
                 <BlockMath math="u = 3x^2 - 2x^3" />
-                <p>である。このとき <InlineMath math="J[u] = \int_0^1(6 - 12x)^2\,dx = 12" /> である。</p>
+                <p>である。このとき <InlineMath math="\displaystyle J[u] = \int_0^1(6 - 12x)^2\,dx = 12" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -65,7 +65,7 @@ export default function HigherDerivativesAndSystems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">未知関数が複数の場合</h2>
 
             <p className="leading-relaxed">
-                空間内の曲線や、複数の質点の運動では、未知関数が複数あります。<InlineMath math="u = (u_1, \ldots, u_n)" /> とし、各成分の端点の値を指定した <InlineMath math="C^2" /> 級関数のクラスで <InlineMath math="J[u] = \int_a^b F(x, u_1, \ldots, u_n, u_1', \ldots, u_n')\,dx" /> を考えます。変分方向は <InlineMath math="\eta = (\eta_1, \ldots, \eta_n)" />（各 <InlineMath math="\eta_k \in C^2_0" />）です。
+                空間内の曲線や、複数の質点の運動では、未知関数が複数あります。<InlineMath math="u = (u_1, \ldots, u_n)" /> とし、各成分の端点の値を指定した <InlineMath math="C^2" /> 級関数のクラスで <InlineMath math="\displaystyle J[u] = \int_a^b F(x, u_1, \ldots, u_n, u_1', \ldots, u_n')\,dx" /> を考えます。変分方向は <InlineMath math="\eta = (\eta_1, \ldots, \eta_n)" />（各 <InlineMath math="\eta_k \in C^2_0" />）です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.3-1 (連立 E-L 方程式)">
@@ -75,7 +75,7 @@ export default function HigherDerivativesAndSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Proposition 1.3-1 と同様に <InlineMath math="\delta J[u; \eta] = \int_a^b\sum_k(F_{u_k}\eta_k + F_{u_k'}\eta_k')\,dx" /> である。<InlineMath math="k" /> を固定し、<InlineMath math="k" /> 番目の成分だけが <InlineMath math="\eta_k \in C^2_0" /> で残りが 0 の変分方向をとると、和は第 <InlineMath math="k" /> 項だけになる。これは 1 変数の場合と同じ形なので、Theorem 2.1-1 の証明と同様に部分積分と Lemma 2.1-1 を使えば、<InlineMath math="F_{u_k} - \frac{d}{dx}F_{u_k'} = 0" /> を得る。</p>
+                <p>Proposition 1.3-1 と同様に <InlineMath math="\displaystyle \delta J[u; \eta] = \int_a^b\sum_k(F_{u_k}\eta_k + F_{u_k'}\eta_k')\,dx" /> である。<InlineMath math="k" /> を固定し、<InlineMath math="k" /> 番目の成分だけが <InlineMath math="\eta_k \in C^2_0" /> で残りが 0 の変分方向をとると、和は第 <InlineMath math="k" /> 項だけになる。これは 1 変数の場合と同じ形なので、Theorem 2.1-1 の証明と同様に部分積分と Lemma 2.1-1 を使えば、<InlineMath math="F_{u_k} - \frac{d}{dx}F_{u_k'} = 0" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -84,9 +84,9 @@ export default function HigherDerivativesAndSystems() {
             </p>
 
             <ContentBox type="example" title="Example 2.3-3 (空間の最短経路)">
-                <p>曲線 <InlineMath math="r(t) = (x(t), y(t), z(t))" />（<InlineMath math="0 \le t \le 1" />、<InlineMath math="\dot{r} \ne 0" />）の長さは <InlineMath math="J = \int_0^1|\dot{r}|\,dt" /> である。<InlineMath math="F = \sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}" /> は <InlineMath math="x, y, z" /> を含まないので、連立 E-L 方程式は</p>
+                <p>曲線 <InlineMath math="r(t) = (x(t), y(t), z(t))" />（<InlineMath math="0 \le t \le 1" />、<InlineMath math="\dot{r} \ne 0" />）の長さは <InlineMath math="\displaystyle J = \int_0^1|\dot{r}|\,dt" /> である。<InlineMath math="F = \sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}" /> は <InlineMath math="x, y, z" /> を含まないので、連立 E-L 方程式は</p>
                 <BlockMath math="\frac{d}{dt}\frac{\dot{x}}{|\dot{r}|} = \frac{d}{dt}\frac{\dot{y}}{|\dot{r}|} = \frac{d}{dt}\frac{\dot{z}}{|\dot{r}|} = 0" />
-                <p>である。よって単位接ベクトル <InlineMath math="T = \dot{r}/|\dot{r}|" /> は一定で、<InlineMath math="r(t) = r(0) + \big(\int_0^t|\dot{r}|\,ds\big)T" /> は直線上を動く。最短経路の候補は 2 点を結ぶ線分である。</p>
+                <p>である。よって単位接ベクトル <InlineMath math="T = \dot{r}/|\dot{r}|" /> は一定で、<InlineMath math="\displaystyle r(t) = r(0) + \big(\int_0^t|\dot{r}|\,ds\big)T" /> は直線上を動く。最短経路の候補は 2 点を結ぶ線分である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-4 (ポテンシャル中の質点)">

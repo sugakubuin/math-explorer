@@ -74,10 +74,10 @@ export default function Exercises3_5_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={7}>
                     <p>ベッセル関数の漸化式 <InlineMath math="(x^\nu J_\nu)' = x^\nu J_{\nu-1}" />（<InlineMath math="\nu > 0" />）を使って、次を示せ。</p>
-                    <p className="mt-4">(1) <InlineMath math="\int_0^axJ_0(x)\,dx = aJ_1(a)" /></p>
+                    <p className="mt-4">(1) <InlineMath math="\displaystyle \int_0^axJ_0(x)\,dx = aJ_1(a)" /></p>
                     <p className="mt-4">(2) <InlineMath math="\int x^3J_0(x)\,dx = x^3J_1(x) - 2x^2J_2(x) + C" /></p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\nu = 1" /> の漸化式は <InlineMath math="(xJ_1)' = xJ_0" /> である（Proposition 1.4-2）。<InlineMath math="xJ_1(x) \to 0" />（<InlineMath math="x \to 0" />）なので、<InlineMath math="\int_0^axJ_0\,dx = aJ_1(a)" /> である。</p>
+                        <p>(1) <InlineMath math="\nu = 1" /> の漸化式は <InlineMath math="(xJ_1)' = xJ_0" /> である（Proposition 1.4-2）。<InlineMath math="xJ_1(x) \to 0" />（<InlineMath math="x \to 0" />）なので、<InlineMath math="\displaystyle \int_0^axJ_0\,dx = aJ_1(a)" /> である。</p>
                         <p>(2) <InlineMath math="x^3J_0 = x^2\cdot(xJ_1)'" /> を部分積分すると</p>
                         <BlockMath math="\int x^3J_0\,dx = x^3J_1 - 2\int x^2J_1\,dx" />
                         <p>である。<InlineMath math="\nu = 2" /> の漸化式 <InlineMath math="(x^2J_2)' = x^2J_1" /> から <InlineMath math="\int x^2J_1\,dx = x^2J_2 + C" /> なので、主張を得る。</p>
@@ -87,7 +87,7 @@ export default function Exercises3_5_Chapter1() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>第 1 種ベッセル関数を <InlineMath math="J_\nu(x) = \sum_{m\ge 0}\frac{(-1)^m}{m!\,\Gamma(m + \nu + 1)}(x/2)^{2m+\nu}" />（<InlineMath math="1/\Gamma" /> は <InlineMath math="0, -1, -2, \ldots" /> で 0 とする）で定める。正の整数 <InlineMath math="n" /> に対して <InlineMath math="J_{-n} = (-1)^nJ_n" /> が成り立つことを示せ。また、このことから、次数 <InlineMath math="n" /> のベッセル方程式では <InlineMath math="J_n" /> と <InlineMath math="J_{-n}" /> が線形独立な解の組にならないことを結論せよ。</p>
+                    <p>第 1 種ベッセル関数を <InlineMath math="\displaystyle J_\nu(x) = \sum_{m\ge 0}\frac{(-1)^m}{m!\,\Gamma(m + \nu + 1)}(x/2)^{2m+\nu}" />（<InlineMath math="1/\Gamma" /> は <InlineMath math="0, -1, -2, \ldots" /> で 0 とする）で定める。正の整数 <InlineMath math="n" /> に対して <InlineMath math="J_{-n} = (-1)^nJ_n" /> が成り立つことを示せ。また、このことから、次数 <InlineMath math="n" /> のベッセル方程式では <InlineMath math="J_n" /> と <InlineMath math="J_{-n}" /> が線形独立な解の組にならないことを結論せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（消える項）</b> <InlineMath math="\nu = -n" /> のとき、<InlineMath math="m = 0, 1, \ldots, n - 1" /> では <InlineMath math="m - n + 1" /> が 0 以下の整数なので <InlineMath math="1/\Gamma(m - n + 1) = 0" /> であり、これらの項は 0 である。</p>
                         <p><b>Step 2（添字の付け替え）</b> 残りの項で <InlineMath math="m = k + n" />（<InlineMath math="k \ge 0" />）とおくと <InlineMath math="\Gamma(m - n + 1) = k!" />、<InlineMath math="m! = (k + n)! = \Gamma(k + n + 1)" />、<InlineMath math="2m - n = 2k + n" /> なので</p>
@@ -99,7 +99,7 @@ export default function Exercises3_5_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>ルジャンドル多項式 <InlineMath math="P_n" />（<InlineMath math="n" /> 次、<InlineMath math="P_n(1) = 1" />、<InlineMath math="n" /> と同じ偶奇を持つ）は <InlineMath math="\int_{-1}^1P_mP_n\,dx = 0" />（<InlineMath math="m \neq n" />）を満たし、最高次の係数は <InlineMath math="(2n)!/(2^n(n!)^2)" /> である。これらを用いて、<InlineMath math="n \ge 1" /> でボネの漸化式</p>
+                    <p>ルジャンドル多項式 <InlineMath math="P_n" />（<InlineMath math="n" /> 次、<InlineMath math="P_n(1) = 1" />、<InlineMath math="n" /> と同じ偶奇を持つ）は <InlineMath math="\displaystyle \int_{-1}^1P_mP_n\,dx = 0" />（<InlineMath math="m \neq n" />）を満たし、最高次の係数は <InlineMath math="(2n)!/(2^n(n!)^2)" /> である。これらを用いて、<InlineMath math="n \ge 1" /> でボネの漸化式</p>
                     <BlockMath math="(n + 1)P_{n+1} = (2n + 1)xP_n - nP_{n-1}" />
                     <p>を証明せよ。</p>
                     <ExerciseSolution>
@@ -107,17 +107,17 @@ export default function Exercises3_5_Chapter1() {
                         <p><b>Step 1（次数）</b> 最高次の係数を <InlineMath math="c_n = (2n)!/(2^n(n!)^2)" /> とおくと</p>
                         <BlockMath math="\frac{c_{n+1}}{c_n} = \frac{(2n + 2)(2n + 1)}{2(n + 1)^2} = \frac{2n + 1}{n + 1}" />
                         <p>なので <InlineMath math="(n + 1)c_{n+1} = (2n + 1)c_n" /> であり、<InlineMath math="Q" /> の <InlineMath math="x^{n+1}" /> の係数は 0 である。また <InlineMath math="P_{n+1}" />、<InlineMath math="xP_n" />、<InlineMath math="P_{n-1}" /> はすべて <InlineMath math="n + 1" /> と同じ偶奇を持つので、<InlineMath math="Q" /> に <InlineMath math="x^n" /> の項はない。よって <InlineMath math="\deg Q \le n - 1" /> である。</p>
-                        <p><b>Step 2（直交性）</b> <InlineMath math="\deg P_k = k" /> なので、次数 <InlineMath math="n - 1" /> 以下の多項式は <InlineMath math="P_0, \ldots, P_{n-1}" /> の線形結合で書け、<InlineMath math="Q = \sum_{k=0}^{n-1}b_kP_k" /> とおける。<InlineMath math="k \le n - 2" /> のとき、<InlineMath math="\int P_{n+1}P_k = 0" />、<InlineMath math="\int P_{n-1}P_k = 0" /> であり、<InlineMath math="xP_k" /> は次数 <InlineMath math="n - 1" /> 以下なので <InlineMath math="\int xP_nP_k = \int P_n(xP_k) = 0" /> である（<InlineMath math="xP_k" /> を <InlineMath math="P_0, \ldots, P_{n-1}" /> で展開して直交性を使う）。よって <InlineMath math="\int QP_k = 0" /> である。一方、直交性から <InlineMath math="\int QP_k = b_k\int P_k^2" />、<InlineMath math="\int P_k^2 > 0" /> なので <InlineMath math="b_k = 0" />（<InlineMath math="k \le n - 2" />）である。したがって <InlineMath math="Q = b_{n-1}P_{n-1}" /> である。</p>
+                        <p><b>Step 2（直交性）</b> <InlineMath math="\deg P_k = k" /> なので、次数 <InlineMath math="n - 1" /> 以下の多項式は <InlineMath math="P_0, \ldots, P_{n-1}" /> の線形結合で書け、<InlineMath math="\displaystyle Q = \sum_{k=0}^{n-1}b_kP_k" /> とおける。<InlineMath math="k \le n - 2" /> のとき、<InlineMath math="\int P_{n+1}P_k = 0" />、<InlineMath math="\int P_{n-1}P_k = 0" /> であり、<InlineMath math="xP_k" /> は次数 <InlineMath math="n - 1" /> 以下なので <InlineMath math="\int xP_nP_k = \int P_n(xP_k) = 0" /> である（<InlineMath math="xP_k" /> を <InlineMath math="P_0, \ldots, P_{n-1}" /> で展開して直交性を使う）。よって <InlineMath math="\int QP_k = 0" /> である。一方、直交性から <InlineMath math="\int QP_k = b_k\int P_k^2" />、<InlineMath math="\int P_k^2 > 0" /> なので <InlineMath math="b_k = 0" />（<InlineMath math="k \le n - 2" />）である。したがって <InlineMath math="Q = b_{n-1}P_{n-1}" /> である。</p>
                         <p><b>Step 3（x = 1 での値）</b> <InlineMath math="P_k(1) = 1" /> から <InlineMath math="Q(1) = (n + 1) - (2n + 1) + n = 0" /> であり、<InlineMath math="P_{n-1}(1) = 1" /> なので <InlineMath math="b_{n-1} = 0" /> である。よって <InlineMath math="Q = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p><InlineMath math="n \ge 1" /> とする。ルジャンドル多項式 <InlineMath math="P_n" /> が次数 <InlineMath math="n - 1" /> 以下のすべての多項式 <InlineMath math="R" /> と <InlineMath math="\int_{-1}^1P_nR\,dx = 0" /> の意味で直交することを用いて、<InlineMath math="P_n" /> は開区間 <InlineMath math="(-1, 1)" /> に相異なる <InlineMath math="n" /> 個の零点を持つことを証明せよ。</p>
+                    <p><InlineMath math="n \ge 1" /> とする。ルジャンドル多項式 <InlineMath math="P_n" /> が次数 <InlineMath math="n - 1" /> 以下のすべての多項式 <InlineMath math="R" /> と <InlineMath math="\displaystyle \int_{-1}^1P_nR\,dx = 0" /> の意味で直交することを用いて、<InlineMath math="P_n" /> は開区間 <InlineMath math="(-1, 1)" /> に相異なる <InlineMath math="n" /> 個の零点を持つことを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（符号変化の点）</b> <InlineMath math="P_n" /> が <InlineMath math="(-1, 1)" /> で符号を変える点（奇数位の零点）を <InlineMath math="x_1 < \cdots < x_k" /> とする。<InlineMath math="P_n" /> は 0 でない多項式なので零点は有限個である。<InlineMath math="k \ge n" /> を示せばよい。</p>
-                        <p><b>Step 2（背理法）</b> <InlineMath math="k < n" /> と仮定し、<InlineMath math="R(x) = \prod_{i=1}^k(x - x_i)" />（<InlineMath math="k = 0" /> なら <InlineMath math="R = 1" />）とおく。<InlineMath math="R" /> はちょうど <InlineMath math="x_1, \ldots, x_k" /> で符号を変えるので、積 <InlineMath math="P_nR" /> は <InlineMath math="(-1, 1)" /> で符号を変えない。しかも <InlineMath math="P_nR" /> は 0 でない多項式なので、有限個の点を除いて 0 でない。よって <InlineMath math="\int_{-1}^1P_nR\,dx \neq 0" /> である。一方 <InlineMath math="\deg R = k \le n - 1" /> なので、仮定から積分は 0 であり、矛盾する。</p>
+                        <p><b>Step 2（背理法）</b> <InlineMath math="k < n" /> と仮定し、<InlineMath math="\displaystyle R(x) = \prod_{i=1}^k(x - x_i)" />（<InlineMath math="k = 0" /> なら <InlineMath math="R = 1" />）とおく。<InlineMath math="R" /> はちょうど <InlineMath math="x_1, \ldots, x_k" /> で符号を変えるので、積 <InlineMath math="P_nR" /> は <InlineMath math="(-1, 1)" /> で符号を変えない。しかも <InlineMath math="P_nR" /> は 0 でない多項式なので、有限個の点を除いて 0 でない。よって <InlineMath math="\displaystyle \int_{-1}^1P_nR\,dx \neq 0" /> である。一方 <InlineMath math="\deg R = k \le n - 1" /> なので、仮定から積分は 0 であり、矛盾する。</p>
                         <p><b>Step 3（結論）</b> よって <InlineMath math="k \ge n" /> である。<InlineMath math="n" /> 次多項式の零点は重複を込めて <InlineMath math="n" /> 個以下なので <InlineMath math="k = n" /> であり、<InlineMath math="x_1, \ldots, x_n" /> は相異なる単純な零点で、<InlineMath math="P_n" /> の零点はこれですべてである。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

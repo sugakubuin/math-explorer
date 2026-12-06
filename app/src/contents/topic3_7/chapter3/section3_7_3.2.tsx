@@ -28,7 +28,7 @@ export default function PropertiesOfExpectation() {
             <ContentBox type="proof" title="Proof">
                 <p>(1)(2) は、確率空間を測度空間とみたときの積分の線形性と、零集合を除いた単調性（3-3 測度論 Proposition 3.5-1、Proposition 3.2-1）そのものである。</p>
                 <p>(3) <InlineMath math="-|X| \le X \le |X|" /> に (2) を適用すると <InlineMath math="-E[|X|] \le E[X] \le E[|X|]" /> である。</p>
-                <p>(4) <InlineMath math="n \ge 1" /> について <InlineMath math="\frac{1}{n}1_{\{X \ge 1/n\}} \le X" /> a.s. なので、(2) より <InlineMath math="P(X \ge 1/n) \le nE[X] = 0" /> である。<InlineMath math="\{X > 0\} = \bigcup_n \{X \ge 1/n\}" /> なので、可算劣加法性から <InlineMath math="P(X > 0) = 0" /> となる（3-3 測度論 Corollary 3.2-1 と同じ議論）。</p>
+                <p>(4) <InlineMath math="n \ge 1" /> について <InlineMath math="\frac{1}{n}1_{\{X \ge 1/n\}} \le X" /> a.s. なので、(2) より <InlineMath math="P(X \ge 1/n) \le nE[X] = 0" /> である。<InlineMath math="\displaystyle \{X > 0\} = \bigcup_n \{X \ge 1/n\}" /> なので、可算劣加法性から <InlineMath math="P(X > 0) = 0" /> となる（3-3 測度論 Corollary 3.2-1 と同じ議論）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -37,8 +37,8 @@ export default function PropertiesOfExpectation() {
             </p>
 
             <ContentBox type="example" title="Example 3.2-1 (指示関数の和による計算)">
-                <p>(1) <InlineMath math="n" /> 回の試行の成功回数 <InlineMath math="X" /> は、<InlineMath math="A_i" /> を「<InlineMath math="i" /> 回目が成功」として <InlineMath math="X = \sum_{i=1}^n 1_{A_i}" /> と書ける。<InlineMath math="P(A_i) = p" /> なら、線形性と <InlineMath math="E[1_{A_i}] = P(A_i)" /> から <InlineMath math="E[X] = np" /> である。二項分布の平均（Example 3.1-4 (1)）が、組合せの計算なしに得られた。</p>
-                <p>(2) Example 1.3-5 のでたらめな置換で、正しい封筒に入る手紙の数を <InlineMath math="N = \sum_{i=1}^n 1_{A_i}" /> とする。<InlineMath math="P(A_i) = (n-1)!/n! = 1/n" /> なので</p>
+                <p>(1) <InlineMath math="n" /> 回の試行の成功回数 <InlineMath math="X" /> は、<InlineMath math="A_i" /> を「<InlineMath math="i" /> 回目が成功」として <InlineMath math="\displaystyle X = \sum_{i=1}^n 1_{A_i}" /> と書ける。<InlineMath math="P(A_i) = p" /> なら、線形性と <InlineMath math="E[1_{A_i}] = P(A_i)" /> から <InlineMath math="E[X] = np" /> である。二項分布の平均（Example 3.1-4 (1)）が、組合せの計算なしに得られた。</p>
+                <p>(2) Example 1.3-5 のでたらめな置換で、正しい封筒に入る手紙の数を <InlineMath math="\displaystyle N = \sum_{i=1}^n 1_{A_i}" /> とする。<InlineMath math="P(A_i) = (n-1)!/n! = 1/n" /> なので</p>
                 <BlockMath math="E[N] = \sum_{i=1}^n \frac{1}{n} = 1" />
                 <p>である。事象 <InlineMath math="A_i" /> どうしは無関係ではないが、線形性はそのことを気にせずに使える。<InlineMath math="n" /> によらず平均 1 通が正しく入る。</p>
             </ContentBox>
@@ -54,7 +54,7 @@ export default function PropertiesOfExpectation() {
             <ContentBox type="theorem" title="Theorem 3.2-2 (期待値の収束定理)">
                 <p><InlineMath math="X_1, X_2, \ldots, X" /> を確率変数とする。</p>
                 <p>(1) 単調収束定理：<InlineMath math="0 \le X_n \uparrow X" /> a.s. なら <InlineMath math="E[X_n] \uparrow E[X]" />（値 <InlineMath math="+\infty" /> を許す）。</p>
-                <p>(2) ファトゥの補題：<InlineMath math="X_n \ge 0" /> a.s. なら <InlineMath math="E[\liminf_n X_n] \le \liminf_n E[X_n]" />。</p>
+                <p>(2) ファトゥの補題：<InlineMath math="X_n \ge 0" /> a.s. なら <InlineMath math="\displaystyle E[\liminf_n X_n] \le \liminf_n E[X_n]" />。</p>
                 <p>(3) 優収束定理（支配収束定理）：<InlineMath math="X_n \to X" /> a.s. で、可積分な <InlineMath math="Y" /> が存在して <InlineMath math="|X_n| \le Y" /> a.s. なら、<InlineMath math="X" /> は可積分で <InlineMath math="E[X_n] \to E[X]" />。とくに <InlineMath math="|X_n| \le C" />（定数）なら <InlineMath math="E[X_n] \to E[X]" />（有界収束定理）。</p>
             </ContentBox>
 
@@ -70,13 +70,13 @@ export default function PropertiesOfExpectation() {
             <ContentBox type="example" title="Example 3.2-2 (期待値が収束しない例)">
                 <p><InlineMath math="\Omega = [0,1]" /> 上の一様な確率で、<InlineMath math="X_n = n1_{(0, 1/n)}" /> とする。各 <InlineMath math="\omega" /> について、<InlineMath math="n > 1/\omega" /> なら <InlineMath math="X_n(\omega) = 0" /> であり（<InlineMath math="\omega = 0" /> ではすべての <InlineMath math="n" /> で 0）、<InlineMath math="X_n \to 0" /> である。しかし</p>
                 <BlockMath math="E[X_n] = n \cdot \frac{1}{n} = 1 \not\to 0 = E[0]" />
-                <p>である。<InlineMath math="\sup_n X_n" /> は <InlineMath math="(1/(k+1), 1/k)" /> で値 <InlineMath math="k" /> をとるので、<InlineMath math="E[\sup_n X_n] \ge \sum_k k(1/k - 1/(k+1)) = \sum_k 1/(k+1) = \infty" /> となり、可積分な支配関数は存在しない。ファトゥの補題の不等式 <InlineMath math="0 \le 1" /> は狭義である。</p>
+                <p>である。<InlineMath math="\sup_n X_n" /> は <InlineMath math="(1/(k+1), 1/k)" /> で値 <InlineMath math="k" /> をとるので、<InlineMath math="\displaystyle E[\sup_n X_n] \ge \sum_k k(1/k - 1/(k+1)) = \sum_k 1/(k+1) = \infty" /> となり、可積分な支配関数は存在しない。ファトゥの補題の不等式 <InlineMath math="0 \le 1" /> は狭義である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.2-3 (項別の期待値)">
-                <p>非負確率変数の列 <InlineMath math="Y_k" /> について、部分和 <InlineMath math="\sum_{k \le n} Y_k" /> は増加するので、単調収束定理から</p>
+                <p>非負確率変数の列 <InlineMath math="Y_k" /> について、部分和 <InlineMath math="\displaystyle \sum_{k \le n} Y_k" /> は増加するので、単調収束定理から</p>
                 <BlockMath math="E\Big[\sum_{k=1}^\infty Y_k\Big] = \sum_{k=1}^\infty E[Y_k]" />
-                <p>である。<InlineMath math="Y_k = 1_{A_k}" /> とすると、<InlineMath math="N = \sum_k 1_{A_k}" /> は「起こる <InlineMath math="A_k" /> の個数」で、<InlineMath math="E[N] = \sum_k P(A_k)" /> となる。<InlineMath math="\sum_k P(A_k) < \infty" /> なら <InlineMath math="E[N] < \infty" /> なので、<InlineMath math="N < \infty" /> a.s.、すなわち <InlineMath math="A_k" /> はほとんど確実に有限個しか起こらない。これは §8.1 のボレル＝カンテリの第 1 補題の別証明である。</p>
+                <p>である。<InlineMath math="Y_k = 1_{A_k}" /> とすると、<InlineMath math="\displaystyle N = \sum_k 1_{A_k}" /> は「起こる <InlineMath math="A_k" /> の個数」で、<InlineMath math="\displaystyle E[N] = \sum_k P(A_k)" /> となる。<InlineMath math="\displaystyle \sum_k P(A_k) < \infty" /> なら <InlineMath math="E[N] < \infty" /> なので、<InlineMath math="N < \infty" /> a.s.、すなわち <InlineMath math="A_k" /> はほとんど確実に有限個しか起こらない。これは §8.1 のボレル＝カンテリの第 1 補題の別証明である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

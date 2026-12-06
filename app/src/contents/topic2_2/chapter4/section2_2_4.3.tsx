@@ -81,7 +81,7 @@ export default function TotalDifferentiabilityDefinition() {
                 <ol className="list-decimal pl-6 space-y-1 mt-2">
                     <li><InlineMath math="f" /> は <InlineMath math="(a, b)" /> で連続である。</li>
                     <li><InlineMath math="f" /> は <InlineMath math="(a, b)" /> で偏微分可能であり、<InlineMath math="A = \frac{\partial f}{\partial x}(a,b)" />, <InlineMath math="B = \frac{\partial f}{\partial y}(a,b)" /> である。</li>
-                    <li><InlineMath math="f" /> のすべての方向微分が存在し、<InlineMath math="D_{\boldsymbol{u}} f = \nabla f \cdot \boldsymbol{u}" /> が成り立つ。</li>
+                    <li><InlineMath math="f" /> のすべての方向微分が存在し、<BlockMath math="D_{\boldsymbol{u}} f = \nabla f \cdot \boldsymbol{u}" />が成り立つ。</li>
                 </ol>
             </ContentBox>
 

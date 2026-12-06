@@ -18,7 +18,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </p>
 
             <ContentBox type="definition" title={<span>Definition 1.3-1 (<InlineMath math="L^2(\mathbb{T})" /> と正規直交系)</span>}>
-                <p>周期 <InlineMath math="2\pi" /> の可測関数で <InlineMath math="\int_{-\pi}^{\pi}|f|^2\,dx < \infty" /> となるものの全体（ほとんど至るところ等しい関数は同一視する）を <InlineMath math="L^2(\mathbb{T})" /> と書き、内積とノルムを</p>
+                <p>周期 <InlineMath math="2\pi" /> の可測関数で <InlineMath math="\displaystyle \int_{-\pi}^{\pi}|f|^2\,dx < \infty" /> となるものの全体（ほとんど至るところ等しい関数は同一視する）を <InlineMath math="L^2(\mathbb{T})" /> と書き、内積とノルムを</p>
                 <BlockMath math="\langle f, g \rangle = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\overline{g(x)}\,dx, \qquad \|f\|_2 = \sqrt{\langle f, f \rangle}" />
                 <p>で定める。関数族 <InlineMath math="\{e_n\}" /> が<b>正規直交系（orthonormal system）</b>であるとは <InlineMath math="\langle e_m, e_n \rangle = \delta_{mn}" /> となることをいい、さらにその有限一次結合全体が <InlineMath math="L^2(\mathbb{T})" /> で稠密であるとき<b>完全正規直交系（complete orthonormal system）</b>という。</p>
             </ContentBox>
@@ -37,16 +37,18 @@ export default function ParsevalEqualityAndL2Convergence() {
                 <p>(1) <InlineMath math="N" /> 次以下の任意の三角多項式 <InlineMath math="P" /> に対して <InlineMath math="\|f - S_N f\|_2 \le \|f - P\|_2" /> である。</p>
                 <p>(2) 次の誤差の公式が成り立つ。</p>
                 <BlockMath math="\|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{|n|\le N}|c_n|^2" />
-                <p>(3) ベッセルの不等式 <InlineMath math="\sum_{n\in\mathbb{Z}}|c_n|^2 \le \|f\|_2^2" /> が成り立つ。</p>
+                <p>(3) ベッセルの不等式</p>
+                <BlockMath math="\sum_{n\in\mathbb{Z}}|c_n|^2 \le \|f\|_2^2" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|m| \le N" /> に対して <InlineMath math="\langle S_N f, e_m \rangle = \sum_{|n|\le N}c_n\langle e_n, e_m \rangle = c_m" /> なので、<InlineMath math="\langle f - S_N f, e_m \rangle = 0" /> である。よって <InlineMath math="f - S_N f" /> は <InlineMath math="N" /> 次以下のすべての三角多項式と直交する。</p>
+                <p><InlineMath math="|m| \le N" /> に対して <InlineMath math="\displaystyle \langle S_N f, e_m \rangle = \sum_{|n|\le N}c_n\langle e_n, e_m \rangle = c_m" /> なので、<InlineMath math="\langle f - S_N f, e_m \rangle = 0" /> である。よって <InlineMath math="f - S_N f" /> は <InlineMath math="N" /> 次以下のすべての三角多項式と直交する。</p>
                 <p>(1) <InlineMath math="P" /> を <InlineMath math="N" /> 次以下の三角多項式とすると、<InlineMath math="S_N f - P" /> も <InlineMath math="N" /> 次以下なので <InlineMath math="f - S_N f" /> と直交する。ピタゴラスの定理から</p>
                 <BlockMath math="\begin{aligned} \|f - P\|_2^2 &= \|f - S_N f\|_2^2 + \|S_N f - P\|_2^2 \\ &\ge \|f - S_N f\|_2^2 \end{aligned}" />
                 <p>である。</p>
-                <p>(2) 上の式で <InlineMath math="P = 0" /> とすると <InlineMath math="\|f\|_2^2 = \|f - S_N f\|_2^2 + \|S_N f\|_2^2" /> であり、直交性から <InlineMath math="\|S_N f\|_2^2 = \sum_{|n|\le N}|c_n|^2" /> である。</p>
-                <p>(3) (2) の左辺は非負なので、<InlineMath math="\sum_{|n|\le N}|c_n|^2 \le \|f\|_2^2" /> がすべての <InlineMath math="N" /> で成り立つ。<InlineMath math="N \to \infty" /> とすればよい。</p>
+                <p>(2) 上の式で <InlineMath math="P = 0" /> とすると <InlineMath math="\|f\|_2^2 = \|f - S_N f\|_2^2 + \|S_N f\|_2^2" /> であり、直交性から <InlineMath math="\displaystyle \|S_N f\|_2^2 = \sum_{|n|\le N}|c_n|^2" /> である。</p>
+                <p>(3) (2) の左辺は非負なので、<InlineMath math="\displaystyle \sum_{|n|\le N}|c_n|^2 \le \|f\|_2^2" /> がすべての <InlineMath math="N" /> で成り立つ。<InlineMath math="N \to \infty" /> とすればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -55,7 +57,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </p>
 
             <ContentBox type="example" title="Example 1.3-2 (1次の最良近似の誤差)">
-                <p><InlineMath math="f(x) = x" />（<InlineMath math="-\pi < x < \pi" />）では <InlineMath math="\|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{\pi^2}{3}" /> である。Example 1.1-8 より <InlineMath math="|c_{\pm 1}| = 1" />、<InlineMath math="c_0 = 0" /> なので、</p>
+                <p><InlineMath math="f(x) = x" />（<InlineMath math="-\pi < x < \pi" />）では <InlineMath math="\displaystyle \|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{\pi^2}{3}" /> である。Example 1.1-8 より <InlineMath math="|c_{\pm 1}| = 1" />、<InlineMath math="c_0 = 0" /> なので、</p>
                 <BlockMath math="\|f - S_1 f\|_2^2 = \frac{\pi^2}{3} - 2 \approx 1.290" />
                 <p>である。1次以下の三角多項式 <InlineMath math="\alpha + \beta\cos x + \gamma\sin x" /> の中で <InlineMath math="x" /> に最も近いのは <InlineMath math="S_1 f = 2\sin x" /> であり、他のどの選び方でも誤差はこれより大きい。</p>
             </ContentBox>
@@ -73,11 +75,11 @@ export default function ParsevalEqualityAndL2Convergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="N \ge 1" /> に対して <InlineMath math="k_N(t) = \lambda_N\left(\frac{1 + \cos t}{2}\right)^N" /> とおき、定数 <InlineMath math="\lambda_N > 0" /> を <InlineMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}k_N = 1" /> となるように定める。<InlineMath math="\frac{1+\cos t}{2} = \frac{1}{4}(e^{it} + 2 + e^{-it})" /> は1次の三角多項式なので、<InlineMath math="k_N" /> は <InlineMath math="N" /> 次の三角多項式であり、<InlineMath math="k_N \ge 0" /> である。</p>
+                <p><InlineMath math="N \ge 1" /> に対して <InlineMath math="k_N(t) = \lambda_N\left(\frac{1 + \cos t}{2}\right)^N" /> とおき、定数 <InlineMath math="\lambda_N > 0" /> を <InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^{\pi}k_N = 1" /> となるように定める。<InlineMath math="\frac{1+\cos t}{2} = \frac{1}{4}(e^{it} + 2 + e^{-it})" /> は1次の三角多項式なので、<InlineMath math="k_N" /> は <InlineMath math="N" /> 次の三角多項式であり、<InlineMath math="k_N \ge 0" /> である。</p>
                 <p>核の評価をする。<InlineMath math="0 \le \sin t \le 1" />（<InlineMath math="0 \le t \le \pi" />）と Example 1.3-3 の計算から</p>
                 <BlockMath math="\begin{aligned} \frac{1}{\lambda_N} &= \frac{1}{\pi}\int_0^{\pi}\left(\frac{1 + \cos t}{2}\right)^N dt \\ &\ge \frac{1}{\pi}\int_0^{\pi}\left(\frac{1 + \cos t}{2}\right)^N\sin t\,dt = \frac{2}{\pi(N+1)} \end{aligned}" />
                 <p>なので <InlineMath math="\lambda_N \le \pi(N+1)/2" /> である。<InlineMath math="0 < \delta < \pi" /> を固定し <InlineMath math="q = (1 + \cos\delta)/2 < 1" /> とおくと、<InlineMath math="\delta \le |t| \le \pi" /> で <InlineMath math="0 \le k_N(t) \le \frac{\pi(N+1)}{2}q^N" /> であり、右辺は <InlineMath math="N \to \infty" /> で 0 に収束する。</p>
-                <p>次に <InlineMath math="P_N(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x - t)k_N(t)\,dt" /> とおく。<InlineMath math="y = x - t" /> と置換すると <InlineMath math="P_N(x) = \frac{1}{2\pi}\int f(y)k_N(x - y)\,dy" /> であり、<InlineMath math="k_N(x - y) = \sum_{|k|\le N}\gamma_k e^{ikx}e^{-iky}" /> と展開できるので、<InlineMath math="P_N" /> は三角多項式である。<InlineMath math="k_N" /> の平均値が 1 であることから</p>
+                <p>次に <InlineMath math="\displaystyle P_N(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x - t)k_N(t)\,dt" /> とおく。<InlineMath math="y = x - t" /> と置換すると <InlineMath math="P_N(x) = \frac{1}{2\pi}\int f(y)k_N(x - y)\,dy" /> であり、<InlineMath math="\displaystyle k_N(x - y) = \sum_{|k|\le N}\gamma_k e^{ikx}e^{-iky}" /> と展開できるので、<InlineMath math="P_N" /> は三角多項式である。<InlineMath math="k_N" /> の平均値が 1 であることから</p>
                 <BlockMath math="\begin{aligned} &|P_N(x) - f(x)| \\ &\le \frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x - t) - f(x)|\,k_N(t)\,dt \end{aligned}" />
                 <p>となる。<InlineMath math="f" /> は一様連続なので、<InlineMath math="|t| < \delta" /> ならすべての <InlineMath math="x" /> で <InlineMath math="|f(x - t) - f(x)| < \varepsilon/2" /> となる <InlineMath math="\delta" /> が取れる。この範囲の積分は <InlineMath math="\varepsilon/2" /> 以下である。残りの範囲では <InlineMath math="|f(x-t) - f(x)| \le 2\sup|f|" /> なので、積分は <InlineMath math="2\sup|f|\cdot\frac{\pi(N+1)}{2}q^N" /> 以下であり、<InlineMath math="N" /> が十分大きければ <InlineMath math="\varepsilon/2" /> 未満になる。よって <InlineMath math="P = P_N" /> が求めるものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -90,7 +92,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             <ContentBox type="example" title="Example 1.3-3 (核の正規化定数の評価)">
                 <p><InlineMath math="u = (1 + \cos t)/2" /> と置換すると <InlineMath math="du = -\frac{1}{2}\sin t\,dt" /> であり、<InlineMath math="t = 0" /> で <InlineMath math="u = 1" />、<InlineMath math="t = \pi" /> で <InlineMath math="u = 0" /> なので</p>
                 <BlockMath math="\frac{1}{\pi}\int_0^{\pi}\left(\frac{1 + \cos t}{2}\right)^N\sin t\,dt = \frac{2}{\pi}\int_0^1 u^N\,du = \frac{2}{\pi(N+1)}" />
-                <p>である。たとえば <InlineMath math="N = 1" /> では、直接計算 <InlineMath math="\frac{1}{\pi}\int_0^\pi\frac{1+\cos t}{2}dt = \frac{1}{2}" /> に対して下からの評価 <InlineMath math="\frac{1}{\pi} \approx 0.318" /> が成り立っている。</p>
+                <p>である。たとえば <InlineMath math="N = 1" /> では、直接計算 <InlineMath math="\displaystyle \frac{1}{\pi}\int_0^\pi\frac{1+\cos t}{2}dt = \frac{1}{2}" /> に対して下からの評価 <InlineMath math="\frac{1}{\pi} \approx 0.318" /> が成り立っている。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -98,7 +100,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 1.3-1 (<InlineMath math="L^2" /> 収束)</span>}>
-                <p><InlineMath math="f \in L^2(\mathbb{T})" /> ならば <InlineMath math="\lim_{N\to\infty}\|f - S_N f\|_2 = 0" /> である。特に、<InlineMath math="\{e^{inx}\}_{n\in\mathbb{Z}}" /> は <InlineMath math="L^2(\mathbb{T})" /> の完全正規直交系である。</p>
+                <p><InlineMath math="f \in L^2(\mathbb{T})" /> ならば <InlineMath math="\displaystyle \lim_{N\to\infty}\|f - S_N f\|_2 = 0" /> である。特に、<InlineMath math="\{e^{inx}\}_{n\in\mathbb{Z}}" /> は <InlineMath math="L^2(\mathbb{T})" /> の完全正規直交系である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -114,7 +116,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             <ContentBox type="example" title={<span>Example 1.3-4 (矩形波の <InlineMath math="L^2" /> 誤差)</span>}>
                 <p>矩形波 <InlineMath math="f" />（Example 1.1-5）では <InlineMath math="\|f\|_2^2 = 1" /> であり、奇数 <InlineMath math="n" /> に対して <InlineMath math="|c_{\pm n}| = |b_n|/2 = 2/(\pi n)" />、偶数では 0 である。誤差の公式と Theorem 1.3-1 から</p>
                 <BlockMath math="\|f - S_N f\|_2^2 = \sum_{|n| > N}|c_n|^2 = \frac{8}{\pi^2}\sum_{\substack{n > N \\ n\ \text{odd}}}\frac{1}{n^2}" />
-                <p>である。<InlineMath math="\sum_{n > N}\frac{1}{n^2} \le \int_N^\infty\frac{dx}{x^2} = \frac{1}{N}" /> なので、誤差の2乗は <InlineMath math="\frac{8}{\pi^2 N}" /> 以下である。部分和は不連続点の近くで各点としては大きくずれたままでも（§1.4 のギブス現象）、2乗平均の誤差は <InlineMath math="O(1/\sqrt{N})" /> で 0 に近づく。</p>
+                <p>である。<InlineMath math="\displaystyle \sum_{n > N}\frac{1}{n^2} \le \int_N^\infty\frac{dx}{x^2} = \frac{1}{N}" /> なので、誤差の2乗は <InlineMath math="\frac{8}{\pi^2 N}" /> 以下である。部分和は不連続点の近くで各点としては大きくずれたままでも（§1.4 のギブス現象）、2乗平均の誤差は <InlineMath math="O(1/\sqrt{N})" /> で 0 に近づく。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -146,9 +148,9 @@ export default function ParsevalEqualityAndL2Convergence() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.3-6 (4乗の逆数和)">
-                <p><InlineMath math="f(x) = x^2" /> では、Example 1.2-6 より <InlineMath math="c_0 = \pi^2/3" />、<InlineMath math="c_{\pm n} = a_n/2 = 2(-1)^n/n^2" /> である。また <InlineMath math="\|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^4\,dx = \frac{\pi^4}{5}" /> である。パーセバルの等式から</p>
+                <p><InlineMath math="f(x) = x^2" /> では、Example 1.2-6 より <InlineMath math="c_0 = \pi^2/3" />、<InlineMath math="c_{\pm n} = a_n/2 = 2(-1)^n/n^2" /> である。また <InlineMath math="\displaystyle \|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^4\,dx = \frac{\pi^4}{5}" /> である。パーセバルの等式から</p>
                 <BlockMath math="\frac{\pi^4}{5} = \frac{\pi^4}{9} + 2\sum_{n=1}^\infty\frac{4}{n^4}" />
-                <p>なので <InlineMath math="\sum_{n=1}^\infty\frac{1}{n^4} = \frac{1}{8}\left(\frac{\pi^4}{5} - \frac{\pi^4}{9}\right) = \frac{\pi^4}{90}" /> である。</p>
+                <p>なので <InlineMath math="\displaystyle \sum_{n=1}^\infty\frac{1}{n^4} = \frac{1}{8}\left(\frac{\pi^4}{5} - \frac{\pi^4}{9}\right) = \frac{\pi^4}{90}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -162,7 +164,7 @@ export default function ParsevalEqualityAndL2Convergence() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="f - g" /> の係数はすべて 0 なので、パーセバルの等式から <InlineMath math="\|f - g\|_2 = 0" /> である。</p>
-                <p>(2) <InlineMath math="P_N = \sum_{|n|\le N}\gamma_n e_n" /> とおく。<InlineMath math="M > N" /> なら直交性から <InlineMath math="\|P_M - P_N\|_2^2 = \sum_{N < |n| \le M}|\gamma_n|^2" /> であり、これは <InlineMath math="N \to \infty" /> で 0 に収束する。よって <InlineMath math="(P_N)" /> は <InlineMath math="L^2" /> のコーシー列であり、<InlineMath math="L^2" /> の完備性（3-3 測度論）から極限 <InlineMath math="f" /> が存在する。内積の連続性から <InlineMath math="c_n(f) = \lim_N\langle P_N, e_n \rangle = \gamma_n" /> である。一意性は (1) による。</p>
+                <p>(2) <InlineMath math="\displaystyle P_N = \sum_{|n|\le N}\gamma_n e_n" /> とおく。<InlineMath math="M > N" /> なら直交性から <InlineMath math="\displaystyle \|P_M - P_N\|_2^2 = \sum_{N < |n| \le M}|\gamma_n|^2" /> であり、これは <InlineMath math="N \to \infty" /> で 0 に収束する。よって <InlineMath math="(P_N)" /> は <InlineMath math="L^2" /> のコーシー列であり、<InlineMath math="L^2" /> の完備性（3-3 測度論）から極限 <InlineMath math="f" /> が存在する。内積の連続性から <InlineMath math="\displaystyle c_n(f) = \lim_N\langle P_N, e_n \rangle = \gamma_n" /> である。一意性は (1) による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -185,7 +187,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>部分和 <InlineMath math="S_N f" /> は <InlineMath math="N" /> 次以下の三角多項式への直交射影であり、<InlineMath math="L^2" /> 距離で最良の近似を与える。</li>
-                    <li>誤差の公式 <InlineMath math="\|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{|n|\le N}|c_n|^2" /> からベッセルの不等式が従う。</li>
+                    <li>誤差の公式 <InlineMath math="\displaystyle \|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{|n|\le N}|c_n|^2" /> からベッセルの不等式が従う。</li>
                     <li>周期的な連続関数は三角多項式で一様に近似でき、そこから任意の <InlineMath math="f \in L^2(\mathbb{T})" /> で <InlineMath math="S_N f \to f" />（<InlineMath math="L^2" />）が従う。</li>
                     <li>パーセバルの等式 <InlineMath math="\|f\|_2^2 = \sum|c_n|^2" /> が成り立ち、<InlineMath math="\sum 1/n^2 = \pi^2/6" />、<InlineMath math="\sum 1/n^4 = \pi^4/90" /> などが得られる。</li>
                     <li><InlineMath math="L^2" /> 関数は係数で一意に決まり、平方総和可能な任意の数列はある <InlineMath math="L^2" /> 関数の係数である。</li>

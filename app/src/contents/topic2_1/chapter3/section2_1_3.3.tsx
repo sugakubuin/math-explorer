@@ -193,7 +193,9 @@ export default function DimensionTheorem() {
 
 
             <ContentBox type="corollary" title="Corollary 3.3-2 （行列の階数と零空間の次元）">
-                <p><InlineMath math="m\times n" /> 行列 <InlineMath math="A" /> に対し、<InlineMath math="\mathrm{rank}\,A+\dim\mathrm{Ker}(A)=n" /> が成り立つ。</p>
+                <p><InlineMath math="m\times n" /> 行列 <InlineMath math="A" /> に対し、</p>
+                <BlockMath math="\mathrm{rank}\,A+\dim\mathrm{Ker}(A)=n" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

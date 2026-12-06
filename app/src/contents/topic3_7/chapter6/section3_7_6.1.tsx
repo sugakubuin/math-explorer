@@ -76,7 +76,7 @@ export default function AlmostSureConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="A_n(\varepsilon) = \{\sup_{k \ge n}|X_k - X| > \varepsilon\} = \bigcup_{k \ge n}\{|X_k - X| > \varepsilon\}" /> とおくと、これは事象で、<InlineMath math="n" /> について単調に減少する。その共通部分</p>
+                <p><InlineMath math="\displaystyle A_n(\varepsilon) = \{\sup_{k \ge n}|X_k - X| > \varepsilon\} = \bigcup_{k \ge n}\{|X_k - X| > \varepsilon\}" /> とおくと、これは事象で、<InlineMath math="n" /> について単調に減少する。その共通部分</p>
                 <BlockMath math="A(\varepsilon) = \bigcap_{n=1}^\infty A_n(\varepsilon) = \limsup_{k \to \infty}\{|X_k - X| > \varepsilon\}" />
                 <p>は「<InlineMath math="|X_k - X| > \varepsilon" /> となる <InlineMath math="k" /> が無限個ある」という事象である。確率測度の連続性より <InlineMath math="P(A_n(\varepsilon)) \to P(A(\varepsilon))" /> である。</p>
                 <p>一方、<InlineMath math="X_n(\omega) \not\to X(\omega)" /> であることは、ある <InlineMath math="k" /> について <InlineMath math="\omega \in A(1/k)" /> となることと同値なので</p>
@@ -117,7 +117,7 @@ export default function AlmostSureConvergence() {
             </p>
 
             <ContentBox type="remark" title="ボレル＝カンテリの補題とエゴロフの定理">
-                <p>Theorem 6.1-2 の証明の本質は「<InlineMath math="\sum_n P(A_n) < \infty" /> なら、<InlineMath math="A_n" /> が無限回起こる確率は 0」という主張で、これは §8.1 のボレル＝カンテリの補題そのものです。また Theorem 6.1-1 は、概収束する列は、確率が小さい集合を除けば一様に収束するという、エゴロフの定理（3-3 §2.5）と深く関係しています。実際、<InlineMath math="P(A_n(\varepsilon)) \to 0" /> は、<InlineMath math="A_n(\varepsilon)" /> の外では <InlineMath math="k \ge n" /> について一様に <InlineMath math="|X_k - X| \le \varepsilon" /> であることを意味します。</p>
+                <p>Theorem 6.1-2 の証明の本質は「<InlineMath math="\displaystyle \sum_n P(A_n) < \infty" /> なら、<InlineMath math="A_n" /> が無限回起こる確率は 0」という主張で、これは §8.1 のボレル＝カンテリの補題そのものです。また Theorem 6.1-1 は、概収束する列は、確率が小さい集合を除けば一様に収束するという、エゴロフの定理（3-3 §2.5）と深く関係しています。実際、<InlineMath math="P(A_n(\varepsilon)) \to 0" /> は、<InlineMath math="A_n(\varepsilon)" /> の外では <InlineMath math="k \ge n" /> について一様に <InlineMath math="|X_k - X| \le \varepsilon" /> であることを意味します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.1 のまとめ">
@@ -125,7 +125,7 @@ export default function AlmostSureConvergence() {
                     <li>概収束は、確率 1 の事象の上で各標本点ごとに収束することであり、収束する点の集合は可算個の集合演算で表される事象である。</li>
                     <li>概収束の極限はほとんど確実に一意である。概収束しても期待値が収束するとは限らない（<InlineMath math="n 1_{[0,1/n]}" />）。</li>
                     <li>概収束は、各 <InlineMath math="\varepsilon > 0" /> について <InlineMath math="P(\sup_{k \ge n}|X_k - X| > \varepsilon) \to 0" /> となることと同値である。</li>
-                    <li><InlineMath math="\sum_n P(|X_n - X| > \varepsilon) < \infty" /> が各 <InlineMath math="\varepsilon" /> で成り立てば、独立性なしに概収束する。</li>
+                    <li><InlineMath math="\displaystyle \sum_n P(|X_n - X| > \varepsilon) < \infty" /> が各 <InlineMath math="\varepsilon" /> で成り立てば、独立性なしに概収束する。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -18,7 +18,9 @@ export default function LyapunovStabilityDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 3.2-1 (安定)">
-                <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|x_0 - x^*| < \delta" /> ならば解がすべての <InlineMath math="t \ge 0" /> で存在して <InlineMath math="|x(t) - x^*| < \varepsilon" /> を満たすとき、<InlineMath math="x^*" /> は（リャプノフの意味で）<b>安定</b>であるという。</p>
+                <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="|x_0 - x^*| < \delta" /> ならば解がすべての <InlineMath math="t \ge 0" /> で存在して</p>
+                <BlockMath math="|x(t) - x^*| < \varepsilon" />
+                <p>を満たすとき、<InlineMath math="x^*" /> は（リャプノフの意味で）<b>安定</b>であるという。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.2-1 (中心は安定)">
@@ -30,7 +32,7 @@ export default function LyapunovStabilityDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 3.2-2 (漸近安定)">
-                <p><InlineMath math="x^*" /> が安定であり、さらにある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="|x_0 - x^*| < \delta_0" /> ならば <InlineMath math="\lim_{t\to\infty}x(t) = x^*" /> となるとき、<InlineMath math="x^*" /> は<b>漸近安定</b>であるという。</p>
+                <p><InlineMath math="x^*" /> が安定であり、さらにある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="|x_0 - x^*| < \delta_0" /> ならば <InlineMath math="\displaystyle \lim_{t\to\infty}x(t) = x^*" /> となるとき、<InlineMath math="x^*" /> は<b>漸近安定</b>であるという。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.2-2 (漸近安定な平衡点)">

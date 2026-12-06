@@ -24,8 +24,8 @@ export default function PropertiesOfRiemannIntegrals() {
                     このとき、関数 <InlineMath math="f + g" /> および <InlineMath math="cf" /> も <InlineMath math="[a, b]" /> 上でリーマン可積分であり、次が成り立つ。
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
-                    <li><InlineMath math="\int_a^b \{f(x) + g(x)\} dx = \int_a^b f(x) dx + \int_a^b g(x) dx" /></li>
-                    <li><InlineMath math="\int_a^b cf(x) dx = c \int_a^b f(x) dx" /></li>
+                    <li><InlineMath math="\displaystyle \int_a^b \{f(x) + g(x)\} dx = \int_a^b f(x) dx + \int_a^b g(x) dx" /></li>
+                    <li><InlineMath math="\displaystyle \int_a^b cf(x) dx = c \int_a^b f(x) dx" /></li>
                 </ol>
             </ContentBox>
 
@@ -73,7 +73,7 @@ export default function PropertiesOfRiemannIntegrals() {
             <ContentBox type="example" title="Example 9.3-2 (積分の評価)">
                 <p><InlineMath math="0 \le x \le 1" /> で <InlineMath math="0 \le x^ne^{-x} \le x^n" /> であるから、単調性により</p>
                 <BlockMath math="0 \le \int_0^1x^ne^{-x}\,dx \le \int_0^1x^n\,dx = \frac{1}{n + 1}" />
-                <p className="mt-2">である。特に、<InlineMath math="n \to \infty" /> で <InlineMath math="\int_0^1x^ne^{-x}\,dx \to 0" /> である。</p>
+                <p className="mt-2">である。特に、<InlineMath math="n \to \infty" /> で <InlineMath math="\displaystyle \int_0^1x^ne^{-x}\,dx \to 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proposition" title="Proposition 9.3-3 (積分区間の加法性)">
@@ -85,7 +85,7 @@ export default function PropertiesOfRiemannIntegrals() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> をみたす <InlineMath math="[a, b]" /> の分割 <InlineMath math="\Delta" /> をとる。<InlineMath math="\Delta" /> に <InlineMath math="c" /> を加えた分割 <InlineMath math="\Delta'" /> でも <InlineMath math="U(f, \Delta') - L(f, \Delta') < \varepsilon" /> である（Proposition 9.1-1）。<InlineMath math="\Delta'" /> を <InlineMath math="c" /> で分けて <InlineMath math="[a, c]" /> の分割 <InlineMath math="\Delta_1" /> と <InlineMath math="[c, b]" /> の分割 <InlineMath math="\Delta_2" /> を得ると、<InlineMath math="U(f, \Delta') = U(f, \Delta_1) + U(f, \Delta_2)" />、<InlineMath math="L(f, \Delta') = L(f, \Delta_1) + L(f, \Delta_2)" /> である。各 <InlineMath math="U(f, \Delta_j) - L(f, \Delta_j)" /> は非負であり、その和が <InlineMath math="\varepsilon" /> 未満であるから、どちらも <InlineMath math="\varepsilon" /> 未満である。よって <InlineMath math="f" /> は <InlineMath math="[a, c]" />、<InlineMath math="[c, b]" /> 上で可積分である。さらに、<InlineMath math="\int_a^cf + \int_c^bf" /> と <InlineMath math="\int_a^bf" /> はいずれも <InlineMath math="[L(f, \Delta'), U(f, \Delta')]" /> に属し、その幅は <InlineMath math="\varepsilon" /> 未満であるから、<InlineMath math="\varepsilon" /> の任意性により両者は等しい。</p>
+                <p><InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> をみたす <InlineMath math="[a, b]" /> の分割 <InlineMath math="\Delta" /> をとる。<InlineMath math="\Delta" /> に <InlineMath math="c" /> を加えた分割 <InlineMath math="\Delta'" /> でも <InlineMath math="U(f, \Delta') - L(f, \Delta') < \varepsilon" /> である（Proposition 9.1-1）。<InlineMath math="\Delta'" /> を <InlineMath math="c" /> で分けて <InlineMath math="[a, c]" /> の分割 <InlineMath math="\Delta_1" /> と <InlineMath math="[c, b]" /> の分割 <InlineMath math="\Delta_2" /> を得ると、<InlineMath math="U(f, \Delta') = U(f, \Delta_1) + U(f, \Delta_2)" />、<InlineMath math="L(f, \Delta') = L(f, \Delta_1) + L(f, \Delta_2)" /> である。各 <InlineMath math="U(f, \Delta_j) - L(f, \Delta_j)" /> は非負であり、その和が <InlineMath math="\varepsilon" /> 未満であるから、どちらも <InlineMath math="\varepsilon" /> 未満である。よって <InlineMath math="f" /> は <InlineMath math="[a, c]" />、<InlineMath math="[c, b]" /> 上で可積分である。さらに、<InlineMath math="\displaystyle \int_a^cf + \int_c^bf" /> と <InlineMath math="\displaystyle \int_a^bf" /> はいずれも <InlineMath math="[L(f, \Delta'), U(f, \Delta')]" /> に属し、その幅は <InlineMath math="\varepsilon" /> 未満であるから、<InlineMath math="\varepsilon" /> の任意性により両者は等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -127,7 +127,7 @@ export default function PropertiesOfRiemannIntegrals() {
 
             <ContentBox type="example" title="Example 9.3-4 (絶対値不等式の確認)">
                 <BlockMath math="\left|\int_0^{2\pi}\sin x\,dx\right| = 0" />
-                <p>であり、<InlineMath math="\int_0^{2\pi}|\sin x|\,dx = 4" /> であるから、<InlineMath math="0 \le 4" /> で不等式が成り立つ（等号は成り立たない）。</p>
+                <p>であり、<InlineMath math="\displaystyle \int_0^{2\pi}|\sin x|\,dx = 4" /> であるから、<InlineMath math="0 \le 4" /> で不等式が成り立つ（等号は成り立たない）。</p>
             </ContentBox>
 
             <ContentBox type="proposition" title="Proposition 9.3-5 (可積分関数の積)">
@@ -142,23 +142,23 @@ export default function PropertiesOfRiemannIntegrals() {
             </ContentBox>
 
             <ContentBox type="theorem" title="Theorem 9.3-1 (積分の平均値の定理)">
-                <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で連続ならば、<InlineMath math="\int_a^bf(x)\,dx = f(c)(b - a)" /> となる <InlineMath math="c \in [a, b]" /> が存在する。</p>
+                <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で連続ならば、<InlineMath math="\displaystyle \int_a^bf(x)\,dx = f(c)(b - a)" /> となる <InlineMath math="c \in [a, b]" /> が存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>最大値・最小値定理により、<InlineMath math="f" /> は最小値 <InlineMath math="m" /> と最大値 <InlineMath math="M" /> をとる。<InlineMath math="m \le f \le M" /> であるから、単調性により <InlineMath math="m(b - a) \le \int_a^bf \le M(b - a)" /> であり、<InlineMath math="\mu = \dfrac{1}{b - a}\int_a^bf" /> は <InlineMath math="m \le \mu \le M" /> をみたす。中間値の定理により、<InlineMath math="f(c) = \mu" /> となる <InlineMath math="c \in [a, b]" /> が存在する。</p>
+                <p>最大値・最小値定理により、<InlineMath math="f" /> は最小値 <InlineMath math="m" /> と最大値 <InlineMath math="M" /> をとる。<InlineMath math="m \le f \le M" /> であるから、単調性により <InlineMath math="\displaystyle m(b - a) \le \int_a^bf \le M(b - a)" /> であり、<InlineMath math="\displaystyle \mu = \dfrac{1}{b - a}\int_a^bf" /> は <InlineMath math="m \le \mu \le M" /> をみたす。中間値の定理により、<InlineMath math="f(c) = \mu" /> となる <InlineMath math="c \in [a, b]" /> が存在する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.3-5 (平均値の定理の適用)">
-                <p><InlineMath math="\int_0^1x^2\,dx = \dfrac{1}{3}" /> であるから、<InlineMath math="c^2 = \dfrac{1}{3}" /> となる <InlineMath math="c = \dfrac{1}{\sqrt{3}} \in [0, 1]" /> が存在する。</p>
+                <p><InlineMath math="\displaystyle \int_0^1x^2\,dx = \dfrac{1}{3}" /> であるから、<InlineMath math="c^2 = \dfrac{1}{3}" /> となる <InlineMath math="c = \dfrac{1}{\sqrt{3}} \in [0, 1]" /> が存在する。</p>
             </ContentBox>
 
 
             <ContentBox type="remark" title="積の積分に関する注意">
-                <p>積分は和と定数倍に関して線形ですが、積については一般に <InlineMath math="\int_a^bfg \ne \int_a^bf\int_a^bg" /> です。たとえば <InlineMath math="f = g = 1" />、<InlineMath math="[a, b] = [0, 2]" /> のとき、左辺は <InlineMath math="2" />、右辺は <InlineMath math="4" /> になります。</p>
+                <p>積分は和と定数倍に関して線形ですが、積については一般に <InlineMath math="\displaystyle \int_a^bfg \ne \int_a^bf\int_a^bg" /> です。たとえば <InlineMath math="f = g = 1" />、<InlineMath math="[a, b] = [0, 2]" /> のとき、左辺は <InlineMath math="2" />、右辺は <InlineMath math="4" /> になります。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.3 のまとめ">

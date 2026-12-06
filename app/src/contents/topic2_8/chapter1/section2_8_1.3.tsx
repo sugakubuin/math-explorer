@@ -74,7 +74,9 @@ export default function AbelianGroups() {
             <ContentBox type="proposition" title="Proposition 1.3-2 (2 乗による可換性の判定)">
                 <p>群 <InlineMath math="G" /> について、次の 2 条件は同値である。</p>
                 <p className="mt-2">(1) <InlineMath math="G" /> はアーベル群である。</p>
-                <p className="mt-2">(2) すべての <InlineMath math="a, b \in G" /> について <InlineMath math="(ab)^2 = a^2 b^2" /> が成り立つ。</p>
+                <p className="mt-2">(2) すべての <InlineMath math="a, b \in G" /> について</p>
+                <BlockMath math="(ab)^2 = a^2 b^2" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 

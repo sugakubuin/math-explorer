@@ -24,7 +24,7 @@ export default function OperationsOnIndependentRandomVariables() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(i) 単純確率変数の場合。<InlineMath math="X = \sum_i a_i 1_{A_i}" />、<InlineMath math="Y = \sum_j b_j 1_{B_j}" /> で、<InlineMath math="A_i = \{X = a_i\} \in \sigma(X)" />、<InlineMath math="B_j = \{Y = b_j\} \in \sigma(Y)" /> とする。独立性より <InlineMath math="P(A_i \cap B_j) = P(A_i)P(B_j)" /> なので</p>
+                <p>(i) 単純確率変数の場合。<InlineMath math="\displaystyle X = \sum_i a_i 1_{A_i}" />、<InlineMath math="\displaystyle Y = \sum_j b_j 1_{B_j}" /> で、<InlineMath math="A_i = \{X = a_i\} \in \sigma(X)" />、<InlineMath math="B_j = \{Y = b_j\} \in \sigma(Y)" /> とする。独立性より <InlineMath math="P(A_i \cap B_j) = P(A_i)P(B_j)" /> なので</p>
                 <BlockMath math="\begin{aligned} E[XY] &= \sum_{i,j} a_i b_j P(A_i \cap B_j) \\ &= \sum_i a_i P(A_i) \sum_j b_j P(B_j) = E[X]E[Y] \end{aligned}" />
                 <p>である。</p>
                 <p>(ii) 非負の場合。3-3 Theorem 2.3-1 の近似関数 <InlineMath math="\varphi_n" />（非負ボレル可測で値が有限個、<InlineMath math="\varphi_n(x) \uparrow x" />）を使い、<InlineMath math="X_n = \varphi_n(X)" />、<InlineMath math="Y_n = \varphi_n(Y)" /> とおく。Proposition 4.2-2 より <InlineMath math="X_n" /> と <InlineMath math="Y_n" /> は独立な単純確率変数で、<InlineMath math="X_n \uparrow X" />、<InlineMath math="Y_n \uparrow Y" />、<InlineMath math="X_n Y_n \uparrow XY" /> である。(i) と単調収束定理（Theorem 3.2-2）より</p>
@@ -43,7 +43,7 @@ export default function OperationsOnIndependentRandomVariables() {
             <ContentBox type="example" title="Example 4.3-1 (2 個のサイコロの目の積)">
                 <p>2 個の公正なサイコロの目 <InlineMath math="X_1, X_2" /> は独立で（Example 4.2-1）、<InlineMath math="E[X_i] = 7/2" /> である。よって</p>
                 <BlockMath math="E[X_1 X_2] = \frac{7}{2} \cdot \frac{7}{2} = \frac{49}{4}" />
-                <p>である。直接計算しても <InlineMath math="\frac{1}{36}\sum_{i,j=1}^6 ij = \frac{21 \cdot 21}{36} = \frac{49}{4}" /> となり、一致する。一方、同じサイコロの目 <InlineMath math="X_1" /> どうしの積では <InlineMath math="E[X_1^2] = 91/6 \ne 49/4" /> である。</p>
+                <p>である。直接計算しても <InlineMath math="\displaystyle \frac{1}{36}\sum_{i,j=1}^6 ij = \frac{21 \cdot 21}{36} = \frac{49}{4}" /> となり、一致する。一方、同じサイコロの目 <InlineMath math="X_1" /> どうしの積では <InlineMath math="E[X_1^2] = 91/6 \ne 49/4" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

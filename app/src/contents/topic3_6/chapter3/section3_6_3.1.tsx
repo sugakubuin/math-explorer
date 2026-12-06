@@ -20,7 +20,9 @@ export default function NaturalBoundaryConditions() {
             <ContentBox type="definition" title="Definition 3.1-1 (自由端問題)">
                 <p>右端を自由にした許容関数のクラスと変分方向の集合を</p>
                 <BlockMath math="\begin{aligned} \mathcal{A}_b &= \{u \in C^2[a, b] : u(a) = \alpha\}, \\ V_b &= \{\eta \in C^2[a, b] : \eta(a) = 0\} \end{aligned}" />
-                <p>とする。<InlineMath math="\mathcal{A}_b" /> で汎関数の極値を求める問題を、右端が<b>自由端</b>の問題という。<InlineMath math="u \in \mathcal{A}_b" /> がすべての <InlineMath math="\eta \in V_b" /> で <InlineMath math="\delta J[u; \eta] = 0" /> を満たすとき、<InlineMath math="u" /> をこの問題の停留関数という。左端を自由にした場合、両端を自由にした場合も同様に定める。</p>
+                <p>とする。<InlineMath math="\mathcal{A}_b" /> で汎関数の極値を求める問題を、右端が<b>自由端</b>の問題という。<InlineMath math="u \in \mathcal{A}_b" /> がすべての <InlineMath math="\eta \in V_b" /> で</p>
+                <BlockMath math="\delta J[u; \eta] = 0" />
+                <p>を満たすとき、<InlineMath math="u" /> をこの問題の停留関数という。左端を自由にした場合、両端を自由にした場合も同様に定める。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-1 (自由端のクラス)">
@@ -50,7 +52,7 @@ export default function NaturalBoundaryConditions() {
             </p>
 
             <ContentBox type="example" title="Example 3.1-2 (荷重を受けた弦の自由端)">
-                <p><InlineMath math="J[u] = \int_0^1\big(\frac{1}{2}u'^2 - u\big)\,dx" />、<InlineMath math="u(0) = 0" />、右端自由とする。<InlineMath math="F_u = -1" />、<InlineMath math="F_{u'} = u'" /> なので E-L 方程式は <InlineMath math="u'' = -1" />、自然境界条件は <InlineMath math="u'(1) = 0" /> である。<InlineMath math="u = -x^2/2 + Bx" /> とおくと <InlineMath math="u'(1) = -1 + B = 0" /> から</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1\big(\frac{1}{2}u'^2 - u\big)\,dx" />、<InlineMath math="u(0) = 0" />、右端自由とする。<InlineMath math="F_u = -1" />、<InlineMath math="F_{u'} = u'" /> なので E-L 方程式は <InlineMath math="u'' = -1" />、自然境界条件は <InlineMath math="u'(1) = 0" /> である。<InlineMath math="u = -x^2/2 + Bx" /> とおくと <InlineMath math="u'(1) = -1 + B = 0" /> から</p>
                 <BlockMath math="u = x - \frac{x^2}{2}" />
                 <p>である。このとき</p>
                 <BlockMath math="\begin{aligned} J[u] &= \int_0^1\Big(\frac{(1 - x)^2}{2} - x + \frac{x^2}{2}\Big)\,dx \\ &= \frac{1}{6} - \frac{1}{2} + \frac{1}{6} = -\frac{1}{6} \end{aligned}" />
@@ -72,7 +74,7 @@ export default function NaturalBoundaryConditions() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.1-1 (梁の自然境界条件)">
-                <p><InlineMath math="F(x, u, p, q)" /> を <InlineMath math="C^3" /> 級とし、<InlineMath math="J[u] = \int_a^b F(x, u, u', u'')\,dx" /> を、左端で <InlineMath math="u(a)" />、<InlineMath math="u'(a)" /> を指定し右端を自由にした <InlineMath math="C^4" /> 級関数のクラスで考える。停留関数はオイラー＝ポアソン方程式と、右端での</p>
+                <p><InlineMath math="F(x, u, p, q)" /> を <InlineMath math="C^3" /> 級とし、<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u', u'')\,dx" /> を、左端で <InlineMath math="u(a)" />、<InlineMath math="u'(a)" /> を指定し右端を自由にした <InlineMath math="C^4" /> 級関数のクラスで考える。停留関数はオイラー＝ポアソン方程式と、右端での</p>
                 <BlockMath math="\begin{aligned} F_{u''} &= 0, \\ F_{u'} - \frac{d}{dx}F_{u''} &= 0 \end{aligned}" />
                 <p>を満たす。</p>
             </ContentBox>

@@ -77,7 +77,7 @@ export default function StokesTheoremStatement() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 7.1-1 より、両辺はともに <InlineMath math="\oint_{\partial S_1} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial S_2} \mathbf{F} \cdot d\mathbf{r}" /> に等しい。</p>
+                <p>Theorem 7.1-1 より、両辺はともに <InlineMath math="\displaystyle \oint_{\partial S_1} \mathbf{F} \cdot d\mathbf{r} = \oint_{\partial S_2} \mathbf{F} \cdot d\mathbf{r}" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -97,14 +97,14 @@ export default function StokesTheoremStatement() {
             </p>
 
             <ContentBox type="remark" title="グリーンの定理との関係">
-                <p>曲面 <InlineMath math="S" /> が <InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> そのもので、<InlineMath math="\mathbf{r}(u, v) = (u, v, 0)" /> と表されるとき、<InlineMath math="\mathbf{N} = \mathbf{e}_3" /> であり、境界の正の向きは Definition 4.1-1 の向きに一致します。このときストークスの定理は <InlineMath math="\oint_{\partial D} P\,dx + Q\,dy = \iint_D (\partial Q/\partial x - \partial P/\partial y)\,dx\,dy" /> となり、Proposition 4.4-1 が再現されます。ただし §7.2 の証明はグリーンの定理を使うので、これはグリーンの定理の別証明ではなく、両者が整合していることの確認です。</p>
+                <p>曲面 <InlineMath math="S" /> が <InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> そのもので、<InlineMath math="\mathbf{r}(u, v) = (u, v, 0)" /> と表されるとき、<InlineMath math="\mathbf{N} = \mathbf{e}_3" /> であり、境界の正の向きは Definition 4.1-1 の向きに一致します。このときストークスの定理は <InlineMath math="\displaystyle \oint_{\partial D} P\,dx + Q\,dy = \iint_D (\partial Q/\partial x - \partial P/\partial y)\,dx\,dy" /> となり、Proposition 4.4-1 が再現されます。ただし §7.2 の証明はグリーンの定理を使うので、これはグリーンの定理の別証明ではなく、両者が整合していることの確認です。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲面の境界の正の向きは、パラメータ領域の境界の正の向きを写したものであり、法線に対して右ねじの向きである。</li>
-                    <li>ストークスの定理：<InlineMath math="\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" />。</li>
+                    <li>ストークスの定理：<InlineMath math="\displaystyle \oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S \mathrm{rot}\,\mathbf{F} \cdot d\mathbf{S}" />。</li>
                     <li>同じ境界をもつ曲面では回転の流束が等しいので、計算しやすい曲面に取り替えられる。</li>
                     <li>平面領域に適用するとグリーンの定理の回転形式になる。</li>
                 </ul>

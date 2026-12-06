@@ -1,4 +1,4 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -6,96 +6,97 @@ export default function HierarchyOfDomains() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                第4章から本章にかけて、私たちは様々な良い性質を持つ「整域」のクラス（ED、PID、UFD）を順に見てきました。本節では、これらと「体」を含めた環の階層構造を総括し、それぞれの逆の包含関係が成り立たないことを示す反例を整理します。
+                第 5 章から第 7 章で、整数の性質を段階的に一般化した整域のクラスを導入しました。この節ではそれらの包含関係をまとめ、各包含が真であることを具体例で確かめます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">包含関係のまとめ</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">包含関係</h2>
 
             <p className="leading-relaxed">
-                これまでに証明してきた定理をつなぎ合わせると、美しい包含関係のチェーンができあがります。
+                これまでの定理をつなぐと、次の包含関係が得られます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 7.5-1 (整域の階層構造)">
-                <p>
-                    可換環のクラスにおいて、以下の真の包含関係が成立する。
-                </p>
-                <BlockMath math="\text{体} \subsetneq \text{ED} \subsetneq \text{PID} \subsetneq \text{UFD} \subsetneq \text{整域} \subsetneq \text{可換環}" />
+            <ContentBox type="theorem" title="Theorem 7.5-1 (整域のクラスの包含関係)">
+                <p>次の包含関係が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="\{\text{体}\} \subset \{\mathrm{ED}\} \subset \{\mathrm{PID}\} \subset \{\mathrm{UFD}\} \subset \{\text{整域}\}" /></p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    包含関係（<InlineMath math="\subset" />）を左から順に確認する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <b>体 <InlineMath math="\implies" /> ED：</b> 体 <InlineMath math="F" /> においては、非零元がすべて単元である。<InlineMath math="N(a) = 0" />（すべての非零元に <InlineMath math="0" /> を割り当てる）とすれば、任意の <InlineMath math="a" /> を <InlineMath math="b \neq 0" /> で割るとき、<InlineMath math="a = (ab^{-1})b + 0" /> となり常に余り <InlineMath math="0" /> で割り切れるため、ED の条件を満たす。
-                    </li>
-                    <li>
-                        <b>ED <InlineMath math="\implies" /> PID：</b> Theorem 6.2-1 で証明済（ノルム最小の元がイデアルを生成する）。
-                    </li>
-                    <li>
-                        <b>PID <InlineMath math="\implies" /> UFD：</b> Theorem 7.3-1 で証明済（昇鎖条件から分解が存在し、既約元が素元になることから一意性が従う）。
-                    </li>
-                    <li>
-                        <b>UFD <InlineMath math="\implies" /> 整域：</b> UFD の定義そのものが、整域（零因子を持たない可換環）を前提としている。
-                    </li>
-                </ul>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>体 <InlineMath math="F" /> は、<InlineMath math="\delta(a) = 0" />（<InlineMath math="a \neq 0" />）をユークリッド関数とする ED である。実際 <InlineMath math="b \neq 0" /> なら <InlineMath math="a = (ab^{-1})b + 0" /> と余り <InlineMath math="0" /> で割れる。ED <InlineMath math="\subset" /> PID は Theorem 6.2-1、PID <InlineMath math="\subset" /> UFD は Theorem 7.3-1 である。UFD は定義により整域である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                体がユークリッド整域であることを、定義に戻って確かめておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.5-1 (体のユークリッド関数)">
+                <p><InlineMath math="\mathbb{Q}" /> で <InlineMath math="\delta \equiv 0" /> とする。<InlineMath math="a = 3" />、<InlineMath math="b = 2" /> なら <InlineMath math="3 = \frac{3}{2} \cdot 2 + 0" /> で余りは <InlineMath math="0" /> である。体では常に割り切れるので、<InlineMath math="\delta" /> の値を比べる必要がない。このとき単元は <InlineMath math="0" /> でない元全体で、<InlineMath math="\delta(u) = \delta(1) = 0" /> となり、Proposition 5.1-2 とも整合する。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">逆が成り立たない例（反例）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">包含が真であることを示す例</h2>
 
             <p className="leading-relaxed">
-                Theorem 7.5-1 の包含関係が「真の包含関係（<InlineMath math="\subsetneq" />）」であること、すなわち「広いクラスに属するが、より条件の厳しい狭いクラスには属さない環」が存在することを、これまで登場した例を用いて再確認します。
+                各包含が等号でないことを、境界にある例で確かめます。最初の 3 つはこれまでの結果から従い、最後の 1 つは主張の紹介にとどめます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.5-1 (ED だが体でない例：<InlineMath math="\mathbb{Z}" />)</span>}>
-                <p>
-                    整数環 <InlineMath math="\mathbb{Z}" /> は、絶対値をノルムとすることで余り付きの割り算ができるため ED である。
-                </p>
-                <p>
-                    しかし、<InlineMath math="2" /> などの逆元（<InlineMath math="1/2" />）は <InlineMath math="\mathbb{Z}" /> の中には存在しないため、体ではない。
-                </p>
+            <ContentBox type="example" title="Example 7.5-2 (ED だが体でない)">
+                <p><InlineMath math="\mathbb{Z}" /> は ED である（Example 5.1-1）が、<InlineMath math="2" /> は単元でないので体ではない。同様に <InlineMath math="F[x]" /> と <InlineMath math="\mathbb{Z}[i]" /> も ED だが体でない。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 7.5-2 (PID だが ED でない例：<InlineMath math="\mathbb{Z}\left[\frac{1+\sqrt{-19}}{2}\right]" />)</span>}>
-                <p>
-                    複素数平面上の特定の格子点からなる環 <InlineMath math="\mathbb{Z}\left[\frac{1+\sqrt{-19}}{2}\right]" /> は、すべてのイデアルが 1 つの元で生成されるため PID である。
-                </p>
-                <p>
-                    しかし、どのようなノルム関数を用意してもユークリッドの互除法を機能させることができないため、ED ではない（Example 6.2-2）。
-                </p>
+            <ContentBox type="example" title="Example 7.5-3 (UFD だが PID でない)">
+                <p><InlineMath math="\mathbb{Z}[x]" /> は UFD である（Theorem 8.3-1 で示す）が、イデアル <InlineMath math="(2, x)" /> が主イデアルでないので PID ではない（Proposition 6.1-1）。体 <InlineMath math="F" /> 上の 2 変数多項式環 <InlineMath math="F[x, y]" /> も UFD だが PID でない（Example 8.1-3）。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 7.5-3 (UFD だが PID でない例：<InlineMath math="\mathbb{Z}[x]" />)</span>}>
-                <p>
-                    整数係数多項式環 <InlineMath math="\mathbb{Z}[x]" /> は、多項式を整数レベルまで完全に素因数分解できるため UFD である（詳しくは第8章で証明する）。
-                </p>
-                <p>
-                    しかし、定数と変数で生成されるイデアル <InlineMath math="(2, x)" /> は 1 つの多項式では生成できないため、PID ではない（Example 6.1-3）。多変数多項式環 <InlineMath math="\mathbb{Q}[x, y]" /> の <InlineMath math="(x, y)" /> なども同様の例である。
-                </p>
+            <ContentBox type="example" title="Example 7.5-4 (整域だが UFD でない)">
+                <p><InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> は <InlineMath math="\mathbb{C}" /> の部分環なので整域であるが、<InlineMath math="6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})" /> が 2 通りの既約分解をもつので UFD でない（Example 7.2-2）。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 7.5-4 (整域だが UFD でない例：<InlineMath math="\mathbb{Z}[\sqrt{-5}]" />)</span>}>
-                <p>
-                    <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> は複素数体の部分環であるため零因子を持たず、整域である。
-                </p>
-                <p>
-                    しかし、<InlineMath math="6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})" /> のように、既約元の積として 2 通りの分解を持ってしまうため、一意分解性が成り立たず、UFD ではない（Example 7.2-2）。
-                </p>
+            <ContentBox type="example" title="Example 7.5-5 (PID だが ED でない)">
+                <p><InlineMath math="\alpha = (1 + \sqrt{-19})/2" /> とし、<InlineMath math="D = \mathbb{Z}[\alpha]" /> を考える。<InlineMath math="\alpha" /> は <InlineMath math="\alpha^2 - \alpha + 5 = 0" /> を満たし、<InlineMath math="D = \{a + b\alpha \mid a, b \in \mathbb{Z}\}" /> は環になる。<InlineMath math="D" /> は PID であるが ED でないことが知られている。ED でないことは §6.2 の備考で述べたモツキンの判定法から示され、PID であることの証明には代数的整数論（類数の計算）が必要である。ここでは主張の紹介にとどめる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                最後に、各クラスで成り立つ性質を比較表にまとめます。
+            </p>
+
+            <ContentBox type="remark" title="各クラスの性質の比較">
+                <p>下の表で、○は成り立つこと、×は一般には成り立たないことを表します。</p>
+                <div className="overflow-x-auto mt-2">
+                    <table className="min-w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th className="px-2 py-1 text-left">性質</th>
+                                <th className="px-2 py-1">ED</th>
+                                <th className="px-2 py-1">PID</th>
+                                <th className="px-2 py-1">UFD</th>
+                                <th className="px-2 py-1">整域</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td className="px-2 py-1">互除法</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">×</td><td className="px-2 py-1 text-center">×</td><td className="px-2 py-1 text-center">×</td></tr>
+                            <tr><td className="px-2 py-1">ベズーの等式</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">×</td><td className="px-2 py-1 text-center">×</td></tr>
+                            <tr><td className="px-2 py-1">最大公約数の存在</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">×</td></tr>
+                            <tr><td className="px-2 py-1">既約元は素元</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">×</td></tr>
+                            <tr><td className="px-2 py-1">非零素イデアルは極大</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">○</td><td className="px-2 py-1 text-center">×</td><td className="px-2 py-1 text-center">×</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p className="mt-2">代数的整数論では、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> のような UFD でない整域でも、イデアルの素イデアル分解が一意であるデデキント整域が中心的な役割を果たします（5-18 代数数論）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>代数学において非常に重要な整域の階層構造：<b>体 <InlineMath math="\subsetneq" /> ED <InlineMath math="\subsetneq" /> PID <InlineMath math="\subsetneq" /> UFD <InlineMath math="\subsetneq" /> 整域</b></li>
-                    <li>右に行くほど条件が緩くなり、当てはまる環の種類が多くなる（例えば多変数の多項式環は UFD までしか満たさない）。</li>
-                    <li>左に行くほど条件が厳しくなり、割り算や互除法といった強力なアルゴリズムが使えるようになる。</li>
+                    <li>体 <InlineMath math="\subset" /> ED <InlineMath math="\subset" /> PID <InlineMath math="\subset" /> UFD <InlineMath math="\subset" /> 整域 が成り立つ。</li>
+                    <li><InlineMath math="\mathbb{Z}" /> は ED だが体でなく、<InlineMath math="\mathbb{Z}[x]" /> は UFD だが PID でなく、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> は整域だが UFD でない。</li>
+                    <li><InlineMath math="\mathbb{Z}[(1 + \sqrt{-19})/2]" /> は PID だが ED でない。</li>
                 </ul>
             </ContentBox>
         </section>

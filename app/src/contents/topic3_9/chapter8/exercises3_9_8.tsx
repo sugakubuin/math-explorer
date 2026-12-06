@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
@@ -6,230 +6,103 @@ export default function Exercises3_9_Chapter8() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>
-                        整数係数多項式環 <InlineMath math="\mathbb{Z}[x]" /> において、次の多項式のうち原始多項式（primitive polynomial）であるものをすべて選べ。
-                    </p>
-                    <ol className="list-decimal list-inside space-y-1">
-                        <li><InlineMath math="2x^2 + 4x + 6" /></li>
-                        <li><InlineMath math="6x^2 + 35x - 7" /></li>
-                        <li><InlineMath math="x^4 + 1" /></li>
-                    </ol>
+                    <p>(1) <InlineMath math="f = 12x^3 - 18x + 6 \in \mathbb{Z}[x]" /> の内容 <InlineMath math="c(f)" /> を求め、<InlineMath math="f = c(f) f_0" />（<InlineMath math="f_0" /> は原始多項式）と表せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="g = \frac{3}{4}x^2 - \frac{1}{2}x + 1 \in \mathbb{Q}[x]" /> を、有理数と原始多項式の積で表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            原始多項式の定義（係数の最大公約数が 1 であること）に従い判定する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li><b>1. 2x² + 4x + 6：</b> 係数の gcd は <InlineMath math="\gcd(2, 4, 6) = 2" /> であるため、原始的ではない。</li>
-                            <li><b>2. 6x² + 35x - 7：</b> 係数の gcd は <InlineMath math="\gcd(6, 35, -7) = \gcd(6, 7 \cdot 5, -7) = 1" /> であるため、原始多項式である。</li>
-                            <li><b>3. x⁴ + 1：</b> 最高次係数が 1 であり、定数項も 1 なので、gcd は必ず 1 となる。したがって原始多項式である。</li>
-                        </ul>
+                        <p>(1) <InlineMath math="\gcd(12, 0, -18, 6) = 6" /> なので <InlineMath math="c(f) = 6" /> であり、<InlineMath math="f = 6(2x^3 - 3x + 1)" /> である。<InlineMath math="\gcd(2, -3, 1) = 1" /> なので <InlineMath math="2x^3 - 3x + 1" /> は原始的である。</p>
+                        <p className="mt-4">(2) 分母の最小公倍数 <InlineMath math="4" /> を掛けると <InlineMath math="4g = 3x^2 - 2x + 4" /> で、<InlineMath math="\gcd(3, -2, 4) = 1" /> なので原始的である。よって <InlineMath math="g = \frac{1}{4}(3x^2 - 2x + 4)" /> である（Lemma 8.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>
-                        多変数多項式環 <InlineMath math="\mathbb{Q}[x, y]" /> は PID（単項イデアル整域）ではない。
-                        イデアル <InlineMath math="I = (x, y)" /> が主イデアルにならない理由を簡潔に説明せよ。
-                    </p>
+                    <p>アイゼンシュタインの判定法を用いて、次の多項式が <InlineMath math="\mathbb{Q}[x]" /> で既約であることを示せ。</p>
+                    <p className="mt-2">(1) <InlineMath math="x^4 + 10x + 5" />　(2) <InlineMath math="2x^5 - 6x^3 + 9x^2 - 15" /></p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                もし <InlineMath math="(x, y) = (f(x, y))" /> となる単一の多項式 <InlineMath math="f" /> が存在すると仮定する。
-                            </li>
-                            <li>
-                                <InlineMath math="x \in (f)" /> より、<InlineMath math="f" /> は <InlineMath math="x" /> を割り切る必要がある。したがって <InlineMath math="f" /> は定数または <InlineMath math="x" /> の定数倍である。
-                            </li>
-                            <li>
-                                同様に <InlineMath math="y \in (f)" /> より、<InlineMath math="f" /> は <InlineMath math="y" /> を割り切る必要がある。
-                            </li>
-                            <li>
-                                <InlineMath math="x" /> と <InlineMath math="y" /> の両方を割り切る多項式は定数（<InlineMath math="\mathbb{Q}" /> の元）のみである。
-                            </li>
-                            <li>
-                                しかし <InlineMath math="I = (x, y)" /> は定数項が 0 の多項式のみを含むため、非零定数を含まない。したがって、定数で生成されることはあり得ない。
-                            </li>
-                        </ul>
-                        <p className="mt-2 text-right"><InlineMath math="\square" /></p>
+                        <p>(1) <InlineMath math="p = 5" /> とする。最高次係数 <InlineMath math="1" /> は <InlineMath math="5" /> で割り切れず、他の係数 <InlineMath math="0, 0, 10, 5" /> は <InlineMath math="5" /> で割り切れ、定数項 <InlineMath math="5" /> は <InlineMath math="25" /> で割り切れない。よって既約である（Theorem 8.4-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="p = 3" /> とする。最高次係数 <InlineMath math="2" /> は <InlineMath math="3" /> で割り切れず、他の係数 <InlineMath math="0, -6, 9, 0, -15" /> は <InlineMath math="3" /> で割り切れ、定数項 <InlineMath math="-15" /> は <InlineMath math="9" /> で割り切れない。よって既約である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>
-                        整域 <InlineMath math="D" /> 上の多項式 <InlineMath math="f(x) = a_n x^n + \dots + a_0" /> に対して、アイゼンシュタインの判定法を適用できるために素元 <InlineMath math="p" /> が満たすべき 3 つの条件を書け。
-                    </p>
+                    <p>有理根定理を用いて <InlineMath math="f = 2x^3 - x^2 - 2x + 1" /> の有理数の根をすべて求め、<InlineMath math="f" /> を <InlineMath math="\mathbb{Z}[x]" /> で既約分解せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 8.4-1 より、以下の条件を満たす素元 <InlineMath math="p" /> が存在すればよい。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-1">
-                            <li><InlineMath math="p \nmid a_n" /> （最高次係数を割り切らない）</li>
-                            <li><InlineMath math="p \mid a_i" /> for all <InlineMath math="0 \leq i \leq n-1" /> （最高次以外のすべての係数を割り切る）</li>
-                            <li><InlineMath math="p^2 \nmid a_0" /> （定数項を <InlineMath math="p^2" /> で割り切らない）</li>
-                        </ol>
+                        <p>Proposition 8.2-1 より、有理根 <InlineMath math="p/q" /> は <InlineMath math="p \mid 1" />、<InlineMath math="q \mid 2" /> を満たすので、候補は <InlineMath math="\pm 1, \pm 1/2" /> である。</p>
+                        <BlockMath math="\begin{aligned} f(1) &= 2 - 1 - 2 + 1 = 0 \\ f(-1) &= -2 - 1 + 2 + 1 = 0 \\ f(1/2) &= 1/4 - 1/4 - 1 + 1 = 0 \end{aligned}" />
+                        <p>であり、<InlineMath math="f(-1/2) = -1/4 - 1/4 + 1 + 1 = 3/2 \neq 0" /> である。よって有理根は <InlineMath math="1, -1, 1/2" /> で、</p>
+                        <BlockMath math="f = (x - 1)(x + 1)(2x - 1)" />
+                        <p>である。3 つの因子は原始的な 1 次式なので <InlineMath math="\mathbb{Z}[x]" /> の既約元であり（Proposition 8.3-1）、<InlineMath math="c(f) = 1" /> なので、これが既約分解である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>
-                        2変数多項式 <InlineMath math="f(x, y) = x^2 + y^2 - 1" /> が <InlineMath math="\mathbb{Q}[x, y]" /> において既約であることを示したい。
-                        これを <InlineMath math="(\mathbb{Q}[y])[x]" /> と見て、次数に関する議論を用いて既約性を示せ。
-                    </p>
+                    <p><InlineMath math="x^4 + 1" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約であることを、<InlineMath math="x" /> を <InlineMath math="x + 1" /> に置き換えて示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f(x, y) = x^2 + (y^2 - 1)" /> と見る。これは <InlineMath math="R = \mathbb{Q}[y]" /> を係数環とする <InlineMath math="x" /> の2次式である。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                もし <InlineMath math="f" /> が分解可能なら、<InlineMath math="x" /> に関する1次式の積 <InlineMath math="(x - \alpha(y))(x - \beta(y))" /> となる（<InlineMath math="\alpha, \beta \in \mathbb{Q}[y]" />）。
-                            </li>
-                            <li>
-                                このとき <InlineMath math="x = \alpha(y)" /> は <InlineMath math="x^2 = 1 - y^2" /> の解であるはずである。すなわち <InlineMath math="\alpha(y)^2 = 1 - y^2" />。
-                            </li>
-                            <li>
-                                しかし、多項式の次数を考えると、左辺の次数は偶数、右辺 <InlineMath math="1 - y^2" /> を自乗して作ることはできず（<InlineMath math="\deg(\alpha^2) = 2 \deg \alpha" />）、<InlineMath math="1-y^2" /> は <InlineMath math="\mathbb{Q}[y]" /> 内に自乗根を持たない。
-                            </li>
-                            <li>
-                                よって、そのような1次式への分解は存在しない。
-                            </li>
-                        </ol>
-                        <p className="mt-2 text-right"><InlineMath math="\square" /></p>
+                        <p>二項定理より</p>
+                        <BlockMath math="(x + 1)^4 + 1 = x^4 + 4x^3 + 6x^2 + 4x + 2" />
+                        <p>である。<InlineMath math="p = 2" /> について、最高次係数 <InlineMath math="1" /> は <InlineMath math="2" /> で割り切れず、他の係数 <InlineMath math="4, 6, 4, 2" /> は <InlineMath math="2" /> で割り切れ、定数項 <InlineMath math="2" /> は <InlineMath math="4" /> で割り切れない。よってアイゼンシュタインの判定法より既約であり、Proposition 8.4-1 より <InlineMath math="x^4 + 1" /> も既約である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p>
-                        ガウスの補題（Theorem 8.2-2）を用いて、「整係数の最高次係数が 1 の多項式（モニック多項式）が有理数の根を持つならば、その根は必ず整数である」ことを証明せよ。
-                    </p>
+                    <p><InlineMath math="f = x^4 + 4x^3 + 3x + 5" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約であることを、法 2 での還元を用いて示せ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                根を <InlineMath math="\alpha \in \mathbb{Q}" /> とすると、<InlineMath math="\mathbb{Q}[x]" /> 内で <InlineMath math="(x - \alpha)" /> が因数となる。
-                            </li>
-                            <li>
-                                <InlineMath math="f(x) = (x - \alpha) g(x)" /> （<InlineMath math="g(x) \in \mathbb{Q}[x]" />）と書ける。
-                            </li>
-                            <li>
-                                ガウスの補題の系により、<InlineMath math="f" /> が原始的であり <InlineMath math="\mathbb{Q}[x]" /> で分解されるなら、<InlineMath math="\mathbb{Z}[x]" /> でも分解される。
-                            </li>
-                            <li>
-                                つまり <InlineMath math="f(x) = (ax - b) h(x)" /> （<InlineMath math="a, b \in \mathbb{Z}, h(x) \in \mathbb{Z}[x]" />）と書け、<InlineMath math="\alpha = b/a" /> である。
-                            </li>
-                            <li>
-                                最高次係数が 1 なので、展開したときの最高次 <InlineMath math="a \times (\text{hの最高次})" /> より <InlineMath math="a" /> は 1 の約数、すなわち <InlineMath math="a = \pm 1" />。
-                            </li>
-                            <li>
-                                したがって <InlineMath math="\alpha = \pm b" /> となり、根は整数である。
-                            </li>
-                        </ol>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>法 2 で還元すると <InlineMath math="\bar{f} = x^4 + x + 1 \in \mathbb{F}_2[x]" /> である。<InlineMath math="\bar{f}(0) = 1" />、<InlineMath math="\bar{f}(1) = 1" /> なので根をもたず、1 次の因子をもたない。<InlineMath math="\bar{f}" /> が 2 次式 2 つの積なら、どちらも根をもたないので <InlineMath math="\mathbb{F}_2" /> 上の既約 2 次式である。<InlineMath math="\mathbb{F}_2" /> 上のモニックな 2 次式 <InlineMath math="x^2, x^2 + 1, x^2 + x, x^2 + x + 1" /> のうち根をもたないのは <InlineMath math="x^2 + x + 1" /> だけなので、<InlineMath math="\bar{f} = (x^2 + x + 1)^2 = x^4 + x^2 + 1" /> となるが、これは <InlineMath math="x^4 + x + 1" /> と異なる。よって <InlineMath math="\bar{f}" /> は既約であり、<InlineMath math="f" /> はモニックなので Proposition 8.4-2 より <InlineMath math="\mathbb{Q}[x]" /> で既約である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>
-                        多項式 <InlineMath math="f(x) = x^3 + 3x + 3" /> の <InlineMath math="\mathbb{Q}" /> 上での既約性をアイゼンシュタインの判定法を用いて示せ。
-                    </p>
+                    <p><InlineMath math="x^2 + y^2 - 1" /> が <InlineMath math="\mathbb{Q}[x, y]" /> で既約であることを、<InlineMath math="D = \mathbb{Q}[y]" /> 上の <InlineMath math="x" /> の多項式とみてアイゼンシュタインの判定法を適用することで示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            アイゼンシュタインの判定法（Theorem 8.4-1）において素数 <InlineMath math="p = 3" /> を選ぶ。
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li>最高次係数は 1 であり、<InlineMath math="3 \nmid 1" /> である。</li>
-                            <li>他の係数（<InlineMath math="x^2" /> の係数 0、<InlineMath math="x" /> の係数 3、定数項 3）はすべて 3 で割り切れる。</li>
-                            <li>定数項は 3 であり、<InlineMath math="3^2 = 9" /> では割り切れない。</li>
-                        </ul>
-                        <p className="mt-2">
-                            すべての条件を満たすため、<InlineMath math="f(x)" /> は <InlineMath math="\mathbb{Q}[x]" /> において既約である。
-                        </p>
+                        <p><InlineMath math="\mathbb{Q}[x, y] = D[x]" />（<InlineMath math="D = \mathbb{Q}[y]" />）とみると、<InlineMath math="f = x^2 + 0 \cdot x + (y^2 - 1)" /> である。<InlineMath math="D" /> は PID なので UFD であり、<InlineMath math="p = y - 1" /> は 1 次式なので既約元、したがって素元である。最高次係数 <InlineMath math="1" /> は <InlineMath math="p" /> で割り切れず、<InlineMath math="x" /> の係数 <InlineMath math="0" /> と定数項 <InlineMath math="y^2 - 1 = (y - 1)(y + 1)" /> は <InlineMath math="p" /> で割り切れる。<InlineMath math="p^2 = (y - 1)^2" /> は <InlineMath math="y^2 - 1" /> を割らない（<InlineMath math="y + 1" /> は <InlineMath math="y - 1" /> で割り切れない）。<InlineMath math="f" /> はモニックで原始的なので、Theorem 8.4-1 より <InlineMath math="D[x] = \mathbb{Q}[x, y]" /> で既約である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>
-                        一意分解整域 <InlineMath math="R" /> に対して、多変数多項式環 <InlineMath math="R[x, y]" /> も UFD になることを、本章の定理を用いて簡潔に説明せよ。
-                    </p>
+                    <p>モニックな <InlineMath math="f \in \mathbb{Z}[x]" /> が <InlineMath math="\mathbb{Q}[x]" /> でモニックな多項式の積 <InlineMath math="f = gh" /> に分解されるならば、<InlineMath math="g, h \in \mathbb{Z}[x]" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                Theorem 8.3-1 により、「<InlineMath math="R" /> が UFD ならば 1変数多項式環 <InlineMath math="R[x]" /> も UFD」である。
-                            </li>
-                            <li>
-                                多変数多項式環は <InlineMath math="R[x, y] = (R[x])[y]" /> と定義される（Definition 8.1-1）。
-                            </li>
-                            <li>
-                                <InlineMath math="R" /> が UFD なので <InlineMath math="R[x]" /> は UFD であり、さらにその上の1変数多項式環 <InlineMath math="(R[x])[y]" /> も再び Theorem 8.3-1 により UFD となる。
-                            </li>
-                        </ul>
+                        <p>Lemma 8.2-1 より <InlineMath math="g = a g_0" />、<InlineMath math="h = b h_0" />（<InlineMath math="a, b \in \mathbb{Q}^\times" />、<InlineMath math="g_0, h_0" /> は原始的）と書ける。<InlineMath math="g_0, h_0" /> の最高次係数を <InlineMath math="m, n \in \mathbb{Z}" /> とすると、<InlineMath math="g" /> がモニックなので <InlineMath math="am = 1" />、同様に <InlineMath math="bn = 1" /> である。<InlineMath math="f = (ab) g_0 h_0" /> で <InlineMath math="g_0 h_0" /> はガウスの補題より原始的、<InlineMath math="f" /> もモニックで原始的なので、Lemma 8.2-1 の一意性より <InlineMath math="ab = \pm 1" /> である。すると <InlineMath math="mn = 1/(ab) = \pm 1" /> なので <InlineMath math="m, n = \pm 1" /> であり、<InlineMath math="a = 1/m = \pm 1" />、<InlineMath math="b = \pm 1" /> である。よって <InlineMath math="g = \pm g_0" />、<InlineMath math="h = \pm h_0" /> は <InlineMath math="\mathbb{Z}[x]" /> に属する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>
-                        自然数 <InlineMath math="n \geq 2" /> と素数 <InlineMath math="p" /> に対して、多項式 <InlineMath math="f(x) = x^n - p" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="f \in \mathbb{Z}[x]" /> が有理数の根 <InlineMath math="a/b" />（<InlineMath math="\gcd(a, b) = 1" />、<InlineMath math="b > 0" />）をもつならば、<InlineMath math="\mathbb{Z}[x]" /> において <InlineMath math="(bx - a) \mid f" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            アイゼンシュタインの判定法を素数 <InlineMath math="p" /> を用いて適用する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li>最高次係数は 1。素数 <InlineMath math="p" /> は 1 を割り切らない（<InlineMath math="p \nmid 1" />）。</li>
-                            <li>中間の係数はすべて 0 であり、<InlineMath math="p" /> の倍数である。</li>
-                            <li>定数項は <InlineMath math="-p" />。これは <InlineMath math="p" /> で割り切れるが、<InlineMath math="p^2" /> では割り切れない（<InlineMath math="p^2 \nmid -p" />）。</li>
-                        </ul>
-                        <p className="mt-2">
-                            すべての条件が満たされるため、アイゼンシュタインの判定法により <InlineMath math="x^n - p" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約である。
-                        </p>
+                        <p><InlineMath math="f = 0" /> なら明らかなので <InlineMath math="f \neq 0" /> とする。因数定理より <InlineMath math="\mathbb{Q}[x]" /> で <InlineMath math="f = (x - a/b)Q" /> と書けるので、<InlineMath math="f = (bx - a) Q'" />（<InlineMath math="Q' = Q/b \in \mathbb{Q}[x]" />）である。Lemma 8.2-1 より <InlineMath math="Q' = c Q_0" />（<InlineMath math="c \in \mathbb{Q}^\times" />、<InlineMath math="Q_0" /> は原始的）と書ける。<InlineMath math="\gcd(a, b) = 1" /> なので <InlineMath math="bx - a" /> は原始的であり、ガウスの補題より <InlineMath math="(bx - a)Q_0" /> も原始的である。</p>
+                        <p className="mt-4"><InlineMath math="f = c \cdot (bx - a)Q_0" /> は <InlineMath math="f" /> の Lemma 8.2-1 の表示であり、<InlineMath math="f \in \mathbb{Z}[x]" /> なので <InlineMath math="c \sim c(f) \in \mathbb{Z}" /> である。よって <InlineMath math="Q' = cQ_0 \in \mathbb{Z}[x]" /> であり、<InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="(bx - a) \mid f" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>
-                        素数 <InlineMath math="p" /> に対する円分多項式 <InlineMath math="\Phi_p(x) = \frac{x^p - 1}{x - 1}" /> の既約性を示す際、なぜ直接アイゼンシュタインの判定法を適用せず、変数変換 <InlineMath math="x = y + 1" /> を行うのかを理由とともに説明せよ。
-                    </p>
+                    <p><InlineMath math="f = a_n x^n + \cdots + a_1 x + a_0 \in \mathbb{Z}[x]" />（<InlineMath math="n \geq 1" />）を原始多項式とし、素数 <InlineMath math="p" /> が <InlineMath math="p \nmid a_0" />、<InlineMath math="p \mid a_i" />（<InlineMath math="1 \leq i \leq n" />）、<InlineMath math="p^2 \nmid a_n" /> を満たすとする。<InlineMath math="f" /> は <InlineMath math="\mathbb{Z}[x]" /> で既約であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                円分多項式 <InlineMath math="\Phi_p(x) = x^{p-1} + x^{p-2} + \dots + 1" /> の係数はすべて 1 である。
-                            </li>
-                            <li>
-                                アイゼンシュタインの判定法の条件 (2)「最高次以外の係数が素数 <InlineMath math="p" /> で割り切れる」を確認すると、すべての係数が 1 なので、いかなる素数 <InlineMath math="p" /> に対してもこの条件を満たさない。
-                            </li>
-                            <li>
-                                変数変換 <InlineMath math="x = y+1" /> を行うと、<InlineMath math="\Phi_p(y+1)" /> の係数は二項係数 <InlineMath math="\binom{p}{k}" /> となり、最高次と最下次を除く係数がすべて <InlineMath math="p" /> の倍数となるため、アイゼンシュタインの判定法が適用可能になる（Example 8.4-2）。
-                            </li>
-                        </ul>
+                        <p>多項式 <InlineMath math="g" /> の次数を <InlineMath math="m" /> とし、<InlineMath math="g^*(x) = x^m g(1/x)" />（係数の順序を逆にした多項式）とおく。<InlineMath math="f^* = a_0 x^n + a_1 x^{n-1} + \cdots + a_n" /> は <InlineMath math="p" /> についてアイゼンシュタインの条件を満たし、係数の集合は <InlineMath math="f" /> と同じなので原始的である。よって Theorem 8.4-1 より <InlineMath math="f^*" /> は <InlineMath math="\mathbb{Z}[x]" /> で既約である。</p>
+                        <p className="mt-4"><InlineMath math="f = gh" />（<InlineMath math="g, h" /> は単元でない）と分解したとする。<InlineMath math="f" /> は原始的なので、<InlineMath math="g, h" /> はともに次数が正である（定数の因子は係数の公約数になり単元）。<InlineMath math="a_0 = g(0)h(0) \neq 0" /> なので <InlineMath math="g(0), h(0) \neq 0" /> であり、<InlineMath math="\deg g^* = \deg g" />、<InlineMath math="\deg h^* = \deg h" /> である。<InlineMath math="x^n f(1/x) = x^{\deg g} g(1/x) \cdot x^{\deg h} h(1/x)" /> より <InlineMath math="f^* = g^* h^*" /> となり、<InlineMath math="f^*" /> が次数正の 2 つの多項式の積になって既約性に反する。よって <InlineMath math="f" /> は既約である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>
-                        整係数多項式 <InlineMath math="f(x) \in \mathbb{Z}[x]" /> が原始多項式であるとき、次が同値であることを §8.2 の定理を用いて説明せよ：
-                        <br />「<InlineMath math="f(x)" /> が <InlineMath math="\mathbb{Z}[x]" /> で既約である」 ⟺ 「<InlineMath math="f(x)" /> が <InlineMath math="\mathbb{Q}[x]" /> で既約である」
-                    </p>
+                    <p><InlineMath math="f = x^4 - 10x^2 + 1" /> は <InlineMath math="\mathbb{Q}[x]" /> で既約であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 8.2-2（ガウスの補題の系）に基づき議論する。
-                        </p>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>[⟸]：</b> もし <InlineMath math="\mathbb{Z}[x]" /> で既約でなければ、<InlineMath math="f = gh" /> （<InlineMath math="g, h" /> は非単元）と分解できる。これらは定数ではない（原始多項式なので）ため、<InlineMath math="\mathbb{Q}[x]" /> においても非単元の積となり、可約となる。
-                            </li>
-                            <li>
-                                <b>[⟹]：</b> （対偶をとる）もし <InlineMath math="\mathbb{Q}[x]" /> で可約なら、Theorem 8.2-2 により <InlineMath math="\mathbb{Z}[x]" /> においても同じ次数の多項式の積に分解できる。これは <InlineMath math="\mathbb{Z}[x]" /> で可約であることを意味する。
-                            </li>
-                        </ul>
-                        <p className="mt-2">
-                             したがって、原始多項式という条件下では両者の既約性は一致する。
-                        </p>
+                        <p>有理根の候補は <InlineMath math="\pm 1" /> で、<InlineMath math="f(\pm 1) = -8 \neq 0" /> なので 1 次の因子をもたない。<InlineMath math="f" /> が 2 次式 2 つの積に分解するなら、問題 8.7 よりモニックな整数係数の 2 次式の積 <InlineMath math="(x^2 + ax + b)(x^2 + a'x + c)" /> に書ける。<InlineMath math="x^3" /> の係数を比べて <InlineMath math="a' = -a" /> であり、展開すると</p>
+                        <BlockMath math="x^4 + (b + c - a^2)x^2 + a(c - b)x + bc" />
+                        <p>である。係数を比べて <InlineMath math="b + c - a^2 = -10" />、<InlineMath math="a(c - b) = 0" />、<InlineMath math="bc = 1" /> を得る。</p>
+                        <p className="mt-4"><InlineMath math="a = 0" /> なら <InlineMath math="b + c = -10" />、<InlineMath math="bc = 1" /> で、<InlineMath math="b, c" /> は <InlineMath math="t^2 + 10t + 1 = 0" /> の根となるが、判別式 <InlineMath math="96" /> は平方数でないので整数解はない。<InlineMath math="c = b" /> なら <InlineMath math="b^2 = 1" /> より <InlineMath math="b = \pm 1" /> で、<InlineMath math="a^2 = 2b + 10 \in \{12, 8\}" /> となるが、どちらも平方数でない。いずれも矛盾するので、<InlineMath math="f" /> は既約である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

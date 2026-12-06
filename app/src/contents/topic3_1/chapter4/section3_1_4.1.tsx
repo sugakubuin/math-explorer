@@ -18,7 +18,7 @@ export default function GreensTheoremStatement() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-1 (境界の正の向き)">
-                <p>有界閉領域 <InlineMath math="D" /> の境界 <InlineMath math="\partial D" /> の各単純閉曲線に、次のように向きを定める。曲線が正則な点で単位接ベクトルを <InlineMath math="\mathbf{T} = (T_1, T_2)" /> とするとき、<InlineMath math="\mathbf{T}" /> を左に <InlineMath math="90^\circ" /> 回転させたベクトル <InlineMath math="(-T_2, T_1)" /> が <InlineMath math="D" /> の内側を向くようにする。すなわち、<InlineMath math="D" /> を左手に見ながら進む向きである。これを <InlineMath math="\partial D" /> の<b>正の向き（positive orientation）</b>という。以下、<InlineMath math="\oint_{\partial D}" /> は正の向きにとった線積分を表す。</p>
+                <p>有界閉領域 <InlineMath math="D" /> の境界 <InlineMath math="\partial D" /> の各単純閉曲線に、次のように向きを定める。曲線が正則な点で単位接ベクトルを <InlineMath math="\mathbf{T} = (T_1, T_2)" /> とするとき、<InlineMath math="\mathbf{T}" /> を左に <InlineMath math="90^\circ" /> 回転させたベクトル <InlineMath math="(-T_2, T_1)" /> が <InlineMath math="D" /> の内側を向くようにする。すなわち、<InlineMath math="D" /> を左手に見ながら進む向きである。これを <InlineMath math="\partial D" /> の<b>正の向き（positive orientation）</b>という。以下、<InlineMath math="\displaystyle \oint_{\partial D}" /> は正の向きにとった線積分を表す。</p>
 
             </ContentBox>
 
@@ -45,7 +45,7 @@ export default function GreensTheoremStatement() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>§4.2 で示す Lemma 4.2-1 を縦線型としての表示に適用すると <InlineMath math="\iint_D (\partial P/\partial y)\,dx\,dy = -\oint_{\partial D} P\,dx" /> であり、Lemma 4.2-2 を横線型としての表示に適用すると <InlineMath math="\iint_D (\partial Q/\partial x)\,dx\,dy = \oint_{\partial D} Q\,dy" /> である。後者から前者を引けば主張を得る。</p>
+                <p>§4.2 で示す Lemma 4.2-1 を縦線型としての表示に適用すると <InlineMath math="\displaystyle \iint_D (\partial P/\partial y)\,dx\,dy = -\oint_{\partial D} P\,dx" /> であり、Lemma 4.2-2 を横線型としての表示に適用すると <InlineMath math="\displaystyle \iint_D (\partial Q/\partial x)\,dx\,dy = \oint_{\partial D} Q\,dy" /> である。後者から前者を引けば主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -56,17 +56,17 @@ export default function GreensTheoremStatement() {
             </p>
 
             <ContentBox type="example" title="Example 4.1-2 (正方形での確認)">
-                <p><InlineMath math="D = [0, 1] \times [0, 1]" />、<InlineMath math="P = -y^2" />、<InlineMath math="Q = xy" /> とする。右辺は <InlineMath math="\partial Q/\partial x - \partial P/\partial y = y + 2y = 3y" /> より <InlineMath math="\iint_D 3y\,dx\,dy = 3/2" /> である。左辺は、反時計回りに4辺をたどる。</p>
+                <p><InlineMath math="D = [0, 1] \times [0, 1]" />、<InlineMath math="P = -y^2" />、<InlineMath math="Q = xy" /> とする。右辺は <InlineMath math="\partial Q/\partial x - \partial P/\partial y = y + 2y = 3y" /> より <InlineMath math="\displaystyle \iint_D 3y\,dx\,dy = 3/2" /> である。左辺は、反時計回りに4辺をたどる。</p>
                 <p className="mt-2">(1) 下の辺 <InlineMath math="y = 0" />：<InlineMath math="P = 0" />、<InlineMath math="dy = 0" /> なので <InlineMath math="0" />。</p>
-                <p className="mt-2">(2) 右の辺 <InlineMath math="x = 1" />（<InlineMath math="y" /> は <InlineMath math="0" /> から <InlineMath math="1" />）：<InlineMath math="dx = 0" />、<InlineMath math="Q = y" /> なので <InlineMath math="\int_0^1 y\,dy = 1/2" />。</p>
-                <p className="mt-2">(3) 上の辺 <InlineMath math="y = 1" />（<InlineMath math="x" /> は <InlineMath math="1" /> から <InlineMath math="0" />）：<InlineMath math="dy = 0" />、<InlineMath math="P = -1" /> なので <InlineMath math="\int_1^0 (-1)\,dx = 1" />。</p>
+                <p className="mt-2">(2) 右の辺 <InlineMath math="x = 1" />（<InlineMath math="y" /> は <InlineMath math="0" /> から <InlineMath math="1" />）：<InlineMath math="dx = 0" />、<InlineMath math="Q = y" /> なので <InlineMath math="\displaystyle \int_0^1 y\,dy = 1/2" />。</p>
+                <p className="mt-2">(3) 上の辺 <InlineMath math="y = 1" />（<InlineMath math="x" /> は <InlineMath math="1" /> から <InlineMath math="0" />）：<InlineMath math="dy = 0" />、<InlineMath math="P = -1" /> なので <InlineMath math="\displaystyle \int_1^0 (-1)\,dx = 1" />。</p>
                 <p className="mt-2">(4) 左の辺 <InlineMath math="x = 0" />：<InlineMath math="dx = 0" />、<InlineMath math="Q = 0" /> なので <InlineMath math="0" />。</p>
                 <p className="mt-2">合計は <InlineMath math="3/2" /> であり、右辺と一致する。</p>
 
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 (円板での確認)">
-                <p>単位円板 <InlineMath math="D" /> で <InlineMath math="P = -y" />、<InlineMath math="Q = x" /> とする。右辺は <InlineMath math="\iint_D 2\,dx\,dy = 2\pi" /> である。左辺は、<InlineMath math="(\cos t, \sin t)" /> に沿って <InlineMath math="-y\,dx + x\,dy = (\sin^2 t + \cos^2 t)\,dt = dt" /> なので <InlineMath math="2\pi" /> であり、一致する。単位円板は <InlineMath math="g_{1,2}(x) = \mp\sqrt{1 - x^2}" />、<InlineMath math="k_{1,2}(y) = \mp\sqrt{1 - y^2}" /> で縦線型かつ横線型である。</p>
+                <p>単位円板 <InlineMath math="D" /> で <InlineMath math="P = -y" />、<InlineMath math="Q = x" /> とする。右辺は <InlineMath math="\displaystyle \iint_D 2\,dx\,dy = 2\pi" /> である。左辺は、<InlineMath math="(\cos t, \sin t)" /> に沿って <InlineMath math="-y\,dx + x\,dy = (\sin^2 t + \cos^2 t)\,dt = dt" /> なので <InlineMath math="2\pi" /> であり、一致する。単位円板は <InlineMath math="g_{1,2}(x) = \mp\sqrt{1 - x^2}" />、<InlineMath math="k_{1,2}(y) = \mp\sqrt{1 - y^2}" /> で縦線型かつ横線型である。</p>
 
             </ContentBox>
 
@@ -82,7 +82,7 @@ export default function GreensTheoremStatement() {
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>有界閉領域の境界の正の向きは、領域を左手に見ながら進む向きである。</li>
-                    <li>縦線型かつ横線型の有界閉領域と <InlineMath math="C^1" /> 級関数 <InlineMath math="P, Q" /> について、<InlineMath math="\oint_{\partial D} P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dx\,dy" /> が成り立つ（グリーンの定理）。</li>
+                    <li>縦線型かつ横線型の有界閉領域と <InlineMath math="C^1" /> 級関数 <InlineMath math="P, Q" /> について、<InlineMath math="\displaystyle \oint_{\partial D} P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dx\,dy" /> が成り立つ（グリーンの定理）。</li>
                     <li>証明は §4.2 の2つの補題を組み合わせて行う。</li>
                     <li>グリーンの定理は、小さな正方形のまわりの循環を足し合わせたものと解釈できる。</li>
                 </ul>

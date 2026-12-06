@@ -14,11 +14,11 @@ export default function MonteCarloApplications() {
             <h2 className="text-2xl font-bold mt-8 mb-6">モンテカルロ積分</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="U" /> が <InlineMath math="d" /> 次元単位立方体 <InlineMath math="[0, 1]^d" /> 上の一様分布に従うなら、変数変換公式（Theorem 3.1-1）より <InlineMath math="E[f(U)] = \int_{[0,1]^d} f(x)\,dx" /> です。そこで、一様乱数での関数値の平均で積分を推定します。
+                <InlineMath math="U" /> が <InlineMath math="d" /> 次元単位立方体 <InlineMath math="[0, 1]^d" /> 上の一様分布に従うなら、変数変換公式（Theorem 3.1-1）より <InlineMath math="\displaystyle E[f(U)] = \int_{[0,1]^d} f(x)\,dx" /> です。そこで、一様乱数での関数値の平均で積分を推定します。
             </p>
 
             <ContentBox type="definition" title="Definition 8.4-1 (モンテカルロ推定量)">
-                <p><InlineMath math="f" /> を <InlineMath math="[0, 1]^d" /> 上の可積分関数とし、<InlineMath math="I = \int_{[0,1]^d} f(x)\,dx" /> とする。<InlineMath math="U_1, U_2, \ldots" /> を <InlineMath math="[0, 1]^d" /> 上の一様分布の i.i.d. 列として</p>
+                <p><InlineMath math="f" /> を <InlineMath math="[0, 1]^d" /> 上の可積分関数とし、<InlineMath math="\displaystyle I = \int_{[0,1]^d} f(x)\,dx" /> とする。<InlineMath math="U_1, U_2, \ldots" /> を <InlineMath math="[0, 1]^d" /> 上の一様分布の i.i.d. 列として</p>
                 <BlockMath math="\hat{I}_n = \frac{1}{n}\sum_{i=1}^n f(U_i)" />
                 <p>を <InlineMath math="I" /> の<b>モンテカルロ推定量</b>という。</p>
             </ContentBox>
@@ -47,7 +47,7 @@ export default function MonteCarloApplications() {
             </p>
 
             <ContentBox type="example" title={<span>Example 8.4-2 (<InlineMath math="\int_0^1 e^x\,dx" /> の推定)</span>}>
-                <p><InlineMath math="f(x) = e^x" /> とすると <InlineMath math="I = e - 1 \approx 1.7183" /> である。<InlineMath math="\int_0^1 e^{2x}\,dx = (e^2 - 1)/2 \approx 3.1945" /> なので</p>
+                <p><InlineMath math="f(x) = e^x" /> とすると <InlineMath math="I = e - 1 \approx 1.7183" /> である。<InlineMath math="\displaystyle \int_0^1 e^{2x}\,dx = (e^2 - 1)/2 \approx 3.1945" /> なので</p>
                 <BlockMath math="\sigma_f^2 = \frac{e^2 - 1}{2} - (e - 1)^2 \approx 0.2420" />
                 <p>である。<InlineMath math="n = 10^4" /> 個の乱数を使うと、推定量の標準偏差は <InlineMath math="\sqrt{0.2420/10^4} \approx 0.0049" /> で、小数第 2 位程度まで信頼できる。標準偏差は <InlineMath math="1/\sqrt{n}" /> に比例するので、精度を 1 桁上げるには乱数を 100 倍にする必要がある。</p>
             </ContentBox>

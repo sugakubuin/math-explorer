@@ -26,7 +26,7 @@ export default function Exercises2_1_Chapter14() {
                 <ExerciseProblem chapterId="14" number={3}>
                     <p>フロベニウスノルムの定義を述べ、特異値との関係を述べよ。また、<InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}" /> で確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\|A\|_F = \sqrt{\sum_{i,j} a_{ij}^2}" /> をフロベニウスノルムという（Definition 14.3-1）。<InlineMath math="\|A\|_F^2 = \sum_i \sigma_i^2" /> が成り立つ（Proposition 14.3-1）。</p>
+                        <p><InlineMath math="\displaystyle \|A\|_F = \sqrt{\sum_{i,j} a_{ij}^2}" /> をフロベニウスノルムという（Definition 14.3-1）。<InlineMath math="\displaystyle \|A\|_F^2 = \sum_i \sigma_i^2" /> が成り立つ（Proposition 14.3-1）。</p>
                         <p className="mt-2"><InlineMath math="\|A\|_F^2 = 1 + 4 + 4 + 1 = 10" /> である。<InlineMath math="A" /> は対称で固有値は <InlineMath math="3" />、<InlineMath math="-1" /> なので、<InlineMath math="A^TA = A^2" /> の固有値は <InlineMath math="9" />、<InlineMath math="1" /> であり、特異値は <InlineMath math="3" />、<InlineMath math="1" /> である。<InlineMath math="9 + 1 = 10" /> が成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

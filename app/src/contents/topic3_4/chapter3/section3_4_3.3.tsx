@@ -54,7 +54,7 @@ export default function ConvolutionTheoremSection() {
             <ContentBox type="example" title={<span>Example 3.3-2 (<InlineMath math="e^{-|x|}" /> どうしの畳み込み)</span>}>
                 <p><InlineMath math="f(x) = e^{-|x|}" /> とし、<InlineMath math="x \ge 0" /> で <InlineMath math="(f * f)(x)" /> を計算する。積分を <InlineMath math="y < 0" />、<InlineMath math="0 \le y \le x" />、<InlineMath math="y > x" /> に分けると</p>
                 <BlockMath math="\begin{aligned} (f * f)(x) &= e^{-x}\int_{-\infty}^0 e^{2y}dy + \int_0^x e^{-x}\,dy \\ &\qquad + e^{x}\int_x^\infty e^{-2y}dy \\ &= \frac{e^{-x}}{2} + xe^{-x} + \frac{e^{-x}}{2} = (1 + x)e^{-x} \end{aligned}" />
-                <p>である。<InlineMath math="f * f" /> は偶関数なので <InlineMath math="(f * f)(x) = (1 + |x|)e^{-|x|}" /> である。<InlineMath math="\|f * f\|_1 = 2\int_0^\infty(1 + x)e^{-x}dx = 4" /> であり、<InlineMath math="\|f\|_1^2 = 2^2 = 4" /> と等しい。<InlineMath math="f \ge 0" /> では <InlineMath math="\|f * f\|_1 = \int f * f = (\int f)^2" /> となるからである。</p>
+                <p>である。<InlineMath math="f * f" /> は偶関数なので <InlineMath math="(f * f)(x) = (1 + |x|)e^{-|x|}" /> である。<InlineMath math="\displaystyle \|f * f\|_1 = 2\int_0^\infty(1 + x)e^{-x}dx = 4" /> であり、<InlineMath math="\|f\|_1^2 = 2^2 = 4" /> と等しい。<InlineMath math="f \ge 0" /> では <InlineMath math="\|f * f\|_1 = \int f * f = (\int f)^2" /> となるからである。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -122,7 +122,7 @@ export default function ConvolutionTheoremSection() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-5 (ガウス核)">
-                <p><InlineMath math="K(x) = \pi^{-1/2}e^{-x^2}" /> とすると、ガウス積分 <InlineMath math="\int e^{-x^2}dx = \sqrt{\pi}" /> より <InlineMath math="\int K = 1" /> であり、<InlineMath math="K_\varepsilon(x) = (\varepsilon\sqrt{\pi})^{-1}e^{-x^2/\varepsilon^2}" /> である。<InlineMath math="|x| \ge \delta" /> の部分の積分は <InlineMath math="\int_{|z|\ge\delta/\varepsilon}K(z)\,dz" /> であり、たとえば <InlineMath math="\delta/\varepsilon = 2" /> では約 <InlineMath math="0.0047" />、<InlineMath math="\delta/\varepsilon = 3" /> では約 <InlineMath math="2.2 \times 10^{-5}" /> である。ポアソン核（Example 3.2-3）と比べて裾が非常に速く減衰するので、原点への集中が速い。</p>
+                <p><InlineMath math="K(x) = \pi^{-1/2}e^{-x^2}" /> とすると、ガウス積分 <InlineMath math="\int e^{-x^2}dx = \sqrt{\pi}" /> より <InlineMath math="\int K = 1" /> であり、<InlineMath math="K_\varepsilon(x) = (\varepsilon\sqrt{\pi})^{-1}e^{-x^2/\varepsilon^2}" /> である。<InlineMath math="|x| \ge \delta" /> の部分の積分は <InlineMath math="\displaystyle \int_{|z|\ge\delta/\varepsilon}K(z)\,dz" /> であり、たとえば <InlineMath math="\delta/\varepsilon = 2" /> では約 <InlineMath math="0.0047" />、<InlineMath math="\delta/\varepsilon = 3" /> では約 <InlineMath math="2.2 \times 10^{-5}" /> である。ポアソン核（Example 3.2-3）と比べて裾が非常に速く減衰するので、原点への集中が速い。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -62,9 +62,9 @@ export default function Exercises2_4_Chapter1() {
 
                 <ExerciseProblem chapterId="1" number={5}>
                     <p>次の集合を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\bigcup_{n=1}^\infty \left[\frac{1}{n}, 2\right]" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\bigcap_{n=1}^\infty \left(-\frac{1}{n}, \frac{1}{n}\right)" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\bigcap_{n=1}^\infty \left(0, \frac{1}{n}\right)" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \bigcup_{n=1}^\infty \left[\frac{1}{n}, 2\right]" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \bigcap_{n=1}^\infty \left(-\frac{1}{n}, \frac{1}{n}\right)" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \bigcap_{n=1}^\infty \left(0, \frac{1}{n}\right)" /></p>
                     <ExerciseSolution>
                         <p>Definition 1.2-2 に従う。</p>
                         <p className="mt-4">(1) <InlineMath math="(0, 2]" /> である。各 <InlineMath math="\left[\frac{1}{n}, 2\right]" /> は <InlineMath math="(0, 2]" /> に含まれる。逆に <InlineMath math="0 < x \leq 2" /> ならば、<InlineMath math="\frac{1}{n} \leq x" /> となる <InlineMath math="n" /> があり、<InlineMath math="x \in \left[\frac{1}{n}, 2\right]" /> である。</p>

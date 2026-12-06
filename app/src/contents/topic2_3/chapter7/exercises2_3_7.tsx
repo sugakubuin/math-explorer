@@ -27,7 +27,7 @@ export default function Exercises2_3_Chapter7() {
                     <p>一様収束によって保たれる性質を 2 つ述べよ。また、ディニの定理を述べよ。</p>
                     <ExerciseSolution>
                         <p>連続関数の列が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="f" /> も連続である（Theorem 7.3-1）。</p>
-                        <p className="mt-2">閉区間 <InlineMath math="[a, b]" /> 上の連続関数の列が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="\int_a^b f_n(x)\,dx \to \int_a^b f(x)\,dx" /> である（Theorem 7.3-2）。</p>
+                        <p className="mt-2">閉区間 <InlineMath math="[a, b]" /> 上の連続関数の列が <InlineMath math="f" /> に一様収束すれば、<InlineMath math="\displaystyle \int_a^b f_n(x)\,dx \to \int_a^b f(x)\,dx" /> である（Theorem 7.3-2）。</p>
                         <p className="mt-2">ディニの定理：<InlineMath math="[a, b]" /> 上の連続関数の列が連続関数 <InlineMath math="f" /> に各点収束し、各 <InlineMath math="x" /> で <InlineMath math="\{f_n(x)\}" /> が単調ならば、収束は一様である（Theorem 7.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -57,12 +57,12 @@ export default function Exercises2_3_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p><InlineMath math="f_n(x) = n^2x(1 - x)^n" /> とする。<InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\int_0^1 f_n(x)\,dx \to 1" /> であることを示せ。このことから、収束が一様でないことを結論せよ。</p>
+                    <p><InlineMath math="f_n(x) = n^2x(1 - x)^n" /> とする。<InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\displaystyle \int_0^1 f_n(x)\,dx \to 1" /> であることを示せ。このことから、収束が一様でないことを結論せよ。</p>
                     <ExerciseSolution>
                         <p>各点収束：<InlineMath math="f_n(0) = f_n(1) = 0" /> である。<InlineMath math="0 < x < 1" /> のとき <InlineMath math="b_n = n^2(1 - x)^n" /> とおくと、<InlineMath math="\frac{b_{n+1}}{b_n} = \left(\frac{n + 1}{n}\right)^2(1 - x) \to 1 - x < 1" /> である。比判定法（Theorem 3.5-2）より <InlineMath math="\sum b_n" /> は収束するので、<InlineMath math="b_n \to 0" /> であり（Proposition 3.5-1）、<InlineMath math="f_n(x) = xb_n \to 0" /> である。</p>
                         <p className="mt-2">積分：<InlineMath math="t = 1 - x" /> と置換すると</p>
                         <BlockMath math="\begin{aligned} \int_0^1 x(1 - x)^n\,dx &= \int_0^1 (1 - t)t^n\,dt \\ &= \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)} \end{aligned}" />
-                        <p className="mt-2">なので、<InlineMath math="\int_0^1 f_n(x)\,dx = \frac{n^2}{(n + 1)(n + 2)} \to 1" /> である。</p>
+                        <p className="mt-2">なので、<InlineMath math="\displaystyle \int_0^1 f_n(x)\,dx = \frac{n^2}{(n + 1)(n + 2)} \to 1" /> である。</p>
                         <p className="mt-2">極限関数の積分は <InlineMath math="0" /> なので、積分と極限が交換できない。一様収束すれば交換できる（Theorem 7.3-2）ので、収束は一様でない（Example 7.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

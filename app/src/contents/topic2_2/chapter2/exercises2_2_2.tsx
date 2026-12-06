@@ -27,9 +27,9 @@ export default function Exercises2_2_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p><InlineMath math="0/0" /> 型のロピタルの定理を述べよ。また、<InlineMath math="\lim_{x \to \infty} \frac{x + \sin x}{x}" /> にロピタルの定理を適用できない理由を述べ、正しい極限を求めよ。</p>
+                    <p><InlineMath math="0/0" /> 型のロピタルの定理を述べよ。また、<InlineMath math="\displaystyle \lim_{x \to \infty} \frac{x + \sin x}{x}" /> にロピタルの定理を適用できない理由を述べ、正しい極限を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f, g" /> が <InlineMath math="a" /> の近く（<InlineMath math="a" /> を除く）で微分可能、<InlineMath math="\lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0" />、<InlineMath math="a" /> の近くで <InlineMath math="g'(x) \neq 0" /> であり、<InlineMath math="\lim_{x \to a} \frac{f'(x)}{g'(x)} = L" /> が存在するならば、<InlineMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = L" /> である（Theorem 2.4-1）。</p>
+                        <p><InlineMath math="f, g" /> が <InlineMath math="a" /> の近く（<InlineMath math="a" /> を除く）で微分可能、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0" />、<InlineMath math="a" /> の近くで <InlineMath math="g'(x) \neq 0" /> であり、<InlineMath math="\displaystyle \lim_{x \to a} \frac{f'(x)}{g'(x)} = L" /> が存在するならば、<InlineMath math="\displaystyle \lim_{x \to a} \frac{f(x)}{g(x)} = L" /> である（Theorem 2.4-1）。</p>
                         <p className="mt-2">与えられた極限は <InlineMath math="\infty/\infty" /> 型だが、導関数の比 <InlineMath math="\frac{1 + \cos x}{1}" /> は極限をもたないので、定理の仮定をみたさない（§2.4 備考）。実際には <InlineMath math="\left|\frac{\sin x}{x}\right| \leq \frac{1}{x}" /> より <InlineMath math="\frac{x + \sin x}{x} = 1 + \frac{\sin x}{x} \to 1" /> である（Example 2.4-5）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -60,9 +60,9 @@ export default function Exercises2_2_Chapter2() {
 
                 <ExerciseProblem chapterId="2" number={6}>
                     <p>次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0+} x\ln x" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} (1 + 2x)^{1/x}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{x - \sin x}{x^3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to 0+} x\ln x" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \lim_{x \to 0} (1 + 2x)^{1/x}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="0/0" /> 型なので、ロピタルの定理（Theorem 2.4-1）を繰り返し用いる。</p>
                         <BlockMath math="\lim_{x \to 0} \frac{x - \sin x}{x^3} = \lim_{x \to 0} \frac{1 - \cos x}{3x^2} = \lim_{x \to 0} \frac{\sin x}{6x} = \frac{1}{6}" />
@@ -70,7 +70,7 @@ export default function Exercises2_2_Chapter2() {
                         <p className="mt-4">(2) <InlineMath math="0 \cdot \infty" /> 型なので、<InlineMath math="\frac{\ln x}{1/x}" /> と変形して <InlineMath math="\infty/\infty" /> 型にする（Proposition 2.4-1）。Theorem 2.4-2 より</p>
                         <BlockMath math="\lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
                         <p className="mt-2">である。</p>
-                        <p className="mt-4">(3) <InlineMath math="1^\infty" /> 型なので、対数をとる。<InlineMath math="\ln(1 + 2x)^{1/x} = \frac{\ln(1 + 2x)}{x}" /> は <InlineMath math="0/0" /> 型で、ロピタルの定理より <InlineMath math="\lim_{x \to 0} \frac{2/(1 + 2x)}{1} = 2" /> である。指数関数の連続性より、極限は <InlineMath math="e^2" /> である（Example 2.4-3）。</p>
+                        <p className="mt-4">(3) <InlineMath math="1^\infty" /> 型なので、対数をとる。<InlineMath math="\ln(1 + 2x)^{1/x} = \frac{\ln(1 + 2x)}{x}" /> は <InlineMath math="0/0" /> 型で、ロピタルの定理より <InlineMath math="\displaystyle \lim_{x \to 0} \frac{2/(1 + 2x)}{1} = 2" /> である。指数関数の連続性より、極限は <InlineMath math="e^2" /> である（Example 2.4-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

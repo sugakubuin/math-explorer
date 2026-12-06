@@ -119,8 +119,8 @@ export default function IndependenceOfRandomVariables() {
                 <p>となる（非負項の和は順序によらず、積に分解できる）。Proposition 4.2-1 より独立である。</p>
                 <p className="mt-4">(2) 結合密度 <InlineMath math="g(x) = f_1(x_1) \cdots f_n(x_n)" /> をもつなら、トネリの定理（3-3 Theorem 5.3-1）より</p>
                 <BlockMath math="\int_{-\infty}^{x_1}\!\!\cdots\int_{-\infty}^{x_n} g\,dy = \prod_{i=1}^n F_{X_i}(x_i)" />
-                <p>なので、Corollary 4.2-1 より独立である。逆に独立なら、<InlineMath math="(X_1, \ldots, X_n)" /> の分布 <InlineMath math="\mu" /> と、密度 <InlineMath math="g" /> で定まる測度 <InlineMath math="\nu(B) = \int_B g\,dx" /> は、半無限の直方体 <InlineMath math="(-\infty, x_1] \times \cdots \times (-\infty, x_n]" /> の上で一致する。これらの直方体は共通部分で閉じ、<InlineMath math="\mathcal{B}(\mathbb{R}^n)" /> を生成するので、測度の一意性定理（3-3 Theorem 1.2-2）より <InlineMath math="\mu = \nu" /> である。よって <InlineMath math="g" /> は結合密度である。</p>
-                <p>最後の主張は、2 つの結合密度 <InlineMath math="f, g" /> がすべてのボレル集合で同じ積分値を与えるなら、ほとんどいたるところ等しいことによる。実際 <InlineMath math="B = \{f > g\}" /> とおくと <InlineMath math="\int_B (f - g)\,dx = 0" /> で被積分関数は <InlineMath math="B" /> 上で正なので、<InlineMath math="B" /> は測度 0 である。<InlineMath math="\{f < g\}" /> も同様である。</p>
+                <p>なので、Corollary 4.2-1 より独立である。逆に独立なら、<InlineMath math="(X_1, \ldots, X_n)" /> の分布 <InlineMath math="\mu" /> と、密度 <InlineMath math="g" /> で定まる測度 <InlineMath math="\displaystyle \nu(B) = \int_B g\,dx" /> は、半無限の直方体 <InlineMath math="(-\infty, x_1] \times \cdots \times (-\infty, x_n]" /> の上で一致する。これらの直方体は共通部分で閉じ、<InlineMath math="\mathcal{B}(\mathbb{R}^n)" /> を生成するので、測度の一意性定理（3-3 Theorem 1.2-2）より <InlineMath math="\mu = \nu" /> である。よって <InlineMath math="g" /> は結合密度である。</p>
+                <p>最後の主張は、2 つの結合密度 <InlineMath math="f, g" /> がすべてのボレル集合で同じ積分値を与えるなら、ほとんどいたるところ等しいことによる。実際 <InlineMath math="B = \{f > g\}" /> とおくと <InlineMath math="\displaystyle \int_B (f - g)\,dx = 0" /> で被積分関数は <InlineMath math="B" /> 上で正なので、<InlineMath math="B" /> は測度 0 である。<InlineMath math="\{f < g\}" /> も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -129,7 +129,7 @@ export default function IndependenceOfRandomVariables() {
             </p>
 
             <ContentBox type="example" title="Example 4.2-2 (積に分解する密度と分解しない密度)">
-                <p>(1) 結合密度 <InlineMath math="f(x, y) = e^{-(x+y)}" />（<InlineMath math="x, y > 0" />、それ以外で 0）を考える。周辺密度は <InlineMath math="f_X(x) = \int_0^\infty e^{-(x+y)}\,dy = e^{-x}" />（<InlineMath math="x > 0" />）、同様に <InlineMath math="f_Y(y) = e^{-y}" /> である。<InlineMath math="f(x, y) = f_X(x)f_Y(y)" /> なので、<InlineMath math="X" /> と <InlineMath math="Y" /> は独立で、ともに <InlineMath math="\mathrm{Exp}(1)" /> に従う。</p>
+                <p>(1) 結合密度 <InlineMath math="f(x, y) = e^{-(x+y)}" />（<InlineMath math="x, y > 0" />、それ以外で 0）を考える。周辺密度は <InlineMath math="\displaystyle f_X(x) = \int_0^\infty e^{-(x+y)}\,dy = e^{-x}" />（<InlineMath math="x > 0" />）、同様に <InlineMath math="f_Y(y) = e^{-y}" /> である。<InlineMath math="f(x, y) = f_X(x)f_Y(y)" /> なので、<InlineMath math="X" /> と <InlineMath math="Y" /> は独立で、ともに <InlineMath math="\mathrm{Exp}(1)" /> に従う。</p>
                 <p>(2) 結合密度 <InlineMath math="f(x, y) = x + y" />（<InlineMath math="[0,1]^2" /> 上、それ以外で 0）では、周辺密度は <InlineMath math="f_X(x) = x + 1/2" />、<InlineMath math="f_Y(y) = y + 1/2" /> である（Example 2.5-2）。正方形 <InlineMath math="[0, 0.1]^2" /> の上では</p>
                 <BlockMath math="f(x, y) \le 0.2 < 0.25 \le f_X(x)f_Y(y)" />
                 <p>であり、この正方形の面積は正なので、<InlineMath math="f = f_X f_Y" /> はほとんどいたるところでは成り立たない。よって <InlineMath math="X" /> と <InlineMath math="Y" /> は独立でない。</p>

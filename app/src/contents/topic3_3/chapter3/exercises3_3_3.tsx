@@ -12,7 +12,7 @@ export default function Exercises3_3_Chapter3() {
                     <p>(1) 非負値単関数 <InlineMath math="s" /> の積分 <InlineMath math="\int s \, d\mu" /></p>
                     <p>(2) 非負値可測関数 <InlineMath math="f: X \to [0, \infty]" /> の積分 <InlineMath math="\int f \, d\mu" /></p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="s" /> の標準形を <InlineMath math="s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />（<InlineMath math="a_i \ge 0" /> は相異なり <InlineMath math="A_i = \{s = a_i\}" />）とするとき、</p>
+                        <p>(1) <InlineMath math="s" /> の標準形を <InlineMath math="\displaystyle s = \sum_{i=1}^m a_i \mathbf{1}_{A_i}" />（<InlineMath math="a_i \ge 0" /> は相異なり <InlineMath math="A_i = \{s = a_i\}" />）とするとき、</p>
                         <BlockMath math="\int s \, d\mu = \sum_{i=1}^m a_i \mu(A_i)" />
                         <p>と定める。ここで <InlineMath math="0 \cdot \infty = 0" /> と約束する（Definition 3.1-1）。</p>
                         <p className="mt-4">(2) <InlineMath math="0 \le s \le f" /> を満たす単関数 <InlineMath math="s" /> の積分の上限として定める（Definition 3.2-1）。</p>
@@ -45,11 +45,11 @@ export default function Exercises3_3_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p><InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = x^{-1/2}" /> について、ルベーグ積分 <InlineMath math="\int_{(0, 1]} f \, d\lambda" /> を求めよ。また、マルコフの不等式から得られる <InlineMath math="\lambda(\{f \ge 4\})" /> の上界と、実際の値を比べよ。</p>
+                    <p><InlineMath math="(0, 1]" /> 上の <InlineMath math="f(x) = x^{-1/2}" /> について、ルベーグ積分 <InlineMath math="\displaystyle \int_{(0, 1]} f \, d\lambda" /> を求めよ。また、マルコフの不等式から得られる <InlineMath math="\lambda(\{f \ge 4\})" /> の上界と、実際の値を比べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f_n = f \mathbf{1}_{[1/n, 1]}" /> は非負値可測関数の増大列で、各点で <InlineMath math="f" /> に収束する。<InlineMath math="f" /> は <InlineMath math="[1/n, 1]" /> 上で連続なので、Theorem 3.2-1 より</p>
                         <BlockMath math="\int f_n \, d\lambda = \int_{1/n}^1 x^{-1/2} \, dx = 2 - \frac{2}{\sqrt{n}}" />
-                        <p>である。単調収束定理（Theorem 3.3-1）より <InlineMath math="\int_{(0, 1]} f \, d\lambda = 2" /> である。</p>
+                        <p>である。単調収束定理（Theorem 3.3-1）より <InlineMath math="\displaystyle \int_{(0, 1]} f \, d\lambda = 2" /> である。</p>
                         <p className="mt-4">マルコフの不等式（Proposition 3.2-2）より</p>
                         <BlockMath math="\lambda(\{f \ge 4\}) \le \frac{1}{4} \int f \, d\lambda = \frac{1}{2}" />
                         <p>である。実際は <InlineMath math="x^{-1/2} \ge 4 \iff x \le 1/16" /> なので <InlineMath math="\lambda(\{f \ge 4\}) = \lambda((0, 1/16]) = 1/16" /> であり、上界 <InlineMath math="1/2" /> よりずっと小さい。</p>
@@ -57,7 +57,7 @@ export default function Exercises3_3_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>次の等式を、項別積分を用いて示せ。ただし <InlineMath math="\sum_{n=1}^\infty 1/n^2 = \pi^2/6" /> は用いてよい。</p>
+                    <p>次の等式を、項別積分を用いて示せ。ただし <InlineMath math="\displaystyle \sum_{n=1}^\infty 1/n^2 = \pi^2/6" /> は用いてよい。</p>
                     <BlockMath math="\int_0^\infty \frac{x}{e^x - 1} \, dx = \frac{\pi^2}{6}" />
                     <ExerciseSolution>
                         <p><InlineMath math="x > 0" /> では <InlineMath math="0 < e^{-x} < 1" /> なので、等比級数より</p>
@@ -79,16 +79,16 @@ export default function Exercises3_3_Chapter3() {
                         <BlockMath math="\varphi'(s) = \log(1 + u) - \frac{u}{1 + u} \ge 0" />
                         <p>を満たす（<InlineMath math="u \ge 0" /> で <InlineMath math="\log(1 + u) \ge u/(1 + u)" />）。よって <InlineMath math="(1 + x/n)^n = e^{\varphi(n)}" /> は <InlineMath math="n" /> について増加し、<InlineMath math="n \ge 2" /> のとき</p>
                         <BlockMath math="0 \le f_n(x) \le \Bigl(1 + \frac{x}{2}\Bigr)^{-2} = g(x)" />
-                        <p>である。単調収束定理と Theorem 3.2-1 より <InlineMath math="\int_0^\infty g = \lim_R \bigl[-2(1 + x/2)^{-1}\bigr]_0^R = 2 < \infty" /> なので、<InlineMath math="g" /> は可積分である。</p>
+                        <p>である。単調収束定理と Theorem 3.2-1 より <InlineMath math="\displaystyle \int_0^\infty g = \lim_R \bigl[-2(1 + x/2)^{-1}\bigr]_0^R = 2 < \infty" /> なので、<InlineMath math="g" /> は可積分である。</p>
                         <p className="mt-4"><b>結論</b>：優収束定理（Theorem 3.6-1）より</p>
                         <BlockMath math="\lim_{n \to \infty} \int_0^\infty f_n \, dx = \int_0^\infty e^{-x} \, dx = 1" />
-                        <p>である。実際、<InlineMath math="n \ge 2" /> では <InlineMath math="\int_0^\infty (1 + x/n)^{-n} dx = n/(n - 1)" /> であり、<InlineMath math="1" /> に収束する。</p>
+                        <p>である。実際、<InlineMath math="n \ge 2" /> では <InlineMath math="\displaystyle \int_0^\infty (1 + x/n)^{-n} dx = n/(n - 1)" /> であり、<InlineMath math="1" /> に収束する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
                     <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = n^2 x e^{-nx}" /> とする。</p>
-                    <p>(1) <InlineMath math="f_n" /> は各点で <InlineMath math="0" /> に収束することを示し、<InlineMath math="\lim_n \int_0^1 f_n \, dx" /> を求めよ。</p>
+                    <p>(1) <InlineMath math="f_n" /> は各点で <InlineMath math="0" /> に収束することを示し、<InlineMath math="\displaystyle \lim_n \int_0^1 f_n \, dx" /> を求めよ。</p>
                     <p>(2) この列に対して、ファトゥの補題の不等式が等号にならないことを確かめよ。</p>
                     <p>(3) <InlineMath math="0 < x \le 1" /> について <InlineMath math="\sup_n f_n(x) \ge e^{-2}/x" /> を示し、可積分な優関数が存在しないことを確かめよ。</p>
                     <ExerciseSolution>
@@ -98,7 +98,7 @@ export default function Exercises3_3_Chapter3() {
                         <p className="mt-4">(2) <InlineMath math="\liminf f_n = 0" /> なので左辺は <InlineMath math="\int 0 = 0" />、右辺は <InlineMath math="\liminf \int f_n = 1" /> である。ファトゥの補題（Lemma 3.4-1）の不等式 <InlineMath math="0 \le 1" /> は成り立つが、等号ではない。</p>
                         <p className="mt-4">(3) <InlineMath math="0 < x \le 1" /> とし、<InlineMath math="n = \lceil 1/x \rceil" /> とすると、<InlineMath math="1 \le nx < 1 + x \le 2" /> である。よって</p>
                         <BlockMath math="f_n(x) = n \cdot (nx) e^{-nx} \ge n \cdot 1 \cdot e^{-2} \ge \frac{e^{-2}}{x}" />
-                        <p>である。優関数 <InlineMath math="g" /> があれば <InlineMath math="g \ge \sup_n f_n \ge e^{-2}/x" /> a.e. であるが、Example 3.5-1 (2)（<InlineMath math="\alpha = 1" />）より <InlineMath math="\int_{(0, 1]} x^{-1} \, dx = \infty" /> なので、<InlineMath math="g" /> は可積分でない。したがって優収束定理（Theorem 3.6-1）の仮定は満たされず、(1) の結果と矛盾しない。</p>
+                        <p>である。優関数 <InlineMath math="g" /> があれば <InlineMath math="g \ge \sup_n f_n \ge e^{-2}/x" /> a.e. であるが、Example 3.5-1 (2)（<InlineMath math="\alpha = 1" />）より <InlineMath math="\displaystyle \int_{(0, 1]} x^{-1} \, dx = \infty" /> なので、<InlineMath math="g" /> は可積分でない。したがって優収束定理（Theorem 3.6-1）の仮定は満たされず、(1) の結果と矛盾しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -137,13 +137,13 @@ export default function Exercises3_3_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p><InlineMath math="\int_0^\infty e^{-x^2} \, dx = \sqrt{\pi}/2" /> を用いてよいとする。<InlineMath math="t \in \mathbb{R}" /> について</p>
+                    <p><InlineMath math="\displaystyle \int_0^\infty e^{-x^2} \, dx = \sqrt{\pi}/2" /> を用いてよいとする。<InlineMath math="t \in \mathbb{R}" /> について</p>
                     <BlockMath math="F(t) = \int_0^\infty e^{-x^2} \cos(tx) \, dx" />
                     <p>とおくとき、<InlineMath math="F(t) = \dfrac{\sqrt{\pi}}{2} e^{-t^2/4}" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（微分）</b>：<InlineMath math="f(x, t) = e^{-x^2}\cos(tx)" /> は <InlineMath math="|f| \le e^{-x^2}" /> なので各 <InlineMath math="t" /> で可積分であり、<InlineMath math="\partial_t f = -xe^{-x^2}\sin(tx)" /> は</p>
                         <BlockMath math="|\partial_t f(x, t)| \le g(x) = xe^{-x^2}" />
-                        <p>を満たす。単調収束定理より <InlineMath math="\int_0^\infty g = \lim_R \bigl[-e^{-x^2}/2\bigr]_0^R = 1/2" /> なので、<InlineMath math="g" /> は可積分である。積分記号下の微分（Theorem 3.6-2）より</p>
+                        <p>を満たす。単調収束定理より <InlineMath math="\displaystyle \int_0^\infty g = \lim_R \bigl[-e^{-x^2}/2\bigr]_0^R = 1/2" /> なので、<InlineMath math="g" /> は可積分である。積分記号下の微分（Theorem 3.6-2）より</p>
                         <BlockMath math="F'(t) = -\int_0^\infty xe^{-x^2}\sin(tx) \, dx" />
                         <p>である。</p>
                         <p className="mt-4"><b>Step 2（部分積分）</b>：<InlineMath math="R > 0" /> について</p>

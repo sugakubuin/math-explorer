@@ -6,123 +6,115 @@ export default function UniversalityOfPolynomialRings() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                多項式環 <InlineMath math="R[x]" /> において、変数 <InlineMath math="x" /> は単なる形式的な記号として定義されました。しかし、関数としての多項式を考えたときのように、<InlineMath math="x" /> に特定の値を「代入」する操作を考えることができます。本節では、この代入操作が環準同型になるという事実から、多項式環の持つ「普遍性（universality）」という強力な性質を導きます。
+                多項式の変数 <InlineMath math="x" /> には、どんな値でも代入できます。この「自由に代入できる」という性質を、環準同型の言葉で正確に述べたものが多項式環の普遍性です。この節では普遍性を証明し、その応用として因数定理と、整域上の多項式の根の個数の評価を導きます。以下、環は可換とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">代入準同型</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">代入準同型と普遍性</h2>
 
             <p className="leading-relaxed">
-                多項式に値を代入するという自然な操作は、環の構造を保つ「準同型写像」を与えます。
+                係数を準同型 <InlineMath math="\varphi" /> で送り、<InlineMath math="x" /> に元 <InlineMath math="s" /> を代入する操作は、環準同型になります。しかも、そのような準同型は他にありません。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.2-1 (代入準同型)">
-                <p>
-                    可換環 <InlineMath math="R" /> と、<InlineMath math="R" /> を部分環として含む可換環 <InlineMath math="S" /> を考える。<InlineMath math="S" /> の任意の元 <InlineMath math="s \in S" /> に対して、多項式 <InlineMath math="f(x) \in R[x]" /> の <InlineMath math="x" /> に <InlineMath math="s" /> を代入する写像
-                </p>
-                <BlockMath math="\begin{aligned} \mathrm{ev}_s : R[x] &\to S \\ f(x) &\mapsto f(s) \end{aligned}" />
-                <p>
-                    は環準同型である。これを <InlineMath math="s" /> での<b>代入準同型（evaluation homomorphism）</b>という。<InlineMath math="R" /> 上で恒等写像となる（係数を変えない）準同型は、<InlineMath math="s" /> の選択によって一意に定まる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (多項式環の普遍性)">
+                <p>可換環の準同型 <InlineMath math="\varphi : R \to S" /> と <InlineMath math="s \in S" /> について、<InlineMath math="\Phi|_R = \varphi" /> かつ <InlineMath math="\Phi(x) = s" /> を満たす環準同型 <InlineMath math="\Phi : R[x] \to S" /> がただ 1 つ存在する。それは</p>
+                <BlockMath math="\Phi\Bigl(\sum_i a_i x^i\Bigr) = \sum_i \varphi(a_i)\, s^i" />
+                <p>で与えられる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    写像 <InlineMath math="\mathrm{ev}_s" /> が和と積を保ち、単位元を単位元に写すことを確認する。
-                </p>
-                <p>
-                    <InlineMath math="f, g \in R[x]" /> に対して、多項式の和と積の定義から
-                    <BlockMath math="(f+g)(x) = f(x) + g(x), \quad (fg)(x) = f(x)g(x)" />
-                    という形式的な関係式が成り立つ。<InlineMath math="x" /> に <InlineMath math="s" /> を代入しても、<InlineMath math="S" /> 内の演算として分配法則や結合法則が成り立つため
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="\mathrm{ev}_s(f+g) = (f+g)(s) = f(s) + g(s) = \mathrm{ev}_s(f) + \mathrm{ev}_s(g)" /></li>
-                    <li><InlineMath math="\mathrm{ev}_s(fg) = (fg)(s) = f(s)g(s) = \mathrm{ev}_s(f)\mathrm{ev}_s(g)" /></li>
-                    <li>定数多項式 <InlineMath math="1" /> に対して <InlineMath math="\mathrm{ev}_s(1) = 1" /></li>
-                </ul>
-                <p className="mt-2">
-                    が従う。よって <InlineMath math="\mathrm{ev}_s" /> は環準同型である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><b>一意性。</b>条件を満たす準同型 <InlineMath math="\Phi" /> は和と積を保つので、<InlineMath math="\Phi(\sum a_i x^i) = \sum \Phi(a_i)\Phi(x)^i = \sum \varphi(a_i)s^i" /> でなければならない。</p>
+                <p className="mt-2"><b>存在。</b>上の式で <InlineMath math="\Phi" /> を定める。和を保つことと <InlineMath math="\Phi(1) = \varphi(1) = 1" /> は明らかである。<InlineMath math="f = \sum a_i x^i" />、<InlineMath math="g = \sum b_j x^j" /> とすると、<InlineMath math="S" /> が可換なので</p>
+                <BlockMath math="\begin{aligned} \Phi(f)\Phi(g) &= \sum_{i, j} \varphi(a_i)\varphi(b_j) s^{i+j} \\ &= \sum_k \varphi\Bigl(\sum_{i+j=k} a_i b_j\Bigr) s^k \\ &= \Phi(fg) \end{aligned}" />
+                <p>である。よって <InlineMath math="\Phi" /> は環準同型である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この代入準同型の核（kernel）を考えることで、興味深い性質が導かれます。
+                特に <InlineMath math="\varphi" /> が包含写像の場合が、通常の「値の代入」です。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-1 (複素数 i の代入)">
-                <p>
-                    整数係数多項式環 <InlineMath math="\mathbb{Z}[x]" /> から複素数体 <InlineMath math="\mathbb{C}" /> への代入準同型 <InlineMath math="\mathrm{ev}_i : \mathbb{Z}[x] \to \mathbb{C}" /> を考える。これは多項式に虚数単位 <InlineMath math="i" /> を代入する写像である。
-                </p>
-                <BlockMath math="\mathrm{ev}_i(f) = f(i)" />
-                <p>
-                    この写像の核 <InlineMath math="\ker(\mathrm{ev}_i)" /> とは、<InlineMath math="f(i) = 0" /> を満たす多項式 <InlineMath math="f(x) \in \mathbb{Z}[x]" /> の全体である。<InlineMath math="i" /> を根に持つ実数係数最小次数の多項式は <InlineMath math="x^2 + 1" /> であるため、<InlineMath math="f(i) = 0" /> ならば <InlineMath math="f(x)" /> は <InlineMath math="x^2+1" /> で割り切れる。
-                </p>
-                <p>
-                    すなわち、<InlineMath math="\ker(\mathrm{ev}_i) = (x^2+1)" /> となり、第一同型定理（§2.4）から <InlineMath math="\mathbb{Z}[x]/(x^2+1) \cong \mathbb{Z}[i]" />（ガウス整数環）が導かれる。
-                </p>
+            <ContentBox type="definition" title="Definition 4.2-1 (代入準同型と根)">
+                <p><InlineMath math="R" /> が <InlineMath math="S" /> の部分環で <InlineMath math="\varphi" /> が包含写像のとき、Theorem 4.2-1 の <InlineMath math="\Phi" /> を <InlineMath math="s" /> における<b>代入準同型</b>（評価写像、evaluation map）といい、<InlineMath math="\Phi(f)" /> を <InlineMath math="f(s)" /> と書く。<InlineMath math="f(s) = 0" /> となる <InlineMath math="s \in S" /> を <InlineMath math="f" /> の <InlineMath math="S" /> における<b>根</b>（root）または零点という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 (法 5 での代入)">
+                <p><InlineMath math="\varphi : \mathbb{Z} \to \mathbb{Z}/5\mathbb{Z}" /> を自然な射影とし、<InlineMath math="s = \bar{2}" /> とすると、普遍性から準同型 <InlineMath math="\Phi : \mathbb{Z}[x] \to \mathbb{Z}/5\mathbb{Z}" />、<InlineMath math="f \mapsto \bar{f}(\bar{2})" /> が得られる。<InlineMath math="f = x^2 + 1" /> なら <InlineMath math="\Phi(f) = \bar{4} + \bar{1} = \bar{0}" /> である。すなわち <InlineMath math="\bar{2}" /> は <InlineMath math="x^2 + 1" /> の <InlineMath math="\mathbb{Z}/5\mathbb{Z}" /> における根である。同様に <InlineMath math="\bar{3}^2 + \bar{1} = \overline{10} = \bar{0}" /> なので <InlineMath math="\bar{3}" /> も根である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">普遍性の定式化</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">因数定理と根の個数</h2>
 
             <p className="leading-relaxed">
-                代入準同型の性質をより抽象的に捉え直すと、多項式環 <InlineMath math="R[x]" /> がある種の「普遍性」を満たすことがわかります。これは、「変数 <InlineMath math="x" /> の行き先を一つ決めるだけで、環全体からの準同型が完全に決まってしまう」という性質です。
+                <InlineMath math="x - a" /> はモニックなので、どんな可換環上でも <InlineMath math="x - a" /> による割り算ができます（Theorem 4.1-2）。これから因数定理が従います。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 4.2-2 (多項式環の普遍性)">
-                <p>
-                    可換環 <InlineMath math="R" /> と、<InlineMath math="R" /> を部分環として含む任意の可換環 <InlineMath math="S" />、および任意の元 <InlineMath math="s \in S" /> を与えたとする。
-                </p>
-                <p>
-                    このとき、以下の2条件を満たす環準同型 <InlineMath math="\phi : R[x] \to S" /> が<b>唯一つ</b>存在する。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li>任意の <InlineMath math="r \in R" /> に対して <InlineMath math="\phi(r) = r" />（<InlineMath math="R" /> 上の恒等写像）</li>
-                    <li><InlineMath math="\phi(x) = s" /></li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 4.2-2 (因数定理)">
+                <p>可換環 <InlineMath math="R" /> 上の多項式 <InlineMath math="f" /> と <InlineMath math="a \in R" /> について、<InlineMath math="f" /> を <InlineMath math="x - a" /> で割った余りは <InlineMath math="f(a)" /> である。特に、<InlineMath math="f(a) = 0" /> であることと、<InlineMath math="f = (x - a)q" /> となる <InlineMath math="q \in R[x]" /> が存在することは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <b>存在：</b> 定理 4.2-1 で構成した代入準同型 <InlineMath math="\mathrm{ev}_s" /> が条件を満たす。実際、定数多項式 <InlineMath math="r" /> に対して <InlineMath math="\mathrm{ev}_s(r) = r" /> であり、<InlineMath math="\mathrm{ev}_s(x) = s" /> である。
-                </p>
-                <p>
-                    <b>一意性：</b> 条件を満たす任意の環準同型 <InlineMath math="\phi" /> をとる。<InlineMath math="\phi" /> は和と積を保ち、<InlineMath math="R" /> 上では恒等写像であるから、任意の多項式 <InlineMath math="f(x) = \sum a_k x^k" /> に対して
-                </p>
-                <BlockMath math="\begin{aligned} \phi(f(x)) &= \phi\left( \sum a_k x^k \right) = \sum \phi(a_k) \phi(x)^k \\ &= \sum a_k s^k = f(s) = \mathrm{ev}_s(f) \end{aligned}" />
-                <p>
-                    となる。したがって <InlineMath math="\phi" /> は代入準同型 <InlineMath math="\mathrm{ev}_s" /> と完全に一致しなければならない。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>除法の原理より <InlineMath math="f = (x - a)q + r" />、<InlineMath math="\deg r < 1" /> と書けるので、<InlineMath math="r" /> は定数である。<InlineMath math="a" /> における代入準同型を両辺に適用すると、<InlineMath math="f(a) = (a - a)q(a) + r = r" /> である。よって <InlineMath math="f(a) = 0" /> は <InlineMath math="r = 0" /> と同値である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この普遍性は、多項式環を次々と入れ子にしていくことで、多変数多項式環を帰納的に構成する際にも役立ちます。
+                根を 1 つ見つけると、多項式の次数を下げることができます。
             </p>
 
-            <ContentBox type="example" title="Example 4.2-2 (多変数への拡張の予告)">
-                <p>
-                    一変数多項式環 <InlineMath math="R[x_1]" /> の普遍性を用いると、変数 <InlineMath math="x_2" /> を加えた <InlineMath math="(R[x_1])[x_2]" /> を構成することができます。これを帰納的に繰り返すことで、多変数多項式環 <InlineMath math="R[x_1, \dots, x_n]" /> が自然に構成されます。多変数多項式については第8章で詳しく扱います。
-                </p>
+            <ContentBox type="example" title="Example 4.2-2 (根による因数分解)">
+                <p><InlineMath math="f = x^3 - 6x^2 + 11x - 6" /> は <InlineMath math="f(1) = 1 - 6 + 11 - 6 = 0" /> なので、<InlineMath math="x - 1" /> で割り切れる。実際に割ると</p>
+                <BlockMath math="\begin{aligned} f &= (x - 1)(x^2 - 5x + 6) \\ &= (x - 1)(x - 2)(x - 3) \end{aligned}" />
+                <p>である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark (圏論的解釈)">
-                <p>
-                    代数学のより進んだ視点（圏論）では、この定理は「多項式環 <InlineMath math="R[x]" /> は、<InlineMath math="R" />-代数の圏における 1 つの生成元を持つ<b>自由対象（free object）</b>である」と言い換えられます。何ら制約を持たない変数 <InlineMath math="x" /> だからこそ、任意の対象 <InlineMath math="s" /> へと自由に写像することができるのです。
-                </p>
+            <p className="leading-relaxed">
+                整域上では、因数定理を繰り返し使うことで、根の個数を次数で抑えることができます。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 4.2-1 (根の個数)">
+                <p><InlineMath math="D" /> を整域とする。<InlineMath math="0" /> でない <InlineMath math="f \in D[x]" /> の <InlineMath math="D" /> における相異なる根は、高々 <InlineMath math="\deg f" /> 個である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="n = \deg f" /> についての帰納法で示す。<InlineMath math="n = 0" /> なら <InlineMath math="f" /> は <InlineMath math="0" /> でない定数で根をもたない。<InlineMath math="n \geq 1" /> とし、<InlineMath math="f" /> が根 <InlineMath math="a" /> をもつとする（もたなければ主張は明らか）。因数定理より <InlineMath math="f = (x - a)q" /> で、Theorem 4.1-1 より <InlineMath math="\deg q = n - 1" /> である。<InlineMath math="b \neq a" /> が <InlineMath math="f" /> の根なら、<InlineMath math="0 = f(b) = (b - a)q(b)" /> で <InlineMath math="b - a \neq 0" />、<InlineMath math="D" /> は整域なので <InlineMath math="q(b) = 0" /> である。帰納法の仮定より <InlineMath math="q" /> の根は高々 <InlineMath math="n - 1" /> 個なので、<InlineMath math="f" /> の根は高々 <InlineMath math="n" /> 個である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                整域の仮定は本質的です。零因子があると、根が次数より多くなりえます。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 4.2-3 (<InlineMath math="\mathbb{Z}/8\mathbb{Z}" /> 上の <InlineMath math="x^2 - 1" />)</span>}>
+                <p><InlineMath math="\mathbb{Z}/8\mathbb{Z}" /> で <InlineMath math="1^2 = 1" />、<InlineMath math="3^2 = 9 = 1" />、<InlineMath math="5^2 = 25 = 1" />、<InlineMath math="7^2 = 49 = 1" /> なので、2 次式 <InlineMath math="x^2 - 1" /> は 4 個の根 <InlineMath math="\bar{1}, \bar{3}, \bar{5}, \bar{7}" /> をもつ。証明が破綻する箇所は、<InlineMath math="(3 - 1)q(3) = 0" /> から <InlineMath math="q(3) = 0" /> を導く部分である。実際 <InlineMath math="q = x + 1" /> で <InlineMath math="q(3) = 4 \neq 0" /> だが、<InlineMath math="2 \cdot 4 = 0" /> となる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 4.2-4 (<InlineMath math="x^p - x" /> の根)</span>}>
+                <p>素数 <InlineMath math="p" /> について、<InlineMath math="\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}" /> の <InlineMath math="0" /> でない元は位数 <InlineMath math="p - 1" /> の群 <InlineMath math="\mathbb{F}_p^\times" /> の元なので、ラグランジュの定理より <InlineMath math="a^{p-1} = 1" />、したがって <InlineMath math="a^p = a" /> である（フェルマーの小定理）。<InlineMath math="a = 0" /> でも成り立つので、<InlineMath math="x^p - x" /> は <InlineMath math="p" /> 個の根をもち、Corollary 4.2-1 の上限に達している。因数定理を繰り返し使うと</p>
+                <BlockMath math="x^p - x = \prod_{a \in \mathbb{F}_p} (x - a)" />
+                <p>を得る。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                最後の例は、多項式と関数の違いについて注意を促します。
+            </p>
+
+            <ContentBox type="remark" title="多項式と多項式関数">
+                <p><InlineMath math="\mathbb{F}_p" /> 上で <InlineMath math="x^p" /> と <InlineMath math="x" /> は異なる多項式（係数列が異なる）ですが、Example 4.2-4 より <InlineMath math="\mathbb{F}_p" /> の各点で同じ値をとります。したがって、有限体上では多項式を関数とみなすと情報が失われます。一方、無限整域 <InlineMath math="D" /> 上では、すべての点で同じ値をとる 2 つの多項式の差は無限個の根をもつので、Corollary 4.2-1 より <InlineMath math="0" /> です。このため <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{C}" /> 上では、多項式と多項式関数を同一視できます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>変数 <InlineMath math="x" /> に <InlineMath math="s" /> を代入する写像 <InlineMath math="\mathrm{ev}_s : R[x] \to S" /> は環準同型である（代入準同型）。</li>
-                    <li>多項式環 <InlineMath math="R[x]" /> は、変数 <InlineMath math="x" /> の行き先 <InlineMath math="s" /> を指定するだけで、全体からの準同型がただ一つに決まるという普遍性を持つ。</li>
+                    <li>普遍性：準同型 <InlineMath math="\varphi : R \to S" /> と <InlineMath math="s \in S" /> から、<InlineMath math="x \mapsto s" /> となる準同型 <InlineMath math="R[x] \to S" /> がただ 1 つ定まる。</li>
+                    <li>因数定理：<InlineMath math="f(a) = 0" /> と <InlineMath math="(x - a) \mid f" /> は同値である。</li>
+                    <li>整域上の <InlineMath math="0" /> でない多項式の根は高々 <InlineMath math="\deg f" /> 個である。零因子があると成り立たない。</li>
+                    <li><InlineMath math="\mathbb{F}_p" /> 上で <InlineMath math="\displaystyle x^p - x = \prod_{a} (x - a)" /> であり、多項式と多項式関数は区別が必要である。</li>
                 </ul>
             </ContentBox>
         </section>

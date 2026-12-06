@@ -1,148 +1,125 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
 export default function IdealDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                群論において、商群（剰余群）を作るために必要だったのは単なる部分群ではなく「正規部分群」でした。環論においても、ある環 <InlineMath math="R" /> をその部分集合 <InlineMath math="I" /> で割って「剰余環 <InlineMath math="R/I" />」を作ることを考えます。このとき、<InlineMath math="I" /> に要求される条件が「イデアル（ideal）」という概念です。イデアルは、環の構造を解き明かすための最も重要な鍵となります。
+            <p className="leading-relaxed">
+                群論では、正規部分群で割ることで剰余群を作りました。環で同じことをするには、加法部分群であるだけでなく、環の元を掛けても外に出ない部分集合が必要になります。これがイデアルです。この節ではイデアルを定義し、その基本的な性質と、整数環 <InlineMath math="\mathbb{Z}" /> のイデアルの決定を行います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">イデアルの定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">左イデアル・右イデアル・両側イデアル</h2>
 
-            <p>
-                「イデアル（ideal）」は元々、フェルマーの最終定理の証明に向けた研究の中で、素因数分解の一意性が成り立たない数体系において、一意性を回復させるために導入された「理想的な数（ideal number）」に由来します。
+            <p className="leading-relaxed">
+                非可換環では、掛ける向きによって 3 種類のイデアルが区別されます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-1 (イデアル)">
-                <p>
-                    環 <InlineMath math="R" /> の空でない部分集合 <InlineMath math="I" /> が<b>左イデアル（left ideal）</b>であるとは、以下の 2 つの条件を満たすことである。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="I" /> は加法について <InlineMath math="R" /> の部分群である。<br />
-                        （すなわち <InlineMath math="x, y \in I \implies x - y \in I" />）
-                    </li>
-                    <li><InlineMath math="R" /> の任意の元を<b>左</b>から掛けても <InlineMath math="I" /> に吸収される（吸収律）。<br />
-                        （すなわち、任意の <InlineMath math="r \in R" /> と <InlineMath math="x \in I" /> に対して、<InlineMath math="rx \in I" />）
-                    </li>
-                </ol>
-                <p className="mt-4">
-                    同様に、条件 2 が「<b>右</b>から掛けても吸収される（<InlineMath math="xr \in I" />）」であるとき、<b>右イデアル（right ideal）</b>という。
-                </p>
-                <p className="mt-4">
-                    左イデアルでもあり右イデアルでもあるとき、単に<b>両側イデアル（two-sided ideal）</b>、あるいは単に<b>イデアル（ideal）</b>と呼ぶ。
-                </p>
+                <p>環 <InlineMath math="R" /> の加法部分群 <InlineMath math="I" /> を考える。</p>
+                <p className="mt-2">(1) すべての <InlineMath math="r \in R" />、<InlineMath math="a \in I" /> について <InlineMath math="ra \in I" /> となるとき、<InlineMath math="I" /> を<b>左イデアル</b>（left ideal）という。</p>
+                <p className="mt-2">(2) すべての <InlineMath math="r \in R" />、<InlineMath math="a \in I" /> について <InlineMath math="ar \in I" /> となるとき、<InlineMath math="I" /> を<b>右イデアル</b>（right ideal）という。</p>
+                <p className="mt-2">(3) 左イデアルかつ右イデアルであるものを<b>両側イデアル</b>（two-sided ideal）、または単に<b>イデアル</b>（ideal）という。</p>
+                <p className="mt-2">可換環では 3 つの概念は一致する。<InlineMath math="\{0\}" /> と <InlineMath math="R" /> はイデアルであり、<InlineMath math="\{0\}" /> を零イデアルといい <InlineMath math="(0)" /> とも書く。<InlineMath math="I \neq R" /> となるイデアルを<b>真のイデアル</b>（proper ideal）という。</p>
             </ContentBox>
 
-            <p>
-                本コースで主に扱う<b>可換環</b>においては、左から掛けても右から掛けても結果が同じ（<InlineMath math="rx = xr" />）であるため、左イデアル・右イデアル・両側イデアルの区別はなくなり、すべて単に「イデアル」と呼びます。
+            <ContentBox type="example" title="Example 2.1-1 (イデアルの例)">
+                <p>整数 <InlineMath math="n" /> の倍数全体 <InlineMath math="n\mathbb{Z}" /> は <InlineMath math="\mathbb{Z}" /> のイデアルである。加法部分群であり、<InlineMath math="r \in \mathbb{Z}" /> と <InlineMath math="nk \in n\mathbb{Z}" /> の積 <InlineMath math="n(rk)" /> も <InlineMath math="n" /> の倍数だからである。</p>
+                <p className="mt-2"><InlineMath math="M_2(\mathbb{R})" /> で第 2 列が <InlineMath math="0" /> である行列全体を <InlineMath math="L" /> とする。左から任意の行列を掛けても第 2 列は <InlineMath math="0" /> のままなので <InlineMath math="L" /> は左イデアルである。しかし</p>
+                <BlockMath math="\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" />
+                <p>は <InlineMath math="L" /> に属さないので右イデアルではない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                イデアルであることを確かめるには、次の判定法が便利です。加法部分群の判定法（2-8 群論I）と、積についての条件を組み合わせたものです。
             </p>
 
-            <ContentBox type="example" title="Example 2.1-1 (イデアルの身近な例)">
-                <p>
-                    <b>1. 偶数の集合 <InlineMath math="2\mathbb{Z}" /></b><br />
-                    整数環 <InlineMath math="\mathbb{Z}" /> において、偶数全体の集合 <InlineMath math="2\mathbb{Z} = \{ \dots, -4, -2, 0, 2, 4, \dots \}" /> を考えます。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-1 mb-3 text-sm">
-                    <li>偶数同士の差は偶数なので、加法部分群です。</li>
-                    <li>任意の整数 <InlineMath math="r \in \mathbb{Z}" /> と任意の偶数 <InlineMath math="2k \in 2\mathbb{Z}" /> の積 <InlineMath math="r(2k) = 2(rk)" /> は明らかに偶数です。つまり「偶数に何を掛けても偶数に吸収される」という吸収律を満たしています。</li>
-                </ul>
-                <p>
-                    よって <InlineMath math="2\mathbb{Z}" /> は <InlineMath math="\mathbb{Z}" /> のイデアルです。同様に任意の整数 <InlineMath math="n" /> について「<InlineMath math="n" /> の倍数全体 <InlineMath math="n\mathbb{Z}" />」もイデアルになります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.1-1 (イデアルの判定法)">
+                <p>環 <InlineMath math="R" /> の部分集合 <InlineMath math="I" /> が両側イデアルであるための必要十分条件は、次の 3 つが成り立つことである。</p>
+                <p className="mt-2">(1) <InlineMath math="I \neq \emptyset" /></p>
+                <p className="mt-2">(2) <InlineMath math="a, b \in I" /> ならば <InlineMath math="a - b \in I" /></p>
+                <p className="mt-2">(3) <InlineMath math="a \in I" />、<InlineMath math="r \in R" /> ならば <InlineMath math="ra \in I" /> かつ <InlineMath math="ar \in I" /></p>
+            </ContentBox>
 
-                <p>
-                    <b>2. 自明なイデアル</b><br />
-                    任意の環 <InlineMath math="R" /> に対して、全体 <InlineMath math="R" /> 自身と、零元のみからなる集合 <InlineMath math="\{0\}" /> は常にイデアルの条件を満たします。これらを<b>自明なイデアル（trivial ideals）</b>と呼びます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>イデアルが (1)〜(3) を満たすことは定義から明らかである。逆に (1)、(2) が成り立てば、部分群の判定法より <InlineMath math="I" /> は加法部分群である（<InlineMath math="a \in I" /> をとれば <InlineMath math="0 = a - a \in I" />、<InlineMath math="-b = 0 - b \in I" />、<InlineMath math="a + b = a - (-b) \in I" />）。これと (3) より <InlineMath math="I" /> は両側イデアルである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                判定法を使って、多項式環のイデアルの例を確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-2 (根をもつ多項式のイデアル)">
+                <p><InlineMath math="I = \{f \in \mathbb{R}[x] \mid f(1) = 0\}" /> とする。<InlineMath math="0 \in I" /> である。<InlineMath math="f, g \in I" /> なら <InlineMath math="(f - g)(1) = 0 - 0 = 0" /> で <InlineMath math="f - g \in I" /> であり、任意の <InlineMath math="h \in \mathbb{R}[x]" /> について <InlineMath math="(hf)(1) = h(1) \cdot 0 = 0" /> なので <InlineMath math="hf \in I" /> である。<InlineMath math="\mathbb{R}[x]" /> は可換なので、Proposition 2.1-1 より <InlineMath math="I" /> はイデアルである。一方、<InlineMath math="\{f \mid f(1) = 1\}" /> は <InlineMath math="0" /> を含まないのでイデアルではない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">イデアルと部分環の違い</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">イデアルの基本性質</h2>
 
-            <p>
-                部分集合が特定の演算で閉じているという点で、「部分環」と「イデアル」は似ていますが、その定義と役割は全く異なります。
+            <p className="leading-relaxed">
+                イデアルが単元を 1 つでも含むと、環全体になってしまいます。
             </p>
 
-            <ContentBox type="definition" title="参考：部分環 (Subring) の定義">
-                <p>
-                    環 <InlineMath math="R" /> の部分集合 <InlineMath math="S" /> が<b>部分環</b>であるとは、<InlineMath math="S" /> 自身が <InlineMath math="R" /> と同じ演算で環をなし、さらに <InlineMath math="R" /> の単位元 <InlineMath math="1_R" /> を含む（<InlineMath math="1_R \in S" />）ことである。（※単位元付き環を前提とする場合）
-                </p>
-            </ContentBox>
-
-            <div className="overflow-x-auto mt-4 mb-6">
-                <table className="min-w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
-                    <thead>
-                        <tr className="bg-slate-100 dark:bg-slate-700">
-                            <th className="py-2 px-4 border-b text-left">条件</th>
-                            <th className="py-2 px-4 border-b text-left">部分環 <InlineMath math="S" /></th>
-                            <th className="py-2 px-4 border-b text-left">イデアル <InlineMath math="I" /></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td className="py-2 px-4 border-b font-semibold">加法について</td>
-                            <td className="py-2 px-4 border-b">部分群である</td>
-                            <td className="py-2 px-4 border-b">部分群である</td>
-                        </tr>
-                        <tr>
-                            <td className="py-2 px-4 border-b font-semibold">乗法について</td>
-                            <td className="py-2 px-4 border-b text-blue-600 dark:text-blue-400">内部で閉じている<br/>(<InlineMath math="s_1, s_2 \in S \implies s_1 s_2 \in S" />)</td>
-                            <td className="py-2 px-4 border-b text-red-600 dark:text-red-400">外部からの積を吸収する<br/>(<InlineMath math="r \in R, x \in I \implies rx \in I" />)</td>
-                        </tr>
-                        <tr>
-                            <td className="py-2 px-4 border-b font-semibold">単位元 <InlineMath math="1_R" /></td>
-                            <td className="py-2 px-4 border-b">必ず含まれる</td>
-                            <td className="py-2 px-4 border-b">全体 <InlineMath math="R" /> 以外は<b>含まない</b></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p>
-                特に重要なのは、「イデアルが単位元を含んでしまうと、それは環全体に一致してしまう」という性質です。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.1-1 (単位元を含むイデアル)">
-                <p>
-                    環 <InlineMath math="R" /> のイデアル <InlineMath math="I" /> について、以下の 3 つの条件は同値である。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="I = R" /></li>
-                    <li><InlineMath math="1_R \in I" /></li>
-                    <li><InlineMath math="I" /> は可逆元（単元）を少なくとも一つ含む。</li>
-                </ol>
+            <ContentBox type="proposition" title="Proposition 2.1-2 (単元を含むイデアル)">
+                <p>環 <InlineMath math="R" /> の左イデアル <InlineMath math="I" /> が単元 <InlineMath math="u" /> を含めば <InlineMath math="I = R" /> である。特に <InlineMath math="I = R" /> であることと <InlineMath math="1 \in I" /> は同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="1 \implies 2" /> は明らか。
-                </p>
-                <p>
-                    <InlineMath math="2 \implies 3" />：<InlineMath math="1_R" /> 自身が可逆元であるから明らか。
-                </p>
-                <p>
-                    <InlineMath math="3 \implies 1" />：<InlineMath math="I" /> が可逆元 <InlineMath math="u" /> を含むとする。イデアルの吸収律から、<InlineMath math="R" /> の任意の元を掛けても <InlineMath math="I" /> に属する。とくに <InlineMath math="u" /> の逆元 <InlineMath math="u^{-1} \in R" /> を掛けると、<InlineMath math="u^{-1} u = 1_R \in I" /> となる。<br />
-                    <InlineMath math="1_R \in I" /> であると分かったので、今度は任意の <InlineMath math="r \in R" /> について <InlineMath math="r = r \cdot 1_R" /> を考えると、これも吸収律により <InlineMath math="r \cdot 1_R \in I" />。よって <InlineMath math="R \subset I" /> となり、<InlineMath math="I \subset R" /> と合わせて <InlineMath math="I = R" /> を得る。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="u \in I" /> なら、左イデアルの性質より <InlineMath math="1 = u^{-1}u \in I" /> である。すると任意の <InlineMath math="r \in R" /> について <InlineMath math="r = r \cdot 1 \in I" /> なので <InlineMath math="I = R" /> である。後半は <InlineMath math="1" /> が単元であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                この命題から、<b>体には自明なイデアル（<InlineMath math="\{0\}" /> と体自身）しか存在しない</b>ことが直ちに分かります。なぜなら、体の要素は <InlineMath math="0" /> 以外すべて可逆元であるため、<InlineMath math="\{0\}" /> 以外の要素を一つでもイデアルが含めば、可逆元を含んだことになり全体と一致してしまうからです。
+            <p className="leading-relaxed">
+                この性質から、体のイデアルは極端に少ないことが分かります。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-3 (体のイデアル)">
+                <p>体 <InlineMath math="F" /> のイデアル <InlineMath math="I" /> が <InlineMath math="0" /> でない元 <InlineMath math="a" /> を含めば、<InlineMath math="a" /> は単元なので Proposition 2.1-2 より <InlineMath math="I = F" /> である。よって体のイデアルは <InlineMath math="(0)" /> と <InlineMath math="F" /> の 2 つだけである。逆に、<InlineMath math="1 \neq 0" /> を満たす可換環のイデアルが <InlineMath math="(0)" /> と自分自身だけなら、<InlineMath math="a \neq 0" /> について <InlineMath math="aR = R" /> となり <InlineMath math="ab = 1" /> となる <InlineMath math="b" /> があるので、その環は体である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                整数環のイデアルは、すべて 1 つの整数の倍数全体として書けます。証明の鍵は割り算です。
+            </p>
+
+            <ContentBox type="proposition" title={<span>Proposition 2.1-3 (<InlineMath math="\mathbb{Z}" /> のイデアル)</span>}>
+                <p><InlineMath math="\mathbb{Z}" /> の任意のイデアル <InlineMath math="I" /> は、ある整数 <InlineMath math="n \geq 0" /> を用いて <InlineMath math="I = n\mathbb{Z}" /> と書ける。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="I = (0)" /> なら <InlineMath math="n = 0" /> とすればよい。<InlineMath math="I \neq (0)" /> なら、<InlineMath math="a \in I" /> とともに <InlineMath math="-a \in I" /> なので <InlineMath math="I" /> は正の元を含む。その最小のものを <InlineMath math="n" /> とする。<InlineMath math="n\mathbb{Z} \subset I" /> は明らかである。逆に <InlineMath math="a \in I" /> を <InlineMath math="n" /> で割って <InlineMath math="a = qn + r" />、<InlineMath math="0 \leq r < n" /> とすると、<InlineMath math="r = a - qn \in I" /> である。<InlineMath math="n" /> の最小性より <InlineMath math="r = 0" /> となり、<InlineMath math="a \in n\mathbb{Z}" /> である。よって <InlineMath math="I = n\mathbb{Z}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この命題から、2 つの整数を含むイデアルについて次のことが分かります。
+            </p>
+
+            <ContentBox type="example" title="Example 2.1-4 (12 と 18 を含むイデアル)">
+                <p><InlineMath math="\mathbb{Z}" /> のイデアル <InlineMath math="I" /> が <InlineMath math="12" /> と <InlineMath math="18" /> を含むとする。<InlineMath math="6 = 18 - 12 \in I" /> なので <InlineMath math="6\mathbb{Z} \subset I" /> である。Proposition 2.1-3 より <InlineMath math="I = n\mathbb{Z}" /> と書け、<InlineMath math="n \mid 6" /> なので <InlineMath math="I" /> は <InlineMath math="6\mathbb{Z}, 3\mathbb{Z}, 2\mathbb{Z}, \mathbb{Z}" /> のいずれかである。最小のものは <InlineMath math="6\mathbb{Z}" /> で、<InlineMath math="6 = \gcd(12, 18)" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                イデアルという名前の由来と、非可換環のイデアルについて補足します。
+            </p>
+
+            <ContentBox type="remark" title="イデアルの由来と行列環">
+                <p>19 世紀にクンマーは、素因数分解の一意性が成り立たない数の環で一意性を回復するために「理想数」（ideal number）を導入しました。デデキントはこれを数の集合として捉え直し、イデアルの概念を確立しました（§7.2、5-18 代数数論）。また、体 <InlineMath math="F" /> 上の行列環 <InlineMath math="M_n(F)" /> は、Example 2.1-1 のように多くの左イデアルをもちますが、両側イデアルは <InlineMath math="(0)" /> と全体しかありません。このような環を単純環といい、第 12 章で扱います。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
             </p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>イデアル</b>とは、加法部分群であり、かつ環の任意の要素との乗法で内部に「吸収」される性質を持つ部分集合である。</li>
-                    <li>イデアルは乗法で閉じているだけの「部分環」よりもはるかに強い条件（外部からの積も吸い込む）を持つ。</li>
-                    <li>イデアルが単位元や可逆元を含んだ場合、そのイデアルは環全体 <InlineMath math="R" /> と一致してしまう（真のイデアルにならない）。</li>
+                    <li>加法部分群で、環の元を左（右）から掛けて閉じるものを左（右）イデアル、両方を満たすものを両側イデアルという。</li>
+                    <li>イデアルは「空でない、差で閉じる、環の元との積で閉じる」で判定できる。</li>
+                    <li>単元を含むイデアルは環全体であり、体のイデアルは <InlineMath math="(0)" /> と全体だけである。</li>
+                    <li><InlineMath math="\mathbb{Z}" /> のイデアルはすべて <InlineMath math="n\mathbb{Z}" />（<InlineMath math="n \geq 0" />）の形である。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -116,8 +116,8 @@ export default function ContinuityDefinition() {
 
             <ContentBox type="proof" title="Proof">
                 <p>いずれも、<InlineMath math="f" /> が連続ならば条件が成り立つことは、開基・準開基の元が開集合であることから明らかである。逆を示す。</p>
-                <p className="mt-2">(1) <InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とする。開基の定義より、<InlineMath math="V" /> は開基の元の和集合 <InlineMath math="V = \bigcup_{\lambda} B_\lambda" /> と書ける。逆像は和集合を保つので、<InlineMath math="f^{-1}(V) = \bigcup_{\lambda} f^{-1}(B_\lambda)" /> であり、仮定より各 <InlineMath math="f^{-1}(B_\lambda)" /> は開集合であるから、<InlineMath math="f^{-1}(V)" /> は開集合である。</p>
-                <p className="mt-2">(2) <InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とする。Theorem 1.4-1 より、<InlineMath math="V" /> は <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分の和集合として <InlineMath math="V = \bigcup_{\lambda} (S_{\lambda,1} \cap \dots \cap S_{\lambda,k_\lambda})" /> と書ける。逆像は和集合と共通部分を保つので、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とする。開基の定義より、<InlineMath math="V" /> は開基の元の和集合 <InlineMath math="\displaystyle V = \bigcup_{\lambda} B_\lambda" /> と書ける。逆像は和集合を保つので、<InlineMath math="\displaystyle f^{-1}(V) = \bigcup_{\lambda} f^{-1}(B_\lambda)" /> であり、仮定より各 <InlineMath math="f^{-1}(B_\lambda)" /> は開集合であるから、<InlineMath math="f^{-1}(V)" /> は開集合である。</p>
+                <p className="mt-2">(2) <InlineMath math="V" /> を <InlineMath math="Y" /> の開集合とする。Theorem 1.4-1 より、<InlineMath math="V" /> は <InlineMath math="\mathcal{S}" /> の有限個の元の共通部分の和集合として <InlineMath math="\displaystyle V = \bigcup_{\lambda} (S_{\lambda,1} \cap \dots \cap S_{\lambda,k_\lambda})" /> と書ける。逆像は和集合と共通部分を保つので、次が成り立つ。</p>
                 <BlockMath math="f^{-1}(V) = \bigcup_{\lambda} \left( f^{-1}(S_{\lambda,1}) \cap \dots \cap f^{-1}(S_{\lambda,k_\lambda}) \right)" />
                 <p className="mt-2">仮定より各 <InlineMath math="f^{-1}(S_{\lambda,i})" /> は開集合であり、有限個の開集合の共通部分は開集合、任意個の開集合の和集合は開集合であるから、<InlineMath math="f^{-1}(V)" /> は開集合である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

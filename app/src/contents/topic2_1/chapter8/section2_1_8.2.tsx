@@ -35,7 +35,7 @@ export default function NormAndTriangleInequality() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.2-1 （ノルムの計算）">
-                <p><InlineMath math="\mathbb{R}^2" /> の標準内積では <InlineMath math="\|(3,4)\|=\sqrt{9+16}=5" /> である。<InlineMath math="C[0,\pi]" /> の内積 <InlineMath math="\int_0^\pi fg\,dx" /> では、<InlineMath math="\|\sin x\|^2=\int_0^\pi\sin^2x\,dx=\int_0^\pi\frac{1-\cos 2x}{2}\,dx=\frac{\pi}{2}" /> であるから <InlineMath math="\|\sin x\|=\sqrt{\pi/2}" /> となる。</p>
+                <p><InlineMath math="\mathbb{R}^2" /> の標準内積では <InlineMath math="\|(3,4)\|=\sqrt{9+16}=5" /> である。<InlineMath math="C[0,\pi]" /> の内積 <InlineMath math="\displaystyle \int_0^\pi fg\,dx" /> では、<InlineMath math="\displaystyle \|\sin x\|^2=\int_0^\pi\sin^2x\,dx=\int_0^\pi\frac{1-\cos 2x}{2}\,dx=\frac{\pi}{2}" /> であるから <InlineMath math="\|\sin x\|=\sqrt{\pi/2}" /> となる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

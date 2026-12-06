@@ -54,7 +54,7 @@ export default function CauchySchwarzInequality() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.3-3 （関数空間での確認）">
-                <p><InlineMath math="C[0,1]" /> の内積で <InlineMath math="f=1" />、<InlineMath math="g=x" /> とすると、<InlineMath math="\langle f,g\rangle=\int_0^1x\,dx=\frac{1}{2}" />、<InlineMath math="\|f\|^2=\int_0^11\,dx=1" />、<InlineMath math="\|g\|^2=\int_0^1x^2\,dx=\frac{1}{3}" /> である。<InlineMath math="\langle f,g\rangle^2=\frac{1}{4}\leq 1\cdot\frac{1}{3}" /> が成り立つ。</p>
+                <p><InlineMath math="C[0,1]" /> の内積で <InlineMath math="f=1" />、<InlineMath math="g=x" /> とすると、<InlineMath math="\displaystyle \langle f,g\rangle=\int_0^1x\,dx=\frac{1}{2}" />、<InlineMath math="\displaystyle \|f\|^2=\int_0^11\,dx=1" />、<InlineMath math="\displaystyle \|g\|^2=\int_0^1x^2\,dx=\frac{1}{3}" /> である。<InlineMath math="\langle f,g\rangle^2=\frac{1}{4}\leq 1\cdot\frac{1}{3}" /> が成り立つ。</p>
             </ContentBox>
 
 
@@ -103,7 +103,7 @@ export default function CauchySchwarzInequality() {
                     概念を抽象化することで、このような拡張が可能になります。
                 </p>
                 
-                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\int_{-\pi}^{\pi}fg\,dx" /> に関して、<InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> は <InlineMath math="\int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> であるから <InlineMath math="\cos\theta=0" /> となり、なす角は <InlineMath math="\pi/2" />、すなわち直交する。</p>
+                <p><InlineMath math="C[-\pi,\pi]" /> の内積 <InlineMath math="\displaystyle \int_{-\pi}^{\pi}fg\,dx" /> に関して、<InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> は <InlineMath math="\displaystyle \int_{-\pi}^{\pi}\sin x\cos x\,dx=0" /> であるから <InlineMath math="\cos\theta=0" /> となり、なす角は <InlineMath math="\pi/2" />、すなわち直交する。</p>
                 
             </ContentBox>
 

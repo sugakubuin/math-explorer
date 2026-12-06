@@ -27,7 +27,7 @@ export default function ScalarSurfaceIntegrals() {
             <ContentBox type="example" title={<span>Example 5.3-1 (球面上の <InlineMath math="z^2" /> の面積分)</span>}>
                 <p>半径 <InlineMath math="R" /> の球面上で <InlineMath math="f = z^2" /> を積分する。<InlineMath math="z = R\cos\phi" />、<InlineMath math="dS = R^2\sin\phi\,d\phi\,d\theta" /> より</p>
                 <BlockMath math="\begin{aligned} \iint_S z^2\,dS &= \int_0^{2\pi}\int_0^\pi R^4\cos^2\phi\sin\phi\,d\phi\,d\theta \\ &= R^4 \cdot \frac{2}{3} \cdot 2\pi = \frac{4\pi R^4}{3} \end{aligned}" />
-                <p className="mt-2">である。対称性からも確かめられる。球面は <InlineMath math="x, y, z" /> の入れ替えで変わらないので <InlineMath math="\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS" /> であり、3つの和は <InlineMath math="\iint_S R^2\,dS = 4\pi R^4" /> なので、それぞれ <InlineMath math="4\pi R^4/3" /> である。</p>
+                <p className="mt-2">である。対称性からも確かめられる。球面は <InlineMath math="x, y, z" /> の入れ替えで変わらないので <InlineMath math="\displaystyle \iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS" /> であり、3つの和は <InlineMath math="\displaystyle \iint_S R^2\,dS = 4\pi R^4" /> なので、それぞれ <InlineMath math="4\pi R^4/3" /> である。</p>
 
             </ContentBox>
 
@@ -36,8 +36,10 @@ export default function ScalarSurfaceIntegrals() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.3-1 (面積分の基本性質)">
-                <p>(1) Proposition 5.2-1 と同じ仮定のもとで、<InlineMath math="\tilde{\mathbf{r}}" /> と <InlineMath math="\mathbf{r}" /> から定めた <InlineMath math="\iint_S f\,dS" /> は等しい。</p>
-                <p className="mt-2">(2) <InlineMath math="|f|" /> の <InlineMath math="S" /> 上の最大値を <InlineMath math="M" /> とすると、<InlineMath math="\left|\iint_S f\,dS\right| \le M \cdot A(S)" /> が成り立つ。</p>
+                <p>(1) Proposition 5.2-1 と同じ仮定のもとで、<InlineMath math="\tilde{\mathbf{r}}" /> と <InlineMath math="\mathbf{r}" /> から定めた <InlineMath math="\displaystyle \iint_S f\,dS" /> は等しい。</p>
+                <p className="mt-2">(2) <InlineMath math="|f|" /> の <InlineMath math="S" /> 上の最大値を <InlineMath math="M" /> とすると、</p>
+                <BlockMath math="\left|\iint_S f\,dS\right| \le M \cdot A(S)" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 
@@ -57,8 +59,8 @@ export default function ScalarSurfaceIntegrals() {
 
             <ContentBox type="example" title={<span>Example 5.3-2 (上半球面上の <InlineMath math="z" /> の面積分)</span>}>
                 <p>半径 <InlineMath math="R" /> の上半球面上で <InlineMath math="f = z" /> を積分する。</p>
-                <p className="mt-2">(1) グラフとして表すと、Example 5.2-2 より <InlineMath math="dS = (R/z)\,dx\,dy" /> なので、<InlineMath math="z\,dS = R\,dx\,dy" /> となり、<InlineMath math="\iint_S z\,dS = R \cdot \pi R^2 = \pi R^3" /> である（被積分関数は円板の縁まで有界で連続なので、Example 5.2-2 と同じ極限操作で値が得られる）。</p>
-                <p className="mt-2">(2) 球座標では <InlineMath math="\int_0^{2\pi}\int_0^{\pi/2} R\cos\phi \cdot R^2\sin\phi\,d\phi\,d\theta = R^3 \cdot \frac{1}{2} \cdot 2\pi = \pi R^3" /> である。</p>
+                <p className="mt-2">(1) グラフとして表すと、Example 5.2-2 より <InlineMath math="dS = (R/z)\,dx\,dy" /> なので、<InlineMath math="z\,dS = R\,dx\,dy" /> となり、<InlineMath math="\displaystyle \iint_S z\,dS = R \cdot \pi R^2 = \pi R^3" /> である（被積分関数は円板の縁まで有界で連続なので、Example 5.2-2 と同じ極限操作で値が得られる）。</p>
+                <p className="mt-2">(2) 球座標では <InlineMath math="\displaystyle \int_0^{2\pi}\int_0^{\pi/2} R\cos\phi \cdot R^2\sin\phi\,d\phi\,d\theta = R^3 \cdot \frac{1}{2} \cdot 2\pi = \pi R^3" /> である。</p>
                 <p className="mt-2">両者は一致する。</p>
 
             </ContentBox>
@@ -74,7 +76,7 @@ export default function ScalarSurfaceIntegrals() {
             <ContentBox type="definition" title="Definition 5.3-2 (曲面の質量と重心)">
                 <p>曲面 <InlineMath math="S" /> に沿った薄い殻が、連続な面密度（単位面積あたりの質量）<InlineMath math="\sigma > 0" /> をもつとする。その<b>質量</b>と<b>重心</b>を</p>
                 <BlockMath math="M = \iint_S \sigma\,dS, \quad \bar{\mathbf{r}} = \frac{1}{M}\iint_S \sigma\,\mathbf{r}\,dS" />
-                <p className="mt-2">と定める。また、軸からの距離を <InlineMath math="d(\mathbf{r})" /> とするとき、<InlineMath math="I = \iint_S \sigma\,d(\mathbf{r})^2\,dS" /> をその軸のまわりの<b>慣性モーメント（moment of inertia）</b>という。</p>
+                <p className="mt-2">と定める。また、軸からの距離を <InlineMath math="d(\mathbf{r})" /> とするとき、<InlineMath math="\displaystyle I = \iint_S \sigma\,d(\mathbf{r})^2\,dS" /> をその軸のまわりの<b>慣性モーメント（moment of inertia）</b>という。</p>
 
             </ContentBox>
 
@@ -86,7 +88,7 @@ export default function ScalarSurfaceIntegrals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.3-4 (球殻の慣性モーメント)">
-                <p>質量 <InlineMath math="M" />、半径 <InlineMath math="R" /> の一様な球殻の <InlineMath math="z" /> 軸まわりの慣性モーメントを求める。<InlineMath math="\sigma = M/(4\pi R^2)" /> であり、<InlineMath math="d(\mathbf{r})^2 = x^2 + y^2" /> である。Example 5.3-1 より <InlineMath math="\iint_S x^2\,dS = \iint_S y^2\,dS = 4\pi R^4/3" /> なので</p>
+                <p>質量 <InlineMath math="M" />、半径 <InlineMath math="R" /> の一様な球殻の <InlineMath math="z" /> 軸まわりの慣性モーメントを求める。<InlineMath math="\sigma = M/(4\pi R^2)" /> であり、<InlineMath math="d(\mathbf{r})^2 = x^2 + y^2" /> である。Example 5.3-1 より <InlineMath math="\displaystyle \iint_S x^2\,dS = \iint_S y^2\,dS = 4\pi R^4/3" /> なので</p>
                 <BlockMath math="I = \sigma \cdot \frac{8\pi R^4}{3} = \frac{M}{4\pi R^2} \cdot \frac{8\pi R^4}{3} = \frac{2}{3}MR^2" />
                 <p className="mt-2">である。</p>
 
@@ -103,8 +105,8 @@ export default function ScalarSurfaceIntegrals() {
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>スカラー場の面積分は <InlineMath math="\iint_S f\,dS = \iint_D f(\mathbf{r})|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv" /> であり、パラメータの取り方によらない。</li>
-                    <li><InlineMath math="|\iint_S f\,dS| \le (\max_S |f|) \cdot A(S)" /> が成り立つ。</li>
+                    <li>スカラー場の面積分は <InlineMath math="\displaystyle \iint_S f\,dS = \iint_D f(\mathbf{r})|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv" /> であり、パラメータの取り方によらない。</li>
+                    <li><InlineMath math="\displaystyle |\iint_S f\,dS| \le (\max_S |f|) \cdot A(S)" /> が成り立つ。</li>
                     <li>薄い殻の質量・重心・慣性モーメントは面積分で計算される。</li>
                 </ul>
             </ContentBox>

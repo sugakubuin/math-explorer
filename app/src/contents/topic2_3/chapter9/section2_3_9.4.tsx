@@ -50,7 +50,7 @@ export default function FundamentalTheoremOfCalculus() {
                     連続性の定義により、<InlineMath math="h \to 0" /> となる極限を考える範囲では、積分区間 <InlineMath math="t \in [x, x+h]" /> 内における関数値 <InlineMath math="f(t)" /> は、<InlineMath math="f(x)" /> の値からほとんど変動しない。
                 </p>
                 <p className="mt-4">
-                    定数関数 <InlineMath math="g(t) = f(x)" /> の定積分が <InlineMath math="\int_x^{x+h} f(x) dt = h f(x)" /> であることを活用するため、差をとって絶対値評価（Proposition 9.3-4）を行う。
+                    定数関数 <InlineMath math="g(t) = f(x)" /> の定積分が <InlineMath math="\displaystyle \int_x^{x+h} f(x) dt = h f(x)" /> であることを活用するため、差をとって絶対値評価（Proposition 9.3-4）を行う。
                 </p>
                 <BlockMath math="\begin{aligned} &\left| \frac{1}{h} \int_x^{x+h} f(t) dt - f(x) \right| \\ &\quad = \left| \frac{1}{h} \int_x^{x+h} f(t) dt - \frac{1}{h} \int_x^{x+h} f(x) dt \right| \\ &\quad = \frac{1}{|h|} \left| \int_x^{x+h} \{f(t) - f(x)\} dt \right| \\ &\quad \leq \frac{1}{|h|} \left| \int_x^{x+h} |f(t) - f(x)| dt \right| \end{aligned}" />
                 <p className="mt-4">
@@ -73,7 +73,7 @@ export default function FundamentalTheoremOfCalculus() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.4-1 (合成関数の積分の微分)">
-                <p><InlineMath math="F(x) = \int_0^{x^2}\sin(t^2)\,dt" /> は、<InlineMath math="G(u) = \int_0^u\sin(t^2)\,dt" /> と <InlineMath math="u = x^2" /> の合成 <InlineMath math="F(x) = G(x^2)" /> である。第1基本定理により <InlineMath math="G'(u) = \sin(u^2)" /> であるから、連鎖律により <InlineMath math="F'(x) = G'(x^2)\cdot 2x = 2x\sin(x^4)" /> である。</p>
+                <p><InlineMath math="\displaystyle F(x) = \int_0^{x^2}\sin(t^2)\,dt" /> は、<InlineMath math="\displaystyle G(u) = \int_0^u\sin(t^2)\,dt" /> と <InlineMath math="u = x^2" /> の合成 <InlineMath math="F(x) = G(x^2)" /> である。第1基本定理により <InlineMath math="G'(u) = \sin(u^2)" /> であるから、連鎖律により <InlineMath math="F'(x) = G'(x^2)\cdot 2x = 2x\sin(x^4)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.4-2 (連続でない被積分関数)">
@@ -99,16 +99,16 @@ export default function FundamentalTheoremOfCalculus() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="U(f, \Delta) - L(f, \Delta) < \varepsilon" /> をみたす分割 <InlineMath math="\Delta = \{x_0, \dots, x_n\}" /> をとる。各小区間 <InlineMath math="[x_{i-1}, x_i]" /> に平均値定理を適用すると、<InlineMath math="G(x_i) - G(x_{i-1}) = f(c_i)\Delta x_i" /> となる <InlineMath math="c_i \in (x_{i-1}, x_i)" /> が存在する。これらを足し合わせると、</p>
                 <BlockMath math="G(b) - G(a) = \sum_{i=1}^{n}f(c_i)\Delta x_i" />
-                <p className="mt-2">であり、右辺は <InlineMath math="L(f, \Delta)" /> 以上 <InlineMath math="U(f, \Delta)" /> 以下である。積分 <InlineMath math="\int_a^bf" /> も同じ範囲にあるので、</p>
+                <p className="mt-2">であり、右辺は <InlineMath math="L(f, \Delta)" /> 以上 <InlineMath math="U(f, \Delta)" /> 以下である。積分 <InlineMath math="\displaystyle \int_a^bf" /> も同じ範囲にあるので、</p>
                 <BlockMath math="\left|G(b) - G(a) - \int_a^bf\right| \le U(f, \Delta) - L(f, \Delta) < \varepsilon" />
-                <p className="mt-2"><InlineMath math="\varepsilon" /> は任意であるから、<InlineMath math="\int_a^bf = G(b) - G(a)" /> である。</p>
+                <p className="mt-2"><InlineMath math="\varepsilon" /> は任意であるから、<InlineMath math="\displaystyle \int_a^bf = G(b) - G(a)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox type="example" title="Example 9.4-3 (定積分の計算)">
-                <p><InlineMath math="G(x) = \dfrac{x^{n+1}}{n + 1}" /> は <InlineMath math="G'(x) = x^n" /> をみたすので、<InlineMath math="\int_0^1x^n\,dx = \dfrac{1}{n + 1}" /> である。また <InlineMath math="G(x) = -\cos x" /> は <InlineMath math="G'(x) = \sin x" /> をみたすので、</p>
+                <p><InlineMath math="G(x) = \dfrac{x^{n+1}}{n + 1}" /> は <InlineMath math="G'(x) = x^n" /> をみたすので、<InlineMath math="\displaystyle \int_0^1x^n\,dx = \dfrac{1}{n + 1}" /> である。また <InlineMath math="G(x) = -\cos x" /> は <InlineMath math="G'(x) = \sin x" /> をみたすので、</p>
                 <BlockMath math="\int_0^{\pi}\sin x\,dx = -\cos\pi + \cos 0 = 2" />
             </ContentBox>
 

@@ -98,7 +98,7 @@ export default function EpsilonDeltaDifferentiability() {
                 </p>
                 <BlockMath math="f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}" />
                 <p className="leading-relaxed">
-                    が存在する。<InlineMath math="a" /> での連続性を示すために、<InlineMath math="\lim_{h \to 0} f(a + h) = f(a)" /> を示す。
+                    が存在する。<InlineMath math="a" /> での連続性を示すために、<InlineMath math="\displaystyle \lim_{h \to 0} f(a + h) = f(a)" /> を示す。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <InlineMath math="h \neq 0" /> のとき、
@@ -109,7 +109,7 @@ export default function EpsilonDeltaDifferentiability() {
                 </p>
                 <BlockMath math="\begin{aligned} \lim_{h \to 0} \bigl(f(a + h) - f(a)\bigr) &= \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} \cdot \lim_{h \to 0} h \\ &= f'(a) \cdot 0 = 0 \end{aligned}" />
                 <p className="leading-relaxed">
-                    すなわち <InlineMath math="\lim_{h \to 0} f(a + h) = f(a)" /> が成り立つ。
+                    すなわち <InlineMath math="\displaystyle \lim_{h \to 0} f(a + h) = f(a)" /> が成り立つ。
                     以上より、<InlineMath math="f" /> は <InlineMath math="a" /> で連続である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -130,7 +130,7 @@ export default function EpsilonDeltaDifferentiability() {
                 <BlockMath math="\lim_{h \to 0+} \frac{|0 + h| - |0|}{h} = \lim_{h \to 0+} \frac{h}{h} = 1" />
                 <BlockMath math="\lim_{h \to 0-} \frac{|0 + h| - |0|}{h} = \lim_{h \to 0-} \frac{-h}{h} = -1" />
                 <p className="leading-relaxed">
-                    左側極限と右側極限が一致しないため、極限 <InlineMath math="\lim_{h \to 0} \frac{|h|}{h}" /> は存在しない。
+                    左側極限と右側極限が一致しないため、極限 <InlineMath math="\displaystyle \lim_{h \to 0} \frac{|h|}{h}" /> は存在しない。
                     よって <InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で微分不可能である。
                 </p>
                 <p className="leading-relaxed mt-2">

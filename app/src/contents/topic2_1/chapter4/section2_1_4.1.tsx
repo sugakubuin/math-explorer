@@ -39,7 +39,7 @@ export default function LinearFunctionalAndDualSpace() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 （積分汎関数とトレース）">
-                <p><InlineMath math="C[0,1]" /> 上の <InlineMath math="f\mapsto\int_0^1 f(x)\,dx" /> は積分の線形性により線形汎関数である。また <InlineMath math="M_n(\mathbb{R})" /> 上の <InlineMath math="A\mapsto\mathrm{tr}\,A=\sum a_{ii}" /> は、成分の和であるので和とスカラー倍に関して線形であり、線形汎関数である。</p>
+                <p><InlineMath math="C[0,1]" /> 上の <InlineMath math="\displaystyle f\mapsto\int_0^1 f(x)\,dx" /> は積分の線形性により線形汎関数である。また <InlineMath math="M_n(\mathbb{R})" /> 上の <InlineMath math="A\mapsto\mathrm{tr}\,A=\sum a_{ii}" /> は、成分の和であるので和とスカラー倍に関して線形であり、線形汎関数である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-4 （線形でない例）">

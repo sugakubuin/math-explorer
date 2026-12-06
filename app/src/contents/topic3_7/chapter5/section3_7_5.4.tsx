@@ -42,7 +42,7 @@ export default function ConditionalDistribution() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="0 \le 1_A \le 1" /> に単調性（Theorem 5.3-1 (2)）を適用し、定数は <InlineMath math="\mathcal{G}" />-可測なので Theorem 5.3-1 (5) を使えばよい。</p>
-                <p>(2) <InlineMath math="A = \bigcup_n A_n" />、<InlineMath math="Z_n = P(A_n \mid \mathcal{G})" /> とおく。(1) より <InlineMath math="Z_n \ge 0" /> としてよいので、<InlineMath math="Z = \sum_n Z_n" />（値 <InlineMath math="+\infty" /> を許す）は <InlineMath math="\mathcal{G}" />-可測である。<InlineMath math="G \in \mathcal{G}" /> について、単調収束定理と <InlineMath math="P" /> の <InlineMath math="\sigma" />-加法性より</p>
+                <p>(2) <InlineMath math="\displaystyle A = \bigcup_n A_n" />、<InlineMath math="Z_n = P(A_n \mid \mathcal{G})" /> とおく。(1) より <InlineMath math="Z_n \ge 0" /> としてよいので、<InlineMath math="\displaystyle Z = \sum_n Z_n" />（値 <InlineMath math="+\infty" /> を許す）は <InlineMath math="\mathcal{G}" />-可測である。<InlineMath math="G \in \mathcal{G}" /> について、単調収束定理と <InlineMath math="P" /> の <InlineMath math="\sigma" />-加法性より</p>
                 <BlockMath math="\begin{aligned} E[Z 1_G] &= \sum_n E[Z_n 1_G] = \sum_n P(A_n \cap G) \\ &= P(A \cap G) = E[1_A 1_G] \end{aligned}" />
                 <p>となる。<InlineMath math="G = \Omega" /> とすれば <InlineMath math="E[Z] = P(A) \le 1" /> なので、<InlineMath math="Z" /> は可積分である。よって <InlineMath math="Z" /> は <InlineMath math="E[1_A \mid \mathcal{G}]" /> の定義の 2 条件を満たし、一意性（Theorem 5.2-1）より <InlineMath math="Z = P(A \mid \mathcal{G})" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -90,8 +90,8 @@ export default function ConditionalDistribution() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="f_Y(y) > 0" /> なら <InlineMath math="f_{X \mid Y}(\cdot \mid y) = f(\cdot, y)/f_Y(y)" /> は非負で積分が 1 なので、<InlineMath math="\mu(y, \cdot)" /> は確率測度である。</p>
-                <p>(2) トネリの定理（3-3 Theorem 5.3-1）より <InlineMath math="y \mapsto \int_B f(x, y)\,dx" /> と <InlineMath math="f_Y" /> はボレル可測なので、その比と <InlineMath math="\{f_Y > 0\}" /> の指示関数を組み合わせた <InlineMath math="\mu(\cdot, B)" /> もボレル可測である。</p>
-                <p>(3) <InlineMath math="f_Y(y) = 0" /> なら <InlineMath math="0 \le \int_B f(x, y)\,dx \le f_Y(y) = 0" /> なので、すべての <InlineMath math="y" /> で <InlineMath math="\int_B f(x, y)\,dx = \mu(y, B) f_Y(y)" />（<InlineMath math="f_Y(y) = 0" /> では両辺 0）である。フビニの定理より</p>
+                <p>(2) トネリの定理（3-3 Theorem 5.3-1）より <InlineMath math="\displaystyle y \mapsto \int_B f(x, y)\,dx" /> と <InlineMath math="f_Y" /> はボレル可測なので、その比と <InlineMath math="\{f_Y > 0\}" /> の指示関数を組み合わせた <InlineMath math="\mu(\cdot, B)" /> もボレル可測である。</p>
+                <p>(3) <InlineMath math="f_Y(y) = 0" /> なら <InlineMath math="\displaystyle 0 \le \int_B f(x, y)\,dx \le f_Y(y) = 0" /> なので、すべての <InlineMath math="y" /> で <InlineMath math="\displaystyle \int_B f(x, y)\,dx = \mu(y, B) f_Y(y)" />（<InlineMath math="f_Y(y) = 0" /> では両辺 0）である。フビニの定理より</p>
                 <BlockMath math="\begin{aligned} P(X \in B, Y \in C) &= \int_C \Big(\int_B f(x, y)\,dx\Big) dy \\ &= \int_C \mu(y, B) f_Y(y)\,dy \\ &= E[\mu(Y, B) 1_{\{Y \in C\}}] \end{aligned}" />
                 <p>となる。<InlineMath math="\mu(Y, B)" /> は <InlineMath math="\sigma(Y)" />-可測なので、これは条件 (3) である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

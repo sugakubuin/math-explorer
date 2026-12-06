@@ -112,7 +112,7 @@ export default function LipschitzCondition() {
                 <p className="mt-2">(1) <InlineMath math="y = 0" /> は解である。</p>
                 <p className="mt-2">(2) <InlineMath math="\phi(x) = (2x/3)^{3/2}" />（<InlineMath math="x \geq 0" />）、<InlineMath math="\phi(x) = 0" />（<InlineMath math="x < 0" />）も解である。実際、<InlineMath math="x > 0" /> では</p>
                 <BlockMath math="\phi'(x) = \frac{3}{2}\left(\frac{2x}{3}\right)^{1/2} \cdot \frac{2}{3} = \left(\frac{2x}{3}\right)^{1/2} = \phi(x)^{1/3}" />
-                <p className="mt-2">であり、<InlineMath math="x = 0" /> での右微分係数も <InlineMath math="\lim_{x \to +0}(2x/3)^{3/2}/x = 0" /> となるので、<InlineMath math="\phi" /> は <InlineMath math="\mathbb{R}" /> 上で微分可能で方程式をみたす。</p>
+                <p className="mt-2">であり、<InlineMath math="x = 0" /> での右微分係数も <InlineMath math="\displaystyle \lim_{x \to +0}(2x/3)^{3/2}/x = 0" /> となるので、<InlineMath math="\phi" /> は <InlineMath math="\mathbb{R}" /> 上で微分可能で方程式をみたす。</p>
                 <p className="mt-2">さらに任意の <InlineMath math="c \geq 0" /> について、<InlineMath math="\phi(x - c)" /> も解であり、解は無数にある。このとき <InlineMath math="f" /> は原点を含むどの長方形でもリプシッツ条件をみたさない。実際 <InlineMath math="y \neq 0" /> について</p>
                 <BlockMath math="\frac{|f(x, y) - f(x, 0)|}{|y - 0|} = |y|^{-2/3}" />
                 <p className="mt-2">であり、<InlineMath math="y \to 0" /> でこの比は限りなく大きくなる。</p>

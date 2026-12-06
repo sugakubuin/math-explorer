@@ -14,7 +14,7 @@ export default function Exercises3_4_Chapter2() {
                         <BlockMath math="b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx" />
                         <p>である（Definition 2.2-1）。<InlineMath math="L = 1" />、<InlineMath math="f(x) = x" /> のとき、部分積分により</p>
                         <BlockMath math="\begin{aligned} b_n &= 2\int_0^1 x\sin n\pi x\,dx \\ &= 2\left(\left[-\frac{x\cos n\pi x}{n\pi}\right]_0^1 + \int_0^1\frac{\cos n\pi x}{n\pi}\,dx\right) \\ &= \frac{2(-1)^{n+1}}{n\pi} \end{aligned}" />
-                        <p>なので、<InlineMath math="x \sim \frac{2}{\pi}\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}\sin n\pi x" /> である。</p>
+                        <p>なので、<InlineMath math="\displaystyle x \sim \frac{2}{\pi}\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}\sin n\pi x" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -44,7 +44,7 @@ export default function Exercises3_4_Chapter2() {
                 <ExerciseProblem chapterId="2" number={4}>
                     <p><InlineMath math="f(x) = \cos x" />（<InlineMath math="0 < x < \pi" />）のフーリエ正弦展開を求めよ。また、その級数が <InlineMath math="x = 0" /> と <InlineMath math="x = \pi/2" /> で収束する値を答えよ。</p>
                     <ExerciseSolution>
-                        <p>積和公式 <InlineMath math="\cos x\sin nx = \frac{1}{2}(\sin(n+1)x + \sin(n-1)x)" /> と、<InlineMath math="k \neq 0" /> に対する <InlineMath math="\int_0^\pi\sin kx\,dx = (1 - (-1)^k)/k" /> を使う。<InlineMath math="n = 1" /> では <InlineMath math="\cos x\sin x = \frac{1}{2}\sin 2x" /> の積分が 0 なので <InlineMath math="b_1 = 0" /> である。<InlineMath math="n \ge 2" /> では</p>
+                        <p>積和公式 <InlineMath math="\cos x\sin nx = \frac{1}{2}(\sin(n+1)x + \sin(n-1)x)" /> と、<InlineMath math="k \neq 0" /> に対する <InlineMath math="\displaystyle \int_0^\pi\sin kx\,dx = (1 - (-1)^k)/k" /> を使う。<InlineMath math="n = 1" /> では <InlineMath math="\cos x\sin x = \frac{1}{2}\sin 2x" /> の積分が 0 なので <InlineMath math="b_1 = 0" /> である。<InlineMath math="n \ge 2" /> では</p>
                         <BlockMath math="b_n = \frac{1}{\pi}\left(\frac{1 - (-1)^{n+1}}{n+1} + \frac{1 - (-1)^{n-1}}{n-1}\right)" />
                         <p>であり、<InlineMath math="n" /> が奇数なら 0、偶数なら</p>
                         <BlockMath math="b_n = \frac{2}{\pi}\left(\frac{1}{n+1} + \frac{1}{n-1}\right) = \frac{4n}{\pi(n^2 - 1)}" />
@@ -57,21 +57,21 @@ export default function Exercises3_4_Chapter2() {
                 <ExerciseProblem chapterId="2" number={5}>
                     <p>矩形波 <InlineMath math="\mathrm{sgn}\,x" />（<InlineMath math="-\pi < x < \pi" />）のフーリエ級数は</p>
                     <BlockMath math="\mathrm{sgn}\,x \sim \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{\sin nx}{n}" />
-                    <p>である。これを <InlineMath math="0" /> から <InlineMath math="x" /> まで項別積分して <InlineMath math="|x|" />（<InlineMath math="|x| \le \pi" />）の展開を求め、<InlineMath math="\sum_{n\ \text{odd}}1/n^2 = \pi^2/8" /> を導け。</p>
+                    <p>である。これを <InlineMath math="0" /> から <InlineMath math="x" /> まで項別積分して <InlineMath math="|x|" />（<InlineMath math="|x| \le \pi" />）の展開を求め、<InlineMath math="\displaystyle \sum_{n\ \text{odd}}1/n^2 = \pi^2/8" /> を導け。</p>
                     <ExerciseSolution>
-                        <p>矩形波は <InlineMath math="L^2(\mathbb{T})" /> に属するので、項別積分の定理（Theorem 2.3-1）が使える。<InlineMath math="\int_0^x\mathrm{sgn}\,t\,dt = |x|" />、<InlineMath math="\int_0^x\sin nt\,dt = (1 - \cos nx)/n" /> なので</p>
+                        <p>矩形波は <InlineMath math="L^2(\mathbb{T})" /> に属するので、項別積分の定理（Theorem 2.3-1）が使える。<InlineMath math="\displaystyle \int_0^x\mathrm{sgn}\,t\,dt = |x|" />、<InlineMath math="\displaystyle \int_0^x\sin nt\,dt = (1 - \cos nx)/n" /> なので</p>
                         <BlockMath math="|x| = \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{1 - \cos nx}{n^2}" />
-                        <p>が <InlineMath math="|x| \le \pi" /> で成り立つ。右辺は絶対収束するので分けて書くと、<InlineMath math="|x| = C - \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{\cos nx}{n^2}" />（<InlineMath math="C = \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{1}{n^2}" />）である。</p>
-                        <p className="mt-4">余弦の級数は一様収束するので項別に <InlineMath math="[-\pi, \pi]" /> 上で平均でき、各項の平均は 0 である。左辺の平均は <InlineMath math="\frac{1}{2\pi}\int_{-\pi}^\pi|x|\,dx = \frac{\pi}{2}" /> なので <InlineMath math="C = \pi/2" /> である。よって</p>
+                        <p>が <InlineMath math="|x| \le \pi" /> で成り立つ。右辺は絶対収束するので分けて書くと、<InlineMath math="\displaystyle |x| = C - \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{\cos nx}{n^2}" />（<InlineMath math="\displaystyle C = \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{1}{n^2}" />）である。</p>
+                        <p className="mt-4">余弦の級数は一様収束するので項別に <InlineMath math="[-\pi, \pi]" /> 上で平均でき、各項の平均は 0 である。左辺の平均は <InlineMath math="\displaystyle \frac{1}{2\pi}\int_{-\pi}^\pi|x|\,dx = \frac{\pi}{2}" /> なので <InlineMath math="C = \pi/2" /> である。よって</p>
                         <BlockMath math="|x| = \frac{\pi}{2} - \frac{4}{\pi}\sum_{n\ \text{odd}}\frac{\cos nx}{n^2}" />
-                        <p>であり、<InlineMath math="C = \pi/2" /> から <InlineMath math="\sum_{n\ \text{odd}}1/n^2 = \pi^2/8" /> を得る。</p>
+                        <p>であり、<InlineMath math="C = \pi/2" /> から <InlineMath math="\displaystyle \sum_{n\ \text{odd}}1/n^2 = \pi^2/8" /> を得る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
                     <p><InlineMath math="f(x) = x(\pi^2 - x^2)" />（<InlineMath math="-\pi \le x \le \pi" />）を周期 <InlineMath math="2\pi" /> で延長する。</p>
                     <p>(1) 周期延長が <InlineMath math="C^1" /> 級であり、<InlineMath math="f'" /> が区分的 <InlineMath math="C^1" /> 級であることを確かめよ。</p>
-                    <p>(2) <InlineMath math="f" /> のフーリエ級数を求め、係数の減衰が Theorem 2.3-3 と整合することを確かめよ。ただし <InlineMath math="\int_0^\pi x\sin nx\,dx = \pi(-1)^{n+1}/n" />、<InlineMath math="\int_0^\pi x^3\sin nx\,dx = (-1)^n(6\pi/n^3 - \pi^3/n)" /> を用いてよい。</p>
+                    <p>(2) <InlineMath math="f" /> のフーリエ級数を求め、係数の減衰が Theorem 2.3-3 と整合することを確かめよ。ただし <InlineMath math="\displaystyle \int_0^\pi x\sin nx\,dx = \pi(-1)^{n+1}/n" />、<InlineMath math="\displaystyle \int_0^\pi x^3\sin nx\,dx = (-1)^n(6\pi/n^3 - \pi^3/n)" /> を用いてよい。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f(\pm\pi) = 0" /> なので延長は連続である。<InlineMath math="f'(x) = \pi^2 - 3x^2" /> は <InlineMath math="x = \pm\pi" /> でともに <InlineMath math="-2\pi^2" /> なので、延長は <InlineMath math="C^1" /> 級である。<InlineMath math="f''(x) = -6x" /> は <InlineMath math="(-\pi, \pi)" /> で連続で端点で片側極限を持つので、<InlineMath math="f'" /> は区分的 <InlineMath math="C^1" /> 級である。ただし <InlineMath math="f''" /> は <InlineMath math="x = \pm\pi" /> で <InlineMath math="-6\pi" /> と <InlineMath math="6\pi" /> の間で跳ぶので、延長は <InlineMath math="C^2" /> 級ではない。</p>
                         <p className="mt-4">(2) <InlineMath math="f" /> は奇関数なので <InlineMath math="a_n = 0" /> であり、与えられた積分から</p>
@@ -116,11 +116,11 @@ export default function Exercises3_4_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p><InlineMath math="f \in L^2(\mathbb{T})" /> とし、<InlineMath math="c_0 = c_0(f)" />、<InlineMath math="F(x) = \int_0^x f(t)\,dt - c_0x" /> とおく。次を証明せよ。</p>
+                    <p><InlineMath math="f \in L^2(\mathbb{T})" /> とし、<InlineMath math="c_0 = c_0(f)" />、<InlineMath math="\displaystyle F(x) = \int_0^x f(t)\,dt - c_0x" /> とおく。次を証明せよ。</p>
                     <p>(1) <InlineMath math="F" /> は周期 <InlineMath math="2\pi" /> の連続関数であり、<InlineMath math="n \neq 0" /> について <InlineMath math="c_n(F) = c_n(f)/(in)" /> である。</p>
                     <p>(2) <InlineMath math="F" /> のフーリエ級数は絶対収束し、<InlineMath math="F" /> に一様収束する。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（周期性と連続性）</b>：<InlineMath math="f" /> は <InlineMath math="[-\pi, \pi]" /> 上可積分なので、<InlineMath math="F" /> は連続である（積分の絶対連続性、3-3 測度論）。周期性から <InlineMath math="F(x + 2\pi) - F(x) = \int_x^{x+2\pi}f - 2\pi c_0 = 2\pi c_0 - 2\pi c_0 = 0" /> である。</p>
+                        <p><b>Step 1（周期性と連続性）</b>：<InlineMath math="f" /> は <InlineMath math="[-\pi, \pi]" /> 上可積分なので、<InlineMath math="F" /> は連続である（積分の絶対連続性、3-3 測度論）。周期性から <InlineMath math="\displaystyle F(x + 2\pi) - F(x) = \int_x^{x+2\pi}f - 2\pi c_0 = 2\pi c_0 - 2\pi c_0 = 0" /> である。</p>
                         <p className="mt-4"><b>Step 2（係数の計算）</b>：項別積分の定理（Theorem 2.3-1）を使う。<InlineMath math="x \in [-\pi, \pi]" /> で</p>
                         <BlockMath math="F(x) = \lim_{N\to\infty}\sum_{0 < |m| \le N}c_m(f)\,\frac{e^{imx} - 1}{im}" />
                         <p>が一様に成り立つ（<InlineMath math="m = 0" /> の項 <InlineMath math="c_0x" /> は打ち消される）。一様収束なので、<InlineMath math="e^{-inx}" /> を掛けて積分したものも極限と交換できる。<InlineMath math="n \neq 0" /> のとき、<InlineMath math="m = n" /> の項だけが残り、定数項 <InlineMath math="-1/(im)" /> の寄与は 0 なので</p>
@@ -142,7 +142,7 @@ export default function Exercises3_4_Chapter2() {
                         <BlockMath math="(|\mathbf{n}|^2 - \lambda)\,c_{\mathbf{n}}(u) = 0 \quad (\mathbf{n} \in \mathbb{Z}^2)" />
                         <p>となる。よって <InlineMath math="|\mathbf{n}|^2 \neq \lambda" /> となる <InlineMath math="\mathbf{n}" /> では <InlineMath math="c_{\mathbf{n}}(u) = 0" /> である。</p>
                         <p className="mt-4"><b>Step 2（(1) の証明）</b>：<InlineMath math="\lambda" /> が <InlineMath math="m^2 + n^2" /> の形でなければ、すべての <InlineMath math="\mathbf{n}" /> で <InlineMath math="c_{\mathbf{n}}(u) = 0" /> である。パーセバルの等式（Theorem 2.4-1）より <InlineMath math="u = 0" />（ほとんど至るところ）であり、<InlineMath math="u" /> は連続なので恒等的に 0 である。</p>
-                        <p className="mt-4"><b>Step 3（(2) の証明）</b>：<InlineMath math="m^2 + n^2 = 5" /> の整数解は <InlineMath math="(\pm 1, \pm 2)" /> と <InlineMath math="(\pm 2, \pm 1)" /> の8個である。Step 1 より、これら以外の係数は 0 である。<InlineMath math="v = \sum_{|\mathbf{n}|^2 = 5}c_{\mathbf{n}}(u)e^{i\mathbf{n}\cdot\mathbf{x}}" /> とおくと、<InlineMath math="u - v" /> は係数がすべて 0 の連続関数なので、Step 2 と同じ理由で恒等的に 0 である。よって <InlineMath math="u = v" /> である。</p>
+                        <p className="mt-4"><b>Step 3（(2) の証明）</b>：<InlineMath math="m^2 + n^2 = 5" /> の整数解は <InlineMath math="(\pm 1, \pm 2)" /> と <InlineMath math="(\pm 2, \pm 1)" /> の8個である。Step 1 より、これら以外の係数は 0 である。<InlineMath math="\displaystyle v = \sum_{|\mathbf{n}|^2 = 5}c_{\mathbf{n}}(u)e^{i\mathbf{n}\cdot\mathbf{x}}" /> とおくと、<InlineMath math="u - v" /> は係数がすべて 0 の連続関数なので、Step 2 と同じ理由で恒等的に 0 である。よって <InlineMath math="u = v" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

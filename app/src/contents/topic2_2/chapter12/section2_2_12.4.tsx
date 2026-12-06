@@ -63,7 +63,7 @@ export default function Section2_2_12_4() {
 
             <p>
                 グリーンの定理は、二重積分を線積分に（あるいはその逆に）変換する強力なツールです。
-                二重積分で面積を求めるとき、被積分関数は常に <InlineMath math="1" /> です（<InlineMath math="\iint_D 1 \, dx \, dy = \mathrm{Area}(D)" />）。
+                二重積分で面積を求めるとき、被積分関数は常に <InlineMath math="1" /> です（<InlineMath math="\displaystyle \iint_D 1 \, dx \, dy = \mathrm{Area}(D)" />）。
                 もし <InlineMath math="\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1" /> となるような <InlineMath math="P, Q" /> をうまく選べば、<strong>境界の線積分だけで図形の面積が求まる</strong>ことになります。
             </p>
 

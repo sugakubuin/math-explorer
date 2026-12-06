@@ -39,7 +39,7 @@ export default function LevysContinuityTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p>有理数を <InlineMath math="q_1, q_2, \ldots" /> と並べる。<InlineMath math="(F_n(q_1))" /> は <InlineMath math="[0, 1]" /> の有界数列なので収束部分列をもち、その中で <InlineMath math="(F_n(q_2))" /> が収束する部分列をとり、以下同様に続ける。対角線に並ぶ項をとった部分列 <InlineMath math="(n_k)" /> では、すべての有理数 <InlineMath math="q" /> について <InlineMath math="F_{n_k}(q)" /> がある値 <InlineMath math="H(q) \in [0, 1]" /> に収束する。<InlineMath math="H" /> は単調非減少である。</p>
                 <p><InlineMath math="G(x) = \inf\{H(q) : q \in \mathbb{Q},\ q > x\}" /> とおくと、<InlineMath math="G" /> は単調非減少である。右連続性：<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="H(q) < G(x) + \varepsilon" /> となる有理数 <InlineMath math="q > x" /> があり、<InlineMath math="x < y < q" /> なら <InlineMath math="G(y) \le H(q) < G(x) + \varepsilon" /> である。</p>
-                <p>収束：<InlineMath math="x" /> を <InlineMath math="G" /> の連続点とする。有理数 <InlineMath math="s > x" /> について <InlineMath math="F_{n_k}(x) \le F_{n_k}(s) \to H(s)" /> なので、<InlineMath math="s" /> について下限をとり <InlineMath math="\limsup_k F_{n_k}(x) \le G(x)" /> である。また <InlineMath math="y < r < x" />（<InlineMath math="r" /> は有理数）なら <InlineMath math="G(y) \le H(r)" /> で、<InlineMath math="H(r) = \lim_k F_{n_k}(r) \le \liminf_k F_{n_k}(x)" /> である。<InlineMath math="y \uparrow x" /> とすると、<InlineMath math="x" /> での連続性より <InlineMath math="G(x) \le \liminf_k F_{n_k}(x)" /> となる。</p>
+                <p>収束：<InlineMath math="x" /> を <InlineMath math="G" /> の連続点とする。有理数 <InlineMath math="s > x" /> について <InlineMath math="F_{n_k}(x) \le F_{n_k}(s) \to H(s)" /> なので、<InlineMath math="s" /> について下限をとり <InlineMath math="\displaystyle \limsup_k F_{n_k}(x) \le G(x)" /> である。また <InlineMath math="y < r < x" />（<InlineMath math="r" /> は有理数）なら <InlineMath math="G(y) \le H(r)" /> で、<InlineMath math="\displaystyle H(r) = \lim_k F_{n_k}(r) \le \liminf_k F_{n_k}(x)" /> である。<InlineMath math="y \uparrow x" /> とすると、<InlineMath math="x" /> での連続性より <InlineMath math="\displaystyle G(x) \le \liminf_k F_{n_k}(x)" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -67,7 +67,7 @@ export default function LevysContinuityTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="x \ne 0" /> について <InlineMath math="\frac{1}{u}\int_{-u}^u (1 - e^{itx})\,dt = 2 - \frac{2\sin ux}{ux}" /> であり、<InlineMath math="x = 0" /> では両辺を 0 とする。被積分関数は有界なので、フビニの定理より</p>
+                <p><InlineMath math="x \ne 0" /> について <InlineMath math="\displaystyle \frac{1}{u}\int_{-u}^u (1 - e^{itx})\,dt = 2 - \frac{2\sin ux}{ux}" /> であり、<InlineMath math="x = 0" /> では両辺を 0 とする。被積分関数は有界なので、フビニの定理より</p>
                 <BlockMath math="\frac{1}{u}\int_{-u}^u (1 - \varphi(t))\,dt = E\Big[2\Big(1 - \frac{\sin uX}{uX}\Big)\Big]" />
                 <p>となる。<InlineMath math="|\sin y| \le |y|" /> より被積分関数は非負であり、<InlineMath math="|uX| \ge 2" /> なら <InlineMath math="|\sin uX / (uX)| \le 1/2" /> なので被積分関数は 1 以上である。よって右辺は <InlineMath math="P(|uX| \ge 2)" /> 以上である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -138,7 +138,7 @@ export default function LevysContinuityTheorem() {
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>タイトネスは確率の質量が無限遠に逃げないという条件である。ヘリーの選択定理により、タイトな列は分布収束する部分列をもつ。</li>
-                    <li>切断不等式 <InlineMath math="P(|X| \ge 2/u) \le \frac{1}{u}\int_{-u}^u(1 - \varphi)\,dt" /> により、特性関数の原点近くの振る舞いからタイトネスがわかる。</li>
+                    <li>切断不等式 <InlineMath math="\displaystyle P(|X| \ge 2/u) \le \frac{1}{u}\int_{-u}^u(1 - \varphi)\,dt" /> により、特性関数の原点近くの振る舞いからタイトネスがわかる。</li>
                     <li>レヴィの連続性定理：分布収束は特性関数の各点収束と同値であり、極限関数が原点で連続ならそれは特性関数である。</li>
                     <li>応用として、二項分布のポアソン近似と、ポアソン分布の正規近似が特性関数の計算で示される。</li>
                 </ul>

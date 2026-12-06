@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
 
@@ -60,7 +60,9 @@ export default function SpectralTheoremSymmetric() {
             <h2 className="text-2xl font-bold mt-8 mb-6">応用と意味</h2>
 
             <ContentBox type="proposition" title="Proposition 11.3-1 （対称行列の冪と逆行列）">
-                <p><InlineMath math="A=QDQ^T" />（<InlineMath math="Q" /> は直交行列、<InlineMath math="D" /> は対角行列）のとき、<InlineMath math="A^k=QD^kQ^T" /> が成り立つ。<InlineMath math="A" /> が正則ならば <InlineMath math="A^{-1}=QD^{-1}Q^T" /> である。</p>
+                <p><InlineMath math="A=QDQ^T" />（<InlineMath math="Q" /> は直交行列、<InlineMath math="D" /> は対角行列）のとき、</p>
+                <BlockMath math="A^k=QD^kQ^T" />
+                <p>が成り立つ。<InlineMath math="A" /> が正則ならば <InlineMath math="A^{-1}=QD^{-1}Q^T" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

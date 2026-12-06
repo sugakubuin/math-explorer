@@ -6,113 +6,87 @@ export default function EDImpliesPID() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節で挙げた PID の代表例（<InlineMath math="\mathbb{Z}" /> や <InlineMath math="F[x]" />）は、実はどちらも前章で学んだ「ユークリッド整域（ED）」でもありました。これらが偶然一致しているわけではなく、ED であれば必ず PID になるという強力な定理が存在します。
+                <InlineMath math="\mathbb{Z}" /> のイデアルが単項であることは、イデアルの最小の正の元で割り算をすることで示しました（Proposition 2.1-3）。同じ議論は、ユークリッド関数が最小の元を使えば、任意のユークリッド整域で通用します。この節では ED が PID であることを証明し、イデアルの生成元を互除法で求める方法を示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ED から PID への包含</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定理と証明</h2>
 
             <p className="leading-relaxed">
-                除法の原理（余り付きの割り算）が実行できる環では、イデアルの中から「一番小さい」元を見つけてくることで、その元がイデアル全体を生成することを示すことができます。
+                イデアルの中でユークリッド関数の値が最小の元を選ぶと、その元で割った余りはイデアルに属しながらさらに小さくなろうとするので、<InlineMath math="0" /> でなければなりません。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 6.2-1 (ED ならば PID)">
-                <p>
-                    任意のユークリッド整域（ED）は、単項イデアル整域（PID）である。
-                </p>
-                <p>
-                    具体的には、ED <InlineMath math="D" /> の任意の非零イデアル <InlineMath math="I" /> に対して、<InlineMath math="I" /> の元の中でノルム <InlineMath math="N" /> が最小となる非零元を <InlineMath math="d" /> とすると、<InlineMath math="I = (d)" /> が成立する。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 6.2-1 (<InlineMath math="\mathrm{ED} \Rightarrow \mathrm{PID}" />)</span>}>
+                <p>ユークリッド整域は単項イデアル整域である。より詳しく、ユークリッド関数 <InlineMath math="\delta" /> をもつ ED <InlineMath math="D" /> の <InlineMath math="(0)" /> でないイデアル <InlineMath math="I" /> は、<InlineMath math="I \setminus \{0\}" /> の中で <InlineMath math="\delta" /> が最小となる任意の元 <InlineMath math="b" /> によって <InlineMath math="I = (b)" /> と生成される。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="D" /> をノルム <InlineMath math="N" /> を持つ ED とする。<InlineMath math="I" /> を <InlineMath math="D" /> の任意のイデアルとする。<InlineMath math="I = \{0\}" /> の場合は自明に <InlineMath math="I = (0)" /> となり主イデアルである。
-                </p>
-                <p>
-                    <InlineMath math="I \neq \{0\}" /> の場合を考える。<InlineMath math="I" /> に属する非零元のノルムの集合 <InlineMath math="\{ N(a) \mid a \in I \setminus \{0\} \}" /> は非負整数の空でない部分集合である。自然数の整列性より、この集合には最小値が存在する。その最小のノルムを与える <InlineMath math="I" /> の元の一つを <InlineMath math="d" /> とする。
-                </p>
-                <p>
-                    <InlineMath math="d \in I" /> であり、<InlineMath math="I" /> はイデアルだから <InlineMath math="(d) \subset I" /> であることは明らかである。逆に <InlineMath math="I \subset (d)" /> を示す。
-                </p>
-                <p>
-                    任意の <InlineMath math="a \in I" /> をとる。<InlineMath math="D" /> は ED なので、<InlineMath math="a" /> を <InlineMath math="d" /> で割る除法の原理を適用すると、
-                </p>
-                <BlockMath math="a = qd + r \quad (r = 0 \text{ または } N(r) < N(d))" />
-                <p>
-                    を満たす <InlineMath math="q, r \in D" /> が存在する。ここで余り <InlineMath math="r" /> について考えると、
-                </p>
-                <BlockMath math="r = a - qd" />
-                <p>
-                    である。<InlineMath math="a \in I" /> であり、<InlineMath math="d \in I" /> だから <InlineMath math="qd \in I" /> でもある。イデアルは加法・減法について閉じているため、<InlineMath math="r = a - qd \in I" /> となる。
-                </p>
-                <p>
-                    もし <InlineMath math="r \neq 0" /> であれば、<InlineMath math="r \in I \setminus \{0\}" /> かつ <InlineMath math="N(r) < N(d)" /> となる。しかし、これは <InlineMath math="d" /> が「<InlineMath math="I" /> の非零元の中でノルムが最小である」という取り方に矛盾する。
-                </p>
-                <p>
-                    したがって、<InlineMath math="r = 0" /> でなければならない。すなわち <InlineMath math="a = qd" /> であり、<InlineMath math="a \in (d)" /> が示された。これで <InlineMath math="I \subset (d)" /> も言えたため、<InlineMath math="I = (d)" /> となり、<InlineMath math="I" /> は主イデアルである。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="I = (0)" /> なら <InlineMath math="I = (0)" /> は主イデアルである。<InlineMath math="I \neq (0)" /> とする。<InlineMath math="\{\delta(c) \mid c \in I \setminus \{0\}\}" /> は非負整数の空でない集合なので最小値をもち、それを与える <InlineMath math="b" /> をとる。<InlineMath math="(b) \subset I" /> は明らかである。<InlineMath math="a \in I" /> を <InlineMath math="b" /> で割って <InlineMath math="a = qb + r" /> とすると、<InlineMath math="r = a - qb \in I" /> である。<InlineMath math="r \neq 0" /> なら <InlineMath math="\delta(r) < \delta(b)" /> となり、<InlineMath math="b" /> の選び方に反する。よって <InlineMath math="r = 0" />、<InlineMath math="a \in (b)" /> であり、<InlineMath math="I = (b)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この定理が主張していることを、整数環での具体的なイデアルを使って確認してみましょう。
+                有限生成のイデアル <InlineMath math="(a, b)" /> の生成元は、互除法で計算できます。互除法の最後の余り <InlineMath math="d" /> は <InlineMath math="d = ax + by \in (a, b)" /> で、<InlineMath math="a, b" /> を割り切るので <InlineMath math="(a, b) \subset (d)" /> となり、<InlineMath math="(a, b) = (d)" /> だからです（Theorem 5.3-1）。
             </p>
 
-            <ContentBox type="example" title={<span>Example 6.2-1 (<InlineMath math="\mathbb{Z}" /> での確認)</span>}>
-                <p>
-                    整数環 <InlineMath math="\mathbb{Z}" /> において、「6の倍数と9の倍数をすべて集めた集合」から生成されるイデアル <InlineMath math="I = (6, 9)" /> を考える。
-                </p>
-                <p>
-                    このイデアル <InlineMath math="I" /> に含まれる正の整数を列挙すると、<InlineMath math="3, 6, 9, 12, 15, \dots" /> となる。この中で絶対値（ノルム）が最も小さいものは <InlineMath math="3" /> である。
-                </p>
-                <p>
-                    定理の証明の通り、イデアル <InlineMath math="I" /> の任意の元 <InlineMath math="a" /> をこの最小元 <InlineMath math="3" /> で割ってみると、もし余りが出ればその余り（<InlineMath math="1" /> か <InlineMath math="2" />）も <InlineMath math="I" /> に入ってしまうことになるが、<InlineMath math="3" /> より小さい正の元は <InlineMath math="I" /> に存在しないため、必ず割り切れる。
-                </p>
-                <p>
-                    よって <InlineMath math="I = (3)" /> となり、確かに単一の元で生成される。
-                </p>
+            <ContentBox type="example" title={<span>Example 6.2-1 (<InlineMath math="\mathbb{Z}[i]" /> のイデアル <InlineMath math="(3 + i, 2)" />)</span>}>
+                <p><InlineMath math="(3 + i)/2 = 1.5 + 0.5i" /> なので、商として <InlineMath math="1" /> をとると</p>
+                <BlockMath math="3 + i = 1 \cdot 2 + (1 + i)" />
+                <p>であり、<InlineMath math="N(1 + i) = 2 < 4 = N(2)" /> である。次に <InlineMath math="2 = (1 - i)(1 + i)" /> で割り切れる。よって</p>
+                <BlockMath math="(3 + i, 2) = (1 + i)" />
+                <p>である。実際 <InlineMath math="3 + i = (1 + i)(2 - i)" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 6.2-2 (<InlineMath math="\mathbb{Q}[x]" /> のイデアル)</span>}>
+                <p><InlineMath math="I = (x^2 - 1, x^2 + x - 2) \subset \mathbb{Q}[x]" /> とする。</p>
+                <BlockMath math="x^2 + x - 2 = 1 \cdot (x^2 - 1) + (x - 1)" />
+                <p>であり、<InlineMath math="x^2 - 1 = (x + 1)(x - 1)" /> で割り切れるので、<InlineMath math="I = (x - 1)" /> である。<InlineMath math="I" /> は <InlineMath math="1" /> を根にもつ 2 つの多項式が生成し、その共通根 <InlineMath math="1" /> に対応する生成元 <InlineMath math="x - 1" /> が得られた。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">逆が成立しない例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">系と逆が成り立たないこと</h2>
 
             <p className="leading-relaxed">
-                Theorem 6.2-1 により「ED <InlineMath math="\implies" /> PID」が示されましたが、その逆「PID <InlineMath math="\implies" /> ED」は一般には成り立ちません。すなわち、すべてのイデアルが単項生成であるにもかかわらず、うまい割り算（互除法）が定義できないような整域が存在します。
+                第 5 章で ED であることを示した環は、すべて PID になります。
             </p>
 
-            <ContentBox type="example" title="Example 6.2-2 (PID だが ED でない例)">
-                <p>
-                    複素数平面上の格子点のなす環の一つである
-                </p>
-                <BlockMath math="\mathbb{Z}\left[\frac{1+\sqrt{-19}}{2}\right]" />
-                <p>
-                    は、PID であるが ED ではない環の代表的な例として知られている。
-                </p>
-                <p>
-                    この環では任意のイデアルは 1 つの元で生成されるが、どのようなノルム関数を定義しようとしても、すべての元に対して除法の原理（余りが小さくなるような割り算）を機能させることができない。
-                </p>
+            <ContentBox type="corollary" title={<span>Corollary 6.2-1 (<InlineMath math="F[x]" /> と <InlineMath math="\mathbb{Z}[i]" /> は PID)</span>}>
+                <p>体 <InlineMath math="F" /> 上の多項式環 <InlineMath math="F[x]" /> とガウス整数環 <InlineMath math="\mathbb{Z}[i]" /> は PID である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark (環の階層構造)">
-                <p>
-                    このように、ED と PID の間には「ED <InlineMath math="\subsetneq" /> PID」という真の包含関係があります。次章で導入する「一意分解整域（UFD）」と合わせると、
-                </p>
-                <BlockMath math="\text{体} \subsetneq \text{ED} \subsetneq \text{PID} \subsetneq \text{UFD} \subsetneq \text{整域}" />
-                <p>
-                    という美しい階層構造が形成されます。条件が厳しい（強い）クラスほど、私たちがよく知る有理数や整数の性質に近い、扱いやすい環だと言えます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Proposition 5.1-1 と Theorem 5.2-1 より、どちらも ED である。Theorem 6.2-1 より PID である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                対偶をとると、PID でない整域は ED になりえないことが分かります。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 6.2-3 (<InlineMath math="\mathbb{Z}[x]" /> は ED でない)</span>}>
+                <p>Proposition 6.1-1 より <InlineMath math="\mathbb{Z}[x]" /> は PID でないので、Theorem 6.2-1 の対偶より、どのような関数 <InlineMath math="\delta" /> をとっても <InlineMath math="\mathbb{Z}[x]" /> はユークリッド整域にならない。たとえば次数 <InlineMath math="\deg" /> は、<InlineMath math="x" /> を <InlineMath math="2" /> で割れない（<InlineMath math="x = 2q + r" /> で <InlineMath math="\deg r < 0" /> とはできない）ので、ユークリッド関数にならない。同様に <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> も ED でない（Example 6.1-2）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 6.2-1 の逆、すなわち PID は ED かという問いの答えは否定的です。
+            </p>
+
+            <ContentBox type="remark" title="PID だが ED でない整域">
+                <p><InlineMath math="\alpha = (1 + \sqrt{-19})/2" /> として <InlineMath math="\mathbb{Z}[\alpha] = \{a + b\alpha \mid a, b \in \mathbb{Z}\}" /> は PID ですが、どのようなユークリッド関数ももちません。ED でないことの証明にはモツキンの判定法が使われます：ED <InlineMath math="D" /> が体でなければ、<InlineMath math="\delta" /> が最小の非単元 <InlineMath math="u" /> について <InlineMath math="D/(u)" /> の元はすべて <InlineMath math="0" /> か単元の像になります（<InlineMath math="u" /> で割った余りは <InlineMath math="0" /> か単元）。<InlineMath math="\mathbb{Z}[\alpha]" /> はこの条件を満たす元をもちません。PID であることの証明には代数的整数論の道具が必要です（§7.5）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>任意のユークリッド整域（ED）は単項イデアル整域（PID）である。</li>
-                    <li>証明の鍵は、イデアルの中から「ノルムが最小の非零元」を選ぶと、除法の原理によりその元がイデアル全体を生成することを示す点にある。</li>
-                    <li>逆は成り立たず、PID であっても ED ではない（割り算の原理が機能しない）環が存在する。</li>
+                    <li>ED のイデアルは、ユークリッド関数が最小の元で生成される。よって ED は PID である。</li>
+                    <li>イデアル <InlineMath math="(a, b)" /> の生成元は互除法で求められる最大公約数である。</li>
+                    <li><InlineMath math="F[x]" />、<InlineMath math="\mathbb{Z}[i]" /> は PID であり、PID でない <InlineMath math="\mathbb{Z}[x]" /> は ED でない。</li>
+                    <li>逆は成り立たず、<InlineMath math="\mathbb{Z}[(1 + \sqrt{-19})/2]" /> は PID だが ED でない。</li>
                 </ul>
             </ContentBox>
         </section>

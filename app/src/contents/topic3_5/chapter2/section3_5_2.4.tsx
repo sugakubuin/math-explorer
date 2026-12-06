@@ -46,7 +46,7 @@ export default function NonHomogeneousLinearSystems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">共鳴現象と有界性</h2>
 
             <p className="leading-relaxed">
-                減衰のない振動子 <InlineMath math="y'' + \omega^2y = g(t)" /> を <InlineMath math="x = (y, y')^T" /> で連立系にすると、<InlineMath math="A = \begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}" />、<InlineMath math="f = (0, g)^T" /> です。<InlineMath math="e^{A\tau}" /> の第 2 列は <InlineMath math="(\sin\omega\tau/\omega, \cos\omega\tau)^T" /> なので、<InlineMath math="y(0) = y'(0) = 0" /> の解は <InlineMath math="y(t) = \frac{1}{\omega}\int_0^t\sin\omega(t - s)\,g(s)\,ds" /> です。外力の振動数が固有振動数に一致するかどうかで、解の振る舞いが変わります。
+                減衰のない振動子 <InlineMath math="y'' + \omega^2y = g(t)" /> を <InlineMath math="x = (y, y')^T" /> で連立系にすると、<InlineMath math="A = \begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}" />、<InlineMath math="f = (0, g)^T" /> です。<InlineMath math="e^{A\tau}" /> の第 2 列は <InlineMath math="(\sin\omega\tau/\omega, \cos\omega\tau)^T" /> なので、<InlineMath math="y(0) = y'(0) = 0" /> の解は <InlineMath math="\displaystyle y(t) = \frac{1}{\omega}\int_0^t\sin\omega(t - s)\,g(s)\,ds" /> です。外力の振動数が固有振動数に一致するかどうかで、解の振る舞いが変わります。
             </p>
 
             <ContentBox type="example" title="Example 2.4-2 (共鳴)">
@@ -102,7 +102,7 @@ export default function NonHomogeneousLinearSystems() {
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>非斉次系 <InlineMath math="x' = Ax + f" /> の解は <InlineMath math="e^{At}x_0 + \int_0^te^{A(t-s)}f(s)\,ds" /> である（定数変化法）。</li>
+                    <li>非斉次系 <InlineMath math="x' = Ax + f" /> の解は <InlineMath math="\displaystyle e^{At}x_0 + \int_0^te^{A(t-s)}f(s)\,ds" /> である（定数変化法）。</li>
                     <li>減衰のない振動子に固有振動数の外力を加えると、振幅が時間に比例して増大する（共鳴）。</li>
                     <li>すべての固有値の実部が負なら <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" /> であり、有界な入力に対して解は有界である。</li>
                     <li>減衰のある系の解は、長時間後に入力と同じ振動数の定常解に近づく。</li>

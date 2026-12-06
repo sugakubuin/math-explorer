@@ -150,7 +150,7 @@ export default function DualMap() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f(\boldsymbol{v}_j)=\sum_ia_{ij}\boldsymbol{w}_i" /> とする。<InlineMath math="\boldsymbol{w}_i^*" /> の定義より <InlineMath math="\boldsymbol{w}_i^*(f(\boldsymbol{v}_j))=a_{ij}" /> であるから、<InlineMath math="f^*(\boldsymbol{w}_i^*)(\boldsymbol{v}_j)=a_{ij}" /> である。線形汎関数は基底での値で決まり、<InlineMath math="\boldsymbol{v}_k^*(\boldsymbol{v}_j)=\delta_{kj}" /> であるから、<InlineMath math="f^*(\boldsymbol{w}_i^*)=\sum_ja_{ij}\boldsymbol{v}_j^*" /> である。したがって <InlineMath math="f^*" /> の表現行列の第 <InlineMath math="i" /> 列は <InlineMath math="(a_{i1},\dots,a_{in})^T" /> であり、これは <InlineMath math="A" /> の第 <InlineMath math="i" /> 行を縦に並べたもの、すなわち <InlineMath math="A^T" /> の第 <InlineMath math="i" /> 列である。</p>
+                <p><InlineMath math="\displaystyle f(\boldsymbol{v}_j)=\sum_ia_{ij}\boldsymbol{w}_i" /> とする。<InlineMath math="\boldsymbol{w}_i^*" /> の定義より <InlineMath math="\boldsymbol{w}_i^*(f(\boldsymbol{v}_j))=a_{ij}" /> であるから、<InlineMath math="f^*(\boldsymbol{w}_i^*)(\boldsymbol{v}_j)=a_{ij}" /> である。線形汎関数は基底での値で決まり、<InlineMath math="\boldsymbol{v}_k^*(\boldsymbol{v}_j)=\delta_{kj}" /> であるから、<InlineMath math="\displaystyle f^*(\boldsymbol{w}_i^*)=\sum_ja_{ij}\boldsymbol{v}_j^*" /> である。したがって <InlineMath math="f^*" /> の表現行列の第 <InlineMath math="i" /> 列は <InlineMath math="(a_{i1},\dots,a_{in})^T" /> であり、これは <InlineMath math="A" /> の第 <InlineMath math="i" /> 行を縦に並べたもの、すなわち <InlineMath math="A^T" /> の第 <InlineMath math="i" /> 列である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

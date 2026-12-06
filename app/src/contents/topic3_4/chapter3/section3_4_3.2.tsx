@@ -52,7 +52,7 @@ export default function FourierInverseTransformAndInversion() {
             <ContentBox type="example" title="Example 3.2-2 (乗法公式による積分の計算)">
                 <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" />、<InlineMath math="g(\xi) = e^{-|\xi|}" /> とすると、<InlineMath math="\hat{f}(\xi) = 2\sin\xi/\xi" />、<InlineMath math="\hat{g}(x) = 2/(1 + x^2)" /> である。乗法公式から</p>
                 <BlockMath math="\int_{-\infty}^{\infty}\frac{2\sin\xi}{\xi}e^{-|\xi|}\,d\xi = \int_{-1}^{1}\frac{2}{1 + x^2}\,dx = 4\arctan 1 = \pi" />
-                <p>となる。被積分関数は偶関数なので <InlineMath math="\int_0^\infty\frac{\sin\xi}{\xi}e^{-\xi}\,d\xi = \frac{\pi}{4}" /> である。</p>
+                <p>となる。被積分関数は偶関数なので <InlineMath math="\displaystyle \int_0^\infty\frac{\sin\xi}{\xi}e^{-\xi}\,d\xi = \frac{\pi}{4}" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -111,7 +111,7 @@ export default function FourierInverseTransformAndInversion() {
             <ContentBox type="example" title={<span>Example 3.2-4 (<InlineMath math="e^{-|x|}" /> の反転とポアソン核の変換)</span>}>
                 <p><InlineMath math="f(x) = e^{-|x|}" /> は連続で、<InlineMath math="\hat{f} = 2/(1 + \xi^2)" /> は可積分である（<InlineMath math="\int\hat{f} = 2\pi" />）。反転公式から、すべての <InlineMath math="x" /> で</p>
                 <BlockMath math="e^{-|x|} = \frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{2e^{ix\xi}}{1 + \xi^2}\,d\xi" />
-                <p>である。虚部は奇関数の積分なので 0 であり、<InlineMath math="\int_{-\infty}^\infty\frac{\cos x\xi}{1 + \xi^2}\,d\xi = \pi e^{-|x|}" /> を得る。</p>
+                <p>である。虚部は奇関数の積分なので 0 であり、<InlineMath math="\displaystyle \int_{-\infty}^\infty\frac{\cos x\xi}{1 + \xi^2}\,d\xi = \pi e^{-|x|}" /> を得る。</p>
                 <p>同じ議論を <InlineMath math="e^{-\varepsilon|x|}" />（変換は <InlineMath math="2\varepsilon/(\varepsilon^2 + \xi^2) = 2\pi P_\varepsilon(\xi)" />）に適用すると <InlineMath math="e^{-\varepsilon|x|} = \int P_\varepsilon(\xi)e^{ix\xi}\,d\xi" /> となる。<InlineMath math="P_\varepsilon" /> は偶関数なので、これは <InlineMath math="\widehat{P_\varepsilon}(\xi) = e^{-\varepsilon|\xi|}" /> を意味する。</p>
             </ContentBox>
 

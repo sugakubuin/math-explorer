@@ -18,13 +18,13 @@ export default function EulerLagrangeEquationsForMultipleVariables() {
             </p>
 
             <ContentBox type="lemma" title="Lemma 8.2-1 (多変数の基本補題)">
-                <p><InlineMath math="g \in C(\Omega)" /> が、すべてのテスト関数 <InlineMath math="\eta \in C_c^\infty(\Omega)" /> について <InlineMath math="\int_\Omega g\eta\,dx = 0" /> を満たすならば、<InlineMath math="\Omega" /> 上で <InlineMath math="g \equiv 0" /> である。</p>
+                <p><InlineMath math="g \in C(\Omega)" /> が、すべてのテスト関数 <InlineMath math="\eta \in C_c^\infty(\Omega)" /> について <InlineMath math="\displaystyle \int_\Omega g\eta\,dx = 0" /> を満たすならば、<InlineMath math="\Omega" /> 上で <InlineMath math="g \equiv 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>ある <InlineMath math="x_0 \in \Omega" /> で <InlineMath math="g(x_0) > 0" /> と仮定する。<InlineMath math="g" /> は連続なので、閉球 <InlineMath math="\bar{B}(x_0, r) \subset \Omega" /> で <InlineMath math="g > g(x_0)/2" /> となる <InlineMath math="r > 0" /> がある。</p>
                 <BlockMath math="\eta(x) = \begin{cases} e^{-1/(r^2 - |x - x_0|^2)} & (|x - x_0| < r) \\ 0 & (|x - x_0| \ge r) \end{cases}" />
-                <p>とおくと、<InlineMath math="t \mapsto e^{-1/t}" />（<InlineMath math="t > 0" />）、<InlineMath math="0" />（<InlineMath math="t \le 0" />）が無限回微分可能であることから <InlineMath math="\eta \in C_c^\infty(\Omega)" /> である。<InlineMath math="\eta" /> は球 <InlineMath math="B(x_0, r)" /> で正、その外で 0 なので、<InlineMath math="\int_\Omega g\eta\,dx \ge \frac{g(x_0)}{2}\int_{B(x_0, r)}\eta\,dx > 0" /> となり、仮定に反する。<InlineMath math="g(x_0) < 0" /> の場合は <InlineMath math="-g" /> を考えればよい。</p>
+                <p>とおくと、<InlineMath math="t \mapsto e^{-1/t}" />（<InlineMath math="t > 0" />）、<InlineMath math="0" />（<InlineMath math="t \le 0" />）が無限回微分可能であることから <InlineMath math="\eta \in C_c^\infty(\Omega)" /> である。<InlineMath math="\eta" /> は球 <InlineMath math="B(x_0, r)" /> で正、その外で 0 なので、<InlineMath math="\displaystyle \int_\Omega g\eta\,dx \ge \frac{g(x_0)}{2}\int_{B(x_0, r)}\eta\,dx > 0" /> となり、仮定に反する。<InlineMath math="g(x_0) < 0" /> の場合は <InlineMath math="-g" /> を考えればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -52,7 +52,7 @@ export default function EulerLagrangeEquationsForMultipleVariables() {
             </p>
 
             <ContentBox type="example" title="Example 8.2-1 (ラプラス方程式とポアソン方程式)">
-                <p>(1) ディリクレ積分 <InlineMath math="F = \frac{1}{2}|p|^2" /> では <InlineMath math="F_u = 0" />、<InlineMath math="F_{p_i} = p_i" /> なので、E-L 方程式は <InlineMath math="-\sum_i\partial_{x_i}u_{x_i} = 0" />、すなわちラプラス方程式</p>
+                <p>(1) ディリクレ積分 <InlineMath math="F = \frac{1}{2}|p|^2" /> では <InlineMath math="F_u = 0" />、<InlineMath math="F_{p_i} = p_i" /> なので、E-L 方程式は <InlineMath math="\displaystyle -\sum_i\partial_{x_i}u_{x_i} = 0" />、すなわちラプラス方程式</p>
                 <BlockMath math="\Delta u = \sum_{i=1}^nu_{x_ix_i} = 0" />
                 <p>である。その解を<b>調和関数</b>という。</p>
                 <p>(2) 連続関数 <InlineMath math="f" /> に対し <InlineMath math="F = \frac{1}{2}|p|^2 - f(x)u" /> とすると <InlineMath math="F_u = -f" /> なので、E-L 方程式はポアソン方程式 <InlineMath math="-\Delta u = f" /> である。</p>

@@ -53,7 +53,7 @@ export default function VariableTransformation() {
 
             <ContentBox type="example" title="Example 6.3-1 （平行四辺形領域での変数変換）">
                 <p>
-                    <InlineMath math="D" /> を4直線 <InlineMath math="x+2y = 0, x+2y = 2, 2x-y = 0, 2x-y = 3" /> で囲まれた平行四辺形の領域とするとき、二重積分 <InlineMath math="\iint_D (x+2y) \, dx dy" /> を求めよ。
+                    <InlineMath math="D" /> を4直線 <InlineMath math="x+2y = 0, x+2y = 2, 2x-y = 0, 2x-y = 3" /> で囲まれた平行四辺形の領域とするとき、二重積分 <InlineMath math="\displaystyle \iint_D (x+2y) \, dx dy" /> を求めよ。
                 </p>
                 <p className="mt-3"><strong>解．</strong></p>
                 <p>

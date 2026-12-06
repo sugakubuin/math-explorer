@@ -46,7 +46,9 @@ export default function CantorsTheorem() {
             <ContentBox type="proposition" title="Proposition 5.4-1 (濃度の大小の基本性質)">
                 <p>任意の集合 <InlineMath math="A, B, C" /> について、</p>
                 <p className="mt-2">(1) <InlineMath math="|A| \le |A|" />、</p>
-                <p className="mt-2">(2) <InlineMath math="|A| \le |B|" /> かつ <InlineMath math="|B| \le |C|" /> ならば <InlineMath math="|A| \le |C|" /> が成り立つ。</p>
+                <p className="mt-2">(2) <InlineMath math="|A| \le |B|" /> かつ <InlineMath math="|B| \le |C|" /> ならば</p>
+                <BlockMath math="|A| \le |C|" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

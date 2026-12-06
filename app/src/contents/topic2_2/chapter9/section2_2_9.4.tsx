@@ -104,7 +104,7 @@ export default function Section2_2_9_4() {
             </p>
 
             <ContentBox type="remark" title="変数変換公式との関係">
-                <p>面積素・体積素の変換則は、重積分の変数変換公式（Theorem 10.4-1）の核心です。変数変換公式では、この局所的な拡大率 <InlineMath math="|\det J_{\boldsymbol{f}}|" /> を小さな立方体にわたって足し合わせることで、積分 <InlineMath math="\int_{\boldsymbol{f}(U)} g\,d\boldsymbol{x} = \int_U g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" /> が得られます。微分形式の言葉（3-14 微分幾何I）では、<InlineMath math="dx^1 \wedge \cdots \wedge dx^n" /> の変換則として定式化されます。</p>
+                <p>面積素・体積素の変換則は、重積分の変数変換公式（Theorem 10.4-1）の核心です。変数変換公式では、この局所的な拡大率 <InlineMath math="|\det J_{\boldsymbol{f}}|" /> を小さな立方体にわたって足し合わせることで、積分 <InlineMath math="\displaystyle \int_{\boldsymbol{f}(U)} g\,d\boldsymbol{x} = \int_U g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" /> が得られます。微分形式の言葉（3-14 微分幾何I）では、<InlineMath math="dx^1 \wedge \cdots \wedge dx^n" /> の変換則として定式化されます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">

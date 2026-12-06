@@ -113,10 +113,10 @@ export default function LinftySpaceDefinition() {
             <ContentBox type="proof" title="Proof">
                 <p><b>上からの評価</b>：Proposition 4.2-1 より <InlineMath math="|f|^p \le \|f\|_\infty^p" /> a.e. なので</p>
                 <BlockMath math="\|f\|_p \le \|f\|_\infty \, \mu(X)^{1/p}" />
-                <p>である。特に <InlineMath math="f \in L^p" /> であり、<InlineMath math="\mu(X)^{1/p} \to 1" /> より <InlineMath math="\limsup_{p \to \infty} \|f\|_p \le \|f\|_\infty" /> である。</p>
+                <p>である。特に <InlineMath math="f \in L^p" /> であり、<InlineMath math="\mu(X)^{1/p} \to 1" /> より <InlineMath math="\displaystyle \limsup_{p \to \infty} \|f\|_p \le \|f\|_\infty" /> である。</p>
                 <p><b>下からの評価</b>：<InlineMath math="\|f\|_\infty = 0" /> ならば明らかなので、<InlineMath math="0 < \varepsilon < \|f\|_\infty" /> とする。<InlineMath math="A = \{|f| > \|f\|_\infty - \varepsilon\}" /> は、本質的上限の定義より <InlineMath math="\mu(A) > 0" /> を満たす。<InlineMath math="|f|^p \ge (\|f\|_\infty - \varepsilon)^p \mathbf{1}_A" /> を積分して</p>
                 <BlockMath math="\|f\|_p \ge (\|f\|_\infty - \varepsilon)\, \mu(A)^{1/p}" />
-                <p>である。<InlineMath math="0 < \mu(A) < \infty" /> より <InlineMath math="\mu(A)^{1/p} \to 1" /> なので、<InlineMath math="\liminf_{p \to \infty} \|f\|_p \ge \|f\|_\infty - \varepsilon" /> である。<InlineMath math="\varepsilon" /> は任意なので主張が従う。</p>
+                <p>である。<InlineMath math="0 < \mu(A) < \infty" /> より <InlineMath math="\mu(A)^{1/p} \to 1" /> なので、<InlineMath math="\displaystyle \liminf_{p \to \infty} \|f\|_p \ge \|f\|_\infty - \varepsilon" /> である。<InlineMath math="\varepsilon" /> は任意なので主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

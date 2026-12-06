@@ -52,7 +52,7 @@ export default function InverseZTransformSection() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.3-2 (べき級数法)">
-                <p><InlineMath math="X" /> が円環 <InlineMath math="r_1 < |z| < r_2" /> で正則で、そこで <InlineMath math="X(z) = \sum_nc_nz^{-n}" /> と展開されるならば、この円環を収束域に含む列で変換が <InlineMath math="X" /> になるものは <InlineMath math="x_n = c_n" /> に限る。</p>
+                <p><InlineMath math="X" /> が円環 <InlineMath math="r_1 < |z| < r_2" /> で正則で、そこで <InlineMath math="\displaystyle X(z) = \sum_nc_nz^{-n}" /> と展開されるならば、この円環を収束域に含む列で変換が <InlineMath math="X" /> になるものは <InlineMath math="x_n = c_n" /> に限る。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -65,7 +65,7 @@ export default function InverseZTransformSection() {
             </p>
 
             <ContentBox type="example" title="Example 7.3-3 (対数関数の逆変換)">
-                <p><InlineMath math="X(z) = \log(1 + az^{-1})" />（主枝、収束域 <InlineMath math="|z| > |a|" />）とする。<InlineMath math="|w| < 1" /> での展開 <InlineMath math="\log(1 + w) = \sum_{n\ge 1}(-1)^{n+1}w^n/n" /> に <InlineMath math="w = a/z" /> を代入すると</p>
+                <p><InlineMath math="X(z) = \log(1 + az^{-1})" />（主枝、収束域 <InlineMath math="|z| > |a|" />）とする。<InlineMath math="|w| < 1" /> での展開 <InlineMath math="\displaystyle \log(1 + w) = \sum_{n\ge 1}(-1)^{n+1}w^n/n" /> に <InlineMath math="w = a/z" /> を代入すると</p>
                 <BlockMath math="X(z) = \sum_{n=1}^{\infty}\frac{(-1)^{n+1}a^n}{n}z^{-n}" />
                 <p>なので、<InlineMath math="n \ge 1" /> で <InlineMath math="x_n = (-1)^{n+1}a^n/n" />、<InlineMath math="n \le 0" /> で <InlineMath math="x_n = 0" /> である。</p>
             </ContentBox>
@@ -85,7 +85,7 @@ export default function InverseZTransformSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|z| = r" /> 上で <InlineMath math="|x_mz^{-m}| = |x_m|r^{-m}" /> であり、<InlineMath math="\sum_m|x_m|r^{-m} < \infty" /> なので、級数 <InlineMath math="X(z)z^{n-1} = \sum_mx_mz^{n-1-m}" /> は円上で一様収束する（ワイエルシュトラスの M 判定法）。よって項別に積分でき、</p>
+                <p><InlineMath math="|z| = r" /> 上で <InlineMath math="|x_mz^{-m}| = |x_m|r^{-m}" /> であり、<InlineMath math="\displaystyle \sum_m|x_m|r^{-m} < \infty" /> なので、級数 <InlineMath math="\displaystyle X(z)z^{n-1} = \sum_mx_mz^{n-1-m}" /> は円上で一様収束する（ワイエルシュトラスの M 判定法）。よって項別に積分でき、</p>
                 <BlockMath math="\oint_{|z|=r}z^{n-1-m}\,dz = \begin{cases} 2\pi i & (m = n) \\ 0 & (m \neq n) \end{cases}" />
                 <p>から主張を得る。後半は留数定理（3-2 複素解析I）による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

@@ -111,10 +111,10 @@ export default function MatrixFormOfSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\Phi" /> の第 <InlineMath math="i" /> 行を <InlineMath math="\boldsymbol{\rho}_i" /> とすると、<InlineMath math="\Phi' = A\Phi" /> より <InlineMath math="\boldsymbol{\rho}_i' = \sum_ja_{ij}\boldsymbol{\rho}_j" /> である。Theorem 3.2-2 の証明と同様に、行列式を行ごとに微分すると</p>
+                <p><InlineMath math="\Phi" /> の第 <InlineMath math="i" /> 行を <InlineMath math="\boldsymbol{\rho}_i" /> とすると、<InlineMath math="\Phi' = A\Phi" /> より <InlineMath math="\displaystyle \boldsymbol{\rho}_i' = \sum_ja_{ij}\boldsymbol{\rho}_j" /> である。Theorem 3.2-2 の証明と同様に、行列式を行ごとに微分すると</p>
                 <BlockMath math="\begin{aligned} (\det\Phi)' &= \sum_{i=1}^{n}\det(\boldsymbol{\rho}_1, \ldots, \boldsymbol{\rho}_i', \ldots, \boldsymbol{\rho}_n) \\ &= \sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}\det(\boldsymbol{\rho}_1, \ldots, \underset{i}{\boldsymbol{\rho}_j}, \ldots, \boldsymbol{\rho}_n) \end{aligned}" />
-                <p className="mt-2">となる。<InlineMath math="j \neq i" /> の項は同じ行を二つ含むので 0 であり、<InlineMath math="(\det\Phi)' = (\sum_ia_{ii})\det\Phi = \operatorname{tr}A \cdot \det\Phi" /> を得る。これは <InlineMath math="\det\Phi" /> についての1階斉次線形方程式なので、Proposition 1.2-1 より公式が従う。</p>
-                <p className="mt-2">Theorem 6.1-1 の同型写像（基準点 <InlineMath math="x_0" />）により、<InlineMath math="\Phi" /> の列が解として一次独立であることは、<InlineMath math="\Phi(x_0)" /> の列がベクトルとして一次独立であること、すなわち <InlineMath math="\det\Phi(x_0) \neq 0" /> と同値である。公式より、これは <InlineMath math="\det\Phi" /> がどの点でも 0 でないことと同値である。最後に、基本解行列の列は <InlineMath math="n" /> 次元の解空間 <InlineMath math="S" /> の基底なので、任意の解は <InlineMath math="\sum_kc_k\boldsymbol{\phi}_k = \Phi\boldsymbol{c}" /> とただ一通りに書ける。</p>
+                <p className="mt-2">となる。<InlineMath math="j \neq i" /> の項は同じ行を二つ含むので 0 であり、<InlineMath math="\displaystyle (\det\Phi)' = (\sum_ia_{ii})\det\Phi = \operatorname{tr}A \cdot \det\Phi" /> を得る。これは <InlineMath math="\det\Phi" /> についての1階斉次線形方程式なので、Proposition 1.2-1 より公式が従う。</p>
+                <p className="mt-2">Theorem 6.1-1 の同型写像（基準点 <InlineMath math="x_0" />）により、<InlineMath math="\Phi" /> の列が解として一次独立であることは、<InlineMath math="\Phi(x_0)" /> の列がベクトルとして一次独立であること、すなわち <InlineMath math="\det\Phi(x_0) \neq 0" /> と同値である。公式より、これは <InlineMath math="\det\Phi" /> がどの点でも 0 でないことと同値である。最後に、基本解行列の列は <InlineMath math="n" /> 次元の解空間 <InlineMath math="S" /> の基底なので、任意の解は <InlineMath math="\displaystyle \sum_kc_k\boldsymbol{\phi}_k = \Phi\boldsymbol{c}" /> とただ一通りに書ける。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -125,7 +125,7 @@ export default function MatrixFormOfSystems() {
             </p>
 
             <ContentBox type="remark" title="アーベルの公式との関係">
-                <p>Proposition 6.1-1 の同伴行列の跡は <InlineMath math="-p_{n-1}" /> です。また <InlineMath math="n" /> 階方程式の解 <InlineMath math="\phi_1, \ldots, \phi_n" /> から作った連立系の解 <InlineMath math="(\phi_k, \phi_k', \ldots, \phi_k^{(n-1)})^\top" /> を並べた行列の行列式は、ちょうどロンスキアンです。したがってリウヴィルの公式は、<InlineMath math="n" /> 階方程式に対しては <InlineMath math="W(x) = W(x_0)\exp(-\int_{x_0}^x p_{n-1})" /> となり、Theorem 3.2-2 のアーベルの公式に一致します。幾何学的には、<InlineMath math="\det\Phi" /> は解の作る平行体の体積であり、<InlineMath math="\operatorname{tr}A" /> はその体積の変化率を表しています。</p>
+                <p>Proposition 6.1-1 の同伴行列の跡は <InlineMath math="-p_{n-1}" /> です。また <InlineMath math="n" /> 階方程式の解 <InlineMath math="\phi_1, \ldots, \phi_n" /> から作った連立系の解 <InlineMath math="(\phi_k, \phi_k', \ldots, \phi_k^{(n-1)})^\top" /> を並べた行列の行列式は、ちょうどロンスキアンです。したがってリウヴィルの公式は、<InlineMath math="n" /> 階方程式に対しては <InlineMath math="\displaystyle W(x) = W(x_0)\exp(-\int_{x_0}^x p_{n-1})" /> となり、Theorem 3.2-2 のアーベルの公式に一致します。幾何学的には、<InlineMath math="\det\Phi" /> は解の作る平行体の体積であり、<InlineMath math="\operatorname{tr}A" /> はその体積の変化率を表しています。</p>
 
             </ContentBox>
 
@@ -145,7 +145,7 @@ export default function MatrixFormOfSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 6.1-2 より <InlineMath math="\det\Phi(t) \neq 0" /> であり、逆行列の成分は余因子を <InlineMath math="\det\Phi" /> で割ったものなので連続である。よって <InlineMath math="\boldsymbol{v}(x) = \int_{x_0}^x \Phi(t)^{-1}\boldsymbol{b}(t)\,dt" /> は微分可能で <InlineMath math="\boldsymbol{v}' = \Phi^{-1}\boldsymbol{b}" /> である。<InlineMath math="\boldsymbol{y}_p = \Phi\boldsymbol{v}" /> を積の微分法で微分すると</p>
+                <p>Theorem 6.1-2 より <InlineMath math="\det\Phi(t) \neq 0" /> であり、逆行列の成分は余因子を <InlineMath math="\det\Phi" /> で割ったものなので連続である。よって <InlineMath math="\displaystyle \boldsymbol{v}(x) = \int_{x_0}^x \Phi(t)^{-1}\boldsymbol{b}(t)\,dt" /> は微分可能で <InlineMath math="\boldsymbol{v}' = \Phi^{-1}\boldsymbol{b}" /> である。<InlineMath math="\boldsymbol{y}_p = \Phi\boldsymbol{v}" /> を積の微分法で微分すると</p>
                 <BlockMath math="\boldsymbol{y}_p' = \Phi'\boldsymbol{v} + \Phi\boldsymbol{v}' = A\Phi\boldsymbol{v} + \Phi\Phi^{-1}\boldsymbol{b} = A\boldsymbol{y}_p + \boldsymbol{b}" />
                 <p className="mt-2">となる。<InlineMath math="\boldsymbol{v}(x_0) = \boldsymbol{0}" /> より <InlineMath math="\boldsymbol{y}_p(x_0) = \boldsymbol{0}" /> である。任意の解 <InlineMath math="\boldsymbol{y}" /> について <InlineMath math="\boldsymbol{y} - \boldsymbol{y}_p" /> は斉次系の解なので、Theorem 6.1-2 より <InlineMath math="\Phi\boldsymbol{c}" /> と書ける。逆にこの形の関数は解である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -170,8 +170,8 @@ export default function MatrixFormOfSystems() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>連立線形方程式は <InlineMath math="\boldsymbol{y}' = A(x)\boldsymbol{y} + \boldsymbol{b}(x)" /> と書け、<InlineMath math="n" /> 階方程式は同伴行列を使って連立系に書き換えられる（Proposition 6.1-1）。</li>
                     <li>斉次連立系の解空間は <InlineMath math="n" /> 次元であり、<InlineMath math="\boldsymbol{y} \mapsto \boldsymbol{y}(x_0)" /> は線形同型である（Theorem 6.1-1）。</li>
-                    <li>基本解行列 <InlineMath math="\Phi" /> についてリウヴィルの公式 <InlineMath math="\det\Phi(x) = \det\Phi(x_0)\exp\int_{x_0}^x\operatorname{tr}A" /> が成り立ち、一般解は <InlineMath math="\Phi(x)\boldsymbol{c}" /> である（Theorem 6.1-2）。</li>
-                    <li>非斉次系の特殊解は <InlineMath math="\Phi(x)\int_{x_0}^x\Phi(t)^{-1}\boldsymbol{b}(t)\,dt" /> である（Theorem 6.1-3）。</li>
+                    <li>基本解行列 <InlineMath math="\Phi" /> についてリウヴィルの公式 <InlineMath math="\displaystyle \det\Phi(x) = \det\Phi(x_0)\exp\int_{x_0}^x\operatorname{tr}A" /> が成り立ち、一般解は <InlineMath math="\Phi(x)\boldsymbol{c}" /> である（Theorem 6.1-2）。</li>
+                    <li>非斉次系の特殊解は <InlineMath math="\displaystyle \Phi(x)\int_{x_0}^x\Phi(t)^{-1}\boldsymbol{b}(t)\,dt" /> である（Theorem 6.1-3）。</li>
                 </ul>
             </ContentBox>
         </section>

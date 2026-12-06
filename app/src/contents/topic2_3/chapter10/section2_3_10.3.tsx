@@ -6,7 +6,7 @@ export default function ConvergenceTests() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                広義積分 <InlineMath math="\int_a^\infty f(x) dx" /> などが収束するかどうかは、原始関数を求めてから極限をとることで判定できます。しかし、多くの場合、被積分関数 <InlineMath math="f(x)" /> の<strong>原始関数は初等関数で表せません</strong>。
+                広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> などが収束するかどうかは、原始関数を求めてから極限をとることで判定できます。しかし、多くの場合、被積分関数 <InlineMath math="f(x)" /> の<strong>原始関数は初等関数で表せません</strong>。
             </p>
             <p>
                 そこで、無限級数の収束判定法（Chapter 3）と同様に、<strong>「積分の値を直接計算することなく、収束・発散の事実だけを判定する」</strong>強力な定理群が必要になります。これが比較判定法をはじめとする収束判定法です。
@@ -30,10 +30,10 @@ export default function ConvergenceTests() {
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        大きい方の関数 <InlineMath math="g" /> の広義積分 <InlineMath math="\int_a^\infty g(x) dx" /> が収束するならば、小さい方の関数 <InlineMath math="f" /> の広義積分 <InlineMath math="\int_a^\infty f(x) dx" /> も<strong>収束する</strong>。
+                        大きい方の関数 <InlineMath math="g" /> の広義積分 <InlineMath math="\displaystyle \int_a^\infty g(x) dx" /> が収束するならば、小さい方の関数 <InlineMath math="f" /> の広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> も<strong>収束する</strong>。
                     </li>
                     <li>
-                        小さい方の関数 <InlineMath math="f" /> の広義積分 <InlineMath math="\int_a^\infty f(x) dx" /> が発散（<InlineMath math="\infty" />）するならば、大きい方の関数 <InlineMath math="g" /> の広義積分 <InlineMath math="\int_a^\infty g(x) dx" /> も<strong>発散する</strong>。
+                        小さい方の関数 <InlineMath math="f" /> の広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> が発散（<InlineMath math="\infty" />）するならば、大きい方の関数 <InlineMath math="g" /> の広義積分 <InlineMath math="\displaystyle \int_a^\infty g(x) dx" /> も<strong>発散する</strong>。
                     </li>
                 </ol>
                 <p className="mt-4">
@@ -43,18 +43,18 @@ export default function ConvergenceTests() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    積分の上限関数を <InlineMath math="F(R) = \int_a^R f(x) dx" />、<InlineMath math="G(R) = \int_a^R g(x) dx" /> とおく。
+                    積分の上限関数を <InlineMath math="\displaystyle F(R) = \int_a^R f(x) dx" />、<InlineMath math="\displaystyle G(R) = \int_a^R g(x) dx" /> とおく。
                 </p>
                 <p className="mt-4">
                     <InlineMath math="f(x) \geq 0" /> より、<InlineMath math="F(R)" /> は <InlineMath math="R" /> について単調増加関数である。<br />
                     <span className="font-bold">(1.)</span><br />
-                    <InlineMath math="\int_a^\infty g(x) dx" /> が収束して極限値 <InlineMath math="I" /> を持つとすると、<InlineMath math="g(x) \geq 0" /> より <InlineMath math="G(R)" /> も単調増加であるから、常に <InlineMath math="G(R) \leq I" />（上に有界）である。<br />
+                    <InlineMath math="\displaystyle \int_a^\infty g(x) dx" /> が収束して極限値 <InlineMath math="I" /> を持つとすると、<InlineMath math="g(x) \geq 0" /> より <InlineMath math="G(R)" /> も単調増加であるから、常に <InlineMath math="G(R) \leq I" />（上に有界）である。<br />
                     条件 <InlineMath math="f(x) \leq g(x)" /> について両辺を定積分すると、積分の単調性（Proposition 9.3-2）より、
                 </p>
                 <BlockMath math="F(R) \leq G(R) \leq I" />
                 <p>
                     が成り立つ。ゆえに、単調増加関数 <InlineMath math="F(R)" /> は上界 <InlineMath math="I" /> を持つ。<br />
-                    実数の公理（上限公理、単調増加で上に有界な関数は極限を持つ）により、<InlineMath math="\lim_{R \to \infty} F(R)" /> は収束する。
+                    実数の公理（上限公理、単調増加で上に有界な関数は極限を持つ）により、<InlineMath math="\displaystyle \lim_{R \to \infty} F(R)" /> は収束する。
                 </p>
                 <p className="mt-4">
                     <span className="font-bold">(2.)</span><br />
@@ -66,12 +66,12 @@ export default function ConvergenceTests() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.3-1 (比較による判定)">
-                <p><InlineMath math="\int_0^{\infty}e^{-x^2}\,dx" /> は、<InlineMath math="[0, 1]" /> では連続関数の通常の積分であり、<InlineMath math="x \ge 1" /> では <InlineMath math="0 < e^{-x^2} \le e^{-x}" /> かつ <InlineMath math="\int_1^{\infty}e^{-x}\,dx" /> が収束するので、比較判定法により収束する。</p>
+                <p><InlineMath math="\displaystyle \int_0^{\infty}e^{-x^2}\,dx" /> は、<InlineMath math="[0, 1]" /> では連続関数の通常の積分であり、<InlineMath math="x \ge 1" /> では <InlineMath math="0 < e^{-x^2} \le e^{-x}" /> かつ <InlineMath math="\displaystyle \int_1^{\infty}e^{-x}\,dx" /> が収束するので、比較判定法により収束する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.3-2 (ガンマ関数・ベータ関数の収束域)">
                 <BlockMath math="\Gamma(s) = \int_0^{\infty}t^{s-1}e^{-t}\,dt" />
-                <p>は <InlineMath math="s > 0" /> で収束する。<InlineMath math="t \to 0" /> の側では <InlineMath math="t^{s-1}e^{-t} \le t^{s-1}" /> であり、<InlineMath math="\int_0^1t^{s-1}\,dt" /> は <InlineMath math="s > 0" /> で収束する（Example 10.2-1）。<InlineMath math="t \to \infty" /> の側では、<InlineMath math="t^{s-1}e^{-t/2}" /> は有界で <InlineMath math="t^{s-1}e^{-t} \le Ce^{-t/2}" /> であるから収束する。なお、特異点における広義積分についても、同様の比較判定法が成り立つ。同様に、</p>
+                <p>は <InlineMath math="s > 0" /> で収束する。<InlineMath math="t \to 0" /> の側では <InlineMath math="t^{s-1}e^{-t} \le t^{s-1}" /> であり、<InlineMath math="\displaystyle \int_0^1t^{s-1}\,dt" /> は <InlineMath math="s > 0" /> で収束する（Example 10.2-1）。<InlineMath math="t \to \infty" /> の側では、<InlineMath math="t^{s-1}e^{-t/2}" /> は有界で <InlineMath math="t^{s-1}e^{-t} \le Ce^{-t/2}" /> であるから収束する。なお、特異点における広義積分についても、同様の比較判定法が成り立つ。同様に、</p>
                 <BlockMath math="B(p, q) = \int_0^1t^{p-1}(1 - t)^{q-1}\,dt" />
                 <p className="mt-2">は、<InlineMath math="t = 0" /> の近くで <InlineMath math="t^{p-1}" />、<InlineMath math="t = 1" /> の近くで <InlineMath math="(1 - t)^{q-1}" /> と比較して、<InlineMath math="p, q > 0" /> で収束する。</p>
             </ContentBox>
@@ -85,7 +85,7 @@ export default function ConvergenceTests() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 10.3-2 (積分判定法（Integral test）)">
-                <p><InlineMath math="f" /> が <InlineMath math="[1, \infty)" /> 上で非負かつ単調減少ならば、<InlineMath math="\sum_{n=1}^{\infty}f(n)" /> と <InlineMath math="\int_1^{\infty}f(x)\,dx" /> は、同時に収束するか同時に発散する。</p>
+                <p><InlineMath math="f" /> が <InlineMath math="[1, \infty)" /> 上で非負かつ単調減少ならば、<InlineMath math="\displaystyle \sum_{n=1}^{\infty}f(n)" /> と <InlineMath math="\displaystyle \int_1^{\infty}f(x)\,dx" /> は、同時に収束するか同時に発散する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -93,7 +93,7 @@ export default function ConvergenceTests() {
                 <BlockMath math="f(n + 1) \le \int_n^{n+1}f(x)\,dx \le f(n)" />
                 <p className="mt-2"><InlineMath math="n = 1, \dots, N" /> について足すと、</p>
                 <BlockMath math="\sum_{n=2}^{N+1}f(n) \le \int_1^{N+1}f(x)\,dx \le \sum_{n=1}^{N}f(n)" />
-                <p className="mt-2">である。<InlineMath math="f \ge 0" /> であるから、両辺は単調増加であり、有界であることと収束することが同値である。したがって、<InlineMath math="\sum f(n)" /> が収束すれば <InlineMath math="\int_1^{N+1}f" /> は有界で、積分が収束する。逆に積分が収束すれば <InlineMath math="\sum_{n=2}^{N+1}f(n)" /> は有界で、級数が収束する。</p>
+                <p className="mt-2">である。<InlineMath math="f \ge 0" /> であるから、両辺は単調増加であり、有界であることと収束することが同値である。したがって、<InlineMath math="\sum f(n)" /> が収束すれば <InlineMath math="\displaystyle \int_1^{N+1}f" /> は有界で、積分が収束する。逆に積分が収束すれば <InlineMath math="\displaystyle \sum_{n=2}^{N+1}f(n)" /> は有界で、級数が収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -138,25 +138,25 @@ export default function ConvergenceTests() {
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        <InlineMath math="f" /> の積分（面積）が<strong>有界</strong>である。すなわち、ある定数 <InlineMath math="M > 0" /> が存在して、すべての <InlineMath math="R > a" /> で <InlineMath math="\left| \int_a^R f(x) dx \right| \leq M" /> が成り立つ。（例えば <InlineMath math="f(x) = \sin x" /> など）
+                        <InlineMath math="f" /> の積分（面積）が<strong>有界</strong>である。すなわち、ある定数 <InlineMath math="M > 0" /> が存在して、すべての <InlineMath math="R > a" /> で<BlockMath math="\left| \int_a^R f(x) dx \right| \leq M" />が成り立つ。（例えば <InlineMath math="f(x) = \sin x" /> など）
                     </li>
                     <li>
-                        <InlineMath math="g" /> は <InlineMath math="C^1" /> 級（微分可能で導関数が連続）の<strong>単調減少</strong>関数であり、かつ <InlineMath math="\lim_{x \to \infty} g(x) = 0" /> を満たす。（例えば <InlineMath math="g(x) = 1/x" /> など）
+                        <InlineMath math="g" /> は <InlineMath math="C^1" /> 級（微分可能で導関数が連続）の<strong>単調減少</strong>関数であり、かつ <InlineMath math="\displaystyle \lim_{x \to \infty} g(x) = 0" /> を満たす。（例えば <InlineMath math="g(x) = 1/x" /> など）
                     </li>
                 </ol>
                 <p className="mt-4">
-                    このとき、広義積分 <InlineMath math="\int_a^\infty f(x) g(x) dx" /> は<strong>収束</strong>する。
+                    このとき、広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) g(x) dx" /> は<strong>収束</strong>する。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="F(x) = \int_a^x f(t) dt" /> とおく。仮定 1 より関数 <InlineMath math="F(x)" /> 全体は有界（<InlineMath math="|F(x)| \leq M" />）であり、微分すれば <InlineMath math="F'(x) = f(x)" /> である。<br />
+                    <InlineMath math="\displaystyle F(x) = \int_a^x f(t) dt" /> とおく。仮定 1 より関数 <InlineMath math="F(x)" /> 全体は有界（<InlineMath math="|F(x)| \leq M" />）であり、微分すれば <InlineMath math="F'(x) = f(x)" /> である。<br />
                     ここで部分積分（Theorem 11.3-1）を用いると、
                 </p>
                 <BlockMath math="\begin{aligned} \int_a^R f(x) g(x) dx &= \int_a^R F'(x) g(x) dx \\ &= \left[ F(x) g(x) \right]_a^R - \int_a^R F(x) g'(x) dx \\ &= F(R) g(R) - F(a) g(a) \\ &\quad - \int_a^R F(x) g'(x) dx \end{aligned}" />
                 <p>
-                    となる。<InlineMath math="F(a) = \int_a^a f = 0" /> なので第2項は消える。
+                    となる。<InlineMath math="\displaystyle F(a) = \int_a^a f = 0" /> なので第2項は消える。
                 </p>
                 <p className="mt-4">
                     <InlineMath math="R \to \infty" /> の極限を考える。<br />
@@ -165,7 +165,7 @@ export default function ConvergenceTests() {
                     となる。
                 </p>
                 <p className="mt-4">
-                    残る積分項 <InlineMath math="\int_a^\infty F(x) g'(x) dx" /> の収束を絶対収束性によって示す。<br />
+                    残る積分項 <InlineMath math="\displaystyle \int_a^\infty F(x) g'(x) dx" /> の収束を絶対収束性によって示す。<br />
                     仮定 2 より <InlineMath math="g" /> は単調減少なので、その導関数は常にゼロ以下の負の値 <InlineMath math="g'(x) \leq 0" /> をとる。したがって <InlineMath math="|g'(x)| = -g'(x)" /> である。<br />
                     絶対値を積分の内側に入れると、
                 </p>
@@ -175,7 +175,7 @@ export default function ConvergenceTests() {
                     すなわち被積分関数は比較判定法（<InlineMath math="M|g'|" /> による優関数）により絶対収束し、積分全体も収束する。
                 </p>
                 <p className="mt-4">
-                    すべての項が収束するため、元の広義積分 <InlineMath math="\int_a^\infty f(x) g(x) dx" /> は極限を持ち、収束することが示された。
+                    すべての項が収束するため、元の広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) g(x) dx" /> は極限を持ち、収束することが示された。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -188,32 +188,32 @@ export default function ConvergenceTests() {
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2 ml-4">
                     <li>
-                        <InlineMath math="f" /> の広義積分 <InlineMath math="\int_a^\infty f(x) dx" /> は<strong>収束</strong>する。（有界よりも強い条件）
+                        <InlineMath math="f" /> の広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> は<strong>収束</strong>する。（有界よりも強い条件）
                     </li>
                     <li>
                         <InlineMath math="g" /> は <InlineMath math="C^1" /> 級の<strong>単調</strong>（増加でも減少でもよい）かつ<strong>有界</strong>な関数である。（ゼロに収束しなくてもよい）
                     </li>
                 </ol>
                 <p className="mt-4">
-                    このとき、広義積分 <InlineMath math="\int_a^\infty f(x) g(x) dx" /> は<strong>収束</strong>する。
+                    このとき、広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) g(x) dx" /> は<strong>収束</strong>する。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="g" /> は単調かつ有界であるから、<InlineMath math="g_\infty = \lim_{x \to \infty}g(x)" /> が存在する。<InlineMath math="fg = f\,g_\infty + f\,(g - g_\infty)" /> と分ける。<InlineMath math="\int_a^{\infty}f\,g_\infty" /> は仮定 1 により収束する。<InlineMath math="h = g - g_\infty" /> は <InlineMath math="C^1" /> 級で単調であり、<InlineMath math="0" /> に収束する。<InlineMath math="g" /> が減少ならば <InlineMath math="h" /> は減少して <InlineMath math="0" /> に収束し、<InlineMath math="g" /> が増加ならば <InlineMath math="-h" /> が減少して <InlineMath math="0" /> に収束する。<InlineMath math="F(x) = \int_a^xf" /> は収束するので有界であるから、ディリクレの判定法（Theorem 10.3-3）により <InlineMath math="\int_a^{\infty}f\,h" /> が収束する。したがって <InlineMath math="\int_a^{\infty}fg" /> は収束する。</p>
+                <p><InlineMath math="g" /> は単調かつ有界であるから、<InlineMath math="\displaystyle g_\infty = \lim_{x \to \infty}g(x)" /> が存在する。<InlineMath math="fg = f\,g_\infty + f\,(g - g_\infty)" /> と分ける。<InlineMath math="\displaystyle \int_a^{\infty}f\,g_\infty" /> は仮定 1 により収束する。<InlineMath math="h = g - g_\infty" /> は <InlineMath math="C^1" /> 級で単調であり、<InlineMath math="0" /> に収束する。<InlineMath math="g" /> が減少ならば <InlineMath math="h" /> は減少して <InlineMath math="0" /> に収束し、<InlineMath math="g" /> が増加ならば <InlineMath math="-h" /> が減少して <InlineMath math="0" /> に収束する。<InlineMath math="\displaystyle F(x) = \int_a^xf" /> は収束するので有界であるから、ディリクレの判定法（Theorem 10.3-3）により <InlineMath math="\displaystyle \int_a^{\infty}f\,h" /> が収束する。したがって <InlineMath math="\displaystyle \int_a^{\infty}fg" /> は収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.3-4 (ディリクレ積分の条件収束)">
-                <p><InlineMath math="\int_0^{\infty}\frac{\sin x}{x}\,dx" /> について、<InlineMath math="[0, 1]" /> では <InlineMath math="\dfrac{\sin x}{x}" /> は連続関数（<InlineMath math="x = 0" /> で <InlineMath math="1" />）である。<InlineMath math="[1, \infty)" /> では、<InlineMath math="f(x) = \sin x" /> の <InlineMath math="\int_1^x\sin t\,dt = \cos 1 - \cos x" /> が有界であり、<InlineMath math="g(x) = 1/x" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。一方、<InlineMath math="\int_0^{\infty}\frac{|\sin x|}{x}\,dx" /> は発散する。実際、</p>
+                <p><InlineMath math="\displaystyle \int_0^{\infty}\frac{\sin x}{x}\,dx" /> について、<InlineMath math="[0, 1]" /> では <InlineMath math="\dfrac{\sin x}{x}" /> は連続関数（<InlineMath math="x = 0" /> で <InlineMath math="1" />）である。<InlineMath math="[1, \infty)" /> では、<InlineMath math="f(x) = \sin x" /> の <InlineMath math="\displaystyle \int_1^x\sin t\,dt = \cos 1 - \cos x" /> が有界であり、<InlineMath math="g(x) = 1/x" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。一方、<InlineMath math="\displaystyle \int_0^{\infty}\frac{|\sin x|}{x}\,dx" /> は発散する。実際、</p>
                 <BlockMath math="\begin{aligned} \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx &\ge \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx \\ &= \frac{2}{(k + 1)\pi} \end{aligned}" />
                 <p className="mt-2">であり、調和級数 <InlineMath math="\sum\dfrac{1}{k + 1}" /> が発散するので、積分も発散する。したがって条件収束である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.3-5 (フレネル積分)">
-                <p><InlineMath math="\int_0^{\infty}\sin(x^2)\,dx" /> は、<InlineMath math="t = x^2" /> の置換により</p>
+                <p><InlineMath math="\displaystyle \int_0^{\infty}\sin(x^2)\,dx" /> は、<InlineMath math="t = x^2" /> の置換により</p>
                 <BlockMath math="\int_0^{\infty}\frac{\sin t}{2\sqrt{t}}\,dt" />
                 <p className="mt-2"><InlineMath math="[0, 1]" /> では被積分関数は有界（<InlineMath math="\left|\dfrac{\sin t}{2\sqrt{t}}\right| \le \dfrac{\sqrt{t}}{2}" />）であり、<InlineMath math="[1, \infty)" /> では <InlineMath math="f(t) = \sin t" /> の積分が有界、<InlineMath math="g(t) = \dfrac{1}{2\sqrt{t}}" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。</p>
             </ContentBox>

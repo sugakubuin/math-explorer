@@ -18,15 +18,15 @@ export default function Exercises1_2_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>微積分の第 1 基本定理を述べよ。また、<InlineMath math="S(x) = \int_1^x \sin(t^2)\,dt" /> の導関数を求めよ。</p>
+                    <p>微積分の第 1 基本定理を述べよ。また、<InlineMath math="\displaystyle S(x) = \int_1^x \sin(t^2)\,dt" /> の導関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続であるとき、<InlineMath math="S(x) = \int_a^x f(t)\,dt" /> は <InlineMath math="(a, b)" /> で微分可能であり、<InlineMath math="S'(x) = f(x)" /> である（Theorem 3.3-1）。</p>
+                        <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続であるとき、<InlineMath math="\displaystyle S(x) = \int_a^x f(t)\,dt" /> は <InlineMath math="(a, b)" /> で微分可能であり、<InlineMath math="S'(x) = f(x)" /> である（Theorem 3.3-1）。</p>
                         <p className="mt-2"><InlineMath math="\sin(t^2)" /> は連続なので、<InlineMath math="S'(x) = \sin(x^2)" /> である。<InlineMath math="\sin(t^2)" /> の原始関数は初等関数で表せないが、それでも導関数はこのように求まる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>微積分の第 2 基本定理を述べよ。また、<InlineMath math="\int_0^2 (3x^2 - 2x + 1)\,dx" /> を求めよ。</p>
+                    <p>微積分の第 2 基本定理を述べよ。また、<InlineMath math="\displaystyle \int_0^2 (3x^2 - 2x + 1)\,dx" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>連続関数 <InlineMath math="f" /> の任意の原始関数 <InlineMath math="F" /> について</p>
                         <BlockMath math="\int_a^b f(x)\,dx = F(b) - F(a)" />
@@ -44,7 +44,7 @@ export default function Exercises1_2_Chapter3() {
                 <ExerciseProblem chapterId="3" number={4}>
                     <p>置換積分を用いて、次の積分を求めよ。</p>
                     <p className="mt-2">(1) <InlineMath math="\int xe^{x^2}\,dx" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\int_0^1 (2x + 1)^3\,dx" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \int_0^1 (2x + 1)^3\,dx" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="t = x^2" /> とおくと <InlineMath math="dt = 2x\,dx" /> なので（Theorem 3.4-1）</p>
                         <BlockMath math="\int xe^{x^2}\,dx = \frac{1}{2}\int e^t\,dt = \frac{1}{2}e^{x^2} + C" />
@@ -58,7 +58,7 @@ export default function Exercises1_2_Chapter3() {
                 <ExerciseProblem chapterId="3" number={5}>
                     <p>部分積分を用いて、次の積分を求めよ。</p>
                     <p className="mt-2">(1) <InlineMath math="\int x\cos x\,dx" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\int_1^e x\log x\,dx" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \int_1^e x\log x\,dx" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f'(x) = \cos x" />、<InlineMath math="g(x) = x" /> とすると <InlineMath math="f(x) = \sin x" /> であり、Theorem 3.5-1 より</p>
                         <BlockMath math="\int x\cos x\,dx = x\sin x - \int \sin x\,dx = x\sin x + \cos x + C" />
@@ -110,7 +110,7 @@ export default function Exercises1_2_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p><InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="I_n = \\int_0^{\pi/2} \sin^n x\,dx" /> とおく。<InlineMath math="n \geq 2" /> のとき</p>
+                    <p><InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="\displaystyle I_n = \\int_0^{\pi/2} \sin^n x\,dx" /> とおく。<InlineMath math="n \geq 2" /> のとき</p>
                     <BlockMath math="I_n = \frac{n - 1}{n}I_{n-2}" />
                     <p className="mt-2">が成り立つことを示せ。さらに、これを用いて <InlineMath math="I_4" /> を求めよ。</p>
                     <ExerciseSolution>
@@ -119,7 +119,7 @@ export default function Exercises1_2_Chapter3() {
                         <p className="mt-2">である。境界項は、<InlineMath math="x = \pi/2" /> で <InlineMath math="\cos x = 0" />、<InlineMath math="x = 0" /> で <InlineMath math="\sin^{n-1}x = 0" />（<InlineMath math="n \geq 2" />）なので <InlineMath math="0" /> である。<InlineMath math="\cos^2 x = 1 - \sin^2 x" /> と定積分の線形性（Proposition 3.2-1）より</p>
                         <BlockMath math="I_n = (n - 1)(I_{n-2} - I_n)" />
                         <p className="mt-2">であり、<InlineMath math="nI_n = (n - 1)I_{n-2}" /> を得る。</p>
-                        <p className="mt-2"><InlineMath math="I_0 = \int_0^{\pi/2} 1\,dx = \frac{\pi}{2}" /> なので</p>
+                        <p className="mt-2"><InlineMath math="\displaystyle I_0 = \int_0^{\pi/2} 1\,dx = \frac{\pi}{2}" /> なので</p>
                         <BlockMath math="I_4 = \frac{3}{4}I_2 = \frac{3}{4} \cdot \frac{1}{2}I_0 = \frac{3\pi}{16}" />
                         <p className="mt-2">である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -127,9 +127,9 @@ export default function Exercises1_2_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p><InlineMath math="F(x) = \\int_x^{2x} e^{-t^2}\,dt" /> について、<InlineMath math="F'(x) = 2e^{-4x^2} - e^{-x^2}" /> であることを示せ。</p>
+                    <p><InlineMath math="\displaystyle F(x) = \\int_x^{2x} e^{-t^2}\,dt" /> について、<InlineMath math="F'(x) = 2e^{-4x^2} - e^{-x^2}" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="G(x) = \int_0^x e^{-t^2}\,dt" /> とおく。<InlineMath math="e^{-t^2}" /> は連続なので、第 1 基本定理（Theorem 3.3-1）より <InlineMath math="G'(x) = e^{-x^2}" /> である。</p>
+                        <p><InlineMath math="\displaystyle G(x) = \int_0^x e^{-t^2}\,dt" /> とおく。<InlineMath math="e^{-t^2}" /> は連続なので、第 1 基本定理（Theorem 3.3-1）より <InlineMath math="G'(x) = e^{-x^2}" /> である。</p>
                         <p className="mt-2">積分の加法性と向きの規約（Proposition 3.2-3、§3.2 備考）より</p>
                         <BlockMath math="F(x) = \int_x^0 e^{-t^2}\,dt + \int_0^{2x} e^{-t^2}\,dt = G(2x) - G(x)" />
                         <p className="mt-2">である。連鎖律（Theorem 2.3-1）より <InlineMath math="\{G(2x)\}' = G'(2x) \cdot 2 = 2e^{-4x^2}" /> なので</p>

@@ -2,133 +2,112 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SectionBrouwerFixedPointTheorem() {
+export default function BrouwerFixedPointTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                基本群のもう一つの鮮やかな応用として、トポロジーにおける最も有名な定理の一つである「ブラウワーの不動点定理」を証明します。この定理は、日常的な現象から経済学の均衡理論に至るまで、極めて広範な応用を持ちます。
+                円板 <InlineMath math="D^2" /> から自分自身への連続写像は、必ず不動点をもつ。これがブラウワーの不動点定理（2 次元）です。1 次元の場合は、中間値の定理から従う、素朴な事実です。この節では、基本群が非自明であることを利用して、2 次元の場合を証明します。証明の鍵は、「円板から境界の円周へのレトラクションは存在しない」という、Proposition 2.2-4 の応用です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">鍵となる補題</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">円板から円周へのレトラクションの非存在</h2>
 
             <p className="leading-relaxed">
-                定理の証明の前に、レトラクション（部分空間への射影）と基本群の間に生じる決定的な制約について確認します。
+                円板 <InlineMath math="D^2 = \{x \in \mathbb{R}^2 : |x| \leqq 1\}" /> の境界の円周 <InlineMath math="S^1" /> は、中心を 1 点つぶさない限り、円板の連続な縮約では得られません。この事実を、基本群で厳密に述べます。
             </p>
 
-            <ContentBox
-                type="lemma"
-                title={<span>Lemma 3.3-1 (<InlineMath math="D^2" /> から <InlineMath math="S^1" /> へのレトラクションは存在しない)</span>}
-            >
-                <p>
-                    2次元円板 <InlineMath math="D^2" /> からその境界である単位円周 <InlineMath math="S^1" /> への連続なレトラクション、すなわち連続写像 <InlineMath math="r : D^2 \to S^1" /> であって
-                    <BlockMath math="r|_{S^1} = \mathrm{id}_{S^1}" />
-                    （境界上の点を動かさない）を満たすものは存在しない。
-                </p>
+            <ContentBox type="lemma" title="Lemma 3.3-1 (円板から円周へのレトラクションは存在しない)">
+                <p>連続写像 <InlineMath math="r : D^2 \to S^1" /> で、すべての <InlineMath math="x \in S^1" /> について <InlineMath math="r(x) = x" /> を満たすものは存在しない。すなわち、<InlineMath math="S^1" /> は <InlineMath math="D^2" /> のレトラクトではない。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    そのようなレトラクション <InlineMath math="r" /> が存在すると仮定して矛盾を導く。
-                </p>
-                <p>
-                    包含写像を <InlineMath math="\iota : S^1 \hookrightarrow D^2" /> とする。レトラクションの定義より、合成写像 <InlineMath math="r \circ \iota : S^1 \to S^1" /> は恒等写像 <InlineMath math="\mathrm{id}_{S^1}" /> である。
-                </p>
-                <p>
-                    これらの写像が誘導する基本群の間の群準同型写像を考える。
-                    <BlockMath math="\iota_* : \pi_1(S^1) \to \pi_1(D^2), \quad r_* : \pi_1(D^2) \to \pi_1(S^1)" />
-                    合成写像が恒等写像であるため、誘導される準同型も <InlineMath math="r_* \circ \iota_* = \mathrm{id}_{\pi_1(S^1)}" /> とならなければならない。
-                </p>
-                <p>
-                    しかし、<InlineMath math="D^2" /> は可縮であるためその基本群は自明群 <InlineMath math="\{e\}" /> であり、<InlineMath math="S^1" /> の基本群は <InlineMath math="\mathbb{Z}" /> である。したがって、この合成は
-                    <BlockMath math="\mathbb{Z} \xrightarrow{\iota_*} \{e\} \xrightarrow{r_*} \mathbb{Z}" />
-                    という形になる。途中で自明群を経由するため、<InlineMath math="r_* \circ \iota_*" /> はすべての元を <InlineMath math="0" /> に送る零写像（ゼロマップ）でなければならない。
-                </p>
-                <p>
-                    これは <InlineMath math="r_* \circ \iota_* = \mathrm{id}_{\mathbb{Z}}" /> に矛盾する（例えば生成元 <InlineMath math="1" /> が <InlineMath math="1" /> に送られない）。したがって、仮定したレトラクションは存在しない。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>レトラクション <InlineMath math="r" /> が存在すると仮定し、<InlineMath math="i : S^1 \to D^2" /> を包含写像とする。<InlineMath math="r \circ i = \mathrm{id}_{S^1}" /> であるから、Proposition 2.2-4 により <InlineMath math="i_* : \pi_1(S^1, 1) \to \pi_1(D^2, 1)" /> は単射である。ところが、<InlineMath math="D^2" /> は凸であるから、Example 2.2-3 により <InlineMath math="\pi_1(D^2, 1)" /> は自明群である。一方、Theorem 3.1-1 により <InlineMath math="\pi_1(S^1, 1) \cong \mathbb{Z}" /> は自明群でない。自明群への単射は、定義域が自明群であることを意味するから、矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-1 (中心を除くとレトラクションが存在する)">
+                <p>穴あき円板 <InlineMath math="D^2 \setminus \{0\}" /> に対しては、<InlineMath math="r(x) = x/|x|" /> が <InlineMath math="S^1" /> へのレトラクションである（Example 1.3-1）。Lemma 3.3-1 は、中心 <InlineMath math="0" /> を含めた円板全体では、このような連続写像が存在しないことを述べている。実際、<InlineMath math="x \to 0" /> のとき <InlineMath math="x/|x|" /> は方向に応じてばらばらの値をとり、<InlineMath math="0" /> に連続に拡張できない。</p>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ブラウワーの不動点定理</h2>
 
             <p className="leading-relaxed">
-                上記の補題を用いると、いかなる連続な変形を加えても「動かない点」が必ず存在するという驚くべき事実が証明できます。
+                不動点をもたない写像 <InlineMath math="f : D^2 \to D^2" /> があれば、各点 <InlineMath math="x" /> から <InlineMath math="f(x)" /> へ向かう半直線を逆向きにのばして、境界の円周とぶつけることで、円板から円周へのレトラクションが構成できます。これは Lemma 3.3-1 に矛盾します。
             </p>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 3.3-1 (ブラウワーの不動点定理)"
-            >
-                <p>
-                    2次元円板 <InlineMath math="D^2" /> からそれ自身への任意の連続写像 <InlineMath math="f : D^2 \to D^2" /> は、少なくとも一つの<strong>不動点（fixed point）</strong>を持つ。
-                    すなわち、<InlineMath math="f(x) = x" /> を満たす点 <InlineMath math="x \in D^2" /> が必ず存在する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.3-1 (ブラウワーの不動点定理（2 次元）)">
+                <p>連続写像 <InlineMath math="f : D^2 \to D^2" /> は、少なくとも 1 つの不動点 <InlineMath math="x" />（<InlineMath math="f(x) = x" />）をもつ。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    背理法で示す。もし <InlineMath math="f" /> が不動点を持たないと仮定すると、すべての点 <InlineMath math="x \in D^2" /> に対して <InlineMath math="f(x) \neq x" /> が成り立つ。
-                </p>
-                <p>
-                    この仮定の下で、<InlineMath math="D^2" /> の各点 <InlineMath math="x" /> に対して、点 <InlineMath math="f(x)" /> から点 <InlineMath math="x" /> に向かって引いた半直線が境界 <InlineMath math="S^1" /> と交わる点を <InlineMath math="r(x)" /> と定義する。
-                </p>
-                <p>
-                    <InlineMath math="f(x)" /> と <InlineMath math="x" /> が常に異なるため、この半直線は一意に定まり、交点 <InlineMath math="r(x)" /> も一意かつ連続に定まる。さらに、もし点 <InlineMath math="x" /> が最初から境界 <InlineMath math="S^1" /> 上にあれば、半直線は <InlineMath math="x" /> そのもので境界と交わるため <InlineMath math="r(x) = x" /> となる。
-                </p>
-                <p>
-                    これはすなわち、<InlineMath math="r : D^2 \to S^1" /> が境界を動かさない連続なレトラクションであることを意味する。しかし、Lemma 3.3-1 よりそのような写像は存在しない。
-                    したがって、最初の「不動点を持たない」という仮定が誤りであり、少なくとも1つの不動点が存在する。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>不動点をもたないと仮定する。<InlineMath math="u(x) = x - f(x)" /> は、すべての <InlineMath math="x \in D^2" /> で <InlineMath math="u(x) \neq 0" /> を満たす連続写像である。<InlineMath math="x" /> から出発して、方向 <InlineMath math="u(x)" /> に進む半直線 <InlineMath math="x + \lambda u(x)" />（<InlineMath math="\lambda \geqq 0" />）が円周と交わる点を <InlineMath math="r(x)" /> とする。</p>
+                <p className="mt-4"><InlineMath math="|x + \lambda u|^2 = 1" /> は、<InlineMath math="\lambda" /> の 2 次方程式 <InlineMath math="|u|^2\lambda^2 + 2(x \cdot u)\lambda + |x|^2 - 1 = 0" /> であり、<InlineMath math="|x| \leqq 1" /> より判別式は <InlineMath math="(x \cdot u)^2 + |u|^2(1 - |x|^2) \geqq (x \cdot u)^2" /> である。したがって、非負の解</p>
+                <BlockMath math="\lambda(x) = \frac{-x \cdot u + \sqrt{(x \cdot u)^2 + |u|^2(1 - |x|^2)}}{|u|^2}" />
+                <p>が存在する。<InlineMath math="u \neq 0" /> であるから、<InlineMath math="\lambda(x)" /> は <InlineMath math="x" /> の連続関数であり、<InlineMath math="r(x) = x + \lambda(x)u(x)" /> は <InlineMath math="D^2" /> から <InlineMath math="S^1" /> への連続写像である。</p>
+                <p className="mt-4"><InlineMath math="|x| = 1" /> のとき、<InlineMath math="x \cdot u = 1 - x \cdot f(x) \geqq 1 - |f(x)| \geqq 0" /> であるから、<InlineMath math="\sqrt{(x \cdot u)^2} = x \cdot u" /> で <InlineMath math="\lambda(x) = 0" />、すなわち <InlineMath math="r(x) = x" /> である。したがって <InlineMath math="r" /> は <InlineMath math="D^2" /> から <InlineMath math="S^1" /> へのレトラクションとなり、Lemma 3.3-1 に矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この定理は数学的に美しいだけでなく、物理的な現象にも直感的な説明を与えてくれます。
+                直前の結果を、具体例で確かめます。
             </p>
 
-            <ContentBox
-                type="example"
-                title="Example 3.3-1 (ブラウワーの定理の具体例)"
-            >
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <strong>コーヒーの撹拌：</strong> コーヒーカップ（円板 <InlineMath math="D^2" />）の中のコーヒーをスプーンでかき混ぜてから静止させたとする。各分子がどこからどこへ移動したかという連続写像を考えると、定理により、かき混ぜる前と全く同じ位置にいる分子が（表面上に）少なくとも 1 つは必ず存在する。
-                    </li>
-                    <li>
-                        <strong>地図の重なり：</strong> ある街の完全な縮尺地図（<InlineMath math="D^2" />）を、その街の地面（同じく <InlineMath math="D^2" />）のどこかに平らに置いたとする。このとき、地図上の「ある地点を示す点」が、実際の地面の「まさにその地点」の真上に重なっているような点が必ず 1 箇所存在する。
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 3.3-2 (不動点の具体例)">
+                <p><InlineMath math="f(x, y) = \dfrac{1}{2}(1 - y^2,\ x)" /> は <InlineMath math="D^2" /> から <InlineMath math="D^2" /> への連続写像である。実際、<InlineMath math="x^2 \leqq 1 - y^2" /> により <InlineMath math="|f|^2 \leqq \dfrac{1}{4}(1 - y^2)(2 - y^2) \leqq \dfrac{1}{2}" /> である。Theorem 3.3-1 により不動点が存在し、<InlineMath math="x = (1 - y^2)/2" />、<InlineMath math="y = x/2" /> から <InlineMath math="y^2 + 4y - 1 = 0" />、すなわち <InlineMath math="y = \sqrt{5} - 2" />、<InlineMath math="x = 2\sqrt{5} - 4" /> が不動点である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title={<span><InlineMath math="n" /> 次元への拡張</span>}
-            >
-                <p>
-                    Theorem 3.3-1 は2次元（<InlineMath math="D^2" />）での主張ですが、一般の <InlineMath math="n" /> 次元球体 <InlineMath math="D^n \to D^n" /> の連続写像にも不動点が必ず存在します。
-                </p>
-                <p>
-                    2次元の場合は円周の基本群 <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> を用いて証明できましたが、3次元以上になると境界 <InlineMath math="S^{n-1}" /> の基本群は自明（単連結）になってしまうため、基本群だけでは証明できません。一般の次元の証明には、代数的トポロジー（4-9）で学ぶ「<InlineMath math="n" /> 次元ホモロジー群」という、より高度な位相不変量を用いる必要があります。
-                </p>
+            <ContentBox type="example" title="Example 3.3-3 (仮定が必要な理由)">
+                <p>円周 <InlineMath math="S^1" /> 上の <InlineMath math="f(z) = -z" /> は不動点をもたない。これは <InlineMath math="S^1" /> が円板でないからである。また、開円板 <InlineMath math="\{|z| < 1\}" /> 上の連続写像 <InlineMath math="f(z) = (z + 1)/2" /> は、<InlineMath math="|f(z)| \leqq (|z| + 1)/2 < 1" /> により開円板から開円板への写像であるが、方程式 <InlineMath math="f(z) = z" /> の解は <InlineMath math="z = 1" /> のみで、開円板には含まれないから不動点をもたない。したがって、閉円板であることも不可欠である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                不動点をもつという性質は、同相写像で保たれます。したがって、円板と同相な空間すべてに、定理が適用できます。
+            </p>
+
+            <ContentBox type="corollary" title="Corollary 3.3-1 (円板と同相な空間の不動点)">
+                <p><InlineMath math="X" /> が <InlineMath math="D^2" /> と同相ならば、任意の連続写像 <InlineMath math="g : X \to X" /> は不動点をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="h : X \to D^2" /> を同相写像とすると、<InlineMath math="f = h \circ g \circ h^{-1} : D^2 \to D^2" /> は連続で、Theorem 3.3-1 により <InlineMath math="f(y) = y" /> となる <InlineMath math="y" /> が存在する。<InlineMath math="x = h^{-1}(y)" /> とすると <InlineMath math="g(x) = h^{-1}(f(y)) = h^{-1}(y) = x" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 3.3-4 (正の行列の固有ベクトル)">
+                <p>成分がすべて正の <InlineMath math="3 \times 3" /> 行列 <InlineMath math="M" /> に対し、<InlineMath math="\Delta = \{x \in \mathbb{R}^3 : x_i \geqq 0,\ x_1 + x_2 + x_3 = 1\}" /> は、凸な平面三角形であるから <InlineMath math="D^2" /> と同相である。写像 <InlineMath math="f(x) = Mx/(\mathbf{1} \cdot Mx)" />（<InlineMath math="\mathbf{1} = (1, 1, 1)" />）は、<InlineMath math="x \in \Delta" /> に対し <InlineMath math="Mx" /> の成分が正で、規格化により <InlineMath math="\Delta" /> に値をとる連続写像である。Corollary 3.3-1 により不動点 <InlineMath math="x \in \Delta" /> が存在し、<InlineMath math="Mx = (\mathbf{1} \cdot Mx)\,x" /> は、<InlineMath math="M" /> が正の固有値と、非負成分の固有ベクトルをもつことを意味する。たとえば、<InlineMath math="M" /> の成分がすべて <InlineMath math="1" /> のとき、不動点は <InlineMath math="(1/3, 1/3, 1/3)" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="高次元への拡張と非構成性">
+                <p><InlineMath math="n" /> 次元の閉円板 <InlineMath math="D^n" /> についても、同じ定理が成り立ちます。証明には、基本群のかわりに高次のホモロジー群が必要になります（4-9 代数的トポロジー）。1 次元の場合は、中間値の定理から直接従います。2 次元は、基本群だけで証明できる特別な場合です。また、この定理は不動点の存在だけを主張し、その位置を求める方法は与えません。たとえば、コーヒーカップをかき混ぜたとき、液面のどこかの 1 点は元の位置に戻っている、という状況に対応します（かき混ぜる前後の位置の対応を、円板から円板への連続写像とみなします）。ブラウワーの定理は、ゲーム理論のナッシュ均衡の存在証明や、経済学の一般均衡の存在証明にも使われます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>円板から円周への境界を保つレトラクションは存在しない。これは、自明群を通る準同型写像が恒等写像になり得ないためである。</li>
-                    <li>ブラウワーの不動点定理は、「円板から自身への連続写像は必ず不動点をもつ」ことを主張する。</li>
-                    <li>証明は、もし不動点がないと仮定すると、円板から円周へのレトラクションが構成できてしまうという背理法による。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>円板から境界の円周へのレトラクションは存在しない。これは <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> と <InlineMath math="\pi_1(D^2) = 0" /> から従う（Lemma 3.3-1）。</li>
+                    <li>不動点をもたない写像があれば、円板から円周へのレトラクションが構成できる。したがって、<InlineMath math="D^2" /> の連続な自己写像は不動点をもつ（Theorem 3.3-1）。</li>
+                    <li>この性質は、同相写像で保たれる（Corollary 3.3-1）。</li>
+                    <li>閉円板であることは、定理の成立に不可欠である（Example 3.3-3）。</li>
                 </ul>
             </ContentBox>
         </section>

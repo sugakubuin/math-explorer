@@ -83,7 +83,7 @@ export default function LyapunovFunctionMethod() {
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 2.4-1 から <InlineMath math="\|e^{At}\| \le Ke^{-\alpha t}" /> なので、積分</p>
                 <BlockMath math="P = \int_0^\infty e^{A^Tt}e^{At}\,dt" />
-                <p>は収束する。<InlineMath math="P" /> は対称で、<InlineMath math="y \neq 0" /> に対し <InlineMath math="y^TPy = \int_0^\infty|e^{At}y|^2\,dt > 0" /> なので正定値である。また</p>
+                <p>は収束する。<InlineMath math="P" /> は対称で、<InlineMath math="y \neq 0" /> に対し <InlineMath math="\displaystyle y^TPy = \int_0^\infty|e^{At}y|^2\,dt > 0" /> なので正定値である。また</p>
                 <BlockMath math="\begin{aligned} A^TP + PA &= \int_0^\infty\frac{d}{dt}\big(e^{A^Tt}e^{At}\big)\,dt \\ &= \Big[e^{A^Tt}e^{At}\Big]_0^\infty = -I \end{aligned}" />
                 <p>である。<InlineMath math="y = x - x^*" />、<InlineMath math="V(x) = y^TPy" /> とおく。<InlineMath math="f" /> は <InlineMath math="x^*" /> で微分可能なので、<InlineMath math="f(x) = Ay + g(y)" /> と書くと <InlineMath math="|g(y)|/|y| \to 0" /> である。よって</p>
                 <BlockMath math="\begin{aligned} \dot{V} &= y^T(A^TP + PA)y + 2y^TPg(y) \\ &\le -|y|^2 + 2\|P\||y||g(y)| \end{aligned}" />

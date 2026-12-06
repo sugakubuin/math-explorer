@@ -96,13 +96,13 @@ export default function RepeatedRoots() {
 
             <ContentBox type="proof" title="Proof">
                 <p>次の主張を、相異なる指数の個数 <InlineMath math="r" /> についての帰納法で示す。</p>
-                <p className="mt-2">（主張）<InlineMath math="\lambda_1, \ldots, \lambda_r" /> が相異なり、多項式 <InlineMath math="P_1, \ldots, P_r" /> について区間上で <InlineMath math="\sum_{j=1}^{r}P_j(x)e^{\lambda_jx} = 0" /> ならば、<InlineMath math="P_1 = \cdots = P_r = 0" /> である。</p>
+                <p className="mt-2">（主張）<InlineMath math="\lambda_1, \ldots, \lambda_r" /> が相異なり、多項式 <InlineMath math="P_1, \ldots, P_r" /> について区間上で <InlineMath math="\displaystyle \sum_{j=1}^{r}P_j(x)e^{\lambda_jx} = 0" /> ならば、<InlineMath math="P_1 = \cdots = P_r = 0" /> である。</p>
                 <p className="mt-2"><InlineMath math="r = 1" /> のとき、<InlineMath math="e^{\lambda_1x} \neq 0" /> より区間上で <InlineMath math="P_1(x) = 0" /> であり、無限個の根をもつ多項式は 0 である。<InlineMath math="r - 1" /> 個で主張が成り立つとする。関係式に <InlineMath math="e^{-\lambda_1x}" /> を掛けると、<InlineMath math="\mu_j = \lambda_j - \lambda_1" />（<InlineMath math="j \geq 2" />、どれも 0 でない）として</p>
                 <BlockMath math="P_1(x) + \sum_{j=2}^{r}P_j(x)e^{\mu_jx} = 0" />
                 <p className="mt-2">となる。<InlineMath math="d" /> を <InlineMath math="P_1" /> の次数より大きい整数とし、両辺を <InlineMath math="d" /> 回微分すると、<InlineMath math="D^dP_1 = 0" /> であり、Lemma 4.2-1 より</p>
                 <BlockMath math="\sum_{j=2}^{r}Q_j(x)e^{\mu_jx} = 0, \quad Q_j = (D + \mu_j)^dP_j" />
                 <p className="mt-2">を得る。<InlineMath math="\mu_j \neq 0" /> のとき、多項式 <InlineMath math="P" /> に対して <InlineMath math="(D + \mu_j)P = \mu_jP + P'" /> は <InlineMath math="P" /> と同じ次数をもち（<InlineMath math="P'" /> は次数が下がるため）、<InlineMath math="P \neq 0" /> なら <InlineMath math="(D + \mu_j)P \neq 0" /> である。よって <InlineMath math="P_j \neq 0" /> ならば <InlineMath math="Q_j \neq 0" /> である。帰納法の仮定より <InlineMath math="Q_j = 0" />（<InlineMath math="j \geq 2" />）なので <InlineMath math="P_j = 0" />（<InlineMath math="j \geq 2" />）となり、最初の関係式から <InlineMath math="P_1e^{\lambda_1x} = 0" />、したがって <InlineMath math="P_1 = 0" /> である。</p>
-                <p className="mt-2">さて、<InlineMath math="\sum_{j, k}c_{jk}x^ke^{\lambda_jx} = 0" /> とすると、<InlineMath math="P_j(x) = \sum_kc_{jk}x^k" /> とおけば主張より <InlineMath math="P_j = 0" />、すなわちすべての <InlineMath math="c_{jk} = 0" /> である。よって <InlineMath math="n" /> 個の関数は一次独立である。Theorem 4.2-1 よりどれも解であり、解空間は <InlineMath math="n" /> 次元なので、これらは基本解系をなす。</p>
+                <p className="mt-2">さて、<InlineMath math="\displaystyle \sum_{j, k}c_{jk}x^ke^{\lambda_jx} = 0" /> とすると、<InlineMath math="\displaystyle P_j(x) = \sum_kc_{jk}x^k" /> とおけば主張より <InlineMath math="P_j = 0" />、すなわちすべての <InlineMath math="c_{jk} = 0" /> である。よって <InlineMath math="n" /> 個の関数は一次独立である。Theorem 4.2-1 よりどれも解であり、解空間は <InlineMath math="n" /> 次元なので、これらは基本解系をなす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

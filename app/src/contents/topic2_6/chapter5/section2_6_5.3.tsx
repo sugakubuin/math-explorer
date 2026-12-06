@@ -6,7 +6,7 @@ export default function GreensFunction() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §5.2 の Example 5.2-3 では、定数変化法の結果が <InlineMath math="y_p = \int_{x_0}^x K(x, t)q(t)\,dt" /> という積分の形にまとまりました。本節では、このような積分表示を2階方程式について一般に考え、その核となる関数（グリーン関数）を導入します。グリーン関数は、「瞬間的な衝撃を加えたときの応答」として物理的に解釈でき、入力に対する出力を一つの積分で表す強力な道具です。
+                §5.2 の Example 5.2-3 では、定数変化法の結果が <InlineMath math="\displaystyle y_p = \int_{x_0}^x K(x, t)q(t)\,dt" /> という積分の形にまとまりました。本節では、このような積分表示を2階方程式について一般に考え、その核となる関数（グリーン関数）を導入します。グリーン関数は、「瞬間的な衝撃を加えたときの応答」として物理的に解釈でき、入力に対する出力を一つの積分で表す強力な道具です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -18,9 +18,9 @@ export default function GreensFunction() {
             </p>
 
             <ContentBox type="example" title="Example 5.3-1 (1階方程式の積分表示)">
-                <p><InlineMath math="a" /> を定数とし、<InlineMath math="y' + ay = q(x)" />、<InlineMath math="y(x_0) = 0" /> を考える。積分因子 <InlineMath math="e^{ax}" /> を掛けると <InlineMath math="(e^{ax}y)' = e^{ax}q" /> であり、<InlineMath math="x_0" /> から <InlineMath math="x" /> まで積分して <InlineMath math="e^{ax}y(x) = \int_{x_0}^{x}e^{at}q(t)\,dt" /> を得る。よって</p>
+                <p><InlineMath math="a" /> を定数とし、<InlineMath math="y' + ay = q(x)" />、<InlineMath math="y(x_0) = 0" /> を考える。積分因子 <InlineMath math="e^{ax}" /> を掛けると <InlineMath math="(e^{ax}y)' = e^{ax}q" /> であり、<InlineMath math="x_0" /> から <InlineMath math="x" /> まで積分して <InlineMath math="\displaystyle e^{ax}y(x) = \int_{x_0}^{x}e^{at}q(t)\,dt" /> を得る。よって</p>
                 <BlockMath math="y(x) = \int_{x_0}^{x}e^{-a(x - t)}q(t)\,dt" />
-                <p className="mt-2">である。検算すると、<InlineMath math="y = e^{-ax}\int_{x_0}^x e^{at}q(t)\,dt" /> を積の微分法で微分して</p>
+                <p className="mt-2">である。検算すると、<InlineMath math="\displaystyle y = e^{-ax}\int_{x_0}^x e^{at}q(t)\,dt" /> を積の微分法で微分して</p>
                 <BlockMath math="\begin{aligned} y' &= -ae^{-ax}\int_{x_0}^{x}e^{at}q(t)\,dt + e^{-ax}e^{ax}q(x) \\ &= -ay + q \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="y(x_0) = 0" /> もみたす。</p>
 
@@ -72,7 +72,7 @@ export default function GreensFunction() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="t \leq x" /> では <InlineMath math="G" /> は第1式で与えられるので、</p>
                 <BlockMath math="\begin{aligned} y(x) &= \phi_2(x)\int_{x_0}^{x}\frac{\phi_1(t)r(t)}{W(t)}\,dt \\ &\quad - \phi_1(x)\int_{x_0}^{x}\frac{\phi_2(t)r(t)}{W(t)}\,dt \end{aligned}" />
-                <p className="mt-2">と書ける。<InlineMath math="v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> とおくと <InlineMath math="y = v_1\phi_1 + v_2\phi_2" /> であり、<InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> である。Theorem 3.3-2 より <InlineMath math="y" /> は方程式の解である（この式は <InlineMath math="x < x_0" /> でも解を与える）。</p>
+                <p className="mt-2">と書ける。<InlineMath math="\displaystyle v_1(x) = -\int_{x_0}^x \phi_2r/W\,dt" />、<InlineMath math="\displaystyle v_2(x) = \int_{x_0}^x \phi_1r/W\,dt" /> とおくと <InlineMath math="y = v_1\phi_1 + v_2\phi_2" /> であり、<InlineMath math="v_1' = -\phi_2r/W" />、<InlineMath math="v_2' = \phi_1r/W" /> である。Theorem 3.3-2 より <InlineMath math="y" /> は方程式の解である（この式は <InlineMath math="x < x_0" /> でも解を与える）。</p>
                 <p className="mt-2"><InlineMath math="x = x_0" /> では積分区間が退化するので <InlineMath math="v_1(x_0) = v_2(x_0) = 0" /> であり、<InlineMath math="y(x_0) = 0" /> である。また Theorem 3.3-2 の証明で示したとおり <InlineMath math="y' = v_1\phi_1' + v_2\phi_2'" /> であるから、<InlineMath math="y'(x_0) = 0" /> である。初期値問題の解がただ一つであることは Corollary 3.4-2 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -149,9 +149,9 @@ export default function GreensFunction() {
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>1階方程式 <InlineMath math="y' + ay = q" />、<InlineMath math="y(x_0) = 0" /> の解は <InlineMath math="\int_{x_0}^x e^{-a(x - t)}q(t)\,dt" /> と書ける。</li>
+                    <li>1階方程式 <InlineMath math="y' + ay = q" />、<InlineMath math="y(x_0) = 0" /> の解は <InlineMath math="\displaystyle \int_{x_0}^x e^{-a(x - t)}q(t)\,dt" /> と書ける。</li>
                     <li>2階方程式のグリーン関数は、<InlineMath math="t \leq x" /> で <InlineMath math="(\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t))/W(t)" />、<InlineMath math="t > x" /> で 0 と定める（Definition 5.3-1）。</li>
-                    <li><InlineMath math="\int_{x_0}^x G(x, t)r(t)\,dt" /> は初期値 0 の非斉次方程式のただ一つの解である（Theorem 5.3-1）。</li>
+                    <li><InlineMath math="\displaystyle \int_{x_0}^x G(x, t)r(t)\,dt" /> は初期値 0 の非斉次方程式のただ一つの解である（Theorem 5.3-1）。</li>
                     <li>定数係数のとき <InlineMath math="G(x, t) = g(x - t)" /> であり、<InlineMath math="g" /> は <InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の斉次方程式の解である（Proposition 5.3-1）。</li>
                     <li><InlineMath math="g" /> は単位の衝撃に対する応答（インパルス応答）として解釈できる。</li>
                 </ul>

@@ -39,8 +39,8 @@ export default function HeatKernelProperties() {
 
             <ContentBox type="proposition" title="Proposition 7.2-1 (熱核の性質)">
                 <p>(1) <InlineMath math="K" /> は <InlineMath math="t > 0" /> で熱方程式 <InlineMath math="K_t = \kappa K_{xx}" /> を満たす。</p>
-                <p>(2) <InlineMath math="K > 0" /> かつ <InlineMath math="\int_{-\infty}^\infty K(x, t)\,dx = 1" /> である。</p>
-                <p>(3) 任意の <InlineMath math="\delta > 0" /> に対し、<InlineMath math="t \to +0" /> のとき <InlineMath math="\int_{|x|>\delta}K(x, t)\,dx \to 0" /> である。</p>
+                <p>(2) <InlineMath math="K > 0" /> かつ <InlineMath math="\displaystyle \int_{-\infty}^\infty K(x, t)\,dx = 1" /> である。</p>
+                <p>(3) 任意の <InlineMath math="\delta > 0" /> に対し、<InlineMath math="t \to +0" /> のとき <InlineMath math="\displaystyle \int_{|x|>\delta}K(x, t)\,dx \to 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

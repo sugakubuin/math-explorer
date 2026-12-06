@@ -8,7 +8,7 @@ export default function Exercises3_6_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>汎関数 <InlineMath math="J" /> の第二変分 <InlineMath math="\delta^2J[u; \eta]" /> の定義を述べよ。また、<InlineMath math="J[u] = \int_0^1(u'^2 + u^2)\,dx" /> の第二変分を求めよ。</p>
+                    <p>汎関数 <InlineMath math="J" /> の第二変分 <InlineMath math="\delta^2J[u; \eta]" /> の定義を述べよ。また、<InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 + u^2)\,dx" /> の第二変分を求めよ。</p>
                     <ExerciseSolution>
                         <p>第二変分は <InlineMath math="\varepsilon \mapsto J[u + \varepsilon\eta]" /> の <InlineMath math="\varepsilon = 0" /> での 2 階微分係数</p>
                         <BlockMath math="\delta^2J[u; \eta] = \frac{d^2}{d\varepsilon^2}J[u + \varepsilon\eta]\Big|_{\varepsilon = 0}" />
@@ -19,7 +19,7 @@ export default function Exercises3_6_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>積分汎関数 <InlineMath math="J[u] = \int_a^b F(x, u, u')\,dx" /> の弱極小 <InlineMath math="u" /> が満たすルジャンドル条件を述べよ。</p>
+                    <p>積分汎関数 <InlineMath math="\displaystyle J[u] = \int_a^b F(x, u, u')\,dx" /> の弱極小 <InlineMath math="u" /> が満たすルジャンドル条件を述べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F" /> が <InlineMath math="C^2" /> 級で <InlineMath math="u" /> が弱極小なら、<InlineMath math="[a, b]" /> 全体で</p>
                         <BlockMath math="F_{u'u'}(x, u(x), u'(x)) \ge 0" />
@@ -51,16 +51,16 @@ export default function Exercises3_6_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p><InlineMath math="J[u] = \int_0^1\big(\frac{u'^4}{4} - u'^2\big)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = m" /> とする。直線 <InlineMath math="u = mx" /> が停留関数であることを示し、ルジャンドル条件が成り立つ <InlineMath math="m" /> の範囲を求めよ。また <InlineMath math="m = 0" /> のとき <InlineMath math="u = 0" /> は弱極小か。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1\big(\frac{u'^4}{4} - u'^2\big)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = m" /> とする。直線 <InlineMath math="u = mx" /> が停留関数であることを示し、ルジャンドル条件が成り立つ <InlineMath math="m" /> の範囲を求めよ。また <InlineMath math="m = 0" /> のとき <InlineMath math="u = 0" /> は弱極小か。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F" /> は <InlineMath math="u'" /> だけの関数なので、E-L 方程式は <InlineMath math="\frac{d}{dx}F_{u'} = 0" /> である。<InlineMath math="u = mx" /> では <InlineMath math="u'" /> が定数なので <InlineMath math="F_{u'}" /> も定数で、方程式を満たす。端点条件も満たすので停留関数である（Theorem 2.1-1）。</p>
                         <p className="mt-4"><InlineMath math="F_{u'u'} = 3u'^2 - 2 = 3m^2 - 2" /> なので、ルジャンドル条件 <InlineMath math="F_{u'u'} \ge 0" /> は <InlineMath math="|m| \ge \sqrt{2/3}" /> のときに成り立つ。</p>
-                        <p className="mt-4"><InlineMath math="m = 0" /> では <InlineMath math="F_{u'u'} = -2 < 0" /> なので、Theorem 4.2-1 から <InlineMath math="u = 0" /> は弱極小でない。実際、<InlineMath math="\delta^2J[0; \eta] = -2\int_0^1\eta'^2\,dx < 0" />（<InlineMath math="\eta \ne 0" />）である。</p>
+                        <p className="mt-4"><InlineMath math="m = 0" /> では <InlineMath math="F_{u'u'} = -2 < 0" /> なので、Theorem 4.2-1 から <InlineMath math="u = 0" /> は弱極小でない。実際、<InlineMath math="\displaystyle \delta^2J[0; \eta] = -2\int_0^1\eta'^2\,dx < 0" />（<InlineMath math="\eta \ne 0" />）である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={6}>
-                    <p><InlineMath math="J[u] = \int_0^T(u'^2 - 4u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" /> の停留関数 <InlineMath math="u = 0" /> について、<InlineMath math="T" /> の値によって <InlineMath math="u = 0" /> が最小点かどうかを判定せよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^T(u'^2 - 4u^2)\,dx" />、<InlineMath math="u(0) = u(T) = 0" /> の停留関数 <InlineMath math="u = 0" /> について、<InlineMath math="T" /> の値によって <InlineMath math="u = 0" /> が最小点かどうかを判定せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P = 2" />、<InlineMath math="Q = -8" /> なので、ヤコビ方程式は <InlineMath math="h'' + 4h = 0" /> で、<InlineMath math="0" /> の共役点は <InlineMath math="\pi/2" /> である（問題 4.3）。<InlineMath math="J" /> は 2 次式なので <InlineMath math="J[\eta] = \frac{1}{2}\delta^2J[0; \eta]" /> である。</p>
                         <p className="mt-4">(1) <InlineMath math="T < \pi/2" />：<InlineMath math="(0, T]" /> に共役点がないので、Theorem 4.3-2 から <InlineMath math="\eta \ne 0" /> で <InlineMath math="J[\eta] > 0" /> であり、<InlineMath math="u = 0" /> は唯一の最小点である。</p>
@@ -76,7 +76,7 @@ export default function Exercises3_6_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p><InlineMath math="J[u] = \int_1^2 x^2u'^2\,dx" />、<InlineMath math="u(1) = 1" />、<InlineMath math="u(2) = 1/2" /> の停留関数を求め、それが最小点であることを示して最小値を求めよ。</p>
+                    <p><InlineMath math="\displaystyle J[u] = \int_1^2 x^2u'^2\,dx" />、<InlineMath math="u(1) = 1" />、<InlineMath math="u(2) = 1/2" /> の停留関数を求め、それが最小点であることを示して最小値を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F = x^2p^2" /> は <InlineMath math="u" /> を含まないので、E-L 方程式は <InlineMath math="(x^2u')' = 0" />、すなわち <InlineMath math="x^2u' = c" /> である。積分して <InlineMath math="u = -c/x + d" /> で、境界条件から <InlineMath math="-c + d = 1" />、<InlineMath math="-c/2 + d = 1/2" />、よって <InlineMath math="c = -1" />、<InlineMath math="d = 0" /> で <InlineMath math="u = 1/x" /> である。</p>
                         <p className="mt-4"><InlineMath math="1 \le x \le 2" /> で <InlineMath math="x^2 > 0" /> なので、<InlineMath math="(u, p) \mapsto x^2p^2" /> は凸関数である（<InlineMath math="u" /> を含まず、<InlineMath math="p" /> について 2 次で係数が正）。Theorem 4.1-2 から <InlineMath math="u = 1/x" /> は最小点で、最小値は</p>
@@ -97,7 +97,7 @@ export default function Exercises3_6_Chapter4() {
                         <p><b>Step 1（正の補助関数）</b> <InlineMath math="\delta = (\pi - T)/2 > 0" /> とし、<InlineMath math="h(x) = \sin(x + \delta)" /> とおく。<InlineMath math="0 \le x \le T" /> なら <InlineMath math="x + \delta \in [\delta, \pi - \delta]" /> なので <InlineMath math="h > 0" /> であり、<InlineMath math="h'' + h = 0" /> を満たす。<InlineMath math="w = h'/h = \cot(x + \delta)" /> は <InlineMath math="[0, T]" /> で <InlineMath math="C^1" /> 級で</p>
                         <BlockMath math="w' = -\frac{1}{\sin^2(x + \delta)} = -1 - w^2" />
                         <p>である。</p>
-                        <p><b>Step 2（平方完成）</b> <InlineMath math="\eta(0) = \eta(T) = 0" /> から <InlineMath math="\int_0^T(w\eta^2)'\,dx = 0" />、すなわち <InlineMath math="\int 2w\eta\eta' = -\int w'\eta^2" /> なので</p>
+                        <p><b>Step 2（平方完成）</b> <InlineMath math="\eta(0) = \eta(T) = 0" /> から <InlineMath math="\displaystyle \int_0^T(w\eta^2)'\,dx = 0" />、すなわち <InlineMath math="\int 2w\eta\eta' = -\int w'\eta^2" /> なので</p>
                         <BlockMath math="\begin{aligned} \int_0^T(\eta' - w\eta)^2\,dx &= \int_0^T\big(\eta'^2 + w'\eta^2 + w^2\eta^2\big)\,dx \\ &= \int_0^T\big(\eta'^2 - \eta^2\big)\,dx \end{aligned}" />
                         <p>である。左辺は 0 以上なので不等式が成り立つ。</p>
                         <p><b>Step 3（等号）</b> 等号なら <InlineMath math="\eta' = w\eta" /> で、<InlineMath math="(\eta/h)' = (\eta'h - \eta h')/h^2 = 0" /> なので <InlineMath math="\eta = kh" /> である。<InlineMath math="\eta(0) = 0" />、<InlineMath math="h(0) = \sin\delta \ne 0" /> から <InlineMath math="k = 0" /> である。これは Theorem 4.3-2 の証明を <InlineMath math="F = u'^2 - u^2" /> で具体的に実行したものである。</p>
@@ -106,7 +106,7 @@ export default function Exercises3_6_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={9}>
-                    <p><InlineMath math="F(x, p)" /> は <InlineMath math="u" /> を含まない <InlineMath math="C^3" /> 級関数で、<InlineMath math="F_{pp} > 0" /> を満たすとする。<InlineMath math="J[u] = \int_a^b F(x, u')\,dx" /> の任意の極値曲線について、<InlineMath math="a" /> の共役点が存在しないことを証明せよ。さらに、固定端条件を満たす極値曲線は <InlineMath math="J" /> の最小点であることを示せ。</p>
+                    <p><InlineMath math="F(x, p)" /> は <InlineMath math="u" /> を含まない <InlineMath math="C^3" /> 級関数で、<InlineMath math="F_{pp} > 0" /> を満たすとする。<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u')\,dx" /> の任意の極値曲線について、<InlineMath math="a" /> の共役点が存在しないことを証明せよ。さらに、固定端条件を満たす極値曲線は <InlineMath math="J" /> の最小点であることを示せ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（ヤコビ方程式）</b> <InlineMath math="F_{uu} = F_{uu'} = 0" /> なので <InlineMath math="Q = 0" />、<InlineMath math="P = F_{pp}(x, u') > 0" /> である。ヤコビ方程式は <InlineMath math="(Ph')' = 0" /> で、<InlineMath math="h(a) = 0" />、<InlineMath math="h'(a) = 1" /> の解は <InlineMath math="Ph' = P(a)" /> から</p>
                         <BlockMath math="h_a(x) = P(a)\int_a^x\frac{dt}{P(t)}" />

@@ -39,11 +39,11 @@ export default function MultivariableLimitContinuity() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 4.1-1 (極限の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> による証明)</span>}>
-                <p><InlineMath math="\lim_{(x,y) \to (0,0)}\dfrac{x^2y}{x^2 + y^2} = 0" /> を示す。<InlineMath math="x^2 \leq x^2 + y^2" /> より <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2}\right| \leq |y| \leq \sqrt{x^2 + y^2}" /> である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon" /> とおくと、<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2} - 0\right| < \varepsilon" /> となる。</p>
+                <p><InlineMath math="\displaystyle \lim_{(x,y) \to (0,0)}\dfrac{x^2y}{x^2 + y^2} = 0" /> を示す。<InlineMath math="x^2 \leq x^2 + y^2" /> より <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2}\right| \leq |y| \leq \sqrt{x^2 + y^2}" /> である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon" /> とおくと、<InlineMath math="0 < \sqrt{x^2 + y^2} < \delta" /> ならば <InlineMath math="\left|\dfrac{x^2y}{x^2 + y^2} - 0\right| < \varepsilon" /> となる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-2 (極座標による極限の評価)">
-                <p><InlineMath math="\lim_{(x,y) \to (0,0)}\dfrac{x^3 + y^3}{x^2 + y^2} = 0" /> を示す。<InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r = \sqrt{x^2 + y^2}" />）とおくと、<InlineMath math="\dfrac{x^3 + y^3}{x^2 + y^2} = r(\cos^3\theta + \sin^3\theta)" /> であり、<InlineMath math="|\cos^3\theta + \sin^3\theta| \leq 2" /> であるから、絶対値は <InlineMath math="2r" /> 以下である。これは角度 <InlineMath math="\theta" /> によらないので、<InlineMath math="r \to 0" /> のとき <InlineMath math="0" /> に収束する。</p>
+                <p><InlineMath math="\displaystyle \lim_{(x,y) \to (0,0)}\dfrac{x^3 + y^3}{x^2 + y^2} = 0" /> を示す。<InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" />（<InlineMath math="r = \sqrt{x^2 + y^2}" />）とおくと、<InlineMath math="\dfrac{x^3 + y^3}{x^2 + y^2} = r(\cos^3\theta + \sin^3\theta)" /> であり、<InlineMath math="|\cos^3\theta + \sin^3\theta| \leq 2" /> であるから、絶対値は <InlineMath math="2r" /> 以下である。これは角度 <InlineMath math="\theta" /> によらないので、<InlineMath math="r \to 0" /> のとき <InlineMath math="0" /> に収束する。</p>
             </ContentBox>
 
             <p>
@@ -83,11 +83,11 @@ export default function MultivariableLimitContinuity() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (経路による極限の非存在の判定)">
-                <p><InlineMath math="(a, b)" /> に近づく2つの経路 <InlineMath math="C_1, C_2" />（それぞれ <InlineMath math="(a, b)" /> を端点にもつ曲線で、<InlineMath math="(a, b)" /> 自身は含まない）に沿って <InlineMath math="f" /> の極限をとったとき、極限値が異なる、またはどちらかが存在しないならば、<InlineMath math="\lim_{(x,y) \to (a,b)} f(x,y)" /> は存在しない。</p>
+                <p><InlineMath math="(a, b)" /> に近づく2つの経路 <InlineMath math="C_1, C_2" />（それぞれ <InlineMath math="(a, b)" /> を端点にもつ曲線で、<InlineMath math="(a, b)" /> 自身は含まない）に沿って <InlineMath math="f" /> の極限をとったとき、極限値が異なる、またはどちらかが存在しないならば、<InlineMath math="\displaystyle \lim_{(x,y) \to (a,b)} f(x,y)" /> は存在しない。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\lim_{(x,y) \to (a,b)} f(x,y) = L" /> が存在すると仮定する。任意の <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < \sqrt{(x-a)^2 + (y-b)^2} < \delta" /> ならば <InlineMath math="|f(x,y) - L| < \varepsilon" /> となる。経路 <InlineMath math="C_i" /> 上で <InlineMath math="(a, b)" /> に十分近い点は、この条件をみたすので <InlineMath math="|f - L| < \varepsilon" /> である。したがって、どちらの経路に沿っても極限値は <InlineMath math="L" /> に等しく、異なる極限値をもつことはない。これは仮定に反する。</p>
+                <p><InlineMath math="\displaystyle \lim_{(x,y) \to (a,b)} f(x,y) = L" /> が存在すると仮定する。任意の <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < \sqrt{(x-a)^2 + (y-b)^2} < \delta" /> ならば <InlineMath math="|f(x,y) - L| < \varepsilon" /> となる。経路 <InlineMath math="C_i" /> 上で <InlineMath math="(a, b)" /> に十分近い点は、この条件をみたすので <InlineMath math="|f - L| < \varepsilon" /> である。したがって、どちらの経路に沿っても極限値は <InlineMath math="L" /> に等しく、異なる極限値をもつことはない。これは仮定に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -121,7 +121,7 @@ export default function MultivariableLimitContinuity() {
                 <BlockMath math="f(x, x) = \frac{x \cdot x}{x^2 + x^2} = \frac{x^2}{2x^2} = \frac{1}{2}" />
                 <p className="leading-relaxed mt-2">
                     x 軸・y 軸方向では <InlineMath math="0" /> に近づくが、直線 <InlineMath math="y = x" /> に沿うと <InlineMath math="\frac{1}{2}" /> に近づく。
-                    異なる経路で異なる極限値が得られたため、<InlineMath math="\lim_{(x,y)\to(0,0)} f(x,y)" /> は<strong>存在しない</strong>。
+                    異なる経路で異なる極限値が得られたため、<InlineMath math="\displaystyle \lim_{(x,y)\to(0,0)} f(x,y)" /> は<strong>存在しない</strong>。
                 </p>
                 <p className="leading-relaxed mt-2">
                     この例は、「座標軸方向の極限を調べただけでは不十分」という教訓を与えてくれる。
@@ -133,7 +133,7 @@ export default function MultivariableLimitContinuity() {
             </p>
 
             <ContentBox type="example" title="Example 4.1-4 (すべての直線に沿って極限が存在するが極限は存在しない例)">
-                <p><InlineMath math="f(x,y) = \dfrac{xy^2}{x^2 + y^4}" /> <InlineMath math="((x,y) \neq (0,0))" /> を考える。直線 <InlineMath math="x = my" /> に沿っては <InlineMath math="f(my, y) = \dfrac{my^3}{m^2y^2 + y^4} = \dfrac{my}{m^2 + y^2} \to 0" />（<InlineMath math="m \neq 0" />）、軸 <InlineMath math="x = 0" /> および <InlineMath math="y = 0" /> に沿っては <InlineMath math="f \equiv 0" /> である。一方、放物線 <InlineMath math="x = y^2" /> に沿うと <InlineMath math="f(y^2, y) = \dfrac{y^4}{2y^4} = \dfrac{1}{2}" /> であるから、Proposition 4.1-1 より <InlineMath math="\lim_{(x,y) \to (0,0)} f" /> は存在しない。</p>
+                <p><InlineMath math="f(x,y) = \dfrac{xy^2}{x^2 + y^4}" /> <InlineMath math="((x,y) \neq (0,0))" /> を考える。直線 <InlineMath math="x = my" /> に沿っては <InlineMath math="f(my, y) = \dfrac{my^3}{m^2y^2 + y^4} = \dfrac{my}{m^2 + y^2} \to 0" />（<InlineMath math="m \neq 0" />）、軸 <InlineMath math="x = 0" /> および <InlineMath math="y = 0" /> に沿っては <InlineMath math="f \equiv 0" /> である。一方、放物線 <InlineMath math="x = y^2" /> に沿うと <InlineMath math="f(y^2, y) = \dfrac{y^4}{2y^4} = \dfrac{1}{2}" /> であるから、Proposition 4.1-1 より <InlineMath math="\displaystyle \lim_{(x,y) \to (0,0)} f" /> は存在しない。</p>
             </ContentBox>
 
             <p>
@@ -164,7 +164,7 @@ export default function MultivariableLimitContinuity() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-5 (連続性の判定)">
-                <p><InlineMath math="f(x,y) = \dfrac{x^2y}{x^2 + y^2}" /> <InlineMath math="((x,y) \neq (0,0))" />、<InlineMath math="f(0,0) = 0" /> は、Example 4.1-1 より <InlineMath math="\lim_{(x,y) \to (0,0)} f = 0 = f(0,0)" /> なので原点で連続である。一方 <InlineMath math="g(x,y) = \dfrac{xy}{x^2 + y^2}" /> <InlineMath math="((x,y) \neq (0,0))" />、<InlineMath math="g(0,0) = 0" /> では、直線 <InlineMath math="y = x" /> に沿って <InlineMath math="g = \dfrac{1}{2}" /> であり、極限が存在しないので原点で連続でない。</p>
+                <p><InlineMath math="f(x,y) = \dfrac{x^2y}{x^2 + y^2}" /> <InlineMath math="((x,y) \neq (0,0))" />、<InlineMath math="f(0,0) = 0" /> は、Example 4.1-1 より <InlineMath math="\displaystyle \lim_{(x,y) \to (0,0)} f = 0 = f(0,0)" /> なので原点で連続である。一方 <InlineMath math="g(x,y) = \dfrac{xy}{x^2 + y^2}" /> <InlineMath math="((x,y) \neq (0,0))" />、<InlineMath math="g(0,0) = 0" /> では、直線 <InlineMath math="y = x" /> に沿って <InlineMath math="g = \dfrac{1}{2}" /> であり、極限が存在しないので原点で連続でない。</p>
             </ContentBox>
 
             <p>

@@ -65,7 +65,7 @@ export default function Exercises2_5_Chapter2() {
                     <p><InlineMath math="\mathbb{R}" /> の通常の位相について、<InlineMath math="\mathbb{Q}" /> は稠密であり、<InlineMath math="\mathbb{Z}" /> は疎集合であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbb{Q}" /> は稠密：<InlineMath math="\mathbb{R}" /> の空でない開集合は開区間を含み、開区間は有理数を含む（有理数の稠密性）。よって Proposition 2.3-1 より、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> で稠密である。</p>
-                        <p className="mt-2"><InlineMath math="\mathbb{Z}" /> は疎集合：<InlineMath math="\mathbb{R} \setminus \mathbb{Z} = \bigcup_{n \in \mathbb{Z}} (n, n + 1)" /> は開集合なので、<InlineMath math="\mathbb{Z}" /> は閉集合であり <InlineMath math="\overline{\mathbb{Z}} = \mathbb{Z}" /> である（Proposition 2.2-1）。<InlineMath math="\mathbb{Z}" /> は空でない開区間を含まないので、<InlineMath math="\mathrm{Int}(\overline{\mathbb{Z}}) = \mathrm{Int}(\mathbb{Z}) = \emptyset" /> である。よって Definition 2.3-1 より <InlineMath math="\mathbb{Z}" /> は疎集合である。</p>
+                        <p className="mt-2"><InlineMath math="\mathbb{Z}" /> は疎集合：<InlineMath math="\displaystyle \mathbb{R} \setminus \mathbb{Z} = \bigcup_{n \in \mathbb{Z}} (n, n + 1)" /> は開集合なので、<InlineMath math="\mathbb{Z}" /> は閉集合であり <InlineMath math="\overline{\mathbb{Z}} = \mathbb{Z}" /> である（Proposition 2.2-1）。<InlineMath math="\mathbb{Z}" /> は空でない開区間を含まないので、<InlineMath math="\mathrm{Int}(\overline{\mathbb{Z}}) = \mathrm{Int}(\mathbb{Z}) = \emptyset" /> である。よって Definition 2.3-1 より <InlineMath math="\mathbb{Z}" /> は疎集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -74,7 +74,7 @@ export default function Exercises2_5_Chapter2() {
                     <ExerciseSolution>
                         <p>Definition 2.4-1 より、<InlineMath math="V" /> が <InlineMath math="x" /> の近傍であるとは、<InlineMath math="x \in W \subset V" /> をみたす開集合 <InlineMath math="W" /> が存在することである。</p>
                         <p className="mt-2">(<InlineMath math="\Rightarrow" />) <InlineMath math="U" /> が開集合ならば、各 <InlineMath math="x \in U" /> について <InlineMath math="W = U" /> とすれば <InlineMath math="x \in W \subset U" /> であるから、<InlineMath math="U" /> は <InlineMath math="x" /> の近傍である。</p>
-                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) 各 <InlineMath math="x \in U" /> について <InlineMath math="U" /> が <InlineMath math="x" /> の近傍であるとする。すると、<InlineMath math="x \in W_x \subset U" /> をみたす開集合 <InlineMath math="W_x" /> がある。このとき <InlineMath math="U = \bigcup_{x \in U} W_x" /> であり、開集合の和集合は開集合であるから、<InlineMath math="U" /> は開集合である。</p>
+                        <p className="mt-2">(<InlineMath math="\Leftarrow" />) 各 <InlineMath math="x \in U" /> について <InlineMath math="U" /> が <InlineMath math="x" /> の近傍であるとする。すると、<InlineMath math="x \in W_x \subset U" /> をみたす開集合 <InlineMath math="W_x" /> がある。このとき <InlineMath math="\displaystyle U = \bigcup_{x \in U} W_x" /> であり、開集合の和集合は開集合であるから、<InlineMath math="U" /> は開集合である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

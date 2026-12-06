@@ -182,7 +182,7 @@ export default function TaylorsTheorem() {
             </ContentBox>
 
             <ContentBox type="remark" title="無限回の微分可能性と解析性">
-                <p>実数の世界では、&lt;b&gt;テイラー級数が収束しても、元の関数に一致するとは限りません&lt;/b&gt;。何回でも微分できる関数を <InlineMath math="C^{\infty}" /> 関数と呼びますが、<InlineMath math="C^{\infty}" /> 関数の集合の中で、テイラー級数が元の関数に一致する関数だけを特別に&lt;b&gt;解析関数&lt;/b&gt;（analytic function）と呼びます。Example 6.3-6 は、<InlineMath math="C^{\infty}" /> でありながら解析的でない関数の例です。</p>
+                <p>実数の世界では、<b>テイラー級数が収束しても、元の関数に一致するとは限りません</b>。何回でも微分できる関数を <InlineMath math="C^{\infty}" /> 関数と呼びますが、<InlineMath math="C^{\infty}" /> 関数の集合の中で、テイラー級数が元の関数に一致する関数だけを特別に<b>解析関数</b>（analytic function）と呼びます。Example 6.3-6 は、<InlineMath math="C^{\infty}" /> でありながら解析的でない関数の例です。</p>
                 <p className="mt-2">テイラー級数の収束と元の関数との一致は別の問題であり、その扱いは §8.3 の実解析的関数の概念に続きます。また、剰余項を積分で表す形は §11.3 で扱います。</p>
             </ContentBox>
 

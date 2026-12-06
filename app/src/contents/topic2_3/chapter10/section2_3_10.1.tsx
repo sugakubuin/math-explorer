@@ -35,7 +35,7 @@ export default function ImproperIntegralsInfiniteIntervals() {
                     と表す。<br />
                     逆に、この極限が存在しない（無限大に発散する、または振動する）場合、この広義積分は<strong>発散する</strong>という。
                 </p>
-                <p className="mt-4">※ マイナス無限大への積分 <InlineMath math="\int_{-\infty}^b f(x) dx" /> や、両側への積分</p>
+                <p className="mt-4">※ マイナス無限大への積分 <InlineMath math="\displaystyle \int_{-\infty}^b f(x) dx" /> や、両側への積分</p>
                 <BlockMath math="\begin{aligned} \int_{-\infty}^\infty f(x) dx &= \int_{-\infty}^c f(x) dx \\ &\quad + \int_c^\infty f(x) dx \end{aligned}" />
                 <p className="mt-4">（ある点 <InlineMath math="c" /> を挟んでそれぞれが独立して収束する必要がある）についても同様に定義される。</p>
             </ContentBox>
@@ -76,7 +76,7 @@ export default function ImproperIntegralsInfiniteIntervals() {
                     </li>
                 </ul>
                 <p className="mt-4">
-                    <strong>結論：</strong> <InlineMath math="\int_1^\infty \frac{1}{x^p} dx" /> は、<InlineMath math="p > 1" /> のときのみ収束し、<InlineMath math="p \leq 1" /> では発散する。<br />
+                    <strong>結論：</strong> <InlineMath math="\displaystyle \int_1^\infty \frac{1}{x^p} dx" /> は、<InlineMath math="p > 1" /> のときのみ収束し、<InlineMath math="p \leq 1" /> では発散する。<br />
                     （グラフの尻尾の「薄くなり方」が、<InlineMath math="1/x" /> より急激であれば全体の面積は有限に収まり、緩やかであればチリも積もって無限大に発散してしまうことを示している）
                 </p>
             </ContentBox>
@@ -88,7 +88,7 @@ export default function ImproperIntegralsInfiniteIntervals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.1-3 (振動による発散)">
-                <p><InlineMath math="\int_0^R\sin x\,dx = 1 - \cos R" /> は、<InlineMath math="R \to \infty" /> で <InlineMath math="0" /> と <InlineMath math="2" /> の間を振動し、極限をもたない。したがって <InlineMath math="\int_0^{\infty}\sin x\,dx" /> は発散する。被積分関数は有界であるが、正負の面積が打ち消し合っても収束には至らない。</p>
+                <p><InlineMath math="\displaystyle \int_0^R\sin x\,dx = 1 - \cos R" /> は、<InlineMath math="R \to \infty" /> で <InlineMath math="0" /> と <InlineMath math="2" /> の間を振動し、極限をもたない。したがって <InlineMath math="\displaystyle \int_0^{\infty}\sin x\,dx" /> は発散する。被積分関数は有界であるが、正負の面積が打ち消し合っても収束には至らない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -96,15 +96,15 @@ export default function ImproperIntegralsInfiniteIntervals() {
             <h2 className="text-2xl font-bold mt-8 mb-6">絶対収束と条件収束</h2>
 
             <ContentBox type="lemma" title="Lemma 10.1-1 (広義積分のコーシー条件)">
-                <p><InlineMath math="f" /> が各 <InlineMath math="[a, R]" /> で可積分であるとする。広義積分 <InlineMath math="\int_a^{\infty}f(x)\,dx" /> が収束することは、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="R_0" /> が存在し、<InlineMath math="R' > R \ge R_0" /> ならば</p>
+                <p><InlineMath math="f" /> が各 <InlineMath math="[a, R]" /> で可積分であるとする。広義積分 <InlineMath math="\displaystyle \int_a^{\infty}f(x)\,dx" /> が収束することは、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="R_0" /> が存在し、<InlineMath math="R' > R \ge R_0" /> ならば</p>
                 <BlockMath math="\left|\int_R^{R'}f(x)\,dx\right| < \varepsilon" />
                 <p className="mt-2">となることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="F(R) = \int_a^Rf" /> とおくと、<InlineMath math="\int_R^{R'}f = F(R') - F(R)" /> である。収束するならば、<InlineMath math="F(R) \to L" /> であるから、<InlineMath math="R, R' \ge R_0" /> のとき</p>
+                <p><InlineMath math="\displaystyle F(R) = \int_a^Rf" /> とおくと、<InlineMath math="\displaystyle \int_R^{R'}f = F(R') - F(R)" /> である。収束するならば、<InlineMath math="F(R) \to L" /> であるから、<InlineMath math="R, R' \ge R_0" /> のとき</p>
                 <BlockMath math="|F(R') - F(R)| \le |F(R') - L| + |L - F(R)| < \varepsilon" />
-                <p className="mt-2">である。逆に条件が成り立つとする。<InlineMath math="R_n \to \infty" /> をみたす任意の数列に対して、<InlineMath math="\{F(R_n)\}" /> はコーシー列であるから、実数の完備性（Theorem 3.3-1）により収束する。別の数列 <InlineMath math="R_n' \to \infty" /> に対しても収束し、2つの数列を交互に並べた数列も同じ理由で収束するので、2つの極限は一致する。したがって極限 <InlineMath math="\lim_{R \to \infty}F(R)" /> が存在する。</p>
+                <p className="mt-2">である。逆に条件が成り立つとする。<InlineMath math="R_n \to \infty" /> をみたす任意の数列に対して、<InlineMath math="\{F(R_n)\}" /> はコーシー列であるから、実数の完備性（Theorem 3.3-1）により収束する。別の数列 <InlineMath math="R_n' \to \infty" /> に対しても収束し、2つの数列を交互に並べた数列も同じ理由で収束するので、2つの極限は一致する。したがって極限 <InlineMath math="\displaystyle \lim_{R \to \infty}F(R)" /> が存在する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -116,14 +116,14 @@ export default function ImproperIntegralsInfiniteIntervals() {
 
             <ContentBox type="definition" title="Definition 10.1-2 (広義積分の絶対収束と条件収束)">
                 <p>
-                    広義積分 <InlineMath math="\int_a^\infty f(x) dx" /> について、
+                    広義積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> について、
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
-                        関数 <InlineMath math="f(x)" /> の絶対値をとった広義積分 <InlineMath math="\int_a^\infty |f(x)| dx" /> が収束するとき、元の積分は<strong>絶対収束する</strong>という。
+                        関数 <InlineMath math="f(x)" /> の絶対値をとった広義積分 <InlineMath math="\displaystyle \int_a^\infty |f(x)| dx" /> が収束するとき、元の積分は<strong>絶対収束する</strong>という。
                     </li>
                     <li>
-                        元の積分 <InlineMath math="\int_a^\infty f(x) dx" /> は収束するが、絶対値の積分 <InlineMath math="\int_a^\infty |f(x)| dx" /> は発散するとき、元の積分は<strong>条件収束する</strong>という。
+                        元の積分 <InlineMath math="\displaystyle \int_a^\infty f(x) dx" /> は収束するが、絶対値の積分 <InlineMath math="\displaystyle \int_a^\infty |f(x)| dx" /> は発散するとき、元の積分は<strong>条件収束する</strong>という。
                     </li>
                 </ul>
             </ContentBox>
@@ -135,18 +135,18 @@ export default function ImproperIntegralsInfiniteIntervals() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="|f|" /> の広義積分が収束するので、Lemma 10.1-1 により <InlineMath math="R_0" /> が存在し、<InlineMath math="R' > R \ge R_0" /> ならば <InlineMath math="\int_R^{R'}|f(x)|\,dx < \varepsilon" /> となる。絶対値不等式（Proposition 9.3-4）により、このとき</p>
+                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="|f|" /> の広義積分が収束するので、Lemma 10.1-1 により <InlineMath math="R_0" /> が存在し、<InlineMath math="R' > R \ge R_0" /> ならば <InlineMath math="\displaystyle \int_R^{R'}|f(x)|\,dx < \varepsilon" /> となる。絶対値不等式（Proposition 9.3-4）により、このとき</p>
                 <BlockMath math="\left|\int_R^{R'}f(x)\,dx\right| \le \int_R^{R'}|f(x)|\,dx < \varepsilon" />
-                <p className="mt-2">である。再び Lemma 10.1-1 により、<InlineMath math="\int_a^{\infty}f(x)\,dx" /> は収束する。</p>
+                <p className="mt-2">である。再び Lemma 10.1-1 により、<InlineMath math="\displaystyle \int_a^{\infty}f(x)\,dx" /> は収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.1-4 (絶対収束の確認)">
-                <p><InlineMath math="\int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は、</p>
+                <p><InlineMath math="\displaystyle \int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は、</p>
                 <BlockMath math="\left|\dfrac{\sin x}{x^2}\right| \le \dfrac{1}{x^2}" />
-                <p className="mt-2">であり、<InlineMath math="\int_1^{\infty}\frac{dx}{x^2} = 1" /> は収束するので、比較判定法（Theorem 10.3-1）により絶対収束する。Proposition 10.1-1 により、<InlineMath math="\int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は収束する。</p>
+                <p className="mt-2">であり、<InlineMath math="\displaystyle \int_1^{\infty}\frac{dx}{x^2} = 1" /> は収束するので、比較判定法（Theorem 10.3-1）により絶対収束する。Proposition 10.1-1 により、<InlineMath math="\displaystyle \int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は収束する。</p>
             </ContentBox>
 
 

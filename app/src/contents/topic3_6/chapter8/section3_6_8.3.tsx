@@ -30,9 +30,9 @@ export default function MotivationForWeakFormulation() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 8.3-1 (最小化と弱形式の同値性)">
-                <p><InlineMath math="E[v] = \int_\Omega\big(\frac{1}{2}|\nabla v|^2 - fv\big)\,dx" /> とする。<InlineMath math="u \in V" /> について、次の 2 条件は同値である。</p>
+                <p><InlineMath math="\displaystyle E[v] = \int_\Omega\big(\frac{1}{2}|\nabla v|^2 - fv\big)\,dx" /> とする。<InlineMath math="u \in V" /> について、次の 2 条件は同値である。</p>
                 <p>(1) すべての <InlineMath math="v \in V" /> について <InlineMath math="E[u] \le E[v]" /> である。</p>
-                <p>(2) すべての <InlineMath math="\eta \in V" /> について <InlineMath math="\int_\Omega\nabla u \cdot \nabla\eta\,dx = \int_\Omega f\eta\,dx" /> である。</p>
+                <p>(2) すべての <InlineMath math="\eta \in V" /> について <InlineMath math="\displaystyle \int_\Omega\nabla u \cdot \nabla\eta\,dx = \int_\Omega f\eta\,dx" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -85,7 +85,7 @@ export default function MotivationForWeakFormulation() {
                 <BlockMath math="u(x_1, x') = \int_0^{x_1}\partial_1u(t, x')\,dt" />
                 <p>である。コーシー＝シュワルツの不等式から</p>
                 <BlockMath math="u(x_1, x')^2 \le x_1\int_0^L(\partial_1u(t, x'))^2\,dt" />
-                <p>である。<InlineMath math="x_1" /> について <InlineMath math="0" /> から <InlineMath math="L" /> まで積分すると <InlineMath math="\int_0^Lx_1\,dx_1 = L^2/2" /> なので</p>
+                <p>である。<InlineMath math="x_1" /> について <InlineMath math="0" /> から <InlineMath math="L" /> まで積分すると <InlineMath math="\displaystyle \int_0^Lx_1\,dx_1 = L^2/2" /> なので</p>
                 <BlockMath math="\int_0^Lu^2\,dx_1 \le \frac{L^2}{2}\int_0^L(\partial_1u)^2\,dt" />
                 <p>である。さらに <InlineMath math="x'" /> について積分し、<InlineMath math="(\partial_1u)^2 \le |\nabla u|^2" /> を使えば結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

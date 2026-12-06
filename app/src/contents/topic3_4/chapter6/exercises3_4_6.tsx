@@ -8,7 +8,7 @@ export default function Exercises3_4_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>次の関数のラプラス変換 <InlineMath math="F(s) = \int_0^\infty f(t)e^{-st}dt" /> を求めよ。</p>
+                    <p>次の関数のラプラス変換 <InlineMath math="\displaystyle F(s) = \int_0^\infty f(t)e^{-st}dt" /> を求めよ。</p>
                     <p>(1) <InlineMath math="f(t) = 3t^2 - 2e^{-t} + 4" /></p>
                     <p>(2) <InlineMath math="f(t) = e^{-2t}\cos 3t" /></p>
                     <p>(3) <InlineMath math="f(t) = \sin^2t" /></p>
@@ -36,7 +36,7 @@ export default function Exercises3_4_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p><InlineMath math="F(s) = \frac{3s + 2}{s(s + 2)}" /> とする。初期値定理と最終値定理を用いて <InlineMath math="f(0)" /> と <InlineMath math="\lim_{t\to\infty}f(t)" /> を求め、逆変換 <InlineMath math="f" /> を求めて確かめよ。</p>
+                    <p><InlineMath math="F(s) = \frac{3s + 2}{s(s + 2)}" /> とする。初期値定理と最終値定理を用いて <InlineMath math="f(0)" /> と <InlineMath math="\displaystyle \lim_{t\to\infty}f(t)" /> を求め、逆変換 <InlineMath math="f" /> を求めて確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="sF(s) = \frac{3s + 2}{s + 2}" /> は <InlineMath math="s \to \infty" /> で 3、<InlineMath math="s \to +0" /> で 1 に収束する。</p>
                         <p className="mt-4">部分分数分解 <InlineMath math="F(s) = \frac{1}{s} + \frac{2}{s + 2}" /> より <InlineMath math="f(t) = 1 + 2e^{-2t}" /> である。<InlineMath math="f(0) = 3" />、<InlineMath math="f(t) \to 1" /> であり、一致する。<InlineMath math="f' = -4e^{-2t}" /> は可積分なので、最終値定理（Proposition 6.2-4 (2)）の仮定は満たされている。</p>
@@ -79,7 +79,7 @@ export default function Exercises3_4_Chapter6() {
                         <p>積分項は <InlineMath math="t" /> と <InlineMath math="y" /> の畳み込みなので、畳み込み定理（Theorem 6.2-1）と <InlineMath math="\mathcal{L}[t] = 1/s^2" /> より</p>
                         <BlockMath math="Y + \frac{Y}{s^2} = \frac{1}{s}" />
                         <p>である。よって <InlineMath math="Y = \frac{s}{s^2 + 1}" /> であり、レルヒの定理（Proposition 6.1-1）と連続性から <InlineMath math="y(t) = \cos t" /> に限る。</p>
-                        <p className="mt-4">検算：部分積分により <InlineMath math="\int_0^t(t - \tau)\cos\tau\,d\tau = \big[(t - \tau)\sin\tau\big]_0^t + \int_0^t\sin\tau\,d\tau = 1 - \cos t" /> なので、左辺は <InlineMath math="\cos t + 1 - \cos t = 1" /> である。</p>
+                        <p className="mt-4">検算：部分積分により <InlineMath math="\displaystyle \int_0^t(t - \tau)\cos\tau\,d\tau = \big[(t - \tau)\sin\tau\big]_0^t + \int_0^t\sin\tau\,d\tau = 1 - \cos t" /> なので、左辺は <InlineMath math="\cos t + 1 - \cos t = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -88,7 +88,7 @@ export default function Exercises3_4_Chapter6() {
                     <p>(1) 伝達関数 <InlineMath math="G" /> とインパルス応答 <InlineMath math="g" /> を求め、BIBO 安定かどうかを判定せよ。また <InlineMath math="\|g\|_1" /> を求めよ。</p>
                     <p>(2) 単位ステップ入力 <InlineMath math="u = H" /> に対する出力を求め、その定常値が <InlineMath math="G(0)" /> に等しいことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="G(s) = \frac{1}{s^2 + 3s + 2} = \frac{1}{s + 1} - \frac{1}{s + 2}" /> なので <InlineMath math="g(t) = e^{-t} - e^{-2t}" /> である。極 <InlineMath math="-1" />、<InlineMath math="-2" /> の実部は負なので、Theorem 6.5-1 より BIBO 安定である。<InlineMath math="t \ge 0" /> で <InlineMath math="g \ge 0" /> なので <InlineMath math="\|g\|_1 = \int_0^\infty(e^{-t} - e^{-2t})dt = 1 - \frac{1}{2} = \frac{1}{2}" /> である。</p>
+                        <p>(1) <InlineMath math="G(s) = \frac{1}{s^2 + 3s + 2} = \frac{1}{s + 1} - \frac{1}{s + 2}" /> なので <InlineMath math="g(t) = e^{-t} - e^{-2t}" /> である。極 <InlineMath math="-1" />、<InlineMath math="-2" /> の実部は負なので、Theorem 6.5-1 より BIBO 安定である。<InlineMath math="t \ge 0" /> で <InlineMath math="g \ge 0" /> なので <InlineMath math="\displaystyle \|g\|_1 = \int_0^\infty(e^{-t} - e^{-2t})dt = 1 - \frac{1}{2} = \frac{1}{2}" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="Y = \frac{1}{s(s + 1)(s + 2)}" /> であり、ヘヴィサイドの展開定理（<InlineMath math="Q' = 3s^2 + 6s + 2" />）から</p>
                         <BlockMath math="y(t) = \frac{1}{2} - e^{-t} + \frac{1}{2}e^{-2t}" />
                         <p>である。<InlineMath math="t \to \infty" /> で <InlineMath math="y \to 1/2 = G(0)" /> である。<InlineMath math="y' = g \ge 0" /> より <InlineMath math="y" /> は単調増加で <InlineMath math="0 \le y < 1/2" /> であり、BIBO の評価 <InlineMath math="\sup|y| \le \|g\|_1\sup|u| = 1/2" /> とも整合する。</p>
@@ -109,7 +109,7 @@ export default function Exercises3_4_Chapter6() {
                         <p>である。右辺は <InlineMath math="0 < t \le 1" /> で <InlineMath math="Ke^{|s|}" /> 以下、<InlineMath math="t > 1" /> で <InlineMath math="Me^{(\alpha - s)t}" /> 以下の関数の積分なので有限である。</p>
                         <p className="mt-4"><b>Step 2（積分順序の交換）</b>：Step 1 よりフビニの定理が使え、</p>
                         <BlockMath math="\begin{aligned} \int_s^\infty F(u)\,du &= \int_0^\infty f(t)\int_s^\infty e^{-ut}\,du\,dt \\ &= \int_0^\infty\frac{f(t)}{t}e^{-st}\,dt \end{aligned}" />
-                        <p>である（<InlineMath math="t > 0" /> で <InlineMath math="\int_s^\infty e^{-ut}du = e^{-st}/t" />）。</p>
+                        <p>である（<InlineMath math="t > 0" /> で <InlineMath math="\displaystyle \int_s^\infty e^{-ut}du = e^{-st}/t" />）。</p>
                         <p className="mt-4"><b>Step 3（応用）</b>：<InlineMath math="f(t) = \sin t" /> は指数位数 0 で、<InlineMath math="|\sin t/t| \le 1" /> である。<InlineMath math="s > 0" /> で</p>
                         <BlockMath math="\mathcal{L}\Big[\frac{\sin t}{t}\Big](s) = \int_s^\infty\frac{du}{u^2 + 1} = \frac{\pi}{2} - \arctan s = \arctan\frac{1}{s}" />
                         <p>である。</p>
@@ -123,12 +123,12 @@ export default function Exercises3_4_Chapter6() {
                     <BlockMath math="F(s) = \frac{1}{1 - e^{-sT}}\int_0^Tf(t)e^{-st}\,dt" />
                     <p>(2) <InlineMath math="T = 2" /> で、<InlineMath math="0 \le t < 1" /> では <InlineMath math="f = 1" />、<InlineMath math="1 \le t < 2" /> では <InlineMath math="f = -1" /> となる矩形波について、<InlineMath math="F(s) = \frac{1}{s}\tanh\frac{s}{2}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（絶対収束）</b>：<InlineMath math="c = \int_0^T|f|" /> とし、<InlineMath math="\sigma = \mathrm{Re}\,s > 0" /> とする。周期性から</p>
+                        <p><b>Step 1（絶対収束）</b>：<InlineMath math="\displaystyle c = \int_0^T|f|" /> とし、<InlineMath math="\sigma = \mathrm{Re}\,s > 0" /> とする。周期性から</p>
                         <BlockMath math="\begin{aligned} \int_{nT}^{(n+1)T}|f(t)|e^{-\sigma t}\,dt &\le e^{-\sigma nT}\int_0^T|f(\tau)|\,d\tau \\ &= ce^{-\sigma nT} \end{aligned}" />
-                        <p>であり、<InlineMath math="\sum_nce^{-\sigma nT} < \infty" /> なので <InlineMath math="\int_0^\infty|f|e^{-\sigma t} < \infty" /> である。</p>
+                        <p>であり、<InlineMath math="\displaystyle \sum_nce^{-\sigma nT} < \infty" /> なので <InlineMath math="\displaystyle \int_0^\infty|f|e^{-\sigma t} < \infty" /> である。</p>
                         <p className="mt-4"><b>Step 2（区間ごとの和）</b>：絶対収束するので、積分を区間 <InlineMath math="[nT, (n+1)T]" /> の和に分けられる。<InlineMath math="t = \tau + nT" /> と置換し、周期性 <InlineMath math="f(\tau + nT) = f(\tau)" /> を使うと</p>
                         <BlockMath math="F(s) = \sum_{n=0}^{\infty}e^{-snT}\int_0^Tf(\tau)e^{-s\tau}\,d\tau" />
-                        <p>である。<InlineMath math="|e^{-sT}| = e^{-\sigma T} < 1" /> なので、等比級数の和 <InlineMath math="\sum_n e^{-snT} = 1/(1 - e^{-sT})" /> から (1) を得る。</p>
+                        <p>である。<InlineMath math="|e^{-sT}| = e^{-\sigma T} < 1" /> なので、等比級数の和 <InlineMath math="\displaystyle \sum_n e^{-snT} = 1/(1 - e^{-sT})" /> から (1) を得る。</p>
                         <p className="mt-4"><b>Step 3（矩形波）</b>：</p>
                         <BlockMath math="\begin{aligned} \int_0^2f(t)e^{-st}\,dt &= \frac{1 - e^{-s}}{s} - \frac{e^{-s} - e^{-2s}}{s} \\ &= \frac{(1 - e^{-s})^2}{s} \end{aligned}" />
                         <p>なので、<InlineMath math="1 - e^{-2s} = (1 - e^{-s})(1 + e^{-s})" /> を使って</p>

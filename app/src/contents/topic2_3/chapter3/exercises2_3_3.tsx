@@ -8,7 +8,7 @@ export default function Exercises2_3_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>数列 <InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束することの定義を述べよ。また、<InlineMath math="\lim_{n \to \infty} \frac{2n + 1}{n + 1} = 2" /> を定義に従って示せ。</p>
+                    <p>数列 <InlineMath math="\{a_n\}" /> が <InlineMath math="\alpha" /> に収束することの定義を述べよ。また、<InlineMath math="\displaystyle \lim_{n \to \infty} \frac{2n + 1}{n + 1} = 2" /> を定義に従って示せ。</p>
                     <ExerciseSolution>
                         <p>任意の <InlineMath math="\varepsilon > 0" /> に対して、ある <InlineMath math="N" /> が存在し、<InlineMath math="n \geq N" /> ならば <InlineMath math="|a_n - \alpha| < \varepsilon" /> となるとき、<InlineMath math="\{a_n\}" /> は <InlineMath math="\alpha" /> に収束するという（Definition 3.1-1）。</p>
                         <p className="mt-2"><InlineMath math="\left|\frac{2n + 1}{n + 1} - 2\right| = \frac{1}{n + 1} < \frac{1}{n}" /> である。<InlineMath math="\varepsilon > 0" /> に対してアルキメデスの原理で <InlineMath math="N > \frac{1}{\varepsilon}" /> をとれば、<InlineMath math="n \geq N" /> で <InlineMath math="\frac{1}{n} \leq \frac{1}{N} < \varepsilon" /> である（Example 3.1-1）。</p>
@@ -36,7 +36,7 @@ export default function Exercises2_3_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p><InlineMath math="\lim_{n \to \infty} \frac{3n^2 + 1}{n^2 + 2} = 3" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法で示せ。</p>
+                    <p><InlineMath math="\displaystyle \lim_{n \to \infty} \frac{3n^2 + 1}{n^2 + 2} = 3" /> を、<InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法で示せ。</p>
                     <ExerciseSolution>
                         <BlockMath math="\left|\frac{3n^2 + 1}{n^2 + 2} - 3\right| = \frac{5}{n^2 + 2} < \frac{5}{n^2} \leq \frac{5}{n}" />
                         <p className="mt-2">である。<InlineMath math="\varepsilon > 0" /> に対して、アルキメデスの原理（Theorem 2.4-1）より <InlineMath math="N > \frac{5}{\varepsilon}" /> となる自然数 <InlineMath math="N" /> をとる。<InlineMath math="n \geq N" /> ならば <InlineMath math="\frac{5}{n} \leq \frac{5}{N} < \varepsilon" /> である（Definition 3.1-1）。</p>
@@ -53,9 +53,9 @@ export default function Exercises2_3_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={6}>
                     <p>次の級数の収束・発散を判定せよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\sum_{n=1}^\infty \frac{n}{2^n}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\sum_{n=2}^\infty \frac{1}{n\ln n}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n}}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \sum_{n=2}^\infty \frac{1}{n\ln n}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n}}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\frac{a_{n+1}}{a_n} = \frac{n + 1}{2n} \to \frac{1}{2} < 1" /> なので、比判定法（Theorem 3.5-2）より収束する。</p>
                         <p className="mt-4">(2) <InlineMath math="a_n = \frac{1}{n\ln n}" /> は正で単調減少である。凝集判定法（Theorem 3.5-3）より、<InlineMath math="\sum 2^ka_{2^k} = \sum \frac{2^k}{2^kk\ln 2} = \frac{1}{\ln 2}\sum \frac{1}{k}" /> の収束と同値である。これは調和級数で発散するので、元の級数も発散する。</p>
@@ -92,7 +92,7 @@ export default function Exercises2_3_Chapter3() {
                     <p>正項級数 <InlineMath math="\sum a_n" /> について、ある <InlineMath math="N" /> と <InlineMath math="0 < r < 1" /> があって <InlineMath math="n \geq N" /> で <InlineMath math="\frac{a_{n+1}}{a_n} \leq r" /> ならば、<InlineMath math="\sum a_n" /> は収束することを、比較判定法を用いて示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="n \geq N" /> について <InlineMath math="a_n \leq a_Nr^{n-N}" /> を帰納法で示す。<InlineMath math="n = N" /> では等号で成り立つ。<InlineMath math="n" /> で成り立てば <InlineMath math="a_{n+1} \leq ra_n \leq a_Nr^{n+1-N}" /> である。</p>
-                        <p className="mt-2"><InlineMath math="\sum_{n=N}^\infty a_Nr^{n-N} = \frac{a_N}{1 - r}" /> は公比 <InlineMath math="r" /> の等比級数で収束する（Example 3.5-1）。比較判定法（Theorem 3.5-2）より <InlineMath math="\sum_{n=N}^\infty a_n" /> は収束し、有限個の項 <InlineMath math="a_1, \ldots, a_{N-1}" /> を加えても収束は変わらない。</p>
+                        <p className="mt-2"><InlineMath math="\displaystyle \sum_{n=N}^\infty a_Nr^{n-N} = \frac{a_N}{1 - r}" /> は公比 <InlineMath math="r" /> の等比級数で収束する（Example 3.5-1）。比較判定法（Theorem 3.5-2）より <InlineMath math="\displaystyle \sum_{n=N}^\infty a_n" /> は収束し、有限個の項 <InlineMath math="a_1, \ldots, a_{N-1}" /> を加えても収束は変わらない。</p>
                         <p className="mt-2">極限 <InlineMath math="\lim \frac{a_{n+1}}{a_n} = L < 1" /> が存在する場合は、<InlineMath math="r = \frac{L + 1}{2}" /> とおけばある番号以降で <InlineMath math="\frac{a_{n+1}}{a_n} < r" /> となるので、比判定法が得られる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

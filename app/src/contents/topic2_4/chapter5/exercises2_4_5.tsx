@@ -84,8 +84,8 @@ export default function Exercises2_4_Chapter5() {
                 <ExerciseProblem chapterId="5" number={8}>
                     <p><InlineMath math="\mathbb{N}" /> の有限部分集合全体の集合 <InlineMath math="\mathcal{F}" /> は可算無限であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\Phi: \mathcal{F} \to \mathbb{N}" /> を <InlineMath math="\Phi(S) = \sum_{k \in S} 2^k" />（<InlineMath math="\Phi(\emptyset) = 0" />）で定める。<InlineMath math="S" /> は有限集合なので、和は有限和である。</p>
-                        <p className="mt-2">全単射であることを示す。任意の <InlineMath math="m \in \mathbb{N}" /> は 2 進法でただ一通りに <InlineMath math="m = \sum_{k \in S} 2^k" />（<InlineMath math="S" /> は有限集合）と表される。存在より <InlineMath math="\Phi" /> は全射であり、一意性より単射である。</p>
+                        <p><InlineMath math="\Phi: \mathcal{F} \to \mathbb{N}" /> を <InlineMath math="\displaystyle \Phi(S) = \sum_{k \in S} 2^k" />（<InlineMath math="\Phi(\emptyset) = 0" />）で定める。<InlineMath math="S" /> は有限集合なので、和は有限和である。</p>
+                        <p className="mt-2">全単射であることを示す。任意の <InlineMath math="m \in \mathbb{N}" /> は 2 進法でただ一通りに <InlineMath math="\displaystyle m = \sum_{k \in S} 2^k" />（<InlineMath math="S" /> は有限集合）と表される。存在より <InlineMath math="\Phi" /> は全射であり、一意性より単射である。</p>
                         <p className="mt-2">よって <InlineMath math="\mathcal{F} \sim \mathbb{N}" /> であり、<InlineMath math="\mathcal{F}" /> は可算無限である（Definition 5.2-1）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

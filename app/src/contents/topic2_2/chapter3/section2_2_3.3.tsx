@@ -24,7 +24,7 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f" /> を <InlineMath math="e^x" />、<InlineMath math="\sin x" />、<InlineMath math="\cos x" /> のいずれかとし、<InlineMath math="a = 0" /> のテイラー多項式 <InlineMath math="P_n(x) = \sum_{k=0}^{n} \dfrac{f^{(k)}(0)}{k!}x^k" /> を考える。<InlineMath math="e^x" /> では <InlineMath math="f^{(k)}(0) = 1" />、<InlineMath math="\sin x" /> では <InlineMath math="f^{(k)}(0)" /> は <InlineMath math="0, 1, 0, -1" /> を、<InlineMath math="\cos x" /> では <InlineMath math="1, 0, -1, 0" /> を循環するので、<InlineMath math="P_n" /> は上の級数の第 <InlineMath math="n" /> 部分和（に相当するもの）に一致する。Proposition 3.2-2 より、任意の <InlineMath math="x" /> で剰余項 <InlineMath math="R_n(x) = f(x) - P_n(x)" /> は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束するから、<InlineMath math="P_n(x) \to f(x)" />、すなわち級数は <InlineMath math="f(x)" /> に収束する。</p>
+                <p><InlineMath math="f" /> を <InlineMath math="e^x" />、<InlineMath math="\sin x" />、<InlineMath math="\cos x" /> のいずれかとし、<InlineMath math="a = 0" /> のテイラー多項式 <InlineMath math="\displaystyle P_n(x) = \sum_{k=0}^{n} \dfrac{f^{(k)}(0)}{k!}x^k" /> を考える。<InlineMath math="e^x" /> では <InlineMath math="f^{(k)}(0) = 1" />、<InlineMath math="\sin x" /> では <InlineMath math="f^{(k)}(0)" /> は <InlineMath math="0, 1, 0, -1" /> を、<InlineMath math="\cos x" /> では <InlineMath math="1, 0, -1, 0" /> を循環するので、<InlineMath math="P_n" /> は上の級数の第 <InlineMath math="n" /> 部分和（に相当するもの）に一致する。Proposition 3.2-2 より、任意の <InlineMath math="x" /> で剰余項 <InlineMath math="R_n(x) = f(x) - P_n(x)" /> は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束するから、<InlineMath math="P_n(x) \to f(x)" />、すなわち級数は <InlineMath math="f(x)" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -35,7 +35,7 @@ export default function MaclaurinSeriesConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-1 (展開式の利用)">
-                <p><InlineMath math="e^{-x^2}" /> の展開は、<InlineMath math="e^t" /> の展開に <InlineMath math="t = -x^2" /> を代入して <InlineMath math="1 - x^2 + \dfrac{x^4}{2} - \dfrac{x^6}{6} + \cdots" /> となる。これを項別に積分すると <InlineMath math="\int_0^1 e^{-x^2}dx = 1 - \dfrac{1}{3} + \dfrac{1}{10} - \dfrac{1}{42} + \cdots" /> であり、4項までの和は約 <InlineMath math="0.7429" /> である（初等関数で表せない積分の近似値が得られる）。</p>
+                <p><InlineMath math="e^{-x^2}" /> の展開は、<InlineMath math="e^t" /> の展開に <InlineMath math="t = -x^2" /> を代入して <InlineMath math="1 - x^2 + \dfrac{x^4}{2} - \dfrac{x^6}{6} + \cdots" /> となる。これを項別に積分すると <InlineMath math="\displaystyle \int_0^1 e^{-x^2}dx = 1 - \dfrac{1}{3} + \dfrac{1}{10} - \dfrac{1}{42} + \cdots" /> であり、4項までの和は約 <InlineMath math="0.7429" /> である（初等関数で表せない積分の近似値が得られる）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.3-2 (オイラーの公式の導出)">
@@ -54,10 +54,10 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>幾何級数。<InlineMath math="S_n = \sum_{k=0}^{n} x^k" /> とおくと <InlineMath math="(1 - x)S_n = 1 - x^{n+1}" /> である。<InlineMath math="|x| < 1" /> のとき <InlineMath math="x^{n+1} \to 0" /> であるから <InlineMath math="S_n \to \dfrac{1}{1 - x}" /> である。</p>
+                <p>幾何級数。<InlineMath math="\displaystyle S_n = \sum_{k=0}^{n} x^k" /> とおくと <InlineMath math="(1 - x)S_n = 1 - x^{n+1}" /> である。<InlineMath math="|x| < 1" /> のとき <InlineMath math="x^{n+1} \to 0" /> であるから <InlineMath math="S_n \to \dfrac{1}{1 - x}" /> である。</p>
                 <p className="mt-2">対数関数。<InlineMath math="f(t) = \ln(1 + t)" /> とすると <InlineMath math="f^{(n+1)}(t) = \dfrac{(-1)^n n!}{(1 + t)^{n+1}}" /> であるから、Theorem 3.1-2 より</p>
                 <BlockMath math="R_n(x) = (-1)^n\int_0^x \dfrac{(x - t)^n}{(1 + t)^{n+1}}\,dt" />
-                <p className="mt-2">である。<InlineMath math="0 \leq x \leq 1" /> のとき、<InlineMath math="0 \leq t \leq x" /> で <InlineMath math="\dfrac{1}{(1 + t)^{n+1}} \leq 1" /> であるから <InlineMath math="|R_n(x)| \leq \int_0^x (x - t)^n dt = \dfrac{x^{n+1}}{n + 1} \to 0" /> である。<InlineMath math="-1 < x < 0" /> のとき、<InlineMath math="x \leq t \leq 0" /> に対して <InlineMath math="\dfrac{t - x}{1 + t} \leq |x|" />（<InlineMath math="t(1 + x) \leq 0" /> から従う）であり、<InlineMath math="\dfrac{1}{1 + t} \leq \dfrac{1}{1 + x}" /> であるから、<InlineMath math="|R_n(x)| \leq \displaystyle\int_x^0 \left(\dfrac{t - x}{1 + t}\right)^n\dfrac{dt}{1 + t} \leq \dfrac{|x|^n \cdot |x|}{1 + x} \to 0" /> である。したがって <InlineMath math="-1 < x \leq 1" /> で <InlineMath math="R_n(x) \to 0" /> であり、<InlineMath math="f^{(k)}(0) = (-1)^{k-1}(k - 1)!" /> から主張の展開が得られる。</p>
+                <p className="mt-2">である。<InlineMath math="0 \leq x \leq 1" /> のとき、<InlineMath math="0 \leq t \leq x" /> で <InlineMath math="\dfrac{1}{(1 + t)^{n+1}} \leq 1" /> であるから <InlineMath math="\displaystyle |R_n(x)| \leq \int_0^x (x - t)^n dt = \dfrac{x^{n+1}}{n + 1} \to 0" /> である。<InlineMath math="-1 < x < 0" /> のとき、<InlineMath math="x \leq t \leq 0" /> に対して <InlineMath math="\dfrac{t - x}{1 + t} \leq |x|" />（<InlineMath math="t(1 + x) \leq 0" /> から従う）であり、<InlineMath math="\dfrac{1}{1 + t} \leq \dfrac{1}{1 + x}" /> であるから、<InlineMath math="|R_n(x)| \leq \displaystyle\int_x^0 \left(\dfrac{t - x}{1 + t}\right)^n\dfrac{dt}{1 + t} \leq \dfrac{|x|^n \cdot |x|}{1 + x} \to 0" /> である。したがって <InlineMath math="-1 < x \leq 1" /> で <InlineMath math="R_n(x) \to 0" /> であり、<InlineMath math="f^{(k)}(0) = (-1)^{k-1}(k - 1)!" /> から主張の展開が得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -80,7 +80,7 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="S(x) = \sum_{n=0}^{\infty}\binom{\alpha}{n}x^n" /> とおく。<InlineMath math="\binom{\alpha}{n+1} \Big/ \binom{\alpha}{n} = \dfrac{\alpha - n}{n + 1}" /> より係数の比の絶対値は <InlineMath math="n \to \infty" /> で <InlineMath math="1" /> に収束するから、Proposition 3.3-1 により <InlineMath math="\alpha" /> が非負整数でない限り収束半径は <InlineMath math="1" /> である（非負整数のときは有限和で収束半径は <InlineMath math="\infty" />）。よって <InlineMath math="|x| < 1" /> で <InlineMath math="S" /> は項別微分でき、</p>
+                <p><InlineMath math="\displaystyle S(x) = \sum_{n=0}^{\infty}\binom{\alpha}{n}x^n" /> とおく。<InlineMath math="\binom{\alpha}{n+1} \Big/ \binom{\alpha}{n} = \dfrac{\alpha - n}{n + 1}" /> より係数の比の絶対値は <InlineMath math="n \to \infty" /> で <InlineMath math="1" /> に収束するから、Proposition 3.3-1 により <InlineMath math="\alpha" /> が非負整数でない限り収束半径は <InlineMath math="1" /> である（非負整数のときは有限和で収束半径は <InlineMath math="\infty" />）。よって <InlineMath math="|x| < 1" /> で <InlineMath math="S" /> は項別微分でき、</p>
                 <BlockMath math="S'(x) = \sum_{n=0}^{\infty}(n + 1)\binom{\alpha}{n+1}x^n" />
                 <p className="mt-2">である。<InlineMath math="(n + 1)\binom{\alpha}{n+1} = (\alpha - n)\binom{\alpha}{n}" /> を用いると</p>
                 <BlockMath math="(1 + x)S'(x) = \sum_{n=0}^{\infty}\left[(\alpha - n) + n\right]\binom{\alpha}{n}x^n = \alpha S(x)" />
@@ -113,7 +113,7 @@ export default function MaclaurinSeriesConvergence() {
 
             <ContentBox type="proposition" title="Proposition 3.3-1 (コーシー＝アダマールの公式による収束半径)">
                 <p className="leading-relaxed">
-                    べき級数 <InlineMath math="\sum_{n=0}^{\infty} a_n x^n" /> の収束半径 <InlineMath math="R" /> は、次のいずれかの方法で求められる。
+                    べき級数 <InlineMath math="\displaystyle \sum_{n=0}^{\infty} a_n x^n" /> の収束半径 <InlineMath math="R" /> は、次のいずれかの方法で求められる。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <strong>（1）コーシー＝アダマールの公式：</strong>
@@ -130,7 +130,7 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\rho = \limsup_{n \to \infty}|a_n|^{1/n}" /> とおく。(1) <InlineMath math="|x|\rho < 1" /> のとき、<InlineMath math="|x|\rho < r < 1" /> となる <InlineMath math="r" /> をとると、十分大きい <InlineMath math="n" /> で <InlineMath math="|a_n x^n|^{1/n} < r" />、すなわち <InlineMath math="|a_n x^n| < r^n" /> となり、級数は絶対収束する。<InlineMath math="|x|\rho > 1" /> のとき、無限個の <InlineMath math="n" /> で <InlineMath math="|a_n|^{1/n}|x| > 1" />、すなわち <InlineMath math="|a_n x^n| > 1" /> となるので、一般項が <InlineMath math="0" /> に収束せず、級数は発散する。よって収束半径は <InlineMath math="R = 1/\rho" /> である。</p>
+                <p><InlineMath math="\displaystyle \rho = \limsup_{n \to \infty}|a_n|^{1/n}" /> とおく。(1) <InlineMath math="|x|\rho < 1" /> のとき、<InlineMath math="|x|\rho < r < 1" /> となる <InlineMath math="r" /> をとると、十分大きい <InlineMath math="n" /> で <InlineMath math="|a_n x^n|^{1/n} < r" />、すなわち <InlineMath math="|a_n x^n| < r^n" /> となり、級数は絶対収束する。<InlineMath math="|x|\rho > 1" /> のとき、無限個の <InlineMath math="n" /> で <InlineMath math="|a_n|^{1/n}|x| > 1" />、すなわち <InlineMath math="|a_n x^n| > 1" /> となるので、一般項が <InlineMath math="0" /> に収束せず、級数は発散する。よって収束半径は <InlineMath math="R = 1/\rho" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="\lambda = \lim|a_{n+1}/a_n|" /> が存在するとき、<InlineMath math="\lim|a_n|^{1/n} = \lambda" /> を示せば (1) から従う。<InlineMath math="\lambda" /> が有限のとき、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="N" /> が存在して、<InlineMath math="n \geq N" /> で <InlineMath math="(\lambda - \varepsilon)|a_n| \leq |a_{n+1}| \leq (\lambda + \varepsilon)|a_n|" /> となる。したがって <InlineMath math="n > N" /> で <InlineMath math="|a_N|(\lambda - \varepsilon)^{n-N} \leq |a_n| \leq |a_N|(\lambda + \varepsilon)^{n-N}" /> であり、<InlineMath math="n" /> 乗根をとって <InlineMath math="n \to \infty" /> とすると <InlineMath math="\lambda - \varepsilon \leq \liminf|a_n|^{1/n} \leq \limsup|a_n|^{1/n} \leq \lambda + \varepsilon" /> を得る（下側の評価は <InlineMath math="\lambda > \varepsilon" /> としてよい）。<InlineMath math="\varepsilon" /> は任意であるから <InlineMath math="\lim|a_n|^{1/n} = \lambda" /> である。<InlineMath math="\lambda = \infty" /> の場合も同様に下からの評価で示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -143,7 +143,7 @@ export default function MaclaurinSeriesConvergence() {
 
             <ContentBox type="example" title="Example 3.3-5 (ダランベールの判定法による収束半径の計算)">
                 <p className="leading-relaxed">
-                    <InlineMath math="e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}" /> の収束半径を求める。
+                    <InlineMath math="\displaystyle e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}" /> の収束半径を求める。
                     <InlineMath math="a_n = \frac{1}{n!}" /> であるから、
                 </p>
                 <BlockMath math="\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| = \lim_{n \to \infty} \frac{n!}{(n+1)!} = \lim_{n \to \infty} \frac{1}{n+1} = 0" />
@@ -158,7 +158,7 @@ export default function MaclaurinSeriesConvergence() {
 
             <ContentBox type="example" title="Example 3.3-6 (様々な収束半径)">
                 <p><InlineMath math="\ln(1 + x)" /> の展開では <InlineMath math="\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n}{n + 1} \to 1" /> より <InlineMath math="R = 1" />、<InlineMath math="\sum n!\,x^n" /> では <InlineMath math="\left|\dfrac{a_{n+1}}{a_n}\right| = n + 1 \to \infty" /> より <InlineMath math="R = 0" /> である。</p>
-                <p className="mt-2"><InlineMath math="\dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^n x^{2n}" /> では、奇数次の係数が <InlineMath math="0" /> で比の判定法は使えないが、<InlineMath math="|a_n|^{1/n}" /> の上極限は <InlineMath math="1" /> であるから、コーシー＝アダマールの公式より <InlineMath math="R = 1" /> である。実数全体で滑らかな関数でも収束半径が <InlineMath math="1" /> に制限されることがある。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle \dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^n x^{2n}" /> では、奇数次の係数が <InlineMath math="0" /> で比の判定法は使えないが、<InlineMath math="|a_n|^{1/n}" /> の上極限は <InlineMath math="1" /> であるから、コーシー＝アダマールの公式より <InlineMath math="R = 1" /> である。実数全体で滑らかな関数でも収束半径が <InlineMath math="1" /> に制限されることがある。</p>
             </ContentBox>
 
             <p>

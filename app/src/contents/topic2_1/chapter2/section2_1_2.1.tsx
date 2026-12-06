@@ -160,7 +160,7 @@ export default function LinearIndependenceAndDependence() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>（<InlineMath math="\Rightarrow" />）自明でない線形関係式 <InlineMath math="c_1\boldsymbol{v}_1+\dots+c_n\boldsymbol{v}_n=\boldsymbol{0}" /> をとり、<InlineMath math="c_i\neq 0" /> となる <InlineMath math="i" /> を1つ選ぶ。この式を <InlineMath math="\boldsymbol{v}_i" /> について解くと <InlineMath math="\boldsymbol{v}_i=-\sum_{j\neq i}(c_j/c_i)\boldsymbol{v}_j" /> を得る。（<InlineMath math="\Leftarrow" />）<InlineMath math="\boldsymbol{v}_i=\sum_{j\neq i}a_j\boldsymbol{v}_j" /> と表せるなら、移項して <InlineMath math="\boldsymbol{v}_i" /> の係数が <InlineMath math="1\neq 0" /> の線形関係式 <InlineMath math="\sum_{j\neq i}a_j\boldsymbol{v}_j-\boldsymbol{v}_i=\boldsymbol{0}" /> を得る。これは自明でない線形関係であり、線形従属である。</p>
+                <p>（<InlineMath math="\Rightarrow" />）自明でない線形関係式 <InlineMath math="c_1\boldsymbol{v}_1+\dots+c_n\boldsymbol{v}_n=\boldsymbol{0}" /> をとり、<InlineMath math="c_i\neq 0" /> となる <InlineMath math="i" /> を1つ選ぶ。この式を <InlineMath math="\boldsymbol{v}_i" /> について解くと <InlineMath math="\displaystyle \boldsymbol{v}_i=-\sum_{j\neq i}(c_j/c_i)\boldsymbol{v}_j" /> を得る。（<InlineMath math="\Leftarrow" />）<InlineMath math="\displaystyle \boldsymbol{v}_i=\sum_{j\neq i}a_j\boldsymbol{v}_j" /> と表せるなら、移項して <InlineMath math="\boldsymbol{v}_i" /> の係数が <InlineMath math="1\neq 0" /> の線形関係式 <InlineMath math="\displaystyle \sum_{j\neq i}a_j\boldsymbol{v}_j-\boldsymbol{v}_i=\boldsymbol{0}" /> を得る。これは自明でない線形関係であり、線形従属である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

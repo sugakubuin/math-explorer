@@ -29,7 +29,7 @@ export default function Exercises3_4_Chapter4() {
                         <p>(1) 部分積分（境界項は <InlineMath math="x\phi(x) \to 0" /> と原点での値 0 により消える）で</p>
                         <BlockMath math="-\int_0^\infty x\phi'(x)\,dx = \int_0^\infty\phi(x)\,dx = H(\phi)" />
                         <p>なので <InlineMath math="(xH)' = H" /> である。さらに <InlineMath math="H' = \delta" />（Example 4.2-3）より <InlineMath math="(xH)'' = \delta" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="-\int_a^b\phi'\,dx = \phi(a) - \phi(b) = (\delta_a - \delta_b)(\phi)" /> である。区間の左端で上向きの跳び、右端で下向きの跳びがあることに対応する。</p>
+                        <p className="mt-4">(2) <InlineMath math="\displaystyle -\int_a^b\phi'\,dx = \phi(a) - \phi(b) = (\delta_a - \delta_b)(\phi)" /> である。区間の左端で上向きの跳び、右端で下向きの跳びがあることに対応する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -52,7 +52,7 @@ export default function Exercises3_4_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p>2変数関数のフーリエ変換 <InlineMath math="\hat{f}(\xi_1, \xi_2) = \int_{\mathbb{R}^2}f(x, y)e^{-i(x\xi_1 + y\xi_2)}\,dx\,dy" /> について、<InlineMath math="\mathcal{F}[e^{-|x|}] = 2/(1 + \xi^2)" /> を用いて次を求めよ。</p>
+                    <p>2変数関数のフーリエ変換 <InlineMath math="\displaystyle \hat{f}(\xi_1, \xi_2) = \int_{\mathbb{R}^2}f(x, y)e^{-i(x\xi_1 + y\xi_2)}\,dx\,dy" /> について、<InlineMath math="\mathcal{F}[e^{-|x|}] = 2/(1 + \xi^2)" /> を用いて次を求めよ。</p>
                     <p>(1) <InlineMath math="f(x, y) = e^{-|x| - |y|}" /> の変換</p>
                     <p>(2) <InlineMath math="g(x, y) = e^{-|x + y| - |x - y|}" /> の変換。また <InlineMath math="\hat{g}(0, 0) = \int g" /> を確かめよ。</p>
                     <ExerciseSolution>
@@ -70,7 +70,7 @@ export default function Exercises3_4_Chapter4() {
                     <BlockMath math="\sigma_x^2 = \int x^2|f(x)|^2\,dx, \qquad \sigma_\xi^2 = \frac{1}{2\pi}\int\xi^2|\hat{f}(\xi)|^2\,d\xi" />
                     <p>を計算し、<InlineMath math="\sigma_x\sigma_\xi" /> が不確定性原理の下限 <InlineMath math="1/2" /> より大きいことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\int_0^\infty x^2e^{-2x}dx = 2!/2^3 = 1/4" /> なので <InlineMath math="\sigma_x^2 = 2\cdot\frac{1}{4} = \frac{1}{2}" /> である。</p>
+                        <p><InlineMath math="\displaystyle \int_0^\infty x^2e^{-2x}dx = 2!/2^3 = 1/4" /> なので <InlineMath math="\sigma_x^2 = 2\cdot\frac{1}{4} = \frac{1}{2}" /> である。</p>
                         <p className="mt-4"><InlineMath math="\frac{\xi^2}{(1 + \xi^2)^2} = \frac{1}{1 + \xi^2} - \frac{1}{(1 + \xi^2)^2}" /> であり、<InlineMath math="\int\frac{d\xi}{1 + \xi^2} = \pi" />、<InlineMath math="\int\frac{d\xi}{(1 + \xi^2)^2} = \frac{\pi}{2}" />（<InlineMath math="\xi = \tan\theta" /> と置換）なので</p>
                         <BlockMath math="\sigma_\xi^2 = \frac{4}{2\pi}\Big(\pi - \frac{\pi}{2}\Big) = 1" />
                         <p>である。よって <InlineMath math="\sigma_x\sigma_\xi = 1/\sqrt{2} \approx 0.707 > 1/2" /> である。原点の角のため周波数側の広がりが大きく、ガウス関数より積が大きくなる。</p>
@@ -129,9 +129,9 @@ export default function Exercises3_4_Chapter4() {
                 <ExerciseProblem chapterId="4" number={9}>
                     <p><InlineMath math="T \in \mathcal{S}'" /> が <InlineMath math="T' = 0" />（すなわちすべての <InlineMath math="\phi \in \mathcal{S}" /> で <InlineMath math="T(\phi') = 0" />）を満たすならば、ある定数 <InlineMath math="c" /> について <InlineMath math="T = c" />（すなわち <InlineMath math="T(\phi) = c\int\phi\,dx" />）であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（積分 0 の試験関数は導関数である）</b>：<InlineMath math="g \in \mathcal{S}" />、<InlineMath math="\int g = 0" /> とし、<InlineMath math="\psi(x) = \int_{-\infty}^xg(t)\,dt" /> とおく。<InlineMath math="\psi \in \mathcal{S}" /> を示す。<InlineMath math="\psi" /> は <InlineMath math="C^\infty" /> 級で <InlineMath math="\psi^{(m)} = g^{(m-1)}" />（<InlineMath math="m \ge 1" />）なので、<InlineMath math="m \ge 1" /> のセミノルムは有限である。<InlineMath math="m = 0" /> については、<InlineMath math="k \ge 0" /> に対して <InlineMath math="|g(t)| \le C_k(1 + |t|)^{-k-2}" /> となる定数 <InlineMath math="C_k" /> がある。<InlineMath math="x < 0" /> では</p>
+                        <p><b>Step 1（積分 0 の試験関数は導関数である）</b>：<InlineMath math="g \in \mathcal{S}" />、<InlineMath math="\int g = 0" /> とし、<InlineMath math="\displaystyle \psi(x) = \int_{-\infty}^xg(t)\,dt" /> とおく。<InlineMath math="\psi \in \mathcal{S}" /> を示す。<InlineMath math="\psi" /> は <InlineMath math="C^\infty" /> 級で <InlineMath math="\psi^{(m)} = g^{(m-1)}" />（<InlineMath math="m \ge 1" />）なので、<InlineMath math="m \ge 1" /> のセミノルムは有限である。<InlineMath math="m = 0" /> については、<InlineMath math="k \ge 0" /> に対して <InlineMath math="|g(t)| \le C_k(1 + |t|)^{-k-2}" /> となる定数 <InlineMath math="C_k" /> がある。<InlineMath math="x < 0" /> では</p>
                         <BlockMath math="\begin{aligned} |\psi(x)| &\le \int_{-\infty}^{x}\frac{C_k\,dt}{(1 + |t|)^{k+2}} \\ &= \frac{C_k}{(k+1)(1 + |x|)^{k+1}} \end{aligned}" />
-                        <p>であり、<InlineMath math="x > 0" /> では <InlineMath math="\int g = 0" /> より <InlineMath math="\psi(x) = -\int_x^\infty g" /> なので同じ評価が成り立つ。よって <InlineMath math="|x|^k|\psi(x)|" /> は有界であり、<InlineMath math="\psi \in \mathcal{S}" />、<InlineMath math="\psi' = g" /> である。</p>
+                        <p>であり、<InlineMath math="x > 0" /> では <InlineMath math="\int g = 0" /> より <InlineMath math="\displaystyle \psi(x) = -\int_x^\infty g" /> なので同じ評価が成り立つ。よって <InlineMath math="|x|^k|\psi(x)|" /> は有界であり、<InlineMath math="\psi \in \mathcal{S}" />、<InlineMath math="\psi' = g" /> である。</p>
                         <p className="mt-4"><b>Step 2（一般の試験関数の分解）</b>：<InlineMath math="\phi_0 \in \mathcal{S}" /> を <InlineMath math="\int\phi_0 = 1" /> となるように1つ固定する（たとえば <InlineMath math="\pi^{-1/2}e^{-x^2}" />）。任意の <InlineMath math="\phi \in \mathcal{S}" /> について <InlineMath math="g = \phi - \big(\int\phi\big)\phi_0" /> は <InlineMath math="\mathcal{S}" /> に属し <InlineMath math="\int g = 0" /> なので、Step 1 より <InlineMath math="g = \psi'" />（<InlineMath math="\psi \in \mathcal{S}" />）と書ける。</p>
                         <p className="mt-4"><b>Step 3（結論）</b>：仮定より <InlineMath math="T(g) = T(\psi') = 0" /> なので、<InlineMath math="c = T(\phi_0)" /> とおくと</p>
                         <BlockMath math="T(\phi) = \Big(\int\phi\,dx\Big)T(\phi_0) = c\int\phi\,dx" />
@@ -143,15 +143,15 @@ export default function Exercises3_4_Chapter4() {
                 <ExerciseProblem chapterId="4" number={10}>
                     <p><InlineMath math="f \in \mathcal{S}" /> について、次のポアソンの和公式を証明せよ。</p>
                     <BlockMath math="\sum_{n\in\mathbb{Z}}f(2\pi n) = \frac{1}{2\pi}\sum_{k\in\mathbb{Z}}\hat{f}(k)" />
-                    <p>ただし、周期 <InlineMath math="2\pi" /> の連続関数 <InlineMath math="F" /> のフーリエ級数の部分和 <InlineMath math="S_NF(x) = \sum_{|k|\le N}c_k(F)e^{ikx}" />（<InlineMath math="c_k(F) = \frac{1}{2\pi}\int_0^{2\pi}F(x)e^{-ikx}dx" />）がある点 <InlineMath math="x" /> で収束するならば、その極限は <InlineMath math="F(x)" /> であること（Corollary 1.4-1）を用いてよい。</p>
+                    <p>ただし、周期 <InlineMath math="2\pi" /> の連続関数 <InlineMath math="F" /> のフーリエ級数の部分和 <InlineMath math="\displaystyle S_NF(x) = \sum_{|k|\le N}c_k(F)e^{ikx}" />（<InlineMath math="\displaystyle c_k(F) = \frac{1}{2\pi}\int_0^{2\pi}F(x)e^{-ikx}dx" />）がある点 <InlineMath math="x" /> で収束するならば、その極限は <InlineMath math="F(x)" /> であること（Corollary 1.4-1）を用いてよい。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（周期化）</b>：<InlineMath math="F(x) = \sum_{n\in\mathbb{Z}}f(x + 2\pi n)" /> とおく。<InlineMath math="M = \sup(1 + x^2)|f(x)|" /> とすると、<InlineMath math="|x| \le \pi" />、<InlineMath math="n \neq 0" /> のとき <InlineMath math="|x + 2\pi n| \ge \pi(2|n| - 1) \ge \pi|n|" /> なので <InlineMath math="|f(x + 2\pi n)| \le M/(1 + \pi^2n^2)" /> である。ワイエルシュトラスの M 判定法により、級数は <InlineMath math="[-\pi, \pi]" /> 上で一様収束する。和の定義から <InlineMath math="F(x + 2\pi) = F(x)" /> なので、<InlineMath math="F" /> は周期 <InlineMath math="2\pi" /> の連続関数である。</p>
+                        <p><b>Step 1（周期化）</b>：<InlineMath math="\displaystyle F(x) = \sum_{n\in\mathbb{Z}}f(x + 2\pi n)" /> とおく。<InlineMath math="M = \sup(1 + x^2)|f(x)|" /> とすると、<InlineMath math="|x| \le \pi" />、<InlineMath math="n \neq 0" /> のとき <InlineMath math="|x + 2\pi n| \ge \pi(2|n| - 1) \ge \pi|n|" /> なので <InlineMath math="|f(x + 2\pi n)| \le M/(1 + \pi^2n^2)" /> である。ワイエルシュトラスの M 判定法により、級数は <InlineMath math="[-\pi, \pi]" /> 上で一様収束する。和の定義から <InlineMath math="F(x + 2\pi) = F(x)" /> なので、<InlineMath math="F" /> は周期 <InlineMath math="2\pi" /> の連続関数である。</p>
                         <p className="mt-4"><b>Step 2（フーリエ係数）</b>：一様収束なので項別に積分でき、<InlineMath math="y = x + 2\pi n" /> と置換すると <InlineMath math="e^{-ikx} = e^{-iky}" /> なので</p>
                         <BlockMath math="\begin{aligned} c_k(F) &= \frac{1}{2\pi}\sum_{n}\int_{2\pi n}^{2\pi(n+1)}f(y)e^{-iky}\,dy \\ &= \frac{1}{2\pi}\int_{-\infty}^{\infty}f(y)e^{-iky}\,dy = \frac{\hat{f}(k)}{2\pi} \end{aligned}" />
                         <p>である（<InlineMath math="[0, 2\pi]" /> 上で積分した。周期関数なので区間の取り方によらない）。</p>
-                        <p className="mt-4"><b>Step 3（部分和の収束）</b>：Theorem 4.1-1 より <InlineMath math="\hat{f} \in \mathcal{S}" /> なので <InlineMath math="|\hat{f}(k)| \le M'/(1 + k^2)" /> となる定数 <InlineMath math="M'" /> があり、<InlineMath math="\sum_k|\hat{f}(k)| < \infty" /> である。よって <InlineMath math="S_NF(0) = \frac{1}{2\pi}\sum_{|k|\le N}\hat{f}(k)" /> は収束する。</p>
-                        <p className="mt-4"><b>Step 4（結論）</b>：Corollary 1.4-1 より、Step 3 の極限は <InlineMath math="F(0) = \sum_nf(2\pi n)" /> に等しい。</p>
-                        <p className="mt-4">（注）<InlineMath math="f(x) = e^{-x^2/2}" /> に適用すると <InlineMath math="\sum_ne^{-2\pi^2n^2} = (2\pi)^{-1/2}\sum_ke^{-k^2/2}" /> となる。左辺は <InlineMath math="n = 0" /> の項 1 がほとんどすべてを占める（次の項は <InlineMath math="e^{-2\pi^2} \approx 2.7 \times 10^{-9}" />）のに対し、右辺では <InlineMath math="k = 0, \pm 1, \pm 2, \pm 3" /> の項を足してようやく <InlineMath math="0.99997" /> 程度になる。速く収束する級数が、ゆっくり収束する級数の値を与える。</p>
+                        <p className="mt-4"><b>Step 3（部分和の収束）</b>：Theorem 4.1-1 より <InlineMath math="\hat{f} \in \mathcal{S}" /> なので <InlineMath math="|\hat{f}(k)| \le M'/(1 + k^2)" /> となる定数 <InlineMath math="M'" /> があり、<InlineMath math="\displaystyle \sum_k|\hat{f}(k)| < \infty" /> である。よって <InlineMath math="\displaystyle S_NF(0) = \frac{1}{2\pi}\sum_{|k|\le N}\hat{f}(k)" /> は収束する。</p>
+                        <p className="mt-4"><b>Step 4（結論）</b>：Corollary 1.4-1 より、Step 3 の極限は <InlineMath math="\displaystyle F(0) = \sum_nf(2\pi n)" /> に等しい。</p>
+                        <p className="mt-4">（注）<InlineMath math="f(x) = e^{-x^2/2}" /> に適用すると <InlineMath math="\displaystyle \sum_ne^{-2\pi^2n^2} = (2\pi)^{-1/2}\sum_ke^{-k^2/2}" /> となる。左辺は <InlineMath math="n = 0" /> の項 1 がほとんどすべてを占める（次の項は <InlineMath math="e^{-2\pi^2} \approx 2.7 \times 10^{-9}" />）のに対し、右辺では <InlineMath math="k = 0, \pm 1, \pm 2, \pm 3" /> の項を足してようやく <InlineMath math="0.99997" /> 程度になる。速く収束する級数が、ゆっくり収束する級数の値を与える。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

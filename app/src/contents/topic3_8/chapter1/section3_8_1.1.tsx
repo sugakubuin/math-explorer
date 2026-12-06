@@ -35,7 +35,9 @@ export default function GroupActionDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-2 (右作用)">
-                <p>写像 <InlineMath math="X \times G \to X" />、<InlineMath math="(x, g) \mapsto x \cdot g" /> が、すべての <InlineMath math="x" /> について <InlineMath math="x \cdot e = x" />、すべての <InlineMath math="g, h" />、<InlineMath math="x" /> について <InlineMath math="x \cdot (gh) = (x \cdot g) \cdot h" /> を満たすとき、これを <InlineMath math="G" /> の <InlineMath math="X" /> への<b>右作用（right action）</b>という。</p>
+                <p>写像 <InlineMath math="X \times G \to X" />、<InlineMath math="(x, g) \mapsto x \cdot g" /> が、すべての <InlineMath math="x" /> について <InlineMath math="x \cdot e = x" />、すべての <InlineMath math="g, h" />、<InlineMath math="x" /> について</p>
+                <BlockMath math="x \cdot (gh) = (x \cdot g) \cdot h" />
+                <p>を満たすとき、これを <InlineMath math="G" /> の <InlineMath math="X" /> への<b>右作用（right action）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-2 (右乗法と、作用にならない例)">

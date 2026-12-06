@@ -38,15 +38,15 @@ export default function MeasuresAndBasicProperties() {
                 <p><InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間とする。</p>
                 <p>(1) <InlineMath math="\mu(X) < \infty" /> のとき、<InlineMath math="\mu" /> を<b>有限測度（finite measure）</b>という。</p>
                 <p>(2) <InlineMath math="\mu(X) = 1" /> のとき、<InlineMath math="\mu" /> を<b>確率測度（probability measure）</b>といい、<InlineMath math="(X, \mathcal{A}, \mu)" /> を<b>確率空間</b>という。</p>
-                <p>(3) <InlineMath math="X = \bigcup_{n=1}^\infty X_n" />、<InlineMath math="\mu(X_n) < \infty" /> となる <InlineMath math="X_n \in \mathcal{A}" /> があるとき、<InlineMath math="\mu" /> を <b><InlineMath math="\sigma" />-有限測度（<InlineMath math="\sigma" />-finite measure）</b>という。<InlineMath math="X_n" /> は増大列にとり直せる（<InlineMath math="X_1 \cup \dots \cup X_n" /> を考えればよい）。</p>
+                <p>(3) <InlineMath math="\displaystyle X = \bigcup_{n=1}^\infty X_n" />、<InlineMath math="\mu(X_n) < \infty" /> となる <InlineMath math="X_n \in \mathcal{A}" /> があるとき、<InlineMath math="\mu" /> を <b><InlineMath math="\sigma" />-有限測度（<InlineMath math="\sigma" />-finite measure）</b>という。<InlineMath math="X_n" /> は増大列にとり直せる（<InlineMath math="X_1 \cup \dots \cup X_n" /> を考えればよい）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-2 (各種の測度の比較)">
                 <p>(1) <InlineMath math="\mathbb{N}" /> 上の数え上げ測度は <InlineMath math="\mu(\mathbb{N}) = \infty" /> なので有限でないが、<InlineMath math="X_n = \{1, \dots, n\}" /> をとれば <InlineMath math="\sigma" />-有限である。</p>
                 <p>(2) 非可算集合 <InlineMath math="X" /> 上の数え上げ測度は <InlineMath math="\sigma" />-有限でない。<InlineMath math="\mu(X_n) < \infty" /> ならば <InlineMath math="X_n" /> は有限集合であり、有限集合の可算和は可算なので <InlineMath math="X" /> を覆えないからである。</p>
-                <p>(3) <InlineMath math="p_n \ge 0" />、<InlineMath math="\sum_n p_n = 1" /> とし、<InlineMath math="A \subset \mathbb{N}" /> について <InlineMath math="\mu(A) = \sum_{n \in A} p_n" /> とおく。互いに素な <InlineMath math="A_k" /> について、非負項級数は項の並べ替えやまとめ方によらず同じ和をもつので</p>
+                <p>(3) <InlineMath math="p_n \ge 0" />、<InlineMath math="\displaystyle \sum_n p_n = 1" /> とし、<InlineMath math="A \subset \mathbb{N}" /> について <InlineMath math="\displaystyle \mu(A) = \sum_{n \in A} p_n" /> とおく。互いに素な <InlineMath math="A_k" /> について、非負項級数は項の並べ替えやまとめ方によらず同じ和をもつので</p>
                 <BlockMath math="\mu\Bigl(\bigcup_k A_k\Bigr) = \sum_k \sum_{n \in A_k} p_n = \sum_k \mu(A_k)" />
-                <p>が成り立ち、<InlineMath math="\mu" /> は確率測度である。たとえば <InlineMath math="p_n = 2^{-n}" /> とすると、偶数全体の確率は <InlineMath math="\sum_{m \ge 1} 4^{-m} = 1/3" /> である。</p>
+                <p>が成り立ち、<InlineMath math="\mu" /> は確率測度である。たとえば <InlineMath math="p_n = 2^{-n}" /> とすると、偶数全体の確率は <InlineMath math="\displaystyle \sum_{m \ge 1} 4^{-m} = 1/3" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -169,7 +169,7 @@ export default function MeasuresAndBasicProperties() {
             <ContentBox type="example" title="Example 1.2-6 (分布関数による決定)">
                 <p><InlineMath math="\mu, \nu" /> を <InlineMath math="(\mathbb{R}, \mathcal{B}(\mathbb{R}))" /> 上の有限測度とし、すべての <InlineMath math="a \in \mathbb{R}" /> で <InlineMath math="\mu((-\infty, a]) = \nu((-\infty, a])" /> が成り立つとする。<InlineMath math="\mathcal{P}" /> を半直線 <InlineMath math="(-\infty, a]" /> 全体と空集合からなる族とすると、Example 1.1-8 (1) より <InlineMath math="\mathcal{P}" /> は <InlineMath math="\pi" /> 系である。</p>
                 <BlockMath math="(a, b] = (-\infty, b] \setminus (-\infty, a]" />
-                <p>より <InlineMath math="\sigma(\mathcal{P})" /> は半開区間をすべて含むので、Proposition 1.1-3 から <InlineMath math="\sigma(\mathcal{P}) = \mathcal{B}(\mathbb{R})" /> である。<InlineMath math="P_n = (-\infty, n]" /> は <InlineMath math="\mathbb{R}" /> に増加し、<InlineMath math="\mu(P_n) \le \mu(\mathbb{R}) < \infty" /> である。Theorem 1.2-2 より、<InlineMath math="\mu" /> と <InlineMath math="\nu" /> はすべてのボレル集合上で一致する。たとえば <InlineMath math="\mu(\{a\}) = \lim_n \mu((a - 1/n, a])" /> も半直線上の値から計算できる。</p>
+                <p>より <InlineMath math="\sigma(\mathcal{P})" /> は半開区間をすべて含むので、Proposition 1.1-3 から <InlineMath math="\sigma(\mathcal{P}) = \mathcal{B}(\mathbb{R})" /> である。<InlineMath math="P_n = (-\infty, n]" /> は <InlineMath math="\mathbb{R}" /> に増加し、<InlineMath math="\mu(P_n) \le \mu(\mathbb{R}) < \infty" /> である。Theorem 1.2-2 より、<InlineMath math="\mu" /> と <InlineMath math="\nu" /> はすべてのボレル集合上で一致する。たとえば <InlineMath math="\displaystyle \mu(\{a\}) = \lim_n \mu((a - 1/n, a])" /> も半直線上の値から計算できる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

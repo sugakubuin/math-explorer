@@ -40,7 +40,7 @@ export default function RandomVariables() {
             <ContentBox type="proof" title="Proof">
                 <p>必要性は、<InlineMath math="(-\infty, x]" /> がボレル集合であることから明らかである。十分性を示す。</p>
                 <BlockMath math="\mathcal{D} = \{B \in \mathcal{B}(\mathbb{R}) : X^{-1}(B) \in \mathcal{F}\}" />
-                <p>とおく。逆像は集合演算を保つ。すなわち <InlineMath math="X^{-1}(B^c) = X^{-1}(B)^c" />、<InlineMath math="X^{-1}(\bigcup_n B_n) = \bigcup_n X^{-1}(B_n)" /> である。<InlineMath math="\mathcal{F}" /> は補集合と可算和で閉じ、<InlineMath math="X^{-1}(\mathbb{R}) = \Omega \in \mathcal{F}" /> なので、<InlineMath math="\mathcal{D}" /> は <InlineMath math="\sigma" />-加法族である。仮定より <InlineMath math="\mathcal{D}" /> はすべての半直線 <InlineMath math="(-\infty, x]" /> を含む。Theorem 1.2-1 より、半直線を含む <InlineMath math="\sigma" />-加法族は <InlineMath math="\mathcal{B}(\mathbb{R})" /> を含むので、<InlineMath math="\mathcal{D} = \mathcal{B}(\mathbb{R})" /> である。すなわち <InlineMath math="X" /> は確率変数である。</p>
+                <p>とおく。逆像は集合演算を保つ。すなわち <InlineMath math="X^{-1}(B^c) = X^{-1}(B)^c" />、<InlineMath math="\displaystyle X^{-1}(\bigcup_n B_n) = \bigcup_n X^{-1}(B_n)" /> である。<InlineMath math="\mathcal{F}" /> は補集合と可算和で閉じ、<InlineMath math="X^{-1}(\mathbb{R}) = \Omega \in \mathcal{F}" /> なので、<InlineMath math="\mathcal{D}" /> は <InlineMath math="\sigma" />-加法族である。仮定より <InlineMath math="\mathcal{D}" /> はすべての半直線 <InlineMath math="(-\infty, x]" /> を含む。Theorem 1.2-1 より、半直線を含む <InlineMath math="\sigma" />-加法族は <InlineMath math="\mathcal{B}(\mathbb{R})" /> を含むので、<InlineMath math="\mathcal{D} = \mathcal{B}(\mathbb{R})" /> である。すなわち <InlineMath math="X" /> は確率変数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -80,7 +80,7 @@ export default function RandomVariables() {
                 <p>(1) ボレル集合 <InlineMath math="B" /> に対して <InlineMath math="g^{-1}(B)" /> はボレル集合なので、<InlineMath math="(g \circ X)^{-1}(B) = X^{-1}(g^{-1}(B)) \in \mathcal{F}" /> である。</p>
                 <p>(2) 和：<InlineMath math="X(\omega) + Y(\omega) < x" /> は <InlineMath math="X(\omega) < q < x - Y(\omega)" /> となる有理数 <InlineMath math="q" /> が存在することと同値である（有理数の稠密性）。よって</p>
                 <BlockMath math="\{X + Y < x\} = \bigcup_{q \in \mathbb{Q}} \big(\{X < q\} \cap \{Y < x - q\}\big)" />
-                <p>は可算和として事象である。ここで <InlineMath math="\{X < q\} = \bigcup_n \{X \le q - 1/n\} \in \mathcal{F}" /> を使った。さらに <InlineMath math="\{X + Y \le x\} = \bigcap_n \{X + Y < x + 1/n\}" /> なので、Proposition 2.1-1 から <InlineMath math="X + Y" /> は確率変数である。</p>
+                <p>は可算和として事象である。ここで <InlineMath math="\displaystyle \{X < q\} = \bigcup_n \{X \le q - 1/n\} \in \mathcal{F}" /> を使った。さらに <InlineMath math="\displaystyle \{X + Y \le x\} = \bigcap_n \{X + Y < x + 1/n\}" /> なので、Proposition 2.1-1 から <InlineMath math="X + Y" /> は確率変数である。</p>
                 <p>積：<InlineMath math="g(t) = t^2" /> は連続なので (1) より <InlineMath math="(X + Y)^2" /> と <InlineMath math="(X - Y)^2" /> は確率変数である（<InlineMath math="-Y" /> は <InlineMath math="g(t) = -t" /> との合成）。定数倍も (1) で扱えるので、和の結果から</p>
                 <BlockMath math="XY = \frac{1}{4}\big((X + Y)^2 - (X - Y)^2\big)" />
                 <p>は確率変数である。</p>
@@ -93,13 +93,13 @@ export default function RandomVariables() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-3 (極限操作)">
-                <p><InlineMath math="X_1, X_2, \ldots" /> を確率変数とする。各 <InlineMath math="\omega" /> で <InlineMath math="\sup_n X_n(\omega)" /> が有限なら <InlineMath math="\sup_n X_n" /> は確率変数であり、<InlineMath math="\inf_n X_n" /> についても同様である。各 <InlineMath math="\omega" /> で上極限・下極限が有限なら <InlineMath math="\limsup_n X_n" />、<InlineMath math="\liminf_n X_n" /> も確率変数であり、とくに各点で極限 <InlineMath math="\lim_n X_n" /> が存在すれば、それも確率変数である。</p>
+                <p><InlineMath math="X_1, X_2, \ldots" /> を確率変数とする。各 <InlineMath math="\omega" /> で <InlineMath math="\sup_n X_n(\omega)" /> が有限なら <InlineMath math="\sup_n X_n" /> は確率変数であり、<InlineMath math="\inf_n X_n" /> についても同様である。各 <InlineMath math="\omega" /> で上極限・下極限が有限なら <InlineMath math="\displaystyle \limsup_n X_n" />、<InlineMath math="\displaystyle \liminf_n X_n" /> も確率変数であり、とくに各点で極限 <InlineMath math="\displaystyle \lim_n X_n" /> が存在すれば、それも確率変数である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\sup_n X_n(\omega) \le x" /> はすべての <InlineMath math="n" /> で <InlineMath math="X_n(\omega) \le x" /> となることと同値なので</p>
                 <BlockMath math="\Big\{\sup_n X_n \le x\Big\} = \bigcap_{n=1}^\infty \{X_n \le x\} \in \mathcal{F}" />
-                <p>であり、Proposition 2.1-1 より <InlineMath math="\sup_n X_n" /> は確率変数である。<InlineMath math="\inf_n X_n = -\sup_n(-X_n)" /> も確率変数である。上極限は <InlineMath math="\limsup_n X_n = \inf_n \sup_{k \ge n} X_k" /> と書ける。<InlineMath math="Y_n = \sup_{k \ge n} X_k" /> は <InlineMath math="n" /> について非増加で、その極限が有限な上極限なので、ある <InlineMath math="N" /> で <InlineMath math="Y_N" /> は有限である。<InlineMath math="n < N" /> では <InlineMath math="Y_n = \max(X_n, \ldots, X_{N-1}, Y_N)" /> も有限である。よって各 <InlineMath math="Y_n" /> は確率変数であり、その下限も確率変数である。下極限も同様である。極限が存在するときは、それが上極限に等しい。</p>
+                <p>であり、Proposition 2.1-1 より <InlineMath math="\sup_n X_n" /> は確率変数である。<InlineMath math="\inf_n X_n = -\sup_n(-X_n)" /> も確率変数である。上極限は <InlineMath math="\displaystyle \limsup_n X_n = \inf_n \sup_{k \ge n} X_k" /> と書ける。<InlineMath math="Y_n = \sup_{k \ge n} X_k" /> は <InlineMath math="n" /> について非増加で、その極限が有限な上極限なので、ある <InlineMath math="N" /> で <InlineMath math="Y_N" /> は有限である。<InlineMath math="n < N" /> では <InlineMath math="Y_n = \max(X_n, \ldots, X_{N-1}, Y_N)" /> も有限である。よって各 <InlineMath math="Y_n" /> は確率変数であり、その下限も確率変数である。下極限も同様である。極限が存在するときは、それが上極限に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -143,7 +143,7 @@ export default function RandomVariables() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="X" /> が確率変数なので <InlineMath math="P_X(B)" /> はすべてのボレル集合で定義され、値は <InlineMath math="[0,1]" /> にある。<InlineMath math="P_X(\mathbb{R}) = P(\Omega) = 1" /> である。<InlineMath math="B_1, B_2, \ldots" /> が互いに素なボレル集合なら、逆像 <InlineMath math="X^{-1}(B_n)" /> も互いに素で、<InlineMath math="X^{-1}(\bigcup_n B_n) = \bigcup_n X^{-1}(B_n)" /> である。<InlineMath math="P" /> の <InlineMath math="\sigma" />-加法性より</p>
+                <p><InlineMath math="X" /> が確率変数なので <InlineMath math="P_X(B)" /> はすべてのボレル集合で定義され、値は <InlineMath math="[0,1]" /> にある。<InlineMath math="P_X(\mathbb{R}) = P(\Omega) = 1" /> である。<InlineMath math="B_1, B_2, \ldots" /> が互いに素なボレル集合なら、逆像 <InlineMath math="X^{-1}(B_n)" /> も互いに素で、<InlineMath math="\displaystyle X^{-1}(\bigcup_n B_n) = \bigcup_n X^{-1}(B_n)" /> である。<InlineMath math="P" /> の <InlineMath math="\sigma" />-加法性より</p>
                 <BlockMath math="P_X\Big(\bigcup_n B_n\Big) = \sum_n P(X^{-1}(B_n)) = \sum_n P_X(B_n)" />
                 <p>を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

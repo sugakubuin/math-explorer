@@ -54,9 +54,9 @@ export default function Section2_3_3_4() {
             <ContentBox type="proposition" title="Proposition 3.4-1 (上極限・下極限の基本性質)">
                 <p>有界な実数列 <InlineMath math="\{a_n\}, \{b_n\}" /> について、以下の性質が成り立つ。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li>(1) 大小関係：<InlineMath math="\liminf_{n\to\infty} a_n \le \limsup_{n\to\infty} a_n" />。</li>
-                    <li>(2) 符号の反転：<InlineMath math="\liminf_{n\to\infty}(-a_n) = -\limsup_{n\to\infty} a_n" />。</li>
-                    <li>(3) 和の評価：<InlineMath math="\limsup_{n\to\infty}(a_n + b_n) \le \limsup_{n\to\infty} a_n + \limsup_{n\to\infty} b_n" />。</li>
+                    <li>(1) 大小関係：<InlineMath math="\displaystyle \liminf_{n\to\infty} a_n \le \limsup_{n\to\infty} a_n" />。</li>
+                    <li>(2) 符号の反転：<InlineMath math="\displaystyle \liminf_{n\to\infty}(-a_n) = -\limsup_{n\to\infty} a_n" />。</li>
+                    <li>(3) 和の評価：<InlineMath math="\displaystyle \limsup_{n\to\infty}(a_n + b_n) \le \limsup_{n\to\infty} a_n + \limsup_{n\to\infty} b_n" />。</li>
                 </ul>
             </ContentBox>
 

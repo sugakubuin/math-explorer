@@ -5,183 +5,138 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function RingDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                群論で学んできた「群」は、ただ 1 つの演算（たとえば加法、あるいは乗法）のみが定義された代数系でした。しかし、私たちが日常的に扱う整数 <InlineMath math="\mathbb{Z}" /> や実数 <InlineMath math="\mathbb{R}" />、あるいは多項式などには、「足し算（加法）」と「掛け算（乗法）」の 2 つの演算が同時に備わっています。本章から始まる<b>環論（Ring Theory）</b>では、これら 2 つの演算が「分配法則」によって互いに結びついた構造である「環」について学んでいきます。
+            <p className="leading-relaxed">
+                整数の全体 <InlineMath math="\mathbb{Z}" /> では、足し算・引き算・掛け算が自由にでき、それらの間に分配法則が成り立ちます。群論では演算が 1 つの代数系を扱いましたが、この科目では和と積の 2 つの演算をもつ代数系である「環」を学びます。この節では環の公理を述べ、公理から直ちに従う基本性質と、部分環の概念を導入します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">環の公理と基本用語</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">環の公理</h2>
 
-            <p>
-                まずは、環という代数系の厳密な定義を与えましょう。
+            <p className="leading-relaxed">
+                環は、加法についてはアーベル群（2-8 群論I）であり、乗法については結合律と単位元をもつ集合で、2 つの演算が分配法則で結びついているものです。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (環)">
-                <p>
-                    集合 <InlineMath math="R" /> に 2 つの二項演算、<b>加法（addition）</b> <InlineMath math="+" /> と<b>乗法（multiplication）</b> <InlineMath math="\cdot" /> が定義されており、以下の 3 つの条件を満たすとき、組 <InlineMath math="(R, +, \cdot)" /> を<b>環（ring）</b>という。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>
-                        <b>加法群：</b> <InlineMath math="(R, +)" /> はアーベル群（可換群）である。
-                        <ul className="list-disc list-inside ml-6 space-y-1 mt-1 text-sm">
-                            <li>結合律：<InlineMath math="(a+b)+c = a+(b+c)" /></li>
-                            <li>単位元の存在：加法の単位元（<b>零元</b>と呼び <InlineMath math="0" /> と書く）が存在し、<InlineMath math="a+0=0+a=a" />。</li>
-                            <li>逆元の存在：各 <InlineMath math="a" /> に加法の逆元（<InlineMath math="-a" /> と書く）が存在し、<InlineMath math="a+(-a)=(-a)+a=0" />。</li>
-                            <li>交換律：<InlineMath math="a+b = b+a" /></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <b>乗法半群：</b> <InlineMath math="(R, \cdot)" /> は半群である。すなわち、乗法について結合律が成り立つ。
-                        <ul className="list-disc list-inside ml-6 space-y-1 mt-1 text-sm">
-                            <li>結合律：<InlineMath math="(ab)c = a(bc)" /> （乗法 <InlineMath math="a \cdot b" /> は通常 <InlineMath math="ab" /> と略記する）</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <b>分配法則：</b> 加法と乗法が以下の法則で結びついている。（すべての <InlineMath math="a, b, c \in R" /> に対して）
-                        <ul className="list-disc list-inside ml-6 space-y-1 mt-1 text-sm">
-                            <li>左分配律：<InlineMath math="a(b+c) = ab + ac" /></li>
-                            <li>右分配律：<InlineMath math="(b+c)a = ba + ca" /></li>
-                        </ul>
-                    </li>
-                </ol>
+                <p>集合 <InlineMath math="R" /> に 2 つの二項演算、加法 <InlineMath math="+" /> と乗法 <InlineMath math="\cdot" /> が与えられ、次を満たすとき、<InlineMath math="(R, +, \cdot)" /> を<b>環</b>（ring）という。</p>
+                <p className="mt-2">(1) <InlineMath math="(R, +)" /> はアーベル群である。その単位元を <InlineMath math="0" />（零元）、<InlineMath math="a" /> の逆元を <InlineMath math="-a" /> と書く。</p>
+                <p className="mt-2">(2) 乗法は結合律 <InlineMath math="(ab)c = a(bc)" /> を満たし、単位元 <InlineMath math="1" /> をもつ。すなわち、すべての <InlineMath math="a \in R" /> について <InlineMath math="1a = a1 = a" /> である。</p>
+                <p className="mt-2">(3) 分配法則 <InlineMath math="a(b + c) = ab + ac" />、<InlineMath math="(a + b)c = ac + bc" /> が成り立つ。</p>
+                <p className="mt-2">積 <InlineMath math="a \cdot b" /> は <InlineMath math="ab" /> と略記する。乗法の単位元 <InlineMath math="1" /> を<b>単位元</b>（identity、乗法単位元）という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.1-1 (整数環と剰余環)">
-                <p>
-                    私たちがよく知っている整数の集合 <InlineMath math="\mathbb{Z}" /> は、通常の足し算と掛け算について環の公理をすべて満たします。これを<b>整数環</b>と呼びます。
-                </p>
-                <p>
-                    また、群論で登場した <InlineMath math="\bmod n" /> の世界である <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> も、加法に加えて「剰余の乗法」を定義することで環になります。例えば <InlineMath math="n=6" /> のとき、<InlineMath math="\overline{2} \cdot \overline{4} = \overline{8} = \overline{2}" /> といった具合に計算でき、これも結合律や分配法則を満たします。
-                </p>
+            <ContentBox type="example" title="Example 1.1-1 (整数環と剰余類環)">
+                <p>整数全体 <InlineMath math="\mathbb{Z}" /> は通常の和と積で環である。加法についてアーベル群であり、積の結合律、<InlineMath math="1" /> が単位元であること、分配法則は整数の計算規則そのものである。同様に <InlineMath math="\mathbb{Q}" />、<InlineMath math="\mathbb{R}" />、<InlineMath math="\mathbb{C}" /> も環である。</p>
+                <p className="mt-2">正の整数 <InlineMath math="n" /> について、<InlineMath math="n" /> を法とする剰余類全体 <InlineMath math="\mathbb{Z}/n\mathbb{Z} = \{\bar{0}, \bar{1}, \ldots, \overline{n - 1}\}" /> は <InlineMath math="\bar{a} + \bar{b} = \overline{a + b}" />、<InlineMath math="\bar{a}\,\bar{b} = \overline{ab}" /> で環になる（演算が定まることは Proposition 1.2-1 で示す）。各公理は代表元の整数の計算規則から従い、零元は <InlineMath math="\bar{0}" />、単位元は <InlineMath math="\bar{1}" /> である。</p>
             </ContentBox>
 
-            <p>
-                群論のときと同様に、環において乗法の「単位元」や「交換法則」が成り立つとは限りません。これらが成り立つ環には特別な名前がついています。
+            <p className="leading-relaxed">
+                環の定義では乗法の可換性を仮定していません。積の順序によらない環には、特別な名前が付いています。
             </p>
 
-            <ContentBox type="definition" title="Definition 1.1-2 (単位元付き環・可換環)">
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <b>単位元付き環（unital ring）：</b> 乗法の単位元 <InlineMath math="1_R" /> が存在する環。<br />
-                        （すべての <InlineMath math="a \in R" /> に対して <InlineMath math="1_R \cdot a = a \cdot 1_R = a" /> を満たす元 <InlineMath math="1_R" /> が存在する）
-                    </li>
-                    <li>
-                        <b>可換環（commutative ring）：</b> 乗法について交換法則が成り立つ環。<br />
-                        （すべての <InlineMath math="a, b \in R" /> に対して <InlineMath math="ab = ba" /> が成り立つ）
-                    </li>
-                </ul>
+            <ContentBox type="definition" title="Definition 1.1-2 (可換環)">
+                <p>環 <InlineMath math="R" /> のすべての元 <InlineMath math="a, b" /> について</p>
+                <BlockMath math="ab = ba" />
+                <p>が成り立つとき、<InlineMath math="R" /> を<b>可換環</b>（commutative ring）という。可換でない環を<b>非可換環</b>（noncommutative ring）という。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="本コースにおける「環」の扱い">
-                <p>
-                    代数学の教科書によっては、「環」という言葉に最初から乗法の単位元の存在を含める場合と含めない場合があります（例えば、偶数全体 <InlineMath math="2\mathbb{Z}" /> は加法と乗法で閉じていますが、乗法の単位元 <InlineMath math="1" /> が入っていないため、後者の立場では環ですが前者の立場では環ではありません）。
-                </p>
-                <p>
-                    本コースでは、混乱を避けるため、<b>断りのない限り「環」と言えば「単位元付き環」を指す</b>こととします。また、第3章以降の多くの理論は「可換環」であることを前提に進んでいきます。
-                </p>
+            <ContentBox type="example" title="Example 1.1-2 (行列環は非可換)">
+                <p><InlineMath math="\mathbb{Z}" />、<InlineMath math="\mathbb{Q}" />、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> は可換環である。一方、<InlineMath math="2 \times 2" /> 実行列全体 <InlineMath math="M_2(\mathbb{R})" /> は行列の和と積で環になる（単位元は単位行列 <InlineMath math="I" />）が、</p>
+                <BlockMath math="A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}" />
+                <p>とおくと</p>
+                <BlockMath math="AB = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad BA = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}" />
+                <p>となり <InlineMath math="AB \neq BA" /> である。よって <InlineMath math="M_2(\mathbb{R})" /> は非可換環である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                文献によっては、環の定義に乗法の単位元を含めないことがあります。本コースの約束を確認しておきます。
+            </p>
+
+            <ContentBox type="remark" title="単位元をもたない環について">
+                <p>乗法の単位元を仮定しない代数系を rng（擬環）と呼ぶことがあります。たとえば偶数全体 <InlineMath math="2\mathbb{Z}" /> は和と積で閉じていますが、単位元をもちません。本コースでは、環は常に単位元 <InlineMath math="1" /> をもつものとし、環の間の準同型も <InlineMath math="1" /> を <InlineMath math="1" /> に送るものとします（§2.4）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">加法・乗法の基本性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">環の基本性質と部分環</h2>
 
-            <p>
-                環の公理（とくに分配法則）から、私たちが普段当たり前のように使っている「<InlineMath math="0" /> を掛けたら <InlineMath math="0" /> になる」「マイナス同士を掛けたらプラスになる」といった性質が厳密に証明できます。
+            <p className="leading-relaxed">
+                環の公理から、整数でおなじみの符号の規則が導かれます。分配法則が加法と乗法を結びつける唯一の公理なので、証明では分配法則が中心的な役割を果たします。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 1.1-1 (零元とマイナスの性質)">
-                <p>
-                    任意の環 <InlineMath math="R" /> とその任意の要素 <InlineMath math="a, b \in R" /> に対して、以下が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="0 \cdot a = a \cdot 0 = 0" /> （零元を掛けると必ず零元になる）</li>
-                    <li><InlineMath math="(-a)b = a(-b) = -(ab)" /> （マイナスの引き出し）</li>
-                    <li><InlineMath math="(-a)(-b) = ab" /></li>
-                </ol>
-                <p>
-                    さらに、単位元付き環であれば以下も成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2" start={4}>
-                    <li><InlineMath math="(-1)a = -a" /></li>
-                </ol>
+            <ContentBox type="proposition" title="Proposition 1.1-1 (零元と符号の規則)">
+                <p>環 <InlineMath math="R" /> の任意の元 <InlineMath math="a, b" /> について、次が成り立つ。</p>
+                <p className="mt-2">(1) <InlineMath math="0a = a0 = 0" /></p>
+                <p className="mt-2">(2) <InlineMath math="(-a)b = a(-b) = -(ab)" /></p>
+                <p className="mt-2">(3) <InlineMath math="(-a)(-b) = ab" /></p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. <InlineMath math="0 \cdot a = 0" /> の証明：<br />
-                    加法の零元の性質 <InlineMath math="0 + 0 = 0" /> より、
-                </p>
-                <BlockMath math="0 \cdot a = (0 + 0) \cdot a" />
-                <p>
-                    右分配律を適用すると、
-                </p>
-                <BlockMath math="0 \cdot a = 0 \cdot a + 0 \cdot a" />
-                <p>
-                    <InlineMath math="R" /> は加法について群であるから、両辺に <InlineMath math="0 \cdot a" /> の加法逆元 <InlineMath math="-(0 \cdot a)" /> を足す（キャンセルする）ことで、<InlineMath math="0 = 0 \cdot a" /> を得る。<InlineMath math="a \cdot 0 = 0" /> も同様に左分配律から示せる。
-                </p>
-                <p>
-                    2. <InlineMath math="(-a)b = -(ab)" /> の証明：<br />
-                    <InlineMath math="(-a)b" /> が <InlineMath math="ab" /> の加法逆元であることを示せばよい。
-                </p>
-                <BlockMath math="ab + (-a)b = (a + (-a))b = 0 \cdot b = 0" />
-                <p>
-                    よって <InlineMath math="(-a)b" /> は <InlineMath math="ab" /> の加法逆元 <InlineMath math="-(ab)" /> である。
-                </p>
-                <p>
-                    4. <InlineMath math="(-1)a = -a" /> の証明（単位元付きの場合）：<br />
-                    性質 2 において <InlineMath math="a = 1" />、<InlineMath math="b = a" /> とおくと、<InlineMath math="(-1)a = -(1 \cdot a) = -a" />。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>(1) 分配法則より <InlineMath math="0a = (0 + 0)a = 0a + 0a" /> である。両辺に加法の逆元 <InlineMath math="-(0a)" /> を加えると <InlineMath math="0 = 0a" /> を得る。<InlineMath math="a0 = 0" /> も同様である。</p>
+                <p className="mt-2">(2) (1) と分配法則より <InlineMath math="ab + (-a)b = (a + (-a))b = 0b = 0" /> である。加法の逆元は一意なので <InlineMath math="(-a)b = -(ab)" /> である。<InlineMath math="a(-b) = -(ab)" /> も同様である。</p>
+                <p className="mt-2">(3) (2) を 2 回使うと <InlineMath math="(-a)(-b) = -(a(-b)) = -(-(ab)) = ab" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                最後に、少し奇妙ですが、公理をすべて満たす「極小の環」を紹介します。
+            <p className="leading-relaxed">
+                具体的な環で符号の規則を確かめてみます。
             </p>
 
-            <ContentBox type="example" title="Example 1.1-2 (零環)">
-                <p>
-                    要素がただ一つ <InlineMath math="R = \{0\}" /> のみからなる集合を考える。演算を
-                </p>
-                <BlockMath math="0 + 0 = 0, \quad 0 \cdot 0 = 0" />
-                <p>
-                    と定めると、これは環の公理をすべて満たす。これを<b>零環（zero ring）</b>と呼ぶ。
-                </p>
-                <p>
-                    零環において、唯一の要素 <InlineMath math="0" /> は加法の単位元（零元）であると同時に、乗法の単位元 <InlineMath math="1_R" /> でもある（<InlineMath math="0 \cdot 0 = 0" /> より）。つまり、零環は <b><InlineMath math="1 = 0" /> となる唯一の単位元付き環</b>である。逆に言えば、<InlineMath math="1 \neq 0" /> を仮定した時点で、その環は少なくとも 2 つ以上の要素を持つことになる。
-                </p>
+            <ContentBox type="example" title={<span>Example 1.1-3 (<InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> での符号の規則)</span>}>
+                <p><InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> では <InlineMath math="-\bar{2} = \bar{4}" />、<InlineMath math="-\bar{3} = \bar{3}" /> である。Proposition 1.1-1 (3) より <InlineMath math="(-\bar{2})(-\bar{3}) = \bar{2}\,\bar{3} = \bar{6} = \bar{0}" /> となるはずであり、実際 <InlineMath math="\bar{4}\,\bar{3} = \overline{12} = \bar{0}" /> と一致する。</p>
             </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 1.1-2 (単位元の一意性)">
-                <p>
-                    単位元付き環において、乗法の単位元は唯一つしか存在しない。
-                </p>
+            <p className="leading-relaxed">
+                定義では <InlineMath math="1 \neq 0" /> を仮定していません。<InlineMath math="1 = 0" /> となる環は、次のように 1 つしかありません。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 1.1-2 (零環)">
+                <p>環 <InlineMath math="R" /> で <InlineMath math="1 = 0" /> ならば、<InlineMath math="R = \{0\}" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    群論における単位元の一意性の証明と全く同じである。仮に <InlineMath math="1" /> と <InlineMath math="1'" /> が両方とも乗法の単位元であったとする。
-                </p>
-                <p>
-                    <InlineMath math="1'" /> が単位元であることから <InlineMath math="1 \cdot 1' = 1" />。
-                    <InlineMath math="1" /> が単位元であることから <InlineMath math="1 \cdot 1' = 1'" />。
-                </p>
-                <p>
-                    よって <InlineMath math="1 = 1'" /> となり、単位元は一意に定まる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>任意の <InlineMath math="a \in R" /> について、Proposition 1.1-1 (1) より <InlineMath math="a = a1 = a0 = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                逆に、1 点集合は環の構造をもちます。
+            </p>
+
+            <ContentBox type="example" title="Example 1.1-4 (零環)">
+                <p>1 点集合 <InlineMath math="\{0\}" /> に <InlineMath math="0 + 0 = 0" />、<InlineMath math="0 \cdot 0 = 0" /> と演算を定めると、公理はすべて自明に成り立ち、単位元は <InlineMath math="1 = 0" /> である。これを<b>零環</b>（zero ring）という。零環は多くの定理で除外すべき例外となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                群に部分群があるように、環にも部分環があります。本コースでは単位元を共有することを要求します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 1.1-3 (部分環)">
+                <p>環 <InlineMath math="R" /> の部分集合 <InlineMath math="S" /> が次を満たすとき、<InlineMath math="S" /> を <InlineMath math="R" /> の<b>部分環</b>（subring）という。</p>
+                <p className="mt-2">(1) <InlineMath math="S" /> は加法について <InlineMath math="R" /> の部分群である。</p>
+                <p className="mt-2">(2) <InlineMath math="a, b \in S" /> ならば <InlineMath math="ab \in S" /> である。</p>
+                <p className="mt-2">(3) <InlineMath math="1 \in S" /> である。</p>
+                <p className="mt-2">このとき <InlineMath math="S" /> は <InlineMath math="R" /> の演算を制限して環になる。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.1-5 (部分環とそうでない例)">
+                <p><InlineMath math="\mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}" /> はそれぞれ部分環である。<b>ガウス整数環</b> <InlineMath math="\mathbb{Z}[i] = \{a + bi \mid a, b \in \mathbb{Z}\}" /> は <InlineMath math="\mathbb{C}" /> の部分環である。実際、差は明らかに <InlineMath math="\mathbb{Z}[i]" /> に入り、積は</p>
+                <BlockMath math="(a + bi)(c + di) = (ac - bd) + (ad + bc)i" />
+                <p>で係数は整数であり、<InlineMath math="1 = 1 + 0i \in \mathbb{Z}[i]" /> である。</p>
+                <p className="mt-2">一方、偶数全体 <InlineMath math="2\mathbb{Z}" /> は加法部分群で積について閉じているが、<InlineMath math="1 \notin 2\mathbb{Z}" /> なので <InlineMath math="\mathbb{Z}" /> の部分環ではない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>環（Ring）</b>は、加法についてアーベル群、乗法について半群であり、それらが分配法則で結ばれた代数系である。</li>
-                    <li>乗法の単位元 <InlineMath math="1_R" /> を持つものを「単位元付き環」、乗法が可換なものを「可換環」と呼ぶ。本コースでは基本的に単位元付き環を扱う。</li>
-                    <li>分配法則から、<InlineMath math="0 \cdot a = 0" /> や <InlineMath math="(-1)a = -a" /> といった基本的な性質が導かれる。</li>
-                    <li><InlineMath math="1 = 0" /> が成り立つ環は、ただ 1 つの要素からなる「零環」のみである。</li>
+                    <li>環は加法についてアーベル群、乗法について結合律と単位元をもち、分配法則を満たす。</li>
+                    <li>積が可換な環を可換環という。行列環 <InlineMath math="M_2(\mathbb{R})" /> は非可換環である。</li>
+                    <li><InlineMath math="0a = 0" />、<InlineMath math="(-a)b = -(ab)" /> などの符号の規則は分配法則から従う。</li>
+                    <li><InlineMath math="1 = 0" /> となる環は零環 <InlineMath math="\{0\}" /> に限る。</li>
+                    <li>部分環は和・差・積で閉じ、<InlineMath math="1" /> を含む部分集合である。</li>
                 </ul>
             </ContentBox>
         </section>

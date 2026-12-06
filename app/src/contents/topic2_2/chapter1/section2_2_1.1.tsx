@@ -39,7 +39,7 @@ export default function EpsilonDeltaLimitDefinition() {
 
             <ContentBox type="example" title={<span>Example 1.1-1 (<InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法による極限の証明例)</span>}>
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to 3} (2x + 1) = 7" /> を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 定義に基づいて証明する。
+                    <InlineMath math="\displaystyle \lim_{x \to 3} (2x + 1) = 7" /> を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 定義に基づいて証明する。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <strong>証明：</strong>任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。<InlineMath math="\delta = \frac{\varepsilon}{2}" /> とおく。
@@ -50,7 +50,7 @@ export default function EpsilonDeltaLimitDefinition() {
                 <BlockMath math="\begin{aligned} |f(x) - L| &= |(2x + 1) - 7| = |2x - 6| \\ &= 2|x - 3| < 2\delta \\ &= 2 \cdot \frac{\varepsilon}{2} = \varepsilon \end{aligned}" />
                 <p className="leading-relaxed">
                     となる。よって、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta = \frac{\varepsilon}{2} > 0" /> とおくことで定義の条件が満たされ、
-                    <InlineMath math="\lim_{x \to 3} (2x + 1) = 7" /> が示された。
+                    <InlineMath math="\displaystyle \lim_{x \to 3} (2x + 1) = 7" /> が示された。
                 </p>
             </ContentBox>
 
@@ -94,7 +94,7 @@ export default function EpsilonDeltaLimitDefinition() {
 
             <ContentBox type="example" title="Example 1.1-2 (二次関数の極限)">
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to 2} x^2 = 4" /> を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 定義に基づいて証明する。
+                    <InlineMath math="\displaystyle \lim_{x \to 2} x^2 = 4" /> を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 定義に基づいて証明する。
                 </p>
                 <p className="leading-relaxed mt-2">
                     <strong>証明：</strong>任意の <InlineMath math="\varepsilon > 0" /> が与えられたとする。
@@ -109,7 +109,7 @@ export default function EpsilonDeltaLimitDefinition() {
                 </p>
                 <BlockMath math="|x^2 - 4| = |x - 2| \cdot |x + 2| < \frac{\varepsilon}{5} \cdot 5 = \varepsilon" />
                 <p className="leading-relaxed">
-                    となる。よって <InlineMath math="\lim_{x \to 2} x^2 = 4" /> が示された。
+                    となる。よって <InlineMath math="\displaystyle \lim_{x \to 2} x^2 = 4" /> が示された。
                 </p>
                 <p className="leading-relaxed mt-2">
                     この例では、<InlineMath math="\delta" /> を選ぶ際に<strong>「事前に <InlineMath math="|x - a|" /> の範囲を制限して他の因子を抑える」</strong>というテクニックが使われている。
@@ -118,7 +118,7 @@ export default function EpsilonDeltaLimitDefinition() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-3 (振動する関数の極限の非存在)">
-                <p><InlineMath math="\lim_{x \to 0} \sin\dfrac{1}{x}" /> が存在しないことを示す。極限が存在して値が <InlineMath math="L" /> であるとする。<InlineMath math="\varepsilon = \tfrac{1}{2}" /> に対応する <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < |x| < \delta" /> ならば <InlineMath math="\left|\sin\dfrac{1}{x} - L\right| < \tfrac{1}{2}" /> となる。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0} \sin\dfrac{1}{x}" /> が存在しないことを示す。極限が存在して値が <InlineMath math="L" /> であるとする。<InlineMath math="\varepsilon = \tfrac{1}{2}" /> に対応する <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="0 < |x| < \delta" /> ならば <InlineMath math="\left|\sin\dfrac{1}{x} - L\right| < \tfrac{1}{2}" /> となる。</p>
                 <p className="mt-2">十分大きな自然数 <InlineMath math="n" /> をとり、<InlineMath math="x_n = \dfrac{1}{2n\pi + \pi/2}" />、<InlineMath math="x_n' = \dfrac{1}{2n\pi + 3\pi/2}" /> がともに <InlineMath math="\delta" /> 未満になるようにする。このとき <InlineMath math="\sin\dfrac{1}{x_n} = 1" />、<InlineMath math="\sin\dfrac{1}{x_n'} = -1" /> であるから、<InlineMath math="|1 - L| < \tfrac{1}{2}" /> かつ <InlineMath math="|-1 - L| < \tfrac{1}{2}" /> が成り立つ。三角不等式より</p>
                 <BlockMath math="2 = |1 - (-1)| \leq |1 - L| + |L + 1| < 1" />
                 <p className="mt-2">となり矛盾する。よって極限は存在しない。</p>
@@ -136,14 +136,14 @@ export default function EpsilonDeltaLimitDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-2 (右側極限・左側極限)">
-                <p>関数 <InlineMath math="f" /> が <InlineMath math="a" /> の右側（<InlineMath math="a < x < a + r" />）で定義されているとき、<InlineMath math="x" /> が <InlineMath math="a" /> に右から近づくときの <b>右側極限（right-hand limit）</b> <InlineMath math="\lim_{x \to a+} f(x) = L" /> を次で定める：</p>
+                <p>関数 <InlineMath math="f" /> が <InlineMath math="a" /> の右側（<InlineMath math="a < x < a + r" />）で定義されているとき、<InlineMath math="x" /> が <InlineMath math="a" /> に右から近づくときの <b>右側極限（right-hand limit）</b> <InlineMath math="\displaystyle \lim_{x \to a+} f(x) = L" /> を次で定める：</p>
                 <BlockMath math="\begin{aligned} &\forall \varepsilon > 0, \; \exists \delta > 0 \; \text{ s.t. } \\ &\quad a < x < a + \delta \implies |f(x) - L| < \varepsilon \end{aligned}" />
-                <p className="mt-2">同様に、<InlineMath math="a - r < x < a" /> で定義されているとき、<b>左側極限（left-hand limit）</b> <InlineMath math="\lim_{x \to a-} f(x) = L" /> を、<InlineMath math="a - \delta < x < a" /> ならば <InlineMath math="|f(x) - L| < \varepsilon" /> となることとして定める。両者をあわせて<b>片側極限（one-sided limit）</b>という。</p>
+                <p className="mt-2">同様に、<InlineMath math="a - r < x < a" /> で定義されているとき、<b>左側極限（left-hand limit）</b> <InlineMath math="\displaystyle \lim_{x \to a-} f(x) = L" /> を、<InlineMath math="a - \delta < x < a" /> ならば <InlineMath math="|f(x) - L| < \varepsilon" /> となることとして定める。両者をあわせて<b>片側極限（one-sided limit）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-4 (片側極限の計算)">
-                <p><InlineMath math="\lim_{x \to 0+} \sqrt{x} = 0" /> を示す。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon^2" /> とおくと、<InlineMath math="0 < x < \delta" /> ならば <InlineMath math="|\sqrt{x} - 0| = \sqrt{x} < \sqrt{\delta} = \varepsilon" /> となる。</p>
-                <p className="mt-2">また、<InlineMath math="f(x) = \dfrac{|x|}{x}" /> <InlineMath math="(x \neq 0)" /> では、<InlineMath math="x > 0" /> のとき <InlineMath math="f(x) = 1" />、<InlineMath math="x < 0" /> のとき <InlineMath math="f(x) = -1" /> であるから、<InlineMath math="\lim_{x \to 0+} f(x) = 1" />、<InlineMath math="\lim_{x \to 0-} f(x) = -1" /> となり、左右の片側極限が異なる。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0+} \sqrt{x} = 0" /> を示す。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta = \varepsilon^2" /> とおくと、<InlineMath math="0 < x < \delta" /> ならば <InlineMath math="|\sqrt{x} - 0| = \sqrt{x} < \sqrt{\delta} = \varepsilon" /> となる。</p>
+                <p className="mt-2">また、<InlineMath math="f(x) = \dfrac{|x|}{x}" /> <InlineMath math="(x \neq 0)" /> では、<InlineMath math="x > 0" /> のとき <InlineMath math="f(x) = 1" />、<InlineMath math="x < 0" /> のとき <InlineMath math="f(x) = -1" /> であるから、<InlineMath math="\displaystyle \lim_{x \to 0+} f(x) = 1" />、<InlineMath math="\displaystyle \lim_{x \to 0-} f(x) = -1" /> となり、左右の片側極限が異なる。</p>
             </ContentBox>
 
             <p>
@@ -151,16 +151,16 @@ export default function EpsilonDeltaLimitDefinition() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-3 (無限大での極限・無限大への発散)">
-                <p>関数 <InlineMath math="f" /> が <InlineMath math="(R, \infty)" /> で定義されているとき、<b>無限大での極限（limit at infinity）</b> <InlineMath math="\lim_{x \to \infty} f(x) = L" /> を次で定める：</p>
+                <p>関数 <InlineMath math="f" /> が <InlineMath math="(R, \infty)" /> で定義されているとき、<b>無限大での極限（limit at infinity）</b> <InlineMath math="\displaystyle \lim_{x \to \infty} f(x) = L" /> を次で定める：</p>
                 <BlockMath math="\forall \varepsilon > 0, \; \exists M > 0 \; \text{ s.t. } \; x > M \implies |f(x) - L| < \varepsilon" />
-                <p className="mt-2">また、<InlineMath math="a" /> の近くで定義された <InlineMath math="f" /> について、<b>無限大への発散（divergence to infinity）</b> <InlineMath math="\lim_{x \to a} f(x) = \infty" /> を次で定める：</p>
+                <p className="mt-2">また、<InlineMath math="a" /> の近くで定義された <InlineMath math="f" /> について、<b>無限大への発散（divergence to infinity）</b> <InlineMath math="\displaystyle \lim_{x \to a} f(x) = \infty" /> を次で定める：</p>
                 <BlockMath math="\forall M > 0, \; \exists \delta > 0 \; \text{ s.t. } \; 0 < |x - a| < \delta \implies f(x) > M" />
                 <p className="mt-2"><InlineMath math="x \to -\infty" /> や <InlineMath math="-\infty" /> への発散も、不等式の向きを入れ替えて同様に定める。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-5 (無限大に関する極限の証明)">
-                <p><InlineMath math="\lim_{x \to \infty} \dfrac{1}{x} = 0" /> を示す。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="M = \dfrac{1}{\varepsilon}" /> とおくと、<InlineMath math="x > M" /> ならば <InlineMath math="\left|\dfrac{1}{x} - 0\right| = \dfrac{1}{x} < \dfrac{1}{M} = \varepsilon" /> となる。</p>
-                <p className="mt-2"><InlineMath math="\lim_{x \to 0} \dfrac{1}{x^2} = \infty" /> を示す。<InlineMath math="M > 0" /> に対し <InlineMath math="\delta = \dfrac{1}{\sqrt{M}}" /> とおくと、<InlineMath math="0 < |x| < \delta" /> ならば <InlineMath math="\dfrac{1}{x^2} > \dfrac{1}{\delta^2} = M" /> となる。一方、<InlineMath math="\dfrac{1}{x}" /> は <InlineMath math="x \to 0" /> で <InlineMath math="\infty" /> にも <InlineMath math="-\infty" /> にも発散しない（<InlineMath math="x > 0" /> では正、<InlineMath math="x < 0" /> では負の値をとる）。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to \infty} \dfrac{1}{x} = 0" /> を示す。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="M = \dfrac{1}{\varepsilon}" /> とおくと、<InlineMath math="x > M" /> ならば <InlineMath math="\left|\dfrac{1}{x} - 0\right| = \dfrac{1}{x} < \dfrac{1}{M} = \varepsilon" /> となる。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{1}{x^2} = \infty" /> を示す。<InlineMath math="M > 0" /> に対し <InlineMath math="\delta = \dfrac{1}{\sqrt{M}}" /> とおくと、<InlineMath math="0 < |x| < \delta" /> ならば <InlineMath math="\dfrac{1}{x^2} > \dfrac{1}{\delta^2} = M" /> となる。一方、<InlineMath math="\dfrac{1}{x}" /> は <InlineMath math="x \to 0" /> で <InlineMath math="\infty" /> にも <InlineMath math="-\infty" /> にも発散しない（<InlineMath math="x > 0" /> では正、<InlineMath math="x < 0" /> では負の値をとる）。</p>
             </ContentBox>
 
             <p>
@@ -168,7 +168,7 @@ export default function EpsilonDeltaLimitDefinition() {
             </p>
 
             <ContentBox type="remark" title="片側極限と極限の関係">
-                <p><InlineMath math="\lim_{x \to a} f(x) = L" /> であることは、右側極限と左側極限がともに存在して <InlineMath math="L" /> に等しいことと同値です。実際、通常の極限が <InlineMath math="L" /> なら条件の範囲を片側に狭めても成り立ちます。逆に両側の極限が <InlineMath math="L" /> なら、右側と左側の <InlineMath math="\delta" /> のうち小さい方をとれば <InlineMath math="0 < |x - a| < \delta" /> の範囲全体で <InlineMath math="|f(x) - L| < \varepsilon" /> となります。この同値は、1-2 微分積分学I で扱った「左右の極限が一致すること」を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> で厳密に言い直したものです。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> であることは、右側極限と左側極限がともに存在して <InlineMath math="L" /> に等しいことと同値です。実際、通常の極限が <InlineMath math="L" /> なら条件の範囲を片側に狭めても成り立ちます。逆に両側の極限が <InlineMath math="L" /> なら、右側と左側の <InlineMath math="\delta" /> のうち小さい方をとれば <InlineMath math="0 < |x - a| < \delta" /> の範囲全体で <InlineMath math="|f(x) - L| < \varepsilon" /> となります。この同値は、1-2 微分積分学I で扱った「左右の極限が一致すること」を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> で厳密に言い直したものです。</p>
             </ContentBox>
 
             <p>
@@ -179,12 +179,12 @@ export default function EpsilonDeltaLimitDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">数列による特徴づけ</h2>
 
             <ContentBox type="theorem" title="Theorem 1.1-1 (ハイネの定理)">
-                <p><InlineMath math="f" /> を <InlineMath math="a" /> の近くで定義された関数とする。<InlineMath math="\lim_{x \to a} f(x) = L" /> であることは、<InlineMath math="a" /> に収束するどんな数列 <InlineMath math="\{x_n\}" />（<InlineMath math="x_n \neq a" />）に対しても <InlineMath math="f(x_n) \to L" /> となることと同値である。</p>
+                <p><InlineMath math="f" /> を <InlineMath math="a" /> の近くで定義された関数とする。<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> であることは、<InlineMath math="a" /> に収束するどんな数列 <InlineMath math="\{x_n\}" />（<InlineMath math="x_n \neq a" />）に対しても <InlineMath math="f(x_n) \to L" /> となることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>（<InlineMath math="\Rightarrow" />）<InlineMath math="\lim_{x \to a} f(x) = L" /> とし、<InlineMath math="x_n \to a" />、<InlineMath math="x_n \neq a" /> とする。<InlineMath math="\varepsilon > 0" /> に対して極限の定義の <InlineMath math="\delta > 0" /> をとる。<InlineMath math="x_n \to a" /> より、ある <InlineMath math="N" /> が存在して <InlineMath math="n \geq N" /> ならば <InlineMath math="|x_n - a| < \delta" /> となる。<InlineMath math="x_n \neq a" /> であるから <InlineMath math="0 < |x_n - a| < \delta" /> であり、<InlineMath math="|f(x_n) - L| < \varepsilon" /> を得る。よって <InlineMath math="f(x_n) \to L" /> である。</p>
-                <p className="mt-2">（<InlineMath math="\Leftarrow" />）対偶を示す。<InlineMath math="\lim_{x \to a} f(x) = L" /> が成り立たないとすると、ある <InlineMath math="\varepsilon_0 > 0" /> が存在して、どんな <InlineMath math="\delta > 0" /> に対しても <InlineMath math="0 < |x - a| < \delta" /> かつ <InlineMath math="|f(x) - L| \geq \varepsilon_0" /> をみたす <InlineMath math="x" /> がある。<InlineMath math="\delta = \dfrac{1}{n}" /> に対するそのような <InlineMath math="x" /> を <InlineMath math="x_n" /> とおくと、<InlineMath math="x_n \neq a" />、<InlineMath math="|x_n - a| < \dfrac{1}{n}" /> より <InlineMath math="x_n \to a" /> であるが、すべての <InlineMath math="n" /> で <InlineMath math="|f(x_n) - L| \geq \varepsilon_0" /> であるから <InlineMath math="f(x_n) \not\to L" /> である。</p>
+                <p>（<InlineMath math="\Rightarrow" />）<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> とし、<InlineMath math="x_n \to a" />、<InlineMath math="x_n \neq a" /> とする。<InlineMath math="\varepsilon > 0" /> に対して極限の定義の <InlineMath math="\delta > 0" /> をとる。<InlineMath math="x_n \to a" /> より、ある <InlineMath math="N" /> が存在して <InlineMath math="n \geq N" /> ならば <InlineMath math="|x_n - a| < \delta" /> となる。<InlineMath math="x_n \neq a" /> であるから <InlineMath math="0 < |x_n - a| < \delta" /> であり、<InlineMath math="|f(x_n) - L| < \varepsilon" /> を得る。よって <InlineMath math="f(x_n) \to L" /> である。</p>
+                <p className="mt-2">（<InlineMath math="\Leftarrow" />）対偶を示す。<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> が成り立たないとすると、ある <InlineMath math="\varepsilon_0 > 0" /> が存在して、どんな <InlineMath math="\delta > 0" /> に対しても <InlineMath math="0 < |x - a| < \delta" /> かつ <InlineMath math="|f(x) - L| \geq \varepsilon_0" /> をみたす <InlineMath math="x" /> がある。<InlineMath math="\delta = \dfrac{1}{n}" /> に対するそのような <InlineMath math="x" /> を <InlineMath math="x_n" /> とおくと、<InlineMath math="x_n \neq a" />、<InlineMath math="|x_n - a| < \dfrac{1}{n}" /> より <InlineMath math="x_n \to a" /> であるが、すべての <InlineMath math="n" /> で <InlineMath math="|f(x_n) - L| \geq \varepsilon_0" /> であるから <InlineMath math="f(x_n) \not\to L" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -195,7 +195,7 @@ export default function EpsilonDeltaLimitDefinition() {
             </p>
 
             <ContentBox type="example" title="Example 1.1-6 (数列による極限の非存在の証明)">
-                <p><InlineMath math="x_n = \dfrac{1}{n\pi}" /> と <InlineMath math="x_n' = \dfrac{1}{2n\pi + \pi/2}" /> はどちらも <InlineMath math="0" /> に収束し、<InlineMath math="0" /> と異なる。このとき <InlineMath math="\sin\dfrac{1}{x_n} = \sin n\pi = 0" />、<InlineMath math="\sin\dfrac{1}{x_n'} = 1" /> であるから、<InlineMath math="f(x_n) \to 0" />、<InlineMath math="f(x_n') \to 1" /> であり、ハイネの定理より <InlineMath math="\lim_{x \to 0} \sin\dfrac{1}{x}" /> は存在しない。</p>
+                <p><InlineMath math="x_n = \dfrac{1}{n\pi}" /> と <InlineMath math="x_n' = \dfrac{1}{2n\pi + \pi/2}" /> はどちらも <InlineMath math="0" /> に収束し、<InlineMath math="0" /> と異なる。このとき <InlineMath math="\sin\dfrac{1}{x_n} = \sin n\pi = 0" />、<InlineMath math="\sin\dfrac{1}{x_n'} = 1" /> であるから、<InlineMath math="f(x_n) \to 0" />、<InlineMath math="f(x_n') \to 1" /> であり、ハイネの定理より <InlineMath math="\displaystyle \lim_{x \to 0} \sin\dfrac{1}{x}" /> は存在しない。</p>
                 <p className="mt-2">また、有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" /> をとるディリクレ関数 <InlineMath math="D(x)" /> は、どの点 <InlineMath math="a" /> でも極限をもたない。実際、<InlineMath math="a" /> に収束する有理数列と無理数列をそれぞれとれば、<InlineMath math="D" /> の値の列は <InlineMath math="1" /> と <InlineMath math="0" /> にそれぞれ収束する。</p>
             </ContentBox>
 
@@ -217,7 +217,7 @@ export default function EpsilonDeltaLimitDefinition() {
             {/* まとめ */}
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>「<InlineMath math="\lim_{x \to a} f(x) = L" />」の厳密な意味は、「任意の <InlineMath math="\varepsilon > 0" /> に対して、適切な <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="0 < |x - a| < \delta" /> ならば <InlineMath math="|f(x) - L| < \varepsilon" />」である。</li>
+                    <li>「<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" />」の厳密な意味は、「任意の <InlineMath math="\varepsilon > 0" /> に対して、適切な <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="0 < |x - a| < \delta" /> ならば <InlineMath math="|f(x) - L| < \varepsilon" />」である。</li>
                     <li><InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 定義は「相手の要求（<InlineMath math="\varepsilon" />）に対して自分が応答（<InlineMath math="\delta" />）する」ゲーム的構造で理解できる。</li>
                     <li>具体的な証明では、<InlineMath math="|f(x) - L|" /> を <InlineMath math="|x - a|" /> で評価し、<InlineMath math="\delta" /> を <InlineMath math="\varepsilon" /> の関数として選ぶ。</li>
                     <li>片側極限・無限大での極限・無限大への発散も同じ <InlineMath math="\varepsilon" />-<InlineMath math="\delta" />（または <InlineMath math="\varepsilon" />-<InlineMath math="M" />）の形で定義され、極限が存在することは左右の片側極限が存在して一致することと同値である。</li>

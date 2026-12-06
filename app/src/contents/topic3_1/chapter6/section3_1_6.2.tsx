@@ -49,7 +49,7 @@ export default function DivergenceTheoremProof() {
                 <p className="mt-2">側面 <InlineMath math="S_0" /> は鉛直な直線を集めた面なので、その法線は水平であり <InlineMath math="n_3 = 0" /> である。よって <InlineMath math="S_0" /> 上の積分は <InlineMath math="0" /> である。</p>
                 <p className="mt-2">上面 <InlineMath math="S_2" /> では外向き法線は上向きである。Proposition 5.4-1 (3) をベクトル場 <InlineMath math="(0, 0, F_3)" /> に適用すると、<InlineMath math="F_1 = F_2 = 0" /> なので <InlineMath math="\varphi_2" /> の偏導関数は現れず</p>
                 <BlockMath math="\iint_{S_2} F_3\,n_3\,dS = \iint_D F_3(x, y, \varphi_2(x, y))\,dx\,dy" />
-                <p className="mt-2">である。<InlineMath math="\varphi_2" /> が <InlineMath math="D" /> の境界や内部の有限個の曲線上で微分可能でない場合も、右辺の被積分関数は <InlineMath math="D" /> 上で連続かつ有界なので、<InlineMath math="D" /> をそれらの曲線で切り分け、各部分の内側の領域で計算して極限をとれば同じ式が得られる。底面 <InlineMath math="S_1" /> では外向き法線は下向きなので、Proposition 5.4-1 (2) より符号が反転して <InlineMath math="\iint_{S_1} F_3\,n_3\,dS = -\iint_D F_3(x, y, \varphi_1(x, y))\,dx\,dy" /> である。これらを加えると、最初の式の右辺に一致する。</p>
+                <p className="mt-2">である。<InlineMath math="\varphi_2" /> が <InlineMath math="D" /> の境界や内部の有限個の曲線上で微分可能でない場合も、右辺の被積分関数は <InlineMath math="D" /> 上で連続かつ有界なので、<InlineMath math="D" /> をそれらの曲線で切り分け、各部分の内側の領域で計算して極限をとれば同じ式が得られる。底面 <InlineMath math="S_1" /> では外向き法線は下向きなので、Proposition 5.4-1 (2) より符号が反転して <InlineMath math="\displaystyle \iint_{S_1} F_3\,n_3\,dS = -\iint_D F_3(x, y, \varphi_1(x, y))\,dx\,dy" /> である。これらを加えると、最初の式の右辺に一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -60,7 +60,7 @@ export default function DivergenceTheoremProof() {
             </p>
 
             <ContentBox type="example" title="Example 6.2-2 (単位球での確認)">
-                <p>単位球 <InlineMath math="V" /> と <InlineMath math="F_3 = z" /> を考える。左辺は <InlineMath math="\iiint_V 1\,dV = 4\pi/3" /> である。右辺は、単位球面上で <InlineMath math="\mathbf{n} = \mathbf{r}" /> より <InlineMath math="n_3 = z" /> なので <InlineMath math="\iint_{\partial V} z^2\,dS" /> であり、Example 5.3-1（<InlineMath math="R = 1" />）より <InlineMath math="4\pi/3" /> である。両辺は一致する。</p>
+                <p>単位球 <InlineMath math="V" /> と <InlineMath math="F_3 = z" /> を考える。左辺は <InlineMath math="\displaystyle \iiint_V 1\,dV = 4\pi/3" /> である。右辺は、単位球面上で <InlineMath math="\mathbf{n} = \mathbf{r}" /> より <InlineMath math="n_3 = z" /> なので <InlineMath math="\displaystyle \iint_{\partial V} z^2\,dS" /> であり、Example 5.3-1（<InlineMath math="R = 1" />）より <InlineMath math="4\pi/3" /> である。両辺は一致する。</p>
 
             </ContentBox>
 
@@ -80,7 +80,7 @@ export default function DivergenceTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="V_k" /> に Theorem 6.1-1 を適用して加える。右辺の和は、<InlineMath math="V_i \cap V_j" /> が体積 <InlineMath math="0" /> の集合なので <InlineMath math="\iiint_V" /> に等しい。左辺の和に現れる各 <InlineMath math="\partial V_k" /> は、<InlineMath math="\partial V" /> の一部と、他の小立体との共通の面（切り口）からなる。切り口の面は隣り合う2つの小立体の境界に属し、それぞれの外向き法線は互いに逆向きである。Proposition 5.4-1 (2) より、この面を通る2つの流束は打ち消し合う。残るのは <InlineMath math="\partial V" /> の部分であり、そこでは各 <InlineMath math="V_k" /> の外向き法線と <InlineMath math="V" /> の外向き法線が一致するので、左辺の和は <InlineMath math="\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S}" /> に等しい。</p>
+                <p>各 <InlineMath math="V_k" /> に Theorem 6.1-1 を適用して加える。右辺の和は、<InlineMath math="V_i \cap V_j" /> が体積 <InlineMath math="0" /> の集合なので <InlineMath math="\displaystyle \iiint_V" /> に等しい。左辺の和に現れる各 <InlineMath math="\partial V_k" /> は、<InlineMath math="\partial V" /> の一部と、他の小立体との共通の面（切り口）からなる。切り口の面は隣り合う2つの小立体の境界に属し、それぞれの外向き法線は互いに逆向きである。Proposition 5.4-1 (2) より、この面を通る2つの流束は打ち消し合う。残るのは <InlineMath math="\partial V" /> の部分であり、そこでは各 <InlineMath math="V_k" /> の外向き法線と <InlineMath math="V" /> の外向き法線が一致するので、左辺の和は <InlineMath math="\displaystyle \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S}" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -100,13 +100,13 @@ export default function DivergenceTheoremProof() {
             </p>
 
             <ContentBox type="remark" title="一般のストークスの定理への統一">
-                <p>グリーンの定理、発散定理、Chapter 7 のストークスの定理は、いずれも「領域上の微分の積分 = 境界上の積分」という形をしています。微分形式 <InlineMath math="\omega" /> と多様体 <InlineMath math="M" /> を用いると、これらはすべて <InlineMath math="\int_M d\omega = \int_{\partial M} \omega" /> という1つの式（一般のストークスの定理）の特別な場合になります。この統一的な理論は多様体論（4-6）で扱います。本章の証明が座標ごとの計算に頼っているのは、この一般論を使わずに済ませるためです。</p>
+                <p>グリーンの定理、発散定理、Chapter 7 のストークスの定理は、いずれも「領域上の微分の積分 = 境界上の積分」という形をしています。微分形式 <InlineMath math="\omega" /> と多様体 <InlineMath math="M" /> を用いると、これらはすべて <InlineMath math="\displaystyle \int_M d\omega = \int_{\partial M} \omega" /> という1つの式（一般のストークスの定理）の特別な場合になります。この統一的な理論は多様体論（4-6）で扱います。本章の証明が座標ごとの計算に頼っているのは、この一般論を使わずに済ませるためです。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="z" /> 方向に単純な領域では <InlineMath math="\iiint_V \partial F_3/\partial z\,dV = \iint_{\partial V} F_3 n_3\,dS" /> が成り立つ。証明では側面で <InlineMath math="n_3 = 0" /> となり、上面と底面の寄与だけが残る。</li>
+                    <li><InlineMath math="z" /> 方向に単純な領域では <InlineMath math="\displaystyle \iiint_V \partial F_3/\partial z\,dV = \iint_{\partial V} F_3 n_3\,dS" /> が成り立つ。証明では側面で <InlineMath math="n_3 = 0" /> となり、上面と底面の寄与だけが残る。</li>
                     <li>3方向に単純な標準領域では、3つの等式を加えて発散定理が得られる。</li>
                     <li>標準領域に分割できる立体では、切り口の面を通る流束が打ち消し合うので、発散定理が成り立つ。</li>
                 </ul>

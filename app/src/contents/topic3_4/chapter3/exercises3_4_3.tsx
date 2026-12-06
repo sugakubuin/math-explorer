@@ -8,7 +8,7 @@ export default function Exercises3_4_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p><InlineMath math="f = \mathbf{1}_{[0,1]}" /> とする。フーリエ変換 <InlineMath math="\hat{f}(\xi) = \int_{-\infty}^{\infty}f(x)e^{-ix\xi}\,dx" /> を定義に従って計算し、<InlineMath math="\mathbf{1}_{[-1/2,1/2]}" /> の変換が <InlineMath math="2\sin(\xi/2)/\xi" /> であることと推移の規則から得られる結果と一致することを確かめよ。また <InlineMath math="|\hat{f}(\xi)| \le 1" /> と <InlineMath math="|\xi| \to \infty" /> で <InlineMath math="\hat{f}(\xi) \to 0" /> を確かめよ。</p>
+                    <p><InlineMath math="f = \mathbf{1}_{[0,1]}" /> とする。フーリエ変換 <InlineMath math="\displaystyle \hat{f}(\xi) = \int_{-\infty}^{\infty}f(x)e^{-ix\xi}\,dx" /> を定義に従って計算し、<InlineMath math="\mathbf{1}_{[-1/2,1/2]}" /> の変換が <InlineMath math="2\sin(\xi/2)/\xi" /> であることと推移の規則から得られる結果と一致することを確かめよ。また <InlineMath math="|\hat{f}(\xi)| \le 1" /> と <InlineMath math="|\xi| \to \infty" /> で <InlineMath math="\hat{f}(\xi) \to 0" /> を確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\xi \neq 0" /> のとき</p>
                         <BlockMath math="\hat{f}(\xi) = \int_0^1 e^{-ix\xi}\,dx = \frac{1 - e^{-i\xi}}{i\xi}" />
@@ -75,7 +75,7 @@ export default function Exercises3_4_Chapter3() {
                         <p><InlineMath math="f(x) = e^{-|x|}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\int|f|^2 = \int e^{-2|x|}dx = 2\cdot\frac{1}{2} = 1" /> である。したがって</p>
                         <BlockMath math="4\int\frac{d\xi}{(1 + \xi^2)^2} = \int|\hat{f}|^2\,d\xi = 2\pi" />
                         <p>であり、求める値は <InlineMath math="\pi/2" /> である。</p>
-                        <p className="mt-4">検算：<InlineMath math="\xi = \tan\theta" /> と置換すると <InlineMath math="\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta = \pi/2" /> となり、一致する。</p>
+                        <p className="mt-4">検算：<InlineMath math="\xi = \tan\theta" /> と置換すると <InlineMath math="\displaystyle \int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta = \pi/2" /> となり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -141,7 +141,7 @@ export default function Exercises3_4_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p><InlineMath math="f \in L^1(\mathbb{R})" /> が <InlineMath math="\int_{-\infty}^{\infty}|\xi|\,|\hat{f}(\xi)|\,d\xi < \infty" /> を満たすとする。<InlineMath math="f" /> はある <InlineMath math="C^1" /> 級関数 <InlineMath math="g" /> とほとんど至るところ等しく、</p>
+                    <p><InlineMath math="f \in L^1(\mathbb{R})" /> が <InlineMath math="\displaystyle \int_{-\infty}^{\infty}|\xi|\,|\hat{f}(\xi)|\,d\xi < \infty" /> を満たすとする。<InlineMath math="f" /> はある <InlineMath math="C^1" /> 級関数 <InlineMath math="g" /> とほとんど至るところ等しく、</p>
                     <BlockMath math="g'(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty}i\xi\hat{f}(\xi)e^{ix\xi}\,d\xi" />
                     <p>となることを証明せよ。</p>
                     <ExerciseSolution>
@@ -150,7 +150,7 @@ export default function Exercises3_4_Chapter3() {
                         <p>である。よって反転公式（Theorem 3.2-1）より、<InlineMath math="g(x) = \frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,d\xi" /> とおくと、ほとんど至るところ <InlineMath math="f = g" /> である。</p>
                         <p className="mt-4"><b>Step 2（差分商の極限）</b>：<InlineMath math="x" /> を固定し、<InlineMath math="h_n \to 0" />（<InlineMath math="h_n \neq 0" />）を任意の数列とする。</p>
                         <BlockMath math="\begin{aligned} &\frac{g(x + h_n) - g(x)}{h_n} \\ &\quad= \frac{1}{2\pi}\int\hat{f}(\xi)e^{ix\xi}\,\frac{e^{ih_n\xi} - 1}{h_n}\,d\xi \end{aligned}" />
-                        <p>である。<InlineMath math="|e^{it} - 1| = |\int_0^t ie^{is}ds| \le |t|" /> より、被積分関数の絶対値は <InlineMath math="|\xi||\hat{f}(\xi)|" /> 以下であり、これは可積分である。また各 <InlineMath math="\xi" /> で被積分関数は <InlineMath math="i\xi\hat{f}(\xi)e^{ix\xi}" /> に収束する。優収束定理より、差分商は <InlineMath math="\frac{1}{2\pi}\int i\xi\hat{f}(\xi)e^{ix\xi}\,d\xi" /> に収束する。数列は任意なので、<InlineMath math="g" /> は微分可能で、導関数は主張の式で与えられる。</p>
+                        <p>である。<InlineMath math="\displaystyle |e^{it} - 1| = |\int_0^t ie^{is}ds| \le |t|" /> より、被積分関数の絶対値は <InlineMath math="|\xi||\hat{f}(\xi)|" /> 以下であり、これは可積分である。また各 <InlineMath math="\xi" /> で被積分関数は <InlineMath math="i\xi\hat{f}(\xi)e^{ix\xi}" /> に収束する。優収束定理より、差分商は <InlineMath math="\frac{1}{2\pi}\int i\xi\hat{f}(\xi)e^{ix\xi}\,d\xi" /> に収束する。数列は任意なので、<InlineMath math="g" /> は微分可能で、導関数は主張の式で与えられる。</p>
                         <p className="mt-4"><b>Step 3（導関数の連続性）</b>：<InlineMath math="x_n \to x" /> とすると、<InlineMath math="i\xi\hat{f}(\xi)e^{ix_n\xi} \to i\xi\hat{f}(\xi)e^{ix\xi}" /> であり、絶対値は可積分関数 <InlineMath math="|\xi||\hat{f}(\xi)|" /> で押さえられる。優収束定理より <InlineMath math="g'(x_n) \to g'(x)" /> である。よって <InlineMath math="g" /> は <InlineMath math="C^1" /> 級である。</p>
                         <p className="mt-4">（注）<InlineMath math="f(x) = e^{-|x|}" /> では <InlineMath math="|\xi||\hat{f}(\xi)| = 2|\xi|/(1 + \xi^2)" /> は可積分でなく、実際 <InlineMath math="f" /> は原点で微分可能でない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

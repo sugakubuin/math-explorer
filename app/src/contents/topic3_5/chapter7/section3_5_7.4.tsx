@@ -44,7 +44,7 @@ export default function HeatBoundaryValueProblem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="|b_n| \le \frac{2}{L}\int_0^L|f|\,dx =: M" /> である。<InlineMath math="\lambda_n = \kappa(n\pi/L)^2" /> とおく。第 <InlineMath math="n" /> 項を <InlineMath math="t" /> で <InlineMath math="j" /> 回、<InlineMath math="x" /> で <InlineMath math="k" /> 回微分したものは、<InlineMath math="t \ge t_0" /> で</p>
+                <p>(1) <InlineMath math="\displaystyle |b_n| \le \frac{2}{L}\int_0^L|f|\,dx =: M" /> である。<InlineMath math="\lambda_n = \kappa(n\pi/L)^2" /> とおく。第 <InlineMath math="n" /> 項を <InlineMath math="t" /> で <InlineMath math="j" /> 回、<InlineMath math="x" /> で <InlineMath math="k" /> 回微分したものは、<InlineMath math="t \ge t_0" /> で</p>
                 <BlockMath math="M\lambda_n^j\Big(\frac{n\pi}{L}\Big)^ke^{-\lambda_nt_0}" />
                 <p>以下である。指数因子が <InlineMath math="n" /> の多項式より速く減少するので、これは <InlineMath math="n" /> について和が収束する。ワイエルシュトラスの M 判定法から、項別に微分した級数は <InlineMath math="t \ge t_0" /> で一様収束し、項別微分が許される。各項は熱方程式と境界条件を満たすので、和も満たす。<InlineMath math="t_0 > 0" /> は任意である。</p>
                 <p>(2) <InlineMath math="t \ge t_0" /> で <InlineMath math="e^{-\lambda_nt} = e^{-\lambda_1t}e^{-(\lambda_n - \lambda_1)t} \le e^{-\lambda_1t}e^{-(\lambda_n - \lambda_1)t_0}" /> なので</p>
@@ -72,7 +72,7 @@ export default function HeatBoundaryValueProblem() {
             <ContentBox type="example" title="Example 7.4-2 (断熱された棒)">
                 <p><InlineMath math="X'' = -\lambda X" />、<InlineMath math="X'(0) = X'(L) = 0" /> の固有関数は <InlineMath math="\cos(n\pi x/L)" />（<InlineMath math="n = 0, 1, 2, \ldots" />）なので、解は</p>
                 <BlockMath math="u = a_0 + \sum_{n=1}^\infty a_ne^{-\kappa(n\pi/L)^2t}\cos\frac{n\pi x}{L}" />
-                <p>で、<InlineMath math="a_0 = \frac{1}{L}\int_0^Lf\,dx" />、<InlineMath math="a_n = \frac{2}{L}\int_0^Lf\cos\frac{n\pi x}{L}\,dx" /> である。<InlineMath math="L = 1" />、<InlineMath math="f = x" /> では、部分積分により</p>
+                <p>で、<InlineMath math="\displaystyle a_0 = \frac{1}{L}\int_0^Lf\,dx" />、<InlineMath math="\displaystyle a_n = \frac{2}{L}\int_0^Lf\cos\frac{n\pi x}{L}\,dx" /> である。<InlineMath math="L = 1" />、<InlineMath math="f = x" /> では、部分積分により</p>
                 <BlockMath math="a_0 = \frac{1}{2}, \qquad a_n = \frac{2((-1)^n - 1)}{(n\pi)^2}" />
                 <p>であり、<InlineMath math="n" /> が奇数のとき <InlineMath math="a_n = -4/(n\pi)^2" />、偶数のとき 0 である。<InlineMath math="t \to \infty" /> で <InlineMath math="u \to 1/2" />、つまり初期温度の平均値に近づく。</p>
             </ContentBox>
@@ -82,7 +82,7 @@ export default function HeatBoundaryValueProblem() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.4-1 (熱量の保存)">
-                <p><InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な熱方程式の解とし、<InlineMath math="u_x(0, t) = u_x(L, t) = 0" /> とする。このとき <InlineMath math="\int_0^Lu(x, t)\,dx" /> は <InlineMath math="t" /> によらず一定である。</p>
+                <p><InlineMath math="u" /> を <InlineMath math="[0, L] \times [0, T]" /> で <InlineMath math="u, u_x, u_{xx}, u_t" /> が連続な熱方程式の解とし、<InlineMath math="u_x(0, t) = u_x(L, t) = 0" /> とする。このとき <InlineMath math="\displaystyle \int_0^Lu(x, t)\,dx" /> は <InlineMath math="t" /> によらず一定である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

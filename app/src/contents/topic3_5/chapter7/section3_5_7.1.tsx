@@ -18,7 +18,7 @@ export default function HeatEquationDerivation() {
             </p>
 
             <ContentBox type="example" title="Example 7.1-1 (棒の熱収支)">
-                <p>断面積を 1 とし、区間 <InlineMath math="[x, x + \Delta x]" /> の熱量 <InlineMath math="\int_x^{x+\Delta x}\rho c_pu\,dy" /> の変化を考える。熱量の増加率は、左端から流れ込む熱流束と右端から流れ出る熱流束の差に等しいので</p>
+                <p>断面積を 1 とし、区間 <InlineMath math="[x, x + \Delta x]" /> の熱量 <InlineMath math="\displaystyle \int_x^{x+\Delta x}\rho c_pu\,dy" /> の変化を考える。熱量の増加率は、左端から流れ込む熱流束と右端から流れ出る熱流束の差に等しいので</p>
                 <BlockMath math="\frac{d}{dt}\int_x^{x+\Delta x}\rho c_pu\,dy = q(x, t) - q(x + \Delta x, t)" />
                 <p>である。<InlineMath math="\Delta x" /> で割って <InlineMath math="\Delta x \to 0" /> とすると <InlineMath math="\rho c_pu_t = -q_x" /> となり、フーリエの法則 <InlineMath math="q = -ku_x" /> を代入すると</p>
                 <BlockMath math="u_t = \kappa u_{xx}, \qquad \kappa = \frac{k}{\rho c_p}" />

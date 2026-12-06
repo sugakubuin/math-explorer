@@ -51,7 +51,7 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
                 <BlockMath math="\Omega = \{0,1\}^{\mathbb{N}} = \{\omega = (\omega_1, \omega_2, \ldots) : \omega_k \in \{0, 1\}\}" />
                 <p>とする。「初めて表が出るのが <InlineMath math="n" /> 回目」という事象は</p>
                 <BlockMath math="E_n = \{\omega : \omega_1 = \cdots = \omega_{n-1} = 0,\ \omega_n = 1\}" />
-                <p>と書ける。<InlineMath math="E_1, E_2, \ldots" /> は互いに排反で、「いつかは表が出る」という事象はその和 <InlineMath math="\bigcup_{n=1}^\infty E_n" /> である。このように、可算無限個の事象の和を考える必要が自然に生じる。</p>
+                <p>と書ける。<InlineMath math="E_1, E_2, \ldots" /> は互いに排反で、「いつかは表が出る」という事象はその和 <InlineMath math="\displaystyle \bigcup_{n=1}^\infty E_n" /> である。このように、可算無限個の事象の和を考える必要が自然に生じる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -91,13 +91,13 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
                 <p><InlineMath math="\mathcal{A}" /> を有限加法族とする。</p>
                 <p>(1) <InlineMath math="\emptyset \in \mathcal{A}" /> である。</p>
                 <p>(2) <InlineMath math="A, B \in \mathcal{A}" /> ならば <InlineMath math="A \cap B" />、<InlineMath math="A \setminus B" /> も <InlineMath math="\mathcal{A}" /> に属する。</p>
-                <p>(3) <InlineMath math="A_1, \ldots, A_n \in \mathcal{A}" /> ならば <InlineMath math="\bigcup_{k=1}^n A_k" /> と <InlineMath math="\bigcap_{k=1}^n A_k" /> も <InlineMath math="\mathcal{A}" /> に属する。</p>
+                <p>(3) <InlineMath math="A_1, \ldots, A_n \in \mathcal{A}" /> ならば <InlineMath math="\displaystyle \bigcup_{k=1}^n A_k" /> と <InlineMath math="\displaystyle \bigcap_{k=1}^n A_k" /> も <InlineMath math="\mathcal{A}" /> に属する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 条件 (1)(2) より <InlineMath math="\emptyset = \Omega^c \in \mathcal{A}" /> である。</p>
                 <p>(2) ド・モルガンの法則より <InlineMath math="A \cap B = (A^c \cup B^c)^c" /> である。<InlineMath math="A^c, B^c \in \mathcal{A}" /> なので、条件 (3) と (2) から <InlineMath math="A \cap B \in \mathcal{A}" /> となる。また <InlineMath math="A \setminus B = A \cap B^c" /> なので、いま示したことから <InlineMath math="A \setminus B \in \mathcal{A}" /> である。</p>
-                <p>(3) 和については <InlineMath math="n" /> に関する帰納法で、<InlineMath math="\bigcup_{k=1}^{n} A_k = \big(\bigcup_{k=1}^{n-1} A_k\big) \cup A_n" /> に条件 (3) を使えばよい。共通部分も (2) を使って同様に帰納法で示せる。</p>
+                <p>(3) 和については <InlineMath math="n" /> に関する帰納法で、<InlineMath math="\displaystyle \bigcup_{k=1}^{n} A_k = \big(\bigcup_{k=1}^{n-1} A_k\big) \cup A_n" /> に条件 (3) を使えばよい。共通部分も (2) を使って同様に帰納法で示せる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -128,7 +128,7 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-6 (交互に変わる事象列)">
-                <p><InlineMath math="\Omega = \mathbb{R}" /> で、<InlineMath math="n" /> が奇数のとき <InlineMath math="A_n = [0, 1]" />、偶数のとき <InlineMath math="A_n = [1, 2]" /> とする。どの <InlineMath math="n" /> についても <InlineMath math="\bigcup_{k \ge n} A_k = [0, 2]" />、<InlineMath math="\bigcap_{k \ge n} A_k = \{1\}" /> なので</p>
+                <p><InlineMath math="\Omega = \mathbb{R}" /> で、<InlineMath math="n" /> が奇数のとき <InlineMath math="A_n = [0, 1]" />、偶数のとき <InlineMath math="A_n = [1, 2]" /> とする。どの <InlineMath math="n" /> についても <InlineMath math="\displaystyle \bigcup_{k \ge n} A_k = [0, 2]" />、<InlineMath math="\displaystyle \bigcap_{k \ge n} A_k = \{1\}" /> なので</p>
                 <BlockMath math="\limsup_{n\to\infty} A_n = [0, 2], \qquad \liminf_{n\to\infty} A_n = \{1\}" />
                 <p>である。たとえば <InlineMath math="1/2" /> は奇数番目の <InlineMath math="A_n" /> に無限回属するが、偶数番目には属さないので、上極限には入るが下極限には入らない。</p>
             </ContentBox>
@@ -139,16 +139,16 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
 
             <ContentBox type="proposition" title="Proposition 1.1-2 (上極限と下極限の関係)">
                 <p>事象の列 <InlineMath math="\{A_n\}" /> について次が成り立つ。</p>
-                <p>(1) <InlineMath math="\liminf_n A_n \subset \limsup_n A_n" />。</p>
-                <p>(2) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> ならば <InlineMath math="\liminf_n A_n = \limsup_n A_n = \bigcup_{n=1}^\infty A_n" />。</p>
-                <p>(3) <InlineMath math="A_1 \supset A_2 \supset \cdots" /> ならば <InlineMath math="\liminf_n A_n = \limsup_n A_n = \bigcap_{n=1}^\infty A_n" />。</p>
-                <p>(4) <InlineMath math="\left(\limsup_n A_n\right)^c = \liminf_n A_n^c" />。</p>
+                <p>(1) <InlineMath math="\displaystyle \liminf_n A_n \subset \limsup_n A_n" />。</p>
+                <p>(2) <InlineMath math="A_1 \subset A_2 \subset \cdots" /> ならば <InlineMath math="\displaystyle \liminf_n A_n = \limsup_n A_n = \bigcup_{n=1}^\infty A_n" />。</p>
+                <p>(3) <InlineMath math="A_1 \supset A_2 \supset \cdots" /> ならば <InlineMath math="\displaystyle \liminf_n A_n = \limsup_n A_n = \bigcap_{n=1}^\infty A_n" />。</p>
+                <p>(4) <InlineMath math="\displaystyle \left(\limsup_n A_n\right)^c = \liminf_n A_n^c" />。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\omega \in \liminf A_n" /> なら、ある <InlineMath math="n_0" /> があって <InlineMath math="k \ge n_0" /> のすべてで <InlineMath math="\omega \in A_k" /> である。とくに無限個の <InlineMath math="k" /> で <InlineMath math="\omega \in A_k" /> なので、<InlineMath math="\omega \in \limsup A_n" /> である。</p>
-                <p>(2) 増加列では <InlineMath math="\bigcap_{k \ge n} A_k = A_n" />、<InlineMath math="\bigcup_{k \ge n} A_k = \bigcup_{k=1}^\infty A_k" /> である。よって下極限は <InlineMath math="\bigcup_n A_n" />、上極限も <InlineMath math="\bigcap_n \bigcup_k A_k = \bigcup_k A_k" /> となる。</p>
-                <p>(3) 減少列では <InlineMath math="\bigcap_{k \ge n} A_k = \bigcap_{k=1}^\infty A_k" />、<InlineMath math="\bigcup_{k \ge n} A_k = A_n" /> である。よって下極限は <InlineMath math="\bigcap_k A_k" />、上極限も <InlineMath math="\bigcap_n A_n" /> となる。</p>
+                <p>(2) 増加列では <InlineMath math="\displaystyle \bigcap_{k \ge n} A_k = A_n" />、<InlineMath math="\displaystyle \bigcup_{k \ge n} A_k = \bigcup_{k=1}^\infty A_k" /> である。よって下極限は <InlineMath math="\displaystyle \bigcup_n A_n" />、上極限も <InlineMath math="\displaystyle \bigcap_n \bigcup_k A_k = \bigcup_k A_k" /> となる。</p>
+                <p>(3) 減少列では <InlineMath math="\displaystyle \bigcap_{k \ge n} A_k = \bigcap_{k=1}^\infty A_k" />、<InlineMath math="\displaystyle \bigcup_{k \ge n} A_k = A_n" /> である。よって下極限は <InlineMath math="\displaystyle \bigcap_k A_k" />、上極限も <InlineMath math="\displaystyle \bigcap_n A_n" /> となる。</p>
                 <p>(4) ド・モルガンの法則を 2 回使うと</p>
                 <BlockMath math="\Big(\bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k\Big)^c = \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k^c" />
                 <p>であり、右辺は <InlineMath math="\liminf A_n^c" /> である。</p>
@@ -160,7 +160,7 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
             </p>
 
             <ContentBox type="example" title="Example 1.1-7 (縮んでいく開区間)">
-                <p><InlineMath math="\Omega = \mathbb{R}" />、<InlineMath math="A_n = (0, 1/n)" /> とする。これは減少列なので、Proposition 1.1-2 (3) より上極限と下極限はともに <InlineMath math="\bigcap_n (0, 1/n)" /> に等しい。<InlineMath math="x > 0" /> なら <InlineMath math="1/n \le x" /> となる <InlineMath math="n" /> があるので <InlineMath math="x \notin A_n" /> であり、<InlineMath math="x \le 0" /> はどの <InlineMath math="A_n" /> にも属さない。したがって</p>
+                <p><InlineMath math="\Omega = \mathbb{R}" />、<InlineMath math="A_n = (0, 1/n)" /> とする。これは減少列なので、Proposition 1.1-2 (3) より上極限と下極限はともに <InlineMath math="\displaystyle \bigcap_n (0, 1/n)" /> に等しい。<InlineMath math="x > 0" /> なら <InlineMath math="1/n \le x" /> となる <InlineMath math="n" /> があるので <InlineMath math="x \notin A_n" /> であり、<InlineMath math="x \le 0" /> はどの <InlineMath math="A_n" /> にも属さない。したがって</p>
                 <BlockMath math="\limsup_{n\to\infty} A_n = \liminf_{n\to\infty} A_n = \emptyset" />
                 <p>である。区間の左端 0 は開いているので、0 も極限に含まれない。</p>
             </ContentBox>

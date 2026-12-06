@@ -64,14 +64,14 @@ export default function IntegrationBySubstitution() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.2-1 (置換積分の例)">
-                <p><InlineMath math="\int_0^1\sqrt{1 - x^2}\,dx" /> に <InlineMath math="x = \sin\theta" />（<InlineMath math="\theta \in [0, \pi/2]" />、<InlineMath math="C^1" /> 級）を適用すると、</p>
+                <p><InlineMath math="\displaystyle \int_0^1\sqrt{1 - x^2}\,dx" /> に <InlineMath math="x = \sin\theta" />（<InlineMath math="\theta \in [0, \pi/2]" />、<InlineMath math="C^1" /> 級）を適用すると、</p>
                 <BlockMath math="\begin{aligned} \int_0^{\pi/2}\sqrt{1 - \sin^2\theta}\cos\theta\,d\theta &= \int_0^{\pi/2}\cos^2\theta\,d\theta \\ &= \int_0^{\pi/2}\frac{1 + \cos 2\theta}{2}\,d\theta = \frac{\pi}{4} \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.2-2 (適用条件の確認)">
                 <p>定理は <InlineMath math="\phi" /> が単調であることを要求しない。たとえば <InlineMath math="x = t^2" /> を <InlineMath math="[-1, 1]" /> で用いると、</p>
                 <BlockMath math="\int_{-1}^12t\cos(t^2)\,dt = \int_{1}^{1}\cos x\,dx = 0" />
-                <p className="mt-2">が成り立つ。一方、<InlineMath math="\int_{-1}^1dt = 2" /> に対して、形式的に <InlineMath math="dt = dx/(2\sqrt{x})" /> として端点を <InlineMath math="\phi(-1) = \phi(1) = 1" /> に置き換えると <InlineMath math="0" /> となり誤りである。<InlineMath math="t \in [-1, 0]" /> では <InlineMath math="t = -\sqrt{x}" /> となるため、逆置換 <InlineMath math="t = \sqrt{x}" /> は使えない。置換積分の定理が使えるのは、被積分関数が <InlineMath math="f(\phi(t))\phi'(t)" /> の形をしている場合である。</p>
+                <p className="mt-2">が成り立つ。一方、<InlineMath math="\displaystyle \int_{-1}^1dt = 2" /> に対して、形式的に <InlineMath math="dt = dx/(2\sqrt{x})" /> として端点を <InlineMath math="\phi(-1) = \phi(1) = 1" /> に置き換えると <InlineMath math="0" /> となり誤りである。<InlineMath math="t \in [-1, 0]" /> では <InlineMath math="t = -\sqrt{x}" /> となるため、逆置換 <InlineMath math="t = \sqrt{x}" /> は使えない。置換積分の定理が使えるのは、被積分関数が <InlineMath math="f(\phi(t))\phi'(t)" /> の形をしている場合である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -90,7 +90,7 @@ export default function IntegrationBySubstitution() {
                     しかし、これを逆向きに利用して「積分の中に <InlineMath math="g(\psi(x)) \psi'(x)" /> のような塊を見つけて、新しい変数 <InlineMath math="u = \psi(x)" /> で置換する」という操作を行う場合、変換先の区間がただ一つに定まる必要から、関数の<strong>全単射性（すなわち狭義単調であること）</strong>が要求されるケースが多々あります。
                 </p>
                 <p className="mt-4">
-                    また、広義積分（無限区間）において置換積分を行う場合は、端点の極限操作 <InlineMath math="\beta \to \infty" /> 等が置換した関数の極限と整合するか（たとえば <InlineMath math="\lim_{t \to \infty} \phi(t) = \infty" /> が成立するか）など、極限の追跡にさらなる注意を払う必要があります。
+                    また、広義積分（無限区間）において置換積分を行う場合は、端点の極限操作 <InlineMath math="\beta \to \infty" /> 等が置換した関数の極限と整合するか（たとえば <InlineMath math="\displaystyle \lim_{t \to \infty} \phi(t) = \infty" /> が成立するか）など、極限の追跡にさらなる注意を払う必要があります。
                 </p>
             </ContentBox>
 
@@ -103,7 +103,7 @@ export default function IntegrationBySubstitution() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 11.2-1 (広義積分の置換積分)">
-                <p><InlineMath math="\phi" /> が <InlineMath math="(\alpha, \beta)" /> 上で狭義単調増加な <InlineMath math="C^1" /> 級関数で、<InlineMath math="\lim_{t \to \alpha+}\phi(t) = a" />、<InlineMath math="\lim_{t \to \beta-}\phi(t) = b" />（<InlineMath math="\pm\infty" /> でもよい）とし、<InlineMath math="f" /> が <InlineMath math="(a, b)" /> 上で連続であるとする。このとき、<InlineMath math="\int_a^bf(x)\,dx" /> が収束することと</p>
+                <p><InlineMath math="\phi" /> が <InlineMath math="(\alpha, \beta)" /> 上で狭義単調増加な <InlineMath math="C^1" /> 級関数で、<InlineMath math="\displaystyle \lim_{t \to \alpha+}\phi(t) = a" />、<InlineMath math="\displaystyle \lim_{t \to \beta-}\phi(t) = b" />（<InlineMath math="\pm\infty" /> でもよい）とし、<InlineMath math="f" /> が <InlineMath math="(a, b)" /> 上で連続であるとする。このとき、<InlineMath math="\displaystyle \int_a^bf(x)\,dx" /> が収束することと</p>
                 <BlockMath math="\int_\alpha^\beta f(\phi(t))\phi'(t)\,dt" />
                 <p className="mt-2">が収束することは同値であり、このとき両者は等しい。</p>
             </ContentBox>
@@ -118,7 +118,7 @@ export default function IntegrationBySubstitution() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.2-3 (広義積分の置換積分)">
-                <p><InlineMath math="\int_0^1\frac{dx}{\sqrt{x(1 - x)}}" /> は <InlineMath math="x = 0, 1" /> で特異である。<InlineMath math="x = \sin^2\theta" />（<InlineMath math="\theta \in (0, \pi/2)" />、狭義単調増加）とおくと、<InlineMath math="dx = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{x(1 - x)} = \sin\theta\cos\theta" /> であるから、<InlineMath math="\int_0^{\pi/2}2\,d\theta = \pi" /> である。</p>
+                <p><InlineMath math="\displaystyle \int_0^1\frac{dx}{\sqrt{x(1 - x)}}" /> は <InlineMath math="x = 0, 1" /> で特異である。<InlineMath math="x = \sin^2\theta" />（<InlineMath math="\theta \in (0, \pi/2)" />、狭義単調増加）とおくと、<InlineMath math="dx = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{x(1 - x)} = \sin\theta\cos\theta" /> であるから、<InlineMath math="\displaystyle \int_0^{\pi/2}2\,d\theta = \pi" /> である。</p>
             </ContentBox>
 
             <ContentBox type="remark" title="多変数の変数変換">

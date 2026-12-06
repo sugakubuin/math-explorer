@@ -6,7 +6,7 @@ export default function Section2_2_10_5() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                1変数の積分において積分区間が無限大に及ぶ場合（<InlineMath math="\int_1^\infty \frac{1}{x^2} dx" /> など）や、被積分関数が発散する場合（<InlineMath math="\int_0^1 \frac{1}{\sqrt{x}} dx" /> など）を「広義積分」として極限で定義しました。
+                1変数の積分において積分区間が無限大に及ぶ場合（<InlineMath math="\displaystyle \int_1^\infty \frac{1}{x^2} dx" /> など）や、被積分関数が発散する場合（<InlineMath math="\displaystyle \int_0^1 \frac{1}{\sqrt{x}} dx" /> など）を「広義積分」として極限で定義しました。
                 重積分においても全く同じように、領域や関数が「有界でない（無限に広がる、あるいは無限大に発散する）」場合の積分を<strong>広義重積分</strong>（Improper multiple integral）として取り扱います。
             </p>
 
@@ -25,10 +25,10 @@ export default function Section2_2_10_5() {
                     <InlineMath math="f(x, y)" /> が <InlineMath math="D" /> 上のすべての有界閉部分領域上で可積分であるとする。
                 </p>
                 <p className="mt-2">
-                    <InlineMath math="D" /> の有界な部分領域の増大列 <InlineMath math="D_1 \subset D_2 \subset \dots \subset D_n \subset \dots" /> を取り、<InlineMath math="\bigcup_{n=1}^\infty D_n = D" /> となるようにする（これを近似列と呼ぶ）。
+                    <InlineMath math="D" /> の有界な部分領域の増大列 <InlineMath math="D_1 \subset D_2 \subset \dots \subset D_n \subset \dots" /> を取り、<InlineMath math="\displaystyle \bigcup_{n=1}^\infty D_n = D" /> となるようにする（これを近似列と呼ぶ）。
                 </p>
                 <p className="mt-2">
-                    関数が非負（<InlineMath math="f \ge 0" />）の場合、積分列 <InlineMath math="I_n = \iint_{D_n} f \, dx \, dy" /> の極限 <InlineMath math="\lim_{n\to\infty} I_n" /> が有限値に収束し、これが近似列の選び方によらないとき、関数 <InlineMath math="f" /> は <InlineMath math="D" /> 上で広義積分可能であるといい、その極限値を広義重積分の値とする。
+                    関数が非負（<InlineMath math="f \ge 0" />）の場合、積分列 <InlineMath math="\displaystyle I_n = \iint_{D_n} f \, dx \, dy" /> の極限 <InlineMath math="\displaystyle \lim_{n\to\infty} I_n" /> が有限値に収束し、これが近似列の選び方によらないとき、関数 <InlineMath math="f" /> は <InlineMath math="D" /> 上で広義積分可能であるといい、その極限値を広義重積分の値とする。
                 </p>
                 <BlockMath math="\iint_D f(x, y) \, dx \, dy = \lim_{n \to \infty} \iint_{D_n} f(x, y) \, dx \, dy" />
                 <p className="mt-2">
@@ -81,8 +81,8 @@ export default function Section2_2_10_5() {
                     領域 <InlineMath math="D" /> 上で <InlineMath math="0 \le f(x, y) \le g(x, y)" /> が常に成り立っているとする。
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="\iint_D g(x, y) \, dx\,dy" /> が収束するならば、それより「小さい」<InlineMath math="\iint_D f(x, y) \, dx\,dy" /> も<strong>収束する</strong>。</li>
-                    <li><InlineMath math="\iint_D f(x, y) \, dx\,dy" /> が発散（<InlineMath math="\infty" />）するならば、それより「大きい」<InlineMath math="\iint_D g(x, y) \, dx\,dy" /> も<strong>発散する</strong>。</li>
+                    <li><InlineMath math="\displaystyle \iint_D g(x, y) \, dx\,dy" /> が収束するならば、それより「小さい」<InlineMath math="\displaystyle \iint_D f(x, y) \, dx\,dy" /> も<strong>収束する</strong>。</li>
+                    <li><InlineMath math="\displaystyle \iint_D f(x, y) \, dx\,dy" /> が発散（<InlineMath math="\infty" />）するならば、それより「大きい」<InlineMath math="\displaystyle \iint_D g(x, y) \, dx\,dy" /> も<strong>発散する</strong>。</li>
                 </ul>
             </ContentBox>
 

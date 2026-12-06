@@ -39,7 +39,7 @@ export default function Exercises3_4_Chapter1() {
                         <p>(1) <InlineMath math="f \in L^2(\mathbb{T})" /> ならば</p>
                         <BlockMath math="\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\,dx = \sum_{n\in\mathbb{Z}}|c_n|^2" />
                         <p>が成り立つ（Theorem 1.3-2）。</p>
-                        <p className="mt-4">(2) <InlineMath math="f" /> が周期 <InlineMath math="2\pi" /> の連続関数ならば、チェザロ平均 <InlineMath math="\sigma_N f = \frac{1}{N}\sum_{k=0}^{N-1}S_k f" /> は <InlineMath math="N \to \infty" /> で <InlineMath math="f" /> に一様収束する（Theorem 1.4-2）。</p>
+                        <p className="mt-4">(2) <InlineMath math="f" /> が周期 <InlineMath math="2\pi" /> の連続関数ならば、チェザロ平均 <InlineMath math="\displaystyle \sigma_N f = \frac{1}{N}\sum_{k=0}^{N-1}S_k f" /> は <InlineMath math="N \to \infty" /> で <InlineMath math="f" /> に一様収束する（Theorem 1.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,7 +51,7 @@ export default function Exercises3_4_Chapter1() {
                     <p>周期 <InlineMath math="\pi" /> の関数 <InlineMath math="f(x) = |\sin x|" /> を周期 <InlineMath math="2\pi" /> の関数と見て、そのフーリエ級数を求めよ。さらに、次の2つの級数の和を求めよ。</p>
                     <BlockMath math="\sum_{k=1}^\infty\frac{1}{4k^2 - 1}, \qquad \sum_{k=1}^\infty\frac{(-1)^k}{4k^2 - 1}" />
                     <ExerciseSolution>
-                        <p><InlineMath math="f" /> は偶関数なので <InlineMath math="b_n = 0" /> である。積和公式 <InlineMath math="\sin x\cos nx = \frac{1}{2}(\sin(n+1)x - \sin(n-1)x)" /> と、<InlineMath math="k \neq 0" /> に対する <InlineMath math="\int_0^\pi\sin kx\,dx = (1 - (-1)^k)/k" /> を使う。</p>
+                        <p><InlineMath math="f" /> は偶関数なので <InlineMath math="b_n = 0" /> である。積和公式 <InlineMath math="\sin x\cos nx = \frac{1}{2}(\sin(n+1)x - \sin(n-1)x)" /> と、<InlineMath math="k \neq 0" /> に対する <InlineMath math="\displaystyle \int_0^\pi\sin kx\,dx = (1 - (-1)^k)/k" /> を使う。</p>
                         <BlockMath math="a_n = \frac{2}{\pi}\int_0^{\pi}\sin x\cos nx\,dx" />
                         <p>において、<InlineMath math="n = 1" /> では <InlineMath math="\sin x\cos x = \frac{1}{2}\sin 2x" /> なので <InlineMath math="a_1 = 0" /> である。<InlineMath math="n \neq 1" /> では</p>
                         <BlockMath math="a_n = \frac{1}{\pi}\left(\frac{1 - (-1)^{n+1}}{n+1} - \frac{1 - (-1)^{n-1}}{n-1}\right)" />
@@ -105,7 +105,7 @@ export default function Exercises3_4_Chapter1() {
                         <BlockMath math="P(x) = S_2 f(x) = \frac{\pi}{2} - \frac{4}{\pi}\cos x" />
                         <p>である。誤差の公式（Proposition 1.3-1 (2)）より、正規化したノルムで</p>
                         <BlockMath math="\|f - S_2 f\|_2^2 = \|f\|_2^2 - \sum_{|n|\le 2}|c_n|^2" />
-                        <p>である。<InlineMath math="\|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{\pi^2}{3}" />、<InlineMath math="c_0 = \pi/2" />、<InlineMath math="c_{\pm 1} = a_1/2 = -2/\pi" />、<InlineMath math="c_{\pm 2} = 0" /> なので</p>
+                        <p>である。<InlineMath math="\displaystyle \|f\|_2^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}x^2\,dx = \frac{\pi^2}{3}" />、<InlineMath math="c_0 = \pi/2" />、<InlineMath math="c_{\pm 1} = a_1/2 = -2/\pi" />、<InlineMath math="c_{\pm 2} = 0" /> なので</p>
                         <BlockMath math="\|f - S_2 f\|_2^2 = \frac{\pi^2}{3} - \frac{\pi^2}{4} - \frac{8}{\pi^2} = \frac{\pi^2}{12} - \frac{8}{\pi^2}" />
                         <p>である。求める積分はこの <InlineMath math="2\pi" /> 倍なので、最小値は</p>
                         <BlockMath math="\frac{\pi^3}{6} - \frac{16}{\pi} \approx 0.0747" />
@@ -122,12 +122,12 @@ export default function Exercises3_4_Chapter1() {
                     <BlockMath math="\sup_{x\in\mathbb{R}}|f(x) - S_N f(x)| \le \frac{2M}{N}" />
                     <ExerciseSolution>
                         <p><b>Step 1（係数の評価）</b>：<InlineMath math="f" /> と <InlineMath math="f'" /> は連続な周期関数で <InlineMath math="C^1" /> 級なので、フーリエ係数の微分公式（Proposition 1.1-3 (3)）を2回使うと <InlineMath math="c_n(f'') = (in)^2c_n(f) = -n^2c_n(f)" /> である。Proposition 1.1-3 (1) より <InlineMath math="|c_n(f'')| \le M" /> なので、<InlineMath math="n \neq 0" /> で <InlineMath math="|c_n(f)| \le M/n^2" /> である。</p>
-                        <p className="mt-4"><b>Step 2（一様収束）</b>：<InlineMath math="\sum_{n\neq 0}M/n^2 < \infty" /> なので、ワイエルシュトラスの M 判定法により <InlineMath math="S_N f" /> はある連続関数 <InlineMath math="g" /> に一様収束する。一様収束なので積分と極限を交換でき、</p>
+                        <p className="mt-4"><b>Step 2（一様収束）</b>：<InlineMath math="\displaystyle \sum_{n\neq 0}M/n^2 < \infty" /> なので、ワイエルシュトラスの M 判定法により <InlineMath math="S_N f" /> はある連続関数 <InlineMath math="g" /> に一様収束する。一様収束なので積分と極限を交換でき、</p>
                         <BlockMath math="c_m(g) = \lim_{N\to\infty}\frac{1}{2\pi}\int_{-\pi}^{\pi}S_N f(x)e^{-imx}\,dx = c_m(f)" />
                         <p>である（<InlineMath math="N \ge |m|" /> で積分は <InlineMath math="c_m(f)" /> に等しい）。<InlineMath math="f - g" /> は係数がすべて 0 の連続関数なので、Corollary 1.4-1 (1) より <InlineMath math="f = g" /> である。</p>
                         <p className="mt-4"><b>Step 3（誤差の評価）</b>：以上から、すべての <InlineMath math="x" /> で</p>
                         <BlockMath math="\begin{aligned} |f(x) - S_N f(x)| &= \Big|\sum_{|n| > N}c_n(f)e^{inx}\Big| \\ &\le 2M\sum_{n=N+1}^\infty\frac{1}{n^2} \end{aligned}" />
-                        <p>である。<InlineMath math="1/n^2 \le \int_{n-1}^{n}dx/x^2" /> より <InlineMath math="\sum_{n > N}1/n^2 \le \int_N^\infty dx/x^2 = 1/N" /> なので、主張が従う。</p>
+                        <p>である。<InlineMath math="\displaystyle 1/n^2 \le \int_{n-1}^{n}dx/x^2" /> より <InlineMath math="\displaystyle \sum_{n > N}1/n^2 \le \int_N^\infty dx/x^2 = 1/N" /> なので、主張が従う。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -137,9 +137,9 @@ export default function Exercises3_4_Chapter1() {
                     <BlockMath math="\lim_{N\to\infty}\sigma_N f(x_0) = \frac{f(x_0+0) + f(x_0-0)}{2}" />
                     <p>ただし、フェイェール核 <InlineMath math="F_N" /> が偶関数で、非負、平均値 1 であり、<InlineMath math="0 < \delta \le |t| \le \pi" /> で <InlineMath math="F_N(t) \le 1/(N\sin^2(\delta/2))" /> を満たすこと（Proposition 1.4-1）は用いてよい。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（積分表示）</b>：<InlineMath math="\sigma_N f(x_0) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x_0 - t)F_N(t)\,dt" /> である。<InlineMath math="[-\pi, 0]" /> の部分で <InlineMath math="t \mapsto -t" /> と置換し、<InlineMath math="F_N" /> が偶関数であることを使うと</p>
+                        <p><b>Step 1（積分表示）</b>：<InlineMath math="\displaystyle \sigma_N f(x_0) = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x_0 - t)F_N(t)\,dt" /> である。<InlineMath math="[-\pi, 0]" /> の部分で <InlineMath math="t \mapsto -t" /> と置換し、<InlineMath math="F_N" /> が偶関数であることを使うと</p>
                         <BlockMath math="\sigma_N f(x_0) = \frac{1}{2\pi}\int_0^{\pi}\big(f(x_0 + t) + f(x_0 - t)\big)F_N(t)\,dt" />
-                        <p>となる。また偶関数性と平均値 1 から <InlineMath math="\frac{1}{2\pi}\int_0^\pi F_N = \frac{1}{2}" /> である。<InlineMath math="h(t) = f(x_0+t) - f(x_0+0) + f(x_0-t) - f(x_0-0)" /> とおくと</p>
+                        <p>となる。また偶関数性と平均値 1 から <InlineMath math="\displaystyle \frac{1}{2\pi}\int_0^\pi F_N = \frac{1}{2}" /> である。<InlineMath math="h(t) = f(x_0+t) - f(x_0+0) + f(x_0-t) - f(x_0-0)" /> とおくと</p>
                         <BlockMath math="\begin{aligned} &\sigma_N f(x_0) - \frac{f(x_0+0) + f(x_0-0)}{2} \\ &= \frac{1}{2\pi}\int_0^{\pi}h(t)F_N(t)\,dt \end{aligned}" />
                         <p>である。</p>
                         <p className="mt-4"><b>Step 2（評価）</b>：<InlineMath math="\varepsilon > 0" /> とする。片側極限の定義から、<InlineMath math="0 < t < \delta" /> で <InlineMath math="|h(t)| < \varepsilon" /> となる <InlineMath math="\delta \in (0, \pi)" /> がある。<InlineMath math="F_N \ge 0" /> なので</p>
@@ -152,14 +152,14 @@ export default function Exercises3_4_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>（ヴィルティンガーの不等式）<InlineMath math="f" /> を周期 <InlineMath math="2\pi" /> の <InlineMath math="C^1" /> 級関数とし、<InlineMath math="\int_{-\pi}^{\pi}f(x)\,dx = 0" /> を満たすとする。次の不等式を証明し、等号が成り立つのは定数 <InlineMath math="\alpha, \beta \in \mathbb{C}" /> によって <InlineMath math="f(x) = \alpha e^{ix} + \beta e^{-ix}" /> と書けるときに限ることを示せ。</p>
+                    <p>（ヴィルティンガーの不等式）<InlineMath math="f" /> を周期 <InlineMath math="2\pi" /> の <InlineMath math="C^1" /> 級関数とし、<InlineMath math="\displaystyle \int_{-\pi}^{\pi}f(x)\,dx = 0" /> を満たすとする。次の不等式を証明し、等号が成り立つのは定数 <InlineMath math="\alpha, \beta \in \mathbb{C}" /> によって <InlineMath math="f(x) = \alpha e^{ix} + \beta e^{-ix}" /> と書けるときに限ることを示せ。</p>
                     <BlockMath math="\int_{-\pi}^{\pi}|f(x)|^2\,dx \le \int_{-\pi}^{\pi}|f'(x)|^2\,dx" />
                     <ExerciseSolution>
                         <p><b>Step 1（係数の関係）</b>：仮定から <InlineMath math="c_0(f) = 0" /> である。<InlineMath math="f" /> は連続な周期関数で <InlineMath math="C^1" /> 級なので、Proposition 1.1-3 (3) より <InlineMath math="c_n(f') = in\,c_n(f)" /> である。</p>
                         <p className="mt-4"><b>Step 2（パーセバルの等式）</b>：<InlineMath math="f" />、<InlineMath math="f'" /> は連続なので <InlineMath math="L^2(\mathbb{T})" /> に属する。パーセバルの等式（Theorem 1.3-2）を両方に適用すると</p>
                         <BlockMath math="\begin{aligned} \frac{1}{2\pi}\int_{-\pi}^{\pi}|f'|^2 &= \sum_{n\neq 0}n^2|c_n(f)|^2 \\ &\ge \sum_{n\neq 0}|c_n(f)|^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}|f|^2 \end{aligned}" />
                         <p>となる。これが求める不等式である。</p>
-                        <p className="mt-4"><b>Step 3（等号条件）</b>：等号が成り立つのは <InlineMath math="\sum_{n\neq 0}(n^2 - 1)|c_n(f)|^2 = 0" /> のとき、すなわち <InlineMath math="|n| \ge 2" /> のすべての <InlineMath math="n" /> で <InlineMath math="c_n(f) = 0" /> のときである。このとき <InlineMath math="f" /> と <InlineMath math="g(x) = c_1e^{ix} + c_{-1}e^{-ix}" /> は係数がすべて等しい連続関数なので、Corollary 1.4-1 (1) より <InlineMath math="f = g" /> である。逆に <InlineMath math="f = \alpha e^{ix} + \beta e^{-ix}" /> なら、<InlineMath math="|f'|^2" /> と <InlineMath math="|f|^2" /> の積分はどちらも <InlineMath math="2\pi(|\alpha|^2 + |\beta|^2)" /> で等号が成り立つ。</p>
+                        <p className="mt-4"><b>Step 3（等号条件）</b>：等号が成り立つのは <InlineMath math="\displaystyle \sum_{n\neq 0}(n^2 - 1)|c_n(f)|^2 = 0" /> のとき、すなわち <InlineMath math="|n| \ge 2" /> のすべての <InlineMath math="n" /> で <InlineMath math="c_n(f) = 0" /> のときである。このとき <InlineMath math="f" /> と <InlineMath math="g(x) = c_1e^{ix} + c_{-1}e^{-ix}" /> は係数がすべて等しい連続関数なので、Corollary 1.4-1 (1) より <InlineMath math="f = g" /> である。逆に <InlineMath math="f = \alpha e^{ix} + \beta e^{-ix}" /> なら、<InlineMath math="|f'|^2" /> と <InlineMath math="|f|^2" /> の積分はどちらも <InlineMath math="2\pi(|\alpha|^2 + |\beta|^2)" /> で等号が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

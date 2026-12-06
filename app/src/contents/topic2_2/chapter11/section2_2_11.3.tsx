@@ -100,7 +100,7 @@ export default function Section2_2_11_3() {
                 <BlockMath math="\|\boldsymbol{a} \times \boldsymbol{b}\|^2 = \sum_{i<j}(a_ib_j - a_jb_i)^2" />
                 <p className="mt-2">である。一方、右辺は</p>
                 <BlockMath math="\begin{aligned} \sum_{i,j}a_i^2b_j^2 - \sum_{i,j}a_ib_ia_jb_j &= \sum_{i \neq j}\big(a_i^2b_j^2 - a_ib_ia_jb_j\big) \\ &= \sum_{i<j}\big(a_i^2b_j^2 + a_j^2b_i^2 - 2a_ib_ia_jb_j\big) \end{aligned}" />
-                <p className="mt-2">となる（<InlineMath math="i = j" /> の項は <InlineMath math="a_i^2b_i^2 - a_i^2b_i^2 = 0" /> で消える）。これは <InlineMath math="\sum_{i<j}(a_ib_j - a_jb_i)^2" /> に等しい。</p>
+                <p className="mt-2">となる（<InlineMath math="i = j" /> の項は <InlineMath math="a_i^2b_i^2 - a_i^2b_i^2 = 0" /> で消える）。これは <InlineMath math="\displaystyle \sum_{i<j}(a_ib_j - a_jb_i)^2" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -150,7 +150,7 @@ export default function Section2_2_11_3() {
                     <li>パラメータ曲面は、2次元の領域から空間への連続写像として定義される。</li>
                     <li>正則曲面とは、至る所で2つの接ベクトルが一次独立（<InlineMath math="\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}" />）となる滑らかな曲面である。</li>
                     <li>曲面の面積要素は <InlineMath math="dS = \|\mathbf{r}_u \times \mathbf{r}_v\| \, du \, dv" /> で与えられ、これを積分することで曲面の面積が求まる。</li>
-                    <li>曲面積は <InlineMath math="\iint_D\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,du\,dv" /> で定義され、ラグランジュの恒等式により第一基本量 <InlineMath math="\sqrt{EG - F^2}" /> で表せる。</li>
+                    <li>曲面積は <InlineMath math="\displaystyle \iint_D\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,du\,dv" /> で定義され、ラグランジュの恒等式により第一基本量 <InlineMath math="\sqrt{EG - F^2}" /> で表せる。</li>
                 </ul>
             </ContentBox>
 

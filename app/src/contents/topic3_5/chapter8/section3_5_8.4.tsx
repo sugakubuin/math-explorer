@@ -40,7 +40,7 @@ export default function PoissonEquationAndFundamentalSolution() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>局所可積分性。</b> 極座標で <InlineMath math="\int_{|x|<1}|\Phi|\,dx = \omega_n\int_0^1|\Phi(r)|r^{n-1}\,dr" /> であり、被積分関数は <InlineMath math="n = 2" /> で <InlineMath math="r|\log r|/(2\pi)" />、<InlineMath math="n \ge 3" /> で定数倍の <InlineMath math="r" /> なので有限である。</p>
+                <p><b>局所可積分性。</b> 極座標で <InlineMath math="\displaystyle \int_{|x|<1}|\Phi|\,dx = \omega_n\int_0^1|\Phi(r)|r^{n-1}\,dr" /> であり、被積分関数は <InlineMath math="n = 2" /> で <InlineMath math="r|\log r|/(2\pi)" />、<InlineMath math="n \ge 3" /> で定数倍の <InlineMath math="r" /> なので有限である。</p>
                 <p><b>グリーンの公式。</b> <InlineMath math="\psi" /> の台が <InlineMath math="B_R(0)" /> に含まれるとし、<InlineMath math="A_\varepsilon = \{\varepsilon < |x| < R\}" /> とする。<InlineMath math="A_\varepsilon" /> で <InlineMath math="\Delta\Phi = 0" /> なので、グリーンの第 2 公式から</p>
                 <BlockMath math="\int_{A_\varepsilon}\Phi\Delta\psi\,dx = \int_{|x|=\varepsilon}\Big(\Phi\frac{\partial\psi}{\partial\nu} - \psi\frac{\partial\Phi}{\partial\nu}\Big)dS" />
                 <p>である（外側の球面上では <InlineMath math="\psi" /> とその導関数が 0）。ここで <InlineMath math="\nu = -x/|x|" /> は <InlineMath math="A_\varepsilon" /> の外向き法線である。</p>

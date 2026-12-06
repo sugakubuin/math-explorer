@@ -39,7 +39,7 @@ export default function HigherDimensionWave() {
             <ContentBox type="example" title="Example 6.5-1 (ホイヘンスの原理)">
                 <p><InlineMath math="f = 0" /> とし、<InlineMath math="g" /> を半径 <InlineMath math="a" /> の球の内部で 1、外部で 0 とする。<InlineMath math="G(s) = s" />（<InlineMath math="|s| < a" />）、<InlineMath math="0" />（<InlineMath math="|s| > a" />）であり、Proposition 6.5-1 の公式は不連続な <InlineMath math="g" /> にも弱い意味で使える。<InlineMath math="r > a" /> の点で考えると</p>
                 <p>(i) <InlineMath math="ct < r - a" /> では区間 <InlineMath math="[r - ct, r + ct]" /> は <InlineMath math="(a, \infty)" /> に含まれ、<InlineMath math="u = 0" /> である（波はまだ届いていない）。</p>
-                <p>(ii) <InlineMath math="ct > r + a" /> では区間は <InlineMath math="[-a, a]" /> を含み、奇関数 <InlineMath math="G" /> の積分は <InlineMath math="\int_{-a}^{a}s\,ds = 0" /> なので、<InlineMath math="u = 0" /> である（波は通り過ぎた）。</p>
+                <p>(ii) <InlineMath math="ct > r + a" /> では区間は <InlineMath math="[-a, a]" /> を含み、奇関数 <InlineMath math="G" /> の積分は <InlineMath math="\displaystyle \int_{-a}^{a}s\,ds = 0" /> なので、<InlineMath math="u = 0" /> である（波は通り過ぎた）。</p>
                 <p>よって各点で波が存在するのは時間 <InlineMath math="2a/c" /> の間だけで、その後は完全に静止する。1 次元で同じ初速度（区間 <InlineMath math="[-a, a]" /> で 1）を与えると、ダランベールの公式から <InlineMath math="ct > |x| + a" /> で <InlineMath math="u = \frac{1}{2c}\cdot 2a = a/c" /> となり、変位が残り続ける。</p>
             </ContentBox>
 

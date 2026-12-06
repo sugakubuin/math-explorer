@@ -5,133 +5,113 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function SeparablePolynomialsAndExtensions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で学んだ形式的微分の概念を用いて、重根を持たない多項式や、そのような多項式によって生成される体の拡大を定義します。「分離的（separable）」という性質は、ガロア理論を綺麗に展開するための最も重要な条件の一つです。
+            <p className="leading-relaxed">
+                §2.1 で、重根の有無が微分との最大公約数で判定できることを見ました。この節では、重根をもたない多項式を分離多項式と呼び、その根になる元からなる拡大を分離拡大として定義します。ガロア理論の基本定理は分離拡大に対して成り立つので、分離性はガロア理論の前提条件の 1 つです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">分離多項式の定義と例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">分離多項式</h2>
 
-            <p>
-                まずは多項式が分離的であることの定義から始めましょう。
+            <p className="leading-relaxed">
+                Theorem 2.1-1 (2) の条件に名前を付けます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.2-1 (分離多項式)">
-                <p>
-                    体 <InlineMath math="F" /> 上の多項式 <InlineMath math="f \in F[x]" /> が<strong>分離多項式（separable polynomial）</strong>あるいは分離的であるとは、<InlineMath math="f" /> の代数閉包における根がすべて単根であること、すなわち<strong>重根を持たない</strong>ことをいう。
-                </p>
-                <p>
-                    前節の定理より、これは <InlineMath math="\gcd(f, f') = 1" /> と同値である。また、<InlineMath math="f" /> が<strong>既約多項式</strong>である場合、<InlineMath math="f" /> が分離的であることは <InlineMath math="f' \neq 0" /> （微分がゼロ多項式にならない）ことと同値になる。
-                </p>
+                <p><InlineMath math="0" /> でない多項式 <InlineMath math="f \in F[x]" /> が、どの拡大体においても重根をもたないとき、<InlineMath math="f" /> は<b>分離的（separable）</b>である、または<b>分離多項式</b>であるという。Theorem 2.1-1 より、これは <InlineMath math="\gcd(f, f') = 1" /> と同値である。</p>
             </ContentBox>
 
-            <p>
-                私たちが普段扱う有理数体 <InlineMath math="\mathbb{Q}" /> や実数体 <InlineMath math="\mathbb{R}" /> などの「標数 <InlineMath math="0" /> の体」では、既約多項式は自動的に分離的になります。
+            <ContentBox type="example" title="Example 2.2-1 (分離多項式とそうでない多項式)">
+                <p>(1) <InlineMath math="x^2 - 2 \in \mathbb{Q}[x]" /> は、<InlineMath math="\tfrac{1}{2}x \cdot (2x) - (x^2 - 2) = 2" /> より <InlineMath math="\gcd(f, f') = 1" /> なので分離的である。</p>
+                <p className="mt-2">(2) <InlineMath math="(x - 1)^2 \in \mathbb{Q}[x]" /> は重根 <InlineMath math="1" /> をもつので分離的でない。可約な多項式は、既約因子が分離的でも、同じ因子を 2 回含めば分離的でなくなる。</p>
+                <p className="mt-2">(3) <InlineMath math="x^2 + x + 1 \in \mathbb{F}_2[x]" /> は微分が <InlineMath math="2x + 1 = 1" /> なので分離的である。一方 <InlineMath math="x^2 + t \in \mathbb{F}_2(t)[x]" /> は微分が <InlineMath math="2x = 0" /> で、既約（Example 2.1-5 と同じ理由）なので分離的でない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                既約多項式に限ると、分離性は標数だけでほとんど決まります。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-1 (標数 0 では既約多項式は分離的)">
-                <p>
-                    <InlineMath math="\mathrm{char}(F) = 0" /> の体 <InlineMath math="F" /> において、<InlineMath math="f \in F[x]" /> が既約多項式ならば、<InlineMath math="f" /> は必ず分離的である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.2-1 (既約多項式の分離性)">
+                <p>(1) 標数 0 の体上の既約多項式はすべて分離的である。</p>
+                <p className="mt-2">(2) 標数 <InlineMath math="p" /> の体 <InlineMath math="F" /> 上の既約多項式 <InlineMath math="f" /> が分離的でないことと、ある <InlineMath math="g \in F[x]" /> によって <InlineMath math="f(x) = g(x^p)" /> と書けることは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f" /> を次数 <InlineMath math="n \geq 1" /> の既約多項式とし、<InlineMath math="f(x) = a_n x^n + \cdots + a_0" /> （<InlineMath math="a_n \neq 0" />）とする。
-                </p>
-                <p>
-                    形式的微分を行うと、<InlineMath math="f'(x) = n a_n x^{n-1} + \cdots" /> となる。<InlineMath math="F" /> の標数が <InlineMath math="0" /> であるため、<InlineMath math="n \neq 0" /> であり、したがって最高次係数 <InlineMath math="n a_n" /> は <InlineMath math="0" /> にならない。ゆえに <InlineMath math="f'(x)" /> は <InlineMath math="0" /> ではない多項式であり、その次数は <InlineMath math="n-1" /> である。
-                </p>
-                <p>
-                    <InlineMath math="f" /> が重根を持つと仮定すると、<InlineMath math="f" /> と <InlineMath math="f'" /> は共通因数 <InlineMath math="d(x)" />（次数1以上）を持つ。しかし、<InlineMath math="f" /> は既約多項式であるため、その約数は定数か <InlineMath math="f" /> 自身の定数倍に限られる。共通因数 <InlineMath math="d(x)" /> は <InlineMath math="f" /> を割り切るため <InlineMath math="d(x) = cf(x)" /> となるが、<InlineMath math="d(x)" /> は <InlineMath math="n-1" /> 次の <InlineMath math="f'" /> も割り切らなければならず、次数が矛盾する。
-                </p>
-                <p>
-                    したがって、共通因数は存在せず（<InlineMath math="\gcd(f, f') = 1" />）、<InlineMath math="f" /> は分離的である。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p>Corollary 2.1-1 より、既約な <InlineMath math="f = \sum a_k x^k" /> が分離的でないことは <InlineMath math="f' = 0" />、すなわちすべての <InlineMath math="k" /> で <InlineMath math="k a_k = 0" /> と同値である。</p>
+                <p className="mt-2">(1) 標数 0 なら <InlineMath math="k \geq 1" /> で <InlineMath math="k \neq 0" /> なので <InlineMath math="a_k = 0" /> となり、<InlineMath math="f" /> は定数になる。既約多項式は定数でないので、<InlineMath math="f' \neq 0" /> であり、<InlineMath math="f" /> は分離的である。</p>
+                <p className="mt-2">(2) 標数 <InlineMath math="p" /> では、<InlineMath math="k a_k = 0" /> は「<InlineMath math="p \mid k" /> または <InlineMath math="a_k = 0" />」と同値である。よって <InlineMath math="f' = 0" /> は、<InlineMath math="p" /> の倍数でない次数の係数がすべて <InlineMath math="0" /> であること、すなわち <InlineMath math="\displaystyle f = \sum_j a_{pj} x^{pj} = g(x^p)" />（<InlineMath math="\displaystyle g = \sum_j a_{pj} x^j" />）と同値である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                一方で、標数 <InlineMath math="p > 0" /> の体では、既約であるにもかかわらず重根を持つ（非分離な）奇妙な多項式が存在し得ます。
+            <p className="leading-relaxed">
+                命題 (2) の判定法を使った例を見ます。
             </p>
 
-            <ContentBox type="example" title="Example 2.2-1 (標数 p での非分離な既約多項式の例)">
-                <p>
-                    標数 <InlineMath math="p" /> の有理関数体 <InlineMath math="F = \mathbb{F}_p(t)" />（<InlineMath math="t" /> は変数）上の多項式
-                </p>
-                <BlockMath math="f(x) = x^p - t \in F[x]" />
-                <p>
-                    を考える。アイゼンシュタインの判定法（素元を <InlineMath math="t" /> とする）により、この多項式は <InlineMath math="F[x]" /> において既約である。
-                </p>
-                <p>
-                    しかし、形式的微分を計算すると <InlineMath math="f'(x) = p x^{p-1} = 0" /> となってしまう。
-                </p>
-                <p>
-                    実際、<InlineMath math="t" /> の <InlineMath math="p" /> 乗根 <InlineMath math="\alpha = \sqrt[p]{t}" /> を含む拡大体において <InlineMath math="f(x)" /> を分解すると、標数 <InlineMath math="p" /> の性質（一年生の夢）より
-                </p>
-                <BlockMath math="f(x) = x^p - (\alpha)^p = (x - \alpha)^p" />
-                <p>
-                    となる。つまり、<InlineMath math="f(x)" /> は既約であるにもかかわらず、拡大体において <InlineMath math="\alpha" /> というただ1つの根を <InlineMath math="p" /> 重根として持つ非分離多項式である。
-                </p>
+            <ContentBox type="example" title={<span>Example 2.2-2 (標数 <InlineMath math="p" /> の多項式の分離性)</span>}>
+                <p>(1) <InlineMath math="F = \mathbb{F}_3(t)" /> 上の <InlineMath math="f = x^6 + t x^3 + t" /> は、素元 <InlineMath math="t" /> についてアイゼンシュタインの判定法の条件（最高次以外の係数が <InlineMath math="t" /> で割り切れ、定数項は <InlineMath math="t^2" /> で割り切れない）を満たすので既約である。<InlineMath math="f = g(x^3)" />（<InlineMath math="g = x^2 + tx + t" />）なので、Proposition 2.2-1 (2) より分離的でない。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbb{F}_p" /> 上の <InlineMath math="f = x^p - x - 1" /> は <InlineMath math="f' = px^{p-1} - 1 = -1" /> なので <InlineMath math="\gcd(f, f') = 1" /> であり、分離的である。<InlineMath math="f(x) = g(x^p)" /> の形ではないことからもわかる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">分離拡大の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">分離拡大</h2>
 
-            <p>
-                多項式の分離性を元にして、体拡大の分離性を定義します。
+            <p className="leading-relaxed">
+                元の分離性は、その最小多項式の分離性で定めます。
             </p>
 
-            <ContentBox type="definition" title="Definition 2.2-2 (分離拡大)">
-                <p>
-                    代数拡大 <InlineMath math="K/F" /> が<strong>分離拡大（separable extension）</strong>であるとは、<InlineMath math="K" /> のすべての元 <InlineMath math="\alpha" /> に対して、その <InlineMath math="F" /> 上の最小多項式 <InlineMath math="\mathrm{min}_F(\alpha, x)" /> が分離多項式になることである。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-2 (分離的な元と分離拡大)">
+                <p><InlineMath math="K/F" /> を拡大とする。<InlineMath math="F" /> 上代数的な <InlineMath math="\alpha \in K" /> の最小多項式 <InlineMath math="\mathrm{min}_F(\alpha)" /> が分離的であるとき、<InlineMath math="\alpha" /> は <InlineMath math="F" /> 上<b>分離的</b>であるという。代数拡大 <InlineMath math="K/F" /> のすべての元が <InlineMath math="F" /> 上分離的であるとき、<InlineMath math="K/F" /> を<b>分離拡大（separable extension）</b>という。分離的でない代数拡大を<b>非分離拡大</b>という。</p>
             </ContentBox>
 
-            <p>
-                分離拡大は、連鎖的に積み重ねても分離性が保たれるという非常に良い性質（推移性）を持っています。
+            <ContentBox type="example" title="Example 2.2-3 (分離拡大と非分離拡大)">
+                <p>(1) 標数 0 の体上の代数拡大は、Proposition 2.2-1 (1) より最小多項式（既約）がすべて分離的なので、すべて分離拡大である。たとえば <InlineMath math="\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}" /> は分離拡大である。</p>
+                <p className="mt-2">(2) <InlineMath math="F = \mathbb{F}_p(t)" /> とし、<InlineMath math="x^p - t" /> の根 <InlineMath math="\beta" />（<InlineMath math="t^{1/p}" /> と書く）を添加した <InlineMath math="K = F(\beta)" /> を考える。Example 2.1-5 より <InlineMath math="\mathrm{min}_F(\beta) = x^p - t" /> は分離的でないので、<InlineMath math="\beta" /> は分離的でなく、<InlineMath math="K/F" /> は非分離拡大である。<InlineMath math="[K : F] = p" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                分離拡大の中間体を考えると、上下どちらの拡大も分離的です。鍵は、基礎体を大きくすると最小多項式が約数に変わることです。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-2 (分離拡大の推移性)">
-                <p>
-                    体の拡大の塔 <InlineMath math="F \subset K \subset L" /> について、<InlineMath math="L/K" /> と <InlineMath math="K/F" /> がともに分離拡大であるならば、<InlineMath math="L/F" /> も分離拡大である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.2-2 (中間体への遺伝)">
+                <p><InlineMath math="K/F" /> を分離拡大とし、<InlineMath math="E" /> をその中間体とする。このとき <InlineMath math="K/E" /> と <InlineMath math="E/F" /> はともに分離拡大である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    任意の <InlineMath math="\alpha \in L" /> をとる。<InlineMath math="\alpha" /> の <InlineMath math="K" /> 上の最小多項式を <InlineMath math="m_K(x) \in K[x]" /> とし、<InlineMath math="F" /> 上の最小多項式を <InlineMath math="m_F(x) \in F[x]" /> とする。
-                </p>
-                <p>
-                    <InlineMath math="m_F(x)" /> は係数が <InlineMath math="F" /> に属し、当然 <InlineMath math="K" /> にも属する。かつ <InlineMath math="\alpha" /> を根に持つため、最小多項式の性質から <InlineMath math="m_K(x)" /> は <InlineMath math="m_F(x)" /> を <InlineMath math="K[x]" /> 内で割り切る。すなわち <InlineMath math="m_F(x) = m_K(x) q(x)" /> と書ける。
-                </p>
-                <p>
-                    （厳密な証明には体のテンソル積や埋め込みの数を用いた議論が必要になるが、直感的には）<InlineMath math="\alpha" /> が <InlineMath math="m_K(x)" /> の分離的な（重根でない）根であり、係数体が分離的に拡大されていることから、<InlineMath math="m_F(x)" /> も <InlineMath math="\alpha" /> を重根として持たないことが導かれる。すべての元でこれが成立するため、<InlineMath math="L/F" /> は分離拡大となる。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="E/F" /> については、<InlineMath math="E" /> の元は <InlineMath math="K" /> の元として <InlineMath math="F" /> 上分離的なので明らかである。</p>
+                <p className="mt-2"><InlineMath math="K/E" /> について、<InlineMath math="\alpha \in K" /> とし、<InlineMath math="m_F = \mathrm{min}_F(\alpha)" />、<InlineMath math="m_E = \mathrm{min}_E(\alpha)" /> とする。<InlineMath math="m_F \in F[x] \subset E[x]" /> は <InlineMath math="\alpha" /> を根にもつので、Theorem 1.3-1 (2)（基礎体 <InlineMath math="E" /> で適用）より <InlineMath math="m_E \mid m_F" /> である。<InlineMath math="m_F" /> はどの拡大体でも重根をもたないので、その約数 <InlineMath math="m_E" /> も重根をもたない。よって <InlineMath math="\alpha" /> は <InlineMath math="E" /> 上分離的であり、<InlineMath math="K/E" /> は代数拡大（<InlineMath math="m_E" /> が零化多項式）かつ分離拡大である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.2-2 (分離拡大の例)">
-                <p>
-                    拡大 <InlineMath math="\mathbb{Q}(\sqrt{2})/\mathbb{Q}" /> は分離拡大である。実際、<InlineMath math="\sqrt{2}" /> の最小多項式 <InlineMath math="x^2 - 2" /> の根は <InlineMath math="\pm\sqrt{2}" /> であり重根を持たない。
-                </p>
-                <p>
-                    より一般に、前述の Proposition 2.2-1 より、有理数体 <InlineMath math="\mathbb{Q}" /> や実数体 <InlineMath math="\mathbb{R}" /> などの標数 <InlineMath math="0" /> の体上の有限次拡大は、<strong>常に分離拡大</strong>となる。これは私たちが日常的に扱う方程式の理論が、非常に素直な構造を持っていることを保証している。
-                </p>
+            <p className="leading-relaxed">
+                証明に現れた「最小多項式が約数に変わる」現象を具体例で見ます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-4 (基礎体を広げたときの最小多項式)">
+                <p>(1) <InlineMath math="E = \mathbb{Q}(\sqrt{2})" /> とする。Example 1.1-4 で見たように <InlineMath math="\sqrt{3} \notin E" /> なので、<InlineMath math="x^2 - 3" /> は <InlineMath math="E" /> に根をもたず <InlineMath math="E" /> 上既約である。よって <InlineMath math="\mathrm{min}_E(\sqrt{3}) = x^2 - 3 = \mathrm{min}_\mathbb{Q}(\sqrt{3})" /> で、<InlineMath math="\sqrt{3}" /> は <InlineMath math="E" /> 上分離的である。</p>
+                <p className="mt-2">(2) 一方 <InlineMath math="\alpha = \sqrt{2} + \sqrt{3}" /> については、<InlineMath math="\mathrm{min}_\mathbb{Q}(\alpha) = x^4 - 10x^2 + 1" />（Example 1.3-5）だが、<InlineMath math="E" /> 上では <InlineMath math="(\alpha - \sqrt{2})^2 = 3" /> より</p>
+                <BlockMath math="\mathrm{min}_E(\alpha) = x^2 - 2\sqrt{2}\,x - 1" />
+                <p>となる（<InlineMath math="E(\alpha) = E(\sqrt{3})" /> は <InlineMath math="E" /> 上 2 次なので、2 次のこの多項式が最小多項式である）。実際 <InlineMath math="x^4 - 10x^2 + 1 = (x^2 - 2\sqrt{2}x - 1)(x^2 + 2\sqrt{2}x - 1)" /> と分解する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 2.2-2 の逆向き、つまり分離性の推移性について注意しておきます。
+            </p>
+
+            <ContentBox type="remark" title="分離性の推移性">
+                <p><InlineMath math="K/E" /> と <InlineMath math="E/F" /> がともに分離拡大なら <InlineMath math="K/F" /> も分離拡大である、という推移性も成り立ちます。また、分離的な元 <InlineMath math="\alpha_1, \ldots, \alpha_n" /> を添加した <InlineMath math="F(\alpha_1, \ldots, \alpha_n)/F" /> は分離拡大になります。これらの証明には「分離次数」という概念が必要なので、4-11 体論II で扱います。標数 0 や有限体の上ではすべての代数拡大が分離的なので（§2.3）、本コースで扱う例ではこれらの事実を使わずに済みます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>代数閉包内で重根を持たない多項式を<strong>分離多項式</strong>という。</li>
-                    <li>標数 <InlineMath math="0" /> の体では、すべての既約多項式は分離的である。</li>
-                    <li>すべての元の最小多項式が分離的となる代数拡大を<strong>分離拡大</strong>という。</li>
-                    <li>分離拡大の性質は中間体を経由して推移する（連鎖する）。</li>
+                    <li>どの拡大体でも重根をもたない多項式を分離多項式といい、<InlineMath math="\gcd(f, f') = 1" /> と同値である。</li>
+                    <li>標数 0 では既約多項式はすべて分離的であり、標数 <InlineMath math="p" /> では既約多項式が分離的でないのは <InlineMath math="f(x) = g(x^p)" /> の形のときに限る。</li>
+                    <li>最小多項式が分離的な元を分離的な元といい、すべての元が分離的な代数拡大を分離拡大という。</li>
+                    <li>分離拡大 <InlineMath math="K/F" /> の中間体 <InlineMath math="E" /> について、<InlineMath math="K/E" /> と <InlineMath math="E/F" /> は分離拡大である。</li>
                 </ul>
             </ContentBox>
         </section>

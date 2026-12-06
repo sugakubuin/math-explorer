@@ -8,42 +8,32 @@ export default function Exercises3_11_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        有限次元ベクトル空間 <InlineMath math="V" /> とその双対空間 <InlineMath math="V^*" />（Definition 1.1-1）について、
-                        <InlineMath math="V^*" /> の元はどのような写像か答えよ。
-                    </p>
+                    <p>ベクトル空間 <InlineMath math="V" /> の基底 <InlineMath math="v_1, \ldots, v_n" /> の双対基底の定義を述べよ。また <InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="v_1 = (1, 2)" />、<InlineMath math="v_2 = (1, 3)" /> の双対基底 <InlineMath math="v^1, v^2" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.1-1 より、<InlineMath math="V^*" /> の元（線形形式）はベクトル空間 <InlineMath math="V" /> から、その基礎となる体 <InlineMath math="\mathbb{k}" /> への線形写像である。
-                        </p>
+                        <p><InlineMath math="v^i(v_j) = \delta^i_j" />（<InlineMath math="1 \leq i, j \leq n" />）を満たす線形形式 <InlineMath math="v^1, \ldots, v^n \in V^*" /> を双対基底という（Definition 1.1-2）。</p>
+                        <p className="mt-4"><InlineMath math="v^1(x, y) = ax + by" /> とおくと、<InlineMath math="v^1(v_1) = a + 2b = 1" />、<InlineMath math="v^1(v_2) = a + 3b = 0" /> より <InlineMath math="b = -1" />、<InlineMath math="a = 3" /> である。同様に <InlineMath math="v^2(x, y) = cx + dy" /> とおくと、<InlineMath math="c + 2d = 0" />、<InlineMath math="c + 3d = 1" /> より <InlineMath math="d = 1" />、<InlineMath math="c = -2" /> である。よって</p>
+                        <BlockMath math="v^1(x, y) = 3x - y, \qquad v^2(x, y) = -2x + y" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        ベクトル空間 <InlineMath math="V" /> の基底 <InlineMath math="\{e_1, \ldots, e_n\}" /> に対する双対基底 <InlineMath math="\{e^1, \ldots, e^n\}" />（Definition 1.1-2）は、
-                        どのような関係式を満たすように定義されるか。クロネッカーのデルタを用いて答えよ。
-                    </p>
+                    <p>二重双対空間 <InlineMath math="V^{**}" /> と評価写像 <InlineMath math="\iota_V : V \to V^{**}" /> の定義を述べよ。また <InlineMath math="v = (2, -1) \in \mathbb{R}^2" /> について、<InlineMath math="\iota_V(v)" /> の <InlineMath math="3e^1 + e^2" /> での値を求めよ。ここで <InlineMath math="e^1, e^2" /> は標準基底の双対基底である。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.1-2 より、双対基底 <InlineMath math="\{e^i\}" /> は、
-                            <BlockMath math="e^i(e_j) = \delta^i_j \quad (1 \leq i, j \leq n)" />
-                            を満たすように定義される（ここで <InlineMath math="\delta^i_j" /> はクロネッカーのデルタ）。
-                        </p>
+                        <p><InlineMath math="V^{**} = (V^*)^*" /> であり、<InlineMath math="v \in V" /> に対し <InlineMath math="\mathrm{ev}_v(\varphi) = \varphi(v)" />（<InlineMath math="\varphi \in V^*" />）で定まる <InlineMath math="\mathrm{ev}_v \in V^{**}" /> を対応させる写像 <InlineMath math="\iota_V(v) = \mathrm{ev}_v" /> を評価写像という（Definition 1.2-1）。</p>
+                        <p className="mt-4">定義より</p>
+                        <BlockMath math="\begin{aligned} \mathrm{ev}_v(3e^1 + e^2) &= 3e^1(v) + e^2(v) \\ &= 3 \cdot 2 + (-1) = 5 \end{aligned}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        線形写像 <InlineMath math="f: V \to W" /> とその双対写像 <InlineMath math="f^*: W^* \to V^*" /> について、
-                        任意の <InlineMath math="\psi \in W^*" /> と <InlineMath math="v \in V" /> に対し、<InlineMath math="(f^*\psi)(v)" /> を <InlineMath math="f, \psi, v" /> で表せ。
-                    </p>
+                    <p>線形写像 <InlineMath math="f : V \to W" /> の双対写像 <InlineMath math="f^*" /> の定義を述べよ。また <InlineMath math="f : \mathbb{R}^2 \to \mathbb{R}^2" />、<InlineMath math="f(x, y) = (x + y, 2x - y)" /> について、<InlineMath math="f^*(e^1 - e^2)" /> を <InlineMath math="e^1, e^2" /> の一次結合で表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-1 により、双対写像 <InlineMath math="f^*" /> は、
-                            <BlockMath math="(f^*\psi)(v) = \psi(f(v))" />
-                            を満たすように定義される。
-                        </p>
+                        <p><InlineMath math="f^* : W^* \to V^*" /> は <InlineMath math="f^*(\psi) = \psi \circ f" /> で定まる線形写像である（Definition 1.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="\psi = e^1 - e^2" /> とすると</p>
+                        <BlockMath math="\begin{aligned} (f^*\psi)(x, y) &= (x + y) - (2x - y) \\ &= -x + 2y \end{aligned}" />
+                        <p>なので、<InlineMath math="f^*(e^1 - e^2) = -e^1 + 2e^2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -52,90 +42,46 @@ export default function Exercises3_11_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> の基底として <InlineMath math="v_1 = (1, 2)" /> と <InlineMath math="v_2 = (2, -1)" /> を考える。
-                        これに対する双対基底 <InlineMath math="v^1, v^2 \in (\mathbb{R}^2)^*" /> を <InlineMath math="v^1(x,y)=ax+by" /> の形で求めよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="v_1 = (1, 2)" />、<InlineMath math="v_2 = (1, 3)" /> の双対基底 <InlineMath math="v^1(x, y) = 3x - y" />、<InlineMath math="v^2(x, y) = -2x + y" />（問題 1.1）を用いて、線形形式 <InlineMath math="\varphi(x, y) = 2x + 5y" /> を <InlineMath math="v^1, v^2" /> の一次結合で表せ。また、得られた式の右辺を計算して <InlineMath math="\varphi" /> に戻ることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.1-2 に従い、<InlineMath math="v^i(v_j) = \delta^i_j" /> となるように定める。
-                            <InlineMath math="v^1(x,y) = ax+by" /> とおくと、
-                        </p>
-                        <BlockMath math="\begin{cases} v^1(v_1) = a + 2b = 1 \\ v^1(v_2) = 2a - b = 0 \end{cases}" />
-                        <p>
-                            第2式から <InlineMath math="b = 2a" /> を第1式に代入して <InlineMath math="a + 4a = 1" /> より <InlineMath math="a = \frac{1}{5}, b = \frac{2}{5}" />。
-                            よって <InlineMath math="v^1(x,y) = \frac{1}{5}x + \frac{2}{5}y" />。
-                        </p>
-                        <p>
-                            同様に <InlineMath math="v^2(x,y) = cx+dy" /> とおくと、
-                        </p>
-                        <BlockMath math="\begin{cases} v^2(v_1) = c + 2d = 0 \\ v^2(v_2) = 2c - d = 1 \end{cases}" />
-                        <p>
-                            第1式から <InlineMath math="c = -2d" /> を第2式に代入して <InlineMath math="-4d - d = 1" /> より <InlineMath math="d = -\frac{1}{5}, c = \frac{2}{5}" />。
-                            よって <InlineMath math="v^2(x,y) = \frac{2}{5}x - \frac{1}{5}y" /> である。
-                        </p>
+                        <p>Theorem 1.1-1 より <InlineMath math="v^1, v^2" /> は <InlineMath math="(\mathbb{R}^2)^*" /> の基底で、係数は基底ベクトルでの値で与えられる：<InlineMath math="\varphi = \varphi(v_1) v^1 + \varphi(v_2) v^2" />。実際、右辺を <InlineMath math="v_j" /> で評価すると <InlineMath math="\varphi(v_j)" /> になる。</p>
+                        <BlockMath math="\varphi(v_1) = 2 + 10 = 12, \qquad \varphi(v_2) = 2 + 15 = 17" />
+                        <p>なので <InlineMath math="\varphi = 12v^1 + 17v^2" /> である。検算すると</p>
+                        <BlockMath math="\begin{aligned} &12(3x - y) + 17(-2x + y) \\ &\quad = 36x - 12y - 34x + 17y = 2x + 5y \end{aligned}" />
+                        <p>となり、<InlineMath math="\varphi" /> に戻る。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> の標準双対基底を <InlineMath math="e^1, e^2, e^3" /> とする。
-                        線形形式 <InlineMath math="\phi \in (\mathbb{R}^3)^*" /> が <InlineMath math="\phi(x,y,z) = 4x - y + 5z" /> で与えられているとき、
-                        <InlineMath math="\phi" /> を <InlineMath math="e^1, e^2, e^3" /> の線形結合で表せ。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の新しい基底を <InlineMath math="e'_1 = e_1 + e_2" />、<InlineMath math="e'_2 = e_1 + 2e_2" /> とする。</p>
+                    <p className="mt-2">(1) 双対基底 <InlineMath math="e'^1, e'^2" /> を <InlineMath math="e^1, e^2" /> の一次結合で表せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="v = (3, 5)" /> と <InlineMath math="\varphi = e^1 + e^2" /> の新しい基底に関する成分を求め、<InlineMath math="\varphi(v)" /> がどちらの成分で計算しても同じ値になることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.1-1 の証明より、任意の線形形式 <InlineMath math="\phi" /> は
-                            <BlockMath math="\phi = \phi(e_1)e^1 + \phi(e_2)e^2 + \phi(e_3)e^3" />
-                            と展開できる。<InlineMath math="e_1=(1,0,0)" />, <InlineMath math="e_2=(0,1,0)" />, <InlineMath math="e_3=(0,0,1)" /> を代入して値を計算する（Example 1.1-1 参照）。
-                        </p>
-                        <BlockMath math="\phi(e_1) = 4(1) - 0 + 5(0) = 4" />
-                        <BlockMath math="\phi(e_2) = 4(0) - 1 + 5(0) = -1" />
-                        <BlockMath math="\phi(e_3) = 4(0) - 0 + 5(1) = 5" />
-                        <p>
-                            したがって、<InlineMath math="\phi = 4e^1 - e^2 + 5e^3" /> となる。
-                        </p>
+                        <p>(1) 変換行列は <InlineMath math="P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}" />（<InlineMath math="\det P = 1" />）で、<InlineMath math="Q = P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}" /> である。Proposition 1.1-1 の <InlineMath math="\displaystyle e'^i = \sum_j Q^i{}_j e^j" /> より</p>
+                        <BlockMath math="e'^1 = 2e^1 - e^2, \qquad e'^2 = -e^1 + e^2" />
+                        <p>である。検算：<InlineMath math="e'^1(e'_1) = 2 - 1 = 1" />、<InlineMath math="e'^1(e'_2) = 2 - 2 = 0" />、<InlineMath math="e'^2(e'_1) = 0" />、<InlineMath math="e'^2(e'_2) = -1 + 2 = 1" />。</p>
+                        <p className="mt-4">(2) Proposition 1.1-1 より、ベクトルの成分は <InlineMath math="Q" /> で、線形形式の成分は <InlineMath math="P" /> で変わる。</p>
+                        <BlockMath math="\begin{aligned} v' &= Q \begin{pmatrix} 3 \\ 5 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \\ (\varphi'_1, \varphi'_2) &= (1, 1) P = (2, 3) \end{aligned}" />
+                        <p>である（実際 <InlineMath math="e'_1 + 2e'_2 = (3, 5)" />、<InlineMath math="\varphi(e'_1) = 2" />、<InlineMath math="\varphi(e'_2) = 3" />）。<InlineMath math="\varphi(v)" /> は、元の成分では <InlineMath math="1 \cdot 3 + 1 \cdot 5 = 8" />、新しい成分では <InlineMath math="2 \cdot 1 + 3 \cdot 2 = 8" /> で一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> のベクトル <InlineMath math="v = (4, -2)" /> に対し、評価写像 <InlineMath math="\mathrm{ev}_v \in (\mathbb{R}^2)^{**}" /> 
-                        が引き起こす値 <InlineMath math="\mathrm{ev}_v(e^1)" /> と <InlineMath math="\mathrm{ev}_v(e^2)" /> を求めよ（<InlineMath math="e^1, e^2" /> は標準双対基底）。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^3" /> の部分空間 <InlineMath math="U" /> を <InlineMath math="(1, 1, 0)" /> と <InlineMath math="(0, 1, 1)" /> で張られる部分空間とする。零化空間 <InlineMath math="U^0 = \{\varphi \in (\mathbb{R}^3)^* \mid \varphi(u) = 0 \ (u \in U)\}" /> の基底を求め、<InlineMath math="\dim U + \dim U^0 = 3" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-1 より、評価写像 <InlineMath math="\mathrm{ev}_v" /> の値は <InlineMath math="\mathrm{ev}_v(\phi) = \phi(v)" /> によって与えられる。
-                        </p>
-                        <p>
-                            <InlineMath math="v = (4, -2)" /> を標準双対基底 <InlineMath math="e^1(x,y)=x" />, <InlineMath math="e^2(x,y)=y" /> （Example 1.2-1）に代入する。
-                        </p>
-                        <BlockMath math="\mathrm{ev}_v(e^1) = e^1(4, -2) = 4" />
-                        <BlockMath math="\mathrm{ev}_v(e^2) = e^2(4, -2) = -2" />
-                        <p>
-                            よって <InlineMath math="\mathrm{ev}_v(e^1) = 4" />, <InlineMath math="\mathrm{ev}_v(e^2) = -2" /> である。
-                        </p>
+                        <p><InlineMath math="\varphi = ae^1 + be^2 + ce^3" /> とする。<InlineMath math="\varphi" /> は線形なので、<InlineMath math="\varphi \in U^0" /> は生成元で <InlineMath math="0" /> になることと同値であり（Definition 1.3-2）、</p>
+                        <BlockMath math="a + b = 0, \qquad b + c = 0" />
+                        <p>となる。よって <InlineMath math="(a, b, c) = t(1, -1, 1)" /> で、<InlineMath math="U^0" /> の基底は <InlineMath math="e^1 - e^2 + e^3" /> である。<InlineMath math="(1, 1, 0)" /> と <InlineMath math="(0, 1, 1)" /> は一次独立なので <InlineMath math="\dim U = 2" /> であり、<InlineMath math="\dim U + \dim U^0 = 2 + 1 = 3" /> となって Proposition 1.3-2 と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        線形写像 <InlineMath math="f: \mathbb{R}^2 \to \mathbb{R}^2" /> の標準基底に関する表現行列が
-                        <BlockMath math="A = \begin{pmatrix} 2 & -3 \\ 1 & 4 \end{pmatrix}" />
-                        で与えられている。このとき、双対写像 <InlineMath math="f^*" /> の標準双対基底に関する表現行列を求めよ。
-                        また、<InlineMath math="f^*(e^1)" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="f : \mathbb{R}^3 \to \mathbb{R}^2" /> を <InlineMath math="f(x, y, z) = (x + 2y + 3z,\ 2x + 4y + 6z)" /> とする。<InlineMath math="\ker f^*" /> と <InlineMath math="\mathrm{rank}\, f^*" /> を求め、<InlineMath math="\ker f^* = (\mathrm{Im}\, f)^0" /> と <InlineMath math="\mathrm{rank}\, f^* = \mathrm{rank}\, f" /> が成り立つことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 1.3-1 より、双対写像の表現行列は元の行列 <InlineMath math="A" /> の転置行列 <InlineMath math="A^T" /> となる。したがって、
-                            <BlockMath math="A^T = \begin{pmatrix} 2 & 1 \\ -3 & 4 \end{pmatrix}" />
-                            である。
-                        </p>
-                        <p>
-                            <InlineMath math="f^*(e^1)" /> は <InlineMath math="A^T" /> の第1列を用いて表現されるため、
-                            <BlockMath math="f^*(e^1) = 2e^1 - 3e^2" />
-                            となる。
-                        </p>
+                        <p>表現行列は <InlineMath math="A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \end{pmatrix}" /> である。<InlineMath math="\mathbb{R}^2" /> の双対基底を <InlineMath math="f^1, f^2" /> とすると、Theorem 1.3-1 より <InlineMath math="\psi = af^1 + bf^2" /> の像の成分は</p>
+                        <BlockMath math="A^{\mathsf{T}} \begin{pmatrix} a \\ b \end{pmatrix} = (a + 2b) \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}" />
+                        <p>である。よって <InlineMath math="\ker f^* = \{af^1 + bf^2 \mid a + 2b = 0\}" /> は <InlineMath math="-2f^1 + f^2" /> で張られ、<InlineMath math="\mathrm{Im}\, f^*" /> は <InlineMath math="e^1 + 2e^2 + 3e^3" /> で張られるので <InlineMath math="\mathrm{rank}\, f^* = 1" /> である。</p>
+                        <p className="mt-4">一方 <InlineMath math="f(x, y, z) = (x + 2y + 3z)(1, 2)" /> なので <InlineMath math="\mathrm{Im}\, f" /> は <InlineMath math="(1, 2)" /> で張られ、<InlineMath math="\mathrm{rank}\, f = 1" /> である。<InlineMath math="(\mathrm{Im}\, f)^0" /> は <InlineMath math="\psi(1, 2) = a + 2b = 0" /> で定まり、<InlineMath math="\ker f^*" /> と一致する。以上は Theorem 1.3-2 の主張の通りである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -144,82 +90,42 @@ export default function Exercises3_11_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        有限次元ベクトル空間 <InlineMath math="V" /> における評価写像 <InlineMath math="\mathrm{ev}_v : V^* \to \mathbb{k}" />（Definition 1.2-1）について、
-                        任意の <InlineMath math="\phi \in V^*" /> に対し <InlineMath math="\mathrm{ev}_v(\phi) = 0" /> ならば <InlineMath math="v = 0" /> であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="V" /> を有限次元ベクトル空間とし、<InlineMath math="\varphi, \varphi_1, \ldots, \varphi_k \in V^*" /> とする。<InlineMath math="\varphi" /> が <InlineMath math="\varphi_1, \ldots, \varphi_k" /> の一次結合であるための必要十分条件は</p>
+                    <BlockMath math="\ker \varphi_1 \cap \cdots \cap \ker \varphi_k \subset \ker \varphi" />
+                    <p>であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            背理法により示す。定理 Theorem 1.2-1 の証明と同様にする。
-                        </p>
-                        <p>
-                            <InlineMath math="v \neq 0" /> と仮定する。このとき、<InlineMath math="\{v\}" /> は線形独立であるから、これを拡張して <InlineMath math="V" /> の基底 <InlineMath math="\{e_1, \ldots, e_n\}" /> （ただし <InlineMath math="e_1 = v" />）を構成できる。
-                        </p>
-                        <p>
-                            この基底に対する双対基底 <InlineMath math="\{e^1, \ldots, e^n\}" /> を考える（Definition 1.1-2）。すると、<InlineMath math="e^1 \in V^*" /> であり、
-                            <BlockMath math="e^1(v) = e^1(e_1) = 1" />
-                            となる。一方で、評価写像の仮定より
-                            <BlockMath math="\mathrm{ev}_v(e^1) = e^1(v) = 0" />
-                            でなければならず、矛盾が生じる。
-                        </p>
-                        <p>
-                            したがって <InlineMath math="v = 0" /> である。
-                        </p>
+                        <p>必要性：<InlineMath math="\displaystyle \varphi = \sum_i c_i \varphi_i" /> なら、すべての <InlineMath math="\varphi_i" /> が <InlineMath math="0" /> になる <InlineMath math="v" /> で <InlineMath math="\varphi(v) = 0" /> である。</p>
+                        <p className="mt-4">十分性：線形写像 <InlineMath math="F : V \to K^k" />、<InlineMath math="F(v) = (\varphi_1(v), \ldots, \varphi_k(v))" /> を考えると、<InlineMath math="\displaystyle \ker F = \bigcap_i \ker \varphi_i \subset \ker \varphi" /> である。<InlineMath math="\mathrm{Im}\, F" /> 上の写像 <InlineMath math="g_0 : \mathrm{Im}\, F \to K" /> を <InlineMath math="g_0(F(v)) = \varphi(v)" /> で定める。<InlineMath math="F(v) = F(v')" /> なら <InlineMath math="v - v' \in \ker F \subset \ker \varphi" /> なので <InlineMath math="\varphi(v) = \varphi(v')" /> であり、<InlineMath math="g_0" /> は well-defined である。<InlineMath math="F" /> と <InlineMath math="\varphi" /> の線形性から <InlineMath math="g_0" /> は線形である。</p>
+                        <p className="mt-4"><InlineMath math="\mathrm{Im}\, F" /> の基底を <InlineMath math="K^k" /> の基底に延長し、延長した基底ベクトルでは <InlineMath math="0" /> と定めることで、<InlineMath math="g_0" /> を線形形式 <InlineMath math="g : K^k \to K" /> に拡張できる。<InlineMath math="K^k" /> 上の線形形式は <InlineMath math="\displaystyle g(y) = \sum_i c_i y_i" /> の形なので、すべての <InlineMath math="v" /> について</p>
+                        <BlockMath math="\varphi(v) = g(F(v)) = \sum_{i = 1}^{k} c_i \varphi_i(v)" />
+                        <p>となり、<InlineMath math="\displaystyle \varphi = \sum_i c_i \varphi_i" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        ベクトル空間 <InlineMath math="U, V, W" /> と線形写像 <InlineMath math="g: U \to V" />、<InlineMath math="f: V \to W" /> があるとき、双対写像の合成について
-                        <InlineMath math="(f \circ g)^* = g^* \circ f^*" />
-                        が成り立つことを証明せよ（Proposition 1.3-1）。
-                    </p>
+                    <p><InlineMath math="V" /> を有限次元ベクトル空間、<InlineMath math="U" /> をその部分空間とし、<InlineMath math="\iota_V : V \to V^{**}" />、<InlineMath math="\iota_V(v)(\varphi) = \varphi(v)" /> を評価写像とする。<InlineMath math="U^0 \subset V^*" /> の零化空間を <InlineMath math="(U^0)^0 \subset V^{**}" /> とするとき、</p>
+                    <BlockMath math="\iota_V(U) = (U^0)^0" />
+                    <p>が成り立つことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.3-1 より、任意の <InlineMath math="\psi \in W^*" /> と <InlineMath math="u \in U" /> に対して左辺と右辺の作用が一致することを示す。
-                        </p>
-                        <p>
-                            左辺 <InlineMath math="(f \circ g)^*" /> は <InlineMath math="W^* \to U^*" /> の演算であり、<InlineMath math="u" /> への作用は、
-                            <BlockMath math="((f \circ g)^*\psi)(u) = \psi((f \circ g)(u)) = \psi(f(g(u)))" />
-                            となる。
-                        </p>
-                        <p>
-                            一方、右辺については、まず <InlineMath math="\phi = f^*\psi \in V^*" /> とおくと <InlineMath math="\phi(v) = \psi(f(v))" /> である。
-                            次に <InlineMath math="g^*" /> を <InlineMath math="\phi" /> に適用すると、
-                            <BlockMath math="((g^* \circ f^*)\psi)(u) = (g^*(f^*\psi))(u) = (g^*\phi)(u) = \phi(g(u))" />
-                            となる。ここで <InlineMath math="\phi(g(u)) = \psi(f(g(u)))" /> であるから、両者は一致する。
-                        </p>
-                        <p>
-                            任意の <InlineMath math="\psi, u" /> について等しいため、<InlineMath math="(f \circ g)^* = g^* \circ f^*" /> である。
-                        </p>
+                        <p>包含 <InlineMath math="\iota_V(U) \subset (U^0)^0" />：<InlineMath math="u \in U" />、<InlineMath math="\varphi \in U^0" /> について <InlineMath math="\iota_V(u)(\varphi) = \varphi(u) = 0" /> なので、<InlineMath math="\iota_V(u)" /> は <InlineMath math="U^0" /> を零化する。</p>
+                        <p className="mt-4">次元の比較：<InlineMath math="n = \dim V" /> とする。Proposition 1.3-2 を <InlineMath math="V" /> の部分空間 <InlineMath math="U" /> と、<InlineMath math="V^*" /> の部分空間 <InlineMath math="U^0" /> に適用し、<InlineMath math="\dim V^* = n" />（Theorem 1.1-1）を使うと</p>
+                        <BlockMath math="\begin{aligned} \dim (U^0)^0 &= n - \dim U^0 \\ &= n - (n - \dim U) = \dim U \end{aligned}" />
+                        <p>である。<InlineMath math="\iota_V" /> は単射（Proposition 1.2-1）なので <InlineMath math="\dim \iota_V(U) = \dim U" /> である。部分空間 <InlineMath math="\iota_V(U) \subset (U^0)^0" /> の次元が等しいので、両者は一致する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        有限次元ベクトル空間の間の線形写像 <InlineMath math="f: V \to W" /> に対して、双対写像 <InlineMath math="f^*: W^* \to V^*" /> を考える。
-                        このとき、<InlineMath math="\mathrm{Im}(f) = W" />（全射）ならば <InlineMath math="\ker(f^*) = \{0\}" />（単射）であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="V, W" /> を有限次元ベクトル空間、<InlineMath math="f : V \to W" /> を線形写像とする。次を証明せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="f" /> が全射であることと、<InlineMath math="f^*" /> が単射であることは同値である。</p>
+                    <p className="mt-2">(2) <InlineMath math="f" /> が単射であることと、<InlineMath math="f^*" /> が全射であることは同値である。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="f^*" /> が単射であることを示すために、<InlineMath math="\psi \in \ker(f^*)" /> をとる。すなわち <InlineMath math="f^*\psi = 0 \in V^*" /> である。
-                        </p>
-                        <p>
-                            Definition 1.3-1 における双対写像の定義から、任意の <InlineMath math="v \in V" /> に対して
-                            <BlockMath math="(f^*\psi)(v) = \psi(f(v)) = 0" />
-                            が成り立つ。
-                        </p>
-                        <p>
-                            ここで、<InlineMath math="f" /> は全射であるから、任意の <InlineMath math="w \in W" /> はある <InlineMath math="v \in V" /> を用いて <InlineMath math="w = f(v)" /> と表すことができる。
-                            上の式に代入すると、任意の <InlineMath math="w \in W" /> について
-                            <BlockMath math="\psi(w) = 0" />
-                            となる。
-                        </p>
-                        <p>
-                            これは <InlineMath math="\psi = 0" />（ゼロ写像）に他ならない。したがって <InlineMath math="\ker(f^*) = \{0\}" /> となり、<InlineMath math="f^*" /> は単射である。
-                        </p>
+                        <p>(1) Theorem 1.3-2 より <InlineMath math="\ker f^* = (\mathrm{Im}\, f)^0" /> であり、Proposition 1.3-2 より <InlineMath math="\dim (\mathrm{Im}\, f)^0 = \dim W - \mathrm{rank}\, f" /> である。したがって</p>
+                        <BlockMath math="\begin{aligned} f^* \text{ が単射} &\iff (\mathrm{Im}\, f)^0 = 0 \\ &\iff \mathrm{rank}\, f = \dim W \\ &\iff f \text{ が全射} \end{aligned}" />
+                        <p className="mt-4">(2) 次元定理より、<InlineMath math="f" /> が単射であることは <InlineMath math="\mathrm{rank}\, f = \dim V" /> と同値である。Theorem 1.3-2 より <InlineMath math="\mathrm{rank}\, f^* = \mathrm{rank}\, f" />、Theorem 1.1-1 より <InlineMath math="\dim V^* = \dim V" /> なので</p>
+                        <BlockMath math="\begin{aligned} f \text{ が単射} &\iff \mathrm{rank}\, f^* = \dim V^* \\ &\iff f^* \text{ が全射} \end{aligned}" />
+                        <p>である（<InlineMath math="f^*" /> の終域は <InlineMath math="V^*" />）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -5,146 +5,112 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function RingExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で定義した「環」は、整数や多項式、行列といった一見全く異なる対象を統一的に扱うための枠組みです。本節では、今後の議論で主役となるさまざまな環の具体例を見ていきましょう。
+            <p className="leading-relaxed">
+                環の理論を学ぶ前に、代表的な環の例を揃えておきます。数の環、剰余類環、多項式環、行列環、直積環、関数環は、この科目を通じて繰り返し現れます。それぞれの環が可換かどうか、どのような元を含むかを比べながら見ていきます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">整数環・有理数体・剰余環</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">数の環と剰余類環</h2>
 
-            <p>
-                環のもっとも基本的かつ重要な例は、私たちが普段から使っている「数」の世界です。
+            <p className="leading-relaxed">
+                最初に、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の演算が代表元の取り方によらないことを確かめます。加法については剰余群（2-8 群論I）として既に分かっているので、乗法が問題になります。
             </p>
 
-            <ContentBox type="example" title="Example 1.2-1 (整数環)">
-                <p>
-                    整数の全体 <InlineMath math="\mathbb{Z} = \{\ldots, -2, -1, 0, 1, 2, \ldots\}" /> は、通常の足し算と掛け算によって環をなします。これを<b>整数環</b>と呼びます。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li>乗法の交換法則 <InlineMath math="ab = ba" /> が成り立つため、<b>可換環</b>です。</li>
-                    <li>乗法の単位元 <InlineMath math="1" /> を持ちます。</li>
-                    <li>乗法について逆元を持つ（掛けて 1 になる）要素は <InlineMath math="1" /> と <InlineMath math="-1" /> のみです。</li>
-                </ul>
+            <ContentBox type="proposition" title={<span>Proposition 1.2-1 (<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の環構造)</span>}>
+                <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="\bar{a}\,\bar{b} = \overline{ab}" /> は代表元の取り方によらずに定まり、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> は剰余類の和と積で可換環になる。</p>
             </ContentBox>
 
-            <p>
-                整数の世界から「割り算（分数）」ができるように世界を広げると、さらに性質の良い環が得られます。
-            </p>
-
-            <ContentBox type="example" title="Example 1.2-2 (有理数・実数・複素数の環)">
-                <p>
-                    有理数 <InlineMath math="\mathbb{Q}" />、実数 <InlineMath math="\mathbb{R}" />、複素数 <InlineMath math="\mathbb{C}" /> の集合も、通常の四則演算に関して可換環となります。
-                </p>
-                <p>
-                    これらと整数環 <InlineMath math="\mathbb{Z}" /> の最大の違いは、<b><InlineMath math="0" /> 以外のすべての要素が乗法に関する逆元を持つ</b>ことです。例えば <InlineMath math="\mathbb{Q}" /> において、<InlineMath math="2" /> に対して <InlineMath math="1/2" /> を掛ければ <InlineMath math="1" /> になります。<InlineMath math="\mathbb{Z}" /> では <InlineMath math="1/2" /> は整数ではないため逆元が存在しませんでした。
-                </p>
-                <p>
-                    このように「<InlineMath math="0" /> 以外のすべての要素が逆元を持つ可換環」のことを特別に<b>体（field）</b>と呼びます（厳密な定義は §1.4 で行います）。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a \equiv a'" />、<InlineMath math="b \equiv b' \pmod n" /> とする。</p>
+                <BlockMath math="ab - a'b' = a(b - b') + (a - a')b'" />
+                <p>の右辺の 2 項はともに <InlineMath math="n" /> の倍数なので、<InlineMath math="ab \equiv a'b' \pmod n" /> である。よって積は well-defined である。環の各公理（結合律、分配法則、可換性、単位元 <InlineMath math="\bar{1}" />）は、代表元の整数について成り立つ等式に剰余類をとれば得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                有限個の要素しか持たない環も存在します。群論で学んだ「合同式（時計の文字盤の計算）」です。
+            <p className="leading-relaxed">
+                小さな <InlineMath math="n" /> について、乗法表を書いてみます。
             </p>
 
-            <ContentBox type="example" title="Example 1.2-3 (剰余環)">
-                <p>
-                    <InlineMath math="n" /> を正の整数とします。<InlineMath math="n" /> で割った余りの集合 <InlineMath math="\mathbb{Z}/n\mathbb{Z} = \{\overline{0}, \overline{1}, \ldots, \overline{n-1}\}" /> は、剰余の加法と乗法について可換環となります。これを<b>剰余環（quotient ring）</b>と呼びます。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <b><InlineMath math="n=6" /> の場合：</b><br />
-                        <InlineMath math="\overline{2} \cdot \overline{3} = \overline{6} = \overline{0}" /> となります。「<InlineMath math="0" /> でないもの同士を掛けて <InlineMath math="0" /> になる」という、普通の数ではあり得ない現象が起きます。
-                    </li>
-                    <li>
-                        <b><InlineMath math="n=5" />（素数）の場合：</b><br />
-                        <InlineMath math="0" /> 以外の要素 <InlineMath math="\overline{1}, \overline{2}, \overline{3}, \overline{4}" /> の掛け算を考えると、例えば <InlineMath math="\overline{2} \cdot \overline{3} = \overline{6} = \overline{1}" /> となり、互いに逆元を持つことがわかります。実は、<InlineMath math="n" /> が素数のとき <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> は体になります（有限体 <InlineMath math="\mathbb{F}_n" /> と呼ばれます）。
-                    </li>
-                </ul>
+            <ContentBox type="example" title={<span>Example 1.2-1 (<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> の乗法表)</span>}>
+                <p><InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> の乗法表は次のとおりである（バーを省略する）。</p>
+                <BlockMath math="\begin{array}{c|cccc} \times & 0 & 1 & 2 & 3 \\ \hline 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & 2 & 3 \\ 2 & 0 & 2 & 0 & 2 \\ 3 & 0 & 3 & 2 & 1 \end{array}" />
+                <p><InlineMath math="2 \times 2 = 0" /> となる点が整数と異なる。また <InlineMath math="3 \times 3 = 1" /> なので、<InlineMath math="3" /> は積について逆元をもつ。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、整数に平方根を 1 つ付け加えた環を導入します。ガウス整数環 <InlineMath math="\mathbb{Z}[i]" /> はその特別な場合で、第 5 章以降で素因数分解の舞台になります。
+            </p>
+
+            <ContentBox type="definition" title={<span>Definition 1.2-1 (二次整数環 <InlineMath math="\mathbb{Z}[\sqrt{d}]" />)</span>}>
+                <p>平方数でない整数 <InlineMath math="d" /> について、<InlineMath math="\mathbb{C}" /> の部分集合</p>
+                <BlockMath math="\mathbb{Z}[\sqrt{d}] = \{a + b\sqrt{d} \mid a, b \in \mathbb{Z}\}" />
+                <p>を考える。ここで <InlineMath math="d < 0" /> のとき <InlineMath math="\sqrt{d} = i\sqrt{-d}" /> とする。これは <InlineMath math="\mathbb{C}" /> の部分環であり、<InlineMath math="\mathbb{Z}[\sqrt{d}]" /> と書く。<InlineMath math="d = -1" /> のときがガウス整数環 <InlineMath math="\mathbb{Z}[i]" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.2-2 (積で閉じることの確認)">
+                <p>一般に <InlineMath math="(a + b\sqrt{d})(c + e\sqrt{d}) = (ac + bed) + (ae + bc)\sqrt{d}" /> であり、係数は整数なので積で閉じる。差で閉じること、<InlineMath math="1" /> を含むことは明らかである。</p>
+                <p className="mt-2"><InlineMath math="d = 2" /> のとき、<InlineMath math="(1 + \sqrt{2})(-1 + \sqrt{2}) = -1 + 2 = 1" /> となる。<InlineMath math="d = -5" /> のとき、</p>
+                <BlockMath math="(1 + \sqrt{-5})(1 - \sqrt{-5}) = 1 + 5 = 6" />
+                <p>である。この等式は §7.2 で、素因数分解の一意性が成り立たない例として再び現れる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">多項式環・行列環・直積環</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">多項式環・行列環・直積環・関数環</h2>
 
-            <p>
-                環の要素は「数」である必要はありません。多項式や行列も、立派な環を構成します。
+            <p className="leading-relaxed">
+                環 <InlineMath math="R" /> の元を係数とする多項式全体 <InlineMath math="R[x]" /> は、多項式の和と積で環になります。厳密な構成は §4.1 で行い、ここでは計算に慣れておきます。
             </p>
 
-            <ContentBox type="example" title="Example 1.2-4 (多項式環)">
-                <p>
-                    整数を係数とする変数 <InlineMath math="x" /> の多項式全体の集合を <InlineMath math="\mathbb{Z}[x]" /> と書きます。
-                </p>
-                <BlockMath math="\mathbb{Z}[x] = \{a_n x^n + \cdots + a_1 x + a_0 \mid a_i \in \mathbb{Z}, \, n \geq 0\}" />
-                <p>
-                    多項式同士の通常の足し算と掛け算を考えると、これも可換環となります。単位元は定数多項式の <InlineMath math="1" /> です。係数が実数なら <InlineMath math="\mathbb{R}[x]" />、複素数なら <InlineMath math="\mathbb{C}[x]" /> となり、これらもすべて環です。
-                </p>
-                <p>
-                    多項式の積について、次数の公式 <InlineMath math="\deg(fg) = \deg f + \deg g" /> が成り立つのが特徴です。
-                </p>
+            <ContentBox type="example" title={<span>Example 1.2-3 (多項式環 <InlineMath math="\mathbb{Z}[x]" />)</span>}>
+                <p><InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="f = 1 + 2x" />、<InlineMath math="g = 3 - x + x^2" /> とすると</p>
+                <BlockMath math="\begin{aligned} fg &= 3 - x + x^2 + 6x - 2x^2 + 2x^3 \\ &= 3 + 5x - x^2 + 2x^3 \end{aligned}" />
+                <p>であり、<InlineMath math="f" /> の次数 1 と <InlineMath math="g" /> の次数 2 の和が <InlineMath math="fg" /> の次数 3 になっている。</p>
             </ContentBox>
 
-            <p>
-                これまで見てきた例はすべて「可換環（<InlineMath math="ab=ba" />）」でしたが、非可換な環の代表例が行列です。
+            <ContentBox type="example" title={<span>Example 1.2-4 (行列環 <InlineMath math="M_n(R)" />)</span>}>
+                <p>環 <InlineMath math="R" /> の元を成分とする <InlineMath math="n \times n" /> 行列全体 <InlineMath math="M_n(R)" /> は、行列の和と積で環になり、単位元は単位行列である。<InlineMath math="M_2(\mathbb{Z}/2\mathbb{Z})" /> は各成分が 2 通りなので <InlineMath math="2^4 = 16" /> 個の元をもつ有限環である。Example 1.1-2 と同じ行列 <InlineMath math="A, B" /> を成分 <InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> で考えると <InlineMath math="AB \neq BA" /> なので、非可換環である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                2 つの環から、成分ごとに演算する新しい環を作ることができます。
             </p>
 
-            <ContentBox type="example" title="Example 1.2-5 (行列環)">
-                <p>
-                    実数を成分とする <InlineMath math="n \times n" /> 正方行列の全体を <InlineMath math="M_n(\mathbb{R})" /> と書きます。
-                </p>
-                <p>
-                    行列の和と行列の積について、<InlineMath math="M_n(\mathbb{R})" /> は環をなします。単位元は単位行列 <InlineMath math="I" /> です。
-                </p>
-                <p>
-                    <InlineMath math="n \geq 2" /> のとき、行列の積は交換法則を満たしません（<InlineMath math="AB \neq BA" />）。したがって、行列環は<b>非可換環</b>の代表例です。
-                </p>
-                <p>
-                    例えば <InlineMath math="2 \times 2" /> 行列において、
-                    <BlockMath math="\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}" />
-                    ですが、掛ける順序を逆にすると
-                    <BlockMath math="\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}" />
-                    となり、結果が異なります。
-                </p>
+            <ContentBox type="definition" title="Definition 1.2-2 (直積環)">
+                <p>環 <InlineMath math="R, S" /> について、直積集合 <InlineMath math="R \times S" /> に</p>
+                <BlockMath math="\begin{aligned} (r, s) + (r', s') &= (r + r', s + s') \\ (r, s)(r', s') &= (rr', ss') \end{aligned}" />
+                <p>と演算を定めたものは環になる。これを <InlineMath math="R" /> と <InlineMath math="S" /> の<b>直積環</b>（direct product）という。零元は <InlineMath math="(0, 0)" />、単位元は <InlineMath math="(1, 1)" /> である。3 個以上の環の直積も同様に定める。</p>
             </ContentBox>
 
-            <p>
-                最後に、複数の環を組み合わせて新しい環を作る操作「直積」を紹介します。
+            <ContentBox type="example" title={<span>Example 1.2-5 (<InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}" />)</span>}>
+                <p><InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}" /> は 6 個の元をもつ可換環である。たとえば <InlineMath math="(1, 2)(1, 2) = (1, 4) = (1, 1)" /> である。また</p>
+                <BlockMath math="(1, 0)(0, 1) = (0, 0)" />
+                <p>となり、<InlineMath math="0" /> でない 2 つの元の積が <InlineMath math="0" /> になる。このような元は §1.3 で零因子として扱う。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title={<span>Example 1.2-6 (関数環 <InlineMath math="C([0, 1])" />)</span>}>
+                <p>区間 <InlineMath math="[0, 1]" /> 上の実数値連続関数全体 <InlineMath math="C([0, 1])" /> に、各点ごとの和 <InlineMath math="(f + g)(t) = f(t) + g(t)" /> と積 <InlineMath math="(fg)(t) = f(t)g(t)" /> を入れる。連続関数の和と積は連続であり、各公理は各点での実数の計算規則から従う。零元は定数関数 <InlineMath math="0" />、単位元は定数関数 <InlineMath math="1" /> で、可換環である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                これらの例は、大きく 2 つの系統に分かれます。
             </p>
 
-            <ContentBox type="definition" title="Definition 1.2-1 (直積環)">
-                <p>
-                    2 つの環 <InlineMath math="R" /> と <InlineMath math="S" /> が与えられたとき、その直積集合 <InlineMath math="R \times S = \{(r, s) \mid r \in R, s \in S\}" /> に対して、成分ごとの演算
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="(r_1, s_1) + (r_2, s_2) = (r_1 + r_2, s_1 + s_2)" /></li>
-                    <li><InlineMath math="(r_1, s_1)(r_2, s_2) = (r_1 r_2, s_1 s_2)" /></li>
-                </ul>
-                <p>
-                    を定めると、<InlineMath math="R \times S" /> も環になる。これを<b>直積環（product ring）</b>と呼ぶ。単位元は <InlineMath math="(1_R, 1_S)" /> であり、零元は <InlineMath math="(0_R, 0_S)" /> である。
-                </p>
+            <ContentBox type="remark" title="可換環と非可換環の 2 つの流れ">
+                <p>数の環、剰余類環、多項式環、関数環は可換環であり、その理論は整数論や代数幾何学の基礎として 4-12 可換環論へ発展します。本コースでも第 2 章から第 11 章までは主に可換環を扱います。一方、行列環や四元数（§1.4）は非可換環の代表で、第 12 章では行列環を基本単位として非可換環の構造を調べます。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.2-6 (直積環の性質)">
-                <p>
-                    <InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> という直積環を考えます。
-                </p>
-                <p>
-                    この環の中で <InlineMath math="a = (\overline{1}, \overline{0})" /> と <InlineMath math="b = (\overline{0}, \overline{1})" /> という 2 つの要素を掛け合わせると、
-                </p>
-                <BlockMath math="ab = (\overline{1}, \overline{0}) \cdot (\overline{0}, \overline{1}) = (\overline{1} \cdot \overline{0}, \overline{0} \cdot \overline{1}) = (\overline{0}, \overline{0})" />
-                <p>
-                    となります。これは直積環の零元です。<InlineMath math="a" /> も <InlineMath math="b" /> も零元ではないのに、掛けると零元になってしまうという性質を持っています。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b><InlineMath math="\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}" /></b>：私たちがよく知る可換環の例。<InlineMath math="\mathbb{Z}" /> 以外は 0 以外の全要素が逆元を持つ「体」である。</li>
-                    <li><b>剰余環 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /></b>：有限個の要素からなる環。0 以外同士を掛けて 0 になることがある。</li>
-                    <li><b>多項式環 <InlineMath math="\mathbb{Z}[x]" /></b>：数だけでなく、多項式も環の構造を持つ。</li>
-                    <li><b>行列環 <InlineMath math="M_n(\mathbb{R})" /></b>：掛ける順序で結果が変わる「非可換環」の代表例。</li>
-                    <li><b>直積環 <InlineMath math="R \times S" /></b>：既存の環を成分ごとに組み合わせて新しい環を作る手法。</li>
+                    <li><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の積は代表元によらずに定まり、可換環になる。</li>
+                    <li>二次整数環 <InlineMath math="\mathbb{Z}[\sqrt{d}]" /> は <InlineMath math="\mathbb{C}" /> の部分環である。</li>
+                    <li>多項式環 <InlineMath math="R[x]" />、行列環 <InlineMath math="M_n(R)" />、直積環 <InlineMath math="R \times S" />、関数環 <InlineMath math="C([0, 1])" /> も環である。</li>
+                    <li>行列環は非可換であり、直積環では <InlineMath math="0" /> でない元の積が <InlineMath math="0" /> になりうる。</li>
                 </ul>
             </ContentBox>
         </section>

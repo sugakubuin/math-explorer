@@ -7,12 +7,12 @@ export default function Exercises3_4_Chapter7() {
         <div>
             <ExerciseCategory type="confirmation">
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>数列 <InlineMath math="x" /> の <InlineMath math="z" /> 変換を <InlineMath math="X(z) = \sum_{n\in\mathbb{Z}}x_nz^{-n}" /> とし、<InlineMath math="u_n" /> を単位ステップ（<InlineMath math="n \ge 0" /> で 1、<InlineMath math="n < 0" /> で 0）とする。次の列の <InlineMath math="z" /> 変換と収束域を求めよ。</p>
+                    <p>数列 <InlineMath math="x" /> の <InlineMath math="z" /> 変換を <InlineMath math="\displaystyle X(z) = \sum_{n\in\mathbb{Z}}x_nz^{-n}" /> とし、<InlineMath math="u_n" /> を単位ステップ（<InlineMath math="n \ge 0" /> で 1、<InlineMath math="n < 0" /> で 0）とする。次の列の <InlineMath math="z" /> 変換と収束域を求めよ。</p>
                     <p className="mt-4">(1) <InlineMath math="x_n = 3^nu_n" /></p>
                     <p className="mt-4">(2) <InlineMath math="x_n = u_n - u_{n-4}" /></p>
                     <p className="mt-4">(3) <InlineMath math="x_n = 2^nu_{-n}" /></p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="|z| > 3" /> で等比級数 <InlineMath math="\sum_{n\ge 0}(3/z)^n" /> が収束し、<InlineMath math="X(z) = \frac{z}{z - 3}" /> である。収束域は <InlineMath math="|z| > 3" /> である（Example 7.1-4）。</p>
+                        <p>(1) <InlineMath math="|z| > 3" /> で等比級数 <InlineMath math="\displaystyle \sum_{n\ge 0}(3/z)^n" /> が収束し、<InlineMath math="X(z) = \frac{z}{z - 3}" /> である。収束域は <InlineMath math="|z| > 3" /> である（Example 7.1-4）。</p>
                         <p className="mt-4">(2) <InlineMath math="x_n" /> は <InlineMath math="n = 0, 1, 2, 3" /> で 1、それ以外で 0 なので</p>
                         <BlockMath math="X(z) = 1 + z^{-1} + z^{-2} + z^{-3}" />
                         <p>であり、収束域は <InlineMath math="z \neq 0" /> 全体である。<InlineMath math="z \neq 1" /> では <InlineMath math="X(z) = \frac{1 - z^{-4}}{1 - z^{-1}}" /> とも書ける。</p>
@@ -106,30 +106,30 @@ export default function Exercises3_4_Chapter7() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p><InlineMath math="0 < |a| < 1" /> とし、<InlineMath math="x_n = a^{|n|}" />（<InlineMath math="n \in \mathbb{Z}" />）とする。級数 <InlineMath math="\sum_n|x_n||z|^{-n}" /> が収束する <InlineMath math="z \neq 0" /> の全体がちょうど円環 <InlineMath math="|a| < |z| < 1/|a|" /> であることを示し、そこで</p>
+                    <p><InlineMath math="0 < |a| < 1" /> とし、<InlineMath math="x_n = a^{|n|}" />（<InlineMath math="n \in \mathbb{Z}" />）とする。級数 <InlineMath math="\displaystyle \sum_n|x_n||z|^{-n}" /> が収束する <InlineMath math="z \neq 0" /> の全体がちょうど円環 <InlineMath math="|a| < |z| < 1/|a|" /> であることを示し、そこで</p>
                     <BlockMath math="X(z) = \frac{(1 - a^2)z}{(z - a)(1 - az)}" />
-                    <p>となることを証明せよ。さらに <InlineMath math="\sum_nx_n = \frac{1 + a}{1 - a}" /> を示せ。</p>
+                    <p>となることを証明せよ。さらに <InlineMath math="\displaystyle \sum_nx_n = \frac{1 + a}{1 - a}" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（<InlineMath math="n \ge 0" /> の部分）</b>：<InlineMath math="\sum_{n\ge 0}|a|^n|z|^{-n}" /> は公比 <InlineMath math="|a|/|z|" /> の等比級数なので、<InlineMath math="|z| > |a|" /> で収束し、<InlineMath math="|z| \le |a|" /> では項が 1 以上で 0 に収束しないので発散する。収束するとき <InlineMath math="\sum_{n\ge 0}a^nz^{-n} = \frac{z}{z - a}" /> である。</p>
-                        <p className="mt-4"><b>Step 2（<InlineMath math="n \le -1" /> の部分）</b>：<InlineMath math="m = -n" /> とおくと <InlineMath math="\sum_{m\ge 1}|a|^m|z|^m" /> であり、<InlineMath math="|z| < 1/|a|" /> で収束し、<InlineMath math="|z| \ge 1/|a|" /> で発散する。収束するとき <InlineMath math="\sum_{m\ge 1}(az)^m = \frac{az}{1 - az}" /> である。</p>
+                        <p><b>Step 1（<InlineMath math="n \ge 0" /> の部分）</b>：<InlineMath math="\displaystyle \sum_{n\ge 0}|a|^n|z|^{-n}" /> は公比 <InlineMath math="|a|/|z|" /> の等比級数なので、<InlineMath math="|z| > |a|" /> で収束し、<InlineMath math="|z| \le |a|" /> では項が 1 以上で 0 に収束しないので発散する。収束するとき <InlineMath math="\displaystyle \sum_{n\ge 0}a^nz^{-n} = \frac{z}{z - a}" /> である。</p>
+                        <p className="mt-4"><b>Step 2（<InlineMath math="n \le -1" /> の部分）</b>：<InlineMath math="m = -n" /> とおくと <InlineMath math="\displaystyle \sum_{m\ge 1}|a|^m|z|^m" /> であり、<InlineMath math="|z| < 1/|a|" /> で収束し、<InlineMath math="|z| \ge 1/|a|" /> で発散する。収束するとき <InlineMath math="\displaystyle \sum_{m\ge 1}(az)^m = \frac{az}{1 - az}" /> である。</p>
                         <p className="mt-4"><b>Step 3（収束域と和）</b>：両側の級数がともに収束することが全体の収束と同値なので、収束域はちょうど <InlineMath math="|a| < |z| < 1/|a|" /> である。<InlineMath math="|a| < 1" /> よりこれは空でなく、単位円を含む。そこで</p>
                         <BlockMath math="\begin{aligned} X(z) &= \frac{z}{z - a} + \frac{az}{1 - az} \\ &= \frac{z(1 - az) + az(z - a)}{(z - a)(1 - az)} \\ &= \frac{(1 - a^2)z}{(z - a)(1 - az)} \end{aligned}" />
                         <p>である。</p>
-                        <p className="mt-4"><b>Step 4（総和）</b>：<InlineMath math="z = 1" /> は収束域に属するので、<InlineMath math="\sum_nx_n = X(1) = \frac{1 - a^2}{(1 - a)^2} = \frac{1 + a}{1 - a}" /> である。</p>
+                        <p className="mt-4"><b>Step 4（総和）</b>：<InlineMath math="z = 1" /> は収束域に属するので、<InlineMath math="\displaystyle \sum_nx_n = X(1) = \frac{1 - a^2}{(1 - a)^2} = \frac{1 + a}{1 - a}" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p>因果的な数列 <InlineMath math="x" />（<InlineMath math="n < 0" /> で <InlineMath math="x_n = 0" />）が <InlineMath math="n \to \infty" /> で <InlineMath math="L" /> に収束するとする。このとき <InlineMath math="X(z) = \sum_{n\ge 0}x_nz^{-n}" /> は <InlineMath math="|z| > 1" /> で絶対収束し、実数 <InlineMath math="z" /> を 1 より大きい側から 1 に近づけると</p>
+                    <p>因果的な数列 <InlineMath math="x" />（<InlineMath math="n < 0" /> で <InlineMath math="x_n = 0" />）が <InlineMath math="n \to \infty" /> で <InlineMath math="L" /> に収束するとする。このとき <InlineMath math="\displaystyle X(z) = \sum_{n\ge 0}x_nz^{-n}" /> は <InlineMath math="|z| > 1" /> で絶対収束し、実数 <InlineMath math="z" /> を 1 より大きい側から 1 に近づけると</p>
                     <BlockMath math="\lim_{z\to 1+0}(z - 1)X(z) = L" />
                     <p>となることを証明せよ（離散時間の最終値定理）。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（絶対収束）</b>：収束列は有界なので <InlineMath math="|x_n| \le K" /> となる <InlineMath math="K" /> がある。<InlineMath math="|z| > 1" /> では <InlineMath math="\sum|x_n||z|^{-n} \le K\sum|z|^{-n} < \infty" /> である。</p>
-                        <p className="mt-4"><b>Step 2（書き換え）</b>：<InlineMath math="z > 1" /> を実数とし、<InlineMath math="w = 1/z \in (0, 1)" /> とおく。<InlineMath math="(1 - w)\sum_{n\ge 0}w^n = 1" /> と <InlineMath math="z - 1 = z(1 - w)" /> より</p>
+                        <p className="mt-4"><b>Step 2（書き換え）</b>：<InlineMath math="z > 1" /> を実数とし、<InlineMath math="w = 1/z \in (0, 1)" /> とおく。<InlineMath math="\displaystyle (1 - w)\sum_{n\ge 0}w^n = 1" /> と <InlineMath math="z - 1 = z(1 - w)" /> より</p>
                         <BlockMath math="\begin{aligned} (z - 1)X(z) - zL &= z(1 - w)\sum_{n\ge 0}x_nw^n - zL \\ &= z(1 - w)\sum_{n\ge 0}(x_n - L)w^n \end{aligned}" />
                         <p>である。</p>
-                        <p className="mt-4"><b>Step 3（評価）</b>：<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="n \ge N" /> で <InlineMath math="|x_n - L| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="n \ge N" /> の部分は <InlineMath math="(1 - w)\sum_{n\ge N}\varepsilon w^n \le \varepsilon" /> で抑えられるので</p>
+                        <p className="mt-4"><b>Step 3（評価）</b>：<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="n \ge N" /> で <InlineMath math="|x_n - L| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="n \ge N" /> の部分は <InlineMath math="\displaystyle (1 - w)\sum_{n\ge N}\varepsilon w^n \le \varepsilon" /> で抑えられるので</p>
                         <BlockMath math="\begin{aligned} &|(z - 1)X(z) - zL| \\ &\le z(1 - w)\sum_{n<N}|x_n - L| + z\varepsilon \end{aligned}" />
                         <p>である。<InlineMath math="z \to 1+0" /> のとき <InlineMath math="w \to 1" /> なので右辺第1項は 0 に収束し、<InlineMath math="\limsup|(z - 1)X(z) - zL| \le \varepsilon" /> を得る。<InlineMath math="\varepsilon" /> は任意で <InlineMath math="zL \to L" /> なので、主張が従う。</p>
                         <p className="mt-4">例えば Example 7.4-1 の <InlineMath math="Y(z) = \frac{z^2}{(z - 0.5)(z - 1)}" /> では <InlineMath math="(z - 1)Y(z) \to 2" /> であり、<InlineMath math="y_n = 2 - 0.5^n \to 2" /> と一致する。</p>
@@ -138,13 +138,13 @@ export default function Exercises3_4_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p>因果的な数列 <InlineMath math="h" /> が <InlineMath math="\sum_{n\ge 0}|h_n| < \infty" /> を満たすとし、<InlineMath math="H(e^{i\theta}) = \sum_{n\ge 0}h_ne^{-in\theta}" /> とおく。時刻 0 に始まる正弦波入力 <InlineMath math="x_n = e^{in\theta}u_n" /> に対する出力 <InlineMath math="y_n = \sum_{k=0}^{n}h_kx_{n-k}" /> について</p>
+                    <p>因果的な数列 <InlineMath math="h" /> が <InlineMath math="\displaystyle \sum_{n\ge 0}|h_n| < \infty" /> を満たすとし、<InlineMath math="\displaystyle H(e^{i\theta}) = \sum_{n\ge 0}h_ne^{-in\theta}" /> とおく。時刻 0 に始まる正弦波入力 <InlineMath math="x_n = e^{in\theta}u_n" /> に対する出力 <InlineMath math="\displaystyle y_n = \sum_{k=0}^{n}h_kx_{n-k}" /> について</p>
                     <BlockMath math="\lim_{n\to\infty}\big|y_n - H(e^{i\theta})e^{in\theta}\big| = 0" />
                     <p>を証明せよ。また <InlineMath math="h_n = 0.5^nu_n" /> のとき、<InlineMath math="\theta = 0" /> と <InlineMath math="\theta = \pi" /> での振幅比 <InlineMath math="|H(e^{i\theta})|" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（過渡項の表示）</b>：<InlineMath math="0 \le k \le n" /> で <InlineMath math="x_{n-k} = e^{i(n-k)\theta}" /> なので</p>
                         <BlockMath math="y_n = e^{in\theta}\sum_{k=0}^{n}h_ke^{-ik\theta}" />
-                        <p>であり、<InlineMath math="y_n - H(e^{i\theta})e^{in\theta} = -e^{in\theta}\sum_{k>n}h_ke^{-ik\theta}" /> である。</p>
+                        <p>であり、<InlineMath math="\displaystyle y_n - H(e^{i\theta})e^{in\theta} = -e^{in\theta}\sum_{k>n}h_ke^{-ik\theta}" /> である。</p>
                         <p className="mt-4"><b>Step 2（評価）</b>：<InlineMath math="|e^{in\theta}| = 1" /> なので</p>
                         <BlockMath math="\big|y_n - H(e^{i\theta})e^{in\theta}\big| \le \sum_{k>n}|h_k|" />
                         <p>である。右辺は収束級数の残りの和なので、<InlineMath math="n \to \infty" /> で 0 に収束する。</p>

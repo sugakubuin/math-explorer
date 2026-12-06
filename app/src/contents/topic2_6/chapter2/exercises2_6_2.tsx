@@ -32,7 +32,7 @@ export default function Exercises2_6_Chapter2() {
                 <ExerciseProblem chapterId="2" number={3}>
                     <p>初期値問題 <InlineMath math="y' = x + y" />、<InlineMath math="y(0) = 0" /> のピカール反復列 <InlineMath math="\phi_0, \phi_1, \phi_2, \phi_3" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>ピカール反復列は <InlineMath math="\phi_0 = 0" />、<InlineMath math="\phi_{k+1}(x) = \int_0^x \bigl(t + \phi_k(t)\bigr)\,dt" /> で定まる（Definition 2.4-1）。</p>
+                        <p>ピカール反復列は <InlineMath math="\phi_0 = 0" />、<InlineMath math="\displaystyle \phi_{k+1}(x) = \int_0^x \bigl(t + \phi_k(t)\bigr)\,dt" /> で定まる（Definition 2.4-1）。</p>
                         <BlockMath math="\begin{aligned} \phi_1(x) &= \int_0^x t\,dt = \frac{x^2}{2}, \\ \phi_2(x) &= \int_0^x\left(t + \frac{t^2}{2}\right)dt = \frac{x^2}{2} + \frac{x^3}{6}, \\ \phi_3(x) &= \int_0^x\left(t + \frac{t^2}{2} + \frac{t^3}{6}\right)dt = \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} \end{aligned}" />
                         <p className="mt-2">である。これは真の解 <InlineMath math="y = e^x - 1 - x" /> のテイラー展開の部分和になっている。</p>
                     </ExerciseSolution>
@@ -87,7 +87,7 @@ export default function Exercises2_6_Chapter2() {
                         <p><InlineMath math="\phi, \psi \in C(I)" />、<InlineMath math="x \in I" /> について</p>
                         <BlockMath math="\begin{aligned} |T\phi(x) - T\psi(x)| &\leq \int_0^x t\,|\phi(t) - \psi(t)|\,dt \\ &\leq \|\phi - \psi\|_\infty\int_0^1 t\,dt \\ &= \frac{1}{2}\|\phi - \psi\|_\infty \end{aligned}" />
                         <p className="mt-2">である。よって <InlineMath math="\|T\phi - T\psi\|_\infty \leq \frac{1}{2}\|\phi - \psi\|_\infty" /> であり、<InlineMath math="T" /> は縮小率 <InlineMath math="k = 1/2" /> の縮小写像である（Definition 2.4-2）。<InlineMath math="X = C(I)" /> は閉部分集合である。</p>
-                        <p className="mt-2"><InlineMath math="\phi_1(x) = 1 + \int_0^x t\,dt = 1 + x^2/2" /> なので <InlineMath math="\|\phi_1 - \phi_0\|_\infty = 1/2" /> である。Theorem 2.4-1 の誤差評価より</p>
+                        <p className="mt-2"><InlineMath math="\displaystyle \phi_1(x) = 1 + \int_0^x t\,dt = 1 + x^2/2" /> なので <InlineMath math="\|\phi_1 - \phi_0\|_\infty = 1/2" /> である。Theorem 2.4-1 の誤差評価より</p>
                         <BlockMath math="\|\phi_n - \phi^*\|_\infty \leq \frac{(1/2)^n}{1 - 1/2}\cdot\frac{1}{2} = \frac{1}{2^n}" />
                         <p className="mt-2">である。なお、不動点 <InlineMath math="\phi^*" /> は <InlineMath math="y' = xy" />、<InlineMath math="y(0) = 1" /> の解 <InlineMath math="e^{x^2/2}" /> である。</p>
                     </ExerciseSolution>
@@ -110,7 +110,7 @@ export default function Exercises2_6_Chapter2() {
                         <p className="mt-4">(2) <InlineMath math="k" /> に関する帰納法で示す。<InlineMath math="k = 0" /> では、(1) と同じ計算で <InlineMath math="|\phi_1(x) - \phi_0(x)| \leq M|x - x_0|" /> である。<InlineMath math="k" /> で成り立つとすると、(1) より <InlineMath math="(t, \phi_{k+1}(t))" />、<InlineMath math="(t, \phi_k(t))" /> はともに <InlineMath math="R" /> に属するので、リプシッツ条件より</p>
                         <BlockMath math="\begin{aligned} |\phi_{k+2}(x) - \phi_{k+1}(x)| &\leq \left|\int_{x_0}^{x}L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k + 1)!}\,dt\right| = \frac{ML^{k+1}|x - x_0|^{k+2}}{(k + 2)!} \end{aligned}" />
                         <p className="mt-2">となり、<InlineMath math="k + 1" /> でも成り立つ。</p>
-                        <p className="mt-2">この評価より、<InlineMath math="\sum_k \|\phi_{k+1} - \phi_k\|_\infty \leq \sum_k ML^kh^{k+1}/(k + 1)!" /> は収束し、反復列が解に一様収束することの根拠になる。</p>
+                        <p className="mt-2">この評価より、<InlineMath math="\displaystyle \sum_k \|\phi_{k+1} - \phi_k\|_\infty \leq \sum_k ML^kh^{k+1}/(k + 1)!" /> は収束し、反復列が解に一様収束することの根拠になる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -10,7 +10,7 @@ export default function Exercises2_2_Chapter3() {
                 <ExerciseProblem chapterId="3" number={1}>
                     <p>関数 <InlineMath math="f" /> の点 <InlineMath math="a" /> を中心とする <InlineMath math="n" /> 次テイラー多項式と、ラグランジュ剰余項によるテイラーの定理を述べよ。また、<InlineMath math="e^x" /> の <InlineMath math="0" /> を中心とする 3 次テイラー多項式と剰余項を書け。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="P_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k" /> を <InlineMath math="n" /> 次テイラー多項式、<InlineMath math="R_n(x) = f(x) - P_n(x)" /> を剰余項という（Definition 3.1-1）。適切な微分可能性のもとで、<InlineMath math="a" /> と <InlineMath math="x" /> の間のある <InlineMath math="c" /> について</p>
+                        <p><InlineMath math="\displaystyle P_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k" /> を <InlineMath math="n" /> 次テイラー多項式、<InlineMath math="R_n(x) = f(x) - P_n(x)" /> を剰余項という（Definition 3.1-1）。適切な微分可能性のもとで、<InlineMath math="a" /> と <InlineMath math="x" /> の間のある <InlineMath math="c" /> について</p>
                         <BlockMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}" />
                         <p className="mt-2">が成り立つ（Theorem 3.1-1）。</p>
                         <p className="mt-2"><InlineMath math="e^x" /> ではすべての導関数が <InlineMath math="e^x" /> なので</p>
@@ -33,7 +33,7 @@ export default function Exercises2_2_Chapter3() {
                 <ExerciseProblem chapterId="3" number={3}>
                     <p>階乗の優越（Proposition 3.2-2）の内容を述べ、それが <InlineMath math="e^x" /> のマクローリン展開がすべての実数 <InlineMath math="x" /> で成り立つことにどう使われるかを説明せよ。</p>
                     <ExerciseSolution>
-                        <p>任意の実数 <InlineMath math="r" /> について <InlineMath math="\lim_{n \to \infty} \frac{r^n}{n!} = 0" /> である（Proposition 3.2-2）。</p>
+                        <p>任意の実数 <InlineMath math="r" /> について <InlineMath math="\displaystyle \lim_{n \to \infty} \frac{r^n}{n!} = 0" /> である（Proposition 3.2-2）。</p>
                         <p className="mt-2"><InlineMath math="e^x" /> のラグランジュ剰余項は、<InlineMath math="0" /> と <InlineMath math="x" /> の間の <InlineMath math="c" /> を用いて <InlineMath math="R_n(x) = \frac{e^c}{(n + 1)!}x^{n+1}" /> である。<InlineMath math="e^c \leq e^{|x|}" /> なので</p>
                         <BlockMath math="|R_n(x)| \leq e^{|x|}\frac{|x|^{n+1}}{(n + 1)!}" />
                         <p className="mt-2">であり、階乗の優越より右辺は <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束する。よってテイラー多項式は <InlineMath math="e^x" /> に収束する（§3.2 備考）。</p>
@@ -57,7 +57,7 @@ export default function Exercises2_2_Chapter3() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p><InlineMath math="e" /> を <InlineMath math="\sum_{k=0}^n \frac{1}{k!}" /> で近似するとき、誤差が <InlineMath math="10^{-4}" /> 未満となる最小の <InlineMath math="n" /> を、ラグランジュ剰余項を用いて求めよ。ただし <InlineMath math="2 < e < 3" /> は用いてよい。</p>
+                    <p><InlineMath math="e" /> を <InlineMath math="\displaystyle \sum_{k=0}^n \frac{1}{k!}" /> で近似するとき、誤差が <InlineMath math="10^{-4}" /> 未満となる最小の <InlineMath math="n" /> を、ラグランジュ剰余項を用いて求めよ。ただし <InlineMath math="2 < e < 3" /> は用いてよい。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="e^x" /> に Theorem 3.1-1 を <InlineMath math="x = 1" /> で用いると、<InlineMath math="0 < c < 1" /> のある <InlineMath math="c" /> について</p>
                         <BlockMath math="e - \sum_{k=0}^n \frac{1}{k!} = \frac{e^c}{(n + 1)!}" />
@@ -68,9 +68,9 @@ export default function Exercises2_2_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={6}>
                     <p>次のべき級数の収束半径を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\sum_{n=0}^\infty n!\,x^n" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\sum_{n=1}^\infty \frac{x^n}{n^2}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\sum_{n=0}^\infty 2^nx^{2n}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{n=0}^\infty n!\,x^n" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{x^n}{n^2}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \sum_{n=0}^\infty 2^nx^{2n}" /></p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="\left|\frac{(n + 1)!}{n!}\right| = n + 1 \to \infty" /> なので、Proposition 3.3-1 の比による方法で <InlineMath math="R = 0" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="\frac{n^2}{(n + 1)^2} \to 1" /> なので <InlineMath math="R = 1" /> である。</p>
@@ -80,9 +80,9 @@ export default function Exercises2_2_Chapter3() {
 
                 <ExerciseProblem chapterId="3" number={7}>
                     <p>テイラー展開を用いて、次の極限を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x - \frac{x^2}{2}}{x^3}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{x \to 0} \frac{\cos x - 1 + \frac{x^2}{2}}{x^4}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x - \frac{x^2}{2}}{x^3}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{\cos x - 1 + \frac{x^2}{2}}{x^4}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \lim_{x \to 0} \frac{\sin x - x\cos x}{x^3}" /></p>
                     <ExerciseSolution>
                         <p>Theorem 3.3-1 の展開を用いる（Proposition 3.4-1）。</p>
                         <p className="mt-4">(1) 分子は <InlineMath math="\frac{x^3}{6} + o(x^3)" /> なので、極限は <InlineMath math="\frac{1}{6}" /> である。</p>
@@ -124,7 +124,7 @@ export default function Exercises2_2_Chapter3() {
                 <ExerciseProblem chapterId="3" number={10}>
                     <p>実数 <InlineMath math="\alpha" /> について <InlineMath math="f(x) = (1 + x)^\alpha" />（<InlineMath math="x > -1" />）とする。正の整数 <InlineMath math="n" /> について</p>
                     <BlockMath math="f^{(n)}(0) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)" />
-                    <p className="mt-2">であることを示せ。さらに <InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f" /> のマクローリン級数が <InlineMath math="\sum_{n=0}^\infty (-1)^nx^n" /> となることを示せ。</p>
+                    <p className="mt-2">であることを示せ。さらに <InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f" /> のマクローリン級数が <InlineMath math="\displaystyle \sum_{n=0}^\infty (-1)^nx^n" /> となることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f^{(n)}(x) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)(1 + x)^{\alpha - n}" /> を帰納法で示す。<InlineMath math="n = 1" /> では <InlineMath math="f'(x) = \alpha(1 + x)^{\alpha - 1}" /> で成り立つ。<InlineMath math="n" /> で成り立つとすると</p>
                         <BlockMath math="\begin{aligned} f^{(n+1)}(x) &= \alpha(\alpha - 1)\cdots(\alpha - n + 1) \\ &\qquad \cdot (\alpha - n)(1 + x)^{\alpha - n - 1} \end{aligned}" />

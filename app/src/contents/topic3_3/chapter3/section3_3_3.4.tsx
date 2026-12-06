@@ -23,7 +23,7 @@ export default function FatouLemma() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="g_n = \inf_{k \ge n} f_k" /> とおく。<InlineMath math="g_n" /> は非負値可測関数（Theorem 2.2-1）の増大列で、定義より <InlineMath math="g_n \uparrow \liminf_n f_n" /> である。<InlineMath math="k \ge n" /> ならば <InlineMath math="g_n \le f_k" /> なので、Proposition 3.2-1 (1) より</p>
+                <p><InlineMath math="g_n = \inf_{k \ge n} f_k" /> とおく。<InlineMath math="g_n" /> は非負値可測関数（Theorem 2.2-1）の増大列で、定義より <InlineMath math="\displaystyle g_n \uparrow \liminf_n f_n" /> である。<InlineMath math="k \ge n" /> ならば <InlineMath math="g_n \le f_k" /> なので、Proposition 3.2-1 (1) より</p>
                 <BlockMath math="\int g_n \, d\mu \le \inf_{k \ge n} \int f_k \, d\mu" />
                 <p>である。<InlineMath math="n \to \infty" /> とすると、左辺は単調収束定理（Theorem 3.3-1）より <InlineMath math="\int \liminf f_n" /> に収束し、右辺は <InlineMath math="\liminf \int f_n" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -69,7 +69,7 @@ export default function FatouLemma() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。<InlineMath math="N" /> の外では <InlineMath math="f = \liminf f_n" /> なので、<InlineMath math="f \mathbf{1}_{N^c} = (\liminf f_n) \mathbf{1}_{N^c}" /> である。加法性（Corollary 3.3-1）と Proposition 3.2-1 (3) より、非負値可測関数 <InlineMath math="h" /> について <InlineMath math="\int h = \int h \mathbf{1}_{N^c} + \int_N h = \int h \mathbf{1}_{N^c}" /> なので、</p>
+                <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。<InlineMath math="N" /> の外では <InlineMath math="f = \liminf f_n" /> なので、<InlineMath math="f \mathbf{1}_{N^c} = (\liminf f_n) \mathbf{1}_{N^c}" /> である。加法性（Corollary 3.3-1）と Proposition 3.2-1 (3) より、非負値可測関数 <InlineMath math="h" /> について <InlineMath math="\displaystyle \int h = \int h \mathbf{1}_{N^c} + \int_N h = \int h \mathbf{1}_{N^c}" /> なので、</p>
                 <BlockMath math="\int f = \int \liminf_{n \to \infty} f_n \le \liminf_{n \to \infty} \int f_n \le M" />
                 <p>である（不等号はファトゥの補題）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -82,7 +82,7 @@ export default function FatouLemma() {
             </p>
 
             <ContentBox type="example" title="Example 3.4-4 (積分の有界性の遺伝)">
-                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = nx^{n-1}" /> とする。Theorem 3.2-1 より <InlineMath math="\int_{[0, 1]} f_n \, d\lambda = [x^n]_0^1 = 1" /> である。<InlineMath math="0 \le x < 1" /> では <InlineMath math="nx^{n-1} \to 0" /> なので（比 <InlineMath math="\frac{(n + 1)x^n}{nx^{n-1}} \to x < 1" />）、<InlineMath math="f_n \to 0" /> a.e. である。Corollary 3.4-1 より極限の積分は <InlineMath math="1" /> 以下であり、実際は <InlineMath math="0" /> である。質量 <InlineMath math="1" /> は <InlineMath math="x = 1" /> の近くに集中して消えている。</p>
+                <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = nx^{n-1}" /> とする。Theorem 3.2-1 より <InlineMath math="\displaystyle \int_{[0, 1]} f_n \, d\lambda = [x^n]_0^1 = 1" /> である。<InlineMath math="0 \le x < 1" /> では <InlineMath math="nx^{n-1} \to 0" /> なので（比 <InlineMath math="\frac{(n + 1)x^n}{nx^{n-1}} \to x < 1" />）、<InlineMath math="f_n \to 0" /> a.e. である。Corollary 3.4-1 より極限の積分は <InlineMath math="1" /> 以下であり、実際は <InlineMath math="0" /> である。質量 <InlineMath math="1" /> は <InlineMath math="x = 1" /> の近くに集中して消えている。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

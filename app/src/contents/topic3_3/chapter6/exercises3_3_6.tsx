@@ -12,7 +12,7 @@ export default function Exercises3_3_Chapter6() {
                     <p>(1) 全変動 <InlineMath math="V_a^b(f)" /> と有界変動関数</p>
                     <p>(2) 絶対連続関数</p>
                     <ExerciseSolution>
-                        <p>(1) 分割 <InlineMath math="P : a = x_0 < \dots < x_n = b" /> について <InlineMath math="V(f, P) = \sum_{i=1}^n |f(x_i) - f(x_{i-1})|" /> とし、すべての分割についての上限 <InlineMath math="V_a^b(f) = \sup_P V(f, P)" /> を全変動という。<InlineMath math="V_a^b(f) < \infty" /> のとき <InlineMath math="f" /> を有界変動関数という（Definition 6.1-1）。</p>
+                        <p>(1) 分割 <InlineMath math="P : a = x_0 < \dots < x_n = b" /> について <InlineMath math="\displaystyle V(f, P) = \sum_{i=1}^n |f(x_i) - f(x_{i-1})|" /> とし、すべての分割についての上限 <InlineMath math="V_a^b(f) = \sup_P V(f, P)" /> を全変動という。<InlineMath math="V_a^b(f) < \infty" /> のとき <InlineMath math="f" /> を有界変動関数という（Definition 6.1-1）。</p>
                         <p className="mt-4">(2) 任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="[a, b]" /> 内の互いに素な有限個の開区間 <InlineMath math="(a_i, b_i)" /> が <InlineMath math="\sum (b_i - a_i) < \delta" /> をみたすならば <InlineMath math="\sum |f(b_i) - f(a_i)| < \varepsilon" /> となるとき、<InlineMath math="f" /> を絶対連続という（Definition 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -25,7 +25,7 @@ export default function Exercises3_3_Chapter6() {
                         <p>(1) <InlineMath math="f \in L^1_{\mathrm{loc}}(\mathbb{R})" /> ならば、a.e. の <InlineMath math="x" /> で</p>
                         <BlockMath math="\lim_{h \to +0} \frac{1}{2h} \int_{x-h}^{x+h} |f(y) - f(x)| \, dy = 0" />
                         <p>が成り立つ。特に a.e. の <InlineMath math="x" /> で区間上の平均は <InlineMath math="f(x)" /> に収束する（Theorem 6.3-2）。</p>
-                        <p className="mt-4">(2) <InlineMath math="F : [a, b] \to \mathbb{R}" /> が絶対連続であることと、ある <InlineMath math="f \in L^1([a, b])" /> で <InlineMath math="F(x) = F(a) + \int_a^x f" /> と書けることは同値であり、そのとき a.e. で <InlineMath math="F' = f" /> である（Theorem 6.4-2）。</p>
+                        <p className="mt-4">(2) <InlineMath math="F : [a, b] \to \mathbb{R}" /> が絶対連続であることと、ある <InlineMath math="f \in L^1([a, b])" /> で <InlineMath math="\displaystyle F(x) = F(a) + \int_a^x f" /> と書けることは同値であり、そのとき a.e. で <InlineMath math="F' = f" /> である（Theorem 6.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -75,12 +75,12 @@ export default function Exercises3_3_Chapter6() {
                         <p>である。分割 <InlineMath math="0 < y_N < \dots < y_1 < 1" /> について</p>
                         <BlockMath math="\begin{aligned} V(F, P) &\ge \sum_{k=1}^{N-1} |F(y_k) - F(y_{k+1})| \\ &\ge \sum_{k=1}^{N-1} \frac{1}{(k + 1/2)\pi} \end{aligned}" />
                         <p>であり、<InlineMath math="N \to \infty" /> で発散する。よって <InlineMath math="F" /> は有界変動でない。</p>
-                        <p className="mt-4">Proposition 6.2-1 より <InlineMath math="F" /> は絶対連続でもない。したがって、<InlineMath math="F" /> は至るところ微分可能であるにもかかわらず、第2基本定理（Theorem 6.4-2）を適用して <InlineMath math="F(1) - F(0) = \int_0^1 F'" /> と結論することはできない。実際 <InlineMath math="F'" /> は <InlineMath math="0" /> の近くで有界でない。</p>
+                        <p className="mt-4">Proposition 6.2-1 より <InlineMath math="F" /> は絶対連続でもない。したがって、<InlineMath math="F" /> は至るところ微分可能であるにもかかわらず、第2基本定理（Theorem 6.4-2）を適用して <InlineMath math="\displaystyle F(1) - F(0) = \int_0^1 F'" /> と結論することはできない。実際 <InlineMath math="F'" /> は <InlineMath math="0" /> の近くで有界でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p><InlineMath math="c" /> をカントール関数とし、<InlineMath math="[0, 1]" /> 上で <InlineMath math="f(x) = x^2 + 2c(x)" /> とする。<InlineMath math="f'" /> を a.e. で求め、分解 <InlineMath math="f = f_{ac} + f_s" />（Proposition 6.5-3）を具体的に書け。また <InlineMath math="\int_0^1 f' \, d\lambda" /> と <InlineMath math="f(1) - f(0)" /> を比べよ。</p>
+                    <p><InlineMath math="c" /> をカントール関数とし、<InlineMath math="[0, 1]" /> 上で <InlineMath math="f(x) = x^2 + 2c(x)" /> とする。<InlineMath math="f'" /> を a.e. で求め、分解 <InlineMath math="f = f_{ac} + f_s" />（Proposition 6.5-3）を具体的に書け。また <InlineMath math="\displaystyle \int_0^1 f' \, d\lambda" /> と <InlineMath math="f(1) - f(0)" /> を比べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> は単調増加な連続関数である。カントール集合の外では <InlineMath math="c' = 0" />（Proposition 6.5-1）なので、a.e. で <InlineMath math="f'(x) = 2x" /> である。<InlineMath math="f(0) = 0" /> より</p>
                         <BlockMath math="f_{ac}(x) = \int_0^x 2t \, dt = x^2, \quad f_s(x) = f(x) - x^2 = 2c(x)" />
@@ -98,10 +98,10 @@ export default function Exercises3_3_Chapter6() {
                     <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で絶対連続ならば、次が成り立つことを証明せよ。</p>
                     <BlockMath math="V_a^b(f) = \int_a^b |f'| \, d\lambda" />
                     <ExerciseSolution>
-                        <p><b>Step 1（上からの評価）</b>：第2基本定理（Theorem 6.4-2）より <InlineMath math="f(y) - f(x) = \int_x^y f'" /> である。任意の分割 <InlineMath math="P" /> について</p>
+                        <p><b>Step 1（上からの評価）</b>：第2基本定理（Theorem 6.4-2）より <InlineMath math="\displaystyle f(y) - f(x) = \int_x^y f'" /> である。任意の分割 <InlineMath math="P" /> について</p>
                         <BlockMath math="\begin{aligned} V(f, P) &= \sum_i \Bigl|\int_{x_{i-1}}^{x_i} f'\Bigr| \\ &\le \sum_i \int_{x_{i-1}}^{x_i} |f'| = \int_a^b |f'| \end{aligned}" />
-                        <p>なので、<InlineMath math="V_a^b(f) \le \int_a^b |f'|" /> である。</p>
-                        <p className="mt-4"><b>Step 2（全変動関数の絶対連続性）</b>：<InlineMath math="V(x) = V_a^x(f)" /> とおく。<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="f" /> の絶対連続性の定義の <InlineMath math="\delta" /> をとる。互いに素な開区間 <InlineMath math="(a_i, b_i)" /> の長さの和が <InlineMath math="\delta" /> 未満ならば、各 <InlineMath math="[a_i, b_i]" /> の分割 <InlineMath math="P_i" /> を任意にとっても、それらの小区間は互いに素で長さの和が <InlineMath math="\delta" /> 未満なので <InlineMath math="\sum_i V(f, P_i) < \varepsilon" /> である。各 <InlineMath math="P_i" /> について上限をとると、Proposition 6.1-1 (1) より</p>
+                        <p>なので、<InlineMath math="\displaystyle V_a^b(f) \le \int_a^b |f'|" /> である。</p>
+                        <p className="mt-4"><b>Step 2（全変動関数の絶対連続性）</b>：<InlineMath math="V(x) = V_a^x(f)" /> とおく。<InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="f" /> の絶対連続性の定義の <InlineMath math="\delta" /> をとる。互いに素な開区間 <InlineMath math="(a_i, b_i)" /> の長さの和が <InlineMath math="\delta" /> 未満ならば、各 <InlineMath math="[a_i, b_i]" /> の分割 <InlineMath math="P_i" /> を任意にとっても、それらの小区間は互いに素で長さの和が <InlineMath math="\delta" /> 未満なので <InlineMath math="\displaystyle \sum_i V(f, P_i) < \varepsilon" /> である。各 <InlineMath math="P_i" /> について上限をとると、Proposition 6.1-1 (1) より</p>
                         <BlockMath math="\sum_i (V(b_i) - V(a_i)) = \sum_i V_{a_i}^{b_i}(f) \le \varepsilon" />
                         <p>である。よって <InlineMath math="V" /> は絶対連続である。</p>
                         <p className="mt-4"><b>Step 3（導関数の比較）</b>：<InlineMath math="V" /> は単調増加なので、<InlineMath math="f" /> と <InlineMath math="V" /> はともに a.e. で微分可能である（Corollary 6.3-2）。<InlineMath math="h > 0" /> について <InlineMath math="|f(x + h) - f(x)| \le V_x^{x+h}(f) = V(x + h) - V(x)" /> なので、両者が微分可能な点では <InlineMath math="|f'(x)| \le V'(x)" /> である。</p>
@@ -113,9 +113,9 @@ export default function Exercises3_3_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p><InlineMath math="f \in L^1(\mathbb{R})" /> で <InlineMath math="\|f\|_1 > 0" /> ならば、ハーディ＝リトルウッドの極大関数 <InlineMath math="Mf(x) = \sup_{I \ni x} \frac{1}{|I|}\int_I |f|" />（上限は <InlineMath math="x" /> を含む有界開区間についてとる）は <InlineMath math="L^1(\mathbb{R})" /> に属さないことを証明せよ。</p>
+                    <p><InlineMath math="f \in L^1(\mathbb{R})" /> で <InlineMath math="\|f\|_1 > 0" /> ならば、ハーディ＝リトルウッドの極大関数 <InlineMath math="\displaystyle Mf(x) = \sup_{I \ni x} \frac{1}{|I|}\int_I |f|" />（上限は <InlineMath math="x" /> を含む有界開区間についてとる）は <InlineMath math="L^1(\mathbb{R})" /> に属さないことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（質量の集中する区間）</b>：単調収束定理より <InlineMath math="\int_{-R}^R |f| \to \|f\|_1 > 0" />（<InlineMath math="R \to \infty" />）なので、<InlineMath math="m = \int_{-R}^R |f| > 0" /> となる <InlineMath math="R > 0" /> がとれる。</p>
+                        <p><b>Step 1（質量の集中する区間）</b>：単調収束定理より <InlineMath math="\displaystyle \int_{-R}^R |f| \to \|f\|_1 > 0" />（<InlineMath math="R \to \infty" />）なので、<InlineMath math="\displaystyle m = \int_{-R}^R |f| > 0" /> となる <InlineMath math="R > 0" /> がとれる。</p>
                         <p className="mt-4"><b>Step 2（遠方での下からの評価）</b>：<InlineMath math="x > R" /> と <InlineMath math="\eta > 0" /> について、開区間 <InlineMath math="I = (-R - \eta, x + \eta)" /> は <InlineMath math="x" /> を含み <InlineMath math="[-R, R]" /> を含むので</p>
                         <BlockMath math="Mf(x) \ge \frac{1}{|I|} \int_I |f| \ge \frac{m}{x + R + 2\eta}" />
                         <p>である。<InlineMath math="\eta \to 0" /> として <InlineMath math="Mf(x) \ge m/(x + R)" /> を得る。</p>
@@ -127,12 +127,12 @@ export default function Exercises3_3_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p><InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の単調増加関数とする（連続性は仮定しない）。<InlineMath math="\int_a^b f' \, d\lambda = f(b) - f(a)" /> が成り立つことと、<InlineMath math="f" /> が絶対連続であることは同値であることを証明せよ。</p>
+                    <p><InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の単調増加関数とする（連続性は仮定しない）。<InlineMath math="\displaystyle \int_a^b f' \, d\lambda = f(b) - f(a)" /> が成り立つことと、<InlineMath math="f" /> が絶対連続であることは同値であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（絶対連続ならば等号）</b>：<InlineMath math="f" /> が絶対連続ならば、第2基本定理（Theorem 6.4-2）より <InlineMath math="f(b) - f(a) = \int_a^b f'" /> である。</p>
+                        <p><b>Step 1（絶対連続ならば等号）</b>：<InlineMath math="f" /> が絶対連続ならば、第2基本定理（Theorem 6.4-2）より <InlineMath math="\displaystyle f(b) - f(a) = \int_a^b f'" /> である。</p>
                         <p className="mt-4"><b>Step 2（差の関数の単調性）</b>：逆に等号が成り立つとする。ルベーグの定理（Theorem 6.3-3）より <InlineMath math="f' \ge 0" /> は可積分なので</p>
                         <BlockMath math="g(x) = f(x) - f(a) - \int_a^x f' \, d\lambda" />
-                        <p>が定まる。<InlineMath math="a \le x < y \le b" /> について、Theorem 6.3-3 を区間 <InlineMath math="[x, y]" /> 上の単調増加関数 <InlineMath math="f" /> に適用すると <InlineMath math="\int_x^y f' \le f(y) - f(x)" /> なので</p>
+                        <p>が定まる。<InlineMath math="a \le x < y \le b" /> について、Theorem 6.3-3 を区間 <InlineMath math="[x, y]" /> 上の単調増加関数 <InlineMath math="f" /> に適用すると <InlineMath math="\displaystyle \int_x^y f' \le f(y) - f(x)" /> なので</p>
                         <BlockMath math="g(y) - g(x) = f(y) - f(x) - \int_x^y f' \, d\lambda \ge 0" />
                         <p>であり、<InlineMath math="g" /> は単調増加である。</p>
                         <p className="mt-4"><b>Step 3（差の関数の消滅）</b>：<InlineMath math="g(a) = 0" /> であり、仮定より <InlineMath math="g(b) = 0" /> である。<InlineMath math="g" /> は単調増加なので、すべての <InlineMath math="x" /> で <InlineMath math="0 = g(a) \le g(x) \le g(b) = 0" />、すなわち <InlineMath math="g = 0" /> である。よって</p>

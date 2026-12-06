@@ -19,7 +19,7 @@ export default function Exercises2_1_Chapter13() {
                 <ExerciseProblem chapterId="13" number={2}>
                     <p>スペクトル分解を用いた行列関数 <InlineMath math="f(A)" /> の定義を述べよ。また、<InlineMath math="A = \mathrm{diag}(1, 2)" /> について <InlineMath math="e^A" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> をスペクトル分解とし、<InlineMath math="f" /> を固有値の上で定義された関数とする。<InlineMath math="f(A) = \sum_{i=1}^k f(\lambda_i)P_i" /> と定める（Definition 13.3-1）。</p>
+                        <p><InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_iP_i" /> をスペクトル分解とし、<InlineMath math="f" /> を固有値の上で定義された関数とする。<InlineMath math="\displaystyle f(A) = \sum_{i=1}^k f(\lambda_i)P_i" /> と定める（Definition 13.3-1）。</p>
                         <p className="mt-2"><InlineMath math="A = 1 \cdot \mathrm{diag}(1, 0) + 2 \cdot \mathrm{diag}(0, 1)" /> がスペクトル分解なので</p>
                         <BlockMath math="e^A = e\,\mathrm{diag}(1, 0) + e^2\,\mathrm{diag}(0, 1) = \begin{pmatrix} e & 0 \\ 0 & e^2 \end{pmatrix}" />
                         <p className="mt-2">である。</p>
@@ -79,7 +79,7 @@ export default function Exercises2_1_Chapter13() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="13" number={8}>
-                    <p>実対称行列 <InlineMath math="A" /> のスペクトル分解を <InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> とする。正の整数 <InlineMath math="m" /> について <InlineMath math="A^m = \sum_{i=1}^k \lambda_i^mP_i" /> であることを示せ。</p>
+                    <p>実対称行列 <InlineMath math="A" /> のスペクトル分解を <InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_iP_i" /> とする。正の整数 <InlineMath math="m" /> について <InlineMath math="\displaystyle A^m = \sum_{i=1}^k \lambda_i^mP_i" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="m" /> についての帰納法で示す。<InlineMath math="m = 1" /> はスペクトル分解そのものである。<InlineMath math="m" /> で成り立つとすると</p>
                         <BlockMath math="\begin{aligned} A^{m+1} &= A^mA \\ &= \left(\sum_{i=1}^k \lambda_i^mP_i\right)\left(\sum_{j=1}^k \lambda_jP_j\right) \\ &= \sum_{i,j} \lambda_i^m\lambda_jP_iP_j \end{aligned}" />
@@ -93,7 +93,7 @@ export default function Exercises2_1_Chapter13() {
                 <ExerciseProblem chapterId="13" number={9}>
                     <p><InlineMath math="A" /> を実対称行列とする。<InlineMath math="e^A" /> は正定値対称行列であり、<InlineMath math="e^Ae^{-A} = I" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>スペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_iP_i" /> をとる（Theorem 13.1-1）。Definition 13.3-1 より <InlineMath math="e^A = \sum_i e^{\lambda_i}P_i" />、<InlineMath math="e^{-A} = \sum_i e^{-\lambda_i}P_i" /> である。</p>
+                        <p>スペクトル分解 <InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_iP_i" /> をとる（Theorem 13.1-1）。Definition 13.3-1 より <InlineMath math="\displaystyle e^A = \sum_i e^{\lambda_i}P_i" />、<InlineMath math="\displaystyle e^{-A} = \sum_i e^{-\lambda_i}P_i" /> である。</p>
                         <p className="mt-2">対称性：各 <InlineMath math="P_i" /> は対称なので、<InlineMath math="e^A" /> も対称である。</p>
                         <p className="mt-2">正定値性：<InlineMath math="\boldsymbol{x} \in W(\lambda_j)" /> ならば、<InlineMath math="P_i\boldsymbol{x}" /> は <InlineMath math="i = j" /> のとき <InlineMath math="\boldsymbol{x}" />、<InlineMath math="i \neq j" /> のとき <InlineMath math="\boldsymbol{0}" /> である。よって <InlineMath math="e^A\boldsymbol{x} = e^{\lambda_j}\boldsymbol{x}" /> であり、<InlineMath math="e^A" /> の固有値は <InlineMath math="e^{\lambda_1}, \ldots, e^{\lambda_k}" /> である。これらはすべて正なので、Theorem 12.2-1 より <InlineMath math="e^A" /> は正定値である。</p>
                         <p className="mt-2">逆行列：<InlineMath math="P_iP_j = O" />（<InlineMath math="i \neq j" />）、<InlineMath math="P_i^2 = P_i" /> より</p>

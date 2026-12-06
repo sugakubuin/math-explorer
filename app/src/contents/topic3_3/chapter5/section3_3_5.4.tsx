@@ -20,17 +20,17 @@ export default function FubiniTheorem() {
             <ContentBox type="theorem" title="Theorem 5.4-1 (フビニの定理)">
                 <p><InlineMath math="f" /> を <InlineMath math="\mu \otimes \nu" /> について可積分な <InlineMath math="\mathcal{A} \otimes \mathcal{B}" /> 可測関数とする。このとき次が成り立つ。</p>
                 <p>(1) <InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> について、<InlineMath math="f(x, \cdot)" /> は <InlineMath math="\nu" /> について可積分である。</p>
-                <p>(2) (1) の <InlineMath math="x" /> で <InlineMath math="F(x) = \int_Y f(x, y) \, d\nu" />、それ以外の <InlineMath math="x" /> で <InlineMath math="F(x) = 0" /> と定めると、<InlineMath math="F" /> は <InlineMath math="\mu" /> について可積分である。</p>
+                <p>(2) (1) の <InlineMath math="x" /> で <InlineMath math="\displaystyle F(x) = \int_Y f(x, y) \, d\nu" />、それ以外の <InlineMath math="x" /> で <InlineMath math="F(x) = 0" /> と定めると、<InlineMath math="F" /> は <InlineMath math="\mu" /> について可積分である。</p>
                 <p>(3) 次が成り立つ。</p>
                 <BlockMath math="\int_X F \, d\mu = \int_{X \times Y} f \, d(\mu \otimes \nu)" />
                 <p><InlineMath math="X" /> と <InlineMath math="Y" /> の役割を入れ替えても同様であり、特に2つの反復積分は等しい。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|f|" /> にトネリの定理（Theorem 5.3-1）を適用すると、<InlineMath math="G(x) = \int_Y |f(x, y)| \, d\nu" /> は可測で</p>
+                <p><InlineMath math="|f|" /> にトネリの定理（Theorem 5.3-1）を適用すると、<InlineMath math="\displaystyle G(x) = \int_Y |f(x, y)| \, d\nu" /> は可測で</p>
                 <BlockMath math="\int_X G \, d\mu = \int |f| \, d(\mu \otimes \nu) < \infty" />
                 <p>である。よって <InlineMath math="N = \{G = \infty\}" /> は可測で、<InlineMath math="\mu(N) = 0" /> である（Corollary 3.2-1）。<InlineMath math="x \notin N" /> ならば <InlineMath math="f(x, \cdot)" /> は可積分なので、(1) が成り立つ。</p>
-                <p>正部分と負部分 <InlineMath math="f^\pm" /> にトネリの定理を適用すると、<InlineMath math="G^\pm(x) = \int_Y f^\pm(x, y) \, d\nu" /> は非負値可測関数で</p>
+                <p>正部分と負部分 <InlineMath math="f^\pm" /> にトネリの定理を適用すると、<InlineMath math="\displaystyle G^\pm(x) = \int_Y f^\pm(x, y) \, d\nu" /> は非負値可測関数で</p>
                 <BlockMath math="\int_X G^\pm \, d\mu = \int f^\pm \, d(\mu \otimes \nu) < \infty" />
                 <p>である。<InlineMath math="x \notin N" /> では <InlineMath math="G^\pm(x) \le G(x) < \infty" /> であり</p>
                 <BlockMath math="F = (G^+ - G^-) \, \mathbf{1}_{N^c}" />
@@ -45,7 +45,7 @@ export default function FubiniTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 5.4-1 (ガウス積分の計算)">
-                <p><InlineMath math="(0, \infty)^2" /> 上で <InlineMath math="f(x, y) = x e^{-x^2(1 + y^2)}" /> を考え、<InlineMath math="I = \int_0^\infty e^{-x^2} \, dx" /> とおく。まず <InlineMath math="x" /> で積分すると</p>
+                <p><InlineMath math="(0, \infty)^2" /> 上で <InlineMath math="f(x, y) = x e^{-x^2(1 + y^2)}" /> を考え、<InlineMath math="\displaystyle I = \int_0^\infty e^{-x^2} \, dx" /> とおく。まず <InlineMath math="x" /> で積分すると</p>
                 <BlockMath math="\int_0^\infty x e^{-x^2(1 + y^2)} \, dx = \frac{1}{2(1 + y^2)}" />
                 <p>なので、<InlineMath math="f = |f|" /> の反復積分は</p>
                 <BlockMath math="\int_0^\infty \frac{dy}{2(1 + y^2)} = \frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4} < \infty" />
@@ -67,7 +67,7 @@ export default function FubiniTheorem() {
             <ContentBox type="example" title="Example 5.4-2 (可積分でない場合の失敗)">
                 <p><InlineMath math="[0, 1]^2" /> 上で（原点を除き）<InlineMath math="f(x, y) = \dfrac{x^2 - y^2}{(x^2 + y^2)^2}" /> とする。<InlineMath math="x > 0" /> を固定すると</p>
                 <BlockMath math="\frac{\partial}{\partial y} \frac{y}{x^2 + y^2} = \frac{x^2 - y^2}{(x^2 + y^2)^2}" />
-                <p>なので、<InlineMath math="\int_0^1 f(x, y) \, dy = \dfrac{1}{x^2 + 1}" /> である。よって</p>
+                <p>なので、<InlineMath math="\displaystyle \int_0^1 f(x, y) \, dy = \dfrac{1}{x^2 + 1}" /> である。よって</p>
                 <BlockMath math="\int_0^1 \Bigl(\int_0^1 f \, dy\Bigr) dx = \int_0^1 \frac{dx}{1 + x^2} = \frac{\pi}{4}" />
                 <p>である。<InlineMath math="f(y, x) = -f(x, y)" /> なので、逆の順序の反復積分は <InlineMath math="-\pi/4" /> となり、一致しない。</p>
                 <p>実際 <InlineMath math="f" /> は可積分でない。<InlineMath math="0 < y < x" /> の部分では <InlineMath math="f > 0" /> であり、トネリの定理より</p>
@@ -78,7 +78,7 @@ export default function FubiniTheorem() {
             <ContentBox type="example" title="Example 5.4-3 (離散の反例)">
                 <p><InlineMath math="\mathbb{N} \times \mathbb{N}" />（<InlineMath math="\mathbb{N} = \{1, 2, \dots\}" />、どちらも数え上げ測度）上で、<InlineMath math="a_{n, n} = 1" />、<InlineMath math="a_{n, n+1} = -1" />、それ以外を <InlineMath math="0" /> とする。第 <InlineMath math="n" /> 行の和は <InlineMath math="a_{n, n} + a_{n, n+1} = 0" /> なので、行和の和は <InlineMath math="0" /> である。第 <InlineMath math="m" /> 列の和は、<InlineMath math="m = 1" /> のとき <InlineMath math="a_{1, 1} = 1" />、<InlineMath math="m \ge 2" /> のとき <InlineMath math="a_{m, m} + a_{m-1, m} = 0" /> なので、列和の和は <InlineMath math="1" /> である。</p>
                 <BlockMath math="\sum_n \sum_m a_{n, m} = 0 \neq 1 = \sum_m \sum_n a_{n, m}" />
-                <p>このとき <InlineMath math="\sum_{n, m} |a_{n, m}| = \infty" /> であり、<InlineMath math="(a_{n, m})" /> は数え上げ測度の直積について可積分でない。</p>
+                <p>このとき <InlineMath math="\displaystyle \sum_{n, m} |a_{n, m}| = \infty" /> であり、<InlineMath math="(a_{n, m})" /> は数え上げ測度の直積について可積分でない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -86,15 +86,15 @@ export default function FubiniTheorem() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.4-2 (完備化された直積測度でのフビニの定理)">
-                <p><InlineMath math="(X, \mathcal{A}, \mu)" /> と <InlineMath math="(Y, \mathcal{B}, \nu)" /> を完備な <InlineMath math="\sigma" />-有限測度空間とし、<InlineMath math="\mu \otimes \nu" /> の完備化を <InlineMath math="(X \times Y, \overline{\mathcal{A} \otimes \mathcal{B}}, \overline{\mu \otimes \nu})" /> とする。<InlineMath math="f" /> がこの完備化について可積分ならば、<InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> について <InlineMath math="f(x, \cdot)" /> は <InlineMath math="\mathcal{B}" /> 可測かつ <InlineMath math="\nu" /> について可積分であり、a.e. で定まる関数 <InlineMath math="x \mapsto \int_Y f(x, y) \, d\nu" /> は <InlineMath math="\mu" /> について可積分で</p>
+                <p><InlineMath math="(X, \mathcal{A}, \mu)" /> と <InlineMath math="(Y, \mathcal{B}, \nu)" /> を完備な <InlineMath math="\sigma" />-有限測度空間とし、<InlineMath math="\mu \otimes \nu" /> の完備化を <InlineMath math="(X \times Y, \overline{\mathcal{A} \otimes \mathcal{B}}, \overline{\mu \otimes \nu})" /> とする。<InlineMath math="f" /> がこの完備化について可積分ならば、<InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> について <InlineMath math="f(x, \cdot)" /> は <InlineMath math="\mathcal{B}" /> 可測かつ <InlineMath math="\nu" /> について可積分であり、a.e. で定まる関数 <InlineMath math="\displaystyle x \mapsto \int_Y f(x, y) \, d\nu" /> は <InlineMath math="\mu" /> について可積分で</p>
                 <BlockMath math="\int_X \Bigl(\int_Y f \, d\nu\Bigr) d\mu = \int f \, d(\overline{\mu \otimes \nu})" />
                 <p>が成り立つ。<InlineMath math="X" /> と <InlineMath math="Y" /> の役割を入れ替えても同様である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="\mathcal{A} \otimes \mathcal{B}" /> 可測な関数 <InlineMath math="h" /> と、<InlineMath math="(\mu \otimes \nu)(N') = 0" /> となる <InlineMath math="N' \in \mathcal{A} \otimes \mathcal{B}" /> で、<InlineMath math="N'" /> の外で <InlineMath math="f = h" /> となるものが存在することを示す。完備化の可測集合は <InlineMath math="E = F \cup M" />（<InlineMath math="F \in \mathcal{A} \otimes \mathcal{B}" />、<InlineMath math="M" /> は零集合の部分集合）と書ける（Theorem 1.6-1）ので、<InlineMath math="\mathbf{1}_E" /> は直積可測な零集合の外で <InlineMath math="\mathbf{1}_F" /> に等しい。<InlineMath math="f" /> に各点収束する単関数列 <InlineMath math="s_k" />（Corollary 2.3-1）の各項に現れる有限個の集合をこのように取り替えると、直積可測な単関数 <InlineMath math="t_k" /> と直積可測な零集合 <InlineMath math="N_k" /> で、<InlineMath math="N_k" /> の外で <InlineMath math="s_k = t_k" /> となるものが得られる。<InlineMath math="N' = \bigcup_k N_k" />、<InlineMath math="h = (\limsup_k t_k) \mathbf{1}_{(N')^c}" /> とすればよい（Theorem 2.2-1）。</p>
-                <p>(2) <InlineMath math="h" /> は <InlineMath math="\mu \otimes \nu" /> について可積分で、積分は <InlineMath math="f" /> の積分に等しい。Theorem 5.2-1 より <InlineMath math="\int_X \nu(N'_x) \, d\mu = 0" /> なので、Corollary 3.2-1 より <InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> で <InlineMath math="\nu(N'_x) = 0" /> である。そのような <InlineMath math="x" /> では、<InlineMath math="f(x, \cdot)" /> は零集合 <InlineMath math="N'_x" /> の外で可測関数 <InlineMath math="h(x, \cdot)" /> に等しいので、<InlineMath math="\nu" /> の完備性より <InlineMath math="\mathcal{B}" /> 可測であり（Proposition 2.2-3）、積分も等しい。</p>
-                <p>(3) <InlineMath math="h" /> にフビニの定理（Theorem 5.4-1）を適用する。<InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> で <InlineMath math="\int_Y f(x, y) \, d\nu = \int_Y h(x, y) \, d\nu" /> であり、右辺は <InlineMath math="x" /> の可積分関数である。<InlineMath math="\mu" /> の完備性より左辺も可測であり（Proposition 2.2-3）、積分は <InlineMath math="\int h \, d(\mu \otimes \nu) = \int f \, d(\overline{\mu \otimes \nu})" /> に等しい。</p>
+                <p>(1) <InlineMath math="\mathcal{A} \otimes \mathcal{B}" /> 可測な関数 <InlineMath math="h" /> と、<InlineMath math="(\mu \otimes \nu)(N') = 0" /> となる <InlineMath math="N' \in \mathcal{A} \otimes \mathcal{B}" /> で、<InlineMath math="N'" /> の外で <InlineMath math="f = h" /> となるものが存在することを示す。完備化の可測集合は <InlineMath math="E = F \cup M" />（<InlineMath math="F \in \mathcal{A} \otimes \mathcal{B}" />、<InlineMath math="M" /> は零集合の部分集合）と書ける（Theorem 1.6-1）ので、<InlineMath math="\mathbf{1}_E" /> は直積可測な零集合の外で <InlineMath math="\mathbf{1}_F" /> に等しい。<InlineMath math="f" /> に各点収束する単関数列 <InlineMath math="s_k" />（Corollary 2.3-1）の各項に現れる有限個の集合をこのように取り替えると、直積可測な単関数 <InlineMath math="t_k" /> と直積可測な零集合 <InlineMath math="N_k" /> で、<InlineMath math="N_k" /> の外で <InlineMath math="s_k = t_k" /> となるものが得られる。<InlineMath math="\displaystyle N' = \bigcup_k N_k" />、<InlineMath math="\displaystyle h = (\limsup_k t_k) \mathbf{1}_{(N')^c}" /> とすればよい（Theorem 2.2-1）。</p>
+                <p>(2) <InlineMath math="h" /> は <InlineMath math="\mu \otimes \nu" /> について可積分で、積分は <InlineMath math="f" /> の積分に等しい。Theorem 5.2-1 より <InlineMath math="\displaystyle \int_X \nu(N'_x) \, d\mu = 0" /> なので、Corollary 3.2-1 より <InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> で <InlineMath math="\nu(N'_x) = 0" /> である。そのような <InlineMath math="x" /> では、<InlineMath math="f(x, \cdot)" /> は零集合 <InlineMath math="N'_x" /> の外で可測関数 <InlineMath math="h(x, \cdot)" /> に等しいので、<InlineMath math="\nu" /> の完備性より <InlineMath math="\mathcal{B}" /> 可測であり（Proposition 2.2-3）、積分も等しい。</p>
+                <p>(3) <InlineMath math="h" /> にフビニの定理（Theorem 5.4-1）を適用する。<InlineMath math="\mu" />-a.e. の <InlineMath math="x" /> で <InlineMath math="\displaystyle \int_Y f(x, y) \, d\nu = \int_Y h(x, y) \, d\nu" /> であり、右辺は <InlineMath math="x" /> の可積分関数である。<InlineMath math="\mu" /> の完備性より左辺も可測であり（Proposition 2.2-3）、積分は <InlineMath math="\int h \, d(\mu \otimes \nu) = \int f \, d(\overline{\mu \otimes \nu})" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

@@ -12,7 +12,7 @@ export default function Exercises3_3_Chapter4() {
                     <p>(1) <InlineMath math="1 \le p < \infty" /> のときの <InlineMath math="L^p" /> ノルム <InlineMath math="\|f\|_p" /></p>
                     <p>(2) 本質的上限 <InlineMath math="\|f\|_\infty" /></p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\|f\|_p = \bigl(\int_X |f|^p \, d\mu\bigr)^{1/p}" /> である（Definition 4.1-1）。</p>
+                        <p>(1) <InlineMath math="\displaystyle \|f\|_p = \bigl(\int_X |f|^p \, d\mu\bigr)^{1/p}" /> である（Definition 4.1-1）。</p>
                         <p className="mt-4">(2) <InlineMath math="\|f\|_\infty = \inf\{M \ge 0 \mid \mu(\{|f| > M\}) = 0\}" /> である。そのような <InlineMath math="M" /> がなければ <InlineMath math="\|f\|_\infty = \infty" /> とする（Definition 4.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -43,7 +43,7 @@ export default function Exercises3_3_Chapter4() {
                     <p><InlineMath math="(0, \infty)" /> 上の関数 <InlineMath math="f(x) = x^{-1/3}(1 + x)^{-1}" /> が <InlineMath math="L^p((0, \infty))" /> に属するような <InlineMath math="p \in [1, \infty]" /> をすべて求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="(0, 1]" /> と <InlineMath math="[1, \infty)" /> に分けて調べる。<InlineMath math="1 \le p < \infty" /> とする。</p>
-                        <p><b><InlineMath math="(0, 1]" /> 上</b>：<InlineMath math="1 \le 1 + x \le 2" /> なので <InlineMath math="2^{-p} x^{-p/3} \le |f|^p \le x^{-p/3}" /> である。Example 3.5-1 より、<InlineMath math="\int_{(0, 1]} |f|^p < \infty" /> となるのは <InlineMath math="p/3 < 1" />、すなわち <InlineMath math="p < 3" /> のときである。</p>
+                        <p><b><InlineMath math="(0, 1]" /> 上</b>：<InlineMath math="1 \le 1 + x \le 2" /> なので <InlineMath math="2^{-p} x^{-p/3} \le |f|^p \le x^{-p/3}" /> である。Example 3.5-1 より、<InlineMath math="\displaystyle \int_{(0, 1]} |f|^p < \infty" /> となるのは <InlineMath math="p/3 < 1" />、すなわち <InlineMath math="p < 3" /> のときである。</p>
                         <p><b><InlineMath math="[1, \infty)" /> 上</b>：<InlineMath math="x \le 1 + x \le 2x" /> なので <InlineMath math="2^{-p} x^{-4p/3} \le |f|^p \le x^{-4p/3}" /> である。<InlineMath math="4p/3 > 1" /> は <InlineMath math="p \ge 1" /> で常に成り立つので、積分は有限である。</p>
                         <p className="mt-4"><InlineMath math="p = \infty" /> については、<InlineMath math="x \to 0" /> で <InlineMath math="f(x) \to \infty" /> なので、任意の <InlineMath math="M" /> について <InlineMath math="\{f > M\}" /> は <InlineMath math="0" /> の近くの区間を含み、正の測度をもつ。よって <InlineMath math="f \notin L^\infty" /> である。</p>
                         <p className="mt-4">以上より、<InlineMath math="f \in L^p((0, \infty))" /> となるのは <InlineMath math="1 \le p < 3" /> のときである。</p>
@@ -52,15 +52,15 @@ export default function Exercises3_3_Chapter4() {
 
                 <ExerciseProblem chapterId="4" number={5}>
                     <p><InlineMath math="f \in L^2([0, 1])" /> とする。</p>
-                    <p>(1) <InlineMath math="\int_0^1 |f| \, dx \le \|f\|_2" /> を示せ。</p>
-                    <p>(2) <InlineMath math="\int_0^1 \sqrt{x}\,|f(x)| \, dx \le \|f\|_2 / \sqrt{2}" /> を示せ。</p>
+                    <p>(1) <InlineMath math="\displaystyle \int_0^1 |f| \, dx \le \|f\|_2" /> を示せ。</p>
+                    <p>(2) <InlineMath math="\displaystyle \int_0^1 \sqrt{x}\,|f(x)| \, dx \le \|f\|_2 / \sqrt{2}" /> を示せ。</p>
                     <p>(3) <InlineMath math="f(x) = \sqrt{x}" /> のとき、(2) で等号が成り立つことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="|f|" /> と定数関数 <InlineMath math="1" /> にコーシー＝シュワルツの不等式（Theorem 4.3-1、<InlineMath math="p = q = 2" />）を使うと、<InlineMath math="\int_0^1 |f| \cdot 1 \le \|f\|_2 \|1\|_2 = \|f\|_2" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="g(x) = \sqrt{x}" /> とすると <InlineMath math="\|g\|_2^2 = \int_0^1 x \, dx = 1/2" /> なので、コーシー＝シュワルツの不等式より</p>
+                        <p>(1) <InlineMath math="|f|" /> と定数関数 <InlineMath math="1" /> にコーシー＝シュワルツの不等式（Theorem 4.3-1、<InlineMath math="p = q = 2" />）を使うと、<InlineMath math="\displaystyle \int_0^1 |f| \cdot 1 \le \|f\|_2 \|1\|_2 = \|f\|_2" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="g(x) = \sqrt{x}" /> とすると <InlineMath math="\displaystyle \|g\|_2^2 = \int_0^1 x \, dx = 1/2" /> なので、コーシー＝シュワルツの不等式より</p>
                         <BlockMath math="\int_0^1 \sqrt{x}\,|f(x)| \, dx \le \|g\|_2 \|f\|_2 = \frac{\|f\|_2}{\sqrt{2}}" />
                         <p>である。</p>
-                        <p className="mt-4">(3) <InlineMath math="f(x) = \sqrt{x}" /> のとき、左辺は <InlineMath math="\int_0^1 x \, dx = 1/2" />、右辺は <InlineMath math="\|f\|_2/\sqrt{2} = (1/\sqrt{2})/\sqrt{2} = 1/2" /> であり、等号が成り立つ。<InlineMath math="f" /> が <InlineMath math="g" /> の定数倍のとき、ヤングの不等式（Lemma 4.3-1）が各点で等号になるからである。</p>
+                        <p className="mt-4">(3) <InlineMath math="f(x) = \sqrt{x}" /> のとき、左辺は <InlineMath math="\displaystyle \int_0^1 x \, dx = 1/2" />、右辺は <InlineMath math="\|f\|_2/\sqrt{2} = (1/\sqrt{2})/\sqrt{2} = 1/2" /> であり、等号が成り立つ。<InlineMath math="f" /> が <InlineMath math="g" /> の定数倍のとき、ヤングの不等式（Lemma 4.3-1）が各点で等号になるからである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -69,7 +69,7 @@ export default function Exercises3_3_Chapter4() {
                     <ExerciseSolution>
                         <p><InlineMath math="M" /> は2次元の部分空間であり、有限次元なので閉である。<InlineMath math="g = a + bx" /> とおく。射影定理（Theorem 4.6-2）より、<InlineMath math="f - g \perp M" /> となる <InlineMath math="g \in M" /> がただ一つあり、それが射影である。条件は</p>
                         <BlockMath math="\begin{aligned} \langle x^2 - a - bx, 1 \rangle &= \frac{2}{3} - 2a = 0, \\ \langle x^2 - a - bx, x \rangle &= -\frac{2}{3}b = 0 \end{aligned}" />
-                        <p>である（<InlineMath math="\int_{-1}^1 x^3 \, dx = \int_{-1}^1 x \, dx = 0" />、<InlineMath math="\int_{-1}^1 x^2 \, dx = 2/3" /> を使った）。よって <InlineMath math="a = 1/3" />、<InlineMath math="b = 0" /> であり、<InlineMath math="g = 1/3" /> である。距離は</p>
+                        <p>である（<InlineMath math="\displaystyle \int_{-1}^1 x^3 \, dx = \int_{-1}^1 x \, dx = 0" />、<InlineMath math="\displaystyle \int_{-1}^1 x^2 \, dx = 2/3" /> を使った）。よって <InlineMath math="a = 1/3" />、<InlineMath math="b = 0" /> であり、<InlineMath math="g = 1/3" /> である。距離は</p>
                         <BlockMath math="\begin{aligned} \|f - g\|_2^2 &= \int_{-1}^1 \Bigl(x^4 - \frac{2}{3}x^2 + \frac{1}{9}\Bigr) dx \\ &= \frac{2}{5} - \frac{4}{9} + \frac{2}{9} = \frac{8}{45} \end{aligned}" />
                         <p>より <InlineMath math="\|f - g\|_2 = \sqrt{8/45} = 2\sqrt{10}/15" /> である。</p>
                     </ExerciseSolution>

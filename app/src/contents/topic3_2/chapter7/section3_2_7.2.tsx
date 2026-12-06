@@ -25,8 +25,8 @@ export default function ResidueTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="c_j" /> は <InlineMath math="f" /> の孤立特異点であり、そのまわりのローラン展開の主要部を <InlineMath math="P_j(z) = \sum_{n \ge 1} a_{j,n}(z - c_j)^{-n}" /> とする。Theorem 6.1-1 の証明で見たように、主要部は <InlineMath math="w = 1/(z - c_j)" /> の冪級数としてすべての <InlineMath math="w" /> で収束するので、<InlineMath math="P_j" /> は <InlineMath math="\mathbb{C} \setminus \{c_j\}" /> 上で正則であり（Theorem 2.3-1 と連鎖律）、<InlineMath math="c_j" /> から離れた集合（とくに <InlineMath math="\gamma^*" />）の上で一様収束する。</p>
-                <p className="mt-2"><InlineMath math="g = f - \sum_{j=1}^{k} P_j" /> とおくと、<InlineMath math="g" /> は <InlineMath math="U \setminus S" /> 上で正則である。<InlineMath math="c_j" /> の近くでは <InlineMath math="f - P_j" /> は <InlineMath math="f" /> の正則部に等しく、<InlineMath math="i \neq j" /> の <InlineMath math="P_i" /> は <InlineMath math="c_j" /> の近くで正則なので、<InlineMath math="c_j" /> は <InlineMath math="g" /> の除去可能特異点である。これらを除去すると <InlineMath math="g" /> は <InlineMath math="U" /> 上で正則になり、Corollary 4.4-1 より <InlineMath math="\oint_\gamma g\,dz = 0" /> である。一方、<InlineMath math="P_j" /> の級数を <InlineMath math="\gamma" /> 上で項別に積分すると（Proposition 4.1-3）、<InlineMath math="n \ge 2" /> の項は原始関数 <InlineMath math="(z - c_j)^{1-n}/(1 - n)" /> をもつので <InlineMath math="0" /> であり、<InlineMath math="n = 1" /> の項は <InlineMath math="a_{j,1}\oint_\gamma dz/(z - c_j) = 2\pi i\,n(\gamma, c_j)\,\mathrm{Res}(f; c_j)" /> である。以上を合わせると</p>
+                <p>各 <InlineMath math="c_j" /> は <InlineMath math="f" /> の孤立特異点であり、そのまわりのローラン展開の主要部を <InlineMath math="\displaystyle P_j(z) = \sum_{n \ge 1} a_{j,n}(z - c_j)^{-n}" /> とする。Theorem 6.1-1 の証明で見たように、主要部は <InlineMath math="w = 1/(z - c_j)" /> の冪級数としてすべての <InlineMath math="w" /> で収束するので、<InlineMath math="P_j" /> は <InlineMath math="\mathbb{C} \setminus \{c_j\}" /> 上で正則であり（Theorem 2.3-1 と連鎖律）、<InlineMath math="c_j" /> から離れた集合（とくに <InlineMath math="\gamma^*" />）の上で一様収束する。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle g = f - \sum_{j=1}^{k} P_j" /> とおくと、<InlineMath math="g" /> は <InlineMath math="U \setminus S" /> 上で正則である。<InlineMath math="c_j" /> の近くでは <InlineMath math="f - P_j" /> は <InlineMath math="f" /> の正則部に等しく、<InlineMath math="i \neq j" /> の <InlineMath math="P_i" /> は <InlineMath math="c_j" /> の近くで正則なので、<InlineMath math="c_j" /> は <InlineMath math="g" /> の除去可能特異点である。これらを除去すると <InlineMath math="g" /> は <InlineMath math="U" /> 上で正則になり、Corollary 4.4-1 より <InlineMath math="\displaystyle \oint_\gamma g\,dz = 0" /> である。一方、<InlineMath math="P_j" /> の級数を <InlineMath math="\gamma" /> 上で項別に積分すると（Proposition 4.1-3）、<InlineMath math="n \ge 2" /> の項は原始関数 <InlineMath math="(z - c_j)^{1-n}/(1 - n)" /> をもつので <InlineMath math="0" /> であり、<InlineMath math="n = 1" /> の項は <InlineMath math="\displaystyle a_{j,1}\oint_\gamma dz/(z - c_j) = 2\pi i\,n(\gamma, c_j)\,\mathrm{Res}(f; c_j)" /> である。以上を合わせると</p>
                 <BlockMath math="\begin{aligned} \oint_\gamma f\,dz &= \oint_\gamma g\,dz + \sum_{j=1}^{k}\oint_\gamma P_j\,dz \\ &= 2\pi i\sum_{j=1}^{k} n(\gamma, c_j)\,\mathrm{Res}(f; c_j) \end{aligned}" />
                 <p className="mt-2">を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -57,7 +57,7 @@ export default function ResidueTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-1 (留数定理による計算)">
-                <p><InlineMath math="\oint_{|z| = 3} (z + 1)/(z^2 - 1)\,dz" /> を求める。被積分関数の特異点は <InlineMath math="\pm 1" /> で、ともに円の内部にある。<InlineMath math="f = g/h" />、<InlineMath math="g = z + 1" />、<InlineMath math="h = z^2 - 1" /> とすると、<InlineMath math="1" /> では <InlineMath math="g(1) = 2 \neq 0" /> なので Proposition 7.1-1 より <InlineMath math="\mathrm{Res}(f; 1) = 2/h'(1) = 1" /> である。<InlineMath math="-1" /> では <InlineMath math="f(z) = 1/(z - 1)" />（<InlineMath math="z \neq -1" />）なので除去可能特異点であり、留数は <InlineMath math="0" /> である。よって積分は <InlineMath math="2\pi i(1 + 0) = 2\pi i" /> である。次に <InlineMath math="\oint_{|z| = 2} e^z/(z(z - 1)^2)\,dz" /> を求める。<InlineMath math="0" /> は単純極で <InlineMath math="\mathrm{Res} = \lim_{z \to 0} e^z/(z - 1)^2 = 1" />、<InlineMath math="1" /> は2位の極で <InlineMath math="\mathrm{Res} = \lim_{z \to 1}(e^z/z)' = \lim_{z \to 1} e^z(z - 1)/z^2 = 0" /> なので、積分は <InlineMath math="2\pi i" /> である。</p>
+                <p><InlineMath math="\displaystyle \oint_{|z| = 3} (z + 1)/(z^2 - 1)\,dz" /> を求める。被積分関数の特異点は <InlineMath math="\pm 1" /> で、ともに円の内部にある。<InlineMath math="f = g/h" />、<InlineMath math="g = z + 1" />、<InlineMath math="h = z^2 - 1" /> とすると、<InlineMath math="1" /> では <InlineMath math="g(1) = 2 \neq 0" /> なので Proposition 7.1-1 より <InlineMath math="\mathrm{Res}(f; 1) = 2/h'(1) = 1" /> である。<InlineMath math="-1" /> では <InlineMath math="f(z) = 1/(z - 1)" />（<InlineMath math="z \neq -1" />）なので除去可能特異点であり、留数は <InlineMath math="0" /> である。よって積分は <InlineMath math="2\pi i(1 + 0) = 2\pi i" /> である。次に <InlineMath math="\displaystyle \oint_{|z| = 2} e^z/(z(z - 1)^2)\,dz" /> を求める。<InlineMath math="0" /> は単純極で <InlineMath math="\displaystyle \mathrm{Res} = \lim_{z \to 0} e^z/(z - 1)^2 = 1" />、<InlineMath math="1" /> は2位の極で <InlineMath math="\displaystyle \mathrm{Res} = \lim_{z \to 1}(e^z/z)' = \lim_{z \to 1} e^z(z - 1)/z^2 = 0" /> なので、積分は <InlineMath math="2\pi i" /> である。</p>
 
             </ContentBox>
 
@@ -99,9 +99,9 @@ export default function ResidueTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-2 (無限遠点の側からの計算)">
-                <p><InlineMath math="\oint_{|z| = 3} z^7/(z^8 + 1)\,dz" /> を求める。被積分関数の特異点は <InlineMath math="z^8 = -1" /> の8個の根で、すべて単位円周上にあり、<InlineMath math="|z| = 3" /> の内部にある。8個の留数を求める代わりに Proposition 7.2-1 を用いる。</p>
+                <p><InlineMath math="\displaystyle \oint_{|z| = 3} z^7/(z^8 + 1)\,dz" /> を求める。被積分関数の特異点は <InlineMath math="z^8 = -1" /> の8個の根で、すべて単位円周上にあり、<InlineMath math="|z| = 3" /> の内部にある。8個の留数を求める代わりに Proposition 7.2-1 を用いる。</p>
                 <BlockMath math="\frac{1}{w^2}f\left(\frac{1}{w}\right) = \frac{1}{w^2} \cdot \frac{w^{-7}}{w^{-8} + 1} = \frac{1}{w^2} \cdot \frac{w}{1 + w^8} = \frac{1}{w(1 + w^8)}" />
-                <p className="mt-2">は <InlineMath math="w = 0" /> に単純極をもち、留数は <InlineMath math="\lim_{w \to 0} 1/(1 + w^8) = 1" /> である。よって積分は <InlineMath math="2\pi i" /> である。検算として、各根 <InlineMath math="c" /> での留数は Proposition 7.1-1 より <InlineMath math="c^7/(8c^7) = 1/8" /> であり、8個の和は <InlineMath math="1" /> となって一致する。</p>
+                <p className="mt-2">は <InlineMath math="w = 0" /> に単純極をもち、留数は <InlineMath math="\displaystyle \lim_{w \to 0} 1/(1 + w^8) = 1" /> である。よって積分は <InlineMath math="2\pi i" /> である。検算として、各根 <InlineMath math="c" /> での留数は Proposition 7.1-1 より <InlineMath math="c^7/(8c^7) = 1/8" /> であり、8個の和は <InlineMath math="1" /> となって一致する。</p>
 
             </ContentBox>
 
@@ -111,7 +111,7 @@ export default function ResidueTheorem() {
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>留数定理：単連結領域内の閉曲線について <InlineMath math="\oint_\gamma f\,dz = 2\pi i\sum n(\gamma, c_j)\,\mathrm{Res}(f; c_j)" /> が成り立つ。</li>
+                    <li>留数定理：単連結領域内の閉曲線について <InlineMath math="\displaystyle \oint_\gamma f\,dz = 2\pi i\sum n(\gamma, c_j)\,\mathrm{Res}(f; c_j)" /> が成り立つ。</li>
                     <li>証明は、各特異点の主要部を引くと正則関数が残り、主要部の積分が回転数と留数の積になることによる。</li>
                     <li>円周 <InlineMath math="|z - a| = r" /> については、内部の特異点の留数の和の <InlineMath math="2\pi i" /> 倍である。</li>
                     <li>大きな円周上の積分は、<InlineMath math="\infty" /> の側から <InlineMath math="2\pi i\,\mathrm{Res}(f(1/w)/w^2; 0)" /> として計算できる。</li>

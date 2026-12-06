@@ -82,7 +82,7 @@ export default function FirstOrderLinearEquations() {
                 <p><InlineMath math="\mu' = P\mu" /> であるから、微分可能な <InlineMath math="y" /> について</p>
                 <BlockMath math="(\mu y)' = \mu y' + P\mu y = \mu(y' + Py)" />
                 <p className="mt-2">が成り立つ。<InlineMath math="\mu > 0" /> なので、<InlineMath math="y" /> が解であることは <InlineMath math="(\mu y)' = \mu Q" /> と同値である。<InlineMath math="\mu Q" /> は連続なので原始関数 <InlineMath math="\int \mu Q\,dx" /> をもち、<InlineMath math="(\mu y)' = \mu Q" /> であることは、ある定数 <InlineMath math="C" /> について <InlineMath math="\mu y = \int \mu Q\,dx + C" /> となることと同値である（平均値の定理）。両辺を <InlineMath math="\mu" /> で割れば公式を得る。</p>
-                <p className="mt-2">初期条件については、原始関数として <InlineMath math="\int_{x_0}^x \mu(t)Q(t)\,dt" /> をとれば、<InlineMath math="x = x_0" /> で <InlineMath math="\mu(x_0)y_0 = C" /> となるので <InlineMath math="C" /> がただ一つに決まる。</p>
+                <p className="mt-2">初期条件については、原始関数として <InlineMath math="\displaystyle \int_{x_0}^x \mu(t)Q(t)\,dt" /> をとれば、<InlineMath math="x = x_0" /> で <InlineMath math="\mu(x_0)y_0 = C" /> となるので <InlineMath math="C" /> がただ一つに決まる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -29,7 +29,7 @@ export default function Section2_2_11_2() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.2-1 (折れ線近似による弧長)">
-                <p><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）では、任意の分割に対して折れ線の長さは <InlineMath math="\sum_i\sqrt{2}\,\Delta t_i = \sqrt{2}" /> となる。したがって弧長は <InlineMath math="\sqrt{2}" /> である。また、単位円に内接する正 <InlineMath math="N" /> 角形の周長は <InlineMath math="2N\sin\dfrac{\pi}{N}" /> であり、<InlineMath math="N \to \infty" /> のとき <InlineMath math="2\pi" /> に近づく。</p>
+                <p><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）では、任意の分割に対して折れ線の長さは <InlineMath math="\displaystyle \sum_i\sqrt{2}\,\Delta t_i = \sqrt{2}" /> となる。したがって弧長は <InlineMath math="\sqrt{2}" /> である。また、単位円に内接する正 <InlineMath math="N" /> 角形の周長は <InlineMath math="2N\sin\dfrac{\pi}{N}" /> であり、<InlineMath math="N \to \infty" /> のとき <InlineMath math="2\pi" /> に近づく。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -52,7 +52,7 @@ export default function Section2_2_11_2() {
                 <BlockMath math="\begin{aligned} &\big\|\boldsymbol{r}(t_i) - \boldsymbol{r}(t_{i-1}) - \boldsymbol{r}'(t_i)\Delta t_i\big\| \\ &\quad = \left\|\int_{t_{i-1}}^{t_i}\big(\boldsymbol{r}'(t) - \boldsymbol{r}'(t_i)\big)\,dt\right\| \\ &\quad \le \varepsilon\,\Delta t_i \end{aligned}" />
                 <p className="mt-2">が成り立つ。三角不等式より <InlineMath math="\Big|\,\|\boldsymbol{r}(t_i) - \boldsymbol{r}(t_{i-1})\| - \|\boldsymbol{r}'(t_i)\|\Delta t_i\Big| \le \varepsilon\,\Delta t_i" /> であり、<InlineMath math="i" /> について足し合わせると</p>
                 <BlockMath math="\left|L(\Delta) - \sum_{i=1}^N\|\boldsymbol{r}'(t_i)\|\Delta t_i\right| \le \varepsilon(b - a)" />
-                <p className="mt-2">を得る。<InlineMath math="\sum_{i=1}^N\|\boldsymbol{r}'(t_i)\|\Delta t_i" /> は連続関数 <InlineMath math="\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。<InlineMath math="\varepsilon" /> は任意であったから、<InlineMath math="L(\Delta)" /> も同じ値に収束し、弧長 <InlineMath math="L" /> が存在して <InlineMath math="L = \displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> となる。</p>
+                <p className="mt-2">を得る。<InlineMath math="\displaystyle \sum_{i=1}^N\|\boldsymbol{r}'(t_i)\|\Delta t_i" /> は連続関数 <InlineMath math="\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。<InlineMath math="\varepsilon" /> は任意であったから、<InlineMath math="L(\Delta)" /> も同じ値に収束し、弧長 <InlineMath math="L" /> が存在して <InlineMath math="L = \displaystyle\int_a^b\|\boldsymbol{r}'(t)\|\,dt" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

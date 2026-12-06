@@ -14,7 +14,7 @@ export default function MultiDimensionalSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\mathbb{R}^n" /> 上のフーリエ変換</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="\mathbf{x} = (x_1, \ldots, x_n)" />、<InlineMath math="\boldsymbol{\xi} = (\xi_1, \ldots, \xi_n)" /> とし、<InlineMath math="\mathbf{x}\cdot\boldsymbol{\xi} = \sum_j x_j\xi_j" /> を内積とします。
+                <InlineMath math="\mathbf{x} = (x_1, \ldots, x_n)" />、<InlineMath math="\boldsymbol{\xi} = (\xi_1, \ldots, \xi_n)" /> とし、<InlineMath math="\displaystyle \mathbf{x}\cdot\boldsymbol{\xi} = \sum_j x_j\xi_j" /> を内積とします。
             </p>
 
             <ContentBox type="definition" title="Definition 4.3-1 (多次元フーリエ変換)">
@@ -26,7 +26,7 @@ export default function MultiDimensionalSection() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 4.3-1 (<InlineMath math="n" /> 次元ガウス関数)</span>}>
-                <p><InlineMath math="f(\mathbf{x}) = e^{-|\mathbf{x}|^2/2}" /> とする。<InlineMath math="|\mathbf{x}|^2 = \sum_j x_j^2" /> と <InlineMath math="e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_j e^{-ix_j\xi_j}" /> より被積分関数は各変数の関数の積に分かれ、フビニの定理と1次元の結果 <InlineMath math="\mathcal{F}[e^{-x^2/2}] = \sqrt{2\pi}\,e^{-\xi^2/2}" />（Example 3.5-1）から</p>
+                <p><InlineMath math="f(\mathbf{x}) = e^{-|\mathbf{x}|^2/2}" /> とする。<InlineMath math="\displaystyle |\mathbf{x}|^2 = \sum_j x_j^2" /> と <InlineMath math="\displaystyle e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_j e^{-ix_j\xi_j}" /> より被積分関数は各変数の関数の積に分かれ、フビニの定理と1次元の結果 <InlineMath math="\mathcal{F}[e^{-x^2/2}] = \sqrt{2\pi}\,e^{-\xi^2/2}" />（Example 3.5-1）から</p>
                 <BlockMath math="\hat{f}(\boldsymbol{\xi}) = \prod_{j=1}^n\sqrt{2\pi}\,e^{-\xi_j^2/2} = (2\pi)^{n/2}e^{-|\boldsymbol{\xi}|^2/2}" />
                 <p>である。1次元と同様、<InlineMath math="e^{-|\mathbf{x}|^2/2}" /> は定数倍を除いて変換で不変である。</p>
             </ContentBox>
@@ -41,7 +41,7 @@ export default function MultiDimensionalSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>トネリの定理（3-3 測度論）より <InlineMath math="\int|f| = \prod_j\int|f_j| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{R}^n)" /> である。<InlineMath math="f(\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_jf_j(x_j)e^{-ix_j\xi_j}" /> は可積分なので、フビニの定理により積分を各変数の積分の積に分けられる。</p>
+                <p>トネリの定理（3-3 測度論）より <InlineMath math="\displaystyle \int|f| = \prod_j\int|f_j| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{R}^n)" /> である。<InlineMath math="\displaystyle f(\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_jf_j(x_j)e^{-ix_j\xi_j}" /> は可積分なので、フビニの定理により積分を各変数の積分の積に分けられる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -69,7 +69,7 @@ export default function MultiDimensionalSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 評価と一様連続性は1次元（Theorem 3.1-1）と同じ証明で示される。リーマン＝ルベーグの補題については、まず直方体 <InlineMath math="Q = \prod_j[\alpha_j, \beta_j]" /> の定義関数では、Proposition 4.3-1 と1次元の計算から</p>
+                <p>(1) 評価と一様連続性は1次元（Theorem 3.1-1）と同じ証明で示される。リーマン＝ルベーグの補題については、まず直方体 <InlineMath math="\displaystyle Q = \prod_j[\alpha_j, \beta_j]" /> の定義関数では、Proposition 4.3-1 と1次元の計算から</p>
                 <BlockMath math="|\widehat{\mathbf{1}_Q}(\boldsymbol{\xi})| \le \prod_j\min\Big(\beta_j - \alpha_j,\ \frac{2}{|\xi_j|}\Big)" />
                 <p>である。<InlineMath math="|\boldsymbol{\xi}| \to \infty" /> のとき、ある <InlineMath math="j" /> で <InlineMath math="|\xi_j| \ge |\boldsymbol{\xi}|/\sqrt{n}" /> となるので、右辺は 0 に収束する。直方体の定義関数の線形結合は <InlineMath math="L^1(\mathbb{R}^n)" /> で稠密なので（3-3 測度論）、<InlineMath math="|\hat{f} - \hat{h}| \le \|f - h\|_1" /> を使って1次元と同様に結論を得る。</p>
                 <p>(2) フビニの定理より、ほとんどすべての <InlineMath math="x_k" />（<InlineMath math="k \neq j" />）を固定したとき、<InlineMath math="x_j \mapsto f" /> と <InlineMath math="x_j \mapsto \partial_jf" /> は可積分である。この1変数関数に Proposition 3.1-2 (1) を使うと <InlineMath math="x_j" /> についての積分で因子 <InlineMath math="i\xi_j" /> が現れ、残りの変数で積分すれば主張を得る。</p>
@@ -88,7 +88,7 @@ export default function MultiDimensionalSection() {
             </p>
 
             <ContentBox type="example" title="Example 4.3-3 (ラプラシアンを含む方程式)">
-                <p>ラプラシアン <InlineMath math="\Delta = \sum_j\partial_j^2" /> について、Theorem 4.3-1 (2) を2回使うと、十分滑らかで可積分性を満たす <InlineMath math="u" /> では <InlineMath math="\widehat{\Delta u} = -|\boldsymbol{\xi}|^2\hat{u}" /> である。したがって方程式 <InlineMath math="(1 - \Delta)u = f" /> の解は</p>
+                <p>ラプラシアン <InlineMath math="\displaystyle \Delta = \sum_j\partial_j^2" /> について、Theorem 4.3-1 (2) を2回使うと、十分滑らかで可積分性を満たす <InlineMath math="u" /> では <InlineMath math="\widehat{\Delta u} = -|\boldsymbol{\xi}|^2\hat{u}" /> である。したがって方程式 <InlineMath math="(1 - \Delta)u = f" /> の解は</p>
                 <BlockMath math="\hat{u}(\boldsymbol{\xi}) = \frac{\hat{f}(\boldsymbol{\xi})}{1 + |\boldsymbol{\xi}|^2}" />
                 <p>を満たし、微分方程式が代数方程式に変わる。<InlineMath math="n = 1" /> では <InlineMath math="1/(1 + \xi^2)" /> が <InlineMath math="\frac{1}{2}e^{-|x|}" /> の変換なので（Example 3.1-1）、畳み込み定理から <InlineMath math="u = \frac{1}{2}e^{-|x|} * f" /> である。たとえば <InlineMath math="f" /> が連続で可積分なら、この <InlineMath math="u" /> が <InlineMath math="u - u'' = f" /> を満たすことは直接の微分で確かめられる。</p>
             </ContentBox>
@@ -129,7 +129,7 @@ export default function MultiDimensionalSection() {
                 <BlockMath math="\int_0^\pi e^{-ir\rho\cos\theta}\sin\theta\,d\theta = \int_{-1}^{1}e^{-ir\rho u}\,du = \frac{2\sin(r\rho)}{r\rho}" />
                 <p>なので</p>
                 <BlockMath math="\begin{aligned} \hat{f}(\boldsymbol{\xi}) &= 2\pi\int_0^\infty e^{-r}\,\frac{2\sin(r\rho)}{r\rho}\,r^2\,dr \\ &= \frac{4\pi}{\rho}\int_0^\infty re^{-r}\sin(\rho r)\,dr \end{aligned}" />
-                <p>となる。<InlineMath math="\int_0^\infty re^{-(1 - i\rho)r}dr = (1 - i\rho)^{-2} = (1 + i\rho)^2/(1 + \rho^2)^2" /> の虚部を取ると <InlineMath math="\int_0^\infty re^{-r}\sin(\rho r)\,dr = 2\rho/(1 + \rho^2)^2" /> なので</p>
+                <p>となる。<InlineMath math="\displaystyle \int_0^\infty re^{-(1 - i\rho)r}dr = (1 - i\rho)^{-2} = (1 + i\rho)^2/(1 + \rho^2)^2" /> の虚部を取ると <InlineMath math="\displaystyle \int_0^\infty re^{-r}\sin(\rho r)\,dr = 2\rho/(1 + \rho^2)^2" /> なので</p>
                 <BlockMath math="\hat{f}(\boldsymbol{\xi}) = \frac{8\pi}{(1 + |\boldsymbol{\xi}|^2)^2}" />
                 <p>である。<InlineMath math="\boldsymbol{\xi} = \mathbf{0}" /> では <InlineMath math="\int e^{-r}4\pi r^2dr = 8\pi" /> となり、連続性とも整合する。</p>
             </ContentBox>

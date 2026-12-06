@@ -35,8 +35,8 @@ export default function MetricSpacesDefinition() {
             <ContentBox type="example" title="Example 9.1-1 (代表的な距離の例)">
                 <p>実数ベクトル空間 <InlineMath math="\mathbb{R}^n" /> において、<InlineMath math="x = (x_i)" />、<InlineMath math="y = (y_i)" /> に対して、次の距離がよく用いられる。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li>ユークリッド距離：<InlineMath math="d_2(x, y) = \sqrt{\sum_i (x_i - y_i)^2}" /></li>
-                    <li>タクシー距離：<InlineMath math="d_1(x, y) = \sum_i |x_i - y_i|" /></li>
+                    <li>ユークリッド距離：<InlineMath math="\displaystyle d_2(x, y) = \sqrt{\sum_i (x_i - y_i)^2}" /></li>
+                    <li>タクシー距離：<InlineMath math="\displaystyle d_1(x, y) = \sum_i |x_i - y_i|" /></li>
                     <li>一様距離：<InlineMath math="d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
                 </ul>
                 <p className="mt-2">いずれも距離の公理を満たす。<InlineMath math="d_1" /> と <InlineMath math="d_\infty" /> の三角不等式は、実数の不等式 <InlineMath math="|a + b| \leq |a| + |b|" /> から従う。<InlineMath math="d_2" /> の三角不等式はコーシー＝シュワルツの不等式から従う。</p>
@@ -74,7 +74,7 @@ export default function MetricSpacesDefinition() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\emptyset" /> は条件を空虚に満たし、<InlineMath math="X" /> は任意の開球を含む。<InlineMath math="U_\lambda \in \mathcal{O}_d" /> として <InlineMath math="a \in \bigcup U_\lambda" /> とすると、<InlineMath math="a \in U_\lambda" /> となる <InlineMath math="\lambda" /> があり、<InlineMath math="B(a; \varepsilon) \subset U_\lambda \subset \bigcup U_\lambda" /> となる <InlineMath math="\varepsilon" /> がある。<InlineMath math="U, U' \in \mathcal{O}_d" /> として <InlineMath math="a \in U \cap U'" /> とすると、<InlineMath math="B(a; \varepsilon) \subset U" />、<InlineMath math="B(a; \varepsilon') \subset U'" /> をみたす <InlineMath math="\varepsilon, \varepsilon'" /> があり、<InlineMath math="B(a; \min\{\varepsilon, \varepsilon'\}) \subset U \cap U'" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="B(a; \varepsilon)" /> が開集合であることを示す。<InlineMath math="y \in B(a; \varepsilon)" /> とし <InlineMath math="r = \varepsilon - d(a, y) > 0" /> とおく。<InlineMath math="z \in B(y; r)" /> ならば、三角不等式より <InlineMath math="d(z, a) \leq d(z, y) + d(y, a) < r + d(y, a) = \varepsilon" /> であるから <InlineMath math="B(y; r) \subset B(a; \varepsilon)" /> である。次に、<InlineMath math="U" /> を開集合とする。各 <InlineMath math="a \in U" /> について <InlineMath math="B(a; \varepsilon_a) \subset U" /> となる <InlineMath math="\varepsilon_a" /> がとれ、<InlineMath math="U = \bigcup_{a \in U} B(a; \varepsilon_a)" /> は開球の和集合である。よって <InlineMath math="\mathcal{B}" /> は開基をなす。</p>
+                <p className="mt-2">(2) <InlineMath math="B(a; \varepsilon)" /> が開集合であることを示す。<InlineMath math="y \in B(a; \varepsilon)" /> とし <InlineMath math="r = \varepsilon - d(a, y) > 0" /> とおく。<InlineMath math="z \in B(y; r)" /> ならば、三角不等式より <InlineMath math="d(z, a) \leq d(z, y) + d(y, a) < r + d(y, a) = \varepsilon" /> であるから <InlineMath math="B(y; r) \subset B(a; \varepsilon)" /> である。次に、<InlineMath math="U" /> を開集合とする。各 <InlineMath math="a \in U" /> について <InlineMath math="B(a; \varepsilon_a) \subset U" /> となる <InlineMath math="\varepsilon_a" /> がとれ、<InlineMath math="\displaystyle U = \bigcup_{a \in U} B(a; \varepsilon_a)" /> は開球の和集合である。よって <InlineMath math="\mathcal{B}" /> は開基をなす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

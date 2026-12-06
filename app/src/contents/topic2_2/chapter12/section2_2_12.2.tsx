@@ -60,7 +60,7 @@ export default function Section2_2_12_2() {
                 </p>
                 <p className="mt-2">
                     <strong>重要：</strong> 曲線の進む向きを逆（<InlineMath math="-C" />）にすると、変位ベクトル <InlineMath math="d\mathbf{r}" /> の向き（接ベクトル <InlineMath math="\mathbf{T}" /> の向き）が逆転するため、<strong>線積分の値は符号が反転します</strong>。
-                    <InlineMath math="\int_{-C} \mathbf{F} \cdot d\mathbf{r} = - \int_C \mathbf{F} \cdot d\mathbf{r}" />。
+                    <InlineMath math="\displaystyle \int_{-C} \mathbf{F} \cdot d\mathbf{r} = - \int_C \mathbf{F} \cdot d\mathbf{r}" />。
                 </p>
             </ContentBox>
 
@@ -98,8 +98,8 @@ export default function Section2_2_12_2() {
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><strong>(A) ポテンシャルの存在：</strong> <InlineMath math="\mathbf{F}" /> は保存力場である（<InlineMath math="\mathbf{F} = \nabla f" /> となる <InlineMath math="f" /> が存在する）。</li>
-                    <li><strong>(B) 経路独立性：</strong> <InlineMath math="D" /> 内の任意の2点 <InlineMath math="A, B" /> を結ぶ任意の区分的に滑らかな曲線 <InlineMath math="C" /> について、積分 <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r}" /> の値は経路 <InlineMath math="C" /> の選び方に依存せず、始点 <InlineMath math="A" /> と終点 <InlineMath math="B" /> のみに依存する。</li>
-                    <li><strong>(C) 閉曲線上の積分がゼロ：</strong> <InlineMath math="D" /> 内の任意の閉曲線（始点と終点が一致する曲線）<InlineMath math="K" /> に沿う積分が <InlineMath math="0" /> になる（<InlineMath math="\oint_K \mathbf{F} \cdot d\mathbf{r} = 0" />）。</li>
+                    <li><strong>(B) 経路独立性：</strong> <InlineMath math="D" /> 内の任意の2点 <InlineMath math="A, B" /> を結ぶ任意の区分的に滑らかな曲線 <InlineMath math="C" /> について、積分 <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r}" /> の値は経路 <InlineMath math="C" /> の選び方に依存せず、始点 <InlineMath math="A" /> と終点 <InlineMath math="B" /> のみに依存する。</li>
+                    <li><strong>(C) 閉曲線上の積分がゼロ：</strong> <InlineMath math="D" /> 内の任意の閉曲線（始点と終点が一致する曲線）<InlineMath math="K" /> に沿う積分が <InlineMath math="0" /> になる（<InlineMath math="\displaystyle \oint_K \mathbf{F} \cdot d\mathbf{r} = 0" />）。</li>
                 </ul>
                 <p className="mt-2">
                     特に、(A)が成り立つとき、積分値はポテンシャル関数の差のみで計算できる：

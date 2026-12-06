@@ -46,7 +46,7 @@ export default function MatrixExponentialDefinitionsAndProperties() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="O^k = O" />（<InlineMath math="k \ge 1" />）による。</p>
-                <p>(2) 2 つの級数は絶対収束するので、積はコーシー積として項を並べ替えて計算できる。<InlineMath math="AB = BA" /> なので二項定理 <InlineMath math="(A + B)^m = \sum_{k}\binom{m}{k}A^kB^{m-k}" /> が成り立ち</p>
+                <p>(2) 2 つの級数は絶対収束するので、積はコーシー積として項を並べ替えて計算できる。<InlineMath math="AB = BA" /> なので二項定理 <InlineMath math="\displaystyle (A + B)^m = \sum_{k}\binom{m}{k}A^kB^{m-k}" /> が成り立ち</p>
                 <BlockMath math="\begin{aligned} e^Ae^B &= \sum_{m=0}^{\infty}\sum_{k=0}^{m}\frac{A^k}{k!}\frac{B^{m-k}}{(m-k)!} \\ &= \sum_{m=0}^{\infty}\frac{(A + B)^m}{m!} = e^{A+B} \end{aligned}" />
                 <p>である。</p>
                 <p>(3) <InlineMath math="A" /> と <InlineMath math="-A" /> は可換なので、(1)(2) から <InlineMath math="e^Ae^{-A} = e^{-A}e^A = e^O = I" /> である。</p>
@@ -84,7 +84,7 @@ export default function MatrixExponentialDefinitionsAndProperties() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="e^{A(t+h)} = e^{At}e^{Ah}" /> なので</p>
                 <BlockMath math="\frac{e^{A(t+h)} - e^{At}}{h} - e^{At}A = e^{At}\Big(\frac{e^{Ah} - I}{h} - A\Big)" />
-                <p>である。括弧内は <InlineMath math="\sum_{k\ge 2}A^kh^{k-1}/k!" /> なので</p>
+                <p>である。括弧内は <InlineMath math="\displaystyle \sum_{k\ge 2}A^kh^{k-1}/k!" /> なので</p>
                 <BlockMath math="\Big\|\frac{e^{Ah} - I}{h} - A\Big\| \le \frac{e^{\|A\||h|} - 1 - \|A\||h|}{|h|}" />
                 <p>であり、右辺は <InlineMath math="h \to 0" /> で 0 に近づく。よって <InlineMath math="\frac{d}{dt}e^{At} = e^{At}A" /> であり、<InlineMath math="A" /> と <InlineMath math="e^{At}" /> は可換（級数の各項が可換）なので <InlineMath math="Ae^{At}" /> とも等しい。</p>
                 <p>これより <InlineMath math="x = e^{At}x_0" /> は <InlineMath math="x' = Ax" />、<InlineMath math="x(0) = x_0" /> を満たす。逆に <InlineMath math="x" /> を任意の解とすると</p>
@@ -108,7 +108,7 @@ export default function MatrixExponentialDefinitionsAndProperties() {
             </p>
 
             <ContentBox type="remark" title="スカラーとの類比">
-                <p><InlineMath math="x' = \lambda x" /> の解 <InlineMath math="e^{\lambda t}x_0" /> と <InlineMath math="x' = Ax" /> の解 <InlineMath math="e^{At}x_0" /> は同じ形をしています。違いは、行列の積が可換でないことだけです。そのため指数法則は可換な行列の組でしか使えず、<InlineMath math="A(t)" /> が時間に依存する方程式 <InlineMath math="x' = A(t)x" /> の解は、一般には <InlineMath math="\exp\int_0^tA(s)\,ds" /> になりません。<InlineMath math="e^{At}" /> を具体的に計算する方法は、§2.2 で扱います。</p>
+                <p><InlineMath math="x' = \lambda x" /> の解 <InlineMath math="e^{\lambda t}x_0" /> と <InlineMath math="x' = Ax" /> の解 <InlineMath math="e^{At}x_0" /> は同じ形をしています。違いは、行列の積が可換でないことだけです。そのため指数法則は可換な行列の組でしか使えず、<InlineMath math="A(t)" /> が時間に依存する方程式 <InlineMath math="x' = A(t)x" /> の解は、一般には <InlineMath math="\displaystyle \exp\int_0^tA(s)\,ds" /> になりません。<InlineMath math="e^{At}" /> を具体的に計算する方法は、§2.2 で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.1 のまとめ">

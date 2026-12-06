@@ -20,7 +20,7 @@ export default function ZTransformDefinitionSection() {
             <ContentBox type="definition" title={<span>Definition 7.1-1 (<InlineMath math="z" /> 変換)</span>}>
                 <p>複素数列 <InlineMath math="x = (x_n)_{n\in\mathbb{Z}}" /> に対して</p>
                 <BlockMath math="X(z) = \sum_{n=-\infty}^{\infty}x_nz^{-n}" />
-                <p>を <InlineMath math="x" /> の <b><InlineMath math="z" /> 変換（z-transform）</b>といい、<InlineMath math="\mathcal{Z}[x]" /> と書く。級数が収束する <InlineMath math="z \neq 0" /> で定義される。<InlineMath math="n < 0" /> で <InlineMath math="x_n = 0" /> となる列を<b>因果的（causal）</b>という。<InlineMath math="n \ge 0" /> の項だけの和 <InlineMath math="X_+(z) = \sum_{n=0}^{\infty}x_nz^{-n}" /> を<b>片側 <InlineMath math="z" /> 変換</b>という。</p>
+                <p>を <InlineMath math="x" /> の <b><InlineMath math="z" /> 変換（z-transform）</b>といい、<InlineMath math="\mathcal{Z}[x]" /> と書く。級数が収束する <InlineMath math="z \neq 0" /> で定義される。<InlineMath math="n < 0" /> で <InlineMath math="x_n = 0" /> となる列を<b>因果的（causal）</b>という。<InlineMath math="n \ge 0" /> の項だけの和 <InlineMath math="\displaystyle X_+(z) = \sum_{n=0}^{\infty}x_nz^{-n}" /> を<b>片側 <InlineMath math="z" /> 変換</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-1 (単位インパルス)">
@@ -46,7 +46,7 @@ export default function ZTransformDefinitionSection() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.1-2 (収束域)">
-                <p>級数 <InlineMath math="\sum_n|x_n||z|^{-n}" /> が収束する <InlineMath math="z \neq 0" /> の全体を、<InlineMath math="z" /> 変換の<b>収束域（region of convergence, ROC）</b>という。</p>
+                <p>級数 <InlineMath math="\displaystyle \sum_n|x_n||z|^{-n}" /> が収束する <InlineMath math="z \neq 0" /> の全体を、<InlineMath math="z" /> 変換の<b>収束域（region of convergence, ROC）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-4 (同じ式で収束域の異なる2つの列)">
@@ -60,7 +60,7 @@ export default function ZTransformDefinitionSection() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-5 (両側に広がる列)">
-                <p><InlineMath math="x_n = (1/2)^{|n|}" /> とする。<InlineMath math="n \ge 0" /> の部分は <InlineMath math="|z| > 1/2" /> で <InlineMath math="\frac{z}{z - 1/2}" />、<InlineMath math="n \le -1" /> の部分は <InlineMath math="\sum_{m\ge 1}(z/2)^m = \frac{z}{2 - z}" />（<InlineMath math="|z| < 2" />）である。よって収束域は <InlineMath math="1/2 < |z| < 2" /> であり</p>
+                <p><InlineMath math="x_n = (1/2)^{|n|}" /> とする。<InlineMath math="n \ge 0" /> の部分は <InlineMath math="|z| > 1/2" /> で <InlineMath math="\frac{z}{z - 1/2}" />、<InlineMath math="n \le -1" /> の部分は <InlineMath math="\displaystyle \sum_{m\ge 1}(z/2)^m = \frac{z}{2 - z}" />（<InlineMath math="|z| < 2" />）である。よって収束域は <InlineMath math="1/2 < |z| < 2" /> であり</p>
                 <BlockMath math="X(z) = \frac{z}{z - 1/2} - \frac{z}{z - 2} = \frac{-\frac{3}{2}z}{(z - 1/2)(z - 2)}" />
                 <p>である。極 <InlineMath math="1/2" /> と <InlineMath math="2" /> が、収束域の内側と外側の境界を与えている。</p>
             </ContentBox>
@@ -76,7 +76,7 @@ export default function ZTransformDefinitionSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>級数を <InlineMath math="n \ge 0" /> の部分 <InlineMath math="\sum_{n\ge 0}x_nw^n" />（<InlineMath math="w = 1/z" />）と、<InlineMath math="n < 0" /> の部分 <InlineMath math="\sum_{m\ge 1}x_{-m}z^m" /> に分ける。コーシー＝アダマールの公式により、前者は <InlineMath math="|w| < 1/r_1" />（すなわち <InlineMath math="|z| > r_1" />）で絶対収束し、<InlineMath math="|z| < r_1" /> では項が有界でないので発散する。後者は <InlineMath math="|z| < r_2" /> で絶対収束し、<InlineMath math="|z| > r_2" /> で発散する。両方が絶対収束する範囲が収束域なので、主張の包含関係が従う。冪級数は収束円の内部で正則なので、前者は <InlineMath math="|z| > r_1" /> で、後者は <InlineMath math="|z| < r_2" /> で <InlineMath math="z" /> の正則関数であり、<InlineMath math="X" /> は円環で正則である。円環で正則な関数のローラン展開は一意なので（3-2 複素解析I）、この級数は <InlineMath math="X" /> のローラン展開である。</p>
+                <p>級数を <InlineMath math="n \ge 0" /> の部分 <InlineMath math="\displaystyle \sum_{n\ge 0}x_nw^n" />（<InlineMath math="w = 1/z" />）と、<InlineMath math="n < 0" /> の部分 <InlineMath math="\displaystyle \sum_{m\ge 1}x_{-m}z^m" /> に分ける。コーシー＝アダマールの公式により、前者は <InlineMath math="|w| < 1/r_1" />（すなわち <InlineMath math="|z| > r_1" />）で絶対収束し、<InlineMath math="|z| < r_1" /> では項が有界でないので発散する。後者は <InlineMath math="|z| < r_2" /> で絶対収束し、<InlineMath math="|z| > r_2" /> で発散する。両方が絶対収束する範囲が収束域なので、主張の包含関係が従う。冪級数は収束円の内部で正則なので、前者は <InlineMath math="|z| > r_1" /> で、後者は <InlineMath math="|z| < r_2" /> で <InlineMath math="z" /> の正則関数であり、<InlineMath math="X" /> は円環で正則である。円環で正則な関数のローラン展開は一意なので（3-2 複素解析I）、この級数は <InlineMath math="X" /> のローラン展開である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -90,7 +90,7 @@ export default function ZTransformDefinitionSection() {
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="z" /> 変換は <InlineMath math="X(z) = \sum_nx_nz^{-n}" /> であり、<InlineMath math="\mathcal{Z}[\delta] = 1" />、<InlineMath math="\mathcal{Z}[u] = z/(z - 1)" />（<InlineMath math="|z| > 1" />）である。</li>
+                    <li><InlineMath math="z" /> 変換は <InlineMath math="\displaystyle X(z) = \sum_nx_nz^{-n}" /> であり、<InlineMath math="\mathcal{Z}[\delta] = 1" />、<InlineMath math="\mathcal{Z}[u] = z/(z - 1)" />（<InlineMath math="|z| > 1" />）である。</li>
                     <li>収束域は円環 <InlineMath math="r_1 < |z| < r_2" />（と境界の一部）であり、<InlineMath math="X" /> はそこで正則で、級数はローラン展開である。</li>
                     <li>同じ式でも収束域が異なれば別の列を表す（<InlineMath math="z/(z - a)" /> は <InlineMath math="a^nu_n" /> または <InlineMath math="-a^nu_{-n-1}" />）。</li>
                     <li>因果的な列の収束域は円の外側であり、単位円を含むことは絶対総和可能性と同値である。</li>

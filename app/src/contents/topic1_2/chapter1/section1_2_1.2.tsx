@@ -8,7 +8,7 @@ export default function SqueezeTheoremAndBasicLimits() {
             <p className="leading-relaxed">
                 §1.1 では、数列の極限の計算規則と、直接求めにくい数列を不等式で挟む<strong>はさみうちの原理</strong>（Theorem 1.1-3）を学びました。
                 本節では、この考え方を関数の極限へ広げ、さらに「単調で有界な数列は収束する」という実数の基本性質を用いて、
-                ネイピア数 <InlineMath math="e" /> や <InlineMath math="\lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> といった、後の微分で繰り返し使う極限を確立します。
+                ネイピア数 <InlineMath math="e" /> や <InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{\sin x}{x} = 1" /> といった、後の微分で繰り返し使う極限を確立します。
                 関数の極限の定義そのものは §1.3 で述べますが、ここでは「<InlineMath math="x" /> が <InlineMath math="a" /> に近づくとき <InlineMath math="f(x)" /> が <InlineMath math="L" /> に近づく」という直感で十分です。
             </p>
 
@@ -436,10 +436,10 @@ export default function SqueezeTheoremAndBasicLimits() {
                     <li>関数のはさみうち（Theorem 1.2-1）は、数列版（Theorem 1.1-3）と同じ発想で使える。</li>
                     <li>単調かつ有界な数列は収束する（Theorem 1.2-2）。これは実数の完備性に基づく。</li>
                     <li>
-                        <InlineMath math="e = \lim_{n\to\infty}(1+1/n)^n" /> は単調有界性から存在する（Definition 1.2-2）。
+                        <InlineMath math="\displaystyle e = \lim_{n\to\infty}(1+1/n)^n" /> は単調有界性から存在する（Definition 1.2-2）。
                     </li>
                     <li>
-                        ラジアンのもとで <InlineMath math="\lim_{x\to 0}\sin x/x = 1" />（Theorem 1.2-4）。三角関数の微分の土台である。
+                        ラジアンのもとで <InlineMath math="\displaystyle \lim_{x\to 0}\sin x/x = 1" />（Theorem 1.2-4）。三角関数の微分の土台である。
                     </li>
                 </ul>
             </ContentBox>

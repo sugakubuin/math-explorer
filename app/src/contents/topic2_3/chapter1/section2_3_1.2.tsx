@@ -151,7 +151,7 @@ export default function DedekindCutsAndRealNumbers() {
 
                 <p className="mt-4 font-bold">[Step 2: c が S の上界であること]</p>
                 <p className="mt-2">
-                    構成 <InlineMath math="A_c = \bigcup_{x \in S} A_x" /> より、任意の <InlineMath math="x \in S" /> に対して明らかに <InlineMath math="A_x \subseteq A_c" /> である。これは実数の定義的順序関係において <InlineMath math="x \le c" /> であることを意味する。したがって、<InlineMath math="c" /> は <InlineMath math="S" /> の上界である。
+                    構成 <InlineMath math="\displaystyle A_c = \bigcup_{x \in S} A_x" /> より、任意の <InlineMath math="x \in S" /> に対して明らかに <InlineMath math="A_x \subseteq A_c" /> である。これは実数の定義的順序関係において <InlineMath math="x \le c" /> であることを意味する。したがって、<InlineMath math="c" /> は <InlineMath math="S" /> の上界である。
                 </p>
 
                 <p className="mt-4 font-bold">[Step 3: c が上限（最小の上界）であること]</p>

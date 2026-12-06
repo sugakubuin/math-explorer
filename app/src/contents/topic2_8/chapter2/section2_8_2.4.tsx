@@ -18,12 +18,12 @@ export default function IntersectionsAndGeneratedSubgroups() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.4-1 (部分群の共通部分)">
-                <p>群 <InlineMath math="G" /> の部分群の族 <InlineMath math="\{H_\lambda\}_{\lambda \in \Lambda}" />（<InlineMath math="\Lambda \neq \emptyset" />）について、共通部分 <InlineMath math="\bigcap_{\lambda \in \Lambda} H_\lambda" /> は <InlineMath math="G" /> の部分群である。</p>
+                <p>群 <InlineMath math="G" /> の部分群の族 <InlineMath math="\{H_\lambda\}_{\lambda \in \Lambda}" />（<InlineMath math="\Lambda \neq \emptyset" />）について、共通部分 <InlineMath math="\displaystyle \bigcap_{\lambda \in \Lambda} H_\lambda" /> は <InlineMath math="G" /> の部分群である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="H = \bigcap_\lambda H_\lambda" /> とおく。各 <InlineMath math="H_\lambda" /> は <InlineMath math="e" /> を含むので <InlineMath math="e \in H" /> であり、<InlineMath math="H" /> は空でない。<InlineMath math="a, b \in H" /> とすると、各 <InlineMath math="\lambda" /> について <InlineMath math="a, b \in H_\lambda" /> であり、<InlineMath math="H_\lambda" /> は部分群なので <InlineMath math="ab^{-1} \in H_\lambda" /> である。よって <InlineMath math="ab^{-1} \in H" /> であり、Proposition 2.1-3 より <InlineMath math="H \leq G" /> である。</p>
+                <p><InlineMath math="\displaystyle H = \bigcap_\lambda H_\lambda" /> とおく。各 <InlineMath math="H_\lambda" /> は <InlineMath math="e" /> を含むので <InlineMath math="e \in H" /> であり、<InlineMath math="H" /> は空でない。<InlineMath math="a, b \in H" /> とすると、各 <InlineMath math="\lambda" /> について <InlineMath math="a, b \in H_\lambda" /> であり、<InlineMath math="H_\lambda" /> は部分群なので <InlineMath math="ab^{-1} \in H_\lambda" /> である。よって <InlineMath math="ab^{-1} \in H" /> であり、Proposition 2.1-3 より <InlineMath math="H \leq G" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

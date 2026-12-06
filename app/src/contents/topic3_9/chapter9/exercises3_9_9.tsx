@@ -6,230 +6,97 @@ export default function Exercises3_9_Chapter9() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="9" number={1}>
-                    <p>
-                        昇鎖条件（ACC）を用いて「ネーター環」を定義せよ。また、その定義と「すべてのイデアルが有限生成である」ことが同値であることを述べよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}" /> のイデアルの増大列で <InlineMath math="(360)" /> から始まり、各段で真に増大するもののうち、最も長いものの長さ（<InlineMath math="(360)" /> から <InlineMath math="(1)" /> までに現れるイデアルの個数）を求めよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>定義：</b> 可換環 <InlineMath math="R" /> がイデアルに関する昇鎖条件（ACC）を満たす、すなわち任意のイデアルの増大列 <InlineMath math="I_1 \subset I_2 \subset \dots" /> がある番号 <InlineMath math="N" /> 以降で停止（<InlineMath math="I_n = I_N" /> for all <InlineMath math="n \geq N" />）するとき、<InlineMath math="R" /> をネーター環と呼ぶ。
-                            </li>
-                            <li>
-                                <b>同値性：</b> Proposition 9.1-1 より、環が ACC を満たすことと、その環のすべてのイデアルが有限個の生成元を持つ（有限生成である）ことは必要十分条件である。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="(n) \subsetneq (m)" />（<InlineMath math="n, m > 0" />）は <InlineMath math="m" /> が <InlineMath math="n" /> の真の約数であることと同値である。<InlineMath math="360 = 2^3 \cdot 3^2 \cdot 5" /> なので、真に増大する列の各段で素因数が少なくとも 1 個（重複を込めて）減る。素因数は重複を込めて <InlineMath math="3 + 2 + 1 = 6" /> 個なので、段数はたかだか 6 で、1 個ずつ減らせば 6 段にできる。たとえば</p>
+                        <BlockMath math="\begin{aligned} &(360) \subsetneq (180) \subsetneq (90) \subsetneq (45) \\ &\subsetneq (15) \subsetneq (5) \subsetneq (1) \end{aligned}" />
+                        <p>であり、現れるイデアルは 7 個である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={2}>
-                    <p>
-                        ネーター環ではない環の代表的な例を一つ挙げ、なぜ昇鎖条件が成り立たないのかを簡潔に説明せよ。
-                    </p>
+                    <p>次の環がネーター環かどうか判定せよ。理由も述べよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\mathbb{Q}[x, y, z]/(x^2 - yz)" />　(2) <InlineMath math="\mathbb{Z}[1/6]" />　(3) <InlineMath math="\mathbb{Q}[x_1, x_2, \ldots]" /></p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>例：</b> 無限個の変数を持つ多項式環 <InlineMath math="R = \mathbb{Z}[x_1, x_2, x_3, \dots]" />。
-                            </li>
-                            <li>
-                                <b>理由：</b> 変数を 1 つずつ増やしていくことで、次のような止まらないイデアルの昇鎖を構成できる：
-                                <BlockMath math="(x_1) \subsetneq (x_1, x_2) \subsetneq (x_1, x_2, x_3) \subsetneq \dots" />
-                                各ステップで新しい変数が加わるため、イデアルは真に拡大し続け、有限ステップで停止しない。
-                            </li>
-                        </ul>
+                        <p>(1) <InlineMath math="\mathbb{Q}[x, y, z]" /> は基底定理の系よりネーター環であり、その剰余環なのでネーター環である（Corollary 9.3-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="\mathbb{Z}[1/6]" /> は <InlineMath math="\mathbb{Z}" /> の積閉集合 <InlineMath math="\{1, 6, 6^2, \ldots\}" /> による局所化であり、<InlineMath math="\mathbb{Z}" /> はネーター環なので、ネーター環である（Proposition 9.2-2）。</p>
+                        <p className="mt-4">(3) イデアル <InlineMath math="(x_1, x_2, \ldots)" /> が有限生成でないので、ネーター環でない（Example 9.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={3}>
-                    <p>
-                        ネーター環 <InlineMath math="R" /> の任意のイデアル <InlineMath math="I" /> に対して、剰余環 <InlineMath math="R/I" /> もネーター環になることを、イデアルの対応定理を用いて説明せよ。
-                    </p>
+                    <p><InlineMath math="\mathbb{Z}[x]" /> のイデアル <InlineMath math="I = (3, x^2)" /> について、<InlineMath math="d = 0, 1, 2" /> での最高次係数のイデアル <InlineMath math="L_d = \{0\} \cup \{f \text{ の最高次係数} \mid f \in I,\ \deg f = d\}" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            剰余環 <InlineMath math="R/I" /> におけるイデアルの昇鎖 <InlineMath math="\bar{J}_1 \subset \bar{J}_2 \subset \dots" /> を考える。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                対応定理（Theorem 2.6-1）により、これらは <InlineMath math="R" /> のイデアルで <InlineMath math="I" /> を含むものの昇鎖 <InlineMath math="J_1 \subset J_2 \subset \dots" /> に一対一で対応する。
-                            </li>
-                            <li>
-                                <InlineMath math="R" /> はネーター環なので、この <InlineMath math="R" /> 内の昇鎖はある <InlineMath math="N" /> で停止する（<InlineMath math="J_n = J_N" />）。
-                            </li>
-                            <li>
-                                すると <InlineMath math="\bar{J}_n = J_n/I" /> も <InlineMath math="N" /> 以降で停止するため、剰余環 <InlineMath math="R/I" /> も昇鎖条件を満たす。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="f = 3g + x^2 h" /> の定数項と <InlineMath math="x" /> の係数は <InlineMath math="3g" /> のものなので <InlineMath math="3" /> の倍数である。逆にそうした <InlineMath math="f = a_0 + a_1 x + x^2 h" />（<InlineMath math="3 \mid a_0, a_1" />）は <InlineMath math="I" /> に属する。よって次数 <InlineMath math="0" /> と <InlineMath math="1" /> の元の最高次係数は <InlineMath math="3" /> の倍数で、<InlineMath math="3, 3x \in I" /> なので <InlineMath math="L_0 = L_1 = (3)" /> である。<InlineMath math="x^2 \in I" /> なので <InlineMath math="L_2 = \mathbb{Z}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="9" number={4}>
-                    <p>
-                        「すべての PID（単項イデアル整域）はネーター環である」ことを、ネーター環の同値定義（有限生成性）を用いて説明せよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> のイデアル <InlineMath math="I" /> の根基を <InlineMath math="\sqrt{I} = \{a \in R \mid \text{ある } m \geq 1 \text{ で } a^m \in I\}" /> とする。<InlineMath math="R" /> がネーター環ならば、ある <InlineMath math="N \geq 1" /> について <InlineMath math="(\sqrt{I})^N \subset I" /> となることを示せ。ただし <InlineMath math="\sqrt{I}" /> がイデアルであることは用いてよい。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                ネーター環の同値条件（Proposition 9.1-1）によれば、すべてのイデアルが有限生成であればその環はネーター環である。
-                            </li>
-                            <li>
-                                PID の定義より、PID の任意のイデアルは単一の元（1 個の元）で生成される（主イデアルである）。
-                            </li>
-                            <li>
-                                1 個の元で生成されることは、有限個の元で生成される（有限生成）ことの特殊なケース（<InlineMath math="n=1" />）である。
-                            </li>
-                            <li>
-                                したがって、PID のすべてのイデアルは有限生成であり、PID はネーター環である。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="R" /> はネーター環なので <InlineMath math="\sqrt{I} = (a_1, \ldots, a_k)" /> と書け、各 <InlineMath math="i" /> について <InlineMath math="a_i^{m_i} \in I" /> となる <InlineMath math="m_i \geq 1" /> がある。<InlineMath math="\displaystyle N = \sum_i (m_i - 1) + 1" /> とおく。<InlineMath math="(\sqrt{I})^N" /> は <InlineMath math="\sqrt{I}" /> の元 <InlineMath math="N" /> 個の積で生成され、そのような積は単項式 <InlineMath math="a_1^{e_1} \cdots a_k^{e_k}" />（<InlineMath math="\displaystyle \sum_i e_i = N" />）の <InlineMath math="R" /> 係数の和である。<InlineMath math="e_i \leq m_i - 1" /> がすべての <InlineMath math="i" /> で成り立つと <InlineMath math="\displaystyle \sum_i e_i \leq N - 1" /> となるので、ある <InlineMath math="i" /> で <InlineMath math="e_i \geq m_i" /> であり、その単項式は <InlineMath math="a_i^{m_i} \in I" /> の倍元として <InlineMath math="I" /> に属する。よって <InlineMath math="(\sqrt{I})^N \subset I" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={5}>
-                    <p>
-                        ヒルベルトの基底定理（Theorem 9.3-1）の内容を述べ、その多項式環における意義を説明せよ。
-                    </p>
+                    <p><InlineMath math="R = \mathbb{Z} \times \mathbb{Q}[x]" /> がネーター環であることを示せ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                <b>内容：</b> 可換環 <InlineMath math="R" /> がネーター環であれば、多項式環 <InlineMath math="R[x]" /> も再びネーター環となる。
-                            </li>
-                            <li>
-                                <b>意義：</b> この定理により、有限個の生成元を持つ環（例えば <InlineMath math="\mathbb{Z}" /> や体 <InlineMath math="F" />）から、変数を添加して多項式環を作っても、有限生成性という「扱いやすい性質」が維持されることが保証される。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="e = (1, 0)" /> とおく。<InlineMath math="R" /> のイデアル <InlineMath math="I" /> について、<InlineMath math="I_1 = \{a \mid (a, 0) \in I\}" />、<InlineMath math="I_2 = \{f \mid (0, f) \in I\}" /> はそれぞれ <InlineMath math="\mathbb{Z}" />、<InlineMath math="\mathbb{Q}[x]" /> のイデアルである。<InlineMath math="(a, f) \in I" /> なら <InlineMath math="e(a, f) = (a, 0) \in I" />、<InlineMath math="(1 - e)(a, f) = (0, f) \in I" /> なので <InlineMath math="I = I_1 \times I_2" /> である。<InlineMath math="\mathbb{Z}" /> と <InlineMath math="\mathbb{Q}[x]" /> は PID なので <InlineMath math="I_1 = (a)" />、<InlineMath math="I_2 = (f)" /> と書け、<InlineMath math="(b, g) \in I" /> は <InlineMath math="(b, g) = (b/a, 0)(a, 0) + (0, g/f)(0, f)" />（<InlineMath math="a = 0" /> や <InlineMath math="f = 0" /> のときはその項を省く）なので、<InlineMath math="I = ((a, 0), (0, f))" /> は有限生成である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={6}>
-                    <p>
-                        整数係数の2変数多項式環 <InlineMath math="\mathbb{Z}[x, y]" /> がネーター環であることを、順を追って説明せよ。
-                    </p>
+                    <p>ネーター環 <InlineMath math="R" /> の <InlineMath math="(1)" /> でない任意のイデアル <InlineMath math="I" /> は、ある極大イデアルに含まれることを、ツォルンの補題を使わずに示せ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                整数環 <InlineMath math="\mathbb{Z}" /> は PID であり、したがってネーター環である。
-                            </li>
-                            <li>
-                                ヒルベルトの基底定理により、<InlineMath math="\mathbb{Z}" /> がネーター環なので 1変数多項式環 <InlineMath math="\mathbb{Z}[x]" /> もネーター環である。
-                            </li>
-                            <li>
-                                再びヒルベルトの基底定理を適用し、<InlineMath math="\mathbb{Z}[x]" /> がネーター環なので <InlineMath math="(\mathbb{Z}[x])[y] = \mathbb{Z}[x, y]" /> もネーター環となる。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="\Sigma" /> を <InlineMath math="I" /> を含む <InlineMath math="(1)" /> でないイデアル全体とする。<InlineMath math="I \in \Sigma" /> なので空でなく、Theorem 9.2-1 の極大条件より極大元 <InlineMath math="M" /> をもつ。<InlineMath math="M \subsetneq J \subsetneq R" /> となるイデアル <InlineMath math="J" /> があれば <InlineMath math="J \in \Sigma" /> となり極大性に反するので、<InlineMath math="M" /> は極大イデアルであり、<InlineMath math="I \subset M" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={7}>
-                    <p>
-                        有限環（集合としての要素数が有限である環）は必ずネーター環になることを、昇鎖条件を用いて説明せよ。
-                    </p>
+                    <p>ネーター環 <InlineMath math="R" /> の元 <InlineMath math="a" /> について、イデアル <InlineMath math="\mathrm{Ann}(a^n) = \{r \in R \mid ra^n = 0\}" />（<InlineMath math="n \geq 1" />）を考える。ある <InlineMath math="n" /> について <InlineMath math="(a^n) \cap \mathrm{Ann}(a^n) = 0" /> となることを示せ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                環が有限であれば、その部分集合であるイデアルの個数も有限である。
-                            </li>
-                            <li>
-                                昇鎖条件 <InlineMath math="I_1 \subset I_2 \subset \dots" /> を考えると、イデアルの種類が有限しかないため、無限に真に大きくなり続ける（<InlineMath math="\subsetneq" />）ことはできない。
-                            </li>
-                            <li>
-                                いずれかのステップで既存のイデアルと一致せざるを得ず、昇鎖は必ず停止する。
-                            </li>
-                            <li>
-                                したがって昇鎖条件を満たし、ネーター環となる。
-                            </li>
-                        </ul>
+                        <p><InlineMath math="ra^n = 0" /> なら <InlineMath math="ra^{n+1} = 0" /> なので、<InlineMath math="\mathrm{Ann}(a) \subset \mathrm{Ann}(a^2) \subset \cdots" /> はイデアルの増大列であり、昇鎖条件（Theorem 9.2-1）よりある <InlineMath math="n" /> から先で一定になる。特に <InlineMath math="\mathrm{Ann}(a^n) = \mathrm{Ann}(a^{2n})" /> である。</p>
+                        <p className="mt-4"><InlineMath math="b \in (a^n) \cap \mathrm{Ann}(a^n)" /> とすると、<InlineMath math="b = ca^n" /> と書け、<InlineMath math="0 = ba^n = ca^{2n}" /> なので <InlineMath math="c \in \mathrm{Ann}(a^{2n}) = \mathrm{Ann}(a^n)" /> である。よって <InlineMath math="b = ca^n = 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="9" number={8}>
-                    <p>
-                        ネーター環において、「すべてのイデアルが有限生成であること」から「昇鎖条件が成立すること」を証明せよ（Proposition 9.1-1 の [⟹] の証明）。
-                    </p>
+                    <p>ネーター整域 <InlineMath math="D" /> の <InlineMath math="0" /> でも単元でもない任意の元は、有限個の既約元の積に分解できることを証明せよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                イデアルの昇鎖 <InlineMath math="I_1 \subset I_2 \subset I_3 \subset \dots" /> をとる。
-                            </li>
-                            <li>
-                                その和集合 <InlineMath math="I = \bigcup_{n=1}^\infty I_n" /> を考えると、これもイデアルとなる。
-                            </li>
-                            <li>
-                                仮定より <InlineMath math="I" /> は有限生成なので、<InlineMath math="I = (a_1, a_2, \dots, a_k)" /> と書ける。
-                            </li>
-                            <li>
-                                各生成元 <InlineMath math="a_i" /> は、ある <InlineMath math="I_{n_i}" /> に属している。
-                            </li>
-                            <li>
-                                <InlineMath math="N = \max(n_1, n_2, \dots, n_k)" /> とすれば、すべての <InlineMath math="a_i" /> は <InlineMath math="I_N" /> に属する（列が拡大しているため）。
-                            </li>
-                            <li>
-                                すると <InlineMath math="I \subset I_N" /> であり、包含関係の逆（<InlineMath math="I_N \subset I" />）から <InlineMath math="I = I_N" /> である。
-                            </li>
-                            <li>
-                                したがって、任意の <InlineMath math="n \geq N" /> に対して <InlineMath math="I_n = I_N" /> となり、昇鎖は停止する。
-                            </li>
-                        </ol>
+                        <p>既約元の積に分解できない、<InlineMath math="0" /> でも単元でもない元全体を <InlineMath math="X" /> とし、<InlineMath math="X \neq \emptyset" /> と仮定する。<InlineMath math="\Sigma = \{(a) \mid a \in X\}" /> は空でないので、Theorem 9.2-1 の極大条件より極大元 <InlineMath math="(a)" />（<InlineMath math="a \in X" />）をもつ。<InlineMath math="a" /> は既約元ではない（既約元は 1 個の既約元の積である）ので、<InlineMath math="a = bc" />（<InlineMath math="b, c" /> はともに単元でない）と書ける。<InlineMath math="a \neq 0" /> なので <InlineMath math="b, c \neq 0" /> である。</p>
+                        <p className="mt-4"><InlineMath math="(a) \subset (b)" /> であり、<InlineMath math="(a) = (b)" /> なら <InlineMath math="b = ad" /> と書け、<InlineMath math="a = adc" /> から整域の消去律で <InlineMath math="dc = 1" /> となり <InlineMath math="c" /> が単元になって矛盾する。よって <InlineMath math="(a) \subsetneq (b)" /> で、同様に <InlineMath math="(a) \subsetneq (c)" /> である。<InlineMath math="(a)" /> の極大性より <InlineMath math="(b), (c) \notin \Sigma" />、すなわち <InlineMath math="b, c \notin X" /> である。<InlineMath math="b, c" /> は <InlineMath math="0" /> でも単元でもないので、どちらも既約元の積に分解でき、<InlineMath math="a = bc" /> も分解できる。これは <InlineMath math="a \in X" /> に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={9}>
-                    <p>
-                        ネーター環 <InlineMath math="R" /> において、全射な環準同型 <InlineMath math="\phi: R \to R" /> は必ず自己同型（すなわち単射でもある）であることを、核（kernel）の昇鎖を考えることで証明せよ。
-                    </p>
+                    <p>ネーター環 <InlineMath math="R" /> の全射環準同型 <InlineMath math="\varphi : R \to R" /> は同型であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <InlineMath math="\phi" /> の <InlineMath math="n" /> 回合成を <InlineMath math="\phi^n" /> とし、その核を <InlineMath math="K_n = \ker \phi^n" /> とする。
-                            </li>
-                            <li>
-                                <InlineMath math="\phi^n(x) = 0 \implies \phi^{n+1}(x) = \phi(0) = 0" /> なので、<InlineMath math="K_1 \subset K_2 \subset K_3 \subset \dots" /> というイデアルの昇鎖が得られる。
-                            </li>
-                            <li>
-                                <InlineMath math="R" /> はネーター環なので、ある <InlineMath math="n" /> で <InlineMath math="K_{n+1} = K_n" /> となる。
-                            </li>
-                            <li>
-                                ここで <InlineMath math="x \in K_1 = \ker \phi" /> とすると、<InlineMath math="\phi" /> の全射性より <InlineMath math="x = \phi^n(y)" /> となる <InlineMath math="y" /> が存在する。
-                            </li>
-                            <li>
-                                <InlineMath math="0 = \phi(x) = \phi( \phi^n(y) ) = \phi^{n+1}(y)" /> より、<InlineMath math="y \in K_{n+1}" />。
-                            </li>
-                            <li>
-                                <InlineMath math="K_{n+1} = K_n" /> なので <InlineMath math="y \in K_n \implies \phi^n(y) = 0" />。
-                            </li>
-                            <li>
-                                よって <InlineMath math="x = \phi^n(y) = 0" />。したがって <InlineMath math="\ker \phi = \{0\}" /> となり、<InlineMath math="\phi" /> は単射である。
-                            </li>
-                        </ol>
+                        <p><InlineMath math="K_n = \ker \varphi^n" />（<InlineMath math="n \geq 1" />）とおくと、<InlineMath math="\varphi^n(a) = 0" /> なら <InlineMath math="\varphi^{n+1}(a) = \varphi(0) = 0" /> なので <InlineMath math="K_1 \subset K_2 \subset \cdots" /> はイデアルの増大列である。<InlineMath math="R" /> はネーター環なので Theorem 9.2-1 より昇鎖条件を満たし、ある <InlineMath math="n" /> について <InlineMath math="K_n = K_{n+1}" /> となる。</p>
+                        <p className="mt-4"><InlineMath math="a \in \ker \varphi" /> とする。全射の合成 <InlineMath math="\varphi^n" /> は全射なので、<InlineMath math="a = \varphi^n(b)" /> となる <InlineMath math="b \in R" /> がある。<InlineMath math="\varphi^{n+1}(b) = \varphi(a) = 0" /> なので <InlineMath math="b \in K_{n+1} = K_n" />、すなわち <InlineMath math="a = \varphi^n(b) = 0" /> である。よって <InlineMath math="\ker\varphi = 0" /> で <InlineMath math="\varphi" /> は単射であり、全射と合わせて同型である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="9" number={10}>
-                    <p>
-                        ヒルベルトの基底定理（Theorem 9.3-1）が代数幾何学において「代数多様体を定義する方程式の有限性」を保証している理由を簡潔に説明せよ。
-                    </p>
+                    <p>可換環 <InlineMath math="R" /> について、<InlineMath math="R[x]" /> がネーター環ならば <InlineMath math="R" /> もネーター環であることを証明せよ。さらに、<InlineMath math="R" /> がネーター環ならば形式冪級数環 <InlineMath math="R[[x]]" /> の剰余環 <InlineMath math="R[[x]]/(x)" /> がネーター環であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <ul className="list-disc list-inside space-y-2">
-                            <li>
-                                代数的集合（多様体）は、多項式環 <InlineMath math="F[x_1, \dots, x_n]" /> 内のあるイデアル <InlineMath math="I" /> の共通零点として定義される。
-                            </li>
-                            <li>
-                                もし方程式が無限個あったとしても、ヒルベルトの基底定理により、体上の多項式環はネーター環であるため、そのイデアル <InlineMath math="I" /> は常に有限生成である。
-                            </li>
-                            <li>
-                                つまり <InlineMath math="I = (f_1, \dots, f_k)" /> と有限個の多項式で生成できる。
-                            </li>
-                            <li>
-                                このとき、<InlineMath math="I" /> の共通零点は <InlineMath math="f_1 = \dots = f_k = 0" /> という <b>有限個の方程式の解</b> として完全に記述できることが保証される。
-                            </li>
-                        </ul>
+                        <p>前半：代入準同型 <InlineMath math="R[x] \to R" />、<InlineMath math="f \mapsto f(0)" /> は、定数 <InlineMath math="a" /> を <InlineMath math="a" /> に写すので全射である。<InlineMath math="R[x]" /> はネーター環なので、Proposition 9.2-1 より <InlineMath math="R" /> はネーター環である。</p>
+                        <p className="mt-4">後半：<InlineMath math="\psi : R[[x]] \to R" /> を、冪級数 <InlineMath math="\displaystyle \sum_{i \geq 0} a_i x^i" /> に定数項 <InlineMath math="a_0" /> を対応させる写像とする。積の定数項は定数項の積なので <InlineMath math="\psi" /> は環準同型で、定数を見れば全射である。<InlineMath math="\psi(f) = 0" /> なら <InlineMath math="\displaystyle f = x \sum_{i \geq 1} a_i x^{i-1} \in (x)" /> であり、逆に <InlineMath math="(x)" /> の元の定数項は <InlineMath math="0" /> なので、<InlineMath math="\ker\psi = (x)" /> である。第一同型定理より <InlineMath math="R[[x]]/(x) \cong R" /> であり、<InlineMath math="R" /> はネーター環なので、<InlineMath math="R[[x]]/(x)" /> もネーター環である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

@@ -38,7 +38,7 @@ export default function PreservationOfDifferentiability() {
                     <InlineMath math="n \to \infty" /> とすると、この値は <InlineMath math="\infty" /> に発散し、いかなる有限値にも収束しない。
                 </p>
                 <p className="mt-2 font-semibold text-red-500">
-                    一方で、極限関数 <InlineMath math="f(x) = 0" /> の微分は等しく <InlineMath math="f'(0) = 0" /> であるため、<InlineMath math="\lim_{n\to\infty} f'_n(0) \neq f'(0)" /> と破綻していることがわかる。
+                    一方で、極限関数 <InlineMath math="f(x) = 0" /> の微分は等しく <InlineMath math="f'(0) = 0" /> であるため、<InlineMath math="\displaystyle \lim_{n\to\infty} f'_n(0) \neq f'(0)" /> と破綻していることがわかる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                 </div>
@@ -71,19 +71,19 @@ export default function PreservationOfDifferentiability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>&lt;b&gt;段階1（<InlineMath math="f_n" /> の一様収束）&lt;/b&gt;：<InlineMath math="\varepsilon > 0" /> とする。仮定より <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> かつ、すべての <InlineMath math="t \in [a, b]" /> で</p>
+                <p><b>段階1（<InlineMath math="f_n" /> の一様収束）</b>：<InlineMath math="\varepsilon > 0" /> とする。仮定より <InlineMath math="N" /> が存在し、<InlineMath math="m, n \ge N" /> ならば <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> かつ、すべての <InlineMath math="t \in [a, b]" /> で</p>
                 <BlockMath math="|f_n'(t) - f_m'(t)| < \dfrac{\varepsilon}{2(b - a)}" />
                 <p className="mt-2"><InlineMath math="f_n - f_m" /> に平均値定理を適用すると、<InlineMath math="x, t \in [a, b]" /> について</p>
                 <BlockMath math="\begin{aligned} |(f_n - f_m)(x) - (f_n - f_m)(t)| &\le \frac{\varepsilon}{2(b - a)}|x - t| \\ &\le \frac{\varepsilon}{2} \qquad (\ast) \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="t = x_0" /> とおいて <InlineMath math="|f_n(x_0) - f_m(x_0)| < \varepsilon/2" /> と合わせると、すべての <InlineMath math="x" /> で <InlineMath math="|f_n(x) - f_m(x)| < \varepsilon" /> を得る。したがって <InlineMath math="\{f_n\}" /> は一様コーシー列であり、Theorem 7.2-1 により、ある関数 <InlineMath math="f" /> に一様収束する。</p>
-                <p className="mt-2">&lt;b&gt;段階2（極限関数の微分可能性）&lt;/b&gt;：点 <InlineMath math="x \in [a, b]" /> を固定し、<InlineMath math="t \neq x" /> に対して <InlineMath math="\varphi_n(t) = \dfrac{f_n(t) - f_n(x)}{t - x}" />、<InlineMath math="\varphi(t) = \dfrac{f(t) - f(x)}{t - x}" /> とおく。<InlineMath math="t \to x" /> のとき <InlineMath math="\varphi_n(t) \to f_n'(x)" /> であり、<InlineMath math="n \to \infty" /> のとき <InlineMath math="\varphi_n(t) \to \varphi(t)" /> である。<InlineMath math="(\ast)" /> を <InlineMath math="|t - x|" /> で割ると、<InlineMath math="m, n \ge N" /> のとき</p>
+                <p className="mt-2"><b>段階2（極限関数の微分可能性）</b>：点 <InlineMath math="x \in [a, b]" /> を固定し、<InlineMath math="t \neq x" /> に対して <InlineMath math="\varphi_n(t) = \dfrac{f_n(t) - f_n(x)}{t - x}" />、<InlineMath math="\varphi(t) = \dfrac{f(t) - f(x)}{t - x}" /> とおく。<InlineMath math="t \to x" /> のとき <InlineMath math="\varphi_n(t) \to f_n'(x)" /> であり、<InlineMath math="n \to \infty" /> のとき <InlineMath math="\varphi_n(t) \to \varphi(t)" /> である。<InlineMath math="(\ast)" /> を <InlineMath math="|t - x|" /> で割ると、<InlineMath math="m, n \ge N" /> のとき</p>
                 <BlockMath math="|\varphi_n(t) - \varphi_m(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
                 <p className="mt-2">であり、<InlineMath math="m \to \infty" /> として</p>
                 <BlockMath math="|\varphi_n(t) - \varphi(t)| \le \dfrac{\varepsilon}{2(b - a)}" />
                 <p className="mt-2">（<InlineMath math="n \ge N" />、すべての <InlineMath math="t \ne x" />）を得る。</p>
                 <p className="mt-2"><InlineMath math="\varepsilon' > 0" /> に対して、上の評価が右辺 <InlineMath math="\varepsilon'/3" /> で成り立つように（段階1の <InlineMath math="\varepsilon" /> を小さくとって）<InlineMath math="n" /> をとり、さらに <InlineMath math="|f_n'(x) - g(x)| < \varepsilon'/3" /> となるようにする（<InlineMath math="f_n' \to g" /> による）。この <InlineMath math="n" /> を固定し、<InlineMath math="f_n" /> が <InlineMath math="x" /> で微分可能であることから、<InlineMath math="0 < |t - x| < \delta" /> ならば <InlineMath math="|\varphi_n(t) - f_n'(x)| < \varepsilon'/3" /> となる <InlineMath math="\delta > 0" /> をとる。このとき <InlineMath math="0 < |t - x| < \delta" /> ならば</p>
                 <BlockMath math="\begin{aligned} |\varphi(t) - g(x)| &\le |\varphi(t) - \varphi_n(t)| \\ &\quad + |\varphi_n(t) - f_n'(x)| + |f_n'(x) - g(x)| < \varepsilon' \end{aligned}" />
-                <p className="mt-2">となり、<InlineMath math="f'(x) = \lim_{t \to x}\varphi(t) = g(x)" /> を得る。</p>
+                <p className="mt-2">となり、<InlineMath math="\displaystyle f'(x) = \lim_{t \to x}\varphi(t) = g(x)" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -112,7 +112,7 @@ export default function PreservationOfDifferentiability() {
 
 
             <ContentBox type="remark" title="微分と一様収束の関係">
-                <p>微分と極限の交換では、<InlineMath math="f_n" /> の収束ではなく、&lt;b&gt;<InlineMath math="f_n'" /> の一様収束&lt;/b&gt;が本質的な条件になります。この考え方は、関数項級数の項別微分（§8.3）で用いられます。</p>
+                <p>微分と極限の交換では、<InlineMath math="f_n" /> の収束ではなく、<b><InlineMath math="f_n'" /> の一様収束</b>が本質的な条件になります。この考え方は、関数項級数の項別微分（§8.3）で用いられます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">

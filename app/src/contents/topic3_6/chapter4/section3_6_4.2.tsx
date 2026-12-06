@@ -25,7 +25,7 @@ export default function LegendreCondition() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="P(x) = F_{u'u'}(x, u, u')" /> とし、ある <InlineMath math="x_0" /> で <InlineMath math="P(x_0) = -2\kappa < 0" /> と仮定する。<InlineMath math="P" /> は連続なので、<InlineMath math="x_0" /> が端点であっても、区間 <InlineMath math="[c, c + h_0] \subset (a, b)" /> で <InlineMath math="P \le -\kappa" /> となるものがある。<InlineMath math="M" /> を <InlineMath math="[a, b]" /> 上の <InlineMath math="|F_{uu}|" />、<InlineMath math="|F_{uu'}|" /> の最大値とする。</p>
-                <p><InlineMath math="0 < h \le h_0" /> に対して、<InlineMath math="[c, c + h]" /> 上で <InlineMath math="\eta_h = \sin^4(\pi(x - c)/h)" />、その外で 0 とおく。<InlineMath math="\sin^4" /> は 3 階までの導関数が区間の両端で 0 なので、<InlineMath math="\eta_h \in C^2_0[a, b]" /> である。<InlineMath math="|\eta_h| \le 1" /> で、<InlineMath math="\eta_h' = \frac{4\pi}{h}\sin^3\cos" /> から <InlineMath math="|\eta_h'| \le 4\pi/h" /> である。<InlineMath math="t = (x - c)/h" /> と置換し、<InlineMath math="\int_0^1\sin^6(\pi t)\cos^2(\pi t)\,dt = 5/128" /> を使うと</p>
+                <p><InlineMath math="0 < h \le h_0" /> に対して、<InlineMath math="[c, c + h]" /> 上で <InlineMath math="\eta_h = \sin^4(\pi(x - c)/h)" />、その外で 0 とおく。<InlineMath math="\sin^4" /> は 3 階までの導関数が区間の両端で 0 なので、<InlineMath math="\eta_h \in C^2_0[a, b]" /> である。<InlineMath math="|\eta_h| \le 1" /> で、<InlineMath math="\eta_h' = \frac{4\pi}{h}\sin^3\cos" /> から <InlineMath math="|\eta_h'| \le 4\pi/h" /> である。<InlineMath math="t = (x - c)/h" /> と置換し、<InlineMath math="\displaystyle \int_0^1\sin^6(\pi t)\cos^2(\pi t)\,dt = 5/128" /> を使うと</p>
                 <BlockMath math="\int_a^b\eta_h'^2\,dx = \frac{16\pi^2}{h}\cdot\frac{5}{128} = \frac{5\pi^2}{8h}" />
                 <p>である。Proposition 4.1-1 の 3 つの項を評価すると</p>
                 <BlockMath math="\begin{aligned} \int P\eta_h'^2\,dx &\le -\frac{5\pi^2\kappa}{8h}, \\ \Big|\int F_{uu}\eta_h^2\,dx\Big| &\le Mh, \\ \Big|\int 2F_{uu'}\eta_h\eta_h'\,dx\Big| &\le 2M \cdot h \cdot \frac{4\pi}{h} = 8\pi M \end{aligned}" />
@@ -46,9 +46,9 @@ export default function LegendreCondition() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.2-2 (ルジャンドル条件が破れる例)">
-                <p><InlineMath math="J[u] = \int_0^1(u'^2 - u'^4)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。<InlineMath math="F" /> は <InlineMath math="u'" /> だけの関数なので、E-L 方程式 <InlineMath math="\frac{d}{dx}F_{u'} = 0" /> は直線で満たされ、<InlineMath math="u = x" /> は停留関数である。しかし</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1(u'^2 - u'^4)\,dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。<InlineMath math="F" /> は <InlineMath math="u'" /> だけの関数なので、E-L 方程式 <InlineMath math="\frac{d}{dx}F_{u'} = 0" /> は直線で満たされ、<InlineMath math="u = x" /> は停留関数である。しかし</p>
                 <BlockMath math="F_{u'u'} = 2 - 12u'^2 = 2 - 12 = -10 < 0" />
-                <p>なので、Theorem 4.2-1 から <InlineMath math="u = x" /> は弱極小でない。実際、Proposition 4.1-1 から <InlineMath math="\delta^2J[x; \eta] = -10\int_0^1\eta'^2\,dx < 0" />（<InlineMath math="\eta \ne 0" />）である。</p>
+                <p>なので、Theorem 4.2-1 から <InlineMath math="u = x" /> は弱極小でない。実際、Proposition 4.1-1 から <InlineMath math="\displaystyle \delta^2J[x; \eta] = -10\int_0^1\eta'^2\,dx < 0" />（<InlineMath math="\eta \ne 0" />）である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -64,7 +64,7 @@ export default function LegendreCondition() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.2-4 (退化した場合)">
-                <p><InlineMath math="J[u] = \int_{-1}^1 u'^3\,dx" />、<InlineMath math="u(\pm 1) = 0" /> とする。<InlineMath math="\delta J[0; \eta] = \int 3u'^2\eta'\,dx = 0" /> なので <InlineMath math="u = 0" /> は停留関数で、<InlineMath math="F_{u'u'} = 6u' = 0" /> なのでルジャンドル条件（<InlineMath math="\ge 0" />）も満たす。しかし <InlineMath math="J[\varepsilon\eta] = \varepsilon^3\int\eta'^3\,dx" /> である。<InlineMath math="\eta = x(1 - x^2)" /> では <InlineMath math="\eta' = 1 - 3x^2" /> で</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_{-1}^1 u'^3\,dx" />、<InlineMath math="u(\pm 1) = 0" /> とする。<InlineMath math="\delta J[0; \eta] = \int 3u'^2\eta'\,dx = 0" /> なので <InlineMath math="u = 0" /> は停留関数で、<InlineMath math="F_{u'u'} = 6u' = 0" /> なのでルジャンドル条件（<InlineMath math="\ge 0" />）も満たす。しかし <InlineMath math="J[\varepsilon\eta] = \varepsilon^3\int\eta'^3\,dx" /> である。<InlineMath math="\eta = x(1 - x^2)" /> では <InlineMath math="\eta' = 1 - 3x^2" /> で</p>
                 <BlockMath math="\int_{-1}^1(1 - 3x^2)^3\,dx = 2\Big(1 - 3 + \frac{27}{5} - \frac{27}{7}\Big) = -\frac{32}{35}" />
                 <p>なので、<InlineMath math="J[\varepsilon\eta] = -\frac{32}{35}\varepsilon^3" /> は <InlineMath math="\varepsilon" /> の符号によって正にも負にもなる。<InlineMath math="u = 0" /> は弱極小でも弱極大でもない。</p>
             </ContentBox>

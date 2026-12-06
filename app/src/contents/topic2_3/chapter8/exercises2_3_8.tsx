@@ -8,7 +8,7 @@ export default function Exercises2_3_Chapter8() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>ワイエルシュトラスの M 判定法を述べよ。また、<InlineMath math="\sum_{n=1}^\infty \frac{\sin nx}{n^2}" /> が <InlineMath math="\mathbb{R}" /> 上で一様収束することを確かめよ。</p>
+                    <p>ワイエルシュトラスの M 判定法を述べよ。また、<InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{\sin nx}{n^2}" /> が <InlineMath math="\mathbb{R}" /> 上で一様収束することを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="I" /> 上の関数項級数 <InlineMath math="\sum u_n(x)" /> について、すべての <InlineMath math="n" /> と <InlineMath math="x \in I" /> で <InlineMath math="|u_n(x)| \leq M_n" /> となる定数 <InlineMath math="M_n" /> があり、<InlineMath math="\sum M_n" /> が収束するならば、<InlineMath math="\sum u_n" /> は <InlineMath math="I" /> 上で一様かつ絶対収束する（Theorem 8.1-1）。</p>
                         <p className="mt-2"><InlineMath math="\left|\frac{\sin nx}{n^2}\right| \leq \frac{1}{n^2}" /> であり、<InlineMath math="\sum \frac{1}{n^2}" /> は収束するので、<InlineMath math="\mathbb{R}" /> 上で一様収束する（Example 8.1-2）。</p>
@@ -17,10 +17,10 @@ export default function Exercises2_3_Chapter8() {
 
                 <ExerciseProblem chapterId="8" number={2}>
                     <p>べき級数 <InlineMath math="\sum a_nx^n" /> の収束半径を与えるコーシー＝アダマールの公式を述べよ。また、次のべき級数の収束半径を求めよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="\sum_{n=1}^\infty \frac{x^n}{n}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\sum_{n=0}^\infty \frac{x^n}{n!}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{x^n}{n}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \sum_{n=0}^\infty \frac{x^n}{n!}" /></p>
                     <ExerciseSolution>
-                        <p><InlineMath math="L = \limsup_{n \to \infty}\sqrt[n]{|a_n|}" /> とおくと、収束半径は <InlineMath math="R = \frac{1}{L}" /> である。ただし <InlineMath math="L = 0" /> のとき <InlineMath math="R = \infty" />、<InlineMath math="L = \infty" /> のとき <InlineMath math="R = 0" /> とする（Theorem 8.2-2）。</p>
+                        <p><InlineMath math="\displaystyle L = \limsup_{n \to \infty}\sqrt[n]{|a_n|}" /> とおくと、収束半径は <InlineMath math="R = \frac{1}{L}" /> である。ただし <InlineMath math="L = 0" /> のとき <InlineMath math="R = \infty" />、<InlineMath math="L = \infty" /> のとき <InlineMath math="R = 0" /> とする（Theorem 8.2-2）。</p>
                         <p className="mt-4">(1) <InlineMath math="\left|\frac{a_n}{a_{n+1}}\right| = \frac{n + 1}{n} \to 1" /> なので、Proposition 8.2-1 より <InlineMath math="R = 1" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="\left|\frac{a_n}{a_{n+1}}\right| = n + 1 \to \infty" /> なので、<InlineMath math="R = \infty" /> である（Example 8.2-3）。</p>
                     </ExerciseSolution>
@@ -41,7 +41,7 @@ export default function Exercises2_3_Chapter8() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>べき級数 <InlineMath math="\sum_{n=0}^\infty \frac{2^n}{n + 1}x^n" /> の収束半径を求め、収束する <InlineMath math="x" /> の範囲を端点も含めて決定せよ。</p>
+                    <p>べき級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty \frac{2^n}{n + 1}x^n" /> の収束半径を求め、収束する <InlineMath math="x" /> の範囲を端点も含めて決定せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\left|\frac{a_n}{a_{n+1}}\right| = \frac{2^n}{n + 1} \cdot \frac{n + 2}{2^{n+1}} = \frac{n + 2}{2(n + 1)} \to \frac{1}{2}" /> なので、<InlineMath math="R = \frac{1}{2}" /> である（Proposition 8.2-1）。</p>
                         <p className="mt-2"><InlineMath math="x = \frac{1}{2}" /> では <InlineMath math="\sum \frac{1}{n + 1}" /> となり、調和級数なので発散する。<InlineMath math="x = -\frac{1}{2}" /> では <InlineMath math="\sum \frac{(-1)^n}{n + 1}" /> となり、ライプニッツの定理（Theorem 3.5-4）より収束する。</p>
@@ -50,19 +50,19 @@ export default function Exercises2_3_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p><InlineMath math="|x| < 1" /> について <InlineMath math="\sum_{n=1}^\infty nx^n = \frac{x}{(1 - x)^2}" /> であることを、項別微分を用いて示せ。また、<InlineMath math="\sum_{n=1}^\infty \frac{n}{2^n}" /> の値を求めよ。</p>
+                    <p><InlineMath math="|x| < 1" /> について <InlineMath math="\displaystyle \sum_{n=1}^\infty nx^n = \frac{x}{(1 - x)^2}" /> であることを、項別微分を用いて示せ。また、<InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}" /> の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="|x| < 1" /> で <InlineMath math="\frac{1}{1 - x} = \sum_{n=0}^\infty x^n" /> であり、収束半径は <InlineMath math="1" /> である。収束半径の内部では項別微分できる（Theorem 8.3-2）ので</p>
+                        <p><InlineMath math="|x| < 1" /> で <InlineMath math="\displaystyle \frac{1}{1 - x} = \sum_{n=0}^\infty x^n" /> であり、収束半径は <InlineMath math="1" /> である。収束半径の内部では項別微分できる（Theorem 8.3-2）ので</p>
                         <BlockMath math="\frac{1}{(1 - x)^2} = \sum_{n=1}^\infty nx^{n-1}" />
                         <p className="mt-2">である。両辺に <InlineMath math="x" /> を掛けて主張を得る。</p>
-                        <p className="mt-2"><InlineMath math="x = \frac{1}{2}" /> を代入すると <InlineMath math="\sum_{n=1}^\infty \frac{n}{2^n} = \frac{1/2}{1/4} = 2" /> である。</p>
+                        <p className="mt-2"><InlineMath math="x = \frac{1}{2}" /> を代入すると <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{n}{2^n} = \frac{1/2}{1/4} = 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p><InlineMath math="|x| < 1" /> について <InlineMath math="\ln(1 + x) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n" /> であることを項別積分で示せ。さらに、アーベルの定理を用いて <InlineMath math="1 - \frac{1}{2} + \frac{1}{3} - \cdots = \ln 2" /> を導け。</p>
+                    <p><InlineMath math="|x| < 1" /> について <InlineMath math="\displaystyle \ln(1 + x) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n" /> であることを項別積分で示せ。さらに、アーベルの定理を用いて <InlineMath math="1 - \frac{1}{2} + \frac{1}{3} - \cdots = \ln 2" /> を導け。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="|t| < 1" /> で <InlineMath math="\frac{1}{1 + t} = \sum_{n=0}^\infty (-1)^nt^n" /> である。<InlineMath math="|x| < 1" /> について <InlineMath math="0" /> から <InlineMath math="x" /> まで項別積分すると（Theorem 8.3-2）</p>
+                        <p><InlineMath math="|t| < 1" /> で <InlineMath math="\displaystyle \frac{1}{1 + t} = \sum_{n=0}^\infty (-1)^nt^n" /> である。<InlineMath math="|x| < 1" /> について <InlineMath math="0" /> から <InlineMath math="x" /> まで項別積分すると（Theorem 8.3-2）</p>
                         <BlockMath math="\begin{aligned} \ln(1 + x) &= \sum_{n=0}^\infty \frac{(-1)^n}{n + 1}x^{n+1} \\ &= \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n \end{aligned}" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2">右辺の級数は <InlineMath math="x = 1" /> でライプニッツの定理（Theorem 3.5-4）により収束する。アーベルの定理（Theorem 8.2-3）より</p>
@@ -88,7 +88,7 @@ export default function Exercises2_3_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>級数 <InlineMath math="S(x) = \sum_{n=1}^\infty \frac{x^n}{n^2}" /> は <InlineMath math="[-1, 1]" /> 上で一様収束し、<InlineMath math="S" /> は <InlineMath math="[-1, 1]" /> 上で連続であることを示せ。</p>
+                    <p>級数 <InlineMath math="\displaystyle S(x) = \sum_{n=1}^\infty \frac{x^n}{n^2}" /> は <InlineMath math="[-1, 1]" /> 上で一様収束し、<InlineMath math="S" /> は <InlineMath math="[-1, 1]" /> 上で連続であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="x \in [-1, 1]" /> について <InlineMath math="\left|\frac{x^n}{n^2}\right| \leq \frac{1}{n^2}" /> であり、<InlineMath math="\sum \frac{1}{n^2}" /> は収束する（Example 3.5-5）。M 判定法（Theorem 8.1-1）より、<InlineMath math="[-1, 1]" /> 上で一様収束する。</p>
                         <p className="mt-2">各項 <InlineMath math="\frac{x^n}{n^2}" /> は連続なので、Proposition 8.1-1 の (1) より和 <InlineMath math="S" /> は <InlineMath math="[-1, 1]" /> 上で連続である。収束半径は <InlineMath math="1" /> であり、この級数は収束区間の端点の両端点まで連続である。</p>
@@ -97,7 +97,7 @@ export default function Exercises2_3_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p><InlineMath math="E(x) = \sum_{n=0}^\infty \frac{x^n}{n!}" /> とおく。<InlineMath math="E" /> はすべての実数で定義され、<InlineMath math="E(x) = e^x" /> であることを示せ。ただし、<InlineMath math="\mathbb{R}" /> 上で <InlineMath math="f' = f" />、<InlineMath math="f(0) = 1" /> をみたす微分可能な関数は <InlineMath math="e^x" /> に限ることを用いてよい（問題 6.8）。</p>
+                    <p><InlineMath math="\displaystyle E(x) = \sum_{n=0}^\infty \frac{x^n}{n!}" /> とおく。<InlineMath math="E" /> はすべての実数で定義され、<InlineMath math="E(x) = e^x" /> であることを示せ。ただし、<InlineMath math="\mathbb{R}" /> 上で <InlineMath math="f' = f" />、<InlineMath math="f(0) = 1" /> をみたす微分可能な関数は <InlineMath math="e^x" /> に限ることを用いてよい（問題 6.8）。</p>
                     <ExerciseSolution>
                         <p>係数の比は <InlineMath math="\left|\frac{a_n}{a_{n+1}}\right| = n + 1 \to \infty" /> なので、収束半径は <InlineMath math="\infty" /> である（Proposition 8.2-1）。よって <InlineMath math="E" /> はすべての実数で定義される。</p>
                         <p className="mt-2">収束半径の内部では項別微分できる（Theorem 8.3-2）ので</p>
@@ -108,7 +108,7 @@ export default function Exercises2_3_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>べき級数 <InlineMath math="\sum_{n=0}^\infty a_nx^n" /> と、項別微分した級数 <InlineMath math="\sum_{n=1}^\infty na_nx^{n-1}" /> の収束半径は等しいことを、コーシー＝アダマールの公式を用いて示せ。</p>
+                    <p>べき級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty a_nx^n" /> と、項別微分した級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty na_nx^{n-1}" /> の収束半径は等しいことを、コーシー＝アダマールの公式を用いて示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\sum na_nx^{n-1}" /> と <InlineMath math="\sum na_nx^n" /> は、<InlineMath math="x \neq 0" /> で <InlineMath math="x" /> 倍の違いしかないので、収束半径は等しい。よって <InlineMath math="\limsup \sqrt[n]{n|a_n|} = \limsup \sqrt[n]{|a_n|}" /> を示せばよい（Theorem 8.2-2）。</p>
                         <p className="mt-2"><InlineMath math="c_n = \sqrt[n]{n} \to 1" /> を示す。<InlineMath math="c_n = 1 + h_n" />（<InlineMath math="h_n \geq 0" />）とおくと、<InlineMath math="n \geq 2" /> で二項展開より <InlineMath math="n = (1 + h_n)^n \geq \frac{n(n - 1)}{2}h_n^2" /> なので <InlineMath math="h_n \leq \sqrt{\frac{2}{n - 1}} \to 0" /> である。</p>

@@ -61,7 +61,7 @@ export default function WaveUniqueness() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="w = u_1 - u_2" /> のエネルギーは保存されるので <InlineMath math="E_w(t) = E_w(0)" /> であり、特に <InlineMath math="\int_0^Lw_x^2\,dx \le 2E_w(0)/c^2" /> である。<InlineMath math="w(0, t) = 0" /> とシュワルツの不等式から</p>
+                <p><InlineMath math="w = u_1 - u_2" /> のエネルギーは保存されるので <InlineMath math="E_w(t) = E_w(0)" /> であり、特に <InlineMath math="\displaystyle \int_0^Lw_x^2\,dx \le 2E_w(0)/c^2" /> である。<InlineMath math="w(0, t) = 0" /> とシュワルツの不等式から</p>
                 <BlockMath math="\begin{aligned} |w(x, t)| &= \Big|\int_0^xw_x(s, t)\,ds\Big| \le \sqrt{x}\Big(\int_0^Lw_x^2\,ds\Big)^{1/2} \\ &\le \sqrt{L}\cdot\frac{\sqrt{2E_w(0)}}{c} \end{aligned}" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

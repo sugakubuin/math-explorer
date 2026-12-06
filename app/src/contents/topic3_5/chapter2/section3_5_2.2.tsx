@@ -90,7 +90,7 @@ export default function MatrixExponentialViaJordanNormalForm() {
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ジョルダン細胞 <InlineMath math="\lambda I + N" /> の指数関数は <InlineMath math="e^{\lambda t}\sum_{m<k}t^mN^m/m!" /> で、有限和になる。</li>
+                    <li>ジョルダン細胞 <InlineMath math="\lambda I + N" /> の指数関数は <InlineMath math="\displaystyle e^{\lambda t}\sum_{m<k}t^mN^m/m!" /> で、有限和になる。</li>
                     <li><InlineMath math="A = PJP^{-1}" /> なら <InlineMath math="e^{At} = Pe^{Jt}P^{-1}" /> であり、<InlineMath math="e^{Jt}" /> は細胞ごとに計算できる。</li>
                     <li>2 次の重根では <InlineMath math="(A - \lambda I)^2 = O" /> を使い、<InlineMath math="e^{At} = e^{\lambda t}(I + t(A - \lambda I))" /> と計算できる。</li>
                     <li><InlineMath math="e^{At}" /> の成分は <InlineMath math="t^me^{\lambda t}" /> の線形結合である。</li>

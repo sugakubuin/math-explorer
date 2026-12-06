@@ -59,7 +59,7 @@ export default function ContinuousFunctions() {
                         <p className="mt-1">片側極限は</p>
                         <BlockMath math="\lim_{x \to 1-} g(x) = 2, \quad \lim_{x \to 1+} g(x) = 1" />
                         <p>
-                            Theorem 1.3-1 より <InlineMath math="\lim_{x \to 1} g(x)" /> は存在しない。よって不連続である。
+                            Theorem 1.3-1 より <InlineMath math="\displaystyle \lim_{x \to 1} g(x)" /> は存在しない。よって不連続である。
                         </p>
                     </div>
                     <div>
@@ -83,7 +83,7 @@ export default function ContinuousFunctions() {
 
             <ContentBox type="remark" title="極限があっても連続とは限らない">
                 <p className="leading-relaxed">
-                    §1.3 で見たように、極限 <InlineMath math="\lim_{x \to a} f(x)" /> は <InlineMath math="f(a)" /> とは無関係に決まります。
+                    §1.3 で見たように、極限 <InlineMath math="\displaystyle \lim_{x \to a} f(x)" /> は <InlineMath math="f(a)" /> とは無関係に決まります。
                     穴あきの有理式 <InlineMath math="(x^2-1)/(x-1)" /> は <InlineMath math="x \to 1" /> で極限 2 を持ちますが、
                     <InlineMath math="x = 1" /> で定義しなければ連続ではありません。
                     「極限の計算が代入で済む」のは、連続だと分かっている関数に限った話です。
@@ -118,7 +118,7 @@ export default function ContinuousFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    連続性より <InlineMath math="\lim_{x \to a} f(x) = f(a)" />、<InlineMath math="\lim_{x \to a} g(x) = g(a)" />。
+                    連続性より <InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" />、<InlineMath math="\displaystyle \lim_{x \to a} g(x) = g(a)" />。
                     Proposition 1.3-1 を各演算に適用すれば (1)(2) を得る。
                 </p>
                 <p className="mt-2">
@@ -308,7 +308,7 @@ export default function ContinuousFunctions() {
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>
-                        点 <InlineMath math="a" /> での連続性は <InlineMath math="\lim_{x\to a} f(x) = f(a)" /> である（Definition 1.4-1）。
+                        点 <InlineMath math="a" /> での連続性は <InlineMath math="\displaystyle \lim_{x\to a} f(x) = f(a)" /> である（Definition 1.4-1）。
                     </li>
                     <li>連続関数の和・積・商（分母 <InlineMath math="\neq 0" />）・合成は再び連続である（Proposition 1.4-1）。</li>
                     <li>閉区間上の連続関数は最大値と最小値を取る（Theorem 1.4-1）。</li>

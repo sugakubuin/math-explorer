@@ -23,9 +23,9 @@ export default function Exercises3_2_Chapter2() {
 
                 <ExerciseProblem chapterId="2" number={2}>
                     <p>次の冪級数の収束半径を求めよ。（Proposition 2.3-2）</p>
-                    <p className="mt-2">(1) <InlineMath math="\sum_{n=0}^{\infty} \frac{n^2}{3^n} z^n" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\sum_{n=0}^{\infty} \frac{z^n}{n!}" /></p>
-                    <p className="mt-2">(3) <InlineMath math="\sum_{n=0}^{\infty} n!\, z^n" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{n=0}^{\infty} \frac{n^2}{3^n} z^n" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \sum_{n=0}^{\infty} \frac{z^n}{n!}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="\displaystyle \sum_{n=0}^{\infty} n!\, z^n" /></p>
                     <ExerciseSolution>
                         <p>いずれも係数 <InlineMath math="a_n" /> は十分大きな <InlineMath math="n" /> で <InlineMath math="0" /> でないので、Proposition 2.3-2 (3) の比判定を用いる。</p>
                         <p className="mt-4">(1) <InlineMath math="n \ge 1" /> で <InlineMath math="a_n = n^2/3^n" /> であり</p>
@@ -51,8 +51,8 @@ export default function Exercises3_2_Chapter2() {
 
                 <ExerciseProblem chapterId="2" number={4}>
                     <p>次の極限が存在するかどうかを調べ、存在する場合はその値を求めよ。（Definition 2.2-3）</p>
-                    <p className="mt-2">(1) <InlineMath math="\lim_{z \to 0} \frac{\overline{z}}{z}" /></p>
-                    <p className="mt-2">(2) <InlineMath math="\lim_{z \to 0} \frac{(\mathrm{Re}\, z)^2}{|z|}" /></p>
+                    <p className="mt-2">(1) <InlineMath math="\displaystyle \lim_{z \to 0} \frac{\overline{z}}{z}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \lim_{z \to 0} \frac{(\mathrm{Re}\, z)^2}{|z|}" /></p>
                     <ExerciseSolution>
                         <p>(1) 存在しない。<InlineMath math="z = t" />（<InlineMath math="t" /> は <InlineMath math="0" /> でない実数）として <InlineMath math="t \to 0" /> とすると値は常に <InlineMath math="1" /> であり、<InlineMath math="z = it" /> として <InlineMath math="t \to 0" /> とすると値は常に <InlineMath math="\overline{it}/(it) = -1" /> である。極限 <InlineMath math="\alpha" /> が存在すれば、<InlineMath math="\varepsilon = 1" /> に対する <InlineMath math="\delta" /> をとると、<InlineMath math="0 < |t| < \delta" /> のとき <InlineMath math="|1 - \alpha| < 1" /> かつ <InlineMath math="|-1 - \alpha| < 1" /> となり、<InlineMath math="2 = |1 - (-1)| \le |1 - \alpha| + |\alpha + 1| < 2" /> となって矛盾する。</p>
                         <p className="mt-4">(2) 存在して <InlineMath math="0" /> である。<InlineMath math="|\mathrm{Re}\, z| \le |z|" />（Proposition 1.2-1 (3)）より、<InlineMath math="z \neq 0" /> で</p>
@@ -84,7 +84,7 @@ export default function Exercises3_2_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>冪級数 <InlineMath math="f(z) = \sum_{n=1}^{\infty} \frac{z^n}{n^2}" /> の収束半径が <InlineMath math="1" /> であることを示せ。さらに、この級数は閉円板 <InlineMath math="\overline{D}(0, 1)" /> 上で一様収束し、<InlineMath math="f" /> は <InlineMath math="\overline{D}(0, 1)" /> 上で連続であることを示せ。（Theorem 2.2-2）</p>
+                    <p>冪級数 <InlineMath math="\displaystyle f(z) = \sum_{n=1}^{\infty} \frac{z^n}{n^2}" /> の収束半径が <InlineMath math="1" /> であることを示せ。さらに、この級数は閉円板 <InlineMath math="\overline{D}(0, 1)" /> 上で一様収束し、<InlineMath math="f" /> は <InlineMath math="\overline{D}(0, 1)" /> 上で連続であることを示せ。（Theorem 2.2-2）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="a_n = 1/n^2" /> について <InlineMath math="|a_n/a_{n+1}| = (n + 1)^2/n^2 \to 1" /> なので、Proposition 2.3-2 (3) より収束半径は <InlineMath math="1" /> である。</p>
                         <p className="mt-2"><InlineMath math="|z| \le 1" /> なら <InlineMath math="|z^n/n^2| \le 1/n^2" /> であり、<InlineMath math="\sum 1/n^2" /> は収束する。ワイエルシュトラスの M 判定法（Theorem 2.2-2）より、級数は <InlineMath math="\overline{D}(0, 1)" /> 上で一様収束する。部分和は多項式なので連続であり（Proposition 2.2-3）、Theorem 2.2-1 より一様極限 <InlineMath math="f" /> は <InlineMath math="\overline{D}(0, 1)" /> 上で連続である。とくに収束円の境界の各点でも級数は収束する。</p>
@@ -121,7 +121,7 @@ export default function Exercises3_2_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>冪級数 <InlineMath math="f(z) = \sum_{n=0}^{\infty} a_n z^n" /> の収束半径 <InlineMath math="R" /> が正で、<InlineMath math="f" /> が区間 <InlineMath math="(-R, R)" /> 上で実数値をとるとする。このとき、すべての係数 <InlineMath math="a_n" /> は実数であることを示せ。</p>
+                    <p>冪級数 <InlineMath math="\displaystyle f(z) = \sum_{n=0}^{\infty} a_n z^n" /> の収束半径 <InlineMath math="R" /> が正で、<InlineMath math="f" /> が区間 <InlineMath math="(-R, R)" /> 上で実数値をとるとする。このとき、すべての係数 <InlineMath math="a_n" /> は実数であることを示せ。</p>
                     <ExerciseSolution>
                         <p>Theorem 2.3-1 より、<InlineMath math="f" /> は <InlineMath math="D(0, R)" /> 上で何回でも複素微分可能であり、<InlineMath math="a_n = f^{(n)}(0)/n!" /> である。したがって、すべての <InlineMath math="n \ge 0" /> について「<InlineMath math="f^{(n)}" /> は <InlineMath math="(-R, R)" /> 上で実数値をとる」ことを示せばよい。</p>
                         <p className="mt-2"><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 0" /> は仮定である。<InlineMath math="f^{(n)}" /> が <InlineMath math="(-R, R)" /> 上で実数値をとるとし、<InlineMath math="x \in (-R, R)" /> とする。<InlineMath math="f^{(n)}" /> は <InlineMath math="x" /> で複素微分可能なので、複素数 <InlineMath math="h \to 0" /> に対する差分商の極限が存在し、とくに <InlineMath math="h" /> を <InlineMath math="0" /> でない実数に限って近づけても同じ極限 <InlineMath math="f^{(n+1)}(x)" /> に収束する。<InlineMath math="|h|" /> が十分小さければ <InlineMath math="x + h \in (-R, R)" /> であり、差分商</p>

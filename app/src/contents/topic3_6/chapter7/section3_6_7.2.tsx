@@ -40,15 +40,15 @@ export default function LagrangeMultipliers() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-1 (積分を指定した最小化)">
-                <p><InlineMath math="J[u] = \int_0^1u'^2\,dx" /> を、<InlineMath math="\int_0^1u\,dx = m" />、<InlineMath math="u(0) = u(1) = 0" /> のもとで最小化する。<InlineMath math="g = u" /> の E-L 方程式は <InlineMath math="0 = 1" /> で解をもたないので、どの <InlineMath math="u" /> も <InlineMath math="G" /> の停留関数でない。<InlineMath math="F - \lambda g = u'^2 - \lambda u" /> の E-L 方程式は <InlineMath math="2u'' = -\lambda" /> で、境界条件から <InlineMath math="u = \frac{\lambda}{4}x(1 - x)" /> である。<InlineMath math="\int_0^1x(1 - x)\,dx = \frac{1}{6}" /> なので、制約から <InlineMath math="\lambda = 24m" /> で</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1u'^2\,dx" /> を、<InlineMath math="\displaystyle \int_0^1u\,dx = m" />、<InlineMath math="u(0) = u(1) = 0" /> のもとで最小化する。<InlineMath math="g = u" /> の E-L 方程式は <InlineMath math="0 = 1" /> で解をもたないので、どの <InlineMath math="u" /> も <InlineMath math="G" /> の停留関数でない。<InlineMath math="F - \lambda g = u'^2 - \lambda u" /> の E-L 方程式は <InlineMath math="2u'' = -\lambda" /> で、境界条件から <InlineMath math="u = \frac{\lambda}{4}x(1 - x)" /> である。<InlineMath math="\displaystyle \int_0^1x(1 - x)\,dx = \frac{1}{6}" /> なので、制約から <InlineMath math="\lambda = 24m" /> で</p>
                 <BlockMath math="u = 6mx(1 - x)" />
-                <p>である。<InlineMath math="u' = 6m(1 - 2x)" /> から <InlineMath math="J[u] = 36m^2\int_0^1(1 - 2x)^2\,dx = 12m^2" /> である。これが実際に最小値であることは、次のように確かめられる。他の許容関数を <InlineMath math="u + w" /> とすると <InlineMath math="w(0) = w(1) = 0" />、<InlineMath math="\int_0^1w\,dx = 0" /> で、部分積分から <InlineMath math="\int_0^1u'w'\,dx = -\int_0^1u''w\,dx = 12m\int_0^1w\,dx = 0" /> なので</p>
+                <p>である。<InlineMath math="u' = 6m(1 - 2x)" /> から <InlineMath math="\displaystyle J[u] = 36m^2\int_0^1(1 - 2x)^2\,dx = 12m^2" /> である。これが実際に最小値であることは、次のように確かめられる。他の許容関数を <InlineMath math="u + w" /> とすると <InlineMath math="w(0) = w(1) = 0" />、<InlineMath math="\displaystyle \int_0^1w\,dx = 0" /> で、部分積分から <InlineMath math="\displaystyle \int_0^1u'w'\,dx = -\int_0^1u''w\,dx = 12m\int_0^1w\,dx = 0" /> なので</p>
                 <BlockMath math="J[u + w] = J[u] + \int_0^1w'^2\,dx \ge J[u]" />
                 <p>である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.2-2 (乗数法則が使えない例)">
-                <p>制約を <InlineMath math="G[u] = \int_0^1u'^2\,dx = 0" />、<InlineMath math="u(0) = u(1) = 0" /> とすると、<InlineMath math="u' = 0" /> から許容関数は <InlineMath math="u = 0" /> だけで、たとえば <InlineMath math="J[u] = \int_0^1u\,dx" /> は自明に <InlineMath math="u = 0" /> で最小になる。しかし <InlineMath math="u - \lambda u'^2" /> の E-L 方程式は <InlineMath math="1 + 2\lambda u'' = 0" /> で、<InlineMath math="u = 0" /> を代入すると <InlineMath math="1 = 0" /> となり、どの <InlineMath math="\lambda" /> でも成り立たない。原因は、<InlineMath math="\delta G[0; \eta] = 2\int 0 \cdot \eta'\,dx = 0" /> で、<InlineMath math="u = 0" /> が <InlineMath math="G" /> の停留関数であることにある。</p>
+                <p>制約を <InlineMath math="\displaystyle G[u] = \int_0^1u'^2\,dx = 0" />、<InlineMath math="u(0) = u(1) = 0" /> とすると、<InlineMath math="u' = 0" /> から許容関数は <InlineMath math="u = 0" /> だけで、たとえば <InlineMath math="\displaystyle J[u] = \int_0^1u\,dx" /> は自明に <InlineMath math="u = 0" /> で最小になる。しかし <InlineMath math="u - \lambda u'^2" /> の E-L 方程式は <InlineMath math="1 + 2\lambda u'' = 0" /> で、<InlineMath math="u = 0" /> を代入すると <InlineMath math="1 = 0" /> となり、どの <InlineMath math="\lambda" /> でも成り立たない。原因は、<InlineMath math="\delta G[0; \eta] = 2\int 0 \cdot \eta'\,dx = 0" /> で、<InlineMath math="u = 0" /> が <InlineMath math="G" /> の停留関数であることにある。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -44,8 +44,8 @@ export default function DominatedConvergence() {
                 <BlockMath math="\lim_{n \to \infty} \int_0^\infty \frac{n \sin(x/n)}{x(1 + x^2)} \, dx" />
                 <p>被積分関数を <InlineMath math="f_n(x)" /> とおく。</p>
                 <p>(収束) <InlineMath math="x > 0" /> を固定すると、<InlineMath math="t = x/n \to 0" /> で <InlineMath math="\sin t / t \to 1" /> なので、<InlineMath math="n \sin(x/n)/x \to 1" /> であり、<InlineMath math="f_n(x) \to 1/(1 + x^2)" /> である。</p>
-                <p>(優関数) <InlineMath math="|\sin t| \le |t|" /> より <InlineMath math="|n \sin(x/n)| \le x" /> なので、<InlineMath math="|f_n(x)| \le g(x) = 1/(1 + x^2)" /> である。<InlineMath math="g" /> は単調収束定理と Theorem 3.2-1 より <InlineMath math="\int_0^\infty g = \lim_n \arctan n = \pi/2 < \infty" /> で可積分である。</p>
-                <p>優収束定理より、極限は <InlineMath math="\int_0^\infty \frac{dx}{1 + x^2} = \frac{\pi}{2}" /> である。</p>
+                <p>(優関数) <InlineMath math="|\sin t| \le |t|" /> より <InlineMath math="|n \sin(x/n)| \le x" /> なので、<InlineMath math="|f_n(x)| \le g(x) = 1/(1 + x^2)" /> である。<InlineMath math="g" /> は単調収束定理と Theorem 3.2-1 より <InlineMath math="\displaystyle \int_0^\infty g = \lim_n \arctan n = \pi/2 < \infty" /> で可積分である。</p>
+                <p>優収束定理より、極限は <InlineMath math="\displaystyle \int_0^\infty \frac{dx}{1 + x^2} = \frac{\pi}{2}" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.6-2 (極限計算への応用)">
@@ -86,7 +86,7 @@ export default function DominatedConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.6-4 (有界収束定理の適用)">
-                <p><InlineMath math="[0, 1]" /> 上の <InlineMath math="f_n(x) = x^n" /> は <InlineMath math="0" /> に概収束し（Example 2.4-1）、<InlineMath math="|f_n| \le 1" /> である。<InlineMath math="\lambda([0, 1]) = 1 < \infty" /> なので、有界収束定理より <InlineMath math="\int_0^1 x^n \, dx \to 0" /> である。実際 <InlineMath math="\int_0^1 x^n \, dx = 1/(n + 1)" /> である。この列は <InlineMath math="[0, 1)" /> 上で一様収束しない（Example 2.5-2）ので、リーマン積分の一様収束の定理は使えない。</p>
+                <p><InlineMath math="[0, 1]" /> 上の <InlineMath math="f_n(x) = x^n" /> は <InlineMath math="0" /> に概収束し（Example 2.4-1）、<InlineMath math="|f_n| \le 1" /> である。<InlineMath math="\lambda([0, 1]) = 1 < \infty" /> なので、有界収束定理より <InlineMath math="\displaystyle \int_0^1 x^n \, dx \to 0" /> である。実際 <InlineMath math="\displaystyle \int_0^1 x^n \, dx = 1/(n + 1)" /> である。この列は <InlineMath math="[0, 1)" /> 上で一様収束しない（Example 2.5-2）ので、リーマン積分の一様収束の定理は使えない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -118,10 +118,10 @@ export default function DominatedConvergence() {
             </p>
 
             <ContentBox type="example" title="Example 3.6-5 (積分記号下の微分の計算)">
-                <p><InlineMath math="F(t) = \int_0^\infty e^{-x} \cos(tx) \, dx" />（<InlineMath math="t \in \mathbb{R}" />）とする。部分積分を2回行うと <InlineMath math="F(t) = \frac{1}{1 + t^2}" /> が得られる。</p>
+                <p><InlineMath math="\displaystyle F(t) = \int_0^\infty e^{-x} \cos(tx) \, dx" />（<InlineMath math="t \in \mathbb{R}" />）とする。部分積分を2回行うと <InlineMath math="F(t) = \frac{1}{1 + t^2}" /> が得られる。</p>
                 <p><InlineMath math="f(x, t) = e^{-x}\cos(tx)" /> について <InlineMath math="\partial_t f = -xe^{-x}\sin(tx)" /> であり、</p>
                 <BlockMath math="|\partial_t f(x, t)| \le g(x) = xe^{-x}" />
-                <p>である。<InlineMath math="\int_0^\infty xe^{-x} \, dx = 1" />（Example 3.3-5）なので <InlineMath math="g" /> は可積分であり、Theorem 3.6-2 より</p>
+                <p>である。<InlineMath math="\displaystyle \int_0^\infty xe^{-x} \, dx = 1" />（Example 3.3-5）なので <InlineMath math="g" /> は可積分であり、Theorem 3.6-2 より</p>
                 <BlockMath math="F'(t) = -\int_0^\infty xe^{-x}\sin(tx) \, dx" />
                 <p>である。一方 <InlineMath math="F(t) = (1 + t^2)^{-1}" /> を直接微分すると <InlineMath math="F'(t) = -2t/(1 + t^2)^2" /> なので、</p>
                 <BlockMath math="\int_0^\infty xe^{-x}\sin(tx) \, dx = \frac{2t}{(1 + t^2)^2}" />
@@ -133,7 +133,7 @@ export default function DominatedConvergence() {
             </p>
 
             <ContentBox type="remark" title="優関数の存在が本質的であること">
-                <p>Example 3.6-3 が示すように、各点収束だけでは積分の収束は保証されません。優関数の存在は、「質量が逃げない」ことを保証する条件です。ただし、優関数は必要条件ではありません。確率論では、より弱い<b>一様可積分性</b> <InlineMath math="\lim_{M \to \infty} \sup_n \int_{\{|f_n| > M\}} |f_n| = 0" /> を仮定すれば、有限測度空間で概収束（あるいは測度収束）から <InlineMath math="L^1" /> 収束が従うことが示されます（ヴィタリの収束定理、3-7 確率論I）。</p>
+                <p>Example 3.6-3 が示すように、各点収束だけでは積分の収束は保証されません。優関数の存在は、「質量が逃げない」ことを保証する条件です。ただし、優関数は必要条件ではありません。確率論では、より弱い<b>一様可積分性</b> <InlineMath math="\displaystyle \lim_{M \to \infty} \sup_n \int_{\{|f_n| > M\}} |f_n| = 0" /> を仮定すれば、有限測度空間で概収束（あるいは測度収束）から <InlineMath math="L^1" /> 収束が従うことが示されます（ヴィタリの収束定理、3-7 確率論I）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.6 のまとめ">

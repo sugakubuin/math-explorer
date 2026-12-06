@@ -8,41 +8,31 @@ export default function Exercises3_11_Chapter4() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="4" number={1}>
-                    <p>
-                        ベクトル <InlineMath math="v, w" /> に対する <b>ウェッジ積（外積）</b>（Definition 4.1-1）の定義を、交代化作用素 <InlineMath math="\mathrm{Alt}" /> とテンソル積を用いて記せ。
-                    </p>
+                    <p><InlineMath math="k" /> 重線形写像 <InlineMath math="f : V^k \to U" /> が交代的であることの定義を述べよ。また <InlineMath math="\Lambda^3 K^3" /> で、<InlineMath math="e_3 \wedge e_1 \wedge e_2" /> と <InlineMath math="e_2 \wedge e_1 \wedge e_3" /> を <InlineMath math="e_1 \wedge e_2 \wedge e_3" /> の定数倍で表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.1-1 より、<InlineMath math="n=2" /> の場合のウェッジ積は、
-                            <BlockMath math="v \wedge w = 2!\, \mathrm{Alt}(v \otimes w) = v \otimes w - w \otimes v" />
-                            である。
-                        </p>
+                        <p>ある <InlineMath math="i \neq j" /> について <InlineMath math="v_i = v_j" /> ならば <InlineMath math="f(v_1, \ldots, v_k) = 0" /> となるとき、<InlineMath math="f" /> は交代的であるという（Definition 4.1-1）。</p>
+                        <p className="mt-4">Proposition 4.1-2 より、因子を置換 <InlineMath math="\sigma" /> で並べ替えると <InlineMath math="\mathrm{sgn}(\sigma)" /> 倍になる。<InlineMath math="(e_3, e_1, e_2)" /> から <InlineMath math="(e_1, e_2, e_3)" /> へは隣り合う因子の入れ替え <InlineMath math="2" /> 回で移る（<InlineMath math="e_3" /> を右へ <InlineMath math="2" /> つ移す）ので</p>
+                        <BlockMath math="e_3 \wedge e_1 \wedge e_2 = (-1)^2\, e_1 \wedge e_2 \wedge e_3 = e_1 \wedge e_2 \wedge e_3" />
+                        <p>であり、<InlineMath math="e_2 \wedge e_1 \wedge e_3" /> は <InlineMath math="1" /> 回の入れ替えなので <InlineMath math="-e_1 \wedge e_2 \wedge e_3" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>
-                        三次元ベクトル空間 <InlineMath math="V" /> における <b>外積代数 <InlineMath math="\bigwedge(V)" /></b>（Definition 4.2-1）の全体の次元はいくつか。
-                    </p>
+                    <p><InlineMath math="\dim V = n" /> のとき <InlineMath math="\dim \Lambda^k V" /> を答えよ。また <InlineMath math="\Lambda^2 K^4" /> の基底を一つ書き下せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 4.2-1 より、外積代数全体の次元は <InlineMath math="2^m" /> （<InlineMath math="m = \dim V" />）である。
-                            <BlockMath math="\dim \bigwedge(V) = 2^3 = 8" />
-                            となる（Example 4.2-1 も参照）。
-                        </p>
+                        <p>Theorem 4.2-1 より <InlineMath math="\dim \Lambda^k V = \binom{n}{k}" />（<InlineMath math="k > n" /> では <InlineMath math="0" />）である。基底は増加列 <InlineMath math="i_1 < \cdots < i_k" /> に対する <InlineMath math="e_{i_1} \wedge \cdots \wedge e_{i_k}" /> で与えられるので、<InlineMath math="\Lambda^2 K^4" /> の基底として</p>
+                        <BlockMath math="\begin{aligned} &e_1 \wedge e_2,\ e_1 \wedge e_3,\ e_1 \wedge e_4, \\ &e_2 \wedge e_3,\ e_2 \wedge e_4,\ e_3 \wedge e_4 \end{aligned}" />
+                        <p>の <InlineMath math="\binom{4}{2} = 6" /> 個がとれる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={3}>
-                    <p>
-                        <InlineMath math="n" /> 次元ベクトル空間 <InlineMath math="V" /> 上の線形写像 <InlineMath math="f : V \to V" /> の <b>行列式 <InlineMath math="\det(f)" /></b>（Definition 4.3-1）は、基底のウェッジ積を用いてどのように定義されるか。
-                    </p>
+                    <p><InlineMath math="n" /> 次元空間 <InlineMath math="V" /> の線形変換 <InlineMath math="f" /> の行列式を、<InlineMath math="n" /> 次外積空間を用いて定義せよ。また <InlineMath math="f(e_1) = 3e_1 + e_2" />、<InlineMath math="f(e_2) = 2e_1 + 4e_2" /> で定まる <InlineMath math="f : K^2 \to K^2" /> の行列式を、ウェッジ積を計算して求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.3-1 より、基底 <InlineMath math="\{e_1, \ldots, e_n\}" /> に対して、
-                            <BlockMath math="f(e_1) \wedge \cdots \wedge f(e_n) = \det(f) \cdot (e_1 \wedge \cdots \wedge e_n)" />
-                            を満たすスカラー <InlineMath math="\det(f)" /> として定義される。
-                        </p>
+                        <p><InlineMath math="\Lambda^n V" /> は <InlineMath math="1" /> 次元なので、誘導写像 <InlineMath math="\Lambda^n f" /> はスカラー倍写像であり、その倍率を <InlineMath math="\det f" /> と定める。すなわち <InlineMath math="f(e_1) \wedge \cdots \wedge f(e_n) = \det f \cdot e_1 \wedge \cdots \wedge e_n" /> である（Definition 4.3-2）。</p>
+                        <p className="mt-4"><InlineMath math="e_1 \wedge e_1 = e_2 \wedge e_2 = 0" />、<InlineMath math="e_2 \wedge e_1 = -e_1 \wedge e_2" /> より</p>
+                        <BlockMath math="\begin{aligned} (3e_1 + e_2) \wedge (2e_1 + 4e_2) &= 12\, e_1 \wedge e_2 + 2\, e_2 \wedge e_1 \\ &= 10\, e_1 \wedge e_2 \end{aligned}" />
+                        <p>なので <InlineMath math="\det f = 10" /> である（<InlineMath math="3 \cdot 4 - 2 \cdot 1 = 10" /> と一致）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,66 +41,55 @@ export default function Exercises3_11_Chapter4() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="4" number={4}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> の標準基底を <InlineMath math="e_1, e_2" /> とし、ベクトル <InlineMath math="v = 2e_1 + e_2, \ w = e_1 - 3e_2" /> とする。ウェッジ積 <InlineMath math="v \wedge w" /> を計算し、基底 <InlineMath math="e_1 \wedge e_2" /> のスカラー倍として求めよ。
-                    </p>
+                    <p><InlineMath math="\Lambda^3 K^3" /> において</p>
+                    <BlockMath math="(e_1 + 2e_2) \wedge (e_2 + e_3) \wedge (e_1 + e_3)" />
+                    <p>を <InlineMath math="e_1 \wedge e_2 \wedge e_3" /> の定数倍で表し、その定数が <InlineMath math="3" /> つのベクトルを列に並べた行列の行列式に等しいことを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            ウェッジ積の双線形性と反対称性（<InlineMath math="e_i \wedge e_i = 0, \ e_2 \wedge e_1 = -e_1 \wedge e_2" />）を用いて展開する（Example 4.2-2 参照）。
-                        </p>
-                        <BlockMath math="\begin{aligned} (2e_1 + e_2) \wedge (e_1 - 3e_2) &= 2(e_1 \wedge e_1) - 6(e_1 \wedge e_2) + (e_2 \wedge e_1) - 3(e_2 \wedge e_2) \\ &= 0 - 6(e_1 \wedge e_2) - (e_1 \wedge e_2) + 0 \\ &= -7 e_1 \wedge e_2 \end{aligned}" />
-                        <p>
-                            よって <InlineMath math="-7 e_1 \wedge e_2" /> である。
-                        </p>
+                        <p>まず <InlineMath math="e_2 \wedge e_2 = 0" /> より</p>
+                        <BlockMath math="\begin{aligned} (e_1 + 2e_2) \wedge (e_2 + e_3) &= e_1 \wedge e_2 + e_1 \wedge e_3 \\ &\quad + 2e_2 \wedge e_3 \end{aligned}" />
+                        <p>である。これに <InlineMath math="e_1 + e_3" /> を掛けると、同じ因子を含む項は <InlineMath math="0" /> なので、残るのは <InlineMath math="e_1 \wedge e_2 \wedge e_3" /> と <InlineMath math="2e_2 \wedge e_3 \wedge e_1" /> だけである。<InlineMath math="e_2 \wedge e_3 \wedge e_1 = e_1 \wedge e_2 \wedge e_3" />（巡回置換、符号 <InlineMath math="+1" />）なので、結果は <InlineMath math="3\, e_1 \wedge e_2 \wedge e_3" /> である。</p>
+                        <p className="mt-4">一方、第 <InlineMath math="1" /> 行で展開すると</p>
+                        <BlockMath math="\det \begin{pmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} = 1 \cdot 1 - 0 + 1 \cdot 2 = 3" />
+                        <p>であり、一致する（Definition 4.3-2、Theorem 4.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^3" /> において、三つのベクトル <InlineMath math="v_1, v_2, v_3" /> が線形従属（一次従属）であるとき、それらのウェッジ積 <InlineMath math="v_1 \wedge v_2 \wedge v_3" /> はどのような値になるか。理由とともに述べよ（Proposition 4.1-2 参照）。
-                    </p>
+                    <p><InlineMath math="f : K^3 \to K^3" /> の標準基底に関する表現行列を</p>
+                    <BlockMath math="A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}" />
+                    <p>とする。<InlineMath math="\Lambda^2 f(e_1 \wedge e_2)" /> を、ウェッジ積の直接計算と <InlineMath math="2" /> 次小行列式の両方で求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Proposition 4.1-2 より、ウェッジ積は <InlineMath math="0" /> となる。
-                        </p>
-                        <p>
-                            理由は、線形従属性よりあるベクトルが他のベクトルの線形結合として表され、展開した際に同じベクトルが2つ以上含まれる項が必ず現れるためである（Example 4.1-2 参照）。
-                        </p>
+                        <p>直接計算：<InlineMath math="f(e_1) = e_1 + e_3" />、<InlineMath math="f(e_2) = e_2" /> なので（Definition 4.3-1）</p>
+                        <BlockMath math="\begin{aligned} \Lambda^2 f(e_1 \wedge e_2) &= (e_1 + e_3) \wedge e_2 \\ &= e_1 \wedge e_2 - e_2 \wedge e_3 \end{aligned}" />
+                        <p>である。</p>
+                        <p className="mt-4">小行列式：Proposition 4.3-2 より、<InlineMath math="e_I" /> の係数は <InlineMath math="A" /> の行 <InlineMath math="I" />・列 <InlineMath math="\{1, 2\}" /> の小行列式である。</p>
+                        <BlockMath math="\begin{aligned} I = \{1, 2\} &: \det \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = 1, \\ I = \{1, 3\} &: \det \begin{pmatrix} 1 & 0 \\ 1 & 0 \end{pmatrix} = 0, \\ I = \{2, 3\} &: \det \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \end{aligned}" />
+                        <p>となり、直接計算と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={6}>
-                    <p>
-                        線形写像 <InlineMath math="f : \mathbb{R}^2 \to \mathbb{R}^2" /> の標準基底に関する行列が <InlineMath math="A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}" /> であるとする。交代形式 <InlineMath math="\omega = e^1 \wedge e^2" /> の <b>プルバック</b> <InlineMath math="f^* \omega" /> を計算せよ。
-                    </p>
+                    <p>行列</p>
+                    <BlockMath math="A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{pmatrix}" />
+                    <p>の階数を、小行列式を用いて求めよ。（Corollary 4.3-1）</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 4.4-1 より、自己準同型のプルバックは行列式倍となる。
-                        </p>
-                        <BlockMath math="\det(A) = 1 \times 4 - 2 \times 3 = -2" />
-                        <p>
-                            したがって、<InlineMath math="f^* \omega = \det(f) \omega = -2 e^1 \wedge e^2" /> である（Example 4.4-2 も参照）。
-                        </p>
+                        <p>Corollary 4.3-1 より、階数は <InlineMath math="0" /> でない小行列式の最大次数である。<InlineMath math="3" /> 次の小行列式は <InlineMath math="\det A" /> だけで、第 <InlineMath math="1" /> 行で展開すると</p>
+                        <BlockMath math="\begin{aligned} \det A &= 1(4 - 0) - 2(2 - 6) + 3(0 - 4) \\ &= 4 + 8 - 12 = 0 \end{aligned}" />
+                        <p>である。一方、第 <InlineMath math="1, 3" /> 行・第 <InlineMath math="1, 2" /> 列の <InlineMath math="2" /> 次小行列式は</p>
+                        <BlockMath math="\det \begin{pmatrix} 1 & 2 \\ 1 & 0 \end{pmatrix} = -2 \neq 0" />
+                        <p>なので、<InlineMath math="\mathrm{rank}\, A = 2" /> である。第 <InlineMath math="2" /> 行が第 <InlineMath math="1" /> 行の <InlineMath math="2" /> 倍であることとも整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>
-                        写像 <InlineMath math="f : \mathbb{R}^2 \to \mathbb{R}^3" /> を <InlineMath math="f(e_1) = f_1, f(e_2) = f_2" /> で定義する。
-                        <InlineMath math="\mathbb{R}^3" /> の 2次形式 <InlineMath math="\omega = f^2 \wedge f^3" /> に対するプルバック <InlineMath math="f^* \omega" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="f : \mathbb{R}^2 \to \mathbb{R}^3" />、<InlineMath math="f(x, y) = (x + y, x - y, 2x)" /> とする。プルバック <InlineMath math="f^*(e^1 \wedge e^2)" />、<InlineMath math="f^*(e^1 \wedge e^3)" />、<InlineMath math="f^*(e^2 \wedge e^3)" /> を <InlineMath math="e^1 \wedge e^2" /> の定数倍で表せ。また、<InlineMath math="f^*(e^1 \wedge e^2)" /> の値を <InlineMath math="(f^*\omega)(e_1, e_2) = \omega(f(e_1), f(e_2))" /> で検算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.4-1 のプルバックの定義、または代数準同型性（Proposition 4.4-1）を用いて計算する（Example 4.4-1 参照）。
-                        </p>
-                        <BlockMath math="f^*(f^2 \wedge f^3) = f^* f^2 \wedge f^* f^3" />
-                        <p>
-                            ここで、<InlineMath math="f^* f^2(e_1) = f^2(f(e_1)) = f^2(f_1) = 0" />, <InlineMath math="f^* f^2(e_2) = f^2(f(e_2)) = f^2(f_2) = 1" /> より <InlineMath math="f^* f^2 = e^2" />。
-                            また、<InlineMath math="f^* f^3(e_1) = f^3(f_1) = 0" />, <InlineMath math="f^* f^3(e_2) = f^3(f_2) = 0" /> より <InlineMath math="f^* f^3 = 0" />。
-                        </p>
-                        <p>
-                            よって <InlineMath math="f^* \omega = e^2 \wedge 0 = 0" /> となる。
-                        </p>
+                        <p><InlineMath math="f^*e^i = e^i \circ f" /> より <InlineMath math="f^*e^1 = e^1 + e^2" />、<InlineMath math="f^*e^2 = e^1 - e^2" />、<InlineMath math="f^*e^3 = 2e^1" /> である。Definition 4.4-2 より</p>
+                        <BlockMath math="\begin{aligned} f^*(e^1 \wedge e^2) &= (e^1 + e^2) \wedge (e^1 - e^2) = -2\, e^1 \wedge e^2, \\ f^*(e^1 \wedge e^3) &= (e^1 + e^2) \wedge 2e^1 = -2\, e^1 \wedge e^2, \\ f^*(e^2 \wedge e^3) &= (e^1 - e^2) \wedge 2e^1 = 2\, e^1 \wedge e^2 \end{aligned}" />
+                        <p>である（<InlineMath math="e^2 \wedge e^1 = -e^1 \wedge e^2" /> を使った）。</p>
+                        <p className="mt-4">検算：<InlineMath math="f(e_1) = (1, 1, 2)" />、<InlineMath math="f(e_2) = (1, -1, 0)" /> なので、Theorem 4.4-1 と Proposition 4.4-1 より</p>
+                        <BlockMath math="(e^1 \wedge e^2)(f(e_1), f(e_2)) = 1 \cdot (-1) - 1 \cdot 1 = -2" />
+                        <p>であり、<InlineMath math="(-2\, e^1 \wedge e^2)(e_1, e_2) = -2" /> と一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -119,70 +98,40 @@ export default function Exercises3_11_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p>
-                        ウェッジ積の <b>反対称性</b> <InlineMath math="v \wedge w = -w \wedge v" /> が成り立つことを、交代化作用素の性質を用いて証明せよ（Proposition 4.1-1 の証明を参照）。
-                    </p>
+                    <p><InlineMath math="V" /> を有限次元ベクトル空間とする。<InlineMath math="v_1, \ldots, v_k \in V" /> が一次独立であるための必要十分条件は <InlineMath math="v_1 \wedge \cdots \wedge v_k \neq 0" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            まず 2次ウェッジ積の定義より、任意の <InlineMath math="u \in V" /> に対して
-                            <BlockMath math="u \wedge u = 2!\, \mathrm{Alt}(u \otimes u)" />
-                            は 0 である。
-                        </p>
-                        <p>
-                            ここで、<InlineMath math="u = v + w" /> と置いてウェッジ積をとると、線形性より
-                            <BlockMath math="(v + w) \wedge (v + w) = v \wedge v + v \wedge w + w \wedge v + w \wedge w = 0" />
-                            となる。
-                        </p>
-                        <p>
-                            ここで <InlineMath math="v \wedge v = 0" /> および <InlineMath math="w \wedge w = 0" /> であることから、
-                            <BlockMath math="v \wedge w + w \wedge v = 0 \implies v \wedge w = -w \wedge v" />
-                            が得られる。
-                        </p>
+                        <p><InlineMath math="v_1, \ldots, v_k" /> が一次従属なら、<InlineMath math="v_1 \wedge \cdots \wedge v_k = 0" /> である（Proposition 4.1-2 (3)）。対偶をとれば、<InlineMath math="v_1 \wedge \cdots \wedge v_k \neq 0" /> なら一次独立である。</p>
+                        <p className="mt-4">逆に一次独立なら、<InlineMath math="v_1, \ldots, v_k" /> を <InlineMath math="V" /> の基底 <InlineMath math="v_1, \ldots, v_n" /> に延長できる。この基底に Theorem 4.2-1 を適用すると、増加列 <InlineMath math="(1, 2, \ldots, k)" /> に対応する <InlineMath math="v_1 \wedge \cdots \wedge v_k" /> は <InlineMath math="\Lambda^k V" /> の基底の元であり、<InlineMath math="0" /> でない。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={9}>
-                    <p>
-                        線形写像の行列式に関する積の公式 <b><InlineMath math="\det(f \circ g) = \det(f)\det(g)" /></b> が成立することを、ウェッジ積の定義を用いて証明せよ（Corollary 4.3-1）。
-                    </p>
+                    <p><InlineMath math="V" /> を有限次元ベクトル空間、<InlineMath math="v \in V" /> を <InlineMath math="0" /> でないベクトル、<InlineMath math="\omega \in \Lambda^2 V" /> とする。<InlineMath math="v \wedge \omega = 0" /> であるための必要十分条件は、ある <InlineMath math="w \in V" /> により <InlineMath math="\omega = v \wedge w" /> と書けることであることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            前節の定義に従い、<InlineMath math="n" /> 次のウェッジ積空間 <InlineMath math="\bigwedge^n(V)" /> の元に対して線形写像の作用を考える。
-                        </p>
-                        <p>
-                            基底を <InlineMath math="\omega_0 = e_1 \wedge \cdots \wedge e_n" /> とすると、
-                            <BlockMath math="\det(f \circ g) \omega_0 = (f \circ g)(e_1) \wedge \cdots \wedge (f \circ g)(e_n)" />
-                        </p>
-                        <p>
-                            右辺は <InlineMath math="f(g(e_1)) \wedge \cdots \wedge f(g(e_n))" /> と書ける。
-                            スカラー倍の性質により、<InlineMath math="g" /> の行列式の定義、すなわち <InlineMath math="g(e_1) \wedge \cdots \wedge g(e_n) = \det(g) \omega_0" /> を用いると、
-                            <BlockMath math="\begin{aligned} f(g(e_1)) \wedge \cdots \wedge f(g(e_n)) &= \det(f) \cdot (g(e_1) \wedge \cdots \wedge g(e_n)) \\ &= \det(f) (\det(g) \omega_0) \\ &= (\det(f)\det(g)) \omega_0 \end{aligned}" />
-                        </p>
-                        <p>
-                            したがって <InlineMath math="\det(f \circ g) = \det(f)\det(g)" /> が示された。
-                        </p>
+                        <p><InlineMath math="\omega = v \wedge w" /> なら、<InlineMath math="v \wedge \omega = v \wedge v \wedge w" /> は等しい因子を含むので <InlineMath math="0" /> である（Proposition 4.1-2）。</p>
+                        <p className="mt-4">逆を示す。<InlineMath math="e_1 = v" /> として <InlineMath math="V" /> の基底 <InlineMath math="e_1, \ldots, e_n" /> をとる（<InlineMath math="n = 1" /> なら <InlineMath math="\Lambda^2 V = 0" /> で <InlineMath math="\omega = 0 = v \wedge 0" />）。Theorem 4.2-1 より <InlineMath math="\displaystyle \omega = \sum_{i < j} c_{ij}\, e_i \wedge e_j" /> と書ける。<InlineMath math="e_1 \wedge e_1 \wedge e_j = 0" /> なので</p>
+                        <BlockMath math="v \wedge \omega = \sum_{1 < i < j} c_{ij}\, e_1 \wedge e_i \wedge e_j" />
+                        <p>である。右辺の <InlineMath math="e_1 \wedge e_i \wedge e_j" />（<InlineMath math="1 < i < j" />）は <InlineMath math="\Lambda^3 V" /> の相異なる基底の元なので（Theorem 4.2-1）、<InlineMath math="v \wedge \omega = 0" /> から <InlineMath math="c_{ij} = 0" />（<InlineMath math="1 < i < j" />）を得る。よって</p>
+                        <BlockMath math="\omega = \sum_{j > 1} c_{1j}\, e_1 \wedge e_j = v \wedge \Bigl(\sum_{j > 1} c_{1j} e_j\Bigr)" />
+                        <p>であり、<InlineMath math="\displaystyle w = \sum_{j > 1} c_{1j} e_j" /> とおけばよい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={10}>
-                    <p>
-                        <InlineMath math="V" /> を <InlineMath math="m" /> 次元空間、<InlineMath math="W" /> を <InlineMath math="n" /> 次元空間とする。線形写像 <InlineMath math="f : V \to W" /> に対して、プルバック <InlineMath math="f^* : \bigwedge^k(W^*) \to \bigwedge^k(V^*)" /> が well-defined であることを、写像の構成に基づいて簡潔に説明せよ。
-                    </p>
+                    <p><InlineMath math="A" /> を <InlineMath math="m" /> 次正方行列、<InlineMath math="B" /> を <InlineMath math="(n - m)" /> 次正方行列、<InlineMath math="C" /> を <InlineMath math="m \times (n - m)" /> 行列とするとき、</p>
+                    <BlockMath math="\det \begin{pmatrix} A & C \\ O & B \end{pmatrix} = \det A \cdot \det B" />
+                    <p>が成り立つことを、外積を用いて証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 4.4-1 より、<InlineMath math="f^* \omega" /> はベクトル <InlineMath math="v_1, \ldots, v_k \in V" /> を入力とし、スカラー
-                            <BlockMath math="\omega(f(v_1), \ldots, f(v_k))" />
-                            を返す写像である。
-                        </p>
-                        <p>
-                            ここで、<InlineMath math="f" /> は線形であり、<InlineMath math="\omega" /> は多重線形かつ交代的な形式（交代テンソル）であるため、
-                            合成写像としての <InlineMath math="f^* \omega" /> もまた、各 <InlineMath math="v_i" /> について線形であり、変数を入れ替えると符号が反転するという「交代性」を継承する。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="f^* \omega" /> は確かに <InlineMath math="\bigwedge^k(V^*)" /> の元となり、プルバックは交代形式の空間の間の写像として適切に定まっている。
-                        </p>
+                        <p>左辺の行列を <InlineMath math="M" /> とし、<InlineMath math="f(x) = Mx" /> とする。<InlineMath math="K^n" /> の標準基底 <InlineMath math="e_1, \ldots, e_n" /> について <InlineMath math="U = \langle e_1, \ldots, e_m \rangle" /> とおく。<InlineMath math="M" /> の形から</p>
+                        <BlockMath math="\begin{aligned} f(e_j) &= \sum_{i \leq m} a_{ij} e_i \quad (j \leq m), \\ f(e_{m + l}) &= u_l + \sum_{k} b_{kl}\, e_{m + k} \quad (u_l \in U) \end{aligned}" />
+                        <p>である。まず <InlineMath math="f(e_1), \ldots, f(e_m)" /> は <InlineMath math="U" /> の元で、<InlineMath math="U" /> 上の写像としての表現行列は <InlineMath math="A" /> なので、Definition 4.3-2 を <InlineMath math="U" /> に適用して</p>
+                        <BlockMath math="f(e_1) \wedge \cdots \wedge f(e_m) = \det A \cdot e_1 \wedge \cdots \wedge e_m" />
+                        <p>である（<InlineMath math="\Lambda^m U \to \Lambda^m K^n" /> は Theorem 4.2-1 より基底を基底の一部に移す）。</p>
+                        <p className="mt-4">次に、<InlineMath math="\omega = e_1 \wedge \cdots \wedge e_m" /> と <InlineMath math="u \in U" /> について <InlineMath math="\omega \wedge u" /> は、<InlineMath math="u" /> を展開すると各項が等しい因子を含むので <InlineMath math="0" /> である。よって <InlineMath math="f(e_{m + l})" /> の <InlineMath math="U" /> 成分 <InlineMath math="u_l" /> は多重線形性で展開した結果に寄与せず、<InlineMath math="\displaystyle w_l = \sum_k b_{kl}\, e_{m + k}" /> として</p>
+                        <BlockMath math="\begin{aligned} &\det M \cdot e_1 \wedge \cdots \wedge e_n \\ &\quad = \det A \cdot \omega \wedge f(e_{m + 1}) \wedge \cdots \wedge f(e_n) \\ &\quad = \det A \cdot \omega \wedge w_1 \wedge \cdots \wedge w_{n - m} \end{aligned}" />
+                        <p>となる（第 <InlineMath math="1" /> の等号は <InlineMath math="\det M \cdot e_1 \wedge \cdots \wedge e_n = f(e_1) \wedge \cdots \wedge f(e_n)" /> に前段の結果を代入したもの）。最後に <InlineMath math="w_1 \wedge \cdots \wedge w_{n - m}" /> を Theorem 4.3-2 の証明と同様に展開すると、<InlineMath math="\det B \cdot e_{m + 1} \wedge \cdots \wedge e_n" /> に等しい（<InlineMath math="B" /> を表現行列とする <InlineMath math="\langle e_{m + 1}, \ldots, e_n \rangle" /> 上の写像に Definition 4.3-2 を適用してもよい）。したがって <InlineMath math="\det M \cdot e_1 \wedge \cdots \wedge e_n = \det A \det B \cdot e_1 \wedge \cdots \wedge e_n" /> であり、<InlineMath math="e_1 \wedge \cdots \wedge e_n \neq 0" /> から主張を得る。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

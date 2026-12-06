@@ -11,7 +11,7 @@ export default function Exercises3_7_Chapter1() {
                     <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> の定義（コルモゴロフの公理）を述べよ。また、公理から <InlineMath math="P(\emptyset) = 0" /> と <InlineMath math="P(A^c) = 1 - P(A)" /> を導け。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathcal{F}" /> は <InlineMath math="\Omega" /> 上の <InlineMath math="\sigma" />-加法族（<InlineMath math="\Omega" /> を含み、補集合と可算和で閉じた族）であり、<InlineMath math="P : \mathcal{F} \to [0,1]" /> は <InlineMath math="P(\Omega) = 1" /> と <InlineMath math="\sigma" />-加法性（互いに素な <InlineMath math="A_n \in \mathcal{F}" /> について <InlineMath math="P(\bigcup A_n) = \sum P(A_n)" />）を満たす関数である（Definition 1.2-1、Definition 1.3-1）。</p>
-                        <p className="mt-4"><InlineMath math="A_n = \emptyset" />（すべての <InlineMath math="n" />）は互いに素なので、<InlineMath math="P(\emptyset) = \sum_{n=1}^\infty P(\emptyset)" /> である。右辺が有限な値 <InlineMath math="P(\emptyset) \in [0,1]" /> に収束するのは <InlineMath math="P(\emptyset) = 0" /> のときに限る。</p>
+                        <p className="mt-4"><InlineMath math="A_n = \emptyset" />（すべての <InlineMath math="n" />）は互いに素なので、<InlineMath math="\displaystyle P(\emptyset) = \sum_{n=1}^\infty P(\emptyset)" /> である。右辺が有限な値 <InlineMath math="P(\emptyset) \in [0,1]" /> に収束するのは <InlineMath math="P(\emptyset) = 0" /> のときに限る。</p>
                         <p className="mt-4">次に、<InlineMath math="A_1 = A" />、<InlineMath math="A_2 = A^c" />、<InlineMath math="A_n = \emptyset" />（<InlineMath math="n \ge 3" />）は互いに素で和が <InlineMath math="\Omega" /> なので、<InlineMath math="1 = P(\Omega) = P(A) + P(A^c)" /> となる。よって <InlineMath math="P(A^c) = 1 - P(A)" /> である（Proposition 1.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -28,13 +28,13 @@ export default function Exercises3_7_Chapter1() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>事象列の上極限 <InlineMath math="\limsup_n A_n" /> と下極限 <InlineMath math="\liminf_n A_n" /> の定義を述べよ。また、<InlineMath math="\mathbb{R}" /> の部分集合の列</p>
+                    <p>事象列の上極限 <InlineMath math="\displaystyle \limsup_n A_n" /> と下極限 <InlineMath math="\displaystyle \liminf_n A_n" /> の定義を述べよ。また、<InlineMath math="\mathbb{R}" /> の部分集合の列</p>
                     <BlockMath math="A_n = \begin{cases} [1/n,\ 2] & (n \text{ が偶数}) \\ [-1/n,\ 0] & (n \text{ が奇数}) \end{cases}" />
                     <p>の上極限と下極限を求めよ。</p>
                     <ExerciseSolution>
-                        <p>定義は <InlineMath math="\limsup_n A_n = \bigcap_{n} \bigcup_{k \ge n} A_k" />、<InlineMath math="\liminf_n A_n = \bigcup_{n} \bigcap_{k \ge n} A_k" /> である。前者は無限個の <InlineMath math="A_k" /> に属する点の集合、後者はある番号から先のすべての <InlineMath math="A_k" /> に属する点の集合である（Definition 1.1-4）。</p>
-                        <p className="mt-4">上極限：<InlineMath math="x \in (0, 2]" /> なら、<InlineMath math="1/k \le x" /> となる偶数 <InlineMath math="k" /> は無限個あるので <InlineMath math="x" /> は上極限に属する。<InlineMath math="x = 0" /> はすべての奇数番目の <InlineMath math="A_k" /> に属する。<InlineMath math="x < 0" /> なら、<InlineMath math="-1/k \le x" /> となる <InlineMath math="k" /> は有限個しかなく、偶数番目には属さない。<InlineMath math="x > 2" /> はどの <InlineMath math="A_k" /> にも属さない。よって <InlineMath math="\limsup_n A_n = [0, 2]" /> である。</p>
-                        <p className="mt-4">下極限：偶数番目の集合はすべて <InlineMath math="(0, 2]" /> に、奇数番目の集合はすべて <InlineMath math="[-1, 0]" /> に含まれ、この 2 つは交わらない。ある番号から先のすべての <InlineMath math="A_k" /> に属するには偶数番目と奇数番目の両方に属する必要があるので、そのような点はない。よって <InlineMath math="\liminf_n A_n = \emptyset" /> である。</p>
+                        <p>定義は <InlineMath math="\displaystyle \limsup_n A_n = \bigcap_{n} \bigcup_{k \ge n} A_k" />、<InlineMath math="\displaystyle \liminf_n A_n = \bigcup_{n} \bigcap_{k \ge n} A_k" /> である。前者は無限個の <InlineMath math="A_k" /> に属する点の集合、後者はある番号から先のすべての <InlineMath math="A_k" /> に属する点の集合である（Definition 1.1-4）。</p>
+                        <p className="mt-4">上極限：<InlineMath math="x \in (0, 2]" /> なら、<InlineMath math="1/k \le x" /> となる偶数 <InlineMath math="k" /> は無限個あるので <InlineMath math="x" /> は上極限に属する。<InlineMath math="x = 0" /> はすべての奇数番目の <InlineMath math="A_k" /> に属する。<InlineMath math="x < 0" /> なら、<InlineMath math="-1/k \le x" /> となる <InlineMath math="k" /> は有限個しかなく、偶数番目には属さない。<InlineMath math="x > 2" /> はどの <InlineMath math="A_k" /> にも属さない。よって <InlineMath math="\displaystyle \limsup_n A_n = [0, 2]" /> である。</p>
+                        <p className="mt-4">下極限：偶数番目の集合はすべて <InlineMath math="(0, 2]" /> に、奇数番目の集合はすべて <InlineMath math="[-1, 0]" /> に含まれ、この 2 つは交わらない。ある番号から先のすべての <InlineMath math="A_k" /> に属するには偶数番目と奇数番目の両方に属する必要があるので、そのような点はない。よって <InlineMath math="\displaystyle \liminf_n A_n = \emptyset" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -47,7 +47,7 @@ export default function Exercises3_7_Chapter1() {
                     <BlockMath math="P\Big(\bigcap_{k=1}^n A_k\Big) \ge 1 - \sum_{k=1}^n P(A_k^c)" />
                     <p>を示せ。また、<InlineMath math="P(A) = 0.9" />、<InlineMath math="P(B) = 0.8" /> のとき <InlineMath math="P(A \cap B)" /> のとりうる値の範囲を求めよ。</p>
                     <ExerciseSolution>
-                        <p>ド・モルガンの法則より <InlineMath math="\big(\bigcap_k A_k\big)^c = \bigcup_k A_k^c" /> である。余事象の公式と劣加法性（Proposition 1.3-1 (3)(6)）から</p>
+                        <p>ド・モルガンの法則より <InlineMath math="\displaystyle \big(\bigcap_k A_k\big)^c = \bigcup_k A_k^c" /> である。余事象の公式と劣加法性（Proposition 1.3-1 (3)(6)）から</p>
                         <BlockMath math="\begin{aligned} P\Big(\bigcap_k A_k\Big) &= 1 - P\Big(\bigcup_k A_k^c\Big) \\ &\ge 1 - \sum_k P(A_k^c) \end{aligned}" />
                         <p>を得る。</p>
                         <p className="mt-4">後半：上の不等式から <InlineMath math="P(A \cap B) \ge 1 - 0.1 - 0.2 = 0.7" /> である。また単調性から <InlineMath math="P(A \cap B) \le P(B) = 0.8" /> である。<InlineMath math="[0,1]" /> 上の一様な確率で <InlineMath math="A = [0, 0.9]" /> とし、<InlineMath math="B = [0.2, 1]" /> なら <InlineMath math="P(A \cap B) = 0.7" />、<InlineMath math="B = [0, 0.8]" /> なら <InlineMath math="P(A \cap B) = 0.8" /> となり、<InlineMath math="B = [c, c + 0.8]" />（<InlineMath math="0.1 \le c \le 0.2" />）とすれば <InlineMath math="A \cap B = [c, 0.9]" /> で <InlineMath math="P(A \cap B) = 0.9 - c" /> となるので、その間のすべての値もとる。よって範囲は <InlineMath math="[0.7, 0.8]" /> である。</p>
@@ -59,7 +59,7 @@ export default function Exercises3_7_Chapter1() {
                     <ExerciseSolution>
                         <p>余事象は「<InlineMath math="n" /> 人の誕生日がすべて異なる」で、その元の個数は <InlineMath math="365 \cdot 364 \cdots (365 - n + 1)" /> である。よって</p>
                         <BlockMath math="p_n = 1 - \prod_{k=0}^{n-1} \frac{365 - k}{365}" />
-                        <p>である（Proposition 1.3-1 (3)）。<InlineMath math="n = 23" /> で積を計算すると <InlineMath math="\prod_{k=0}^{22}(365-k)/365 \approx 0.4927" /> なので、<InlineMath math="p_{23} \approx 0.5073 > 1/2" /> である。</p>
+                        <p>である（Proposition 1.3-1 (3)）。<InlineMath math="n = 23" /> で積を計算すると <InlineMath math="\displaystyle \prod_{k=0}^{22}(365-k)/365 \approx 0.4927" /> なので、<InlineMath math="p_{23} \approx 0.5073 > 1/2" /> である。</p>
                         <p className="mt-4">手計算で確かめるには、<InlineMath math="1 - x \le e^{-x}" /> を使って</p>
                         <BlockMath math="\prod_{k=0}^{22}\Big(1 - \frac{k}{365}\Big) \le \exp\Big(-\frac{0 + 1 + \cdots + 22}{365}\Big)" />
                         <p>と評価すればよい。<InlineMath math="0 + 1 + \cdots + 22 = 253" /> であり、<InlineMath math="253/365 = 0.693150\ldots" /> は <InlineMath math="\log 2 = 0.693147\ldots" /> よりわずかに大きい。よって右辺は <InlineMath math="e^{-\log 2} = 1/2" /> より小さく、積は <InlineMath math="1/2" /> 未満である。したがって <InlineMath math="p_{23} > 1/2" /> となる。</p>
@@ -93,25 +93,25 @@ export default function Exercises3_7_Chapter1() {
                 <ExerciseProblem chapterId="1" number={8}>
                     <p>確率空間上の任意の事象列 <InlineMath math="\{A_n\}" /> について、次の不等式を証明せよ。</p>
                     <BlockMath math="\begin{aligned} P\big(\liminf_n A_n\big) &\le \liminf_{n\to\infty} P(A_n) \\ &\le \limsup_{n\to\infty} P(A_n) \le P\big(\limsup_n A_n\big) \end{aligned}" />
-                    <p>とくに <InlineMath math="\lim_n A_n" /> が存在すれば <InlineMath math="P(\lim_n A_n) = \lim_n P(A_n)" /> であることを示せ。</p>
+                    <p>とくに <InlineMath math="\displaystyle \lim_n A_n" /> が存在すれば <InlineMath math="\displaystyle P(\lim_n A_n) = \lim_n P(A_n)" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="C_n = \bigcap_{k \ge n} A_k" />、<InlineMath math="D_n = \bigcup_{k \ge n} A_k" /> とおく。<InlineMath math="C_n" /> は増加列で <InlineMath math="\bigcup_n C_n = \liminf A_n" />、<InlineMath math="D_n" /> は減少列で <InlineMath math="\bigcap_n D_n = \limsup A_n" /> である。確率測度の連続性（Theorem 1.3-1）より</p>
+                        <p><InlineMath math="\displaystyle C_n = \bigcap_{k \ge n} A_k" />、<InlineMath math="\displaystyle D_n = \bigcup_{k \ge n} A_k" /> とおく。<InlineMath math="C_n" /> は増加列で <InlineMath math="\displaystyle \bigcup_n C_n = \liminf A_n" />、<InlineMath math="D_n" /> は減少列で <InlineMath math="\displaystyle \bigcap_n D_n = \limsup A_n" /> である。確率測度の連続性（Theorem 1.3-1）より</p>
                         <BlockMath math="\begin{aligned} P(\liminf A_n) &= \lim_{n\to\infty} P(C_n), \\ P(\limsup A_n) &= \lim_{n\to\infty} P(D_n) \end{aligned}" />
                         <p>である。<InlineMath math="C_n \subset A_n \subset D_n" /> と単調性から <InlineMath math="P(C_n) \le P(A_n) \le P(D_n)" /> である。左側の不等式で <InlineMath math="n \to \infty" /> の下極限をとると、<InlineMath math="P(C_n)" /> は収束するので</p>
                         <BlockMath math="P(\liminf A_n) = \lim_n P(C_n) \le \liminf_n P(A_n)" />
-                        <p>となる。同様に右側の不等式の上極限をとると <InlineMath math="\limsup_n P(A_n) \le \lim_n P(D_n) = P(\limsup A_n)" /> である。中央の不等式は数列の下極限と上極限の一般的な関係である。</p>
+                        <p>となる。同様に右側の不等式の上極限をとると <InlineMath math="\displaystyle \limsup_n P(A_n) \le \lim_n P(D_n) = P(\limsup A_n)" /> である。中央の不等式は数列の下極限と上極限の一般的な関係である。</p>
                         <p className="mt-4"><InlineMath math="\lim A_n" /> が存在すれば両端が <InlineMath math="P(\lim A_n)" /> に等しいので、間にある下極限と上極限も等しく、<InlineMath math="P(A_n)" /> は <InlineMath math="P(\lim A_n)" /> に収束する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p><InlineMath math="(\Omega, \mathcal{F})" /> を可測空間とし、<InlineMath math="P : \mathcal{F} \to [0,1]" /> は <InlineMath math="P(\Omega) = 1" /> で有限加法的であるとする。さらに、<InlineMath math="B_1 \supset B_2 \supset \cdots" />、<InlineMath math="\bigcap_n B_n = \emptyset" /> となる任意の事象列について <InlineMath math="P(B_n) \to 0" /> が成り立つとする。このとき <InlineMath math="P" /> は <InlineMath math="\sigma" />-加法的、すなわち確率測度であることを証明せよ。</p>
+                    <p><InlineMath math="(\Omega, \mathcal{F})" /> を可測空間とし、<InlineMath math="P : \mathcal{F} \to [0,1]" /> は <InlineMath math="P(\Omega) = 1" /> で有限加法的であるとする。さらに、<InlineMath math="B_1 \supset B_2 \supset \cdots" />、<InlineMath math="\displaystyle \bigcap_n B_n = \emptyset" /> となる任意の事象列について <InlineMath math="P(B_n) \to 0" /> が成り立つとする。このとき <InlineMath math="P" /> は <InlineMath math="\sigma" />-加法的、すなわち確率測度であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> を互いに素とし、<InlineMath math="A = \bigcup_k A_k" /> とおく。<InlineMath math="B_n = A \setminus \bigcup_{k=1}^n A_k = \bigcup_{k > n} A_k" /> とおくと、<InlineMath math="B_n \in \mathcal{F}" /> は減少列である。<InlineMath math="\omega \in A" /> ならある <InlineMath math="k" /> で <InlineMath math="\omega \in A_k" /> となり、<InlineMath math="n \ge k" /> では <InlineMath math="\omega \notin B_n" /> である。よって <InlineMath math="\bigcap_n B_n = \emptyset" /> であり、仮定から <InlineMath math="P(B_n) \to 0" /> となる。</p>
+                        <p><InlineMath math="A_1, A_2, \ldots \in \mathcal{F}" /> を互いに素とし、<InlineMath math="\displaystyle A = \bigcup_k A_k" /> とおく。<InlineMath math="\displaystyle B_n = A \setminus \bigcup_{k=1}^n A_k = \bigcup_{k > n} A_k" /> とおくと、<InlineMath math="B_n \in \mathcal{F}" /> は減少列である。<InlineMath math="\omega \in A" /> ならある <InlineMath math="k" /> で <InlineMath math="\omega \in A_k" /> となり、<InlineMath math="n \ge k" /> では <InlineMath math="\omega \notin B_n" /> である。よって <InlineMath math="\displaystyle \bigcap_n B_n = \emptyset" /> であり、仮定から <InlineMath math="P(B_n) \to 0" /> となる。</p>
                         <p className="mt-4"><InlineMath math="A" /> は互いに素な <InlineMath math="A_1, \ldots, A_n, B_n" /> の和なので、有限加法性より</p>
                         <BlockMath math="P(A) = \sum_{k=1}^n P(A_k) + P(B_n)" />
-                        <p>である。<InlineMath math="n \to \infty" /> とすると <InlineMath math="P(B_n) \to 0" /> なので、右辺の部分和は <InlineMath math="P(A)" /> に収束する。すなわち <InlineMath math="P(A) = \sum_{k=1}^\infty P(A_k)" /> であり、<InlineMath math="\sigma" />-加法性が成り立つ。</p>
+                        <p>である。<InlineMath math="n \to \infty" /> とすると <InlineMath math="P(B_n) \to 0" /> なので、右辺の部分和は <InlineMath math="P(A)" /> に収束する。すなわち <InlineMath math="\displaystyle P(A) = \sum_{k=1}^\infty P(A_k)" /> であり、<InlineMath math="\sigma" />-加法性が成り立つ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

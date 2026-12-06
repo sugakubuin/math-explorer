@@ -64,7 +64,7 @@ export default function PicardLindelofTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="L = 0" /> ならば仮定は <InlineMath math="u \leq a" /> そのものである。<InlineMath math="L > 0" /> とし、<InlineMath math="U(x) = \int_{x_0}^{x} u(t)\,dt" /> とおく。<InlineMath math="U' = u \leq a + LU" /> であるから</p>
+                <p><InlineMath math="L = 0" /> ならば仮定は <InlineMath math="u \leq a" /> そのものである。<InlineMath math="L > 0" /> とし、<InlineMath math="\displaystyle U(x) = \int_{x_0}^{x} u(t)\,dt" /> とおく。<InlineMath math="U' = u \leq a + LU" /> であるから</p>
                 <BlockMath math="\begin{aligned} \left(e^{-L(x - x_0)}U(x)\right)' &= e^{-L(x - x_0)}\bigl(U'(x) - LU(x)\bigr) \\ &\leq ae^{-L(x - x_0)} \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="x_0" /> から <InlineMath math="x" /> まで積分すると、<InlineMath math="U(x_0) = 0" /> より</p>
                 <BlockMath math="e^{-L(x - x_0)}U(x) \leq \frac{a}{L}\left(1 - e^{-L(x - x_0)}\right)" />
@@ -92,7 +92,7 @@ export default function PicardLindelofTheorem() {
                 <p className="mt-2">まず <InlineMath math="x \geq x_0" /> の側を考える。<InlineMath math="x_1 \in I" />、<InlineMath math="x_1 > x_0" /> を任意にとる。<InlineMath math="x \in [x_0, x_1]" /> のとき、リプシッツ条件より</p>
                 <BlockMath math="\begin{aligned} u(x) &\leq \int_{x_0}^{x}|f(t, \phi(t)) - f(t, \psi(t))|\,dt \\ &\leq L\int_{x_0}^{x} u(t)\,dt \end{aligned}" />
                 <p className="mt-2">となる。Lemma 2.3-2 を <InlineMath math="a = 0" /> として使うと <InlineMath math="u \leq 0" />、すなわち <InlineMath math="[x_0, x_1]" /> 上で <InlineMath math="u = 0" /> である。<InlineMath math="x_1" /> は任意なので、<InlineMath math="x \geq x_0" /> の側で <InlineMath math="\phi = \psi" /> である。</p>
-                <p className="mt-2">次に <InlineMath math="x \leq x_0" /> の側を考える。<InlineMath math="x_1 \in I" />、<InlineMath math="x_1 < x_0" /> をとり、<InlineMath math="s \in [x_0, 2x_0 - x_1]" /> について <InlineMath math="w(s) = u(2x_0 - s)" /> とおく。上と同様に <InlineMath math="u(x) \leq L\int_{x}^{x_0} u(t)\,dt" /> が成り立つので、<InlineMath math="t = 2x_0 - r" /> と置換すると</p>
+                <p className="mt-2">次に <InlineMath math="x \leq x_0" /> の側を考える。<InlineMath math="x_1 \in I" />、<InlineMath math="x_1 < x_0" /> をとり、<InlineMath math="s \in [x_0, 2x_0 - x_1]" /> について <InlineMath math="w(s) = u(2x_0 - s)" /> とおく。上と同様に <InlineMath math="\displaystyle u(x) \leq L\int_{x}^{x_0} u(t)\,dt" /> が成り立つので、<InlineMath math="t = 2x_0 - r" /> と置換すると</p>
                 <BlockMath math="w(s) \leq L\int_{2x_0 - s}^{x_0} u(t)\,dt = L\int_{x_0}^{s} w(r)\,dr" />
                 <p className="mt-2">となる。Lemma 2.3-2 より <InlineMath math="w = 0" /> であり、<InlineMath math="[x_1, x_0]" /> 上で <InlineMath math="\phi = \psi" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -135,7 +135,7 @@ export default function PicardLindelofTheorem() {
                 <p className="mt-2">を帰納法で示す。<InlineMath math="k = 0" /> のときは第1段の評価そのものである。<InlineMath math="k" /> で成り立つとすると、リプシッツ条件より</p>
                 <BlockMath math="\begin{aligned} |\phi_{k+2}(x) - \phi_{k+1}(x)| &\leq \left|\int_{x_0}^{x} L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k+1)!}\,dt\right| \\ &= \frac{ML^{k+1}|x - x_0|^{k+2}}{(k+2)!} \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="k + 1" /> でも成り立つ。</p>
-                <p className="mt-2">（第3段：一様収束）<InlineMath math="I" /> 上で <InlineMath math="|\phi_{k+1} - \phi_k| \leq c_k" />、<InlineMath math="c_k = ML^kh^{k+1}/(k+1)!" /> であり、<InlineMath math="\sum c_k" /> は指数関数の級数と同様に収束する。ワイエルシュトラスの <InlineMath math="M" /> 判定法により、<InlineMath math="\phi_n = \phi_0 + \sum_{k=0}^{n-1}(\phi_{k+1} - \phi_k)" /> は <InlineMath math="I" /> 上で一様収束する。その極限を <InlineMath math="\phi" /> とすると、<InlineMath math="\phi" /> は連続で <InlineMath math="|\phi(x) - y_0| \leq b" /> をみたす。</p>
+                <p className="mt-2">（第3段：一様収束）<InlineMath math="I" /> 上で <InlineMath math="|\phi_{k+1} - \phi_k| \leq c_k" />、<InlineMath math="c_k = ML^kh^{k+1}/(k+1)!" /> であり、<InlineMath math="\sum c_k" /> は指数関数の級数と同様に収束する。ワイエルシュトラスの <InlineMath math="M" /> 判定法により、<InlineMath math="\displaystyle \phi_n = \phi_0 + \sum_{k=0}^{n-1}(\phi_{k+1} - \phi_k)" /> は <InlineMath math="I" /> 上で一様収束する。その極限を <InlineMath math="\phi" /> とすると、<InlineMath math="\phi" /> は連続で <InlineMath math="|\phi(x) - y_0| \leq b" /> をみたす。</p>
                 <p className="mt-2">（第4段：極限が解であること）リプシッツ条件より</p>
                 <BlockMath math="|f(t, \phi_k(t)) - f(t, \phi(t))| \leq L|\phi_k(t) - \phi(t)|" />
                 <p className="mt-2">であるから、<InlineMath math="f(t, \phi_k(t))" /> は <InlineMath math="f(t, \phi(t))" /> に <InlineMath math="I" /> 上で一様収束する。一様収束する関数列では極限と積分が交換できるので、<InlineMath math="\phi_{k+1}" /> の定義式で <InlineMath math="k \to \infty" /> とすると</p>
@@ -169,7 +169,7 @@ export default function PicardLindelofTheorem() {
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>初期値問題は積分方程式 <InlineMath math="y = y_0 + \int_{x_0}^x f(t, y(t))\,dt" /> と同値である（Lemma 2.3-1）。</li>
+                    <li>初期値問題は積分方程式 <InlineMath math="\displaystyle y = y_0 + \int_{x_0}^x f(t, y(t))\,dt" /> と同値である（Lemma 2.3-1）。</li>
                     <li>グロンウォールの不等式 <InlineMath math="u \leq a + L\int u \Rightarrow u \leq ae^{L(x - x_0)}" /> により、リプシッツ条件のもとで解は一意である（Theorem 2.3-1）。</li>
                     <li>ピカール＝リンデレーフの定理：<InlineMath math="f" /> が閉長方形上で連続かつリプシッツ条件をみたせば、<InlineMath math="h = \min(a, b/M)" /> の区間上に解がただ一つ存在する（Theorem 2.3-2）。</li>
                     <li>存在は逐次近似の差を <InlineMath math="ML^k|x - x_0|^{k+1}/(k+1)!" /> で評価して示す。</li>

@@ -53,11 +53,11 @@ export default function DistributionsSection() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.2-3 (跳びのある関数の微分)">
-                <p>(1) ヘヴィサイド関数 <InlineMath math="H = \mathbf{1}_{[0,\infty)}" /> について <InlineMath math="H'(\phi) = -\int_0^\infty\phi'\,dx = \phi(0)" /> なので <InlineMath math="H' = \delta" /> である。</p>
+                <p>(1) ヘヴィサイド関数 <InlineMath math="H = \mathbf{1}_{[0,\infty)}" /> について <InlineMath math="\displaystyle H'(\phi) = -\int_0^\infty\phi'\,dx = \phi(0)" /> なので <InlineMath math="H' = \delta" /> である。</p>
                 <p>(2) <InlineMath math="|x|" /> について、各半直線で部分積分すると（境界項は <InlineMath math="x\phi(x) \to 0" /> と原点での値 0 により消える）</p>
                 <BlockMath math="-\int|x|\phi'\,dx = \int_0^\infty\phi\,dx - \int_{-\infty}^0\phi\,dx" />
                 <p>なので <InlineMath math="|x|' = \mathrm{sgn}\,x" /> である。</p>
-                <p>(3) <InlineMath math="\mathrm{sgn}\,x" /> について <InlineMath math="-\int_0^\infty\phi' + \int_{-\infty}^0\phi' = \phi(0) + \phi(0)" /> なので <InlineMath math="(\mathrm{sgn}\,x)' = 2\delta" /> である。原点での跳びの大きさ 2 が、デルタ関数の係数として現れる。</p>
+                <p>(3) <InlineMath math="\mathrm{sgn}\,x" /> について <InlineMath math="\displaystyle -\int_0^\infty\phi' + \int_{-\infty}^0\phi' = \phi(0) + \phi(0)" /> なので <InlineMath math="(\mathrm{sgn}\,x)' = 2\delta" /> である。原点での跳びの大きさ 2 が、デルタ関数の係数として現れる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

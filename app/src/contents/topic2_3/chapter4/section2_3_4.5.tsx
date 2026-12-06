@@ -23,8 +23,8 @@ export default function MonotoneAndConvexFunctions() {
                     区間 <InlineMath math="I" /> 上で定義された関数 <InlineMath math="f" /> が、任意の <InlineMath math="x, y \in I" /> （<InlineMath math="x < y" />）に対して
                 </p>
                 <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="f(x) \leq f(y)" /> を満たすとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上で<strong>単調増加</strong>（または広義単調増加、非減少）であるという。</li>
-                    <li><InlineMath math="f(x) \geq f(y)" /> を満たすとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上で<strong>単調減少</strong>（または広義単調減少、非増加）であるという。</li>
+                    <li><BlockMath math="f(x) \leq f(y)" />を満たすとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上で<strong>単調増加</strong>（または広義単調増加、非減少）であるという。</li>
+                    <li><BlockMath math="f(x) \geq f(y)" />を満たすとき、<InlineMath math="f" /> は <InlineMath math="I" /> 上で<strong>単調減少</strong>（または広義単調減少、非増加）であるという。</li>
                 </ul>
                 <p className="mt-2">
                     これらを総称して<strong>単調関数</strong>（monotone function）と呼ぶ。
@@ -52,7 +52,7 @@ export default function MonotoneAndConvexFunctions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="c \in (a, b)" /> とし、<InlineMath math="s = \sup\{f(x) \mid a < x < c\}" /> とおく。この集合は <InlineMath math="f(c)" /> を上界にもつので <InlineMath math="s" /> が存在し、<InlineMath math="s \le f(c)" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="s - \varepsilon" /> は上界でないから、<InlineMath math="f(x_0) > s - \varepsilon" /> となる <InlineMath math="x_0 \in (a, c)" /> がある。<InlineMath math="f" /> は単調増加であるから、<InlineMath math="x_0 < x < c" /> のとき <InlineMath math="s - \varepsilon < f(x_0) \le f(x) \le s" /> となる。したがって、<InlineMath math="\delta = c - x_0" /> とすれば、<InlineMath math="c - \delta < x < c" /> のとき <InlineMath math="|f(x) - s| < \varepsilon" /> となり、<InlineMath math="\lim_{x \to c-} f(x) = s" /> である。右側極限も、<InlineMath math="\inf\{f(x) \mid c < x < b\}" /> について同様に示される。</p>
+                <p><InlineMath math="c \in (a, b)" /> とし、<InlineMath math="s = \sup\{f(x) \mid a < x < c\}" /> とおく。この集合は <InlineMath math="f(c)" /> を上界にもつので <InlineMath math="s" /> が存在し、<InlineMath math="s \le f(c)" /> である。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="s - \varepsilon" /> は上界でないから、<InlineMath math="f(x_0) > s - \varepsilon" /> となる <InlineMath math="x_0 \in (a, c)" /> がある。<InlineMath math="f" /> は単調増加であるから、<InlineMath math="x_0 < x < c" /> のとき <InlineMath math="s - \varepsilon < f(x_0) \le f(x) \le s" /> となる。したがって、<InlineMath math="\delta = c - x_0" /> とすれば、<InlineMath math="c - \delta < x < c" /> のとき <InlineMath math="|f(x) - s| < \varepsilon" /> となり、<InlineMath math="\displaystyle \lim_{x \to c-} f(x) = s" /> である。右側極限も、<InlineMath math="\inf\{f(x) \mid c < x < b\}" /> について同様に示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -75,7 +75,7 @@ export default function MonotoneAndConvexFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.5-2 (不連続点が稠密な単調関数)">
-                <p>有理数全体を数列 <InlineMath math="q_1, q_2, \dots" /> として並べ（Example 2.3-6）、<InlineMath math="f(x) = \sum_{n:\ q_n \le x} 2^{-n}" /> と定める。これは <InlineMath math="\sum 2^{-n} = 1" /> より <InlineMath math="0 \le f \le 1" /> をみたす単調増加関数である。各有理数 <InlineMath math="q_n" /> で、<InlineMath math="f(q_n+) - f(q_n-) \ge 2^{-n} > 0" /> となる跳びがあるので不連続であり、不連続点は有理数全体（稠密）である。一方、無理数 <InlineMath math="x" /> では、跳びの大きさ <InlineMath math="2^{-n}" /> の項を有限個除いた残りが小さく抑えられることから連続である。Theorem 4.5-2 により不連続点は高々可算であり、この例ではちょうど有理数全体である。</p>
+                <p>有理数全体を数列 <InlineMath math="q_1, q_2, \dots" /> として並べ（Example 2.3-6）、<InlineMath math="\displaystyle f(x) = \sum_{n:\ q_n \le x} 2^{-n}" /> と定める。これは <InlineMath math="\sum 2^{-n} = 1" /> より <InlineMath math="0 \le f \le 1" /> をみたす単調増加関数である。各有理数 <InlineMath math="q_n" /> で、<InlineMath math="f(q_n+) - f(q_n-) \ge 2^{-n} > 0" /> となる跳びがあるので不連続であり、不連続点は有理数全体（稠密）である。一方、無理数 <InlineMath math="x" /> では、跳びの大きさ <InlineMath math="2^{-n}" /> の項を有限個除いた残りが小さく抑えられることから連続である。Theorem 4.5-2 により不連続点は高々可算であり、この例ではちょうど有理数全体である。</p>
             </ContentBox>
 
             <p>
@@ -231,15 +231,15 @@ export default function MonotoneAndConvexFunctions() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.5-1 (凸関数のイェンセンの不等式)">
-                <p><InlineMath math="f" /> が区間 <InlineMath math="I" /> 上の凸関数であるとする。任意の点 <InlineMath math="x_1, x_2, \dots, x_n \in I" /> と、<InlineMath math="\sum_{i=1}^n \lambda_i = 1" /> を満たす非負の実数 <InlineMath math="\lambda_1, \dots, \lambda_n" /> に対して、</p>
+                <p><InlineMath math="f" /> が区間 <InlineMath math="I" /> 上の凸関数であるとする。任意の点 <InlineMath math="x_1, x_2, \dots, x_n \in I" /> と、<InlineMath math="\displaystyle \sum_{i=1}^n \lambda_i = 1" /> を満たす非負の実数 <InlineMath math="\lambda_1, \dots, \lambda_n" /> に対して、</p>
                 <BlockMath math="f\left(\sum_{i=1}^n \lambda_i x_i\right) \le \sum_{i=1}^n \lambda_i f(x_i)" />
                 <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> は自明である。<InlineMath math="n - 1" /> のとき成り立つとし、<InlineMath math="\lambda_n = 1" /> の場合は自明なので <InlineMath math="\lambda_n < 1" /> とする。<InlineMath math="\mu = 1 - \lambda_n" /> とおくと <InlineMath math="\sum_{i=1}^{n-1}\lambda_i/\mu = 1" /> であり、<InlineMath math="y = \sum_{i=1}^{n-1}(\lambda_i/\mu)x_i \in I" /> である。凸性より</p>
+                <p><InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> は自明である。<InlineMath math="n - 1" /> のとき成り立つとし、<InlineMath math="\lambda_n = 1" /> の場合は自明なので <InlineMath math="\lambda_n < 1" /> とする。<InlineMath math="\mu = 1 - \lambda_n" /> とおくと <InlineMath math="\displaystyle \sum_{i=1}^{n-1}\lambda_i/\mu = 1" /> であり、<InlineMath math="\displaystyle y = \sum_{i=1}^{n-1}(\lambda_i/\mu)x_i \in I" /> である。凸性より</p>
                 <BlockMath math="\begin{aligned} f\left(\sum_{i=1}^n \lambda_i x_i\right) &= f(\mu y + \lambda_n x_n) \\ &\le \mu f(y) + \lambda_n f(x_n) \end{aligned}" />
-                <p className="mt-2">であり、帰納法の仮定より <InlineMath math="f(y) \le \sum_{i=1}^{n-1}(\lambda_i/\mu)f(x_i)" /> であるから、結論を得る。</p>
+                <p className="mt-2">であり、帰納法の仮定より <InlineMath math="\displaystyle f(y) \le \sum_{i=1}^{n-1}(\lambda_i/\mu)f(x_i)" /> であるから、結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

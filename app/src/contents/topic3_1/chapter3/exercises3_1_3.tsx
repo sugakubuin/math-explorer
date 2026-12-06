@@ -8,7 +8,7 @@ export default function Exercises3_1_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>連続なスカラー場 <InlineMath math="f" /> の曲線 <InlineMath math="C" /> に沿った線積分 <InlineMath math="\int_C f\,ds" /> と、連続なベクトル場 <InlineMath math="\mathbf{F}" /> の線積分 <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r}" /> の定義を、パラメータ表示 <InlineMath math="\mathbf{r} : [a, b] \to \mathbb{R}^3" /> を用いて述べよ。また、曲線の向きを逆にするとそれぞれの値はどう変わるかを述べよ。</p>
+                    <p>連続なスカラー場 <InlineMath math="f" /> の曲線 <InlineMath math="C" /> に沿った線積分 <InlineMath math="\displaystyle \int_C f\,ds" /> と、連続なベクトル場 <InlineMath math="\mathbf{F}" /> の線積分 <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r}" /> の定義を、パラメータ表示 <InlineMath math="\mathbf{r} : [a, b] \to \mathbb{R}^3" /> を用いて述べよ。また、曲線の向きを逆にするとそれぞれの値はどう変わるかを述べよ。</p>
                     <ExerciseSolution>
                         <p>定義はそれぞれ</p>
                         <BlockMath math="\begin{aligned} \int_C f\,ds &= \int_a^b f(\mathbf{r}(t))\,|\mathbf{r}'(t)|\,dt, \\ \int_C \mathbf{F} \cdot d\mathbf{r} &= \int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt \end{aligned}" />
@@ -43,13 +43,13 @@ export default function Exercises3_1_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>3点 <InlineMath math="(0, 0)" />、<InlineMath math="(1, 0)" />、<InlineMath math="(0, 1)" /> を頂点とする三角形の周 <InlineMath math="C" /> に沿って、<InlineMath math="f(x, y) = x + y" /> の線積分 <InlineMath math="\int_C f\,ds" /> を求めよ。</p>
+                    <p>3点 <InlineMath math="(0, 0)" />、<InlineMath math="(1, 0)" />、<InlineMath math="(0, 1)" /> を頂点とする三角形の周 <InlineMath math="C" /> に沿って、<InlineMath math="f(x, y) = x + y" /> の線積分 <InlineMath math="\displaystyle \int_C f\,ds" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>3つの辺に分けて計算し、和をとる（Definition 3.2-1）。各辺はどちら向きにパラメータ表示してもよい（Proposition 3.2-1）。</p>
-                        <p className="mt-4">(1) <InlineMath math="(0, 0)" /> から <InlineMath math="(1, 0)" />：<InlineMath math="\mathbf{r}(t) = (t, 0)" />、<InlineMath math="|\mathbf{r}'| = 1" /> なので <InlineMath math="\int_0^1 t\,dt = 1/2" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="(1, 0)" /> から <InlineMath math="(0, 1)" />：<InlineMath math="\mathbf{r}(t) = (1 - t, t)" />、<InlineMath math="|\mathbf{r}'| = \sqrt{2}" /> であり、<InlineMath math="f = 1" /> なので <InlineMath math="\int_0^1 \sqrt{2}\,dt = \sqrt{2}" /> である。</p>
-                        <p className="mt-4">(3) <InlineMath math="(0, 1)" /> から <InlineMath math="(0, 0)" />：<InlineMath math="\mathbf{r}(t) = (0, 1 - t)" />、<InlineMath math="|\mathbf{r}'| = 1" /> なので <InlineMath math="\int_0^1 (1 - t)\,dt = 1/2" /> である。</p>
-                        <p className="mt-2">よって <InlineMath math="\int_C f\,ds = 1 + \sqrt{2}" /> である。</p>
+                        <p className="mt-4">(1) <InlineMath math="(0, 0)" /> から <InlineMath math="(1, 0)" />：<InlineMath math="\mathbf{r}(t) = (t, 0)" />、<InlineMath math="|\mathbf{r}'| = 1" /> なので <InlineMath math="\displaystyle \int_0^1 t\,dt = 1/2" /> である。</p>
+                        <p className="mt-4">(2) <InlineMath math="(1, 0)" /> から <InlineMath math="(0, 1)" />：<InlineMath math="\mathbf{r}(t) = (1 - t, t)" />、<InlineMath math="|\mathbf{r}'| = \sqrt{2}" /> であり、<InlineMath math="f = 1" /> なので <InlineMath math="\displaystyle \int_0^1 \sqrt{2}\,dt = \sqrt{2}" /> である。</p>
+                        <p className="mt-4">(3) <InlineMath math="(0, 1)" /> から <InlineMath math="(0, 0)" />：<InlineMath math="\mathbf{r}(t) = (0, 1 - t)" />、<InlineMath math="|\mathbf{r}'| = 1" /> なので <InlineMath math="\displaystyle \int_0^1 (1 - t)\,dt = 1/2" /> である。</p>
+                        <p className="mt-2">よって <InlineMath math="\displaystyle \int_C f\,ds = 1 + \sqrt{2}" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -58,7 +58,7 @@ export default function Exercises3_1_Chapter3() {
                     <ExerciseSolution>
                         <p><InlineMath math="\mathbf{r}'(t) = (-\sin t, \cos t, 1)" />、<InlineMath math="\mathbf{F}(\mathbf{r}(t)) = (\sin t, t, \cos t)" /> なので</p>
                         <BlockMath math="\mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) = -\sin^2 t + t\cos t + \cos t" />
-                        <p className="mt-2">である。<InlineMath math="\int_0^{2\pi} \sin^2 t\,dt = \pi" />、<InlineMath math="\int_0^{2\pi} \cos t\,dt = 0" /> であり、部分積分より <InlineMath math="\int_0^{2\pi} t\cos t\,dt = [t\sin t + \cos t]_0^{2\pi} = 0" /> なので、仕事は（Definition 3.3-2）</p>
+                        <p className="mt-2">である。<InlineMath math="\displaystyle \int_0^{2\pi} \sin^2 t\,dt = \pi" />、<InlineMath math="\displaystyle \int_0^{2\pi} \cos t\,dt = 0" /> であり、部分積分より <InlineMath math="\displaystyle \int_0^{2\pi} t\cos t\,dt = [t\sin t + \cos t]_0^{2\pi} = 0" /> なので、仕事は（Definition 3.3-2）</p>
                         <BlockMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = -\pi" />
                         <p className="mt-2">である。</p>
                         <p className="mt-2"><InlineMath math="\mathbf{F}" /> は <InlineMath math="C^1" /> 級であり</p>
@@ -84,7 +84,7 @@ export default function Exercises3_1_Chapter3() {
                 <ExerciseProblem chapterId="3" number={7}>
                     <p>一様な線密度 <InlineMath math="\rho" /> をもつ針金が螺旋 <InlineMath math="\mathbf{r}(t) = (\cos t, \sin t, t)" />（<InlineMath math="0 \le t \le \pi" />）に沿って置かれている。この針金の質量と重心を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="|\mathbf{r}'(t)| = |(-\sin t, \cos t, 1)| = \sqrt{2}" /> なので <InlineMath math="ds = \sqrt{2}\,dt" /> である。Definition 3.2-2 より質量は <InlineMath math="M = \int_0^\pi \rho\sqrt{2}\,dt = \sqrt{2}\pi\rho" /> である。重心の各座標は</p>
+                        <p><InlineMath math="|\mathbf{r}'(t)| = |(-\sin t, \cos t, 1)| = \sqrt{2}" /> なので <InlineMath math="ds = \sqrt{2}\,dt" /> である。Definition 3.2-2 より質量は <InlineMath math="\displaystyle M = \int_0^\pi \rho\sqrt{2}\,dt = \sqrt{2}\pi\rho" /> である。重心の各座標は</p>
                         <BlockMath math="\bar{x} = \frac{1}{M}\int_0^\pi \rho\cos t\,\sqrt{2}\,dt = \frac{1}{\pi}[\sin t]_0^\pi = 0" />
                         <BlockMath math="\begin{aligned} \bar{y} &= \frac{1}{\pi}\int_0^\pi \sin t\,dt = \frac{2}{\pi}, \\ \bar{z} &= \frac{1}{\pi}\int_0^\pi t\,dt = \frac{\pi}{2} \end{aligned}" />
                         <p className="mt-2">である。よって重心は <InlineMath math="(0, 2/\pi, \pi/2)" /> である。<InlineMath math="x, y" /> 座標は Example 3.2-3 の半円（<InlineMath math="R = 1" />）の重心と同じであり、<InlineMath math="z" /> 座標は高さの中央である。</p>
@@ -125,7 +125,7 @@ export default function Exercises3_1_Chapter3() {
                 <ExerciseProblem chapterId="3" number={10}>
                     <p><InlineMath math="g" /> を区間 <InlineMath math="(0, \infty)" /> 上の連続関数とし、<InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> 上の中心力場 <InlineMath math="\mathbf{F}(\mathbf{r}) = g(r)\,\mathbf{r}/r" /> を考える。<InlineMath math="\mathbf{F}" /> は保存場であり、<InlineMath math="\mathbb{R}^3 \setminus \{\mathbf{0}\}" /> 内の任意の区分的に滑らかな閉曲線に沿った <InlineMath math="\mathbf{F}" /> の線積分は <InlineMath math="0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="G" /> を <InlineMath math="g" /> の原始関数とする。すなわち、<InlineMath math="r_0 > 0" /> を固定して <InlineMath math="G(s) = \int_{r_0}^s g(\sigma)\,d\sigma" /> とおく。<InlineMath math="g" /> は連続なので、微分積分学の基本定理より <InlineMath math="G" /> は <InlineMath math="C^1" /> 級で <InlineMath math="G' = g" /> である。</p>
+                        <p><InlineMath math="G" /> を <InlineMath math="g" /> の原始関数とする。すなわち、<InlineMath math="r_0 > 0" /> を固定して <InlineMath math="\displaystyle G(s) = \int_{r_0}^s g(\sigma)\,d\sigma" /> とおく。<InlineMath math="g" /> は連続なので、微分積分学の基本定理より <InlineMath math="G" /> は <InlineMath math="C^1" /> 級で <InlineMath math="G' = g" /> である。</p>
                         <p className="mt-2"><InlineMath math="\phi(\mathbf{r}) = G(r)" /> とおく。<InlineMath math="r = |\mathbf{r}|" /> は <InlineMath math="\mathbf{r} \neq \mathbf{0}" /> で <InlineMath math="C^1" /> 級であり <InlineMath math="\nabla r = \mathbf{r}/r" /> なので（Example 1.4-4）、連鎖律より <InlineMath math="\phi" /> は <InlineMath math="C^1" /> 級で</p>
                         <BlockMath math="\nabla\phi = G'(r)\nabla r = g(r)\frac{\mathbf{r}}{r} = \mathbf{F}" />
                         <p className="mt-2">である。よって <InlineMath math="\mathbf{F}" /> は保存場である（Definition 3.4-1）。</p>

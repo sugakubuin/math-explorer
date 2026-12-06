@@ -27,7 +27,7 @@ export default function LaplaceDefinitionSection() {
                 <p>(1) <InlineMath math="\mathrm{Re}\,s > 0" /> のとき <InlineMath math="|e^{-sT}| = e^{-T\mathrm{Re}\,s} \to 0" /> なので</p>
                 <BlockMath math="\mathcal{L}[1] = \lim_{T\to\infty}\frac{1 - e^{-sT}}{s} = \frac{1}{s}" />
                 <p>である。<InlineMath math="\mathrm{Re}\,s \le 0" /> では積分は収束しない。</p>
-                <p>(2) 複素数 <InlineMath math="a" /> について、同様に <InlineMath math="\mathrm{Re}\,s > \mathrm{Re}\,a" /> で <InlineMath math="\mathcal{L}[e^{at}] = \int_0^\infty e^{-(s-a)t}dt = \frac{1}{s - a}" /> である。</p>
+                <p>(2) 複素数 <InlineMath math="a" /> について、同様に <InlineMath math="\mathrm{Re}\,s > \mathrm{Re}\,a" /> で <InlineMath math="\displaystyle \mathcal{L}[e^{at}] = \int_0^\infty e^{-(s-a)t}dt = \frac{1}{s - a}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -35,15 +35,17 @@ export default function LaplaceDefinitionSection() {
             </p>
 
             <ContentBox type="definition" title="Definition 6.1-2 (指数位数と絶対収束横座標)">
-                <p>(1) 定数 <InlineMath math="M > 0" /> と実数 <InlineMath math="\alpha" /> について、ほとんどすべての <InlineMath math="t \ge 0" /> で <InlineMath math="|f(t)| \le Me^{\alpha t}" /> が成り立つとき、<InlineMath math="f" /> は<b>指数位数 <InlineMath math="\alpha" />（exponential order）</b>であるという。</p>
-                <p>(2) <InlineMath math="\int_0^\infty|f(t)|e^{-\sigma t}dt < \infty" /> となる実数 <InlineMath math="\sigma" /> の下限を <InlineMath math="f" /> の<b>絶対収束横座標（abscissa of absolute convergence）</b>といい、<InlineMath math="\sigma_a" /> と書く（そのような <InlineMath math="\sigma" /> がなければ <InlineMath math="\sigma_a = \infty" />）。</p>
+                <p>(1) 定数 <InlineMath math="M > 0" /> と実数 <InlineMath math="\alpha" /> について、ほとんどすべての <InlineMath math="t \ge 0" /> で</p>
+                <BlockMath math="|f(t)| \le Me^{\alpha t}" />
+                <p>が成り立つとき、<InlineMath math="f" /> は<b>指数位数 <InlineMath math="\alpha" />（exponential order）</b>であるという。</p>
+                <p>(2) <InlineMath math="\displaystyle \int_0^\infty|f(t)|e^{-\sigma t}dt < \infty" /> となる実数 <InlineMath math="\sigma" /> の下限を <InlineMath math="f" /> の<b>絶対収束横座標（abscissa of absolute convergence）</b>といい、<InlineMath math="\sigma_a" /> と書く（そのような <InlineMath math="\sigma" /> がなければ <InlineMath math="\sigma_a = \infty" />）。</p>
                 <p><InlineMath math="\sigma > \sigma_a" /> ならば積分は絶対収束し、<InlineMath math="\mathrm{Re}\,s > \sigma_a" /> で <InlineMath math="F(s)" /> は絶対収束する。指数位数 <InlineMath math="\alpha" /> の関数では <InlineMath math="\sigma_a \le \alpha" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-2 (絶対収束横座標の計算)">
                 <p>(1) <InlineMath math="e^{3t}" />：<InlineMath math="\int e^{(3-\sigma)t}dt" /> は <InlineMath math="\sigma > 3" /> で有限なので <InlineMath math="\sigma_a = 3" /> である。同様に <InlineMath math="e^{-t}" /> では <InlineMath math="\sigma_a = -1" /> である。</p>
-                <p>(2) <InlineMath math="\sin t" />：<InlineMath math="\sigma > 0" /> なら <InlineMath math="|\sin t|e^{-\sigma t} \le e^{-\sigma t}" /> で可積分であり、<InlineMath math="\sigma = 0" /> では <InlineMath math="\int_0^\infty|\sin t|dt = \infty" /> なので <InlineMath math="\sigma_a = 0" /> である。</p>
-                <p>(3) <InlineMath math="1/(1 + t)" />：<InlineMath math="\sigma > 0" /> で可積分、<InlineMath math="\sigma = 0" /> では <InlineMath math="\int_0^\infty dt/(1 + t) = \infty" /> なので <InlineMath math="\sigma_a = 0" /> である。この関数は増大しないが、減衰が遅いため <InlineMath math="\sigma = 0" /> では収束しない。</p>
+                <p>(2) <InlineMath math="\sin t" />：<InlineMath math="\sigma > 0" /> なら <InlineMath math="|\sin t|e^{-\sigma t} \le e^{-\sigma t}" /> で可積分であり、<InlineMath math="\sigma = 0" /> では <InlineMath math="\displaystyle \int_0^\infty|\sin t|dt = \infty" /> なので <InlineMath math="\sigma_a = 0" /> である。</p>
+                <p>(3) <InlineMath math="1/(1 + t)" />：<InlineMath math="\sigma > 0" /> で可積分、<InlineMath math="\sigma = 0" /> では <InlineMath math="\displaystyle \int_0^\infty dt/(1 + t) = \infty" /> なので <InlineMath math="\sigma_a = 0" /> である。この関数は増大しないが、減衰が遅いため <InlineMath math="\sigma = 0" /> では収束しない。</p>
                 <p>(4) <InlineMath math="e^{t^2}" />：どの <InlineMath math="\sigma" /> でも <InlineMath math="e^{t^2 - \sigma t} \to \infty" /> なので、変換はどこでも収束しない（<InlineMath math="\sigma_a = \infty" />）。</p>
             </ContentBox>
 
@@ -106,7 +108,7 @@ export default function LaplaceDefinitionSection() {
             <ContentBox type="example" title="Example 6.1-5 (双曲線関数・遅延ステップと変換表)">
                 <p>(1) 実数 <InlineMath math="a" /> について、<InlineMath math="\mathrm{Re}\,s > |a|" /> で <InlineMath math="\mathcal{L}[\sinh at] = \frac{a}{s^2 - a^2}" />、<InlineMath math="\mathcal{L}[\cosh at] = \frac{s}{s^2 - a^2}" /> である。</p>
                 <p>(2) Theorem 6.1-1 (1) を <InlineMath math="e^{at}" /> に使うと <InlineMath math="\mathcal{L}[te^{at}] = -\frac{d}{ds}\frac{1}{s - a} = \frac{1}{(s - a)^2}" /> である。</p>
-                <p>(3) <InlineMath math="H" /> を単位ステップ関数（<InlineMath math="t \ge 0" /> で 1、<InlineMath math="t < 0" /> で 0）とする。<InlineMath math="a \ge 0" /> について <InlineMath math="\mathcal{L}[H(t - a)] = \int_a^\infty e^{-st}dt = \frac{e^{-as}}{s}" />（<InlineMath math="\mathrm{Re}\,s > 0" />）である。</p>
+                <p>(3) <InlineMath math="H" /> を単位ステップ関数（<InlineMath math="t \ge 0" /> で 1、<InlineMath math="t < 0" /> で 0）とする。<InlineMath math="a \ge 0" /> について <InlineMath math="\displaystyle \mathcal{L}[H(t - a)] = \int_a^\infty e^{-st}dt = \frac{e^{-as}}{s}" />（<InlineMath math="\mathrm{Re}\,s > 0" />）である。</p>
                 <p>以上をまとめると、次の変換表を得る。</p>
                 <BlockMath math="\begin{array}{c|c} f(t) & F(s) \\ \hline 1 & 1/s \\ t^n & n!/s^{n+1} \\ e^{at} & 1/(s - a) \\ te^{at} & 1/(s - a)^2 \\ \sin\omega t & \omega/(s^2 + \omega^2) \\ \cos\omega t & s/(s^2 + \omega^2) \\ H(t - a) & e^{-as}/s \end{array}" />
             </ContentBox>
@@ -138,7 +140,7 @@ export default function LaplaceDefinitionSection() {
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ラプラス変換は <InlineMath math="F(s) = \int_0^\infty f(t)e^{-st}dt" /> であり、指数位数 <InlineMath math="\alpha" /> の関数では <InlineMath math="\mathrm{Re}\,s > \alpha" /> で絶対収束する。</li>
+                    <li>ラプラス変換は <InlineMath math="\displaystyle F(s) = \int_0^\infty f(t)e^{-st}dt" /> であり、指数位数 <InlineMath math="\alpha" /> の関数では <InlineMath math="\mathrm{Re}\,s > \alpha" /> で絶対収束する。</li>
                     <li><InlineMath math="F" /> は絶対収束半平面で正則で、<InlineMath math="F'(s) = \mathcal{L}[-tf]" />、<InlineMath math="\mathrm{Re}\,s \to \infty" /> で <InlineMath math="F \to 0" /> である。</li>
                     <li>基本関数の変換：<InlineMath math="\mathcal{L}[t^n] = n!/s^{n+1}" />、<InlineMath math="\mathcal{L}[e^{at}] = 1/(s - a)" />、<InlineMath math="\mathcal{L}[\sin\omega t] = \omega/(s^2 + \omega^2)" />、<InlineMath math="\mathcal{L}[\cos\omega t] = s/(s^2 + \omega^2)" />。</li>
                     <li>垂直線上の変換は減衰因子を掛けたフーリエ変換であり、そこから一意性（レルヒの定理）が従う。</li>

@@ -8,66 +8,28 @@ export default function Exercises3_10_Chapter1() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="1" number={1}>
-                    <p>
-                        体の拡大の塔 <InlineMath math="F \subset K \subset L" /> において、拡大次数が <InlineMath math="[L : K] = 3" />、<InlineMath math="[K : F] = 4" /> であるとする。このとき、拡大次数 <InlineMath math="[L : F]" /> を求めよ。
-                    </p>
+                    <p>体の拡大 <InlineMath math="K/F" /> の拡大次数 <InlineMath math="[K : F]" /> の定義を述べよ。また <InlineMath math="[\mathbb{C} : \mathbb{R}]" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            拡大次数の連鎖律（Theorem 1.1-1）より、
-                        </p>
-                        <BlockMath math="[L : F] = [L : K][K : F]" />
-                        <p>
-                            が成り立つ。与えられた数値を代入すると、
-                        </p>
-                        <BlockMath math="[L : F] = 3 \times 4 = 12" />
-                        <p>
-                            を得る。
-                        </p>
+                        <p><InlineMath math="K" /> を <InlineMath math="F" /> 上のベクトル空間とみたときの次元 <InlineMath math="\dim_F K" /> を拡大次数という（Definition 1.1-3）。</p>
+                        <p className="mt-4">複素数はすべて <InlineMath math="a + bi" />（<InlineMath math="a, b \in \mathbb{R}" />）とただ 1 通りに書けるので、<InlineMath math="1, i" /> は <InlineMath math="\mathbb{C}" /> の <InlineMath math="\mathbb{R}" /> 上の基底である。よって <InlineMath math="[\mathbb{C} : \mathbb{R}] = 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p>
-                        実数 <InlineMath math="\alpha = \sqrt[4]{5}" /> が有理数体 <InlineMath math="\mathbb{Q}" /> 上で代数的であることを示せ。
-                    </p>
+                    <p>元 <InlineMath math="\alpha" /> が体 <InlineMath math="F" /> 上代数的であることの定義を述べよ。また、<InlineMath math="\sqrt{2} + \sqrt{3}" /> を根にもつ <InlineMath math="0" /> でない有理数係数の多項式を 1 つ求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 1.2-1 より、<InlineMath math="\alpha" /> が <InlineMath math="\mathbb{Q}" /> 上代数的であるとは、<InlineMath math="\alpha" /> を根に持つ <InlineMath math="0" /> でない多項式 <InlineMath math="f(x) \in \mathbb{Q}[x]" /> が存在することである。
-                        </p>
-                        <p>
-                            <InlineMath math="\alpha = \sqrt[4]{5}" /> より <InlineMath math="\alpha^4 = 5" /> であるから、
-                        </p>
-                        <BlockMath math="f(x) = x^4 - 5" />
-                        <p>
-                            とおくと、<InlineMath math="f(x)" /> は <InlineMath math="\mathbb{Q}" /> 係数の多項式であり、<InlineMath math="f(\alpha) = 0" /> を満たす。したがって、<InlineMath math="\alpha" /> は <InlineMath math="\mathbb{Q}" /> 上代数的である。
-                        </p>
+                        <p><InlineMath math="f(\alpha) = 0" /> となる <InlineMath math="0" /> でない多項式 <InlineMath math="f \in F[x]" /> が存在するとき、<InlineMath math="\alpha" /> は <InlineMath math="F" /> 上代数的であるという（Definition 1.2-1）。</p>
+                        <p className="mt-4"><InlineMath math="\alpha = \sqrt{2} + \sqrt{3}" /> とすると <InlineMath math="\alpha^2 = 5 + 2\sqrt{6}" /> なので、<InlineMath math="(\alpha^2 - 5)^2 = 24" />、すなわち</p>
+                        <BlockMath math="\alpha^4 - 10\alpha^2 + 1 = 0" />
+                        <p>である。よって <InlineMath math="x^4 - 10x^2 + 1" /> が求める多項式の 1 つである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={3}>
-                    <p>
-                        <InlineMath math="\alpha = \sqrt{3} + 1" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求めよ。
-                    </p>
+                    <p>代数的な元 <InlineMath math="\alpha" /> の <InlineMath math="F" /> 上の最小多項式の定義を述べよ。また <InlineMath math="\sqrt[3]{2}" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\alpha - 1 = \sqrt{3}" /> の両辺を 2 乗すると、
-                        </p>
-                        <BlockMath math="\begin{aligned} (\alpha - 1)^2 = 3 &\implies \alpha^2 - 2\alpha + 1 = 3 \\ &\implies \alpha^2 - 2\alpha - 2 = 0 \end{aligned}" />
-                        <p>
-                            よって <InlineMath math="\alpha" /> は <InlineMath math="f(x) = x^2 - 2x - 2 \in \mathbb{Q}[x]" /> の根である。
-                        </p>
-                        <p>
-                            この <InlineMath math="f(x)" /> が既約であることを示す。2 次多項式が有理数体上で既約であるためには、有理根を持たないことを示せばよい。有理根定理より、候補は <InlineMath math="\pm 1, \pm 2" /> であるが、
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li><InlineMath math="f(1) = 1 - 2 - 2 = -3 \neq 0" /></li>
-                            <li><InlineMath math="f(-1) = 1 + 2 - 2 = 1 \neq 0" /></li>
-                            <li><InlineMath math="f(2) = 4 - 4 - 2 = -2 \neq 0" /></li>
-                            <li><InlineMath math="f(-2) = 4 + 4 - 2 = 6 \neq 0" /></li>
-                        </ul>
-                        <p>
-                            となり根を持たない。したがって <InlineMath math="f(x)" /> は既約なモニック多項式である。Definition 1.3-1 より、これが <InlineMath math="\alpha" /> の最小多項式である。
-                        </p>
+                        <p><InlineMath math="\alpha" /> を根にもつ <InlineMath math="F[x]" /> のモニック多項式のうち、次数が最小のものを最小多項式という（Definition 1.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="x^3 - 2" /> はモニックで <InlineMath math="\sqrt[3]{2}" /> を根にもち、素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）より <InlineMath math="\mathbb{Q}" /> 上既約である。根をもつモニックな既約多項式は最小多項式に限る（Theorem 1.3-1 (3)）ので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\sqrt[3]{2}) = x^3 - 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -76,101 +38,47 @@ export default function Exercises3_10_Chapter1() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="1" number={4}>
-                    <p>
-                        拡大次数 <InlineMath math="[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}] = 4" /> であることを示せ。
-                    </p>
+                    <p><InlineMath math="[\mathbb{Q}(\sqrt{2}, \sqrt[3]{3}) : \mathbb{Q}] = 6" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            体の塔 <InlineMath math="\mathbb{Q} \subset \mathbb{Q}(\sqrt{2}) \subset \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> を考える。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li>
-                                <InlineMath math="\mathbb{Q}(\sqrt{2})/\mathbb{Q}" /> について：<br />
-                                <InlineMath math="\sqrt{2}" /> の最小多項式は <InlineMath math="x^2 - 2" /> であり、次数は 2 である。Proposition 1.3-1 より、<InlineMath math="[\mathbb{Q}(\sqrt{2}) : \mathbb{Q}] = 2" />。
-                            </li>
-                            <li>
-                                <InlineMath math="\mathbb{Q}(\sqrt{2}, \sqrt{3})/\mathbb{Q}(\sqrt{2})" /> について：<br />
-                                <InlineMath math="\sqrt{3}" /> は <InlineMath math="f(x) = x^2 - 3 \in \mathbb{Q}(\sqrt{2})[x]" /> の根である。もし <InlineMath math="f(x)" /> が <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上で可約であれば、<InlineMath math="\sqrt{3} \in \mathbb{Q}(\sqrt{2})" /> となるはずである。しかし、<InlineMath math="a, b \in \mathbb{Q}" /> に対して <InlineMath math="\sqrt{3} = a + b\sqrt{2}" /> と仮定して矛盾を導くことで、これが不可能であることがわかる。
-                                <p className="ml-4 mt-1">
-                                    （実際、<InlineMath math="3 = a^2 + 2b^2 + 2ab\sqrt{2}" /> より <InlineMath math="\sqrt{2} = \frac{3 - a^2 - 2b^2}{2ab}" /> となり、<InlineMath math="\sqrt{2}" /> の無理性に反する。ただし <InlineMath math="ab \neq 0" /> の場合）
-                                </p>
-                                したがって <InlineMath math="f(x)" /> は <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上で既約であり、<InlineMath math="[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}(\sqrt{2})] = 2" />。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            連鎖律（Theorem 1.1-1）より、
-                        </p>
-                        <BlockMath math="[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}] = 2 \times 2 = 4" />
-                        <p>
-                            となる。
-                        </p>
+                        <p><InlineMath math="K = \mathbb{Q}(\sqrt{2}, \sqrt[3]{3})" /> とする。<InlineMath math="\sqrt{2}" /> の最小多項式は <InlineMath math="x^2 - 2" />、<InlineMath math="\sqrt[3]{3}" /> の最小多項式は <InlineMath math="x^3 - 3" />（アイゼンシュタインの判定法で既約）なので、Theorem 1.3-2 より</p>
+                        <BlockMath math="[\mathbb{Q}(\sqrt{2}) : \mathbb{Q}] = 2, \quad [\mathbb{Q}(\sqrt[3]{3}) : \mathbb{Q}] = 3" />
+                        <p>である。Corollary 1.1-1 (1) より、<InlineMath math="2" /> と <InlineMath math="3" /> はともに <InlineMath math="[K : \mathbb{Q}]" /> を割り切るので、<InlineMath math="6 \mid [K : \mathbb{Q}]" /> である。</p>
+                        <p className="mt-4">一方、<InlineMath math="\sqrt[3]{3}" /> は <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上の多項式 <InlineMath math="x^3 - 3" /> の根なので、その <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上の最小多項式の次数は <InlineMath math="3" /> 以下であり、<InlineMath math="[K : \mathbb{Q}(\sqrt{2})] \leq 3" /> である。連鎖律（Theorem 1.1-1）より <InlineMath math="[K : \mathbb{Q}] \leq 2 \cdot 3 = 6" /> である。以上より <InlineMath math="[K : \mathbb{Q}] = 6" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={5}>
-                    <p>
-                        <InlineMath math="\alpha" /> が <InlineMath math="F" /> 上代数的であれば、拡大次数 <InlineMath math="[F(\alpha) : F]" /> は有限であることを証明せよ。
-                    </p>
+                    <p><InlineMath math="\theta = \sqrt[3]{2}" /> とする。<InlineMath math="\mathbb{Q}(\theta)" /> の元 <InlineMath math="1/(1 + \theta)" /> を、<InlineMath math="a + b\theta + c\theta^2" />（<InlineMath math="a, b, c \in \mathbb{Q}" />）の形で表せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\alpha" /> は <InlineMath math="F" /> 上代数的であるから、Definition 1.3-1 より最小多項式 <InlineMath math="m(x) \in F[x]" /> が存在する。
-                        </p>
-                        <p>
-                            最小多項式の次数を <InlineMath math="n = \deg m" /> とする。<InlineMath math="\alpha" /> は代数的元なので <InlineMath math="n \geq 1" /> である。
-                        </p>
-                        <p>
-                            Proposition 1.3-1 より、単拡大 <InlineMath math="F(\alpha)/F" /> の拡大次数は最小多項式の次数に等しい。すなわち、
-                        </p>
-                        <BlockMath math="[F(\alpha) : F] = n" />
-                        <p>
-                            である。<InlineMath math="n" /> は有限の値であるため、拡大次数 <InlineMath math="[F(\alpha) : F]" /> は有限である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
+                        <p>Theorem 1.3-2 より <InlineMath math="1, \theta, \theta^2" /> は <InlineMath math="\mathbb{Q}(\theta)" /> の <InlineMath math="\mathbb{Q}" /> 上の基底なので、求める表示はただ 1 通りである。<InlineMath math="\theta^3 = 2" /> と因数分解 <InlineMath math="1 + y^3 = (1 + y)(1 - y + y^2)" /> より</p>
+                        <BlockMath math="(1 + \theta)(1 - \theta + \theta^2) = 1 + \theta^3 = 3" />
+                        <p>である。よって</p>
+                        <BlockMath math="\frac{1}{1 + \theta} = \frac{1}{3} - \frac{1}{3}\theta + \frac{1}{3}\theta^2" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={6}>
-                    <p>
-                        <InlineMath math="\omega = e^{2\pi i / 3}" />（1 の原始 3 乗根）の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求め、拡大次数 <InlineMath math="[\mathbb{Q}(\omega) : \mathbb{Q}]" /> を求めよ。
-                    </p>
+                    <p><InlineMath math="\alpha = \sqrt{2} + \sqrt{3}" /> とする。<InlineMath math="\mathbb{Q}(\alpha) = \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> と <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = 4" /> を示し、<InlineMath math="\alpha" /> の <InlineMath math="\mathbb{Q}" /> 上と <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上の最小多項式をそれぞれ求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\omega^3 = 1" /> より、<InlineMath math="\omega" /> は <InlineMath math="x^3 - 1 = (x - 1)(x^2 + x + 1) = 0" /> の根である。<InlineMath math="\omega \neq 1" /> であるから、<InlineMath math="\omega" /> は <InlineMath math="f(x) = x^2 + x + 1 = 0" /> の根である。
-                        </p>
-                        <p>
-                            多項式 <InlineMath math="f(x) = x^2 + x + 1" /> は有理数体上で実数解を持たない（判別式 <InlineMath math="D = 1^2 - 4 = -3 < 0" />）ため、1 次の因数を持たず既約である。またモニックでもあるため、Definition 1.3-1 より <InlineMath math="f(x)" /> は <InlineMath math="\omega" /> の最小多項式である。
-                        </p>
-                        <p>
-                            Proposition 1.3-1 より、拡大次数は最小多項式の次数に等しいため、
-                        </p>
-                        <BlockMath math="[\mathbb{Q}(\omega) : \mathbb{Q}] = \deg f = 2" />
-                        <p>
-                            となる。
-                        </p>
+                        <p><InlineMath math="(\sqrt{3} + \sqrt{2})(\sqrt{3} - \sqrt{2}) = 1" /> より <InlineMath math="\alpha^{-1} = \sqrt{3} - \sqrt{2}" /> なので、</p>
+                        <BlockMath math="\sqrt{3} = \frac{\alpha + \alpha^{-1}}{2}, \quad \sqrt{2} = \frac{\alpha - \alpha^{-1}}{2}" />
+                        <p>はともに <InlineMath math="\mathbb{Q}(\alpha)" /> に属する。逆の包含は明らかなので <InlineMath math="\mathbb{Q}(\alpha) = \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> である。</p>
+                        <p className="mt-4">次に <InlineMath math="\sqrt{3} \notin \mathbb{Q}(\sqrt{2})" /> を示す。<InlineMath math="\sqrt{3} = a + b\sqrt{2}" />（<InlineMath math="a, b \in \mathbb{Q}" />）とすると、2 乗して <InlineMath math="3 = a^2 + 2b^2 + 2ab\sqrt{2}" /> であり、<InlineMath math="\sqrt{2} \notin \mathbb{Q}" /> より <InlineMath math="ab = 0" /> である。<InlineMath math="b = 0" /> なら <InlineMath math="\sqrt{3} = a \in \mathbb{Q}" />、<InlineMath math="a = 0" /> なら <InlineMath math="b^2 = 3/2" /> となり、いずれも矛盾する。よって <InlineMath math="x^2 - 3" /> は <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上で根をもたず既約で、<InlineMath math="[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}(\sqrt{2})] = 2" /> である。連鎖律より <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = 2 \cdot 2 = 4" /> である。</p>
+                        <p className="mt-4">問題 1.2 より <InlineMath math="\alpha" /> は 4 次のモニック多項式 <InlineMath math="x^4 - 10x^2 + 1" /> の根である。最小多項式はこれを割り切り（Theorem 1.3-1 (2)）、次数は <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = 4" />（Theorem 1.3-2）なので、両者は一致し <InlineMath math="\mathrm{min}_\mathbb{Q}(\alpha) = x^4 - 10x^2 + 1" /> である。</p>
+                        <p className="mt-4"><InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上では、<InlineMath math="(\alpha - \sqrt{2})^2 = 3" /> より <InlineMath math="\alpha" /> は</p>
+                        <BlockMath math="x^2 - 2\sqrt{2}\,x - 1" />
+                        <p>の根である。<InlineMath math="[\mathbb{Q}(\sqrt{2})(\alpha) : \mathbb{Q}(\sqrt{2})] = [\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}(\sqrt{2})] = 2" /> なので、同じ理由でこれが <InlineMath math="\mathbb{Q}(\sqrt{2})" /> 上の最小多項式である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={7}>
-                    <p>
-                        実数 <InlineMath math="\sqrt[4]{2}" /> が定規とコンパスで作図可能であることを示せ。
-                    </p>
+                    <p>次の複素数が、定規とコンパスで作図可能かどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\sqrt{1 + \sqrt{2}}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\sqrt[3]{5}" /></p>
                     <ExerciseSolution>
-                        <p>
-                            実数 <InlineMath math="\alpha = \sqrt[4]{2}" /> の有理数体 <InlineMath math="\mathbb{Q}" /> 上の最小多項式は <InlineMath math="x^4 - 2" /> である。
-                        </p>
-                        <p>
-                            既約性の確認：アイゼンシュタインの判定法を素数 <InlineMath math="p=2" /> に対して適用することで、<InlineMath math="x^4 - 2" /> は <InlineMath math="\mathbb{Q}" /> 上既約であることがわかる。
-                        </p>
-                        <p>
-                            したがって、Proposition 1.3-1 より拡大次数は
-                        </p>
-                        <BlockMath math="[\mathbb{Q}(\sqrt[4]{2}) : \mathbb{Q}] = 4" />
-                        <p>
-                            である。ここで <InlineMath math="4 = 2^2" /> であり、これは 2 のべき乗（<InlineMath math="2^k" />）の形をしている。
-                        </p>
-                        <p>
-                            Proposition 1.4-1 により、拡大次数が 2 のべき乗である実数は作図可能である。よって、<InlineMath math="\sqrt[4]{2}" /> は作図可能である。
-                        </p>
+                        <p>(1) 作図可能数全体 <InlineMath math="\mathcal{C}" /> は <InlineMath math="\mathbb{C}" /> の部分体で、平方根をとる操作で閉じている（Proposition 1.4-1 (2)(3)）。<InlineMath math="2 \in \mathcal{C}" /> より <InlineMath math="\sqrt{2} \in \mathcal{C}" />、よって <InlineMath math="1 + \sqrt{2} \in \mathcal{C}" />、さらに <InlineMath math="\sqrt{1 + \sqrt{2}} \in \mathcal{C}" /> である。作図可能である。</p>
+                        <p className="mt-4">(2) <InlineMath math="x^3 - 5" /> は素数 <InlineMath math="5" /> についてのアイゼンシュタインの判定法により <InlineMath math="\mathbb{Q}" /> 上既約なので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\sqrt[3]{5}) = x^3 - 5" /> であり、<InlineMath math="[\mathbb{Q}(\sqrt[3]{5}) : \mathbb{Q}] = 3" /> である。これは <InlineMath math="2" /> の冪でないので、Theorem 1.4-1 より <InlineMath math="\sqrt[3]{5}" /> は作図可能でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -179,103 +87,36 @@ export default function Exercises3_10_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p>
-                        体の拡大 <InlineMath math="K/F" /> の拡大次数 <InlineMath math="[K : F]" /> が素数 <InlineMath math="p" /> であるとする。このとき、任意の <InlineMath math="\alpha \in K \setminus F" /> に対して、<InlineMath math="K = F(\alpha)" /> が成り立つことを証明せよ。
-                    </p>
+                    <p><InlineMath math="K/F" /> を次数 <InlineMath math="n" /> の有限次拡大とし、<InlineMath math="K" /> を含む体の元 <InlineMath math="\alpha" /> が <InlineMath math="F" /> 上代数的で、<InlineMath math="\deg \mathrm{min}_F(\alpha) = m" /> とする。<InlineMath math="\gcd(m, n) = 1" /> なら、<InlineMath math="\mathrm{min}_K(\alpha) = \mathrm{min}_F(\alpha)" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\alpha \in K \setminus F" /> より、<InlineMath math="F \subsetneq F(\alpha) \subset K" /> という中間体の列が構成できる。
-                        </p>
-                        <p>
-                            拡大次数の連鎖律（Theorem 1.1-1）より、
-                        </p>
-                        <BlockMath math="[K : F] = [K : F(\alpha)][F(\alpha) : F]" />
-                        <p>
-                            が成り立つ。仮定より <InlineMath math="[K : F] = p" /> である。
-                        </p>
-                        <p>
-                            <InlineMath math="p" /> は素数であるため、その正の約数は <InlineMath math="1" /> と <InlineMath math="p" /> のみである。したがって、整数値をとる拡大次数について以下のいずれか一方が成り立つ。
-                        </p>
-                        <ol className="list-decimal list-inside space-y-2">
-                            <li><InlineMath math="[F(\alpha) : F] = 1" /> かつ <InlineMath math="[K : F(\alpha)] = p" /></li>
-                            <li><InlineMath math="[F(\alpha) : F] = p" /> かつ <InlineMath math="[K : F(\alpha)] = 1" /></li>
-                        </ol>
-                        <p>
-                            しかし、<InlineMath math="\alpha \notin F" /> より <InlineMath math="F(\alpha) \neq F" /> であるから、拡大次数は <InlineMath math="[F(\alpha) : F] > 1" /> である。よって (1) のケースは除外され、(2) のケースのみが成立する。
-                        </p>
-                        <p>
-                            <InlineMath math="[K : F(\alpha)] = 1" /> はベクトル空間として一致していることを意味するため、<InlineMath math="K = F(\alpha)" /> である。
-                        </p>
+                        <p>体の塔 <InlineMath math="F \subset K \subset K(\alpha)" /> と <InlineMath math="F \subset F(\alpha) \subset K(\alpha)" /> に連鎖律（Theorem 1.1-1）を適用すると</p>
+                        <BlockMath math="[K(\alpha) : K] \cdot n = [K(\alpha) : F(\alpha)] \cdot m" />
+                        <p>である（Theorem 1.3-2 より <InlineMath math="[F(\alpha) : F] = m" />）。<InlineMath math="m" /> は左辺を割り切り、<InlineMath math="\gcd(m, n) = 1" /> なので <InlineMath math="m \mid [K(\alpha) : K]" /> である。</p>
+                        <p className="mt-4">一方、<InlineMath math="\mathrm{min}_F(\alpha) \in K[x]" /> は <InlineMath math="\alpha" /> を根にもつので、Theorem 1.3-1 (2) を <InlineMath math="K" /> 上で用いると <InlineMath math="\mathrm{min}_K(\alpha) \mid \mathrm{min}_F(\alpha)" /> であり、<InlineMath math="[K(\alpha) : K] = \deg \mathrm{min}_K(\alpha) \leq m" /> である。よって <InlineMath math="\deg \mathrm{min}_K(\alpha) = m" /> である。</p>
+                        <p className="mt-4">モニック多項式 <InlineMath math="\mathrm{min}_K(\alpha)" /> が同じ次数のモニック多項式 <InlineMath math="\mathrm{min}_F(\alpha)" /> を割り切るので、両者は等しい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>
-                        実数 <InlineMath math="\alpha = \sqrt{2} + \sqrt{3}" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求め、かつその既約性を証明せよ。
-                    </p>
+                    <p>体の塔 <InlineMath math="F \subset E \subset K" /> において、<InlineMath math="E/F" /> と <InlineMath math="K/E" /> がともに代数拡大なら、<InlineMath math="K/F" /> も代数拡大であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <InlineMath math="\alpha = \sqrt{2} + \sqrt{3}" /> とおく。<InlineMath math="\alpha^2 = 2 + 3 + 2\sqrt{6} = 5 + 2\sqrt{6}" /> より、
-                        </p>
-                        <BlockMath math="\alpha^2 - 5 = 2\sqrt{6}" />
-                        <p>
-                            両辺を 2 乗して、
-                        </p>
-                        <BlockMath math="\begin{aligned} (\alpha^2 - 5)^2 = 24 &\implies \alpha^4 - 10\alpha^2 + 25 = 24 \\ &\implies \alpha^4 - 10\alpha^2 + 1 = 0 \end{aligned}" />
-                        <p>
-                            よって <InlineMath math="\alpha" /> は <InlineMath math="f(x) = x^4 - 10x^2 + 1 \in \mathbb{Q}[x]" /> の根である。
-                        </p>
-                        <p>
-                            次に既約性を証明する。問題 4 より、<InlineMath math="[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}] = 4" /> である。また <InlineMath math="\alpha \in \mathbb{Q}(\sqrt{2}, \sqrt{3})" /> より、明らかに <InlineMath math="\mathbb{Q}(\alpha) \subset \mathbb{Q}(\sqrt{2}, \sqrt{3})" />。
-                        </p>
-                        <p>
-                            逆向きの包含については、
-                        </p>
-                        <BlockMath math="\begin{aligned} \alpha^3 &= (\sqrt{2}+\sqrt{3})^3 = 2\sqrt{2} + 6\sqrt{3} + 9\sqrt{2} + 3\sqrt{3} \\ &= 11\sqrt{2} + 9\sqrt{3} \\ \end{aligned}" />
-                        <BlockMath math="\begin{aligned} \alpha^3 - 9\alpha &= (11\sqrt{2} + 9\sqrt{3}) - 9(\sqrt{2} + \sqrt{3}) = 2\sqrt{2} \\ &\implies \sqrt{2} = \frac{\alpha^3 - 9\alpha}{2} \in \mathbb{Q}(\alpha) \end{aligned}" />
-                        <p>
-                            となり <InlineMath math="\sqrt{2} \in \mathbb{Q}(\alpha)" />。これより <InlineMath math="\sqrt{3} = \alpha - \sqrt{2} \in \mathbb{Q}(\alpha)" /> も従う。よって <InlineMath math="\mathbb{Q}(\sqrt{2}, \sqrt{3}) = \mathbb{Q}(\alpha)" />。
-                        </p>
-                        <p>
-                            したがって <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = 4" />。Proposition 1.3-1 より、拡大次数は最小多項式の次数に等しいため、<InlineMath math="\det(\alpha, \mathbb{Q})" /> は 4 次でなければならない。<InlineMath math="f(x)" /> は 4 次モニック多項式であり <InlineMath math="\alpha" /> を根に持つため、これが最小多項式であり、必然的に既約である。
-                        </p>
+                        <p><InlineMath math="\alpha \in K" /> を任意にとる。<InlineMath math="\alpha" /> は <InlineMath math="E" /> 上代数的なので、<InlineMath math="E" /> 係数の <InlineMath math="0" /> でない多項式</p>
+                        <BlockMath math="g(x) = c_k x^k + \cdots + c_1 x + c_0" />
+                        <p>で <InlineMath math="g(\alpha) = 0" /> となるものがある。<InlineMath math="E' = F(c_0, \ldots, c_k)" /> とおく。各 <InlineMath math="c_i \in E" /> は <InlineMath math="F" /> 上代数的なので、Corollary 1.3-1 (1) より <InlineMath math="[E' : F]" /> は有限である。</p>
+                        <p className="mt-4"><InlineMath math="g \in E'[x]" /> なので <InlineMath math="\alpha" /> は <InlineMath math="E'" /> 上代数的であり、Theorem 1.3-2 より <InlineMath math="[E'(\alpha) : E']" /> は有限である。連鎖律（Theorem 1.1-1）より</p>
+                        <BlockMath math="[E'(\alpha) : F] = [E'(\alpha) : E']\,[E' : F] < \infty" />
+                        <p>である。有限次拡大は代数拡大なので（Theorem 1.2-1）、<InlineMath math="\alpha \in E'(\alpha)" /> は <InlineMath math="F" /> 上代数的である。<InlineMath math="\alpha" /> は任意なので、<InlineMath math="K/F" /> は代数拡大である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="1" number={10}>
-                    <p>
-                        定規とコンパスを用いて、正九角形を構成することは（一般には）不可能であることを証明せよ。
-                    </p>
+                    <p>代数的数全体の集合 <InlineMath math="\overline{\mathbb{Q}} \subset \mathbb{C}" /> は <InlineMath math="\mathbb{C}" /> の部分体であり、<InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = \infty" /> であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            正九角形の構成は、中心角 <InlineMath math="360^\circ / 9 = 40^\circ" /> の作図、すなわち実数 <InlineMath math="\cos 40^\circ" /> の作図可能性と同値である。
-                        </p>
-                        <p>
-                            <InlineMath math="\theta = 40^\circ" /> とおき、三倍角の公式 <InlineMath math="\cos 3\theta = 4\cos^3 \theta - 3\cos \theta" /> を用いる。
-                        </p>
-                        <BlockMath math="\begin{aligned} \cos 120^\circ &= 4\cos^3 40^\circ - 3\cos 40^\circ \\ &\implies -\frac{1}{2} = 4\cos^3 40^\circ - 3\cos 40^\circ \end{aligned}" />
-                        <p>
-                            <InlineMath math="c = \cos 40^\circ" /> とおき、両辺を 2 倍して整理すると、
-                        </p>
-                        <BlockMath math="8c^3 - 6c + 1 = 0" />
-                        <p>
-                            多項式 <InlineMath math="f(x) = 8x^3 - 6x + 1 \in \mathbb{Q}[x]" /> を考える。
-                        </p>
-                        <ul className="list-disc list-inside space-y-1">
-                            <li>（既約性の確認）：有理根定理より、有理根の候補は <InlineMath math="\pm 1, \pm 1/2, \pm 1/4, \pm 1/8" /> である。これらを代入しても <InlineMath math="0" /> にならない。例えば <InlineMath math="f(1/2) = 1 - 3 + 1 = -1" />、<InlineMath math="f(-1/4) = 8(-1/64) + 6/4 + 1 = -1/8 + 3/2 + 1 \neq 0" /> 等。根を持たない 3 次多項式は既約である。</li>
-                        </ul>
-                        <p>
-                            したがって、<InlineMath math="c" /> の最小多項式は <InlineMath math="x^3 - \frac{3}{4}x + \frac{1}{8}" />（モニック化）であり、拡大次数は
-                        </p>
-                        <BlockMath math="[\mathbb{Q}(\cos 40^\circ) : \mathbb{Q}] = 3" />
-                        <p>
-                            である。Proposition 1.4-1 により、作図可能な実数の拡大次数は 2 のべき乗でなければならない。<InlineMath math="3" /> は 2 のべき乗ではないため、<InlineMath math="\cos 40^\circ" /> は作図不可能である。
-                        </p>
-                        <p>
-                            ゆえに、正九角形の構成は不可能である。
-                        </p>
+                        <p>Corollary 1.3-1 (2) を <InlineMath math="K = \mathbb{C}" />、<InlineMath math="F = \mathbb{Q}" /> に適用すると、<InlineMath math="\mathbb{Q}" /> 上代数的な複素数全体 <InlineMath math="\overline{\mathbb{Q}}" /> は <InlineMath math="\mathbb{C}" /> の部分体である。</p>
+                        <p className="mt-4">次に、<InlineMath math="n \geq 1" /> について <InlineMath math="\alpha_n = \sqrt[n]{2}" />（正の実数）とする。<InlineMath math="x^n - 2" /> は素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）により <InlineMath math="\mathbb{Q}" /> 上既約なので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\alpha_n) = x^n - 2" /> であり、Theorem 1.3-2 より <InlineMath math="[\mathbb{Q}(\alpha_n) : \mathbb{Q}] = n" /> である。</p>
+                        <p className="mt-4"><InlineMath math="\alpha_n" /> は代数的数なので <InlineMath math="\mathbb{Q}(\alpha_n) \subset \overline{\mathbb{Q}}" /> である。<InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = d" /> が有限なら、Corollary 1.1-1 (1) より <InlineMath math="n = [\mathbb{Q}(\alpha_n) : \mathbb{Q}]" /> は <InlineMath math="d" /> を割り切り、すべての <InlineMath math="n" /> で <InlineMath math="n \leq d" /> となって矛盾する。よって <InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = \infty" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

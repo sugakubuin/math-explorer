@@ -61,10 +61,10 @@ export default function PartitionsAndDarbouxSums() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
-                        <strong>上和（Upper Darboux sum）:</strong> <InlineMath math="U(f, \Delta) = \sum_{i=1}^n M_i \Delta x_i" />
+                        <strong>上和（Upper Darboux sum）:</strong> <InlineMath math="\displaystyle U(f, \Delta) = \sum_{i=1}^n M_i \Delta x_i" />
                     </li>
                     <li>
-                        <strong>下和（Lower Darboux sum）:</strong> <InlineMath math="L(f, \Delta) = \sum_{i=1}^n m_i \Delta x_i" />
+                        <strong>下和（Lower Darboux sum）:</strong> <InlineMath math="\displaystyle L(f, \Delta) = \sum_{i=1}^n m_i \Delta x_i" />
                     </li>
                 </ul>
                 <p className="mt-4">
@@ -137,7 +137,9 @@ export default function PartitionsAndDarbouxSums() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 9.1-2 (任意の下和は任意の上和以下)">
-                <p>有界な関数 <InlineMath math="f" /> と、<InlineMath math="[a, b]" /> の任意の2つの分割 <InlineMath math="\Delta, \Delta'" /> について、<InlineMath math="L(f, \Delta) \le U(f, \Delta')" /> が成り立つ。</p>
+                <p>有界な関数 <InlineMath math="f" /> と、<InlineMath math="[a, b]" /> の任意の2つの分割 <InlineMath math="\Delta, \Delta'" /> について、</p>
+                <BlockMath math="L(f, \Delta) \le U(f, \Delta')" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

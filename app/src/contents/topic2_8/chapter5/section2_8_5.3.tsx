@@ -37,7 +37,9 @@ export default function Isomorphisms() {
 
             <ContentBox type="proposition" title="Proposition 5.3-1 (同型は同値関係)">
                 <p>(1) 同型写像 <InlineMath math="f : G \to G'" /> の逆写像 <InlineMath math="f^{-1} : G' \to G" /> も同型写像である。</p>
-                <p className="mt-2">(2) 群の同型 <InlineMath math="\cong" /> は同値関係である。すなわち <InlineMath math="G \cong G" />、<InlineMath math="G \cong G' \Rightarrow G' \cong G" />、<InlineMath math="G \cong G'" /> かつ <InlineMath math="G' \cong G'' \Rightarrow G \cong G''" /> が成り立つ。</p>
+                <p className="mt-2">(2) 群の同型 <InlineMath math="\cong" /> は同値関係である。すなわち <InlineMath math="G \cong G" />、<InlineMath math="G \cong G' \Rightarrow G' \cong G" />、<InlineMath math="G \cong G'" /> かつ</p>
+                <BlockMath math="G' \cong G'' \Rightarrow G \cong G''" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 

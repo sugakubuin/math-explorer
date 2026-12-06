@@ -24,9 +24,9 @@ export default function ZTransformPropertiesSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="m = n - k" /> とおくと <InlineMath math="\sum_nx_{n-k}z^{-n} = z^{-k}\sum_mx_mz^{-m}" /> である。</p>
-                <p>(2) <InlineMath math="\sum_na^nx_nz^{-n} = \sum_nx_n(z/a)^{-n}" /> であり、<InlineMath math="z/a" /> が元の円環に入る条件が <InlineMath math="|a|r_1 < |z| < |a|r_2" /> である。</p>
-                <p>(3) ローラン級数は収束する開円環の中で項別に微分できる（3-2 複素解析I）。<InlineMath math="X'(z) = \sum_n(-n)x_nz^{-n-1}" /> なので <InlineMath math="-zX'(z) = \sum_nnx_nz^{-n}" /> である。</p>
+                <p>(1) <InlineMath math="m = n - k" /> とおくと <InlineMath math="\displaystyle \sum_nx_{n-k}z^{-n} = z^{-k}\sum_mx_mz^{-m}" /> である。</p>
+                <p>(2) <InlineMath math="\displaystyle \sum_na^nx_nz^{-n} = \sum_nx_n(z/a)^{-n}" /> であり、<InlineMath math="z/a" /> が元の円環に入る条件が <InlineMath math="|a|r_1 < |z| < |a|r_2" /> である。</p>
+                <p>(3) ローラン級数は収束する開円環の中で項別に微分できる（3-2 複素解析I）。<InlineMath math="\displaystyle X'(z) = \sum_n(-n)x_nz^{-n-1}" /> なので <InlineMath math="\displaystyle -zX'(z) = \sum_nnx_nz^{-n}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -49,12 +49,12 @@ export default function ZTransformPropertiesSection() {
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 7.2-2 (片側 <InlineMath math="z" /> 変換のシフト則)</span>}>
-                <p><InlineMath math="X_+(z) = \sum_{n\ge 0}x_nz^{-n}" /> が <InlineMath math="|z| > r" /> で絶対収束するとする。このとき <InlineMath math="|z| > r" /> で次が成り立つ。</p>
+                <p><InlineMath math="\displaystyle X_+(z) = \sum_{n\ge 0}x_nz^{-n}" /> が <InlineMath math="|z| > r" /> で絶対収束するとする。このとき <InlineMath math="|z| > r" /> で次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} \sum_{n=0}^{\infty}x_{n+1}z^{-n} &= zX_+(z) - zx_0 \\ \sum_{n=0}^{\infty}x_{n+2}z^{-n} &= z^2X_+(z) - z^2x_0 - zx_1 \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="m = n + 1" /> とおくと <InlineMath math="\sum_{n\ge 0}x_{n+1}z^{-n} = z\sum_{m\ge 1}x_mz^{-m} = z\big(X_+(z) - x_0\big)" /> である。2つ目の式は、1つ目の式を列 <InlineMath math="(x_{n+1})_{n\ge 0}" /> に適用すると <InlineMath math="z\big(zX_+ - zx_0\big) - zx_1" /> となって得られる。</p>
+                <p><InlineMath math="m = n + 1" /> とおくと <InlineMath math="\displaystyle \sum_{n\ge 0}x_{n+1}z^{-n} = z\sum_{m\ge 1}x_mz^{-m} = z\big(X_+(z) - x_0\big)" /> である。2つ目の式は、1つ目の式を列 <InlineMath math="(x_{n+1})_{n\ge 0}" /> に適用すると <InlineMath math="z\big(zX_+ - zx_0\big) - zx_1" /> となって得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -73,18 +73,18 @@ export default function ZTransformPropertiesSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">畳み込み定理と初期値定理</h2>
 
             <p className="leading-relaxed">
-                離散時間の線形システムの出力は、入力とインパルス応答の離散畳み込み <InlineMath math="(h * x)_n = \sum_mh_mx_{n-m}" /> で表されます。
+                離散時間の線形システムの出力は、入力とインパルス応答の離散畳み込み <InlineMath math="\displaystyle (h * x)_n = \sum_mh_mx_{n-m}" /> で表されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (畳み込み定理)">
-                <p><InlineMath math="h" />、<InlineMath math="x" /> の変換の収束域を <InlineMath math="D_h" />、<InlineMath math="D_x" /> とし、<InlineMath math="z \in D_h \cap D_x" /> とする。このとき各 <InlineMath math="n" /> で <InlineMath math="y_n = \sum_mh_mx_{n-m}" /> は絶対収束し、<InlineMath math="z" /> は <InlineMath math="y" /> の変換の収束域に属して、次が成り立つ。</p>
+                <p><InlineMath math="h" />、<InlineMath math="x" /> の変換の収束域を <InlineMath math="D_h" />、<InlineMath math="D_x" /> とし、<InlineMath math="z \in D_h \cap D_x" /> とする。このとき各 <InlineMath math="n" /> で <InlineMath math="\displaystyle y_n = \sum_mh_mx_{n-m}" /> は絶対収束し、<InlineMath math="z" /> は <InlineMath math="y" /> の変換の収束域に属して、次が成り立つ。</p>
                 <BlockMath math="Y(z) = H(z)X(z)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\rho = |z|" /> とする。非負項の二重級数なので和の順序を自由に交換でき、<InlineMath math="k = n - m" /> とおくと</p>
                 <BlockMath math="\sum_n\sum_m|h_m||x_{n-m}|\rho^{-n} = \sum_m|h_m|\rho^{-m}\sum_k|x_k|\rho^{-k} < \infty" />
-                <p>である。左辺が有限なので、各 <InlineMath math="n" /> で <InlineMath math="\sum_m|h_m||x_{n-m}| < \infty" /> であり、<InlineMath math="\sum_n|y_n|\rho^{-n} < \infty" /> でもある。二重級数が絶対収束するので、絶対値を外して同じ変形を行うと <InlineMath math="Y(z) = H(z)X(z)" /> を得る。</p>
+                <p>である。左辺が有限なので、各 <InlineMath math="n" /> で <InlineMath math="\displaystyle \sum_m|h_m||x_{n-m}| < \infty" /> であり、<InlineMath math="\displaystyle \sum_n|y_n|\rho^{-n} < \infty" /> でもある。二重級数が絶対収束するので、絶対値を外して同じ変形を行うと <InlineMath math="Y(z) = H(z)X(z)" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -95,7 +95,7 @@ export default function ZTransformPropertiesSection() {
             <ContentBox type="example" title="Example 7.2-3 (畳み込みの計算)">
                 <p><InlineMath math="h_n = (0.5)^nu_n" />、<InlineMath math="x_n = u_n" /> とする。<InlineMath math="|z| > 1" /> で</p>
                 <BlockMath math="Y(z) = \frac{z}{z - 0.5}\cdot\frac{z}{z - 1} = \frac{2z}{z - 1} - \frac{z}{z - 0.5}" />
-                <p>である（<InlineMath math="\frac{z}{(z - 0.5)(z - 1)} = \frac{2}{z - 1} - \frac{1}{z - 0.5}" /> を使った）。よって <InlineMath math="y_n = (2 - 0.5^n)u_n" /> である。直接計算でも <InlineMath math="y_n = \sum_{m=0}^{n}0.5^m = 2 - 0.5^n" />（<InlineMath math="n \ge 0" />）となる。ここで、変換から列を読み取る手順は §7.3 で正当化する。</p>
+                <p>である（<InlineMath math="\frac{z}{(z - 0.5)(z - 1)} = \frac{2}{z - 1} - \frac{1}{z - 0.5}" /> を使った）。よって <InlineMath math="y_n = (2 - 0.5^n)u_n" /> である。直接計算でも <InlineMath math="\displaystyle y_n = \sum_{m=0}^{n}0.5^m = 2 - 0.5^n" />（<InlineMath math="n \ge 0" />）となる。ここで、変換から列を読み取る手順は §7.3 で正当化する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -107,7 +107,7 @@ export default function ZTransformPropertiesSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\rho > r" /> を取り、<InlineMath math="C = \sum_{n\ge 1}|x_n|\rho^{-n} < \infty" /> とおく。<InlineMath math="|z| \ge \rho" />、<InlineMath math="n \ge 1" /> のとき <InlineMath math="|z|^{-n} = \rho^{-n}(\rho/|z|)^n \le \rho^{-n}\rho/|z|" /> なので</p>
+                <p><InlineMath math="\rho > r" /> を取り、<InlineMath math="\displaystyle C = \sum_{n\ge 1}|x_n|\rho^{-n} < \infty" /> とおく。<InlineMath math="|z| \ge \rho" />、<InlineMath math="n \ge 1" /> のとき <InlineMath math="|z|^{-n} = \rho^{-n}(\rho/|z|)^n \le \rho^{-n}\rho/|z|" /> なので</p>
                 <BlockMath math="|X(z) - x_0| \le \sum_{n\ge 1}|x_n||z|^{-n} \le \frac{C\rho}{|z|} \to 0" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -134,7 +134,7 @@ export default function ZTransformPropertiesSection() {
                     <li><InlineMath math="x_{n-k} \mapsto z^{-k}X(z)" />、<InlineMath math="a^nx_n \mapsto X(z/a)" />、<InlineMath math="nx_n \mapsto -zX'(z)" /> である。</li>
                     <li>片側変換では <InlineMath math="x_{n+1} \mapsto zX_+ - zx_0" />、<InlineMath math="x_{n+2} \mapsto z^2X_+ - z^2x_0 - zx_1" /> と初期値が現れる。</li>
                     <li>離散畳み込みの変換は、収束域の共通部分で積 <InlineMath math="H(z)X(z)" /> になる。</li>
-                    <li>因果的な列では <InlineMath math="x_0 = \lim_{z\to\infty}X(z)" /> である。<InlineMath math="z = e^{sT}" /> によりラプラス変換と対応する。</li>
+                    <li>因果的な列では <InlineMath math="\displaystyle x_0 = \lim_{z\to\infty}X(z)" /> である。<InlineMath math="z = e^{sT}" /> によりラプラス変換と対応する。</li>
                 </ul>
             </ContentBox>
         </section>

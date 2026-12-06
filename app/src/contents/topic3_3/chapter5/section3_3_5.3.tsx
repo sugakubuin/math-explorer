@@ -25,9 +25,9 @@ export default function TonelliTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>内側の積分は、切り口 <InlineMath math="f(x, \cdot)" /> が可測である（Proposition 5.1-2）ので定義できる。<InlineMath math="\int_X (\int_Y f \, d\nu) d\mu" /> の側を示す。もう一方も同様である。</p>
-                <p>(1) 特性関数の場合。<InlineMath math="f = \mathbf{1}_E" />（<InlineMath math="E \in \mathcal{A} \otimes \mathcal{B}" />）ならば <InlineMath math="f(x, \cdot) = \mathbf{1}_{E_x}" /> なので、<InlineMath math="\int_Y f(x, y) \, d\nu = \nu(E_x)" /> である。これは Lemma 5.2-1 より可測であり、主張の等式は Theorem 5.2-1 そのものである。</p>
-                <p>(2) 非負値単関数の場合。<InlineMath math="f = \sum_{k} a_k \mathbf{1}_{E_k}" />（<InlineMath math="a_k \ge 0" />）とすると、積分の加法性（Corollary 3.3-1）より内側の積分は (1) の関数の非負係数の線形結合であり、可測である。外側の積分でも加法性を使えば、等式は (1) から従う。</p>
+                <p>内側の積分は、切り口 <InlineMath math="f(x, \cdot)" /> が可測である（Proposition 5.1-2）ので定義できる。<InlineMath math="\displaystyle \int_X (\int_Y f \, d\nu) d\mu" /> の側を示す。もう一方も同様である。</p>
+                <p>(1) 特性関数の場合。<InlineMath math="f = \mathbf{1}_E" />（<InlineMath math="E \in \mathcal{A} \otimes \mathcal{B}" />）ならば <InlineMath math="f(x, \cdot) = \mathbf{1}_{E_x}" /> なので、<InlineMath math="\displaystyle \int_Y f(x, y) \, d\nu = \nu(E_x)" /> である。これは Lemma 5.2-1 より可測であり、主張の等式は Theorem 5.2-1 そのものである。</p>
+                <p>(2) 非負値単関数の場合。<InlineMath math="\displaystyle f = \sum_{k} a_k \mathbf{1}_{E_k}" />（<InlineMath math="a_k \ge 0" />）とすると、積分の加法性（Corollary 3.3-1）より内側の積分は (1) の関数の非負係数の線形結合であり、可測である。外側の積分でも加法性を使えば、等式は (1) から従う。</p>
                 <p>(3) 一般の場合。非負値単関数の増大列 <InlineMath math="s_n \uparrow f" /> をとる（Theorem 2.3-1）。各 <InlineMath math="x" /> について <InlineMath math="s_n(x, \cdot) \uparrow f(x, \cdot)" /> なので、単調収束定理（Theorem 3.3-1）より</p>
                 <BlockMath math="\int_Y s_n(x, y) \, d\nu \uparrow \int_Y f(x, y) \, d\nu" />
                 <p>である。左辺は (2) より <InlineMath math="x" /> の可測関数なので、その極限である右辺も可測である（Theorem 2.2-1）。さらに左辺は <InlineMath math="n" /> について増大するので、もう一度単調収束定理を使うと</p>
@@ -41,7 +41,7 @@ export default function TonelliTheorem() {
             </p>
 
             <ContentBox type="example" title="Example 5.3-1 (積分順序の交換による計算)">
-                <p>反復積分 <InlineMath math="I = \int_0^1 \bigl(\int_y^1 e^{x^2} \, dx\bigr) dy" /> を考える。<InlineMath math="e^{x^2}" /> の原始関数は初等関数で書けないので、このままでは内側の積分を計算できない。そこで <InlineMath math="T = \{(x, y) \mid 0 \le y \le x \le 1\}" /> とし、非負値ボレル関数 <InlineMath math="f(x, y) = e^{x^2} \mathbf{1}_T(x, y)" /> を考える。<InlineMath math="T" /> は閉集合なのでボレル集合である。トネリの定理より、順序を入れ替えて</p>
+                <p>反復積分 <InlineMath math="\displaystyle I = \int_0^1 \bigl(\int_y^1 e^{x^2} \, dx\bigr) dy" /> を考える。<InlineMath math="e^{x^2}" /> の原始関数は初等関数で書けないので、このままでは内側の積分を計算できない。そこで <InlineMath math="T = \{(x, y) \mid 0 \le y \le x \le 1\}" /> とし、非負値ボレル関数 <InlineMath math="f(x, y) = e^{x^2} \mathbf{1}_T(x, y)" /> を考える。<InlineMath math="T" /> は閉集合なのでボレル集合である。トネリの定理より、順序を入れ替えて</p>
                 <BlockMath math="\begin{aligned} I &= \int_0^1 \Bigl(\int_0^x dy\Bigr) e^{x^2} \, dx = \int_0^1 x e^{x^2} \, dx \\ &= \Bigl[\frac{1}{2} e^{x^2}\Bigr]_0^1 = \frac{e - 1}{2} \end{aligned}" />
                 <p>を得る。</p>
             </ContentBox>
@@ -57,7 +57,7 @@ export default function TonelliTheorem() {
             <ContentBox type="example" title="Example 5.3-2 (級数と積分の交換)">
                 <p><InlineMath math="X = \{1, 2, 3, \dots\}" /> に数え上げ測度、<InlineMath math="Y = (0, \infty)" /> にルベーグ測度を考え、<InlineMath math="f(n, x) = x e^{-nx} \ge 0" /> とする。<InlineMath math="x" /> での積分を先に行うと、部分積分により</p>
                 <BlockMath math="\int_0^\infty x e^{-nx} \, dx = \frac{1}{n^2}" />
-                <p>なので、反復積分は <InlineMath math="\sum_{n \ge 1} 1/n^2" /> である。<InlineMath math="n" /> での和を先にとると、<InlineMath math="x > 0" /> で <InlineMath math="e^{-x} < 1" /> なので等比級数の和より</p>
+                <p>なので、反復積分は <InlineMath math="\displaystyle \sum_{n \ge 1} 1/n^2" /> である。<InlineMath math="n" /> での和を先にとると、<InlineMath math="x > 0" /> で <InlineMath math="e^{-x} < 1" /> なので等比級数の和より</p>
                 <BlockMath math="\sum_{n=1}^\infty x e^{-nx} = \frac{x e^{-x}}{1 - e^{-x}} = \frac{x}{e^x - 1}" />
                 <p>である。トネリの定理より、2つの反復積分は等しく</p>
                 <BlockMath math="\int_0^\infty \frac{x}{e^x - 1} \, dx = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}" />
@@ -79,7 +79,7 @@ export default function TonelliTheorem() {
                 <BlockMath math="E = \bigcup_{r \in \mathbb{Q}, \, r > 0} \{f > r\} \times [0, r)" />
                 <p>であり、<InlineMath math="E" /> は可測長方形の可算和として直積可測である。各 <InlineMath math="x" /> について <InlineMath math="E_x = [0, f(x))" /> なので</p>
                 <BlockMath math="\int_0^\infty \mathbf{1}_E(x, t) \, dt = \lambda([0, f(x))) = f(x)" />
-                <p>であり、各 <InlineMath math="t" /> について <InlineMath math="E^t = \{f > t\}" /> なので <InlineMath math="\int_X \mathbf{1}_E(x, t) \, d\mu = \mu(\{f > t\})" /> である。<InlineMath math="\mathbf{1}_E" /> にトネリの定理を適用すると、2つの反復積分が等しいことから主張が従う。</p>
+                <p>であり、各 <InlineMath math="t" /> について <InlineMath math="E^t = \{f > t\}" /> なので <InlineMath math="\displaystyle \int_X \mathbf{1}_E(x, t) \, d\mu = \mu(\{f > t\})" /> である。<InlineMath math="\mathbf{1}_E" /> にトネリの定理を適用すると、2つの反復積分が等しいことから主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -92,7 +92,7 @@ export default function TonelliTheorem() {
                 <BlockMath math="\lambda(\{f > t\}) = \lambda([0, -\log t)) = -\log t" />
                 <p>である。<InlineMath math="t \ge 1" /> のときは <InlineMath math="f \le 1" /> より <InlineMath math="\{f > t\} = \emptyset" /> である。よって層別表示の右辺は</p>
                 <BlockMath math="\int_0^1 (-\log t) \, dt = \Bigl[t - t \log t\Bigr]_0^1 = 1" />
-                <p>となる（<InlineMath math="t \log t \to 0" />（<InlineMath math="t \to +0" />）を用いた）。左辺は <InlineMath math="\int_0^\infty e^{-x} \, dx = 1" /> であり、一致する。</p>
+                <p>となる（<InlineMath math="t \log t \to 0" />（<InlineMath math="t \to +0" />）を用いた）。左辺は <InlineMath math="\displaystyle \int_0^\infty e^{-x} \, dx = 1" /> であり、一致する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -107,7 +107,7 @@ export default function TonelliTheorem() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sigma" />-有限な測度空間の直積上の非負値可測関数について、反復積分は可測関数の積分として定まり、どちらの順序でも直積測度による積分に等しい（トネリの定理）。</li>
                     <li>証明は、特性関数、単関数、一般の非負値関数の順に、単調収束定理で拡張する。</li>
-                    <li>数え上げ測度との直積は級数と積分の交換を与え、<InlineMath math="\int f \, d\mu = \int_0^\infty \mu(\{f > t\}) \, dt" />（層別表示）も従う。</li>
+                    <li>数え上げ測度との直積は級数と積分の交換を与え、<InlineMath math="\displaystyle \int f \, d\mu = \int_0^\infty \mu(\{f > t\}) \, dt" />（層別表示）も従う。</li>
                 </ul>
             </ContentBox>
         </section>

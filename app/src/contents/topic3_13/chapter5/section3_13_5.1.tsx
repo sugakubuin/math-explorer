@@ -6,107 +6,108 @@ export default function SectionSpheresAndDimensions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                本章では、前章で学んだファン・カンペンの定理と CW 複体の構成を用いて、球面やトーラスなど、より複雑な曲面や空間の基本群を計算していきます。まずは、各次元の球面における基本群の振る舞いから見ていきましょう。
+                円周 <InlineMath math="S^1" /> の基本群は <InlineMath math="\mathbb{Z}" /> でした（Theorem 3.1-1）。では、高次元の球面 <InlineMath math="S^n" />（<InlineMath math="n \geqq 2" />）の基本群はどうなるでしょうか。この節では、ファン・カンペンの定理（Theorem 4.2-1）を用いて、<InlineMath math="S^n" /> が単連結であることを示します。さらに、その応用として、平面 <InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" />（<InlineMath math="n \geqq 3" />）が同相でないことを証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">高次元球面の単連結性</h2>
 
             <p className="leading-relaxed">
-                円周 <InlineMath math="S^1" /> の基本群が <InlineMath math="\mathbb{Z}" /> であることは既に学びましたが、次元が 1 つ上がるだけで基本群の様子は大きく変化します。
+                まず、原点を除いた空間が球面とホモトピー同値であることを確認します。
             </p>
 
-            <ContentBox
-                type="theorem"
-                title={<span>Theorem 5.1-1 (<InlineMath math="S^n" /> は単連結)</span>}
-            >
-                <p>
-                    <InlineMath math="n \geq 2" /> のとき、<InlineMath math="n" /> 次元球面 <InlineMath math="S^n" /> は単連結である。すなわち、
-                    <BlockMath math="\pi_1(S^n) = \{e\}" />
-                    が成り立つ。
-                </p>
+            <ContentBox type="lemma" title={<span>Lemma 5.1-1 (<InlineMath math="\mathbb{R}^n \setminus \{0\}" /> の変形レトラクション)</span>}>
+                <p><InlineMath math="n \geqq 1" /> とする。包含写像 <InlineMath math="i : S^{n-1} \to \mathbb{R}^n \setminus \{0\}" /> と、写像 <InlineMath math="r(x) = x/|x|" /> について、<InlineMath math="r \circ i = \mathrm{id}" /> かつ <InlineMath math="i \circ r \simeq \mathrm{id}" /> である。したがって <InlineMath math="\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}" /> である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    ファン・カンペンの定理を用いて帰納的に証明する。<InlineMath math="S^n" /> を次のように 2 つの開集合 <InlineMath math="U, V" /> に分割する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="U = S^n \setminus \{N\}" /> （北極 <InlineMath math="N" /> を除いた球面）</li>
-                    <li><InlineMath math="V = S^n \setminus \{S\}" /> （南極 <InlineMath math="S" /> を除いた球面）</li>
-                </ul>
-                <p>
-                    ステレオ投影により、<InlineMath math="U" /> も <InlineMath math="V" /> も <InlineMath math="n" /> 次元ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> と同相である。したがって <InlineMath math="U \simeq V \simeq \{e\}" />（可縮）であり、<InlineMath math="\pi_1(U) = \pi_1(V) = \{e\}" /> となる。
-                </p>
-                <p>
-                    共通部分 <InlineMath math="U \cap V = S^n \setminus \{N, S\}" /> は、「北極と南極を除いた球面（赤道帯）」であり、これは <InlineMath math="S^{n-1} \times \mathbb{R}" /> と同相である。したがって <InlineMath math="U \cap V" /> は <InlineMath math="S^{n-1}" /> とホモトピー同値になる。
-                </p>
-                <p>
-                    ここで <InlineMath math="n \geq 2" /> であるため、<InlineMath math="n-1 \geq 1" /> となり、<InlineMath math="S^{n-1}" /> は弧状連結である。ゆえに <InlineMath math="U, V, U \cap V" /> はすべて弧状連結となり、ファン・カンペンの定理が適用できる。
-                </p>
-                <p>
-                    <InlineMath math="\pi_1(S^n)" /> は <InlineMath math="\pi_1(U)" /> と <InlineMath math="\pi_1(V)" /> の <InlineMath math="\pi_1(U \cap V)" /> 上の融合積となるが、両者とも自明群 <InlineMath math="\{e\}" /> であるため、その融合積も自明群となる。
-                    <BlockMath math="\pi_1(S^n) \cong \{e\} *_{\pi_1(S^{n-1})} \{e\} = \{e\}" />
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="|x| = 1" /> のとき <InlineMath math="r(x) = x" /> であるから <InlineMath math="r \circ i = \mathrm{id}" /> である。</p>
+                <BlockMath math="H(x, t) = (1 - t)\,x + t\,\frac{x}{|x|}" />
+                <p>とおく。<InlineMath math="H(x, t) = \bigl(1 - t + t/|x|\bigr)x" /> で、括弧の中は正であるから <InlineMath math="H(x, t) \ne 0" /> であり、<InlineMath math="H" /> は <InlineMath math="(\mathbb{R}^n \setminus \{0\}) \times I" /> から <InlineMath math="\mathbb{R}^n \setminus \{0\}" /> への連続写像である。<InlineMath math="H(\cdot, 0) = \mathrm{id}" />、<InlineMath math="H(\cdot, 1) = i \circ r" /> であるから、<InlineMath math="i \circ r \simeq \mathrm{id}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 5.1-1 (<InlineMath math="\pi_1(S^2) = \{e\}" /> の直感的意味)</span>}
-            >
-                <p>
-                    <InlineMath math="S^2" /> 上の任意のループ（輪ゴム）を考える。球面の表面に置かれた輪ゴムは、球面上を滑らせながら変形していくことで、どこかに引っかかることなく必ず一点に縮めることができる。
-                </p>
-                <p>
-                    対照的に、円周 <InlineMath math="S^1" /> やトーラス <InlineMath math="T^2" />、あるいは穴の空いた平面 <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> 上では、ループが「穴」を囲んでしまうと、それを一点に縮めることができない。
-                </p>
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.1-1 (原点を除いた空間の基本群)">
+                <p>Lemma 5.1-1 と Corollary 2.3-1 により、<InlineMath math="\pi_1(\mathbb{R}^2 \setminus \{0\}) \cong \pi_1(S^1) \cong \mathbb{Z}" /> である。<InlineMath math="n = 3" /> のときは <InlineMath math="\mathbb{R}^3 \setminus \{0\} \simeq S^2" /> であり、<InlineMath math="n = 1" /> のときは <InlineMath math="\mathbb{R} \setminus \{0\} \simeq S^0" />（2 点）で、これは弧状連結でない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                球面を、北極と南極をそれぞれ除いた 2 つの開集合で覆い、ファン・カンペンの定理を用います。Example 4.2-1 の <InlineMath math="n = 2" /> の議論を、一般の <InlineMath math="n" /> に拡張します。
+            </p>
+
+            <ContentBox type="theorem" title={<span>Theorem 5.1-1 (<InlineMath math="S^n" /> の単連結性)</span>}>
+                <p><InlineMath math="n \geqq 2" /> のとき、<InlineMath math="S^n" /> は単連結である。</p>
+                <BlockMath math="\pi_1(S^n) = 1 \qquad (n \geqq 2)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="N = (0, \ldots, 0, 1)" />、<InlineMath math="S = (0, \ldots, 0, -1)" /> とし、<InlineMath math="U = S^n \setminus \{N\}" />、<InlineMath math="V = S^n \setminus \{S\}" /> とおく。ともに <InlineMath math="S^n" /> の開集合で、<InlineMath math="U \cup V = S^n" /> である。</p>
+                <p className="mt-4">立体射影 <InlineMath math="x \mapsto \dfrac{(x_1, \ldots, x_n)}{1 - x_{n+1}}" /> は、<InlineMath math="U" /> から <InlineMath math="\mathbb{R}^n" /> への同相写像である（逆写像は連続）。<InlineMath math="V" /> についても同様であるから、<InlineMath math="U, V" /> はともに <InlineMath math="\mathbb{R}^n" /> と同相で、可縮であり、単連結である（Proposition 2.3-2）。</p>
+                <p className="mt-4"><InlineMath math="U \cap V = S^n \setminus \{N, S\}" /> は、立体射影で <InlineMath math="\mathbb{R}^n \setminus \{0\}" /> と同相である。<InlineMath math="n \geqq 2" /> のとき、<InlineMath math="\mathbb{R}^n \setminus \{0\}" /> は弧状連結である。実際、2 点 <InlineMath math="x, y" /> について、線分 <InlineMath math="[x, y]" /> が原点を通らなければそれが道であり、通るとき（<InlineMath math="y = -sx" />、<InlineMath math="s > 0" />）は、<InlineMath math="x" /> に直交する単位ベクトル <InlineMath math="z" /> をとって、折れ線 <InlineMath math="x \to z \to y" /> を用いればよい（<InlineMath math="n \geqq 2" /> であるから <InlineMath math="z" /> がとれる）。<InlineMath math="S^n = U \cup V" /> も弧状連結である。</p>
+                <p className="mt-4">したがって Theorem 4.2-1 により、<InlineMath math="\pi_1(S^n)" /> は、自明群どうしの融合積と同型で、Example 4.1-4 により自明群である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.1-2 (球面の基本群の比較)">
+                <p><InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> であるが、<InlineMath math="n \geqq 2" /> では <InlineMath math="\pi_1(S^n) = 1" /> である。したがって、<InlineMath math="S^1" /> と <InlineMath math="S^n" />（<InlineMath math="n \geqq 2" />）は、ホモトピー同値でなく（Corollary 2.3-1）、特に同相でない。また、<InlineMath math="S^2" /> と <InlineMath math="S^3" /> の基本群は等しいが、これだけでは両者を区別できない。区別するには、ホモロジー群（4-9 代数的トポロジー）を用いる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">次元による違いとより高次の不変量</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ユークリッド空間の次元の不変性</h2>
 
             <p className="leading-relaxed">
-                「穴があるかどうか」という概念は、次元によって捉え方が異なります。
+                基本群の応用として、<InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" /> が同相でないことを示します。同相写像は、1 点を除いた空間の同相も導きます。1 点を除いた空間の基本群が異なれば、同相でないことがわかります。
             </p>
 
-            <ContentBox
-                type="remark"
-                title={<span><InlineMath math="S^1" /> と <InlineMath math="S^n" />（<InlineMath math="n \geq 2" />）の違い</span>}
-            >
-                <p>
-                    基本群 <InlineMath math="\pi_1" /> は「1 次元のループ（ひも）」が一点に縮められるかどうかを判定する道具です。<InlineMath math="S^1" /> は空間自体が 1 次元の穴（空洞）を形作っているため、基本群によってその穴を検知でき（<InlineMath math="\pi_1(S^1) = \mathbb{Z}" />）、<InlineMath math="S^n" />（<InlineMath math="n \geq 2" />）ではループが穴を避けて通れるため検知できません（<InlineMath math="\pi_1 = \{e\}" />）。
-                </p>
-                <p>
-                    しかし、<InlineMath math="S^2" /> には直感的に「内部の空洞（2 次元の穴）」があるように感じられます。これを数学的に捉えるためには、1 次元のループ（<InlineMath math="S^1" />）の代わりに、<InlineMath math="n" /> 次元の球面 <InlineMath math="S^n" /> を使って空間を調べる「<InlineMath math="n" /> 次元ホモトピー群 <InlineMath math="\pi_n(X)" />」というより高度な不変量が必要になります（代数的トポロジー、トピック 4-9 で学習します）。実際、<InlineMath math="\pi_2(S^2) \cong \mathbb{Z}" /> となり、2 次元の穴を正しく検出できます。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 5.1-2 (<InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" /> は同相でない)</span>}>
+                <p><InlineMath math="n \geqq 3" /> のとき、<InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" /> は同相でない。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 5.1-2 (<InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> の基本群)</span>}
-            >
-                <p>
-                    3 次元空間から原点 1 つを抜いた空間 <InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> を考える。
-                    この空間は、原点を中心とする球面 <InlineMath math="S^2" /> に（放射状に縮めることで）ホモトピー同値である。
-                    <BlockMath math="\mathbb{R}^3 \setminus \{0\} \simeq S^2" />
-                </p>
-                <p>
-                    したがって、その基本群は <InlineMath math="\pi_1(\mathbb{R}^3 \setminus \{0\}) = \pi_1(S^2) = \{e\}" /> となる。
-                    2 次元空間で原点を抜いた <InlineMath math="\mathbb{R}^2 \setminus \{0\} \simeq S^1" /> の基本群が <InlineMath math="\mathbb{Z}" /> であったことと対照的である。3 次元空間では、点（0 次元の障害物）があっても、1 次元のループはそれを迂回して一点に縮めることができるのである。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>同相写像 <InlineMath math="h : \mathbb{R}^2 \to \mathbb{R}^n" /> が存在したと仮定する。<InlineMath math="p = h(0)" /> とおくと、<InlineMath math="h" /> の制限は、同相写像 <InlineMath math="\mathbb{R}^2 \setminus \{0\} \to \mathbb{R}^n \setminus \{p\}" /> を与える。平行移動により <InlineMath math="\mathbb{R}^n \setminus \{p\} \cong \mathbb{R}^n \setminus \{0\}" /> である。</p>
+                <p className="mt-4">同相写像は基本群の同型を導く（Corollary 2.3-1）から、Example 5.1-1 と Lemma 5.1-1 により、</p>
+                <BlockMath math="\mathbb{Z} \cong \pi_1(\mathbb{R}^2 \setminus \{0\}) \cong \pi_1(\mathbb{R}^n \setminus \{0\}) \cong \pi_1(S^{n-1})" />
+                <p><InlineMath math="n \geqq 3" /> では <InlineMath math="n - 1 \geqq 2" /> であるから、Theorem 5.1-1 により右辺は自明群である。<InlineMath math="\mathbb{Z}" /> は自明群と同型でないから、矛盾する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 5.1-3 (次元の不変性の例)">
+                <p><InlineMath math="\mathbb{R}" /> と <InlineMath math="\mathbb{R}^2" /> が同相でないことは、1 点を除くと、前者が 2 つの連結成分に分かれ、後者は弧状連結のままであることからわかる。Theorem 5.1-2 は、これを <InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" />（<InlineMath math="n \geqq 3" />）に拡張したものである。一般の <InlineMath math="\mathbb{R}^m \cong \mathbb{R}^n \Rightarrow m = n" />（領域の不変性）には、高次のホモロジー群が必要となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="基本群で区別できないこと">
+                <p>Theorem 5.1-2 の証明では、1 点を除いた空間の基本群が決め手でした。<InlineMath math="\mathbb{R}^3" /> と <InlineMath math="\mathbb{R}^4" /> のように、1 点を除いても基本群がともに自明となるものは、この方法では区別できません。これらを区別するには、高次ホモトピー群 <InlineMath math="\pi_n" /> やホモロジー群が必要になります（<InlineMath math="\pi_n(S^n) \cong \mathbb{Z}" />、<InlineMath math="n \geqq 2" />）。基本群は、「1 次元の穴」を検出する不変量であると言えます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><InlineMath math="n \geq 2" /> のとき、球面 <InlineMath math="S^n" /> は単連結である（<InlineMath math="\pi_1(S^n) = \{e\}" />）。</li>
-                    <li>この事実は、<InlineMath math="S^n" /> を 2 つの可縮な開集合（半球より少し大きいもの）に分け、ファン・カンペンの定理を適用することで証明される。</li>
-                    <li>基本群は 1 次元の穴しか検知できないため、<InlineMath math="S^2" /> 以上の球面の位相的性質を完全に分類するには、より高次の位相不変量が必要となる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>原点を除いた <InlineMath math="\mathbb{R}^n" /> は <InlineMath math="S^{n-1}" /> とホモトピー同値である（Lemma 5.1-1）。</li>
+                    <li><InlineMath math="n \geqq 2" /> のとき、<InlineMath math="S^n" /> は単連結である（Theorem 5.1-1）。証明は、北極と南極を除いた 2 つの開集合にファン・カンペンの定理を適用する。</li>
+                    <li><InlineMath math="n \geqq 3" /> のとき、<InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^n" /> は同相でない（Theorem 5.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

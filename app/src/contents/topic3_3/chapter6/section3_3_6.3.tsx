@@ -6,7 +6,7 @@ export default function LebesgueDifferentiation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                連続関数 <InlineMath math="f" /> については、平均 <InlineMath math="\frac{1}{2h}\int_{x-h}^{x+h} f" /> が <InlineMath math="h \to 0" /> で <InlineMath math="f(x)" /> に収束します。この節では、可積分関数でも「ほとんどすべての点で」同じことが成り立つこと（ルベーグの微分定理）と、単調関数がほとんど至るところ微分可能であること（ルベーグの定理）を示します。どちらの証明でも、区間による被覆から互いに素な区間を選び出すヴィタリの被覆補題が鍵になります。この節では <InlineMath math="\lambda" /> をルベーグ測度、<InlineMath math="\lambda^*" /> をルベーグ外測度とし、区間 <InlineMath math="I" /> の長さを <InlineMath math="|I|" /> と書きます。
+                連続関数 <InlineMath math="f" /> については、平均 <InlineMath math="\displaystyle \frac{1}{2h}\int_{x-h}^{x+h} f" /> が <InlineMath math="h \to 0" /> で <InlineMath math="f(x)" /> に収束します。この節では、可積分関数でも「ほとんどすべての点で」同じことが成り立つこと（ルベーグの微分定理）と、単調関数がほとんど至るところ微分可能であること（ルベーグの定理）を示します。どちらの証明でも、区間による被覆から互いに素な区間を選び出すヴィタリの被覆補題が鍵になります。この節では <InlineMath math="\lambda" /> をルベーグ測度、<InlineMath math="\lambda^*" /> をルベーグ外測度とし、区間 <InlineMath math="I" /> の長さを <InlineMath math="|I|" /> と書きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -21,15 +21,15 @@ export default function LebesgueDifferentiation() {
                 <p>(1) 有限版：<InlineMath math="\mathbb{R}" /> の有界な開区間の有限族 <InlineMath math="J_1, \dots, J_N" /> から、互いに素な部分族 <InlineMath math="I_1, \dots, I_m" /> を選んで</p>
                 <BlockMath math="\bigcup_{j=1}^N J_j \subset \bigcup_{k=1}^m 3I_k" />
                 <p>とできる。</p>
-                <p>(2) 無限版：<InlineMath math="\lambda^*(E) < \infty" /> である <InlineMath math="E \subset \mathbb{R}" /> と、<InlineMath math="E" /> のヴィタリ被覆 <InlineMath math="\mathcal{V}" /> について、任意の <InlineMath math="\eta > 0" /> に対し、互いに素な有限個の <InlineMath math="I_1, \dots, I_N \in \mathcal{V}" /> で <InlineMath math="\lambda^*(E \setminus \bigcup_{k} I_k) < \eta" /> となるものが存在する。</p>
+                <p>(2) 無限版：<InlineMath math="\lambda^*(E) < \infty" /> である <InlineMath math="E \subset \mathbb{R}" /> と、<InlineMath math="E" /> のヴィタリ被覆 <InlineMath math="\mathcal{V}" /> について、任意の <InlineMath math="\eta > 0" /> に対し、互いに素な有限個の <InlineMath math="I_1, \dots, I_N \in \mathcal{V}" /> で <InlineMath math="\displaystyle \lambda^*(E \setminus \bigcup_{k} I_k) < \eta" /> となるものが存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 族の中で最も長い区間を <InlineMath math="I_1" /> とし、<InlineMath math="I_1" /> と交わらない区間の中で最も長いものを <InlineMath math="I_2" /> とする。以下同様に、それまでに選んだ区間のどれとも交わらない区間の中で最も長いものを選び、そのような区間がなくなったら止める。選ばれなかった区間 <InlineMath math="J" /> は、選ばれたどれかと交わる。<InlineMath math="J" /> と最初に交わる選ばれた区間を <InlineMath math="I_k" /> とすると、<InlineMath math="I_k" /> を選んだ時点で <InlineMath math="J" /> も候補だったので <InlineMath math="|J| \le |I_k|" /> である。<InlineMath math="J" /> の点と <InlineMath math="I_k" /> の中心の距離は <InlineMath math="|I_k|/2 + |J| \le 3|I_k|/2" /> 以下なので、<InlineMath math="J \subset 3I_k" /> である。</p>
-                <p>(2) <InlineMath math="E \subset G" />、<InlineMath math="\lambda(G) < \infty" /> となる開集合 <InlineMath math="G" /> をとり、<InlineMath math="G" /> に含まれる区間だけを残しても、<InlineMath math="\mathcal{V}" /> は <InlineMath math="E" /> のヴィタリ被覆である。<InlineMath math="I_1 \in \mathcal{V}" /> を任意に選ぶ。互いに素な <InlineMath math="I_1, \dots, I_n" /> を選んだとき、<InlineMath math="E \subset \bigcup_{k \le n} I_k" /> ならば終了する。そうでなければ、和集合は閉集合なので、その外の <InlineMath math="E" /> の点の近くの短い区間をとれば</p>
+                <p>(2) <InlineMath math="E \subset G" />、<InlineMath math="\lambda(G) < \infty" /> となる開集合 <InlineMath math="G" /> をとり、<InlineMath math="G" /> に含まれる区間だけを残しても、<InlineMath math="\mathcal{V}" /> は <InlineMath math="E" /> のヴィタリ被覆である。<InlineMath math="I_1 \in \mathcal{V}" /> を任意に選ぶ。互いに素な <InlineMath math="I_1, \dots, I_n" /> を選んだとき、<InlineMath math="\displaystyle E \subset \bigcup_{k \le n} I_k" /> ならば終了する。そうでなければ、和集合は閉集合なので、その外の <InlineMath math="E" /> の点の近くの短い区間をとれば</p>
                 <BlockMath math="k_n = \sup\{|I| \mid I \in \mathcal{V}, \ I \cap I_k = \emptyset \ (k \le n)\} > 0" />
-                <p>である。<InlineMath math="I_1, \dots, I_n" /> と交わらず <InlineMath math="|I_{n+1}| > k_n/2" /> となる <InlineMath math="I_{n+1} \in \mathcal{V}" /> を選ぶ。この操作が終了しない場合、<InlineMath math="I_n" /> は <InlineMath math="G" /> に含まれ互いに素なので <InlineMath math="\sum_n |I_n| \le \lambda(G) < \infty" /> であり、<InlineMath math="\sum_{n > N} |I_n| < \eta/5" /> となる <InlineMath math="N" /> がとれる。</p>
-                <p><InlineMath math="x \in E \setminus \bigcup_{k \le N} I_k" /> とし、<InlineMath math="x" /> を含み <InlineMath math="I_1, \dots, I_N" /> と交わらない <InlineMath math="I \in \mathcal{V}" /> をとる。<InlineMath math="I" /> がすべての <InlineMath math="I_n" /> と交わらなければ、すべての <InlineMath math="n" /> で <InlineMath math="|I| \le k_n < 2|I_{n+1}|" /> となり、<InlineMath math="|I_n| \to 0" /> に反する。そこで <InlineMath math="I" /> と交わる最初の <InlineMath math="I_n" /> をとると、<InlineMath math="n > N" /> で <InlineMath math="|I| \le k_{n-1} < 2|I_n|" /> である。<InlineMath math="x" /> と <InlineMath math="I_n" /> の中心の距離は <InlineMath math="|I| + |I_n|/2 < 5|I_n|/2" /> なので <InlineMath math="x \in 5I_n" /> である。よって</p>
+                <p>である。<InlineMath math="I_1, \dots, I_n" /> と交わらず <InlineMath math="|I_{n+1}| > k_n/2" /> となる <InlineMath math="I_{n+1} \in \mathcal{V}" /> を選ぶ。この操作が終了しない場合、<InlineMath math="I_n" /> は <InlineMath math="G" /> に含まれ互いに素なので <InlineMath math="\displaystyle \sum_n |I_n| \le \lambda(G) < \infty" /> であり、<InlineMath math="\displaystyle \sum_{n > N} |I_n| < \eta/5" /> となる <InlineMath math="N" /> がとれる。</p>
+                <p><InlineMath math="\displaystyle x \in E \setminus \bigcup_{k \le N} I_k" /> とし、<InlineMath math="x" /> を含み <InlineMath math="I_1, \dots, I_N" /> と交わらない <InlineMath math="I \in \mathcal{V}" /> をとる。<InlineMath math="I" /> がすべての <InlineMath math="I_n" /> と交わらなければ、すべての <InlineMath math="n" /> で <InlineMath math="|I| \le k_n < 2|I_{n+1}|" /> となり、<InlineMath math="|I_n| \to 0" /> に反する。そこで <InlineMath math="I" /> と交わる最初の <InlineMath math="I_n" /> をとると、<InlineMath math="n > N" /> で <InlineMath math="|I| \le k_{n-1} < 2|I_n|" /> である。<InlineMath math="x" /> と <InlineMath math="I_n" /> の中心の距離は <InlineMath math="|I| + |I_n|/2 < 5|I_n|/2" /> なので <InlineMath math="x \in 5I_n" /> である。よって</p>
                 <BlockMath math="\lambda^*\Bigl(E \setminus \bigcup_{k \le N} I_k\Bigr) \le \sum_{n > N} 5|I_n| < \eta" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -58,7 +58,7 @@ export default function LebesgueDifferentiation() {
             <ContentBox type="example" title="Example 6.3-2 (極大関数の計算)">
                 <p><InlineMath math="f = \mathbf{1}_{[0, 1]}" /> とし、<InlineMath math="x > 1" /> とする。<InlineMath math="x \in I = (u, v)" /> とすると、<InlineMath math="u \le 0" /> のとき平均は <InlineMath math="1/(v - u) < 1/x" /> である。<InlineMath math="0 < u < 1" /> のとき平均は <InlineMath math="(1 - u)/(v - u) < (1 - u)/(x - u) \le 1/x" /> である（最後の不等式は <InlineMath math="x \ge 1" /> と同値）。<InlineMath math="u \ge 1" /> のとき平均は <InlineMath math="0" /> である。<InlineMath math="I" /> を <InlineMath math="[0, x]" /> に近づければ平均は <InlineMath math="1/x" /> に近づくので</p>
                 <BlockMath math="Mf(x) = \frac{1}{x} \quad (x > 1)" />
-                <p>である。同様に <InlineMath math="x < 0" /> では <InlineMath math="Mf(x) = 1/(1 - x)" />、<InlineMath math="0 \le x \le 1" /> では <InlineMath math="Mf(x) = 1" /> である。<InlineMath math="\int_1^\infty dx/x = \infty" /> なので、<InlineMath math="f \in L^1" /> であっても <InlineMath math="Mf \notin L^1(\mathbb{R})" /> である。</p>
+                <p>である。同様に <InlineMath math="x < 0" /> では <InlineMath math="Mf(x) = 1/(1 - x)" />、<InlineMath math="0 \le x \le 1" /> では <InlineMath math="Mf(x) = 1" /> である。<InlineMath math="\displaystyle \int_1^\infty dx/x = \infty" /> なので、<InlineMath math="f \in L^1" /> であっても <InlineMath math="Mf \notin L^1(\mathbb{R})" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -72,7 +72,7 @@ export default function LebesgueDifferentiation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="K \subset \{Mf > t\}" /> をコンパクト集合とする。各 <InlineMath math="x \in K" /> について、<InlineMath math="x" /> を含む有界開区間 <InlineMath math="I_x" /> で <InlineMath math="\int_{I_x} |f| > t|I_x|" /> となるものがある。<InlineMath math="K" /> はコンパクトなので有限個の <InlineMath math="I_x" /> で覆われ、それに有限版ヴィタリの被覆補題（Lemma 6.3-1 (1)）を適用して、互いに素な <InlineMath math="I_1, \dots, I_m" /> で <InlineMath math="K \subset \bigcup 3I_k" /> となるものを得る。よって</p>
+                <p><InlineMath math="K \subset \{Mf > t\}" /> をコンパクト集合とする。各 <InlineMath math="x \in K" /> について、<InlineMath math="x" /> を含む有界開区間 <InlineMath math="I_x" /> で <InlineMath math="\displaystyle \int_{I_x} |f| > t|I_x|" /> となるものがある。<InlineMath math="K" /> はコンパクトなので有限個の <InlineMath math="I_x" /> で覆われ、それに有限版ヴィタリの被覆補題（Lemma 6.3-1 (1)）を適用して、互いに素な <InlineMath math="I_1, \dots, I_m" /> で <InlineMath math="K \subset \bigcup 3I_k" /> となるものを得る。よって</p>
                 <BlockMath math="\begin{aligned} \lambda(K) &\le 3 \sum_{k=1}^m |I_k| < \frac{3}{t} \sum_{k=1}^m \int_{I_k} |f| \\ &\le \frac{3}{t} \|f\|_1 \end{aligned}" />
                 <p>である。<InlineMath math="\{Mf > t\}" /> は開集合なので、正則性（Theorem 1.4-2）より <InlineMath math="\lambda(\{Mf > t\})" /> は含まれるコンパクト集合の測度の上限であり、主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -99,7 +99,7 @@ export default function LebesgueDifferentiation() {
             <ContentBox type="theorem" title="Theorem 6.3-2 (ルベーグの微分定理)">
                 <p><InlineMath math="f \in L^1_{\mathrm{loc}}(\mathbb{R})" /> ならば、a.e. の <InlineMath math="x" /> について</p>
                 <BlockMath math="\lim_{h \to +0} \frac{1}{2h} \int_{x-h}^{x+h} |f(y) - f(x)| \, dy = 0" />
-                <p>が成り立つ。これが成り立つ点 <InlineMath math="x" /> を <InlineMath math="f" /> の<b>ルベーグ点（Lebesgue point）</b>という。特に、a.e. の <InlineMath math="x" /> で <InlineMath math="\frac{1}{2h} \int_{x-h}^{x+h} f(y) \, dy \to f(x)" /> である。</p>
+                <p>が成り立つ。これが成り立つ点 <InlineMath math="x" /> を <InlineMath math="f" /> の<b>ルベーグ点（Lebesgue point）</b>という。特に、a.e. の <InlineMath math="x" /> で <InlineMath math="\displaystyle \frac{1}{2h} \int_{x-h}^{x+h} f(y) \, dy \to f(x)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -125,7 +125,7 @@ export default function LebesgueDifferentiation() {
             <ContentBox type="example" title="Example 6.3-4 (ルベーグ点の判定)">
                 <p><InlineMath math="f = \mathbf{1}_{[0, 1]}" /> とする。<InlineMath math="x \neq 0, 1" /> ならば、十分小さい <InlineMath math="h" /> について <InlineMath math="f" /> は <InlineMath math="(x - h, x + h)" /> 上で定数なので、被積分関数は <InlineMath math="0" /> であり、<InlineMath math="x" /> はルベーグ点である。<InlineMath math="x = 0" /> では <InlineMath math="f(0) = 1" /> であり、<InlineMath math="0 < h < 1" /> について</p>
                 <BlockMath math="\frac{1}{2h} \int_{-h}^{h} |f(y) - 1| \, dy = \frac{1}{2h} \cdot h = \frac{1}{2}" />
-                <p>なので、<InlineMath math="0" /> はルベーグ点ではない。平均 <InlineMath math="\frac{1}{2h}\int_{-h}^h f = \frac{1}{2}" /> も <InlineMath math="f(0) = 1" /> と一致しない。<InlineMath math="x = 1" /> も同様である。例外集合 <InlineMath math="\{0, 1\}" /> は零集合である。</p>
+                <p>なので、<InlineMath math="0" /> はルベーグ点ではない。平均 <InlineMath math="\displaystyle \frac{1}{2h}\int_{-h}^h f = \frac{1}{2}" /> も <InlineMath math="f(0) = 1" /> と一致しない。<InlineMath math="x = 1" /> も同様である。例外集合 <InlineMath math="\{0, 1\}" /> は零集合である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -175,7 +175,7 @@ export default function LebesgueDifferentiation() {
                 <BlockMath math="E = \{x \in (a, b) \mid D^+ f(x) > u > v > D_- f(x)\}" />
                 <p>とおき、<InlineMath math="s = \lambda^*(E) = 0" /> を示す。<InlineMath math="\varepsilon > 0" /> とし、<InlineMath math="E \subset G \subset (a, b)" />、<InlineMath math="\lambda(G) < s + \varepsilon" /> となる開集合 <InlineMath math="G" /> をとる。各 <InlineMath math="x \in E" /> では <InlineMath math="D_- f(x) < v" /> なので、いくらでも小さい <InlineMath math="h > 0" /> で <InlineMath math="[x - h, x] \subset G" />、<InlineMath math="f(x) - f(x - h) < vh" /> となる。これらの区間は <InlineMath math="E" /> のヴィタリ被覆なので、Lemma 6.3-1 (2) より互いに素な <InlineMath math="I_k = [x_k - h_k, x_k]" />（<InlineMath math="k \le N" />）で <InlineMath math="\lambda^*(E \setminus \bigcup I_k) < \varepsilon" /> となるものがある。</p>
                 <BlockMath math="\sum_{k=1}^N (f(x_k) - f(x_k - h_k)) < v \sum_k h_k \le v\lambda(G) < v(s + \varepsilon)" />
-                <p>である。<InlineMath math="A = E \cap \bigcup_k (x_k - h_k, x_k)" /> とすると、端点は有限個なので <InlineMath math="\lambda^*(A) > s - \varepsilon" /> である。各 <InlineMath math="y \in A" /> では <InlineMath math="D^+ f(y) > u" /> なので、いくらでも小さい <InlineMath math="l > 0" /> で、<InlineMath math="[y, y + l]" /> がある <InlineMath math="I_k" /> に含まれ <InlineMath math="f(y + l) - f(y) > ul" /> となる。再び Lemma 6.3-1 (2) より、互いに素な <InlineMath math="J_j = [y_j, y_j + l_j]" />（<InlineMath math="j \le M" />）で <InlineMath math="\lambda^*(A \setminus \bigcup J_j) < \varepsilon" />、したがって <InlineMath math="\sum_j l_j > s - 2\varepsilon" /> となるものがある。各 <InlineMath math="I_k" /> に含まれる <InlineMath math="J_j" /> は互いに素なので、<InlineMath math="f" /> の単調性からそれらの増分の和は <InlineMath math="I_k" /> での増分以下である。よって</p>
+                <p>である。<InlineMath math="\displaystyle A = E \cap \bigcup_k (x_k - h_k, x_k)" /> とすると、端点は有限個なので <InlineMath math="\lambda^*(A) > s - \varepsilon" /> である。各 <InlineMath math="y \in A" /> では <InlineMath math="D^+ f(y) > u" /> なので、いくらでも小さい <InlineMath math="l > 0" /> で、<InlineMath math="[y, y + l]" /> がある <InlineMath math="I_k" /> に含まれ <InlineMath math="f(y + l) - f(y) > ul" /> となる。再び Lemma 6.3-1 (2) より、互いに素な <InlineMath math="J_j = [y_j, y_j + l_j]" />（<InlineMath math="j \le M" />）で <InlineMath math="\lambda^*(A \setminus \bigcup J_j) < \varepsilon" />、したがって <InlineMath math="\displaystyle \sum_j l_j > s - 2\varepsilon" /> となるものがある。各 <InlineMath math="I_k" /> に含まれる <InlineMath math="J_j" /> は互いに素なので、<InlineMath math="f" /> の単調性からそれらの増分の和は <InlineMath math="I_k" /> での増分以下である。よって</p>
                 <BlockMath math="\begin{aligned} u(s - 2\varepsilon) &< \sum_j (f(y_j + l_j) - f(y_j)) \\ &\le \sum_k (f(x_k) - f(x_k - h_k)) < v(s + \varepsilon) \end{aligned}" />
                 <p>となる。<InlineMath math="\varepsilon \to 0" /> として <InlineMath math="us \le vs" /> を得て、<InlineMath math="u > v" /> より <InlineMath math="s = 0" /> である。<InlineMath math="D_- f \ge 0" /> なので、<InlineMath math="u, v" /> について可算和をとると、<InlineMath math="D^+ f \le D_- f" /> が a.e. で成り立つ。</p>
                 <p><b>Step 2（ディニ微分の一致）</b>：<InlineMath math="g(x) = -f(-x)" /> は <InlineMath math="[-b, -a]" /> 上の単調増加関数で、<InlineMath math="D^+ g(-x) = D^- f(x)" />、<InlineMath math="D_- g(-x) = D_+ f(x)" /> である。<InlineMath math="g" /> に Step 1 を適用すると <InlineMath math="D^- f \le D_+ f" /> a.e. を得る。よって a.e. で</p>
@@ -183,7 +183,7 @@ export default function LebesgueDifferentiation() {
                 <p>となり、4つのディニ微分は一致する。その共通の値を <InlineMath math="Df(x) \in [0, \infty]" /> とする。</p>
                 <p><b>Step 3（有限性と積分の評価）</b>：<InlineMath math="x > b" /> で <InlineMath math="f(x) = f(b)" /> とおき、<InlineMath math="g_n(x) = n(f(x + 1/n) - f(x))" /> とする。<InlineMath math="f" /> は単調なのでボレル可測であり、<InlineMath math="g_n \ge 0" /> は可測で、a.e. で <InlineMath math="g_n \to Df" /> である。ファトゥの補題（Lemma 3.4-1）より</p>
                 <BlockMath math="\begin{aligned} \int_a^b Df \, d\lambda &\le \liminf_n \int_a^b g_n \, d\lambda \\ &= \liminf_n \Bigl(f(b) - n\int_a^{a + 1/n} f \, d\lambda\Bigr) \\ &\le f(b) - f(a) \end{aligned}" />
-                <p>である。2行目は平行移動不変性から <InlineMath math="\int_a^b f(x + 1/n) \, dx = \int_{a+1/n}^{b+1/n} f" /> を用い、3行目は <InlineMath math="f \ge f(a)" /> による。右辺は有限なので <InlineMath math="Df < \infty" /> a.e.（Corollary 3.2-1）であり、<InlineMath math="f" /> は a.e. で微分可能で、<InlineMath math="f' = Df" /> は可積分である。</p>
+                <p>である。2行目は平行移動不変性から <InlineMath math="\displaystyle \int_a^b f(x + 1/n) \, dx = \int_{a+1/n}^{b+1/n} f" /> を用い、3行目は <InlineMath math="f \ge f(a)" /> による。右辺は有限なので <InlineMath math="Df < \infty" /> a.e.（Corollary 3.2-1）であり、<InlineMath math="f" /> は a.e. で微分可能で、<InlineMath math="f' = Df" /> は可積分である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -223,14 +223,14 @@ export default function LebesgueDifferentiation() {
             </p>
 
             <ContentBox type="remark" title="至るところ微分不可能な連続関数との対比">
-                <p><InlineMath math="C^1" /> 級関数が微分可能であることは定義から明らかですが、Theorem 6.3-3 は単調性という大まかな条件だけから、ほとんど至るところの微分可能性を導きます。一方、連続性だけでは微分可能性はまったく保証されず、ワイエルシュトラス関数 <InlineMath math="\sum_n a^n \cos(b^n \pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数で <InlineMath math="ab > 1 + 3\pi/2" />）は、連続でありながらどの点でも微分可能ではありません。Corollary 6.3-2 より、このような関数はどの区間上でも有界変動ではありません。</p>
+                <p><InlineMath math="C^1" /> 級関数が微分可能であることは定義から明らかですが、Theorem 6.3-3 は単調性という大まかな条件だけから、ほとんど至るところの微分可能性を導きます。一方、連続性だけでは微分可能性はまったく保証されず、ワイエルシュトラス関数 <InlineMath math="\displaystyle \sum_n a^n \cos(b^n \pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数で <InlineMath math="ab > 1 + 3\pi/2" />）は、連続でありながらどの点でも微分可能ではありません。Corollary 6.3-2 より、このような関数はどの区間上でも有界変動ではありません。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>区間の族から互いに素な区間を選び、拡大して元の集合を覆える（ヴィタリの被覆補題）。これから極大関数の弱型評価 <InlineMath math="\lambda(\{Mf > t\}) \le 3\|f\|_1/t" /> が従う。</li>
                     <li>局所可積分関数について、a.e. の点はルベーグ点であり、区間上の平均は <InlineMath math="f(x)" /> に収束する（ルベーグの微分定理）。可測集合は a.e. の点で密度 <InlineMath math="1" /> をもつ。</li>
-                    <li>単調関数と有界変動関数は a.e. で微分可能で導関数は可積分であり、単調増加関数では <InlineMath math="\int_a^b f' \le f(b) - f(a)" /> が成り立つ。</li>
+                    <li>単調関数と有界変動関数は a.e. で微分可能で導関数は可積分であり、単調増加関数では <InlineMath math="\displaystyle \int_a^b f' \le f(b) - f(a)" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

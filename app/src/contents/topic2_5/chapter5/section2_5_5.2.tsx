@@ -90,7 +90,7 @@ export default function ProductTopology() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="W" /> を <InlineMath math="X \times Y" /> の開集合とする。Proposition 5.2-1 より <InlineMath math="W = \bigcup_{\lambda} (U_\lambda \times V_\lambda)" /> と書ける。<InlineMath math="U_\lambda \times V_\lambda = \emptyset" /> の項は除いてよいので、すべての <InlineMath math="\lambda" /> について <InlineMath math="U_\lambda, V_\lambda" /> は空でないとする。このとき <InlineMath math="p_X(W) = \bigcup_\lambda U_\lambda" /> は <InlineMath math="X" /> の開集合である。<InlineMath math="p_Y" /> についても同様である。</p>
+                <p><InlineMath math="W" /> を <InlineMath math="X \times Y" /> の開集合とする。Proposition 5.2-1 より <InlineMath math="\displaystyle W = \bigcup_{\lambda} (U_\lambda \times V_\lambda)" /> と書ける。<InlineMath math="U_\lambda \times V_\lambda = \emptyset" /> の項は除いてよいので、すべての <InlineMath math="\lambda" /> について <InlineMath math="U_\lambda, V_\lambda" /> は空でないとする。このとき <InlineMath math="\displaystyle p_X(W) = \bigcup_\lambda U_\lambda" /> は <InlineMath math="X" /> の開集合である。<InlineMath math="p_Y" /> についても同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -112,11 +112,11 @@ export default function ProductTopology() {
             </p>
 
             <ContentBox type="definition" title="Definition 5.2-2 (任意個の積位相)">
-                <p>位相空間の族 <InlineMath math="\{(X_\alpha, \mathcal{O}_\alpha)\}_{\alpha \in \Lambda}" /> の直積集合 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> と射影 <InlineMath math="p_\alpha: \prod X_\alpha \to X_\alpha" /> について、射影の族 <InlineMath math="\{p_\alpha\}" /> による始位相（Definition 3.4-1）を <b>積位相（product topology）</b> という。すなわち、<InlineMath math="p_\alpha^{-1}(U)" />（<InlineMath math="U \in \mathcal{O}_\alpha" />）を準開基とする位相である。その開基は、有限個の <InlineMath math="\alpha" /> を除いて <InlineMath math="U_\alpha = X_\alpha" /> であるような <InlineMath math="\prod U_\alpha" />（<InlineMath math="U_\alpha \in \mathcal{O}_\alpha" />）の全体である。</p>
+                <p>位相空間の族 <InlineMath math="\{(X_\alpha, \mathcal{O}_\alpha)\}_{\alpha \in \Lambda}" /> の直積集合 <InlineMath math="\displaystyle \prod_{\alpha \in \Lambda} X_\alpha" /> と射影 <InlineMath math="p_\alpha: \prod X_\alpha \to X_\alpha" /> について、射影の族 <InlineMath math="\{p_\alpha\}" /> による始位相（Definition 3.4-1）を <b>積位相（product topology）</b> という。すなわち、<InlineMath math="p_\alpha^{-1}(U)" />（<InlineMath math="U \in \mathcal{O}_\alpha" />）を準開基とする位相である。その開基は、有限個の <InlineMath math="\alpha" /> を除いて <InlineMath math="U_\alpha = X_\alpha" /> であるような <InlineMath math="\prod U_\alpha" />（<InlineMath math="U_\alpha \in \mathcal{O}_\alpha" />）の全体である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.2-4 (積位相と箱位相の違い)">
-                <p><InlineMath math="\mathbb{R}^\mathbb{N} = \prod_{n \geq 1} \mathbb{R}" /> の部分集合 <InlineMath math="U = \prod_{n \geq 1} (-1/n, 1/n)" /> を考える。すべての成分で開集合を指定する箱位相では <InlineMath math="U" /> は開集合であるが、積位相では開集合でない。実際、<InlineMath math="0 = (0, 0, \dots) \in U" /> を含む積位相の基本開集合 <InlineMath math="\prod U_n" /> は、ある <InlineMath math="N" /> について <InlineMath math="n > N" /> では <InlineMath math="U_n = \mathbb{R}" /> であるから、<InlineMath math="U_{N+1} = \mathbb{R} \not\subset (-1/(N+1), 1/(N+1))" /> より <InlineMath math="U" /> に含まれない。</p>
+                <p><InlineMath math="\displaystyle \mathbb{R}^\mathbb{N} = \prod_{n \geq 1} \mathbb{R}" /> の部分集合 <InlineMath math="\displaystyle U = \prod_{n \geq 1} (-1/n, 1/n)" /> を考える。すべての成分で開集合を指定する箱位相では <InlineMath math="U" /> は開集合であるが、積位相では開集合でない。実際、<InlineMath math="0 = (0, 0, \dots) \in U" /> を含む積位相の基本開集合 <InlineMath math="\prod U_n" /> は、ある <InlineMath math="N" /> について <InlineMath math="n > N" /> では <InlineMath math="U_n = \mathbb{R}" /> であるから、<InlineMath math="U_{N+1} = \mathbb{R} \not\subset (-1/(N+1), 1/(N+1))" /> より <InlineMath math="U" /> に含まれない。</p>
             </ContentBox>
 
 
@@ -124,7 +124,7 @@ export default function ProductTopology() {
                 有限個の積から、任意個の積へと普遍性を広げます。
             </p>
             <ContentBox type="corollary" title="Corollary 5.2-1 (任意個の積空間の普遍性)">
-                <p>位相空間 <InlineMath math="Z" /> から積空間 <InlineMath math="\prod_{\alpha \in \Lambda} X_\alpha" /> への写像 <InlineMath math="f: Z \to \prod X_\alpha" /> が連続であることは、すべての成分 <InlineMath math="p_\alpha \circ f: Z \to X_\alpha" /> が連続であることと同値である。</p>
+                <p>位相空間 <InlineMath math="Z" /> から積空間 <InlineMath math="\displaystyle \prod_{\alpha \in \Lambda} X_\alpha" /> への写像 <InlineMath math="f: Z \to \prod X_\alpha" /> が連続であることは、すべての成分 <InlineMath math="p_\alpha \circ f: Z \to X_\alpha" /> が連続であることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

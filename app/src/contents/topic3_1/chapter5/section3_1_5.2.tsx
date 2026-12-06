@@ -64,7 +64,7 @@ export default function SurfaceAreaElement() {
                 <p className="mt-2">(1) グラフとして表すと、Example 5.1-2 (1) より <InlineMath math="|\mathbf{N}|^2 = 1 + f_x^2 + f_y^2 = 1 + (x^2 + y^2)/(R^2 - x^2 - y^2) = R^2/(R^2 - x^2 - y^2)" /> である。<InlineMath math="f" /> は円板の縁で微分可能でないので、半径 <InlineMath math="R - \varepsilon" /> の円板上で積分して <InlineMath math="\varepsilon \to 0" /> とする。極座標で</p>
                 <BlockMath math="\begin{aligned} &\int_0^{2\pi}\int_0^{R - \varepsilon} \frac{R}{\sqrt{R^2 - \rho^2}}\,\rho\,d\rho\,d\theta \\ &\quad = 2\pi R\left(R - \sqrt{R^2 - (R - \varepsilon)^2}\right) \to 2\pi R^2 \end{aligned}" />
                 <p className="mt-2">である。</p>
-                <p className="mt-2">(2) 球座標で表すと、<InlineMath math="\int_0^{2\pi}\int_0^{\pi/2} R^2\sin\phi\,d\phi\,d\theta = 2\pi R^2" /> である。</p>
+                <p className="mt-2">(2) 球座標で表すと、<InlineMath math="\displaystyle \int_0^{2\pi}\int_0^{\pi/2} R^2\sin\phi\,d\phi\,d\theta = 2\pi R^2" /> である。</p>
                 <p className="mt-2">両者は一致する。</p>
 
             </ContentBox>

@@ -140,8 +140,8 @@ export default function CompactnessDefinition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="\{U_\lambda\}" /> を <InlineMath math="K" /> の開被覆とする。<InlineMath math="\{U_\lambda \cap K\}" /> は <InlineMath math="K" /> の相対位相による開被覆であるから、(1) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="K = \bigcup_i (U_{\lambda_i} \cap K)" /> となる。よって <InlineMath math="K \subset U_{\lambda_1} \cup \dots \cup U_{\lambda_n}" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="\{V_\lambda\}" /> を <InlineMath math="K" /> の相対位相による開被覆とする。各 <InlineMath math="\lambda" /> について <InlineMath math="V_\lambda = U_\lambda \cap K" /> をみたす <InlineMath math="X" /> の開集合 <InlineMath math="U_\lambda" /> をとると、<InlineMath math="K \subset \bigcup U_\lambda" /> である。(2) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="K \subset \bigcup_i U_{\lambda_i}" /> となり、<InlineMath math="K = \bigcup_i V_{\lambda_i}" /> である。</p>
+                <p>(1) <InlineMath math="\Longrightarrow" /> (2)：<InlineMath math="\{U_\lambda\}" /> を <InlineMath math="K" /> の開被覆とする。<InlineMath math="\{U_\lambda \cap K\}" /> は <InlineMath math="K" /> の相対位相による開被覆であるから、(1) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="\displaystyle K = \bigcup_i (U_{\lambda_i} \cap K)" /> となる。よって <InlineMath math="K \subset U_{\lambda_1} \cup \dots \cup U_{\lambda_n}" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Longrightarrow" /> (1)：<InlineMath math="\{V_\lambda\}" /> を <InlineMath math="K" /> の相対位相による開被覆とする。各 <InlineMath math="\lambda" /> について <InlineMath math="V_\lambda = U_\lambda \cap K" /> をみたす <InlineMath math="X" /> の開集合 <InlineMath math="U_\lambda" /> をとると、<InlineMath math="K \subset \bigcup U_\lambda" /> である。(2) より有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="\displaystyle K \subset \bigcup_i U_{\lambda_i}" /> となり、<InlineMath math="\displaystyle K = \bigcup_i V_{\lambda_i}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -160,11 +160,11 @@ export default function CompactnessDefinition() {
                 コンパクト性を、閉集合の族の性質として言い換えられます。
             </p>
             <ContentBox type="proposition" title="Proposition 7.1-3 (有限交叉性による特徴づけ)">
-                <p>位相空間 <InlineMath math="X" /> がコンパクトであることは、次の条件と同値である。<InlineMath math="X" /> の閉集合の族 <InlineMath math="\{F_\lambda\}_{\lambda \in \Lambda}" /> が有限交叉性（任意の有限個の元の共通部分が空でない）をもつならば、<InlineMath math="\bigcap_\lambda F_\lambda \neq \emptyset" /> である。</p>
+                <p>位相空間 <InlineMath math="X" /> がコンパクトであることは、次の条件と同値である。<InlineMath math="X" /> の閉集合の族 <InlineMath math="\{F_\lambda\}_{\lambda \in \Lambda}" /> が有限交叉性（任意の有限個の元の共通部分が空でない）をもつならば、<InlineMath math="\displaystyle \bigcap_\lambda F_\lambda \neq \emptyset" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>閉集合の族 <InlineMath math="\{F_\lambda\}" /> と、その補集合の族 <InlineMath math="\{U_\lambda = X \setminus F_\lambda\}" /> を対応させる。<InlineMath math="\{F_\lambda\}" /> が有限交叉性をもたないことは、有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="F_{\lambda_1} \cap \dots \cap F_{\lambda_n} = \emptyset" />、すなわち <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} = X" /> となることである。また <InlineMath math="\bigcap_\lambda F_\lambda = \emptyset" /> は <InlineMath math="\bigcup_\lambda U_\lambda = X" /> と同値である。</p>
+                <p>閉集合の族 <InlineMath math="\{F_\lambda\}" /> と、その補集合の族 <InlineMath math="\{U_\lambda = X \setminus F_\lambda\}" /> を対応させる。<InlineMath math="\{F_\lambda\}" /> が有限交叉性をもたないことは、有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> で <InlineMath math="F_{\lambda_1} \cap \dots \cap F_{\lambda_n} = \emptyset" />、すなわち <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} = X" /> となることである。また <InlineMath math="\displaystyle \bigcap_\lambda F_\lambda = \emptyset" /> は <InlineMath math="\displaystyle \bigcup_\lambda U_\lambda = X" /> と同値である。</p>
                 <p className="mt-2"><InlineMath math="X" /> がコンパクトで、<InlineMath math="\{F_\lambda\}" /> が有限交叉性をもつとして、<InlineMath math="\bigcap F_\lambda = \emptyset" /> と仮定する。すると <InlineMath math="\{U_\lambda\}" /> は開被覆であるから、有限部分被覆 <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} = X" /> があり、<InlineMath math="F_{\lambda_1} \cap \dots \cap F_{\lambda_n} = \emptyset" /> となって有限交叉性に反する。よって <InlineMath math="\bigcap F_\lambda \neq \emptyset" /> である。</p>
                 <p className="mt-2">逆に条件が成り立つとする。<InlineMath math="\{U_\lambda\}" /> を <InlineMath math="X" /> の開被覆とし、有限部分被覆をもたないと仮定する。すると、有限個の <InlineMath math="\lambda_1, \dots, \lambda_n" /> について <InlineMath math="U_{\lambda_1} \cup \dots \cup U_{\lambda_n} \neq X" /> であるから、閉集合の族 <InlineMath math="\{F_\lambda = X \setminus U_\lambda\}" /> は有限交叉性をもつ。条件より <InlineMath math="\bigcap F_\lambda \neq \emptyset" /> であるが、これは <InlineMath math="\{U_\lambda\}" /> が被覆であること（<InlineMath math="\bigcap F_\lambda = \emptyset" />）に反する。よって <InlineMath math="X" /> はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -177,7 +177,7 @@ export default function CompactnessDefinition() {
                 この言い換えを使って、コンパクトでないことを確認します。
             </p>
             <ContentBox type="example" title="Example 7.1-5 (有限交叉性によるコンパクトでないことの確認)">
-                <p><InlineMath math="X = (0, 1]" />（<InlineMath math="\mathbb{R}" /> の部分空間）において、<InlineMath math="F_n = (0, 1/n]" /> は <InlineMath math="X" /> の閉集合（<InlineMath math="X \cap [0, 1/n]" />）であり、有限交叉性をもつ（<InlineMath math="F_{n_1} \cap \dots \cap F_{n_k} = F_{\max n_i} \neq \emptyset" />）。しかし <InlineMath math="\bigcap_n F_n = \emptyset" /> であるから、Proposition 7.1-3 より <InlineMath math="X" /> はコンパクトでない。</p>
+                <p><InlineMath math="X = (0, 1]" />（<InlineMath math="\mathbb{R}" /> の部分空間）において、<InlineMath math="F_n = (0, 1/n]" /> は <InlineMath math="X" /> の閉集合（<InlineMath math="X \cap [0, 1/n]" />）であり、有限交叉性をもつ（<InlineMath math="F_{n_1} \cap \dots \cap F_{n_k} = F_{\max n_i} \neq \emptyset" />）。しかし <InlineMath math="\displaystyle \bigcap_n F_n = \emptyset" /> であるから、Proposition 7.1-3 より <InlineMath math="X" /> はコンパクトでない。</p>
             </ContentBox>
 
             {/* まとめ */}

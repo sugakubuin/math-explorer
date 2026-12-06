@@ -36,7 +36,7 @@ export default function TaylorExpansionApplications() {
 
             <ContentBox type="example" title="Example 3.4-1 (テイラー展開による不定形の計算)">
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /> を求める（<InlineMath math="\frac{0}{0}" /> 型）。
+                    <InlineMath math="\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}" /> を求める（<InlineMath math="\frac{0}{0}" /> 型）。
                 </p>
                 <p className="leading-relaxed mt-2">
                     分子をマクローリン展開すると、
@@ -53,11 +53,11 @@ export default function TaylorExpansionApplications() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.4-2 (高次の項の比較による極限)">
-                <p><InlineMath math="\lim_{x \to 0}\dfrac{\sin x - x + x^3/6}{x^5}" /> を求める。<InlineMath math="\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} + o(x^5)" /> であるから、分子は <InlineMath math="\dfrac{x^5}{120} + o(x^5)" /> であり、<InlineMath math="k = l = 5" /> で極限は <InlineMath math="\dfrac{1}{120}" /> である。ロピタルの定理では5回の微分が必要になる。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0}\dfrac{\sin x - x + x^3/6}{x^5}" /> を求める。<InlineMath math="\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} + o(x^5)" /> であるから、分子は <InlineMath math="\dfrac{x^5}{120} + o(x^5)" /> であり、<InlineMath math="k = l = 5" /> で極限は <InlineMath math="\dfrac{1}{120}" /> である。ロピタルの定理では5回の微分が必要になる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.4-3 (テイラー展開を用いたもう一つの例)">
-                <p><InlineMath math="\lim_{x \to 0}\dfrac{e^x - \cos x - x}{x^2}" /> を求める。<InlineMath math="e^x = 1 + x + \dfrac{x^2}{2} + o(x^2)" />、<InlineMath math="\cos x = 1 - \dfrac{x^2}{2} + o(x^2)" /> であるから、<InlineMath math="e^x - \cos x - x = x^2 + o(x^2)" /> となり、極限は <InlineMath math="1" /> である。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0}\dfrac{e^x - \cos x - x}{x^2}" /> を求める。<InlineMath math="e^x = 1 + x + \dfrac{x^2}{2} + o(x^2)" />、<InlineMath math="\cos x = 1 - \dfrac{x^2}{2} + o(x^2)" /> であるから、<InlineMath math="e^x - \cos x - x = x^2 + o(x^2)" /> となり、極限は <InlineMath math="1" /> である。</p>
             </ContentBox>
 
             <p>

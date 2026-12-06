@@ -22,9 +22,9 @@ export default function LHopitalRule() {
                 </p>
                 <ol className="list-decimal pl-6 space-y-1 mt-2">
                     <li><InlineMath math="f, g" /> は <InlineMath math="a" /> を含むある区間（<InlineMath math="a" /> 自身を除く）で微分可能</li>
-                    <li><InlineMath math="\lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0" /></li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0" /></li>
                     <li><InlineMath math="g'(x) \neq 0" />（<InlineMath math="a" /> の近くで <InlineMath math="x \neq a" />）</li>
-                    <li><InlineMath math="\lim_{x \to a} \frac{f'(x)}{g'(x)}" /> が存在する（有限値または <InlineMath math="\pm\infty" />）</li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} \frac{f'(x)}{g'(x)}" /> が存在する（有限値または <InlineMath math="\pm\infty" />）</li>
                 </ol>
                 <p className="leading-relaxed mt-2">
                     このとき、
@@ -37,7 +37,7 @@ export default function LHopitalRule() {
                 <p className="mt-2"><InlineMath math="a < x < a + r" /> をとる。<InlineMath math="f, g" /> は <InlineMath math="[a, x]" /> で連続、<InlineMath math="(a, x)" /> で微分可能で <InlineMath math="g' \neq 0" /> であるから、Theorem 2.3-1 より、ある <InlineMath math="c_x \in (a, x)" /> が存在して</p>
                 <BlockMath math="\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c_x)}{g'(c_x)}" />
                 <p className="mt-2">となる（<InlineMath math="g(x) \neq g(a) = 0" /> は Theorem 2.3-1 の証明の前半により保証される）。</p>
-                <p className="mt-2"><InlineMath math="\lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> とする。<InlineMath math="L" /> が有限のとき、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="a < t < a + \delta" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。このとき <InlineMath math="a < x < a + \delta" /> ならば <InlineMath math="a < c_x < x < a + \delta" /> であるから <InlineMath math="\left|\dfrac{f(x)}{g(x)} - L\right| = \left|\dfrac{f'(c_x)}{g'(c_x)} - L\right| < \varepsilon" /> である。よって <InlineMath math="\lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合も、「<InlineMath math="\left|\dfrac{f'}{g'} - L\right| < \varepsilon" />」を「<InlineMath math="\dfrac{f'}{g'} > M" />（または <InlineMath math="< -M" />）」に置き換えれば同様に示される。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle \lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> とする。<InlineMath math="L" /> が有限のとき、任意の <InlineMath math="\varepsilon > 0" /> に対しある <InlineMath math="\delta > 0" /> が存在して、<InlineMath math="a < t < a + \delta" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。このとき <InlineMath math="a < x < a + \delta" /> ならば <InlineMath math="a < c_x < x < a + \delta" /> であるから <InlineMath math="\left|\dfrac{f(x)}{g(x)} - L\right| = \left|\dfrac{f'(c_x)}{g'(c_x)} - L\right| < \varepsilon" /> である。よって <InlineMath math="\displaystyle \lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合も、「<InlineMath math="\left|\dfrac{f'}{g'} - L\right| < \varepsilon" />」を「<InlineMath math="\dfrac{f'}{g'} > M" />（または <InlineMath math="< -M" />）」に置き換えれば同様に示される。</p>
                 <p className="mt-2"><InlineMath math="a = \pm\infty" /> の場合は、<InlineMath math="t = 1/x" /> とおいて <InlineMath math="a = 0" /> の場合に帰着させればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -49,7 +49,7 @@ export default function LHopitalRule() {
             </p>
 
             <ContentBox type="example" title="Example 2.4-1 (ロピタルの定理を2回適用する例)">
-                <p><InlineMath math="\lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}" /> は <InlineMath math="\dfrac{0}{0}" /> 型である。分子分母を微分すると <InlineMath math="\dfrac{e^x - 1}{2x}" /> で、これも <InlineMath math="\dfrac{0}{0}" /> 型であるからもう一度微分して <InlineMath math="\dfrac{e^x}{2} \to \dfrac{1}{2}" /> を得る。各段階で <InlineMath math="\dfrac{f'}{g'}" /> の極限が存在する（最後の段階で <InlineMath math="\dfrac{1}{2}" /> に収束する）ことを確認したうえで、さかのぼって元の極限が <InlineMath math="\dfrac{1}{2}" /> であると結論する。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}" /> は <InlineMath math="\dfrac{0}{0}" /> 型である。分子分母を微分すると <InlineMath math="\dfrac{e^x - 1}{2x}" /> で、これも <InlineMath math="\dfrac{0}{0}" /> 型であるからもう一度微分して <InlineMath math="\dfrac{e^x}{2} \to \dfrac{1}{2}" /> を得る。各段階で <InlineMath math="\dfrac{f'}{g'}" /> の極限が存在する（最後の段階で <InlineMath math="\dfrac{1}{2}" /> に収束する）ことを確認したうえで、さかのぼって元の極限が <InlineMath math="\dfrac{1}{2}" /> であると結論する。</p>
             </ContentBox>
 
             <p>
@@ -66,25 +66,27 @@ export default function LHopitalRule() {
                 </p>
                 <ol className="list-decimal pl-6 space-y-1 mt-2">
                     <li><InlineMath math="f, g" /> は <InlineMath math="a" /> の近くで微分可能（<InlineMath math="a" /> 自身を除く）</li>
-                    <li><InlineMath math="\lim_{x \to a} |g(x)| = \infty" /></li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} |g(x)| = \infty" /></li>
                     <li><InlineMath math="g'(x) \neq 0" /></li>
-                    <li><InlineMath math="\lim_{x \to a} \frac{f'(x)}{g'(x)} = L" /> が存在する</li>
+                    <li><InlineMath math="\displaystyle \lim_{x \to a} \frac{f'(x)}{g'(x)} = L" /> が存在する</li>
                 </ol>
                 <p className="leading-relaxed mt-2">
-                    このとき、<InlineMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = L" /> が成り立つ。
+                    このとき、</p>
+                <BlockMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = L" />
+                <p>が成り立つ。
                     <InlineMath math="a = \pm\infty" /> の場合も同様に成立する。
                 </p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="x \to a+" /> の場合に <InlineMath math="L" /> が有限であるとして示す（他の場合も同様である）。任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="\lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> より、ある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="a < t < a + \delta_0" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。1つの点 <InlineMath math="x_1 \in (a, a + \delta_0)" /> を固定する。</p>
-                <p className="mt-2"><InlineMath math="\lim_{x \to a+} |g(x)| = \infty" /> であるから、<InlineMath math="a" /> に十分近い <InlineMath math="x < x_1" /> では <InlineMath math="|g(x)| > |g(x_1)|" /> が成り立ち、特に <InlineMath math="g(x) \neq 0" />、<InlineMath math="g(x) \neq g(x_1)" /> である（<InlineMath math="g' \neq 0" /> なので <InlineMath math="g" /> は単調であり、後者もロルの定理から従う）。そのような <InlineMath math="x" /> に対して <InlineMath math="[x, x_1]" /> にコーシーの平均値定理を適用すると、ある <InlineMath math="c \in (x, x_1)" /> が存在して</p>
+                <p><InlineMath math="x \to a+" /> の場合に <InlineMath math="L" /> が有限であるとして示す（他の場合も同様である）。任意の <InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="\displaystyle \lim_{t \to a+} \dfrac{f'(t)}{g'(t)} = L" /> より、ある <InlineMath math="\delta_0 > 0" /> が存在して、<InlineMath math="a < t < a + \delta_0" /> ならば <InlineMath math="\left|\dfrac{f'(t)}{g'(t)} - L\right| < \varepsilon" /> となる。1つの点 <InlineMath math="x_1 \in (a, a + \delta_0)" /> を固定する。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle \lim_{x \to a+} |g(x)| = \infty" /> であるから、<InlineMath math="a" /> に十分近い <InlineMath math="x < x_1" /> では <InlineMath math="|g(x)| > |g(x_1)|" /> が成り立ち、特に <InlineMath math="g(x) \neq 0" />、<InlineMath math="g(x) \neq g(x_1)" /> である（<InlineMath math="g' \neq 0" /> なので <InlineMath math="g" /> は単調であり、後者もロルの定理から従う）。そのような <InlineMath math="x" /> に対して <InlineMath math="[x, x_1]" /> にコーシーの平均値定理を適用すると、ある <InlineMath math="c \in (x, x_1)" /> が存在して</p>
                 <BlockMath math="Q(x) := \dfrac{f(x) - f(x_1)}{g(x) - g(x_1)} = \dfrac{f'(c)}{g'(c)}" />
                 <p className="mt-2">となり、<InlineMath math="|Q(x) - L| < \varepsilon" /> である。さらに恒等式</p>
                 <BlockMath math="\dfrac{f(x)}{g(x)} = Q(x)\left(1 - \dfrac{g(x_1)}{g(x)}\right) + \dfrac{f(x_1)}{g(x)}" />
                 <p className="mt-2">が成り立つ。<InlineMath math="|g(x)| \to \infty" /> より <InlineMath math="x \to a+" /> のとき <InlineMath math="\dfrac{g(x_1)}{g(x)} \to 0" />、<InlineMath math="\dfrac{f(x_1)}{g(x)} \to 0" /> であるから、</p>
                 <BlockMath math="\begin{aligned} \left|\dfrac{f(x)}{g(x)} - L\right| &\leq |Q(x) - L|\left|1 - \dfrac{g(x_1)}{g(x)}\right| \\ &\quad + |L|\left|\dfrac{g(x_1)}{g(x)}\right| + \left|\dfrac{f(x_1)}{g(x)}\right| \end{aligned}" />
-                <p className="mt-2">の右辺は、<InlineMath math="a" /> に十分近い <InlineMath math="x" /> で <InlineMath math="2\varepsilon" /> 未満になる。<InlineMath math="\varepsilon" /> は任意であるから <InlineMath math="\lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合と <InlineMath math="a = \pm\infty" /> の場合も同様である。</p>
+                <p className="mt-2">の右辺は、<InlineMath math="a" /> に十分近い <InlineMath math="x" /> で <InlineMath math="2\varepsilon" /> 未満になる。<InlineMath math="\varepsilon" /> は任意であるから <InlineMath math="\displaystyle \lim_{x \to a+} \dfrac{f(x)}{g(x)} = L" /> である。<InlineMath math="L = \pm\infty" /> の場合と <InlineMath math="a = \pm\infty" /> の場合も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -95,7 +97,7 @@ export default function LHopitalRule() {
             </p>
 
             <ContentBox type="example" title="Example 2.4-2 (無限大型の不定形)">
-                <p><InlineMath math="\lim_{x \to \infty} \dfrac{x}{e^x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型であり、分子分母を微分した <InlineMath math="\dfrac{1}{e^x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。また <InlineMath math="\lim_{x \to \infty} \dfrac{\ln x}{x}" /> も <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{1} \to 0" /> より極限は <InlineMath math="0" /> である。これらは、指数関数が多項式よりも速く、対数関数が多項式よりも遅く増大することを示している。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to \infty} \dfrac{x}{e^x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型であり、分子分母を微分した <InlineMath math="\dfrac{1}{e^x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。また <InlineMath math="\displaystyle \lim_{x \to \infty} \dfrac{\ln x}{x}" /> も <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{1} \to 0" /> より極限は <InlineMath math="0" /> である。これらは、指数関数が多項式よりも速く、対数関数が多項式よりも遅く増大することを示している。</p>
             </ContentBox>
 
             <p>
@@ -150,7 +152,7 @@ export default function LHopitalRule() {
             <ContentBox type="example" title="Example 2.4-3 (各種不定形の計算例)">
                 <h3 className="text-lg font-semibold mt-2 mb-2"><InlineMath math="1^\infty" /> 型の例</h3>
                 <p className="leading-relaxed">
-                    <InlineMath math="\lim_{x \to 0+} (1 + x)^{1/x}" /> を求める。<InlineMath math="y = (1 + x)^{1/x}" /> とおくと、
+                    <InlineMath math="\displaystyle \lim_{x \to 0+} (1 + x)^{1/x}" /> を求める。<InlineMath math="y = (1 + x)^{1/x}" /> とおくと、
                 </p>
                 <BlockMath math="\ln y = \frac{\ln(1 + x)}{x}" />
                 <p className="leading-relaxed">
@@ -158,13 +160,13 @@ export default function LHopitalRule() {
                 </p>
                 <BlockMath math="\lim_{x \to 0+} \frac{\ln(1 + x)}{x} = \lim_{x \to 0+} \frac{1/(1+x)}{1} = 1" />
                 <p className="leading-relaxed">
-                    よって <InlineMath math="\ln y \to 1" /> であるから、<InlineMath math="y \to e" /> となり、<InlineMath math="\lim_{x \to 0+} (1 + x)^{1/x} = e" /> である。
+                    よって <InlineMath math="\ln y \to 1" /> であるから、<InlineMath math="y \to e" /> となり、<InlineMath math="\displaystyle \lim_{x \to 0+} (1 + x)^{1/x} = e" /> である。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-4 (べき型と無限大の差の不定形)">
-                <p><InlineMath math="\lim_{x \to 0+} x^x = 1" /> を示す。<InlineMath math="x^x = \exp(x \ln x)" /> であり、<InlineMath math="x \ln x = \dfrac{\ln x}{1/x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{-1/x^2} = -x \to 0" /> より <InlineMath math="x \ln x \to 0" /> である。よって <InlineMath math="x^x \to e^0 = 1" /> である。</p>
-                <p className="mt-2">また <InlineMath math="\lim_{x \to 0}\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right) = \lim_{x \to 0} \dfrac{x - \sin x}{x \sin x}" /> は <InlineMath math="\dfrac{0}{0}" /> 型で、微分して <InlineMath math="\dfrac{1 - \cos x}{\sin x + x\cos x}" />、もう一度微分して <InlineMath math="\dfrac{\sin x}{2\cos x - x\sin x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0+} x^x = 1" /> を示す。<InlineMath math="x^x = \exp(x \ln x)" /> であり、<InlineMath math="x \ln x = \dfrac{\ln x}{1/x}" /> は <InlineMath math="\dfrac{\infty}{\infty}" /> 型で、<InlineMath math="\dfrac{1/x}{-1/x^2} = -x \to 0" /> より <InlineMath math="x \ln x \to 0" /> である。よって <InlineMath math="x^x \to e^0 = 1" /> である。</p>
+                <p className="mt-2">また <InlineMath math="\displaystyle \lim_{x \to 0}\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right) = \lim_{x \to 0} \dfrac{x - \sin x}{x \sin x}" /> は <InlineMath math="\dfrac{0}{0}" /> 型で、微分して <InlineMath math="\dfrac{1 - \cos x}{\sin x + x\cos x}" />、もう一度微分して <InlineMath math="\dfrac{\sin x}{2\cos x - x\sin x} \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
             </ContentBox>
 
             <p>
@@ -209,7 +211,7 @@ export default function LHopitalRule() {
             </p>
 
             <ContentBox type="example" title="Example 2.4-5 (ロピタルの定理が使えない場合の正しい計算)">
-                <p><InlineMath math="\lim_{x \to 0} \dfrac{x^2\sin(1/x)}{\sin x}" /> を考える。<InlineMath math="\dfrac{0}{0}" /> 型であるが、分子分母を微分した <InlineMath math="\dfrac{2x\sin(1/x) - \cos(1/x)}{\cos x}" /> は <InlineMath math="x \to 0" /> で極限をもたないので、ロピタルの定理は使えない。しかし <InlineMath math="\dfrac{x^2\sin(1/x)}{\sin x} = \dfrac{x}{\sin x} \cdot x\sin\dfrac{1}{x}" /> と書くと、<InlineMath math="\dfrac{x}{\sin x} \to 1" />（Example 1.2-5）、<InlineMath math="\left|x\sin\dfrac{1}{x}\right| \leq |x| \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to 0} \dfrac{x^2\sin(1/x)}{\sin x}" /> を考える。<InlineMath math="\dfrac{0}{0}" /> 型であるが、分子分母を微分した <InlineMath math="\dfrac{2x\sin(1/x) - \cos(1/x)}{\cos x}" /> は <InlineMath math="x \to 0" /> で極限をもたないので、ロピタルの定理は使えない。しかし <InlineMath math="\dfrac{x^2\sin(1/x)}{\sin x} = \dfrac{x}{\sin x} \cdot x\sin\dfrac{1}{x}" /> と書くと、<InlineMath math="\dfrac{x}{\sin x} \to 1" />（Example 1.2-5）、<InlineMath math="\left|x\sin\dfrac{1}{x}\right| \leq |x| \to 0" /> であるから、極限は <InlineMath math="0" /> である。</p>
             </ContentBox>
 
 

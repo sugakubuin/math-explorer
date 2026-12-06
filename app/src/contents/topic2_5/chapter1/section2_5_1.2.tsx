@@ -62,8 +62,8 @@ export default function TopologyExamples() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>空集合は空個の開区間の和集合、<InlineMath math="\mathbb{R}" /> は <InlineMath math="\bigcup_{n \in \mathbb{N}} (-n, n)" /> であるから、ともに開集合である。任意個の開集合の和集合は、開区間の和集合の和集合であるから、ふたたび開区間の和集合である。</p>
-                <p className="mt-2">有限交叉については、2つの開集合 <InlineMath math="U = \bigcup_i I_i" />、<InlineMath math="V = \bigcup_j J_j" /> に対し、次が成り立つ。</p>
+                <p>空集合は空個の開区間の和集合、<InlineMath math="\mathbb{R}" /> は <InlineMath math="\displaystyle \bigcup_{n \in \mathbb{N}} (-n, n)" /> であるから、ともに開集合である。任意個の開集合の和集合は、開区間の和集合の和集合であるから、ふたたび開区間の和集合である。</p>
+                <p className="mt-2">有限交叉については、2つの開集合 <InlineMath math="\displaystyle U = \bigcup_i I_i" />、<InlineMath math="\displaystyle V = \bigcup_j J_j" /> に対し、次が成り立つ。</p>
                 <BlockMath math="U \cap V = \bigcup_{i, j} (I_i \cap J_j)" />
                 <p className="mt-2">開区間 <InlineMath math="I_i, J_j" /> の共通部分は、空集合または開区間であるから、<InlineMath math="U \cap V" /> は開区間の和集合である。帰納法により、有限個の開集合の共通部分も開集合である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

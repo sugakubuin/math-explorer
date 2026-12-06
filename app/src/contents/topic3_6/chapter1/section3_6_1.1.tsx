@@ -24,13 +24,13 @@ export default function FunctionalsAndVariationalProblems() {
             <ContentBox type="example" title="Example 1.1-1 (弧長汎関数)">
                 <p>区間 <InlineMath math="[a, b]" /> 上の <InlineMath math="C^1" /> 級関数 <InlineMath math="u" /> のグラフの長さは</p>
                 <BlockMath math="J[u] = \int_a^b \sqrt{1 + u'(x)^2}\,dx" />
-                <p>である。<InlineMath math="[0, 1]" /> 上で <InlineMath math="u = x" /> なら <InlineMath math="J[u] = \int_0^1\sqrt{2}\,dx = \sqrt{2} \approx 1.414" /> である。<InlineMath math="u = x^2" /> なら</p>
+                <p>である。<InlineMath math="[0, 1]" /> 上で <InlineMath math="u = x" /> なら <InlineMath math="\displaystyle J[u] = \int_0^1\sqrt{2}\,dx = \sqrt{2} \approx 1.414" /> である。<InlineMath math="u = x^2" /> なら</p>
                 <BlockMath math="\begin{aligned} J[u] &= \int_0^1\sqrt{1 + 4x^2}\,dx \\ &= \frac{\sqrt{5}}{2} + \frac{\sinh^{-1}2}{4} \approx 1.479 \end{aligned}" />
                 <p>である。どちらのグラフも <InlineMath math="(0, 0)" /> と <InlineMath math="(1, 1)" /> を結ぶが、長さは異なる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-2 (1 次元のディリクレ積分)">
-                <p><InlineMath math="J[u] = \int_0^1 u'(x)^2\,dx" /> は、弦や膜の伸びによる弾性エネルギーの原型である（多次元版は Chapter 8 で扱う）。<InlineMath math="u = x" /> なら <InlineMath math="J[u] = 1" />、<InlineMath math="u = x^2" /> なら</p>
+                <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'(x)^2\,dx" /> は、弦や膜の伸びによる弾性エネルギーの原型である（多次元版は Chapter 8 で扱う）。<InlineMath math="u = x" /> なら <InlineMath math="J[u] = 1" />、<InlineMath math="u = x^2" /> なら</p>
                 <BlockMath math="J[u] = \int_0^1 4x^2\,dx = \frac{4}{3}" />
                 <p>である。この汎関数でも、同じ端点を結ぶ 2 つの関数で値が異なる。</p>
             </ContentBox>

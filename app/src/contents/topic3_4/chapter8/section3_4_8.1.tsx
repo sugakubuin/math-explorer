@@ -91,7 +91,7 @@ export default function HeatEquationSection() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                不連続な初期値の例で、解の値と減衰の評価を比べます。誤差関数を <InlineMath math="\mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> とします。
+                不連続な初期値の例で、解の値と減衰の評価を比べます。誤差関数を <InlineMath math="\displaystyle \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> とします。
             </p>
 
             <ContentBox type="example" title="Example 8.1-3 (矩形の初期値)">

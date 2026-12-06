@@ -34,7 +34,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 </p>
                 <p className="mt-4">※ 左端点 <InlineMath math="x=a" /> が特異点の場合は</p>
                 <BlockMath math="\lim_{\varepsilon \to +0} \int_{a+\varepsilon}^b f(x) dx" />
-                <p className="mt-4">で定義され、区間の内部に特異点 <InlineMath math="c \in (a, b)" /> がある場合は、そこで区間を分割し、<InlineMath math="\int_a^c + \int_c^b" /> の2つの広義積分が<strong>両方とも独立して</strong>収束するときに全体が収束すると定義される。</p>
+                <p className="mt-4">で定義され、区間の内部に特異点 <InlineMath math="c \in (a, b)" /> がある場合は、そこで区間を分割し、<InlineMath math="\displaystyle \int_a^c + \int_c^b" /> の2つの広義積分が<strong>両方とも独立して</strong>収束するときに全体が収束すると定義される。</p>
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 10.2-1 (<InlineMath math="\int_0^1 x^{-p}\,dx" /> の収束・発散)</span>}>
@@ -71,7 +71,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
                     </li>
                 </ul>
                 <p className="mt-4">
-                    <strong>結論：</strong> <InlineMath math="\int_0^1 \frac{1}{x^p} dx" /> は、<InlineMath math="p < 1" /> のときのみ収束し、<InlineMath math="p \geq 1" /> では発散する。
+                    <strong>結論：</strong> <InlineMath math="\displaystyle \int_0^1 \frac{1}{x^p} dx" /> は、<InlineMath math="p < 1" /> のときのみ収束し、<InlineMath math="p \geq 1" /> では発散する。
                 </p>
             </ContentBox>
 
@@ -82,7 +82,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
             </ContentBox>
 
             <ContentBox type="proposition" title="Proposition 10.2-1 (無界関数と無限区間の相互変換)">
-                <p><InlineMath math="f" /> が <InlineMath math="(0, 1]" /> 上で連続ならば、<InlineMath math="\int_0^1f(x)\,dx" /> が収束することは</p>
+                <p><InlineMath math="f" /> が <InlineMath math="(0, 1]" /> 上で連続ならば、<InlineMath math="\displaystyle \int_0^1f(x)\,dx" /> が収束することは</p>
                 <BlockMath math="\int_1^{\infty}f\left(\frac{1}{t}\right)\frac{dt}{t^2}" />
                 <p className="mt-2">が収束することと同値であり、このとき両者は等しい。</p>
             </ContentBox>
@@ -97,7 +97,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.2-3 (変換による判定)">
-                <p><InlineMath math="\int_0^1x^{-p}\,dx" /> は、置換により</p>
+                <p><InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は、置換により</p>
                 <BlockMath math="\int_1^{\infty}t^{p}\cdot t^{-2}\,dt = \int_1^{\infty}t^{p-2}\,dt" />
                 <p className="mt-2">となる。Example 10.1-1 により、これが収束するのは <InlineMath math="2 - p > 1" />、すなわち <InlineMath math="p < 1" /> のときであり、Example 10.2-1 の結果と一致する。</p>
             </ContentBox>
@@ -124,24 +124,24 @@ export default function ImproperIntegralsUnboundedFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.2-4 (主値の例)">
-                <p><InlineMath math="\int_{-1}^1\frac{dx}{x}" /> について、</p>
+                <p><InlineMath math="\displaystyle \int_{-1}^1\frac{dx}{x}" /> について、</p>
                 <BlockMath math="\int_{-1}^{-\varepsilon_1}\frac{dx}{x} + \int_{\varepsilon_2}^{1}\frac{dx}{x} = \ln\varepsilon_1 - \ln\varepsilon_2 = \ln\frac{\varepsilon_1}{\varepsilon_2}" />
                 <p className="mt-2"><InlineMath math="\varepsilon_1 = \varepsilon_2 \to +0" /> とすれば <InlineMath math="0" /> であるから、主値は</p>
                 <BlockMath math="\mathrm{P.V.}\int_{-1}^1\frac{dx}{x} = 0" />
-                <p className="mt-2">である。しかし <InlineMath math="\varepsilon_1 = 2\varepsilon_2" /> とすれば極限は <InlineMath math="\ln 2" /> となり、極限の取り方によって値が変わるので、広義積分としては収束しない。同様に、<InlineMath math="\int_{-R}^Rx\,dx = 0" /> であるが、</p>
+                <p className="mt-2">である。しかし <InlineMath math="\varepsilon_1 = 2\varepsilon_2" /> とすれば極限は <InlineMath math="\ln 2" /> となり、極限の取り方によって値が変わるので、広義積分としては収束しない。同様に、<InlineMath math="\displaystyle \int_{-R}^Rx\,dx = 0" /> であるが、</p>
                 <BlockMath math="\int_{-R}^{2R}x\,dx = \frac{3R^2}{2} \to \infty" />
-                <p className="mt-2">であるから、<InlineMath math="\int_{-\infty}^{\infty}x\,dx" /> は発散する。</p>
+                <p className="mt-2">であるから、<InlineMath math="\displaystyle \int_{-\infty}^{\infty}x\,dx" /> は発散する。</p>
             </ContentBox>
 
             <p>
-                たとえば <InlineMath math="\int_{-1}^1 \frac{1}{x} dx" /> は、<InlineMath math="x=0" /> 近傍で面積が正の無限大と負の無限大に発散するため広義積分としては「発散」しますが、コーシーの主値積分としては綺麗に打ち消し合って <InlineMath math="0" /> となります。これは複素関数論などで強力な威力を発揮します。
+                たとえば <InlineMath math="\displaystyle \int_{-1}^1 \frac{1}{x} dx" /> は、<InlineMath math="x=0" /> 近傍で面積が正の無限大と負の無限大に発散するため広義積分としては「発散」しますが、コーシーの主値積分としては綺麗に打ち消し合って <InlineMath math="0" /> となります。これは複素関数論などで強力な威力を発揮します。
             </p>
 
 
 
 
             <ContentBox type="remark" title="無限区間と特異点、主値積分">
-                <p><InlineMath math="\int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（3-4 フーリエ解析）で重要であり、複素積分の留数計算（3-2 複素解析I）にも現れます。</p>
+                <p><InlineMath math="\displaystyle \int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（3-4 フーリエ解析）で重要であり、複素積分の留数計算（3-2 複素解析I）にも現れます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.2 のまとめ">
@@ -149,7 +149,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
                     <li>関数が発散する点（特異点）を含む積分は、特異点の直前まで積分してから極限をとる広義積分として定義される。</li>
                     <li>プラスとマイナスの極限を同期させることで発散を相殺する「コーシーの主値積分」という拡張された概念も存在する。</li>
                     <li>基準となる関数 <InlineMath math="1/x^p" /> の原点における広義積分は、<InlineMath math="p < 1" /> （発散が緩やか）のときのみ有限値となる。無限区間とは条件が反転する点に注意が必要である。</li>
-                    <li>特異点を含む積分は特異点の直前までの積分の極限として定義され、<InlineMath math="\int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束する。主値積分は対称な極限による拡張である。</li>
+                    <li>特異点を含む積分は特異点の直前までの積分の極限として定義され、<InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束する。主値積分は対称な極限による拡張である。</li>
                 </ul>
             </ContentBox>
         </section>

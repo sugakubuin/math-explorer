@@ -27,7 +27,7 @@ export default function OrthogonalCurvilinearFormulas() {
             <ContentBox type="proof" title="Proof">
                 <p>連鎖律と自然基底の定義より</p>
                 <BlockMath math="\frac{\partial f}{\partial u_i} = \nabla f \cdot \frac{\partial\mathbf{r}}{\partial u_i} = h_i\,\nabla f \cdot \hat{\mathbf{e}}_i" />
-                <p className="mt-2">である。<InlineMath math="(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3)" /> は正規直交基底なので <InlineMath math="\nabla f = \sum_i (\nabla f \cdot \hat{\mathbf{e}}_i)\hat{\mathbf{e}}_i = \sum_i (1/h_i)(\partial f/\partial u_i)\hat{\mathbf{e}}_i" /> である。<InlineMath math="f = u_i" /> とすると <InlineMath math="\partial u_i/\partial u_j" /> は <InlineMath math="i = j" /> のとき <InlineMath math="1" />、それ以外は <InlineMath math="0" /> なので、<InlineMath math="\nabla u_i = \hat{\mathbf{e}}_i/h_i" /> を得る。</p>
+                <p className="mt-2">である。<InlineMath math="(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3)" /> は正規直交基底なので <InlineMath math="\displaystyle \nabla f = \sum_i (\nabla f \cdot \hat{\mathbf{e}}_i)\hat{\mathbf{e}}_i = \sum_i (1/h_i)(\partial f/\partial u_i)\hat{\mathbf{e}}_i" /> である。<InlineMath math="f = u_i" /> とすると <InlineMath math="\partial u_i/\partial u_j" /> は <InlineMath math="i = j" /> のとき <InlineMath math="1" />、それ以外は <InlineMath math="0" /> なので、<InlineMath math="\nabla u_i = \hat{\mathbf{e}}_i/h_i" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -134,7 +134,7 @@ export default function OrthogonalCurvilinearFormulas() {
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>直交曲線座標系の勾配は <InlineMath math="\nabla f = \sum_i (1/h_i)\,\partial_i f\,\hat{\mathbf{e}}_i" /> であり、<InlineMath math="\nabla u_i = \hat{\mathbf{e}}_i/h_i" /> である。</li>
+                    <li>直交曲線座標系の勾配は <InlineMath math="\displaystyle \nabla f = \sum_i (1/h_i)\,\partial_i f\,\hat{\mathbf{e}}_i" /> であり、<InlineMath math="\nabla u_i = \hat{\mathbf{e}}_i/h_i" /> である。</li>
                     <li>単位基底は <InlineMath math="\hat{\mathbf{e}}_1 = h_2 h_3\,\nabla u_2 \times \nabla u_3" /> と表され、<InlineMath math="\mathrm{div}(\nabla u_2 \times \nabla u_3) = 0" />、<InlineMath math="\mathrm{rot}\,\nabla u_i = \mathbf{0}" /> が成り立つ。</li>
                     <li>発散・回転・ラプラシアンはラメ係数だけで書け、円柱座標・球座標の公式はその特別な場合である。</li>
                 </ul>

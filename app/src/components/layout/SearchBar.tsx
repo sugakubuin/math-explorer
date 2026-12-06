@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { roadmapData, getStageByTopicId } from '../../data/roadmapData';
 import { searchIndex } from '../../data/searchIndex';
 import MathText from '../math/MathText';
+import { stashFindTarget } from './searchTarget';
 
 const getTopicBadgeColor = (topicId: string): string => {
     const stageId = getStageByTopicId(topicId)?.id;
@@ -155,10 +156,15 @@ export default function SearchBar({
     const handleSelect = useCallback(
         (r: SearchResult) => {
             const term = query.trim();
+            const path = `/roadmap/${r.topicId}/${r.chapterId}/${r.sectionId}`;
+            const findAt = term ? stashFindTarget(path, term) : 0;
+            if (document.activeElement instanceof HTMLElement) {
+                document.activeElement.blur();
+            }
             close();
             onResultSelect?.();
-            navigate(`/roadmap/${r.topicId}/${r.chapterId}/${r.sectionId}`, {
-                state: term ? { findTerm: term, findAt: Date.now() } : undefined,
+            navigate(path, {
+                state: term ? { findTerm: term, findAt } : undefined,
             });
         },
         [close, navigate, onResultSelect, query],
@@ -206,28 +212,23 @@ export default function SearchBar({
     /* ── モバイル版 ── */
     if (isMobile) {
         return (
-            <div className="px-4 py-2" ref={containerRef}>
-                <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <div className="px-1 py-2" ref={containerRef}>
+                <div className="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2">
+                    <Search className="h-4 w-4 shrink-0 text-slate-400" />
                     <input
                         ref={inputRef}
                         type="text"
+                        enterKeyHint="search"
                         value={query}
                         onChange={(e) => onQueryChange(e.target.value)}
                         placeholder={placeholder}
-                        className={`w-full pl-9 py-2.5 rounded-lg
-                            bg-slate-100 dark:bg-slate-800
-                            text-slate-700 dark:text-slate-200
-                            placeholder:text-slate-400
-                            focus:outline-none focus:ring-2 focus:ring-primary/40
-                            text-sm transition-colors ${query ? 'pr-20' : 'pr-12'}`}
+                        className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none"
                     />
                     {query.length > 0 && (
                         <button
                             type="button"
-                            onMouseDown={(e) => e.preventDefault()}
                             onClick={clearQuery}
-                            className="absolute right-11 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                            className="shrink-0 rounded-full p-2 text-slate-400 hover:bg-slate-200/80 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-200"
                             aria-label="入力をクリア"
                             title="クリア"
                         >
@@ -237,7 +238,7 @@ export default function SearchBar({
                     <button
                         type="button"
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
-                        className={`absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md transition-all ${isFilterOpen
+                        className={`shrink-0 rounded-md p-2 transition-all ${isFilterOpen
                                 ? 'bg-primary/10 text-primary'
                                 : 'text-slate-400 hover:text-slate-600'
                             }`}

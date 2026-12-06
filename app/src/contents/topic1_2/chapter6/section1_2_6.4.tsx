@@ -131,9 +131,9 @@ export default function PolarAndOtherCoordinates() {
                 <BlockMath math="v = \left( \int_0^{2\pi} 1 \, d\theta \right) \times \left( \int_0^\pi \sin \phi \, d\phi \right) \times \left( \int_0^R r^2 \, dr \right)" />
                 <p>各括弧を計算する：</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li><InlineMath math="\int_0^{2\pi} 1 \, d\theta = [\theta]_0^{2\pi} = 2\pi" /></li>
-                    <li><InlineMath math="\int_0^\pi \sin \phi \, d\phi = [-\cos \phi]_0^\pi = -(-1) - (-1) = 2" /></li>
-                    <li><InlineMath math="\int_0^R r^2 \, dr = \left[\frac{1}{3}r^3\right]_0^R = \frac{1}{3}R^3" /></li>
+                    <li><InlineMath math="\displaystyle \int_0^{2\pi} 1 \, d\theta = [\theta]_0^{2\pi} = 2\pi" /></li>
+                    <li><InlineMath math="\displaystyle \int_0^\pi \sin \phi \, d\phi = [-\cos \phi]_0^\pi = -(-1) - (-1) = 2" /></li>
+                    <li><InlineMath math="\displaystyle \int_0^R r^2 \, dr = \left[\frac{1}{3}r^3\right]_0^R = \frac{1}{3}R^3" /></li>
                 </ul>
                 <p>したがって、すべて掛け合わせると</p>
                 <BlockMath math="v = 2\pi \times 2 \times \frac{1}{3}R^3 = \frac{4}{3} \pi R^3" />

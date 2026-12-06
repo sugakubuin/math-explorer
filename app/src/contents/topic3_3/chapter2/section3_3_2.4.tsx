@@ -79,7 +79,7 @@ export default function ConvergenceConcepts() {
             <ContentBox type="proof" title="Proof">
                 <p>零集合 <InlineMath math="N" /> で、<InlineMath math="x \notin N" /> ならば <InlineMath math="f_n(x) \to f(x)" /> となるものをとる。<InlineMath math="\varepsilon > 0" /> を固定し、</p>
                 <BlockMath math="E_n = \bigcup_{k \ge n} \{|f_k - f| \ge \varepsilon\}" />
-                <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="E_1 \supset E_2 \supset \cdots" /> である。<InlineMath math="x \in \bigcap_n E_n" /> ならば、無限個の <InlineMath math="k" /> について <InlineMath math="|f_k(x) - f(x)| \ge \varepsilon" /> なので、<InlineMath math="f_k(x) \to f(x)" /> とならず、<InlineMath math="x \in N" /> である。<InlineMath math="\mu(E_1) \le \mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より</p>
+                <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="E_1 \supset E_2 \supset \cdots" /> である。<InlineMath math="\displaystyle x \in \bigcap_n E_n" /> ならば、無限個の <InlineMath math="k" /> について <InlineMath math="|f_k(x) - f(x)| \ge \varepsilon" /> なので、<InlineMath math="f_k(x) \to f(x)" /> とならず、<InlineMath math="x \in N" /> である。<InlineMath math="\mu(E_1) \le \mu(X) < \infty" /> なので、測度の上からの連続性（Theorem 1.2-1 (2)）より</p>
                 <BlockMath math="\lim_{n \to \infty} \mu(E_n) = \mu\Bigl(\bigcap_n E_n\Bigr) \le \mu(N) = 0" />
                 <p>である。<InlineMath math="\{|f_n - f| \ge \varepsilon\} \subset E_n" /> なので、<InlineMath math="\mu(\{|f_n - f| \ge \varepsilon\}) \to 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -112,7 +112,7 @@ export default function ConvergenceConcepts() {
             <ContentBox type="proof" title="Proof">
                 <p>測度収束の定義を <InlineMath math="\varepsilon = 2^{-k}" /> に適用すると、各 <InlineMath math="k" /> について <InlineMath math="\mu(\{|f_n - f| \ge 2^{-k}\}) < 2^{-k}" /> が十分大きい <InlineMath math="n" /> で成り立つ。そこで <InlineMath math="n_1 < n_2 < \cdots" /> を、</p>
                 <BlockMath math="A_k = \{|f_{n_k} - f| \ge 2^{-k}\}, \qquad \mu(A_k) < 2^{-k}" />
-                <p>となるように選ぶ。<InlineMath math="B_m = \bigcup_{k \ge m} A_k" />、<InlineMath math="N = \bigcap_m B_m" /> とおくと、劣加法性より</p>
+                <p>となるように選ぶ。<InlineMath math="\displaystyle B_m = \bigcup_{k \ge m} A_k" />、<InlineMath math="\displaystyle N = \bigcap_m B_m" /> とおくと、劣加法性より</p>
                 <BlockMath math="\mu(N) \le \mu(B_m) \le \sum_{k \ge m} 2^{-k} = 2^{-m + 1}" />
                 <p>がすべての <InlineMath math="m" /> で成り立つので、<InlineMath math="\mu(N) = 0" /> である。</p>
                 <p><InlineMath math="x \notin N" /> ならば、ある <InlineMath math="m" /> で <InlineMath math="x \notin B_m" />、すなわち <InlineMath math="k \ge m" /> のすべてで <InlineMath math="x \notin A_k" /> である。よって <InlineMath math="k \ge m" /> ならば <InlineMath math="|f_{n_k}(x) - f(x)| < 2^{-k}" /> であり、<InlineMath math="f_{n_k}(x) \to f(x)" /> である。</p>

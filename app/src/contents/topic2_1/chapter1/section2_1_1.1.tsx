@@ -83,8 +83,8 @@ export default function VectorSpaces() {
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
                     <li><strong>零ベクトルの一意性：</strong> 条件を満たす <InlineMath math="\boldsymbol{0}" /> は、空間内にただ1つ存在する。</li>
                     <li><strong>逆元の一意性：</strong> 任意の <InlineMath math="\boldsymbol{u}" /> に対し、逆元 <InlineMath math="-\boldsymbol{u}" /> はただ1つ存在する。</li>
-                    <li><strong>零スカラー・零ベクトルの性質：</strong> <InlineMath math="0\boldsymbol{u} = \boldsymbol{0}" />、かつ <InlineMath math="c\boldsymbol{0} = \boldsymbol{0}" /> が成り立つ（左辺の <InlineMath math="0" /> はスカラー、右辺の <InlineMath math="\boldsymbol{0}" /> は零ベクトル）。</li>
-                    <li><InlineMath math="(-1)\boldsymbol{u} = -\boldsymbol{u}" /> が成り立つ。</li>
+                    <li><strong>零スカラー・零ベクトルの性質：</strong><BlockMath math="0\boldsymbol{u} = \boldsymbol{0}, \quad c\boldsymbol{0} = \boldsymbol{0}" />が成り立つ（左辺の <InlineMath math="0" /> はスカラー、右辺の <InlineMath math="\boldsymbol{0}" /> は零ベクトル）。</li>
+                    <li><BlockMath math="(-1)\boldsymbol{u} = -\boldsymbol{u}" />が成り立つ。</li>
                 </ol>
             </ContentBox>
 

@@ -24,7 +24,7 @@ export default function LaplaceControlSection() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.5-1 (積分器)">
-                <p>システム <InlineMath math="y' = u" />、<InlineMath math="y(0) = 0" /> を変換すると <InlineMath math="sY = U" /> なので、伝達関数は <InlineMath math="G(s) = 1/s" />、インパルス応答は <InlineMath math="g(t) = 1" /> である。出力は <InlineMath math="y(t) = \int_0^tu(\tau)d\tau" /> であり、単位ステップ入力 <InlineMath math="u = H" />（<InlineMath math="U = 1/s" />）に対しては <InlineMath math="Y = 1/s^2" />、すなわちランプ出力 <InlineMath math="y(t) = t" /> になる。</p>
+                <p>システム <InlineMath math="y' = u" />、<InlineMath math="y(0) = 0" /> を変換すると <InlineMath math="sY = U" /> なので、伝達関数は <InlineMath math="G(s) = 1/s" />、インパルス応答は <InlineMath math="g(t) = 1" /> である。出力は <InlineMath math="\displaystyle y(t) = \int_0^tu(\tau)d\tau" /> であり、単位ステップ入力 <InlineMath math="u = H" />（<InlineMath math="U = 1/s" />）に対しては <InlineMath math="Y = 1/s^2" />、すなわちランプ出力 <InlineMath math="y(t) = t" /> になる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -40,7 +40,7 @@ export default function LaplaceControlSection() {
             <ContentBox type="example" title="Example 6.5-2 (1次遅れ系)">
                 <p><InlineMath math="G(s) = 1/(s + 1)" /> のインパルス応答は <InlineMath math="g(t) = e^{-t}" /> である。<InlineMath math="|u| \le K" /> ならば</p>
                 <BlockMath math="|y(t)| \le \int_0^te^{-(t - \tau)}|u(\tau)|\,d\tau \le K(1 - e^{-t}) \le K" />
-                <p>なので、<InlineMath math="C = \|g\|_1 = \int_0^\infty e^{-t}dt = 1" /> として BIBO 安定である。<InlineMath math="u = H" /> のとき <InlineMath math="y = 1 - e^{-t}" /> であり、この定数は最良である。</p>
+                <p>なので、<InlineMath math="\displaystyle C = \|g\|_1 = \int_0^\infty e^{-t}dt = 1" /> として BIBO 安定である。<InlineMath math="u = H" /> のとき <InlineMath math="y = 1 - e^{-t}" /> であり、この定数は最良である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -55,11 +55,11 @@ export default function LaplaceControlSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>(c) <InlineMath math="\Rightarrow" /> (b)</b>：<InlineMath math="g(t) = \sum_k(\text{多項式})\,e^{s_kt}" /> である（Proposition 6.3-1 の証明）。<InlineMath math="-\delta = \max_k\mathrm{Re}\,s_k < 0" /> とすると、<InlineMath math="|g(t)| \le Ce^{-\delta t/2}" /> となる定数 <InlineMath math="C" /> があり、<InlineMath math="g" /> は可積分である。</p>
-                <p><b>(b) <InlineMath math="\Rightarrow" /> (a)</b>：<InlineMath math="|y(t)| \le \int_0^t|g(t - \tau)||u(\tau)|d\tau \le \|g\|_1\sup|u|" /> である。</p>
+                <p><b>(c) <InlineMath math="\Rightarrow" /> (b)</b>：<InlineMath math="\displaystyle g(t) = \sum_k(\text{多項式})\,e^{s_kt}" /> である（Proposition 6.3-1 の証明）。<InlineMath math="-\delta = \max_k\mathrm{Re}\,s_k < 0" /> とすると、<InlineMath math="|g(t)| \le Ce^{-\delta t/2}" /> となる定数 <InlineMath math="C" /> があり、<InlineMath math="g" /> は可積分である。</p>
+                <p><b>(b) <InlineMath math="\Rightarrow" /> (a)</b>：<InlineMath math="\displaystyle |y(t)| \le \int_0^t|g(t - \tau)||u(\tau)|d\tau \le \|g\|_1\sup|u|" /> である。</p>
                 <p><b>(a) <InlineMath math="\Rightarrow" /> (b)</b>：BIBO 安定の定数を <InlineMath math="C" /> とし、<InlineMath math="T > 0" /> を固定する。<InlineMath math="g" /> は恒等的に 0 でない限り（そのとき (b) は自明）、<InlineMath math="[0, T]" /> に有限個の零点しか持たない（指数多項式なので、一致の定理による）。<InlineMath math="0 \le \tau \le T" /> で <InlineMath math="u(\tau) = \overline{g(T - \tau)}/|g(T - \tau)|" />（零点では 0）、<InlineMath math="\tau > T" /> で <InlineMath math="u = 0" /> とおくと、<InlineMath math="u" /> は区分的に連続で <InlineMath math="|u| \le 1" /> であり</p>
                 <BlockMath math="y(T) = \int_0^Tg(T - \tau)u(\tau)\,d\tau = \int_0^T|g(t)|\,dt" />
-                <p>となる。よって <InlineMath math="\int_0^T|g| \le C" /> であり、<InlineMath math="T \to \infty" /> として <InlineMath math="\|g\|_1 \le C" /> を得る。</p>
+                <p>となる。よって <InlineMath math="\displaystyle \int_0^T|g| \le C" /> であり、<InlineMath math="T \to \infty" /> として <InlineMath math="\|g\|_1 \le C" /> を得る。</p>
                 <p><b>(b) <InlineMath math="\Rightarrow" /> (c)</b>：<InlineMath math="g \in L^1" /> ならば <InlineMath math="\mathcal{L}[g]" /> は <InlineMath math="\mathrm{Re}\,s \ge 0" /> で絶対収束し、<InlineMath math="|\mathcal{L}[g](s)| \le \|g\|_1" /> であり、<InlineMath math="\mathrm{Re}\,s > 0" /> で正則である（Theorem 6.1-1）。<InlineMath math="G" /> の極を除いた右半平面 <InlineMath math="D" /> は連結な開集合で、<InlineMath math="\mathcal{L}[g]" /> と <InlineMath math="G" /> は <InlineMath math="\mathrm{Re}\,s" /> が十分大きいところで一致するので、一致の定理（3-2 複素解析I）より <InlineMath math="D" /> 全体で一致する。もし極 <InlineMath math="s_k" /> が <InlineMath math="\mathrm{Re}\,s_k \ge 0" /> を満たすなら、<InlineMath math="s = s_k + \varepsilon" />（<InlineMath math="\varepsilon > 0" /> は小さい実数）は <InlineMath math="D" /> に属し、<InlineMath math="\varepsilon \to 0" /> で <InlineMath math="|G(s)| \to \infty" /> となるが、これは <InlineMath math="|G(s)| = |\mathcal{L}[g](s)| \le \|g\|_1" /> に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>

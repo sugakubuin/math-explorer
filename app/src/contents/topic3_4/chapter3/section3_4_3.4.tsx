@@ -14,7 +14,7 @@ export default function PlancherelTheoremSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">等長性と <InlineMath math="L^2" /> への拡張</h2>
 
             <p className="leading-relaxed">
-                この節では <InlineMath math="\|f\|_2 = \left(\int_{\mathbb{R}}|f|^2dx\right)^{1/2}" />、<InlineMath math="\langle f, g \rangle = \int_{\mathbb{R}}f\bar{g}\,dx" /> とします（正規化の定数は付けません）。
+                この節では <InlineMath math="\displaystyle \|f\|_2 = \left(\int_{\mathbb{R}}|f|^2dx\right)^{1/2}" />、<InlineMath math="\displaystyle \langle f, g \rangle = \int_{\mathbb{R}}f\bar{g}\,dx" /> とします（正規化の定数は付けません）。
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 3.4-1 (<InlineMath math="L^1 \cap L^2" /> 上の等長性)</span>}>
@@ -40,7 +40,7 @@ export default function PlancherelTheoremSection() {
             <ContentBox type="example" title="Example 3.4-1 (sinc 関数の2乗積分)">
                 <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\|f\|_2^2 = 2" />、<InlineMath math="\hat{f}(\xi) = 2\sin\xi/\xi" /> である。Theorem 3.4-1 より</p>
                 <BlockMath math="\int_{-\infty}^{\infty}\frac{4\sin^2\xi}{\xi^2}\,d\xi = 2\pi\cdot 2" />
-                <p>なので、<InlineMath math="\int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^2d\xi = \pi" /> である。<InlineMath math="\hat{f}" /> は可積分でない（Example 3.2-5）が、2乗可積分である。</p>
+                <p>なので、<InlineMath math="\displaystyle \int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^2d\xi = \pi" /> である。<InlineMath math="\hat{f}" /> は可積分でない（Example 3.2-5）が、2乗可積分である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -50,7 +50,7 @@ export default function PlancherelTheoremSection() {
             <ContentBox type="theorem" title="Theorem 3.4-2 (プランシュレルの定理)">
                 <p><InlineMath math="L^1 \cap L^2" /> 上で <InlineMath math="f \mapsto \hat{f}" /> に一致する有界線形写像 <InlineMath math="\mathcal{F} : L^2(\mathbb{R}) \to L^2(\mathbb{R})" /> がただ1つ存在し、次が成り立つ。</p>
                 <p>(1) すべての <InlineMath math="f \in L^2" /> で <InlineMath math="\|\mathcal{F}f\|_2^2 = 2\pi\|f\|_2^2" /> である。</p>
-                <p>(2) <InlineMath math="\mathcal{F}f" /> は打ち切り積分 <InlineMath math="\int_{-R}^{R}f(x)e^{-ix\xi}dx" /> の <InlineMath math="R \to \infty" /> での <InlineMath math="L^2" /> 極限である。</p>
+                <p>(2) <InlineMath math="\mathcal{F}f" /> は打ち切り積分 <InlineMath math="\displaystyle \int_{-R}^{R}f(x)e^{-ix\xi}dx" /> の <InlineMath math="R \to \infty" /> での <InlineMath math="L^2" /> 極限である。</p>
                 <p>(3) <InlineMath math="\mathcal{F}" /> は全単射であり、逆写像は <InlineMath math="(\mathcal{F}^{-1}g)(x) = \frac{1}{2\pi}(\mathcal{F}g)(-x)" /> で与えられる。<InlineMath math="g \in L^1 \cap L^2" /> では <InlineMath math="\mathcal{F}^{-1}g = \check{g}" /> である。</p>
                 <p>(4) <InlineMath math="(\mathcal{F}\mathcal{F}f)(x) = 2\pi f(-x)" /> である。</p>
             </ContentBox>
@@ -70,7 +70,7 @@ export default function PlancherelTheoremSection() {
             <ContentBox type="example" title="Example 3.4-2 (sinc 関数のフーリエ変換)">
                 <p><InlineMath math="s(x) = \sin x/x" /> は <InlineMath math="L^2" /> に属するが <InlineMath math="L^1" /> には属さない（Example 3.4-1、Example 3.2-5）。<InlineMath math="f = \mathbf{1}_{[-1,1]}" /> は <InlineMath math="L^1 \cap L^2" /> に属し、<InlineMath math="\mathcal{F}f = 2s" /> である。Theorem 3.4-2 (4) より</p>
                 <BlockMath math="\begin{aligned} \mathcal{F}(2s)(\xi) &= \mathcal{F}\mathcal{F}f(\xi) \\ &= 2\pi\mathbf{1}_{[-1,1]}(-\xi) = 2\pi\mathbf{1}_{[-1,1]}(\xi) \end{aligned}" />
-                <p>なので、<InlineMath math="\mathcal{F}s = \pi\mathbf{1}_{[-1,1]}" />（ほとんど至るところ）である。Theorem 3.4-2 (2) により、これは打ち切り積分 <InlineMath math="\int_{-R}^{R}\frac{\sin x}{x}e^{-ix\xi}dx" /> の <InlineMath math="L^2" /> 極限である。</p>
+                <p>なので、<InlineMath math="\mathcal{F}s = \pi\mathbf{1}_{[-1,1]}" />（ほとんど至るところ）である。Theorem 3.4-2 (2) により、これは打ち切り積分 <InlineMath math="\displaystyle \int_{-R}^{R}\frac{\sin x}{x}e^{-ix\xi}dx" /> の <InlineMath math="L^2" /> 極限である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -95,7 +95,7 @@ export default function PlancherelTheoremSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>内積は分極恒等式 <InlineMath math="\langle f, g \rangle = \frac{1}{4}\sum_{k=0}^{3}i^k\|f + i^kg\|_2^2" /> によりノルムで表される。<InlineMath math="\mathcal{F}" /> は線形なので <InlineMath math="\mathcal{F}(f + i^kg) = \mathcal{F}f + i^k\mathcal{F}g" /> であり、Theorem 3.4-2 (1) を各項に適用すると <InlineMath math="\langle\mathcal{F}f, \mathcal{F}g\rangle = 2\pi\langle f, g \rangle" /> を得る。</p>
+                <p>内積は分極恒等式 <InlineMath math="\displaystyle \langle f, g \rangle = \frac{1}{4}\sum_{k=0}^{3}i^k\|f + i^kg\|_2^2" /> によりノルムで表される。<InlineMath math="\mathcal{F}" /> は線形なので <InlineMath math="\mathcal{F}(f + i^kg) = \mathcal{F}f + i^k\mathcal{F}g" /> であり、Theorem 3.4-2 (1) を各項に適用すると <InlineMath math="\langle\mathcal{F}f, \mathcal{F}g\rangle = 2\pi\langle f, g \rangle" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -104,15 +104,15 @@ export default function PlancherelTheoremSection() {
             </p>
 
             <ContentBox type="example" title="Example 3.4-3 (内積版による積分の計算)">
-                <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" />、<InlineMath math="g(x) = e^{-|x|}" /> とする。<InlineMath math="\langle f, g \rangle = \int_{-1}^{1}e^{-|x|}dx = 2(1 - e^{-1})" /> である。変換は <InlineMath math="2\sin\xi/\xi" /> と <InlineMath math="2/(1 + \xi^2)" />（どちらも実数値）なので、Corollary 3.4-1 より</p>
+                <p><InlineMath math="f = \mathbf{1}_{[-1,1]}" />、<InlineMath math="g(x) = e^{-|x|}" /> とする。<InlineMath math="\displaystyle \langle f, g \rangle = \int_{-1}^{1}e^{-|x|}dx = 2(1 - e^{-1})" /> である。変換は <InlineMath math="2\sin\xi/\xi" /> と <InlineMath math="2/(1 + \xi^2)" />（どちらも実数値）なので、Corollary 3.4-1 より</p>
                 <BlockMath math="4\int_{-\infty}^{\infty}\frac{\sin\xi}{\xi(1 + \xi^2)}\,d\xi = 2\pi\cdot 2(1 - e^{-1})" />
-                <p>となり、<InlineMath math="\int_{-\infty}^\infty\frac{\sin\xi}{\xi(1 + \xi^2)}\,d\xi = \pi(1 - e^{-1})" /> を得る。</p>
+                <p>となり、<InlineMath math="\displaystyle \int_{-\infty}^\infty\frac{\sin\xi}{\xi(1 + \xi^2)}\,d\xi = \pi(1 - e^{-1})" /> を得る。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.4-4 (sinc 関数の4乗積分)">
-                <p><InlineMath math="T = \mathbf{1}_{[-1,1]} * \mathbf{1}_{[-1,1]}" /> は <InlineMath math="T(x) = \max(2 - |x|, 0)" /> であり（Example 3.3-1 と同様）、畳み込み定理から <InlineMath math="\hat{T}(\xi) = 4\sin^2\xi/\xi^2" /> である。<InlineMath math="\|T\|_2^2 = 2\int_0^2(2 - x)^2dx = \frac{16}{3}" /> なので、Theorem 3.4-1 より</p>
+                <p><InlineMath math="T = \mathbf{1}_{[-1,1]} * \mathbf{1}_{[-1,1]}" /> は <InlineMath math="T(x) = \max(2 - |x|, 0)" /> であり（Example 3.3-1 と同様）、畳み込み定理から <InlineMath math="\hat{T}(\xi) = 4\sin^2\xi/\xi^2" /> である。<InlineMath math="\displaystyle \|T\|_2^2 = 2\int_0^2(2 - x)^2dx = \frac{16}{3}" /> なので、Theorem 3.4-1 より</p>
                 <BlockMath math="16\int_{-\infty}^{\infty}\frac{\sin^4\xi}{\xi^4}\,d\xi = 2\pi\cdot\frac{16}{3}" />
-                <p>となり、<InlineMath math="\int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^4d\xi = \frac{2\pi}{3}" /> を得る。</p>
+                <p>となり、<InlineMath math="\displaystyle \int_{-\infty}^\infty\left(\frac{\sin\xi}{\xi}\right)^4d\xi = \frac{2\pi}{3}" /> を得る。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

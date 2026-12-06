@@ -6,112 +6,111 @@ export default function IrreducibleAndPrimeElements() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                本章では、整数が「素数のかけ算に一意に分解できる」という性質（素因数分解のの一意性）を一般化した「一意分解整域（UFD）」について学びます。その準備として、整域における「これ以上分解できない元」を表す 2 つの概念、「素元」と「既約元」の違いを明確にしておきましょう。
+                整数の素数には 2 つの特徴づけがあります。「それ以上分解できない」ことと、「積を割り切るなら因子のどちらかを割り切る」ことです。整数ではこの 2 つは同値ですが、一般の整域では異なる概念になります。この節では前者を既約元、後者を素元として定義し、PID では両者が一致することを示します。以下、<InlineMath math="D" /> は整域とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">素元と既約元の定義の比較</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">既約元と素元の定義</h2>
 
             <p className="leading-relaxed">
-                第6章の PID の節でも触れましたが、改めて一般の整域における素元と既約元の定義と、その包含関係について確認します。
+                単元はどの元も割り切るので、分解の議論からは除外します。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.1-1 (素元)">
-                <p>
-                    整域 <InlineMath math="D" /> の元 <InlineMath math="p" />（<InlineMath math="0" /> でなく単元でもない）が<b>素元（prime element）</b>であるとは、イデアル <InlineMath math="(p)" /> が素イデアルであること、すなわち
-                </p>
-                <BlockMath math="p \mid ab \implies p \mid a \text{ または } p \mid b" />
-                <p>
-                    が成立することである。
-                </p>
+            <ContentBox type="definition" title="Definition 7.1-1 (既約元)">
+                <p>整域 <InlineMath math="D" /> の元 <InlineMath math="p" /> が <InlineMath math="0" /> でも単元でもなく、<InlineMath math="p = ab" /> ならば <InlineMath math="a" /> または <InlineMath math="b" /> が単元であるとき、<InlineMath math="p" /> を<b>既約元</b>（irreducible element）という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-1 (既約元の例)">
+                <p><InlineMath math="\mathbb{Z}" /> の既約元は <InlineMath math="\pm p" />（<InlineMath math="p" /> は素数）である。<InlineMath math="\mathbb{R}[x]" /> の <InlineMath math="x^2 + 1" /> は既約元である。実際、<InlineMath math="x^2 + 1 = fg" /> で <InlineMath math="f, g" /> が単元（<InlineMath math="0" /> でない定数）でなければ、ともに 1 次式となり、<InlineMath math="x^2 + 1" /> は実数の根をもつことになるが、これは誤りである。</p>
+                <p className="mt-2"><InlineMath math="\mathbb{Z}[i]" /> では <InlineMath math="2 = (1 + i)(1 - i)" /> で、<InlineMath math="1 \pm i" /> はノルム 2 なので単元でない。よって <InlineMath math="2" /> は <InlineMath math="\mathbb{Z}" /> では既約だが、<InlineMath math="\mathbb{Z}[i]" /> では既約でない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                一方で、「それ以上砕けない（自明な分解しか持たない）」ことを表すのが既約元です。一般の整域においては、「素元ならば既約元」という一方向の関係だけが常に成り立ちます。
+                素数のもう 1 つの性質を、素イデアルの言葉を使って定義します。
+            </p>
+
+            <ContentBox type="definition" title="Definition 7.1-2 (素元)">
+                <p>整域 <InlineMath math="D" /> の <InlineMath math="0" /> でない元 <InlineMath math="p" /> について、<InlineMath math="(p)" /> が素イデアルであるとき、<InlineMath math="p" /> を<b>素元</b>（prime element）という。すなわち、<InlineMath math="p" /> が <InlineMath math="0" /> でも単元でもなく、<InlineMath math="p \mid ab" /> ならば <InlineMath math="p \mid a" /> または <InlineMath math="p \mid b" /> であることをいう。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-2 (整数の素元)">
+                <p>素数 <InlineMath math="p" /> について <InlineMath math="(p) = p\mathbb{Z}" /> は素イデアルなので（Example 3.1-1）、<InlineMath math="\pm p" /> は <InlineMath math="\mathbb{Z}" /> の素元である。<InlineMath math="6" /> は <InlineMath math="6 \mid 2 \cdot 3" /> だが <InlineMath math="6 \nmid 2" />、<InlineMath math="6 \nmid 3" /> なので素元でない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                素元は常に既約元です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.1-1 (素元は既約元)">
-                <p>
-                    整域において、素元は必ず既約元である。しかし、逆（既約元ならば素元）は一般には成立しない。
-                </p>
+                <p>整域 <InlineMath math="D" /> の素元は既約元である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="p" /> を素元とし、<InlineMath math="p = ab" /> と分解できたとする。このとき <InlineMath math="p \mid ab" /> である。
-                </p>
-                <p>
-                    素元の定義より、<InlineMath math="p \mid a" /> または <InlineMath math="p \mid b" /> が成り立つ。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <InlineMath math="p \mid a" /> のとき、ある元 <InlineMath math="c" /> が存在して <InlineMath math="a = pc" /> と書ける。<br />
-                        これを元の式に代入すると <InlineMath math="p = pcb" /> となる。<InlineMath math="p \neq 0" /> であり、整域なので消去法則が適用でき、<InlineMath math="1 = cb" /> を得る。<br />
-                        したがって <InlineMath math="b" /> は単元である。
-                    </li>
-                    <li>
-                        <InlineMath math="p \mid b" /> のときも同様の議論により、<InlineMath math="a" /> が単元であることがわかる。
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    以上より、<InlineMath math="p = ab" /> と書けば必ず <InlineMath math="a" /> または <InlineMath math="b" /> が単元となるため、<InlineMath math="p" /> は既約元の定義を満たす。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="p" /> を素元とし、<InlineMath math="p = ab" /> とする。<InlineMath math="p \mid ab" /> なので <InlineMath math="p \mid a" /> または <InlineMath math="p \mid b" /> である。<InlineMath math="p \mid a" /> として <InlineMath math="a = pc" /> と書くと、<InlineMath math="p = pcb" /> である。<InlineMath math="p \neq 0" /> なので消去法則より <InlineMath math="cb = 1" /> となり、<InlineMath math="b" /> は単元である。<InlineMath math="p \mid b" /> の場合も同様に <InlineMath math="a" /> が単元である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                では、逆が成り立たない（つまり「既約元だが素元ではない」）例を見てみましょう。このような元が存在する環では、素因数分解の一意性が崩れてしまいます。
+                逆は一般には成り立ちません。ノルムを使って、既約だが素元でない例を作ります。
             </p>
 
-            <ContentBox type="example" title={<span>Example 7.1-1 (<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> での反例)</span>}>
-                <p>
-                    環 <InlineMath math="\mathbb{Z}[\sqrt{-5}] = \{ a + b\sqrt{-5} \mid a, b \in \mathbb{Z} \}" /> を考える。この環において、元 <InlineMath math="p = 2+\sqrt{-5}" /> を取り上げる。
-                </p>
-                <p>
-                    この環のノルムを <InlineMath math="N(a+b\sqrt{-5}) = a^2 + 5b^2" /> と定義する。<InlineMath math="N(p) = 2^2 + 5(1)^2 = 9" /> である。<br />
-                    もし <InlineMath math="p" /> が非自明に分解できるなら、ノルムが <InlineMath math="3" /> となる元が必要だが、<InlineMath math="a^2 + 5b^2 = 3" /> を満たす整数 <InlineMath math="a, b" /> は存在しない。したがって <InlineMath math="p" /> はこれ以上分解できない<b>既約元</b>である。
-                </p>
-                <p>
-                    一方で、<InlineMath math="9" /> という数を 2 通りの方法で分解してみる。
-                </p>
-                <BlockMath math="9 = 3 \cdot 3 = (2+\sqrt{-5})(2-\sqrt{-5})" />
-                <p>
-                    この式から、<InlineMath math="p = 2+\sqrt{-5}" /> は積 <InlineMath math="3 \cdot 3" /> を割り切る（<InlineMath math="p \mid 9" />）ことがわかる。もし <InlineMath math="p" /> が素元ならば、<InlineMath math="p \mid 3" /> とならなければならない。
-                </p>
-                <p>
-                    しかし、<InlineMath math="N(p) = 9" /> と <InlineMath math="N(3) = 9" /> であり、単元倍を除いて一致するはずだが、<InlineMath math="p" /> と <InlineMath math="3" /> は明らかに単元倍の関係にはない。よって <InlineMath math="p \nmid 3" /> である。<br />
-                    （<InlineMath math="p \mid 3 \implies 3 = p \cdot x \implies N(3) = N(p)N(x) \implies 9 = 9 \cdot N(x) \implies N(x) = 1" /> となるが、ノルム 1 の単元は <InlineMath math="\pm 1" /> のみであり、<InlineMath math="3 \neq \pm(2+\sqrt{-5})" /> である。）
-                </p>
-                <p>
-                    よって、<InlineMath math="p = 2+\sqrt{-5}" /> は既約元であるが素元ではない。
-                </p>
+            <ContentBox type="example" title={<span>Example 7.1-3 (<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> の <InlineMath math="2" />)</span>}>
+                <p><InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> でノルム <InlineMath math="N(a + b\sqrt{-5}) = a^2 + 5b^2" /> を使う。単元はノルム 1 の元 <InlineMath math="\pm 1" /> である。</p>
+                <p className="mt-2"><b>既約であること。</b><InlineMath math="2 = \alpha\beta" /> なら <InlineMath math="4 = N(\alpha)N(\beta)" /> である。<InlineMath math="a^2 + 5b^2 = 2" /> は解をもたないので <InlineMath math="N(\alpha) = 1" /> または <InlineMath math="N(\beta) = 1" />、すなわち <InlineMath math="\alpha" /> か <InlineMath math="\beta" /> は単元である。</p>
+                <p className="mt-2"><b>素元でないこと。</b></p>
+                <BlockMath math="(1 + \sqrt{-5})(1 - \sqrt{-5}) = 6 = 2 \cdot 3" />
+                <p>なので <InlineMath math="2 \mid (1 + \sqrt{-5})(1 - \sqrt{-5})" /> である。しかし <InlineMath math="(1 \pm \sqrt{-5})/2" /> は <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> に属さないので、<InlineMath math="2 \nmid 1 \pm \sqrt{-5}" /> である。よって <InlineMath math="2" /> は素元でない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">UFD における既約元の素元性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">PID で既約元と素元が一致すること</h2>
 
             <p className="leading-relaxed">
-                先ほどの例は、素因数分解の一意性が崩れる環の典型的な例でした。逆に言えば、分解が一意であるような環（UFD）においては、既約元は必ず素元としての性質を持つことになります。
+                PID では、既約元の生成するイデアルが極大になるので、既約元と素元が一致します。
             </p>
 
-            <ContentBox type="remark" title="Remark (UFD では既約元が素元になる)">
-                <p>
-                    次節で定義する一意分解整域（UFD）においては、既約元と素元は完全に一致します（Theorem 7.2-1 で証明します）。
-                </p>
-                <p>
-                    Example 7.1-1 で挙げた <InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> が UFD でない理由は、まさに「一意でない分解（<InlineMath math="3 \cdot 3 = (2+\sqrt{-5})(2-\sqrt{-5})" />）が存在する」からであり、これは「既約元が素元にならない」ことと表裏一体の関係にあります。この現象は整数論の深い話題（イデアル類群など）へとつながっていきます（4-16 整数論II などを参照）。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.1-1 (PID の既約元)">
+                <p>PID <InlineMath math="D" /> の元 <InlineMath math="p" /> について、次は同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="p" /> は既約元である。</p>
+                <p className="mt-2">(2) <InlineMath math="(p)" /> は <InlineMath math="(0)" /> でない極大イデアルである。</p>
+                <p className="mt-2">(3) <InlineMath math="p" /> は素元である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\Rightarrow" /> (2)：<InlineMath math="p" /> は単元でないので <InlineMath math="(p) \neq D" />、<InlineMath math="p \neq 0" /> より <InlineMath math="(p) \neq (0)" /> である。<InlineMath math="(p) \subset (a)" /> とすると <InlineMath math="p = ab" /> と書ける。既約性より <InlineMath math="a" /> が単元なら <InlineMath math="(a) = D" />、<InlineMath math="b" /> が単元なら <InlineMath math="(a) = (p)" /> である。よって <InlineMath math="(p)" /> は極大である。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (3)：極大イデアルは素イデアルである（Corollary 3.2-1）。</p>
+                <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (1)：Proposition 7.1-1 である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ガウス整数環は PID なので（Corollary 6.2-1）、既約性を確かめれば素元であることが分かります。
+            </p>
+
+            <ContentBox type="example" title={<span>Example 7.1-4 (<InlineMath math="\mathbb{Z}[i]" /> の素元)</span>}>
+                <p><InlineMath math="1 + i" /> はノルムが素数 2 なので、<InlineMath math="1 + i = \alpha\beta" /> なら <InlineMath math="N(\alpha)" /> か <InlineMath math="N(\beta)" /> が 1 となり、既約元である。<InlineMath math="3" /> は、<InlineMath math="3 = \alpha\beta" /> で単元でない因子があればノルムが 3 の元が存在するが、<InlineMath math="a^2 + b^2 = 3" /> は解をもたないので、既約元である。Theorem 7.1-1 より <InlineMath math="1 + i" /> と <InlineMath math="3" /> は素元であり、<InlineMath math="\mathbb{Z}[i]/(1 + i)" /> と <InlineMath math="\mathbb{Z}[i]/(3)" /> は体である（Example 6.3-4 と一致する）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                既約元と素元の違いは、素因数分解の一意性と直結しています。
+            </p>
+
+            <ContentBox type="remark" title="既約元と素元の違いがもたらすもの">
+                <p>Example 7.1-3 の等式 <InlineMath math="6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})" /> では、4 つの因子はいずれも既約元です（ノルムで確かめられます）。したがって <InlineMath math="6" /> は本質的に異なる 2 通りの既約元の積に分解されます。次節で見るように、素因数分解の一意性は「既約元がすべて素元である」ことと同値です。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="p \mid ab \implies p \mid a \text{ または } p \mid b" /> を満たす元を<b>素元</b>と呼ぶ。</li>
-                    <li>自明な分解しか持たない（<InlineMath math="p=ab \implies a \text{ か } b \text{ が単元}" />）元を<b>既約元</b>と呼ぶ。</li>
-                    <li>一般の整域では「素元ならば既約元」であるが、その逆は成り立たない（例：<InlineMath math="\mathbb{Z}[\sqrt{-5}]" />）。</li>
+                    <li>既約元は、単元以外の因子に分解できない <InlineMath math="0" /> でも単元でもない元である。</li>
+                    <li>素元は、<InlineMath math="(p)" /> が <InlineMath math="0" /> でない素イデアルとなる元、すなわち <InlineMath math="p \mid ab \Rightarrow p \mid a" /> または <InlineMath math="p \mid b" /> を満たす元である。</li>
+                    <li>整域では素元は既約元であるが、逆は成り立たない（<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> の <InlineMath math="2" />）。</li>
+                    <li>PID では、既約元、素元、極大イデアルの生成元は一致する。</li>
                 </ul>
             </ContentBox>
         </section>

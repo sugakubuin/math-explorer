@@ -24,7 +24,7 @@ export default function L2HilbertSpace() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.6-1 (正規直交系)">
-                <p><InlineMath math="L^2([0, 1])" /> で <InlineMath math="e_n(x) = e^{2\pi i n x}" />（<InlineMath math="n \in \mathbb{Z}" />）とする。<InlineMath math="e_m \overline{e_n} = e^{2\pi i (m - n)x}" /> なので、<InlineMath math="m = n" /> ならば <InlineMath math="\langle e_n, e_n \rangle = \int_0^1 1 \, dx = 1" /> である。<InlineMath math="m \neq n" /> ならば、<InlineMath math="k = m - n \neq 0" /> として</p>
+                <p><InlineMath math="L^2([0, 1])" /> で <InlineMath math="e_n(x) = e^{2\pi i n x}" />（<InlineMath math="n \in \mathbb{Z}" />）とする。<InlineMath math="e_m \overline{e_n} = e^{2\pi i (m - n)x}" /> なので、<InlineMath math="m = n" /> ならば <InlineMath math="\displaystyle \langle e_n, e_n \rangle = \int_0^1 1 \, dx = 1" /> である。<InlineMath math="m \neq n" /> ならば、<InlineMath math="k = m - n \neq 0" /> として</p>
                 <BlockMath math="\langle e_m, e_n \rangle = \Bigl[\frac{e^{2\pi i k x}}{2\pi i k}\Bigr]_0^1 = \frac{1 - 1}{2\pi i k} = 0" />
                 <p>である。よって <InlineMath math="\langle e_m, e_n \rangle = \delta_{mn}" />（クロネッカーのデルタ）であり、<InlineMath math="\{e_n\}" /> は<b>正規直交系</b>である。</p>
             </ContentBox>
@@ -88,7 +88,7 @@ export default function L2HilbertSpace() {
             </p>
 
             <ContentBox type="example" title="Example 4.6-3 (定数関数への射影)">
-                <p><InlineMath math="L^2([0, 1])" /> の定数関数全体 <InlineMath math="M" /> は1次元の部分空間であり、閉である。<InlineMath math="f(x) = x" /> の射影 <InlineMath math="g = c" /> は、<InlineMath math="f - c \perp 1" />、すなわち <InlineMath math="\int_0^1 (x - c) \, dx = 1/2 - c = 0" /> から <InlineMath math="c = 1/2" />（<InlineMath math="f" /> の平均値）である。実際 <InlineMath math="\|x - c\|_2^2 = 1/3 - c + c^2" /> は <InlineMath math="c = 1/2" /> で最小値 <InlineMath math="1/12" /> をとる。</p>
+                <p><InlineMath math="L^2([0, 1])" /> の定数関数全体 <InlineMath math="M" /> は1次元の部分空間であり、閉である。<InlineMath math="f(x) = x" /> の射影 <InlineMath math="g = c" /> は、<InlineMath math="f - c \perp 1" />、すなわち <InlineMath math="\displaystyle \int_0^1 (x - c) \, dx = 1/2 - c = 0" /> から <InlineMath math="c = 1/2" />（<InlineMath math="f" /> の平均値）である。実際 <InlineMath math="\|x - c\|_2^2 = 1/3 - c + c^2" /> は <InlineMath math="c = 1/2" /> で最小値 <InlineMath math="1/12" /> をとる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -118,7 +118,7 @@ export default function L2HilbertSpace() {
             </p>
 
             <ContentBox type="example" title="Example 4.6-4 (積分汎関数の表現)">
-                <p><InlineMath math="L^2([0, 1])" /> 上の <InlineMath math="\Phi(f) = \int_0^{1/2} f \, dx" /> は線形であり、<InlineMath math="g = \mathbf{1}_{[0, 1/2]}" /> とすると</p>
+                <p><InlineMath math="L^2([0, 1])" /> 上の <InlineMath math="\displaystyle \Phi(f) = \int_0^{1/2} f \, dx" /> は線形であり、<InlineMath math="g = \mathbf{1}_{[0, 1/2]}" /> とすると</p>
                 <BlockMath math="\Phi(f) = \int_0^1 f \, \overline{g} \, dx = \langle f, g \rangle" />
                 <p>である。Theorem 4.6-3 より <InlineMath math="\|\Phi\| = \|g\|_2 = (1/2)^{1/2} = 1/\sqrt{2}" /> である。実際、コーシー＝シュワルツの不等式より <InlineMath math="|\Phi(f)| \le \|f\|_2/\sqrt{2}" /> であり、<InlineMath math="f = g" /> のとき <InlineMath math="\Phi(g) = 1/2 = \|g\|_2 / \sqrt{2}" /> で等号が成り立つ。</p>
             </ContentBox>

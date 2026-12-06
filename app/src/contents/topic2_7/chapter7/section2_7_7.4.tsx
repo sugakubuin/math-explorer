@@ -104,7 +104,9 @@ export default function PeriodicContinuedFractions() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.4-3 (周期連分数)">
-                <p>無限単純連分数 <InlineMath math="[a_0; a_1, a_2, \ldots]" /> について、ある <InlineMath math="k \geq 0" /> と <InlineMath math="l \geq 1" /> が存在して、<InlineMath math="n \geq k" /> のすべてで <InlineMath math="a_{n+l} = a_n" /> が成り立つとき、<b>周期連分数（periodic continued fraction）</b>といい</p>
+                <p>無限単純連分数 <InlineMath math="[a_0; a_1, a_2, \ldots]" /> について、ある <InlineMath math="k \geq 0" /> と <InlineMath math="l \geq 1" /> が存在して、<InlineMath math="n \geq k" /> のすべてで</p>
+                <BlockMath math="a_{n+l} = a_n" />
+                <p>が成り立つとき、<b>周期連分数（periodic continued fraction）</b>といい</p>
                 <BlockMath math="[a_0; a_1, \ldots, a_{k-1}, \overline{a_k, \ldots, a_{k+l-1}}]" />
                 <p className="mt-2">と書く。このような <InlineMath math="l" /> のうち最小のものを<b>周期</b>という。<InlineMath math="k = 0" /> にとれるとき、すなわち最初から周期的なとき、<b>純周期（purely periodic）</b>であるという。</p>
 

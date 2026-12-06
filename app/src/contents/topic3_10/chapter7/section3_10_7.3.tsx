@@ -5,115 +5,144 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function GaloisSolvabilityTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                ガロア理論の最大の成果の一つが、方程式が「解の公式」を持つこと（代数的に解けること）と、その方程式のガロア群が「可解群」であることの完全な同値性を証明したことです。本節ではその可解性定理を定式化します。
+            <p className="leading-relaxed">
+                この節では、「方程式が冪根で解ける」ことを体の拡大の言葉で定義し、それがガロア群の可解性と同値であるというガロアの定理を証明します。証明の道具は 2 つの補題です。1 の冪根を添加する拡大と、1 の冪根を含む体に冪根を添加する拡大（クンマー拡大）は、どちらもガロア群がアーベル群になります。これにより、冪根の添加の列が、ガロア群の可解列と対応します。この節では、基礎体の標数を主に <InlineMath math="0" /> とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">根号による可解性の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">冪根拡大と 2 つの補題</h2>
 
-            <p>
-                「解の公式が存在する」という歴史的・直感的な概念を、体の拡大として厳密に数学的に定義します。
+            <p className="leading-relaxed">
+                解の公式で根を表すとは、係数から出発して四則演算と冪根を取る操作を繰り返し、根に到達することです。これを体の塔として定式化します。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.3-1 (根号拡大)">
-                <p>
-                    体の拡大 <InlineMath math="K/F" /> が<strong>根号拡大（radical extension / 冪根拡大）</strong>であるとは、体の中間体の列
-                </p>
-                <BlockMath math="F = F_0 \subset F_1 \subset \cdots \subset F_m = K" />
-                <p>
-                    が存在し、各ステップ <InlineMath math="F_{i+1} / F_i" /> がある元 <InlineMath math="\alpha_i" /> を用いて <InlineMath math="F_{i+1} = F_i(\alpha_i)" /> と書け、かつある整数 <InlineMath math="n_i \geq 1" /> に対して
-                </p>
-                <BlockMath math="\alpha_i^{n_i} \in F_i" />
-                <p>
-                    を満たすことである。つまり、各ステップは「下の体の元の <InlineMath math="n" /> 乗根（ルート）を添加する」という操作になっている。
-                </p>
+            <ContentBox type="definition" title="Definition 7.3-1 (冪根拡大)">
+                <p>体の拡大の列</p>
+                <BlockMath math="F = K_0 \subset K_1 \subset \cdots \subset K_m" />
+                <p>で、各 <InlineMath math="i" /> について <InlineMath math="K_i = K_{i-1}(a_i)" />、<InlineMath math="a_i^{n_i} \in K_{i-1}" />（<InlineMath math="n_i \geq 1" />）となるものを<b>冪根拡大の塔</b>といい、<InlineMath math="K_m/F" /> を<b>冪根拡大（radical extension）</b>という。<InlineMath math="f \in F[x]" /> の分解体が <InlineMath math="F" /> のある冪根拡大に含まれるとき、<InlineMath math="f" /> は<b>冪根で解ける（solvable by radicals）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 7.3-2 (根号によって解ける)">
-                <p>
-                    多項式 <InlineMath math="f \in F[x]" /> が<strong>根号によって解ける（solvable by radicals）</strong>とは、<InlineMath math="f" /> の分解体 <InlineMath math="E" /> が、ある <InlineMath math="F" /> 上の根号拡大 <InlineMath math="K" /> の部分体になること（<InlineMath math="E \subset K" />）である。
-                </p>
-                <p>
-                    これは直感的に、<InlineMath math="f(x)=0" /> のすべての解が、係数に対する四則演算と冪根（<InlineMath math="\sqrt[n]{\cdot}" />）を有限回組み合わせた数式で表現できることを意味する。
-                </p>
+            <ContentBox type="example" title="Example 7.3-1 (冪根で解ける方程式)">
+                <p>(1) <InlineMath math="\mathrm{char}\,F \neq 2" /> とし、<InlineMath math="f = x^2 + bx + c \in F[x]" /> とする。根は <InlineMath math="(-b \pm a)/2" />（<InlineMath math="a^2 = b^2 - 4c" />）なので、分解体は <InlineMath math="F(a)" /> で、<InlineMath math="F \subset F(a)" /> は冪根拡大の塔である。これが 2 次方程式の解の公式の内容である。</p>
+                <p className="mt-2">(2) <InlineMath math="x^3 - 2 \in \mathbb{Q}[x]" /> の分解体 <InlineMath math="\mathbb{Q}(\omega, \sqrt[3]{2})" /> について、</p>
+                <BlockMath math="\mathbb{Q} \subset \mathbb{Q}(\omega) \subset \mathbb{Q}(\omega, \sqrt[3]{2})" />
+                <p>は <InlineMath math="\omega^3 = 1 \in \mathbb{Q}" />、<InlineMath math="(\sqrt[3]{2})^3 = 2 \in \mathbb{Q}(\omega)" /> なので冪根拡大の塔である。よって <InlineMath math="x^3 - 2" /> は冪根で解ける。</p>
             </ContentBox>
 
-            <p>
-                2次から4次までの方程式は、歴史的に公式が発見されており、根号で解けることが知られています。
+            <p className="leading-relaxed">
+                1 つ目の補題は、1 の冪根の添加についてです。第 6 章の円分体の議論を、一般の基礎体で行います。
             </p>
 
-            <ContentBox type="example" title="Example 7.3-1 (2次・3次・4次方程式の可解性)">
-                <p>
-                    <strong>2次方程式：</strong> <InlineMath math="ax^2+bx+c=0" /> の解は <InlineMath math="x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}" /> である。<InlineMath math="\alpha = \sqrt{b^2-4ac}" /> とおけば、<InlineMath math="\alpha^2 = b^2-4ac \in \mathbb{Q}(a,b,c)" /> であり、1回の平方根の添加（根号拡大）で解を表現できている。
-                </p>
-                <p>
-                    <strong>3次方程式：</strong> 16世紀に発見された「カルダノの公式」は、係数の四則演算から出発し、平方根 <InlineMath math="\sqrt{\cdot}" /> を計算し、さらにその結果に対して立方根 <InlineMath math="\sqrt[3]{\cdot}" /> を計算することで解を表す。これは2段階の根号拡大に対応する。
-                </p>
-                <p>
-                    <strong>4次方程式：</strong> 「フェラーリの公式」により、3次方程式の解（分解方程式）を補助として用い、平方根と立方根の入れ子で表現できることが知られている。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-1 (1 の冪根の添加)">
+                <p><InlineMath math="\mathrm{char}\,F \nmid n" /> とし、<InlineMath math="\zeta" /> を <InlineMath math="F" /> のある拡大体における 1 の原始 <InlineMath math="n" /> 乗根とする。このとき <InlineMath math="F(\zeta)/F" /> はガロア拡大であり、<InlineMath math="\mathrm{Gal}(F(\zeta)/F)" /> は <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" /> の部分群と同型である。特にアーベル群である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x^n - 1" /> の微分 <InlineMath math="nx^{n-1}" /> は、<InlineMath math="n \neq 0" />（<InlineMath math="F" /> の中で）なので <InlineMath math="x^n - 1" /> と共通根をもたず、<InlineMath math="x^n - 1" /> は重根をもたない（Theorem 2.1-1）。その根は <InlineMath math="1, \zeta, \ldots, \zeta^{n-1}" /> であり、すべて <InlineMath math="F(\zeta)" /> に属するので、<InlineMath math="F(\zeta)" /> は分離多項式 <InlineMath math="x^n - 1" /> の分解体で、<InlineMath math="F(\zeta)/F" /> はガロア拡大である（Proposition 5.1-2）。</p>
+                <p className="mt-2"><InlineMath math="\sigma \in \mathrm{Gal}(F(\zeta)/F)" /> について、<InlineMath math="\sigma(\zeta)" /> も 1 の原始 <InlineMath math="n" /> 乗根なので、<InlineMath math="\sigma(\zeta) = \zeta^{a_\sigma}" />（<InlineMath math="a_\sigma \in (\mathbb{Z}/n\mathbb{Z})^\times" />）と書ける。</p>
+                <BlockMath math="\sigma\tau(\zeta) = \sigma(\zeta^{a_\tau}) = \zeta^{a_\sigma a_\tau}" />
+                <p>より <InlineMath math="\sigma \mapsto a_\sigma" /> は準同型であり、<InlineMath math="\sigma" /> は <InlineMath math="\sigma(\zeta)" /> で決まるので単射である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ガロア群が <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" /> 全体になるとは限りません。2 つの例で比べます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-2 (1 の 3 乗根の添加)">
+                <p>(1) <InlineMath math="F = \mathbb{Q}" />、<InlineMath math="n = 3" /> のとき、<InlineMath math="\omega" /> の最小多項式は <InlineMath math="x^2 + x + 1" /> で、<InlineMath math="\mathrm{Gal}(\mathbb{Q}(\omega)/\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z} \cong (\mathbb{Z}/3\mathbb{Z})^\times" /> である。</p>
+                <p className="mt-2">(2) <InlineMath math="F = \mathbb{F}_2" />、<InlineMath math="n = 3" /> のとき、<InlineMath math="x^2 + x + 1" /> は <InlineMath math="\mathbb{F}_2" /> に根をもたないので既約で、<InlineMath math="\mathbb{F}_2(\omega) = \mathbb{F}_4" /> である。ガロア群はフロベニウス写像 <InlineMath math="\omega \mapsto \omega^2" /> で生成される位数 2 の群で、やはり <InlineMath math="(\mathbb{Z}/3\mathbb{Z})^\times" /> と同型である。一方 <InlineMath math="F = \mathbb{F}_4" /> なら <InlineMath math="\omega \in F" /> で、ガロア群は自明な部分群になる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                2 つ目の補題は、1 の冪根を含む体の上で、冪根の添加と巡回拡大が対応することを述べます。逆向きの (2) の証明では、<b>ラグランジュの分解式</b>と呼ばれる元を、デデキントの補題を使って構成します。
+            </p>
+
+            <ContentBox type="lemma" title="Lemma 7.3-2 (クンマー拡大)">
+                <p><InlineMath math="\mathrm{char}\,F \nmid n" /> とし、<InlineMath math="F" /> は 1 の原始 <InlineMath math="n" /> 乗根 <InlineMath math="\zeta" /> を含むとする。</p>
+                <p className="mt-2">(1) <InlineMath math="a \in F^\times" /> とし、<InlineMath math="\alpha" /> を <InlineMath math="x^n - a" /> の根とする。このとき <InlineMath math="F(\alpha)/F" /> はガロア拡大で、ガロア群は位数が <InlineMath math="n" /> の約数の巡回群である。</p>
+                <p className="mt-2">(2) <InlineMath math="K/F" /> がガロア拡大で、<InlineMath math="\mathrm{Gal}(K/F)" /> が位数 <InlineMath math="n" /> の巡回群なら、<InlineMath math="K = F(\beta)" />、<InlineMath math="\beta^n \in F" /> となる <InlineMath math="\beta" /> がある。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\alpha \neq 0" /> なので、<InlineMath math="\zeta^k\alpha" />（<InlineMath math="k = 0, \ldots, n - 1" />）は相異なる <InlineMath math="n" /> 個の根で、すべて <InlineMath math="F(\alpha)" /> に属する。よって <InlineMath math="F(\alpha)" /> は分離多項式 <InlineMath math="x^n - a" /> の分解体で、<InlineMath math="F(\alpha)/F" /> はガロア拡大である。<InlineMath math="\sigma" /> をガロア群の元とすると <InlineMath math="\sigma(\alpha) = \zeta^{k_\sigma}\alpha" />（<InlineMath math="k_\sigma \in \mathbb{Z}/n\mathbb{Z}" />）と書け、<InlineMath math="\zeta \in F" /> は固定されるので</p>
+                <BlockMath math="\sigma\tau(\alpha) = \sigma(\zeta^{k_\tau}\alpha) = \zeta^{k_\sigma + k_\tau}\alpha" />
+                <p>である。よって <InlineMath math="\sigma \mapsto k_\sigma" /> は <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> への単射準同型であり、ガロア群は巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の部分群、すなわち位数が <InlineMath math="n" /> の約数の巡回群である。</p>
+                <p className="mt-2">(2) <InlineMath math="\sigma" /> を <InlineMath math="\mathrm{Gal}(K/F)" /> の生成元とする。<InlineMath math="\gamma \in K" /> に対し</p>
+                <BlockMath math="\beta = \sum_{i=0}^{n-1} \zeta^{-i}\sigma^i(\gamma)" />
+                <p>とおく（ラグランジュの分解式）。<InlineMath math="\mathrm{id}, \sigma, \ldots, \sigma^{n-1}" /> は相異なる準同型 <InlineMath math="K^\times \to K^\times" /> なので、デデキントの補題（Lemma 5.2-1）より、<InlineMath math="\beta \neq 0" /> となる <InlineMath math="\gamma" /> がとれる。<InlineMath math="\sigma(\zeta) = \zeta" />、<InlineMath math="\sigma^n = \mathrm{id}" />、<InlineMath math="\zeta^{-n} = 1" /> を使うと</p>
+                <BlockMath math="\begin{aligned} \sigma(\beta) &= \sum_{i=0}^{n-1} \zeta^{-i}\sigma^{i+1}(\gamma) \\ &= \zeta\sum_{i=0}^{n-1} \zeta^{-(i+1)}\sigma^{i+1}(\gamma) = \zeta\beta \end{aligned}" />
+                <p>である。よって <InlineMath math="\sigma^i(\beta) = \zeta^i\beta" /> で、これらは <InlineMath math="i = 0, \ldots, n - 1" /> で相異なるから、<InlineMath math="\beta" /> を固定するのは <InlineMath math="\mathrm{id}" /> だけである。ガロアの基本定理より <InlineMath math="F(\beta) = K^{\{\mathrm{id}\}} = K" /> である。また <InlineMath math="\sigma(\beta^n) = \zeta^n\beta^n = \beta^n" /> なので、<InlineMath math="\beta^n" /> はガロア群全体で固定され、<InlineMath math="\beta^n \in F" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                補題の (1) と (2) を、具体的な拡大で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 7.3-3 (クンマー拡大とラグランジュの分解式)">
+                <p>(1) <InlineMath math="F = \mathbb{Q}(\omega)" />、<InlineMath math="n = 3" />、<InlineMath math="a = 2" /> とすると、<InlineMath math="F(\sqrt[3]{2})/F" /> は次数 3 のガロア拡大で（Example 5.1-4 より <InlineMath math="[\mathbb{Q}(\omega, \sqrt[3]{2}) : \mathbb{Q}(\omega)] = 3" />）、ガロア群は <InlineMath math="\sqrt[3]{2} \mapsto \omega\sqrt[3]{2}" /> で生成される位数 3 の巡回群である。</p>
+                <p className="mt-2">(2) <InlineMath math="F = \mathbb{Q}" />、<InlineMath math="K = \mathbb{Q}(\sqrt{2})" />、<InlineMath math="n = 2" />、<InlineMath math="\zeta = -1" /> とし、<InlineMath math="\sigma" /> を <InlineMath math="\sqrt{2} \mapsto -\sqrt{2}" /> とする。<InlineMath math="\gamma = 1 + \sqrt{2}" /> とすると、分解式は</p>
+                <BlockMath math="\beta = \gamma - \sigma(\gamma) = (1 + \sqrt{2}) - (1 - \sqrt{2}) = 2\sqrt{2}" />
+                <p>で、<InlineMath math="K = \mathbb{Q}(\beta)" />、<InlineMath math="\beta^2 = 8 \in \mathbb{Q}" /> である。一方 <InlineMath math="\gamma = 1" /> とすると <InlineMath math="\beta = 0" /> となり、<InlineMath math="\gamma" /> の選び方が必要であることがわかる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガロアの可解性定理</h2>
 
-            <p>
-                この「根号拡大」という体の性質と、「可解群」という群の性質が、ガロアの基本定理を通じて完璧に一致することを示したのが以下の定理です。
+            <p className="leading-relaxed">
+                2 つの補題とガロアの基本定理を組み合わせると、この章の主定理が得られます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.3-1 (ガロアの可解性定理)">
-                <p>
-                    <InlineMath math="\mathrm{char}(F) = 0" /> とする。多項式 <InlineMath math="f \in F[x]" /> について、以下の2つは同値である。
-                </p>
-                <ol className="list-decimal list-inside mt-2 mb-2">
-                    <li>方程式 <InlineMath math="f(x)=0" /> は<strong>根号によって解ける</strong>。</li>
-                    <li><InlineMath math="f" /> のガロア群 <InlineMath math="\mathrm{Gal}(f/F)" /> は<strong>可解群</strong>である。</li>
-                </ol>
+                <p><InlineMath math="F" /> を標数 <InlineMath math="0" /> の体、<InlineMath math="f \in F[x]" /> を重根をもたない多項式とする。<InlineMath math="f" /> が冪根で解けるための必要十分条件は、<InlineMath math="\mathrm{Gal}(f)" /> が可解群であることである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （証明のアイデア・概略）<br />
-                    証明の要は、<strong>「冪根の添加（<InlineMath math="x^n - a = 0" /> の根の添加）」と「巡回拡大（ガロア群が巡回群になる拡大）」が本質的に同じものである</strong>という事実（クンマー理論）である。ただし、これには基礎体が「1の原始 <InlineMath math="n" /> 乗根 <InlineMath math="\zeta_n" /> を含んでいる」という条件が必要になる。
-                </p>
-                <p>
-                    （<InlineMath math="1 \Rightarrow 2" />：根号で解けるならガロア群は可解）<br />
-                    方程式が根号で解けるとし、その根号拡大の塔 <InlineMath math="F = F_0 \subset F_1 \subset \cdots \subset F_m = K" /> を考える。各ステップの冪根に対応する 1 の原始 <InlineMath math="n" /> 乗根たちをあらかじめ <InlineMath math="F" /> に添加しておく（円分体のガロア群はアーベル群なので可解性は保たれる）。
-                    すると、各ステップ <InlineMath math="F_{i+1}/F_i" /> は <InlineMath math="\alpha^n \in F_i" /> なる根の添加となり、クンマー理論によりこれは巡回拡大となる。
-                    ガロア対応により、体の拡大の塔に対応してガロア群の降下する正規列ができ、各剰余群は巡回群（ゆえにアーベル群）となる。よってガロア群は可解群である。
-                </p>
-                <p>
-                    （<InlineMath math="2 \Rightarrow 1" />：ガロア群が可解なら根号で解ける）<br />
-                    ガロア群 <InlineMath math="G" /> が可解群であるとする。定義より、剰余群が巡回群（アーベル群を素数位数の巡回群に細分化できる）となるような正規列が存在する。
-                    ガロアの基本定理により、この群の正規列に対応して、中間体の塔 <InlineMath math="F = E_0 \subset E_1 \subset \cdots \subset E_k = E" /> が得られ、各 <InlineMath math="E_{i+1}/E_i" /> のガロア群は巡回群となる。
-                    1の冪根を適宜添加することで、巡回拡大は必ず「ある元の冪根を添加する拡大」として実現できることが示される（ラグランジュ・レゾルベントを用いる）。よって根は根号拡大に含まれ、根号で解ける。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
+                <p><InlineMath math="K" /> を <InlineMath math="f" /> の分解体、<InlineMath math="G = \mathrm{Gal}(K/F)" /> とする。標数 <InlineMath math="0" /> なので、Lemma 7.3-1 と 7.3-2 の条件 <InlineMath math="\mathrm{char}\,F \nmid n" /> は常に満たされ、どの多項式も既約因子は重根をもたない。</p>
+                <p className="mt-4">（<InlineMath math="\Rightarrow" />）<InlineMath math="K \subset K_m" /> となる冪根拡大の塔 <InlineMath math="K_i = K_{i-1}(a_i)" />、<InlineMath math="a_i^{n_i} \in K_{i-1}" /> をとり、<InlineMath math="n = n_1 \cdots n_m" /> とする。</p>
+                <p className="mt-2"><b>段階 1（塔をガロア拡大にする）</b> <InlineMath math="a_1, \ldots, a_m" /> の <InlineMath math="F" /> 上の最小多項式と <InlineMath math="x^n - 1" /> の積の分解体を <InlineMath math="N" /> とする（<InlineMath math="K_m" /> を含むようにとる）。<InlineMath math="N/F" /> はガロア拡大で、<InlineMath math="N" /> は 1 の原始 <InlineMath math="n" /> 乗根 <InlineMath math="\zeta" /> と、<InlineMath math="\tau(a_i)" />（<InlineMath math="\tau \in \mathrm{Gal}(N/F)" />）で生成される（最小多項式の根は <InlineMath math="\tau(a_i)" /> の形である。Proposition 5.5-1）。<InlineMath math="F(\zeta)" /> から出発して、<InlineMath math="i = 1, 2, \ldots, m" /> の順に元 <InlineMath math="\tau(a_i)" /> をすべて 1 つずつ添加する。<InlineMath math="\tau(a_i)^{n_i} = \tau(a_i^{n_i})" /> は <InlineMath math="F" /> と <InlineMath math="\tau(a_1), \ldots, \tau(a_{i-1})" /> で生成される体に属するので、その時点の体に属する。こうして冪根拡大の塔</p>
+                <BlockMath math="F \subset F(\zeta) = N_0 \subset N_1 \subset \cdots \subset N_r = N" />
+                <p>で、<InlineMath math="N_j = N_{j-1}(b_j)" />、<InlineMath math="b_j^{d_j} \in N_{j-1}" />、<InlineMath math="d_j \mid n" /> となるものが得られる。</p>
+                <p className="mt-2"><b>段階 2（ガロア群の可解列）</b> <InlineMath math="N_{j-1}" /> は 1 の原始 <InlineMath math="d_j" /> 乗根 <InlineMath math="\zeta^{n/d_j}" /> を含むので、Lemma 7.3-2 (1) より <InlineMath math="N_j/N_{j-1}" /> は巡回群をガロア群とするガロア拡大である。また Lemma 7.3-1 より <InlineMath math="F(\zeta)/F" /> はアーベル群をガロア群とするガロア拡大である。<InlineMath math="H = \mathrm{Gal}(N/F)" />、<InlineMath math="H_j = \mathrm{Gal}(N/N_j)" /> とおく。<InlineMath math="N/N_{j-1}" /> はガロア拡大（Corollary 5.2-1）なので、Theorem 5.4-1 より <InlineMath math="H_j \trianglelefteq H_{j-1}" />、<InlineMath math="H_{j-1}/H_j \cong \mathrm{Gal}(N_j/N_{j-1})" /> はアーベル群である。同様に <InlineMath math="H_0 \trianglelefteq H" />、<InlineMath math="H/H_0 \cong \mathrm{Gal}(F(\zeta)/F)" /> もアーベル群である。よって</p>
+                <BlockMath math="H \supset H_0 \supset H_1 \supset \cdots \supset H_r = \{\mathrm{id}\}" />
+                <p>は可解列で、<InlineMath math="H" /> は可解である。<InlineMath math="K/F" /> はガロア拡大なので、Theorem 5.4-1 より <InlineMath math="G \cong H/\mathrm{Gal}(N/K)" /> であり、Proposition 7.1-1 (1) より <InlineMath math="G" /> は可解である。</p>
+                <p className="mt-4">（<InlineMath math="\Leftarrow" />）<InlineMath math="G" /> が可解とし、<InlineMath math="n = |G|" />、<InlineMath math="\zeta" /> を <InlineMath math="K" /> のある拡大体における 1 の原始 <InlineMath math="n" /> 乗根とする。<InlineMath math="F' = F(\zeta)" />、<InlineMath math="K' = K(\zeta)" /> とおく。推進定理（Theorem 5.4-2）より <InlineMath math="K'/F'" /> はガロア拡大で、<InlineMath math="G' = \mathrm{Gal}(K'/F')" /> は <InlineMath math="G" /> の部分群と同型なので、可解で位数は <InlineMath math="n" /> の約数である。Proposition 7.1-1 (3) より、</p>
+                <BlockMath math="G' = H_0 \supset H_1 \supset \cdots \supset H_r = \{\mathrm{id}\}" />
+                <p>で、<InlineMath math="H_{i-1}/H_i" /> が素数 <InlineMath math="p_i" /> 位数の巡回群であるものがある。<InlineMath math="p_i" /> は <InlineMath math="|G'|" /> の約数なので <InlineMath math="n" /> の約数である。<InlineMath math="E_i = K'^{H_i}" /> とおくと、ガロアの基本定理より <InlineMath math="E_0 = F'" />、<InlineMath math="E_r = K'" /> であり、<InlineMath math="K'/E_{i-1}" /> のガロア群は <InlineMath math="H_{i-1}" /> である。Theorem 5.4-1 より <InlineMath math="E_i/E_{i-1}" /> はガロア群 <InlineMath math="H_{i-1}/H_i" />（位数 <InlineMath math="p_i" /> の巡回群）のガロア拡大である。<InlineMath math="E_{i-1}" /> は 1 の原始 <InlineMath math="p_i" /> 乗根 <InlineMath math="\zeta^{n/p_i}" /> を含むので、Lemma 7.3-2 (2) より <InlineMath math="E_i = E_{i-1}(b_i)" />、<InlineMath math="b_i^{p_i} \in E_{i-1}" /> と書ける。よって</p>
+                <BlockMath math="F \subset F(\zeta) = E_0 \subset E_1 \subset \cdots \subset E_r = K'" />
+                <p>は冪根拡大の塔（<InlineMath math="\zeta^n = 1 \in F" />）であり、<InlineMath math="K \subset K'" /> なので <InlineMath math="f" /> は冪根で解ける。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
-            <p>
-                この定理を用いて、改めて低次方程式の可解性を確認してみましょう。
+            <p className="leading-relaxed">
+                定理を 2 つの方向で使ってみます。
             </p>
 
-            <ContentBox type="example" title="Example 7.3-2 (3次および4次方程式の可解性の再確認)">
-                <p>
-                    前節（Example 7.2-2）で見たように、3次方程式のガロア群は <InlineMath math="S_3" /> または <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> の部分群である。7.1節で確認した通り、これらはどちらも可解群である。よって定理より、任意の3次方程式は根号で解ける。
-                </p>
-                <p>
-                    4次方程式のガロア群は <InlineMath math="S_4" /> の部分群となる。<InlineMath math="S_4" /> は可解群（<InlineMath math="S_4 \trianglerighteq A_4 \trianglerighteq V_4 \trianglerighteq \{e\}" />）であるため、その部分群もすべて可解群となる。よって定理より、任意の4次方程式は根号で解ける。
-                </p>
+            <ContentBox type="example" title="Example 7.3-4 (可解性定理の応用)">
+                <p>(1) 標数 <InlineMath math="0" /> の体上の、重根をもたない 4 次以下の多項式 <InlineMath math="f" /> について、<InlineMath math="\mathrm{Gal}(f)" /> は <InlineMath math="S_4" />（または <InlineMath math="S_3" />、<InlineMath math="S_2" />、<InlineMath math="S_1" />）の部分群である。<InlineMath math="S_4" /> は可解（Example 7.1-1）なので、Proposition 7.1-1 (1) より <InlineMath math="\mathrm{Gal}(f)" /> は可解であり、<InlineMath math="f" /> は冪根で解ける。これが 3 次・4 次方程式の解の公式（カルダノ、フェラーリ）の存在の理由である。</p>
+                <p className="mt-2">(2) <InlineMath math="f = x^5 - 2 \in \mathbb{Q}[x]" /> の分解体は <InlineMath math="K = \mathbb{Q}(\zeta_5, \sqrt[5]{2})" /> である。<InlineMath math="[\mathbb{Q}(\zeta_5) : \mathbb{Q}] = 4" /> と <InlineMath math="[\mathbb{Q}(\sqrt[5]{2}) : \mathbb{Q}] = 5" />（アイゼンシュタインの判定法）はともに <InlineMath math="[K : \mathbb{Q}]" /> を割り、<InlineMath math="[K : \mathbb{Q}] \leq 4 \cdot 5" /> なので <InlineMath math="[K : \mathbb{Q}] = 20" /> である。<InlineMath math="\sigma \in \mathrm{Gal}(f)" /> は <InlineMath math="\zeta_5 \mapsto \zeta_5^{a}" />、<InlineMath math="\sqrt[5]{2} \mapsto \zeta_5^{b}\sqrt[5]{2}" />（<InlineMath math="a \in \mathbb{F}_5^\times" />、<InlineMath math="b \in \mathbb{F}_5" />）の形で、根 <InlineMath math="\zeta_5^k\sqrt[5]{2}" /> の添字には <InlineMath math="k \mapsto ak + b" /> と作用する。よって <InlineMath math="\mathrm{Gal}(f)" /> は Example 7.1-2 の位数 20 のアフィン群と同型で、可解である。実際 <InlineMath math="\mathbb{Q} \subset \mathbb{Q}(\zeta_5) \subset K" /> は冪根拡大の塔である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                標数 <InlineMath math="0" /> の仮定について補足します。
+            </p>
+
+            <ContentBox type="remark" title="正標数での可解性">
+                <p>正標数 <InlineMath math="p" /> では、Lemma 7.3-2 が <InlineMath math="n = p" /> のとき使えません。実際、<InlineMath math="\mathbb{F}_p(t)" /> 上の <InlineMath math="x^p - x - t" /> の分解体は位数 <InlineMath math="p" /> の巡回拡大ですが、冪根の添加では得られません。標数 <InlineMath math="p" /> の次数 <InlineMath math="p" /> の巡回拡大は、このような <InlineMath math="x^p - x - a" /> の根の添加（<b>アルティン＝シュライアー拡大</b>）で記述されます。冪根拡大の定義にこの種の添加を加えると、正標数でもガロアの可解性定理が成り立ちます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節の内容をまとめます。
+            </p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>「四則演算とルートで解を表せる」ことは、代数的には<strong>根号拡大（冪根拡大）</strong>の部分体に含まれることと定義される。</li>
-                    <li><strong>ガロアの可解性定理</strong>：方程式が根号によって解けることと、そのガロア群が<strong>可解群</strong>であることは完全に同値である。</li>
-                    <li>3次以下や4次の方程式のガロア群（<InlineMath math="S_3, S_4" /> の部分群）は可解群であるため、解の公式が存在する。</li>
+                    <li>冪根の添加を繰り返して得られる拡大を冪根拡大といい、分解体が冪根拡大に含まれる方程式を、冪根で解けるという。</li>
+                    <li>1 の冪根の添加はアーベル拡大であり、1 の冪根を含む体では、冪根の添加と巡回拡大が対応する（クンマー拡大）。</li>
+                    <li>標数 <InlineMath math="0" /> では、方程式が冪根で解けることと、ガロア群が可解群であることは同値である（ガロアの可解性定理）。</li>
                 </ul>
             </ContentBox>
         </section>

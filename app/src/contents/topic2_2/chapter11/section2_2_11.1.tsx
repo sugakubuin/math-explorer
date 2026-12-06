@@ -109,7 +109,7 @@ export default function Section2_2_11_1() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 11.1-1 (正則曲線の弧長パラメータ化)">
-                <p><InlineMath math="\boldsymbol{r}: [a,b] \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級の正則曲線とし、<InlineMath math="s(t) = \int_a^t\|\boldsymbol{r}'(\tau)\|\,d\tau" /> とおく。このとき、<InlineMath math="s" /> は <InlineMath math="[a,b]" /> から <InlineMath math="[0, L]" />（<InlineMath math="L = s(b)" />）への狭義単調増加な <InlineMath math="C^1" /> 級の全単射であり、逆関数 <InlineMath math="t(s)" /> も <InlineMath math="C^1" /> 級である。さらに <InlineMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="\left\|\dfrac{d\tilde{\boldsymbol{r}}}{ds}\right\| = 1" /> をみたす。</p>
+                <p><InlineMath math="\boldsymbol{r}: [a,b] \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級の正則曲線とし、<InlineMath math="\displaystyle s(t) = \int_a^t\|\boldsymbol{r}'(\tau)\|\,d\tau" /> とおく。このとき、<InlineMath math="s" /> は <InlineMath math="[a,b]" /> から <InlineMath math="[0, L]" />（<InlineMath math="L = s(b)" />）への狭義単調増加な <InlineMath math="C^1" /> 級の全単射であり、逆関数 <InlineMath math="t(s)" /> も <InlineMath math="C^1" /> 級である。さらに <InlineMath math="\tilde{\boldsymbol{r}}(s) = \boldsymbol{r}(t(s))" /> は <InlineMath math="C^1" /> 級で、<InlineMath math="\left\|\dfrac{d\tilde{\boldsymbol{r}}}{ds}\right\| = 1" /> をみたす。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

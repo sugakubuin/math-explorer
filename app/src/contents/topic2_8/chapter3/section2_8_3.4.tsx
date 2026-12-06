@@ -52,7 +52,9 @@ export default function IndexOfSubgroups() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.4-2 (指数 2 の部分群)">
-                <p><InlineMath math="H \leq G" /> が <InlineMath math="[G : H] = 2" /> をみたすならば、すべての <InlineMath math="g \in G" /> について <InlineMath math="gH = Hg" /> が成り立つ。さらに <InlineMath math="g \notin H" /> のとき <InlineMath math="gH = Hg = G \setminus H" /> である。</p>
+                <p><InlineMath math="H \leq G" /> が <InlineMath math="[G : H] = 2" /> をみたすならば、すべての <InlineMath math="g \in G" /> について</p>
+                <BlockMath math="gH = Hg" />
+                <p>が成り立つ。さらに <InlineMath math="g \notin H" /> のとき <InlineMath math="gH = Hg = G \setminus H" /> である。</p>
 
             </ContentBox>
 

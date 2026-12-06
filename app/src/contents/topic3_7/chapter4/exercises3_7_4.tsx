@@ -69,7 +69,7 @@ export default function Exercises3_7_Chapter4() {
                 <ExerciseProblem chapterId="4" number={6}>
                     <p><InlineMath math="U_1, \ldots, U_n" /> を <InlineMath math="U(0, 1)" /> の i.i.d. 列とし、<InlineMath math="M_n = \max(U_1, \ldots, U_n)" /> とする。<InlineMath math="M_n" /> の分布関数と密度を求め、<InlineMath math="E[M_n]" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="0 \le x \le 1" /> について <InlineMath math="\{M_n \le x\} = \bigcap_i \{U_i \le x\}" /> なので、独立性より</p>
+                        <p><InlineMath math="0 \le x \le 1" /> について <InlineMath math="\displaystyle \{M_n \le x\} = \bigcap_i \{U_i \le x\}" /> なので、独立性より</p>
                         <BlockMath math="P(M_n \le x) = \prod_{i=1}^n P(U_i \le x) = x^n" />
                         <p>である（<InlineMath math="x < 0" /> では 0、<InlineMath math="x > 1" /> では 1）。微分して密度は <InlineMath math="nx^{n-1}" />（<InlineMath math="0 < x < 1" />）となり</p>
                         <BlockMath math="E[M_n] = \int_0^1 x \cdot nx^{n-1}\,dx = \frac{n}{n + 1}" />
@@ -78,7 +78,7 @@ export default function Exercises3_7_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p><InlineMath math="X \sim \mathrm{Bin}(n, p)" /> と <InlineMath math="Y \sim \mathrm{Bin}(m, p)" /> が独立とする。確率質量関数の畳み込みを計算して、<InlineMath math="X + Y \sim \mathrm{Bin}(n + m, p)" /> であることを示せ。ただし、ヴァンデルモンドの恒等式 <InlineMath math="\sum_{j} \binom{n}{j}\binom{m}{k-j} = \binom{n+m}{k}" /> を用いてよい。</p>
+                    <p><InlineMath math="X \sim \mathrm{Bin}(n, p)" /> と <InlineMath math="Y \sim \mathrm{Bin}(m, p)" /> が独立とする。確率質量関数の畳み込みを計算して、<InlineMath math="X + Y \sim \mathrm{Bin}(n + m, p)" /> であることを示せ。ただし、ヴァンデルモンドの恒等式 <InlineMath math="\displaystyle \sum_{j} \binom{n}{j}\binom{m}{k-j} = \binom{n+m}{k}" /> を用いてよい。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="q = 1 - p" /> とする。<InlineMath math="0 \le k \le n + m" /> について、Proposition 4.3-1 より</p>
                         <BlockMath math="\begin{aligned} P(X + Y = k) &= \sum_{j} \binom{n}{j}p^j q^{n-j} \binom{m}{k-j}p^{k-j}q^{m-k+j} \\ &= p^k q^{n+m-k}\sum_j \binom{n}{j}\binom{m}{k-j} \\ &= \binom{n+m}{k}p^k q^{n+m-k} \end{aligned}" />
@@ -95,7 +95,7 @@ export default function Exercises3_7_Chapter4() {
                     <ExerciseSolution>
                         <p>分布関数を <InlineMath math="F" /> とする。<InlineMath math="A = B = (-\infty, x]" /> とおくと <InlineMath math="F(x) = F(x)^2" /> なので、各 <InlineMath math="x" /> で <InlineMath math="F(x) \in \{0, 1\}" /> である。</p>
                         <p><InlineMath math="F" /> は単調非減少で、<InlineMath math="x \to -\infty" /> で 0、<InlineMath math="x \to \infty" /> で 1 に収束する（Theorem 2.2-1）。よって集合 <InlineMath math="S = \{x : F(x) = 1\}" /> は空でなく、下に有界である（十分小さい <InlineMath math="x" /> では <InlineMath math="F(x) < 1" />、したがって <InlineMath math="F(x) = 0" />）。<InlineMath math="c = \inf S" /> とおく。</p>
-                        <p>単調性より、<InlineMath math="x > c" /> なら <InlineMath math="F(x) = 1" />、<InlineMath math="x < c" /> なら <InlineMath math="F(x) = 0" /> である。右連続性より <InlineMath math="F(c) = \lim_{x \downarrow c}F(x) = 1" /> である。確率の連続性より</p>
+                        <p>単調性より、<InlineMath math="x > c" /> なら <InlineMath math="F(x) = 1" />、<InlineMath math="x < c" /> なら <InlineMath math="F(x) = 0" /> である。右連続性より <InlineMath math="\displaystyle F(c) = \lim_{x \downarrow c}F(x) = 1" /> である。確率の連続性より</p>
                         <BlockMath math="P(X < c) = \lim_{n \to \infty} F(c - 1/n) = 0" />
                         <p>なので、<InlineMath math="P(X = c) = F(c) - P(X < c) = 1" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -105,14 +105,14 @@ export default function Exercises3_7_Chapter4() {
                 <ExerciseProblem chapterId="4" number={9}>
                     <p>事象 <InlineMath math="A_1, \ldots, A_n" /> が相互独立なら</p>
                     <BlockMath math="P\Big(\bigcup_{i=1}^n A_i\Big) \ge 1 - \exp\Big(-\sum_{i=1}^n P(A_i)\Big)" />
-                    <p>が成り立つことを示せ。さらに、相互独立な事象列 <InlineMath math="A_1, A_2, \ldots" /> が <InlineMath math="\sum_{i=1}^\infty P(A_i) = \infty" /> を満たすなら、<InlineMath math="P(\bigcup_{i=1}^\infty A_i) = 1" /> であることを示せ。</p>
+                    <p>が成り立つことを示せ。さらに、相互独立な事象列 <InlineMath math="A_1, A_2, \ldots" /> が <InlineMath math="\displaystyle \sum_{i=1}^\infty P(A_i) = \infty" /> を満たすなら、<InlineMath math="\displaystyle P(\bigcup_{i=1}^\infty A_i) = 1" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>Proposition 4.1-2 より <InlineMath math="A_1^c, \ldots, A_n^c" /> も相互独立なので</p>
                         <BlockMath math="P\Big(\bigcap_{i=1}^n A_i^c\Big) = \prod_{i=1}^n (1 - P(A_i))" />
                         <p>である。実数 <InlineMath math="x" /> について <InlineMath math="1 - x \le e^{-x}" /> が成り立つ（<InlineMath math="g(x) = e^{-x} - 1 + x" /> は <InlineMath math="g(0) = 0" />、<InlineMath math="g'(x) = 1 - e^{-x}" /> が <InlineMath math="x = 0" /> で符号を負から正に変えるので <InlineMath math="g \ge 0" />）。各因子は非負なので</p>
                         <BlockMath math="\begin{aligned} \prod_{i=1}^n (1 - P(A_i)) &\le \prod_{i=1}^n e^{-P(A_i)} \\ &= \exp\Big(-\sum_{i=1}^n P(A_i)\Big) \end{aligned}" />
                         <p>となる。補集合をとれば第 1 の主張が得られる。</p>
-                        <p className="mt-4">第 2 の主張：<InlineMath math="\bigcup_{i=1}^\infty A_i \supset \bigcup_{i=1}^n A_i" /> なので、すべての <InlineMath math="n" /> について</p>
+                        <p className="mt-4">第 2 の主張：<InlineMath math="\displaystyle \bigcup_{i=1}^\infty A_i \supset \bigcup_{i=1}^n A_i" /> なので、すべての <InlineMath math="n" /> について</p>
                         <BlockMath math="P\Big(\bigcup_{i=1}^\infty A_i\Big) \ge 1 - \exp\Big(-\sum_{i=1}^n P(A_i)\Big)" />
                         <p>である。<InlineMath math="n \to \infty" /> で右辺は 1 に収束するので、左辺は 1 である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

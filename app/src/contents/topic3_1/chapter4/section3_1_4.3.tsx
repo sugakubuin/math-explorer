@@ -25,7 +25,7 @@ export default function AreaFormulas() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="P = 0" />、<InlineMath math="Q = x" /> とすると <InlineMath math="\partial Q/\partial x - \partial P/\partial y = 1" /> なので、グリーンの定理より <InlineMath math="\oint_{\partial D} x\,dy = \iint_D 1\,dx\,dy = |D|" /> である。<InlineMath math="P = -y" />、<InlineMath math="Q = 0" /> としても被積分関数は <InlineMath math="1" /> なので、<InlineMath math="-\oint_{\partial D} y\,dx = |D|" /> である。3つ目の式は、この2つの平均である。</p>
+                <p><InlineMath math="P = 0" />、<InlineMath math="Q = x" /> とすると <InlineMath math="\partial Q/\partial x - \partial P/\partial y = 1" /> なので、グリーンの定理より <InlineMath math="\displaystyle \oint_{\partial D} x\,dy = \iint_D 1\,dx\,dy = |D|" /> である。<InlineMath math="P = -y" />、<InlineMath math="Q = 0" /> としても被積分関数は <InlineMath math="1" /> なので、<InlineMath math="\displaystyle -\oint_{\partial D} y\,dx = |D|" /> である。3つ目の式は、この2つの平均である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -45,7 +45,7 @@ export default function AreaFormulas() {
             <ContentBox type="example" title="Example 4.3-2 (アステロイドの面積)">
                 <p>アステロイド <InlineMath math="(a\cos^3 t, a\sin^3 t)" />（<InlineMath math="0 \le t \le 2\pi" />、<InlineMath math="a > 0" />）の囲む領域の面積を求める。<InlineMath math="dx = -3a\cos^2 t\sin t\,dt" />、<InlineMath math="dy = 3a\sin^2 t\cos t\,dt" /> なので</p>
                 <BlockMath math="\begin{aligned} x\,dy - y\,dx &= 3a^2(\cos^4 t\sin^2 t + \sin^4 t\cos^2 t)\,dt \\ &= 3a^2\sin^2 t\cos^2 t\,dt = \frac{3a^2}{4}\sin^2 2t\,dt \end{aligned}" />
-                <p className="mt-2">である。<InlineMath math="\int_0^{2\pi} \sin^2 2t\,dt = \pi" /> なので、面積は <InlineMath math="(1/2) \cdot (3a^2/4) \cdot \pi = 3\pi a^2/8" /> である。境界は <InlineMath math="t = 0, \pi/2, \pi, 3\pi/2" /> で尖点をもつが、区分的に滑らかである。</p>
+                <p className="mt-2">である。<InlineMath math="\displaystyle \int_0^{2\pi} \sin^2 2t\,dt = \pi" /> なので、面積は <InlineMath math="(1/2) \cdot (3a^2/4) \cdot \pi = 3\pi a^2/8" /> である。境界は <InlineMath math="t = 0, \pi/2, \pi, 3\pi/2" /> で尖点をもつが、区分的に滑らかである。</p>
 
             </ContentBox>
 
@@ -107,7 +107,7 @@ export default function AreaFormulas() {
             </ContentBox>
 
             <p>
-                この公式は、極座標の面積要素 <InlineMath math="r\,dr\,d\theta" /> を <InlineMath math="0 \le r \le g(\theta)" /> で積分した値 <InlineMath math="\int_0^{2\pi} g^2/2\,d\theta" /> とも一致します。
+                この公式は、極座標の面積要素 <InlineMath math="r\,dr\,d\theta" /> を <InlineMath math="0 \le r \le g(\theta)" /> で積分した値 <InlineMath math="\displaystyle \int_0^{2\pi} g^2/2\,d\theta" /> とも一致します。
             </p>
 
             <ContentBox type="example" title="Example 4.3-4 (カージオイドの面積)">
@@ -129,8 +129,8 @@ export default function AreaFormulas() {
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>面積は <InlineMath math="\oint x\,dy = -\oint y\,dx = (1/2)\oint (x\,dy - y\,dx)" /> で計算できる。</li>
-                    <li>多角形の面積は靴ひもの公式 <InlineMath math="(1/2)\sum_k (x_k y_{k+1} - x_{k+1} y_k)" /> で与えられる。</li>
-                    <li>極座標で <InlineMath math="r = g(\theta)" /> と表される曲線が囲む面積は <InlineMath math="(1/2)\int_0^{2\pi} g^2\,d\theta" /> である。</li>
+                    <li>多角形の面積は靴ひもの公式 <InlineMath math="\displaystyle (1/2)\sum_k (x_k y_{k+1} - x_{k+1} y_k)" /> で与えられる。</li>
+                    <li>極座標で <InlineMath math="r = g(\theta)" /> と表される曲線が囲む面積は <InlineMath math="\displaystyle (1/2)\int_0^{2\pi} g^2\,d\theta" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

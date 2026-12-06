@@ -60,7 +60,7 @@ export default function VarianceAndCovariance() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-2 (代表的な分布の分散)">
-                <p>(1) <InlineMath math="\mathrm{Po}(\lambda)" />：<InlineMath math="E[X(X-1)] = \sum_{k \ge 2}k(k-1)e^{-\lambda}\lambda^k/k! = \lambda^2" /> なので、<InlineMath math="E[X^2] = \lambda^2 + \lambda" />、<InlineMath math="\mathrm{Var}(X) = \lambda" /> である。</p>
+                <p>(1) <InlineMath math="\mathrm{Po}(\lambda)" />：<InlineMath math="\displaystyle E[X(X-1)] = \sum_{k \ge 2}k(k-1)e^{-\lambda}\lambda^k/k! = \lambda^2" /> なので、<InlineMath math="E[X^2] = \lambda^2 + \lambda" />、<InlineMath math="\mathrm{Var}(X) = \lambda" /> である。</p>
                 <p>(2) <InlineMath math="U(a, b)" />：<InlineMath math="E[X^2] = (a^2 + ab + b^2)/3" />、<InlineMath math="E[X] = (a + b)/2" /> なので、<InlineMath math="\mathrm{Var}(X) = (b - a)^2/12" /> である。</p>
                 <p>(3) <InlineMath math="\mathrm{Exp}(\lambda)" />：部分積分で <InlineMath math="E[X^2] = 2/\lambda^2" /> なので <InlineMath math="\mathrm{Var}(X) = 1/\lambda^2" /> である。</p>
                 <p>(4) <InlineMath math="\mathcal{N}(\mu, \sigma^2)" />：<InlineMath math="Z \sim \mathcal{N}(0,1)" /> で部分積分すると</p>
@@ -104,7 +104,7 @@ export default function VarianceAndCovariance() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="m_X = E[X]" />、<InlineMath math="m_Y = E[Y]" /> とおき、<InlineMath math="(X - m_X)(Y - m_Y) = XY - m_YX - m_XY + m_Xm_Y" /> の期待値をとる（<InlineMath math="XY" /> の可積分性は Theorem 3.3-1 による）と <InlineMath math="E[XY] - m_Xm_Y" /> となる。対称性は定義から明らかである。</p>
                 <p>(2) (1) の表示と期待値の線形性から従う。</p>
-                <p>(3) <InlineMath math="S = \sum_i X_i" /> とすると <InlineMath math="\mathrm{Var}(S) = \mathrm{Cov}(S, S)" /> であり、(2) と対称性で展開すると <InlineMath math="\sum_{i,j}\mathrm{Cov}(X_i, X_j)" /> となる。対角項が分散で、<InlineMath math="i \ne j" /> の項は <InlineMath math="i < j" /> の項の 2 倍にまとめられる。</p>
+                <p>(3) <InlineMath math="\displaystyle S = \sum_i X_i" /> とすると <InlineMath math="\mathrm{Var}(S) = \mathrm{Cov}(S, S)" /> であり、(2) と対称性で展開すると <InlineMath math="\displaystyle \sum_{i,j}\mathrm{Cov}(X_i, X_j)" /> となる。対角項が分散で、<InlineMath math="i \ne j" /> の項は <InlineMath math="i < j" /> の項の 2 倍にまとめられる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -113,7 +113,7 @@ export default function VarianceAndCovariance() {
             </p>
 
             <ContentBox type="example" title="Example 3.3-4 (ランダムな置換の不動点の個数の分散)">
-                <p><InlineMath math="N = \sum_{i=1}^n 1_{A_i}" />（<InlineMath math="n \ge 2" />）とする。<InlineMath math="P(A_i) = 1/n" /> なので <InlineMath math="\mathrm{Var}(1_{A_i}) = \frac{1}{n}(1 - \frac{1}{n})" />（Example 3.3-1）である。<InlineMath math="i \ne j" /> なら、<InlineMath math="i, j" /> をともに固定する置換は <InlineMath math="(n-2)!" /> 個なので <InlineMath math="P(A_i \cap A_j) = 1/(n(n-1))" /> であり</p>
+                <p><InlineMath math="\displaystyle N = \sum_{i=1}^n 1_{A_i}" />（<InlineMath math="n \ge 2" />）とする。<InlineMath math="P(A_i) = 1/n" /> なので <InlineMath math="\mathrm{Var}(1_{A_i}) = \frac{1}{n}(1 - \frac{1}{n})" />（Example 3.3-1）である。<InlineMath math="i \ne j" /> なら、<InlineMath math="i, j" /> をともに固定する置換は <InlineMath math="(n-2)!" /> 個なので <InlineMath math="P(A_i \cap A_j) = 1/(n(n-1))" /> であり</p>
                 <BlockMath math="\mathrm{Cov}(1_{A_i}, 1_{A_j}) = \frac{1}{n(n-1)} - \frac{1}{n^2} = \frac{1}{n^2(n-1)}" />
                 <p>となる。Proposition 3.3-2 (3) より</p>
                 <BlockMath math="\begin{aligned} \mathrm{Var}(N) &= n \cdot \frac{n - 1}{n^2} + n(n-1) \cdot \frac{1}{n^2(n-1)} \\ &= \frac{n - 1}{n} + \frac{1}{n} = 1 \end{aligned}" />

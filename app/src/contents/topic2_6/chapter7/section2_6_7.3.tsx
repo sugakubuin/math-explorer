@@ -56,7 +56,9 @@ export default function LyapunovFunctions() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.3-2 (リャプノフ関数)">
-                <p><InlineMath math="\boldsymbol{y}^*" /> で正定値な <InlineMath math="C^1" /> 級関数 <InlineMath math="V : U \to \mathbb{R}" /> が、<InlineMath math="U" /> 上で <InlineMath math="\dot{V} \leq 0" /> をみたすとき、<InlineMath math="V" /> を <InlineMath math="\boldsymbol{y}^*" /> に対する<b>リャプノフ関数（Lyapunov function）</b>という。さらに <InlineMath math="\boldsymbol{y} \in U" />、<InlineMath math="\boldsymbol{y} \neq \boldsymbol{y}^*" /> で <InlineMath math="\dot{V}(\boldsymbol{y}) < 0" /> のとき、<b>狭義リャプノフ関数（strict Lyapunov function）</b>という。</p>
+                <p><InlineMath math="\boldsymbol{y}^*" /> で正定値な <InlineMath math="C^1" /> 級関数 <InlineMath math="V : U \to \mathbb{R}" /> が、<InlineMath math="U" /> 上で</p>
+                <BlockMath math="\dot{V} \leq 0" />
+                <p>をみたすとき、<InlineMath math="V" /> を <InlineMath math="\boldsymbol{y}^*" /> に対する<b>リャプノフ関数（Lyapunov function）</b>という。さらに <InlineMath math="\boldsymbol{y} \in U" />、<InlineMath math="\boldsymbol{y} \neq \boldsymbol{y}^*" /> で <InlineMath math="\dot{V}(\boldsymbol{y}) < 0" /> のとき、<b>狭義リャプノフ関数（strict Lyapunov function）</b>という。</p>
 
             </ContentBox>
 

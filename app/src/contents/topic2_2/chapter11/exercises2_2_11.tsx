@@ -18,10 +18,10 @@ export default function Exercises2_2_Chapter11() {
                 <ExerciseProblem chapterId="11" number={2}>
                     <p><InlineMath math="C^1" /> 級曲線の弧長の積分公式を述べよ。また、曲線 <InlineMath math="\boldsymbol{r}(t) = (e^t\cos t,\ e^t\sin t)" />（<InlineMath math="0 \leq t \leq 1" />）の長さを求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}: [a, b] \to \mathbb{R}^n" /> が <InlineMath math="C^1" /> 級ならば、弧長は <InlineMath math="L = \int_a^b \|\boldsymbol{r}'(t)\|\,dt" /> である（Theorem 11.2-1）。</p>
+                        <p><InlineMath math="\boldsymbol{r}: [a, b] \to \mathbb{R}^n" /> が <InlineMath math="C^1" /> 級ならば、弧長は <InlineMath math="\displaystyle L = \int_a^b \|\boldsymbol{r}'(t)\|\,dt" /> である（Theorem 11.2-1）。</p>
                         <p className="mt-2"><InlineMath math="\boldsymbol{r}'(t) = e^t(\cos t - \sin t,\ \sin t + \cos t)" /> なので</p>
                         <BlockMath math="\|\boldsymbol{r}'(t)\|^2 = e^{2t}\bigl((\cos t - \sin t)^2 + (\sin t + \cos t)^2\bigr) = 2e^{2t}" />
-                        <p className="mt-2">である。よって <InlineMath math="L = \int_0^1 \sqrt{2}e^t\,dt = \sqrt{2}(e - 1)" /> である。</p>
+                        <p className="mt-2">である。よって <InlineMath math="\displaystyle L = \int_0^1 \sqrt{2}e^t\,dt = \sqrt{2}(e - 1)" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -42,7 +42,7 @@ export default function Exercises2_2_Chapter11() {
                 <ExerciseProblem chapterId="11" number={4}>
                     <p>円柱螺旋 <InlineMath math="\boldsymbol{r}(t) = (3\cos t,\ 3\sin t,\ 4t)" /> を弧長パラメータ <InlineMath math="s" /> で表せ（<InlineMath math="t = 0" /> を基点とする）。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\boldsymbol{r}'(t) = (-3\sin t, 3\cos t, 4)" /> なので <InlineMath math="\|\boldsymbol{r}'(t)\| = 5" /> である。基点からの弧長は <InlineMath math="s = \int_0^t 5\,d\tau = 5t" /> なので（Definition 11.1-3）、<InlineMath math="t = \frac{s}{5}" /> を代入して</p>
+                        <p><InlineMath math="\boldsymbol{r}'(t) = (-3\sin t, 3\cos t, 4)" /> なので <InlineMath math="\|\boldsymbol{r}'(t)\| = 5" /> である。基点からの弧長は <InlineMath math="\displaystyle s = \int_0^t 5\,d\tau = 5t" /> なので（Definition 11.1-3）、<InlineMath math="t = \frac{s}{5}" /> を代入して</p>
                         <BlockMath math="\boldsymbol{r}(s) = \left(3\cos\frac{s}{5},\ 3\sin\frac{s}{5},\ \frac{4s}{5}\right)" />
                         <p className="mt-2">である。実際 <InlineMath math="\left\|\frac{d\boldsymbol{r}}{ds}\right\| = \frac{1}{5}\sqrt{9 + 16} = 1" /> である（Proposition 11.1-1）。</p>
                     </ExerciseSolution>

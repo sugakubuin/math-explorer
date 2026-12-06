@@ -26,7 +26,7 @@ export default function DAlembertSolution() {
             <ContentBox type="proof" title="Proof">
                 <p>一意性と導出：<InlineMath math="u" /> を <InlineMath math="C^2" /> 解とする。<InlineMath math="\xi = x + ct" />、<InlineMath math="\eta = x - ct" /> とおくと、Example 4.4-3 から <InlineMath math="v_{\xi\eta} = 0" /> である。<InlineMath math="v_\xi" /> は <InlineMath math="\eta" /> によらないので <InlineMath math="v_\xi = h(\xi)" /> と書け、<InlineMath math="h" /> の原始関数を <InlineMath math="F" /> とすると <InlineMath math="v - F(\xi)" /> は <InlineMath math="\xi" /> によらない。よって <InlineMath math="u = F(x + ct) + G(x - ct)" /> である。初期条件から</p>
                 <BlockMath math="F + G = f, \qquad c(F' - G') = g" />
-                <p>である。後者を積分して <InlineMath math="F - G = \frac{1}{c}\int_0^xg + K" />（<InlineMath math="K" /> は定数）を得て、前者と連立すると</p>
+                <p>である。後者を積分して <InlineMath math="\displaystyle F - G = \frac{1}{c}\int_0^xg + K" />（<InlineMath math="K" /> は定数）を得て、前者と連立すると</p>
                 <BlockMath math="\begin{aligned} F(x) &= \frac{f(x)}{2} + \frac{1}{2c}\int_0^xg + \frac{K}{2}, \\ G(x) &= \frac{f(x)}{2} - \frac{1}{2c}\int_0^xg - \frac{K}{2} \end{aligned}" />
                 <p>である。<InlineMath math="F(x + ct) + G(x - ct)" /> に代入すると定数 <InlineMath math="K" /> は消え、公式の <InlineMath math="u" /> を得る。よって解は公式のものに限る。</p>
                 <p>存在：公式の第 1 項は <InlineMath math="f \in C^2" /> の合成なので <InlineMath math="C^2" />、第 2 項は <InlineMath math="g \in C^1" /> の原始関数（<InlineMath math="C^2" />）の差なので <InlineMath math="C^2" /> である。どちらも <InlineMath math="F(x + ct) + G(x - ct)" /> の形なので方程式を満たし、<InlineMath math="t = 0" /> で <InlineMath math="u = f" />、<InlineMath math="u_t = \frac{c f' - cf'}{2} + \frac{cg + cg}{2c} = g" /> である。</p>
@@ -98,7 +98,7 @@ export default function DAlembertSolution() {
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>全直線の初期値問題の解はダランベールの公式 <InlineMath math="\frac{f(x+ct)+f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g" /> で与えられ、一意である。</li>
+                    <li>全直線の初期値問題の解はダランベールの公式 <InlineMath math="\displaystyle \frac{f(x+ct)+f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g" /> で与えられ、一意である。</li>
                     <li>点 <InlineMath math="(x_0, t_0)" /> での値は、依存域 <InlineMath math="[x_0 - ct_0, x_0 + ct_0]" /> の初期値だけで決まる。</li>
                     <li>初期値の影響は速さ <InlineMath math="c" /> を超えて伝わらない（有限伝播速度）。</li>
                     <li>固定端のある弦は奇関数延長で解け、波は符号を反転して反射する。</li>

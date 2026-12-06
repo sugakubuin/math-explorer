@@ -85,12 +85,12 @@ export default function FundamentalTheorem() {
 
             <ContentBox type="proof" title="Proof （第2基本定理の証明）">
                 <p>
-                    第1基本定理より、積分関数 <InlineMath math="S(x) = \int_a^x f(t)\,dt" /> は <InlineMath math="f(x)" /> の原始関数の一つです。<br />
+                    第1基本定理より、積分関数 <InlineMath math="\displaystyle S(x) = \int_a^x f(t)\,dt" /> は <InlineMath math="f(x)" /> の原始関数の一つです。<br />
                     したがって、任意の原始関数 <InlineMath math="F(x)" /> とは定数 <InlineMath math="C" /> の違いしかありません。
                 </p>
                 <BlockMath math="S(x) = F(x) + C" />
                 <p>
-                    まず <InlineMath math="x = a" /> を代入すると、積分区間が長さ <InlineMath math="0" /> となるので <InlineMath math="S(a) = \int_a^a f(t)\,dt = 0" /> です。よって、
+                    まず <InlineMath math="x = a" /> を代入すると、積分区間が長さ <InlineMath math="0" /> となるので <InlineMath math="\displaystyle S(a) = \int_a^a f(t)\,dt = 0" /> です。よって、
                 </p>
                 <BlockMath math="0 = F(a) + C \implies C = -F(a)" />
                 <p>

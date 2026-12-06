@@ -85,7 +85,7 @@ export default function Exercises3_2_Chapter1() {
                 <ExerciseProblem chapterId="1" number={7}>
                     <p><InlineMath math="n \ge 2" /> とし、<InlineMath math="\omega = \cos(2\pi/n) + i\sin(2\pi/n)" /> とする。</p>
                     <p className="mt-2">(1) <InlineMath math="z^n - 1 = (z - 1)(z - \omega)\cdots(z - \omega^{n-1})" /> を示し、これを用いて <InlineMath math="(1 - \omega)(1 - \omega^2)\cdots(1 - \omega^{n-1}) = n" /> を示せ。</p>
-                    <p className="mt-2">(2) <InlineMath math="\prod_{k=1}^{n-1} 2\sin\frac{k\pi}{n} = n" /> を示せ。</p>
+                    <p className="mt-2">(2) <InlineMath math="\displaystyle \prod_{k=1}^{n-1} 2\sin\frac{k\pi}{n} = n" /> を示せ。</p>
                     <ExerciseSolution>
                         <p>(1) Definition 1.3-1 より <InlineMath math="1, \omega, \ldots, \omega^{n-1}" /> は <InlineMath math="z^n - 1" /> の相異なる <InlineMath math="n" /> 個の根である。因数定理により、<InlineMath math="z^n - 1" /> は <InlineMath math="(z - 1)(z - \omega)\cdots(z - \omega^{n-1})" /> で割り切れる。両者はともに最高次の係数が <InlineMath math="1" /> の <InlineMath math="n" /> 次多項式なので、商は <InlineMath math="1" /> であり、等式が成り立つ。両辺を <InlineMath math="z - 1" /> で割ると、<InlineMath math="z \neq 1" /> で</p>
                         <BlockMath math="1 + z + \cdots + z^{n-1} = (z - \omega)(z - \omega^2)\cdots(z - \omega^{n-1})" />

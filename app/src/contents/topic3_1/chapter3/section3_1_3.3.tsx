@@ -29,7 +29,7 @@ export default function VectorLineIntegrals() {
             <ContentBox type="example" title="Example 3.3-1 (半円に沿った線積分)">
                 <p><InlineMath math="\mathbf{F} = (y, -x, 0)" /> を、上半単位円 <InlineMath math="\mathbf{r}(t) = (\cos t, \sin t, 0)" />（<InlineMath math="0 \le t \le \pi" />）に沿って積分する。<InlineMath math="\mathbf{r}'(t) = (-\sin t, \cos t, 0)" /> なので</p>
                 <BlockMath math="\mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) = -\sin^2 t - \cos^2 t = -1" />
-                <p className="mt-2">であり、<InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = -\pi" /> である。<InlineMath math="\mathbf{F}" /> は時計回りに回る場なので、反時計回りに進むと負の値になる。</p>
+                <p className="mt-2">であり、<InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r} = -\pi" /> である。<InlineMath math="\mathbf{F}" /> は時計回りに回る場なので、反時計回りに進むと負の値になる。</p>
 
             </ContentBox>
 
@@ -56,7 +56,7 @@ export default function VectorLineIntegrals() {
             </ContentBox>
 
             <p>
-                この命題から、ベクトル場の線積分は「向きのついた曲線」に対して定まります。曲線 <InlineMath math="C" /> の向きを逆にしたものを <InlineMath math="-C" /> と書くと、<InlineMath math="\int_{-C} \mathbf{F} \cdot d\mathbf{r} = -\int_C \mathbf{F} \cdot d\mathbf{r}" /> です。一方で、同じ端点を結ぶ曲線でも、経路が違えば値は一般に異なります。
+                この命題から、ベクトル場の線積分は「向きのついた曲線」に対して定まります。曲線 <InlineMath math="C" /> の向きを逆にしたものを <InlineMath math="-C" /> と書くと、<InlineMath math="\displaystyle \int_{-C} \mathbf{F} \cdot d\mathbf{r} = -\int_C \mathbf{F} \cdot d\mathbf{r}" /> です。一方で、同じ端点を結ぶ曲線でも、経路が違えば値は一般に異なります。
             </p>
 
             <ContentBox type="example" title="Example 3.3-2 (経路による値の違い)">
@@ -76,7 +76,7 @@ export default function VectorLineIntegrals() {
             </p>
 
             <ContentBox type="definition" title="Definition 3.3-2 (仕事と循環)">
-                <p><InlineMath math="\mathbf{F}" /> を力の場とするとき、曲線 <InlineMath math="C" /> に沿った線積分 <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r}" /> を、物体が <InlineMath math="C" /> に沿って動く間に <InlineMath math="\mathbf{F}" /> がする<b>仕事（work）</b>という。<InlineMath math="C" /> が閉曲線のとき、線積分を</p>
+                <p><InlineMath math="\mathbf{F}" /> を力の場とするとき、曲線 <InlineMath math="C" /> に沿った線積分 <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r}" /> を、物体が <InlineMath math="C" /> に沿って動く間に <InlineMath math="\mathbf{F}" /> がする<b>仕事（work）</b>という。<InlineMath math="C" /> が閉曲線のとき、線積分を</p>
                 <BlockMath math="\oint_C \mathbf{F} \cdot d\mathbf{r}" />
                 <p className="mt-2">と書き、<InlineMath math="\mathbf{F}" /> の <InlineMath math="C" /> に沿った<b>循環（circulation）</b>という。</p>
 
@@ -136,10 +136,10 @@ export default function VectorLineIntegrals() {
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ベクトル場の線積分は <InlineMath math="\int_C \mathbf{F} \cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt" /> であり、接線成分の線積分 <InlineMath math="\int_C \mathbf{F} \cdot \mathbf{T}\,ds" /> に等しい。</li>
+                    <li>ベクトル場の線積分は <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt" /> であり、接線成分の線積分 <InlineMath math="\displaystyle \int_C \mathbf{F} \cdot \mathbf{T}\,ds" /> に等しい。</li>
                     <li>向きを保つ再パラメータ化では不変、向きを逆にすると符号が反転する。端点が同じでも経路によって値は一般に異なる。</li>
                     <li>力の場の線積分は仕事、閉曲線に沿った線積分は循環と呼ばれる。</li>
-                    <li><InlineMath math="|\int_C \mathbf{F} \cdot d\mathbf{r}| \le (\max_C |\mathbf{F}|) L(C)" /> が成り立つ。</li>
+                    <li><InlineMath math="\displaystyle |\int_C \mathbf{F} \cdot d\mathbf{r}| \le (\max_C |\mathbf{F}|) L(C)" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

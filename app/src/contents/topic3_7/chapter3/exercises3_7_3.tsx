@@ -69,7 +69,7 @@ export default function Exercises3_7_Chapter3() {
                 <ExerciseProblem chapterId="3" number={6}>
                     <p>赤玉 <InlineMath math="K" /> 個を含む <InlineMath math="N" /> 個の玉から、戻さずに <InlineMath math="k" /> 個（<InlineMath math="k \le N" />）を順に取り出す。取り出した赤玉の数 <InlineMath math="X" /> の期待値が <InlineMath math="kK/N" /> であることを、指示関数の和を用いて示せ。ただし、<InlineMath math="i" /> 回目に取り出す玉は <InlineMath math="N" /> 個のどれも等確率であるとしてよい。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="A_i" /> を「<InlineMath math="i" /> 回目に赤玉を取り出す」事象とすると <InlineMath math="X = \sum_{i=1}^k 1_{A_i}" /> である。<InlineMath math="i" /> 回目の玉は <InlineMath math="N" /> 個のどれも等確率なので <InlineMath math="P(A_i) = K/N" /> である。事象 <InlineMath math="A_i" /> どうしは無関係ではないが、期待値の線形性（Theorem 3.2-1）はそれによらず成り立つので</p>
+                        <p><InlineMath math="A_i" /> を「<InlineMath math="i" /> 回目に赤玉を取り出す」事象とすると <InlineMath math="\displaystyle X = \sum_{i=1}^k 1_{A_i}" /> である。<InlineMath math="i" /> 回目の玉は <InlineMath math="N" /> 個のどれも等確率なので <InlineMath math="P(A_i) = K/N" /> である。事象 <InlineMath math="A_i" /> どうしは無関係ではないが、期待値の線形性（Theorem 3.2-1）はそれによらず成り立つので</p>
                         <BlockMath math="E[X] = \sum_{i=1}^k P(A_i) = \frac{kK}{N}" />
                         <p>である。これは超幾何分布の平均で、復元抽出の二項分布 <InlineMath math="B(k, K/N)" /> の平均と同じである。</p>
                     </ExerciseSolution>
@@ -94,14 +94,14 @@ export default function Exercises3_7_Chapter3() {
                 <ExerciseProblem chapterId="3" number={8}>
                     <p>確率変数 <InlineMath math="X" /> について、次の不等式を証明せよ。</p>
                     <BlockMath math="\sum_{n=1}^\infty P(|X| \ge n) \le E|X| \le 1 + \sum_{n=1}^\infty P(|X| \ge n)" />
-                    <p>とくに、<InlineMath math="X" /> が可積分であることと <InlineMath math="\sum_n P(|X| \ge n) < \infty" /> は同値であることを示せ。</p>
+                    <p>とくに、<InlineMath math="X" /> が可積分であることと <InlineMath math="\displaystyle \sum_n P(|X| \ge n) < \infty" /> は同値であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>裾の公式（Theorem 3.1-2）より <InlineMath math="E|X| = \int_0^\infty P(|X| > t)\,dt = \sum_{n=1}^\infty \int_{n-1}^n P(|X| > t)\,dt" /> である（非負項の和なので区間ごとに分けてよい）。<InlineMath math="t \mapsto P(|X| > t)" /> は非増加なので、<InlineMath math="n - 1 \le t < n" /> で</p>
+                        <p>裾の公式（Theorem 3.1-2）より <InlineMath math="\displaystyle E|X| = \int_0^\infty P(|X| > t)\,dt = \sum_{n=1}^\infty \int_{n-1}^n P(|X| > t)\,dt" /> である（非負項の和なので区間ごとに分けてよい）。<InlineMath math="t \mapsto P(|X| > t)" /> は非増加なので、<InlineMath math="n - 1 \le t < n" /> で</p>
                         <BlockMath math="P(|X| \ge n) \le P(|X| > t) \le P(|X| \ge n - 1)" />
                         <p>である（左は <InlineMath math="\{|X| \ge n\} \subset \{|X| > t\}" />、右は <InlineMath math="\{|X| > t\} \subset \{|X| \ge n - 1\}" /> による）。区間 <InlineMath math="[n-1, n)" /> で積分して <InlineMath math="n" /> について足すと</p>
                         <BlockMath math="\sum_{n=1}^\infty P(|X| \ge n) \le E|X| \le \sum_{n=1}^\infty P(|X| \ge n - 1)" />
-                        <p>となる。右辺は <InlineMath math="P(|X| \ge 0) + \sum_{n \ge 1}P(|X| \ge n) = 1 + \sum_{n \ge 1} P(|X| \ge n)" /> である。</p>
-                        <p className="mt-4">この不等式から、<InlineMath math="E|X| < \infty" /> と <InlineMath math="\sum_n P(|X| \ge n) < \infty" /> は同値である。Proposition 3.1-1 より前者は可積分性と同値である。</p>
+                        <p>となる。右辺は <InlineMath math="\displaystyle P(|X| \ge 0) + \sum_{n \ge 1}P(|X| \ge n) = 1 + \sum_{n \ge 1} P(|X| \ge n)" /> である。</p>
+                        <p className="mt-4">この不等式から、<InlineMath math="E|X| < \infty" /> と <InlineMath math="\displaystyle \sum_n P(|X| \ge n) < \infty" /> は同値である。Proposition 3.1-1 より前者は可積分性と同値である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

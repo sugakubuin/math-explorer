@@ -32,8 +32,8 @@ export default function Exercises3_1_Chapter5() {
                 <ExerciseProblem chapterId="5" number={3}>
                     <p>向きつき曲面 <InlineMath math="S" /> を通るベクトル場 <InlineMath math="\mathbf{F}" /> の流束の定義を述べ、<InlineMath math="S" /> の向きを逆にすると流束がどう変わるかを答えよ。また、<InlineMath math="\mathbf{F} = (0, 0, z)" /> が半径 <InlineMath math="R" /> の球面を外向きに通る流束を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="S" /> の単位法線を <InlineMath math="\mathbf{n}" /> とするとき、流束は <InlineMath math="\iint_S \mathbf{F} \cdot d\mathbf{S} = \iint_S \mathbf{F} \cdot \mathbf{n}\,dS" /> である（Definition 5.4-2）。向きを逆にすると <InlineMath math="\mathbf{n}" /> が <InlineMath math="-\mathbf{n}" /> になるので、流束は <InlineMath math="-1" /> 倍になる（Proposition 5.4-1 (2)）。</p>
-                        <p className="mt-2">球面の外向き単位法線は <InlineMath math="\mathbf{n} = \mathbf{r}/R" /> なので（Example 5.4-1）、<InlineMath math="\mathbf{F} \cdot \mathbf{n} = z^2/R" /> である。Example 5.3-1 より <InlineMath math="\iint_S z^2\,dS = 4\pi R^4/3" /> なので</p>
+                        <p><InlineMath math="S" /> の単位法線を <InlineMath math="\mathbf{n}" /> とするとき、流束は <InlineMath math="\displaystyle \iint_S \mathbf{F} \cdot d\mathbf{S} = \iint_S \mathbf{F} \cdot \mathbf{n}\,dS" /> である（Definition 5.4-2）。向きを逆にすると <InlineMath math="\mathbf{n}" /> が <InlineMath math="-\mathbf{n}" /> になるので、流束は <InlineMath math="-1" /> 倍になる（Proposition 5.4-1 (2)）。</p>
+                        <p className="mt-2">球面の外向き単位法線は <InlineMath math="\mathbf{n} = \mathbf{r}/R" /> なので（Example 5.4-1）、<InlineMath math="\mathbf{F} \cdot \mathbf{n} = z^2/R" /> である。Example 5.3-1 より <InlineMath math="\displaystyle \iint_S z^2\,dS = 4\pi R^4/3" /> なので</p>
                         <BlockMath math="\iint_S \mathbf{F} \cdot d\mathbf{S} = \frac{1}{R} \cdot \frac{4\pi R^4}{3} = \frac{4\pi R^3}{3}" />
                         <p className="mt-2">である。</p>
                     </ExerciseSolution>
@@ -111,7 +111,7 @@ export default function Exercises3_1_Chapter5() {
                         <p className="mt-2">である。<InlineMath math="g(u, v) = \mathbf{F}(\mathbf{r}(u, v)) \cdot (\mathbf{r}_u \times \mathbf{r}_v)(u, v)" /> とおくと、<InlineMath math="g" /> は <InlineMath math="D" /> 上で連続である。</p>
                         <p className="mt-2"><InlineMath math="\det J > 0" /> のとき <InlineMath math="\det J = |\det J|" /> なので、重積分の変数変換公式（2-2 微分積分学II）より</p>
                         <BlockMath math="\iint_{D'} g(\Phi(s, t))\,|\det J|\,ds\,dt = \iint_D g(u, v)\,du\,dv" />
-                        <p className="mt-2">であり、これは示すべき等式である。<InlineMath math="\det J < 0" /> のとき <InlineMath math="\det J = -|\det J|" /> なので、同じ変換公式より左辺は <InlineMath math="-\iint_D g\,du\,dv" /> となる。</p>
+                        <p className="mt-2">であり、これは示すべき等式である。<InlineMath math="\det J < 0" /> のとき <InlineMath math="\det J = -|\det J|" /> なので、同じ変換公式より左辺は <InlineMath math="\displaystyle -\iint_D g\,du\,dv" /> となる。</p>
                         <p className="mt-2">Proposition 5.4-1 (1) と合わせると、流束は向きを保つ再パラメータ化で不変であり、パラメータの付け替えで法線の向きが反転すると符号が変わる（§5.1 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
@@ -122,11 +122,11 @@ export default function Exercises3_1_Chapter5() {
                     <BlockMath math="A = 2\pi\bar{x}L" />
                     <p className="mt-2">が成り立つことを示せ（パップス＝ギュルダンの定理）。また、これを用いてトーラスの面積 <InlineMath math="4\pi^2 Ra" /> を再び導け。</p>
                     <ExerciseSolution>
-                        <p>Proposition 5.2-3 より <InlineMath math="A = 2\pi\int_a^b g(t)\sqrt{g'(t)^2 + k'(t)^2}\,dt" /> である。<InlineMath math="C" /> の弧長要素は <InlineMath math="ds = |(g', 0, k')|\,dt = \sqrt{g'^2 + k'^2}\,dt" /> であり（Definition 3.2-1）、<InlineMath math="C" /> 上の点の <InlineMath math="x" /> 座標は <InlineMath math="g(t)" /> なので</p>
+                        <p>Proposition 5.2-3 より <InlineMath math="\displaystyle A = 2\pi\int_a^b g(t)\sqrt{g'(t)^2 + k'(t)^2}\,dt" /> である。<InlineMath math="C" /> の弧長要素は <InlineMath math="ds = |(g', 0, k')|\,dt = \sqrt{g'^2 + k'^2}\,dt" /> であり（Definition 3.2-1）、<InlineMath math="C" /> 上の点の <InlineMath math="x" /> 座標は <InlineMath math="g(t)" /> なので</p>
                         <BlockMath math="A = 2\pi\int_C x\,ds" />
                         <p className="mt-2">である。一方、一様な線密度 <InlineMath math="\rho" /> をもつ <InlineMath math="C" /> の重心の <InlineMath math="x" /> 座標は、Definition 3.2-2 より</p>
                         <BlockMath math="\bar{x} = \frac{1}{\rho L}\int_C \rho\,x\,ds = \frac{1}{L}\int_C x\,ds" />
-                        <p className="mt-2">である。よって <InlineMath math="\int_C x\,ds = \bar{x}L" /> であり、<InlineMath math="A = 2\pi\bar{x}L" /> を得る。</p>
+                        <p className="mt-2">である。よって <InlineMath math="\displaystyle \int_C x\,ds = \bar{x}L" /> であり、<InlineMath math="A = 2\pi\bar{x}L" /> を得る。</p>
                         <p className="mt-2">トーラス：<InlineMath math="xz" /> 平面の円 <InlineMath math="(R + a\cos t, 0, a\sin t)" />（<InlineMath math="0 < a < R" />）の長さは <InlineMath math="L = 2\pi a" /> であり、対称性からその重心は中心 <InlineMath math="(R, 0, 0)" /> なので <InlineMath math="\bar{x} = R" /> である。よって <InlineMath math="A = 2\pi \cdot R \cdot 2\pi a = 4\pi^2 Ra" /> であり、Example 5.2-4 と一致する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

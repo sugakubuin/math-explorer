@@ -1,4 +1,4 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
@@ -25,7 +25,7 @@ export default function DensitySeparability() {
                 </p>
                 <ul className="list-disc list-inside space-y-4 mt-4 ml-4">
                     <li>
-                        <strong>稠密 (Dense)</strong>: <InlineMath math="\overline{A} = X" /> が成り立つとき、<InlineMath math="A" /> は <InlineMath math="X" /> で稠密であるという。
+                        <strong>稠密 (Dense)</strong>:<BlockMath math="\overline{A} = X" />が成り立つとき、<InlineMath math="A" /> は <InlineMath math="X" /> で稠密であるという。
                     </li>
                     <li>
                         <strong>疎集合 (Nowhere Dense)</strong>: <InlineMath math="\mathrm{Int}(\overline{A}) = \emptyset" /> となるとき、<InlineMath math="A" /> は疎集合であるという。

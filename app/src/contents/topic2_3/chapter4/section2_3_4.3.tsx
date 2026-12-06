@@ -77,8 +77,8 @@ export default function IntermediateValueTheorem() {
                 <p className="mt-2">とする。<br />
                     最高次の係数が <InlineMath math="a_{2m+1} > 0" /> の場合を考える（負の場合は <InlineMath math="-P(x)" /> を考えればよい）。</p>
                 <p className="mt-4">
-                    <InlineMath math="x" /> が十分に大きい正の数のとき、最高次数の項 <InlineMath math="a_{2m+1}x^{2m+1}" /> が支配的になるため、<InlineMath math="\lim_{x \to \infty} P(x) = \infty" /> となる。よって、ある大きな実数 <InlineMath math="b > 0" /> に対して <InlineMath math="P(b) > 0" />。<br />
-                    逆に、<InlineMath math="x" /> が絶対値の大きな負の数のとき、奇数乗であるため最高次数の項は負となり <InlineMath math="\lim_{x \to -\infty} P(x) = -\infty" /> となる。よって、ある小さな実数 <InlineMath math="a < 0" /> に対して <InlineMath math="P(a) < 0" />。
+                    <InlineMath math="x" /> が十分に大きい正の数のとき、最高次数の項 <InlineMath math="a_{2m+1}x^{2m+1}" /> が支配的になるため、<InlineMath math="\displaystyle \lim_{x \to \infty} P(x) = \infty" /> となる。よって、ある大きな実数 <InlineMath math="b > 0" /> に対して <InlineMath math="P(b) > 0" />。<br />
+                    逆に、<InlineMath math="x" /> が絶対値の大きな負の数のとき、奇数乗であるため最高次数の項は負となり <InlineMath math="\displaystyle \lim_{x \to -\infty} P(x) = -\infty" /> となる。よって、ある小さな実数 <InlineMath math="a < 0" /> に対して <InlineMath math="P(a) < 0" />。
                 </p>
                 <p className="mt-4">
                     多項式 <InlineMath math="P(x)" /> は連続関数であるから、閉区間 <InlineMath math="[a, b]" /> において中間値の定理を適用する。

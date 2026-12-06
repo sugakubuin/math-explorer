@@ -136,7 +136,9 @@ export default function FermatsLittleTheoremStatementAndProof() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.1-2 (フェルマーの小定理の別証明)">
-                <p><InlineMath math="p" /> を素数とする。すべての非負整数 <InlineMath math="a" /> について <InlineMath math="a^p \equiv a \pmod{p}" /> が成り立つ。</p>
+                <p><InlineMath math="p" /> を素数とする。すべての非負整数 <InlineMath math="a" /> について</p>
+                <BlockMath math="a^p \equiv a \pmod{p}" />
+                <p>が成り立つ。</p>
 
             </ContentBox>
 

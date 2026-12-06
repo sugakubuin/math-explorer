@@ -65,14 +65,14 @@ export default function StrongLawOfLargeNumbers() {
                 <p>(1) 打ち切り：<InlineMath math="Y_k = X_k 1_{\{X_k \le k\}}" />、<InlineMath math="T_n = Y_1 + \cdots + Y_n" /> とおく。<InlineMath math="P(X_1 > t)" /> は <InlineMath math="t" /> について単調非増加なので、裾の公式（Theorem 3.1-2）より</p>
                 <BlockMath math="\begin{aligned} \sum_{k=1}^\infty P(X_k \ne Y_k) &= \sum_{k=1}^\infty P(X_1 > k) \\ &\le \int_0^\infty P(X_1 > t)\,dt = E[X_1] < \infty \end{aligned}" />
                 <p>である。第 1 補題（Lemma 8.1-1）より、ほとんど確実に、ある番号から先は <InlineMath math="X_k = Y_k" /> となる。よって <InlineMath math="(X_1 + \cdots + X_n) - T_n" /> はほとんど確実に有限の値で一定になり、<InlineMath math="T_n/n \to \mu" /> a.s. を示せば十分である。</p>
-                <p>(2) 部分列での収束：<InlineMath math="\alpha > 1" /> を固定し、<InlineMath math="k_n = \lfloor \alpha^n \rfloor" /> とする。<InlineMath math="Y_j" /> は対ごとに独立なので無相関で（Proposition 4.4-1）、<InlineMath math="\mathrm{Var}(T_{k_n}) \le \sum_{j \le k_n} E[Y_j^2]" /> である。<InlineMath math="\varepsilon > 0" /> について、チェビシェフの不等式と和の順序交換により</p>
+                <p>(2) 部分列での収束：<InlineMath math="\alpha > 1" /> を固定し、<InlineMath math="k_n = \lfloor \alpha^n \rfloor" /> とする。<InlineMath math="Y_j" /> は対ごとに独立なので無相関で（Proposition 4.4-1）、<InlineMath math="\displaystyle \mathrm{Var}(T_{k_n}) \le \sum_{j \le k_n} E[Y_j^2]" /> である。<InlineMath math="\varepsilon > 0" /> について、チェビシェフの不等式と和の順序交換により</p>
                 <BlockMath math="\begin{aligned} &\sum_{n=1}^\infty P\big(|T_{k_n} - E[T_{k_n}]| > \varepsilon k_n\big) \\ &\le \frac{1}{\varepsilon^2}\sum_{n=1}^\infty \frac{1}{k_n^2}\sum_{j \le k_n} E[Y_j^2] \\ &= \frac{1}{\varepsilon^2}\sum_{j=1}^\infty E[Y_j^2]\sum_{n : k_n \ge j}\frac{1}{k_n^2} \end{aligned}" />
-                <p>である。<InlineMath math="k_n \ge \alpha^n/2" /> なので、<InlineMath math="k_n \ge j" /> となる <InlineMath math="n" /> についての等比級数を評価して <InlineMath math="\sum_{n : k_n \ge j} k_n^{-2} \le \sum_{n : \alpha^n \ge j} 4\alpha^{-2n} \le \frac{4}{1 - \alpha^{-2}} \cdot \frac{1}{j^2}" /> となる。また、<InlineMath math="x \ge 0" /> について <InlineMath math="\sum_{j \ge \max(x, 1)} j^{-2} \le 2/\max(x, 1)" /> なので</p>
+                <p>である。<InlineMath math="k_n \ge \alpha^n/2" /> なので、<InlineMath math="k_n \ge j" /> となる <InlineMath math="n" /> についての等比級数を評価して <InlineMath math="\displaystyle \sum_{n : k_n \ge j} k_n^{-2} \le \sum_{n : \alpha^n \ge j} 4\alpha^{-2n} \le \frac{4}{1 - \alpha^{-2}} \cdot \frac{1}{j^2}" /> となる。また、<InlineMath math="x \ge 0" /> について <InlineMath math="\displaystyle \sum_{j \ge \max(x, 1)} j^{-2} \le 2/\max(x, 1)" /> なので</p>
                 <BlockMath math="\begin{aligned} \sum_{j=1}^\infty \frac{E[Y_j^2]}{j^2} &= E\Big[X_1^2\sum_{j \ge \max(X_1, 1)}\frac{1}{j^2}\Big] \\ &\le E\Big[\frac{2X_1^2}{\max(X_1, 1)}\Big] \le 2E[X_1] < \infty \end{aligned}" />
                 <p>である（<InlineMath math="E[Y_j^2] = E[X_1^2 1_{\{X_1 \le j\}}]" /> を使い、単調収束定理で和と期待値を交換した）。よって上の級数は収束し、Theorem 6.1-2 より <InlineMath math="(T_{k_n} - E[T_{k_n}])/k_n \to 0" /> a.s. である。さらに単調収束定理より <InlineMath math="E[Y_j] = E[X_1 1_{\{X_1 \le j\}}] \to \mu" /> なので、その平均（チェザロ平均）も <InlineMath math="E[T_{k_n}]/k_n \to \mu" /> となる。以上より <InlineMath math="T_{k_n}/k_n \to \mu" /> a.s. である。</p>
                 <p>(3) 間を埋める：<InlineMath math="Y_j \ge 0" /> なので <InlineMath math="T_m" /> は <InlineMath math="m" /> について単調非減少である。<InlineMath math="k_n \le m \le k_{n+1}" /> なら</p>
                 <BlockMath math="\frac{k_n}{k_{n+1}} \cdot \frac{T_{k_n}}{k_n} \le \frac{T_m}{m} \le \frac{k_{n+1}}{k_n} \cdot \frac{T_{k_{n+1}}}{k_{n+1}}" />
-                <p>であり、<InlineMath math="k_{n+1}/k_n \to \alpha" /> なので、ほとんど確実に <InlineMath math="\mu/\alpha \le \liminf_m T_m/m \le \limsup_m T_m/m \le \alpha\mu" /> となる。<InlineMath math="\alpha = 1 + 1/l" />（<InlineMath math="l = 1, 2, \ldots" />）について可算個の確率 1 の事象の共通部分をとれば、<InlineMath math="T_m/m \to \mu" /> a.s. である。</p>
+                <p>であり、<InlineMath math="k_{n+1}/k_n \to \alpha" /> なので、ほとんど確実に <InlineMath math="\displaystyle \mu/\alpha \le \liminf_m T_m/m \le \limsup_m T_m/m \le \alpha\mu" /> となる。<InlineMath math="\alpha = 1 + 1/l" />（<InlineMath math="l = 1, 2, \ldots" />）について可算個の確率 1 の事象の共通部分をとれば、<InlineMath math="T_m/m \to \mu" /> a.s. である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -81,13 +81,13 @@ export default function StrongLawOfLargeNumbers() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 8.3-1 (強大数の法則の逆)">
-                <p><InlineMath math="X_1, X_2, \ldots" /> が i.i.d. で <InlineMath math="E|X_1| = \infty" /> なら、<InlineMath math="\limsup_n |X_n|/n = \infty" /> a.s. であり、<InlineMath math="\bar{X}_n" /> はほとんど確実に有限の極限をもたない。</p>
+                <p><InlineMath math="X_1, X_2, \ldots" /> が i.i.d. で <InlineMath math="E|X_1| = \infty" /> なら、<InlineMath math="\displaystyle \limsup_n |X_n|/n = \infty" /> a.s. であり、<InlineMath math="\bar{X}_n" /> はほとんど確実に有限の極限をもたない。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="c > 0" /> とする。<InlineMath math="P(|X_1| > t)" /> は単調非増加なので、裾の公式より</p>
                 <BlockMath math="\begin{aligned} \sum_{n=1}^\infty P(|X_n| > cn) &\ge \int_1^\infty P\Big(\frac{|X_1|}{c} > t\Big)dt \\ &\ge \frac{E|X_1|}{c} - 1 = \infty \end{aligned}" />
-                <p>である。事象 <InlineMath math="\{|X_n| > cn\}" /> は相互独立なので、第 2 補題（Lemma 8.1-2）より、ほとんど確実に <InlineMath math="|X_n| > cn" /> が無限回起こる。<InlineMath math="c = 1, 2, \ldots" /> について共通部分をとれば、<InlineMath math="\limsup_n |X_n|/n = \infty" /> a.s. である。</p>
+                <p>である。事象 <InlineMath math="\{|X_n| > cn\}" /> は相互独立なので、第 2 補題（Lemma 8.1-2）より、ほとんど確実に <InlineMath math="|X_n| > cn" /> が無限回起こる。<InlineMath math="c = 1, 2, \ldots" /> について共通部分をとれば、<InlineMath math="\displaystyle \limsup_n |X_n|/n = \infty" /> a.s. である。</p>
                 <p>もしある <InlineMath math="\omega" /> で <InlineMath math="\bar{X}_n(\omega) \to L \in \mathbb{R}" /> なら</p>
                 <BlockMath math="\frac{X_n(\omega)}{n} = \bar{X}_n(\omega) - \frac{n - 1}{n}\bar{X}_{n-1}(\omega) \to L - L = 0" />
                 <p>となるが、これはほとんどすべての <InlineMath math="\omega" /> で起こりえない。</p>

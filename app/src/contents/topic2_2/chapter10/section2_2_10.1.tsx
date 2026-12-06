@@ -35,7 +35,7 @@ export default function Section2_2_10_1() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.1-1 (定数関数と簡単な関数の積分)">
-                <p><InlineMath math="[0,1]^2" /> を <InlineMath math="n \times n" /> 等分し、代表点を右上の頂点 <InlineMath math="\left(\dfrac{i}{n}, \dfrac{j}{n}\right)" /> とする。<InlineMath math="f = 1" /> のリーマン和は <InlineMath math="\sum_{i,j}\dfrac{1}{n^2} = 1" /> であり、積分は <InlineMath math="1" /> である。<InlineMath math="f = x" /> では</p>
+                <p><InlineMath math="[0,1]^2" /> を <InlineMath math="n \times n" /> 等分し、代表点を右上の頂点 <InlineMath math="\left(\dfrac{i}{n}, \dfrac{j}{n}\right)" /> とする。<InlineMath math="f = 1" /> のリーマン和は <InlineMath math="\displaystyle \sum_{i,j}\dfrac{1}{n^2} = 1" /> であり、積分は <InlineMath math="1" /> である。<InlineMath math="f = x" /> では</p>
                 <BlockMath math="\sum_{i=1}^n\sum_{j=1}^n\frac{i}{n}\cdot\frac{1}{n^2} = \frac{1}{n^3}\cdot n\cdot\frac{n(n+1)}{2} = \frac{n+1}{2n} \to \frac{1}{2}" />
                 <p className="mt-2">であるから、積分は <InlineMath math="\dfrac{1}{2}" /> である（可積分性は Theorem 10.1-1 による）。</p>
             </ContentBox>

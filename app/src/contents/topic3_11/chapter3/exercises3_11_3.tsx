@@ -8,40 +8,35 @@ export default function Exercises3_11_Chapter3() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        有限次元ベクトル空間 <InlineMath math="V" /> とその双対空間 <InlineMath math="V^*" /> に対して定義される <b><InlineMath math="(p, q)" /> 型テンソル</b>（Definition 3.1-1）の定義を、テンソル積の記号を用いて記せ。
-                    </p>
+                    <p><InlineMath math="(p, q)" /> 型テンソルの空間 <InlineMath math="T^p_q(V)" /> の定義を述べよ。また <InlineMath math="\dim V = 3" /> のとき <InlineMath math="\dim T^1_2(V)" /> を求め、内積と線形写像 <InlineMath math="V \to V" /> がそれぞれ何型のテンソルとみなせるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-1 より、<InlineMath math="(p, q)" /> 型テンソルの空間 <InlineMath math="T^{(p,q)}" /> は、
-                            <BlockMath math="T^{(p,q)} = V^{\otimes p} \otimes (V^*)^{\otimes q} = \underbrace{V \otimes \cdots \otimes V}_{p\text{個}} \otimes \underbrace{V^* \otimes \cdots \otimes V^*}_{q\text{個}}" />
-                            の元として定義される。
-                        </p>
+                        <p><InlineMath math="T^p_q(V) = V^{\otimes p} \otimes (V^*)^{\otimes q}" />（<InlineMath math="V" /> を <InlineMath math="p" /> 個、<InlineMath math="V^*" /> を <InlineMath math="q" /> 個並べたテンソル積）である（Definition 3.1-1）。</p>
+                        <p className="mt-4">基底 <InlineMath math="e_{i_1} \otimes \cdots \otimes e^{j_q}" /> の個数から <InlineMath math="\dim T^p_q(V) = n^{p + q}" /> なので、<InlineMath math="\dim T^1_2(V) = 3^3 = 27" /> である。</p>
+                        <p className="mt-4">内積は <InlineMath math="V \times V" /> 上の双線形形式なので <InlineMath math="(0, 2)" /> 型、線形写像 <InlineMath math="V \to V" /> は <InlineMath math="V^* \times V" /> 上の双線形形式 <InlineMath math="(\psi, v) \mapsto \psi(f(v))" /> とみなせるので <InlineMath math="(1, 1)" /> 型である（Proposition 3.1-1、Example 3.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        ベクトル空間 <InlineMath math="V" /> 上の <b>テンソル代数 <InlineMath math="T(V)" /></b>（Definition 3.2-1）は、各次数のテンソル空間のどのような演算によって構成されるベクトル空間か。
-                    </p>
+                    <p>テンソル代数 <InlineMath math="T(V)" /> とその乗法の定義を述べよ。また <InlineMath math="T(K^2)" /> で <InlineMath math="(e_1 + e_1 \otimes e_2) \otimes (1 + e_2)" /> を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.2-1 より、テンソル代数 <InlineMath math="T(V)" /> は、すべての自然数 <InlineMath math="n" /> に対する次数 <InlineMath math="n" /> のテンソル空間 <InlineMath math="V^{\otimes n}" /> の<b>直和</b>（direct sum）として構成される。
-                            <BlockMath math="T(V) = \bigoplus_{n=0}^{\infty} V^{\otimes n}" />
-                        </p>
+                        <p><InlineMath math="\displaystyle T(V) = \bigoplus_{k \geq 0} V^{\otimes k}" />（<InlineMath math="V^{\otimes 0} = K" />）であり、乗法は斉次元どうしでは純粋テンソルを連結する</p>
+                        <BlockMath math="\begin{aligned} &(v_1 \otimes \cdots \otimes v_k) \otimes (w_1 \otimes \cdots \otimes w_l) \\ &\quad = v_1 \otimes \cdots \otimes v_k \otimes w_1 \otimes \cdots \otimes w_l \end{aligned}" />
+                        <p>とし、双線形に拡張したものである（Definition 3.2-1）。</p>
+                        <p className="mt-4">分配法則で展開すると</p>
+                        <BlockMath math="\begin{aligned} &(e_1 + e_1 \otimes e_2) \otimes (1 + e_2) \\ &\quad = e_1 + e_1 \otimes e_2 + e_1 \otimes e_2 + e_1 \otimes e_2 \otimes e_2 \\ &\quad = e_1 + 2e_1 \otimes e_2 + e_1 \otimes e_2 \otimes e_2 \end{aligned}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        次数 <InlineMath math="n" /> のテンソル <InlineMath math="T \in V^{\otimes n}" /> が <b>対称テンソル</b>（Definition 3.3-1）であるとは、対称群 <InlineMath math="S_n" /> の任意の置換 <InlineMath math="\sigma" /> に対してどのような性質を満たすことか。
-                    </p>
+                    <p>標数 <InlineMath math="0" /> の体上で、対称化作用素 <InlineMath math="\mathrm{Sym}" /> と交代化作用素 <InlineMath math="\mathrm{Alt}" /> の定義を述べよ。また <InlineMath math="\mathrm{Sym}(e_1 \otimes e_2)" /> と <InlineMath math="\mathrm{Alt}(e_1 \otimes e_2)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.3-1 より、対称群 <InlineMath math="S_n" /> の任意の置換 <InlineMath math="\sigma \in S_n" /> による作用に対して不変であること、すなわち
-                            <BlockMath math="\sigma \cdot T = T" />
-                            を満たすことをいう。
-                        </p>
+                        <p><InlineMath math="T \in V^{\otimes k}" /> に対し</p>
+                        <BlockMath math="\begin{aligned} \mathrm{Sym}(T) &= \frac{1}{k!} \sum_{\sigma \in S_k} \sigma \cdot T, \\ \mathrm{Alt}(T) &= \frac{1}{k!} \sum_{\sigma \in S_k} \mathrm{sgn}(\sigma)\, \sigma \cdot T \end{aligned}" />
+                        <p>である（Definition 3.3-2、Definition 3.3-3）。ここで <InlineMath math="\sigma" /> は因子の位置を入れ替える作用である（Definition 3.3-1）。</p>
+                        <p className="mt-4"><InlineMath math="k = 2" /> では <InlineMath math="S_2 = \{\mathrm{id}, (1\ 2)\}" /> で、<InlineMath math="(1\ 2) \cdot (e_1 \otimes e_2) = e_2 \otimes e_1" /> なので</p>
+                        <BlockMath math="\begin{aligned} \mathrm{Sym}(e_1 \otimes e_2) &= \tfrac{1}{2}(e_1 \otimes e_2 + e_2 \otimes e_1), \\ \mathrm{Alt}(e_1 \otimes e_2) &= \tfrac{1}{2}(e_1 \otimes e_2 - e_2 \otimes e_1) \end{aligned}" />
+                        <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -50,64 +45,43 @@ export default function Exercises3_11_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        <InlineMath math="(1, 1)" /> 型テンソル <InlineMath math="A \in V \otimes V^*" /> を成分表示したとき、添字の付け方（上下）はどのようになるか（Example 3.1-1 参照）。また、このテンソルはどのような写像と自然に同一視できるか。
-                    </p>
+                    <p><InlineMath math="\mathbb{R}^2" /> の標準内積を <InlineMath math="(0, 2)" /> 型テンソル <InlineMath math="g" />（成分 <InlineMath math="g_{ij} = \delta_{ij}" />）とみなす。新しい基底 <InlineMath math="e'_1 = e_1 + e_2" />、<InlineMath math="e'_2 = e_2" /> に関する成分 <InlineMath math="g'_{ij}" /> を、成分の変換則を用いて求めよ。また、<InlineMath math="g'_{ij} = \langle e'_i, e'_j \rangle" /> を直接計算して確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 3.1-1 より、<InlineMath math="(1, 1)" /> 型テンソルの成分は、反変成分（上付き）が1つ、共変成分（下付き）が1つであるため、<InlineMath math="A^i{}_j" /> のように表記される。
-                        </p>
-                        <p>
-                            また、この空間は自己準同型（線形写像）の空間 <InlineMath math="\mathrm{Hom}(V, V)" /> と自然に同一視できる。
-                        </p>
+                        <p>変換行列は <InlineMath math="P = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}" />（<InlineMath math="\displaystyle e'_j = \sum_i P^i{}_j e_i" />）である。共変添字ごとに <InlineMath math="P" /> が掛かるので（Theorem 3.1-1）、<InlineMath math="g' = P^{\mathsf{T}} g P" /> であり</p>
+                        <BlockMath math="g' = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}" />
+                        <p>である。直接計算すると <InlineMath math="\langle e'_1, e'_1 \rangle = \langle (1, 1), (1, 1) \rangle = 2" />、<InlineMath math="\langle e'_1, e'_2 \rangle = \langle (1, 1), (0, 1) \rangle = 1" />、<InlineMath math="\langle e'_2, e'_2 \rangle = 1" /> で一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        <InlineMath math="\mathbb{R}^2" /> の基底を <InlineMath math="\{e_1, e_2\}" /> とする。テンソル <InlineMath math="e_1 \otimes e_2" /> に対して <b>対称化作用素</b> <InlineMath math="\mathrm{Sym}" />（Definition 3.3-2）を適用した結果を求めよ。
-                    </p>
+                    <p><InlineMath math="(1, 1)" /> 型テンソル <InlineMath math="A = e_1 \otimes e^2 \in T^1_1(\mathbb{R}^2)" /> の、問題 3.4 と同じ新しい基底 <InlineMath math="e'_1 = e_1 + e_2" />、<InlineMath math="e'_2 = e_2" /> に関する成分を求めよ。また、<InlineMath math="A" /> を線形写像 <InlineMath math="v \mapsto e^2(v)\, e_1" /> とみなして結果を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.3-2 より、<InlineMath math="n=2" /> の場合の対称化作用素は、
-                            <BlockMath math="\mathrm{Sym}(v_1 \otimes v_2) = \frac{1}{2}(v_1 \otimes v_2 + v_2 \otimes v_1)" />
-                            である（Example 3.3-1 も参照）。
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="e_1 \otimes e_2" /> に適用すると、
-                            <BlockMath math="\mathrm{Sym}(e_1 \otimes e_2) = \frac{1}{2}(e_1 \otimes e_2 + e_2 \otimes e_1)" />
-                            となる。
-                        </p>
+                        <p>成分の行列は <InlineMath math="A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> である。反変添字に <InlineMath math="Q = P^{-1}" />、共変添字に <InlineMath math="P" /> が掛かるので（Theorem 3.1-1）、<InlineMath math="A' = P^{-1} A P" /> である。<InlineMath math="P^{-1} = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}" />、<InlineMath math="AP = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}" /> より</p>
+                        <BlockMath math="A' = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}" />
+                        <p>である。すなわち</p>
+                        <BlockMath math="\begin{aligned} A &= e'_1 \otimes e'^1 + e'_1 \otimes e'^2 \\ &\quad - e'_2 \otimes e'^1 - e'_2 \otimes e'^2 \end{aligned}" />
+                        <p>である。線形写像としては <InlineMath math="A(e'_1) = A(e_1 + e_2) = e_1" />、<InlineMath math="A(e'_2) = A(e_2) = e_1" /> であり、<InlineMath math="e_1 = e'_1 - e'_2" /> なので、新しい基底での表現行列の各列は <InlineMath math="(1, -1)^{\mathsf{T}}" /> となり、一致する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        三次元ベクトル空間 <InlineMath math="V" /> において、<b>交代テンソル</b> の空間 <InlineMath math="\bigwedge^2(V)" /> の次元を求めよ。また、基底 <InlineMath math="\{e_1, e_2, e_3\}" /> を用いてその基底の形を例示せよ。
-                    </p>
+                    <p>線形写像 <InlineMath math="f : K^2 \to M_2(K)" /> を <InlineMath math="f(e_1) = E_{12}" />、<InlineMath math="f(e_2) = E_{21}" />（<InlineMath math="E_{ij}" /> は行列単位）で定める。<InlineMath math="f" /> を拡張する代数準同型 <InlineMath math="\tilde{f} : T(K^2) \to M_2(K)" /> について、<InlineMath math="\tilde{f}(e_1 \otimes e_2 - e_2 \otimes e_1)" /> と <InlineMath math="\tilde{f}(e_1 \otimes e_1)" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Example 3.3-2 より、次元は <InlineMath math="\binom{\dim V}{2} = \binom{3}{2} = 3" /> である。
-                        </p>
-                        <p>
-                            交代テンソルの空間の基底は、交代化作用素 <InlineMath math="\mathrm{Alt}" /> を用いて、
-                            <BlockMath math="e_1 \otimes e_2 - e_2 \otimes e_1, \quad e_1 \otimes e_3 - e_3 \otimes e_1, \quad e_2 \otimes e_3 - e_3 \otimes e_2" />
-                            （あるいはその定数倍）の 3 つで与えられる。
-                        </p>
+                        <p>Theorem 3.2-1 より、<InlineMath math="\tilde{f}" /> は <InlineMath math="\tilde{f}(v_1 \otimes \cdots \otimes v_k) = f(v_1) \cdots f(v_k)" /> を満たす。<InlineMath math="E_{ij} E_{kl} = \delta_{jk} E_{il}" /> を使うと</p>
+                        <BlockMath math="\begin{aligned} \tilde{f}(e_1 \otimes e_2 - e_2 \otimes e_1) &= E_{12}E_{21} - E_{21}E_{12} \\ &= E_{11} - E_{22} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \end{aligned}" />
+                        <p>であり、<InlineMath math="\tilde{f}(e_1 \otimes e_1) = E_{12}^2 = 0" /> である。<InlineMath math="T(K^2)" /> では <InlineMath math="e_1 \otimes e_1 \neq 0" /> なので、<InlineMath math="\tilde{f}" /> は単射ではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        テンソル代数 <InlineMath math="T(V)" /> において、次数 1 の元 <InlineMath math="u, v \in V" /> に対して、積 <InlineMath math="u \otimes v" /> はどの階数のテンソル空間に属するか。また、積の非可換性について簡潔に述べよ（Example 3.2-1 参照）。
-                    </p>
+                    <p>標数 <InlineMath math="0" /> の体 <InlineMath math="K" /> 上で <InlineMath math="V = K^3" /> とする。<InlineMath math="\dim S^2(V)" /> と <InlineMath math="\dim A^2(V)" /> を求め、和が <InlineMath math="\dim V^{\otimes 2}" /> に等しいことを確かめよ。また <InlineMath math="T = e_1 \otimes e_2 + 2e_2 \otimes e_3" /> の <InlineMath math="\mathrm{Sym}(T)" /> と <InlineMath math="\mathrm{Alt}(T)" /> を求め、<InlineMath math="T = \mathrm{Sym}(T) + \mathrm{Alt}(T)" /> を確かめよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.2-1 より、次数 1 の元同士の積は次数 <InlineMath math="1+1=2" /> の空間である <InlineMath math="V \otimes V" /> に属する。
-                        </p>
-                        <p>
-                            Example 3.2-2 にあるように、テンソル代数における積は一般に非可換であり、<InlineMath math="u \otimes v" /> と <InlineMath math="v \otimes u" /> は基底が入れ替わるため、異なるテンソルとして区別される。
-                        </p>
+                        <p>Theorem 3.3-1 より</p>
+                        <BlockMath math="\dim S^2(V) = \binom{3 + 1}{2} = 6, \qquad \dim A^2(V) = \binom{3}{2} = 3" />
+                        <p>であり、<InlineMath math="6 + 3 = 9 = 3^2 = \dim V^{\otimes 2}" /> である。</p>
+                        <p className="mt-4">問題 3.3 と同様に計算すると</p>
+                        <BlockMath math="\begin{aligned} \mathrm{Sym}(T) &= \tfrac{1}{2}(e_1 \otimes e_2 + e_2 \otimes e_1) \\ &\quad + (e_2 \otimes e_3 + e_3 \otimes e_2), \\ \mathrm{Alt}(T) &= \tfrac{1}{2}(e_1 \otimes e_2 - e_2 \otimes e_1) \\ &\quad + (e_2 \otimes e_3 - e_3 \otimes e_2) \end{aligned}" />
+                        <p>である。加えると <InlineMath math="e_2 \otimes e_1" /> と <InlineMath math="e_3 \otimes e_2" /> の項が消え、<InlineMath math="e_1 \otimes e_2 + 2e_2 \otimes e_3 = T" /> となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -116,69 +90,42 @@ export default function Exercises3_11_Chapter3() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        対称化作用素 <InlineMath math="\mathrm{Sym} : V^{\otimes n} \to V^{\otimes n}" /> が <b>冪等写像</b> であること（<InlineMath math="\mathrm{Sym} \circ \mathrm{Sym} = \mathrm{Sym}" />）を、作用素の定義に基づき証明せよ（Proposition 3.3-1）。
-                    </p>
+                    <p>標数が <InlineMath math="2" /> でない体 <InlineMath math="K" /> 上のベクトル空間 <InlineMath math="V" /> について、<InlineMath math="V^{\otimes 2}" /> の対称テンソルの空間 <InlineMath math="S^2(V)" /> と交代テンソルの空間 <InlineMath math="A^2(V)" /> は</p>
+                    <BlockMath math="V^{\otimes 2} = S^2(V) \oplus A^2(V)" />
+                    <p>を満たすことを証明せよ。ここで <InlineMath math="\tau = (1\ 2)" /> として、<InlineMath math="S^2(V) = \{T \mid \tau \cdot T = T\}" />、<InlineMath math="A^2(V) = \{T \mid \tau \cdot T = -T\}" /> である。</p>
                     <ExerciseSolution>
-                        <p>
-                            任意の <InlineMath math="t \in V^{\otimes n}" /> に対して、<InlineMath math="T = \mathrm{Sym}(t)" /> とおくと、<InlineMath math="T" /> は対称テンソル（Definition 3.3-1）である。
-                        </p>
-                        <p>
-                            すなわち、任意の置換 <InlineMath math="\sigma \in S_n" /> に対して <InlineMath math="\sigma \cdot T = T" /> が成り立つ。
-                        </p>
-                        <p>
-                            これに再び対称化作用素を適用すると、
-                            <BlockMath math="\begin{aligned} \mathrm{Sym}(T) &= \frac{1}{n!} \sum_{\sigma \in S_n} \sigma \cdot T \\ &= \frac{1}{n!} \sum_{\sigma \in S_n} T \\ &= \frac{n!}{n!} T = T \end{aligned}" />
-                        </p>
-                        <p>
-                            したがって、<InlineMath math="\mathrm{Sym}(\mathrm{Sym}(t)) = \mathrm{Sym}(t)" /> となり、冪等性が示された。
-                        </p>
+                        <p>和であること：<InlineMath math="T \in V^{\otimes 2}" /> に対し</p>
+                        <BlockMath math="T_+ = \tfrac{1}{2}(T + \tau \cdot T), \qquad T_- = \tfrac{1}{2}(T - \tau \cdot T)" />
+                        <p>とおく（<InlineMath math="2" /> は可逆）。<InlineMath math="\tau^2 = \mathrm{id}" /> と Proposition 3.3-1 より <InlineMath math="\tau \cdot (\tau \cdot T) = T" /> なので、<InlineMath math="\tau \cdot T_+ = \tfrac{1}{2}(\tau \cdot T + T) = T_+" />、<InlineMath math="\tau \cdot T_- = \tfrac{1}{2}(\tau \cdot T - T) = -T_-" /> である。よって <InlineMath math="T_+ \in S^2(V)" />、<InlineMath math="T_- \in A^2(V)" /> で、<InlineMath math="T = T_+ + T_-" /> である。</p>
+                        <p className="mt-4">直和であること：<InlineMath math="T \in S^2(V) \cap A^2(V)" /> なら <InlineMath math="T = \tau \cdot T = -T" /> なので <InlineMath math="2T = 0" />、すなわち <InlineMath math="T = 0" /> である。</p>
+                        <p className="mt-4">以上より <InlineMath math="V^{\otimes 2} = S^2(V) \oplus A^2(V)" /> である。標数 <InlineMath math="0" /> では <InlineMath math="T_+ = \mathrm{Sym}(T)" />、<InlineMath math="T_- = \mathrm{Alt}(T)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        交代化作用素 <InlineMath math="\mathrm{Alt}" /> において、隣接する 2 つの変数が一致する純粋テンソル <InlineMath math="t = v_1 \otimes \cdots \otimes w \otimes w \otimes \cdots \otimes v_n" /> を適用すると <InlineMath math="0" /> になることを、交代化作用素の定義を用いて証明せよ（Proposition 3.3-2）。
-                    </p>
+                    <p>標数 <InlineMath math="0" /> の体上で、<InlineMath math="k \geq 2" /> のとき <InlineMath math="V^{\otimes k}" /> 上の作用素について</p>
+                    <BlockMath math="\mathrm{Sym} \circ \mathrm{Alt} = 0, \qquad \mathrm{Alt} \circ \mathrm{Sym} = 0" />
+                    <p>が成り立つことを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            隣接する一致する変数の位置を入れ替える互換を <InlineMath math="\tau" /> とする。このとき、<InlineMath math="\tau \cdot t = t" /> である。
-                        </p>
-                        <p>
-                            交代化作用素の定義式より、
-                            <BlockMath math="\mathrm{Alt}(t) = \frac{1}{n!} \sum_{\sigma \in S_n} \mathrm{sgn}(\sigma) \sigma \cdot t" />
-                        </p>
-                        <p>
-                            ここで、置換 <InlineMath math="\sigma" /> に対して <InlineMath math="\sigma' = \sigma \circ \tau" /> とおくと、和の順序を入れ替えても全体は変わらない（対称群の性質）。
-                            また、置換の符号の性質から <InlineMath math="\mathrm{sgn}(\sigma') = \mathrm{sgn}(\sigma)\mathrm{sgn}(\tau) = -\mathrm{sgn}(\sigma)" /> である。
-                        </p>
-                        <p>
-                            したがって、
-                            <BlockMath math="\mathrm{Alt}(t) = \mathrm{Alt}(\tau \cdot t) = \frac{1}{n!} \sum_{\sigma \in S_n} \mathrm{sgn}(\sigma) (\sigma \circ \tau) \cdot t = -\mathrm{Alt}(t)" />
-                            が得られる。<InlineMath math="\mathrm{Alt}(t) = -\mathrm{Alt}(t)" /> より、<InlineMath math="\mathrm{Alt}(t) = 0" /> である。
-                        </p>
+                        <p>まず、<InlineMath math="k \geq 2" /> では <InlineMath math="\displaystyle \sum_{\sigma \in S_k} \mathrm{sgn}(\sigma) = 0" /> である。実際、互換 <InlineMath math="\tau = (1\ 2)" /> を右から掛ける写像 <InlineMath math="\sigma \mapsto \sigma\tau" /> は <InlineMath math="S_k" /> の全単射で <InlineMath math="\mathrm{sgn}(\sigma\tau) = -\mathrm{sgn}(\sigma)" /> なので、和を <InlineMath math="s" /> とすると <InlineMath math="s = -s" /> となり <InlineMath math="s = 0" /> である。</p>
+                        <p className="mt-4"><InlineMath math="\mathrm{Sym} \circ \mathrm{Alt} = 0" />：<InlineMath math="S = \mathrm{Alt}(T)" /> は交代テンソル（Proposition 3.3-3）なので、すべての <InlineMath math="\sigma" /> で <InlineMath math="\sigma \cdot S = \mathrm{sgn}(\sigma) S" /> である。よって</p>
+                        <BlockMath math="\mathrm{Sym}(S) = \frac{1}{k!} \sum_{\sigma} \mathrm{sgn}(\sigma)\, S = 0" />
+                        <p>である。</p>
+                        <p className="mt-4"><InlineMath math="\mathrm{Alt} \circ \mathrm{Sym} = 0" />：<InlineMath math="R = \mathrm{Sym}(T)" /> は対称テンソル（Proposition 3.3-2）なので <InlineMath math="\sigma \cdot R = R" /> であり、</p>
+                        <BlockMath math="\mathrm{Alt}(R) = \frac{1}{k!} \sum_{\sigma} \mathrm{sgn}(\sigma)\, R = 0" />
+                        <p>である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        ベクトル空間 <InlineMath math="V" /> の <b>テンソル代数の普遍性</b>（Theorem 3.2-1）を用いて、二つのベクトル空間の間の線形写像 <InlineMath math="f: V \to W" /> が、テンソル代数の間の代数準同型 <InlineMath math="T(f) : T(V) \to T(W)" /> を一意に誘導することを説明せよ。
-                    </p>
+                    <p><InlineMath math="K" /> 上の代数 <InlineMath math="B" /> と線形写像 <InlineMath math="j : V \to B" /> の組が次の性質をもつとする：任意の代数 <InlineMath math="A" /> と線形写像 <InlineMath math="f : V \to A" /> に対し、<InlineMath math="g \circ j = f" /> を満たす代数準同型 <InlineMath math="g : B \to A" /> がただ一つ存在する。このとき、<InlineMath math="\Phi|_V = j" /> を満たす代数同型 <InlineMath math="\Phi : T(V) \to B" /> が存在することを示せ。ただし、<InlineMath math="T(V)" /> と包含 <InlineMath math="V \subset T(V)" /> も同じ性質をもつ（Theorem 3.2-1）ことは用いてよい。</p>
                     <ExerciseSolution>
-                        <p>
-                            Theorem 3.2-1 において、代数 <InlineMath math="A" /> として次数付き代数である <InlineMath math="T(W)" /> をとる。
-                        </p>
-                        <p>
-                            写像 <InlineMath math="\phi: V \to T(W)" /> を、<InlineMath math="f" /> と次数 1 の空間への包含写像の合成として定義する。すなわち、<InlineMath math="\phi(v) = f(v) \in W = W^{\otimes 1} \subset T(W)" /> である。
-                        </p>
-                        <p>
-                            このとき、テンソル代数の普遍性により、線形写像 <InlineMath math="\phi" /> は代数準同型 <InlineMath math="\tilde{\phi} : T(V) \to T(W)" /> へと一意に拡張される。
-                        </p>
-                        <p>
-                            この <InlineMath math="\tilde{\phi}" /> が求める写像 <InlineMath math="T(f)" /> であり、純粋テンソルに対しては <InlineMath math="T(f)(v_1 \otimes \cdots \otimes v_n) = f(v_1) \otimes \cdots \otimes f(v_n)" /> と作用するものである。
-                        </p>
+                        <p><InlineMath math="T(V)" /> の普遍性を <InlineMath math="A = B" />、<InlineMath math="f = j" /> に適用して、<InlineMath math="\Phi|_V = j" /> を満たす代数準同型 <InlineMath math="\Phi : T(V) \to B" /> を得る。<InlineMath math="B" /> の性質を <InlineMath math="A = T(V)" />、<InlineMath math="f" /> = 包含 <InlineMath math="V \to T(V)" /> に適用して、<InlineMath math="\Psi \circ j = \mathrm{incl}" /> を満たす代数準同型 <InlineMath math="\Psi : B \to T(V)" /> を得る。</p>
+                        <p className="mt-4"><InlineMath math="\Psi \circ \Phi : T(V) \to T(V)" /> は代数準同型で、<InlineMath math="v \in V" /> について <InlineMath math="\Psi(\Phi(v)) = \Psi(j(v)) = v" /> を満たす。恒等写像 <InlineMath math="\mathrm{id}_{T(V)}" /> も同じ条件を満たす代数準同型なので、<InlineMath math="T(V)" /> の普遍性における一意性（<InlineMath math="A = T(V)" />、<InlineMath math="f" /> = 包含）から <InlineMath math="\Psi \circ \Phi = \mathrm{id}_{T(V)}" /> である。</p>
+                        <p className="mt-4">同様に <InlineMath math="\Phi \circ \Psi : B \to B" /> は <InlineMath math="\Phi(\Psi(j(v))) = \Phi(v) = j(v)" /> を満たす代数準同型で、<InlineMath math="\mathrm{id}_B" /> も同じ条件を満たすので、<InlineMath math="B" /> の性質における一意性（<InlineMath math="A = B" />、<InlineMath math="f = j" />）から <InlineMath math="\Phi \circ \Psi = \mathrm{id}_B" /> である。</p>
+                        <p className="mt-4">よって <InlineMath math="\Phi" /> は逆写像 <InlineMath math="\Psi" /> をもつ代数同型である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

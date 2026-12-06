@@ -69,7 +69,7 @@ export default function Section2_2_12_1() {
                 <p className="mt-2"><InlineMath math="\boldsymbol{r}" /> は正則であるから、<InlineMath math="m = \min\|\boldsymbol{r}'\| > 0" /> および <InlineMath math="M = \max\|\boldsymbol{r}'\|" /> が存在して <InlineMath math="m\Delta t_i \le \Delta s_i \le M\Delta t_i" /> であり、<InlineMath math="\max\Delta s_i \to 0" /> と <InlineMath math="|\Delta| \to 0" /> は同値である。</p>
                 <p className="mt-2"><InlineMath math="\|\boldsymbol{r}'\|" /> は閉区間 <InlineMath math="[a,b]" /> 上で一様連続であり、<InlineMath math="f \circ \boldsymbol{r}" /> は連続なので有界である。<InlineMath math="|f(\boldsymbol{r}(t))| \le K" /> とし、<InlineMath math="\omega(\delta) = \sup_{|t - t'| \le \delta}\big|\,\|\boldsymbol{r}'(t)\| - \|\boldsymbol{r}'(t')\|\,\big|" /> とおくと <InlineMath math="\omega(\delta) \to 0" />（<InlineMath math="\delta \to 0" />）であり、</p>
                 <BlockMath math="\begin{aligned} &\left|\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\big(\|\boldsymbol{r}'(\xi_i)\| - \|\boldsymbol{r}'(\tau_i)\|\big)\Delta t_i\right| \\ &\quad \le K\,\omega(|\Delta|)\,(b - a) \to 0 \end{aligned}" />
-                <p className="mt-2">である。一方、<InlineMath math="\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\|\boldsymbol{r}'(\tau_i)\|\Delta t_i" /> は連続関数 <InlineMath math="f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。したがって、線積分の定義の極限が存在し、その値はこの積分に等しい。</p>
+                <p className="mt-2">である。一方、<InlineMath math="\displaystyle \sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\|\boldsymbol{r}'(\tau_i)\|\Delta t_i" /> は連続関数 <InlineMath math="f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。したがって、線積分の定義の極限が存在し、その値はこの積分に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -103,7 +103,7 @@ export default function Section2_2_12_1() {
             <ContentBox type="note" title="§12.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>スカラー場の線積分は、曲線上の各点での関数値と微小な弧長の積を足し合わせた極限として定義される（例：針金の質量の計算）。</li>
-                    <li>実際の計算は、曲線のパラメータ表示を用いて <InlineMath math="\int_a^b f(\mathbf{r}(t)) \|\mathbf{r}'(t)\| \, dt" /> という1変数の定積分に帰着させる。</li>
+                    <li>実際の計算は、曲線のパラメータ表示を用いて <InlineMath math="\displaystyle \int_a^b f(\mathbf{r}(t)) \|\mathbf{r}'(t)\| \, dt" /> という1変数の定積分に帰着させる。</li>
                     <li>スカラー場の線積分の値は、曲線のパラメータの取り方や向きに依存しない。</li>
                     <li>計算公式により、スカラー場の線積分は具体的な曲線上で1変数の定積分として計算できる。</li>
                 </ul>

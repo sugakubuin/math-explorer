@@ -24,7 +24,7 @@ export default function WeakLawOfLargeNumbers() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>和の分散の公式（Proposition 3.3-2）で共分散の項がすべて 0 なので、<InlineMath math="\mathrm{Var}(X_1 + \cdots + X_n) = \sum_i \mathrm{Var}(X_i) \le nC" /> である。<InlineMath math="E[\bar{X}_n] = \mu" /> なので</p>
+                <p>和の分散の公式（Proposition 3.3-2）で共分散の項がすべて 0 なので、<InlineMath math="\displaystyle \mathrm{Var}(X_1 + \cdots + X_n) = \sum_i \mathrm{Var}(X_i) \le nC" /> である。<InlineMath math="E[\bar{X}_n] = \mu" /> なので</p>
                 <BlockMath math="\begin{aligned} E[(\bar{X}_n - \mu)^2] &= \frac{1}{n^2}\mathrm{Var}\Big(\sum_{i=1}^n X_i\Big) \\ &\le \frac{C}{n} \to 0 \end{aligned}" />
                 <p>となり、<InlineMath math="L^2" /> 収束する。チェビシェフの不等式を適用すれば、最後の不等式と確率収束が得られる（Theorem 6.3-1 (1)）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -78,7 +78,7 @@ export default function WeakLawOfLargeNumbers() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="X_1" /> の特性関数を <InlineMath math="\varphi" /> とする。Theorem 7.3-4 と Proposition 7.1-1 (4) より <InlineMath math="\varphi_{\bar{X}_n}(t) = \varphi(t/n)^n" /> である。</p>
-                <p>複素数 <InlineMath math="|a|, |b| \le 1" /> について、<InlineMath math="a^n - b^n = \sum_{k=0}^{n-1}a^k(a - b)b^{n-1-k}" /> より <InlineMath math="|a^n - b^n| \le n|a - b|" /> である。<InlineMath math="t" /> を固定し、<InlineMath math="a = \varphi(t/n)" />、<InlineMath math="b = e^{i\mu t/n}" /> とおく。Theorem 7.2-2（<InlineMath math="n = 1" />）より <InlineMath math="\varphi(s) = 1 + i\mu s + o(|s|)" />、Lemma 7.2-1 より <InlineMath math="|e^{iy} - 1 - iy| \le y^2/2" /> なので</p>
+                <p>複素数 <InlineMath math="|a|, |b| \le 1" /> について、<InlineMath math="\displaystyle a^n - b^n = \sum_{k=0}^{n-1}a^k(a - b)b^{n-1-k}" /> より <InlineMath math="|a^n - b^n| \le n|a - b|" /> である。<InlineMath math="t" /> を固定し、<InlineMath math="a = \varphi(t/n)" />、<InlineMath math="b = e^{i\mu t/n}" /> とおく。Theorem 7.2-2（<InlineMath math="n = 1" />）より <InlineMath math="\varphi(s) = 1 + i\mu s + o(|s|)" />、Lemma 7.2-1 より <InlineMath math="|e^{iy} - 1 - iy| \le y^2/2" /> なので</p>
                 <BlockMath math="\begin{aligned} n|a - b| &\le n\Big|\varphi\Big(\frac{t}{n}\Big) - 1 - \frac{i\mu t}{n}\Big| + n \cdot \frac{\mu^2t^2}{2n^2} \\ &= n \cdot o\Big(\frac{1}{n}\Big) + \frac{\mu^2t^2}{2n} \to 0 \end{aligned}" />
                 <p>となる。よって <InlineMath math="\varphi_{\bar{X}_n}(t) = a^n" /> は <InlineMath math="b^n = e^{i\mu t}" /> と同じ極限をもち、<InlineMath math="\varphi_{\bar{X}_n}(t) \to e^{i\mu t}" /> である。右辺は定数 <InlineMath math="\mu" /> の特性関数（Example 7.1-3）で連続なので、レヴィの連続性定理（Theorem 7.4-1）より <InlineMath math="\bar{X}_n \xrightarrow{d} \mu" /> であり、Proposition 6.4-1 より <InlineMath math="\bar{X}_n \xrightarrow{P} \mu" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

@@ -48,7 +48,7 @@ export default function HeatInitialValueProblem() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.3-2 (ステップ型の初期値)">
-                <p><InlineMath math="f" /> を <InlineMath math="x > 0" /> で 1、<InlineMath math="x < 0" /> で 0 とする。<InlineMath math="z = x - y" /> と置換し、誤差関数 <InlineMath math="\mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> を使うと</p>
+                <p><InlineMath math="f" /> を <InlineMath math="x > 0" /> で 1、<InlineMath math="x < 0" /> で 0 とする。<InlineMath math="z = x - y" /> と置換し、誤差関数 <InlineMath math="\displaystyle \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> を使うと</p>
                 <BlockMath math="\begin{aligned} u(x, t) &= \int_0^\infty K(x - y, t)\,dy = \int_{-\infty}^xK(z, t)\,dz \\ &= \frac{1}{2}\Big(1 + \mathrm{erf}\frac{x}{2\sqrt{\kappa t}}\Big) \end{aligned}" />
                 <p>である。<InlineMath math="t > 0" /> では不連続な初期値がただちに滑らかになり、<InlineMath math="x = 0" /> では常に <InlineMath math="u = 1/2" /> である。<InlineMath math="f" /> は <InlineMath math="x_0 \ne 0" /> で連続なので、そこでは Theorem 7.3-1 (3) のとおり <InlineMath math="u \to f(x_0)" /> である。</p>
             </ContentBox>
@@ -91,7 +91,7 @@ export default function HeatInitialValueProblem() {
             </p>
 
             <ContentBox type="example" title="Example 7.3-3 (一様な熱源と周期的な熱源)">
-                <p>(1) <InlineMath math="h = 1" /> のとき、<InlineMath math="\int K\,dy = 1" /> から <InlineMath math="u = \int_0^t1\,ds = t" /> である。<InlineMath math="u_t = 1 = \kappa u_{xx} + 1" /> を満たす。</p>
+                <p>(1) <InlineMath math="h = 1" /> のとき、<InlineMath math="\int K\,dy = 1" /> から <InlineMath math="\displaystyle u = \int_0^t1\,ds = t" /> である。<InlineMath math="u_t = 1 = \kappa u_{xx} + 1" /> を満たす。</p>
                 <p>(2) <InlineMath math="h = \sin x" /> のとき、<InlineMath math="\int K(y, \tau)\cos y\,dy = e^{-\kappa\tau}" />、<InlineMath math="\int K(y, \tau)\sin y\,dy = 0" /> から <InlineMath math="\int K(y, \tau)\sin(x - y)\,dy = e^{-\kappa\tau}\sin x" /> である。よって</p>
                 <BlockMath math="u = \sin x\int_0^te^{-\kappa(t-s)}\,ds = \frac{1 - e^{-\kappa t}}{\kappa}\sin x" />
                 <p>である。検算すると <InlineMath math="u_t = e^{-\kappa t}\sin x" />、<InlineMath math="\kappa u_{xx} = -(1 - e^{-\kappa t})\sin x" /> で、差は <InlineMath math="\sin x" /> である。<InlineMath math="t \to \infty" /> で <InlineMath math="u" /> は定常解 <InlineMath math="\sin x/\kappa" /> に近づく。</p>
@@ -102,7 +102,7 @@ export default function HeatInitialValueProblem() {
             </p>
 
             <ContentBox type="remark" title="デュアメルの原理の意味">
-                <p>線形系 <InlineMath math="x' = Ax + b(t)" /> の解の公式 <InlineMath math="x(t) = \int_0^te^{A(t-s)}b(s)\,ds" />（初期値 0、Theorem 2.4-1）では、時刻 <InlineMath math="s" /> の入力 <InlineMath math="b(s)" /> が斉次方程式の流れ <InlineMath math="e^{A(t-s)}" /> で運ばれます。デュアメルの原理はその偏微分方程式版で、<InlineMath math="e^{A(t-s)}" /> の役割を熱核との畳み込みが果たしています。同じ原理は波動方程式など他の線形発展方程式にも使えます。</p>
+                <p>線形系 <InlineMath math="x' = Ax + b(t)" /> の解の公式 <InlineMath math="\displaystyle x(t) = \int_0^te^{A(t-s)}b(s)\,ds" />（初期値 0、Theorem 2.4-1）では、時刻 <InlineMath math="s" /> の入力 <InlineMath math="b(s)" /> が斉次方程式の流れ <InlineMath math="e^{A(t-s)}" /> で運ばれます。デュアメルの原理はその偏微分方程式版で、<InlineMath math="e^{A(t-s)}" /> の役割を熱核との畳み込みが果たしています。同じ原理は波動方程式など他の線形発展方程式にも使えます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">
@@ -110,7 +110,7 @@ export default function HeatInitialValueProblem() {
                     <li>有界な初期値 <InlineMath math="f" /> に対し、<InlineMath math="u = K(\cdot, t) * f" /> は <InlineMath math="t > 0" /> で滑らかな解であり、<InlineMath math="f" /> の連続点で初期値をとる。</li>
                     <li>解は <InlineMath math="\sup|f|" /> を超えず、不連続な初期値もただちに滑らかになる。</li>
                     <li>熱方程式では影響が無限の速さで伝わる。</li>
-                    <li>熱源 <InlineMath math="h" /> がある問題は、デュアメルの原理で <InlineMath math="\int_0^tK(\cdot, t - s) * h(\cdot, s)\,ds" /> と解ける。</li>
+                    <li>熱源 <InlineMath math="h" /> がある問題は、デュアメルの原理で <InlineMath math="\displaystyle \int_0^tK(\cdot, t - s) * h(\cdot, s)\,ds" /> と解ける。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -56,7 +56,7 @@ export default function NormalMatrixUnitaryDiagonalization() {
                     </li>
                     <li>
                         <strong>3 <InlineMath math="\implies" /> 1 の証明：</strong><br />
-                        <InlineMath math="A" /> がスペクトル分解 <InlineMath math="A = \sum_{i=1}^k \lambda_i P_i" /> を持つとする。<br />
+                        <InlineMath math="A" /> がスペクトル分解 <InlineMath math="\displaystyle A = \sum_{i=1}^k \lambda_i P_i" /> を持つとする。<br />
                         射影の性質 <InlineMath math="P_i = P_i^*" /> を用いて <InlineMath math="A^*" /> を計算すると、
                         <BlockMath math="A^* = \left( \sum_{i=1}^k \lambda_i P_i \right)^* = \sum_{i=1}^k \overline{\lambda_i} P_i^* = \sum_{i=1}^k \overline{\lambda_i} P_i" />
                     </li>
@@ -89,7 +89,7 @@ export default function NormalMatrixUnitaryDiagonalization() {
             <h2 className="text-2xl font-bold mt-8 mb-6">随伴のスペクトル分解と応用</h2>
 
             <ContentBox type="proposition" title="Proposition 13.2-1 （随伴のスペクトル分解と固有値の特徴づけ）">
-                <p>正規行列 <InlineMath math="A=\sum_i\lambda_iP_i" /> に対して <InlineMath math="A^*=\sum_i\overline{\lambda_i}P_i" /> である。したがって、<InlineMath math="A" /> がエルミート行列であることと固有値がすべて実数であることは同値であり、<InlineMath math="A" /> がユニタリ行列であることとすべての固有値の絶対値が <InlineMath math="1" /> であることは同値である。</p>
+                <p>正規行列 <InlineMath math="\displaystyle A=\sum_i\lambda_iP_i" /> に対して <InlineMath math="\displaystyle A^*=\sum_i\overline{\lambda_i}P_i" /> である。したがって、<InlineMath math="A" /> がエルミート行列であることと固有値がすべて実数であることは同値であり、<InlineMath math="A" /> がユニタリ行列であることとすべての固有値の絶対値が <InlineMath math="1" /> であることは同値である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -98,7 +98,7 @@ export default function NormalMatrixUnitaryDiagonalization() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="P_i^*=P_i" /> であるから、両辺の随伴をとって <InlineMath math="A^*=\sum_i\overline{\lambda_i}P_i" /> を得る。<InlineMath math="A=A^*" /> なら <InlineMath math="\sum_i(\lambda_i-\overline{\lambda_i})P_i=O" /> であり、右から <InlineMath math="P_j" /> を掛けると <InlineMath math="(\lambda_j-\overline{\lambda_j})P_j=O" /> となる。<InlineMath math="P_j\neq O" /> なので <InlineMath math="\lambda_j=\overline{\lambda_j}" />、すなわち <InlineMath math="\lambda_j" /> は実数である。逆に固有値がすべて実なら <InlineMath math="A^*=A" /> は上式から従う。ユニタリ性については、Theorem 13.2-1 の証明と同様に <InlineMath math="A^*A=\sum_i|\lambda_i|^2P_i" /> であり、<InlineMath math="I=\sum_iP_i" /> と比較して右から <InlineMath math="P_j" /> を掛けると <InlineMath math="|\lambda_j|^2P_j=P_j" /> より <InlineMath math="|\lambda_j|=1" /> を得る。逆に <InlineMath math="|\lambda_i|=1" /> ならば <InlineMath math="A^*A=\sum_iP_i=I" /> である。</p>
+                <p><InlineMath math="P_i^*=P_i" /> であるから、両辺の随伴をとって <InlineMath math="\displaystyle A^*=\sum_i\overline{\lambda_i}P_i" /> を得る。<InlineMath math="A=A^*" /> なら <InlineMath math="\displaystyle \sum_i(\lambda_i-\overline{\lambda_i})P_i=O" /> であり、右から <InlineMath math="P_j" /> を掛けると <InlineMath math="(\lambda_j-\overline{\lambda_j})P_j=O" /> となる。<InlineMath math="P_j\neq O" /> なので <InlineMath math="\lambda_j=\overline{\lambda_j}" />、すなわち <InlineMath math="\lambda_j" /> は実数である。逆に固有値がすべて実なら <InlineMath math="A^*=A" /> は上式から従う。ユニタリ性については、Theorem 13.2-1 の証明と同様に <InlineMath math="\displaystyle A^*A=\sum_i|\lambda_i|^2P_i" /> であり、<InlineMath math="\displaystyle I=\sum_iP_i" /> と比較して右から <InlineMath math="P_j" /> を掛けると <InlineMath math="|\lambda_j|^2P_j=P_j" /> より <InlineMath math="|\lambda_j|=1" /> を得る。逆に <InlineMath math="|\lambda_i|=1" /> ならば <InlineMath math="\displaystyle A^*A=\sum_iP_i=I" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

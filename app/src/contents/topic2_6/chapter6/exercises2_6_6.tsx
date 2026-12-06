@@ -101,7 +101,7 @@ export default function Exercises2_6_Chapter6() {
                         <BlockMath math="(\det\Phi)' = \det(\boldsymbol{r}_1', \boldsymbol{r}_2) + \det(\boldsymbol{r}_1, \boldsymbol{r}_2')" />
                         <p className="mt-2">である。行列式の多重線形性と、同じ行が二つある行列式が 0 であることから</p>
                         <BlockMath math="\det(\boldsymbol{r}_1', \boldsymbol{r}_2) = a_{11}\det\Phi, \quad \det(\boldsymbol{r}_1, \boldsymbol{r}_2') = a_{22}\det\Phi" />
-                        <p className="mt-2">となる。よって <InlineMath math="(\det\Phi)' = (a_{11} + a_{22})\det\Phi = \operatorname{tr}A\det\Phi" /> である。<InlineMath math="E(x) = \exp\left(-\int_{x_0}^{x}\operatorname{tr}A(t)\,dt\right)" /> とおくと <InlineMath math="(E\det\Phi)' = 0" /> なので、<InlineMath math="E(x)\det\Phi(x) = \det\Phi(x_0)" /> となり、公式を得る。</p>
+                        <p className="mt-2">となる。よって <InlineMath math="(\det\Phi)' = (a_{11} + a_{22})\det\Phi = \operatorname{tr}A\det\Phi" /> である。<InlineMath math="\displaystyle E(x) = \exp\left(-\int_{x_0}^{x}\operatorname{tr}A(t)\,dt\right)" /> とおくと <InlineMath math="(E\det\Phi)' = 0" /> なので、<InlineMath math="E(x)\det\Phi(x) = \det\Phi(x_0)" /> となり、公式を得る。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
