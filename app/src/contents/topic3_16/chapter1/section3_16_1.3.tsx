@@ -2,162 +2,107 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function IsomorphismsMonomorphismsEpimorphisms() {
+export default function IsomorphismsMonosEpis() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                圏論では「集合の要素」を見ることができません。そのため、写像の「単射（要素が被らない）」や「全射（すべての要素を覆う）」、「全単射（要素が一対一に対応する）」といった概念を、要素を使わずに「射の合成の性質」だけで再定義する必要があります。
-            </p>
+            <p className="leading-relaxed">「同型」「単射」「全射」は、どの分野にも現れる概念です。圏には元がないので、これらを射の合成だけで定義し直します。得られる定義が、元を使う定義と一致するかどうかは圏ごとに異なります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">同型射とモノ射・エピ射</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 1.3-1 (同型射 / Isomorphism)"
-            >
-                <p>
-                    圏 <InlineMath math="\mathcal{C}" /> の射 <InlineMath math="f : A \to B" /> が<strong>同型射（isomorphism）</strong>であるとは、ある射 <InlineMath math="g : B \to A" /> が存在して、
-                    <BlockMath math="g \circ f = \mathrm{id}_A \quad \text{かつ} \quad f \circ g = \mathrm{id}_B" />
-                    を満たすことである。
-                </p>
-                <p>
-                    このとき <InlineMath math="A" /> と <InlineMath math="B" /> は<strong>同型（isomorphic）</strong>であるといい、<InlineMath math="A \cong B" /> と書く。また、この条件を満たす <InlineMath math="g" /> を <InlineMath math="f" /> の<strong>逆射（inverse）</strong>と呼び、<InlineMath math="f^{-1}" /> で表す。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">同型射</h2>
+            <p className="leading-relaxed">2つの対象が圏の中で区別できないことを、互いに打ち消し合う射の存在で表します。</p>
+
+            <ContentBox type="definition" title="Definition 1.3-1 (同型射)">
+                <p>射 <InlineMath math="f \colon A \to B" /> が<b>同型射（isomorphism、可逆射）</b>であるとは、次を満たす射 <InlineMath math="g \colon B \to A" /> が存在することをいう。</p>
+                <BlockMath math="\begin{aligned} g \circ f &= \mathrm{id}_A, \\ f \circ g &= \mathrm{id}_B \end{aligned}" />
+                <p>この <InlineMath math="g" /> を <InlineMath math="f" /> の<b>逆射（inverse）</b>といい、<InlineMath math="f^{-1}" /> と書く。同型射 <InlineMath math="A \to B" /> が存在するとき、<InlineMath math="A" /> と <InlineMath math="B" /> は<b>同型（isomorphic）</b>であるといい、<InlineMath math="A \cong B" /> と書く。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                次に、単射と全射の圏論バージョンを定義します。これらは「合成したときにキャンセル（約分）できるか」という性質で定義されます。
-            </p>
+            <ContentBox type="example" title="Example 1.3-1 (各圏の同型射)">
+                <p><InlineMath math="\mathbf{Set}" /> の同型射は全単射である。<InlineMath math="\mathbf{Grp}" /> では群の同型写像、<InlineMath math="\mathbf{Top}" /> では同相写像、<InlineMath math="\mathbf{hTop}" /> ではホモトピー同値を代表元にもつ射である。<InlineMath math="\mathbf{B}M" /> の同型射は <InlineMath math="M" /> の可逆元である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">どの分野の「同型」も、一つの定義にまとまりました。逆射は一通りに定まります。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 1.3-2 (モノ射とエピ射)"
-            >
-                <p>
-                    <strong>モノ射（Monomorphism）：</strong> 射 <InlineMath math="f : A \to B" /> がモノ射であるとは、任意の対象 <InlineMath math="X" /> と任意の2つの射 <InlineMath math="g, h : X \to A" /> に対して、左からの合成がキャンセル可能であること。
-                    <BlockMath math="f \circ g = f \circ h \implies g = h" />
-                </p>
-                <p>
-                    <strong>エピ射（Epimorphism）：</strong> 射 <InlineMath math="f : A \to B" /> がエピ射であるとは、任意の対象 <InlineMath math="Y" /> と任意の2つの射 <InlineMath math="g, h : B \to Y" /> に対して、右からの合成がキャンセル可能であること。
-                    <BlockMath math="g \circ f = h \circ f \implies g = h" />
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.3-1 (同型射の基本性質)">
+                <p>次が成り立つ。</p>
+                <p>(1) 同型射の逆射はただ1つである。</p>
+                <p>(2) <InlineMath math="f \colon A \to B" /> と <InlineMath math="g \colon B \to C" /> が同型射ならば、<InlineMath math="g \circ f" /> も同型射で、次が成り立つ。</p>
+                <BlockMath math="(g \circ f)^{-1} = f^{-1} \circ g^{-1}" />
             </ContentBox>
 
-            <p className="leading-relaxed">
-                集合の圏においては、これらは期待通り単射・全射と完全に一致します。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title={<span>Proposition 1.3-1 (<InlineMath math="\mathbf{Set}" /> でのモノ射・エピ射)</span>}
-            >
-                <p>
-                    集合の圏 <InlineMath math="\mathbf{Set}" /> において、
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li><InlineMath math="f" /> がモノ射であることと、<InlineMath math="f" /> が単射であることは同値。</li>
-                    <li><InlineMath math="f" /> がエピ射であることと、<InlineMath math="f" /> が全射であることは同値。</li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    <strong>モノ射 <InlineMath math="\iff" /> 単射：</strong><br/>
-                    <InlineMath math="(\Leftarrow)" /> <InlineMath math="f" /> が単射とする。<InlineMath math="f \circ g = f \circ h" /> のとき、任意の <InlineMath math="x \in X" /> について <InlineMath math="f(g(x)) = f(h(x))" />。<InlineMath math="f" /> の単射性から <InlineMath math="g(x) = h(x)" />。よって <InlineMath math="g = h" /> でありモノ射。<br/>
-                    <InlineMath math="(\Rightarrow)" /> <InlineMath math="f" /> がモノ射とする。<InlineMath math="f(a_1) = f(a_2)" /> となる <InlineMath math="a_1, a_2 \in A" /> があったとする。1点集合 <InlineMath math="X = \{*\}" /> からの写像 <InlineMath math="g(*)=a_1" />, <InlineMath math="h(*)=a_2" /> を考えると、<InlineMath math="f \circ g = f \circ h" /> となる。モノ射の定義より <InlineMath math="g=h" />、すなわち <InlineMath math="a_1 = a_2" /> となり、単射である。
-                </p>
-                <p>
-                    <strong>エピ射 <InlineMath math="\iff" /> 全射：</strong><br/>
-                    <InlineMath math="(\Leftarrow)" /> <InlineMath math="f" /> が全射とする。<InlineMath math="g \circ f = h \circ f" /> のとき、任意の <InlineMath math="b \in B" /> はある <InlineMath math="a \in A" /> を用いて <InlineMath math="b = f(a)" /> と書ける。よって <InlineMath math="g(b) = g(f(a)) = h(f(a)) = h(b)" /> となり、<InlineMath math="g = h" /> でありエピ射。<br/>
-                    <InlineMath math="(\Rightarrow)" /> <InlineMath math="f" /> がエピ射で、もし全射でない（像 <InlineMath math="f(A)" /> が <InlineMath math="B" /> に一致しない）とする。<InlineMath math="Y = \{0, 1\}" /> とし、<InlineMath math="g : B \to Y" /> をすべて <InlineMath math="0" /> に送る写像、<InlineMath math="h : B \to Y" /> を「<InlineMath math="f(A)" /> 上では <InlineMath math="0" />、それ以外では <InlineMath math="1" /> に送る写像」とする。<InlineMath math="g \circ f = h \circ f" /> は成り立つ（どちらも全要素を <InlineMath math="0" /> に送る）が、<InlineMath math="g \neq h" /> となる。これはエピ射であることに矛盾する。よって全射である。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="g, g'" /> がともに <InlineMath math="f" /> の逆射ならば、次のようになる。</p>
+                <BlockMath math="g = g \circ (f \circ g') = (g \circ f) \circ g' = g'" />
+                <p>(2) 結合律により <InlineMath math="(f^{-1} g^{-1})(g f) = f^{-1} f = \mathrm{id}_A" /> である。同様に <InlineMath math="(g f)(f^{-1} g^{-1}) = \mathrm{id}_C" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <p className="leading-relaxed">
-                しかし、圏が変わると「エピ射＝全射」とは限らなくなります。これが圏論的定義の面白いところです。
-            </p>
-
-            <ContentBox
-                type="example"
-                title={<span>Example 1.3-1 (<InlineMath math="\mathbf{Ring}" /> における全射でないエピ射)</span>}
-            >
-                <p>
-                    環の圏 <InlineMath math="\mathbf{Ring}" /> における、整数環から有理数体への自然な包含写像 <InlineMath math="\iota : \mathbb{Z} \hookrightarrow \mathbb{Q}" /> を考える。
-                    包含写像なので、明らかに<strong>全射ではない</strong>（分数はカバーされない）。
-                </p>
-                <p>
-                    しかし、<InlineMath math="\iota" /> は <InlineMath math="\mathbf{Ring}" /> において<strong>エピ射</strong>である。
-                    なぜなら、任意の環 <InlineMath math="R" /> と2つの環準同型 <InlineMath math="g, h : \mathbb{Q} \to R" /> が <InlineMath math="g \circ \iota = h \circ \iota" /> （つまり整数上では一致する）を満たすと仮定すると、任意の有理数 <InlineMath math="m/n" /> に対して、
-                    <BlockMath math="\begin{aligned} g(m/n) &= g(m \cdot n^{-1}) = g(m) \cdot g(n)^{-1} \\ &= h(m) \cdot h(n)^{-1} = h(m/n) \end{aligned}" />
-                    となり、有理数全体で自動的に一致してしまう（<InlineMath math="g = h" />）からである。
-                </p>
-                <p>
-                    代数学において「局所化（分母を許す操作）」が本質的にエピ（全射的）な振る舞いをするという事実が、圏論の言葉で見事に捉えられている。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">恒等射は同型射であり、(1)、(2) と合わせると、同型 <InlineMath math="\cong" /> は同値関係であることがわかります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">同型の圏論的特徴</h2>
 
-            <p className="leading-relaxed">
-                恒等射がそうであったように、逆射の存在もそれが一意であることを保証します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">モノ射とエピ射</h2>
+            <p className="leading-relaxed">次に、単射と全射にあたる概念を定めます。単射 <InlineMath math="f" /> の特徴は、<InlineMath math="f" /> を通した後で区別できないものは、通す前から同じだということです。</p>
 
-            <ContentBox
-                type="proposition"
-                title="Proposition 1.3-2 (同型射の一意性)"
-            >
-                <p>
-                    圏 <InlineMath math="\mathcal{C}" /> の射 <InlineMath math="f : A \to B" /> が同型射であるならば、その逆射 <InlineMath math="g : B \to A" /> は一意に定まる。
-                </p>
+            <ContentBox type="definition" title="Definition 1.3-2 (モノ射・エピ射)">
+                <p>射 <InlineMath math="f \colon A \to B" /> が<b>モノ射（monomorphism、単型射）</b>であるとは、任意の対象 <InlineMath math="X" /> と射 <InlineMath math="g, h \colon X \to A" /> について次が成り立つことをいう。</p>
+                <BlockMath math="f \circ g = f \circ h \implies g = h" />
+                <p><InlineMath math="f" /> が<b>エピ射（epimorphism、全型射）</b>であるとは、任意の対象 <InlineMath math="Y" /> と射 <InlineMath math="g, h \colon B \to Y" /> について次が成り立つことをいう。</p>
+                <BlockMath math="g \circ f = h \circ f \implies g = h" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    2つの逆射 <InlineMath math="g, g' : B \to A" /> が存在したと仮定する。同型の定義より、
-                    <InlineMath math="g \circ f = \mathrm{id}_A" />, <InlineMath math="f \circ g = \mathrm{id}_B" /> および
-                    <InlineMath math="g' \circ f = \mathrm{id}_A" />, <InlineMath math="f \circ g' = \mathrm{id}_B" /> が成り立つ。
-                </p>
-                <p>
-                    結合律を用いて計算すると、
-                    <BlockMath math="g = g \circ \mathrm{id}_B = g \circ (f \circ g') = (g \circ f) \circ g' = \mathrm{id}_A \circ g' = g'" />
-                    となり、2つは必ず一致する。
-                </p>
+            <ContentBox type="example" title="Example 1.3-2 (同型射はモノ射かつエピ射)">
+                <p><InlineMath math="f" /> が同型射で <InlineMath math="f g = f h" /> ならば、左から <InlineMath math="f^{-1}" /> を合成して <InlineMath math="g = h" /> を得る。よって <InlineMath math="f" /> はモノ射である。右から <InlineMath math="f^{-1}" /> を合成すればエピ射であることもわかる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">集合の圏では、期待どおりの結果になります。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-2 (集合の圏のモノ射とエピ射)">
+                <p><InlineMath math="\mathbf{Set}" /> の射 <InlineMath math="f \colon A \to B" /> について次が成り立つ。</p>
+                <p>(1) <InlineMath math="f" /> がモノ射であることと、<InlineMath math="f" /> が単射であることは同値である。</p>
+                <p>(2) <InlineMath math="f" /> がエピ射であることと、<InlineMath math="f" /> が全射であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="f" /> が単射で <InlineMath math="f g = f h" /> ならば、各 <InlineMath math="x" /> で <InlineMath math="f(g(x)) = f(h(x))" /> なので <InlineMath math="g(x) = h(x)" /> である。逆に <InlineMath math="f" /> がモノ射で <InlineMath math="f(a) = f(a')" /> とする。1点集合 <InlineMath math="\{\ast\}" /> から <InlineMath math="a, a'" /> を指す写像を <InlineMath math="g, h" /> とすると <InlineMath math="f g = f h" /> なので <InlineMath math="g = h" />、すなわち <InlineMath math="a = a'" /> である。</p>
+                <p>(2) <InlineMath math="f" /> が全射ならば、各 <InlineMath math="b" /> は <InlineMath math="b = f(a)" /> と書けるので、<InlineMath math="g f = h f" /> から <InlineMath math="g(b) = h(b)" /> を得る。逆に <InlineMath math="f" /> がエピ射とする。<InlineMath math="g \colon B \to \{0, 1\}" /> を <InlineMath math="f(A)" /> の特性関数、<InlineMath math="h" /> を定数写像 <InlineMath math="1" /> とすると <InlineMath math="g f = h f" /> である。よって <InlineMath math="g = h" /> となり、<InlineMath math="f(A) = B" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ところが、ほかの圏では、元を使う性質と一致しないことがあります。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 1.3-2 (各圏での同型射の解釈)"
-            >
-                <p>
-                    「同型射」という抽象的な定義は、各分野の圏で解釈すると、それぞれの分野で最も重要な「同値性」の概念とぴったり一致する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong><InlineMath math="\mathbf{Set}" />：</strong> 逆写像を持つ写像、すなわち「全単射」。</li>
-                    <li><strong><InlineMath math="\mathbf{Grp}" />：</strong> 逆写像も準同型になるような群準同型、すなわち「群の同型写像」。</li>
-                    <li><strong><InlineMath math="\mathbf{Vect}_\mathbb{k}" />：</strong> 逆写像も線形になるような線形写像、すなわち「線形同型（同次元）」。</li>
-                    <li><strong><InlineMath math="\mathbf{Top}" />：</strong> 連続写像であり、かつ逆写像も連続であるような写像、すなわち「同相写像（homeomorphism）」。</li>
-                </ul>
+            <ContentBox type="example" title="Example 1.3-3 (全射でないエピ射)">
+                <p><InlineMath math="\mathbf{Ring}" /> の包含 <InlineMath math="\iota \colon \mathbb{Z} \to \mathbb{Q}" /> はエピ射である。<InlineMath math="g, h \colon \mathbb{Q} \to R" /> が <InlineMath math="g \iota = h \iota" /> を満たすとする。整数 <InlineMath math="n \neq 0" /> について、<InlineMath math="g(1/n)" /> と <InlineMath math="h(1/n)" /> はともに <InlineMath math="g(n) = h(n)" /> の逆元なので一致する。よって <InlineMath math="g(m/n) = g(m) g(1/n) = h(m/n)" /> である。<InlineMath math="\iota" /> はモノ射でもあるが、全射でないので同型射ではない。</p>
             </ContentBox>
+            <p className="leading-relaxed">このように、モノ射かつエピ射であっても同型射とは限りません。同型射であることを保証するには、一方の側の逆射があると有効です。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.3-3 (分裂モノ射)">
+                <p>射 <InlineMath math="f \colon A \to B" /> に <InlineMath math="r f = \mathrm{id}_A" /> となる射 <InlineMath math="r \colon B \to A" /> があるとする。このような <InlineMath math="f" /> を<b>分裂モノ射（split monomorphism、セクション section）</b>、<InlineMath math="r" /> を<b>分裂エピ射（split epimorphism、レトラクション retraction）</b>という。次が成り立つ。</p>
+                <p>(1) <InlineMath math="f" /> はモノ射であり、<InlineMath math="r" /> はエピ射である。</p>
+                <p>(2) <InlineMath math="f" /> がさらにエピ射ならば、<InlineMath math="f" /> は同型射である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="f g = f h" /> ならば <InlineMath math="g = r f g = r f h = h" /> である。<InlineMath math="g r = h r" /> ならば <InlineMath math="g = g r f = h r f = h" /> である。</p>
+                <p>(2) <InlineMath math="(f r) f = f (r f) = f = \mathrm{id}_B f" /> である。<InlineMath math="f" /> はエピ射なので <InlineMath math="f r = \mathrm{id}_B" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">3-13 位相幾何学のレトラクション <InlineMath math="r \colon X \to A" /> は、包含写像 <InlineMath math="A \to X" /> が分裂モノ射であることを述べています。</p>
+
+            <ContentBox type="remark" title="群の圏のエピ射">
+                <p><InlineMath math="\mathbf{Grp}" /> でも、エピ射は全射準同型と一致します。ただし、その証明は自明ではなく、融合積などの構成を使います。一方 <InlineMath math="\mathbf{Ring}" /> の例のように、構造によっては一致しません。「単射・全射」と「モノ射・エピ射」は、圏ごとに確かめる必要があります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、与えられた圏から新しい圏を作る2つの方法を扱います。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>要素を使わず、射の合成（キャンセル可能か）によって<strong>モノ射（単射的）</strong>と<strong>エピ射（全射的）</strong>が定義される。</li>
-                    <li>圏によっては、全射でなくてもエピ射になりうる（例：<InlineMath math="\mathbf{Ring}" /> における <InlineMath math="\mathbb{Z} \hookrightarrow \mathbb{Q}" />）。</li>
-                    <li>逆射をもつ射を<strong>同型射</strong>と呼び、これは各圏において（全単射、群同型、同相写像など）その対象が構造として「同じ」であることを示す。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>同型射は両側の逆射をもつ射であり、逆射は一意である。</li>
+                    <li>モノ射は左から、エピ射は右から打ち消せる射である。</li>
+                    <li><InlineMath math="\mathbf{Set}" /> では単射・全射と一致するが、一般の圏では一致するとは限らない。</li>
+                    <li>モノ射かつエピ射でも同型射とは限らない。</li>
                 </ul>
             </ContentBox>
         </section>

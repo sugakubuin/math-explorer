@@ -86,11 +86,18 @@ export default function Exercises2_1_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="V = \mathbb{R}^3" />、<InlineMath math="W = \{ (x, y, z) \mid x + y + z = 0 \}" /> とする。商ベクトル空間 <InlineMath math="V/W" /> の次元と基底を1組求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\dim W = 2" /> なので、Theorem 3.6-1 より <InlineMath math="\dim V/W = 3 - 2 = 1" /> である。<InlineMath math="\mathbf{e}_1 = (1,0,0)" /> は <InlineMath math="x + y + z = 1 \neq 0" /> より <InlineMath math="W" /> に入らない。よって <InlineMath math="[\mathbf{e}_1] \neq 0" /> であり、<InlineMath math="[\mathbf{e}_1]" /> が <InlineMath math="V/W" /> の基底である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p><InlineMath math="f: V \to W" /> を単射な線形写像とする。<InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_n \in V" /> が線形独立ならば、<InlineMath math="f(\boldsymbol{v}_1), \ldots, f(\boldsymbol{v}_n)" /> も線形独立であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="c_1f(\boldsymbol{v}_1) + \cdots + c_nf(\boldsymbol{v}_n) = \boldsymbol{0}" /> とする。<InlineMath math="f" /> の線形性より</p>
@@ -100,7 +107,7 @@ export default function Exercises2_1_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p><InlineMath math="f: U \to V" />、<InlineMath math="g: V \to W" /> を有限次元ベクトル空間の間の線形写像とする。次の不等式が成り立つことを示せ。</p>
                     <BlockMath math="\dim \mathrm{Im}(g \circ f) \leq \min\{\dim \mathrm{Im}\,f,\ \dim \mathrm{Im}\,g\}" />
                     <ExerciseSolution>
@@ -113,7 +120,7 @@ export default function Exercises2_1_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p><InlineMath math="A" /> を零行列でない 2 次実正方行列とし、<InlineMath math="A^2 = O" /> とする。このとき <InlineMath math="\mathrm{Im}(A) = \mathrm{Ker}(A)" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathrm{Im}(A) \subseteq \mathrm{Ker}(A)" /> を示す。<InlineMath math="\boldsymbol{y} = A\boldsymbol{x} \in \mathrm{Im}(A)" /> ならば <InlineMath math="A\boldsymbol{y} = A^2\boldsymbol{x} = \boldsymbol{0}" /> なので、<InlineMath math="\boldsymbol{y} \in \mathrm{Ker}(A)" /> である。</p>
@@ -123,6 +130,16 @@ export default function Exercises2_1_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p><InlineMath math="U \subset W \subset V" /> を部分空間とする。次の同型を証明せよ。</p>
+                    <BlockMath math="(V/U) / (W/U) \cong V/W" />
+                    <ExerciseSolution>
+                        <p>写像 <InlineMath math="f \colon V/U \to V/W" /> を <InlineMath math="f(v + U) = v + W" /> で定める。<InlineMath math="v - v' \in U" /> ならば <InlineMath math="U \subset W" /> より <InlineMath math="v - v' \in W" /> なので、<InlineMath math="f" /> は well-defined であり、線形である。任意の <InlineMath math="v + W" /> は <InlineMath math="f(v + U)" /> なので全射である。</p>
+                        <p><InlineMath math="f(v + U) = 0" /> は <InlineMath math="v \in W" /> と同値なので、<InlineMath math="\mathrm{Ker}\, f = W/U" /> である。Theorem 3.6-2（準同型定理）より <InlineMath math="(V/U)/(W/U) \cong V/W" /> を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

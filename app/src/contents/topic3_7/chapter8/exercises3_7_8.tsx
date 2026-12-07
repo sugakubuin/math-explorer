@@ -28,7 +28,7 @@ export default function Exercises3_7_Chapter8() {
                 <ExerciseProblem chapterId="8" number={3}>
                     <p><InlineMath math="\displaystyle \int_0^1 x^2\,dx" /> を、<InlineMath math="U(0, 1)" /> の i.i.d. 列 <InlineMath math="U_1, \ldots, U_n" /> を用いたモンテカルロ推定量 <InlineMath math="\displaystyle \hat{I}_n = \frac{1}{n}\sum_{i=1}^n U_i^2" /> で推定する。<InlineMath math="\hat{I}_n" /> の期待値と分散を求め、<InlineMath math="n = 100" /> のときの標準偏差を計算せよ。</p>
                     <ExerciseSolution>
-                        <p>Proposition 8.4-1 より <InlineMath math="\displaystyle E[\hat{I}_n] = \int_0^1 x^2\,dx = 1/3" /> である。<InlineMath math="f(x) = x^2" /> について</p>
+                        <p>Proposition 8.5-1 より <InlineMath math="\displaystyle E[\hat{I}_n] = \int_0^1 x^2\,dx = 1/3" /> である。<InlineMath math="f(x) = x^2" /> について</p>
                         <BlockMath math="\sigma_f^2 = \int_0^1 x^4\,dx - \Big(\frac{1}{3}\Big)^2 = \frac{1}{5} - \frac{1}{9} = \frac{4}{45}" />
                         <p>なので <InlineMath math="\mathrm{Var}(\hat{I}_n) = 4/(45n)" /> である。<InlineMath math="n = 100" /> では分散は約 <InlineMath math="0.000889" />、標準偏差は約 <InlineMath math="0.0298" /> である。</p>
                     </ExerciseSolution>
@@ -76,11 +76,19 @@ export default function Exercises3_7_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={8}>
+                    <p>独立な <InlineMath math="X_n" /> が、確率 <InlineMath math="1/n^2" /> で <InlineMath math="n" />、確率 <InlineMath math="1 - 1/n^2" /> で <InlineMath math="0" /> をとるとする。<InlineMath math="\displaystyle \sum X_n" /> は概収束するか。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="c = 1" /> とする。<InlineMath math="n \geq 2" /> で <InlineMath math="P(|X_n| > 1) = 1/n^2" /> の和は収束する。<InlineMath math="Y_n = X_n 1_{\{|X_n| \leq 1\}}" /> は <InlineMath math="n \geq 2" /> で <InlineMath math="0" /> なので、<InlineMath math="E[Y_n]" />、<InlineMath math="V(Y_n)" /> の級数も収束する。</p>
+                        <p>Theorem 8.4-3 より、<InlineMath math="\displaystyle \sum X_n" /> は概収束する。なお <InlineMath math="E[X_n] = 1/n" /> の和は発散する。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="8" number={8}>
+                <ExerciseProblem chapterId="8" number={9}>
                     <p><InlineMath math="X_1, X_2, \ldots" /> を i.i.d. で <InlineMath math="E|X_1| < \infty" /> とする。<InlineMath math="\frac{1}{n}\max_{1 \le k \le n}|X_k| \to 0" /> a.s. を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="P(|X_1| > t)" /> は単調非増加なので、裾の公式（Theorem 3.1-2）より</p>
@@ -92,7 +100,7 @@ export default function Exercises3_7_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={9}>
+                <ExerciseProblem chapterId="8" number={10}>
                     <p>2 乗可積分な確率変数 <InlineMath math="X_1, X_2, \ldots" /> が対ごとに無相関で、<InlineMath math="E[X_i] = \mu" />、<InlineMath math="\mathrm{Var}(X_i) \le C" /> を満たすとする。<InlineMath math="\bar{X}_n \to \mu" /> a.s. であることを、次の手順で示せ（ライヒマンの強大数の法則）。(1) <InlineMath math="\bar{X}_{m^2} \to \mu" /> a.s.。(2) <InlineMath math="m^2 \le k < (m+1)^2" /> での変動を評価する。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="Y_i = X_i - \mu" />、<InlineMath math="T_n = Y_1 + \cdots + Y_n" /> とおく。示すべきことは <InlineMath math="T_n/n \to 0" /> a.s. である。</p>
@@ -108,7 +116,7 @@ export default function Exercises3_7_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={10}>
+                <ExerciseProblem chapterId="8" number={11}>
                     <p><InlineMath math="X_1, X_2, \ldots" /> を i.i.d. で <InlineMath math="E|X_1| < \infty" />、<InlineMath math="\mu = E[X_1]" /> とする。<InlineMath math="E|\bar{X}_n - \mu| \to 0" />（<InlineMath math="L^1" /> 収束）を示せ。ただし、ヒンチンの大数の法則とヴィタリの収束定理（Theorem 6.3-2）を用いてよい。</p>
                     <ExerciseSolution>
                         <p>ヒンチンの大数の法則より <InlineMath math="\bar{X}_n \xrightarrow{P} \mu" /> なので、ヴィタリの収束定理より <InlineMath math="\{\bar{X}_n\}" /> が一様可積分であることを示せばよい。</p>
@@ -122,6 +130,17 @@ export default function Exercises3_7_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={12}>
+                    <p>独立で非負の確率変数 <InlineMath math="X_n" /> について、<InlineMath math="\displaystyle \sum X_n" /> が概収束することと、<InlineMath math="\displaystyle \sum E[\min(X_n, 1)] < \infty" /> は同値であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="c = 1" /> とし、<InlineMath math="Y_n = X_n 1_{\{X_n \leq 1\}}" /> とおく。<InlineMath math="\min(X_n, 1) = Y_n + 1_{\{X_n > 1\}}" /> なので、次が成り立つ。</p>
+                        <BlockMath math="E[\min(X_n, 1)] = E[Y_n] + P(X_n > 1)" />
+                        <p>右辺は非負の2項の和なので、<InlineMath math="\displaystyle \sum E[\min(X_n, 1)] < \infty" /> は、<InlineMath math="\displaystyle \sum E[Y_n]" /> と <InlineMath math="\displaystyle \sum P(X_n > 1)" /> がともに収束することと同値である。</p>
+                        <p>このとき <InlineMath math="0 \leq Y_n \leq 1" /> より <InlineMath math="V(Y_n) \leq E[Y_n^2] \leq E[Y_n]" /> なので、<InlineMath math="\displaystyle \sum V(Y_n)" /> も収束する。よって Theorem 8.4-3 の3条件は、この2つの級数の収束と同値であり、主張が従う。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

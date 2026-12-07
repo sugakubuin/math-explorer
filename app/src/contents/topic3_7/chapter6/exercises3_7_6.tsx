@@ -72,11 +72,18 @@ export default function Exercises3_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={8}>
+                    <p><InlineMath math="\sqrt{n}(T_n - 2)" /> が分散 <InlineMath math="3" />、平均 <InlineMath math="0" /> の正規分布に分布収束するとする。<InlineMath math="\sqrt{n}(T_n^2 - 4)" /> の極限分布を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="g(t) = t^2" /> とすると <InlineMath math="g'(2) = 4" /> である。Theorem 6.5-2（デルタ法）より、極限は <InlineMath math="4Z" /> の分布である。<InlineMath math="Z" /> の分散は <InlineMath math="3" /> なので、平均 <InlineMath math="0" />、分散 <InlineMath math="48" /> の正規分布である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="6" number={8}>
+                <ExerciseProblem chapterId="6" number={9}>
                     <p><InlineMath math="X_n \xrightarrow{P} X" /> かつ <InlineMath math="X_n \xrightarrow{P} Y" /> なら、<InlineMath math="X = Y" /> a.s. であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="|X - Y| > \varepsilon" /> なら、三角不等式より <InlineMath math="|X_n - X| > \varepsilon/2" /> または <InlineMath math="|X_n - Y| > \varepsilon/2" /> である。よってすべての <InlineMath math="n" /> について</p>
@@ -86,7 +93,7 @@ export default function Exercises3_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={9}>
+                <ExerciseProblem chapterId="6" number={10}>
                     <p><InlineMath math="X_n \xrightarrow{d} X" /> で、<InlineMath math="Y_n" /> は定数 <InlineMath math="c" /> に確率収束するとする（<InlineMath math="X_n" /> と <InlineMath math="Y_n" /> は同じ確率空間上にあるとする）。<InlineMath math="X_n + Y_n \xrightarrow{d} X + c" /> を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="X" /> の分布関数を <InlineMath math="F" /> とすると、<InlineMath math="X + c" /> の分布関数は <InlineMath math="F(x - c)" /> である。<InlineMath math="x - c" /> を <InlineMath math="F" /> の連続点とし、<InlineMath math="\varepsilon > 0" /> を <InlineMath math="x - c \pm \varepsilon" /> が <InlineMath math="F" /> の連続点となるようにとる（不連続点は高々可算個なので、このような <InlineMath math="\varepsilon" /> はいくらでも小さくとれる）。</p>
@@ -99,7 +106,7 @@ export default function Exercises3_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={10}>
+                <ExerciseProblem chapterId="6" number={11}>
                     <p><InlineMath math="X_n \xrightarrow{d} X" /> かつ <InlineMath math="\sup_n E[X_n^2] < \infty" /> なら、<InlineMath math="X" /> は可積分で <InlineMath math="E[X_n] \to E[X]" /> であることを示せ。ただし、スコロホッドの表現定理（Theorem 6.4-2）とヴィタリの収束定理（Theorem 6.3-2）を用いてよい。</p>
                     <ExerciseSolution>
                         <p>スコロホッドの表現定理より、<InlineMath math="(0, 1)" /> 上に <InlineMath math="Y_n \overset{d}{=} X_n" />、<InlineMath math="Y \overset{d}{=} X" />（同じ分布をもつ）で <InlineMath math="Y_n \to Y" /> a.s. となる確率変数がある。期待値は分布だけで決まるので（Theorem 3.1-1）、<InlineMath math="E[Y_n^2] = E[X_n^2]" /> は <InlineMath math="n" /> について有界である。Proposition 6.3-1 (1)（<InlineMath math="p = 2" />）より <InlineMath math="\{Y_n\}" /> は一様可積分である。</p>
@@ -108,6 +115,15 @@ export default function Exercises3_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={12}>
+                    <p><InlineMath math="X_n \xrightarrow{d} X" /> かつ <InlineMath math="a_n \to \infty" />（<InlineMath math="a_n > 0" /> は定数列）ならば、<InlineMath math="X_n / a_n \xrightarrow{P} 0" /> であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>定数列 <InlineMath math="1/a_n" /> は <InlineMath math="0" /> に確率収束する。Theorem 6.5-1 (2) より、積 <InlineMath math="X_n \cdot (1/a_n)" /> は <InlineMath math="0 \cdot X = 0" /> に分布収束する。</p>
+                        <p>定数への分布収束は確率収束を意味する（Proposition 6.4-1）。よって <InlineMath math="X_n / a_n \xrightarrow{P} 0" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

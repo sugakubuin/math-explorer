@@ -91,11 +91,21 @@ export default function Exercises2_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="x \to \infty" /> のとき、<InlineMath math="\sqrt{x^2 + x} - x" /> の漸近展開を <InlineMath math="1/x" /> の項まで求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="x > 0" /> で <InlineMath math="\sqrt{x^2 + x} = x (1 + 1/x)^{1/2}" /> である。<InlineMath math="u = 1/x \to 0" /> としてテイラー展開を使う。</p>
+                        <BlockMath math="(1 + u)^{1/2} = 1 + \frac{u}{2} - \frac{u^2}{8} + o(u^2)" />
+                        <p><InlineMath math="x" /> を掛けて <InlineMath math="x" /> を引くと、次を得る。</p>
+                        <BlockMath math="\sqrt{x^2 + x} - x = \frac{1}{2} - \frac{1}{8x} + o\!\left( \frac{1}{x} \right)" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p><InlineMath math="e" /> は無理数であることを示せ。ただし <InlineMath math="2 < e < 3" /> は用いてよい。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="e = \frac{p}{q}" />（<InlineMath math="p, q" /> は正の整数）と仮定する。<InlineMath math="e" /> は整数でないので <InlineMath math="q \geq 2" /> としてよい。</p>
@@ -108,7 +118,7 @@ export default function Exercises2_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p><InlineMath math="f" /> を <InlineMath math="\mathbb{R}" /> 上で 2 回微分可能な関数とし、すべての <InlineMath math="x" /> で <InlineMath math="f''(x) \geq 0" /> とする。任意の <InlineMath math="a, x" /> について</p>
                     <BlockMath math="f(x) \geq f(a) + f'(a)(x - a)" />
                     <p className="mt-2">が成り立つことを示せ。</p>
@@ -121,7 +131,7 @@ export default function Exercises2_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p>実数 <InlineMath math="\alpha" /> について <InlineMath math="f(x) = (1 + x)^\alpha" />（<InlineMath math="x > -1" />）とする。正の整数 <InlineMath math="n" /> について</p>
                     <BlockMath math="f^{(n)}(0) = \alpha(\alpha - 1)\cdots(\alpha - n + 1)" />
                     <p className="mt-2">であることを示せ。さらに <InlineMath math="\alpha = -1" /> のとき、<InlineMath math="f" /> のマクローリン級数が <InlineMath math="\displaystyle \sum_{n=0}^\infty (-1)^nx^n" /> となることを示せ。</p>
@@ -134,6 +144,16 @@ export default function Exercises2_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p><InlineMath math="x \to a" /> で <InlineMath math="f \sim g" /> かつ <InlineMath math="g \to \infty" /> とする。このとき <InlineMath math="\log f \sim \log g" /> であることを示せ。ただし <InlineMath math="f, g" /> は <InlineMath math="a" /> の近くで正とする。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f/g \to 1" /> なので <InlineMath math="\log (f/g) \to 0" /> である。<InlineMath math="g \to \infty" /> より <InlineMath math="\log g \to \infty" /> であり、<InlineMath math="a" /> の近くで <InlineMath math="\log g > 0" /> となる。次の等式が成り立つ。</p>
+                        <BlockMath math="\frac{\log f}{\log g} = 1 + \frac{\log (f/g)}{\log g}" />
+                        <p>右辺の第2項は、分子が <InlineMath math="0" /> に、分母が <InlineMath math="\infty" /> に近づくので <InlineMath math="0" /> に収束する。よって <InlineMath math="\log f / \log g \to 1" /> である（Definition 3.5-1）。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

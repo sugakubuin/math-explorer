@@ -73,11 +73,19 @@ export default function Exercises3_8_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="G = S_3" />、<InlineMath math="H = \{ e, (1\,2) \}" /> とし、<InlineMath math="\varphi \colon H \to \{ \pm 1 \}" /> を符号とする。<InlineMath math="g = (1\,2\,3)" /> の移送 <InlineMath math="V(g)" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="[G : H] = 3" /> である。<InlineMath math="\langle g \rangle" /> は位数 <InlineMath math="3" /> で <InlineMath math="H" /> の元を単位元しか含まないので、<InlineMath math="G/H" /> に可移に作用し、軌道は1つで長さ <InlineMath math="3" /> である。</p>
+                        <p>Lemma 3.5-1 より <InlineMath math="V(g) = \varphi(g^3) = \varphi(e) = 1" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p>有限群 <InlineMath math="G" /> の正規部分群 <InlineMath math="N" /> と、<InlineMath math="N" /> のシロー <InlineMath math="p" />-部分群 <InlineMath math="P" /> について、<InlineMath math="G = N_G(P)\,N" /> であることを示せ（フラッティーニの論法）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g \in G" /> とする。<InlineMath math="N" /> は正規なので <InlineMath math="gPg^{-1} \subset gNg^{-1} = N" /> であり、<InlineMath math="gPg^{-1}" /> は <InlineMath math="P" /> と同じ位数をもつので <InlineMath math="N" /> のシロー <InlineMath math="p" />-部分群である。シローの第二定理（Theorem 3.3-2）を <InlineMath math="N" /> に適用すると、<InlineMath math="gPg^{-1} = nPn^{-1}" /> となる <InlineMath math="n \in N" /> が存在する。</p>
@@ -88,7 +96,7 @@ export default function Exercises3_8_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p>有限群 <InlineMath math="G" /> のシロー <InlineMath math="p" />-部分群 <InlineMath math="P" /> と、<InlineMath math="N_G(P) \subset H" /> を満たす部分群 <InlineMath math="H" /> について、<InlineMath math="N_G(H) = H" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="H \subset N_G(H)" /> は明らかなので、逆を示す。<InlineMath math="g \in N_G(H)" /> とする。<InlineMath math="P \subset N_G(P) \subset H" /> なので <InlineMath math="P" /> は <InlineMath math="H" /> に含まれ、<InlineMath math="|P|" /> は <InlineMath math="|G|" /> を割り切る <InlineMath math="p" /> の最大冪なので、<InlineMath math="H" /> のシロー <InlineMath math="p" />-部分群でもある。また <InlineMath math="gPg^{-1} \subset gHg^{-1} = H" /> なので、<InlineMath math="gPg^{-1}" /> も <InlineMath math="H" /> のシロー <InlineMath math="p" />-部分群である。</p>
@@ -97,7 +105,7 @@ export default function Exercises3_8_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p>有限群 <InlineMath math="G" /> のシロー <InlineMath math="p" />-部分群を <InlineMath math="P" /> とする。</p>
                     <p>(1) <InlineMath math="N_G(P)" /> に含まれる <InlineMath math="p" />-部分群 <InlineMath math="H" /> は、<InlineMath math="H \subset P" /> を満たすことを示せ。</p>
                     <p>(2) <InlineMath math="P" /> は <InlineMath math="N_G(P)" /> のただ 1 つのシロー <InlineMath math="p" />-部分群であることを示せ。</p>
@@ -110,6 +118,15 @@ export default function Exercises3_8_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p>位数が <InlineMath math="2m" />（<InlineMath math="m" /> は奇数）の有限群は、指数 <InlineMath math="2" /> の正規部分群をもつことを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>シロー <InlineMath math="2" /> 部分群 <InlineMath math="P" /> は位数 <InlineMath math="2" /> なので巡回群である。<InlineMath math="2" /> は <InlineMath math="|G| = 2m" /> の最小の素因子である。</p>
+                        <p>Corollary 3.5-1 より、<InlineMath math="G" /> は正規 <InlineMath math="2" /> 補群 <InlineMath math="K" /> をもつ。<InlineMath math="K" /> は位数が <InlineMath math="m" /> の正規部分群なので、指数は <InlineMath math="2" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

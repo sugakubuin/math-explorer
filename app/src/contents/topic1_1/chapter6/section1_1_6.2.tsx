@@ -96,7 +96,7 @@ export default function CharacteristicEquation() {
             <ContentBox type="note" title="Note">
                 <p>
                     対角行列や三角行列の固有値は、その対角成分と一致します。
-                    これは <InlineMath math="\det(A - \lambda I)" /> が対角成分の積（Theorem 4.4-3）になることから直ちにわかります。
+                    これは <InlineMath math="\det(A - \lambda I)" /> が対角成分の積（Theorem 4.5-3）になることから直ちにわかります。
                 </p>
             </ContentBox>
 

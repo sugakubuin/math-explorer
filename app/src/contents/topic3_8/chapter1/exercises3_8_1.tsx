@@ -75,11 +75,19 @@ export default function Exercises3_8_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={8}>
+                    <p>正六角形の頂点への二面体群の作用が原始的でないことを、自明でないブロックを与えて示せ。</p>
+                    <ExerciseSolution>
+                        <p>頂点を順に <InlineMath math="0, 1, \ldots, 5" /> とする。<InlineMath math="B = \{0, 3\}" />（向かい合う頂点の組）をとる。回転と鏡映は向かい合う2頂点を向かい合う2頂点に移す。そのような組は <InlineMath math="\{0,3\}, \{1,4\}, \{2,5\}" /> で、互いに交わらない。</p>
+                        <p>よって <InlineMath math="gB = B" /> または <InlineMath math="gB \cap B = \emptyset" /> であり、<InlineMath math="B" /> は自明でないブロックである（Definition 1.5-2）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="1" number={8}>
+                <ExerciseProblem chapterId="1" number={9}>
                     <p>有限群 <InlineMath math="G" /> が指数 <InlineMath math="n" />（<InlineMath math="n \geq 2" />）の部分群 <InlineMath math="H" /> をもち、<InlineMath math="|G|" /> が <InlineMath math="n!" /> を割り切らないとする。このとき <InlineMath math="H" /> は <InlineMath math="G" /> の自明でない正規部分群を含み、とくに <InlineMath math="G" /> は単純群でないことを示せ。また、位数 36 の群で位数 9 の部分群をもつものは単純群でないことを導け。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="G" /> を <InlineMath math="G/H" /> に左乗法で作用させる（Example 1.1-5）。その置換表現を <InlineMath math="\rho : G \to S_{G/H}" /> とし、<InlineMath math="K = \ker\rho" /> とおく。Proposition 1.3-3 より <InlineMath math="K" /> は正規部分群であり、Example 1.3-4 より <InlineMath math="\displaystyle K = \bigcap_a aHa^{-1} \subset H" /> である。</p>
@@ -89,17 +97,17 @@ export default function Exercises3_8_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={9}>
+                <ExerciseProblem chapterId="1" number={10}>
                     <p>有限群 <InlineMath math="G" /> の位数を割り切る最小の素数を <InlineMath math="p" /> とする。指数 <InlineMath math="p" /> の部分群 <InlineMath math="H" /> は正規部分群であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>問題 1.8 と同様に、<InlineMath math="G" /> の <InlineMath math="G/H" /> への左乗法作用の核を <InlineMath math="K" /> とすると、<InlineMath math="K" /> は正規部分群で <InlineMath math="K \subset H" /> である。第一同型定理（2-8 群論I の Theorem 6.1-1）より <InlineMath math="G/K" /> は <InlineMath math="S_{G/H}" />（位数 <InlineMath math="p!" />）の部分群と同型なので、<InlineMath math="[G : K]" /> は <InlineMath math="p!" /> を割り切る。また <InlineMath math="[G : K]" /> は <InlineMath math="|G|" /> の約数である。</p>
+                        <p>問題 1.9 と同様に、<InlineMath math="G" /> の <InlineMath math="G/H" /> への左乗法作用の核を <InlineMath math="K" /> とすると、<InlineMath math="K" /> は正規部分群で <InlineMath math="K \subset H" /> である。第一同型定理（2-8 群論I の Theorem 6.1-1）より <InlineMath math="G/K" /> は <InlineMath math="S_{G/H}" />（位数 <InlineMath math="p!" />）の部分群と同型なので、<InlineMath math="[G : K]" /> は <InlineMath math="p!" /> を割り切る。また <InlineMath math="[G : K]" /> は <InlineMath math="|G|" /> の約数である。</p>
                         <p className="mt-4"><InlineMath math="[G : K]" /> の素因数 <InlineMath math="q" /> をとる。<InlineMath math="q" /> は <InlineMath math="|G|" /> を割り切るので <InlineMath math="q \geq p" /> であり、<InlineMath math="p!" /> を割り切るので <InlineMath math="q \leq p" /> である。よって <InlineMath math="[G : K]" /> の素因数は <InlineMath math="p" /> だけである。さらに <InlineMath math="p^2" /> は <InlineMath math="p!" /> を割り切らない（<InlineMath math="p!" /> の因数のうち <InlineMath math="p" /> の倍数は <InlineMath math="p" /> 自身だけ）ので、<InlineMath math="[G : K] \in \{1, p\}" /> である。</p>
                         <p className="mt-4">一方 <InlineMath math="K \subset H" /> より <InlineMath math="[G : K] = [G : H][H : K] \geq p" /> なので（2-8 群論I の Proposition 3.4-1）、<InlineMath math="[G : K] = p = [G : H]" /> となり、<InlineMath math="[H : K] = 1" />、すなわち <InlineMath math="H = K" /> である。<InlineMath math="K" /> は正規部分群なので、<InlineMath math="H" /> は正規部分群である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={10}>
+                <ExerciseProblem chapterId="1" number={11}>
                     <p><InlineMath math="G" /> を <InlineMath math="p" />-群とし、<InlineMath math="N" /> を <InlineMath math="\{e\}" /> でない正規部分群とする。<InlineMath math="N \cap Z(G) \neq \{e\}" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="N" /> は正規部分群なので、<InlineMath math="g \cdot n = gng^{-1}" /> は <InlineMath math="G" /> の <InlineMath math="N" /> への作用である（作用の条件は共役作用と同じ計算で確かめられる）。この作用のすべての元で固定される点の集合は</p>
@@ -109,6 +117,16 @@ export default function Exercises3_8_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={12}>
+                    <p>有限群 <InlineMath math="G" /> が集合 <InlineMath math="X" /> に忠実かつ原始的に作用し、<InlineMath math="N" /> が <InlineMath math="G" /> の自明でないアーベル正規部分群であるとする。このとき <InlineMath math="|X|" /> は素数の冪であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>忠実性より <InlineMath math="N" /> は自明に作用しないので、Theorem 1.5-2 より <InlineMath math="N" /> は可移である。</p>
+                        <p><InlineMath math="n \in N" /> が点 <InlineMath math="x" /> を固定するとする。任意の点は <InlineMath math="m x" />（<InlineMath math="m \in N" />）と書け、<InlineMath math="N" /> はアーベル群なので <InlineMath math="n (m x) = m (n x) = m x" /> となる。忠実性より <InlineMath math="n = 1" /> である。よって <InlineMath math="|N| = |X|" /> である。</p>
+                        <p><InlineMath math="p" /> を <InlineMath math="|N|" /> の素因子とし、<InlineMath math="M = \{ n \in N \mid n^p = 1 \}" /> とおく。<InlineMath math="M" /> は自明でない部分群で、共役で保たれるので <InlineMath math="G" /> の正規部分群である。再び Theorem 1.5-2 より <InlineMath math="M" /> は可移なので、<InlineMath math="|M| \geq |X| = |N|" /> となり <InlineMath math="M = N" /> である。したがって <InlineMath math="N" /> のすべての元の位数は <InlineMath math="1" /> か <InlineMath math="p" /> で、<InlineMath math="|X| = |N|" /> は <InlineMath math="p" /> の冪である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

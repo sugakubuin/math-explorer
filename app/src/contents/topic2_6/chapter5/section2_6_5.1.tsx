@@ -49,7 +49,7 @@ export default function UndeterminedCoefficients() {
             </p>
 
             <ContentBox type="remark" title="未定係数法が使える右辺">
-                <p>未定係数法が使えるのは、右辺 <InlineMath math="q(x)" /> を何回微分しても、有限個の関数の線形結合の中に収まる場合です。多項式、<InlineMath math="e^{\mu x}" />、<InlineMath math="\cos\beta x" />、<InlineMath math="\sin\beta x" /> とそれらの積はこの性質をもちます。このとき <InlineMath math="p(D)" /> はその有限次元の関数空間を自分自身に写すので、特殊解をその空間の中で探すことができます。一方、<InlineMath math="\tan x" /> や <InlineMath math="1/x" /> を何回も微分すると、新しい形の関数が次々に現れるので、未定係数法は使えません。その場合は §5.2 の定数変化法を使います。</p>
+                <p>未定係数法が使えるのは、右辺 <InlineMath math="q(x)" /> を何回微分しても、有限個の関数の線形結合の中に収まる場合です。多項式、<InlineMath math="e^{\mu x}" />、<InlineMath math="\cos\beta x" />、<InlineMath math="\sin\beta x" /> とそれらの積はこの性質をもちます。このとき <InlineMath math="p(D)" /> はその有限次元の関数空間を自分自身に写すので、特殊解をその空間の中で探すことができます。一方、<InlineMath math="\tan x" /> や <InlineMath math="1/x" /> を何回も微分すると、新しい形の関数が次々に現れるので、未定係数法は使えません。その場合は §5.3 の定数変化法を使います。</p>
 
             </ContentBox>
 

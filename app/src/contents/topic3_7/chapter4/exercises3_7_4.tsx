@@ -86,11 +86,18 @@ export default function Exercises3_7_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p><InlineMath math="X, Y" /> が独立で、ともにパラメータ <InlineMath math="\lambda" /> の指数分布に従うとする。<InlineMath math="X/(X+Y)" /> の分布を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>指数分布は <InlineMath math="\mathrm{Ga}(1, \lambda)" /> である。Theorem 4.5-1 より <InlineMath math="X/(X+Y) \sim \mathrm{Be}(1, 1)" /> である。これは区間 <InlineMath math="(0, 1)" /> の一様分布である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="4" number={8}>
+                <ExerciseProblem chapterId="4" number={9}>
                     <p>確率変数 <InlineMath math="X" /> が自分自身と独立であるとする。すなわち、すべてのボレル集合 <InlineMath math="A, B" /> について <InlineMath math="P(X \in A, X \in B) = P(X \in A)P(X \in B)" /> とする。このとき、ある定数 <InlineMath math="c" /> について <InlineMath math="P(X = c) = 1" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>分布関数を <InlineMath math="F" /> とする。<InlineMath math="A = B = (-\infty, x]" /> とおくと <InlineMath math="F(x) = F(x)^2" /> なので、各 <InlineMath math="x" /> で <InlineMath math="F(x) \in \{0, 1\}" /> である。</p>
@@ -102,7 +109,7 @@ export default function Exercises3_7_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={9}>
+                <ExerciseProblem chapterId="4" number={10}>
                     <p>事象 <InlineMath math="A_1, \ldots, A_n" /> が相互独立なら</p>
                     <BlockMath math="P\Big(\bigcup_{i=1}^n A_i\Big) \ge 1 - \exp\Big(-\sum_{i=1}^n P(A_i)\Big)" />
                     <p>が成り立つことを示せ。さらに、相互独立な事象列 <InlineMath math="A_1, A_2, \ldots" /> が <InlineMath math="\displaystyle \sum_{i=1}^\infty P(A_i) = \infty" /> を満たすなら、<InlineMath math="\displaystyle P(\bigcup_{i=1}^\infty A_i) = 1" /> であることを示せ。</p>
@@ -119,7 +126,7 @@ export default function Exercises3_7_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={10}>
+                <ExerciseProblem chapterId="4" number={11}>
                     <p><InlineMath math="X, Y" /> を独立な <InlineMath math="\mathcal{N}(0, 1)" /> とする。<InlineMath math="U = X + Y" /> と <InlineMath math="V = X - Y" /> が独立で、ともに <InlineMath math="\mathcal{N}(0, 2)" /> に従うことを示せ。ただし、2 次元の変数変換公式（3-3 Theorem 5.5-2）を用いてよい。</p>
                     <ExerciseSolution>
                         <p>Corollary 4.2-2 (2) より <InlineMath math="(X, Y)" /> は結合密度 <InlineMath math="\frac{1}{2\pi}e^{-(x^2 + y^2)/2}" /> をもつ。線形写像 <InlineMath math="(x, y) \mapsto (u, v) = (x + y, x - y)" /> は全単射で、逆写像は <InlineMath math="x = (u + v)/2" />、<InlineMath math="y = (u - v)/2" /> である。逆写像のヤコビ行列式の絶対値は <InlineMath math="1/2" /> である。また</p>
@@ -131,6 +138,17 @@ export default function Exercises3_7_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={12}>
+                    <p><InlineMath math="X \sim \mathrm{Be}(a, b)" /> ならば <InlineMath math="1 - X \sim \mathrm{Be}(b, a)" /> であることを示し、これを用いて一様分布の順序統計量について <InlineMath math="X_{(k)}" /> と <InlineMath math="1 - X_{(n-k+1)}" /> が同じ分布をもつことを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="Y = 1 - X" /> の密度は <InlineMath math="g_Y(y) = g_X(1-y)" /> なので、次のようになる。</p>
+                        <BlockMath math="g_Y(y) = \frac{y^{b-1} (1-y)^{a-1}}{B(a, b)}" />
+                        <p><InlineMath math="B(a, b) = B(b, a)" />（積分の置換 <InlineMath math="t \to 1-t" />）なので、<InlineMath math="Y \sim \mathrm{Be}(b, a)" /> である。</p>
+                        <p>Theorem 4.5-2 より <InlineMath math="X_{(n-k+1)} \sim \mathrm{Be}(n-k+1, k)" /> である。上の結果から <InlineMath math="1 - X_{(n-k+1)} \sim \mathrm{Be}(k, n-k+1)" /> となり、<InlineMath math="X_{(k)}" /> の分布と一致する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

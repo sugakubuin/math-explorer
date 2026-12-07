@@ -64,11 +64,19 @@ export default function Exercises3_13_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p>ジョルダン曲線定理の主張を述べよ。また、線分 <InlineMath math="[0, 1]" /> の平面内の補集合は連結成分をいくつもつか答えよ。</p>
+                    <ExerciseSolution>
+                        <p>単純閉曲線 <InlineMath math="J" /> の補集合 <InlineMath math="\mathbb{R}^2 \setminus J" /> は、有界な成分と非有界な成分の2つの連結成分をもち、どちらの境界も <InlineMath math="J" /> である（Theorem 3.5-2）。</p>
+                        <p>線分は弧なので、Theorem 3.5-1 より補集合は連結で、成分は1つである。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p>連続写像 <InlineMath math="f : S^1 \to S^1" /> が不動点をもたないならば、<InlineMath math="f" /> の巻き数（<InlineMath math="f \circ e" /> の巻き数、<InlineMath math="e(t) = e^{2\pi i t}" />）は <InlineMath math="1" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(z) \ne z" /> がすべての <InlineMath math="z \in S^1" /> で成り立つとする。<InlineMath math="0 \leqq t \leqq 1" /> に対し、<InlineMath math="(1 - t)f(z) - tz = 0" /> とすると、<InlineMath math="|f(z)| = |z| = 1" /> より <InlineMath math="1 - t = t" />、すなわち <InlineMath math="t = 1/2" /> で、<InlineMath math="f(z) = z" /> となり、仮定に反する。したがって、</p>
@@ -79,7 +87,7 @@ export default function Exercises3_13_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p>連続写像 <InlineMath math="f : D^2 \to \mathbb{C}" /> が、境界 <InlineMath math="S^1" /> 上で <InlineMath math="f(z) = z" /> を満たすならば、任意の <InlineMath math="w \in D^2" />（<InlineMath math="|w| < 1" />）に対し、<InlineMath math="f(z) = w" /> となる <InlineMath math="z \in D^2" /> が存在することを証明せよ。</p>
                     <ExerciseSolution>
                         <p>ある <InlineMath math="w" />（<InlineMath math="|w| < 1" />）が <InlineMath math="f(D^2)" /> に属さないとする。<InlineMath math="g(z) = (f(z) - w)/|f(z) - w|" /> は、<InlineMath math="D^2 \to S^1" /> の連続写像である。</p>
@@ -89,7 +97,7 @@ export default function Exercises3_13_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p>連続関数 <InlineMath math="f, g : S^2 \to \mathbb{R}" /> に対し、<InlineMath math="f(x) = f(-x)" /> かつ <InlineMath math="g(x) = g(-x)" /> を満たす <InlineMath math="x \in S^2" /> が存在することを証明せよ。また、連続な単射 <InlineMath math="S^2 \to \mathbb{R}^2" /> が存在しないことを導け。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F = (f, g) : S^2 \to \mathbb{R}^2" /> は連続写像である。Theorem 3.4-1 により、<InlineMath math="F(x) = F(-x)" /> となる <InlineMath math="x \in S^2" /> が存在する。これは <InlineMath math="f(x) = f(-x)" /> かつ <InlineMath math="g(x) = g(-x)" /> を意味する。</p>
@@ -98,6 +106,16 @@ export default function Exercises3_13_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p>単純閉曲線 <InlineMath math="J" /> の内部を <InlineMath math="U" /> とする。連続写像で <InlineMath math="J" /> の点を固定するもの <InlineMath math="r \colon \bar{U} \to J" /> は存在しないことを、ジョルダン曲線定理の記号を用いて証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>そのような <InlineMath math="r" /> があるとする。<InlineMath math="a \in U" /> をとり、非有界な成分の点 <InlineMath math="b" /> をとる。<InlineMath math="f(z) = (z - a)/(z - b)" /> は <InlineMath math="J" /> 上で <InlineMath math="0" /> にならない。</p>
+                        <p>写像 <InlineMath math="h \colon \mathbb{C} \to \mathbb{C}" /> を、<InlineMath math="\bar{U}" /> 上では <InlineMath math="r(z)" />、<InlineMath math="U" /> の外では <InlineMath math="z" /> と定める。<InlineMath math="J" /> 上で一致するので連続であり、像は <InlineMath math="a" /> を含まない。大きな円板 <InlineMath math="D \supset \bar{U}" /> 上で <InlineMath math="h - a" /> は <InlineMath math="0" /> にならない連続関数である。</p>
+                        <p>持ち上げ性質により、<InlineMath math="h - a" /> は <InlineMath math="D" /> 上で連続な対数をもつ。ところが <InlineMath math="\partial D" /> 上では <InlineMath math="h - a = z - a" /> で回転数が <InlineMath math="1" /> なので、対数はもてない。これは矛盾する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

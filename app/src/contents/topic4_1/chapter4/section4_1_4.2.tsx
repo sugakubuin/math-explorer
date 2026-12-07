@@ -1,135 +1,130 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function HahnBanachTheoremSeparation() {
+export default function HahnBanachSeparation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                ハーン-バナッハの拡張定理は形式的な存在定理ですが、その系は幾何学的に極めて鮮やかな意味を持ちます。本節では、空間内の任意の「点と点」、あるいは「点と閉部分空間」を、線形汎関数からなる超平面によって綺麗に「分離」できるという事実を見ます。
-            </p>
+            <p className="leading-relaxed">拡張定理は、そのままでは抽象的な存在定理です。しかし、延長する前の汎関数をうまく選ぶと、望みの性質をもつ連続線形汎関数が作れます。本節では、点と部分空間、さらに凸集合どうしを汎関数で分離します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">双対空間の豊富さ</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">汎関数の豊富さ</h2>
+            <p className="leading-relaxed">まず、閉部分空間とその外の点を区別する汎関数を作ります。</p>
 
-            <p>
-                ノルム空間上の連続線形汎関数全体の空間を双対空間（<InlineMath math="X^*" />）と呼びましたが、そもそも <InlineMath math="X^*" /> には要素（観測機）がどれくらい存在するのでしょうか？ 前節の定理を用いれば、少なくとも「あらゆるベクトルの長さを測り分けられる」程度には豊富であることがただちにわかります。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 4.2-1 (ベクトルの長さを測る汎関数の存在)">
-                <p>
-                    <InlineMath math="X" /> をノルム空間とする。任意の非ゼロの元 <InlineMath math="x \in X" /> に対して、以下の2条件を満たす有界線形汎関数 <InlineMath math="f \in X^*" /> が必ず存在する。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="f(x) = \|x\|" /></li>
-                    <li><InlineMath math="\|f\| = 1" /> （作用素ノルムが1である）</li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (点と閉部分空間の分離)">
+                <p><InlineMath math="M" /> をノルム空間 <InlineMath math="X" /> の部分空間、<InlineMath math="x_0 \in X" /> とし、<InlineMath math="\delta = \inf_{m \in M} \|x_0 - m\| > 0" /> とする。このとき <InlineMath math="F \in X^*" /> で次を満たすものが存在する。</p>
+                <BlockMath math="\|F\| = 1, \quad F|_M = 0, \quad F(x_0) = \delta" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ベクトル <InlineMath math="x" /> が単独で張る1次元の部分空間 <InlineMath math="M = \text{span}\{x\} = \{ \alpha x \mid \alpha \in \mathbb{R} \}" /> を考える。
-                </p>
-                <p>
-                    <InlineMath math="M" /> 上に線形汎関数 <InlineMath math="f" /> を <InlineMath math="f(\alpha x) = \alpha \|x\|" /> と定義する。<InlineMath math="f" /> の <InlineMath math="M" /> 上での作用素ノルムは、<InlineMath math="\|f(\alpha x)\| = |\alpha| \|x\| = \|\alpha x\|" /> より直ちに <InlineMath math="\|f\|_M = 1" /> であり、<InlineMath math="\alpha = 1" /> を代入すれば <InlineMath math="f(x) = \|x\|" /> である。
-                </p>
-                <p>
-                    あとはこの <InlineMath math="M" /> 上の <InlineMath math="f" /> に対して、ハーン-バナッハのノルム保存拡張（Corollary 4.1-1）を適用するだけで、ノルム <InlineMath math="1" /> を保ったまま <InlineMath math="X" /> 全体の汎関数 <InlineMath math="\tilde{f}" /> が得られる。
-                </p>
+                <p><InlineMath math="N = M + \mathbb{K}x_0" /> 上で <InlineMath math="f(m + t x_0) = t\delta" /> と定める。<InlineMath math="\delta > 0" /> より <InlineMath math="x_0 \notin \overline{M}" /> なので well-defined である。<InlineMath math="t \ne 0" /> のとき <InlineMath math="\|m + tx_0\| = |t|\,\|x_0 + m/t\| \ge |t|\delta = |f(m + tx_0)|" /> なので <InlineMath math="\|f\| \le 1" /> である。一方 <InlineMath math="m_k \in M" /> を <InlineMath math="\|x_0 - m_k\| \to \delta" /> にとると <InlineMath math="f(x_0 - m_k) = \delta" /> なので <InlineMath math="\|f\| \ge 1" /> である。Theorem 4.1-2 で <InlineMath math="f" /> を延長すればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="M = \{0\}" /> の場合だけでも、重要な結論が得られます。</p>
 
-            <ContentBox type="example" title={<span>Example 4.2-1 (<InlineMath math="\ell^1" /> での具体例)</span>}>
-                <p>
-                    絶対収束する数列の空間 <InlineMath math="\ell^1" /> において、点 <InlineMath math="x = (1, 0, 0, \ldots)" /> （<InlineMath math="\|x\|_1 = 1" />）を選ぶ。
-                </p>
-                <p>
-                    この <InlineMath math="x" /> に対して Corollary 4.2-1 を満たす汎関数を具体的に構成する。<InlineMath math="\ell^1" /> の双対空間は <InlineMath math="\ell^\infty" /> （有界数列の空間）であるから、ある数列 <InlineMath math="y = (y_n) \in \ell^\infty" /> によって <InlineMath math="f(z) = \sum z_n y_n" /> と書ける。
-                </p>
-                <p>
-                    条件より <InlineMath math="f(x) = y_1 = \|x\|_1 = 1" /> であるから、<InlineMath math="y_1 = 1" />。さらに <InlineMath math="\|f\| = \|y\|_\infty = \sup |y_n| = 1" /> であるため、<InlineMath math="y = (1, 0, 0, \ldots)" /> あるいは <InlineMath math="y = (1, 1, 1, \ldots)" /> などが望みの分離汎関数を与える。
-                </p>
-            </ContentBox>
-
-            <p>
-                この性質から、「異なる2つの点があれば、それを区別できる汎関数が必ず存在する」という基本的な事実が導かれます。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 4.2-2 (点を分離する汎関数の存在)">
-                <p>
-                    ノルム空間 <InlineMath math="X" /> において <InlineMath math="x \neq y" /> ならば、<InlineMath math="f(x) \neq f(y)" /> となるような <InlineMath math="f \in X^*" /> が存在する。
-                </p>
+            <ContentBox type="corollary" title="Corollary 4.2-1 (ノルムを実現する汎関数)">
+                <p><InlineMath math="X" /> をノルム空間、<InlineMath math="x \in X" /> とする。</p>
+                <p>(1) <InlineMath math="x \ne 0" /> ならば、<InlineMath math="\|F\| = 1" /> かつ <InlineMath math="F(x) = \|x\|" /> となる <InlineMath math="F \in X^*" /> がある。</p>
+                <p>(2) ノルムは汎関数を使って次のように表せる。</p>
+                <BlockMath math="\|x\| = \max_{F \in X^*, \, \|F\| \le 1} |F(x)|" />
+                <p>(3) すべての <InlineMath math="F \in X^*" /> で <InlineMath math="F(x) = F(y)" /> ならば</p>
+                <BlockMath math="x = y" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="x \neq y" /> より、<InlineMath math="x - y \neq 0" /> である。先ほどの Corollary 4.2-1 を <InlineMath math="X" /> の非ゼロの元 <InlineMath math="(x - y)" /> に対して適用すると、<InlineMath math="f(x - y) = \|x - y\| \neq 0" /> となる <InlineMath math="f \in X^*" /> が存在する。線形性より <InlineMath math="f(x) - f(y) \neq 0" />、すなわち <InlineMath math="f(x) \neq f(y)" /> である。
-                </p>
+                <p>(1) Theorem 4.2-1 で <InlineMath math="M = \{0\}" /> とする。(2) <InlineMath math="|F(x)| \le \|x\|" /> であり、(1) の <InlineMath math="F" /> で等号が成り立つ（<InlineMath math="x = 0" /> では明らかである）。(3) (2) を <InlineMath math="x - y" /> に適用する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+            <p className="leading-relaxed">同じ定理は、部分空間が稠密かどうかを調べる方法にもなります。</p>
+
+            <ContentBox type="corollary" title="Corollary 4.2-2 (稠密性の判定)">
+                <p>部分空間 <InlineMath math="M \subset X" /> が稠密であるための必要十分条件は、<InlineMath math="M" /> 上で <InlineMath math="0" /> となる <InlineMath math="F \in X^*" /> が <InlineMath math="F = 0" /> に限ることである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>稠密ならば、連続な <InlineMath math="F" /> が <InlineMath math="M" /> で <InlineMath math="0" /> なら全体で <InlineMath math="0" /> である。稠密でなければ <InlineMath math="x_0 \notin \overline{M}" /> があり、Theorem 4.2-1 の <InlineMath math="F" /> は <InlineMath math="M" /> 上 <InlineMath math="0" /> で <InlineMath math="F \ne 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この判定法を使うと、積分の条件だけから関数が決まることがわかります。</p>
+
+            <ContentBox type="example" title="Example 4.2-1 (モーメント問題の一意性)">
+                <p><InlineMath math="f \in L^2(0,1)" /> がすべての <InlineMath math="n \ge 0" /> で <InlineMath math="\displaystyle \int_0^1 t^n f(t)\,dt = 0" /> を満たすとする。多項式は <InlineMath math="L^2(0,1)" /> で稠密なので、有界汎関数 <InlineMath math="\displaystyle g \mapsto \int_0^1 g f\,dt" /> は稠密な部分空間で <InlineMath math="0" /> となり、全体で <InlineMath math="0" /> である。<InlineMath math="g = \overline{f}" /> とすると <InlineMath math="\|f\|_2 = 0" /> を得る。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">閉部分空間と点の分離</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">凸集合の分離</h2>
+            <p className="leading-relaxed">分離定理を幾何学的な形にします。原点を含む開凸集合は、その「大きさの目盛り」で記述できます。</p>
 
-            <p>
-                点と点を分けるだけでなく、「膨らみのある集まり（部分空間）」と「そこから外れた点」も、超平面（一つの汎関数の等位面）によってスパッと切り分けることができます。
-            </p>
+            <ContentBox type="definition" title="Definition 4.2-1 (ミンコフスキー汎関数)">
+                <p><InlineMath math="C" /> をノルム空間 <InlineMath math="X" /> の凸な開集合で <InlineMath math="0 \in C" /> とする。</p>
+                <BlockMath math="p_C(x) = \inf\{ t > 0 \mid x/t \in C \}" />
+                <p>を <InlineMath math="C" /> の<b>ミンコフスキー汎関数（Minkowski functional）</b>、または<b>ゲージ（gauge）</b>という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 4.2-1 (閉部分空間と点の分離定理)">
-                <p>
-                    <InlineMath math="X" /> をノルム空間、<InlineMath math="M" /> をその<b>閉</b>部分空間とする。点 <InlineMath math="x_0 \in X" /> が <InlineMath math="M" /> に属していない（<InlineMath math="x_0 \notin M" />）ならば、以下の3条件を満たす汎関数 <InlineMath math="f \in X^*" /> が存在する。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li>任意の <InlineMath math="x \in M" /> について <InlineMath math="f(x) = 0" />（つまり <InlineMath math="M" /> 全体をゼロに潰す）</li>
-                    <li><InlineMath math="f(x_0) = 1" />（外にある点にはゼロ以外の明確な値を与える）</li>
-                    <li><InlineMath math="\|f\| > 0" /></li>
-                </ol>
+            <ContentBox type="example" title="Example 4.2-2 (球のゲージ)">
+                <p><InlineMath math="C = B(0, r)" /> のとき <InlineMath math="x/t \in C" /> は <InlineMath math="t > \|x\|/r" /> と同値なので <InlineMath math="p_C(x) = \|x\|/r" /> である。<InlineMath math="C = \{x \in \mathbb{R}^2 \mid x_1 < 1\}" /> のときは <InlineMath math="p_C(x) = \max(x_1, 0)" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ゲージが拡張定理の条件に使えることを確かめます。</p>
+
+            <ContentBox type="lemma" title="Lemma 4.2-1 (ゲージの性質)">
+                <p>Definition 4.2-1 の <InlineMath math="p_C" /> は劣線形汎関数であり、定数 <InlineMath math="c" /> に対して</p>
+                <BlockMath math="p_C(x) \le c\|x\|" />
+                <p>を満たす。また</p>
+                <BlockMath math="C = \{x \mid p_C(x) < 1\}" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="x_0 \notin M" /> であり <InlineMath math="M" /> は閉集合なので、<InlineMath math="x_0" /> から <InlineMath math="M" /> への距離は正である（<InlineMath math="\delta = \inf_{x \in M} \|x_0 - x\| > 0" />）。
-                </p>
-                <p>
-                    <InlineMath math="M" /> と <InlineMath math="x_0" /> で張られる部分空間 <InlineMath math="N = M + \mathbb{R}x_0" /> を考える。<InlineMath math="N" /> の元は一意に <InlineMath math="z = x + t x_0" /> （<InlineMath math="x \in M, t \in \mathbb{R}" />）と書ける。
-                </p>
-                <p>
-                    <InlineMath math="N" /> 上に汎関数 <InlineMath math="f" /> を <InlineMath math="f(x + t x_0) = t" /> と定義する。<InlineMath math="M" /> の元は <InlineMath math="t=0" /> なので <InlineMath math="f(x)=0" />、また <InlineMath math="x_0" /> のときは <InlineMath math="t=1" /> なので <InlineMath math="f(x_0)=1" /> となる。
-                </p>
-                <p>
-                    これはノルム空間上の有界な作用素である（<InlineMath math="\|z\| = \|x + tx_0\| = |t| \|x/t + x_0\| \geq |t|\delta = |f(z)|\delta" /> より <InlineMath math="\|f\|_N \leq 1/\delta" />）。<InlineMath math="N" /> 上の有界線形汎関数が得られたので、これにハーン-バナッハのノルム保存拡張定理を適用し、<InlineMath math="X" /> 全体の汎関数とすれば証明が完了する。
-                </p>
+                <p><InlineMath math="B(0,r) \subset C" /> となる <InlineMath math="r" /> をとると <InlineMath math="p_C(x) \le \|x\|/r" /> である。正の斉次性は定義から従う。<InlineMath math="s > p_C(x)" />、<InlineMath math="t > p_C(y)" /> とすると、凸性と <InlineMath math="0 \in C" /> より <InlineMath math="x/s, y/t \in C" /> であり、</p>
+                <BlockMath math="\frac{x + y}{s + t} = \frac{s}{s+t}\cdot\frac{x}{s} + \frac{t}{s+t}\cdot\frac{y}{t} \in C" />
+                <p>なので <InlineMath math="p_C(x+y) \le s + t" /> となる。下限をとれば劣加法性を得る。<InlineMath math="x \in C" /> なら、<InlineMath math="C" /> は開なので <InlineMath math="(1+\varepsilon)x \in C" /> となり <InlineMath math="p_C(x) < 1" /> である。逆に <InlineMath math="p_C(x) < 1" /> なら <InlineMath math="x/t \in C" /> となる <InlineMath math="t < 1" /> があり、<InlineMath math="x = t(x/t) + (1-t)0 \in C" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この補題と拡張定理を合わせると、分離定理が得られます。</p>
 
-            <ContentBox type="example" title={<span>Example 4.2-2 (<InlineMath math="\ell^2" /> における閉部分空間との分離)</span>}>
-                <p>
-                    空間 <InlineMath math="\ell^2" /> において、最初の要素が <InlineMath math="0" /> であるようなベクトルの集合を <InlineMath math="M = \{ (0, x_2, x_3, \ldots) \in \ell^2 \}" /> とする。これは明らかに閉部分空間である。
-                </p>
-                <p>
-                    点 <InlineMath math="x_0 = (1, 0, 0, \ldots)" /> は <InlineMath math="M" /> に属さない。分離定理が保証する汎関数 <InlineMath math="f" /> は、数列全体に対する内積を用いて <InlineMath math="f(y) = \langle y, x_0 \rangle = y_1" /> と定めればよい。ここへ <InlineMath math="M" /> の元を代入すると <InlineMath math="f(y) = 0" />、また <InlineMath math="f(x_0) = 1" /> となり、条件を満たしていることが容易に確認できる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-2 (凸集合の分離定理)">
+                <p><InlineMath math="X" /> を実ノルム空間、<InlineMath math="A, B" /> を空でない互いに交わらない凸集合とする。</p>
+                <p>(1) <InlineMath math="A" /> が開ならば、<InlineMath math="F \in X^* \setminus \{0\}" /> と <InlineMath math="\alpha \in \mathbb{R}" /> で</p>
+                <BlockMath math="F(a) < \alpha \le F(b) \quad (a \in A, \, b \in B)" />
+                <p>となるものがある。</p>
+                <p>(2) <InlineMath math="A" /> がコンパクトで <InlineMath math="B" /> が閉ならば、<InlineMath math="F \in X^*" /> と <InlineMath math="\alpha < \beta" /> で、<InlineMath math="F(a) \le \alpha" />、<InlineMath math="F(b) \ge \beta" /> となるものがある。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="最適化理論・凸解析への接続">
-                <p>
-                    本節の「部分空間と点の分離」は、幾何学的には「ある凸集合と、それに属さない点を分ける超平面が引ける」という事実の特殊なケースです。関数空間上での最適な近似や、システム制御における可能領域の境界を定める理論などでは、この分離定理がそのまま最適化問題の条件式などに姿を変えて活躍します。（詳しくは 4-5 凸解析 のトピックで深く扱います）
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="a_0 \in A" />、<InlineMath math="b_0 \in B" /> をとり、<InlineMath math="x_0 = b_0 - a_0" />、<InlineMath math="C = A - B + x_0 = \{a - b + x_0\}" /> とする。<InlineMath math="C" /> は <InlineMath math="0" /> を含む開凸集合で、<InlineMath math="A \cap B = \emptyset" /> より <InlineMath math="x_0 \notin C" />、したがって <InlineMath math="p_C(x_0) \ge 1" /> である。<InlineMath math="\mathbb{R}x_0" /> 上の <InlineMath math="f(tx_0) = t" /> は <InlineMath math="f \le p_C" /> を満たすので、Theorem 4.1-1 により <InlineMath math="F \le p_C" /> を満たす <InlineMath math="F" /> に延長できる。Lemma 4.2-1 より <InlineMath math="F" /> は有界である。<InlineMath math="a \in A" />、<InlineMath math="b \in B" /> に対し <InlineMath math="a - b + x_0 \in C" /> なので <InlineMath math="F(a) - F(b) + 1 \le p_C(a - b + x_0) < 1" />、すなわち <InlineMath math="F(a) < F(b)" /> である。<InlineMath math="\displaystyle \alpha = \sup_A F" /> とする。<InlineMath math="F \ne 0" /> と <InlineMath math="A" /> が開であることから、上限は <InlineMath math="A" /> の中では達成されず、<InlineMath math="F(a) < \alpha" /> となる。</p>
+                <p>(2) コンパクト集合と交わらない閉集合の距離は正なので、<InlineMath math="r > 0" /> を <InlineMath math="(A + B(0,r)) \cap B = \emptyset" /> にとれる。(1) を開凸集合 <InlineMath math="A + B(0,r)" /> と <InlineMath math="B" /> に適用する。<InlineMath math="F" /> はコンパクト集合 <InlineMath math="A" /> 上で最大値をもち、それは <InlineMath math="\alpha" /> より小さい。この最大値と <InlineMath math="\alpha" /> が求める2数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">とくに、1点と閉凸集合は分離できます。</p>
+
+            <ContentBox type="example" title="Example 4.2-3 (点と閉凸集合)">
+                <p><InlineMath math="B" /> が閉凸集合で <InlineMath math="a \notin B" /> ならば、<InlineMath math="A = \{a\}" /> に (2) を適用して <InlineMath math="F(a) < \inf_B F" /> となる <InlineMath math="F" /> が得られる。したがって閉凸集合は、それを含む閉半空間 <InlineMath math="\{F \ge c\}" /> 全体の共通部分である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="開集合の仮定は外せるか">
+                <p>有限次元では、交わらない凸集合は常に（等号を許して）分離できます。無限次元では、内点もコンパクト性もない2つの凸集合が分離できないことがあります。経済学の均衡の存在証明や最適化の双対定理では、この仮定の確認が重要になります。複素ノルム空間では、<InlineMath math="F" /> の代わりに <InlineMath math="\mathrm{Re}\, F" /> について同じ主張が成り立ちます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ハーン-バナッハ定理のおかげで、双対空間 <InlineMath math="X^*" /> には「すべてのベクトルを区別できる」ほど十分な数の観測機が存在する。</li>
-                    <li>ある点と、それを含まない閉部分空間があるとき、空間全体をゼロに潰しながらその点だけを検出できる汎関数が存在する（ Theorem 4.2-1 分離定理）。</li>
-                    <li>これらの分離定理は、幾何学的な超平面による空間分割を意味しており、応用数学へ繋がる基盤となる。</li>
+                    <li>閉部分空間の外の点は、連続線形汎関数で区別できる（Theorem 4.2-1）。</li>
+                    <li>ノルムは単位球面上の汎関数の値の最大値として表せる（Corollary 4.2-1）。</li>
+                    <li>交わらない凸集合は、開性またはコンパクト性の仮定のもとで超平面により分離できる（Theorem 4.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

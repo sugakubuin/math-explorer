@@ -5,138 +5,89 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function RepresentableFunctors() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                対象をその要素から理解するのではなく、他の対象との関係性（射）から完全に理解しようとするのが圏論の基本的な視点です。その際、ある対象からの（または対象への）射の全体が、ある関手と本質的に同じ振る舞いをすることがあります。このような関手を「表現可能関手」と呼びます。
-            </p>
+            <p className="leading-relaxed">hom 関手は、どんな圏にも最初から備わっている <InlineMath math="\mathbf{Set}" /> への関手です。多くの関手は、実は hom 関手と同型になります。そのような関手を調べると、数学の「普遍性」の正体が見えてきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">表現可能関手の定義</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.1-1 (表現可能関手)"
-            >
-                <p>
-                    局所小圏 <InlineMath math="\mathcal{C}" /> から集合の圏 <InlineMath math="\mathbf{Set}" /> への共変関手 <InlineMath math="F : \mathcal{C} \to \mathbf{Set}" /> が<strong>表現可能（representable）</strong>であるとは、<InlineMath math="\mathcal{C}" /> のある対象 <InlineMath math="A" /> と、自然同型
-                    <BlockMath math="\alpha : \mathrm{Hom}(A, -) \xrightarrow{\sim} F" />
-                    が存在することである。このとき、対 <InlineMath math="(A, \alpha)" /> を <InlineMath math="F" /> の<strong>表現（representation）</strong>といい、<InlineMath math="A" /> を表現対象という。
-                </p>
-                <p>
-                    反変関手 <InlineMath math="F : \mathcal{C}^{op} \to \mathbf{Set}" /> の表現可能性も同様に、反変 hom 関手を用いた自然同型
-                    <BlockMath math="\mathrm{Hom}(-, A) \cong F" />
-                    の存在として定義される。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">表現可能関手</h2>
+            <p className="leading-relaxed">群の元は、<InlineMath math="\mathbb{Z}" /> からの準同型と対応します。このように、関手の値が「ある対象からの射の集合」になる場合を定義します。</p>
+
+            <ContentBox type="definition" title="Definition 4.1-1 (表現可能関手)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathbf{Set}" /> が<b>表現可能（representable）</b>であるとは、対象 <InlineMath math="A" /> と自然同型 <InlineMath math="\alpha \colon \mathrm{Hom}(A, -) \Rightarrow F" /> が存在することをいう。組 <InlineMath math="(A, \alpha)" /> を <InlineMath math="F" /> の<b>表現（representation）</b>、<InlineMath math="A" /> を<b>表現対象（representing object）</b>という。反変関手 <InlineMath math="F \colon \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}" /> については、<InlineMath math="\mathrm{Hom}(-, A) \cong F" /> となるとき表現可能という。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 4.1-1 (忘却関手の表現可能性)"
-            >
-                <p>
-                    群の圏 <InlineMath math="\mathbf{Grp}" /> の忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> は表現可能である。
-                </p>
-                <p>
-                    表現対象として、整数の加法群 <InlineMath math="\mathbb{Z}" /> をとる。任意の群 <InlineMath math="G" /> に対して、群準同型 <InlineMath math="f : \mathbb{Z} \to G" /> は、「<InlineMath math="1 \in \mathbb{Z}" /> をどの元 <InlineMath math="g \in G" /> に送るか」という選択によって完全に一意に定まる。
-                    すなわち、全単射
-                    <BlockMath math="\mathrm{Hom}_{\mathbf{Grp}}(\mathbb{Z}, G) \cong U(G)" />
-                    が自然に存在するため、忘却関手 <InlineMath math="U" /> は <InlineMath math="\mathbb{Z}" /> によって表現される。
-                </p>
+            <ContentBox type="example" title="Example 4.1-1 (忘却関手の表現)">
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="\mathbf{Grp}" /> の忘却関手は <InlineMath math="\mathbb{Z}" /> で表現される。準同型 <InlineMath math="f \colon \mathbb{Z} \to G" /> は <InlineMath math="f(1) \in G" /> で決まり、<InlineMath math="f(1)" /> は任意にとれる。</li>
+                    <li><InlineMath math="\mathbf{Vect}_k" /> の忘却関手は <InlineMath math="k" /> で表現される。</li>
+                    <li><InlineMath math="\mathbf{Top}" /> の忘却関手は1点空間で表現される。</li>
+                    <li><InlineMath math="\mathbf{Ring}" /> の忘却関手は多項式環 <InlineMath math="\mathbb{Z}[x]" /> で表現される。</li>
+                </ul>
+                <p>いずれも、対応 <InlineMath math="f \mapsto f(\text{生成元})" /> が自然であることは、<InlineMath math="(g f)(a) = g(f(a))" /> から従う。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                もう一つ、環論における重要な関手の表現可能性の例を見てみましょう。
-            </p>
+            <ContentBox type="example" title="Example 4.1-2 (反変の例)">
+                <p>べき集合をとる反変関手 <InlineMath math="\mathcal{P}" />（写像は逆像をとる写像に移す）は、2点集合 <InlineMath math="\{0, 1\}" /> で表現される。部分集合 <InlineMath math="S \subset X" /> と特性関数 <InlineMath math="\chi_S" /> が対応し、<InlineMath math="f^{-1}(S)" /> の特性関数は <InlineMath math="\chi_S \circ f" /> だからである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">すべての関手が表現可能なわけではありません。表現可能関手には、hom 関手がもつ性質が必要です。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 4.1-2 (行列環の表現可能性)"
-            >
-                <p>
-                    可換環の圏 <InlineMath math="\mathbf{Ring}" /> において、各環 <InlineMath math="R" /> に <InlineMath math="n \times n" /> 行列環を対応させる関手 <InlineMath math="M_n(R)" /> を考える。
-                    この関手も表現可能であり、表現対象は <InlineMath math="n^2" /> 個の変数を持つ多項式環（に適当な関係式を入れたもの）となる。
-                    <BlockMath math="M_n(R) \cong \mathrm{Hom}_{\mathbf{Ring}}(\mathbb{Z}[x_{11}, \ldots, x_{nn}], R)" />
-                    つまり、「多項式環からの準同型を決めること」と「行列を1つ指定すること」が完全に同じ情報を持っているということである。
-                </p>
+            <ContentBox type="example" title="Example 4.1-3 (表現可能でない関手)">
+                <p>べき集合をとる共変関手 <InlineMath math="\mathbf{Set} \to \mathbf{Set}" />（写像は像をとる写像に移す）は表現可能でない。1点集合 <InlineMath math="1" /> について <InlineMath math="\mathrm{Hom}(A, 1)" /> はどの <InlineMath math="A" /> でも1元だが、<InlineMath math="1" /> のべき集合は2元である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">普遍元と表現可能性</h2>
 
-            <p className="leading-relaxed">
-                表現可能関手における自然同型を、より扱いやすい「普遍元」という1つの要素として特徴づけることができます。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">普遍元</h2>
+            <p className="leading-relaxed">表現 <InlineMath math="\alpha" /> は、実はただ一つの元で決まります。その元に当たるものを定義します。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.1-2 (普遍元 / Universal Element)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathbf{Set}" /> の表現 <InlineMath math="(A, \alpha)" /> が与えられたとき、自然同型の成分 <InlineMath math="\alpha_A : \mathrm{Hom}(A, A) \xrightarrow{\sim} F(A)" /> によって恒等射 <InlineMath math="\mathrm{id}_A" /> を送った先の元
-                    <BlockMath math="u = \alpha_A(\mathrm{id}_A) \in F(A)" />
-                    を<strong>普遍元</strong>という。
-                </p>
-                <p>
-                    逆に、表現対象 <InlineMath math="A" /> と普遍元 <InlineMath math="u \in F(A)" /> が与えられれば、任意の <InlineMath math="B" /> と射 <InlineMath math="f : A \to B" /> に対して
-                    <BlockMath math="\alpha_B(f) = F(f)(u)" />
-                    と定めることで、自然同型 <InlineMath math="\alpha" /> を完全に再構成することができる。
-                </p>
+            <ContentBox type="definition" title="Definition 4.1-2 (普遍元)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathbf{Set}" /> の対象 <InlineMath math="A" /> と元 <InlineMath math="u \in F A" /> の組が<b>普遍元（universal element）</b>であるとは、任意の対象 <InlineMath math="X" /> と元 <InlineMath math="x \in F X" /> に対し、次を満たす射 <InlineMath math="f \colon A \to X" /> がただ1つ存在することをいう。</p>
+                <BlockMath math="(F f)(u) = x" />
             </ContentBox>
 
-            <ContentBox
-                type="proposition"
-                title="Proposition 4.1-1 (普遍性による特徴づけ)"
-            >
-                <p>
-                    元 <InlineMath math="u \in F(A)" /> が普遍元であるための必要十分条件は、任意の対象 <InlineMath math="B \in \mathcal{C}" /> と任意の元 <InlineMath math="v \in F(B)" /> に対して、
-                    ある一意な射 <InlineMath math="f : A \to B" /> が存在して
-                    <BlockMath math="F(f)(u) = v" />
-                    となることである。これが「普遍性（universal property）」の一般的な定式化である。
-                </p>
+            <ContentBox type="example" title="Example 4.1-4 (テンソル積)">
+                <p>ベクトル空間 <InlineMath math="V, W" /> に対し、<InlineMath math="F(Z)" /> を双線形写像 <InlineMath math="V \times W \to Z" /> の全体とする。<InlineMath math="f \colon Z \to Z'" /> は <InlineMath math="b \mapsto f b" /> に送る。このとき普遍元は、<b>テンソル積（tensor product）</b> <InlineMath math="V \otimes W" /> と、双線形写像 <InlineMath math="(v, w) \mapsto v \otimes w" /> の組である（3-11 多重線形代数学I）。どの双線形写像も、これを経由する線形写像にただ一通りに表せる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">表現と普遍元は、同じものの2つの見方です。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-1 (表現と普遍元)">
+                <p><InlineMath math="u \in F A" /> に対し、<InlineMath math="\alpha_X(f) = (F f)(u)" /> で定める写像の族 <InlineMath math="\alpha" /> は自然変換 <InlineMath math="\mathrm{Hom}(A, -) \Rightarrow F" /> である。次が成り立つ。</p>
+                <p>(1) <InlineMath math="(A, u)" /> が普遍元であることと、<InlineMath math="\alpha" /> が自然同型であることは同値である。</p>
+                <p>(2) <InlineMath math="F" /> の表現 <InlineMath math="(A, \beta)" /> に対し、<InlineMath math="u = \beta_A(\mathrm{id}_A)" /> は普遍元である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    自然同型 <InlineMath math="\alpha : \mathrm{Hom}(A, -) \xrightarrow{\sim} F" /> が存在すると仮定し、<InlineMath math="u = \alpha_A(\mathrm{id}_A)" /> と置く。
-                </p>
-                <p>
-                    任意の <InlineMath math="B \in \mathcal{C}" /> と <InlineMath math="v \in F(B)" /> をとる。<InlineMath math="\alpha_B : \mathrm{Hom}(A, B) \to F(B)" /> は全単射なので、<InlineMath math="\alpha_B(f) = v" /> を満たす射 <InlineMath math="f : A \to B" /> が一意に存在する。
-                </p>
-                <p>
-                    ここで、<InlineMath math="\alpha" /> は自然同型なので、射 <InlineMath math="f : A \to B" /> に関する自然性条件 <InlineMath math="\alpha_B \circ (f \circ -) = F(f) \circ \alpha_A" /> が成り立つ。
-                    両辺に <InlineMath math="\mathrm{id}_A \in \mathrm{Hom}(A, A)" /> を代入すると、
-                    <BlockMath math="\alpha_B(f \circ \mathrm{id}_A) = F(f)(\alpha_A(\mathrm{id}_A))" />
-                    すなわち
-                    <BlockMath math="\alpha_B(f) = F(f)(u)" />
-                    となる。したがって <InlineMath math="F(f)(u) = v" /> を満たす <InlineMath math="f" /> が一意に存在することが示された。
-                </p>
-                <p>
-                    逆も同様に、この性質を持つ <InlineMath math="u" /> から構成した写像 <InlineMath math="\alpha_B(f) = F(f)(u)" /> が全単射を与え、自然性を満たすことが確認できる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g \colon X \to Y" /> について <InlineMath math="F g(\alpha_X f) = F(g f)(u) = \alpha_Y(g f)" /> なので <InlineMath math="\alpha" /> は自然である。</p>
+                <p>(1) 普遍元の条件は、各 <InlineMath math="X" /> で <InlineMath math="\alpha_X \colon \mathrm{Hom}(A, X) \to F X" /> が全単射であることにほかならない。</p>
+                <p>(2) <InlineMath math="f \colon A \to X" /> についての <InlineMath math="\beta" /> の自然性を <InlineMath math="\mathrm{id}_A" /> に適用すると <InlineMath math="F f(\beta_A\, \mathrm{id}_A) = \beta_X(f)" /> となる。よって <InlineMath math="u" /> から作った <InlineMath math="\alpha" /> は <InlineMath math="\beta" /> に一致し、(1) により <InlineMath math="u" /> は普遍元である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">普遍性で定まる対象は、同型を除いて一意です。この一般的な事実は、次の形でまとめられます。</p>
 
-            <ContentBox
-                type="remark"
-                title="普遍性の遍在"
-            >
-                <p>
-                    自由群、テンソル積、直積、直和、完備化など、数学のあらゆる分野に現れる「自由な構成」や「普遍的な構成」は、例外なくこの「普遍元」の言語で統一的に記述することができます。
-                </p>
-                <p>
-                    特定の対象が持つ性質を、その内部構造（要素）ではなく「他のすべての対象への関係性（関手と自然同型）」によって完全に特徴づけられるというこの視点は、圏論の核心をなすものです。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.1-2 (普遍元の一意性)">
+                <p><InlineMath math="(A, u)" /> と <InlineMath math="(A', u')" /> がともに <InlineMath math="F" /> の普遍元ならば、<InlineMath math="(F f)(u) = u'" /> を満たす同型射 <InlineMath math="f \colon A \to A'" /> がただ1つ存在する。</p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>普遍性により、<InlineMath math="F f(u) = u'" /> となる <InlineMath math="f \colon A \to A'" /> と、<InlineMath math="F g(u') = u" /> となる <InlineMath math="g \colon A' \to A" /> がそれぞれただ1つある。<InlineMath math="F(g f)(u) = u = F(\mathrm{id}_A)(u)" /> なので、一意性により <InlineMath math="g f = \mathrm{id}_A" /> である。同様に <InlineMath math="f g = \mathrm{id}_{A'}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この命題1つで、テンソル積の一意性も、自由群の一意性も示されます。普遍性をもつ構成を扱うたびに同じ証明を繰り返す必要はありません。</p>
+
+            <ContentBox type="remark" title="普遍性で定義するということ">
+                <p>テンソル積を具体的に構成する方法はいくつかありますが、どの構成を使っても、普遍性さえ満たせば同型な結果になります。そのため、計算では構成の詳細よりも普遍性を使うほうが見通しがよくなります。構成は「存在」の証明のためにあり、性質の証明には普遍性を使う、という役割分担です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、hom 関手からの自然変換をすべて決定する米田の補題を示します。</p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>hom 関手と同型になる関手を<strong>表現可能関手</strong>と呼ぶ。</li>
-                    <li>表現可能関手は、表現対象 <InlineMath math="A" /> とそこからの<strong>普遍元</strong>によって完全に決定される。</li>
-                    <li>数学における「普遍性（universal property）」は、表現可能関手と普遍元の存在として極めて厳密かつ一般的に定式化される。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>hom 関手と同型な関手を表現可能関手という。</li>
+                    <li>表現は普遍元 <InlineMath math="u \in F A" /> で決まり、<InlineMath math="\alpha_X(f) = F f(u)" /> である。</li>
+                    <li>普遍元は、同型を除いて一意である。</li>
                 </ul>
             </ContentBox>
         </section>

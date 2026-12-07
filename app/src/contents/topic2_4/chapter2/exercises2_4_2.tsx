@@ -121,7 +121,7 @@ export default function Exercises2_4_Chapter2() {
                         <p>(1) <InlineMath math="g \circ f = \mathrm{id}_A" /> とすると、<InlineMath math="\mathrm{id}_A" /> は単射なので、問題 2.8 の (1) より <InlineMath math="f" /> は単射である。</p>
                         <p className="mt-2">逆に <InlineMath math="f" /> を単射とし、<InlineMath math="a_0 \in A" /> を一つ固定する。<InlineMath math="b \in f(A)" /> ならば <InlineMath math="f(a) = b" /> となる <InlineMath math="a" /> はただ一つなので <InlineMath math="g(b) = a" /> とし、<InlineMath math="b \notin f(A)" /> ならば <InlineMath math="g(b) = a_0" /> とする。これは写像であり（Definition 2.1-1）、<InlineMath math="g(f(a)) = a" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="f \circ h = \mathrm{id}_B" /> とすると、<InlineMath math="\mathrm{id}_B" /> は全射なので、問題 2.8 の (2) より <InlineMath math="f" /> は全射である。</p>
-                        <p className="mt-2">逆に <InlineMath math="f" /> が全射ならば、各 <InlineMath math="b" /> について <InlineMath math="f^{-1}(\{b\})" /> は空でなく、そこから元を一つずつ選んで <InlineMath math="h(b)" /> とすれば <InlineMath math="f \circ h = \mathrm{id}_B" /> となる。ただし、無限個の選択を一度に行うには選択公理が必要である（§1.5 備考）。</p>
+                        <p className="mt-2">逆に <InlineMath math="f" /> が全射ならば、各 <InlineMath math="b" /> について <InlineMath math="f^{-1}(\{b\})" /> は空でなく、そこから元を一つずつ選んで <InlineMath math="h(b)" /> とすれば <InlineMath math="f \circ h = \mathrm{id}_B" /> となる。ただし、無限個の選択を一度に行うには選択公理が必要である（§1.6 備考）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

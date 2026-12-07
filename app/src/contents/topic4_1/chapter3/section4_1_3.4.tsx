@@ -2,135 +2,99 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ConvergenceOfOperators() {
+export default function OperatorConvergence() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                実数やベクトルのような単純な点の集まりであれば「収束」の定義は1種類で足りますが、「関数を変換する作用素」の列の収束を考える場合、何を基準に「近づいた」とみなすかによって複数の収束の概念が現れます。本節では、関数解析において使い分けられる3つの作用素の収束（一様収束、強収束、弱作用素収束）について、その定義と関係性を整理します。
-            </p>
+            <p className="leading-relaxed">作用素の列が「収束する」という言葉には、いくつかの意味があります。近似の方法を評価するときは、どの意味で収束しているかを区別する必要があります。本節では3種類の収束を定義し、その強弱を例で確かめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">3種の収束の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">3つの収束</h2>
+            <p className="leading-relaxed">最も強いのは作用素ノルムによる収束です。しかし、自然な近似の多くは、各ベクトルごとにしか収束しません。</p>
 
-            <p>
-                作用素の列 <InlineMath math="T_n" /> が何らかの作用素 <InlineMath math="T" /> に近づいていく様子を、以下の3ステップの厳しさで定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.4-1 (一様収束 / ノルム収束)">
-                <p>
-                    作用素列 <InlineMath math="(T_n)" /> が <InlineMath math="T" /> に<b>一様収束（uniform convergence）</b> または<b>ノルム収束（norm convergence）</b>するとは、作用素空間 <InlineMath math="B(X,Y)" /> の作用素ノルムの意味で収束すること、すなわち
-                </p>
-                <BlockMath math="\lim_{n \to \infty} \|T_n - T\| = 0" />
-                <p>
-                    となることである。これは「空間全体で、すべての入力ベクトルに対して一斉の速度で（一様に）近づく」最も厳しい収束である。
-                </p>
+            <ContentBox type="definition" title="Definition 3.4-1 (作用素の一様収束・強収束・弱収束)">
+                <p><InlineMath math="T_n, T \in B(X,Y)" /> とする。</p>
+                <p>(1) <InlineMath math="\|T_n - T\| \to 0" /> のとき、<InlineMath math="T_n" /> は <InlineMath math="T" /> に<b>一様収束（uniform convergence）</b>する、または<b>ノルム収束</b>するという。</p>
+                <p>(2) すべての <InlineMath math="x \in X" /> で <InlineMath math="\|T_n x - Tx\| \to 0" /> のとき、<b>強収束（strong convergence）</b>するという。</p>
+                <p>(3) すべての <InlineMath math="x \in X" /> と <InlineMath math="\varphi \in Y^*" /> で</p>
+                <BlockMath math="\varphi(T_n x) \to \varphi(Tx)" />
+                <p>のとき、<b>弱収束（weak convergence）</b>するという。</p>
+                <p>ここで <InlineMath math="Y^* = B(Y, \mathbb{K})" /> は <InlineMath math="Y" /> 上の有界線形汎関数全体である。</p>
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 3.4-2 (強収束 / 各点収束)">
-                <p>
-                    作用素列 <InlineMath math="(T_n)" /> が <InlineMath math="T" /> に<b>強収束（strong convergence）</b>するとは、<InlineMath math="X" /> の任意のベクトル <InlineMath math="x" /> に対して、出力された点列が空間 <InlineMath math="Y" /> のノルムで収束すること、すなわち
-                </p>
-                <BlockMath math="\lim_{n \to \infty} \|T_n x - Tx\|_Y = 0 \quad (\forall x \in X)" />
-                <p>
-                    となることである。これを「各点収束」と呼ぶこともあり、<InlineMath math="T_n \xrightarrow{s} T" /> などと表す。
-                </p>
+            <ContentBox type="example" title="Example 3.4-1 (射影の列)">
+                <p><InlineMath math="\ell^2" /> で <InlineMath math="P_n x = (x_1, \ldots, x_n, 0, \ldots)" /> とする。各 <InlineMath math="x" /> で <InlineMath math="\displaystyle \|P_n x - x\|^2 = \sum_{k>n}|x_k|^2 \to 0" /> なので <InlineMath math="P_n" /> は恒等作用素 <InlineMath math="I" /> に強収束する。しかし <InlineMath math="(P_n - I)e_{n+1} = -e_{n+1}" /> より <InlineMath math="\|P_n - I\| = 1" /> なので、一様収束はしない。</p>
             </ContentBox>
+            <p className="leading-relaxed">定義から、次の関係はすぐにわかります。</p>
 
-            <ContentBox type="definition" title="Definition 3.4-3 (弱作用素収束)">
-                <p>
-                    作用素列 <InlineMath math="(T_n)" /> が <InlineMath math="T" /> に<b>弱作用素収束（weak operator convergence）</b>するとは、出力されたベクトルに対して、さらに任意の連続線形汎関数（観測機） <InlineMath math="f \in Y^*" /> を当てたスカラー値がただの数列として収束すること、すなわち
-                </p>
-                <BlockMath math="\lim_{n \to \infty} f(T_n x) = f(Tx) \quad (\forall x \in X, \; \forall f \in Y^*)" />
-                <p>
-                    となることである。
-                </p>
-            </ContentBox>
-
-            <p>
-                これら3つの収束概念は、定義の形から直ちに「厳しさのヒエラルキー」を持つことがわかります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 3.4-1 (収束の強弱関係)">
-                <p>
-                    作用素の列に関して、以下の含意が常に成り立つ。
-                </p>
-                <BlockMath math="\text{一様収束} \implies \text{強収束} \implies \text{弱作用素収束}" />
+            <ContentBox type="proposition" title="Proposition 3.4-1 (収束の強弱)">
+                <p>一様収束すれば強収束し、強収束すれば弱収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) 一様収束 <InlineMath math="\implies" /> 強収束 の証明：<InlineMath math="\|T_n - T\| \to 0" /> とする。任意の <InlineMath math="x" /> に対して作用素ノルムの基本的な不等式を用いると、
-                </p>
-                <BlockMath math="\|T_n x - Tx\| = \|(T_n - T)x\| \leq \|T_n - T\| \|x\|" />
-                <p>
-                    <InlineMath math="x" /> を固定したとき右辺は <InlineMath math="0 \cdot \|x\| = 0" /> に収束するため、左辺も <InlineMath math="0" /> となり強収束が示される。
-                </p>
-                <p>
-                    (2) 強収束 <InlineMath math="\implies" /> 弱作用素収束 の証明：任意の固定した <InlineMath math="x" /> について <InlineMath math="\|T_n x - Tx\| \to 0" /> とする。<InlineMath math="Y^*" /> の任意の元（連続線形汎関数） <InlineMath math="f" /> について、<InlineMath math="f" /> 自身の有界性より
-                </p>
-                <BlockMath math="|f(T_n x) - f(Tx)| = |f(T_n x - Tx)| \leq \|f\| \|T_n x - Tx\|" />
-                <p>
-                    となる。右辺は <InlineMath math="\|f\| \cdot 0 = 0" /> に向かうので、左辺のスカラー差も <InlineMath math="0" /> に収束する。よって弱作用素収束が示された。
-                </p>
+                <p><InlineMath math="\|T_n x - Tx\| \le \|T_n - T\|\,\|x\|" /> より第1の主張を得る。<InlineMath math="|\varphi(T_n x) - \varphi(Tx)| \le \|\varphi\|\,\|T_n x - Tx\|" /> より第2の主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">逆はどちらも成り立ちません。弱収束するが強収束しない例は、右シフトの反復です。</p>
+
+            <ContentBox type="example" title="Example 3.4-2 (右シフトの反復)">
+                <p><InlineMath math="\ell^2" /> の右シフト <InlineMath math="S_r" /> の <InlineMath math="n" /> 回反復 <InlineMath math="S_r^n" /> を考える。<InlineMath math="x \ne 0" /> では <InlineMath math="\|S_r^n x\| = \|x\|" /> なので、<InlineMath math="0" /> に強収束しない。一方、3-3 測度論のリースの表現定理（Theorem 4.6-3）より <InlineMath math="\varphi \in (\ell^2)^*" /> は <InlineMath math="\displaystyle \varphi(y) = \sum y_k \overline{z_k}" />（<InlineMath math="z \in \ell^2" />）と書け、</p>
+                <BlockMath math="|\varphi(S_r^n x)| \le \|x\| \Bigl(\sum_{k > n} |z_k|^2\Bigr)^{1/2} \to 0" />
+                <p>となる。よって <InlineMath math="S_r^n" /> は <InlineMath math="0" /> に弱収束する。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">逆が成り立たない例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">積と収束</h2>
+            <p className="leading-relaxed">極限の計算では、収束する作用素の積がどう振る舞うかが問題になります。一様収束なら積は問題なく収束します。強収束では、一様な有界性を仮定すれば同じ結論になります。</p>
 
-            <p>
-                Proposition 3.4-1 の逆は、有限次元空間であれば実は成り立ちます（有限次元では位相論的なすべての収束が一致するため）。しかし、関数解析が扱う無限次元空間においては、明確な反例が存在します。すなわち、「あるベクトルを突っ込んだときは確かに狙いのベクトルに近づくが、空間全体として見るとどうしても誤差が縮まらない部分が残る」という現象が起きるのです。
-            </p>
-
-            <ContentBox type="example" title="Example 3.4-1 (強収束するが一様収束しない例)">
-                <p>
-                    数列空間 <InlineMath math="\ell^2" /> 上で、最初の <InlineMath math="n" /> 個の成分だけを残し、以降をすべて <InlineMath math="0" /> で切り落とす「射影作用素」の列 <InlineMath math="P_n" /> を次のように定義する。
-                </p>
-                <BlockMath math="P_n(x_1, x_2, x_3, \ldots) = (x_1, x_2, \ldots, x_n, 0, 0, \ldots)" />
-                <p>
-                    また、<InlineMath math="I" /> を恒等作用素（何もしない作用素）とする。<InlineMath math="P_n" /> が <InlineMath math="I" /> に「強収束」するかどうかを確認する。<br />
-                    任意の <InlineMath math="x \in \ell^2" /> を固定すると、
-                </p>
-                <BlockMath math="\|P_n x - Ix\|_2^2 = \|(0, \ldots, 0, x_{n+1}, x_{n+2}, \ldots)\|_2^2 = \sum_{k=n+1}^\infty |x_k|^2" />
-                <p>
-                    ここで <InlineMath math="x \in \ell^2" /> ということは無限級数 <InlineMath math="\sum |x_k|^2" /> が収束しているため、その級数の「剰余項」（尻尾の部分）は <InlineMath math="n \to \infty" /> とともに必ず <InlineMath math="0" /> に収束する。<InlineMath math="x" /> を固定する限り <InlineMath math="\|P_n x - Ix\| \to 0" /> が成り立つため、<InlineMath math="P_n" /> は <InlineMath math="I" /> に<b>強収束する</b>。
-                </p>
-
-                <p className="mt-4">
-                    次に、「一様収束（ノルム収束）」するかどうかを確認する。<InlineMath math="\|P_n - I\|" /> を計算するためには、ある特定の <InlineMath math="x" /> だけでなく、あらゆる入力の中で誤差が最大化されるような <InlineMath math="x" /> を探さねばならない。<br />
-                    ここで、第 <InlineMath math="n+1" /> 成分のみが <InlineMath math="1" /> の単位ベクトル <InlineMath math="e_{n+1} = (0,\dots,0,1,0,\dots)" /> を入力してみる。<InlineMath math="P_n" /> は第 <InlineMath math="n" /> 成分までしか残さないため、<InlineMath math="e_{n+1}" /> は無慈悲に <InlineMath math="0" /> ベクトルへと潰される。
-                </p>
-                <BlockMath math="\|(P_n - I)e_{n+1}\| = \|0 - e_{n+1}\| = \|e_{n+1}\| = 1" />
-                <p>
-                    どんなに <InlineMath math="n" /> を大きくしても、「ちょうど <InlineMath math="n+1" /> 番目に値を持つベクトル」を持ってくれば、誤差を引き出し続けることができる。したがって作用素ノルムの定義より、すべての <InlineMath math="n" /> において
-                </p>
-                <BlockMath math="\|P_n - I\| = 1" />
-                <p>
-                    となり、<InlineMath math="0" /> に収束しない。ゆえに <InlineMath math="P_n" /> は <InlineMath math="I" /> に<b>一様収束しない</b>。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.4-2 (積の強収束)">
+                <p><InlineMath math="T_n, T \in B(X,Y)" />、<InlineMath math="S_n, S \in B(Y,Z)" /> とし、<InlineMath math="T_n \to T" />、<InlineMath math="S_n \to S" /> がともに強収束で、<InlineMath math="\displaystyle M = \sup_n \|S_n\| < \infty" /> とする。このとき <InlineMath math="S_n T_n" /> は <InlineMath math="ST" /> に強収束する。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.4-2 (弱作用素収束するが強収束しない例の存在)">
-                <p>
-                    同様に、弱作用素収束するが強収束しない作用素列も、ヒルベルト空間の「正規直交基底の列」などを用いることで容易に構成できる。弱収束は関数空間上のフーリエ級数の係数が <InlineMath math="0" /> に減衰していく現象（リーマン・ルベーグの補題）などの形で自然に現れるため、決して病的な対象ではなく解析上必須の概念である。この詳細は第5章の双対空間のセクションで深く学ぶ。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>各 <InlineMath math="x" /> に対して</p>
+                <BlockMath math="\begin{aligned} \|S_n T_n x - STx\| &\le \|S_n (T_n x - Tx)\| \\ &\quad + \|(S_n - S)Tx\| \end{aligned}" />
+                <p>であり、第1項は <InlineMath math="M\|T_n x - Tx\| \to 0" />、第2項は <InlineMath math="S_n" /> の強収束により <InlineMath math="0" /> に収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="X" /> が完備なら、仮定 <InlineMath math="\sup \|S_n\| < \infty" /> は自動的に成り立ちます。これは次章の一様有界性定理です。強収束を確かめる実用的な方法は、稠密な部分集合の上で調べることです。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.4-1 (稠密集合上での判定)">
+                <p><InlineMath math="Y" /> をバナッハ空間、<InlineMath math="T_n \in B(X,Y)" /> は <InlineMath math="\displaystyle \sup_n \|T_n\| < \infty" /> を満たし、<InlineMath math="D \subset X" /> は稠密とする。すべての <InlineMath math="x \in D" /> で <InlineMath math="(T_n x)" /> が収束するならば、<InlineMath math="T_n" /> はある <InlineMath math="T \in B(X,Y)" /> に強収束し、</p>
+                <BlockMath math="\|T\| \le \liminf_n \|T_n\|" />
+                <p>である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="一様有界性定理への布石">
-                <p>
-                    一様収束しないような強収束列（上の射影作用素の列など）であっても、実は「作用素ノルムは勝手に無限大に発散したりせず、ある一つの定数で一様に抑え込まれている」という驚くべき性質が存在します。これを保証するのが、関数解析の四大定理の一つに数えられる「一様有界性定理（バナッハ-スタインハウスの定理）」であり、Chapter 4 で詳しく扱います。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="M = \sup\|T_n\|" /> とする。<InlineMath math="x \in X" /> と <InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="y \in D" /> を <InlineMath math="\|x - y\| < \varepsilon" /> にとると</p>
+                <BlockMath math="\begin{aligned} \|T_m x - T_n x\| &\le \|T_m(x - y)\| \\ &\quad + \|T_m y - T_n y\| \\ &\quad + \|T_n(y - x)\| \\ &\le 2M\varepsilon + \|T_m y - T_n y\| \end{aligned}" />
+                <p>となる。<InlineMath math="(T_n y)" /> はコーシー列なので <InlineMath math="(T_n x)" /> もコーシー列であり、<InlineMath math="Y" /> の完備性より収束する。極限を <InlineMath math="Tx" /> とすると <InlineMath math="T" /> は線形で、<InlineMath math="\displaystyle \|Tx\| = \lim\|T_n x\| \le \liminf \|T_n\| \cdot \|x\|" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">解析学で基本的な平行移動に、この定理の考え方を使ってみます。</p>
+
+            <ContentBox type="example" title="Example 3.4-3 (平行移動の強連続性)">
+                <p><InlineMath math="L^2(\mathbb{R})" /> で <InlineMath math="(\tau_h f)(t) = f(t - h)" /> とする。<InlineMath math="\|\tau_h\| = 1" /> である。<InlineMath math="f \in C_c(\mathbb{R})" />（コンパクト台の連続関数）では一様連続性から <InlineMath math="\tau_h f \to f" /> となり、<InlineMath math="C_c(\mathbb{R})" /> は稠密なので、<InlineMath math="h \to 0" /> で <InlineMath math="\tau_h \to I" /> は強収束する（3-3 測度論 Corollary 4.5-1）。しかし <InlineMath math="\|\tau_h - I\|" /> は <InlineMath math="h \ne 0" /> で <InlineMath math="0" /> に近づかないので、一様収束ではない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="作用素の収束と半群">
+                <p>Example 3.4-3 の平行移動の族は、Chapter 12 で扱う強連続半群の代表例です。時間発展を表す作用素の族は、一様収束の意味では連続にならないことが多く、強収束の意味の連続性が自然な仮定になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>作用素の収束には厳しい順から、すべての入力で一斉に近づく「一様収束」、入力ごとに近づく「強収束」、観測したスカラー値として近づく「弱作用素収束」がある。</li>
-                    <li>一様収束ならば強収束であり、強収束ならば弱作用素収束である（Proposition 3.4-1）。</li>
-                    <li>無限次元空間においてこれらの逆は一般に成り立たない（例：成分を切り落とす射影作用素は強収束するが一様収束しない）。</li>
+                    <li>作用素の収束には一様・強・弱の3種類があり、この順に弱くなる（Proposition 3.4-1）。</li>
+                    <li>射影の列は強収束するが一様収束せず、右シフトの反復は弱収束するが強収束しない。</li>
+                    <li>ノルムが一様有界なら、稠密集合上の収束から全体の強収束が従う（Theorem 3.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

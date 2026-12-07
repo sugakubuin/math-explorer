@@ -1,110 +1,45 @@
 import { BlockMath, InlineMath } from 'react-katex';
-import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import ContentBox from '../../../components/content/ContentBox';
 
-export default function DeterminantProperties() {
+export default function PermutationDeterminant() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            {/* Intro */}
-            <p>
-                行列式には、計算を劇的に簡単にするいくつかの重要な性質があります。
-                これらの性質（特に多重線形性と交代性）は行列式の定義そのものとも言える重要な要素です。
-            </p>
+            <p className="leading-relaxed">ここまで、行列式は余因子展開で計算してきました。本節では、成分から行列式を直接書き下す公式を与えます。この公式を使うと、余因子展開がどの行・どの列でも同じ値になる理由が説明できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            {/* ──────────────────────────────
-                 行列式の性質
-            ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">行列式の基本的な性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">置換とその符号</h2>
+            <p className="leading-relaxed"><InlineMath math="3 \times 3" /> の行列式の6つの項は、各行・各列から成分を1つずつ選んだ積でした。選び方を表すのが置換です。</p>
 
-            {/* Theorem 4.4-1 */}
-            <ContentBox type="theorem" title="Theorem 4.4-1 （転置行列の行列式）">
-                <p>
-                    行列を転置しても、行列式の値は変わらない。
-                </p>
-                <BlockMath math="\det({}^t A) = \det(A)" />
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                    これにより、以下で述べる「行」に関する性質はすべて「列」に関しても成り立ちます。
-                </p>
+            <ContentBox type="definition" title="Definition 4.4-1 (置換)">
+                <p><InlineMath math="\{1, 2, \ldots, n\}" /> からそれ自身への全単射 <InlineMath math="\sigma" /> を、<InlineMath math="n" /> 文字の<b>置換（permutation）</b>という。その全体を <InlineMath math="S_n" /> と書く。置換の元の個数は <InlineMath math="n!" /> である。2つの文字 <InlineMath math="p, q" /> だけを入れ替える置換を<b>互換（transposition）</b>といい、<InlineMath math="(p\; q)" /> と書く。</p>
             </ContentBox>
 
-            <p className="mt-8">
-                次に、行列式が持つ最も基本的な性質である「多重線形性」と「交代性」について見ていきましょう。
-                少し難しそうな言葉ですが、計算上は「定数を外に出せる」「行を分解できる」「入れ替えると符号が変わる」という直感的な操作に対応します。
-            </p>
+            <ContentBox type="example" title="Example 4.4-1 (3文字の置換)">
+                <p><InlineMath math="\sigma(1) = 2" />、<InlineMath math="\sigma(2) = 3" />、<InlineMath math="\sigma(3) = 1" /> を、値を並べて <InlineMath math="231" /> と書く。<InlineMath math="S_3" /> の元は <InlineMath math="123, 132, 213, 231, 312, 321" /> の6個である。このうち <InlineMath math="213, 321, 132" /> が互換である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">各項に付く符号は、並びがどれだけ「乱れて」いるかで決まります。</p>
 
-            {/* Theorem 4.4-2 */}
-            <ContentBox type="theorem" title="Theorem 4.4-2 （多重線形性と交代性）">
-                <p>行列式は行（または列）に関して以下の性質を持つ。（以下の例は2×2行列の場合だが、一般のn×n行列でも同様。）</p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>
-                        <strong>定数倍</strong>: ある行を <InlineMath math="c" /> 倍すると、行列式も <InlineMath math="c" /> 倍になる。
-                        <BlockMath math="\begin{vmatrix} c a_1 & c a_2 \\ b_1 & b_2 \end{vmatrix} = c \begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix}" />
-                    </li>
-                    <li>
-                        <strong>和の分解</strong>: ある行が和の形で書かれているとき、行列式の和に分解できる。
-                        <BlockMath math="\begin{vmatrix} a_1+a'_1 & a_2+a'_2 \\ b_1 & b_2 \end{vmatrix} = \begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix} + \begin{vmatrix} a'_1 & a'_2 \\ b_1 & b_2 \end{vmatrix}" />
-                    </li>
-                    <li>
-                        <strong>交代性</strong>: 2つの行を入れ替えると、行列式の符号は反転する。
-                        <BlockMath math="\begin{vmatrix} a & b \\ c & d \end{vmatrix} = - \begin{vmatrix} c & d \\ a & b \end{vmatrix}" />
-                    </li>
-                </ol>
+            <ContentBox type="definition" title="Definition 4.4-2 (置換の符号)">
+                <p><InlineMath math="i < j" /> かつ <InlineMath math="\sigma(i) > \sigma(j)" /> となる組 <InlineMath math="(i, j)" /> を、<InlineMath math="\sigma" /> の<b>転倒（inversion）</b>という。転倒の個数を <InlineMath math="\mathrm{inv}(\sigma)" /> とし、次の値を <InlineMath math="\sigma" /> の<b>符号（signature、sign）</b>という。<InlineMath math="\mathrm{sgn}(\sigma)" />、<InlineMath math="\varepsilon(\sigma)" /> などと書く。</p>
+                <BlockMath math="\mathrm{sgn}(\sigma) = (-1)^{\mathrm{inv}(\sigma)}" />
+                <p>符号が <InlineMath math="1" /> の置換を<b>偶置換</b>、<InlineMath math="-1" /> の置換を<b>奇置換</b>という。</p>
             </ContentBox>
 
-            <p className="mt-4">
-                特に、交代性から導かれる次の性質は重要です。
-            </p>
-
-            <ContentBox type="note" title="Important （同じ行がある場合）">
-                <p>
-                    交代性より、もし<strong>2つの行が同じ</strong>であれば、入れ替えても行列は変わらないのに行列式の符号は反転しなければなりません（<InlineMath math="|A| = -|A|" />）。
-                    したがって、<InlineMath math="|A| = 0" /> となります。
-                </p>
-                <BlockMath math="\begin{vmatrix} a & b \\ a & b \end{vmatrix} = 0" />
+            <ContentBox type="example" title="Example 4.4-2 (符号の計算)">
+                <p><InlineMath math="231" /> の転倒は、<InlineMath math="2" /> と <InlineMath math="1" />、<InlineMath math="3" /> と <InlineMath math="1" /> の2組である。よって <InlineMath math="\mathrm{sgn} = 1" /> である。<InlineMath math="321" /> の転倒は3組なので <InlineMath math="\mathrm{sgn} = -1" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">符号の最も重要な性質は、2つの値を入れ替えると反転することです。</p>
 
-            {/* ──────────────────────────────
-                 対角行列・三角行列
-            ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">対角行列・三角行列</h2>
-
-            <p>
-                行列式の計算において、目指すべき「ゴール」とも言えるのが対角行列や三角行列です。
-                これらの行列の行列式は計算が非常に簡単だからです。
-            </p>
-
-            {/* Definition 4.4-1 */}
-            <ContentBox type="definition" title="Definition 4.4-1 （対角行列・三角行列）">
-                <ul className="list-disc list-inside space-y-1">
-                    <li>
-                        <strong>対角行列</strong> (diagonal matrix): 対角成分以外の成分がすべて <InlineMath math="0" /> である行列。
-                    </li>
-                    <li>
-                        <strong>上三角行列</strong> (upper triangular matrix): 対角成分より下の成分がすべて <InlineMath math="0" /> である行列。
-                    </li>
-                    <li>
-                        <strong>下三角行列</strong> (lower triangular matrix): 対角成分より上の成分がすべて <InlineMath math="0" /> である行列。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            {/* Theorem 4.4-3 */}
-            <ContentBox type="theorem" title="Theorem 4.4-3 （三角行列の行列式）">
-                <p>
-                    対角行列、上三角行列、下三角行列の行列式は、その対角成分の積に等しい。
-                </p>
-                <BlockMath math="\det(A) = a_{11} a_{22} \dots a_{nn}" />
+            <ContentBox type="lemma" title="Lemma 4.4-1 (互換と符号)">
+                <p><InlineMath math="\sigma \in S_n" /> と互換 <InlineMath math="\tau = (p\; q)" /> に対し、次が成り立つ。</p>
+                <BlockMath math="\mathrm{sgn}(\sigma \circ \tau) = - \mathrm{sgn}(\sigma)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    第1列について余因子展開をする。<InlineMath math="a_{21} = \dots = a_{n1} = 0" /> なので、
-                    <InlineMath math="\det(A) = a_{11} C_{11}" /> となる。
-                    <InlineMath math="C_{11}" /> は <InlineMath math="(n-1) \times (n-1)" /> の三角行列の行列式になる。
-                    これを繰り返すと、<InlineMath math="a_{11} a_{22} \dots a_{nn}" /> が得られる。
-                </p>
+                <p><InlineMath math="\sigma \circ \tau" /> の値の並びは、<InlineMath math="\sigma" /> の並びの <InlineMath math="p" /> 番目と <InlineMath math="q" /> 番目を入れ替えたものである。まず隣り合う2つ（<InlineMath math="q = p + 1" />）を入れ替えると、その2つの間の転倒の有無が反転し、他の組は変わらない。よって転倒数は <InlineMath math="1" /> だけ増減する。</p>
+                <p>一般の <InlineMath math="p < q" /> の入れ替えは、隣どうしの入れ替えを <InlineMath math="q - p" /> 回行って左の値を <InlineMath math="q" /> 番目へ運び、次に <InlineMath math="q - p - 1" /> 回行ってもう一方を <InlineMath math="p" /> 番目へ運べば実現できる。回数の合計 <InlineMath math="2(q - p) - 1" /> は奇数なので、符号は反転する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -112,63 +47,62 @@ export default function DeterminantProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <p className="mt-8">
-                最後に、行列の積に関する性質を紹介します。
-                これは「積の行列式は行列式の積」という非常に美しい関係です。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">置換による行列式の公式</h2>
+            <p className="leading-relaxed">各行から1つずつ、列が重ならないように成分を選んで掛け、符号を付けて足し合わせます。</p>
 
-            {/* Theorem 4.4-4 */}
-            <ContentBox type="theorem" title="Theorem 4.4-4 （行列の積と行列式）">
-                <p>
-                    積の行列式は、行列式の積に等しい。
-                </p>
-                <BlockMath math="\det(AB) = \det(A) \det(B)" />
+            <ContentBox type="definition" title="Definition 4.4-3 (置換の和)">
+                <p><InlineMath math="n \times n" /> 行列 <InlineMath math="A = (a_{ij})" /> に対し、次の和を <InlineMath math="D(A)" /> とおく。</p>
+                <BlockMath math="D(A) = \sum_{\sigma \in S_n} \mathrm{sgn}(\sigma)\, a_{1 \sigma(1)} a_{2 \sigma(2)} \cdots a_{n \sigma(n)}" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline">
-                <p>
-                    <InlineMath math="\det(A) \neq 0" /> の場合、<InlineMath math="A" /> は基本行列の積で表せる。
-                    基本行列 <InlineMath math="E" /> について <InlineMath math="\det(EB) = \det(E)\det(B)" /> が成り立つことを行基本変形に対応させて確認できる。
-                    <InlineMath math="\det(A) = 0" /> の場合は <InlineMath math="\det(AB) = 0" /> となり両辺とも0になる。
-                </p>
+            <ContentBox type="example" title="Example 4.4-3 (2次と3次)">
+                <p><InlineMath math="n = 2" /> では <InlineMath math="\sigma = 12, 21" /> なので <InlineMath math="D(A) = a_{11} a_{22} - a_{12} a_{21}" /> である。<InlineMath math="n = 3" /> では、偶置換 <InlineMath math="123, 231, 312" /> が正の3項を、奇置換 <InlineMath math="132, 213, 321" /> が負の3項を与え、サラスの方法と一致する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この和が、これまで学んだ行列式そのものであることを示します。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.4-1 (置換の公式と行列式)">
+                <p>任意の正方行列 <InlineMath math="A" /> と任意の行番号 <InlineMath math="i" /> について、次が成り立つ。</p>
+                <BlockMath math="D(A) = \sum_{j = 1}^{n} a_{ij} C_{ij}" />
+                <p>ここで <InlineMath math="C_{ij}" /> の中の小行列式は <InlineMath math="D" /> で計算する。したがって <InlineMath math="D(A)" /> は行列式 <InlineMath math="|A|" /> に等しく、どの行で余因子展開しても同じ値になる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="D(A)" /> の項を、<InlineMath math="\sigma(i) = j" /> の値ごとに分ける。<InlineMath math="\sigma(i) = j" /> である項の和は <InlineMath math="a_{ij}" /> でくくれる。残りの積は、第 <InlineMath math="i" /> 行と第 <InlineMath math="j" /> 列を除いた行列 <InlineMath math="M_{ij}" /> から、行も列も重ならないように選んだものである。</p>
+                <p>符号を調べる。<InlineMath math="\sigma" /> の並びから <InlineMath math="i" /> 番目の値 <InlineMath math="j" /> を除いた並びを <InlineMath math="\sigma'" /> とする。<InlineMath math="j" /> が関係する転倒の個数を <InlineMath math="k" /> とする。<InlineMath math="j" /> より前にある <InlineMath math="i - 1" /> 個の値のうち、<InlineMath math="j" /> より大きいものを <InlineMath math="m" /> 個とする。<InlineMath math="j" /> より小さい値は全部で <InlineMath math="j - 1" /> 個あり、そのうち <InlineMath math="i - 1 - m" /> 個が前にある。よって後ろには <InlineMath math="j - i + m" /> 個あり、<InlineMath math="k = m + (j - i + m)" /> となる。したがって <InlineMath math="(-1)^k = (-1)^{i + j}" /> であり、次を得る。</p>
+                <BlockMath math="\mathrm{sgn}(\sigma) = (-1)^{i + j}\, \mathrm{sgn}(\sigma')" />
+                <p><InlineMath math="\sigma(i) = j" /> となる <InlineMath math="\sigma" /> と <InlineMath math="\sigma' \in S_{n-1}" /> は1対1に対応するので、この部分の和は <InlineMath math="a_{ij} (-1)^{i+j} D(M_{ij})" /> である。<InlineMath math="j" /> について足せば主張を得る。</p>
+                <p>行列式は第1行の余因子展開で帰納的に定まるので、<InlineMath math="n" /> についての帰納法により <InlineMath math="D(A) = |A|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">行と列の役割を入れ替えられることも、公式から読み取れます。</p>
 
-            {/* Example 4.4-1 */}
-            <ContentBox type="example" title="Example 4.4-1 （性質を利用した計算）">
-                <p>次の行列式を工夫して計算せよ。</p>
-                <BlockMath math="A = \begin{pmatrix} 2024 & 2025 & 2026 \\ 2025 & 2026 & 2027 \\ 1 & 2 & 3 \end{pmatrix}" />
-                <p className="font-bold mt-4">解．</p>
-                <p>
-                    そのまま展開すると計算が大変だが、行基本変形（ある行に他の行の定数倍を加えても行列式は変わらない）を利用する。
-                    <br />
-                    第2行から第1行を引く：
-                </p>
-                <BlockMath math="|A| = \begin{vmatrix} 2024 & 2025 & 2026 \\ 1 & 1 & 1 \\ 1 & 2 & 3 \end{vmatrix}" />
-                <p>
-                    さらに、第1行から第3行の2000倍などを引いて数字を小さくしてもよいが、ここで第3行から第2行を引くと：
-                </p>
-                <BlockMath math="|A| = \begin{vmatrix} 2024 & 2025 & 2026 \\ 1 & 1 & 1 \\ 0 & 1 & 2 \end{vmatrix}" />
-                <p>
-                    ここで余因子展開などを用いてもよいが、さらに第1行から（第2行 <InlineMath math="\times" /> 2024）を引くと：
-                </p>
-                <BlockMath math="|A| = \begin{vmatrix} 0 & 1 & 2 \\ 1 & 1 & 1 \\ 0 & 1 & 2 \end{vmatrix}" />
-                <p>
-                    第1行と第3行が同じになったので、行列式は <InlineMath math="0" /> である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.4-1 (列についての公式)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="D(A) = \sum_{\sigma \in S_n} \mathrm{sgn}(\sigma)\, a_{\sigma(1) 1} \cdots a_{\sigma(n) n}" />
+                <p>特に <InlineMath math="D({}^t A) = D(A)" /> である。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+            <ContentBox type="proof" title="Proof">
+                <p>積 <InlineMath math="a_{1 \sigma(1)} \cdots a_{n \sigma(n)}" /> を、第2の添字の順に並べ替えると <InlineMath math="a_{\sigma^{-1}(1) 1} \cdots a_{\sigma^{-1}(n) n}" /> となる。<InlineMath math="\sigma" /> の転倒 <InlineMath math="(i, j)" /> は、<InlineMath math="\sigma^{-1}" /> の転倒 <InlineMath math="(\sigma(j), \sigma(i))" /> に1対1に対応するので <InlineMath math="\mathrm{sgn}(\sigma^{-1}) = \mathrm{sgn}(\sigma)" /> である。<InlineMath math="\sigma" /> が <InlineMath math="S_n" /> 全体を動くと <InlineMath math="\sigma^{-1}" /> も全体を動くので、主張の式を得る。右辺は <InlineMath math="D({}^t A)" /> の定義そのものである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この命題により、列についての余因子展開も正しいことがわかります。</p>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="定義の選び方">
+                <p>多くの教科書は、置換の和 <InlineMath math="D(A)" /> を行列式の定義とします。計算には余因子展開や掃き出し法が便利で、理論には置換の公式が便利です。項は <InlineMath math="n!" /> 個あるので、大きな行列の計算にこの公式を直接使うことはありません。置換と符号は、2-8 群論I の対称群と交代群で改めて扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>転置</strong>: <InlineMath math="\det({}^t A) = \det(A)" />。行と列は対等。</li>
-                    <li><strong>交代性</strong>: 行（列）を入れ替えると符号反転。</li>
-                    <li><strong>積</strong>: <InlineMath math="\det(AB) = \det(A)\det(B)" />。</li>
-                    <li><strong>行基本変形の利用</strong>: ある行に他行の定数倍を加えても行列式は不変。これを使って成分を0にしてから展開するのが定石。</li>
+                    <li>置換は文字の並べ替えで、符号は転倒の個数の偶奇で定まる。</li>
+                    <li>互換を合成すると、符号は反転する。</li>
+                    <li>行列式は、符号を付けた <InlineMath math="n!" /> 個の積の和で表せる。</li>
+                    <li>この公式から、任意の行・列での余因子展開と、転置で値が変わらないことが従う。</li>
                 </ul>
             </ContentBox>
         </section>

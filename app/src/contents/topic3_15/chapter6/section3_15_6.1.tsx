@@ -2,126 +2,105 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function FormalArithmeticPA() {
+export default function PeanoArithmetic() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                これまでは「一階述語論理という枠組み」そのものの一般的な性質（完全性など）を学んできました。本章からは、その枠組みの上に特定の数学分野の公理系を載せたとき、何が起きるかを探求します。対象とするのは、数学の最も基礎となる「自然数の算術」です。
-            </p>
+            <p className="leading-relaxed">自然数は数学の最も基本的な対象です。その性質を一階の公理系で記述しようとしたものがペアノ算術です。本章では、この公理系が決定できない文が必ず存在することを示します。本節では公理と、体系の中でできる基本的な議論を準備します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ペアノ算術 (PA) の公理</h2>
 
-            <p className="leading-relaxed">
-                自然数の世界を公理化するために、19世紀末にジュゼッペ・ペアノらが考案した公理系を一階述語論理の言語で定式化したものを「ペアノ算術（Peano Arithmetic, PA）」と呼びます。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ペアノ算術の公理</h2>
+            <p className="leading-relaxed">言語は <InlineMath math="\mathcal{L}_{\mathrm{A}} = \{0, S, +, \cdot\}" /> です。<InlineMath math="S" /> は「次の数」を表します。</p>
 
-            <ContentBox
-                type="axiom"
-                title="Axiom 6.1-1 (ペアノ算術 PA)"
-            >
-                <p>
-                    <strong>言語：</strong> <InlineMath math="\mathcal{L}_{\mathrm{PA}} = \{0, S, +, \cdot\}" /> <br/>
-                    （<InlineMath math="0" />：定数記号、<InlineMath math="S" />：1引数関数記号「後継者（+1）」、<InlineMath math="+" /> と <InlineMath math="\cdot" />：2引数関数記号）
-                </p>
-                <p>
-                    <strong>PA の公理系</strong>は以下の文からなる。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><InlineMath math="\forall x\,(S(x) \neq 0)" /> <br/><span className="text-sm text-gray-500">（0 は誰の後継者でもない）</span></li>
-                    <li><InlineMath math="\forall x\,\forall y\,(S(x) = S(y) \to x = y)" /> <br/><span className="text-sm text-gray-500">（後継者関数は単射である）</span></li>
-                    <li><InlineMath math="\forall x\,(x + 0 = x)" /> <br/><span className="text-sm text-gray-500">（加法の定義：ベース）</span></li>
-                    <li><InlineMath math="\forall x\,\forall y\,(x + S(y) = S(x + y))" /> <br/><span className="text-sm text-gray-500">（加法の定義：再帰ステップ）</span></li>
-                    <li><InlineMath math="\forall x\,(x \cdot 0 = 0)" /> <br/><span className="text-sm text-gray-500">（乗法の定義：ベース）</span></li>
-                    <li><InlineMath math="\forall x\,\forall y\,(x \cdot S(y) = (x \cdot y) + x)" /> <br/><span className="text-sm text-gray-500">（乗法の定義：再帰ステップ）</span></li>
-                    <li>
-                        <strong>数学的帰納法の公理スキーマ：</strong> 任意の論理式 <InlineMath math="\varphi(x)" /> に対して、
-                        <BlockMath math="(\varphi(0) \land \forall x\,(\varphi(x) \to \varphi(S(x)))) \to \forall x\,\varphi(x)" />
-                    </li>
-                </ol>
-            </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 6.1-1 (PA での定理の証明)"
-            >
-                <p>
-                    「<InlineMath math="\forall x\,(x + 0 = x)" />」は公理3そのものであるが、「<InlineMath math="\forall x\,(0 + x = x)" />」（左からの加法）は公理に含まれていないため、帰納法スキーマを使って証明しなければならない。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="\varphi(x)" /> を <InlineMath math="0 + x = x" /> とする。</li>
-                    <li><strong>ベースケース <InlineMath math="\varphi(0)" />：</strong> <InlineMath math="0 + 0 = 0" />。これは公理3において <InlineMath math="x=0" /> とすれば得られる。</li>
-                    <li><strong>帰納ステップ：</strong> <InlineMath math="\varphi(x) \to \varphi(S(x))" /> を示す。仮定 <InlineMath math="0 + x = x" /> のもとで、公理4より <InlineMath math="0 + S(x) = S(0 + x) = S(x)" />。したがって <InlineMath math="\varphi(S(x))" /> が示された。</li>
+            <ContentBox type="definition" title="Definition 6.1-1 (ペアノ算術)">
+                <p><b>ペアノ算術（Peano arithmetic、PA、一階ペアノ算術）</b>は、次の公理からなる <InlineMath math="\mathcal{L}_{\mathrm{A}}" />-理論である（自由変数は全称閉包をとる）。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>(A1) <InlineMath math="S(x) \neq 0" /></li>
+                    <li>(A2) <InlineMath math="S(x) = S(y) \to x = y" /></li>
+                    <li>(A3) <InlineMath math="x + 0 = x" /></li>
+                    <li>(A4) <InlineMath math="x + S(y) = S(x + y)" /></li>
+                    <li>(A5) <InlineMath math="x \cdot 0 = 0" /></li>
+                    <li>(A6) <InlineMath math="x \cdot S(y) = x \cdot y + x" /></li>
+                    <li>(帰納法の公理図式) すべての論理式 <InlineMath math="\varphi(x, \vec{y})" /> について</li>
                 </ul>
-                <p>
-                    これにより帰納法スキーマ（公理7）を適用でき、<InlineMath math="\mathrm{PA} \vdash \forall x\,(0 + x = x)" /> が証明される。同様に加法の交換法則 <InlineMath math="x+y=y+x" /> 等も証明可能である。
-                </p>
+                <BlockMath math="\begin{aligned} &\varphi(0, \vec{y}) \\ &\quad \land \forall x\, (\varphi(x, \vec{y}) \to \varphi(S(x), \vec{y})) \\ &\quad \to \forall x\, \varphi(x, \vec{y}) \end{aligned}" />
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">PA の表現力と「Σ_1 完全性」</h2>
+            <ContentBox type="example" title="Example 6.1-1 (標準モデルと帰納法)">
+                <p>通常の自然数 <InlineMath math="\mathbb{N}" /> は PA のモデルであり、<b>標準モデル</b>と呼ばれる。帰納法の公理は、論理式で表せる性質についてだけ帰納法を許す。「すべての部分集合」についての帰納法は一階では書けないため、PA には超準モデルも存在する（Theorem 5.3-3）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">PA の中で、小学校以来の計算法則を証明できます。</p>
 
-            <p className="leading-relaxed">
-                PA はたった7種類（最後は無限個のスキーマですが）のルールしかありませんが、驚くほど強力な表現力を持っています。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 6.1-1 (PA の表現力)"
-            >
-                <p>
-                    「コンピュータのプログラム（アルゴリズム）として計算・判定可能な自然数の関数や性質」は、すべて PA の言語 <InlineMath math="\mathcal{L}_{\mathrm{PA}}" /> による論理式で表現できる。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.1-1 (加法の基本法則)">
+                <p>PA は次の文を証明する。</p>
+                <p>(1) <InlineMath math="\forall x\, (0 + x = x)" /></p>
+                <p>(2) <InlineMath math="\forall x\, \forall y\, (S(y) + x = S(y + x))" /></p>
+                <p>(3) <InlineMath math="\forall x\, (x = 0 \lor \exists u\, (x = S(u)))" /></p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    証明の詳細は計算理論における「原始再帰的関数の表現可能性」に属するため長大になるが、基本方針は以下の通りである。
-                </p>
-                <p>
-                    加法と乗法のみを持つ PA の言語では、一見すると数列やリストなどの複雑なデータ構造を扱えないように思える。しかし、ゲーデルの <InlineMath math="\beta" /> 関数（中国剰余定理を用いた、任意長の数列を2つの自然数だけでエンコードする関数）を用いることで、アルゴリズムの計算の各ステップ（状態の推移）を有限長の数列として自然数の世界で表現できる。
-                </p>
-                <p>
-                    これにより、チューリングマシンや再帰的関数で計算可能なあらゆる操作が、PA の論理式を用いた <InlineMath math="\exists" /> と <InlineMath math="\forall" /> の組み合わせとして完全に翻訳（表現）可能となる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="x" /> に関する帰納法の公理を使う。<InlineMath math="0 + 0 = 0" /> は (A3) である。<InlineMath math="0 + x = x" /> ならば、(A4) により <InlineMath math="0 + S(x) = S(0 + x) = S(x)" /> である。</p>
+                <p>(2) <InlineMath math="x" /> に関する帰納法による。<InlineMath math="x = 0" /> では両辺とも (A3) により <InlineMath math="S(y)" /> である。<InlineMath math="S(y) + x = S(y + x)" /> ならば、(A4) により <InlineMath math="S(y) + S(x) = S(S(y) + x) = S(S(y + x)) = S(y + S(x))" /> である。</p>
+                <p>(3) 右の論理式を <InlineMath math="x" /> に関する帰納法で示す。<InlineMath math="x = 0" /> は第1の場合である。<InlineMath math="S(x)" /> は常に第2の場合である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 6.1-2 (様々な概念の PA での表現)"
-            >
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>大小関係 <InlineMath math="x \leq y" />：</strong> <InlineMath math="\exists z\,(x + z = y)" /></li>
-                    <li><strong>約数 <InlineMath math="x \mid y" />：</strong> <InlineMath math="\exists z\,(x \cdot z = y)" /></li>
-                    <li><strong>素数 <InlineMath math="\mathrm{Prime}(x)" />：</strong> <InlineMath math="(1 < x) \land \forall y\,(y \mid x \to (y = 1 \lor y = x))" /></li>
-                </ul>
-                <p>
-                    さらに、フェルマーの最終定理やゴールドバッハの予想など、数論の歴史的な難問の多くも、すべてこの PA の論理式として書き下すことができる。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">数項と順序</h2>
+            <p className="leading-relaxed"><InlineMath math="n" /> を表す閉項 <InlineMath math="\overline{n} = S(\cdots S(0) \cdots)" />（<InlineMath math="S" /> が <InlineMath math="n" /> 個）を数項と呼びました。PA は具体的な数の計算をすべて正しく行います。</p>
+
+            <ContentBox type="proposition" title="Proposition 6.1-2 (数項の計算)">
+                <p>任意の自然数 <InlineMath math="m, n" /> に対して、PA は次を証明する。</p>
+                <p>(1) <InlineMath math="\overline{m} + \overline{n} = \overline{m + n}" /></p>
+                <p>(2) <InlineMath math="\overline{m} \cdot \overline{n} = \overline{m n}" /></p>
+                <p>(3) <InlineMath math="m \neq n" /> ならば <InlineMath math="\overline{m} \neq \overline{n}" /></p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="PA の強さと限界"
-            >
-                <p>
-                    PA は自然数に関する定理を証明するための非常に強力な体系であり、「正しい計算」の結果は必ず PA で証明できます（これを <InlineMath math="\Sigma_1" /> 完全性といいます）。
-                </p>
-                <p>
-                    しかし、次節以降で見るゲーデルの不完全性定理によれば、PAがいかに強力であっても、「真であるにもかかわらず、PA からは絶対に証明できない命題」が必ず存在してしまうのです。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1)(2) は、PA の外で <InlineMath math="n" /> に関する帰納法を行う。<InlineMath math="n = 0" /> は (A3)、(A5) による。<InlineMath math="n" /> で成り立てば、(A4) により <InlineMath math="\overline{m} + S(\overline{n}) = S(\overline{m + n})" />、(A6) により <InlineMath math="\overline{m} \cdot S(\overline{n}) = \overline{mn} + \overline{m}" /> となり、(1) を使えばよい。</p>
+                <p>(3) <InlineMath math="m > n" /> としてよい。<InlineMath math="\overline{m} = \overline{n}" /> を仮定し、(A2) を <InlineMath math="n" /> 回使うと <InlineMath math="\overline{m - n} = 0" /> となる。左辺は <InlineMath math="S" /> の形なので (A1) に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">順序は、<InlineMath math="x \leq y" /> を <InlineMath math="\exists z\, (z + x = y)" /> の略記として定めます。</p>
+
+            <ContentBox type="proposition" title="Proposition 6.1-3 (有界な範囲の性質)">
+                <p>任意の自然数 <InlineMath math="n" /> に対して、PA は次を証明する。</p>
+                <p>(1)</p>
+                <BlockMath math="\begin{aligned} \forall x\, \bigl(& x \leq \overline{n} \\ &\leftrightarrow x = \overline{0} \lor \dots \lor x = \overline{n}\bigr) \end{aligned}" />
+                <p>(2)</p>
+                <BlockMath math="\forall x\, (x \leq \overline{n} \lor \overline{n} \leq x)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 右から左は、<InlineMath math="x = \overline{i}" /> のとき <InlineMath math="\overline{n - i} + \overline{i} = \overline{n}" />（Proposition 6.1-2）による。左から右は、<InlineMath math="n" /> に関する（PA の外の）帰納法で示す。<InlineMath math="z + x = \overline{n}" /> とする。<InlineMath math="x = 0" /> なら明らかである。そうでなければ <InlineMath math="x = S(u)" /> であり（Proposition 6.1-1 (3)）、(A4) により <InlineMath math="S(z + u) = \overline{n}" /> となる。(A1) により <InlineMath math="n \geq 1" /> で、(A2) により <InlineMath math="z + u = \overline{n - 1}" /> である。帰納法の仮定により <InlineMath math="u" /> は <InlineMath math="\overline{0}, \dots, \overline{n - 1}" /> のどれかなので、<InlineMath math="x" /> は <InlineMath math="\overline{1}, \dots, \overline{n}" /> のどれかである。</p>
+                <p>(2) PA の中で <InlineMath math="x" /> に関する帰納法を使う。<InlineMath math="x = 0" /> では <InlineMath math="\overline{n} + 0 = \overline{n}" /> より <InlineMath math="0 \leq \overline{n}" /> である。<InlineMath math="x \leq \overline{n}" /> の場合、<InlineMath math="z + x = \overline{n}" /> とする。<InlineMath math="z = 0" /> なら Proposition 6.1-1 (1) により <InlineMath math="x = \overline{n}" /> なので、<InlineMath math="\overline{n} \leq S(x)" /> である。<InlineMath math="z = S(w)" /> なら、Proposition 6.1-1 (2) と (A4) により <InlineMath math="w + S(x) = S(w + x) = \overline{n}" /> で、<InlineMath math="S(x) \leq \overline{n}" /> となる。<InlineMath math="\overline{n} \leq x" /> の場合、<InlineMath math="z + \overline{n} = x" /> とすると <InlineMath math="S(z) + \overline{n} = S(x)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 6.1-2 (有界量化の扱い)">
+                <p>(1) により、PA では <InlineMath math="\forall x \leq \overline{2}\, \varphi(x)" /> は <InlineMath math="\varphi(\overline{0}) \land \varphi(\overline{1}) \land \varphi(\overline{2})" /> と同値になる。有界な量化は、有限個の場合の確認に帰着する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この性質は、次節以降で「証明が存在しないことを有限の範囲で確かめる」ために使います。</p>
+
+            <ContentBox type="remark" title="ペアノの公理と一階の公理系">
+                <p>デデキントとペアノが1880年代に与えた自然数の公理は、すべての部分集合についての帰納法を含み、モデルは同型を除いて <InlineMath math="\mathbb{N}" /> だけでした。これは二階の公理系です。一階の PA は、帰納法を論理式で表せる性質に限ることで、完全な証明体系が使える代わりに、一意性を失います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>ペアノ算術 (PA)</strong> は、0、後継者、加法、乗法の公理と数学的帰納法スキーマからなる、自然数の標準的な形式公理系である。</li>
-                    <li>計算可能な関数や数論的な性質（素数など）はすべて PA の論理式に翻訳できる強力な表現力を持つ。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>PA は、後者関数・加法・乗法の公理と、帰納法の公理図式からなる。</li>
+                    <li>加法の基本法則は、帰納法の公理を使って PA の中で証明できる。</li>
+                    <li>具体的な数の計算と不等式は、PA で正しく証明できる。</li>
+                    <li><InlineMath math="x \leq \overline{n}" /> は、有限個の場合分けに帰着する。</li>
                 </ul>
             </ContentBox>
         </section>

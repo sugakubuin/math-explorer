@@ -2,127 +2,132 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RoleOfZFAxioms() {
+export default function ZermeloFraenkelAxioms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                これまでは自然数を記述する算術（PA）を見てきましたが、現代数学のほぼすべての基礎となっているのは「集合論」です。19世紀末にカントールが創始した 2-4 素朴集合論 は、ラッセルのパラドックスなどの矛盾を引き起こしました。それを克服するために構築されたのが、ツェルメロとフレンケルによる「ZF公理系」です。
-            </p>
+            <p className="leading-relaxed">2-4 素朴集合論では、「性質を満たすもの全体」を自由に集合と考えました。この素朴な立場はラッセルのパラドックスで破綻します。本節では、集合の作り方を公理として明示するツェルメロ＝フレンケル集合論（ZF）を扱います。言語は2項述語記号 <InlineMath math="\in" /> だけの一階の言語で、対象はすべて集合です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ZF 公理系の構成</h2>
 
-            <p className="leading-relaxed">
-                ZF集合論は、驚くべきことに「属する（<InlineMath math="\in" />）」というたった1つの2引数述語記号のみを持つ一階述語論理の言語で記述されます。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本の公理</h2>
+            <p className="leading-relaxed">まず、集合とは何によって決まるかを定めます。</p>
 
-            <ContentBox
-                type="axiom"
-                title="Axiom 7.1-1 (ZF 公理系)"
-            >
-                <p>
-                    言語 <InlineMath math="\mathcal{L} = \{\in\}" /> における主要な公理は以下の通りである。（※見やすさのため、等号 <InlineMath math="=" /> や部分集合 <InlineMath math="\subseteq" /> などの略記を適宜用いる）
-                </p>
-                <ol className="list-decimal list-inside space-y-3 mt-2">
-                    <li>
-                        <strong>(Z1) 外延性公理：</strong> <InlineMath math="\forall x\,\forall y\,(\forall z\,(z \in x \leftrightarrow z \in y) \to x = y)" />
-                        <br/><span className="text-sm text-gray-500">（全く同じ元を持つ集合は、同じ集合である）</span>
-                    </li>
-                    <li>
-                        <strong>(Z2) 空集合公理：</strong> <InlineMath math="\exists x\,\forall y\,(y \notin x)" />
-                        <br/><span className="text-sm text-gray-500">（元を一つも持たない集合が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z3) 対公理：</strong> <InlineMath math="\forall x\,\forall y\,\exists z\,\forall w\,(w \in z \leftrightarrow w = x \lor w = y)" />
-                        <br/><span className="text-sm text-gray-500">（任意の <InlineMath math="x, y" /> に対し、<InlineMath math="\{x, y\}" /> という集合が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z4) 和集合公理：</strong> <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow \exists w\,(z \in w \land w \in x))" />
-                        <br/><span className="text-sm text-gray-500">（任意の集合族 <InlineMath math="x" /> に対し、その和集合 <InlineMath math="\bigcup x" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z5) べき集合公理：</strong> <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow z \subseteq x)" />
-                        <br/><span className="text-sm text-gray-500">（任意の集合 <InlineMath math="x" /> に対し、その部分集合全体を集めたべき集合 <InlineMath math="\mathcal{P}(x)" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z6) 無限公理：</strong> <InlineMath math="\exists I\,(\emptyset \in I \land \forall x \in I\,(x \cup \{x\} \in I))" />
-                        <br/><span className="text-sm text-gray-500">（自然数の集合 <InlineMath math="\mathbb{N}" /> のモデルとなるような、無限に続く「帰納的集合」が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z7) 正則性公理：</strong> <InlineMath math="\forall x\,(x \neq \emptyset \to \exists y\,(y \in x \land y \cap x = \emptyset))" />
-                        <br/><span className="text-sm text-gray-500">（空でない集合は、自分自身と交わらない元を持つ。これにより <InlineMath math="x \in x" /> のような異常な集合を排除する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z8) 分出公理スキーマ：</strong> 任意の論理式 <InlineMath math="\varphi" /> に対して、<br/>
-                        <InlineMath math="\forall x\,\exists y\,\forall z\,(z \in y \leftrightarrow z \in x \land \varphi(z))" />
-                        <br/><span className="text-sm text-gray-500">（集合 <InlineMath math="x" /> の元の中で、条件 <InlineMath math="\varphi" /> を満たすものだけを集めた部分集合 <InlineMath math="\{z \in x \mid \varphi(z)\}" /> が存在する）</span>
-                    </li>
-                    <li>
-                        <strong>(Z9) 置換公理スキーマ：</strong> 任意の関数的な論理式 <InlineMath math="\varphi(u, v)" /> に対して、集合 <InlineMath math="x" /> の「像」となる集合が存在する。
-                        <br/><span className="text-sm text-gray-500">（関数による集合の写し先もまた集合である）</span>
-                    </li>
-                </ol>
+            <ContentBox type="axiom" title="Axiom 7.1-1 (外延性公理)">
+                <p>元がすべて一致する集合は等しい。</p>
+                <BlockMath math="\begin{aligned} \forall x\, \forall y\, \bigl(& \forall z\, (z \in x \leftrightarrow z \in y) \\ &\to x = y\bigr) \end{aligned}" />
+            </ContentBox>
+            <p className="leading-relaxed">次の公理群は、既にある集合から新しい集合を作る操作を保証します。</p>
+
+            <ContentBox type="axiom" title="Axiom 7.1-2 (空集合・対・和集合・べき集合)">
+                <p>次の集合が存在する。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><b>空集合（empty set）</b>：元をもたない集合 <InlineMath math="\emptyset" /></li>
+                    <li><b>対（pairing）</b>：任意の <InlineMath math="a, b" /> に対し、元が <InlineMath math="a, b" /> だけの集合 <InlineMath math="\{a, b\}" /></li>
+                    <li><b>和集合（union）</b>：任意の <InlineMath math="x" /> に対し、<InlineMath math="x" /> の元の元の全体 <InlineMath math="\displaystyle \bigcup x" /></li>
+                    <li><b>べき集合（power set）</b>：任意の <InlineMath math="x" /> に対し、<InlineMath math="x" /> の部分集合の全体。<InlineMath math="\mathcal{P}(x)" />、<InlineMath math="2^x" />、<InlineMath math="\mathfrak{P}(x)" /> と書く。</li>
+                </ul>
+            </ContentBox>
+            <p className="leading-relaxed">「性質で集合を切り出す」操作は、既にある集合の中に限って認めます。</p>
+
+            <ContentBox type="axiom" title="Axiom 7.1-3 (分出公理図式)">
+                <p>任意の論理式 <InlineMath math="\varphi" />（パラメータを含んでよい）と集合 <InlineMath math="a" /> に対し、次の集合が存在する。</p>
+                <BlockMath math="\{ z \in a \mid \varphi(z) \}" />
+            </ContentBox>
+            <p className="leading-relaxed">この制限が、パラドックスを回避する鍵になります。</p>
+
+            <ContentBox type="proposition" title="Proposition 7.1-1 (全体集合は存在しない)">
+                <p>すべての集合を元とする集合は存在しない。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="公理の独立性と冗長性"
-            >
-                <p>
-                    これらの公理は「集合を構成するルール」のリストです。外延性は集合の「同一性」を定め、空集合・対・和集合・べき集合は小さな集合から大きな集合を「物理的に作る」方法を提供します。無限公理は数学に不可欠な「無限」の存在をただ一つ宣言し、正則性公理は宇宙が整然とした階層構造をなすことを保証します。
-                </p>
-                <p>
-                    実は、(Z8)の「分出公理」は(Z9)の「置換公理」から論理的に導出可能であり、公理系としては冗長です。
-                    ある集合 <InlineMath math="A" /> と条件 <InlineMath math="\varphi(x)" /> があるとき、「<InlineMath math="\varphi(x)" /> が真なら <InlineMath math="y=x" />、偽なら <InlineMath math="y=a" />（<InlineMath math="a" /> は <InlineMath math="\varphi" /> を満たす <InlineMath math="A" /> の元）」とする関数的論理式に置換公理を適用すれば、像として部分集合 <InlineMath math="\{x \in A \mid \varphi(x)\}" /> が得られるからです。
-                    しかし、分出公理は歴史的にも直感的にも「部分集合を切り出す」という極めて重要な操作であるため、独立した公理として列挙するのが一般的です。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">パラドックスの回避</h2>
-
-            <p className="leading-relaxed">
-                素朴集合論の最大の弱点は「任意の条件 <InlineMath math="\varphi" /> を満たすものの集まりを自由に集合と認めてしまった」ことでした（包括原理）。ZF公理系は、これを「分出公理」に制限することでパラドックスを巧みに回避しています。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 7.1-1 (ラッセルのパラドックスの回避)"
-            >
-                <p>
-                    ZF公理系において、「すべての集合を含む集合（宇宙）」は存在しない。したがって、ラッセルのパラドックスを引き起こす「自分自身を含まない集合全体の集合」は構成できず、矛盾は生じない。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    仮に「すべての集合を含む集合 <InlineMath math="V" />」が存在したと仮定する（<InlineMath math="\forall x\,(x \in V)" />）。
-                </p>
-                <p>
-                    この <InlineMath math="V" /> に対して、分出公理（Z8）を適用し、条件 <InlineMath math="\varphi(x) \equiv x \notin x" /> を用いて部分集合 <InlineMath math="R" /> を作る。
-                    <BlockMath math="R = \{x \in V \mid x \notin x\}" />
-                </p>
-                <p>
-                    <InlineMath math="R" /> は構成より集合である。すると <InlineMath math="R \in V" /> は前提より真なので、<InlineMath math="R \in R" /> かどうかを問うことができる。
-                    定義より <InlineMath math="R \in R \iff R \notin R" /> となり、矛盾が生じる。
-                </p>
-                <p>
-                    素朴集合論ではこれが致命的な矛盾（理論の崩壊）であったが、ZF では「最初に仮定した『すべての集合を含む集合 <InlineMath math="V" /> が存在する』という仮定が誤りであった（背理法）」という単なる定理に変わる。
-                    つまり ZF は「<InlineMath math="V" /> のような大きすぎる集まり（真クラス）は集合として認めない」というルールによって、矛盾の発生を未然に防いでいるのである。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>そのような集合 <InlineMath math="V" /> があるとする。分出公理により <InlineMath math="R = \{ z \in V \mid z \notin z \}" /> が存在する。<InlineMath math="R" /> は集合なので <InlineMath math="R \in V" /> である。すると <InlineMath math="R \in R" /> と <InlineMath math="R \notin R" /> が同値になり、矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 7.1-1 (真のクラス)">
+                <p>「すべての集合」「すべての群」のように、集合にならないほど大きな集まりを<b>真のクラス（proper class）</b>という。ZF では、クラスは対象ではなく、論理式 <InlineMath math="\varphi(x)" /> の言い換えとして扱う。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">対から関数へ</h2>
+            <p className="leading-relaxed">関数や関係などの数学の対象は、これらの公理から作れます。</p>
+
+            <ContentBox type="definition" title="Definition 7.1-1 (順序対)">
+                <p>集合 <InlineMath math="a, b" /> の<b>順序対（ordered pair）</b>を次で定める（クラトフスキの定義）。</p>
+                <BlockMath math="(a, b) := \{ \{a\}, \{a, b\} \}" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.1-2 (成分が等しい場合)">
+                <p><InlineMath math="a = b" /> のとき、<InlineMath math="(a, a) = \{\{a\}, \{a, a\}\} = \{\{a\}\}" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">順序対の定義は、次の性質さえ満たせばどのようなものでもかまいません。</p>
+
+            <ContentBox type="proposition" title="Proposition 7.1-2 (順序対の特徴的性質)">
+                <p><InlineMath math="(a, b) = (c, d)" /> ならば <InlineMath math="a = c" /> かつ <InlineMath math="b = d" /> である。また、集合 <InlineMath math="A, B" /> の直積 <InlineMath math="A \times B" /> は集合である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="(a, b) = (c, d)" /> とする。<InlineMath math="a = b" /> ならば左辺は <InlineMath math="\{\{a\}\}" /> なので、<InlineMath math="\{c\} = \{c, d\} = \{a\}" /> となり、<InlineMath math="a = b = c = d" /> である。<InlineMath math="a \neq b" /> ならば、左辺は2元をもち、そのうち1元集合は <InlineMath math="\{a\}" /> だけである。右辺の <InlineMath math="\{c\}" /> は1元集合なので <InlineMath math="c = a" /> である。残りの元を比べると <InlineMath math="\{a, b\} = \{a, d\}" /> で、<InlineMath math="b \neq a" /> から <InlineMath math="d = b" /> となる。</p>
+                <p>直積については、<InlineMath math="a \in A" />、<InlineMath math="b \in B" /> のとき <InlineMath math="\{a\}, \{a, b\} \in \mathcal{P}(A \cup B)" /> なので、<InlineMath math="(a, b) \in \mathcal{P}(\mathcal{P}(A \cup B))" /> である。右辺の集合から分出公理で <InlineMath math="A \times B" /> が得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">関数は、順序対の集合（グラフ）として定義されます。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">無限・置換・正則性</h2>
+            <p className="leading-relaxed">ここまでの公理だけでは、無限集合の存在は保証されません。</p>
+
+            <ContentBox type="axiom" title="Axiom 7.1-4 (無限公理)">
+                <p><InlineMath math="\emptyset" /> を元にもち、<InlineMath math="x" /> を元にもてば <InlineMath math="S(x) = x \cup \{x\}" /> も元にもつ集合（<b>帰納的集合</b>）が存在する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">帰納的集合全部の共通部分をとると、自然数の全体 <InlineMath math="\omega = \{0, 1, 2, \dots\}" /> が得られます。次の公理は、集合の像が集合になることを保証します。</p>
+
+            <ContentBox type="axiom" title="Axiom 7.1-5 (置換公理図式)">
+                <p>論理式 <InlineMath math="\varphi(x, y)" /> が、集合 <InlineMath math="a" /> の各元 <InlineMath math="x" /> に対して <InlineMath math="y" /> をただ一つ定めるならば、それらの <InlineMath math="y" /> の全体は集合である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">置換公理は、<InlineMath math="\omega" /> より大きい順序数を作るときに本質的です（Chapter 8）。最後の公理は、集合の構造を整えます。</p>
+
+            <ContentBox type="axiom" title="Axiom 7.1-6 (正則性公理（基礎の公理）)">
+                <p>空でない集合 <InlineMath math="x" /> は、<InlineMath math="x" /> と共通の元をもたない元をもつ。</p>
+                <BlockMath math="\begin{aligned} x \neq \emptyset \to \exists y\, \bigl(& y \in x \\ &\land y \cap x = \emptyset\bigr) \end{aligned}" />
+            </ContentBox>
+            <p className="leading-relaxed">正則性公理により、自分自身を含むような集合が排除されます。</p>
+
+            <ContentBox type="proposition" title="Proposition 7.1-3 (所属の循環の排除)">
+                <p>どの集合 <InlineMath math="a, b" /> についても、<InlineMath math="a \notin a" /> であり、<InlineMath math="a \in b" /> かつ <InlineMath math="b \in a" /> となることはない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x = \{a\}" /> に正則性公理を使うと、<InlineMath math="a \cap \{a\} = \emptyset" /> なので <InlineMath math="a \notin a" /> である。次に <InlineMath math="a \in b" /> かつ <InlineMath math="b \in a" /> とする。<InlineMath math="x = \{a, b\}" /> の元 <InlineMath math="a" /> は <InlineMath math="x" /> の元 <InlineMath math="b" /> を含み、元 <InlineMath math="b" /> は <InlineMath math="x" /> の元 <InlineMath math="a" /> を含むので、どちらも <InlineMath math="x" /> と交わる。これは正則性公理に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">具体的な場合で、結果の使い方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 7.1-3 (自然数の構成)">
+                <p><InlineMath math="0 = \emptyset" />、<InlineMath math="1 = \{0\}" />、<InlineMath math="2 = \{0, 1\}" />、<InlineMath math="3 = \{0, 1, 2\}" /> である。各自然数は、それより小さい自然数の全体であり、<InlineMath math="m < n" /> は <InlineMath math="m \in n" /> と同じになる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">このように ZF の中で数・関数・構造が作れるので、通常の数学は ZF（に選択公理を加えた体系）の中で展開できます。</p>
+
+            <ContentBox type="remark" title="公理系の成立">
+                <p>ツェルメロは1908年に集合論の公理系を与え、フレンケルとスコーレムが1920年代に置換公理と「性質」の意味の明確化を加えました。「性質」を一階の論理式と定めることで、ZF は通常の一階の理論になります。そのため不完全性定理やレーベンハイム＝スコーレムの定理が適用されます。ZF は有限個の公理では公理化できないことも知られています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>ZF公理系</strong>は、ただ1つの記号 <InlineMath math="\in" /> を用いて集合の構成ルールを厳密に定めた一階述語論理の理論である。</li>
-                    <li>素朴集合論の無制限な集合構成を禁止し、<strong>分出公理</strong>（既存の集合から部分集合を切り出す）に制限することで、ラッセルのパラドックスを回避している。</li>
-                    <li>「すべての集合の集合」などは ZF では集合（対象領域の元）としては存在せず、真クラスとして扱われる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>ZF は、<InlineMath math="\in" /> だけをもつ一階の言語の理論である。</li>
+                    <li>分出公理は既存の集合の中でだけ集合を作るので、全体集合は存在しない。</li>
+                    <li>順序対・直積・関数は、集合として定義できる。</li>
+                    <li>無限公理と置換公理は大きな集合を保証し、正則性公理は所属の循環を排除する。</li>
                 </ul>
             </ContentBox>
         </section>

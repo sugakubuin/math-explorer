@@ -157,7 +157,7 @@ export default function MobiusTransformations() {
             </p>
 
             <ContentBox type="remark" title="自己等角写像の決定">
-                <p>Proposition 8.2-3 の写像は、<InlineMath math="\mathbb{D}" /> の任意の点 <InlineMath math="a" /> を中心 <InlineMath math="0" /> に移せることを示しています。逆に、<InlineMath math="\mathbb{D}" /> からそれ自身への等角写像はすべてこの形であることが、シュワルツの補題（Theorem 5.3-2）を用いて示されます。これを §8.4 で Theorem 8.4-1 として証明し、リーマンの写像定理の一意性に用います。</p>
+                <p>Proposition 8.2-3 の写像は、<InlineMath math="\mathbb{D}" /> の任意の点 <InlineMath math="a" /> を中心 <InlineMath math="0" /> に移せることを示しています。逆に、<InlineMath math="\mathbb{D}" /> からそれ自身への等角写像はすべてこの形であることが、シュワルツの補題（Theorem 5.3-2）を用いて示されます。これを §8.5 で Theorem 8.5-1 として証明し、リーマンの写像定理の一意性に用います。</p>
 
             </ContentBox>
 

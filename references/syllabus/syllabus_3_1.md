@@ -436,7 +436,7 @@
 ---
 
 ## Chapter 6: ガウスの発散定理
-**テーマ:** 3次元領域での積分定理
+**テーマ:** 3次元領域での積分定理、グリーンの恒等式
 
 ### §6.1 発散定理の主張
 **内容:** 閉曲面上の流束と内部領域の発散の体積積分の関係
@@ -503,6 +503,29 @@
   - Example 6.4-2 (立方体 $[-1, 1]^3$ の流束 $4\pi$ と、対称性から各面の立体角が $2\pi/3$ になることの確認)
   - Example 6.4-3 (点電荷の電場の電束が、点電荷を囲む任意の閉曲面について $Q/\varepsilon_0$ になることの確認)
   - Remark (形式的には $\mathrm{div}(\mathbf{r}/r^3) = 4\pi\delta$ と書かれ、デルタ関数は測度論（3-3）やフーリエ解析（3-4）で厳密に扱われる)
+
+### §6.5 グリーンの恒等式
+**内容:** グリーンの第一・第二恒等式とラプラス方程式の解の一意性、基本解による表現公式
+
+- **1. グリーンの恒等式**
+  - Definition 6.5-1 (法線微分：境界 $S$ の点で、関数 $\psi$ の外向き法線方向の方向微分を法線微分（normal derivative）という。 $\frac{\partial \psi}{\partial n} = \nabla \psi \cdot \boldsymbol{n}$)
+  - Example 6.5-1 (球面での法線微分：原点中心の球面では $\boldsymbol{n} = \boldsymbol{r}/r$ なので、法線微分は半径方向の微分 $\partial \psi / \partial r$ である。$\psi = r^2$ ならば値は $2r$ となる)
+  - Theorem 6.5-1 (グリーンの恒等式：(1) 第一恒等式。 $\iiint_V (\varphi \Delta \psi + \nabla \varphi \cdot \nabla \psi)\, dV \quad = \iint_S \varphi \frac{\partial \psi}{\partial n}\, dS$ (2) 第二恒等式。 $\iiint_V (\varphi \Delta \psi - \psi \Delta \varphi)\, dV \quad = \iint_S \Bigl( \varphi \frac{\partial \psi}{\partial n} - \psi \frac{\partial \varphi}{\partial n} \Bigr) dS$)
+  - Proof ((1) 積の微分公式より $\nabla \cdot (\varphi \nabla \psi) = \nabla \varphi \cdot \nabla \psi + \varphi \Delta \psi$ である。ベクトル場 $\varphi \nabla \psi$ に発散定理を適用する)
+
+- **2. ラプラス方程式の解の一意性**
+  - Theorem 6.5-2 (一意性：$V$ が連結であるとし、$u_1, u_2$ がともに $V$ で $\Delta u = f$ を満たすとする。 (1) 境界で $u_1 = u_2$ ならば、$V$ 全体で $u_1 = u_2$ である。 (2) 境界で法線微分が等しければ、$u_1 - u_2$ は定数である)
+  - Proof ($w = u_1 - u_2$ は $\Delta w = 0$ を満たす。第一恒等式で $\varphi = \psi = w$ とすると次を得る)
+  - Example 6.5-2 (境界値から定まる解：単位球で $\Delta u = 6$、境界で $u = 1$ を満たす関数を求める。$u = r^2$ は $\Delta u = 6$ と境界条件を満たす。Theorem 6.5-2 (1) より、解はこれだけである)
+
+- **3. 基本解と表現公式**
+  - Definition 6.5-2 (ラプラシアンの基本解：点 $\boldsymbol{a}$ に対し、次の関数を3次元のラプラシアンの基本解（fundamental solution）という。$\boldsymbol{x} \neq \boldsymbol{a}$ で $\Delta G = 0$ を満たす。 $G(\boldsymbol{x}) = \frac{1}{4\pi |\boldsymbol{x} - \boldsymbol{a}|}$)
+  - Example 6.5-3 (調和性の確認：$\rho = |\boldsymbol{x} - \boldsymbol{a}|$ とおくと、球対称な関数のラプラシアンは $(\rho^2 g')' / \rho^2$ である。$g = 1/\rho$ では $\rho^2 g' = -1$ が定数なので、$\Delta g = 0$ となる)
+  - Theorem 6.5-3 (グリーンの表現公式：$\boldsymbol{a}$ が $V$ の内部の点ならば、次が成り立つ。 $u(\boldsymbol{a}) = \iint_S \Bigl( G \frac{\partial u}{\partial n} - u \frac{\partial G}{\partial n} \Bigr) dS \quad - \iiint_V G\, \Delta u\, dV$)
+  - Proof ($\boldsymbol{a}$ を中心とする半径 $\varepsilon$ の小球 $B$ を除いた領域に、第二恒等式を $\varphi = u$、$\psi = G$ として適用する)
+  - Corollary 6.5-1 (球面平均値の性質：$u$ が調和で、中心 $\boldsymbol{a}$ 半径 $R$ の球が定義域に含まれるならば、$u(\boldsymbol{a})$ は球面上の $u$ の平均値に等しい)
+  - Proof (表現公式を球に適用する。球面上で $G = 1/(4\pi R)$ は定数なので、第1項は $\iint \partial u/\partial n\, dS = \iiint \Delta u\, dV = 0$ の定数倍で消える)
+  - Remark (静電気学との対応：基本解 $G$ は、点 $\boldsymbol{a}$ に置いた単位の点電荷がつくる電位（定数を除く）です。表現公式は、電位が領域内の電荷と境界上の面電荷で再現できることを述べています)
 
 ---
 

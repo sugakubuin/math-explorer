@@ -1,231 +1,111 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ParacompactnessAndPartitionOfUnity() {
+export default function LocalCompactnessAndCompactification() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                コンパクト性は「有限個で覆える」という強い条件でした。しかし、<InlineMath math="\mathbb{R}^n" /> のようにコンパクトでない空間でも、開被覆を「どの点の近くでも有限個しか重ならない」被覆に取り替えられることがあります。
-                この性質を<b>パラコンパクト性</b>といいます。
-                パラコンパクト・ハウスドルフ空間では<b>1の分割</b>が存在し、局所的に定義された関数をつなぎ合わせて大域的な関数を作ることができます。
-                この道具は、4-6 多様体論でリーマン計量の構成や微分形式の積分に使われます。
+                本章の締めくくりとして、コンパクト性を少し弱めた概念である<strong>局所コンパクト性</strong>と、コンパクトでない空間に「無限遠点」を一つ付け加えてコンパクトにする<strong>1点コンパクト化</strong>について学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">局所有限な被覆とパラコンパクト性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">局所コンパクト空間</h2>
 
             <p>
-                開被覆から有限部分被覆が選べないときでも、各点の近くで「有限個しか効いてこない」ように被覆を作り直せれば、有限和の議論を局所的に使えます。
-                そのために、被覆の細分と局所有限性を定義します。
+                ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> は全体としてはコンパクトではありませんが、一箇所に注目すれば「コンパクトな近傍」に囲まれています。このような性質を局所コンパクト性と呼びます。
             </p>
 
-            <ContentBox type="definition" title="Definition 7.8-1 (細分・局所有限)">
-                <p>位相空間 <InlineMath math="X" /> について、次のように定める。</p>
-                <p className="mt-2">(1) <InlineMath math="X" /> の被覆 <InlineMath math="\mathcal{U}" />、<InlineMath math="\mathcal{V}" /> について、<InlineMath math="\mathcal{V}" /> の各元が <InlineMath math="\mathcal{U}" /> のある元に含まれるとき、<InlineMath math="\mathcal{V}" /> を <InlineMath math="\mathcal{U}" /> の<b>細分（refinement）</b>という。<InlineMath math="\mathcal{V}" /> の元がすべて開集合のとき、<b>開細分</b>という。</p>
-                <p className="mt-2">(2) <InlineMath math="X" /> の部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が<b>局所有限（locally finite）</b>であるとは、各点 <InlineMath math="x \in X" /> が、有限個の <InlineMath math="\lambda" /> を除いて <InlineMath math="A_\lambda" /> と交わらない近傍をもつことをいう。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.8-1 (局所有限な被覆と、そうでない被覆)">
-                <p>(1) <InlineMath math="\mathbb{R}" /> の開被覆 <InlineMath math="\{ (n - 1, n + 1) \}_{n \in \mathbb{Z}}" /> は局所有限である。点 <InlineMath math="x" /> の近傍 <InlineMath math="(x - 1, x + 1)" /> と交わる <InlineMath math="(n - 1, n + 1)" /> は、<InlineMath math="|n - x| < 2" /> をみたす高々4個の <InlineMath math="n" /> に限られる。</p>
-                <p className="mt-2">(2) <InlineMath math="\mathbb{R}" /> の開被覆 <InlineMath math="\{ (-n, n) \}_{n \geq 1}" /> は局所有限でない。点 <InlineMath math="0" /> の任意の近傍は、すべての <InlineMath math="(-n, n)" /> と交わる。一方、(1) の被覆は (2) の被覆の開細分である。実際、<InlineMath math="(n - 1, n + 1) \subset (-(|n| + 1), |n| + 1)" /> である。</p>
-            </ContentBox>
-
-            <p>
-                Example 7.8-1 のように、局所有限でない開被覆でも、局所有限な開細分に取り替えられることがあります。これがどんな開被覆でもできる空間を考えます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 7.8-2 (パラコンパクト空間)">
-                <p>ハウスドルフ空間 <InlineMath math="X" /> が<b>パラコンパクト（paracompact）</b>であるとは、<InlineMath math="X" /> の任意の開被覆が局所有限な開細分をもつことをいう。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.8-2 (パラコンパクト空間の基本例)">
-                <p>(1) コンパクト・ハウスドルフ空間はパラコンパクトである。開被覆から選んだ有限部分被覆は、元が有限個であるから局所有限な開細分である。</p>
-                <p className="mt-2">(2) 離散空間はパラコンパクトである。任意の開被覆に対し、1点集合の族 <InlineMath math="\{ \{x\} \}_{x \in X}" /> は開細分であり、各点 <InlineMath math="x" /> の近傍 <InlineMath math="\{x\}" /> はその中の1個としか交わらないので、局所有限である。</p>
-            </ContentBox>
-
-            <p>
-                局所有限な族は、閉包をとる操作と和集合をとる操作が交換できる、という便利な性質をもちます。この性質が、以下の証明で何度も使われます。
-            </p>
-
-            <ContentBox type="lemma" title="Lemma 7.8-1 (局所有限な族の閉包)">
-                <p>位相空間 <InlineMath math="X" /> の部分集合の族 <InlineMath math="\{A_\lambda\}_{\lambda \in \Lambda}" /> が局所有限ならば、閉包の族 <InlineMath math="\{\overline{A_\lambda}\}_{\lambda \in \Lambda}" /> も局所有限であり、次が成り立つ。</p>
-                <BlockMath math="\overline{\bigcup_{\lambda \in \Lambda} A_\lambda} = \bigcup_{\lambda \in \Lambda} \overline{A_\lambda}" />
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>点 <InlineMath math="x" /> をとり、<InlineMath math="A_{\lambda_1}, \dots, A_{\lambda_k}" /> 以外の <InlineMath math="A_\lambda" /> と交わらない開近傍 <InlineMath math="U" /> をとる（近傍は開近傍に取り替えてよい）。<InlineMath math="U" /> は開集合であるから、<InlineMath math="U \cap A_\lambda = \emptyset" /> ならば <InlineMath math="A_\lambda \subset X \setminus U" /> であり、<InlineMath math="X \setminus U" /> は閉集合なので <InlineMath math="\overline{A_\lambda} \subset X \setminus U" /> である。よって <InlineMath math="U" /> は <InlineMath math="\overline{A_{\lambda_1}}, \dots, \overline{A_{\lambda_k}}" /> 以外の <InlineMath math="\overline{A_\lambda}" /> と交わらず、閉包の族は局所有限である。</p>
-                <p className="mt-2">等式について、各 <InlineMath math="\overline{A_\lambda}" /> は <InlineMath math="\overline{\bigcup A_\lambda}" /> に含まれるので、右辺は左辺に含まれる。逆に、<InlineMath math="x" /> が右辺に属さないとする。上の <InlineMath math="U" /> について</p>
-                <BlockMath math="V = U \setminus (\overline{A_{\lambda_1}} \cup \dots \cup \overline{A_{\lambda_k}})" />
-                <p className="mt-2">とおくと、<InlineMath math="V" /> は <InlineMath math="x" /> を含む開集合であり、どの <InlineMath math="A_\lambda" /> とも交わらない。よって <InlineMath math="V \cap \bigcup A_\lambda = \emptyset" /> であり、<InlineMath math="x" /> は左辺に属さない。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                局所有限性の仮定を外すと、この等式は成り立ちません。
-            </p>
-
-            <ContentBox type="example" title="Example 7.8-3 (局所有限でない族)">
-                <p><InlineMath math="\mathbb{R}" /> の1点集合の族 <InlineMath math="A_n = \{1/n\}" />（<InlineMath math="n \geq 1" />）を考える。各 <InlineMath math="\overline{A_n} = A_n" /> であるから、右辺は <InlineMath math="\{1/n \mid n \geq 1\}" /> である。一方、<InlineMath math="1/n \to 0" /> であるから <InlineMath math="0" /> は左辺に属する。点 <InlineMath math="0" /> の任意の近傍は無限個の <InlineMath math="A_n" /> と交わるので、この族は局所有限でない。</p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">パラコンパクト空間の例と正規性</h2>
-
-            <p>
-                コンパクトでない空間がパラコンパクトであることを示す、典型的な方法を述べます。
-                局所コンパクト空間（§7.7）を、コンパクト集合の増大列で「内側から」埋め尽くし、その隙間の「輪」ごとに有限個の開集合を選ぶ、という考え方です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.8-1 (局所コンパクト空間のパラコンパクト性)">
-                <p>局所コンパクトで第2可算公理を満たすハウスドルフ空間は、パラコンパクトである。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>(i) コンパクト集合の増大列の構成：<InlineMath math="X" /> の可算開基を <InlineMath math="\mathcal{B}" /> とし、閉包がコンパクトである <InlineMath math="B \in \mathcal{B}" /> 全体を <InlineMath math="B_1, B_2, \dots" /> と並べる（有限個のときは、重複を許して無限列に並べる）。これらは <InlineMath math="X" /> を覆う。実際、<InlineMath math="x \in X" /> について、局所コンパクト性から <InlineMath math="x \in U \subset K" /> をみたす開集合 <InlineMath math="U" /> とコンパクト集合 <InlineMath math="K" /> があり、<InlineMath math="x \in B \subset U" /> をみたす <InlineMath math="B \in \mathcal{B}" /> がある。<InlineMath math="K" /> は閉集合であるから（Theorem 7.2-2）<InlineMath math="\overline{B} \subset K" /> であり、<InlineMath math="\overline{B}" /> はコンパクト集合 <InlineMath math="K" /> の閉部分集合としてコンパクトである（Proposition 7.2-1）。</p>
-                <p className="mt-2"><InlineMath math="K_1 = \overline{B_1}" /> とおく。<InlineMath math="K_n" /> がコンパクトのとき、<InlineMath math="K_n" /> は有限個の <InlineMath math="B_j" /> で覆われるので、<InlineMath math="K_n \subset B_1 \cup \dots \cup B_m" /> かつ <InlineMath math="m \geq n + 1" /> となる <InlineMath math="m" /> をとり、</p>
-                <BlockMath math="K_{n+1} = \overline{B_1} \cup \dots \cup \overline{B_m}" />
-                <p className="mt-2">とおく。有限個のコンパクト集合の和集合はコンパクトであるから <InlineMath math="K_{n+1}" /> はコンパクトであり、<InlineMath math="K_n \subset B_1 \cup \dots \cup B_m \subset \mathrm{int}\, K_{n+1}" /> である。また <InlineMath math="B_n \subset K_n" /> であるから <InlineMath math="\displaystyle \bigcup_n K_n = X" /> である。</p>
-                <p className="mt-2">(ii) 局所有限な開細分の構成：<InlineMath math="\mathcal{U}" /> を開被覆とする。<InlineMath math="K_0 = K_{-1} = \emptyset" /> とおき、<InlineMath math="n \geq 1" /> について</p>
-                <BlockMath math="\begin{aligned} A_n &= K_n \setminus \mathrm{int}\, K_{n-1}, \\ O_n &= \mathrm{int}\, K_{n+1} \setminus K_{n-2} \end{aligned}" />
-                <p className="mt-2">とおく。<InlineMath math="A_n" /> はコンパクト集合 <InlineMath math="K_n" /> の閉部分集合であるからコンパクトであり、<InlineMath math="K_{n-2}" /> は閉集合であるから <InlineMath math="O_n" /> は開集合である。<InlineMath math="K_{n-2} \subset \mathrm{int}\, K_{n-1}" /> より <InlineMath math="A_n \subset O_n" /> である。各 <InlineMath math="x \in A_n" /> について <InlineMath math="x \in U_x" /> となる <InlineMath math="U_x \in \mathcal{U}" /> をとると、<InlineMath math="\{U_x \cap O_n\}_{x \in A_n}" /> は <InlineMath math="A_n" /> を覆うので、有限部分族 <InlineMath math="\mathcal{V}_n" /> で <InlineMath math="A_n" /> を覆える。</p>
-                <p className="mt-2"><InlineMath math="\displaystyle \mathcal{V} = \bigcup_n \mathcal{V}_n" /> は <InlineMath math="\mathcal{U}" /> の開細分である。<InlineMath math="x \in X" /> について、<InlineMath math="x \in K_n" /> となる最小の <InlineMath math="n" /> をとると <InlineMath math="x \in A_n" /> であるから、<InlineMath math="\mathcal{V}" /> は <InlineMath math="X" /> を覆う。局所有限性を示す。<InlineMath math="x \in K_{m-1} \subset \mathrm{int}\, K_m" /> となる <InlineMath math="m" /> をとる。<InlineMath math="n \geq m + 2" /> ならば <InlineMath math="O_n \cap K_m = \emptyset" /> であるから、近傍 <InlineMath math="\mathrm{int}\, K_m" /> と交わりうるのは <InlineMath math="\mathcal{V}_1, \dots, \mathcal{V}_{m+1}" /> の元だけであり、それらは有限個である。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                この定理から、ユークリッド空間がパラコンパクトであることが確かめられます。
-            </p>
-
-            <ContentBox type="example" title="Example 7.8-4 (ユークリッド空間とその開集合)">
-                <p><InlineMath math="\mathbb{R}^n" /> は局所コンパクト（Example 7.7-1）で、第2可算公理を満たし（Example 1.3-5）、ハウスドルフである。Theorem 7.8-1 より <InlineMath math="\mathbb{R}^n" /> はパラコンパクトである。</p>
-                <p className="mt-2"><InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="W" /> もパラコンパクトである。<InlineMath math="x \in W" /> について <InlineMath math="\overline{B(x, 2\varepsilon)} \subset W" /> となる <InlineMath math="\varepsilon > 0" /> をとると、<InlineMath math="x \in B(x, \varepsilon) \subset \overline{B(x, \varepsilon)}" /> であり、閉球 <InlineMath math="\overline{B(x, \varepsilon)}" /> はコンパクトであるから（Theorem 7.5-1）、<InlineMath math="W" /> は局所コンパクトである。第2可算公理とハウスドルフ性は部分空間に遺伝する（Proposition 5.1-5）。</p>
-            </ContentBox>
-
-            <p>
-                次に、パラコンパクト性が強い分離性をもたらすことを示します。§7.2 でコンパクト・ハウスドルフ空間が正規であることを見ましたが（Corollary 7.2-1）、同じ結論がパラコンパクト空間でも成り立ちます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.8-2 (パラコンパクト空間の正規性)">
-                <p>パラコンパクト空間は正則であり、さらに正規である。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>次の主張を示す。「<InlineMath math="E, F" /> を交わらない閉集合とし、各 <InlineMath math="y \in F" /> について、<InlineMath math="y \in U_y" /> かつ <InlineMath math="\overline{U_y} \cap E = \emptyset" /> をみたす開集合 <InlineMath math="U_y" /> があるとする。このとき、<InlineMath math="E" /> と <InlineMath math="F" /> は交わらない開集合で分離できる。」</p>
-                <p className="mt-2">主張の証明：<InlineMath math="\{U_y\}_{y \in F} \cup \{X \setminus F\}" /> は開被覆であるから、局所有限な開細分 <InlineMath math="\mathcal{V}" /> がある。<InlineMath math="F" /> と交わる <InlineMath math="V \in \mathcal{V}" /> 全体を <InlineMath math="\mathcal{V}_F" /> とする。<InlineMath math="V \in \mathcal{V}_F" /> は <InlineMath math="X \setminus F" /> に含まれないので、ある <InlineMath math="U_y" /> に含まれ、<InlineMath math="\overline{V} \cap E = \emptyset" /> である。<InlineMath math="W = \bigcup \mathcal{V}_F" /> は <InlineMath math="F" /> を含む開集合である。<InlineMath math="\mathcal{V}_F" /> は局所有限であるから、Lemma 7.8-1 より</p>
-                <BlockMath math="\overline{W} = \bigcup_{V \in \mathcal{V}_F} \overline{V}" />
-                <p className="mt-2">であり、<InlineMath math="\overline{W} \cap E = \emptyset" /> である。よって <InlineMath math="X \setminus \overline{W}" /> と <InlineMath math="W" /> は、それぞれ <InlineMath math="E" />、<InlineMath math="F" /> を含む交わらない開集合である。</p>
-                <p className="mt-2">正則性：点 <InlineMath math="x" /> と <InlineMath math="x \notin F" /> をみたす閉集合 <InlineMath math="F" /> をとり、<InlineMath math="E = \{x\}" /> とする（ハウスドルフ空間では1点集合は閉集合である）。各 <InlineMath math="y \in F" /> について、ハウスドルフ性より <InlineMath math="x \in O" />、<InlineMath math="y \in U_y" />、<InlineMath math="O \cap U_y = \emptyset" /> をみたす開集合がある。<InlineMath math="\overline{U_y} \subset X \setminus O" /> であるから <InlineMath math="x \notin \overline{U_y}" /> であり、主張より <InlineMath math="x" /> と <InlineMath math="F" /> は分離できる。</p>
-                <p className="mt-2">正規性：交わらない閉集合 <InlineMath math="E, F" /> をとる。各 <InlineMath math="y \in F" /> について、正則性より <InlineMath math="E \subset O" />、<InlineMath math="y \in U_y" />、<InlineMath math="O \cap U_y = \emptyset" /> をみたす開集合がある。<InlineMath math="\overline{U_y} \subset X \setminus O" /> であるから <InlineMath math="\overline{U_y} \cap E = \emptyset" /> であり、主張より <InlineMath math="E" /> と <InlineMath math="F" /> は分離できる。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                Theorem 7.8-1 と Theorem 7.8-2 を組み合わせると、具体的な空間の正規性が分かります。
-            </p>
-
-            <ContentBox type="example" title="Example 7.8-5 (ユークリッド空間の開集合の正規性)">
-                <p>Example 7.8-4 より、<InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="W" /> はパラコンパクトである。Theorem 7.8-2 より <InlineMath math="W" /> は正規であり、ウリゾーンの補題（Lemma 6.4-1）より、<InlineMath math="W" /> の交わらない閉集合は連続関数で分離できる。たとえば <InlineMath math="W = \mathbb{R}^2 \setminus \{0\}" /> において、閉集合 <InlineMath math="\{ |x| \le 1/2 \} \cap W" /> と <InlineMath math="\{ |x| \ge 2 \}" /> は交わらないので、連続関数で分離できる。</p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">1の分割</h2>
-
-            <p>
-                局所有限な開被覆の各開集合の上に関数を作り、それらを足し合わせて全体の関数を作るために、「足すと 1 になる関数の族」を用意します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 7.8-3 (台・1の分割)">
-                <p>(1) 関数 <InlineMath math="f: X \to \mathbb{R}" /> の<b>台（support）</b>を、<InlineMath math="\mathrm{supp}\, f = \overline{\{ x \in X \mid f(x) \neq 0 \}}" /> と定める。</p>
-                <p className="mt-2">(2) 連続関数の族 <InlineMath math="\{\varphi_\lambda: X \to [0, 1]\}_{\lambda \in \Lambda}" /> が<b>1の分割（partition of unity）</b>であるとは、台の族 <InlineMath math="\{\mathrm{supp}\, \varphi_\lambda\}" /> が局所有限であり、各点 <InlineMath math="x" /> で次が成り立つことをいう（局所有限性より、左辺は有限和である）。</p>
-                <BlockMath math="\sum_{\lambda \in \Lambda} \varphi_\lambda(x) = 1" />
-                <p className="mt-2">(3) 開被覆 <InlineMath math="\mathcal{U}" /> について、各 <InlineMath math="\mathrm{supp}\, \varphi_\lambda" /> が <InlineMath math="\mathcal{U}" /> のある元に含まれるとき、1の分割は <InlineMath math="\mathcal{U}" /> に<b>従属する（subordinate to）</b>という。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.8-6 (実数直線上の山形関数)">
-                <p><InlineMath math="n \in \mathbb{Z}" /> について <InlineMath math="\varphi_n(x) = \max\{0,\ 1 - |x - n|\}" /> とおく。<InlineMath math="\mathrm{supp}\, \varphi_n = [n - 1, n + 1]" /> であり、Example 7.8-1 と同様にこの族は局所有限である。<InlineMath math="x \in [n, n + 1]" /> のとき、0 でない可能性があるのは <InlineMath math="\varphi_n" /> と <InlineMath math="\varphi_{n+1}" /> だけであり、</p>
-                <BlockMath math="\varphi_n(x) + \varphi_{n+1}(x) = (1 - (x - n)) + (x - n) = 1" />
-                <p className="mt-2">である。よって <InlineMath math="\{\varphi_n\}" /> は1の分割であり、<InlineMath math="[n - 1, n + 1] \subset (n - 2, n + 2)" /> より開被覆 <InlineMath math="\{(n - 2, n + 2)\}_{n \in \mathbb{Z}}" /> に従属する。</p>
-            </ContentBox>
-
-            <p>
-                1の分割を構成するには、ウリゾーンの補題（Lemma 6.4-1）で「1 になる集合」と「0 になる集合」を指定する必要があります。そのために、開被覆の各元を少しずつ縮めても被覆のままにできることを示します。
-            </p>
-
-            <ContentBox type="lemma" title="Lemma 7.8-2 (縮小補題)">
-                <p>正規空間 <InlineMath math="X" /> の局所有限な開被覆 <InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> に対し、<InlineMath math="\overline{V_\lambda} \subset U_\lambda" />（<InlineMath math="\lambda \in \Lambda" />）をみたす開被覆 <InlineMath math="\{V_\lambda\}_{\lambda \in \Lambda}" /> が存在する。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\Gamma \subset \Lambda" /> と開集合の族 <InlineMath math="\{V_\lambda\}_{\lambda \in \Gamma}" /> の組で、<InlineMath math="\overline{V_\lambda} \subset U_\lambda" />（<InlineMath math="\lambda \in \Gamma" />）をみたし、<InlineMath math="\{V_\lambda\}_{\lambda \in \Gamma} \cup \{U_\lambda\}_{\lambda \in \Lambda \setminus \Gamma}" /> が <InlineMath math="X" /> を覆うものを「部分縮小」とよぶ。<InlineMath math="\Gamma \subset \Gamma'" /> かつ <InlineMath math="\Gamma" /> 上で <InlineMath math="V" /> が一致するとき、<InlineMath math="(\Gamma, V) \le (\Gamma', V')" /> と順序を入れる。<InlineMath math="\Gamma = \emptyset" /> は部分縮小であるから、全体は空でない。</p>
-                <p className="mt-2">鎖 <InlineMath math="\{(\Gamma_i, V^i)\}" /> について、<InlineMath math="\displaystyle \Gamma^* = \bigcup_i \Gamma_i" /> とし、<InlineMath math="\lambda \in \Gamma_i" /> のとき <InlineMath math="V_\lambda = V^i_\lambda" /> と定める（鎖であるから矛盾なく定まる）。これが被覆であることを示す。<InlineMath math="x \in X" /> をとる。局所有限性より、<InlineMath math="x" /> を含む <InlineMath math="U_\lambda" /> は有限個 <InlineMath math="U_{\lambda_1}, \dots, U_{\lambda_k}" /> である。ある <InlineMath math="\lambda_j \notin \Gamma^*" /> ならば、<InlineMath math="x \in U_{\lambda_j}" /> は族に含まれる。すべての <InlineMath math="\lambda_j \in \Gamma^*" /> ならば、鎖の性質から <InlineMath math="\lambda_1, \dots, \lambda_k \in \Gamma_i" /> となる <InlineMath math="i" /> がある。<InlineMath math="(\Gamma_i, V^i)" /> は部分縮小であり、<InlineMath math="\lambda \notin \Gamma_i" /> ならば <InlineMath math="x \notin U_\lambda" /> であるから、<InlineMath math="x \in V^i_\lambda = V_\lambda" /> となる <InlineMath math="\lambda \in \Gamma_i" /> がある。よって <InlineMath math="(\Gamma^*, V)" /> は鎖の上界であり、ツォルンの補題より極大な部分縮小 <InlineMath math="(\Gamma, V)" /> が存在する。</p>
-                <p className="mt-2"><InlineMath math="\Gamma = \Lambda" /> を示す。<InlineMath math="\mu \notin \Gamma" /> があるとし、</p>
-                <BlockMath math="C = X \setminus \Bigl( \bigcup_{\lambda \in \Gamma} V_\lambda \cup \bigcup_{\lambda \notin \Gamma,\, \lambda \neq \mu} U_\lambda \Bigr)" />
-                <p className="mt-2">とおく。<InlineMath math="C" /> は閉集合であり、被覆の条件より <InlineMath math="C \subset U_\mu" /> である。交わらない閉集合 <InlineMath math="C" /> と <InlineMath math="X \setminus U_\mu" /> に正規性を用いると、<InlineMath math="C \subset V_\mu" />、<InlineMath math="X \setminus U_\mu \subset O" />、<InlineMath math="V_\mu \cap O = \emptyset" /> をみたす開集合がとれ、<InlineMath math="\overline{V_\mu} \subset X \setminus O \subset U_\mu" /> である。<InlineMath math="(\Gamma \cup \{\mu\}, V)" /> は部分縮小となり、極大性に矛盾する。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                縮小補題とウリゾーンの補題を組み合わせると、1の分割の存在が示せます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.8-3 (1の分割の存在)">
-                <p>パラコンパクト空間 <InlineMath math="X" /> の任意の開被覆 <InlineMath math="\mathcal{U}" /> に対し、<InlineMath math="\mathcal{U}" /> に従属する1の分割が存在する。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathcal{U}" /> の局所有限な開細分 <InlineMath math="\{U_\lambda\}_{\lambda \in \Lambda}" /> をとる。Theorem 7.8-2 より <InlineMath math="X" /> は正規である。Lemma 7.8-2 を2回用いて、<InlineMath math="\overline{V_\lambda} \subset U_\lambda" /> をみたす開被覆 <InlineMath math="\{V_\lambda\}" /> と、<InlineMath math="\overline{W_\lambda} \subset V_\lambda" /> をみたす開被覆 <InlineMath math="\{W_\lambda\}" /> をとる（<InlineMath math="V_\lambda \subset U_\lambda" /> より <InlineMath math="\{V_\lambda\}" /> も局所有限である）。</p>
-                <p className="mt-2">交わらない閉集合 <InlineMath math="\overline{W_\lambda}" /> と <InlineMath math="X \setminus V_\lambda" /> にウリゾーンの補題（Lemma 6.4-1）を用いて、<InlineMath math="\overline{W_\lambda}" /> 上で 1、<InlineMath math="X \setminus V_\lambda" /> 上で 0 となる連続関数 <InlineMath math="f_\lambda: X \to [0, 1]" /> をとる。<InlineMath math="\{f_\lambda \neq 0\} \subset V_\lambda" /> であるから <InlineMath math="\mathrm{supp}\, f_\lambda \subset \overline{V_\lambda} \subset U_\lambda" /> であり、<InlineMath math="\{U_\lambda\}" /> の局所有限性から台の族も局所有限である。</p>
-                <p className="mt-2"><InlineMath math="\displaystyle f = \sum_\lambda f_\lambda" /> とおく。各点 <InlineMath math="x" /> は、有限個の台としか交わらない開近傍 <InlineMath math="N" /> をもち、<InlineMath math="N" /> 上で <InlineMath math="f" /> は有限個の連続関数の和に等しいので連続である。各点の開近傍上で連続な関数は連続であるから、<InlineMath math="f" /> は連続である。また <InlineMath math="\{W_\lambda\}" /> は被覆であるから、<InlineMath math="x \in W_\lambda" /> となる <InlineMath math="\lambda" /> について <InlineMath math="f(x) \ge f_\lambda(x) = 1" /> である。</p>
-                <p className="mt-2"><InlineMath math="\varphi_\lambda = f_\lambda / f" /> とおくと、<InlineMath math="\varphi_\lambda" /> は連続で値は <InlineMath math="[0, 1]" /> に入り、<InlineMath math="\mathrm{supp}\, \varphi_\lambda = \mathrm{supp}\, f_\lambda" /> は <InlineMath math="\mathcal{U}" /> のある元に含まれ、<InlineMath math="\displaystyle \sum_\lambda \varphi_\lambda = f / f = 1" /> である。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                定理の構成を、実数直線の2つの開集合からなる被覆で具体的に確かめます。
-            </p>
-
-            <ContentBox type="example" title="Example 7.8-7 (2つの開集合に従属する1の分割)">
-                <p><InlineMath math="\mathbb{R}" /> の開被覆 <InlineMath math="\{ (-\infty, 1),\ (0, \infty) \}" /> を考える。</p>
-                <BlockMath math="\varphi_1(x) = \begin{cases} 1 & (x \le 1/3) \\ 2 - 3x & (1/3 < x < 2/3) \\ 0 & (x \ge 2/3) \end{cases}" />
-                <p className="mt-2">とし、<InlineMath math="\varphi_2 = 1 - \varphi_1" /> とおく。<InlineMath math="\varphi_1, \varphi_2" /> は連続で値は <InlineMath math="[0, 1]" /> に入り、和は 1 である。台は</p>
-                <BlockMath math="\begin{aligned} \mathrm{supp}\, \varphi_1 &= (-\infty, 2/3] \subset (-\infty, 1), \\ \mathrm{supp}\, \varphi_2 &= [1/3, \infty) \subset (0, \infty) \end{aligned}" />
-                <p className="mt-2">であるから、<InlineMath math="\{\varphi_1, \varphi_2\}" /> はこの被覆に従属する1の分割である。</p>
-            </ContentBox>
-
-            <p>
-                ここで学んだ道具が、後の分野でどのように使われるかを見ておきます。
-            </p>
-
-            <ContentBox type="remark" title="多様体論・距離空間との関係">
+            <ContentBox type="definition" title="Definition 7.8-1 (局所コンパクト空間)">
                 <p>
-                    4-6 多様体論で扱う多様体は、局所的にユークリッド空間と同相で、第2可算公理を満たすハウスドルフ空間です。局所コンパクトでもあるので、Theorem 7.8-1 よりパラコンパクトであり、1の分割が存在します。多様体論では、なめらかな関数による1の分割を用いて、リーマン計量の存在や微分形式の積分の定義を、局所的な構成の貼り合わせとして与えます。
+                    ハウスドルフ空間 <InlineMath math="X" /> が<strong>局所コンパクト (Locally compact)</strong> であるとは、
+                    すべての点 <InlineMath math="x \in X" /> がコンパクトな近傍を持つことをいう。
                 </p>
                 <p className="mt-2">
-                    また、すべての距離空間はパラコンパクトであることが知られています（A. H. ストーン、1948年）。第2可算公理を仮定しない場合の証明はより難しく、本サイトでは扱いません。
+                    すなわち、あるコンパクト集合 <InlineMath math="K \subset X" /> と開集合 <InlineMath math="U \subset X" /> が存在して、
+                    <BlockMath math="x \in U \subset K" />
+                    を満たす。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.8-1 (局所コンパクト空間の例)">
+                <p>(1) コンパクト・ハウスドルフ空間 <InlineMath math="X" /> は局所コンパクトである。<InlineMath math="x \in X" /> について <InlineMath math="x \in U = X \subset K = X" /> とすればよい。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathbb{R}^n" /> は局所コンパクトである。<InlineMath math="x" /> を中心とする半径 <InlineMath math="1" /> の開球 <InlineMath math="U" /> は、閉球 <InlineMath math="K" /> に含まれ、<InlineMath math="K" /> は有界閉集合であるからコンパクトである（Theorem 7.5-1）。</p>
+                <p className="mt-2">(3) 離散空間は局所コンパクトである。<InlineMath math="x \in \{x\} \subset \{x\}" /> であり、一点集合はコンパクトである。</p>
+                <p className="mt-2">(4) <InlineMath math="\mathbb{Q}" />（相対位相）は局所コンパクトでない。<InlineMath math="0 \in U \subset K" /> をみたすコンパクト集合 <InlineMath math="K \subset \mathbb{Q}" /> があったとする。<InlineMath math="K" /> は <InlineMath math="\mathbb{R}" /> でもコンパクトであるから、<InlineMath math="\mathbb{R}" /> の閉集合である（Theorem 7.2-2）。ところが <InlineMath math="U" /> は <InlineMath math="0" /> を含む開区間と <InlineMath math="\mathbb{Q}" /> の共通部分 <InlineMath math="(-\varepsilon, \varepsilon) \cap \mathbb{Q}" /> を含み、これは <InlineMath math="(-\varepsilon, \varepsilon)" /> で稠密であるから、<InlineMath math="K" /> の閉包は <InlineMath math="(-\varepsilon, \varepsilon)" /> を含む。<InlineMath math="K" /> は閉集合なので <InlineMath math="(-\varepsilon, \varepsilon) \subset K \subset \mathbb{Q}" /> となり、矛盾する。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">Alexandroff の 1 点コンパクト化</h2>
+
+            <p>
+                局所コンパクトだがコンパクトでない空間に、仮想的な「1点」を付け加えることで、全体をコンパクトにすることができます。
+            </p>
+
+            <ContentBox type="definition" title="Definition 7.8-2 (1 点コンパクト化)">
+                <p><InlineMath math="X" /> をコンパクトでない局所コンパクト・ハウスドルフ空間とする。<InlineMath math="X" /> に新しい点 <InlineMath math="\infty" />（無限遠点）を付け加えた集合 <InlineMath math="X^* = X \cup \{\infty\}" /> 上に、次の集合族を開集合系とする位相を定める。</p>
+                <BlockMath math="\mathcal{O}^* = \mathcal{O}_X \cup \{ X^* \setminus K \mid K \subset X \text{ はコンパクト} \}" />
+                <p className="mt-2">この位相空間 <InlineMath math="X^*" /> を <InlineMath math="X" /> の <b>1 点コンパクト化（one-point compactification）</b> という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.8-2 (1 点コンパクト化のイメージ)">
+                <p>実数直線 <InlineMath math="\mathbb{R}" /> の 1 点コンパクト化 <InlineMath math="\mathbb{R}^* = \mathbb{R} \cup \{\infty\}" /> を考える。コンパクト集合 <InlineMath math="K" /> は有界閉集合であるから、<InlineMath math="\infty" /> を含む開集合は、<InlineMath math="M > 0" /> について <InlineMath math="(-\infty, -M) \cup (M, \infty) \cup \{\infty\}" /> を含む（<InlineMath math="K \subset [-M, M]" /> となるため）。したがって、<InlineMath math="\infty" /> の近傍は、プラス方向とマイナス方向の両方の「無限遠」を含む。これにより、直線の両端を1点 <InlineMath math="\infty" /> でつないだ円周のような空間が得られる（Example 7.8-3）。</p>
+            </ContentBox>
+
+
+            <p>
+                1 点コンパクト化の性質を、次の命題にまとめます。
+            </p>
+            <ContentBox type="proposition" title="Proposition 7.8-1 (コンパクト化の性質)">
+                <p><InlineMath math="X" /> を局所コンパクト・ハウスドルフ空間でコンパクトでないものとし、<InlineMath math="X^*" /> をその 1 点コンパクト化とする。</p>
+                <p className="mt-2">(1) <InlineMath math="\mathcal{O}^*" /> は <InlineMath math="X^*" /> の位相であり、<InlineMath math="X" /> はその開部分空間で、相対位相は <InlineMath math="X" /> の位相と一致する。</p>
+                <p className="mt-2">(2) <InlineMath math="X^*" /> はコンパクトである。</p>
+                <p className="mt-2">(3) <InlineMath math="X^*" /> はハウスドルフ空間である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 以下では、<InlineMath math="X" /> のコンパクト集合は <InlineMath math="X" /> の閉集合であることを用いる（<InlineMath math="X" /> はハウスドルフ、Theorem 7.2-2）。<InlineMath math="\emptyset \in \mathcal{O}_X" />、<InlineMath math="X^* = X^* \setminus \emptyset" /> である。開集合 <InlineMath math="U_i \in \mathcal{O}_X" /> と、コンパクト集合 <InlineMath math="K_j" /> について、和集合は <InlineMath math="\displaystyle \bigcup U_i \cup \bigcup (X^* \setminus K_j) = X^* \setminus \left( \bigcap_j K_j \setminus \bigcup_i U_i \right)" /> であり、<InlineMath math="\displaystyle \bigcap_j K_j \setminus \bigcup U_i" /> は、コンパクト集合 <InlineMath math="K_{j_0}" /> の閉集合であるからコンパクトである（Proposition 7.2-1）。したがって、これは <InlineMath math="\mathcal{O}^*" /> に属する（<InlineMath math="K_j" /> がなければ <InlineMath math="\mathcal{O}_X" /> に属する）。有限個の共通部分については、<InlineMath math="U \cap U' \in \mathcal{O}_X" />、<InlineMath math="(X^* \setminus K) \cap (X^* \setminus K') = X^* \setminus (K \cup K')" />（<InlineMath math="K \cup K'" /> はコンパクト）、<InlineMath math="U \cap (X^* \setminus K) = U \setminus K = U \cap (X \setminus K) \in \mathcal{O}_X" />（<InlineMath math="K" /> は閉集合）である。よって <InlineMath math="\mathcal{O}^*" /> は位相である。<InlineMath math="X \in \mathcal{O}_X" /> より、<InlineMath math="X" /> は <InlineMath math="X^*" /> の開集合である。<InlineMath math="X^*" /> の開集合と <InlineMath math="X" /> の共通部分は、<InlineMath math="\mathcal{O}_X" /> の元か <InlineMath math="X \setminus K \in \mathcal{O}_X" /> であるから、相対位相は <InlineMath math="\mathcal{O}_X" /> に一致する。</p>
+                <p className="mt-2">(2) <InlineMath math="\mathcal{U}" /> を <InlineMath math="X^*" /> の開被覆とする。<InlineMath math="\infty \in U_\infty" /> をみたす <InlineMath math="U_\infty \in \mathcal{U}" /> をとると、<InlineMath math="U_\infty = X^* \setminus K" />（<InlineMath math="K" /> は <InlineMath math="X" /> のコンパクト集合）の形である。<InlineMath math="\mathcal{U}" /> の元は <InlineMath math="K" /> を覆うので、<InlineMath math="K" /> のコンパクト性（Proposition 7.1-2）より有限個の <InlineMath math="U_1, \dots, U_n" /> で <InlineMath math="K" /> が覆われる。<InlineMath math="U_\infty, U_1, \dots, U_n" /> は <InlineMath math="X^*" /> を覆う有限部分被覆である。</p>
+                <p className="mt-2">(3) 異なる 2 点 <InlineMath math="x, y \in X^*" /> をとる。<InlineMath math="x, y \in X" /> の場合は、<InlineMath math="X" /> のハウスドルフ性により、<InlineMath math="X" /> の開集合（<InlineMath math="X^*" /> の開集合でもある）で分離できる。<InlineMath math="x \in X" />、<InlineMath math="y = \infty" /> の場合は、<InlineMath math="X" /> の局所コンパクト性により <InlineMath math="x \in U \subset K" /> をみたす開集合 <InlineMath math="U" /> とコンパクト集合 <InlineMath math="K" /> がある。<InlineMath math="V = X^* \setminus K" /> は <InlineMath math="\infty" /> を含む開集合であり、<InlineMath math="U \cap V = \emptyset" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">幾何学的な例</h2>
+
+            <p>
+                1 点コンパクト化を幾何学的に捉えると、開いた空間が無限遠点で閉じられる様子がよく分かります。
+            </p>
+
+            <ContentBox type="example" title="Example 7.8-3 (実数直線の 1 点コンパクト化)">
+                <p>実数直線 <InlineMath math="\mathbb{R}" /> の 1 点コンパクト化 <InlineMath math="\mathbb{R}^*" /> は、円周 <InlineMath math="S^1" /> と同相である。<InlineMath math="N = (0, 1) \in S^1" /> とし、<InlineMath math="h: S^1 \setminus \{N\} \to \mathbb{R}" />、<InlineMath math="h(x, y) = x/(1 - y)" />（ステレオ投影）は同相写像である（逆写像は <InlineMath math="t \mapsto (2t/(t^2 + 1), (t^2 - 1)/(t^2 + 1))" />）。<InlineMath math="H: S^1 \to \mathbb{R}^*" /> を、<InlineMath math="H(N) = \infty" />、その他では <InlineMath math="H = h" /> と定める。<InlineMath math="H" /> は全単射である。</p>
+                <p className="mt-2"><InlineMath math="H" /> は連続である。<InlineMath math="S^1 \setminus \{N\}" /> は <InlineMath math="S^1" /> の開集合で、そこで <InlineMath math="H = h" /> は連続である。<InlineMath math="\infty" /> を含む開集合 <InlineMath math="\mathbb{R}^* \setminus K" />（<InlineMath math="K \subset \mathbb{R}" /> はコンパクト）の逆像は <InlineMath math="S^1 \setminus h^{-1}(K)" /> であり、<InlineMath math="h^{-1}(K)" /> はコンパクトであるから <InlineMath math="S^1" /> の閉集合である（Theorem 7.2-1、Theorem 7.2-2）。よって逆像は開集合である。したがって <InlineMath math="H" /> は、コンパクト空間 <InlineMath math="S^1" /> からハウスドルフ空間 <InlineMath math="\mathbb{R}^*" />（Proposition 7.8-1）への連続な全単射であり、Theorem 7.3-2 より同相写像である。</p>
+                <p className="mt-2">同様に、平面 <InlineMath math="\mathbb{R}^2" /> の 1 点コンパクト化は球面 <InlineMath math="S^2" /> と同相になる（証明は同様である）。</p>
+            </ContentBox>
+
+
+            <p>
+                1 点コンパクト化が良い性質をもつためには、局所コンパクト性が必要です。
+            </p>
+            <ContentBox type="remark" title="なぜ局所コンパクト性が必要か">
+                <p>
+                    1 点コンパクト化がハウスドルフ空間になるためには、元の空間が局所コンパクトであることが必要です。
+                    局所コンパクトでない空間（例えば <InlineMath math="\mathbb{Q}" />）を 1 点コンパクト化しようとすると、無限遠点が既存の点ときれいに分離できず、非ハウスドルフな空間になってしまいます。
                 </p>
             </ContentBox>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.8 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>各点の近傍が有限個の元としか交わらない族を局所有限という。局所有限な族では、閉包と和集合が交換できる。</li>
-                    <li>任意の開被覆が局所有限な開細分をもつハウスドルフ空間をパラコンパクトという。コンパクト・ハウスドルフ空間はパラコンパクトである。</li>
-                    <li>局所コンパクトで第2可算公理を満たすハウスドルフ空間（<InlineMath math="\mathbb{R}^n" /> やその開集合）はパラコンパクトである。</li>
-                    <li>パラコンパクト空間は正規であり、任意の開被覆に従属する1の分割をもつ。証明には縮小補題とウリゾーンの補題を用いる。</li>
+                    <li><strong>局所コンパクト</strong>：各点がコンパクトな近傍に囲まれている空間。</li>
+                    <li><strong>1 点コンパクト化</strong>：無限遠点を一つ加えることで空間を閉じる手法。</li>
+                    <li><InlineMath math="\mathbb{R} \to S^1" /> や <InlineMath math="\mathbb{R}^n \to S^n" /> など、開いたユークリッド空間を閉じた多様体に関連付ける強力な手段である。</li>
+                    <li>1 点コンパクト化 <InlineMath math="X^*" /> は、コンパクト・ハウスドルフ空間である。</li>
                 </ul>
             </ContentBox>
         </section>

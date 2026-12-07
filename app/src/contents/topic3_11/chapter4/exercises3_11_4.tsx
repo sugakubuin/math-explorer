@@ -93,11 +93,20 @@ export default function Exercises3_11_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p>4次の交代行列で、<InlineMath math="a_{12} = 2" />、<InlineMath math="a_{13} = 1" />、<InlineMath math="a_{14} = 0" />、<InlineMath math="a_{23} = 1" />、<InlineMath math="a_{24} = 3" />、<InlineMath math="a_{34} = 1" /> であるもののパフィアンと行列式を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>4次のパフィアンの公式（Example 4.5-1）より、次を得る。</p>
+                        <BlockMath math="\mathrm{Pf}(A) = 2 \cdot 1 - 1 \cdot 3 + 0 \cdot 1 = -1" />
+                        <p>Theorem 4.5-2 より <InlineMath math="\det A = (-1)^2 = 1" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="4" number={8}>
+                <ExerciseProblem chapterId="4" number={9}>
                     <p><InlineMath math="V" /> を有限次元ベクトル空間とする。<InlineMath math="v_1, \ldots, v_k \in V" /> が一次独立であるための必要十分条件は <InlineMath math="v_1 \wedge \cdots \wedge v_k \neq 0" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="v_1, \ldots, v_k" /> が一次従属なら、<InlineMath math="v_1 \wedge \cdots \wedge v_k = 0" /> である（Proposition 4.1-2 (3)）。対偶をとれば、<InlineMath math="v_1 \wedge \cdots \wedge v_k \neq 0" /> なら一次独立である。</p>
@@ -106,7 +115,7 @@ export default function Exercises3_11_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={9}>
+                <ExerciseProblem chapterId="4" number={10}>
                     <p><InlineMath math="V" /> を有限次元ベクトル空間、<InlineMath math="v \in V" /> を <InlineMath math="0" /> でないベクトル、<InlineMath math="\omega \in \Lambda^2 V" /> とする。<InlineMath math="v \wedge \omega = 0" /> であるための必要十分条件は、ある <InlineMath math="w \in V" /> により <InlineMath math="\omega = v \wedge w" /> と書けることであることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\omega = v \wedge w" /> なら、<InlineMath math="v \wedge \omega = v \wedge v \wedge w" /> は等しい因子を含むので <InlineMath math="0" /> である（Proposition 4.1-2）。</p>
@@ -119,7 +128,7 @@ export default function Exercises3_11_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={10}>
+                <ExerciseProblem chapterId="4" number={11}>
                     <p><InlineMath math="A" /> を <InlineMath math="m" /> 次正方行列、<InlineMath math="B" /> を <InlineMath math="(n - m)" /> 次正方行列、<InlineMath math="C" /> を <InlineMath math="m \times (n - m)" /> 行列とするとき、</p>
                     <BlockMath math="\det \begin{pmatrix} A & C \\ O & B \end{pmatrix} = \det A \cdot \det B" />
                     <p>が成り立つことを、外積を用いて証明せよ。</p>
@@ -136,6 +145,19 @@ export default function Exercises3_11_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={12}>
+                    <p><InlineMath math="n" /> 次の任意の正方行列 <InlineMath math="C" /> に対し、ブロック行列 <InlineMath math="A = \begin{pmatrix} O & C \\ -{}^t C & O \end{pmatrix}" /> は交代行列である。次を証明せよ。</p>
+                    <BlockMath math="\mathrm{Pf}(A) = (-1)^{n(n-1)/2} \det C" />
+                    <ExerciseSolution>
+                        <p><InlineMath math="\displaystyle \omega_A = \sum_{i,j} c_{ij}\, e_i \wedge e_{n+j}" /> である。<InlineMath math="\displaystyle v_i = \sum_j c_{ij} e_{n+j}" /> とおくと <InlineMath math="\displaystyle \omega_A = \sum_i e_i \wedge v_i" /> となる。</p>
+                        <p>2形式 <InlineMath math="e_i \wedge v_i" /> は互いに可換で、2乗は <InlineMath math="0" /> なので、<InlineMath math="\omega_A^{\wedge n} = n!\, (e_1 \wedge v_1) \wedge \cdots \wedge (e_n \wedge v_n)" /> である。</p>
+                        <p><InlineMath math="e" /> をすべて前に集める並べ替えの符号は <InlineMath math="(-1)^{n(n-1)/2}" /> である。また <InlineMath math="v_1 \wedge \cdots \wedge v_n = \det C \cdot e_{n+1} \wedge \cdots \wedge e_{2n}" /> である。よって次を得る。</p>
+                        <BlockMath math="\frac{\omega_A^{\wedge n}}{n!} = (-1)^{\frac{n(n-1)}{2}} \det C\; e_1 \wedge \cdots \wedge e_{2n}" />
+                        <p>Definition 4.5-1 より主張が従う。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

@@ -5,119 +5,98 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function UniformBoundednessPrinciple() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                「各点ではそれぞれ有限に収まっているのに、空間全体として見ると無限大に発散してしまう」という現象は、解析学において非常に厄介です。しかし、舞台が完備な空間（バナッハ空間）であれば、そのような病的な「点ごとの有限」は「一様な有限（有界）」へ自動的に昇格されるという劇的な定理が存在します。これが「一様有界性定理（別名：バナッハ-スタインハウスの定理）」です。
-            </p>
+            <p className="leading-relaxed">残る3つの基本定理は、完備性を本質的に使います。その源がベールのカテゴリー定理です。本節の一様有界性定理は、「各点ごとに有界」という弱い仮定から、「一様に有界」という強い結論を引き出します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ベールのカテゴリー定理の準備</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベールの定理と一様有界性</h2>
+            <p className="leading-relaxed">ベールのカテゴリー定理（2-5 位相空間論 Theorem 10.6-1）は、完備距離空間が内点をもたない閉集合の可算個の和にはならないことを述べます。言い換えると、閉集合の列が全体を覆えば、どれかは球を含みます。</p>
 
-            <p>
-                この劇的な結果をはじめとして、様々な強力な定理の根拠となるのが、位相空間論における「ベールのカテゴリー定理」です。これは直感的に言えば「完備な空間は中身がスカスカではない（ペラペラの薄い集合をいくら集めても全体を覆い尽くせない）」という事実を述べています。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 4.3-1 (ベールのカテゴリー定理)">
-                <p>
-                    <InlineMath math="X" /> を完備距離空間とする。内部（内点）を持たない閉集合を可算個（無限個だが番号付けできる個数）集めたものを <InlineMath math="\{A_n\}_{n=1}^\infty" /> とすると、その和集合 <InlineMath math="\bigcup_{n=1}^\infty A_n" /> は決して空間 <InlineMath math="X" /> 全体にはならない。言い換えれば、完備距離空間は「第一類集合（やせ細った集合）」の可算和では尽くせない。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.3-1 (一様有界性定理（バナッハ＝スタインハウスの定理）)">
+                <p><InlineMath math="X" /> をバナッハ空間、<InlineMath math="Y" /> をノルム空間、<InlineMath math="\{T_\lambda\}_{\lambda \in \Lambda} \subset B(X,Y)" /> を作用素の族とする。すべての <InlineMath math="x \in X" /> で <InlineMath math="\displaystyle \sup_\lambda \|T_\lambda x\| < \infty" /> ならば、次が成り立つ。</p>
+                <BlockMath math="\sup_{\lambda \in \Lambda} \|T_\lambda\| < \infty" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （背理法による証明概略）<InlineMath math="X = \bigcup_n A_n" /> と仮定する。
-                </p>
-                <p>
-                    <InlineMath math="A_1" /> は内点を持たない閉集合であるため、その外側に必ず点があり、<InlineMath math="A_1" /> と交わらない小さな閉球 <InlineMath math="B_1" /> を作ることができる。<InlineMath math="A_2" /> も内点を持たないので、<InlineMath math="B_1" /> の中から <InlineMath math="A_2" /> を避けるようにさらに小さな閉球 <InlineMath math="B_2 \subset B_1" /> を作ることができる。これを繰り返していくと、半径が <InlineMath math="0" /> に向かって縮小していく「入れ子の閉球列」 <InlineMath math="B_1 \supset B_2 \supset \cdots" /> が構成できる。
-                </p>
-                <p>
-                    空間が完備であるため、カントールの区間縮小法（あるいはコーシー列の完備性）により、すべての閉球に共通して属する点 <InlineMath math="x" /> がただ一つ存在する。しかしこの点 <InlineMath math="x" /> は、構成法からしてどの <InlineMath math="A_n" /> にも属していない。これは <InlineMath math="X = \bigcup A_n" /> という仮定に矛盾する。
-                </p>
+                <p><InlineMath math="n \in \mathbb{N}" /> に対し</p>
+                <BlockMath math="A_n = \bigcap_{\lambda} \{ x \in X \mid \|T_\lambda x\| \le n \}" />
+                <p>とおく。各 <InlineMath math="A_n" /> は閉集合の共通部分なので閉であり、仮定より <InlineMath math="\displaystyle X = \bigcup_n A_n" /> である。ベールの定理より、ある <InlineMath math="A_{n_0}" /> が閉球 <InlineMath math="\overline{B}(x_0, r)" /> を含む。<InlineMath math="\|z\| \le 1" /> ならば <InlineMath math="x_0 \pm rz \in A_{n_0}" /> なので</p>
+                <BlockMath math="\begin{aligned} \|T_\lambda z\| &= \frac{1}{2r}\|T_\lambda(x_0 + rz) - T_\lambda(x_0 - rz)\| \\ &\le \frac{n_0 + n_0}{2r} = \frac{n_0}{r} \end{aligned}" />
+                <p>となる。したがってすべての <InlineMath math="\lambda" /> で <InlineMath math="\|T_\lambda\| \le n_0/r" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この定理は<b>一様有界性原理（uniform boundedness principle）</b>とも呼ばれます。完備性の仮定は外せません。</p>
 
-            <ContentBox type="example" title="Example 4.3-1 (実数と有理数)">
-                <p>
-                    実数全体 <InlineMath math="\mathbb{R}" /> は完備距離空間である。各々の有理数 <InlineMath math="q" /> のみからなる一点集合 <InlineMath math="\{q\}" /> は閉集合であり、内点を持たない。
-                </p>
-                <p>
-                    有理数は可算個存在するため、数え上げて <InlineMath math="\{q_1, q_2, \ldots\}" /> とできる。もし <InlineMath math="\mathbb{R}" /> がペラペラであれば、これらをすべて和集合した <InlineMath math="\cup \{q_n\}" /> で実数全体が覆い尽くせそうだが、ベールのカテゴリー定理により、そのような内点を持たない閉集合の可算和では空間を覆えないことが保証される。よって実数のうち有理数でないもの（無理数）が必ず存在し、むしろそちらの方が位相的に「太い」ことがわかる。
-                </p>
+            <ContentBox type="example" title="Example 4.3-1 (完備でない場合の反例)">
+                <p><InlineMath math="X = c_{00}" />（一様ノルム）で <InlineMath math="T_n x = n x_n" /> とする。各 <InlineMath math="x \in c_{00}" /> は有限個の成分しか <InlineMath math="0" /> でないので <InlineMath math="\displaystyle \sup_n |T_n x| < \infty" /> である。しかし <InlineMath math="\|T_n\| = n" /> は有界でない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">一様有界性定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">応用</h2>
+            <p className="leading-relaxed">第1の応用は、強収束する作用素列の極限が自動的に有界になることです。</p>
 
-            <p>
-                ベールのカテゴリー定理を使って一様有界性定理を証明します。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 4.3-2 (一様有界性定理 / バナッハ-スタインハウス)">
-                <p>
-                    <InlineMath math="X" /> をバナッハ空間、<InlineMath math="Y" /> をノルム空間とする。<InlineMath math="\mathcal{T} = \{T_\alpha\}" /> を、<InlineMath math="X" /> から <InlineMath math="Y" /> への有界線形作用素の族（添字 <InlineMath math="\alpha" /> は非可算でも何でもよい）とする。
-                </p>
-                <p>
-                    もし、すべての固定したベクトル <InlineMath math="x \in X" /> において、
-                </p>
-                <BlockMath math="\sup_{\alpha} \|T_\alpha x\| < \infty" />
-                <p>
-                    が成り立つ（各点で有界である）ならば、作用素ノルムの集合自体が一様に有界となる。すなわち、ある定数 <InlineMath math="C > 0" /> が存在して、すべての <InlineMath math="\alpha" /> に対して
-                </p>
-                <BlockMath math="\|T_\alpha\| \leq C" />
-                <p>
-                    が成り立つ。
-                </p>
+            <ContentBox type="corollary" title="Corollary 4.3-1 (強収束の極限)">
+                <p><InlineMath math="X" /> をバナッハ空間、<InlineMath math="T_n \in B(X,Y)" /> とし、すべての <InlineMath math="x" /> で <InlineMath math="\displaystyle Tx = \lim T_n x" /> が存在するとする。このとき <InlineMath math="\sup\|T_n\| < \infty" />、<InlineMath math="T \in B(X,Y)" /> であり、次が成り立つ。</p>
+                <BlockMath math="\|T\| \le \liminf_{n\to\infty} \|T_n\|" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定理の仮定「各点で有界」は、各点の行き先が <InlineMath math="1" /> 以下か、<InlineMath math="2" /> 以下か、…と分類できることを意味する。そこで、特定の自然数 <InlineMath math="n" /> より行き先が小さくなるベクトルの集合を <InlineMath math="A_n" /> と置く。
-                </p>
-                <BlockMath math="A_n = \{ x \in X \mid \sup_\alpha \|T_\alpha x\| \leq n \}" />
-                <p>
-                    仮定より、どの <InlineMath math="x" /> も行き先は有限なので、必ずどれかの <InlineMath math="A_n" /> に属す。すなわち <InlineMath math="X = \bigcup_n A_n" /> である。また <InlineMath math="T_\alpha" /> の連続性から <InlineMath math="A_n" /> はすべて閉集合である。
-                </p>
-                <p>
-                    <InlineMath math="X" /> はバナッハ空間（完備）であるため、Theorem 4.3-1（ベールのカテゴリー定理）が適用でき、この <InlineMath math="A_n" /> のうちどれか一つは「内点」を持たなければならない。つまり、ある球 <InlineMath math="B(x_0, r) \subset A_{n_0}" /> が存在する。
-                </p>
-                <p>
-                    この球内の任意のベクトル <InlineMath math="x" /> は、どの作用素 <InlineMath math="T_\alpha" /> をかけても長さが <InlineMath math="n_0" /> 以下にしかならない。原点中心の単位球上のベクトル <InlineMath math="z" /> は、この球を用いて <InlineMath math="z = (x - x_0)/r" /> （<InlineMath math="x \in B(x_0, r)" />）と書けるため、線形性からこれに作用素を適用すると
-                </p>
-                <BlockMath math="\begin{aligned}\|T_\alpha z\| &= \frac{1}{r} \|T_\alpha x - T_\alpha x_0\| \\ &\leq \frac{1}{r} (\|T_\alpha x\| + \|T_\alpha x_0\|) \\ &\leq \frac{1}{r} (n_0 + n_0) = \frac{2n_0}{r} \end{aligned}" />
-                <p>
-                    となる。この評価式は <InlineMath math="\alpha" /> に依存しない。よってすべての作用素ノルムは定数 <InlineMath math="2n_0/r" /> で一様に抑えられる。
-                </p>
+                <p>収束列は有界なので各 <InlineMath math="x" /> で <InlineMath math="\displaystyle \sup_n\|T_n x\| < \infty" /> であり、Theorem 4.3-1 より <InlineMath math="\sup\|T_n\| < \infty" /> である。<InlineMath math="T" /> は線形で、<InlineMath math="\displaystyle \|Tx\| = \lim\|T_nx\| \le \liminf\|T_n\|\cdot\|x\|" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">第2の応用は、フーリエ級数の収束に関する有名な結果です。周期 <InlineMath math="2\pi" /> の連続関数の空間を <InlineMath math="C_{\mathrm{per}}" /> とし、一様ノルムを与えます。フーリエ級数の第 <InlineMath math="N" /> 部分和の <InlineMath math="t = 0" /> での値は、ディリクレ核</p>
+            <BlockMath math="D_N(t) = \frac{\sin (N + 1/2)t}{\sin (t/2)}" />
+            <p className="leading-relaxed">を使って <InlineMath math="\displaystyle \varphi_N(f) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t) D_N(t)\,dt" /> と書けます。</p>
 
-            <ContentBox type="example" title="Example 4.3-2 (フーリエ級数の発散への応用)">
-                <p>
-                    一様有界性定理の最も有名な応用の一つが、「連続関数であっても、そのフーリエ級数は特定の点で発散しうる」ことの非構成的な証明である。
-                </p>
-                <p>
-                    関数空間上のフーリエ部分和を計算する操作を作用素 <InlineMath math="S_n" /> と置くと、これ自体は有界線形作用素である。しかし、計算を進めるとこの作用素のノルム <InlineMath math="\|S_n\|" /> （ルベーグ定数と呼ばれるものに一致する）が <InlineMath math="\log n" /> のオーダーで無限大に発散していくことがわかる。
-                </p>
-                <p>
-                    作用素ノルムが一様に有界でないということは、一様有界性定理の対偶により、「各点での有界性」が成立しない点 <InlineMath math="x" /> が存在することを意味する。すなわち、「フーリエ部分和がある点で無限大に発散してしまうような連続関数」が（具体的に形を作らなくても）空間内に必ず存在するということが証明されるのである。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.3-2 (フーリエ級数が発散する連続関数の存在)">
+                <p><InlineMath math="t = 0" /> でフーリエ級数の部分和が有界でない <InlineMath math="f \in C_{\mathrm{per}}" /> が存在する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="完備性の重要性">
-                <p>
-                    前章（Chapter 3）で、強収束するのに一様収束しない作用素の例として、射影作用素や微分作用素などを見ました。しかし一様有界性定理のおかげで、強収束する（各点で値が有界にとどまる）作用素列は、<b>一様収束はしなくても作用素ノルム自体は必ず有界に留まる</b>ことが保証されます。この定理は空間が完備でなければ成り立たないため、バナッハ空間で関数解析を行う最大の理由の一つとなっています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 3.3-1 (1) の証明と同じ近似により</p>
+                <BlockMath math="\|\varphi_N\| = \frac{1}{2\pi}\int_{-\pi}^{\pi} |D_N(t)|\,dt" />
+                <p>である。<InlineMath math="|\sin(t/2)| \le |t|/2" /> と偶関数性、変数変換 <InlineMath math="u = (N+1/2)t" /> により</p>
+                <BlockMath math="\begin{aligned} \|\varphi_N\| &\ge \frac{2}{\pi}\int_0^{\pi} \frac{|\sin(N+1/2)t|}{t}\,dt \\ &= \frac{2}{\pi}\int_0^{(N+1/2)\pi} \frac{|\sin u|}{u}\,du \\ &\ge \frac{2}{\pi}\sum_{k=1}^{N} \frac{2}{k\pi} \end{aligned}" />
+                <p>となる。最後は区間 <InlineMath math="[(k-1)\pi, k\pi]" /> で <InlineMath math="1/u \ge 1/(k\pi)" /> と <InlineMath math="\int |\sin u| = 2" /> を使った。右辺は <InlineMath math="N \to \infty" /> で発散する。したがって <InlineMath math="\displaystyle \sup_N \|\varphi_N\| = \infty" /> であり、Theorem 4.3-1 の対偶より、<InlineMath math="\displaystyle \sup_N |\varphi_N(f)| = \infty" /> となる <InlineMath math="f \in C_{\mathrm{per}}" /> がある。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">この証明は、そのような関数が存在することを示すだけで、具体的な式は与えません。第3の応用は、弱い意味の有界性です。</p>
+
+            <ContentBox type="corollary" title="Corollary 4.3-2 (弱有界集合は有界)">
+                <p><InlineMath math="X" /> をノルム空間、<InlineMath math="A \subset X" /> とする。すべての <InlineMath math="F \in X^*" /> で <InlineMath math="\displaystyle \sup_{a \in A}|F(a)| < \infty" /> ならば、<InlineMath math="A" /> はノルムで有界である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a \in A" /> に対し <InlineMath math="J_a : X^* \to \mathbb{K}" /> を <InlineMath math="J_a F = F(a)" /> と定める。Corollary 4.2-1 (2) より <InlineMath math="\|J_a\| = \|a\|" /> である。<InlineMath math="X^*" /> はバナッハ空間（Theorem 3.2-1）で、仮定は族 <InlineMath math="\{J_a\}" /> の各点有界性である。Theorem 4.3-1 より <InlineMath math="\displaystyle \sup_{a}\|a\| < \infty" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、数列の和の収束性を調べる問題に使ってみます。</p>
+
+            <ContentBox type="example" title="Example 4.3-2 (定理の使い方)">
+                <p>数列 <InlineMath math="(a_n)" /> が、すべての <InlineMath math="x \in \ell^2" /> で <InlineMath math="\displaystyle \sum a_n x_n" /> が収束するという性質をもつとする。<InlineMath math="\displaystyle \varphi_N(x) = \sum_{n \le N} a_n x_n" /> は有界で <InlineMath math="\displaystyle \|\varphi_N\| = (\sum_{n\le N}|a_n|^2)^{1/2}" /> である。各点収束するので Corollary 4.3-1 より <InlineMath math="\sup\|\varphi_N\| < \infty" /> となり、<InlineMath math="(a_n) \in \ell^2" /> が従う。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="特異性の凝集">
+                <p>一様有界性定理の対偶は、「ノルムが非有界な作用素列に対して、値が発散する点がある」という形です。ベールの定理を使うと、そのような点は例外ではなく、可算個の閉じた薄い集合を除くほとんどすべて（位相的な意味で）を占めることもわかります。この現象は特異性の凝集と呼ばれます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ベールのカテゴリー定理は、完備な空間がペラペラな閉集合の集まりでは覆い尽くせないという位相的な余裕を保証する（Theorem 4.3-1）。</li>
-                    <li>一様有界性定理は、バナッハ空間上で「各点で有界」な作用素の族が、実は空間全体で「一様に有界」のノルムを持つことを保証する（Theorem 4.3-2）。</li>
-                    <li>この定理は対偶をとることで、フーリエ級数のような関数の発散の存在証明など、解析学の多くの難問をエレガントに解決するツールとして働く。</li>
+                    <li>バナッハ空間上の作用素族は、各点で有界なら作用素ノルムが一様に有界である（Theorem 4.3-1）。</li>
+                    <li>強収束の極限は有界作用素になる（Corollary 4.3-1）。</li>
+                    <li>フーリエ級数が1点で発散する連続関数が存在する（Theorem 4.3-2）。</li>
+                    <li>すべての汎関数で有界な集合は、ノルム有界である（Corollary 4.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

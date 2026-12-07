@@ -2,159 +2,120 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function OrthogonalProjectionAndDirectSum() {
+export default function OrthogonalDecomposition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で証明した閉部分空間に対する最近傍点の定理を用いることで、ヒルベルト空間全体を「ある閉部分空間」と「その直交補空間」に、きれいに分解することができます。この性質を直交直和分解とよびます。
-            </p>
+            <p className="leading-relaxed">射影定理を閉部分空間に適用すると、残差が部分空間に直交することがわかります。その結果、ヒルベルト空間はどの閉部分空間とその直交補空間の直和にも分解できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">直交直和分解</h2>
-
-            <p>
-                直交補空間の強力さは、それが常に空間全体を補完する「パズルのもう一つのピース」になる点にあります。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">直交分解定理</h2>
+            <p className="leading-relaxed">部分空間は凸なので、前節の定理が使えます。</p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (直交分解定理)">
-                <p>
-                    <InlineMath math="H" /> をヒルベルト空間とし、<InlineMath math="M" /> を <InlineMath math="H" /> の閉部分空間とする。このとき、<InlineMath math="H" /> は <InlineMath math="M" /> と <InlineMath math="M^\perp" /> の直交直和となる。<br />
-                    すなわち、<InlineMath math="H = M \oplus M^\perp" /> が成り立ち、任意の <InlineMath math="x \in H" /> は
-                </p>
-                <BlockMath math="x = m + m' \quad (m \in M,\; m' \in M^\perp)" />
-                <p>
-                    の形に一意に分解される。
-                </p>
+                <p><InlineMath math="M" /> をヒルベルト空間 <InlineMath math="H" /> の閉部分空間とする。任意の <InlineMath math="x \in H" /> は</p>
+                <BlockMath math="x = m + n \quad (m \in M,\ n \in M^\perp)" />
+                <p>の形にただ1通りに表される。ここで</p>
+                <BlockMath math="m = P_M x" />
+                <p>である。</p>
             </ContentBox>
 
-            <p>
-                この分解の存在と一意性は、前節で学んだ「最近傍点（射影の足）」を起点として証明されます。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    存在を示す。任意の <InlineMath math="x \in H" /> に対して、前節の Corollary 7.1-1 より、<InlineMath math="M" /> 内への最近傍点 <InlineMath math="m_0 \in M" /> を取ると、<InlineMath math="x - m_0 \in M^\perp" /> であった。そこで、
-                </p>
-                <BlockMath math="m = m_0, \quad m' = x - m_0" />
-                <p>
-                    とおけば、<InlineMath math="m \in M" /> および <InlineMath math="m' \in M^\perp" /> であり、<InlineMath math="x = m + m'" /> と書くことができる。<br />
-                    次に一意性を示す。<InlineMath math="x = m_1 + m_1' = m_2 + m_2'" /> と2通りに分解できたとする。<br />
-                    式を変形すると、<InlineMath math="m_1 - m_2 = m_2' - m_1'" /> となる。左辺は <InlineMath math="M" /> の元であり、右辺は <InlineMath math="M^\perp" /> の元である。したがって、このベクトルは <InlineMath math="M \cap M^\perp" /> に属する。<br />
-                    もし <InlineMath math="v \in M \cap M^\perp" /> とすると、自分自身と直交するため <InlineMath math="\langle v, v \rangle = 0" /> となり、<InlineMath math="v = 0" /> である。よって <InlineMath math="m_1 - m_2 = 0" /> かつ <InlineMath math="m_2' - m_1' = 0" /> となり、分解は一意である。
-                </p>
+                <p><InlineMath math="m = P_M x" />、<InlineMath math="n = x - m" /> とする。任意の <InlineMath math="y \in M" /> とスカラー <InlineMath math="\alpha" /> に対し <InlineMath math="m + \alpha y \in M" /> なので、Theorem 7.1-2 より <InlineMath math="\mathrm{Re}\,\langle n, \alpha y\rangle \le 0" /> である。<InlineMath math="\alpha = \langle n, y\rangle" /> とすると <InlineMath math="\mathrm{Re}\,\langle n, \alpha y\rangle = |\langle n,y\rangle|^2" /> となるので、<InlineMath math="\langle n, y\rangle = 0" /> である。一意性は、<InlineMath math="m + n = m' + n'" /> ならば <InlineMath math="m - m' = n' - n \in M \cap M^\perp = \{0\}" /> であることによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">このとき <InlineMath math="H" /> は <InlineMath math="M" /> と <InlineMath math="M^\perp" /> の<b>直交直和（orthogonal direct sum）</b>であるといい、<InlineMath math="H = M \oplus M^\perp" /> と書きます。</p>
 
-            <p>
-                無限次元の数列空間において、直交分解がどのように機能するかを具体的な例で確認しましょう。
-            </p>
+            <ContentBox type="example" title="Example 7.2-1 (定数と平均0の分解)">
+                <p><InlineMath math="H = L^2(0,1)" />、<InlineMath math="M" /> を定数関数の空間とする。<InlineMath math="\displaystyle M^\perp = \{g \mid \int_0^1 g = 0\}" /> であり、分解は</p>
+                <BlockMath math="f = \int_0^1 f\,dt + \Bigl(f - \int_0^1 f\,dt\Bigr)" />
+                <p>である。<InlineMath math="f(t) = t" /> では <InlineMath math="t = \tfrac12 + (t - \tfrac12)" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">分解定理から、直交補空間を2回とる操作の結果がわかります。</p>
 
-            <ContentBox type="example" title="Example 7.2-1">
-                <p>
-                    空間 <InlineMath math="\ell^2" /> において、第3成分以降がすべてゼロであるような元のなす集合を <InlineMath math="M = \{x \in \ell^2 \mid x_n = 0 \ (n \geq 3)\}" /> とおく。これは有限次元（2次元）であるため閉部分空間である。
-                </p>
-                <p>
-                    このとき直交補空間は <InlineMath math="M^\perp = \{x \in \ell^2 \mid x_1 = x_2 = 0\}" /> となる。<br />
-                    任意のベクトル <InlineMath math="x = (1, 2, 3, 4, \dots) \in \ell^2" /> は、直交分解定理に従って
-                </p>
-                <BlockMath math="x = (1, 2, 0, 0, \ldots) + (0, 0, 3, 4, \ldots)" />
-                <p>
-                    のように、<InlineMath math="m = (1, 2, 0, 0, \ldots) \in M" /> と <InlineMath math="m' = (0, 0, 3, 4, \ldots) \in M^\perp" /> の和として一意に表現される。
-                </p>
+            <ContentBox type="corollary" title="Corollary 7.2-1 (二重直交補空間)">
+                <p>部分集合 <InlineMath math="S \subset H" /> に対し、<InlineMath math="(S^\perp)^\perp" /> は <InlineMath math="S" /> の張る部分空間の閉包 <InlineMath math="E" /> に一致する。とくに <InlineMath math="S" /> の張る部分空間が稠密であることは <InlineMath math="S^\perp = \{0\}" /> と同値である。</p>
             </ContentBox>
 
-            <p>
-                この分解における第一の成分 <InlineMath math="m" /> を取り出す操作は、空間全体において線形写像を定めます。これを直交射影と呼びます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Proposition 6.4-2 より <InlineMath math="S^\perp = E^\perp" /> であり、<InlineMath math="E \subset (E^\perp)^\perp" /> である。<InlineMath math="x \in (E^\perp)^\perp" /> を <InlineMath math="x = m + n" />（<InlineMath math="m \in E" />、<InlineMath math="n \in E^\perp" />）と分解すると、<InlineMath math="n = x - m \in (E^\perp)^\perp" /> である。よって <InlineMath math="n" /> は自分自身と直交し、<InlineMath math="n = 0" />、<InlineMath math="x = m \in E" /> となる。後半は、<InlineMath math="E = H" /> と <InlineMath math="E^\perp = \{0\}" /> の同値性による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この稠密性の判定法は、次節以降でくり返し使います。</p>
+
+            <ContentBox type="example" title="Example 7.2-2 (稠密性の判定)">
+                <p><InlineMath math="\ell^2" /> で <InlineMath math="v_n = e_n - e_{n+1}" /> の張る空間は稠密である。<InlineMath math="y \perp v_n" /> ならば <InlineMath math="y_n = y_{n+1}" /> となり、<InlineMath math="y" /> は定数列になる。<InlineMath math="\ell^2" /> の定数列は <InlineMath math="0" /> だけである。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">直交射影の性質</h2>
+            <p className="leading-relaxed">分解の <InlineMath math="M" /> 成分をとる写像は線形になります。一般の凸集合への射影は線形ではないので、これは部分空間に特有の性質です。</p>
 
-            <p>
-                直交分解から定まる射影作用素の代数的特性を確認します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 7.2-1 (直交射影)">
-                <p>
-                    閉部分空間 <InlineMath math="M" /> による直交分解 <InlineMath math="x = m + m'" /> が与えられたとき、各 <InlineMath math="x" /> に対して <InlineMath math="m" /> を対応させる写像 <InlineMath math="P_M : H \to M \subset H" /> を、<InlineMath math="M" /> への<b>直交射影作用素（orthogonal projection operator）</b>という。<br />
-                    （すなわち、<InlineMath math="P_M x = m" /> である）
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.2-2 (直交射影の基本性質)">
+                <p><InlineMath math="M \ne \{0\}" /> を閉部分空間とし、<InlineMath math="P = P_M" /> とする。<InlineMath math="P" /> は有界線形作用素で、次が成り立つ。</p>
+                <p>(1)</p>
+                <BlockMath math="\begin{aligned} &P^2 = P, \\ &\|P\| = 1 \end{aligned}" />
+                <p>である。</p>
+                <p>(2)</p>
+                <BlockMath math="\begin{aligned} &\mathrm{Ran}\,P = M, \\ &\mathrm{Ker}\,P = M^\perp \end{aligned}" />
+                <p>であり、</p>
+                <BlockMath math="I - P = P_{M^\perp}" />
+                <p>である。</p>
+                <p>(3) すべての <InlineMath math="x, y" /> で次が成り立つ。</p>
+                <BlockMath math="\langle Px, y\rangle = \langle x, Py\rangle" />
             </ContentBox>
-
-            <p>
-                この射影作用素は、分解という幾何学的な操作を代数的な性質として内包しており、以下の重要な命題を満たします。これらは次章の作用素論（§8.4）における基礎となります。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 7.2-1">
-                <p>
-                    直交射影作用素 <InlineMath math="P_M" /> について以下が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="P_M" /> は有界線形作用素であり、<InlineMath math="M \neq \{0\}" /> ならば <InlineMath math="\|P_M\| = 1" /> である。</li>
-                    <li>べき等性：<InlineMath math="P_M^2 = P_M" /></li>
-                    <li>自己共役性：<InlineMath math="P_M^* = P_M" /></li>
-                </ol>
-            </ContentBox>
-
-            <p>
-                「べき等」と「自己共役」という性質は抽象的に見えますが、内積と距離を用いた論理展開で自然に証明されます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. 線形性は分解の線形性から直ちに従う。<InlineMath math="x = m + m'" /> において <InlineMath math="m \perp m'" /> であるため、ピタゴラスの定理から
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \|x\|^2 &= \|m + m'\|^2 \\ &= \|m\|^2 + \|m'\|^2 \\ &= \|P_M x\|^2 + \|m'\|^2 \\ &
-                    \geq \|P_M x\|^2
-                \end{aligned}" />
-                <p>
-                    これにより、<InlineMath math="\|P_M x\| \leq \|x\|" /> となるため有界であり、ノルムは <InlineMath math="1" /> 以下である。<InlineMath math="x \in M" /> （<InlineMath math="x \neq 0" />）ならば <InlineMath math="P_M x = x" /> より等号が成立し、<InlineMath math="\|P_M\| = 1" /> となる。
-                </p>
-                <p>
-                    2. 任意の <InlineMath math="x" /> に対して <InlineMath math="P_M x \in M" /> である。閉部分空間の元に対する直交分解はそれ自身となる（<InlineMath math="P_M x = P_M x + 0" />）ため、<InlineMath math="P_M(P_M x) = P_M x" /> となる。
-                </p>
-                <p>
-                    3. 任意の <InlineMath math="x, y \in H" /> を <InlineMath math="x = m_1 + m_1'" />、<InlineMath math="y = m_2 + m_2'" /> と分解する。このとき
-                </p>
-                <BlockMath math="\langle P_M x, y \rangle = \langle m_1, m_2 + m_2' \rangle = \langle m_1, m_2 \rangle + 0 = \langle m_1, m_2 \rangle" />
-                <BlockMath math="\langle x, P_M y \rangle = \langle m_1 + m_1', m_2 \rangle = \langle m_1, m_2 \rangle + 0 = \langle m_1, m_2 \rangle" />
-                <p>
-                    両者が一致するため、随伴作用素の定義より <InlineMath math="P_M^* = P_M" /> が成立する。
-                </p>
+                <p>分解の一意性より <InlineMath math="P" /> は線形である。ピタゴラスの定理より <InlineMath math="\|x\|^2 = \|Px\|^2 + \|x - Px\|^2" /> なので <InlineMath math="\|P\| \le 1" /> で、<InlineMath math="x \in M" /> では <InlineMath math="Px = x" /> だから <InlineMath math="\|P\| = 1" />、<InlineMath math="P^2 = P" /> である。(2) は分解の形から直ちに従う。(3) <InlineMath math="x - Px" /> と <InlineMath math="y - Py" /> は <InlineMath math="M^\perp" /> に属するので、<InlineMath math="\langle Px, y\rangle = \langle Px, Py\rangle = \langle x, Py\rangle" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">部分空間が有限次元の場合、射影は具体的な和で書けます。</p>
 
-            <p>
-                この命題の最初の証明にも登場したように、直交射影の最も直感的な側面はピタゴラスの定理にあります。
-            </p>
+            <ContentBox type="example" title="Example 7.2-3 (有限次元部分空間への射影)">
+                <p><InlineMath math="e_1, \ldots, e_n" /> が <InlineMath math="M" /> の正規直交基底ならば</p>
+                <BlockMath math="P_M x = \sum_{k=1}^n \langle x, e_k\rangle e_k" />
+                <p>である。右辺は <InlineMath math="M" /> に属し、<InlineMath math="x" /> から引くと各 <InlineMath math="e_j" /> に直交するからである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">射影は、最良近似を求める問題そのものです。</p>
 
-            <ContentBox type="example" title="Example 7.2-2">
-                <p>
-                    幾何学的直感について再確認する。作用素 <InlineMath math="I - P_M" /> を考えると、<InlineMath math="(I - P_M)x = x - P_M x = m'" /> であり、これは直交補空間 <InlineMath math="M^\perp" /> への直交射影作用素を与えている。<br />
-                    このとき証明でも現れたピタゴラスの定理
-                </p>
-                <BlockMath math="\|x\|^2 = \|P_M x\|^2 + \|(I - P_M)x\|^2" />
-                <p>
-                    は、原点、斜辺となるベクトル <InlineMath math="x" /> の終点、および <InlineMath math="M" /> 上の直交射影の足が、まさに直角三角形をなしていることを図示していると言える。
-                </p>
+            <ContentBox type="example" title="Example 7.2-4 (1次式による最良近似)">
+                <p><InlineMath math="L^2(-1,1)" /> で <InlineMath math="t^2" /> を1次以下の多項式で近似する。<InlineMath math="1, t" /> は直交し、<InlineMath math="\langle t^2, 1\rangle = 2/3" />、<InlineMath math="\|1\|^2 = 2" />、<InlineMath math="\langle t^2, t\rangle = 0" /> なので、最良近似は定数 <InlineMath math="1/3" /> である。</p>
             </ContentBox>
 
-            <p>
-                このように、ヒルベルト空間では閉部分空間による射影が単純な代数関係や不等式に落ち込みます。次節では、この直交補空間や射影の概念を発展させ、特殊な基底を構成するための道具を紹介します。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">補空間をもつことの特殊性</h2>
+            <p className="leading-relaxed">ヒルベルト空間では、すべての閉部分空間が閉補空間をもちます。</p>
+
+            <ContentBox type="corollary" title="Corollary 7.2-2 (閉部分空間は補空間をもつ)">
+                <p>ヒルベルト空間の閉部分空間 <InlineMath math="M" /> に対し、商空間 <InlineMath math="H/M" /> は <InlineMath math="M^\perp" /> と等長同型である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>写像 <InlineMath math="M^\perp \to H/M" />、<InlineMath math="n \mapsto n + M" /> は分解定理より全単射である。<InlineMath math="\|n + M\| = \inf_{m \in M}\|n + m\|" /> であり、<InlineMath math="\|n+m\|^2 = \|n\|^2 + \|m\|^2" /> なので下限は <InlineMath math="\|n\|" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この性質がヒルベルト空間に特有のものであることを注意しておきます。</p>
+
+            <ContentBox type="remark" title="補空間の問題">
+                <p>一般のバナッハ空間では、閉部分空間が閉補空間をもつとは限りません。たとえば <InlineMath math="c_0" /> は <InlineMath math="\ell^\infty" /> の中で閉補空間をもちません（フィリップスの定理）。すべての閉部分空間が閉補空間をもつバナッハ空間は、ヒルベルト空間と同型なものに限ることが知られています（リンデンシュトラウス＝ツァフリリの定理）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ヒルベルト空間は、任意の閉部分空間 <InlineMath math="M" /> とその直交補空間 <InlineMath math="M^\perp" /> の直交直和に分解される。</li>
-                    <li>直交射影作用素 <InlineMath math="P_M" /> は、ノルムが1の有界線形作用素である。</li>
-                    <li><InlineMath math="P_M^2 = P_M" /> （べき等）かつ <InlineMath math="P_M^* = P_M" /> （自己共役）という代数的な特徴を持つ。</li>
+                    <li>閉部分空間 <InlineMath math="M" /> について <InlineMath math="H = M \oplus M^\perp" /> である（Theorem 7.2-1）。</li>
+                    <li><InlineMath math="(S^\perp)^\perp" /> は <InlineMath math="S" /> の張る閉部分空間である（Corollary 7.2-1）。</li>
+                    <li>直交射影は <InlineMath math="P^2 = P" /> を満たす有界線形作用素である（Theorem 7.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

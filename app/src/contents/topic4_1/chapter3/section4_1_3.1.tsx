@@ -2,132 +2,96 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function BoundednessAndContinuityOfLinearOperators() {
+export default function BoundednessAndContinuity() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本章からは、ベクトル空間そのものではなく、あるノルム空間から別のノルム空間へとベクトルを写す「線形作用素（写像）」の性質について学んでいきます。有限次元における行列の理論が、無限次元の関数空間においてどのように拡張されるのか、あるいはどのような場面で破綻するのかを見るのが関数解析の醍醐味です。まずは、写像の「連続性」という位相的な概念と、「有界性」という評価の概念が完全に一致するという極めて重要な事実を確認します。
-            </p>
+            <p className="leading-relaxed">ここまでは空間そのものを調べました。本章からは、空間の間の線形な対応、つまり線形作用素を扱います。微分や積分、方程式の「解を与える対応」はすべて線形作用素です。本節では、線形作用素の連続性が、簡単な不等式で判定できることを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有界線形作用素の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">有界線形作用素</h2>
+            <p className="leading-relaxed">線形代数では行列がすべての線形写像を表し、どれも連続でした。無限次元では連続でない線形写像があるので、条件が必要になります。</p>
 
-            <p>
-                線形作用素（和とスカラー倍を保存する写像）において、入力ベクトルの長さを高々ある定数倍までにしか引き伸ばさないものを有界線形作用素と呼びます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.1-1 (有界線形作用素)">
-                <p>
-                    <InlineMath math="X, Y" /> をノルム空間とする。<InlineMath math="X" /> から <InlineMath math="Y" /> への線形写像 <InlineMath math="T" /> が<b>有界線形作用素（bounded linear operator）</b>であるとは、ある実の定数 <InlineMath math="M \geq 0" /> が存在して、任意の <InlineMath math="x \in X" /> に対して
-                </p>
-                <BlockMath math="\|Tx\|_Y \leq M \|x\|_X" />
-                <p>
-                    を満たすことである。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-1 (線形作用素と有界性)">
+                <p>ノルム空間 <InlineMath math="X, Y" /> に対し、線形写像 <InlineMath math="T : X \to Y" /> を<b>線形作用素（linear operator）</b>という。定数 <InlineMath math="C \ge 0" /> があって、すべての <InlineMath math="x \in X" /> で</p>
+                <BlockMath math="\|Tx\| \le C\|x\|" />
+                <p>が成り立つとき、<InlineMath math="T" /> は<b>有界（bounded）</b>であるという。<InlineMath math="Y = \mathbb{K}" /> のとき、線形作用素を<b>線形汎関数（linear functional）</b>という。<b>核（kernel）</b>を <InlineMath math="\mathrm{Ker}\, T = \{ x \mid Tx = 0 \}" />（<InlineMath math="N(T)" /> とも書く）、<b>値域（range）</b>を <InlineMath math="\mathrm{Ran}\, T = T(X)" />（<InlineMath math="R(T)" />、<InlineMath math="\mathrm{Im}\, T" /> とも書く）とする。</p>
             </ContentBox>
 
-            <p>
-                有限次元ベクトル空間の間の線形写像はすべて有界となります。
-            </p>
-
-            <ContentBox type="example" title="Example 3.1-1 (有界な線形作用素の例)">
-                <p>
-                    有限次元空間の間の線形写像 <InlineMath math="T : \mathbb{R}^n \to \mathbb{R}^m" /> は、ある <InlineMath math="m \times n" /> 行列 <InlineMath math="A" /> を用いて <InlineMath math="Tx = Ax" /> と表される。<InlineMath math="A" /> の各成分を <InlineMath math="a_{ij}" /> とする。<InlineMath math="\|\cdot\|" /> を標準のユークリッドノルム（<InlineMath math="2" />-ノルム）としたとき、コーシー-シュワルツの不等式より各成分について出力が抑えられるため、
-                </p>
-                <BlockMath math="\|Tx\|_2 = \|Ax\|_2 \leq \left( \sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2 \right)^{1/2} \|x\|_2" />
-                <p>
-                    となり、ルートの部分を定数 <InlineMath math="M" /> と置けば有界性の条件を満たす。
-                </p>
+            <ContentBox type="example" title="Example 3.1-1 (積分汎関数)">
+                <p><InlineMath math="X = C[a,b]" />（一様ノルム）で <InlineMath math="\displaystyle \varphi(f) = \int_a^b f(t)\,dt" /> とする。</p>
+                <BlockMath math="|\varphi(f)| \le (b - a)\|f\|_\infty" />
+                <p>なので <InlineMath math="\varphi" /> は有界線形汎関数である。</p>
             </ContentBox>
-
-            <p>
-                しかし、無限次元空間では線形であっても有界にならない（定数 <InlineMath math="M" /> で抑えきれない）作用素が存在します。その典型例が微積分で扱う「微分」です。
-            </p>
-
-            <ContentBox type="example" title="Example 3.1-2 (非有界な線形作用素の例)">
-                <p>
-                    微分可能な連続関数の空間 <InlineMath math="C^1[0,1]" /> から連続関数の空間 <InlineMath math="C[0,1]" /> への微分作用素 <InlineMath math="Tf = f'" /> を考える。両空間には上限ノルム <InlineMath math="\|\cdot\|_\infty" /> を入れる。
-                </p>
-                <p>
-                    関数列 <InlineMath math="f_n(x) = \sin(nx)" /> （<InlineMath math="n \geq 1" />）を考えると、各 <InlineMath math="f_n" /> の上限ノルムは <InlineMath math="\|f_n\|_\infty = 1" /> である。
-                </p>
-                <p>
-                    これに微分作用素を適用すると <InlineMath math="Tf_n(x) = f_n'(x) = n\cos(nx)" /> となる。この極大値は <InlineMath math="x=0" /> などで取られ、<InlineMath math="\|Tf_n\|_\infty = n" /> となる。
-                </p>
-                <p>
-                    入力の大きさは常に <InlineMath math="1" /> であるにもかかわらず、出力の大きさは <InlineMath math="n \to \infty" /> とともにいくらでも大きくなる。すなわち <InlineMath math="\|Tf\|_\infty \leq M \|f\|_\infty" /> を満たす定常な定数 <InlineMath math="M" /> は存在せず、微分作用素 <InlineMath math="T" /> は非有界である。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">有界性と連続性の同値</h2>
-
-            <p>
-                関数の連続性（入力が近づけば出力も近づく）は解析学の基本ですが、線形作用素においては、この連続性への条件と先ほどの有界性への条件が完全に等価になります。
-            </p>
+            <p className="leading-relaxed">「有界」は、値が一定の範囲に収まるという意味ではありません。<InlineMath math="0" /> でない線形写像の値はいくらでも大きくなります。有界とは、単位球の像が有界ということです。</p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (有界性と連続性の同値)">
-                <p>
-                    ノルム空間 <InlineMath math="X" /> から <InlineMath math="Y" /> への線形作用素 <InlineMath math="T" /> について、以下の3つの条件はすべて同値である。
-                </p>
-                <ol className="list-decimal list-inside space-y-1 mt-2">
-                    <li><InlineMath math="T" /> は有界である。</li>
-                    <li><InlineMath math="T" /> は <InlineMath math="X" /> のすべての点で連続である。</li>
-                    <li><InlineMath math="T" /> は原点 <InlineMath math="x = 0" /> において連続である。</li>
-                </ol>
+                <p>線形作用素 <InlineMath math="T : X \to Y" /> について、次は同値である。</p>
+                <p>(1) <InlineMath math="T" /> は <InlineMath math="X" /> のすべての点で連続である。</p>
+                <p>(2) <InlineMath math="T" /> は原点で連続である。</p>
+                <p>(3) <InlineMath math="T" /> は有界である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) <InlineMath math="\implies" /> (2) の証明：<InlineMath math="T" /> が有界とする。ある <InlineMath math="M > 0" /> があり <InlineMath math="\|Tx\| \leq M\|x\|" /> が成り立つ。<InlineMath math="x_n \to x" /> となる任意の点列を考えると、線形性より
-                </p>
-                <BlockMath math="\|Tx_n - Tx\| = \|T(x_n - x)\| \leq M\|x_n - x\|" />
-                <p>
-                    となり、<InlineMath math="\|x_n - x\| \to 0" /> なので <InlineMath math="\|Tx_n - Tx\| \to 0" /> となる。よって <InlineMath math="T" /> は点 <InlineMath math="x" /> で連続である。<InlineMath math="x" /> は任意なので全体で連続である。
-                </p>
-                <p>
-                    (2) <InlineMath math="\implies" /> (3) の証明：単なる自明な包含関係である（すべての点で連続なら当然原点でも連続）。
-                </p>
-                <p>
-                    (3) <InlineMath math="\implies" /> (1) の証明：対偶を示す。「有界でないならば原点で連続にならない」ことを示せばよい。<InlineMath math="T" /> が非有界であると仮定すると、任意の自然数 <InlineMath math="n" /> に対して <InlineMath math="\|Tx_n\| \geq n \|x_n\|" /> となるような <InlineMath math="x_n \in X \setminus \{0\}" /> が存在する。
-                </p>
-                <p>
-                    ここで、新しい列 <InlineMath math="y_n = \frac{x_n}{n \|x_n\|}" /> を定義する。<InlineMath math="\|y_n\| = \frac{1}{n} \to 0" /> なので <InlineMath math="y_n" /> は原点に収束する。しかし、<InlineMath math="Ty_n" /> のノルムを評価すると、線形性から
-                </p>
-                <BlockMath math="\begin{aligned} \|Ty_n\| &= \left\| T \left( \frac{x_n}{n \|x_n\|} \right) \right\| \\ &= \frac{1}{n \|x_n\|} \|Tx_n\| \\ &\geq \frac{1}{n \|x_n\|} n \|x_n\| = 1 \end{aligned}" />
-                <p>
-                    となる。<InlineMath math="y_n \to 0" /> にもかかわらず <InlineMath math="Ty_n" /> は <InlineMath math="0" />（原点の像 <InlineMath math="T(0)=0" />）に収束しないため、<InlineMath math="T" /> は原点で連続ではない。よって対偶が示された。
-                </p>
+                <p>(1) ならば (2) は明らかである。(2) ならば (3)：原点での連続性より、<InlineMath math="\|x\| \le \delta" /> ならば <InlineMath math="\|Tx\| \le 1" /> となる <InlineMath math="\delta > 0" /> がある。<InlineMath math="x \ne 0" /> に対し <InlineMath math="z = \delta x / \|x\|" /> は <InlineMath math="\|z\| = \delta" /> なので、<InlineMath math="\|Tx\| = (\|x\|/\delta)\|Tz\| \le \|x\|/\delta" /> となる。</p>
+                <p>(3) ならば (1)：線形性より <InlineMath math="\|Tx - Ty\| = \|T(x - y)\| \le C\|x - y\|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">証明からわかるように、有界な作用素は自動的にリプシッツ連続です。次の例は、連続でない線形作用素が実際にあることを示します。</p>
 
-            <ContentBox type="example" title="Example 3.1-3 (連続性の崩壊の確認)">
-                <p>
-                    Example 3.1-2 の非有界な微分作用素 <InlineMath math="Tf = f'" /> に対して、先の証明で構成した非連続な列を具体的に見てみる。
-                </p>
-                <p>
-                    <InlineMath math="g_n(x) = \frac{\sin(nx)}{n}" /> という関数列を考えると、上限ノルムは <InlineMath math="\|g_n\|_\infty = \frac{1}{n}" /> であり、<span className="whitespace-nowrap"><InlineMath math="n \to \infty" /></span> で <InlineMath math="0" /> 関数に一様収束（原点へ収束）する。
-                </p>
-                <p>
-                    しかしこれに微分作用素を適用すると、<InlineMath math="Tg_n(x) = \cos(nx)" /> となり、上限ノルムは常に <InlineMath math="\|Tg_n\|_\infty = 1" /> である。<InlineMath math="n \to \infty" /> でも <InlineMath math="0" /> には収束せず、原点の付近で値が急激にジャンプしてしまい連続性が破綻していることが確認できる。
-                </p>
+            <ContentBox type="example" title="Example 3.1-2 (微分は有界でない)">
+                <p><InlineMath math="X = C^1[0,1]" /> と <InlineMath math="Y = C[0,1]" /> にともに一様ノルムを与え、<InlineMath math="Df = f'" /> とする。<InlineMath math="f_n(t) = t^n" /> では <InlineMath math="\|f_n\|_\infty = 1" />、<InlineMath math="\|Df_n\|_\infty = n" /> なので、<InlineMath math="D" /> は有界でない。一方 <InlineMath math="X" /> のノルムを <InlineMath math="\|f\|_\infty + \|f'\|_\infty" /> に変えると <InlineMath math="\|Df\|_\infty \le \|f\|_{C^1}" /> となり有界である。有界性は、ノルムの選び方に依存する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="有限次元と無限次元の違い">
-                <p>
-                    代数学（線形代数）と解析学（位相）を結びつけるこの定理は極めて強力です。有限次元空間では線形写像は自動的に有界（したがって自動的に連続）ですが、無限次元空間では Example 3.1-2, 3.1-3 に見たように「線形であっても非連続・非有界」となる作用素が簡単に作れてしまいます。関数解析において「有界」という条件をごく自然に仮定するのは、関数を安定して解析するために「連続性」が絶対に必要だからなのです。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">核と有限次元の場合</h2>
+            <p className="leading-relaxed">有界作用素の核は、閉集合 <InlineMath math="\{0\}" /> の逆像なので閉部分空間です。汎関数の場合は、逆も成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.1-2 (線形汎関数の連続性と核)">
+                <p><InlineMath math="0" /> でない線形汎関数 <InlineMath math="\varphi : X \to \mathbb{K}" /> について、<InlineMath math="\varphi" /> が連続であることと <InlineMath math="\mathrm{Ker}\,\varphi" /> が閉であることは同値である。連続でないとき、<InlineMath math="\mathrm{Ker}\,\varphi" /> は <InlineMath math="X" /> で稠密である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>連続ならば核は閉である。逆に核 <InlineMath math="M" /> が閉とする。<InlineMath math="\varphi(x_0) = 1" /> となる <InlineMath math="x_0" /> をとると <InlineMath math="x_0 \notin M" /> なので <InlineMath math="\delta = \inf_{m \in M}\|x_0 - m\| > 0" /> である。<InlineMath math="\varphi(x) \ne 0" /> ならば <InlineMath math="x_0 - x/\varphi(x) \in M" /> なので <InlineMath math="\|x/\varphi(x)\| \ge \delta" />、すなわち <InlineMath math="|\varphi(x)| \le \|x\|/\delta" /> となる。この不等式は <InlineMath math="\varphi(x) = 0" /> でも成り立つので、<InlineMath math="\varphi" /> は有界である。</p>
+                <p>後半を示す。<InlineMath math="\overline{M}" /> は <InlineMath math="M" /> を含む部分空間で、<InlineMath math="M" /> は余次元 <InlineMath math="1" /> なので、<InlineMath math="\overline{M}" /> は <InlineMath math="M" /> か <InlineMath math="X" /> である。連続でなければ <InlineMath math="M" /> は閉でないので <InlineMath math="\overline{M} = X" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">核が閉でない汎関数を、実際に1つ作ってみます。</p>
+
+            <ContentBox type="example" title="Example 3.1-3 (閉でない核)">
+                <p><InlineMath math="X = c_{00}" />（一様ノルム）で <InlineMath math="\displaystyle \varphi(x) = \sum_n x_n" /> とする。最初の <InlineMath math="N" /> 項が <InlineMath math="1/N" /> の数列 <InlineMath math="y^{(N)}" /> は <InlineMath math="\|y^{(N)}\|_\infty = 1/N" />、<InlineMath math="\varphi(y^{(N)}) = 1" /> なので <InlineMath math="\varphi" /> は連続でない。<InlineMath math="e_1 - y^{(N)}" /> は核に属して <InlineMath math="e_1" /> に収束するが、<InlineMath math="\varphi(e_1) = 1" /> なので核は閉でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義域が有限次元なら、このような病的な現象は起こりません。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.1-1 (有限次元からの線形作用素は有界)">
+                <p><InlineMath math="X" /> が有限次元ノルム空間ならば、すべての線形作用素 <InlineMath math="T : X \to Y" /> は有界である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>基底 <InlineMath math="e_1, \ldots, e_n" /> をとり <InlineMath math="\displaystyle x = \sum \xi_i e_i" /> と書く。Theorem 1.4-1 より <InlineMath math="\displaystyle \sum |\xi_i| \le C\|x\|" /> となる定数 <InlineMath math="C" /> がある。よって</p>
+                <BlockMath math="\|Tx\| \le \sum |\xi_i|\,\|Te_i\| \le C \max_i \|Te_i\| \cdot \|x\|" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">それでは、定義域が無限次元のときには、不連続な線形汎関数はどのくらいあるのでしょうか。</p>
+
+            <ContentBox type="remark" title="無限次元の不連続汎関数">
+                <p>どんな無限次元ノルム空間にも、不連続な線形汎関数があります。線形独立な単位ベクトル <InlineMath math="b_1, b_2, \ldots" /> をハメル基底に延長し、<InlineMath math="\varphi(b_n) = n" /> と定めればよいからです。ただしこの構成には選択公理を使います。具体的な式で書ける解析学の作用素が不連続になる典型は、微分のように定義域が空間の一部に限られる場合です。この場合は 10.6 節の非有界作用素として扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>線形作用素が有界であるとは、入力の長さを高々定数倍にしか引き伸ばさないことを意味する。</li>
-                    <li>線形作用素において、「有界であること」「連続であること」「原点で連続であること」はすべて同値である（Theorem 3.1-1）。</li>
-                    <li>有限次元空間の線形作用素はすべて有界（連続）であるが、無限次元空間における微分作用素などは非有界（非連続）な振る舞いを示す。</li>
+                    <li>線形作用素の連続性は、有界性 <InlineMath math="\|Tx\| \le C\|x\|" /> と同値である（Theorem 3.1-1）。</li>
+                    <li>線形汎関数は、核が閉であるときに限り連続である（Theorem 3.1-2）。</li>
+                    <li>有限次元からの線形作用素は常に有界だが、微分作用素のように有界でないものがある。</li>
                 </ul>
             </ContentBox>
         </section>

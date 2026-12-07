@@ -90,11 +90,19 @@ export default function Exercises2_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={8}>
+                    <p><InlineMath math="200" /> の正の約数の個数と和を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="200 = 2^3 \cdot 5^2" /> である。Theorem 6.5-1 より <InlineMath math="d(200) = 4 \cdot 3 = 12" /> である。</p>
+                        <BlockMath math="\sigma(200) = \frac{2^4 - 1}{1} \cdot \frac{5^3 - 1}{4} = 15 \cdot 31 = 465" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="6" number={8}>
+                <ExerciseProblem chapterId="6" number={9}>
                     <p><InlineMath math="n \geq 3" /> ならば <InlineMath math="\phi(n)" /> は偶数であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="S = \{k \mid 1 \leq k \leq n, \ \gcd(k, n) = 1\}" /> とおくと、<InlineMath math="\phi(n)" /> は <InlineMath math="S" /> の元の個数である（Definition 6.1-1）。<InlineMath math="n \geq 2" /> では <InlineMath math="n \notin S" /> なので、<InlineMath math="S \subset \{1, \ldots, n - 1\}" /> である。</p>
@@ -104,7 +112,7 @@ export default function Exercises2_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={9}>
+                <ExerciseProblem chapterId="6" number={10}>
                     <p>正の整数 <InlineMath math="m, n" /> について、<InlineMath math="d = \gcd(m, n)" /> とすると</p>
                     <BlockMath math="\phi(mn) = \phi(m)\phi(n) \cdot \frac{d}{\phi(d)}" />
                     <p className="mt-2">が成り立つことを証明せよ。</p>
@@ -121,7 +129,7 @@ export default function Exercises2_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={10}>
+                <ExerciseProblem chapterId="6" number={11}>
                     <p>メビウス関数 <InlineMath math="\mu" /> は乗法的関数であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>Definition 6.4-1 より <InlineMath math="\mu(1) = 1" /> である。<InlineMath math="m, n" /> を互いに素な正の整数とし、<InlineMath math="\mu(mn) = \mu(m)\mu(n)" /> を示す。<InlineMath math="m = 1" /> または <InlineMath math="n = 1" /> ならば <InlineMath math="\mu(1) = 1" /> より両辺は等しいので、<InlineMath math="m, n \geq 2" /> とする。</p>
@@ -133,6 +141,15 @@ export default function Exercises2_7_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={12}>
+                    <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="d(n)" /> が奇数であるための必要十分条件は、<InlineMath math="n" /> が平方数であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="n = p_1^{e_1} \cdots p_r^{e_r}" /> とする。Theorem 6.5-1 より <InlineMath math="\displaystyle d(n) = \prod (e_i + 1)" /> である。積が奇数であることは、すべての因子 <InlineMath math="e_i + 1" /> が奇数、すなわちすべての <InlineMath math="e_i" /> が偶数であることと同値である。</p>
+                        <p>すべての指数が偶数ならば <InlineMath math="n = (p_1^{e_1/2} \cdots p_r^{e_r/2})^2" /> は平方数である。逆に <InlineMath math="n = m^2" /> ならば、素因数分解の一意性より各指数は <InlineMath math="m" /> の指数の2倍で偶数である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

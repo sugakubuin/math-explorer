@@ -2,120 +2,90 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RiemannMappingTheorem() {
+export default function SchwarzReflectionPrinciple() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                §8.2 と §8.3 で、上半平面・帯・扇形・半円板などが、いずれも単位円板と等角同値であることを見ました。本節では、これが偶然ではないことを主張するリーマンの写像定理を紹介します。その準備として、まず単位円板からそれ自身への等角写像をすべて決定します。
-            </p>
+            <p className="leading-relaxed">領域の境界の上で実数値をとる正則関数は、境界の向こう側へ自然に延長できます。本節では、このシュワルツの鏡像の原理を示します。解析接続を具体的に実行する、最も基本的な方法です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">単位円板の自己等角写像</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">実軸に関する鏡像の原理</h2>
+            <p className="leading-relaxed">実軸に関して対称な領域 <InlineMath math="U" /> を考えます。上半平面の部分を <InlineMath math="U^+ = \{ z \in U \mid \mathrm{Im}\, z > 0 \}" />、下半平面の部分を <InlineMath math="U^-" />、実軸上の部分を <InlineMath math="I = U \cap \mathbb{R}" /> とします。まず、貼り合わせた関数が正則になる条件を調べます。</p>
 
-            <p>
-                シュワルツの補題を用いると、単位円板の自己等角写像を完全に決定できます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 8.4-1 (単位円板の自己等角写像)">
-                <p><InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への等角写像は</p>
-                <BlockMath math="f(z) = e^{i\theta}\frac{z - a}{1 - \overline{a}z} \qquad (|a| < 1,\ \theta \in \mathbb{R})" />
-                <p className="mt-2">の形のものに限る。</p>
-
+            <ContentBox type="lemma" title="Lemma 8.4-1 (実軸をまたぐ正則性)">
+                <p><InlineMath math="F \colon U \to \mathbb{C}" /> が連続で、<InlineMath math="U^+" /> と <InlineMath math="U^-" /> で正則ならば、<InlineMath math="F" /> は <InlineMath math="U" /> 全体で正則である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Proposition 8.2-3 より、この形の写像は等角写像である。逆に <InlineMath math="f" /> を <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への等角写像とし、<InlineMath math="a = f^{-1}(0)" />、<InlineMath math="\varphi_a(z) = (z - a)/(1 - \overline{a}z)" /> とおく。<InlineMath math="g = f \circ \varphi_a^{-1}" /> は <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への等角写像で <InlineMath math="g(0) = f(a) = 0" /> を満たす。Theorem 8.1-2 より <InlineMath math="g^{-1}" /> も <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への正則関数で <InlineMath math="g^{-1}(0) = 0" /> である。シュワルツの補題（Theorem 5.3-2）を <InlineMath math="g" /> と <InlineMath math="g^{-1}" /> に適用すると、<InlineMath math="z \in \mathbb{D}" /> について</p>
-                <BlockMath math="|z| = |g^{-1}(g(z))| \le |g(z)| \le |z|" />
-                <p className="mt-2">となるので <InlineMath math="|g(z)| = |z|" /> である。シュワルツの補題の等号の場合より <InlineMath math="g(z) = e^{i\theta}z" /> であり、<InlineMath math="f = g \circ \varphi_a" /> は主張の形である。</p>
+                <p>モレラの定理により、<InlineMath math="I" /> の各点の近くの円板で、任意の三角形の周に沿う積分が <InlineMath math="0" /> であることを示せばよい。三角形が上側か下側の開半平面にあれば、コーシーの積分定理より <InlineMath math="0" /> である。</p>
+                <p>三角形が実軸と交わる場合は、実軸で分割して、上側の多角形と下側の多角形に分ける。上側の部分を虚部方向に <InlineMath math="\varepsilon > 0" /> だけ平行移動した周の積分は、<InlineMath math="U^+" /> で正則なので <InlineMath math="0" /> である。<InlineMath math="F" /> は一様連続なので、<InlineMath math="\varepsilon \to 0" /> で元の周の積分に収束する。下側も同様である。実軸上の辺は向きが逆の2回の積分で打ち消し合うので、全体の積分は <InlineMath math="0" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この補題を使って、対称な位置の値を定めます。</p>
 
-            <p>
-                この定理から、正規化の条件を課すと自己等角写像が1つに決まることがわかります。
-            </p>
-
-            <ContentBox type="example" title="Example 8.4-1 (正規化された自己等角写像)">
-                <p><InlineMath math="\mathbb{D}" /> の自己等角写像 <InlineMath math="f" /> で <InlineMath math="f(1/2) = 0" /> かつ <InlineMath math="f'(1/2) > 0" /> を満たすものを求める。Theorem 8.4-1 より <InlineMath math="f(z) = e^{i\theta}(z - a)/(1 - \overline{a}z)" /> であり、<InlineMath math="f(1/2) = 0" /> より <InlineMath math="a = 1/2" /> である。<InlineMath math="f'(z) = e^{i\theta}(1 - |a|^2)/(1 - \overline{a}z)^2" /> なので <InlineMath math="f'(1/2) = e^{i\theta}(3/4)/(3/4)^2 = (4/3)e^{i\theta}" /> であり、これが正の実数になるのは <InlineMath math="e^{i\theta} = 1" /> のときに限る。よって</p>
-                <BlockMath math="f(z) = \frac{z - 1/2}{1 - z/2} = \frac{2z - 1}{2 - z}" />
-                <p className="mt-2">がただ1つの解である。</p>
-
-            </ContentBox>
-
-            <p>
-                単位円板の自己等角写像は、幾何学的にも重要な意味をもちます。
-            </p>
-
-            <ContentBox type="remark" title="双曲幾何との関係">
-                <p>単位円板 <InlineMath math="\mathbb{D}" /> に、点 <InlineMath math="z" /> での微小な長さを <InlineMath math="2|dz|/(1 - |z|^2)" /> で測る距離を入れたものを、ポアンカレ円板模型といいます。これは平行線の公理が成り立たない双曲幾何のモデルであり、Theorem 8.4-1 の写像はちょうどこの距離を保つ変換（合同変換）になります。実際 Proposition 8.2-3 の証明の恒等式から <InlineMath math="|\varphi'(z)|/(1 - |\varphi(z)|^2) = 1/(1 - |z|^2)" /> が導かれます。等角写像の理論と非ユークリッド幾何が、ここで結びついています。</p>
-
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">リーマンの写像定理</h2>
-
-            <p>
-                どんな領域でも単位円板と等角同値になるわけではありません。まず、その障害となる例を見ます。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 8.4-2 (<InlineMath math="\mathbb{C}" /> と <InlineMath math="\mathbb{D}" /> は等角同値でない)</span>}>
-                <p>等角写像 <InlineMath math="f : \mathbb{C} \to \mathbb{D}" /> があったとすると、<InlineMath math="f" /> は整関数で <InlineMath math="|f| < 1" /> を満たすので、リウヴィルの定理（Theorem 5.2-2）より定数である。これは <InlineMath math="f" /> が全単射であることに反する。したがって <InlineMath math="\mathbb{C}" /> は単連結であるにもかかわらず、<InlineMath math="\mathbb{D}" /> と等角同値でない。</p>
-
-            </ContentBox>
-
-            <p>
-                この例外を除けば、単連結領域はすべて単位円板と等角同値です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 8.4-2 (リーマンの写像定理)">
-                <p><InlineMath math="U" /> を <InlineMath math="\mathbb{C}" /> と異なる単連結領域とし、<InlineMath math="a \in U" /> とする。このとき、<InlineMath math="f(a) = 0" /> かつ <InlineMath math="f'(a) > 0" /> を満たす等角写像 <InlineMath math="f : U \to \mathbb{D}" /> がただ1つ存在する。これを<b>リーマンの写像定理（Riemann mapping theorem）</b>という。</p>
-
+            <ContentBox type="theorem" title="Theorem 8.4-1 (シュワルツの鏡像の原理)">
+                <p><InlineMath math="f \colon U^+ \cup I \to \mathbb{C}" /> が連続で、<InlineMath math="U^+" /> で正則であり、<InlineMath math="I" /> 上で実数値をとるとする。このとき次の <InlineMath math="F" /> は <InlineMath math="U" /> で正則で、<InlineMath math="f" /> の解析接続である。</p>
+                <BlockMath math="F(z) = \begin{cases} f(z) & (z \in U^+ \cup I) \\ \overline{f(\bar{z})} & (z \in U^-) \end{cases}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>一意性を示す。<InlineMath math="f_1" />、<InlineMath math="f_2" /> がともに条件を満たすとすると、<InlineMath math="h = f_2 \circ f_1^{-1}" /> は Theorem 8.1-2 より <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への等角写像で <InlineMath math="h(0) = 0" /> である。Theorem 8.4-1 より <InlineMath math="h(z) = e^{i\theta}(z - b)/(1 - \overline{b}z)" /> と書け、<InlineMath math="h(0) = 0" /> より <InlineMath math="b = 0" />、すなわち <InlineMath math="h(z) = e^{i\theta}z" /> である。連鎖律より <InlineMath math="f_2'(a) = h'(0)f_1'(a) = e^{i\theta}f_1'(a)" /> であり、<InlineMath math="f_1'(a)" /> と <InlineMath math="f_2'(a)" /> はともに正なので <InlineMath math="e^{i\theta} = 1" />、すなわち <InlineMath math="f_1 = f_2" /> である。</p>
-                <p className="mt-2">存在については証明の概略を述べる。詳細には正規族に関するモンテルの定理と、単射な正則関数の極限についてのフルヴィッツの定理（4-2 複素解析II）が必要である。</p>
-                <p className="mt-2">(i) 単連結領域上で <InlineMath math="0" /> にならない正則関数 <InlineMath math="\psi" /> は、正則な平方根をもつ。実際 <InlineMath math="\psi'/\psi" /> は Corollary 4.4-1 より原始関数 <InlineMath math="L" /> をもち、<InlineMath math="(\psi e^{-L})' = 0" /> より <InlineMath math="\psi = Ce^{L}" /> と書けるので、<InlineMath math="\sqrt{C}e^{L/2}" /> が平方根である。</p>
-                <p className="mt-2">(ii) <InlineMath math="U" /> から <InlineMath math="\mathbb{D}" /> への単射な正則関数 <InlineMath math="g" /> で <InlineMath math="g(a) = 0" /> となるものの全体 <InlineMath math="\mathcal{F}" /> は空でない。<InlineMath math="b \notin U" /> をとり、(i) により <InlineMath math="q^2 = z - b" /> となる正則関数 <InlineMath math="q" /> をとると、<InlineMath math="q" /> は単射で、<InlineMath math="q(U)" /> と <InlineMath math="-q(U)" /> は交わらない。Theorem 8.1-2 より <InlineMath math="q(U)" /> はある円板 <InlineMath math="D(q(a), \rho)" /> を含むので、<InlineMath math="q(U)" /> は <InlineMath math="D(-q(a), \rho)" /> と交わらず、<InlineMath math="\rho/(q(z) + q(a))" /> は <InlineMath math="U" /> を <InlineMath math="\mathbb{D}" /> に写す単射な正則関数である。これに Proposition 8.2-3 の写像を合成して <InlineMath math="a" /> を <InlineMath math="0" /> に写せばよい。</p>
-                <p className="mt-2">(iii) モンテルの定理とフルヴィッツの定理により、<InlineMath math="\mathcal{F}" /> の中で <InlineMath math="|g'(a)|" /> を最大にする <InlineMath math="g" /> が存在する。</p>
-                <p className="mt-2">(iv) この <InlineMath math="g" /> は全射である。もし <InlineMath math="w_0 \in \mathbb{D} \setminus g(U)" /> があれば、<InlineMath math="\varphi_{w_0} \circ g" />（<InlineMath math="\varphi_{w_0}(w) = (w - w_0)/(1 - \overline{w_0}w)" />）は <InlineMath math="0" /> にならないので、(i) により正則な平方根 <InlineMath math="s" /> をもつ。<InlineMath math="\tilde{g} = \varphi_{s(a)} \circ s" /> は <InlineMath math="\mathcal{F}" /> に属し、<InlineMath math="g = F \circ \tilde{g}" /> と書ける。ここで <InlineMath math="F = \varphi_{w_0}^{-1} \circ (\text{2乗}) \circ \varphi_{s(a)}^{-1}" /> は <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への正則関数で <InlineMath math="F(0) = 0" /> であり、2乗を含むので単射でなく、回転ではない。シュワルツの補題より <InlineMath math="|F'(0)| < 1" /> なので、<InlineMath math="|g'(a)| = |F'(0)||\tilde{g}'(a)| < |\tilde{g}'(a)|" /> となり、<InlineMath math="g" /> の最大性に反する。</p>
-                <p className="mt-2">最後に、<InlineMath math="g" /> に適当な <InlineMath math="e^{i\theta}" /> を掛けて <InlineMath math="g'(a) > 0" /> とすればよい（<InlineMath math="g'(a) \neq 0" /> は Theorem 8.1-2 による）。</p>
+                <p><InlineMath math="U^-" /> で <InlineMath math="g(z) = \overline{f(\bar{z})}" /> とおく。<InlineMath math="a \in U^-" /> の近くで <InlineMath math="f" /> を <InlineMath math="\bar{a}" /> のまわりに <InlineMath math="\displaystyle f(\zeta) = \sum c_n (\zeta - \bar{a})^n" /> と展開すると、<InlineMath math="\displaystyle g(z) = \sum \overline{c_n} (z - a)^n" /> となるので <InlineMath math="g" /> は正則である。</p>
+                <p><InlineMath math="x \in I" /> では <InlineMath math="f(x)" /> が実数なので、<InlineMath math="z \to x" />（<InlineMath math="z \in U^-" />）のとき <InlineMath math="g(z) \to \overline{f(x)} = f(x)" /> である。よって <InlineMath math="F" /> は <InlineMath math="U" /> で連続になる。Lemma 8.4-1 より <InlineMath math="F" /> は正則である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">延長は一致の定理により一通りしかありません。</p>
 
-            <p>
-                これまでに構成した写像を使うと、具体的な領域について定理の写像を書き下せます。
-            </p>
-
-            <ContentBox type="example" title="Example 8.4-3 (具体的な領域の正規化された写像)">
-                <p>上半平面 <InlineMath math="H" /> から <InlineMath math="\mathbb{D}" /> への等角写像で <InlineMath math="i" /> を <InlineMath math="0" /> に写すものは、ケイリー変換と Theorem 8.4-1 より <InlineMath math="f(z) = e^{i\theta}(z - i)/(z + i)" /> の形である。<InlineMath math="f'(z) = e^{i\theta} \cdot 2i/(z + i)^2" /> なので <InlineMath math="f'(i) = e^{i\theta} \cdot 2i/(2i)^2 = e^{i\theta}/(2i) = -ie^{i\theta}/2" /> であり、これが正になるのは <InlineMath math="e^{i\theta} = i" /> のときである。よって <InlineMath math="f(z) = i(z - i)/(z + i)" /> である。また、帯 <InlineMath math="\{0 < \mathrm{Im}\, z < \pi\}" /> は <InlineMath math="e^z" /> により <InlineMath math="H" /> に写り（Example 8.1-4）、扇形 <InlineMath math="S_{\pi/n}" /> は <InlineMath math="z^n" /> により <InlineMath math="H" /> に写り（Proposition 8.3-1）、上半円板は <InlineMath math="((1 + z)/(1 - z))^2" /> により <InlineMath math="H" /> に写る（Example 8.3-3）。これらにケイリー変換を合成すると、いずれも <InlineMath math="\mathbb{D}" /> と等角同値であることが具体的に確かめられる。</p>
-
+            <ContentBox type="example" title="Example 8.4-1 (対称性の読み取り)">
+                <p>整関数 <InlineMath math="f" /> が実軸上で実数値をとれば、<InlineMath math="F" /> と <InlineMath math="f" /> は上半平面で一致するので、全平面で <InlineMath math="f(z) = \overline{f(\bar{z})}" /> である。<InlineMath math="e^z" />、<InlineMath math="\sin z" />、実係数多項式はこの関係を満たす。特に実係数多項式の虚数の零点は、共役とともに現れる。</p>
             </ContentBox>
 
-            <p>
-                最後に、リーマンの写像定理の意義と限界について述べます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="定理の意義と限界">
-                <p>リーマンの写像定理により、<InlineMath math="\mathbb{C}" /> 以外の単連結領域はすべて単位円板と等角同値であり、その上の正則関数の問題は単位円板上の問題に帰着されます。ただし、定理は写像の存在を保証するだけで、一般の領域について写像を具体的な式で与えるものではありません。多角形の内部については、シュワルツ＝クリストッフェルの公式という積分表示が知られています。また、単連結でない領域では状況がまったく異なります。たとえば円環 <InlineMath math="\{r < |z| < 1\}" /> どうしは、半径の比 <InlineMath math="r" /> が異なれば等角同値でないことが知られており、領域の「形」が等角写像で消せない量（モジュラス）をもつようになります。</p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">円周に関する鏡像と応用</h2>
+            <p className="leading-relaxed">一次分数変換は円と直線を移し合うので、鏡像の原理は円周にも使えます。単位円 <InlineMath math="|z| = 1" /> に関する鏡像の点は <InlineMath math="1/\bar{z}" /> です。</p>
 
+            <ContentBox type="definition" title="Definition 8.4-1 (円に関する鏡像)">
+                <p>中心 <InlineMath math="c" />、半径 <InlineMath math="R" /> の円に関する点 <InlineMath math="z \neq c" /> の<b>鏡像（反転、reflection、inversion）</b>を、次の点 <InlineMath math="z^{\ast}" /> と定める。<InlineMath math="c" /> の鏡像は無限遠点とする。</p>
+                <BlockMath math="z^{\ast} = c + \frac{R^2}{\bar{z} - \bar{c}}" />
             </ContentBox>
 
-            <p>
-                本節の要点をまとめます。
-            </p>
+            <ContentBox type="example" title="Example 8.4-2 (単位円に関する鏡像)">
+                <p><InlineMath math="c = 0" />、<InlineMath math="R = 1" /> では <InlineMath math="z^{\ast} = 1/\bar{z}" /> である。<InlineMath math="z = 1/2" /> の鏡像は <InlineMath math="2" />、<InlineMath math="z = i/3" /> の鏡像は <InlineMath math="3i" /> である。円周上の点は自分自身に移る。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次の命題は、円周を保つ関数が、鏡像の関係も保つことを示します。</p>
+
+            <ContentBox type="proposition" title="Proposition 8.4-1 (単位円板の延長)">
+                <p><InlineMath math="f" /> が単位円の閉円板を含む開集合で正則で、<InlineMath math="|z| = 1" /> ならば <InlineMath math="|f(z)| = 1" /> であるとする。このとき、単位円周を含むある円環の上で <InlineMath math="f(z) \neq 0" /> であり、次が成り立つ。</p>
+                <BlockMath math="f \Bigl( \frac{1}{\bar{z}} \Bigr) = \frac{1}{\overline{f(z)}}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g(z) = f(z) \overline{f(1/\bar{z})}" /> は、円周の近くの細い円環で正則である。後ろの因子が <InlineMath math="z" /> のべき級数の形に書けるからである。円周上では <InlineMath math="1/\bar{z} = z" /> なので <InlineMath math="g = |f|^2 = 1" /> となる。一致の定理より、円環全体で <InlineMath math="g = 1" /> である。これを書き直すと主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この関係を使うと、円板を円板に写す関数の形が決まります。</p>
+
+            <ContentBox type="example" title="Example 8.4-3 (有理関数への制限)">
+                <p>整関数 <InlineMath math="f" /> が単位円周を単位円周に写すとする。<InlineMath math="f(z) \overline{f(1/\bar{z})} = 1" /> が <InlineMath math="z \neq 0" /> で成り立つ。<InlineMath math="f(a) = 0" />（<InlineMath math="a \neq 0" />）とすると、<InlineMath math="z = a" /> で左辺は <InlineMath math="0" /> になるので、<InlineMath math="f" /> の零点は原点に限る。そこで <InlineMath math="f(z) = z^n h(z)" />（<InlineMath math="h" /> は零点のない整関数）と書くと、<InlineMath math="h(z) = 1 / \overline{h(1/\bar{z})}" /> を得る。右辺は <InlineMath math="z \to \infty" /> で <InlineMath math="1/\overline{h(0)}" /> に収束するので、<InlineMath math="h" /> は有界である。リウヴィルの定理より <InlineMath math="h" /> は定数 <InlineMath math="c" />（<InlineMath math="|c| = 1" />）で、<InlineMath math="f(z) = c z^n" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="境界値問題の鏡像法">
+                <p>静電気学では、接地した平面の前の点電荷の電場を、反対側に置いた逆符号の仮想の電荷で表します。鏡像の原理は、この「鏡像法」の正則関数版です。実軸上で実部が <InlineMath math="0" /> の調和関数を奇関数として延長する操作も、同じ考え方です。多角形領域への等角写像（シュワルツ＝クリストッフェルの公式）の導出でも、中心的な役割を果たします。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>単位円板の自己等角写像は <InlineMath math="e^{i\theta}(z - a)/(1 - \overline{a}z)" /> の形のものに限る（シュワルツの補題による）。</li>
-                    <li><InlineMath math="\mathbb{C}" /> はリウヴィルの定理により単位円板と等角同値でない。</li>
-                    <li>リーマンの写像定理：<InlineMath math="\mathbb{C}" /> と異なる単連結領域 <InlineMath math="U" /> と <InlineMath math="a \in U" /> に対し、<InlineMath math="f(a) = 0" />、<InlineMath math="f'(a) > 0" /> を満たす等角写像 <InlineMath math="f : U \to \mathbb{D}" /> がただ1つ存在する。</li>
-                    <li>上半平面・帯・扇形・半円板などは、具体的な写像の合成で単位円板に写せる。</li>
+                    <li>実軸で連続で、両側で正則な関数は、全体で正則である。</li>
+                    <li>実軸上で実数値をとる正則関数は、<InlineMath math="\overline{f(\bar{z})}" /> によって下側へ接続できる。</li>
+                    <li>円に関する鏡像でも、同様の原理が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

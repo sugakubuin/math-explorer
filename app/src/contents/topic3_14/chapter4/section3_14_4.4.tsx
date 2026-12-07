@@ -6,136 +6,123 @@ export default function NormalCurvatureAndEulerFormula() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                これまでは「最も曲がっている方向（主方向）」に注目してきましたが、任意の方向に進んだときの曲面の曲がり具合はどうなるでしょうか。これを記述するのが法曲率であり、主曲率から任意の方向の法曲率を導くのが「オイラーの公式」です。
+                曲面上の点 <InlineMath math="p" /> を通る曲線は、さまざまな方向に曲がります。その中で、曲面の法線方向への曲がり具合を取り出したものが、法曲率です。この節では、法曲率を接ベクトルの方向の関数として定義し、曲線の曲率との関係（ムーニエの定理）、主曲率との関係（オイラーの公式）を示します。以下、<InlineMath math="N" /> は単位法ベクトルの 1 つの選択です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">法曲率の定義</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">法曲率</h2>
 
             <p className="leading-relaxed">
-                曲面上のある点から特定の方向に進む曲線を考えたときの、法線方向への曲がり具合（加速度の法線成分）を定義します。
+                単位接ベクトル <InlineMath math="w" /> に対して、第二基本形式の値を、その方向の法曲率とします。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.4-1 (法曲率)"
-            >
-                <p>
-                    曲面 <InlineMath math="S" /> 上の点 <InlineMath math="p" /> において、単位接ベクトル <InlineMath math="v \in T_p S" />（<InlineMath math="I(v,v) = 1" />）を持つ方向の<strong>法曲率（normal curvature）</strong> <InlineMath math="\kappa_n(v)" /> を次のように定義する。
-                    <BlockMath math="\kappa_n(v) = II(v,v)" />
-                </p>
-                <p>
-                    一般の（単位ベクトルとは限らない）接ベクトル <InlineMath math="v" /> に対しては、
-                    <BlockMath math="\kappa_n(v) = \frac{II(v,v)}{I(v,v)}" />
-                    として定義される。
-                </p>
+            <ContentBox type="definition" title="Definition 4.4-1 (法曲率)">
+                <p>点 <InlineMath math="p \in S" /> と、単位接ベクトル <InlineMath math="w \in T_pS" />（<InlineMath math="|w| = 1" />）に対し、</p>
+                <BlockMath math="\kappa_n(w) = \mathrm{II}_p(w) = \langle S_p w, w \rangle" />
+                <p>を、方向 <InlineMath math="w" /> の<b>法曲率（normal curvature）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.4-1 (球面と円柱の法曲率)">
+                <p>球面（外向きの <InlineMath math="N" />）では、<InlineMath math="S = -\mathrm{id}/r" /> であるから、すべての方向で <InlineMath math="\kappa_n = -1/r" /> である。円柱では、母線方向の単位ベクトルで <InlineMath math="\kappa_n = 0" />、円周方向の単位ベクトルで <InlineMath math="\kappa_n = 1" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                Proposition 4.1-2 で見たように、これはまさに「曲面上で <InlineMath math="v" /> 方向に進む曲線の加速度の法成分」の大きさを表しています。
+                法曲率は、曲面上の曲線の曲率と、次のように結びつきます。
             </p>
 
-            <ContentBox
-                type="example"
-                title="Example 4.4-1 (球面の法曲率)"
-            >
-                <p>
-                    半径 <InlineMath math="r" /> の球面について考える。Example 4.1-1 より、第二基本形式は第一基本形式の定数倍 <InlineMath math="II = \frac{1}{r} I" />（内向き法線をとった場合の絶対値）であった。
-                </p>
-                <p>
-                    したがって、任意の接ベクトル <InlineMath math="v" /> に対して、
-                    <BlockMath math="\kappa_n(v) = \frac{II(v,v)}{I(v,v)} = \frac{\frac{1}{r} I(v,v)}{I(v,v)} = \frac{1}{r}" />
-                    となる。
-                </p>
-                <p>
-                    これは、球面上のどの点からどの方向に向かって進んでも、曲面の曲がり具合（法曲率）は常に <InlineMath math="1/r" /> で一定であることを意味している。このような点を「臍点」と呼んだことを思い出そう。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.4-1 (ムーニエの定理)">
+                <p><InlineMath math="\gamma(s)" /> を、<InlineMath math="S" /> 上の弧長パラメータ付き曲線とし、<InlineMath math="\gamma(0) = p" />、<InlineMath math="\gamma'(0) = w" /> とする。<InlineMath math="\gamma" /> の曲率を <InlineMath math="\kappa" />、主法線ベクトルを <InlineMath math="n_\gamma" /> とし、<InlineMath math="n_\gamma" /> と <InlineMath math="N" /> のなす角を <InlineMath math="\theta" /> とする。このとき、</p>
+                <BlockMath math="\kappa_n(w) = \langle \gamma''(0), N \rangle = \kappa\cos\theta" />
+                <p>が成り立つ。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの公式</h2>
-
-            <p className="leading-relaxed">
-                任意の方向の法曲率は、2つの主曲率 <InlineMath math="\kappa_1, \kappa_2" /> と、主方向からの角度 <InlineMath math="\theta" /> だけで完全に記述できるという美しい公式があります。
-            </p>
-
-            <ContentBox
-                type="theorem"
-                title="Theorem 4.4-1 (オイラーの公式)"
-            >
-                <p>
-                    点 <InlineMath math="p" /> における主曲率を <InlineMath math="\kappa_1, \kappa_2" /> とし、対応する単位主方向（互いに直交する）を <InlineMath math="e_1, e_2" /> とする。
-                </p>
-                <p>
-                    このとき、<InlineMath math="e_1" /> から角度 <InlineMath math="\theta" /> だけ回転した方向の単位接ベクトル <InlineMath math="v = \cos\theta \,e_1 + \sin\theta \,e_2" /> における法曲率は、次のように表される。
-                    <BlockMath math="\kappa_n(\theta) = \kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta" />
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    法曲率の定義より、<InlineMath math="\kappa_n(v) = II(v,v)" /> である。ベクトル <InlineMath math="v" /> を代入して第二基本形式を展開する。
-                    <BlockMath math="II(v,v) = II(\cos\theta\,e_1 + \sin\theta\,e_2, \cos\theta\,e_1 + \sin\theta\,e_2)" />
-                </p>
-                <p>
-                    これを双線形性を用いて展開すると、
-                    <BlockMath math="\cos^2\theta \,II(e_1,e_1) + 2\sin\theta\cos\theta \,II(e_1,e_2) + \sin^2\theta \,II(e_2,e_2)" />
-                    となる。
-                </p>
-                <p>
-                    ここで、<InlineMath math="e_1, e_2" /> は主方向（形状作用素 <InlineMath math="S_p" /> の固有ベクトル）であるから、<InlineMath math="II(e_i, e_j) = \langle S_p(e_i), e_j \rangle = \langle \kappa_i e_i, e_j \rangle" /> となる。
-                    <InlineMath math="e_1, e_2" /> は直交する単位ベクトルであるため、
-                    <BlockMath math="II(e_1,e_1) = \kappa_1 \langle e_1, e_1 \rangle = \kappa_1" />
-                    <BlockMath math="II(e_2,e_2) = \kappa_2 \langle e_2, e_2 \rangle = \kappa_2" />
-                    <BlockMath math="II(e_1,e_2) = \kappa_1 \langle e_1, e_2 \rangle = 0" />
-                    が成り立つ。
-                </p>
-                <p>
-                    これらを代入すると、クロス項が消滅し、
-                    <BlockMath math="II(v,v) = \kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta" />
-                    が得られる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\langle \gamma'(s), N(\gamma(s)) \rangle = 0" /> を <InlineMath math="s" /> で微分して、</p>
+                <BlockMath math="\begin{aligned} \langle \gamma'', N \rangle &= -\langle \gamma', dN(\gamma') \rangle \\ &= \langle \gamma', S\gamma' \rangle = \mathrm{II}(\gamma') \end{aligned}" />
+                <p>を得る。<InlineMath math="s = 0" /> での値が <InlineMath math="\kappa_n(w)" /> である。また、<InlineMath math="\gamma'' = \kappa n_\gamma" /> であるから、<InlineMath math="\langle \gamma'', N \rangle = \kappa\langle n_\gamma, N \rangle = \kappa\cos\theta" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 4.4-2 (オイラーの公式の応用：円柱上の螺旋方向)"
-            >
-                <p>
-                    半径 <InlineMath math="r" /> の円柱を考える。主曲率は周方向（<InlineMath math="\theta = 0" />）で <InlineMath math="\kappa_1 = 1/r" />、軸方向（<InlineMath math="\theta = \pi/2" />）で <InlineMath math="\kappa_2 = 0" /> である。
-                </p>
-                <p>
-                    周方向からちょうど <InlineMath math="\pi/4" />（45度）傾いた方向（円柱を斜めに巻き上がる螺旋の方向）の法曲率をオイラーの公式で求めてみる。
-                    <BlockMath math="\kappa_n(\pi/4) = \frac{1}{r} \cos^2\left(\frac{\pi}{4}\right) + 0 \cdot \sin^2\left(\frac{\pi}{4}\right) = \frac{1}{r} \left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2r}" />
-                </p>
-                <p>
-                    斜めに進むことで、真横（周方向）に進むときの半分の曲がり具合になることがわかる。
-                </p>
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-2 (球面上の緯線)">
+                <p>半径 <InlineMath math="r" /> の球面の緯線 <InlineMath math="\theta = \theta_0" /> は、半径 <InlineMath math="r\sin\theta_0" /> の円で、曲率は <InlineMath math="\kappa = 1/(r\sin\theta_0)" /> である。主法線ベクトルは、円の中心を向く単位ベクトルで、外向きの <InlineMath math="N" /> とのなす角 <InlineMath math="\theta" /> について、<InlineMath math="\cos\theta = -\sin\theta_0" /> である。したがって、<InlineMath math="\kappa\cos\theta = -1/r" /> で、法曲率 <InlineMath math="\kappa_n = -1/r" /> と一致する。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="主曲率は法曲率の極値である"
-            >
-                <p>
-                    オイラーの公式 <InlineMath math="\kappa_n(\theta) = \kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta" /> を見ると、<InlineMath math="\kappa_1 \leq \kappa_2" /> としたとき、<InlineMath math="\kappa_n(\theta)" /> がとり得る値の範囲は常に <InlineMath math="[\kappa_1, \kappa_2]" /> の間に収まることがわかります（<span className="whitespace-nowrap"><InlineMath math="\cos^2\theta + \sin^2\theta = 1" /></span> の凸結合であるため）。
-                </p>
-                <p>
-                    つまり、<strong>法曲率の最小値が <InlineMath math="\kappa_1" /> であり、最大値が <InlineMath math="\kappa_2" /> である</strong>ということです。接平面上の360度の全方向を調べたとき、曲面が一番平坦に近い方向の曲率と、一番きつく曲がっている方向の曲率が、まさに主曲率の正体なのです。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの公式</h2>
+
+            <p className="leading-relaxed">
+                法曲率は、方向を変えると変化します。その変化は、主曲率と主方向で、完全に記述されます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 4.4-2 (オイラーの公式)">
+                <p><InlineMath math="\{e_1, e_2\}" /> を、主曲率 <InlineMath math="\kappa_1, \kappa_2" /> に対応する主方向の正規直交基底とする。単位接ベクトル <InlineMath math="w = \cos\psi\,e_1 + \sin\psi\,e_2" /> に対し、</p>
+                <BlockMath math="\kappa_n(w) = \kappa_1\cos^2\psi + \kappa_2\sin^2\psi" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="Sw = \cos\psi\,\kappa_1e_1 + \sin\psi\,\kappa_2e_2" /> で、<InlineMath math="\{e_1, e_2\}" /> が正規直交であるから、</p>
+                <BlockMath math="\kappa_n(w) = \langle Sw, w \rangle = \kappa_1\cos^2\psi + \kappa_2\sin^2\psi" />
+                <p>である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-3 (円柱と鞍面の法曲率)">
+                <p>円柱では <InlineMath math="\kappa_1 = 1" />、<InlineMath math="\kappa_2 = 0" /> で、<InlineMath math="e_1" /> から角 <InlineMath math="\psi" /> の方向の法曲率は <InlineMath math="\cos^2\psi" /> である。特に <InlineMath math="\psi = \pi/4" /> の螺旋方向では <InlineMath math="1/2" /> である。鞍面 <InlineMath math="z = uv" /> の原点では、<InlineMath math="\kappa_1 = 1, \kappa_2 = -1" /> で、<InlineMath math="\kappa_n = \cos^2\psi - \sin^2\psi = \cos 2\psi" /> であり、<InlineMath math="\psi = \pm\pi/4" /> の方向（座標軸の方向 <InlineMath math="u, v" />）で <InlineMath math="\kappa_n = 0" /> となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                オイラーの公式から、主曲率が、法曲率の最大値と最小値であることがわかります。また、平均曲率は、法曲率の平均になります。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.4-1 (主曲率の極値性と平均曲率)">
+                <p>(1) 単位接ベクトル全体における法曲率の最大値は <InlineMath math="\kappa_1" />、最小値は <InlineMath math="\kappa_2" /> である。</p>
+                <p>(2) 平均曲率は、<InlineMath math="H = \dfrac{1}{2\pi}\displaystyle\int_0^{2\pi}\kappa_n(\psi)\,d\psi" /> を満たす。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) Theorem 4.4-2 より、<InlineMath math="\kappa_n = \kappa_2 + (\kappa_1 - \kappa_2)\cos^2\psi" /> で、<InlineMath math="\kappa_1 \ge \kappa_2" /> から <InlineMath math="\kappa_2 \le \kappa_n \le \kappa_1" /> である。<InlineMath math="\psi = 0" /> で <InlineMath math="\kappa_1" />、<InlineMath math="\psi = \pi/2" /> で <InlineMath math="\kappa_2" /> に等しい。</p>
+                <p className="mt-4">(2) <InlineMath math="\displaystyle\int_0^{2\pi}\cos^2\psi\,d\psi = \int_0^{2\pi}\sin^2\psi\,d\psi = \pi" /> であるから、<InlineMath math="\displaystyle\frac{1}{2\pi}\int_0^{2\pi}\kappa_n\,d\psi = \frac{\kappa_1 + \kappa_2}{2} = H" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.4-4 (トーラスの外側の点)">
+                <p>トーラス（Example 4.3-2）の外側の点（<InlineMath math="u = 0" />）では、<InlineMath math="\kappa_1 = 1/r" />、<InlineMath math="\kappa_2 = 1/(R + r)" /> である（<InlineMath math="g = \mathrm{diag}(r^2, (R + r)^2)" />、<InlineMath math="h = \mathrm{diag}(r, R + r)" /> から <InlineMath math="A = \mathrm{diag}(1/r, 1/(R + r))" />）。したがって、法曲率は、<InlineMath math="1/(R + r)" /> から <InlineMath math="1/r" /> の間にあり、最大値は子午線方向、最小値は緯線方向でとられる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="主曲率・法曲率と曲面の局所形状">
+                <p>オイラーの公式は、点 <InlineMath math="p" /> での曲面の形が、主曲率と主方向（直交する 2 方向）だけで決まることを表します。接平面上で、方向 <InlineMath math="w" /> に長さ <InlineMath math="1/\sqrt{|\kappa_n(w)|}" /> をとった点の軌跡は、<InlineMath math="\kappa_1\kappa_2 > 0" /> なら楕円、<InlineMath math="\kappa_1\kappa_2 < 0" /> なら 2 つの双曲線になり、デュパンの指示曲線と呼ばれます。これは、Proposition 4.3-2 の分類を、図形的に表したものです。法曲率が <InlineMath math="0" /> になる方向（漸近方向）は、双曲点にだけ存在します。第 5 章では、ガウス曲率 <InlineMath math="K = \kappa_1\kappa_2" /> が、実は曲面の内的な量であることを示します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>特定の接ベクトル方向に進むときの曲面の曲がり具合を法曲率 <InlineMath math="\kappa_n(v) = II(v,v)/I(v,v)" /> という。</li>
-                    <li>オイラーの公式によれば、主方向から角度 <InlineMath math="\theta" /> 傾いた方向の法曲率は <InlineMath math="\kappa_1 \cos^2\theta + \kappa_2 \sin^2\theta" /> で計算できる。</li>
-                    <li>すべての方向の法曲率の最大値と最小値が、それぞれ2つの主曲率に一致する。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>法曲率 <InlineMath math="\kappa_n(w) = \mathrm{II}(w)" /> は、曲線の曲率と <InlineMath math="\kappa_n = \kappa\cos\theta" /> で結ばれる（Definition 4.4-1、Theorem 4.4-1）。</li>
+                    <li>オイラーの公式 <InlineMath math="\kappa_n = \kappa_1\cos^2\psi + \kappa_2\sin^2\psi" /> が成り立つ（Theorem 4.4-2）。</li>
+                    <li>主曲率は法曲率の最大値・最小値で、平均曲率は法曲率の平均である（Proposition 4.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -76,7 +76,7 @@ export default function Exercises1_1_Chapter6() {
                     <p>次の 3 次正方行列を対角化せよ。正則行列 <InlineMath math="P" /> と対角行列 <InlineMath math="P^{-1}AP" /> を答えよ。</p>
                     <BlockMath math="A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" />
                     <ExerciseSolution>
-                        <p><InlineMath math="A - \lambda I" /> は上三角行列なので、Theorem 4.4-3 より特性方程式は <InlineMath math="(1 - \lambda)(2 - \lambda)(3 - \lambda) = 0" /> であり、固有値は <InlineMath math="1, 2, 3" /> である。</p>
+                        <p><InlineMath math="A - \lambda I" /> は上三角行列なので、Theorem 4.5-3 より特性方程式は <InlineMath math="(1 - \lambda)(2 - \lambda)(3 - \lambda) = 0" /> であり、固有値は <InlineMath math="1, 2, 3" /> である。</p>
                         <p className="mt-2"><InlineMath math="\lambda = 1" />：<InlineMath math="(A - I)\mathbf{x} = \mathbf{0}" /> は <InlineMath math="y = 0" />、<InlineMath math="y = 0" />、<InlineMath math="2z = 0" /> なので、<InlineMath math="\mathbf{p}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}" /> が固有ベクトルである。</p>
                         <p className="mt-2"><InlineMath math="\lambda = 2" />：<InlineMath math="(A - 2I)\mathbf{x} = \mathbf{0}" /> は <InlineMath math="-x + y = 0" />、<InlineMath math="z = 0" /> なので、<InlineMath math="\mathbf{p}_2 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}" /> が固有ベクトルである。</p>
                         <p className="mt-2"><InlineMath math="\lambda = 3" />：<InlineMath math="(A - 3I)\mathbf{x} = \mathbf{0}" /> は <InlineMath math="-2x + y = 0" />、<InlineMath math="-y = 0" /> なので <InlineMath math="x = y = 0" /> であり、<InlineMath math="\mathbf{p}_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}" /> が固有ベクトルである。</p>

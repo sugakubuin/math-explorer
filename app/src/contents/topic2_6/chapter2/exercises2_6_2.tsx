@@ -93,11 +93,19 @@ export default function Exercises2_6_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="2" number={8}>
+                    <p>初期値問題 <InlineMath math="y' = x + y" />、<InlineMath math="y(0) = 0" /> について、<InlineMath math="[0, 1]" /> を2等分したオイラーの折れ線の <InlineMath math="x = 1" /> での値を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Definition 2.5-1 で、刻み幅は <InlineMath math="1/2" /> である。<InlineMath math="x_0 = 0" />、<InlineMath math="y_0 = 0" /> では <InlineMath math="f = 0" /> なので <InlineMath math="y_1 = 0" /> となる。</p>
+                        <p><InlineMath math="x_1 = 1/2" /> では <InlineMath math="f = 1/2 + 0 = 1/2" /> なので、<InlineMath math="y_2 = 0 + (1/2)(1/2) = 1/4" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="2" number={8}>
+                <ExerciseProblem chapterId="2" number={9}>
                     <p>閉長方形 <InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> 上で <InlineMath math="f" /> は連続で、定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたすとし、<InlineMath math="M = \max_R|f| > 0" />、<InlineMath math="h = \min(a, b/M)" />、<InlineMath math="I = [x_0 - h, x_0 + h]" /> とする。ピカール反復列 <InlineMath math="\phi_k" /> について、次を示せ。</p>
                     <p className="mt-2">(1) すべての <InlineMath math="k" /> と <InlineMath math="x \in I" /> について <InlineMath math="|\phi_k(x) - y_0| \leq b" /> である。</p>
                     <p className="mt-2">(2) すべての <InlineMath math="k \geq 0" /> と <InlineMath math="x \in I" /> について</p>
@@ -115,7 +123,7 @@ export default function Exercises2_6_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="2" number={9}>
+                <ExerciseProblem chapterId="2" number={10}>
                     <p><InlineMath math="y' = 3y^{2/3}" />、<InlineMath math="y(0) = 0" /> について、次を示せ。</p>
                     <p className="mt-2">(1) 各 <InlineMath math="c \geq 0" /> について、<InlineMath math="y = 0" />（<InlineMath math="x \leq c" />）、<InlineMath math="y = (x - c)^3" />（<InlineMath math="x > c" />）で定めた関数 <InlineMath math="\phi_c" /> は <InlineMath math="\mathbb{R}" /> 上の解である。したがって、この初期値問題は無数の解をもつ。</p>
                     <p className="mt-2">(2) <InlineMath math="f(x, y) = 3y^{2/3}" /> は、原点を含むどんな閉長方形の上でも <InlineMath math="y" /> に関するリプシッツ条件をみたさない。</p>
@@ -128,7 +136,7 @@ export default function Exercises2_6_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="2" number={10}>
+                <ExerciseProblem chapterId="2" number={11}>
                     <p><InlineMath math="I" /> を有界閉区間、<InlineMath math="X" /> を <InlineMath math="C(I)" /> の空でない閉部分集合、<InlineMath math="T : X \to X" /> を縮小率 <InlineMath math="k" />（<InlineMath math="0 \leq k < 1" />）の縮小写像とする。次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="T" /> の不動点は高々一つである。</p>
                     <p className="mt-2">(2) <InlineMath math="\phi_0 \in X" />、<InlineMath math="\phi_{n+1} = T\phi_n" /> とすると、<InlineMath math="m > n" /> について</p>
@@ -145,6 +153,16 @@ export default function Exercises2_6_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="2" number={12}>
+                    <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" /> が連続で有界ならば、初期値問題 <InlineMath math="y' = f(y)" />、<InlineMath math="y(0) = y_0" /> は、任意の <InlineMath math="T > 0" /> に対して <InlineMath math="[0, T]" /> 上の解をもつことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="|f| \leq M" /> とする。<InlineMath math="M = 0" /> ならば <InlineMath math="y = y_0" /> が解である。<InlineMath math="M > 0" /> とする。</p>
+                        <p>長方形 <InlineMath math="|x| \leq T" />、<InlineMath math="|y - y_0| \leq MT" /> を考える。この上の <InlineMath math="|f|" /> の最大値 <InlineMath math="M'" /> は <InlineMath math="M" /> 以下である。<InlineMath math="M' = 0" /> ならば、<InlineMath math="f(y_0) = 0" /> より <InlineMath math="y = y_0" /> が解である。<InlineMath math="M' > 0" /> ならば <InlineMath math="MT/M' \geq T" /> なので、Theorem 2.5-1 の <InlineMath math="h" /> は <InlineMath math="\min(T, MT/M') = T" /> である。</p>
+                        <p>したがって、いずれの場合も <InlineMath math="[0, T]" /> 上の解が存在する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

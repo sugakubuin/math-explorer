@@ -30,10 +30,10 @@ export default function Exercises2_7_Chapter3() {
                 <ExerciseProblem chapterId="3" number={3}>
                     <p>素数計数関数 <InlineMath math="\pi(x)" /> の定義を述べよ。また、エラトステネスの篩を用いて <InlineMath math="\pi(30)" /> を求め、<InlineMath math="30 / \log 30 \approx 8.82" /> と比べよ。</p>
                     <ExerciseSolution>
-                        <p>実数 <InlineMath math="x" /> に対し、<InlineMath math="x" /> 以下の素数の個数を <InlineMath math="\pi(x)" /> と書く（Definition 3.4-2）。</p>
-                        <p className="mt-2"><InlineMath math="\sqrt{30} < 6" /> なので、篩（Definition 3.4-1）では <InlineMath math="2, 3, 5" /> の倍数（その数自身を除く）を <InlineMath math="2" /> から <InlineMath math="30" /> までの整数から消せばよい（Proposition 3.4-1）。残る数は</p>
+                        <p>実数 <InlineMath math="x" /> に対し、<InlineMath math="x" /> 以下の素数の個数を <InlineMath math="\pi(x)" /> と書く（Definition 3.5-2）。</p>
+                        <p className="mt-2"><InlineMath math="\sqrt{30} < 6" /> なので、篩（Definition 3.5-1）では <InlineMath math="2, 3, 5" /> の倍数（その数自身を除く）を <InlineMath math="2" /> から <InlineMath math="30" /> までの整数から消せばよい（Proposition 3.5-1）。残る数は</p>
                         <BlockMath math="2, 3, 5, 7, 11, 13, 17, 19, 23, 29" />
-                        <p className="mt-2">であり、<InlineMath math="\pi(30) = 10" /> である。素数定理（Theorem 3.4-1）の近似値 <InlineMath math="30 / \log 30 \approx 8.82" /> は実際の値よりやや小さい。素数定理は比が <InlineMath math="1" /> に近づくという極限の主張であり、小さな <InlineMath math="x" /> では誤差がある。</p>
+                        <p className="mt-2">であり、<InlineMath math="\pi(30) = 10" /> である。素数定理（Theorem 3.5-1）の近似値 <InlineMath math="30 / \log 30 \approx 8.82" /> は実際の値よりやや小さい。素数定理は比が <InlineMath math="1" /> に近づくという極限の主張であり、小さな <InlineMath math="x" /> では誤差がある。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -55,7 +55,7 @@ export default function Exercises2_7_Chapter3() {
                     <ExerciseSolution>
                         <p><InlineMath math="n = 6" /> として、<InlineMath math="6! = 720" /> から作った</p>
                         <BlockMath math="722, \ 723, \ 724, \ 725, \ 726" />
-                        <p className="mt-2">を考える。<InlineMath math="2 \leq k \leq 6" /> について <InlineMath math="k \mid 6!" /> かつ <InlineMath math="k \mid k" /> なので <InlineMath math="k \mid 6! + k" /> であり、<InlineMath math="1 < k < 6! + k" /> である。よって、これらはすべて合成数である（Proposition 3.4-2）。</p>
+                        <p className="mt-2">を考える。<InlineMath math="2 \leq k \leq 6" /> について <InlineMath math="k \mid 6!" /> かつ <InlineMath math="k \mid k" /> なので <InlineMath math="k \mid 6! + k" /> であり、<InlineMath math="1 < k < 6! + k" /> である。よって、これらはすべて合成数である（Proposition 3.5-2）。</p>
                         <p className="mt-2">小さな例として、<InlineMath math="24 = 2^3 \cdot 3" />、<InlineMath math="25 = 5^2" />、<InlineMath math="26 = 2 \cdot 13" />、<InlineMath math="27 = 3^3" />、<InlineMath math="28 = 2^2 \cdot 7" /> はすべて合成数である。<InlineMath math="23" /> と <InlineMath math="29" /> は素数なので、これは素数の間に挟まれた長さ <InlineMath math="5" /> の合成数の列である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -76,15 +76,23 @@ export default function Exercises2_7_Chapter3() {
                         <p className="mt-2"><InlineMath math="59" /> について、<InlineMath math="\sqrt{59} < 8" /> であり、<InlineMath math="2, 3, 5, 7" /> のいずれでも割り切れないので素数である（Proposition 3.1-2）。<InlineMath math="509" /> について、<InlineMath math="\sqrt{509} < 23" /> なので <InlineMath math="19" /> 以下の素数で調べればよい。</p>
                         <BlockMath math="\begin{aligned} 509 &= 2 \times 254 + 1 = 3 \times 169 + 2 = 5 \times 101 + 4 = 7 \times 72 + 5, \\ 509 &= 11 \times 46 + 3 = 13 \times 39 + 2 = 17 \times 29 + 16 = 19 \times 26 + 15 \end{aligned}" />
                         <p className="mt-2">なので、どれでも割り切れず、<InlineMath math="509" /> は素数である。</p>
-                        <p className="mt-2"><InlineMath math="p \in \{2, 3, 5, 7, 11, 13\}" /> が <InlineMath math="N" /> を割り切るとすると、<InlineMath math="p" /> は <InlineMath math="2 \times 3 \times \cdots \times 13" /> も割り切るので、Proposition 1.1-2 より <InlineMath math="p \mid 1" /> となり矛盾する。このように <InlineMath math="N" /> 自身は素数とは限らないが、<InlineMath math="N" /> の素因数は（ここでは <InlineMath math="59" /> と <InlineMath math="509" />）最初の6個の素数とは異なる新しい素数である。これが Theorem 3.3-1 の証明の要点である。</p>
+                        <p className="mt-2"><InlineMath math="p \in \{2, 3, 5, 7, 11, 13\}" /> が <InlineMath math="N" /> を割り切るとすると、<InlineMath math="p" /> は <InlineMath math="2 \times 3 \times \cdots \times 13" /> も割り切るので、Proposition 1.1-2 より <InlineMath math="p \mid 1" /> となり矛盾する。このように <InlineMath math="N" /> 自身は素数とは限らないが、<InlineMath math="N" /> の素因数は（ここでは <InlineMath math="59" /> と <InlineMath math="509" />）最初の6個の素数とは異なる新しい素数である。これが Theorem 3.4-1 の証明の要点である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="50!" /> を素因数分解したときの、素数 <InlineMath math="3" /> の指数を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Theorem 3.3-1（ルジャンドルの公式）より、次を得る。</p>
+                        <BlockMath math="\begin{aligned} v_3(50!) &= \left\lfloor \tfrac{50}{3} \right\rfloor + \left\lfloor \tfrac{50}{9} \right\rfloor + \left\lfloor \tfrac{50}{27} \right\rfloor \\ &= 16 + 5 + 1 = 22 \end{aligned}" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p><InlineMath math="6" /> で割って <InlineMath math="5" /> 余る素数が無限に存在することを証明せよ。</p>
                     <ExerciseSolution>
                         <p>準備。<InlineMath math="6" /> で割って <InlineMath math="1" /> 余る整数どうしの積は、<InlineMath math="6" /> で割って <InlineMath math="1" /> 余る。実際</p>
@@ -98,7 +106,7 @@ export default function Exercises2_7_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="2^n - 1" /> が素数ならば <InlineMath math="n" /> は素数であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>対偶を示す。<InlineMath math="n" /> が素数でないとする。</p>
@@ -111,7 +119,7 @@ export default function Exercises2_7_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p>正の整数 <InlineMath math="n" /> の正の約数の個数が奇数であるための必要十分条件は、<InlineMath math="n" /> が平方数であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="n = 1" /> のとき、約数は <InlineMath math="1" /> の1個で奇数であり、<InlineMath math="1 = 1^2" /> は平方数である。以下 <InlineMath math="n \geq 2" /> とし、標準形を <InlineMath math="n = p_1^{e_1} \cdots p_k^{e_k}" />（<InlineMath math="e_i \geq 1" />）とする。Proposition 3.2-1 より、正の約数の個数は</p>
@@ -124,6 +132,16 @@ export default function Exercises2_7_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p>正の整数 <InlineMath math="n" /> に対し、二項係数 <InlineMath math="\binom{2n}{n}" /> は偶数であることを、素数 <InlineMath math="2" /> の指数を計算して示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="s_2(m)" /> を <InlineMath math="m" /> の2進表示の桁の和とする。Proposition 3.3-2 より <InlineMath math="v_2(m!) = m - s_2(m)" /> である。</p>
+                        <BlockMath math="v_2 \binom{2n}{n} = (2n - s_2(2n)) - 2 (n - s_2(n))" />
+                        <p><InlineMath math="2n" /> の2進表示は <InlineMath math="n" /> の表示の末尾に <InlineMath math="0" /> を付けたものなので <InlineMath math="s_2(2n) = s_2(n)" /> である。よって指数は <InlineMath math="s_2(n)" /> となる。<InlineMath math="n \geq 1" /> では <InlineMath math="s_2(n) \geq 1" /> なので、<InlineMath math="\binom{2n}{n}" /> は偶数である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

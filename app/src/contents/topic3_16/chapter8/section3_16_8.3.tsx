@@ -5,121 +5,86 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ExactSequencesAndSnakeLemma() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                アーベル圏が定義されたことで、ホモロジー代数の最も基本的な言語である「完全系列」を語る準備が整いました。完全系列は、空間や代数系の「情報の欠落」や「同型関係」を精密に記述するためのツールです。
-            </p>
+            <p className="leading-relaxed">アーベル圏では、射の像と、次の射の核を比較できます。この比較を表すのが完全系列です。本節では完全系列を定義し、ホモロジー代数の基本的な道具である蛇の補題を証明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">完全系列の定義</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 8.3-1 (完全系列 / Exact Sequence)"
-            >
-                <p>
-                    アーベル圏 <InlineMath math="\mathcal{A}" /> における対象と射の列
-                    <BlockMath math="\cdots \to A \xrightarrow{f} B \xrightarrow{g} C \to \cdots" />
-                    が<strong>完全（exact）</strong>であるとは、列に現れるすべての連続する2射 <InlineMath math="f, g" /> について、
-                    <BlockMath math="\mathrm{Im}(f) = \ker(g)" />
-                    が成立することである。（※アーベル圏において、これは <InlineMath math="g \circ f = 0" /> かつ、その間の情報の欠落がないことを意味する。）
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">完全系列</h2>
+            <p className="leading-relaxed">合成が零である2つの射 <InlineMath math="A \xrightarrow{f} B \xrightarrow{g} C" /> を考えます。<InlineMath math="g f = 0" /> ならば、<InlineMath math="\mathrm{Im}\, f" /> は <InlineMath math="\mathrm{Ker}\, g" /> に含まれます。両者が一致する場合が重要です。</p>
+
+            <ContentBox type="definition" title="Definition 8.3-1 (完全系列)">
+                <p>アーベル圏の列 <InlineMath math="A \xrightarrow{f} B \xrightarrow{g} C" /> が <InlineMath math="B" /> で<b>完全（exact）</b>であるとは、<InlineMath math="g f = 0" /> であり、<InlineMath math="\mathrm{Im}\, f" /> から <InlineMath math="\mathrm{Ker}\, g" /> への自然なモノ射が同型射であることをいう。加群の圏では、次の等式と同じである。</p>
+                <BlockMath math="\mathrm{Im}\, f = \mathrm{Ker}\, g" />
+                <p>すべての中間の対象で完全な列を<b>完全系列（exact sequence）</b>という。次の形の完全系列を<b>短完全系列（short exact sequence）</b>という。</p>
+                <BlockMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0" />
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 8.3-1 (短完全系列)"
-            >
-                <p>
-                    最も頻繁に現れるのが、以下の5つの項からなる<strong>短完全系列（Short Exact Sequence）</strong>である。
-                    <BlockMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0" />
-                </p>
-                <p>
-                    各部分での完全性の意味を紐解く。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="0 \to A \xrightarrow{f} B" /> が完全： <InlineMath math="\ker(f) = \mathrm{Im}(0 \to A) = 0" />。すなわち <InlineMath math="f" /> は<strong>単射（モノ射）</strong>である。</li>
-                    <li><InlineMath math="A \xrightarrow{f} B \xrightarrow{g} C" /> が完全： <InlineMath math="\mathrm{Im}(f) = \ker(g)" />。</li>
-                    <li><InlineMath math="B \xrightarrow{g} C \to 0" /> が完全： <InlineMath math="\mathrm{Im}(g) = \ker(C \to 0) = C" />。すなわち <InlineMath math="g" /> は<strong>全射（エピ射）</strong>である。</li>
-                </ul>
-                <p>
-                    群や加群の圏において、この短完全系列が存在することは、第一同型定理より
-                    <BlockMath math="C \cong B / f(A)" />
-                    という同型が成り立つことを示している。完全系列は「<InlineMath math="B" /> は <InlineMath math="A" /> と <InlineMath math="C" /> を貼り合わせた構造を持っている」ことを表現する。
-                </p>
+            <ContentBox type="example" title="Example 8.3-1 (整数の短完全系列)">
+                <p><InlineMath math="0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0" /> は短完全系列である。2倍写像は単射で、射影は全射であり、射影の核は偶数全体、すなわち2倍写像の像である。短完全系列であることは、<InlineMath math="f" /> がモノ射、<InlineMath math="g" /> がエピ射で、<InlineMath math="B" /> で完全であることと同じである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">関手が完全系列をどこまで保つかは、重要な性質です。</p>
+
+            <ContentBox type="proposition" title="Proposition 8.3-1 (hom の左完全性)">
+                <p>左 <InlineMath math="R" /> 加群の完全系列 <InlineMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C" /> と加群 <InlineMath math="M" /> に対し、次の列は完全である。</p>
+                <BlockMath math="\begin{aligned} 0 &\to \mathrm{Hom}(M, A) \xrightarrow{f_{\ast}} \mathrm{Hom}(M, B) \\ &\xrightarrow{g_{\ast}} \mathrm{Hom}(M, C) \end{aligned}" />
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 8.3-2 (完全系列の具体例)"
-            >
-                <p>
-                    <InlineMath math="\mathbb{Z}" /> を整数上の加群（アーベル群）とする。<InlineMath math="n" /> 倍写像 <InlineMath math="\times n : \mathbb{Z} \to \mathbb{Z}" /> は単射であり、その像は <InlineMath math="n\mathbb{Z}" /> である。これを自然な商写像で割ると、剰余群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> が得られる。
-                    これは以下の短完全系列で記述される。
-                    <BlockMath math="0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0" />
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">スネークの補題</h2>
-
-            <p className="leading-relaxed">
-                完全系列が複数与えられたとき、それらを結びつける強力な定理がホモロジー代数には多数存在します。その中で最も有名で、あらゆる定理の基礎となるのが「スネークの補題」です。
-            </p>
-
-            <ContentBox
-                type="theorem"
-                title="Theorem 8.3-1 (スネークの補題 / Snake Lemma)"
-            >
-                <p>
-                    アーベル圏において、以下の可換図式が与えられたとする。ただし、上の行と下の行の列はそれぞれ完全であるとする。（短完全系列である必要はない）
-                </p>
-                <BlockMath math="\begin{matrix} & A' & \xrightarrow{f'} & B' & \xrightarrow{g'} & C' & \to 0 \\ & \downarrow{\alpha} & & \downarrow{\beta} & & \downarrow{\gamma} & \\ 0 \to & A & \xrightarrow{f} & B & \xrightarrow{g} & C & \end{matrix}" />
-                <p>
-                    このとき、縦の射 <InlineMath math="\alpha, \beta, \gamma" /> の核と余核を結ぶ、以下の<strong>長完全系列</strong>が存在する。
-                    <BlockMath math="\begin{aligned} \ker \alpha \xrightarrow{\tilde{f}} \ker \beta \xrightarrow{\tilde{g}} &\ker \gamma \xrightarrow{\partial} \mathrm{coker}\, \alpha \\ &\xrightarrow{\bar{f}} \mathrm{coker}\, \beta \xrightarrow{\bar{g}} \mathrm{coker}\, \gamma \end{aligned}" />
-                    ここで、<InlineMath math="\ker \gamma" /> から <InlineMath math="\mathrm{coker}\, \alpha" /> へ蛇のようにうねって繋がる写像 <InlineMath math="\partial" /> を<strong>連結準同型（connecting homomorphism）</strong>または<strong>蛇の写像</strong>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof (要素を用いた証明の概略)"
-            >
-                <p>
-                    一般のアーベル圏でも「ミッチェルの埋め込み定理」により加群の圏とみなして要素を用いて証明してよい。蛇の写像 <InlineMath math="\partial : \ker \gamma \to \mathrm{coker}\, \alpha" /> の構成のみを示す。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2 mb-2">
-                    <li><InlineMath math="c' \in \ker \gamma" /> をとる（すなわち <InlineMath math="c' \in C', \gamma(c') = 0" />）。</li>
-                    <li>上段の <InlineMath math="g'" /> は全射（図式の <InlineMath math="\to 0" /> より）なので、<InlineMath math="g'(b') = c'" /> となる <InlineMath math="b' \in B'" /> を一つ選ぶ。</li>
-                    <li>図式の可換性から、<InlineMath math="g(\beta(b')) = \gamma(g'(b')) = \gamma(c') = 0" />。よって <InlineMath math="\beta(b') \in \ker g" />。</li>
-                    <li>下段の完全性より <InlineMath math="\ker g = \mathrm{Im} f" />。よって <InlineMath math="f(a) = \beta(b')" /> となる <InlineMath math="a \in A" /> が一意に存在する（下段の <InlineMath math="f" /> は単射なため一意）。</li>
-                    <li>この <InlineMath math="a" /> を商空間 <InlineMath math="\mathrm{coker}\, \alpha = A / \mathrm{Im} \alpha" /> に射影したものを <InlineMath math="[a]" /> とする。</li>
-                </ol>
-                <p>
-                    この対応 <InlineMath math="\partial(c') = [a]" /> が、ステップ2での <InlineMath math="b'" /> の選び方によらず well-defined であること、および列全体が完全になることは要素の計算で（図式追跡により）確かめられる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>完全性の仮定は、<InlineMath math="f" /> が <InlineMath math="g" /> の核であることを意味する。<InlineMath math="f" /> がモノ射なので <InlineMath math="f_{\ast}" /> は単射である。<InlineMath math="g_{\ast} x = g x = 0" /> ならば、核の普遍性により <InlineMath math="x = f u" /> と書けるので、<InlineMath math="x \in \mathrm{Im}\, f_{\ast}" /> である。逆の包含は <InlineMath math="g f = 0" /> から従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この性質は、hom 関手が極限（核）を保存すること（Theorem 5.4-1）の現れです。右端まで完全性が保たれるとは限りません。</p>
 
-            <ContentBox
-                type="remark"
-                title="ホモロジー代数の源泉"
-            >
-                <p>
-                    スネークの補題によって作られた「蛇の写像 <InlineMath math="\partial" />」は、一見すると何のつながりもない空間同士（<InlineMath math="C'" /> の世界と <InlineMath math="A" /> の世界）をマジックのように繋ぎ合わせてくれます。
-                </p>
-                <p>
-                    次節で学ぶ「ホモロジーの長完全系列」など、代数的トポロジーやホモロジー代数に現れるあらゆる長完全系列は、すべてこのスネークの補題の連結準同型 <InlineMath math="\partial" /> を応用して作られています。
-                </p>
+            <ContentBox type="example" title="Example 8.3-2 (全射が保たれない例)">
+                <p>Example 8.3-1 の列に <InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, -)" /> を施す。<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0" /> であり、<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2" /> である。したがって <InlineMath math="g_{\ast} \colon 0 \to \mathbb{Z}/2" /> は全射でない。このずれを測るのが Ext 関手である（5-13 ホモロジー代数）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">短完全系列を短完全系列に移す加法的な関手を<b>完全関手（exact functor）</b>といいます。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">蛇の補題</h2>
+            <p className="leading-relaxed">2つの完全系列の間に射があるとき、核と余核が1本の完全系列につながります。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.3-1 (蛇の補題)">
+                <p>アーベル圏の可換図式で、2つの行がそれぞれ完全であるとする。</p>
+                <BlockMath math="\begin{CD} @. A @>{f}>> B @>{g}>> C @>>> 0 \\ @. @V{\alpha}VV @V{\beta}VV @V{\gamma}VV @. \\ 0 @>>> A' @>>{f'}> B' @>>{g'}> C' @. \end{CD}" />
+                <p>このとき、<b>連結射（connecting morphism）</b> <InlineMath math="\delta" /> があって、次の列が完全になる。</p>
+                <BlockMath math="\begin{aligned} &\mathrm{Ker}\, \alpha \to \mathrm{Ker}\, \beta \to \mathrm{Ker}\, \gamma \xrightarrow{\delta} \\ &\mathrm{Coker}\, \alpha \to \mathrm{Coker}\, \beta \to \mathrm{Coker}\, \gamma \end{aligned}" />
+                <p>さらに、<InlineMath math="f" /> がモノ射ならば左端の射はモノ射であり、<InlineMath math="g'" /> がエピ射ならば右端の射はエピ射である。</p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>加群の圏の場合を示す。一般の場合は、後の備考で述べる埋め込み定理により、この場合に帰着する。<InlineMath math="\beta f = f' \alpha" />、<InlineMath math="\gamma g = g' \beta" /> から、<InlineMath math="f, g, f', g'" /> は核と余核の間の準同型を誘導する。</p>
+                <p><InlineMath math="\delta" /> の構成。<InlineMath math="c \in \mathrm{Ker}\, \gamma" /> に対し、<InlineMath math="g b = c" /> となる <InlineMath math="b" /> をとる。<InlineMath math="g' \beta b = \gamma c = 0" /> なので、<InlineMath math="f' a' = \beta b" /> となる <InlineMath math="a'" /> がただ1つある。<InlineMath math="\delta c = [a']" /> とする。<InlineMath math="b" /> を <InlineMath math="b + f a" /> に替えると <InlineMath math="a'" /> は <InlineMath math="a' + \alpha a" /> に替わるので、類 <InlineMath math="[a']" /> は変わらない。持ち上げは和とスカラー倍に沿って選べるので、<InlineMath math="\delta" /> は準同型である。</p>
+                <p><InlineMath math="\mathrm{Ker}\, \beta" /> での完全性。<InlineMath math="g f = 0" /> である。<InlineMath math="b \in \mathrm{Ker}\, \beta" />、<InlineMath math="g b = 0" /> ならば <InlineMath math="b = f a" /> で、<InlineMath math="f' \alpha a = \beta b = 0" /> より <InlineMath math="\alpha a = 0" /> である。</p>
+                <p><InlineMath math="\mathrm{Ker}\, \gamma" /> での完全性。<InlineMath math="b \in \mathrm{Ker}\, \beta" /> ならば <InlineMath math="\delta(g b) = 0" /> である。逆に <InlineMath math="\delta c = 0" /> なら <InlineMath math="a' = \alpha a" /> と書け、<InlineMath math="b - f a \in \mathrm{Ker}\, \beta" /> かつ <InlineMath math="g(b - f a) = c" /> である。</p>
+                <p><InlineMath math="\mathrm{Coker}\, \alpha" /> での完全性。<InlineMath math="[f' a'] = [\beta b] = 0" /> より合成は零である。逆に <InlineMath math="f' a' = \beta b" /> なら、<InlineMath math="c = g b" /> は <InlineMath math="\mathrm{Ker}\, \gamma" /> に属し、<InlineMath math="\delta c = [a']" /> である。</p>
+                <p><InlineMath math="\mathrm{Coker}\, \beta" /> での完全性。<InlineMath math="g' f' = 0" /> である。<InlineMath math="g' b' = \gamma c" /> ならば、<InlineMath math="g b = c" /> となる <InlineMath math="b" /> をとると <InlineMath math="g'(b' - \beta b) = 0" /> である。よって <InlineMath math="b' - \beta b = f' a'" /> となり、<InlineMath math="[b'] = [f' a']" /> である。</p>
+                <p>最後の主張は、<InlineMath math="f" /> が単射ならばその制限も単射であり、<InlineMath math="g'" /> が全射ならば誘導写像も全射であることによる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">連結射の定義は、「持ち上げて、下へ送り、また引き戻す」という蛇のような道順をたどります。実際に計算してみます。</p>
+
+            <ContentBox type="example" title="Example 8.3-3 (連結射の計算)">
+                <p>2つの行をともに <InlineMath math="0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0" /> とし、縦の射をすべて2倍とする。<InlineMath math="\gamma = 0" /> なので <InlineMath math="\mathrm{Ker}\, \gamma = \mathbb{Z}/2" /> である。<InlineMath math="c = 1" /> を <InlineMath math="b = 1" /> に持ち上げると <InlineMath math="\beta b = 2 = f'(1)" /> なので、<InlineMath math="\delta(1) = [1]" /> である。<InlineMath math="\mathrm{Ker}\, \beta = 0" />、<InlineMath math="\mathrm{Coker}\, \alpha = \mathbb{Z}/2" /> であり、<InlineMath math="\delta" /> は同型射になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、加群で示した結果を一般のアーベル圏へ移す根拠を述べます。</p>
+
+            <ContentBox type="remark" title="一般のアーベル圏と埋め込み定理">
+                <p>フレイド＝ミッチェルの埋め込み定理は、小さいアーベル圏には、ある環の加群の圏への充満忠実な完全関手があることを主張します。与えられた図式は、核と余核について閉じた小さい部分圏に含まれるので、加群の元を追う議論で得た結論を、もとの圏に持ち帰れます。埋め込み定理の証明は本コースの範囲を超えるので、ここでは引用にとどめます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、蛇の補題を使って、ホモロジーの長完全系列を構成します。</p>
+
             <ContentBox type="note" title="§8.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>完全系列</strong>とは、<InlineMath math="\mathrm{Im}(f) = \ker(g)" /> （入ってきたものがすべて次で消える）を満たす射の列である。</li>
-                    <li><strong>短完全系列</strong> <InlineMath math="0 \to A \to B \to C \to 0" /> は、<InlineMath math="B" /> が <InlineMath math="A" /> と <InlineMath math="C" /> から構成されていること（商空間の同型定理）を表す。</li>
-                    <li><strong>スネークの補題</strong>は、2つの完全系列間の射から、核と余核を繋ぐ新たな「長完全系列」を魔法のように生み出すホモロジー代数の基本定理である。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>完全系列は、各対象で像と次の射の核が一致する列である。</li>
+                    <li>hom 関手は左完全だが、右完全とは限らない。</li>
+                    <li>蛇の補題は、核と余核を連結射でつなぐ完全系列を与える。</li>
+                    <li>連結射は、持ち上げと引き戻しで定まる。</li>
                 </ul>
             </ContentBox>
         </section>

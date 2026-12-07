@@ -75,11 +75,18 @@ export default function Exercises2_3_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={8}>
+                    <p><InlineMath math="[0, 1]" /> 上の関数族 <InlineMath math="f_n(x) = x/(1 + nx)" />（<InlineMath math="n \geq 1" />）が、一様有界かつ同程度連続であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="0 \leq f_n(x) \leq x \leq 1" /> なので一様有界である。導関数は <InlineMath math="f_n'(x) = 1/(1 + nx)^2" /> で、<InlineMath math="0 < f_n' \leq 1" /> である。平均値の定理より <InlineMath math="|f_n(x) - f_n(y)| \leq |x - y|" /> となる。<InlineMath math="\delta = \varepsilon" /> がすべての <InlineMath math="n" /> に使えるので、同程度連続である（Definition 7.5-1）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="7" number={8}>
+                <ExerciseProblem chapterId="7" number={9}>
                     <p><InlineMath math="f_n" />、<InlineMath math="g_n" /> を区間 <InlineMath math="I" /> 上の有界関数とし、<InlineMath math="I" /> 上で <InlineMath math="f_n \to f" />、<InlineMath math="g_n \to g" /> と一様収束するとする。次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="f" /> と <InlineMath math="g" /> は有界である。</p>
                     <p className="mt-2">(2) <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に <InlineMath math="I" /> 上で一様収束する。</p>
@@ -92,7 +99,7 @@ export default function Exercises2_3_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={9}>
+                <ExerciseProblem chapterId="7" number={10}>
                     <p><InlineMath math="f_n(x) = \frac{nx}{1 + n^2x^2}" /> とする。次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しない。</p>
                     <p className="mt-2">(2) 任意の <InlineMath math="0 < a < 1" /> について、<InlineMath math="f_n" /> は <InlineMath math="[a, 1]" /> 上で <InlineMath math="0" /> に一様収束する。</p>
@@ -103,7 +110,7 @@ export default function Exercises2_3_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={10}>
+                <ExerciseProblem chapterId="7" number={11}>
                     <p>区間 <InlineMath math="I" /> 上の一様連続関数の列 <InlineMath math="\{f_n\}" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するならば、<InlineMath math="f" /> も <InlineMath math="I" /> 上で一様連続であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> をとる。一様収束より、<InlineMath math="\sup_I|f_N - f| < \frac{\varepsilon}{3}" /> となる <InlineMath math="N" /> がある（Definition 7.2-1）。<InlineMath math="f_N" /> は一様連続なので、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_N(x) - f_N(y)| < \frac{\varepsilon}{3}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 5.1-1）。<InlineMath math="|x - y| < \delta" /> ならば</p>
@@ -113,6 +120,17 @@ export default function Exercises2_3_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={12}>
+                    <p><InlineMath math="[a, b]" /> 上の同程度連続な関数列 <InlineMath math="(f_n)" /> が、関数 <InlineMath math="f" /> に各点収束するならば、収束は一様であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\varepsilon > 0" /> をとり、同程度連続性の <InlineMath math="\delta" /> を選ぶ。<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_n(x) - f_n(y)| < \varepsilon" /> であり、<InlineMath math="n \to \infty" /> として <InlineMath math="|f(x) - f(y)| \leq \varepsilon" /> を得る。</p>
+                        <p>有限個の点 <InlineMath math="r_1, \ldots, r_K" /> を、<InlineMath math="[a, b]" /> のどの点もどれかから <InlineMath math="\delta" /> 未満になるようにとる。各点収束より、十分大きい <InlineMath math="n" /> では、すべての <InlineMath math="k" /> で <InlineMath math="|f_n(r_k) - f(r_k)| < \varepsilon" /> となる。任意の <InlineMath math="x" /> に近い <InlineMath math="r_k" /> をとると、次を得る。</p>
+                        <BlockMath math="\begin{aligned} |f_n(x) - f(x)| &\leq |f_n(x) - f_n(r_k)| \\ &\quad + |f_n(r_k) - f(r_k)| \\ &\quad + |f(r_k) - f(x)| \leq 3\varepsilon \end{aligned}" />
+                        <p>右辺は <InlineMath math="x" /> によらないので、収束は一様である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

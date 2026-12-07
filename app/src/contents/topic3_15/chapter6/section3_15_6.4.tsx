@@ -5,104 +5,94 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function SecondIncompletenessTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                第一不完全性定理は「どんな公理系にも証明できない穴がある」ことを示しました。ゲーデルはさらに、その「証明できない文」の最も衝撃的な例を提示しました。それは他ならぬ「その体系自身が矛盾していないことの証明」です。
-            </p>
+            <p className="leading-relaxed">第一不完全性定理の証明の前半「<InlineMath math="T" /> が無矛盾ならば <InlineMath math="G" /> は証明できない」は、数についての有限的な議論です。この議論を <InlineMath math="T" /> の中で実行できると、<InlineMath math="T" /> は自分の無矛盾性を証明できないことがわかります。これが第二不完全性定理です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">第二不完全性定理</h2>
 
-            <p className="leading-relaxed">
-                体系の無矛盾性は、「矛盾式（<InlineMath math="\bot" />、例えば <InlineMath math="0=1" />）が証明不可能である」と論理式で書き下すことができます。これを <InlineMath math="\mathrm{Con}(\mathrm{PA})" /> と表記します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">証明可能性述語</h2>
+            <p className="leading-relaxed">以下、<InlineMath math="T" /> は PA を含む再帰的に公理化された理論とし、<InlineMath math="\pi(p, y)" /> は証明の関係を自然な形で表現する論理式とします。</p>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 6.4-1 (ゲーデルの第二不完全性定理 / Second Incompleteness Theorem)"
-            >
-                <p>
-                    ペアノ算術（PA）が（メタレベルで）無矛盾であるならば、PA 自身の無矛盾性を主張する論理式 <InlineMath math="\mathrm{Con}(\mathrm{PA})" /> は、PA 内部からは証明できない。
-                    <BlockMath math="\mathrm{PA} \nvdash \mathrm{Con}(\mathrm{PA})" />
-                </p>
-                <p>
-                    （※これも PA に限らず、算術を含む任意の無矛盾な形式体系について成り立つ。）
-                </p>
+            <ContentBox type="definition" title="Definition 6.4-1 (証明可能性述語と無矛盾性を表す文)">
+                <p><InlineMath math="\mathrm{Pr}(y) := \exists p\, \pi(p, y)" /> を <InlineMath math="T" /> の<b>証明可能性述語（provability predicate）</b>という。文 <InlineMath math="\sigma" /> に対し <InlineMath math="\mathrm{Pr}(\ulcorner \sigma \urcorner)" /> を <InlineMath math="\Box\sigma" /> と書く。矛盾した文 <InlineMath math="0 = S(0)" /> を <InlineMath math="\bot" /> と書き、次の文を <InlineMath math="T" /> の<b>無矛盾性を表す文</b>という。</p>
+                <BlockMath math="\mathrm{Con}(T) := \neg\Box\bot" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof (概念的解説)"
-            >
-                <p>
-                    第一不完全性定理の証明プロセスを振り返る。そこでの議論の骨格は
-                    「PA が無矛盾ならば、ゲーデル文 <InlineMath math="G" /> は証明不可能である」
-                    というものであった。
-                </p>
-                <p>
-                    この主張の前提「PA が無矛盾」はまさに <InlineMath math="\mathrm{Con}(\mathrm{PA})" /> であり、結論「<InlineMath math="G" /> は証明不可能」は <InlineMath math="G" /> 自身の定義そのものである。
-                    したがって、第一定理の証明の論理構造は、そのまま
-                    <BlockMath math="\mathrm{Con}(\mathrm{PA}) \to G" />
-                    という含意式として定式化できる。
-                </p>
-                <p>
-                    驚くべきことに、第一定理のメタレベルの証明は純粋に構成的であったため、この証明全体を PA 内部の自然数の計算に翻訳し、PA 自身の中で
-                    <BlockMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA}) \to G" />
-                    を証明することができる（このステップの厳密な実行は非常に長大で複雑である）。
-                </p>
-                <p>
-                    もし仮に <InlineMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA})" /> であったとしよう。するとモーダスポネンスにより <InlineMath math="\mathrm{PA} \vdash G" /> となってしまう。
-                    しかし第一定理により、PA が無矛盾なら <InlineMath math="\mathrm{PA} \nvdash G" /> であった。
-                    これは矛盾である。したがって、前提とした <InlineMath math="\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA})" /> が誤りであり、
-                    <BlockMath math="\mathrm{PA} \nvdash \mathrm{Con}(\mathrm{PA})" />
-                    でなければならない。
-                </p>
+            <ContentBox type="example" title="Example 6.4-1 (Con の内容)">
+                <p><InlineMath math="\mathrm{Con}(\mathrm{PA})" /> は「どの自然数も、<InlineMath math="0 = S(0)" /> の PA における証明の番号ではない」と述べる算術の文である。PA は無矛盾なので、この文は標準モデルで真である。</p>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\Box" /> は、次の3つの性質をもちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.4-1 (ヒルベルト＝ベルナイスの可導性条件)">
+                <p>任意の文 <InlineMath math="\sigma, \tau" /> について、次が成り立つ。</p>
+                <p>(D1) <InlineMath math="T \vdash \sigma" /> ならば <InlineMath math="T \vdash \Box\sigma" /></p>
+                <p>(D2) <InlineMath math="T \vdash \Box(\sigma \to \tau) \to (\Box\sigma \to \Box\tau)" /></p>
+                <p>(D3) <InlineMath math="T \vdash \Box\sigma \to \Box\Box\sigma" /></p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(D1) は、<InlineMath math="\sigma" /> の証明の番号を <InlineMath math="p_0" /> とすると、表現の条件から <InlineMath math="T \vdash \pi(\overline{p_0}, \ulcorner \sigma \urcorner)" /> となることによる。</p>
+                <p>(D2)、(D3) は概略を述べる。完全な証明は PA 内での構文の形式化を要するので省略する。(D2) は、「<InlineMath math="\sigma \to \tau" /> の証明と <InlineMath math="\sigma" /> の証明をつないで MP を適用すれば <InlineMath math="\tau" /> の証明になる」という事実を、PA の帰納法を使って PA の中で証明する。(D3) は (D1) の議論そのものを PA の中で実行する。一般には、存在量化子の中が有界量化だけで書ける形の文（<InlineMath math="\Sigma_1" /> 文）が真ならば PA で証明できる、という事実を形式化する。<InlineMath math="\Box\sigma" /> は <InlineMath math="\Sigma_1" /> 文にとれる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">ヒルベルトのプログラムへの影響</h2>
 
-            <p className="leading-relaxed">
-                この第二不完全性定理は、当時の数学界の大きな目標であった「ヒルベルト・プログラム」に壊滅的な打撃を与えました。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">第二不完全性定理</h2>
+            <p className="leading-relaxed">条件 (D1)〜(D3) と対角化補題だけから、定理が導かれます。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 6.4-1 (定理の哲学的意味)"
-            >
-                <p>
-                    PA の無矛盾性 <InlineMath math="\mathrm{Con}(\mathrm{PA})" /> が PA で証明できないということは、「PA が矛盾していないことを保証するには、PA よりも強い（信頼性が怪しいかもしれない）別の体系の力に頼るしかない」ということを意味する。
-                </p>
-                <p>
-                    例えば、ZFC 集合論（Chapter 7）を使えば PA の無矛盾性は証明できる。しかし今度は「ZFC 自身が無矛盾であるか（<InlineMath math="\mathrm{Con}(\mathrm{ZFC})" />）」は ZFC では証明できない。それを証明するにはさらに強い体系が必要になり、際限がない。
-                </p>
-                <p>
-                    絶対的な「数学の安全性」を、その内部から自己証明することは原理的に不可能なのである。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.4-2 (第二不完全性定理)">
+                <p><InlineMath math="T" /> が無矛盾ならば、次は成り立たない。</p>
+                <BlockMath math="T \vdash \mathrm{Con}(T)" />
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="ヒルベルトのプログラム"
-            >
-                <p>
-                    1920年代、ダフィット・ヒルベルトは「集合論のような直感の及ばない無限を扱う数学が矛盾を引き起こさないことを、有限的で安全な記号操作（算術レベル）のみを用いて証明する」という壮大な計画（ヒルベルト・プログラム）を提唱しました。
-                </p>
-                <p>
-                    しかし、第二不完全性定理は「算術自身でさえ、自身の無矛盾性を証明できない」ことを示しました。ましてや、より強力な集合論の無矛盾性を算術で証明することなど不可能です。これにより、ヒルベルトの当初の厳格なプログラムは実現不可能であることが確定しました。
-                </p>
-                <p>
-                    ただし、この挫折は論理学の終わりではありませんでした。その後ゲンツェンらによって「超限帰納法を少しだけ許容する」といった形でプログラムの拡張が図られ、現代の<strong>証明論（Proof Theory）</strong>という豊穣な分野へと発展しています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="G" /> を <InlineMath math="T \vdash G \leftrightarrow \neg\Box G" /> を満たすゲーデル文とする。まず <InlineMath math="T \vdash \mathrm{Con}(T) \to G" /> を示す。</p>
+                <p><InlineMath math="T \vdash G \to (\Box G \to \bot)" /> である。(D1) と (D2) により、<InlineMath math="T \vdash \Box G \to \Box(\Box G \to \bot)" /> となる。再び (D2) により、次を得る。</p>
+                <BlockMath math="T \vdash \Box G \to (\Box\Box G \to \Box\bot)" />
+                <p>(D3) の <InlineMath math="T \vdash \Box G \to \Box\Box G" /> と合わせて、<InlineMath math="T \vdash \Box G \to \Box\bot" /> である。対偶をとると <InlineMath math="T \vdash \mathrm{Con}(T) \to \neg\Box G" />、すなわち <InlineMath math="T \vdash \mathrm{Con}(T) \to G" /> を得る。</p>
+                <p>ここで <InlineMath math="T \vdash \mathrm{Con}(T)" /> とすると <InlineMath math="T \vdash G" /> となる。これは第一不完全性定理（Theorem 6.3-1 (1)）に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 6.4-2 (より強い体系からの証明)">
+                <p>ZFC は、自然数の全体を集合として構成し、それが PA のモデルであることを証明できる。したがって <InlineMath math="\mathrm{ZFC} \vdash \mathrm{Con}(\mathrm{PA})" /> である。しかし同じ定理により、ZFC が無矛盾ならば <InlineMath math="\mathrm{Con}(\mathrm{ZFC})" /> は ZFC で証明できない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">理論の無矛盾性は、原理的に、より強い仮定を使ってしか証明できません。同じ道具から、次の意外な定理も得られます。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.4-3 (レープの定理)">
+                <p>文 <InlineMath math="\sigma" /> について、<InlineMath math="T \vdash \Box\sigma \to \sigma" /> ならば次が成り立つ。</p>
+                <BlockMath math="T \vdash \sigma" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>対角化補題により、<InlineMath math="T \vdash \psi \leftrightarrow (\Box\psi \to \sigma)" /> となる文 <InlineMath math="\psi" /> をとる。<InlineMath math="T \vdash \psi \to (\Box\psi \to \sigma)" /> に (D1)、(D2) を使うと、<InlineMath math="T \vdash \Box\psi \to (\Box\Box\psi \to \Box\sigma)" /> となる。(D3) と合わせて <InlineMath math="T \vdash \Box\psi \to \Box\sigma" /> である。仮定により <InlineMath math="T \vdash \Box\psi \to \sigma" /> を得る。これは <InlineMath math="\psi" /> と同値なので <InlineMath math="T \vdash \psi" /> である。(D1) により <InlineMath math="T \vdash \Box\psi" /> となり、<InlineMath math="T \vdash \sigma" /> を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">具体的な場合で、結果の使い方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 6.4-3 (「私は証明できる」という文)">
+                <p><InlineMath math="T \vdash H \leftrightarrow \Box H" /> を満たす文 <InlineMath math="H" />（ヘンキン文）を考える。<InlineMath math="T \vdash \Box H \to H" /> が成り立つので、レープの定理により <InlineMath math="T \vdash H" /> である。「私は証明できる」と述べる文は、実際に証明できる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">レープの定理で <InlineMath math="\sigma = \bot" /> とすると、<InlineMath math="\Box\bot \to \bot" /> は <InlineMath math="\mathrm{Con}(T)" /> と同値なので、第二不完全性定理が再び得られます。</p>
+
+            <ContentBox type="remark" title="無矛盾性の証明は無意味なのか">
+                <p>第二不完全性定理は、算術の無矛盾性が示せないと言っているのではありません。ゲンツェンは1936年、順序数 <InlineMath math="\varepsilon_0" /> までの超限帰納法という、PA を超える一つの原理を使って PA の無矛盾性を証明しました。理論の強さを、無矛盾性の証明に必要な順序数で測る分野は、順序数解析と呼ばれ、現在も研究が続いています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>第二不完全性定理：</strong> いかなる無矛盾な（算術を含む）形式体系も、自分自身の無矛盾性を自身の内部で証明することはできない。</li>
-                    <li>第一定理の証明を体系内部で形式化することで導かれる。</li>
-                    <li>この定理により、数学の完全な安全性を内部から自己証明しようとする「ヒルベルトのプログラム」は原形での実現が否定された。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="\mathrm{Con}(T)" /> は、矛盾の証明がないことを述べる算術の文である。</li>
+                    <li>証明可能性述語は、可導性条件 (D1)〜(D3) を満たす。</li>
+                    <li>無矛盾な <InlineMath math="T" /> は、<InlineMath math="\mathrm{Con}(T)" /> を証明できない。</li>
+                    <li><InlineMath math="\Box\sigma \to \sigma" /> が証明できるのは、<InlineMath math="\sigma" /> が証明できる場合に限る（レープの定理）。</li>
                 </ul>
             </ContentBox>
         </section>

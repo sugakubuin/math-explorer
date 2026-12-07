@@ -2,290 +2,181 @@ import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
 
-export default function DerivativeApplications() {
+export default function LHopitalsRule() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                導関数の最も重要な応用の一つは、<strong>関数のグラフの概形を描くこと</strong>です。
-                導関数の符号から関数の「増減（増加・減少）」が分かり、第2次導関数の符号から「凹凸（曲がり具合）」が分かります。
-                これらの情報をまとめることで、複雑な関数の全体像を捉えることができます。
+                極限の計算において、<InlineMath math="x \to a" /> のときに分子と分母が共に <InlineMath math="0" /> に近づく場合を<strong>「<InlineMath math="0/0" />型の不定形」</strong>、
+                共に無限大に発散する場合を<strong>「<InlineMath math="\infty/\infty" />型の不定形」</strong>と呼びます。
+                これらの極限を求める強力な道具が、導関数を利用する<strong>ロピタルの定理</strong>です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
-                 平均値の定理
+                 不定形の種類
             ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">平均値の定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">不定形の種類</h2>
 
             <p>
-                微分学における最も重要で根幹をなす定理です。「関数の平均変化率（割線の傾き）と一致する瞬間変化率（接線の傾き）を持つ点が、区間のどこかに必ず存在する」ことを保証します。
+                極限の商の法則（<InlineMath math="\lim(f/g) = (\lim f)/(\lim g)" />）が使えない特殊なケースです。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 2.6-1 （ロルの定理 / Rolle's Theorem）">
+            <ContentBox type="definition" title="Definition 2.6-1 （不定形：Indeterminate Forms）">
                 <p>
-                    関数 <InlineMath math="f(x)" /> が閉区間 <InlineMath math="[a, b]" /> で連続、開区間 <InlineMath math="(a, b)" /> で微分可能であり、
-                    さらに <strong><InlineMath math="f(a) = f(b)" /></strong> であるとする。
-                    このとき、
-                </p>
-                <BlockMath math="f'(c) = 0 \quad (a < c < b)" />
-                <p>
-                    を満たす実数 <InlineMath math="c" /> が少なくとも1つ存在する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof （ロルの定理の概略）">
-                <p>
-                    最大値・最小値の定理により、閉区間上で連続な関数は必ず最大値と最小値を持ちます。
-                </p>
-                <ol className="list-decimal pl-5 mt-2 space-y-1">
-                    <li>
-                        関数がずっと定数の場合：区間内のすべての点で <InlineMath math="f'(x) = 0" /> となり定理は成り立ちます。
-                    </li>
-                    <li>
-                        関数が定数でない場合：最大値か最小値の少なくとも一方は、端点（<InlineMath math="a, b" />）ではなく開区間 <InlineMath math="(a, b)" /> 内のどこか（仮に <InlineMath math="c" /> とします）でとることになります。
-                    </li>
-                </ol>
-                <p className="mt-2">
-                    この点 <InlineMath math="c" /> では、もし <InlineMath math="f'(c) > 0" /> ならばその直後でより大きい値をとるはずであり、
-                    <InlineMath math="f'(c) < 0" /> ならばその直前でより大きい値をとっていたはずです。
-                    したがって最大・最小をとる点では接線の傾きは <InlineMath math="0" />、すなわち <InlineMath math="f'(c) = 0" /> でなければなりません。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="theorem" title="Theorem 2.6-2 （平均値の定理 / Mean Value Theorem）">
-                <p>
-                    ロルの定理の条件「<InlineMath math="f(a) = f(b)" />」を外した一般的な形です。<br />
-                    関数 <InlineMath math="f(x)" /> が閉区間 <InlineMath math="[a, b]" /> で連続、開区間 <InlineMath math="(a, b)" /> で微分可能であるとき、
-                </p>
-                <BlockMath math="\frac{f(b) - f(a)}{b - a} = f'(c) \quad (a < c < b)" />
-                <p>
-                    を満たす実数 <InlineMath math="c" /> が少なくとも1つ存在する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof （平均値の定理）">
-                <p>
-                    ロルの定理を使って証明できます。
-                    関数上の両端点 <InlineMath math="(a, f(a))" /> と <InlineMath math="(b, f(b))" /> を結ぶ直線の式を <InlineMath math="g(x)" /> とします。
-                </p>
-                <BlockMath math="g(x) = f(a) + \frac{f(b) - f(a)}{b - a} (x - a)" />
-                <p>
-                    新しく関数 <InlineMath math="h(x) = f(x) - g(x)" /> （元の関数と直線の差）を作ると、<br />
-                    <InlineMath math="h(a) = f(a) - f(a) = 0" />, <InlineMath math="\quad h(b) = f(b) - f(b) = 0" /> となるため、<InlineMath math="h(x)" /> に対してロルの定理が使えます。
-                </p>
-                <p>
-                    ロルの定理より、ある <InlineMath math="c \in (a, b)" /> で <InlineMath math="h'(c) = 0" /> となります。<br />
-                    ここで <InlineMath math="h'(x) = f'(x) - g'(x) = f'(x) - \frac{f(b) - f(a)}{b - a}" /> ですから、<InlineMath math="h'(c) = 0" /> は
-                </p>
-                <BlockMath math="f'(c) = \frac{f(b) - f(a)}{b - a}" />
-                <p>を意味し、定理が証明されます。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <ContentBox type="remark" title="Remark （平均値の定理の意義）">
-                <p>
-                    平均値の定理により、区間全体での関数の「変化量」を、ある1点での「微分係数（導関数の値）」に結びつけることができます。
-                    この定理から、「導関数が常に正なら関数は単調増加である」といった関数の性質が厳密に証明されます。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            {/* ──────────────────────────────
-                 関数の単調性と極値
-            ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">関数の単調性と極値</h2>
-
-            <p>
-                導関数の符号は関数の増減と直結しています。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.6-1 （導関数の符号と単調性）">
-                <p>
-                    ある区間において：
+                    極限 <InlineMath math="\displaystyle\lim_{x \to a} \frac{f(x)}{g(x)}" /> を評価するとき、次のような形になるものを<strong>不定形</strong>という：
                 </p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li>常に <InlineMath math="f'(x) > 0" /> ならば、<InlineMath math="f(x)" /> はその区間で<strong>単調増加</strong>する。</li>
-                    <li>常に <InlineMath math="f'(x) < 0" /> ならば、<InlineMath math="f(x)" /> はその区間で<strong>単調減少</strong>する。</li>
-                    <li>常に <InlineMath math="f'(x) = 0" /> ならば、<InlineMath math="f(x)" /> はその区間で<strong>定数</strong>である。</li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox type="definition" title="Definition 2.6-1 （極値：Local Extrema）">
-                <p>
-                    関数 <InlineMath math="f(x)" /> が <InlineMath math="x = c" /> の周辺で：
-                </p>
-                <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li>最も大きい値をとるとき、<InlineMath math="f(c)" /> を<strong>極大値</strong>（Local Maximum）という。</li>
-                    <li>最も小さい値をとるとき、<InlineMath math="f(c)" /> を<strong>極小値</strong>（Local Minimum）という。</li>
+                    <li><strong><InlineMath math="\frac{0}{0}" /> 型：</strong> <InlineMath math="\displaystyle\lim_{x\to a} f(x) = 0" /> かつ <InlineMath math="\displaystyle\lim_{x\to a} g(x) = 0" /></li>
+                    <li><strong><InlineMath math="\frac{\infty}{\infty}" /> 型：</strong> <InlineMath math="\displaystyle\lim_{x\to a} f(x) = \pm\infty" /> かつ <InlineMath math="\displaystyle\lim_{x\to a} g(x) = \pm\infty" /></li>
                 </ul>
                 <p className="mt-2 text-sm">
-                    極大値と極小値を合わせて<strong>極値</strong>と呼びます。
+                    ※ 他にも、変形によって上の2つに帰着できる <InlineMath math="0 \cdot \infty" /> 型、<InlineMath math="\infty - \infty" /> 型、<InlineMath math="1^\infty" /> 型、<InlineMath math="0^0" /> 型、<InlineMath math="\infty^0" /> 型などがある。
                 </p>
             </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 2.6-3 （極値の第1次判定条件）">
+            <ContentBox type="remark" title="Remark （どうして「不定形」？）">
                 <p>
-                    関数 <InlineMath math="f(x)" /> が <InlineMath math="x = c" /> で極値をとるとし、<InlineMath math="x = c" /> で微分可能ならば、
-                </p>
-                <BlockMath math="f'(c) = 0" />
-                <p>である（接線が水平になる）。</p>
-                <p className="mt-2 text-sm text-red-600 dark:text-red-400 font-bold">
-                    【注意】逆は成り立ちません。<InlineMath math="f'(c) = 0" /> であっても極値とは限りません（例：<InlineMath math="f(x) = x^3" /> における <InlineMath math="x = 0" />）。
-                    極値であるためには、<InlineMath math="x = c" /> の前後で <InlineMath math="f'(x)" /> の符号が変わる必要があります。
+                    不定形とは「極限が存在しない」という意味ではありません。
+                    「これだけではどんな値に収束するか（あるいは発散するか）が<strong>定まらない</strong>」という意味です。
+                    近づく「速さ」のバランスによって、<InlineMath math="0" /> になることも、定数になることも、あるいは <InlineMath math="\infty" /> になることもあります。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （極値の第1次判定条件）">
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            {/* ──────────────────────────────
+                 ロピタルの定理
+            ────────────────────────────── */}
+            <h2 className="text-2xl font-bold mt-8 mb-6">ロピタルの定理</h2>
+
+            <p>
+                不定形の極限は、分子と分母をそれぞれ独立して微分したものの極限に等しくなる、という定理です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 2.6-1 （ロピタルの定理 / L'Hôpital's Rule）">
                 <p>
-                    <InlineMath math="x = c" /> で極大値をとると仮定します。
-                    極大値の定義より、十分小さな <InlineMath math="h" /> に対して常に <InlineMath math="f(c+h) \le f(c)" /> となります。
+                    <InlineMath math="f(x), g(x)" /> が <InlineMath math="a" /> の近くで微分可能で、分母 <InlineMath math="g'(x) \neq 0" /> であるとする。
+                    極限 <InlineMath math="\displaystyle\lim_{x \to a} \frac{f(x)}{g(x)}" /> が <InlineMath math="\frac{0}{0}" /> 型または <InlineMath math="\frac{\infty}{\infty}" /> 型の不定形であるとき、
                 </p>
-                <ul className="list-disc pl-5 mt-2 space-y-2">
-                    <li>
-                        <InlineMath math="h > 0" /> （右側から近づく）の場合：<br />
-                        <InlineMath math="f(c+h) - f(c) \le 0" /> なので、差分商は負または <InlineMath math="0" /> になります。<br />
-                        <InlineMath math="\displaystyle \lim_{h \to 0+} \frac{f(c+h) - f(c)}{h} \le 0" />
-                    </li>
-                    <li>
-                        <InlineMath math="h < 0" /> （左側から近づく）の場合：<br />
-                        分母が負になるため差分商は正または <InlineMath math="0" /> になります。<br />
-                        <InlineMath math="\displaystyle \lim_{h \to 0-} \frac{f(c+h) - f(c)}{h} \ge 0" />
-                    </li>
-                </ul>
-                <p className="mt-2">
-                    <InlineMath math="x = c" /> で微分可能であるということは、両側からの極限が一致して <InlineMath math="f'(c)" /> になるということです。<br />
-                    <InlineMath math="0 \le f'(c) \le 0" /> を満たす実数は <InlineMath math="0" /> しかないため、<InlineMath math="f'(c) = 0" /> が導かれます。
-                    （極小値の場合も同様に証明できます）
+                <p className="mt-2 font-bold text-center">
+                    微分した関数の比の極限 <InlineMath math="\displaystyle\lim_{x \to a} \frac{f'(x)}{g'(x)}" /> が存在する（または <InlineMath math="\pm\infty" />）ならば、
+                </p>
+                <BlockMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}" />
+                <p>が成り立つ。この定理は <InlineMath math="x \to a+, x \to a-, x \to \pm\infty" /> の極限に対しても同様に成立する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof （ロピタルの定理の概略：0/0型・右側極限の場合）">
+                <p>
+                    厳密な証明には「コーシーの平均値の定理」が必要ですが（微分積分学II以降で詳しく学びます）、
+                    ここでは連続性を仮定した直感的な概略を示します。
+                </p>
+                <p>
+                    <InlineMath math="x \to a+" /> の極限を考えます。<InlineMath math="f(a) = 0" />、<InlineMath math="g(a) = 0" /> と拡張して連続関数とみなします。
+                    <InlineMath math="x" /> が <InlineMath math="a" /> に非常に近いとき、一次近似（接線の方程式）より：
+                </p>
+                <BlockMath math="\begin{aligned} f(x) &\approx f(a) + f'(a)(x-a) = f'(a)(x-a) \\ g(x) &\approx g(a) + g'(a)(x-a) = g'(a)(x-a) \end{aligned}" />
+                <p>
+                    したがって、これらの比をとると：
+                </p>
+                <BlockMath math="\frac{f(x)}{g(x)} \approx \frac{f'(a)(x-a)}{g'(a)(x-a)} = \frac{f'(a)}{g'(a)}" />
+                <p>
+                    <InlineMath math="x \to a" /> の極限をとれば、比の極限が導関数の比 <InlineMath math="\displaystyle \frac{f'(a)}{g'(a)}" /> （すなわち <InlineMath math="\displaystyle \lim_{x\to a}\frac{f'(x)}{g'(x)}" />）に近づくことが直感的に納得できます。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            {/* ──────────────────────────────
-                 凹凸と変曲点
-            ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">凹凸と変曲点</h2>
-
-            <p>
-                第2次導関数 <InlineMath math="f''(x)" /> の符号を調べることで、曲線の「曲がり方」が分かります。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.6-2 （上に凸・下に凸、変曲点）">
-                <ul className="list-disc pl-5 space-y-2">
-                    <li>
-                        <strong>下に凸（上に開く）：</strong> 曲線上の任意の2点を結ぶ線分が、常に曲線の上側にある状態。<br />
-                        （接線の傾きが次第に大きくなる）
-                    </li>
-                    <li>
-                        <strong>上に凸（下に開く）：</strong> 曲線上の任意の2点を結ぶ線分が、常に曲線の下側にある状態。<br />
-                        （接線の傾きが次第に小さくなる）
-                    </li>
-                    <li>
-                        <strong>変曲点：</strong> 曲線の凹凸が入れ替わる点。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <ContentBox type="proposition" title="Proposition 2.6-2 （第2次導関数と凹凸）">
-                <ul className="list-disc pl-5 space-y-1">
-                    <li>区間で常に <InlineMath math="f''(x) > 0" /> ならば、グラフは<strong>下に凸</strong>である。</li>
-                    <li>区間で常に <InlineMath math="f''(x) < 0" /> ならば、グラフは<strong>上に凸</strong>である。</li>
-                    <li><InlineMath math="f''(c) = 0" /> であり、<InlineMath math="x = c" /> の前後で <InlineMath math="f''(x)" /> の符号が変われば、点 <InlineMath math="(c, f(c))" /> は<strong>変曲点</strong>である。</li>
-                </ul>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            {/* ──────────────────────────────
-                 グラフの概形と増減表
-            ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">グラフの概形と増減表</h2>
-
-            <p>
-                これまでの知識である <InlineMath math="f'(x), f''(x)" /> の符号変化を表にまとめたものを<strong>増減表</strong>と呼びます。
-            </p>
-
-            <ContentBox type="remark" title="Remark （増減表の作成と概形の描き方）">
-                <p>関数のグラフを描く手順は以下の通り：</p>
-                <ol className="list-decimal pl-5 mt-2 space-y-1">
-                    <li><strong>定義域</strong>を確認し、必要であれば対称性や周期性を調べる。</li>
-                    <li><InlineMath math="f'(x)" /> を計算し、<InlineMath math="f'(x) = 0" /> となる <InlineMath math="x" /> を求める。</li>
-                    <li><InlineMath math="f''(x)" /> を計算し、<InlineMath math="f''(x) = 0" /> となる <InlineMath math="x" /> を求める。</li>
-                    <li>以上の <InlineMath math="x" /> を用いて増減表を作成し、<InlineMath math="f(x), f'(x), f''(x)" /> の符号と変化をまとめる。</li>
-                    <li>極値や変曲点の座標、<InlineMath math="x" />切片・<InlineMath math="y" />切片などの特徴的な点を計算する。</li>
-                    <li>極限（<InlineMath math="x \to \pm\infty" /> や漸近線）を調べる。</li>
-                    <li>増減表と計算結果を元に、なめらかな曲線でグラフを描く。</li>
-                </ol>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 2.6-1 （増減表の例）">
+            <ContentBox type="example" title="Example 2.6-1 （ 0 / 0 型への適用）">
                 <p>
-                    <InlineMath math="f(x) = x^3 - 3x" /> のグラフを描くための事前準備をする。
+                    <InlineMath math="\displaystyle\lim_{x \to 0} \frac{e^x - 1}{x}" /> を計算せよ。
                 </p>
                 <p className="mt-3"><strong>解．</strong></p>
-                <ul className="list-disc pl-5 mt-1 space-y-2">
-                    <li><InlineMath math="f'(x) = 3x^2 - 3 = 3(x-1)(x+1)" />。したがって <InlineMath math="x = \pm 1" /> で <InlineMath math="f'(x) = 0" />。</li>
-                    <li><InlineMath math="f''(x) = 6x" />。したがって <InlineMath math="x = 0" /> で <InlineMath math="f''(x) = 0" />。</li>
+                <p>
+                    <InlineMath math="x \to 0" /> のとき分子 <InlineMath math="e^x - 1 \to 1 - 1 = 0" />、分母 <InlineMath math="x \to 0" /> なので <InlineMath math="0/0" /> 型の不定形。<br />
+                    分子と分母をそれぞれ別々に <InlineMath math="x" /> で微分すると：
+                </p>
+                <ul className="list-disc pl-5 mt-1 space-y-1">
+                    <li><InlineMath math="(e^x - 1)' = e^x" /></li>
+                    <li><InlineMath math="(x)' = 1" /></li>
                 </ul>
-                <p className="mt-3">増減表：</p>
-                <div className="overflow-x-auto mt-2">
-                    <table className="min-w-full border-collapse border border-slate-300 dark:border-slate-600 text-center">
-                        <thead>
-                            <tr className="bg-slate-100 dark:bg-slate-800">
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="x" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-1" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="1" /></th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="\cdots" /></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="f'(x)" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                            </tr>
-                            <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="f''(x)" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="-" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="0" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2"><InlineMath math="+" /></td>
-                            </tr>
-                            <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-bold"><InlineMath math="f(x)" /></td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">⤴ (上凸増)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">2 (極大)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">⤵ (上凸減)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">0 (変曲点)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">⤵ (下凸減)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">-2 (極小)</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">⤴ (下凸増)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <p>
+                    ロピタルの定理より：
+                </p>
+                <BlockMath math="\lim_{x \to 0} \frac{e^x - 1}{x} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0} \frac{e^x}{1} = e^0 = 1" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.6-2 （ ∞ / ∞ 型への適用、複数回の使用）">
+                <p>
+                    <InlineMath math="\displaystyle\lim_{x \to \infty} \frac{e^x}{x^2}" /> を計算せよ。
+                </p>
+                <p className="mt-3"><strong>解．</strong></p>
+                <p>
+                    <InlineMath math="x \to \infty" /> のとき両者とも <InlineMath math="\infty" /> となるので <InlineMath math="\infty/\infty" /> 型。<br />
+                    ロピタルの定理を1回適用：
+                </p>
+                <BlockMath math="\lim_{x \to \infty} \frac{e^x}{x^2} \stackrel{\mathrm{L'H}}{=} \lim_{x \to \infty} \frac{e^x}{2x}" />
+                <p>
+                    まだ <InlineMath math="\infty/\infty" /> 型なので、もう1度ロピタルの定理を適用：
+                </p>
+                <BlockMath math="\lim_{x \to \infty} \frac{e^x}{2x} \stackrel{\mathrm{L'H}}{=} \lim_{x \to \infty} \frac{e^x}{2} = \infty" />
+                <p className="mt-2 text-sm text-slate-500">
+                    （指数関数 <InlineMath math="e^x" /> は多項式 <InlineMath math="x^2" /> よりも圧倒的に速く発散することがわかる）
+                </p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            {/* ──────────────────────────────
+                 その他の不定形
+            ────────────────────────────── */}
+            <h2 className="text-2xl font-bold mt-8 mb-6">その他の不定形から商の形への変換</h2>
+
+            <p>
+                元の式が商（分数）の形でなくても、変形することでロピタルの定理を使える形にできます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.6-3 （ 0 × ∞ 型からの変形）">
+                <p>
+                    <InlineMath math="\displaystyle\lim_{x \to 0+} x \log x" /> を計算せよ。<br />
+                    （<InlineMath math="x \to 0" /> は <InlineMath math="0" /> に、<InlineMath math="\log x \to -\infty" /> なので <InlineMath math="0 \cdot \infty" /> 型）。
+                </p>
+                <p className="mt-3"><strong>解．</strong></p>
+                <p>
+                    <InlineMath math="x = \frac{1}{\frac{1}{x}}" /> と無理やり分数の形に変形し、<InlineMath math="\frac{\infty}{\infty}" /> 型にする：
+                </p>
+                <BlockMath math="\lim_{x \to 0+} x \log x = \lim_{x \to 0+} \frac{\log x}{\frac{1}{x}}" />
+                <p>
+                    ロピタルの定理を適用：
+                </p>
+                <BlockMath math="\begin{aligned} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0+} \frac{\frac{1}{x}}{-\frac{1}{x^2}} &= \lim_{x \to 0+} (-\frac{x^2}{x}) \\ &= \lim_{x \to 0+} (-x) = 0 \end{aligned}" />
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            {/* ──────────────────────────────
+                 注意点と限界
+            ────────────────────────────── */}
+            <h2 className="text-2xl font-bold mt-8 mb-6">注意点と適用の限界</h2>
+
+            <p>
+                ロピタルの定理は便利ですが、万能ではありませんし、誤用しやすい点もあります。
+            </p>
+
+            <ContentBox type="remark" title="Remark （ロピタルの定理が適用できない例）">
+                <ol className="list-decimal pl-5 space-y-3">
+                    <li>
+                        <strong>不定形でない場合に適用してしまう：</strong><br />
+                        <InlineMath math="\displaystyle\lim_{x \to 0} \frac{x+1}{x+2}" /> は <InlineMath math="\frac{1}{2}" /> に収束します。しかしこれを無理にロピタルの定理で解こうとしてそれぞれ微分すると <InlineMath math="\displaystyle\lim_{x \to 0}\frac{1}{1} = 1" /> となり、<strong>誤答</strong>になります。
+                    </li>
+                    <li>
+                        <strong><InlineMath math="\frac{f'}{g'}" /> の極限が存在しない場合：</strong><br />
+                        <InlineMath math="\displaystyle\lim_{x \to \infty} \frac{x + \sin x}{x}" /> （<InlineMath math="\infty/\infty" /> 型）。<br />
+                        ロピタルの定理を試すと <InlineMath math="\displaystyle\lim_{x \to \infty} \frac{1 + \cos x}{1} = 1 + \cos x" /> となり、<InlineMath math="\cos" /> が振動するため極限が存在しません。定理は「右辺が存在するならば左辺もそれと一致する」なので、この場合は何も主張しません。<br />
+                        （正解は：<InlineMath math="\frac{x}{x} + \frac{\sin x}{x} = 1 + 0 = 1" />）
+                    </li>
+                </ol>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -293,10 +184,10 @@ export default function DerivativeApplications() {
             {/* まとめ */}
             <ContentBox type="note" title="§2.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><strong>平均値の定理</strong>は、微分の理論を支える重要な定理である（Theorem 2.6-2）。</li>
-                    <li><InlineMath math="f'(x)" /> の符号から関数の<strong>増減</strong>と<strong>極値</strong>がわかる（Proposition 2.6-1, Definition 2.6-1）。</li>
-                    <li><InlineMath math="f''(x)" /> の符号から曲線の<strong>凹凸</strong>と<strong>変曲点</strong>がわかる（Proposition 2.6-2, Definition 2.6-2）。</li>
-                    <li>これらをまとめた<strong>増減表</strong>を作成することで、関数のグラフの概形を正確に描くことができる。</li>
+                    <li><InlineMath math="0/0" /> 型や <InlineMath math="\infty/\infty" /> 型の<strong>不定形</strong>の極限に<strong>ロピタルの定理</strong>が有効（Theorem 2.6-1）。</li>
+                    <li><InlineMath math="\displaystyle\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}" /> と分子・分母を独立して微分する（<strong>商の微分法則とは違う</strong>ので間違えないこと）。</li>
+                    <li>適用前に<strong>必ず不定形かどうかを確認</strong>する。不定形でないものに適用すると誤った結果になる。</li>
+                    <li><InlineMath math="0 \cdot \infty" /> 型などは分数に直して不定形に帰着させることで計算できる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -85,11 +85,19 @@ export default function Exercises3_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={8}>
+                    <p>単位球 <InlineMath math="V" /> の上で、<InlineMath math="\varphi = 1" />、<InlineMath math="\psi = x^2 + y^2 + z^2" /> に対してグリーンの第一恒等式の両辺を計算し、一致することを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\nabla \varphi = \boldsymbol{0}" />、<InlineMath math="\Delta \psi = 6" /> なので、左辺は <InlineMath math="6 \cdot 4\pi/3 = 8\pi" /> である。</p>
+                        <p>境界の単位球面では <InlineMath math="\partial \psi / \partial n = 2r = 2" /> なので、右辺は <InlineMath math="2 \cdot 4\pi = 8\pi" /> である。両辺は一致する（Theorem 6.5-1）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="6" number={8}>
+                <ExerciseProblem chapterId="6" number={9}>
                     <p><InlineMath math="V" /> を標準領域とし、<InlineMath math="f, g" /> を <InlineMath math="V" /> を含む開集合上の <InlineMath math="C^2" /> 級関数とする。</p>
                     <p className="mt-2">(1) グリーンの第2恒等式</p>
                     <BlockMath math="\iiint_V (f\Delta g - g\Delta f)\,dV = \iint_{\partial V} (f\nabla g - g\nabla f) \cdot d\mathbf{S}" />
@@ -106,7 +114,7 @@ export default function Exercises3_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={9}>
+                <ExerciseProblem chapterId="6" number={10}>
                     <p><InlineMath math="V" /> を標準領域、<InlineMath math="\mathbf{F}" /> を <InlineMath math="V" /> を含む開集合上の <InlineMath math="C^1" /> 級ベクトル場とし、<InlineMath math="V" /> 上で <InlineMath math="\mathrm{div}\,\mathbf{F} \ge 0" />、<InlineMath math="\partial V" /> の正則な点で <InlineMath math="\mathbf{F} \cdot \mathbf{n} \le 0" />（<InlineMath math="\mathbf{n}" /> は外向き単位法線）であるとする。<InlineMath math="V" /> の内部で <InlineMath math="\mathrm{div}\,\mathbf{F} = 0" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p>発散定理（Theorem 6.1-1）より</p>
@@ -119,7 +127,7 @@ export default function Exercises3_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={10}>
+                <ExerciseProblem chapterId="6" number={11}>
                     <p>密度 <InlineMath math="\rho" /> の静止した液体の中に、標準領域 <InlineMath math="V" /> の形の物体が完全に沈んでいる。液体の圧力は <InlineMath math="p(x, y, z) = p_0 - \rho gz" />（<InlineMath math="p_0, g" /> は定数）で与えられ、物体の表面の面積要素 <InlineMath math="dS" /> は外向き単位法線 <InlineMath math="\mathbf{n}" /> に対して力 <InlineMath math="-p\,\mathbf{n}\,dS" /> を受ける。物体が受ける力の合計</p>
                     <BlockMath math="\mathbf{B} = -\iint_{\partial V} p\,\mathbf{n}\,dS" />
                     <p className="mt-2">（成分ごとの面積分）は <InlineMath math="(0, 0, \rho g|V|)" /> に等しいことを示せ（アルキメデスの原理）。ここで <InlineMath math="|V|" /> は <InlineMath math="V" /> の体積である。</p>
@@ -133,6 +141,17 @@ export default function Exercises3_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={12}>
+                    <p>有界で連結な領域 <InlineMath math="V" /> で、<InlineMath math="C^2" /> 級関数 <InlineMath math="u" /> が <InlineMath math="\Delta u = \lambda u" />（<InlineMath math="\lambda" /> は実数）を満たし、境界で <InlineMath math="u = 0" />、かつ <InlineMath math="u" /> は恒等的には <InlineMath math="0" /> でないとする。このとき <InlineMath math="\lambda < 0" /> であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>グリーンの第一恒等式で <InlineMath math="\varphi = \psi = u" /> とする。境界で <InlineMath math="u = 0" /> なので右辺は <InlineMath math="0" /> である。</p>
+                        <BlockMath math="\lambda \iiint_V u^2\, dV + \iiint_V |\nabla u|^2\, dV = 0" />
+                        <p><InlineMath math="u" /> は恒等的に <InlineMath math="0" /> でないので <InlineMath math="\iiint u^2 > 0" /> である。<InlineMath math="\iiint |\nabla u|^2 = 0" /> ならば <InlineMath math="u" /> は定数となり、境界条件から <InlineMath math="u = 0" /> となって矛盾する。よって <InlineMath math="\iiint |\nabla u|^2 > 0" /> であり、次を得る。</p>
+                        <BlockMath math="\lambda = - \frac{\iiint_V |\nabla u|^2\, dV}{\iiint_V u^2\, dV} < 0" />
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

@@ -5,100 +5,65 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MonadsFromAdjunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                モナドは突如として現れる概念ではありません。実は、すべての随伴関手のペアは、自動的にあるモナドを生み出します。
-            </p>
+            <p className="leading-relaxed">前節のモナドの例は、実はどれも随伴から生まれています。随伴 <InlineMath math="F \dashv G" /> があると、合成 <InlineMath math="GF" /> は片方の圏の自己関手になり、単位と余単位がモナドの構造を与えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">随伴からモナドへ</h2>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 7.2-1 (随伴からのモナドの構成)"
-            >
-                <p>
-                    随伴関係 <InlineMath math="F \dashv G" /> （<InlineMath math="F : \mathcal{C} \to \mathcal{D}, G : \mathcal{D} \to \mathcal{C}" />）が与えられたとする。随伴の単位を <InlineMath math="\eta : \mathrm{Id}_\mathcal{C} \Rightarrow G \circ F" />、余単位を <InlineMath math="\varepsilon : F \circ G \Rightarrow \mathrm{Id}_\mathcal{D}" /> とする。
-                </p>
-                <p>
-                    このとき、圏 <InlineMath math="\mathcal{C}" /> 上の自己関手 <InlineMath math="T = G \circ F" /> を考える。
-                    この <InlineMath math="T" /> は、以下の自然変換によって<strong>モナド <InlineMath math="(T, \mu, \eta)" /></strong> を構成する。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>単位 <InlineMath math="\eta" />：</strong> 随伴の単位 <InlineMath math="\eta : \mathrm{Id}_\mathcal{C} \Rightarrow T" /> をそのまま用いる。</li>
-                    <li><strong>乗法 <InlineMath math="\mu" />：</strong> 随伴の余単位 <InlineMath math="\varepsilon" /> の両側に <InlineMath math="G" /> と <InlineMath math="F" /> をウィスカリングしたもの、すなわち <InlineMath math="\mu = G \varepsilon F : G \circ F \circ G \circ F \Rightarrow G \circ F" /> （<InlineMath math="T^2 \Rightarrow T" />）とする。</li>
-                </ul>
+            <h2 className="text-2xl font-bold mt-8 mb-6">随伴からモナドを作る</h2>
+            <p className="leading-relaxed"><InlineMath math="F" /> で自由な代数系を作り、<InlineMath math="G" /> で台集合に戻る。この往復が自己関手 <InlineMath math="T = GF" /> です。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.2-1 (随伴の定めるモナド)">
+                <p>随伴 <InlineMath math="F \dashv G" />（<InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" />）の単位を <InlineMath math="\eta" />、余単位を <InlineMath math="\varepsilon" /> とする。<InlineMath math="T = GF" /> と次の <InlineMath math="\mu" /> により、<InlineMath math="(T, \eta, \mu)" /> は <InlineMath math="\mathcal{C}" /> の上のモナドになる。</p>
+                <BlockMath math="\mu_A = G \varepsilon_{F A} \colon G F G F A \to G F A" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    モナド公理を満たすことを確認する。結合律 <InlineMath math="\mu \circ T\mu = \mu \circ \mu T" /> について。
-                </p>
-                <p>
-                    <InlineMath math="T = GF, \mu = G\varepsilon F" /> を代入すると、
-                    <BlockMath math="\text{左辺} = (G\varepsilon F) \circ (GF)(G\varepsilon F) = G(\varepsilon \circ F G \varepsilon)F" />
-                    <BlockMath math="\text{右辺} = (G\varepsilon F) \circ (G\varepsilon F)(GF) = G(\varepsilon \circ \varepsilon F G)F" />
-                    （真ん中の部分に注目すると、余単位 <InlineMath math="\varepsilon" /> の自然性図式から <InlineMath math="\varepsilon \circ FG\varepsilon = \varepsilon \circ \varepsilon FG" /> が導かれるため、両辺は等しい。）
-                </p>
-                <p>
-                    単位律 <InlineMath math="\mu \circ T\eta = \mathrm{id}_T = \mu \circ \eta T" /> について。
-                    <BlockMath math="\mu \circ T\eta = (G\varepsilon F) \circ (GF\eta) = G(\varepsilon F \circ F\eta)" />
-                    ここで、随伴の三角恒等式 <InlineMath math="(\varepsilon F) \circ (F\eta) = \mathrm{id}_F" /> より、これは <InlineMath math="G(\mathrm{id}_F) = \mathrm{id}_{GF} = \mathrm{id}_T" /> となる。
-                    もう一つの単位律も、もう一方の三角恒等式から同様に導かれる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\mu = G \varepsilon F" /> は、自然変換のウィスカリングなので自然である。</p>
+                <p>単位律。<InlineMath math="\mu_A\, T \eta_A = G(\varepsilon_{FA}\, F \eta_A) = G(\mathrm{id}_{FA})" /> である。また <InlineMath math="\mu_A\, \eta_{TA} = G \varepsilon_{FA}\, \eta_{GFA} = \mathrm{id}_{GFA}" /> である。それぞれ第1、第2の三角恒等式（Theorem 6.1-1）を使った。</p>
+                <p>結合律。射 <InlineMath math="\varepsilon_{FA} \colon FGFA \to FA" /> についての <InlineMath math="\varepsilon" /> の自然性は次のとおりである。</p>
+                <BlockMath math="\varepsilon_{FA} \circ F G \varepsilon_{FA} = \varepsilon_{FA} \circ \varepsilon_{F G F A}" />
+                <p>両辺に <InlineMath math="G" /> を施すと、左辺は <InlineMath math="\mu_A\, T \mu_A" />、右辺は <InlineMath math="\mu_A\, \mu_{TA}" /> になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <ContentBox
-                type="example"
-                title="Example 7.2-1 (べき集合モナドの随伴による構成)"
-            >
-                <p>
-                    前節の「べき集合モナド <InlineMath math="\mathcal{P}" />」も、実は反変関手の随伴から生じている。
-                </p>
-                <p>
-                    関手 <InlineMath math="F : \mathbf{Set} \to \mathbf{Set}^{op}" />（要素を変えずに写像の向きだけ逆にする）と、関手 <InlineMath math="G : \mathbf{Set}^{op} \to \mathbf{Set}" />（<InlineMath math="A \mapsto \mathcal{P}(A)" />）の間に随伴 <InlineMath math="F \dashv G" /> がある。（これは「<InlineMath math="A" /> から <InlineMath math="B" /> の部分集合への写像」と「<InlineMath math="B" /> から <InlineMath math="A" /> の部分集合への写像」が二項関係として一対一対応することに由来する。）
-                </p>
-                <p>
-                    このとき <InlineMath math="G \circ F" /> がまさに <InlineMath math="\mathcal{P} : \mathbf{Set} \to \mathbf{Set}" /> であり、随伴の余単位から「和集合をとる」という乗法 <InlineMath math="\mu" /> が自然に導出される。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">証明で使ったのは、三角恒等式と <InlineMath math="\varepsilon" /> の自然性だけです。単位律は三角恒等式、結合律は自然性に対応しています。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">モナドの代数的側面</h2>
 
-            <p className="leading-relaxed">
-                代数学において最も身近な随伴である「自由生成と忘却」のペアも、非常にわかりやすいモナドを形成します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">例の確認</h2>
+            <p className="leading-relaxed">Example 7.1-2 の列のモナドが、随伴から得られることを確かめます。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 7.2-2 (自由群モナド)"
-            >
-                <p>
-                    自由群関手 <InlineMath math="F : \mathbf{Set} \to \mathbf{Grp}" /> と忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> の随伴 <InlineMath math="F \dashv U" /> から得られる <InlineMath math="\mathbf{Set}" /> 上のモナド <InlineMath math="T = U \circ F" /> を考える。
-                </p>
-                <p>
-                    対象 <InlineMath math="S" /> を与えると、<InlineMath math="T(S) = U(F(S))" /> は「<InlineMath math="S" /> の要素を文字として作られるすべての『語（文字列）』の集合」となる。（※群の演算を忘れているので、単なる語の集合である。）
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>単位 <InlineMath math="\eta_S : S \to T(S)" />：</strong> 単一の文字 <InlineMath math="s" /> を、長さ1の語 "s" とみなす操作。</li>
-                    <li><strong>乗法 <InlineMath math="\mu_S : T(T(S)) \to T(S)" />：</strong> <InlineMath math="T(T(S))" /> は「語を文字として作られた語（マトリョーシカのような文字列）」である。<InlineMath math="\mu_S" /> は、内部の境界（括弧）を無視して、ただの1つの長い語に「平坦化」する操作である。（例： 語 "(a \cdot b)" と "(c)" を使って作られた語 "(a \cdot b) \cdot (c)" を、平坦な語 "a \cdot b \cdot c" にする。）</li>
-                </ul>
-                <p>
-                    自由な代数構造を生成する操作の背後には、必ずこのような「平坦化可能なモナド」が潜んでいる。
-                </p>
+            <ContentBox type="example" title="Example 7.2-1 (自由モノイド)">
+                <p><InlineMath math="\mathbf{Mon}" /> をモノイドと準同型の圏、<InlineMath math="U \colon \mathbf{Mon} \to \mathbf{Set}" /> を忘却関手とする。有限列の全体 <InlineMath math="A^{\ast}" /> は、列の連結を積、空列を単位元とするモノイドであり、<InlineMath math="U" /> の左随伴の値である。写像 <InlineMath math="g \colon A \to U M" /> は、<InlineMath math="(a_1, \dots, a_n) \mapsto g(a_1) \cdots g(a_n)" /> にただ一通りに拡張されるからである。余単位 <InlineMath math="\varepsilon_M" /> は、<InlineMath math="M" /> の元の列を <InlineMath math="M" /> の中で掛け合わせる写像である。<InlineMath math="M = A^{\ast}" /> とすると、<InlineMath math="\mu_A = U \varepsilon_{A^{\ast}}" /> は列の連結になる。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 7.2-2 (自由ベクトル空間)">
+                <p>随伴 <InlineMath math="k^{(-)} \dashv U" /> のモナドは、<InlineMath math="T S" /> が <InlineMath math="S" /> の元の形式的な一次結合の全体である。<InlineMath math="\eta_S(s) = s" /> であり、<InlineMath math="\mu_S" /> は「一次結合の一次結合」を分配法則で展開する写像である。たとえば <InlineMath math="u = s + t" />、<InlineMath math="v = s - t" /> のとき、次のようになる。</p>
+                <BlockMath math="\mu_S(2 [u] + [v]) = 3 s + t" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.2-3 (ガロア接続の閉包)">
+                <p>ガロア接続 <InlineMath math="(f, g)" /> のモナドは、閉包作用素 <InlineMath math="g f" /> である。体の拡大のガロア対応（3-10 体論I）では、中間体や部分群を2回対応させる操作がこれにあたり、ガロア拡大では恒等写像になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">異なる随伴が、同じモナドを与えることもあります。たとえば、<InlineMath math="\mathcal{D}" /> を、<InlineMath math="FA" /> の形の対象からなる充満部分圏に取り替えても、<InlineMath math="GF" /> は変わりません。では、与えられたモナドは、すべて随伴から得られるのでしょうか。</p>
+
+            <ContentBox type="example" title="Example 7.2-4 (モノイドの作用)">
+                <p><InlineMath math="M" /> 集合と <InlineMath math="M" /> 写像の圏から <InlineMath math="\mathbf{Set}" /> への忘却関手は、左随伴 <InlineMath math="A \mapsto M \times A" /> をもつ。ここで <InlineMath math="M" /> は第1成分に左から作用する。写像 <InlineMath math="g \colon A \to X" /> は <InlineMath math="(m, a) \mapsto m \cdot g(a)" /> に拡張されるからである。得られるモナドは Example 7.1-3 である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この例のように、モナドの「代数」にあたる圏を作れば、随伴を復元できます。次節でこれを一般に行います。</p>
+
+            <ContentBox type="remark" title="随伴からモナドへの対応で失われるもの">
+                <p><InlineMath math="T = GF" /> だけを見ると、途中で経由した圏 <InlineMath math="\mathcal{D}" /> は見えなくなります。それでも、代数系の場合には、<InlineMath math="T" /> から <InlineMath math="\mathcal{D}" /> が復元できることが多いです。群や環やベクトル空間は、いずれも集合の上のモナドから復元されます。一方、位相空間の忘却関手から得られるモナドは恒等関手であり、位相の情報は残りません。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、モナドから2つの圏を構成します。</p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>すべての<strong>随伴関手のペア <InlineMath math="F \dashv G" /></strong> は、元の圏上に自己関手 <InlineMath math="T = G \circ F" /> としての<strong>モナド</strong>を誘導する。</li>
-                    <li>随伴の単位がそのままモナドの単位になり、余単位がモナドの乗法（平坦化）の役割を果たす。</li>
-                    <li>「自由生成して忘れる」というプロセスは、集合上に「式（語）」の構造を付加するモナドとして直感的に理解できる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>随伴 <InlineMath math="F \dashv G" /> は、モナド <InlineMath math="(GF, \eta, G \varepsilon F)" /> を定める。</li>
+                    <li>単位律は三角恒等式、結合律は余単位の自然性から従う。</li>
+                    <li>自由モノイドの随伴は列のモナドを与える。</li>
+                    <li>順序の随伴は閉包作用素を与える。</li>
                 </ul>
             </ContentBox>
         </section>

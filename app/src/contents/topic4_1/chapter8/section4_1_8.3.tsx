@@ -5,148 +5,127 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function NormalOperators() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                自己共役作用素とユニタリ作用素は、どちらも「自分自身と自らの随伴作用素が可換（作用させる順序を変えても同じ）」であるという共通した非常に良い性質を持っています。これらを包括するクラスが正規作用素です。
-            </p>
+            <p className="leading-relaxed">自己共役作用素とユニタリ作用素は、どちらも自分の随伴と交換します。この性質だけを取り出したのが正規作用素です。有限次元で正規行列がユニタリ対角化できたように、正規作用素はスペクトル定理が成り立つ最も広い有界作用素の族です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">正規作用素の定義と性質</h2>
-
-            <p>
-                正規作用素は、自己共役作用素とユニタリ作用素を特別な場合として含む、最も自然に拡張された「良い」作用素のクラスです。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">正規作用素の定義</h2>
+            <p className="leading-relaxed">随伴との可換性を条件にします。</p>
 
             <ContentBox type="definition" title="Definition 8.3-1 (正規作用素)">
-                <p>
-                    有界線形作用素 <InlineMath math="T" /> が、その随伴作用素 <InlineMath math="T^*" /> と可換であるとき、すなわち
-                </p>
-                <BlockMath math="T^* T = T T^*" />
-                <p>
-                    を満たすとき、<InlineMath math="T" /> を<b>正規作用素（normal operator）</b>という。
-                </p>
+                <p><InlineMath math="T \in B(H)" /> が</p>
+                <BlockMath math="T^\ast T = TT^\ast" />
+                <p>を満たすとき、<b>正規（normal）</b>であるという。</p>
             </ContentBox>
 
-            <p>
-                前節で学んだ作用素が、この定義の条件を実際に満たしていることを確認しておきましょう。
-            </p>
-
-            <ContentBox type="remark" title="自己共役作用素・ユニタリ作用素との関係">
-                <p>
-                    ・自己共役作用素は <InlineMath math="T^* = T" /> なので、<InlineMath math="T^* T = TT = T T^*" /> となり明らかに正規作用素です。<br />
-                    ・ユニタリ作用素は <InlineMath math="T^* T = I = T T^*" /> なので、これも明らかに正規作用素です。<br />
-                    正規作用素は、実数（自己共役）や絶対値1の複素数（ユニタリ）だけでなく、「一般の複素数」に対応する性質を持っています。
-                </p>
+            <ContentBox type="example" title="Example 8.3-1 (正規な例とそうでない例)">
+                <p>自己共役、歪自己共役、ユニタリな作用素、任意の有界関数による掛け算作用素は正規である。右シフトは <InlineMath math="S_r^\ast S_r = I" />、<InlineMath math="S_rS_r^\ast = I - P_1" />（<InlineMath math="P_1" /> は <InlineMath math="e_1" /> への射影）なので正規でない。</p>
             </ContentBox>
+            <p className="leading-relaxed">正規性は、<InlineMath math="T" /> と <InlineMath math="T^\ast" /> がベクトルを同じ長さに写すことと同じです。</p>
 
-            <p>
-                正規作用素の最も特徴的な性質は、任意のベクトルを作用させたときのノルムが、随伴作用素を作用させたときと完全に一致することです。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 8.3-1">
-                <p>
-                    正規作用素 <InlineMath math="T" /> に対して、すべてのベクトル <InlineMath math="x \in H" /> で以下が成り立つ。
-                </p>
-                <BlockMath math="\|Tx\| = \|T^* x\|" />
+            <ContentBox type="theorem" title="Theorem 8.3-1 (正規作用素の特徴づけ)">
+                <p><InlineMath math="T \in B(H)" /> が正規であることは、すべての <InlineMath math="x" /> で次が成り立つことと同値である。</p>
+                <BlockMath math="\|Tx\| = \|T^\ast x\|" />
             </ContentBox>
-
-            <p>
-                正規性の定義（可換性）を内積の形に書き直すことで、この強力な等式が証明されます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    内積の定義と正規性（<InlineMath math="T^* T = T T^*" />）を用いて計算する。<br />
-                    <InlineMath math="\|Tx\|^2" /> は次のように展開できる。
-                </p>
-                <BlockMath math="\|Tx\|^2 = \langle Tx, Tx \rangle = \langle x, T^* (Tx) \rangle = \langle x, T^*T x \rangle" />
-                <p>
-                    ここで <InlineMath math="T" /> が正規作用素であることから <InlineMath math="T^* T = T T^*" /> を用いると、
-                </p>
-                <BlockMath math="\langle x, T T^* x \rangle = \langle T^* x, T^* x \rangle = \|T^* x\|^2" />
-                <p>
-                    となり、<InlineMath math="\|Tx\| = \|T^* x\|" /> が得られる。
-                </p>
+                <p><InlineMath math="\|Tx\|^2 - \|T^\ast x\|^2 = \langle (T^\ast T - TT^\ast)x, x\rangle" /> である。<InlineMath math="C = T^\ast T - TT^\ast" /> は自己共役なので、Theorem 8.2-2 よりすべての <InlineMath math="x" /> で <InlineMath math="\langle Cx,x\rangle = 0" /> であることと <InlineMath math="C = 0" /> は同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この等式から、固有値と固有ベクトルの性質がすぐに得られます。</p>
 
-            <p>
-                自己共役でもユニタリでもないが、正規作用素であるような具体的な作用素の例を見てみましょう。
-            </p>
+            <ContentBox type="corollary" title="Corollary 8.3-1 (固有ベクトルの性質)">
+                <p><InlineMath math="T" /> を正規作用素とする。<InlineMath math="Tx = \lambda x" /> ならば</p>
+                <BlockMath math="T^\ast x = \overline{\lambda}x" />
+                <p>である。また、異なる固有値の固有ベクトルは直交する。</p>
+            </ContentBox>
 
-            <ContentBox type="example" title="Example 8.3-1">
-                <p>
-                    正規であるが、自己共役でもユニタリでもない作用素の例を挙げます。<br />
-                    <InlineMath math="\ell^2" /> 上の対角作用素 <InlineMath math="T(x_n) = (\lambda_n x_n)" /> において、<InlineMath math="\lambda_n = 1 + i/n" /> とします。<br />
-                    これは複素数であるため自己共役ではなく、絶対値が1でもないためユニタリでもありません。<br />
-                    しかし、<InlineMath math="T^*(x_n) = (\overline{\lambda_n} x_n)" /> であり、対角作用素同士は常に可換であるため、<InlineMath math="T^*T = TT^*" /> となり正規作用素の条件を満たします。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T - \lambda I" /> も正規なので <InlineMath math="\|(T^\ast - \overline{\lambda})x\| = \|(T - \lambda)x\| = 0" /> である。<InlineMath math="Ty = \mu y" />、<InlineMath math="\mu \ne \lambda" /> ならば</p>
+                <BlockMath math="\lambda\langle x,y\rangle = \langle x, T^\ast y\rangle = \mu\langle x,y\rangle" />
+                <p>となるので <InlineMath math="\langle x,y\rangle = 0" /> である。ここで <InlineMath math="T^\ast y = \overline{\mu}y" /> を使った。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">正規でない作用素では、固有ベクトルは直交するとは限りません。</p>
+
+            <ContentBox type="example" title="Example 8.3-2 (正規でない行列)">
+                <p><InlineMath math="\mathbb{C}^2" /> の行列で <InlineMath math="Te_1 = e_1" />、<InlineMath math="Te_2 = e_1 + 2e_2" /> とする。固有値 <InlineMath math="1, 2" /> の固有ベクトルは <InlineMath math="e_1" /> と <InlineMath math="e_1 + e_2" /> で、直交しない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">正規作用素の固有空間</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">可逆性とノルム</h2>
+            <p className="leading-relaxed">正規作用素では、可逆性が下からの評価だけで判定できます。</p>
 
-            <p>
-                自己共役作用素の「固有空間が直交する」という性質は、実は正規作用素の性質として一般化されます。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 8.3-2">
-                <p>
-                    正規作用素 <InlineMath math="T" /> の異なる固有値に属する固有ベクトルは互いに直交する。
-                </p>
+            <ContentBox type="proposition" title="Proposition 8.3-1 (正規作用素の可逆性)">
+                <p>正規作用素 <InlineMath math="T" /> が可逆であることは、定数 <InlineMath math="c > 0" /> があってすべての <InlineMath math="x" /> で <InlineMath math="\|Tx\| \ge c\|x\|" /> となることと同値である。</p>
             </ContentBox>
 
-            <p>
-                証明の手法も自己共役作用素の場合（Proposition 8.2-1）と似ていますが、正規作用素特有の性質（随伴とノルムが一致すること）を利用します。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、準備として補題を示す。<InlineMath math="T" /> が正規作用素であるとき、定数を用いた平行移動 <InlineMath math="T - \lambda I" /> も正規作用素である（計算で容易に確認できる）。<br />
-                    よって Proposition 8.3-1 を <InlineMath math="T - \lambda I" /> に適用すると、
-                </p>
-                <BlockMath math="\|(T - \lambda I)x\| = \|(T - \lambda I)^* x\| = \|(T^* - \bar{\lambda} I)x\|" />
-                <p>
-                    したがって、<InlineMath math="Tx = \lambda x" /> であること（左辺が0）と、<InlineMath math="T^* x = \bar{\lambda} x" /> であること（右辺が0）は同値である。<br />
-                    さて、<InlineMath math="Tx = \lambda x" /> および <InlineMath math="Ty = \mu y" /> とし、<InlineMath math="\lambda \neq \mu" /> とする。内積 <InlineMath math="\langle Tx, y \rangle" /> を2通りに計算する。
-                </p>
-                <BlockMath math="\langle Tx, y \rangle = \langle \lambda x, y \rangle = \lambda \langle x, y \rangle" />
-                <p>
-                    一方で、随伴作用素に移し、先ほどの補題 <InlineMath math="T^* y = \bar{\mu} y" /> を用いると
-                </p>
-                <BlockMath math="\langle Tx, y \rangle = \langle x, T^* y \rangle = \langle x, \bar{\mu} y \rangle = \mu \langle x, y \rangle" />
-                <p>
-                    よって <InlineMath math="\lambda \langle x, y \rangle = \mu \langle x, y \rangle" /> となり、<InlineMath math="(\lambda - \mu)\langle x, y \rangle = 0" />。
-                    <InlineMath math="\lambda \neq \mu" /> であるため、<InlineMath math="\langle x, y \rangle = 0" />（直交する）。
-                </p>
+                <p>可逆ならば <InlineMath math="c = 1/\|T^{-1}\|" /> とすればよい。逆に評価があれば、<InlineMath math="T" /> は単射で値域は閉である。<InlineMath math="(\mathrm{Ran}\,T)^\perp = \mathrm{Ker}\,T^\ast = \mathrm{Ker}\,T = \{0\}" />（Theorem 8.1-3、Theorem 8.3-1）なので全射である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">右シフトは <InlineMath math="\|S_rx\| = \|x\|" /> を満たすのに可逆でないので、正規性の仮定は外せません。次に、べき乗のノルムを調べます。</p>
 
-            <p>
-                この性質は、行列の対角化論において重要な意味を持つ「自然な一般化」となっています。
-            </p>
-
-            <ContentBox type="example" title="Example 8.3-2">
-                <p>
-                    有限次元（線形代数学）において、複雑な複素行列であっても「対角化可能かつ固有ベクトルが直交する（ユニタリ対角化可能）」ための必要十分条件は、その行列が正規行列（<InlineMath math="A^* A = A A^*" />）であることでした。<br />
-                    これは無限次元ヒルベルト空間においても同様であり、正規作用素に対するスペクトル定理（第10章）によって、「良い性質をもつ作用素は必ず直交する分解を持つ」という形で完全に一般化されます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 8.3-2 (べき乗のノルム)">
+                <p><InlineMath math="T" /> が正規ならば、すべての自然数 <InlineMath math="n" /> で次が成り立つ。</p>
+                <BlockMath math="\|T^n\| = \|T\|^n" />
             </ContentBox>
 
-            <p>
-                自己共役作用素やユニタリ作用素を含む広範な枠組みである正規作用素について振り返ります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 8.3-1 を <InlineMath math="Tx" /> に使うと <InlineMath math="\|T^2x\| = \|T^\ast Tx\|" /> である。よって C*恒等式より <InlineMath math="\|T^2\| = \|T^\ast T\| = \|T\|^2" /> となる。<InlineMath math="T^2" /> も正規なので、くり返して <InlineMath math="\|T^{2^k}\| = \|T\|^{2^k}" /> を得る。<InlineMath math="n \le 2^k" /> のとき</p>
+                <BlockMath math="\|T\|^{2^k} = \|T^{2^k}\| \le \|T^n\|\,\|T\|^{2^k - n}" />
+                <p>なので <InlineMath math="\|T^n\| \ge \|T\|^n" /> である。逆向きの不等式は常に成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この等式は、正規作用素のスペクトル半径がノルムに一致することを意味します（10.2 節）。正規でない場合との違いを例で見ます。</p>
+
+            <ContentBox type="example" title="Example 8.3-3 (べき零行列)">
+                <p><InlineMath math="Te_2 = e_1" />、<InlineMath math="Te_1 = 0" /> は <InlineMath math="\|T\| = 1" /> だが <InlineMath math="T^2 = 0" /> である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">実部と虚部への分解</h2>
+            <p className="leading-relaxed">複素数が実部と虚部に分かれるように、作用素も2つの自己共役作用素に分かれます。正規性は、その2つが交換することです。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.3-3 (直交座標分解)">
+                <p><InlineMath math="T = A + iB" />（<InlineMath math="A, B" /> は自己共役）とする。<InlineMath math="T" /> が正規であることは <InlineMath math="AB = BA" /> と同値である。このとき</p>
+                <BlockMath math="\|Tx\|^2 = \|Ax\|^2 + \|Bx\|^2" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T^\ast = A - iB" /> なので <InlineMath math="T^\ast T - TT^\ast = 2i(AB - BA)" /> である。可換ならば <InlineMath math="\|Tx\|^2 = \langle (A - iB)(A + iB)x, x\rangle = \langle (A^2 + B^2)x, x\rangle" /> となり、右辺は <InlineMath math="\|Ax\|^2 + \|Bx\|^2" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">分解を具体的な作用素で確かめます。</p>
+
+            <ContentBox type="example" title="Example 8.3-4 (掛け算作用素の分解)">
+                <p><InlineMath math="M_mf = mf" /> の実部と虚部は、<InlineMath math="\mathrm{Re}\,m" /> と <InlineMath math="\mathrm{Im}\,m" /> による掛け算作用素である。この2つは交換する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="正規性と対角化">
+                <p>有限次元では、正規行列はユニタリ行列で対角化できます（2-1 線形代数学II）。無限次元の正規作用素は固有ベクトルをもたないことがありますが、第10章のスペクトル定理により、ある意味で掛け算作用素に「対角化」できます。上の分解定理は、自己共役の場合から正規の場合を導くときの鍵になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="T^* T = T T^*" /> を満たす作用素を正規作用素とよび、自己共役作用素とユニタリ作用素を包括する。</li>
-                    <li>正規作用素は <InlineMath math="\|Tx\| = \|T^* x\|" /> を満たす。</li>
-                    <li>自己共役作用素でなくても、正規作用素であれば異なる固有値の固有ベクトルは直交する。これはスペクトル定理の基盤となる。</li>
+                    <li>正規作用素は <InlineMath math="\|Tx\| = \|T^\ast x\|" /> で特徴づけられる（Theorem 8.3-1）。</li>
+                    <li>異なる固有値の固有ベクトルは直交し、下からの評価があれば可逆である（Corollary 8.3-1、Proposition 8.3-1）。</li>
+                    <li><InlineMath math="\|T^n\| = \|T\|^n" /> であり、<InlineMath math="T" /> は可換な自己共役作用素で <InlineMath math="A+iB" /> と分解できる（Theorem 8.3-2、Theorem 8.3-3）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,143 +2,130 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DefinitionOfSecondFundamentalForm() {
+export default function SecondFundamentalFormDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                第一基本形式は曲面そのものの内側での距離を測るものでした。一方、「曲面が周囲の3次元空間の中でどれくらい曲がっているか」を測るためには、法線方向（曲面から浮き上がる方向）への曲がり具合を見る必要があります。これを記述するのが「第二基本形式」です。
+                第一基本形式は、曲面上での長さや角度を測りますが、曲面が空間の中でどれだけ曲がっているかは、わかりません。平面と円柱は、同じ第一基本形式をもちながら、空間内の形は異なります。この「曲がり具合」を測るのが、第二基本形式です。この節では、単位法ベクトル <InlineMath math="N" /> に沿った 2 階偏微分を使って、第二基本形式を定義し、その幾何学的な意味と変換則を調べます。以下、<InlineMath math="\sigma: U \to S" /> は正則な局所座標で、<InlineMath math="N" /> は単位法ベクトル（向きを 1 つ選んだもの）とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">第二基本形式の係数</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">第二基本形式の定義と計算</h2>
 
             <p className="leading-relaxed">
-                曲面のパラメータ表示の2階微分（曲率ベクトルに相当するもの）のうち、法線方向の成分を取り出したものを定義します。
+                曲面が接平面から離れていく度合いは、2 階偏微分ベクトルの、法線方向の成分で測られます。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.1-1 (第二基本形式)"
-            >
-                <p>
-                    正則曲面 <InlineMath math="\mathbf{x}(u,v)" /> の点 <InlineMath math="p" /> における<strong>第二基本形式（second fundamental form）</strong> <InlineMath math="II" /> を、次の2次形式として定義する。
-                    <BlockMath math="II = e\,du^2 + 2f\,du\,dv + g\,dv^2" />
-                </p>
-                <p>
-                    ここで、係数 <InlineMath math="e, f, g" /> は、2階の偏微分ベクトルと単位法ベクトル <InlineMath math="\mathbf{N}" /> の内積として定義される。
-                    <BlockMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N}" />
-                    <BlockMath math="f = \mathbf{x}_{uv} \cdot \mathbf{N} = \mathbf{x}_{vu} \cdot \mathbf{N}" />
-                    <BlockMath math="g = \mathbf{x}_{vv} \cdot \mathbf{N}" />
-                </p>
+            <ContentBox type="definition" title="Definition 4.1-1 (第二基本形式)">
+                <p>正則曲面片 <InlineMath math="\sigma(u, v)" /> と単位法ベクトル <InlineMath math="N" /> に対し、</p>
+                <BlockMath math="\ell = \langle \sigma_{uu}, N \rangle, \quad m = \langle \sigma_{uv}, N \rangle, \quad n = \langle \sigma_{vv}, N \rangle" />
+                <p>とおく。接ベクトル <InlineMath math="w = a\sigma_u + b\sigma_v" /> に対し、</p>
+                <BlockMath math="\mathrm{II}_p(w) = \ell a^2 + 2m\,ab + n b^2" />
+                <p>を、<b>第二基本形式（second fundamental form）</b>という。対称行列 <InlineMath math="h = \begin{pmatrix} \ell & m \\ m & n \end{pmatrix}" /> を、第二基本形式の行列という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.1-1 (平面・球面・円柱)">
+                <p>平面では <InlineMath math="\sigma_{uu} = \sigma_{uv} = \sigma_{vv} = 0" /> であるから、<InlineMath math="\ell = m = n = 0" /> である。半径 <InlineMath math="r" /> の球面（球面座標、外向きの <InlineMath math="N = \sigma/r" />）では、<InlineMath math="\sigma_{\theta\theta} = -\sigma" />、<InlineMath math="\sigma_{\theta\varphi} \perp N" />、<InlineMath math="\sigma_{\varphi\varphi} = -r\sin\theta\,(\cos\varphi, \sin\varphi, 0)" /> を用いて、</p>
+                <BlockMath math="\ell = -r, \quad m = 0, \quad n = -r\sin^2\theta" />
+                <p>を得る（<InlineMath math="\mathrm{II} = -\mathrm{I}/r" />）。円柱 <InlineMath math="\sigma(u, v) = (\cos v, \sin v, u)" />（<InlineMath math="N = (-\cos v, -\sin v, 0)" />）では、<InlineMath math="\sigma_{uu} = \sigma_{uv} = 0" />、<InlineMath math="\sigma_{vv} = (-\cos v, -\sin v, 0) = N" /> で、<InlineMath math="(\ell, m, n) = (0, 0, 1)" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                この係数 <InlineMath math="e, f, g" /> は、実は「法ベクトル自身の微分」との内積を用いても計算することができます。この性質は後の章で非常に重要になります。
+                法ベクトルの微分を使っても、第二基本形式の係数を表せます。この表示は、次の節の形状作用素への橋渡しになります。
             </p>
 
-            <ContentBox
-                type="proposition"
-                title={<span>Proposition 4.1-1 (<InlineMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u" /> 等の関係)</span>}
-            >
-                <p>
-                    第二基本形式の係数は、次のようにも表される。
-                    <BlockMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u" />
-                    <BlockMath math="f = -\mathbf{x}_u \cdot \mathbf{N}_v = -\mathbf{x}_v \cdot \mathbf{N}_u" />
-                    <BlockMath math="g = -\mathbf{x}_v \cdot \mathbf{N}_v" />
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.1-1 (法ベクトルの微分による表示)">
+                <p>第二基本形式の係数は、次のようにも書ける。</p>
+                <BlockMath math="\begin{aligned} \ell &= -\langle \sigma_u, N_u \rangle, \\ m &= -\langle \sigma_u, N_v \rangle = -\langle \sigma_v, N_u \rangle, \\ n &= -\langle \sigma_v, N_v \rangle \end{aligned}" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    接ベクトル <InlineMath math="\mathbf{x}_u" /> と法ベクトル <InlineMath math="\mathbf{N}" /> は常に直交するため、任意のパラメータ <InlineMath math="(u,v)" /> について
-                    <BlockMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />
-                    が成り立つ。
-                </p>
-                <p>
-                    この両辺を <InlineMath math="u" /> で偏微分する。積の微分公式より、
-                    <BlockMath math="\frac{\partial}{\partial u}(\mathbf{x}_u \cdot \mathbf{N}) = \mathbf{x}_{uu} \cdot \mathbf{N} + \mathbf{x}_u \cdot \mathbf{N}_u = 0" />
-                    となる。
-                </p>
-                <p>
-                    この式の第一項は定義より第二基本形式の係数 <InlineMath math="e" /> であるから、
-                    <BlockMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N} = -\mathbf{x}_u \cdot \mathbf{N}_u" />
-                    が得られる。<InlineMath math="f, g" /> についても、<InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" /> を <InlineMath math="v" /> で微分したり、<InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" /> を <InlineMath math="u, v" /> で微分することで同様に示される。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\langle \sigma_u, N \rangle = 0" /> を <InlineMath math="u" /> と <InlineMath math="v" /> で微分すると、<InlineMath math="\langle \sigma_{uu}, N \rangle + \langle \sigma_u, N_u \rangle = 0" /> と <InlineMath math="\langle \sigma_{uv}, N \rangle + \langle \sigma_u, N_v \rangle = 0" /> を得る。<InlineMath math="\langle \sigma_v, N \rangle = 0" /> を微分すると、同様に <InlineMath math="\langle \sigma_{uv}, N \rangle + \langle \sigma_v, N_u \rangle = 0" /> と <InlineMath math="\langle \sigma_{vv}, N \rangle + \langle \sigma_v, N_v \rangle = 0" /> を得る。これらから、すべての式が従う（<InlineMath math="\sigma_{uv} = \sigma_{vu}" /> による）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 4.1-1 (球面の第二基本形式)"
-            >
-                <p>
-                    半径 1 の球面について計算する。Example 2.2-1 で見た通り、法ベクトルは内向きで <InlineMath math="\mathbf{N} = -\mathbf{x}" /> であった。
-                </p>
-                <p>
-                    これを用いると、<InlineMath math="\mathbf{N}_u = -\mathbf{x}_u" /> および <InlineMath math="\mathbf{N}_v = -\mathbf{x}_v" /> となる。先ほどの命題の公式を用いると、
-                    <BlockMath math="e = -\mathbf{x}_u \cdot \mathbf{N}_u = -\mathbf{x}_u \cdot (-\mathbf{x}_u) = \mathbf{x}_u \cdot \mathbf{x}_u = E = 1" />
-                    <BlockMath math="f = -\mathbf{x}_u \cdot \mathbf{N}_v = \mathbf{x}_u \cdot \mathbf{x}_v = F = 0" />
-                    <BlockMath math="g = -\mathbf{x}_v \cdot \mathbf{N}_v = \mathbf{x}_v \cdot \mathbf{x}_v = G = \sin^2 u" />
-                </p>
-                <p>
-                    したがって、半径 1 の球面においては、第二基本形式の係数が第一基本形式の係数と完全に一致し、<InlineMath math="II = I" /> となる。これは球面が「すべての方向に向かって、同じだけ曲がっている」ことを示している。
-                </p>
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-2 (グラフの第二基本形式)">
+                <p>グラフ <InlineMath math="\sigma = (u, v, f(u, v))" /> では、<InlineMath math="\sigma_{uu} = (0, 0, f_{uu})" />、<InlineMath math="\sigma_{uv} = (0, 0, f_{uv})" />、<InlineMath math="\sigma_{vv} = (0, 0, f_{vv})" /> で、<InlineMath math="N = (-f_u, -f_v, 1)/W" />（<InlineMath math="W = \sqrt{1 + f_u^2 + f_v^2}" />）であるから、</p>
+                <BlockMath math="\ell = \frac{f_{uu}}{W}, \quad m = \frac{f_{uv}}{W}, \quad n = \frac{f_{vv}}{W}" />
+                <p>である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">第二基本形式の幾何的意味</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">幾何学的な意味と変換則</h2>
 
             <p className="leading-relaxed">
-                なぜこのような2次形式を考えるのでしょうか。それは、曲面上の曲線の「加速度」を分析すると明らかになります。
+                第二基本形式は、曲面が接平面からどれだけ離れるかを、2 次の近似で表します。
             </p>
 
-            <ContentBox
-                type="proposition"
-                title="Proposition 4.1-2 (法曲率との関係)"
-            >
-                <p>
-                    曲面 <InlineMath math="S" /> 上の曲線 <InlineMath math="\alpha(t) = \mathbf{x}(u(t), v(t))" /> の加速度ベクトル <InlineMath math="\alpha''(t)" /> の、曲面の法線方向成分の大きさ（符号付き）は、第二基本形式そのものである。
-                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = II(\dot{u}, \dot{v})" />
-                </p>
-                <p>
-                    すなわち、第二基本形式は「曲線が接平面から法線方向へとどれくらい浮き上がろうとしているか（曲がるか）」を計るものである。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.1-2 (接平面からの高さ)">
+                <p><InlineMath math="p = \sigma(u_0, v_0)" /> とする。接平面からの符号つきの高さ <InlineMath math="\langle \sigma(u_0 + h, v_0 + k) - p, N \rangle" /> は、<InlineMath math="(h, k) \to 0" /> のとき、</p>
+                <BlockMath math="\frac{1}{2}\bigl(\ell h^2 + 2m\,hk + nk^2\bigr) + o(h^2 + k^2)" />
+                <p>で与えられる。ここで <InlineMath math="\ell, m, n" /> は <InlineMath math="(u_0, v_0)" /> での値である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    曲線の速度ベクトルは <InlineMath math="\alpha'(t) = \mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v}" /> である。これをさらに <InlineMath math="t" /> で微分して加速度ベクトルを求める。
-                    <BlockMath math="\alpha''(t) = \frac{d}{dt} (\mathbf{x}_u \dot{u} + \mathbf{x}_v \dot{v})" />
-                    <BlockMath math="= (\mathbf{x}_{uu} \dot{u} + \mathbf{x}_{uv} \dot{v})\dot{u} + \mathbf{x}_u \ddot{u} + (\mathbf{x}_{vu} \dot{u} + \mathbf{x}_{vv} \dot{v})\dot{v} + \mathbf{x}_v \ddot{v}" />
-                    <BlockMath math="= \mathbf{x}_{uu} \dot{u}^2 + 2\mathbf{x}_{uv} \dot{u}\dot{v} + \mathbf{x}_{vv} \dot{v}^2 + \mathbf{x}_u \ddot{u} + \mathbf{x}_v \ddot{v}" />
-                </p>
-                <p>
-                    このベクトルと法ベクトル <InlineMath math="\mathbf{N}" /> の内積をとる。ここで <InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />、<InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" /> であるため、後半の2つの項は消滅する。
-                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = (\mathbf{x}_{uu} \cdot \mathbf{N}) \dot{u}^2 + 2(\mathbf{x}_{uv} \cdot \mathbf{N}) \dot{u}\dot{v} + (\mathbf{x}_{vv} \cdot \mathbf{N}) \dot{v}^2" />
-                </p>
-                <p>
-                    係数の定義から、これはまさに
-                    <BlockMath math="\alpha''(t) \cdot \mathbf{N} = e\dot{u}^2 + 2f\dot{u}\dot{v} + g\dot{v}^2 = II(\dot{u}, \dot{v})" />
-                    となる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>テイラーの定理により、<InlineMath math="\sigma(u_0 + h, v_0 + k) - p = h\sigma_u + k\sigma_v + \tfrac{1}{2}(h^2\sigma_{uu} + 2hk\,\sigma_{uv} + k^2\sigma_{vv}) + o(h^2 + k^2)" /> である。<InlineMath math="N" /> との内積をとると、<InlineMath math="\langle \sigma_u, N \rangle = \langle \sigma_v, N \rangle = 0" /> で、1 次の項が消え、<InlineMath math="\ell, m, n" /> の定義から主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-3 (球面と円柱の曲がり方)">
+                <p>球面（外向きの <InlineMath math="N" />）では、<InlineMath math="\mathrm{II} = -\mathrm{I}/r \le 0" /> で、すべての方向で、曲面は接平面の下側（<InlineMath math="N" /> と反対側）にある。円柱では <InlineMath math="\mathrm{II} = b^2 \ge 0" /> で、<InlineMath math="v" /> 方向（円周方向）には、<InlineMath math="N" /> の側に曲がり、<InlineMath math="u" /> 方向（母線方向）には、まったく曲がらない。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                局所座標を変えると、第二基本形式の成分も変わります。第一基本形式（Theorem 3.1-1）と異なり、法ベクトルの向きに由来する符号が現れます。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 4.1-1 (第二基本形式の変換則)">
+                <p><InlineMath math="\rho = \sigma \circ \varphi" />、<InlineMath math="J = D\varphi" /> とし、<InlineMath math="\sigma, \rho" /> の第二基本形式の行列を <InlineMath math="h, \tilde h" /> とする（法ベクトルは、それぞれの単位法ベクトル）。このとき、</p>
+                <BlockMath math="\tilde h = \mathrm{sgn}(\det J)\;J^{\top}(h \circ \varphi)\,J" />
+                <p>が成り立つ。特に、第二基本形式の値 <InlineMath math="\mathrm{II}(w)" /> は、向きを保つ座標変換で不変で、向きを反転する変換で符号が変わる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>連鎖律を 2 回用いると、<InlineMath math="\rho_{\tilde a\tilde b} = \displaystyle\sum_{i, j}\sigma_{ij}\,\varphi^i_{\tilde a}\varphi^j_{\tilde b} + \sum_i \sigma_i\,\varphi^i_{\tilde a\tilde b}" /> である（<InlineMath math="\tilde a, \tilde b \in \{\tilde u, \tilde v\}" />、<InlineMath math="i, j \in \{u, v\}" />）。<InlineMath math="N_\rho = \mathrm{sgn}(\det J)\,N_\sigma" />（Theorem 2.3-2）と、<InlineMath math="\langle \sigma_i, N \rangle = 0" /> に注意して内積をとると、第 2 項は消えて、</p>
+                <BlockMath math="\tilde h_{\tilde a\tilde b} = \mathrm{sgn}(\det J)\sum_{i, j}h_{ij}\,\varphi^i_{\tilde a}\varphi^j_{\tilde b}" />
+                <p>を得る。これは、行列で <InlineMath math="\tilde h = \mathrm{sgn}(\det J)\,J^{\top}hJ" /> と書ける。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.1-4 (パラメータの入れ替え)">
+                <p>Example 2.3-3 のように、<InlineMath math="\rho(\tilde u, \tilde v) = \sigma(\tilde v, \tilde u)" /> と入れ替えると、<InlineMath math="\det J = -1" /> で <InlineMath math="N_\rho = -N_\sigma" /> である。<InlineMath math="J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" /> であるから、<InlineMath math="\tilde h = -\begin{pmatrix} n & m \\ m & \ell \end{pmatrix}" /> となる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="第二基本形式の外的な性格">
+                <p>第二基本形式は、第一基本形式と異なり、曲面が空間にどのように入っているかに依存する、外的な量です。実際、平面と円柱は、局所等長ですが、第二基本形式は異なります（<InlineMath math="0" /> と <InlineMath math="\mathrm{d}v^2" />）。また、法ベクトルの向きを反転すると、第二基本形式の符号が変わります。この外的な情報と、第一基本形式の内的な情報の関係は、第 5 章のガウス方程式とコダッチ方程式で、明らかになります。次の節では、第二基本形式から、座標によらない線形写像（形状作用素）を作ります。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>第二基本形式 <InlineMath math="II = e\,du^2 + 2f\,du\,dv + g\,dv^2" /> は、曲面の空間内での曲がり具合を測る。</li>
-                    <li>係数 <InlineMath math="e, f, g" /> は、曲面の2階偏微分と法ベクトル <InlineMath math="\mathbf{N}" /> の内積、または接ベクトルと <InlineMath math="\mathbf{N}" /> の微分の内積として計算できる。</li>
-                    <li>幾何学的には、曲面上の曲線の加速度の「法線方向成分」を表している。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>第二基本形式は <InlineMath math="\mathrm{II}(w) = \ell a^2 + 2mab + nb^2" />（<InlineMath math="\ell = \langle \sigma_{uu}, N \rangle" /> など）で、<InlineMath math="-\langle \sigma_i, N_j \rangle" /> とも書ける（Definition 4.1-1、Proposition 4.1-1）。</li>
+                    <li>接平面からの高さは、2 次の近似で第二基本形式の <InlineMath math="1/2" /> 倍になる（Proposition 4.1-2）。</li>
+                    <li>変換則 <InlineMath math="\tilde h = \mathrm{sgn}(\det J)\,J^{\top}hJ" /> が成り立つ（Theorem 4.1-1）。</li>
                 </ul>
             </ContentBox>
         </section>

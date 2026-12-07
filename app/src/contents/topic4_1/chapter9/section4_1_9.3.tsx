@@ -2,141 +2,110 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SpectralTheoryOfCompactSelfAdjointOperators() {
+export default function CompactSelfAdjointSpectrum() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                有限次元の実対称行列は、必ず適切な直交行列によって対角化可能である（実ベクトルによる正規直交基底を用いて対角成分のみにできる）ことをご存知でしょう。<br />
-                無限次元ヒルベルト空間において、この性質を最も自然に引き継ぐのが「コンパクト自己共役作用素」です。本節では、この作用素が完全な固有分解（スペクトル分解）を持つことを示します。
-            </p>
+            <p className="leading-relaxed">対称行列は直交行列で対角化できました。コンパクトな自己共役作用素についても、まったく同じ形の定理が成り立ちます。固有ベクトルからなる正規直交系で、作用素が完全に表せるのです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">スペクトルの構造</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">固有値の存在</h2>
+            <p className="leading-relaxed">無限次元の有界自己共役作用素は、固有値をもたないことがあります。コンパクト性がその存在を保証します。</p>
 
-            <p>
-                「ほとんど有限次元」であるコンパクト作用素は、その固有値（スペクトル）も非常に強い制限を受けます。
-            </p>
+            <ContentBox type="example" title="Example 9.3-1 (固有値をもたない自己共役作用素)">
+                <p><InlineMath math="L^2(0,1)" /> の掛け算作用素 <InlineMath math="(Af)(t) = tf(t)" /> は自己共役だが、<InlineMath math="(t - \lambda)f = 0" /> は <InlineMath math="f = 0" /> を導くので固有値をもたない。<InlineMath math="A" /> はコンパクトでない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最大の固有値は、2次形式の最大化で見つかります。</p>
 
-            <ContentBox type="theorem" title="Theorem 9.3-1 (コンパクト自己共役作用素のスペクトル定理)">
-                <p>
-                    <InlineMath math="H" /> をヒルベルト空間、<InlineMath math="T" /> を <InlineMath math="H" /> 上のコンパクトな自己共役作用素（<InlineMath math="T^* = T" />）とする。このとき以下の性質が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="T" /> の <InlineMath math="0" /> でない固有値は、有限個であるか、または <InlineMath math="0" /> に収束する無限列 <InlineMath math="\lambda_1, \lambda_2, \dots \to 0" /> をなす。</li>
-                    <li><InlineMath math="0" /> でない各固有値 <InlineMath math="\lambda" /> に属する固有空間 <InlineMath math="E_\lambda = \{x \in H \mid Tx = \lambda x\}" /> は有限次元である。</li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 9.3-1 (固有値の存在)">
+                <p><InlineMath math="A \ne 0" /> をヒルベルト空間 <InlineMath math="H" /> 上のコンパクトな自己共役作用素とする。<InlineMath math="\|A\|" /> か <InlineMath math="-\|A\|" /> の少なくとも一方は <InlineMath math="A" /> の固有値である。</p>
             </ContentBox>
 
-            <p>
-                この制約の強さは、コンパクト性と直交性という本質の矛盾から生まれます。固有空間が無限に広がらないことを、背理法を用いて鮮やかに示します。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    2. から先に示す。仮にある <InlineMath math="\lambda \neq 0" /> について固有空間 <InlineMath math="E_\lambda" /> が無限次元であったとする。<br />
-                    <InlineMath math="E_\lambda" /> の中で正規直交系 <InlineMath math="\{e_n\}" /> を無数にとることができる。この数列は有界（<InlineMath math="\|e_n\| = 1" />）である。<br />
-                    これに <InlineMath math="T" /> を作用させると <InlineMath math="T e_n = \lambda e_n" /> であるが、異なる <InlineMath math="n, m" /> について
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \|T e_n - T e_m\|^2 &= \|\lambda e_n - \lambda e_m\|^2 \\
-                    &= |\lambda|^2 (\|e_n\|^2 + \|e_m\|^2) = 2|\lambda|^2 > 0
-                \end{aligned}" />
-                <p>
-                    となり、像列は互いに <InlineMath math="\sqrt{2}|\lambda|" /> 以上離れているため、いかなる収束部分列も持たない。これは <InlineMath math="T" /> がコンパクト作用素であることに反する。よって固有空間は有限次元である。
-                </p>
-                <p>
-                    1. についても背理法で示す。ある正数 <InlineMath math="\varepsilon > 0" /> に対して、絶対値が <InlineMath math="\varepsilon" /> 以上の固有値が無限個存在したとする。<br />
-                    それぞれの固有値に対応する単位固有ベクトル <InlineMath math="e_n" /> をとる。「自己共役作用素の異なる固有値の固有ベクトルは直交する（Proposition 8.2-1）」ため、これらは正規直交系をなす。<br />
-                    先ほどと同様に <InlineMath math="\|Te_n - Te_m\|^2 = \lambda_n^2 + \lambda_m^2 \geq 2\varepsilon^2" /> となり、収束部分列を持たずコンパクト性に矛盾する。<br />
-                    したがって、任意の <InlineMath math="\varepsilon > 0" /> に対して絶対値が <InlineMath math="\varepsilon" /> 以上の固有値は有限個しかなく、無限個の固有値を持つならばそれは <InlineMath math="0" /> に収束しなければならない。
-                </p>
+                <p>Theorem 8.2-2 より、単位ベクトル <InlineMath math="x_n" /> で <InlineMath math="|\langle Ax_n,x_n\rangle| \to \|A\|" /> となるものがある。部分列をとり <InlineMath math="\langle Ax_n,x_n\rangle \to \lambda" />（<InlineMath math="|\lambda| = \|A\|" />）、さらに <InlineMath math="Ax_n \to y" /> とする。</p>
+                <BlockMath math="\begin{aligned} \|Ax_n - \lambda x_n\|^2 &= \|Ax_n\|^2 + \lambda^2 \\ &\quad - 2\lambda\langle Ax_n, x_n\rangle \\ &\le 2\lambda^2 - 2\lambda\langle Ax_n,x_n\rangle \end{aligned}" />
+                <p>右辺は <InlineMath math="0" /> に収束するので <InlineMath math="\lambda x_n - Ax_n \to 0" /> である。よって <InlineMath math="x_n \to y/\lambda" /> となり、<InlineMath math="x = y/\lambda" /> は単位ベクトルで <InlineMath math="Ax = \lambda x" /> を満たす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">固有値がまったく見つからないのは <InlineMath math="A = 0" /> の場合だけです。次に、固有空間の大きさと固有値の分布を調べます。</p>
 
-            <p>
-                抽象的な定理の主張を、無限次元の対角行列という最も単純なモデルに当てはめて確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 9.3-1">
-                <p>
-                    対角作用素 <InlineMath math="T(x_n) = (x_n/n)" /> を考えます。<br />
-                    この作用素の固有値は明らかに対角成分である <InlineMath math="1/1, 1/2, 1/3, \dots, 1/n, \dots" /> です。<br />
-                    これらはすべて実数（自己共役）であり、<InlineMath math="0" /> でない固有値は無限個ありますが、確かに <InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に収束しています。また、各固有値に対応する固有ベクトルは標準基底の各軸 <InlineMath math="e_n" /> であり、すべて1次元（有限次元）です。
-                </p>
+            <ContentBox type="proposition" title="Proposition 9.3-1 (固有値の分布)">
+                <p><InlineMath math="A" /> をコンパクトな自己共役作用素とする。任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="|\lambda| \ge \varepsilon" /> を満たす固有値に属する固有ベクトルの正規直交系は有限である。</p>
             </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">正規直交基底の構成</h2>
-
-            <p>
-                上の定理は、作用素の「中身」はどうなっているかを示す最終的な形に帰着されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 9.3-2 (正規直交基底による表示)">
-                <p>
-                    ヒルベルト空間 <InlineMath math="H" /> 上のコンパクト自己共役作用素 <InlineMath math="T" /> に対して、<InlineMath math="T" /> の固有ベクトルからなる <InlineMath math="H" /> の正規直交基底（完全正規直交系）<InlineMath math="\{e_n\}" /> が存在する。<br />
-                    任意の <InlineMath math="x \in H" /> に対して、<InlineMath math="T" /> は以下のように展開表示できる。
-                </p>
-                <BlockMath math="Tx = \sum_n \lambda_n \langle x, e_n \rangle e_n" />
-                <p>
-                    （ここで <InlineMath math="\lambda_n" /> は <InlineMath math="e_n" /> に属する実の固有値である。）
-                </p>
-            </ContentBox>
-
-            <p>
-                この定理は、直交補空間を順次切り出しながら最大固有値の固有ベクトルを抽出していく、帰納的な手順によって証明されます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    証明の鍵は「<InlineMath math="T \neq 0" /> ならば、<InlineMath math="\|T\|" /> または <InlineMath math="-\|T\|" /> のどちらかが必ず <InlineMath math="T" /> の固有値になる」という事実（変分法とコンパクト性から証明される）を用いることである。<br />
-                    この事実を用いて、最大の絶対値をもつ固有値 <InlineMath math="\lambda_1" /> とその固有ベクトル <InlineMath math="e_1" /> を見つけることができる。<br />
-                    次に、<InlineMath math="e_1" /> と直交する部分空間 <InlineMath math="H_1 = \{e_1\}^\perp" /> を考える。<InlineMath math="T" /> が自己共役であることから <InlineMath math="T(H_1) \subset H_1" /> が示せ、<InlineMath math="H_1" /> に制限した作用素もやはりコンパクト自己共役である。<br />
-                    これを帰納的に繰り返し、直交する固有ベクトル <InlineMath math="e_1, e_2, \dots" /> を次々と取り出していく。<InlineMath math="\lambda_n \to 0" /> であることから、残った空間での作用素のノルムは <InlineMath math="0" /> に漸近し、結果としてこれらの固有ベクトルと <InlineMath math="\ker T" />（<InlineMath math="0" /> 固有空間。これも自己共役性から直交基底がとれる）のベクトルを合わせて <InlineMath math="H" /> 全体の正規直交基底が完成する。
-                </p>
+                <p>無限個の正規直交な固有ベクトル <InlineMath math="e_n" />（<InlineMath math="Ae_n = \lambda_ne_n" />、<InlineMath math="|\lambda_n| \ge \varepsilon" />）があるとする。このとき <InlineMath math="\|Ae_n\| = |\lambda_n| \ge \varepsilon" /> だが、<InlineMath math="e_n \rightharpoonup 0" /> なので <InlineMath math="\|Ae_n\| \to 0" /> である（Example 9.1-4）。矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">したがって、<InlineMath math="0" /> でない固有値の固有空間は有限次元で、固有値は <InlineMath math="0" /> 以外に集積しません。</p>
 
-            <p>
-                この無限和による作用素の表現形式は、有限次元の線形代数における行列の対角化と全く同じものとみなすことができます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title="Example 9.3-2">
-                <p>
-                    線形代数学において、実対称行列 <InlineMath math="A" /> は直交行列 <InlineMath math="U" /> （各列が直交する固有ベクトル <InlineMath math="u_i" />）を用いて <InlineMath math="A = U \Lambda U^T" /> と対角化できました。これを列ベクトルで書き下すと
-                </p>
-                <BlockMath math="A x = \sum_{i=1}^n \lambda_i (u_i^T x) u_i" />
-                <p>
-                    となります。内積の記法に置き換えれば <InlineMath math="\sum_{i=1}^n \lambda_i \langle x, u_i \rangle u_i" /> であり、Theorem 9.3-2 の式と全く同じ形をしています。無限次元特有の困難は「コンパクト性による極限の制御」だけであり、代数的な本質は有限次元のスペクトル分解と完全に一致していることがよくわかります。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">スペクトル定理</h2>
+            <p className="leading-relaxed">これらを組み合わせて、対角化定理を得ます。</p>
+
+            <ContentBox type="theorem" title="Theorem 9.3-2 (ヒルベルト＝シュミットの展開定理)">
+                <p><InlineMath math="A" /> をヒルベルト空間 <InlineMath math="H" /> のコンパクトな自己共役作用素とする。実数の固有値 <InlineMath math="\lambda_n \ne 0" /> と固有ベクトルの正規直交系 <InlineMath math="(e_n)" /> があって、すべての <InlineMath math="x" /> で</p>
+                <BlockMath math="Ax = \sum_n \lambda_n \langle x, e_n\rangle e_n" />
+                <p>が成り立つ。系が無限ならば</p>
+                <BlockMath math="\lambda_n \to 0" />
+                <p>である。</p>
             </ContentBox>
 
-            <p>
-                これほどまでに美しい結果が得られる「コンパクト」自己共役作用素の世界ですが、現実の物理学などを記述するには、次なる飛躍が必要です。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="0" /> でない各固有値の固有空間から正規直交基底をとって並べ、<InlineMath math="(e_n)" /> とする。Proposition 9.3-1 より、この系は可算で、無限なら <InlineMath math="\lambda_n \to 0" /> である。<InlineMath math="E" /> を <InlineMath math="(e_n)" /> の張る閉部分空間とする。<InlineMath math="AE \subset E" /> なので、自己共役性より <InlineMath math="AE^\perp \subset E^\perp" /> である。<InlineMath math="A" /> の <InlineMath math="E^\perp" /> への制限はコンパクトな自己共役作用素である。これが <InlineMath math="0" /> でなければ Theorem 9.3-1 より固有値 <InlineMath math="\ne 0" /> の固有ベクトルが <InlineMath math="E^\perp" /> にあり、<InlineMath math="E" /> の定義に反する。よって <InlineMath math="E^\perp \subset \mathrm{Ker}\,A" /> である。<InlineMath math="x = P_Ex + (x - P_Ex)" /> に <InlineMath math="A" /> を作用させ、Theorem 7.3-2 を使えば展開式を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="E^\perp" /> は <InlineMath math="\mathrm{Ker}\,A" /> なので、<InlineMath math="\mathrm{Ker}\,A" /> の正規直交基底を加えれば、<InlineMath math="H" /> は固有ベクトルからなる完全正規直交系をもちます。</p>
 
-            <ContentBox type="remark" title="一般のスペクトル理論へ向けて">
-                <p>
-                    本節の定理は非常に美しいですが、「コンパクト」という強い条件が必須でした。量子力学などで現れる位置作用素や運動量作用素はコンパクトでなく、さらに非有界作用素です。<br />
-                    次章（第10章）のスペクトル理論では、この足かせを外し、コンパクトでない一般の自己共役作用素にも「スペクトル分解定理」が成立することを見ていきます。和 <InlineMath math="\sum" /> が積分 <InlineMath math="\int" />（スペクトル測度）に変わるという飛躍を遂げることになります。
-                </p>
+            <ContentBox type="example" title="Example 9.3-2 (積分作用素の固有展開)">
+                <p><InlineMath math="L^2(0,1)" /> で核 <InlineMath math="k(s,t) = \min(s,t)" /> の積分作用素 <InlineMath math="G" /> は、コンパクトな自己共役作用素である。<InlineMath math="Gf = u" /> は <InlineMath math="-u'' = f" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u'(1) = 0" /> と同値である。固有値問題は <InlineMath math="-u'' = u/\lambda" /> となり</p>
+                <BlockMath math="\begin{aligned} e_n(t) &= \sqrt{2}\sin\bigl((n - \tfrac12)\pi t\bigr), \\ \lambda_n &= \frac{1}{(n - \tfrac12)^2\pi^2} \end{aligned}" />
+                <p>を得る。<InlineMath math="\mathrm{Ker}\,G = \{0\}" /> なので、<InlineMath math="(e_n)" /> は <InlineMath math="L^2(0,1)" /> の完全正規直交系である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この例を使うと、第3章で予告したヴォルテラ作用素のノルムが計算できます。</p>
+
+            <ContentBox type="example" title="Example 9.3-3 (ヴォルテラ作用素のノルム)">
+                <p><InlineMath math="\displaystyle Vf(t) = \int_0^t f" /> に対し、<InlineMath math="\displaystyle VV^\ast g(s) = \int_0^s\int_t^1 g(r)\,dr\,dt" /> は、積分順序を交換すると核 <InlineMath math="\min(s,r)" /> の積分作用素 <InlineMath math="G" /> に等しい。よって</p>
+                <BlockMath math="\|V\|^2 = \|VV^\ast\| = \lambda_1 = \frac{4}{\pi^2}" />
+                <p>であり、<InlineMath math="\|V\| = 2/\pi" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">固有値は、最大最小の原理でも特徴づけられます。</p>
+
+            <ContentBox type="theorem" title="Theorem 9.3-3 (ミニマックス原理)">
+                <p><InlineMath math="A \ge 0" /> をコンパクトな作用素とし、正の固有値を重複度を込めて <InlineMath math="\mu_1 \ge \mu_2 \ge \cdots" /> と並べる。<InlineMath math="n" /> 番目の固有値があるとき、次が成り立つ。</p>
+                <BlockMath math="\mu_n = \min_{\dim M = n-1}\ \max_{x \perp M,\,\|x\|=1} \langle Ax, x\rangle" />
             </ContentBox>
 
-            <p>
-                本節で示されたヒルベルト空間上の強力な分解定理について、基本的な性質を振り返ります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>固有ベクトルを <InlineMath math="e_k" /> とし、<InlineMath math="\mathrm{Ker}\,A" /> の部分を含めて展開すると <InlineMath math="\displaystyle \langle Ax,x\rangle = \sum_k \mu_k|\langle x,e_k\rangle|^2" /> である。<InlineMath math="M = \mathrm{span}(e_1,\ldots,e_{n-1})" /> ならば、<InlineMath math="x \perp M" /> で右辺は <InlineMath math="\mu_n" /> 以下で、<InlineMath math="x = e_n" /> で等号になる。一般の <InlineMath math="(n-1)" /> 次元の <InlineMath math="M" /> に対しては、<InlineMath math="\mathrm{span}(e_1,\ldots,e_n)" /> の中に <InlineMath math="M" /> と直交する単位ベクトル <InlineMath math="x" /> があり、<InlineMath math="\langle Ax,x\rangle \ge \mu_n" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この特徴づけの利点は、固有ベクトルを知らなくても固有値を比較できることです。</p>
+
+            <ContentBox type="example" title="Example 9.3-4 (固有値の単調性)">
+                <p><InlineMath math="0 \le A \le B" /> がともにコンパクトならば、ミニマックス原理より <InlineMath math="\mu_n(A) \le \mu_n(B)" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="主成分分析">
+                <p>データの共分散行列の固有ベクトルは、分散が最も大きい方向を順に与えます。無限次元版は、確率過程の共分散を核とする積分作用素の固有展開で、<b>カルーネン＝レーヴェ展開（Karhunen-Loève expansion）</b>と呼ばれます。信号の圧縮やパターン認識に使われています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>コンパクト自己共役作用素の <InlineMath math="0" /> でない固有値は <InlineMath math="0" /> に収束し、各固有空間は有限次元である。</li>
-                    <li>固有ベクトルを集めることで、無限次元空間全体を張る正規直交基底を作ることができる。</li>
-                    <li>これは有限次元における「実対称行列の直交対角化」の無限次元版そのものであり、作用素の内積と基底を用いた展開式で完全に表現される。</li>
+                    <li><InlineMath math="0" /> でないコンパクト自己共役作用素は、<InlineMath math="\pm\|A\|" /> のどちらかを固有値にもつ（Theorem 9.3-1）。</li>
+                    <li><InlineMath math="\displaystyle Ax = \sum\lambda_n\langle x,e_n\rangle e_n" /> と固有ベクトルで展開でき、<InlineMath math="\lambda_n \to 0" /> である（Theorem 9.3-2）。</li>
+                    <li>正の固有値はミニマックス原理で特徴づけられる（Theorem 9.3-3）。</li>
                 </ul>
             </ContentBox>
         </section>

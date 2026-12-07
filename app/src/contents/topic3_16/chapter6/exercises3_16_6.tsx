@@ -2,97 +2,99 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_15_Chapter6() {
+export default function Exercises3_16_Chapter6() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が関手 <InlineMath math="G : \mathcal{D} \to \mathcal{C}" /> の左随伴である（<InlineMath math="F \dashv G" />）ことの、hom 集合を用いた定義を記せ。</p>
+                    <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> と <InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> が随伴 <InlineMath math="F \dashv G" /> であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 6.1-1 より、任意の対象 <InlineMath math="A \in \mathcal{C}" /> と <InlineMath math="B \in \mathcal{D}" /> 間に以下の自然な全単射が存在することである。</p>
-                        <BlockMath math="\mathrm{Hom}_\mathcal{D}(F(A), B) \cong \mathrm{Hom}_\mathcal{C}(A, G(B))" />
+                        <p>対象 <InlineMath math="A, B" /> について自然な全単射 <InlineMath math="\mathrm{Hom}_{\mathcal{D}}(FA, B) \cong \mathrm{Hom}_{\mathcal{C}}(A, GB)" /> が存在することである（Definition 6.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={2}>
-                    <p>随伴 <InlineMath math="F \dashv G" /> における「単位（Unit）」 <InlineMath math="\eta" /> と 「余単位（Counit）」 <InlineMath math="\varepsilon" /> のそれぞれの定義域と値域（自然変換としての型）を記せ。</p>
+                    <p>随伴の単位 <InlineMath math="\eta" /> と余単位 <InlineMath math="\varepsilon" /> が満たす三角恒等式を書け。</p>
                     <ExerciseSolution>
-                        <p>Definition 6.1-2 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li>単位： <InlineMath math="\eta : \mathrm{Id}_\mathcal{C} \Rightarrow G \circ F" /></li>
-                            <li>余単位： <InlineMath math="\varepsilon : F \circ G \Rightarrow \mathrm{Id}_\mathcal{D}" /></li>
-                        </ul>
+                        <p>次の2式である（Theorem 6.1-1）。</p>
+                        <BlockMath math="\begin{aligned} \varepsilon_{F A} \circ F \eta_A &= \mathrm{id}_{F A}, \\ G \varepsilon_B \circ \eta_{G B} &= \mathrm{id}_{G B} \end{aligned}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={3}>
-                    <p>随伴の単位 <InlineMath math="\eta" /> と余単位 <InlineMath math="\varepsilon" /> が満たすべき「三角恒等式（Triangle Identities）」を2つ記せ。</p>
+                    <p>右随伴と左随伴は、それぞれ極限と余極限のどちらを保存するか。</p>
                     <ExerciseSolution>
-                        <p>Definition 6.1-2 より、以下の合成が恒等自然変換となる必要がある。</p>
-                        <BlockMath math="(\varepsilon F) \circ (F\eta) = \mathrm{id}_F \quad \text{および} \quad (G\varepsilon) \circ (\eta G) = \mathrm{id}_G" />
+                        <p>右随伴は極限を保存し（Theorem 6.3-3）、左随伴は余極限を保存する（Corollary 6.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="6" number={4}>
-                    <p>自由群随伴 <InlineMath math="F \dashv U" /> の単位 <InlineMath math="\eta_S : S \to U(F(S))" />（Example 6.1-2）が、集合論的にはどのような写像であるか説明せよ。</p>
+                    <p>自由群の随伴 <InlineMath math="F \dashv U" /> で、<InlineMath math="S = \{a\}" /> のとき、単位 <InlineMath math="\eta_S" /> と、群 <InlineMath math="G" /> の余単位 <InlineMath math="\varepsilon_G" /> を具体的に述べよ。</p>
                     <ExerciseSolution>
-                        <p>集合 <InlineMath math="S" /> の各要素を、その要素そのものを生成元（長さ1の単語）とする自由群の対象に埋め込む包含写像としての役割を持つ写像である。</p>
+                        <p><InlineMath math="\eta_S \colon \{a\} \to U F \{a\}" /> は、<InlineMath math="a" /> を生成元 <InlineMath math="a" /> に送る。<InlineMath math="F\{a\} \cong \mathbb{Z}" /> である。<InlineMath math="\varepsilon_G \colon F U G \to G" /> は、<InlineMath math="G" /> の元を文字とする語を、<InlineMath math="G" /> の中で実際に掛け合わせた元に送る準同型である（Definition 6.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p>集合の圏における随伴 <InlineMath math="(- \times A) \dashv (-)^A" />（Example 6.2-2）が、プログラミングなどの文脈で「カリー化（Currying）」と呼ばれる理由を述べよ。</p>
+                    <p>単調写像 <InlineMath math="f \colon \mathbb{Z} \to \mathbb{Z}" />、<InlineMath math="f(n) = 2n" /> の右随伴と左随伴を求めよ。</p>
                     <ExerciseSolution>
-                        <p>2変数の関数 <InlineMath math="X \times A \to Y" /> を、引数 <InlineMath math="X" /> を受け取ってから「引数 <InlineMath math="A" /> を受け取って <InlineMath math="Y" /> を返す関数」を返す操作（高階関数）に一対一で変換することと同義であるため。</p>
+                        <p>右随伴 <InlineMath math="g" /> は <InlineMath math="2n \leq m \iff n \leq g(m)" /> を満たすので、<InlineMath math="g(m) = \lfloor m/2 \rfloor" /> である。左随伴 <InlineMath math="h" /> は <InlineMath math="h(m) \leq n \iff m \leq 2n" /> を満たすので、<InlineMath math="h(m) = \lceil m/2 \rceil" /> である（Definition 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={6}>
-                    <p>自由関手（左随伴）と忘却関手（右随伴）のうち、直積（極限）を必ず保存するのはどちらか答えよ。またその具体例を一つ述べよ。</p>
+                    <p>忘却関手 <InlineMath math="U \colon \mathbf{Vect}_k \to \mathbf{Set}" /> が右随伴をもたないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 5.4-1 (RAPL) より、右随伴である<strong>忘却関手</strong>が極限を保存する。</p>
-                        <p>具体例として、群の直積 <InlineMath math="G \times H" /> の台集合をとる操作は、各群の台集合をとってから集合の直積をとる操作と一致する（ <InlineMath math="U(G \times H) \cong U(G) \times U(H)" /> ）。一方で自由群の直和は非交和（台集合の余積）とは一致しない。</p>
+                        <p>右随伴をもてば、<InlineMath math="U" /> は余極限、特に始対象を保存する（Corollary 6.3-1）。<InlineMath math="\mathbf{Vect}_k" /> の始対象は零空間で、その台集合は1元である。<InlineMath math="\mathbf{Set}" /> の始対象は空集合なので、保存されない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={7}>
-                    <p>ある関手が左随伴を持てば、それは同型を除いて一一に定まる理由を簡潔に述べよ。</p>
+                    <p><InlineMath math="F \dashv G" /> とする。<InlineMath math="F" /> がエピ射を保存することを、随伴の全単射を使って示せ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 6.3-1 より、随伴の構成要素である hom 集合の全単射が米田埋め込みと同型（表現可能関手の同型）を与えるため、米田の補題（対象の一意性）によって対象としての随伴関手が一意に決まるからである。</p>
+                        <p><InlineMath math="e \colon A \to A'" /> をエピ射とし、<InlineMath math="x, y \colon FA' \to B" /> が <InlineMath math="x\, Fe = y\, Fe" /> を満たすとする。<InlineMath math="\varphi" /> の自然性により <InlineMath math="\varphi(x\, Fe) = \varphi(x)\, e" /> なので、<InlineMath math="\varphi(x)\, e = \varphi(y)\, e" /> である。<InlineMath math="e" /> はエピ射なので <InlineMath math="\varphi(x) = \varphi(y)" /> となり、<InlineMath math="\varphi" /> が単射なので <InlineMath math="x = y" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p>Theorem 6.3-1（随伴の一意性）を、米田の補題を用いて証明せよ。すなわち、関手 <InlineMath math="F" /> の右随伴が <InlineMath math="G" /> と <InlineMath math="G'" /> の 2 つ存在すれば、<InlineMath math="G \cong G'" /> であることを示せ。</p>
+                    <p>随伴 <InlineMath math="F \dashv G" /> について、<InlineMath math="G" /> が充満忠実であるための必要十分条件は、余単位 <InlineMath math="\varepsilon" /> が自然同型であることである。これを示せ。</p>
                     <ExerciseSolution>
-                        <p>任意の <InlineMath math="A \in \mathcal{C}, B \in \mathcal{D}" /> に対し、随伴の定義より以下の全単射が <InlineMath math="A" /> について自然に成り立つ。</p>
-                        <BlockMath math="\mathrm{Hom}_\mathcal{C}(A, G(B)) \cong \mathrm{Hom}_\mathcal{D}(F(A), B) \cong \mathrm{Hom}_\mathcal{C}(A, G'(B))" />
-                        <p>これをまとめると、自然同型 <InlineMath math="\alpha_B : \mathrm{Hom}_\mathcal{C}(-, G(B)) \cong \mathrm{Hom}_\mathcal{C}(-, G'(B))" /> が得られる。</p>
-                        <p>米田埋め込み <InlineMath math="\mathcal{Y} : \mathcal{C} \to [\mathcal{C}^{op}, \mathbf{Set}]" /> は充満忠実であり、したがって「同型を反映する（reflects isomorphisms）」。</p>
-                        <p>すなわち <InlineMath math="\mathcal{Y}(G(B)) \cong \mathcal{Y}(G'(B))" /> であれば <InlineMath math="G(B) \cong G'(B)" /> である。この同型は <InlineMath math="B" /> についても自然であるため、関手として <InlineMath math="G \cong G'" /> である。</p>
+                        <p><InlineMath math="B, B'" /> について、写像 <InlineMath math="G_{B, B'}" /> と全単射 <InlineMath math="\varphi^{-1} \colon \mathrm{Hom}(GB, GB') \to \mathrm{Hom}(FGB, B')" /> の合成を考える。<InlineMath math="b \colon B \to B'" /> に対し、次が成り立つ。</p>
+                        <BlockMath math="\varphi^{-1}(G b) = \varepsilon_{B'}\, F G b = b\, \varepsilon_B" />
+                        <p>よって合成は <InlineMath math="b \mapsto b\, \varepsilon_B" /> である。<InlineMath math="G" /> が充満忠実であることは、すべての <InlineMath math="B'" /> でこの写像が全単射であること、すなわち <InlineMath math="h^{B} \Rightarrow h^{FGB}" /> が自然同型であることと同値である。これが <InlineMath math="\varepsilon_B" /> の同型性と同値であることを確かめる。</p>
+                        <p>全単射ならば、<InlineMath math="B' = FGB" /> での全射性により <InlineMath math="c\, \varepsilon_B = \mathrm{id}_{FGB}" /> となる <InlineMath math="c" /> がある。<InlineMath math="(\varepsilon_B c)\, \varepsilon_B = \varepsilon_B" /> と、<InlineMath math="B' = B" /> での単射性から、<InlineMath math="\varepsilon_B c = \mathrm{id}_B" /> である。逆に <InlineMath math="\varepsilon_B" /> が同型射ならば、<InlineMath math="b \mapsto b\, \varepsilon_B" /> は <InlineMath math="x \mapsto x\, \varepsilon_B^{-1}" /> を逆写像にもつ。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={9}>
-                    <p>随伴 <InlineMath math="(F, G, \Phi)" /> において、全単射 <InlineMath math="\Phi_{A,B} : \mathrm{Hom}(F(A), B) \to \mathrm{Hom}(A, G(B))" /> から単位の成分 <InlineMath math="\eta_A = \Phi_{A,F(A)}(\mathrm{id}_{F(A)})" /> を定義したとき、任意の射 <InlineMath math="f : F(A) \to B" /> に対して <InlineMath math="\Phi(f) = G(f) \circ \eta_A" /> が成り立つことを証明せよ。</p>
+                    <p>ガロア接続 <InlineMath math="(f, g)" /> について、<InlineMath math="f g f = f" /> および <InlineMath math="g f g = g" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p>全単射 <InlineMath math="\Phi" /> は <InlineMath math="B" /> について自然であるから、任意の射 <InlineMath math="f : B \to B'" /> について以下の可換性が成り立つ（右随伴関手の成分としての自然性）。</p>
-                        <BlockMath math="\Phi_{A,B'}(f \circ -) = G(f) \circ \Phi_{A,B}(-)" />
-                        <p>ここで <InlineMath math="B = F(A), B' = B, f = f" /> とおき、入力として恒等射 <InlineMath math=" \mathrm{id}_{F(A)} " /> を代入する。</p>
-                        <BlockMath math="\Phi_{A,B}(f \circ \mathrm{id}_{F(A)}) = G(f) \circ \Phi_{A,F(A)}(\mathrm{id}_{F(A)})" />
-                        <p>左辺は恒等射の性質より <InlineMath math="\Phi(f)" /> となり、右辺の後半部分は単位の定義 <InlineMath math="\eta_A" /> そのものである。</p>
-                        <p>したがって <InlineMath math="\Phi(f) = G(f) \circ \eta_A" /> が示された。</p>
+                        <p><InlineMath math="f p \leq f p" /> から <InlineMath math="p \leq g f p" /> を得る（単位）。同様に <InlineMath math="g q \leq g q" /> から <InlineMath math="f g q \leq q" /> を得る（余単位）。</p>
+                        <p>第1式を示す。<InlineMath math="p \leq g f p" /> に単調写像 <InlineMath math="f" /> を施すと <InlineMath math="f p \leq f g f p" /> である。一方、第2の不等式で <InlineMath math="q = f p" /> とすると <InlineMath math="f g f p \leq f p" /> である。反対称律により <InlineMath math="f g f p = f p" /> となる。</p>
+                        <p><InlineMath math="g f g = g" /> も同様である。<InlineMath math="p = g q" /> として <InlineMath math="g q \leq g f g q" /> であり、<InlineMath math="f g q \leq q" /> に <InlineMath math="g" /> を施すと <InlineMath math="g f g q \leq g q" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="6" number={10}>
-                    <p>Theorem 5.4-1 (RAPL) の証明の核心部分：任意の対象 <InlineMath math="A" /> に対して <InlineMath math="\mathrm{Hom}(A, G(\varprojlim D)) \cong \mathrm{Hom}(A, \varprojlim (G \circ D))" /> であることを、随伴の定義と hom 関手の性質を用いて厳密に証明せよ。</p>
+                    <p>圏 <InlineMath math="\mathcal{C}" /> がすべての <InlineMath math="\mathcal{J}" /> 型の極限をもつとする。定値関手を対応させる <InlineMath math="\Delta \colon \mathcal{C} \to [\mathcal{J}, \mathcal{C}]" /> は右随伴をもち、それは極限をとる関手であることを示せ。ただし <InlineMath math="\mathcal{J}" /> は小圏とする。</p>
                     <ExerciseSolution>
-                        <p>随伴関係 <InlineMath math="F \dashv G" /> の全単射 <InlineMath math="\Phi" /> を用いる。</p>
-                        <BlockMath math="\begin{aligned} &\mathrm{Hom}_\mathcal{C}(A, G(\varprojlim D)) \\ &\cong \mathrm{Hom}_\mathcal{D}(F(A), \varprojlim D) \quad (\because \text{随伴}) \\ &\cong \varprojlim \mathrm{Hom}_\mathcal{D}(F(A), D(-)) \quad (\because \text{hom 関手による極限保存}) \\ &\cong \varprojlim \mathrm{Hom}_\mathcal{C}(A, G(D(-))) \quad (\because \text{随伴の全単射の自然性}) \\ &\cong \mathrm{Hom}_\mathcal{C}(A, \varprojlim (G \circ D)) \quad (\because \text{hom 関手による極限保存}) \end{aligned}" />
-                        <p>ここで <InlineMath math="A" /> は任意なので、米田の補題より対象として <InlineMath math="G(\varprojlim D) \cong \varprojlim (G \circ D)" /> である。</p>
+                        <p>各図式 <InlineMath math="D" /> の極限錐を一つ選び、<InlineMath math="\displaystyle \pi^D \colon \Delta(\lim D) \Rightarrow D" /> とする。任意の対象 <InlineMath math="N" /> と自然変換 <InlineMath math="\lambda \colon \Delta N \Rightarrow D" />（すなわち錐）に対し、<InlineMath math="\pi^D_j u = \lambda_j" /> となる <InlineMath math="\displaystyle u \colon N \to \lim D" /> がただ1つある。これは <InlineMath math="\pi^D" /> が、<InlineMath math="\Delta" /> から <InlineMath math="D" /> への「余普遍射」であること、すなわち反対圏で <InlineMath math="D" /> から <InlineMath math="\Delta^{\mathrm{op}}" /> への普遍射であることを意味する。</p>
+                        <p>Theorem 6.1-2 を反対圏に適用すると、<InlineMath math="\Delta" /> は右随伴をもち、対象の対応は <InlineMath math="\displaystyle D \mapsto \lim D" /> である。全単射は <InlineMath math="\displaystyle \mathrm{Hom}(N, \lim D) \cong \mathrm{Nat}(\Delta N, D)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

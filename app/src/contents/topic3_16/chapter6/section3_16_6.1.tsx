@@ -2,126 +2,100 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DefinitionOfAdjoints() {
+export default function Adjunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                数学において「自由生成」と「忘却」、「直積」と「冪（関数空間）」、「テンソル積」と「内部hom」など、異なる分野で繰り返し現れる「双対的な関手のペア」があります。これらをすべて統一的に記述する圏論の最も重要で深遠な概念が「随伴（Adjunction）」です。
-            </p>
+            <p className="leading-relaxed">「自由ベクトル空間からの線形写像は、基底の行き先を決める写像と同じである」。このように、ある関手を左辺に施すことと、別の関手を右辺に施すことが、射の集合の上で入れ替わる現象は、数学の至るところに現れます。これを随伴といいます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">随伴の定義（hom 集合による）</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 6.1-1 (随伴 / Adjunction)"
-            >
-                <p>
-                    圏 <InlineMath math="\mathcal{C}" /> と <InlineMath math="\mathcal{D}" /> の間の2つの関手、<InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> と <InlineMath math="G : \mathcal{D} \to \mathcal{C}" /> を考える。
-                </p>
-                <p>
-                    <strong><InlineMath math="F" /> は <InlineMath math="G" /> の左随伴（Left Adjoint）</strong>であり、<strong><InlineMath math="G" /> は <InlineMath math="F" /> の右随伴（Right Adjoint）</strong>である（記号で <strong><InlineMath math="F \dashv G" /></strong> と書く）とは、
-                    任意の対象 <InlineMath math="A \in \mathcal{C}" /> と <InlineMath math="B \in \mathcal{D}" /> に対して、以下の hom 集合の間に<strong>自然な全単射</strong>が存在することである。
-                </p>
-                <BlockMath math="\mathrm{Hom}_\mathcal{D}(F(A), B) \cong \mathrm{Hom}_\mathcal{C}(A, G(B))" />
-                <p>
-                    ここで「自然な」とは、<InlineMath math="A" /> や <InlineMath math="B" /> を射で動かしたときに、関手圏としての可換図式が成立すること（双自然性）を意味する。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">hom 集合による定義</h2>
+            <p className="leading-relaxed">自由と忘却の対応を、一般の関手の組として定式化します。</p>
+
+            <ContentBox type="definition" title="Definition 6.1-1 (随伴)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> と <InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> の<b>随伴（adjunction）</b>とは、対象 <InlineMath math="A \in \mathcal{C}" />、<InlineMath math="B \in \mathcal{D}" /> についての全単射の族</p>
+                <BlockMath math="\varphi_{A, B} \colon \mathrm{Hom}_{\mathcal{D}}(F A, B) \to \mathrm{Hom}_{\mathcal{C}}(A, G B)" />
+                <p>で、<InlineMath math="A" /> と <InlineMath math="B" /> について自然なものをいう。自然とは、任意の <InlineMath math="a \colon A' \to A" />、<InlineMath math="b \colon B \to B'" />、<InlineMath math="f \colon FA \to B" /> について次が成り立つことである。</p>
+                <BlockMath math="\varphi(b \circ f \circ F a) = G b \circ \varphi(f) \circ a" />
+                <p>このとき <InlineMath math="F" /> を <InlineMath math="G" /> の<b>左随伴（left adjoint）</b>、<InlineMath math="G" /> を <InlineMath math="F" /> の<b>右随伴（right adjoint）</b>といい、<InlineMath math="F \dashv G" /> と書く。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 6.1-1 (自由群関手と忘却関手の随伴)"
-            >
-                <p>
-                    自由群関手 <InlineMath math="F : \mathbf{Set} \to \mathbf{Grp}" /> と忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> を考える。
-                    任意の集合 <InlineMath math="S" /> と任意の群 <InlineMath math="G" /> に対して、
-                    <BlockMath math="\mathrm{Hom}_\mathbf{Grp}(F(S), G) \cong \mathrm{Hom}_\mathbf{Set}(S, U(G))" />
-                    という全単射が成立する。
-                </p>
-                <p>
-                    これは「<InlineMath math="S" /> を生成元とする自由群 <InlineMath math="F(S)" /> から群 <InlineMath math="G" /> への準同型を1つ決めること（左辺）」は、「<InlineMath math="S" /> の各要素に対して、行き先となる群 <InlineMath math="G" /> の元を単なる集合の写像として指定すること（右辺）」と完全に同じ（一対一対応する）という、自由群の普遍性そのものを表している。
-                </p>
-                <p>
-                    よって、自由群関手は忘却関手の左随伴（<InlineMath math="F \dashv U" />）である。
-                </p>
+            <ContentBox type="example" title="Example 6.1-1 (自由ベクトル空間)">
+                <p><InlineMath math="F S = k^{(S)}" />、<InlineMath math="U" /> を忘却関手とする。線形写像 <InlineMath math="f \colon k^{(S)} \to V" /> を基底への制限 <InlineMath math="\varphi(f) = f|_S" /> に送ると、全単射になる。<InlineMath math="a \colon S' \to S" />、<InlineMath math="b \colon V \to V'" /> について、<InlineMath math="b f F a" /> を <InlineMath math="s \in S'" /> に適用すると <InlineMath math="b(f(a(s)))" /> なので、自然性が成り立つ。よって <InlineMath math="F \dashv U" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">単位・余単位による特徴づけ</h2>
 
-            <p className="leading-relaxed">
-                随伴は、要素（hom 集合）を使わずに、自然変換の合成（ウィスカリング）を用いた純粋な圏論の言葉だけで定義し直すこともできます。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">単位と余単位</h2>
+            <p className="leading-relaxed">随伴の全単射には、特別な射の族が付随します。恒等射の行き先を見るのは、米田の補題と同じ考え方です。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 6.1-2 (随伴の単位と余単位)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> と <InlineMath math="G : \mathcal{D} \to \mathcal{C}" /> の間に、以下の2つの自然変換が存在し、特定の恒等式を満たすとき、<InlineMath math="F \dashv G" /> であるという。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>単位（Unit） <InlineMath math="\eta" />：</strong> <InlineMath math="\eta : \mathrm{Id}_\mathcal{C} \Rightarrow G \circ F" /></li>
-                    <li><strong>余単位（Counit） <InlineMath math="\varepsilon" />：</strong> <InlineMath math="\varepsilon : F \circ G \Rightarrow \mathrm{Id}_\mathcal{D}" /></li>
-                </ul>
-                <p>
-                    <strong>三角恒等式（Triangle Identities）：</strong>
-                    これらは以下の合成（水平合成・ウィスカリング）において恒等自然変換とならなければならない。
-                    <BlockMath math="(\varepsilon F) \circ (F\eta) = \mathrm{id}_F \quad \text{および} \quad (G\varepsilon) \circ (\eta G) = \mathrm{id}_G" />
-                </p>
+            <ContentBox type="definition" title="Definition 6.1-2 (単位・余単位)">
+                <p>随伴 <InlineMath math="F \dashv G" /> に対し、次の射をそれぞれ<b>単位（unit）</b>、<b>余単位（counit）</b>の成分という。</p>
+                <BlockMath math="\begin{aligned} \eta_A &= \varphi(\mathrm{id}_{F A}) \colon A \to G F A, \\ \varepsilon_B &= \varphi^{-1}(\mathrm{id}_{G B}) \colon F G B \to B \end{aligned}" />
             </ContentBox>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 6.1-1 (随伴の同値な定式化)"
-            >
-                <p>
-                    「hom 全単射による随伴の定義」と「単位・余単位と三角恒等式による定義」は完全に同値である。
-                </p>
+            <ContentBox type="example" title="Example 6.1-2 (自由ベクトル空間の単位と余単位)">
+                <p>Example 6.1-1 では、<InlineMath math="\eta_S \colon S \to U k^{(S)}" /> は基底の埋め込みである。<InlineMath math="\varepsilon_V \colon k^{(U V)} \to V" /> は、<InlineMath math="V" /> の元を基底とする形式的な一次結合 <InlineMath math="\displaystyle \sum c_i [v_i]" /> を、<InlineMath math="V" /> の中で実際に計算した元 <InlineMath math="\displaystyle \sum c_i v_i" /> に送る。</p>
+            </ContentBox>
+            <p className="leading-relaxed">全単射 <InlineMath math="\varphi" /> は、単位と余単位から完全に復元できます。</p>
+
+            <ContentBox type="proposition" title="Proposition 6.1-1 (単位と余単位による表示)">
+                <p>随伴 <InlineMath math="F \dashv G" /> について次が成り立つ。</p>
+                <p>(1) <InlineMath math="\varphi(f) = G f \circ \eta_A" />、<InlineMath math="\varphi^{-1}(g) = \varepsilon_B \circ F g" /> である。</p>
+                <p>(2) <InlineMath math="\eta \colon \mathrm{Id}_{\mathcal{C}} \Rightarrow G F" /> と <InlineMath math="\varepsilon \colon F G \Rightarrow \mathrm{Id}_{\mathcal{D}}" /> は自然変換である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof (概略)"
-            >
-                <p>
-                    hom 全単射 <InlineMath math="\Phi_{A,B} : \mathrm{Hom}(F(A), B) \xrightarrow{\sim} \mathrm{Hom}(A, G(B))" /> があるとする。
-                </p>
-                <p>
-                    対象 <InlineMath math="A" /> について、<InlineMath math="B = F(A)" /> と置くと、左辺には恒等射 <InlineMath math="\mathrm{id}_{F(A)}" /> が存在する。
-                    これを <InlineMath math="\Phi" /> で送ったものを単位の成分 <InlineMath math="\eta_A = \Phi_{A,F(A)}(\mathrm{id}_{F(A)}) : A \to G(F(A))" /> と定義する。
-                </p>
-                <p>
-                    逆に対象 <InlineMath math="B" /> について、<InlineMath math="A = G(B)" /> と置くと、右辺には恒等射 <InlineMath math="\mathrm{id}_{G(B)}" /> が存在する。
-                    これを逆写像 <InlineMath math="\Phi^{-1}" /> で送ったものを余単位の成分 <InlineMath math="\varepsilon_B = \Phi^{-1}_{G(B),B}(\mathrm{id}_{G(B)}) : F(G(B)) \to B" /> と定義する。
-                </p>
-                <p>
-                    全単射の自然性条件を式変形していくと、これらの <InlineMath math="\eta, \varepsilon" /> が自然変換であること、および三角恒等式を満たすことが純粋な代数計算として導かれる。逆も同様に <InlineMath math="\eta, \varepsilon" /> から全単射が構成できる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 自然性により <InlineMath math="\varphi(f \circ \mathrm{id}_{FA}) = G f \circ \varphi(\mathrm{id}_{FA}) = G f\, \eta_A" /> である。<InlineMath math="\varphi(\varepsilon_B F g) = \varphi(\varepsilon_B)\, g = g" /> なので、後半も従う。</p>
+                <p>(2) <InlineMath math="a \colon A \to A'" /> について、(1) と自然性により次の2式を得る。</p>
+                <BlockMath math="\begin{aligned} \varphi(F a) &= G F a \circ \eta_A, \\ \varphi(F a) &= \varphi(\mathrm{id}_{F A'}) \circ a = \eta_{A'} \circ a \end{aligned}" />
+                <p>よって <InlineMath math="\eta" /> は自然である。<InlineMath math="\varepsilon" /> の自然性は、双対の議論による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">逆に、単位と余単位の組から随伴を作るための条件がわかります。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 6.1-2 (自由群随伴の単位・余単位)"
-            >
-                <p>
-                    自由群 <InlineMath math="F" /> と忘却 <InlineMath math="U" /> の随伴における単位と余単位を具体的に見てみる。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>単位 <InlineMath math="\eta_S : S \to U(F(S))" />：</strong> 集合 <InlineMath math="S" /> の各要素を、「自由群の長さ1の単語（生成元そのもの）」として埋め込む自然な写像。</li>
-                    <li><strong>余単位 <InlineMath math="\varepsilon_G : F(U(G)) \to G" />：</strong> 「群 <InlineMath math="G" /> のすべての元を生成元として（一旦群の演算を忘れて）作った巨大な自由群」から、元の群 <InlineMath math="G" /> への評価準同型（文字列の積を、実際の群 <InlineMath math="G" /> での計算結果に評価する準同型）。</li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 6.1-1 (三角恒等式)">
+                <p>自然変換 <InlineMath math="\eta \colon \mathrm{Id} \Rightarrow G F" />、<InlineMath math="\varepsilon \colon F G \Rightarrow \mathrm{Id}" /> が随伴 <InlineMath math="F \dashv G" /> の単位と余単位であるための必要十分条件は、次の2つの<b>三角恒等式（triangle identities）</b>が成り立つことである。</p>
+                <BlockMath math="\begin{aligned} \varepsilon_{F A} \circ F \eta_A &= \mathrm{id}_{F A}, \\ G \varepsilon_B \circ \eta_{G B} &= \mathrm{id}_{G B} \end{aligned}" />
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>必要性。Proposition 6.1-1 (1) を使う。<InlineMath math="\mathrm{id}_{FA} = \varphi^{-1}(\eta_A) = \varepsilon_{FA}\, F \eta_A" /> である。また <InlineMath math="\mathrm{id}_{GB} = \varphi(\varepsilon_B) = G \varepsilon_B\, \eta_{GB}" /> である。</p>
+                <p>十分性。<InlineMath math="\varphi(f) = G f\, \eta_A" />、<InlineMath math="\psi(g) = \varepsilon_B\, F g" /> と定める。<InlineMath math="\varepsilon" /> の自然性と第1式により、次のようになる。</p>
+                <BlockMath math="\begin{aligned} \psi(\varphi f) &= \varepsilon_B\, F G f\, F \eta_A \\ &= f\, \varepsilon_{F A}\, F \eta_A = f \end{aligned}" />
+                <p>同様に <InlineMath math="\eta" /> の自然性と第2式により <InlineMath math="\varphi(\psi g) = g" /> である。<InlineMath math="\varphi" /> の自然性は、<InlineMath math="\eta" /> の自然性から <InlineMath math="G(b f F a)\, \eta_{A'} = G b\, G f\, \eta_A\, a" /> となることで従う。この随伴の単位は <InlineMath math="\varphi(\mathrm{id}) = \eta_A" />、余単位は <InlineMath math="\psi(\mathrm{id}) = \varepsilon_B" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">随伴を作るもう一つの方法は、普遍射を使うことです。この形が、実際の応用では最もよく使われます。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.1-2 (普遍射による随伴の構成)">
+                <p>関手 <InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> が左随伴をもつための必要十分条件は、<InlineMath math="\mathcal{C}" /> の各対象 <InlineMath math="A" /> から <InlineMath math="G" /> への普遍射が存在することである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>必要性。<InlineMath math="F \dashv G" /> とする。<InlineMath math="g \colon A \to G X" /> に対し、<InlineMath math="G(\overline{g}) \eta_A = g" /> は <InlineMath math="\varphi(\overline{g}) = g" /> と同じなので、<InlineMath math="\overline{g} = \varphi^{-1}(g)" /> がただ1つの解である。</p>
+                <p>十分性。普遍射 <InlineMath math="\eta_A \colon A \to G F A" /> をとると、Proposition 2.2-1 により <InlineMath math="F" /> は関手になり、<InlineMath math="\eta" /> は自然である。<InlineMath math="\varphi(f) = G f\, \eta_A" /> は、普遍性により全単射である。自然性は、<InlineMath math="G(b f F a)\, \eta_{A'} = G b\, G f\, \eta_A\, a" /> から従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この定理により、Example 2.2-2、Example 2.2-3 の普遍射は、そのまま随伴を与えます。</p>
+
+            <ContentBox type="remark" title="随伴の読み方">
+                <p><InlineMath math="F \dashv G" /> の記号では、短い横棒の側が左随伴です。左随伴は「射の始域」で働き、右随伴は「射の終域」で働く、と覚えると混乱しません。随伴の概念は、1958年にカンが導入しました。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、さまざまな分野の随伴を見ていきます。</p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>2つの関手間に <strong><InlineMath math="\mathrm{Hom}(F(A), B) \cong \mathrm{Hom}(A, G(B))" /></strong> という自然な全単射があるとき、<InlineMath math="F" /> を左随伴、<InlineMath math="G" /> を右随伴（<InlineMath math="F \dashv G" />）という。</li>
-                    <li>これは「<InlineMath math="F" /> で構築した世界での射」と「<InlineMath math="G" /> で引き戻した世界での射」が情報として等価であることを示す。</li>
-                    <li>随伴関係は、自然変換である<strong>単位 <InlineMath math="\eta" /></strong> と <strong>余単位 <InlineMath math="\varepsilon" /></strong>、およびそれらの三角恒等式によって同値に定式化できる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>随伴は、<InlineMath math="\mathrm{Hom}(FA, B) \cong \mathrm{Hom}(A, GB)" /> という自然な全単射である。</li>
+                    <li>単位と余単位は、恒等射に対応する射である。</li>
+                    <li>三角恒等式を満たす自然変換の組は、随伴を定める。</li>
+                    <li>左随伴があることは、各対象に普遍射があることと同値である。</li>
                 </ul>
             </ContentBox>
         </section>

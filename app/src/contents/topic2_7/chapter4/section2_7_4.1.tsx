@@ -6,7 +6,7 @@ export default function CongruenceDefinitionAndArithmetic() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                これまで「<InlineMath math="4" /> で割って <InlineMath math="3" /> 余る」のような言い回しを何度も使ってきました（Proposition 3.3-1）。Chapter 4 では、余りに注目した計算を体系化する合同式を導入します。本節では合同を定義し、合同式どうしが等式と同じように足し算・引き算・掛け算できることを示します。ただし割り算には注意が必要です。
+                これまで「<InlineMath math="4" /> で割って <InlineMath math="3" /> 余る」のような言い回しを何度も使ってきました（Proposition 3.4-1）。Chapter 4 では、余りに注目した計算を体系化する合同式を導入します。本節では合同を定義し、合同式どうしが等式と同じように足し算・引き算・掛け算できることを示します。ただし割り算には注意が必要です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

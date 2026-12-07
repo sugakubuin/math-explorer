@@ -2,135 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function RieszRepresentationTheorem() {
+export default function RieszRepresentation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本章の最後に、ヒルベルト空間における双対空間（連続線形汎関数全体の空間）の構造を決定づけるリースの表現定理を紹介します。この定理により、ヒルベルト空間上の線形汎関数はすべて「ある一つ固定されたベクトルとの内積」として表現できることが導かれます。
-            </p>
+            <p className="leading-relaxed">ヒルベルト空間では、どの有界線形汎関数も、あるベクトルとの内積で表せます。つまり双対空間は空間自身と同一視できます。このリースの表現定理は、作用素の随伴を定義し、偏微分方程式の弱解を構成する基礎になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リースの表現定理</h2>
-
-            <p>
-                内積は右側の引数を固定することで、<InlineMath math="L_y(x) = \langle x, y \rangle" /> という連続線形汎関数を定義します。リースの表現定理は、なんと「すべての連続線形汎関数がこの形に書ける」ことを主張します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">表現定理</h2>
+            <p className="leading-relaxed">内積 <InlineMath math="x \mapsto \langle x, y\rangle" /> は、コーシー＝シュワルツの不等式より有界線形汎関数です。逆がすべてを尽くすことを示します。</p>
 
             <ContentBox type="theorem" title="Theorem 7.5-1 (リースの表現定理)">
-                <p>
-                    ヒルベルト空間 <InlineMath math="H" /> 上の任意の連続線形汎関数 <InlineMath math="f \in H^*" /> （すなわち有界線形汎関数）に対して、ある一意のベクトル <InlineMath math="y \in H" /> が存在して、すべての <InlineMath math="x \in H" /> に対して
-                </p>
-                <BlockMath math="f(x) = \langle x, y \rangle" />
-                <p>
-                    が成り立つ。さらに、このとき汎関数のノルムの等式
-                </p>
-                <BlockMath math="\|f\|_{H^*} = \|y\|_H" />
-                <p>
-                    が成立する。
-                </p>
+                <p><InlineMath math="H" /> をヒルベルト空間とする。任意の <InlineMath math="\varphi \in H^\ast" /> に対して</p>
+                <BlockMath math="\varphi(x) = \langle x, y\rangle \quad (x \in H)" />
+                <p>を満たす <InlineMath math="y \in H" /> がただ1つ存在し、</p>
+                <BlockMath math="\|\varphi\| = \|y\|" />
+                <p>である。</p>
             </ContentBox>
 
-            <p>
-                この定理は、直交補空間の性質（§7.2）を巧みに用いて「目的の内積ベクトル」を直接的に構成することで証明されます。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f" /> が零汎関数（すべての <InlineMath math="x" /> で <InlineMath math="f(x) = 0" />）のときは、<InlineMath math="y = 0" /> とすればよい。<br/>
-                    <InlineMath math="f \neq 0" /> とする。<InlineMath math="f" /> は連続であるため、その核（カーネル） <InlineMath math="M = \ker(f) = \{x \in H \mid f(x) = 0\}" /> は <InlineMath math="H" /> の閉部分空間である。また <InlineMath math="f \neq 0" /> なので <InlineMath math="M \neq H" /> であり、したがって直交補空間 <InlineMath math="M^\perp" /> は <InlineMath math="\{0\}" /> ではない。<br/>
-                    そこで、<InlineMath math="z \in M^\perp" /> で <InlineMath math="z \neq 0" /> となる元を一つ選ぶこのとき、任意の <InlineMath math="x \in H" /> に対して、量
-                </p>
-                <BlockMath math="u = f(z)x - f(x)z" />
-                <p>
-                    を考えると、<InlineMath math="f(u) = f(z)f(x) - f(x)f(z) = 0" /> となるため、<InlineMath math="u \in M" /> である。<br/>
-                    <InlineMath math="z \in M^\perp" /> であったから、<InlineMath math="z" /> は <InlineMath math="u" /> と直交し、<InlineMath math="\langle u, z \rangle = 0" /> となる。これを展開すると、
-                </p>
-                <BlockMath math="0 = \langle f(z)x - f(x)z, z \rangle = f(z)\langle x, z \rangle - f(x)\|z\|^2" />
-                <p>
-                    これを <InlineMath math="f(x)" /> について解くと
-                </p>
-                <BlockMath math="f(x) = \frac{f(z)}{\|z\|^2} \langle x, z \rangle = \left\langle x, \frac{\overline{f(z)}}{\|z\|^2} z \right\rangle" />
-                <p>
-                    したがって、求めるベクトル <InlineMath math="y" /> は
-                </p>
-                <BlockMath math="y = \frac{\overline{f(z)}}{\|z\|^2} z" />
-                <p>
-                    と表される。一意性については、もし <InlineMath math="\langle x, y_1 \rangle = \langle x, y_2 \rangle" /> （全ての <InlineMath math="x" /> に対して）であれば <InlineMath math="\langle x, y_1 - y_2 \rangle = 0" /> となり、<InlineMath math="x = y_1 - y_2" /> を代入することで <InlineMath math="\|y_1 - y_2\|^2 = 0 \implies y_1 = y_2" /> が従う。<br/>
-                    最後にノルムについては、コーシー-シュワルツの不等式により <InlineMath math="|f(x)| = |\langle x, y \rangle| \leq \|x\|\|y\|" /> となるため <InlineMath math="\|f\| \leq \|y\|" />。また <InlineMath math="x = y" /> を入れれば <InlineMath math="f(y) = \|y\|^2" /> より <InlineMath math="\|f\| \geq \|y\|" /> となり、両者は一致する。
-                </p>
+                <p><InlineMath math="\varphi = 0" /> なら <InlineMath math="y = 0" /> とする。<InlineMath math="\varphi \ne 0" /> のとき、<InlineMath math="M = \mathrm{Ker}\,\varphi" /> は閉部分空間で <InlineMath math="M \ne H" /> なので、単位ベクトル <InlineMath math="z \in M^\perp" /> がある。任意の <InlineMath math="x" /> に対し <InlineMath math="\varphi(x)z - \varphi(z)x \in M" /> だから、<InlineMath math="z" /> との内積をとると</p>
+                <BlockMath math="\varphi(x) - \varphi(z)\langle x, z\rangle = 0" />
+                <p>である。よって <InlineMath math="y = \overline{\varphi(z)}\,z" /> とすればよい。一意性は、<InlineMath math="\langle x, y - y'\rangle = 0" /> に <InlineMath math="x = y - y'" /> を代入すればわかる。ノルムは、<InlineMath math="|\varphi(x)| \le \|y\|\,\|x\|" /> と <InlineMath math="\varphi(y) = \|y\|^2" /> から <InlineMath math="\|\varphi\| = \|y\|" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">対応 <InlineMath math="y \mapsto \varphi_y = \langle \cdot, y\rangle" /> は <InlineMath math="H" /> から <InlineMath math="H^\ast" /> への全単射な等長写像ですが、<InlineMath math="\varphi_{\alpha y} = \overline{\alpha}\varphi_y" /> なので共役線形です。実の場合は線形な同型になります。</p>
 
-            <p>
-                抽象的な関数としての表現ではなく、具体的な数列空間においてこの定理がどのように機能するかを見てみましょう。
-            </p>
+            <ContentBox type="example" title="Example 7.5-1 (L²上の汎関数)">
+                <p><InlineMath math="L^2(0,1)" /> 上の <InlineMath math="\displaystyle \varphi(f) = \int_0^{1/2} f\,dt" /> は、<InlineMath math="g = 1_{(0,1/2)}" /> との内積であり、<InlineMath math="\|\varphi\| = \|g\| = 1/\sqrt{2}" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">表現できるのは有界な汎関数に限ります。次の例は、定義域の取り方で有界性が変わることを示します。</p>
 
-            <ContentBox type="example" title="Example 7.5-1">
-                <p>
-                    <InlineMath math="\ell^2" /> において、数列を与えてその線形結合を出力する連続線形汎関数 <InlineMath math="f(x) = x_1 + 2x_2" /> を考える。<br/>
-                    これは <InlineMath math="\ell^2" /> 上ですべての成分を参照できるが、ある一つの固定されたベクトル <InlineMath math="y" /> との内積 <InlineMath math="\langle x, y \rangle" /> によって書けるはずである。
-                </p>
-                <p>
-                    定理の示す通り、<InlineMath math="y = (1, 2, 0, 0, \ldots)" /> と選べばよい。このとき任意の <InlineMath math="x = (x_n) \in \ell^2" /> に対して
-                </p>
-                <BlockMath math="\langle x, y \rangle = x_1 \bar{1} + x_2 \bar{2} + x_3 \cdot 0 + \dots = x_1 + 2x_2 = f(x)" />
-                <p>
-                    となり、<InlineMath math="f(x)" /> は確かにベクトル <InlineMath math="y" /> による内積として表現される。
-                </p>
+            <ContentBox type="example" title="Example 7.5-2 (点での値)">
+                <p><InlineMath math="L^2(0,1)" /> の連続関数に対する <InlineMath math="f \mapsto f(1/2)" /> は <InlineMath math="L^2" /> ノルムで有界でないので、表現する関数はない。一方 <InlineMath math="H^1(0,1)" /> では有界であり、リースの定理により <InlineMath math="f(1/2) = \langle f, k\rangle_{H^1}" /> となる <InlineMath math="k \in H^1" /> がある。このように点での値を表す関数をもつ空間を<b>再生核ヒルベルト空間（reproducing kernel Hilbert space）</b>という。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リースの表現定理の意味と応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">双対と弱収束</h2>
+            <p className="leading-relaxed">表現定理により、ヒルベルト空間の弱収束は内積で書けます。</p>
 
-            <p>
-                リースの表現定理は、空間の「裏側」である双対空間が、もとの空間と全く同じ構造を持っていることを教えてくれます。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 7.5-1">
-                <p>
-                    ヒルベルト空間 <InlineMath math="H" /> は反射的である。すなわち、第二双対空間 <InlineMath math="H^{**}" /> への標準埋め込みは全射であり、<InlineMath math="H \cong H^{**}" /> が成り立つ。
-                </p>
+            <ContentBox type="corollary" title="Corollary 7.5-1 (反射性と弱点列コンパクト性)">
+                <p>ヒルベルト空間 <InlineMath math="H" /> は反射的である。また <InlineMath math="x_n \rightharpoonup x" /> はすべての <InlineMath math="y" /> で <InlineMath math="\langle x_n, y\rangle \to \langle x, y\rangle" /> となることと同値で、<InlineMath math="H" /> の有界列は弱収束する部分列をもつ。</p>
             </ContentBox>
 
-            <p>
-                この反射性は、リースの表現定理を二度適用することによって、非常に自然に導かれます。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    リースの表現定理により、対応 <InlineMath math="T : H \to H^*" /> を <InlineMath math="T(y) = f_y" /> （ただし <InlineMath math="f_y(x) = \langle x, y \rangle" />）で定義すると、これは全単射な等長写像となる（ただしスカラー倍については <InlineMath math="T(\alpha y) = \bar{\alpha}T(y)" /> となる反線形）。<br/>
-                    したがって <InlineMath math="H" /> の双対空間 <InlineMath math="H^*" /> も、実質的に <InlineMath math="H" /> 自身と同じヒルベルト空間の構造を持つ。<br/>
-                    これに再びリースの表現定理を適用すると、<InlineMath math="H^{**} = (H^*)^*" /> もまた <InlineMath math="H" /> （あるいは <InlineMath math="H^*" />）と同型となる。この同型が標準埋め込みに一致することを辿ることで、<InlineMath math="H" /> が反射的であることが確認される。
-                </p>
+                <p><InlineMath math="H^\ast" /> は内積 <InlineMath math="\langle \varphi_y, \varphi_z\rangle = \langle z, y\rangle" /> によりヒルベルト空間である。<InlineMath math="\Phi \in H^{\ast\ast}" /> にリースの定理を使うと、ある <InlineMath math="x" /> があって <InlineMath math="\Phi(\varphi_y) = \langle \varphi_y, \varphi_x\rangle = \langle x, y\rangle = \varphi_y(x)" /> となる。よって <InlineMath math="\Phi = Jx" /> である。弱収束の言い換えは表現定理による。有界列についての主張は Theorem 5.4-4 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ノルム収束しない弱収束列の典型例を挙げます。</p>
 
-            <p>
-                リースの表現定理は、純粋数学のみならず、現代物理学の基礎言語をも形作っています。
-            </p>
-
-            <ContentBox type="remark" title="量子力学のブラ・ケット記法">
-                <p>
-                    物理学、特に量子力学において、リースの表現定理は決定的な役割を果たしました。物理学者ポール・ディラックは、状態ベクトルを「ケットベクトル <InlineMath math="|x\rangle" />」、状態を観測する操作を「ブラベクトル <InlineMath math="\langle y|" />」と呼び、それらが相互に変換可能であることを前提として理論を構築しました（ブラ・ケット記法）。<br/>
-                    リースの表現定理は、このブラベクトル（線形汎関数）とケットベクトル（元の空間のベクトル）が一対一に対応し、本質的に同じであることを数学的に厳密に正当化したものと言えます。数理物理学（A-17）において量子力学を学ぶ際に、この定理は無意識に、しかし至る所で用いられます。
-                </p>
+            <ContentBox type="example" title="Example 7.5-3 (正規直交列の弱極限)">
+                <p>無限次元ヒルベルト空間の正規直交列 <InlineMath math="(e_n)" /> は <InlineMath math="0" /> に弱収束するが、<InlineMath math="\|e_n\| = 1" /> なのでノルム収束しない。</p>
             </ContentBox>
 
-            <p>
-                次章の作用素論では、この双対空間との対応関係が「随伴作用素」という概念を生み出します。本章の締めくくりとして、定理の要点をまとめます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ラックス＝ミルグラムの定理</h2>
+            <p className="leading-relaxed">内積でない双線形な形式にも、表現定理を拡張できます。楕円型方程式の弱解の存在を示す標準的な道具です。</p>
+
+            <ContentBox type="definition" title="Definition 7.5-1 (有界で強圧的な準双線形形式)">
+                <p><InlineMath math="a : H \times H \to \mathbb{K}" /> が第1変数について線形、第2変数について共役線形であるとする。定数 <InlineMath math="M, c > 0" /> があって</p>
+                <BlockMath math="\begin{aligned} |a(u,v)| &\le M\|u\|\,\|v\|, \\ \mathrm{Re}\,a(u,u) &\ge c\|u\|^2 \end{aligned}" />
+                <p>が成り立つとき、<InlineMath math="a" /> は<b>有界（bounded）</b>かつ<b>強圧的（coercive）</b>であるという。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 7.5-4 (内積と重み)">
+                <p><InlineMath math="L^2(\mu)" /> で <InlineMath math="0 < c \le p \le M" /> を満たす可測関数 <InlineMath math="p" /> をとると、<InlineMath math="a(u,v) = \int p\,u\overline{v}\,d\mu" /> は有界で強圧的である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">このような形式に対して、次の定理が成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.5-2 (ラックス＝ミルグラムの定理)">
+                <p><InlineMath math="a" /> が有界かつ強圧的ならば、任意の <InlineMath math="\varphi \in H^\ast" /> に対して</p>
+                <BlockMath math="a(u, v) = \overline{\varphi(v)} \quad (v \in H)" />
+                <p>を満たす <InlineMath math="u \in H" /> がただ1つ存在し、</p>
+                <BlockMath math="\|u\| \le \|\varphi\|/c" />
+                <p>である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>各 <InlineMath math="u" /> に対し <InlineMath math="v \mapsto \overline{a(u,v)}" /> は有界線形汎関数なので、リースの定理より <InlineMath math="a(u,v) = \langle Au, v\rangle" /> となる <InlineMath math="Au \in H" /> がある。<InlineMath math="A" /> は線形で <InlineMath math="\|A\| \le M" /> である。強圧性より</p>
+                <BlockMath math="c\|u\|^2 \le \mathrm{Re}\,\langle Au, u\rangle \le \|Au\|\,\|u\|" />
+                <p>なので <InlineMath math="\|Au\| \ge c\|u\|" /> となる。よって <InlineMath math="A" /> は単射で値域は閉である。値域に直交する <InlineMath math="w" /> は <InlineMath math="0 = \mathrm{Re}\,\langle Aw, w\rangle \ge c\|w\|^2" /> より <InlineMath math="0" /> だから、<InlineMath math="A" /> は全射である。<InlineMath math="\varphi(v) = \langle v, f\rangle" /> となる <InlineMath math="f" /> に対し <InlineMath math="u = A^{-1}f" /> とすれば <InlineMath math="a(u,v) = \langle f, v\rangle = \overline{\varphi(v)}" /> であり、<InlineMath math="\|u\| \le \|f\|/c" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">微分方程式への使い方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 7.5-5 (境界値問題の弱解)">
+                <p>実の <InlineMath math="H^1_0(0,1) = \{u \in H^1(0,1) \mid u(0) = u(1) = 0\}" /> で <InlineMath math="\displaystyle a(u,v) = \int_0^1 (u'v' + uv)" /> は <InlineMath math="H^1" /> の内積そのものである。<InlineMath math="f \in L^2" /> に対し <InlineMath math="a(u,v) = \int fv" /> を満たす <InlineMath math="u" /> がただ1つあり、これが <InlineMath math="-u'' + u = f" />、<InlineMath math="u(0)=u(1)=0" /> の弱解である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ディラックの記法">
+                <p>物理学では、ベクトルを<b>ケット</b> <InlineMath math="|\psi\rangle" />、汎関数を<b>ブラ</b> <InlineMath math="\langle\varphi|" /> と書きます。リースの定理は、ブラとケットが1対1に対応することを保証します。ただし物理学の内積 <InlineMath math="\langle\varphi|\psi\rangle" /> は第2変数について線形なので、本書の記法では <InlineMath math="\langle\psi, \varphi\rangle" /> にあたります。作用素 <InlineMath math="|u\rangle\langle v|" /> は <InlineMath math="x \mapsto \langle x, v\rangle u" /> を表します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ヒルベルト空間上の連続線形汎関数は、すべて「ある固定されたベクトルとの内積」として一意に表せる（リースの表現定理）。</li>
-                    <li>ヒルベルト空間における双対空間は、元の空間と（反線形の）等長同型である。</li>
-                    <li>このことにより、ヒルベルト空間は自動的に反射的空間となる。</li>
+                    <li>有界線形汎関数は <InlineMath math="\varphi(x) = \langle x,y\rangle" /> の形にただ1通りに表される（Theorem 7.5-1）。</li>
+                    <li>ヒルベルト空間は反射的で、有界列は弱収束部分列をもつ（Corollary 7.5-1）。</li>
+                    <li>有界で強圧的な形式には、ラックス＝ミルグラムの定理が使える（Theorem 7.5-2）。</li>
                 </ul>
             </ContentBox>
         </section>

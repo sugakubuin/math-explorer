@@ -5,129 +5,112 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function CardinalsAndAlephNumbers() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                順序数は「順番」を表すものでした（1番目、2番目、無限番目…）。これに対し、「要素の個数（大きさ）」を表す概念が<strong>基数（cardinal number）</strong>です。
-                無限集合の大きさを比較するこの考え方は、ゲオルク・カントールによって創始されました。
-            </p>
+            <p className="leading-relaxed">順序数が「並び方」を表すのに対し、基数は「個数」を表します。本節では、選択公理のもとで基数を順序数として定義し、無限基数の体系であるアレフ数を調べます。以下は ZFC で議論します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">基数の定義とカントールの定理</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 8.3-1 (基数と濃度)"
-            >
-                <p>
-                    2つの集合 <InlineMath math="A, B" /> の間に<strong>全単射（bijection）が存在するとき、両者は「濃度（大きさが等しい）」</strong>といい、<InlineMath math="|A| = |B|" /> と表す。
-                </p>
-                <p>
-                    （ZFC公理系の下で）集合 <InlineMath math="A" /> の<strong>基数（cardinality）<InlineMath math="|A|" /></strong> とは、<InlineMath math="A" /> と全単射が存在するようなフォン・ノイマン順序数の中で<strong>最小の順序数</strong>のことと定義される。
-                    基数となるような順序数自身を単に「基数」と呼ぶ。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基数の定義</h2>
+            <p className="leading-relaxed">2つの集合の間に全単射があるとき、濃度が等しいといいました（2-4 素朴集合論）。各濃度の代表を、順序数の中から選びます。</p>
+
+            <ContentBox type="definition" title="Definition 8.3-1 (基数)">
+                <p>集合 <InlineMath math="X" /> と全単射のある順序数のうち最小のものを、<InlineMath math="X" /> の<b>基数（cardinal、cardinal number）</b>または<b>濃度（cardinality）</b>といい、<InlineMath math="|X|" /> と書く。整列定理により、そのような順序数は存在する。ある集合の基数となる順序数、すなわち、自分より小さいどの順序数とも全単射がない順序数を基数という。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                無限の世界には、自然数と同じ「可算無限」と、実数のような「非可算無限」の区別があることは Topic 2-4 で触れました。カントールはさらに「どんな無限にも、より大きな無限が存在する」ことを証明しました。
-            </p>
+            <ContentBox type="example" title="Example 8.3-1 (基数と順序数)">
+                <p>自然数はすべて基数であり、<InlineMath math="\omega" /> も基数である。<InlineMath math="\omega + 1" />、<InlineMath math="\omega \cdot 2" /> は <InlineMath math="\omega" /> と全単射があるので基数でない。基数としての <InlineMath math="\omega" /> は <InlineMath math="\aleph_0" /> と書く。</p>
+            </ContentBox>
+            <p className="leading-relaxed">基数がいくらでも大きくなることは、次の定理からわかります。</p>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 8.3-1 (カントールの定理 / Cantor's Theorem)"
-            >
-                <p>
-                    任意の集合 <InlineMath math="A" /> について、そのべき集合 <InlineMath math="\mathcal{P}(A)" />（<InlineMath math="A" /> の部分集合全体の集合）の基数は、<InlineMath math="A" /> 自身の基数よりも真に大きい。
-                    <BlockMath math="|A| < |\mathcal{P}(A)|" />
-                </p>
+            <ContentBox type="theorem" title="Theorem 8.3-1 (カントールの定理)">
+                <p>任意の集合 <InlineMath math="X" /> について次が成り立つ。</p>
+                <BlockMath math="|X| < |\mathcal{P}(X)|" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    まず、<InlineMath math="A" /> から <InlineMath math="\mathcal{P}(A)" /> への単射として <InlineMath math="a \mapsto \{a\}" /> が存在するため、<InlineMath math="|A| \leq |\mathcal{P}(A)|" /> である。
-                </p>
-                <p>
-                    次に、<InlineMath math="|A| = |\mathcal{P}(A)|" /> にならないこと（全単射が存在しないこと）を背理法で示す。
-                    仮に全射 <InlineMath math="f : A \to \mathcal{P}(A)" /> が存在したとする。カントールの対角線論法を用いて、以下のような <InlineMath math="A" /> の部分集合 <InlineMath math="D" /> を定義する。
-                    <BlockMath math="D = \{a \in A \mid a \notin f(a)\}" />
-                </p>
-                <p>
-                    <InlineMath math="D" /> は <InlineMath math="A" /> の部分集合であるため、<InlineMath math="D \in \mathcal{P}(A)" /> である。<InlineMath math="f" /> は全射であるから、ある元 <InlineMath math="x \in A" /> が存在して <InlineMath math="f(x) = D" /> となるはずである。
-                    この元 <InlineMath math="x" /> について、<InlineMath math="x \in D" /> かどうかを問う。
-                </p>
-                <ul className="list-disc list-inside space-y-1 mt-2">
-                    <li>もし <InlineMath math="x \in D" /> ならば、<InlineMath math="D" /> の定義より <InlineMath math="x \notin f(x) = D" /> となり矛盾。</li>
-                    <li>もし <InlineMath math="x \notin D" /> ならば、<InlineMath math="x \notin f(x)" /> であるから <InlineMath math="D" /> の定義条件を満たし、<InlineMath math="x \in D" /> となり矛盾。</li>
-                </ul>
-                <p>
-                    どちらにしても矛盾するため、全射 <InlineMath math="f" /> は存在しない。ゆえに <InlineMath math="|A| < |\mathcal{P}(A)|" /> である。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \mapsto \{x\}" /> は単射なので <InlineMath math="|X| \leq |\mathcal{P}(X)|" /> である。全射 <InlineMath math="f \colon X \to \mathcal{P}(X)" /> があるとする。<InlineMath math="D = \{x \in X \mid x \notin f(x)\}" /> とし、<InlineMath math="D = f(d)" /> となる <InlineMath math="d" /> をとる。すると <InlineMath math="d \in D" /> と <InlineMath math="d \notin f(d) = D" /> が同値になり、矛盾する。よって全単射はない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 8.3-1 (基数の大きさの比較)"
-            >
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><InlineMath math="|\mathbb{N}| = \aleph_0" /> （可算無限。最小の無限基数）</li>
-                    <li><InlineMath math="|\mathbb{R}| = |\mathcal{P}(\mathbb{N})| = 2^{\aleph_0}" /> （連続体濃度。実数の数は自然数の部分集合の数と等しい）</li>
-                    <li>カントールの定理より、<InlineMath math="\aleph_0 < 2^{\aleph_0} < 2^{2^{\aleph_0}} < \cdots" /> となり、無限の大きさには果てがないことがわかる。</li>
-                </ul>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">アレフ数の体系</h2>
 
-            <p className="leading-relaxed">
-                カントールの定理で「より大きな無限」が存在することは分かりましたが、では「無限の大きさを順番に並べたカタログ」はどうなるでしょうか。これを表すのが<strong>アレフ数（Aleph numbers, <InlineMath math="\aleph" />）</strong>です。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">アレフ数</h2>
+            <p className="leading-relaxed">無限基数を、小さい順に番号づけます。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 8.3-2 (アレフ数)"
-            >
-                <p>
-                    すべての無限基数は、順序数 <InlineMath math="\alpha" /> を添え字とする記号 <strong><InlineMath math="\aleph_\alpha" /></strong> によって小さい順に番号付けられる（超限再帰による定義）。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong><InlineMath math="\aleph_0" />（アレフ・ゼロ）：</strong> 最小の無限基数（自然数の濃度 <InlineMath math="|\mathbb{N}|" />）。順序数としては <InlineMath math="\omega" /> と等しい。</li>
-                    <li><strong><InlineMath math="\aleph_{\alpha+1}" />：</strong> <InlineMath math="\aleph_\alpha" /> より真に大きい基数の中で<strong>最小の基数</strong>。</li>
-                    <li><strong><InlineMath math="\aleph_\lambda" />（極限）：</strong> <InlineMath math="\lambda" /> が極限順序数のときは、それ以前のすべてのアレフ数の上限 <InlineMath math="\sup_{\alpha < \lambda} \aleph_\alpha" />。</li>
-                </ul>
+            <ContentBox type="definition" title="Definition 8.3-2 (アレフ数)">
+                <p>超限再帰により、無限基数の列 <InlineMath math="\aleph_\alpha" />（順序数とみるときは <InlineMath math="\omega_\alpha" /> とも書く）を次で定める。</p>
+                <BlockMath math="\begin{aligned} \aleph_0 &= \omega, \\ \aleph_{\alpha + 1} &= \aleph_\alpha \text{ より大きい最小の基数}, \\ \aleph_\lambda &= \sup_{\alpha < \lambda} \aleph_\alpha \end{aligned}" />
+                <p>ここで <InlineMath math="\lambda" /> は極限順序数である。次の基数が存在することはカントールの定理による。また、基数の集合の上限は基数である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proposition"
-                title="Proposition 8.3-2 (アレフ数と整列定理)"
-            >
-                <p>
-                    「<InlineMath math="\aleph_\alpha" /> の次に大きい基数 <InlineMath math="\aleph_{\alpha+1}" /> が必ず存在する」こと、および「すべての集合の基数がいずれかのアレフ数になる」ことは、<strong>選択公理（AC）を仮定して（整列定理を用いて）初めて保証される</strong>。
-                </p>
+            <ContentBox type="example" title="Example 8.3-2 (最初のアレフ数)">
+                <p><InlineMath math="\aleph_1 = \omega_1" /> は、最小の非可算順序数である（Example 8.2-4）。<InlineMath math="\aleph_\omega" /> は <InlineMath math="\aleph_0, \aleph_1, \aleph_2, \dots" /> の上限である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この列で、無限基数がすべて尽くされます。</p>
+
+            <ContentBox type="proposition" title="Proposition 8.3-1 (アレフ数の完全性)">
+                <p>すべての無限基数は、ある <InlineMath math="\aleph_\alpha" /> に等しい。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof (概念的解説)"
-            >
-                <p>
-                    ある集合 <InlineMath math="X" /> が与えられたとき、その基数（全単射が作れる最小の順序数）を定めるためには、まず <InlineMath math="X" /> の要素に整列順序（1番目、2番目、…と番号を振る）を入れる必要がある。
-                    どんな集合にも整列順序が入れられることを保証するのが「整列定理」であり、前章で見たようにこれは選択公理（AC）と同値である。
-                    ACがない世界では、実数集合 <InlineMath math="\mathbb{R}" /> がアレフ数で測れない（比較不能な）奇妙な濃度になってしまう可能性が排除できない。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>超限帰納法により <InlineMath math="\alpha \leq \aleph_\alpha" /> である。無限基数 <InlineMath math="\kappa" /> に対し、<InlineMath math="\aleph_\alpha \geq \kappa" /> となる最小の <InlineMath math="\alpha" /> をとる。<InlineMath math="\alpha = 0" /> なら <InlineMath math="\kappa = \aleph_0" /> である。<InlineMath math="\alpha = \beta + 1" /> なら、<InlineMath math="\aleph_\beta < \kappa" /> で、<InlineMath math="\aleph_\alpha" /> はその次の基数なので <InlineMath math="\kappa = \aleph_\alpha" /> である。<InlineMath math="\alpha" /> が極限なら、すべての <InlineMath math="\beta < \alpha" /> で <InlineMath math="\aleph_\beta < \kappa" /> なので上限 <InlineMath math="\aleph_\alpha \leq \kappa" /> となり、<InlineMath math="\kappa = \aleph_\alpha" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">基数の和・積・べきは、<InlineMath math="\kappa + \lambda" /> を交わらない合併、<InlineMath math="\kappa \cdot \lambda" /> を直積、<InlineMath math="\kappa^\lambda" /> を写像の全体の濃度として定めます。順序数の演算とは別のものです。無限基数の積は、驚くほど単純です。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.3-2 (ヘッセンベルクの定理)">
+                <p>任意の無限基数 <InlineMath math="\kappa" /> について次が成り立つ。</p>
+                <BlockMath math="\kappa \cdot \kappa = \kappa" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\kappa" /> に関する帰納法による。<InlineMath math="\kappa \times \kappa" /> の元 <InlineMath math="(\alpha, \beta)" /> を、まず <InlineMath math="\max(\alpha, \beta)" />、次に <InlineMath math="\alpha" />、次に <InlineMath math="\beta" /> の順で比較すると、整列順序になる。元 <InlineMath math="(\alpha, \beta)" /> より小さい元は、<InlineMath math="\gamma = \max(\alpha, \beta) + 1" /> として <InlineMath math="\gamma \times \gamma" /> に含まれる。無限基数は極限順序数なので <InlineMath math="\gamma < \kappa" /> である。<InlineMath math="\gamma" /> が有限なら <InlineMath math="\gamma \times \gamma" /> は有限、無限なら帰納法の仮定により <InlineMath math="|\gamma \times \gamma| = |\gamma| < \kappa" /> である。</p>
+                <p>よって、すべての真の始切片の濃度は <InlineMath math="\kappa" /> 未満である。したがって順序型は <InlineMath math="\kappa" /> 以下であり、<InlineMath math="\kappa \cdot \kappa \leq \kappa" /> となる。逆向きの不等式は明らかである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 8.3-3 (和と積の計算)">
+                <p><InlineMath math="\lambda \leq \kappa" /> で <InlineMath math="\kappa" /> が無限、<InlineMath math="\lambda \geq 1" /> ならば、<InlineMath math="\kappa \leq \kappa + \lambda" /> および <InlineMath math="\kappa \leq \kappa \cdot \lambda \leq \kappa \cdot \kappa = \kappa" /> から次を得る。</p>
+                <BlockMath math="\kappa + \lambda = \kappa \cdot \lambda = \kappa" />
+                <p>たとえば <InlineMath math="\aleph_1 + \aleph_0 = \aleph_1" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">一方、べきの値は簡単には決まりません。実数の濃度はべきで表されます。</p>
+
+            <ContentBox type="proposition" title="Proposition 8.3-2 (実数の濃度)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="|\mathbb{R}| = 2^{\aleph_0}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>実数 <InlineMath math="r" /> に、<InlineMath math="r" /> より小さい有理数の集合を対応させる写像は単射なので、<InlineMath math="|\mathbb{R}| \leq |\mathcal{P}(\mathbb{Q})| = 2^{\aleph_0}" /> である。逆に、<InlineMath math="0, 1" /> の列 <InlineMath math="(a_n)" /> に <InlineMath math="\displaystyle \sum_n 2 a_n 3^{-(n + 1)}" /> を対応させる写像は単射なので（カントール集合）、<InlineMath math="2^{\aleph_0} \leq |\mathbb{R}|" /> である。カントール＝ベルンシュタインの定理により等号が成り立つ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">具体的な場合で、結果の使い方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 8.3-4 (平面と直線)">
+                <p><InlineMath math="2^{\aleph_0} \cdot 2^{\aleph_0} = 2^{\aleph_0 + \aleph_0} = 2^{\aleph_0}" /> なので、<InlineMath math="|\mathbb{R}^2| = |\mathbb{R}|" /> である。次元は、濃度では区別できない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">カントールの定理から <InlineMath math="2^{\aleph_0} \geq \aleph_1" /> です。では、等号は成り立つのでしょうか。</p>
+
+            <ContentBox type="remark" title="選択公理がない場合">
+                <p>AC がないと、整列できない集合には順序数としての基数が定義できません。2つの集合の濃度が比較できないこともあります。実際、「任意の2集合の濃度は比較できる」という命題は AC と同値です。比較できることの証明には、ハルトークスの定理（Theorem 8.2-3）が使われます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>基数</strong>は集合の「要素の個数（濃度）」を測る概念であり、等濃な順序数の中の最小のもので定義される。</li>
-                    <li><strong>カントールの定理：</strong> べき集合の基数は元の集合の基数より常に大きい。無限には果てがない。</li>
-                    <li>無限基数は小さい順に <strong><InlineMath math="\aleph_0, \aleph_1, \aleph_2, \ldots" />（アレフ数）</strong> として完全に番号付けられる（ZFCの仮定下）。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>基数は、より小さい順序数と全単射をもたない順序数である。</li>
+                    <li>カントールの定理により、べき集合の濃度は元の集合より大きい。</li>
+                    <li>すべての無限基数はアレフ数である。</li>
+                    <li>無限基数の積は <InlineMath math="\kappa \cdot \kappa = \kappa" /> であり、実数の濃度は <InlineMath math="2^{\aleph_0}" /> である。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -1,100 +1,94 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_15_Chapter2() {
+export default function Exercises3_16_Chapter2() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="2" number={1}>
-                    <p>圏 <InlineMath math="\mathcal{C}" /> から圏 <InlineMath math="\mathcal{D}" /> への共変関手 <InlineMath math="F" /> が、射の合成に関して満たすべき条件式を記せ。</p>
+                    <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> が満たすべき条件を述べよ。また、反変関手の場合は条件がどう変わるか述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.1-1 より、任意の合成可能な射 <InlineMath math="f, g" /> に対して以下が成り立つ必要がある。</p>
-                        <BlockMath math="F(g \circ f) = F(g) \circ F(f)" />
+                        <p><InlineMath math="F" /> は対象を対象に、射 <InlineMath math="f \colon A \to B" /> を <InlineMath math="F f \colon FA \to FB" /> に送り、<InlineMath math="F(g f) = F g\, F f" /> と <InlineMath math="F(\mathrm{id}_A) = \mathrm{id}_{FA}" /> を満たす（Definition 2.1-1）。反変関手では <InlineMath math="F f \colon FB \to FA" /> となり、合成の条件が <InlineMath math="F(g f) = F f\, F g" /> に変わる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={2}>
-                    <p>反変関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> において、射 <InlineMath math="f : A \to B" /> はどのような射に送られるか、その始域と終域を含めて答えよ。</p>
+                    <p>関手が忠実であること、充満であること、本質的全射であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.1-2 より、射の向きが逆転するため、以下のように送られる。</p>
-                        <BlockMath math="F(f) : F(B) \to F(A)" />
+                        <p>忠実とは、すべての <InlineMath math="A, B" /> で <InlineMath math="F_{A, B} \colon \mathrm{Hom}(A, B) \to \mathrm{Hom}(FA, FB)" /> が単射であること、充満とは全射であることである（Definition 2.3-1）。本質的全射とは、行き先の任意の対象 <InlineMath math="D" /> に対し <InlineMath math="FA \cong D" /> となる <InlineMath math="A" /> があることである（Definition 2.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={3}>
-                    <p>群の圏から集合の圏への忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> は、群の対象を何に送るか答えよ。</p>
+                    <p><InlineMath math="\mathbf{Set}" /> で、対象 <InlineMath math="A = \{0, 1\}" /> の共変 hom 関手は、集合 <InlineMath math="X" /> をどのような集合に送るか。また、写像 <InlineMath math="f \colon X \to Y" /> はどう移るか。</p>
                     <ExerciseSolution>
-                        <p>Example 2.2-1 より、群の演算構造を忘れた台集合（underlying set）に送る。</p>
+                        <p><InlineMath math="\mathrm{Hom}(\{0, 1\}, X)" /> の元は、<InlineMath math="(x_0, x_1) = (u(0), u(1))" /> で決まるので、直積 <InlineMath math="X \times X" /> と同一視できる。<InlineMath math="f" /> は <InlineMath math="u \mapsto f u" /> に移るので、この同一視のもとで <InlineMath math="(x_0, x_1) \mapsto (f(x_0), f(x_1))" /> となる（Definition 2.1-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="2" number={4}>
-                    <p>共変 hom 関手 <InlineMath math="\mathrm{Hom}(A, -) : \mathcal{C} \to \mathbf{Set}" /> において、射 <InlineMath math="f : B \to C" /> が送られる写像 <InlineMath math="\mathrm{Hom}(A, f)" /> の定義を記せ。</p>
+                    <p>集合 <InlineMath math="X" /> にべき集合を、写像 <InlineMath math="f \colon X \to Y" /> に像をとる写像 <InlineMath math="S \mapsto f(S)" /> を対応させると、共変関手になることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.1-3 より、射 <InlineMath math="h \in \mathrm{Hom}(A, B)" /> に対して左から <InlineMath math="f" /> を合成する写像（前送り写像）として定義される。</p>
-                        <BlockMath math="\mathrm{Hom}(A, f)(h) = f \circ h" />
+                        <p><InlineMath math="S \subset X" /> について <InlineMath math="\mathrm{id}_X(S) = S" /> である。また <InlineMath math="g \colon Y \to Z" /> について、<InlineMath math="z \in (g f)(S)" /> は「ある <InlineMath math="x \in S" /> で <InlineMath math="z = g(f(x))" />」と同値であり、これは <InlineMath math="z \in g(f(S))" /> と同値である。よって合成と恒等射を保つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={5}>
-                    <p>基本群関手 <InlineMath math="\pi_1" /> の性質（Example 2.2-3）を用いて、2つの位相空間 <InlineMath math="X, Y" /> が同相であれば、それらの基本群が同型であることを説明せよ。</p>
+                    <p>群 <InlineMath math="G, H" /> について、<InlineMath math="G^{\mathrm{ab}} \not\cong H^{\mathrm{ab}}" /> ならば <InlineMath math="G \not\cong H" /> であることを、関手の性質から説明せよ。また、これを用いて <InlineMath math="\mathbb{Z} \times \mathbb{Z}" /> と3次対称群 <InlineMath math="S_3" /> が同型でないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>関手は同型射を同型射に送る性質（§2.2 備考）を持つ。位相空間の圏における同型射は同相写像であり、群の圏における同型射は群同型写像である。</p>
-                        <p>したがって、同相写像 <InlineMath math="f : X \cong Y" /> が存在すれば、関手 <InlineMath math="\pi_1" /> によって送られた射 <InlineMath math="f_* : \pi_1(X) \to \pi_1(Y)" /> もまた群としての同型射（群同型）となるため、基本群は同型である。</p>
+                        <p>アーベル化は関手なので同型を保つ（Proposition 2.1-1、Example 2.2-3）。対偶をとれば前半が従う。<InlineMath math="\mathbb{Z} \times \mathbb{Z}" /> はアーベル群なので、アーベル化は自分自身で、無限群である。<InlineMath math="S_3" /> の交換子部分群は <InlineMath math="A_3" /> なので、<InlineMath math="S_3^{\mathrm{ab}} \cong \mathbb{Z}/2" /> である。よって同型でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が忠実（Faithful）であることの定義を、射の集合（hom 集合）の言葉を用いて答えよ。</p>
+                    <p>2つの忠実な関手の合成は忠実であり、2つの充満忠実な関手の合成は充満忠実であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.3-1 より、任意の対象のペア <InlineMath math="A, B \in \mathcal{C}" /> について、引き起こされる写像</p>
-                        <BlockMath math="F_{A,B} : \mathrm{Hom}_{\mathcal{C}}(A, B) \to \mathrm{Hom}_{\mathcal{D}}(F(A), F(B))" />
-                        <p>が単射であることをいう。</p>
+                        <p><InlineMath math="(GF)_{A, B}" /> は、合成写像 <InlineMath math="G_{FA, FB} \circ F_{A, B}" /> である。単射の合成は単射なので、忠実な関手の合成は忠実である。全単射の合成は全単射なので、充満忠実な関手の合成は充満忠実である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={7}>
-                    <p>関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が本質的全射（Essentially Surjective）であることの定義を答えよ。</p>
+                    <p>モノイド準同型 <InlineMath math="\varphi \colon M \to N" /> を関手 <InlineMath math="\mathbf{B}M \to \mathbf{B}N" /> とみなすとき、忠実、充満、本質的全射であることはそれぞれ何を意味するか。</p>
                     <ExerciseSolution>
-                        <p>Definition 2.3-2 より、任意の対象 <InlineMath math="D \in \mathcal{D}" /> に対して、<InlineMath math="F(A) \cong D" /> となるような <InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="A" /> が存在することをいう。</p>
+                        <p><InlineMath math="\mathbf{B}M" /> の対象は1つで、<InlineMath math="F_{\ast, \ast}" /> は <InlineMath math="\varphi" /> そのものである。よって忠実は <InlineMath math="\varphi" /> が単射、充満は <InlineMath math="\varphi" /> が全射を意味する。<InlineMath math="\mathbf{B}N" /> の対象も1つなので、本質的全射性は常に成り立つ。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>2つの共変関手 <InlineMath math="F : \mathcal{A} \to \mathcal{B}" /> と <InlineMath math="G : \mathcal{B} \to \mathcal{C}" /> の合成 <InlineMath math="G \circ F" /> が共変関手の公理を満たすことを証明せよ。</p>
+                    <p>忠実な関手はモノ射を反映することを示せ。すなわち、<InlineMath math="F" /> が忠実で <InlineMath math="F f" /> がモノ射ならば、<InlineMath math="f" /> はモノ射である。</p>
                     <ExerciseSolution>
-                        <p>任意の射 <InlineMath math="f : A \to A', g : A' \to A''" /> について、合成の保存を示す。</p>
-                        <BlockMath math="\begin{aligned} (G \circ F)(g \circ f) &= G(F(g \circ f)) \\ &= G(F(g) \circ F(f)) \quad (\because F \text{ は関手}) \\ &= G(F(g)) \circ G(F(f)) \quad (\because G \text{ は関手}) \\ &= (G \circ F)(g) \circ (G \circ F)(f) \end{aligned}" />
-                        <p>また、恒等射の保存は以下の通り。</p>
-                        <BlockMath math="\begin{aligned} (G \circ F)(\mathrm{id}_A) &= G(F(\mathrm{id}_A)) \\ &= G(\mathrm{id}_{F(A)}) \quad (\because F \text{ は関手}) \\ &= \mathrm{id}_{G(F(A))} \quad (\because G \text{ は関手}) \\ &= \mathrm{id}_{(G \circ F)(A)} \end{aligned}" />
-                        <p>以上より、<InlineMath math="G \circ F" /> は関手である。</p>
+                        <p><InlineMath math="f g = f h" /> とする。<InlineMath math="F" /> を適用すると <InlineMath math="F f\, F g = F f\, F h" /> である。<InlineMath math="F f" /> がモノ射なので <InlineMath math="F g = F h" /> である。<InlineMath math="F" /> は忠実なので <InlineMath math="g = h" /> を得る。よって <InlineMath math="f" /> はモノ射である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>任意の関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> は同型射を同型射に送ることを証明せよ。すなわち、<InlineMath math="f : A \to B" /> が同型射であれば、<InlineMath math="F(f)" /> も同型射であることを示せ。</p>
+                    <p>前順序集合 <InlineMath math="P, Q" /> の間の単調写像 <InlineMath math="\varphi" /> を関手とみなす。<InlineMath math="\varphi" /> が充満忠実であるための必要十分条件は、<InlineMath math="\varphi(a) \leq \varphi(b)" /> ならば <InlineMath math="a \leq b" /> が成り立つことであると示せ。また、このとき <InlineMath math="P" /> が順序集合（反対称律を満たす）ならば <InlineMath math="\varphi" /> は単射であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f" /> は同型射なので、Definition 1.3-1 より逆射 <InlineMath math="g : B \to A" /> が存在し、<InlineMath math="g \circ f = \mathrm{id}_A" /> および <InlineMath math="f \circ g = \mathrm{id}_B" /> を満たす。</p>
-                        <p>これらに関手 <InlineMath math="F" /> を適用すると、関手の公理（Definition 2.1-1）より以下が成り立つ。</p>
-                        <BlockMath math="\begin{aligned} F(g \circ f) = F(g) \circ F(f) &= F(\mathrm{id}_A) = \mathrm{id}_{F(A)} \\ F(f \circ g) = F(f) \circ F(g) &= F(\mathrm{id}_B) = \mathrm{id}_{F(B)} \end{aligned}" />
-                        <p>これは <InlineMath math="F(g)" /> が <InlineMath math="F(f)" /> の逆射としての条件を満たしていることを示している。したがって、<InlineMath math="F(f)" /> は逆射を持ち、同型射である。</p>
+                        <p>射の集合は高々1元なので、<InlineMath math="F_{a, b}" /> は常に単射である。全単射となるのは、行き先に射があるとき始めにも射があること、すなわち <InlineMath math="\varphi(a) \leq \varphi(b) \implies a \leq b" /> が成り立つときである。</p>
+                        <p><InlineMath math="\varphi(a) = \varphi(b)" /> とすると、<InlineMath math="\varphi(a) \leq \varphi(b)" /> かつ <InlineMath math="\varphi(b) \leq \varphi(a)" /> である。条件により <InlineMath math="a \leq b" /> かつ <InlineMath math="b \leq a" /> となり、反対称律から <InlineMath math="a = b" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>充満忠実な関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> は同型を反映すること、すなわち <InlineMath math="F(f)" /> が <InlineMath math="\mathcal{D}" /> で同型射であれば、<InlineMath math="f" /> も <InlineMath math="\mathcal{C}" /> で同型射であることを証明せよ。</p>
+                    <p><InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> を関手とし、<InlineMath math="\eta \colon A \to G R" /> と <InlineMath math="\eta' \colon A \to G R'" /> がともに <InlineMath math="A" /> から <InlineMath math="G" /> への普遍射であるとする。<InlineMath math="G(u) \eta = \eta'" /> を満たす同型射 <InlineMath math="u \colon R \to R'" /> がただ1つ存在することを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="F(f) : F(A) \to F(B)" /> が同型射であるとすると、逆射 <InlineMath math="u : F(B) \to F(A)" /> が存在し、<InlineMath math="u \circ F(f) = \mathrm{id}_{F(A)}" /> および <InlineMath math="F(f) \circ u = \mathrm{id}_{F(B)}" /> を満たす。</p>
-                        <p><InlineMath math="F" /> は充満（Full）なので、Definition 2.3-1 よりある射 <InlineMath math="g : B \to A" /> が存在して <InlineMath math="F(g) = u" /> と書ける。等式に代入すると、</p>
-                        <BlockMath math="F(g) \circ F(f) = \mathrm{id}_{F(A)}, \quad F(f) \circ F(g) = \mathrm{id}_{F(B)}" />
-                        <p>関手の公理より、左辺をまとめると <InlineMath math="F(g \circ f) = \mathrm{id}_{F(A)}" /> および <InlineMath math="F(f \circ g) = \mathrm{id}_{F(B)}" />。恒等射の保存より <InlineMath math="\mathrm{id}_{F(A)} = F(\mathrm{id}_A)" /> なので、</p>
-                        <BlockMath math="F(g \circ f) = F(\mathrm{id}_A)" />
-                        <p>ここで <InlineMath math="F" /> は忠実（Faithful）なので、射の送り先が一致すれば元の射も一致する（単射性）。よって、</p>
-                        <BlockMath math="g \circ f = \mathrm{id}_A" />
-                        <p>同様にして <InlineMath math="f \circ g = \mathrm{id}_B" /> も導かれる。したがって <InlineMath math="f" /> は逆射 <InlineMath math="g" /> を持ち、同型射である。</p>
+                        <p><InlineMath math="\eta" /> の普遍性により、<InlineMath math="G(u) \eta = \eta'" /> となる <InlineMath math="u \colon R \to R'" /> がただ1つある。<InlineMath math="\eta'" /> の普遍性により、<InlineMath math="G(v) \eta' = \eta" /> となる <InlineMath math="v \colon R' \to R" /> がある。このとき <InlineMath math="G(v u) \eta = G(v) \eta' = \eta" /> である。一方 <InlineMath math="G(\mathrm{id}_R) \eta = \eta" /> でもあるので、<InlineMath math="\eta" /> の普遍性の一意性により <InlineMath math="v u = \mathrm{id}_R" /> である。同様に <InlineMath math="u v = \mathrm{id}_{R'}" /> である。よって <InlineMath math="u" /> は同型射であり、一意性はすでに示した。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

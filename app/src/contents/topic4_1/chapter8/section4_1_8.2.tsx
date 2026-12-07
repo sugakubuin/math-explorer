@@ -2,197 +2,133 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SelfAdjointAndUnitaryOperators() {
+export default function SelfAdjointAndUnitary() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で定義した随伴作用素（<InlineMath math="T^*" />）をもとに、自分自身と特別な関係を持つ重要な作用素のクラスを定義します。これらは物理学や応用数学において主役となる作用素です。
-            </p>
+            <p className="leading-relaxed">随伴との関係で作用素を分類します。自己共役作用素は実数の、ユニタリ作用素は絶対値 <InlineMath math="1" /> の複素数の、作用素における対応物です。本節では、その定義と、固有値や可逆性に関する基本性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">自己共役作用素</h2>
+            <p className="leading-relaxed">エルミート行列にあたる作用素から始めます。</p>
 
-            <p>
-                まずは、作用素が自分自身の随伴と一致する特別なクラスです。有限次元の実対称行列やエルミート行列にあたるものです。
-            </p>
-
-            <ContentBox type="definition" title="Definition 8.2-1 (自己共役作用素)">
-                <p>
-                    有界線形作用素 <InlineMath math="T \in B(H)" /> が、自らの随伴作用素と等しいとき、すなわち
-                </p>
-                <BlockMath math="T^* = T" />
-                <p>
-                    （すべての <InlineMath math="x, y \in H" /> に対して <InlineMath math="\langle Tx, y \rangle = \langle x, Ty \rangle" />）を満たすとき、<InlineMath math="T" /> を<b>自己共役作用素（self-adjoint operator）</b>という。
-                </p>
+            <ContentBox type="definition" title="Definition 8.2-1 (自己共役・歪自己共役作用素)">
+                <p><InlineMath math="A \in B(H)" /> が</p>
+                <BlockMath math="A^\ast = A" />
+                <p>を満たすとき<b>自己共役（self-adjoint）</b>、またはエルミートであるという。</p>
+                <BlockMath math="A^\ast = -A" />
+                <p>を満たすとき<b>歪自己共役（skew-adjoint）</b>であるという。</p>
             </ContentBox>
 
-            <p>
-                自己共役作用素の典型的な例として、実数を掛ける対角作用素を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 8.2-1">
-                <p>
-                    数列空間 <InlineMath math="\ell^2" /> において、各成分を定数定数倍する対角作用素 <InlineMath math="T(x_n) = (\lambda_n x_n)" /> を考える。<br />
-                    ただし、増大しないように <InlineMath math="\sup_n |\lambda_n| < \infty" /> とし、またすべての <InlineMath math="\lambda_n" /> は<b>実数</b>（<InlineMath math="\lambda_n \in \mathbb{R}" />）とする。
-                </p>
-                <p>
-                    このとき <InlineMath math="\langle Tx, y \rangle" /> を計算すると、
-                </p>
-                <BlockMath math="\sum_{n=1}^\infty (\lambda_n x_n) \overline{y_n} = \sum_{n=1}^\infty x_n \overline{(\lambda_n y_n)} = \langle x, Ty \rangle" />
-                <p>
-                    （<InlineMath math="\lambda_n" /> が実数なので複素共役をとっても変わらない）となり、この対角作用素は自己共役であることがわかる。
-                </p>
+            <ContentBox type="example" title="Example 8.2-1 (代表的な例)">
+                <p>実数値の有界関数 <InlineMath math="m" /> による掛け算作用素、直交射影、<InlineMath math="k(t,s) = \overline{k(s,t)}" /> を満たす核の積分作用素は自己共役である。<InlineMath math="\mathbb{C}" /> 上で <InlineMath math="A" /> が自己共役なら、<InlineMath math="iA" /> は歪自己共役である。</p>
             </ContentBox>
+            <p className="leading-relaxed">任意の作用素は、実部と虚部に分けられます。<InlineMath math="A = (T + T^\ast)/2" />、<InlineMath math="B = (T - T^\ast)/(2i)" /> とおけば <InlineMath math="A, B" /> は自己共役で <InlineMath math="T = A + iB" /> です。自己共役性は、2次形式 <InlineMath math="\langle Ax,x\rangle" /> で判定できます。</p>
 
-            <p>
-                自己共役作用素は、非常に「素直な」固有値と固有ベクトルを持っています。これは線形代数におけるエルミート行列に関する定理に直結しています。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 8.2-1">
-                <p>
-                    自己共役作用素 <InlineMath math="T" /> について以下が成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="T" /> の固有値はすべて実数である。（つまり方程式 <InlineMath math="Tx = \lambda x" /> (<InlineMath math="x \neq 0" />) が解を持つならば <InlineMath math="\lambda \in \mathbb{R}" />）</li>
-                    <li>異なる固有値に属する固有ベクトルは互いに直交する。</li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 8.2-1 (2次形式による特徴づけ)">
+                <p><InlineMath math="H" /> を複素ヒルベルト空間とする。<InlineMath math="A \in B(H)" /> が自己共役であることは、すべての <InlineMath math="x" /> で <InlineMath math="\langle Ax,x\rangle" /> が実数であることと同値である。</p>
             </ContentBox>
-
-            <p>
-                内積の対称性を利用することで、固有値や固有ベクトルに関するこれらの強力な性質が簡単に導かれます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. <InlineMath math="Tx = \lambda x" /> かつ <InlineMath math="x \neq 0" /> とする。内積を計算すると、
-                </p>
-                <BlockMath math="\lambda \|x\|^2 = \lambda \langle x, x \rangle = \langle \lambda x, x \rangle = \langle Tx, x \rangle" />
-                <p>
-                    <InlineMath math="T" /> は自己共役であるため、<InlineMath math="\langle Tx, x \rangle = \langle x, Tx \rangle" /> となる。よって右辺は
-                </p>
-                <BlockMath math="\langle x, \lambda x \rangle = \bar{\lambda} \langle x, x \rangle = \bar{\lambda}\|x\|^2" />
-                <p>
-                    <InlineMath math="x \neq 0" /> ゆえ <InlineMath math="\|x\|^2 \neq 0" /> だから <InlineMath math="\lambda = \bar{\lambda}" /> となり、<InlineMath math="\lambda" /> は実数である。
-                </p>
-                <p>
-                    2. <InlineMath math="Tx = \lambda x" /> および <InlineMath math="Ty = \mu y" /> とし、<InlineMath math="\lambda \neq \mu" /> とする。<br />
-                    (1.) の結果から <InlineMath math="\lambda, \mu \in \mathbb{R}" /> である。内積を比較すると、
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \lambda \langle x, y \rangle &= \langle \lambda x, y \rangle = \langle Tx, y \rangle \\
-                    &= \langle x, Ty \rangle = \langle x, \mu y \rangle = \mu \langle x, y \rangle
-                \end{aligned}" />
-                <p>
-                    移項して <InlineMath math="(\lambda - \mu)\langle x, y \rangle = 0" /> となるが、<InlineMath math="\lambda \neq \mu" /> なので <InlineMath math="\langle x, y \rangle = 0" />、すなわち直交する。
-                </p>
+                <p><InlineMath math="A^\ast = A" /> ならば <InlineMath math="\overline{\langle Ax,x\rangle} = \langle x, Ax\rangle = \langle Ax,x\rangle" /> である。逆に <InlineMath math="\langle Ax,x\rangle" /> が常に実数ならば、<InlineMath math="\langle Ax,x\rangle = \langle A^\ast x, x\rangle" /> なので、<InlineMath math="C = A - A^\ast" /> はすべての <InlineMath math="x" /> で <InlineMath math="\langle Cx,x\rangle = 0" /> を満たす。<InlineMath math="x" /> を <InlineMath math="x+y" /> と <InlineMath math="x+iy" /> に置き換えて展開すると <InlineMath math="\langle Cx,y\rangle + \langle Cy,x\rangle = 0" />、<InlineMath math="\langle Cx,y\rangle - \langle Cy,x\rangle = 0" /> を得る。よって <InlineMath math="\langle Cx,y\rangle = 0" />、すなわち <InlineMath math="C = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">実ヒルベルト空間ではこの定理は成り立ちません。平面の90度回転は常に <InlineMath math="\langle Ax,x\rangle = 0" /> ですが、自己共役ではありません。自己共役作用素のノルムは、2次形式だけで計算できます。</p>
 
-            <p>
-                この命題は、線形代数におけるお馴染みの性質を無限次元に拡張したものに他なりません。
-            </p>
+            <ContentBox type="theorem" title="Theorem 8.2-2 (自己共役作用素のノルム)">
+                <p><InlineMath math="A" /> が自己共役ならば、次が成り立つ。</p>
+                <BlockMath math="\|A\| = \sup_{\|x\| = 1} |\langle Ax, x\rangle|" />
+            </ContentBox>
 
-            <ContentBox type="example" title="Example 8.2-2">
-                <p>
-                    線形代数学II（2-1）で、「実対称行列の固有値はすべて実数である」というおぼろげな記憶があるはずです。実対称行列はユークリッド空間上の自己共役作用素そのものであり、本命題はその事実の無限次元への完全な一般化に他なりません。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>右辺を <InlineMath math="m" /> とする。<InlineMath math="m \le \|A\|" /> は明らかである。自己共役性より</p>
+                <BlockMath math="\begin{aligned} 4\,\mathrm{Re}\,\langle Ax,y\rangle &= \langle A(x+y), x+y\rangle \\ &\quad - \langle A(x-y), x-y\rangle \end{aligned}" />
+                <p>である。右辺は <InlineMath math="m(\|x+y\|^2 + \|x-y\|^2) = 2m(\|x\|^2 + \|y\|^2)" /> 以下である。<InlineMath math="\|x\| = 1" />、<InlineMath math="Ax \ne 0" /> のとき <InlineMath math="y = Ax/\|Ax\|" /> を代入すると <InlineMath math="4\|Ax\| \le 4m" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">2次形式の符号によって、自己共役作用素に順序が入ります。</p>
+
+            <ContentBox type="definition" title="Definition 8.2-2 (正作用素)">
+                <p>自己共役作用素 <InlineMath math="A" /> が、すべての <InlineMath math="x" /> で</p>
+                <BlockMath math="\langle Ax,x\rangle \ge 0" />
+                <p>を満たすとき<b>正（positive）</b>であるといい、<InlineMath math="A \ge 0" /> と書く。<InlineMath math="A - B \ge 0" /> のとき <InlineMath math="A \ge B" /> と書く。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 8.2-2 (T*T は正)">
+                <p>任意の <InlineMath math="T" /> に対し <InlineMath math="\langle T^\ast Tx, x\rangle = \|Tx\|^2 \ge 0" /> なので <InlineMath math="T^\ast T \ge 0" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">歪自己共役作用素とユニタリ作用素</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">自己共役作用素の固有値と可逆性</h2>
+            <p className="leading-relaxed">行列と同じく、固有値は実数です。さらに強く、実数でない <InlineMath math="\lambda" /> では <InlineMath math="A - \lambda I" /> が可逆になります。</p>
 
-            <p>
-                自己共役が実数（<InlineMath math="z = \bar{z}" />）のアナロジーであるならば、純虚数（<InlineMath math="z = -\bar{z}" />）や絶対値1の複素数（<InlineMath math="z\bar{z} = 1" />）に対応する作用素も存在します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 8.2-2 (歪自己共役作用素)">
-                <p>
-                    有界線形作用素 <InlineMath math="T" /> が <InlineMath math="T^* = -T" /> を満たすとき、これを<b>歪自己共役作用素（skew-self-adjoint operator）</b>という。
-                </p>
+            <ContentBox type="theorem" title="Theorem 8.2-3 (自己共役作用素の基本性質)">
+                <p><InlineMath math="A" /> を自己共役作用素とする。</p>
+                <p>(1) <InlineMath math="A" /> の固有値は実数で、異なる固有値の固有ベクトルは直交する。</p>
+                <p>(2) <InlineMath math="\mathrm{Im}\,\lambda \ne 0" /> ならば <InlineMath math="A - \lambda I" /> は有界な逆をもち、次が成り立つ。</p>
+                <BlockMath math="\|(A - \lambda I)^{-1}\| \le \frac{1}{|\mathrm{Im}\,\lambda|}" />
             </ContentBox>
-
-            <p>
-                一方で、内積空間全体の幾何学的な構造（各ベクトルの長さと角度）を完全に保つ作用素も定義できます。これが絶対値1の複素数に対応する作用素です。
-            </p>
-
-            <ContentBox type="definition" title="Definition 8.2-3 (ユニタリ作用素)">
-                <p>
-                    有界線形作用素 <InlineMath math="U" /> が
-                </p>
-                <BlockMath math="U^* U = U U^* = I" />
-                <p>
-                    （すなわち逆作用素が存在し、<InlineMath math="U^{-1} = U^*" />）を満たすとき、これを<b>ユニタリ作用素（unitary operator）</b>という。<br />
-                    条件 <InlineMath math="U^* U = I" /> はすべての <InlineMath math="x, y" /> に対して <InlineMath math="\langle Ux, Uy \rangle = \langle x, y \rangle" /> （内積を保つ等長性）を意味し、<InlineMath math="UU^* = I" /> は全射であることを意味する。
-                </p>
-            </ContentBox>
-
-            <p>
-                無限次元空間においてユニタリ作用素となる例と、一見ユニタリに見えてそうではない例を比較します。
-            </p>
-
-            <ContentBox type="example" title="Example 8.2-3">
-                <p>
-                    <InlineMath math="\ell^2" /> において、成分の順番を並べ替える作用素を考える。<br />
-                    例えば、要素の順番を一つずつ周期的にずらすような変換は、明らかにベクトルの各成分の2乗和（ノルム）を変えません。<br />
-                    ノルム（および内積）を変えず、かつ新しい数列として全射になるような操作はすべてユニタリ作用素の例になります。
-                </p>
-                <p>
-                    一方で前節の左シフト作用素 <InlineMath math="L" /> と右シフト作用素 <InlineMath math="R" /> については、<InlineMath math="LR = I" /> になりますが、<InlineMath math="RL(x_1, x_2, \dots) = (0, x_2, \dots) \neq I" /> となるため、これらは等長（右シフト）や全射（左シフト）であってもユニタリ作用素ではありません。無限次元特有のトラップです。
-                </p>
-            </ContentBox>
-
-            <p>
-                ユニタリ作用素が「絶対値1の複素数」に対応していることは、その固有値に直接表れます。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 8.2-2">
-                <p>
-                    ユニタリ作用素 <InlineMath math="U" /> の固有値の絶対値は必ず 1 である。<br />
-                    すなわち、<InlineMath math="Ux = \lambda x" /> かつ <InlineMath math="x \neq 0" /> ならば <InlineMath math="|\lambda| = 1" />。
-                </p>
-            </ContentBox>
-
-            <p>
-                等長性のみから、極めて明快な計算によってこれが示されます。
-            </p>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ユニタリ作用素は内積を保つため（よってノルムも保つ）、
-                </p>
-                <BlockMath math="\|x\| = \|Ux\| = \|\lambda x\| = |\lambda|\|x\|" />
-                <p>
-                    <InlineMath math="x \neq 0" /> より <InlineMath math="\|x\| \neq 0" /> だから、両辺を割って <InlineMath math="|\lambda| = 1" /> を得る。
-                </p>
+                <p>(1) <InlineMath math="Ax = \lambda x" />、<InlineMath math="x \ne 0" /> ならば <InlineMath math="\lambda\|x\|^2 = \langle Ax,x\rangle" /> は実数である。<InlineMath math="Ay = \mu y" />、<InlineMath math="\mu \ne \lambda" /> ならば <InlineMath math="\lambda\langle x,y\rangle = \langle Ax,y\rangle = \langle x,Ay\rangle = \mu\langle x,y\rangle" /> なので <InlineMath math="\langle x,y\rangle = 0" /> である。</p>
+                <p>(2) <InlineMath math="\lambda = a + ib" /> とする。<InlineMath math="\langle (A - a)x, ibx\rangle" /> は純虚数なので</p>
+                <BlockMath math="\|(A - \lambda)x\|^2 = \|(A-a)x\|^2 + b^2\|x\|^2" />
+                <p>である。よって <InlineMath math="\|(A-\lambda)x\| \ge |b|\,\|x\|" /> となり、<InlineMath math="A - \lambda" /> は単射で値域が閉である。値域の直交補空間は <InlineMath math="\mathrm{Ker}(A - \overline{\lambda})" /> で、同じ評価より <InlineMath math="\{0\}" /> である。したがって全単射で、逆のノルムは <InlineMath math="1/|b|" /> 以下である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">第10章の言葉では、(2) は「自己共役作用素のスペクトルは実軸に含まれる」という主張です。次に、長さを保つ作用素を考えます。</p>
 
-            <p>
-                自己共役作用素とユニタリ作用素は、単なる数学的対象にとどまらず、自然界の法則を記述するために不可欠な概念です。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="量子力学の時間発展とユニタリ作用素">
-                <p>
-                    量子力学において、物理系の状態はヒルベルト空間上の大きさ1のベクトルとして表されます。時間が経過したときに状態がどう変化するか（時間発展）を考えるとき、状態ベクトルの大きさは常に1のままでなければならない（「確率の総和は1である」という物理的要請）ため、時間発展は空間の構造を保つ作用素、つまりユニタリ作用素によって完全に記述されます（シュレーディンガー方程式）。<br />
-                    また、物理的な観測量（エネルギーや運動量）は必ず実数の観測値を持たなければならないため、これらは自己共役作用素として定式化されます。ヒルベルト空間上の作用素論は、現代物理学の言語そのものなのです（5-11 作用素環論でさらに深く扱います）。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ユニタリ作用素</h2>
+
+            <ContentBox type="definition" title="Definition 8.2-3 (ユニタリ作用素と等長作用素)">
+                <p><InlineMath math="U \in B(H)" /> が</p>
+                <BlockMath math="U^\ast U = UU^\ast = I" />
+                <p>を満たすとき<b>ユニタリ（unitary）</b>であるという。実の場合は<b>直交作用素</b>ともいう。</p>
+                <BlockMath math="V^\ast V = I" />
+                <p>を満たす <InlineMath math="V" /> を<b>等長作用素（isometry）</b>という。</p>
             </ContentBox>
 
-            <p>
-                ヒルベルト空間における主役とも言える2つの重要な作用素クラスについて、要点を整理します。
-            </p>
+            <ContentBox type="example" title="Example 8.2-3 (ユニタリな例とそうでない例)">
+                <p><InlineMath math="|m| = 1" /> の掛け算作用素、<InlineMath math="L^2(\mathbb{R})" /> の平行移動、正規化したフーリエ変換はユニタリである。右シフトは <InlineMath math="S_r^\ast S_r = I" /> だが <InlineMath math="S_rS_r^\ast \ne I" /> なので、等長だがユニタリでない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ユニタリ性は、内積を保つ全単射であることと言い換えられます。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.2-4 (ユニタリ作用素の特徴と固有値)">
+                <p><InlineMath math="U \in B(H)" /> がユニタリであることは、全射な等長写像であることと同値である。このとき固有値の絶対値は <InlineMath math="1" /> であり、<InlineMath math="|\lambda| \ne 1" /> ならば <InlineMath math="U - \lambda I" /> は可逆である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="U^\ast U = I" /> はすべての <InlineMath math="x,y" /> で <InlineMath math="\langle Ux,Uy\rangle = \langle x,y\rangle" /> と同値で、偏極恒等式よりこれは等長性と同値である。ユニタリなら全射である。逆に全射な等長写像は全単射なので、<InlineMath math="U^\ast U = I" /> から <InlineMath math="U^\ast = U^{-1}" /> となる。固有値は <InlineMath math="\|Ux\| = \|x\|" /> より絶対値 <InlineMath math="1" /> である。<InlineMath math="|\lambda| < 1" /> なら <InlineMath math="U - \lambda = U(I - \lambda U^\ast)" />、<InlineMath math="|\lambda| > 1" /> なら <InlineMath math="U - \lambda = -\lambda(I - U/\lambda)" /> であり、ノイマン級数（Theorem 3.2-2）より可逆である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">自己共役作用素からは、指数関数によってユニタリ作用素が作れます。</p>
+
+            <ContentBox type="example" title="Example 8.2-4 (指数関数)">
+                <p>自己共役な <InlineMath math="A" /> に対し <InlineMath math="\displaystyle U(t) = e^{itA} = \sum_{n} (itA)^n/n!" /> はノルム収束する。随伴をとると <InlineMath math="U(t)^\ast = e^{-itA}" /> なので、<InlineMath math="U(t)" /> はユニタリで <InlineMath math="U(t+s) = U(t)U(s)" /> を満たす。非有界な <InlineMath math="A" /> の場合は第12章のストーンの定理で扱う。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="量子力学の観測量">
+                <p>量子力学では、観測できる物理量は自己共役作用素で表され、その固有値（一般にはスペクトル）が測定値になります。固有値が実数であることはこの解釈に欠かせません。時間発展は、ハミルトニアン <InlineMath math="A" /> が生成するユニタリ作用素の族 <InlineMath math="e^{-itA}" /> で表され、ユニタリ性は確率の総和が保たれることを意味します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="T^* = T" /> となる作用素を自己共役作用素とよび、固有値は実数で、固有空間は直交する。</li>
-                    <li><InlineMath math="T^*T = TT^* = I" /> となる作用素をユニタリ作用素とよび、これは内積を保つ等長全射（同型写像）であることを意味する。固有値の絶対値は1になる。</li>
-                    <li>これらは実数、絶対値1の複素数の概念の作用素へと拡張したものであり、物理学で決定的な役割を果たす。</li>
+                    <li>自己共役性は <InlineMath math="\langle Ax,x\rangle" /> が実であることと同値で、<InlineMath math="\|A\| = \sup|\langle Ax,x\rangle|" /> である（Theorem 8.2-1、Theorem 8.2-2）。</li>
+                    <li>自己共役作用素は、実数でない <InlineMath math="\lambda" /> で <InlineMath math="A - \lambda I" /> が可逆になる（Theorem 8.2-3）。</li>
+                    <li>ユニタリ作用素は全射な等長写像で、固有値は単位円上にある（Theorem 8.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

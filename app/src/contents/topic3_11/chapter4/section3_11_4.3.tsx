@@ -121,7 +121,7 @@ export default function SectionDeterminantAndExteriorAlgebra() {
             </p>
 
             <ContentBox type="remark" title="外積による定義の利点">
-                <p>1-1 では、行列式の積公式 <InlineMath math="\det(AB) = \det A \det B" /> を多重線形性と交代性、あるいは余因子展開を用いた計算で示しました（1-1 Theorem 4.4-4）。外積による定義では、同じ事実が <InlineMath math="\Lambda^n" /> の関手性（Proposition 4.3-1）から一行で従います。また、行列式が基底によらないこと、つまり <InlineMath math="\det(P^{-1}AP) = \det A" /> も、定義に基底を使っていないことから自動的に成り立ちます。行列式とは「<InlineMath math="1" /> 次元空間 <InlineMath math="\Lambda^n V" /> に誘導された写像の倍率」であり、この見方は Chapter 5 の体積の変換則につながります。</p>
+                <p>1-1 では、行列式の積公式 <InlineMath math="\det(AB) = \det A \det B" /> を多重線形性と交代性、あるいは余因子展開を用いた計算で示しました（1-1 Theorem 4.5-4）。外積による定義では、同じ事実が <InlineMath math="\Lambda^n" /> の関手性（Proposition 4.3-1）から一行で従います。また、行列式が基底によらないこと、つまり <InlineMath math="\det(P^{-1}AP) = \det A" /> も、定義に基底を使っていないことから自動的に成り立ちます。行列式とは「<InlineMath math="1" /> 次元空間 <InlineMath math="\Lambda^n V" /> に誘導された写像の倍率」であり、この見方は Chapter 5 の体積の変換則につながります。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

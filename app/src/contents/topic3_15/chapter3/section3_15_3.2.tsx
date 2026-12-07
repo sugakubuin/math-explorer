@@ -2,129 +2,112 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SatisfactionRelation() {
+export default function TarskiSatisfaction() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                項が「個体」に解釈される方法が定義できました。次はいよいよ、論理式という「真偽を持つ主張」が、構造の中で「真」となるか「偽」となるかを厳密に定義します。これはアルフレト・タルスキによって定式化された、現代論理学の基礎となる定義です。
-            </p>
+            <p className="leading-relaxed">構造と割り当てが与えられると、論理式の真偽を定義できます。この定義はタルスキ（A. Tarski）によるもので、「<InlineMath math="\forall x" />」という記号の意味を、対象領域のすべての元についての条件として与えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">充足関係の帰納的定義</h2>
+            <p className="leading-relaxed">割り当て <InlineMath math="s" /> の、変数 <InlineMath math="x" /> に対する値だけを <InlineMath math="a \in M" /> に変えたものを <InlineMath math="s(x \mapsto a)" /> と書きます。</p>
 
-            <p className="leading-relaxed">
-                論理式 <InlineMath math="\varphi" /> が、構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> のもとで「真」であるとき、「<InlineMath math="\mathcal{M}, \sigma" /> は <InlineMath math="\varphi" /> を<strong>充足する（satisfy）</strong>」といい、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> と書きます。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 3.2-1 (充足関係：タルスキの定義)"
-            >
-                <p>
-                    構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> のもとで、論理式 <InlineMath math="\varphi" /> が充足される（<InlineMath math="\mathcal{M}, \sigma \models \varphi" />）ことの定義を、<InlineMath math="\varphi" /> の構成に関する帰納法で与える。
-                </p>
-                <ol className="list-decimal list-inside space-y-4 mt-2">
-                    <li>
-                        <strong>等号原子式：</strong> <InlineMath math="t_1, t_2" /> が項のとき。<br/>
-                        <InlineMath math="\mathcal{M}, \sigma \models t_1 = t_2 \iff t_1^{\mathcal{M},\sigma} = t_2^{\mathcal{M},\sigma}" /> <br/>
-                        （両辺の項の解釈先が、<InlineMath math="M" /> の元として完全に一致すること）
-                    </li>
-                    <li>
-                        <strong>述語原子式：</strong> <InlineMath math="P" /> が <InlineMath math="n" /> 引数述語記号のとき。<br/>
-                        <InlineMath math="\mathcal{M}, \sigma \models P(t_1, \ldots, t_n) \iff (t_1^{\mathcal{M},\sigma}, \ldots, t_n^{\mathcal{M},\sigma}) \in P^\mathcal{M}" /> <br/>
-                        （項の解釈先の組が、構造で指定された関係 <InlineMath math="P^\mathcal{M}" /> に属すること）
-                    </li>
-                    <li>
-                        <strong>命題結合子：</strong> <InlineMath math="\varphi, \psi" /> が論理式のとき。（命題論理と同じ）<br/>
-                        <ul className="list-disc list-inside ml-6 space-y-1">
-                            <li><InlineMath math="\mathcal{M}, \sigma \models \neg\varphi \iff \mathcal{M}, \sigma \not\models \varphi" /> （充足されないこと）</li>
-                            <li><InlineMath math="\mathcal{M}, \sigma \models \varphi \land \psi \iff \mathcal{M}, \sigma \models \varphi" /> かつ <InlineMath math="\mathcal{M}, \sigma \models \psi" /></li>
-                            <li><InlineMath math="\lor, \to, \leftrightarrow" /> についても同様。</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>量化子：</strong> ここで <InlineMath math="\sigma[x \mapsto a]" /> は、「変数 <InlineMath math="x" /> への割り当てだけを <InlineMath math="M" /> の元 <InlineMath math="a" /> に変更し、他の変数は <InlineMath math="\sigma" /> と同じにした新しい付値」を表す。<br/>
-                        <ul className="list-disc list-inside ml-6 space-y-2">
-                            <li>
-                                <InlineMath math="\mathcal{M}, \sigma \models \forall x\,\varphi \iff" /> <br/>対象領域 <InlineMath math="M" /> の<strong>すべての元 <InlineMath math="a" /> に対して</strong>、<InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi" /> が成り立つ。
-                            </li>
-                            <li>
-                                <InlineMath math="\mathcal{M}, \sigma \models \exists x\,\varphi \iff" /> <br/>対象領域 <InlineMath math="M" /> の<strong>ある元 <InlineMath math="a" /> が存在して</strong>、<InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi" /> が成り立つ。
-                            </li>
-                        </ul>
-                    </li>
-                </ol>
+            <ContentBox type="definition" title="Definition 3.2-1 (充足関係)">
+                <p>構造 <InlineMath math="\mathcal{M}" /> と割り当て <InlineMath math="s" /> が論理式 <InlineMath math="\varphi" /> を<b>充足する（satisfy）</b>ことを <InlineMath math="\mathcal{M} \models \varphi[s]" /> と書き、次の再帰で定める。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="\mathcal{M} \models (t_1 = t_2)[s]" /> は、<InlineMath math="t_1^{\mathcal{M}}[s] = t_2^{\mathcal{M}}[s]" /> のとき</li>
+                    <li><InlineMath math="\mathcal{M} \models R(t_1, \dots, t_n)[s]" /> は、<InlineMath math="(t_1^{\mathcal{M}}[s], \dots, t_n^{\mathcal{M}}[s]) \in R^{\mathcal{M}}" /> のとき</li>
+                    <li><InlineMath math="\mathcal{M} \models \neg\varphi[s]" /> は、<InlineMath math="\mathcal{M} \models \varphi[s]" /> でないとき</li>
+                    <li><InlineMath math="\mathcal{M} \models (\varphi \to \psi)[s]" /> は、<InlineMath math="\mathcal{M} \models \varphi[s]" /> でないか、<InlineMath math="\mathcal{M} \models \psi[s]" /> のとき</li>
+                    <li><InlineMath math="\mathcal{M} \models \forall x\, \varphi[s]" /> は、すべての <InlineMath math="a \in M" /> で <InlineMath math="\mathcal{M} \models \varphi[s(x \mapsto a)]" /> のとき</li>
+                </ul>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 3.2-1 (充足関係の計算)"
-            >
-                <p>
-                    対象領域を自然数 <InlineMath math="\mathbb{N} = \{0, 1, 2, \ldots\}" /> とし、<InlineMath math="<" /> を通常の大小関係とする構造 <InlineMath math="\mathcal{M} = \mathbb{N}" /> を考える。付値を <InlineMath math="\sigma(x) = 3" /> とする。
-                </p>
-                <ul className="list-disc list-inside space-y-4 mt-2">
-                    <li>
-                        <strong><InlineMath math="\mathcal{M}, \sigma \models \exists y\,(x < y)" /> か？</strong><br/>
-                        定義によれば、<InlineMath math="M" /> のある元 <InlineMath math="a" /> について <InlineMath math="\mathcal{M}, \sigma[y \mapsto a] \models x < y" /> となるか問われている。<br/>
-                        例えば <InlineMath math="a = 4" /> を選ぶ。新しい付値では <InlineMath math="x \mapsto 3, y \mapsto 4" /> となる。<br/>
-                        このとき <InlineMath math="3 <^\mathbb{N} 4" /> は真なので、<InlineMath math="\mathcal{M}, \sigma[y \mapsto 4] \models x < y" /> は成立。<br/>
-                        よって <InlineMath math="\exists y\,(x < y)" /> は充足される。
-                    </li>
-                    <li>
-                        <strong><InlineMath math="\mathcal{M}, \sigma \models \forall y\,(y < x)" /> か？</strong><br/>
-                        定義によれば、すべての元 <InlineMath math="a \in \mathbb{N}" /> について <InlineMath math="\mathcal{M}, \sigma[y \mapsto a] \models y < x" /> となるか問われている。<br/>
-                        例えば <InlineMath math="a = 5" /> とすると、<InlineMath math="x \mapsto 3, y \mapsto 5" /> となり、<InlineMath math="5 <^\mathbb{N} 3" /> は偽である。<br/>
-                        成り立たない <InlineMath math="a" /> が存在したため、<InlineMath math="\forall y\,(y < x)" /> は充足されない。
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 3.2-1 (充足の判定)">
+                <p><InlineMath math="\mathcal{M} = (\mathbb{N}, <)" />、<InlineMath math="s(x) = 0" /> とする。<InlineMath math="\forall y\, \neg(y < x)" /> は、すべての自然数 <InlineMath math="a" /> について <InlineMath math="a < 0" /> でないので充足される。<InlineMath math="s(x) = 3" /> とすると、<InlineMath math="a = 0" /> が <InlineMath math="a < 3" /> を満たすので充足されない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">略記した記号も、期待どおりの意味をもちます。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-1 (略記の意味)">
+                <p>次が成り立つ。</p>
+                <p>(1) <InlineMath math="\mathcal{M} \models (\varphi \land \psi)[s]" /> は、<InlineMath math="\varphi, \psi" /> がともに充足されることと同値である。</p>
+                <p>(2) <InlineMath math="\mathcal{M} \models (\varphi \lor \psi)[s]" /> は、<InlineMath math="\varphi, \psi" /> の少なくとも一方が充足されることと同値である。</p>
+                <p>(3) <InlineMath math="\mathcal{M} \models \exists x\, \varphi[s]" /> は、ある <InlineMath math="a \in M" /> で <InlineMath math="\mathcal{M} \models \varphi[s(x \mapsto a)]" /> となることと同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\neg(\varphi \to \neg\psi)" /> が充足されるのは、<InlineMath math="\varphi \to \neg\psi" /> が充足されないとき、すなわち <InlineMath math="\varphi" /> が充足され <InlineMath math="\neg\psi" /> が充足されないときである。</p>
+                <p>(2) <InlineMath math="\neg\varphi \to \psi" /> が充足されないのは、<InlineMath math="\neg\varphi" /> が充足され <InlineMath math="\psi" /> が充足されないときである。</p>
+                <p>(3) <InlineMath math="\neg\forall x\, \neg\varphi" /> が充足されるのは、「すべての <InlineMath math="a" /> で <InlineMath math="\neg\varphi" /> が充足される」が偽のとき、すなわちある <InlineMath math="a" /> で <InlineMath math="\varphi" /> が充足されるときである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">文の真偽と充足可能性</h2>
 
-            <p className="leading-relaxed">
-                自由変数を含まない「文」の場合、付値によらず構造だけで真偽が決まります。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">割り当てと代入に関する補題</h2>
+            <p className="leading-relaxed">充足関係が、自由変数への割り当てだけに依存することを確認します。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 3.2-2 (文の真偽と充足可能性)"
-            >
-                <p>
-                    <strong>文の真偽：</strong> <InlineMath math="\varphi" /> が文（自由変数を持たない）であるとき、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> は付値 <InlineMath math="\sigma" /> の選び方に依存しない。このとき単に「<InlineMath math="\varphi" /> は <InlineMath math="\mathcal{M}" /> で真である」といい、
-                    <BlockMath math="\mathcal{M} \models \varphi" />
-                    と書く。
-                </p>
-                <p>
-                    <strong>充足可能性：</strong> 論理式 <InlineMath math="\varphi" /> に対して、<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> となるような構造 <InlineMath math="\mathcal{M}" /> と付値 <InlineMath math="\sigma" /> の組が<strong>少なくとも1つ存在する</strong>とき、<InlineMath math="\varphi" /> は<strong>充足可能（satisfiable）</strong>であるという。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.2-1 (一致の補題)">
+                <p>割り当て <InlineMath math="s, s'" /> が <InlineMath math="\mathrm{FV}(\varphi)" /> の上で一致するならば、次の2条件は同値である。</p>
+                <BlockMath math="\mathcal{M} \models \varphi[s], \qquad \mathcal{M} \models \varphi[s']" />
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 3.2-2 (充足可能だがすべての構造で真ではない式)"
-            >
-                <p>
-                    文 <InlineMath math="\exists x\,(x \neq x)" /> は、いかなる構造においても偽となる。なぜなら等号は対象領域 <InlineMath math="M" /> での厳密な一致として解釈されるため、<InlineMath math="a \neq a" /> となる元 <InlineMath math="a" /> は存在しないからである。したがって充足不可能である。
-                </p>
-                <p>
-                    文 <InlineMath math="\varphi \equiv \exists x\,\forall y\,(x = y)" /> を考える。これは「対象領域には要素が1つしか存在しない」という意味の文である。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><InlineMath math="M = \{0\}" /> のような1点集合を対象領域とする構造では、<InlineMath math="\mathcal{M} \models \varphi" /> は<strong>真</strong>である。したがって <InlineMath math="\varphi" /> は<strong>充足可能</strong>である。</li>
-                    <li>しかし、<InlineMath math="\mathbb{N}" /> や <InlineMath math="\mathbb{R}" /> のように要素が複数ある構造では、<InlineMath math="\mathcal{M} \models \varphi" /> は<strong>偽</strong>となる。</li>
-                </ul>
-                <p>
-                    このように、ある式が「数学的に常に正しい」わけではなくても、それを満たす特殊な世界（構造）を構築できるならば、それは充足可能と呼ばれる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\varphi" /> に関する帰納法で、すべての <InlineMath math="s, s'" /> について同時に示す。原子論理式の場合は Proposition 3.1-1 による。<InlineMath math="\neg" /> と <InlineMath math="\to" /> の場合は帰納法の仮定から明らかに従う。</p>
+                <p><InlineMath math="\varphi = \forall x\, \psi" /> の場合、任意の <InlineMath math="a \in M" /> について、<InlineMath math="s(x \mapsto a)" /> と <InlineMath math="s'(x \mapsto a)" /> は <InlineMath math="\mathrm{FV}(\psi) \subseteq \mathrm{FV}(\varphi) \cup \{x\}" /> の上で一致する。帰納法の仮定により、<InlineMath math="\psi" /> の充足は両者で同値である。<InlineMath math="a" /> は任意なので、<InlineMath math="\varphi" /> の充足も同値になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">特に文 <InlineMath math="\sigma" /> の充足は、割り当てによりません。このとき <InlineMath math="\mathcal{M} \models \sigma" /> と書き、<InlineMath math="\sigma" /> は <InlineMath math="\mathcal{M}" /> で<b>真（true）</b>である、あるいは <InlineMath math="\mathcal{M}" /> は <InlineMath math="\sigma" /> の<b>モデル</b>であるといいます。理論 <InlineMath math="T" /> のすべての文が真のとき、<InlineMath math="\mathcal{M} \models T" /> と書き、<InlineMath math="\mathcal{M}" /> を <InlineMath math="T" /> のモデルと呼びます。</p>
+            <p className="leading-relaxed">次は、構文上の代入と、意味の上での値の取り替えが対応することを述べる補題です。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.2-2 (代入の補題)">
+                <p>項 <InlineMath math="t" /> が <InlineMath math="\varphi" /> の <InlineMath math="x" /> に代入可能ならば、<InlineMath math="a = t^{\mathcal{M}}[s]" /> とおくと、次の2条件は同値である。</p>
+                <BlockMath math="\mathcal{M} \models \varphi[t/x]\,[s]" />
+                <BlockMath math="\mathcal{M} \models \varphi[s(x \mapsto a)]" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>まず項 <InlineMath math="u" /> について、<InlineMath math="u" /> の中の <InlineMath math="x" /> を <InlineMath math="t" /> に置き換えた項 <InlineMath math="u'" /> は <InlineMath math="u'^{\mathcal{M}}[s] = u^{\mathcal{M}}[s(x \mapsto a)]" /> を満たす。これは項の帰納法でわかる。これにより原子論理式の場合が従い、<InlineMath math="\neg" /> と <InlineMath math="\to" /> の場合は帰納法の仮定から従う。</p>
+                <p><InlineMath math="\varphi = \forall y\, \psi" /> の場合を考える。<InlineMath math="x \notin \mathrm{FV}(\varphi)" /> ならば、<InlineMath math="\varphi[t/x] = \varphi" /> であり、Theorem 3.2-1 により主張が成り立つ。<InlineMath math="x \in \mathrm{FV}(\varphi)" /> ならば、<InlineMath math="y \neq x" /> であり、代入可能性により <InlineMath math="y" /> は <InlineMath math="t" /> に現れない。<InlineMath math="\varphi[t/x] = \forall y\, \psi[t/x]" /> の充足は、すべての <InlineMath math="b \in M" /> で <InlineMath math="\psi[t/x]" /> が <InlineMath math="s(y \mapsto b)" /> で充足されることである。<InlineMath math="y" /> が <InlineMath math="t" /> に現れないので <InlineMath math="t" /> の値は変わらず <InlineMath math="a" /> である。帰納法の仮定により、これは <InlineMath math="\psi" /> が <InlineMath math="s(y \mapsto b)(x \mapsto a)" /> で充足されることと同値である。<InlineMath math="x \neq y" /> なので順序を入れ替えられ、<InlineMath math="\forall y\, \psi" /> が <InlineMath math="s(x \mapsto a)" /> で充足されることになる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 3.2-2 (代入可能性が必要な理由)">
+                <p><InlineMath math="\mathcal{M} = (\mathbb{N}, <)" />、<InlineMath math="\varphi = \exists y\, (x < y)" />、<InlineMath math="t = y" />、<InlineMath math="s(y) = 0" /> とする。<InlineMath math="\varphi" /> は <InlineMath math="s(x \mapsto 0)" /> で充足されるが、<InlineMath math="\varphi[y/x] = \exists y\, (y < y)" /> は充足されない。代入可能でないと、補題は成り立たない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、同型な構造は同じ文を真にすることを確かめます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.2-3 (同型不変性)">
+                <p><InlineMath math="h \colon \mathcal{M} \to \mathcal{N}" /> が同型写像ならば、任意の文 <InlineMath math="\sigma" /> について次の2条件は同値である。</p>
+                <BlockMath math="\mathcal{M} \models \sigma, \qquad \mathcal{N} \models \sigma" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>より強く、任意の論理式 <InlineMath math="\varphi" /> と割り当て <InlineMath math="s" /> について、<InlineMath math="\mathcal{M} \models \varphi[s]" /> と <InlineMath math="\mathcal{N} \models \varphi[h \circ s]" /> が同値であることを帰納法で示す。原子論理式の場合は Proposition 3.1-2、<InlineMath math="h" /> の単射性、述語の解釈が保たれることによる。<InlineMath math="\neg" /> と <InlineMath math="\to" /> の場合は明らかである。<InlineMath math="\forall x\, \psi" /> の場合は、<InlineMath math="h" /> が全射なので <InlineMath math="N" /> の元はすべて <InlineMath math="h(a)" /> の形であり、<InlineMath math="h \circ s(x \mapsto a) = (h \circ s)(x \mapsto h(a))" /> であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">同型不変性の対偶を使うと、2つの構造が同型でないことを、一方だけで真になる文を見つけて示せます。</p>
+
+            <ContentBox type="remark" title="定義は循環していないか">
+                <p>「<InlineMath math="\forall x\, \varphi" /> が真とは、すべての <InlineMath math="a" /> で <InlineMath math="\varphi" /> が真であること」という定義は、同じことを言い換えているだけに見えるかもしれません。大切なのは、定義される側が記号列（対象言語）で、定義に使う側が普段の数学の言葉（メタ言語）だという区別です。タルスキはさらに、十分に強い体系の「真」という述語は、その体系の言語の中では定義できないことを示しました（§6.3）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>論理式が構造において真であることを<strong>充足関係（<InlineMath math="\models" />）</strong>と呼び、タルスキの定義によって帰納的に厳密に定式化される。</li>
-                    <li>量化子 <InlineMath math="\forall x" />、<InlineMath math="\exists x" /> は、付値の変数 <InlineMath math="x" /> への割り当てを、対象領域 <InlineMath math="M" /> のすべての元について動かして評価することで解釈される。</li>
-                    <li>文（自由変数なし）の真偽は構造のみで決まる。文を真にする構造が存在するとき、その文は<strong>充足可能</strong>であるという。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>充足関係は、論理式の構成に沿った再帰で定義される。</li>
+                    <li>充足は、自由変数への割り当てだけで決まる（一致の補題）。</li>
+                    <li>代入可能な項の代入は、変数の値の取り替えに対応する（代入の補題）。</li>
+                    <li>同型な構造では、同じ文が真になる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -1,95 +1,83 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
 export default function DiagramsAndCones() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                数学において「直積」「商」「引き戻し（ファイバー積）」といった概念は、一見ばらばらに見えますが、実はすべて「特定の形をした図式の極限（または余極限）」という全く同じ枠組みで統一的に記述できます。本章では、その基礎となる「図式」と「錐」の概念を導入します。
-            </p>
+            <p className="leading-relaxed">直積、共通部分、方程式の解の集合。これらは別々の構成に見えますが、「いくつかの対象と射が与えられたとき、それらと整合する普遍的な対象を作る」という共通の形をしています。本節では、その材料となる図式と錐を定義します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">図式の定義</h2>
 
-            <p className="leading-relaxed">
-                圏論において、ある対象や射の集まりを「図式」として指定するには、小さな圏（添字圏）からの関手を用いるのが最も自然です。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">図式</h2>
+            <p className="leading-relaxed">まず「いくつかの対象と射」を、関手として表します。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 5.1-1 (図式 / Diagram)"
-            >
-                <p>
-                    小圏 <InlineMath math="\mathcal{J}" />（添字圏, index category）と圏 <InlineMath math="\mathcal{C}" /> が与えられたとき、関手 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> を、<InlineMath math="\mathcal{C}" /> における <strong><InlineMath math="\mathcal{J}" />-型図式</strong> という。
-                </p>
-                <p>
-                    これは、<InlineMath math="\mathcal{J}" /> の形（ネットワーク構造）を、そのまま <InlineMath math="\mathcal{C}" /> の中に対象と射の配置として「描き出す」操作に他ならない。
-                </p>
+            <ContentBox type="definition" title="Definition 5.1-1 (図式)">
+                <p>小圏 <InlineMath math="\mathcal{J}" /> から圏 <InlineMath math="\mathcal{C}" /> への関手 <InlineMath math="D \colon \mathcal{J} \to \mathcal{C}" /> を、<InlineMath math="\mathcal{J}" /> 型の<b>図式（diagram）</b>という。<InlineMath math="\mathcal{J}" /> を<b>添字圏（index category、shape）</b>という。<InlineMath math="D(j)" /> を <InlineMath math="D_j" /> とも書く。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 5.1-1 (代表的な添字圏と図式)"
-            >
-                <p>
-                    添字圏 <InlineMath math="\mathcal{J}" /> の選び方によって、様々な図式の形が得られる。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>離散 2 点圏（<InlineMath math="\bullet \quad \bullet" />）：</strong> 射が恒等射しかない2つの対象からなる圏。<br/>
-                    これに対応する図式は、<InlineMath math="\mathcal{C}" /> の中の無関係な2つの対象のペア <InlineMath math="(A, B)" /> である。</li>
-                    <li><strong>並列射圏（<InlineMath math="\bullet \rightrightarrows \bullet" />）：</strong> 2つの対象の間に平行な2つの射がある圏。<br/>
-                    図式は、<InlineMath math="\mathcal{C}" /> における並行な2つの射 <InlineMath math="f, g : A \rightrightarrows B" /> である。</li>
-                    <li><strong>コスパン圏（<InlineMath math="\bullet \to \bullet \leftarrow \bullet" />）：</strong> 3つの対象と、真ん中へ向かう2つの射からなる圏。<br/>
-                    図式は、同じ対象に向かう射の対 <InlineMath math="A \xrightarrow{f} C \xleftarrow{g} B" />（コスパン）である。</li>
+            <ContentBox type="example" title="Example 5.1-1 (代表的な図式)">
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="\mathcal{J}" /> が2対象の離散圏：図式は対象の組 <InlineMath math="A, B" /> である。</li>
+                    <li><InlineMath math="\mathcal{J}" /> が平行な2本の射 <InlineMath math="\bullet \rightrightarrows \bullet" />：図式は <InlineMath math="f, g \colon A \to B" /> である。</li>
+                    <li><InlineMath math="\mathcal{J}" /> が <InlineMath math="\bullet \to \bullet \leftarrow \bullet" />：図式は <InlineMath math="A \xrightarrow{f} C \xleftarrow{g} B" /> である。</li>
+                    <li><InlineMath math="\mathcal{J}" /> が順序集合 <InlineMath math="\{0 \leq 1 \leq 2 \leq \cdots\}" />：図式は列 <InlineMath math="X_0 \to X_1 \to X_2 \to \cdots" /> である。</li>
                 </ul>
             </ContentBox>
+            <p className="leading-relaxed">添字圏の恒等射と合成は、<InlineMath math="D" /> が関手であることにより自動的に対応します。そのため、図を描くときは恒等射と合成で得られる射を省きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">錐と余錐</h2>
+            <p className="leading-relaxed">次に、図式全体と「整合する」対象を定めます。</p>
 
-            <p className="leading-relaxed">
-                図式が与えられたとき、それを「外から一つにまとめる」ような視点を持つ対象を考えます。これが錐（すい）です。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 5.1-2 (錐と余錐 / Cone and Cocone)"
-            >
-                <p>
-                    <strong>錐（Cone）：</strong><br/>
-                    図式 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> に対する錐とは、<InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="N" />（頂点という）と、<InlineMath math="\mathcal{J}" /> の各対象 <InlineMath math="j" /> ごとに定まる射の族 <InlineMath math="\lambda_j : N \to D(j)" /> の組 <InlineMath math="(N, \{\lambda_j\})" /> であり、次の条件を満たすものである。
-                </p>
-                <ul className="list-disc list-inside mt-1 mb-3">
-                    <li><InlineMath math="\mathcal{J}" /> の任意の射 <InlineMath math="f : j \to k" /> に対して、<InlineMath math="D(f) \circ \lambda_j = \lambda_k" /> が可換になる。</li>
-                </ul>
-                <p>
-                    <strong>余錐（Cocone）：</strong><br/>
-                    矢印の向きをすべて逆にしたもの。すなわち対象 <InlineMath math="N" /> と、図式から <InlineMath math="N" /> へ向かう射の族 <InlineMath math="\lambda_j : D(j) \to N" /> の組で、任意の射 <InlineMath math="f : j \to k" /> に対して <InlineMath math="\lambda_k \circ D(f) = \lambda_j" /> が可換になるもの。
-                </p>
+            <ContentBox type="definition" title="Definition 5.1-2 (錐・余錐)">
+                <p>図式 <InlineMath math="D \colon \mathcal{J} \to \mathcal{C}" /> の上の<b>錐（cone）</b>とは、<b>頂点（apex、vertex）</b>と呼ぶ対象 <InlineMath math="N" /> と、射の族 <InlineMath math="\lambda_j \colon N \to D_j" /> の組で、<InlineMath math="\mathcal{J}" /> の任意の射 <InlineMath math="\alpha \colon j \to k" /> について次を満たすものである。</p>
+                <BlockMath math="D(\alpha) \circ \lambda_j = \lambda_k" />
+                <p>双対に、<b>余錐（cocone）</b>とは、対象 <InlineMath math="N" /> と射の族 <InlineMath math="\lambda_j \colon D_j \to N" /> の組で、次を満たすものである。</p>
+                <BlockMath math="\lambda_k \circ D(\alpha) = \lambda_j" />
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 5.1-2 (積の錐)"
-            >
-                <p>
-                    離散 2 点圏 <InlineMath math="\mathcal{J} = \{1, 2\}" /> に対応する図式 <InlineMath math="D(1) = A" />, <InlineMath math="D(2) = B" /> に対する錐を考える。
-                </p>
-                <p>
-                    添字圏 <InlineMath math="\mathcal{J}" /> には恒等射以外の射が存在しないため、「可換になるべき条件」は一切発生しない。
-                    したがって、この図式に対する頂点 <InlineMath math="N" /> からの錐とは、単なる「射のペア <InlineMath math="(N \to A, N \to B)" />」のことである。
-                </p>
-                <p>
-                    集合論における「直積の普遍性（対象 <InlineMath math="X" /> から直積 <InlineMath math="A \times B" /> への写像は、<InlineMath math="X \to A" /> と <InlineMath math="X \to B" /> の写像のペアと一対一対応する）」は、まさにこの「錐」の構造を前提としていることがわかる。
-                </p>
+            <ContentBox type="example" title="Example 5.1-2 (錐の具体例)">
+                <p>離散な図式 <InlineMath math="A, B" /> の上の錐は、条件がないので、任意の射の組 <InlineMath math="A \leftarrow N \rightarrow B" /> である。図式 <InlineMath math="f, g \colon A \to B" /> の上の錐は、射 <InlineMath math="a \colon N \to A" /> と <InlineMath math="b \colon N \to B" /> で <InlineMath math="f a = b = g a" /> を満たすもの、つまり <InlineMath math="f a = g a" /> を満たす射 <InlineMath math="a" /> 1本で決まる。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-3 (順序集合における錐)">
+                <p>前順序集合 <InlineMath math="P" /> の図式は、元の族 <InlineMath math="(a_j)" /> である。錐の頂点は、すべての <InlineMath math="j" /> で <InlineMath math="x \leq a_j" /> となる元 <InlineMath math="x" />、すなわち下界である。余錐の頂点は上界である。条件の等式は、<InlineMath math="P" /> では射が高々1本なので自動的に成り立つ。</p>
+            </ContentBox>
+            <p className="leading-relaxed">錐の条件は、自然性の条件と同じ形をしています。実際、定値関手を使うと、錐は自然変換そのものになります。</p>
+
+            <ContentBox type="proposition" title="Proposition 5.1-1 (錐は定値関手からの自然変換)">
+                <p><InlineMath math="\Delta_N \colon \mathcal{J} \to \mathcal{C}" /> を <InlineMath math="N" /> の定値関手とする。次が成り立つ。</p>
+                <p>(1) 頂点 <InlineMath math="N" /> の錐は、自然変換 <InlineMath math="\Delta_N \Rightarrow D" /> にほかならない。</p>
+                <p>(2) 頂点 <InlineMath math="N" /> の余錐は、自然変換 <InlineMath math="D \Rightarrow \Delta_N" /> にほかならない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 自然変換 <InlineMath math="\lambda \colon \Delta_N \Rightarrow D" /> の自然性は、<InlineMath math="D(\alpha) \lambda_j = \lambda_k\, \Delta_N(\alpha)" /> である。<InlineMath math="\Delta_N(\alpha) = \mathrm{id}_N" /> なので、これは錐の条件である。</p>
+                <p>(2) 同様に、自然性 <InlineMath math="\Delta_N(\alpha) \lambda_j = \lambda_k D(\alpha)" /> は余錐の条件である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">頂点を動かすと、錐の全体は反変関手になります。<InlineMath math="\mathrm{Cone}(N, D)" /> を、頂点 <InlineMath math="N" /> の <InlineMath math="D" /> の上の錐の全体とします。射 <InlineMath math="u \colon M \to N" /> と錐 <InlineMath math="\lambda" /> に対し、<InlineMath math="\lambda u = (\lambda_j u)_j" /> は頂点 <InlineMath math="M" /> の錐です。実際、<InlineMath math="D(\alpha) \lambda_j u = \lambda_k u" /> が成り立ちます。この対応により <InlineMath math="\mathrm{Cone}(-, D) \colon \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}" /> が定まります。</p>
+
+            <ContentBox type="example" title="Example 5.1-4 (1点集合からの錐)">
+                <p><InlineMath math="\mathbf{Set}" /> の図式 <InlineMath math="D" /> について、頂点が1点集合の錐は、元の族 <InlineMath math="x_j \in D_j" /> で、すべての <InlineMath math="\alpha \colon j \to k" /> について <InlineMath math="D(\alpha)(x_j) = x_k" /> を満たすものと同じである。このような族を<b>整合的な族（compatible family）</b>という。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節で見るように、この整合的な族の全体が <InlineMath math="\mathbf{Set}" /> の極限になります。</p>
+
+            <ContentBox type="remark" title="図式という言葉">
+                <p>日常の意味の「図式」は絵ですが、ここでの図式は関手です。添字圏が「絵の形」を指定し、関手がその形の各頂点と矢印に中身を入れます。形と中身を分けることで、すべての構成を一つの定義にまとめられます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次節では、錐の中で最も普遍的なものとして、極限を定義します。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>対象の配置を圏論的に表現するものを<strong>図式</strong>と呼び、それは小圏からの関手 <InlineMath math="D : \mathcal{J} \to \mathcal{C}" /> として定義される。</li>
-                    <li>図式のすべての対象へ、矛盾なく（可換に）射を伸ばす頂点 <InlineMath math="N" /> のことを、その図式上の<strong>錐（Cone）</strong>と呼ぶ。</li>
-                    <li>逆に、図式のすべての対象から矛盾なく射を集める頂点 <InlineMath math="N" /> のことを<strong>余錐（Cocone）</strong>と呼ぶ。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>図式は、小さな添字圏からの関手である。</li>
+                    <li>錐は、頂点から図式の各対象への整合的な射の族である。</li>
+                    <li>錐は定値関手からの自然変換と同じである。</li>
+                    <li><InlineMath math="\mathrm{Cone}(-, D)" /> は反変関手である。</li>
                 </ul>
             </ContentBox>
         </section>

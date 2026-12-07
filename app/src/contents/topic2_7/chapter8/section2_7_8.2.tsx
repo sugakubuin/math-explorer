@@ -2,185 +2,171 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function FundamentalSolutionByContinuedFractions() {
+export default function InfiniteContinuedFractions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §8.1 では、正の解が一つあれば無限に解が得られることを見ました。しかし、そもそも正の解が存在するのか、どうすれば見つかるのかは未解決です。本節では Chapter 7 の連分数を使ってこの二つの問題を解決します。正の解は必ず存在し、それは <InlineMath math="\sqrt{d}" /> の近似分数の中に現れます。
+                §8.1 では有理数の連分数展開が有限で終わることを見ました。本節では無理数に対して同じ手順を適用し、展開が無限に続くことを示します。近似分数の列が無理数に収束することを証明し、逆に任意の部分商の列が一つの無理数を定めることを示して、無理数と無限連分数の一対一対応を確立します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\sqrt{d}" /> の連分数展開とノルム</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">連分数展開のアルゴリズム</h2>
 
             <p>
-                <InlineMath math="x^2 - dy^2 = 1" /> を <InlineMath math="y^2" /> で割ると <InlineMath math="(x/y)^2 - d = 1/y^2" /> となるので、解の比 <InlineMath math="x/y" /> は <InlineMath math="\sqrt{d}" /> のとても良い近似です。そこで <InlineMath math="\sqrt{d}" /> の近似分数を調べます。展開には、Theorem 7.4-2 の証明で使った整数の漸化式が便利です。
+                §8.1 の展開は「整数部分を取り出し、残りの逆数をとる」ことのくり返しでした。この操作は有理数に限らず任意の実数に適用できます。そのために、実数の整数部分を表す記号を用意します。
             </p>
 
-            <ContentBox type="definition" title={<span>Definition 8.2-1 (<InlineMath math="\sqrt{d}" /> の展開の漸化式)</span>}>
-                <p>平方数でない正の整数 <InlineMath math="d" /> に対し、整数 <InlineMath math="P_k" />、<InlineMath math="Q_k" /> と部分商 <InlineMath math="a_k" /> を</p>
-                <BlockMath math="\begin{aligned} P_0 &= 0, \quad Q_0 = 1, \quad a_k = \left\lfloor \frac{P_k + \sqrt{d}}{Q_k} \right\rfloor, \\ P_{k+1} &= a_k Q_k - P_k, \quad Q_{k+1} = \frac{d - P_{k+1}^2}{Q_k} \end{aligned}" />
-                <p className="mt-2">で定める。これを<b><InlineMath math="\sqrt{d}" /> の展開の漸化式</b>という。</p>
+            <ContentBox type="definition" title="Definition 8.2-1 (床関数と連分数展開のアルゴリズム)">
+                <p>実数 <InlineMath math="x" /> に対し、<InlineMath math="x" /> 以下の最大の整数を <InlineMath math="\lfloor x \rfloor" /> と書き、<InlineMath math="\lfloor \cdot \rfloor" /> を<b>床関数（floor function）</b>という。高校数学ではガウス記号 <InlineMath math="[x]" /> とも書く。</p>
+                <p className="mt-2">実数 <InlineMath math="x" /> に対し、<InlineMath math="x_0 = x" /> とし、<InlineMath math="k = 0, 1, 2, \ldots" /> について</p>
+                <BlockMath math="a_k = \lfloor x_k \rfloor, \quad x_{k+1} = \frac{1}{x_k - a_k}" />
+                <p className="mt-2">と定める（<InlineMath math="x_k = a_k" /> となったら終了する）。得られた <InlineMath math="a_0, a_1, \ldots" /> を <InlineMath math="x" /> の部分商、<InlineMath math="x_k" /> を<b>完全商（complete quotient）</b>という。この手順を<b>連分数展開のアルゴリズム</b>という。</p>
 
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 8.2-1 (<InlineMath math="d = 7" /> の場合)</span>}>
-                <p><InlineMath math="2 < \sqrt{7} < 3" /> に注意して漸化式を計算すると、次の表を得る（Example 7.4-5 と同じ計算である）。</p>
-                <BlockMath math="\begin{array}{c|cccccc} k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline P_k & 0 & 2 & 1 & 1 & 2 & 2 \\ Q_k & 1 & 3 & 2 & 3 & 1 & 3 \\ a_k & 2 & 1 & 1 & 1 & 4 & 1 \end{array}" />
-                <p className="mt-2"><InlineMath math="(P_5, Q_5) = (P_1, Q_1)" /> なので以後くり返し、<InlineMath math="\sqrt{7} = [2; \overline{1, 1, 1, 4}]" /> である。</p>
+            <ContentBox type="example" title={<span>Example 8.2-1 (<InlineMath math="\sqrt{2}" /> の展開)</span>}>
+                <p><InlineMath math="x_0 = \sqrt{2} = 1.414\ldots" /> なので <InlineMath math="a_0 = 1" /> であり</p>
+                <BlockMath math="x_1 = \frac{1}{\sqrt{2} - 1} = \frac{\sqrt{2} + 1}{(\sqrt{2} - 1)(\sqrt{2} + 1)} = \sqrt{2} + 1 = 2.414\ldots" />
+                <p className="mt-2">である。<InlineMath math="a_1 = 2" /> であり</p>
+                <BlockMath math="x_2 = \frac{1}{(\sqrt{2} + 1) - 2} = \frac{1}{\sqrt{2} - 1} = \sqrt{2} + 1 = x_1" />
+                <p className="mt-2">となる。以後は同じ計算のくり返しなので、部分商は <InlineMath math="1, 2, 2, 2, \ldots" /> と無限に続く。</p>
 
             </ContentBox>
 
             <p>
-                この漸化式の <InlineMath math="Q_k" /> は、近似分数のノルムと直接結びついています。
+                <InlineMath math="\sqrt{2}" /> では展開が終わりませんでした。これは無理数に共通する性質です。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 8.2-1 (近似分数のノルム)">
-                <p>Definition 8.2-1 の <InlineMath math="P_k" />、<InlineMath math="Q_k" /> は整数で <InlineMath math="Q_k \neq 0" /> であり、<InlineMath math="\sqrt{d}" /> の完全商は <InlineMath math="x_k = (P_k + \sqrt{d})/Q_k" /> である。さらに、<InlineMath math="\sqrt{d}" /> の近似分数を <InlineMath math="p_k/q_k" /> とすると、すべての <InlineMath math="k \geq 1" /> について</p>
-                <BlockMath math="p_{k-1}^2 - d q_{k-1}^2 = (-1)^k Q_k" />
+            <ContentBox type="proposition" title="Proposition 8.2-1 (無理数の展開の性質)">
+                <p><InlineMath math="x" /> を無理数とする。このとき連分数展開のアルゴリズムは停止せず、すべての <InlineMath math="k \geq 0" /> について <InlineMath math="x_k" /> は無理数、<InlineMath math="k \geq 1" /> について <InlineMath math="x_k > 1" /> かつ <InlineMath math="a_k \geq 1" /> である。さらに、すべての <InlineMath math="k \geq 1" /> について</p>
+                <BlockMath math="x = [a_0; a_1, \ldots, a_{k-1}, x_k]" />
                 <p className="mt-2">が成り立つ。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="P_0 = 0" />、<InlineMath math="Q_0 = 1" /> は <InlineMath math="Q_0 \mid d - P_0^2" /> をみたすので、Theorem 7.4-2 の証明の第2段と同じ帰納法により、<InlineMath math="P_k" />、<InlineMath math="Q_k" /> は整数で <InlineMath math="Q_k \neq 0" />、<InlineMath math="x_k = (P_k + \sqrt{d})/Q_k" /> である。</p>
-                <p className="mt-2"><InlineMath math="k \geq 1" /> とする。Proposition 7.2-1 と Theorem 7.1-2 より <InlineMath math="\sqrt{d} = (x_k p_{k-1} + p_{k-2})/(x_k q_{k-1} + q_{k-2})" /> である。<InlineMath math="x_k = (P_k + \sqrt{d})/Q_k" /> を代入して分母を払うと</p>
-                <BlockMath math="\begin{aligned} \sqrt{d}\left((P_k + \sqrt{d}) q_{k-1} + Q_k q_{k-2}\right) &= (P_k + \sqrt{d}) p_{k-1} \\ &\quad + Q_k p_{k-2} \end{aligned}" />
-                <p className="mt-2">であり、左辺は <InlineMath math="d q_{k-1} + (P_k q_{k-1} + Q_k q_{k-2})\sqrt{d}" /> である。両辺の有理部分と <InlineMath math="\sqrt{d}" /> の係数を比べると（Lemma 7.4-1 (3)）</p>
-                <BlockMath math="\begin{aligned} d q_{k-1} &= P_k p_{k-1} + Q_k p_{k-2}, \\ p_{k-1} &= P_k q_{k-1} + Q_k q_{k-2} \end{aligned}" />
-                <p className="mt-2">を得る。第2式に <InlineMath math="p_{k-1}" />、第1式に <InlineMath math="q_{k-1}" /> を掛けて引くと</p>
-                <BlockMath math="\begin{aligned} p_{k-1}^2 - d q_{k-1}^2 &= Q_k (p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) \\ &= Q_k \cdot (-1)^{k-2} = (-1)^k Q_k \end{aligned}" />
-                <p className="mt-2">である。ここで Theorem 7.1-3 を <InlineMath math="k - 1" /> について使った。</p>
+                <p><InlineMath math="k" /> についての帰納法で、<InlineMath math="x_k" /> が無理数であることを示す。<InlineMath math="x_0 = x" /> は無理数である。<InlineMath math="x_k" /> が無理数なら、<InlineMath math="x_k - a_k" /> は無理数なので <InlineMath math="0" /> でなく、<InlineMath math="x_{k+1} = 1/(x_k - a_k)" /> が定義されて無理数である（有理数の逆数は有理数だから）。よってアルゴリズムは停止しない。</p>
+                <p className="mt-2"><InlineMath math="a_k = \lfloor x_k \rfloor" /> より <InlineMath math="0 \leq x_k - a_k < 1" /> であり、<InlineMath math="x_k" /> は無理数なので <InlineMath math="0 < x_k - a_k < 1" /> である。よって <InlineMath math="x_{k+1} > 1" />、<InlineMath math="a_{k+1} = \lfloor x_{k+1} \rfloor \geq 1" /> である。</p>
+                <p className="mt-2">最後の等式も帰納法で示す。<InlineMath math="x_0 = a_0 + (x_0 - a_0) = a_0 + 1/x_1 = [a_0; x_1]" /> である。<InlineMath math="x = [a_0; \ldots, a_{k-1}, x_k]" /> とすると、<InlineMath math="x_k = a_k + 1/x_{k+1}" /> なので <InlineMath math="x = [a_0; \ldots, a_{k-1}, a_k, x_{k+1}]" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                <InlineMath math="\sqrt{7}" /> の表で確かめます。
+                円周率 <InlineMath math="\pi" /> に適用してみます。
             </p>
 
-            <ContentBox type="example" title={<span>Example 8.2-2 (<InlineMath math="\sqrt{7}" /> の近似分数のノルム)</span>}>
-                <p><InlineMath math="\sqrt{7} = [2; 1, 1, 1, 4, \ldots]" /> の近似分数は <InlineMath math="2/1, 3/1, 5/2, 8/3" /> である。ノルムを計算すると</p>
-                <BlockMath math="\begin{aligned} 2^2 - 7 \cdot 1^2 &= -3 = (-1)^1 Q_1, & 3^2 - 7 \cdot 1^2 &= 2 = (-1)^2 Q_2, \\ 5^2 - 7 \cdot 2^2 &= -3 = (-1)^3 Q_3, & 8^2 - 7 \cdot 3^2 &= 1 = (-1)^4 Q_4 \end{aligned}" />
-                <p className="mt-2">であり、Proposition 8.2-1 のとおりである。特に <InlineMath math="Q_4 = 1" /> から <InlineMath math="(8, 3)" /> がペル方程式 <InlineMath math="x^2 - 7y^2 = 1" /> の正の解になる。</p>
+            <ContentBox type="example" title={<span>Example 8.2-2 (<InlineMath math="\pi" /> の展開)</span>}>
+                <p><InlineMath math="\pi = 3.14159265\ldots" /> について、小数で計算すると</p>
+                <BlockMath math="\begin{aligned} x_1 &= 1/0.14159265\ldots = 7.0625133\ldots, & a_1 &= 7, \\ x_2 &= 1/0.0625133\ldots = 15.996594\ldots, & a_2 &= 15, \\ x_3 &= 1/0.996594\ldots = 1.0034172\ldots, & a_3 &= 1, \\ x_4 &= 1/0.0034172\ldots = 292.63\ldots, & a_4 &= 292 \end{aligned}" />
+                <p className="mt-2">なので、<InlineMath math="\pi = [3; 7, 15, 1, 292, \ldots]" /> である。Theorem 8.1-2 の漸化式で近似分数を計算すると</p>
+                <BlockMath math="3, \quad \frac{22}{7}, \quad \frac{333}{106}, \quad \frac{355}{113}, \quad \frac{103993}{33102}" />
+                <p className="mt-2">を得る。例えば <InlineMath math="p_2 = 15 \cdot 22 + 3 = 333" />、<InlineMath math="q_2 = 15 \cdot 7 + 1 = 106" /> である。</p>
 
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">基本解の存在と構成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">収束と一意性</h2>
 
             <p>
-                まず、正の解がいつでも存在することを証明します。証明では連分数の代わりに Corollary 7.3-1 を使い、ノルムが同じ値になる数を二つ選んで割り算します。
+                <InlineMath math="\pi" /> の近似分数 <InlineMath math="22/7 = 3.142857\ldots" />、<InlineMath math="355/113 = 3.14159292\ldots" /> は、<InlineMath math="\pi" /> に急速に近づいています。近似分数と <InlineMath math="x" /> との誤差を正確に表す式を導きます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 8.2-1 (解の存在)">
-                <p>平方数でない正の整数 <InlineMath math="d" /> について、ペル方程式 <InlineMath math="x^2 - dy^2 = 1" /> は正の解をもつ。</p>
+            <ContentBox type="theorem" title="Theorem 8.2-1 (近似分数の誤差)">
+                <p><InlineMath math="x" /> を無理数とし、<InlineMath math="p_k/q_k" /> をその近似分数とする。すべての <InlineMath math="k \geq 0" /> について</p>
+                <BlockMath math="x - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(x_{k+1} q_k + q_{k-1})}" />
+                <p className="mt-2">が成り立つ。したがって</p>
+                <BlockMath math="\left| x - \frac{p_k}{q_k} \right| < \frac{1}{q_k q_{k+1}}" />
+                <p className="mt-2">であり、偶数番目の近似分数は <InlineMath math="x" /> より小さく、奇数番目の近似分数は <InlineMath math="x" /> より大きい。さらに <InlineMath math="k \to \infty" /> のとき <InlineMath math="p_k/q_k \to x" /> である。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>第1段：ノルムの小さい元が無限にあること。</b><InlineMath math="\sqrt{d}" /> は無理数（Lemma 7.4-1）なので、Corollary 7.3-1 より <InlineMath math="|\sqrt{d} - p/q| < 1/q^2" /> をみたす既約分数 <InlineMath math="p/q" />（<InlineMath math="q \geq 1" />）が無限に存在する。<InlineMath math="\sqrt{d} > 1" /> なので <InlineMath math="p/q > \sqrt{d} - 1 > 0" />、すなわち <InlineMath math="p \geq 1" /> である。このとき <InlineMath math="|p - q\sqrt{d}| < 1/q" /> であり</p>
-                <BlockMath math="|p + q\sqrt{d}| \leq |p - q\sqrt{d}| + 2q\sqrt{d} < \frac{1}{q} + 2q\sqrt{d}" />
-                <p className="mt-2">なので</p>
-                <BlockMath math="\begin{aligned} |p^2 - dq^2| &= |p - q\sqrt{d}| \cdot |p + q\sqrt{d}| \\ &< \frac{1}{q}\left(\frac{1}{q} + 2q\sqrt{d}\right) = \frac{1}{q^2} + 2\sqrt{d} \\ &\leq 1 + 2\sqrt{d} \end{aligned}" />
-                <p className="mt-2">である。<InlineMath math="p^2 - dq^2" /> は <InlineMath math="0" /> でない整数（<InlineMath math="\sqrt{d}" /> が無理数だから）で、その絶対値は <InlineMath math="1 + 2\sqrt{d}" /> 未満なので、とりうる値は有限個である。よって、ある <InlineMath math="0" /> でない整数 <InlineMath math="N" /> について <InlineMath math="p^2 - dq^2 = N" /> となる組 <InlineMath math="(p, q)" /> が無限に存在する。</p>
-                <p className="mt-2"><b>第2段：合同な2組の商。</b>これら無限個の組を、<InlineMath math="p" /> と <InlineMath math="q" /> を <InlineMath math="|N|" /> で割った余りの組（<InlineMath math="N^2" /> 通り）で分類すると、鳩の巣原理により、異なる2組 <InlineMath math="(p_1, q_1) \neq (p_2, q_2)" /> で <InlineMath math="p_1 \equiv p_2" />、<InlineMath math="q_1 \equiv q_2 \pmod{|N|}" /> をみたすものがある。<InlineMath math="\alpha_i = p_i + q_i\sqrt{d}" /> とおくと <InlineMath math="N(\alpha_i) = N" /> であり</p>
-                <BlockMath math="\alpha_1 \alpha_2' = (p_1 p_2 - d q_1 q_2) + (q_1 p_2 - p_1 q_2)\sqrt{d}" />
-                <p className="mt-2">である。<InlineMath math="|N|" /> を法として <InlineMath math="p_1 p_2 - d q_1 q_2 \equiv p_1^2 - d q_1^2 = N \equiv 0" />、<InlineMath math="q_1 p_2 - p_1 q_2 \equiv q_1 p_1 - p_1 q_1 = 0" /> なので、<InlineMath math="\gamma = \alpha_1 \alpha_2' / N = x + y\sqrt{d}" /> の <InlineMath math="x, y" /> は整数である。Proposition 8.1-2 と <InlineMath math="N(\alpha_2') = N(\alpha_2)" /> より</p>
-                <BlockMath math="N(\gamma) = \frac{N(\alpha_1) N(\alpha_2')}{N^2} = \frac{N \cdot N}{N^2} = 1" />
-                <p className="mt-2">である。</p>
-                <p className="mt-2"><b>第3段：解が自明でないこと。</b><InlineMath math="y = 0" /> なら <InlineMath math="x = \pm 1" /> なので <InlineMath math="\alpha_1 \alpha_2' = \pm N = \pm \alpha_2 \alpha_2'" />、すなわち <InlineMath math="\alpha_1 = \pm \alpha_2" /> である。<InlineMath math="\alpha_1, \alpha_2 > 0" /> より <InlineMath math="\alpha_1 = \alpha_2" /> となり、表示の一意性から <InlineMath math="(p_1, q_1) = (p_2, q_2)" /> となって矛盾する。よって <InlineMath math="y \neq 0" /> であり、<InlineMath math="x^2 = 1 + dy^2 > 1" /> より <InlineMath math="x \neq 0" /> である。したがって <InlineMath math="(|x|, |y|)" /> は正の解である。</p>
+                <p>Proposition 8.2-1 と Theorem 8.1-2 より <InlineMath math="x = [a_0; \ldots, a_k, x_{k+1}] = (x_{k+1} p_k + p_{k-1})/(x_{k+1} q_k + q_{k-1})" /> である（<InlineMath math="k = 0" /> のときも <InlineMath math="p_{-1} = 1" />、<InlineMath math="q_{-1} = 0" /> で成り立つ）。よって</p>
+                <BlockMath math="\begin{aligned} x - \frac{p_k}{q_k} &= \frac{q_k(x_{k+1} p_k + p_{k-1}) - p_k(x_{k+1} q_k + q_{k-1})}{q_k(x_{k+1} q_k + q_{k-1})} \\ &= \frac{q_k p_{k-1} - p_k q_{k-1}}{q_k(x_{k+1} q_k + q_{k-1})} \end{aligned}" />
+                <p className="mt-2">であり、Theorem 8.1-3 より分子は <InlineMath math="-(-1)^{k-1} = (-1)^k" /> である。</p>
+                <p className="mt-2"><InlineMath math="q_k" /> はすべて正である。実際 <InlineMath math="q_0 = 1" />、<InlineMath math="q_1 = a_1 \geq 1" /> であり、<InlineMath math="a_k \geq 1" /> なので <InlineMath math="q_k = a_k q_{k-1} + q_{k-2} \geq q_{k-1} + q_{k-2} > 0" /> である。分母は正なので、誤差の符号は <InlineMath math="(-1)^k" /> であり、偶数番目は <InlineMath math="x" /> より小さく、奇数番目は大きい。さらに <InlineMath math="x_{k+1} > a_{k+1}" />（<InlineMath math="x_{k+1}" /> は無理数）なので</p>
+                <BlockMath math="x_{k+1} q_k + q_{k-1} > a_{k+1} q_k + q_{k-1} = q_{k+1}" />
+                <p className="mt-2">であり、誤差の絶対値は <InlineMath math="1/(q_k q_{k+1})" /> より小さい。</p>
+                <p className="mt-2">最後に、<InlineMath math="q_k \geq q_{k-1} + q_{k-2}" /> とフィボナッチ数列の定義（Definition 1.4-2）を比べると、帰納法で <InlineMath math="q_k \geq F_{k+1}" /> がわかる（<InlineMath math="q_0 = 1 = F_1" />、<InlineMath math="q_1 \geq 1 = F_2" />）。フィボナッチ数列は <InlineMath math="F_{k+1} \geq k" />（<InlineMath math="k \geq 1" />）をみたすので <InlineMath math="q_k \to \infty" /> であり、誤差は <InlineMath math="1/q_k^2 \to 0" /> より小さい（<InlineMath math="q_{k+1} \geq q_k" />）。よって <InlineMath math="p_k/q_k \to x" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                存在がわかったので、次は解の見つけ方です。正の解の比は必ず <InlineMath math="\sqrt{d}" /> の近似分数になります。
+                <InlineMath math="\sqrt{2}" /> で、近似分数が両側から交互に近づく様子を確かめます。
             </p>
 
-            <ContentBox type="theorem" title="Theorem 8.2-2 (解は近似分数から得られる)">
-                <p><InlineMath math="(x, y)" /> が <InlineMath math="x^2 - dy^2 = 1" /> または <InlineMath math="x^2 - dy^2 = -1" /> の正の解ならば、<InlineMath math="x/y" /> は <InlineMath math="\sqrt{d}" /> の近似分数であり、ある <InlineMath math="k" /> について <InlineMath math="x = p_k" />、<InlineMath math="y = q_k" /> である。</p>
+            <ContentBox type="example" title={<span>Example 8.2-3 (<InlineMath math="\sqrt{2}" /> の近似分数)</span>}>
+                <p><InlineMath math="\sqrt{2} = [1; 2, 2, 2, \ldots]" /> の近似分数は、<InlineMath math="p_k = 2p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = 2q_{k-1} + q_{k-2}" /> より</p>
+                <BlockMath math="\frac{1}{1}, \quad \frac{3}{2}, \quad \frac{7}{5}, \quad \frac{17}{12}, \quad \frac{41}{29}, \quad \ldots" />
+                <p className="mt-2">である。小数で書くと <InlineMath math="1" />、<InlineMath math="1.5" />、<InlineMath math="1.4" />、<InlineMath math="1.41666\ldots" />、<InlineMath math="1.41379\ldots" /> で、<InlineMath math="\sqrt{2} = 1.41421\ldots" /> の両側に交互に並ぶ。例えば <InlineMath math="k = 2" /> では <InlineMath math="|\sqrt{2} - 7/5| = 0.01421\ldots" /> であり、Theorem 8.2-1 の上限 <InlineMath math="1/(q_2 q_3) = 1/60 = 0.01666\ldots" /> より小さい。</p>
+
+            </ContentBox>
+
+            <p>
+                これまでは無理数から出発して部分商を作りました。逆に、部分商の列を任意に与えたとき、それは何らかの無理数の展開になっているでしょうか。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 8.2-2 (無限連分数の存在と一意性)">
+                <p>整数 <InlineMath math="a_0" /> と正の整数 <InlineMath math="a_1, a_2, \ldots" /> の任意の無限列について、近似分数 <InlineMath math="C_k = [a_0; a_1, \ldots, a_k]" /> は <InlineMath math="k \to \infty" /> で収束する。その極限 <InlineMath math="\alpha" /> は無理数であり、<InlineMath math="\alpha" /> に連分数展開のアルゴリズムを適用すると、部分商はもとの列 <InlineMath math="a_0, a_1, a_2, \ldots" /> に一致する。</p>
 
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="x^2 - dy^2 = \pm 1" /> より <InlineMath math="x" /> と <InlineMath math="y" /> の公約数は <InlineMath math="1" /> を割り切るので、<InlineMath math="x/y" /> は既約分数である。<InlineMath math="d \geq 2" />、<InlineMath math="y \geq 1" /> より <InlineMath math="x^2 = dy^2 \pm 1 \geq 2y^2 - 1 \geq y^2" /> なので <InlineMath math="x \geq y" /> である。よって</p>
-                <BlockMath math="x + y\sqrt{d} \geq y + y\sqrt{d} = y(1 + \sqrt{d}) > 2y" />
-                <p className="mt-2">であり</p>
-                <BlockMath math="\left| \sqrt{d} - \frac{x}{y} \right| = \frac{|x^2 - dy^2|}{y(x + y\sqrt{d})} = \frac{1}{y(x + y\sqrt{d})} < \frac{1}{2y^2}" />
-                <p className="mt-2">である。ルジャンドルの判定法（Theorem 7.3-4）より <InlineMath math="x/y" /> は <InlineMath math="\sqrt{d}" /> の近似分数であり、どちらも既約分数で分母が正なので、ある <InlineMath math="k" /> について <InlineMath math="x = p_k" />、<InlineMath math="y = q_k" /> である。</p>
+                <p>収束を示す。Theorem 8.1-2 より <InlineMath math="C_k = p_k/q_k" /> であり、Theorem 8.1-3 より</p>
+                <BlockMath math="C_k - C_{k-1} = \frac{p_k q_{k-1} - p_{k-1} q_k}{q_k q_{k-1}} = \frac{(-1)^{k-1}}{q_k q_{k-1}}" />
+                <p className="mt-2">である。Theorem 8.2-1 の証明と同様に <InlineMath math="q_k" /> は正で単調非減少、<InlineMath math="q_k \geq F_{k+1}" /> である。<InlineMath math="m > k" /> について <InlineMath math="C_m - C_k" /> は符号が交互に変わり絶対値が単調非増加な項の和なので、その絶対値は最初の項以下であり</p>
+                <BlockMath math="|C_m - C_k| \leq \frac{1}{q_{k+1} q_k} \leq \frac{1}{F_{k+1}^2}" />
+                <p className="mt-2">となる。右辺は <InlineMath math="k \to \infty" /> で <InlineMath math="0" /> に収束するので <InlineMath math="(C_k)" /> はコーシー列であり、極限 <InlineMath math="\alpha" /> が存在する。</p>
+                <p className="mt-2">部分商の一致を示す。各 <InlineMath math="j" /> について、末尾の列 <InlineMath math="a_j, a_{j+1}, \ldots" /> にも同じ議論が使えるので、極限 <InlineMath math="\displaystyle \alpha_j = \lim_{m \to \infty} [a_j; a_{j+1}, \ldots, a_m]" /> が存在し、<InlineMath math="\alpha_0 = \alpha" /> である。<InlineMath math="[a_j; a_{j+1}, \ldots, a_m] = a_j + 1/[a_{j+1}; \ldots, a_m]" /> で <InlineMath math="m \to \infty" /> とすると（分母は <InlineMath math="a_{j+1} \geq 1" /> 以上なので極限をとれる）</p>
+                <BlockMath math="\alpha_j = a_j + \frac{1}{\alpha_{j+1}}" />
+                <p className="mt-2">である。<InlineMath math="[a_{j+1}; \ldots, a_m] \geq a_{j+1} \geq 1" /> より <InlineMath math="\alpha_{j+1} \geq 1" /> であり、上の式を <InlineMath math="j + 1" /> に使うと <InlineMath math="\alpha_{j+1} = a_{j+1} + 1/\alpha_{j+2} > a_{j+1} \geq 1" /> である。よって <InlineMath math="0 < 1/\alpha_{j+1} < 1" /> であり、<InlineMath math="a_j = \lfloor \alpha_j \rfloor" />、<InlineMath math="1/(\alpha_j - a_j) = \alpha_{j+1}" /> となる。これは、<InlineMath math="\alpha" /> に連分数展開のアルゴリズムを適用したときの完全商が <InlineMath math="x_j = \alpha_j" />、部分商が <InlineMath math="a_j" /> であることを意味する（<InlineMath math="j" /> についての帰納法）。</p>
+                <p className="mt-2">無理性を示す。<InlineMath math="\alpha" /> が有理数なら、アルゴリズムは Theorem 8.1-1 の互除法と同じ計算になり有限回で停止するが、上で見たように部分商は無限に続くので矛盾する。よって <InlineMath math="\alpha" /> は無理数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
             <p>
-                正の解の中で最も小さいものに名前をつけます。§8.3 で、すべての解がこの解から作られることを示します。
+                この定理と Proposition 8.2-1、Theorem 8.2-1 により、無理数と無限の部分商の列が一対一に対応することがわかりました。そこで次のように定義します。
             </p>
 
-            <ContentBox type="definition" title="Definition 8.2-2 (基本解)">
-                <p>ペル方程式 <InlineMath math="x^2 - dy^2 = 1" /> の正の解のうち、<InlineMath math="y" /> が最小のものを<b>基本解（fundamental solution）</b>という。正の解では <InlineMath math="x = \sqrt{dy^2 + 1}" /> は <InlineMath math="y" /> について増加するので、<InlineMath math="x" /> が最小のもの、<InlineMath math="x + y\sqrt{d}" /> が最小のものと言っても同じである。</p>
+            <ContentBox type="definition" title="Definition 8.2-2 (無限連分数)">
+                <p>整数 <InlineMath math="a_0" /> と正の整数 <InlineMath math="a_1, a_2, \ldots" /> について、Theorem 8.2-2 の極限を</p>
+                <BlockMath math="[a_0; a_1, a_2, \ldots] = \lim_{k \to \infty} [a_0; a_1, \ldots, a_k]" />
+                <p className="mt-2">と書き、<b>無限連分数（infinite continued fraction）</b>という。無理数 <InlineMath math="x" /> について、アルゴリズムで得た部分商による表示 <InlineMath math="x = [a_0; a_1, a_2, \ldots]" /> を <InlineMath math="x" /> の<b>連分数展開</b>という。</p>
 
             </ContentBox>
 
-            <ContentBox type="example" title="Example 8.2-3 (基本解の例)">
-                <p><InlineMath math="y = 1, 2, 3, \ldots" /> の順に <InlineMath math="dy^2 + 1" /> が平方数になるかを調べる。</p>
-                <p className="mt-2">(1) <InlineMath math="d = 2" />：<InlineMath math="y = 1" /> で <InlineMath math="3" />、<InlineMath math="y = 2" /> で <InlineMath math="9 = 3^2" /> なので、基本解は <InlineMath math="(3, 2)" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="d = 3" />：<InlineMath math="y = 1" /> で <InlineMath math="4 = 2^2" /> なので、基本解は <InlineMath math="(2, 1)" /> である。</p>
-                <p className="mt-2">(3) <InlineMath math="d = 7" />：<InlineMath math="y = 1, 2, 3" /> で <InlineMath math="8, 29, 64 = 8^2" /> なので、基本解は <InlineMath math="(8, 3)" /> である。これは Example 8.2-2 で近似分数から得た解と一致する。</p>
+            <ContentBox type="example" title="Example 8.2-4 (黄金比)">
+                <p><InlineMath math="\alpha = [1; 1, 1, 1, \ldots]" /> を考える。Theorem 8.2-2 の証明より <InlineMath math="\alpha = 1 + 1/\alpha_1" /> であり、末尾の列も <InlineMath math="1, 1, \ldots" /> なので <InlineMath math="\alpha_1 = \alpha" /> である。よって <InlineMath math="\alpha = 1 + 1/\alpha" />、すなわち <InlineMath math="\alpha^2 - \alpha - 1 = 0" /> であり、<InlineMath math="\alpha > 1" /> より</p>
+                <BlockMath math="\alpha = \frac{1 + \sqrt{5}}{2} = 1.6180\ldots" />
+                <p className="mt-2">である。これは黄金比である。近似分数は、漸化式 <InlineMath math="p_k = p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = q_{k-1} + q_{k-2}" /> と初期値から <InlineMath math="p_k = F_{k+2}" />、<InlineMath math="q_k = F_{k+1}" /> となり、<InlineMath math="1, 2, 3/2, 5/3, 8/5, \ldots" /> と隣り合うフィボナッチ数の比になる。</p>
 
             </ContentBox>
 
             <p>
-                Theorem 8.2-1 と Theorem 8.2-2 を合わせると、基本解を求める確実な手順が得られます。
+                黄金比は部分商がすべて <InlineMath math="1" /> という、最も単純な連分数をもちます。他の有名な定数の連分数も見ておきましょう。
             </p>
 
-            <ContentBox type="corollary" title="Corollary 8.2-1 (基本解の求め方)">
-                <p><InlineMath math="\sqrt{d}" /> の近似分数 <InlineMath math="p_k/q_k" /> を <InlineMath math="k = 0, 1, 2, \ldots" /> の順に調べ、最初に <InlineMath math="p_k^2 - dq_k^2 = 1" /> となるものをとると、<InlineMath math="(p_k, q_k)" /> が基本解である。</p>
-
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>Theorem 8.2-1 より正の解が存在するので、基本解 <InlineMath math="(x_1, y_1)" /> が存在する。Theorem 8.2-2 より、ある <InlineMath math="m" /> について <InlineMath math="(x_1, y_1) = (p_m, q_m)" /> である。</p>
-                <p className="mt-2"><InlineMath math="d \geq 2" /> より <InlineMath math="a_0 = \lfloor \sqrt{d} \rfloor \geq 1" /> なので、<InlineMath math="p_0 = a_0 \geq 1" />、<InlineMath math="p_1 = a_1 a_0 + 1 > p_0" /> であり、<InlineMath math="k \geq 2" /> では <InlineMath math="p_k \geq p_{k-1} + p_{k-2} > p_{k-1}" /> である。よって <InlineMath math="p_k" /> は <InlineMath math="k" /> について狭義単調増加である。もし <InlineMath math="k < m" /> で <InlineMath math="p_k^2 - dq_k^2 = 1" /> なら、<InlineMath math="(p_k, q_k)" /> は正の解で <InlineMath math="p_k < p_m = x_1" /> となり、基本解の <InlineMath math="x" /> が最小であることに反する。したがって <InlineMath math="k = m" /> が、ノルムが <InlineMath math="1" /> となる最初の番号である。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                <InlineMath math="d = 13" /> では、基本解が少し大きくなります。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 8.2-4 (<InlineMath math="d = 13" /> の基本解)</span>}>
-                <p><InlineMath math="\sqrt{13} = 3.605\ldots" /> に Definition 8.2-1 の漸化式を適用すると</p>
-                <BlockMath math="\begin{array}{c|cccccc} k & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline P_k & 0 & 3 & 1 & 2 & 1 & 3 \\ Q_k & 1 & 4 & 3 & 3 & 4 & 1 \\ a_k & 3 & 1 & 1 & 1 & 1 & 6 \end{array}" />
-                <p className="mt-2">となり、<InlineMath math="(P_6, Q_6) = (3, 4) = (P_1, Q_1)" /> なので <InlineMath math="\sqrt{13} = [3; \overline{1, 1, 1, 1, 6}]" /> である。近似分数とノルムを順に計算すると次のようになる。</p>
-                <BlockMath math="\begin{array}{c|cccccccccc} k & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline p_k & 3 & 4 & 7 & 11 & 18 & 119 & 137 & 256 & 393 & 649 \\ q_k & 1 & 1 & 2 & 3 & 5 & 33 & 38 & 71 & 109 & 180 \\ p_k^2 - 13q_k^2 & -4 & 3 & -3 & 4 & -1 & 4 & -3 & 3 & -4 & 1 \end{array}" />
-                <p className="mt-2">最初にノルムが <InlineMath math="1" /> になるのは <InlineMath math="k = 9" /> なので、Corollary 8.2-1 より基本解は <InlineMath math="(649, 180)" /> である。実際 <InlineMath math="649^2 = 421201" />、<InlineMath math="13 \times 180^2 = 421200" /> である。途中の <InlineMath math="k = 4" /> では <InlineMath math="18^2 - 13 \times 5^2 = -1" /> となっている。</p>
-
-            </ContentBox>
-
-            <p>
-                <InlineMath math="d = 7" /> では第3近似分数、<InlineMath math="d = 13" /> では第9近似分数が基本解でした。どこで基本解が現れるかは、周期の長さで決まります。
-            </p>
-
-            <ContentBox type="remark" title="周期の長さと基本解の大きさ">
-                <p>Proposition 8.2-1 より、ノルムが <InlineMath math="\pm 1" /> になるのは <InlineMath math="Q_k = 1" /> となる番号、すなわち周期の区切り目です。このことから、<InlineMath math="\sqrt{d}" /> の連分数の周期の長さを <InlineMath math="l" /> とすると、<InlineMath math="l" /> が偶数なら <InlineMath math="p_{l-1}/q_{l-1}" />、<InlineMath math="l" /> が奇数なら <InlineMath math="p_{2l-1}/q_{2l-1}" /> が基本解を与えることが知られています。<InlineMath math="d = 7" /> は <InlineMath math="l = 4" /> で <InlineMath math="p_3/q_3 = 8/3" />、<InlineMath math="d = 13" /> は <InlineMath math="l = 5" /> で <InlineMath math="p_9/q_9 = 649/180" /> です。周期が長いと基本解は非常に大きくなることがあり、<InlineMath math="d = 61" /> の基本解は</p>
-                <BlockMath math="(x, y) = (1766319049, \ 226153980)" />
-                <p className="mt-2">です（<InlineMath math="\sqrt{61}" /> の周期は <InlineMath math="11" /> です）。</p>
+            <ContentBox type="remark" title={<span><InlineMath math="\pi" /> と <InlineMath math="e" /> の連分数</span>}>
+                <p><InlineMath math="\pi" /> の部分商 <InlineMath math="3, 7, 15, 1, 292, 1, 1, 1, 2, \ldots" /> には、規則性が何も知られていません。一方、自然対数の底 <InlineMath math="e" /> は</p>
+                <BlockMath math="e = [2; 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, \ldots]" />
+                <p className="mt-2">という規則正しい展開をもつことをオイラーが示しました。<InlineMath math="\pi" /> の近似分数 <InlineMath math="355/113" /> は5世紀の中国の祖沖之が「密率」として用いた値で、小数第6位まで正しい驚くべき近似です。これは直後の部分商 <InlineMath math="292" /> が非常に大きいためで、その理由は §8.3 で明らかになります。</p>
 
             </ContentBox>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\sqrt{d}" /> の展開は <InlineMath math="P_{k+1} = a_k Q_k - P_k" />、<InlineMath math="Q_{k+1} = (d - P_{k+1}^2)/Q_k" /> の整数の漸化式で計算でき、近似分数は <InlineMath math="p_{k-1}^2 - dq_{k-1}^2 = (-1)^k Q_k" /> をみたす（Proposition 8.2-1）。</li>
-                    <li>ペル方程式は必ず正の解をもつ（Theorem 8.2-1）。</li>
-                    <li><InlineMath math="x^2 - dy^2 = \pm 1" /> の正の解 <InlineMath math="(x, y)" /> について、<InlineMath math="x/y" /> は <InlineMath math="\sqrt{d}" /> の近似分数である（Theorem 8.2-2）。</li>
-                    <li><InlineMath math="y" /> が最小の正の解を基本解といい、近似分数を順に調べて最初にノルムが <InlineMath math="1" /> となるものとして求まる（Corollary 8.2-1）。</li>
+                    <li>実数 <InlineMath math="x" /> の連分数展開は <InlineMath math="a_k = \lfloor x_k \rfloor" />、<InlineMath math="x_{k+1} = 1/(x_k - a_k)" /> のくり返しで得られる。</li>
+                    <li><InlineMath math="x" /> が無理数なら展開は無限に続き、<InlineMath math="x = [a_0; \ldots, a_{k-1}, x_k]" /> が成り立つ（Proposition 8.2-1）。</li>
+                    <li>近似分数は <InlineMath math="|x - p_k/q_k| < 1/(q_k q_{k+1})" /> をみたし、<InlineMath math="x" /> の両側に交互に並んで <InlineMath math="x" /> に収束する（Theorem 8.2-1）。</li>
+                    <li>任意の部分商の列は一つの無理数を定め、その展開はもとの列に一致する（Theorem 8.2-2）。無理数と無限単純連分数は一対一に対応する。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -5,142 +5,93 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function FaithfulFullEssentiallySurjective() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                関手は「圏の間の写像」のようなものですが、写像の「単射・全射」に相当する性質はどう定義されるのでしょうか。圏には「対象」と「射」の2つの要素があるため、その性質も分けて考える必要があります。特に「射の対応」がどのような性質を持つかが重要になります。
-            </p>
+            <p className="leading-relaxed">関手は、圏の情報を別の圏へ運びます。その際、射が区別されなくなったり、行き先の射や対象に取りこぼしが出たりします。本節では、取りこぼしの有無を表す3つの性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">忠実・充満・本質的全射の定義</h2>
 
-            <ContentBox
-                type="definition"
-                title="Definition 2.3-1 (忠実関手・充満関手)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が与えられたとき、任意の2つの対象 <InlineMath math="A, B \in \mathcal{C}" /> について、<InlineMath math="F" /> は射の集合（hom集合）の間の写像を引き起こす。
-                    <BlockMath math="F_{A,B} : \mathrm{Hom}_{\mathcal{C}}(A, B) \to \mathrm{Hom}_{\mathcal{D}}(F(A), F(B))" />
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li>
-                        <strong>忠実（Faithful）：</strong> すべての対象のペア <InlineMath math="A, B" /> に対して、この写像 <InlineMath math="F_{A,B}" /> が<strong>単射</strong>であるとき。
-                        （異なる射は、<InlineMath math="F" /> で送った後も異なる射のままである。情報を潰さない）
-                    </li>
-                    <li>
-                        <strong>充満（Full）：</strong> すべての対象のペア <InlineMath math="A, B" /> に対して、この写像 <InlineMath math="F_{A,B}" /> が<strong>全射</strong>であるとき。
-                        （<InlineMath math="F(A)" /> から <InlineMath math="F(B)" /> へのどんな射も、必ず <InlineMath math="\mathcal{C}" /> のある射が <InlineMath math="F" /> で送られた姿である。豊かな関係性を保つ）
-                    </li>
-                </ul>
-                <p>
-                    両方を満たす（つまり <InlineMath math="F_{A,B}" /> が全単射である）とき、<strong>充満忠実（Fully Faithful）</strong>という。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">忠実・充満・本質的全射</h2>
+            <p className="leading-relaxed">関手 <InlineMath math="F" /> は、対象の組 <InlineMath math="A, B" /> ごとに射の集合の間の写像を定めます。これを <InlineMath math="F_{A, B}" /> と書きます。</p>
+
+            <ContentBox type="definition" title="Definition 2.3-1 (忠実・充満)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> の定める次の写像を考える。</p>
+                <BlockMath math="F_{A, B} \colon \mathrm{Hom}_{\mathcal{C}}(A, B) \to \mathrm{Hom}_{\mathcal{D}}(FA, FB)" />
+                <p>すべての <InlineMath math="A, B" /> で <InlineMath math="F_{A, B}" /> が単射であるとき <InlineMath math="F" /> は<b>忠実（faithful）</b>、全射であるとき<b>充満（full）</b>であるという。忠実かつ充満な関手を<b>充満忠実（fully faithful）</b>という。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 2.3-1 (忠実だが充満でない関手)"
-            >
-                <p>
-                    忘却関手 <InlineMath math="U : \mathbf{Grp} \to \mathbf{Set}" /> を考える。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><strong>忠実である：</strong> 群準同型 <InlineMath math="f, g : G \to H" /> が「写像として異なる」なら、当然「群準同型としても異なる」ため、単射性が成り立つ。</li>
-                    <li><strong>充満ではない：</strong> 台集合 <InlineMath math="|G|" /> から <InlineMath math="|H|" /> への単なる「写像」の中には、群の演算を保存しない（群準同型ではない）ものが無数に存在する。したがって全射性はない。</li>
-                </ul>
+            <ContentBox type="example" title="Example 2.3-1 (忠実だが充満でない関手)">
+                <p>忘却関手 <InlineMath math="U \colon \mathbf{Grp} \to \mathbf{Set}" /> は忠実である。2つの準同型が写像として等しければ、準同型として等しい。しかし充満ではない。たとえば <InlineMath math="\mathbb{Z}" /> の写像 <InlineMath math="x \mapsto x + 1" /> は準同型でない。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 2.3-2 (充満忠実な関手)"
-            >
-                <p>
-                    アーベル群の圏 <InlineMath math="\mathbf{Ab}" /> を、一般の群の圏 <InlineMath math="\mathbf{Grp}" /> に埋め込む包含関手 <InlineMath math="I : \mathbf{Ab} \hookrightarrow \mathbf{Grp}" /> を考える。
-                </p>
-                <p>
-                    2つのアーベル群 <InlineMath math="A, B" /> があったとき、「<InlineMath math="\mathbf{Ab}" /> の世界での準同型（可換性を前提とする）」と、「<InlineMath math="\mathbf{Grp}" /> の世界で <InlineMath math="A, B" /> 間に引ける準同型（アーベル群同士なので結局同じ条件になる）」は完全に一致する。
-                    つまり、写像 <InlineMath math="\mathrm{Hom}_{\mathbf{Ab}}(A, B) \to \mathrm{Hom}_{\mathbf{Grp}}(A, B)" /> は全単射である。
-                    したがって包含関手は<strong>充満忠実</strong>である。（このように充満忠実に埋め込まれている部分圏を「充満部分圏」と呼ぶ）
-                </p>
+            <ContentBox type="example" title="Example 2.3-2 (充満だが忠実でない関手)">
+                <p>連続写像をそのホモトピー類に送る関手 <InlineMath math="\mathbf{Top} \to \mathbf{hTop}" /> は充満である。しかし、<InlineMath math="[0, 1]" /> から自分自身への恒等写像と定数写像はホモトピックなので、忠実ではない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">忠実性は「対象の上で単射」を意味しないことに注意します。対象についての性質は、同型を使って述べます。</p>
+
+            <ContentBox type="definition" title="Definition 2.3-2 (本質的全射)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> が<b>本質的全射（essentially surjective）</b>であるとは、<InlineMath math="\mathcal{D}" /> の任意の対象 <InlineMath math="D" /> に対し、<InlineMath math="F A \cong D" /> となる <InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="A" /> が存在することをいう。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                射の対応について分類できたので、次は「対象」の対応についての全射性を定義します。ただし、圏論では「＝（イコール）」よりも「<InlineMath math="\cong" />（同型）」で一致を判定するのが自然です。
-            </p>
+            <ContentBox type="example" title="Example 2.3-3 (行列の圏からベクトル空間の圏へ)">
+                <p><InlineMath math="F \colon \mathbf{Mat}_k \to \mathbf{FinVect}_k" /> を、<InlineMath math="n" /> を <InlineMath math="k^n" /> に、行列をその定める線形写像に送る関手とする。線形写像 <InlineMath math="k^n \to k^m" /> は表現行列とちょうど対応するので、<InlineMath math="F" /> は充満忠実である。任意の有限次元空間はある <InlineMath math="k^n" /> と同型なので、<InlineMath math="F" /> は本質的全射である。ただし、すべての空間が <InlineMath math="k^n" /> の形をしているわけではない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">充満忠実な関手は、対象の同型類を区別する力をもちます。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 2.3-2 (本質的全射 / Essentially Surjective)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が<strong>本質的全射</strong>であるとは、送り先の圏 <InlineMath math="\mathcal{D}" /> の任意の対象 <InlineMath math="D" /> に対して、元の圏 <InlineMath math="\mathcal{C}" /> のある対象 <InlineMath math="A" /> が存在して、
-                    <BlockMath math="F(A) \cong D" />
-                    と同型になることである。
-                </p>
-                <p>
-                    （厳密に <InlineMath math="F(A) = D" /> とならなくても、「同型なコピー」を必ず作り出せるなら実質的に全射とみなす）
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.3-1 (充満忠実関手は同型を反映する)">
+                <p><InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> を充満忠実とする。次が成り立つ。</p>
+                <p>(1) <InlineMath math="F f" /> が同型射ならば、<InlineMath math="f \colon A \to B" /> は同型射である。</p>
+                <p>(2) <InlineMath math="F A \cong F B" /> ならば、<InlineMath math="A \cong B" /> である。</p>
             </ContentBox>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">圏同値（Equivalence of Categories）</h2>
-
-            <p className="leading-relaxed">
-                2つの圏が「数学的な構造として本質的に同じ」であることをどのように定義すべきでしょうか。関手が「逆関手」を持つこと（圏同型）は条件が厳しすぎます。そこで、同型射の緩さを利用した「圏同値」という強力な概念が用いられます。
-            </p>
-
-            <ContentBox
-                type="definition"
-                title="Definition 2.3-3 (圏同値)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が<strong>圏同値（equivalence of categories）</strong>を与えるとは、ある関手 <InlineMath math="G : \mathcal{D} \to \mathcal{C}" /> （弱い意味での逆関手）が存在し、
-                    以下の自然同型（Chapter 3 で定義する「関手としての同型」）が存在することである。
-                    <BlockMath math="G \circ F \cong \mathrm{Id}_\mathcal{C} \quad \text{および} \quad F \circ G \cong \mathrm{Id}_\mathcal{D}" />
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="theorem"
-                title="Theorem 2.3-1 (圏同値の特徴づけ)"
-            >
-                <p>
-                    関手 <InlineMath math="F : \mathcal{C} \to \mathcal{D}" /> が圏同値であることと、<InlineMath math="F" /> が<strong>充満忠実かつ本質的全射である</strong>ことは同値である。（※証明には選択公理が必要）
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof (概略)"
-            >
-                <p>
-                    <InlineMath math="(\Rightarrow)" /> 圏同値であれば、自然同型の可逆性を用いて、<InlineMath math="F" /> が hom 集合の全単射を引き起こすこと（充満忠実）と、任意の <InlineMath math="D" /> に対して <InlineMath math="F(G(D)) \cong D" /> となること（本質的全射）が直接導かれる。
-                </p>
-                <p>
-                    <InlineMath math="(\Leftarrow)" /> <InlineMath math="F" /> が本質的全射であるため、各 <InlineMath math="D \in \mathcal{D}" /> に対して <InlineMath math="F(A_D) \cong D" /> となる <InlineMath math="A_D" /> を1つ「選ぶ（ここで選択公理 AC を使用）」。この対応を <InlineMath math="G(D) = A_D" /> と定義する。<InlineMath math="F" /> が充満忠実であることから、<InlineMath math="D" /> 間の射を <InlineMath math="G" /> で送る方法が一意に定まり、<InlineMath math="G" /> は関手となる。構成の仕方から <InlineMath math="F \circ G \cong \mathrm{Id}" /> などが自然に満たされる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 充満性により <InlineMath math="F g = (F f)^{-1}" /> となる <InlineMath math="g \colon B \to A" /> がある。<InlineMath math="F(g f) = F g\, F f = F(\mathrm{id}_A)" /> なので、忠実性により <InlineMath math="g f = \mathrm{id}_A" /> である。同様に <InlineMath math="f g = \mathrm{id}_B" /> である。</p>
+                <p>(2) 同型射 <InlineMath math="u \colon FA \to FB" /> に対し、充満性により <InlineMath math="F f = u" /> となる <InlineMath math="f" /> がある。(1) により <InlineMath math="f" /> は同型射である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="圏同値 vs 圏同型"
-            >
-                <p>
-                    「圏同型（Strict Isomorphism）」は <InlineMath math="G \circ F = \mathrm{Id}" /> という厳格なイコールを要求しますが、これは数学の実践ではほとんど役に立ちません。
-                </p>
-                <p>
-                    例えば、「すべての有限次元実ベクトル空間の圏」と、「各次元 <InlineMath math="n" /> に対する <InlineMath math="\mathbb{R}^n" /> だけを集めた小さな圏（行列の圏）」は、圏同型ではありません（前者は対象が無数にあるが、後者は可算個しかないため）。しかし、どんな有限次元ベクトル空間も必ず何らかの <InlineMath math="\mathbb{R}^n" /> と「同型（本質的全射）」であり、線形写像は行列と完全に対応（充満忠実）します。
-                    したがって、この2つの圏は<strong>圏同値</strong>です。圏論では、圏同値をもって「数学的情報量が全く同じ」と見なします。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">圏の同型と充満部分圏</h2>
+            <p className="leading-relaxed">2つの圏が「同じ」であることの最も厳しい意味は、互いに逆な関手があることです。</p>
+
+            <ContentBox type="definition" title="Definition 2.3-3 (圏の同型)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> が<b>圏の同型（isomorphism of categories）</b>であるとは、<InlineMath math="G F = \mathrm{Id}_{\mathcal{C}}" /> かつ <InlineMath math="F G = \mathrm{Id}_{\mathcal{D}}" /> となる関手 <InlineMath math="G" /> が存在することをいう。</p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.3-4 (アーベル群と整数環上の加群)">
+                <p>アーベル群には、<InlineMath math="n x" />（<InlineMath math="x" /> の <InlineMath math="n" /> 個の和と、その逆元）により、<InlineMath math="\mathbb{Z}" /> 加群の構造がただ一通りに入る。群準同型は自動的に <InlineMath math="\mathbb{Z}" /> 線形である。よって、構造を忘れる関手 <InlineMath math="\mathbb{Z}\text{-}\mathbf{Mod} \to \mathbf{Ab}" /> は圏の同型である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">圏の同型は、射と対象の両方の全単射として判定できます。</p>
+
+            <ContentBox type="proposition" title="Proposition 2.3-2 (圏の同型の判定)">
+                <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> が圏の同型であるための必要十分条件は、<InlineMath math="F" /> が充満忠実で、対象の上で全単射であることである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>逆関手 <InlineMath math="G" /> があれば、<InlineMath math="G" /> は対象の対応の逆を与え、<InlineMath math="g \mapsto G g" /> が <InlineMath math="F_{A, B}" /> の逆写像を与える。逆に条件を仮定する。<InlineMath math="G D" /> を <InlineMath math="F A = D" /> となるただ一つの <InlineMath math="A" /> とし、<InlineMath math="g \colon D \to D'" /> に対して <InlineMath math="G g = F_{GD, GD'}^{-1}(g)" /> とする。<InlineMath math="F(G g\, G g') = g g'" /> と忠実性により、<InlineMath math="G" /> は合成を保つ。恒等射も同様である。作り方から <InlineMath math="G" /> は <InlineMath math="F" /> の逆である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">充満忠実性は、部分圏への埋め込みとして理解できます。<InlineMath math="F" /> が充満忠実ならば、<InlineMath math="F" /> は <InlineMath math="\mathcal{C}" /> の射を、像の対象からなる <InlineMath math="\mathcal{D}" /> の充満部分圏の射と、過不足なく対応させます。ただし、異なる対象が同じ対象に移ることはあります。</p>
+
+            <ContentBox type="example" title="Example 2.3-5 (同型でないが本質的に同じ圏)">
+                <p>2つの対象 <InlineMath math="a, b" /> と、どの順序対の間にも射がちょうど1つある圏 <InlineMath math="\mathcal{E}" /> を考える。唯一の関手 <InlineMath math="\mathcal{E} \to \mathbf{1}" /> は充満忠実かつ本質的全射である。しかし対象の個数が違うので、圏の同型ではない。<InlineMath math="\mathcal{E}" /> の中で <InlineMath math="a" /> と <InlineMath math="b" /> は同型なので、区別する意味がないのである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">Example 2.3-3 と Example 2.3-5 は、圏の同型が厳しすぎる基準であることを示しています。</p>
+
+            <ContentBox type="remark" title="圏同値への準備">
+                <p>充満忠実かつ本質的全射な関手がある2つの圏は、同型な対象を重複して数えているかどうかを除けば、同じ圏です。この関係は圏同値と呼ばれます。正確な定義には、関手と関手の間の対応である自然変換が必要です。Chapter 3 で自然変換を導入したのち、§3.3 で圏同値を定義し、ここで述べた2つの性質で特徴づけます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次章では、その自然変換を学びます。</p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>忠実（Faithful）：</strong> 関手が射の情報を潰さない（単射的）。</li>
-                    <li><strong>充満（Full）：</strong> 関手が射のネットワークの豊かさを失わない（全射的）。</li>
-                    <li><strong>本質的全射：</strong> 行き先のすべての対象が、同型を除いてカバーされる。</li>
-                    <li>これら3つをすべて満たす関手を<strong>圏同値</strong>といい、2つの圏が数学的に「実質的に同じ」であることを保証する。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>忠実・充満は、射の集合の対応の単射性・全射性である。</li>
+                    <li>本質的全射は、同型を除いた対象の全射性である。</li>
+                    <li>充満忠実な関手は同型を反映する。</li>
+                    <li>圏の同型は、充満忠実で対象の上で全単射な関手である。</li>
                 </ul>
             </ContentBox>
         </section>

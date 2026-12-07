@@ -2,129 +2,112 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SpectralMeasures() {
+export default function SpectralMeasureFunctionalCalculus() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                行列 <InlineMath math="A" /> に対して <InlineMath math="A^2" /> や <InlineMath math="A^3" /> を計算することは簡単ですが、「行列の平方根 <InlineMath math="\sqrt{A}" />」や「行列の指数関数 <InlineMath math="e^A" />」はどう定義するべきでしょうか。有限次元においては対角化を通じて各固有値に関数を適用することでこれを実現します。本節では、この仕組みを無限次元空間に拡張する「関数計算」とその基盤となる「スペクトル測度」の概念を開拓します。
-            </p>
+            <p className="leading-relaxed">行列を対角化すると、固有値に関数を適用して <InlineMath math="f(A)" /> が定義できました。無限次元の自己共役作用素でも、多項式の近似を通じて連続関数 <InlineMath math="f(A)" /> が定義できます。そこから、固有値の重みにあたるスペクトル測度が現れます。以下、<InlineMath math="H" /> は複素ヒルベルト空間、<InlineMath math="A \in B(H)" /> は自己共役とします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">連続関数計算</h2>
+            <p className="leading-relaxed">多項式 <InlineMath math="p" /> に対する <InlineMath math="p(A)" /> は代数的に定まります。そのノルムはスペクトル上の最大値になります。</p>
 
-            <p>
-                自己共役作用素に対しては、そのスペクトル（実数の閉区間に収まる）上で定義された任意の連続関数を、作用素自身に「代入」することができます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 10.3-1 (連続関数計算)">
-                <p>
-                    <InlineMath math="H" /> をヒルベルト空間、<InlineMath math="T" /> を有界自己共役作用素とし、そのスペクトルを <InlineMath math="\sigma(T) \subset \mathbb{R}" /> とする。<br />
-                    このとき、<InlineMath math="\sigma(T)" /> 上で定義された任意の複素数値連続関数 <InlineMath math="f : \sigma(T) \to \mathbb{C}" />（すなわち <InlineMath math="f \in C(\sigma(T))" />）に対して、有界正規作用素 <InlineMath math="f(T) \in B(H)" /> を対応させる対応規則が一意に存在し、以下の性質を満たす。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="(fg)(T) = f(T)g(T)" /> （関数の積が作用素の合成になる）</li>
-                    <li><InlineMath math="(\alpha f + \beta g)(T) = \alpha f(T) + \beta g(T)" /> （線形性）</li>
-                    <li><InlineMath math="\bar{f}(T) = (f(T))^*" /> （複素共役が随伴作用素に対応する）</li>
-                    <li><InlineMath math="\|f(T)\| = \sup_{\lambda \in \sigma(T)} |f(\lambda)|" /> （等長同型性）</li>
-                </ol>
+            <ContentBox type="lemma" title="Lemma 10.3-1 (多項式のノルム)">
+                <p>複素係数の多項式 <InlineMath math="p" /> に対し、次が成り立つ。</p>
+                <BlockMath math="\|p(A)\| = \max_{\lambda \in \sigma(A)} |p(\lambda)|" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    構成の概略：<br />
-                    1. まず <InlineMath math="f(\lambda) = a_0 + a_1 \lambda + \dots + a_n \lambda^n" /> のような多項式に対しては、作用素の自然な累乗 <InlineMath math="f(T) = a_0 I + a_1 T + \dots + a_n T^n" /> として定義する。この段階で、代数的な性質はすべて満たす。<br />
-                    2. ストーン・ワイエルシュトラスの近似定理（2-3 実解析）により、コンパクト集合 <InlineMath math="\sigma(T)" /> 上の任意の連続関数 <InlineMath math="f" /> は多項式列 <InlineMath math="p_n(\lambda)" /> で一様に近似できる（<InlineMath math="\sup |p_n(\lambda) - f(\lambda)| \to 0" />）。<br />
-                    3. 等長性 <InlineMath math="\|p(T)\| = \sup |p(\lambda)|" /> が多項式に対して成立することを利用すると、<InlineMath math="\{p_n(T)\}" /> は作用素空間 <InlineMath math="B(H)" /> におけるコーシー列となる。<InlineMath math="B(H)" /> は完備であるため、その極限が存在する。この極限を <InlineMath math="f(T)" /> と定義する。<br />
-                    極限の性質によって、1〜4の等式がすべての連続関数に対して正当化される。
-                </p>
+                <p><InlineMath math="p(A)^\ast = \overline{p}(A)" /> は <InlineMath math="p(A)" /> と可換なので、<InlineMath math="p(A)" /> は正規である。Corollary 10.2-1 より <InlineMath math="\|p(A)\| = r(p(A))" /> である。<InlineMath math="p" /> が定数でなければ Lemma 10.2-1 より <InlineMath math="\sigma(p(A)) = p(\sigma(A))" /> で、定数の場合は明らかである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\sigma(A)" /> 上で多項式は一様ノルムについて稠密なので、連続に拡張できます。</p>
 
-            <p>
-                この定理により、作用素に対するこれまで不可能だった演算が自由自在に行えるようになります。
-            </p>
-
-            <ContentBox type="example" title="Example 10.3-1">
-                <p>
-                    <InlineMath math="T" /> を、スペクトルが非負（<InlineMath math="\sigma(T) \subset [0, \infty)" />）であるような自己共役作用素とします（このような作用素を<b>正作用素</b>とよびます）。<br />
-                    関数として <InlineMath math="f(\lambda) = \sqrt{\lambda}" /> という無理関数を考えます。これは <InlineMath math="[0, \infty)" /> 上で連続な関数です。<br />
-                    関数計算の定理により、この関数から新しい作用素 <InlineMath math="\sqrt{T}" /> が定義できます。性質1より <InlineMath math="\sqrt{T} \sqrt{T} = (\sqrt{\cdot} \times \sqrt{\cdot})(T) = \text{id}(T) = T" /> となるため、この <InlineMath math="\sqrt{T}" /> は確かに「<InlineMath math="T" /> を2乗すると元の作用素に戻るような作用素」として機能しています。
-                </p>
+            <ContentBox type="theorem" title="Theorem 10.3-1 (連続関数計算)">
+                <p>次を満たす写像 <InlineMath math="C(\sigma(A)) \to B(H)" />、<InlineMath math="f \mapsto f(A)" /> がただ1つ存在する。多項式には通常の <InlineMath math="p(A)" /> を対応させ、</p>
+                <BlockMath math="\begin{aligned} \|f(A)\| &= \max_{\sigma(A)}|f|, \\ (fg)(A) &= f(A)g(A), \\ f(A)^\ast &= \overline{f}(A) \end{aligned}" />
+                <p>が成り立つ。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>ワイエルシュトラスの近似定理（2-3 実解析 Theorem 8.4-1）より、<InlineMath math="\sigma(A)" /> を含む区間上で、したがって <InlineMath math="\sigma(A)" /> 上で、多項式は連続関数を一様近似できる（<InlineMath math="\sigma(A)" /> 上の連続関数は区間の連続関数に拡張でき、複素の場合は実部と虚部に分ける）。Lemma 10.3-1 より <InlineMath math="p \mapsto p(A)" /> は等長なので、Theorem 2.3-2 により一意に連続拡張される。積と随伴の等式は多項式で成り立ち、極限で保たれる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">関数計算を使うと、作用素の平方根が作れます。</p>
+
+            <ContentBox type="example" title="Example 10.3-1 (平方根)">
+                <p><InlineMath math="A \ge 0" /> ならば <InlineMath math="\sigma(A) \subset [0,\infty)" /> なので <InlineMath math="B = \sqrt{A}" /> が定義でき、<InlineMath math="B \ge 0" />、<InlineMath math="B^2 = A" /> である。<InlineMath math="B = g(A)^\ast g(A)" />（<InlineMath math="g = t^{1/4}" />）と書けるので正である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この例で使ったように、非負の関数には正の作用素が対応します。<InlineMath math="f \ge 0" /> ならば <InlineMath math="g = \sqrt{f}" /> として <InlineMath math="\langle f(A)x,x\rangle = \|g(A)x\|^2 \ge 0" /> だからです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">スペクトル測度</h2>
+            <p className="leading-relaxed"><InlineMath math="x" /> を固定すると、<InlineMath math="f \mapsto \langle f(A)x,x\rangle" /> は連続関数上の正の線形汎関数です。正の汎関数は測度による積分で表せます。</p>
 
-            <p>
-                連続関数を作用素に拡張できたなら、次は「階段関数（指示関数）」を代入したくなります。これにより得られる作用素こそが、ヒルベルト空間を切り分ける「直交射影作用素」であり、これらを確率分布のように集めたものが「スペクトル測度」です。
-            </p>
-
-            <ContentBox type="definition" title="Definition 10.3-1 (スペクトル測度)">
-                <p>
-                    実数上のボレル集合族上の写像 <InlineMath math="E" /> が<b>スペクトル測度（spectral measure）</b>または<b>射影値測度</b>であるとは、各ボレル集合 <InlineMath math="B \subset \mathbb{R}" /> に対して <InlineMath math="H" /> 上の直交射影作用素 <InlineMath math="E(B)" /> を対応させ、次の性質を満たすことである。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="E(\emptyset) = 0" />（ゼロ作用素）、<InlineMath math="E(\mathbb{R}) = I" />（恒等作用素）</li>
-                    <li>ボレル集合の直交離散和 <InlineMath math="B = \bigcup_{n=1}^\infty B_n" /> （<InlineMath math="B_i \cap B_j = \emptyset" />）に対して、
-                    <BlockMath math="E(B)x = \sum_{n=1}^\infty E(B_n)x \quad (\forall x \in H)" />
-                    が強収束の意味で成り立つ（<InlineMath math="\sigma" />-加法性）。</li>
-                </ol>
-            </ContentBox>
-
-            <p>
-                「空間を切り分ける」とはどういうことか、具体的な対角作用素の例で確認します。
-            </p>
-
-            <ContentBox type="example" title="Example 10.3-2">
-                <p>
-                    <InlineMath math="\ell^2" /> 上で対角成分が実数である自己共役な対角作用素 <InlineMath math="T(x_n) = (\lambda_n x_n)" /> を考えます。<br />
-                    集合 <InlineMath math="B \subset \mathbb{R}" /> が与えられたとき、指示関数 <InlineMath math="\mathbf{1}_B(\lambda)" /> を <InlineMath math="T" /> に代入した作用素を想像してください。<br />
-                    すると、<InlineMath math="\lambda_n \in B" /> となる成分だけが1倍されて残り、それ以外の成分は0になって消えるという操作になります。すなわち
-                </p>
-                <BlockMath math="E(B)(x_n) = \begin{cases} x_n & (\lambda_n \in B) \\ 0 & (\lambda_n \notin B) \end{cases}" />
-                <p>
-                    という作用素が定まります。これは明らかに特定の座標のみを抽出する直交射影作用素になっています（<InlineMath math="E(B)^2 = E(B)" /> 等を満たす）。<br />
-                    このように、スペクトル測度 <InlineMath math="E(B)" /> は「固有値が <InlineMath math="B" /> に属している成分だけを切り出す」という操作の一般化となっています。
-                </p>
-            </ContentBox>
-
-            <p>
-                連続関数計算の適用範囲を拡張することで、一般の自己共役作用素からもこの「スペクトル測度」を絞り出すことができます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 10.3-2 (スペクトル測度の存在)">
-                <p>
-                    任意の有界自己共役作用素 <InlineMath math="T" /> に対して、この作用素を完全に特徴づける一意なスペクトル測度 <InlineMath math="E" /> が存在する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 10.3-2 (スペクトル測度)">
+                <p>各 <InlineMath math="x \in H" /> に対し、<InlineMath math="\sigma(A)" /> 上の有限なボレル測度 <InlineMath math="\mu_x" /> で</p>
+                <BlockMath math="\langle f(A)x, x\rangle = \int_{\sigma(A)} f\,d\mu_x" />
+                <p>がすべての <InlineMath math="f \in C(\sigma(A))" /> で成り立つものがただ1つ存在し、</p>
+                <BlockMath math="\mu_x(\sigma(A)) = \|x\|^2" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    連続関数 <InlineMath math="f" /> に対して、内積を通じた実数値の対応 <InlineMath math="f \mapsto \langle f(T)x, x \rangle" /> を考える。<br />
-                    これは正の線形汎関数となるため、第5章で学んだリースの表現定理（より一般にはリース・マルコフの定理）を用いると、ある測度を通した積分 <InlineMath math="\int f(\lambda)\,d\mu_x(\lambda)" /> の形で表すことができる。<br />
-                    この測度から逆算することで、集合の指示関数 <InlineMath math="\mathbf{1}_B" /> に対応する作用素 <InlineMath math="E(B)" /> を構成し、それが直交射影作用素の要件を満たすことが確認される。
-                </p>
+                <p>区間 <InlineMath math="[a,b] \supset \sigma(A)" /> をとり、<InlineMath math="\varphi(f) = \langle (f|_{\sigma(A)})(A)x, x\rangle" /> を <InlineMath math="C[a,b]" /> の汎関数とみる。<InlineMath math="\varphi" /> は正で <InlineMath math="\|\varphi\| = \varphi(1) = \|x\|^2" /> である。Theorem 5.2-3 より <InlineMath math="\varphi(f) = \int f\,dg" />、<InlineMath math="V(g) = \|\varphi\|" /> となる有界変動関数 <InlineMath math="g" /> がある。<InlineMath math="g(b) - g(a) = \varphi(1) = V(g)" /> なので、三角不等式の等号条件より <InlineMath math="g" /> は単調非減少な実関数（定数を除く）である。単調関数のスティルチェス積分は、対応するルベーグ＝スティルチェス測度 <InlineMath math="\mu_x" /> の積分に一致する。<InlineMath math="\sigma(A)" /> 上で <InlineMath math="0" /> になる <InlineMath math="f" /> では <InlineMath math="\varphi(f) = 0" /> なので、<InlineMath math="\mu_x" /> は <InlineMath math="\sigma(A)" /> に集中する。一意性は、有限ボレル測度が連続関数の積分で決まることによる。<InlineMath math="f = 1" /> とすれば全測度を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\mu_x" /> を、<InlineMath math="x" /> に関する<b>スペクトル測度</b>といいます。固有ベクトルの場合が基本です。</p>
 
-            <ContentBox type="remark" title="量子力学とスペクトル測度">
-                <p>
-                    量子力学において、物理量（位置、運動量、エネルギーなど）は自己共役作用素として表されます。<br />
-                    物理量 <InlineMath math="T" /> を状態ベクトル <InlineMath math="\psi" />（<InlineMath math="\|\psi\|=1" />）に対して測定したとき、測定値が集合 <InlineMath math="B" /> に含まれる確率こそが、まさに <InlineMath math="\langle E(B)\psi, \psi \rangle = \|E(B)\psi\|^2" /> で与えられます。スペクトル測度は、「物理量の測定値（スペクトル）がどう分布しているのか」という確率分布を数学的に定義する、極めて物理的直感に根ざした概念なのです。
-                </p>
+            <ContentBox type="example" title="Example 10.3-2 (固有ベクトルと掛け算作用素)">
+                <p><InlineMath math="Ax = \lambda x" /> ならば <InlineMath math="f(A)x = f(\lambda)x" /> なので <InlineMath math="\mu_x = \|x\|^2\delta_\lambda" /> である。<InlineMath math="L^2(0,1)" /> の <InlineMath math="(Af)(t) = tf(t)" /> では <InlineMath math="\mu_x" /> は密度 <InlineMath math="|x(t)|^2" /> をもつ測度である。</p>
             </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">有界ボレル関数への拡張</h2>
+            <p className="leading-relaxed">測度を使うと、不連続な関数にも <InlineMath math="f(A)" /> が定義できます。偏極して</p>
+            <BlockMath math="\mu_{x,y} = \frac14\sum_{k=0}^3 i^k \mu_{x + i^ky}" />
+            <p className="leading-relaxed">とおくと、連続な <InlineMath math="f" /> では <InlineMath math="\langle f(A)x,y\rangle = \int f\,d\mu_{x,y}" /> です。</p>
+
+            <ContentBox type="theorem" title="Theorem 10.3-3 (有界ボレル関数計算)">
+                <p><InlineMath math="\sigma(A)" /> 上の有界ボレル関数 <InlineMath math="f" /> に対し、</p>
+                <BlockMath math="\langle f(A)x,y\rangle = \int f\,d\mu_{x,y}" />
+                <p>を満たす <InlineMath math="f(A) \in B(H)" /> がただ1つ定まり、<InlineMath math="f \mapsto f(A)" /> は積と随伴を保つ。さらに <InlineMath math="f_n" /> が一様有界で <InlineMath math="f_n \to f" />（各点）ならば、<InlineMath math="f_n(A) \to f(A)" /> は強収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>有界ボレル関数 <InlineMath math="f" /> で「<InlineMath math="(x,y) \mapsto \int f\,d\mu_{x,y}" /> が準双線形」となるものの全体は、連続関数を含み、一様有界な各点収束で閉じる（有界収束定理）。よってすべての有界ボレル関数を含む。<InlineMath math="|\int f\,d\mu_x| \le \sup|f|\,\|x\|^2" /> より形式は有界なので、リースの定理から <InlineMath math="f(A)" /> が定まる。</p>
+                <p>積について、<InlineMath math="g" /> を連続関数に固定すると <InlineMath math="(fg)(A) = f(A)g(A)" /> は連続な <InlineMath math="f" /> で成り立ち、同じ閉包の議論で有界ボレルの <InlineMath math="f" /> に広がる。次に <InlineMath math="f" /> を固定して <InlineMath math="g" /> についてくり返す。随伴も同様である。強収束は</p>
+                <BlockMath math="\|(f_n - f)(A)x\|^2 = \int |f_n - f|^2\,d\mu_x" />
+                <p>と有界収束定理による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">とくに重要なのは、指示関数を代入した場合です。</p>
+
+            <ContentBox type="example" title="Example 10.3-3 (指示関数)">
+                <p><InlineMath math="f = 1_B" />（<InlineMath math="B" /> はボレル集合）では <InlineMath math="f = f^2 = \overline{f}" /> なので、<InlineMath math="E(B) = 1_B(A)" /> は直交射影である。<InlineMath math="(Af)(t) = tf(t)" /> では <InlineMath math="E(B)" /> は <InlineMath math="1_B" /> の掛け算である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="測定の確率">
+                <p>量子力学では、状態 <InlineMath math="x" />（<InlineMath math="\|x\| = 1" />）で観測量 <InlineMath math="A" /> を測定したとき、値がボレル集合 <InlineMath math="B" /> に入る確率が <InlineMath math="\mu_x(B) = \|E(B)x\|^2" /> です。<InlineMath math="\mu_x" /> は確率測度であり、期待値は <InlineMath math="\int \lambda\,d\mu_x = \langle Ax,x\rangle" /> になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§10.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>有界自己共役作用素に対して、スペクトル上で定義される連続関数を代入する操作が正当化され、作用素空間に等長に埋め込まれる（連続関数計算）。</li>
-                    <li>部分集合を入力として直交射影作用素を返すような、<InlineMath math="\sigma" />-加法的な写像をスペクトル測度（射影値測度）とよぶ。</li>
-                    <li>任意の自己共役作用素に対してスペクトル測度が自然に存在し、これは「特定の範囲に属する固有成分を取り出す操作」の一般化である。</li>
+                    <li>連続関数計算 <InlineMath math="f \mapsto f(A)" /> は、<InlineMath math="\sigma(A)" /> 上の一様ノルムについて等長である（Theorem 10.3-1）。</li>
+                    <li><InlineMath math="\langle f(A)x,x\rangle = \int f\,d\mu_x" /> となるスペクトル測度がある（Theorem 10.3-2）。</li>
+                    <li>関数計算は有界ボレル関数へ拡張でき、指示関数は直交射影を与える（Theorem 10.3-3）。</li>
                 </ul>
             </ContentBox>
         </section>

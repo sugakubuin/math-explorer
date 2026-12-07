@@ -2,104 +2,96 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_15_Chapter8() {
+export default function Exercises3_16_Chapter8() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>加法圏（Additive Category）にさらに2つの条件「核と余核の存在」「同型定理の成立（正則性）」を追加した圏を何と呼ぶか答えよ。</p>
+                    <p>アーベル圏の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.1-2 より、これを <strong>アーベル圏（Abelian Category）</strong> という。</p>
+                        <p>零対象と双積をもつ前加法圏（加法圏）で、すべての射が核と余核をもち、すべてのモノ射がある射の核、すべてのエピ射がある射の余核であるものである（Definition 8.1-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p>アーベル圏における射の列 <InlineMath math="\cdots \to A \xrightarrow{f} B \xrightarrow{g} C \to \cdots" /> が「完全（exact）」であるための条件を答えよ。</p>
+                    <p>加群の列 <InlineMath math="A \xrightarrow{f} B \xrightarrow{g} C" /> が <InlineMath math="B" /> で完全であることの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.3-1 より、すべての連続する2射において <InlineMath math="\mathrm{Im}(f) = \ker(g)" /> が成立することである。</p>
+                        <p><InlineMath math="\mathrm{Im}\, f = \mathrm{Ker}\, g" /> が成り立つことである（Definition 8.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>境界射の列 <InlineMath math="\cdots \to C_{n+1} \xrightarrow{d_{n+1}} C_n \xrightarrow{d_n} C_{n-1} \to \cdots" /> が鎖複体（Chain Complex）であるための代数的な条件式を記せ。</p>
+                    <p>鎖複体の条件と、<InlineMath math="n" /> 次ホモロジーの定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.4-1 より、すべての <InlineMath math={ "n" } /> について <InlineMath math="d_n \circ d_{n+1} = 0" /> が成り立つことである。</p>
+                        <p>鎖複体は <InlineMath math="d_n \colon C_n \to C_{n-1}" /> の列で <InlineMath math="d_n d_{n+1} = 0" /> を満たすものである。<InlineMath math="n" /> 次ホモロジーは <InlineMath math="H_n = \mathrm{Ker}\, d_n / \mathrm{Im}\, d_{n+1}" /> である（Definition 8.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p>加法圏における「零対象（Zero Object）」とはどのような対象か説明し、具体例を一つ挙げよ。</p>
+                    <p><InlineMath math="\mathbf{Ab}" /> の射 <InlineMath math="f \colon \mathbb{Z} \to \mathbb{Z}/6" />、<InlineMath math="f(n) = 2n \bmod 6" /> の核、余核、像を求めよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.1-1 より、始対象であり、同時に終対象でもある対象のことである。具体例として、アーベル群の圏における自明群 <InlineMath math="\{0\}" /> や、ベクトル空間の圏における零次元空間がある。</p>
+                        <p><InlineMath math="2n \equiv 0 \pmod 6" /> は <InlineMath math="n \equiv 0 \pmod 3" /> と同値なので、核は <InlineMath math="3\mathbb{Z}" /> である。像は <InlineMath math="\{0, 2, 4\} \cong \mathbb{Z}/3" /> である。余核は <InlineMath math="(\mathbb{Z}/6) / \{0, 2, 4\} \cong \mathbb{Z}/2" /> である（Example 8.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p>短完全系列 <InlineMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0" /> において、<InlineMath math="f" /> が単射（モノ射）であり、<InlineMath math="g" /> が全射（エピ射）であることを完全性の定義を用いて示せ。</p>
+                    <p>鎖複体 <InlineMath math="0 \to \mathbb{Z} \xrightarrow{d_2} \mathbb{Z}^2 \xrightarrow{d_1} \mathbb{Z} \to 0" /> を、<InlineMath math="d_2(a) = (2a, 0)" />、<InlineMath math="d_1(x, y) = 3y" /> で定める。次数は左から <InlineMath math="2, 1, 0" /> とする。ホモロジーを求めよ。</p>
                     <ExerciseSolution>
-                        <p>Example 8.3-1 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li><InlineMath math="0 \to A \xrightarrow{f} B" /> が完全であるとは、<InlineMath math="\ker f = \mathrm{Im}(0 \to A) = 0" /> であることを意味し、これは <InlineMath math="f" /> がモノ射であることを意味する。</li>
-                            <li><InlineMath math="B \xrightarrow{g} C \to 0" /> が完全であるとは、<InlineMath math="\mathrm{Im} g = \ker(C \to 0) = C" /> であることを意味し、これは <InlineMath math="g" /> がエピ射であることを意味する。</li>
-                        </ul>
+                        <p><InlineMath math="d_1 d_2(a) = 0" /> なので鎖複体である。<InlineMath math="d_2" /> は単射なので <InlineMath math="H_2 = 0" /> である。<InlineMath math="\mathrm{Ker}\, d_1 = \mathbb{Z} \times 0" />、<InlineMath math="\mathrm{Im}\, d_2 = 2\mathbb{Z} \times 0" /> なので <InlineMath math="H_1 \cong \mathbb{Z}/2" /> である。<InlineMath math="\mathrm{Im}\, d_1 = 3\mathbb{Z}" /> なので <InlineMath math="H_0 \cong \mathbb{Z}/3" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>鎖複体 <InlineMath math="C_\bullet" /> における <InlineMath math="n" /> 次のホモロジー群 <InlineMath math="H_n(C_\bullet)" /> の定義式を記せ。</p>
+                    <p>蛇の補題の図式で、<InlineMath math="\alpha" /> と <InlineMath math="\gamma" /> が単射ならば <InlineMath math="\beta" /> も単射であり、<InlineMath math="\alpha" /> と <InlineMath math="\gamma" /> が全射ならば <InlineMath math="\beta" /> も全射であることを示せ。ただし2つの行はそれぞれ <InlineMath math="0 \to A \to B \to C \to 0" /> の形の短完全系列とする。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.4-2 より以下の通りである。</p>
-                        <BlockMath math="H_n(C_\bullet) = \ker d_n / \mathrm{Im}\, d_{n+1}" />
+                        <p>蛇の補題（Theorem 8.3-1）により <InlineMath math="0 \to \mathrm{Ker}\, \alpha \to \mathrm{Ker}\, \beta \to \mathrm{Ker}\, \gamma" /> は完全である。両端の核が <InlineMath math="0" /> ならば <InlineMath math="\mathrm{Ker}\, \beta = 0" /> である。同様に <InlineMath math="\mathrm{Coker}\, \alpha \to \mathrm{Coker}\, \beta \to \mathrm{Coker}\, \gamma \to 0" /> が完全なので、両端が <InlineMath math="0" /> ならば <InlineMath math="\mathrm{Coker}\, \beta = 0" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>ホモロジー群 <InlineMath math="H_n(C_\bullet)" /> が 0 であることは、列のその箇所においてどのような性質を持つことと同値か答えよ。</p>
+                    <p>前加法圏で、対象 <InlineMath math="A" /> について <InlineMath math="\mathrm{id}_A = 0" /> であることと、<InlineMath math="A" /> が零対象であることは同値であることを示せ。ただし零対象が存在するとする。</p>
                     <ExerciseSolution>
-                        <p>Definition 8.4-2 より、<InlineMath math="\ker d_n = \mathrm{Im}\, d_{n+1}" /> となることと同値であり、これは列が第 <InlineMath math="n" /> 項において<strong>完全</strong>であることを意味する。</p>
+                        <p><InlineMath math="A" /> が零対象ならば、<InlineMath math="A \to A" /> の射はただ1つなので <InlineMath math="\mathrm{id}_A = 0" /> である。逆に <InlineMath math="\mathrm{id}_A = 0" /> とする。任意の <InlineMath math="f \colon A \to X" /> は <InlineMath math="f = f\, \mathrm{id}_A = 0" />、任意の <InlineMath math="g \colon X \to A" /> は <InlineMath math="g = \mathrm{id}_A\, g = 0" /> である。よって <InlineMath math="A" /> への射と <InlineMath math="A" /> からの射はちょうど1つであり、<InlineMath math="A" /> は零対象である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>アーベル群の圏 <InlineMath math="\mathbf{Ab}" /> はアーベル圏であるが、一般の群の圏 <InlineMath math="\mathbf{Grp}" /> は加法圏ですらない。その主たる理由を答えよ。</p>
+                    <p>アーベル圏の短完全系列 <InlineMath math="0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0" /> について、<InlineMath math="r f = \mathrm{id}_A" /> となる射 <InlineMath math="r" /> があれば、<InlineMath math="B \cong A \oplus C" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>Example 8.2-2 より。加法圏であるためには hom 集合がアーベル群の構造を持たなければならないが、群が非可換である場合、準同型 <InlineMath math="f, g : G \to H" /> の和 <InlineMath math="(f+g)(x) = f(x)g(x)" /> が演算を保つとは限らない。実際に、
-                        <InlineMath math="(f+g)(xy) = f(xy)g(xy) = f(x)f(y)g(x)g(y)" />
-                        であり、これが
-                        <InlineMath math="(f+g)(x)(f+g)(y) = f(x)g(x)f(y)g(y)" />
-                        と等しくなるためには <InlineMath math="f(y)g(x) = g(x)f(y)" /> が任意の <InlineMath math="x, y" /> で成り立つ必要があり、これは一般には成立しない。</p>
+                        <p><InlineMath math="e = \mathrm{id}_B - f r" /> とおく。<InlineMath math="e f = f - f r f = 0" /> である。<InlineMath math="g" /> は <InlineMath math="f" /> の余核なので、<InlineMath math="e = s g" /> となる <InlineMath math="s \colon C \to B" /> がある。<InlineMath math="i_1 = f" />、<InlineMath math="i_2 = s" />、<InlineMath math="p_1 = r" />、<InlineMath math="p_2 = g" /> とおき、双積の条件を確かめる。<InlineMath math="p_1 i_1 = r f = \mathrm{id}_A" />、<InlineMath math="p_2 i_1 = g f = 0" /> である。<InlineMath math="g s g = g e = g - g f r = g" /> と <InlineMath math="g" /> のエピ性から <InlineMath math="g s = \mathrm{id}_C" /> である。<InlineMath math="r s g = r e = r - r f r = 0" /> から <InlineMath math="r s = 0" /> である。最後に <InlineMath math="f r + s g = f r + e = \mathrm{id}_B" /> である。よって <InlineMath math="B" /> は <InlineMath math="A" /> と <InlineMath math="C" /> の双積である（Definition 8.1-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>スネークの補題において、連結準同型 <InlineMath math="\partial : \ker \gamma \to \mathrm{coker}\, \alpha" /> を構成するための5つのステップ（§8.3 Proof参照）のうち、ステップ2における <InlineMath math="b'" /> の選び方が well-defined である（すなわち、最終的な剰余類 <InlineMath math="[a]" /> が <InlineMath math="b'" /> の選択に依存しない）ことを証明せよ。</p>
+                    <p>鎖複体の短完全系列 <InlineMath math="0 \to A \to B \to C \to 0" /> で、<InlineMath math="A" /> と <InlineMath math="C" /> のすべてのホモロジーが <InlineMath math="0" /> ならば、<InlineMath math="B" /> のすべてのホモロジーも <InlineMath math="0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>別の <InlineMath math="b''_1, b''_2 \in B'" /> を、<InlineMath math="g'(b''_1) = g'(b''_2) = c'" /> となるように選んだとする。<InlineMath math="b' = b''_1 - b''_2" /> とおくと、<InlineMath math="g'(b') = 0" /> である。</p>
-                        <p>上段の完全性より <InlineMath math="\ker g' = \mathrm{Im} f'" /> なので、<InlineMath math="b' = f'(a')" /> となる <InlineMath math="a' \in A'" /> が存在する。このとき、図式の可換性 <InlineMath math="\beta \circ f' = f \circ \alpha" /> より、</p>
-                        <BlockMath math="\beta(b') = \beta(f'(a')) = f(\alpha(a'))" />
-                        <p>となる。</p>
-                        <p>ステップ4において、<InlineMath math="\beta(b''_1) = f(a_1)" /> および <InlineMath math="\beta(b''_2) = f(a_2)" /> となる <InlineMath math="a_1, a_2" /> をとったとすると：</p>
-                        <BlockMath math="f(a_1 - a_2) = \beta(b''_1 - b''_2) = \beta(b') = f(\alpha(a'))" />
-                        <p><InlineMath math="f" /> は単射なので、<InlineMath math="a_1 - a_2 = \alpha(a')" /> が成り立つ。これは <InlineMath math="a_1" /> と <InlineMath math="a_2" /> の差が <InlineMath math="\mathrm{Im} \alpha" /> に含まれることを意味する。</p>
-                        <p>したがって、<InlineMath math="\mathrm{coker}\, \alpha = A / \mathrm{Im} \alpha" /> における類は <InlineMath math="[a_1] = [a_2]" /> となり、<InlineMath math="\partial(c')" /> は well-defined である。</p>
+                        <p>長完全系列（Theorem 8.4-1）の次の部分は完全である。</p>
+                        <BlockMath math="H_n(A) \to H_n(B) \to H_n(C)" />
+                        <p>仮定により両端は <InlineMath math="0" /> である。<InlineMath math="H_n(B) \to H_n(C) = 0" /> なので、<InlineMath math="H_n(B)" /> 全体がこの射の核である。完全性により、核は <InlineMath math="0 \to H_n(B)" /> の像、すなわち <InlineMath math="0" /> である。よって <InlineMath math="H_n(B) = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p>鎖複体の短完全系列 <InlineMath math="0 \to A_\bullet \to B_\bullet \to C_\bullet \to 0" /> からホモロジーの長完全系列が導かれる際、スネークの補題をどのように適用するか説明せよ。</p>
+                    <p>加法圏の間の関手 <InlineMath math="F" /> が射の和を保つ（<InlineMath math="F(f + g) = Ff + Fg" />）ならば、<InlineMath math="F" /> は双積を保存することを示せ。</p>
                     <ExerciseSolution>
-                        <p>次数 <InlineMath math="n" /> における図式（境界射と短完全系列）に注目する。ミッチェル埋め込み定理に基づき成分で考えると、
-                        境界射 <InlineMath math="d_n" /> は可換図式</p>
-                        <BlockMath math="\begin{matrix} & A_n & \xrightarrow{f_n} & B_n & \xrightarrow{g_n} & C_n & \to 0 \\ & \downarrow{d^A_n} & & \downarrow{d^B_n} & & \downarrow{d^C_n} & \\ 0 \to & A_{n-1} & \xrightarrow{f_{n-1}} & B_{n-1} & \xrightarrow{g_{n-1}} & C_{n-1} & \end{matrix}" />
-                        <p>を形成する。
-                        スネークの補題を適用すると、核と余核を繋ぐ系列</p>
-                        <BlockMath math="\ker d^A_n \to \ker d^B_n \to \ker d^C_n \xrightarrow{\partial} \mathrm{coker}\, d^A_n \to \mathrm{coker}\, d^B_n \to \mathrm{coker}\, d^C_n" />
-                        <p>が得られる。
-                        ここで <InlineMath math="H_n(A) = \ker d^A_n / \mathrm{Im} d^A_{n+1}" /> であることに注意する。<InlineMath math="\mathrm{coker}\, d_{n+1} = \text{対象} / \mathrm{Im} d_{n+1}" /> なので、連結準同型等にさらなる全射・単射性を組み合わせることで、最終的にホモロジー群の間の長完全系列</p>
-                        <BlockMath math="\cdots \to H_n(A) \to H_n(B) \to H_n(C) \xrightarrow{\partial} H_{n-1}(A) \to \cdots" />
-                        <p>が構成される。これはホモロジーが複体間の射の「核と余核の親分」であることを示している。</p>
+                        <p><InlineMath math="F(0) = F(0 + 0) = F(0) + F(0)" /> より、<InlineMath math="F" /> は零射を零射に送る。<InlineMath math="S = A \oplus B" /> の射 <InlineMath math="i_1, i_2, p_1, p_2" /> に <InlineMath math="F" /> を施す。<InlineMath math="F" /> は合成と恒等射を保つので、<InlineMath math="Fp_1\, Fi_1 = \mathrm{id}_{FA}" />、<InlineMath math="Fp_2\, Fi_2 = \mathrm{id}_{FB}" /> である。零射を保つので <InlineMath math="Fp_2\, Fi_1 = 0" />、<InlineMath math="Fp_1\, Fi_2 = 0" /> である。和を保つので次が成り立つ。</p>
+                        <BlockMath math="Fi_1\, Fp_1 + Fi_2\, Fp_2 = \mathrm{id}_{FS}" />
+                        <p>よって <InlineMath math="FS" /> は <InlineMath math="FA" /> と <InlineMath math="FB" /> の双積である（Definition 8.1-2）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

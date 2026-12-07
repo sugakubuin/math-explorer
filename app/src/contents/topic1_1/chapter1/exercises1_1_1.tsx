@@ -92,11 +92,21 @@ export default function Exercises1_1_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={8}>
+                    <p>3点 <InlineMath math="A(1, 1, 0)" />、<InlineMath math="B(2, 3, 1)" />、<InlineMath math="C(0, 2, 2)" /> がある。三角形 <InlineMath math="ABC" /> の面積と、3点を通る平面の方程式を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\overrightarrow{AB} = (1, 2, 1)" />、<InlineMath math="\overrightarrow{AC} = (-1, 1, 2)" /> である。Definition 1.5-1 より外積を計算する。</p>
+                        <BlockMath math="\overrightarrow{AB} \times \overrightarrow{AC} = (3, -3, 3)" />
+                        <p>Theorem 1.5-1 より、三角形の面積は平行四辺形の面積の半分で、<InlineMath math="3\sqrt{3}/2" /> である。</p>
+                        <p>法線ベクトルとして <InlineMath math="(1, -1, 1)" /> をとれる。点 <InlineMath math="A" /> を通るので、平面の方程式は <InlineMath math="x - y + z = 0" /> である（Definition 1.6-2）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="1" number={8}>
+                <ExerciseProblem chapterId="1" number={9}>
                     <p>任意の <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> について、次の等式（平行四辺形の法則）が成り立つことを証明せよ。</p>
                     <BlockMath math="\|\mathbf{a} + \mathbf{b}\|^2 + \|\mathbf{a} - \mathbf{b}\|^2 = 2\left(\|\mathbf{a}\|^2 + \|\mathbf{b}\|^2\right)" />
                     <ExerciseSolution>
@@ -110,7 +120,7 @@ export default function Exercises1_1_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={9}>
+                <ExerciseProblem chapterId="1" number={10}>
                     <p>任意の実数 <InlineMath math="a_1, \ldots, a_n" /> について</p>
                     <BlockMath math="\left(\sum_{i=1}^{n} a_i\right)^2 \leq n\sum_{i=1}^{n} a_i^2" />
                     <p className="mt-2">が成り立つことを示せ。さらに、等号が成り立つのは <InlineMath math="a_1 = a_2 = \cdots = a_n" /> のときに限ることを示せ。</p>
@@ -125,7 +135,7 @@ export default function Exercises1_1_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={10}>
+                <ExerciseProblem chapterId="1" number={11}>
                     <p><InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> が一次独立ならば、<InlineMath math="\mathbf{a} + \mathbf{b}" /> と <InlineMath math="\mathbf{a} - \mathbf{b}" /> も一次独立であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>一次関係式 <InlineMath math="c_1(\mathbf{a} + \mathbf{b}) + c_2(\mathbf{a} - \mathbf{b}) = \mathbf{0}" /> が成り立つとする。Proposition 1.2-1 の分配法則で整理すると</p>
@@ -137,6 +147,18 @@ export default function Exercises1_1_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={12}>
+                    <p><InlineMath math="\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{R}^3" /> に対し、次の等式を証明せよ。</p>
+                    <BlockMath math="\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c}) \mathbf{b} - (\mathbf{a} \cdot \mathbf{b}) \mathbf{c}" />
+                    <ExerciseSolution>
+                        <p>両辺の第1成分を比べる。<InlineMath math="\mathbf{d} = \mathbf{b} \times \mathbf{c}" /> とおくと、左辺の第1成分は <InlineMath math="a_2 d_3 - a_3 d_2" /> である。</p>
+                        <BlockMath math="\begin{aligned} &a_2 (b_1 c_2 - b_2 c_1) - a_3 (b_3 c_1 - b_1 c_3) \\ &\quad = b_1 (a_2 c_2 + a_3 c_3) \\ &\qquad - c_1 (a_2 b_2 + a_3 b_3) \end{aligned}" />
+                        <p>右辺に <InlineMath math="a_1 b_1 c_1" /> を足して引くと、<InlineMath math="b_1 (\mathbf{a} \cdot \mathbf{c}) - c_1 (\mathbf{a} \cdot \mathbf{b})" /> となる。これは主張の右辺の第1成分である。</p>
+                        <p>外積の定義は添字の巡回 <InlineMath math="1 \to 2 \to 3 \to 1" /> で不変なので、第2、第3成分も同じ計算で一致する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

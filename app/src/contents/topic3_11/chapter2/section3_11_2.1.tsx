@@ -84,7 +84,7 @@ export default function MultilinearMaps() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 2.1-4 (<InlineMath math="n" /> 重線形写像の例)</span>}>
-                <p>(1) <InlineMath math="n" /> 次正方行列を列ベクトル <InlineMath math="a_1, \ldots, a_n \in K^n" /> の組とみると、行列式 <InlineMath math="(a_1, \ldots, a_n) \mapsto \det(a_1, \ldots, a_n)" /> は <InlineMath math="n" /> 重線形形式である（1-1 Theorem 4.4-2）。</p>
+                <p>(1) <InlineMath math="n" /> 次正方行列を列ベクトル <InlineMath math="a_1, \ldots, a_n \in K^n" /> の組とみると、行列式 <InlineMath math="(a_1, \ldots, a_n) \mapsto \det(a_1, \ldots, a_n)" /> は <InlineMath math="n" /> 重線形形式である（1-1 Theorem 4.5-2）。</p>
                 <p className="mt-2">(2) スカラー三重積 <InlineMath math="(u, v, w) \mapsto u \cdot (v \times w)" /> は <InlineMath math="\mathbb{R}^3" /> 上の <InlineMath math="3" /> 重線形形式である。<InlineMath math="u" /> については内積の線形性、<InlineMath math="v, w" /> についてはクロス積の双線形性（Example 2.1-1）と内積の線形性から従う。たとえば <InlineMath math="e_1 \cdot (e_2 \times e_3) = e_1 \cdot e_1 = 1" /> である。</p>
             </ContentBox>
 

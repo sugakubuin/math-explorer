@@ -6,179 +6,140 @@ export default function ShapeOperatorAndPrincipalCurvatures() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                曲面がどのように曲がっているかを調べるには、「法ベクトルがどのように傾いていくか」を見るのが自然です。この法ベクトルの変化率を表す線形写像を「形状作用素」と呼びます。
+                第二基本形式は、座標を変えると成分が変わる 2 次形式でした。この節では、第一基本形式（内積）の助けを借りて、第二基本形式を、接平面から接平面への線形写像（形状作用素）に変えます。線形写像の固有値は、座標によらない量ですから、曲面の曲がり具合を表す基本的な不変量（主曲率）が得られます。以下、<InlineMath math="N" /> は単位法ベクトルの 1 つの選択とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">形状作用素の定義</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">形状作用素</h2>
 
             <p className="leading-relaxed">
-                法ベクトル <InlineMath math="\mathbf{N}" /> は長さ 1 のベクトルなので、その微分 <InlineMath math="d\mathbf{N}" /> は <InlineMath math="\mathbf{N}" /> 自身に直交します。つまり、<InlineMath math="d\mathbf{N}" /> は接平面 <InlineMath math="T_p S" /> の中に収まるベクトルになります。
+                単位法ベクトル <InlineMath math="N" /> を、曲面上の点の関数と見て、その変化を見ます。<InlineMath math="N" /> の微分は、次の意味で、接平面から接平面への写像になります。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.2-1 (形状作用素 / ワインガルテン写像)"
-            >
-                <p>
-                    接平面 <InlineMath math="T_p S" /> から接平面 <InlineMath math="T_p S" /> 自身への線形写像 <InlineMath math="S_p : T_p S \to T_p S" /> を、単位法ベクトル <InlineMath math="\mathbf{N}" /> の微分の符号を反転させたものとして定義する。
-                    <BlockMath math="S_p(v) = -d\mathbf{N}_p(v)" />
-                </p>
-                <p>
-                    これを<strong>形状作用素（shape operator）</strong>またはワインガルテン写像（Weingarten map）という。
-                    基底ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> に対する作用は、単に偏微分の符号反転である。
-                    <BlockMath math="S_p(\mathbf{x}_u) = -\mathbf{N}_u, \quad S_p(\mathbf{x}_v) = -\mathbf{N}_v" />
-                </p>
+            <ContentBox type="definition" title="Definition 4.2-1 (形状作用素)">
+                <p>点 <InlineMath math="p \in S" /> と、<InlineMath math="w \in T_pS" /> に対し、<InlineMath math="p" /> を通る曲線 <InlineMath math="\gamma" />（<InlineMath math="\gamma'(0) = w" />）に沿った <InlineMath math="N" /> の変化率 <InlineMath math="\dfrac{d}{dt}N(\gamma(t))\Big|_{t=0}" /> を <InlineMath math="dN_p(w)" /> と書く。</p>
+                <BlockMath math="S_p(w) = -dN_p(w)" />
+                <p>で定まる線形写像 <InlineMath math="S_p: T_pS \to T_pS" /> を、<b>形状作用素（shape operator）</b>、または<b>ワインガルテン写像（Weingarten map）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 (球面の形状作用素)">
+                <p>半径 <InlineMath math="r" /> の球面で、外向きの <InlineMath math="N(x) = x/r" /> とすると、<InlineMath math="dN_p(w) = w/r" /> であるから、<InlineMath math="S_p = -\dfrac{1}{r}\,\mathrm{id}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                なぜマイナスをつけるかというと、球面のように「手前に丸く膨らんでいる」自然な曲面の場合に、曲率が「正」の値として出てくるように調整するためです。
+                形状作用素が、接平面から接平面への写像であることと、対称であること（自己共役であること）を確かめます。
             </p>
 
-            <ContentBox
-                type="proposition"
-                title="Proposition 4.2-1 (形状作用素は自己共役)"
-            >
-                <p>
-                    形状作用素 <InlineMath math="-d\mathbf{N}" /> は、第一基本形式（接平面上の内積）に関して<strong>自己共役（self-adjoint）</strong>な線形写像である。すなわち、任意の接ベクトル <InlineMath math="v, w \in T_p S" /> に対して次が成り立つ。
-                    <BlockMath math="\langle -d\mathbf{N}(v), w \rangle = \langle v, -d\mathbf{N}(w) \rangle" />
-                </p>
-                <p>
-                    これは、偏微分の順序交換の可能性（<InlineMath math="\mathbf{x}_{uv} = \mathbf{x}_{vu}" />）に由来する第二基本形式の対称性から従う。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.2-1 (形状作用素の性質)">
+                <p>形状作用素 <InlineMath math="S_p" /> は、<InlineMath math="T_pS" /> から <InlineMath math="T_pS" /> への線形写像で、次を満たす。</p>
+                <BlockMath math="\langle S_p w_1, w_2 \rangle = \langle w_1, S_p w_2 \rangle, \qquad \mathrm{II}_p(w) = \langle S_p w, w \rangle" />
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    線形性より、基底ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> について等式が成り立つことを示せば十分である。
-                </p>
-                <p>
-                    前節の Proposition 4.1-1 で導いた第二基本形式の係数の公式を用いる。
-                    <BlockMath math="\langle -d\mathbf{N}(\mathbf{x}_u), \mathbf{x}_v \rangle = \langle -\mathbf{N}_u, \mathbf{x}_v \rangle = -\mathbf{N}_u \cdot \mathbf{x}_v = f" />
-                    <BlockMath math="\langle \mathbf{x}_u, -d\mathbf{N}(\mathbf{x}_v) \rangle = \langle \mathbf{x}_u, -\mathbf{N}_v \rangle = -\mathbf{x}_u \cdot \mathbf{N}_v = f" />
-                </p>
-                <p>
-                    両辺ともに同じ値 <InlineMath math="f" />（<InlineMath math="= \mathbf{x}_{uv} \cdot \mathbf{N} = \mathbf{x}_{vu} \cdot \mathbf{N}" />）になるため、自己共役であることが示された。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\langle N, N \rangle = 1" /> を微分すると、<InlineMath math="\langle dN(w), N \rangle = 0" /> であるから、<InlineMath math="dN(w)" /> は <InlineMath math="N" /> に直交し、<InlineMath math="T_pS" /> に属する。線形性は、連鎖律による。座標では、<InlineMath math="S\sigma_u = -N_u" />、<InlineMath math="S\sigma_v = -N_v" /> で、Proposition 4.1-1 により <InlineMath math="\langle S\sigma_u, \sigma_u \rangle = \ell" />、<InlineMath math="\langle S\sigma_u, \sigma_v \rangle = m = \langle \sigma_u, S\sigma_v \rangle" />、<InlineMath math="\langle S\sigma_v, \sigma_v \rangle = n" /> である。基底 <InlineMath math="\sigma_u, \sigma_v" /> に対して対称性が成り立つから、双線形性により、一般の <InlineMath math="w_1, w_2" /> でも対称である。<InlineMath math="w = a\sigma_u + b\sigma_v" /> に対して <InlineMath math="\langle Sw, w \rangle = \ell a^2 + 2mab + nb^2 = \mathrm{II}(w)" /> が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 4.2-1 (球面の形状作用素)"
-            >
-                <p>
-                    半径 <InlineMath math="r" /> の球面 <InlineMath math="S^2(r)" /> の場合、内向き単位法ベクトルは位置ベクトルを用いて <InlineMath math="\mathbf{N} = -\frac{1}{r}\mathbf{x}" /> と書ける。
-                </p>
-                <p>
-                    これを偏微分すると、<InlineMath math="\mathbf{N}_u = -\frac{1}{r}\mathbf{x}_u" />、<InlineMath math="\mathbf{N}_v = -\frac{1}{r}\mathbf{x}_v" /> となる。したがって形状作用素の作用は、
-                    <BlockMath math="-d\mathbf{N}(\mathbf{x}_u) = -\left(-\frac{1}{r}\mathbf{x}_u\right) = \frac{1}{r}\mathbf{x}_u" />
-                    <BlockMath math="-d\mathbf{N}(\mathbf{x}_v) = -\left(-\frac{1}{r}\mathbf{x}_v\right) = \frac{1}{r}\mathbf{x}_v" />
-                </p>
-                <p>
-                    つまり、接平面のどの方向のベクトルを入力しても、出力はその <InlineMath math="1/r" /> 倍のベクトルになる。形状作用素は単なる「<InlineMath math="1/r" /> 倍の恒等写像（スカラー行列）」である。このような、すべての方向で曲がり具合が等しい点を<strong>臍点（umbilic point）</strong>と呼ぶ。
-                </p>
+            <p className="leading-relaxed">
+                基底 <InlineMath math="\{\sigma_u, \sigma_v\}" /> での、形状作用素の行列は、<InlineMath math="E, F, G" /> と <InlineMath math="\ell, m, n" /> から計算できます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-2 (ワインガルテンの公式)">
+                <p>基底 <InlineMath math="\{\sigma_u, \sigma_v\}" /> に関する <InlineMath math="S_p" /> の行列を <InlineMath math="A" /> とすると、</p>
+                <BlockMath math="A = g^{-1}h = \frac{1}{EG - F^2}\begin{pmatrix} G\ell - Fm & Gm - Fn \\ -F\ell + Em & -Fm + En \end{pmatrix}" />
+                <p>が成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="S\sigma_i = \displaystyle\sum_k a_{ki}\sigma_k" /> とおく。<InlineMath math="\sigma_j" /> との内積をとると、Proposition 4.2-1 の証明より、<InlineMath math="\displaystyle\sum_k a_{ki}g_{kj} = \langle S\sigma_i, \sigma_j \rangle = h_{ij}" /> である。これは <InlineMath math="A^{\top}g = h" /> で、<InlineMath math="g, h" /> が対称であるから、転置をとって <InlineMath math="gA = h" />、すなわち <InlineMath math="A = g^{-1}h" /> を得る。<InlineMath math="g^{-1} = \dfrac{1}{EG - F^2}\begin{pmatrix} G & -F \\ -F & E \end{pmatrix}" /> を用いて、成分を計算する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-2 (円柱の形状作用素)">
+                <p>円柱（Example 4.1-1）では、<InlineMath math="g = I" />、<InlineMath math="h = \mathrm{diag}(0, 1)" /> であるから、<InlineMath math="A = \mathrm{diag}(0, 1)" /> である。すなわち、<InlineMath math="S\sigma_u = 0" />（母線方向は変化しない）、<InlineMath math="S\sigma_v = \sigma_v" />（円周方向は <InlineMath math="1" /> 倍）である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">主曲率と主方向</h2>
 
             <p className="leading-relaxed">
-                線形代数で学んだように、実対称行列（自己共役作用素）は必ず実数の固有値を持ち、その固有ベクトルは互いに直交します。この性質を形状作用素に適用します。
+                対称な線形写像の固有値は、すべて実数です。形状作用素の固有値を、主曲率と呼びます。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 4.2-2 (主曲率と主方向)"
-            >
-                <p>
-                    形状作用素 <InlineMath math="-d\mathbf{N}_p" /> の2つの実数固有値を <InlineMath math="\kappa_1, \kappa_2" />（<InlineMath math="\kappa_1 \leq \kappa_2" />）とし、これらをその点における<strong>主曲率（principal curvatures）</strong>という。
-                </p>
-                <p>
-                    また、各固有値に対応する固有ベクトル（接ベクトル）の方向を<strong>主方向（principal directions）</strong>という。自己共役性から、<InlineMath math="\kappa_1 \neq \kappa_2" /> のとき、2つの主方向は互いに直交する。
-                </p>
+            <ContentBox type="definition" title="Definition 4.2-2 (主曲率と主方向)">
+                <p>形状作用素 <InlineMath math="S_p" /> の 2 つの固有値 <InlineMath math="\kappa_1 \ge \kappa_2" /> を、<InlineMath math="p" /> における<b>主曲率（principal curvatures）</b>という。固有値に対応する固有ベクトルの方向を、<b>主方向（principal directions）</b>という。<InlineMath math="\kappa_1 = \kappa_2" /> である点を、<b>臍点（umbilic point）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-3 (球面・円柱・鞍点の主曲率)">
+                <p>球面（外向きの <InlineMath math="N" />）は、すべての点で <InlineMath math="\kappa_1 = \kappa_2 = -1/r" /> で、すべての点が臍点である。円柱では <InlineMath math="\kappa_1 = 1, \kappa_2 = 0" /> で、主方向は <InlineMath math="\sigma_v" /> と <InlineMath math="\sigma_u" /> である。曲面 <InlineMath math="z = uv" /> の原点では、<InlineMath math="g = I" />、<InlineMath math="h = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" /> で、固有値は <InlineMath math="\pm 1" />（主方向は <InlineMath math="(1, 1)/\sqrt{2}" /> と <InlineMath math="(1, -1)/\sqrt{2}" />）である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                主曲率は、第一基本形式と第二基本形式の係数を用いて、具体的に固有方程式を解くことで計算できます。
+                対称行列のスペクトル定理により、主方向は直交する方向にとれます。
             </p>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 4.2-1 (主曲率の計算)"
-            >
-                <p>
-                    主曲率 <InlineMath math="\kappa_1, \kappa_2" /> は、次の <InlineMath math="\kappa" /> に関する2次方程式（固有方程式）の2つの根として求められる。
-                    <BlockMath math="\det \begin{pmatrix} e - \kappa E & f - \kappa F \\ f - \kappa F & g - \kappa G \end{pmatrix} = 0" />
-                </p>
-                <p>
-                    根と係数の関係より、主曲率の和と積は次のようになる。
-                    <BlockMath math="\kappa_1 + \kappa_2 = \frac{eG - 2fF + gE}{EG - F^2}" />
-                    <BlockMath math="\kappa_1 \kappa_2 = \frac{eg - f^2}{EG - F^2}" />
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (主方向の直交性)">
+                <p>各点 <InlineMath math="p" /> で、<InlineMath math="T_pS" /> の正規直交基底 <InlineMath math="\{e_1, e_2\}" /> で、</p>
+                <BlockMath math="S_p e_1 = \kappa_1 e_1, \qquad S_p e_2 = \kappa_2 e_2" />
+                <p>を満たすものが存在する。<InlineMath math="\kappa_1 \ne \kappa_2" /> のとき、主方向は（符号を除いて）一意で、互いに直交する。<InlineMath math="\kappa_1 = \kappa_2" /> のとき、<InlineMath math="S_p = \kappa_1\,\mathrm{id}" /> で、すべての方向が主方向である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    形状作用素の表現行列を求める。関係式 <InlineMath math="-d\mathbf{N}(\mathbf{x}_u) = -\mathbf{N}_u" /> などを、基底 <InlineMath math="\{\mathbf{x}_u, \mathbf{x}_v\}" /> の線形結合で表したときの係数行列を <InlineMath math="A" /> とすると、ワインガルテンの公式と呼ばれる行列方程式が得られる（詳細は割愛するが、内積の行列表現を用いる）。
-                    結果として、形状作用素の行列 <InlineMath math="A" /> は、第一基本形式の行列 <InlineMath math="\mathcal{I}" /> と第二基本形式の行列 <InlineMath math="\mathcal{I\!I}" /> を用いて <InlineMath math="A = \mathcal{I}^{-1} \mathcal{I\!I}" /> と書ける。
-                </p>
-                <p>
-                    固有方程式は <InlineMath math="\det(A - \kappa I) = 0" /> である。両辺に <InlineMath math="\det(\mathcal{I})" /> を掛けると、
-                    <BlockMath math="\det(\mathcal{I}) \det(\mathcal{I}^{-1} \mathcal{I\!I} - \kappa I) = \det(\mathcal{I\!I} - \kappa \mathcal{I}) = 0" />
-                    となる。行列の中身を書き下すと、定理の行列式が得られる。
-                </p>
-                <p>
-                    行列式を展開すると、
-                    <BlockMath math="(e - \kappa E)(g - \kappa G) - (f - \kappa F)^2 = 0" />
-                    <BlockMath math="(EG - F^2)\kappa^2 - (eG + gE - 2fF)\kappa + (eg - f^2) = 0" />
-                    となる。2次方程式の根と係数の関係から、直ちに定理の和と積の公式が得られる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T_pS" /> の正規直交基底に関する <InlineMath math="S_p" /> の行列は、Proposition 4.2-1 により、実対称行列である。実対称行列のスペクトル定理により、固有値は実数で、正規直交固有ベクトルがとれる。異なる固有値の固有ベクトルは、<InlineMath math="\kappa_1\langle e_1, e_2 \rangle = \langle Se_1, e_2 \rangle = \langle e_1, Se_2 \rangle = \kappa_2\langle e_1, e_2 \rangle" /> から、直交する。固有値が等しいときは、固有空間が 2 次元となり、<InlineMath math="S_p = \kappa_1\,\mathrm{id}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 4.2-2 (円柱の主曲率)"
-            >
-                <p>
-                    半径 1 の円柱面 <InlineMath math="\mathbf{x}(u,v) = (\cos u, \sin u, v)" /> について考える。
-                    第一基本形式の係数は <InlineMath math="E=1, F=0, G=1" /> であった。
-                </p>
-                <p>
-                    第二基本形式の係数を求める。<InlineMath math="\mathbf{x}_u = (-\sin u, \cos u, 0)" />、<InlineMath math="\mathbf{x}_v = (0, 0, 1)" />。
-                    外積を計算すると <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v = (\cos u, \sin u, 0)" />。ノルムは 1 なので、法ベクトルは <InlineMath math="\mathbf{N} = (\cos u, \sin u, 0)" />。
-                </p>
-                <p>
-                    2階微分は <InlineMath math="\mathbf{x}_{uu} = (-\cos u, -\sin u, 0)" />、<InlineMath math="\mathbf{x}_{uv} = (0,0,0)" />、<InlineMath math="\mathbf{x}_{vv} = (0,0,0)" />。<br />
-                    内積をとると、<InlineMath math="e = \mathbf{x}_{uu} \cdot \mathbf{N} = -1" />、<InlineMath math="f = 0" />、<InlineMath math="g = 0" />。
-                    （注：ここでは法ベクトルが外向きになったため <InlineMath math="e=-1" /> となった。内向きに法線をとれば <InlineMath math="e=1" /> となる。ここでは曲率の絶対値に注目する。）
-                </p>
-                <p>
-                    固有方程式を立てると、<InlineMath math="E=1, F=0, G=1" /> より、
-                    <BlockMath math="\det \begin{pmatrix} -1 - \kappa & 0 \\ 0 & 0 - \kappa \end{pmatrix} = (-1-\kappa)(-\kappa) = 0" />
-                    となる。したがって、固有値（主曲率）は <InlineMath math="\kappa_1 = -1" />（または 1）と <InlineMath math="\kappa_2 = 0" /> である。
-                </p>
-                <p>
-                    これは、円柱が「周方向には半径 1 の円として曲がっているが、高さ方向（軸方向）には直線であり全く曲がっていない」という事実を正確に表している。
-                </p>
+            <p className="leading-relaxed">
+                すべての点が臍点であるような曲面は、球面か平面に限られます。これは、主曲率の理論の美しい応用です。
+            </p>
+
+            <ContentBox type="theorem" title="Theorem 4.2-2 (全臍的な曲面)">
+                <p>連結な正則曲面 <InlineMath math="S" /> のすべての点が臍点であるとき、<InlineMath math="S" /> は、平面の一部か、球面の一部である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>局所座標 <InlineMath math="\sigma(u, v)" /> で考える。<InlineMath math="S = \lambda\,\mathrm{id}" />（<InlineMath math="\lambda" /> は関数）とすると、<InlineMath math="N_u = -\lambda\sigma_u" />、<InlineMath math="N_v = -\lambda\sigma_v" /> である。<InlineMath math="N_{uv} = N_{vu}" /> から、</p>
+                <BlockMath math="-\lambda_v\sigma_u - \lambda\sigma_{uv} = -\lambda_u\sigma_v - \lambda\sigma_{uv}" />
+                <p>すなわち <InlineMath math="\lambda_v\sigma_u = \lambda_u\sigma_v" /> である。<InlineMath math="\sigma_u, \sigma_v" /> は 1 次独立であるから、<InlineMath math="\lambda_u = \lambda_v = 0" /> で、<InlineMath math="\lambda" /> は局所的に定数である。<InlineMath math="S" /> は連結であるから、<InlineMath math="\lambda" /> は定数である。</p>
+                <p className="mt-4"><InlineMath math="\lambda = 0" /> のとき、<InlineMath math="N_u = N_v = 0" /> で <InlineMath math="N" /> は定ベクトルで、<InlineMath math="\langle \sigma, N \rangle" /> の微分は <InlineMath math="\langle \sigma_u, N \rangle = \langle \sigma_v, N \rangle = 0" /> であるから、定数となり、<InlineMath math="S" /> は平面に含まれる。<InlineMath math="\lambda \ne 0" /> のとき、<InlineMath math="\bigl(\sigma + N/\lambda\bigr)_u = \sigma_u + N_u/\lambda = 0" />、同様に <InlineMath math="v" /> 微分も <InlineMath math="0" /> で、<InlineMath math="c = \sigma + N/\lambda" /> は定ベクトルである。したがって <InlineMath math="|\sigma - c| = 1/|\lambda|" /> で、<InlineMath math="S" /> は、中心 <InlineMath math="c" />、半径 <InlineMath math="1/|\lambda|" /> の球面に含まれる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 4.2-4 (臍点をもつ曲面)">
+                <p>楕円面 <InlineMath math="x^2/a^2 + y^2/b^2 + z^2/c^2 = 1" />（<InlineMath math="a > b > c > 0" />）は、球面でも平面でもないから、Theorem 4.2-2 により、臍点でない点が存在する。一方、臍点も存在し、一般の楕円面では、臍点は孤立した 4 点であることが知られている（ここでは証明しない）。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="主曲率の符号と法ベクトルの向き">
+                <p>形状作用素 <InlineMath math="S_p = -dN_p" /> は、<InlineMath math="N" /> の向きを逆にすると、符号が変わります。したがって、主曲率も、符号を除いて決まる量です。たとえば、外向きの法ベクトルを選んだ球面では、主曲率は <InlineMath math="-1/r" /> です。内向きを選べば <InlineMath math="+1/r" /> です。この符号の約束は、本によって異なるため、注意が必要です。次の節で定義するガウス曲率は、2 つの主曲率の積ですから、符号の選び方によらない量になります。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>法ベクトルの微分の符号を反転させた自己共役な線形写像を形状作用素と呼ぶ。</li>
-                    <li>形状作用素の2つの固有値を主曲率といい、対応する固有ベクトル方向（主方向）は互いに直交する。</li>
-                    <li>主曲率は第一・第二基本形式の係数からなる固有方程式を解くことで計算できる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>形状作用素 <InlineMath math="S_p = -dN_p" /> は <InlineMath math="T_pS" /> 上の自己共役な線形写像で、その行列は <InlineMath math="g^{-1}h" /> である（Proposition 4.2-1、Proposition 4.2-2）。</li>
+                    <li>固有値 <InlineMath math="\kappa_1 \ge \kappa_2" /> が主曲率で、主方向は直交する（Definition 4.2-2、Theorem 4.2-1）。</li>
+                    <li>すべての点が臍点であるような連結曲面は、平面か球面の一部である（Theorem 4.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

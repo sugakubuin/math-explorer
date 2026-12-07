@@ -2,73 +2,36 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function PropertiesOfCompactOperators() {
+export default function CompactOperatorProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で導入したコンパクト作用素は、通常の有界線形作用素に比べて非常に強い制約を持っています。本節では、コンパクト作用素の四則演算や極限をとる操作に対してコンパクト性がどのように保存されるのかを見ます。
-            </p>
+            <p className="leading-relaxed">コンパクト作用素の全体は、和、有界作用素との合成、極限、随伴について閉じています。本節ではこれらを確かめ、ヒルベルト空間ではコンパクト作用素が有限階作用素の極限に一致することを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト性の保存</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">代数的な性質</h2>
+            <p className="leading-relaxed">まず、和と合成を調べます。</p>
 
-            <p>
-                コンパクト作用素は、有界作用素と合成してもコンパクトなままです。これは代数学における「イデアル（部分環が吸収する性質）」に似ています。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 9.2-1">
-                <p>
-                    <InlineMath math="K" /> をコンパクト作用素、<InlineMath math="A" /> を通常の有界線形作用素とする。<br />
-                    このとき、これらの合成 <InlineMath math="AK" /> および <InlineMath math="KA" /> はいずれもコンパクト作用素である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 9.2-1 (イデアル性)">
+                <p><InlineMath math="X, Y, Z, W" /> をバナッハ空間とする。</p>
+                <p>(1) <InlineMath math="K(X,Y)" /> はベクトル空間である。</p>
+                <p>(2) <InlineMath math="A \in B(W,X)" />、<InlineMath math="T \in K(X,Y)" />、<InlineMath math="B \in B(Y,Z)" /> ならば <InlineMath math="BTA \in K(W,Z)" /> である。</p>
             </ContentBox>
 
-            <p>
-                コンパクト作用素が「収束部分列を生成する」という性質を利用することで、他の作用素と合成してもその性質が失われないことが示されます。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1) <InlineMath math="AK" /> のコンパクト性：<br />
-                    有界列 <InlineMath math="\{x_n\}" /> をとる。<InlineMath math="K" /> がコンパクトであるため、像列 <InlineMath math="\{Kx_n\}" /> は収束する部分列 <InlineMath math="\{Kx_{n_k}\}" /> を持つ。<br />
-                    <InlineMath math="A" /> は連続であるから、収束列を収束列に写す。したがって部分列の像 <InlineMath math="A(Kx_{n_k})" /> は収束する。よって <InlineMath math="AK" /> はコンパクト作用素である。
-                </p>
-                <p>
-                    (2) <InlineMath math="KA" /> のコンパクト性：<br />
-                    有界列 <InlineMath math="\{x_n\}" /> をとる。<InlineMath math="A" /> は有界作用素なので、<InlineMath math="\{Ax_n\}" /> もまた有界列になる。<br />
-                    <InlineMath math="K" /> はコンパクト作用素なので、有界列 <InlineMath math="\{Ax_n\}" /> の像列 <InlineMath math="K(Ax_n)" /> は収束する部分列を持つ。よって <InlineMath math="KA" /> はコンパクト作用素である。
-                </p>
+                <p>(1) 有界列に対し、まず <InlineMath math="Sx_n" /> が収束する部分列をとり、さらにその中から <InlineMath math="Tx_n" /> が収束する部分列をとれば、<InlineMath math="(S+T)x_n" /> も収束する。定数倍は明らかである。(2) <InlineMath math="(x_n)" /> が有界ならば <InlineMath math="(Ax_n)" /> も有界で、<InlineMath math="TAx_n" /> は収束部分列をもつ。<InlineMath math="B" /> は連続なので <InlineMath math="BTAx_n" /> もその部分列で収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">したがって、<InlineMath math="K(X)" /> は <InlineMath math="B(X)" /> の両側イデアルです。ここから、無限次元ではコンパクト作用素は有界な逆をもてないことがわかります。</p>
 
-            <p>
-                さらに、有界作用素に対する随伴作用素（前章）の性質から、コンパクト性は随伴をとる操作に対しても保存されることがわかっています。
-            </p>
-
-            <ContentBox type="theorem" title="Proposition 9.2-2 (シャウダーの定理)">
-                <p>
-                    バナッハ空間上で、有界線形作用素 <InlineMath math="K" /> がコンパクト作用素であることと、その随伴作用素 <InlineMath math="K^*" /> がコンパクト作用素であることは同値である。
-                </p>
+            <ContentBox type="corollary" title="Corollary 9.2-1 (逆をもたないこと)">
+                <p><InlineMath math="\dim X = \infty" /> で <InlineMath math="T \in K(X)" /> ならば、<InlineMath math="T" /> は有界な逆をもたない。</p>
             </ContentBox>
 
-            <p>
-                この美しい定理は、弱収束と強収束の関係性（コンパクト作用素は弱収束を強収束に変換する）を用いることでスマートに証明されます。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ヒルベルト空間上の場合で証明の概略を示す。<br />
-                    <InlineMath math="K" /> がコンパクト作用素であるとする。有界列 <InlineMath math="\{y_n\}" /> の像 <InlineMath math="\{K^* y_n\}" /> が収束する部分列を持つことを示せばよい。<br />
-                    ヒルベルト空間では有界列は弱収束する部分列を持つ（バナッハ-アラオグルの定理）ため、必要なら部分列を取り直して <InlineMath math="y_n \xrightarrow{w} y" /> とできる。このとき <InlineMath math="z_n = y_n - y" /> とおくと <InlineMath math="z_n \xrightarrow{w} 0" /> であり、<InlineMath math="K^* z_n \to 0" />（強収束）を示せば十分である。<br />
-                    内積を用いてノルムの2乗を評価する。
-                </p>
-                <BlockMath math="\begin{aligned} \|K^* z_n\|^2 &= \langle K^* z_n, K^* z_n \rangle \\ &= \langle K K^* z_n, z_n \rangle \end{aligned}" />
-                <p>
-                    ここで <InlineMath math="KK^*" /> も Proposition 9.2-1 よりコンパクト作用素である。弱収束列を強収束列に写す性質（コンパクト作用素は弱収束を強収束に強める性質）を利用することで、<InlineMath math="KK^* z_n \to 0" /> が言え、結果として <InlineMath math="\|K^* z_n\| \to 0" /> となる。逆も <InlineMath math="K^{**} = K" /> より直ちに従う。
-                </p>
+                <p><InlineMath math="T^{-1} \in B(X)" /> ならば <InlineMath math="I = T^{-1}T \in K(X)" /> となり、Example 9.1-2 に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -76,90 +39,80 @@ export default function PropertiesOfCompactOperators() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限ランク近似</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">極限についての閉性</h2>
+            <p className="leading-relaxed">コンパクト性は、ノルム収束の極限で保たれます。</p>
 
-            <p>
-                コンパクト作用素とは、実質的にどのようなものか。ヒルベルト空間においては、「極限をとれば有限ランク作用素になるもの」と完全に特徴づけることができます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 9.2-1">
-                <p>
-                    ヒルベルト空間 <InlineMath math="H" /> 上の有界線形作用素 <InlineMath math="K" /> がコンパクト作用素であるための必要十分条件は、有限ランク作用素の列 <InlineMath math="\{F_n\}" /> で <InlineMath math="K" /> に作用素ノルムで収束する（一様収束する）ものが存在することである。
-                </p>
-                <BlockMath math="\lim_{n \to \infty} \|K - F_n\| = 0" />
+            <ContentBox type="theorem" title="Theorem 9.2-2 (ノルム極限のコンパクト性)">
+                <p><InlineMath math="T_n \in K(X,Y)" />、<InlineMath math="\|T_n - T\| \to 0" /> ならば <InlineMath math="T \in K(X,Y)" /> である。</p>
             </ContentBox>
 
-            <p>
-                この強力な特徴づけは、ヒルベルト空間における直交射影の性質を極限に適用することで証明可能です。
-            </p>
-
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (<InlineMath math="\Leftarrow" />) 有限ランク作用素はコンパクト作用素であり（Proposition 9.1-1）、コンパクト作用素全体の集合は作用素ノルム位相で閉集合になる（有界列を対角線論法で処理することで証明可能）ため、一様収束極限もコンパクトになる。
-                </p>
-                <p>
-                    (<InlineMath math="\Rightarrow" />) <InlineMath math="H" /> が可分な場合を考える（一般でも成り立つ）。<InlineMath math="H" /> の正規直交基底を <InlineMath math="\{e_n\}" /> とし、部分空間 <InlineMath math="V_N = \mathrm{span}\{e_1, \dots, e_N\}" /> への直交射影を <InlineMath math="P_N" /> とする。<br />
-                    作用素を <InlineMath math="F_N = P_N K" /> で定義する。<InlineMath math="P_N" /> の像空間が有限次元なので <InlineMath math="F_N" /> は有限ランク作用素である。<br />
-                    もし <InlineMath math="\|K - P_N K\|" /> が <InlineMath math="0" /> に収束しないと仮定すると、ある定数 <InlineMath math="\varepsilon > 0" /> と点列 <InlineMath math="\{x_N\}" /> (<InlineMath math="\|x_N\| = 1" />) が存在して、
-                </p>
-                <BlockMath math="\|Kx_N - P_N Kx_N\| \geq \varepsilon" />
-                <p>
-                    となる。<InlineMath math="K" /> はコンパクトなので、<InlineMath math="y_N = Kx_N" /> は収束する部分列を持つ。極限を <InlineMath math="y" /> とすると、<InlineMath math="\|y - P_N y\| \to 0" /> となるはずである（基底の完全性による射影の強収束性）。<br />
-                    これを組み合わせると
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \|Kx_N - P_N Kx_N\| &= \|(I - P_N)y_N\| \\
-                    &\leq \|(I - P_N)(y_N - y)\| + \|(I - P_N)y\| \\
-                    &\leq \|y_N - y\| + \|(I - P_N)y\|
-                \end{aligned}" />
-                <p>
-                    右辺の2項はいずれも <InlineMath math="N \to \infty" /> （部分列として）で <InlineMath math="0" /> に収束するため、<InlineMath math="\varepsilon > 0" /> と矛盾する。したがって <InlineMath math="\|K - P_N K\| \to 0" /> が成り立つ。
-                </p>
+                <p><InlineMath math="(x_k)" /> を <InlineMath math="\|x_k\| \le 1" /> の列とする。対角線論法により、すべての <InlineMath math="n" /> について <InlineMath math="(T_nx_k)_k" /> が収束するような部分列 <InlineMath math="(x_{k_j})" /> がとれる。このとき</p>
+                <BlockMath math="\begin{aligned} \|Tx_{k_i} - Tx_{k_j}\| &\le 2\|T - T_n\| \\ &\quad + \|T_nx_{k_i} - T_nx_{k_j}\| \end{aligned}" />
+                <p>である。<InlineMath math="n" /> を大きく固定してから <InlineMath math="i, j" /> を大きくすれば右辺はいくらでも小さくなるので、<InlineMath math="(Tx_{k_j})" /> はコーシー列である。<InlineMath math="Y" /> は完備なので収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">強収束の極限では、コンパクト性は保たれません。</p>
 
-            <p>
-                この定理が実際にどのように機能するかを、減衰する対角作用素の例で確認してみましょう。
-            </p>
+            <ContentBox type="example" title="Example 9.2-1 (強収束では不十分)">
+                <p><InlineMath math="\ell^2" /> の打ち切り射影 <InlineMath math="P_n" /> は有限階で <InlineMath math="P_n \to I" /> と強収束するが、<InlineMath math="I" /> はコンパクトでない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">対角作用素に戻ります。</p>
 
-            <ContentBox type="example" title="Example 9.2-1">
-                <p>
-                    前節 Example 9.1-3 の対角作用素 <InlineMath math="T(x_n) = (x_n/n)" /> と、その近似 <InlineMath math="T_N(x_n) = (x_1, x_2/2, \dots, x_N/N, 0, \dots)" /> を再度考えます。<br />
-                    差の作用素 <InlineMath math="T - T_N" /> は、最初の <InlineMath math="N" /> 個が0で、それ以降が <InlineMath math="(0, \dots, 0, x_{N+1}/(N+1), \dots)" /> となる作用素です。
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \|(T - T_N)x\|^2 &= \sum_{n=N+1}^\infty \frac{|x_n|^2}{n^2} \\
-                    &\leq \frac{1}{(N+1)^2} \sum_{n=N+1}^\infty |x_n|^2 \\
-                    &\leq \frac{1}{(N+1)^2} \|x\|^2
-                \end{aligned}" />
-                <p>
-                    したがって、作用素ノルムは <InlineMath math="\|T - T_N\| = 1/(N+1)" /> となります。<br />
-                    <InlineMath math="N \to \infty" /> で作用素ノルムが <InlineMath math="0" /> に収束するため、<InlineMath math="T" /> は有限ランク作用素 <InlineMath math="T_N" /> の様々収束極限であり、コンパクト作用素であることが確認できました。
-                </p>
+            <ContentBox type="example" title="Example 9.2-2 (対角作用素の打ち切り)">
+                <p><InlineMath math="d_n \to 0" /> の対角作用素 <InlineMath math="D" /> に対し、<InlineMath math="D_N = DP_N" /> は有限階で <InlineMath math="\displaystyle \|D - D_N\| = \sup_{n>N}|d_n| \to 0" /> である。よって <InlineMath math="D" /> はコンパクトである。</p>
             </ContentBox>
 
-            <p>
-                コンパクト作用素全体の集合について、本節で示された「吸収する性質」は、より高次な代数構造の研究へとつながります。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="ヒルベルト空間上の表現とイデアル">
-                <p>
-                    ヒルベルト空間上のコンパクト作用素全体の集合は通常 <InlineMath math="\mathcal{K}(H)" /> と書かれます。Proposition 9.2-1 は、任意の有界作用素 <InlineMath math="A \in B(H)" /> と <InlineMath math="K \in \mathcal{K}(H)" /> について <InlineMath math="AK, KA \in \mathcal{K}(H)" /> であること、すなわち <InlineMath math="\mathcal{K}(H)" /> が <InlineMath math="B(H)" /> の<b>両側イデアル</b>をなすことを意味しています。<br />
-                    この事実は、作用素のなす代数的構造（C*-環などの作用素環論）において、行列における商環の概念を無限次元へ拡張する際に決定的な役割を果たします。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">有限階作用素による近似</h2>
+            <p className="leading-relaxed">ヒルベルト空間では、逆に、すべてのコンパクト作用素が有限階作用素で近似できます。</p>
+
+            <ContentBox type="theorem" title="Theorem 9.2-3 (有限階近似)">
+                <p><InlineMath math="H" /> をヒルベルト空間、<InlineMath math="T \in K(X,H)" /> とする。有限階作用素 <InlineMath math="T_n" /> で <InlineMath math="\|T_n - T\| \to 0" /> となるものがある。</p>
             </ContentBox>
 
-            <p>
-                コンパクト作用素が満たす強力な保存則や近似定理について、要点をまとめます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="\overline{T(B_X)}" /> はコンパクトなので全有界で、<InlineMath math="y_1, \ldots, y_N" /> を中心とする半径 <InlineMath math="\varepsilon" /> の球で覆える。<InlineMath math="P" /> を <InlineMath math="y_1, \ldots, y_N" /> の張る有限次元部分空間への直交射影とする。<InlineMath math="x \in B_X" /> に対し <InlineMath math="\|Tx - y_i\| < \varepsilon" /> となる <InlineMath math="i" /> をとると、<InlineMath math="Py_i = y_i" /> と最近傍性より</p>
+                <BlockMath math="\|Tx - PTx\| \le \|Tx - y_i\| < \varepsilon" />
+                <p>である。よって <InlineMath math="\|T - PT\| \le \varepsilon" /> となる。<InlineMath math="PT" /> は有限階である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="K(H)" /> は、有限階作用素全体の閉包であることになります。この近似を使うと、随伴もコンパクトであることがわかります。</p>
+
+            <ContentBox type="theorem" title="Theorem 9.2-4 (シャウダーの定理)">
+                <p><InlineMath math="T \in B(X,Y)" /> がコンパクトであることは、双対作用素 <InlineMath math="T^\ast \in B(Y^\ast, X^\ast)" /> がコンパクトであることと同値である。ヒルベルト空間の随伴作用素についても同じことが成り立つ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T" /> がコンパクトとする。<InlineMath math="g_n \in Y^\ast" />、<InlineMath math="\|g_n\| \le 1" /> をとる。<InlineMath math="L = \overline{T(B_X)}" /> はコンパクト距離空間で、<InlineMath math="g_n|_L" /> は一様有界かつ同程度連続（定数 <InlineMath math="1" /> のリプシッツ）である。アスコリ＝アルツェラの定理より部分列が <InlineMath math="L" /> 上一様収束する。</p>
+                <BlockMath math="\|T^\ast g_n - T^\ast g_m\| = \sup_{y \in L}|g_n(y) - g_m(y)|" />
+                <p>なので、その部分列の <InlineMath math="T^\ast g_n" /> はコーシー列である。逆に <InlineMath math="T^\ast" /> がコンパクトならば、前半より <InlineMath math="T^{\ast\ast}" /> もコンパクトで、<InlineMath math="J_YT = T^{\ast\ast}J_X" />（Theorem 5.5-1 の関係）と <InlineMath math="J_Y" /> が等長であることから <InlineMath math="T" /> はコンパクトである。ヒルベルト空間の場合は、リースの対応が等長な全単射なので、同じ結論になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">随伴との関係をもう1つ確かめておきます。</p>
+
+            <ContentBox type="example" title="Example 9.2-3 (T*T とコンパクト性)">
+                <p>ヒルベルト空間で <InlineMath math="T" /> がコンパクトであることは <InlineMath math="T^\ast T" /> がコンパクトであることと同値である。必要性はイデアル性による。十分性は、<InlineMath math="x_n \rightharpoonup 0" /> に対し <InlineMath math="\|Tx_n\|^2 = \langle T^\ast Tx_n, x_n\rangle \to 0" /> となることと Corollary 9.1-1 による。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="近似問題">
+                <p>一般のバナッハ空間でコンパクト作用素が有限階作用素で近似できるかは、長く未解決の問題でした。1973年にエンフロが、近似できないコンパクト作用素をもつ可分な反射的バナッハ空間を構成して、否定的に解決しました。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>コンパクト作用素は、他の有界作用素と合成しても、随伴をとってもコンパクト性を失わない。</li>
-                    <li>ヒルベルト空間におけるコンパクト作用素は、有限次元に像を持つ「有限ランク作用素」で作用素ノルムの意味でいくらでも近似できる。</li>
-                    <li>この事実により、コンパクト作用素は実質的に「ほとんど有限次元のような作用素」として扱うことができる。</li>
+                    <li>コンパクト作用素は <InlineMath math="B(X)" /> の両側イデアルをなし、無限次元では有界な逆をもたない（Theorem 9.2-1、Corollary 9.2-1）。</li>
+                    <li>ノルム極限はコンパクトで、ヒルベルト空間値なら有限階で近似できる（Theorem 9.2-2、Theorem 9.2-3）。</li>
+                    <li>双対作用素、随伴作用素もコンパクトになる（Theorem 9.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

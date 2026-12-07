@@ -92,11 +92,19 @@ export default function Exercises1_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p>曲線 <InlineMath math="y = \cosh x" />（<InlineMath math="0 \leq x \leq 1" />）を <InlineMath math="x" /> 軸の周りに回転してできる曲面の面積を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\sqrt{1 + \sinh^2 x} = \cosh x" /> なので、Definition 3.7-1 より次を得る。</p>
+                        <BlockMath math="\begin{aligned} S &= 2\pi \int_0^1 \cosh^2 x\, dx \\ &= \pi \int_0^1 (\cosh 2x + 1)\, dx \\ &= \pi \left( \frac{\sinh 2}{2} + 1 \right) \end{aligned}" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p>部分積分を 2 回用いて、次の等式を示せ。</p>
                     <BlockMath math="\int e^x\cos x\,dx = \frac{e^x(\sin x + \cos x)}{2} + C" />
                     <ExerciseSolution>
@@ -109,7 +117,7 @@ export default function Exercises1_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p><InlineMath math="0" /> 以上の整数 <InlineMath math="n" /> について <InlineMath math="\displaystyle I_n = \\int_0^{\pi/2} \sin^n x\,dx" /> とおく。<InlineMath math="n \geq 2" /> のとき</p>
                     <BlockMath math="I_n = \frac{n - 1}{n}I_{n-2}" />
                     <p className="mt-2">が成り立つことを示せ。さらに、これを用いて <InlineMath math="I_4" /> を求めよ。</p>
@@ -126,7 +134,7 @@ export default function Exercises1_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p><InlineMath math="\displaystyle F(x) = \\int_x^{2x} e^{-t^2}\,dt" /> について、<InlineMath math="F'(x) = 2e^{-4x^2} - e^{-x^2}" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\displaystyle G(x) = \int_0^x e^{-t^2}\,dt" /> とおく。<InlineMath math="e^{-t^2}" /> は連続なので、第 1 基本定理（Theorem 3.3-1）より <InlineMath math="G'(x) = e^{-x^2}" /> である。</p>
@@ -139,6 +147,16 @@ export default function Exercises1_2_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p>直角をはさむ2辺の長さが <InlineMath math="p, q" /> の直角三角形を、長さ <InlineMath math="p" /> の辺を軸として回転すると円錐ができる。三角形の重心が軸から <InlineMath math="q/3" /> の距離にあることを、回転体の体積を用いて示せ。</p>
+                    <ExerciseSolution>
+                        <p>軸を <InlineMath math="x" /> 軸にとる。回転体は底面の半径 <InlineMath math="q" />、高さ <InlineMath math="p" /> の円錐なので、体積は <InlineMath math="V = \pi q^2 p / 3" /> である。三角形の面積は <InlineMath math="A = pq/2" /> である。</p>
+                        <p>Theorem 3.7-1 (1) より <InlineMath math="V = A \cdot 2\pi \bar{y}" /> が成り立つ。よって次を得る。</p>
+                        <BlockMath math="\bar{y} = \frac{V}{2\pi A} = \frac{\pi q^2 p / 3}{\pi p q} = \frac{q}{3}" />
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

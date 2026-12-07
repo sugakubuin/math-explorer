@@ -89,11 +89,19 @@ export default function Exercises3_6_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={8}>
+                    <p><InlineMath math="-u'' = x" />、<InlineMath math="u(0) = u(1) = 0" /> に対し、基底 <InlineMath math="\varphi = x(1-x)" /> だけを用いたリッツ近似を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\displaystyle a(\varphi, \varphi) = \int_0^1 (1 - 2x)^2 dx = 1/3" />、<InlineMath math="\displaystyle b = \int_0^1 x \cdot x(1-x)\, dx = 1/12" /> である。Theorem 8.4-2 (1) より <InlineMath math="s/3 = 1/12" />、<InlineMath math="s = 1/4" /> である。</p>
+                        <p>よって近似解は <InlineMath math="u_1 = x(1-x)/4" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="8" number={8}>
+                <ExerciseProblem chapterId="8" number={9}>
                     <p><InlineMath math="\Omega" /> を、区分的に滑らかな境界をもつ有界領域とする。<InlineMath math="f \in C(\bar{\Omega})" />、<InlineMath math="g \in C(\partial\Omega)" /> とし、<InlineMath math="u_1, u_2 \in C^2(\bar{\Omega})" /> がともに <InlineMath math="-\Delta u = f" />（<InlineMath math="\Omega" /> 内）、<InlineMath math="u = g" />（<InlineMath math="\partial\Omega" /> 上）を満たすならば、<InlineMath math="u_1 = u_2" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="w = u_1 - u_2 \in C^2(\bar{\Omega})" /> とおくと、<InlineMath math="\Omega" /> で <InlineMath math="\Delta w = 0" />、<InlineMath math="\partial\Omega" /> 上で <InlineMath math="w = 0" /> である。<InlineMath math="\mathrm{div}(w\nabla w) = |\nabla w|^2 + w\Delta w" /> に発散定理を使うと</p>
@@ -103,7 +111,7 @@ export default function Exercises3_6_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={9}>
+                <ExerciseProblem chapterId="8" number={10}>
                     <p><InlineMath math="\Omega \subset \mathbb{R}^2" /> を、区分的に滑らかな境界をもつ有界領域とし、<InlineMath math="\displaystyle A[v] = \int_\Omega\sqrt{1 + |\nabla v|^2}\,dx" /> とする。<InlineMath math="u_0 = ax + by + c" /> とし、<InlineMath math="v \in C^1(\bar{\Omega})" /> が <InlineMath math="\partial\Omega" /> 上で <InlineMath math="v = u_0" /> を満たすならば <InlineMath math="A[v] \ge A[u_0]" /> であり、等号は <InlineMath math="v = u_0" /> のときに限ることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（狭義凸性）</b> <InlineMath math="\phi(p) = \sqrt{1 + |p|^2}" />（<InlineMath math="p \in \mathbb{R}^2" />）のヘッセ行列は</p>
@@ -119,7 +127,7 @@ export default function Exercises3_6_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={10}>
+                <ExerciseProblem chapterId="8" number={11}>
                     <p><InlineMath math="L > 0" />、<InlineMath math="f \in C[0, L]" /> とし、<InlineMath math="u \in C^2[0, L]" /> は <InlineMath math="-u'' = f" />、<InlineMath math="u(0) = u(L) = 0" /> を満たすとする。次を証明せよ。</p>
                     <p>(1) <InlineMath math="u(0) = 0" /> を満たす任意の <InlineMath math="v \in C^1[0, L]" /> について <InlineMath math="\displaystyle \int_0^Lv^2\,dx \le \frac{L^2}{2}\int_0^Lv'^2\,dx" /> である。</p>
                     <p>(2) <InlineMath math="\displaystyle \int_0^Lu'^2\,dx \le \frac{L^2}{2}\int_0^Lf^2\,dx" /> である。</p>
@@ -136,6 +144,16 @@ export default function Exercises3_6_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={12}>
+                    <p>リッツ近似 <InlineMath math="u_n" /> は、すべての <InlineMath math="v \in V_n" /> に対して <InlineMath math="a(u - u_n, v) = 0" /> を満たすこと（ガレルキン直交性）を示し、これを用いて <InlineMath math="\| u \|_a^2 = \| u_n \|_a^2 + \| u - u_n \|_a^2" /> を証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>Theorem 8.4-2 (1) より、各 <InlineMath math="i" /> で <InlineMath math="a(u_n, \varphi_i) = \int f \varphi_i" /> である。一方、解 <InlineMath math="u" /> は部分積分により <InlineMath math="a(u, \varphi_i) = \int f \varphi_i" /> を満たす。引くと <InlineMath math="a(u - u_n, \varphi_i) = 0" /> となり、線形性から任意の <InlineMath math="v \in V_n" /> で成り立つ。</p>
+                        <p><InlineMath math="u_n \in V_n" /> なので <InlineMath math="a(u - u_n, u_n) = 0" /> である。<InlineMath math="u = u_n + (u - u_n)" /> として展開すると、次を得る。</p>
+                        <BlockMath math="a(u, u) = a(u_n, u_n) + a(u - u_n, u - u_n)" />
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

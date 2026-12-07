@@ -29,7 +29,7 @@ export default function Exercises2_1_Chapter6() {
                 <ExerciseProblem chapterId="6" number={3}>
                     <p>冪零行列の定義を述べよ。また、零でない冪零行列は対角化可能でないことを、<InlineMath math="N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> を例に説明せよ。</p>
                     <ExerciseSolution>
-                        <p>ある正の整数 <InlineMath math="k" /> について <InlineMath math="N^k = O" /> となる正方行列 <InlineMath math="N" /> を冪零行列という。零でない冪零行列は対角化可能でない（Proposition 6.3-1）。</p>
+                        <p>ある正の整数 <InlineMath math="k" /> について <InlineMath math="N^k = O" /> となる正方行列 <InlineMath math="N" /> を冪零行列という。零でない冪零行列は対角化可能でない（Proposition 6.4-1）。</p>
                         <p className="mt-2">与えられた <InlineMath math="N" /> は <InlineMath math="N^2 = O" /> をみたす。特性多項式は <InlineMath math="t^2" /> なので固有値は <InlineMath math="0" /> だけである。もし <InlineMath math="P^{-1}NP = D" /> と対角化できたとすると、<InlineMath math="D" /> の対角成分は固有値なので <InlineMath math="D = O" /> であり、<InlineMath math="N = PDP^{-1} = O" /> となって <InlineMath math="N \neq O" /> に反する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -82,11 +82,20 @@ export default function Exercises2_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={8}>
+                    <p>次の2つの行列が可換であることを確かめ、同時対角化する基底を求めよ。</p>
+                    <BlockMath math="\begin{aligned} A &= \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}, \\ B &= \begin{pmatrix} 0 & 3 \\ 3 & 0 \end{pmatrix} \end{aligned}" />
+                    <ExerciseSolution>
+                        <p><InlineMath math="B = 3J" />、<InlineMath math="A = I + 2J" />（<InlineMath math="J" /> は非対角成分が <InlineMath math="1" />、対角成分が <InlineMath math="0" /> の行列）なので <InlineMath math="AB = BA" /> である。</p>
+                        <p><InlineMath math="J" /> の固有ベクトルは <InlineMath math="(1, 1)" />（固有値 <InlineMath math="1" />）と <InlineMath math="(1, -1)" />（固有値 <InlineMath math="-1" />）である。この基底で <InlineMath math="A" /> は <InlineMath math="\mathrm{diag}(3, -1)" />、<InlineMath math="B" /> は <InlineMath math="\mathrm{diag}(3, -3)" /> になる。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="6" number={8}>
+                <ExerciseProblem chapterId="6" number={9}>
                     <p>対角化可能な正方行列 <InlineMath math="A" /> の固有値が <InlineMath math="\lambda" /> ただ一つであるならば、<InlineMath math="A = \lambda I" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="A" /> は対角化可能なので、正則行列 <InlineMath math="P" /> と対角行列 <InlineMath math="D" /> で <InlineMath math="P^{-1}AP = D" /> となる（Definition 6.1-1）。<InlineMath math="D" /> の対角成分は <InlineMath math="A" /> の固有値であり、固有値は <InlineMath math="\lambda" /> だけなので <InlineMath math="D = \lambda I" /> である。よって</p>
@@ -97,7 +106,7 @@ export default function Exercises2_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={9}>
+                <ExerciseProblem chapterId="6" number={10}>
                     <p><InlineMath math="A" /> が対角化可能ならば、転置 <InlineMath math="A^T" /> と、正の整数 <InlineMath math="k" /> に対する <InlineMath math="A^k" /> も対角化可能であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P^{-1}AP = D" />（<InlineMath math="D" /> は対角行列）とする（Definition 6.1-1）。</p>
@@ -107,7 +116,7 @@ export default function Exercises2_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="6" number={10}>
+                <ExerciseProblem chapterId="6" number={11}>
                     <p><InlineMath math="A" /> を対角化可能な正方行列とし、その固有値はすべて <InlineMath math="0" /> または <InlineMath math="1" /> であるとする。このとき <InlineMath math="A^2 = A" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P^{-1}AP = D" /> とすると、<InlineMath math="D" /> の対角成分は <InlineMath math="A" /> の固有値なので、各対角成分 <InlineMath math="d" /> は <InlineMath math="0" /> または <InlineMath math="1" /> であり、<InlineMath math="d^2 = d" /> をみたす。よって <InlineMath math="D^2 = D" /> である。Proposition 6.2-1 より</p>
@@ -118,6 +127,15 @@ export default function Exercises2_1_Chapter6() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="6" number={12}>
+                    <p><InlineMath math="n" /> 次行列 <InlineMath math="A" /> が相異なる <InlineMath math="n" /> 個の固有値をもち、<InlineMath math="AB = BA" /> であるとする。このとき <InlineMath math="B" /> は <InlineMath math="A" /> と同じ基底で対角化され、さらに <InlineMath math="B = p(A)" /> となる多項式 <InlineMath math="p" /> が存在することを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="A" /> の固有値を <InlineMath math="\lambda_1, \ldots, \lambda_n" />、固有ベクトルを <InlineMath math="\mathbf{x}_i" /> とする。各固有空間は1次元である。Lemma 6.3-1 より <InlineMath math="B \mathbf{x}_i" /> は同じ固有空間に入るので、<InlineMath math="B \mathbf{x}_i = \mu_i \mathbf{x}_i" /> となる。よって <InlineMath math="B" /> も基底 <InlineMath math="\mathbf{x}_1, \ldots, \mathbf{x}_n" /> で対角化される。</p>
+                        <p>固有値は相異なるので、ラグランジュ補間により <InlineMath math="p(\lambda_i) = \mu_i" /> となる <InlineMath math="n - 1" /> 次以下の多項式 <InlineMath math="p" /> がある。このとき <InlineMath math="p(A) \mathbf{x}_i = p(\lambda_i) \mathbf{x}_i = B \mathbf{x}_i" /> が基底のすべての元で成り立つ。よって <InlineMath math="B = p(A)" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

@@ -75,11 +75,20 @@ export default function Exercises3_7_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={8}>
+                    <p><InlineMath math="P(X = k) = (1-p)^k p" />（<InlineMath math="k = 0, 1, 2, \ldots" />、<InlineMath math="0 < p < 1" />）とする。<InlineMath math="X" /> の確率母関数と期待値を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Definition 7.5-1 より、等比級数を計算する。</p>
+                        <BlockMath math="G(s) = \sum_{k=0}^{\infty} p (1-p)^k s^k = \frac{p}{1 - (1-p)s}" />
+                        <p>微分すると <InlineMath math="G'(s) = p(1-p)/(1 - (1-p)s)^2" /> である。Theorem 7.5-1 (2) より <InlineMath math="E[X] = G'(1) = (1-p)/p" /> となる。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="7" number={8}>
+                <ExerciseProblem chapterId="7" number={9}>
                     <p><InlineMath math="\varphi" /> がある確率変数の特性関数なら、<InlineMath math="|\varphi|^2" /> と <InlineMath math="\mathrm{Re}\,\varphi" /> も特性関数であることを示せ。ただし、与えられた分布をもつ独立な確率変数が積空間上に構成できることは用いてよい。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="X" /> の特性関数を <InlineMath math="\varphi" /> とする。</p>
@@ -93,7 +102,7 @@ export default function Exercises3_7_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={9}>
+                <ExerciseProblem chapterId="7" number={10}>
                     <p>ある <InlineMath math="t_0 \ne 0" /> で <InlineMath math="|\varphi_X(t_0)| = 1" /> となるなら、ある実数 <InlineMath math="a" /> について、<InlineMath math="X" /> はほとんど確実に格子 <InlineMath math="\{a + 2\pi k/t_0 : k \in \mathbb{Z}\}" /> に値をとることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varphi_X(t_0) = e^{i\theta}" />（<InlineMath math="\theta" /> は実数）と書く。<InlineMath math="E[e^{i(t_0X - \theta)}] = e^{-i\theta}\varphi_X(t_0) = 1" /> の実部をとると</p>
@@ -103,7 +112,7 @@ export default function Exercises3_7_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={10}>
+                <ExerciseProblem chapterId="7" number={11}>
                     <p><InlineMath math="X_n \xrightarrow{d} X" /> で、実数列 <InlineMath math="a_n \to a" />、<InlineMath math="b_n \to b" /> とする。特性関数を用いて <InlineMath math="a_nX_n + b_n \xrightarrow{d} aX + b" /> を示せ。</p>
                     <ExerciseSolution>
                         <p>まず <InlineMath math="\{X_n\}" /> がタイトであることを示す。<InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="\pm M" /> が <InlineMath math="F_X" /> の連続点で <InlineMath math="1 - F_X(M) + F_X(-M) < \varepsilon" /> となる <InlineMath math="M" /> をとると、分布収束より十分大きい <InlineMath math="n" /> では <InlineMath math="P(|X_n| > M) \le 1 - F_n(M) + F_n(-M) < 2\varepsilon" /> である。残りの有限個も含めて <InlineMath math="M" /> を大きくとり直せばよい。</p>
@@ -116,6 +125,17 @@ export default function Exercises3_7_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={12}>
+                    <p>子の数の分布が <InlineMath math="P(\xi = k) = (1-p)^k p" />（<InlineMath math="0 < p < 1" />）であるゴルトン＝ワトソン過程の絶滅確率は、<InlineMath math="p < 1/2" /> のとき <InlineMath math="p/(1-p)" />、<InlineMath math="p \geq 1/2" /> のとき <InlineMath math="1" /> であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>子の数の母関数は <InlineMath math="G(s) = p/(1 - (1-p)s)" /> である。方程式 <InlineMath math="s = G(s)" /> は次と同値である。</p>
+                        <BlockMath math="(1-p) s^2 - s + p = 0" />
+                        <p>左辺は <InlineMath math="(s - 1)((1-p)s - p)" /> と因数分解できるので、解は <InlineMath math="s = 1" /> と <InlineMath math="s = p/(1-p)" /> である。</p>
+                        <p>Theorem 7.5-2 (1) より、絶滅確率は <InlineMath math="[0, 1]" /> の最小の解である。<InlineMath math="p < 1/2" /> ならば <InlineMath math="p/(1-p) < 1" /> なのでこれが答えである。<InlineMath math="p \geq 1/2" /> ならば <InlineMath math="p/(1-p) \geq 1" /> なので、最小の解は <InlineMath math="1" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

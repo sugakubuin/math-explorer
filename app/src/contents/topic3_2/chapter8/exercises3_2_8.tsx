@@ -72,9 +72,9 @@ export default function Exercises3_2_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p><InlineMath math="\mathbb{D}" /> の自己等角写像 <InlineMath math="f" /> で、<InlineMath math="f(i/2) = 0" /> かつ <InlineMath math="f'(i/2) > 0" /> を満たすものを求めよ。（Theorem 8.4-1）</p>
+                    <p><InlineMath math="\mathbb{D}" /> の自己等角写像 <InlineMath math="f" /> で、<InlineMath math="f(i/2) = 0" /> かつ <InlineMath math="f'(i/2) > 0" /> を満たすものを求めよ。（Theorem 8.5-1）</p>
                     <ExerciseSolution>
-                        <p>Theorem 8.4-1 より <InlineMath math="f(z) = e^{i\theta}\frac{z - a}{1 - \overline{a}z}" /> と書け、<InlineMath math="f(i/2) = 0" /> より <InlineMath math="a = i/2" />、<InlineMath math="\overline{a} = -i/2" /> である。Example 8.4-1 と同様に</p>
+                        <p>Theorem 8.5-1 より <InlineMath math="f(z) = e^{i\theta}\frac{z - a}{1 - \overline{a}z}" /> と書け、<InlineMath math="f(i/2) = 0" /> より <InlineMath math="a = i/2" />、<InlineMath math="\overline{a} = -i/2" /> である。Example 8.5-1 と同様に</p>
                         <BlockMath math="\begin{aligned} f'(z) &= e^{i\theta}\frac{1 - |a|^2}{(1 - \overline{a}z)^2}, \\ f'(a) &= \frac{e^{i\theta}}{1 - |a|^2} = \frac{4}{3}e^{i\theta} \end{aligned}" />
                         <p className="mt-2">である（<InlineMath math="1 - \overline{a}a = 1 - |a|^2" /> を用いた）。これが正となるのは <InlineMath math="e^{i\theta} = 1" /> のときに限るので</p>
                         <BlockMath math="f(z) = \frac{z - i/2}{1 + iz/2} = \frac{2z - i}{2 + iz}" />
@@ -82,11 +82,19 @@ export default function Exercises3_2_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={8}>
+                    <p>円 <InlineMath math="|z - 1| = 2" /> に関する、点 <InlineMath math="z = 2" /> の鏡像を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Definition 8.4-1 で <InlineMath math="c = 1" />、<InlineMath math="R = 2" /> とする。</p>
+                        <BlockMath math="z^{\ast} = 1 + \frac{4}{\bar{2} - 1} = 1 + 4 = 5" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="8" number={8}>
+                <ExerciseProblem chapterId="8" number={9}>
                     <p><InlineMath math="a, b, c, d" /> を実数とし、<InlineMath math="ad - bc > 0" /> とする。メビウス変換 <InlineMath math="T(z) = \frac{az + b}{cz + d}" /> は、上半平面 <InlineMath math="H = \{\mathrm{Im}\, z > 0\}" /> を <InlineMath math="H" /> の上へ1対1に写すことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="z \in H" /> とする。<InlineMath math="c \neq 0" /> なら <InlineMath math="-d/c" /> は実数なので <InlineMath math="cz + d \neq 0" /> であり、<InlineMath math="c = 0" /> なら <InlineMath math="d \neq 0" /> なので <InlineMath math="cz + d = d \neq 0" /> である。よって <InlineMath math="T(z) \in \mathbb{C}" /> である。係数が実数であることに注意して計算すると</p>
@@ -99,7 +107,7 @@ export default function Exercises3_2_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={9}>
+                <ExerciseProblem chapterId="8" number={10}>
                     <p>穴あき円板 <InlineMath math="\mathbb{D} \setminus \{0\}" /> と単位円板 <InlineMath math="\mathbb{D}" /> は等角同値でないことを示せ。</p>
                     <ExerciseSolution>
                         <p>等角写像 <InlineMath math="f : \mathbb{D} \setminus \{0\} \to \mathbb{D}" /> があったと仮定する。<InlineMath math="|f| < 1" /> なので <InlineMath math="f" /> は <InlineMath math="0" /> の穴あき円板の上で有界であり、リーマンの除去可能特異点定理（Theorem 6.2-1）より、<InlineMath math="f(0) = w_0" /> と定めて <InlineMath math="f" /> を <InlineMath math="\mathbb{D}" /> 上の正則関数に拡張できる。<InlineMath math="|w_0| \le 1" /> である。もし <InlineMath math="|w_0| = 1" /> なら、<InlineMath math="|f|" /> は <InlineMath math="\mathbb{D}" /> 上の最大値を内部の点 <InlineMath math="0" /> でとるので、最大値原理（Theorem 5.3-1）より <InlineMath math="f" /> は定数となり、単射性に反する。よって <InlineMath math="w_0 \in \mathbb{D}" /> であり、<InlineMath math="f" /> は <InlineMath math="\mathbb{D} \setminus \{0\}" /> から <InlineMath math="\mathbb{D}" /> への全射なので、ある <InlineMath math="z_1 \in \mathbb{D} \setminus \{0\}" /> で <InlineMath math="f(z_1) = w_0" /> となる。</p>
@@ -108,7 +116,7 @@ export default function Exercises3_2_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="8" number={10}>
+                <ExerciseProblem chapterId="8" number={11}>
                     <p>相異なる有限の4点 <InlineMath math="z, z_1, z_2, z_3" /> について、次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="T" /> をメビウス変換とし、<InlineMath math="T(z), T(z_1), T(z_2), T(z_3)" /> がすべて有限であるとき、<InlineMath math="(T(z), T(z_1), T(z_2), T(z_3)) = (z, z_1, z_2, z_3)" /> が成り立つ。</p>
                     <p className="mt-2">(2) <InlineMath math="z" /> が <InlineMath math="z_1, z_2, z_3" /> を通る一般化された円の上にあるための必要十分条件は、複比 <InlineMath math="(z, z_1, z_2, z_3)" /> が実数であることである。</p>
@@ -120,6 +128,16 @@ export default function Exercises3_2_Chapter8() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="8" number={12}>
+                    <p>整関数 <InlineMath math="f" /> が実軸上で実数値をとり、虚軸上で純虚数値をとるとする。このとき <InlineMath math="f" /> は奇関数であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f" /> は実軸上で実数値なので、鏡像の原理と一致の定理より <InlineMath math="f(z) = \overline{f(\bar{z})}" /> が成り立つ。</p>
+                        <p>実数 <InlineMath math="y" /> に対して <InlineMath math="f(iy)" /> は純虚数なので、<InlineMath math="\overline{f(iy)} = -f(iy)" /> である。上の関係で <InlineMath math="z = -iy" /> とすると <InlineMath math="f(-iy) = \overline{f(iy)} = -f(iy)" /> を得る。</p>
+                        <p>よって <InlineMath math="f(-z) = -f(z)" /> が虚軸上で成り立つ。両辺は整関数なので、一致の定理より全平面で成り立つ。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

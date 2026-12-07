@@ -5,105 +5,117 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function LogicalConsequenceAndValidity() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前節では「特定の」構造における真偽を考えました。本節では、どんな構造を持ってきても必ず真になる「妥当式」と、仮定から論理的に必ず導かれる「意味論的帰結」について考えます。これらが述語論理における「真理」の最終的な定義となります。
-            </p>
+            <p className="leading-relaxed">特定の構造での真偽が定義できたので、すべての構造にわたる性質を考えます。「公理を満たすどんな構造でも成り立つ」という関係が論理的帰結であり、数学の定理が公理から従うということの意味論的な定式化です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
             <h2 className="text-2xl font-bold mt-8 mb-6">妥当式と論理的帰結</h2>
+            <p className="leading-relaxed">命題論理のトートロジーにあたる概念を定めます。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 3.3-1 (妥当式)"
-            >
-                <p>
-                    論理式 <InlineMath math="\varphi" /> が、<strong>あらゆるすべての構造 <InlineMath math="\mathcal{M}" /> とすべての付値 <InlineMath math="\sigma" /> に対して充足される</strong>（すなわち常に <InlineMath math="\mathcal{M}, \sigma \models \varphi" /> が成り立つ）とき、<InlineMath math="\varphi" /> を<strong>妥当式（valid formula）</strong>と呼び、
-                    <BlockMath math="\models \varphi" />
-                    と書く。
-                </p>
-                <p>
-                    これは命題論理における「トートロジー（恒真式）」の述語論理版に相当する。
-                </p>
+            <ContentBox type="definition" title="Definition 3.3-1 (妥当式と充足可能性)">
+                <p>すべての構造 <InlineMath math="\mathcal{M}" /> とすべての割り当て <InlineMath math="s" /> で <InlineMath math="\mathcal{M} \models \varphi[s]" /> となる論理式を<b>妥当式（valid formula、恒真式）</b>といい、<InlineMath math="\models \varphi" /> と書く。ある <InlineMath math="\mathcal{M}" /> と <InlineMath math="s" /> で <InlineMath math="\Gamma" /> の全要素が充足されるとき、論理式の集合 <InlineMath math="\Gamma" /> は<b>充足可能（satisfiable）</b>であるという。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 3.3-1 (妥当式の例)"
-            >
-                <p>
-                    以下の論理式は、どんな集合や関数・関係を解釈として選ぼうとも、意味論の定義から必然的に真となるため妥当式である。
-                </p>
-                <ul className="list-disc list-inside space-y-2 mt-2">
-                    <li><strong>反射律：</strong> <InlineMath math="\forall x\,(x = x)" /> <br/><span className="text-sm text-gray-500">（等号は常に「同じ元である」こととして解釈されるため）</span></li>
-                    <li><strong>全称例化：</strong> <InlineMath math="\forall x\,P(x) \to P(c)" /> <br/><span className="text-sm text-gray-500">（「すべての元で <InlineMath math="P" /> が成り立つ」ならば、「特定の元 <InlineMath math="c" /> でも <InlineMath math="P" /> が成り立つ」のは明らか）</span></li>
-                    <li><strong>命題論理的妥当式：</strong> <InlineMath math="\forall x\,P(x) \lor \neg\forall x\,P(x)" /> <br/><span className="text-sm text-gray-500">（排中律の形をしているため、<InlineMath math="P" /> の意味によらず真）</span></li>
-                </ul>
+            <ContentBox type="example" title="Example 3.3-1 (妥当式と妥当でない式)">
+                <p><InlineMath math="\forall x\, (x = x)" /> は妥当式である。<InlineMath math="\exists x\, \exists y\, (x \neq y)" /> は充足可能だが妥当でない。対象領域が1点の構造で偽になるからである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次に、仮定の集合から何が従うかを定めます。</p>
+
+            <ContentBox type="definition" title="Definition 3.3-2 (論理的帰結)">
+                <p>論理式の集合 <InlineMath math="\Gamma" /> の全要素を充足するすべての <InlineMath math="\mathcal{M}, s" /> が <InlineMath math="\varphi" /> も充足するとき、<InlineMath math="\varphi" /> は <InlineMath math="\Gamma" /> の<b>論理的帰結（logical consequence、意味論的帰結）</b>であるといい、<InlineMath math="\Gamma \models \varphi" /> と書く。<InlineMath math="\varphi \models \psi" /> と <InlineMath math="\psi \models \varphi" /> がともに成り立つとき、両者は<b>論理的に同値</b>であるという。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                数学の定理は通常「無条件に真」なわけではなく、「ある公理系（群の公理など）を仮定すれば真」という形をしています。これを表現するのが「論理的帰結」です。
-            </p>
+            <ContentBox type="example" title="Example 3.3-2 (群論の定理)">
+                <p><InlineMath math="T_{\mathrm{grp}}" /> を群の公理系、<InlineMath math="\sigma" /> を「<InlineMath math="\forall x\, (x \cdot x = e)" /> ならば可換」を表す文とする。すべての元が <InlineMath math="x \cdot x = e" /> を満たす群は可換であるから、<InlineMath math="T_{\mathrm{grp}} \models \sigma" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">理論 <InlineMath math="T" /> と文 <InlineMath math="\sigma" /> については、<InlineMath math="T \models \sigma" /> は「<InlineMath math="T" /> のすべてのモデルで <InlineMath math="\sigma" /> が真」という意味です。これは次のように言い換えられます。</p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 3.3-2 (論理的帰結 / 意味論的帰結)"
-            >
-                <p>
-                    <InlineMath math="T" /> を文の集合（理論、公理系）、<InlineMath math="\varphi" /> を文とする。
-                </p>
-                <p>
-                    <InlineMath math="T" /> に含まれるすべての文が真となるような<strong>あらゆる構造 <InlineMath math="\mathcal{M}" /> において、例外なく <InlineMath math="\varphi" /> も真となる</strong>とき、「<InlineMath math="\varphi" /> は <InlineMath math="T" /> の<strong>論理的帰結（logical consequence）</strong>である」または「<InlineMath math="\varphi" /> は <InlineMath math="T" /> から意味論的に導かれる」といい、
-                    <BlockMath math="T \models \varphi" />
-                    と書く。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.3-1 (帰結と充足不可能性)">
+                <p>理論 <InlineMath math="T" /> と文 <InlineMath math="\sigma" /> について、次の2条件は同値である。</p>
+                <p>(1) <InlineMath math="T \models \sigma" /></p>
+                <p>(2) <InlineMath math="T \cup \{\neg\sigma\}" /> はモデルをもたない。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) が成り立てば、<InlineMath math="T" /> のモデルでは <InlineMath math="\sigma" /> が真なので <InlineMath math="\neg\sigma" /> は偽である。よって <InlineMath math="T \cup \{\neg\sigma\}" /> のモデルはない。逆に (1) が成り立たなければ、<InlineMath math="T" /> のモデルで <InlineMath math="\sigma" /> が偽のものがある。これは <InlineMath math="T \cup \{\neg\sigma\}" /> のモデルである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">したがって、帰結でないことを示すには、反例となる構造を一つ作れば十分です。</p>
+
+            <ContentBox type="example" title="Example 3.3-3 (量化子の順序の反例)">
+                <p><InlineMath math="\forall x\, \exists y\, R(x, y)" /> から <InlineMath math="\exists y\, \forall x\, R(x, y)" /> は帰結しない。<InlineMath math="\mathcal{M} = (\mathbb{N}, <)" /> で <InlineMath math="R" /> を <InlineMath math="<" /> と解釈すると、前者は真、後者は偽である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">反例によるモデル理論的論証</h2>
 
-            <p className="leading-relaxed">
-                ある主張 <InlineMath math="\varphi" /> が公理系 <InlineMath math="T" /> から「導かれない（<InlineMath math="T \not\models \varphi" />）」ことを示すにはどうすればよいでしょうか？
-                定義に従えば、「<InlineMath math="T" /> を満たすが、<InlineMath math="\varphi" /> は満たさない」ような具体的な構造（<strong>反例モデル</strong>）を一つ作って見せればよいのです。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本的な妥当式</h2>
+            <p className="leading-relaxed">次の妥当式は、Chapter 4 の証明体系の公理になります。その健全性を、ここで先に確かめておきます。</p>
 
-            <ContentBox
-                type="example"
-                title={<span>Example 3.3-2 (<InlineMath math="T \not\models \varphi" /> の示し方)</span>}
-            >
-                <p>
-                    順序の公理系として、<InlineMath math="T = \{\forall x\,\exists y\,(x < y)\}" /> （上界が存在しない）を考える。
-                    結論として <InlineMath math="\varphi \equiv \exists y\,\forall x\,(x < y)" /> （全体の上界、すなわち最大元が存在する）が <InlineMath math="T" /> から導かれるか（<InlineMath math="T \models \varphi" /> か）を問う。
-                </p>
-                <p>
-                    直感的に導かれないことは明らかだが、これを厳密に証明するには反例モデルを提示する。
-                    構造 <InlineMath math="\mathcal{M} = (\mathbb{Z}, <)" /> （整数全体と通常の大小関係）を考える。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><InlineMath math="\mathcal{M} \models T" /> である。なぜなら、任意の整数 <InlineMath math="x" /> には <InlineMath math="x+1" /> というより大きな整数が存在するからである。</li>
-                    <li><InlineMath math="\mathcal{M} \not\models \varphi" /> である。なぜなら、すべての整数より大きな単一の整数は存在しないからである。</li>
-                </ol>
-                <p>
-                    したがって、「<InlineMath math="T" /> が真で <InlineMath math="\varphi" /> が偽」となる構造が存在したため、定義により <InlineMath math="T \not\models \varphi" /> が証明された。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.3-2 (量化子に関する妥当式)">
+                <p>次の論理式は妥当である。</p>
+                <p>(1) <InlineMath math="t" /> が <InlineMath math="\varphi" /> の <InlineMath math="x" /> に代入可能なとき</p>
+                <BlockMath math="\forall x\, \varphi \to \varphi[t/x]" />
+                <p>(2) <InlineMath math="x \notin \mathrm{FV}(\varphi)" /> のとき</p>
+                <BlockMath math="\forall x\, (\varphi \to \psi) \to (\varphi \to \forall x\, \psi)" />
+                <p>また、<InlineMath math="\models \varphi" /> ならば <InlineMath math="\models \forall x\, \varphi" /> である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="モデル理論の視点"
-            >
-                <p>
-                    「<InlineMath math="T \models \varphi" /> を示すには、抽象的な論証によってすべてのモデルで真であることを示す」のに対し、「<InlineMath math="T \not\models \varphi" /> を示すには、具体的な反例モデルを一つ構成する」という非対称性があります。
-                </p>
-                <p>
-                    この「論理式の反証のために都合のよいモデルを人工的に作り出す」という技法は、数理論理学の主要分野である<strong>モデル理論（model theory）</strong>の核心的なアプローチです。後の章で学ぶ「スコーレムのパラドックス」や「非標準モデル」も、この技法の鮮やかな応用例です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\forall x\, \varphi" /> が <InlineMath math="s" /> で充足されるとする。特に <InlineMath math="a = t^{\mathcal{M}}[s]" /> について <InlineMath math="\varphi" /> は <InlineMath math="s(x \mapsto a)" /> で充足される。代入の補題（Theorem 3.2-2）により、<InlineMath math="\varphi[t/x]" /> は <InlineMath math="s" /> で充足される。</p>
+                <p>(2) 前件 <InlineMath math="\forall x\, (\varphi \to \psi)" /> と <InlineMath math="\varphi" /> が <InlineMath math="s" /> で充足されるとする。任意の <InlineMath math="a" /> について、<InlineMath math="x" /> は <InlineMath math="\varphi" /> で自由でないので、一致の補題により <InlineMath math="\varphi" /> は <InlineMath math="s(x \mapsto a)" /> でも充足される。前件により <InlineMath math="\psi" /> も <InlineMath math="s(x \mapsto a)" /> で充足される。よって <InlineMath math="\forall x\, \psi" /> が充足される。</p>
+                <p>最後の主張は、<InlineMath math="\varphi" /> がすべての割り当てで充足されるなら、<InlineMath math="s(x \mapsto a)" /> でも充足されることによる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">等号についても、次が成り立ちます。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.3-3 (等号に関する妥当式)">
+                <p>次の論理式は妥当である。</p>
+                <p>(1)</p>
+                <BlockMath math="x = x" />
+                <p>(2) <InlineMath math="\varphi" /> を原子論理式とし、<InlineMath math="\varphi'" /> を <InlineMath math="\varphi" /> の中の <InlineMath math="x" /> のいくつかを <InlineMath math="y" /> に置き換えたものとするとき</p>
+                <BlockMath math="x = y \to (\varphi \to \varphi')" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="s(x) = s(x)" /> である。(2) <InlineMath math="s(x) = s(y)" /> とする。<InlineMath math="\varphi" /> と <InlineMath math="\varphi'" /> に現れる項は、対応する位置で <InlineMath math="x" /> が <InlineMath math="y" /> に代わっただけなので、項の帰納法により値が一致する。原子論理式の充足は項の値だけで決まるので、<InlineMath math="\varphi" /> が充足されれば <InlineMath math="\varphi'" /> も充足される。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">(1) と (2) から、等号の対称律と推移律も導かれます。このように、少数の妥当な図式から多くの妥当式が得られます。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.3-4 (量化子の双対性と束縛変数の付け替え)">
+                <p>次の論理的同値が成り立つ。</p>
+                <p>(1)</p>
+                <BlockMath math="\neg\forall x\, \varphi \ \text{と}\ \exists x\, \neg\varphi" />
+                <p>(2) <InlineMath math="y" /> が <InlineMath math="\varphi" /> に現れないとき</p>
+                <BlockMath math="\forall x\, \varphi \ \text{と}\ \forall y\, \varphi[y/x]" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="\exists x\, \neg\varphi" /> は <InlineMath math="\neg\forall x\, \neg\neg\varphi" /> の略記であり、<InlineMath math="\neg\neg\varphi" /> と <InlineMath math="\varphi" /> は常に充足が一致する。</p>
+                <p>(2) <InlineMath math="y" /> は <InlineMath math="\varphi" /> に現れないので代入可能である。代入の補題により、<InlineMath math="\varphi[y/x]" /> が <InlineMath math="s(y \mapsto a)" /> で充足されることは、<InlineMath math="\varphi" /> が <InlineMath math="s(y \mapsto a)(x \mapsto a)" /> で充足されることと同値である。<InlineMath math="y" /> は <InlineMath math="\varphi" /> に現れないので、一致の補題により、これは <InlineMath math="s(x \mapsto a)" /> での充足と同値である。両辺ですべての <InlineMath math="a" /> にわたって条件をとればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この (2) が、§2.3 で述べた「束縛変数の名前は付け替えてよい」という事実の正確な形です。</p>
+
+            <ContentBox type="remark" title="妥当性は判定できるか">
+                <p>命題論理のトートロジーは、真理表で必ず有限の手順で判定できました。述語論理では、構造が無限に多く、無限の対象領域もあるので、すべてを調べることはできません。実際、述語論理の妥当式かどうかを判定するアルゴリズムは存在しないことが、1936年にチャーチとチューリングによって示されました（決定問題の否定的解決）。ただし、妥当式を順に列挙することはできます。それを保証するのが Chapter 5 の完全性定理です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>どんな構造でも常に真となる論理式を<strong>妥当式（<InlineMath math="\models \varphi" />）</strong>という。</li>
-                    <li>公理系 <InlineMath math="T" /> を満たすどんな構造でも必ず <InlineMath math="\varphi" /> が真になるとき、<InlineMath math="\varphi" /> は <InlineMath math="T" /> の<strong>論理的帰結（<InlineMath math="T \models \varphi" />）</strong>であるという。</li>
-                    <li><InlineMath math="T \not\models \varphi" /> を示すには、<InlineMath math="T" /> を満たして <InlineMath math="\varphi" /> を満たさない反例モデルを一つ構成すればよい。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>すべての構造と割り当てで充足される論理式が妥当式である。</li>
+                    <li><InlineMath math="T \models \sigma" /> は、<InlineMath math="T \cup \{\neg\sigma\}" /> がモデルをもたないことと同値である。</li>
+                    <li>帰結しないことは、反例の構造を一つ作れば示せる。</li>
+                    <li>量化子と等号の基本的な図式は妥当であり、次章の公理になる。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -78,11 +78,20 @@ export default function Exercises3_10_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>拡大 <InlineMath math="\mathbb{Q}(i)/\mathbb{Q}" /> において、<InlineMath math="\alpha = a + bi" />（<InlineMath math="a, b \in \mathbb{Q}" />）の共役が正規基底となるための <InlineMath math="a, b" /> の条件を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>共役は <InlineMath math="a + bi" /> と <InlineMath math="a - bi" /> である。基底 <InlineMath math="1, i" /> に関する座標を並べた行列式は次のようになる。</p>
+                        <BlockMath math="\det \begin{pmatrix} a & a \\ b & -b \end{pmatrix} = -2ab" />
+                        <p>2個の元が基底となる条件は行列式が <InlineMath math="0" /> でないことなので、<InlineMath math="a \neq 0" /> かつ <InlineMath math="b \neq 0" /> である（Definition 5.7-1）。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="5" number={8}>
+                <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="K/F" /> をガロア拡大、<InlineMath math="G = \mathrm{Gal}(K/F)" />、<InlineMath math="\alpha \in K" /> とする。次を証明せよ。</p>
                     <p className="mt-2">(1) <InlineMath math="\displaystyle P(x) = \prod_{\sigma \in G}(x - \sigma(\alpha))" /> は <InlineMath math="F[x]" /> に属する。</p>
                     <p className="mt-2">(2) <InlineMath math="K = F(\alpha)" /> であるための必要十分条件は、<InlineMath math="\sigma(\alpha)" />（<InlineMath math="\sigma \in G" />）がすべて相異なることである。</p>
@@ -97,7 +106,7 @@ export default function Exercises3_10_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={9}>
+                <ExerciseProblem chapterId="5" number={10}>
                     <p>次を証明せよ。</p>
                     <p className="mt-2">(1) <InlineMath math="K/F" /> がガロア拡大で <InlineMath math="\mathrm{Gal}(K/F)" /> がアーベル群なら、すべての中間体 <InlineMath math="E" /> について <InlineMath math="E/F" /> はガロア拡大であり、<InlineMath math="\mathrm{Gal}(E/F)" /> もアーベル群である。</p>
                     <p className="mt-2">(2) <InlineMath math="x^3 - 2" /> の <InlineMath math="\mathbb{Q}" /> 上の分解体 <InlineMath math="K = \mathbb{Q}(\sqrt[3]{2}, \omega)" /> の中間体 <InlineMath math="E" /> のうち、<InlineMath math="E/\mathbb{Q}" /> がガロア拡大となるものは <InlineMath math="\mathbb{Q}" />、<InlineMath math="\mathbb{Q}(\omega)" />、<InlineMath math="K" /> の 3 つだけである。</p>
@@ -109,7 +118,7 @@ export default function Exercises3_10_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={10}>
+                <ExerciseProblem chapterId="5" number={11}>
                     <p>体 <InlineMath math="M" /> の部分体 <InlineMath math="K_1, K_2" /> がともに <InlineMath math="F" /> を含み、<InlineMath math="K_1/F" />、<InlineMath math="K_2/F" /> がともにガロア拡大であるとする。次を証明せよ。</p>
                     <p className="mt-2">(1) <InlineMath math="K_1K_2/F" /> はガロア拡大であり、<InlineMath math="\sigma \mapsto (\sigma|_{K_1}, \sigma|_{K_2})" /> は単射準同型 <InlineMath math="\mathrm{Gal}(K_1K_2/F) \to \mathrm{Gal}(K_1/F) \times \mathrm{Gal}(K_2/F)" /> である。</p>
                     <p className="mt-2">(2) <InlineMath math="K_1 \cap K_2 = F" /> なら、(1) の写像は同型である。</p>
@@ -123,6 +132,17 @@ export default function Exercises3_10_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={12}>
+                    <p><InlineMath math="K" /> を標数 <InlineMath math="p > 0" /> の体、<InlineMath math="L/K" /> を <InlineMath math="p" /> 次巡回拡大とする。このとき <InlineMath math="L = K(\alpha)" />、<InlineMath math="\alpha^p - \alpha \in K" /> となる <InlineMath math="\alpha" /> が存在することを証明せよ。（アルティン＝シュライアーの定理）</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\sigma" /> を生成元とする。<InlineMath math="-1 \in K" /> のトレースは <InlineMath math="p \cdot (-1) = 0" /> である。Theorem 5.6-2 より <InlineMath math="-1 = \alpha - \sigma(\alpha)" />、すなわち <InlineMath math="\sigma(\alpha) = \alpha + 1" /> となる <InlineMath math="\alpha \in L" /> がある。</p>
+                        <p><InlineMath math="\sigma(\alpha) \neq \alpha" /> なので <InlineMath math="\alpha \notin K" /> である。<InlineMath math="[L : K] = p" /> は素数なので、<InlineMath math="L = K(\alpha)" /> となる。また標数 <InlineMath math="p" /> では <InlineMath math="(\alpha + 1)^p = \alpha^p + 1" /> なので、次が成り立つ。</p>
+                        <BlockMath math="\sigma(\alpha^p - \alpha) = \alpha^p + 1 - \alpha - 1 = \alpha^p - \alpha" />
+                        <p>よって <InlineMath math="\alpha^p - \alpha" /> は <InlineMath math="\sigma" /> で固定され、<InlineMath math="K" /> に属する。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

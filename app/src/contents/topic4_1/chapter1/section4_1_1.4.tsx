@@ -5,130 +5,101 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function EquivalenceOfNorms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までに、1つのベクトル空間に様々な異なるノルム（例えば <InlineMath math="\|\cdot\|_1" />, <InlineMath math="\|\cdot\|_2" />, <InlineMath math="\|\cdot\|_\infty" /> など）が入りうることを見てきました。異なるノルムが与えられれば、そこから定まる距離や開球の形が変わり、その結果として「収束するかどうか」という解析的な性質も変わる可能性があります。本節では、2つのノルムが本質的に「同じ位相（収束）」を定めるかどうかを判定する「ノルムの同値性」という概念について考えます。
-            </p>
+            <p className="leading-relaxed">同じベクトル空間に複数のノルムを定義できることを見ました。どのノルムを使っても収束の意味が変わらないのはいつでしょうか。本節では、有限次元ではすべてのノルムが同じ位相を定めること、そしてこの事実が無限次元では成り立たないことを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ノルムの同値性の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">同値なノルム</h2>
+            <p className="leading-relaxed">2つのノルムが同じ収束を定めるかどうかは、互いに定数倍で評価できるかで判定します。</p>
 
-            <p>
-                2つの異なるノルムであっても、互いに相手を定数倍で評価できる場合、それらは同じ収束の概念を導きます。これを同値なノルムと呼びます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.4-1 (ノルムの同値性)">
-                <p>
-                    ベクトル空間 <InlineMath math="V" /> 上の2つのノルム <InlineMath math="\|\cdot\|_a" /> と <InlineMath math="\|\cdot\|_b" /> が<b>同値（equivalent）</b>であるとは、ある定数 <InlineMath math="c > 0" /> および <InlineMath math="C > 0" /> が存在して、任意の <InlineMath math="x \in V" /> に対して
-                </p>
-                <BlockMath math="c\|x\|_a \leq \|x\|_b \leq C\|x\|_a" />
-                <p>
-                    が成り立つことである。
-                </p>
+            <ContentBox type="definition" title="Definition 1.4-1 (ノルムの同値)">
+                <p>ベクトル空間 <InlineMath math="X" /> 上の2つのノルム <InlineMath math="\|\cdot\|" />、<InlineMath math="\|\cdot\|'" /> が<b>同値（equivalent）</b>であるとは、定数 <InlineMath math="c, C > 0" /> が存在して、すべての <InlineMath math="x \in X" /> で</p>
+                <BlockMath math="c\|x\| \le \|x\|' \le C\|x\|" />
+                <p>が成り立つことをいう。</p>
             </ContentBox>
 
-            <p>
-                具体的な空間である有限次元空間 <InlineMath math="\mathbb{R}^n" /> 上で、<InlineMath math="\|\cdot\|_1" /> と <InlineMath math="\|\cdot\|_2" /> がこの意味で同値となることを確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 1.4-1 (<InlineMath math="\mathbb{R}^n" /> 上のノルムの同値性)</span>}>
-                <p>
-                    <InlineMath math="\mathbb{R}^n" /> 上のすべてのベクトル <InlineMath math="x = (x_1, \ldots, x_n)" /> に対して、1-ノルムと2-ノルムの間に以下の関係が成り立つ。
-                </p>
-                <BlockMath math="\|x\|_2 \leq \|x\|_1 \leq \sqrt{n}\|x\|_2" />
-                <p>
-                    第一の不等式 <InlineMath math="\|x\|_2 \leq \|x\|_1" /> は、両辺を2乗して
-                </p>
-                <BlockMath math="\sum_{i=1}^n x_i^2 \leq \left( \sum_{i=1}^n |x_i| \right)^2 = \sum_{i=1}^n x_i^2 + 2\sum_{i < j} |x_i||x_j|" />
-                <p>
-                    となることから自明に成り立つ。第二の不等式 <InlineMath math="\|x\|_1 \leq \sqrt{n}\|x\|_2" /> は、ベクトル <InlineMath math="v = (|x_1|, \ldots, |x_n|)" /> と <InlineMath math="u = (1, \ldots, 1)" /> に対するコーシー-シュワルツの不等式（Chapter 6 で詳述）から導かれる。
-                </p>
-                <p>
-                    これにより、<InlineMath math="c = 1" />, <InlineMath math="C = \sqrt{n}" /> として、Definition 1.4-1 の条件を満たすため、<InlineMath math="\|\cdot\|_1" /> と <InlineMath math="\|\cdot\|_2" /> は同値である。
-                </p>
+            <ContentBox type="example" title="Example 1.4-1 (有限次元の評価)">
+                <p><InlineMath math="x \in \mathbb{K}^n" /> に対して</p>
+                <BlockMath math="\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\|x\|_\infty" />
+                <p>が成り立つので、3つのノルムは互いに同値である。定数は次元 <InlineMath math="n" /> に依存する。</p>
             </ContentBox>
+            <p className="leading-relaxed">同値なノルムは、同じ収束列、同じコーシー列、同じ開集合をもちます。評価式を両側から当てはめればよいからです。次は、有限次元ならノルムの選び方が問題にならないことを示す定理です。</p>
 
-            <ContentBox type="remark" title="同値なノルムが定まる位相的性質">
-                <p>
-                    2つのノルムが同値であるとき、一方のノルムでの開球は他方のノルムでの開球にすっぽり含まれ、あるいは含むことができます。この幾何学的関係から、「ある開球内に十分入る」ことを要求する点列の収束（<InlineMath math="x_n \to x" />）やコーシー列などの概念が、どちらのノルムで考えても完全に一致することがわかります。つまり、同値なノルムは全く同じ位相空間（トポロジー）を定めます。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">有限次元の同値性定理</h2>
-
-            <p>
-                Example 1.4-1 で <InlineMath math="\mathbb{R}^n" /> 上の1-ノルムと2-ノルムの同値性を見ましたが、実は有限次元空間においては、どんなに奇抜なノルムを持ってきてもすべて同値になるという強力な定理があります。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 1.4-1">
-                <p>
-                    有限次元の実または複素ノルム空間上の任意の2つのノルムは互いに同値である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.4-1 (有限次元でのノルムの同値性)">
+                <p>有限次元ベクトル空間 <InlineMath math="X" /> 上の任意の2つのノルムは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ベクトル空間 <InlineMath math="V" /> の次元を <InlineMath math="n" /> とし、その基底を <InlineMath math="\{e_1, \ldots, e_n\}" /> とする。任意の <InlineMath math="x \in V" /> は <InlineMath math="x = \sum_{i=1}^n x_i e_i" /> と一意に表せる。基準とするノルムとして、<InlineMath math="\|x\|_2 = \left( \sum_{i=1}^n |x_i|^2 \right)^{1/2}" /> を考える。ノルムの同値性は推移的関係であるため、任意のノルム <InlineMath math="\|\cdot\|" /> が <InlineMath math="\|\cdot\|_2" /> と同値であることを示せば十分である。
-                </p>
-                <p>
-                    まず、三角不等式から
-                </p>
-                <BlockMath math="\begin{aligned} \|x\| &= \left\| \sum_{i=1}^n x_i e_i \right\| \\ &\leq \sum_{i=1}^n |x_i| \|e_i\| \\ &\leq \left( \sum_{i=1}^n |x_i|^2 \right)^{1/2} \left( \sum_{i=1}^n \|e_i\|^2 \right)^{1/2} \\ &= C \|x\|_2 \end{aligned}" />
-                <p>
-                    を満たす <InlineMath math="C > 0" /> が存在する（コーシー-シュワルツの不等式を使用）。これにより、写像 <InlineMath math="x \mapsto \|x\|" /> が <InlineMath math="\|\cdot\|_2" /> から誘導される位相で連続であることがわかる。
-                </p>
-                <p>
-                    次に、<InlineMath math="\|\cdot\|_2" /> に関する単位球面 <InlineMath math="S = \{x \in V \mid \|x\|_2 = 1\}" /> は有界閉集合であり、有限次元（実解析（Chapter 2-3））であることからコンパクトである。連続関数 <InlineMath math="x \mapsto \|x\|" /> はコンパクト集合 <InlineMath math="S" /> 上で最小値をもつ。ノルムの正定値性より、<InlineMath math="S" /> は原点を含まないため、その最小値 <InlineMath math="c" /> は厳密に正である（<InlineMath math="c > 0" />）。
-                </p>
-                <p>
-                    したがって、任意の <InlineMath math="x \neq 0" /> に対して <InlineMath math="x / \|x\|_2 \in S" /> だから、
-                </p>
-                <BlockMath math="\left\| \frac{x}{\|x\|_2} \right\| \geq c \implies \|x\| \geq c\|x\|_2" />
-                <p>
-                    が成り立つ。以上より、<InlineMath math="c\|x\|_2 \leq \|x\| \leq C\|x\|_2" /> がすべて示された。
-                </p>
+                <p><InlineMath math="X" /> の基底 <InlineMath math="e_1, \ldots, e_n" /> をとり、<InlineMath math="\displaystyle x = \sum_i \xi_i e_i" /> に対し <InlineMath math="\displaystyle \|x\|_* = \sum_i |\xi_i|" /> とおく。任意のノルム <InlineMath math="\|\cdot\|" /> が <InlineMath math="\|\cdot\|_*" /> と同値であることを示せばよい。三角不等式より</p>
+                <BlockMath math="\|x\| \le \sum_{i=1}^n |\xi_i| \, \|e_i\| \le C\|x\|_*" />
+                <p>（<InlineMath math="\displaystyle C = \max_i \|e_i\|" />）である。下からの評価を示す。<InlineMath math="\displaystyle S = \{ \xi \in \mathbb{K}^n \mid \sum |\xi_i| = 1 \}" /> は <InlineMath math="\mathbb{K}^n" /> の有界閉集合なのでコンパクトである。<InlineMath math="\displaystyle \varphi(\xi) = \|\sum_i \xi_i e_i\|" /> は、上の評価と Proposition 1.1-1 より <InlineMath math="S" /> 上連続である。<InlineMath math="S" /> 上では <InlineMath math="\xi \ne 0" /> なので <InlineMath math="\varphi > 0" /> であり、最小値 <InlineMath math="c > 0" /> をもつ。斉次性により、すべての <InlineMath math="x" /> で <InlineMath math="\|x\| \ge c\|x\|_*" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この定理から、有限次元の解析で当然と思っていた性質がまとめて従います。</p>
+
+            <ContentBox type="corollary" title="Corollary 1.4-1 (有限次元部分空間の完備性と閉性)">
+                <p>(1) 有限次元ノルム空間は完備である（すべてのコーシー列が収束する）。</p>
+                <p>(2) ノルム空間の有限次元部分空間は閉である。</p>
+                <p>(3) 有限次元ノルム空間の有界閉集合はコンパクトである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 1.4-1 により、<InlineMath math="\|\cdot\|_*" /> で示せばよい。このとき <InlineMath math="X" /> は <InlineMath math="(\mathbb{K}^n, \|\cdot\|_1)" /> と距離を保って同型である。(1) は各成分がコーシー列となり収束することから、(3) はハイネ＝ボレルの定理から従う。(2) は、部分空間 <InlineMath math="M" /> の点列が <InlineMath math="x \in X" /> に収束すればそれは <InlineMath math="M" /> のコーシー列なので、(1) より <InlineMath math="M" /> 内に極限をもち、極限の一意性より <InlineMath math="x \in M" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                この定理により、有限次元空間においては「どのノルムで考えるべきか」という悩みから解放されます。どれを使って極限を取っても、収束性や連続性は変わらないからです。しかし、関数の空間のような無限次元空間では全く事情が異なります。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title="Example 1.4-2 (無限次元での反例)">
-                <p>
-                    無限次元空間 <InlineMath math="C[0,1]" /> において、上限ノルム <InlineMath math="\|f\|_\infty = \sup_{x} |f(x)|" /> と、<InlineMath math="L^1" />-ノルムに対応する <InlineMath math="\|f\|_1 = \int_0^1 |f(x)|\,dx" /> の2つを考える。
-                </p>
-                <p>
-                    関数列として <InlineMath math="f_n(x) = x^n" /> （<InlineMath math="n = 1, 2, \ldots" />）をとる。このとき、それぞれのノルムを計算すると、
-                </p>
-                <BlockMath math="\|f_n\|_\infty = \sup_{x \in [0,1]} |x^n| = 1" />
-                <BlockMath math="\|f_n\|_1 = \int_0^1 x^n \, dx = \left[ \frac{x^{n+1}}{n+1} \right]_0^1 = \frac{1}{n+1}" />
-                <p>
-                    となる。もしこれら2つのノルムが同値で <InlineMath math="c\|f\|_\infty \leq \|f\|_1" />（<InlineMath math="c>0" />）が成り立つと仮定すると、
-                </p>
-                <BlockMath math="c \cdot 1 \leq \frac{1}{n+1}" />
-                <p>
-                    となるはずだが、<InlineMath math="n \to \infty" /> とすると右辺は <InlineMath math="0" /> に近づくため、どのような正定数 <InlineMath math="c" /> であってもこの不等式を満たし続けることは不可能である。<br />
-                    よって、この関数空間では <InlineMath math="\|\cdot\|_\infty" /> と <InlineMath math="\|\cdot\|_1" /> は同値ではない。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">無限次元との違い</h2>
+            <p className="leading-relaxed">無限次元では、同値でないノルムが存在します。Example 1.3-1 の <InlineMath math="t^n" /> は、<InlineMath math="C[0,1]" /> の <InlineMath math="\|\cdot\|_1" /> と <InlineMath math="\|\cdot\|_\infty" /> が同値でないことを示しています。</p>
+
+            <ContentBox type="example" title="Example 1.4-2 (同値でないノルム)">
+                <p><InlineMath math="C[0,1]" /> では <InlineMath math="\|f\|_1 \le \|f\|_\infty" /> が成り立つ。しかし <InlineMath math="\|f\|_\infty \le C\|f\|_1" /> となる定数 <InlineMath math="C" /> はない。実際 <InlineMath math="f_n(t) = t^n" /> では <InlineMath math="\|f_n\|_\infty / \|f_n\|_1 = n + 1" /> となり、いくらでも大きくなる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">さらに、単位球のコンパクト性は有限次元を特徴づけます。証明には、真の閉部分空間から「ほぼ距離1」だけ離れた単位ベクトルがとれるという補題を使います。</p>
+
+            <ContentBox type="lemma" title="Lemma 1.4-1 (リースの補題)">
+                <p><InlineMath math="M" /> をノルム空間 <InlineMath math="X" /> の閉部分空間で <InlineMath math="M \ne X" /> とする。任意の <InlineMath math="0 < \theta < 1" /> に対して、<InlineMath math="\|x\| = 1" /> かつ</p>
+                <BlockMath math="\inf_{m \in M} \|x - m\| \ge \theta" />
+                <p>を満たす <InlineMath math="x \in X" /> が存在する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="無限次元空間の多様性">
-                <p>
-                    無限次元の空間では、ノルムの選び方によって「近づき方」が根本的に異なります。例えばあるノルムでは収束するのに、別のノルムでは収束しないといったことが平気で起こり得るのです。この「位相の違いが本質的に現れる」という事実こそが、無限次元を対象とする関数解析の難しさであり、同時に非常に豊かな数学的理論を生み出す源泉となっています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="y \in X \setminus M" /> をとり、<InlineMath math="\delta = \inf_{m \in M} \|y - m\|" /> とおく。<InlineMath math="M" /> は閉なので <InlineMath math="\delta > 0" /> である。<InlineMath math="\delta/\theta > \delta" /> なので、<InlineMath math="\|y - m_0\| \le \delta/\theta" /> となる <InlineMath math="m_0 \in M" /> がある。<InlineMath math="x = (y - m_0)/\|y - m_0\|" /> とおく。任意の <InlineMath math="m \in M" /> に対して</p>
+                <BlockMath math="\begin{aligned} \|x - m\| &= \frac{\bigl\| y - (m_0 + \|y - m_0\| m) \bigr\|}{\|y - m_0\|} \\ &\ge \frac{\delta}{\|y - m_0\|} \ge \theta \end{aligned}" />
+                <p>となる。ここで <InlineMath math="m_0 + \|y - m_0\| m \in M" /> を使った。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">この補題を使うと、無限次元の閉単位球には、どの2点も一定以上離れた点列があることがわかります。</p>
+
+            <ContentBox type="theorem" title="Theorem 1.4-2 (単位球のコンパクト性と有限次元性)">
+                <p>ノルム空間 <InlineMath math="X" /> の閉単位球 <InlineMath math="B_X" /> がコンパクトであるための必要十分条件は、<InlineMath math="X" /> が有限次元であることである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>十分性は Corollary 1.4-1 (3) である。必要性の対偶を示す。<InlineMath math="X" /> が無限次元とする。<InlineMath math="\|x_1\| = 1" /> をとる。<InlineMath math="x_1, \ldots, x_n" /> が選べたら、それらが張る <InlineMath math="M_n" /> は有限次元なので閉であり（Corollary 1.4-1 (2)）、<InlineMath math="M_n \ne X" /> である。Lemma 1.4-1 より、<InlineMath math="\|x_{n+1}\| = 1" /> かつ <InlineMath math="M_n" /> からの距離が <InlineMath math="1/2" /> 以上の <InlineMath math="x_{n+1}" /> がとれる。こうして得た列は <InlineMath math="m \ne n" /> で <InlineMath math="\|x_m - x_n\| \ge 1/2" /> を満たすので、収束部分列をもたない。よって <InlineMath math="B_X" /> はコンパクトでない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この定理は、有限次元と無限次元を分ける境界線をはっきり示しています。</p>
+
+            <ContentBox type="remark" title="無限次元の解析の難しさ">
+                <p>有限次元の解析では「有界な点列は収束部分列をもつ」というボルツァーノ＝ワイエルシュトラスの定理が、解の存在証明の主な道具でした。Theorem 1.4-2 は、この道具が無限次元では使えないことを意味します。これを補うのが、Chapter 5 の弱収束と、Chapter 9 のコンパクト作用素です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>2つのノルムが同値であるとは、互いに定数倍で上下から評価できることである。</li>
-                    <li>同値なノルムは、全く等しい位相（開集合、収束、コーシー列の概念）を定める。</li>
-                    <li>有限次元のベクトル空間においては、どんなノルムも互いにすべて同値となる。</li>
-                    <li>無限次元のベクトル空間（<InlineMath math="C[a,b]" /> など）においては同値でないノルムが存在し、どちらのノルムで測るかによって解析的な性質が決定的に変わる。</li>
+                    <li>互いに定数倍で評価できるノルムを同値という（Definition 1.4-1）。</li>
+                    <li>有限次元ではすべてのノルムが同値で、空間は完備、有限次元部分空間は閉である（Theorem 1.4-1、Corollary 1.4-1）。</li>
+                    <li>閉単位球がコンパクトになるのは有限次元の場合に限る（Theorem 1.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

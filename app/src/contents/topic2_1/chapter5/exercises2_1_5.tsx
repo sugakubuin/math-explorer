@@ -76,11 +76,20 @@ export default function Exercises2_1_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>次の行列のゲルシュゴリン円板を求め、<InlineMath math="A" /> が正則であることを示せ。</p>
+                    <BlockMath math="A = \begin{pmatrix} 4 & 1 & 1 \\ 0 & -3 & 1 \\ 1 & 1 & 5 \end{pmatrix}" />
+                    <ExerciseSolution>
+                        <p>Definition 5.6-1 より、円板は中心 <InlineMath math="4" /> 半径 <InlineMath math="2" />、中心 <InlineMath math="-3" /> 半径 <InlineMath math="1" />、中心 <InlineMath math="5" /> 半径 <InlineMath math="2" /> の3つである。</p>
+                        <p>どの円板も原点を含まないので、<InlineMath math="A" /> は狭義対角優位である。Corollary 5.6-1 より <InlineMath math="A" /> は正則である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="5" number={8}>
+                <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="A" /> を正則な正方行列とし、<InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値とする。このとき <InlineMath math="\lambda \neq 0" /> であり、<InlineMath math="\frac{1}{\lambda}" /> は <InlineMath math="A^{-1}" /> の固有値であることを示せ。また、正の整数 <InlineMath math="k" /> について <InlineMath math="\lambda^k" /> は <InlineMath math="A^k" /> の固有値であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> を <InlineMath math="\lambda" /> に属する固有ベクトルとする（Definition 5.1-1）。</p>
@@ -91,7 +100,7 @@ export default function Exercises2_1_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={9}>
+                <ExerciseProblem chapterId="5" number={10}>
                     <p>相似な正方行列 <InlineMath math="A" /> と <InlineMath math="B = P^{-1}AP" /> は、同じ特性多項式をもつことを示せ。さらに、両者の固有値は重複度を込めて一致することを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="tI = P^{-1}(tI)P" /> なので</p>
@@ -104,18 +113,27 @@ export default function Exercises2_1_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={10}>
+                <ExerciseProblem chapterId="5" number={11}>
                     <p>正方行列 <InlineMath math="A" /> について、次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="A^2 = A" /> ならば、<InlineMath math="A" /> の固有値は <InlineMath math="0" /> または <InlineMath math="1" /> である。</p>
                     <p className="mt-2">(2) ある正の整数 <InlineMath math="m" /> について <InlineMath math="A^m = O" /> ならば、<InlineMath math="A" /> の固有値は <InlineMath math="0" /> だけである。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値、<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> をその固有ベクトルとする。問題 5.8 と同様の帰納法により、正の整数 <InlineMath math="k" /> について <InlineMath math="A^k\boldsymbol{v} = \lambda^k\boldsymbol{v}" /> である（Definition 5.1-1）。</p>
+                        <p><InlineMath math="\lambda" /> を <InlineMath math="A" /> の固有値、<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> をその固有ベクトルとする。問題 5.9 と同様の帰納法により、正の整数 <InlineMath math="k" /> について <InlineMath math="A^k\boldsymbol{v} = \lambda^k\boldsymbol{v}" /> である（Definition 5.1-1）。</p>
                         <p className="mt-4">(1) <InlineMath math="A^2\boldsymbol{v} = A\boldsymbol{v}" /> より <InlineMath math="\lambda^2\boldsymbol{v} = \lambda\boldsymbol{v}" />、すなわち <InlineMath math="(\lambda^2 - \lambda)\boldsymbol{v} = \boldsymbol{0}" /> である。<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> なので <InlineMath math="\lambda(\lambda - 1) = 0" /> であり、<InlineMath math="\lambda = 0" /> または <InlineMath math="\lambda = 1" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="A^m\boldsymbol{v} = \boldsymbol{0}" /> より <InlineMath math="\lambda^m\boldsymbol{v} = \boldsymbol{0}" /> である。<InlineMath math="\boldsymbol{v} \neq \boldsymbol{0}" /> なので <InlineMath math="\lambda^m = 0" /> であり、<InlineMath math="\lambda = 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={12}>
+                    <p><InlineMath math="n" /> 次複素行列 <InlineMath math="A" /> の各行の成分の絶対値の和が <InlineMath math="1" /> 以下であるとする。このとき、<InlineMath math="A" /> のすべての固有値 <InlineMath math="\lambda" /> は <InlineMath math="|\lambda| \leq 1" /> を満たすことを示せ。</p>
+                    <ExerciseSolution>
+                        <p>Theorem 5.6-1 より、<InlineMath math="\lambda" /> はある円板 <InlineMath math="D_i" /> に含まれ、<InlineMath math="|\lambda - a_{ii}| \leq R_i" /> が成り立つ。三角不等式により次を得る。</p>
+                        <BlockMath math="|\lambda| \leq |a_{ii}| + R_i = \sum_{j = 1}^{n} |a_{ij}| \leq 1" />
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

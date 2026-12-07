@@ -2,110 +2,115 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ExamplesOfBoundedLinearOperators() {
+export default function ExamplesOfBoundedOperators() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、関数解析における具体例として頻出する、いくつかの重要な有界線形作用素の振る舞いを見ていきます。行列の無限次元への自然な拡張である「無限行列」、微積分の根本である「積分作用素」、そして無限次元空間ならではの直観に反する現象を引き起こす「シフト作用素」を取り上げ、それぞれの作用素ノルムを評価します。
-            </p>
+            <p className="leading-relaxed">作用素ノルムを実際に計算してみます。行列、積分作用素、数列のずらし、掛け算、微分は、関数解析の理論を試すときに必ず使う基本例です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">行列作用素と積分作用素</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">行列作用素と数列の作用素</h2>
+            <p className="leading-relaxed">有限次元では、作用素ノルムは行列の成分で表せます。どのノルムを使うかで公式が変わります。</p>
 
-            <p>
-                無限次元空間上の線形作用素の最も分かりやすい例は、行列のサイズをそのまま無限大に拡張したものです。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-1 (無限対角行列の作用素ノルム)">
-                <p>
-                    数列空間 <InlineMath math="\ell^2" /> から <InlineMath math="\ell^2" /> への線形作用素 <InlineMath math="A" /> を、有界なスカラー数列 <InlineMath math="(\lambda_n)" /> を用いて次のように定義する。
-                </p>
-                <BlockMath math="A(x_1, x_2, \ldots) = (\lambda_1 x_1, \lambda_2 x_2, \ldots)" />
-                <p>
-                    これは、対角成分が <InlineMath math="\lambda_n" /> でそれ以外がすべて <InlineMath math="0" /> の無限次元対角行列を掛ける操作に対応する。任意の <InlineMath math="x \in \ell^2" /> に対してノルムの2乗を計算すると、
-                </p>
-                <BlockMath math="\begin{aligned} \|Ax\|_2^2 &= \sum_{n=1}^\infty |\lambda_n x_n|^2 \\ &\leq \sup_{k} |\lambda_k|^2 \sum_{n=1}^\infty |x_n|^2 \\ &= \left( \sup_k |\lambda_k| \right)^2 \|x\|_2^2 \end{aligned}" />
-                <p>
-                    となるため、平方根をとることで <InlineMath math="\|Ax\|_2 \leq \sup_k |\lambda_k| \, \|x\|_2" /> を得る。すなわち作用素ノルムの上限評価として <InlineMath math="\|A\| \leq \sup_k |\lambda_k|" /> がわかる。
-                </p>
-                <p>
-                    また、第 <InlineMath math="n" /> 成分のみが <InlineMath math="1" /> で他が <InlineMath math="0" /> の単位ベクトル <InlineMath math="e_n" /> を入力すると <InlineMath math="Ae_n = \lambda_n e_n" /> となり、<InlineMath math="\|Ae_n\|_2 = |\lambda_n|" /> である。よってすべての <InlineMath math="n" /> において <InlineMath math="\|A\| \geq |\lambda_n|" /> でなければならず、結果として作用素ノルムは厳密に
-                </p>
-                <BlockMath math="\|A\| = \sup_n |\lambda_n|" />
-                <p>
-                    となる。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.3-1 (行列の作用素ノルム)">
+                <p><InlineMath math="m \times n" /> 行列 <InlineMath math="A = (a_{ij})" /> を <InlineMath math="\mathbb{K}^n" /> から <InlineMath math="\mathbb{K}^m" /> への作用素とみる。両方に <InlineMath math="\|\cdot\|_\infty" /> を与えると、作用素ノルムは行の絶対値和の最大値である。</p>
+                <BlockMath math="\|A\| = \max_{1 \le i \le m} \sum_{j=1}^n |a_{ij}|" />
             </ContentBox>
 
-            <p>
-                連続空間上の作用素として微分作用素（Example 3.1-2）が非有界であったのに対し、「積分」は誤差を滑らかに均す操作であるため、非常に素性の良い有界作用素となります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>右辺を <InlineMath math="r" /> とする。<InlineMath math="\displaystyle |(Ax)_i| \le \sum_j |a_{ij}|\,|x_j| \le r\|x\|_\infty" /> なので <InlineMath math="\|A\| \le r" /> である。<InlineMath math="r" /> を与える行 <InlineMath math="i_0" /> をとり、<InlineMath math="a_{i_0 j} \ne 0" /> なら <InlineMath math="x_j = \overline{a_{i_0 j}}/|a_{i_0 j}|" />、そうでなければ <InlineMath math="x_j = 0" /> とする。<InlineMath math="r > 0" /> なら <InlineMath math="\|x\|_\infty = 1" /> で <InlineMath math="(Ax)_{i_0} = r" /> となり、<InlineMath math="\|A\| \ge r" /> である。<InlineMath math="r = 0" /> なら <InlineMath math="A = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">具体的な行列で確かめます。</p>
 
-            <ContentBox type="example" title="Example 3.3-2 (積分作用素の有界性)">
-                <p>
-                    閉区間 <InlineMath math="[a,b]" /> 上の連続関数空間 <InlineMath math="C[a,b]" /> （上限ノルム <InlineMath math="\|\cdot\|_\infty" /> を入れる）上の積分作用素 <InlineMath math="T" /> を、連続な2変数関数（核関数） <InlineMath math="K(x,t)" /> を用いて以下のように定義する。
-                </p>
-                <BlockMath math="(Tf)(x) = \int_a^b K(x,t) f(t) \, dt" />
-                <p>
-                    <InlineMath math="K(x,t)" /> は有界閉領域 <InlineMath math="[a,b] \times [a,b]" /> 上で連続なので最大値を持つ。その絶対値の上限を <InlineMath math="M = \sup_{x,t} |K(x,t)|" /> とする。<InlineMath math="Tf" /> の上限ノルムを評価すると、
-                </p>
-                <BlockMath math="\begin{aligned} \|Tf\|_\infty &= \sup_x \left| \int_a^b K(x,t) f(t) \, dt \right| \\ &\leq \sup_x \int_a^b |K(x,t)| |f(t)| \, dt \\ &\leq \sup_x \int_a^b M \|f\|_\infty \, dt \\ &= M \|f\|_\infty (b-a) \end{aligned}" />
-                <p>
-                    となり、<InlineMath math="\|Tf\|_\infty \leq M(b-a) \|f\|_\infty" /> を得る。定数 <InlineMath math="M(b-a)" /> が存在するため、この積分作用素 <InlineMath math="T" /> は有界線形作用素であり、作用素ノルムは <InlineMath math="\|T\| \leq M(b-a)" /> を満たす。
-                </p>
+            <ContentBox type="example" title="Example 3.3-1 (2次行列)">
+                <p>第1行が <InlineMath math="(1, -2)" />、第2行が <InlineMath math="(3, 4)" /> の行列では、行の絶対値和は <InlineMath math="3" /> と <InlineMath math="7" /> なので、<InlineMath math="\|\cdot\|_\infty" /> に関する作用素ノルムは <InlineMath math="7" /> である。<InlineMath math="x = (1, 1)" /> で達成される。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ユークリッドノルム <InlineMath math="\|\cdot\|_2" /> に関する作用素ノルムは、2-1 線形代数学II の特異値分解から、最大特異値になります。無限次元の数列空間では、ずらしの作用素が重要です。</p>
+
+            <ContentBox type="example" title="Example 3.3-2 (シフト作用素)">
+                <p><InlineMath math="\ell^2" /> 上で<b>右シフト（right shift）</b>と<b>左シフト（left shift）</b>を</p>
+                <BlockMath math="\begin{aligned} S_r x &= (0, x_1, x_2, \ldots), \\ S_l x &= (x_2, x_3, \ldots) \end{aligned}" />
+                <p>と定める。<InlineMath math="\|S_r x\| = \|x\|" /> なので <InlineMath math="S_r" /> は等長で <InlineMath math="\|S_r\| = 1" />、全射ではない。<InlineMath math="\|S_l x\| \le \|x\|" /> で <InlineMath math="\|S_l e_2\| = 1" /> なので <InlineMath math="\|S_l\| = 1" />、単射ではない。<InlineMath math="S_l S_r = I" /> だが <InlineMath math="S_r S_l \ne I" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">有限次元では「単射なら全射」でしたが、シフトはこれが無限次元で崩れることを示しています。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">積分作用素</h2>
+            <p className="leading-relaxed">行列の添字の和を積分に置き換えると、積分作用素になります。行列の成分にあたるのが核です。</p>
+
+            <ContentBox type="definition" title="Definition 3.3-1 (積分作用素)">
+                <p><InlineMath math="K" /> を <InlineMath math="[a,b] \times [a,b]" /> 上の可測関数とする。</p>
+                <BlockMath math="(T_K f)(s) = \int_a^b K(s,t) f(t)\,dt" />
+                <p>で定まる作用素 <InlineMath math="T_K" /> を<b>積分作用素（integral operator）</b>といい、<InlineMath math="K" /> をその<b>積分核（integral kernel）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.3-3 (階数1の核)">
+                <p><InlineMath math="K(s,t) = u(s)v(t)" /> のとき <InlineMath math="\displaystyle (T_K f)(s) = u(s)\int_a^b v(t)f(t)\,dt" /> なので、値域は <InlineMath math="u" /> の定数倍だけからなる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">積分作用素の有界性は、核の大きさから判定できます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.3-1 (積分作用素の有界性)">
+                <p>(1) <InlineMath math="K" /> が連続ならば <InlineMath math="T_K \in B(C[a,b])" /> であり、作用素ノルムは次で与えられる。</p>
+                <BlockMath math="\|T_K\| = \max_{s} \int_a^b |K(s,t)|\,dt" />
+                <p>(2) <InlineMath math="K \in L^2" />（<InlineMath math="[a,b]^2" /> 上）ならば <InlineMath math="T_K \in B(L^2(a,b))" /> であり、次が成り立つ。</p>
+                <BlockMath math="\|T_K\| \le \|K\|_{L^2([a,b]^2)}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="K" /> の一様連続性より <InlineMath math="T_K f" /> は連続である。右辺を <InlineMath math="M" /> とすると <InlineMath math="|T_K f(s)| \le M\|f\|_\infty" /> なので <InlineMath math="\|T_K\| \le M" /> である。逆に、最大値を与える <InlineMath math="s_0" /> をとり、<InlineMath math="k(t) = K(s_0, t)" /> とする。<InlineMath math="f_\varepsilon = \overline{k}/(|k| + \varepsilon)" /> は連続で <InlineMath math="\|f_\varepsilon\|_\infty \le 1" /> であり、</p>
+                <BlockMath math="(T_K f_\varepsilon)(s_0) = \int_a^b \frac{|k|^2}{|k| + \varepsilon}\,dt" />
+                <p>となる。<InlineMath math="|k|^2/(|k|+\varepsilon) \ge |k| - \varepsilon" /> なので右辺は <InlineMath math="M - \varepsilon(b-a)" /> 以上であり、<InlineMath math="\|T_K\| \ge M" /> を得る。</p>
+                <p>(2) コーシー＝シュワルツの不等式より、ほとんどすべての <InlineMath math="s" /> で</p>
+                <BlockMath math="|T_K f(s)|^2 \le \int_a^b |K(s,t)|^2 dt \cdot \|f\|_2^2" />
+                <p>である。<InlineMath math="s" /> で積分し、トネリの定理（3-3 測度論 Theorem 5.3-1）を使うと <InlineMath math="\|T_K f\|_2^2 \le \|K\|_{L^2}^2 \|f\|_2^2" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">解析学でよく現れる、積分の上端が動く作用素に適用してみます。</p>
+
+            <ContentBox type="example" title="Example 3.3-4 (ヴォルテラ作用素)">
+                <p><InlineMath math="\displaystyle (Vf)(s) = \int_0^s f(t)\,dt" /> は、<InlineMath math="t \le s" /> で <InlineMath math="1" />、それ以外で <InlineMath math="0" /> の核をもつ。この核の2乗積分は <InlineMath math="1/2" /> なので、<InlineMath math="L^2(0,1)" /> 上で <InlineMath math="\|V\| \le 1/\sqrt{2}" /> である。真の値は <InlineMath math="2/\pi" /> であることが、第9章のコンパクト自己共役作用素の理論から計算できる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">有界性の判定例とシフト作用素</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">掛け算作用素と微分作用素</h2>
+            <p className="leading-relaxed">関数を掛けるだけの作用素は、無限次元版の対角行列です。</p>
 
-            <p>
-                最後に紹介するのは、無限次元空間ならではの「要素を1つずつずらす」シフト作用素です。要素の数が無限にあるからこそ定義できるこの作用素は、非常に単純でありながら、関数解析の様々な場面で興味深い反例や現象を生み出す源泉となります。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-3 (左シフト作用素)">
-                <p>
-                    数列空間 <InlineMath math="\ell^2" /> 上の作用素として、すべての成分を左に1つずらし、先頭成分を切り捨てる左シフト作用素 <InlineMath math="L" /> を定義する。
-                </p>
-                <BlockMath math="L(x_1, x_2, x_3, \ldots) = (x_2, x_3, x_4, \ldots)" />
-                <p>
-                    任意のベクトル <InlineMath math="x" /> に対して、出力のノルムの2乗は
-                </p>
-                <BlockMath math="\|Lx\|_2^2 = \sum_{n=2}^\infty |x_n|^2 \leq \sum_{n=1}^\infty |x_n|^2 = \|x\|_2^2" />
-                <p>
-                    となるため、<InlineMath math="\|L\| \leq 1" /> が従う。また、先頭成分が <InlineMath math="0" /> のベクトル（例えば <InlineMath math="(0, 1, 0, \ldots)" />）を入力すればノルムは全く減少しないため、作用素ノルムは厳密に <InlineMath math="\|L\| = 1" /> である。有界な作用素だが、先頭成分の情報を常に失い続けるため、単射ではない。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.3-2 (掛け算作用素のノルム)">
+                <p><InlineMath math="(\Omega, \mu)" /> を <InlineMath math="\sigma" /> 有限な測度空間、<InlineMath math="g \in L^\infty(\mu)" /> とする。<InlineMath math="M_g f = gf" /> は <InlineMath math="L^2(\mu)" /> 上の有界作用素で、次が成り立つ。</p>
+                <BlockMath math="\|M_g\| = \|g\|_\infty" />
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.3-4 (右シフト作用素)">
-                <p>
-                    同じく <InlineMath math="\ell^2" /> 上で、すべての成分を右に1つずらし、空いた先頭成分に <InlineMath math="0" /> を詰める右シフト作用素 <InlineMath math="R" /> を定義する。
-                </p>
-                <BlockMath math="R(x_1, x_2, \ldots) = (0, x_1, x_2, \ldots)" />
-                <p>
-                    出力のノルムの2乗を計算すると、
-                </p>
-                <BlockMath math="\|Rx\|_2^2 = 0^2 + \sum_{n=1}^\infty |x_n|^2 = \|x\|_2^2" />
-                <p>
-                    となる。つまりすべてのベクトルに対してノルムを完全に保存する。このような作用素を等長作用素（isometric operator）と呼び、作用素ノルムは明らかに <InlineMath math="\|R\| = 1" /> である。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="|gf| \le \|g\|_\infty |f|" /> a.e. より <InlineMath math="\|M_g\| \le \|g\|_\infty" /> である。<InlineMath math="c < \|g\|_\infty" /> とすると <InlineMath math="\{|g| > c\}" /> は測度が正なので、<InlineMath math="\sigma" /> 有限性より、その部分集合 <InlineMath math="E" /> で <InlineMath math="0 < \mu(E) < \infty" /> のものがとれる。<InlineMath math="f = 1_E" /> に対し <InlineMath math="\|gf\|_2 \ge c\|f\|_2" /> となるので <InlineMath math="\|M_g\| \ge c" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">微分作用素は、これらと違って、自然なノルムでは有界になりません。</p>
 
-            <ContentBox type="remark" title="有限次元と無限次元の違いの象徴">
-                <p>
-                    右シフト作用素 <InlineMath math="R" /> は要素を一つも潰さないため単射（1対1写像）です。しかし、像ベクトルは必ず先頭要素が加わる（<InlineMath math="0" />になる）ため、空間全体へは絶対に到達できません（全射ではない）。
-                </p>
-                <p>
-                    線形代数の基本定理として、有限次元ベクトル空間においては「単射であること」と「全射であること」は同値でした。しかしシフト作用素の存在は、無限次元空間においては「単射だが全射でない写像」や「全射だが単射でない写像（左シフト）」が極めて当たり前に存在しうることをエレガントに示しています。
-                </p>
+            <ContentBox type="example" title="Example 3.3-5 (微分作用素の2つの顔)">
+                <p><InlineMath math="D f = f'" /> は、<InlineMath math="C^1[0,1]" /> から <InlineMath math="C[0,1]" /> への作用素として、定義域に <InlineMath math="\|f\|_\infty + \|f'\|_\infty" /> を与えれば有界でノルムは <InlineMath math="1" /> 以下である。しかし <InlineMath math="C[0,1]" /> や <InlineMath math="L^2" /> の部分空間を定義域とみなすと、<InlineMath math="f_n(t) = \sin n\pi t" /> に対し <InlineMath math="\|Df_n\| / \|f_n\| = n\pi" /> となり有界でない。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="逆作用素は積分作用素になる">
+                <p>微分作用素は有界でなくても、境界条件をつけた方程式の解を与える逆向きの対応は、グリーン関数を核とする積分作用素になり、有界です。そのため微分方程式を調べるときは、逆の作用素に移って議論します。この方法は 9.7 節で扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>無限成分の対角行列は、その対角成分の絶対値の上限を取ることで作用素ノルムが与えられる（Example 3.3-1）。</li>
-                    <li>適当な有界な核関数を用いた積分作用素は、微分作用素と異なり常に有界な線形作用素となる（Example 3.3-2）。</li>
-                    <li>シフト作用素は作用素ノルム <InlineMath math="1" /> の有界作用素であるが、無限次元特有の「単射と全射の非同値性」を直感的に示してくれる（Example 3.3-3, 3.3-4）。</li>
+                    <li>行列の <InlineMath math="\|\cdot\|_\infty" /> に関する作用素ノルムは、行の絶対値和の最大値である（Proposition 3.3-1）。</li>
+                    <li>シフト作用素は、単射性と全射性が一致しない例である。</li>
+                    <li>積分作用素は核が連続または <InlineMath math="L^2" /> なら有界である（Theorem 3.3-1）。</li>
+                    <li>掛け算作用素のノルムは <InlineMath math="\|g\|_\infty" /> である。微分作用素は一般に有界でない。</li>
                 </ul>
             </ContentBox>
         </section>

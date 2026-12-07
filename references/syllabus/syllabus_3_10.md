@@ -1,6 +1,6 @@
 # 3-10: 体論I
 
-**前提科目:** 3-8（群論II）、3-9（環論）
+**前提科目:** 2-1（線形代数学II）、3-8（群論II）、3-9（環論）
 
 ---
 
@@ -295,7 +295,7 @@
 ---
 
 ## Chapter 5: ガロア理論の基本定理
-**テーマ:** ガロア拡大とガロア群、固定体、中間体と部分群の対応
+**テーマ:** ガロア拡大とガロア群、固定体、中間体と部分群の対応、ヒルベルトの定理90、正規基底定理
 
 ### §5.1 ガロア拡大の定義
 **内容:** 拡大の自己同型群を導入し、自己同型が最大個数あるときをガロア拡大と定める
@@ -382,6 +382,44 @@
   - Example 5.5-4 ($\mathbb{F}_{16}/\mathbb{F}_2$：ガロア群 $\mathbb{Z}/4\mathbb{Z}$ の部分群 $\{0\} \subset 2\mathbb{Z}/4\mathbb{Z} \subset \mathbb{Z}/4\mathbb{Z}$ と中間体 $\mathbb{F}_{16} \supset \mathbb{F}_4 \supset \mathbb{F}_2$ の対応)
   - Example 5.5-5 ($\mathbb{Q}(\zeta_5)/\mathbb{Q}$：ガロア群は位数 4 の巡回群で、ただ 1 つの 2 次の中間体 $\mathbb{Q}(\sqrt{5})$ をもつ（$\zeta_5 + \zeta_5^{-1} = (\sqrt{5} - 1)/2$）)
   - Remark (逆ガロア問題：任意の有限群が $\mathbb{Q}$ 上のガロア拡大のガロア群として現れるかは未解決である；可解群や $S_n$ では知られている)
+
+### §5.6 ノルム・トレースとヒルベルトの定理90
+**内容:** 拡大体のノルムとトレース、指標の独立性と巡回拡大でのヒルベルトの定理90
+
+- **1. ノルムとトレース**
+  - Definition 5.6-1 (ノルムとトレース：$x \in L$ に対し、次の元を順に $x$ のノルム（norm）、トレース（跡、trace）という。 $N_{L/K}(x) = \prod_{\sigma \in G} \sigma(x), \mathrm{Tr}_{L/K}(x) = \sum_{\sigma \in G} \sigma(x)$)
+  - Example 5.6-1 (2次体：$L = \mathbb{Q}(\sqrt{d})$、$x = a + b\sqrt{d}$ とする。$G$ は恒等写像と $\sqrt{d} \mapsto -\sqrt{d}$ からなるので、$N(x) = a^2 - d b^2$、$\mathrm{Tr}(x) = 2a$ である)
+  - Proposition 5.6-1 (基本性質：$N_{L/K}(x)$ と $\mathrm{Tr}_{L/K}(x)$ は $K$ の元である。ノルムは乗法的で、トレースは $K$ 線形である)
+  - Proof ($\tau \in G$ を施すと、$\sigma$ が $G$ を動くとき $\tau \sigma$ も $G$ 全体を動くので、積と和は変わらない。ガロア拡大では $G$ の固定体は $K$ である。乗法性と線形性は、各 $\sigma$ が体の準同型で $K$ の元を動かさないことから従う)
+  - Lemma 5.6-1 (指標の一次独立性：$\sigma_1, \ldots, \sigma_m$ を相異なる体の準同型 $L \to L$ とする。$c_i \in L$ で、すべての $x$ について $\sum c_i \sigma_i(x) = 0$ ならば、すべての $c_i$ は $0$ である)
+  - Proof (非自明な関係のうち、$0$ でない係数の個数が最小のものをとる。個数が $1$ なら $c_1 \sigma_1(1) = c_1 = 0$ となり矛盾する。$c_1, c_2 \neq 0$ とし、$\sigma_1(y) \neq \sigma_2(y)$ となる $y$ をとる)
+
+- **2. ヒルベルトの定理90**
+  - Theorem 5.6-1 (ヒルベルトの定理90：$L/K$ を巡回拡大とし、$\sigma$ を $G$ の生成元とする。$\beta \in L$ について、$N_{L/K}(\beta) = 1$ であるための必要十分条件は、次の形に書けることである。 $\beta = \frac{\alpha}{\sigma(\alpha)} \qquad (\alpha \in L, \; \alpha \neq 0)$)
+  - Proof (十分性は $N(\sigma \alpha) = N(\alpha)$ から従う。必要性を示す。$b_0 = 1$、$b_i = \beta \sigma(\beta) \cdots \sigma^{i-1}(\beta)$ とおく。Lemma 5.6-1 より、次の写像は恒等的に $0$ ではない)
+  - Theorem 5.6-2 (加法版の定理90：同じ仮定で、$\mathrm{Tr}_{L/K}(\beta) = 0$ であることと、$\beta = \alpha - \sigma(\alpha)$ となる $\alpha \in L$ が存在することは同値である)
+  - Proof (十分性は $\mathrm{Tr}(\sigma \alpha) = \mathrm{Tr}(\alpha)$ による。必要性を示す。$\mathrm{Tr}(c) \neq 0$ となる $c$ をとり、$s_i = \beta + \sigma\beta + \cdots + \sigma^i \beta$ とおく。次の元を考える)
+  - Corollary 5.6-1 (巡回拡大とべき根：$K$ の標数が $n$ を割らず、$K$ が1の原始 $n$ 乗根 $\zeta$ を含むとする。$L/K$ が $n$ 次の巡回拡大ならば、$L = K(\alpha)$、$\alpha^n \in K$ となる $\alpha$ が存在する)
+  - Proof ($\zeta \in K$ なので $N(\zeta) = \zeta^n = 1$ である。Theorem 5.6-1 より $\zeta = \alpha / \sigma(\alpha)$、すなわち $\sigma(\alpha) = \zeta^{-1} \alpha$ となる $\alpha \neq 0$ がある)
+  - Example 5.6-2 (単位円の有理点：$L = \mathbb{Q}(i)$ では、$N(a + bi) = a^2 + b^2$ である。定理90より、$a^2 + b^2 = 1$ を満たす有理数の組は $a + bi = \alpha / \bar{\alpha}$、$\alpha = m + ni$（$m, n$ は整数）と書ける。展開すると次を得て、ピタゴラス数の公式が再現される。 $a + bi = \frac{(m^2 - n^2) + 2mn\, i}{m^2 + n^2}$)
+  - Remark (ガロアコホモロジー：定理90は、現代の言葉では「乗法群 $L^{\times}$ に係数をもつガロア群の1次コホモロジーは自明である」と述べられます。この形は巡回でないガロア拡大でも成り立ちます。ヒルベルトの数論に関する報告書の90番目の定理だったことが、名前の由来です)
+
+### §5.7 正規基底定理
+**内容:** ガロア拡大の正規基底の存在
+
+- **1. 正規基底**
+  - Definition 5.7-1 (正規基底：$\alpha \in L$ の共役 $\{ \sigma(\alpha) \mid \sigma \in G \}$ が $K$ 上の $L$ の基底になるとき、これを正規基底（normal basis）という)
+  - Example 5.7-1 (2次拡大と円分体：$\mathbb{Q}(\sqrt{2})$ では $\alpha = 1 + \sqrt{2}$ の共役 $1 \pm \sqrt{2}$ が正規基底である。$\alpha = \sqrt{2}$ の共役 $\pm \sqrt{2}$ は1次従属で、正規基底でない。素数 $p$ について、$\mathbb{Q}(\zeta_p)$ の元 $\zeta_p$ の共役 $\zeta_p, \ldots, \zeta_p^{p-1}$ は正規基底である)
+  - Lemma 5.7-1 (行列式による判定：$G = \{ \sigma_1, \ldots, \sigma_n \}$ とする。$\det ( \sigma_i^{-1} \sigma_j (\alpha) ) \neq 0$ ならば、$\alpha$ の共役は正規基底である)
+  - Proof ($c_j \in K$ で $\sum_j c_j \sigma_j(\alpha) = 0$ とする。$\sigma_i^{-1}$ を施すと、すべての $i$ で $\sum_j c_j \sigma_i^{-1} \sigma_j (\alpha) = 0$ となる。係数行列の行列式が $0$ でないので、$c = 0$ である)
+
+- **2. 正規基底定理**
+  - Theorem 5.7-1 (正規基底定理：有限次ガロア拡大は、正規基底をもつ)
+  - Proof (巡回拡大の場合。$\sigma$ を生成元とし、$L$ を $t$ の作用を $\sigma$ とする $K[t]$ 加群とみる。指標の一次独立性より、$1, \sigma, \ldots, \sigma^{n-1}$ は $K$ 上一次独立である)
+  - Corollary 5.7-1 (ガロア群の正則表現：$L$ は、$K[G]$ 加群として群環 $K[G]$ と同型である)
+  - Proof (正規基底 $\{ \sigma \alpha \}$ をとり、$\sum c_{\sigma} \sigma \in K[G]$ を $\sum c_{\sigma} \sigma(\alpha)$ に対応させる。基底を基底に移すので $K$ 線形同型であり、$\tau \in G$ の左からの積と $\tau$ の作用は両立する)
+  - Example 5.7-2 (有限体の正規基底：$\mathbb{F}_4 = \mathbb{F}_2(\omega)$（$\omega^2 + \omega + 1 = 0$）では、フロベニウス写像は $\omega$ を $\omega^2 = \omega + 1$ に移す。$\{ \omega, \omega^2 \}$ は一次独立なので正規基底である。この基底では、2乗の計算は座標の入れ替えになる)
+  - Remark (計算への応用：有限体の正規基底を使うと、$p$ 乗の計算が座標の巡回シフトだけで済みます。このため、暗号や符号の回路で利用されます。代数体の整数環に正規基底があるかという問題は、はるかに難しく、ガロア加群の理論として研究されています)
 
 ---
 

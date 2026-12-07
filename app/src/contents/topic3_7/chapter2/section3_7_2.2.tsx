@@ -174,7 +174,7 @@ export default function DistributionFunctions() {
             </p>
 
             <ContentBox type="remark" title="逆関数法とその応用">
-                <p>計算機は <InlineMath math="(0,1)" /> 上の一様乱数を高速に作れるので、分位点関数が計算できる分布なら、<InlineMath math="F^{-1}(U)" /> によって乱数が作れます。これを<b>逆関数法（inverse transform sampling）</b>といい、§8.4 のモンテカルロ法の基礎になります。理論面では、同じ一様乱数 <InlineMath math="U" /> に異なる分布関数の分位点関数を代入すると、異なる分布の確率変数を一つの確率空間上に「そろえて」作れます。§6.4 では、この考え方を使って、分布収束を概収束に置き換えるスコロホッドの表現定理を証明します。</p>
+                <p>計算機は <InlineMath math="(0,1)" /> 上の一様乱数を高速に作れるので、分位点関数が計算できる分布なら、<InlineMath math="F^{-1}(U)" /> によって乱数が作れます。これを<b>逆関数法（inverse transform sampling）</b>といい、§8.5 のモンテカルロ法の基礎になります。理論面では、同じ一様乱数 <InlineMath math="U" /> に異なる分布関数の分位点関数を代入すると、異なる分布の確率変数を一つの確率空間上に「そろえて」作れます。§6.4 では、この考え方を使って、分布収束を概収束に置き換えるスコロホッドの表現定理を証明します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.2 のまとめ">

@@ -85,11 +85,20 @@ export default function Exercises3_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p><InlineMath math="F(x, u, p) = e^{p}" /> の過剰関数 <InlineMath math="E(x, u, p, q)" /> を求め、常に <InlineMath math="E \geq 0" /> であることを確かめよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="F_p = e^p" /> なので、Definition 4.4-3 より次を得る。</p>
+                        <BlockMath math="\begin{aligned} E &= e^q - e^p - (q - p) e^p \\ &= e^p \bigl( e^{q - p} - 1 - (q - p) \bigr) \end{aligned}" />
+                        <p>任意の実数 <InlineMath math="t" /> で <InlineMath math="e^t \geq 1 + t" /> なので、<InlineMath math="E \geq 0" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="4" number={8}>
+                <ExerciseProblem chapterId="4" number={9}>
                     <p><InlineMath math="0 < T < \pi" /> とする。<InlineMath math="\eta(0) = \eta(T) = 0" /> を満たす任意の <InlineMath math="C^2" /> 級関数 <InlineMath math="\eta" /> について</p>
                     <BlockMath math="\int_0^T\eta'^2\,dx \ge \int_0^T\eta^2\,dx" />
                     <p>が成り立ち、等号は <InlineMath math="\eta \equiv 0" /> のときに限ることを、平方完成によって証明せよ。</p>
@@ -105,7 +114,7 @@ export default function Exercises3_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={9}>
+                <ExerciseProblem chapterId="4" number={10}>
                     <p><InlineMath math="F(x, p)" /> は <InlineMath math="u" /> を含まない <InlineMath math="C^3" /> 級関数で、<InlineMath math="F_{pp} > 0" /> を満たすとする。<InlineMath math="\displaystyle J[u] = \int_a^b F(x, u')\,dx" /> の任意の極値曲線について、<InlineMath math="a" /> の共役点が存在しないことを証明せよ。さらに、固定端条件を満たす極値曲線は <InlineMath math="J" /> の最小点であることを示せ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（ヤコビ方程式）</b> <InlineMath math="F_{uu} = F_{uu'} = 0" /> なので <InlineMath math="Q = 0" />、<InlineMath math="P = F_{pp}(x, u') > 0" /> である。ヤコビ方程式は <InlineMath math="(Ph')' = 0" /> で、<InlineMath math="h(a) = 0" />、<InlineMath math="h'(a) = 1" /> の解は <InlineMath math="Ph' = P(a)" /> から</p>
@@ -117,7 +126,7 @@ export default function Exercises3_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={10}>
+                <ExerciseProblem chapterId="4" number={11}>
                     <p>ヤコビ方程式が <InlineMath math="-h'' + Q(x)h = 0" />（<InlineMath math="P \equiv 1" />、<InlineMath math="Q" /> は連続）の形で、定数 <InlineMath math="k > 0" /> について <InlineMath math="Q \ge -k^2" /> が成り立つとする。<InlineMath math="a" /> の共役点 <InlineMath math="c" /> が存在すれば <InlineMath math="c \ge a + \pi/k" /> であることを証明せよ（シュトゥルムの比較定理の一種）。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（設定）</b> <InlineMath math="h = h_a" /> とし、<InlineMath math="c" /> を <InlineMath math="h" /> の <InlineMath math="a" /> より右の最初の零点とする。<InlineMath math="c < a + \pi/k" /> と仮定して矛盾を導く。<InlineMath math="h'(a) = 1" /> なので <InlineMath math="(a, c)" /> で <InlineMath math="h > 0" /> である。<InlineMath math="h'(c) = 0" /> なら解の一意性から <InlineMath math="h \equiv 0" /> となるので <InlineMath math="h'(c) \ne 0" /> で、<InlineMath math="h" /> は <InlineMath math="c" /> の左で正なので <InlineMath math="h'(c) < 0" /> である。<InlineMath math="v = \sin(k(x - a))" /> は <InlineMath math="v'' = -k^2v" /> を満たし、<InlineMath math="(a, c]" /> で <InlineMath math="v > 0" /> である。</p>
@@ -131,6 +140,17 @@ export default function Exercises3_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={12}>
+                    <p><InlineMath math="\displaystyle J[u] = \int_0^1 u'^4\, dx" />、<InlineMath math="u(0) = 0" />、<InlineMath math="u(1) = 1" /> とする。<InlineMath math="u_0 = x" /> が、条件を満たすすべての <InlineMath math="C^1" /> 級関数の中で最小値を与えることを、極値曲線の場を用いて証明せよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="F = p^4" /> のオイラー＝ラグランジュ方程式は <InlineMath math="(4 u'^3)' = 0" /> で、直線はその解である。傾き <InlineMath math="1" /> の平行線 <InlineMath math="u = x + c" /> は平面全体を覆うので、<InlineMath math="\pi = 1" /> は場の勾配関数であり、<InlineMath math="u_0" /> はこの場に埋め込まれる。</p>
+                        <p>過剰関数は次のようになる。</p>
+                        <BlockMath math="E = q^4 - 1 - 4 (q - 1) = (q - 1)^2 (q^2 + 2q + 3)" />
+                        <p><InlineMath math="q^2 + 2q + 3 = (q+1)^2 + 2 > 0" /> なので <InlineMath math="E \geq 0" /> である。Theorem 4.4-2 より、すべての許容関数 <InlineMath math="u" /> で <InlineMath math="J[u] \geq J[u_0] = 1" /> である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

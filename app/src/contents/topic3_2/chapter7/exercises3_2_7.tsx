@@ -82,11 +82,18 @@ export default function Exercises3_2_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={8}>
+                    <p><InlineMath math="f(z) = z^3 + 2" /> の <InlineMath math="z = 0" /> の近くで、<InlineMath math="2" /> に十分近い <InlineMath math="w \neq 2" /> に対する方程式 <InlineMath math="f(z) = w" /> の <InlineMath math="0" /> に近い解は何個あるか。理由とともに答えよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="f(0) = 2" /> であり、<InlineMath math="f(z) - 2 = z^3" /> の <InlineMath math="0" /> における零点の位数は <InlineMath math="3" /> である。Theorem 7.5-1 より、解は相異なる <InlineMath math="3" /> 個である。実際、<InlineMath math="z^3 = w - 2" /> の3つの3乗根がそれである。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="7" number={8}>
+                <ExerciseProblem chapterId="7" number={9}>
                     <p><InlineMath math="f" /> を閉円板 <InlineMath math="\overline{D}(a, r)" /> を含む開集合上の正則関数とし、円周 <InlineMath math="C" />：<InlineMath math="|z - a| = r" /> 上に零点をもたないとする。<InlineMath math="D(a, r)" /> 内の <InlineMath math="f" /> の零点を、重複を込めて <InlineMath math="\alpha_1, \ldots, \alpha_N" /> とすると</p>
                     <BlockMath math="\frac{1}{2\pi i}\oint_C \frac{zf'(z)}{f(z)}\,dz = \alpha_1 + \cdots + \alpha_N" />
                     <p className="mt-2">が成り立つことを示せ。</p>
@@ -102,7 +109,7 @@ export default function Exercises3_2_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={9}>
+                <ExerciseProblem chapterId="7" number={10}>
                     <p><InlineMath math="p(z) = z^n + a_{n-1}z^{n-1} + \cdots + a_1 z + a_0" />（<InlineMath math="n \ge 1" />）とし、<InlineMath math="M = \max_k |a_k|" /> とする。<InlineMath math="p" /> のすべての根は <InlineMath math="|z| < 1 + M" /> を満たすことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="M = 0" /> なら <InlineMath math="p(z) = z^n" /> であり、根は <InlineMath math="0" /> だけなので成り立つ。<InlineMath math="M > 0" /> とし、<InlineMath math="R = 1 + M > 1" /> とおく。<InlineMath math="g(z) = a_{n-1}z^{n-1} + \cdots + a_0" /> とすると、<InlineMath math="|z| = R" /> 上で</p>
@@ -113,7 +120,7 @@ export default function Exercises3_2_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="7" number={10}>
+                <ExerciseProblem chapterId="7" number={11}>
                     <p><InlineMath math="P" />、<InlineMath math="Q" /> を多項式とし、<InlineMath math="Q \neq 0" />、<InlineMath math="\deg Q \ge \deg P + 2" /> とする。有理関数 <InlineMath math="f = P/Q" /> の、<InlineMath math="\mathbb{C}" /> 内のすべての極における留数の和は <InlineMath math="0" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> の極は <InlineMath math="Q" /> の根の一部であり、有限個 <InlineMath math="c_1, \ldots, c_k" /> である。<InlineMath math="Q(z) = bz^q + \cdots" />（<InlineMath math="b \neq 0" />、<InlineMath math="q = \deg Q" />）、<InlineMath math="p = \deg P \le q - 2" /> とする。<InlineMath math="|z| \to \infty" /> のとき <InlineMath math="|z^q/Q(z)| \to 1/|b|" />、<InlineMath math="|P(z)/z^p|" /> は有界なので、ある <InlineMath math="K > 0" /> と <InlineMath math="R_0 > \max_j |c_j|" /> があって、<InlineMath math="|z| \ge R_0" /> で</p>
@@ -126,6 +133,15 @@ export default function Exercises3_2_Chapter7() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="7" number={12}>
+                    <p>領域 <InlineMath math="U" /> 上の正則関数 <InlineMath math="f" /> について、<InlineMath math="\mathrm{Im}\, f = (\mathrm{Re}\, f)^2" /> が <InlineMath math="U" /> 全体で成り立つならば、<InlineMath math="f" /> は定数であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>仮定より、像 <InlineMath math="f(U)" /> は放物線 <InlineMath math="v = u^2" /> の上の点の集合に含まれる。この放物線はどの円板も含まない。実際、点 <InlineMath math="(u, u^2)" /> を中心とする任意の円板は、放物線上にない点 <InlineMath math="(u, u^2 + \varepsilon)" /> を含む。</p>
+                        <p><InlineMath math="f" /> が定数でないとすると、開写像定理（Theorem 7.5-2）より <InlineMath math="f(U)" /> は空でない開集合となり、矛盾する。よって <InlineMath math="f" /> は定数である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

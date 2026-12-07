@@ -92,11 +92,19 @@ export default function Exercises2_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={8}>
+                    <p><InlineMath math="x > 0" /> で、方程式 <InlineMath math="x^2 y'' - x y' - 3y = 0" /> の一般解を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="y = x^{\lambda}" /> を代入すると <InlineMath math="\lambda(\lambda - 1) - \lambda - 3 = 0" />、すなわち <InlineMath math="\lambda^2 - 2\lambda - 3 = 0" /> を得る。解は <InlineMath math="\lambda = 3, -1" /> である。</p>
+                        <p>Theorem 4.5-1 (1) より、一般解は <InlineMath math="y = C_1 x^3 + C_2 x^{-1}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="4" number={8}>
+                <ExerciseProblem chapterId="4" number={9}>
                     <p><InlineMath math="\lambda_1, \ldots, \lambda_n" /> を相異なる実数とする。関数 <InlineMath math="e^{\lambda_1x}, \ldots, e^{\lambda_nx}" /> が <InlineMath math="\mathbb{R}" /> 上で一次独立であることを、<InlineMath math="n" /> に関する帰納法で示せ。（Theorem 4.1-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="n = 1" /> のとき、<InlineMath math="c_1e^{\lambda_1x} = 0" /> なら <InlineMath math="e^{\lambda_1x} > 0" /> より <InlineMath math="c_1 = 0" /> である。</p>
@@ -109,7 +117,7 @@ export default function Exercises2_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={9}>
+                <ExerciseProblem chapterId="4" number={10}>
                     <p><InlineMath math="\gamma > 0" />、<InlineMath math="\omega > 0" /> を定数とする。減衰振動の方程式 <InlineMath math="y'' + 2\gamma y' + \omega^2y = 0" /> のすべての解は、<InlineMath math="x \to \infty" /> で 0 に収束することを示せ。</p>
                     <ExerciseSolution>
                         <p>特性多項式 <InlineMath math="\lambda^2 + 2\gamma\lambda + \omega^2" /> の根は <InlineMath math="\lambda = -\gamma \pm \sqrt{\gamma^2 - \omega^2}" /> である。</p>
@@ -122,7 +130,7 @@ export default function Exercises2_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="4" number={10}>
+                <ExerciseProblem chapterId="4" number={11}>
                     <p>実数係数の多項式 <InlineMath math="p" /> に対し、複素数値関数 <InlineMath math="\phi = u + iv" />（<InlineMath math="u, v" /> は実数値）が <InlineMath math="p(D)\phi = 0" /> をみたすならば、<InlineMath math="u" />、<InlineMath math="v" /> も <InlineMath math="p(D)y = 0" /> の解であることを示せ（Proposition 4.3-1）。さらに <InlineMath math="\alpha, \beta \in \mathbb{R}" />、<InlineMath math="\beta \neq 0" /> のとき、<InlineMath math="u = e^{\alpha x}\cos\beta x" />、<InlineMath math="v = e^{\alpha x}\sin\beta x" /> について <InlineMath math="W[u, v] = \beta e^{2\alpha x}" /> を示し、両者が一次独立であることを示せ。</p>
                     <ExerciseSolution>
                         <p>複素数値関数の微分は実部と虚部をそれぞれ微分したものなので、<InlineMath math="D^k\phi = D^ku + iD^kv" /> である。<InlineMath math="p" /> の係数は実数なので</p>
@@ -135,6 +143,16 @@ export default function Exercises2_6_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="4" number={12}>
+                    <p><InlineMath math="x^2 y'' + a x y' + b y = 0" />（<InlineMath math="a, b" /> は実数）の <InlineMath math="x > 0" /> におけるすべての解が、<InlineMath math="x \to +0" /> で <InlineMath math="0" /> に収束するための必要十分条件は、<InlineMath math="a < 1" /> かつ <InlineMath math="b > 0" /> であることを証明せよ。</p>
+                    <ExerciseSolution>
+                        <p>特性方程式 <InlineMath math="\lambda^2 + (a-1)\lambda + b = 0" /> の解を <InlineMath math="\lambda_1, \lambda_2" /> とする。Theorem 4.5-1 の3つの形のそれぞれで、すべての解が <InlineMath math="0" /> に収束することは、両方の解の実部が正であることと同値である。</p>
+                        <p>実際、実部が正ならば <InlineMath math="x^{\mathrm{Re}\, \lambda}" /> は、<InlineMath math="\log x" /> を掛けても <InlineMath math="0" /> に収束する。実部が <InlineMath math="0" /> 以下の解があれば、<InlineMath math="x^{\lambda}" />（虚数のときは <InlineMath math="x^{\alpha} \cos(\beta \log x)" />）は <InlineMath math="0" /> に収束しない。</p>
+                        <p>2次方程式の2解の実部がともに正である条件は、解の和が正かつ積が正であることである。和は <InlineMath math="1 - a" />、積は <InlineMath math="b" /> なので、<InlineMath math="a < 1" /> かつ <InlineMath math="b > 0" /> を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

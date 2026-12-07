@@ -34,12 +34,14 @@ export const roadmapData: Stage[] = [
                 title: "線形代数学I",
                 chapters: [
                     {
-                        id: "1", title: "ベクトル", description: "直感的な定義と演算、内積・ノルム、一次独立性",
+                        id: "1", title: "ベクトル", description: "直感的な定義と演算、内積・ノルム、一次独立性、外積、直線と平面の方程式",
                         sections: [
                             { id: "1.1", title: "ベクトルとは何か", description: "$n$次元列ベクトルの定義、零ベクトル、成分表示" },
                             { id: "1.2", title: "ベクトルの演算", description: "和・差・スカラー倍の定義と計算" },
                             { id: "1.3", title: "内積とノルム", description: "内積の定義、ノルム（大きさ）、なす角" },
-                            { id: "1.4", title: "重要な不等式と一次独立", description: "コーシー＝シュワルツの不等式、三角不等式、一次独立と一次従属" }
+                            { id: "1.4", title: "重要な不等式と一次独立", description: "コーシー＝シュワルツの不等式、三角不等式、一次独立と一次従属" },
+                            { id: "1.5", title: "外積", description: "3次元ベクトルの外積の定義、性質、平行四辺形の面積とスカラー三重積" },
+                            { id: "1.6", title: "直線と平面の方程式", description: "直線のベクトル方程式、平面の法線ベクトルと方程式、点と平面の距離" }
                         ]
                     },
                     {
@@ -61,13 +63,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "行列式", description: "$2\\times 2$・$3\\times 3$の行列式、余因子展開、クラメルの公式",
+                        id: "4", title: "行列式", description: "$2\\times 2$・$3\\times 3$の行列式、余因子展開、クラメルの公式、置換による定義",
                         sections: [
                             { id: "4.1", title: "$2\\times 2$行列式の定義", description: "定義と幾何学的意味（面積）" },
                             { id: "4.2", title: "$3\\times 3$行列式", description: "サラスの方法による計算" },
                             { id: "4.3", title: "一般の行列式と余因子展開", description: "任意の$n\\times n$行列式への拡張" },
-                            { id: "4.4", title: "行列式の性質", description: "多重線形性、交代性、積の法則" },
-                            { id: "4.5", title: "クラメルの公式", description: "行列式を用いた連立方程式の解法" }
+                            { id: "4.4", title: "置換と行列式", description: "置換と符号の定義、置換の和による行列式の定義と余因子展開との一致" },
+                            { id: "4.5", title: "行列式の性質", description: "多重線形性、交代性、積の法則" },
+                            { id: "4.6", title: "クラメルの公式", description: "行列式を用いた連立方程式の解法" }
                         ]
                     },
                     {
@@ -104,25 +107,27 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "微分", description: "導関数の定義と計算、ロピタルの定理、関数の極値",
+                        id: "2", title: "微分", description: "導関数の定義と計算、ロピタルの定理、関数の極値、双曲線関数",
                         sections: [
                             { id: "2.1", title: "導関数の定義と意味", description: "差分商、導関数の定義、微分可能性と連続性" },
                             { id: "2.2", title: "微分の計算法則", description: "和・差・積・商の微分法則、基本関数の導関数" },
                             { id: "2.3", title: "合成関数の微分と逆関数の微分", description: "連鎖律、逆関数微分法、対数微分法" },
-                            { id: "2.4", title: "高階導関数", description: "第$n$次導関数、ライプニッツの公式" },
-                            { id: "2.5", title: "ロピタルの定理", description: "不定形、適用手順と注意点" },
-                            { id: "2.6", title: "微分の応用", description: "増減表、極値、凹凸、グラフの概形" }
+                            { id: "2.4", title: "双曲線関数", description: "双曲線関数と逆双曲線関数の定義、恒等式、導関数と積分への応用" },
+                            { id: "2.5", title: "高階導関数", description: "第$n$次導関数、ライプニッツの公式" },
+                            { id: "2.6", title: "ロピタルの定理", description: "不定形、適用手順と注意点" },
+                            { id: "2.7", title: "微分の応用", description: "増減表、極値、凹凸、グラフの概形" }
                         ]
                     },
                     {
-                        id: "3", title: "積分", description: "不定積分と定積分、微分積分学の基本定理、置換積分・部分積分",
+                        id: "3", title: "積分", description: "不定積分と定積分、微分積分学の基本定理、置換積分・部分積分、回転体の表面積",
                         sections: [
                             { id: "3.1", title: "不定積分", description: "原始関数の定義、基本積分公式" },
                             { id: "3.2", title: "定積分とリーマン和", description: "リーマン和による定義、定積分の性質" },
                             { id: "3.3", title: "微分積分学の基本定理", description: "第1・第2基本定理、不定積分と定積分の接続" },
                             { id: "3.4", title: "置換積分", description: "1変数の置換積分、定積分への応用" },
                             { id: "3.5", title: "部分積分", description: "部分積分の公式、繰り返し適用、定積分への応用" },
-                            { id: "3.6", title: "積分の応用", description: "面積、回転体の体積、曲線の長さ" }
+                            { id: "3.6", title: "積分の応用", description: "面積、回転体の体積、曲線の長さ" },
+                            { id: "3.7", title: "回転体の表面積とパップス・ギュルダンの定理", description: "回転面の面積公式、重心とパップス・ギュルダンの定理" }
                         ]
                     },
                     {
@@ -187,13 +192,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "線形写像", description: "定義、核、像、次元定理の証明",
+                        id: "3", title: "線形写像", description: "定義、核、像、次元定理の証明、商ベクトル空間",
                         sections: [
                             { id: "3.1", title: "線形写像の定義と例", description: "加法性と斉次性の定義、微分・積分・行列積などの例" },
                             { id: "3.2", title: "核と像", description: "核$\\mathrm{Ker}$と像$\\mathrm{Im}$の定義、これらが部分空間となることの確認" },
                             { id: "3.3", title: "次元定理", description: "次元定理（階数と退化次数の関係）の証明、単射と全射の判定" },
                             { id: "3.4", title: "表現行列", description: "基底を固定したときの行列表現、合成写像の表現行列" },
-                            { id: "3.5", title: "基底変換と表現行列の変換", description: "基底変換による表現行列の変化、相似変換の意味" }
+                            { id: "3.5", title: "基底変換と表現行列の変換", description: "基底変換による表現行列の変化、相似変換の意味" },
+                            { id: "3.6", title: "商ベクトル空間", description: "部分空間による商空間の構成、次元公式、準同型定理" }
                         ]
                     },
                     {
@@ -206,21 +212,23 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "固有値理論", description: "固有値、固有ベクトル、固有空間、固有多項式",
+                        id: "5", title: "固有値理論", description: "固有値、固有ベクトル、固有空間、固有多項式、固有値の位置の評価",
                         sections: [
                             { id: "5.1", title: "固有値・固有ベクトルの定義", description: "固有値・固有ベクトルの定義と幾何学的意味、$Av = \\lambda v$" },
                             { id: "5.2", title: "固有多項式と特性方程式", description: "特性方程式$\\det(A - \\lambda I) = 0$の導出、次数と次元の関係" },
                             { id: "5.3", title: "固有値の計算例", description: "2次・3次行列の固有値計算、複素固有値" },
                             { id: "5.4", title: "固有空間と重複度", description: "固有空間の定義、代数的重複度と幾何的重複度" },
-                            { id: "5.5", title: "異なる固有値の固有ベクトルの独立性", description: "異なる固有値に属する固有ベクトルの線形独立性の証明" }
+                            { id: "5.5", title: "異なる固有値の固有ベクトルの独立性", description: "異なる固有値に属する固有ベクトルの線形独立性の証明" },
+                            { id: "5.6", title: "ゲルシュゴリンの定理", description: "ゲルシュゴリンの円板による固有値の位置の評価と対角優位行列の正則性" }
                         ]
                     },
                     {
-                        id: "6", title: "対角化", description: "対角化可能性の条件と手順",
+                        id: "6", title: "対角化", description: "対角化可能性の条件と手順、同時対角化",
                         sections: [
                             { id: "6.1", title: "対角化の条件", description: "対角化可能であるための必要十分条件、重複度との関係" },
                             { id: "6.2", title: "対角化の手順と応用", description: "対角化の具体的手順、行列のべき乗計算への応用" },
-                            { id: "6.3", title: "対角化不可能な例とジョルダン形の必要性", description: "対角化できない行列の例、ジョルダン標準形の導入" }
+                            { id: "6.3", title: "同時対角化", description: "可換な行列の共通固有ベクトルと同時対角化可能性の判定" },
+                            { id: "6.4", title: "対角化不可能な例とジョルダン形の必要性", description: "対角化できない行列の例、ジョルダン標準形の導入" }
                         ]
                     },
                     {
@@ -260,12 +268,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "11", title: "対称行列と正規行列", description: "実対称行列の直交対角化、エルミート行列、ユニタリ行列",
+                        id: "11", title: "対称行列と正規行列", description: "実対称行列の直交対角化、エルミート行列、ユニタリ行列、ミニマックス原理",
                         sections: [
                             { id: "11.1", title: "実対称行列の固有値", description: "固有値がすべて実数であることの証明" },
                             { id: "11.2", title: "実対称行列の固有ベクトルの直交性", description: "異なる固有値に属する固有ベクトルの直交性の証明" },
                             { id: "11.3", title: "スペクトル定理（実対称行列版）", description: "実対称行列の直交行列による対角化" },
-                            { id: "11.4", title: "エルミート行列と正規行列", description: "エルミート行列・正規行列の定義、ユニタリ対角化可能性" }
+                            { id: "11.4", title: "エルミート行列と正規行列", description: "エルミート行列・正規行列の定義、ユニタリ対角化可能性" },
+                            { id: "11.5", title: "レイリー商とミニマックス原理", description: "レイリー商の最大最小、クーラン・フィッシャーのミニマックス原理と固有値の摂動評価" }
                         ]
                     },
                     {
@@ -322,12 +331,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "テイラーの定理", description: "剰余項の評価",
+                        id: "3", title: "テイラーの定理", description: "剰余項の評価、漸近展開",
                         sections: [
                             { id: "3.1", title: "テイラーの定理の証明", description: "積分剰余項形式・ラグランジュ剰余項形式の証明" },
                             { id: "3.2", title: "剰余項の評価と精度", description: "剰余項の評価方法とテイラー近似の誤差見積もり" },
                             { id: "3.3", title: "マクローリン展開と収束半径", description: "代表的な関数のマクローリン展開と収束半径" },
-                            { id: "3.4", title: "テイラー展開の応用", description: "不定形の評価、不等式の証明、最適化問題への応用" }
+                            { id: "3.4", title: "テイラー展開の応用", description: "不定形の評価、不等式の証明、最適化問題への応用" },
+                            { id: "3.5", title: "漸近展開", description: "ランダウの記号と漸近展開の定義、一意性と計算例" }
                         ]
                     },
                     {
@@ -358,12 +368,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "7", title: "ラグランジュの未定乗数法", description: "制約付き極値問題の理論",
+                        id: "7", title: "ラグランジュの未定乗数法", description: "制約付き極値問題の理論、縁付きヘッセ行列",
                         sections: [
                             { id: "7.1", title: "制約付き極値問題の定式化", description: "制約条件の下での最適化問題の設定" },
                             { id: "7.2", title: "ラグランジュ条件の導出", description: "勾配ベクトルが平行になる条件とその幾何学的意味" },
                             { id: "7.3", title: "複数制約への拡張", description: "複数の制約条件がある場合への一般化" },
-                            { id: "7.4", title: "具体的な最適化問題", description: "図形問題や不等式の証明への応用" }
+                            { id: "7.4", title: "縁付きヘッセ行列と2階の条件", description: "制約付き極値の2階の十分条件と縁付きヘッセ行列による判定" },
+                            { id: "7.5", title: "具体的な最適化問題", description: "図形問題や不等式の証明への応用" }
                         ]
                     },
                     {
@@ -438,13 +449,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "数列と無限級数", description: "数列の収束、コーシー列、上極限・下極限、無限級数の収束",
+                        id: "3", title: "数列と無限級数", description: "数列の収束、コーシー列、上極限・下極限、無限級数の収束、二重級数",
                         sections: [
                             { id: "3.1", title: "数列の収束と発散の定義", description: "収束の定義と極限の一意性、代数演算の定理" },
                             { id: "3.2", title: "部分列と集積点", description: "部分列の定義、ボルツァーノワイエルシュトラスの定理" },
                             { id: "3.3", title: "コーシー列と完備性", description: "コーシー列の定義と実数における収束との同値性" },
                             { id: "3.4", title: "上極限・下極限", description: "上極限・下極限の定義と性質、収束条件との関係" },
-                            { id: "3.5", title: "無限級数の収束と絶対収束", description: "絶対収束と条件収束の区別、各種収束判定法" }
+                            { id: "3.5", title: "無限級数の収束と絶対収束", description: "絶対収束と条件収束の区別、各種収束判定法" },
+                            { id: "3.6", title: "二重級数", description: "二重数列の収束、非負項と絶対収束する二重級数の和の順序交換" }
                         ]
                     },
                     {
@@ -476,12 +488,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "7", title: "関数列と一様収束", description: "各点収束、一様収束の違い、極限と連続・積分・微分の交換",
+                        id: "7", title: "関数列と一様収束", description: "各点収束、一様収束の違い、極限と連続・積分・微分の交換、アスコリ＝アルツェラの定理",
                         sections: [
                             { id: "7.1", title: "各点収束の定義と例", description: "関数列の各点収束の定義と具体的な計算例" },
                             { id: "7.2", title: "一様収束の定義と各点収束との比較", description: "一様収束の定義とその直感的な意味" },
                             { id: "7.3", title: "一様収束と連続性・積分の保存", description: "極限と積分・連続性の順序交換可能性とその証明" },
-                            { id: "7.4", title: "一様収束と微分の交換", description: "極限と微分の順序交換に必要な条件と反例" }
+                            { id: "7.4", title: "一様収束と微分の交換", description: "極限と微分の順序交換に必要な条件と反例" },
+                            { id: "7.5", title: "アスコリ＝アルツェラの定理", description: "同程度連続性と一様有界性、一様収束部分列の存在" }
                         ]
                     },
                     {
@@ -527,13 +540,14 @@ export const roadmapData: Stage[] = [
                 title: "素朴集合論",
                 chapters: [
                     {
-                        id: "1", title: "集合の基礎と公理", description: "集合の演算、ド・モルガンの法則、べき集合、素朴集合論の限界",
+                        id: "1", title: "集合の基礎と公理", description: "集合の演算、ド・モルガンの法則、べき集合、素朴集合論の限界、集合列の極限",
                         sections: [
                             { id: "1.1", title: "集合の定義と表記法", description: "外延的・内包的記法、包含関係や空集合の扱い" },
                             { id: "1.2", title: "集合演算", description: "和集合・共通部分・差集合・補集合の定義と基本性質、ド・モルガンの法則" },
                             { id: "1.3", title: "べき集合と直積", description: "べき集合と直積の定義、集合族の表記" },
-                            { id: "1.4", title: "ラッセルのパラドックス", description: "素朴集合論の矛盾と公理的集合論への動機" },
-                            { id: "1.5", title: "公理的集合論の概観（ZF公理系）", description: "外延の公理や分出公理など主要公理の概観" }
+                            { id: "1.4", title: "集合列の上極限と下極限", description: "集合列の上極限・下極限と極限の定義、単調列と定義関数による特徴付け" },
+                            { id: "1.5", title: "ラッセルのパラドックス", description: "素朴集合論の矛盾と公理的集合論への動機" },
+                            { id: "1.6", title: "公理的集合論の概観（ZF公理系）", description: "外延の公理や分出公理など主要公理の概観" }
                         ]
                     },
                     {
@@ -650,7 +664,7 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "7", title: "コンパクト性", description: "開被覆、有限部分被覆、チコノフの定理、ハイネ＝ボレルの定理、一様連続、パラコンパクト性",
+                        id: "7", title: "コンパクト性", description: "開被覆、有限部分被覆、チコノフの定理、ハイネ＝ボレルの定理、一様連続、パラコンパクト性、ネットとフィルター",
                         sections: [
                             { id: "7.1", title: "コンパクト性の定義", description: "任意の開被覆から有限部分被覆が抽出できる性質" },
                             { id: "7.2", title: "コンパクト集合の基本性質", description: "連続写像による像の保存やハウスドルフ空間内の閉集合性" },
@@ -658,8 +672,9 @@ export const roadmapData: Stage[] = [
                             { id: "7.4", title: "積空間のコンパクト性とチコノフの定理", description: "チューブ補題、有限積のコンパクト性、任意個の積に関するチコノフの定理" },
                             { id: "7.5", title: "ハイネ＝ボレルの定理", description: "ユークリッド空間における有界閉集合とコンパクト性の同値性" },
                             { id: "7.6", title: "逐次コンパクト性", description: "点列における収束部分列の存在とコンパクト性との違い" },
-                            { id: "7.7", title: "局所コンパクト性と1点コンパクト化", description: "各点がコンパクト近傍を持つ空間とアレクサンドロフの1点コンパクト化" },
-                            { id: "7.8", title: "パラコンパクト性と1の分割", description: "局所有限な細分、パラコンパクト空間の正規性、1の分割の存在" }
+                            { id: "7.7", title: "ネットとフィルター", description: "有向集合とネットの収束、フィルターと極限、閉包・連続性・コンパクト性の特徴付け" },
+                            { id: "7.8", title: "局所コンパクト性と1点コンパクト化", description: "各点がコンパクト近傍を持つ空間とアレクサンドロフの1点コンパクト化" },
+                            { id: "7.9", title: "パラコンパクト性と1の分割", description: "局所有限な細分、パラコンパクト空間の正規性、1の分割の存在" }
                         ]
                     },
                     {
@@ -699,22 +714,24 @@ export const roadmapData: Stage[] = [
                 title: "微分方程式I",
                 chapters: [
                     {
-                        id: "1", title: "1階常微分方程式", description: "変数分離形、同次形、線形、完全微分方程式、特殊型",
+                        id: "1", title: "1階常微分方程式", description: "変数分離形、同次形、線形、完全微分方程式、特殊型、直交曲線族",
                         sections: [
                             { id: "1.1", title: "変数分離形", description: "変数分離形の方程式の解法と指数成長モデルなどの具体例" },
                             { id: "1.2", title: "1階線形方程式", description: "積分因子を用いた解法と同次形の変数変換" },
                             { id: "1.3", title: "完全微分方程式", description: "完全微分方程式の判定条件と積分因子による変換" },
                             { id: "1.4", title: "ベルヌーイ型とリッカティ型", description: "ベルヌーイ方程式の置換とリッカティ方程式の線形化" },
-                            { id: "1.5", title: "クレロー方程式と包絡線", description: "クレロー方程式の一般解と特異解としての包絡線の導出" }
+                            { id: "1.5", title: "クレロー方程式と包絡線", description: "クレロー方程式の一般解と特異解としての包絡線の導出" },
+                            { id: "1.6", title: "直交曲線族", description: "曲線族の微分方程式と直交曲線族の求め方" }
                         ]
                     },
                     {
-                        id: "2", title: "存在と一意性", description: "ピカールの逐次近似法、リプシッツ条件",
+                        id: "2", title: "存在と一意性", description: "ピカールの逐次近似法、リプシッツ条件、ペアノの存在定理",
                         sections: [
                             { id: "2.1", title: "初期値問題の設定", description: "初期値問題の形式と局所解・大域解の違い" },
                             { id: "2.2", title: "リプシッツ条件", description: "リプシッツ連続の概念と一意性定理における役割" },
                             { id: "2.3", title: "ピカール＝リンデレーフの定理", description: "リプシッツ連続性に基づく局所的な解の存在と一意性の定理" },
-                            { id: "2.4", title: "逐次近似による証明", description: "ピカール反復の収束性と縮小写像の原理による証明" }
+                            { id: "2.4", title: "逐次近似による証明", description: "ピカール反復の収束性と縮小写像の原理による証明" },
+                            { id: "2.5", title: "ペアノの存在定理", description: "連続性だけを仮定した解の存在とアスコリ＝アルツェラの定理による証明" }
                         ]
                     },
                     {
@@ -727,20 +744,22 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "定数係数線形方程式", description: "特性方程式、重根の場合、複素根",
+                        id: "4", title: "定数係数線形方程式", description: "特性方程式、重根の場合、複素根、コーシー＝オイラー方程式",
                         sections: [
                             { id: "4.1", title: "特性方程式と実数単根の場合", description: "特性方程式の導入と実数単根に対する基本解" },
                             { id: "4.2", title: "重根の場合", description: "特性方程式が重根を持つ場合の基本解系の構成" },
                             { id: "4.3", title: "複素根の場合", description: "複素共役根に対する実数関数の基本解とオイラーの公式への関連" },
-                            { id: "4.4", title: "$n$階方程式の一般解の構造", description: "高階定数係数線形方程式の一般解と物理モデルへの応用" }
+                            { id: "4.4", title: "$n$階方程式の一般解の構造", description: "高階定数係数線形方程式の一般解と物理モデルへの応用" },
+                            { id: "4.5", title: "コーシー＝オイラー方程式", description: "変数変換による定数係数化と一般解の分類" }
                         ]
                     },
                     {
-                        id: "5", title: "非斉次方程式の解法", description: "未定係数法、定数変化法（一般化）、グリーン関数",
+                        id: "5", title: "非斉次方程式の解法", description: "未定係数法、定数変化法（一般化）、グリーン関数、微分演算子法",
                         sections: [
                             { id: "5.1", title: "未定係数法", description: "右辺が特定の関数形である場合の特殊解の仮定と決定" },
-                            { id: "5.2", title: "定数変化法（一般化）", description: "高階方程式への定数変化法の拡張とロンスキアンによる公式" },
-                            { id: "5.3", title: "グリーン関数の導入", description: "初等的なグリーン関数の構成とインパルス応答の概念" }
+                            { id: "5.2", title: "微分演算子法", description: "微分演算子の多項式と逆演算子による特殊解の計算" },
+                            { id: "5.3", title: "定数変化法（一般化）", description: "高階方程式への定数変化法の拡張とロンスキアンによる公式" },
+                            { id: "5.4", title: "グリーン関数の導入", description: "初等的なグリーン関数の構成とインパルス応答の概念" }
                         ]
                     },
                     {
@@ -786,12 +805,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "素数", description: "素数の無限性、素因数分解の一意性、エラトステネスの篩",
+                        id: "3", title: "素数", description: "素数の無限性、素因数分解の一意性、エラトステネスの篩、ルジャンドルの公式",
                         sections: [
                             { id: "3.1", title: "素数の定義と基本性質", description: "素数と合成数の定義、素数が積を割り切る性質" },
                             { id: "3.2", title: "算術の基本定理", description: "素因数分解の存在と一意性の証明" },
-                            { id: "3.3", title: "素数の無限性", description: "ユークリッドの証明やディリクレの算術級数定理の紹介" },
-                            { id: "3.4", title: "エラトステネスの篩と素数分布", description: "素数を列挙するアルゴリズムと素数定理の紹介" }
+                            { id: "3.3", title: "ルジャンドルの公式", description: "素数の指数関数（p進付値）と階乗の素因数分解" },
+                            { id: "3.4", title: "素数の無限性", description: "ユークリッドの証明やディリクレの算術級数定理の紹介" },
+                            { id: "3.5", title: "エラトステネスの篩と素数分布", description: "素数を列挙するアルゴリズムと素数定理の紹介" }
                         ]
                     },
                     {
@@ -813,30 +833,40 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "6", title: "オイラー関数", description: "$\\phi(n)$の性質、オイラーの定理",
+                        id: "6", title: "オイラー関数", description: "$\\phi(n)$の性質、オイラーの定理、約数関数と完全数",
                         sections: [
                             { id: "6.1", title: "$\\phi(n)$の定義と計算公式", description: "オイラー関数$\\phi(n)$の定義と素数べきでの公式" },
                             { id: "6.2", title: "$\\phi$の乗法性", description: "互いに素な整数に対する乗法性の証明" },
                             { id: "6.3", title: "オイラーの定理", description: "フェルマーの小定理の一般化としてのオイラーの定理とその証明" },
-                            { id: "6.4", title: "$\\phi$の約数和公式と素因数分解への応用", description: "約数にわたる和の公式$\\sum_{d \\mid n} \\phi(d) = n$と、素因数分解を用いた計算" }
+                            { id: "6.4", title: "$\\phi$の約数和公式と素因数分解への応用", description: "約数にわたる和の公式$\\sum_{d \\mid n} \\phi(d) = n$と、素因数分解を用いた計算" },
+                            { id: "6.5", title: "約数関数と完全数", description: "約数の個数と和、完全数とメルセンヌ素数" }
                         ]
                     },
                     {
-                        id: "7", title: "連分数", description: "有理数・無理数の連分数展開と、近似の理論",
+                        id: "7", title: "原始根と平方剰余", description: "位数、原始根、ルジャンドル記号、平方剰余の相互法則",
                         sections: [
-                            { id: "7.1", title: "有理数の連分数展開", description: "ユークリッドの互除法との関係、有限連分数と近似分数" },
-                            { id: "7.2", title: "無理数の無限連分数展開", description: "連分数展開の存在と一意性、近似分数の漸化式" },
-                            { id: "7.3", title: "近似分数と最良近似", description: "近似分数による近似の精度、ディリクレの近似定理" },
-                            { id: "7.4", title: "周期連分数と二次無理数", description: "ラグランジュの定理、$\\sqrt{2}$や黄金比の連分数展開" }
+                            { id: "7.1", title: "位数と原始根", description: "法に関する位数、素数を法とする原始根の存在" },
+                            { id: "7.2", title: "平方剰余とルジャンドル記号", description: "平方剰余の定義、オイラーの規準とガウスの補題、第1・第2補充法則" },
+                            { id: "7.3", title: "平方剰余の相互法則", description: "格子点の数え上げによる相互法則の証明と計算への応用" }
                         ]
                     },
                     {
-                        id: "8", title: "ペル方程式", description: "連分数による解法と、解全体の構造",
+                        id: "8", title: "連分数", description: "有理数・無理数の連分数展開と、近似の理論",
                         sections: [
-                            { id: "8.1", title: "ペル方程式の定式化", description: "方程式$x^2-dy^2=1$、自明な解と解の存在の問題" },
-                            { id: "8.2", title: "連分数による基本解の構成", description: "$\\sqrt{d}$の連分数展開と、基本解の存在" },
-                            { id: "8.3", title: "解全体の構造", description: "基本解のべきによる全解の表示、漸化式" },
-                            { id: "8.4", title: "関連する不定方程式", description: "負のペル方程式$x^2-dy^2=-1$、一般の$x^2-dy^2=N$" }
+                            { id: "8.1", title: "有理数の連分数展開", description: "ユークリッドの互除法との関係、有限連分数と近似分数" },
+                            { id: "8.2", title: "無理数の無限連分数展開", description: "連分数展開の存在と一意性、近似分数の漸化式" },
+                            { id: "8.3", title: "近似分数と最良近似", description: "近似分数による近似の精度、ディリクレの近似定理" },
+                            { id: "8.4", title: "周期連分数と二次無理数", description: "ラグランジュの定理、$\\sqrt{2}$や黄金比の連分数展開" }
+                        ]
+                    },
+                    {
+                        id: "9", title: "ペル方程式", description: "連分数による解法と、解全体の構造、ピタゴラス数",
+                        sections: [
+                            { id: "9.1", title: "ペル方程式の定式化", description: "方程式$x^2-dy^2=1$、自明な解と解の存在の問題" },
+                            { id: "9.2", title: "連分数による基本解の構成", description: "$\\sqrt{d}$の連分数展開と、基本解の存在" },
+                            { id: "9.3", title: "解全体の構造", description: "基本解のべきによる全解の表示、漸化式" },
+                            { id: "9.4", title: "関連する不定方程式", description: "負のペル方程式$x^2-dy^2=-1$、一般の$x^2-dy^2=N$" },
+                            { id: "9.5", title: "ピタゴラス数", description: "原始ピタゴラス数の分類と無限降下法" }
                         ]
                     }
                 ],
@@ -969,12 +999,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "6", title: "ガウスの発散定理", description: "3次元領域での積分定理",
+                        id: "6", title: "ガウスの発散定理", description: "3次元領域での積分定理、グリーンの恒等式",
                         sections: [
                             { id: "6.1", title: "発散定理の主張", description: "閉曲面上の流束と内部領域の発散の体積積分の関係" },
                             { id: "6.2", title: "発散定理の証明", description: "標準的な領域に対する発散定理の証明" },
                             { id: "6.3", title: "物理学的応用", description: "質量保存則などの連続の方程式やガウスの法則への応用" },
-                            { id: "6.4", title: "立体角と逆二乗則の場", description: "原点を含む領域での湧き出し量の計算と立体角の概念" }
+                            { id: "6.4", title: "立体角と逆二乗則の場", description: "原点を含む領域での湧き出し量の計算と立体角の概念" },
+                            { id: "6.5", title: "グリーンの恒等式", description: "グリーンの第一・第二恒等式とラプラス方程式の解の一意性、基本解による表現公式" }
                         ]
                     },
                     {
@@ -1047,21 +1078,23 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "7", title: "留数定理", description: "積分の計算技術",
+                        id: "7", title: "留数定理", description: "積分の計算技術、開写像定理",
                         sections: [
                             { id: "7.1", title: "留数の定義と計算", description: "留数の定義、極における計算公式" },
                             { id: "7.2", title: "留数定理", description: "定理の主張と証明" },
                             { id: "7.3", title: "定積分への応用", description: "三角関数の有理式の積分、実軸上の広義積分" },
-                            { id: "7.4", title: "偏角の原理とルーシェの定理", description: "零点・極の個数と周回積分の関係、解の個数の評価" }
+                            { id: "7.4", title: "偏角の原理とルーシェの定理", description: "零点・極の個数と周回積分の関係、解の個数の評価" },
+                            { id: "7.5", title: "開写像定理", description: "正則関数の局所的な写像の様子、開写像定理と逆関数の正則性" }
                         ]
                     },
                     {
-                        id: "8", title: "等角写像", description: "幾何学的性質と応用",
+                        id: "8", title: "等角写像", description: "幾何学的性質と応用、鏡像の原理",
                         sections: [
                             { id: "8.1", title: "等角写像の定義", description: "角の保存、正則関数との関係" },
                             { id: "8.2", title: "一次分数変換（メビウス変換）", description: "円円対応、不動点、具体的な写像例" },
                             { id: "8.3", title: "代表的な等角写像", description: "$z^n, e^z$, ジューコフスキー変換" },
-                            { id: "8.4", title: "リーマンの写像定理（概要）", description: "単連結領域の等角同値性" }
+                            { id: "8.4", title: "鏡像の原理", description: "実軸と単位円に関するシュワルツの鏡像の原理による解析接続" },
+                            { id: "8.5", title: "リーマンの写像定理（概要）", description: "単連結領域の等角同値性" }
                         ]
                     }
                 ],
@@ -1353,19 +1386,21 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "第二変分と極値条件", description: "第一変分に加え、真に極小となるための十分条件",
+                        id: "4", title: "第二変分と極値条件", description: "第一変分に加え、真に極小となるための十分条件、ワイエルシュトラスの十分条件",
                         sections: [
                             { id: "4.1", title: "第二変分の定義と計算", description: "2階変化量としての第二変分と極値判定" },
                             { id: "4.2", title: "ルジャンドル条件", description: "弱極小となるための必要条件の証明" },
-                            { id: "4.3", title: "ヤコビ方程式と共役点", description: "ヤコビ方程式の構成と極値条件の関係" }
+                            { id: "4.3", title: "ヤコビ方程式と共役点", description: "ヤコビ方程式の構成と極値条件の関係" },
+                            { id: "4.4", title: "極値曲線の場とワイエルシュトラスの十分条件", description: "極値曲線の場、ヒルベルトの不変積分、ワイエルシュトラスの過剰関数と強い極小" }
                         ]
                     },
                     {
-                        id: "5", title: "ハミルトン形式", description: "ラグランジュ形式からハミルトン形式への転換",
+                        id: "5", title: "ハミルトン形式", description: "ラグランジュ形式からハミルトン形式への転換、ハミルトン＝ヤコビ方程式",
                         sections: [
                             { id: "5.1", title: "ルジャンドル変換と一般化運動量", description: "運動量とハミルトニアンの構成手法" },
                             { id: "5.2", title: "正準方程式", description: "オイラー＝ラグランジュ方程式との同値性の証明" },
-                            { id: "5.3", title: "物理への応用", description: "多自由度の力学系と解析力学との関係" }
+                            { id: "5.3", title: "物理への応用", description: "多自由度の力学系と解析力学との関係" },
+                            { id: "5.4", title: "正準変換とハミルトン＝ヤコビ方程式", description: "母関数による正準変換とハミルトン＝ヤコビ方程式の完全解" }
                         ]
                     },
                     {
@@ -1385,11 +1420,12 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "8", title: "多重積分汎関数と楕円型方程式への接続", description: "多変数関数の変分と偏微分方程式論の橋渡し",
+                        id: "8", title: "多重積分汎関数と楕円型方程式への接続", description: "多変数関数の変分と偏微分方程式論の橋渡し、リッツ法",
                         sections: [
                             { id: "8.1", title: "多変数の変分問題", description: "多重積分型汎関数の設定と境界条件" },
                             { id: "8.2", title: "多変数オイラー＝ラグランジュ方程式", description: "ディリクレ積分からのラプラス方程式の導出" },
-                            { id: "8.3", title: "弱定式化の動機", description: "ソボレフ空間等での非古典的定式化の視点" }
+                            { id: "8.3", title: "弱定式化の動機", description: "ソボレフ空間等での非古典的定式化の視点" },
+                            { id: "8.4", title: "レイリー＝リッツ法", description: "最小化列と有限次元近似によるリッツ法と収束の評価" }
                         ]
                     }
                 ],
@@ -1428,12 +1464,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "独立性", description: "独立事象・独立確率変数の理論",
+                        id: "4", title: "独立性", description: "独立事象・独立確率変数の理論、ガンマ分布とベータ分布",
                         sections: [
                             { id: "4.1", title: "事象の独立性", description: "事象の独立性と相互独立性の意味" },
                             { id: "4.2", title: "確率変数の独立性", description: "$\\sigma$-加法族に基づく確率変数の独立性の定義と同値条件" },
                             { id: "4.3", title: "独立確率変数の演算", description: "期待値や分散の和の性質と証明、畳み込み公式" },
-                            { id: "4.4", title: "無相関と独立の違い", description: "独立と無相関の包含関係と反例" }
+                            { id: "4.4", title: "無相関と独立の違い", description: "独立と無相関の包含関係と反例" },
+                            { id: "4.5", title: "ガンマ分布とベータ分布", description: "ガンマ分布とベータ分布の定義、相互関係と一様分布の順序統計量への応用" }
                         ]
                     },
                     {
@@ -1446,30 +1483,33 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "6", title: "確率変数列の収束", description: "4種の収束概念とその関係",
+                        id: "6", title: "確率変数列の収束", description: "4種の収束概念とその関係、スルツキーの定理",
                         sections: [
                             { id: "6.1", title: "概収束（a.s. 収束）", description: "概収束の定義と判定条件" },
                             { id: "6.2", title: "確率収束", description: "確率収束の定義と概収束との関係" },
                             { id: "6.3", title: "$L^p$収束", description: "$L^p$収束の定義と確率収束への関係、一様可積分性" },
-                            { id: "6.4", title: "分布収束（法則収束）", description: "分布収束の定義と連続点での収束、各収束の包含関係" }
+                            { id: "6.4", title: "分布収束（法則収束）", description: "分布収束の定義と連続点での収束、各収束の包含関係" },
+                            { id: "6.5", title: "スルツキーの定理", description: "分布収束と確率収束の組み合わせ、連続写像定理とデルタ法" }
                         ]
                     },
                     {
-                        id: "7", title: "特性関数", description: "フーリエ変換と確率分布の関係",
+                        id: "7", title: "特性関数", description: "フーリエ変換と確率分布の関係、確率母関数",
                         sections: [
                             { id: "7.1", title: "特性関数の定義と基本性質", description: "確率分布のフーリエ変換である特性関数の定義と連続性証明" },
                             { id: "7.2", title: "特性関数とモーメントの関係", description: "特性関数の微分とモーメントの関係" },
                             { id: "7.3", title: "特性関数による分布の決定", description: "分布の一意性と和の特性関数の性質" },
-                            { id: "7.4", title: "連続性定理（レヴィの定理）", description: "分布収束と特性関数の各点収束の同値性" }
+                            { id: "7.4", title: "連続性定理（レヴィの定理）", description: "分布収束と特性関数の各点収束の同値性" },
+                            { id: "7.5", title: "確率母関数", description: "非負整数値確率変数の母関数、モーメントの計算と分枝過程への応用" }
                         ]
                     },
                     {
-                        id: "8", title: "大数の法則", description: "頻度と確率をつなぐ根本的な定理",
+                        id: "8", title: "大数の法則", description: "頻度と確率をつなぐ根本的な定理、三級数定理",
                         sections: [
                             { id: "8.1", title: "ボレル＝カンテリの補題", description: "第1・第2補題の証明と意味" },
                             { id: "8.2", title: "弱大数の法則", description: "チェビシェフの不等式を用いた証明と、ヒンチンの大数の法則（平均の存在のみを仮定）の紹介" },
                             { id: "8.3", title: "強大数の法則", description: "4次モーメント法等による強大数の法則の証明" },
-                            { id: "8.4", title: "応用：モンテカルロ法と数値積分", description: "大数の法則を基礎とした積分の確率的計算と誤差評価" }
+                            { id: "8.4", title: "コルモゴロフの不等式と三級数定理", description: "最大値不等式、独立確率変数の級数の収束と三級数定理" },
+                            { id: "8.5", title: "応用：モンテカルロ法と数値積分", description: "大数の法則を基礎とした積分の確率的計算と誤差評価" }
                         ]
                     },
                     {
@@ -1489,12 +1529,13 @@ export const roadmapData: Stage[] = [
                 title: "群論II",
                 chapters: [
                     {
-                        id: "1", title: "群の作用", description: "幾何的対象への作用",
+                        id: "1", title: "群の作用", description: "幾何的対象への作用、原始的な作用",
                         sections: [
                             { id: "1.1", title: "作用の定義", description: "集合に対する群の左・右作用の概念と具体例" },
                             { id: "1.2", title: "軌道（Orbit）", description: "軌道の定義と、軌道による集合の分割" },
                             { id: "1.3", title: "固定部分群（Stabilizer）", description: "点を動かさない元全体のなす部分群の定義" },
-                            { id: "1.4", title: "軌道・固定部分群定理", description: "軌道の大きさと固定部分群の指数が等しいことの証明、共役作用と類等式" }
+                            { id: "1.4", title: "軌道・固定部分群定理", description: "軌道の大きさと固定部分群の指数が等しいことの証明、共役作用と類等式" },
+                            { id: "1.5", title: "原始的な作用", description: "多重可移性、ブロックと原始的な作用、固定部分群の極大性" }
                         ]
                     },
                     {
@@ -1506,12 +1547,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "シローの定理", description: "有限群の構造解析",
+                        id: "3", title: "シローの定理", description: "有限群の構造解析、移送写像",
                         sections: [
                             { id: "3.1", title: "コーシーの定理", description: "群の位数を割り切る素数$p$に対し、位数$p$の元が存在すること" },
                             { id: "3.2", title: "シロー部分群", description: "シロー$p$-部分群の定義と例" },
                             { id: "3.3", title: "シローの定理（第一・第二・第三）", description: "シロー部分群の存在・共役性・個数に関する3つの定理" },
-                            { id: "3.4", title: "有限群の分類への応用", description: "位数の小さい群や、いくつかの素数の積を位数とする群の構造決定" }
+                            { id: "3.4", title: "有限群の分類への応用", description: "位数の小さい群や、いくつかの素数の積を位数とする群の構造決定" },
+                            { id: "3.5", title: "移送写像", description: "移送写像の定義と性質、バーンサイドの正規p補群定理" }
                         ]
                     },
                     {
@@ -1702,13 +1744,15 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "ガロア理論の基本定理", description: "中間体と部分群の対応",
+                        id: "5", title: "ガロア理論の基本定理", description: "中間体と部分群の対応、ヒルベルトの定理90、正規基底定理",
                         sections: [
                             { id: "5.1", title: "ガロア拡大の定義", description: "分離的かつ正規な拡大とガロア群" },
                             { id: "5.2", title: "固定体とアルティンの定理", description: "固定体の定義とアルティンの定理" },
                             { id: "5.3", title: "ガロアの基本定理", description: "中間体と部分群の、包含関係を逆にする1対1対応" },
                             { id: "5.4", title: "正規部分群と正規拡大の対応", description: "ガロア群の正規部分群と中間体の正規拡大" },
-                            { id: "5.5", title: "具体例", description: "具体的な体拡大におけるガロア対応の確認" }
+                            { id: "5.5", title: "具体例", description: "具体的な体拡大におけるガロア対応の確認" },
+                            { id: "5.6", title: "ノルム・トレースとヒルベルトの定理90", description: "拡大体のノルムとトレース、指標の独立性と巡回拡大でのヒルベルトの定理90" },
+                            { id: "5.7", title: "正規基底定理", description: "ガロア拡大の正規基底の存在" }
                         ]
                     },
                     {
@@ -1729,7 +1773,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["3-8","3-9"]
+                prerequisites: ["2-1","3-8","3-9"]
             },
             {
                 id: "3-11",
@@ -1761,12 +1805,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "外積代数（Exterior Algebra）", description: "交代性の代数",
+                        id: "4", title: "外積代数（Exterior Algebra）", description: "交代性の代数、パフィアン",
                         sections: [
                             { id: "4.1", title: "外積（ウェッジ積）", description: "反対称性を持つウェッジ積の定義" },
                             { id: "4.2", title: "外積代数$\\wedge(V)$", description: "グラスマン代数の構成と基底・次元" },
                             { id: "4.3", title: "行列式と外積", description: "$n$次外積空間と行列式の関係" },
-                            { id: "4.4", title: "プルバック（引き戻し）", description: "線形写像から誘導される外積代数上の写像" }
+                            { id: "4.4", title: "プルバック（引き戻し）", description: "線形写像から誘導される外積代数上の写像" },
+                            { id: "4.5", title: "パフィアン", description: "交代行列のパフィアンの定義と行列式との関係" }
                         ]
                     },
                     {
@@ -1881,12 +1926,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "円周の基本群と応用", description: "最初の計算例と重要な応用",
+                        id: "3", title: "円周の基本群と応用", description: "最初の計算例と重要な応用、ジョルダン曲線定理",
                         sections: [
                             { id: "3.1", title: "円周の基本群", description: "実数直線への道の持ち上げを用いた円周の基本群の計算" },
                             { id: "3.2", title: "代数学の基本定理", description: "基本群を用いた代数学の基本定理の証明" },
                             { id: "3.3", title: "ブラウワーの不動点定理", description: "レトラクションの非存在から導かれる不動点定理" },
-                            { id: "3.4", title: "ボルスク＝ウラムの定理", description: "球面からユークリッド空間への連続写像に関する定理" }
+                            { id: "3.4", title: "ボルスク＝ウラムの定理", description: "球面からユークリッド空間への連続写像に関する定理" },
+                            { id: "3.5", title: "ジョルダン曲線定理", description: "アイレンベルクの判定法による弧の非分離性とジョルダン曲線定理の証明" }
                         ]
                     },
                     {
@@ -1930,13 +1976,14 @@ export const roadmapData: Stage[] = [
                 title: "微分幾何I",
                 chapters: [
                     {
-                        id: "1", title: "曲線の微分幾何", description: "空間曲線の曲がり方と捻れ方の定量化",
+                        id: "1", title: "曲線の微分幾何", description: "空間曲線の曲がり方と捻れ方の定量化、大域的性質",
                         sections: [
                             { id: "1.1", title: "正則曲線と弧長パラメータ", description: "正則曲線の定義と弧長による再パラメータ化" },
                             { id: "1.2", title: "曲率と主法線ベクトル", description: "接ベクトルとその変化率である曲率・主法線ベクトルの定義" },
                             { id: "1.3", title: "捩率と従法線ベクトル", description: "外積で定まる従法線ベクトルと捩率の幾何学的意味" },
                             { id: "1.4", title: "フルネ＝セレの公式", description: "フレームの微小変化を曲率・捩率で記述する公式" },
-                            { id: "1.5", title: "曲線の基本定理", description: "曲率と捩率による曲線の一意性定理" }
+                            { id: "1.5", title: "曲線の基本定理", description: "曲率と捩率による曲線の一意性定理" },
+                            { id: "1.6", title: "平面閉曲線の大域的性質", description: "回転指数、フェンヒェルの定理と四頂点定理" }
                         ]
                     },
                     {
@@ -1956,12 +2003,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "第二基本形式と曲率", description: "曲面の空間内での曲がり具合",
+                        id: "4", title: "第二基本形式と曲率", description: "曲面の空間内での曲がり具合、線織面、漸近曲線と曲率線",
                         sections: [
                             { id: "4.1", title: "第二基本形式の定義", description: "法方向への曲がり具合を測る2次形式の定義" },
                             { id: "4.2", title: "形状作用素と主曲率", description: "形状作用素（ワインガルテン写像）の固有値としての主曲率" },
                             { id: "4.3", title: "ガウス曲率と平均曲率", description: "主曲率から定まるガウス曲率と平均曲率、極小曲面の概念" },
-                            { id: "4.4", title: "法曲率とオイラーの公式", description: "主方向と法曲率を結ぶ関係式" }
+                            { id: "4.4", title: "法曲率とオイラーの公式", description: "主方向と法曲率を結ぶ関係式" },
+                            { id: "4.5", title: "漸近曲線と曲率線", description: "漸近方向と主方向が定める曲線、ロドリーグの公式" },
+                            { id: "4.6", title: "線織面と可展面", description: "線織面のガウス曲率と可展面の分類" }
                         ]
                     },
                     {
@@ -2014,11 +2063,12 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "述語論理の意味論", description: "モデルにおける真偽の判定",
+                        id: "3", title: "述語論理の意味論", description: "モデルにおける真偽の判定、冠頭標準形",
                         sections: [
                             { id: "3.1", title: "構造（モデル）の定義", description: "対象領域と記号解釈からなる構造の定義" },
                             { id: "3.2", title: "充足関係の定義", description: "付値に基づく論理式の充足関係のタルスキによる定義" },
-                            { id: "3.3", title: "論理的帰結と妥当式", description: "全モデルでの真偽（意味論的帰結）と妥当性の概念" }
+                            { id: "3.3", title: "論理的帰結と妥当式", description: "全モデルでの真偽（意味論的帰結）と妥当性の概念" },
+                            { id: "3.4", title: "冠頭標準形とスコーレム化", description: "冠頭標準形への変形とスコーレム関数による全称化、充足可能性の保存" }
                         ]
                     },
                     {
@@ -2030,12 +2080,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "完全性定理", description: "構文と意味論の一致",
+                        id: "5", title: "完全性定理", description: "構文と意味論の一致、導出原理",
                         sections: [
                             { id: "5.1", title: "完全性定理の主張", description: "証明可能性と論理的帰結が一致するというゲーデルの定理" },
                             { id: "5.2", title: "証明の概略（ヘンキン構成）", description: "定数追加と極大無矛盾理論を用いたモデル構成法" },
                             { id: "5.3", title: "コンパクト性定理", description: "有限部分の充足可能性から全体の充足可能性を導く定理" },
-                            { id: "5.4", title: "レーベンハイム＝スコーレムの定理", description: "下方・上方定理の主張、可算モデルの存在とスコーレムのパラドックス" }
+                            { id: "5.4", title: "レーベンハイム＝スコーレムの定理", description: "下方・上方定理の主張、可算モデルの存在とスコーレムのパラドックス" },
+                            { id: "5.5", title: "エルブランの定理と導出原理", description: "エルブラン領域、エルブランの定理、単一化と導出原理の健全性・完全性" }
                         ]
                     },
                     {
@@ -2085,7 +2136,7 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "2.1", title: "関手の定義", description: "対象と射を保存する圏間の写像としての関手の定義" },
                             { id: "2.2", title: "関手の例", description: "忘却関手や自由関手、基本群などの具体例" },
-                            { id: "2.3", title: "忠実・充満・本質的全射", description: "射の対応に関する性質と圏同値の特徴づけ" }
+                            { id: "2.3", title: "忠実・充満・本質的全射", description: "射と対象の対応に関する性質と、圏の同型・充満部分圏との関係" }
                         ]
                     },
                     {
@@ -2093,7 +2144,7 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "3.1", title: "自然変換の定義", description: "関手間の変換と自然性の可換図式" },
                             { id: "3.2", title: "自然変換の例", description: "行列式の自然性や二重双対への埋め込み" },
-                            { id: "3.3", title: "関手圏と合成", description: "関手を対象、自然変換を射とする関手圏の構成と合成概念" }
+                            { id: "3.3", title: "関手圏と合成", description: "関手圏の構成と自然変換の合成、圏同値の定義と特徴づけ" }
                         ]
                     },
                     {
@@ -2136,6 +2187,14 @@ export const roadmapData: Stage[] = [
                             { id: "8.2", title: "アーベル圏の例", description: "アーベル群や加群の圏などの実例" },
                             { id: "8.3", title: "完全系列と蛇の補題", description: "完全系列の概念とホモロジー代数の重要補題" },
                             { id: "8.4", title: "ホモロジー代数への接続", description: "鎖複体やコホモロジーの定義と分野間の橋渡し" }
+                        ]
+                    },
+                    {
+                        id: "9", title: "コンマ圏・カン拡張・モノイダル圏", description: "コンマ圏と普遍射、カン拡張、モノイダル圏とモノイド対象",
+                        sections: [
+                            { id: "9.1", title: "コンマ圏と普遍射", description: "コンマ圏の定義、普遍射と始対象、随伴の存在との関係" },
+                            { id: "9.2", title: "カン拡張", description: "左右のカン拡張の定義、各点公式、極限と随伴の統一" },
+                            { id: "9.3", title: "モノイダル圏", description: "モノイダル圏の公理、モノイド対象、対称モノイダル閉圏" }
                         ]
                     }
                 ],
@@ -2190,12 +2249,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "双対空間と弱位相", description: "連続線形汎関数、双対ノルム、弱収束、反射空間",
+                        id: "5", title: "双対空間と弱位相", description: "連続線形汎関数、双対ノルム、弱収束、反射空間、双対作用素、端点",
                         sections: [
                             { id: "5.1", title: "双対空間$X^*$と双対ノルム", description: "連続線形汎関数全体の空間と双対ノルム" },
                             { id: "5.2", title: "双対空間の具体例", description: "$\\ell^p$の双対$\\ell^q$と$C[a,b]^*$のリース＝マルコフ表現" },
                             { id: "5.3", title: "弱収束と強収束の比較", description: "弱収束の定義と強収束との違い" },
-                            { id: "5.4", title: "弱位相と反射的空間", description: "弱位相、バナッハ＝アラオグルの定理、$L^p$の反射性" }
+                            { id: "5.4", title: "弱位相と反射的空間", description: "弱位相、バナッハ＝アラオグルの定理、$L^p$の反射性" },
+                            { id: "5.5", title: "双対作用素と閉値域定理", description: "バナッハ空間の間の作用素の双対作用素、零化空間と値域の関係、閉値域定理" },
+                            { id: "5.6", title: "クレイン＝ミルマンの定理", description: "端点の定義、コンパクト凸集合が端点の閉凸包であること、双対空間の単位球への応用" }
                         ]
                     },
                     {
@@ -2227,13 +2288,15 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "9", title: "コンパクト作用素", description: "定義と例、基本性質、リース＝シャウダー理論",
+                        id: "9", title: "コンパクト作用素", description: "定義と例、基本性質、トレース族、リース＝シャウダー理論、フレドホルム作用素",
                         sections: [
                             { id: "9.1", title: "コンパクト作用素の定義と例", description: "有界集合の相対コンパクトな像、有限ランク・積分作用素" },
                             { id: "9.2", title: "コンパクト作用素の基本性質", description: "合成・随伴のコンパクト性と有限ランクの極限" },
                             { id: "9.3", title: "コンパクト自己共役作用素のスペクトル", description: "固有値の性質と正規直交基底の構成" },
-                            { id: "9.4", title: "リース＝シャウダー理論", description: "$(I - K)u = f$の可解条件とフレドホルムの交代定理" },
-                            { id: "9.5", title: "積分方程式と境界値問題への応用", description: "グリーン作用素のコンパクト性と定式化" }
+                            { id: "9.4", title: "ヒルベルト＝シュミット作用素とトレース族作用素", description: "特異値分解、ヒルベルト＝シュミットノルム、トレースの定義と基本性質" },
+                            { id: "9.5", title: "リース＝シャウダー理論", description: "$(I - K)u = f$の可解条件とフレドホルムの交代定理" },
+                            { id: "9.6", title: "フレドホルム作用素と指数", description: "核と余核の有限次元性、アトキンソンの定理、指数のコンパクト摂動に対する不変性" },
+                            { id: "9.7", title: "積分方程式と境界値問題への応用", description: "グリーン作用素のコンパクト性と定式化" }
                         ]
                     },
                     {
@@ -2244,11 +2307,30 @@ export const roadmapData: Stage[] = [
                             { id: "10.3", title: "スペクトル測度と連続関数計算", description: "スペクトル測度と$f(A)$の性質" },
                             { id: "10.4", title: "有界自己共役作用素のスペクトル定理", description: "スペクトル分解定理の主張と応用" },
                             { id: "10.5", title: "有界正規作用素のスペクトル定理", description: "実部・虚部の同時分解と正規作用素のスペクトル分解" },
-                            { id: "10.6", title: "非有界作用素への展望", description: "閉作用素、本質的自己共役性、フリードリヒス拡大と量子力学への接続" }
+                            { id: "10.6", title: "非有界作用素の基礎", description: "定義域、閉作用素と可閉作用素、共役作用素、対称作用素と自己共役作用素の違い" },
+                            { id: "10.7", title: "非有界自己共役作用素のスペクトル定理", description: "ケーリー変換による有界作用素への帰着、スペクトル分解と関数計算" },
+                            { id: "10.8", title: "本質的自己共役性と自己共役拡大", description: "不足指数による判定、フリードリヒス拡大、量子力学の観測量への接続" }
+                        ]
+                    },
+                    {
+                        id: "11", title: "局所凸空間", description: "セミノルムによる位相、フレシェ空間、分離定理と弱位相の一般化",
+                        sections: [
+                            { id: "11.1", title: "セミノルムと局所凸位相", description: "分離的なセミノルム族が定める位相、凸近傍系との対応、ノルム化可能性" },
+                            { id: "11.2", title: "フレシェ空間", description: "可算個のセミノルムによる距離化と完備性、$C^{\\infty}$関数の空間・急減少関数の空間の例" },
+                            { id: "11.3", title: "局所凸空間の分離定理と双対", description: "ハーン＝バナッハの定理の局所凸版、弱位相と弱*位相の統一的な扱い" }
+                        ]
+                    },
+                    {
+                        id: "12", title: "作用素半群", description: "強連続半群と生成作用素、生成定理、抽象的な発展方程式",
+                        sections: [
+                            { id: "12.1", title: "強連続半群と生成作用素", description: "$C_0$半群の定義と増大度、生成作用素の稠密定義性と閉性" },
+                            { id: "12.2", title: "ヒレ＝吉田の定理", description: "レゾルベントによる生成作用素の特徴づけ" },
+                            { id: "12.3", title: "ルーマー＝フィリップスの定理", description: "散逸作用素と縮小半群の生成" },
+                            { id: "12.4", title: "ストーンの定理と抽象コーシー問題", description: "ユニタリ群と自己共役作用素の対応、熱方程式・シュレーディンガー方程式への応用" }
                         ]
                     }
                 ],
-                prerequisites: ["2-1","2-5","3-3"]
+                prerequisites: ["2-1","3-2","3-3"]
             },
             {
                 id: "4-2",
@@ -2282,52 +2364,64 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "等角写像とリーマンの写像定理", description: "等角写像の性質、メビウス変換、リーマンの写像定理",
+                        id: "4", title: "等角写像とリーマンの写像定理", description: "等角写像の性質、メビウス変換、リーマンの写像定理、境界対応",
                         sections: [
                             { id: "4.1", title: "等角写像の基本性質", description: "正則写像の角度保存性と幾何的意味" },
                             { id: "4.2", title: "メビウス変換", description: "変換群の構造と円・直線の保存性、3点の像による一意性（複素解析Iの復習を含む）" },
                             { id: "4.3", title: "正規族とモンテルの定理", description: "一様有界な正則関数族の正規性とコンパクト収束" },
                             { id: "4.4", title: "リーマンの写像定理", description: "単連結領域から単位円板への双正則写像の存在・一意性" },
-                            { id: "4.5", title: "等角写像の応用例", description: "上半平面や特定領域における具体的な写像の構成" }
+                            { id: "4.5", title: "境界対応とシュワルツ＝クリストッフェル変換", description: "カラテオドリの境界対応定理の主張、鏡像の原理、上半平面から多角形領域への写像公式" },
+                            { id: "4.6", title: "等角写像の応用例", description: "上半平面や特定領域における具体的な写像の構成" }
                         ]
                     },
                     {
-                        id: "5", title: "双曲幾何とシュワルツ＝ピック補題", description: "双曲計量、等長写像、一様化定理",
+                        id: "5", title: "調和関数と劣調和関数", description: "ポアソン積分、劣調和関数、ペロンの方法とディリクレ問題",
                         sections: [
-                            { id: "5.1", title: "シュワルツの補題", description: "単位円板上の正則写像に関するシュワルツの補題" },
-                            { id: "5.2", title: "双曲計量の定義", description: "ポアンカレ計量$ds^2$の定義と等長群" },
-                            { id: "5.3", title: "シュワルツ＝ピック補題", description: "正則写像が双曲距離を増加させないこと（縮小性）と等号条件" },
-                            { id: "5.4", title: "双曲距離と測地線", description: "双曲距離の明示公式と測地線の計算" },
-                            { id: "5.5", title: "一様化定理", description: "単連結リーマン面はリーマン球面・複素平面・単位円板のいずれかに双正則同値であること、定理の意義と各場合の特徴づけ" }
+                            { id: "5.1", title: "ポアソン積分とハルナックの原理", description: "円板のディリクレ問題の解、調和関数の平均値の性質による特徴づけ、ハルナックの不等式と収束定理" },
+                            { id: "5.2", title: "劣調和関数", description: "定義と最大値原理、正則関数の絶対値の対数などの例" },
+                            { id: "5.3", title: "ペロンの方法とグリーン関数", description: "一般の領域のディリクレ問題の解の構成、障壁と正則な境界点、グリーン関数とリーマンの写像定理の関係" }
                         ]
                     },
                     {
-                        id: "6", title: "整関数・有理型関数の分解理論", description: "ワイエルシュトラス分解定理、ミッタク＝レフラー定理、ハダマール因数分解",
+                        id: "6", title: "双曲幾何とシュワルツ＝ピック補題", description: "双曲計量、等長写像、一様化定理",
                         sections: [
-                            { id: "6.1", title: "無限積の収束", description: "絶対収束と対数の収束の同値性" },
-                            { id: "6.2", title: "ワイエルシュトラスの分解定理", description: "与えられた零点列をもつ整関数の構成" },
-                            { id: "6.3", title: "ミッタク＝レフラーの定理", description: "指定された極と主要部を持つ有理型関数の構成" },
-                            { id: "6.4", title: "ハダマールの因数分解定理", description: "有限位数の整関数の積表示と、位数・種数の関係" },
-                            { id: "6.5", title: "ガンマ関数への応用", description: "積表示を用いた$\\Gamma$関数の解析的性質の整理" }
+                            { id: "6.1", title: "シュワルツの補題", description: "単位円板上の正則写像に関するシュワルツの補題" },
+                            { id: "6.2", title: "双曲計量の定義", description: "ポアンカレ計量$ds^2$の定義と等長群" },
+                            { id: "6.3", title: "シュワルツ＝ピック補題", description: "正則写像が双曲距離を増加させないこと（縮小性）と等号条件" },
+                            { id: "6.4", title: "双曲距離と測地線", description: "双曲距離の明示公式と測地線の計算" },
+                            { id: "6.5", title: "一様化定理", description: "単連結リーマン面はリーマン球面・複素平面・単位円板のいずれかに双正則同値であること、定理の意義と各場合の特徴づけ" }
                         ]
                     },
                     {
-                        id: "7", title: "ピカールの定理と整関数の値分布", description: "小ピカール・大ピカール定理、モンテルの正規族との関連",
+                        id: "7", title: "整関数・有理型関数の分解理論", description: "ワイエルシュトラス分解定理、ルンゲの定理、ミッタク＝レフラー定理、ハダマール因数分解",
                         sections: [
-                            { id: "7.1", title: "小ピカールの定理", description: "非定値整関数の値の存在性" },
-                            { id: "7.2", title: "大ピカールの定理", description: "真性特異点近傍での値分布の精密化" },
-                            { id: "7.3", title: "ピカール定理とモンテル定理の関係", description: "正規性を用いた定理の証明の流れ" },
-                            { id: "7.4", title: "ネヴァンリンナ理論への展望", description: "有理型関数の定量的解析の導入" }
+                            { id: "7.1", title: "無限積の収束", description: "絶対収束と対数の収束の同値性" },
+                            { id: "7.2", title: "ワイエルシュトラスの分解定理", description: "与えられた零点列をもつ整関数の構成" },
+                            { id: "7.3", title: "ルンゲの近似定理", description: "有理関数と多項式による正則関数の広義一様近似、単連結性との関係" },
+                            { id: "7.4", title: "ミッタク＝レフラーの定理", description: "指定された極と主要部を持つ有理型関数の構成" },
+                            { id: "7.5", title: "イェンセンの公式", description: "零点の分布と円周上の平均の関係、整関数の増大度と零点の個数" },
+                            { id: "7.6", title: "ハダマールの因数分解定理", description: "有限位数の整関数の積表示と、位数・種数の関係" },
+                            { id: "7.7", title: "ガンマ関数への応用", description: "積表示を用いた$\\Gamma$関数の解析的性質の整理" }
                         ]
                     },
                     {
-                        id: "8", title: "リーマン＝ロッホの定理", description: "除数、線形系、定理の主張と応用",
+                        id: "8", title: "ピカールの定理と整関数の値分布", description: "小ピカール・大ピカール定理、モンテルの正規族との関連",
                         sections: [
-                            { id: "8.1", title: "コンパクトリーマン面上の有理型関数と除数", description: "除数群・次数と主除数の概念" },
-                            { id: "8.2", title: "線形系と$\\ell(D)$", description: "除数に付随する有理型関数の空間$L(D)$とその次元$\\ell(D)$" },
-                            { id: "8.3", title: "微分形式と標準除数", description: "正則1-形式の空間の次元（種数）と標準除数$K$の定義" },
-                            { id: "8.4", title: "リーマン＝ロッホの定理の主張と証明の概略", description: "次元公式の幾何学的な解釈" },
-                            { id: "8.5", title: "リーマン＝ロッホの定理の応用", description: "種数と有理型関数の関係性、射影的埋め込みの概観" }
+                            { id: "8.1", title: "小ピカールの定理", description: "非定値整関数の値の存在性" },
+                            { id: "8.2", title: "大ピカールの定理", description: "真性特異点近傍での値分布の精密化" },
+                            { id: "8.3", title: "ピカール定理とモンテル定理の関係", description: "正規性を用いた定理の証明の流れ" },
+                            { id: "8.4", title: "ネヴァンリンナ理論への展望", description: "有理型関数の定量的解析の導入" }
+                        ]
+                    },
+                    {
+                        id: "9", title: "リーマン＝ロッホの定理", description: "除数、線形系、定理の主張と応用、アーベルの定理",
+                        sections: [
+                            { id: "9.1", title: "コンパクトリーマン面上の有理型関数と除数", description: "除数群・次数と主除数の概念" },
+                            { id: "9.2", title: "線形系と$\\ell(D)$", description: "除数に付随する有理型関数の空間$L(D)$とその次元$\\ell(D)$" },
+                            { id: "9.3", title: "微分形式と標準除数", description: "正則1-形式の空間の次元（種数）と標準除数$K$の定義" },
+                            { id: "9.4", title: "リーマン＝ロッホの定理の主張と証明の概略", description: "次元公式の幾何学的な解釈" },
+                            { id: "9.5", title: "リーマン＝ロッホの定理の応用", description: "種数と有理型関数の関係性、射影的埋め込みの概観" },
+                            { id: "9.6", title: "アーベルの定理とヤコビの逆問題", description: "周期格子とヤコビ多様体、アーベル＝ヤコビ写像、主因子の特徴づけ" }
                         ]
                     }
                 ],
@@ -2338,13 +2432,14 @@ export const roadmapData: Stage[] = [
                 title: "楕円関数論",
                 chapters: [
                     {
-                        id: "1", title: "楕円積分とアーベルの定理", description: "楕円積分の起源・三種の正規形・反転問題・アーベルの加法定理",
+                        id: "1", title: "楕円積分とアーベルの定理", description: "楕円積分の起源・三種の正規形・反転問題・アーベルの加法定理・算術幾何平均",
                         sections: [
                             { id: "1.1", title: "楕円積分の起源", description: "弧長積分・振り子の周期から生じる積分、代数関数の積分が初等関数で表せない理由" },
                             { id: "1.2", title: "第一種・第二種楕円積分", description: "ルジャンドルの正規形$K(k)$・$E(k)$の定義、パラメータ$k$の意味" },
                             { id: "1.3", title: "第三種楕円積分", description: "$\\Pi(n, k)$の定義と他の二種との関係" },
                             { id: "1.4", title: "楕円積分の反転問題", description: "積分の逆関数として楕円関数を定義するという発想の導入" },
-                            { id: "1.5", title: "アーベルの加法定理", description: "楕円積分の和が再び楕円積分で表されるという定理の主張、代数曲線上の点の加法との対応、後の楕円曲線の群法則との接続の予告" }
+                            { id: "1.5", title: "アーベルの加法定理", description: "楕円積分の和が再び楕円積分で表されるという定理の主張、代数曲線上の点の加法との対応、後の楕円曲線の群法則との接続の予告" },
+                            { id: "1.6", title: "算術幾何平均とランデン変換", description: "ガウスの算術幾何平均、ランデン変換による第一種完全楕円積分の表示と高速計算" }
                         ]
                     },
                     {
@@ -2406,12 +2501,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "8", title: "楕円関数の展望", description: "モジュラー群・モジュライ空間・整数論への接続・一般化",
+                        id: "8", title: "楕円関数の展望", description: "モジュラー群・モジュライ空間・整数論への接続・虚数乗法・一般化",
                         sections: [
                             { id: "8.1", title: "モジュラー群$\\mathrm{SL}_2(\\mathbb{Z} )$の作用", description: "格子の基底変換としての$\\mathrm{SL}_2(\\mathbb{Z} )$作用、基本領域の構成" },
                             { id: "8.2", title: "$j$関数のモジュラー性", description: "$j$が$\\mathrm{SL}_2(\\mathbb{Z} )$に関して不変な有理型関数であること、モジュラー形式（5-10）への展望" },
                             { id: "8.3", title: "楕円曲線と整数論", description: "有理点の群構造、整数論II（4-16）・解析的数論（5-9）との接続の概観" },
-                            { id: "8.4", title: "アーベル多様体への展望", description: "高種数曲線のヤコビ多様体・アーベル関数への一般化の概観" }
+                            { id: "8.4", title: "虚数乗法", description: "自己準同型環が整数環より大きい楕円曲線、虚二次体の整数論と$j$不変量の値への接続" },
+                            { id: "8.5", title: "アーベル多様体への展望", description: "高種数曲線のヤコビ多様体・アーベル関数への一般化の概観" }
                         ]
                     }
                 ],
@@ -2431,12 +2527,13 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "漸近解析の基礎", description: "漸近展開、ラプラスの方法、スターリングの公式、鞍点法",
+                        id: "2", title: "漸近解析の基礎", description: "漸近展開、ラプラスの方法、スターリングの公式、鞍点法、WKB法",
                         sections: [
                             { id: "2.1", title: "漸近級数と漸近展開", description: "漸近展開の定義、収束級数との違い、演算の性質" },
                             { id: "2.2", title: "ラプラスの方法", description: "指数型積分の主要項の評価、ワトソンの補題" },
                             { id: "2.3", title: "スターリングの公式", description: "ガンマ関数の漸近挙動の導出と精密化" },
-                            { id: "2.4", title: "停留位相法と最急降下法", description: "振動積分の漸近評価、鞍点を通る積分路の選択" }
+                            { id: "2.4", title: "停留位相法と最急降下法", description: "振動積分の漸近評価、鞍点を通る積分路の選択" },
+                            { id: "2.5", title: "WKB法とエアリー関数", description: "大きなパラメータをもつ2階線形微分方程式の近似解、転回点とエアリー関数による接続" }
                         ]
                     },
                     {
@@ -2450,13 +2547,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "4", title: "直交多項式", description: "直交多項式の一般論と、古典直交多項式の定義・性質",
+                        id: "4", title: "直交多項式", description: "直交多項式の一般論と、古典直交多項式の定義・性質、球面調和関数",
                         sections: [
                             { id: "4.1", title: "直交多項式の一般論", description: "重み関数に関する直交性、三項間漸化式、ファヴァールの定理" },
                             { id: "4.2", title: "古典直交多項式", description: "ルジャンドル・チェビシェフ・エルミート・ラゲール多項式の定義と母関数" },
                             { id: "4.3", title: "ロドリゲスの公式と微分方程式", description: "古典直交多項式に共通する微分方程式と明示公式" },
                             { id: "4.4", title: "零点とガウス型求積公式", description: "零点の実単純性、ガウス型求積公式の構成と誤差" },
-                            { id: "4.5", title: "直交多項式による展開", description: "完全性、フーリエ＝ルジャンドル展開の収束" }
+                            { id: "4.5", title: "直交多項式による展開", description: "完全性、フーリエ＝ルジャンドル展開の収束" },
+                            { id: "4.6", title: "陪ルジャンドル関数と球面調和関数", description: "球面上のラプラシアンの固有関数、直交性と加法定理" }
                         ]
                     },
                     {
@@ -2485,14 +2583,17 @@ export const roadmapData: Stage[] = [
                 title: "凸解析",
                 chapters: [
                     {
-                        id: "1", title: "凸集合", description: "定義・性質・射影・分離定理・支持関数",
+                        id: "1", title: "凸集合", description: "定義・性質・射影・分離定理・ファルカスの補題・端点表示・支持関数",
                         sections: [
                             { id: "1.1", title: "凸集合の定義と例", description: "線分条件による定義、半空間・球・多面体・錐などの例" },
                             { id: "1.2", title: "凸包と凸錐", description: "凸包の定義と最小性、凸錐の定義と極錐の概念" },
-                            { id: "1.3", title: "凸集合の位相的性質", description: "内部・閉包・相対的内部の関係、凸集合の連結性" },
-                            { id: "1.4", title: "分離定理", description: "超平面分離定理・支持超平面定理の証明と幾何的意味" },
+                            { id: "1.3", title: "カラテオドリ・ラドン・ヘリーの定理", description: "凸包の点を表すのに必要な点の個数、ラドン分割、凸集合族の共通部分に関するヘリーの定理" },
+                            { id: "1.4", title: "凸集合の位相的性質", description: "内部・閉包・相対的内部の関係、凸集合の連結性" },
                             { id: "1.5", title: "射影定理（凸集合版）", description: "閉凸集合への最近傍点の存在・一意性、射影の非拡大性" },
-                            { id: "1.6", title: "支持関数", description: "支持関数$\\sigma_C(y) = \\sup\\langle y,x\\rangle$の定義、凸集合の双対的記述としての役割、分離定理との接続" }
+                            { id: "1.6", title: "分離定理", description: "超平面分離定理・支持超平面定理の証明と幾何的意味" },
+                            { id: "1.7", title: "ファルカスの補題", description: "有限生成錐の閉性、線形不等式系の二者択一定理と線形計画の双対性への接続" },
+                            { id: "1.8", title: "端点とミンコフスキー＝ワイルの定理", description: "端点・面の定義、コンパクト凸集合の端点表示、多面体の二つの表示の同値性" },
+                            { id: "1.9", title: "支持関数", description: "支持関数$\\sigma_C(y) = \\sup\\langle y,x\\rangle$の定義、凸集合の双対的記述としての役割、分離定理との接続" }
                         ]
                     },
                     {
@@ -2509,7 +2610,7 @@ export const roadmapData: Stage[] = [
                     {
                         id: "3", title: "劣微分", description: "劣勾配・劣微分の定義・計算規則・制約想定・最適性条件",
                         sections: [
-                            { id: "3.1", title: "劣勾配と劣微分の定義", description: "微分不可能点での接超平面の一般化、劣微分集合の凸・コンパクト性" },
+                            { id: "3.1", title: "劣勾配と劣微分の定義", description: "微分不可能点での接超平面の一般化、劣微分集合の閉凸性、定義域の内点では空でなくコンパクトになること" },
                             { id: "3.2", title: "劣微分の計算例", description: "絶対値関数・ノルム・最大値関数・指示関数の劣微分の計算" },
                             { id: "3.3", title: "劣微分の和の公式と制約想定", description: "和の公式$\\partial(f+g) \\supseteq \\partial f + \\partial g$の一般的な包含関係、相対的内部の交差条件$\\mathrm{ri}(\\mathrm{dom} f) \\cap \\mathrm{ri}(\\mathrm{dom} g) \\ne \\emptyset$による等号成立の証明" },
                             { id: "3.4", title: "劣微分の合成則", description: "アフィン写像との合成の劣微分、スカラー倍の公式、一般の合成に対する連鎖律の制約想定" },
@@ -2557,7 +2658,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-1","3-3"]
+                prerequisites: ["2-1","2-2","3-3"]
             },
             {
                 id: "4-6",
@@ -2584,14 +2685,15 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "接空間と接束", description: "接ベクトルの定義・接写像・ベクトル束・接束・ベクトル場・フロー・リー括弧積",
+                        id: "3", title: "接空間と接束", description: "接ベクトルの定義・接写像・ベクトル束・接束・ベクトル場・フロー・リー括弧積・フロベニウスの定理",
                         sections: [
                             { id: "3.1", title: "接空間の定義", description: "曲線の速度ベクトルによる定義と導分による定義の同値性" },
                             { id: "3.2", title: "接写像", description: "写像の微分の接空間による定式化、連鎖律との対応" },
                             { id: "3.3", title: "ベクトル束の定義", description: "ベクトル束の一般的な定義、局所自明性と遷移関数、切断の概念" },
                             { id: "3.4", title: "接束とベクトル場", description: "接束$TM$のベクトル束構造の確認、滑らかなベクトル場の定義" },
                             { id: "3.5", title: "ベクトル場のフローと積分曲線", description: "積分曲線の存在と一意性定理、1パラメータ変換群としてのフローの定義、完備ベクトル場" },
-                            { id: "3.6", title: "リー括弧積", description: "ベクトル場の交換子の定義、ヤコビ恒等式、フローの交換可能性との関係" }
+                            { id: "3.6", title: "リー括弧積", description: "ベクトル場の交換子の定義、ヤコビ恒等式、フローの交換可能性との関係" },
+                            { id: "3.7", title: "分布とフロベニウスの定理", description: "接分布と積分多様体、包合性と完全積分可能性の同値、葉層構造への導入" }
                         ]
                     },
                     {
@@ -2634,18 +2736,19 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["3-1","3-11","3-13"]
+                prerequisites: ["2-6","3-1","3-11","3-13"]
             },
             {
                 id: "4-7",
                 title: "微分幾何II",
                 chapters: [
                     {
-                        id: "1", title: "リーマン計量", description: "計量テンソル・ノルム・距離・体積形式",
+                        id: "1", title: "リーマン計量", description: "計量テンソル・ノルム・距離・体積形式・キリング場",
                         sections: [
                             { id: "1.1", title: "リーマン計量の定義と例", description: "内積の滑らかな族としての定義、球面・双曲空間・平坦空間の計量" },
                             { id: "1.2", title: "計量から誘導される距離と体積形式", description: "測地的距離の定義、リーマン体積形式の構成" },
-                            { id: "1.3", title: "計量の引き戻しと等長写像", description: "等長写像・局所等長写像の定義と例" }
+                            { id: "1.3", title: "計量の引き戻しと等長写像", description: "等長写像・局所等長写像の定義と例" },
+                            { id: "1.4", title: "キリング場と等長変換群", description: "キリング場の定義とキリング方程式、等長変換群の次元の上限と最大対称な空間" }
                         ]
                     },
                     {
@@ -2676,43 +2779,53 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "部分多様体の幾何と対称空間", description: "部分多様体の基本方程式、極小部分多様体、対称空間",
+                        id: "5", title: "曲率と大域的性質", description: "変分公式、ボンネ＝マイヤーの定理、カルタン＝アダマールの定理、比較定理",
                         sections: [
-                            { id: "5.1", title: "リーマン部分多様体と第二基本形式", description: "誘導計量、第二基本形式、法接続" },
-                            { id: "5.2", title: "ガウス方程式とコダッチ＝メインアルディ方程式", description: "部分多様体の曲率と周囲の曲率の関係、微分幾何Iの曲面論の一般化" },
-                            { id: "5.3", title: "極小部分多様体", description: "平均曲率ベクトル、面積の第一変分" },
-                            { id: "5.4", title: "対称空間の入門", description: "測地的対称、曲率テンソルの平行性、球面・双曲空間・グラスマン多様体の例" }
+                            { id: "5.1", title: "第1変分公式と第2変分公式", description: "エネルギー汎関数の変分、指数形式と共役点" },
+                            { id: "5.2", title: "ボンネ＝マイヤーの定理とシンジの定理", description: "リッチ曲率が正の定数以上である完備多様体のコンパクト性と基本群の有限性、正の断面曲率をもつ閉多様体のシンジの定理" },
+                            { id: "5.3", title: "カルタン＝アダマールの定理", description: "断面曲率が非正の完備単連結多様体がユークリッド空間と微分同相であること" },
+                            { id: "5.4", title: "定曲率空間形の分類", description: "単連結な空間形が球面・ユークリッド空間・双曲空間に限ること" },
+                            { id: "5.5", title: "比較定理", description: "ラウチの比較定理、トポノゴフの比較定理、ビショップ＝グロモフの体積比較定理の主張と応用" }
                         ]
                     },
                     {
-                        id: "6", title: "ファイバー束と接続", description: "ベクトル束・主束・構造群・接続形式・曲率形式・ホロノミー",
+                        id: "6", title: "部分多様体の幾何と対称空間", description: "部分多様体の基本方程式、極小部分多様体、対称空間",
                         sections: [
-                            { id: "6.1", title: "ベクトル束の復習と例", description: "接束・余接束・テンソル束をベクトル束として統一的に扱う（多様体論の復習）" },
-                            { id: "6.2", title: "主ファイバー束", description: "構造群をもつ束の定義、フレーム束との関係" },
-                            { id: "6.3", title: "主束上の接続", description: "水平分布による接続の定義、接続形式と曲率形式" },
-                            { id: "6.4", title: "ホロノミー群", description: "平行移動の経路依存性、ホロノミー群の定義とアンビローズ＝シンガーの定理" }
+                            { id: "6.1", title: "リーマン部分多様体と第二基本形式", description: "誘導計量、第二基本形式、法接続" },
+                            { id: "6.2", title: "ガウス方程式とコダッチ＝メインアルディ方程式", description: "部分多様体の曲率と周囲の曲率の関係、微分幾何Iの曲面論の一般化" },
+                            { id: "6.3", title: "極小部分多様体", description: "平均曲率ベクトル、面積の第一変分" },
+                            { id: "6.4", title: "対称空間の入門", description: "測地的対称、曲率テンソルの平行性、球面・双曲空間・グラスマン多様体の例" }
                         ]
                     },
                     {
-                        id: "7", title: "特性類", description: "チャーン類・ポントリャーギン類・オイラー類・チャーン＝ウェイユ理論",
+                        id: "7", title: "ファイバー束と接続", description: "ベクトル束・主束・構造群・接続形式・曲率形式・ホロノミー",
                         sections: [
-                            { id: "7.1", title: "特性類の概念と動機", description: "ベクトル束のトポロジー的不変量としての特性類の意義" },
-                            { id: "7.2", title: "チャーン＝ウェイユ理論", description: "曲率形式による特性類の構成、接続によらない不変性の証明" },
-                            { id: "7.3", title: "チャーン類とポントリャーギン類", description: "複素・実ベクトル束に対する各特性類の定義と計算例" },
-                            { id: "7.4", title: "オイラー類とガウス＝ボンネ＝チャーンの定理", description: "オイラー類によるガウス＝ボンネ定理の高次元化" }
+                            { id: "7.1", title: "ベクトル束の復習と例", description: "接束・余接束・テンソル束をベクトル束として統一的に扱う（多様体論の復習）" },
+                            { id: "7.2", title: "主ファイバー束", description: "構造群をもつ束の定義、フレーム束との関係" },
+                            { id: "7.3", title: "主束上の接続", description: "水平分布による接続の定義、接続形式と曲率形式" },
+                            { id: "7.4", title: "ホロノミー群", description: "平行移動の経路依存性、ホロノミー群の定義とアンビローズ＝シンガーの定理" }
                         ]
                     },
                     {
-                        id: "8", title: "アティヤ＝シンガーの指数定理", description: "楕円型作用素・解析的指数・位相的指数・応用例",
+                        id: "8", title: "特性類", description: "チャーン類・ポントリャーギン類・オイラー類・チャーン＝ウェイユ理論",
                         sections: [
-                            { id: "8.1", title: "楕円型微分作用素", description: "記号・楕円型条件の定義、ラプラシアン・ディラック作用素の例" },
-                            { id: "8.2", title: "解析的指数と位相的指数", description: "カーネル・コカーネルの有限次元性、指数の定義" },
-                            { id: "8.3", title: "指数定理の主張", description: "解析的指数と特性類による位相的指数の一致の主張" },
-                            { id: "8.4", title: "特別な場合への応用", description: "ガウス＝ボンネ・リーマン＝ロッホ・ハーゼブレーフ署名定理の統一" }
+                            { id: "8.1", title: "特性類の概念と動機", description: "ベクトル束のトポロジー的不変量としての特性類の意義" },
+                            { id: "8.2", title: "チャーン＝ウェイユ理論", description: "曲率形式による特性類の構成、接続によらない不変性の証明" },
+                            { id: "8.3", title: "チャーン類とポントリャーギン類", description: "複素・実ベクトル束に対する各特性類の定義と計算例" },
+                            { id: "8.4", title: "オイラー類とガウス＝ボンネ＝チャーンの定理", description: "オイラー類によるガウス＝ボンネ定理の高次元化" }
+                        ]
+                    },
+                    {
+                        id: "9", title: "アティヤ＝シンガーの指数定理", description: "楕円型作用素・解析的指数・位相的指数・応用例",
+                        sections: [
+                            { id: "9.1", title: "楕円型微分作用素", description: "記号・楕円型条件の定義、ラプラシアン・ディラック作用素の例" },
+                            { id: "9.2", title: "解析的指数と位相的指数", description: "カーネル・コカーネルの有限次元性、指数の定義" },
+                            { id: "9.3", title: "指数定理の主張", description: "解析的指数と特性類による位相的指数の一致の主張" },
+                            { id: "9.4", title: "特別な場合への応用", description: "ガウス＝ボンネ・リーマン＝ロッホ・ハーゼブレーフ署名定理の統一" }
                         ]
                     }
                 ],
-                prerequisites: ["4-6"]
+                prerequisites: ["3-14","4-6"]
             },
             {
                 id: "4-8",
@@ -2728,65 +2841,75 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "線形力学系と安定多様体", description: "双曲型平衡点・安定多様体定理・ハートマン＝グロブマンの定理",
+                        id: "2", title: "1次元の力学系", description: "ロジスティック写像、シャルコフスキーの定理、円周写像の回転数、記号力学系",
                         sections: [
-                            { id: "2.1", title: "線形系の相平面分類の再整理", description: "固有値による分類と、不変部分空間による解釈" },
-                            { id: "2.2", title: "双曲型平衡点", description: "安定・不安定・中心固有空間の定義と双曲型の条件" },
-                            { id: "2.3", title: "安定多様体定理", description: "双曲型平衡点の安定・不安定多様体の存在と滑らかさ" },
-                            { id: "2.4", title: "ハートマン＝グロブマンの定理", description: "双曲型平衡点近傍での線形化可能性の定理" }
+                            { id: "2.1", title: "区間写像とロジスティック写像", description: "不動点と周期点の安定性、蜘蛛の巣図法、周期倍分岐の連鎖" },
+                            { id: "2.2", title: "シャルコフスキーの定理", description: "区間写像の周期の順序、周期3があればすべての周期があること" },
+                            { id: "2.3", title: "円周写像と回転数", description: "回転数の定義と不変性、ポアンカレの分類定理、ダンジョワの定理" },
+                            { id: "2.4", title: "記号力学系と位相的エントロピー", description: "シフト写像と部分シフト、位相共役、位相的エントロピーの定義と計算" }
                         ]
                     },
                     {
-                        id: "3", title: "中心多様体理論", description: "中心固有空間・中心多様体定理・縮約原理・標準形",
+                        id: "3", title: "線形力学系と安定多様体", description: "双曲型平衡点・安定多様体定理・ハートマン＝グロブマンの定理・構造安定性",
                         sections: [
-                            { id: "3.1", title: "中心多様体定理", description: "非双曲型平衡点の近傍での中心多様体の存在と滑らかさ" },
-                            { id: "3.2", title: "縮約原理", description: "中心多様体上の縮約系による長時間挙動の決定" },
-                            { id: "3.3", title: "標準形理論", description: "多項式変換によるベクトル場の標準形への変換、共鳴条件" }
+                            { id: "3.1", title: "線形系の相平面分類の再整理", description: "固有値による分類と、不変部分空間による解釈" },
+                            { id: "3.2", title: "双曲型平衡点", description: "安定・不安定・中心固有空間の定義と双曲型の条件" },
+                            { id: "3.3", title: "安定多様体定理", description: "双曲型平衡点の安定・不安定多様体の存在と滑らかさ" },
+                            { id: "3.4", title: "ハートマン＝グロブマンの定理", description: "双曲型平衡点近傍での線形化可能性の定理" },
+                            { id: "3.5", title: "構造安定性", description: "摂動に対する軌道構造の安定性の定義、アンドロノフ＝ポントリャーギンの判定、アノソフ写像の例" }
                         ]
                     },
                     {
-                        id: "4", title: "分岐理論", description: "サドル・ノード分岐・ホップ分岐・余次元・普遍開折",
+                        id: "4", title: "中心多様体理論", description: "中心固有空間・中心多様体定理・縮約原理・標準形",
                         sections: [
-                            { id: "4.1", title: "分岐の概念と余次元", description: "パラメータ変化に伴う位相的変化、分岐点の定義と余次元" },
-                            { id: "4.2", title: "余次元1の平衡点分岐", description: "サドル・ノード分岐・ピッチフォーク分岐・トランスクリティカル分岐" },
-                            { id: "4.3", title: "ホップ分岐", description: "複素固有値の虚軸通過による周期軌道の誕生、超臨界・亜臨界の分類" },
-                            { id: "4.4", title: "普遍開折", description: "分岐の普遍的な変形とその分類" }
+                            { id: "4.1", title: "中心多様体定理", description: "非双曲型平衡点の近傍での中心多様体の存在と滑らかさ" },
+                            { id: "4.2", title: "縮約原理", description: "中心多様体上の縮約系による長時間挙動の決定" },
+                            { id: "4.3", title: "標準形理論", description: "多項式変換によるベクトル場の標準形への変換、共鳴条件" }
                         ]
                     },
                     {
-                        id: "5", title: "ポアンカレ写像と周期軌道", description: "断面・フロケ理論・周期軌道の安定性・ホモクリニック分岐",
+                        id: "5", title: "分岐理論", description: "サドル・ノード分岐・ホップ分岐・余次元・普遍開折",
                         sections: [
-                            { id: "5.1", title: "ポアンカレ写像の定義", description: "断面への戻り写像の定義、周期軌道との対応" },
-                            { id: "5.2", title: "フロケ理論", description: "周期係数線形系の解構造、フロケ乗数による安定性判定" },
-                            { id: "5.3", title: "周期軌道の安定性", description: "ポアンカレ写像の不動点としての安定性解析" },
-                            { id: "5.4", title: "ホモクリニック軌道と分岐", description: "ホモクリニック接続の破れに伴う複雑な軌道構造の発生" }
+                            { id: "5.1", title: "分岐の概念と余次元", description: "パラメータ変化に伴う位相的変化、分岐点の定義と余次元" },
+                            { id: "5.2", title: "余次元1の平衡点分岐", description: "サドル・ノード分岐・ピッチフォーク分岐・トランスクリティカル分岐" },
+                            { id: "5.3", title: "ホップ分岐", description: "複素固有値の虚軸通過による周期軌道の誕生、超臨界・亜臨界の分類" },
+                            { id: "5.4", title: "普遍開折", description: "分岐の普遍的な変形とその分類" }
                         ]
                     },
                     {
-                        id: "6", title: "カオスの理論", description: "敏感依存性・リャプノフ指数・ストレンジアトラクター・スメールの馬蹄",
+                        id: "6", title: "ポアンカレ写像と周期軌道", description: "断面・フロケ理論・周期軌道の安定性・ホモクリニック分岐",
                         sections: [
-                            { id: "6.1", title: "カオスの定義と特徴", description: "敏感依存性・位相的推移性・周期点の稠密性によるデバニー定義" },
-                            { id: "6.2", title: "リャプノフ指数", description: "近傍軌道の発散速度の定量化、正のリャプノフ指数とカオスの関係" },
-                            { id: "6.3", title: "スメールの馬蹄", description: "シンボル力学系との共役、カオス軌道の存在証明の枠組み" },
-                            { id: "6.4", title: "ストレンジアトラクター", description: "フラクタル次元の概念、ローレンツアトラクターの概観" }
+                            { id: "6.1", title: "ポアンカレ写像の定義", description: "断面への戻り写像の定義、周期軌道との対応" },
+                            { id: "6.2", title: "フロケ理論", description: "周期係数線形系の解構造、フロケ乗数による安定性判定" },
+                            { id: "6.3", title: "周期軌道の安定性", description: "ポアンカレ写像の不動点としての安定性解析" },
+                            { id: "6.4", title: "ホモクリニック軌道と分岐", description: "ホモクリニック接続の破れに伴う複雑な軌道構造の発生" }
                         ]
                     },
                     {
-                        id: "7", title: "大域的力学系とエルゴード的性質", description: "不変測度・エルゴード性の概念・エルゴード理論への接続",
+                        id: "7", title: "カオスの理論", description: "敏感依存性・リャプノフ指数・ストレンジアトラクター・スメールの馬蹄",
                         sections: [
-                            { id: "7.1", title: "不変測度とリウヴィルの定理", description: "測度保存流の定義、ハミルトン系における不変測度" },
-                            { id: "7.2", title: "エルゴード性の概念", description: "時間平均と空間平均の一致、エルゴード的力学系の直感的意味" },
-                            { id: "7.3", title: "ポアンカレの再帰定理", description: "測度保存系における軌道の再帰性の証明" },
-                            { id: "7.4", title: "シンプレクティック力学系への展望", description: "ハミルトン系の多様体論的定式化とシンプレクティック幾何学への接続" }
+                            { id: "7.1", title: "カオスの定義と特徴", description: "敏感依存性・位相的推移性・周期点の稠密性によるデバニー定義" },
+                            { id: "7.2", title: "リャプノフ指数", description: "近傍軌道の発散速度の定量化、正のリャプノフ指数とカオスの関係" },
+                            { id: "7.3", title: "スメールの馬蹄", description: "シンボル力学系との共役、カオス軌道の存在証明の枠組み" },
+                            { id: "7.4", title: "ストレンジアトラクター", description: "フラクタル次元の概念、ローレンツアトラクターの概観" }
                         ]
                     },
                     {
-                        id: "8", title: "複素力学系入門", description: "有理関数の反復と、ジュリア集合・マンデルブロ集合",
+                        id: "8", title: "大域的力学系とエルゴード的性質", description: "不変測度・エルゴード性の概念・エルゴード理論への接続",
                         sections: [
-                            { id: "8.1", title: "有理写像の反復と周期点", description: "リーマン球面上の有理写像、周期点の乗数による分類" },
-                            { id: "8.2", title: "ファトゥ集合とジュリア集合", description: "モンテルの定理による定義、完全不変性" },
-                            { id: "8.3", title: "多項式のジュリア集合", description: "充填ジュリア集合、連結性の二分法" },
-                            { id: "8.4", title: "マンデルブロ集合", description: "2次多項式族のパラメータ空間、連結性と構造の概観" }
+                            { id: "8.1", title: "不変測度とリウヴィルの定理", description: "測度保存流の定義、ハミルトン系における不変測度" },
+                            { id: "8.2", title: "エルゴード性の概念", description: "時間平均と空間平均の一致、エルゴード的力学系の直感的意味" },
+                            { id: "8.3", title: "ポアンカレの再帰定理", description: "測度保存系における軌道の再帰性の証明" },
+                            { id: "8.4", title: "シンプレクティック力学系への展望", description: "ハミルトン系の多様体論的定式化とシンプレクティック幾何学への接続" }
+                        ]
+                    },
+                    {
+                        id: "9", title: "複素力学系入門", description: "有理関数の反復と、ジュリア集合・マンデルブロ集合",
+                        sections: [
+                            { id: "9.1", title: "有理写像の反復と周期点", description: "リーマン球面上の有理写像、周期点の乗数による分類" },
+                            { id: "9.2", title: "ファトゥ集合とジュリア集合", description: "モンテルの定理による定義、完全不変性" },
+                            { id: "9.3", title: "多項式のジュリア集合", description: "充填ジュリア集合、連結性の二分法" },
+                            { id: "9.4", title: "マンデルブロ集合", description: "2次多項式族のパラメータ空間、連結性と構造の概観" }
                         ]
                     }
                 ],
@@ -2815,31 +2938,34 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "特異ホモロジーとホモトピー不変性", description: "特異単体・特異チェイン・ホモトピー不変性・切除定理",
+                        id: "3", title: "特異ホモロジーと完全系列", description: "特異単体・ホモトピー不変性・完全系列・相対ホモロジー・切除定理",
                         sections: [
                             { id: "3.1", title: "特異ホモロジーの定義", description: "連続写像による特異単体の定義、単体ホモロジーとの比較" },
                             { id: "3.2", title: "ホモトピー不変性", description: "ホモトピーな写像が同じ準同型を誘導することの証明" },
-                            { id: "3.3", title: "切除定理", description: "閉包が内部に含まれる部分集合を切除できることの主張と証明の概略" },
-                            { id: "3.4", title: "単体ホモロジーと特異ホモロジーの一致", description: "単体複体における両者の同型" }
+                            { id: "3.3", title: "完全系列の代数的準備", description: "短完全系列・長完全系列の定義、蛇の補題" },
+                            { id: "3.4", title: "対の長完全系列", description: "部分空間の対に対する相対ホモロジーと長完全系列" },
+                            { id: "3.5", title: "切除定理", description: "閉包が内部に含まれる部分集合を切除できることの主張と証明の概略" }
                         ]
                     },
                     {
-                        id: "4", title: "完全系列とマイヤー＝ビートリス", description: "完全系列・相対ホモロジー・マイヤー＝ビートリス列・オイラー標数",
+                        id: "4", title: "マイヤー＝ビートリス列と応用", description: "マイヤー＝ビートリス列・単体ホモロジーとの一致・写像度・分離定理・オイラー標数",
                         sections: [
-                            { id: "4.1", title: "完全系列の代数的準備", description: "短完全系列・長完全系列の定義、蛇の補題" },
-                            { id: "4.2", title: "対の長完全系列", description: "部分空間の対に対する相対ホモロジーと長完全系列" },
-                            { id: "4.3", title: "マイヤー＝ビートリス完全系列", description: "空間の和によるホモロジー群の計算公式と証明" },
-                            { id: "4.4", title: "オイラー標数", description: "ホモロジー群のランクの交代和による定義、単体的オイラー標数との一致" }
+                            { id: "4.1", title: "マイヤー＝ビートリス完全系列", description: "空間の和によるホモロジー群の計算公式と証明" },
+                            { id: "4.2", title: "単体ホモロジーと特異ホモロジーの一致", description: "単体複体における両者の同型" },
+                            { id: "4.3", title: "球面の写像度", description: "球面の間の写像の次数の定義と性質、対蹠写像、毛玉の定理、ブラウワーの不動点定理の高次元版" },
+                            { id: "4.4", title: "ジョルダン＝ブラウワーの分離定理と領域不変性", description: "球面に埋め込まれた球面の補集合のホモロジー、次元の不変性" },
+                            { id: "4.5", title: "オイラー標数", description: "ホモロジー群のランクの交代和による定義、単体的オイラー標数との一致" }
                         ]
                     },
                     {
                         id: "5", title: "胞体ホモロジー", description: "CW複体のホモロジーを、胞体の組合せ的なデータから計算する",
                         sections: [
                             { id: "5.1", title: "胞体チェイン複体の定義", description: "胞体を基底とするチェイン群、境界写像の定義" },
-                            { id: "5.2", title: "付着写像の次数による境界写像の計算", description: "次数の定義と、境界写像の計算公式" },
+                            { id: "5.2", title: "付着写像の次数による境界写像の計算", description: "球面の写像度を用いた境界写像の計算公式" },
                             { id: "5.3", title: "胞体ホモロジーと特異ホモロジーの同型", description: "同型定理の主張と証明の方針" },
                             { id: "5.4", title: "ホモロジーの計算例", description: "射影空間・曲面・レンズ空間のホモロジー" },
-                            { id: "5.5", title: "基本群とホモロジー", description: "$H_1$が基本群のアーベル化であること、フレヴィッツ準同型への導入" }
+                            { id: "5.5", title: "基本群とホモロジー", description: "$H_1$が基本群のアーベル化であること、フレヴィッツ準同型への導入" },
+                            { id: "5.6", title: "レフシェッツの不動点定理", description: "レフシェッツ数の定義、単体近似を用いた不動点の存在定理" }
                         ]
                     },
                     {
@@ -2861,28 +2987,29 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["3-9","3-13"]
+                prerequisites: ["2-1","3-9","3-13"]
             },
             {
                 id: "4-10",
                 title: "微分トポロジー",
                 chapters: [
                     {
-                        id: "1", title: "横断性とサードの定理", description: "横断交差・横断性定理・臨界値・サードの定理",
+                        id: "1", title: "サードの定理と横断性", description: "臨界値・サードの定理・横断交差・横断性定理",
                         sections: [
-                            { id: "1.1", title: "横断性の定義", description: "2つの部分多様体・写像と部分多様体の横断交差の定義" },
-                            { id: "1.2", title: "横断性定理", description: "一般の写像を任意の精度で横断的写像で近似できることの証明" },
-                            { id: "1.3", title: "臨界点と臨界値", description: "写像の臨界点の定義、正則値定理との関係の再整理" },
-                            { id: "1.4", title: "サードの定理", description: "臨界値の集合が測度ゼロであることの証明と応用" }
+                            { id: "1.1", title: "臨界点と臨界値", description: "写像の臨界点の定義、正則値定理との関係の再整理" },
+                            { id: "1.2", title: "サードの定理", description: "臨界値の集合が測度ゼロであることの証明と応用" },
+                            { id: "1.3", title: "横断性の定義", description: "2つの部分多様体・写像と部分多様体の横断交差の定義" },
+                            { id: "1.4", title: "横断性定理", description: "一般の写像を任意の精度で横断的写像で近似できることの証明" }
                         ]
                     },
                     {
-                        id: "2", title: "ホイットニーの埋め込み定理", description: "埋め込みの存在・弱版と強版・近似定理",
+                        id: "2", title: "ホイットニーの埋め込み定理", description: "埋め込みの存在・弱版と強版・管状近傍・近似定理",
                         sections: [
                             { id: "2.1", title: "弱ホイットニー埋め込み定理", description: "$n$次元多様体の$\\mathbb{R} ^{2n+1}$への埋め込みの存在証明" },
                             { id: "2.2", title: "強ホイットニー埋め込み定理", description: "$\\mathbb{R} ^{2n}$への埋め込みの存在と証明の概略" },
-                            { id: "2.3", title: "ホイットニー近似定理", description: "連続写像の滑らかな写像による近似、ホモトピー的近似" },
-                            { id: "2.4", title: "応用", description: "抽象的な多様体をユークリッド空間の部分多様体として扱えること、その帰結" }
+                            { id: "2.3", title: "管状近傍定理", description: "部分多様体の法束と管状近傍の存在、レトラクション" },
+                            { id: "2.4", title: "ホイットニー近似定理", description: "連続写像の滑らかな写像による近似、ホモトピー的近似" },
+                            { id: "2.5", title: "応用", description: "抽象的な多様体をユークリッド空間の部分多様体として扱えること、その帰結" }
                         ]
                     },
                     {
@@ -2905,21 +3032,31 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "コボルディズム", description: "コボルディズム関係・コボルディズム群・ポントリャーギン＝サームの定理",
+                        id: "5", title: "写像度とベクトル場の指数", description: "写像度、ベクトル場の零点の指数、ポアンカレ＝ホップの定理",
                         sections: [
-                            { id: "5.1", title: "コボルディズムの定義", description: "境界をもつ多様体・コボルディズム関係の定義と同値性の確認" },
-                            { id: "5.2", title: "コボルディズム群", description: "非向き付け・向き付けコボルディズム群の定義と計算例" },
-                            { id: "5.3", title: "ポントリャーギン＝サームの構成", description: "正則値の逆像とフレームド多様体の対応" },
-                            { id: "5.4", title: "ポントリャーギン＝サームの定理", description: "フレームドコボルディズム群と安定ホモトピー群の同型の主張" }
+                            { id: "5.1", title: "写像度の定義とホモトピー不変性", description: "正則値の逆像の符号付き個数による定義、法2の写像度" },
+                            { id: "5.2", title: "写像度の応用", description: "代数学の基本定理、毛玉の定理、ホップの次数定理の主張" },
+                            { id: "5.3", title: "ベクトル場の指数", description: "孤立零点の指数の定義と計算例" },
+                            { id: "5.4", title: "ポアンカレ＝ホップの定理", description: "指数の和とオイラー標数の一致" }
                         ]
                     },
                     {
-                        id: "6", title: "低次元トポロジーへの展望", description: "3次元・4次元多様体の特殊性・低次元位相幾何学への接続",
+                        id: "6", title: "コボルディズム", description: "コボルディズム関係・コボルディズム群・ポントリャーギン＝サームの定理・h同境定理",
                         sections: [
-                            { id: "6.1", title: "2次元閉曲面の分類", description: "向き付け可能・不可能な閉曲面の完全分類とモース理論による証明" },
-                            { id: "6.2", title: "3次元多様体の特殊性", description: "ヘガード分解・デーン手術の概念紹介、低次元位相幾何学への橋渡し" },
-                            { id: "6.3", title: "4次元多様体の病理的現象", description: "$\\mathbb{R} ^4$の異なる微分構造・ドナルドソン理論の概観" },
-                            { id: "6.4", title: "ゲージ理論的手法への展望", description: "ドナルドソン不変量・サイバーグ＝ウィッテン理論の位置づけ" }
+                            { id: "6.1", title: "コボルディズムの定義", description: "境界をもつ多様体・コボルディズム関係の定義と同値性の確認" },
+                            { id: "6.2", title: "コボルディズム群", description: "非向き付け・向き付けコボルディズム群の定義と計算例" },
+                            { id: "6.3", title: "ポントリャーギン＝サームの構成", description: "正則値の逆像とフレームド多様体の対応" },
+                            { id: "6.4", title: "ポントリャーギン＝サームの定理", description: "フレームドコボルディズム群と安定ホモトピー群の同型の主張" },
+                            { id: "6.5", title: "h同境定理と高次元ポアンカレ予想", description: "スメールのh同境定理の主張、ハンドルの消去、5次元以上のポアンカレ予想への応用" }
+                        ]
+                    },
+                    {
+                        id: "7", title: "低次元トポロジーへの展望", description: "3次元・4次元多様体の特殊性・低次元位相幾何学への接続",
+                        sections: [
+                            { id: "7.1", title: "2次元閉曲面の分類", description: "向き付け可能・不可能な閉曲面の完全分類とモース理論による証明" },
+                            { id: "7.2", title: "3次元多様体の特殊性", description: "ヘガード分解・デーン手術の概念紹介、低次元位相幾何学への橋渡し" },
+                            { id: "7.3", title: "4次元多様体の病理的現象", description: "$\\mathbb{R} ^4$の異なる微分構造・ドナルドソン理論の概観" },
+                            { id: "7.4", title: "ゲージ理論的手法への展望", description: "ドナルドソン不変量・サイバーグ＝ウィッテン理論の位置づけ" }
                         ]
                     }
                 ],
@@ -2948,12 +3085,14 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "合成拡大とノルム・トレース", description: "正規閉包、合成拡大、ノルムとトレース",
+                        id: "3", title: "合成拡大・ノルムとトレース・クンマー理論", description: "正規閉包、合成拡大、ノルムとトレース、巡回拡大の分類",
                         sections: [
                             { id: "3.1", title: "正規閉包とガロア閉包", description: "構成、有限次拡大の場合の有限性" },
                             { id: "3.2", title: "合成体", description: "2つの拡大の合成の次数公式、分離性・正規性の保存" },
                             { id: "3.3", title: "線形無交拡大", description: "定義と同値な条件、テンソル積との関係" },
-                            { id: "3.4", title: "ノルムとトレース", description: "有限次拡大のノルムとトレース、ガロア拡大での表示、トレース形式" }
+                            { id: "3.4", title: "ノルムとトレース", description: "非分離拡大を含む一般の有限次拡大のノルムとトレース、拡大の塔における推移性、トレース形式と分離性" },
+                            { id: "3.5", title: "クンマー理論", description: "1の冪根を含む体のアーベル拡大の分類、ヒルベルトの定理90の応用" },
+                            { id: "3.6", title: "アルティン＝シュライアー拡大", description: "標数$p$の体の$p$次巡回拡大の分類" }
                         ]
                     },
                     {
@@ -2975,16 +3114,25 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "6", title: "超越拡大の応用", description: "関数体と微分体の理論への応用",
+                        id: "6", title: "順序体と実閉体", description: "順序体、実閉包、アルティン＝シュライアーの定理、ヒルベルトの第17問題",
                         sections: [
-                            { id: "6.1", title: "代数多様体の関数体", description: "有理関数の体としての関数体、超越次数と多様体の次元の対応" },
-                            { id: "6.2", title: "リューロートの定理", description: "1変数の純超越拡大の部分体は純超越拡大であること" },
-                            { id: "6.3", title: "微分体とリウヴィルの定理", description: "初等関数による積分の可能性の判定" },
-                            { id: "6.4", title: "代数幾何I・代数数論への展望", description: "関数体と代数幾何の接続、数体と代数数論の接続の整理" }
+                            { id: "6.1", title: "順序体と形式的実体", description: "順序の定義と拡張、$-1$が平方和でないことと順序の存在の同値" },
+                            { id: "6.2", title: "実閉体と実閉包", description: "実閉体の特徴づけ、実閉包の存在と一意性、スツルムの定理" },
+                            { id: "6.3", title: "アルティン＝シュライアーの定理", description: "代数閉包が真の有限次拡大となる体は実閉体であること" },
+                            { id: "6.4", title: "ヒルベルトの第17問題", description: "非負の有理関数が有理関数の平方和で表されること" }
+                        ]
+                    },
+                    {
+                        id: "7", title: "超越拡大の応用", description: "関数体と微分体の理論への応用",
+                        sections: [
+                            { id: "7.1", title: "代数多様体の関数体", description: "有理関数の体としての関数体、超越次数と多様体の次元の対応" },
+                            { id: "7.2", title: "リューロートの定理", description: "1変数の純超越拡大の部分体は純超越拡大であること" },
+                            { id: "7.3", title: "微分体とリウヴィルの定理", description: "初等関数による積分の可能性の判定" },
+                            { id: "7.4", title: "代数幾何I・代数数論への展望", description: "関数体と代数幾何の接続、数体と代数数論の接続の整理" }
                         ]
                     }
                 ],
-                prerequisites: ["3-10"]
+                prerequisites: ["2-5","3-10"]
             },
             {
                 id: "4-12",
@@ -3027,34 +3175,43 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "テンソル積と平坦性", description: "テンソル積・普遍性・平坦加群・忠実平坦性",
+                        id: "5", title: "付値環とデデキント環", description: "付値環、離散付値環、デデキント環のイデアル分解とイデアル類群",
                         sections: [
-                            { id: "5.1", title: "加群のテンソル積の定義", description: "普遍性による構成、具体的な計算例" },
-                            { id: "5.2", title: "テンソル積の性質", description: "右完全性・結合律・分配律、体上のテンソル積" },
-                            { id: "5.3", title: "平坦加群の定義と特徴づけ", description: "完全系列の保存による定義、射影加群との関係、局所化の平坦性" },
-                            { id: "5.4", title: "忠実平坦性と降下理論", description: "忠実平坦性の定義、代数幾何での基底変換への応用" }
+                            { id: "5.1", title: "付値環", description: "定義と整閉性、付値と値群、整閉包が付値環の共通部分であること" },
+                            { id: "5.2", title: "離散付値環", description: "同値な特徴づけ、1次元ネーター整閉局所整域との一致" },
+                            { id: "5.3", title: "デデキント環", description: "素イデアル分解の一意性、分数イデアルとイデアル類群、代数的整数環と非特異曲線の座標環の例" }
                         ]
                     },
                     {
-                        id: "6", title: "完備化", description: "$I$進位相・コーシー列・完備化・アルティン＝リース補題",
+                        id: "6", title: "テンソル積と平坦性", description: "テンソル積・普遍性・平坦加群・忠実平坦性",
                         sections: [
-                            { id: "6.1", title: "$I$進位相とフィルトレーション", description: "イデアル進位相の定義、分離性の条件" },
-                            { id: "6.2", title: "完備化の構成", description: "逆極限による完備化の定義、普遍性と一意性" },
-                            { id: "6.3", title: "$p$-進整数環と形式的べき級数環", description: "$\\mathbb{Z} _p$・$k[[x]]$の構成と性質" },
-                            { id: "6.4", title: "アルティン＝リース補題とクルルの交叉定理", description: "部分加群の完備化への応用、$\\cap I^n M = 0$の条件" }
+                            { id: "6.1", title: "加群のテンソル積の定義", description: "普遍性による構成、具体的な計算例" },
+                            { id: "6.2", title: "テンソル積の性質", description: "右完全性・結合律・分配律、体上のテンソル積" },
+                            { id: "6.3", title: "平坦加群の定義と特徴づけ", description: "完全系列の保存による定義、射影加群との関係、局所化の平坦性" },
+                            { id: "6.4", title: "忠実平坦性と降下理論", description: "忠実平坦性の定義、代数幾何での基底変換への応用" }
                         ]
                     },
                     {
-                        id: "7", title: "次元論", description: "クルル次元・高さ・ヒルベルト関数・正則局所環",
+                        id: "7", title: "完備化", description: "$I$進位相・コーシー列・完備化・アルティン＝リース補題",
                         sections: [
-                            { id: "7.1", title: "クルル次元と素イデアルの鎖", description: "クルル次元の定義、ネーター環での有限性定理" },
-                            { id: "7.2", title: "高さとコーハイト", description: "素イデアルの高さと余高さの定義、クルルの高さ定理の証明" },
-                            { id: "7.3", title: "ヒルベルト関数と次元", description: "次数付き環のヒルベルト関数、多項式環の次元計算" },
-                            { id: "7.4", title: "正則局所環", description: "定義と特徴づけ、正則局所環が一意分解整域であること（アウスランダー＝ブクスバウムの定理）、代数幾何における滑らかな点との対応" }
+                            { id: "7.1", title: "$I$進位相とフィルトレーション", description: "イデアル進位相の定義、分離性の条件" },
+                            { id: "7.2", title: "完備化の構成", description: "逆極限による完備化の定義、普遍性と一意性" },
+                            { id: "7.3", title: "$p$-進整数環と形式的べき級数環", description: "$\\mathbb{Z} _p$・$k[[x]]$の構成と性質" },
+                            { id: "7.4", title: "アルティン＝リース補題とクルルの交叉定理", description: "部分加群の完備化への応用、$\\cap I^n M = 0$の条件" }
+                        ]
+                    },
+                    {
+                        id: "8", title: "次元論", description: "クルル次元・高さ・ヒルベルト関数・正則局所環・コーエン＝マコーレー環",
+                        sections: [
+                            { id: "8.1", title: "クルル次元と素イデアルの鎖", description: "クルル次元の定義、ネーター局所環の次元の有限性、次元が無限大のネーター環の存在" },
+                            { id: "8.2", title: "高さとコーハイト", description: "素イデアルの高さと余高さの定義、クルルの高さ定理の証明" },
+                            { id: "8.3", title: "ヒルベルト関数と次元", description: "次数付き環のヒルベルト関数、多項式環の次元計算" },
+                            { id: "8.4", title: "正則局所環", description: "定義と特徴づけ、正則局所環が一意分解整域であること（アウスランダー＝ブクスバウムの定理）、代数幾何における滑らかな点との対応" },
+                            { id: "8.5", title: "正則列・深さとコーエン＝マコーレー環", description: "正則列と深さの定義、深さと次元の不等式、コーエン＝マコーレー環の例と性質" }
                         ]
                     }
                 ],
-                prerequisites: ["3-10"]
+                prerequisites: ["2-5","3-10"]
             },
             {
                 id: "4-13",
@@ -3079,30 +3236,33 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "射影代数幾何", description: "射影空間・斉次座標環・射影多様体・錐と射影化",
+                        id: "3", title: "射影代数幾何", description: "射影空間・斉次座標環・射影多様体・直積と埋め込み",
                         sections: [
                             { id: "3.1", title: "射影空間の定義", description: "同値類による定義、アフィン開被覆との関係" },
                             { id: "3.2", title: "射影多様体と斉次イデアル", description: "斉次多項式の零点集合、飽和イデアルとの対応" },
                             { id: "3.3", title: "アフィン多様体との関係", description: "射影多様体のアフィン開被覆、アフィン化と射影化" },
-                            { id: "3.4", title: "射影多様体の射", description: "射影多様体の間の射、双有理同値の概念" }
+                            { id: "3.4", title: "射影多様体の射", description: "射影多様体の間の射、双有理同値の概念" },
+                            { id: "3.5", title: "直積とセグレ埋め込み・ヴェロネーゼ埋め込み", description: "射影多様体の直積の構造、ヴェロネーゼ多様体の例" }
                         ]
                     },
                     {
-                        id: "4", title: "代数多様体の局所的性質", description: "局所環・特異点・接空間・正則点",
+                        id: "4", title: "代数多様体の局所的性質", description: "局所環・特異点・接空間・正則点・ブローアップ",
                         sections: [
                             { id: "4.1", title: "多様体の点における局所環", description: "点の局所環の定義、極大イデアルと剰余体" },
                             { id: "4.2", title: "接空間の代数的定義", description: "極大イデアルの二乗による余接空間の構成" },
                             { id: "4.3", title: "正則点と特異点", description: "ヤコビ行列の階数による判定、正則点での局所環の正則性との対応" },
-                            { id: "4.4", title: "正規多様体", description: "正規性の定義、正規化の構成と意味" }
+                            { id: "4.4", title: "正規多様体", description: "正規性の定義、正規化の構成と意味" },
+                            { id: "4.5", title: "ブローアップ", description: "点でのブローアップの構成、曲線の特異点の解消の例" }
                         ]
                     },
                     {
-                        id: "5", title: "代数曲線の初等理論", description: "非特異曲線・除数・リーマン＝ロッホの定理（曲線版）の概観",
+                        id: "5", title: "代数曲線の初等理論", description: "非特異曲線・ベズーの定理・除数・リーマン＝ロッホの定理（曲線版）の概観",
                         sections: [
                             { id: "5.1", title: "非特異代数曲線の定義と例", description: "楕円曲線・射影直線・コニックの例" },
-                            { id: "5.2", title: "非特異曲線の関数体", description: "有理関数の体としての関数体、超越次数1との対応" },
-                            { id: "5.3", title: "除数と線形系", description: "ワイル除数の定義、有効除数・次数・主除数" },
-                            { id: "5.4", title: "リーマン＝ロッホの定理の主張（概観）", description: "$\\ell(D)$の有限次元性、定理の主張と種数との関係" }
+                            { id: "5.2", title: "交点数とベズーの定理", description: "平面曲線の交点の重複度、射影平面でのベズーの定理と応用" },
+                            { id: "5.3", title: "非特異曲線の関数体", description: "有理関数の体としての関数体、超越次数1との対応" },
+                            { id: "5.4", title: "除数と線形系", description: "ワイル除数の定義、有効除数・次数・主除数" },
+                            { id: "5.5", title: "リーマン＝ロッホの定理の主張（概観）", description: "$\\ell(D)$の有限次元性、定理の主張と種数との関係" }
                         ]
                     },
                     {
@@ -3115,7 +3275,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["4-12"]
+                prerequisites: ["4-11","4-12"]
             },
             {
                 id: "4-14",
@@ -3131,23 +3291,25 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "クリフォード代数", description: "二次形式・クリフォード代数の構成・普遍性・基底と次元",
+                        id: "2", title: "クリフォード代数", description: "二次形式・クリフォード代数の構成・普遍性・基底と次元・分類",
                         sections: [
                             { id: "2.1", title: "二次形式の復習と動機", description: "対称双線形形式と二次形式の代数的整理" },
                             { id: "2.2", title: "クリフォード代数の定義と普遍性", description: "テンソル代数の商代数としての構成、関係式$v^2 = q(v)$" },
                             { id: "2.3", title: "クリフォード代数の基底と次元", description: "グラスマン基底の類似、次元$2^n$の証明" },
                             { id: "2.4", title: "クリフォード代数の具体例", description: "複素数・四元数・行列環としての低次元の実現" },
-                            { id: "2.5", title: "クリフォード代数のフィルトレーションと外積代数との関係", description: "次数付き化と$\\mathrm{gr}(\\mathrm{Cl}) \\cong \\wedge(V)$" }
+                            { id: "2.5", title: "クリフォード代数のフィルトレーションと外積代数との関係", description: "次数付き化と$\\mathrm{gr}(\\mathrm{Cl}) \\cong \\wedge(V)$" },
+                            { id: "2.6", title: "実・複素クリフォード代数の分類", description: "行列環による分類、複素の場合の周期2と実の場合の周期8" }
                         ]
                     },
                     {
-                        id: "3", title: "スピン群とスピノール", description: "ピン群・スピン群・スピノール表現・二重被覆",
+                        id: "3", title: "スピン群とスピノール", description: "鏡映・ピン群・スピン群・スピノール表現・二重被覆",
                         sections: [
-                            { id: "3.1", title: "クリフォード群とピン群", description: "可逆元のなす群、ノルム写像の定義" },
-                            { id: "3.2", title: "スピン群の定義", description: "$\\mathrm{Spin}(n)$の定義、$\\mathrm{SO}(n)$の二重被覆としての構造" },
-                            { id: "3.3", title: "低次元の具体例", description: "$\\mathrm{Spin}(2) \\cong U(1)$、$\\mathrm{Spin}(3) \\cong \\mathrm{SU}(2)$、$\\mathrm{Spin}(4) \\cong \\mathrm{SU}(2) \\times \\mathrm{SU}(2)$" },
-                            { id: "3.4", title: "スピノール表現", description: "クリフォード代数の表現としてのスピノール空間の構成" },
-                            { id: "3.5", title: "ディラック作用素への展望", description: "スピノール束・ディラック作用素の代数的基盤の整理" }
+                            { id: "3.1", title: "直交群と鏡映（カルタン＝デュドネの定理）", description: "非退化二次形式の直交群が鏡映で生成されること" },
+                            { id: "3.2", title: "クリフォード群とピン群", description: "可逆元のなす群、ノルム写像の定義" },
+                            { id: "3.3", title: "スピン群の定義", description: "$\\mathrm{Spin}(n)$の定義、$\\mathrm{SO}(n)$の二重被覆としての構造" },
+                            { id: "3.4", title: "低次元の具体例", description: "$\\mathrm{Spin}(2) \\cong U(1)$、$\\mathrm{Spin}(3) \\cong \\mathrm{SU}(2)$、$\\mathrm{Spin}(4) \\cong \\mathrm{SU}(2) \\times \\mathrm{SU}(2)$" },
+                            { id: "3.5", title: "スピノール表現", description: "クリフォード代数の表現としてのスピノール空間の構成" },
+                            { id: "3.6", title: "ディラック作用素への展望", description: "スピノール束・ディラック作用素の代数的基盤の整理" }
                         ]
                     },
                     {
@@ -3178,20 +3340,22 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "指標理論", description: "指標・直交関係・指標表",
+                        id: "2", title: "指標理論", description: "指標・直交関係・指標表・整数性",
                         sections: [
                             { id: "2.1", title: "指標の定義と基本性質", description: "指標の定義、共役元での値の一致、直和とテンソル積の指標" },
                             { id: "2.2", title: "指標の直交関係", description: "第一・第二直交関係の証明、既約指標の正規直交基底としての性質" },
-                            { id: "2.3", title: "指標表の構造", description: "指標表の正方性、行と列の直交性、具体的な群の指標表の計算" }
+                            { id: "2.3", title: "指標表の構造", description: "指標表の正方性、行と列の直交性、具体的な群の指標表の計算" },
+                            { id: "2.4", title: "指標の整数性と既約表現の次数", description: "指標の値が代数的整数であること、既約表現の次数が群の位数を割ること" }
                         ]
                     },
                     {
-                        id: "3", title: "誘導表現と制限表現", description: "誘導表現・フロベニウスの相互律・マッキーの定理",
+                        id: "3", title: "誘導表現と制限表現", description: "誘導表現・フロベニウスの相互律・マッキーの定理・誘導定理",
                         sections: [
                             { id: "3.1", title: "制限表現と誘導表現の定義", description: "部分群への制限、誘導表現の構成と普遍性" },
                             { id: "3.2", title: "フロベニウスの相互律", description: "制限と誘導の随伴性の証明" },
                             { id: "3.3", title: "誘導表現の指標公式", description: "誘導表現の指標の計算公式と具体例" },
-                            { id: "3.4", title: "マッキーの定理と二重剰余類", description: "二重剰余類分解による制限・誘導の合成の分析" }
+                            { id: "3.4", title: "マッキーの定理と二重剰余類", description: "二重剰余類分解による制限・誘導の合成の分析" },
+                            { id: "3.5", title: "アルティンとブラウアーの誘導定理", description: "指標を巡回部分群や初等部分群からの誘導指標で表す定理" }
                         ]
                     },
                     {
@@ -3204,37 +3368,39 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "5", title: "有限群の表現論の応用", description: "群の構造への応用と、群上のフーリエ解析",
+                        id: "5", title: "有限群の表現論の応用", description: "群の構造への応用、群上のフーリエ解析、モジュラー表現への導入",
                         sections: [
                             { id: "5.1", title: "バーンサイドの$p^aq^b$定理", description: "指標の整数性を用いた可解性の証明" },
                             { id: "5.2", title: "フロベニウスの定理", description: "フロベニウス群と核の存在、指標を用いた証明" },
                             { id: "5.3", title: "実表現と四元数型表現", description: "フロベニウス＝シューア指数による分類" },
-                            { id: "5.4", title: "群上のフーリエ解析", description: "可換群の指標と離散フーリエ変換、有限群上のランダムウォークへの応用" }
+                            { id: "5.4", title: "群上のフーリエ解析", description: "可換群の指標と離散フーリエ変換、有限群上のランダムウォークへの応用" },
+                            { id: "5.5", title: "モジュラー表現入門", description: "標数が群の位数を割る場合の完全可約性の破れ、ブラウアー指標" }
                         ]
                     }
                 ],
-                prerequisites: ["2-1","3-8"]
+                prerequisites: ["3-10"]
             },
             {
                 id: "4-16",
                 title: "整数論II",
                 chapters: [
                     {
-                        id: "1", title: "合同算術の深化", description: "中国剰余定理・原始根・指数・乗法群の構造",
+                        id: "1", title: "合同算術の深化", description: "中国剰余定理・乗法群の構造・ヘンゼルの補題・離散対数",
                         sections: [
-                            { id: "1.1", title: "中国剰余定理", description: "連立合同式の解の存在・一意性の証明、環の直積分解との対応" },
-                            { id: "1.2", title: "$(\\mathbb{Z}/n\\mathbb{Z})^\\times$の構造", description: "乗法群の位数・巡回性の条件、オイラー関数との関係" },
-                            { id: "1.3", title: "原始根の存在定理", description: "素数を法とする原始根の存在証明、生成元の個数の計算" },
-                            { id: "1.4", title: "離散対数問題", description: "原始根に基づく指数の定義、離散対数の計算困難性の意味" }
+                            { id: "1.1", title: "中国剰余定理と合同式の構造", description: "初等整数論の復習、環の直積分解と乗法群の分解" },
+                            { id: "1.2", title: "$(\\mathbb{Z}/p^e\\mathbb{Z})^\\times$の構造", description: "奇素数の冪では巡回群、2の冪では2つの巡回群の直積となることの証明" },
+                            { id: "1.3", title: "原始根が存在する法の分類", description: "原始根をもつ法が$1, 2, 4, p^e, 2p^e$に限ることの証明" },
+                            { id: "1.4", title: "ヘンゼルの補題", description: "素数を法とする解の素数冪を法とする解への持ち上げ、$p$進数への導入" },
+                            { id: "1.5", title: "離散対数問題", description: "原始根に基づく指数の定義、離散対数の計算困難性の意味" }
                         ]
                     },
                     {
-                        id: "2", title: "平方剰余と相互法則", description: "二次剰余・ルジャンドル記号・ガウスの相互法則",
+                        id: "2", title: "平方剰余と相互法則", description: "平方剰余の復習・ヤコビ記号・ガウス和・二次体での素数の分解",
                         sections: [
-                            { id: "2.1", title: "二次合同式と平方剰余", description: "平方剰余・非剰余の定義、解の存在条件" },
-                            { id: "2.2", title: "ルジャンドル記号の定義と計算", description: "定義とオイラー基準による計算、乗法性の証明" },
-                            { id: "2.3", title: "ガウスの相互法則", description: "主張と証明、ヤコビ記号への拡張" },
-                            { id: "2.4", title: "二次体への展望", description: "平方剰余と二次体の分岐・分解の対応の概観、代数数論への橋渡し" }
+                            { id: "2.1", title: "平方剰余と相互法則の復習", description: "ルジャンドル記号・オイラー基準・相互法則の整理（初等整数論の復習）" },
+                            { id: "2.2", title: "ヤコビ記号", description: "定義と相互法則、素因数分解を使わない計算法" },
+                            { id: "2.3", title: "ガウス和と相互法則の別証明", description: "二次ガウス和の値、ガウス和を用いた相互法則の証明" },
+                            { id: "2.4", title: "二次体の整数環と素数の分解", description: "整数環の決定、素数の分解・分岐・惰性とルジャンドル記号の対応" }
                         ]
                     },
                     {
@@ -3272,9 +3438,18 @@ export const roadmapData: Stage[] = [
                             { id: "6.3", title: "二平方定理と四平方定理", description: "フェルマーの二平方定理、ラグランジュの四平方定理" },
                             { id: "6.4", title: "ウェアリングの問題への展望", description: "ヒルベルト＝ウェアリングの定理、円周法への接続" }
                         ]
+                    },
+                    {
+                        id: "7", title: "ディオファントス近似と超越数", description: "代数的数の有理数近似、超越数の構成、eとπの超越性",
+                        sections: [
+                            { id: "7.1", title: "リウヴィルの定理", description: "代数的数の有理数による近似の限界、リウヴィル数の超越性" },
+                            { id: "7.2", title: "ロスの定理とディオファントス方程式", description: "トゥエ＝ジーゲル＝ロスの定理の主張、トゥエ方程式の解の有限性" },
+                            { id: "7.3", title: "$e$の超越性", description: "エルミートの方法による証明" },
+                            { id: "7.4", title: "$\\pi$の超越性とリンデマン＝ワイエルシュトラスの定理", description: "定理の主張と$\\pi$の超越性の導出、円積問題の不可能性" }
+                        ]
                     }
                 ],
-                prerequisites: ["2-7","3-9"]
+                prerequisites: ["3-2","3-10"]
             },
             {
                 id: "4-17",
@@ -3327,16 +3502,18 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "6", title: "連続時間マルコフ連鎖と待ち行列", description: "生成作用素、出生死滅過程、待ち行列モデルの基礎",
+                        id: "6", title: "ポアソン過程・連続時間マルコフ連鎖と待ち行列", description: "ポアソン過程、再生理論、生成作用素、出生死滅過程、待ち行列モデルの基礎",
                         sections: [
-                            { id: "6.1", title: "連続時間マルコフ連鎖", description: "遷移半群、生成行列（$Q$行列）、指数分布に従う保持時間" },
-                            { id: "6.2", title: "出生死滅過程", description: "後退・前進方程式、定常分布の計算" },
-                            { id: "6.3", title: "M/M/1待ち行列", description: "定常分布、平均待ち時間、リトルの公式" },
-                            { id: "6.4", title: "$M/M/c$待ち行列とM/G/1待ち行列への展望", description: "複数窓口の待ち行列、埋め込みマルコフ連鎖" }
+                            { id: "6.1", title: "ポアソン過程", description: "計数過程としての定義、指数分布に従う到着間隔、重ね合わせと間引き" },
+                            { id: "6.2", title: "再生理論", description: "再生過程と再生方程式、再生定理、待ち行列への応用" },
+                            { id: "6.3", title: "連続時間マルコフ連鎖", description: "遷移半群、生成行列（$Q$行列）、指数分布に従う保持時間" },
+                            { id: "6.4", title: "出生死滅過程", description: "後退・前進方程式、定常分布の計算" },
+                            { id: "6.5", title: "M/M/1待ち行列", description: "定常分布、平均待ち時間、リトルの公式" },
+                            { id: "6.6", title: "$M/M/c$待ち行列とM/G/1待ち行列への展望", description: "複数窓口の待ち行列、埋め込みマルコフ連鎖" }
                         ]
                     }
                 ],
-                prerequisites: ["3-7"]
+                prerequisites: ["2-1","3-7"]
             },
             {
                 id: "4-18",
@@ -3374,8 +3551,9 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "4.1", title: "チェルノフの方法とヘフディングの不等式", description: "モーメント母関数による裾確率の評価" },
                             { id: "4.2", title: "ベルンシュタインの不等式", description: "分散を用いた精密な評価と、劣ガウス型・劣指数型確率変数" },
-                            { id: "4.3", title: "アズマ＝ヘフディングの不等式とマクディアーミッドの不等式", description: "マルチンゲール差分の有界性と関数の有界差分性" },
-                            { id: "4.4", title: "ガウス測度の濃度現象", description: "ガウスの等周不等式の主張、リプシッツ関数の濃度" }
+                            { id: "4.3", title: "マルチンゲールの基礎", description: "条件付き期待値による定義、任意抽出定理、ドゥーブの最大不等式" },
+                            { id: "4.4", title: "アズマ＝ヘフディングの不等式とマクディアーミッドの不等式", description: "マルチンゲール差分の有界性と関数の有界差分性" },
+                            { id: "4.5", title: "ガウス測度の濃度現象", description: "ガウスの等周不等式の主張、リプシッツ関数の濃度" }
                         ]
                     },
                     {
@@ -3424,23 +3602,26 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "3", title: "ブラウン運動", description: "ウィーナー過程の構成・基本性質・マルコフ性・反射原理",
+                        id: "3", title: "ブラウン運動", description: "ウィーナー過程の構成・基本性質・マルコフ性・反射原理・不変原理",
                         sections: [
                             { id: "3.1", title: "ブラウン運動の定義と構成", description: "公理的定義、レヴィの構成によるサンプルパスの連続性" },
                             { id: "3.2", title: "ブラウン運動の基本性質", description: "独立増分・ガウス過程・二次変動の計算" },
                             { id: "3.3", title: "マルコフ性と強マルコフ性", description: "ブラウン運動の強マルコフ性の証明" },
                             { id: "3.4", title: "反射原理と最大値の分布", description: "反射原理の証明、到達時刻・最大値の分布の導出" },
-                            { id: "3.5", title: "ブラウン運動のサンプルパスの性質", description: "至るところ微分不可能性、ヘルダー連続性" }
+                            { id: "3.5", title: "ブラウン運動のサンプルパスの性質", description: "至るところ微分不可能性、ヘルダー連続性" },
+                            { id: "3.6", title: "ドンスカーの不変原理", description: "ランダムウォークのブラウン運動への関数空間上の弱収束" }
                         ]
                     },
                     {
-                        id: "4", title: "伊藤積分と確率微分方程式", description: "伊藤積分の構成・伊藤の公式・SDEの存在と一意性",
+                        id: "4", title: "伊藤積分と確率微分方程式", description: "伊藤積分の構成・伊藤の公式・測度変換・SDEの存在と一意性",
                         sections: [
                             { id: "4.1", title: "伊藤積分の構成", description: "単純過程への積分の定義、$L^2$等長性による拡張、伊藤積分の性質" },
                             { id: "4.2", title: "伊藤の公式", description: "確率版の変数変換公式の証明、古典的な微分との差異の直感" },
-                            { id: "4.3", title: "確率微分方程式の定義", description: "強解・弱解の定義と違い、係数の意味" },
-                            { id: "4.4", title: "SDEの存在と一意性定理", description: "リプシッツ条件下での強解の存在・一意性の証明" },
-                            { id: "4.5", title: "SDEの具体例", description: "幾何ブラウン運動・オルンシュタイン＝ウーレンベック過程の解の導出" }
+                            { id: "4.3", title: "レヴィの特徴づけとマルチンゲール表現定理", description: "二次変動によるブラウン運動の特徴づけ、マルチンゲールの伊藤積分表示" },
+                            { id: "4.4", title: "ギルサノフの定理", description: "測度変換によるドリフトの除去、ノヴィコフの条件" },
+                            { id: "4.5", title: "確率微分方程式の定義", description: "強解・弱解の定義と違い、係数の意味" },
+                            { id: "4.6", title: "SDEの存在と一意性定理", description: "リプシッツ条件下での強解の存在・一意性の証明" },
+                            { id: "4.7", title: "SDEの具体例", description: "幾何ブラウン運動・オルンシュタイン＝ウーレンベック過程の解の導出" }
                         ]
                     },
                     {
@@ -3448,8 +3629,9 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "5.1", title: "マルコフ過程の半群理論", description: "推移半群の定義、強連続半群と生成作用素、フェラー性" },
                             { id: "5.2", title: "フォッカー＝プランク方程式", description: "確率密度の時間発展方程式の導出、定常分布の条件" },
-                            { id: "5.3", title: "ポアソン過程の定義と性質", description: "指数待ち時間・独立増分・特性関数による特徴づけ" },
-                            { id: "5.4", title: "複合ポアソン過程とジャンプ過程の概観", description: "ジャンプの大きさをもつ過程の構成、レヴィ＝ヒンチンの公式の紹介" }
+                            { id: "5.3", title: "ファインマン＝カッツの公式", description: "放物型偏微分方程式の解の期待値表示、コルモゴロフ後退方程式" },
+                            { id: "5.4", title: "ポアソン過程の定義と性質", description: "指数待ち時間・独立増分・特性関数による特徴づけ" },
+                            { id: "5.5", title: "複合ポアソン過程とジャンプ過程の概観", description: "ジャンプの大きさをもつ過程の構成、レヴィ＝ヒンチンの公式の紹介" }
                         ]
                     },
                     {
@@ -3457,7 +3639,7 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "6.1", title: "最適停止問題とスネル包絡", description: "価値過程の定義、スネル包絡による最適停止時刻の特徴づけ" },
                             { id: "6.2", title: "確率制御の概観", description: "確率的最適制御とハミルトン＝ヤコビ＝ベルマン方程式の紹介" },
-                            { id: "6.3", title: "数理ファイナンスへの接続", description: "マルチンゲール測度・ギルサノフの定理の主張" },
+                            { id: "6.3", title: "数理ファイナンスへの接続", description: "同値マルチンゲール測度、ブラック＝ショールズの公式" },
                             { id: "6.4", title: "エルゴード理論への展望", description: "確率過程の不変測度・エルゴード性の概念" }
                         ]
                     }
@@ -3483,58 +3665,71 @@ export const roadmapData: Stage[] = [
                             { id: "2.1", title: "推定量の望ましい性質", description: "不偏性・一致性・漸近正規性の定義と例" },
                             { id: "2.2", title: "フィッシャー情報量", description: "スコア関数・フィッシャー情報量の定義と計算例" },
                             { id: "2.3", title: "クラメール＝ラオの下界", description: "不偏推定量の分散の下界定理の証明と有効推定量の定義" },
-                            { id: "2.4", title: "十分統計量とフィッシャー＝ネイマンの分解定理", description: "十分統計量の定義、分解定理による特徴づけ" },
-                            { id: "2.5", title: "完備統計量とレーマン＝シェッフェの定理", description: "完備性の定義、最小分散不偏推定量の一意性" }
+                            { id: "2.4", title: "指数型分布族", description: "定義と例、自然母数と対数分配関数、十分統計量との関係" },
+                            { id: "2.5", title: "十分統計量とフィッシャー＝ネイマンの分解定理", description: "十分統計量の定義、分解定理による特徴づけ" },
+                            { id: "2.6", title: "完備統計量とレーマン＝シェッフェの定理", description: "完備性の定義、最小分散不偏推定量の一意性" }
                         ]
                     },
                     {
-                        id: "3", title: "最尤推定とモーメント法", description: "尤度関数・最尤推定量の性質・漸近理論・モーメント推定量",
+                        id: "3", title: "最尤推定とモーメント法", description: "尤度関数・最尤推定量の性質・漸近理論・モーメント推定量・EMアルゴリズム",
                         sections: [
                             { id: "3.1", title: "尤度関数と最尤推定量の定義", description: "尤度・対数尤度の定義、最大化の条件としての尤度方程式" },
                             { id: "3.2", title: "最尤推定量の漸近的性質", description: "一致性・漸近正規性・漸近有効性の定理の主張" },
                             { id: "3.3", title: "デルタ法", description: "最尤推定量の変換の漸近分布の導出、信頼区間への応用" },
-                            { id: "3.4", title: "モーメント推定量", description: "母モーメントと標本モーメントの対応による推定、一致性の確認" }
+                            { id: "3.4", title: "モーメント推定量", description: "母モーメントと標本モーメントの対応による推定、一致性の確認" },
+                            { id: "3.5", title: "EMアルゴリズム", description: "欠測データと混合モデルの最尤推定、尤度の単調増加性" }
                         ]
                     },
                     {
-                        id: "4", title: "区間推定", description: "信頼区間・ピボット量・正確な信頼区間・漸近信頼区間",
+                        id: "4", title: "ベイズ推定と統計的決定理論", description: "事前分布と事後分布、損失とリスク、許容性とミニマックス性",
                         sections: [
-                            { id: "4.1", title: "信頼区間の定義と解釈", description: "信頼水準・被覆確率の定義、頻度論的解釈の注意点" },
-                            { id: "4.2", title: "ピボット量による信頼区間の構成", description: "ピボット量の定義、正規母集団での平均・分散の信頼区間" },
-                            { id: "4.3", title: "漸近信頼区間", description: "最尤推定量の漸近正規性に基づく信頼区間の構成" },
-                            { id: "4.4", title: "ベイズ信用区間との対比", description: "事後分布に基づく信用区間の定義、頻度論との概念的差異" }
+                            { id: "4.1", title: "事前分布と事後分布", description: "ベイズの定理による更新、共役事前分布の例" },
+                            { id: "4.2", title: "損失関数とリスク", description: "決定関数・リスク関数の定義、ベイズ推定量の導出" },
+                            { id: "4.3", title: "許容性とミニマックス推定", description: "許容的な推定量とミニマックス推定量の定義と判定" },
+                            { id: "4.4", title: "スタイン現象と縮小推定", description: "3次元以上の正規分布の平均の推定、ジェームス＝スタイン推定量" }
                         ]
                     },
                     {
-                        id: "5", title: "仮説検定の理論", description: "ネイマン＝ピアソンの枠組み・検出力・一様最強力検定",
+                        id: "5", title: "区間推定", description: "信頼区間・ピボット量・正確な信頼区間・漸近信頼区間",
                         sections: [
-                            { id: "5.1", title: "仮説検定の枠組み", description: "帰無仮説・対立仮説・棄却域・第一種・第二種の誤りの定義" },
-                            { id: "5.2", title: "ネイマン＝ピアソンの補題", description: "単純仮説に対する最強力検定の構成と証明" },
-                            { id: "5.3", title: "一様最強力検定", description: "UMP検定の定義、単調尤度比をもつ族での構成、尤度比検定とウィルクスの定理" },
-                            { id: "5.4", title: "検出力関数と標本サイズの設計", description: "検出力の定義、必要標本サイズの決定手順" }
+                            { id: "5.1", title: "信頼区間の定義と解釈", description: "信頼水準・被覆確率の定義、頻度論的解釈の注意点" },
+                            { id: "5.2", title: "ピボット量による信頼区間の構成", description: "ピボット量の定義、正規母集団での平均・分散の信頼区間" },
+                            { id: "5.3", title: "漸近信頼区間", description: "最尤推定量の漸近正規性に基づく信頼区間の構成" },
+                            { id: "5.4", title: "ブートストラップ法", description: "経験分布からの再標本抽出、標準誤差と信頼区間の近似" },
+                            { id: "5.5", title: "ベイズ信用区間との対比", description: "事後分布に基づく信用区間の定義、頻度論との概念的差異" }
                         ]
                     },
                     {
-                        id: "6", title: "主要な検定手法", description: "$t$検定・$F$検定・カイ二乗検定・分散分析・ノンパラメトリック検定",
+                        id: "6", title: "仮説検定の理論", description: "ネイマン＝ピアソンの枠組み・検出力・一様最強力検定",
                         sections: [
-                            { id: "6.1", title: "正規母集団の検定", description: "一標本・二標本$t$検定、$F$検定による分散の比較の導出と適用条件" },
-                            { id: "6.2", title: "カイ二乗検定", description: "適合度検定・独立性検定の設定、検定統計量の漸近分布の導出" },
-                            { id: "6.3", title: "分散分析", description: "一元・二元配置の分散分析の線形モデルによる定式化、$F$統計量の導出" },
-                            { id: "6.4", title: "ノンパラメトリック検定", description: "分布自由性の意味、符号検定・ウィルコクソン符号順位検定・マン＝ホイットニー検定" }
+                            { id: "6.1", title: "仮説検定の枠組み", description: "帰無仮説・対立仮説・棄却域・第一種・第二種の誤りの定義" },
+                            { id: "6.2", title: "ネイマン＝ピアソンの補題", description: "単純仮説に対する最強力検定の構成と証明" },
+                            { id: "6.3", title: "一様最強力検定", description: "UMP検定の定義、単調尤度比をもつ族での構成" },
+                            { id: "6.4", title: "尤度比検定とウィルクスの定理", description: "複合仮説の尤度比検定、検定統計量の漸近カイ二乗分布" },
+                            { id: "6.5", title: "検出力関数と標本サイズの設計", description: "検出力の定義、必要標本サイズの決定手順" }
                         ]
                     },
                     {
-                        id: "7", title: "回帰分析", description: "線形回帰モデル・最小二乗法・モデル診断・一般化線形モデル",
+                        id: "7", title: "主要な検定手法", description: "$t$検定・$F$検定・カイ二乗検定・分散分析・ノンパラメトリック検定",
                         sections: [
-                            { id: "7.1", title: "線形回帰モデルの定式化", description: "設計行列による行列表現、ガウス＝マルコフの仮定" },
-                            { id: "7.2", title: "最小二乗推定量の性質", description: "OLS推定量の導出、ガウス＝マルコフの定理の証明" },
-                            { id: "7.3", title: "回帰モデルの検定と信頼域", description: "係数の$t$検定・$F$検定、予測区間と信頼区間" },
-                            { id: "7.4", title: "モデル選択と診断", description: "決定係数・自由度調整済み決定係数、残差分析・多重共線性の診断" },
-                            { id: "7.5", title: "一般化線形モデルの概観", description: "指数型分布族・リンク関数の定義、ロジスティック回帰・ポアソン回帰の例" }
+                            { id: "7.1", title: "正規母集団の検定", description: "一標本・二標本$t$検定、$F$検定による分散の比較の導出と適用条件" },
+                            { id: "7.2", title: "カイ二乗検定", description: "適合度検定・独立性検定の設定、検定統計量の漸近分布の導出" },
+                            { id: "7.3", title: "分散分析", description: "一元・二元配置の分散分析の線形モデルによる定式化、$F$統計量の導出" },
+                            { id: "7.4", title: "ノンパラメトリック検定", description: "分布自由性の意味、符号検定・ウィルコクソン符号順位検定・マン＝ホイットニー検定" }
+                        ]
+                    },
+                    {
+                        id: "8", title: "回帰分析", description: "線形回帰モデル・最小二乗法・モデル診断・一般化線形モデル",
+                        sections: [
+                            { id: "8.1", title: "線形回帰モデルの定式化", description: "設計行列による行列表現、ガウス＝マルコフの仮定" },
+                            { id: "8.2", title: "最小二乗推定量の性質", description: "OLS推定量の導出、ガウス＝マルコフの定理の証明" },
+                            { id: "8.3", title: "回帰モデルの検定と信頼域", description: "係数の$t$検定・$F$検定、予測区間と信頼区間" },
+                            { id: "8.4", title: "モデル選択と診断", description: "決定係数・自由度調整済み決定係数、残差分析・多重共線性の診断" },
+                            { id: "8.5", title: "一般化線形モデルの概観", description: "指数型分布族・リンク関数の定義、ロジスティック回帰・ポアソン回帰の例" }
                         ]
                     }
                 ],
-                prerequisites: ["3-7"]
+                prerequisites: ["2-1","2-2","3-7"]
             },
             {
                 id: "4-21",
@@ -3551,12 +3746,15 @@ export const roadmapData: Stage[] = [
                         ]
                     },
                     {
-                        id: "2", title: "決定不可能性と算術的階層", description: "停止問題・対角線論法・r.e. 集合・簡約・算術的階層",
+                        id: "2", title: "決定不可能性と算術的階層", description: "停止問題・r.e. 集合・簡約・チューリング次数・算術的階層",
                         sections: [
                             { id: "2.1", title: "停止問題の決定不可能性", description: "対角線論法による証明と直感的意味" },
                             { id: "2.2", title: "再帰的集合と再帰的可算集合", description: "決定可能・半決定可能の定義、r.e. 集合の例" },
-                            { id: "2.3", title: "多対一簡約とチューリング簡約", description: "問題の難易度の比較、簡約による決定不可能性の伝播" },
-                            { id: "2.4", title: "算術的階層", description: "$\\Sigma_n$・$\\Pi_n$による集合の複雑さの分類、停止問題の位置づけ" }
+                            { id: "2.3", title: "ライスの定理と再帰定理", description: "計算される関数の非自明な性質の決定不可能性、クリーネの再帰定理" },
+                            { id: "2.4", title: "多対一簡約とチューリング簡約", description: "問題の難易度の比較、簡約による決定不可能性の伝播" },
+                            { id: "2.5", title: "チューリング次数とポストの問題", description: "次数の半順序とジャンプ、中間的なr.e.次数の存在（フリードバーグ＝ムチニクの定理）" },
+                            { id: "2.6", title: "算術的階層", description: "$\\Sigma_n$・$\\Pi_n$による集合の複雑さの分類、停止問題の位置づけ" },
+                            { id: "2.7", title: "ヒルベルトの第10問題", description: "ディオファントス集合とr.e.集合の一致（MRDP定理）の主張と帰結" }
                         ]
                     },
                     {
@@ -3566,41 +3764,45 @@ export const roadmapData: Stage[] = [
                             { id: "3.2", title: "原始再帰的述語と表現可能性", description: "PAで表現可能な述語の定義、証明関係の表現可能性" },
                             { id: "3.3", title: "対角補題", description: "自己言及する文の構成定理の証明とゲーデル文・タルスキの定理への応用" },
                             { id: "3.4", title: "第一不完全性定理の証明", description: "ゲーデル文の構成とPAの無矛盾性からの決定不能性の導出" },
-                            { id: "3.5", title: "第二不完全性定理の証明の概略", description: "形式化可能性条件（デリヴァビリティ条件）と証明の流れ" },
-                            { id: "3.6", title: "証明論的帰結", description: "$\\omega$無矛盾性と単純無矛盾性の差異、ロッサーの改良版の主張" }
+                            { id: "3.5", title: "述語論理の決定不可能性（チャーチの定理）", description: "有限公理化可能な算術の決定不可能性と、恒真性判定問題への帰着" },
+                            { id: "3.6", title: "第二不完全性定理の証明の概略", description: "形式化可能性条件（デリヴァビリティ条件）と証明の流れ" },
+                            { id: "3.7", title: "証明論的帰結", description: "$\\omega$無矛盾性と単純無矛盾性の差異、ロッサーの改良版の主張" }
                         ]
                     },
                     {
                         id: "4", title: "モデル理論", description: "コンパクト性定理の応用・超積・量化子消去・モデル完全性",
                         sections: [
                             { id: "4.1", title: "コンパクト性定理の応用", description: "非標準モデルの存在、グラフへの応用、有限近似の論法" },
-                            { id: "4.2", title: "レーベンハイム＝スコーレムの定理の詳細", description: "上方・下方定理の証明と「スコーレムのパラドックス」の解消" },
-                            { id: "4.3", title: "超フィルターと超積の構成", description: "超フィルターの定義・存在、超積の構成とウォシの定理の証明" },
-                            { id: "4.4", title: "量化子消去", description: "稠密線形順序・代数的閉体における量化子消去の手順と完全性" },
-                            { id: "4.5", title: "モデル完全性とモデル伴侶", description: "モデル完全性の定義、実閉体の例" }
+                            { id: "4.2", title: "初等部分構造とタルスキ＝ヴォートの判定法", description: "初等同値・初等埋め込みの定義、初等鎖の定理" },
+                            { id: "4.3", title: "レーベンハイム＝スコーレムの定理の詳細", description: "上方・下方定理の証明と「スコーレムのパラドックス」の解消" },
+                            { id: "4.4", title: "超フィルターと超積の構成", description: "超フィルターの定義・存在、超積の構成とウォシュの定理の証明" },
+                            { id: "4.5", title: "量化子消去", description: "稠密線形順序・代数的閉体における量化子消去の手順と完全性" },
+                            { id: "4.6", title: "モデル完全性とモデル伴侶", description: "モデル完全性の定義、実閉体の例" }
                         ]
                     },
                     {
                         id: "5", title: "安定性理論", description: "型空間・安定理論・$\\omega$安定理論・モデルの分類",
                         sections: [
                             { id: "5.1", title: "型空間の定義", description: "完全型の定義、型空間$S_n(T)$の位相的構造" },
-                            { id: "5.2", title: "安定理論の基礎", description: "安定性の定義と特徴づけ、分岐の概念の導入" },
-                            { id: "5.3", title: "$\\omega$安定理論", description: "$\\omega$安定性の定義、$\\omega$安定理論での型のランクとモーリー階数" },
-                            { id: "5.4", title: "モーリーの圏性定理", description: "ある非可算濃度で圏的な可算理論はすべての非可算濃度で圏的であること、モデル分類プログラムの概観" }
+                            { id: "5.2", title: "型省略定理と素モデル・飽和モデル", description: "型の実現と省略、素モデル・飽和モデルの存在と一意性、可算圏性の特徴づけ" },
+                            { id: "5.3", title: "安定理論の基礎", description: "安定性の定義と特徴づけ、分岐の概念の導入" },
+                            { id: "5.4", title: "$\\omega$安定理論", description: "$\\omega$安定性の定義、$\\omega$安定理論での型のランクとモーリー階数" },
+                            { id: "5.5", title: "モーリーの圏性定理", description: "ある非可算濃度で圏的な可算理論はすべての非可算濃度で圏的であること、モデル分類プログラムの概観" }
                         ]
                     },
                     {
-                        id: "6", title: "証明論", description: "シーケント計算・カット除去・証明論的順序数・ゲンツェンの無矛盾性証明",
+                        id: "6", title: "証明論", description: "シーケント計算・カット除去・証明論的順序数・無矛盾性証明・非古典論理の意味論",
                         sections: [
                             { id: "6.1", title: "シーケント計算", description: "ゲンツェンのLK・LJの定義と自然演繹との対応" },
                             { id: "6.2", title: "カット除去定理", description: "主要定理の主張・証明の概略・部分式性質への帰結" },
                             { id: "6.3", title: "証明論的順序数", description: "証明の「強さ」を順序数で測る枠組み、$\\varepsilon_0$の定義" },
                             { id: "6.4", title: "ゲンツェンの無矛盾性証明", description: "$\\varepsilon_0$までの超限帰納法を用いたPAの無矛盾性証明の概略" },
-                            { id: "6.5", title: "発展分野への展望", description: "カリー＝ハワード対応と型理論への橋渡し、超準解析など関連分野の紹介" }
+                            { id: "6.5", title: "直観主義論理と様相論理のクリプキ意味論", description: "クリプキモデルの定義、健全性と完全性" },
+                            { id: "6.6", title: "発展分野への展望", description: "カリー＝ハワード対応と型理論への橋渡し、超準解析など関連分野の紹介" }
                         ]
                     }
                 ],
-                prerequisites: ["3-15"]
+                prerequisites: ["2-5","3-10","3-15"]
             }
         ]
     },
@@ -6144,7 +6346,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-1","3-10"]
+                prerequisites: ["3-10"]
             },
             {
                 id: "A-7",
@@ -6222,7 +6424,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["3-10","4-16"]
+                prerequisites: ["4-16"]
             },
             {
                 id: "A-8",

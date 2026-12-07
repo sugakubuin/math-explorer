@@ -73,11 +73,20 @@ export default function Exercises2_3_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p><InlineMath math="|x| < 1" />、<InlineMath math="|y| < 1" /> のとき、二重級数 <InlineMath math="\displaystyle \sum_{m \geq 0} \sum_{n \geq 0} x^m y^n" /> が絶対収束することを示し、その和を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>絶対値の反復和は、等比級数の公式より <InlineMath math="\displaystyle \sum_m |x|^m \cdot \sum_n |y|^n = 1/((1-|x|)(1-|y|))" /> で有限である。</p>
+                        <p>Theorem 3.6-2 より順序を交換でき、<InlineMath math="n" /> について先に足すと次を得る。</p>
+                        <BlockMath math="\sum_{m=0}^{\infty} \frac{x^m}{1 - y} = \frac{1}{(1-x)(1-y)}" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
+                <ExerciseProblem chapterId="3" number={9}>
                     <p><InlineMath math="a_n \to \alpha" /> ならば、<InlineMath math="\frac{a_1 + a_2 + \cdots + a_n}{n} \to \alpha" /> であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="b_n = a_n - \alpha" /> とおくと <InlineMath math="b_n \to 0" /> であり、<InlineMath math="\frac{a_1 + \cdots + a_n}{n} - \alpha = \frac{b_1 + \cdots + b_n}{n}" /> である。これが <InlineMath math="0" /> に収束することを示す。</p>
@@ -88,7 +97,7 @@ export default function Exercises2_3_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={9}>
+                <ExerciseProblem chapterId="3" number={10}>
                     <p>正項級数 <InlineMath math="\sum a_n" /> について、ある <InlineMath math="N" /> と <InlineMath math="0 < r < 1" /> があって <InlineMath math="n \geq N" /> で <InlineMath math="\frac{a_{n+1}}{a_n} \leq r" /> ならば、<InlineMath math="\sum a_n" /> は収束することを、比較判定法を用いて示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="n \geq N" /> について <InlineMath math="a_n \leq a_Nr^{n-N}" /> を帰納法で示す。<InlineMath math="n = N" /> では等号で成り立つ。<InlineMath math="n" /> で成り立てば <InlineMath math="a_{n+1} \leq ra_n \leq a_Nr^{n+1-N}" /> である。</p>
@@ -98,7 +107,7 @@ export default function Exercises2_3_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="3" number={10}>
+                <ExerciseProblem chapterId="3" number={11}>
                     <p>単調数列 <InlineMath math="\{a_n\}" /> が収束する部分列をもつならば、<InlineMath math="\{a_n\}" /> 自身も収束することを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\{a_n\}" /> を単調増加とし（減少の場合も同様）、部分列 <InlineMath math="a_{n_k} \to \alpha" /> とする（Definition 3.2-1）。</p>
@@ -108,6 +117,17 @@ export default function Exercises2_3_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p><InlineMath math="|x| < 1" /> のとき、次の等式を証明せよ。ここで <InlineMath math="d(k)" /> は <InlineMath math="k" /> の正の約数の個数である。</p>
+                    <BlockMath math="\sum_{n=1}^{\infty} \frac{x^n}{1 - x^n} = \sum_{k=1}^{\infty} d(k) x^k" />
+                    <ExerciseSolution>
+                        <p><InlineMath math="|x^n| < 1" /> なので <InlineMath math="\displaystyle x^n/(1-x^n) = \sum_{m \geq 1} x^{mn}" /> である。絶対値の反復和は次のように評価できる。</p>
+                        <BlockMath math="\sum_{n} \sum_{m} |x|^{mn} = \sum_{n} \frac{|x|^n}{1 - |x|^n} \leq \frac{1}{1 - |x|} \sum_{n} |x|^n" />
+                        <p>右辺は有限なので、Theorem 3.6-2 より和の順序を自由に変えられる。<InlineMath math="k = mn" /> ごとにまとめると、<InlineMath math="x^k" /> の現れる回数は、<InlineMath math="n" /> が <InlineMath math="k" /> の約数となる回数 <InlineMath math="d(k)" /> である。よって主張の等式を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

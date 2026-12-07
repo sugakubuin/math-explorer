@@ -109,11 +109,19 @@ export default function Exercises2_6_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={8}>
+                    <p>双曲線の族 <InlineMath math="xy = c" /> の直交曲線族を求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="xy = c" /> を微分すると <InlineMath math="y + x y' = 0" /> なので、曲線族の微分方程式は <InlineMath math="y' = -y/x" /> である。Proposition 1.6-1 より、直交曲線族は <InlineMath math="y' = x/y" /> を満たす。</p>
+                        <p>変数分離して <InlineMath math="y\, dy = x\, dx" /> を積分すると、<InlineMath math="x^2 - y^2 = C" /> を得る。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="1" number={8}>
+                <ExerciseProblem chapterId="1" number={9}>
                     <p><InlineMath math="P" />、<InlineMath math="Q" />、<InlineMath math="R" /> を区間 <InlineMath math="I" /> 上の連続関数とし、リッカティ方程式 <InlineMath math="y' = P(x) + Q(x)y + R(x)y^2" /> の解 <InlineMath math="y_1" /> が一つ知られているとする。<InlineMath math="v" /> が 0 にならない区間上で <InlineMath math="y = y_1 + 1/v" /> とおくとき、<InlineMath math="y" /> がリッカティ方程式の解であることと、<InlineMath math="v" /> が</p>
                     <BlockMath math="v' = -\bigl(Q(x) + 2R(x)y_1(x)\bigr)v - R(x)" />
                     <p className="mt-2">をみたすことは同値であることを示せ。また、<InlineMath math="y' = 1 - x^2 + y^2" /> が <InlineMath math="y_1 = x" /> を解にもつことを確かめ、対応する <InlineMath math="v" /> の方程式を書け。（Theorem 1.4-2）</p>
@@ -130,7 +138,7 @@ export default function Exercises2_6_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={9}>
+                <ExerciseProblem chapterId="1" number={10}>
                     <p>クレロー方程式 <InlineMath math="y = xy' + (y')^2" /> について、次を示せ。</p>
                     <p className="mt-2">(1) 各定数 <InlineMath math="C" /> について、直線 <InlineMath math="y = Cx + C^2" /> は解である。</p>
                     <p className="mt-2">(2) 放物線 <InlineMath math="y = -x^2/4" /> は解であり、点 <InlineMath math="x = -2C" /> で直線 <InlineMath math="y = Cx + C^2" /> に接する。</p>
@@ -145,7 +153,7 @@ export default function Exercises2_6_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={10}>
+                <ExerciseProblem chapterId="1" number={11}>
                     <p><InlineMath math="P" />、<InlineMath math="Q" /> を区間 <InlineMath math="I" /> 上の連続関数とし、<InlineMath math="x_0 \in I" />、<InlineMath math="\displaystyle \mu(x) = \exp\left(\int_{x_0}^{x}P(t)\,dt\right)" /> とおく。微分可能な関数 <InlineMath math="y" /> が <InlineMath math="I" /> 上で <InlineMath math="y' + P(x)y = Q(x)" /> の解であることと、<InlineMath math="(\mu y)' = \mu Q" /> が成り立つことは同値であることを示せ。さらに、これを用いて、初期条件 <InlineMath math="y(x_0) = y_0" /> をみたす解は <InlineMath math="I" /> 上にただ一つ存在し</p>
                     <BlockMath math="y(x) = \frac{1}{\mu(x)}\left(y_0 + \int_{x_0}^{x}\mu(t)Q(t)\,dt\right)" />
                     <p className="mt-2">で与えられることを示せ。（Theorem 1.2-1）</p>
@@ -161,6 +169,20 @@ export default function Exercises2_6_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="1" number={12}>
+                    <p>定数 <InlineMath math="\lambda" /> をパラメータとする曲線族 <InlineMath math="\dfrac{x^2}{\lambda} + \dfrac{y^2}{\lambda - 1} = 1" /> の微分方程式を <InlineMath math="p = y'" /> で表すと、次の式になる。</p>
+                    <BlockMath math="(x p - y)(x + y p) = p" />
+                    <p>この曲線族が自分自身の直交曲線族であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p>直交曲線族の微分方程式は、与えられた式の <InlineMath math="p" /> を <InlineMath math="-1/p" /> に置き換えて得られる。左辺と右辺はそれぞれ次のようになる。</p>
+                        <BlockMath math="\left( -\frac{x}{p} - y \right) \left( x - \frac{y}{p} \right) = - \frac{1}{p}" />
+                        <p>左辺の第1因子は <InlineMath math="-(x + y p)/p" />、第2因子は <InlineMath math="(x p - y)/p" /> である。よって次を得る。</p>
+                        <BlockMath math="- \frac{(x + yp)(xp - y)}{p^2} = - \frac{1}{p}" />
+                        <p>両辺に <InlineMath math="-p^2" /> を掛けると <InlineMath math="(xp - y)(x + yp) = p" /> となり、元の方程式と一致する。したがって直交曲線族は元の曲線族の解曲線からなる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

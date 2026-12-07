@@ -8,28 +8,34 @@ export default function Exercises2_7_Chapter8() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="8" number={1}>
-                    <p>ペル方程式の定義を述べよ。また、<InlineMath math="(9, 4)" /> と <InlineMath math="(2, 1)" /> がそれぞれ <InlineMath math="x^2 - 5y^2 = 1" /> の解であるかどうかを判定せよ。</p>
+                    <p>有限連分数 <InlineMath math="[a_0; a_1, \ldots, a_n]" /> の定義と、単純連分数の定義を述べよ。また、<InlineMath math="[1; 2, 3]" /> を既約分数で表せ。</p>
                     <ExerciseSolution>
-                        <p>平方数でない正の整数 <InlineMath math="d" /> について、方程式 <InlineMath math="x^2 - dy^2 = 1" /> の整数解を求める問題をペル方程式という。<InlineMath math="(\pm 1, 0)" /> を自明な解、<InlineMath math="x, y > 0" /> である解を正の解という（Definition 8.1-1）。</p>
-                        <p className="mt-2"><InlineMath math="9^2 - 5 \times 4^2 = 81 - 80 = 1" /> なので、<InlineMath math="(9, 4)" /> は正の解である。<InlineMath math="2^2 - 5 \times 1^2 = 4 - 5 = -1" /> なので、<InlineMath math="(2, 1)" /> は解ではない（右辺が <InlineMath math="-1" /> の方程式の解である）。</p>
+                        <p><InlineMath math="[a_0] = a_0" />、<InlineMath math="[a_0; a_1, \ldots, a_n] = a_0 + 1/[a_1; \ldots, a_n]" /> で定まる式を有限連分数という。<InlineMath math="a_0" /> が整数で <InlineMath math="a_1, \ldots, a_n" /> が正の整数のとき、単純連分数という（Definition 8.1-1）。</p>
+                        <p className="mt-2">内側から計算すると</p>
+                        <BlockMath math="\begin{aligned} [1; 2, 3] &= 1 + \cfrac{1}{2 + \cfrac{1}{3}} \\ &= 1 + \cfrac{1}{\frac{7}{3}} = 1 + \frac{3}{7} = \frac{10}{7} \end{aligned}" />
+                        <p className="mt-2">である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={2}>
-                    <p><InlineMath math="\mathbb{Z}[\sqrt{d}]" /> の元のノルムの定義と、ノルムの乗法性を述べよ。また、<InlineMath math="d = 3" /> として <InlineMath math="N(2 + \sqrt{3})" /> と <InlineMath math="(2 + \sqrt{3})^2" /> を計算し、乗法性を確かめよ。</p>
+                    <p>ユークリッドの互除法を用いて、<InlineMath math="43/30" /> を単純連分数に展開せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\alpha = x + y\sqrt{d} \in \mathbb{Z}[\sqrt{d}]" /> に対し、<InlineMath math="N(\alpha) = x^2 - dy^2 = \alpha\alpha'" /> をノルムという（Definition 8.1-2）。<InlineMath math="\alpha, \beta \in \mathbb{Z}[\sqrt{d}]" /> について <InlineMath math="N(\alpha\beta) = N(\alpha)N(\beta)" /> が成り立つ（Proposition 8.1-2）。</p>
-                        <p className="mt-2"><InlineMath math="N(2 + \sqrt{3}) = 4 - 3 = 1" /> である。<InlineMath math="(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3}" /> であり</p>
-                        <BlockMath math="N(7 + 4\sqrt{3}) = 49 - 3 \times 16 = 1 = N(2 + \sqrt{3})^2" />
-                        <p className="mt-2">なので、乗法性が成り立っている。</p>
+                        <p>互除法を行うと</p>
+                        <BlockMath math="\begin{aligned} 43 &= 30 \times 1 + 13, \quad 30 = 13 \times 2 + 4, \\ 13 &= 4 \times 3 + 1, \quad 4 = 1 \times 4 \end{aligned}" />
+                        <p className="mt-2">なので、商を並べて <InlineMath math="43/30 = [1; 2, 3, 4]" /> である（Theorem 8.1-1）。検算すると <InlineMath math="3 + 1/4 = 13/4" />、<InlineMath math="2 + 4/13 = 30/13" />、<InlineMath math="1 + 13/30 = 43/30" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={3}>
-                    <p>ペル方程式の基本解の定義を述べよ。また、<InlineMath math="x^2 - 6y^2 = 1" /> の基本解を求めよ。</p>
+                    <p>二次無理数の定義を述べよ。また、次の数が二次無理数であるかどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="\sqrt{5}" /></p>
+                    <p className="mt-2">(2) <InlineMath math="\sqrt{9}" /></p>
+                    <p className="mt-2">(3) <InlineMath math="(2 + \sqrt{3})/5" /></p>
                     <ExerciseSolution>
-                        <p>ペル方程式の正の解のうち、<InlineMath math="y" /> が最小のものを基本解という（Definition 8.2-2）。</p>
-                        <p className="mt-2"><InlineMath math="y = 1, 2, \ldots" /> の順に <InlineMath math="6y^2 + 1" /> が平方数になるかを調べる。<InlineMath math="y = 1" /> では <InlineMath math="7" /> で平方数でない。<InlineMath math="y = 2" /> では <InlineMath math="25 = 5^2" /> である。よって基本解は <InlineMath math="(5, 2)" /> である。実際 <InlineMath math="25 - 24 = 1" /> である。</p>
+                        <p>整数 <InlineMath math="a, b, c" />（<InlineMath math="a \neq 0" />）を係数とする2次方程式 <InlineMath math="ax^2 + bx + c = 0" /> の解となる実数の無理数を、二次無理数という（Definition 8.4-1）。</p>
+                        <p className="mt-4">(1) <InlineMath math="\sqrt{5}" /> は <InlineMath math="x^2 - 5 = 0" /> の解であり、<InlineMath math="5" /> は平方数でないので Lemma 8.4-1 (1) より無理数である。よって二次無理数である。</p>
+                        <p className="mt-4">(2) <InlineMath math="\sqrt{9} = 3" /> は有理数なので、二次無理数ではない。</p>
+                        <p className="mt-4">(3) <InlineMath math="x = (2 + \sqrt{3})/5" /> とすると <InlineMath math="5x - 2 = \sqrt{3}" /> であり、両辺を2乗して <InlineMath math="25x^2 - 20x + 4 = 3" />、すなわち <InlineMath math="25x^2 - 20x + 1 = 0" /> をみたす。<InlineMath math="\sqrt{3}" /> は無理数なので <InlineMath math="x" /> も無理数であり、二次無理数である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -38,52 +44,49 @@ export default function Exercises2_7_Chapter8() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="8" number={4}>
-                    <p><InlineMath math="\sqrt{8}" /> の展開の漸化式 <InlineMath math="P_0 = 0" />、<InlineMath math="Q_0 = 1" />、<InlineMath math="a_k = \lfloor (P_k + \sqrt{8})/Q_k \rfloor" />、<InlineMath math="P_{k+1} = a_k Q_k - P_k" />、<InlineMath math="Q_{k+1} = (8 - P_{k+1}^2)/Q_k" /> を計算して <InlineMath math="\sqrt{8}" /> の連分数展開を求めよ。また、近似分数を用いて <InlineMath math="x^2 - 8y^2 = 1" /> の基本解を求めよ。</p>
+                    <p><InlineMath math="43/30 = [1; 2, 3, 4]" /> の近似分数 <InlineMath math="p_k/q_k" /> をすべて求め、<InlineMath math="p_3 q_2 - p_2 q_3" /> の値を確かめよ。また、それを用いて <InlineMath math="43x + 30y = 1" /> の整数解を一組求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="2 < \sqrt{8} < 3" />（<InlineMath math="\sqrt{8} = 2.828\ldots" />）に注意して計算する（Definition 8.2-1）。</p>
-                        <ul className="list-disc pl-5 mt-2 space-y-1">
-                            <li><InlineMath math="k = 0" />：<InlineMath math="a_0 = 2" />。<InlineMath math="P_1 = 2 \cdot 1 - 0 = 2" />、<InlineMath math="Q_1 = (8 - 4)/1 = 4" /></li>
-                            <li><InlineMath math="k = 1" />：<InlineMath math="x_1 = (2 + \sqrt{8})/4 = 1.20\ldots" />、<InlineMath math="a_1 = 1" />。<InlineMath math="P_2 = 1 \cdot 4 - 2 = 2" />、<InlineMath math="Q_2 = (8 - 4)/4 = 1" /></li>
-                            <li><InlineMath math="k = 2" />：<InlineMath math="x_2 = 2 + \sqrt{8} = 4.82\ldots" />、<InlineMath math="a_2 = 4" />。<InlineMath math="P_3 = 4 \cdot 1 - 2 = 2" />、<InlineMath math="Q_3 = (8 - 4)/1 = 4" /></li>
-                        </ul>
-                        <p className="mt-2"><InlineMath math="(P_3, Q_3) = (P_1, Q_1)" /> なので以後くり返し、<InlineMath math="\sqrt{8} = [2; \overline{1, 4}]" /> である。</p>
-                        <p className="mt-2">近似分数は <InlineMath math="p_0/q_0 = 2/1" />、<InlineMath math="p_1/q_1 = (1 \cdot 2 + 1)/(1 \cdot 1 + 0) = 3/1" /> である。ノルムは</p>
-                        <BlockMath math="\begin{aligned} 2^2 - 8 \cdot 1^2 &= -4 = (-1)^1 Q_1, \\ 3^2 - 8 \cdot 1^2 &= 1 = (-1)^2 Q_2 \end{aligned}" />
-                        <p className="mt-2">であり（Proposition 8.2-1）、最初にノルムが <InlineMath math="1" /> になるのは <InlineMath math="k = 1" /> である。Corollary 8.2-1 より基本解は <InlineMath math="(3, 1)" /> である。</p>
+                        <p>漸化式 <InlineMath math="p_k = a_k p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = a_k q_{k-1} + q_{k-2}" />（<InlineMath math="p_{-2} = 0" />、<InlineMath math="p_{-1} = 1" />、<InlineMath math="q_{-2} = 1" />、<InlineMath math="q_{-1} = 0" />）で計算すると（Definition 8.1-2、Theorem 8.1-2）</p>
+                        <BlockMath math="\begin{aligned} p_0 &= 1, & q_0 &= 1, \\ p_1 &= 2 \cdot 1 + 1 = 3, & q_1 &= 2 \cdot 1 + 0 = 2, \\ p_2 &= 3 \cdot 3 + 1 = 10, & q_2 &= 3 \cdot 2 + 1 = 7, \\ p_3 &= 4 \cdot 10 + 3 = 43, & q_3 &= 4 \cdot 7 + 2 = 30 \end{aligned}" />
+                        <p className="mt-2">なので、近似分数は <InlineMath math="1, 3/2, 10/7, 43/30" /> である。</p>
+                        <BlockMath math="\begin{aligned} p_3 q_2 - p_2 q_3 &= 43 \times 7 - 10 \times 30 \\ &= 301 - 300 = 1 = (-1)^{3-1} \end{aligned}" />
+                        <p className="mt-2">であり、Theorem 8.1-3 のとおりである。Corollary 8.1-1 より、<InlineMath math="n = 3" /> として <InlineMath math="x = (-1)^2 q_2 = 7" />、<InlineMath math="y = (-1)^3 p_2 = -10" /> は <InlineMath math="43x + 30y = 1" /> の解である。実際 <InlineMath math="301 - 300 = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={5}>
-                    <p><InlineMath math="x^2 - 3y^2 = 1" /> の基本解が <InlineMath math="(2, 1)" /> であることを用いて、正の解を小さい順に4個求めよ。また、4番目の解が実際に解であることを確かめよ。</p>
+                    <p><InlineMath math="\sqrt{5}" /> を連分数に展開し、近似分数 <InlineMath math="p_k/q_k" />（<InlineMath math="k = 0, 1, 2, 3" />）を求めよ。また、<InlineMath math="k = 2" /> について <InlineMath math="|\sqrt{5} - p_2/q_2| < 1/q_2^2" /> が成り立つことを数値で確かめよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="x_1 = 2" /> なので、Proposition 8.3-1 の3項漸化式は <InlineMath math="x_{n+2} = 4x_{n+1} - x_n" />、<InlineMath math="y_{n+2} = 4y_{n+1} - y_n" /> である。<InlineMath math="(x_1, y_1) = (2, 1)" /> と、<InlineMath math="(2 + \sqrt{3})^2 = 7 + 4\sqrt{3}" /> より <InlineMath math="(x_2, y_2) = (7, 4)" /> なので</p>
-                        <BlockMath math="\begin{aligned} x_3 &= 4 \cdot 7 - 2 = 26, & y_3 &= 4 \cdot 4 - 1 = 15, \\ x_4 &= 4 \cdot 26 - 7 = 97, & y_4 &= 4 \cdot 15 - 4 = 56 \end{aligned}" />
-                        <p className="mt-2">である。Theorem 8.3-1 より、正の解は <InlineMath math="(2 + \sqrt{3})^n" /> から得られるものに限られ、小さい順に <InlineMath math="(2, 1), (7, 4), (26, 15), (97, 56)" /> である。</p>
-                        <p className="mt-2"><InlineMath math="97^2 - 3 \times 56^2 = 9409 - 3 \times 3136 = 9409 - 9408 = 1" /> である。</p>
+                        <p><InlineMath math="2 < \sqrt{5} < 3" /> より <InlineMath math="a_0 = 2" /> であり（Definition 8.2-1）</p>
+                        <BlockMath math="x_1 = \frac{1}{\sqrt{5} - 2} = \frac{\sqrt{5} + 2}{5 - 4} = \sqrt{5} + 2 = 4.236\ldots" />
+                        <p className="mt-2">なので <InlineMath math="a_1 = 4" /> である。<InlineMath math="x_2 = 1/(x_1 - 4) = 1/(\sqrt{5} - 2) = x_1" /> なので、以後くり返し、<InlineMath math="\sqrt{5} = [2; 4, 4, 4, \ldots]" /> である。</p>
+                        <p className="mt-2">近似分数は <InlineMath math="p_k = 4p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = 4q_{k-1} + q_{k-2}" />（<InlineMath math="k \geq 1" />）より</p>
+                        <BlockMath math="\frac{p_0}{q_0} = \frac{2}{1}, \quad \frac{p_1}{q_1} = \frac{9}{4}, \quad \frac{p_2}{q_2} = \frac{38}{17}, \quad \frac{p_3}{q_3} = \frac{161}{72}" />
+                        <p className="mt-2">である。<InlineMath math="\sqrt{5} = 2.2360679\ldots" />、<InlineMath math="38/17 = 2.2352941\ldots" /> なので</p>
+                        <BlockMath math="\left|\sqrt{5} - \frac{38}{17}\right| = 0.000773\ldots < \frac{1}{17^2} = 0.00346\ldots" />
+                        <p className="mt-2">であり、Theorem 8.3-1 のとおりである。さらに Theorem 8.2-1 の上限 <InlineMath math="1/(q_2 q_3) = 1/1224 = 0.000816\ldots" /> よりも小さい。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>次の問いに答えよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="x^2 - 21y^2 = -1" /> が整数解をもたないことを示せ。</p>
-                    <p className="mt-2">(2) <InlineMath math="x^2 - 17y^2 = -1" /> の解を一つ見つけ、それを用いて <InlineMath math="x^2 - 17y^2 = 1" /> の正の解を一つ求めよ。</p>
+                    <p>周期連分数 <InlineMath math="[3; \overline{6}] = [3; 6, 6, 6, \ldots]" /> の値を求めよ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="21 = 3 \times 7" /> は、<InlineMath math="4" /> で割って <InlineMath math="3" /> 余る素因数 <InlineMath math="3" /> をもつ。Proposition 8.4-1 より、負のペル方程式 <InlineMath math="x^2 - 21y^2 = -1" /> は整数解をもたない。直接確かめると、解があれば <InlineMath math="x^2 \equiv -1 \equiv 2 \pmod 3" /> となるが、平方数を <InlineMath math="3" /> で割った余りは <InlineMath math="0" /> か <InlineMath math="1" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="4^2 - 17 \times 1^2 = 16 - 17 = -1" /> なので、<InlineMath math="(4, 1)" /> は負のペル方程式の解である。Proposition 8.4-2 より</p>
-                        <BlockMath math="(4 + \sqrt{17})^2 = (16 + 17) + 8\sqrt{17} = 33 + 8\sqrt{17}" />
-                        <p className="mt-2">であり、<InlineMath math="(33, 8)" /> はペル方程式の正の解である。実際 <InlineMath math="33^2 - 17 \times 8^2 = 1089 - 1088 = 1" /> である。</p>
+                        <p><InlineMath math="y = [\overline{6}] = [6; 6, 6, \ldots]" /> とおくと、Theorem 8.2-2 の証明で見た関係 <InlineMath math="\alpha_j = a_j + 1/\alpha_{j+1}" /> と、末尾の列が同じ <InlineMath math="6, 6, \ldots" /> であることから <InlineMath math="y = 6 + 1/y" /> であり、<InlineMath math="y > 1" /> である。よって <InlineMath math="y^2 - 6y - 1 = 0" /> であり、<InlineMath math="y = 3 + \sqrt{10}" /> である。求める値は</p>
+                        <BlockMath math="x = 3 + \frac{1}{y} = 3 + \frac{1}{3 + \sqrt{10}} = 3 + \frac{\sqrt{10} - 3}{10 - 9} = \sqrt{10}" />
+                        <p className="mt-2">である。実際 <InlineMath math="3 < \sqrt{10} < 4" /> であり、<InlineMath math="\sqrt{10}" /> を展開すると <InlineMath math="a_0 = 3" />、<InlineMath math="x_1 = 1/(\sqrt{10} - 3) = \sqrt{10} + 3" />、<InlineMath math="a_1 = 6" />、<InlineMath math="x_2 = x_1" /> となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={7}>
-                    <p>次の問いに答えよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="(4, 1)" /> が <InlineMath math="x^2 - 3y^2 = 13" /> の解であることを確かめ、ペル方程式 <InlineMath math="x^2 - 3y^2 = 1" /> の解を用いて別の正の解を一つ求めよ。</p>
-                    <p className="mt-2">(2) <InlineMath math="x^2 - 3y^2 = 2" /> は整数解をもたないことを示せ。</p>
+                    <p><InlineMath math="\sqrt{2} = [1; 2, 2, 2, \ldots]" /> について、次の分数が近似分数であるかどうかを判定せよ。</p>
+                    <p className="mt-2">(1) <InlineMath math="99/70" /></p>
+                    <p className="mt-2">(2) <InlineMath math="24/17" /></p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="4^2 - 3 \times 1^2 = 16 - 3 = 13" /> である。ペル方程式の解 <InlineMath math="2 + \sqrt{3}" /> を掛けると</p>
-                        <BlockMath math="(4 + \sqrt{3})(2 + \sqrt{3}) = 8 + 4\sqrt{3} + 2\sqrt{3} + 3 = 11 + 6\sqrt{3}" />
-                        <p className="mt-2">であり、Proposition 8.4-3 より <InlineMath math="(11, 6)" /> も解である。実際 <InlineMath math="121 - 3 \times 36 = 121 - 108 = 13" /> である。</p>
-                        <p className="mt-4">(2) 解があるとすると <InlineMath math="x^2 = 3y^2 + 2 \equiv 2 \pmod 3" /> である。<InlineMath math="x \equiv 0, 1, 2 \pmod 3" /> に応じて <InlineMath math="x^2 \equiv 0, 1, 4 \equiv 1 \pmod 3" /> なので、平方数を <InlineMath math="3" /> で割った余りは <InlineMath math="0" /> か <InlineMath math="1" /> であり、<InlineMath math="2" /> にはならない。よって整数解をもたない。</p>
+                        <p><InlineMath math="\sqrt{2}" /> の近似分数は、<InlineMath math="p_k = 2p_{k-1} + p_{k-2}" />、<InlineMath math="q_k = 2q_{k-1} + q_{k-2}" /> より</p>
+                        <BlockMath math="\frac{1}{1}, \quad \frac{3}{2}, \quad \frac{7}{5}, \quad \frac{17}{12}, \quad \frac{41}{29}, \quad \frac{99}{70}, \quad \ldots" />
+                        <p className="mt-2">であり、分母は <InlineMath math="1, 2, 5, 12, 29, 70, \ldots" /> と増加する。</p>
+                        <p className="mt-4">(1) <InlineMath math="\sqrt{2} = 1.41421356\ldots" />、<InlineMath math="99/70 = 1.41428571\ldots" /> なので <InlineMath math="|\sqrt{2} - 99/70| = 0.0000721\ldots" /> であり、<InlineMath math="1/(2 \cdot 70^2) = 1/9800 = 0.000102\ldots" /> より小さい。<InlineMath math="99/70" /> は既約（<InlineMath math="\gcd(99, 70) = 1" />）なので、ルジャンドルの判定法（Theorem 8.3-4）より近似分数であり、実際に第5近似分数である。</p>
+                        <p className="mt-4">(2) <InlineMath math="|\sqrt{2} - 24/17| = |1.41421\ldots - 1.41176\ldots| = 0.00245\ldots" /> であり、<InlineMath math="1/(2 \cdot 17^2) = 0.00173\ldots" /> より大きいので判定法は使えない。近似分数の分母は狭義増加で、<InlineMath math="12 < 17 < 29" /> なので <InlineMath math="17" /> は分母に現れない。<InlineMath math="24/17" /> は既約なので、近似分数ではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -92,44 +95,47 @@ export default function Exercises2_7_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={8}>
-                    <p>正の整数 <InlineMath math="n" /> と <InlineMath math="d = n^2 + 1" /> について、次を証明せよ。</p>
-                    <p className="mt-2">(1) <InlineMath math="(n, 1)" /> は <InlineMath math="x^2 - dy^2 = -1" /> の解である。</p>
-                    <p className="mt-2">(2) ペル方程式 <InlineMath math="x^2 - dy^2 = 1" /> の基本解は <InlineMath math="(2n^2 + 1, 2n)" /> である。</p>
+                    <p>無理数 <InlineMath math="x" /> の近似分数を <InlineMath math="C_k = p_k/q_k" /> とする。すべての <InlineMath math="k \geq 0" /> について</p>
+                    <BlockMath math="C_{k+2} - C_k = \frac{(-1)^k a_{k+2}}{q_k q_{k+2}}" />
+                    <p className="mt-2">が成り立つことを証明せよ。さらに、これを用いて <InlineMath math="C_0 < C_2 < C_4 < \cdots < x < \cdots < C_5 < C_3 < C_1" /> を示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="n^2 < d < (n + 1)^2" /> なので、<InlineMath math="d" /> は平方数でない正の整数である。</p>
-                        <p className="mt-4">(1) <InlineMath math="n^2 - (n^2 + 1) \cdot 1^2 = -1" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="\sqrt{d}" /> の連分数展開の最初の部分商を求める。<InlineMath math="n < \sqrt{d} < n + 1" /> より <InlineMath math="a_0 = n" /> であり、完全商は</p>
-                        <BlockMath math="x_1 = \frac{1}{\sqrt{n^2 + 1} - n} = \sqrt{n^2 + 1} + n" />
-                        <p className="mt-2">である。<InlineMath math="2n < x_1 < 2n + 1" /> より <InlineMath math="a_1 = 2n" /> である。Definition 7.1-2 の漸化式より</p>
-                        <BlockMath math="\begin{aligned} p_0 &= n, \quad q_0 = 1, \\ p_1 &= a_1 p_0 + 1 = 2n^2 + 1, \\ q_1 &= a_1 q_0 + 0 = 2n \end{aligned}" />
-                        <p className="mt-2">である。ノルムを計算すると</p>
-                        <BlockMath math="\begin{aligned} p_0^2 - dq_0^2 &= n^2 - (n^2 + 1) = -1, \\ p_1^2 - dq_1^2 &= (4n^4 + 4n^2 + 1) - (n^2 + 1) \cdot 4n^2 = 1 \end{aligned}" />
-                        <p className="mt-2">である。近似分数を順に調べて最初にノルムが <InlineMath math="1" /> となるのは <InlineMath math="k = 1" /> なので、Corollary 8.2-1 より基本解は <InlineMath math="(p_1, q_1) = (2n^2 + 1, 2n)" /> である。</p>
+                        <p>Theorem 8.1-3 より、<InlineMath math="j \geq 1" /> で</p>
+                        <BlockMath math="C_j - C_{j-1} = \frac{p_j q_{j-1} - p_{j-1} q_j}{q_j q_{j-1}} = \frac{(-1)^{j-1}}{q_j q_{j-1}}" />
+                        <p className="mt-2">である。<InlineMath math="j = k + 2" /> と <InlineMath math="j = k + 1" /> の式を足すと</p>
+                        <BlockMath math="\begin{aligned} C_{k+2} - C_k &= \frac{(-1)^{k+1}}{q_{k+2} q_{k+1}} + \frac{(-1)^k}{q_{k+1} q_k} \\ &= \frac{(-1)^k (q_{k+2} - q_k)}{q_k q_{k+1} q_{k+2}} \end{aligned}" />
+                        <p className="mt-2">である。<InlineMath math="q_{k+2} - q_k = a_{k+2} q_{k+1}" />（Definition 8.1-2）を代入して約分すると、主張の等式を得る。</p>
+                        <p className="mt-2"><InlineMath math="a_{k+2} \geq 1" />、<InlineMath math="q_k, q_{k+2} > 0" /> なので、<InlineMath math="C_{k+2} - C_k" /> の符号は <InlineMath math="(-1)^k" /> である。よって <InlineMath math="k" /> が偶数なら <InlineMath math="C_k < C_{k+2}" />、奇数なら <InlineMath math="C_k > C_{k+2}" /> であり、<InlineMath math="C_0 < C_2 < C_4 < \cdots" />、<InlineMath math="C_1 > C_3 > C_5 > \cdots" /> である。さらに Theorem 8.2-1 より、偶数番目の近似分数は <InlineMath math="x" /> より小さく、奇数番目の近似分数は <InlineMath math="x" /> より大きい。以上を合わせて主張の不等式を得る。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p>負のペル方程式 <InlineMath math="x^2 - dy^2 = -1" /> が正の解をもつとする。正の解 <InlineMath math="(a, b)" /> のうち <InlineMath math="\eta = a + b\sqrt{d}" /> が最小のものをとると、<InlineMath math="\eta^2" /> はペル方程式 <InlineMath math="x^2 - dy^2 = 1" /> の基本解 <InlineMath math="\varepsilon" /> に等しいことを証明せよ。</p>
+                    <p>正の整数 <InlineMath math="n" /> について、<InlineMath math="\sqrt{n^2 + 1}" /> の連分数展開は</p>
+                    <BlockMath math="\sqrt{n^2 + 1} = [n; \overline{2n}]" />
+                    <p className="mt-2">であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><b>補題：<InlineMath math="N(\alpha) = -1" /> かつ <InlineMath math="\alpha > 1" /> ならば、<InlineMath math="\alpha = x + y\sqrt{d}" /> の <InlineMath math="x, y" /> は正である。</b><InlineMath math="\alpha\alpha' = -1" /> より <InlineMath math="\alpha' = -1/\alpha" /> であり、<InlineMath math="-1 < \alpha' < 0" /> である。よって <InlineMath math="x = (\alpha + \alpha')/2 > (1 - 1)/2 = 0" />、<InlineMath math="y = (\alpha - \alpha')/(2\sqrt{d}) > 0" /> である。</p>
-                        <p className="mt-2"><b><InlineMath math="\eta < \varepsilon" /> であること。</b><InlineMath math="\eta" /> と <InlineMath math="\varepsilon" /> はノルムが異なるので <InlineMath math="\eta \neq \varepsilon" /> である。<InlineMath math="\eta > \varepsilon" /> と仮定し、<InlineMath math="\gamma = \eta\varepsilon^{-1} = \eta\varepsilon'" /> とおく。<InlineMath math="\varepsilon' \in \mathbb{Z}[\sqrt{d}]" /> なので <InlineMath math="\gamma \in \mathbb{Z}[\sqrt{d}]" /> であり、Proposition 8.1-2 より <InlineMath math="N(\gamma) = N(\eta)N(\varepsilon') = -1" /> である。<InlineMath math="\varepsilon > 1" /> より <InlineMath math="\gamma < \eta" />、仮定より <InlineMath math="\gamma > 1" /> である。補題より <InlineMath math="\gamma" /> は負のペル方程式の正の解を表すが、<InlineMath math="\gamma < \eta" /> は <InlineMath math="\eta" /> の最小性に反する。よって <InlineMath math="\eta < \varepsilon" /> である。</p>
-                        <p className="mt-2">結論。Proposition 8.4-2 より <InlineMath math="N(\eta^2) = 1" /> であり、<InlineMath math="\eta > 1" /> より <InlineMath math="\eta^2 > 1" /> である。Lemma 8.3-1 より <InlineMath math="\eta^2" /> はペル方程式の正の解を表すので、Theorem 8.3-1 より <InlineMath math="\eta^2 = \varepsilon^n" />（<InlineMath math="n \geq 1" />）である。一方 <InlineMath math="1 < \eta < \varepsilon" /> より <InlineMath math="\eta^2 < \varepsilon^2" /> なので <InlineMath math="n < 2" />、すなわち <InlineMath math="n = 1" /> である。よって <InlineMath math="\eta^2 = \varepsilon" /> である。</p>
-                        <p className="mt-2">なお、正の解 <InlineMath math="(a, b)" /> は <InlineMath math="a, b \geq 1" /> をみたすので、与えられた値以下の <InlineMath math="a + b\sqrt{d}" /> は有限個しかなく、最小の <InlineMath math="\eta" /> は確かに存在する。</p>
+                        <p><InlineMath math="n^2 < n^2 + 1 < (n + 1)^2" /> なので <InlineMath math="n < \sqrt{n^2 + 1} < n + 1" /> であり、<InlineMath math="n^2 + 1" /> は平方数でない。Lemma 8.4-1 (1) より <InlineMath math="\sqrt{n^2 + 1}" /> は無理数であり、<InlineMath math="a_0 = \lfloor \sqrt{n^2 + 1} \rfloor = n" /> である（Definition 8.2-1）。次の完全商は</p>
+                        <BlockMath math="x_1 = \frac{1}{\sqrt{n^2 + 1} - n} = \frac{\sqrt{n^2 + 1} + n}{(n^2 + 1) - n^2} = \sqrt{n^2 + 1} + n" />
+                        <p className="mt-2">である。<InlineMath math="2n < x_1 < 2n + 1" /> なので <InlineMath math="a_1 = 2n" /> であり</p>
+                        <BlockMath math="x_2 = \frac{1}{x_1 - 2n} = \frac{1}{\sqrt{n^2 + 1} - n} = x_1" />
+                        <p className="mt-2">である。完全商は直前の完全商だけで決まるので、以後すべての <InlineMath math="k \geq 1" /> で <InlineMath math="x_k = x_1" />、<InlineMath math="a_k = 2n" /> である。よって <InlineMath math="\sqrt{n^2 + 1} = [n; \overline{2n}]" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={10}>
-                    <p><InlineMath math="n^2 + (n + 1)^2 = m^2" /> をみたす正の整数の組 <InlineMath math="(n, m)" /> が無限に存在することを証明せよ。すなわち、直角をはさむ2辺の長さが連続する整数である直角三角形で、3辺の長さがすべて整数のものは無限に存在する。</p>
+                    <p>正の整数 <InlineMath math="a, b" /> について、純周期連分数 <InlineMath math="x = [\overline{a, b}]" /> は</p>
+                    <BlockMath math="x = \frac{ab + \sqrt{a^2 b^2 + 4ab}}{2b}" />
+                    <p className="mt-2">であり、二次無理数であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>ペル型の方程式への帰着。<InlineMath math="n^2 + (n + 1)^2 = 2n^2 + 2n + 1" /> なので、等式の両辺を2倍すると <InlineMath math="4n^2 + 4n + 2 = 2m^2" />、すなわち</p>
-                        <BlockMath math="(2n + 1)^2 - 2m^2 = -1" />
-                        <p className="mt-2">である。逆に、<InlineMath math="x^2 - 2y^2 = -1" /> の正の解 <InlineMath math="(x, y)" /> で <InlineMath math="x \geq 3" /> のものがあれば、<InlineMath math="x^2 = 2y^2 - 1" /> は奇数なので <InlineMath math="x" /> は奇数であり、<InlineMath math="n = (x - 1)/2 \geq 1" />、<InlineMath math="m = y" /> とおくと、上の変形を逆にたどって <InlineMath math="n^2 + (n + 1)^2 = m^2" /> を得る。異なる <InlineMath math="x" /> からは異なる <InlineMath math="n" /> が得られる。</p>
-                        <p className="mt-2">解の無限性。<InlineMath math="\varepsilon = 3 + 2\sqrt{2}" /> は <InlineMath math="N(\varepsilon) = 9 - 8 = 1" /> をみたす。<InlineMath math="k \geq 1" /> について <InlineMath math="(1 + \sqrt{2})\varepsilon^k = x_k + y_k\sqrt{2}" /> とおくと、展開した各項の係数は正なので <InlineMath math="x_k, y_k" /> は正の整数であり、Proposition 8.1-2 より</p>
-                        <BlockMath math="x_k^2 - 2y_k^2 = N(1 + \sqrt{2})N(\varepsilon)^k = -1" />
-                        <p className="mt-2">である。<InlineMath math="\varepsilon > 1" /> より <InlineMath math="(1 + \sqrt{2})\varepsilon^k" /> は <InlineMath math="k" /> について狭義増加なので、表示の一意性（Lemma 7.4-1）から組 <InlineMath math="(x_k, y_k)" /> は互いに異なり、<InlineMath math="x_k = \sqrt{2y_k^2 - 1}" /> も互いに異なる。また <InlineMath math="x_1 + y_1\sqrt{2} = (1 + \sqrt{2})(3 + 2\sqrt{2}) = 7 + 5\sqrt{2}" /> であり、<InlineMath math="x_k \geq x_1 = 7 \geq 3" /> である（<InlineMath math="x_{k+1} = 3x_k + 4y_k > x_k" />）。</p>
-                        <p className="mt-2">以上より、<InlineMath math="(n, m) = ((x_k - 1)/2, y_k)" /> は互いに異なる無限個の解を与える。例えば <InlineMath math="k = 1" /> では <InlineMath math="(n, m) = (3, 5)" /> で <InlineMath math="9 + 16 = 25" />、<InlineMath math="k = 2" /> では <InlineMath math="(7 + 5\sqrt{2})(3 + 2\sqrt{2}) = 41 + 29\sqrt{2}" /> より <InlineMath math="(n, m) = (20, 29)" /> で <InlineMath math="400 + 441 = 841 = 29^2" /> である。</p>
+                        <p>Theorem 8.2-2 の証明で見た関係 <InlineMath math="\alpha_j = a_j + 1/\alpha_{j+1}" /> を2回使うと、末尾の列がもとの列と同じなので <InlineMath math="x = [a; b, x]" /> であり、<InlineMath math="x > 1" /> である。よって</p>
+                        <BlockMath math="x = a + \cfrac{1}{b + \cfrac{1}{x}} = a + \frac{x}{bx + 1}" />
+                        <p className="mt-2">である。分母を払うと <InlineMath math="x(bx + 1) = a(bx + 1) + x" />、すなわち</p>
+                        <BlockMath math="bx^2 - abx - a = 0" />
+                        <p className="mt-2">である。解の公式より <InlineMath math="x = (ab \pm \sqrt{a^2 b^2 + 4ab})/(2b)" /> であり、マイナスの符号では <InlineMath math="\sqrt{a^2 b^2 + 4ab} > ab" /> より負になるので、<InlineMath math="x > 0" /> からプラスの符号をとる。</p>
+                        <p className="mt-2"><InlineMath math="D = a^2 b^2 + 4ab" /> が平方数でないことを示す。<InlineMath math="ab \geq 1" /> より</p>
+                        <BlockMath math="(ab)^2 < D < (ab)^2 + 4ab + 4 = (ab + 2)^2" />
+                        <p className="mt-2">なので、<InlineMath math="D" /> が平方数なら <InlineMath math="D = (ab + 1)^2 = a^2 b^2 + 2ab + 1" /> であり、<InlineMath math="2ab = 1" /> となって矛盾する。よって Lemma 8.4-1 (1) より <InlineMath math="\sqrt{D}" /> は無理数であり、<InlineMath math="x" /> は整数係数の2次方程式 <InlineMath math="bx^2 - abx - a = 0" /> の無理数解、すなわち二次無理数である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -2,163 +2,144 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function BasicPropertiesOfSpectra() {
+export default function SpectrumProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で導入したスペクトルは、有限次元の固有値とは異なる複雑さを持つものの、いくつかの非常に強力で美しい基本性質を備えています。ここでは、スペクトルが複素平面においてどのような図形となるのか、そして作用素の性質とどう結びついているのかを見ます。
-            </p>
+            <p className="leading-relaxed">有界作用素のスペクトルは、空でないコンパクト集合です。その大きさは、作用素のべきのノルムから計算できます。本節ではこれらの基本性質と、自己共役作用素のスペクトルの位置を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">スペクトルの有界性とコンパクト性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト性と非空性</h2>
+            <p className="leading-relaxed">以下、<InlineMath math="X" /> は <InlineMath math="\{0\}" /> でない複素バナッハ空間です。</p>
 
-            <p>
-                まず、スペクトルは複素平面上の無限に遠い場所には存在できず、また「境界」をきちんと含む性質を持っています。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 10.2-1">
-                <p>
-                    バナッハ空間 <InlineMath math="X" /> 上の有界線形作用素 <InlineMath math="T \in B(X)" /> に対して、そのスペクトル <InlineMath math="\sigma(T)" /> は複素平面 <InlineMath math="\mathbb{C}" /> 上の<b>コンパクト集合（有界閉集合）</b>であり、さらに<b>決して空集合にはならない</b>（<InlineMath math="\sigma(T) \neq \emptyset" />）。
-                </p>
-                <p>
-                    とくに、すべての <InlineMath math="\lambda \in \sigma(T)" /> に対して <InlineMath math="|\lambda| \leq \|T\|" /> が成り立つ。
-                </p>
+            <ContentBox type="theorem" title="Theorem 10.2-1 (スペクトルは空でないコンパクト集合)">
+                <p><InlineMath math="T \in B(X)" /> に対し、<InlineMath math="\sigma(T)" /> は空でないコンパクト集合で、<InlineMath math="\{|\lambda| \le \|T\|\}" /> に含まれる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    1. スペクトルが <InlineMath math="\|T\|" /> 以下に収まること（有界性）：<br />
-                    <InlineMath math="|\lambda| > \|T\|" /> となる複素数 <InlineMath math="\lambda" /> を選ぶ。<InlineMath math="T - \lambda I = -\lambda(I - T/\lambda)" /> と変形する。ここで <InlineMath math="\|T/\lambda\| < 1" /> なので、第9章（Example 9.4-1）で登場した<b>ノイマン級数</b>が収束し、
-                </p>
-                <BlockMath math="(T - \lambda I)^{-1} = -\frac{1}{\lambda} \sum_{n=0}^\infty \left( \frac{T}{\lambda} \right)^n" />
-                <p>
-                    として逆作用素を構成できる。よってこのような <InlineMath math="\lambda" /> はレゾルベント集合に属し、スペクトルには含まれない。
-                </p>
-                <p>
-                    2. スペクトルが閉集合であること：<br />
-                    有界線形作用素の全体はバナッハ空間であり、逆要素を持つ元（正則元）の全体は開集合になることが知られている。したがってその補集合にあたる非正則元の集合（スペクトル）は閉集合となる。有界かつ閉なのでコンパクトである。
-                </p>
-                <p>
-                    3. 空でないこと：<br />
-                    もし <InlineMath math="\sigma(T) = \emptyset" /> だとすると、レゾルベント関数 <InlineMath math="R(\lambda, T) = (T - \lambda I)^{-1}" /> は複素平面全体で定義される正則な作用素値関数となる。しかも <InlineMath math="|\lambda| \to \infty" /> で <InlineMath math="R(\lambda, T) \to 0" /> となるため、リューヴィルの定理（複素解析で、有界な整関数は定数関数という定理）の作用素版より、<InlineMath math="R(\lambda, T)" /> が定数0でなければならないという矛盾が生じる。よってスペクトルは空ではない。
-                </p>
+                <p><InlineMath math="|\lambda| > \|T\|" /> ならば <InlineMath math="T - \lambda = -\lambda(I - T/\lambda)" /> はノイマン級数で可逆である。また <InlineMath math="\rho(T)" /> は開なので、<InlineMath math="\sigma(T)" /> は有界閉集合である。空でないことを示す。<InlineMath math="\sigma(T) = \varnothing" /> とすると、任意の <InlineMath math="\varphi \in B(X)^\ast" /> に対し <InlineMath math="h(\lambda) = \varphi(R(\lambda))" /> は整関数である（Theorem 10.1-2）。<InlineMath math="|\lambda| > \|T\|" /> では</p>
+                <BlockMath math="\|R(\lambda)\| \le \frac{1}{|\lambda| - \|T\|}" />
+                <p>なので <InlineMath math="h" /> は有界で、無限遠で <InlineMath math="0" /> に収束する。リウヴィルの定理（3-2 複素解析I Theorem 5.2-2）より <InlineMath math="h = 0" /> である。<InlineMath math="\varphi" /> は任意なので <InlineMath math="R(\lambda) = 0" /> となり、可逆性に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">非空性は、複素数体の代数学の基本定理の無限次元版です。実数体では、回転行列のようにスペクトルが空になることがあります。</p>
 
-            <p>
-                「スペクトルが収まるギリギリの半径」をスペクトル半径と呼びます。これは作用素ノルムと深い関係があります。
-            </p>
+            <ContentBox type="example" title="Example 10.2-1 (任意のコンパクト集合)">
+                <p>空でないコンパクト集合 <InlineMath math="K \subset \mathbb{C}" /> の稠密な点列 <InlineMath math="(\lambda_n)" /> をとり、<InlineMath math="\ell^2" /> の対角作用素 <InlineMath math="Dx = (\lambda_nx_n)" /> を考える。<InlineMath math="\lambda_n" /> は固有値で、<InlineMath math="\lambda \notin K" /> では成分 <InlineMath math="1/(\lambda_n - \lambda)" /> が有界なので、<InlineMath math="\sigma(D) = K" /> である。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 10.2-2 (スペクトル半径の公式)">
-                <p>
-                    作用素 <InlineMath math="T" /> の<b>スペクトル半径（spectral radius）</b> <InlineMath math="r(T)" /> を
-                </p>
-                <BlockMath math="r(T) = \sup \{ |\lambda| \mid \lambda \in \sigma(T) \}" />
-                <p>
-                    と定義する。このとき、次の公式（ゲルファントの公式）が成り立つ。
-                </p>
-                <BlockMath math="r(T) = \lim_{n \to \infty} \|T^n\|^{\frac{1}{n}} = \inf_n \|T^n\|^{\frac{1}{n}}" />
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">スペクトル半径</h2>
+            <p className="leading-relaxed">スペクトルがどこまで広がるかを表す量を導入します。</p>
+
+            <ContentBox type="definition" title="Definition 10.2-1 (スペクトル半径)">
+                <p><InlineMath math="T \in B(X)" /> の<b>スペクトル半径（spectral radius）</b>を次で定める。</p>
+                <BlockMath math="r(T) = \max_{\lambda \in \sigma(T)} |\lambda|" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 10.2-2 (べき零行列)">
+                <p><InlineMath math="Te_2 = e_1" />、<InlineMath math="Te_1 = 0" /> では <InlineMath math="\sigma(T) = \{0\}" /> なので <InlineMath math="r(T) = 0" /> だが、<InlineMath math="\|T\| = 1" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">半径を、スペクトルを知らずに計算する公式があります。まず多項式の写像定理を準備します。</p>
+
+            <ContentBox type="lemma" title="Lemma 10.2-1 (多項式のスペクトル写像定理)">
+                <p>定数でない多項式 <InlineMath math="p" /> に対し、</p>
+                <BlockMath math="\sigma(p(T)) = p(\sigma(T))" />
+                <p>である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    Theorem 10.2-1 で用いたレゾルベントのノイマン級数展開 <InlineMath math="-(1/\lambda)\sum (T/\lambda)^n" /> が複素関数としてどこまで（小さな <InlineMath math="|\lambda|" /> まで）収束するかという、冪級数の収束半径の議論から導かれる。コーシー・アダマールの公式を作用素のノルムに適用することで、この <InlineMath math="n" /> 乗根の極限が得られる。
-                </p>
+                <p><InlineMath math="\mu \in \mathbb{C}" /> に対し <InlineMath math="\displaystyle p(z) - \mu = c\prod_j(z - z_j)" /> と因数分解すると <InlineMath math="\displaystyle p(T) - \mu = c\prod_j(T - z_j)" /> である。因子は互いに可換なので、積が可逆であることとすべての因子が可逆であることは同値である。よって <InlineMath math="\mu \in \sigma(p(T))" /> はある <InlineMath math="z_j \in \sigma(T)" /> と同値で、<InlineMath math="p(z_j) = \mu" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この補題を使って、半径の公式を証明します。</p>
 
-            <p>
-                この公式から、作用素が「0に近づく」極端な振る舞いを計算できます。
-            </p>
+            <ContentBox type="theorem" title="Theorem 10.2-2 (スペクトル半径公式)">
+                <p><InlineMath math="T \in B(X)" /> に対し、次の極限が存在して等式が成り立つ。</p>
+                <BlockMath math="r(T) = \lim_{n\to\infty} \|T^n\|^{1/n}" />
+            </ContentBox>
 
-            <ContentBox type="example" title="Example 10.2-1">
-                <p>
-                    ある自然数 <InlineMath math="k" /> が存在して <InlineMath math="T^k = 0" /> となる作用素を冪零作用素といいます（行列でいえば、対角成分より上がすべて0であるような三角行列など）。<br />
-                    このとき <InlineMath math="n \geq k" /> ならば常に <InlineMath math="\|T^n\| = 0" /> であるため、公式より極限は0、したがってスペクトル半径 <InlineMath math="r(T) = 0" /> となります。<br />
-                    スペクトルは空ではないため、直ちに <InlineMath math="\sigma(T) = \{0\}" /> であることが結論されます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\lambda \in \sigma(T)" /> ならば Lemma 10.2-1 より <InlineMath math="\lambda^n \in \sigma(T^n)" /> なので <InlineMath math="|\lambda|^n \le \|T^n\|" /> である。よって <InlineMath math="\displaystyle r(T) \le \liminf\|T^n\|^{1/n}" /> となる。</p>
+                <p>次に <InlineMath math="\varphi \in B(X)^\ast" /> をとる。<InlineMath math="|\lambda| > \|T\|" /> では <InlineMath math="\displaystyle \varphi(R(\lambda)) = -\sum_n \varphi(T^n)/\lambda^{n+1}" /> である。左辺は <InlineMath math="|\lambda| > r(T)" /> で正則なので、ローラン展開の一意性（3-2 複素解析I Theorem 6.1-1）により、この級数は <InlineMath math="|\lambda| > r(T)" /> で収束する。とくに <InlineMath math="\varphi(T^n/\lambda^{n+1}) \to 0" /> である。一様有界性原理（Corollary 4.3-2）より <InlineMath math="\|T^n\| \le C|\lambda|^{n+1}" /> となる定数 <InlineMath math="C" /> があるので、<InlineMath math="\displaystyle \limsup\|T^n\|^{1/n} \le |\lambda|" /> である。<InlineMath math="|\lambda| > r(T)" /> は任意なので、主張を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">正規作用素では <InlineMath math="\|T^n\| = \|T\|^n" /> なので、半径はノルムに等しくなります。</p>
+
+            <ContentBox type="corollary" title="Corollary 10.2-1 (正規作用素のスペクトル半径)">
+                <p>ヒルベルト空間の正規作用素 <InlineMath math="T" /> に対し、</p>
+                <BlockMath math="r(T) = \|T\|" />
+                <p>である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 8.3-2 より <InlineMath math="\|T^n\|^{1/n} = \|T\|" /> である。Theorem 10.2-2 を使う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">正規でない作用素では、半径とノルムが異なることがあります。</p>
+
+            <ContentBox type="example" title="Example 10.2-3 (ヴォルテラ作用素)">
+                <p>ヴォルテラ作用素 <InlineMath math="V" /> では <InlineMath math="\|V^n\| \le 1/(n-1)!" /> なので <InlineMath math="r(V) = 0" />、<InlineMath math="\sigma(V) = \{0\}" /> である。一方 <InlineMath math="\|V\| = 2/\pi" /> で、<InlineMath math="V" /> は正規でない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">自己共役作用素のスペクトル</h2>
+            <p className="leading-relaxed">ヒルベルト空間の正規作用素のスペクトルは、近似固有値で特徴づけられます。</p>
 
-            <p>
-                第8章で「自己共役作用素の固有値はすべて実数である」と述べました。これが固有値だけでなく、スペクトル全体に拡張されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 10.2-3">
-                <p>
-                    ヒルベルト空間上の自己共役作用素（<InlineMath math="T^* = T" />）のスペクトル <InlineMath math="\sigma(T)" /> は、実数直線 <InlineMath math="\mathbb{R}" /> 上の有界閉部分集合である。すなわち
-                </p>
-                <BlockMath math="\sigma(T) \subset \mathbb{R}" />
+            <ContentBox type="theorem" title="Theorem 10.2-3 (近似固有値)">
+                <p><InlineMath math="T" /> を正規作用素とする。<InlineMath math="\lambda \in \sigma(T)" /> であることは、単位ベクトルの列 <InlineMath math="(x_n)" /> で <InlineMath math="(T - \lambda)x_n \to 0" /> となるものがあることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\lambda" /> が虚部を持つ（<InlineMath math="\lambda = \alpha + i\beta" />, <InlineMath math="\beta \neq 0" />）とする。<InlineMath math="\beta = \text{Im}(\lambda)" />と書く。<br />
-                    任意の <InlineMath math="x \in H" /> に対して、内積の虚部を計算すると
-                </p>
-                <BlockMath math="\begin{aligned}
-                    \text{Im} \langle (T - \lambda I)x, x \rangle &= \frac{1}{2i} \left( \langle (T - \lambda I)x, x \rangle - \langle x, (T - \lambda I)x \rangle \right) \\
-                    &= \frac{1}{2i} \left( \langle Tx, x \rangle - \lambda \|x\|^2 - \langle x, Tx \rangle + \bar{\lambda} \|x\|^2 \right)
-                \end{aligned}" />
-                <p>
-                    <InlineMath math="T" /> は自己共役なので <InlineMath math="\langle Tx, x \rangle = \langle x, Tx \rangle" /> であり、第一項と第三項は相殺する。残りを整理すると
-                </p>
-                <BlockMath math="\text{Im} \langle (T - \lambda I)x, x \rangle = -\beta \|x\|^2" />
-                <p>
-                    これをコーシー・シュワルツの不等式と比較することで、
-                </p>
-                <BlockMath math="\begin{aligned}
-                    |\beta| \|x\|^2 &= |\text{Im} \langle (T - \lambda I)x, x \rangle| \\
-                    &\leq |\langle (T - \lambda I)x, x \rangle| \\
-                    &\leq \|(T - \lambda I)x\| \|x\|
-                \end{aligned}" />
-                <p>
-                    ゆえに <InlineMath math="|\text{Im}(\lambda)| \|x\| \leq \|(T - \lambda I)x\|" /> という強力な評価が得られる。この不等式は <InlineMath math="T - \lambda I" /> が単射であり、さらに逆作用素が有界であることを保証する（像が閉であることなどから全単射が導かれる）。<br />
-                    よって虚部を持つ <InlineMath math="\lambda" /> はすべてレゾルベント集合に属し、スペクトルは実数軸上にしか存在できない。
-                </p>
+                <p>このような列がないことは、<InlineMath math="\|(T-\lambda)x\| \ge c\|x\|" /> となる <InlineMath math="c > 0" /> があることと同じである。<InlineMath math="T - \lambda" /> は正規なので、Proposition 8.3-1 よりこれは可逆性と同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">自己共役作用素では、スペクトルの両端が2次形式の下限と上限になります。</p>
 
-            <p>
-                関数空間上の「掛け算作用素」を通じて、スペクトルの実数性を具体的に確かめてみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 10.2-2">
-                <p>
-                    関数空間 <InlineMath math="L^2[0,1]" /> において、ある実数値の有界可測関数 <InlineMath math="g(x)" /> を掛ける作用素 <InlineMath math="M_g" /> を
-                </p>
-                <BlockMath math="M_g(f)(x) = g(x)f(x)" />
-                <p>
-                    と定めます。<InlineMath math="g" /> が実数値であるため、この <InlineMath math="M_g" /> は自己共役作用素となります。<br />
-                    この作用素に対する方程式 <InlineMath math="(M_g - \lambda I)f = h" /> は、各点 <InlineMath math="x" /> ごとに <InlineMath math="(g(x) - \lambda)f(x) = h(x)" /> を解くことに他なりません。<br />
-                    もし <InlineMath math="\lambda" /> が虚数であれば、<InlineMath math="g(x)" /> は実数なので分母 <InlineMath math="g(x) - \lambda" /> が0になることはなく、完全に安全に割り算 <InlineMath math="f(x) = h(x)/(g(x) - \lambda)" /> が実行でき有界な逆作用素が作れます。<br />
-                    しかし、<InlineMath math="\lambda" /> が、<InlineMath math="g(x)" /> がとる値の範囲（本質的値域）に含まれる実数であった場合、分母が0または0にいくらでも近づいてしまい、有界な逆作用素が作れなくなります。<br />
-                    結果として、スペクトル <InlineMath math="\sigma(M_g)" /> は <InlineMath math="g(x)" /> の値域の閉包という、実数軸上の或る集合になります。
-                </p>
+            <ContentBox type="theorem" title="Theorem 10.2-4 (自己共役作用素のスペクトルの位置)">
+                <p><InlineMath math="A" /> を自己共役作用素とし、<InlineMath math="m = \inf_{\|x\|=1}\langle Ax,x\rangle" />、<InlineMath math="\displaystyle M = \sup_{\|x\|=1}\langle Ax,x\rangle" /> とする。このとき</p>
+                <BlockMath math="\sigma(A) \subset [m, M]" />
+                <p>であり、<InlineMath math="m, M \in \sigma(A)" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="正規作用素のスペクトル">
-                <p>
-                    「自己共役作用素」のスペクトルは実数ですが、より広いクラスである「正規作用素（<InlineMath math="T^*T = TT^*" />）」のスペクトルは、複素平面全体に広がる可能性があります。<br />
-                    しかし、正規作用素の場合でも「残余スペクトルが存在しない（常に空集合）」という非常に良い性質を持つことが知られています。これは、量子力学で扱う多くの作用素の良い性質を保証する結果です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>非実数の <InlineMath math="\lambda" /> は Theorem 8.2-3 より <InlineMath math="\rho(A)" /> に属する。実数 <InlineMath math="\lambda < m" /> では <InlineMath math="\langle(A-\lambda)x,x\rangle \ge (m-\lambda)\|x\|^2" /> より <InlineMath math="\|(A-\lambda)x\| \ge (m-\lambda)\|x\|" /> となり、可逆である。<InlineMath math="\lambda > M" /> も同様である。</p>
+                <p><InlineMath math="m \in \sigma(A)" /> を示す。<InlineMath math="B = A - m \ge 0" /> とする。半正定値な形式 <InlineMath math="\langle Bx,y\rangle" /> のコーシー＝シュワルツの不等式を <InlineMath math="y = Bx" /> に使うと</p>
+                <BlockMath math="\|Bx\|^4 \le \langle Bx,x\rangle\,\langle B^2x, Bx\rangle" />
+                <p>で、右辺は <InlineMath math="\|B\|\,\|Bx\|^2\langle Bx,x\rangle" /> 以下である。よって <InlineMath math="\|Bx\|^2 \le \|B\|\langle Bx,x\rangle" /> となる。<InlineMath math="\langle Bx_n,x_n\rangle \to 0" /> となる単位ベクトルをとれば <InlineMath math="Bx_n \to 0" /> であり、Theorem 10.2-3 より <InlineMath math="0 \in \sigma(B)" /> である。<InlineMath math="M" /> については <InlineMath math="-A" /> に適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">この定理から、正値性はスペクトルで判定できます。</p>
+
+            <ContentBox type="example" title="Example 10.2-4 (正作用素)">
+                <p>自己共役な <InlineMath math="A" /> について、<InlineMath math="A \ge 0" /> と <InlineMath math="\sigma(A) \subset [0, \infty)" /> は同値である。これは <InlineMath math="m = \min\sigma(A)" /> であることによる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="半径公式と収束の速さ">
+                <p>半径公式は、反復 <InlineMath math="x_{n+1} = Tx_n + b" /> がすべての初期値で収束するための条件が <InlineMath math="r(T) < 1" /> であることを示します。ノルムが <InlineMath math="1" /> 以上でも、スペクトル半径が <InlineMath math="1" /> 未満なら、いずれは縮小します。数値線形代数の反復法の解析は、この事実に基づいています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§10.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>有界線形作用素のスペクトルは、複素平面上の空でないコンパクト集合（有界閉集合）である。</li>
-                    <li>スペクトルの広がりを示す「スペクトル半径」は、作用素の累乗のノルムの極限によって計算される。</li>
-                    <li>自己共役作用素のスペクトルは、実数直線のみに分布する（虚数のスペクトルを持たない）。</li>
+                    <li>有界作用素のスペクトルは空でないコンパクト集合である（Theorem 10.2-1）。</li>
+                    <li>スペクトル半径は <InlineMath math="\displaystyle \lim\|T^n\|^{1/n}" /> に等しく、正規作用素ではノルムに等しい（Theorem 10.2-2、Corollary 10.2-1）。</li>
+                    <li>自己共役作用素のスペクトルは <InlineMath math="[m,M]" /> に含まれ、両端はスペクトルに属する（Theorem 10.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

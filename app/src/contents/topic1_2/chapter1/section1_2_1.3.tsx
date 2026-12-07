@@ -283,13 +283,13 @@ export default function FunctionLimits() {
                     商の法則 (3) は <InlineMath math="M \neq 0" /> のときのみ使えます。
                     <InlineMath math="L = M = 0" /> の場合（<InlineMath math="0/0" /> 型）や、<InlineMath math="L, M = \pm\infty" /> がからむ場合は
                     <strong>不定形</strong>となり、別途計算が必要です。
-                    <InlineMath math="0/0" /> 型には因数分解・有理化・ロピタルの定理（§2.5）などを用います。
+                    <InlineMath math="0/0" /> 型には因数分解・有理化・ロピタルの定理（§2.6）などを用います。
                 </p>
             </ContentBox>
 
             <p className="leading-relaxed">
                 法則が使えない不定形は、因数分解や有理化で「見かけの <InlineMath math="0/0" />」を外すのが先決です。
-                それでも残る場合は §2.5 のロピタルの定理へ回します。
+                それでも残る場合は §2.6 のロピタルの定理へ回します。
             </p>
 
             <ContentBox type="example" title="Example 1.3-4">

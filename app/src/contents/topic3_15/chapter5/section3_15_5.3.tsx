@@ -1,106 +1,114 @@
-import { BlockMath, InlineMath } from 'react-katex';
+import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
 export default function CompactnessTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                完全性定理は、論理学の基礎づけを完了させただけでなく、「コンパクト性定理」という非常に強力な副産物を生み出しました。この定理は、代数学や組合せ論など、数学の様々な分野で「無限」を扱うための魔法の杖として使われます。
-            </p>
+            <p className="leading-relaxed">完全性定理の最も重要な帰結は、証明の概念を含まない純粋に意味論的な定理、コンパクト性定理です。本節ではこれを証明し、一階述語論理の表現力の限界を示す応用を見ます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト性定理の主張と証明</h2>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 5.3-1 (コンパクト性定理 / Compactness Theorem)"
-            >
-                <p>
-                    文の集合（理論） <InlineMath math="T" /> がモデルをもつ（充足可能である）ための必要十分条件は、<InlineMath math="T" /> の<strong>任意の有限部分集合がモデルをもつ</strong>ことである。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト性定理</h2>
+            <p className="leading-relaxed">形式的証明は有限の長さしかありません。この事実が、モデルの存在についての強い結論を生みます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.3-1 (コンパクト性定理)">
+                <p>理論 <InlineMath math="T" /> の任意の有限部分集合がモデルをもつならば、<InlineMath math="T" /> はモデルをもつ。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    <InlineMath math="(\Rightarrow)" />： <InlineMath math="T" /> 全体を満たすモデル <InlineMath math="\mathcal{M}" /> が存在すれば、当然そのモデルは <InlineMath math="T" /> の一部を取り出した有限部分集合も満たす。
-                </p>
-                <p>
-                    <InlineMath math="(\Leftarrow)" />： 対偶を示す。「<InlineMath math="T" /> が充足不可能ならば、ある有限部分集合も充足不可能である」ことを示せばよい。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li><InlineMath math="T" /> が充足不可能であると仮定する。</li>
-                    <li>完全性定理（の同値な表現）より、<InlineMath math="T" /> にモデルが存在しないことと、<InlineMath math="T" /> が矛盾している（<InlineMath math="T \vdash \bot" />）ことは同値である。</li>
-                    <li>したがって、<InlineMath math="T" /> から矛盾 <InlineMath math="\bot" /> に至る形式的な「証明列」が存在する。</li>
-                    <li>形式的証明は有限個のステップからなるため、そこで使われる仮定（<InlineMath math="T" /> の公理）も必ず<strong>有限個</strong>である。</li>
-                    <li>その有限個の公理だけを集めた <InlineMath math="T" /> の有限部分集合を <InlineMath math="T_{\mathrm{fin}}" /> と呼ぶ。</li>
-                    <li><InlineMath math="T_{\mathrm{fin}}" /> から <InlineMath math="\bot" /> が証明できる（<InlineMath math="T_{\mathrm{fin}} \vdash \bot" />）ため、再び完全性定理（健全性）より <InlineMath math="T_{\mathrm{fin}}" /> は充足不可能である。</li>
-                </ol>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T" /> の有限部分集合はモデルをもつので、無矛盾である（Proposition 4.3-1）。Proposition 4.3-2 (2) により <InlineMath math="T" /> は無矛盾である。モデル存在定理（Theorem 5.2-2）により、<InlineMath math="T" /> はモデルをもつ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この結果を具体例で確かめます。</p>
+
+            <ContentBox type="example" title="Example 5.3-1 (無限個の元をもつ群)">
+                <p><InlineMath math="T = T_{\mathrm{grp}} \cup \{\lambda_n \mid n \geq 2\}" /> を考える。有限部分集合は有限個の <InlineMath math="\lambda_n" /> しか含まないので、位数の大きい巡回群がモデルになる。コンパクト性定理により <InlineMath math="T" /> はモデル、すなわち無限群をもつ。この例では <InlineMath math="\mathbb{Z}" /> が直接の例だが、同じ論法は例を思いつけない場合にも使える。</p>
+            </ContentBox>
+            <p className="leading-relaxed">同じことは、帰結の側からも述べられます。</p>
+
+            <ContentBox type="corollary" title="Corollary 5.3-1 (帰結の有限性)">
+                <p><InlineMath math="T \models \sigma" /> ならば、ある有限部分集合 <InlineMath math="T_0 \subseteq T" /> について <InlineMath math="T_0 \models \sigma" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T \models \sigma" /> ならば、<InlineMath math="T \cup \{\neg\sigma\}" /> はモデルをもたない（Proposition 3.3-1）。コンパクト性定理の対偶により、ある有限部分集合がモデルをもたない。それは <InlineMath math="T_0 \cup \{\neg\sigma\}" />（<InlineMath math="T_0" /> は <InlineMath math="T" /> の有限部分集合）に含まれるので、<InlineMath math="T_0 \models \sigma" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="なぜ「コンパクト」なのか"
-            >
-                <p>
-                    位相空間論において、コンパクト性とは「任意の開被覆から<strong>有限</strong>部分被覆が取れる」という性質でした。
-                    論理空間（ストーン空間と呼ばれる位相空間）において、モデルが存在しないことを「空集合を被覆する」ことに対応させると、この定理はまさに位相的なコンパクト性の直接的な言い換えになります。
-                </p>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">コンパクト性定理の応用</h2>
 
-            <p className="leading-relaxed">
-                コンパクト性定理の威力を示す、数学的応用例を2つ紹介します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">表現力の限界</h2>
+            <p className="leading-relaxed">コンパクト性定理は、「どんな文の集合でも書けない性質」があることを示す道具になります。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 5.3-1 (無限集合のモデル理論的存在証明)"
-            >
-                <p>
-                    「無限個の要素を持つ集合」の存在をモデル理論的に証明する。
-                    言語として無限個の定数記号 <InlineMath math="c_1, c_2, c_3, \ldots" /> を用意し、理論 <InlineMath math="T" /> を「すべての定数が互いに異なる」という無限個の文の集合とする。
-                    <BlockMath math="T = \{c_i \neq c_j \mid i \neq j\}" />
-                </p>
-                <p>
-                    <InlineMath math="T" /> の<strong>任意の有限部分集合</strong> <InlineMath math="T_{\mathrm{fin}}" /> を考える。有限部分集合には有限個の定数記号しか現れない。したがって、要素を十分にたくさん（現れた定数の数以上）持つ有限集合を用意すれば、それが <InlineMath math="T_{\mathrm{fin}}" /> のモデルになる。つまり有限部分は充足可能である。
-                </p>
-                <p>
-                    コンパクト性定理より、<strong><InlineMath math="T" /> 全体もモデルをもつ</strong>。そのモデルは無限個の異なる要素 <InlineMath math="c_1, c_2, \ldots" /> をすべて同時に持たねばならないため、必然的に無限集合となる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 5.3-2 (任意に大きい有限モデル)">
+                <p>理論 <InlineMath math="T" /> に、いくらでも大きい有限モデルがあるならば、<InlineMath math="T" /> は無限モデルをもつ。</p>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 5.3-2 (無限グラフの彩色問題)"
-            >
-                <p>
-                    組合せ論における有名な定理「任意の有限部分グラフが <InlineMath math="k" /> 色で塗り分け可能（隣り合う頂点が異なる色になる）な無限グラフは、グラフ全体も <InlineMath math="k" /> 色で塗り分け可能である」を証明する。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-2">
-                    <li>グラフの頂点集合を定数記号とし、「頂点 <InlineMath math="v" /> が色 <InlineMath math="c" /> で塗られる」を表す述語を用意する。</li>
-                    <li>理論 <InlineMath math="T" /> として、「各頂点は必ず1つの色で塗られる」「辺で結ばれた頂点は異なる色になる」というグラフ全体の条件の集合を作る。</li>
-                    <li>仮定より、無限グラフの任意の有限部分グラフは <InlineMath math="k" /> 色で塗れる。これは「<InlineMath math="T" /> の任意の有限部分集合がモデルを持つ」ことに他ならない。</li>
-                    <li>コンパクト性定理により、<InlineMath math="T" /> 全体にもモデルが存在する。すなわち無限グラフ全体を <InlineMath math="k" /> 色で塗り分ける方法が存在する。</li>
-                </ol>
-                <p>
-                    このように、有限の世界の性質を、コンパクト性定理を「橋渡し」にして無限の世界に持ち上げることができる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T' = T \cup \{\lambda_n \mid n \geq 2\}" /> とする。<InlineMath math="T'" /> の有限部分集合は、ある <InlineMath math="N" /> について <InlineMath math="T \cup \{\lambda_2, \dots, \lambda_N\}" /> に含まれる。元が <InlineMath math="N" /> 個以上ある <InlineMath math="T" /> の有限モデルがこれを満たす。コンパクト性定理により <InlineMath math="T'" /> はモデルをもち、それは <InlineMath math="T" /> の無限モデルである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">具体的な場合で、結果の使い方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 5.3-2 (「有限群」は公理化できない)">
+                <p>有限群の全体を、モデルの全体とする理論は存在しない。そのような理論には、いくらでも大きい有限モデルがあるので、Theorem 5.3-2 により無限モデル、すなわち無限群もモデルになってしまう。</p>
+            </ContentBox>
+            <p className="leading-relaxed">同様の論法で、算術の公理系の意図しないモデルが作れます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.3-3 (算術の超準モデル)">
+                <p><InlineMath math="\mathrm{Th}(\mathbb{N})" /> を、構造 <InlineMath math="(\mathbb{N}, 0, S, +, \cdot)" /> で真になる文の全体とする。<InlineMath math="\mathrm{Th}(\mathbb{N})" /> には、<InlineMath math="(\mathbb{N}, 0, S, +, \cdot)" /> と同型でない可算モデルがある。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>新しい定数 <InlineMath math="c" /> を加え、<InlineMath math="T = \mathrm{Th}(\mathbb{N}) \cup \{c \neq \overline{n} \mid n \in \mathbb{N}\}" /> とする。有限部分集合に現れる <InlineMath math="\overline{n}" /> は有限個なので、<InlineMath math="c" /> をそれらより大きい自然数と解釈すれば、<InlineMath math="\mathbb{N}" /> がモデルになる。コンパクト性定理により <InlineMath math="T" /> はモデルをもち、モデル存在定理（Theorem 5.2-2）を <InlineMath math="T" /> に適用すれば可算モデル <InlineMath math="\mathcal{M}" /> がとれる。</p>
+                <p><InlineMath math="h \colon \mathbb{N} \to M" /> が同型写像ならば、<InlineMath math="h(n) = \overline{n}^{\mathcal{M}}" /> である。しかし <InlineMath math="c^{\mathcal{M}}" /> はどの <InlineMath math="\overline{n}^{\mathcal{M}}" /> とも異なるので、<InlineMath math="h" /> は全射でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">このようなモデルを<b>超準モデル（nonstandard model、非標準モデル）</b>と呼びます。超準モデルは、自然数で真な文をすべて満たしながら、「無限に大きい数」を含みます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.3-4 (グラフの彩色)">
+                <p>グラフ <InlineMath math="G" />（頂点は任意個）のすべての有限部分グラフが <InlineMath math="k" /> 色で彩色できるならば、<InlineMath math="G" /> も <InlineMath math="k" /> 色で彩色できる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>各頂点 <InlineMath math="v" /> に定数 <InlineMath math="c_v" />、各色に1項述語 <InlineMath math="P_1, \dots, P_k" />、辺の関係に2項述語 <InlineMath math="E" /> を用意する。理論 <InlineMath math="T" /> を次の文の全体とする。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>どの元も、<InlineMath math="P_1, \dots, P_k" /> のちょうど一つを満たす。</li>
+                    <li><InlineMath math="E(x, y)" /> ならば、<InlineMath math="x" /> と <InlineMath math="y" /> は同じ色をもたない（各色 <InlineMath math="i" /> について <InlineMath math="\neg(P_i(x) \land P_i(y))" /> の全称閉包）。</li>
+                    <li><InlineMath math="G" /> の辺 <InlineMath math="\{u, v\}" /> ごとに <InlineMath math="E(c_u, c_v)" /></li>
+                </ul>
+                <p>有限部分集合に現れる頂点は有限個なので、その有限部分グラフの彩色がモデルを与える。コンパクト性定理により <InlineMath math="T" /> のモデル <InlineMath math="\mathcal{M}" /> がある。頂点 <InlineMath math="v" /> を、<InlineMath math="P_i(c_v)" /> が真となる色 <InlineMath math="i" /> で塗れば、<InlineMath math="G" /> の彩色になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">例を通して、内容を確認しましょう。</p>
+
+            <ContentBox type="example" title="Example 5.3-3 (平面グラフ)">
+                <p>四色定理は有限の平面グラフについて証明された。すべての有限部分グラフが平面的な無限グラフは、Theorem 5.3-4 により4色で彩色できる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">コンパクト性は、有限の場合の結果を無限の場合へ移す、強力な原理です。</p>
+
+            <ContentBox type="remark" title="名前の由来は位相空間のコンパクト性">
+                <p>「有限部分がすべて条件を満たせば全体も満たせる」という形は、位相空間の有限交叉性による特徴づけと同じです。実際、命題論理のコンパクト性は、付値の空間 <InlineMath math="\{\mathrm{T}, \mathrm{F}\}^{\mathbb{N}}" /> がチコノフの定理によりコンパクトであること（3-13 位相幾何学の前提となる一般位相の内容）から直接従います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li><strong>コンパクト性定理：</strong> 無限個の公理からなる理論が矛盾していない（モデルを持つ）ためには、その「どの有限部分を取り出しても矛盾していない」ことだけで十分である。</li>
-                    <li>この定理は完全性定理（証明が有限長であること）の直接的な帰結である。</li>
-                    <li>有限の世界で成り立つ性質を無限の世界に拡張するための、強力な証明の道具として代数や組合せ論などで広く使われる。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>有限部分がすべてモデルをもてば、理論全体がモデルをもつ。</li>
+                    <li>論理的帰結は、有限個の仮定から従う。</li>
+                    <li>いくらでも大きい有限モデルをもつ理論は、無限モデルをもつ。</li>
+                    <li>自然数と同じ文を満たすが同型でない超準モデルが存在する。</li>
                 </ul>
             </ContentBox>
         </section>

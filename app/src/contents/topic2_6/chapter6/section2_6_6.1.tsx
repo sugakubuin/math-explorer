@@ -134,7 +134,7 @@ export default function MatrixFormOfSystems() {
             <h2 className="text-2xl font-bold mt-8 mb-6">非斉次系と定数変化法</h2>
 
             <p>
-                非斉次系の特殊解も、§3.3 や §5.2 と同じく定数変化法で求められます。連立系では、基本解行列の逆行列を使うと公式がとても簡潔になります。
+                非斉次系の特殊解も、§3.3 や §5.3 と同じく定数変化法で求められます。連立系では、基本解行列の逆行列を使うと公式がとても簡潔になります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.1-3 (非斉次系の定数変化法)">

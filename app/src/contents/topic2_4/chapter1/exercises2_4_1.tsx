@@ -87,15 +87,22 @@ export default function Exercises2_4_Chapter1() {
                     <p><InlineMath math="A = \{\emptyset, \{\emptyset\}\}" /> とし、<InlineMath math="R_A = \{x \in A \mid x \notin x\}" /> とおく。<InlineMath math="R_A" /> を求め、<InlineMath math="R_A \notin A" /> であることを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\emptyset \notin \emptyset" /> である（空集合は元をもたない）。<InlineMath math="\{\emptyset\}" /> の唯一の元は <InlineMath math="\emptyset" /> で、<InlineMath math="\{\emptyset\} \neq \emptyset" /> なので <InlineMath math="\{\emptyset\} \notin \{\emptyset\}" /> である。よって <InlineMath math="A" /> のどちらの元も条件をみたし、<InlineMath math="R_A = A" /> である。</p>
-                        <p className="mt-2"><InlineMath math="A" /> の元は <InlineMath math="\emptyset" />（元が 0 個）と <InlineMath math="\{\emptyset\}" />（元が 1 個）であり、元を 2 個もつ <InlineMath math="R_A" /> はどちらとも等しくない。よって <InlineMath math="R_A \notin A" /> であり、Proposition 1.4-1 と合っている（Example 1.4-2）。</p>
+                        <p className="mt-2"><InlineMath math="A" /> の元は <InlineMath math="\emptyset" />（元が 0 個）と <InlineMath math="\{\emptyset\}" />（元が 1 個）であり、元を 2 個もつ <InlineMath math="R_A" /> はどちらとも等しくない。よって <InlineMath math="R_A \notin A" /> であり、Proposition 1.5-1 と合っている（Example 1.5-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+                <ExerciseProblem chapterId="1" number={8}>
+                    <p>正の整数 <InlineMath math="n" /> に対し、<InlineMath math="A_n" /> を <InlineMath math="n" /> の倍数である整数の全体とする。<InlineMath math="\displaystyle \limsup A_n" /> と <InlineMath math="\displaystyle \liminf A_n" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>整数 <InlineMath math="x \neq 0" /> は、絶対値が <InlineMath math="|x|" /> より大きい <InlineMath math="n" /> の倍数ではないので、有限個の <InlineMath math="A_n" /> にしか属さない。<InlineMath math="0" /> はすべての <InlineMath math="A_n" /> に属する。</p>
+                        <p>Proposition 1.4-1 より、<InlineMath math="\displaystyle \limsup A_n = \liminf A_n = \{ 0 \}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="1" number={8}>
+                <ExerciseProblem chapterId="1" number={9}>
                     <p>任意の集合 <InlineMath math="A, B" /> について、次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="A \subset B" /> であることと、<InlineMath math="\mathcal{P}(A) \subset \mathcal{P}(B)" /> であることは同値である。</p>
                     <p className="mt-2">(2) <InlineMath math="\mathcal{P}(A) \cap \mathcal{P}(B) = \mathcal{P}(A \cap B)" /> である。</p>
@@ -108,7 +115,7 @@ export default function Exercises2_4_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={9}>
+                <ExerciseProblem chapterId="1" number={10}>
                     <p>集合 <InlineMath math="A, B" /> の対称差を <InlineMath math="A \triangle B = (A \setminus B) \cup (B \setminus A)" /> と定める。次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="A \triangle B = (A \cup B) \setminus (A \cap B)" /></p>
                     <p className="mt-2">(2) <InlineMath math="(A \triangle B) \triangle C = A \triangle (B \triangle C)" /></p>
@@ -120,16 +127,25 @@ export default function Exercises2_4_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="1" number={10}>
+                <ExerciseProblem chapterId="1" number={11}>
                     <p>正則性公理（任意の空でない集合 <InlineMath math="X" /> は、<InlineMath math="X" /> と共通の元をもたない元 <InlineMath math="y \in X" /> をもつ）を仮定する。<InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> となる集合 <InlineMath math="x, y" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> と仮定し、<InlineMath math="X = \{x, y\}" /> を考える。対の公理（Axiom 1.5-3）より <InlineMath math="X" /> は集合で、空でない。</p>
                         <p className="mt-2">正則性公理（Axiom 1.5-7）より、<InlineMath math="X" /> の元で <InlineMath math="X" /> と共通の元をもたないものがある。しかし、<InlineMath math="x" /> については <InlineMath math="y \in x" /> かつ <InlineMath math="y \in X" /> なので <InlineMath math="x \cap X \neq \emptyset" /> である。<InlineMath math="y" /> については <InlineMath math="x \in y" /> かつ <InlineMath math="x \in X" /> なので <InlineMath math="y \cap X \neq \emptyset" /> である。どちらの元も条件をみたさず、矛盾する。</p>
-                        <p className="mt-2"><InlineMath math="x = y" /> の場合は <InlineMath math="x \in x" /> となり、これも Proposition 1.5-1 に反する。</p>
+                        <p className="mt-2"><InlineMath math="x = y" /> の場合は <InlineMath math="x \in x" /> となり、これも Proposition 1.6-1 に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+                <ExerciseProblem chapterId="1" number={12}>
+                    <p>集合列 <InlineMath math="(A_n)" />、<InlineMath math="(B_n)" /> に対して次の等式を証明せよ。</p>
+                    <BlockMath math="\begin{aligned} &\limsup (A_n \cup B_n) \\ &\quad = \limsup A_n \cup \limsup B_n \end{aligned}" />
+                    <ExerciseSolution>
+                        <p>Proposition 1.4-1 (1) を使う。<InlineMath math="x" /> が左辺に属するとは、<InlineMath math="x \in A_n \cup B_n" /> となる <InlineMath math="n" /> が無限に多いことである。そのような <InlineMath math="n" /> の集合は、<InlineMath math="x \in A_n" /> となる <InlineMath math="n" /> の集合と、<InlineMath math="x \in B_n" /> となる <InlineMath math="n" /> の集合の和集合である。</p>
+                        <p>2つの集合の和集合が無限集合であることは、少なくとも一方が無限集合であることと同値である。よって <InlineMath math="x" /> が左辺に属することと右辺に属することは同値である。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

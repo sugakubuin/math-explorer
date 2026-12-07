@@ -6,142 +6,115 @@ export default function TangentPlaneAndNormalVector() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                正則曲面の各点では、2つの独立した偏微分ベクトルによって「接平面」が定まります。接平面は、曲面を局所的に線形近似した最も重要な幾何学的対象です。この章では、接平面とその平面に垂直な「法ベクトル」を厳密に定義します。
+                曲線に接線があるように、曲面には接平面があります。この節では、曲面上の曲線の速度ベクトルとして接ベクトルを定め、それらの全体が、偏微分ベクトル <InlineMath math="\sigma_u, \sigma_v" /> の張る平面になることを示します。さらに、この平面に直交する単位法ベクトルを定義し、グラフや等位面での表示を求めます。以下、<InlineMath math="S" /> は正則曲面、<InlineMath math="\sigma: U \to S" /> は正則な局所座標とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">接平面と法ベクトル</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">接ベクトルと接平面</h2>
 
             <p className="leading-relaxed">
-                曲面上の点における接ベクトルの全体がなす2次元のベクトル空間を接平面として定義します。
+                曲面上を動く曲線の速度ベクトルを、接ベクトルと呼びます。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 2.2-1 (接平面)"
-            >
-                <p>
-                    正則曲面 <InlineMath math="S" /> のパラメータ表示 <InlineMath math="\mathbf{x}(u,v)" /> による点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> における<strong>接平面（tangent plane）</strong> <InlineMath math="T_p S" /> とは、その点における2つの偏微分ベクトル <InlineMath math="\mathbf{x}_u(u_0,v_0)" /> と <InlineMath math="\mathbf{x}_v(u_0,v_0)" /> によって張られる、<InlineMath math="\mathbb{R}^3" /> の2次元部分空間（原点を通る平面）のことである。
-                </p>
-                <p>
-                    幾何学的には、<InlineMath math="T_p S" /> は「曲面 <InlineMath math="S" /> 上にあり、点 <InlineMath math="p" /> を通るすべての曲線の、<InlineMath math="p" /> における接ベクトル全体」の集合に一致する。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-1 (接ベクトルと接平面)">
+                <p>点 <InlineMath math="p \in S" /> に対し、<InlineMath math="C^\infty" /> 級曲線 <InlineMath math="\gamma: (-\varepsilon, \varepsilon) \to S" /> で <InlineMath math="\gamma(0) = p" /> となるものの速度ベクトル <InlineMath math="\gamma'(0)" /> を、<InlineMath math="p" /> における<b>接ベクトル（tangent vector）</b>という。接ベクトル全体の集合を、<InlineMath math="p" /> における<b>接平面（tangent plane）</b>といい、<InlineMath math="T_pS" /> と書く。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-1 (球面の接ベクトル)">
+                <p>単位球面 <InlineMath math="S^2" /> 上の点 <InlineMath math="p = (0, 0, 1)" /> を通る曲線 <InlineMath math="\gamma(t) = (\sin t, 0, \cos t)" /> は、<InlineMath math="S^2" /> 上にあり、<InlineMath math="\gamma'(0) = (1, 0, 0)" /> は <InlineMath math="p" /> における接ベクトルである。同様に、<InlineMath math="(0, \sin t, \cos t)" /> から <InlineMath math="(0, 1, 0)" /> も接ベクトルである。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                接平面が定まれば、それに直交する方向（曲面から垂直に立ち上がる方向）も一意に（符号を除いて）定まります。
+                接ベクトルの全体は、2 つの偏微分ベクトルが張る平面になります。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 2.2-2 (単位法ベクトル)"
-            >
-                <p>
-                    点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> において、接平面 <InlineMath math="T_p S" /> に直交し、長さが 1 のベクトルを<strong>単位法ベクトル（unit normal vector）</strong>といい、<InlineMath math="\mathbf{N}(p)" /> で表す。
-                </p>
-                <p>
-                    外積を用いて、具体的に次のように計算できる。
-                    <BlockMath math="\mathbf{N}(p) = \frac{\mathbf{x}_u \times \mathbf{x}_v}{|\mathbf{x}_u \times \mathbf{x}_v|}" />
-                </p>
+            <ContentBox type="proposition" title={<span>Proposition 2.2-1 (<InlineMath math="T_pS" /> は <InlineMath math="\sigma_u, \sigma_v" /> が張る平面)</span>}>
+                <p><InlineMath math="p = \sigma(u_0, v_0)" /> とするとき、</p>
+                <BlockMath math="T_pS = \mathrm{span}\{\sigma_u(u_0, v_0),\ \sigma_v(u_0, v_0)\}" />
+                <p>が成り立つ。特に、<InlineMath math="T_pS" /> は 2 次元ベクトル空間である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                定義から直接、接平面と法ベクトルの関係が導かれます。
-            </p>
-
-            <ContentBox
-                type="proposition"
-                title="Proposition 2.2-1 (接平面の記述)"
-            >
-                <p>
-                    点 <InlineMath math="p" /> における接平面 <InlineMath math="T_p S" /> の任意のベクトル <InlineMath math="w" /> は、実数 <InlineMath math="a, b" /> を用いて
-                    <BlockMath math="w = a\mathbf{x}_u + b\mathbf{x}_v" />
-                    の形に一意に表される。
-                </p>
-                <p>
-                    また、接平面 <InlineMath math="T_p S" /> は単位法ベクトル <InlineMath math="\mathbf{N}(p)" /> に直交するベクトルの全体からなる平面と一致する。すなわち、
-                    <BlockMath math="w \in T_p S \iff w \cdot \mathbf{N}(p) = 0" />
-                    が成り立つ。
-                </p>
-            </ContentBox>
-
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    正則性の条件 <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v \neq \mathbf{0}" /> より、<InlineMath math="\mathbf{x}_u" /> と <InlineMath math="\mathbf{x}_v" /> は線形独立である。したがって、これらが張る空間は2次元のベクトル空間となり、任意の元はその線形結合 <InlineMath math="a\mathbf{x}_u + b\mathbf{x}_v" /> で一意に書ける。
-                </p>
-                <p>
-                    単位法ベクトル <InlineMath math="\mathbf{N}" /> は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v" /> と平行であるから、外積の性質より <InlineMath math="\mathbf{x}_u" /> および <InlineMath math="\mathbf{x}_v" /> の両方に直交する（<InlineMath math="\mathbf{x}_u \cdot \mathbf{N} = 0" />, <InlineMath math="\mathbf{x}_v \cdot \mathbf{N} = 0" />）。
-                </p>
-                <p>
-                    よって、任意の <InlineMath math="w = a\mathbf{x}_u + b\mathbf{x}_v \in T_p S" /> に対して
-                    <BlockMath math="w \cdot \mathbf{N} = (a\mathbf{x}_u + b\mathbf{x}_v) \cdot \mathbf{N} = a(\mathbf{x}_u \cdot \mathbf{N}) + b(\mathbf{x}_v \cdot \mathbf{N}) = 0" />
-                    となる。<InlineMath math="\mathbb{R}^3" /> において1つの非零ベクトルに直交する空間は2次元であるため、<InlineMath math="T_p S" /> と完全に一致する。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\gamma(t) = \sigma(u(t), v(t))" />（<InlineMath math="(u(0), v(0)) = (u_0, v_0)" />）とすると、連鎖律により、</p>
+                <BlockMath math="\gamma'(0) = u'(0)\,\sigma_u + v'(0)\,\sigma_v" />
+                <p>であるから、<InlineMath math="\gamma'(0) \in \mathrm{span}\{\sigma_u, \sigma_v\}" /> である。ただし、<InlineMath math="S" /> 上の任意の曲線は、<InlineMath math="\sigma" /> が同相写像であるから、この形に書ける（<InlineMath math="\sigma^{-1} \circ \gamma" /> が滑らかであることは、§2.3 の Theorem 2.3-1 と同様に示される）。</p>
+                <p className="mt-4">逆に、<InlineMath math="a\sigma_u + b\sigma_v" /> が与えられたとき、<InlineMath math="\gamma(t) = \sigma(u_0 + at, v_0 + bt)" /> は <InlineMath math="S" /> 上の曲線で、<InlineMath math="\gamma'(0) = a\sigma_u + b\sigma_v" /> である。<InlineMath math="\sigma_u, \sigma_v" /> は 1 次独立であるから、次元は <InlineMath math="2" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox
-                type="example"
-                title="Example 2.2-1 (球面の接平面と法ベクトル)"
-            >
-                <p>
-                    Example 2.1-1 で扱った半径 1 の球面上の点 <InlineMath math="p = \mathbf{x}(u_0, v_0)" /> について考える。
-                    外積は <InlineMath math="\mathbf{x}_u \times \mathbf{x}_v = (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u)" /> であり、そのノルムは <InlineMath math="\sin u" /> （<InlineMath math="u \in (0, \pi)" /> において）であった。
-                </p>
-                <p>
-                    これをノルムで割って単位法ベクトルを求めると、
-                    <BlockMath math="\begin{aligned} \mathbf{N}(p) &= \frac{1}{\sin u} (-\sin^2 u \cos v, -\sin^2 u \sin v, -\sin u \cos u) \\ &= (-\sin u \cos v, -\sin u \sin v, -\cos u) \end{aligned}" />
-                    となる。
-                </p>
-                <p>
-                    元の位置ベクトル <InlineMath math="p = (\sin u \cos v, \sin u \sin v, \cos u)" /> と比較すると、<InlineMath math="\mathbf{N}(p) = -p" /> であることがわかる。これは、<strong>原点を中心とする球面の単位法ベクトルが、常に原点方向（内向き）を向いている</strong>という直感的な事実と一致している。接平面はこの位置ベクトル <InlineMath math="p" /> に直交する平面となる。
-                </p>
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-2 (グラフの接平面)">
+                <p>グラフ <InlineMath math="z = f(u, v)" /> では、<InlineMath math="\sigma_u = (1, 0, f_u)" />、<InlineMath math="\sigma_v = (0, 1, f_v)" /> であるから、点 <InlineMath math="(u_0, v_0, f(u_0, v_0))" /> での接平面（原点を通る形）は、</p>
+                <BlockMath math="T_pS = \{(x, y, z) : z = f_u(u_0, v_0)\,x + f_v(u_0, v_0)\,y\}" />
+                <p>である。放物面 <InlineMath math="z = u^2 + v^2" /> の点 <InlineMath math="(1, 0, 1)" /> では、<InlineMath math="z = 2x" /> となる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">向きと法ベクトルの一致</h2>
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">単位法ベクトル</h2>
 
             <p className="leading-relaxed">
-                曲面の各点で単位法ベクトル <InlineMath math="\mathbf{N}" /> は「表」か「裏」かの2つの向きを選べます。この向きを曲面全体で矛盾なく（滑らかに）選べるかどうかは、曲面の位相的な性質に関わります。
+                接平面に直交する単位ベクトルを、曲面の向きを表すものとして用います。
             </p>
 
-            <ContentBox
-                type="definition"
-                title="Definition 2.2-3 (向き付け可能曲面)"
-            >
-                <p>
-                    曲面 <InlineMath math="S" /> が<strong>向き付け可能（orientable）</strong>であるとは、<InlineMath math="S" /> 上のすべての点で定義された、連続な単位法ベクトル場 <InlineMath math="\mathbf{N}(p)" /> が存在することをいう。
-                </p>
-                <p>
-                    このような <InlineMath math="\mathbf{N}" /> を一つ選んで固定することを「曲面に向きを与える」といい、向きが与えられた曲面を<strong>有向曲面（oriented surface）</strong>と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-2 (単位法ベクトル)">
+                <p>正則曲面片 <InlineMath math="\sigma(u, v)" /> に対し、</p>
+                <BlockMath math="N = \frac{\sigma_u \times \sigma_v}{|\sigma_u \times \sigma_v|}" />
+                <p>を、<b>単位法ベクトル（unit normal vector）</b>という。<InlineMath math="N" /> は <InlineMath math="T_pS" /> に直交する単位ベクトルである。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="パラメータ変換と法ベクトルの向き"
-            >
-                <p>
-                    球面やトーラスのように「内側」と「外側」が明確に分かれている曲面は向き付け可能です。一方、メビウスの帯やクラインの壺のように、表面をたどっていくといつの間にか裏面に出てしまうような曲面は、連続な法ベクトル場を作ることができないため「向き付け不可能」となります。
-                </p>
-                <p>
-                    法ベクトル <InlineMath math="\mathbf{N} = (\mathbf{x}_u \times \mathbf{x}_v)/|\dots|" /> の向きは、パラメータ <InlineMath math="(u,v)" /> の「並び順」に依存しています。もし <InlineMath math="u" /> と <InlineMath math="v" /> の役割を入れ替えると、外積の性質（<InlineMath math="\mathbf{x}_v \times \mathbf{x}_u = - \mathbf{x}_u \times \mathbf{x}_v" />）から、法ベクトルは完全に逆を向きます。
-                </p>
-                <p>
-                    次節で扱うパラメータ変換において、変換のヤコビアン（行列式）が正であればこの向きは保たれ、負であれば向きが反転します。
-                </p>
+            <ContentBox type="example" title="Example 2.2-3 (球面とグラフの単位法ベクトル)">
+                <p>半径 <InlineMath math="r" /> の球面の球面座標では、Example 2.1-2 により、</p>
+                <BlockMath math="N = (\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta) = \frac{1}{r}\,\sigma" />
+                <p>で、外向きの単位法ベクトルである。グラフ <InlineMath math="z = f(u, v)" /> では、</p>
+                <BlockMath math="N = \frac{(-f_u, -f_v, 1)}{\sqrt{1 + f_u^2 + f_v^2}}" />
+                <p>である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                等位面 <InlineMath math="F = c" /> では、法ベクトルを、局所座標を使わずに、勾配ベクトルから求められます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-2 (等位面の法ベクトル)">
+                <p><InlineMath math="S = F^{-1}(c)" />（<InlineMath math="\nabla F \ne 0" />）の点 <InlineMath math="p" /> で、単位法ベクトルは、</p>
+                <BlockMath math="N = \pm\frac{\nabla F(p)}{|\nabla F(p)|}" />
+                <p>で与えられる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="v \in T_pS" /> を、<InlineMath math="S" /> 上の曲線 <InlineMath math="\gamma" /> の速度ベクトル <InlineMath math="\gamma'(0)" /> とする。<InlineMath math="F(\gamma(t)) = c" /> を <InlineMath math="t = 0" /> で微分すると、連鎖律により <InlineMath math="\langle \nabla F(p), v \rangle = 0" /> を得る。したがって、<InlineMath math="\nabla F(p)" /> は <InlineMath math="T_pS" /> に直交する。<InlineMath math="T_pS" /> は 2 次元であるから、その直交補空間は 1 次元で、<InlineMath math="\nabla F(p) \ne 0" /> を単位化したものが、<InlineMath math="N" /> に符号を除いて一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                直前の結果を、具体例で確かめます。
+            </p>
+
+            <ContentBox type="example" title="Example 2.2-4 (楕円面の法ベクトル)">
+                <p>楕円面 <InlineMath math="F = x^2/a^2 + y^2/b^2 + z^2/c^2 = 1" /> の点 <InlineMath math="p = (a, 0, 0)" /> では、<InlineMath math="\nabla F = (2/a, 0, 0)" /> で、<InlineMath math="N = \pm(1, 0, 0)" /> である。点 <InlineMath math="p" /> を通る接平面は、平面 <InlineMath math="x = a" /> である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでの内容について、補足を述べます。
+            </p>
+
+            <ContentBox type="remark" title="法ベクトルの向きと向き付け可能性">
+                <p>単位法ベクトル <InlineMath math="N" /> は、局所座標のとり方で、符号が変わる場合があります（§2.3 で調べます）。曲面全体にわたって、連続な単位法ベクトル場がとれるとき、曲面は<b>向き付け可能</b>であるといいます。球面、トーラス、グラフ、等位面は向き付け可能ですが、メビウスの帯は、1 周すると法ベクトルが逆向きになるため、向き付け不可能です。第 4 章以降の第二基本形式や、第 7 章のガウス＝ボンネの定理では、向きを 1 つ選んで議論します（ガウス曲率は、向きの選び方によりません）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.2 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>接平面 <InlineMath math="T_p S" /> は、曲面上の点 <InlineMath math="p" /> における偏微分ベクトル <InlineMath math="\mathbf{x}_u, \mathbf{x}_v" /> によって張られる2次元部分空間である。</li>
-                    <li>接平面に直交する長さ 1 のベクトルを単位法ベクトル <InlineMath math="\mathbf{N}" /> という。</li>
-                    <li>曲面全体で連続的な単位法ベクトルを矛盾なく選べる曲面を、向き付け可能な曲面という。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>接平面 <InlineMath math="T_pS" /> は、<InlineMath math="\sigma_u, \sigma_v" /> が張る 2 次元ベクトル空間である（Proposition 2.2-1）。</li>
+                    <li>単位法ベクトルは <InlineMath math="N = \sigma_u \times \sigma_v/|\sigma_u \times \sigma_v|" /> で、グラフや等位面では具体的に書ける（Definition 2.2-2、Proposition 2.2-2）。</li>
+                    <li>法ベクトルの向きは、局所座標の選び方に依存しうる。</li>
                 </ul>
             </ContentBox>
         </section>

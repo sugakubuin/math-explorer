@@ -74,11 +74,19 @@ export default function Exercises2_1_Chapter11() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="11" number={8}>
+                    <p>2次形式 <InlineMath math="2x^2 + 2xy + 2y^2" /> の、条件 <InlineMath math="x^2 + y^2 = 1" /> のもとでの最大値と最小値を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>対応する実対称行列は、対角成分が <InlineMath math="2" />、非対角成分が <InlineMath math="1" /> の行列である。固有値は <InlineMath math="3, 1" /> である。</p>
+                        <p>条件 <InlineMath math="x^2 + y^2 = 1" /> のもとで2次形式の値はレイリー商に等しい。Theorem 11.5-1 より、最大値は <InlineMath math="3" />（<InlineMath math="x = y = 1/\sqrt{2}" />）、最小値は <InlineMath math="1" />（<InlineMath math="x = -y = 1/\sqrt{2}" />）である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="11" number={8}>
+                <ExerciseProblem chapterId="11" number={9}>
                     <p><InlineMath math="A = (a_{ij})" /> を <InlineMath math="n" /> 次実対称行列とし、固有値を重複度を込めて <InlineMath math="\lambda_1, \ldots, \lambda_n" /> とする。次を示せ。</p>
                     <p className="mt-2">(1) <InlineMath math="\displaystyle \sum_{i,j} a_{ij}^2 = \sum_{i=1}^n \lambda_i^2" /></p>
                     <p className="mt-2">(2) <InlineMath math="A^2 = O" /> ならば <InlineMath math="A = O" /> である。</p>
@@ -91,7 +99,7 @@ export default function Exercises2_1_Chapter11() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="11" number={9}>
+                <ExerciseProblem chapterId="11" number={10}>
                     <p><InlineMath math="A" /> を歪エルミート行列（<InlineMath math="A^* = -A" />）とする。<InlineMath math="A" /> の固有値は純虚数（実部が <InlineMath math="0" />）であることを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="A\boldsymbol{x} = \lambda\boldsymbol{x}" />、<InlineMath math="\boldsymbol{x} \neq \boldsymbol{0}" /> とする。<InlineMath math="\mathbb{C}^n" /> の標準内積は第 1 引数について線形、第 2 引数について共役線形である。随伴の定義と <InlineMath math="A^* = -A" /> より</p>
@@ -101,7 +109,7 @@ export default function Exercises2_1_Chapter11() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="11" number={10}>
+                <ExerciseProblem chapterId="11" number={11}>
                     <p><InlineMath math="A" /> を実対称行列とし、その固有値はすべて <InlineMath math="1" /> または <InlineMath math="-1" /> であるとする。このとき <InlineMath math="A" /> は直交行列であり、<InlineMath math="A^2 = I" /> をみたすことを示せ。</p>
                     <ExerciseSolution>
                         <p>スペクトル定理（Theorem 11.3-1）より、直交行列 <InlineMath math="Q" /> と対角行列 <InlineMath math="D" /> で <InlineMath math="A = QDQ^T" /> と書ける。<InlineMath math="D" /> の対角成分は <InlineMath math="\pm 1" /> なので <InlineMath math="D^2 = I" /> である。Proposition 11.3-1 より</p>
@@ -112,6 +120,15 @@ export default function Exercises2_1_Chapter11() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="11" number={12}>
+                    <p><InlineMath math="A, B" /> を <InlineMath math="n" /> 次エルミート行列とし、<InlineMath math="B - A" /> が半正定値であるとする。固有値を大きい順に並べるとき、すべての <InlineMath math="k" /> で <InlineMath math="\lambda_k(A) \leq \lambda_k(B)" /> が成り立つことを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="E = B - A" /> は半正定値なので、すべての <InlineMath math="\mathbf{x} \neq \mathbf{0}" /> で <InlineMath math="R_E(\mathbf{x}) \geq 0" /> である。よって <InlineMath math="R_B(\mathbf{x}) = R_A(\mathbf{x}) + R_E(\mathbf{x}) \geq R_A(\mathbf{x})" /> となる。</p>
+                        <p>したがって任意の <InlineMath math="k" /> 次元部分空間 <InlineMath math="S" /> で、<InlineMath math="R_B" /> の最小値は <InlineMath math="R_A" /> の最小値以上である。<InlineMath math="S" /> についての最大値をとると、Theorem 11.5-2 より <InlineMath math="\lambda_k(B) \geq \lambda_k(A)" /> を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

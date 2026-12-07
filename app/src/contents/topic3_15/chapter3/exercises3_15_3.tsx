@@ -2,69 +2,29 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_14_Chapter3() {
+export default function Exercises3_15_Chapter3() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="3" number={1}>
-                    <p>
-                        言語 <InlineMath math="\mathcal{L} = \{c, f, P\}" /> （<InlineMath math="c" /> は定数、<InlineMath math="f" /> は1引数関数、<InlineMath math="P" /> は1引数述語）の構造 <InlineMath math="\mathcal{M}" /> を以下のように定める。
-                    </p>
-                    <ul className="list-disc list-inside mt-2 space-y-1">
-                        <li>対象領域 <InlineMath math="M = \{1, 2, 3\}" /></li>
-                        <li><InlineMath math="c^\mathcal{M} = 1" /></li>
-                        <li><InlineMath math="f^\mathcal{M}(1)=2, f^\mathcal{M}(2)=3, f^\mathcal{M}(3)=1" /></li>
-                        <li><InlineMath math="P^\mathcal{M} = \{2, 3\}" /></li>
-                    </ul>
-                    <p className="mt-2">
-                        このとき、項 <InlineMath math="t \equiv f(f(c))" /> の解釈 <InlineMath math="t^\mathcal{M}" /> を計算せよ。
-                    </p>
+                    <p>言語 <InlineMath math="\mathcal{L}" /> の構造とは何かを述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            Definition 3.1-2 に基づき、内側から順に計算する。
-                        </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li><InlineMath math="c^\mathcal{M} = 1" /></li>
-                            <li><InlineMath math="f(c)^\mathcal{M} = f^\mathcal{M}(c^\mathcal{M}) = f^\mathcal{M}(1) = 2" /></li>
-                            <li><InlineMath math="f(f(c))^\mathcal{M} = f^\mathcal{M}(f(c)^\mathcal{M}) = f^\mathcal{M}(2) = 3" /></li>
-                        </ol>
-                        <p className="mt-2">
-                            したがって、<InlineMath math="t^\mathcal{M} = 3" /> である。
-                        </p>
+                        <p>空でない集合 <InlineMath math="M" />（対象領域）と、各定数記号への <InlineMath math="M" /> の元、各 <InlineMath math="n" /> 項関数記号への写像 <InlineMath math="M^n \to M" />、各 <InlineMath math="n" /> 項述語記号への <InlineMath math="M^n" /> の部分集合の指定の組である（Definition 3.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>
-                        前問（問題 3.1）と同じ構造 <InlineMath math="\mathcal{M}" /> において、付値 <InlineMath math="\sigma(x) = 2" /> とするとき、論理式 <InlineMath math="\varphi \equiv P(f(x))" /> が充足されるか（<InlineMath math="\mathcal{M}, \sigma \models \varphi" /> か）判定せよ。
-                    </p>
+                    <p><InlineMath math="\mathcal{M} \models \forall x\, \varphi[s]" /> の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            充足関係の定義（Definition 3.2-1）に従い計算する。
-                        </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li>項 <InlineMath math="f(x)" /> の解釈を求める。<InlineMath math="f(x)^{\mathcal{M},\sigma} = f^\mathcal{M}(\sigma(x)) = f^\mathcal{M}(2) = 3" />。</li>
-                            <li>述語 <InlineMath math="P" /> の解釈を確認する。<InlineMath math="P^\mathcal{M} = \{2, 3\}" />。</li>
-                            <li><InlineMath math="3 \in P^\mathcal{M}" /> であるため、<InlineMath math="\mathcal{M}, \sigma \models P(f(x))" /> は<strong>真（充足される）</strong>。</li>
-                        </ol>
+                        <p>対象領域のすべての元 <InlineMath math="a \in M" /> に対して、<InlineMath math="x" /> の値を <InlineMath math="a" /> に変えた割り当て <InlineMath math="s(x \mapsto a)" /> で <InlineMath math="\mathcal{M} \models \varphi[s(x \mapsto a)]" /> が成り立つことである（Definition 3.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={3}>
-                    <p>
-                        「文 <InlineMath math="\varphi" /> が充足可能（satisfiable）である」ことの定義を簡潔に述べよ。また、文 <InlineMath math="\exists x\,(x \neq x)" /> が充足可能ではない理由を説明せよ。
-                    </p>
+                    <p>理論 <InlineMath math="T" /> と文 <InlineMath math="\sigma" /> について、<InlineMath math="T \models \sigma" /> の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>定義：</strong><br />
-                            文 <InlineMath math="\varphi" /> を真にする（<InlineMath math="\mathcal{M} \models \varphi" /> となる）ような構造 <InlineMath math="\mathcal{M}" /> が少なくとも1つ存在するとき、<InlineMath math="\varphi" /> は充足可能であるという。
-                        </p>
-                        <p className="mt-4">
-                            <strong>充足可能でない理由：</strong><br />
-                            等号 <InlineMath math="=" /> は、いかなる構造においても対象領域の元としての「厳密な一致」として解釈される。したがって、どのような元 <InlineMath math="a" /> に対しても <InlineMath math="a = a" /> は常に真であり、<InlineMath math="a \neq a" /> は常に偽となる。
-                            このため、<InlineMath math="\exists x\,(x \neq x)" /> を真にするような構造（および付値）は存在し得ない。
-                        </p>
+                        <p><InlineMath math="T" /> のすべてのモデル、すなわち <InlineMath math="T" /> のすべての文を真にする構造で、<InlineMath math="\sigma" /> も真になることである（Definition 3.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -73,214 +33,89 @@ export default function Exercises3_14_Chapter3() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="3" number={4}>
-                    <p>
-                        対象領域を整数全体 <InlineMath math="\mathbb{Z}" /> とし、<InlineMath math="<" /> を通常の大小関係とする構造 <InlineMath math="\mathcal{M} = (\mathbb{Z}, <)" /> を考える。
-                        この構造において、次の文が真であるか偽であるか理由とともに答えよ。
-                    </p>
-                    <BlockMath math="\forall x\,\exists y\,(y < x \land \exists z\,(z < y))" />
+                    <p>次の3つの構造のうち、文 <InlineMath math="\forall x\, \forall y\, (x < y \to \exists z\, (x < z \land z < y))" /> が真になるものはどれか。<InlineMath math="(\mathbb{Z}, <)" />、<InlineMath math="(\mathbb{Q}, <)" />、<InlineMath math="(\{0\}, \emptyset)" /></p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>結論： 真（True）</strong>
-                        </p>
-                        <p className="mt-2">
-                            この文は「任意の整数 <InlineMath math="x" /> に対して、それより小さな整数 <InlineMath math="y" /> が存在し、さらにその <InlineMath math="y" /> より小さな整数 <InlineMath math="z" /> も存在する」という意味である。
-                        </p>
-                        <p className="mt-2">
-                            実際、任意の <InlineMath math="x" /> に対して <InlineMath math="y = x - 1" /> を選べば <InlineMath math="y < x" /> となり、さらにその <InlineMath math="y" /> に対して <InlineMath math="z = y - 1 = x - 2" /> を選べれば <InlineMath math="z < y" /> となる。
-                            整数全体の集合には最小元が存在せず、無限に小さな値をとり得るため、どのような <InlineMath math="x" /> に対してもこのような <InlineMath math="y, z" /> を（例えば <InlineMath math="x-1, x-2" /> として）常に見つけることができる。よって真である。
-                        </p>
+                        <p>この文は稠密性を表す。<InlineMath math="(\mathbb{Q}, <)" /> では <InlineMath math="z = (x + y)/2" /> がとれるので真である。<InlineMath math="(\mathbb{Z}, <)" /> では <InlineMath math="x = 0" />、<InlineMath math="y = 1" /> の間に整数がないので偽である。<InlineMath math="(\{0\}, \emptyset)" /> では <InlineMath math="x < y" /> が常に偽なので、含意は常に真となり、文は真である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={5}>
-                    <p>
-                        文 <InlineMath math="\varphi \equiv \exists x\,\exists y\,(x \neq y)" /> を考える。
-                    </p>
-                    <ol className="list-decimal list-inside space-y-1 mt-2">
-                        <li>この文が真となる構造の例を一つ挙げよ。</li>
-                        <li>この文が偽となる構造の例を一つ挙げよ。</li>
-                        <li>この文は「妥当式（valid formula）」か。</li>
-                    </ol>
+                    <p><InlineMath math="\mathcal{M} = (\mathbb{Z}/6\mathbb{Z}, 0, 1, +, \cdot)" /> で、文 <InlineMath math="\forall x\, (x \neq 0 \to \exists y\, (x \cdot y = 1))" /> の真偽を判定せよ。</p>
                     <ExerciseSolution>
-                        <ol className="list-decimal list-inside space-y-4 mt-2">
-                            <li>
-                                <strong>真となる構造：</strong> 対象領域に少なくとも2つの異なる要素を含む構造。
-                                例えば、<InlineMath math="M = \{0, 1\}" /> かつ他の記号の解釈は任意とする構造。
-                            </li>
-                            <li>
-                                <strong>偽となる構造：</strong> 対象領域に要素が1つしか存在しない構造。
-                                例えば、<InlineMath math="M = \{0\}" /> とする構造。このとき、どのような変数への割り当てを選んでも <InlineMath math="x" /> と <InlineMath math="y" /> は同じ元 <InlineMath math="0" /> を指すため、<InlineMath math="x \neq y" /> は常に偽となる。
-                            </li>
-                            <li>
-                                <strong>結論： 妥当式ではない。</strong>
-                                妥当式であるためには「すべての」構造において真でなければならないが、(2)のように偽となる構造（反例。要素が1つの世界）が存在するため、妥当式ではない（充足可能ではある）。
-                            </li>
-                        </ol>
+                        <p>偽である。<InlineMath math="x = 2" /> は <InlineMath math="0" /> でないが、<InlineMath math="2y" /> の値は <InlineMath math="0, 2, 4" /> のいずれかであり、<InlineMath math="1" /> にならない。したがって <InlineMath math="x = 2" /> のとき、<InlineMath math="\exists y\, (x \cdot y = 1)" /> は充足されない（Proposition 3.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={6}>
-                    <p>
-                        公理系 <InlineMath math="T = \{\forall x\,\forall y\,(x = y)\}" /> （すべての要素は等しい）と、結論 <InlineMath math="\varphi \equiv \forall x\,\forall y\,\forall z\,(x = y \land y = z)" /> を考える。
-                        このとき、<InlineMath math="T \models \varphi" /> が成り立つか判定し、理由を述べよ。
-                    </p>
+                    <p><InlineMath math="(\mathbb{N}, <)" /> と <InlineMath math="(\mathbb{Z}, <)" /> が同型でないことを、一方で真、他方で偽になる文を挙げて示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            <strong>結論： 成り立つ（<InlineMath math="T \models \varphi" /> は真）</strong>
-                        </p>
-                        <p className="mt-2">
-                            論理的帰結の定義（Definition 3.3-2）に基づき検討する。<InlineMath math="T" /> を満たすすべての構造 <InlineMath math="\mathcal{M}" /> において <InlineMath math="\varphi" /> が真になるかを考える。
-                        </p>
-                        <p className="mt-2">
-                            <InlineMath math="\mathcal{M} \models T" /> とすると、対象領域 <InlineMath math="M" /> の任意の2つの元は常に等しい。つまり、この構造の対象領域はただ一つの要素からなる集合（または空集合だが構造の定義により空でない）である。
-                        </p>
-                        <p className="mt-2">
-                            このとき、任意の 3つの元 <InlineMath math="a, b, c \in M" /> を取ってきても、領域には要素が1つしかないため必ず <InlineMath math="a=b" /> かつ <InlineMath math="b=c" /> が成り立つ。
-                            したがって、<InlineMath math="\varphi" /> もこの構造において必ず真となる。
-                            すべてのモデルにおいて仮定が真なら結論も真であるため、論理的帰結である。
-                        </p>
+                        <p>「最小元がある」を表す文 <InlineMath math="\exists x\, \forall y\, (x = y \lor x < y)" /> を考える。<InlineMath math="(\mathbb{N}, <)" /> では <InlineMath math="x = 0" /> により真、<InlineMath math="(\mathbb{Z}, <)" /> では偽である。同型な構造は同じ文を真にするので（Theorem 3.2-3）、両者は同型でない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={7}>
-                    <p>
-                        一般に、論理式 <InlineMath math="\forall x\,P(x) \land \forall x\,Q(x)" /> と <InlineMath math="\forall x\,(P(x) \land Q(x))" /> は論理的同値であるが、
-                        <InlineMath math="\exists x\,P(x) \land \exists x\,Q(x)" /> と <InlineMath math="\exists x\,(P(x) \land Q(x))" /> は同値ではない。
-                    </p>
-                    <p>
-                        後者が同値ではないことを示すために、前者が真で後者が偽となるような反例モデルを具体的に構成せよ。
-                    </p>
+                    <p><InlineMath math="\exists x\, (P(x) \to \forall y\, P(y))" /> が妥当式であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>
-                            対象領域を <InlineMath math="M = \{0, 1\}" /> とする構造 <InlineMath math="\mathcal{M}" /> を以下のように定義する。
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-1">
-                            <li><InlineMath math="P^\mathcal{M} = \{0\}" /></li>
-                            <li><InlineMath math="Q^\mathcal{M} = \{1\}" /></li>
-                        </ul>
-                        <p className="mt-2">
-                            このとき：
-                        </p>
-                        <ul className="list-disc list-inside mt-2 space-y-1">
-                            <li><InlineMath math="\exists x\,P(x)" /> は真（<InlineMath math="x=0" /> が存在する）であり、<InlineMath math="\exists x\,Q(x)" /> も真（<InlineMath math="x=1" /> が存在する）である。したがって、それらの連言である左辺は<strong>真</strong>である。</li>
-                            <li>一方、右辺 <InlineMath math="\exists x\,(P(x) \land Q(x))" /> が真となるには、<InlineMath math="P" /> と <InlineMath math="Q" /> の両方に属する共通の要素が必要だが、<InlineMath math="P^\mathcal{M} \cap Q^\mathcal{M} = \emptyset" /> であるため、そのような要素は存在しない。したがって右辺は<strong>偽</strong>である。</li>
-                        </ul>
-                        <p className="mt-2">
-                            一方の真偽が異なるモデルが存在するため、これらは論理的同値ではない。
-                        </p>
+                        <p>任意の構造 <InlineMath math="\mathcal{M}" /> をとる。すべての元が <InlineMath math="P^{\mathcal{M}}" /> に属する場合、<InlineMath math="\forall y\, P(y)" /> は真なので、どの <InlineMath math="x" /> でも含意は真である。属さない元 <InlineMath math="a" /> がある場合、<InlineMath math="x = a" /> とすると前件 <InlineMath math="P(x)" /> が偽なので含意は真である。対象領域は空でないので、いずれの場合も存在が成り立つ。これは「酒場の逆理」として知られる妥当式である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="3" number={8}>
+                    <p>文 <InlineMath math="\exists x\, P(x) \to \forall x\, \exists y\, R(x, y)" /> を冠頭標準形に直し、さらにスコーレム化せよ。</p>
+                    <ExerciseSolution>
+                        <p>後件の変数を付け替えて <InlineMath math="\exists z\, P(z) \to \forall x\, \exists y\, R(x, y)" /> とする。前件の <InlineMath math="\exists z" /> は外に出すと <InlineMath math="\forall z" /> になるので、次の冠頭形を得る（Theorem 3.4-1）。</p>
+                        <BlockMath math="\forall z\, \forall x\, \exists y\, (P(z) \to R(x, y))" />
+                        <p><InlineMath math="y" /> は <InlineMath math="z, x" /> の後にあるので、2変数関数記号 <InlineMath math="f" /> を使ってスコーレム化すると、次のようになる（Definition 3.4-2）。</p>
+                        <BlockMath math="\forall z\, \forall x\, (P(z) \to R(x, f(z, x)))" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="3" number={8}>
-                    <p>
-                        意味論（タルスキの定義）に基づき、以下の論理式が妥当式（valid formula）であることを証明せよ。
-                    </p>
-                    <BlockMath math="\models \forall x\,\forall y\,Q(x, y) \to \forall y\,\forall x\,Q(x, y)" />
-                    <ExerciseSolution>
-                        <p>
-                            任意の構造 <InlineMath math="\mathcal{M} = (M, \ldots)" /> および任意の付値 <InlineMath math="\sigma" /> を固定する。
-                            前件 <InlineMath math="\mathcal{M}, \sigma \models \forall x\,\forall y\,Q(x, y)" /> が真であると仮定し、このとき後件も真となることを示す。
-                        </p>
-                        <p className="mt-2">
-                            前件の充足条件（Definition 3.2-1）より、任意の <InlineMath math="a \in M" /> および任意の <InlineMath math="b \in M" /> に対して、
-                            <BlockMath math="\mathcal{M}, \sigma[x \mapsto a, y \mapsto b] \models Q(x, y)" />
-                            が成り立つ。これはすなわち、領域の任意の元のペア <InlineMath math="(a, b) \in M^2" /> が関係 <InlineMath math="Q^\mathcal{M}" /> に属していることを意味する。
-                        </p>
-                        <p className="mt-2">
-                            さて、後件 <InlineMath math="\forall y\,\forall x\,Q(x, y)" /> が充足されるための条件を考えると、それは任意の <InlineMath math="b' \in M" /> および任意の <InlineMath math="a' \in M" /> に対して、
-                            <BlockMath math="\mathcal{M}, \sigma[y \mapsto b', x \mapsto a'] \models Q(x, y)" />
-                            が成り立つことである。
-                        </p>
-                        <p className="mt-2">
-                            仮定より、領域の<strong>あらゆる</strong>ペアに対して関係が成り立っているため、当然順序を入れ替えた任意のペア <InlineMath math="(a', b')" /> に対しても <InlineMath math="Q^\mathcal{M}" /> は成立している。
-                            したがって後件も必ず充足される。
-                        </p>
-                        <p className="mt-2">
-                            いかなる構造・付値においても前件が真なら後件も真となるため、この含意式は妥当式である。
-                        </p>
-                        <p className="text-right"><InlineMath math="\square" /></p>
-                    </ExerciseSolution>
-                </ExerciseProblem>
-
                 <ExerciseProblem chapterId="3" number={9}>
-                    <p>
-                        公理系 <InlineMath math="T = \{\forall x\,\exists y\,P(x, y)\}" /> と結論 <InlineMath math="\varphi \equiv \exists y\,\forall x\,P(x, y)" /> について、
-                        <InlineMath math="T \not\models \varphi" /> であることを、反例モデルを具体的に構成することによって厳密に証明せよ。
-                    </p>
+                    <p>任意の論理式 <InlineMath math="\varphi(x, y)" /> に対して、<InlineMath math="\exists y\, \forall x\, \varphi \to \forall x\, \exists y\, \varphi" /> が妥当であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p>
-                            論理的帰結ではないことを示すには、<InlineMath math="T" /> を満たすが <InlineMath math="\varphi" /> を満たさない構造を一つ提示すればよい。
-                        </p>
-                        <p className="mt-2">
-                            構造 <InlineMath math="\mathcal{M}" /> を次のように定義する。
-                        </p>
-                        <ul className="list-disc list-inside mt-1 space-y-1">
-                            <li>対象領域 <InlineMath math="M = \{0, 1\}" /> （2つの要素からなる集合）</li>
-                            <li>関係 <InlineMath math="P^\mathcal{M} = \{(0, 0), (1, 1)\}" /> （すなわち等号関係 <InlineMath math="x=y" /> と解釈する）</li>
-                        </ul>
-                        <p className="mt-2">
-                            <strong>1. <InlineMath math="\mathcal{M} \models T" /> であることの確認：</strong><br />
-                            任意の <InlineMath math="x \in M" /> に対して、それと関係を持つ <InlineMath math="y" /> が存在すればよい。
-                            <InlineMath math="x=0" /> のときは <InlineMath math="y=0" />、<InlineMath math="x=1" /> のときは <InlineMath math="y=1" /> と選べば、いずれも <InlineMath math="(x, y) \in P^\mathcal{M}" /> を満たす。
-                            よって <InlineMath math="\forall x \exists y P(x, y)" /> は真である。
-                        </p>
-                        <p className="mt-2">
-                            <strong>2. <InlineMath math="\mathcal{M} \not\models \varphi" /> であることの確認：</strong><br />
-                            <InlineMath math="\exists y \forall x P(x, y)" /> が真となるには、すべての <InlineMath math="x" /> に対して共通して関係を持つような、単一の「万能な」 <InlineMath math="y" /> が存在しなければならない。
-                            <InlineMath math="y=0" /> とすると、<InlineMath math="x=1" /> のときに <InlineMath math="(1, 0) \notin P^\mathcal{M}" /> となり失敗する。
-                            <InlineMath math="y=1" /> とすると、<InlineMath math="x=0" /> のときに <InlineMath math="(0, 1) \notin P^\mathcal{M}" /> となり失敗する。
-                            候補となるすべての <InlineMath math="y" /> について条件を満たさないため、この文は偽である。
-                        </p>
-                        <p className="mt-2">
-                            以上より、仮定を真にしかつ結論を偽にする構造が存在したため、<InlineMath math="T \not\models \varphi" /> が示された。
-                        </p>
+                        <p>任意の構造 <InlineMath math="\mathcal{M}" /> と割り当て <InlineMath math="s" /> をとり、<InlineMath math="\exists y\, \forall x\, \varphi" /> が充足されるとする。Proposition 3.2-1 により、ある <InlineMath math="b \in M" /> があって、すべての <InlineMath math="a \in M" /> で <InlineMath math="\varphi" /> は <InlineMath math="s(y \mapsto b)(x \mapsto a)" /> で充足される。</p>
+                        <p>任意の <InlineMath math="a \in M" /> をとる。<InlineMath math="y" /> の値として同じ <InlineMath math="b" /> を選べば、<InlineMath math="\varphi" /> は <InlineMath math="s(x \mapsto a)(y \mapsto b)" /> で充足される。<InlineMath math="x" /> と <InlineMath math="y" /> が異なる変数なら、2つの割り当ては同じものである。<InlineMath math="x = y" /> の場合は、<InlineMath math="\exists y\, \forall x\, \varphi" /> も <InlineMath math="\forall x\, \exists y\, \varphi" /> も内側の量化子だけが効くので、それぞれ「すべての <InlineMath math="a" /> で充足」「ある <InlineMath math="a" /> で充足」となり、対象領域が空でないことから含意が成り立つ。よって <InlineMath math="\forall x\, \exists y\, \varphi" /> が充足される。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="3" number={10}>
-                    <p>
-                        等号原子式の充足の定義（Definition 3.2-1）および代入の定義（Definition 2.3-2）に基づき、以下の事実を証明せよ。<br />
-                        「構造 <InlineMath math="\mathcal{M}" />、付値 <InlineMath math="\sigma" />、および項 <InlineMath math="t" /> について、<InlineMath math="a = t^{\mathcal{M},\sigma}" /> であるとする。
-                        このとき、任意の論理式 <InlineMath math="\varphi(x)" /> に対して
-                        <InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models \varphi(x) \iff \mathcal{M}, \sigma \models \varphi(t)" />
-                        が成り立つ。
-                        ただし、<InlineMath math="t" /> は <InlineMath math="\varphi" /> において <InlineMath math="x" /> に対して自由であるとする。」
-                    </p>
+                    <p>有限な言語の有限な構造 <InlineMath math="\mathcal{M}" /> に対して、次の性質をもつ文 <InlineMath math="\sigma" /> が存在することを、言語が2項述語記号 <InlineMath math="R" /> だけの場合に証明せよ。「構造 <InlineMath math="\mathcal{N}" /> について、<InlineMath math="\mathcal{N} \models \sigma" /> と <InlineMath math="\mathcal{N} \cong \mathcal{M}" /> は同値である。」</p>
                     <ExerciseSolution>
-                        <p>
-                            この事実は「代入補題（Substitution Lemma）」として知られており、論理式の構成に関する帰納法で証明される。ここでは原子論理式のケースについて詳細を示す。
-                        </p>
-                        <p className="mt-2">
-                            <strong>原子論理式のケース：</strong> <InlineMath math="\varphi(x) \equiv P(x)" /> とする。
-                        </p>
-                        <ol className="list-decimal list-inside mt-2 space-y-2">
-                            <li>
-                                左辺 <InlineMath math="\mathcal{M}, \sigma[x \mapsto a] \models P(x)" /> が成り立つ条件は、
-                                <InlineMath math="x^{\mathcal{M}, \sigma[x \mapsto a]} \in P^\mathcal{M}" /> である。
-                                変数の解釈の定義より、これは <InlineMath math="\sigma[x \mapsto a](x) = a \in P^\mathcal{M}" /> と書き換えられる。
-                            </li>
-                            <li>
-                                右辺 <InlineMath math="\mathcal{M}, \sigma \models P(t)" /> が成り立つ条件は、
-                                <InlineMath math="t^{\mathcal{M}, \sigma} \in P^\mathcal{M}" /> である。
-                            </li>
-                        </ol>
-                        <p className="mt-2">
-                            問題の仮定により <InlineMath math="a = t^{\mathcal{M},\sigma}" /> であるから、<InlineMath math="a \in P^\mathcal{M}" /> と <InlineMath math="t^{\mathcal{M}, \sigma} \in P^\mathcal{M}" /> は全く同一の条件を述べている。
-                            したがって、原子論理式について同値性が成り立つ。
-                        </p>
-                        <p className="mt-2">
-                            論理結合子のケース（<InlineMath math="\neg, \land" /> など）は帰納法の仮定から直ちに示される。
-                            量子化子のケース（<InlineMath math="\forall y" /> など）については、代入の自由性条件により、<InlineMath math="x \neq y" /> かつ <InlineMath math="y" /> が項 <InlineMath math="t" /> に現れないことが保証されるため、付値の変更操作と代入操作が可換となり、同様に証明が完結する。
-                        </p>
+                        <p><InlineMath math="M = \{a_1, \dots, a_n\}" />（<InlineMath math="a_i" /> は互いに異なる）とする。次の条件を連言で結んだものを <InlineMath math="\theta(x_1, \dots, x_n)" /> とする。</p>
+                        <ul className="list-disc list-inside space-y-1">
+                            <li><InlineMath math="i \neq j" /> に対する <InlineMath math="x_i \neq x_j" /></li>
+                            <li><InlineMath math="\forall z\, (z = x_1 \lor \dots \lor z = x_n)" /></li>
+                            <li><InlineMath math="(a_i, a_j) \in R^{\mathcal{M}}" /> である組には <InlineMath math="R(x_i, x_j)" />、そうでない組には <InlineMath math="\neg R(x_i, x_j)" /></li>
+                        </ul>
+                        <p><InlineMath math="\sigma = \exists x_1 \cdots \exists x_n\, \theta" /> とする。<InlineMath math="x_i" /> に <InlineMath math="a_i" /> を割り当てれば <InlineMath math="\mathcal{M} \models \sigma" /> なので、<InlineMath math="\mathcal{N} \cong \mathcal{M}" /> ならば <InlineMath math="\mathcal{N} \models \sigma" /> である（Theorem 3.2-3）。</p>
+                        <p>逆に <InlineMath math="\mathcal{N} \models \sigma" /> とすると、<InlineMath math="\theta" /> を充足する <InlineMath math="b_1, \dots, b_n \in N" /> がある。第1・第2の条件により、<InlineMath math="h(a_i) = b_i" /> は全単射 <InlineMath math="M \to N" /> である。第3の条件により、<InlineMath math="h" /> は <InlineMath math="R" /> の解釈を保つ。よって <InlineMath math="h" /> は同型写像である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+                <ExerciseProblem chapterId="3" number={11}>
+                    <p><InlineMath math="\Gamma" /> を論理式の集合、<InlineMath math="\varphi" /> を論理式とし、変数 <InlineMath math="x" /> は <InlineMath math="\Gamma" /> のどの論理式でも自由でないとする。<InlineMath math="\Gamma \models \varphi" /> ならば <InlineMath math="\Gamma \models \forall x\, \varphi" /> であることを証明せよ。また、<InlineMath math="x" /> に関する条件を外すと成り立たない例を挙げて、それが反例であることを示せ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="\mathcal{M}, s" /> が <InlineMath math="\Gamma" /> を充足するとする。任意の <InlineMath math="a \in M" /> について、<InlineMath math="s(x \mapsto a)" /> は <InlineMath math="\Gamma" /> の各式の自由変数の上で <InlineMath math="s" /> と一致するので、一致の補題（Theorem 3.2-1）により <InlineMath math="\Gamma" /> を充足する。仮定から <InlineMath math="\varphi" /> は <InlineMath math="s(x \mapsto a)" /> で充足される。よって <InlineMath math="\mathcal{M} \models \forall x\, \varphi[s]" /> である。</p>
+                        <p>反例は <InlineMath math="\Gamma = \{P(x)\}" />、<InlineMath math="\varphi = P(x)" /> である。<InlineMath math="\Gamma \models \varphi" /> は成り立つ。しかし <InlineMath math="M = \{0, 1\}" />、<InlineMath math="P^{\mathcal{M}} = \{0\}" />、<InlineMath math="s(x) = 0" /> とすると、<InlineMath math="\Gamma" /> は充足されるが <InlineMath math="\forall x\, P(x)" /> は充足されない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
+
+
+                <ExerciseProblem chapterId="3" number={12}>
+                    <p>冠頭形の文 <InlineMath math="\sigma" /> とそのスコーレム標準形 <InlineMath math="\sigma^S" /> について、<InlineMath math="\sigma^S \models \sigma" /> が成り立つことを証明せよ。また、<InlineMath math="\sigma \models \sigma^S" /> が成り立たない例を与えよ。</p>
+                    <ExerciseSolution>
+                        <p>1回の置き換えについて示せば、帰納的に全体が従う。<InlineMath math="\mathcal{M} \models \forall \bar{x}\, \beta[f(\bar{x})/y]" /> とする。任意の <InlineMath math="\bar{a}" /> について、<InlineMath math="b = f^{\mathcal{M}}(\bar{a})" /> をとると、代入の補題より <InlineMath math="\beta" /> は <InlineMath math="\bar{x} = \bar{a}" />、<InlineMath math="y = b" /> で成り立つ。よって <InlineMath math="\mathcal{M} \models \forall \bar{x}\, \exists y\, \beta" /> である。</p>
+                        <p>逆の反例は <InlineMath math="\sigma = \exists y\, P(y)" />、<InlineMath math="\sigma^S = P(c)" /> である。対象領域を <InlineMath math="\{0, 1\}" />、<InlineMath math="P" /> を <InlineMath math="\{1\}" />、<InlineMath math="c" /> を <InlineMath math="0" /> と解釈する構造は、<InlineMath math="\sigma" /> を満たすが <InlineMath math="\sigma^S" /> を満たさない。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

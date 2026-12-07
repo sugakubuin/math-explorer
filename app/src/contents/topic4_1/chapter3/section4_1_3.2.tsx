@@ -2,154 +2,126 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function OperatorNormAndProperties() {
+export default function OperatorNorm() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で有界な線形作用素は入力ベクトルを定数倍までにしか引き伸ばさないことを見ました。この「最大の伸び率」は作用素の特性を端的に表す量であり、これ自体が一つのノルムとしての要件を満たすことを本節で確認します。さらに、有界線形作用素たちをひとまとめにした空間の完備性についても解説します。
-            </p>
+            <p className="leading-relaxed">前節で、有界作用素は <InlineMath math="\|Tx\| \le C\|x\|" /> を満たすことを見ました。このような定数 <InlineMath math="C" /> のうち最小のものが、作用素の大きさになります。本節では、有界作用素全体がノルム空間になり、値の空間が完備ならバナッハ空間になることを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">作用素ノルムの定義</h2>
-
-            <p>
-                有界線形作用素 <InlineMath math="T" /> によってベクトルの長さが最大で何倍になるか、その上限を取ったものを作用素ノルムと定義します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">作用素ノルム</h2>
+            <p className="leading-relaxed">作用素の大きさは、ベクトルを最大で何倍に引き伸ばすかで測ります。</p>
 
             <ContentBox type="definition" title="Definition 3.2-1 (作用素ノルム)">
-                <p>
-                    <InlineMath math="X, Y" /> をノルム空間、<InlineMath math="T : X \to Y" /> を有界線形作用素とする。<InlineMath math="T" /> の<b>作用素ノルム（operator norm）</b> <InlineMath math="\|T\|" /> を、以下のいずれかの同値な式で定義する。
-                </p>
-                <div className="space-y-4 my-4">
-                    <BlockMath math="\|T\| = \sup_{\|x\| \leq 1} \|Tx\|" />
-                    <BlockMath math="\|T\| = \sup_{\|x\| = 1} \|Tx\|" />
-                    <BlockMath math="\|T\| = \sup_{x \neq 0} \frac{\|Tx\|}{\|x\|}" />
-                </div>
+                <p><InlineMath math="X" /> から <InlineMath math="Y" /> への有界線形作用素全体を <InlineMath math="B(X,Y)" />（<InlineMath math="\mathcal{L}(X,Y)" /> とも書く）とし、<InlineMath math="B(X,X)" /> を <InlineMath math="B(X)" /> と書く。<InlineMath math="T \in B(X,Y)" /> の<b>作用素ノルム（operator norm）</b>を</p>
+                <BlockMath math="\|T\| = \sup_{x \ne 0} \frac{\|Tx\|}{\|x\|}" />
+                <p>と定める。<InlineMath math="X = \{0\}" /> のときは <InlineMath math="\|T\| = 0" /> とする。</p>
             </ContentBox>
 
-            <p>
-                この「作用素ノルム」という名称の通り、この書き方は本当にノルムの3公理（正定値性、スカラー倍の性質、三角不等式）を満たしています。
-            </p>
+            <ContentBox type="example" title="Example 3.2-1 (対角作用素)">
+                <p>有界数列 <InlineMath math="a = (a_n)" /> に対し <InlineMath math="D_a x = (a_n x_n)" /> を <InlineMath math="\ell^2" /> 上で定める。<InlineMath math="\|D_a x\|_2 \le \|a\|_\infty \|x\|_2" /> より <InlineMath math="\|D_a\| \le \|a\|_\infty" /> である。また <InlineMath math="\|D_a e_n\|_2 = |a_n|" /> なので <InlineMath math="\displaystyle \|D_a\| \ge \sup_n |a_n|" /> となる。したがって <InlineMath math="\|D_a\| = \|a\|_\infty" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義の上限は、単位球や単位球面の上で計算してもかまいません。</p>
 
-            <ContentBox type="proposition" title="Proposition 3.2-1">
-                <p>
-                    定義された作用素ノルム <InlineMath math="\|\cdot\|" /> は、有界線形作用素のなすベクトル空間においてノルムの公理を満たす。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.2-1 (作用素ノルムの表示)">
+                <p><InlineMath math="X \ne \{0\}" /> と <InlineMath math="T \in B(X,Y)" /> に対して、次が成り立つ。</p>
+                <BlockMath math="\|T\| = \sup_{\|x\| = 1}\|Tx\| = \sup_{\|x\| \le 1}\|Tx\|" />
+                <p>また <InlineMath math="\|T\|" /> は <InlineMath math="\|Tx\| \le C\|x\|" /> がすべての <InlineMath math="x" /> で成り立つ最小の <InlineMath math="C" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    正定値性やスカラー倍の性質は上限の性質から自明に従うため、最も重要な三角不等式のみ確認する。
-                </p>
-                <p>
-                    <InlineMath math="T, S" /> をともに <InlineMath math="X" /> から <InlineMath math="Y" /> への有界線形作用素とする。任意の <InlineMath math="x \in X" />（<InlineMath math="\|x\| \leq 1" />）に対して、<InlineMath math="Y" /> 内の通常の三角不等式を用いると、
-                </p>
-                <BlockMath math="\|(T + S)x\| = \|Tx + Sx\| \leq \|Tx\| + \|Sx\|" />
-                <p>
-                    ここで、<InlineMath math="\|Tx\|" /> や <InlineMath math="\|Sx\|" /> はそれぞれの作用素ノルム以下（<InlineMath math="\|Tx\| \leq \|T\| \|x\| \leq \|T\|" />）であるから、
-                </p>
-                <BlockMath math="\|(T + S)x\| \leq \|T\| + \|S\|" />
-                <p>
-                    となる。左辺はすべての <InlineMath math="\|x\| \leq 1" /> について成り立つため、左辺の上限をとっても不等式は保たれ、
-                </p>
-                <BlockMath math="\|T + S\| \leq \|T\| + \|S\|" />
-                <p>
-                    が得られる。
-                </p>
+                <p>斉次性より <InlineMath math="\|Tx\|/\|x\| = \|T(x/\|x\|)\|" /> なので、第1の上限は <InlineMath math="\|T\|" /> に等しい。<InlineMath math="0 < \|x\| \le 1" /> ならば <InlineMath math="\|Tx\| \le \|Tx\|/\|x\|" /> なので、第2の上限は <InlineMath math="\|T\|" /> 以下であり、球面は球に含まれるので <InlineMath math="\|T\|" /> 以上である。最後の主張は上限の定義そのものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">上限は、達成されるとは限りません。</p>
 
-            <ContentBox type="example" title={<span>Example 3.2-1 (<InlineMath math="2 \times 2" /> 行列の作用素ノルム)</span>}>
-                <p>
-                    <InlineMath math="\ell^2" /> 空間（あるいは単に <InlineMath math="\mathbb{R}^2" /> 上のユークリッドノルム）からそれ自身への線形写像として、行列 <InlineMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}" /> を考える。
-                </p>
-                <p>
-                    ベクトル <InlineMath math="x = (x_1, x_2)" /> に対して <InlineMath math="Ax = (x_1, 2x_2)" /> である。単位球 <InlineMath math="\|x\|^2 = x_1^2 + x_2^2 \leq 1" /> における <InlineMath math="\|Ax\|^2" /> の値を評価すると、
-                </p>
-                <BlockMath math="\|Ax\|^2 = x_1^2 + 4x_2^2 \leq x_1^2 + x_2^2 + 3x_2^2 \leq 1 + 3(1) = 4" />
-                <p>
-                    となるため、ルートをとって <InlineMath math="\|Ax\| \leq 2" /> であることがわかる。実際に <InlineMath math="x = (0, 1)" /> （ノルム <InlineMath math="1" />）のとき <InlineMath math="\|Ax\| = \|(0, 2)\| = 2" /> となり上限が達成されるため、作用素ノルムは <InlineMath math="\|A\| = 2" /> となる。
-                </p>
+            <ContentBox type="example" title="Example 3.2-2 (達成されないノルム)">
+                <p><InlineMath math="a_n = 1 - 1/n" /> の対角作用素は <InlineMath math="\|D_a\| = 1" /> である。しかし <InlineMath math="x \ne 0" /> ならば <InlineMath math="\displaystyle \|D_a x\|_2^2 = \sum a_n^2 |x_n|^2 < \|x\|_2^2" /> なので、<InlineMath math="\|D_a x\| = \|x\|" /> となる <InlineMath math="x \ne 0" /> はない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="B(X,Y)" /> の完備性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">作用素の空間と積</h2>
+            <p className="leading-relaxed">作用素どうしは和とスカラー倍ができるので、<InlineMath math="B(X,Y)" /> はベクトル空間です。作用素ノルムはこの上のノルムになります。</p>
 
-            <p>
-                作用素ノルムの定義により、有界線形作用素の全体はそれ自身が一つの巨大なノルム空間をなすことがわかりました。ここからはこの空間全体の位相・完備性について議論します。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 3.2-2 (<InlineMath math="B(X,Y)" />)</span>}>
-                <p>
-                    ノルム空間 <InlineMath math="X" /> からノルム空間 <InlineMath math="Y" /> への有界線形作用素全体の集合を <b><InlineMath math="B(X,Y)" /></b> と表記する。これは通常の和とスカラー倍、および作用素ノルムに関してノルム空間となる。
-                </p>
-            </ContentBox>
-
-            <p>
-                この新しく作った空間 <InlineMath math="B(X,Y)" /> の完備性について、極めて強力な定理が成り立ちます。<InlineMath math="B(X,Y)" /> の完備性は、実は出力側の空間 <InlineMath math="Y" /> の完備性のみに依存するのです。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 3.2-1 (<InlineMath math="B(X,Y)" /> の完備性)</span>}>
-                <p>
-                    <InlineMath math="Y" /> がバナッハ空間（完備なノルム空間）であるならば、<InlineMath math="X" /> が完備であるか否かに関わらず、作用素空間 <InlineMath math="B(X,Y)" /> はバナッハ空間である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.2-1 (作用素の空間の完備性)">
+                <p><InlineMath math="B(X,Y)" /> は作用素ノルムに関してノルム空間である。<InlineMath math="Y" /> がバナッハ空間ならば、<InlineMath math="B(X,Y)" /> もバナッハ空間である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="(T_n)" /> を <InlineMath math="B(X,Y)" /> のコーシー列とする。<InlineMath math="m,n" /> が大きいとき作用素ノルムで <InlineMath math="\|T_m - T_n\| \to 0" /> となる。
-                </p>
-                <p>
-                    任意の固定した <InlineMath math="x \in X" /> について、出力側の空間 <InlineMath math="Y" /> での点列 <InlineMath math="(T_n x)" /> を評価すると、
-                </p>
-                <BlockMath math="\|T_m x - T_n x\| \leq \|T_m - T_n\| \|x\|" />
-                <p>
-                    となるため、<InlineMath math="(T_n x)" /> は <InlineMath math="Y" /> におけるコーシー列となる。<InlineMath math="Y" /> はバナッハ空間であるから、各 <InlineMath math="x" /> について極限 <InlineMath math="y = \lim_{n \to \infty} T_n x" /> が一意に存在する。この極限を <InlineMath math="Tx = y" /> と定義することで、新しい写像 <InlineMath math="T : X \to Y" /> が構成できる。
-                </p>
-                <p>
-                    次に <InlineMath math="T" /> の線形性であるが、極限の線形性から <InlineMath math="T(\alpha x + \beta z) = \alpha Tx + \beta Tz" /> が直ちに従う。
-                </p>
-                <p>
-                    次に <InlineMath math="T" /> の有界性を示す。<InlineMath math="(T_n)" /> はノルム空間でのコーシー列なのでノルム自体が有界であり、ある定数 <InlineMath math="K" /> に対してすべての <InlineMath math="n" /> で <InlineMath math="\|T_n\| \leq K" /> となる。すると、任意に固定した <InlineMath math="x \in X" /> について
-                </p>
-                <BlockMath math="\|Tx\| = \lim_{n \to \infty} \|T_n x\| \leq \lim_{n \to \infty} \|T_n\| \|x\| \leq K \|x\|" />
-                <p>
-                    となり、<InlineMath math="T" /> は有界（<InlineMath math="T \in B(X,Y)" />）であることが示される。
-                </p>
-                <p>
-                    最後に <InlineMath math="T_n \to T" /> が作用素ノルムの意味で（一様に）収束することを示す。<InlineMath math="m, n \geq N" /> のとき <InlineMath math="\|T_m - T_n\| < \varepsilon" /> とすると、任意の <InlineMath math="x" /> に対して <InlineMath math="\|T_m x - T_n x\| \leq \varepsilon \|x\|" /> である。<InlineMath math="m \to \infty" /> とすると <InlineMath math="T_m x \to Tx" /> なので <InlineMath math="\|Tx - T_n x\| \leq \varepsilon \|x\|" />。上限を取れば <InlineMath math="\|T - T_n\| \leq \varepsilon" /> となり、ノルム収束が証明された。
-                </p>
+                <p>正定値性と斉次性は定義から従う。三角不等式は <InlineMath math="\|(S+T)x\| \le (\|S\| + \|T\|)\|x\|" /> による。</p>
+                <p><InlineMath math="Y" /> を完備とし、<InlineMath math="(T_n)" /> を <InlineMath math="B(X,Y)" /> のコーシー列とする。<InlineMath math="\|T_m x - T_n x\| \le \|T_m - T_n\|\,\|x\|" /> より <InlineMath math="(T_n x)" /> は収束するので、<InlineMath math="\displaystyle Tx = \lim T_n x" /> とおく。<InlineMath math="T" /> は線形である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="m,n \ge N" /> で <InlineMath math="\|T_m - T_n\| \le \varepsilon" /> とする。<InlineMath math="\|x\| \le 1" /> のとき <InlineMath math="\|T_m x - T_n x\| \le \varepsilon" /> で <InlineMath math="m \to \infty" /> とすると <InlineMath math="\|Tx - T_n x\| \le \varepsilon" /> となる。よって <InlineMath math="T - T_n" /> は有界で <InlineMath math="T \in B(X,Y)" /> であり、<InlineMath math="\|T - T_n\| \le \varepsilon" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">とくに <InlineMath math="Y = \mathbb{K}" /> とすると、有界線形汎関数の空間 <InlineMath math="X^* = B(X, \mathbb{K})" /> は、<InlineMath math="X" /> が完備でなくてもバナッハ空間です。これは Chapter 5 の主役になります。合成については次の評価が基本です。</p>
 
-            <ContentBox type="example" title={<span>Example 3.2-2 (<InlineMath math="B(X,Y)" /> が完備とならない例)</span>}>
-                <p>
-                    逆に <InlineMath math="Y" /> が完備でない場合、<InlineMath math="X" /> が完備であっても <InlineMath math="B(X,Y)" /> が完備にならないことがある。
-                </p>
-                <p>
-                    例えば、<InlineMath math="X = \mathbb{R}" /> （完備）とし、<InlineMath math="Y" /> を有限個の非ゼロ項しか持たない数列の空間（非完備）とする。<InlineMath math="X \to Y" /> の有界線形作用素は、各実数 <InlineMath math="r" /> に数列 <InlineMath math="ry_0" /> （<InlineMath math="y_0 \in Y" />）を対応させるもののみである。ここで <InlineMath math="(T_n)" /> を特定の無限数列（例：<InlineMath math="1/n!" /> の列）に各項ごとに収束していくような作用素の列とすると、これはコーシー列になるが、極限の作用素の像が <InlineMath math="Y" /> をはみ出すため <InlineMath math="B(X,Y)" /> 内には収束しない。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.2-2 (合成のノルム)">
+                <p><InlineMath math="S \in B(Y,Z)" />、<InlineMath math="T \in B(X,Y)" /> に対して <InlineMath math="ST \in B(X,Z)" /> であり、次が成り立つ。</p>
+                <BlockMath math="\|ST\| \le \|S\|\,\|T\|" />
             </ContentBox>
 
-            <ContentBox type="remark" title="双対空間のバナッハ性">
-                <p>
-                    Theorem 3.2-1 において、特に行き先の空間 <InlineMath math="Y" /> としてスカラー体 <InlineMath math="\mathbb{K}" /> （実数全体または複素数全体）を選ぶとどうなるでしょうか。<InlineMath math="\mathbb{K}" /> は自明にバナッハ空間（完備）です。</p>
-                <p>
-                    したがって、関数解析における最重要オブジェクトである「連続線形汎関数の全体」すなわち<b>双対空間（dual space）</b> <InlineMath math="X^* = B(X, \mathbb{K})" /> は、<b>元の空間 <InlineMath math="X" /> が完備であろうとなかろうと、常にバナッハ空間になる</b>という驚くべき結論が得られます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\|STx\| \le \|S\|\,\|Tx\| \le \|S\|\,\|T\|\,\|x\|" /> による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">この不等式は、等号になるとは限りません。</p>
+
+            <ContentBox type="example" title="Example 3.2-3 (不等号が真になる例)">
+                <p><InlineMath math="\mathbb{K}^2" /> の行列 <InlineMath math="N" /> を <InlineMath math="N(x_1, x_2) = (x_2, 0)" /> で定めると <InlineMath math="\|N\| = 1" /> だが、<InlineMath math="N^2 = 0" /> なので <InlineMath math="\|N^2\| = 0 < \|N\|^2" /> である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ノイマン級数</h2>
+            <p className="leading-relaxed"><InlineMath math="B(X)" /> では積と極限が使えるので、べき級数が定義できます。最も重要なのが等比級数です。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.2-2 (ノイマン級数)">
+                <p><InlineMath math="X" /> をバナッハ空間、<InlineMath math="T \in B(X)" /> を <InlineMath math="\|T\| < 1" /> とする。このとき <InlineMath math="I - T" /> は全単射で、逆作用素は有界であり、</p>
+                <BlockMath math="(I - T)^{-1} = \sum_{n=0}^\infty T^n" />
+                <p>が成り立つ。また</p>
+                <BlockMath math="\|(I - T)^{-1}\| \le 1/(1 - \|T\|)" />
+                <p>である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\|T^n\| \le \|T\|^n" /> なので級数は絶対収束し、<InlineMath math="B(X)" /> の完備性（Theorem 3.2-1、Theorem 2.1-1）から <InlineMath math="\displaystyle S = \sum T^n" /> が定まる。部分和 <InlineMath math="S_N" /> は</p>
+                <BlockMath math="(I - T)S_N = S_N(I - T) = I - T^{N+1}" />
+                <p>を満たし、<InlineMath math="\|T^{N+1}\| \to 0" /> である。<InlineMath math="N \to \infty" /> とすると <InlineMath math="(I-T)S = S(I-T) = I" /> となる。ノルムの評価は <InlineMath math="\displaystyle \sum \|T\|^n = 1/(1 - \|T\|)" /> による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この定理から、可逆性が小さな摂動で失われないことがわかります。</p>
+
+            <ContentBox type="corollary" title="Corollary 3.2-1 (可逆作用素の全体は開集合)">
+                <p><InlineMath math="X, Y" /> をバナッハ空間とする。全単射で逆も有界な <InlineMath math="T \in B(X,Y)" /> 全体は、<InlineMath math="B(X,Y)" /> の開集合である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T" /> がそのような作用素で <InlineMath math="\|S - T\| < 1/\|T^{-1}\|" /> とする。<InlineMath math="S = T(I - T^{-1}(T - S))" /> であり、<InlineMath math="\|T^{-1}(T - S)\| < 1" /> なので、Theorem 3.2-2 より括弧の中は有界な逆をもつ。したがって <InlineMath math="S" /> も有界な逆をもつ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この系は、後の章で何度も使います。</p>
+
+            <ContentBox type="remark" title="摂動論の出発点">
+                <p>Corollary 3.2-1 は、解ける方程式を少し変えてもやはり解ける、という安定性を述べています。Chapter 10 のスペクトル理論では、この事実がスペクトルが閉集合であることの証明になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>作用素ノルムは有界線形作用素の「最大伸び率」を表し、それ自体がノルムの公理（三角不等式など）を満たす。</li>
-                    <li>有界線形作用素をすべて集めた空間 <InlineMath math="B(X,Y)" /> は、行き先の空間 <InlineMath math="Y" /> がバナッハ空間であれば、自動的にバナッハ空間となる（Theorem 3.2-1）。</li>
-                    <li>特に <InlineMath math="Y" /> をスカラー体とした場合、双対空間 <InlineMath math="X^*" /> は常にバナッハ空間となるため、非常に頑強で扱いやすい解析の舞台を提供する。</li>
+                    <li>作用素ノルムは <InlineMath math="\|Tx\| \le C\|x\|" /> の最小の定数である（Proposition 3.2-1）。</li>
+                    <li><InlineMath math="Y" /> が完備なら <InlineMath math="B(X,Y)" /> はバナッハ空間である（Theorem 3.2-1）。</li>
+                    <li>合成は <InlineMath math="\|ST\| \le \|S\|\,\|T\|" /> を満たす。</li>
+                    <li><InlineMath math="\|T\| < 1" /> なら <InlineMath math="I - T" /> はノイマン級数で逆がとれる（Theorem 3.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

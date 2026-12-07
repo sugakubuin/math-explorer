@@ -34,10 +34,10 @@ export default function Exercises2_6_Chapter5() {
                 <ExerciseProblem chapterId="5" number={3}>
                     <p>初期値問題のグリーン関数の定義を述べよ。また、方程式 <InlineMath math="y'' = r(x)" /> のグリーン関数を求め、<InlineMath math="y(0) = y'(0) = 0" /> をみたす解の積分表示を書け。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="y'' + p(x)y' + q(x)y = 0" /> の基本解系 <InlineMath math="\{\phi_1, \phi_2\}" /> とロンスキアン <InlineMath math="W" /> を用いて、<InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = \frac{\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t)}{W(t)}" />、<InlineMath math="t > x" /> で <InlineMath math="G(x, t) = 0" /> と定めた関数を、初期値問題のグリーン関数という（Definition 5.3-1）。</p>
+                        <p><InlineMath math="y'' + p(x)y' + q(x)y = 0" /> の基本解系 <InlineMath math="\{\phi_1, \phi_2\}" /> とロンスキアン <InlineMath math="W" /> を用いて、<InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = \frac{\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t)}{W(t)}" />、<InlineMath math="t > x" /> で <InlineMath math="G(x, t) = 0" /> と定めた関数を、初期値問題のグリーン関数という（Definition 5.4-1）。</p>
                         <p className="mt-2"><InlineMath math="y'' = 0" /> の基本解系として <InlineMath math="\phi_1 = 1" />、<InlineMath math="\phi_2 = x" /> をとると <InlineMath math="W = 1" /> である。よって <InlineMath math="t \leq x" /> で</p>
                         <BlockMath math="G(x, t) = 1 \cdot x - 1 \cdot t = x - t" />
-                        <p className="mt-2">である。Theorem 5.3-1 より、<InlineMath math="x \geq 0" /> で</p>
+                        <p className="mt-2">である。Theorem 5.4-1 より、<InlineMath math="x \geq 0" /> で</p>
                         <BlockMath math="y(x) = \int_0^x (x - t)\,r(t)\,dt" />
                         <p className="mt-2">が求める解である。</p>
                     </ExerciseSolution>
@@ -76,7 +76,7 @@ export default function Exercises2_6_Chapter5() {
                     <ExerciseSolution>
                         <p>斉次方程式の基本解系は <InlineMath math="\phi_1 = e^x" />、<InlineMath math="\phi_2 = xe^x" /> であり（Theorem 4.2-2）、ロンスキアンは</p>
                         <BlockMath math="W = \det\begin{pmatrix} e^x & xe^x \\ e^x & (x + 1)e^x \end{pmatrix} = e^{2x}" />
-                        <p className="mt-2">である。<InlineMath math="q = e^x/x" /> として、Theorem 5.2-1 の <InlineMath math="W_1" />、<InlineMath math="W_2" /> は</p>
+                        <p className="mt-2">である。<InlineMath math="q = e^x/x" /> として、Theorem 5.3-1 の <InlineMath math="W_1" />、<InlineMath math="W_2" /> は</p>
                         <BlockMath math="W_1 = \det\begin{pmatrix} 0 & xe^x \\ q & (x + 1)e^x \end{pmatrix} = -e^{2x}, \quad W_2 = \det\begin{pmatrix} e^x & 0 \\ e^x & q \end{pmatrix} = \frac{e^{2x}}{x}" />
                         <p className="mt-2">である。<InlineMath math="v_1' = W_1/W = -1" />、<InlineMath math="v_2' = W_2/W = 1/x" /> より <InlineMath math="v_1 = -x" />、<InlineMath math="v_2 = \ln x" /> ととれ、特殊解は <InlineMath math="y_p = -xe^x + xe^x\ln x" /> である。第1項は斉次方程式の解なので、一般解は</p>
                         <BlockMath math="y = (c_1 + c_2x)e^x + xe^x\ln x" />
@@ -87,19 +87,27 @@ export default function Exercises2_6_Chapter5() {
                 <ExerciseProblem chapterId="5" number={7}>
                     <p>方程式 <InlineMath math="y'' + 3y' + 2y = r(x)" /> のグリーン関数を求めよ。また、それを用いて <InlineMath math="r(x) = 1" />、<InlineMath math="y(0) = y'(0) = 0" /> の解を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="g" /> を <InlineMath math="y'' + 3y' + 2y = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。特性根は <InlineMath math="-1, -2" /> なので <InlineMath math="g = c_1e^{-x} + c_2e^{-2x}" /> とおくと、<InlineMath math="c_1 + c_2 = 0" />、<InlineMath math="-c_1 - 2c_2 = 1" /> より <InlineMath math="c_1 = 1" />、<InlineMath math="c_2 = -1" /> であり、<InlineMath math="g(x) = e^{-x} - e^{-2x}" /> である。Proposition 5.3-1 より、<InlineMath math="t \leq x" /> で</p>
+                        <p><InlineMath math="g" /> を <InlineMath math="y'' + 3y' + 2y = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。特性根は <InlineMath math="-1, -2" /> なので <InlineMath math="g = c_1e^{-x} + c_2e^{-2x}" /> とおくと、<InlineMath math="c_1 + c_2 = 0" />、<InlineMath math="-c_1 - 2c_2 = 1" /> より <InlineMath math="c_1 = 1" />、<InlineMath math="c_2 = -1" /> であり、<InlineMath math="g(x) = e^{-x} - e^{-2x}" /> である。Proposition 5.4-1 より、<InlineMath math="t \leq x" /> で</p>
                         <BlockMath math="G(x, t) = g(x - t) = e^{-(x - t)} - e^{-2(x - t)}" />
-                        <p className="mt-2">である。Theorem 5.3-1 より</p>
+                        <p className="mt-2">である。Theorem 5.4-1 より</p>
                         <BlockMath math="\begin{aligned} y(x) &= \int_0^x\bigl(e^{-(x - t)} - e^{-2(x - t)}\bigr)dt \\ &= (1 - e^{-x}) - \frac{1 - e^{-2x}}{2} \\ &= \frac{1}{2} - e^{-x} + \frac{1}{2}e^{-2x} \end{aligned}" />
                         <p className="mt-2">である。検算すると、<InlineMath math="y' = e^{-x} - e^{-2x}" />、<InlineMath math="y'' = -e^{-x} + 2e^{-2x}" /> より <InlineMath math="y'' + 3y' + 2y = 1" /> であり、<InlineMath math="y(0) = y'(0) = 0" /> をみたす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>微分演算子法を用いて、<InlineMath math="y'' - 4y' + 4y = e^{2x}" /> の特殊解を1つ求めよ。</p>
+                    <ExerciseSolution>
+                        <p><InlineMath math="P(t) = (t - 2)^2" /> なので、<InlineMath math="\alpha = 2" />、<InlineMath math="m = 2" />、<InlineMath math="Q = 1" /> である。Theorem 5.2-1 より、次は特殊解である。</p>
+                        <BlockMath math="y = \frac{x^2 e^{2x}}{2}" />
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="5" number={8}>
+                <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="p" /> を実数係数の多項式、<InlineMath math="\mu" /> を実数とし、<InlineMath math="p(\mu) = 0" />、<InlineMath math="p'(\mu) \neq 0" /> とする（<InlineMath math="\mu" /> は単根）。このとき</p>
                     <BlockMath math="y_p = \frac{xe^{\mu x}}{p'(\mu)}" />
                     <p className="mt-2">は <InlineMath math="p(D)y = e^{\mu x}" /> の特殊解であることを示せ。</p>
@@ -115,8 +123,8 @@ export default function Exercises2_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={9}>
-                    <p><InlineMath math="p" />、<InlineMath math="q" /> を定数とし、<InlineMath math="g" /> を <InlineMath math="y'' + py' + qy = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。初期値問題のグリーン関数について、<InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = g(x - t)" /> が成り立つことを示せ。（Proposition 5.3-1）</p>
+                <ExerciseProblem chapterId="5" number={10}>
+                    <p><InlineMath math="p" />、<InlineMath math="q" /> を定数とし、<InlineMath math="g" /> を <InlineMath math="y'' + py' + qy = 0" />、<InlineMath math="g(0) = 0" />、<InlineMath math="g'(0) = 1" /> の解とする。初期値問題のグリーン関数について、<InlineMath math="t \leq x" /> で <InlineMath math="G(x, t) = g(x - t)" /> が成り立つことを示せ。（Proposition 5.4-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\{\phi_1, \phi_2\}" /> を基本解系、<InlineMath math="W" /> をそのロンスキアンとし、<InlineMath math="t" /> を固定する。<InlineMath math="u(x) = G(x, t) = \frac{\phi_1(t)\phi_2(x) - \phi_1(x)\phi_2(t)}{W(t)}" /> は <InlineMath math="\phi_1" />、<InlineMath math="\phi_2" /> の定数係数の線形結合なので、Theorem 3.1-1 より斉次方程式の解である。また</p>
                         <BlockMath math="\begin{aligned} u(t) &= \frac{\phi_1(t)\phi_2(t) - \phi_1(t)\phi_2(t)}{W(t)} = 0, \\ u'(t) &= \frac{\phi_1(t)\phi_2'(t) - \phi_1'(t)\phi_2(t)}{W(t)} = 1 \end{aligned}" />
@@ -126,7 +134,7 @@ export default function Exercises2_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={10}>
+                <ExerciseProblem chapterId="5" number={11}>
                     <p><InlineMath math="\omega > 0" /> とする。次を示せ。</p>
                     <p className="mt-2">(1) 初期値問題 <InlineMath math="y'' + \omega^2y = \cos\omega x" />、<InlineMath math="y(0) = y'(0) = 0" /> の解は <InlineMath math="y = \frac{x\sin\omega x}{2\omega}" /> であり、有界でない。</p>
                     <p className="mt-2">(2) <InlineMath math="\nu > 0" />、<InlineMath math="\nu \neq \omega" /> ならば、<InlineMath math="y'' + \omega^2y = \cos\nu x" /> のすべての解は <InlineMath math="\mathbb{R}" /> 上で有界である。</p>
@@ -143,6 +151,16 @@ export default function Exercises2_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={12}>
+                    <p><InlineMath math="P(i \omega) \neq 0" />（<InlineMath math="\omega" /> は実数、<InlineMath math="P" /> は実係数多項式）とする。<InlineMath math="P(D) y = \cos \omega x" /> は次の形の解をもつことを証明せよ。ここで <InlineMath math="P(i\omega) = \rho e^{i\theta}" />（<InlineMath math="\rho > 0" />）である。</p>
+                    <BlockMath math="y = \frac{1}{\rho} \cos (\omega x - \theta)" />
+                    <ExerciseSolution>
+                        <p>Theorem 5.2-1 を <InlineMath math="\alpha = i\omega" />、<InlineMath math="m = 0" /> で使うと、<InlineMath math="z = e^{i\omega x} / P(i\omega)" /> は <InlineMath math="P(D) z = e^{i \omega x}" /> の解である。</p>
+                        <p><InlineMath math="P" /> は実係数なので、実部をとる操作は <InlineMath math="P(D)" /> と交換する。よって <InlineMath math="y = \mathrm{Re}\, z" /> は <InlineMath math="P(D) y = \cos \omega x" /> を満たす。極形式を代入すると <InlineMath math="z = e^{i(\omega x - \theta)} / \rho" /> なので、実部は主張の式になる。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

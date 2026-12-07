@@ -95,11 +95,20 @@ export default function Exercises3_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={8}>
+                    <p>質量 <InlineMath math="m" /> の粒子が一定の力 <InlineMath math="-mg" /> を受けるとき、<InlineMath math="H = p^2/(2m) + mgq" /> である。ハミルトン＝ヤコビ方程式を書き、<InlineMath math="S = R(q) - \alpha t" /> とおいて <InlineMath math="R'(q)" /> を求めよ。</p>
+                    <ExerciseSolution>
+                        <p>Definition 5.4-2 より、方程式は次のようになる。</p>
+                        <BlockMath math="S_t + \frac{S_q^2}{2m} + mgq = 0" />
+                        <p><InlineMath math="S = R(q) - \alpha t" /> を代入すると <InlineMath math="R'^2/(2m) + mgq = \alpha" /> となる。よって <InlineMath math="R'(q) = \pm \sqrt{2m (\alpha - mgq)}" /> である。</p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
 
-                <ExerciseProblem chapterId="5" number={8}>
+                <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="f, g, h" /> を <InlineMath math="(u, p)" /> の <InlineMath math="C^2" /> 級関数とする。ポアソン括弧についてヤコビ恒等式</p>
                     <BlockMath math="\{f, \{g, h\}\} + \{g, \{h, f\}\} + \{h, \{f, g\}\} = 0" />
                     <p>を証明せよ。さらに、<InlineMath math="H(u, p)" /> が <InlineMath math="C^2" /> 級で、<InlineMath math="C^2" /> 級関数 <InlineMath math="f, g" /> が正準方程式の保存量（<InlineMath math="\{f, H\} = \{g, H\} = 0" />）ならば、<InlineMath math="\{f, g\}" /> も <InlineMath math="\{\{f, g\}, H\} = 0" /> を満たすことを示せ。</p>
@@ -118,7 +127,7 @@ export default function Exercises3_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={9}>
+                <ExerciseProblem chapterId="5" number={10}>
                     <p><InlineMath math="F \in C^2(\mathbb{R})" /> は <InlineMath math="F'' > 0" /> を満たし、<InlineMath math="F'" /> は <InlineMath math="\mathbb{R}" /> から開区間 <InlineMath math="I" /> への全単射であるとする。<InlineMath math="F" /> のルジャンドル変換を <InlineMath math="H(p) = p\psi(p) - F(\psi(p))" />（<InlineMath math="\psi" /> は <InlineMath math="F'" /> の逆関数、<InlineMath math="p \in I" />）とする。次を証明せよ。</p>
                     <p>(1) すべての <InlineMath math="p \in I" /> で <InlineMath math="H(p) = \max_{q \in \mathbb{R}}\big(pq - F(q)\big)" /> であり、最大値をとる <InlineMath math="q" /> は <InlineMath math="\psi(p)" /> だけである。</p>
                     <p>(2) すべての <InlineMath math="q \in \mathbb{R}" />、<InlineMath math="p \in I" /> で <InlineMath math="pq \le F(q) + H(p)" /> が成り立ち、等号は <InlineMath math="p = F'(q)" /> のときに限る。</p>
@@ -135,7 +144,7 @@ export default function Exercises3_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
-                <ExerciseProblem chapterId="5" number={10}>
+                <ExerciseProblem chapterId="5" number={11}>
                     <p><InlineMath math="m > 0" /> とし、<InlineMath math="V \in C^1(\mathbb{R})" /> は <InlineMath math="|u| \to \infty" /> で <InlineMath math="V(u) \to \infty" /> を満たすとする。<InlineMath math="H = \frac{p^2}{2m} + V(u)" /> の正準方程式の解 <InlineMath math="(u(x), p(x))" /> が区間 <InlineMath math="J" /> 上で定義されているとき、<InlineMath math="(u, p)" /> は <InlineMath math="J" /> 上で有界であることを証明せよ。また、その上界を初期値 <InlineMath math="(u(x_0), p(x_0))" /> で決まる量で与えよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（エネルギー保存）</b> <InlineMath math="H" /> は <InlineMath math="x" /> を含まないので、Corollary 5.2-1 から <InlineMath math="J" /> 上で</p>
@@ -151,6 +160,17 @@ export default function Exercises3_6_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
 
+
+                <ExerciseProblem chapterId="5" number={12}>
+                    <p><InlineMath math="W(q, P) = q P + \varepsilon G(q, P)" /> を母関数とする変換について、<InlineMath math="\varepsilon" /> の1次の範囲で <InlineMath math="Q - q = \varepsilon\, G_p" />、<InlineMath math="P - p = -\varepsilon\, G_q" /> となることを示せ。ここで <InlineMath math="G_p, G_q" /> は <InlineMath math="(q, p)" /> での値とする。</p>
+                    <ExerciseSolution>
+                        <p>Definition 5.4-1 より次が成り立つ。</p>
+                        <BlockMath math="\begin{aligned} p &= P + \varepsilon G_q(q, P), \\ Q &= q + \varepsilon G_P(q, P) \end{aligned}" />
+                        <p>第1式より <InlineMath math="P = p + O(\varepsilon)" /> である。<InlineMath math="G" /> は <InlineMath math="C^2" /> 級なので、<InlineMath math="G_q(q, P) = G_q(q, p) + O(\varepsilon)" />、<InlineMath math="G_P(q, P) = G_P(q, p) + O(\varepsilon)" /> となる。</p>
+                        <p>代入すると <InlineMath math="P - p = -\varepsilon G_q(q, p) + O(\varepsilon^2)" />、<InlineMath math="Q - q = \varepsilon G_p(q, p) + O(\varepsilon^2)" /> を得る。</p>
+                        <p className="text-right"><InlineMath math="\square" /></p>
+                    </ExerciseSolution>
+                </ExerciseProblem>
             </ExerciseCategory>
         </div>
     );

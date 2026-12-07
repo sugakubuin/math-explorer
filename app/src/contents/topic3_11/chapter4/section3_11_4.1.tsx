@@ -14,7 +14,7 @@ export default function WedgeProduct() {
             <h2 className="text-2xl font-bold mt-8 mb-6">交代多重線形写像</h2>
 
             <p className="leading-relaxed">
-                行列式は、<InlineMath math="2" /> つの列が等しければ <InlineMath math="0" /> になります（1-1 §4.4）。この性質を一般の多重線形写像の言葉で述べます。
+                行列式は、<InlineMath math="2" /> つの列が等しければ <InlineMath math="0" /> になります（1-1 §4.5）。この性質を一般の多重線形写像の言葉で述べます。
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-1 (交代多重線形写像)">

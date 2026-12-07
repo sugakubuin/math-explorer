@@ -5,188 +5,112 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function CauchySchwarzAndParallelogram() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で導入した内積空間において、最も基本的な不等式と等式を紹介します。これらは内積とそこから誘導されるノルムの関係を特徴づける極めて重要な結果です。
-            </p>
+            <p className="leading-relaxed">内積空間の基本不等式がコーシー＝シュワルツの不等式です。これにより内積はノルムを定め、内積空間はノルム空間になります。では、どんなノルムが内積から来るのでしょうか。その答えが平行四辺形法則です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー-シュワルツの不等式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">コーシー＝シュワルツの不等式</h2>
+            <p className="leading-relaxed">2つのベクトルの内積は、長さの積を超えません。「角度の余弦は絶対値が1以下」ということの一般化です。</p>
 
-            <p>
-                内積空間において常に成り立つ強力な不等式がコーシー-シュワルツの不等式です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 6.2-1 (コーシー-シュワルツの不等式)">
-                <p>
-                    内積空間 <InlineMath math="V" /> の任意の元 <InlineMath math="x, y \in V" /> に対して、次が成り立つ。
-                </p>
-                <BlockMath math="|\langle x, y \rangle| \leq \|x\| \|y\|" />
-                <p>
-                    等号が成立するための必要十分条件は、<InlineMath math="x" /> と <InlineMath math="y" /> が線形従属（すなわち、一方が他方の定数倍）であることである。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.2-1 (コーシー＝シュワルツの不等式)">
+                <p>内積空間の任意の <InlineMath math="x, y" /> に対して</p>
+                <BlockMath math="|\langle x, y\rangle| \le \|x\|\,\|y\|" />
+                <p>が成り立つ。等号は <InlineMath math="x, y" /> が1次従属のときに限る。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="y = 0" /> の場合は両辺が <InlineMath math="0" /> となり自明に成り立つ。以下、<InlineMath math="y \neq 0" /> とする。<br/>
-                    任意のスカラー <InlineMath math="t \in \mathbb{K}" /> に対して、内積の正定値性より <InlineMath math="\|x - ty\|^2 \geq 0" /> である。これを展開すると、
-                </p>
-                <BlockMath math="\begin{aligned} 0 \leq \langle x - ty, x - ty \rangle &= \|x\|^2 - t\langle y, x \rangle - \bar{t}\langle x, y \rangle + |t|^2\|y\|^2 \end{aligned}" />
-                <p>
-                    ここで、<InlineMath math="t = \frac{\langle x, y \rangle}{\|y\|^2}" /> を代入する。
-                </p>
-                <BlockMath math="\begin{aligned} 0 &\leq \|x\|^2 - \frac{\langle x, y \rangle \langle y, x \rangle}{\|y\|^2} - \frac{\overline{\langle x, y \rangle} \langle x, y \rangle}{\|y\|^2} + \frac{|\langle x, y \rangle|^2}{\|y\|^4}\|y\|^2 \\ &= \|x\|^2 - \frac{|\langle x, y \rangle|^2}{\|y\|^2} - \frac{|\langle x, y \rangle|^2}{\|y\|^2} + \frac{|\langle x, y \rangle|^2}{\|y\|^2} \\ &= \|x\|^2 - \frac{|\langle x, y \rangle|^2}{\|y\|^2} \end{aligned}" />
-                <p>
-                    これを整理すると <InlineMath math="|\langle x, y \rangle|^2 \leq \|x\|^2 \|y\|^2" /> となり、平方根をとることで所望の不等式を得る。<br/>
-                    等号成立条件は <InlineMath math="\|x - ty\|^2 = 0" />、すなわち <InlineMath math="x = ty" />（線形従属）となることである。
-                </p>
+                <p><InlineMath math="y = 0" /> なら両辺は <InlineMath math="0" /> である。<InlineMath math="y \ne 0" /> とし、<InlineMath math="\lambda = \langle x, y\rangle / \|y\|^2" /> とおく。<InlineMath math="z = x - \lambda y" /> は <InlineMath math="\langle z, y\rangle = 0" /> を満たすので、ピタゴラスの定理（Corollary 6.1-1）より</p>
+                <BlockMath math="\|x\|^2 = \|z\|^2 + |\lambda|^2 \|y\|^2" />
+                <p>である。したがって <InlineMath math="\|x\|^2 \ge |\lambda|^2\|y\|^2 = |\langle x,y\rangle|^2/\|y\|^2" /> となる。等号は <InlineMath math="z = 0" />、すなわち <InlineMath math="x = \lambda y" /> のときに限る。逆に1次従属なら等号が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この不等式から、内積がノルムを定め、しかも連続であることが従います。</p>
 
-            <ContentBox type="example" title="Example 6.2-1">
-                <p>
-                    空間 <InlineMath math="\ell^2" /> における具体的な確認を行う。<br/>
-                    ベクトル <InlineMath math="x = (1, 1/2, 0, \ldots)" /> と <InlineMath math="y = (1, 0, 0, \ldots)" /> を考える。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\langle x, y \rangle = 1\cdot 1 + \frac{1}{2}\cdot 0 + 0 = 1" /></li>
-                    <li><InlineMath math="\|x\| = \sqrt{1^2 + (1/2)^2} = \sqrt{5/4}" /></li>
-                    <li><InlineMath math="\|y\| = \sqrt{1^2} = 1" /></li>
-                </ul>
-                <p>
-                    不等式に当てはめると、<InlineMath math="1 \leq \sqrt{5/4} \cdot 1" /> となり、確かに成立していることが確認できる。
-                </p>
-            </ContentBox>
-
-            <p>
-                この不等式を用いることで、内積から誘導される「長さ」が、文字通りノルムの公理（特に三角不等式）を満たすことが証明できます。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 6.2-1">
-                <p>
-                    内積空間 <InlineMath math="V" /> において、<InlineMath math="\|x\| = \sqrt{\langle x, x \rangle}" /> で定義される関数は三角不等式を満たす。すなわち、内積空間はノルム空間である。
-                </p>
+            <ContentBox type="corollary" title="Corollary 6.2-1 (内積が定めるノルムと連続性)">
+                <p><InlineMath math="\|x\| = \sqrt{\langle x,x\rangle}" /> はノルムである。また内積は連続で、<InlineMath math="x_n \to x" />、<InlineMath math="y_n \to y" /> ならば</p>
+                <BlockMath math="\langle x_n, y_n\rangle \to \langle x, y\rangle" />
+                <p>となる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    任意の <InlineMath math="x, y \in V" /> に対して、<InlineMath math="\|x+y\|^2" /> を計算する。
-                </p>
-                <BlockMath math="\begin{aligned} \|x+y\|^2 &= \langle x+y, x+y \rangle \\ &= \|x\|^2 + \langle x, y \rangle + \langle y, x \rangle + \|y\|^2 \\ &= \|x\|^2 + 2\mathrm{Re}\langle x, y \rangle + \|y\|^2 \end{aligned}" />
-                <p>
-                    ここで、<InlineMath math="\mathrm{Re}\langle x, y \rangle \leq |\langle x, y \rangle|" /> と Theorem 6.2-1（コーシー-シュワルツの不等式）を用いると、
-                </p>
-                <BlockMath math="\begin{aligned} \|x+y\|^2 &\leq \|x\|^2 + 2|\langle x, y \rangle| + \|y\|^2 \\ &\leq \|x\|^2 + 2\|x\|\|y\| + \|y\|^2 \\ &= (\|x\| + \|y\|)^2 \end{aligned}" />
-                <p>
-                    両辺の平方根をとれば、<InlineMath math="\|x+y\| \leq \|x\| + \|y\|" /> を得る。正定値性と斉次性は内積の公理から直ちに従うため、これはノルムとなる。
-                </p>
+                <p>三角不等式は Proposition 6.1-1 と Theorem 6.2-1 より <InlineMath math="\|x+y\|^2 \le (\|x\| + \|y\|)^2" /> となる。他の公理は内積の公理から従う。連続性は</p>
+                <BlockMath math="\begin{aligned} &|\langle x_n, y_n\rangle - \langle x, y\rangle| \\ &\quad \le \|x_n - x\|\,\|y_n\| + \|x\|\,\|y_n - y\| \end{aligned}" />
+                <p>と <InlineMath math="\|y_n\|" /> の有界性による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
+            </ContentBox>
+            <p className="leading-relaxed">不等式の使い方を、積分の例で確かめておきます。</p>
+
+            <ContentBox type="example" title="Example 6.2-1 (積分の不等式)">
+                <p><InlineMath math="f \in L^2(0,1)" /> に対し、<InlineMath math="g = 1" /> との内積にコーシー＝シュワルツの不等式を使うと</p>
+                <BlockMath math="\Bigl|\int_0^1 f\,dt\Bigr|^2 \le \int_0^1 |f|^2\,dt" />
+                <p>を得る。等号は <InlineMath math="f" /> が定数のときに限る。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">平行四辺形法則</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">平行四辺形法則と偏極恒等式</h2>
+            <p className="leading-relaxed">平行四辺形の2本の対角線の長さの2乗の和は、4辺の長さの2乗の和に等しい。この初等幾何の事実が、内積をもつノルムの特徴になります。</p>
 
-            <p>
-                前段落で内積空間がノルム空間になることを見ました。それでは、逆に「あるノルムが与えられたとき、それが内積から誘導されたものか？」を判定する基準はあるのでしょうか。その基準となるのが<b>平行四辺形法則（parallelogram law）</b>です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 6.2-2 (平行四辺形法則)">
-                <p>
-                    内積空間 <InlineMath math="V" /> の任意の元 <InlineMath math="x, y \in V" /> に対して、次が成り立つ。
-                </p>
-                <BlockMath math="\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2" />
+            <ContentBox type="theorem" title="Theorem 6.2-2 (平行四辺形法則と偏極恒等式)">
+                <p>内積空間では次の<b>平行四辺形法則（parallelogram law）</b>が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\|x+y\|^2 + \|x-y\|^2 \\ &\quad = 2\|x\|^2 + 2\|y\|^2 \end{aligned}" />
+                <p>また内積はノルムから復元できる（<b>偏極恒等式（polarization identity）</b>）。実の場合は</p>
+                <BlockMath math="\langle x,y\rangle = \tfrac14\bigl(\|x+y\|^2 - \|x-y\|^2\bigr)" />
+                <p>であり、複素の場合は次の式になる。</p>
+                <BlockMath math="\langle x,y\rangle = \tfrac14\sum_{k=0}^{3} i^k \|x + i^k y\|^2" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    内積を用いて左辺を直接展開する。
-                </p>
-                <BlockMath math="\begin{aligned} \|x+y\|^2 &= \langle x+y, x+y \rangle = \|x\|^2 + \langle x, y \rangle + \langle y, x \rangle + \|y\|^2 \\ \|x-y\|^2 &= \langle x-y, x-y \rangle = \|x\|^2 - \langle x, y \rangle - \langle y, x \rangle + \|y\|^2 \end{aligned}" />
-                <p>
-                    両辺を足し合わせると、交差項が打ち消し合い、
-                </p>
-                <BlockMath math="\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2" />
-                <p>
-                    を得る。
-                </p>
+                <p>Proposition 6.1-1 を <InlineMath math="y" /> と <InlineMath math="-y" /> に適用して和をとると平行四辺形法則、差をとると <InlineMath math="\|x+y\|^2 - \|x-y\|^2 = 4\,\mathrm{Re}\,\langle x,y\rangle" /> を得る。複素の場合、<InlineMath math="y" /> を <InlineMath math="iy" /> に置き換えると <InlineMath math="\mathrm{Re}\,\langle x, iy\rangle = \mathrm{Im}\,\langle x,y\rangle" /> なので、実部と虚部を合わせて偏極恒等式になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">平行四辺形法則は、ノルムだけで書かれた条件なので、与えられたノルムが内積から来ないことの判定に使えます。</p>
 
-            <p>
-                幾何学的には、この法則は「平行四辺形の対角線の長さの平方和は、4つの辺の長さの平方和に等しい」という古典的な定理に対応しています。
-            </p>
-
-            <ContentBox type="example" title="Example 6.2-2">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> の標準内積を用いて、<InlineMath math="x = (1, 0)" />、<InlineMath math="y = (0, 1)" /> に対する確認を行う。<br/>
-                    ベクトル <InlineMath math="x" /> と <InlineMath math="y" /> が張る図形は1辺の長さが1の正方形（平行四辺形の一種）である。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\|x\|^2 = 1" />, <InlineMath math="\|y\|^2 = 1" /></li>
-                    <li><InlineMath math="x+y = (1, 1)" /> より <InlineMath math="\|x+y\|^2 = 2" /></li>
-                    <li><InlineMath math="x-y = (1, -1)" /> より <InlineMath math="\|x-y\|^2 = 2" /></li>
-                </ul>
-                <p>
-                    したがって、左辺は <InlineMath math="2 + 2 = 4" />、右辺は <InlineMath math="2(1) + 2(1) = 4" /> となり、等式が成立している。
-                </p>
+            <ContentBox type="example" title="Example 6.2-2 (内積から来ないノルム)">
+                <p><InlineMath math="\mathbb{R}^2" /> の <InlineMath math="\|\cdot\|_1" /> で <InlineMath math="x = (1,0)" />、<InlineMath math="y = (0,1)" /> とすると、左辺は <InlineMath math="4 + 4 = 8" />、右辺は <InlineMath math="2 + 2 = 4" /> である。よって <InlineMath math="\|\cdot\|_1" /> はどの内積からも得られない。同様に、<InlineMath math="p \ne 2" /> の <InlineMath math="\ell^p" />、<InlineMath math="L^p" />、<InlineMath math="C[a,b]" /> のノルムは内積から来ない。</p>
             </ContentBox>
 
-            <p>
-                この平行四辺形法則は、与えられたノルム空間のノルムが内積に由来するかどうかの完全な必要十分条件を与えます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="theorem" title="Theorem 6.2-3 (ヨルダン-フォン・ノイマンの定理)">
-                <p>
-                    ノルム空間 <InlineMath math="(V, \|\cdot\|)" /> のノルムが内積 <InlineMath math="\langle \cdot, \cdot \rangle" /> から誘導される（すなわち <InlineMath math="\|x\| = \sqrt{\langle x, x \rangle}" /> となる）のための必要十分条件は、任意の <InlineMath math="x, y \in V" /> に対して平行四辺形法則が成り立つことである。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ノルムが内積に由来する条件</h2>
+            <p className="leading-relaxed">平行四辺形法則は、実は十分条件でもあります。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.2-3 (ジョルダン＝フォン・ノイマンの定理)">
+                <p>ノルム空間のノルムが平行四辺形法則を満たすならば、<InlineMath math="\|x\|^2 = \langle x,x\rangle" /> となる内積がただ1つ存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    必要性はすでに Theorem 6.2-2 で示した。十分性については、次のような<b>偏極等式（polarization identity）</b>を用いて内積を構成する。
-                </p>
-                <BlockMath math="\langle x, y \rangle = \frac{1}{4}\left( \|x+y\|^2 - \|x-y\|^2 + i\|x+iy\|^2 - i\|x-iy\|^2 \right)" />
-                <p>
-                    （実ベクトル空間の場合は初めの2項からなる <InlineMath math="\frac{1}{4}(\|x+y\|^2 - \|x-y\|^2)" /> で定義する）。<br/>
-                    この構成した <InlineMath math="\langle x, y \rangle" /> が内積の3公理を満たすことを、仮定の平行四辺形法則を用いて逐一確認していくことで証明される（詳細な展開計算は省略する）。
-                </p>
+                <p>まず実の場合を示す。<InlineMath math="b(x,y) = \tfrac14(\|x+y\|^2 - \|x-y\|^2)" /> とおく。<InlineMath math="b(x,x) = \|x\|^2" />、<InlineMath math="b(x,y) = b(y,x)" />、<InlineMath math="b(-x,y) = -b(x,y)" /> である。平行四辺形法則を <InlineMath math="x_1 + y" /> と <InlineMath math="x_2" />、および <InlineMath math="x_1 - y" /> と <InlineMath math="x_2" /> に適用して差をとると</p>
+                <BlockMath math="b(x_1 + x_2, y) + b(x_1 - x_2, y) = 2\,b(x_1, y)" />
+                <p>を得る。<InlineMath math="x_1 = x_2" /> とすると <InlineMath math="b(2x_1, y) = 2b(x_1,y)" /> なので、<InlineMath math="u = x_1 + x_2" />、<InlineMath math="v = x_1 - x_2" /> と置けば <InlineMath math="b(u,y) + b(v,y) = b(u+v, y)" />、すなわち加法性が得られる。加法性から有理数倍の線形性が従い、<InlineMath math="b" /> はノルムの連続性により連続なので、実数倍についても線形である。</p>
+                <p>複素の場合は、実ベクトル空間とみて <InlineMath math="b" /> を作り、<InlineMath math="\langle x,y\rangle = b(x,y) + i\,b(x,iy)" /> とおく。<InlineMath math="\|ix + iy\| = \|x+y\|" /> より <InlineMath math="b(ix,iy) = b(x,y)" /> であり、これから <InlineMath math="\langle ix, y\rangle = i\langle x,y\rangle" />、<InlineMath math="\langle y,x\rangle = \overline{\langle x,y\rangle}" />、<InlineMath math="\langle x,x\rangle = \|x\|^2" /> が確かめられる。一意性は偏極恒等式による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">偏極恒等式の応用を1つ挙げます。</p>
 
-            <ContentBox type="example" title="Example 6.2-3">
-                <p>
-                    空間 <InlineMath math="\ell^1" /> のノルムは内積に由来しないことを確認する。<br/>
-                    <InlineMath math="\ell^1" /> の要素 <InlineMath math="x = (1, 0, 0, \ldots)" /> と <InlineMath math="y = (0, 1, 0, \ldots)" /> を考える。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\|x\|_1 = 1" />, <InlineMath math="\|y\|_1 = 1" /></li>
-                    <li><InlineMath math="x+y = (1, 1, 0, \ldots)" /> より <InlineMath math="\|x+y\|_1 = 2" /></li>
-                    <li><InlineMath math="x-y = (1, -1, 0, \ldots)" /> より <InlineMath math="\|x-y\|_1 = 2" /></li>
-                </ul>
-                <p>
-                    平行四辺形法則に当てはめると、左辺は <InlineMath math="2^2 + 2^2 = 8" /> となる一方、右辺は <InlineMath math="2(1^2) + 2(1^2) = 4" /> となり、両者は一致しない。したがって、Theorem 6.2-3 より <InlineMath math="\ell^1" /> のノルムは内積から誘導されたものではないことがわかる。これは <InlineMath math="p \neq 2" /> のときの <InlineMath math="\ell^p" /> 空間全般に言える性質である。
-                </p>
+            <ContentBox type="example" title="Example 6.2-3 (等長写像は内積を保つ)">
+                <p>内積空間の間の線形等長写像 <InlineMath math="U" /> は、偏極恒等式により <InlineMath math="\langle Ux, Uy\rangle = \langle x, y\rangle" /> を満たす。長さを保つ線形写像は、自動的に角度も保つ。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            <p>
-                このように、内積がもたらす幾何学的構造は、一般的なノルム空間の中でも特権的な、非常に扱いやすい性質を持っています。
-            </p>
+            <ContentBox type="remark" title="不等式の歴史">
+                <p>有限和の場合はコーシーが1821年に、積分の場合はブニャコフスキーが1859年に、そしてシュワルツが1885年に示しました。そのためコーシー＝ブニャコフスキー＝シュワルツの不等式とも呼ばれます。確率論では相関係数の絶対値が <InlineMath math="1" /> 以下であること、量子力学では不確定性関係の根拠になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>コーシー-シュワルツの不等式 <InlineMath math="|\langle x, y \rangle| \leq \|x\| \|y\|" /> により、内積から三角不等式を満たすノルムが誘導される。</li>
-                    <li>内積から誘導されたノルムは、常に平行四辺形法則を満たす。</li>
-                    <li>ヨルダン-フォン・ノイマンの定理により、あるノルム空間が内積を伴う空間であるための完全な条件が平行四辺形法則であることが保証される。</li>
+                    <li><InlineMath math="|\langle x,y\rangle| \le \|x\|\,\|y\|" /> が成り立ち、内積はノルムを定めて連続である（Theorem 6.2-1、Corollary 6.2-1）。</li>
+                    <li>内積のノルムは平行四辺形法則と偏極恒等式を満たす（Theorem 6.2-2）。</li>
+                    <li>平行四辺形法則を満たすノルムは内積から来る（Theorem 6.2-3）。</li>
                 </ul>
             </ContentBox>
         </section>

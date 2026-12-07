@@ -1,84 +1,92 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function HilbertSpacesDefinitionAndExamples() {
+export default function HilbertSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                ノルム空間に完備性を要求したものがバナッハ空間でした。同様に、内積空間に完備性の概念を適用することで、関数解析学で最も理想的な舞台であるヒルベルト空間が得られます。
-            </p>
+            <p className="leading-relaxed">内積の幾何と完備性を合わせもつ空間がヒルベルト空間です。有限次元の幾何の直感が最もよく通用する無限次元の空間であり、次章以降の理論の舞台になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ヒルベルト空間の定義</h2>
-
-            <p>
-                ヒルベルト空間は、内積の持つ幾何学的な直観性と、極限操作を可能にする完備性を兼ね備えた空間です。
-            </p>
+            <p className="leading-relaxed">極限操作を自由に行うために、完備性を要求します。</p>
 
             <ContentBox type="definition" title="Definition 6.3-1 (ヒルベルト空間)">
-                <p>
-                    内積から誘導される距離（ノルム）に関して完備であるような内積空間 <InlineMath math="H" /> を、<b>ヒルベルト空間（Hilbert space）</b>とよぶ。<br/>
-                    すなわち、ヒルベルト空間とは、内積が定義されたバナッハ空間のことである。
-                </p>
+                <p>内積が定めるノルムに関して完備な内積空間を<b>ヒルベルト空間（Hilbert space）</b>という。</p>
             </ContentBox>
 
-            <p>
-                ヒルベルト空間の具体例をいくつか確認しましょう。
-            </p>
+            <ContentBox type="example" title="Example 6.3-1 (基本的な例)">
+                <p><InlineMath math="\mathbb{K}^n" />、<InlineMath math="\ell^2" />、<InlineMath math="L^2(\mu)" /> はヒルベルト空間である。<InlineMath math="\ell^2" /> の完備性は Theorem 2.2-2、<InlineMath math="L^2(\mu)" /> の完備性は Theorem 2.2-3（リース＝フィッシャーの定理）である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ヒルベルト空間の閉部分空間は、また同じ内積でヒルベルト空間になります。新しい例はこの方法で多く得られます。</p>
 
-            <ContentBox type="example" title="Example 6.3-1">
-                <p>
-                    数列空間 <InlineMath math="\ell^2" /> はヒルベルト空間である。
-                </p>
-                <p>
-                    §2.2 で <InlineMath math="1 \leq p \leq \infty" /> に対して <InlineMath math="\ell^p" /> が完備なノルム空間（バナッハ空間）であることを示したが、その中で <InlineMath math="p=2" /> の場合は内積 <InlineMath math="\langle x, y \rangle = \sum x_n \overline{y_n}" /> によってノルムが誘導されるため、<InlineMath math="\ell^2" /> は特にヒルベルト空間となる。
-                </p>
+            <ContentBox type="example" title="Example 6.3-2 (偶関数の空間)">
+                <p><InlineMath math="L^2(-1,1)" /> の偶関数（a.e. で <InlineMath math="f(-t) = f(t)" />）全体は閉部分空間である。<InlineMath math="L^2" /> で収束する列は a.e. 収束する部分列をもち、偶性は極限に受け継がれるからである。したがってヒルベルト空間である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">完備でない内積空間は、完備化するとヒルベルト空間になります。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.3-1 (内積空間の完備化)">
+                <p>内積空間 <InlineMath math="V" /> の完備化 <InlineMath math="H" /> には、<InlineMath math="V" /> の内積を延長する内積がただ1つ定まり、<InlineMath math="H" /> はヒルベルト空間になる。</p>
             </ContentBox>
 
-            <p>
-                可積分関数の空間も、適切なルベーグ積分を用いることでヒルベルト空間を構築できます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>完備化 <InlineMath math="H" /> はバナッハ空間で、<InlineMath math="V" /> を稠密に含む（Theorem 2.3-1）。<InlineMath math="V" /> 上の平行四辺形法則は、両辺がノルムの連続関数なので、極限をとって <InlineMath math="H" /> 全体で成り立つ。Theorem 6.2-3 より <InlineMath math="H" /> のノルムは内積から来る。<InlineMath math="V" /> 上ではこの内積は偏極恒等式でもとの内積と一致し、連続性と稠密性から一意である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">具体的な完備化を思い出しておきます。</p>
 
-            <ContentBox type="example" title="Example 6.3-2">
-                <p>
-                    関数空間 <InlineMath math="L^2[a, b]" /> はヒルベルト空間である。
-                </p>
-                <p>
-                    リース-フィッシャーの定理（§2.2）により、<InlineMath math="1 \leq p \leq \infty" /> において <InlineMath math="L^p" /> 空間はバナッハ空間であることが保証されている。内積 <InlineMath math="\langle f, g \rangle = \int_a^b f(x)\overline{g(x)}\,dx" /> を持つ <InlineMath math="L^2[a, b]" /> は完備であるため、ヒルベルト空間の条件を満たす。
-                </p>
+            <ContentBox type="example" title="Example 6.3-3 (連続関数の完備化)">
+                <p><InlineMath math="C[a,b]" /> に内積 <InlineMath math="\displaystyle \int_a^b f\overline{g}\,dt" /> を与えた空間は完備でなく、その完備化は <InlineMath math="L^2(a,b)" /> である（Example 2.3-2）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ヒルベルト空間でないノルム空間</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">数列と関数のほかの例</h2>
+            <p className="leading-relaxed">解析学では、ノルムに導関数や重みを取り入れたヒルベルト空間が現れます。</p>
 
-            <p>
-                完備な空間（バナッハ空間）であっても、内積構造を許容しない空間はヒルベルト空間とは呼ばれません。
-            </p>
-
-            <ContentBox type="example" title="Example 6.3-3">
-                <p>
-                    ルベーグ可積分関数の空間 <InlineMath math="L^1[0,1]" /> はバナッハ空間であるが、ヒルベルト空間ではない。
-                </p>
-                <p>
-                    <InlineMath math="L^1[0,1]" /> の完備性はリース-フィッシャーの定理から従う。しかし、ノルム <InlineMath math="\|f\|_1 = \int_0^1 |f(x)|\,dx" /> が内積から誘導されるかを確認するために平行四辺形法則を適用すると、前節の Example 6.2-3 における <InlineMath math="\ell^1" /> と同様に、一般に平行四辺形法則を満たさない。<br/>
-                    したがって、ヨルダン-フォン・ノイマンの定理（Theorem 6.2-3）により、<InlineMath math="L^1[0,1]" /> には元のノルムを誘導するような内積が存在しない。
-                </p>
+            <ContentBox type="definition" title="Definition 6.3-2 (1階のソボレフ空間（区間上）)">
+                <p>区間 <InlineMath math="(a,b)" /> 上の絶対連続関数 <InlineMath math="u" /> で <InlineMath math="u' \in L^2(a,b)" /> となるもの全体を <InlineMath math="H^1(a,b)" /> と書き、内積を次で定める。</p>
+                <BlockMath math="\langle u, v\rangle_{H^1} = \int_a^b (u\overline{v} + u'\overline{v'})\,dt" />
             </ContentBox>
 
-            <ContentBox type="remark" title="解析学における完備性の重要さ">
-                <p>
-                    バナッハ空間のなかでも、ヒルベルト空間は最も「幾何学的に良い」性質を持った空間である。ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> の「長さを測れる」「角度（直交性）を測れる」「極限が空間内で閉じる」という利点を、そのまま無限次元に引き継いでいるからである。今後の章で見るように、直交性の概念が存在することで、直交射影やフーリエ展開など、ヒルベルト空間特有の強力な道具が利用可能となる。
-                </p>
+            <ContentBox type="example" title="Example 6.3-4 (折れ線は属し、段差は属さない)">
+                <p><InlineMath math="u(t) = |t|" /> は <InlineMath math="(-1,1)" /> で絶対連続で <InlineMath math="u' = \mathrm{sgn}\,t \in L^2" /> なので <InlineMath math="H^1(-1,1)" /> に属する。符号関数は不連続なので属さない。</p>
             </ContentBox>
+            <p className="leading-relaxed">この空間が完備であることを確かめます。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.3-2 (ソボレフ空間の完備性)">
+                <p><InlineMath math="(a,b)" /> を有界区間とする。<InlineMath math="H^1(a,b)" /> はヒルベルト空間である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="(u_n)" /> を <InlineMath math="H^1" /> のコーシー列とする。<InlineMath math="(u_n)" /> と <InlineMath math="(u_n')" /> は <InlineMath math="L^2" /> のコーシー列なので、<InlineMath math="u_n \to u" />、<InlineMath math="u_n' \to w" /> となる <InlineMath math="u, w \in L^2" /> がある。部分列をとれば <InlineMath math="u_{n}(c) \to u(c)" /> となる点 <InlineMath math="c" /> がある。ルベーグ版の基本定理（3-3 測度論 Theorem 6.4-2）より</p>
+                <BlockMath math="u_n(t) = u_n(c) + \int_c^t u_n'(s)\,ds" />
+                <p>である。コーシー＝シュワルツの不等式より、積分は <InlineMath math="\displaystyle \int_c^t w" /> に <InlineMath math="t" /> について一様に収束する。よって <InlineMath math="\displaystyle u(t) = u(c) + \int_c^t w" />（a.e.）となり、右辺は絶対連続で導関数は <InlineMath math="w" /> である。したがって <InlineMath math="u \in H^1" /> で <InlineMath math="\|u_n - u\|_{H^1} \to 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、可分でないヒルベルト空間もあることを注意しておきます。</p>
+
+            <ContentBox type="example" title="Example 6.3-5 (非可算添字の数列空間)">
+                <p>集合 <InlineMath math="\Gamma" /> に対し、<InlineMath math="\displaystyle \sum_{\gamma} |x_\gamma|^2 < \infty" /> を満たす族 <InlineMath math="(x_\gamma)" /> の全体 <InlineMath math="\ell^2(\Gamma)" /> は、個数測度の <InlineMath math="L^2" /> なのでヒルベルト空間である。<InlineMath math="\Gamma" /> が非可算なら、<InlineMath math="e_\gamma" /> は互いに距離 <InlineMath math="\sqrt{2}" /> だけ離れた非可算個の点なので、可分でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ヒルベルトと積分方程式">
+                <p>ヒルベルトは1900年代に、積分方程式の研究で <InlineMath math="\ell^2" /> を扱いました。抽象的なヒルベルト空間の公理を与えたのはフォン・ノイマンで、量子力学の行列力学（<InlineMath math="\ell^2" />）と波動力学（<InlineMath math="L^2" />）が同じ空間の2つの表現であることが、この定式化で明らかになりました。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ヒルベルト空間とは、完備な内積空間のことである。</li>
-                    <li><InlineMath math="\ell^2" /> や <InlineMath math="L^2" /> などが無限次元ヒルベルト空間の代表例である。</li>
-                    <li><InlineMath math="L^1" /> 空間などはバナッハ空間であるが、内積の構造を持たないためヒルベルト空間ではない。</li>
+                    <li>完備な内積空間をヒルベルト空間という（Definition 6.3-1）。</li>
+                    <li><InlineMath math="\mathbb{K}^n" />、<InlineMath math="\ell^2" />、<InlineMath math="L^2(\mu)" /> とその閉部分空間が基本例である。</li>
+                    <li>内積空間の完備化はヒルベルト空間になる（Theorem 6.3-1）。</li>
+                    <li>ソボレフ空間 <InlineMath math="H^1(a,b)" /> もヒルベルト空間である（Theorem 6.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

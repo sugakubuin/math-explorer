@@ -2,126 +2,96 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { ExerciseCategory, ExerciseProblem, ExerciseSolution } from '../../../components/content/ExerciseComponents';
 
-export default function Exercises3_15_Chapter7() {
+export default function Exercises3_16_Chapter7() {
     return (
         <div>
             <ExerciseCategory type="confirmation">
+
                 <ExerciseProblem chapterId="7" number={1}>
-                    <p>圏 <InlineMath math="\mathcal{C}" /> 上のモナド <InlineMath math="(T, \mu, \eta)" /> を構成する3つの要素（自己関手と2つの自然変換）を答えよ。</p>
+                    <p>モナド <InlineMath math="(T, \eta, \mu)" /> の結合律と単位律を式で書け。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.1-1 より、以下の3つである。</p>
-                        <ul className="list-disc list-inside">
-                            <li>自己関手 <InlineMath math="T : \mathcal{C} \to \mathcal{C}" /></li>
-                            <li>乗法（Multiplication）： <InlineMath math="\mu : T^2 \Rightarrow T" /></li>
-                            <li>単位（Unit）： <InlineMath math="\eta : \mathrm{Id}_\mathcal{C} \Rightarrow T" /></li>
-                        </ul>
+                        <p>各対象 <InlineMath math="A" /> について次が成り立つことである（Definition 7.1-1）。</p>
+                        <BlockMath math="\begin{aligned} \mu_A \circ T\mu_A &= \mu_A \circ \mu_{TA}, \\ \mu_A \circ T\eta_A &= \mathrm{id}_{TA}, \\ \mu_A \circ \eta_{TA} &= \mathrm{id}_{TA} \end{aligned}" />
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={2}>
-                    <p>モナドが満たすべき2つの公理「結合律」と「単位律」を形式的に記せ。</p>
+                    <p>随伴 <InlineMath math="F \dashv G" /> から定まるモナドの自己関手、単位、乗法を答えよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.1-1 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li>結合律： <InlineMath math="\mu \circ T\mu = \mu \circ \mu T" /></li>
-                            <li>単位律： <InlineMath math="\mu \circ T\eta = \mathrm{id}_T = \mu \circ \eta T" /></li>
-                        </ul>
+                        <p>自己関手は <InlineMath math="GF" />、単位は随伴の単位 <InlineMath math="\eta" />、乗法は <InlineMath math="\mu_A = G\varepsilon_{FA}" /> である（Theorem 7.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>随伴関係 <InlineMath math="F \dashv G" /> （単位 <InlineMath math="\eta" />、余単位 <InlineMath math="\varepsilon" />）から誘導されるモナドの <InlineMath math="T" /> および <InlineMath math="\mu" /> の構成方法を記せ。</p>
+                    <p>クライスリ圏の射と合成の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>Theorem 7.2-1 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li><InlineMath math="T = G \circ F" /></li>
-                            <li><InlineMath math="\mu = G \varepsilon F : G \circ F \circ G \circ F \Rightarrow G \circ F" /></li>
-                        </ul>
+                        <p><InlineMath math="A" /> から <InlineMath math="B" /> への射は、<InlineMath math="\mathcal{C}" /> の射 <InlineMath math="f \colon A \to TB" /> である。<InlineMath math="g \colon B \to TC" /> との合成は <InlineMath math="\mu_C \circ Tg \circ f" />、恒等射は <InlineMath math="\eta_A" /> である（Definition 7.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="basic">
+
                 <ExerciseProblem chapterId="7" number={4}>
-                    <p>集合の圏におけるべき集合モナド <InlineMath math="T = \mathcal{P}" /> において、単位 <InlineMath math="\eta_A(a)" /> と 乗法 <InlineMath math="\mu_A(\mathcal{S})" /> （ここで <InlineMath math="\mathcal{S} \in \mathcal{P}(\mathcal{P}(A))" />）の具体的な定義を記せ。</p>
+                    <p><InlineMath math="\mathbf{Set}" /> の自己関手 <InlineMath math="T X = X \sqcup \{\bot\}" /> を考える。<InlineMath math="\eta_X(x) = x" />、<InlineMath math="\mu_X" /> を2つの <InlineMath math="\bot" /> をともに <InlineMath math="\bot" /> に送り、<InlineMath math="X" /> の元は変えない写像とする。これがモナドであることを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>Example 7.1-1 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li><InlineMath math="\eta_A(a) = \{a\}" /> （一点集合をとる）</li>
-                            <li><InlineMath math="\mu_A(\mathcal{S}) = \bigcup \mathcal{S}" /> （和集合をとる）</li>
-                        </ul>
+                        <p>写像 <InlineMath math="f" /> について <InlineMath math="Tf" /> は <InlineMath math="\bot" /> を <InlineMath math="\bot" /> に送るので、<InlineMath math="\eta" /> と <InlineMath math="\mu" /> は自然である。<InlineMath math="TTX" /> は <InlineMath math="X" /> に2つの点 <InlineMath math="\bot_1, \bot_2" /> を加えた集合で、<InlineMath math="\mu_X" /> はこれらを <InlineMath math="\bot" /> に送る。結合律：<InlineMath math="TTTX" /> の追加の3点は、どちらの順でも <InlineMath math="\bot" /> になり、<InlineMath math="X" /> の元は変わらない。単位律：<InlineMath math="T\eta_X" /> と <InlineMath math="\eta_{TX}" /> は <InlineMath math="x" /> を <InlineMath math="x" /> に、<InlineMath math="\bot" /> をいずれかの追加の点に送るので、<InlineMath math="\mu_X" /> を合成すると恒等写像になる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>クライスリ圏 <InlineMath math="\mathcal{C}_T" /> における、対象 <InlineMath math="A" /> から <InlineMath math="B" /> への射の定義、および対象 <InlineMath math="A" /> における恒等射の定義を記せ。</p>
+                    <p>前問のモナドのクライスリ圏の射 <InlineMath math="X \to Y" /> は何か。合成を説明せよ。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.3-1 より以下の通りである。</p>
-                        <ul className="list-disc list-inside">
-                            <li>射： 元の圏 <InlineMath math="\mathcal{C}" /> における射 <InlineMath math="f : A \to T(B)" /></li>
-                            <li>恒等射： モナドの単位 <InlineMath math="\eta_A : A \to T(A)" /></li>
-                        </ul>
+                        <p>射は写像 <InlineMath math="f \colon X \to Y \sqcup \{\bot\}" />、すなわち <InlineMath math="X" /> から <InlineMath math="Y" /> への部分写像（値が定義されない点を <InlineMath math="\bot" /> とする）である。<InlineMath math="g \bullet f" /> は、<InlineMath math="f(x) = \bot" /> ならば <InlineMath math="\bot" />、そうでなければ <InlineMath math="g(f(x))" /> である。これは部分写像の合成である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p>自由群モナド <InlineMath math="T = U \circ F" /> において、乗法 <InlineMath math="\mu_S" /> が果たす役割を「平坦化」という言葉を使って説明せよ。</p>
+                    <p>べき集合モナドの代数 <InlineMath math="a \colon \mathcal{P}(\{0, 1\}) \to \{0, 1\}" /> で、<InlineMath math="a(\{0, 1\}) = 1" /> となるものを1つ求め、順序の言葉で説明せよ。</p>
                     <ExerciseSolution>
-                        <p>Example 7.2-2 より、<InlineMath math="T(T(S))" /> は「語（文字列）を文字として構成された語（入れ子状の単語）」を表す。乗法 <InlineMath math="\mu_S" /> は、この入れ子の境界を無視して、ただ一つの長い文字列へと平坦化（flatten）する操作に対応する。</p>
+                        <p><InlineMath math="a(S) = \max S" />（<InlineMath math="a(\emptyset) = 0" />）とする。<InlineMath math="a(\{x\}) = x" /> なので第1の条件が成り立つ。<InlineMath math="\displaystyle a(\bigcup \mathcal{S})" /> と <InlineMath math="a(\{a(S) \mid S \in \mathcal{S}\})" /> は、ともに <InlineMath math="\mathcal{S}" /> に現れるすべての元の最大値（なければ <InlineMath math="0" />）なので、第2の条件も成り立つ。これは順序 <InlineMath math="0 \leq 1" /> の上限をとる演算である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={7}>
-                    <p>モナド <InlineMath math="T" /> に対する <InlineMath math="T" />-代数（アイレンベルク＝ムーア代数） <InlineMath math="(A, \alpha)" /> が満たすべき単位律の図式的（あるいは数式的）条件を記せ。</p>
+                    <p>閉包作用素 <InlineMath math="c \colon P \to P" /> をモナドとみるとき、代数は何か。</p>
                     <ExerciseSolution>
-                        <p>Definition 7.3-2 より、構造射 <InlineMath math="\alpha : T(A) \to A" /> と 単位 <InlineMath math="\eta_A : A \to T(A)" /> の合成が恒等射となることである：</p>
-                        <BlockMath math="\alpha \circ \eta_A = \mathrm{id}_A" />
+                        <p>代数は元 <InlineMath math="p" /> と射 <InlineMath math="c(p) \to p" />、すなわち <InlineMath math="c(p) \leq p" /> となる元である。<InlineMath math="p \leq c(p)" /> は常に成り立つので、反対称律により <InlineMath math="c(p) = p" /> となる。よって代数は閉じた元（不動点）である（Definition 7.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
 
             <ExerciseCategory type="advanced">
+
                 <ExerciseProblem chapterId="7" number={8}>
-                    <p>随伴 <InlineMath math="F \dashv G" /> （単位 <InlineMath math="\eta" />、余単位 <InlineMath math="\varepsilon" />）から誘導されるモナドにおいて、単位律 <InlineMath math="\mu \circ T\eta = \mathrm{id}_T" /> が成り立つことを、随伴の三角恒等式を用いて証明せよ。</p>
+                    <p><InlineMath math="T" /> 代数 <InlineMath math="(A, a)" /> について、<InlineMath math="a \colon (TA, \mu_A) \to (A, a)" /> は代数の準同型であり、<InlineMath math="\mathcal{C}" /> の分裂エピ射であることを示せ。</p>
                     <ExerciseSolution>
-                        <p>モナドの定義（Theorem 7.2-1）より、<InlineMath math="T = GF" /> および <InlineMath math="\mu = G\varepsilon F" /> である。</p>
-                        <p>単位律の左辺を計算すると、
-                            <BlockMath math="\mu \circ T\eta = (G\varepsilon F) \circ (GF\eta)" />
-                            となる。ここでウィスカリングの性質（自然変換の水平合成）により、これは以下のようにも書ける：
-                            <BlockMath math="\mu \circ T\eta = G(\varepsilon F \circ F\eta)" />
-                            括弧内の <InlineMath math="\varepsilon F \circ F\eta : F \Rightarrow F" /> に注目すると、これは随伴の三角恒等式の一つ
-                            <BlockMath math="(\varepsilon F) \circ (F\eta) = \mathrm{id}_F" />
-                            そのものである。したがって、
-                            <BlockMath math="\mu \circ T\eta = G(\mathrm{id}_F) = \mathrm{id}_{GF} = \mathrm{id}_T" />
-                            となり、単位律が示された。</p>
+                        <p>準同型の条件は <InlineMath math="a \circ \mu_A = a \circ Ta" /> であり、これは代数の第2の条件そのものである。また代数の第1の条件 <InlineMath math="a \circ \eta_A = \mathrm{id}_A" /> は、<InlineMath math="\eta_A" /> が <InlineMath math="a" /> の右逆であることを示す。よって <InlineMath math="a" /> は <InlineMath math="\mathcal{C}" /> の分裂エピ射である。したがって、すべての代数は自由代数の商である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={9}>
-                    <p>クライスリ圏における射の合成の定義
-                        <BlockMath math="g \circ_T f = \mu_C \circ T(g) \circ f" />
-                        が結合法則を満たすことを証明せよ。すなわち、<InlineMath math="h \circ_T (g \circ_T f) = (h \circ_T g) \circ_T f" /> であることを示せ。</p>
+                    <p>モナド <InlineMath math="(T, \eta, \mu)" /> の <InlineMath math="\mu" /> が自然同型ならば、任意の代数 <InlineMath math="(A, a)" /> について <InlineMath math="a" /> は同型射であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f : A \to T(B), g : B \to T(C), h : C \to T(D)" /> とする。</p>
-                        <p>右辺の内側を計算すると：</p>
-                        <BlockMath math="(h \circ_T g) = \mu_D \circ T(h) \circ g" />
-                        <p>これと <InlineMath math="f" /> の合成は：</p>
-                        <BlockMath math="\begin{aligned} (h \circ_T g) \circ_T f &= \mu_D \circ T(\mu_D \circ T(h) \circ g) \circ f \\ &= \mu_D \circ T\mu_D \circ T^2h \circ Tg \circ f \end{aligned}" />
-                        <p>一方、左辺の内側を計算すると：</p>
-                        <BlockMath math="(g \circ_T f) = \mu_C \circ T(g) \circ f" />
-                        <p>これと <InlineMath math="h" /> の合成は：</p>
-                        <BlockMath math="\begin{aligned} h \circ_T (g \circ_T f) &= \mu_D \circ T(h) \circ (\mu_C \circ T(g) \circ f) \\ &= \mu_D \circ Th \circ \mu_C \circ Tg \circ f \end{aligned}" />
-                        <p>ここで <InlineMath math="Th \circ \mu_C = \mu_D \circ T^2h" /> （<InlineMath math="\mu" /> の自然性）を用いると：</p>
-                        <BlockMath math="\text{左辺} = \mu_D \circ \mu_D T \circ T^2h \circ Tg \circ f" />
-                        <p>モナドの結合律 <InlineMath math="\mu \circ T\mu = \mu \circ \mu T" /> より、左辺と右辺の <InlineMath math="\mu_D \circ T\mu_D" /> と <InlineMath math="\mu_D \circ \mu_D T" /> が一致するため、両者は等しい。</p>
+                        <p>単位律 <InlineMath math="\mu_A \circ T\eta_A = \mathrm{id} = \mu_A \circ \eta_{TA}" /> と <InlineMath math="\mu_A" /> の可逆性から、<InlineMath math="T\eta_A = \eta_{TA} = \mu_A^{-1}" /> である。代数について <InlineMath math="a\, \eta_A = \mathrm{id}_A" /> が成り立つ。逆向きを示す。<InlineMath math="\eta" /> の自然性により次が成り立つ。</p>
+                        <BlockMath math="\eta_A \circ a = Ta \circ \eta_{TA}" />
+                        <p>右辺は <InlineMath math="Ta \circ T\eta_A = T(a \eta_A) = \mathrm{id}_{TA}" /> である。よって <InlineMath math="\eta_A" /> は <InlineMath math="a" /> の逆射である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p>べき集合モナド <InlineMath math="T = \mathcal{P}" /> のクライスリ圏 <InlineMath math="\mathbf{Set}_{\mathcal{P}}" /> が、集合と二項関係の圏 <InlineMath math="\mathbf{Rel}" /> と同値であることを説明せよ。</p>
+                    <p>随伴 <InlineMath math="F \dashv G" /> の定めるモナドを <InlineMath math="T" /> とする。<InlineMath math="\mathcal{D}" /> の対象 <InlineMath math="D" /> に <InlineMath math="KD = (GD, G\varepsilon_D)" /> を対応させ、射 <InlineMath math="h" /> に <InlineMath math="Gh" /> を対応させると、関手 <InlineMath math="K \colon \mathcal{D} \to \mathcal{C}^T" /> が定まり、<InlineMath math="U^T K = G" /> かつ <InlineMath math="K F = F^T" /> が成り立つことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\mathbf{Rel}" /> の対象は集合であり、射 <InlineMath math="R : A \to B" /> は <InlineMath math="A \times B" /> の部分集合である。これに対し、<InlineMath math="\mathbf{Set}_{\mathcal{P}}" /> の射 <InlineMath math="f : A \to \mathcal{P}(B)" /> は各 <InlineMath math="a \in A" /> に対して部分集合 <InlineMath math="f(a) \subseteq B" /> を対応させる写像である。</p>
-                        <p>この二者は <InlineMath math="\{ (a, b) \mid b \in f(a) \}" /> という関係 <InlineMath math="R" /> を通じて一対一に対応する。また、<InlineMath math="\mathbf{Rel}" /> における関係の合成 <InlineMath math="S \circ R" /> は <InlineMath math=" (a, c) \in S \circ R \iff \exists b, (a, b) \in R \land (b, c) \in S " /> で定義される。</p>
-                        <p>一方、クライスリ合成 <InlineMath math="g \circ_{\mathcal{P}} f" /> は <InlineMath math="\mu \circ \mathcal{P}(g) \circ f" /> であり、ある要素 <InlineMath math="a" /> の行き先は <InlineMath math="\bigcup_{b \in f(a)} g(b)" /> となる。これはまさに「ある <InlineMath math="b \in f(a)" /> を経由して <InlineMath math="g(b)" /> へ至る要素の集合」であり、二項関係の合成と一致する。単位射 <InlineMath math="\eta_A(a) = \{a\}" /> も恒等関係 <InlineMath math="a R b \iff a=b" /> に対応する。</p>
-                        <p>以上より、両圏は対象と射の対応、および合成の定義において完全に一致するため、同値（実際には同型）である。</p>
+                        <p><InlineMath math="(GD, G\varepsilon_D)" /> が代数であることを確かめる。第1の条件 <InlineMath math="G\varepsilon_D\, \eta_{GD} = \mathrm{id}" /> は三角恒等式である。第2の条件は、<InlineMath math="\varepsilon" /> の自然性 <InlineMath math="\varepsilon_D\, \varepsilon_{FGD} = \varepsilon_D\, FG\varepsilon_D" /> に <InlineMath math="G" /> を施したものである。</p>
+                        <p><InlineMath math="h \colon D \to D'" /> について、<InlineMath math="\varepsilon" /> の自然性 <InlineMath math="h\, \varepsilon_D = \varepsilon_{D'}\, FGh" /> に <InlineMath math="G" /> を施すと、<InlineMath math="Gh" /> が準同型であることがわかる。<InlineMath math="G" /> が関手なので <InlineMath math="K" /> も関手であり、<InlineMath math="U^T K = G" /> は定義から明らかである。また <InlineMath math="KFA = (GFA, G\varepsilon_{FA}) = (TA, \mu_A)" />、<InlineMath math="KFf = GFf = Tf" /> なので <InlineMath math="KF = F^T" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
+
             </ExerciseCategory>
         </div>
     );

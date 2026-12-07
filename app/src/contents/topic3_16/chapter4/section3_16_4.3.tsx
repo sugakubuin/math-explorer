@@ -2,108 +2,93 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function YonedaEmbeddingAndApplications() {
+export default function YonedaEmbedding() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                米田の補題の最も重要な帰結は、任意の圏が「関手圏」の中にすっぽりと埋め込めることを保証する「米田埋め込み」です。これにより、抽象的な対象を「具体的な集合値関手」として扱うことが可能になります。
-            </p>
+            <p className="leading-relaxed">米田の補題を hom 関手どうしに適用すると、圏のすべての対象と射が、<InlineMath math="\mathbf{Set}" /> に値をとる関手と自然変換として、過不足なく表されることがわかります。本節ではこの埋め込みと、その使い方を学びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">米田埋め込み</h2>
 
-            <ContentBox
-                type="theorem"
-                title="Theorem 4.3-1 (米田埋め込み / Yoneda Embedding)"
-            >
-                <p>
-                    任意の局所小圏 <InlineMath math="\mathcal{C}" /> に対して、対象 <InlineMath math="A" /> に反変 hom 関手 <InlineMath math="\mathrm{Hom}(-, A)" /> を対応させる関手
-                    <BlockMath math="\mathcal{Y} : \mathcal{C} \to [\mathcal{C}^{op}, \mathbf{Set}]" />
-                    を考える。この関手 <InlineMath math="\mathcal{Y}" /> （米田埋め込み）は<strong>充満忠実（Fully Faithful）</strong>である。
-                </p>
-                <p>
-                    特に、関手が充満忠実であることから、対象の同型性はそのまま保存される。すなわち、
-                    <BlockMath math="A \cong B \iff \mathrm{Hom}(-, A) \cong \mathrm{Hom}(-, B)" />
-                    が成立する。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">米田埋め込み</h2>
+            <p className="leading-relaxed">反変関手 <InlineMath math="\mathcal{C}^{\mathrm{op}} \to \mathbf{Set}" /> を <InlineMath math="\mathcal{C}" /> 上の<b>前層（presheaf）</b>といいます。対象 <InlineMath math="A" /> の反変 hom 関手 <InlineMath math="h_A = \mathrm{Hom}(-, A)" /> は前層です。</p>
+
+            <ContentBox type="definition" title="Definition 4.3-1 (米田埋め込み)">
+                <p>小圏 <InlineMath math="\mathcal{C}" /> に対し、次の関手を<b>米田埋め込み（Yoneda embedding）</b>という。</p>
+                <BlockMath math="y \colon \mathcal{C} \to [\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]" />
+                <p>対象 <InlineMath math="A" /> を <InlineMath math="h_A" /> に送り、射 <InlineMath math="g \colon A \to B" /> を、成分が <InlineMath math="f \mapsto g f" /> の自然変換 <InlineMath math="y g \colon h_A \Rightarrow h_B" /> に送る。</p>
             </ContentBox>
 
-            <ContentBox
-                type="proof"
-                title="Proof"
-            >
-                <p>
-                    関手 <InlineMath math="\mathcal{Y}" /> が充満忠実であるとは、任意の対象 <InlineMath math="A, B \in \mathcal{C}" /> において、射の集合の間の写像
-                    <BlockMath math="\mathcal{Y}_{A,B} : \mathrm{Hom}_{\mathcal{C}}(A, B) \to \mathrm{Hom}_{[\mathcal{C}^{op}, \mathbf{Set}]}(\mathcal{Y}(A), \mathcal{Y}(B))" />
-                    が全単射になることである。
-                </p>
-                <p>
-                    右辺の関手圏における射の集合とは、自然変換の集合 <InlineMath math="\mathrm{Nat}(\mathrm{Hom}(-, A), \mathrm{Hom}(-, B))" /> に他ならない。
-                    ここで、反変関手版の米田の補題において、関手 <InlineMath math="F" /> を <InlineMath math="\mathrm{Hom}(-, B)" /> と置くと、
-                    <BlockMath math="\mathrm{Nat}(\mathrm{Hom}(-, A), \mathrm{Hom}(-, B)) \cong \mathrm{Hom}(A, B)" />
-                    という自然な全単射が得られる。
-                </p>
-                <p>
-                    この米田の補題が与える全単射は、まさに射 <InlineMath math="f : A \to B" /> から引き起こされる自然変換 <InlineMath math="f \circ -" /> への対応 <InlineMath math="\mathcal{Y}_{A,B}" /> と一致する。したがって、<InlineMath math="\mathcal{Y}" /> は充満忠実である。
-                </p>
+            <ContentBox type="example" title="Example 4.3-1 (順序集合の米田埋め込み)">
+                <p>前順序集合 <InlineMath math="P" /> では、<InlineMath math="h_a(x)" /> は <InlineMath math="x \leq a" /> のとき1元、そうでないとき空である。つまり <InlineMath math="h_a" /> は下向き集合 <InlineMath math="\{x \mid x \leq a\}" /> を表す。自然変換 <InlineMath math="h_a \Rightarrow h_b" /> があることは、この下向き集合の包含と同じであり、<InlineMath math="a \leq b" /> と同値である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">下向き集合の包含が順序を完全に復元するという事実は、一般の圏でも成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.3-1 (米田埋め込みは充満忠実)">
+                <p>米田埋め込み <InlineMath math="y" /> は充満忠実な関手である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="y(g' g)" /> の成分は <InlineMath math="f \mapsto g' g f" /> で、<InlineMath math="y g' \circ y g" /> の成分に等しい。恒等射も保つので <InlineMath math="y" /> は関手である。米田の補題（Theorem 4.2-1）を圏 <InlineMath math="\mathcal{C}^{\mathrm{op}}" /> に適用すると、<InlineMath math="\mathrm{Nat}(h_A, F) \cong F A" /> を得る。<InlineMath math="F = h_B" /> とすると次の全単射になる。</p>
+                <BlockMath math="\mathrm{Nat}(h_A, h_B) \cong \mathrm{Hom}(A, B)" />
+                <p>逆写像は <InlineMath math="g" /> を、成分が <InlineMath math="f \mapsto h_B(f)(g) = g f" /> の変換に送る。これは <InlineMath math="y g" /> である。よって <InlineMath math="y_{A, B}" /> は全単射である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この定理の直接の結果が、「対象は、そこへの射の全体で決まる」という原理です。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 4.3-1 (米田埋め込みの意味とプレ層)"
-            >
-                <p>
-                    関手圏 <InlineMath math="[\mathcal{C}^{op}, \mathbf{Set}]" /> の対象（反変関手）のことを、圏論や代数幾何学の文脈ではしばしば<strong>プレ層（Presheaf）</strong>と呼ぶ。
-                </p>
-                <p>
-                    米田埋め込みの定理は、「どんな抽象的な圏 <InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="A" /> も、プレ層の圏という（集合論的に扱いやすい）豊かで具体的な圏の中に、情報を一切失うことなく（充満忠実に）埋め込める」ことを保証している。
-                </p>
+            <ContentBox type="corollary" title="Corollary 4.3-1 (米田の原理)">
+                <p>圏 <InlineMath math="\mathcal{C}" /> の対象 <InlineMath math="A, B" /> について、次が成り立つ。</p>
+                <p>(1) <InlineMath math="h_A \cong h_B" /> ならば <InlineMath math="A \cong B" /> である。</p>
+                <p>(2) <InlineMath math="h^A \cong h^B" /> ならば <InlineMath math="A \cong B" /> である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 自然同型 <InlineMath math="\theta \colon h_A \Rightarrow h_B" /> に対し <InlineMath math="g = \theta_A(\mathrm{id}_A)" />、<InlineMath math="g' = \theta^{-1}_B(\mathrm{id}_B)" /> とおく。米田の補題により <InlineMath math="\theta" /> の成分は <InlineMath math="f \mapsto g f" />、<InlineMath math="\theta^{-1}" /> の成分は <InlineMath math="f \mapsto g' f" /> である。<InlineMath math="\theta^{-1} \theta = \mathrm{id}" /> を <InlineMath math="\mathrm{id}_A" /> で評価すると <InlineMath math="g' g = \mathrm{id}_A" /> となる。同様に <InlineMath math="g g' = \mathrm{id}_B" /> である。</p>
+                <p>(2) (1) を <InlineMath math="\mathcal{C}^{\mathrm{op}}" /> に適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">系の証明は、小圏でなくても通用することに注意してください。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
-            <h2 className="text-2xl font-bold mt-8 mb-6">表現可能関手の応用</h2>
 
-            <p className="leading-relaxed">
-                米田の補題（および米田埋め込み）は、対象そのものを直接構成しなくても、その「普遍性」さえ定義すれば対象が同型を除いて一意に定まることを保証します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">米田の原理の応用</h2>
+            <p className="leading-relaxed">米田の原理を使うと、2つの対象の同型を、射の集合の自然な対応を調べるだけで示せます。</p>
 
-            <ContentBox
-                type="example"
-                title="Example 4.3-2 (テンソル積の普遍性の再定式化)"
-            >
-                <p>
-                    ベクトル空間 <InlineMath math="V, W" /> のテンソル積 <InlineMath math="V \otimes W" /> の普遍性は、「<InlineMath math="V \times W" /> から任意のベクトル空間 <InlineMath math="Z" /> への双線形写像は、<InlineMath math="V \otimes W" /> から <InlineMath math="Z" /> への線形写像と一対一対応する」というものであった（3-11 多重線形代数学I 参照）。
-                </p>
-                <p>
-                    これを関手の言葉で書き直す。<InlineMath math="Z" /> を変数とする関手 <InlineMath math="\mathrm{Bilin}(V \times W, -)" /> を考えると、テンソル積の普遍性とは、自然同型
-                    <BlockMath math="\mathrm{Hom}(V \otimes W, -) \cong \mathrm{Bilin}(V \times W, -)" />
-                    が存在する（すなわち関手 <InlineMath math="\mathrm{Bilin}" /> が表現可能である）ことに他ならない。
-                </p>
-                <p>
-                    ここで米田埋め込み（の共変版）による <InlineMath math="X \cong Y \iff \mathrm{Hom}(X, -) \cong \mathrm{Hom}(Y, -)" /> を用いると、自然同型 <InlineMath math="\mathrm{Hom}(T, -) \cong \mathrm{Bilin}(V \times W, -)" /> を満たす対象 <InlineMath math="T" /> があれば、それは（存在すれば）同型を除いて一意に定まることが自動的に保証される。
-                </p>
+            <ContentBox type="example" title="Example 4.3-2 (直積の結合法則)">
+                <p><InlineMath math="\mathbf{Set}" /> で考える。<InlineMath math="(A \times B) \times C" /> への写像は3つの写像 <InlineMath math="T \to A" />、<InlineMath math="T \to B" />、<InlineMath math="T \to C" /> の組と自然に対応し、<InlineMath math="A \times (B \times C)" /> への写像も同じである。よって <InlineMath math="h_{(A \times B) \times C} \cong h_{A \times (B \times C)}" /> となり、米田の原理から2つの集合は同型である。この議論は、直積をもつ任意の圏で通用する（Chapter 5）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次の例では、米田の補題が行列の計算を説明します。</p>
+
+            <ContentBox type="example" title="Example 4.3-3 (行の操作は左からの積)">
+                <p><InlineMath math="\mathbf{Mat}_k" /> で <InlineMath math="h_m(n)" /> は <InlineMath math="m \times n" /> 行列の全体である。<InlineMath math="m \times n" /> 行列を <InlineMath math="m \times n" /> 行列に移す操作で、すべての <InlineMath math="n" /> について定義され、右からの行列の積と可換なものは、自然変換 <InlineMath math="\theta \colon h_m \Rightarrow h_m" /> である。米田の補題により、<InlineMath math="E = \theta_m(I_m)" /> として <InlineMath math="\theta_n(M) = E M" /> となる。行の基本変形が、単位行列に同じ変形を施した行列の左からの積になるのは、このためである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">米田の補題は、群論の古典的な定理も含んでいます。</p>
+
+            <ContentBox type="corollary" title="Corollary 4.3-2 (ケイリーの定理)">
+                <p>任意の群 <InlineMath math="G" /> は、集合 <InlineMath math="G" /> の置換全体のなす群の部分群と同型である。</p>
             </ContentBox>
 
-            <ContentBox
-                type="remark"
-                title="米田の補題の哲学的含意"
-            >
-                <p>
-                    米田の補題が示しているのは、ある対象 <InlineMath math="A" /> を知るためには、<InlineMath math="A" /> の中身（どんな要素を持っているか）を見る必要は全くなく、<strong>「他のすべての対象から <InlineMath math="A" /> へどのように射が伸びているか（または <InlineMath math="A" /> から伸びているか）」という「関係性のネットワーク」さえ把握すれば、<InlineMath math="A" /> を完全に特定できる</strong>ということです。
-                </p>
-                <p>
-                    要素ではなく関係性で物事を理解する。これこそが「ある種の外部的認識論」とも呼べる圏論の最も深遠な哲学であり、現代数学を根底から変革した視点です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\mathcal{C} = \mathbf{B}G" /> とする。<InlineMath math="h_{\ast}" /> は集合 <InlineMath math="G" /> であり、<InlineMath math="g \in G" /> は右からの積で作用する。米田埋め込みは、<InlineMath math="g" /> を自然変換 <InlineMath math="y g \colon f \mapsto g f" /> に送る。Theorem 4.3-1 により <InlineMath math="y" /> は忠実なので、対応 <InlineMath math="g \mapsto y g" /> は単射である。<InlineMath math="y" /> は関手なので積を保ち、<InlineMath math="g" /> が可逆なので <InlineMath math="y g" /> は置換である。よって <InlineMath math="G" /> は置換群の部分群と同型である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">米田埋め込みは、抽象的な圏を「集合に値をとる関手の圏」の中で扱えるようにします。</p>
+
+            <ContentBox type="remark" title="前層の圏の利点">
+                <p>前層の圏 <InlineMath math="[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]" /> では、次章で学ぶ極限と余極限が、各対象の値ごとに <InlineMath math="\mathbf{Set}" /> で計算できます。そのため、もとの圏 <InlineMath math="\mathcal{C}" /> に欠けている構成を、まず前層の圏で作り、それが表現可能かどうかを調べる、という方法がとれます。代数幾何のモジュライ問題は、この方法の代表例です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">次章では、直積や共通部分などの構成を、極限という一つの概念にまとめます。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>対象 <InlineMath math="A" /> を hom 関手 <InlineMath math="\mathrm{Hom}(-, A)" /> に送る対応を<strong>米田埋め込み</strong>と呼ぶ。</li>
-                    <li>米田埋め込みは<strong>充満忠実</strong>であり、対象の情報を一切損なわずにプレ層の圏に埋め込むことができる。</li>
-                    <li>これによって「対象は、他のすべての対象との関係性（射の集まり）によって完全に決定される」ことが定理として保証される。</li>
+                <ul className="list-disc list-inside space-y-1">
+                    <li>米田埋め込み <InlineMath math="A \mapsto \mathrm{Hom}(-, A)" /> は充満忠実である。</li>
+                    <li>対象は、そこへの射の全体、またはそこからの射の全体で、同型を除き決まる。</li>
+                    <li>行の基本変形やケイリーの定理は、米田の補題の例である。</li>
                 </ul>
             </ContentBox>
         </section>
