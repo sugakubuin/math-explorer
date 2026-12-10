@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_1_1 } from '../figures/Figures';
 
 export default function Section2_2_10_1() {
     return (
@@ -39,6 +41,12 @@ export default function Section2_2_10_1() {
                 <BlockMath math="\sum_{i=1}^n\sum_{j=1}^n\frac{i}{n}\cdot\frac{1}{n^2} = \frac{1}{n^3}\cdot n\cdot\frac{n(n+1)}{2} = \frac{n+1}{2n} \to \frac{1}{2}" />
                 <p className="mt-2">であるから、積分は <InlineMath math="\dfrac{1}{2}" /> である（可積分性は Theorem 10.1-1 による）。</p>
             </ContentBox>
+
+            <Figure label="Figure 10.1-1" caption={<><InlineMath math="[0,1]^2" /> を <InlineMath math="n\times n" /> 等分したリーマン和。代表点は右上の頂点 <InlineMath math="(i/n,j/n)" /> である。</>}>
+                <Fig10_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">可積分でない関数の例を見ます。</p>
 
             <ContentBox type="example" title="Example 10.1-2 (可積分でない関数)">
                 <p><InlineMath math="[0,1]^2" /> 上で、<InlineMath math="x, y" /> がともに有理数ならば <InlineMath math="f(x,y) = 1" />、それ以外は <InlineMath math="f(x,y) = 0" /> とする。どんなに細かい分割でも、各小長方形は両方の座標が有理数である点と、両方の座標が無理数である点を含む。代表点をすべて前者に取ればリーマン和は <InlineMath math="\sum\Delta A_{ij} = 1" /> であり、すべて後者に取れば <InlineMath math="0" /> である。代表点の取り方によって極限が異なるので、<InlineMath math="f" /> は可積分でない。</p>

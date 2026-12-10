@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig8_5_1 } from '../figures/Figures';
 
 export default function ProjectionOperators() {
     return (
@@ -35,6 +37,10 @@ export default function ProjectionOperators() {
             <ContentBox type="example" title="Example 8.5-1 （直線への射影）">
                 <p><InlineMath math="\mathbb{R}^2" /> の直線 <InlineMath math="W=\mathrm{Span}\{(1,1)\}" /> への射影は <InlineMath math="P=\frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix}" /> で表される。<InlineMath math="P(3,1)^T=\frac{1}{2}(4,4)^T=(2,2)^T" /> であり、残りの成分 <InlineMath math="(3,1)-(2,2)=(1,-1)" /> は <InlineMath math="W" /> と直交する。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.5-1" caption={<><InlineMath math="\mathbb{R}^2" /> の直線 <InlineMath math="W=\mathrm{Span}\{(1,1)\}" /> への正射影。<InlineMath math="v=(3,1)" /> は、<InlineMath math="W" /> の成分 <InlineMath math="Pv=(2,2)" /> と、<InlineMath math="W" /> に直交する成分 <InlineMath math="v-Pv=(1,-1)" /> の和に分かれる。</>}>
+                <Fig8_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Example 8.5-1 の計算は、一般の公式に整理できます。正規直交基底がわかっていれば、射影は内積の和として書けます。

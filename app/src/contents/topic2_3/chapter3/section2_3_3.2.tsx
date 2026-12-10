@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function Section2_3_3_2() {
     return (
@@ -62,6 +64,10 @@ export default function Section2_3_3_2() {
             <ContentBox type="example" title="Example 3.2-2 (集積点の決定)">
                 <p><InlineMath math="a_n = \sin(n\pi/2)" /> の値は <InlineMath math="n = 4k, 4k+1, 4k+2, 4k+3" /> に対してそれぞれ <InlineMath math="0, 1, 0, -1" /> である。したがって、<InlineMath math="n = 4k+1" /> の項からなる部分列は定数列 <InlineMath math="1" />、<InlineMath math="n = 4k+3" /> の項は定数列 <InlineMath math="-1" />、<InlineMath math="n = 4k" /> の項は定数列 <InlineMath math="0" /> となり、<InlineMath math="1, -1, 0" /> は集積点である。数列は3つの値しかとらないので、これら以外の点の近くに無限個の項は存在せず、集積点は <InlineMath math="-1, 0, 1" /> のちょうど3つである。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<><InlineMath math="a_n=\sin(n\pi/2)" /> は <InlineMath math="1,0,-1,0" /> をくり返す。部分列はそれぞれ定数列 <InlineMath math="1" />、<InlineMath math="0" />、<InlineMath math="-1" /> となり、集積点は3つである。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <p>
                 数列全体が <InlineMath math="\alpha" /> に収束する場合、そのいかなる部分列も同じ <InlineMath math="\alpha" /> に収束するため、集積点は <InlineMath math="\alpha" /> ただ1つとなります。しかし振動する列は複数の集積点を持つ可能性があります（先程の例では <InlineMath math="1" /> と <InlineMath math="-1" />）。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_6_1 } from '../figures/Figures';
 
 export default function OrthogonalTrajectories() {
     return (
@@ -54,6 +56,10 @@ export default function OrthogonalTrajectories() {
                 <BlockMath math="\frac{x^2}{2} + y^2 = C" />
                 <p>これは楕円の族である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.6-1" caption={<>直交曲線族。<InlineMath math="y=cx^2" /> の族（青）と <InlineMath math="x^2+2y^2=k" /> の族（赤）は、交点で直交する。</>}>
+                <Fig1_6_1 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="等高線と流線">

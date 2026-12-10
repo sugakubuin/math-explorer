@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function ContinuousFunctions() {
     return (
@@ -268,6 +270,10 @@ export default function ContinuousFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>中間値の定理。<InlineMath math="f(a)" /> と <InlineMath math="f(b)" /> の間の値 <InlineMath math="c" /> を、連続な曲線は必ず通る（交点は複数あってもよい）。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 存在は保証しますが、根が何個あるか、どこにあるかの近似値までは教えません。

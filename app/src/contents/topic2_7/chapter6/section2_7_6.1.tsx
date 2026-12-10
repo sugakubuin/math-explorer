@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function EulerPhiDefinitionAndFormula() {
     return (
@@ -29,6 +31,10 @@ export default function EulerPhiDefinitionAndFormula() {
                 <p className="mt-2">(4) <InlineMath math="1, \ldots, 12" /> のうち <InlineMath math="12" /> と互いに素なのは <InlineMath math="1, 5, 7, 11" /> なので <InlineMath math="\phi(12) = 4" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<><InlineMath math="\phi(12)" />。12 と互いに素な剰余は、<InlineMath math="1,5,7,11" /> の <InlineMath math="4" /> 個である。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p>
                 例の (3) のように、素数 <InlineMath math="p" /> については <InlineMath math="\phi(p) = p - 1" /> です。この関数と §4.3 の可逆元との関係、そして素数の特徴づけを命題にまとめます。

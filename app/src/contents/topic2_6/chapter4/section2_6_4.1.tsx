@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function CharacteristicEquation() {
     return (
@@ -116,6 +118,10 @@ export default function CharacteristicEquation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>実数根 <InlineMath math="\lambda" /> に対する解 <InlineMath math="e^{\lambda x}" /> の挙動。<InlineMath math="\lambda>0" /> で増大し、<InlineMath math="\lambda<0" /> で減衰する。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <p>
                 基本解系がわかれば、初期値問題は係数を決める連立1次方程式に帰着します。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function Section2_3_2_1() {
     return (
@@ -95,6 +97,10 @@ export default function Section2_3_2_1() {
             <ContentBox type="example" title="Example 2.1-2 (上限・下限の計算)">
                 <p><InlineMath math="A = [0, 1)" /> の上限は <InlineMath math="1" /> である。実際、<InlineMath math="1" /> は上界であり、<InlineMath math="M < 1" /> を上界とすると、<InlineMath math="M < 0" /> なら <InlineMath math="0 \in A" />、<InlineMath math="M \ge 0" /> なら <InlineMath math="(M + 1)/2 \in A" /> が <InlineMath math="M" /> より大きいので、<InlineMath math="M" /> は上界にならない。よって <InlineMath math="1" /> が最小の上界であり、<InlineMath math="1 \notin A" /> であるから <InlineMath math="A" /> に最大元は存在しない。また、<InlineMath math="\{1/n\}" /> の下限は <InlineMath math="0" /> である。<InlineMath math="0" /> は下界であり、<InlineMath math="L > 0" /> が下界であるとすると、アルキメデスの原理（Theorem 2.4-1）により <InlineMath math="1/n < L" /> となる <InlineMath math="n" /> があって矛盾するので、<InlineMath math="0" /> が最大の下界である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>区間 <InlineMath math="A=[0,1)" /> の上界全体は <InlineMath math="[1,\infty)" /> であり、最小の上界 <InlineMath math="1" /> が <InlineMath math="\sup A" /> である。<InlineMath math="1" /> は <InlineMath math="A" /> に属さない。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <p>
                 上限を理解して使うためには、「最小の上界」という定義を、<InlineMath math="\varepsilon" /> を用いた不等式に言い換えるのが有効です。解析学の証明では、元の定義よりもこちらの表現のほうが圧倒的によく使われます。

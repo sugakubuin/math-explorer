@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig14_2_1 } from '../figures/Figures';
 
 export default function SingularValueComputation() {
     return (
@@ -71,6 +73,12 @@ export default function SingularValueComputation() {
             <ContentBox type="example" title="Example 14.2-1 （黄金比に関わる特異値）">
                 <p><InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> について <InlineMath math="A^TA=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}" /> であり、特性方程式は <InlineMath math="\lambda^2-3\lambda+1=0" /> より <InlineMath math="\lambda=\dfrac{3\pm\sqrt{5}}{2}" /> である。<InlineMath math="\left(\dfrac{1+\sqrt{5}}{2}\right)^2=\dfrac{3+\sqrt{5}}{2}" />、<InlineMath math="\left(\dfrac{\sqrt{5}-1}{2}\right)^2=\dfrac{3-\sqrt{5}}{2}" /> であるから、特異値は <InlineMath math="\sigma_1=\dfrac{1+\sqrt{5}}{2}" />（黄金比）、<InlineMath math="\sigma_2=\dfrac{\sqrt{5}-1}{2}" />（その逆数）である。積は <InlineMath math="\sigma_1\sigma_2=1=|\det A|" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 14.2-1" caption={<><InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> による単位円の像。半軸の長さは、特異値 <InlineMath math="\sigma_1=\frac{1+\sqrt{5}}{2}" />、<InlineMath math="\sigma_2=\frac{\sqrt{5}-1}{2}" /> である。</>}>
+                <Fig14_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">特異値の別の性質を調べます。</p>
 
             <ContentBox type="example" title="Example 14.2-2 （特異値分解の完全な計算）">
                 <p><InlineMath math="A=\begin{pmatrix}3&0\\4&5\end{pmatrix}" /> について <InlineMath math="A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix}" /> であり、固有値は <InlineMath math="45,\ 5" />（固有ベクトル <InlineMath math="(1,1)^T" />、<InlineMath math="(1,-1)^T" />）である。よって特異値は <InlineMath math="\sigma_1=3\sqrt{5}" />、<InlineMath math="\sigma_2=\sqrt{5}" /> で、右特異ベクトルは <InlineMath math="\boldsymbol{v}_1=(1,1)^T/\sqrt{2}" />、<InlineMath math="\boldsymbol{v}_2=(1,-1)^T/\sqrt{2}" /> である。左特異ベクトルは <InlineMath math="\boldsymbol{u}_1=A\boldsymbol{v}_1/\sigma_1=(3,9)^T/(\sqrt{2}\cdot 3\sqrt{5})=(1,3)^T/\sqrt{10}" />、<InlineMath math="\boldsymbol{u}_2=A\boldsymbol{v}_2/\sigma_2=(3,-1)^T/(\sqrt{2}\cdot\sqrt{5})=(3,-1)^T/\sqrt{10}" /> となり、<InlineMath math="\boldsymbol{u}_1\cdot\boldsymbol{u}_2=(3-3)/10=0" /> で直交している。したがって</p>

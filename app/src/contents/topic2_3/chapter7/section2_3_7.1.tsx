@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function PointwiseConvergence() {
     return (
@@ -73,6 +75,10 @@ export default function PointwiseConvergence() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<><InlineMath math="f_n(x)=x^n" /> の各点収束。<InlineMath math="n" /> が大きくなるにつれ、グラフは <InlineMath math="x=1" /> の近くで急に立ち上がる。極限は不連続である。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p className="mt-4">
                 この結果は衝撃的です。元の関数列 <InlineMath math="f_n(x) = x^n" /> は、どの <InlineMath math="n" /> を取ってもすべて滑らかに繋がった「連続関数」でした。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig12_2_1 } from '../figures/Figures';
 
 export default function Section2_2_12_2() {
     return (
@@ -41,6 +43,12 @@ export default function Section2_2_12_2() {
                 <BlockMath math="\int_C\boldsymbol{F} \cdot d\boldsymbol{r} = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi" />
                 <p className="mt-2">である。逆向き（時計回り）に回ると、符号が反転して <InlineMath math="-2\pi" /> になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 12.2-1" caption={<>ベクトル場 <InlineMath math="\boldsymbol{F}=(-y,x)" /> の単位円に沿った線積分。反時計回りでは、接線方向の成分がつねに正であり、積分は <InlineMath math="2\pi" /> になる。</>}>
+                <Fig12_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、経路による積分の値の違いを調べます。</p>
 
             <ContentBox type="example" title="Example 12.2-2 (経路による積分の比較)">
                 <p><InlineMath math="\boldsymbol{F} = (y, x)" /> の、<InlineMath math="(0,0)" /> から <InlineMath math="(1,1)" /> への2つの経路に沿った線積分を求める。直線 <InlineMath math="\boldsymbol{r}(t) = (t, t)" /> では <InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = (t, t) \cdot (1, 1) = 2t" /> であり、積分は <InlineMath math="\displaystyle\int_0^1 2t\,dt = 1" /> である。放物線 <InlineMath math="\boldsymbol{r}(t) = (t, t^2)" /> では <InlineMath math="\boldsymbol{F} \cdot \boldsymbol{r}' = (t^2, t) \cdot (1, 2t) = 3t^2" /> であり、積分は <InlineMath math="\displaystyle\int_0^1 3t^2\,dt = 1" /> である。2つの値は一致している。</p>

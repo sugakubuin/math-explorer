@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function ContinuityAndDiscontinuity() {
     return (
@@ -92,6 +94,10 @@ export default function ContinuityAndDiscontinuity() {
             <ContentBox type="example" title="Example 4.1-3 (不連続点の分類の確認)">
                 <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> (<InlineMath math="x \neq 1" />)、<InlineMath math="f(1) = 0" /> は、<InlineMath math="x \neq 1" /> で <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\displaystyle \lim_{x \to 1} f(x) = 2 \neq f(1)" /> となり、<InlineMath math="x = 1" /> は除去可能不連続点である。符号関数 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で右側極限 <InlineMath math="1" />、左側極限 <InlineMath math="-1" /> をもつので跳躍不連続点である。<InlineMath math="\sin(1/x)" /> は <InlineMath math="x \to 0" /> で、<InlineMath math="x_n = 1/(2n\pi)" /> では <InlineMath math="0" />、<InlineMath math="x_n' = 1/(2n\pi + \pi/2)" /> では <InlineMath math="1" /> に近づくので極限が存在せず、本質的不連続点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>不連続点の型。<InlineMath math="(x^2-1)/(x-1)" /> の除去可能な不連続点、符号関数の跳躍不連続点、<InlineMath math="\sin(1/x)" /> の第2種（振動）の不連続点。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <p>
                 不連続点の分類は、関数の形状や性質を理解する上で重要です。除去可能不連続点は「穴が開いている」状態、跳躍不連続点は「段差がある」状態、本質的不連続点は振動が激しすぎたり漸近線を持ったりして「値が定まらない」状態と言えます。

@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function HausdorffSpaces() {
     return (
@@ -33,6 +35,12 @@ export default function HausdorffSpaces() {
                     <li><strong>離散位相空間</strong>：各点が単独で開集合なので、当然分離可能です。</li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>ハウスドルフ空間。異なる2点 <InlineMath math="x" />、<InlineMath math="y" /> は、交わらない開近傍 <InlineMath math="U" />、<InlineMath math="V" /> で分けられる。</>}>
+                <Fig6_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">ハウスドルフでない例も、見ます。</p>
 
             <ContentBox type="example" title="Example 6.2-2 (ハウスドルフでない例：T1 との境界)">
                 <p>

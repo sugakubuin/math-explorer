@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1 } from '../figures/Figures';
 
 export default function PeanoExistenceTheorem() {
     return (
@@ -15,6 +17,10 @@ export default function PeanoExistenceTheorem() {
             <ContentBox type="example" title="Example 2.5-1 (解が複数ある初期値問題)">
                 <p><InlineMath math="y' = 3 y^{2/3}" />、<InlineMath math="y(0) = 0" /> を考える。右辺は連続だが、<InlineMath math="y = 0" /> の近くでリプシッツ条件を満たさない。<InlineMath math="y = 0" /> と <InlineMath math="y = x^3" /> はともに解である。さらに任意の <InlineMath math="c \geq 0" /> に対し、<InlineMath math="x \leq c" /> で <InlineMath math="0" />、<InlineMath math="x > c" /> で <InlineMath math="(x - c)^3" /> とした関数も解であり、解は無限にある。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<><InlineMath math="y'=3y^{2/3}" />、<InlineMath math="y(0)=0" /> の解は一意でない。<InlineMath math="y=0" />、<InlineMath math="y=x^3" />、および <InlineMath math="y=0" /> から <InlineMath math="y=(x-c)^3" /> に乗り換えた解がある。</>}>
+                <Fig2_5_1 />
+            </Figure>
             <p className="leading-relaxed">それでも「少なくとも1つはある」ことはいえます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

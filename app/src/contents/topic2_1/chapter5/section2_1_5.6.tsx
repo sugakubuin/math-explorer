@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_6_1 } from '../figures/Figures';
 
 export default function GershgorinTheorem() {
     return (
@@ -36,6 +38,10 @@ export default function GershgorinTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 5.6-1" caption={<>ゲルシュゴリンの円板。対角成分を中心とし、その行の非対角成分の絶対値の和を半径とする円板の和集合に、固有値は入る。</>}>
+                <Fig5_6_1 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="A" /> とその転置は固有値が同じなので、列の和を使った円板でも同じ主張が成り立ちます。</p>
 
             <ContentBox type="example" title="Example 5.6-2 (固有値の範囲)">

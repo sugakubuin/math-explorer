@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function SurjectiveInjectiveBijective() {
     return (
@@ -87,6 +89,10 @@ export default function SurjectiveInjectiveBijective() {
                     </li>
                 </ol>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>4つの組み合わせのグラフ。同じ値を2回とる（赤い水平線が2点で交わる）と単射でなく、値域に入らない水平線（赤い破線）があると全射でない。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="mt-4">
                 上記の 2 と 4 の比較からわかるように、同じ単項式 <InlineMath math="x^2" /> であっても、<strong>終域の取り方次第で全射かどうかが変わります</strong>。

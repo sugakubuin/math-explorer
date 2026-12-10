@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function ComplexEigenvalues() {
     return (
@@ -95,6 +97,12 @@ export default function ComplexEigenvalues() {
                 <p className="mt-2">である。解は角速度 2 で反時計回りに回転しながら、長さが <InlineMath math="e^{-x}" /> に比例して縮み、原点に巻き込まれていく。たとえば <InlineMath math="\boldsymbol{y}(0) = (1, 0)^\top" /> なら <InlineMath math="\boldsymbol{y}(x) = e^{-x}(\cos 2x, \sin 2x)^\top" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<><InlineMath math="A=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}" />（固有値 <InlineMath math="-1\pm 2i" />）の軌道。反時計回りに回りながら、原点に巻きつく。</>}>
+                <Fig6_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">一般の行列の場合を調べます。</p>
 
             <ContentBox type="example" title="Example 6.3-3 (一般の行列の場合)">
                 <p><InlineMath math="A = \begin{pmatrix} 1 & -1 \\ 5 & -3 \end{pmatrix}" /> は <InlineMath math="\operatorname{tr}A = -2" />、<InlineMath math="\det A = -3 + 5 = 2" /> なので固有多項式は <InlineMath math="\lambda^2 + 2\lambda + 2" /> であり、固有値は <InlineMath math="-1 \pm i" /> である。<InlineMath math="\lambda = -1 + i" /> について <InlineMath math="(A - \lambda I)\boldsymbol{w} = \boldsymbol{0}" /> の第1行 <InlineMath math="(2 - i)w_1 - w_2 = 0" /> から <InlineMath math="\boldsymbol{w} = (1, 2 - i)^\top" /> ととれ、<InlineMath math="\boldsymbol{p} = (1, 2)^\top" />、<InlineMath math="\boldsymbol{q} = (0, -1)^\top" /> である。Theorem 6.3-1 より</p>

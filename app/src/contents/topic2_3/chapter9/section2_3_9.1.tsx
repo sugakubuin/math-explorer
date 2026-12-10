@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_1_1 } from '../figures/Figures';
 
 export default function PartitionsAndDarbouxSums() {
     return (
@@ -77,6 +79,12 @@ export default function PartitionsAndDarbouxSums() {
                 <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \sum_{i=1}^{n}\frac{i}{n}\cdot\frac{1}{n} = \frac{n + 1}{2n}, \\ L(f, \Delta_n) &= \sum_{i=1}^{n}\frac{i - 1}{n}\cdot\frac{1}{n} = \frac{n - 1}{2n} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="n \to \infty" /> で、どちらも <InlineMath math="1/2" /> に収束する。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.1-1" caption={<><InlineMath math="f(x)=x" /> の <InlineMath math="n=5" /> 等分における下和 <InlineMath math="2/5" /> と上和 <InlineMath math="3/5" />。積分 <InlineMath math="1/2" /> を下と上から挟む。</>}>
+                <Fig9_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">ほかの例を見ます。</p>
 
             <ContentBox type="example" title="Example 9.1-3 (ディリクレ関数の上和・下和)">
                 <p>ディリクレ関数 <InlineMath math="f(x) = 1" />（<InlineMath math="x" /> が有理数）、<InlineMath math="f(x) = 0" />（<InlineMath math="x" /> が無理数）を <InlineMath math="[0, 1]" /> で考える。有理数も無理数も任意の区間で稠密であるから、任意の分割 <InlineMath math="\Delta" /> の各小区間で <InlineMath math="M_i = 1" />、<InlineMath math="m_i = 0" /> であり、<InlineMath math="U(f, \Delta) = 1" />、<InlineMath math="L(f, \Delta) = 0" /> である。</p>

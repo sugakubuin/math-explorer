@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function CountableSets() {
     return (
@@ -64,6 +66,10 @@ export default function CountableSets() {
                 <p><InlineMath math="g \colon \mathbb{N} \to \mathbb{Z}" /> を、<InlineMath math="n = 2k" /> のとき <InlineMath math="g(n) = -k" />、<InlineMath math="n = 2k - 1" /> のとき <InlineMath math="g(n) = k" /> で定める。<InlineMath math="g(0) = 0" />、<InlineMath math="g(1) = 1" />、<InlineMath math="g(2) = -1" />、<InlineMath math="g(3) = 2" />、<InlineMath math="g(4) = -2" /> であり、すべての整数が1回ずつ現れる全単射である。したがって <InlineMath math="|\mathbb{Z}| = \aleph_0" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.2-1" caption={<>整数の数え上げ。<InlineMath math="0,1,-1,2,-2,\ldots" /> の順に並べると、<InlineMath math="\mathbb{N}" /> から <InlineMath math="\mathbb{Z}" /> への全単射 <InlineMath math="g" /> が得られる。</>}>
+                <Fig5_2_2 />
+            </Figure>
+
             <p>
                 整数全体が可算であるなら、平面上の格子点のような2次元の集まりはどうでしょうか。実は、自然数の組全体もまた可算です。
             </p>
@@ -87,6 +93,10 @@ export default function CountableSets() {
             <ContentBox type="example" title="Example 5.2-3 (対応の計算)">
                 <p><InlineMath math="\varphi(0, 0) = 1 \cdot 1 - 1 = 0" />、<InlineMath math="\varphi(1, 0) = 2 \cdot 1 - 1 = 1" />、<InlineMath math="\varphi(0, 1) = 1 \cdot 3 - 1 = 2" />、<InlineMath math="\varphi(2, 0) = 4 \cdot 1 - 1 = 3" />、<InlineMath math="\varphi(1, 1) = 2 \cdot 3 - 1 = 5" /> である。これにより、<InlineMath math="\mathbb{N} \times \mathbb{N}" /> の元が自然数の番号を一つずつ受け取る。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<><InlineMath math="2^a(2b+1)-1" /> による <InlineMath math="\mathbb{N}\times\mathbb{N}" /> の番号づけ。格子点 <InlineMath math="(a,b)" /> に、すべて異なる自然数が付く。</>}>
+                <Fig5_2_1 />
+            </Figure>
 
             <p>
                 自然数の直積が可算であることを利用して、有理数全体が可算であることを示します。

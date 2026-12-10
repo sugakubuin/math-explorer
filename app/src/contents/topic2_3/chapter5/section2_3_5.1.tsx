@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfUniformContinuity() {
     return (
@@ -114,6 +116,10 @@ export default function DefinitionOfUniformContinuity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<><InlineMath math="f(x)=x^2" /> は一様連続でない。同じ <InlineMath math="\varepsilon" /> に対し、<InlineMath math="x" /> が大きいほど、許される <InlineMath math="\delta" /> は小さくなる。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p>
                 もう一つの有名な例として、開区間 <InlineMath math="(0, 1)" /> 上の関数 <InlineMath math="f(x) = \frac{1}{x}" /> があります。これも <InlineMath math="x \to 0" /> 付近で傾きが際限なく急になるため、区間全体で共通の <InlineMath math="\delta" /> を取ることができず、一様連続になりません。

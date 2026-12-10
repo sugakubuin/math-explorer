@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function QuotientGroups() {
     return (
@@ -81,6 +83,10 @@ export default function QuotientGroups() {
                 <p><InlineMath math="\mathbb{Z}" /> はアーベル群なので、<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" /> である（Proposition 4.1-2）。商群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の元は剰余類 <InlineMath math="a + n\mathbb{Z} = \overline{a}" /> であり、演算は <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> である。これは通常の剰余類の加法と一致する。たとえば <InlineMath math="n = 5" /> では <InlineMath math="\overline{3} + \overline{4} = \overline{7} = \overline{2}" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>商群。整数を <InlineMath math="5" /> で割った余りで同一視すると、<InlineMath math="\mathbb{Z}/5\mathbb{Z}" /> が得られる。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

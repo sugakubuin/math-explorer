@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function ExactEquations() {
     return (
@@ -100,6 +102,12 @@ export default function ExactEquations() {
                 <p className="mt-2">である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>完全微分方程式 <InlineMath math="(2xy+3)dx+(x^2-4y)dy=0" /> の解曲線。ポテンシャル <InlineMath math="F=x^2y+3x-2y^2" /> の等高線が、解曲線である。</>}>
+                <Fig1_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">完全でない例も調べます。</p>
 
             <ContentBox type="example" title="Example 1.3-3 (完全でない例)">
                 <p><InlineMath math="y\,dx - x\,dy = 0" /> では <InlineMath math="M = y" />、<InlineMath math="N = -x" /> であり、<InlineMath math="M_y = 1" />、<InlineMath math="N_x = -1" /> である。両者は一致しないので、Theorem 1.3-1 の必要性よりどの開長方形上でも完全ではない。この方程式は <InlineMath math="y' = y/x" /> と同値で、解は <InlineMath math="y = Cx" /> であるが、そのことは次の項で積分因子を使って導く。</p>

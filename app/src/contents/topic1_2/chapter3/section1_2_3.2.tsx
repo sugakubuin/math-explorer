@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function DefiniteIntegral() {
     return (
@@ -51,6 +53,10 @@ export default function DefiniteIntegral() {
                     リーマン和は、曲線 <InlineMath math="y = f(x)" /> と <InlineMath math="x" /> 軸の間の面積を近似した値です。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>リーマン和。区間 <InlineMath math="[a, b]" /> を <InlineMath math="n" /> 等分し、各小区間の左端での値を高さとする長方形の面積を足す。分割を細かくすると、曲線の下の面積に近づく。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

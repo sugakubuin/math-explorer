@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1 } from '../figures/Figures';
 
 export default function SumsAndDirectSums() {
     return (
@@ -181,6 +183,10 @@ export default function SumsAndDirectSums() {
             <ContentBox type="example" title="Example 1.5-4 （直和の例と直和でない例）">
                 <p><InlineMath math="\mathbb{R}^2" /> の部分空間 <InlineMath math="W_1=\mathrm{Span}\{(1,0)\}" />、<InlineMath math="W_2=\mathrm{Span}\{(0,1)\}" /> について、任意のベクトル <InlineMath math="(a,b)" /> は <InlineMath math="(a,0)+(0,b)" /> とただ一通りに書けるので、<InlineMath math="\mathbb{R}^2=W_1\oplus W_2" /> である（<InlineMath math="W_1\cap W_2=\{\boldsymbol{0}\}" />）。一方、<InlineMath math="\mathbb{R}^3" /> の <InlineMath math="xy" /> 平面 <InlineMath math="W_1" /> と <InlineMath math="xz" /> 平面 <InlineMath math="W_2" /> の和は <InlineMath math="\mathbb{R}^3" /> であるが、共通部分が <InlineMath math="x" /> 軸であり、たとえば <InlineMath math="(1,0,0)=(1,0,0)+\boldsymbol{0}=\boldsymbol{0}+(1,0,0)" /> と2通りに分解できるので直和ではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<>直和と、直和でない例。<InlineMath math="\mathbb{R}^2" /> のベクトル <InlineMath math="(a,b)" /> は <InlineMath math="(a,0)+(0,b)" /> とただ1通りに表される。<InlineMath math="\mathbb{R}^3" /> の <InlineMath math="xy" /> 平面と <InlineMath math="xz" /> 平面は <InlineMath math="x" /> 軸で交わるので、和は直和でない。</>}>
+                <Fig1_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Example 1.5-4 で見たように、直和では和の分解が一意に定まります。この性質を、共通部分や次元を使った判定条件に言い換えておくと、直和かどうかを調べるのがずっと楽になります。

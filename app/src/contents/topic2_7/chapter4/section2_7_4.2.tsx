@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function ResidueClassesAndRingStructure() {
     return (
@@ -30,6 +32,10 @@ export default function ResidueClassesAndRingStructure() {
                 <p className="mt-2">である。<InlineMath math="5 \equiv 2 \equiv -1 \pmod{3}" /> なので、<InlineMath math="\overline{5} = \overline{2} = \overline{-1}" /> は同じ集合を表す。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<><InlineMath math="3" /> を法とする剰余類。整数は、<InlineMath math="3" /> で割った余りで3つの組に分かれ、<InlineMath math="5\equiv2\equiv-1" /> は同じ組に属する。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p>
                 この例のように、剰余類は異なる代表で書けることがあり、異なる剰余類は共通部分をもちません。このことを一般に証明します。

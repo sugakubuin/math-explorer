@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_8_1 } from '../figures/Figures';
 
 export default function LocalCompactnessAndCompactification() {
     return (
@@ -53,6 +55,10 @@ export default function LocalCompactnessAndCompactification() {
             <ContentBox type="example" title="Example 7.8-2 (1 点コンパクト化のイメージ)">
                 <p>実数直線 <InlineMath math="\mathbb{R}" /> の 1 点コンパクト化 <InlineMath math="\mathbb{R}^* = \mathbb{R} \cup \{\infty\}" /> を考える。コンパクト集合 <InlineMath math="K" /> は有界閉集合であるから、<InlineMath math="\infty" /> を含む開集合は、<InlineMath math="M > 0" /> について <InlineMath math="(-\infty, -M) \cup (M, \infty) \cup \{\infty\}" /> を含む（<InlineMath math="K \subset [-M, M]" /> となるため）。したがって、<InlineMath math="\infty" /> の近傍は、プラス方向とマイナス方向の両方の「無限遠」を含む。これにより、直線の両端を1点 <InlineMath math="\infty" /> でつないだ円周のような空間が得られる（Example 7.8-3）。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.8-1" caption={<>1点コンパクト化。立体射影により、<InlineMath math="\mathbb{R}\cup\{\infty\}" /> は円周 <InlineMath math="S^1" /> と同相になる。</>}>
+                <Fig7_8_1 />
+            </Figure>
 
 
             <p>

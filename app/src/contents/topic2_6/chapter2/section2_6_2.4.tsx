@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function SuccessiveApproximation() {
     return (
@@ -32,6 +34,12 @@ export default function SuccessiveApproximation() {
                 <p className="mt-2">となる。<InlineMath math="\phi_k" /> は <InlineMath math="e^x" /> のテイラー多項式であり、<InlineMath math="k \to \infty" /> で真の解 <InlineMath math="e^x" /> に収束する。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>ピカールの逐次近似。<InlineMath math="\varphi_0,\varphi_1,\varphi_2,\ldots" /> は、解 <InlineMath math="e^x" /> に近づく。</>}>
+                <Fig2_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎの例を調べます。</p>
 
             <ContentBox type="example" title="Example 2.4-2 (ガウス型関数の導出)">
                 <p><InlineMath math="y' = 2xy" />、<InlineMath math="y(0) = 1" /> のピカール反復列は</p>

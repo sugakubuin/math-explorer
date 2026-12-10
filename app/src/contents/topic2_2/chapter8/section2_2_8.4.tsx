@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function Section2_2_8_4() {
     return (
@@ -60,6 +62,12 @@ export default function Section2_2_8_4() {
             <ContentBox type="example" title="Example 8.4-1 (楕円の接線)">
                 <p>楕円 <InlineMath math="\dfrac{x^2}{4} + y^2 = 1" /> の点 <InlineMath math="\left(\sqrt{2}, \dfrac{1}{\sqrt{2}}\right)" /> における接線を求める。<InlineMath math="F = \dfrac{x^2}{4} + y^2 - 1" /> とおくと、<InlineMath math="\nabla F = \left(\dfrac{x}{2}, 2y\right)" /> は、この点で <InlineMath math="\left(\dfrac{\sqrt{2}}{2}, \sqrt{2}\right)" /> である。よって接線は <InlineMath math="\dfrac{\sqrt{2}}{2}(x - \sqrt{2}) + \sqrt{2}\left(y - \dfrac{1}{\sqrt{2}}\right) = 0" />、すなわち <InlineMath math="x + 2y = 2\sqrt{2}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>楕円 <InlineMath math="x^2/4+y^2=1" /> の点 <InlineMath math="(\sqrt{2},1/\sqrt{2})" /> における接線。勾配ベクトル <InlineMath math="\nabla F" /> は、曲線に垂直な法線方向を向く。</>}>
+                <Fig8_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">特異点での挙動を調べます。</p>
 
             <ContentBox type="example" title="Example 8.4-2 (特異点での挙動)">
                 <p>尖点をもつ曲線 <InlineMath math="y^2 = x^3" />、すなわち <InlineMath math="F = y^2 - x^3 = 0" /> を考える。<InlineMath math="\nabla F = (-3x^2, 2y)" /> は原点で <InlineMath math="\boldsymbol{0}" /> となるので、仮定 <InlineMath math="\nabla F \neq \boldsymbol{0}" /> が破れる。このとき接線の方程式 <InlineMath math="F_x(x - a) + F_y(y - b) = 0" /> は <InlineMath math="0 = 0" /> となり、接線を一意に定めることができない。</p>

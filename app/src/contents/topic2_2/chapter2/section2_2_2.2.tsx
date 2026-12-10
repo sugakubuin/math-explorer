@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function LagrangeMeanValueTheorem() {
     return (
@@ -60,6 +62,10 @@ export default function LagrangeMeanValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>平均値の定理。<InlineMath math="2" /> 点 <InlineMath math="(a,f(a))" />、<InlineMath math="(b,f(b))" /> を結ぶ弦と平行な接線が、<InlineMath math="a<c<b" /> の点 <InlineMath math="c" /> で引ける。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p>
                 平均値定理が実際に何を保証するのか、具体的な関数で中間点 <InlineMath math="c" /> を求めて確かめておきます。

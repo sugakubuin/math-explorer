@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function DiagonalizableSystems() {
     return (
@@ -111,6 +113,12 @@ export default function DiagonalizableSystems() {
                 <p className="mt-2">である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<><InlineMath math="A=\begin{pmatrix}1&2\\3&2\end{pmatrix}" /> の相平面（鞍点）。固有値 <InlineMath math="4" /> の方向 <InlineMath math="(2,3)" />（赤）は遠ざかり、固有値 <InlineMath math="-1" /> の方向 <InlineMath math="(1,-1)" />（青）は近づく。</>}>
+                <Fig6_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">初期値問題を解きます。</p>
 
             <ContentBox type="example" title="Example 6.2-3 (初期値問題)">
                 <p>Example 6.2-2 の <InlineMath math="A" /> で、<InlineMath math="\boldsymbol{y}(0) = (1, 0)^\top" /> をみたす解を求める。<InlineMath math="x = 0" /> を代入すると <InlineMath math="2c_1 + c_2 = 1" />、<InlineMath math="3c_1 - c_2 = 0" /> となり、<InlineMath math="c_1 = 1/5" />、<InlineMath math="c_2 = 3/5" /> である。よって</p>

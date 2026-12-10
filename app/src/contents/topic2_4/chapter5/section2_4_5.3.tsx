@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function DiagonalArgument() {
     return (
@@ -57,6 +59,12 @@ export default function DiagonalArgument() {
             <ContentBox type="example" title="Example 5.3-1 (対角線の数の構成)">
                 <p><InlineMath math="r_1 = 0.5000\dots" />、<InlineMath math="r_2 = 0.3333\dots" />、<InlineMath math="r_3 = 0.1111\dots" /> の先頭3項を考える。対角成分は <InlineMath math="d_{11} = 5" />、<InlineMath math="d_{22} = 3" />、<InlineMath math="d_{33} = 1" /> であるから、<InlineMath math="x_1 = 1" />、<InlineMath math="x_2 = 1" />、<InlineMath math="x_3 = 2" /> となり、<InlineMath math="x = 0.112\dots" /> である。この <InlineMath math="x" /> は <InlineMath math="r_1" /> とは第1位、<InlineMath math="r_2" /> とは第2位、<InlineMath math="r_3" /> とは第3位で異なる。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>対角線論法。対角成分 <InlineMath math="5,3,1" /> からつくった <InlineMath math="x=0.112\ldots" /> は、どの <InlineMath math="r_k" /> とも小数第 <InlineMath math="k" /> 位で異なる。</>}>
+                <Fig5_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">具体的な集合に、この論法を適用します。</p>
 
             <ContentBox type="example" title="Example 5.3-2 (無理数全体の非可算性)">
                 <p><InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> は非可算である。実際、<InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> が可算ならば、</p>

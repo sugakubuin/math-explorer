@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function SymmetricGroups() {
     return (
@@ -31,6 +33,10 @@ export default function SymmetricGroups() {
                 <p className="mt-2">(2) <InlineMath math="(1\,2)" /> と <InlineMath math="(1\,3)" /> は文字 <InlineMath math="1" /> を共有するので互いに素でない。Example 1.2-8 より <InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" />、<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" /> であり、この二つは可換でない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>置換の矢印図。互いに素な互換の積 <InlineMath math="(1\,2)(3\,4)" /> と、文字を共有する <InlineMath math="(1\,2)(1\,3)" /> と <InlineMath math="(1\,3)(1\,2)" />。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p>
                 (1) で見た可換性は、一般に成り立ちます。

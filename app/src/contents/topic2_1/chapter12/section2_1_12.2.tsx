@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig12_2_1 } from '../figures/Figures';
 
 export default function QuadraticFormsDefiniteness() {
     return (
@@ -58,6 +60,10 @@ export default function QuadraticFormsDefiniteness() {
             <ContentBox type="example" title="Example 12.2-2 （半正定値・不定の例）">
                 <p><InlineMath math="q(x,y)=x^2" /> は常に <InlineMath math="q\geq 0" /> であるが、<InlineMath math="(x,y)=(0,1)\neq(0,0)" /> で <InlineMath math="q=0" /> となるので、正定値ではなく半正定値である。<InlineMath math="q(x,y)=x^2-y^2" /> は <InlineMath math="q(1,0)=1>0" />、<InlineMath math="q(0,1)=-1<0" /> と正負の両方の値をとるので不定である。</p>
             </ContentBox>
+
+            <Figure label="Figure 12.2-1" caption={<>二次形式 <InlineMath math="x^2+y^2" />、<InlineMath math="x^2-y^2" />、<InlineMath math="x^2" /> の等高線。正定値のとき円、不定値のとき双曲線、半正定値のとき平行な直線になる。</>}>
+                <Fig12_2_1 />
+            </Figure>
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

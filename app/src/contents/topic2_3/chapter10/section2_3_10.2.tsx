@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_2_1 } from '../figures/Figures';
 
 export default function ImproperIntegralsUnboundedFunctions() {
     return (
@@ -74,6 +76,12 @@ export default function ImproperIntegralsUnboundedFunctions() {
                     <strong>結論：</strong> <InlineMath math="\displaystyle \int_0^1 \frac{1}{x^p} dx" /> は、<InlineMath math="p < 1" /> のときのみ収束し、<InlineMath math="p \geq 1" /> では発散する。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 10.2-1" caption={<>無界関数の広義積分。<InlineMath math="x\to 0" /> で関数が非有界でも、面積は有限になりうる。</>}>
+                <Fig10_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">ほかの例を見ます。</p>
 
             <ContentBox type="example" title="Example 10.2-2 (対数の積分と逆正弦関数)">
                 <BlockMath math="\begin{aligned} \int_0^1\ln x\,dx &= \lim_{\varepsilon \to +0}\left[x\ln x - x\right]_{\varepsilon}^1 \\ &= \lim_{\varepsilon \to +0}\{-1 - \varepsilon\ln\varepsilon + \varepsilon\} = -1 \end{aligned}" />

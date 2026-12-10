@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function LagrangeTheorem() {
     return (
@@ -48,6 +50,10 @@ export default function LagrangeTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>ラグランジュの定理。<InlineMath math="G" /> は、大きさ <InlineMath math="|H|" /> の左剰余類 <InlineMath math="a_1H, \ldots, a_kH" />（<InlineMath math="k = [G:H]" />）に分かれる。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <p>
                 この定理により、部分群の候補を位数だけで大きく絞り込めます。

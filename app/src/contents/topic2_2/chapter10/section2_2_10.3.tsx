@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_3_1 } from '../figures/Figures';
 
 export default function Section2_2_10_3() {
     return (
@@ -35,6 +37,10 @@ export default function Section2_2_10_3() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 10.3-1" caption={<>極座標での面積要素。小さな扇形の面積は、およそ <InlineMath math="r\,dr\,d\theta" /> である。</>}>
+                <Fig10_3_1 />
+            </Figure>
 
             <p>
                 極座標変換の公式を、円や半円の上の積分に適用します。

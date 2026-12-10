@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1, Fig1_3_2 } from '../figures/Figures';
 
 export default function InnerProductAndNorm() {
     return (
@@ -136,6 +138,10 @@ export default function InnerProductAndNorm() {
                 </p>
             </ContentBox>
 
+            <Figure label="Figure 1.3-1" caption={<>ベクトル <InlineMath math="\mathbf{a}=(1,2,-2)" /> の大きさは <InlineMath math="\|\mathbf{a}\|=3" /> であり、大きさで割ると、長さ <InlineMath math="1" /> の単位ベクトル <InlineMath math="\hat{\mathbf{a}}=(1/3,2/3,-2/3)" /> になる。</>}>
+                <Fig1_3_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -159,6 +165,12 @@ export default function InnerProductAndNorm() {
                 </p>
                 <BlockMath math="\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \, \|\mathbf{b}\|}." />
             </ContentBox>
+
+            <Figure label="Figure 1.3-2" caption={<>内積となす角。<InlineMath math="\mathbf{b}" /> の <InlineMath math="\mathbf{a}" /> 方向への正射影の長さは <InlineMath math="\|\mathbf{b}\|\cos\theta" /> で、内積 <InlineMath math="\mathbf{a}\cdot\mathbf{b}" /> は、これに <InlineMath math="\|\mathbf{a}\|" /> を掛けたものである。</>}>
+                <Fig1_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">次の備考で、なす角が直角のときを調べます。</p>
 
             <ContentBox type="remark" title="Remark （直交の条件）">
                 <p>

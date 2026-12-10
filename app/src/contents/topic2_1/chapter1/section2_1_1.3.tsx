@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function Subspaces() {
     return (
@@ -89,6 +91,12 @@ export default function Subspaces() {
             <ContentBox type="example" title="Example 1.3-3 （反例（零ベクトルを含まない））">
                 <p><InlineMath math="W=\{(x,y,z)\mid x+y+z=1\}" /> は、<InlineMath math="(0,0,0)" /> が <InlineMath math="0\neq 1" /> より <InlineMath math="W" /> に属さないので、零ベクトルを含まず部分空間ではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="\mathbb{R}^3" /> の2つの平面。原点を通る平面 <InlineMath math="2x-3y+z=0" /> は部分空間であり、原点を通らない平面 <InlineMath math="x+y+z=1" /> は零ベクトルを含まないので部分空間でない。</>}>
+                <Fig1_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">部分空間でない例を、もう1つ見ます。</p>
 
             <ContentBox type="example" title="Example 1.3-4 （反例（和について閉じない））">
                 <p><InlineMath math="W=\{(x,y)\in\mathbb{R}^2\mid xy=0\}" />（座標軸の和集合）を考える。<InlineMath math="(1,0)" /> と <InlineMath math="(0,1)" /> はともに <InlineMath math="W" /> に属するが、その和 <InlineMath math="(1,1)" /> は <InlineMath math="1\cdot 1=1\neq 0" /> より <InlineMath math="W" /> に属さない。和について閉じていないので部分空間ではない。</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function InfiniteSeries() {
     return (
@@ -154,6 +156,12 @@ export default function InfiniteSeries() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>等比級数 <InlineMath math="\displaystyle \sum_{n=0}^\infty \left(\tfrac{1}{2}\right)^n" /> の部分和 <InlineMath math="S_n" /> は、和 <InlineMath math="2" /> に近づく。</>}>
+                <Fig4_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">等比級数の考え方を、具体的な級数に応用します。</p>
 
             <ContentBox type="example" title="Example 4.1-2 （等比級数の利用）">
                 <p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_1_1 } from '../figures/Figures';
 
 export default function ImproperIntegralsInfiniteIntervals() {
     return (
@@ -80,6 +82,12 @@ export default function ImproperIntegralsInfiniteIntervals() {
                     （グラフの尻尾の「薄くなり方」が、<InlineMath math="1/x" /> より急激であれば全体の面積は有限に収まり、緩やかであればチリも積もって無限大に発散してしまうことを示している）
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 10.1-1" caption={<>無限区間の広義積分。区間が無限に延びても、面積は有限になりうる。</>}>
+                <Fig10_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">ほかの値も計算します。</p>
 
             <ContentBox type="example" title="Example 10.1-2 (標準的な広義積分の値)">
                 <BlockMath math="\int_0^{\infty}e^{-x}\,dx = \lim_{R \to \infty}\left[-e^{-x}\right]_0^R = \lim_{R \to \infty}(1 - e^{-R}) = 1" />

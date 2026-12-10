@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig5_5_1 } from '../figures/Figures';
 
 export default function ExtremaOfMultivariableFunctions() {
     return (
@@ -125,6 +127,12 @@ export default function ExtremaOfMultivariableFunctions() {
                     ※ 新しく関数 <InlineMath math="L(x,y,\lambda) = f(x,y) - \lambda g(x,y)" /> を導入し、「<InlineMath math="L" /> の勾配（各偏微分）がすべて0」という条件に相当すると覚えます。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 5.5-1" caption={<>拘束条件 <InlineMath math="g = 0" /> のもとでの <InlineMath math="f" /> の極値。等高線 <InlineMath math="f = c" /> が <InlineMath math="g = 0" /> に接する点で、<InlineMath math="\nabla f" /> と <InlineMath math="\nabla g" /> は平行になる。</>}>
+                <Fig5_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">この方法を、具体的な問題に適用します。</p>
 
             <ContentBox type="example" title="Example 5.5-2 （ラグランジュの未定乗数法の利用）">
                 <p>

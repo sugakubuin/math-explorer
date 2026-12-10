@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function Section2_3_3_4() {
     return (
@@ -34,6 +36,12 @@ export default function Section2_3_3_4() {
             <ContentBox type="example" title="Example 3.4-1 (上極限・下極限の計算)">
                 <p><InlineMath math="a_n = (-1)^n\left(1 + \dfrac{1}{n}\right)" /> について、偶数 <InlineMath math="n" /> では <InlineMath math="a_n = 1 + 1/n > 1" /> で減少し、奇数 <InlineMath math="n" /> では <InlineMath math="a_n = -(1 + 1/n) < -1" /> で増加する。<InlineMath math="k" /> 以降の項の上限は、<InlineMath math="k" /> が偶数なら <InlineMath math="M_k = 1 + 1/k" />、奇数なら <InlineMath math="M_k = 1 + 1/(k+1)" /> であり、<InlineMath math="M_k \to 1" /> である。同様に <InlineMath math="m_k \to -1" /> であり、<InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>数列 <InlineMath math="a_n=(-1)^n(1+1/n)" /> の上極限と下極限。上限の列（赤）は減少して <InlineMath math="\limsup" /> に、下限の列（緑）は増加して <InlineMath math="\liminf" /> に近づく。</>}>
+                <Fig3_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">有界でない場合も見ます。</p>
 
             <ContentBox type="example" title="Example 3.4-2 (有界でない数列)">
                 <p><InlineMath math="a_n = n(1 + (-1)^n)" />（偶数 <InlineMath math="n" /> で <InlineMath math="2n" />、奇数 <InlineMath math="n" /> で <InlineMath math="0" />）は上に有界でない。有界でない場合には、<InlineMath math="\sup_{n \ge k} a_n = \infty" /> であるから <InlineMath math="\limsup a_n = \infty" /> と約束する（同様に下に有界でないときは <InlineMath math="\liminf a_n = -\infty" />）。この数列では、すべての <InlineMath math="k" /> で <InlineMath math="\inf_{n \ge k} a_n = 0" /> であるから <InlineMath math="\liminf a_n = 0" /> となる。</p>

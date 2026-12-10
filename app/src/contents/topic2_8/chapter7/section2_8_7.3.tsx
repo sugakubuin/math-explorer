@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function DihedralGroups() {
     return (
@@ -33,6 +35,10 @@ export default function DihedralGroups() {
                 <p className="mt-2">(3) <InlineMath math="rs(x) = -x + 1" /> は <InlineMath math="0 \leftrightarrow 1" />、<InlineMath math="2 \leftrightarrow 3" /> と入れ替えるので、辺 <InlineMath math="01" /> と辺 <InlineMath math="23" /> の中点を通る直線に関する鏡映にあたる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>正方形（<InlineMath math="n = 4" />）の対称性。回転 <InlineMath math="r" />、鏡映 <InlineMath math="s" />、<InlineMath math="rs" /> と、4本の鏡映軸と <InlineMath math="90^\circ" /> の回転で、位数8の群 <InlineMath math="D_4" /> が得られる。</>}>
+                <Fig7_3_1 />
+            </Figure>
 
             <p>
                 定義の変換を <InlineMath math="r" /> と <InlineMath math="s" /> で表し、群の構造を決定します。

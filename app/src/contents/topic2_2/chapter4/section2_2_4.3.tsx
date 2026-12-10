@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function TotalDifferentiabilityDefinition() {
     return (
@@ -63,6 +65,10 @@ export default function TotalDifferentiabilityDefinition() {
             <ContentBox type="example" title="Example 4.3-2 (全微分による近似値の計算)">
                 <p><InlineMath math="f(x,y) = \sqrt{x^2 + y^2}" /> の <InlineMath math="(3, 4)" /> における全微分は、<InlineMath math="f_x = \dfrac{x}{\sqrt{x^2 + y^2}} = \dfrac{3}{5}" />、<InlineMath math="f_y = \dfrac{4}{5}" /> より <InlineMath math="df = \dfrac{3}{5}dx + \dfrac{4}{5}dy" /> である。<InlineMath math="dx = 0.03" />、<InlineMath math="dy = -0.02" /> とすると <InlineMath math="df = 0.018 - 0.016 = 0.002" /> であり、<InlineMath math="f(3.03, 3.98) \approx 5 + 0.002 = 5.002" /> と近似できる（真の値は <InlineMath math="5.0021\cdots" />）。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<><InlineMath math="\sqrt{x^2+y^2}" /> の点 <InlineMath math="(3,4,5)" /> における全微分。接平面は、点 <InlineMath math="P" /> の近くで曲面をよく近似する。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <p>
                 全微分可能性の定義は、1変数の微分可能性「<InlineMath math="f(a+h) = f(a) + f'(a)h + o(h)" />」の

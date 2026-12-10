@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function LyapunovFunctions() {
     return (
@@ -68,6 +70,10 @@ export default function LyapunovFunctions() {
                 <p className="mt-2">である。原点以外では <InlineMath math="y_1^4 + y_2^4 > 0" /> なので <InlineMath math="\dot{V} < 0" /> であり、<InlineMath math="V" /> は平面全体で狭義リャプノフ関数である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>自律系 <InlineMath math="y_1'=-y_2-y_1^3" />、<InlineMath math="y_2'=y_1-y_2^3" /> とリャプノフ関数 <InlineMath math="V=y_1^2+y_2^2" /> の等高線。解は等高線を内側へ横切るので、<InlineMath math="V" /> が減少する。</>}>
+                <Fig7_3_1 />
+            </Figure>
 
             <p>
                 <InlineMath math="V" /> の等高線 <InlineMath math="V = c" /> は平衡点を囲む閉曲線のような形をしており、<InlineMath math="\dot{V} \leq 0" /> は解がこの等高線を内側から外側へ横切らないことを意味します。この直観から、安定性の判定法が得られます。

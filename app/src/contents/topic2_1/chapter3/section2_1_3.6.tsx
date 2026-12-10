@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_6_1 } from '../figures/Figures';
 
 export default function QuotientVectorSpace() {
     return (
@@ -22,6 +24,10 @@ export default function QuotientVectorSpace() {
             <ContentBox type="example" title="Example 3.6-1 (平面を直線で割る)">
                 <p><InlineMath math="V = \mathbb{R}^2" />、<InlineMath math="W" /> を <InlineMath math="x" /> 軸とする。剰余類 <InlineMath math="(a, b) + W" /> は、高さ <InlineMath math="b" /> の水平な直線である。<InlineMath math="V/W" /> は水平な直線の全体であり、直線の和は高さの和になる。よって <InlineMath math="V/W" /> は <InlineMath math="\mathbb{R}" /> と同じ構造をもつ。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.6-1" caption={<>商ベクトル空間。<InlineMath math="W" /> に平行な直線（剰余類 <InlineMath math="v+W" />）の1本1本が、<InlineMath math="V/W" /> の元である。</>}>
+                <Fig3_6_1 />
+            </Figure>
             <p className="leading-relaxed">和とスカラー倍は代表元を使って定めたので、代表元の選び方によらないことを確かめる必要があります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.6-1 (well-defined であること)">

@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1 } from '../figures/Figures';
 
 export default function PathConnectedness() {
     return (
@@ -132,6 +134,10 @@ export default function PathConnectedness() {
                 <p className="mt-2">連結性：<InlineMath math="A = \{ (x, \sin(1/x)) \mid 0 < x \leq 1 \}" /> は連続関数 <InlineMath math="x \mapsto (x, \sin(1/x))" /> による <InlineMath math="(0, 1]" /> の像であり、<InlineMath math="(0, 1]" /> が連結であるから（Theorem 8.1-1）連結である（Theorem 8.2-1）。<InlineMath math="|y| \leq 1" /> をみたす <InlineMath math="y" /> について、<InlineMath math="x_n = 1/(\arcsin y + 2\pi n)" /> とおくと、<InlineMath math="x_n \to 0" />、<InlineMath math="\sin(1/x_n) = y" /> であるから、<InlineMath math="(0, y) \in \overline{A}" /> である。したがって <InlineMath math="A \subset S \subset \overline{A}" /> であり、Proposition 8.1-2 (2) より <InlineMath math="S" /> は連結である。</p>
                 <p className="mt-2">非弧状連結性：<InlineMath math="(0, 0)" /> と <InlineMath math="(1, \sin 1)" /> を結ぶ道 <InlineMath math="\gamma = (\gamma_1, \gamma_2): [0, 1] \to S" /> があったとする。<InlineMath math="B = \{ (0, y) \}" /> は <InlineMath math="S" /> の閉集合であるから、<InlineMath math="T = \{ t \mid \gamma(t) \in B \}" /> は閉集合であり、<InlineMath math="t_0 = \max T" /> が存在して <InlineMath math="t_0 < 1" /> である。<InlineMath math="t_0 < t \leq 1" /> では <InlineMath math="\gamma_1(t) > 0" /> であり、<InlineMath math="\gamma_2(t) = \sin(1/\gamma_1(t))" /> である。<InlineMath math="\gamma_1(t_0) = 0" /> であり、<InlineMath math="\gamma_1" /> は連続であるから、任意の <InlineMath math="\delta > 0" /> について <InlineMath math="\gamma_1((t_0, t_0 + \delta))" /> は <InlineMath math="0" /> に十分近い正の値をすべてとる（中間値の定理）。したがって、<InlineMath math="t_0 < s, s' < t_0 + \delta" /> で <InlineMath math="\gamma_2(s) = 1" />、<InlineMath math="\gamma_2(s') = -1" /> となるものがある。ところが <InlineMath math="\gamma_2(t_0) \in [-1, 1]" /> であり、<InlineMath math="\gamma_2" /> は <InlineMath math="t_0" /> で連続であるから、<InlineMath math="\delta" /> を十分小さくとれば <InlineMath math="|\gamma_2(t) - \gamma_2(t_0)| < 1" /> が <InlineMath math="|t - t_0| < \delta" /> で成り立ち、<InlineMath math="|\gamma_2(s) - \gamma_2(s')| < 2" /> となって矛盾する。よって <InlineMath math="S" /> は弧状連結でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<>位相幾何学者の正弦曲線。<InlineMath math="y=\sin(1/x)" /> のグラフと縦線分を合わせた集合は、連結であるが弧状連結でない。</>}>
+                <Fig8_3_1 />
+            </Figure>
 
 
             <p>

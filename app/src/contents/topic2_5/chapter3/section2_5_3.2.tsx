@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function ContinuityEquivalences() {
     return (
@@ -40,6 +42,10 @@ export default function ContinuityEquivalences() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>連続写像と開集合。<InlineMath math="Y" /> の開集合 <InlineMath math="V" /> の逆像 <InlineMath math="f^{-1}(V)" /> は、<InlineMath math="X" /> の開集合である。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <p>
                 同値条件を使うと、連続性の確認も、不連続性の確認も、状況に合わせて最も扱いやすい形で行えます。まず閉集合による条件の使い方を見ましょう。

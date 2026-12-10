@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function MultivariableFunctions() {
     return (
@@ -60,6 +62,10 @@ export default function MultivariableFunctions() {
                     等高線が円になることから、立体的な形（お椀型）を容易に想像できる。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>2変数関数 <InlineMath math="f(x, y) = x^2 + y^2" /> のグラフ（曲面）と等高線。高さ <InlineMath math="f = c" /> の切り口を <InlineMath math="xy" /> 平面に射影したものが、等高線である。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function PowerSeries() {
     return (
@@ -82,6 +84,12 @@ export default function PowerSeries() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>べき級数の収束半径 <InlineMath math="R" />。中心 <InlineMath math="a" /> から距離 <InlineMath math="R" /> 未満の点で収束し、<InlineMath math="R" /> より大きい点で発散する。端点では、収束も発散も起こりうる。</>}>
+                <Fig4_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">収束する範囲を、端点での収束も含めて、次のように定めます。</p>
 
             <ContentBox type="definition" title="Definition 4.3-2 （収束域）">
                 <p>

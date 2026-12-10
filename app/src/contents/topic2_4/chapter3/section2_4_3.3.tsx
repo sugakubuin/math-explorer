@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function EquivalenceClassesAndQuotientSets() {
     return (
@@ -86,6 +88,10 @@ export default function EquivalenceClassesAndQuotientSets() {
                 <p>法 <InlineMath math="3" /> の合同関係による <InlineMath math="\mathbb{Z}" /> の商集合は <InlineMath math="\mathbb{Z}/3\mathbb{Z} = \{[0], [1], [2]\}" /> であり、3つの元をもつ。各整数はこの3つの同値類のちょうど1つに属する。</p>
                 <p className="mt-2"><InlineMath math="\mathbb{R}" /> 上の関係 <InlineMath math="x \sim y \iff x - y \in \mathbb{Z}" /> による商集合 <InlineMath math="\mathbb{R}/\mathbb{Z}" /> の各同値類は、<InlineMath math="[x] = \{x + n \mid n \in \mathbb{Z}\}" /> であり、<InlineMath math="[0, 1)" /> の点ちょうど1つを含む。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>法 <InlineMath math="3" /> の合同による <InlineMath math="\mathbb{Z}" /> の同値類（色が類）と、<InlineMath math="x-y\in\mathbb{Z}" /> による <InlineMath math="\mathbb{R}" /> の同値類。同値類は互いに交わらず、全体を分割する。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p className="mt-4">
                 Proposition 3.3-1 からわかるように、商集合は元の集合 <InlineMath math="A" /> を「隙間なく、かつ重なりなく」いくつかのブロックに切り分けたものになっています。これを数学用語で<strong>分割</strong>と呼びます。

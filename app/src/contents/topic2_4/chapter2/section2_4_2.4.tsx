@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function ImageAndPreimageProperties() {
     return (
@@ -119,6 +121,10 @@ export default function ImageAndPreimageProperties() {
                 <BlockMath math="f^{-1}(A^c) = (-\infty, -\sqrt{2}) \cup (\sqrt{2}, \infty)" />
                 <p className="mt-2">は <InlineMath math="(f^{-1}(A))^c" /> と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<><InlineMath math="f(x)=x^2" /> による逆像。<InlineMath math="A=[0,2]" />、<InlineMath math="B=[1,4]" /> に対し、<InlineMath math="f^{-1}(A)" /> と <InlineMath math="f^{-1}(B)" /> は <InlineMath math="x" /> 軸上の区間（太線）になる。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

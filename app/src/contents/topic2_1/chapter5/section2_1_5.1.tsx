@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function EigenvalueAndEigenvector() {
     return (
@@ -44,6 +46,10 @@ export default function EigenvalueAndEigenvector() {
             <ContentBox type="example" title="Example 5.1-1 （固有値・固有ベクトルの例）">
                 <p><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> に対して <InlineMath math="A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\3\end{pmatrix}=3\begin{pmatrix}1\\1\end{pmatrix}" /> であるから、<InlineMath math="3" /> は固有値であり <InlineMath math="(1,1)^T" /> は固有ベクトルである。また <InlineMath math="A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}" /> であるから、<InlineMath math="1" /> も固有値で <InlineMath math="(1,-1)^T" /> が固有ベクトルである。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> の固有ベクトル。<InlineMath math="v=(1,1)" /> は <InlineMath math="3" /> 倍に、<InlineMath math="u=(1,-1)" /> はそのままになり、向きを変えない。一般のベクトル <InlineMath math="w" /> は向きが変わる。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 定義で零ベクトルを除外している理由を、補足しておきます。

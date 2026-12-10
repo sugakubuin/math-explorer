@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function DedekindCutsAndRealNumbers() {
     return (
@@ -51,6 +53,12 @@ export default function DedekindCutsAndRealNumbers() {
                 <p className="mt-2">Theorem 1.1-1 により <InlineMath math="x^2 = 2" /> をみたす有理数はないので、<InlineMath math="A \cup B = \mathbb{Q}" /> かつ <InlineMath math="A \cap B = \emptyset" /> である。<InlineMath math="a \in A" />、<InlineMath math="b \in B" /> とすると、<InlineMath math="a \le 0" /> ならば <InlineMath math="a < b" /> であり、<InlineMath math="a > 0" /> ならば <InlineMath math="a^2 < 2 < b^2" /> より <InlineMath math="a < b" /> である。</p>
                 <p className="mt-2"><InlineMath math="A" /> に最大元がないことを確かめる。<InlineMath math="a \in A" /> が <InlineMath math="a > 0" /> のとき、<InlineMath math="a' = \dfrac{2a + 2}{a + 2}" /> とおくと、Proposition 1.1-1 の証明の計算により <InlineMath math="a' > a" /> かつ <InlineMath math="a'^2 - 2 = \dfrac{2(a^2 - 2)}{(a + 2)^2} < 0" /> であるから、<InlineMath math="a' \in A" /> は <InlineMath math="a" /> より大きい。<InlineMath math="B" /> についても、<InlineMath math="b \in B" /> に対して <InlineMath math="b' = \dfrac{2b + 2}{b + 2}" /> は <InlineMath math="b" /> より小さく、<InlineMath math="b'^2 > 2" /> であるから <InlineMath math="b' \in B" /> となり、<InlineMath math="B" /> に最小元はない。したがって <InlineMath math="(A, B)" /> は有理数に対応しない切断であり、これを実数としての「<InlineMath math="\sqrt{2}" />」と呼ぶ。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<><InlineMath math="\sqrt{2}" /> に対応する切断。有理数全体が、下組 <InlineMath math="L" /> と上組 <InlineMath math="R" /> に分かれる。</>}>
+                <Fig1_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">切断の大小関係を確かめます。</p>
 
             <ContentBox type="example" title="Example 1.2-3 (切断の大小関係の確認)">
                 <p>実数 <InlineMath math="1" />、<InlineMath math="\sqrt{2}" />、<InlineMath math="2" /> に対応する切断の下組を <InlineMath math="A_1 = \{q \mid q < 1\}" />、</p>

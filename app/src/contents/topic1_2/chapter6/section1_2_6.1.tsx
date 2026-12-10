@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function DoubleIntegrals() {
     return (
@@ -113,6 +115,12 @@ export default function DoubleIntegrals() {
                 <BlockMath math="\iint_D f(x,y) \, dx dy = \int_c^d \left( \int_{h_1(y)}^{h_2(y)} f(x,y) \, dx \right) dy" />
                 <p className="text-sm mt-1">（先に <InlineMath math="x" /> について積分し、後から <InlineMath math="y" /> で積分する）</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>同じ領域 <InlineMath math="D" /> を、縦の線分で切る場合と、横の線分で切る場合。どちらで切るかによって、累次積分の順序と積分範囲が決まる。</>}>
+                <Fig6_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">積分順序の交換を、具体例で確かめます。</p>
 
             <ContentBox type="example" title="Example 6.1-1 （積分順序の交換とその効果）">
                 <p>

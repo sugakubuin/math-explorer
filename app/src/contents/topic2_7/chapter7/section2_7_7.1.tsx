@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function OrderAndPrimitiveRoots() {
     return (
@@ -49,6 +51,10 @@ export default function OrderAndPrimitiveRoots() {
             <ContentBox type="example" title="Example 7.1-2 (原始根の例)">
                 <p>Example 7.1-1 より <InlineMath math="3" /> は <InlineMath math="7" /> の原始根で、<InlineMath math="2" /> はそうでない。<InlineMath math="8" /> を法とすると、<InlineMath math="1, 3, 5, 7" /> の2乗はすべて <InlineMath math="1" /> なので、位数は <InlineMath math="2" /> 以下である。<InlineMath math="\phi(8) = 4" /> だから、<InlineMath math="8" /> には原始根がない。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<><InlineMath math="7" /> を法とする <InlineMath math="3" /> の冪。<InlineMath math="3^0,3^1,\ldots,3^5" /> が、すべての非零剰余を巡るので、<InlineMath math="3" /> は原始根である。</>}>
+                <Fig7_1_1 />
+            </Figure>
             <p className="leading-relaxed">素数を法とする場合には必ず存在します。鍵は、多項式の根の個数の制限です。</p>
 
             <ContentBox type="lemma" title="Lemma 7.1-1 (合同方程式の解の個数)">

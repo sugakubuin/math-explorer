@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function MultivariableLimitContinuity() {
     return (
@@ -92,6 +94,10 @@ export default function MultivariableLimitContinuity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<><InlineMath math="f(x,y)=\dfrac{xy}{x^2+y^2}" /> の原点での極限。原点に近づく直線によって、極限値が <InlineMath math="0" />、<InlineMath math="\tfrac{1}{2}" />、<InlineMath math="-\tfrac{1}{2}" /> と異なる。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <p>
                 では、「あらゆる経路で同じ値」という強い条件が実際に破れる例を見てみましょう。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1, Fig1_4_2 } from '../figures/Figures';
 
 export default function VectorCauchySchwarz() {
     return (
@@ -124,39 +126,9 @@ export default function VectorCauchySchwarz() {
                 </div>
             </ContentBox>
 
-            <div className="flex flex-col items-center my-8">
-                <svg width="340" height="200" viewBox="-10 -15 340 200" className="max-w-full">
-                    <defs>
-                        <marker id="arr-tri" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                            <path d="M0,0 L0,6 L8,3 z" fill="#1a1208" className="fill-slate-900 dark:fill-slate-100" />
-                        </marker>
-                    </defs>
-
-                    {/* Triangle */}
-                    <path d="M40,160 L140,40 L280,160 z" fill="none" stroke="#ddd" strokeWidth="1" className="stroke-slate-300 dark:stroke-slate-700" />
-
-                    {/* Vector a */}
-                    <line x1="40" y1="160" x2="136" y2="45" className="stroke-blue-600 dark:stroke-blue-400" strokeWidth="2.5" markerEnd="url(#arr-tri)" />
-                    <text x="70" y="90" fontSize="16" className="fill-blue-600 dark:fill-blue-400 font-serif italic font-bold">a</text>
-
-                    {/* Vector b */}
-                    <line x1="140" y1="40" x2="276" y2="156" className="stroke-emerald-600 dark:stroke-emerald-400" strokeWidth="2.5" markerEnd="url(#arr-tri)" />
-                    <text x="220" y="90" fontSize="16" className="fill-emerald-600 dark:fill-emerald-400 font-serif italic font-bold">b</text>
-
-                    {/* Vector a+b */}
-                    <line x1="40" y1="160" x2="276" y2="160" className="stroke-rose-600 dark:stroke-rose-400" strokeWidth="2.5" markerEnd="url(#arr-tri)" />
-                    <text x="150" y="185" fontSize="16" className="fill-rose-600 dark:fill-rose-400 font-serif italic font-bold">a + b</text>
-
-                    {/* Points */}
-                    <circle cx="40" cy="160" r="3" className="fill-slate-800 dark:fill-slate-200" />
-                    <circle cx="140" cy="40" r="3" className="fill-slate-800 dark:fill-slate-200" />
-                    <circle cx="280" cy="160" r="3" className="fill-slate-800 dark:fill-slate-200" />
-                </svg>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic text-center">
-                    図 1.4 &nbsp; 三角不等式の幾何学的意味。<br />
-                    2辺の長さの和 <InlineMath math="\|\mathbf{a}\| + \|\mathbf{b}\|" /> は、残りの1辺の長さ <InlineMath math="\|\mathbf{a}+\mathbf{b}\|" /> 以上になる。
-                </p>
-            </div>
+            <Figure label="Figure 1.4-1" caption={<>三角不等式。2辺の長さの和 <InlineMath math="\|\mathbf{a}\|+\|\mathbf{b}\|" /> は、残りの1辺の長さ <InlineMath math="\|\mathbf{a}+\mathbf{b}\|" /> 以上である。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -198,6 +170,12 @@ export default function VectorCauchySchwarz() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 1.4-2" caption={<>一次独立と一次従属。2つのベクトルが一次独立ならば、平面を張る。一次従属ならば、同じ直線の上にある。</>}>
+                <Fig1_4_2 />
+            </Figure>
+
+            <p className="leading-relaxed">具体的なベクトルで、一次独立かどうかを調べます。</p>
 
             {/* Example 1.4-1 */}
             <ContentBox type="example" title="Example 1.4-1">

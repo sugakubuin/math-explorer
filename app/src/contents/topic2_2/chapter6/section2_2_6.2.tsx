@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function CriticalPointsClassification() {
     return (
@@ -119,6 +121,12 @@ export default function CriticalPointsClassification() {
             <ContentBox type="example" title="Example 6.2-3 (ヘッセ行列による判定)">
                 <p><InlineMath math="f(x,y) = x^2 + 2xy + 3y^2" /> の原点は臨界点で、<InlineMath math="H = \begin{pmatrix}2 & 2 \\ 2 & 6\end{pmatrix}" /> である。固有方程式 <InlineMath math="\lambda^2 - 8\lambda + 8 = 0" /> より <InlineMath math="\lambda = 4 \pm 2\sqrt{2}" /> はともに正であるから <InlineMath math="H" /> は正定値であり、Theorem 6.2-1 より原点は狭義の極小点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<><InlineMath math="f=x^2+2xy+3y^2" /> は、ヘッセ行列が正定値なので、原点で狭義の極小になる。</>}>
+                <Fig6_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">判定できない場合も調べます。</p>
 
             <ContentBox type="example" title="Example 6.2-4 (判定できない場合)">
                 <p><InlineMath math="f(x,y) = x^4 + y^4" /> の原点では <InlineMath math="H = \begin{pmatrix}0 & 0 \\ 0 & 0\end{pmatrix}" /> となり、Theorem 6.2-1 は適用できない。しかし直接、<InlineMath math="f(x,y) \geq 0 = f(0,0)" /> から原点が極小点であることが分かる。一方、<InlineMath math="f(x,y) = x^4 - y^4" /> の原点でも <InlineMath math="H = O" /> であるが、<InlineMath math="x" /> 軸上では <InlineMath math="f > 0" />、<InlineMath math="y" /> 軸上では <InlineMath math="f < 0" /> であるから、鞍点である。ヘッセ行列が半定値のときは、定理だけでは判定できない。</p>

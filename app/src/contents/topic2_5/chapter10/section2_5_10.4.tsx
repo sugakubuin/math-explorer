@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_4_1 } from '../figures/Figures';
 
 export default function BanachFixedPointTheorem() {
     return (
@@ -79,6 +81,10 @@ export default function BanachFixedPointTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 10.4-1" caption={<>バナッハの不動点定理。反復 <InlineMath math="x_{n+1}=f(x_n)" /> は、不動点 <InlineMath math="x^*" /> に収束する。</>}>
+                <Fig10_4_1 />
+            </Figure>
 
             <p>
                 定理の証明は、不動点が逐次近似 <InlineMath math="x_{n+1} = f(x_n)" /> の極限として得られることを示しています。同じ議論から、近似の誤差も評価できます。

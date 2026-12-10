@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function FunctionLimits() {
     return (
@@ -137,18 +139,9 @@ export default function FunctionLimits() {
                 </div>
             </ContentBox>
 
-            {/* Figure 1.3-1 - 片側極限 */}
-            <div className="flex flex-col items-center my-8">
-                <img
-                    src="/images/fig1_2_1.svg"
-                    alt="片側極限：x→a- のとき曲線(赤)がL1に、x→a+ のとき曲線(青)がL2に近づく。L1≠L2のとき極限は存在しない"
-                    className="w-full max-w-[580px] h-auto rounded border border-slate-200 dark:border-slate-700"
-                />
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic">
-                    Figure 1.3-1 &nbsp; 左側極限 <InlineMath math="L_1" /> と右側極限 <InlineMath math="L_2" /> が異なる場合。<br />
-                    <InlineMath math="L_1 \neq L_2" /> のとき、<InlineMath math="\displaystyle \lim_{x \to a}f(x)" /> は存在しない。
-                </p>
-            </div>
+            <Figure label="Figure 1.3-1" caption={<>左側極限 <InlineMath math="L_1" /> と右側極限 <InlineMath math="L_2" /> が異なる場合。<InlineMath math="L_1 \neq L_2" /> のとき、<InlineMath math="\displaystyle \lim_{x \to a}f(x)" /> は存在しない。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Figure 1.3-1 のように左右の高さが食い違う典型例が、符号関数や絶対値を割った商です。

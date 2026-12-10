@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig11_3_1 } from '../figures/Figures';
 
 export default function Section2_2_11_3() {
     return (
@@ -75,6 +77,10 @@ export default function Section2_2_11_3() {
                     分母が <InlineMath math="0" /> にならないことこそが、正則性の条件 <InlineMath math="\mathbf{r}_u \times \mathbf{r}_v \neq \mathbf{0}" /> なのです。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 11.3-1" caption={<>パラメータ曲面。座標格子の像が曲面上の曲線網になり、接ベクトル <InlineMath math="\mathbf{r}_u" />、<InlineMath math="\mathbf{r}_v" /> が接平面を張る。</>}>
+                <Fig11_3_1 />
+            </Figure>
 
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

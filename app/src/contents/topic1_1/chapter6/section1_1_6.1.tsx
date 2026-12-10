@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function EigenIntro() {
     return (
@@ -55,6 +57,12 @@ export default function EigenIntro() {
                     よって、<InlineMath math="\lambda = 3" /> は固有値であり、<InlineMath math="\mathbf{x} = {}^t(1, 0)" /> はその固有ベクトルです。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>行列 <InlineMath math="A = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}" /> による単位円の像。<InlineMath math="\mathbf{e}_1, \mathbf{e}_2" /> は向きを変えずに伸縮されるが、一般のベクトル <InlineMath math="\mathbf{u}" /> は向きが変わる。</>}>
+                <Fig6_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">この性質が、固有ベクトルの考え方の出発点になります。</p>
 
             <ContentBox type="note" title="Note">
                 <p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function Section2_3_3_1() {
     return (
@@ -33,6 +35,12 @@ export default function Section2_3_3_1() {
                 <p><InlineMath math="a_n = \dfrac{n + 1}{2n}" /> が <InlineMath math="\dfrac{1}{2}" /> に収束することを示す。<InlineMath math="\left|a_n - \dfrac{1}{2}\right| = \dfrac{1}{2n}" /> であるから、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N > \dfrac{1}{2\varepsilon}" /> となる自然数 <InlineMath math="N" /> をアルキメデスの原理（Theorem 2.4-1）により選べば、<InlineMath math="n \ge N" /> のとき</p>
                 <BlockMath math="\left|a_n - \dfrac{1}{2}\right| = \dfrac{1}{2n} \le \dfrac{1}{2N} < \varepsilon" />
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<><InlineMath math="a_n=(n+1)/(2n)" /> は <InlineMath math="1/2" /> に収束する。<InlineMath math="\varepsilon=0.1" /> のとき、<InlineMath math="n\ge 6" /> の項はすべて <InlineMath math="1/2" /> の <InlineMath math="\varepsilon" /> 近傍に入る。</>}>
+                <Fig3_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">発散の場合も確かめます。</p>
 
             <ContentBox type="example" title="Example 3.1-2 (発散の証明)">
                 <p><InlineMath math="a_n = (-1)^n" /> が収束しないことを示す。ある <InlineMath math="\alpha" /> に収束すると仮定し、<InlineMath math="\varepsilon = 1/2" /> とおくと、ある <InlineMath math="N" /> があって <InlineMath math="n \ge N" /> ならば <InlineMath math="|a_n - \alpha| < 1/2" /> である。偶数 <InlineMath math="n \ge N" /> と奇数 <InlineMath math="n \ge N" /> をとれば <InlineMath math="|1 - \alpha| < 1/2" /> かつ <InlineMath math="|-1 - \alpha| < 1/2" /> となり、三角不等式から</p>

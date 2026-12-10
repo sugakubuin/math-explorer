@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig9_2_1 } from '../figures/Figures';
 
 export default function GramSchmidtTheorem() {
     return (
@@ -94,6 +96,10 @@ export default function GramSchmidtTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 9.2-1" caption={<>グラム＝シュミットの方法。<InlineMath math="v_2" /> から <InlineMath math="u_1" /> 方向の成分を引くと、<InlineMath math="u_1" /> に直交する <InlineMath math="w_2" /> が得られる。</>}>
+                <Fig9_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 2本のベクトルで、手順を実行してみます。

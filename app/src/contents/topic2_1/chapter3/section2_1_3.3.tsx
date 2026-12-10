@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function DimensionTheorem() {
     return (
@@ -101,6 +103,10 @@ export default function DimensionTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>次元定理。<InlineMath math="V" /> は核と補空間 <InlineMath math="U" /> に分かれ、<InlineMath math="T" /> は <InlineMath math="U" /> を像の上へ同型に移す。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 定理の意味を、直観的な見方から補足します。

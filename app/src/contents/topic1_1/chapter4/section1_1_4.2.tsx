@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function Determinant3x3() {
     return (
@@ -50,6 +52,12 @@ export default function Determinant3x3() {
                     <InlineMath math="4 \times 4" /> 以上では成り立たないので注意が必要です（後述の「余因子展開」を使います）。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>サラスの方法。右下がりの3つの積を足し、右上がりの3つの積を引く。</>}>
+                <Fig4_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">サラスの方法で、具体的に計算します。</p>
 
             {/* Example 4.2-1 */}
             <ContentBox type="example" title="Example 4.2-1">

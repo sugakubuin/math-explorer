@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1, Fig6_4_2 } from '../figures/Figures';
 
 export default function PolarAndOtherCoordinates() {
     return (
@@ -35,6 +37,12 @@ export default function PolarAndOtherCoordinates() {
                 </p>
                 <BlockMath math="\iint_D f(x,y) \, dx dy = \iint_E f(r\cos\theta, r\sin\theta) \cdot r \, dr d\theta" />
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>極座標 <InlineMath math="(r, \theta)" /> と、微小領域の面積。縦 <InlineMath math="dr" />、横 <InlineMath math="r\,d\theta" /> の長方形とみなせるので、<InlineMath math="dA \approx r\,dr\,d\theta" /> となる。</>}>
+                <Fig6_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">極座標への変換を使って、具体的な積分を計算します。</p>
 
             <ContentBox type="example" title="Example 6.4-1 （ガウス積分）">
                 <p>
@@ -100,6 +108,12 @@ export default function PolarAndOtherCoordinates() {
                 <BlockMath math="x = r \sin \phi \cos \theta, \quad y = r \sin \phi \sin \theta, \quad z = r \cos \phi" />
                 <p className="mt-2 text-center text-sm">（範囲：<InlineMath math="r \ge 0, \,\, 0 \le \theta \le 2\pi, \,\, 0 \le \phi \le \pi" />）</p>
             </ContentBox>
+
+            <Figure label="Figure 6.4-2" caption={<>円柱座標 <InlineMath math="(r, \theta, z)" /> と球座標 <InlineMath math="(\rho, \varphi, \theta)" />。球座標の <InlineMath math="\varphi" /> は <InlineMath math="z" /> 軸からの角、<InlineMath math="\theta" /> は <InlineMath math="xy" /> 平面での角である。</>}>
+                <Fig6_4_2 />
+            </Figure>
+
+            <p className="leading-relaxed">球座標でのヤコビアンは、次のようになります。</p>
 
             <ContentBox type="proposition" title="Proposition 6.4-3 （球座標のヤコビアン）">
                 <p>

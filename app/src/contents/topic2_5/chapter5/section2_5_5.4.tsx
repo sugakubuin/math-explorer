@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_4_1, Fig5_4_2 } from '../figures/Figures';
 
 export default function QuotientSpaceExamples() {
     return (
@@ -26,11 +28,21 @@ export default function QuotientSpaceExamples() {
                 <p className="mt-2">Proposition 5.3-1 より <InlineMath math="f" /> は商写像であり、Proposition 5.3-2 より <InlineMath math="[0, 1]/\sim\ \cong S^1" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.4-1" caption={<>線分から円を作る。<InlineMath math="[0,1]" /> の両端 <InlineMath math="0" />、<InlineMath math="1" /> を同一視すると、円周 <InlineMath math="S^1" /> に同相な空間が得られる。</>}>
+                <Fig5_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、2次元の例を調べます。</p>
+
             <ContentBox type="example" title="Example 5.4-2 (トーラスとクラインの壺)">
                 <p>正方形 <InlineMath math="Q = [0, 1] \times [0, 1]" /> の辺を貼り合わせて得られる、2つの曲面を考える。</p>
                 <p className="mt-2">(1) <InlineMath math="(0, t) \sim (1, t)" />、<InlineMath math="(s, 0) \sim (s, 1)" /> で貼り合わせた商空間を <b>トーラス（torus）</b> という。<InlineMath math="g: Q \to S^1 \times S^1" />、<InlineMath math="g(s, t) = (f(s), f(t))" />（<InlineMath math="f" /> は Example 5.4-1 の写像）は連続な全射であり、<InlineMath math="g(s, t) = g(s', t')" /> となることは上の同値関係に他ならない。<InlineMath math="S^1 \times S^1" /> を <InlineMath math="\mathbb{R}^4" /> の部分空間とみなすと、Example 5.4-1 と同様の点列の議論により <InlineMath math="g" /> は閉写像である。よって Proposition 5.3-1 と Proposition 5.3-2 より、トーラスは <InlineMath math="S^1 \times S^1" /> と同相である。</p>
                 <p className="mt-2">(2) <InlineMath math="(0, t) \sim (1, 1 - t)" />、<InlineMath math="(s, 0) \sim (s, 1)" /> で貼り合わせた商空間を <b>クラインの壺（Klein bottle）</b> という。左右の辺を、向きを逆にして貼り合わせたものであり、3次元空間の中には自己交差なしには実現できない。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.4-2" caption={<>正方形の辺の貼り合わせ。向きをそろえて貼るとトーラス、左右の辺を逆向きに貼るとクラインの壺が得られる。</>}>
+                <Fig5_4_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1 } from '../figures/Figures';
 
 export default function CauchyMeanValueTheorem() {
     return (
@@ -67,6 +69,10 @@ export default function CauchyMeanValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>コーシーの平均値の定理。曲線 <InlineMath math="(g(t),f(t))" /> の弦と平行な接線が、パラメータが <InlineMath math="a" /> と <InlineMath math="b" /> の間の点 <InlineMath math="c" /> で引ける。</>}>
+                <Fig2_3_1 />
+            </Figure>
 
             <p>
                 コーシーの平均値定理が示す <InlineMath math="c" /> を、具体的な2つの関数で求めてみます。

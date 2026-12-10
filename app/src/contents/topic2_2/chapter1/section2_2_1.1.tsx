@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function EpsilonDeltaLimitDefinition() {
     return (
@@ -53,6 +55,10 @@ export default function EpsilonDeltaLimitDefinition() {
                     <InlineMath math="\displaystyle \lim_{x \to 3} (2x + 1) = 7" /> が示された。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<><InlineMath math="\lim_{x\to 3}(2x+1)=7" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" />。<InlineMath math="\varepsilon=1" /> のとき <InlineMath math="\delta=1/2" /> とすると、グラフは <InlineMath math="7" /> の <InlineMath math="\varepsilon" /> 近傍の帯に入る。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <p>
                 この定義の高度に形式的な見た目には圧倒されるかもしれませんが、その本質は意外にシンプルです。

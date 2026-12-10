@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function Determinant2x2() {
     return (
@@ -87,6 +89,12 @@ export default function Determinant2x2() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>2次の行列式と面積。列ベクトル <InlineMath math="\mathbf{a}" />、<InlineMath math="\mathbf{b}" /> が張る平行四辺形の面積 <InlineMath math="S" /> が、行列式の絶対値に等しい。<InlineMath math="\mathbf{a}" /> から <InlineMath math="\mathbf{b}" /> へ反時計回りなら、符号は正である。</>}>
+                <Fig4_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">具体的な行列で、確かめます。</p>
 
             {/* Example 4.1-2 */}
             <ContentBox type="example" title="Example 4.1-2">

@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function InteriorClosureBoundary() {
     return (
@@ -115,6 +117,10 @@ export default function InteriorClosureBoundary() {
                 <p>Example 2.2-2 の空間 <InlineMath math="X = \{a, b, c\}" />、<InlineMath math="\mathcal{O} = \{\emptyset, \{a\}, \{a, b\}, X\}" /> で <InlineMath math="A = \{b\}" /> とする。<InlineMath math="\mathrm{Int}(A) = \emptyset" />、<InlineMath math="\overline{A} = \{b, c\}" /> であるから、境界は <InlineMath math="\partial A = \{b, c\}" /> である。</p>
                 <p className="mt-2">導集合を求める。<InlineMath math="c" /> を含む開集合は <InlineMath math="X" /> のみで、<InlineMath math="X \cap (A \setminus \{c\}) = \{b\} \neq \emptyset" /> であるから <InlineMath math="c \in A'" /> である。<InlineMath math="b" /> を含む開集合 <InlineMath math="\{a, b\}" /> と <InlineMath math="X" /> のうち <InlineMath math="\{a, b\}" /> は <InlineMath math="A \setminus \{b\} = \emptyset" /> と交わらないので <InlineMath math="b \notin A'" /> である。<InlineMath math="a" /> を含む開集合 <InlineMath math="\{a\}" /> は <InlineMath math="A" /> と交わらないので <InlineMath math="a \notin A'" /> である。よって <InlineMath math="A' = \{c\}" /> であり、<InlineMath math="\overline{A} = A \cup A' = \{b, c\}" /> が確認できる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<><InlineMath math="X=\{a,b,c\}" />、<InlineMath math="\mathcal{O}=\{\emptyset,\{a\},\{a,b\},X\}" /> における <InlineMath math="A=\{b\}" /> の内部・境界・閉包。内側の楕円が開集合である。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="mt-4">
                 これらの概念の間には、空間を分割するような美しい関係があります。

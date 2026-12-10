@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function SolutionExistence() {
     return (
@@ -100,6 +102,12 @@ export default function SolutionExistence() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>2元連立1次方程式の解の個数。2直線が1点で交われば解は1つ、平行ならば解なし、一致すれば解は無数にある。</>}>
+                <Fig3_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">3つの場合を、具体的な連立方程式で確かめます。</p>
 
             {/* Example 3.4-2: No Solution */}
             <ContentBox type="example" title="Example 3.4-2 （不能：解が存在しない場合）">

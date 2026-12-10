@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function ExamplesOfGroups() {
     return (
@@ -155,6 +157,10 @@ export default function ExamplesOfGroups() {
                 <p className="mt-2">であり、<InlineMath math="\sigma\tau \neq \tau\sigma" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>正三角形の対称性。Example 1.2-7 の <InlineMath math="\sigma = (1\,2)" />、<InlineMath math="\tau = (2\,3)" /> は鏡映、<InlineMath math="\sigma\tau" /> は <InlineMath math="120^\circ" /> の回転にあたる。残りの鏡映は <InlineMath math="\sigma\tau\sigma = (1\,3)" /> である。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p>
                 対称群が実際に群であることと、その位数を確かめます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function FundamentalTheorem() {
     return (
@@ -60,6 +62,10 @@ export default function FundamentalTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>面積関数 <InlineMath math="\displaystyle S(x) = \int_a^x f(t)\,dt" />。<InlineMath math="x" /> を <InlineMath math="h" /> だけ動かすと、面積は、高さ <InlineMath math="f(x)" />、幅 <InlineMath math="h" /> の長方形の分だけ増える。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_6_1, Fig1_6_2 } from '../figures/Figures';
 
 export default function LinesAndPlanes() {
     return (
@@ -21,6 +23,10 @@ export default function LinesAndPlanes() {
                 <p><InlineMath math="P(1, 2, 0)" /> と <InlineMath math="Q(3, 1, 4)" /> を通る直線は、<InlineMath math="\mathbf{d} = (2, -1, 4)" /> を方向ベクトルとして <InlineMath math="\mathbf{x} = (1 + 2t,\; 2 - t,\; 4t)" /> と表せる。成分から <InlineMath math="t" /> を消去すると、次の形になる。</p>
                 <BlockMath math="\frac{x - 1}{2} = \frac{y - 2}{-1} = \frac{z}{4}" />
             </ContentBox>
+
+            <Figure label="Figure 1.6-1" caption={<>2点 <InlineMath math="P(1,2,0)" />、<InlineMath math="Q(3,1,4)" /> を通る直線。<InlineMath math="P" /> から方向ベクトル <InlineMath math="\mathbf{d}=(2,-1,4)" /> の <InlineMath math="t" /> 倍だけ進んだ位置に、直線上の点がある。</>}>
+                <Fig1_6_1 />
+            </Figure>
             <p className="leading-relaxed">この最後の形は、方向ベクトルの成分がどれも <InlineMath math="0" /> でないときに使えます。空間では、直線は1本の1次方程式では表せないことに注意してください。1次方程式が1本だけなら、それは平面を表します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -59,6 +65,12 @@ export default function LinesAndPlanes() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 1.6-2" caption={<>点と平面の距離。平面上の点 <InlineMath math="\mathrm{A}" /> から <InlineMath math="\mathrm{P}" /> へのベクトルを、法線ベクトル <InlineMath math="\mathbf{n}" /> の方向へ射影した長さが、距離 <InlineMath math="d" /> である。</>}>
+                <Fig1_6_2 />
+            </Figure>
+
+            <p className="leading-relaxed">具体的な点と平面で、距離を計算します。</p>
             <p className="leading-relaxed">証明に現れた点 <InlineMath math="\mathbf{h}" /> は、<InlineMath math="\mathbf{q}" /> から平面に下ろした垂線の足です。</p>
 
             <ContentBox type="example" title="Example 1.6-3 (距離と垂線の足)">

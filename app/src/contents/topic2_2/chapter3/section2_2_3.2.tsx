@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function RemainderEstimation() {
     return (
@@ -92,6 +94,12 @@ export default function RemainderEstimation() {
             <ContentBox type="example" title="Example 3.2-2 (正弦関数の近似誤差)">
                 <p><InlineMath math="\sin 0.5" /> を <InlineMath math="P_5(0.5) = 0.5 - \dfrac{0.5^3}{6} + \dfrac{0.5^5}{120}" /> で近似する。<InlineMath math="|\sin^{(6)}| \leq 1" /> であるから、Proposition 3.2-1 より誤差は <InlineMath math="\dfrac{0.5^6}{6!} = \dfrac{0.015625}{720} < 2.2 \times 10^{-5}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<><InlineMath math="\sin x" /> のテイラー多項式。次数を上げるほど、原点の近くで <InlineMath math="\sin x" /> によく一致する範囲が広がる。</>}>
+                <Fig3_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">必要な次数を見積もります。</p>
 
             <ContentBox type="example" title="Example 3.2-3 (必要な次数の見積もり)">
                 <p><InlineMath math="\cos 1" /> を誤差 <InlineMath math="10^{-6}" /> 以内で近似するのに必要な次数を求める。<InlineMath math="|R_n(1)| \leq \dfrac{1}{(n + 1)!}" /> であり、<InlineMath math="9! = 362880 < 10^6 < 10! = 3628800" /> であるから、<InlineMath math="n = 9" /> とすれば十分である（<InlineMath math="\cos" /> のマクローリン多項式では <InlineMath math="P_8 = P_9" /> なので、実際には8次の項まで計算すればよい）。</p>

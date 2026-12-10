@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1 } from '../figures/Figures';
 
 export default function ClairautEquations() {
     return (
@@ -97,6 +99,10 @@ export default function ClairautEquations() {
                 <p>直線族 <InlineMath math="y = Cx - C^2/4" /> を考える。放物線 <InlineMath math="y = x^2" /> 上の点 <InlineMath math="(a, a^2)" /> における接線は <InlineMath math="y = 2ax - a^2" /> であり、これは <InlineMath math="C = 2a" /> とした族の直線 <InlineMath math="y = 2ax - (2a)^2/4" /> に一致する。異なる <InlineMath math="a" /> には異なる <InlineMath math="C = 2a" /> が対応するので、放物線 <InlineMath math="y = x^2" /> はこの直線族の包絡線である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<><InlineMath math="y=Cx-C^2/4" /> の直線族と、その包絡線 <InlineMath math="y=x^2" />。包絡線は、各直線に接する。</>}>
+                <Fig1_5_1 />
+            </Figure>
 
             <p>
                 Example 1.5-2 の放物線 <InlineMath math="y = x^2" /> は、Example 1.5-1 のクレロー方程式に Theorem 1.5-2 を当てはめた曲線と一致します。一般にも、包絡線は二つの式から <InlineMath math="C" /> を消去して求められます。

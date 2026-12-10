@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1 } from '../figures/Figures';
 
 export default function Section2_2_7_2() {
     return (
@@ -96,6 +98,10 @@ export default function Section2_2_7_2() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<>ラグランジュの未定乗数法。制約曲線 <InlineMath math="g=0" /> と等高線 <InlineMath math="f=c" /> が接する点では、<InlineMath math="\nabla f" /> と <InlineMath math="\nabla g" /> が平行になる。</>}>
+                <Fig7_2_1 />
+            </Figure>
 
             <p>
                 定理を実際の問題に適用します。ここでは、前節で媒介変数表示を使って解いた円周上の問題を、ラグランジュ条件で解き直します。

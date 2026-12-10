@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function SetOperations() {
     return (
@@ -55,6 +57,10 @@ export default function SetOperations() {
             <ContentBox type="example" title="Example 1.2-2 (区間の演算)">
                 <p><InlineMath math="\mathbb{R}" /> を全体集合とし、<InlineMath math="A = [0, 2]" />、<InlineMath math="B = (1, 3]" /> とする。このとき、<InlineMath math="A \cup B = [0, 3]" />、<InlineMath math="A \cap B = (1, 2]" />、<InlineMath math="A \setminus B = [0, 1]" /> であり、<InlineMath math="A^c = (-\infty, 0) \cup (2, \infty)" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<><InlineMath math="A=[0,2]" />、<InlineMath math="B=(1,3]" /> の和集合・共通部分・差集合。端点を含むかどうかに注意する（白丸は含まない）。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

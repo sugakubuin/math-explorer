@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function DualBasis() {
     return (
@@ -128,6 +130,10 @@ export default function DualBasis() {
                     有限次元においては空間と双対空間は「次元が同じ」であり、元の空間の「座標軸（基底）」を決めると、お互いにペアとなる完璧な「成分抽出器のセット（双対基底）」が存在するという関係になっています。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>双対基底の幾何的な意味。座標関数 <InlineMath math="e^1" /> の等高線は、<InlineMath math="e_2" /> に平行な直線であり、<InlineMath math="e^1=1" /> の直線は <InlineMath math="e_1" /> を通る。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 双対基底の働きを、多項式空間でも確認してみましょう。

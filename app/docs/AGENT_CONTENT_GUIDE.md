@@ -187,7 +187,35 @@ export default function DescriptiveSectionName() {
 ## 4. Graphics
 
 - Use SVGs for diagrams where possible.
-- Ensure SVGs are responsive (`max-w-full`) and support dark mode (use `currentColor` or specific dark mode classes like `dark:stroke-white` or `fill-slate-900 dark:fill-slate-100`).
+- Ensure SVGs are responsive (`max-w-full`); dark mode support is not required.
+
+### 4.1 Where to Add Figures (Required Review)
+
+When writing or revising a section, **review it for places where a figure would help the reader, and add a figure at each such place.** A figure is not mandatory in every section, but do not skip this review. A section with no figure should be one where a figure would add little (for example, a section made up of formula manipulation or algebraic rules).
+
+Figures are usually helpful for:
+
+- **Geometric meaning**: vectors, areas, volumes, tangent lines, tangent planes, normal vectors, coordinate systems (polar, cylindrical, spherical), linear maps and eigenvectors.
+- **Graphs**: functions and their behavior (extrema, convexity, asymptotes), approximation of a function by Taylor polynomials, the shape of a graph that distinguishes cases.
+- **Limiting processes**: convergence of a sequence, squeeze theorem, one-sided limits, Riemann sums, secant lines approaching a tangent line.
+- **Statements of theorems that have a picture**: Rolle's theorem, the mean value theorem, the intermediate value theorem, the fundamental theorem of calculus, the triangle inequality, the Cauchy–Schwarz inequality, and so on.
+- **Case distinctions that are easier to see than to read**: the three cases of a system of linear equations (unique solution, none, infinitely many), the types of discontinuity, the regions of integration and the order of iterated integrals.
+- **Structures and procedures**: diagrams of mappings, commutative diagrams, covering/quotient pictures, Sarrus' rule, permutations as arrow diagrams.
+
+How to add a figure:
+
+- **Where**: place it right after the Definition / Theorem / Proof / Example / Remark that it illustrates (after the Proof, not between a Theorem and its Proof). Add a short sentence of prose after the figure if the next element is a ContentBox, because ContentBoxes must not follow one another without prose.
+- **Match the Example (required)**: a figure placed right after an Example (or any worked computation) must use the **same numbers, functions, and data as that Example's text**, so the reader can check the figure against the computation (e.g. if the Example solves `3x+5y=1`, draw that line and its solution, not a different equation). The caption must state the same data. A figure that illustrates only the general concept, not a specific Example, goes after the Definition / Theorem instead (or after a Remark), and its caption says so. If a figure and the Example cannot share data, move the figure or redraw it.
+- **Number and caption**: label the figure `Figure {section}-{n}` (e.g. `Figure 2.7-1`), numbered in order of appearance within the section, and give a one-sentence caption in 常体 that states what the figure shows. Use the shared component `src/components/content/Figure.tsx`:
+  ```tsx
+  <Figure label="Figure 2.7-1" caption={<>ロルの定理。…</>}>
+      <Fig2_7_1 />
+  </Figure>
+  ```
+- **Where the drawing lives**: write each figure as an inline SVG React component in a `figures/` folder of the topic (for example `src/contents/topic1_2/figures/Figures.tsx`, exporting `Fig2_7_1`, …). Do not use external image files (`<img src=... .svg>`).
+- **Responsiveness**: dark mode support is not required for figures; the `<svg>` has `viewBox` and `className="w-full max-w-[…px] h-auto …"`, plus `role="img"` and an `aria-label`. Arrowhead markers need unique `id`s within the page.
+- **Style**: keep one color per object across the figure and the surrounding text (e.g. blue for the function, red for the secant or the limit). Label points and quantities with the same symbols as the text. Keep labels short; do not put long sentences inside a figure. Compute curves from the actual formula (do not draw them by hand) so that the picture is accurate.
+- **Check**: render the figure (for example convert it to PNG, or open the page in a browser) and check that labels do not overlap the curves, nothing is clipped at the edges, and the figure is correct mathematically (for example, a tangent line really is tangent).
 
 ## 5. Content Quality Guidelines
 
@@ -290,7 +318,8 @@ After creating the content, the agent MUST perform a self-check on the following
 - [ ] **Columns/Remarks**: Use at least one `remark` box to provide advanced content such as historical background, intuitive interpretations, or common pitfalls.
 
 ### 6.4 Design & Accessibility
-- [ ] **SVG Consistency**: Ensure SVGs used for diagrams are responsive (`max-w-full`) and maintain visibility in dark mode (e.g., using `currentColor`).
+- [ ] **SVG Consistency**: Ensure SVGs used for diagrams are responsive (`max-w-full`); dark mode support is not required.
+- [ ] **Figure review (§4.1)**: Every section was reviewed for places where a figure would help, and a figure was added at each such place (or the section is one where a figure adds little). Each figure uses the `Figure` component with a `Figure {section}-{n}` label and a caption, is an inline SVG, and was visually checked. A figure placed after an Example uses the same numbers as that Example's text, and its caption agrees with them.
 - [ ] **Accessibility**: Ensure screen reader and keyboard operability are considered for any custom interactive elements.
 - [ ] **Title Formatting**: Ensure headings like `<h2>` do not include syllabus numbers (e.g., 1. or 2.) in accordance with the style guide.
 - [ ] **Section Dividers**: Ensure an `<hr />` is placed immediately before each `<h2>` for visual organization.

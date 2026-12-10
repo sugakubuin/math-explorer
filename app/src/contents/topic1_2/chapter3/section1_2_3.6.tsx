@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_6_1, Fig3_6_2, Fig3_6_3 } from '../figures/Figures';
 
 export default function IntegrationApplications() {
     return (
@@ -51,6 +53,10 @@ export default function IntegrationApplications() {
                 <BlockMath math="\begin{aligned} S &= \int_0^3 \{(-x^2 + 4x) - x\} \, dx \\ &= \int_0^3 (-x^2 + 3x) \, dx \\ &= \left[ -\frac{x^3}{3} + \frac{3x^2}{2} \right]_0^3 \\ &= -\frac{27}{3} + \frac{27}{2} = -9 + 13.5 = 4.5 = \frac{9}{2} \end{aligned}" />
             </ContentBox>
 
+            <Figure label="Figure 3.6-1" caption={<>放物線 <InlineMath math="y=-x^2+4x" /> と直線 <InlineMath math="y=x" /> で囲まれた領域。細い帯の高さ <InlineMath math="(-x^2+4x)-x" /> を、<InlineMath math="0" /> から <InlineMath math="3" /> まで足し合わせると、面積 <InlineMath math="9/2" /> になる。</>}>
+                <Fig3_6_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -93,6 +99,10 @@ export default function IntegrationApplications() {
                 <p className="mt-2 text-sm">公式「身の上に心配（4/3πR³）」が微積分から証明されました。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.6-2" caption={<>半円 <InlineMath math="y=\sqrt{R^2-x^2}" /> の回転体（円板法）。<InlineMath math="x" /> での断面は半径 <InlineMath math="\sqrt{R^2-x^2}" /> の円板で、体積は <InlineMath math="\tfrac{4}{3}\pi R^3" /> になる。</>}>
+                <Fig3_6_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -125,6 +135,10 @@ export default function IntegrationApplications() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.6-3" caption={<>曲線の長さ。曲線に内接する折れ線の各線分の長さ <InlineMath math="\Delta s = \sqrt{\Delta x^2 + \Delta y^2}" /> を足し、分割を細かくした極限が、弧長である。</>}>
+                <Fig3_6_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

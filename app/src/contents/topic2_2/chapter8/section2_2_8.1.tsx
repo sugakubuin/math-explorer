@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_1 } from '../figures/Figures';
 
 export default function Section2_2_8_1() {
     return (
@@ -79,6 +81,12 @@ export default function Section2_2_8_1() {
             <ContentBox type="example" title="Example 8.1-1 (円の陰関数)">
                 <p>円 <InlineMath math="x^2 + y^2 = 1" /> すなわち <InlineMath math="F(x,y) = x^2 + y^2 - 1 = 0" /> を考える。点 <InlineMath math="(0, 1)" /> では <InlineMath math="F_y = 2y = 2 \neq 0" /> であるから、<InlineMath math="(0,1)" /> の近傍で <InlineMath math="y" /> は <InlineMath math="x" /> の関数として定まり、それは <InlineMath math="y = \sqrt{1 - x^2}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>円 <InlineMath math="x^2+y^2=1" />。<InlineMath math="F_y\neq 0" /> の点 <InlineMath math="(0,1)" /> の近くでは、<InlineMath math="y=\sqrt{1-x^2}" /> のグラフになる。<InlineMath math="F_y=0" /> の点 <InlineMath math="(\pm1,0)" /> では、成り立たない。</>}>
+                <Fig8_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">条件が破れる点を調べます。</p>
 
             <ContentBox type="example" title="Example 8.1-2 (条件が破れる点)">
                 <p>円 <InlineMath math="x^2 + y^2 = 1" /> の点 <InlineMath math="(1, 0)" /> では <InlineMath math="F_y = 2y = 0" /> となり、定理は適用できない。実際、<InlineMath math="x < 1" /> を <InlineMath math="1" /> に近づけると <InlineMath math="y = \pm\sqrt{1 - x^2}" /> の2つの値が現れ、<InlineMath math="x > 1" /> では解がないので、<InlineMath math="(1,0)" /> の近くで <InlineMath math="y" /> を <InlineMath math="x" /> の関数として表すことはできない。一方、<InlineMath math="F_x = 2x = 2 \neq 0" /> であるから、<InlineMath math="x" /> と <InlineMath math="y" /> の役割を入れ替えれば、<InlineMath math="x = \sqrt{1 - y^2}" /> と <InlineMath math="x" /> を <InlineMath math="y" /> の関数として表せる。</p>

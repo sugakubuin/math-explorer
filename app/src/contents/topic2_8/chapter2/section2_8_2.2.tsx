@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function CyclicGroups() {
     return (
@@ -71,6 +73,10 @@ export default function CyclicGroups() {
                 <p className="mt-2">(4) <InlineMath math="(\mathbb{Z}/5\mathbb{Z})^{\times} = \langle \overline{2} \rangle" /> である。Example 1.4-5 (2) で、<InlineMath math="\overline{2}" /> の累乗が 4 個の元すべてを巡ることを見た。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>巡回群 <InlineMath math="\mathbb{Z}/6\mathbb{Z}" />。生成元 <InlineMath math="1" /> は全体を巡り、元 <InlineMath math="2" /> は部分群 <InlineMath math="\{0,2,4\}" /> を巡る。右は <InlineMath math="(\mathbb{Z}/5\mathbb{Z})^{\times} = \langle \overline{2} \rangle" /> の累乗。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p>
                 巡回群の元はすべて一つの元の累乗なので、互いに可換です。

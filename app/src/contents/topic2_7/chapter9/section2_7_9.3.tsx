@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_3_1 } from '../figures/Figures';
 
 export default function StructureOfAllSolutions() {
     return (
@@ -65,6 +67,10 @@ export default function StructureOfAllSolutions() {
                 <p className="mt-2">である。<InlineMath math="99^2 - 2 \times 70^2 = 9801 - 9800 = 1" /> であり、<InlineMath math="(99, 70)" /> は3番目に小さい正の解である。Theorem 9.3-1 より、<InlineMath math="(3, 2)" /> と <InlineMath math="(17, 12)" /> の間や <InlineMath math="(17, 12)" /> と <InlineMath math="(99, 70)" /> の間に正の解はない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 9.3-1" caption={<>ペル方程式 <InlineMath math="x^2-2y^2=1" /> の正の解 <InlineMath math="(3,2),(17,12),(99,70)" />。双曲線上の格子点として、解が並ぶ。</>}>
+                <Fig9_3_1 />
+            </Figure>
 
             <p>
                 正の解がわかれば、符号を変えたものや共役をとったものも解なので、整数解全体がわかります。

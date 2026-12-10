@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1, Fig1_3_2 } from '../figures/Figures';
 
 export default function PowerSetsAndCartesianProducts() {
     return (
@@ -52,6 +54,10 @@ export default function PowerSetsAndCartesianProducts() {
                     （注：元の集合 <InlineMath math="A" /> の要素数が <InlineMath math="n" /> 個であるとき、べき集合の要素数は <InlineMath math="2^n" /> 個となる。このことから <InlineMath math="\mathcal{P}(A)" /> はしばしば <InlineMath math="2^A" /> とも表記される）。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="A=\{1,2\}" /> のべき集合 <InlineMath math="\mathcal{P}(A)" /> の包含関係。下から上へ向かうほど、要素が増える。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
             <p>
                 べき集合の元の個数には規則性があります。元が2個の集合で部分集合が4個だったことを、一般の個数の場合に確かめましょう。
@@ -105,6 +111,10 @@ export default function PowerSetsAndCartesianProducts() {
                 <p className="mt-2">であり、元の個数は <InlineMath math="2 \times 3 = 6" /> である。</p>
                 <p className="mt-2"><InlineMath math="(1, a) \in A \times B" /> であるが、<InlineMath math="1 \notin B" /> であるから <InlineMath math="(1, a) \notin B \times A" /> である。したがって <InlineMath math="A \times B \ne B \times A" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-2" caption={<>直積 <InlineMath math="A\times B" />（<InlineMath math="A=\{1,2\}" />、<InlineMath math="B=\{a,b,c\}" />）の元は、格子点として並ぶ。全部で <InlineMath math="2\times 3=6" /> 個である。</>}>
+                <Fig1_3_2 />
+            </Figure>
 
             <p>
                 直積集合の基本的な性質を調べましょう。直積は順序づけられた組の集合なので、組の順序や和集合との関係には注意が必要です。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function ComplexRoots() {
     return (
@@ -92,6 +94,10 @@ export default function ComplexRoots() {
                 <p className="mt-2">より <InlineMath math="y'(0) = -c_1 + 2c_2 = 0" />、<InlineMath math="c_2 = 1/2" /> である。よって解は <InlineMath math="y = e^{-x}\left(\cos 2x + \frac{1}{2}\sin 2x\right)" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>複素根 <InlineMath math="-1\pm 2i" /> の解 <InlineMath math="y=e^{-x}(\cos 2x+\tfrac12\sin 2x)" />。包絡線の内側で、減衰しながら振動する。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <p>
                 Example 4.3-2 の解は、振動しながら <InlineMath math="e^{-x}" /> の速さで小さくなっていきます。実部 <InlineMath math="\alpha" /> と虚部 <InlineMath math="\beta" /> の役割を物理的に解釈しておきます。

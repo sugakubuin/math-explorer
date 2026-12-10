@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function SeparableEquations() {
     return (
@@ -123,6 +125,12 @@ export default function SeparableEquations() {
                 <p className="mt-2">と計算できる。これを半減期という。たとえば <InlineMath math="\lambda = 0.1" /> ならば <InlineMath math="T = 0.693\ldots/0.1 \approx 6.93" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>半減期。<InlineMath math="\lambda=0.1" /> のとき、量が半分になる時刻は <InlineMath math="T=\ln 2/\lambda\approx 6.93" /> であり、その後も <InlineMath math="T" /> ごとに半分になる。</>}>
+                <Fig1_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">解が円になる例を調べます。</p>
 
             <ContentBox type="example" title="Example 1.1-5 (解曲線が円になる例)">
                 <p>初期値問題 <InlineMath math="y' = -x/y" />、<InlineMath math="y(3) = 4" /> を解く。<InlineMath math="y > 0" /> の範囲で <InlineMath math="f(x) = -x" />、<InlineMath math="g(y) = 1/y" /> とすると、<InlineMath math="1/g(y) = y" /> の原始関数は <InlineMath math="y^2/2" /> であるから、Theorem 1.1-1 より</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1 } from '../figures/Figures';
 
 export default function CompositeInverseDerivatives() {
     return (
@@ -108,6 +110,12 @@ export default function CompositeInverseDerivatives() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>逆関数のグラフは、直線 <InlineMath math="y = x" /> に関して、元のグラフと対称である。対応する点の接線の傾きは、互いに逆数になる。</>}>
+                <Fig2_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">逆関数の微分の公式を、具体例で確かめます。</p>
 
             <ContentBox type="example" title="Example 2.3-2 （自然対数関数の微分の別証明）">
                 <p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function PartialDirectionalDerivatives() {
     return (
@@ -148,6 +150,10 @@ export default function PartialDirectionalDerivatives() {
             <ContentBox type="example" title="Example 4.2-4 (勾配の計算)">
                 <p><InlineMath math="f(x,y) = x^2 + 3y^2" /> の点 <InlineMath math="(1, 1)" /> における勾配は <InlineMath math="\nabla f(1,1) = (2, 6)" /> である。<InlineMath math="f" /> の点 <InlineMath math="(1,1)" /> を通る等高線 <InlineMath math="x^2 + 3y^2 = 4" /> では、両辺を <InlineMath math="x" /> で微分して <InlineMath math="2x + 6yy' = 0" /> より、接線の傾きは <InlineMath math="y' = -\dfrac{x}{3y} = -\dfrac{1}{3}" /> であり、方向ベクトル <InlineMath math="(3, -1)" /> は <InlineMath math="\nabla f = (2, 6)" /> と内積 <InlineMath math="6 - 6 = 0" /> をもつ。すなわち勾配は等高線に直交している。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<><InlineMath math="f=x^2+3y^2" /> の点 <InlineMath math="(1,1)" /> における勾配 <InlineMath math="\nabla f=(2,6)" /> は、等高線 <InlineMath math="f=4" /> の接線に垂直である。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p>
                 勾配の幾何学的な意味は、まだ全微分可能性という条件のもとで正当化されていないので、後で戻って確認します。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function RolleTheorem() {
     return (
@@ -132,6 +134,10 @@ export default function RolleTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>ロルの定理。<InlineMath math="f(a)=f(b)" /> ならば、グラフの接線が <InlineMath math="x" /> 軸に平行になる点 <InlineMath math="c" /> がある。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <p>
                 ロルの定理は、方程式の解の個数や位置を調べる場面で使われます。具体例を見ておきましょう。

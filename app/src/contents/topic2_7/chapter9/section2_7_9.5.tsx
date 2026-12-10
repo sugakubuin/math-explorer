@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_5_1 } from '../figures/Figures';
 
 export default function PythagoreanTriples() {
     return (
@@ -64,6 +66,10 @@ export default function PythagoreanTriples() {
             <ContentBox type="remark" title="単位円の有理点">
                 <p><InlineMath math="x^2 + y^2 = z^2" /> の解は、単位円上の有理点 <InlineMath math="(x/z, y/z)" /> に対応します。点 <InlineMath math="(-1, 0)" /> を通る傾き <InlineMath math="n/m" /> の直線と円との交点を計算しても、同じ公式が得られます。曲線の有理点を幾何学的に調べるこの考え方は、楕円曲線の研究へと発展します。2つの平方数の和で表せる整数の問題は、より進んだ整数論で扱います。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.5-1" caption={<>単位円上の有理点。点 <InlineMath math="(-1,0)" /> を通る傾き <InlineMath math="t" /> の直線と円の交点から、有理点が得られる。</>}>
+                <Fig9_5_1 />
+            </Figure>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§9.5 のまとめ">

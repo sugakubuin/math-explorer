@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function TotalDifferential() {
     return (
@@ -131,6 +133,10 @@ export default function TotalDifferential() {
                     電卓で極めて正確に計算した値（<InlineMath math="\approx 4.98801" />）に非常に近いことがわかる。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>曲面 <InlineMath math="z=\sqrt{x^2+y^2}" /> の点 <InlineMath math="(3,4,5)" /> における接平面。接点の近くでは、曲面は接平面でよく近似される。</>}>
+                <Fig5_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

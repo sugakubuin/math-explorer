@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1 } from '../figures/Figures';
 
 export default function JordanCellsAndNormalForm() {
     return (
@@ -83,6 +85,10 @@ export default function JordanCellsAndNormalForm() {
             <ContentBox type="example" title="Example 7.2-2 （ブロック対角行列の読み取り）">
                 <p><InlineMath math="J=J_2(3)\oplus J_1(3)\oplus J_1(5)=\begin{pmatrix}3&1&0&0\\0&3&0&0\\0&0&3&0\\0&0&0&5\end{pmatrix}" /> の特性多項式は <InlineMath math="(t-3)^3(t-5)" /> であるから、固有値 <InlineMath math="3" /> の代数的重複度は <InlineMath math="3" />、固有値 <InlineMath math="5" /> の代数的重複度は <InlineMath math="1" /> である。<InlineMath math="J-3I" /> の階数は <InlineMath math="2" /> であるから、固有値 <InlineMath math="3" /> の幾何的重複度は <InlineMath math="4-2=2" /> であり、これは固有値 <InlineMath math="3" /> に属する細胞の個数に一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<>ジョルダン標準形 <InlineMath math="J=J_2(3)\oplus J_1(3)\oplus J_1(5)" />。固有値 <InlineMath math="3" /> の代数的重複度は <InlineMath math="3" />、幾何的重複度は細胞の個数 <InlineMath math="2" /> である。</>}>
+                <Fig7_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ジョルダン細胞を並べたものがジョルダン標準形です。次の定理は、どの複素行列もこの形に変形できること、そしてその形が細胞の並び順を除いて一意に定まることを保証します。

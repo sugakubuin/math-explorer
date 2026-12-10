@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig11_4_1 } from '../figures/Figures';
 
 export default function Section2_2_11_4() {
     return (
@@ -108,6 +110,10 @@ export default function Section2_2_11_4() {
                 <BlockMath math="\boldsymbol{B} = \boldsymbol{T} \times \boldsymbol{N} = \frac{1}{\sqrt{2}}(\sin t, -\cos t, 1)" />
                 <p className="mt-2">である。<InlineMath math="\boldsymbol{T} \cdot \boldsymbol{N} = \boldsymbol{T} \cdot \boldsymbol{B} = \boldsymbol{N} \cdot \boldsymbol{B} = 0" /> および <InlineMath math="\|\boldsymbol{T}\| = \|\boldsymbol{N}\| = \|\boldsymbol{B}\| = 1" /> が確かめられ、<InlineMath math="\{\boldsymbol{T}, \boldsymbol{N}, \boldsymbol{B}\}" /> は正規直交基底である。</p>
             </ContentBox>
+
+            <Figure label="Figure 11.4-1" caption={<>円柱螺旋上のフルネ＝セレ標構。接ベクトル <InlineMath math="T" />、主法線ベクトル <InlineMath math="N" />、従法線ベクトル <InlineMath math="B" /> は、互いに直交する。</>}>
+                <Fig11_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

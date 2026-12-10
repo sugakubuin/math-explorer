@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_1_1 } from '../figures/Figures';
 
 export default function Section2_2_9_1() {
     return (
@@ -86,6 +88,10 @@ export default function Section2_2_9_1() {
                     したがって、<strong>「ヤコビアンが非零であること」は、「その点の周りで空間がペシャンコに潰されないこと」、すなわち「局所的に1対1の対応が保たれること」を定量的に保証する条件</strong>だと言えます。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 9.1-1" caption={<>写像 <InlineMath math="\Phi" /> による小さな正方形の像。局所的には、ヤコビ行列による平行四辺形で近似される。</>}>
+                <Fig9_1_1 />
+            </Figure>
 
             <p>
                 この直感的な理解を深めるために、具体的な2変数の写像についてヤコビアンを計算し、可逆性との関係を見てみましょう。

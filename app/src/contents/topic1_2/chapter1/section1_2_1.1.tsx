@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1, Fig1_1_2 } from '../figures/Figures';
 
 export default function LimitOfSequence() {
     return (
@@ -116,61 +118,9 @@ export default function LimitOfSequence() {
                 </p>
             </ContentBox>
 
-            {/* SVG Illustration */}
-            <div className="flex flex-col items-center my-8">
-                <svg width="580" height="200" viewBox="0 0 580 200" className="w-full max-w-[600px] h-auto border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded">
-                    {/* Background handled by container */}
-
-                    {/* Limit Line alpha */}
-                    <line x1="50" y1="70" x2="560" y2="70" stroke="#8a6000" strokeWidth="1.5" strokeDasharray="6,4" />
-                    <text x="565" y="74" fontSize="14" fill="#8a6000" fontStyle="italic">α</text>
-
-                    {/* Axes */}
-                    <line x1="55" y1="170" x2="555" y2="170" stroke="currentColor" strokeWidth="1.2" className="text-slate-700 dark:text-slate-300" />
-                    <line x1="55" y1="20" x2="55" y2="175" stroke="currentColor" strokeWidth="1.2" className="text-slate-700 dark:text-slate-300" />
-
-                    {/* Labels */}
-                    <text x="545" y="185" fontSize="13" fill="currentColor" fontStyle="italic" className="text-slate-500 dark:text-slate-400">n</text>
-                    <text x="32" y="25" fontSize="13" fill="currentColor" fontStyle="italic" className="text-slate-500 dark:text-slate-400">a</text>
-                    <text x="36" y="35" fontSize="10" fill="currentColor" className="text-slate-500 dark:text-slate-400">n</text>
-
-                    {/* Points */}
-                    <circle cx="90" cy="148" r="4" fill="#1a3a5c" />
-                    <circle cx="140" cy="118" r="4" fill="#1a3a5c" />
-                    <circle cx="190" cy="96" r="4" fill="#1a3a5c" />
-                    <circle cx="240" cy="83" r="4" fill="#1a3a5c" />
-                    <circle cx="290" cy="77" r="4" fill="#1a3a5c" />
-                    <circle cx="340" cy="74" r="4" fill="#1a3a5c" />
-                    <circle cx="390" cy="72" r="4" fill="#1a3a5c" />
-                    <circle cx="440" cy="71" r="4" fill="#1a3a5c" />
-                    <circle cx="490" cy="70.5" r="4" fill="#1a3a5c" />
-                    <circle cx="535" cy="70.2" r="4" fill="#1a3a5c" />
-
-                    {/* n Axis Ticks */}
-                    <line x1="90" y1="168" x2="90" y2="173" stroke="currentColor" strokeWidth="1" className="text-slate-700 dark:text-slate-300" />
-                    <text x="87" y="183" fontSize="11" fill="currentColor" className="text-slate-500 dark:text-slate-400">1</text>
-                    <line x1="140" y1="168" x2="140" y2="173" stroke="currentColor" strokeWidth="1" className="text-slate-700 dark:text-slate-300" />
-                    <text x="137" y="183" fontSize="11" fill="currentColor" className="text-slate-500 dark:text-slate-400">2</text>
-                    <line x1="190" y1="168" x2="190" y2="173" stroke="currentColor" strokeWidth="1" className="text-slate-700 dark:text-slate-300" />
-                    <text x="187" y="183" fontSize="11" fill="currentColor" className="text-slate-500 dark:text-slate-400">3</text>
-                    <line x1="240" y1="168" x2="240" y2="173" stroke="currentColor" strokeWidth="1" className="text-slate-700 dark:text-slate-300" />
-                    <text x="237" y="183" fontSize="11" fill="currentColor" className="text-slate-500 dark:text-slate-400">4</text>
-                    <line x1="290" y1="168" x2="290" y2="173" stroke="currentColor" strokeWidth="1" className="text-slate-700 dark:text-slate-300" />
-                    <text x="287" y="183" fontSize="11" fill="currentColor" className="text-slate-500 dark:text-slate-400">5</text>
-
-                    {/* Arrow and Text */}
-                    <text x="370" y="130" fontSize="12" fill="currentColor" fontStyle="italic" className="text-slate-500 dark:text-slate-400">α に収束</text>
-                    <path d="M390,118 L390,78" stroke="currentColor" strokeWidth="1" markerEnd="url(#arr)" className="text-slate-500 dark:text-slate-400" />
-                    <defs>
-                        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-                            <path d="M0,0 L6,3 L0,6 Z" fill="currentColor" className="text-slate-500 dark:text-slate-400" />
-                        </marker>
-                    </defs>
-                </svg>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic">
-                    Figure 1.1-1 &nbsp; 収束する数列のイメージ。点は極限値 <InlineMath math="\alpha" /> の線へ近づいていく。
-                </p>
-            </div>
+            <Figure label="Figure 1.1-1" caption={<>収束する数列のイメージ。番号 N より先の項は、すべて、極限値 <InlineMath math="\alpha" /> のまわりの帯（幅 <InlineMath math="\varepsilon" />）に入る。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
 
             {/* 3. 基本的な極限の公式 */}
@@ -364,17 +314,11 @@ export default function LimitOfSequence() {
                 <BlockMath math="\lim_{n\to\infty} a_n = \lim_{n\to\infty} c_n = \alpha \implies \lim_{n\to\infty} b_n = \alpha" />
             </ContentBox>
 
-            {/* Figure 1.1-2 - はさみうちの原理 */}
-            <div className="flex flex-col items-center my-8">
-                <img
-                    src="/images/fig1_1_2.svg"
-                    alt="はさみうちの原理：上の数列(青)と下の数列(赤)が同じ値αに収束すると、間の数列(緑)もαに収束する"
-                    className="w-full max-w-[600px] h-auto rounded border border-slate-200 dark:border-slate-700"
-                />
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic">
-                    Figure 1.1-2 &nbsp; はさみうちの原理。上（青）と下（赤）が同じ値に近づけば、間（緑）もそこへ行くしかない。
-                </p>
-            </div>
+            <Figure label="Figure 1.1-2" caption={<>はさみうちの原理。上（青）と下（赤）の数列が同じ値 <InlineMath math="\alpha" /> に近づけば、間（緑）の数列も <InlineMath math="\alpha" /> に近づく。</>}>
+                <Fig1_1_2 />
+            </Figure>
+
+            <p className="leading-relaxed">はさみうちの原理を、具体的な数列に使ってみます。</p>
 
             <ContentBox type="example" title="Example 1.1-5">
                 <div className="space-y-4">

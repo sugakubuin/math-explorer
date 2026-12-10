@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig12_4_1 } from '../figures/Figures';
 
 export default function Section2_2_12_4() {
     return (
@@ -35,6 +37,10 @@ export default function Section2_2_12_4() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 12.4-1" caption={<>グリーンの定理。領域 <InlineMath math="D" /> の境界 <InlineMath math="\partial D" /> は、領域を左に見て、反時計回りに向きを付ける。</>}>
+                <Fig12_4_1 />
+            </Figure>
 
             <p>
                 定理の主張を、具体的な領域と関数で確かめます。

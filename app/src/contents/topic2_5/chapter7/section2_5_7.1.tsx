@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function CompactnessDefinition() {
     return (
@@ -48,6 +50,10 @@ export default function CompactnessDefinition() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<><InlineMath math="K=(0,1)" /> の開被覆 <InlineMath math="U_n=(1/n,1)" />。有限個を選んでも、<InlineMath math="0" /> に近い部分を覆えない（有限部分被覆にならない）。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p className="mt-4">
                 これを用いて、コンパクト性を次のように定義します。

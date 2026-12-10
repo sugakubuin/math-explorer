@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1 } from '../figures/Figures';
 
 export default function CoordinatesAndChangeOfBasis() {
     return (
@@ -43,6 +45,10 @@ export default function CoordinatesAndChangeOfBasis() {
             <ContentBox type="example" title="Example 2.5-2 （多項式空間の座標）">
                 <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> の基底 <InlineMath math="(1,x,x^2)" /> に関する <InlineMath math="p(x)=3-2x+x^2" /> の座標は、係数をそのまま並べて <InlineMath math="[p]=(3,-2,1)^T" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<>多項式 <InlineMath math="p(x)=3-2x+x^2" /> と、基底 <InlineMath math="(1,x,x^2)" /> に関する座標 <InlineMath math="(3,-2,1)" />。<InlineMath math="p" /> は、3つの項 <InlineMath math="3\cdot1" />、<InlineMath math="(-2)x" />、<InlineMath math="1\cdot x^2" /> の和である。</>}>
+                <Fig2_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 座標ベクトルへの対応は、単なる書き換えにとどまらず、和とスカラー倍も保ちます。この事実を正確に述べておきます。

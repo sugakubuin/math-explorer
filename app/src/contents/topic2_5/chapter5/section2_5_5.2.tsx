@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1 } from '../figures/Figures';
 
 export default function ProductTopology() {
     return (
@@ -45,6 +47,10 @@ export default function ProductTopology() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 5.2-1" caption={<>積位相。<InlineMath math="X" /> の開集合 <InlineMath math="U" /> と <InlineMath math="Y" /> の開集合 <InlineMath math="V" /> の積 <InlineMath math="U\times V" /> が、<InlineMath math="X\times Y" /> の開基をなす。</>}>
+                <Fig5_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

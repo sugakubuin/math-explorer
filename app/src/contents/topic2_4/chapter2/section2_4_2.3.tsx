@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1 } from '../figures/Figures';
 
 export default function MappingCompositionAndInverse() {
     return (
@@ -79,6 +81,10 @@ export default function MappingCompositionAndInverse() {
                 <p className="mt-2">であり、<InlineMath math="(h \circ (g \circ f))(1) = h(g(2)) = h(4) = 16" /> で一致する。</p>
                 <p className="mt-2">一方、合成は一般に可換でない。<InlineMath math="(g \circ f)(x) = 2x + 2" /> であるが、<InlineMath math="(f \circ g)(x) = 2x + 1" /> であるから <InlineMath math="g \circ f \ne f \circ g" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>合成写像。<InlineMath math="x=1" /> を <InlineMath math="f" />、<InlineMath math="g" />、<InlineMath math="h" /> の順に送ると <InlineMath math="1\to 2\to 4\to 16" /> となる。<InlineMath math="g\circ f" /> は最初の2段をまとめた写像である。</>}>
+                <Fig2_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function Cosets() {
     return (
@@ -39,6 +41,10 @@ export default function Cosets() {
                 <p className="mt-2">の 3 個である。<InlineMath math="(1\,3)H \neq H(1\,3)" /> であり、非可換群では左剰余類と右剰余類が一致するとは限らない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>剰余類。<InlineMath math="S_3" /> を <InlineMath math="H = \langle (1\,2) \rangle" /> の左剰余類と右剰余類に分けた様子。<InlineMath math="(1\,3)H" /> と <InlineMath math="H(1\,3)" /> は異なる集合である。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p>
                 どちらの例でも、剰余類は <InlineMath math="G" /> を重なりなく覆っています。このことを一般に示すには、剰余類を同値関係の同値類として捉えるのが近道です。

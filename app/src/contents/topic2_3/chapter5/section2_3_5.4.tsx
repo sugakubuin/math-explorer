@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_4_1 } from '../figures/Figures';
 
 export default function LipschitzContinuity() {
     return (
@@ -52,6 +54,10 @@ export default function LipschitzContinuity() {
             <ContentBox type="example" title="Example 5.4-2 (リプシッツ連続の例)">
                 <p><InlineMath math="f(x) = |x|" /> は、<InlineMath math="||x| - |y|| \le |x - y|" /> より <InlineMath math="L = 1" /> でリプシッツ連続である。<InlineMath math="f(x) = x^2" /> は、<InlineMath math="[0, M]" /> 上で <InlineMath math="|x^2 - y^2| = (x + y)|x - y| \le 2M|x - y|" /> より <InlineMath math="L = 2M" /> でリプシッツ連続である。一方、<InlineMath math="\mathbb{R}" /> 全体では <InlineMath math="x + y" /> が有界でないため、<InlineMath math="x^2" /> はリプシッツ連続でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.4-1" caption={<><InlineMath math="f(x)=|x|" /> は <InlineMath math="L=1" /> でリプシッツ連続である。グラフは、各点を頂点とする傾き <InlineMath math="\pm 1" /> の錐の外側に出ない。</>}>
+                <Fig5_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

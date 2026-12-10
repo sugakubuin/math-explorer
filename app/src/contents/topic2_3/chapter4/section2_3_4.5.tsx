@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_5_1 } from '../figures/Figures';
 
 export default function MonotoneAndConvexFunctions() {
     return (
@@ -127,6 +129,10 @@ export default function MonotoneAndConvexFunctions() {
                 <BlockMath math="\begin{aligned} &tf(x) + (1 - t)f(y) - f(tx + (1 - t)y) \\ &\quad = t(1 - t)(x - y)^2 \quad \ge 0 \end{aligned}" />
                 <p className="mt-2">が成り立つ（右辺を展開して確認できる）ので、<InlineMath math="x^2" /> は凸関数である。また <InlineMath math="|x|" /> は、三角不等式から <InlineMath math="|tx + (1 - t)y| \le t|x| + (1 - t)|y|" /> となるので凸関数である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.5-1" caption={<>凸関数 <InlineMath math="f(x)=x^2" />。2点を結ぶ弦は、グラフの上にある。</>}>
+                <Fig4_5_1 />
+            </Figure>
 
             <figure className="my-10 flex flex-col items-center">
                 <svg viewBox="0 0 400 340" className="w-full max-w-lg bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">

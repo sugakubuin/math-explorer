@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function BaseOfTopology() {
     return (
@@ -130,6 +132,10 @@ export default function BaseOfTopology() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>開基による開集合の表示。開集合 <InlineMath math="U" /> は、開基の元の和集合であり、<InlineMath math="U" /> の各点 <InlineMath math="x" /> は、<InlineMath math="U" /> に含まれる開基の元に入る。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
 
             <p>

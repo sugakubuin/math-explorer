@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function VariableTransformation() {
     return (
@@ -71,6 +73,10 @@ export default function VariableTransformation() {
                 </p>
                 <BlockMath math="\begin{aligned} \iint_D (x+2y) \, dx dy &= \iint_E u \, |J| \, du dv \\ &= \int_0^3 \left( \int_0^2 u \cdot \frac{1}{5} \, du \right) dv \\ &= \frac{1}{5} \left( \int_0^3 1 \, dv \right) \left( \int_0^2 u \, du \right) \\ &= \frac{1}{5} \times 3 \times \left[ \frac{u^2}{2} \right]_0^2 = \frac{3}{5} \times 2 = \frac{6}{5} \end{aligned}" />
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>変数変換 <InlineMath math="u = x + 2y,\ v = 2x - y" /> による対応。<InlineMath math="uv" /> 平面の長方形が、<InlineMath math="xy" /> 平面の平行四辺形 <InlineMath math="D" /> に写り、面積は <InlineMath math="\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|" /> 倍になる。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

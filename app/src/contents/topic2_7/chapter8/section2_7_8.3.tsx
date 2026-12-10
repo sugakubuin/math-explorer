@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1 } from '../figures/Figures';
 
 export default function ConvergentsAndBestApproximation() {
     return (
@@ -40,6 +42,10 @@ export default function ConvergentsAndBestApproximation() {
                 <p className="mt-2">(2) <InlineMath math="355/113 = 3.14159292\ldots" /> について <InlineMath math="|\pi - 355/113| \approx 2.7 \times 10^{-7}" /> であり、<InlineMath math="1/113^2 \approx 7.8 \times 10^{-5}" /> よりはるかに小さい。Theorem 8.2-1 の評価 <InlineMath math="1/(q_3 q_4) = 1/(113 \times 33102) \approx 2.7 \times 10^{-7}" /> が実際の誤差とほぼ一致する。次の部分商 <InlineMath math="292" /> が大きいので <InlineMath math="q_4" /> が大きく、誤差が非常に小さくなっている。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<><InlineMath math="22/7" /> と <InlineMath math="355/113" /> の誤差（対数目盛り）。どちらも、実際の誤差は <InlineMath math="1/q^2" /> よりはるかに小さい。</>}>
+                <Fig8_3_1 />
+            </Figure>
 
             <p>
                 <InlineMath math="1/q^2" /> という評価は、隣り合う近似分数の少なくとも一方については、さらに半分にまで改善できます。

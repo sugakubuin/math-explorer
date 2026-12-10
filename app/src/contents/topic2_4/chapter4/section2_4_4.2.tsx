@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function OrderProperties() {
     return (
@@ -106,6 +108,10 @@ export default function OrderProperties() {
                     例えば、あるグループの包含関係 <InlineMath math="\{ \{1\}, \{2\} \}" /> において、<InlineMath math="\{1\}" /> も <InlineMath math="\{2\}" /> も極大元ですが、どちらも他方を含まないため最大元ではありません。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>極大元はあるが最大元がない例。赤い <InlineMath math="p" />、<InlineMath math="q" /> は極大元であるが、どちらも他方と比較できないので、最大元ではない。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

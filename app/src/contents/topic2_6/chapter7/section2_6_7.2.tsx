@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function LinearizationAndLocalStability() {
     return (
@@ -30,6 +32,10 @@ export default function LinearizationAndLocalStability() {
                 <p className="mt-2">(2) <InlineMath math="A = \operatorname{diag}(1, -1)" /> の解は <InlineMath math="(c_1e^t, c_2e^{-t})" /> である。<InlineMath math="y_1y_2 = c_1c_2" /> が一定なので、軌道は双曲線 <InlineMath math="y_1y_2 = c" /> の一部である。<InlineMath math="y_2" /> 軸上の軌道だけが原点に向かい（安定多様体）、<InlineMath math="y_1" /> 軸上の軌道は原点から離れる（不安定多様体）。原点は鞍点である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<>平衡点の型。安定結節点、鞍点、安定渦状点、渦心点（中心）の軌道。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p>
                 型の名前は、相図の見た目に由来します。安定性を判定するには、解の大きさを評価する必要があります。その基本となる評価を補題として示します。

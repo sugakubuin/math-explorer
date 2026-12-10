@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function Neighborhoods() {
     return (
@@ -49,6 +51,10 @@ export default function Neighborhoods() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>実数直線で、<InlineMath math="[-1,1]" /> は <InlineMath math="0" /> の近傍である。開区間 <InlineMath math="(-1,1)" /> を含むが、<InlineMath math="[-1,1]" /> 自身は開集合ではない。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <p className="mt-4">
                 近傍自体は必ずしも開集合である必要はありませんが、開集合である近傍を特に「開近傍」と呼びます。

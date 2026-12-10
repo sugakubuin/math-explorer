@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function DerivativeDefinition() {
     return (
@@ -39,6 +41,10 @@ export default function DerivativeDefinition() {
                     <strong>割線（かっせん）の傾き</strong>を表しています。
                 </p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>割線の傾き（差分商）は、<InlineMath math="h \to 0" /> で、点 <InlineMath math="(a, f(a))" /> での接線の傾き <InlineMath math="f'(a)" /> に近づく。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

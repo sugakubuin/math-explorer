@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function FirstIsomorphismTheorem() {
     return (
@@ -38,6 +40,10 @@ export default function FirstIsomorphismTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>準同型定理。<InlineMath math="f=\iota\circ\bar{f}\circ\pi" /> であり、<InlineMath math="\bar{f}" /> は同型である。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p>
                 定理を使うと、商群を「よく知っている群」として同定できます。準同型を一つ見つけ、その核と像を求めればよいのです。

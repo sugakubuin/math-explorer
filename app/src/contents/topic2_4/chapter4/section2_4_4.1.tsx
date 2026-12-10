@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function OrderDefinitions() {
     return (
@@ -38,6 +40,12 @@ export default function OrderDefinitions() {
                 <p>正の整数の集合 <InlineMath math="\{1, 2, 3, 6\}" /> に整除関係 <InlineMath math="a \mid b" /> を入れる。<InlineMath math="a \mid a" />（反射律）、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="a = b" />（反対称律）、<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid c" /> ならば <InlineMath math="a \mid c" />（推移律）が成り立つので、半順序集合である。</p>
                 <p className="mt-2"><InlineMath math="2 \mid 6" /> かつ <InlineMath math="3 \mid 6" /> であるが、<InlineMath math="2 \nmid 3" /> かつ <InlineMath math="3 \nmid 2" /> であるから、<InlineMath math="2" /> と <InlineMath math="3" /> は比較できない。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<><InlineMath math="\{1,2,3,6\}" /> の整除関係のハッセ図。線で結ばれた下の元が、上の元を割り切る。<InlineMath math="2" /> と <InlineMath math="3" /> は比較できない。</>}>
+                <Fig4_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">半順序でない関係の例も見ておきます。</p>
 
             <ContentBox type="example" title="Example 4.1-2 (半順序でない関係)">
                 <p>整数全体 <InlineMath math="\mathbb{Z}" /> における整除関係は、半順序ではない。<InlineMath math="2 \mid (-2)" /> かつ <InlineMath math="(-2) \mid 2" /> であるが <InlineMath math="2 \ne -2" /> であるから、反対称律が成り立たない。</p>

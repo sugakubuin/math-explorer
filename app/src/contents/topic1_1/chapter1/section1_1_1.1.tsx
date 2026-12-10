@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function VectorDefinition() {
     return (
@@ -155,72 +157,11 @@ export default function VectorDefinition() {
                     原点からその点へ向かう<strong>矢印</strong>として解釈できます。
                 </p>
 
-                {/* Figure SVG */}
-                <div className="flex flex-col items-center my-8">
-                    <svg width="320" height="260" viewBox="-20 -20 320 260" className="max-w-full">
-                        <defs>
-                            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                                <path d="M0,0 L0,6 L8,3 z" className="fill-slate-900 dark:fill-slate-100" />
-                            </marker>
-                            <marker id="arrow-vec" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                                <path d="M0,0 L0,6 L8,3 z" className="fill-blue-800 dark:fill-blue-400" />
-                            </marker>
-                        </defs>
+                <Figure label="Figure 1.1-1" caption={<>平面上のベクトル <InlineMath math="\mathbf{a}" /> と成分。第1成分が <InlineMath math="x" /> 方向、第2成分が <InlineMath math="y" /> 方向の変位を表す。</>}>
+                    <Fig1_1_1 />
+                </Figure>
 
-                        {/* Grid */}
-                        <g className="stroke-slate-200 dark:stroke-slate-700" strokeWidth="0.5">
-                            <line x1="60" y1="10" x2="60" y2="220" />
-                            <line x1="120" y1="10" x2="120" y2="220" />
-                            <line x1="180" y1="10" x2="180" y2="220" />
-                            <line x1="240" y1="10" x2="240" y2="220" />
-                            <line x1="10" y1="60" x2="280" y2="60" />
-                            <line x1="10" y1="120" x2="280" y2="120" />
-                            <line x1="10" y1="180" x2="280" y2="180" />
-                        </g>
-
-                        {/* Axes */}
-                        <line x1="0" y1="180" x2="285" y2="180" className="stroke-slate-900 dark:stroke-slate-100" strokeWidth="1.5" markerEnd="url(#arrow)" />
-                        <line x1="60" y1="235" x2="60" y2="5" className="stroke-slate-900 dark:stroke-slate-100" strokeWidth="1.5" markerEnd="url(#arrow)" />
-
-                        {/* Labels */}
-                        <text x="290" y="184" className="font-serif text-base fill-slate-900 dark:fill-slate-100 italic">x</text>
-                        <text x="52" y="0" className="font-serif text-base fill-slate-900 dark:fill-slate-100 italic">y</text>
-
-                        {/* Ticks */}
-                        <g className="font-serif text-xs fill-slate-600 dark:fill-slate-400">
-                            <text x="116" y="196">1</text>
-                            <text x="176" y="196">2</text>
-                            <text x="236" y="196">3</text>
-                            <text x="44" y="124">1</text>
-                            <text x="44" y="64">2</text>
-                        </g>
-
-                        {/* Vector a */}
-                        <line x1="60" y1="180" x2="236" y2="60"
-                            className="stroke-blue-800 dark:stroke-blue-400" strokeWidth="2.5" markerEnd="url(#arrow-vec)" />
-
-                        {/* Components */}
-                        <line x1="60" y1="60" x2="236" y2="60" className="stroke-blue-800 dark:stroke-blue-400" strokeWidth="1" strokeDasharray="5,4" opacity="0.6" />
-                        <line x1="236" y1="180" x2="236" y2="60" className="stroke-blue-800 dark:stroke-blue-400" strokeWidth="1" strokeDasharray="5,4" opacity="0.6" />
-
-                        {/* Dots */}
-                        <circle cx="236" cy="60" r="4" className="fill-blue-800 dark:fill-blue-400" />
-                        <circle cx="60" cy="180" r="4" className="fill-slate-900 dark:fill-slate-100" />
-
-                        {/* Labels for Vector */}
-                        <text x="248" y="55" className="font-serif text-sm fill-blue-800 dark:fill-blue-400 font-bold">(3, 2)</text>
-                        <text x="142" y="110" className="font-serif text-base fill-blue-800 dark:fill-blue-400 italic font-bold">a</text>
-                        <text x="50" y="196" className="font-serif text-xs fill-slate-600 dark:fill-slate-400">O</text>
-
-                        {/* Component Labels */}
-                        <text x="130" y="198" className="font-serif text-sm fill-amber-600 dark:fill-amber-400 italic">a₁ = 3</text>
-                        <text x="240" y="130" className="font-serif text-sm fill-amber-600 dark:fill-amber-400 italic">a₂ = 2</text>
-                    </svg>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic text-center">
-                        図 1.1 &nbsp; <InlineMath math="\mathbf{a} = \begin{pmatrix}3\\2\end{pmatrix}" /> の幾何学的表示。<br />
-                        第1成分が <InlineMath math="x" /> 方向、第2成分が <InlineMath math="y" /> 方向の変位を表す。
-                    </p>
-                </div>
+                <p className="leading-relaxed">矢印の始点について、注意しておきます。</p>
 
                 {/* Remark: Arbitrary Origin */}
                 <ContentBox type="remark" title="Remark （矢印の始点は任意）">

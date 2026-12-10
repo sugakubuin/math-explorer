@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function LinearDiophantineEquations() {
     return (
@@ -62,6 +64,10 @@ export default function LinearDiophantineEquations() {
                 <p className="mt-2">であり、<InlineMath math="(8, -4)" /> が整数解である。実際 <InlineMath math="48 - 40 = 8" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>1次不定方程式 <InlineMath math="6x+10y=8" /> の整数解は、直線上の格子点であり、特殊解 <InlineMath math="(8,-4)" /> から <InlineMath math="(5,-3)" /> ずつ進んだ点が、すべての解である。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

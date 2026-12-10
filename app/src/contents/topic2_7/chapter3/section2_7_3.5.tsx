@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_5_1 } from '../figures/Figures';
 
 export default function SieveOfEratosthenesAndPrimeDistribution() {
     return (
@@ -30,6 +32,10 @@ export default function SieveOfEratosthenesAndPrimeDistribution() {
                 <p className="mt-2">残る数は <InlineMath math="2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47" /> の <InlineMath math="15" /> 個である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.5-1" caption={<>エラトステネスの篩。<InlineMath math="2,3,5,7" /> の倍数を消すと、<InlineMath math="50" /> 以下の素数が残る。</>}>
+                <Fig3_5_1 />
+            </Figure>
 
             <p>
                 なぜ <InlineMath math="\sqrt{n}" /> 以下の素数の倍数だけを消せばよいのか、また残った数が本当にすべて素数なのかを証明します。

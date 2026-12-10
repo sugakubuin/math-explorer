@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1, Fig1_2_2 } from '../figures/Figures';
 
 export default function SqueezeTheoremAndBasicLimits() {
     return (
@@ -173,6 +175,10 @@ export default function SqueezeTheoremAndBasicLimits() {
                 </div>
             </ContentBox>
 
+            <Figure label="Figure 1.2-2" caption={<>上に有界な単調増加数列。項は上限 <InlineMath math="\alpha" /> を超えずに増え続け、<InlineMath math="\alpha" /> に限りなく近づく。</>}>
+                <Fig1_2_2 />
+            </Figure>
+
             <p className="leading-relaxed">
                 この性質は有理数だけを集めた世界では成り立ちません。実数を導入したことのご利益が、ここに現れます。
             </p>
@@ -314,34 +320,9 @@ export default function SqueezeTheoremAndBasicLimits() {
                 単位円上で、弦の長さ・弧の長さ・接線の長さを比較してはさみうちします。
             </p>
 
-            <div className="flex flex-col items-center my-8">
-                <svg
-                    viewBox="0 0 360 240"
-                    className="w-full max-w-[420px] h-auto border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded"
-                    role="img"
-                    aria-label="単位円上で、sin x、弧 x、tan x の大小を比較する図"
-                >
-                    <line x1="40" y1="200" x2="330" y2="200" stroke="currentColor" strokeWidth="1.2" className="text-slate-600 dark:text-slate-300" />
-                    <line x1="80" y1="30" x2="80" y2="210" stroke="currentColor" strokeWidth="1.2" className="text-slate-600 dark:text-slate-300" />
-                    <circle cx="80" cy="200" r="120" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-slate-700 dark:text-slate-200" />
-                    <line x1="80" y1="200" x2="183.6" y2="80" stroke="currentColor" strokeWidth="1.4" className="text-slate-700 dark:text-slate-200" />
-                    <line x1="183.6" y1="80" x2="183.6" y2="200" stroke="#2563eb" strokeWidth="2" />
-                    <line x1="80" y1="200" x2="183.6" y2="200" stroke="#dc2626" strokeWidth="2" />
-                    <line x1="80" y1="200" x2="248" y2="200" stroke="none" />
-                    <line x1="248" y1="200" x2="248" y2="40" stroke="#16a34a" strokeWidth="2" />
-                    <line x1="80" y1="200" x2="248" y2="40" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 3" className="text-slate-500" />
-                    <path d="M 140 200 A 60 60 0 0 0 131.8 140.4" fill="none" stroke="#ca8a04" strokeWidth="2" />
-                    <text x="190" y="150" fontSize="13" fill="#2563eb">sin x</text>
-                    <text x="120" y="218" fontSize="13" fill="#dc2626">cos x</text>
-                    <text x="254" y="120" fontSize="13" fill="#16a34a">tan x</text>
-                    <text x="145" y="165" fontSize="13" fill="#ca8a04">x</text>
-                    <text x="70" y="222" fontSize="12" className="fill-slate-500 dark:fill-slate-400">O</text>
-                    <text x="310" y="216" fontSize="12" className="fill-slate-500 dark:fill-slate-400">x</text>
-                </svg>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 italic">
-                    Figure 1.2-1　単位円において、三角形の面積 <InlineMath math="\le" /> 扇形の面積 <InlineMath math="\le" /> 大きい三角形の面積。
-                </p>
-            </div>
+            <Figure label="Figure 1.2-1" caption={<>単位円において、三角形 OAP の面積 <InlineMath math="\le" /> 扇形 OAP の面積 <InlineMath math="\le" /> 三角形 OAT の面積。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <ContentBox type="proof" title="Proof">
                 <p>

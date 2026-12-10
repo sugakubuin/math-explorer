@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_1_1 } from '../figures/Figures';
 
 export default function MetricSpacesDefinition() {
     return (
@@ -103,6 +105,10 @@ export default function MetricSpacesDefinition() {
                 <p>平面 <InlineMath math="\mathbb{R}^2" /> において、「開球」の形は距離の定義によって異なる。ユークリッド距離では円の内部、タクシー距離では斜めに傾いた正方形（ひし形）の内部、一様距離では軸に平行な正方形の内部である。</p>
                 <p className="mt-2">しかし、<InlineMath math="\mathbb{R}^n" /> では <InlineMath math="d_\infty \leq d_2 \leq d_1 \leq n\, d_\infty" /> が成り立つ。<InlineMath math="d_2 \leq d_1" /> は <InlineMath math="\left(\sum |u_i|\right)^2 \geq \sum u_i^2" /> から、<InlineMath math="d_1 \leq n\, d_\infty" /> は各 <InlineMath math="|u_i| \leq d_\infty" /> から従う。したがって Proposition 9.1-2 より、<InlineMath math="d_1, d_2, d_\infty" /> は同じ距離位相を定める。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.1-1" caption={<>平面 <InlineMath math="\mathbb{R}^2" /> の単位球。距離 <InlineMath math="d_1" />、<InlineMath math="d_2" />、<InlineMath math="d_\infty" /> によって、形が菱形、円、正方形と変わる。</>}>
+                <Fig9_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

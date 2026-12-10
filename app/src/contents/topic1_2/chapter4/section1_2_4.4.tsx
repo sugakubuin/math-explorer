@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1 } from '../figures/Figures';
 
 export default function TaylorSeries() {
     return (
@@ -125,6 +127,10 @@ export default function TaylorSeries() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<><InlineMath math="\sin x" /> とそのマクローリン多項式 <InlineMath math="P_1, P_3, P_5, P_7" />。次数を上げるほど、原点のまわりのより広い範囲で、<InlineMath math="\sin x" /> によく近づく。</>}>
+                <Fig4_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

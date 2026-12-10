@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1 } from '../figures/Figures';
 
 export default function SolvableGroups() {
     return (
@@ -101,6 +103,10 @@ export default function SolvableGroups() {
                 <p className="mt-2">(2) <InlineMath math="S_3" /> は可解群である。Example 4.4-2 より <InlineMath math="S_3^{(1)} = \langle (1\,2\,3) \rangle" /> であり、これは巡回群なのでアーベル群で、<InlineMath math="S_3^{(2)} = \{e\}" /> である。導来列は <InlineMath math="S_3 \supset \langle (1\,2\,3) \rangle \supset \{e\}" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<>可解群。<InlineMath math="S_3 \supset \langle (1\,2\,3) \rangle \supset \{e\}" /> の列で、隣り合う商がアーベル群になる。</>}>
+                <Fig4_4_1 />
+            </Figure>
 
             <p>
                 導来列そのものを計算するのは大変なことが多いので、可解性を別の列で判定できると便利です。

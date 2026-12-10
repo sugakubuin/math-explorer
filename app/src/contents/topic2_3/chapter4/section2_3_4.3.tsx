@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function IntermediateValueTheorem() {
     return (
@@ -38,6 +40,12 @@ export default function IntermediateValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>中間値の定理。<InlineMath math="f(a)" /> と <InlineMath math="f(b)" /> の間の値 <InlineMath math="c" /> に対し、<InlineMath math="f(\xi)=c" /> となる点 <InlineMath math="\xi" /> が存在する。</>}>
+                <Fig4_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">二分法で、解を求めます。</p>
 
             <ContentBox type="example" title="Example 4.3-1 (方程式の解の存在と二分法)">
                 <p><InlineMath math="f(x) = x^3 - x - 1" /> は連続で、<InlineMath math="f(1) = -1 < 0 < 5 = f(2)" /> であるから、<InlineMath math="[1, 2]" /> に解が存在する。二分法を実行すると、<InlineMath math="f(1.5) = 0.875 > 0" /> より <InlineMath math="[1, 1.5]" />、<InlineMath math="f(1.25) \approx -0.297 < 0" /> より <InlineMath math="[1.25, 1.5]" />、<InlineMath math="f(1.375) \approx 0.225 > 0" /> より <InlineMath math="[1.25, 1.375]" /> と区間が絞られる。</p>

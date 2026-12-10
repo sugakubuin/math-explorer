@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_2_1 } from '../figures/Figures';
 
 export default function PowerSeriesAndRadiusOfConvergence() {
     return (
@@ -27,6 +29,10 @@ export default function PowerSeriesAndRadiusOfConvergence() {
             <ContentBox type="example" title="Example 8.2-1 (収束半径の例)">
                 <p><InlineMath math="\sum x^n" /> は <InlineMath math="|x| \ge 1" /> で一般項が <InlineMath math="0" /> に収束せず発散し、<InlineMath math="|x| < 1" /> で収束するので、収束半径は <InlineMath math="R = 1" /> である。<InlineMath math="\sum\frac{x^n}{n!}" /> は、一般項の比が <InlineMath math="\dfrac{|x|}{n + 1} \to 0" /> であるから任意の <InlineMath math="x" /> で収束し、<InlineMath math="R = \infty" /> である。<InlineMath math="\sum n!\,x^n" /> は、<InlineMath math="x \neq 0" /> のとき一般項の比が <InlineMath math="(n + 1)|x| \to \infty" /> であるから発散し、<InlineMath math="R = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.2-1" caption={<><InlineMath math="\sum x^n" /> の収束半径は <InlineMath math="1" /> である。<InlineMath math="|x|<1" /> で収束し、<InlineMath math="|x|\ge 1" /> で発散する。</>}>
+                <Fig8_2_1 />
+            </Figure>
 
             <p>
                 べき級数の最大の特長は、収束する領域の形が「原点を中心とする対称な区間（円）」になるという幾何学的な美しさを持っていることです。

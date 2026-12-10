@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1, Fig1_5_2 } from '../figures/Figures';
 
 export default function CrossProduct() {
     return (
@@ -70,6 +72,12 @@ export default function CrossProduct() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<>外積 <InlineMath math="\mathbf{a}\times\mathbf{b}" /> は、<InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{b}" /> の両方に垂直で、大きさは、2つのベクトルが張る平行四辺形の面積 <InlineMath math="S" /> に等しい。</>}>
+                <Fig1_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">外積を使うと、体積も表せます。</p>
             <p className="leading-relaxed">面積の次は体積です。外積と内積を組み合わせます。</p>
 
             <ContentBox type="definition" title="Definition 1.5-2 (スカラー三重積)">
@@ -79,6 +87,12 @@ export default function CrossProduct() {
             <ContentBox type="example" title="Example 1.5-3 (平行六面体の体積)">
                 <p><InlineMath math="\mathbf{a} = (1, 0, 1)" />、<InlineMath math="\mathbf{b} = (0, 2, 0)" />、<InlineMath math="\mathbf{c} = (1, 1, 3)" /> とする。<InlineMath math="\mathbf{b} \times \mathbf{c} = (6, 0, -2)" /> なので <InlineMath math="\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = 6 - 2 = 4" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.5-2" caption={<>3つのベクトル <InlineMath math="\mathbf{a}=(1,0,1)" />、<InlineMath math="\mathbf{b}=(0,2,0)" />、<InlineMath math="\mathbf{c}=(1,1,3)" /> が張る平行六面体。体積は <InlineMath math="|\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})|=4" /> である。</>}>
+                <Fig1_5_2 />
+            </Figure>
+
+            <p className="leading-relaxed">外積は、物理にも現れます。</p>
             <p className="leading-relaxed">スカラー三重積の絶対値は、3つのベクトルが作る平行六面体の体積です。底面を <InlineMath math="\mathbf{b}, \mathbf{c}" /> の平行四辺形とすると、面積は <InlineMath math="\|\mathbf{b} \times \mathbf{c}\|" /> です。高さは、<InlineMath math="\mathbf{a}" /> を底面に垂直な方向 <InlineMath math="\mathbf{b} \times \mathbf{c}" /> へ射影した長さです。この2つの積が <InlineMath math="|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|" /> になります。</p>
 
             <ContentBox type="remark" title="物理に現れる外積">

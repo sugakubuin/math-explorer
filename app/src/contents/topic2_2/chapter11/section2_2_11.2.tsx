@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig11_2_1 } from '../figures/Figures';
 
 export default function Section2_2_11_2() {
     return (
@@ -31,6 +33,10 @@ export default function Section2_2_11_2() {
             <ContentBox type="example" title="Example 11.2-1 (折れ線近似による弧長)">
                 <p><InlineMath math="\boldsymbol{r}(t) = (t, t)" />（<InlineMath math="0 \le t \le 1" />）では、任意の分割に対して折れ線の長さは <InlineMath math="\displaystyle \sum_i\sqrt{2}\,\Delta t_i = \sqrt{2}" /> となる。したがって弧長は <InlineMath math="\sqrt{2}" /> である。また、単位円に内接する正 <InlineMath math="N" /> 角形の周長は <InlineMath math="2N\sin\dfrac{\pi}{N}" /> であり、<InlineMath math="N \to \infty" /> のとき <InlineMath math="2\pi" /> に近づく。</p>
             </ContentBox>
+
+            <Figure label="Figure 11.2-1" caption={<>折れ線の長さ。直線 <InlineMath math="\boldsymbol{r}(t)=(t,t)" /> では <InlineMath math="\sqrt{2}" />、単位円に内接する正 <InlineMath math="N" /> 角形の周長は <InlineMath math="2\pi" /> に近づく。</>}>
+                <Fig11_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
             <h2 className="text-2xl font-bold mt-8 mb-6">弧長の計算公式</h2>

@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function HomeomorphismExamples() {
     return (
@@ -33,6 +35,10 @@ export default function HomeomorphismExamples() {
             <ContentBox type="example" title="Example 4.2-2 (円と楕円)">
                 <p><InlineMath math="\mathbb{R}^2" /> 内の単位円 <InlineMath math="S^1 = \{ (x, y) \mid x^2 + y^2 = 1 \}" /> と、楕円 <InlineMath math="E = \{ (x, y) \mid x^2/a^2 + y^2/b^2 = 1 \}" />（<InlineMath math="a, b > 0" />）は同相である。<InlineMath math="h: \mathbb{R}^2 \to \mathbb{R}^2" />、<InlineMath math="h(x, y) = (ax, by)" /> は連続であり、<InlineMath math="(x, y) \in S^1" /> のとき <InlineMath math="(ax)^2/a^2 + (by)^2/b^2 = x^2 + y^2 = 1" /> であるから、<InlineMath math="h" /> の <InlineMath math="S^1" /> への制限は <InlineMath math="S^1" /> から <InlineMath math="E" /> への写像を与える。逆写像 <InlineMath math="(u, v) \mapsto (u/a, v/b)" /> も <InlineMath math="\mathbb{R}^2" /> 上連続であるから、その <InlineMath math="E" /> への制限も連続である（Proposition 3.3-2）。したがって <InlineMath math="S^1 \cong E" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>単位円 <InlineMath math="S^1" /> と楕円 <InlineMath math="E" /> は、<InlineMath math="h(x,y)=(ax,by)" /> で同相である。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p>
                 開区間の例を一般化すると、すべての有界な開区間と実数直線が互いに同相であることがわかります。

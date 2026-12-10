@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function CorrespondenceTheorem() {
     return (
@@ -40,6 +42,10 @@ export default function CorrespondenceTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>対応定理。<InlineMath math="N" /> を含む <InlineMath math="G" /> の部分群 <InlineMath math="H" /> と、<InlineMath math="G/N" /> の部分群 <InlineMath math="H/N" /> が対応する。</>}>
+                <Fig6_4_1 />
+            </Figure>
 
             <p>
                 具体例で、対応の様子を確かめます。

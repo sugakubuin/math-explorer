@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_2_1 } from '../figures/Figures';
 
 export default function Section2_2_10_2() {
     return (
@@ -37,6 +39,10 @@ export default function Section2_2_10_2() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 10.2-1" caption={<>フビニの定理。縦線（または横線）で領域を切り、片方の変数を固定して積分する。</>}>
+                <Fig10_2_1 />
+            </Figure>
 
             <p>
                 定理を具体的な関数に適用し、2つの順序で累次積分を計算してみます。

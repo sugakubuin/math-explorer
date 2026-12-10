@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function KernelAndImage() {
     return (
@@ -65,6 +67,10 @@ export default function KernelAndImage() {
             <ContentBox type="example" title="Example 3.2-3 （微分作用素の核と像）">
                 <p><InlineMath math="D:\mathbb{R}[x]_{\leq 2}\to\mathbb{R}[x]_{\leq 2}" />、<InlineMath math="D(p)=p'" /> について、<InlineMath math="p=a+bx+cx^2" /> のとき <InlineMath math="D(p)=b+2cx" /> である。<InlineMath math="D(p)=0" /> となるのは <InlineMath math="b=c=0" /> のときであり、<InlineMath math="\ker D" /> は定数関数全体 <InlineMath math="\{a\}" /> である。また像は <InlineMath math="\{b+2cx\}=\mathbb{R}[x]_{\leq 1}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>微分 <InlineMath math="D(p)=p'" /> の核と像。核は定数関数全体 <InlineMath math="\{a\}" /> であり、像は1次以下の多項式全体 <InlineMath math="\mathbb{R}[x]_{\leq 1}" /> である。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

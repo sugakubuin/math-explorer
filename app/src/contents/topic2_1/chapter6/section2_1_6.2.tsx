@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function DiagonalizationProcedureAndApplication() {
     return (
@@ -39,6 +41,10 @@ export default function DiagonalizationProcedureAndApplication() {
                     </li>
                 </ol>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>対角化の可換図式。座標を <InlineMath math="P^{-1}" /> で変換すると、<InlineMath math="A" /> の作用が対角行列 <InlineMath math="D" /> の作用になる。</>}>
+                <Fig6_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 手順を、具体的な行列で実行してみましょう。

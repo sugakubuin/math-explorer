@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function QuotientMapsAndUniversality() {
     return (
@@ -104,6 +106,10 @@ export default function QuotientMapsAndUniversality() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>商写像と誘導写像の可換図式。<InlineMath math="f=\bar{f}\circ\pi" /> が成り立つ。</>}>
+                <Fig3_4_1 />
+            </Figure>
 
             <p>
                 標準分解を、具体的な写像で計算してみましょう。

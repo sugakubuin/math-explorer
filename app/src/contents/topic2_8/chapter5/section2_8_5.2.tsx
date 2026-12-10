@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1 } from '../figures/Figures';
 
 export default function KernelsAndNormalSubgroups() {
     return (
@@ -59,6 +61,10 @@ export default function KernelsAndNormalSubgroups() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 5.2-1" caption={<>核とファイバー（準同型 <InlineMath math="f : G \to G'" />）。<InlineMath math="\mathrm{Ker}\,f" /> は単位元 <InlineMath math="e'" /> の逆像であり、ほかのファイバーは、核の剰余類である。</>}>
+                <Fig5_2_1 />
+            </Figure>
 
             <p>
                 行列式の例で、同じ値をとる行列全体が剰余類になっていることを確かめます。

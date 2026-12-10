@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1 } from '../figures/Figures';
 
 export default function UniformConvergence() {
     return (
@@ -31,6 +33,10 @@ export default function UniformConvergence() {
                 <BlockMath math="\sup_{x \in [0, 1]}|f_n(x) - 0| = \frac{1}{n} \to 0" />
                 <p className="mt-2">であり、Proposition 7.2-1 により一様収束である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<><InlineMath math="f_n(x)=x/n" /> は <InlineMath math="[0,1]" /> 上で <InlineMath math="0" /> に一様収束する。十分大きな <InlineMath math="n" /> では、グラフ全体が幅 <InlineMath math="2\varepsilon" /> の帯に入る。</>}>
+                <Fig7_2_1 />
+            </Figure>
 
             <p>
                 Chapter 5 で学んだ「各点連続」と「一様連続」の違いを思い出してください。ここでも全く同じ<strong>量化子の順序の逆転</strong>が起きています。

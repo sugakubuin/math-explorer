@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig2_7_1, Fig2_7_2, Fig2_7_3 } from '../figures/Figures';
 
 export default function DerivativeApplications() {
     return (
@@ -56,6 +58,12 @@ export default function DerivativeApplications() {
                 </div>
             </ContentBox>
 
+            <Figure label="Figure 2.7-1" caption={<>ロルの定理。両端の値が等しければ、接線が <InlineMath math="x" /> 軸に平行になる点 <InlineMath math="c" /> がある。</>}>
+                <Fig2_7_1 />
+            </Figure>
+
+            <p className="leading-relaxed">次に、両端の値が等しいとは限らない場合へ、ロルの定理を一般化します。</p>
+
             <ContentBox type="theorem" title="Theorem 2.7-2 （平均値の定理 / Mean Value Theorem）">
                 <p>
                     ロルの定理の条件「<InlineMath math="f(a) = f(b)" />」を外した一般的な形です。<br />
@@ -87,6 +95,12 @@ export default function DerivativeApplications() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.7-2" caption={<>平均値の定理。両端を結ぶ弦と平行な接線を引ける点 <InlineMath math="c" /> がある。</>}>
+                <Fig2_7_2 />
+            </Figure>
+
+            <p className="leading-relaxed">平均値の定理の意義を、次の備考で確認します。</p>
 
             <ContentBox type="remark" title="Remark （平均値の定理の意義）">
                 <p>
@@ -203,6 +217,10 @@ export default function DerivativeApplications() {
                     <li><InlineMath math="f''(c) = 0" /> であり、<InlineMath math="x = c" /> の前後で <InlineMath math="f''(x)" /> の符号が変われば、点 <InlineMath math="(c, f(c))" /> は<strong>変曲点</strong>である。</li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 2.7-3" caption={<>変曲点の左では上に凸（<InlineMath math="f'' < 0" />）、右では下に凸（<InlineMath math="f'' > 0" />）で、接線は曲線を横切る。</>}>
+                <Fig2_7_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

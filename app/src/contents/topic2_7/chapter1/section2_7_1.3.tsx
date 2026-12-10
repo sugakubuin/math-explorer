@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function EuclideanAlgorithm() {
     return (
@@ -123,6 +125,12 @@ export default function EuclideanAlgorithm() {
                 <p className="mt-2">最後の <InlineMath math="0" /> でない余りは <InlineMath math="21" /> なので、<InlineMath math="\gcd(252, 105) = 21" /> である。実際 <InlineMath math="252 = 21 \times 12" />、<InlineMath math="105 = 21 \times 5" /> で、<InlineMath math="12" /> と <InlineMath math="5" /> の公約数は <InlineMath math="1" /> だけである。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="252\times105" /> の長方形を正方形で敷き詰める。余りの長方形に同じ操作を繰り返すと、最後の正方形の一辺 <InlineMath math="21" /> が最大公約数になる。</>}>
+                <Fig1_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">ほかの方法と比べます。</p>
 
             <ContentBox type="example" title="Example 1.3-4 (約数の列挙との比較)">
                 <p><InlineMath math="\gcd(1071, 462)" /> を求める。</p>

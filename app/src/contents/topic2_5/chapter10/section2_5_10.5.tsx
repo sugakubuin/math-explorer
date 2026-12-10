@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_5_1 } from '../figures/Figures';
 
 export default function CompactnessInMetricSpaces() {
     return (
@@ -35,6 +37,12 @@ export default function CompactnessInMetricSpaces() {
             <ContentBox type="example" title="Example 10.5-1 (有界だが全有界でない例)">
                 <p>数列空間 <InlineMath math="\ell^2 = \{ (a_n) \mid \sum |a_n|^2 < \infty \}" />（距離 <InlineMath math="d(a, b) = (\sum |a_n - b_n|^2)^{1/2}" />）の単位閉球は有界であるが、全有界でない。標準基底ベクトル <InlineMath math="e_1, e_2, \dots" /> について、<InlineMath math="d(e_n, e_m) = \sqrt{2}" />（<InlineMath math="n \neq m" />）であるから、半径 <InlineMath math="1/2" /> の開球は <InlineMath math="e_n" /> を高々1つしか含まない。したがって、半径 <InlineMath math="1/2" /> の有限個の球では、無限個の <InlineMath math="e_n" /> を覆い尽くせない。</p>
             </ContentBox>
+
+            <Figure label="Figure 10.5-1" caption={<><InlineMath math="\ell^2" /> の標準基底 <InlineMath math="e_1,e_2,\ldots" />。互いの距離は <InlineMath math="\sqrt{2}" /> であり、半径 <InlineMath math="1/2" /> の球は <InlineMath math="e_n" /> を高々1つしか含まない。</>}>
+                <Fig10_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">全有界だが完備でない例を調べます。</p>
 
             <ContentBox type="example" title="Example 10.5-2 (全有界だが完備でない例)">
                 <p>開区間 <InlineMath math="(0, 1)" /> は全有界である。任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="N > 1/\varepsilon" /> をとれば、<InlineMath math="k/N" />（<InlineMath math="k = 1, \dots, N - 1" />）を中心とする半径 <InlineMath math="\varepsilon" /> の有限個の開球で <InlineMath math="(0, 1)" /> を覆える。しかし、コーシー列 <InlineMath math="1/n" /> は <InlineMath math="(0, 1)" /> の中で収束しないので、<InlineMath math="(0, 1)" /> は完備でない。Theorem 10.5-1 により、<InlineMath math="(0, 1)" /> はコンパクトでない（Example 7.1-3）。</p>

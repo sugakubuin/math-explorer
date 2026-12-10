@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function HyperbolicFunctions() {
     return (
@@ -52,6 +54,10 @@ export default function HyperbolicFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>双曲線関数のグラフ。<InlineMath math="\cosh x" /> は偶関数、<InlineMath math="\sinh x" /> は奇関数で、<InlineMath math="\tanh x" /> は <InlineMath math="y = \pm 1" /> を漸近線にもつ。</>}>
+                <Fig2_4_1 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="\cosh x \geq 1" /> なので <InlineMath math="\sinh" /> は単調増加です。また <InlineMath math="\tanh x" /> は単調増加で、<InlineMath math="x \to \pm\infty" /> のとき <InlineMath math="\pm 1" /> に近づきます。</p>
 
             <ContentBox type="example" title="Example 2.4-2 (懸垂線)">
